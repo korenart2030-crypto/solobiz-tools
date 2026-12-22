@@ -435,8 +435,9 @@ window.MONETIZE = {
   /* ---------- 7b. 해외 6개국(en/ja/zh/de/fr/es) 승인 제휴 미션 로테이션 풀 (2026-12-22) ----------
      CJ Affiliate(CID 8162035 · Website PID: korenart.kr=101966186 · gameok.net=101966187) 에서
      실제 승인(ACTIVE) 된 광고주만 넣는다. 현재 NordVPN(4837117 · Sale 40% · EPC $127.89) ·
-     Corel Corporation(998086 · Sale 5~10%) 2곳. (대기 중: NordPass·Rocket Languages·ExpertRating·
-     CuriosityStream·O'Reilly · Awin 5건 · Impact Kasamba/Keen — 승인되면 같은 형식으로 추가)
+     Corel Corporation(998086 · Sale 5~10%) · Rocket Languages(4437213 · Sale 20% · EPC $16.04,
+     2026-12-22 승인 · 일반 링크 15467038 / 한국어 배너 12147734 = tkqlhce click-101966186-12147734) 3곳.
+     (대기 중: NordPass·ExpertRating·CuriosityStream·O'Reilly · Awin 5건 · Impact Kasamba/Keen — 승인되면 같은 형식으로 추가)
      · 페이지/방문마다 풀에서 랜덤 1곳 노출(단일 제휴 고정 금지 — 이미 가입한 방문자는 수수료 0원)
      · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 기록해 다음 방문엔 미가입 제휴 우선 노출
      · "다른 미션 보기 ↻" 버튼 → 같은 언어 풀에서 즉시 교체
@@ -460,6 +461,13 @@ window.MONETIZE = {
           hint: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically.",
           mTitle: "Open {partner} for 20 seconds → 3 free book passes",
           mDesc: "Open {partner} in a new tab, stay 20 seconds, then come back to this page — 3 free book passes for any title are added automatically.",
+          mBtn: "✨ Open {partner} → 3 free book passes" },
+        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
+          text: "Rocket Languages — 20% off award-winning language courses", sub: "Learn Korean, Japanese, Spanish & more · online courses",
+          cta: "✨ Open Rocket Languages (20 s) → 3 free book passes",
+          hint: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically.",
+          mTitle: "Open {partner} for 20 seconds → 3 free book passes",
+          mDesc: "Open {partner} in a new tab, stay 20 seconds, then come back to this page — 3 free book passes for any title are added automatically.",
           mBtn: "✨ Open {partner} → 3 free book passes" }
       ],
       ja: [
@@ -473,6 +481,13 @@ window.MONETIZE = {
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "Windows・Mac・Web対応のグラフィックデザインソフト",
           cta: "✨ CorelDRAWを20秒チェック → 無料閲覧券3枚",
+          hint: "新しいタブで開いて20秒たったらこのページに戻るだけで、好きな本3冊の無料閲覧券が自動付与されます。",
+          mTitle: "{partner} を20秒チェック → 無料閲覧券3枚",
+          mDesc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
+          mBtn: "✨ {partner} を20秒チェック → 無料閲覧券3枚" },
+        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
+          text: "Rocket Languages — 受賞歴のある語学コースが20%オフ", sub: "韓国語・日本語・スペイン語など · オンライン語学講座",
+          cta: "✨ Rocket Languagesを20秒チェック → 無料閲覧券3枚",
           hint: "新しいタブで開いて20秒たったらこのページに戻るだけで、好きな本3冊の無料閲覧券が自動付与されます。",
           mTitle: "{partner} を20秒チェック → 無料閲覧券3枚",
           mDesc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
@@ -492,6 +507,13 @@ window.MONETIZE = {
           hint: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
           mTitle: "看 {partner} 20 秒 → 免費閱覽券 3 張",
           mDesc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          mBtn: "✨ 看 {partner} 20 秒 → 免費閱覽券 3 張" },
+        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
+          text: "Rocket Languages — 獲獎線上語言課程 20% 優惠", sub: "韓語、日語、西班牙語等 · 線上語言課程",
+          cta: "✨ 看 Rocket Languages 20 秒 → 免費閱覽券 3 張",
+          hint: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          mTitle: "看 {partner} 20 秒 → 免費閱覽券 3 張",
+          mDesc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
           mBtn: "✨ 看 {partner} 20 秒 → 免費閱覽券 3 張" }
       ],
       de: [
@@ -505,6 +527,13 @@ window.MONETIZE = {
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254474",
           text: "CorelDRAW Graphics Suite 2026", sub: "Professionelle Grafiksoftware für Windows, Mac & Web",
           cta: "✨ CorelDRAW 20 s ansehen → 3 Gratis-Buch-Pässe",
+          hint: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
+          mTitle: "{partner} 20 Sekunden ansehen → 3 Gratis-Buch-Pässe",
+          mDesc: "{partner} in neuem Tab öffnen, 20 Sekunden bleiben und zu dieser Seite zurückkehren — 3 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
+          mBtn: "✨ {partner} ansehen → 3 Gratis-Buch-Pässe" },
+        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
+          text: "Rocket Languages — 20 % Rabatt auf preisgekrönte Sprachkurse", sub: "Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse",
+          cta: "✨ Rocket Languages 20 s ansehen → 3 Gratis-Buch-Pässe",
           hint: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
           mTitle: "{partner} 20 Sekunden ansehen → 3 Gratis-Buch-Pässe",
           mDesc: "{partner} in neuem Tab öffnen, 20 Sekunden bleiben und zu dieser Seite zurückkehren — 3 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
@@ -524,6 +553,13 @@ window.MONETIZE = {
           hint: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement.",
           mTitle: "Voir {partner} 20 secondes → 3 Pass Livre gratuits",
           mDesc: "Ouvrez {partner} dans un nouvel onglet, restez 20 secondes puis revenez sur cette page — 3 Pass Livre pour n'importe quel titre sont ajoutés automatiquement.",
+          mBtn: "✨ Voir {partner} → 3 Pass Livre gratuits" },
+        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
+          text: "Rocket Languages — 20 % de réduction sur les cours primés", sub: "Coréen, japonais, espagnol et plus · cours de langues en ligne",
+          cta: "✨ Voir Rocket Languages 20 s → 3 Pass Livre gratuits",
+          hint: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement.",
+          mTitle: "Voir {partner} 20 secondes → 3 Pass Livre gratuits",
+          mDesc: "Ouvrez {partner} dans un nouvel onglet, restez 20 secondes puis revenez sur cette page — 3 Pass Livre pour n'importe quel titre sont ajoutés automatiquement.",
           mBtn: "✨ Voir {partner} → 3 Pass Livre gratuits" }
       ],
       es: [
@@ -537,6 +573,13 @@ window.MONETIZE = {
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "Software de diseño profesional para Windows, Mac y Web",
           cta: "✨ Ver CorelDRAW 20 s → 3 pases de libro gratis",
+          hint: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente.",
+          mTitle: "Ver {partner} 20 segundos → 3 pases de libro gratis",
+          mDesc: "Abre {partner} en una pestaña nueva, espera 20 segundos y vuelve a esta página — se añaden automáticamente 3 pases de libro para cualquier título.",
+          mBtn: "✨ Ver {partner} → 3 pases de libro gratis" },
+        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
+          text: "Rocket Languages — 20 % de descuento en cursos premiados", sub: "Coreano, japonés, español y más · cursos de idiomas en línea",
+          cta: "✨ Ver Rocket Languages 20 s → 3 pases de libro gratis",
           hint: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente.",
           mTitle: "Ver {partner} 20 segundos → 3 pases de libro gratis",
           mDesc: "Abre {partner} en una pestaña nueva, espera 20 segundos y vuelve a esta página — se añaden automáticamente 3 pases de libro para cualquier título.",

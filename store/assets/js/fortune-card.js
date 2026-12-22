@@ -56,7 +56,7 @@
       '<aside class="fc-card fc-card--dark" aria-label="사주·운세 무료 보기">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">사주·운세 — 무료 사주팔자·2027 신수</strong></div>' +
       '<p class="fc-desc">생년월일(시)만 넣으면 오늘의 운수 · 2026 올해운 · 2027 신수 · 평생운과 출생차트를 무료로 풀어 드립니다.</p>' +
-      '<p class="fc-partner"><b>더 깊은 분석은 제휴 서비스 육공사주(60saju.com)</b> — 무료 「나 사용법」(사주×MBTI)·궁합·재회운·2027 띠별 신년운세 / 유료 2027 연간운세·재물운 리포트는 공식 결제 화면에서 금액을 확인하세요.</p>' +
+      '<p class="fc-partner"><b>더 깊은 분석은 제휴 서비스 <a class=\"fc-partner-link\" href=\"https://lpweb.kr/click.php?m=60saju&a=A100712522&l=0000\" target=\"_blank\" rel=\"sponsored noopener\">육공사주(60saju.com) ↗</a></b> — 무료 「나 사용법」(사주×MBTI)·궁합·재회운·2027 띠별 신년운세 / 유료 2027 연간운세·재물운 리포트는 공식 결제 화면에서 금액을 확인하세요.</p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/ko/" target="_blank" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></div>',
     en: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="en">' +

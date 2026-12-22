@@ -28,6 +28,10 @@ html[lang^="zh"] .fc-card::before{content:"AD・推薦"}
 .fc-desc b{color:#5A3E08}
 .fc-partner{margin:0 0 9px;padding:7px 9px;border-radius:10px;border:1px dashed #fdba74;background:#fffbeb;font-size:12.5px;line-height:1.55;color:#4A4433;word-break:keep-all;overflow-wrap:break-word}
 .fc-partner b{color:#5A3E08}
+/* 2026-12-22 — 육공사주(60saju.com) 제휴 실링크: 밝은 스토어 카드=진한 보라, 어두운 리더 카드=밝은 골드 */
+.fc-partner-link{color:#5b21b6 !important;font-weight:900;text-decoration:underline !important;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px;transition:background-color .15s ease,color .15s ease}
+.fc-partner-link:hover,.fc-partner-link:focus{color:#3b1580 !important;background:#ede9fe;text-decoration-thickness:3px}
+.fc-partner-link:focus-visible{outline:2px solid #5b21b6;outline-offset:2px}
 .fc-cta{
   display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border-radius:11px;
   background:linear-gradient(135deg,#12574A,#1B7A63);color:#FFFDF4 !important;font-weight:900;font-size:14px;line-height:1.3;
@@ -67,6 +71,9 @@ body.dark .fc-desc,[data-theme="dark"] .fc-desc,.fc-card--dark .fc-desc{color:#E
 body.dark .fc-desc b,[data-theme="dark"] .fc-desc b,.fc-card--dark .fc-desc b{color:#FFE29A}
 body.dark .fc-partner,[data-theme="dark"] .fc-partner,.fc-card--dark .fc-partner{color:#D6CBAE}
 body.dark .fc-partner b,[data-theme="dark"] .fc-partner b,.fc-card--dark .fc-partner b{color:#FFE29A}
+body.dark .fc-partner-link,[data-theme="dark"] .fc-partner-link,.fc-card--dark .fc-partner-link{color:#fcd34d !important}
+body.dark .fc-partner-link:hover,body.dark .fc-partner-link:focus,[data-theme="dark"] .fc-partner-link:hover,[data-theme="dark"] .fc-partner-link:focus,.fc-card--dark .fc-partner-link:hover,.fc-card--dark .fc-partner-link:focus{color:#fff3c4 !important;background:#4a351f}
+body.dark .fc-partner-link:focus-visible,[data-theme="dark"] .fc-partner-link:focus-visible,.fc-card--dark .fc-partner-link:focus-visible{outline:2px solid #fcd34d;outline-offset:2px}
 body.dark .fc-cta,[data-theme="dark"] .fc-cta,.fc-card--dark .fc-cta{
   background:linear-gradient(135deg,#1E7A65,#2A9C80);color:#06110E !important;
 }

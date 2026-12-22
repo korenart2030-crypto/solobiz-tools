@@ -1101,7 +1101,7 @@
       '</section>';
   }
   /* 2026-12-22 — 해외 승인 제휴 로테이션(회원 페이지 단독 실행용 · monetize.js 와 같은 풀·같은 localStorage 키를 씁니다)
-     · 풀: MONETIZE.globalAI.pool[lang] (CJ Affiliate 승인: NordVPN 40% · Corel 5~10%)
+     · 풀: MONETIZE.globalAI.pool[lang] (CJ Affiliate 승인: NordVPN 40% · Corel 5~10% · Rocket Languages 20%)
      · 페이지/방문마다 랜덤 1곳 · 클릭한 제휴(id)는 korenart_offer_done_v1 에 기록해 다음엔 다른 제휴 우선
      · "↻ 다른 미션 보기" (data-km-offer-rotate) → 같은 언어 풀에서 즉시 다음 제휴로 교체 */
   var OFFER_DONE_KEY = "korenart_offer_done_v1";
