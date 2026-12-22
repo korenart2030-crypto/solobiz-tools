@@ -1298,6 +1298,222 @@
         "currency": "usd",
         "price": 4.99
       }
+    },
+    "cert-accounting": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "AuPa6y",
+        "url": "https://www.groble.im/products/AuPa6y",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "cert-driver": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "s3Ti9R",
+        "url": "https://www.groble.im/products/s3Ti9R",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "cert-eip": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "3eD25d",
+        "url": "https://www.groble.im/products/3eD25d",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "cert-electrical": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "eXJhiv",
+        "url": "https://www.groble.im/products/eXJhiv",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "cert-khistory-1st": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "STRky5",
+        "url": "https://www.groble.im/products/STRky5",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "cert-realtor-all": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "RtrnzG",
+        "url": "https://www.groble.im/products/RtrnzG",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "healthy-meeting-guide": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "dpgQsY",
+        "url": "https://www.groble.im/products/dpgQsY",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "self-interior": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "h4pdft",
+        "url": "https://www.groble.im/products/h4pdft",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "senior-care": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "HRZPMr",
+        "url": "https://www.groble.im/products/HRZPMr",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "travel-bangkok-chiangmai": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "rCxU4q",
+        "url": "https://www.groble.im/products/rCxU4q",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "used-car-check": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "6dqSWn",
+        "url": "https://www.groble.im/products/6dqSWn",
+        "currency": "krw",
+        "price": 4900
+      }
+    },
+    "attraction-style": {
+      "ko": {
+        "provider": "groble",
+        "product_id": "95mBRh",
+        "url": "https://www.groble.im/products/95mBRh",
+        "currency": "krw",
+        "price": 2900
+      }
+    },
+    "bizcalc-kit": {
+      "en": {
+        "provider": "polar",
+        "product_id": "6ab80f98-7b3e-47b6-a12e-d34c63055a01",
+        "url": "https://buy.polar.sh/polar_cl_NIZSLCCEqaSjuOQOls3Dd9nqEujnHO2fKJRic0XxGvG",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "contract-check-kit": {
+      "en": {
+        "provider": "polar",
+        "product_id": "26f4b6e9-1071-48a9-a2be-298d544bfe6e",
+        "url": "https://buy.polar.sh/polar_cl_0v5TBg1gEtDfZ0XZy8MTxELXoPl7qp91HcRSK0xN7jk",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "prompt-workbench-kit": {
+      "en": {
+        "provider": "polar",
+        "product_id": "99abc530-0445-4d5a-ad52-5682a2e92c7f",
+        "url": "https://buy.polar.sh/polar_cl_D0a5hB0iemrpevhf8nKmTRq4t4ruU820obvYW1BkuX4",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "job-interview-kit": {
+      "en": {
+        "provider": "polar",
+        "product_id": "096a41cc-7bdc-411c-b16b-09b5299c0f08",
+        "url": "https://buy.polar.sh/polar_cl_9tKR2zB181uNla6GZZwQR9ENBueraWfubBhDf37agVO",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "client-ops-kit": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "1d4e9f3f-3c1f-4e4d-9d88-d2a25f39d7d7",
+        "url": "https://buy.polar.sh/polar_cl_yonog7G57OZPwiVRAM58HyiOEqxvbhrNRTp7b4KsTdm",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "content-seo-kit": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "29c95340-57b2-4717-b920-46278ab8e03f",
+        "url": "https://buy.polar.sh/polar_cl_NMvjKiYbTBQivEIkHrn6IcOptCiWyiGB6lh6m2CN3jO",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "creator-kit": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "737c2369-e66b-437f-8d7f-90a067ab4b10",
+        "url": "https://buy.polar.sh/polar_cl_dNlPem4FeMoktaYHCU3irvSIlirp4wjabUQxW2A3X3U",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "meeting-notes-kit": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "31a89b7b-9095-4026-b969-fe961e97cebb",
+        "url": "https://buy.polar.sh/polar_cl_Cs4DMceogj5J1DuTRZyfnEn4my3IKgqH3Arye1AeMgf",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "tw-deposit-defense": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "b10279d6-e376-421a-83d4-2f46c5103a0e",
+        "url": "https://buy.polar.sh/polar_cl_nGCWhcE0fHfhFgrgWzAVVTXhTv0mOL8wXYaIP2BZMSu",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-inheritance-3m": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "46428d71-ba22-4df1-ac27-a2b960b8930d",
+        "url": "https://buy.polar.sh/polar_cl_aDyZcUtqt9Ty0LleOw9YaClEkflovu6fjb6EU2EHzoL",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-campus-band-first-love-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "7d548ee0-f5cc-4f55-8fe9-a18bceaa1a9e",
+        "url": "https://buy.polar.sh/polar_cl_vWI5A1vgCqpZqm3vRK8vcSwPF8PYGtWzaiyb42iYZ1e",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "tw-nightmarket-chef-secret-recipe-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "be78ff41-87c3-44c1-9b25-fb0d1fab9df5",
+        "url": "https://buy.polar.sh/polar_cl_eEnT3SkAHjeAwJs45jHt5ozpYCOwhH0PtLkKW2uNKMQ",
+        "currency": "usd",
+        "price": 2.99
+      }
     }
   }
 }
