@@ -288,10 +288,60 @@
     if (isVip()) return t('vip');
     return t('badge', { N: n });
   }
-  /* read/ 리더처럼 master-frame 이 없는 페이지에 배지를 심는다 */
+  /* 🎫 배지 부착 — 2026-12-23 사용자 수정:
+     "🎫 N장 따라다니는 아이콘이 사라졌다 — 더보기 밑에 달기로 했잖아"
+     · 상단바(.topbar .grp)가 있는 리더류: 그 안에 인라인 배지(기존).
+     · 그 밖의 페이지(store·play·shop·community …): 떠다니는 .ktl-badge--float 를 딱 하나 만든다.
+       master-frame 인라인 배지(#mpf [data-ktl-badge])가 화면에 보이는 동안은 float 를 숨겨(중복 0)
+       그 배지가 스크롤로 화면 밖으로 나가면(rect.bottom <= 4) sticky '더보기' 바 바로 아래에 나타난다. */
+  var floatSyncFn = null;
   function injectReadBadge() {
-    if (document.getElementById('mpf')) return;   /* master-frame 이 있으면 그쪽이 배지 담당 */
-    if (document.querySelector('[data-ktl-badge]')) return;
+    var grp = document.querySelector('.topbar .grp');
+    if (grp) {
+      if (grp.querySelector('[data-ktl-badge]')) return;
+      var bi = makeBadge();
+      bi.classList.add('ktl-badge--inline');
+      grp.insertBefore(bi, grp.firstChild);
+      return;
+    }
+    if (document.querySelector('.ktl-badge--float')) return;
+    var b = makeBadge();
+    b.classList.add('ktl-badge--float');
+    document.body.appendChild(b);
+
+    function syncFloat() {
+      try {
+        if (!b.parentNode) return;
+        if (document.body.classList.contains('playing')) { b.classList.remove('is-on'); return; }
+        /* 인라인 배지(master-frame #mpf 등)가 화면에 보이면 숨김(중복 0) */
+        var els = document.querySelectorAll('[data-ktl-badge]:not(.ktl-badge--float)');
+        var inlineShown = false;
+        for (var i = 0; i < els.length; i++) {
+          var r = els[i].getBoundingClientRect ? els[i].getBoundingClientRect() : null;
+          if (r && r.width > 0 && r.height > 0 && r.bottom > 4) { inlineShown = true; break; }
+        }
+        if (inlineShown) b.classList.remove('is-on'); else b.classList.add('is-on');
+      } catch (e) {}
+    }
+    floatSyncFn = syncFloat;
+    syncFloat();
+    var flRaf = 0;
+    function onScroll() {
+      if (flRaf) return;
+      if (window.requestAnimationFrame) flRaf = window.requestAnimationFrame(function () { flRaf = 0; syncFloat(); });
+      else { flRaf = setTimeout(function () { flRaf = 0; syncFloat(); }, 60); }
+    }
+    try { window.addEventListener('scroll', onScroll, { passive: true }); } catch (e1) {}
+    try { window.addEventListener('resize', syncFloat); window.addEventListener('orientationchange', syncFloat); } catch (e2) {}
+    try { setTimeout(syncFloat, 60); setTimeout(syncFloat, 350); setTimeout(syncFloat, 900); setTimeout(syncFloat, 1800); } catch (e3) {}
+    /* master-frame 이 늦게 #mpf 인라인 배지를 심는 경우를 잡는 감시(8초 후 해제 — 이후엔 2.5초 refreshBadges 가 동기화) */
+    try {
+      var mo = new MutationObserver(function () { onScroll(); });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 8000);
+    } catch (e4) {}
+  }
+  function makeBadge() {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ktl-badge';
@@ -300,25 +350,7 @@
     b.setAttribute('aria-label', badgeText());
     b.textContent = badgeText();
     b.addEventListener('click', function (ev) { ev.preventDefault(); openModal(); });
-    var grp = document.querySelector('.topbar .grp');
-    if (grp) {
-      grp.insertBefore(b, grp.firstChild);
-      b.classList.add('ktl-badge--inline');
-    } else {
-      b.classList.add('ktl-badge--float');
-      document.body.appendChild(b);
-      /* 2026-12-23 #10 — master-frame 이 조금 늦게 인라인 헤더 배지를 심으면 중복 플로팅 배지를 즉시 제거 */
-      try {
-        var mo = new MutationObserver(function () {
-          if (document.getElementById('mpf') || document.querySelector('[data-ktl-badge]:not(.ktl-badge--float)')) {
-            if (b.parentNode) b.parentNode.removeChild(b);
-            mo.disconnect();
-          }
-        });
-        mo.observe(document.documentElement, { childList: true, subtree: true });
-        setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 8000);
-      } catch (e) {}
-    }
+    return b;
   }
   function bumpBadges() {
     try {
@@ -349,6 +381,7 @@
       for (var j = 0; j < kb.length; j++) kb[j].textContent = txt;
     } catch (e) {}
     if (bump) bumpBadges();
+    try { if (floatSyncFn) floatSyncFn(); } catch (eF) {}
     return txt;
   }
 
@@ -363,7 +396,8 @@
       '.topbar:has(.ktl-badge) .mz-homebtn{display:none!important}' +   /* 리더 상단바: 중복 홈 버튼 숨겨 390px 가로 넘침 0 유지 */
       '@media (max-width:430px){.ktl-badge--inline{padding:3px 6px;font-size:11.5px}}' +
       /* 2026-12-23 #10 — 🎫 배지는 sticky 헤더 + 분류 바 바로 아래에 붙어 빨간 '더보기' 버튼을 절대 가리지 않는다 */
-      '.ktl-badge--float{position:fixed;top:calc(var(--hdr, 60px) + var(--catnav-h, 0px) + 6px);right:8px;z-index:65;font-size:12px;padding:6px 9px}' +
+      '.ktl-badge--float{position:fixed;top:calc(var(--hdr, 60px) + var(--catnav-h, 0px) + 6px);right:8px;z-index:65;font-size:12px;padding:6px 9px;display:none}' +
+      '.ktl-badge--float.is-on{display:inline-flex}' +
       '.ktl-bump{animation:ktlBump .55s ease-out}' +
       '@keyframes ktlShimmer{0%{left:-60%}55%{left:120%}100%{left:120%}}' +
       '@keyframes ktlBump{0%{transform:scale(1)}35%{transform:scale(1.22)}70%{transform:scale(.96)}100%{transform:scale(1)}}' +
