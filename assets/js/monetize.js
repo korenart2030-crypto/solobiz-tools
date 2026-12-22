@@ -1228,19 +1228,10 @@
     }
     setTimeout(armMidAd, 0);
   }
-  /* 2026-12-20 05:31 — 무료 구간 모든 광고 블록·하단 공유 영역에 '내 추천 링크 복사하기'
-     (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) */
-  function appendReferralSlot(host) {
-    if (!host) return;
-    var s = document.createElement("div");
-    s.className = "km-refslot";
-    s.setAttribute("data-km-refslot", "1");
-    host.appendChild(s);
-    try {
-      if (window.KorenartMember && typeof window.KorenartMember.fillReferralBlocks === "function") window.KorenartMember.fillReferralBlocks();
-    } catch (e) {}
-  }
-  /* 2026-12-20 05:39 황금 비율 — 중간 본문에는 슬림 AdSense + 제휴 + 추천링크 복사만.
+  /* 2026-12-22 — 중복 추천 링크 바 전수 제거: 광고 블록(.mz-adslot)·중간 블록(.mz-midblock)에
+     '내 추천 링크 복사하기'(km-refslot)를 따로 꽂지 않는다. 페이지당 추천 카드는 member.fn1.js 의
+     단일 독립 카드(#km-share-end, +1장·+10장 혜택 헤드라인 포함) 하나만 둔다(광고 박스와 완전 분리). */
+  /* 2026-12-20 05:39 황금 비율 — 중간 본문에는 슬림 AdSense(광고 박스)만.
      피클 파란 배너는 페이지 상단 1개(+ 잠금 창 안내)로 일원화. */
   function makeMidBlock(kind) {
     var box = text("div", "mz-midblock" + (kind ? " mz-midblock--" + kind : ""));
@@ -1248,7 +1239,6 @@
     var ad = document.createElement("div");
     box.appendChild(ad);
     mountMidAd(ad);
-    try { appendReferralSlot(box); } catch (e) {}
     return box;
   }
   function isStoreCatalogPage() {
@@ -3467,9 +3457,9 @@
     if (!host) return;
     host.style.display = "";
     while (host.firstChild) host.removeChild(host.firstChild);
-    /* 2026-12-22 — 광고 박스와 행동 버튼 분리: 호스트(.mz-adslot) 안에
-       ① AdSense + ② 제휴 도구를 담은 광고 박스(.mz-freead.mz-freead--triple, AD 뱃지·주황 테두리)를 두고,
-       ③ '🔗 내 추천 링크 복사하기' 버튼(.km-refslot)은 그 박스 밖·바로 아래에 둔다(광고로 오인 방지). */
+    /* 2026-12-22 — 호스트(.mz-adslot) 안에는 ① AdSense + ② 제휴 도구를 담은 광고 박스(.mz-freead.mz-freead--triple,
+       AD 뱃지·주황 테두리)만 둔다. '내 추천 링크 복사하기' 바는 광고마다 따로 붙이지 않고(중복 제거),
+       member.fn1.js 의 단일 독립 추천 카드(#km-share-end) 하나만 광고 박스 바깥에 둔다. */
     host.className = ((host.className || "").replace(/\s*mz-freead--triple/g, "").replace(/\bmz-freead\b/g, "").replace(/\bmz-adslot\b/g, "") + " mz-adslot").replace(/^\s+/, "").replace(/\s+/g, " ");
     host.setAttribute("data-mz-state", "loading");
     var fbox = text("div", "mz-freead mz-freead--triple");
@@ -3485,8 +3475,6 @@
       try { am = affMiniFor(); } catch (e) { am = null; }
       if (am) fbox.appendChild(am);
     }
-    /* ③ 내 추천 링크 복사하기 (로그인: 내 추천 링크 복사 / 비로그인: 이메일 등록·로그인 모달) — 광고 박스 바깥·바로 아래 */
-    try { appendReferralSlot(host); } catch (e) {}
   }
 
   /* 2026-12-20 05:39 황금 비율 — 장 넘김(toggle) 리더 전용 광고 관리자.

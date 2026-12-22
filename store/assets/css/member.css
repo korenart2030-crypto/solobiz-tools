@@ -265,6 +265,10 @@
 /* 무료 책·열람권으로 연 책 리더 하단 친구 초대 공유 블록 */
 .km-share-end{max-width:720px;margin:22px auto 16px;padding:16px 14px;border:1.5px solid #E7C99A;border-radius:16px;background:#FFF8E6;text-align:center}
 .km-share-end__t{margin:0 0 10px;font-size:15px;font-weight:900;line-height:1.4;color:#6B4A0B;word-break:keep-all}
+/* 2026-12-22 — 추천 링크 복사 바 위 +1장·+10장 혜택 헤드라인(4개국 통일) */
+.km-ref-headline{margin:0 0 8px;font-size:14.5px;font-weight:900;line-height:1.45;color:#6B4A0B;text-align:center;word-break:keep-all}
+.km-inline-share .km-ref-headline,.km-pd .km-ref-headline{margin:10px 0 4px;font-size:13px;color:#7A4E0C}
+#mz-gate-invite-share .km-ref-headline{margin:0 0 6px;font-size:13px;color:#7A4E0C}
 .km-share-end .km-vshare{margin:0;border:0;background:transparent;padding:0}
 .km-refslot{margin:10px 0 0}
 .km-nav-bar{display:flex;justify-content:flex-end;align-items:center;gap:6px;max-width:820px;width:100%;margin:6px auto 0;padding:0 10px;box-sizing:border-box;flex-wrap:wrap}

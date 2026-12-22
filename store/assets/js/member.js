@@ -474,7 +474,7 @@
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
     credit_breakdown: { ko: "보유 열람권 합계 {T}장 = 회원 열람권 {S}장 + 보너스 {B}장", en: "Total free credits: {T} = member credits {S} + bonus {B}", ja: "無料閲覧券 合計 {T}枚 = 会員閲覧券 {S}枚 + ボーナス {B}枚", zh: "免費閱覽券合計 {T} 張 = 會員閱覽券 {S} 張 + 獎勵 {B} 張" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
-    free_reader_share_title: { ko: "💌 같이 보면 좋을 친구에게 카톡·라인으로 전하기만 해도 책 1권 무료 (누를 때마다 계속)! 친구가 이메일 등록하면 10권 더!", en: "💌 Send it to a friend on WhatsApp · LINE → 1 free book each time! When they sign up by email, 10 more!", ja: "💌 一緒に読みたい友だちに LINE・カカオトークで送るだけで1冊ふえます（何度でも）！友だちがメール登録するとさらに10冊！", zh: "💌 把連結傳給朋友（LINE、WhatsApp 都可以）就多 1 本（每傳一次都算）！朋友完成信箱註冊再送 10 本！" },
+    free_reader_share_title: { ko: "💌 친구에게 전하기만 해도 +1장 · 친구가 이메일 등록하면 +10장!", en: "💌 Share with a friend for +1 free book · +10 more when they sign up!", ja: "💌 友だちに送るだけで+1冊無料 · 友だちがメール登録するとさらに+10冊！", zh: "💌 傳給朋友就多+1本免費書 · 朋友完成信箱註冊再送+10本！" },
     no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일을 등록하면 바로 1장이 지급되고, 공유 버튼으로 친구에게 전하면 바로 1장, 친구가 이메일 등록하면 10장 더!", en: "No free credits yet. Sign up with email to get 1 instantly, or share your invite link with the buttons → 1 free book right away, and 10 more when your friend signs up with email!", ja: "無料閲覧券はまだありません。メール登録ですぐ1枚、シェアボタンで友だちに送るとすぐ1枚、友だちがメール登録するとさらに10枚！", zh: "還沒有免費閱覽券。信箱註冊立刻 +1 張，或用分享按鈕傳給朋友立刻 +1 張，朋友完成信箱註冊再 +10 張！" }
   };
   function cx(key, lang) {
@@ -879,6 +879,20 @@
     en: ["wa", "sms", "x"],
     zh: ["line", "sms", "wa"]
   };
+  /* 2026-12-22 — 남아 있는 모든 추천 링크 복사 바 위에 붙는 혜택 헤드라인(+1장 · +10장) — 4개국 통일 문구 */
+  var REF_HEADLINE = {
+    ko: "💌 친구에게 전하기만 해도 +1장 · 친구가 이메일 등록하면 +10장!",
+    en: "💌 Share with a friend for +1 free book · +10 more when they sign up!",
+    ja: "💌 友だちに送るだけで+1冊無料 · 友だちがメール登録するとさらに+10冊！",
+    zh: "💌 傳給朋友就多+1本免費書 · 朋友完成信箱註冊再送+10本！"
+  };
+  function refHeadlineText(lang) {
+    lang = normalizeGateLang(lang || htmlLang());
+    return REF_HEADLINE[lang] || REF_HEADLINE.ko;
+  }
+  function refHeadlineHtml(lang) {
+    return '<p class="km-ref-headline" data-km-ref-headline="1">' + esc(refHeadlineText(lang)) + "</p>";
+  }
   function gateInviteShareHtml(lang, code, link, text) {
     if (!link) return "";
     var enc = encodeURIComponent;
@@ -948,7 +962,7 @@
     var lang = normalizeGateLang(htmlLang());
     $$("[data-km-refslot]").forEach(function (el) {
       try { liftReferralSlot(el); } catch (e) {}
-      el.innerHTML = referralBlockHtml(lang);
+      el.innerHTML = refHeadlineHtml(lang) + referralBlockHtml(lang);
     });
   }
 
@@ -1225,6 +1239,7 @@
     var stext = m.referral_share_text || String(ui.share_text || "").replace("{link}", link);
     /* 2026-12-20 03:49 지시 — 추천 코드 박스 제거. 내 초대 링크 + [링크 복사·메신저·문자(SMS)] 버튼만. */
     return '<div class="km-both-box km-both-box--card"><b>' + esc(cx("both_title", lang)) + "</b><span>" + esc(cx("both_body", lang)) + "</span></div>" +
+      refHeadlineHtml(lang) +
       gateInviteShareHtml(lang, "", link, stext) +
       '<p class="km-note">' + esc(ui.referral_explain || "") + "</p>";
   }
@@ -2494,9 +2509,10 @@
     sec.id = "km-uxhub"; sec.className = "km-uxhub km-uxhub--simple";
     sec.setAttribute("aria-label", t.aria);
     var logged = isLoggedIn() && state.member && state.member.referral_link;
-    var shareBtn = logged
+    /* 2026-12-22 — 페이지에 단일 추천 카드(#km-share-end)가 있으면 여기의 공유 버튼은 숨겨 복사 바를 1개로 통일 */
+    var shareBtn = document.getElementById("km-share-end") ? "" : (logged
       ? '<button type="button" class="km-uxhub__share" data-km-act="shset" data-km-kind="share" data-km-lang="' + esc(lang) + '" data-km-url="' + esc(state.member.referral_link) + '" data-km-text="' + esc(state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link)) + '">' + esc(t.share) + '</button>'
-      : '<button type="button" class="km-uxhub__share" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(t.share) + '</button>';
+      : '<button type="button" class="km-uxhub__share" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(t.share) + '</button>');
     var ready = readingRewardReady();
     var status = '<p class="km-uxhub__status ' + (ready ? 'is-ready' : 'is-wait') + '">' + esc(ready ? mt.ready : mt.pending) + '</p>' +
       (missionEmailDone() ? missionChecklistHtml(lang) : '');
@@ -2543,7 +2559,7 @@
       box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
         '<p class="km-pd__line">' + esc(ui.reader_unlocked || "") + "</p>" +
         '<div class="km-pd__btns"><a class="km-btn km-btn--green km-btn--claim" href="/read/' + esc(pi.slug) + '/">' + esc(x("open_book", lang)) + "</a></div>" +
-        (isLoggedIn() ? viralShareHtml(lang, m0.referral_link, m0.referral_share_text || String(ui.share_text || "").replace("{link}", m0.referral_link || ""), { compact: true }) : "");
+        (isLoggedIn() && !document.getElementById("km-share-end") ? refHeadlineHtml(lang) + viralShareHtml(lang, m0.referral_link, m0.referral_share_text || String(ui.share_text || "").replace("{link}", m0.referral_link || ""), { compact: true }) : "");
       return;
     }
     var h = "";
@@ -2562,7 +2578,7 @@
         h += '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>";
         h += '<p class="km-pd__state">' + esc(cx("no_credits_hint2", lang)) + "</p>";
       }
-      h += viralShareHtml(lang, mlink, mtext);
+      if (!document.getElementById("km-share-end")) h += refHeadlineHtml(lang) + viralShareHtml(lang, mlink, mtext);
     } else {
       h += '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>" +
         '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>";
@@ -2570,7 +2586,8 @@
         '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(pi.slug) + '">' + esc(T(lang).signup_cta || ui.signup_cta || "") + "</button>" +
         '<button type="button" class="km-btn km-btn--ghost" data-km-act="find">' + esc(ui.reader_find || "") + "</button></div>";
       h += keepCreditsHintHtml(lang);
-      h += guestInviteShareHtml(lang);
+      /* 2026-12-22 — 페이지에 단일 추천 카드(#km-share-end)가 있으면 여기의 복사 바는 중복이므로 생략 */
+      if (!document.getElementById("km-share-end")) { h += refHeadlineHtml(lang); h += guestInviteShareHtml(lang); }
     }
     h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
     box.innerHTML = h;
@@ -2612,11 +2629,11 @@
     if (isLoggedIn() && mm.referral_link) {
       var stx = mm.referral_share_text || String(ui.share_text || "").replace("{link}", mm.referral_link);
       var icode = mm.referral_code || (String(mm.referral_link).match(/[?&]ref=([^&#]+)/) || [])[1] || "";
-      if (invShare) invShare.innerHTML = gateInviteShareHtml(lang, icode, mm.referral_link, stx);
+      if (invShare) invShare.innerHTML = refHeadlineHtml(lang) + gateInviteShareHtml(lang, icode, mm.referral_link, stx);
       if (guestHint) guestHint.style.display = "none";
     } else {
       /* 이메일 등록 전 — 3단계 사용법 + 같은 [🔗 내 추천 링크 복사하기] 버튼(누르면 이메일 등록/로그인 모달) */
-      if (invShare) invShare.innerHTML = keepCreditsHintHtml(lang) + guestInviteShareHtml(lang);
+      if (invShare) invShare.innerHTML = keepCreditsHintHtml(lang) + refHeadlineHtml(lang) + guestInviteShareHtml(lang);
       if (guestHint) guestHint.style.display = "none";
     }
     renderGateCreditCta();
@@ -2672,16 +2689,17 @@
           btn.textContent = nfmt(cx("claim_book_btn", lang), credits);
           box.insertBefore(btn, box.firstChild);
         }
-        if (state.member.referral_link) {
+        /* 2026-12-22 — 페이지에 단일 추천 카드(#km-share-end)가 이미 있으면 인라인 관문에 같은 복사 바를 또 넣지 않는다 */
+        if (state.member.referral_link && !document.getElementById("km-share-end")) {
           var wrap = document.createElement("div");
           wrap.className = "km-inline-share";
-          wrap.innerHTML = viralShareHtml(lang, state.member.referral_link, state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link), { compact: true });
+          wrap.innerHTML = refHeadlineHtml(lang) + viralShareHtml(lang, state.member.referral_link, state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link), { compact: true });
           box.appendChild(wrap);
         }
-      } else {
+      } else if (!document.getElementById("km-share-end")) {
         var gw = document.createElement("div");
         gw.className = "km-inline-share";
-        gw.innerHTML = keepCreditsHintHtml(lang) + guestInviteShareHtml(lang);
+        gw.innerHTML = keepCreditsHintHtml(lang) + refHeadlineHtml(lang) + guestInviteShareHtml(lang);
         box.appendChild(gw);
       }
     });
@@ -2701,11 +2719,14 @@
     } catch (e) { return false; }
   }
   function mountReaderShare(pi) {
-    var old = document.getElementById("km-share-end");
+    /* 2026-12-22 — 중복 추천 링크 바 전수 제거: 페이지당 추천 카드(#km-share-end)는 딱 1개만 둔다 */
+    var all = $$("#km-share-end, .km-share-end");
+    var old = all.length ? all[0] : null;
+    for (var di = 1; di < all.length; di++) { if (all[di].parentNode) all[di].parentNode.removeChild(all[di]); }
     if (pi && pi.type === "member") { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
     if (isPaidUnlockedReader()) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
     var lang = normalizeGateLang(htmlLang());
-    var html = '<h3 class="km-share-end__t">' + esc(cx("free_reader_share_title", lang)) + "</h3>" + keepCreditsHintHtml(lang) + referralBlockHtml(lang);
+    var html = '<h3 class="km-share-end__t" data-km-ref-headline="1">' + esc(cx("free_reader_share_title", lang)) + "</h3>" + keepCreditsHintHtml(lang) + referralBlockHtml(lang);
     if (old) { old.innerHTML = html; old.setAttribute("aria-label", cx("free_reader_share_title", lang)); return; }
     var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
     var sec = document.createElement("section");
