@@ -892,7 +892,7 @@
       }
     }
     function shareRef() {
-      var url = 'https://korenart.kr/play/' + (KP.lang || 'de') + '/?ref=friend';
+      var url = location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=friend';
       var text = t('gateM2ShareText');
       try {
         if (navigator.share) { navigator.share({ title: 'gameok.net', text: text, url: url }).catch(function () {}); }
