@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,follow">
+<title>KORENART COMMUNITY — select language</title>
+<script>
+(function(){try{
+var ua=navigator.userAgent||"";
+if(/(googlebot|bingbot|yandex|duckduckbot|baiduspider|applebot|bot|crawler|spider|curl\/|wget\/|python-requests|headlesschrome)/i.test(ua))return;
+var q=new URLSearchParams(location.search),t=(q.get("lang")||"").toLowerCase(),m=/^(ko|kr)/.test(t)?"ko":/^(ja|jp)/.test(t)?"ja":/^(zh|tw|hk)/.test(t)?"zh":/^de/.test(t)?"de":/^fr/.test(t)?"fr":/^es/.test(t)?"es":/^en/.test(t)?"en":"";
+if(!m){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!m;i++){var l=String(ls[i]||"").toLowerCase();if(/^ko/.test(l))m="ko";else if(/^ja/.test(l))m="ja";else if(/^zh/.test(l))m="zh";else if(/^de/.test(l))m="de";else if(/^fr/.test(l))m="fr";else if(/^es/.test(l))m="es";else if(/^en/.test(l))m="en";}}
+if(!m){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}if(tz==="Asia/Seoul")m="ko";else if(tz==="Asia/Tokyo")m="ja";else if(tz==="Asia/Taipei"||tz==="Asia/Hong_Kong")m="zh";else if(tz==="Europe/Berlin")m="de";else if(tz==="Europe/Paris")m="fr";else if(tz==="Europe/Madrid")m="es";}
+if(m)location.replace(m+"/");
+}catch(e){}})();
+</script>
+</head>
+<body>
+<h1>KORENART COMMUNITY</h1>
+<ul>
+<li><a href="ko/" hreflang="ko">Korean — KORENART Community</a></li>
+<li><a href="en/" hreflang="en">English — KORENART Community</a></li>
+<li><a href="ja/" hreflang="ja">Japanese — KORENART Community</a></li>
+<li><a href="zh/" hreflang="zh-Hant">Traditional Chinese — KORENART Community</a></li>
+<li><a href="de/" hreflang="de">German — KORENART Community</a></li>
+<li><a href="fr/" hreflang="fr">French — KORENART Community</a></li>
+<li><a href="es/" hreflang="es">Spanish — KORENART Community</a></li>
+</ul>
+</body>
+</html>

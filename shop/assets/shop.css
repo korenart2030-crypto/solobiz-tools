@@ -353,3 +353,17 @@ body.lang-zh .sh-disc__pending{color:#a92c14}
 @media print{
   .topbar,.sh-ad,.sh-hero__chips,.sh-quick,.sh-foryou__clear{display:none!important}
 }
+
+/* ---------- quick action chips (2026-12-23 · cart / orders / my page) ---------- */
+.sh-qlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.sh-qlink{
+  flex:1 1 0;min-width:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 12px;border-radius:999px;
+  background:#fff;color:#141922;border:1px solid var(--line);
+  text-decoration:none;font-size:13px;font-weight:900;line-height:1.2;
+  white-space:nowrap;box-shadow:0 8px 18px -14px rgba(0,0,0,.45);
+}
+.sh-qlink:hover{border-color:var(--accent);color:var(--accent-deep)}
+.sh-qlink__ico{font-size:15px;line-height:1}
+@media (max-width:430px){.sh-qlink{padding:9px 8px;font-size:12px;gap:4px}.sh-qlink__ico{font-size:14px}}
