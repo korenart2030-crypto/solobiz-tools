@@ -1188,7 +1188,7 @@ table.src-tbl a:hover{text-decoration:underline}
   function renderRevNotes() {
     var box = $("revNotes"); if (!box) return;
     box.innerHTML =
-      '<p class="formula">• <b>실측</b>은 Worker <code>/api/admin/stats</code>가 D1 <code>members</code> 테이블의 <code>sub_status</code>·<code>sub_source</code>·<code>sub_plan</code>·<code>lang</code>을 집계한 값입니다. 월 구독 / 연 구독 분리는 활성 회원의 <code>sub_plan</code>(그로블·Polar 상품명)에 연간·연 구독·annual·yearly·12개월 이 있으면 연 구독, 월·월간·monthly가 있으면 월 구독, 둘 다 없으면 기타로 나눈 값입니다. 그로블 결제는 <code>/api/webhook/groble</code>, Polar·Creem 결제는 <code>/api/webhook/polar</code>·<code>/api/webhook/creem</code> 웹훅이 회원 상태를 갱신합니다. 구독률 = 활성 구독자 ÷ 전체 이메일 회원.</p>' +
+      '<p class="formula">• <b>실측</b>은 Worker <code>/api/admin/stats</code>가 D1 <code>members</code> 테이블의 <code>sub_status</code>·<code>sub_source</code>·<code>sub_plan</code>·<code>lang</code>을 집계한 값입니다. 월 구독 / 연 구독 분리는 활성 회원의 <code>sub_plan</code>(그로블·Polar 상품명)에 연간·연 구독·annual·yearly·12개월이 있으면 연 구독, 월·월간·monthly가 있으면 월 구독, 기간 표기가 없는 무광고 구독 상품(그로블 기본 월 구독)은 월 구독, 그 외는 기타로 나눈 값입니다. 그로블 결제는 <code>/api/webhook/groble</code>, Polar·Creem 결제는 <code>/api/webhook/polar</code>·<code>/api/webhook/creem</code> 웹훅이 회원 상태를 갱신합니다. 구독률 = 활성 구독자 ÷ 전체 이메일 회원.</p>' +
       '<p class="formula">• <b>추정</b>은 직접 연동 전 가정입니다 — 광고: 유효 노출 1,000회당 ₩' + fmtNum(EST.adRpmKrw) + ' · 제휴: 클릭당 ₩' + fmtNum(EST.affPerClickKrw) + ' · 도서: 구매 클릭 × 전환 ' + EST.bookConvPct + '% × 평균 ₩' + fmtNum(EST.bookPriceKrw) + '. 실제 입금액은 각 플랫폼 대시보드(수익원·정산 총괄표 탭 참고)에서 확인하세요.</p>' +
       '<p class="formula">• 참고 환율: 1 USD = ₩' + fmtNum(FX.usdKrw) + ' · 100 JPY = ₩' + fmtNum(Math.round(FX.jpyKrw * 100)) + '. 표시용 환산이며 실제 정산 환율과 다릅니다.</p>';
   }
