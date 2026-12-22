@@ -19,8 +19,14 @@
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
 
   var K_NYANG = 'knplay_nyang_v2', K_OLD = 'knplay_nyang_v1';
-  var STARTER = 1000;     /* 첫 방문 지급 = 1,000만 냥 (큰판에서 바로 10~20판 체험) */
-  var PASS_UNITS = 1000;  /* 열람권 1장 → 1,000만 냥 */
+  var STARTER = 1000;     /* 첫 방문 지급 = 1,000만 냥 (골든 이코노미 2026-12-23 유지) */
+  var PASS_UNITS = 1000;  /* 열람권 1장 → 1,000만 냥 (유지) */
+  var DAILY_CHECKIN = 300;      /* 2026-12-23 골든 이코노미 — 하루 1회 출석 게임머니 +300 (열람권 아님!) */
+  var VIP_REFILL = 500;         /* VIP: 3시간마다 +500 자동 충전 */
+  var VIP_PERIOD = 3 * 60 * 60 * 1000;
+  var VIP_CAP = 2000;           /* VIP 최대 보유 2,000 */
+  var VIP_SHARE = 500;          /* VIP '친구에게 나눠 주기' → 게임머니 +500 (열람권 아님!) */
+  function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); } catch (e) { return ''; } }
 
   /* 언어별 게임머니 표기 — ko 냥 · en Coins · ja 両 · zh 金幣 · de Münzen · fr Pièces · es Monedas */
   var CUR = {
@@ -78,13 +84,75 @@
 
     function ensure() {
       var o = load();
-      if (!o.init) { o.init = true; o.bal = STARTER; save(o); refresh(); return { granted: true, bal: o.bal }; }
+      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); return { granted: true, bal: o.bal }; }
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
     function setBal(n) { var o = load(); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire(); return o.bal; }
     function add(n) { return setBal(bal() + Math.round(num(n))); }
     function sub(n) { return setBal(bal() - Math.round(num(n))); }
+
+    /* ---------- 2026-12-23 골든 이코노미 — 일일 출석 +300 · VIP 3시간 +500(최대 2,000) · VIP 나눠주기 +500 ---------- */
+    var VIP_SHARE_DAILY = 2;   /* VIP '친구에게 나눠 주기' 하루 최대 2회 (+500만 냥 × 2 = 최대 +1,000만 냥/일) */
+    function dailyCheckin() {
+      if (appMode()) return 0;
+      if (isVip()) return 0;
+      ensure();
+      var o = load(), td = todayStr();
+      if (o.lastDaily === td) return 0;
+      /* 안티 루프홀: 첫 방문일(Day 1)에는 스타터 1,000만 냥만 — +300 출석 보너스는 Day 2부터 */
+      if (o.starterDay === td) { o.lastDaily = td; save(o); return 0; }
+      o.lastDaily = td;
+      o.bal = Math.max(0, Math.round(num(o.bal) + DAILY_CHECKIN));
+      save(o); fire();
+      try { KP.toast(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN) })); } catch (e) {}
+      try { if (KP.track) KP.track('nyang_daily_checkin', { units: DAILY_CHECKIN, bal: o.bal, lang: KP.lang }); } catch (e2) {}
+      return DAILY_CHECKIN;
+    }
+    function vipRefill() {
+      if (appMode() || !isVip()) return 0;
+      ensure();
+      var o = load(), now = Date.now();
+      if (!o.vipAt) { o.vipAt = now; save(o); return 0; }
+      var added = 0, ticks = 0;
+      while ((now - num(o.vipAt)) >= VIP_PERIOD && o.bal < VIP_CAP && ticks < 24) {
+        var give = Math.min(VIP_REFILL, VIP_CAP - num(o.bal));
+        o.bal = Math.max(0, Math.round(num(o.bal) + give));
+        added += give; o.vipAt = num(o.vipAt) + VIP_PERIOD; ticks++;
+      }
+      if (ticks > 0) {
+        save(o); fire();
+        try { KP.toast(KP.t('vipRefill', { n: fmt(added), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
+        try { if (KP.track) KP.track('vip_refill', { units: added, bal: o.bal, lang: KP.lang }); } catch (e2) {}
+      }
+      return added;
+    }
+    function vipNextMs() {
+      var o = load(); var now = Date.now();
+      var at = num(o.vipAt) || now;
+      return Math.max(0, at + VIP_PERIOD - now);
+    }
+    function vipShareLeftToday() {
+      var o = load(), vs = o.vipShare;
+      if (!vs || vs.d !== todayStr()) return VIP_SHARE_DAILY;
+      return Math.max(0, VIP_SHARE_DAILY - (Number(vs.n) || 0));
+    }
+    function vipShareBonus() {
+      if (appMode() || !isVip()) return 0;
+      ensure();
+      var o = load(), td = todayStr();
+      var vs = (o.vipShare && o.vipShare.d === td) ? o.vipShare : { d: td, n: 0 };
+      if ((Number(vs.n) || 0) >= VIP_SHARE_DAILY) { try { KP.toast(KP.t('vipShareLimit')); } catch (e0) {} return 0; }
+      var room = VIP_CAP - num(o.bal);
+      if (room <= 0) { try { KP.toast(KP.t('vipCapReached')); } catch (e) {} return 0; }
+      var give = Math.min(VIP_SHARE, room);
+      o.bal = Math.max(0, Math.round(num(o.bal) + give));
+      vs.n = (Number(vs.n) || 0) + 1; o.vipShare = vs;
+      save(o); fire();
+      try { KP.toast(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
+      try { if (KP.track) KP.track('vip_share_bonus', { units: give, bal: o.bal, left: VIP_SHARE_DAILY - vs.n, lang: KP.lang }); } catch (e3) {}
+      return give;
+    }
 
     function fmt(n) {
       var v = Math.round(num(n));
@@ -200,17 +268,30 @@
     function funnelCard() {
       var host = KP.h('div', { class: 'nyfunnel', 'data-nyang-funnel': '1', role: 'region' });
       var lastSig = '', timer = null, built = false;
+      function tt(k, fb) { try { if (window.KTlLoop && KTlLoop.t) { var v = KTlLoop.t(k); if (v && v !== k) return v; } } catch (e) {} return fb || ''; }
+      function shareLeft() { try { if (window.KTlLoop && KTlLoop.shareLeftToday) return KTlLoop.shareLeftToday(); } catch (e) {} return 2; }
+      function sigOf(st) { return st.step + '|' + tickets() + '|' + shareLeft() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm'); }
+      function doShareClick() {
+        markNeedCharge();
+        try {
+          if (window.KTlLoop && KTlLoop.share) KTlLoop.share();
+          else { var link = inviteLink(); KP.copyText(KP.t('tkFunnelShareText') + ' ' + link, function () { KP.toast(KP.t('tkFunnelCopyDone')); }); }
+        } catch (e) {}
+        try { build(); } catch (e2) {}
+      }
       function build() {
         var st = funnelState(), tks = tickets();
-        lastSig = st.step + '|' + tks;
+        lastSig = sigOf(st);
         built = true;
         KP.clear(host);
         host.setAttribute('data-funnel-step', String(st.step));
-        if (tks >= 1) { host.hidden = true; try { host.style.display = 'none'; } catch (e0) {} host.setAttribute('data-funnel-hidden', '1'); return; }
+        /* VIP(무광고 구독) 또는 열람권 보유 시 펀널 숨김 — 완료 항목 전면 숨김 순차 펀널 */
+        if (isVip() || tks >= 1) { host.hidden = true; try { host.style.display = 'none'; } catch (e0) {} host.setAttribute('data-funnel-hidden', '1'); return; }
         host.hidden = false; try { host.style.display = ''; } catch (e1) {}
         host.removeAttribute('data-funnel-hidden');
         host.appendChild(KP.h('b', { class: 'nyfunnel__h', text: '🎫 ' + KP.t('tkFunnelHeading') }));
-        if (st.step === 1) {
+        /* ① 이메일 등록(+1장) — 미등록일 때만 */
+        if (!st.loggedIn) {
           host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelEmailTitle') }));
           host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelEmailSub') }));
           var eb = KP.h('button', { class: 'btn btn--gold nyfunnel__btn', type: 'button', 'data-nyang-funnel-email': '1', text: KP.t('tkFunnelEmailBtn') });
@@ -219,37 +300,34 @@
             try { if (KP.gate && KP.gate.openEmailSignup) KP.gate.openEmailSignup(function () { setTimeout(function () { try { build(); refresh(); } catch (e) {} }, 80); }); } catch (e) {}
           });
           host.appendChild(eb);
-        } else if (st.step === 2) {
+        }
+        /* ② 무료 미션(+5장) — 미완료일 때만 */
+        if (!st.missionDone) {
           host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelMissionTitle') }));
           host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelMissionSub') }));
           var offer = st.offer || { url: '#', partner: 'AI', id: 'ai' };
-          var mb = KP.h('a', { class: 'btn btn--gold nyfunnel__btn', 'data-nyang-funnel-mission': '1', href: offer.url || '#', target: '_blank', rel: 'sponsored noopener noreferrer' }, KP.t('tkFunnelMissionBtn', { partner: offer.partner || 'AI' }));
-          mb.addEventListener('click', function () {
-            markNeedCharge();
-            try { if (KP.gate && KP.gate.noteMissionClick) KP.gate.noteMissionClick(offer); } catch (e) {}
-          });
+          var mb = KP.h('a', { class: 'btn ' + (st.loggedIn ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', 'data-nyang-funnel-mission': '1', href: offer.url || '#', target: '_blank', rel: 'sponsored noopener noreferrer' }, KP.t('tkFunnelMissionBtn', { partner: offer.partner || 'AI' }));
+          mb.addEventListener('click', function () { markNeedCharge(); try { if (KP.gate && KP.gate.noteMissionClick) KP.gate.noteMissionClick(offer); } catch (e) {} });
           host.appendChild(mb);
-        } else {
-          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelShareTitle') }));
-          host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelShareSub') }));
-          var link = inviteLink(), shareText = KP.t('tkFunnelShareText');
-          var cbtn = KP.h('button', { class: 'btn btn--gold nyfunnel__btn', type: 'button', 'data-nyang-funnel-copy': '1', text: KP.t('tkFunnelCopy') });
-          cbtn.addEventListener('click', function () {
-            markNeedCharge();
-            try { KP.copyText(shareText + ' ' + link, function () { KP.toast(KP.t('tkFunnelCopyDone')); }); } catch (e) { try { KP.toast(KP.t('tkFunnelCopyDone')); } catch (e2) {} }
-            try { if (KP.track) KP.track('share_click', { kind: 'copy', from: 'funnel' }); } catch (e3) {}
-          });
-          host.appendChild(cbtn);
-          try {
-            if (KP.shareBar) host.appendChild(KP.shareBar({ link: link, text: shareText, ui: { shareCopy: KP.t('shareCopy'), shareGo: KP.t('shareGo'), shareSms: KP.t('shareSms'), shareKakao: KP.t('shareKakao'), shareLine: KP.t('shareLine'), shareWa: KP.t('shareWa'), shareX: KP.t('shareX'), copied: KP.t('copied') } }));
-          } catch (eS) {}
         }
+        /* ③ 친구 초대 — 링크 전하기 +1장(하루 최대 2장) · 친구 가입 시 +3장 */
+        host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: tt('shareT', KP.t('tkFunnelShareTitle')) }));
+        host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: tt('shareS', KP.t('tkFunnelShareSub')) }));
+        var left = shareLeft();
+        var cbtn = KP.h('button', { class: 'btn ' + ((st.loggedIn && st.missionDone) ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', type: 'button', 'data-nyang-funnel-copy': '1', disabled: left <= 0 ? true : null,
+          text: left <= 0 ? tt('shareCap', KP.t('tkFunnelShareTitle')) : KP.t('tkFunnelCopy') });
+        cbtn.addEventListener('click', doShareClick);
+        host.appendChild(cbtn);
+        /* ④ 무광고 구독 */
+        try {
+          host.appendChild(KP.h('a', { class: 'btn btn--vip nyfunnel__btn', 'data-nyang-funnel-sub': '1', href: subUrl(), target: '_blank', rel: 'noopener' }, tt('subB', KP.t('vipGo'))));
+        } catch (eS) {}
       }
       build();
       timer = setInterval(function () {
         if (!document.body.contains(host)) { clearInterval(timer); timer = null; return; }
         var st = funnelState();
-        var sig = st.step + '|' + tickets();
+        var sig = sigOf(st);
         if (sig !== lastSig || !built) build();
       }, 800);
       return host;
@@ -368,7 +446,8 @@
       try { if (KP.track) KP.track('nyang_exchange_open', { lang: KP.lang, tickets: tks }); } catch (e) {}
     }
 
-    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, mode: mode,
+    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, VIP_REFILL: VIP_REFILL, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, VIP_SHARE: VIP_SHARE, VIP_SHARE_DAILY: VIP_SHARE_DAILY, mode: mode,
+      dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
       load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
@@ -376,8 +455,14 @@
       setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta, __bootAuto: bootAuto };
   })();
   /* 자동 충전 감시 시작 (DOM 준비 후) */
+  function __tlBoot() {
+    try { KP.nyang.__bootAuto && KP.nyang.__bootAuto(); } catch (e) {}
+    try { KP.nyang.dailyCheckin && KP.nyang.dailyCheckin(); } catch (e1) {}
+    try { KP.nyang.vipRefill && KP.nyang.vipRefill(); } catch (e2) {}
+    try { setInterval(function () { try { KP.nyang.vipRefill && KP.nyang.vipRefill(); } catch (e3) {} }, 30000); } catch (e4) {}
+  }
   try {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { KP.nyang.__bootAuto && KP.nyang.__bootAuto(); } catch (e) {} });
-    else setTimeout(function () { try { KP.nyang.__bootAuto && KP.nyang.__bootAuto(); } catch (e) {} }, 0);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __tlBoot);
+    else setTimeout(__tlBoot, 0);
   } catch (e) {}
 })();

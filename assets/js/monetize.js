@@ -887,23 +887,23 @@
     es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 5 pases de libro automáticamente."
   };
   var INVITE_SUB_NOTE = {
-    ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장 · 친구가 이메일 등록하면 10장이 자동 지급됩니다",
-    en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — +1 each time you share, and 10 more when a friend signs up with email",
-    ja: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの紹介が対象です · 送るたびに＋1枚、友だちがメール登録するとさらに＋10枚",
-    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）：每分享一次 +1 張，朋友完成信箱註冊再 +10 張"
+    ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3장이 자동 지급됩니다",
+    en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — +1 each time you share (max 2 a day), and 3 more when a friend signs up with email",
+    ja: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの紹介が対象です · 送るたびに＋1枚（1日最大2枚）、友だちがメール登録するとさらに＋3枚",
+    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）：每分享一次 +1 張（每天最多 2 張），朋友完成信箱註冊再 +3 張"
   };
   var PICKLE_INVITE_TXT = {
     ko: {
-      l1: "🎉 무료 열람권 5장을 받으셨습니다 — 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
+      l1: "🎉 무료 열람권 5장을 받으셨습니다 — 공유 버튼으로 친구에게 전하면 바로 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3권 더!",
       guest: "📩 이메일 등록하고 내 초대 링크 받기",
       login: "🔗 내 추천 링크 복사하고 친구에게 전하기"
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 친구에게 전하면 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사" },
-    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 free book each time · your friend signs up by email → 10 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link" },
-    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで友だちに送るたびに＋1枚・友だちがメール登録するとさらに＋10冊！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー" },
-    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本 · 朋友完成信箱註冊再送 10 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結" }
+    ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 친구에게 전하면 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3권 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사" },
+    en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 free book each time (max 2 a day) · your friend completes email sign-up → 3 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link" },
+    ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで友だちに送るたびに＋1枚（1日最大2枚）・友だちがメール登録（登録完了）するとさらに＋3冊！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー" },
+    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本（每天最多 2 張）· 朋友完成信箱註冊再送 3 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結" }
   };
   function memberLoggedIn() {
     try { return !!(window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
@@ -1972,10 +1972,10 @@
       mailT: "📩 이메일만 등록하면 지금 이 책 1권 무료",
       mailS: "끝까지 보는 무료 링크를 바로 보내 드리고, 받은 열람권은 이메일로 평생 보관합니다.",
       mailBtn: "📩 이메일 등록하고 이 책 무료로 보기 →",
-      friendT: "🎁 친구에게 전하면 바로 +1장 (횟수 제한 없음)",
-      friendS: "친구가 이메일 등록하면 10권 더 · 카톡·문자·X 버튼으로 전하기만 하면 됩니다.",
+      friendT: "🎁 친구에게 전하면 바로 +1장 (하루 최대 2장)",
+      friendS: "친구가 이메일 등록(가입 완료)하면 3권 더 · 카톡·문자·X 버튼으로 전하기만 하면 됩니다.",
       guest: "↑ 이메일을 등록하면 내 초대 링크가 여기에 바로 나타납니다.",
-      inline: "📩 이메일 등록 → 이 책 1권 무료 · 🎁 친구에게 전하면 +1장, 친구 등록 시 +10권"
+      inline: "📩 이메일 등록 → 이 책 1권 무료 · 🎁 친구에게 전하면 +1장(하루 최대 2장), 친구 등록 시 +3권"
     },
     en: {
       head: "🎁 How to get free book passes — start with ① the partner mission",
@@ -1983,10 +1983,10 @@
       mailT: "📩 Enter your email — this book is free right now",
       mailS: "We send a free link to finish the book, and your passes stay safe in your account for good.",
       mailBtn: "📩 Enter email & read this book free →",
-      friendT: "🎁 Share with a friend → +1 free book each time (no limit)",
-      friendS: "Your friend signs up by email → 10 more · just send via WhatsApp · SMS · X.",
+      friendT: "🎁 Share with a friend → +1 free book each time (max 2 a day)",
+      friendS: "Your friend completes email sign-up → 3 more · just send via WhatsApp · SMS · X.",
       guest: "↑ Sign up with your email and your invite link appears right here.",
-      inline: "📩 Enter email → this book free · 🎁 Share → +1 each time, +10 when a friend signs up"
+      inline: "📩 Enter email → this book free · 🎁 Share → +1 each time (max 2 a day), +3 when a friend signs up"
     },
     ja: {
       head: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション",
@@ -1994,10 +1994,10 @@
       mailT: "📩 メールを登録するだけで、この本が今すぐ1冊無料",
       mailS: "最後まで読める無料リンクをすぐ送信。受け取った閲覧券はメールでずっと保管できます。",
       mailBtn: "📩 メール登録してこの本を無料で読む →",
-      friendT: "🎁 友だちに送るたびに＋1枚（回数無制限）",
-      friendS: "友だちがメール登録するとさらに＋10冊 · LINE・SMS・X で送るだけ。",
+      friendT: "🎁 友だちに送るたびに＋1枚（1日最大2枚）",
+      friendS: "友だちがメール登録（登録完了）するとさらに＋3冊 · LINE・SMS・X で送るだけ。",
       guest: "↑ メール登録すると、あなたの招待リンクがここにすぐ表示されます。",
-      inline: "📩 メール登録 → この本1冊無料 · 🎁 友だちに送るたび＋1枚、友だち登録でさらに＋10冊"
+      inline: "📩 メール登録 → この本1冊無料 · 🎁 友だちに送るたび＋1枚（1日最大2枚）、友だち登録でさらに＋3冊"
     },
     zh: {
       head: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務",
@@ -2005,10 +2005,10 @@
       mailT: "📩 只要填寫電子郵件，這本書現在就免費 1 本",
       mailS: "我們會立即寄送讀到最後的免費連結，領到的閱讀券也會永久保存在您的帳號。",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
-      friendT: "🎁 傳給朋友，每傳一次 +1 張（次數不限）",
-      friendS: "朋友完成電子郵件註冊再送 10 本 · 用 LINE·簡訊·X 按鈕傳送即可。",
+      friendT: "🎁 傳給朋友，每傳一次 +1 張（每天最多 2 張）",
+      friendS: "朋友完成電子郵件註冊再送 3 本 · 用 LINE·簡訊·X 按鈕傳送即可。",
       guest: "↑ 完成電子郵件註冊後，您的邀請連結會立即顯示在這裡。",
-      inline: "📩 填寫信箱 → 這本書免費 1 本 · 🎁 每傳一次 +1 張，朋友註冊再送 10 本"
+      inline: "📩 填寫信箱 → 這本書免費 1 本 · 🎁 每傳一次 +1 張（每天最多 2 張），朋友註冊再送 3 本"
     }
   };
 
@@ -4474,7 +4474,7 @@
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
       '<rect x="4" y="10" width="104" height="92" rx="16" fill="#F1FBF6" stroke="#9FD6C2" stroke-width="2"/>' +
       '<circle cx="56" cy="42" r="20" fill="#0E7C66"/><text x="56" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">1</text>' +
-      '<text x="56" y="86" text-anchor="middle" font-size="17" font-weight="900" fill="#0E3B31">+10</text>' +
+      '<text x="56" y="86" text-anchor="middle" font-size="17" font-weight="900" fill="#0E3B31">+3</text>' +
       '<path d="M112 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="122,48 134,56 122,64" fill="#7A8B84"/>' +
       '<rect x="128" y="10" width="104" height="92" rx="16" fill="#F5F8FF" stroke="#A9BFEF" stroke-width="2"/>' +
       '<circle cx="180" cy="42" r="20" fill="#1D4ED8"/><text x="180" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">2</text>' +

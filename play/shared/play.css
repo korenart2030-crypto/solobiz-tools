@@ -3648,3 +3648,11 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
   body.kp-cd-on #gameview .mtg__scorebar,
   body.kp-cd-on #gameview .hnd__scorebar{padding-right:84px;}
 }
+
+/* 2026-12-23 🎫 단계별 첫 클리어 +1장 칩 (열람권 2장/3장 옛 표기 전면 교체) */
+.stcell__tk{display:inline-block;margin-top:1px;font-size:10.5px;font-weight:900;line-height:1.2;border-radius:999px;padding:1px 6px;white-space:nowrap;border:1px solid #E0A526;background:#FFE9A8;color:#7A3A00}
+.stcell__tk.is-got{border-color:#0B8A52;background:#D9F5EA;color:#0B6B57}
+.stcell__tk.is-cap{border-color:#B8B3A4;background:#EFECE3;color:#6B6558}
+.stcell.is-on .stcell__tk.is-open{background:#FFD34D;color:#4A2A00}
+.ticketbox--cap{border-color:#B8B3A4;background:#F7F5EE}
+@media (max-width:420px){.stcell__tk{font-size:9.5px;padding:1px 4px}}

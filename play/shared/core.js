@@ -445,10 +445,18 @@
     return { el: bar, stop: stop, remaining: function () { return Math.max(0, total - (Date.now() - t0) / 1000); }, total: total };
   };
 
-  /* ---------- 책 열람권: 게임 난이도 그룹(초급·중급·고급·최고난도) 완주 → korenart.kr 서재로 유도 ---------- */
+  /* ---------- 🎫 무료 열람권 (2026-12-23 Ticket Loop v2) ----------
+     · 무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓.
+       (무광고는 단권 구매 · 월/연 구독(VIP) 전용)
+     · 게임 보상 규칙: '단계별 첫 클리어 1회 한정 +1장 · 하루 최대 2장 상한'
+       - 이미 받은 단계: ✓ 수령 완료 · 오늘 상한 도달: 오늘 보상 완료
+     · 패배 시 열람권은 절대 차감하지 않는다 (게임머니만 증감).
+     · VIP(ad_free) 구독자는 적립·사용 없이 '👑 VIP 무제한'. */
   KP.tickets = (function () {
     var KEY = 'knplay_tickets_v1';
-    var REWARD = [1, 1, 1, 3, 3]; /* 입문 +1 · 초급 +1 · 중급 +1 · 고급 +3 · 최고 난이도(보너스) +3 */
+    var DAILY_CAP = 2;        /* 하루 게임 보상 상한 2장 */
+    var STAGE_REWARD = 1;     /* 단계별 첫 클리어 +1장 */
+    var REWARD = [1, 1, 1, 1, 1];
     function load() {
       var o = null;
       try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
@@ -456,10 +464,17 @@
       if (!o.granted) o.granted = {};
       if (!o.cleared) o.cleared = {};
       if (!o.count) o.count = 0;
+      if (!o.daily || typeof o.daily !== 'object') o.daily = { d: todayKey(), n: 0 };
+      if (o.daily.d !== todayKey()) o.daily = { d: todayKey(), n: 0 };
       return o;
     }
     function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+    function todayKey() {
+      try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+      catch (e) { return ''; }
+    }
     function storeUrl() { return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/'; }
+    function isVip() { try { return !!(KP.ads && KP.ads.isAdFree && KP.ads.isAdFree()); } catch (e) { return false; } }
     /* korenart.kr 스토어와 공용인 책 무료 열람권함(korenart_pickle_bonus_v1)과 동기화 */
     var K_SHARED = 'korenart_pickle_bonus_v1';
     function sharedRemaining() {
@@ -475,22 +490,27 @@
     function addShared(n) {
       try { localStorage.setItem(K_SHARED, JSON.stringify({ remaining: sharedRemaining() + n, at: Date.now() })); } catch (e) {}
     }
-    function total() { return Math.max(load().count || 0, sharedRemaining()); }
+    function total() {
+      try { if (window.KTlLoop && typeof window.KTlLoop.total === 'function') return window.KTlLoop.total(); } catch (eT) {}
+      return Math.max(load().count || 0, sharedRemaining());
+    }
+    function dailyUsed() { return Math.max(0, Number(load().daily.n) || 0); }
     function refreshHeader(bump) {
       if (APP_MODE) return;   /* 앱 모드: 책 열람권 배지 숨김 */
       try {
-        if (typeof document === 'undefined') return;
-        var n = total();
+        var n = total(), vip = isVip();
+        if (typeof window !== 'undefined' && window.KTlLoop && window.KTlLoop.refreshBadges) window.KTlLoop.refreshBadges(bump);
         var els = document.querySelectorAll('[data-ticket-count]');
+        var txt = vip ? KP.t('tkVipBadge') : KP.t('tkHeader', { n: n });
         for (var i = 0; i < els.length; i++) {
-          els[i].textContent = KP.t('tkHeader', { n: n });
-          els[i].classList.toggle('has-tickets', n >= 1); /* 1장 이상이면 반짝이는 하이라이트로 시선 끌기 */
+          els[i].textContent = txt;
+          els[i].classList.toggle('has-tickets', !vip && n >= 1); /* 1장 이상이면 반짝이는 하이라이트로 시선 끌기 */
+          els[i].classList.toggle('is-vip', vip);
           if (els[i].tagName === 'A') els[i].setAttribute('href', storeUrl());
           if (bump) { els[i].classList.remove('is-bump'); void els[i].offsetWidth; els[i].classList.add('is-bump'); }
         }
       } catch (e) {}
     }
-    function isGranted(gameId, g) { return !!load().granted[gameId + ':' + g]; }
     function clearedArr(o, gameId) {
       if (!o.cleared[gameId]) {
         var meta = KP.stageMeta(gameId) || { stages: [] };
@@ -503,37 +523,71 @@
       }
       return o.cleared[gameId];
     }
-    function checkGroup(gameId, stageIdx) {
-      if (APP_MODE) return null;   /* 앱 모드: 책 열람권 보상·배너 없음 */
-      var meta = KP.stageMeta(gameId); if (!meta || !meta.stages) return null;
-      var st = meta.stages[stageIdx]; if (!st) return null;
-      var g = st.g, idxs = [];
-      for (var i = 0; i < meta.stages.length; i++) if (meta.stages[i].g === g) idxs.push(i);
-      var o = load(), arr = clearedArr(o, gameId);
-      if (arr.indexOf(stageIdx) < 0) arr.push(stageIdx);
-      var all = idxs.every(function (x) { return arr.indexOf(x) >= 0; });
-      save(o);
-      if (!all) return null;
-      var key = gameId + ':' + g;
-      if (o.granted[key]) return null; /* 같은 게임·같은 난이도 그룹은 1회만 */
-      var reward = REWARD[g] != null ? REWARD[g] : 0;
-      o.granted[key] = { t: Date.now(), r: reward };
-      o.count = (o.count || 0) + reward;
-      save(o);
-      var glabel = (meta.groups[g] && meta.groups[g].label) || '';
-      addShared(reward);
-      refreshChips(gameId, g);
-      refreshHeader(true);
-      try { if (KP.track) KP.track('ticket_grant', { game_id: gameId, group: g, reward: reward, total: o.count }); } catch (e) {}
-      return { gameId: gameId, g: g, reward: reward, total: o.count, groupLabel: glabel, bonus: g >= 4 };
+    function stageKey(gameId, idx) { return 's:' + gameId + ':' + idx; }
+    /* 단계 상태: 'got'(수령 완료) · 'cap'(오늘 보상 완료) · 'open'(첫 클리어 +1장 받을 수 있음) */
+    function stageState(gameId, idx) {
+      var o = load();
+      var g = o.granted[stageKey(gameId, idx)];
+      if (g) return (Number(g.r) >= 1) ? 'got' : 'cap';
+      if (clearedArr(o, gameId).indexOf(idx) >= 0) return 'got'; /* 이미 지나간 단계 = 보상 종료 */
+      if ((Number(o.daily.n) || 0) >= DAILY_CAP) return 'cap';
+      return 'open';
     }
-    function refreshChips(gameId, g) {
+    function stageChipText(gameId, idx) {
+      var st = stageState(gameId, idx);
+      return st === 'got' ? KP.t('tkStageGot') : (st === 'cap' ? KP.t('tkStageCap') : KP.t('tkStageChip'));
+    }
+    function refreshStageChips(gameId) {
       try {
         if (typeof document === 'undefined') return;
-        var els = document.querySelectorAll('.ticketchip[data-ticket-game="' + gameId + '"][data-ticket-chip="' + g + '"]');
-        for (var i = 0; i < els.length; i++) { els[i].setAttribute('data-ticket-got', '1'); els[i].classList.add('is-got'); els[i].textContent = KP.t('tkChipGot'); }
+        var els = document.querySelectorAll('.stcell__tk[data-tk-game="' + gameId + '"]');
+        for (var i = 0; i < els.length; i++) {
+          var idx = parseInt(els[i].getAttribute('data-tk-stage') || '0', 10);
+          var st = stageState(gameId, idx);
+          els[i].className = 'stcell__tk is-' + st;
+          els[i].setAttribute('data-tk-state', st);
+          els[i].textContent = stageChipText(gameId, idx);
+        }
       } catch (e) {}
     }
+    function stageChipEl(gameId, idx) {
+      if (APP_MODE) return null;
+      var st = stageState(gameId, idx);
+      return KP.h('small', { class: 'stcell__tk is-' + st, 'data-tk-game': gameId, 'data-tk-stage': String(idx), 'data-tk-state': st, text: stageChipText(gameId, idx) });
+    }
+    /* 단계 첫 클리어 보상 — 1회 한정 +1장, 하루 최대 2장 */
+    function checkStage(gameId, stageIdx) {
+      if (APP_MODE) return null;   /* 앱 모드: 책 열람권 보상·배너 없음 */
+      if (isVip()) return null;    /* VIP: 열람권 적립 없음 */
+      var meta = KP.stageMeta(gameId); if (!meta || !meta.stages) return null;
+      var st = meta.stages[stageIdx]; if (!st) return null;
+      var o = load(), arr = clearedArr(o, gameId);
+      if (arr.indexOf(stageIdx) >= 0) return null; /* 이미 클리어한 단계 — 첫 클리어 1회만 */
+      arr.push(stageIdx);
+      var key = stageKey(gameId, stageIdx);
+      var reward = 0, capped = false;
+      var used = Number(o.daily.n) || 0;
+      if (used < DAILY_CAP) {
+        reward = STAGE_REWARD;
+        o.daily = { d: todayKey(), n: used + 1 };
+        o.count = (o.count || 0) + reward;
+        o.granted[key] = { t: Date.now(), r: reward, type: 'stage' };
+        addShared(reward);
+      } else {
+        capped = true;
+        o.granted[key] = { t: Date.now(), r: 0, type: 'stage' };
+      }
+      save(o);
+      refreshStageChips(gameId);
+      if (reward > 0) {
+        refreshHeader(true);
+        try { if (window.KTlLoop && window.KTlLoop.parade) window.KTlLoop.parade(reward, 'game_stage'); } catch (eP) {}
+      }
+      try { if (KP.track) KP.track('ticket_grant', { game_id: gameId, stage: stageIdx + 1, reward: reward, capped: capped, total: total() }); } catch (e) {}
+      return { gameId: gameId, g: st.g, reward: reward, capped: capped, total: total(), stage: stageIdx, groupLabel: '', bonus: false, type: 'stage' };
+    }
+    function checkGroup(gameId, stageIdx) { return checkStage(gameId, stageIdx); }
+    function isGranted(gameId, idx) { return stageState(gameId, idx) === 'got'; }
     function pwaInstalled() {
       try {
         if (KP.pwa && KP.pwa.isStandalone && KP.pwa.isStandalone()) return true;
@@ -549,22 +603,28 @@
           onclick: function () { try { if (KP.track) KP.track('ticket_pwa_install_click', { game_id: gameId || '' }); } catch (e) {} if (KP.pwa && KP.pwa.openModal) KP.pwa.openModal(); } }, KP.t('tkPwaBtn'))
       ]);
     }
-    function isEuLang() { return KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es'; }
     function banner(grant) {
-      if (APP_MODE || !grant || isEuLang()) return null;
-      var title = KP.t(grant.bonus ? 'tkGrantBonus' : 'tkGrantTitle', { group: grant.groupLabel, n: grant.reward });
-      return KP.h('div', { class: 'ticketbox' + (grant.bonus ? ' ticketbox--bonus' : ''), 'data-ticket-grant': '1', 'data-ticket-game': grant.gameId, 'data-ticket-group': String(grant.g) }, [
+      if (APP_MODE || !grant) return null;
+      if (grant.capped) {
+        return KP.h('div', { class: 'ticketbox ticketbox--cap', 'data-ticket-cap': '1', 'data-ticket-game': grant.gameId, 'data-ticket-stage': String(grant.stage) }, [
+          KP.h('b', { class: 'ticketbox__title', text: '⏳ ' + KP.t('tkStageCap') }),
+          KP.h('small', { class: 'ticketbox__note', text: KP.t('tkStageCapNote') })
+        ]);
+      }
+      if (!grant.reward) return null;
+      var title = KP.t('tkStageGrantTitle', { n: grant.reward });
+      return KP.h('div', { class: 'ticketbox', 'data-ticket-grant': '1', 'data-ticket-game': grant.gameId, 'data-ticket-stage': String(grant.stage) }, [
         KP.h('b', { class: 'ticketbox__title', text: title }),
-        KP.h('span', { class: 'ticketbox__total', 'data-ticket-total': '1', text: '📚 ' + KP.t('tkGrantTotal', { n: total() }) }),
+        KP.h('span', { class: 'ticketbox__total', 'data-ticket-total': '1', text: '🎫 ' + KP.t('tkGrantTotal', { n: total() }) }),
         KP.h('a', { class: 'btn btn--book ticketbox__cta', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-ticket-cta': '1',
-          onclick: function () { try { if (KP.track) KP.track('ticket_cta_click', { game_id: grant.gameId, group: grant.g }); } catch (e) {} } }, KP.t('tkGrantCta')),
+          onclick: function () { try { if (KP.track) KP.track('ticket_cta_click', { game_id: grant.gameId, stage: grant.stage + 1 }); } catch (e) {} } }, KP.t('tkGrantCta')),
         KP.h('small', { class: 'ticketbox__note', text: KP.t('tkGrantNote') }),
         pwaBlock(grant.gameId)
       ].filter(Boolean));
     }
     /* 이메일 등록(+1장) — 통합 회원 DB(korenart.kr Worker)와 같은 토큰·같은 열람권함 사용 */
     function grantEmailSignup(email) {
-      if (APP_MODE) return null;
+      if (APP_MODE || isVip()) return null;
       var em = String(email || '').trim().toLowerCase();
       var o = load(), key = 'email:' + (em || 'anon');
       if (o.granted[key]) return null;
@@ -573,6 +633,7 @@
       save(o);
       addShared(1);
       refreshHeader(true);
+      try { if (window.KTlLoop && window.KTlLoop.parade) window.KTlLoop.parade(1, 'email'); } catch (eP) {}
       try {
         var tk = (KP.gate && KP.gate.token) ? KP.gate.token() : '';
         if (tk) fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -583,14 +644,14 @@
     }
     /* 이메일 등록 보상 플로팅 배너(자동 사라짐) */
     function flash(grant) {
-      if (APP_MODE || isEuLang()) return null;
+      if (APP_MODE) return null;
       try {
         var old = document.getElementById('kp-ticket-flash');
         if (old && old.parentNode) old.parentNode.removeChild(old);
         var box = KP.h('div', { id: 'kp-ticket-flash', class: 'ticketbox ticketbox--flash', 'data-ticket-flash': '1', role: 'status' }, [
           KP.h('button', { class: 'ticketbox__x', type: 'button', 'aria-label': KP.t('tkClose'), onclick: function () { if (box.parentNode) box.parentNode.removeChild(box); } }, '✕'),
           KP.h('b', { class: 'ticketbox__title', text: KP.t('tkEmailGrant') }),
-          KP.h('span', { class: 'ticketbox__total', text: '📚 ' + KP.t('tkGrantTotal', { n: grant.total }) }),
+          KP.h('span', { class: 'ticketbox__total', text: '🎫 ' + KP.t('tkGrantTotal', { n: grant.total }) }),
           KP.h('a', { class: 'btn btn--book ticketbox__cta', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-ticket-cta': '1' }, KP.t('tkGrantCta'))
         ]);
         document.body.appendChild(box);
@@ -598,22 +659,19 @@
         return box;
       } catch (e) { return null; }
     }
-    function groupChip(gameId, g) {
-      if (APP_MODE || isEuLang()) return null;
-      var n = REWARD[g]; if (!n) return null;
-      var got = isGranted(gameId, g);
-      return KP.h('span', { class: 'ticketchip' + (got ? ' is-got' : ''), 'data-ticket-chip': String(g), 'data-ticket-game': gameId, 'data-ticket-got': got ? '1' : '0',
-        text: got ? KP.t('tkChipGot') : KP.t('tkChip', { n: n }) });
-    }
-    /* 5탄 — 1:1 친선 대결 승리(+1)·친구 초대(+10) 보상 가산 · 열람권 1장 소모(냥 충전) */
+    /* 난이도 그룹 머리칩은 더 이상 '열람권 3장' 같은 옛 보상을 쓰지 않는다 — 단계별 칩(stageChipEl)만 사용 */
+    function groupChip(gameId, g) { return null; }
     function add(n, tag) {
       n = Math.round(Number(n) || 0); if (n <= 0) return total();
+      if (isVip()) return total();
       var o = load(); o.count = (o.count || 0) + n; save(o); addShared(n); refreshHeader(true);
+      try { if (window.KTlLoop && window.KTlLoop.parade) window.KTlLoop.parade(n, tag || 'ticket'); } catch (eP) {}
       try { if (KP.track) KP.track('ticket_grant', { source: tag || 'game', reward: n, total: total() }); } catch (e) {}
       return total();
     }
     function spend(n) {
       n = Math.round(Number(n) || 0); if (n <= 0) return true;
+      if (isVip()) return true;
       var o = load(), cur = Math.max(0, o.count || 0), sh = sharedRemaining();
       if (Math.max(cur, sh) < n) return false;
       o.count = Math.max(0, cur - n); save(o);
@@ -622,7 +680,9 @@
       try { if (KP.track) KP.track('ticket_spend', { reward: n, total: total() }); } catch (e) {}
       return true;
     }
-    return { KEY: KEY, REWARD: REWARD, load: load, total: total, sharedRemaining: sharedRemaining, isGranted: isGranted, checkGroup: checkGroup, banner: banner, groupChip: groupChip, storeUrl: storeUrl, grantEmailSignup: grantEmailSignup, flash: flash, refreshHeader: refreshHeader, pwaInstalled: pwaInstalled, add: add, spend: spend };
+    return { KEY: KEY, REWARD: REWARD, DAILY_CAP: DAILY_CAP, STAGE_REWARD: STAGE_REWARD, load: load, total: total, sharedRemaining: sharedRemaining, isGranted: isGranted,
+      checkStage: checkStage, checkGroup: checkGroup, stageState: stageState, stageChipText: stageChipText, stageChipEl: stageChipEl, refreshStageChips: refreshStageChips, dailyUsed: dailyUsed,
+      banner: banner, groupChip: groupChip, storeUrl: storeUrl, grantEmailSignup: grantEmailSignup, flash: flash, refreshHeader: refreshHeader, pwaInstalled: pwaInstalled, add: add, spend: spend, isVip: isVip };
   })();
 
   /* ---------- 전 게임·전 단계 실시간 도전/성공/실패 카운터 (Worker + D1: /api/play/stat · /api/play/stats) ---------- */
@@ -796,7 +856,7 @@
     function grantStage2() {
       var n = 0;
       if (refShared() && g(K_BREF) !== '1') { s(K_BREF, '1'); n += 1; }
-      if (aiDone() && g(K_BAI) !== '1') { s(K_BAI, '1'); n += 3; }
+      if (aiDone() && g(K_BAI) !== '1') { s(K_BAI, '1'); n += 5; }
       if (n > 0) { try { if (KP.tickets) KP.tickets.add(n, 'stage2_unlock'); } catch (e) {} }
       return n;
     }
@@ -818,7 +878,7 @@
         var done = modal.querySelector('[data-gate-already]');
         if (done) done.hidden = !isRegistered();
         var first = modal.querySelector('[data-gate-opt="email"]');
-        if (first) first.classList.toggle('is-done', isRegistered());
+        if (first) { first.classList.toggle('is-done', isRegistered()); first.hidden = isRegistered(); try { first.style.display = isRegistered() ? 'none' : ''; } catch (eD) {} }
         var rb = modal.querySelector('[data-gate-ref]');
         if (rb) { rb.disabled = refShared(); rb.textContent = refShared() ? t('gateM2Done') : t('gateRefBtn'); }
         var ab = modal.querySelector('[data-gate-ai]');
@@ -1273,6 +1333,12 @@
       if (localStorage.getItem('korenart_adfree_v1') === '1') return true;
       var u = JSON.parse(localStorage.getItem('korenart_user_v1') || 'null');
       if (u && (u.ad_free === true || u.adFree === true)) return true;
+      /* 2026-12-23 — korenart.kr 회원 객체(korenart_member_v1)의 무광고 구독도 같은 VIP 로 인정 */
+      var mm = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
+      if (mm) {
+        if (mm.ad_free === true) return true;
+        if (mm.ad_free !== false && mm.ad_free_until) { var tt = Date.parse(mm.ad_free_until); if (isFinite(tt) && tt > Date.now()) return true; }
+      }
     } catch (e) {}
     return false;
   }
@@ -1850,7 +1916,7 @@
     try { host.appendChild(KP.targetWin.note()); } catch (eTW) {}
     meta.groups.forEach(function (g, gi) {
       var grp = KP.h('div', { class: 'stgroup', 'data-group': String(gi) });
-      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, [KP.h('b', { text: g.label }), KP.targetWin.pill(gi), KP.h('small', { text: g.sub }), (KP.tickets ? KP.tickets.groupChip(gameId, gi) : null)].filter(Boolean)));
+      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, [KP.h('b', { text: g.label }), KP.targetWin.pill(gi), KP.h('small', { text: g.sub })].filter(Boolean)));
       var cells = KP.h('div', { class: 'stgroup__cells' });
       meta.stages.forEach(function (st, idx) {
         if (st.g !== gi) return;
@@ -1863,9 +1929,10 @@
         }, [
           KP.h('b', { class: 'stcell__label', text: st.label }),
           st.sub ? KP.h('small', { class: 'stcell__sub', text: st.sub }) : null,
+          (KP.tickets && KP.tickets.stageChipEl ? KP.tickets.stageChipEl(gameId, idx) : null),
           KP.h('small', { class: 'stcell__stat', 'data-kp-stat': gameId, 'data-kp-stat-stage': String(idx + 1), 'data-kp-stat-mode': 'short', text: KP.stats ? KP.stats.shortText(gameId, idx) : '' }),
           locked ? KP.h('span', { class: 'stcell__lock', 'aria-hidden': 'true', text: '🔒' }) : null
-        ]);
+        ].filter(Boolean));
         cells.appendChild(btn);
       });
       grp.appendChild(cells);
@@ -2017,7 +2084,7 @@
     KP.progress.set(ctx.id, Math.min(total - 1, cleared));
     if (KP.stats) KP.stats.record(ctx.id, ctx.stage, 'win');
     var ticketGrant = null;
-    try { if (KP.tickets) ticketGrant = KP.tickets.checkGroup(ctx.id, ctx.stage); } catch (e) {}
+    try { if (KP.tickets) ticketGrant = (KP.tickets.checkStage || KP.tickets.checkGroup)(ctx.id, ctx.stage); } catch (e) {}
     KP.praiseWin();
     try { if (!info.noCelebrate) KP.celebrate({ title: info.title, sfx: false }); } catch (eC) {}
     KP.track('stage_clear', Object.assign({ game_id: ctx.id, stage: ctx.stage + 1 }, info.params || {}));

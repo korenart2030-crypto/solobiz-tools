@@ -19,11 +19,16 @@
     zh: ['twmahjong', 'xiangqi', 'gomoku', 'checkers', 'othello', 'connect4', 'chess', 'go', 'janggi', 'shogi', 'hwatu']
   };
   var BIG_GAMES = ['hwatu', 'hanafuda', 'twmahjong', 'janggi', 'shogi', 'xiangqi', 'chess', 'checkers', 'go', 'gomoku', 'othello', 'connect4', 'yacht'];
+  /* 2026-12-23 모바일-세션 골든 이코노미 (사용자 확정):
+     · 기본 판돈 150 (150만 냥 상당) — 화투·하나후다만 점당 20 (7점 ≈ 140~150)
+     · 난이도 배수: 입문 0.2× · 초급 0.5× · 중급 1.0× · 고급 2.0× · 초고수 3.5×
+       → 30 / 75 / 150 / 300 / 525 */
   var STAKE = {
-    hwatu: { perPoint: 5 }, hanafuda: { perPoint: 5 }, twmahjong: { fixed: 30 },
-    janggi: { fixed: 30 }, shogi: { fixed: 30 }, xiangqi: { fixed: 30 }, chess: { fixed: 30 }, go: { fixed: 30 },
-    gomoku: { fixed: 20 }, othello: { fixed: 20 }, connect4: { fixed: 20 }, checkers: { fixed: 20 }, yacht: { fixed: 25 }
+    hwatu: { perPoint: 20 }, hanafuda: { perPoint: 20 }, twmahjong: { fixed: 150 },
+    janggi: { fixed: 150 }, shogi: { fixed: 150 }, xiangqi: { fixed: 150 }, chess: { fixed: 150 }, go: { fixed: 150 },
+    gomoku: { fixed: 150 }, othello: { fixed: 150 }, connect4: { fixed: 150 }, checkers: { fixed: 150 }, yacht: { fixed: 150 }
   };
+  var DIFF_MULT = [0.2, 0.5, 1.0, 2.0, 3.5];   /* 입문·초급·중급·고급·초고수 */
   function bigList() { return BIG_BY_LANG[KP.lang] || BIG_GAMES; }
   var BIG_PAYOUT_NUM = 9, BIG_PAYOUT_DEN = 10; /* 큰판 승리 지급률 90% → 기대값 음수(수수료 10%) */
   var K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1', K_LEAVE = 'knplay_leave_after_v1';
@@ -50,9 +55,21 @@
     function bigActive() { return !!big; }
     function bigFor(id) { return !!big && big.gameId === id; }
     function bigAllowed(id) { if (appMode()) return false; return !!(KP.games && KP.games[id]); /* 🔥 실전 큰판 — 모든 게임 공용 */ }
-    function stakeCfg(id) { return STAKE[id] || { fixed: 20 }; }
+    function stakeCfg(id) { return STAKE[id] || { fixed: 150 }; }
     function fixedStake(id) { var c = stakeCfg(id); return c.fixed || (c.perPoint * 7); }
-    function minStake(id) { var c = stakeCfg(id); return c.fixed ? Math.max(5, Math.round(c.fixed / 2)) : Math.max(5, c.perPoint * 2); }
+    function curStage(id) {
+      try { if (KP.cur && KP.cur.id === id) return Number(KP.cur.stage) || 0; } catch (e0) {}
+      try { if (KP.progress) return Number(KP.progress.get(id)) || 0; } catch (e1) {}
+      return 0;
+    }
+    /* 난이도 배수 — 단계의 난이도 그룹(g 0..4)을 KP.gate.stageGroup 에서 읽는다 */
+    function diffMult(id, stageIdx) {
+      try {
+        var g = (KP.gate && KP.gate.stageGroup) ? KP.gate.stageGroup(id, Number(stageIdx) || 0) : 0;
+        return DIFF_MULT[g] != null ? DIFF_MULT[g] : 1;
+      } catch (e) { return 1; }
+    }
+    /* 기본 판돈(배수 전) */
     function stakeOf(id, info) {
       var c = stakeCfg(id);
       if (c.perPoint) {
@@ -60,6 +77,18 @@
         return Math.max(c.perPoint * 2, Math.round(pts * c.perPoint));
       }
       return c.fixed;
+    }
+    /* 실제 판돈 = 기본 판돈 × 난이도 배수 */
+    function stakeOfStage(id, info, stageIdx) {
+      var st = (stageIdx == null) ? curStage(id) : stageIdx;
+      var base = stakeOf(id, info);
+      return Math.max(1, Math.round(base * diffMult(id, st)));
+    }
+    function minStake(id, stageIdx) {
+      var c = stakeCfg(id);
+      var st = (stageIdx == null) ? curStage(id) : stageIdx;
+      var base = c.fixed ? Math.max(5, Math.round(c.fixed / 2)) : Math.max(5, c.perPoint * 2);
+      return Math.max(1, Math.round(base * diffMult(id, st)));
     }
     function saveReturn(gameId, stage, mode) {
       var o = { game: gameId || '', stage: stage || 0, mode: mode || 'big', at: Date.now() };
@@ -79,7 +108,7 @@
     function clearReturn() { try { localStorage.removeItem(K_RETURN); } catch (e) {} }
     function booksUrl(gameId) { return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/?return_game=' + encodeURIComponent(gameId || ''); }
 
-    /* 👑 ad_free === true 유료 구독자: 열람권 소모 없이 최소 판돈 미만이 되면 즉시 1,000만 냥 자동 충전(무한 리필) */
+    /* 👑 ad_free === true 유료 구독자(VIP): 3시간마다 +500 자동 충전 (최대 2,000) — 열람권 적립·소모 없음 */
     function vipAutoRefill(gameId) {
       if (appMode()) {
         /* 앱 모드: 게임머니는 100% 무료 — 최소 판돈 미만이면 1,000만 냥 무료 자동 충전 */
@@ -91,12 +120,48 @@
         return true;
       }
       if (!KP.nyang.isVip || !KP.nyang.isVip()) return false;
-      var min = gameId ? minStake(gameId) : 1;
-      if (KP.nyang.bal() >= min) return false;
-      KP.nyang.add(1000);
-      KP.nyang.refresh();
-      try { KP.toast(KP.t('vipRefill')); } catch (e) {}
-      return true;
+      var added = 0;
+      try { added = KP.nyang.vipRefill ? KP.nyang.vipRefill() : 0; } catch (e0) {}
+      return added > 0;
+    }
+    function fmtCountdown(ms) {
+      var s = Math.max(0, Math.ceil((Number(ms) || 0) / 1000));
+      var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+      function p2(n) { return (n < 10 ? '0' : '') + n; }
+      return h > 0 ? (h + ':' + p2(m) + ':' + p2(ss)) : (m + ':' + p2(ss));
+    }
+    /* 👑 VIP 전용 올인 화면 (광고 0 · 열람권 적립/소모 없음):
+       다음 3시간 +500 자동 충전 카운트다운 + '👑 친구에게 나눠 주기 → 게임머니 +500' (열람권 아님!) */
+    function openVipAllIn(gameId, stage, mode) {
+      closeAllIn();
+      if (appMode()) return;
+      try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
+      var box = KP.h('div', { class: 'roommodal roommodal--allin roommodal--vip', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1', 'data-vip-allin': '1' });
+      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('allInTitle') }));
+      box.appendChild(KP.h('div', { class: 'roommodal__vip', 'data-vip-badge': '1', text: '👑 ' + KP.t('vipBadge') }));
+      box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+      var cd = KP.h('p', { class: 'roommodal__sub', 'data-vip-countdown': '1', text: KP.t('vipNextRefill', { t: fmtCountdown(KP.nyang.vipNextMs ? KP.nyang.vipNextMs() : 0) }) });
+      box.appendChild(cd);
+      var iv = setInterval(function () {
+        try { if (!document.body.contains(cd)) { clearInterval(iv); return; } cd.textContent = KP.t('vipNextRefill', { t: fmtCountdown(KP.nyang.vipNextMs ? KP.nyang.vipNextMs() : 0) }); } catch (e) {}
+      }, 1000);
+      var row = KP.h('div', { class: 'roommodal__btns' });
+      function vipShareLabel() { var lf = KP.nyang.vipShareLeftToday ? KP.nyang.vipShareLeftToday() : 0; return KP.t('vipShareGive', { n: KP.nyang.fmt(500) }) + ' · ' + KP.t('vipShareLeft', { n: lf }); }
+      var vsh = KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-allin-vip-share': '1', onclick: function () {
+        var g = KP.nyang.vipShareBonus ? KP.nyang.vipShareBonus() : 0;
+        try {
+          vsh.textContent = vipShareLabel(); vsh.disabled = (KP.nyang.vipShareLeftToday ? KP.nyang.vipShareLeftToday() : 0) <= 0 ? true : false;
+          if (g > 0) { var be = box.querySelector('[data-nyang-bal]'); if (be) be.textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.nyang.bal() >= minStake(gameId)) { clearInterval(iv); closeAllIn(); if (big && big.gameId === gameId) KP.renderGame(); } }
+        } catch (e) {}
+      } }, vipShareLabel());
+      if ((KP.nyang.vipShareLeftToday ? KP.nyang.vipShareLeftToday() : 0) <= 0) vsh.disabled = true;
+      row.appendChild(vsh);
+      row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', onclick: function () { clearInterval(iv); closeAllIn(); exitBig(); } }, KP.t('bigExit')));
+      box.appendChild(row);
+      allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
+      document.body.appendChild(allInEl);
+      try { if (KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      return box;
     }
     function closeModal() { if (modal && modal.parentNode) modal.parentNode.removeChild(modal); modal = null; }
     function closeAllIn() { if (allInEl && allInEl.parentNode) allInEl.parentNode.removeChild(allInEl); allInEl = null; }
@@ -115,6 +180,12 @@
       if (KP.nyang.isVip()) box.appendChild(KP.h('div', { class: 'roommodal__vip', 'data-vip-badge': '1', text: KP.t('vipBadge') + ' · ' + KP.t('subPerks') }));
       var cfg = stakeCfg(gameId);
       box.appendChild(KP.h('div', { class: 'roommodal__stake', text: cfg.perPoint ? KP.t('bigStake', { n: KP.nyang.fmt(cfg.perPoint) }) : KP.t('bigStakeFixed', { n: KP.nyang.fmt(cfg.fixed) }) }));
+      try {
+        var baseF = fixedStake(gameId);
+        box.appendChild(KP.h('p', { class: 'roommodal__note', 'data-stake-diff': '1', text: KP.t('bigStakeDiff', {
+          a: KP.nyang.fmt(Math.round(baseF * 0.2)), b: KP.nyang.fmt(Math.round(baseF * 0.5)), c: KP.nyang.fmt(Math.round(baseF * 1)),
+          d: KP.nyang.fmt(Math.round(baseF * 2)), e: KP.nyang.fmt(Math.round(baseF * 3.5)) }) }));
+      } catch (eSD) {}
       box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule1') }));
       box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule2') }));
       box.appendChild(vipStripEl());
@@ -162,8 +233,7 @@
     function startBig(gameId) {
       if (appMode()) return;
       KP.nyang.ensure();
-      if (KP.nyang.bal() < minStake(gameId)) { if (!vipAutoRefill(gameId)) { openAllIn(gameId, 0, 'big'); return; } }
-      vipAutoRefill(gameId);
+      if (KP.nyang.bal() < minStake(gameId)) { vipAutoRefill(gameId); if (KP.nyang.bal() < minStake(gameId)) { openAllIn(gameId, 0, 'big'); return; } }
       big = { gameId: gameId, rounds: 0 };
       if (KP.cur && KP.cur.id === gameId && KP.cur.def) { KP.renderGame(); }
       else KP.openGame(gameId);
@@ -174,7 +244,9 @@
     function openAllIn(gameId, stage, mode) {
       closeAllIn();
       if (appMode()) return; /* 앱 모드: 충전·올인 모달 없음 */
-      if (vipAutoRefill(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
+      if (vipAutoRefill(gameId) && KP.nyang.bal() >= minStake(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
+      /* 👑 VIP(무광고 구독): 광고 0 · 열람권 적립/소모 없음 — 전용 카운트다운 + 나눠주기(+500 게임머니) 화면 */
+      if (KP.nyang.isVip && KP.nyang.isVip() && KP.nyang.bal() < minStake(gameId)) { openVipAllIn(gameId, stage, mode); return; }
       var tks = KP.nyang.tickets();
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG2) {}
       var box = KP.h('div', { class: 'roommodal roommodal--allin', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1' });
@@ -220,8 +292,39 @@
       try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e2) {}
     }
     /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·열람권·닫기 선택 ---------- */
+    function fillVipBrokeBox(box, gameId, stage, mode) {
+      if (!box) return null;
+      if (box.getAttribute && box.getAttribute('data-allin-defeat') === '1') return box.querySelector('[data-allin-defeat-panel]');
+      try { box.setAttribute('data-allin-defeat', '1'); box.setAttribute('data-vip-defeat', '1'); } catch (e0) {}
+      try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
+      var ctrls = box.querySelector('.ctrls');
+      if (ctrls) { var olds = ctrls.querySelectorAll('button, a'); for (var i = 0; i < olds.length; i++) { var ob = olds[i]; if (ob.getAttribute('data-result-close')) continue; ob.hidden = true; try { ob.style.display = 'none'; } catch (eS) {} } }
+      var panel = KP.h('div', { class: 'allinbox allinbox--vip', 'data-allin-defeat-panel': '1', 'data-vip-defeat-panel': '1', role: 'alert' });
+      panel.appendChild(KP.h('b', { class: 'allinbox__tag', text: '🪙 ' + KP.t('calloutAllin') }));
+      panel.appendChild(KP.h('div', { class: 'roommodal__vip', 'data-vip-badge': '1', text: '👑 ' + KP.t('vipBadge') }));
+      panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+      var cd = KP.h('p', { class: 'allinbox__sub', 'data-vip-countdown': '1', text: KP.t('vipNextRefill', { t: fmtCountdown(KP.nyang.vipNextMs ? KP.nyang.vipNextMs() : 0) }) });
+      panel.appendChild(cd);
+      var iv = setInterval(function () { try { if (!document.body.contains(cd)) { clearInterval(iv); return; } cd.textContent = KP.t('vipNextRefill', { t: fmtCountdown(KP.nyang.vipNextMs ? KP.nyang.vipNextMs() : 0) }); } catch (e) {} }, 1000);
+      var btns = KP.h('div', { class: 'allinbox__btns' });
+      function vipShareLabel2() { var lf = KP.nyang.vipShareLeftToday ? KP.nyang.vipShareLeftToday() : 0; return KP.t('vipShareGive', { n: KP.nyang.fmt(500) }) + ' · ' + KP.t('vipShareLeft', { n: lf }); }
+      var vsh2 = KP.h('button', { class: 'btn btn--gold allinbox__btn', type: 'button', 'data-allin-vip-share': '1', onclick: function () {
+        KP.nyang.vipShareBonus && KP.nyang.vipShareBonus();
+        try {
+          vsh2.textContent = vipShareLabel2(); vsh2.disabled = (KP.nyang.vipShareLeftToday ? KP.nyang.vipShareLeftToday() : 0) <= 0 ? true : false;
+          var be = panel.querySelector('[data-allin-bal]'); if (be) be.textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.nyang.bal() >= minStake(gameId, stage)) { closeResultBox(box); if (big && big.gameId === gameId) KP.renderGame(); }
+        } catch (e) {}
+      } }, vipShareLabel2());
+      if ((KP.nyang.vipShareLeftToday ? KP.nyang.vipShareLeftToday() : 0) <= 0) vsh2.disabled = true;
+      btns.appendChild(vsh2);
+      panel.appendChild(btns);
+      if (ctrls) box.insertBefore(panel, ctrls); else box.appendChild(panel);
+      try { KP.track && KP.track('vip_allin_defeat_shown', { game_id: gameId || '' }); } catch (eT) {}
+      return panel;
+    }
     function fillBrokeBox(box, gameId, stage, mode) {
       if (!box) return null;
+      if (KP.nyang.isVip && KP.nyang.isVip()) return fillVipBrokeBox(box, gameId, stage, mode);
       if (box.getAttribute && box.getAttribute('data-allin-defeat') === '1') return box.querySelector('[data-allin-defeat-panel]');
       try { box.setAttribute('data-allin-defeat', '1'); } catch (e0) {}
       var bal = KP.nyang.bal(), tks = KP.nyang.tickets();
@@ -280,7 +383,8 @@
     }
     function settleBig(ctx, outcome, info, box) {
       if (!big || big.gameId !== ctx.id) return false;
-      var stake = stakeOf(ctx.id, info);
+      var stage0 = (ctx && ctx.stage != null) ? ctx.stage : curStage(ctx.id);
+      var stake = stakeOfStage(ctx.id, info, stage0);
       var delta, payout = 0;
       if (outcome === 'win') {
         payout = Math.max(1, Math.floor(stake * BIG_PAYOUT_NUM / BIG_PAYOUT_DEN));
@@ -298,9 +402,9 @@
       if (box) { var ctr = box.querySelector('.ctrls'); if (ctr) { box.insertBefore(line, ctr); box.insertBefore(vipStripEl(), ctr); } else box.appendChild(line); }
       KP.nyang.refresh();
       /* 잔고 소진(올인)·다음 판 부족: 별도 모달로 바로 튕기지 않고 결과 화면 안에서 패배+올인 연출을 먼저 보여준다 */
-      if (KP.nyang.bal() < minStake(ctx.id)) {
-        if (box) fillBrokeBox(box, ctx.id, ctx.stage, 'big');
-        else setTimeout(function () { openAllIn(ctx.id, ctx.stage, 'big'); }, 500);
+      if (KP.nyang.bal() < minStake(ctx.id, stage0)) {
+        if (box) fillBrokeBox(box, ctx.id, stage0, 'big');
+        else setTimeout(function () { openAllIn(ctx.id, stage0, 'big'); }, 500);
       }
       return true;
     }
@@ -371,9 +475,9 @@
         /* window.KP_NYANG_MODE = 'all' (B안): 일반 게임도 자동으로 실전 배팅(판돈 차감·승리 지급) 적용 */
         if (nyangMode() === 'all' && !big && !appMode() && KP.games[gameId]) {
           big = { gameId: gameId, rounds: 0 };
-          if (KP.nyang.bal() < minStake(gameId)) {
-            var stAll = (KP.cur && KP.cur.id === gameId) ? KP.cur.stage : 0;
-            setTimeout(function () { if (big && big.gameId === gameId && KP.nyang.bal() < minStake(gameId)) openAllIn(gameId, stAll, 'all'); }, 250);
+          var stAll = (KP.cur && KP.cur.id === gameId) ? KP.cur.stage : 0;
+          if (KP.nyang.bal() < minStake(gameId, stAll)) {
+            setTimeout(function () { if (big && big.gameId === gameId && KP.nyang.bal() < minStake(gameId, stAll)) openAllIn(gameId, stAll, 'all'); }, 250);
           }
         }
         var canDuel = !appMode() && DUEL_GAMES.indexOf(gameId) >= 0, canBig = bigAllowed(gameId);
@@ -406,9 +510,9 @@
     }
     KP.nyang.onChange(function () { renderBar(KP.cur && KP.cur.id); });
     return { bigActive: bigActive, bigFor: bigFor, bigAllowed: bigAllowed, bigList: bigList, openBigPicker: openBigPicker, renderHubVip: renderHubVip, vipStripEl: vipStripEl, bigState: function () { return big; }, startBig: startBig, exitBig: exitBig, clearBig: clearBig, openBigModal: openBigModal,
-      settleBig: settleBig, openAllIn: openAllIn, fillBrokeBox: fillBrokeBox, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
+      settleBig: settleBig, openAllIn: openAllIn, fillBrokeBox: fillBrokeBox, openVipAllIn: openVipAllIn, vipAutoRefill: vipAutoRefill, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
       setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake,
-      saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE };
+      saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE, DIFF_MULT: DIFF_MULT, diffMult: diffMult, stakeOfStage: stakeOfStage, stakeBase: stakeOf };
   })();
 
   /* ============================================================
@@ -603,7 +707,7 @@
       return Promise.resolve().then(function () { return moveChain; }).then(function () {
         return apiPost('/result', { code: r, token: t, result: result, uid: uid() });
       }).then(function (d) {
-        var stake = KP.room.stakeOf(gameId, info);
+        var stake = (KP.room.stakeOfStage ? KP.room.stakeOfStage(gameId, info, KP.cur ? KP.cur.stage : 0) : KP.room.stakeOf(gameId, info));
         var delta = 0;
         if (result === 'win') { delta = stake; KP.nyang.add(stake); }
         else if (result === 'loss') { delta = -Math.min(KP.nyang.bal(), stake); KP.nyang.sub(Math.abs(delta)); }
@@ -628,7 +732,7 @@
           var holder = document.getElementById('gv-body');
           if (holder) holder.appendChild(box);
         }
-        if (KP.nyang.bal() < KP.room.minStake(gameId)) { try { KP.room.fillBrokeBox(box, gameId, stage, 'duel'); } catch (eB) {} }
+        if (KP.nyang.bal() < KP.room.minStake(gameId, stage)) { try { KP.room.fillBrokeBox(box, gameId, stage, 'duel'); } catch (eB) {} }
         KP.nyang.refresh();
         room = null; handler = null; enteredShown = false;
         KP.room.afterRoundCheck({ id: gameId, stage: stage });

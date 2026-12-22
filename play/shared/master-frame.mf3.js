@@ -36,7 +36,7 @@
   var GK = 'https://' + 'gameok' + '.net';
   var K_START = 'korenart_start_screen_v1';
   var K_FROMAPP = 'korenart_from_app_v1';
-  var VERSION = '2026-12-22mf4';
+  var VERSION = '2026-12-23tl1';
   /* 2026-12-22 — 기기·브라우저 판별 (설치 버튼: 안드로이드 비크롬 → intent:// 로 크롬 자동 실행) */
   var UA = '';
   try { UA = navigator.userAgent || ''; } catch (e0) {}
@@ -50,7 +50,7 @@
   /* ---------- i18n (7개국) ---------- */
   var L = {
     ko: { more: '🌐 기타', login: '로그인', signup: '무료 등록', logout: '로그아웃', myacct: '내 구독/계정',
-      tickets: '🎫 열람권 {N}장', start: '📱 시작 화면 설정', installGo: '잠시 후 korenart.kr 통합 앱 설치 화면으로 이동합니다.',
+      tickets: '🎫 {N}장', vip: '👑 VIP 무제한', start: '📱 시작 화면 설정', installGo: '잠시 후 korenart.kr 통합 앱 설치 화면으로 이동합니다.',
       tabs: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세'], tabsAria: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기'],
       startTitle: '📱 앱 시작 화면 설정', startSub: '홈 화면 앱을 열 때 어느 화면을 먼저 보여 줄지 고르세요. 언제든 바꿀 수 있습니다.',
       optStore: ['📚 책·웹툰 먼저 열기', '전자책·수험서·웹툰·웹툴'], optPlay: ['🎮 게임 먼저 열기', '무료 게임 100종 놀이터'], optFortune: ['🔮 사주·운세 먼저 열기', '사주·타로·두뇌 나이·지원금'],
@@ -59,7 +59,7 @@
       install: '📲 바탕화면에 바로가기 추가', installNote: '바탕화면에 바로가기를 추가하면 주소창 없이 넓게 쓸 수 있어요. 이미 추가했다면 이 버튼은 보이지 않습니다.',
       guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르면 바탕화면에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
     en: { more: '🌐 More', login: 'Log in', signup: 'Free sign-up', logout: 'Log out', myacct: 'My plan',
-      tickets: '🎫 {N} passes', start: '📱 Start Screen Settings', installGo: 'Opening the korenart.kr app install screen…',
+      tickets: '🎫 {N}', vip: '👑 VIP Unlimited', start: '📱 Start Screen Settings', installGo: 'Opening the korenart.kr app install screen…',
       tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Fortune'], tabsAria: ['Books & webtoons', 'Games', 'Fortune & tarot'],
       startTitle: '📱 App start screen', startSub: 'Choose which screen opens first when you launch the home-screen app. You can change it anytime.',
       optStore: ['📚 Books & webtoons first', 'E-books, exam prep, webtoons, web tools'], optPlay: ['🎮 Games first', '100 free games playground'], optFortune: ['🔮 Fortune first', 'Saju, tarot, brain age, benefits'],
@@ -68,7 +68,7 @@
       install: '📲 Add shortcut to Home screen', installNote: 'Add it to your Home screen for a wider view without the address bar. If already added, this button is hidden.',
       guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
     ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
-      tickets: '🎫 閲覧券 {N}枚', start: '📱 起動画面の設定', installGo: 'korenart.kr 統合アプリのインストール画面へ移動します。',
+      tickets: '🎫 {N}枚', vip: '👑 VIP 無制限', start: '📱 起動画面の設定', installGo: 'korenart.kr 統合アプリのインストール画面へ移動します。',
       tabs: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢'], tabsAria: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢'],
       startTitle: '📱 アプリの起動画面', startSub: 'ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。',
       optStore: ['📚 本・ウェブトゥーンを先に開く', '電子書籍・問題集・ウェブトゥーン・Webツール'], optPlay: ['🎮 ゲームを先に開く', '無料ゲーム100種の広場'], optFortune: ['🔮 占い・運勢を先に開く', '四柱・タロット・脳年齢・支援金'],
@@ -77,7 +77,7 @@
       install: '📲 ホーム画面にショートカットを追加', installNote: 'ホーム画面に追加すると、アドレスバーなしの広い画面で使えます。追加済みならこのボタンは表示されません。',
       guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「ホーム画面に追加」。iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
     zh: { more: '🌐 其他', login: '登入', signup: '免費註冊', logout: '登出', myacct: '我的訂閱・帳戶',
-      tickets: '🎫 閱覽券 {N} 張', start: '📱 啟動畫面設定', installGo: '正在前往 korenart.kr 整合應用程式安裝畫面…',
+      tickets: '🎫 {N}張', vip: '👑 VIP 無限', start: '📱 啟動畫面設定', installGo: '正在前往 korenart.kr 整合應用程式安裝畫面…',
       tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢'],
       startTitle: '📱 應用程式啟動畫面', startSub: '選擇從主畫面開啟應用程式時，先顯示哪個畫面。隨時都能更改。',
       optStore: ['📚 先開書籍・條漫', '電子書・考試教材・條漫・網頁工具'], optPlay: ['🎮 先開遊戲', '100 款免費遊戲樂園'], optFortune: ['🔮 先開命理・運勢', '四柱・塔羅・腦齡・補助金'],
@@ -86,7 +86,7 @@
       install: '📲 加到主畫面捷徑', installNote: '加到主畫面後，沒有網址列，畫面更寬敞。若已加入，此按鈕不會顯示。',
       guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
     de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
-      tickets: '🎫 {N} Lesepässe', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der korenart.kr App weitergeleitet …',
+      tickets: '🎫 {N}', vip: '👑 VIP Unbegrenzt', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der korenart.kr App weitergeleitet …',
       tabs: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Horoskop'], tabsAria: ['Bücher & Webtoons', 'Spiele', 'Horoskop'],
       startTitle: '📱 Startbildschirm der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
       optStore: ['📚 Zuerst Bücher & Webtoons', 'E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools'], optPlay: ['🎮 Zuerst Spiele', 'Spielplatz mit 100 kostenlosen Spielen'], optFortune: ['🔮 Zuerst Horoskop', 'Saju, Tarot, Gehirnalter, Förderungen'],
@@ -95,7 +95,7 @@
       install: '📲 Zum Startbildschirm hinzufügen', installNote: 'Als Startbildschirm-Verknüpfung nutzen Sie die App ohne Adressleiste. Wenn bereits hinzugefügt, wird dieser Knopf ausgeblendet.',
       guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
     fr: { more: '🌐 Autres', login: 'Connexion', signup: 'Inscription gratuite', logout: 'Déconnexion', myacct: 'Mon compte',
-      tickets: '🎫 {N} crédits', start: "📱 Écran de démarrage", installGo: "Ouverture de l'écran d'installation de l'app korenart.kr…",
+      tickets: '🎫 {N}', vip: '👑 VIP Illimité', start: "📱 Écran de démarrage", installGo: "Ouverture de l'écran d'installation de l'app korenart.kr…",
       tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Divination'], tabsAria: ['Livres & webtoons', 'Jeux', 'Divination'],
       startTitle: "📱 Écran de démarrage de l'app", startSub: "Choisissez l'écran affiché en premier à l'ouverture de l'app depuis l'écran d'accueil. Modifiable à tout moment.",
       optStore: ["📚 Livres et webtoons d'abord", 'ebooks, préparation d’examens, webtoons, outils web'], optPlay: ['🎮 Jeux d’abord', '100 jeux gratuits'], optFortune: ['🔮 Divination d’abord', 'Saju, tarot, âge cérébral, aides'],
@@ -104,7 +104,7 @@
       install: "📲 Ajouter à l'écran d'accueil", installNote: "Ajoutez-le à l'écran d'accueil pour profiter d'un écran plus large, sans barre d'adresse. S'il est déjà ajouté, ce bouton reste masqué.",
       guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer', reinstallHint: 'Icône supprimée ? Réinstaller ici' },
     es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
-      tickets: '🎫 {N} pases', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app korenart.kr…',
+      tickets: '🎫 {N}', vip: '👑 VIP Ilimitado', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app korenart.kr…',
       tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Adivinación'], tabsAria: ['Libros & webtoons', 'Juegos', 'Adivinación'],
       startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elija qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puede cambiarla cuando quiera.',
       optStore: ['📚 Primero libros y webtoons', 'ebooks, guías de examen, webtoons, herramientas web'], optPlay: ['🎮 Primero juegos', '100 juegos gratis'], optFortune: ['🔮 Primero adivinación', 'Saju, tarot, edad cerebral, ayudas'],
@@ -143,7 +143,8 @@
   }
   var LANG = detectLang();
   var T = L[LANG] || L.en;
-  var S4 = MAIN4.indexOf(LANG) >= 0 ? LANG : 'en';
+  /* 2026-12-23 UX 감사 ①-4 — /store/{de,fr,es}/ 도 각자 있으므로 de·fr·es 를 en 으로 떨어뜨리지 않는다 (책 탭·브랜드·회원 링크·앱 시작 모두 현지 언어 유지) */
+  var S4 = LANG;
 
   /* ---------- 페이지 종류 / 활성 탭 ---------- */
   var PAGE = 'store';
@@ -292,7 +293,7 @@
     /* gameok.net 허브가 첫 화면이면: 책·웹툰/사주·운세 시작 선택 시 korenart.kr 해당 화면으로 */
     if (IS_GAMEOK && /^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(path)) {
       if (pref === 'store') { location.replace(KA + '/store/' + S4 + '/?app=1&start=store'); return; }
-      if (pref === 'fortune') { location.replace(GK + '/fortune/' + S4 + '/?app=1&start=fortune'); return; }
+      if (pref === 'fortune') { location.replace(GK + '/fortune/' + LANG + '/?app=1&start=fortune'); return; }
     }
   })();
 
@@ -309,7 +310,8 @@
      일반 웹 브라우저에서 gameok.net 은 기존처럼 gameok.net 경로를 그대로 쓴다. */
   function storeHome() { return IS_GAMEOK ? (KA + '/store/' + S4 + '/') : ('/store/' + S4 + '/'); }
   function gamesHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/'); }
-  function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + S4 + '/') : ('/fortune/' + S4 + '/')) : ('/play/fortune/' + S4 + '/'); }
+  /* 2026-12-22 EU — fortune/{de,fr,es}/ now exists → every language keeps its own fortune page */
+  function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + LANG + '/') : ('/fortune/' + LANG + '/')) : ('/play/fortune/' + LANG + '/'); }
   function memberHome() { return IS_GAMEOK ? (KA + '/store/member/?lang=' + S4) : ('/store/member/?lang=' + S4); }
 
   /* 2026-12-22 — 언어 전환 링크에는 ?lang=<t> 를 반드시 붙인다.
@@ -323,14 +325,14 @@
       var m = p.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m) {
         var tool = m[1];
-        base = (tool === 'fortune' && !main) ? ('/' + t + '/') : ('/' + tool + '/' + t + '/');
+        base = '/' + tool + '/' + t + '/';
       } else base = '/' + t + '/';
     } else if (IS_PLAY) {
       var p2 = path.replace(/^\/play(?=\/)/, '');
       var m2 = p2.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m2) {
         var tool2 = m2[1];
-        base = (tool2 === 'fortune' && !main) ? ('/play/' + t + '/') : ('/play/' + tool2 + '/' + t + '/');
+        base = '/play/' + tool2 + '/' + t + '/';
       } else base = '/play/' + t + '/';
     } else if (PAGE === 'member') {
       base = '/store/member/?lang=' + t;
@@ -661,9 +663,12 @@
       utilEl.appendChild(a);
       return a;
     }
+    /* 🎫 무료 열람권 N장 (또는 👑 VIP 무제한) — 로그인 여부와 관계없이 항상 표시 (body.playing 게임 플레이 중에만 CSS 로 숨김) */
+    var tl = window.KTlLoop;
+    var tbt = tl ? tl.badgeText() : (tl && tl.isVip && tl.isVip() ? T.vip : fmtTickets(st.credits));
+    var badge = addBtn('mpf-ubtn--ticket' + ((tl && tl.isVip && tl.isVip()) ? ' is-vip' : ''), tbt, { 'data-mpf': 'tickets', 'data-ktl-badge': '1' });
+    badge.addEventListener('click', function () { if (window.KTlLoop && KTlLoop.openModal) { try { KTlLoop.openModal(); } catch (e) {} } else { location.href = memberHome(); } });
     if (st.logged) {
-      /* 🎫 열람권 N장 */
-      addLink('mpf-ubtn--ticket', fmtTickets(st.credits), memberHome(), { 'data-mpf': 'tickets', 'data-ticket-count': '1' });
       /* 내 구독/계정 */
       addLink('', T.myacct, memberHome(), { 'data-mpf': 'account' });
       /* 로그아웃 */
@@ -785,7 +790,7 @@
 
       /* 로그인 상태·열람권 갱신 */
       document.addEventListener('km:member', function () { refresh(); });
-      window.addEventListener('storage', function (ev) { if (ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1' || ev.key === 'korenart_pickle_bonus_v1') refresh(); });
+      window.addEventListener('storage', function (ev) { if (ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1' || ev.key === 'korenart_pickle_bonus_v1' || ev.key === 'knplay_tickets_v1' || ev.key === 'ktl_share_day_v1') refresh(); });
       window.addEventListener('pageshow', function () { refresh(); });
       setInterval(refresh, 2500);
 

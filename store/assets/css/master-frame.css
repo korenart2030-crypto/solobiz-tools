@@ -94,3 +94,12 @@ html[data-mpf-page="free"] .top{display:none !important}
 /* 2026-12-22 — 🌐 기타 언어 드롭다운이 모바일에서 .mpf-row1 overflow 에 잘리거나 뒤로 숨지 않도록 최상위로 */
 #mpf .mpf-lang{overflow:visible}
 #mpf .mpf-lang__menu{z-index:2147483000}
+/* 2026-12-23 Ticket Loop — 🎫 상단 배지 반짝임(골드) + VIP 보라 + 배지 바운스 + 단계 칩 */
+.mpf-ubtn--ticket{background:linear-gradient(180deg,#FFF7DF,#FBE7B0);border-color:#E2B64A;color:#5A3A0B !important;font-weight:900;position:relative;overflow:hidden}
+.mpf-ubtn--ticket.is-vip{background:linear-gradient(180deg,#F5EEFF,#E6D8FF);border-color:#7C3AED;color:#3B1E7A !important}
+.mpf-ubtn--ticket.has-tickets::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:mpfTkShimmer 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes mpfTkShimmer{0%{left:-60%}55%{left:120%}100%{left:120%}}
+.mpf-ubtn--ticket.ktl-bump,.mpf-ubtn--ticket.is-bump{animation:mpfTkBump .55s ease-out}
+@keyframes mpfTkBump{0%{transform:scale(1)}35%{transform:scale(1.2)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.mpf-ubtn--ticket.has-tickets::after,.mpf-ubtn--ticket.ktl-bump{animation:none!important}}
+body.playing [data-ktl-badge],body.playing [data-mpf="tickets"]{display:none!important}
