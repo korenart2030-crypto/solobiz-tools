@@ -294,12 +294,12 @@
     ".mz-pickle__t .mz-pickle__l2{font-weight:700;font-size:.92em;line-height:1.35;margin-top:2px;opacity:.92}",
     ".mz-pickle a.mz-pickle__cta{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#2F6FE0;color:#fff !important;",
     ".mz-pickle a.mz-pickle__cta{max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;line-height:1.35}",
-    "  font-weight:800;font-size:13px;text-decoration:none !important;white-space:nowrap;border:1px solid #245BC0;line-height:1.4}",
+    "  font-weight:800;font-size:13px;text-decoration:none !important;white-space:normal;border:1px solid #245BC0;line-height:1.4}",
     ".mz-pickle a.mz-pickle__cta:hover{background:#1F59C4;color:#fff !important}",
     ".mz-topstrip + .mz-pickle-slot .mz-pickle{margin-top:2px}",
     "body.dark .mz-pickle,[data-theme=\"dark\"] .mz-pickle{background:linear-gradient(180deg,rgba(47,111,224,.22),rgba(47,111,224,.10));border-color:rgba(141,176,234,.7);color:#DCE8FF}",
     "body.dark .mz-pickle a.mz-pickle__cta,[data-theme=\"dark\"] .mz-pickle a.mz-pickle__cta{background:#5B93F0;border-color:#7FAEF5;color:#0B1A36 !important}",
-    /* 2026-12-20 — 피클 3장 안내 문구 · 피클 수령 후 스토어 추천 링크 전환 배너 · en/ja/zh 이메일+친구초대 배너(+글로벌 AI 제휴 슬롯) */
+    /* 2026-12-20 — 피클 5장 안내 문구 · 피클 수령 후 스토어 추천 링크 전환 배너 · en/ja/zh 이메일+친구초대 배너(+글로벌 AI 제휴 슬롯) */
     ".mz-pickle__hint{display:block;flex:1 1 100%;font-size:.86em;font-weight:700;line-height:1.45;margin-top:1px;opacity:.9}",
     ".mz-pickle button.mz-pickle__cta{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#2F6FE0;border:1px solid #245BC0;color:#fff;font-family:inherit;font-weight:800;font-size:13px;line-height:1.4;cursor:pointer;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box}",
     ".mz-pickle button.mz-pickle__more{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #9FB8E6;color:#1F4B99;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.35;cursor:pointer}",
@@ -874,17 +874,17 @@
 
   /* ---------- 2b. 피클 초대 강조 배너 (2026-12-20 정책: 한국어 ko 전용) · 체험 안내 · 40% 파트너 ----------
      2026-12-20 송중화 님 확정 — 피클 AI 초대장 페이지가 한국어로만 열려 외국인이 바로 이탈하므로,
-     · ko : 피클 AI 무료 3장 배너 → 3장 수령 후에는 '스토어 전용 추천 링크' 친구 초대 배너로 전환
-     · en/ja/zh : 피클 배너·피클 3장 보너스 UI 완전 제거 → [이메일 무료 1권 + 친구 초대(1+1)] 배너
+     · ko : 피클 AI 무료 3장 배너 → 5장 수령 후에는 '스토어 전용 추천 링크' 친구 초대 배너로 전환
+     · en/ja/zh : 피클 배너·피클 5장 보너스 UI 완전 제거 → [이메일 무료 1권 + 친구 초대(1+1)] 배너
                   (+ PartnerStack 승인 후 monetize-config.js globalAI.partners[].url 이 채워지면 고단가 AI 제휴 링크 자동 표시, data-mz-global-ai) */
   var PICKLE_HINT_TXT = {
-    ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 3권 열람권이 자동 지급됩니다",
-    en: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically.",
-    ja: "新しいタブで開いて20秒たったらこのページに戻るだけで、無料閲覧券3枚が自動付与されます。",
-    zh: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
-    de: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
-    fr: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement.",
-    es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente."
+    ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 5권 열람권이 자동 지급됩니다",
+    en: "Open in a new tab, stay 20 seconds and come back — 5 free book passes are added automatically.",
+    ja: "新しいタブで開いて20秒たったらこのページに戻るだけで、無料閲覧券5枚が自動付与されます。",
+    zh: "在新分頁開啟並停留 20 秒後回到本頁，任選 5 本書的免費閱覽券會自動發放。",
+    de: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
+    fr: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 5 Pass Livre sont ajoutés automatiquement.",
+    es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 5 pases de libro automáticamente."
   };
   var INVITE_SUB_NOTE = {
     ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장 · 친구가 이메일 등록하면 10장이 자동 지급됩니다",
@@ -894,7 +894,7 @@
   };
   var PICKLE_INVITE_TXT = {
     ko: {
-      l1: "🎉 무료 열람권 3장을 받으셨습니다 — 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
+      l1: "🎉 무료 열람권 5장을 받으셨습니다 — 공유 버튼으로 친구에게 전하면 바로 +1장(누를 때마다 계속) · 친구가 이메일 등록하면 10권 더!",
       guest: "📩 이메일 등록하고 내 초대 링크 받기",
       login: "🔗 내 추천 링크 복사하고 친구에게 전하기"
     }
@@ -931,7 +931,7 @@
     });
   }
   function pickleInviteBoxFor() {
-    /* ko — 피클 3장을 이미 받은 방문자: 상단 피클 배너를 내리고 스토어 전용 추천 링크 친구 초대 배너로 전환 */
+    /* ko — 피클 5장을 이미 받은 방문자: 상단 피클 배너를 내리고 스토어 전용 추천 링크 친구 초대 배너로 전환 */
     var b = PICKLE_INVITE_TXT.ko;
     var logged = memberLoggedIn();
     var box = text("div", "mz-pickle mz-pickle--invite");
@@ -986,8 +986,8 @@
     } catch (e) {}
     return box;
   }
-  /* 2026-12-20 — 3장 보너스 오퍼 설정: ko는 피클, en/ja/zh는 GLOBAL_AI_OFFER[lang]이 채워지면
-     한국어 피클과 완전히 같은 3장 보너스 배너·20초 체류 확인·보너스 저장 엔진을 그대로 쓴다.
+  /* 2026-12-20 — 5장 보너스 오퍼 설정: ko는 피클, en/ja/zh는 GLOBAL_AI_OFFER[lang]이 채워지면
+     한국어 피클과 완전히 같은 5장 보너스 배너·20초 체류 확인·보너스 저장 엔진을 그대로 쓴다.
      (채워지기 전까지 en/ja/zh는 피클 배너 없이 이메일 무료 등록·친구 초대 배너만 표시) */
   var GLOBAL_AI_OFFER = (M.globalAI && M.globalAI.offer) || M.GLOBAL_AI_OFFER || {};
   /* ── 2026-12-22 해외 승인 제휴 로테이션 (CJ Affiliate: NordVPN 40% · Corel 5~10%) ──
@@ -1095,7 +1095,7 @@
     ttl.appendChild(text("span", "mz-pickle__l1", cfg.text));
     if (cfg.sub) ttl.appendChild(text("span", "mz-pickle__l2", cfg.sub));
     box.appendChild(ttl);
-    /* 2026-12-20 — 무료 가입 완료 후 복귀하면 3권 자동 지급 안내(체류 시간 문구 금지) */
+    /* 2026-12-20 — 무료 가입 완료 후 복귀하면 5권 자동 지급 안내(체류 시간 문구 금지) */
     box.appendChild(text("span", "mz-pickle__hint", cfg.hint));
     var a = document.createElement("a");
     a.className = "mz-pickle__cta";
@@ -1123,7 +1123,7 @@
       box = pickleReceived() ? pickleInviteBoxFor() : pickleBoxFor(lang);
     } else {
       var hasOffer = offerPoolFor(lang).length > 0;
-      if (hasOffer && !pickleReceived()) box = pickleBoxFor(lang);   /* 승인 제휴 풀 활성 시 동일 3장 보너스 배너(로테이션) */
+      if (hasOffer && !pickleReceived()) box = pickleBoxFor(lang);   /* 승인 제휴 풀 활성 시 동일 5장 보너스 배너(로테이션) */
       else box = emailInviteBoxFor(lang);                           /* 수령 후 — 이메일 무료+친구 초대 배너 */
     }
     if (box) slot.appendChild(box);
@@ -2113,20 +2113,20 @@
      · 2026-12-21 — document.visibilityState / window blur 로 나간 시각을 기록하고 focus / visibilitychange 복귀 시 경과 시간 ≥ 20초 → 새로고침 없이 즉시 "피클 시작 확인! …" + 잠금 모달 닫힘 + 이 책 전편 자동 해제(+ 남은 2장 저장)
      · 20초 미만으로 바로 돌아오면 → "피클 가입을 진행하신 뒤 다시 돌아와 주세요" 안내 */
   var GATE_PICKLE_TXT = {
-    ko: { btn: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 3장 받기 →",
-          wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 원하는 책 무료 열람권 3장이 지급됩니다 (잠시 대기 중…)",
-          ok: "피클 시작 확인! 원하는 책 무료 열람권 3장이 지급됐습니다 🎉",
+    ko: { btn: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 5장 받기 →",
+          wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 원하는 책 무료 열람권 5장이 지급됩니다 (잠시 대기 중…)",
+          ok: "피클 시작 확인! 원하는 책 무료 열람권 5장이 지급됐습니다 🎉",
           early: "피클 가입을 진행하신 뒤 다시 돌아와 주세요" },
-    en: { btn: "🥒 Start Pickle Free & Get 3 Free Book Passes (Any Title) →",
-          wait: "The Pickle invite window has opened! Join and then come back to this screen — 3 free book passes for any title will be added automatically (waiting…)",
-          ok: "Pickle start confirmed! 3 free book passes (any title) added 🎉",
+    en: { btn: "🥒 Start Pickle Free & Get 5 Free Book Passes (Any Title) →",
+          wait: "The Pickle invite window has opened! Join and then come back to this screen — 5 free book passes for any title will be added automatically (waiting…)",
+          ok: "Pickle start confirmed! 5 free book passes (any title) added 🎉",
           early: "Please finish joining Pickle and come back again" },
-    ja: { btn: "🥒 Pickle無料で始めて好きな本の無料閲覧券3枚をもらう →",
-          wait: "Pickleの招待ウィンドウが開きました！登録を進めてこの画面に戻ると、好きな本の無料閲覧券3枚が自動で付与されます（待機中…）",
-          ok: "Pickleスタートを確認！好きな本の無料閲覧券3枚が付与されました 🎉",
+    ja: { btn: "🥒 Pickle無料で始めて好きな本の無料閲覧券5枚をもらう →",
+          wait: "Pickleの招待ウィンドウが開きました！登録を進めてこの画面に戻ると、好きな本の無料閲覧券5枚が自動で付与されます（待機中…）",
+          ok: "Pickleスタートを確認！好きな本の無料閲覧券5枚が付与されました 🎉",
           early: "Pickleの登録を済ませてからもう一度戻ってきてください" }
   };
-  /* 2026-12-20 04:10 — 피클 무료 시작 = 원하는 책 3권 무료! (지금 보던 이 책 1권 즉시 자동 해제 + 남은 보너스 2권 저장 → 다른 유료 책 잠금 창에서 1클릭 열기) */
+  /* 2026-12-20 04:10 — 피클 무료 시작 = 원하는 책 3권 무료! (지금 보던 이 책 1권 즉시 자동 해제 + 남은 보너스 4권 저장 → 다른 유료 책 잠금 창에서 1클릭 열기) */
   var GATE_PICKLE_BONUS_TXT = {
     ko: "🎟️ 무료 열람권으로 바로 열기 (남은 {n}장)",
     en: "🎟️ Open now with a free book pass ({n} left)",
@@ -2145,31 +2145,31 @@
     ja: "🎁 無料閲覧券を使用 — 本が開きました",
     zh: "🎁 已使用免費閱讀券 — 書已開啟"
   };
-  /* 2026-12-20 — 잠금 창 3장 보너스 버튼 문구: ko=피클, en/ja/zh=GLOBAL_AI_OFFER 활성 시 해당 서비스 이름으로 자동 생성 */
+  /* 2026-12-20 — 잠금 창 5장 보너스 버튼 문구: ko=피클, en/ja/zh=GLOBAL_AI_OFFER 활성 시 해당 서비스 이름으로 자동 생성 */
   var GATE_OFFER_TPL = {
-    en: { btn: "✨ Open {N} (20 s) → 3 free book passes (any title) →",
-          wait: "The {N} page has opened! Stay 20 seconds and come back to this screen — 3 free book passes for any title will be added automatically (waiting…)",
-          ok: "{N} visit confirmed! 3 free book passes (any title) added 🎉",
+    en: { btn: "✨ Open {N} (20 s) → 5 free book passes (any title) →",
+          wait: "The {N} page has opened! Stay 20 seconds and come back to this screen — 5 free book passes for any title will be added automatically (waiting…)",
+          ok: "{N} visit confirmed! 5 free book passes (any title) added 🎉",
           early: "Please stay on {N} for 20 seconds, then come back" },
-    ja: { btn: "✨ {N}を20秒チェック → 好きな本の無料閲覧券3枚 →",
-          wait: "{N}のページが開きました！20秒たったらこの画面に戻ると、好きな本の無料閲覧券3枚が自動で付与されます（待機中…）",
-          ok: "{N}の確認が完了！好きな本の無料閲覧券3枚が付与されました 🎉",
+    ja: { btn: "✨ {N}を20秒チェック → 好きな本の無料閲覧券5枚 →",
+          wait: "{N}のページが開きました！20秒たったらこの画面に戻ると、好きな本の無料閲覧券5枚が自動で付与されます（待機中…）",
+          ok: "{N}の確認が完了！好きな本の無料閲覧券5枚が付与されました 🎉",
           early: "{N}のページを20秒見てからもう一度戻ってきてください" },
-    zh: { btn: "✨ 看 {N} 20 秒 → 任選 3 本書的免費閱讀券 →",
-          wait: "{N} 頁面已開啟！停留 20 秒後回到此畫面，任選 3 本書的免費閱讀券將自動發放（等待中…）",
-          ok: "已確認 {N}！已自動發放任選 3 本書的免費閱讀券 🎉",
+    zh: { btn: "✨ 看 {N} 20 秒 → 任選 5 本書的免費閱讀券 →",
+          wait: "{N} 頁面已開啟！停留 20 秒後回到此畫面，任選 5 本書的免費閱讀券將自動發放（等待中…）",
+          ok: "已確認 {N}！已自動發放任選 5 本書的免費閱讀券 🎉",
           early: "請在 {N} 停留 20 秒後再回到此頁" },
-    de: { btn: "✨ {N} 20 s ansehen → 3 Gratis-Buch-Pässe (beliebiger Titel) →",
-          wait: "Die {N}-Seite wurde geöffnet! 20 Sekunden bleiben und zu diesem Bildschirm zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben (warte…)",
-          ok: "{N}-Besuch bestätigt! 3 Gratis-Buch-Pässe (beliebiger Titel) gutgeschrieben 🎉",
+    de: { btn: "✨ {N} 20 s ansehen → 5 Gratis-Buch-Pässe (beliebiger Titel) →",
+          wait: "Die {N}-Seite wurde geöffnet! 20 Sekunden bleiben und zu diesem Bildschirm zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben (warte…)",
+          ok: "{N}-Besuch bestätigt! 5 Gratis-Buch-Pässe (beliebiger Titel) gutgeschrieben 🎉",
           early: "Bitte bleib 20 Sekunden auf {N} und komm dann zurück" },
-    fr: { btn: "✨ Voir {N} 20 s → 3 Pass Livre gratuits (n'importe quel titre) →",
-          wait: "La page {N} est ouverte ! Restez 20 secondes puis revenez sur cet écran — 3 Pass Livre seront ajoutés automatiquement (attente…)",
-          ok: "Visite de {N} confirmée ! 3 Pass Livre (n'importe quel titre) ajoutés 🎉",
+    fr: { btn: "✨ Voir {N} 20 s → 5 Pass Livre gratuits (n'importe quel titre) →",
+          wait: "La page {N} est ouverte ! Restez 20 secondes puis revenez sur cet écran — 5 Pass Livre seront ajoutés automatiquement (attente…)",
+          ok: "Visite de {N} confirmée ! 5 Pass Livre (n'importe quel titre) ajoutés 🎉",
           early: "Restez 20 secondes sur {N} puis revenez" },
-    es: { btn: "✨ Ver {N} 20 s → 3 pases de libro gratis (cualquier título) →",
-          wait: "¡La página de {N} se ha abierto! Permanece 20 segundos y vuelve a esta pantalla — se añadirán automáticamente 3 pases de libro (esperando…)",
-          ok: "¡Visita a {N} confirmada! 3 pases de libro (cualquier título) añadidos 🎉",
+    es: { btn: "✨ Ver {N} 20 s → 5 pases de libro gratis (cualquier título) →",
+          wait: "¡La página de {N} se ha abierto! Permanece 20 segundos y vuelve a esta pantalla — se añadirán automáticamente 5 pases de libro (esperando…)",
+          ok: "¡Visita a {N} confirmada! 5 pases de libro (cualquier título) añadidos 🎉",
           early: "Permanece 20 segundos en {N} y luego vuelve" }
   };
   function gateOfferTxt(lang) {
@@ -2201,7 +2201,7 @@
       var raw = lsGet(PICKLE_BONUS_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      if (typeof o === "number") return { total: 3, remaining: o, granted: true, at: Date.now() };
+      if (typeof o === "number") return { total: 5, remaining: o, granted: true, at: Date.now() };
       if (o && typeof o.remaining === "number") {
         if (o.at && (Date.now() - Number(o.at)) > PICKLE_BONUS_TTL_MS) return null;   /* 30일 지나면 만료 */
         return o;
@@ -2211,8 +2211,8 @@
   }
   function pickleBonusGrant() {
     var cur = pickleBonusGet();
-    if (cur) return cur;   /* 총 3권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
-    var b = { total: 3, remaining: 2, granted: true, at: Date.now() };
+    if (cur) return cur;   /* 총 5권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
+    var b = { total: 5, remaining: 4, granted: true, at: Date.now() };
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
     return b;
   }
@@ -2224,7 +2224,7 @@
     cur.used_at = Date.now();
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(cur));
     pickleMarkUnlocked(slug || C.slug);
-    /* 2026-12-20 04:12 — 3권을 전부 쓰면(0권) claimed=1 → 다음 책부터는 친구 초대(1+1)/결제하기 정상 사이클로 복귀 */
+    /* 2026-12-20 04:12 — 5권을 전부 쓰면(0권) claimed=1 → 다음 책부터는 친구 초대(1+1)/결제하기 정상 사이클로 복귀 */
     if (cur.remaining <= 0) lsSet(PICKLE_CLAIMED_KEY, "1");
     return cur;
   }
@@ -2249,17 +2249,17 @@
     el.textContent = txt || "";
     el.className = "mz-gate__pickleaux-msg" + (cls ? " " + cls : "");
   }
-  /* 2026-12-20 05:30 — 아직 피클 3권을 받지 않았는지(미수령) */
+  /* 2026-12-20 05:30 — 아직 피클 5권을 받지 않았는지(미수령) */
   function pickleCanGrant3() {
     if (pickleClaimed()) return false;
     var cur = pickleBonusGet();
     return !(cur && cur.remaining > 0);
   }
-  /* 잠금 없는 페이지(계산기·목록·상세·무료 리더 등)에서 20초 체류 후 복귀 시 3장 전액 지급 */
+  /* 잠금 없는 페이지(계산기·목록·상세·무료 리더 등)에서 20초 체류 후 복귀 시 5장 전액 지급 */
   function pickleBonusGrantFull() {
     var cur = pickleBonusGet();
     if (cur && cur.remaining > 0) return cur;
-    var b = { total: 3, remaining: 3, granted: true, at: Date.now() };
+    var b = { total: 5, remaining: 5, granted: true, at: Date.now() };
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
     return b;
   }
@@ -2317,12 +2317,12 @@
         }
         try { toast(pt.ok); } catch (e) {}
         pickleMarkUnlocked(C.slug);   /* 지금 보던 이 책 즉시 자동 해제 (1권 사용) */
-        pickleBonusGrant();           /* 남은 보너스 2권 저장 — 총 3권, 계정/기기당 1회 */
+        pickleBonusGrant();           /* 남은 보너스 4권 저장 — 총 5권, 계정/기기당 1회 */
         /* 즉시 잠금 모달을 닫고 전편 해제(광고 포함 리더 모드) — 새로고침 없이 그 자리에서 열린다 */
         try { applyMemberUnlock(true); } catch (e) { try { unlockAndRefresh(); } catch (e2) {} }
         try { refreshMemberUI(); } catch (e) {}
       } else {
-        /* 잠금 없는 페이지(계산기·목록·상세·해제된 무료 리더 등): 원하는 책 무료 열람권 3장 즉시 지급 */
+        /* 잠금 없는 페이지(계산기·목록·상세·해제된 무료 리더 등): 원하는 책 무료 열람권 5장 즉시 지급 */
         pickleBonusGrantFull();
         try { toast(pt.ok); } catch (e) {}
         if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
@@ -2356,7 +2356,7 @@
     }
     if (a.getAttribute("data-mz-pickle-start") === "1") return;
     if (!pickleCanGrant3()) return;
-    /* 잠금 창·인라인 잠금 안내의 피클 버튼 → 현재 책 해제(1권)+2장 저장, 페이지 상단·중간 배너 → 3장 전액 지급 */
+    /* 잠금 창·인라인 잠금 안내의 피클 버튼 → 현재 책 해제(1권)+4장 저장, 페이지 상단·중간 배너 → 5장 전액 지급 */
     var inGate = !!(a.closest && a.closest("#mz-gate, .mz-gate-inline"));
     pickleAuxStart(inGate);
   }, true);
@@ -2392,7 +2392,7 @@
     g.innerHTML =
       '<div class="mz-gate__panel" role="dialog" aria-modal="true" aria-labelledby="mz-gate-title">' +
       '<button type="button" class="mz-gate__x" aria-label="">&times;</button>' +
-      /* 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상일 때 맨 위 진한 주황 버튼 */
+      /* 남은 무료 열람권(회원 크레딧 + 피클 5권 보너스) 1권 이상일 때 맨 위 진한 주황 버튼 */
       '<button type="button" class="mz-gate__creditcta" id="mz-gate-credit-cta" data-km-act="credit-cta" hidden></button>' +
       '<div class="mz-gate__head">' +
       '<div class="mz-gate__badge"></div>' +
@@ -2402,7 +2402,7 @@
       /* ① 무료 열람·보관 */
       '<section class="mz-gate__block mz-gate__block--free" id="mz-gate-invite" data-mz-gate-invite="1">' +
       '<p class="mz-gate__bhead" id="mz-gate-invite-head"></p>' +
-      /* 2026-12-21 순서 역전 — ① 고단가 미션(AI 무료 가입 20초 → +3장)을 맨 위 1순위로 크게 */
+      /* 2026-12-21 순서 역전 — ① 고단가 미션(AI 무료 가입 20초 → +5장)을 맨 위 1순위로 크게 */
       '<div class="mz-gate__pickleaux" id="mz-gate-pickle-aux" data-mz-pickle-aux="1"></div>' +
       '<div class="mz-gate__offer mz-gate__offer--mail" id="mz-gate-offer-mail" data-mz-gate-offer="mail">' +
       '<p class="mz-gate__offer-t" id="mz-gate-mail-t"></p>' +
@@ -2727,7 +2727,7 @@
     isUnlocked: function () { return !!GATE.unlocked; },
     open: function () { try { openGate(); } catch (e) {} },
     context: function () { return { page: C.page, slug: C.slug, lang: C.lang, free: !!C.free }; },
-    /* 2026-12-20 04:10·04:12 — 피클 3권 보너스: 남은 권수 / 이미 연 책 / 1클릭 사용 */
+    /* 2026-12-20 04:10·04:12 — 피클 5권 보너스: 남은 권수 / 이미 연 책 / 1클릭 사용 */
     pickleBonusLeft: function () { var b = pickleBonusGet(); return (b && b.remaining > 0) ? b.remaining : 0; },
     pickleUnlocked: function (slug) { try { return pickleSlugUnlocked(slug || C.slug); } catch (e) { return false; } },
     usePickleBonus: function (slug) {
@@ -2889,7 +2889,7 @@
     var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
     var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
     var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
-    /* 2026-12-21 순서 역전 — AI 미션(피클·글로벌 AI 20초 → +3장)을 무료 블록 맨 위 1순위로 */
+    /* 2026-12-21 순서 역전 — AI 미션(피클·글로벌 AI 20초 → +5장)을 무료 블록 맨 위 1순위로 */
     if (!isAdFree() && offerCfg(ilang)) {
       var ipb = pickleBoxFor(ilang);
       var aihost = box.querySelector('.mz-gate-inline__ai');
@@ -4158,7 +4158,7 @@
      책 리더 화면을 넘길 때마다 document 에 'korenart:reader-turn' 이벤트를 보내고,
      window.GameokPWA.bookView() 가 있으면 안전하게 호출한다(없으면 아무 것도 안 함).
      → GAMEOK 놀이터 pwa.js(pwa.js 의 KP.pwa.bookView)는 이 호출을 화면 열람 횟수로 세어
-       6번째 열람에서 '앱으로 보시면 책 무료 열람권 3장' 안내를 1회 띄운다.
+       6번째 열람에서 '앱으로 보시면 책 무료 열람권 5장' 안내를 1회 띄운다.
      이미 설치됨/앱(standalone)으로 실행 중이면 아예 호출하지 않는다(미노출 유지).
      ※ 옵셔널 체이닝(?.)은 구형 브라우저에서 이 파일 전체 파싱을 깨므로 쓰지 않는다. */
   function initGameokReaderHook() {
@@ -4465,10 +4465,10 @@
 
   /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
   var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① AI 무료 체험(20초) → +3장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 읽을 때마다 → 평생 매일 1권 공짜", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", close: "계속 읽기 →" },
-    en: { title: "🎁 Read One Book Free Every Day", s1: "① Free AI trial (20 s) → +3 passes first · then email · share if needed", s2: "② Every 25 paid screens → 1 free book every day, forever", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", close: "Keep reading →" },
-    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずAI無料体験（20秒）→ +3枚 · 必要ならメール・シェア", s2: "② 有料本文25画面読むたび → 毎日1冊ずっと無料", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", close: "続きを読む →" },
-    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先免費體驗 AI（20 秒）→ +3 張 · 需要更多再填信箱・分享", s2: "② 每讀付費本文 25 畫面 → 每天免費 1 本", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", close: "繼續閱讀 →" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① AI 무료 체험(20초) → +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 읽을 때마다 → 평생 매일 1권 공짜", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", close: "계속 읽기 →" },
+    en: { title: "🎁 Read One Book Free Every Day", s1: "① Free AI trial (20 s) → +5 passes first · then email · share if needed", s2: "② Every 25 paid screens → 1 free book every day, forever", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", close: "Keep reading →" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずAI無料体験（20秒）→ +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面読むたび → 毎日1冊ずっと無料", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", close: "続きを読む →" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先免費體驗 AI（20 秒）→ +5 張 · 需要更多再填信箱・分享", s2: "② 每讀付費本文 25 畫面 → 每天免費 1 本", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", close: "繼續閱讀 →" }
   };
   function rewardBreakSvg() {
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +

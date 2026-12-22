@@ -1126,27 +1126,27 @@
       '<button type="button" class="km-btn km-btn--ghost km-btn--block km-signup-login" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>";
   }
 
-  /* 2026-12-21 — 열람권 획득 방법 순서 역전: ① 고단가 미션(피클 / 글로벌 AI 20초 체험 → 무료 열람권 +3장) 1순위 · ② 친구 초대(+1장) 보조 */
+  /* 2026-12-21 — 열람권 획득 방법 순서 역전: ① 고단가 미션(피클 / 글로벌 AI 20초 체험 → 무료 열람권 +5장) 1순위 · ② 친구 초대(+1장) 보조 */
   var AIM_TXT = {
-    ko: { badge: "① 1순위 미션 · AD", title: "AI 무료 체험 20초 → 무료 열람권 3장 받기",
-          desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 3권이 열람권으로 바로 지급됩니다.",
-          btn: "🥒 피클 AI 무료 시작하고 무료 열람권 3장 받기 →",
-          done: "✅ AI 미션 완료 — 무료 열람권 3장이 지급됐어요!",
+    ko: { badge: "① 1순위 미션 · AD", title: "AI 무료 체험 20초 → 무료 열람권 5장 받기",
+          desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 5권이 열람권으로 바로 지급됩니다.",
+          btn: "🥒 피클 AI 무료 시작하고 무료 열람권 5장 받기 →",
+          done: "✅ AI 미션 완료 — 무료 열람권 5장이 지급됐어요!",
           aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
-    en: { badge: "① Top partner mission · AD", title: "Free 20-second partner trial → 3 free book passes",
-          desc: "Open {partner} in a new tab, stay 20 seconds and come back to this page — 3 free book passes are added automatically.",
-          btn: "✨ Open {partner} (20 s) → 3 free book passes",
-          done: "✅ Mission complete — 3 free book passes added!",
+    en: { badge: "① Top partner mission · AD", title: "Free 20-second partner trial → 5 free book passes",
+          desc: "Open {partner} in a new tab, stay 20 seconds and come back to this page — 5 free book passes are added automatically.",
+          btn: "✨ Open {partner} (20 s) → 5 free book passes",
+          done: "✅ Mission complete — 5 free book passes added!",
           aux: "② Need more? — Recommend to a friend (+1 pass)" },
-    ja: { badge: "① 最優先パートナーミッション・AD", title: "パートナーを20秒チェック → 無料閲覧券3枚",
-          desc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
-          btn: "✨ {partner} を20秒チェック → 無料閲覧券3枚",
-          done: "✅ ミッション完了 — 無料閲覧券3枚が付与されました！",
+    ja: { badge: "① 最優先パートナーミッション・AD", title: "パートナーを20秒チェック → 無料閲覧券5枚",
+          desc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。",
+          btn: "✨ {partner} を20秒チェック → 無料閲覧券5枚",
+          done: "✅ ミッション完了 — 無料閲覧券5枚が付与されました！",
           aux: "② もっと必要なら — 友だちに紹介してみましょう（+1枚）" },
-    zh: { badge: "① 首要任務 · AD", title: "看合作夥伴 20 秒 → 送 3 張免費閱覽券",
-          desc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
-          btn: "✨ 看 {partner} 20 秒 → 3 張閱覽券",
-          done: "✅ 任務完成 — 已贈送 3 張免費閱覽券！",
+    zh: { badge: "① 首要任務 · AD", title: "看合作夥伴 20 秒 → 送 5 張免費閱覽券",
+          desc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 5 本書的免費閱覽券會自動發放。",
+          btn: "✨ 看 {partner} 20 秒 → 5 張閱覽券",
+          done: "✅ 任務完成 — 已贈送 5 張免費閱覽券！",
           aux: "② 還不夠？— 推薦給朋友（+1 張）" },
     de: { badge: "① Top-Partnermission · Werbung", title: "20 Sekunden Partner ansehen → 5 Gratis-Buch-Pässe",
           desc: "Öffnen Sie {partner} in einem neuen Tab, bleiben Sie 20 Sekunden und kehren Sie auf diese Seite zurück — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
@@ -1295,7 +1295,7 @@
     var t = AIM_TXT[normLang(lang)] || AIM_TXT[fallbackLang(normLang(lang))] || AIM_TXT.ko;
     return '<p class="km-aimis__aux" data-km-aim-aux="1">' + esc(t.aux) + '</p>';
   }
-  /* 회원 페이지에서 AI 미션 링크를 누르고 20초 이상 머물렀다 돌아오면(monetize.js 가 없는 페이지) 3장 지급 */
+  /* 회원 페이지에서 AI 미션 링크를 누르고 20초 이상 머물렀다 돌아오면(monetize.js 가 없는 페이지) 5장 지급 */
   function aiMissionGrantOnReturn(lang) {
     if (window.KorenartGate) return false;          /* 스토어 페이지는 monetize.js 엔진이 지급 */
     if (!pickleEngineLang()) return false;
@@ -1304,7 +1304,7 @@
     try { cur = raw ? JSON.parse(raw) : null; } catch (e) {}
     if (cur && typeof cur.remaining === "number" && cur.remaining > 0) return false;
     try { if (lsGet("korenart_pickle_claimed_v1") === "1") return false; } catch (e) {}
-    try { lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 3, remaining: 3, granted: true, at: Date.now() })); } catch (e) { return false; }
+    try { lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 5, remaining: 5, granted: true, at: Date.now() })); } catch (e) { return false; }
     var l = normLang(lang || currentLang());
     try { toast((AIM_TXT[l] || AIM_TXT.ko).done, 5200); } catch (e) {}
     try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e) {}
@@ -1632,7 +1632,7 @@
     });
   }
 
-  /* 2026-12-20 04:12 — 남은 무료 열람권 합계 = 피클 3권 보너스(localStorage) + 회원 무료 열람권(free_credits)
+  /* 2026-12-20 04:12 — 남은 무료 열람권 합계 = 피클 5권 보너스(localStorage) + 회원 무료 열람권(free_credits)
      1권 이상이면 유료 책 상세 페이지·잠금 창 맨 위에 진한 주황 대형 버튼 [🎟️ 내 무료 열람권으로 바로 보기 (남은 N권)]
      클릭: 보너스 있으면 보너스부터 1권 차감·즉시 해제, 없으면 회원 크레딧 차감·즉시 해제 */
   var CREDIT_CTA = {
@@ -1797,7 +1797,7 @@
     ja: "🎁 無料閲覧券を使用 — 本が開きました（残り{N}枚）",
     zh: "🎁 已使用免費閱覽券 — 書已開啟（剩餘 {N} 張）"
   };
-  /* 2026-12-20 — 3장 열람권 보너스 엔진 활성 언어: ko(피클) 만. en/ja/zh는 GLOBAL_AI_OFFER[lang]이 설정되면 그때 열린다. */
+  /* 2026-12-20 — 5장 열람권 보너스 엔진 활성 언어: ko(피클) 만. en/ja/zh는 GLOBAL_AI_OFFER[lang]이 설정되면 그때 열린다. */
   function pickleEngineLang() {
     var l = currentLang();
     if (l === "ko") return "ko";
@@ -1856,7 +1856,7 @@
   }
   function pickleBonusLeft() {
     if (aiMoveNotYetVerified()) return 0;
-    if (!pickleEngineLang()) return 0;            /* 2026-12-20 — 피클 3장 보너스는 ko 전용(또는 GLOBAL_AI_OFFER 설정 언어만) */
+    if (!pickleEngineLang()) return 0;            /* 2026-12-20 — 피클 5장 보너스는 ko 전용(또는 GLOBAL_AI_OFFER 설정 언어만) */
     try {
       var raw = lsGet("korenart_pickle_bonus_v1");
       if (!raw) return 0;
@@ -2100,7 +2100,7 @@
     var slug = el.getAttribute("data-km-slug") || pi.slug || state.readerSlug || "";
     if (!slug) return;
     if (el.getAttribute("data-km-busy") === "1") return;
-    /* ① 피클 3권 보너스가 남아 있으면 보너스부터 1권 차감·즉시 해제 */
+    /* ① 피클 5권 보너스가 남아 있으면 보너스부터 1권 차감·즉시 해제 */
     if (pickleBonusLeft() >= 1 && window.KorenartGate && typeof window.KorenartGate.usePickleBonus === "function") {
       var left = null;
       try { left = window.KorenartGate.usePickleBonus(slug); } catch (e) {}
@@ -2386,16 +2386,16 @@
   }
 
   /* 2026-12-20 — 추천 링크(?ref=CODE)로 들어온 친구에게 보여 주는 100% 무료 원스톱 2단계 환영 배너 (4개국)
-     KO: ① 피클 AI 100% 무료 가입 → 무료 열람권 3장 받기 → ② 이메일 1초 등록 → +1장 더 (총 4장!)
+     KO: ① 피클 AI 100% 무료 가입 → 무료 열람권 5장 받기 → ② 이메일 1초 등록 → +1장 더 (총 6장!)
      EN/JA/ZH: 글로벌 AI 무료 가입(연결 시) 또는 이메일 1초 등록 → +1장! (한국어 전용 피클 링크는 절대 노출하지 않는다) */
   var REFW = {
     ko: {
       badge: "🎉 친구 초대 링크로 오셨어요 · 100% 무료",
-      title: "지금 가입하면 100% 무료 — 무료 열람권 총 4장!",
-      s1t: "① 피클 AI 100% 무료 가입 → 무료 열람권 <b>3장</b> 받기",
-      s1b: "🥒 피클 AI 100% 무료 가입하고 3장 받기 →",
-      s1n: "새 창에서 피클 AI 무료 가입을 마치고 이 화면으로 돌아오면 3장이 자동으로 들어와요.",
-      s2t: "② 이메일 1초 등록 → <b>+1장 더</b> (총 4장!)",
+      title: "지금 가입하면 100% 무료 — 무료 열람권 총 6장!",
+      s1t: "① 피클 AI 100% 무료 가입 → 무료 열람권 <b>5장</b> 받기",
+      s1b: "🥒 피클 AI 100% 무료 가입하고 5장 받기 →",
+      s1n: "새 창에서 피클 AI 무료 가입을 마치고 이 화면으로 돌아오면 5장이 자동으로 들어와요.",
+      s2t: "② 이메일 1초 등록 → <b>+1장 더</b> (총 6장!)",
       btn: "🎁 이메일 넣고 바로 +1장 받기 →",
       note: "이메일을 넣으면 무료 열람권 1장이 그 자리에서 바로 지급되고, 초대해 준 친구도 1권 무료로 열립니다."
     },
@@ -2405,10 +2405,10 @@
       s1t: "① Free email sign-up in 1 second → <b>1 free book pass</b>",
       btn: "🎁 Enter your email and get +1 pass now →",
       s2t: "② Share with a friend → <b>+1 more</b> (your friend gets 1 free book too!)",
-      s1tG: "① Join {partner} 100% free → get <b>3 free passes</b>",
-      s1bG: "🎁 Start {partner} free and get 3 passes →",
-      s1nG: "Finish your free sign-up with {partner} in the new tab and come back — 3 passes are added automatically.",
-      s2tG: "② Free email sign-up in 1 second → <b>+1 more</b> (4 total!)",
+      s1tG: "① Join {partner} 100% free → get <b>5 free passes</b>",
+      s1bG: "🎁 Start {partner} free and get 5 passes →",
+      s1nG: "Finish your free sign-up with {partner} in the new tab and come back — 5 passes are added automatically.",
+      s2tG: "② Free email sign-up in 1 second → <b>+1 more</b> (6 total!)",
       btnG: "🎁 Sign up in 1 second and get +1 more →",
       note: "Enter your email and your 1 free book credit is added on the spot — the friend who invited you also gets a book free."
     },
@@ -2418,10 +2418,10 @@
       s1t: "① メールで1秒無料登録 → <b>無料閲覧券1枚</b>",
       btn: "🎁 メールを入れてすぐ +1枚もらう →",
       s2t: "② 友だちにシェア → <b>もう＋1枚</b>（友だちも1冊無料！）",
-      s1tG: "① {partner} を100%無料で始める → <b>無料閲覧券3枚</b>",
-      s1bG: "🎁 {partner} を無料で始めて3枚もらう →",
-      s1nG: "新しいタブで {partner} の無料登録を済ませてこの画面に戻ると、3枚が自動で付与されます。",
-      s2tG: "② メールで1秒無料登録 → <b>もう＋1枚</b>（合計4枚！）",
+      s1tG: "① {partner} を100%無料で始める → <b>無料閲覧券5枚</b>",
+      s1bG: "🎁 {partner} を無料で始めて5枚もらう →",
+      s1nG: "新しいタブで {partner} の無料登録を済ませてこの画面に戻ると、5枚が自動で付与されます。",
+      s2tG: "② メールで1秒無料登録 → <b>もう＋1枚</b>（合計6枚！）",
       btnG: "🎁 メールを入れてすぐ +1枚もらう →",
       note: "メールアドレスを入れると無料閲覧券1枚がその場ですぐ付与され、招待した友だちも1冊無料で読めます。"
     },
@@ -2431,10 +2431,10 @@
       s1t: "① 信箱 1 秒免費註冊 → <b>免費閱覽券 1 張</b>",
       btn: "🎁 填信箱立刻拿 +1 張 →",
       s2t: "② 分享給朋友 → <b>再 +1 張</b>（朋友也免費 1 本！）",
-      s1tG: "① 免費加入 {partner} → <b>免費閱覽券 3 張</b>",
-      s1bG: "🎁 免費開始 {partner} 拿 3 張 →",
-      s1nG: "在新分頁完成 {partner} 免費註冊後回到本頁，3 張會自動發放。",
-      s2tG: "② 信箱 1 秒免費註冊 → <b>再 +1 張</b>（共 4 張！）",
+      s1tG: "① 免費加入 {partner} → <b>免費閱覽券 5 張</b>",
+      s1bG: "🎁 免費開始 {partner} 拿 5 張 →",
+      s1nG: "在新分頁完成 {partner} 免費註冊後回到本頁，5 張會自動發放。",
+      s2tG: "② 信箱 1 秒免費註冊 → <b>再 +1 張</b>（共 6 張！）",
       btnG: "🎁 填信箱立刻拿 +1 張 →",
       note: "填入信箱，免費閱覽券 1 張立即當場贈送，邀請您的朋友也能免費讀 1 本。"
     }
@@ -2555,22 +2555,22 @@
   /* 2026-12-21 최종 확정 — 상세 페이지 테두리 박스 1개: 「평생 매일 1권 무료로 보는 방법」 3줄 + 선행 미션 상태 + [공유하기] + 작은 GAMEOK 링크 */
   var UXM_TXT = {
     ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
-          l1: "① 먼저 AI 무료 가입(20초) → 무료 열람권 3장 · 더 필요하면 이메일·친구 초대",
+          l1: "① 먼저 AI 무료 가입(20초) → 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
           l2: "② 유료 본문 25화면 정독 → 매일 열람권 +1장 자동 지급",
           l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900($2.99/¥390) 구독",
           share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
-          l1: "① First: free AI sign-up (20 s) → 3 free book passes · then email · share with a friend if you need more",
+          l1: "① First: free AI sign-up (20 s) → 5 free book passes · then email · share with a friend if you need more",
           l2: "② Read 25 paid screens → +1 free book pass every day",
           l3: "③ Prefer it simple, no ads → ₩2,900 ($2.99 / ¥390) a month",
           share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
-          l1: "① まずAI無料登録（20秒）→ 無料閲覧券3枚 · もっと必要ならメール・友だち招待",
+          l1: "① まずAI無料登録（20秒）→ 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
           l2: "② 有料本文25画面読了 → 毎日閲覧券 +1枚を自動プレゼント",
           l3: "③ 広告なしですっきり読みたい方は月額 ¥390（₩2,900 / $2.99）プラン",
           share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
-          l1: "① 先免費註冊 AI（20 秒）→ 免費閱覽券 3 張 · 還需要再填信箱・邀請好友",
+          l1: "① 先免費註冊 AI（20 秒）→ 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
           l2: "② 讀完付費本文 25 畫面 → 每天自動 +1 張閱覽券",
           l3: "③ 想更輕鬆無廣告 → 每月 $2.99（₩2,900 / ¥390）訂閱",
           share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" }
@@ -2689,7 +2689,7 @@
         h += '<p class="km-gate__hint km-gate__ready">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>";
         h += '<button type="button" class="km-btn km-btn--green km-gate__claim km-claim-big" id="km-gate-claim" data-km-act="claim-book" data-km-slug="' + esc(slug) + '">' + esc(nfmt(cx("claim_book_btn", lang), credits)) + "</button>";
       } else if (pickleBonusLeft() >= 1) {
-        /* 피클 3권 보너스가 남아 있으면 잠금 창 맨 위 주황 버튼으로 1클릭 열람 */
+        /* 피클 5권 보너스가 남아 있으면 잠금 창 맨 위 주황 버튼으로 1클릭 열람 */
         h += '<p class="km-gate__hint km-gate__ready">' + esc(nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, totalFreeLeft())) + "</p>";
       } else {
         h += '<p class="km-gate__hint">' + esc(cx("no_credits_hint2", lang)) + "</p>";
@@ -3584,25 +3584,25 @@
     ko: { label: '열람권 0장 · 다음 할 일', s1: '① 이메일', s2: '② 미션', s3: '③ 친구 초대·공유',
           h1: '① 이메일 1초 등록 → 무료 열람권 1장', s1sub: '이메일을 넣으면 그 자리에서 무료 열람권 1장이 지급되고, 지금 보던 이 책을 바로 이어서 볼 수 있어요.',
           b1: '📩 이메일 등록하고 무료 열람권 받기 →', l1: '이미 등록하셨나요? 이메일로 로그인',
-          h2: '② 무료 미션 한 번만 → 원하는 책 열람권 +3장', s2sub: '아래 미션 버튼을 누르고 20초 머물다 돌아오면 열람권 3장이 지급돼요. 지금 보던 책을 바로 열 수 있어요.',
+          h2: '② 무료 미션 한 번만 → 원하는 책 열람권 +5장', s2sub: '아래 미션 버튼을 누르고 20초 머물다 돌아오면 열람권 5장이 지급돼요. 지금 보던 책을 바로 열 수 있어요.',
           h3: '③ 친구 초대·공유 → 무제한 열람권 +1장씩', s3sub: '공유할 때마다 +1장(횟수 제한 없음). 친구가 이메일로 등록하면 +10장을 더 드려요.',
           ret: '방금 보던 책', cont: '계속하기 →', contAria: '방금 보던 책 · 계속하기' },
     en: { label: '0 passes · next step', s1: '① Email', s2: '② Mission', s3: '③ Invite/share',
           h1: '① Enter your email — 1 free book pass in 1 second', s1sub: 'Your 1 free book pass is added on the spot and you can continue reading this book right away.',
           b1: '📩 Enter email & get 1 free pass →', l1: 'Already registered? Sign in with email',
-          h2: '② One free mission → 3 book passes', s2sub: 'Tap the mission button below, stay 20 seconds and come back — 3 passes are added. Open this book right away.',
+          h2: '② One free mission → 5 book passes', s2sub: 'Tap the mission button below, stay 20 seconds and come back — 5 passes are added. Open this book right away.',
           h3: '③ Share / invite a friend → +1 pass each, unlimited', s3sub: 'Every share adds +1 pass (no limit). When a friend signs up by email, you get 10 more.',
           ret: 'Just reading', cont: 'Continue →', contAria: 'Just reading · Continue' },
     ja: { label: '閲覧券0枚 · 次にすること', s1: '① メール', s2: '② ミッション', s3: '③ 友人招待・共有',
           h1: '① メール登録1秒 → 無料閲覧券1枚', s1sub: 'メールを入れるとその場で無料閲覧券1枚が付与され、今読んでいたこの本をすぐ続けて読めます。',
           b1: '📩 メール登録して無料閲覧券をもらう →', l1: '登録済みですか？メールでログイン',
-          h2: '② 無料ミッション1回 → 好きな本の閲覧券+3枚', s2sub: '下のミッションボタンを押して20秒ほどで戻ると、閲覧券3枚が付与されます。今読んでいた本をすぐ開けます。',
+          h2: '② 無料ミッション1回 → 好きな本の閲覧券+5枚', s2sub: '下のミッションボタンを押して20秒ほどで戻ると、閲覧券5枚が付与されます。今読んでいた本をすぐ開けます。',
           h3: '③ 友だちに共有・招待 → 無制限に+1枚ずつ', s3sub: '共有するたびに+1枚（回数無制限）。友だちがメール登録するとさらに+10冊。',
           ret: 'さっき読んでいた本', cont: '続きを読む →', contAria: 'さっき読んでいた本 · 続きを読む' },
     zh: { label: '閱覽券 0 張 · 下一步', s1: '① 信箱', s2: '② 任務', s3: '③ 好友邀請·分享',
           h1: '① 填信箱 1 秒 → 免費閱覽券 1 張', s1sub: '填寫信箱後立刻贈送免費閱覽券 1 張，剛剛看的這本書可以馬上接著看。',
           b1: '📩 填信箱領免費閱覽券 →', l1: '已經註冊過？用信箱登入',
-          h2: '② 免費任務一次 → 想看書的閱覽券 +3 張', s2sub: '點下面的任務按鈕，停留 20 秒回來就送 3 張閱覽券，剛剛看的書可以馬上打開。',
+          h2: '② 免費任務一次 → 想看書的閱覽券 +5 張', s2sub: '點下面的任務按鈕，停留 20 秒回來就送 5 張閱覽券，剛剛看的書可以馬上打開。',
           h3: '③ 邀請·分享好友 → 每次 +1 張，無限次', s3sub: '每分享一次 +1 張（次數不限）。好友用信箱註冊再送 10 本。',
           ret: '剛剛看的書', cont: '繼續閱讀 →', contAria: '剛剛看的書 · 繼續閱讀' }
   };
