@@ -51,12 +51,45 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
+  /* 2026-12-22 — 영구 로그인: localStorage(무만료) + 쿠키(Max-Age 365일) 이중 보관.
+     localStorage 가 브라우저 정리로 비어도 쿠키의 토큰으로 자동 복구하고, 로그아웃 시 둘 다 지운다.
+     서버 세션도 10년(슬라이딩 연장)이라 사용자가 직접 로그아웃하기 전에는 풀리지 않는다. */
+  var TOKEN_COOKIE = "korenart_member_token_v1";
+  var TOKEN_COOKIE_MAX_AGE = 31536000; /* 365일 */
+  function cookieGet(name) {
+    try {
+      var parts = document.cookie ? document.cookie.split(";") : [];
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].replace(/^\s+/, "");
+        if (kv.indexOf(name + "=") === 0) return decodeURIComponent(kv.slice(name.length + 1));
+      }
+    } catch (e) {}
+    return "";
+  }
+  function cookieSet(name, val, maxAge) {
+    try {
+      var c = name + "=" + encodeURIComponent(val) + "; Path=/; Max-Age=" + maxAge + "; SameSite=Lax";
+      if (location.protocol === "https:") c += "; Secure";
+      document.cookie = c;
+    } catch (e) {}
+  }
+  function rememberTokenCookie(token) { if (token) cookieSet(TOKEN_COOKIE, token, TOKEN_COOKIE_MAX_AGE); }
+  function forgetTokenCookie() { cookieSet(TOKEN_COOKIE, "", 0); }
+
   function readMember() {
     var raw = lsGet(K.member);
     if (!raw) return null;
     try { var o = JSON.parse(raw); return (o && typeof o === "object") ? o : null; } catch (e) { return null; }
   }
   function readToken() { return lsGet(K.token) || ""; }
+  /* localStorage 토큰이 비어 있으면 쿠키(365일)에 남은 토큰으로 복구한다 */
+  (function restoreTokenFromCookie() {
+    try {
+      if (lsGet(K.token)) return;
+      var c = cookieGet(TOKEN_COOKIE);
+      if (c && /^[A-Za-z0-9_-]{16,128}$/.test(c)) lsSet(K.token, c);
+    } catch (e) {}
+  })();
 
   function getRef() {
     var raw = lsGet(K.ref);
@@ -579,13 +612,16 @@
     try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
   }
   function setSession(token, member) {
-    if (token) { state.token = token; lsSet(K.token, token); }
+    if (token) { state.token = token; lsSet(K.token, token); rememberTokenCookie(token); }
     if (member) { state.member = member; lsSet(K.member, JSON.stringify(member)); }
     emitMember();
   }
   function clearSession() {
     state.token = ""; state.member = null; state.access = null;
     lsDel(K.token); lsDel(K.member); lsDel(K.ref); lsDel(K.coupon); lsDel(K.picks);
+    /* 2026-12-22 — 게임(play) 게이트가 같은 origin 에 저장하는 토큰·이메일도 함께 지워 완전한 로그아웃 */
+    try { lsDel("knplay_member_email_v1"); lsDel("knplay_token_v1"); } catch (e) {}
+    try { forgetTokenCookie(); } catch (e) {}
     try {
       if (window.KorenartGate && typeof window.KorenartGate.refresh === "function") window.KorenartGate.refresh();
     } catch (e) {}
@@ -3006,8 +3042,21 @@
       el.removeAttribute("data-km-busy"); el.disabled = false;
     });
   }
+  /* 2026-12-22 — 로그인 상태면 korenart.kr 메인(스토어)의 '이메일만 넣으면 무료 열람권 1장 즉시 지급' 입력 박스 숨김, 로그아웃 시 다시 노출 */
+  function applyHeroFormVisibility() {
+    try {
+      var boxes = $$("[data-km-hero-form], #km-hero-form");
+      var hide = isLoggedIn();
+      for (var i = 0; i < boxes.length; i++) {
+        if (hide) { boxes[i].setAttribute("hidden", "hidden"); boxes[i].style.display = "none"; }
+        else { boxes[i].removeAttribute("hidden"); boxes[i].style.display = ""; }
+        try { boxes[i].setAttribute("data-km-hero-hidden", hide ? "1" : "0"); } catch (e) {}
+      }
+    } catch (e) {}
+  }
   function refreshAll() {
     mountNav();
+    try { applyHeroFormVisibility(); } catch (e) {}
     if (pathInfo().type === "main") { updateBannerText(); mountRefWelcome(); }
     renderProductBox();
     refreshGates();
@@ -3109,6 +3158,7 @@
       return;
     }
     mountNav();
+    try { applyHeroFormVisibility(); } catch (e) {}
     mountReaderShare(pi);          /* 2026-12-20 05:31 — 모든 페이지 하단 추천 링크 복사 영역 */
     if (pi.type === "main") { mountBanner(); mountRefWelcome(); }
     if (pi.type === "product") { mountProduct(); mountProductCta(); } mountProductHub();
@@ -3117,6 +3167,7 @@
 
     document.addEventListener("km:member", function () {
       mountNav();
+      try { applyHeroFormVisibility(); } catch (e) {}
       if (pi.type === "main") { updateBannerText(); mountRefWelcome(); }
       renderProductBox();
       mountProductCta();
@@ -3178,6 +3229,7 @@
     refreshGates: refreshGates,
     refreshAll: refreshAll,
     getState: function () { return { token: state.token, member: state.member, access: state.access, loggedIn: isLoggedIn() }; },
+    applyHeroFormVisibility: applyHeroFormVisibility,
     shareMinMs: SHARE_MIN_MS,
     aiMoveMinMs: AI_MOVE_MIN_MS,
     aiMoveStatus: function () { try { return { pending: JSON.parse(lsGet(AI_MOVE_PENDING_KEY) || "null"), verified: JSON.parse(lsGet(AI_MOVE_OK_KEY) || "null") }; } catch (e) { return { pending: null, verified: null }; } },

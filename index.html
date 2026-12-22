@@ -28,6 +28,9 @@
       else if (lp === "ja" || lp === "jp" || lp.indexOf("ja-") === 0) target = "ja";
       else if (lp === "zh" || lp.indexOf("zh-") === 0) target = (lp === "zh" || lp.indexOf("hant") !== -1 || /-(tw|hk|mo)(-|$)/.test(lp)) ? "zh" : "en";
       else if (lp === "en" || lp.indexOf("en-") === 0) target = "en";
+      else if (lp === "de" || lp.indexOf("de-") === 0) target = "de";
+      else if (lp === "fr" || lp.indexOf("fr-") === 0) target = "fr";
+      else if (lp === "es" || lp.indexOf("es-") === 0) target = "es";
     }
     if (!target) {
       var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
@@ -40,6 +43,9 @@
           if (l === "zh" || l.indexOf("hant") !== -1 || /-(tw|hk|mo)(-|$)/.test(l)) target = "zh";
         }
         else if (l === "en" || l.indexOf("en-") === 0) target = "en";
+        else if (l === "de" || l.indexOf("de-") === 0) target = "de";
+        else if (l === "fr" || l.indexOf("fr-") === 0) target = "fr";
+        else if (l === "es" || l.indexOf("es-") === 0) target = "es";
       }
     }
     if (!target) {
@@ -48,16 +54,33 @@
       if (tz === "Asia/Seoul") target = "ko";
       else if (tz === "Asia/Tokyo") target = "ja";
       else if (tz === "Asia/Taipei" || tz === "Asia/Hong_Kong") target = "zh";
+      else if (tz === "Europe/Berlin") target = "de";
+      else if (tz === "Europe/Paris") target = "fr";
+      else if (tz === "Europe/Madrid") target = "es";
     }
     if (!target) target = "en";
-    /* 2026-12-22 — 홈 화면 앱 '앱 시작 화면 설정' 준수: 📚 책·웹툰(store) · 🎮 게임(play) · 🔮 사주·운세(fortune) — URL ?start= 로 도메인 간 값 동기화 */
-    try { var sp0 = (new URLSearchParams(loc.search)).get("start"); if (sp0 === "store" || sp0 === "play" || sp0 === "fortune") localStorage.setItem("korenart_start_screen_v1", sp0); } catch (e) {}
+    /* 2026-12-22 — 홈 화면 앱 '앱 시작 화면 설정' 준수 + 단일 도메인(korenart.kr) 무주소창 통합 앱:
+       📚 책·웹툰(store) · 🎮 게임(play) · 🔮 사주·운세(fortune) 모두 korenart.kr 내부 경로(/store/·/play/·/play/fortune/)로만 이동한다.
+       · ?start=game 은 play 와 같은 뜻(gameok.net 설치 버튼에서 넘어오는 값)
+       · ?install=1 은 설치 모달을 바로 열도록 리다이렉트 뒤에도 유지
+       · ?app=1 / fromapp=1 / appmode=1 은 앱 문맥 유지 */
+    var qsp = new URLSearchParams(loc.search);
+    var sp0 = qsp.get("start");
+    if (sp0 === "game") sp0 = "play";
+    if (sp0 === "store" || sp0 === "play" || sp0 === "fortune") { try { localStorage.setItem("korenart_start_screen_v1", sp0); } catch (e) {} }
     var home = "store";
     try { var hs = localStorage.getItem("korenart_start_screen_v1"); if (hs === "play" || hs === "store" || hs === "fortune") home = hs; } catch (e) {}
     var inApp = /(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(loc.search);
-    if (home === "fortune") loc.replace("https://gameok.net/fortune/" + target + "/" + (inApp ? "?app=1&start=fortune" : "?start=fortune"));
-    else if (home === "play") loc.replace("/play/" + target + "/" + (inApp ? "?app=1&start=play" : ""));
-    else loc.replace("/store/" + target + "/" + (inApp ? "?app=1&start=store" : ""));
+    var install = qsp.get("install") === "1";
+    var t4 = (target === "ko" || target === "en" || target === "ja" || target === "zh") ? target : "en";
+    var qs2 = [];
+    if (inApp) qs2.push("app=1");
+    if (install) qs2.push("install=1");
+    qs2.push("start=" + home);
+    var suffix = "?" + qs2.join("&");
+    if (home === "fortune") loc.replace("/play/fortune/" + t4 + "/" + suffix);
+    else if (home === "play") loc.replace("/play/" + target + "/" + suffix);
+    else loc.replace("/store/" + t4 + "/" + suffix);
   } catch (e) {}
 })();
 </script>

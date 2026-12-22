@@ -3,6 +3,8 @@
   'use strict';
   var KP = window.KP;
   if (!KP) return;
+  /* 2026-12-22 — 어디서 설치하든 korenart.kr 단일 도메인 통합 PWA(scope "/") 하나로: gameok.net 에서는 korenart.kr 설치 화면으로 보낸다 */
+  var IS_GAMEOK_HOST = /(^|\.)gameok\.net$/i.test(location.hostname || '');
   var K_CNT = 'knplay_rounds_v1', K_COOLDOWN = 'knplay_install_cooldown_v1', K_INSTALLED = 'knplay_installed_v1';
   var K_REWARD = 'knplay_install_reward_v1', K_BOOKVIEW = 'knplay_bookviews_v1', K_BOOKOFFER = 'knplay_book_offer_v1';
   var K_PICKLE = 'korenart_pickle_bonus_v1';          /* korenart.kr 스토어와 공용: {remaining, at} (30일 보존) */
@@ -197,6 +199,12 @@
 
   function openModal(branchOverride) {
     if (modal || alreadyInstalled()) return;
+    /* gameok.net: gameok.net 앱 대신 korenart.kr 통합 앱 설치 화면으로 이동 (게임/사주 구분해 시작 화면 전달) */
+    if (IS_GAMEOK_HOST && !isAppContext()) {
+      var isFortunePg = /^\/(fortune|tarot|brain|benefit)(\/|$)/.test(location.pathname || '');
+      try { location.href = 'https://korenart.kr/?install=1&start=' + (isFortunePg ? 'fortune' : 'game') + '&lang=' + encodeURIComponent(KP.lang || window.KP_LANG || 'ko'); } catch (e) {}
+      return;
+    }
     shownThisSession = true;
     var branch = branchOverride || (deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
     var box = KP.h('div', { class: 'gate__box pmodal__box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pwa-modal-title' });
@@ -339,6 +347,16 @@
     if (!modal && !rewardModal) openModal(deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
   }
   try { wantInstall = /(?:[?&])install=1(?:&|$)/.test(location.search || ''); } catch (e) {}
+  /* 2026-12-22 — korenart.kr(마스터 프레임이 있는 페이지)에서는 ?install=1 설치 모달을 마스터 프레임이 띄운다.
+     여기서는 같은 URL 의 install=1 을 가로채지 않는다 (URL 쿼리 유지 · 중복 모달 방지). */
+  if (wantInstall) {
+    setTimeout(function () {
+      if (window.KORENART_MASTER_FRAME) {
+        wantInstall = false;
+        try { var _hb2 = document.getElementById('pwa-install-btn'); if (_hb2) _hb2.hidden = true; } catch (e) {}
+      }
+    }, 0);
+  }
   if (wantInstall && !alreadyInstalled()) {
     var _ib = document.getElementById('pwa-install-btn');
     if (_ib) { _ib.hidden = false; _ib.classList.add('pwa-install-glow'); }
