@@ -176,10 +176,13 @@
       if (appMode()) return; /* 앱 모드: 충전·올인 모달 없음 */
       if (vipAutoRefill(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
       var tks = KP.nyang.tickets();
+      try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG2) {}
       var box = KP.h('div', { class: 'roommodal roommodal--allin', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1' });
       box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('allInTitle') }));
       box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('allInSub') }));
       box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+      /* 2026-12-22 — 열람권 0장이면 다음 할 일 한 단계 카드 먼저 */
+      try { if (tks < 1 && KP.nyang.funnelCard) box.appendChild(KP.nyang.funnelCard()); } catch (eFC2) {}
       var row = KP.h('div', { class: 'roommodal__btns' });
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
@@ -192,6 +195,7 @@
       /* ② 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
       var goBooks = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book'), type: 'button', 'data-allin-books': '1', onclick: function () {
         saveReturn(gameId, stage || 0, mode || 'big');
+        try { if (KP.nyang.markNeedCharge) KP.nyang.markNeedCharge(); } catch (eMC2) {}
         KP.toast(KP.t('allInBooksSaved'));
         try { KP.track && KP.track('allin_books_click', { game_id: gameId || '' }); } catch (e) {}
         setTimeout(function () { location.href = booksUrl(gameId); }, 350);
@@ -221,6 +225,8 @@
       if (box.getAttribute && box.getAttribute('data-allin-defeat') === '1') return box.querySelector('[data-allin-defeat-panel]');
       try { box.setAttribute('data-allin-defeat', '1'); } catch (e0) {}
       var bal = KP.nyang.bal(), tks = KP.nyang.tickets();
+      /* 2026-12-22 — 하던 게임으로 돌아가기 카드용: {id,현지어 이름,아이콘} 세션 저장 */
+      try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
       var ctrls = box.querySelector('.ctrls');
       /* 잔고 부족 상태에서는 [다시 시작]·[다음 판]을 숨김 — 충전 없이 버티지진 못하게 */
       if (ctrls) {
@@ -238,6 +244,8 @@
       panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('allInDefeatTitle') }));
       panel.appendChild(KP.h('p', { class: 'allinbox__sub', text: KP.t('allInDefeatSub', { n: KP.nyang.fmt(bal) }) }));
       panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(bal) }) }));
+      /* 2026-12-22 — 패배·0냥 안내를 먼저 보여준 뒤, 바로 아래에 '다음 할 일' 한 단계 카드 (열람권 0장일 때) */
+      try { if (tks < 1 && KP.nyang.funnelCard) panel.appendChild(KP.nyang.funnelCard()); } catch (eFC) {}
       var btns = KP.h('div', { class: 'allinbox__btns' });
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
@@ -257,6 +265,7 @@
       var bBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book') + ' allinbox__btn', type: 'button', 'data-allin-books': '1' }, KP.t('allInBooks'));
       bBtn.addEventListener('click', function () {
         saveReturn(gameId, stage || 0, mode || 'big');
+        try { if (KP.nyang.markNeedCharge) KP.nyang.markNeedCharge(); } catch (eMC) {}
         KP.toast(KP.t('allInBooksSaved'));
         try { KP.track && KP.track('allin_books_click', { game_id: gameId || '' }); } catch (e1) {}
         setTimeout(function () { location.href = booksUrl(gameId); }, 350);
@@ -345,8 +354,8 @@
         KP.h('span', { 'data-nyang-amt': '1', text: KP.nyang.fmt(KP.nyang.bal()) })
       ]);
     }
-    function nyangExchBtn() {
-      return KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort'));
+    function nyangExchBtn(gameId) {
+      return KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(gameId || ''); } }, KP.t('nyangExchangeShort'));
     }
     function leaveAfterToggleBtn() {
       return KP.h('button', { class: 'btn btn--sm roombar__toggle' + (leaveAfter ? ' is-armed' : ''), type: 'button', 'data-leave-after': leaveAfter ? '1' : '0',
@@ -379,7 +388,7 @@
             KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.bal()) }), 'data-nyang-bal-room': '1' })
           ];
           if (canDuel && nyangMode() === 'all') bk.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
-          bk.push(nyangExchBtn());
+          bk.push(nyangExchBtn(gameId));
           bk.push(leaveAfterToggleBtn());
           bk.push(KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-big-exit': '1', onclick: exitBig }, KP.t('bigExit')));
           host.appendChild(KP.h('div', { class: 'roombar roombar--big', 'data-big-bar': '1' }, bk));
@@ -389,7 +398,7 @@
         if (canDuel) kids.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
         if (canBig) kids.push(KP.h('button', { class: 'btn btn--gold btn--sm roombar__big', type: 'button', 'data-big-open': '1', onclick: function () { openBigModal(gameId); } }, KP.t('bigBtn')));
         kids.push(nyangChipEl());
-        kids.push(nyangExchBtn());
+        kids.push(nyangExchBtn(gameId));
         kids.push(leaveAfterToggleBtn());
         host.appendChild(KP.h('div', { class: 'roombar' }, kids));
         host.appendChild(KP.h('p', { class: 'roombar__note', text: KP.t('bigMini') }));

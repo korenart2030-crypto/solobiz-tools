@@ -855,7 +855,7 @@
             if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
             s(K_EMAIL, em);
             var gid = pending ? pending.id : '';
-            unlockGame(gid);
+            if (gid) unlockGame(gid);
             persist('email', gid);
             try { if (KP.tickets) { var tg1 = KP.tickets.grantEmailSignup(em); if (tg1) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg1); } } } catch (e1) {}
             KP.track('email_signup', { from: 'play-gate', game_id: gid });
@@ -1122,7 +1122,50 @@
       KP.track('keep_modal_view', { method: 'email' });
       try { var fi = box.querySelector('.gate__input'); if (fi) fi.focus(); } catch (e) {}
     }
-    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done };
+    /* ---------- 2026-12-22 — 열람권 0장 펀널: '다음 할 일' 한 단계만 안내 ---------- */
+    function memberCached() {
+      try { var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null'); return (m && typeof m === 'object') ? m : null; } catch (e) { return null; }
+    }
+    /* 상태: ① 이메일 무료 등록(미등록이면 여기) → ② 무료 AI/제휴 미션(미완료면 여기) → ③ 친구 초대·공유(무제한) */
+    function ticketFunnel() {
+      var mc = memberCached();
+      var logged = isRegistered() || !!(mc && (mc.email || mc.member_id || mc.id));
+      var mission = isAi() || aiDone() || !!(mc && (mc.play_all === true || mc.play_all === 1 || mc.play_all === '1' || mc.ai_done === true || mc.ai_done === 1));
+      var offer = null;
+      try {
+        var gate = KP.data.aiGate || { partner: 'AI', url: '#' };
+        var isPickle = (KP.lang === 'ko') || gate.mode === 'pickle';
+        if (!isPickle) offer = offerPick(KP.lang, false);
+        if (!offer) offer = { id: 'pickle', partner: gate.partner || 'AI', url: gate.url || '#' };
+      } catch (e) { offer = { id: 'ai', partner: 'AI', url: '#' }; }
+      return { loggedIn: logged, missionDone: mission, step: !logged ? 1 : (!mission ? 2 : 3), offer: offer };
+    }
+    /* ① 이메일 무료 등록 모달 — 성공 시 onDone 호출 */
+    function openEmailSignup(onDone) {
+      if (modal) finish(false);
+      pending = null;
+      var box = KP.h('div', { class: 'gate__box', role: 'dialog', 'aria-modal': 'true', 'data-gate-email-signup': '1' });
+      box.appendChild(KP.h('button', { class: 'gate__x', type: 'button', 'aria-label': KP.t('gateClose'), onclick: function () { finish(false); } }, '✕'));
+      box.appendChild(KP.h('h2', { class: 'gate__h', text: KP.t('tkFunnelEmailTitle') }));
+      box.appendChild(KP.h('p', { class: 'gate__sub', text: KP.t('tkFunnelEmailSub') }));
+      box.appendChild(emailOption(function () { try { if (typeof onDone === 'function') onDone(); } catch (e) {} finish(false); try { renderKeepBar(); renderUnlockBar(); } catch (e2) {} }));
+      box.appendChild(KP.h('button', { class: 'btn btn--ghost gate__later', type: 'button', onclick: function () { finish(false); } }, KP.t('gateLater')));
+      modal = KP.h('div', { id: 'kp-gate', class: 'gate', 'data-gate-mode': 'email-signup' }, box);
+      modal.addEventListener('click', function (e) { if (e.target === modal) finish(false); });
+      document.body.appendChild(modal);
+      try { document.body.classList.add('gate-open'); } catch (e) {}
+      bindListeners();
+      KP.track('email_signup_view', { from: 'funnel' });
+      try { var fi2 = box.querySelector('.gate__input'); if (fi2) fi2.focus(); } catch (e3) {}
+    }
+    /* ② 미션 클릭 처리: 20초 대기 시작 + 완료 기록 + 복귀 감지 리스너 */
+    function noteMissionClick(offer) {
+      s(K_WAIT, String(Date.now()));
+      try { if (offer && offer.id) offerMarkDone(offer.id); } catch (e) {}
+      bindListeners();
+      KP.track('offer_click', { partner: (offer && offer.partner) || '', id: (offer && offer.id) || '', from: 'funnel' });
+    }
+    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
   })();
 
   /* ---------- 광고 (AdSense, 타이머 새로고침 없음 · 사용자 동작으로 뷰 전환할 때만 새 슬롯) ---------- */

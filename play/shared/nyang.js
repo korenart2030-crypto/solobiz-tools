@@ -125,10 +125,169 @@
     function fire() { refresh(); for (var i = 0; i < listeners.length; i++) { try { listeners[i](); } catch (e) {} } }
     function onChange(fn) { listeners.push(fn); }
 
+    /* ---------- 2026-12-22 — 열람권 0장 펀널('다음 할 일' 한 단계) + 하던 게임 복귀 카드 + 자동 충전 ---------- */
+    var K_RET = 'kp_nyang_return_game', K_NEED = 'kp_nyang_need_charge';
+    function ssGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    function ssSet(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
+    function markNeedCharge() { ssSet(K_NEED, '1'); }
+    function needCharge() { return ssGet(K_NEED) === '1'; }
+    function normId(v) { return String(v || '').replace(/[^a-z0-9_]/gi, '').slice(0, 24); }
+    /* 게임 카탈로그/허브 카드에서 { id, title(현지어), icon(이모지), img(썸네일) } 를 읽어 온다 */
+    function gameMeta(id) {
+      var gid = normId(id);
+      var out = { id: gid, game: gid, title: gid, icon: '', img: '' };
+      if (!gid) return out;
+      try { var def = (KP.games && KP.games[gid]) || null; if (def && def.titleKey) out.title = KP.t(def.titleKey); } catch (e0) {}
+      try {
+        var card = document.querySelector('#hub-games-grid [data-game="' + gid + '"]');
+        if (card) {
+          var tEl = card.querySelector('.gcard__title');
+          if (tEl && String(tEl.textContent || '').trim()) out.title = String(tEl.textContent || '').trim();
+          var ico = card.querySelector('.gcard__ico');
+          if (ico) {
+            var im = ico.querySelector('img');
+            if (im) { out.img = im.getAttribute('src') || ''; out.icon = ''; }
+            else out.icon = String(ico.textContent || '').trim();
+          }
+        }
+      } catch (e1) {}
+      try { out.title = String(out.title || gid).replace(/\s*\([^)]*\)\s*$/, '').trim() || gid; } catch (e2) {}
+      return out;
+    }
+    /* 세션에 { id, title, icon, img } JSON 저장 — 나중에 페이지가 바뀌어도 게임 id 로 다시 해석 가능 */
+    function setReturnGame(id) {
+      var gid = normId(id); if (!gid) return null;
+      var meta = gameMeta(gid); meta.at = Date.now();
+      ssSet(K_RET, JSON.stringify(meta));
+      return meta;
+    }
+    function returnGameInfo() {
+      var raw = ssGet(K_RET); if (!raw) return null;
+      if (raw.charAt(0) === '{') {
+        try {
+          var o = JSON.parse(raw);
+          if (o && (o.id || o.game)) {
+            o.id = normId(o.id || o.game); o.game = o.id;
+            if (!o.title || (!o.img && !o.icon)) { var m2 = gameMeta(o.id); if (!o.title) o.title = m2.title; if (!o.img) o.img = m2.img; if (!o.icon) o.icon = m2.icon; }
+            return o;
+          }
+        } catch (e) {}
+      }
+      var gid = normId(raw); return gid ? gameMeta(gid) : null;
+    }
+    function returnGame() { var i = returnGameInfo(); return i ? i.id : ''; }
+
+    /* 다음 할 일 한 단계만: ① 이메일 무료 등록 → ② 무료 AI/제휴 미션 → ③ 친구 초대·공유(무제한) */
+    function funnelState() {
+      try { if (KP.gate && KP.gate.ticketFunnel) return KP.gate.ticketFunnel(); } catch (e) {}
+      var logged = false, mission = false;
+      try { if (KP.gate && KP.gate.isRegistered && KP.gate.isRegistered()) logged = true; } catch (e1) {}
+      try {
+        var mc = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
+        if (mc && (mc.email || mc.member_id || mc.id)) logged = true;
+        if (mc && (mc.play_all === true || mc.play_all === 1 || mc.play_all === '1' || mc.ai_done === true || mc.ai_done === 1)) mission = true;
+      } catch (e2) {}
+      try { if (KP.gate && KP.gate.isAi && KP.gate.isAi()) mission = true; if (KP.gate && KP.gate.aiDone && KP.gate.aiDone()) mission = true; } catch (e3) {}
+      try { if (ls('knplay_ai_done_v1') === '1' || ls('knplay_ai_unlocked_v1') === '1') mission = true; } catch (e4) {}
+      return { loggedIn: logged, missionDone: mission, step: !logged ? 1 : (!mission ? 2 : 3), offer: null };
+    }
+    function inviteLink() {
+      var ref = 'friend';
+      try { if (KP.duel && KP.duel.myRef) ref = KP.duel.myRef() || 'friend'; } catch (e) {}
+      var base = location.origin + location.pathname.replace(/index\.html$/, '');
+      return base + '?ref=' + encodeURIComponent(ref);
+    }
+    function funnelCard() {
+      var host = KP.h('div', { class: 'nyfunnel', 'data-nyang-funnel': '1', role: 'region' });
+      var lastSig = '', timer = null, built = false;
+      function build() {
+        var st = funnelState(), tks = tickets();
+        lastSig = st.step + '|' + tks;
+        built = true;
+        KP.clear(host);
+        host.setAttribute('data-funnel-step', String(st.step));
+        if (tks >= 1) { host.hidden = true; try { host.style.display = 'none'; } catch (e0) {} host.setAttribute('data-funnel-hidden', '1'); return; }
+        host.hidden = false; try { host.style.display = ''; } catch (e1) {}
+        host.removeAttribute('data-funnel-hidden');
+        host.appendChild(KP.h('b', { class: 'nyfunnel__h', text: '🎫 ' + KP.t('tkFunnelHeading') }));
+        if (st.step === 1) {
+          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelEmailTitle') }));
+          host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelEmailSub') }));
+          var eb = KP.h('button', { class: 'btn btn--gold nyfunnel__btn', type: 'button', 'data-nyang-funnel-email': '1', text: KP.t('tkFunnelEmailBtn') });
+          eb.addEventListener('click', function () {
+            markNeedCharge();
+            try { if (KP.gate && KP.gate.openEmailSignup) KP.gate.openEmailSignup(function () { setTimeout(function () { try { build(); refresh(); } catch (e) {} }, 80); }); } catch (e) {}
+          });
+          host.appendChild(eb);
+        } else if (st.step === 2) {
+          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelMissionTitle') }));
+          host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelMissionSub') }));
+          var offer = st.offer || { url: '#', partner: 'AI', id: 'ai' };
+          var mb = KP.h('a', { class: 'btn btn--gold nyfunnel__btn', 'data-nyang-funnel-mission': '1', href: offer.url || '#', target: '_blank', rel: 'sponsored noopener noreferrer' }, KP.t('tkFunnelMissionBtn', { partner: offer.partner || 'AI' }));
+          mb.addEventListener('click', function () {
+            markNeedCharge();
+            try { if (KP.gate && KP.gate.noteMissionClick) KP.gate.noteMissionClick(offer); } catch (e) {}
+          });
+          host.appendChild(mb);
+        } else {
+          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelShareTitle') }));
+          host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelShareSub') }));
+          var link = inviteLink(), shareText = KP.t('tkFunnelShareText');
+          var cbtn = KP.h('button', { class: 'btn btn--gold nyfunnel__btn', type: 'button', 'data-nyang-funnel-copy': '1', text: KP.t('tkFunnelCopy') });
+          cbtn.addEventListener('click', function () {
+            markNeedCharge();
+            try { KP.copyText(shareText + ' ' + link, function () { KP.toast(KP.t('tkFunnelCopyDone')); }); } catch (e) { try { KP.toast(KP.t('tkFunnelCopyDone')); } catch (e2) {} }
+            try { if (KP.track) KP.track('share_click', { kind: 'copy', from: 'funnel' }); } catch (e3) {}
+          });
+          host.appendChild(cbtn);
+          try {
+            if (KP.shareBar) host.appendChild(KP.shareBar({ link: link, text: shareText, ui: { shareCopy: KP.t('shareCopy'), shareGo: KP.t('shareGo'), shareSms: KP.t('shareSms'), shareKakao: KP.t('shareKakao'), shareLine: KP.t('shareLine'), shareWa: KP.t('shareWa'), shareX: KP.t('shareX'), copied: KP.t('copied') } }));
+          } catch (eS) {}
+        }
+      }
+      build();
+      timer = setInterval(function () {
+        if (!document.body.contains(host)) { clearInterval(timer); timer = null; return; }
+        var st = funnelState();
+        var sig = st.step + '|' + tickets();
+        if (sig !== lastSig || !built) build();
+      }, 800);
+      return host;
+    }
+
+    /* 0냥 + 열람권 0→1 획득(또는 열람권 모아 페이지 복귀) → 교환 모달 자동 열기 (한 번) */
+    var _lastTks = null, _autoTm = null;
+    function minNeedForReturn() {
+      var rg = returnGame(); var min = 5;
+      try { if (rg && KP.room && KP.room.minStake) min = KP.room.minStake(rg) || 5; } catch (e) {}
+      return min;
+    }
+    function autoOpenIfNeeded(isBoot) {
+      try {
+        if (appMode()) return;
+        var tks = tickets(), b = bal();
+        var prev = _lastTks; _lastTks = tks;
+        if (exchEl) return;
+        if (document.querySelector('[data-allin-modal]')) return;
+        if (tks < 1) return;
+        if (b >= minNeedForReturn()) return;
+        if (isBoot) { if (!needCharge()) return; }
+        else if (!(prev === 0 && tks >= 1)) return;
+        ssSet(K_NEED, null);
+        openExchange();
+        try { if (KP.track) KP.track('nyang_auto_exchange_open', { tickets: tks, bal: b, lang: KP.lang }); } catch (e2) {}
+      } catch (e) {}
+    }
+    function bootAuto() {
+      setTimeout(function () { _lastTks = tickets(); autoOpenIfNeeded(true); }, 450);
+      try { if (!_autoTm) _autoTm = setInterval(function () { autoOpenIfNeeded(false); }, 700); } catch (e) {}
+    }
+
     /* ---------- 🎫 열람권 → 게임머니 교환 모달 (게임 안·로비 어디서든) ---------- */
     function closeExchange() { if (exchEl && exchEl.parentNode) exchEl.parentNode.removeChild(exchEl); exchEl = null; }
-    function openExchange() {
+    function openExchange(gameArg) {
       if (appMode()) return;
+      if (gameArg) { try { setReturnGame(gameArg); } catch (e0) {} }
       closeExchange();
       ensure();
       var tks = tickets();
@@ -144,6 +303,35 @@
       /* 2026-12-22 — 열람권 0장 안내: 모달 뒤(z-index 99)에 가려 안 보이던 토스트와 별개로,
          교환 버튼 바로 아래에 눈에 띄는 경고 박스(role=alert)로도 반드시 보이게 한다. */
       var msgEl = KP.h('div', { class: 'roommodal__msg roommodal__err' + (tks < 1 ? ' is-on' : ''), role: 'alert', 'aria-live': 'assertive', 'data-nyang-exchange-msg': '1', text: tks < 1 ? '⚠️ ' + KP.t('nyangNoTicket') : '' });
+      /* 하던 게임 복귀 미니카드 (세션 kp_nyang_return_game 에 게임 id/현지어 이름/아이콘이 있으면) — 잔고가 충분할 때만 초록 버튼으로 */
+      var retInfo = returnGameInfo();
+      var retBtn = null;
+      if (retInfo && retInfo.id) {
+        var rIco = KP.h('span', { class: 'nyret__ico', 'aria-hidden': 'true' });
+        if (retInfo.img) rIco.appendChild(KP.h('img', { src: retInfo.img, alt: '', width: '34', height: '34' }));
+        else rIco.textContent = retInfo.icon || '🎮';
+        retBtn = KP.h('button', { class: 'nyret', type: 'button', 'data-nyang-return-game': '1', 'data-return-game-id': retInfo.id, 'data-return-game-title': retInfo.title }, [
+          rIco,
+          KP.h('span', { class: 'nyret__tx' }, [
+            KP.h('span', { class: 'nyret__name', text: retInfo.title }),
+            KP.h('span', { class: 'nyret__go', text: ' · ' + KP.t('nyangReturnGo') })
+          ])
+        ]);
+        retBtn.addEventListener('click', function () {
+          ssSet(K_RET, null); ssSet(K_NEED, null);
+          closeExchange();
+          try { if (KP.games && KP.games[retInfo.id] && KP.openGame) KP.openGame(retInfo.id); } catch (eG) {}
+        });
+      }
+      function refreshRet() {
+        if (!retBtn) return;
+        var min = 5;
+        try { if (KP.room && KP.room.minStake) min = KP.room.minStake(retInfo.id) || 5; } catch (eM) {}
+        var ok = bal() >= min;
+        retBtn.hidden = !ok; try { retBtn.style.display = ok ? '' : 'none'; } catch (eR) {}
+        retBtn.setAttribute('data-ready', ok ? '1' : '0');
+      }
+      refreshRet();
       var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
         if (exchangeTicket()) {
           KP.toast(KP.t('nyangExchangeOk'));
@@ -153,6 +341,7 @@
           msgEl.textContent = ''; msgEl.className = 'roommodal__msg roommodal__err';
           exBtn.className = 'btn ' + (n2 >= 1 ? 'btn--gold' : 'btn--ghost');
           exBtn.setAttribute('data-has-ticket', n2 >= 1 ? '1' : '0');
+          refreshRet();
           refresh();
         } else {
           /* 열람권이 없을 때: 토스트(최상위 z-index) + 모달 안 경고 박스를 동시에 표시 */
@@ -167,8 +356,11 @@
       row.appendChild(exBtn);
       try { msgEl.setAttribute('id', 'kp-nyx-msg'); } catch (eI) {}
       row.appendChild(msgEl);
-      row.appendChild(KP.h('a', { class: 'btn btn--book', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-nyang-books': '1' }, KP.t('allInBooks')));
+      if (retBtn) row.appendChild(retBtn);
+      row.appendChild(KP.h('a', { class: 'btn btn--book', href: storeUrl(), target: '_blank', rel: 'noopener', 'data-nyang-books': '1', onclick: function () { markNeedCharge(); } }, KP.t('allInBooks')));
       box.appendChild(row);
+      /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
+      try { box.appendChild(funnelCard()); } catch (eF) {}
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeExchange }, KP.t('bigClose')));
       exchEl = KP.h('div', { id: 'kp-nyang-exchange', class: 'roommodal-back' }, box);
       exchEl.addEventListener('click', function (e) { if (e.target === exchEl) closeExchange(); });
@@ -179,6 +371,13 @@
     return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, mode: mode,
       load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket,
-      refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange };
+      refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
+      funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,
+      setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta, __bootAuto: bootAuto };
   })();
+  /* 자동 충전 감시 시작 (DOM 준비 후) */
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { KP.nyang.__bootAuto && KP.nyang.__bootAuto(); } catch (e) {} });
+    else setTimeout(function () { try { KP.nyang.__bootAuto && KP.nyang.__bootAuto(); } catch (e) {} }, 0);
+  } catch (e) {}
 })();
