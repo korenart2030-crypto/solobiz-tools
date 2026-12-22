@@ -270,8 +270,8 @@
     '.rfs__chip:active{transform:translateY(1px)}',
     '.rfs__chip:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}',
     '.rfs__ico{font-size:19px;line-height:1;flex:0 0 auto}',
-    '.rfs__t{font-size:clamp(11.5px,3vw,13px);font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '@media (max-width:360px){.rfs__row{gap:4px}.rfs__chip{max-width:calc((100% - 12px) / 4);min-height:48px;padding:5px 2px}.rfs__t{font-size:11px}}'
+    '.rfs__t{font-size:clamp(11px,2.9vw,13px);font-weight:900;max-width:100%;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all;overflow-wrap:anywhere}',
+    '@media (max-width:360px){.rfs__row{gap:4px}.rfs__chip{max-width:calc((100% - 12px) / 4);min-height:48px;padding:5px 2px}.rfs__t{font-size:10.5px}}'
   ].join('\n');
 
   function ensureCss() {
