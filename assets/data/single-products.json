@@ -10,5 +10,66 @@
     "fr": { "provider": "polar", "locale": "fr", "currency": "eur" },
     "es": { "provider": "polar", "locale": "es", "currency": "eur" }
   },
-  "products": {}
+  "products": {
+    "adsp-kr": {
+      "ko": { "provider": "groble", "product_id": "xwGncK", "url": "https://www.groble.im/products/xwGncK", "currency": "krw", "price": 4900 }
+    },
+    "sqld-kr": {
+      "ko": { "provider": "groble", "product_id": "STdVy5", "url": "https://www.groble.im/products/STdVy5", "currency": "krw", "price": 4900 }
+    },
+    "cert-khistory-kr": {
+      "ko": { "provider": "groble", "product_id": "axmnpJ", "url": "https://www.groble.im/products/axmnpJ", "currency": "krw", "price": 4900 }
+    },
+    "cert-info-proc-kr": {
+      "ko": { "provider": "groble", "product_id": "dpZbsY", "url": "https://www.groble.im/products/dpZbsY", "currency": "krw", "price": 4900 }
+    },
+    "cert-elec-kr": {
+      "ko": { "provider": "groble", "product_id": "kvXcFx", "url": "https://www.groble.im/products/kvXcFx", "currency": "krw", "price": 4900 }
+    },
+    "cert-realestate2-kr": {
+      "ko": { "provider": "groble", "product_id": "uayQdR", "url": "https://www.groble.im/products/uayQdR", "currency": "krw", "price": 4900 }
+    },
+    "social-worker-kr": {
+      "ko": { "provider": "groble", "product_id": "cjCKev", "url": "https://www.groble.im/products/cjCKev", "currency": "krw", "price": 4900 }
+    },
+    "care-worker-kr": {
+      "ko": { "provider": "groble", "product_id": "rC534q", "url": "https://www.groble.im/products/rC534q", "currency": "krw", "price": 4900 }
+    },
+    "driver-license-kr": {
+      "ko": { "provider": "groble", "product_id": "6dQnWn", "url": "https://www.groble.im/products/6dQnWn", "currency": "krw", "price": 4900 }
+    },
+    "cert-comskill-kr": {
+      "ko": { "provider": "groble", "product_id": "PfMdqp", "url": "https://www.groble.im/products/PfMdqp", "currency": "krw", "price": 4900 }
+    },
+    "aws-saa-en": {
+      "en": { "provider": "polar", "product_id": "7e725f32-bddb-4b50-9857-bc4a1e77f9dd", "url": "https://buy.polar.sh/polar_cl_erFMoAxEzEa7KT86TN7FA8XuW58R09ySCFRxJ2GybIZ", "currency": "usd", "price": 4.99 }
+    },
+    "aws-clf-en": {
+      "en": { "provider": "polar", "product_id": "9ccf7013-0cdc-4799-9a45-8941451086b1", "url": "https://buy.polar.sh/polar_cl_pbmexqWHkaDu05JRcihNvNuVCwRUiyi4fvxgv3UcQQn", "currency": "usd", "price": 4.99 }
+    },
+    "cfa-l1-en": {
+      "en": { "provider": "polar", "product_id": "bce0b9f0-3d5f-43aa-b0aa-3cde7372e31d", "url": "https://buy.polar.sh/polar_cl_LqfJF0zIEgENUYe1giuhcR7MOHaH4wHQ3qM9V212EQv", "currency": "usd", "price": 4.99 }
+    },
+    "us-realtor-en": {
+      "en": { "provider": "polar", "product_id": "69c4b2e1-32a1-4466-a3c8-76d733599c19", "url": "https://buy.polar.sh/polar_cl_FczveQxn4kb6MPN8CJKcLJ0XSny878FB6riEO2kxS6F", "currency": "usd", "price": 4.99 }
+    },
+    "boki2-jp": {
+      "ja": { "provider": "polar", "product_id": "bd72620a-5bdd-488f-b951-2ad0348506a8", "url": "https://buy.polar.sh/polar_cl_C5YPBNOLBW4PEgNaicInH43zBjmpzQK5k4eAP2lV0ti", "currency": "jpy", "price": 500 }
+    },
+    "cert-it-passport-jp": {
+      "ja": { "provider": "polar", "product_id": "8c17a442-0119-467c-8457-9e5139ecc5da", "url": "https://buy.polar.sh/polar_cl_AFEALNpoCAC9VhTUz2NS8zs4lWMivYlSNNoLl38VfrU", "currency": "jpy", "price": 500 }
+    },
+    "kaigo-fukushi-jp": {
+      "ja": { "provider": "polar", "product_id": "2ced6752-a2ea-4e96-88b9-aa991a703de2", "url": "https://buy.polar.sh/polar_cl_It6uUFoXA2GIzq5DlfYW3ldblfjGCBXNIdCBb0wDrQE", "currency": "jpy", "price": 500 }
+    },
+    "tw-realtor-zh": {
+      "zh": { "provider": "polar", "product_id": "5ad5f798-0a30-49e4-816c-200d6fc4e6f0", "url": "https://buy.polar.sh/polar_cl_zN6yWUrsauJhRZPT1QKMWw35rxPPtQUMyGFfq3Haesy", "currency": "usd", "price": 4.99 }
+    },
+    "gsat-math-zh": {
+      "zh": { "provider": "polar", "product_id": "b222e29d-7afe-4f5c-aa1f-765743d72df0", "url": "https://buy.polar.sh/polar_cl_zSgZzPB0FOEZfyPKEZy4OplwteNQgPZNlLV134ewbtx", "currency": "usd", "price": 4.99 }
+    },
+    "tw-life-ins-zh": {
+      "zh": { "provider": "polar", "product_id": "3a7fd6e2-b78a-4b0f-9d41-92c10a83075f", "url": "https://buy.polar.sh/polar_cl_pnJOlIoqoGjjRuZVTieXvh1JfcxmKARvp2TJD1khcYP", "currency": "usd", "price": 4.99 }
+    }
+  }
 }
