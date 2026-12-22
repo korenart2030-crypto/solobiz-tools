@@ -264,6 +264,61 @@ window.WESTERN_CONTENT.en = {
    "starAria": "Rate {n} star(s)",
    "inputAria": "Your one-line review"
   },
+  "spider": {
+   "label": "FREE RECOMMENDED",
+   "title": "Free reads & tools to explore next",
+   "sub": "The three links below are other free services recommended by the operator — a recommendation area kept separate from your reading.",
+   "ranks": [
+    "#1",
+    "#2",
+    "#3"
+   ],
+   "go": "Open now",
+   "items": [
+    {
+     "key": "brain",
+     "icon": "🧠",
+     "tool": "brain",
+     "title": "Brain Age Test",
+     "desc": "Find your brain age in 3 minutes — memory, reaction and logic, free and without sign-up."
+    },
+    {
+     "key": "benefit",
+     "icon": "💸",
+     "tool": "benefit",
+     "title": "Hidden benefits & refunds in 30 seconds",
+     "desc": "Pick your age band, household and situation to find benefits you may qualify for."
+    },
+    {
+     "key": "tarot",
+     "icon": "🔮",
+     "tool": "tarot",
+     "title": "Free Tarot & Dream Dictionary",
+     "desc": "Choose a topic, tap three cards — today’s reading plus 36 dream meanings, free."
+    },
+    {
+     "key": "games",
+     "icon": "🎮",
+     "tool": "games",
+     "title": "GAMEOK Free Games & Puzzles",
+     "desc": "100 free games — cards, chess, Go, sudoku, word puzzles — no sign-up."
+    },
+    {
+     "key": "shop",
+     "icon": "📚",
+     "url": "https://korenart.kr/store/en/",
+     "title": "E-books & practical guides — Bookstore",
+     "desc": "Exam prep, money, health and travel guides in English — free previews, browse without signing up."
+    },
+    {
+     "key": "community",
+     "icon": "💬",
+     "url": "https://korenart.kr/community/en/?cat=fortune",
+     "title": "Community — share your reading & ask questions",
+     "desc": "Post your birth chart or tarot reading and compare notes with other readers. Free."
+    }
+   ]
+  },
   "adLabel": "Advertisement",
   "returnToForm": "↑ Change birth details"
  },

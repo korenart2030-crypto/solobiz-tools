@@ -681,6 +681,46 @@
     return html;
   }
 
+  /* ---------- 내부 추천 거미줄 (Tier 1 — 자사 무료 서비스 · AD 0) ----------
+     ko/ja/zh 의 #fortune-spider 와 같은 장치. 도구(brain·benefit·tarot·games)는 상대경로라
+     korenart.kr/play/… 와 gameok.net/… 어느 쪽에서도 현재 도메인을 유지한다.
+     shop·community 는 korenart.kr 전용이라 절대 URL. */
+  function spiderToolBase() {
+    /* 도구 루트까지 두 단계: /play/fortune/en/ → /play/ · /fortune/en/ → / */
+    return '../../';
+  }
+  function spiderHref(it) {
+    if (it.url) return it.url;
+    var base = spiderToolBase();
+    if (it.tool === 'games') return base + LANG + '/';
+    return base + it.tool + '/' + LANG + '/';
+  }
+  function renderSpider() {
+    var sp = C && C.ui && C.ui.spider;
+    if (!sp || !sp.items || !sp.items.length) return '';
+    var items = sp.items, n = items.length;
+    var rot = 0;
+    try { rot = parseInt(localStorage.getItem('fortune_spider_rot_v1') || '0', 10) || 0; } catch (e) { rot = 0; }
+    try { localStorage.setItem('fortune_spider_rot_v1', String((rot + 1) % n)); } catch (e) {}
+    rot = ((rot % n) + n) % n;
+    var show = Math.min(3, n);
+    var h = '<aside class="ad-box" id="fortune-spider" data-rot="' + rot + '" aria-label="' + esc(sp.label) + '">' +
+      '<span class="ad-label">' + esc(sp.label) + '</span>' +
+      '<h2 class="sp-title">' + esc(sp.title) + '</h2>' +
+      '<p class="sp-sub">' + esc(sp.sub) + '</p>' +
+      '<div class="spider-grid">';
+    for (var pos = 0; pos < show; pos++) {
+      var it = items[(rot + pos) % n];
+      h += '<a class="sp-card" href="' + esc(spiderHref(it)) + '" target="_blank" rel="noopener" data-rank="' + (pos + 1) + '" data-key="' + esc(it.key) + '">' +
+        '<span class="sp-rank">' + esc((sp.ranks && sp.ranks[pos]) || String(pos + 1)) + '</span>' +
+        '<span class="sp-name"><span aria-hidden="true">' + it.icon + '</span> ' + esc(it.title) + '</span>' +
+        '<span class="sp-desc">' + esc(it.desc) + '</span>' +
+        '<span class="sp-go">' + esc(sp.go) + ' →</span></a>';
+    }
+    h += '</div></aside>';
+    return h;
+  }
+
   /* ---------- tarot + tabs + report assembly ---------- */
   function renderReport(rep) {
     var u = C.ui;
@@ -697,7 +737,10 @@
     html += '<section class="tarot-cross" id="tarot-cross" aria-label="' + esc(u.tarot.label) + '">' +
       '<div class="tarot-cross__txt"><span class="tarot-cross__eyebrow">🔮 ' + esc(u.tarot.label) + '</span>' +
       '<h2>' + esc(u.tarot.title) + '</h2><p>' + esc(u.tarot.sub) + '</p></div>' +
-      '<a class="btn tarot-cross__cta" href="' + (location.pathname.indexOf('/play/') === 0 ? '../../tarot/' : '../tarot/') + esc(LANG) + '/">' + esc(u.tarot.cta) + '</a></section>';
+      '<a class="btn tarot-cross__cta" href="' + '../../tarot/' + esc(LANG) + '/">' + esc(u.tarot.cta) + '</a></section>';
+
+    // Tier 1 internal recommendation spider (own free services - no AD)
+    html += renderSpider();
 
     // reviews
     html += '<section class="sec revbox" id="reviews" data-slug="fortune-' + esc(LANG) + '" aria-label="' + esc(u.reviews.title) + '">' +

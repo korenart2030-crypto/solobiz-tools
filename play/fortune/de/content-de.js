@@ -264,6 +264,61 @@ window.WESTERN_CONTENT.de = {
    "starAria": "Mit {n} Stern(en) bewerten",
    "inputAria": "Deine Kurzbewertung"
   },
+  "spider": {
+   "label": "KOSTENLOS EMPFOHLEN",
+   "title": "Kostenlose Lektüren & Tools zum Weiterstöbern",
+   "sub": "Die drei Links unten sind weitere kostenlose Dienste, die der Betreiber empfiehlt — ein Empfehlungsbereich, getrennt von Ihrer Lesung.",
+   "ranks": [
+    "Nr. 1",
+    "Nr. 2",
+    "Nr. 3"
+   ],
+   "go": "Jetzt öffnen",
+   "items": [
+    {
+     "key": "brain",
+     "icon": "🧠",
+     "tool": "brain",
+     "title": "Gehirnalter-Test",
+     "desc": "Ihr Gehirnalter in 3 Minuten — Gedächtnis, Reaktion und Logik, kostenlos und ohne Anmeldung."
+    },
+    {
+     "key": "benefit",
+     "icon": "💸",
+     "tool": "benefit",
+     "title": "Versteckte Hilfen & Erstattungen in 30 Sekunden",
+     "desc": "Altersgruppe, Haushalt und Situation wählen und Leistungen finden, auf die Sie Anspruch haben könnten."
+    },
+    {
+     "key": "tarot",
+     "icon": "🔮",
+     "tool": "tarot",
+     "title": "Kostenloses Tarot & Traumdeutung",
+     "desc": "Thema wählen, drei Karten tippen — heutige Lesung plus 36 Traumbedeutungen, kostenlos."
+    },
+    {
+     "key": "games",
+     "icon": "🎮",
+     "tool": "games",
+     "title": "GAMEOK Gratis-Spiele & Rätsel",
+     "desc": "100 kostenlose Spiele — Karten, Schach, Go, Sudoku, Worträtsel — ohne Anmeldung."
+    },
+    {
+     "key": "shop",
+     "icon": "📚",
+     "url": "https://korenart.kr/store/de/",
+     "title": "E-Books & Ratgeber — Buchladen",
+     "desc": "Prüfungsvorbereitung, Geld, Gesundheit und Reisen auf Deutsch — kostenlose Leseproben, Stöbern ohne Anmeldung."
+    },
+    {
+     "key": "community",
+     "icon": "💬",
+     "url": "https://korenart.kr/community/de/?cat=fortune",
+     "title": "Community — Erfahrungen teilen & Fragen stellen",
+     "desc": "Posten Sie Ihr Geburtshoroskop oder Tarot-Ergebnis und tauschen Sie sich mit anderen Lesern aus. Kostenlos."
+    }
+   ]
+  },
   "adLabel": "Anzeige",
   "returnToForm": "↑ Geburtsdaten ändern"
  },

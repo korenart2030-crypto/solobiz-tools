@@ -264,6 +264,61 @@ window.WESTERN_CONTENT.es = {
    "starAria": "Valorar con {n} estrella(s)",
    "inputAria": "Tu reseña en una línea"
   },
+  "spider": {
+   "label": "GRATIS RECOMENDADO",
+   "title": "Lecturas y herramientas gratis para explorar luego",
+   "sub": "Los tres enlaces de abajo son otros servicios gratuitos recomendados por el operador: un espacio de recomendación separado de tu lectura.",
+   "ranks": [
+    "N.º 1",
+    "N.º 2",
+    "N.º 3"
+   ],
+   "go": "Abrir ahora",
+   "items": [
+    {
+     "key": "brain",
+     "icon": "🧠",
+     "tool": "brain",
+     "title": "Test de edad cerebral",
+     "desc": "Tu edad cerebral en 3 minutos — memoria, reacción y lógica, gratis y sin registro."
+    },
+    {
+     "key": "benefit",
+     "icon": "💸",
+     "tool": "benefit",
+     "title": "Ayudas y devoluciones ocultas en 30 segundos",
+     "desc": "Elige tu grupo de edad, hogar y situación para encontrar ayudas a las que podrías tener derecho."
+    },
+    {
+     "key": "tarot",
+     "icon": "🔮",
+     "tool": "tarot",
+     "title": "Tarot y diccionario de sueños gratis",
+     "desc": "Elige un tema, toca tres cartas — la lectura de hoy y 36 significados de sueños, gratis."
+    },
+    {
+     "key": "games",
+     "icon": "🎮",
+     "tool": "games",
+     "title": "Juegos y acertijos gratis GAMEOK",
+     "desc": "100 juegos gratis — cartas, ajedrez, go, sudoku, palabras — sin registro."
+    },
+    {
+     "key": "shop",
+     "icon": "📚",
+     "url": "https://korenart.kr/store/es/",
+     "title": "E-books y guías prácticas — Librería",
+     "desc": "Oposiciones, dinero, salud y viajes en español — extractos gratis, navega sin registro."
+    },
+    {
+     "key": "community",
+     "icon": "💬",
+     "url": "https://korenart.kr/community/es/?cat=fortune",
+     "title": "Comunidad — comparte tu lectura y pregunta",
+     "desc": "Publica tu carta natal o tu tirada de tarot y comparte con otros lectores. Gratis."
+    }
+   ]
+  },
   "adLabel": "Publicidad",
   "returnToForm": "↑ Cambiar datos de nacimiento"
  },

@@ -264,6 +264,61 @@ window.WESTERN_CONTENT.fr = {
    "starAria": "Noter {n} étoile(s)",
    "inputAria": "Votre avis en une ligne"
   },
+  "spider": {
+   "label": "GRATUIT RECOMMANDÉ",
+   "title": "Lectures et outils gratuits à explorer ensuite",
+   "sub": "Les trois liens ci-dessous sont d’autres services gratuits recommandés par l’éditeur — un espace de recommandation séparé de votre lecture.",
+   "ranks": [
+    "N° 1",
+    "N° 2",
+    "N° 3"
+   ],
+   "go": "Ouvrir maintenant",
+   "items": [
+    {
+     "key": "brain",
+     "icon": "🧠",
+     "tool": "brain",
+     "title": "Test d’âge cérébral",
+     "desc": "Votre âge cérébral en 3 minutes — mémoire, réaction et logique, gratuit et sans inscription."
+    },
+    {
+     "key": "benefit",
+     "icon": "💸",
+     "tool": "benefit",
+     "title": "Aides et remboursements cachés en 30 secondes",
+     "desc": "Choisissez votre tranche d’âge, votre foyer et votre situation pour trouver les aides auxquelles vous pourriez avoir droit."
+    },
+    {
+     "key": "tarot",
+     "icon": "🔮",
+     "tool": "tarot",
+     "title": "Tarot & dictionnaire des rêves gratuits",
+     "desc": "Choisissez un thème, touchez trois cartes — la lecture du jour plus 36 significations de rêves, gratuit."
+    },
+    {
+     "key": "games",
+     "icon": "🎮",
+     "tool": "games",
+     "title": "Jeux & énigmes gratuits GAMEOK",
+     "desc": "100 jeux gratuits — cartes, échecs, go, sudoku, mots — sans inscription."
+    },
+    {
+     "key": "shop",
+     "icon": "📚",
+     "url": "https://korenart.kr/store/fr/",
+     "title": "E-books et guides pratiques — Librairie",
+     "desc": "Examens, argent, santé et voyages en français — extraits gratuits, navigation sans inscription."
+    },
+    {
+     "key": "community",
+     "icon": "💬",
+     "url": "https://korenart.kr/community/fr/?cat=fortune",
+     "title": "Communauté — partagez votre lecture et posez vos questions",
+     "desc": "Publiez votre thème astral ou votre tirage de tarot et échangez avec d’autres lecteurs. Gratuit."
+    }
+   ]
+  },
   "adLabel": "Publicité",
   "returnToForm": "↑ Modifier les données"
  },

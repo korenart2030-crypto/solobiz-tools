@@ -119,7 +119,7 @@
     res.appendChild(box);
     var shareHead = KP.h('div', { class: 'daily__sharehead', text: UI.shareTitle || 'Share' });
     var shareText = tpl('shareText', { date: date }) + ' ' + q.q + ' → ' + q.opts[q.ans];
-    var link = 'https://korenart.kr/play/' + KP.lang + '/?daily=' + date;
+    var link = location.origin + location.pathname.replace(/index\.html$/, '') + '?daily=' + date;
     var sb = KP.shareBar ? KP.shareBar({ link: link, text: shareText, ui: UI }) : null;
     if (sb) { res.appendChild(shareHead); res.appendChild(sb); }
     res.appendChild(KP.h('p', { class: 'daily__tomorrow', text: UI.tomorrow || '' }));
