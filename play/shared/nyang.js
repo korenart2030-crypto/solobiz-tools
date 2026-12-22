@@ -35,8 +35,8 @@
 
   function mode() {
     var m = '';
-    try { m = String(window.KP_NYANG_MODE || 'big').toLowerCase(); } catch (e) {}
-    return (m === 'all') ? 'all' : 'big';
+    try { m = String(window.KP_NYANG_MODE || 'all').toLowerCase(); } catch (e) {}
+    return (m === 'big') ? 'big' : 'all';
   }
 
   KP.nyang = (function () {
@@ -98,7 +98,7 @@
     function subUrl() { if (appMode()) return '#'; try { return window.KORENART_SUBSCRIBE_URL || ('https://korenart.kr/store/' + (KP.lang || 'ko') + '/?subscribe=1'); } catch (e) { return 'https://korenart.kr/store/'; } }
     function storeUrl() {
       try { if (KP.tickets && KP.tickets.storeUrl) return KP.tickets.storeUrl(); } catch (e) {}
-      return 'https://korenart.kr/store/' + ((KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es') ? 'en' : (KP.lang || 'ko')) + '/';
+      return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
     }
 
     function exchangeTicket() {
