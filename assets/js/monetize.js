@@ -890,7 +890,20 @@
     ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3장이 자동 지급됩니다",
     en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — +1 each time you share (max 2 a day), and 3 more when a friend signs up with email",
     ja: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの紹介が対象です · 送るたびに＋1枚（1日最大2枚）、友だちがメール登録するとさらに＋3枚",
-    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）：每分享一次 +1 張（每天最多 2 張），朋友完成信箱註冊再 +3 張"
+    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）：每分享一次 +1 張（每天最多 2 張），朋友完成信箱註冊再 +3 張",
+    de: "※ Nur der Store-eigene Empfehlungslink (korenart.kr/?ref=…) zählt — +1 pro Teilen (max. 2 pro Tag), +3 weitere, wenn sich ein Freund per E-Mail anmeldet",
+    fr: "※ Seul le lien de parrainage de la boutique (korenart.kr/?ref=…) compte — +1 par partage (max. 2 par jour), +3 de plus quand un ami s’inscrit par e-mail",
+    es: "※ Solo cuenta el enlace de referidos de esta tienda (korenart.kr/?ref=…) — +1 por compartir (máx. 2 al día), +3 más cuando un amigo se registra con su correo"
+  };
+  /* 2026-12-23 P0-2 — 추천 어뷰징(본인 추천·같은 기기·네트워크 IP) 안내 7개국 */
+  var REF_ABUSE_NOTE = {
+    ko: "공정한 운영을 위해 본인 추천 및 같은 기기·네트워크(IP)에서는 중복 보상이 제한됩니다 (1인 1회 지급).",
+    en: "To keep referrals fair, duplicate rewards from self-referrals or the same device or network (IP) are limited (1 reward per person).",
+    ja: "公平な運営のため、ご本人による紹介や同じ端末・ネットワーク（IP）からの重複報酬は制限されます（お1人1回）。",
+    zh: "為維護公平，本人推薦及同一裝置／網路（IP）的重複獎勵將受到限制（每人 1 次）。",
+    de: "Für eine faire Nutzung sind doppelte Prämien bei Eigenempfehlungen oder über dasselbe Gerät bzw. Netzwerk (IP) begrenzt (1 Prämie pro Person).",
+    fr: "Pour un fonctionnement équitable, les récompenses en double (auto-parrainage ou même appareil/réseau (IP)) sont limitées (1 récompense par personne).",
+    es: "Para un funcionamiento justo, las recompensas duplicadas por autoreferencia o desde el mismo dispositivo o red (IP) están limitadas (1 recompensa por persona)."
   };
   var PICKLE_INVITE_TXT = {
     ko: {
@@ -940,6 +953,7 @@
     var ttl = text("span", "mz-pickle__t");
     ttl.appendChild(text("span", "mz-pickle__l1", b.l1));
     ttl.appendChild(text("span", "mz-pickle__l2", INVITE_SUB_NOTE.ko));
+    ttl.appendChild(text("span", "mz-pickle__l2", "⚠️ " + REF_ABUSE_NOTE.ko));
     box.appendChild(ttl);
     var btn = document.createElement("button");
     btn.type = "button";
@@ -969,6 +983,9 @@
     inviteBtnAction(btn, "email-invite");
     box.appendChild(btn);
     box.appendChild(text("span", "mz-invitebar__hint", INVITE_SUB_NOTE[lang] || INVITE_SUB_NOTE.en));
+    var abuseEl = text("span", "mz-invitebar__hint", "⚠️ " + (REF_ABUSE_NOTE[lang] || REF_ABUSE_NOTE.en));
+    abuseEl.setAttribute("data-mz-ref-abuse", "1");
+    box.appendChild(abuseEl);
     try {
       var ga = (M.globalAI && M.globalAI.partners) || [];
       var links = ga.filter(function (p) { return p && p.url && /^https?:\/\//.test(p.url); });

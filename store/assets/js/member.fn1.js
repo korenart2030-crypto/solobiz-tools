@@ -957,8 +957,30 @@
     ko: "💌 친구에게 전하기만 해도 +1장(하루 최대 2장) · 친구가 가입하면 +3장!",
     en: "💌 Share with a friend for +1 free book (max 2 a day) · +3 more when they sign up!",
     ja: "💌 友だちに送るだけで+1枚（1日最大2枚）· 友だちが登録するとさらに+3枚！",
-    zh: "💌 傳給朋友就多+1張（每天最多 2 張）· 朋友完成註冊再送+3張！"
+    zh: "💌 傳給朋友就多+1張（每天最多 2 張）· 朋友完成註冊再送+3張！",
+    de: "💌 Mit einem Freund teilen: +1 Gratis-Buch (max. 2 pro Tag) · +3 mehr, wenn er sich anmeldet!",
+    fr: "💌 Partagez avec un ami : +1 livre gratuit (max. 2 par jour) · +3 de plus quand il s’inscrit !",
+    es: "💌 Comparte con un amigo: +1 libro gratis (máx. 2 al día) · ¡+3 más cuando se registre!"
   };
+  /* 2026-12-23 P0-2 — 추천 어뷰징(본인 추천·같은 기기·네트워크 IP) 안내 7개국.
+     차가운 거절 대신 친절하게 이유를 보여 준다: 공정한 운영을 위해 본인 추천 및 같은 기기·네트워크(IP)에서는 중복 보상이 제한됩니다 (1인 1회 지급). */
+  var REF_ABUSE_NOTE = {
+    ko: "공정한 운영을 위해 본인 추천 및 같은 기기·네트워크(IP)에서는 중복 보상이 제한됩니다 (1인 1회 지급).",
+    en: "To keep referrals fair, duplicate rewards from self-referrals or the same device or network (IP) are limited (1 reward per person).",
+    ja: "公平な運営のため、ご本人による紹介や同じ端末・ネットワーク（IP）からの重複報酬は制限されます（お1人1回）。",
+    zh: "為維護公平，本人推薦及同一裝置／網路（IP）的重複獎勵將受到限制（每人 1 次）。",
+    de: "Für eine faire Nutzung sind doppelte Prämien bei Eigenempfehlungen oder über dasselbe Gerät bzw. Netzwerk (IP) begrenzt (1 Prämie pro Person).",
+    fr: "Pour un fonctionnement équitable, les récompenses en double (auto-parrainage ou même appareil/réseau (IP)) sont limitées (1 récompense par personne).",
+    es: "Para un funcionamiento justo, las recompensas duplicadas por autoreferencia o desde el mismo dispositivo o red (IP) están limitadas (1 recompensa por persona)."
+  };
+  var REF_ABUSE_REASONS = { self_referral: 1, same_ip: 1, same_device: 1, duplicate_ip: 1, duplicate_device: 1 };
+  function refAbuseNote(lang) {
+    lang = normalizeGateLang(lang || currentLang());
+    return REF_ABUSE_NOTE[lang] || REF_ABUSE_NOTE.ko;
+  }
+  function refAbuseNoteHtml(lang) {
+    return '<p class="km-ref-abuse" data-km-ref-abuse="1" style="margin:6px 0 0;font-size:12.5px;line-height:1.55;font-weight:600;color:#5B4310;background:#FFF9EC;border:1px solid #E8D4A0;border-radius:8px;padding:6px 9px">⚠️ ' + esc(refAbuseNote(lang)) + '</p>';
+  }
   function refHeadlineText(lang) {
     lang = normalizeGateLang(lang || htmlLang());
     return REF_HEADLINE[lang] || REF_HEADLINE.ko;
@@ -991,7 +1013,7 @@
     /* 2026-12-20 04:00 지시 — 긴 초대 URL 텍스트는 화면에 보이지 않게 숨기고(추천 코드 박스 0건),
        그 자리에 큰 [🔗 내 추천 링크 복사하기] 버튼 하나(누르면 "복사되었습니다!" 토스트), 바로 아래에 언어 전용 메신저·문자 버튼만. */
     h += '<button type="button" class="km-copybig km-copybig--lg" data-km-act="copy" data-km-copy="' + esc(link) + '" data-km-copied="' + esc(x("copied_done", lang)) + '">' + esc(x("copy_my_link", lang)) + "</button>";
-    h += '<div class="km-vshare km-vshare--gate"><div class="km-vshare__btns">' + btns + "</div></div></div>";
+    h += '<div class="km-vshare km-vshare--gate"><div class="km-vshare__btns">' + btns + "</div></div>" + refAbuseNoteHtml(lang) + "</div>";
     return h;
   }
 
@@ -1000,7 +1022,7 @@
   function guestInviteShareHtml(lang) {
     lang = lang || currentLang();
     return '<div class="km-ginv km-ginv--guest" data-km-ginv="guest">' +
-      '<button type="button" class="km-copybig km-copybig--lg" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(x("copy_my_link", lang)) + '</button>' +
+      '<button type="button" class="km-copybig km-copybig--lg" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(x("copy_my_link", lang)) + '</button>' + refAbuseNoteHtml(lang) +
       '</div>';
   }
   function keepCreditsHintHtml(lang) {
@@ -1337,7 +1359,13 @@
     var data = ctx.signupData || {};
     var m = data.member || state.member || {};
     var email = m.email || ctx.email || (state.member && state.member.email) || "";
-    var html = '<div class="km-done-big" role="status" id="km-done-big">' + esc(x("done_big", lang)) + "</div>" +
+    /* 2026-12-23 P0-2 — 추천 어뷰징으로 보상이 제한된 경우 차가운 침묵 대신 7개국 친절 안내 */
+    var refInfo = data.referral || {};
+    var abuseHtml = "";
+    if (refInfo && refInfo.applied === false && (refInfo.notice || REF_ABUSE_REASONS[refInfo.reason])) {
+      abuseHtml = '<div class="km-ref-abuse km-ref-abuse--box" role="status" data-km-ref-abuse-box="1" style="margin:0 0 10px;padding:10px 12px;border:1.5px solid #E8B54B;background:#FFF9EC;border-radius:10px;font-size:13px;line-height:1.55;font-weight:600;color:#5B4310">⚠️ ' + esc(refInfo.notice || refAbuseNote(lang)) + "</div>";
+    }
+    var html = '<div class="km-done-big" role="status" id="km-done-big">' + esc(x("done_big", lang)) + "</div>" + abuseHtml +
       '<h2 class="km-title" id="km-title">' + esc(cx("signup_guide_title", lang)) + "</h2>" +
       '<div class="km-coupon-alert km-sent-alert" role="status">📩 <b>' + esc(email) + '</b> — ' + esc(ui.coupon_email_notice || "") + "</div>" +
       '<ol class="km-steps" id="km-signup-steps">' +

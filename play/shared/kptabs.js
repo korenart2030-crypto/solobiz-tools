@@ -14,21 +14,21 @@
 
   var TABS = {
     ko: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세'],
-    en: ['📚 Books·Webtoons', '🎮 Games', '🔮 Fortune'],
+    en: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology'],
     ja: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢'],
     zh: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢'],
-    de: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Horoskop'],
-    fr: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Divination'],
-    es: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Adivinación']
+    de: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Astrologie'],
+    fr: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral'],
+    es: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología']
   };
   var ARIA = {
     ko: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기'],
-    en: ['Books & webtoons', 'Games', 'Fortune & tarot'],
+    en: ['Books & webtoons', 'Games', 'Astrology & birth chart'],
     ja: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢'],
     zh: ['書籍・條漫', '遊戲', '命理・運勢'],
-    de: ['Bücher & Webtoons', 'Spiele', 'Horoskop'],
-    fr: ['Livres & webtoons', 'Jeux', 'Divination'],
-    es: ['Libros & webtoons', 'Juegos', 'Adivinación']
+    de: ['Bücher & Webtoons', 'Spiele', 'Astrologie'],
+    fr: ['Livres & webtoons', 'Jeux', 'Thème astral'],
+    es: ['Libros & webtoons', 'Juegos', 'Astrología']
   };
   var CSS = [
     /* 2026-12-22 (2차 지시): 뚜렷한 바깥 테두리 + 대비되는 트랙 배경 · 활성=코랄레드/흰 굵은 글씨 · 비활성=흰 바탕/진한 글씨+테두리 */

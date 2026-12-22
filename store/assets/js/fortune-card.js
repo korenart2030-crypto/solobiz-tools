@@ -60,9 +60,9 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/ko/" target="_blank" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></div>',
     en: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="en">' +
-      '<aside class="fc-card fc-card--dark" aria-label="Free Four Pillars birth chart">' +
-      '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Tarot &amp; Psychic — Free Four Pillars Birth Chart</strong></div>' +
-      '<p class="fc-desc">Enter your birth date (time optional) for a real Four Pillars (Saju) chart blended with your Western zodiac: five-element balance, today\'s horoscope, 2026, 2027 and a lifetime reading across 8 life areas.</p>' +
+      '<aside class="fc-card fc-card--dark" aria-label="Free astrology birth chart">' +
+      '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrology · Birth Chart &amp; Tarot</strong></div>' +
+      '<p class="fc-desc">Enter your birth date (time optional) for a free Western astrology reading: Sun, Moon and Rising signs, your full birth chart, element balance, Life Path number, today\'s horoscope, 2026, 2027 and a lifetime reading across 8 life areas.</p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/en/" target="_blank" rel="noopener">🔮 Open my free birth chart →</a></div>',
     ja: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ja">' +

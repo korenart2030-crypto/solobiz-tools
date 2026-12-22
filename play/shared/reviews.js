@@ -11,11 +11,24 @@
   var LIMIT = 3;
   /* 앱 모드(?app=store) 현지화: 현재 언어(KP.lang)로 쓰인 리뷰만 보여 준다 (타국어 혼용 0%) */
   function appMode() { try { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); } catch (e) { return false; } }
+  /* 2026-12-23 — 리뷰 언어 필터를 일반 웹에도 강제: 현재 페이지 언어(KP.lang)로 쓰인 리뷰만 표시.
+     ko/en/ja/zh/de/fr/es 7개국 정확 일치(별칭 kr→ko · jp→ja · cn/tw/zh-*→zh). 타국어 리뷰 표시 0% */
+  function normReviewLang(v) {
+    var l = String(v || '').toLowerCase().replace(/_/g, '-');
+    if (!l) return '';
+    if (l === 'ko' || l === 'kr' || l.indexOf('ko-') === 0) return 'ko';
+    if (l === 'en' || l.indexOf('en-') === 0) return 'en';
+    if (l === 'ja' || l === 'jp' || l.indexOf('ja-') === 0) return 'ja';
+    if (l === 'zh' || l === 'tw' || l === 'cn' || l.indexOf('zh-') === 0) return 'zh';
+    if (l === 'de' || l.indexOf('de-') === 0) return 'de';
+    if (l === 'fr' || l.indexOf('fr-') === 0) return 'fr';
+    if (l === 'es' || l.indexOf('es-') === 0) return 'es';
+    return '';
+  }
+  function curLang() { return normReviewLang(KP.lang) || 'ko'; }
   function langMatch(r) {
-    var l = String((r && r.lang) || '').toLowerCase();
-    var k = String(KP.lang || 'ko').toLowerCase();
-    if (!l) return false;
-    return l === k || l.indexOf(k) === 0 || (k === 'zh' && l.indexOf('zh') === 0);
+    var l = normReviewLang(r && r.lang);
+    return !!l && l === curLang();
   }
   function localSummary(list) {
     if (!list.length) return { average_rating: 0, review_count: 0 };
@@ -98,7 +111,7 @@
     if (appMode()) return null;
     var slug = (opts && opts.slug) || '';
     if (!slug) return null;
-    var lang = String((opts && opts.lang) || KP.lang || 'ko').toLowerCase();
+    var lang = normReviewLang((opts && opts.lang) || KP.lang) || 'ko';
     var qs = { rating: 0, sending: false };
     var box = KP.h('section', { class: 'rvquick', 'data-rvquick': '1', 'data-rvq-slug': slug, 'data-rvq-lang': lang, 'data-rvq-state': 'loading', 'aria-label': rvTitle() });
     box.appendChild(KP.h('b', { class: 'rvquick__title', text: '⭐ ' + rvTitle() }));
@@ -139,12 +152,13 @@
     }
     function loadSum() {
       /* 2026-12-23 — 엣지/브라우저 캐시에 걸린 옛 요약을 피하기 위해 cache-buster */
-      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0&lang=' + encodeURIComponent(lang) + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || j.ok !== true) { box.setAttribute('data-rvq-state', 'offline'); paintSum({ review_count: 0 }); return; }
           box.setAttribute('data-rvq-state', 'ready');
-          paintSum({ review_count: j.review_count, average_rating: j.average_rating });
+          var scoped = normReviewLang(j.lang) === lang;   /* 2026-12-23 — 서버가 lang 필터한 집계만 표시 */
+          paintSum(scoped ? { review_count: j.review_count, average_rating: j.average_rating } : { review_count: 0 });
         })
         .catch(function () { box.setAttribute('data-rvq-state', 'offline'); paintSum({ review_count: 0 }); });
     }
@@ -166,7 +180,7 @@
             msg.className = 'rvquick__msg rvquick__msg--ok';
             msg.textContent = j.message || KP.t('rvThanks');
             input.value = ''; qs.rating = 0; paint();
-            if (j.summary) paintSum(j.summary);
+            if (j.summary && langMatch(j.review || { lang: lang })) paintSum(j.summary);
             loadSum();
             /* 목록 쪽(rvbox)도 바로 새 리뷰를 보여 주도록 낙관 반영 + 캐시 우회 재조회 */
             try { if (cur && cur.slug === slug && cur.adopt) cur.adopt(j.review, j.summary); } catch (eOpt) {}
@@ -295,7 +309,7 @@
             msg.textContent = j.message || KP.t('rvThanks');
             /* 2026-12-23 — 등록된 새 리뷰를 즉시 목록·요약에 반영(낙관) + 캐시 우회 재조회로 서버와 동기화 */
             if (j.review) {
-              if (!appMode() || langMatch(j.review)) {
+              if (langMatch(j.review)) {
                 var dup = false;
                 for (var li = 0; li < cur.list.length; li++) if (cur.list[li] && cur.list[li].id && cur.list[li].id === j.review.id) { dup = true; break; }
                 if (!dup) cur.list.unshift(j.review);
@@ -305,7 +319,7 @@
                 paintList();
               }
             }
-            if (appMode()) { cur.summary = localSummary(cur.list); }
+            if (appMode() || normReviewLang((j.review || {}).lang) !== curLang()) { cur.summary = localSummary(cur.list); }
             else if (j.summary) { cur.summary = { average_rating: Number(j.summary.average_rating) || 0, review_count: Number(j.summary.review_count) || 0 }; }
             paintSummary();
             ta.value = ''; nick.value = ''; cur.rating = 0; paintStars();
@@ -369,7 +383,7 @@
       if (cur.loading) return;
       cur.loading = true;
       /* 2026-12-23 — cache-buster(_t) + no-store: 등록 직후/재방문에도 엣지·브라우저 캐시에 걸린 옛 목록을 피한다 */
-      var url = API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=' + LIMIT + '&offset=' + (reset ? 0 : cur.offset) + '&_t=' + Date.now();
+      var url = API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=' + LIMIT + '&offset=' + (reset ? 0 : cur.offset) + '&lang=' + encodeURIComponent(curLang()) + '&_t=' + Date.now();
       fetch(url, { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, json: (function () { try { return JSON.parse(t); } catch (e) { return null; } })() }; }); })
         .then(function (res) {
@@ -377,7 +391,8 @@
           if (!res.ok || !res.json || res.json.ok !== true) { offline(); return; }
           box.setAttribute('data-rv-state', 'ready');
           var items = res.json.reviews || [];
-          if (appMode()) items = items.filter(langMatch);
+          /* 2026-12-23 — 앱 모드·일반 웹 모두: 현재 언어 리뷰만 엄격 표시 */
+          items = items.filter(langMatch);
           /* 이 세션에서 방금 올린 내 리뷰는 서버 응답이 잠시 늦어도 목록에서 사라지지 않게 합쳐 보여 준다 */
           if (reset && localAdded[slug] && localAdded[slug].length) {
             var seenIds = {};
@@ -389,7 +404,8 @@
           }
           cur.list = reset ? items.slice() : cur.list.concat(items);
           cur.offset = cur.list.length;
-          if (appMode()) {
+          var serverScoped = normReviewLang(res.json.lang) === curLang();
+          if (appMode() || !serverScoped) {
             cur.summary = localSummary(cur.list);
             cur.hasMore = false;
           } else {
@@ -407,13 +423,13 @@
     /* 결과 모달(rvquick)에서 등록한 리뷰를 목록에 즉시 반영 */
     cur.adopt = function (review, summary) {
       try {
-        if (review && (!appMode() || langMatch(review))) {
+        if (review && langMatch(review)) {
           var dup = false;
           for (var li = 0; li < cur.list.length; li++) if (cur.list[li] && cur.list[li].id && cur.list[li].id === review.id) { dup = true; break; }
           if (!dup) { cur.list.unshift(review); cur.offset = cur.list.length; paintList(); if (!localAdded[slug]) localAdded[slug] = []; localAdded[slug].push(review); }
         }
-        if (summary) cur.summary = { average_rating: Number(summary.average_rating) || 0, review_count: Number(summary.review_count) || 0 };
-        else if (appMode()) cur.summary = localSummary(cur.list);
+        if (summary && langMatch(review || {})) cur.summary = { average_rating: Number(summary.average_rating) || 0, review_count: Number(summary.review_count) || 0 };
+        else cur.summary = localSummary(cur.list);
         paintSummary();
       } catch (e) {}
     };
@@ -425,7 +441,7 @@
   function badge(slug, opts) {
     if (appMode()) return null;
     opts = opts || {};
-    var lang = String(KP.lang || 'ko').toLowerCase();
+    var lang = curLang();
     var d = RVB[lang] || RVB.ko;
     var btn = KP.h('button', { class: 'gd-revbadge gd-revbadge--loading', type: 'button', 'data-gd-revbadge': '1', 'data-rev-slug': slug, 'data-rev-count': '', 'data-rev-state': 'loading' }, '⭐ …');
     function paintBadge(sum) {
@@ -443,11 +459,12 @@
         btn.textContent = d.first;
       }
     }
-    fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+    fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0&lang=' + encodeURIComponent(lang) + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || j.ok !== true) { btn.setAttribute('data-rev-state', 'offline'); btn.classList.remove('gd-revbadge--loading'); btn.classList.add('gd-revbadge--empty'); btn.textContent = d.first; return; }
-        paintBadge({ review_count: j.review_count, average_rating: j.average_rating });
+        var scoped = normReviewLang(j.lang) === lang;
+        paintBadge(scoped ? { review_count: j.review_count, average_rating: j.average_rating } : { review_count: 0 });
       })
       .catch(function () { btn.setAttribute('data-rev-state', 'offline'); btn.classList.remove('gd-revbadge--loading'); btn.classList.add('gd-revbadge--empty'); btn.textContent = d.first; });
     btn.addEventListener('click', function () {

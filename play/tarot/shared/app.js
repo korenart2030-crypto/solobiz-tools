@@ -96,6 +96,9 @@
     var ins = doc.createElement('ins');
     ins.className = 'adsbygoogle';
     ins.style.display = 'block';
+    /* 2026-12-23 P2-2 — flex(align-items:center) 안 빈 <ins>는 폭이 0으로 줄어 AdSense 'No slot size for availableWidth=0' 오류 → 폭 100% 명시 */
+    ins.style.width = '100%';
+    ins.style.minWidth = '1px';
     ins.setAttribute('data-ad-client', CFG.adsense.client);
     ins.setAttribute('data-ad-slot', CFG.adsense.slot);
     ins.setAttribute('data-ad-format', 'horizontal');

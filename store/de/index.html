@@ -62,14 +62,32 @@
   .top3__grid .pcard__s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
+<style id="l10n-fix-20261223">
+/* 2026-12-23 P1-1 — DE/FR/ES 허브 카탈로그 카드 CTA 가로 넘침 0 · 가격 한 줄 유지 */
+#catalogGrid .card__price,.catshow__grid .card__price{white-space:nowrap}
+#catalogGrid .card__foot,.catshow__grid .card__foot{flex-direction:column;align-items:stretch;flex-wrap:wrap;gap:6px;min-width:0}
+#catalogGrid .card__actions,.catshow__grid .card__actions{min-width:0;margin-top:0;gap:5px}
+#catalogGrid .card__btn,.catshow__grid .card__btn{min-width:0}
+@media (max-width:720px){
+  #catalogGrid .card__actions,.catshow__grid .card__actions{grid-template-columns:1fr}
+  #catalogGrid .card__btn,.catshow__grid .card__btn{min-height:42px;padding:6px 6px}
+  #catalogGrid .card__btn .cb__t,.catshow__grid .card__btn .cb__t{font-size:13.6px}
+  #catalogGrid .card__btn .cb__s,.catshow__grid .card__btn .cb__s{font-size:11.2px}
+}
+@media (min-width:721px){
+  #catalogGrid .card__actions,.catshow__grid .card__actions{grid-template-columns:1fr 1fr}
+  #catalogGrid .card__btn .cb__t,.catshow__grid .card__btn .cb__t{font-size:13.2px}
+  #catalogGrid .card__btn .cb__s,.catshow__grid .card__btn .cb__s{font-size:10.8px;white-space:normal}
+}
+</style>
 </head>
 <body>
 <main>
 <div class="wrap" style="padding:10px 16px 0"><div class="km-banner" style="margin:0 0 6px;padding:10px 14px;border-radius:12px;background:#0F2A24;color:#F4F1E4;font-weight:700;font-size:14.5px;line-height:1.5">🎁 Kostenlos per E-Mail registrieren → sofort 1 Gratis-Buch-Pass · jede Empfehlung +1 (max. 2/Tag) · Freund meldet sich an: +3 weitere</div></div>
 <section class="hero hero--slim"><div class="wrap hero__inner">
-<h1 class="hero__title">KI, Recht, Gesundheit &amp; Steuern auf Deutsch — 5 Originalausgaben 2026</h1>
+<h1 class="hero__title">KI, Recht, Gesundheit, Erben &amp; Verkehr auf Deutsch — 7 Originalausgaben 2026</h1>
 <p class="hero__lede">KORENART PRESS · deutschsprachige Praxis-E-Books · <b>Leseprobe kostenlos</b> · <b>Einmalkauf ohne Abo</b> ab 2,99 €</p>
-<ul class="stats"><li><b>5</b>Bücher · 2026</li><li><b>12</b>Bildschirme je Buch</li><li><b>ab 2,99 €</b>einmalig</li><li><b>ohne Abo</b>dauerhaft</li></ul><p class="hero__benefit" style="margin:5px 0 0;font-size:12.5px;line-height:1.45;font-weight:800;color:#0C4238">Kostenlos lesen ohne Anmeldung → E-Mail +1 · Mission +5 · Teilen +1 · Freund registriert +3 · Gesamt 581 Titel · Koreanisch 188 · Direkt im Web 301</p>
+<ul class="stats"><li><b>7</b>Bücher · 2026</li><li><b>12</b>Bildschirme je Buch</li><li><b>ab 2,99 €</b>einmalig</li><li><b>ohne Abo</b>dauerhaft</li></ul><p class="hero__benefit" style="margin:5px 0 0;font-size:12.5px;line-height:1.45;font-weight:800;color:#0C4238">Kostenlos lesen ohne Anmeldung → E-Mail +1 · Mission +5 · Teilen +1 · Freund registriert +3 · 7 Originalausgaben auf Deutsch</p>
 </div></section>
 <section class="km-hero-form" id="km-hero-form" data-km-lang="de" aria-label="Newsletter">
 <div class="wrap">
@@ -205,8 +223,8 @@
 <div class="footer__col"><h3>Rechtliches &amp; Kontakt</h3><ul class="plainlist"><li><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></li><li><a href="../en/">English store</a></li></ul></div>
 <div class="footer__col"><h3>Andere Sprachen</h3><p><a href="../fr/">Français</a> · <a href="../es/">Español</a> · <a href="../en/">English</a> · <a href="../ko/">한국어</a> · <a href="../ja/">日本語</a> · <a href="../zh/">中文</a></p></div>
 </div><div class="wrap footer__base"><p>© 2026 KORENART PRESS. Dateien sind für den eigenen Gebrauch lizenziert; Weiterverkauf und Weitergabe sind nicht gestattet. Preise inkl. MwSt., soweit anwendbar.</p></div></footer>
-<script src="https://korenart.kr/store/assets/js/master-frame.mf5.js?v=20261223tl1" defer></script>
-<script src="../assets/js/sub-modal.ub1.js?v=20261222ub1" defer></script>
+<script src="https://korenart.kr/store/assets/js/master-frame.mf5.js?v=20261223la1" defer></script>
+<script src="../assets/js/sub-modal.ub1.js?v=20261223la1" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261220o" defer></script>
 <script>
 (function(){

@@ -91,7 +91,7 @@
   var FREE_HUB = {
     ko: { badge: "AD · 추천", game: "🎮 무료 게임", luck: "🔮 무료 사주", book: "📖 무료 전자책", aria: "무료 바로가기",
           play: "https://korenart.kr/play/ko/", fortune: "https://gameok.net/fortune/ko/" },
-    en: { badge: "SPONSORED · PICK", game: "🎮 Free Games", luck: "🔮 Free Fortune", book: "📖 Free E-books", aria: "Free shortcuts",
+    en: { badge: "SPONSORED · PICK", game: "🎮 Free Games", luck: "🔮 Free Astrology", book: "📖 Free E-books", aria: "Free shortcuts",
           play: "https://korenart.kr/play/en/", fortune: "https://gameok.net/fortune/en/" },
     ja: { badge: "AD・おすすめ", game: "🎮 無料ゲーム", luck: "🔮 無料占い", book: "📖 無料の電子書籍", aria: "無料ショートカット",
           play: "https://korenart.kr/play/ja/", fortune: "https://gameok.net/fortune/ja/" },

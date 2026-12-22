@@ -14,6 +14,20 @@
   if (window.__korenartReviewsLoaded) return;
   window.__korenartReviewsLoaded = true;
 
+  /* 2026-12-23 — 리뷰 언어 필터(7개국): 현재 PDP 언어로 쓰인 리뷰만 표시 */
+  function normReviewLang(v) {
+    var l = String(v || '').toLowerCase().replace(/_/g, '-');
+    if (!l) return '';
+    if (l === 'ko' || l === 'kr' || l.indexOf('ko-') === 0) return 'ko';
+    if (l === 'en' || l.indexOf('en-') === 0) return 'en';
+    if (l === 'ja' || l === 'jp' || l.indexOf('ja-') === 0) return 'ja';
+    if (l === 'zh' || l === 'tw' || l === 'cn' || l.indexOf('zh-') === 0) return 'zh';
+    if (l === 'de' || l.indexOf('de-') === 0) return 'de';
+    if (l === 'fr' || l.indexOf('fr-') === 0) return 'fr';
+    if (l === 'es' || l.indexOf('es-') === 0) return 'es';
+    return '';
+  }
+
   var SCRIPT_SRC = '';
   try { SCRIPT_SRC = document.currentScript && document.currentScript.src ? document.currentScript.src : ''; } catch (e) {}
 
@@ -532,7 +546,7 @@
       if (state.loading) return;
       state.loading = true;
       if (reset) { state.offset = 0; state.list = []; }
-      var url = apiUrl('/reviews?slug=' + encodeURIComponent(ctx.slug) + '&limit=' + state.limit + '&offset=' + state.offset);
+      var url = apiUrl('/reviews?slug=' + encodeURIComponent(ctx.slug) + '&limit=' + state.limit + '&offset=' + state.offset + '&lang=' + encodeURIComponent(ctx.lang));
       var opts = { method: 'GET', headers: { 'Accept': 'application/json' } };
       fetch(url, opts).then(function (resp) {
         return resp.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} return { ok: resp.ok, status: resp.status, json: j }; });
@@ -546,12 +560,19 @@
         els.notice.hidden = true;
         root.setAttribute('data-krv-state', 'ready');
         var data = res.json;
-        var items = data.reviews || [];
+        var items = (data.reviews || []).filter(function (r) { return normReviewLang(r && r.lang) === ctx.lang; });
         if (reset) state.list = items.slice();
         else state.list = state.list.concat(items);
         state.offset = state.list.length;
-        state.summary = { average_rating: Number(data.average_rating) || 0, review_count: Number(data.review_count) || 0, distribution: data.distribution || { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 } };
-        state.hasMore = !!data.has_more;
+        var scoped = normReviewLang(data.lang) === ctx.lang;
+        if (scoped) {
+          state.summary = { average_rating: Number(data.average_rating) || 0, review_count: Number(data.review_count) || 0, distribution: data.distribution || { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 } };
+          state.hasMore = !!data.has_more;
+        } else {
+          var __s = 0; for (var __i = 0; __i < state.list.length; __i++) __s += Number(state.list[__i].rating) || 0;
+          state.summary = { average_rating: state.list.length ? Math.round((__s / state.list.length) * 10) / 10 : 0, review_count: state.list.length, distribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 } };
+          state.hasMore = false;
+        }
         paintSummary(state.summary);
         paintList();
         els.more.hidden = !state.hasMore;
@@ -627,12 +648,12 @@
           root.setAttribute('data-krv-state', 'ready');
           setMsg(res.json.message || T.thanks, 'ok');
           var rev = res.json.review;
-          if (rev) {
+          if (rev && normReviewLang(rev.lang) === ctx.lang) {
             state.list.unshift(rev);
             state.offset = state.list.length;
             paintList();
           }
-          if (res.json.summary) paintSummary(res.json.summary);
+          if (res.json.summary && normReviewLang(rev && rev.lang) === ctx.lang) paintSummary(res.json.summary);
           els.comment.value = '';
           els.nick.value = '';
           els.chars.textContent = '0 / 1500';
