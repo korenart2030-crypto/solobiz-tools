@@ -8,6 +8,9 @@
   var UI = D.ui || {};
   function L(k) { return UI[k] != null ? UI[k] : k; }
   function Lf(k, vars) { var s = L(k); if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]); return s; }
+  /* 2026-12-22 EU전격3: 하드코딩 라벨 → KP.data.yutnori.ui 사전 폴백(없으면 기존 한국어 그대로) */
+  function LX(k, fb) { return UI[k] != null ? UI[k] : fb; }
+  function whoMe() { return LX('whoMe', '🙋 나'); }
 
   /* ---------- 29칸 판 좌표 (viewBox 360x360) ---------- */
   function outerXY(i) {
@@ -102,12 +105,12 @@
 
   /* ---------- 윷 결과 (오프판 4가락 공정: 도4·개6·걸4·윷1·모1 = 16) ---------- */
   var THROW_PROB = [['do', 4], ['gae', 6], ['geol', 4], ['yut', 1], ['mo', 1]];
-  var THROW_LABEL = { do: '도', gae: '개', geol: '걸', yut: '윷', mo: '모', back: '백도' };
+  var THROW_LABEL = { do: LX('lbl_do', '도'), gae: LX('lbl_gae', '개'), geol: LX('lbl_geol', '걸'), yut: LX('lbl_yut', '윷'), mo: LX('lbl_mo', '모'), back: LX('lbl_back', '백도') };
   var THROW_STEPS = { do: 1, gae: 2, geol: 3, yut: 4, mo: 5, back: -1 };
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
   /* 2026-12-22 — 찰진 음성(voice/ko) 키 + 피아 위치 배지(나=아래·상대=위) */
   var CALL_BY_KIND = { do: 'do', gae: 'gae', geol: 'geol', yut: 'yut', mo: 'mo' };
-  var BADGE_BY_KIND = { do: '도!', gae: '개!', geol: '걸!', yut: '윷이요!', mo: '모야!', back: '백도!' };
+  var BADGE_BY_KIND = { do: LX('badge_do', '도!'), gae: LX('badge_gae', '개!'), geol: LX('badge_geol', '걸!'), yut: LX('badge_yut', '윷이요!'), mo: LX('badge_mo', '모야!'), back: LX('badge_back', '백도!') };
   function rollThrow(rnd) {
     var r = Math.floor((rnd ? rnd() : Math.random()) * 16);
     var acc = 0;
@@ -343,13 +346,13 @@
         }).join('') + '</g>';
         /* 출발·도착 표식 — 로직상 도착(FINISH)은 19 다음(좌하단 출발점 쪽)이므로 도착 라벨도 좌하단에 둔다 */
         svg += '<g font-weight="900" font-size="14">' +
-          '<rect x="8" y="322" width="46" height="24" rx="12" fill="#144C9E"/><text x="31" y="339" text-anchor="middle" fill="#FFF6DD">출발</text>' +
-          '<rect x="8" y="292" width="46" height="24" rx="12" fill="#A8261A"/><text x="31" y="309" text-anchor="middle" fill="#FFF6DD">도착</text></g>';
+          '<rect x="8" y="322" width="46" height="24" rx="12" fill="#144C9E"/><text x="31" y="339" text-anchor="middle" fill="#FFF6DD">' + LX('startLbl', '출발') + '</text>' +
+          '<rect x="8" y="292" width="46" height="24" rx="12" fill="#A8261A"/><text x="31" y="309" text-anchor="middle" fill="#FFF6DD">' + LX('finishLbl', '도착') + '</text></g>';
         svg += '<rect x="11" y="11" width="338" height="338" rx="14" fill="url(#yutVig)"/>';
         svg += '</svg>';
         boardSvg.innerHTML = svg;
       })();
-      legend.innerHTML = '<span class="yut__lbl yut__lbl--me">🔵 내 말</span><span class="yut__lbl yut__lbl--ai">🔴 AI 말</span><span class="yut__lbl">' + L('legendHint') + '</span>';
+      legend.innerHTML = '' + LX('lblMe', '🔵 내 말') + '</span><span class="yut__lbl yut__lbl--ai">' + LX('lblAi', '🔴 AI 말') + '<span class="yut__lbl">' + L('legendHint') + '</span>';
 
       function xyFor(node) { return NODES[node] || [180, 180]; }
       function paint() {
@@ -449,7 +452,7 @@
           if (!alive) return;
           renderSticks(kind, false);
           gm.cur = THROW_STEPS[kind];
-          resultChip.textContent = Lf('resultMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI', r: THROW_LABEL[kind] }) + (kind === 'yut' || kind === 'mo' ? ' ✨ ' + L('bonusMsg') : '');
+          resultChip.textContent = Lf('resultMsg', { who: who === 'me' ? whoMe() : '🤖 AI', r: THROW_LABEL[kind] }) + (kind === 'yut' || kind === 'mo' ? ' ✨ ' + L('bonusMsg') : '');
           resultChip.classList.remove('is-pop'); void resultChip.offsetWidth; resultChip.classList.add('is-pop');
           if (KP.sfx && KP.sfx.play) KP.sfx.play(kind === 'yut' || kind === 'mo' ? 'ok' : 'click');
           say(VOICE_BY_KIND[kind] || 'ydo');
@@ -520,27 +523,27 @@
         lastMoved = { who: who, pos: res.pos === FINISH ? -1 : res.pos };
         var msg = '';
         if (res.capture) {
-          msg = Lf('captureMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI', n: res.capture });
+          msg = Lf('captureMsg', { who: who === 'me' ? whoMe() : '🤖 AI', n: res.capture });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('capture');
           if (KP.voice && KP.voice.callout) {
-            KP.voice.callout('japatta', who === 'me' ? 'me' : 'opp', { text: '잡았다!', ms: 1450, ko: true });
+            KP.voice.callout('japatta', who === 'me' ? 'me' : 'opp', { text: LX('calCapture', '잡았다!'), ms: 1450, ko: true });
             try { resultChip.setAttribute('data-yut-voice', 'japatta'); } catch (e4) {}
           } else {
             say('ycatch');
-            KP.act && KP.act.show('💥', '잡았다!', { ms: 1200, sub: who === 'me' ? '🙋' : '🤖' });
+            KP.act && KP.act.show('💥', LX('calCapture', '잡았다!'), { ms: 1200, sub: who === 'me' ? '🙋' : '🤖' });
           }
         } else if (res.finished) {
-          msg = Lf('finishMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI', n: res.finished });
+          msg = Lf('finishMsg', { who: who === 'me' ? whoMe() : '🤖 AI', n: res.finished });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('win');
           say('yfinish');
-          KP.act && KP.act.show('🏁', '도착!', { ms: 1200 });
+          KP.act && KP.act.show('🏁', LX('calFinish', '도착!'), { ms: 1200 });
         } else if (upN) {
-          msg = Lf('moveMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI' });
+          msg = Lf('moveMsg', { who: who === 'me' ? whoMe() : '🤖 AI' });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
           say('yup');
-          KP.act && KP.act.show('🤝', '업어!', { ms: 1000 });
+          KP.act && KP.act.show('🤝', LX('calCarry', '업어!'), { ms: 1000 });
         } else {
-          msg = Lf('moveMsg', { who: who === 'me' ? '🙋 나' : '🤖 AI' });
+          msg = Lf('moveMsg', { who: who === 'me' ? whoMe() : '🤖 AI' });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
         }
         setStatus(msg);
