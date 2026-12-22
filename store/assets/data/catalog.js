@@ -5982,14 +5982,14 @@ window.STORE = {
     "cn": "不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練。正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/calm-boundary-kr-card.webp",
-    "big_kr": "assets/covers/calm-boundary-kr.webp",
-    "en": "assets/covers/calm-boundary-en-card.webp",
-    "big_en": "assets/covers/calm-boundary-en.webp",
-    "jp": "assets/covers/calm-boundary-jp-card.webp",
-    "big_jp": "assets/covers/calm-boundary-jp.webp",
-    "cn": "assets/covers/calm-boundary-cn-card.webp",
-    "big_cn": "assets/covers/calm-boundary-cn.webp"
+    "kr": "assets/covers/calm-boundary-kr-card-v2.webp",
+    "big_kr": "assets/covers/calm-boundary-kr-v2.webp",
+    "en": "assets/covers/calm-boundary-en-card-v2.webp",
+    "big_en": "assets/covers/calm-boundary-en-v2.webp",
+    "jp": "assets/covers/calm-boundary-jp-card-v2.webp",
+    "big_jp": "assets/covers/calm-boundary-jp-v2.webp",
+    "cn": "assets/covers/calm-boundary-cn-card-v2.webp",
+    "big_cn": "assets/covers/calm-boundary-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -6219,14 +6219,14 @@ window.STORE = {
     "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/contract-shield-kr-card.webp",
-    "big_kr": "assets/covers/contract-shield-kr.webp",
-    "en": "assets/covers/contract-shield-en-card.webp",
-    "big_en": "assets/covers/contract-shield-en.webp",
-    "jp": "assets/covers/contract-shield-jp-card.webp",
-    "big_jp": "assets/covers/contract-shield-jp.webp",
-    "cn": "assets/covers/contract-shield-cn-card.webp",
-    "big_cn": "assets/covers/contract-shield-cn.webp"
+    "kr": "assets/covers/contract-shield-kr-card-v2.webp",
+    "big_kr": "assets/covers/contract-shield-kr-v2.webp",
+    "en": "assets/covers/contract-shield-en-card-v2.webp",
+    "big_en": "assets/covers/contract-shield-en-v2.webp",
+    "jp": "assets/covers/contract-shield-jp-card-v2.webp",
+    "big_jp": "assets/covers/contract-shield-jp-v2.webp",
+    "cn": "assets/covers/contract-shield-cn-card-v2.webp",
+    "big_cn": "assets/covers/contract-shield-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -6454,14 +6454,14 @@ window.STORE = {
     "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/digital-asset-playbook-kr-card.webp",
-    "big_kr": "assets/covers/digital-asset-playbook-kr.webp",
-    "en": "assets/covers/digital-asset-playbook-en-card.webp",
-    "big_en": "assets/covers/digital-asset-playbook-en.webp",
-    "jp": "assets/covers/digital-asset-playbook-jp-card.webp",
-    "big_jp": "assets/covers/digital-asset-playbook-jp.webp",
-    "cn": "assets/covers/digital-asset-playbook-cn-card.webp",
-    "big_cn": "assets/covers/digital-asset-playbook-cn.webp"
+    "kr": "assets/covers/digital-asset-playbook-kr-card-v2.webp",
+    "big_kr": "assets/covers/digital-asset-playbook-kr-v2.webp",
+    "en": "assets/covers/digital-asset-playbook-en-card-v2.webp",
+    "big_en": "assets/covers/digital-asset-playbook-en-v2.webp",
+    "jp": "assets/covers/digital-asset-playbook-jp-card-v2.webp",
+    "big_jp": "assets/covers/digital-asset-playbook-jp-v2.webp",
+    "cn": "assets/covers/digital-asset-playbook-cn-card-v2.webp",
+    "big_cn": "assets/covers/digital-asset-playbook-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -6691,14 +6691,14 @@ window.STORE = {
     "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/everyday-defense-kr-card.webp",
-    "big_kr": "assets/covers/everyday-defense-kr.webp",
-    "en": "assets/covers/everyday-defense-en-card.webp",
-    "big_en": "assets/covers/everyday-defense-en.webp",
-    "jp": "assets/covers/everyday-defense-jp-card.webp",
-    "big_jp": "assets/covers/everyday-defense-jp.webp",
-    "cn": "assets/covers/everyday-defense-cn-card.webp",
-    "big_cn": "assets/covers/everyday-defense-cn.webp"
+    "kr": "assets/covers/everyday-defense-kr-card-v2.webp",
+    "big_kr": "assets/covers/everyday-defense-kr-v2.webp",
+    "en": "assets/covers/everyday-defense-en-card-v2.webp",
+    "big_en": "assets/covers/everyday-defense-en-v2.webp",
+    "jp": "assets/covers/everyday-defense-jp-card-v2.webp",
+    "big_jp": "assets/covers/everyday-defense-jp-v2.webp",
+    "cn": "assets/covers/everyday-defense-cn-card-v2.webp",
+    "big_cn": "assets/covers/everyday-defense-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -6929,14 +6929,14 @@ window.STORE = {
     "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條。正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/first-year-numbers-kr-card.webp",
-    "big_kr": "assets/covers/first-year-numbers-kr.webp",
-    "en": "assets/covers/first-year-numbers-en-card.webp",
-    "big_en": "assets/covers/first-year-numbers-en.webp",
-    "jp": "assets/covers/first-year-numbers-jp-card.webp",
-    "big_jp": "assets/covers/first-year-numbers-jp.webp",
-    "cn": "assets/covers/first-year-numbers-cn-card.webp",
-    "big_cn": "assets/covers/first-year-numbers-cn.webp"
+    "kr": "assets/covers/first-year-numbers-kr-card-v2.webp",
+    "big_kr": "assets/covers/first-year-numbers-kr-v2.webp",
+    "en": "assets/covers/first-year-numbers-en-card-v2.webp",
+    "big_en": "assets/covers/first-year-numbers-en-v2.webp",
+    "jp": "assets/covers/first-year-numbers-jp-card-v2.webp",
+    "big_jp": "assets/covers/first-year-numbers-jp-v2.webp",
+    "cn": "assets/covers/first-year-numbers-cn-card-v2.webp",
+    "big_cn": "assets/covers/first-year-numbers-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -7166,14 +7166,14 @@ window.STORE = {
     "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/money-leaks-kr-card.webp",
-    "big_kr": "assets/covers/money-leaks-kr.webp",
-    "en": "assets/covers/money-leaks-en-card.webp",
-    "big_en": "assets/covers/money-leaks-en.webp",
-    "jp": "assets/covers/money-leaks-jp-card.webp",
-    "big_jp": "assets/covers/money-leaks-jp.webp",
-    "cn": "assets/covers/money-leaks-cn-card.webp",
-    "big_cn": "assets/covers/money-leaks-cn.webp"
+    "kr": "assets/covers/money-leaks-kr-card-v2.webp",
+    "big_kr": "assets/covers/money-leaks-kr-v2.webp",
+    "en": "assets/covers/money-leaks-en-card-v2.webp",
+    "big_en": "assets/covers/money-leaks-en-v2.webp",
+    "jp": "assets/covers/money-leaks-jp-card-v2.webp",
+    "big_jp": "assets/covers/money-leaks-jp-v2.webp",
+    "cn": "assets/covers/money-leaks-cn-card-v2.webp",
+    "big_cn": "assets/covers/money-leaks-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -7402,14 +7402,14 @@ window.STORE = {
     "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50。正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/one-line-biz-kr-card.webp",
-    "big_kr": "assets/covers/one-line-biz-kr.webp",
-    "en": "assets/covers/one-line-biz-en-card.webp",
-    "big_en": "assets/covers/one-line-biz-en.webp",
-    "jp": "assets/covers/one-line-biz-jp-card.webp",
-    "big_jp": "assets/covers/one-line-biz-jp.webp",
-    "cn": "assets/covers/one-line-biz-cn-card.webp",
-    "big_cn": "assets/covers/one-line-biz-cn.webp"
+    "kr": "assets/covers/one-line-biz-kr-card-v2.webp",
+    "big_kr": "assets/covers/one-line-biz-kr-v2.webp",
+    "en": "assets/covers/one-line-biz-en-card-v2.webp",
+    "big_en": "assets/covers/one-line-biz-en-v2.webp",
+    "jp": "assets/covers/one-line-biz-jp-card-v2.webp",
+    "big_jp": "assets/covers/one-line-biz-jp-v2.webp",
+    "cn": "assets/covers/one-line-biz-cn-card-v2.webp",
+    "big_cn": "assets/covers/one-line-biz-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -7641,14 +7641,14 @@ window.STORE = {
     "cn": "顛覆日常與商業局勢的實戰心理談判術25 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/quiet-closer-kr-card.webp",
-    "big_kr": "assets/covers/quiet-closer-kr.webp",
-    "en": "assets/covers/quiet-closer-en-card.webp",
-    "big_en": "assets/covers/quiet-closer-en.webp",
-    "jp": "assets/covers/quiet-closer-jp-card.webp",
-    "big_jp": "assets/covers/quiet-closer-jp.webp",
-    "cn": "assets/covers/quiet-closer-cn-card.webp",
-    "big_cn": "assets/covers/quiet-closer-cn.webp"
+    "kr": "assets/covers/quiet-closer-kr-card-v2.webp",
+    "big_kr": "assets/covers/quiet-closer-kr-v2.webp",
+    "en": "assets/covers/quiet-closer-en-card-v2.webp",
+    "big_en": "assets/covers/quiet-closer-en-v2.webp",
+    "jp": "assets/covers/quiet-closer-jp-card-v2.webp",
+    "big_jp": "assets/covers/quiet-closer-jp-v2.webp",
+    "cn": "assets/covers/quiet-closer-cn-card-v2.webp",
+    "big_cn": "assets/covers/quiet-closer-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -7876,14 +7876,14 @@ window.STORE = {
     "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖。正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/two-hour-focus-kr-card.webp",
-    "big_kr": "assets/covers/two-hour-focus-kr.webp",
-    "en": "assets/covers/two-hour-focus-en-card.webp",
-    "big_en": "assets/covers/two-hour-focus-en.webp",
-    "jp": "assets/covers/two-hour-focus-jp-card.webp",
-    "big_jp": "assets/covers/two-hour-focus-jp.webp",
-    "cn": "assets/covers/two-hour-focus-cn-card.webp",
-    "big_cn": "assets/covers/two-hour-focus-cn.webp"
+    "kr": "assets/covers/two-hour-focus-kr-card-v2.webp",
+    "big_kr": "assets/covers/two-hour-focus-kr-v2.webp",
+    "en": "assets/covers/two-hour-focus-en-card-v2.webp",
+    "big_en": "assets/covers/two-hour-focus-en-v2.webp",
+    "jp": "assets/covers/two-hour-focus-jp-card-v2.webp",
+    "big_jp": "assets/covers/two-hour-focus-jp-v2.webp",
+    "cn": "assets/covers/two-hour-focus-cn-card-v2.webp",
+    "big_cn": "assets/covers/two-hour-focus-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -8111,14 +8111,14 @@ window.STORE = {
     "cn": "把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景。正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/zero-ad-regulars-kr-card.webp",
-    "big_kr": "assets/covers/zero-ad-regulars-kr.webp",
-    "en": "assets/covers/zero-ad-regulars-en-card.webp",
-    "big_en": "assets/covers/zero-ad-regulars-en.webp",
-    "jp": "assets/covers/zero-ad-regulars-jp-card.webp",
-    "big_jp": "assets/covers/zero-ad-regulars-jp.webp",
-    "cn": "assets/covers/zero-ad-regulars-cn-card.webp",
-    "big_cn": "assets/covers/zero-ad-regulars-cn.webp"
+    "kr": "assets/covers/zero-ad-regulars-kr-card-v2.webp",
+    "big_kr": "assets/covers/zero-ad-regulars-kr-v2.webp",
+    "en": "assets/covers/zero-ad-regulars-en-card-v2.webp",
+    "big_en": "assets/covers/zero-ad-regulars-en-v2.webp",
+    "jp": "assets/covers/zero-ad-regulars-jp-card-v2.webp",
+    "big_jp": "assets/covers/zero-ad-regulars-jp-v2.webp",
+    "cn": "assets/covers/zero-ad-regulars-cn-card-v2.webp",
+    "big_cn": "assets/covers/zero-ad-regulars-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -8350,12 +8350,12 @@ window.STORE = {
     "cn": "守住帳戶的技術分析 32 — 股票 入門 · K線 怎麼看 · 成交量. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/stock-chart-starter-kr-card.webp",
-    "big_kr": "assets/covers/stock-chart-starter-kr.webp",
-    "en": "assets/covers/stock-chart-starter-en-card.webp",
-    "big_en": "assets/covers/stock-chart-starter-en.webp",
-    "jp": "assets/covers/stock-chart-starter-jp-card.webp",
-    "big_jp": "assets/covers/stock-chart-starter-jp.webp",
+    "kr": "assets/covers/stock-chart-starter-kr-card-v2.webp",
+    "big_kr": "assets/covers/stock-chart-starter-kr-v2.webp",
+    "en": "assets/covers/stock-chart-starter-en-card-v2.webp",
+    "big_en": "assets/covers/stock-chart-starter-en-v2.webp",
+    "jp": "assets/covers/stock-chart-starter-jp-card-v2.webp",
+    "big_jp": "assets/covers/stock-chart-starter-jp-v2.webp",
     "cn": "assets/covers/stock-chart-starter-cn-card-v2.webp",
     "big_cn": "assets/covers/stock-chart-starter-cn-v2.webp"
    },
@@ -8597,12 +8597,12 @@ window.STORE = {
     "cn": "從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血糖 · 糖尿病前期 · 餐後血糖. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-diabetes-kr-card.webp",
-    "big_kr": "assets/covers/health-diabetes-kr.webp",
-    "en": "assets/covers/health-diabetes-en-card.webp",
-    "big_en": "assets/covers/health-diabetes-en.webp",
-    "jp": "assets/covers/health-diabetes-jp-card.webp",
-    "big_jp": "assets/covers/health-diabetes-jp.webp",
+    "kr": "assets/covers/health-diabetes-kr-card-v2.webp",
+    "big_kr": "assets/covers/health-diabetes-kr-v2.webp",
+    "en": "assets/covers/health-diabetes-en-card-v2.webp",
+    "big_en": "assets/covers/health-diabetes-en-v2.webp",
+    "jp": "assets/covers/health-diabetes-jp-card-v2.webp",
+    "big_jp": "assets/covers/health-diabetes-jp-v2.webp",
     "cn": "assets/covers/health-diabetes-cn-card-v2.webp",
     "big_cn": "assets/covers/health-diabetes-cn-v2.webp"
    },
@@ -8843,12 +8843,12 @@ window.STORE = {
     "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰計算 20 題 · 最終檢查 OX 40 題 · 實戰句型 50 選 — 血壓 · 高血壓 · 減鹽. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-hypertension-kr-card.webp",
-    "big_kr": "assets/covers/health-hypertension-kr.webp",
-    "en": "assets/covers/health-hypertension-en-card.webp",
-    "big_en": "assets/covers/health-hypertension-en.webp",
-    "jp": "assets/covers/health-hypertension-jp-card.webp",
-    "big_jp": "assets/covers/health-hypertension-jp.webp",
+    "kr": "assets/covers/health-hypertension-kr-card-v2.webp",
+    "big_kr": "assets/covers/health-hypertension-kr-v2.webp",
+    "en": "assets/covers/health-hypertension-en-card-v2.webp",
+    "big_en": "assets/covers/health-hypertension-en-v2.webp",
+    "jp": "assets/covers/health-hypertension-jp-card-v2.webp",
+    "big_jp": "assets/covers/health-hypertension-jp-v2.webp",
     "cn": "assets/covers/health-hypertension-cn-card-v2.webp",
     "big_cn": "assets/covers/health-hypertension-cn-v2.webp"
    },
@@ -9088,12 +9088,12 @@ window.STORE = {
     "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 低密度脂蛋白 · 甘油三酯 · 膽固醇. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-hyperlipidemia-kr-card.webp",
-    "big_kr": "assets/covers/health-hyperlipidemia-kr.webp",
-    "en": "assets/covers/health-hyperlipidemia-en-card.webp",
-    "big_en": "assets/covers/health-hyperlipidemia-en.webp",
-    "jp": "assets/covers/health-hyperlipidemia-jp-card.webp",
-    "big_jp": "assets/covers/health-hyperlipidemia-jp.webp",
+    "kr": "assets/covers/health-hyperlipidemia-kr-card-v2.webp",
+    "big_kr": "assets/covers/health-hyperlipidemia-kr-v2.webp",
+    "en": "assets/covers/health-hyperlipidemia-en-card-v2.webp",
+    "big_en": "assets/covers/health-hyperlipidemia-en-v2.webp",
+    "jp": "assets/covers/health-hyperlipidemia-jp-card-v2.webp",
+    "big_jp": "assets/covers/health-hyperlipidemia-jp-v2.webp",
     "cn": "assets/covers/health-hyperlipidemia-cn-card-v2.webp",
     "big_cn": "assets/covers/health-hyperlipidemia-cn-v2.webp"
    },
@@ -9334,12 +9334,12 @@ window.STORE = {
     "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 抗衰老 · 肌力 · 睡眠質量. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-aging-kr-card.webp",
-    "big_kr": "assets/covers/health-aging-kr.webp",
-    "en": "assets/covers/health-aging-en-card.webp",
-    "big_en": "assets/covers/health-aging-en.webp",
-    "jp": "assets/covers/health-aging-jp-card.webp",
-    "big_jp": "assets/covers/health-aging-jp.webp",
+    "kr": "assets/covers/health-aging-kr-card-v2.webp",
+    "big_kr": "assets/covers/health-aging-kr-v2.webp",
+    "en": "assets/covers/health-aging-en-card-v2.webp",
+    "big_en": "assets/covers/health-aging-en-v2.webp",
+    "jp": "assets/covers/health-aging-jp-card-v2.webp",
+    "big_jp": "assets/covers/health-aging-jp-v2.webp",
     "cn": "assets/covers/health-aging-cn-card-v2.webp",
     "big_cn": "assets/covers/health-aging-cn-v2.webp"
    },
@@ -9576,12 +9576,12 @@ window.STORE = {
     "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道。正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 黃金公式·數字 60 選 · 附錄 A~G — 韓國料理 · 食譜 · 黃金比例. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-korean-kr-card.webp",
-    "big_kr": "assets/covers/food-korean-kr.webp",
-    "en": "assets/covers/food-korean-en-card.webp",
-    "big_en": "assets/covers/food-korean-en.webp",
-    "jp": "assets/covers/food-korean-jp-card.webp",
-    "big_jp": "assets/covers/food-korean-jp.webp",
+    "kr": "assets/covers/food-korean-kr-card-v2.webp",
+    "big_kr": "assets/covers/food-korean-kr-v2.webp",
+    "en": "assets/covers/food-korean-en-card-v2.webp",
+    "big_en": "assets/covers/food-korean-en-v2.webp",
+    "jp": "assets/covers/food-korean-jp-card-v2.webp",
+    "big_jp": "assets/covers/food-korean-jp-v2.webp",
     "cn": "assets/covers/food-korean-cn-card-v2.webp",
     "big_cn": "assets/covers/food-korean-cn-v2.webp"
    },
@@ -9818,12 +9818,12 @@ window.STORE = {
     "cn": "約300頁 (60畫面) · 圖解 237 點 · 儲存型檢查表 60 盒（333 項） · 計算·公式卡 45 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-chinese-kr-card.webp",
-    "big_kr": "assets/covers/food-chinese-kr.webp",
-    "en": "assets/covers/food-chinese-en-card.webp",
-    "big_en": "assets/covers/food-chinese-en.webp",
-    "jp": "assets/covers/food-chinese-jp-card.webp",
-    "big_jp": "assets/covers/food-chinese-jp.webp",
+    "kr": "assets/covers/food-chinese-kr-card-v2.webp",
+    "big_kr": "assets/covers/food-chinese-kr-v2.webp",
+    "en": "assets/covers/food-chinese-en-card-v2.webp",
+    "big_en": "assets/covers/food-chinese-en-v2.webp",
+    "jp": "assets/covers/food-chinese-jp-card-v2.webp",
+    "big_jp": "assets/covers/food-chinese-jp-v2.webp",
     "cn": "assets/covers/food-chinese-cn-card-v2.webp",
     "big_cn": "assets/covers/food-chinese-cn-v2.webp"
    },
@@ -10055,12 +10055,12 @@ window.STORE = {
     "cn": "約114頁 (60畫面) · 圖解 239 點 · 儲存型檢查表 61 盒（302 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-western-kr-card.webp",
-    "big_kr": "assets/covers/food-western-kr.webp",
-    "en": "assets/covers/food-western-en-card.webp",
-    "big_en": "assets/covers/food-western-en.webp",
-    "jp": "assets/covers/food-western-jp-card.webp",
-    "big_jp": "assets/covers/food-western-jp.webp",
+    "kr": "assets/covers/food-western-kr-card-v2.webp",
+    "big_kr": "assets/covers/food-western-kr-v2.webp",
+    "en": "assets/covers/food-western-en-card-v2.webp",
+    "big_en": "assets/covers/food-western-en-v2.webp",
+    "jp": "assets/covers/food-western-jp-card-v2.webp",
+    "big_jp": "assets/covers/food-western-jp-v2.webp",
     "cn": "assets/covers/food-western-cn-card-v2.webp",
     "big_cn": "assets/covers/food-western-cn-v2.webp"
    },
@@ -10302,12 +10302,12 @@ window.STORE = {
     "cn": "高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字 — 世界美食 · 食譜 · 泰國菜. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-world-kr-card.webp",
-    "big_kr": "assets/covers/food-world-kr.webp",
-    "en": "assets/covers/food-world-en-card.webp",
-    "big_en": "assets/covers/food-world-en.webp",
-    "jp": "assets/covers/food-world-jp-card.webp",
-    "big_jp": "assets/covers/food-world-jp.webp",
+    "kr": "assets/covers/food-world-kr-card-v2.webp",
+    "big_kr": "assets/covers/food-world-kr-v2.webp",
+    "en": "assets/covers/food-world-en-card-v2.webp",
+    "big_en": "assets/covers/food-world-en-v2.webp",
+    "jp": "assets/covers/food-world-jp-card-v2.webp",
+    "big_jp": "assets/covers/food-world-jp-v2.webp",
     "cn": "assets/covers/food-world-cn-card-v2.webp",
     "big_cn": "assets/covers/food-world-cn-v2.webp"
    },
@@ -10551,14 +10551,14 @@ window.STORE = {
     "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 — 三隻小豬 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-three-little-pigs-kr-card.webp",
-    "big_kr": "assets/covers/fairy-three-little-pigs-kr.webp",
-    "en": "assets/covers/fairy-three-little-pigs-en-card.webp",
-    "big_en": "assets/covers/fairy-three-little-pigs-en.webp",
-    "jp": "assets/covers/fairy-three-little-pigs-jp-card.webp",
-    "big_jp": "assets/covers/fairy-three-little-pigs-jp.webp",
-    "cn": "assets/covers/fairy-three-little-pigs-cn-card.webp",
-    "big_cn": "assets/covers/fairy-three-little-pigs-cn.webp"
+    "kr": "assets/covers/fairy-three-little-pigs-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-three-little-pigs-kr-v2.webp",
+    "en": "assets/covers/fairy-three-little-pigs-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-three-little-pigs-en-v2.webp",
+    "jp": "assets/covers/fairy-three-little-pigs-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-three-little-pigs-jp-v2.webp",
+    "cn": "assets/covers/fairy-three-little-pigs-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-three-little-pigs-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -10801,14 +10801,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 小紅帽 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-red-riding-hood-kr-card.webp",
-    "big_kr": "assets/covers/fairy-red-riding-hood-kr.webp",
-    "en": "assets/covers/fairy-red-riding-hood-en-card.webp",
-    "big_en": "assets/covers/fairy-red-riding-hood-en.webp",
-    "jp": "assets/covers/fairy-red-riding-hood-jp-card.webp",
-    "big_jp": "assets/covers/fairy-red-riding-hood-jp.webp",
-    "cn": "assets/covers/fairy-red-riding-hood-cn-card.webp",
-    "big_cn": "assets/covers/fairy-red-riding-hood-cn.webp"
+    "kr": "assets/covers/fairy-red-riding-hood-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-red-riding-hood-kr-v2.webp",
+    "en": "assets/covers/fairy-red-riding-hood-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-red-riding-hood-en-v2.webp",
+    "jp": "assets/covers/fairy-red-riding-hood-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-red-riding-hood-jp-v2.webp",
+    "cn": "assets/covers/fairy-red-riding-hood-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-red-riding-hood-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -11051,14 +11051,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 漢賽爾與格萊特 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-hansel-gretel-kr-card.webp",
-    "big_kr": "assets/covers/fairy-hansel-gretel-kr.webp",
-    "en": "assets/covers/fairy-hansel-gretel-en-card.webp",
-    "big_en": "assets/covers/fairy-hansel-gretel-en.webp",
-    "jp": "assets/covers/fairy-hansel-gretel-jp-card.webp",
-    "big_jp": "assets/covers/fairy-hansel-gretel-jp.webp",
-    "cn": "assets/covers/fairy-hansel-gretel-cn-card.webp",
-    "big_cn": "assets/covers/fairy-hansel-gretel-cn.webp"
+    "kr": "assets/covers/fairy-hansel-gretel-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-hansel-gretel-kr-v2.webp",
+    "en": "assets/covers/fairy-hansel-gretel-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-hansel-gretel-en-v2.webp",
+    "jp": "assets/covers/fairy-hansel-gretel-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-hansel-gretel-jp-v2.webp",
+    "cn": "assets/covers/fairy-hansel-gretel-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-hansel-gretel-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -11294,14 +11294,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 醜小鴨 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-ugly-duckling-kr-card.webp",
-    "big_kr": "assets/covers/fairy-ugly-duckling-kr.webp",
-    "en": "assets/covers/fairy-ugly-duckling-en-card.webp",
-    "big_en": "assets/covers/fairy-ugly-duckling-en.webp",
-    "jp": "assets/covers/fairy-ugly-duckling-jp-card.webp",
-    "big_jp": "assets/covers/fairy-ugly-duckling-jp.webp",
-    "cn": "assets/covers/fairy-ugly-duckling-cn-card.webp",
-    "big_cn": "assets/covers/fairy-ugly-duckling-cn.webp"
+    "kr": "assets/covers/fairy-ugly-duckling-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-ugly-duckling-kr-v2.webp",
+    "en": "assets/covers/fairy-ugly-duckling-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-ugly-duckling-en-v2.webp",
+    "jp": "assets/covers/fairy-ugly-duckling-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-ugly-duckling-jp-v2.webp",
+    "cn": "assets/covers/fairy-ugly-duckling-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-ugly-duckling-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -11537,14 +11537,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 穿靴子的貓 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-puss-in-boots-kr-card.webp",
-    "big_kr": "assets/covers/fairy-puss-in-boots-kr.webp",
-    "en": "assets/covers/fairy-puss-in-boots-en-card.webp",
-    "big_en": "assets/covers/fairy-puss-in-boots-en.webp",
-    "jp": "assets/covers/fairy-puss-in-boots-jp-card.webp",
-    "big_jp": "assets/covers/fairy-puss-in-boots-jp.webp",
-    "cn": "assets/covers/fairy-puss-in-boots-cn-card.webp",
-    "big_cn": "assets/covers/fairy-puss-in-boots-cn.webp"
+    "kr": "assets/covers/fairy-puss-in-boots-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-puss-in-boots-kr-v2.webp",
+    "en": "assets/covers/fairy-puss-in-boots-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-puss-in-boots-en-v2.webp",
+    "jp": "assets/covers/fairy-puss-in-boots-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-puss-in-boots-jp-v2.webp",
+    "cn": "assets/covers/fairy-puss-in-boots-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-puss-in-boots-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -11780,14 +11780,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 不來梅的音樂家 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-bremen-musicians-kr-card.webp",
-    "big_kr": "assets/covers/fairy-bremen-musicians-kr.webp",
-    "en": "assets/covers/fairy-bremen-musicians-en-card.webp",
-    "big_en": "assets/covers/fairy-bremen-musicians-en.webp",
-    "jp": "assets/covers/fairy-bremen-musicians-jp-card.webp",
-    "big_jp": "assets/covers/fairy-bremen-musicians-jp.webp",
-    "cn": "assets/covers/fairy-bremen-musicians-cn-card.webp",
-    "big_cn": "assets/covers/fairy-bremen-musicians-cn.webp"
+    "kr": "assets/covers/fairy-bremen-musicians-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-bremen-musicians-kr-v2.webp",
+    "en": "assets/covers/fairy-bremen-musicians-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-bremen-musicians-en-v2.webp",
+    "jp": "assets/covers/fairy-bremen-musicians-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-bremen-musicians-jp-v2.webp",
+    "cn": "assets/covers/fairy-bremen-musicians-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-bremen-musicians-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -12023,14 +12023,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 皇帝的新裝 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-emperors-new-clothes-kr-card.webp",
-    "big_kr": "assets/covers/fairy-emperors-new-clothes-kr.webp",
-    "en": "assets/covers/fairy-emperors-new-clothes-en-card.webp",
-    "big_en": "assets/covers/fairy-emperors-new-clothes-en.webp",
-    "jp": "assets/covers/fairy-emperors-new-clothes-jp-card.webp",
-    "big_jp": "assets/covers/fairy-emperors-new-clothes-jp.webp",
-    "cn": "assets/covers/fairy-emperors-new-clothes-cn-card.webp",
-    "big_cn": "assets/covers/fairy-emperors-new-clothes-cn.webp"
+    "kr": "assets/covers/fairy-emperors-new-clothes-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-emperors-new-clothes-kr-v2.webp",
+    "en": "assets/covers/fairy-emperors-new-clothes-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-emperors-new-clothes-en-v2.webp",
+    "jp": "assets/covers/fairy-emperors-new-clothes-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-emperors-new-clothes-jp-v2.webp",
+    "cn": "assets/covers/fairy-emperors-new-clothes-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-emperors-new-clothes-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -12266,14 +12266,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 白雪公主 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-snow-white-kr-card.webp",
-    "big_kr": "assets/covers/fairy-snow-white-kr.webp",
-    "en": "assets/covers/fairy-snow-white-en-card.webp",
-    "big_en": "assets/covers/fairy-snow-white-en.webp",
-    "jp": "assets/covers/fairy-snow-white-jp-card.webp",
-    "big_jp": "assets/covers/fairy-snow-white-jp.webp",
-    "cn": "assets/covers/fairy-snow-white-cn-card.webp",
-    "big_cn": "assets/covers/fairy-snow-white-cn.webp"
+    "kr": "assets/covers/fairy-snow-white-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-snow-white-kr-v2.webp",
+    "en": "assets/covers/fairy-snow-white-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-snow-white-en-v2.webp",
+    "jp": "assets/covers/fairy-snow-white-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-snow-white-jp-v2.webp",
+    "cn": "assets/covers/fairy-snow-white-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-snow-white-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -12509,14 +12509,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 — 灰姑娘 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-cinderella-kr-card.webp",
-    "big_kr": "assets/covers/fairy-cinderella-kr.webp",
-    "en": "assets/covers/fairy-cinderella-en-card.webp",
-    "big_en": "assets/covers/fairy-cinderella-en.webp",
-    "jp": "assets/covers/fairy-cinderella-jp-card.webp",
-    "big_jp": "assets/covers/fairy-cinderella-jp.webp",
-    "cn": "assets/covers/fairy-cinderella-cn-card.webp",
-    "big_cn": "assets/covers/fairy-cinderella-cn.webp"
+    "kr": "assets/covers/fairy-cinderella-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-cinderella-kr-v2.webp",
+    "en": "assets/covers/fairy-cinderella-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-cinderella-en-v2.webp",
+    "jp": "assets/covers/fairy-cinderella-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-cinderella-jp-v2.webp",
+    "cn": "assets/covers/fairy-cinderella-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-cinderella-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -12752,14 +12752,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 — 傑克與豆莖 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card.webp",
-    "big_kr": "assets/covers/fairy-jack-and-the-beanstalk-kr.webp",
-    "en": "assets/covers/fairy-jack-and-the-beanstalk-en-card.webp",
-    "big_en": "assets/covers/fairy-jack-and-the-beanstalk-en.webp",
-    "jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-card.webp",
-    "big_jp": "assets/covers/fairy-jack-and-the-beanstalk-jp.webp",
-    "cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-card.webp",
-    "big_cn": "assets/covers/fairy-jack-and-the-beanstalk-cn.webp"
+    "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-v2.webp",
+    "en": "assets/covers/fairy-jack-and-the-beanstalk-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-jack-and-the-beanstalk-en-v2.webp",
+    "jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-v2.webp",
+    "cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -12994,14 +12994,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 拇指姑娘 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-thumbelina-kr-card.webp",
-    "big_kr": "assets/covers/fairy-thumbelina-kr.webp",
-    "en": "assets/covers/fairy-thumbelina-en-card.webp",
-    "big_en": "assets/covers/fairy-thumbelina-en.webp",
-    "jp": "assets/covers/fairy-thumbelina-jp-card.webp",
-    "big_jp": "assets/covers/fairy-thumbelina-jp.webp",
-    "cn": "assets/covers/fairy-thumbelina-cn-card.webp",
-    "big_cn": "assets/covers/fairy-thumbelina-cn.webp"
+    "kr": "assets/covers/fairy-thumbelina-kr-card-v2.webp",
+    "big_kr": "assets/covers/fairy-thumbelina-kr-v2.webp",
+    "en": "assets/covers/fairy-thumbelina-en-card-v2.webp",
+    "big_en": "assets/covers/fairy-thumbelina-en-v2.webp",
+    "jp": "assets/covers/fairy-thumbelina-jp-card-v2.webp",
+    "big_jp": "assets/covers/fairy-thumbelina-jp-v2.webp",
+    "cn": "assets/covers/fairy-thumbelina-cn-card-v2.webp",
+    "big_cn": "assets/covers/fairy-thumbelina-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -13262,14 +13262,14 @@ window.STORE = {
     "cn": "約 340 頁 (60 畫面) · 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 完整目錄 60 連結 · 8 場景 40 句·40 個詞·錄音 80 條（四語） · 文法 6 章·羅馬字 12 規則·旅行擴充 72 句 — 四語會話 · 旅行常用句 · 有聲. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/lang-daily-conversations-kr-card.webp",
-    "big_kr": "assets/covers/lang-daily-conversations-kr.webp",
-    "en": "assets/covers/lang-daily-conversations-en-card.webp",
-    "big_en": "assets/covers/lang-daily-conversations-en.webp",
-    "jp": "assets/covers/lang-daily-conversations-jp-card.webp",
-    "big_jp": "assets/covers/lang-daily-conversations-jp.webp",
-    "cn": "assets/covers/lang-daily-conversations-cn-card.webp",
-    "big_cn": "assets/covers/lang-daily-conversations-cn.webp"
+    "kr": "assets/covers/lang-daily-conversations-kr-card-v2.webp",
+    "big_kr": "assets/covers/lang-daily-conversations-kr-v2.webp",
+    "en": "assets/covers/lang-daily-conversations-en-card-v2.webp",
+    "big_en": "assets/covers/lang-daily-conversations-en-v2.webp",
+    "jp": "assets/covers/lang-daily-conversations-jp-card-v2.webp",
+    "big_jp": "assets/covers/lang-daily-conversations-jp-v2.webp",
+    "cn": "assets/covers/lang-daily-conversations-cn-card-v2.webp",
+    "big_cn": "assets/covers/lang-daily-conversations-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -13492,14 +13492,14 @@ window.STORE = {
     "cn": "約130頁 (60畫面) · 圖解 208 點 · 儲存型檢查表 63 盒（396 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/ai-workflow-kr-card.webp",
-    "big_kr": "assets/covers/ai-workflow-kr.webp",
-    "en": "assets/covers/ai-workflow-en-card.webp",
-    "big_en": "assets/covers/ai-workflow-en.webp",
-    "jp": "assets/covers/ai-workflow-jp-card.webp",
-    "big_jp": "assets/covers/ai-workflow-jp.webp",
-    "cn": "assets/covers/ai-workflow-cn-card.webp",
-    "big_cn": "assets/covers/ai-workflow-cn.webp"
+    "kr": "assets/covers/ai-workflow-kr-card-v2.webp",
+    "big_kr": "assets/covers/ai-workflow-kr-v2.webp",
+    "en": "assets/covers/ai-workflow-en-card-v2.webp",
+    "big_en": "assets/covers/ai-workflow-en-v2.webp",
+    "jp": "assets/covers/ai-workflow-jp-card-v2.webp",
+    "big_jp": "assets/covers/ai-workflow-jp-v2.webp",
+    "cn": "assets/covers/ai-workflow-cn-card-v2.webp",
+    "big_cn": "assets/covers/ai-workflow-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -13725,14 +13725,14 @@ window.STORE = {
     "cn": "一天三次五分鐘——切斷久坐的12個裝置與四周複測 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/neck-back-reset-kr-card.webp",
-    "big_kr": "assets/covers/neck-back-reset-kr.webp",
-    "en": "assets/covers/neck-back-reset-en-card.webp",
-    "big_en": "assets/covers/neck-back-reset-en.webp",
-    "jp": "assets/covers/neck-back-reset-jp-card.webp",
-    "big_jp": "assets/covers/neck-back-reset-jp.webp",
-    "cn": "assets/covers/neck-back-reset-cn-card.webp",
-    "big_cn": "assets/covers/neck-back-reset-cn.webp"
+    "kr": "assets/covers/neck-back-reset-kr-card-v2.webp",
+    "big_kr": "assets/covers/neck-back-reset-kr-v2.webp",
+    "en": "assets/covers/neck-back-reset-en-card-v2.webp",
+    "big_en": "assets/covers/neck-back-reset-en-v2.webp",
+    "jp": "assets/covers/neck-back-reset-jp-card-v2.webp",
+    "big_jp": "assets/covers/neck-back-reset-jp-v2.webp",
+    "cn": "assets/covers/neck-back-reset-cn-card-v2.webp",
+    "big_cn": "assets/covers/neck-back-reset-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -13958,14 +13958,14 @@ window.STORE = {
     "cn": "不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/study-habit-kids-kr-card.webp",
-    "big_kr": "assets/covers/study-habit-kids-kr.webp",
-    "en": "assets/covers/study-habit-kids-en-card.webp",
-    "big_en": "assets/covers/study-habit-kids-en.webp",
-    "jp": "assets/covers/study-habit-kids-jp-card.webp",
-    "big_jp": "assets/covers/study-habit-kids-jp.webp",
-    "cn": "assets/covers/study-habit-kids-cn-card.webp",
-    "big_cn": "assets/covers/study-habit-kids-cn.webp"
+    "kr": "assets/covers/study-habit-kids-kr-card-v2.webp",
+    "big_kr": "assets/covers/study-habit-kids-kr-v2.webp",
+    "en": "assets/covers/study-habit-kids-en-card-v2.webp",
+    "big_en": "assets/covers/study-habit-kids-en-v2.webp",
+    "jp": "assets/covers/study-habit-kids-jp-card-v2.webp",
+    "big_jp": "assets/covers/study-habit-kids-jp-v2.webp",
+    "cn": "assets/covers/study-habit-kids-cn-card-v2.webp",
+    "big_cn": "assets/covers/study-habit-kids-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -14190,14 +14190,14 @@ window.STORE = {
     "cn": "既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/career-40-reset-kr-card.webp",
-    "big_kr": "assets/covers/career-40-reset-kr.webp",
-    "en": "assets/covers/career-40-reset-en-card.webp",
-    "big_en": "assets/covers/career-40-reset-en.webp",
-    "jp": "assets/covers/career-40-reset-jp-card.webp",
-    "big_jp": "assets/covers/career-40-reset-jp.webp",
-    "cn": "assets/covers/career-40-reset-cn-card.webp",
-    "big_cn": "assets/covers/career-40-reset-cn.webp"
+    "kr": "assets/covers/career-40-reset-kr-card-v2.webp",
+    "big_kr": "assets/covers/career-40-reset-kr-v2.webp",
+    "en": "assets/covers/career-40-reset-en-card-v2.webp",
+    "big_en": "assets/covers/career-40-reset-en-v2.webp",
+    "jp": "assets/covers/career-40-reset-jp-card-v2.webp",
+    "big_jp": "assets/covers/career-40-reset-jp-v2.webp",
+    "cn": "assets/covers/career-40-reset-cn-card-v2.webp",
+    "big_cn": "assets/covers/career-40-reset-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -14422,14 +14422,14 @@ window.STORE = {
     "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（344 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/deep-sleep-routine-kr-card.webp",
-    "big_kr": "assets/covers/deep-sleep-routine-kr.webp",
-    "en": "assets/covers/deep-sleep-routine-en-card.webp",
-    "big_en": "assets/covers/deep-sleep-routine-en.webp",
-    "jp": "assets/covers/deep-sleep-routine-jp-card.webp",
-    "big_jp": "assets/covers/deep-sleep-routine-jp.webp",
-    "cn": "assets/covers/deep-sleep-routine-cn-card.webp",
-    "big_cn": "assets/covers/deep-sleep-routine-cn.webp"
+    "kr": "assets/covers/deep-sleep-routine-kr-card-v2.webp",
+    "big_kr": "assets/covers/deep-sleep-routine-kr-v2.webp",
+    "en": "assets/covers/deep-sleep-routine-en-card-v2.webp",
+    "big_en": "assets/covers/deep-sleep-routine-en-v2.webp",
+    "jp": "assets/covers/deep-sleep-routine-jp-card-v2.webp",
+    "big_jp": "assets/covers/deep-sleep-routine-jp-v2.webp",
+    "cn": "assets/covers/deep-sleep-routine-cn-card-v2.webp",
+    "big_cn": "assets/covers/deep-sleep-routine-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -14677,14 +14677,14 @@ window.STORE = {
     "cn": "約 226 頁 (60 畫面) · 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 完整目錄 60 連結 · 改變便秘、腹脹和午後睏倦的一盤順序與 21 天記錄 — 腸道健康 · 便秘改善 · 腹脹. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gut-health-reset-kr-card.webp",
-    "big_kr": "assets/covers/gut-health-reset-kr.webp",
-    "en": "assets/covers/gut-health-reset-en-card.webp",
-    "big_en": "assets/covers/gut-health-reset-en.webp",
-    "jp": "assets/covers/gut-health-reset-jp-card.webp",
-    "big_jp": "assets/covers/gut-health-reset-jp.webp",
-    "cn": "assets/covers/gut-health-reset-cn-card.webp",
-    "big_cn": "assets/covers/gut-health-reset-cn.webp"
+    "kr": "assets/covers/gut-health-reset-kr-card-v2.webp",
+    "big_kr": "assets/covers/gut-health-reset-kr-v2.webp",
+    "en": "assets/covers/gut-health-reset-en-card-v2.webp",
+    "big_en": "assets/covers/gut-health-reset-en-v2.webp",
+    "jp": "assets/covers/gut-health-reset-jp-card-v2.webp",
+    "big_jp": "assets/covers/gut-health-reset-jp-v2.webp",
+    "cn": "assets/covers/gut-health-reset-cn-card-v2.webp",
+    "big_cn": "assets/covers/gut-health-reset-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -14908,14 +14908,14 @@ window.STORE = {
     "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/shortform-ops-kr-card.webp",
-    "big_kr": "assets/covers/shortform-ops-kr.webp",
-    "en": "assets/covers/shortform-ops-en-card.webp",
-    "big_en": "assets/covers/shortform-ops-en.webp",
-    "jp": "assets/covers/shortform-ops-jp-card.webp",
-    "big_jp": "assets/covers/shortform-ops-jp.webp",
-    "cn": "assets/covers/shortform-ops-cn-card.webp",
-    "big_cn": "assets/covers/shortform-ops-cn.webp"
+    "kr": "assets/covers/shortform-ops-kr-card-v2.webp",
+    "big_kr": "assets/covers/shortform-ops-kr-v2.webp",
+    "en": "assets/covers/shortform-ops-en-card-v2.webp",
+    "big_en": "assets/covers/shortform-ops-en-v2.webp",
+    "jp": "assets/covers/shortform-ops-jp-card-v2.webp",
+    "big_jp": "assets/covers/shortform-ops-jp-v2.webp",
+    "cn": "assets/covers/shortform-ops-cn-card-v2.webp",
+    "big_cn": "assets/covers/shortform-ops-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -15149,12 +15149,12 @@ window.STORE = {
     "cn": "靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘 — AI寫作兼職 · ChatGPT賺錢 · 公眾號變現. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/ai-writing-income-kr-card.webp",
-    "big_kr": "assets/covers/ai-writing-income-kr.webp",
-    "en": "assets/covers/ai-writing-income-en-card.webp",
-    "big_en": "assets/covers/ai-writing-income-en.webp",
-    "jp": "assets/covers/ai-writing-income-jp-card.webp",
-    "big_jp": "assets/covers/ai-writing-income-jp.webp",
+    "kr": "assets/covers/ai-writing-income-kr-card-v2.webp",
+    "big_kr": "assets/covers/ai-writing-income-kr-v2.webp",
+    "en": "assets/covers/ai-writing-income-en-card-v2.webp",
+    "big_en": "assets/covers/ai-writing-income-en-v2.webp",
+    "jp": "assets/covers/ai-writing-income-jp-card-v2.webp",
+    "big_jp": "assets/covers/ai-writing-income-jp-v2.webp",
     "cn": "assets/covers/ai-writing-income-cn-card-v2.webp",
     "big_cn": "assets/covers/ai-writing-income-cn-v2.webp"
    },
@@ -15390,12 +15390,12 @@ window.STORE = {
     "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程。正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — Excel函式大全 · 表格自動化 · VLOOKUP用法. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sheet-automation-30-kr-card.webp",
-    "big_kr": "assets/covers/sheet-automation-30-kr.webp",
-    "en": "assets/covers/sheet-automation-30-en-card.webp",
-    "big_en": "assets/covers/sheet-automation-30-en.webp",
-    "jp": "assets/covers/sheet-automation-30-jp-card.webp",
-    "big_jp": "assets/covers/sheet-automation-30-jp.webp",
+    "kr": "assets/covers/sheet-automation-30-kr-card-v2.webp",
+    "big_kr": "assets/covers/sheet-automation-30-kr-v2.webp",
+    "en": "assets/covers/sheet-automation-30-en-card-v2.webp",
+    "big_en": "assets/covers/sheet-automation-30-en-v2.webp",
+    "jp": "assets/covers/sheet-automation-30-jp-card-v2.webp",
+    "big_jp": "assets/covers/sheet-automation-30-jp-v2.webp",
     "cn": "assets/covers/sheet-automation-30-cn-card-v2.webp",
     "big_cn": "assets/covers/sheet-automation-30-cn-v2.webp"
    },
@@ -15660,12 +15660,12 @@ window.STORE = {
     "cn": "約 226 頁 (60 畫面) · 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/phone-photo-reels-kr-card.webp",
-    "big_kr": "assets/covers/phone-photo-reels-kr.webp",
-    "en": "assets/covers/phone-photo-reels-en-card.webp",
-    "big_en": "assets/covers/phone-photo-reels-en.webp",
-    "jp": "assets/covers/phone-photo-reels-jp-card.webp",
-    "big_jp": "assets/covers/phone-photo-reels-jp.webp",
+    "kr": "assets/covers/phone-photo-reels-kr-card-v2.webp",
+    "big_kr": "assets/covers/phone-photo-reels-kr-v2.webp",
+    "en": "assets/covers/phone-photo-reels-en-card-v2.webp",
+    "big_en": "assets/covers/phone-photo-reels-en-v2.webp",
+    "jp": "assets/covers/phone-photo-reels-jp-card-v2.webp",
+    "big_jp": "assets/covers/phone-photo-reels-jp-v2.webp",
     "cn": "assets/covers/phone-photo-reels-cn-card-v2.webp",
     "big_cn": "assets/covers/phone-photo-reels-cn-v2.webp"
    },
@@ -15903,12 +15903,12 @@ window.STORE = {
     "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院。正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/blood-test-decoder-kr-card.webp",
-    "big_kr": "assets/covers/blood-test-decoder-kr.webp",
-    "en": "assets/covers/blood-test-decoder-en-card.webp",
-    "big_en": "assets/covers/blood-test-decoder-en.webp",
-    "jp": "assets/covers/blood-test-decoder-jp-card.webp",
-    "big_jp": "assets/covers/blood-test-decoder-jp.webp",
+    "kr": "assets/covers/blood-test-decoder-kr-card-v2.webp",
+    "big_kr": "assets/covers/blood-test-decoder-kr-v2.webp",
+    "en": "assets/covers/blood-test-decoder-en-card-v2.webp",
+    "big_en": "assets/covers/blood-test-decoder-en-v2.webp",
+    "jp": "assets/covers/blood-test-decoder-jp-card-v2.webp",
+    "big_jp": "assets/covers/blood-test-decoder-jp-v2.webp",
     "cn": "assets/covers/blood-test-decoder-cn-card-v2.webp",
     "big_cn": "assets/covers/blood-test-decoder-cn-v2.webp"
    },
@@ -16145,12 +16145,12 @@ window.STORE = {
     "cn": "睡再多也緩不過來 —— 21天，每天改一個恢復順序 — 慢性疲勞恢復 · 職業倦怠 · 早上起不來. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/burnout-reset-21-kr-card.webp",
-    "big_kr": "assets/covers/burnout-reset-21-kr.webp",
-    "en": "assets/covers/burnout-reset-21-en-card.webp",
-    "big_en": "assets/covers/burnout-reset-21-en.webp",
-    "jp": "assets/covers/burnout-reset-21-jp-card.webp",
-    "big_jp": "assets/covers/burnout-reset-21-jp.webp",
+    "kr": "assets/covers/burnout-reset-21-kr-card-v2.webp",
+    "big_kr": "assets/covers/burnout-reset-21-kr-v2.webp",
+    "en": "assets/covers/burnout-reset-21-en-card-v2.webp",
+    "big_en": "assets/covers/burnout-reset-21-en-v2.webp",
+    "jp": "assets/covers/burnout-reset-21-jp-card-v2.webp",
+    "big_jp": "assets/covers/burnout-reset-21-jp-v2.webp",
     "cn": "assets/covers/burnout-reset-21-cn-card-v2.webp",
     "big_cn": "assets/covers/burnout-reset-21-cn-v2.webp"
    },
@@ -16388,12 +16388,12 @@ window.STORE = {
     "cn": "週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做 — 備餐食譜 · 一人食 · 上班族晚餐. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/meal-prep-15-kr-card.webp",
-    "big_kr": "assets/covers/meal-prep-15-kr.webp",
-    "en": "assets/covers/meal-prep-15-en-card.webp",
-    "big_en": "assets/covers/meal-prep-15-en.webp",
-    "jp": "assets/covers/meal-prep-15-jp-card.webp",
-    "big_jp": "assets/covers/meal-prep-15-jp.webp",
+    "kr": "assets/covers/meal-prep-15-kr-card-v2.webp",
+    "big_kr": "assets/covers/meal-prep-15-kr-v2.webp",
+    "en": "assets/covers/meal-prep-15-en-card-v2.webp",
+    "big_en": "assets/covers/meal-prep-15-en-v2.webp",
+    "jp": "assets/covers/meal-prep-15-jp-card-v2.webp",
+    "big_jp": "assets/covers/meal-prep-15-jp-v2.webp",
     "cn": "assets/covers/meal-prep-15-cn-card-v2.webp",
     "big_cn": "assets/covers/meal-prep-15-cn-v2.webp"
    },
@@ -16631,12 +16631,12 @@ window.STORE = {
     "cn": "約310頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 59 盒（343 項） · 計算·公式卡 33 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/home-baking-25-kr-card.webp",
-    "big_kr": "assets/covers/home-baking-25-kr.webp",
-    "en": "assets/covers/home-baking-25-en-card.webp",
-    "big_en": "assets/covers/home-baking-25-en.webp",
-    "jp": "assets/covers/home-baking-25-jp-card.webp",
-    "big_jp": "assets/covers/home-baking-25-jp.webp",
+    "kr": "assets/covers/home-baking-25-kr-card-v2.webp",
+    "big_kr": "assets/covers/home-baking-25-kr-v2.webp",
+    "en": "assets/covers/home-baking-25-en-card-v2.webp",
+    "big_en": "assets/covers/home-baking-25-en-v2.webp",
+    "jp": "assets/covers/home-baking-25-jp-card-v2.webp",
+    "big_jp": "assets/covers/home-baking-25-jp-v2.webp",
     "cn": "assets/covers/home-baking-25-cn-card-v2.webp",
     "big_cn": "assets/covers/home-baking-25-cn-v2.webp"
    },
@@ -16873,12 +16873,12 @@ window.STORE = {
     "cn": "約132頁 (60畫面) · 圖解 283 點 · 儲存型檢查表 61 盒（348 項） · 計算·公式卡 31 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/family-talk-24-kr-card.webp",
-    "big_kr": "assets/covers/family-talk-24-kr.webp",
-    "en": "assets/covers/family-talk-24-en-card.webp",
-    "big_en": "assets/covers/family-talk-24-en.webp",
-    "jp": "assets/covers/family-talk-24-jp-card.webp",
-    "big_jp": "assets/covers/family-talk-24-jp.webp",
+    "kr": "assets/covers/family-talk-24-kr-card-v2.webp",
+    "big_kr": "assets/covers/family-talk-24-kr-v2.webp",
+    "en": "assets/covers/family-talk-24-en-card-v2.webp",
+    "big_en": "assets/covers/family-talk-24-en-v2.webp",
+    "jp": "assets/covers/family-talk-24-jp-card-v2.webp",
+    "big_jp": "assets/covers/family-talk-24-jp-v2.webp",
     "cn": "assets/covers/family-talk-24-cn-card-v2.webp",
     "big_cn": "assets/covers/family-talk-24-cn-v2.webp"
    },
@@ -17116,12 +17116,12 @@ window.STORE = {
     "cn": "約89頁 (60畫面) · 圖解 221 點 · 儲存型檢查表 56 盒（340 項） · 計算·公式卡 46 個 · 重點卡 62 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/salary-split-plan-kr-card.webp",
-    "big_kr": "assets/covers/salary-split-plan-kr.webp",
-    "en": "assets/covers/salary-split-plan-en-card.webp",
-    "big_en": "assets/covers/salary-split-plan-en.webp",
-    "jp": "assets/covers/salary-split-plan-jp-card.webp",
-    "big_jp": "assets/covers/salary-split-plan-jp.webp",
+    "kr": "assets/covers/salary-split-plan-kr-card-v2.webp",
+    "big_kr": "assets/covers/salary-split-plan-kr-v2.webp",
+    "en": "assets/covers/salary-split-plan-en-card-v2.webp",
+    "big_en": "assets/covers/salary-split-plan-en-v2.webp",
+    "jp": "assets/covers/salary-split-plan-jp-card-v2.webp",
+    "big_jp": "assets/covers/salary-split-plan-jp-v2.webp",
     "cn": "assets/covers/salary-split-plan-cn-card-v2.webp",
     "big_cn": "assets/covers/salary-split-plan-cn-v2.webp"
    },
@@ -17358,12 +17358,12 @@ window.STORE = {
     "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — ETF入門 · 分紅股 · 定投. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/etf-dividend-start-kr-card.webp",
-    "big_kr": "assets/covers/etf-dividend-start-kr.webp",
-    "en": "assets/covers/etf-dividend-start-en-card.webp",
-    "big_en": "assets/covers/etf-dividend-start-en.webp",
-    "jp": "assets/covers/etf-dividend-start-jp-card.webp",
-    "big_jp": "assets/covers/etf-dividend-start-jp.webp",
+    "kr": "assets/covers/etf-dividend-start-kr-card-v2.webp",
+    "big_kr": "assets/covers/etf-dividend-start-kr-v2.webp",
+    "en": "assets/covers/etf-dividend-start-en-card-v2.webp",
+    "big_en": "assets/covers/etf-dividend-start-en-v2.webp",
+    "jp": "assets/covers/etf-dividend-start-jp-card-v2.webp",
+    "big_jp": "assets/covers/etf-dividend-start-jp-v2.webp",
     "cn": "assets/covers/etf-dividend-start-cn-card-v2.webp",
     "big_cn": "assets/covers/etf-dividend-start-cn-v2.webp"
    },
@@ -17620,12 +17620,12 @@ window.STORE = {
     "cn": "約 266 頁 (60 畫面) · 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sns-first-10k-kr-card.webp",
-    "big_kr": "assets/covers/sns-first-10k-kr.webp",
-    "en": "assets/covers/sns-first-10k-en-card.webp",
-    "big_en": "assets/covers/sns-first-10k-en.webp",
-    "jp": "assets/covers/sns-first-10k-jp-card.webp",
-    "big_jp": "assets/covers/sns-first-10k-jp.webp",
+    "kr": "assets/covers/sns-first-10k-kr-card-v2.webp",
+    "big_kr": "assets/covers/sns-first-10k-kr-v2.webp",
+    "en": "assets/covers/sns-first-10k-en-card-v2.webp",
+    "big_en": "assets/covers/sns-first-10k-en-v2.webp",
+    "jp": "assets/covers/sns-first-10k-jp-card-v2.webp",
+    "big_jp": "assets/covers/sns-first-10k-jp-v2.webp",
     "cn": "assets/covers/sns-first-10k-cn-card-v2.webp",
     "big_cn": "assets/covers/sns-first-10k-cn-v2.webp"
    },
@@ -17862,12 +17862,12 @@ window.STORE = {
     "cn": "約130頁 (60畫面) · 圖解 214 點 · 儲存型檢查表 61 盒（367 項） · 計算·公式卡 36 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/eldercare-guide-kr-card.webp",
-    "big_kr": "assets/covers/eldercare-guide-kr.webp",
-    "en": "assets/covers/eldercare-guide-en-card.webp",
-    "big_en": "assets/covers/eldercare-guide-en.webp",
-    "jp": "assets/covers/eldercare-guide-jp-card.webp",
-    "big_jp": "assets/covers/eldercare-guide-jp.webp",
+    "kr": "assets/covers/eldercare-guide-kr-card-v2.webp",
+    "big_kr": "assets/covers/eldercare-guide-kr-v2.webp",
+    "en": "assets/covers/eldercare-guide-en-card-v2.webp",
+    "big_en": "assets/covers/eldercare-guide-en-v2.webp",
+    "jp": "assets/covers/eldercare-guide-jp-card-v2.webp",
+    "big_jp": "assets/covers/eldercare-guide-jp-v2.webp",
     "cn": "assets/covers/eldercare-guide-cn-card-v2.webp",
     "big_cn": "assets/covers/eldercare-guide-cn-v2.webp"
    },
@@ -21076,14 +21076,14 @@ window.STORE = {
     "cn": "填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/free-money-leak-kit-kr-card.webp",
-    "big_kr": "assets/covers/free-money-leak-kit-kr.webp",
-    "en": "assets/covers/free-money-leak-kit-en-card.webp",
-    "big_en": "assets/covers/free-money-leak-kit-en.webp",
-    "jp": "assets/covers/free-money-leak-kit-jp-card.webp",
-    "big_jp": "assets/covers/free-money-leak-kit-jp.webp",
-    "cn": "assets/covers/free-money-leak-kit-cn-card.webp",
-    "big_cn": "assets/covers/free-money-leak-kit-cn.webp"
+    "kr": "assets/covers/free-money-leak-kit-kr-card-v2.webp",
+    "big_kr": "assets/covers/free-money-leak-kit-kr-v2.webp",
+    "en": "assets/covers/free-money-leak-kit-en-card-v2.webp",
+    "big_en": "assets/covers/free-money-leak-kit-en-v2.webp",
+    "jp": "assets/covers/free-money-leak-kit-jp-card-v2.webp",
+    "big_jp": "assets/covers/free-money-leak-kit-jp-v2.webp",
+    "cn": "assets/covers/free-money-leak-kit-cn-card-v2.webp",
+    "big_cn": "assets/covers/free-money-leak-kit-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -21319,14 +21319,14 @@ window.STORE = {
     "cn": "郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/free-ai-prompts-15-kr-card.webp",
-    "big_kr": "assets/covers/free-ai-prompts-15-kr.webp",
-    "en": "assets/covers/free-ai-prompts-15-en-card.webp",
-    "big_en": "assets/covers/free-ai-prompts-15-en.webp",
-    "jp": "assets/covers/free-ai-prompts-15-jp-card.webp",
-    "big_jp": "assets/covers/free-ai-prompts-15-jp.webp",
-    "cn": "assets/covers/free-ai-prompts-15-cn-card.webp",
-    "big_cn": "assets/covers/free-ai-prompts-15-cn.webp"
+    "kr": "assets/covers/free-ai-prompts-15-kr-card-v2.webp",
+    "big_kr": "assets/covers/free-ai-prompts-15-kr-v2.webp",
+    "en": "assets/covers/free-ai-prompts-15-en-card-v2.webp",
+    "big_en": "assets/covers/free-ai-prompts-15-en-v2.webp",
+    "jp": "assets/covers/free-ai-prompts-15-jp-card-v2.webp",
+    "big_jp": "assets/covers/free-ai-prompts-15-jp-v2.webp",
+    "cn": "assets/covers/free-ai-prompts-15-cn-card-v2.webp",
+    "big_cn": "assets/covers/free-ai-prompts-15-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -21562,14 +21562,14 @@ window.STORE = {
     "cn": "用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card.webp",
-    "big_kr": "assets/covers/free-blood-sugar-sleep-reset-kr.webp",
-    "en": "assets/covers/free-blood-sugar-sleep-reset-en-card.webp",
-    "big_en": "assets/covers/free-blood-sugar-sleep-reset-en.webp",
-    "jp": "assets/covers/free-blood-sugar-sleep-reset-jp-card.webp",
-    "big_jp": "assets/covers/free-blood-sugar-sleep-reset-jp.webp",
-    "cn": "assets/covers/free-blood-sugar-sleep-reset-cn-card.webp",
-    "big_cn": "assets/covers/free-blood-sugar-sleep-reset-cn.webp"
+    "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card-v2.webp",
+    "big_kr": "assets/covers/free-blood-sugar-sleep-reset-kr-v2.webp",
+    "en": "assets/covers/free-blood-sugar-sleep-reset-en-card-v2.webp",
+    "big_en": "assets/covers/free-blood-sugar-sleep-reset-en-v2.webp",
+    "jp": "assets/covers/free-blood-sugar-sleep-reset-jp-card-v2.webp",
+    "big_jp": "assets/covers/free-blood-sugar-sleep-reset-jp-v2.webp",
+    "cn": "assets/covers/free-blood-sugar-sleep-reset-cn-card-v2.webp",
+    "big_cn": "assets/covers/free-blood-sugar-sleep-reset-cn-v2.webp"
    },
    "previews": {
     "kr": [
@@ -21730,8 +21730,8 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/go-baduk-kr-ko-58.webp",
-    "big_kr": "assets/covers/go-baduk-kr-ko-58.webp",
+    "kr": "assets/covers/go-baduk-kr-ko-58-v2.webp",
+    "big_kr": "assets/covers/go-baduk-kr-ko-58-v2.webp",
     "en": "assets/covers/go-baduk-kr-en-58.webp",
     "big_en": "assets/covers/go-baduk-kr-en-58.webp",
     "xjp": "assets/covers/go-baduk-kr-ja-58.webp",
@@ -21902,8 +21902,8 @@ window.STORE = {
     "big_kr": "assets/covers/go-igo-jp-ko-58.webp",
     "en": "assets/covers/go-igo-jp-en-58.webp",
     "big_en": "assets/covers/go-igo-jp-en-58.webp",
-    "xjp": "assets/covers/go-igo-jp-ja-58.webp",
-    "big_xjp": "assets/covers/go-igo-jp-ja-58.webp",
+    "xjp": "assets/covers/go-igo-jp-ja-58-v2.webp",
+    "big_xjp": "assets/covers/go-igo-jp-ja-58-v2.webp",
     "xcn": "assets/covers/go-igo-jp-zh-58.webp",
     "big_xcn": "assets/covers/go-igo-jp-zh-58.webp"
    },
@@ -22068,8 +22068,8 @@ window.STORE = {
    "cover": {
     "kr": "assets/covers/go-en-ko-58.webp",
     "big_kr": "assets/covers/go-en-ko-58.webp",
-    "en": "assets/covers/go-en-en-58.webp",
-    "big_en": "assets/covers/go-en-en-58.webp",
+    "en": "assets/covers/go-en-en-58-v2.webp",
+    "big_en": "assets/covers/go-en-en-58-v2.webp",
     "xjp": "assets/covers/go-en-ja-58.webp",
     "big_xjp": "assets/covers/go-en-ja-58.webp",
     "xcn": "assets/covers/go-en-zh-58.webp",
@@ -22240,8 +22240,8 @@ window.STORE = {
     "big_en": "assets/covers/go-zh-en-58.webp",
     "xjp": "assets/covers/go-zh-ja-58.webp",
     "big_xjp": "assets/covers/go-zh-ja-58.webp",
-    "xcn": "assets/covers/go-zh-zh-58.webp",
-    "big_xcn": "assets/covers/go-zh-zh-58.webp"
+    "xcn": "assets/covers/go-zh-zh-58-v2.webp",
+    "big_xcn": "assets/covers/go-zh-zh-58-v2.webp"
    },
    "previews": {
     "kr": [
@@ -22402,14 +22402,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/poker-holdem-kr-ko-card.webp",
-    "big_kr": "assets/covers/poker-holdem-kr-ko.webp",
-    "en": "assets/covers/poker-holdem-kr-ko-card.webp",
-    "big_en": "assets/covers/poker-holdem-kr-ko.webp",
-    "xjp": "assets/covers/poker-holdem-kr-ko-card.webp",
-    "big_xjp": "assets/covers/poker-holdem-kr-ko.webp",
-    "xcn": "assets/covers/poker-holdem-kr-ko-card.webp",
-    "big_xcn": "assets/covers/poker-holdem-kr-ko.webp"
+    "kr": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
+    "big_kr": "assets/covers/poker-holdem-kr-ko-v2.webp",
+    "en": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
+    "big_en": "assets/covers/poker-holdem-kr-ko-v2.webp",
+    "xjp": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
+    "big_xjp": "assets/covers/poker-holdem-kr-ko-v2.webp",
+    "xcn": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
+    "big_xcn": "assets/covers/poker-holdem-kr-ko-v2.webp"
    },
    "previews": {
     "kr": [
@@ -22570,14 +22570,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/poker-holdem-en-en-card.webp",
-    "big_kr": "assets/covers/poker-holdem-en-en.webp",
-    "en": "assets/covers/poker-holdem-en-en-card.webp",
-    "big_en": "assets/covers/poker-holdem-en-en.webp",
-    "xjp": "assets/covers/poker-holdem-en-en-card.webp",
-    "big_xjp": "assets/covers/poker-holdem-en-en.webp",
-    "xcn": "assets/covers/poker-holdem-en-en-card.webp",
-    "big_xcn": "assets/covers/poker-holdem-en-en.webp"
+    "kr": "assets/covers/poker-holdem-en-en-card-v2.webp",
+    "big_kr": "assets/covers/poker-holdem-en-en-v2.webp",
+    "en": "assets/covers/poker-holdem-en-en-card-v2.webp",
+    "big_en": "assets/covers/poker-holdem-en-en-v2.webp",
+    "xjp": "assets/covers/poker-holdem-en-en-card-v2.webp",
+    "big_xjp": "assets/covers/poker-holdem-en-en-v2.webp",
+    "xcn": "assets/covers/poker-holdem-en-en-card-v2.webp",
+    "big_xcn": "assets/covers/poker-holdem-en-en-v2.webp"
    },
    "previews": {
     "kr": [
