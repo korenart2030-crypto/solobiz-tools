@@ -1034,20 +1034,20 @@
           btn: "🥒 피클 AI 무료 시작하고 무료 열람권 3장 받기 →",
           done: "✅ AI 미션 완료 — 무료 열람권 3장이 지급됐어요!",
           aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
-    en: { badge: "① Top mission · AD", title: "Free 20-second AI trial → 3 free book passes",
-          desc: "Start {partner} free and come back to this page — 3 free book passes are added automatically.",
-          btn: "✨ Try {partner} free (20 s) → 3 free book passes",
-          done: "✅ AI mission complete — 3 free book passes added!",
+    en: { badge: "① Top partner mission · AD", title: "Free 20-second partner trial → 3 free book passes",
+          desc: "Open {partner} in a new tab, stay 20 seconds and come back to this page — 3 free book passes are added automatically.",
+          btn: "✨ Open {partner} (20 s) → 3 free book passes",
+          done: "✅ Mission complete — 3 free book passes added!",
           aux: "② Need more? — Recommend to a friend (+1 pass)" },
-    ja: { badge: "① 最優先ミッション・AD", title: "AI 20秒無料体験 → 無料閲覧券3枚",
-          desc: "{partner} を無料で始めてこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
-          btn: "✨ {partner} を20秒無料体験 → 閲覧券3枚",
-          done: "✅ AIミッション完了 — 無料閲覧券3枚が付与されました！",
+    ja: { badge: "① 最優先パートナーミッション・AD", title: "パートナーを20秒チェック → 無料閲覧券3枚",
+          desc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
+          btn: "✨ {partner} を20秒チェック → 無料閲覧券3枚",
+          done: "✅ ミッション完了 — 無料閲覧券3枚が付与されました！",
           aux: "② もっと必要なら — 友だちに紹介してみましょう（+1枚）" },
-    zh: { badge: "① 首要任務 · AD", title: "免費體驗 AI 20 秒 → 送 3 張免費閱覽券",
-          desc: "免費開始 {partner} 後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
-          btn: "✨ 免費體驗 {partner} 20 秒 → 3 張閱覽券",
-          done: "✅ AI 任務完成 — 已贈送 3 張免費閱覽券！",
+    zh: { badge: "① 首要任務 · AD", title: "看合作夥伴 20 秒 → 送 3 張免費閱覽券",
+          desc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          btn: "✨ 看 {partner} 20 秒 → 3 張閱覽券",
+          done: "✅ 任務完成 — 已贈送 3 張免費閱覽券！",
           aux: "② 還不夠？— 推薦給朋友（+1 張）" }
   };
   function aiMissionCfg(lang) {
@@ -1058,7 +1058,7 @@
       return { url: purl, partner: "피클" };
     }
     var g = globalAiOffer(lang);
-    if (g && g.url) return { url: g.url, partner: g.partner || g.name || "AI" };
+    if (g && g.url) return { url: g.url, partner: g.partner || g.name || "Partner", offer: g };
     return null;
   }
   function aiMissionCardHtml(lang) {
@@ -1067,13 +1067,115 @@
     if (!cfg) return "";
     var t = AIM_TXT[lang] || AIM_TXT.ko;
     var done = missionAiDone();
-    return '<section class="km-mcard km-aimis' + (done ? " is-done" : "") + '" id="km-ai-mission" data-km-ai-mission="1">' +
+    var of = cfg.offer || null;
+    var title = (of && of.mTitle) ? String(of.mTitle).replace("{partner}", cfg.partner) : String(t.title).replace("{partner}", cfg.partner);
+    var desc = (of && of.mDesc) ? String(of.mDesc).replace("{partner}", cfg.partner) : String(t.desc).replace("{partner}", cfg.partner);
+    var btn = (of && of.mBtn) ? String(of.mBtn).replace("{partner}", cfg.partner) : String(t.btn).replace("{partner}", cfg.partner);
+    var pool = offerPoolFor(lang);
+    var rot = (lang !== "ko" && pool.length > 1)
+      ? '<button type="button" class="km-aimis__more" data-km-act="offer-rotate" data-km-offer-lang="' + esc(lang) + '" data-km-offer-rotate="1">' + esc(OFFER_MORE_TXT[lang] || OFFER_MORE_TXT.en) + '</button>'
+      : '';
+    var linkAttrs = (lang === "ko")
+      ? 'data-mz-pickle-link="1" data-km-ai-link="1"'
+      : 'data-mz-pickle-link="1" data-mz-global-ai="1" data-km-offer-id="' + esc((of && of.id) || cfg.partner) + '" data-km-ai-link="1"';
+    return '<section class="km-mcard km-aimis' + (done ? " is-done" : "") + '" id="km-ai-mission" data-km-ai-mission="1" data-km-offer-id="' + esc((of && of.id) || cfg.partner) + '">' +
       '<span class="km-aimis__badge">' + esc(t.badge) + '</span>' +
-      '<h2 class="km-aimis__title">' + esc(t.title) + '</h2>' +
-      '<p class="km-aimis__desc">' + esc(String(t.desc).replace("{partner}", cfg.partner)) + '</p>' +
+      '<h2 class="km-aimis__title">' + esc(title) + '</h2>' +
+      '<p class="km-aimis__desc">' + esc(desc) + '</p>' +
       (done ? '<p class="km-aimis__done">' + esc(t.done) + '</p>'
-            : '<a class="km-aimis__btn" href="' + esc(cfg.url) + '" target="_blank" rel="noopener sponsored" data-mz-pickle-link="1" data-km-ai-link="1">' + esc(String(t.btn).replace("{partner}", cfg.partner)) + '</a>') +
+            : '<a class="km-aimis__btn" href="' + esc(cfg.url) + '" target="_blank" rel="noopener sponsored" ' + linkAttrs + '>' + esc(btn) + '</a>') +
+      (done ? '' : rot) +
       '</section>';
+  }
+  /* 2026-12-22 — 해외 승인 제휴 로테이션(회원 페이지 단독 실행용 · monetize.js 와 같은 풀·같은 localStorage 키를 씁니다)
+     · 풀: MONETIZE.globalAI.pool[lang] (CJ Affiliate 승인: NordVPN 40% · Corel 5~10%)
+     · 페이지/방문마다 랜덤 1곳 · 클릭한 제휴(id)는 korenart_offer_done_v1 에 기록해 다음엔 다른 제휴 우선
+     · "↻ 다른 미션 보기" (data-km-offer-rotate) → 같은 언어 풀에서 즉시 다음 제휴로 교체 */
+  var OFFER_DONE_KEY = "korenart_offer_done_v1";
+  var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
+  var OFFER_MORE_TXT = {
+    ko: "↻ 다른 미션 보기", en: "↻ Show another offer", ja: "↻ 別のミッションを見る", zh: "↻ 查看另一個任務",
+    de: "↻ Anderes Angebot anzeigen", fr: "↻ Voir une autre offre", es: "↻ Ver otra oferta"
+  };
+  function offerBaseLang(lang) {
+    var s = String(lang || "").toLowerCase();
+    if (s.indexOf("zh") === 0) return "zh";
+    if (s.indexOf("ja") === 0 || s === "jp") return "ja";
+    if (s.indexOf("en") === 0) return "en";
+    if (s.indexOf("de") === 0) return "de";
+    if (s.indexOf("fr") === 0) return "fr";
+    if (s.indexOf("es") === 0) return "es";
+    return s || "ko";
+  }
+  function offerResolveUrl(u) {
+    var ids = (window.MONETIZE && window.MONETIZE.globalAI && window.MONETIZE.globalAI.pid) || {};
+    var isGameok = /(^|\.)gameok\.net$/i.test(location.hostname || "");
+    var pid = String(isGameok ? (ids.gameok || ids.korenart || "") : (ids.korenart || ""));
+    return String(u || "").replace(/\{PID\}/g, pid);
+  }
+  function offerDoneMap() { try { var o = JSON.parse(lsGet(OFFER_DONE_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
+  function offerMarkDone(id) { if (!id) return; try { var o = offerDoneMap(); o[id] = Date.now(); lsSet(OFFER_DONE_KEY, JSON.stringify(o)); } catch (e) {} }
+  function offerIsDone(id, map) { var t = Number((map || offerDoneMap())[id] || 0); return !!(t && (Date.now() - t) < OFFER_DONE_TTL); }
+  function offerPoolFor(lang) {
+    var key = offerBaseLang(lang);
+    try {
+      var g = window.MONETIZE && window.MONETIZE.globalAI;
+      if (!g) return [];
+      var arr = (g.pool && g.pool[key]) || null;
+      if (!arr || !arr.length) { var one = (g.offer && (g.offer[key] || null)); if (one && one.url) arr = [one]; }
+      if (!arr) return [];
+      return arr.filter(function (o) { return o && o.url; }).map(function (o) {
+        var c = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k];
+        c.id = c.id || c.partner || c.name || "offer";
+        c.partner = c.partner || c.name || "Partner";
+        c.url = offerResolveUrl(c.url);
+        return c;
+      });
+    } catch (e) { return []; }
+  }
+  function offerPick(lang, rotate) {
+    var key = offerBaseLang(lang);
+    var pool = offerPoolFor(key);
+    if (!pool.length) return null;
+    var st = window.__KN_OFFER_PICK = window.__KN_OFFER_PICK || {};
+    var cur = st[key] || null;
+    var done = offerDoneMap();
+    var fresh = pool.filter(function (o) { return !offerIsDone(o.id, done); });
+    var list = fresh.length ? fresh : pool;
+    var pick = null;
+    function same(a, b) { return !!(a && b && (a.id || a.partner) === (b.id || b.partner)); }
+    if (rotate) {
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) if (same(list[i], cur)) { idx = i; break; }
+      pick = list[(idx + 1) % list.length];
+      if (list.length > 1 && same(pick, cur)) pick = list[(idx + 2) % list.length];
+    } else if (cur) {
+      for (var j = 0; j < pool.length; j++) if (same(pool[j], cur)) { pick = pool[j]; break; }
+    }
+    if (!pick) {
+      if (list.length === 1) pick = list[0];
+      else {
+        var cand = list[Math.floor(Math.random() * list.length)], tries = 0;
+        while (cur && same(cand, cur) && tries++ < 8) cand = list[Math.floor(Math.random() * list.length)];
+        pick = cand;
+      }
+    }
+    st[key] = pick;
+    return pick;
+  }
+  function rotateOfferCard(lang) {
+    lang = normLang(lang || currentLang());
+    try { offerPick(lang, true); } catch (e) {}
+    try {
+      var sec = document.getElementById("km-ai-mission");
+      if (sec && sec.parentNode) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = aiMissionCardHtml(lang);
+        if (tmp.firstChild) sec.parentNode.replaceChild(tmp.firstChild, sec);
+      }
+      var rw = document.getElementById("km-refwelcome");
+      if (rw) { var out = document.createElement("div"); out.innerHTML = refWelcomeInnerHtml(lang); rw.innerHTML = out.innerHTML; }
+    } catch (e) {}
   }
   function aimAuxLabelHtml(lang) {
     var t = AIM_TXT[normLang(lang)] || AIM_TXT.ko;
@@ -1585,8 +1687,7 @@
     var l = currentLang();
     if (l === "ko") return "ko";
     try {
-      var o = window.MONETIZE && window.MONETIZE.globalAI && window.MONETIZE.globalAI.offer && window.MONETIZE.globalAI.offer[l];
-      if (o && o.url) return l;
+      if (offerPoolFor(l).length) return l;
     } catch (e) {}
     return "";
   }
@@ -1601,6 +1702,14 @@
     try {
       var a = ev && ev.target && ev.target.closest ? ev.target.closest("a[data-mz-pickle-link],a[data-mz-global-ai],a[data-pickle-link],a[data-global-ai]") : null;
       if (!a) return;
+      /* 2026-12-22 — 해외 제휴 미션 링크 클릭 = 그 제휴를 '선택·완료'로 기록(다음엔 다른 제휴 우선 노출) */
+      try {
+        if (a.getAttribute("data-mz-global-ai") === "1") {
+          var oid = a.getAttribute("data-km-offer-id") || a.getAttribute("data-mz-offer-id") || "";
+          if (!oid) { var pk = offerPick(currentLang(), false); oid = pk && pk.id ? pk.id : ""; }
+          if (oid) offerMarkDone(oid);
+        }
+      } catch (e1) {}
       if (!pickleEngineLang()) return;   /* ko 피클 + en/ja/zh GLOBAL_AI_OFFER 활성 언어만 */
       var o = { at: Date.now(), lang: normalizeGateLang(htmlLang()), href: String(a.href || "") };
       aiMovePendingMem = o;
@@ -2216,10 +2325,15 @@
     }
   };
   function globalAiOffer(lang) {
+    /* 2026-12-22 — 승인 제휴 풀에서 로테이션 픽(없으면 구버전 offer[lang] 폴백) */
     try {
-      var o = window.MONETIZE && window.MONETIZE.globalAI && window.MONETIZE.globalAI.offer && window.MONETIZE.globalAI.offer[lang];
+      var o = offerPick(lang, false);
       if (o && o.url) return o;
     } catch (e) {}
+    try {
+      var legacy = window.MONETIZE && window.MONETIZE.globalAI && window.MONETIZE.globalAI.offer && window.MONETIZE.globalAI.offer[lang];
+      if (legacy && legacy.url) return legacy;
+    } catch (e2) {}
     return null;
   }
   function refWelcomeFormHtml(lang, btnLabel) {
@@ -2979,6 +3093,7 @@
     var act = el.getAttribute("data-km-act");
     if (!act) return;
 
+    if (act === "offer-rotate") { e.preventDefault(); rotateOfferCard(el.getAttribute("data-km-offer-lang") || currentLang()); return; }
     if (act === "close") { e.preventDefault(); closeModal(); return; }
     if (act === "back") { e.preventDefault(); state.modalView = state.modalBack || "signup"; state.modalBack = ""; renderModal(); return; }
     if (act === "interest") {

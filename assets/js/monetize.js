@@ -302,6 +302,8 @@
     /* 2026-12-20 — 피클 3장 안내 문구 · 피클 수령 후 스토어 추천 링크 전환 배너 · en/ja/zh 이메일+친구초대 배너(+글로벌 AI 제휴 슬롯) */
     ".mz-pickle__hint{display:block;flex:1 1 100%;font-size:.86em;font-weight:700;line-height:1.45;margin-top:1px;opacity:.9}",
     ".mz-pickle button.mz-pickle__cta{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#2F6FE0;border:1px solid #245BC0;color:#fff;font-family:inherit;font-weight:800;font-size:13px;line-height:1.4;cursor:pointer;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box}",
+    ".mz-pickle button.mz-pickle__more{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #9FB8E6;color:#1F4B99;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.35;cursor:pointer}",
+    ".mz-pickle button.mz-pickle__more:hover{background:#EAF2FF}",
     ".mz-pickle.mz-pickle--invite{border-color:#0E8A6E;background:linear-gradient(180deg,#F1FBF7 0%,#DFF5EC 100%);color:#0B3B30}",
     ".mz-pickle.mz-pickle--invite .mz-pickle__t{color:#0B3B30}",
     ".mz-pickle.mz-pickle--invite button.mz-pickle__cta{background:#0E7C63;border:1px solid #0A5F4C;color:#fff}",
@@ -531,6 +533,8 @@
     ".mz-gate__auxlabel:empty{display:none}",
     ".mz-gate__pickleaux a.mz-gate__pickleaux-btn:hover{filter:brightness(1.03)}",
     "@media (max-width:400px){.mz-gate__pickleaux a.mz-gate__pickleaux-btn{font-size:13.6px;padding:12px 10px}}",
+    ".mz-gate__pickleaux button.mz-gate__offermore{display:inline-flex;align-items:center;justify-content:center;margin:6px auto 0;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #9FB8E6;color:#1F4B99;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.35;cursor:pointer}",
+    ".mz-gate__pickleaux button.mz-gate__offermore:hover{background:#EAF2FF}",
     ".mz-gate__pickleaux-msg{margin:8px 2px 0;font-size:12px;line-height:1.45;font-weight:800;text-align:center;color:#17305C;word-break:keep-all}",
     ".mz-gate__pickleaux-msg:empty{display:none}",
     ".mz-gate__pickleaux-msg.is-ok{color:#0E6B3A}",
@@ -872,9 +876,12 @@
                   (+ PartnerStack 승인 후 monetize-config.js globalAI.partners[].url 이 채워지면 고단가 AI 제휴 링크 자동 표시, data-mz-global-ai) */
   var PICKLE_HINT_TXT = {
     ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 3권 열람권이 자동 지급됩니다",
-    en: "Complete your free sign-up in the new window and return to unlock 3 free books",
-    ja: "新しい窓で無料登録を完了して戻ると、3冊無料閲覧券が自動付与されます",
-    zh: "在新視窗完成免費註冊並返回，即自動發放 3 本免費閱讀券"
+    en: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically.",
+    ja: "新しいタブで開いて20秒たったらこのページに戻るだけで、無料閲覧券3枚が自動付与されます。",
+    zh: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+    de: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
+    fr: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement.",
+    es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente."
   };
   var INVITE_SUB_NOTE = {
     ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장 · 친구가 이메일 등록하면 10장이 자동 지급됩니다",
@@ -980,6 +987,82 @@
      한국어 피클과 완전히 같은 3장 보너스 배너·20초 체류 확인·보너스 저장 엔진을 그대로 쓴다.
      (채워지기 전까지 en/ja/zh는 피클 배너 없이 이메일 무료 등록·친구 초대 배너만 표시) */
   var GLOBAL_AI_OFFER = (M.globalAI && M.globalAI.offer) || M.GLOBAL_AI_OFFER || {};
+  /* ── 2026-12-22 해외 승인 제휴 로테이션 (CJ Affiliate: NordVPN 40% · Corel 5~10%) ──
+     · 풀: MONETIZE.globalAI.pool[lang] (en/ja/zh/de/fr/es) — 페이지/방문마다 랜덤 1곳(단일 제휴 고정 금지)
+     · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 기록 → 다음 방문엔 미가입 제휴 우선 노출
+     · [data-mz-offer-rotate] 버튼 → 같은 언어 풀에서 즉시 다음 제휴로 교체 */
+  var OFFER_DONE_KEY = "korenart_offer_done_v1";
+  var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
+  var OFFER_MORE_TXT = {
+    ko: "↻ 다른 미션 보기", en: "↻ Show another offer", ja: "↻ 別のミッションを見る", zh: "↻ 查看另一個任務",
+    de: "↻ Anderes Angebot anzeigen", fr: "↻ Voir une autre offre", es: "↻ Ver otra oferta"
+  };
+  function offerBaseLang(lang) {
+    var s = String(lang || "").toLowerCase();
+    if (s.indexOf("zh") === 0) return "zh";
+    if (s.indexOf("ja") === 0 || s === "jp") return "ja";
+    if (s.indexOf("en") === 0) return "en";
+    if (s.indexOf("de") === 0) return "de";
+    if (s.indexOf("fr") === 0) return "fr";
+    if (s.indexOf("es") === 0) return "es";
+    return s || "ko";
+  }
+  function offerResolveUrl(u) {
+    var ids = (M.globalAI && M.globalAI.pid) || {};
+    var isGameok = /(^|\.)gameok\.net$/i.test(location.hostname || "");
+    var pid = String(isGameok ? (ids.gameok || ids.korenart || "") : (ids.korenart || ""));
+    return String(u || "").replace(/\{PID\}/g, pid);
+  }
+  function offerDoneMap() { try { var o = JSON.parse(lsGet(OFFER_DONE_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
+  function offerMarkDone(id) { if (!id) return; try { var o = offerDoneMap(); o[id] = Date.now(); lsSet(OFFER_DONE_KEY, JSON.stringify(o)); } catch (e) {} }
+  function offerIsDone(id, map) { var t = Number((map || offerDoneMap())[id] || 0); return !!(t && (Date.now() - t) < OFFER_DONE_TTL); }
+  function offerPoolFor(lang) {
+    var key = offerBaseLang(lang);
+    try {
+      var g = window.MONETIZE && window.MONETIZE.globalAI;
+      if (!g) return [];
+      var arr = (g.pool && g.pool[key]) || null;
+      if (!arr || !arr.length) { var one = (g.offer && (g.offer[key] || null)); if (one && one.url) arr = [one]; }
+      if (!arr) return [];
+      return arr.filter(function (o) { return o && o.url; }).map(function (o) {
+        var c = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k];
+        c.id = c.id || c.partner || c.name || "offer";
+        c.partner = c.partner || c.name || "Partner";
+        c.url = offerResolveUrl(c.url);
+        return c;
+      });
+    } catch (e) { return []; }
+  }
+  function offerPick(lang, rotate) {
+    var key = offerBaseLang(lang);
+    var pool = offerPoolFor(key);
+    if (!pool.length) return null;
+    var st = window.__KN_OFFER_PICK = window.__KN_OFFER_PICK || {};
+    var cur = st[key] || null;
+    var done = offerDoneMap();
+    var fresh = pool.filter(function (o) { return !offerIsDone(o.id, done); });
+    var list = fresh.length ? fresh : pool;
+    var pick = null;
+    function same(a, b) { return !!(a && b && (a.id || a.partner) === (b.id || b.partner)); }
+    if (rotate) {
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) if (same(list[i], cur)) { idx = i; break; }
+      pick = list[(idx + 1) % list.length];
+      if (list.length > 1 && same(pick, cur)) pick = list[(idx + 2) % list.length];
+    } else if (cur) {
+      for (var j = 0; j < pool.length; j++) if (same(pool[j], cur)) { pick = pool[j]; break; }
+    }
+    if (!pick) {
+      if (list.length === 1) pick = list[0];
+      else {
+        var cand = list[Math.floor(Math.random() * list.length)], tries = 0;
+        while (cur && same(cand, cur) && tries++ < 8) cand = list[Math.floor(Math.random() * list.length)];
+        pick = cand;
+      }
+    }
+    st[key] = pick;
+    return pick;
+  }
   function offerCfg(lang) {
     if (lang === "ko") {
       var P = M.pickle || {};
@@ -988,11 +1071,12 @@
       return { url: P.url || "https://pickle.com/i/QB4RWFP2K5KR", text: b.text, sub: b.sub || "", cta: b.cta || "→",
                hint: PICKLE_HINT_TXT.ko, lang: "ko", pickle: true };
     }
-    var o = GLOBAL_AI_OFFER[lang];
+    var o = offerPick(lang, false);
+    if (!o || !o.url) { var legacy = GLOBAL_AI_OFFER[lang]; o = (legacy && legacy.url) ? legacy : null; }
     if (!o || !o.url || !(o.text || o.cta)) return null;
     return { url: o.url, text: o.text || o.cta, sub: o.sub || "", cta: o.cta || "→",
              hint: o.hint || PICKLE_HINT_TXT[lang] || PICKLE_HINT_TXT.en, lang: lang,
-             partner: o.partner || o.name || "" };
+             partner: o.partner || o.name || "Partner", id: o.id || o.partner || "", pickle: false };
   }
   function pickleBoxFor(lang) {
     var cfg = offerCfg(lang);
@@ -1015,9 +1099,17 @@
     a.href = cfg.url;
     a.target = "_blank"; a.rel = "noopener";
     a.setAttribute("data-mz-pickle-link", "1");
-    if (!cfg.pickle) { a.setAttribute("data-mz-global-ai", "1"); a.setAttribute("data-mz-offer-lang", lang); }
+    if (!cfg.pickle) { a.setAttribute("data-mz-global-ai", "1"); a.setAttribute("data-mz-offer-lang", lang); a.setAttribute("data-mz-offer-id", cfg.id || ""); }
     a.textContent = cfg.cta;
     box.appendChild(a);
+    if (!cfg.pickle && offerPoolFor(lang).length > 1) {
+      var more = document.createElement("button");
+      more.type = "button"; more.className = "mz-pickle__more";
+      more.setAttribute("data-mz-offer-rotate", "1");
+      more.setAttribute("data-mz-offer-lang", lang);
+      more.textContent = OFFER_MORE_TXT[offerBaseLang(lang)] || OFFER_MORE_TXT.en;
+      box.appendChild(more);
+    }
     return box;
   }
   function fillPickleSlot(slot, lang) {
@@ -1027,9 +1119,9 @@
     if (lang === "ko") {
       box = pickleReceived() ? pickleInviteBoxFor() : pickleBoxFor(lang);
     } else {
-      var hasOffer = !!(GLOBAL_AI_OFFER[lang] && GLOBAL_AI_OFFER[lang].url);
-      if (hasOffer && !pickleReceived()) box = pickleBoxFor(lang);   /* GLOBAL_AI_OFFER 활성 시 동일 3장 보너스 배너 */
-      else box = emailInviteBoxFor(lang);                           /* 설정 전·수령 후 — 이메일 무료+친구 초대 배너 */
+      var hasOffer = offerPoolFor(lang).length > 0;
+      if (hasOffer && !pickleReceived()) box = pickleBoxFor(lang);   /* 승인 제휴 풀 활성 시 동일 3장 보너스 배너(로테이션) */
+      else box = emailInviteBoxFor(lang);                           /* 수령 후 — 이메일 무료+친구 초대 배너 */
     }
     if (box) slot.appendChild(box);
   }
@@ -1893,7 +1985,7 @@
       inline: "📩 이메일 등록 → 이 책 1권 무료 · 🎁 친구에게 전하면 +1장, 친구 등록 시 +10권"
     },
     en: {
-      head: "🎁 How to get free book passes — start with ① the AI mission",
+      head: "🎁 How to get free book passes — start with ① the partner mission",
       aux: "Need more? — Recommend to a friend (+1 pass)",
       mailT: "📩 Enter your email — this book is free right now",
       mailS: "We send a free link to finish the book, and your passes stay safe in your account for good.",
@@ -1904,7 +1996,7 @@
       inline: "📩 Enter email → this book free · 🎁 Share → +1 each time, +10 when a friend signs up"
     },
     ja: {
-      head: "🎁 無料閲覧券の受け取り方 — まず① AIミッション",
+      head: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション",
       aux: "もっと必要なら — 友だちに紹介してみましょう（+1枚）",
       mailT: "📩 メールを登録するだけで、この本が今すぐ1冊無料",
       mailS: "最後まで読める無料リンクをすぐ送信。受け取った閲覧券はメールでずっと保管できます。",
@@ -1915,7 +2007,7 @@
       inline: "📩 メール登録 → この本1冊無料 · 🎁 友だちに送るたび＋1枚、友だち登録でさらに＋10冊"
     },
     zh: {
-      head: "🎁 獲得免費閱覽券的方法 — 先完成 ① AI 任務",
+      head: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務",
       aux: "還不夠嗎？— 推薦給朋友（+1 張）",
       mailT: "📩 只要填寫電子郵件，這本書現在就免費 1 本",
       mailS: "我們會立即寄送讀到最後的免費連結，領到的閱讀券也會永久保存在您的帳號。",
@@ -1943,11 +2035,11 @@
   var GATE_BLOCK_TXT = {
     ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기", play: "③ GAMEOK 놀이터",
           playT: "🎮 GAMEOK — 100% 무료 게임·퍼즐 놀이터", playS: "가입 없이 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
-    en: { free: "🎁 How to get free book passes — start with ① the AI mission", paid: "② Ad-free reading", play: "③ GAMEOK Playground",
+    en: { free: "🎁 How to get free book passes — start with ① the partner mission", paid: "② Ad-free reading", play: "③ GAMEOK Playground",
           playT: "🎮 GAMEOK — 100% free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
-    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① AIミッション", paid: "② 広告なしで読む", play: "③ GAMEOK ひろば",
+    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション", paid: "② 広告なしで読む", play: "③ GAMEOK ひろば",
           playT: "🎮 GAMEOK — 100% 無料ゲーム・パズル", playS: "登録なしで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
-    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① AI 任務", paid: "② 無廣告閱讀", play: "③ GAMEOK 遊樂場",
+    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務", paid: "② 無廣告閱讀", play: "③ GAMEOK 遊樂場",
           playT: "🎮 GAMEOK — 100% 免費遊戲·益智", playS: "免註冊：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" }
   };
 
@@ -2062,18 +2154,30 @@
   };
   /* 2026-12-20 — 잠금 창 3장 보너스 버튼 문구: ko=피클, en/ja/zh=GLOBAL_AI_OFFER 활성 시 해당 서비스 이름으로 자동 생성 */
   var GATE_OFFER_TPL = {
-    en: { btn: "✨ Free 20-second {N} sign-up → 3 free book passes (any title) →",
-          wait: "The {N} window has opened! Complete your free sign-up and return to this screen — 3 free book passes for any title will be added automatically (waiting…)",
-          ok: "{N} start confirmed! 3 free book passes (any title) added 🎉",
-          early: "Please finish signing up with {N} and come back" },
-    ja: { btn: "✨ {N}を20秒無料体験 → 好きな本の無料閲覧券3枚 →",
-          wait: "{N}のウィンドウが開きました！無料登録を完了してこの画面に戻ると、好きな本の無料閲覧券3枚が自動で付与されます（待機中…）",
-          ok: "{N}スタートを確認！好きな本の無料閲覧券3枚が付与されました 🎉",
-          early: "{N}の登録を済ませてからもう一度戻ってきてください" },
-    zh: { btn: "✨ 免費體驗 {N} 20 秒 → 任選 3 本書的免費閱讀券 →",
-          wait: "{N} 視窗已開啟！完成免費註冊後回到此畫面，任選 3 本書的免費閱讀券將自動發放（等待中…）",
-          ok: "已確認 {N} 開始！已自動發放任選 3 本書的免費閱讀券 🎉",
-          early: "請先完成 {N} 免費註冊再回到此頁" }
+    en: { btn: "✨ Open {N} (20 s) → 3 free book passes (any title) →",
+          wait: "The {N} page has opened! Stay 20 seconds and come back to this screen — 3 free book passes for any title will be added automatically (waiting…)",
+          ok: "{N} visit confirmed! 3 free book passes (any title) added 🎉",
+          early: "Please stay on {N} for 20 seconds, then come back" },
+    ja: { btn: "✨ {N}を20秒チェック → 好きな本の無料閲覧券3枚 →",
+          wait: "{N}のページが開きました！20秒たったらこの画面に戻ると、好きな本の無料閲覧券3枚が自動で付与されます（待機中…）",
+          ok: "{N}の確認が完了！好きな本の無料閲覧券3枚が付与されました 🎉",
+          early: "{N}のページを20秒見てからもう一度戻ってきてください" },
+    zh: { btn: "✨ 看 {N} 20 秒 → 任選 3 本書的免費閱讀券 →",
+          wait: "{N} 頁面已開啟！停留 20 秒後回到此畫面，任選 3 本書的免費閱讀券將自動發放（等待中…）",
+          ok: "已確認 {N}！已自動發放任選 3 本書的免費閱讀券 🎉",
+          early: "請在 {N} 停留 20 秒後再回到此頁" },
+    de: { btn: "✨ {N} 20 s ansehen → 3 Gratis-Buch-Pässe (beliebiger Titel) →",
+          wait: "Die {N}-Seite wurde geöffnet! 20 Sekunden bleiben und zu diesem Bildschirm zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben (warte…)",
+          ok: "{N}-Besuch bestätigt! 3 Gratis-Buch-Pässe (beliebiger Titel) gutgeschrieben 🎉",
+          early: "Bitte bleib 20 Sekunden auf {N} und komm dann zurück" },
+    fr: { btn: "✨ Voir {N} 20 s → 3 Pass Livre gratuits (n'importe quel titre) →",
+          wait: "La page {N} est ouverte ! Restez 20 secondes puis revenez sur cet écran — 3 Pass Livre seront ajoutés automatiquement (attente…)",
+          ok: "Visite de {N} confirmée ! 3 Pass Livre (n'importe quel titre) ajoutés 🎉",
+          early: "Restez 20 secondes sur {N} puis revenez" },
+    es: { btn: "✨ Ver {N} 20 s → 3 pases de libro gratis (cualquier título) →",
+          wait: "¡La página de {N} se ha abierto! Permanece 20 segundos y vuelve a esta pantalla — se añadirán automáticamente 3 pases de libro (esperando…)",
+          ok: "¡Visita a {N} confirmada! 3 pases de libro (cualquier título) añadidos 🎉",
+          early: "Permanece 20 segundos en {N} y luego vuelve" }
   };
   function gateOfferTxt(lang) {
     var cfg = offerCfg(lang);
@@ -2249,12 +2353,45 @@
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("[data-mz-pickle-link]") : null;
     if (!a) return;
+    /* 2026-12-22 — 해외 승인 제휴 링크 클릭 시 그 제휴(id)를 '선택·완료'로 기록 → 다음 방문엔 다른 제휴 우선 노출 */
+    if (a.getAttribute("data-mz-global-ai") === "1") {
+      try {
+        var oid = a.getAttribute("data-mz-offer-id") || "";
+        if (!oid) { var pc = offerPick(shareLang(), false); oid = pc && pc.id ? pc.id : ""; }
+        offerMarkDone(oid);
+      } catch (e1) {}
+    }
     if (a.getAttribute("data-mz-pickle-start") === "1") return;
     if (!pickleCanGrant3()) return;
     /* 잠금 창·인라인 잠금 안내의 피클 버튼 → 현재 책 해제(1권)+2장 저장, 페이지 상단·중간 배너 → 3장 전액 지급 */
     var inGate = !!(a.closest && a.closest("#mz-gate, .mz-gate-inline"));
     pickleAuxStart(inGate);
   }, true);
+  /* 2026-12-22 — "다른 미션 보기 ↻": 같은 언어 풀에서 다음 승인 제휴로 즉시 교체(배너·잠금창 모두) */
+  function rerenderOffers(lang) {
+    try {
+      var l = offerBaseLang(lang || shareLang());
+      [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); try { syncPicklePair(s); } catch (e) {} });
+      /* 인라인 잠금 안내(.mz-gate-inline)의 제휴 박스도 같은 제휴로 교체 */
+      [].forEach.call(document.querySelectorAll("[data-mz-global-ai-offer]"), function (b) {
+        if (b.closest && b.closest("[data-mz-pickle-slot]")) return;
+        var nb = pickleBoxFor(l);
+        if (nb && b.parentNode) {
+          if (b.className.indexOf("mz-pickle--inline") >= 0) nb.className += " mz-pickle--inline";
+          b.parentNode.replaceChild(nb, b);
+        }
+      });
+      try { if (document.getElementById("mz-gate")) fillGateDom(); } catch (e) {}
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-mz-offer-rotate]") : null;
+    if (!b) return;
+    if (e && e.preventDefault) e.preventDefault();
+    var l = b.getAttribute("data-mz-offer-lang") || shareLang();
+    try { offerPick(l, true); } catch (e0) {}
+    rerenderOffers(l);
+  }, false);
   function buildGateDom() {
     if (document.getElementById("mz-gate")) return;
     var g = document.createElement("div");
@@ -2381,9 +2518,19 @@
           gpa.setAttribute("data-mz-pickle-link", "1");
           gpa.setAttribute("data-mz-pickle-start", "1");
           if (!gocfg.pickle) gpa.setAttribute("data-mz-global-ai", "1");
+          gpa.setAttribute("data-mz-offer-id", gocfg.id || "");
           gpa.textContent = gpt.btn;
           gpa.addEventListener("click", function () { try { pickleAuxStart(true); } catch (e) {} });
           gpk.appendChild(gpa);
+          if (!gocfg.pickle && offerPoolFor(lang).length > 1) {
+            var gmore = document.createElement("button");
+            gmore.type = "button";
+            gmore.className = "mz-gate__offermore";
+            gmore.setAttribute("data-mz-offer-rotate", "1");
+            gmore.setAttribute("data-mz-offer-lang", lang);
+            gmore.textContent = OFFER_MORE_TXT[offerBaseLang(lang)] || OFFER_MORE_TXT.en;
+            gpk.appendChild(gmore);
+          }
         }
         var gph = document.createElement("p");
         gph.className = "mz-gate__picklehint";

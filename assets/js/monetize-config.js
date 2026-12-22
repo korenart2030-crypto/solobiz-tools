@@ -432,26 +432,125 @@ window.MONETIZE = {
     }
   },
 
-  /* ---------- 7b. 글로벌 고단가 AI 구독 제휴 (PartnerStack 승인 후 활성 · en/ja/zh 전용) ----------
-     · offer[lang] 이 { url, text, sub, cta, partner } 로 채워지면 그 언어 페이지 상단 배너가
-       한국어 피클 AI 배너와 완전히 같은 방식(새 창 → 무료 가입 완료 후 20초 이상 복귀 → 원하는 책 3장 보너스)으로 동작한다.
-       승인 전(비어 있음)에는 피클 배너 없이 '이메일 무료 등록 + 친구 초대(1+1)' 배너만 깔끔하게 표시된다.
-     · partners[] 에 url 이 채워지면 같은 배너 하단에 고단가 AI 제휴 링크(data-mz-global-ai)가 자동으로 붙는다. */
+  /* ---------- 7b. 해외 6개국(en/ja/zh/de/fr/es) 승인 제휴 미션 로테이션 풀 (2026-12-22) ----------
+     CJ Affiliate(CID 8162035 · Website PID: korenart.kr=101966186 · gameok.net=101966187) 에서
+     실제 승인(ACTIVE) 된 광고주만 넣는다. 현재 NordVPN(4837117 · Sale 40% · EPC $127.89) ·
+     Corel Corporation(998086 · Sale 5~10%) 2곳. (대기 중: NordPass·Rocket Languages·ExpertRating·
+     CuriosityStream·O'Reilly · Awin 5건 · Impact Kasamba/Keen — 승인되면 같은 형식으로 추가)
+     · 페이지/방문마다 풀에서 랜덤 1곳 노출(단일 제휴 고정 금지 — 이미 가입한 방문자는 수수료 0원)
+     · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 기록해 다음 방문엔 미가입 제휴 우선 노출
+     · "다른 미션 보기 ↻" 버튼 → 같은 언어 풀에서 즉시 교체
+     · URL 의 {PID} 는 사이트별 CJ Website property 번호로 치환된다 (korenart.kr / gameok.net).
+     · 20초 체류 후 복귀 → 원하는 책 무료 열람권 3장 (피클과 같은 엔진)
+     · offer[lang] 은 풀을 못 읽는 구버전 스크립트용 폴백(풀 첫 항목과 동일). */
   globalAI: {
+    pid: { korenart: "101966186", gameok: "101966187" },
+    pool: {
+      en: [
+        { id: "nordvpn", partner: "NordVPN", url: "https://www.kqzyfj.com/click-{PID}-13756265",
+          text: "NordVPN — 40% off VPN deal", sub: "Fast, private browsing · 30-day money-back guarantee",
+          cta: "✨ Open NordVPN (20 s) → 3 free book passes",
+          hint: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically.",
+          mTitle: "Open {partner} for 20 seconds → 3 free book passes",
+          mDesc: "Open {partner} in a new tab, stay 20 seconds, then come back to this page — 3 free book passes for any title are added automatically.",
+          mBtn: "✨ Open {partner} → 3 free book passes" },
+        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
+          text: "CorelDRAW Graphics Suite 2026", sub: "Pro graphic design for Windows, Mac & Web",
+          cta: "✨ Open CorelDRAW (20 s) → 3 free book passes",
+          hint: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically.",
+          mTitle: "Open {partner} for 20 seconds → 3 free book passes",
+          mDesc: "Open {partner} in a new tab, stay 20 seconds, then come back to this page — 3 free book passes for any title are added automatically.",
+          mBtn: "✨ Open {partner} → 3 free book passes" }
+      ],
+      ja: [
+        { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2633",
+          text: "NordVPN — 40% OFF VPN キャンペーン", sub: "高速・安全なVPN · 30日間返金保証",
+          cta: "✨ NordVPNを20秒チェック → 無料閲覧券3枚",
+          hint: "新しいタブで開いて20秒たったらこのページに戻るだけで、好きな本3冊の無料閲覧券が自動付与されます。",
+          mTitle: "{partner} を20秒チェック → 無料閲覧券3枚",
+          mDesc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
+          mBtn: "✨ {partner} を20秒チェック → 無料閲覧券3枚" },
+        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
+          text: "CorelDRAW Graphics Suite 2026", sub: "Windows・Mac・Web対応のグラフィックデザインソフト",
+          cta: "✨ CorelDRAWを20秒チェック → 無料閲覧券3枚",
+          hint: "新しいタブで開いて20秒たったらこのページに戻るだけで、好きな本3冊の無料閲覧券が自動付与されます。",
+          mTitle: "{partner} を20秒チェック → 無料閲覧券3枚",
+          mDesc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本3冊の無料閲覧券が自動で付与されます。",
+          mBtn: "✨ {partner} を20秒チェック → 無料閲覧券3枚" }
+      ],
+      zh: [
+        { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664",
+          text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證",
+          cta: "✨ 看 NordVPN 20 秒 → 免費閱覽券 3 張",
+          hint: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          mTitle: "看 {partner} 20 秒 → 免費閱覽券 3 張",
+          mDesc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          mBtn: "✨ 看 {partner} 20 秒 → 免費閱覽券 3 張" },
+        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
+          text: "CorelDRAW Graphics Suite 2026", sub: "支援 Windows、Mac 與 Web 的專業繪圖設計軟體",
+          cta: "✨ 看 CorelDRAW 20 秒 → 免費閱覽券 3 張",
+          hint: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          mTitle: "看 {partner} 20 秒 → 免費閱覽券 3 張",
+          mDesc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
+          mBtn: "✨ 看 {partner} 20 秒 → 免費閱覽券 3 張" }
+      ],
+      de: [
+        { id: "nordvpn", partner: "NordVPN", url: "https://www.tkqlhce.com/click-{PID}-13481868",
+          text: "NordVPN — 40 % VPN-Angebot", sub: "Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie",
+          cta: "✨ NordVPN 20 s ansehen → 3 Gratis-Buch-Pässe",
+          hint: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
+          mTitle: "{partner} 20 Sekunden ansehen → 3 Gratis-Buch-Pässe",
+          mDesc: "{partner} in neuem Tab öffnen, 20 Sekunden bleiben und zu dieser Seite zurückkehren — 3 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
+          mBtn: "✨ {partner} ansehen → 3 Gratis-Buch-Pässe" },
+        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254474",
+          text: "CorelDRAW Graphics Suite 2026", sub: "Professionelle Grafiksoftware für Windows, Mac & Web",
+          cta: "✨ CorelDRAW 20 s ansehen → 3 Gratis-Buch-Pässe",
+          hint: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
+          mTitle: "{partner} 20 Sekunden ansehen → 3 Gratis-Buch-Pässe",
+          mDesc: "{partner} in neuem Tab öffnen, 20 Sekunden bleiben und zu dieser Seite zurückkehren — 3 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
+          mBtn: "✨ {partner} ansehen → 3 Gratis-Buch-Pässe" }
+      ],
+      fr: [
+        { id: "nordvpn", partner: "NordVPN", url: "https://www.tkqlhce.com/click-{PID}-12814529",
+          text: "NordVPN — 40 % de réduction VPN", sub: "Navigation rapide et sécurisée · garantie 30 jours",
+          cta: "✨ Voir NordVPN 20 s → 3 Pass Livre gratuits",
+          hint: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement.",
+          mTitle: "Voir {partner} 20 secondes → 3 Pass Livre gratuits",
+          mDesc: "Ouvrez {partner} dans un nouvel onglet, restez 20 secondes puis revenez sur cette page — 3 Pass Livre pour n'importe quel titre sont ajoutés automatiquement.",
+          mBtn: "✨ Voir {partner} → 3 Pass Livre gratuits" },
+        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
+          text: "CorelDRAW Graphics Suite 2026", sub: "Logiciel de design professionnel pour Windows, Mac et Web",
+          cta: "✨ Voir CorelDRAW 20 s → 3 Pass Livre gratuits",
+          hint: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement.",
+          mTitle: "Voir {partner} 20 secondes → 3 Pass Livre gratuits",
+          mDesc: "Ouvrez {partner} dans un nouvel onglet, restez 20 secondes puis revenez sur cette page — 3 Pass Livre pour n'importe quel titre sont ajoutés automatiquement.",
+          mBtn: "✨ Voir {partner} → 3 Pass Livre gratuits" }
+      ],
+      es: [
+        { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349",
+          text: "NordVPN — 40 % de descuento en VPN", sub: "Navegación rápida y segura · garantía de 30 días",
+          cta: "✨ Ver NordVPN 20 s → 3 pases de libro gratis",
+          hint: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente.",
+          mTitle: "Ver {partner} 20 segundos → 3 pases de libro gratis",
+          mDesc: "Abre {partner} en una pestaña nueva, espera 20 segundos y vuelve a esta página — se añaden automáticamente 3 pases de libro para cualquier título.",
+          mBtn: "✨ Ver {partner} → 3 pases de libro gratis" },
+        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
+          text: "CorelDRAW Graphics Suite 2026", sub: "Software de diseño profesional para Windows, Mac y Web",
+          cta: "✨ Ver CorelDRAW 20 s → 3 pases de libro gratis",
+          hint: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente.",
+          mTitle: "Ver {partner} 20 segundos → 3 pases de libro gratis",
+          mDesc: "Abre {partner} en una pestaña nueva, espera 20 segundos y vuelve a esta página — se añaden automáticamente 3 pases de libro para cualquier título.",
+          mBtn: "✨ Ver {partner} → 3 pases de libro gratis" }
+      ]
+    },
     offer: {
-      /* 2026-12-21 — 고단가 미션(글로벌 AI 20초 무료 체험 → 무료 열람권 3장): /play/ 의 aiGate 와 같은 Perplexity 무료 체험 */
-      en: { partner: "Perplexity", url: "https://www.perplexity.ai/",
-            text: "Free AI assistant — Perplexity", sub: "Try it free for 20 seconds → 3 free book passes",
-            cta: "✨ Try Perplexity free (20 s) → 3 free book passes",
-            hint: "Complete your free sign-up in the new window and return — 3 free book passes are added automatically" },
-      ja: { partner: "Perplexity", url: "https://www.perplexity.ai/",
-            text: "無料AIアシスタント — Perplexity", sub: "20秒の無料体験で無料閲覧券3枚",
-            cta: "✨ Perplexityを20秒無料体験 → 閲覧券3枚",
-            hint: "新しい窓で無料登録を完了して戻ると、3冊の無料閲覧券が自動付与されます" },
-      zh: { partner: "Perplexity", url: "https://www.perplexity.ai/",
-            text: "免費 AI 助手 — Perplexity", sub: "免費體驗 20 秒，送 3 張免費閱覽券",
-            cta: "✨ 免費體驗 Perplexity 20 秒 → 送 3 張閱覽券",
-            hint: "在新視窗完成免費註冊並返回，即自動發放 3 本免費閱讀券" }
+      /* 폴백(구버전 스크립트 호환) — 풀 첫 항목과 동일 */
+      en: { partner: "NordVPN", url: "https://www.kqzyfj.com/click-101966186-13756265", text: "NordVPN — 40% off VPN deal", sub: "Fast, private browsing · 30-day money-back guarantee", cta: "✨ Open NordVPN (20 s) → 3 free book passes", hint: "Open in a new tab, stay 20 seconds and come back — 3 free book passes are added automatically." },
+      ja: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2633", text: "NordVPN — 40% OFF VPN キャンペーン", sub: "高速・安全なVPN · 30日間返金保証", cta: "✨ NordVPNを20秒チェック → 無料閲覧券3枚", hint: "新しいタブで開いて20秒たったらこのページに戻るだけで、好きな本3冊の無料閲覧券が自動付与されます。" },
+      zh: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664", text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證", cta: "✨ 看 NordVPN 20 秒 → 免費閱覽券 3 張", hint: "在新分頁開啟並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。" },
+      de: { partner: "NordVPN", url: "https://www.tkqlhce.com/click-101966186-13481868", text: "NordVPN — 40 % VPN-Angebot", sub: "Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie", cta: "✨ NordVPN 20 s ansehen → 3 Gratis-Buch-Pässe", hint: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 3 Gratis-Buch-Pässe werden automatisch gutgeschrieben." },
+      fr: { partner: "NordVPN", url: "https://www.tkqlhce.com/click-101966186-12814529", text: "NordVPN — 40 % de réduction VPN", sub: "Navigation rapide et sécurisée · garantie 30 jours", cta: "✨ Voir NordVPN 20 s → 3 Pass Livre gratuits", hint: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 3 Pass Livre sont ajoutés automatiquement." },
+      es: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349", text: "NordVPN — 40 % de descuento en VPN", sub: "Navegación rápida y segura · garantía de 30 días", cta: "✨ Ver NordVPN 20 s → 3 pases de libro gratis", hint: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 3 pases de libro automáticamente." }
     },
     partners: [
       /* 예: { label: "ElevenLabs", url: "", note: "AI voice · free plan" }, { label: "Kit", url: "", note: "newsletter" } */
