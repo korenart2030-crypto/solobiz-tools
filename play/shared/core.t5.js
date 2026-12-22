@@ -638,9 +638,12 @@
     function refreshUI() { var els = document.querySelectorAll('[data-kp-stat]'); for (var i = 0; i < els.length; i++) setEl(els[i]); }
     function box(g, s0) {
       var b = KP.h('b', { class: 'resultstats__v', 'data-kp-stat': g, 'data-kp-stat-stage': String(s0 + 1), 'data-kp-stat-mode': 'result', text: resultText(g, s0) });
-      return KP.h('div', { class: 'resultstats', 'data-kp-statbox': '1' }, [
-        KP.h('small', { class: 'resultstats__t', text: KP.t('statResultTitle') }), b
-      ]);
+      var kids = [KP.h('small', { class: 'resultstats__t', text: KP.t('statResultTitle') }), b];
+      try {
+        var tg = KP.targetWin.tierOf(g, s0);
+        kids.push(KP.h('small', { class: 'resultstats__target', 'data-result-target': String(KP.targetWin.pct(tg)), text: KP.targetWin.resultText(tg) }));
+      } catch (eTW2) {}
+      return KP.h('div', { class: 'resultstats', 'data-kp-statbox': '1' }, kids);
     }
     return { load: load, record: record, get: get, text: text, shortText: shortText, resultText: resultText, refresh: refreshUI, box: box };
   })();
@@ -1597,7 +1600,7 @@
     /* 선택한 급수 + [게임 입장] */
     var picked = KP.stageName(detail.id, detail.stage) || KP.stageLabel(detail.id, detail.stage) || '';
     body.appendChild(KP.h('div', { class: 'gd-enterbar', 'data-gd-enterbar': '1' }, [
-      KP.h('div', { class: 'gd-picked' }, [KP.h('small', { text: KP.u('picked') }), KP.h('b', { id: 'gd-picked-label', 'data-gd-picked': '1', text: picked })]),
+      KP.h('div', { class: 'gd-picked' }, [KP.h('small', { text: KP.u('picked') }), KP.h('b', { id: 'gd-picked-label', 'data-gd-picked': '1', text: picked }), KP.h('span', { class: 'gd-picked__win', 'data-gd-targetwin': '1', 'data-target-win': String(KP.targetWin.pctForGame(detail.id, detail.stage)), text: KP.targetWin.shortText(KP.targetWin.tierOf(detail.id, detail.stage)), title: KP.targetWin.noteText() })]),
       KP.h('button', { class: 'btn btn--primary gd-enterbtn', type: 'button', 'data-gd-enter': '1', onclick: enterFromDetail }, KP.u('entry'))
     ]));
     try { if (KP.stats && KP.stats.refresh) KP.stats.refresh(); } catch (e) {}
@@ -1722,6 +1725,44 @@
     var st = m.stages[idx]; return st.label + (st.sub ? ' · ' + st.sub : '');
   };
 
+  /* ---------- 2026-12-23 AI 설계 목표 승률 (5단계 투명 표시) ----------
+     실제 사용자 통계가 아닌 난이도 설계 목표치 — 입문 90% · 초급 70% · 중급 45% · 고급 20% · 최고 난이도 5%.
+     실제 기록(도전/성공/실패)은 KP.stats 가 그대로 factual 하게 표시하고, 이 값은 「목표 승률」이라고 명시한다. */
+  KP.targetWin = (function () {
+    var PCT = [90, 70, 45, 20, 5];
+    var TWIN = {
+      ko: { pill: '🎯 목표 승률 ≈ {p}%', short: '🎯 목표 승률 ≈ {p}%', note: '※ 실제 사용자 통계가 아닌 AI 설계 목표 승률입니다', result: '🎯 AI 설계 목표 승률 ≈ {p}%' },
+      en: { pill: '🎯 Target win rate ≈ {p}%', short: '🎯 Target win rate ≈ {p}%', note: '※ AI design-target win rate (not live user stats)', result: '🎯 AI design-target win rate ≈ {p}%' },
+      ja: { pill: '🎯 目標勝率 約{p}%', short: '🎯 目標勝率 約{p}%', note: '※ 実際のユーザー統計ではなくAI設計の目標勝率です', result: '🎯 AI設計の目標勝率 約{p}%' },
+      zh: { pill: '🎯 目標勝率 約 {p}%', short: '🎯 目標勝率 約 {p}%', note: '※ 非實際玩家統計，為 AI 難度設計的目標勝率', result: '🎯 AI 設計目標勝率 約 {p}%' },
+      de: { pill: '🎯 Ziel-Siegquote ≈ {p} %', short: '🎯 Ziel-Siegquote ≈ {p} %', note: '※ KI-Design-Ziel-Siegquote – keine echte Spielerstatistik', result: '🎯 KI-Design-Ziel-Siegquote ≈ {p} %' },
+      fr: { pill: '🎯 Taux cible ≈ {p} %', short: '🎯 Taux cible ≈ {p} %', note: '※ Taux de victoire cible conçu par l’IA – pas de statistiques réelles', result: '🎯 Taux de victoire cible IA ≈ {p} %' },
+      es: { pill: '🎯 Tasa objetivo ≈ {p} %', short: '🎯 Tasa objetivo ≈ {p} %', note: '※ Tasa de victoria objetivo diseñada por la IA, no estadísticas reales', result: '🎯 Tasa de victoria objetivo IA ≈ {p} %' }
+    };
+    function d() { return TWIN[String(KP.lang || 'ko').toLowerCase()] || TWIN.ko; }
+    function fill(s, p) { return String(s).split('{p}').join(String(p)); }
+    function pct(g) { g = Number(g); return (g >= 0 && g <= 4) ? PCT[g] : PCT[0]; }
+    function tierOf(gameId, idx) {
+      try {
+        var m = KP.stageMeta && KP.stageMeta(gameId);
+        var st = m && m.stages && m.stages[idx];
+        if (st && st.g != null) return Number(st.g) || 0;
+      } catch (e) {}
+      idx = Number(idx) || 0;
+      return idx <= 2 ? 0 : (idx <= 4 ? 1 : (idx <= 6 ? 2 : (idx <= 8 ? 3 : 4)));
+    }
+    function pctForGame(gameId, idx) { return pct(tierOf(gameId, idx)); }
+    return {
+      PCT: PCT, pct: pct, tierOf: tierOf, pctForGame: pctForGame,
+      pillText: function (g) { return fill(d().pill, pct(g)); },
+      shortText: function (g) { return fill(d().short, pct(g)); },
+      noteText: function () { return d().note; },
+      resultText: function (g) { return fill(d().result, pct(g)); },
+      pill: function (g, cls) { return KP.h('span', { class: 'twinpill' + (cls ? ' ' + cls : ''), 'data-target-win': String(pct(g)), text: fill(d().pill, pct(g)) }); },
+      note: function () { return KP.h('p', { class: 'twinnote stagetable__note', 'data-target-note': '1', text: d().note }); }
+    };
+  })();
+
   /* 난이도 그룹 테이블(초급·중급·고급·최고난도) + 단계별 실시간 도전/성공/실패 카운터 */
   KP.stageTable = function (gameId, curStage, onPick, clearedMax, opts) {
     var meta = KP.stageMeta(gameId);
@@ -1740,9 +1781,11 @@
       KP.h('span', { class: 'stagetable__cur', 'data-stage-current': '1', text: cur.label + (cur.sub ? ' · ' + cur.sub : '') }),
       toggle
     ]));
+    /* 2026-12-23 AI 설계 목표 승률 안내(실제 사용자 통계 아님) + 5개 난이도 라벨 옆 목표 승률 배지 */
+    try { host.appendChild(KP.targetWin.note()); } catch (eTW) {}
     meta.groups.forEach(function (g, gi) {
       var grp = KP.h('div', { class: 'stgroup', 'data-group': String(gi) });
-      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, [KP.h('b', { text: g.label }), KP.h('small', { text: g.sub }), (KP.tickets ? KP.tickets.groupChip(gameId, gi) : null)].filter(Boolean)));
+      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, [KP.h('b', { text: g.label }), KP.targetWin.pill(gi), KP.h('small', { text: g.sub }), (KP.tickets ? KP.tickets.groupChip(gameId, gi) : null)].filter(Boolean)));
       var cells = KP.h('div', { class: 'stgroup__cells' });
       meta.stages.forEach(function (st, idx) {
         if (st.g !== gi) return;
@@ -1804,6 +1847,15 @@
     var ctrls = box.querySelector('.ctrls');
     var cb = KP.h('button', { class: 'btn btn--ghost result__close', type: 'button', 'data-result-close': '2', onclick: close }, '✕ ' + label);
     if (ctrls) ctrls.appendChild(cb); else box.appendChild(cb);
+    /* 2026-12-23 실제 리뷰 수집 — 게임이 끝난 결과 모달 아래에 한 줄 리뷰 프롬프트(✕·하단 닫기·다시 하기 버튼은 그대로, 위에 겹치지 않게 맨 아래에 붙인다) */
+    try {
+      var rgid = (KP.cur && KP.cur.id) || (detail && detail.id);
+      if (rgid && KP.reviews && typeof KP.reviews.quick === 'function' && !box.querySelector('[data-rvquick]')) {
+        var rslug = 'gameok-' + (GAME_SLUG[rgid] || rgid);
+        var rq = KP.reviews.quick({ slug: rslug, lang: KP.lang });
+        if (rq && rq.nodeType) box.appendChild(rq);
+      }
+    } catch (eRQ) {}
     /* 3) 어두운 배경 클릭·Escape */
     setTimeout(function () {
       if (!box.parentNode) return;
@@ -2172,15 +2224,17 @@
       var sm = KP.stageMeta(id);
       if (sm && sm.groups && sm.groups.length) {
         var gl = KP.h('div', { class: 'rulesheet__levels' });
-        sm.groups.forEach(function (gr) {
+        sm.groups.forEach(function (gr, gi) {
           gl.appendChild(KP.h('span', { class: 'rulesheet__lvl' }, [
             KP.h('b', { text: gr.label }),
-            gr.sub ? KP.h('small', { text: gr.sub }) : null
+            gr.sub ? KP.h('small', { text: gr.sub }) : null,
+            KP.h('small', { class: 'rulesheet__lvlwin', 'data-target-win': String(KP.targetWin.pct(gi)), text: KP.targetWin.shortText(gi) })
           ]));
         });
         box.appendChild(KP.h('div', { class: 'rulesheet__lvwrap' }, [
           KP.h('b', { text: '🏅 ' + L.sheetLevels }),
-          gl
+          gl,
+          KP.targetWin.note()
         ]));
       }
       box.appendChild(KP.h('p', { class: 'rulesheet__note', text: L.sheetNote }));

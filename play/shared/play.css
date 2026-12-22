@@ -3429,3 +3429,36 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
 .rulesheet__note{margin:10px 0 12px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.45}
 .rulesheet__foot{display:flex;gap:8px;flex-wrap:wrap}
 .rulesheet__foot .btn{flex:1 1 140px}
+
+/* ============================================================================
+   2026-12-23 AI 설계 목표 승률(5단계 투명 배지·안내문) + 결과 모달 한 줄 리뷰 프롬프트
+   · 실제 사용자 통계(factual)와 시각적으로 분리된 «목표» 배지 — 가짜 숫자·이름 0
+   ============================================================================ */
+.twinpill{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;font-weight:900;color:#0B5A45;background:#E6F7EF;border:1.5px solid #9FD9BF;border-radius:999px;padding:1px 7px;line-height:1.55;white-space:nowrap;letter-spacing:-.01em}
+.twinnote{display:block;font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.4;margin:0 0 6px;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.stagetable__note{margin:-1px 0 6px}
+.gd-picked__win{display:inline-block;align-self:flex-start;margin-top:2px;font-size:12.5px;font-weight:900;color:#0B5A45;background:#D9F5EA;border:1.5px solid #9FD9BF;border-radius:999px;padding:1px 7px;line-height:1.55;white-space:nowrap}
+.resultstats__target{display:block;font-size:13px;font-weight:900;color:var(--forest);margin-top:2px;letter-spacing:-.01em}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .resultstats__target{color:var(--gold2)}}
+:root[data-theme="dark"] .resultstats__target{color:var(--gold2)}
+.rulesheet__lvlwin{color:#0B5A45 !important;font-weight:900 !important}
+.rulesheet__lvwrap .twinnote{margin:6px 0 0}
+
+.rvquick{display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:center;margin:10px 0 2px;padding:9px 10px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft)}
+.rvquick__title{font-size:14.5px;font-weight:900;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.rvquick__sum{font-size:13px;font-weight:800;line-height:1.4;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.rvquick__sum.is-empty{color:#8A5A00}
+.rvquick__stars{display:flex;justify-content:center;gap:2px}
+.rvqstar{min-width:40px;min-height:40px;border:0;background:transparent;font-size:27px;line-height:1;color:#CDBFA3;cursor:pointer;padding:0}
+.rvqstar.is-on{color:#E0A526}
+.rvquick__row{display:flex;gap:6px;align-items:stretch}
+.rvquick__text{flex:1 1 auto;min-width:0;min-height:40px;padding:6px 9px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.rvquick__send{flex:0 0 auto;min-height:40px;font-size:14.5px;padding:4px 10px;white-space:nowrap}
+.rvquick__msg{font-size:13px;font-weight:800;line-height:1.35}
+.rvquick__msg:empty{display:none}
+.rvquick__msg--ok{color:var(--ok)}
+.rvquick__msg--err{color:var(--warn)}
+#gameview .result .rvquick{margin:8px 0 2px;padding:7px 8px 6px;gap:4px}
+#gameview .result .rvquick__title{font-size:13.5px}
+#gameview .result .rvqstar{min-height:38px;font-size:25px}
+#gameview .result .rvquick__send{min-height:38px;font-size:13.5px;padding:3px 8px}
