@@ -497,8 +497,11 @@
     S.inited = true;
 
     if (cfg.autoMount !== false) {
-      if (document.body) mountBar();
-      else document.addEventListener('DOMContentLoaded', mountBar);
+      /* 2026-12-22 — 통합 마스터 프레임이 구독 바·3탭을 대신 그린다 */
+      if (!window.KORENART_MASTER_FRAME) {
+        if (document.body) mountBar();
+        else document.addEventListener('DOMContentLoaded', mountBar);
+      }
     }
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && S.modalEl && S.modalEl.parentNode) closeModal();

@@ -50,12 +50,14 @@
       else if (tz === "Asia/Taipei" || tz === "Asia/Hong_Kong") target = "zh";
     }
     if (!target) target = "en";
-    /* 2026-12-22 — 홈 화면 앱 '앱 시작 화면 설정' 준수: 📚 책·웹툰 먼저(store) 또는 🎮 게임·운세 먼저(play) */
+    /* 2026-12-22 — 홈 화면 앱 '앱 시작 화면 설정' 준수: 📚 책·웹툰(store) · 🎮 게임(play) · 🔮 사주·운세(fortune) — URL ?start= 로 도메인 간 값 동기화 */
+    try { var sp0 = (new URLSearchParams(loc.search)).get("start"); if (sp0 === "store" || sp0 === "play" || sp0 === "fortune") localStorage.setItem("korenart_start_screen_v1", sp0); } catch (e) {}
     var home = "store";
-    try { var hs = localStorage.getItem("korenart_start_screen_v1"); if (hs === "play" || hs === "store") home = hs; } catch (e) {}
-    var keepApp = /(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(loc.search) ? "?app=1" : "";
-    if (home === "play") loc.replace("/play/" + target + "/" + keepApp);
-    else loc.replace("/store/" + target + "/" + keepApp);
+    try { var hs = localStorage.getItem("korenart_start_screen_v1"); if (hs === "play" || hs === "store" || hs === "fortune") home = hs; } catch (e) {}
+    var inApp = /(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(loc.search);
+    if (home === "fortune") loc.replace("https://gameok.net/fortune/" + target + "/" + (inApp ? "?app=1&start=fortune" : "?start=fortune"));
+    else if (home === "play") loc.replace("/play/" + target + "/" + (inApp ? "?app=1&start=play" : ""));
+    else loc.replace("/store/" + target + "/" + (inApp ? "?app=1&start=store" : ""));
   } catch (e) {}
 })();
 </script>
