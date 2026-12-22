@@ -11,7 +11,7 @@ var CORE = [
   '/store/assets/css/master-frame.css?v=20261222ub1',
   '/store/assets/js/master-frame.js?v=20261222ub1',
   '/__app-start-sync.html',
-  '/store/assets/js/sub-modal.js?v=20261222ub1',
+  '/store/assets/js/sub-modal.ub1.js?v=20261222ub1',
   '/store/assets/data/checkout-links.json',
   '/assets/data/single-products.json'
 ];
