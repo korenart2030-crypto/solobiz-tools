@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var ROUNDS = [3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6];
   var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
   var STAGES = [];
@@ -177,9 +179,10 @@
         paint();
       }
       function finishRound(myE, aiE) {
-        if (myE.score > aiE.score) { me++; KP.v6.setMsg(msg, myE.name + ' — ' + KP.t('v6_meWin')); KP.v6.sfx('win'); }
-        else if (myE.score < aiE.score) { ai++; KP.v6.setMsg(msg, aiE.name + ' — ' + KP.t('v6_aiWin'), true); KP.v6.sfx('lose'); }
-        else { KP.v6.setMsg(msg, KP.t('v6_draw')); }
+        var handTx = myE.name + ' vs ' + aiE.name;
+        if (myE.score > aiE.score) { me++; KP.v6.setMsg(msg, myE.name + ' — ' + KP.t('v6_meWin')); KP.v6.sfx('win'); vc('me', myE.cat >= 4 ? 'hand' : 'win', '', { ms: 1450, sub: handTx, text: myE.cat >= 4 ? myE.name : undefined }); }
+        else if (myE.score < aiE.score) { ai++; KP.v6.setMsg(msg, aiE.name + ' — ' + KP.t('v6_aiWin'), true); KP.v6.sfx('lose'); vc('opp', 'lose', '', { ms: 1450, sub: handTx }); }
+        else { KP.v6.setMsg(msg, KP.t('v6_draw')); vc('me', 'draw', '', { ms: 1300, sub: handTx }); }
         chip.textContent = KP.t('pk_chip', { me: me, ai: ai });
         round++;
         var needMore = round < cfg.rounds || (me === ai && round >= cfg.rounds);
@@ -215,9 +218,11 @@
         if (me >= ai) {
           KP.v6.win(holder, ctx, { title: KP.t('pk_win'), subKey: 'pk_winSub', vars: { me: me, ai: ai }, speak: KP.t('pk_win') });
           status.textContent = KP.t('pk_win');
+          vc('me', 'win', '', { ms: 1500, sub: me + ' : ' + ai });
         } else {
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'pk_loseSub', vars: { me: me, ai: ai } });
           status.textContent = KP.t('v6_loseTitle');
+          vc('opp', 'lose', '', { ms: 1500, sub: me + ' : ' + ai });
         }
         KP.logic.poker5.live = { me: me, ai: ai };
       }

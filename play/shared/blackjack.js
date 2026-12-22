@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/딜러=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var HANDS = [4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7];
   var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
   var STAGES = [];
@@ -71,7 +73,7 @@
         KP.v6.setMsg(msg, '');
         status.textContent = KP.t('bj_status', { s: total(myCards) });
         paint();
-        if (total(myCards) === 21) setTimeout(function () { stand(); }, 450);
+        if (total(myCards) === 21) { vc('me', 'blackjack', '', { ms: 1350 }); setTimeout(function () { stand(); }, 450); }
       }
       function hit() {
         if (phase !== 'player' || over) return;
@@ -83,8 +85,9 @@
         if (t > 21) {
           phase = 'done';
           KP.v6.setMsg(msg, KP.t('bj_bust', { s: t }), true);
+          vc('me', 'bust', ' ' + t, { ms: 1400 });
           setTimeout(function () { settle(false, 'bust'); }, 700);
-        } else if (t === 21) { setTimeout(function () { stand(); }, 400); }
+        } else if (t === 21) { vc('me', 'blackjack', '', { ms: 1200 }); setTimeout(function () { stand(); }, 400); }
       }
       function stand() {
         if (phase !== 'player' || over) return;
@@ -98,6 +101,7 @@
         if (lv >= 7 && total(dealerCards) <= 16) dealerCards.push(draw());
         KP.v6.sfx('card'); paint();
         var pt = total(myCards), dt = total(dealerCards);
+        if (dt > 21) vc('opp', 'bust', ' ' + dt, { ms: 1250 });
         var win = (dt > 21) || (pt > dt);
         var tieGame = pt === dt;
         setTimeout(function () {
@@ -108,9 +112,10 @@
       }
       function settle(result, bust) {
         if (over) return;
-        if (result === true) { me++; if (!bust) { KP.v6.sfx('win'); } }
-        else if (result === false) { ai++; KP.v6.sfx('lose'); }
-        else { /* draw */ }
+        var ptS = total(myCards), dtS = total(dealerCards), scoreTx = ptS + ' : ' + dtS;
+        if (result === true) { me++; if (!bust) { KP.v6.sfx('win'); vc('me', 'win', '', { ms: 1400, sub: scoreTx }); } }
+        else if (result === false) { ai++; KP.v6.sfx('lose'); if (!bust) vc('opp', 'lose', '', { ms: 1400, sub: scoreTx }); }
+        else { vc('me', 'draw', '', { ms: 1300, sub: scoreTx }); }
         chip.textContent = KP.t('bj_chip', { me: me, ai: ai });
         handNo++;
         var needMore = handNo < cfg.hands || (me === ai && handNo >= cfg.hands);
@@ -122,9 +127,11 @@
         if (me >= ai) {
           status.textContent = KP.t('bj_win');
           KP.v6.win(holder, ctx, { title: KP.t('bj_win'), subKey: 'bj_winSub', vars: { me: me, ai: ai }, speak: KP.t('bj_win') });
+          vc('me', 'win', '', { ms: 1500, sub: me + ' : ' + ai });
         } else {
           status.textContent = KP.t('v6_loseTitle');
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bj_loseSub', vars: { me: me, ai: ai } });
+          vc('opp', 'lose', '', { ms: 1500, sub: me + ' : ' + ai });
         }
         KP.logic.blackjack.live = { me: me, ai: ai };
       }

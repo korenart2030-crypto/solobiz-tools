@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
   var STAGES = [];
   for (var i = 0; i < 16; i++) STAGES.push({ n: 6, lv: AI_LV[i] });
@@ -100,18 +102,22 @@
       }
       function click(idx) {
         if (over || busy || passShown) return;
-        if (b[idx] !== 0 || !flips(b, 1, idx).length) { KP.v6.sfx('click'); return; }
+        var nf = flips(b, 1, idx).length;
+        if (b[idx] !== 0 || !nf) { KP.v6.sfx('click'); return; }
         hintCell = -1;
         b = apply(b, 1, idx); KP.v6.sfx('stone'); paint();
+        vc('me', 'flip', nf > 1 ? ' ×' + nf : '', { ms: 1200 });
         if (legal(b, 2).length) { busy = true; status.textContent = KP.t('rx_aiTurn'); setTimeout(aiFn, 380); }
-        else if (legal(b, 1).length) { KP.v6.setMsg(msg, KP.t('oth_pass') || ''); paint(); }
+        else if (legal(b, 1).length) { KP.v6.setMsg(msg, KP.t('oth_pass') || ''); vc('opp', 'pass', '', { ms: 1200 }); paint(); }
         else finish();
       }
       function aiFn() {
         if (over) return;
         var pick = aiPick(b, 2, lv);
+        var nf2 = pick >= 0 ? flips(b, 2, pick).length : 0;
         if (pick >= 0) { b = apply(b, 2, pick); KP.v6.sfx('stone'); }
         paint();
+        if (nf2 > 0) vc('opp', 'flip', nf2 > 1 ? ' ×' + nf2 : '', { ms: 1200 });
         busy = false;
         stepTurn();
       }
@@ -120,12 +126,14 @@
         if (over) return;
         if (legal(b, 1).length) { status.textContent = KP.t('rx_turn'); paint(); return; }
         if (legal(b, 2).length) {
-          passShown = true; status.textContent = KP.t('rx_aiTurn'); paint();
+          passShown = true; status.textContent = KP.t('rx_aiTurn'); vc('me', 'pass', '', { ms: 1200 }); paint();
           setTimeout(function () {
             if (over) return;
             var p2 = aiPick(b, 2, lv);
+            var nfP = p2 >= 0 ? flips(b, 2, p2).length : 0;
             if (p2 >= 0) b = apply(b, 2, p2);
             passShown = false; paint();
+            if (nfP > 0) vc('opp', 'flip', nfP > 1 ? ' ×' + nfP : '', { ms: 1200 });
             stepTurn();
           }, 500);
           return;
@@ -138,12 +146,15 @@
         if (sb > sw) {
           status.textContent = KP.t('rx_win');
           KP.v6.win(holder, ctx, { title: KP.t('rx_win'), subKey: 'rx_winSub', vars: { b: sb, w: sw }, speak: KP.t('rx_win') });
+          vc('me', 'win', '', { ms: 1500, sub: KP.t('rx_chip', { b: sb, w: sw }) });
         } else if (sb === sw) {
           status.textContent = KP.t('drawTitle');
           holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
+          vc('me', 'draw', '', { ms: 1400, sub: KP.t('rx_chip', { b: sb, w: sw }) });
         } else {
           status.textContent = KP.t('v6_loseTitle');
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'rx_loseSub', vars: { b: sb, w: sw } });
+          vc('opp', 'lose', '', { ms: 1500, sub: KP.t('rx_chip', { b: sb, w: sw }) });
         }
         KP.logic.reversix.live = { b: sb, w: sw, win: sb > sw };
       }

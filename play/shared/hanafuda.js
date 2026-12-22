@@ -200,7 +200,14 @@
         return el;
       }
       function setStatus(t) { status.textContent = t; st.log.push(t); }
-      function actShow(emoji, text, sfx) { if (KP.act && KP.act.show) KP.act.show(emoji, text, { sfx: sfx || 'gogo', speak: text }); }
+      /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대 AI=위). who 생략 시 'me' */
+      function actShow(emoji, text, sfx, who) {
+        try {
+          if (KP.voice && KP.voice.game) { KP.voice.game(who === 'opp' ? 'opp' : 'me', '', '', { text: text, ms: 1450 }); return; }
+        } catch (e) {}
+        if (KP.act && KP.act.show) KP.act.show(emoji, text, { sfx: sfx || 'gogo', speak: text });
+      }
+      function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
 
       function gotZones(host, y, who) {
         KP.clear(host);
@@ -327,6 +334,7 @@
         if (y.total > 0) {
           if (who === 'p') {
             phase = 'modal_koikoi'; paint(); openKoikoiModal(y);
+            vc('me', 'yaku', '', { ms: 1450, text: y.total + '文 · ' + y.list.map(function (x) { return x.name + ' ' + x.pts + '文'; }).join('・') });
             return;
           } else {
             var left = st.aHand.length;
@@ -335,13 +343,13 @@
             var stop = (y.total >= thr) || (st.koikoiA >= 2) || (left <= 1);
             if (stop) {
               setStatus(L('aiShobu'));
-              actShow('🛑', '勝負!', 'stop');
+              actShow('🛑', '勝負!', 'stop', 'opp');
               finishRound({ draw: false, settle: settle(st, 'a', 'shobu') });
               return;
             }
             st.koikoiA++;
             setStatus(L('aiKoikoi'));
-            actShow('🌊', 'こいこい!', 'gogo');
+            actShow('🌊', 'こいこい!', 'gogo', 'opp');
           }
         }
         nextTurn(who);
@@ -366,13 +374,13 @@
         st.koikoiP++;
         KP.clear(modalHost);
         setStatus(L('btnKoikoi'));
-        actShow('🌊', 'こいこい!', 'gogo');
+        actShow('🌊', 'こいこい!', 'gogo', 'me');
         paint(); nextTurn('p');
       }
       function doShobu() {
         if (!alive || st.over || phase !== 'modal_koikoi') return;
         KP.clear(modalHost);
-        actShow('🛑', '勝負!', 'stop');
+        actShow('🛑', '勝負!', 'stop', 'me');
         finishRound({ draw: false, settle: settle(st, 'p', 'shobu') });
       }
       function finishExhausted() {
@@ -398,6 +406,7 @@
           var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-hn-result', 'draw');
           slot.appendChild(dbox);
+          vc('me', 'draw', '', { ms: 1400, text: L('drawTitle') });
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
           return;
         }
@@ -409,12 +418,14 @@
           var ctrls = cleared.querySelector('.ctrls') || cleared.querySelector('.resultstats') || null;
           if (ctrls) cleared.insertBefore(yakuListEl(res), ctrls); else cleared.appendChild(yakuListEl(res));
           slot.appendChild(cleared);
+          vc('me', 'win', '', { ms: 1500, sub: Lf('winSub', { score: res.score }) });
         } else {
           var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           box.setAttribute('data-hn-result', 'lose'); box.setAttribute('data-hn-score-final', String(res.score));
           var ctrls2 = box.querySelector('.resultstats') || box.querySelector('.ctrls') || null;
           if (ctrls2) box.insertBefore(yakuListEl(res), ctrls2); else box.appendChild(yakuListEl(res));
           slot.appendChild(box);
+          vc('opp', 'lose', '', { ms: 1500, sub: Lf('loseSub', { score: res.score }) });
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }
         paint();

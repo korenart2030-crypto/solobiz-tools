@@ -155,5 +155,47 @@
 
   function clearAll() { try { clearBadge('me'); clearBadge('opp'); } catch (e) {} }
 
-  KP.voice = { CLIPS: CLIPS, say: say, callout: callout, showBadge: showBadge, clear: clearAll, isEnabled: isEnabled, whoLabel: whoLabel };
+  /* ---------- 2026-12-22 Wave 2 — 게임 공용 방향성 콜아웃 문구(7개 언어) ----------
+     · chess · xiangqi · shogi · go · gomoku · othello · connect4 · checkers · reversix ·
+       blackjack · poker5 · baccarat · hearts · hanafuda · twmahjong
+     · who = 'me' → 아래(에메랄드/골드) · who = 'opp' → 위(코랄/레드) */
+  var GAME_TXT = {
+    mate:    { ko: '체크메이트!', en: 'Checkmate!', ja: '詰み!', zh: '將死!', de: 'Schachmatt!', fr: 'Échec et mat !', es: '¡Jaque mate!' },
+    promote: { ko: '승격!', en: 'Promoted!', ja: '成り!', zh: '升變!', de: 'Befördert!', fr: 'Promu !', es: '¡Coronado!' },
+    capture: { ko: '잡았다!', en: 'Captured!', ja: '取った!', zh: '吃子!', de: 'Geschlagen!', fr: 'Pris !', es: '¡Capturado!' },
+    lost:    { ko: '뺏겼다!', en: 'Piece lost!', ja: '取られた!', zh: '被吃!', de: 'Verloren!', fr: 'Pièce perdue !', es: '¡Te comieron!' },
+    win:     { ko: '이겼다!', en: 'You win!', ja: '勝った!', zh: '贏了!', de: 'Gewonnen!', fr: 'Gagné !', es: '¡Ganaste!' },
+    lose:    { ko: '졌다!', en: 'Lost!', ja: '負けた!', zh: '輸了!', de: 'Verloren!', fr: 'Perdu !', es: '¡Perdiste!' },
+    draw:    { ko: '무승부', en: 'Draw', ja: '引き分け', zh: '平局', de: 'Unentschieden', fr: 'Égalité', es: 'Empate' },
+    bust:    { ko: '버스트!', en: 'Bust!', ja: 'バースト!', zh: '爆牌!', de: 'Bust!', fr: 'Bust !', es: '¡Pasado!' },
+    blackjack: { ko: '블랙잭!', en: 'Blackjack!', ja: 'ブラックジャック!', zh: '21點!', de: 'Blackjack!', fr: 'Blackjack !', es: '¡Blackjack!' },
+    pass:    { ko: '패스', en: 'Pass', ja: 'パス', zh: '跳過', de: 'Passen', fr: 'Passe', es: 'Paso' },
+    threat:  { ko: '위협!', en: 'Threat!', ja: 'リーチ!', zh: '威脅!', de: 'Gefahr!', fr: 'Menace !', es: '¡Amenaza!' },
+    oneaway: { ko: '한 수 남음!', en: 'One away!', ja: 'あと1手!', zh: '差一手!', de: 'Fast geschafft!', fr: 'À un coup !', es: '¡A un paso!' },
+    mustcap: { ko: '필수 잡기!', en: 'Capture required!', ja: '必ず取る!', zh: '必須吃子!', de: 'Schlagen!', fr: 'Prise obligatoire !', es: '¡Captura obligada!' },
+    flip:    { ko: '뒤집기!', en: 'Flipped!', ja: '裏返し!', zh: '翻轉!', de: 'Gedreht!', fr: 'Retourné !', es: '¡Volteado!' },
+    king:    { ko: '킹 승격!', en: 'King!', ja: 'キング!', zh: '成王!', de: 'König!', fr: 'Dame !', es: '¡Coronado!' },
+    trick:   { ko: '가져갔다!', en: 'Trick won!', ja: 'トリック獲得!', zh: '吃到一墩!', de: 'Stich geholt!', fr: 'Pli remporté !', es: '¡Baza ganada!' },
+    natural: { ko: '내추럴!', en: 'Natural!', ja: 'ナチュラル!', zh: '天生!', de: 'Natural!', fr: 'Naturel !', es: '¡Natural!' },
+    hand:    { ko: '좋은 패!', en: 'Strong hand!', ja: '良い役!', zh: '好牌!', de: 'Starke Hand!', fr: 'Belle main !', es: '¡Buena mano!' },
+    yaku:    { ko: '역 성립!', en: 'Yaku!', ja: '役!', zh: '役種!', de: 'Yaku!', fr: 'Yaku !', es: '¡Yaku!' },
+    check:   { ko: '장군!', en: 'Check!', ja: '王手!', zh: '將軍!', de: 'Schach!', fr: 'Échec !', es: '¡Jaque!' }
+  };
+  function gtext(key) { var d = GAME_TXT[key]; return d ? (d[(KP.lang || 'ko')] || d.ko) : key; }
+
+  /* 게임 콜아웃 — who 'me'|'opp' · opts { text, sub, ms, ko, clip }
+     · clip 이 CLIPS 에 있으면 그 음성 클립을 함께 재생(없으면 배지만) */
+  function game(who, key, extra, opts) {
+    opts = opts || {};
+    var base = opts.text != null ? opts.text : gtext(key);
+    var txt = base + (extra == null ? '' : String(extra));
+    var ms = opts.ms == null ? 1400 : opts.ms;
+    if (opts.clip) {
+      try { return callout(opts.clip, who, { text: txt, sub: opts.sub, ms: ms, ko: opts.ko }); } catch (e) {}
+    }
+    try { showBadge('', who, { text: txt, sub: opts.sub, ms: ms }); } catch (e2) {}
+    return false;
+  }
+
+  KP.voice = { CLIPS: CLIPS, say: say, callout: callout, showBadge: showBadge, clear: clearAll, isEnabled: isEnabled, whoLabel: whoLabel, game: game, gtext: gtext, GAME_TXT: GAME_TXT };
 })();

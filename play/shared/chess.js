@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 16단계: 600 Beginner ~ 2200 Grandmaster (초급 600~900 · 중급 1000~1500 · 고급 1600~1900 · 최고난도 2000~2200) */
   var STAGES = [600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2200].map(function (r, i) {
     return { rating: r, lv: [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7][i] };
@@ -399,8 +401,9 @@
         pos = applyMove(pos, mv);
         lastMv = mv; sel = -1; legal = [];
         afterMoveFx(mv, cap);
+        if (cap) vc('me', 'capture', '', { clip: 'japatta', ko: true, ms: 1300 });
         if (notePosition(mv, cap)) return;
-        if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
+        if (inCheck(pos.board, pos.turn) && legalMoves(pos).length) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
         if (D) { D.send({ from: mv.from, to: mv.to, promo: mv.promo || '' }); applied++; }
         var moves = legalMoves(pos);
         if (!moves.length) {
@@ -417,8 +420,9 @@
           var capAi = capInfo(ai, pos.board);
           pos = applyMove(pos, ai); lastMv = ai;
           afterMoveFx(ai, capAi);
+          if (capAi) vc('opp', 'lost', '', { clip: 'japatta', ko: true, ms: 1300 });
           if (notePosition(ai, capAi)) return;
-          if (inCheck(pos.board, pos.turn) && legalMoves(pos).length && KP.act) KP.act.show('♞', 'Check!', { sfx: 'gogo', speak: 'Check!' });
+          if (inCheck(pos.board, pos.turn) && legalMoves(pos).length) vc('opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
           var mv2 = legalMoves(pos);
           if (!mv2.length) {
             if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
@@ -441,14 +445,15 @@
         if (D) {
           var iWon = (mySide === 'w') === !!whiteWon;
           statusText(iWon ? KP.t('duelYouWin') : KP.t('duelYouLose'));
-          paint(); D.finish(iWon ? 'win' : 'loss', {}); return;
+          paint(); vc(iWon ? 'me' : 'opp', 'mate', '', { ms: 1450 }); D.finish(iWon ? 'win' : 'loss', {}); return;
         }
-        if (whiteWon && KP.act) KP.act.show('♛', 'Checkmate!', { sfx: 'gogo', speak: 'Checkmate!' });
         paint(); statusText(whiteWon ? KP.t('chessWin') : KP.t('loseTitle'));
         if (whiteWon) {
           holder.appendChild(ctx.clearStage({ title: KP.t('chessWin'), sub: KP.t('chessWinSub', { lv: stName }), stars: '★★★' }));
+          vc('me', 'mate', '', { ms: 1500 });
         } else {
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('chessLoseSub') }));
+          vc('opp', 'mate', '', { ms: 1500 });
         }
       }
       function endDraw(msg) {
@@ -473,11 +478,14 @@
             if (!mv) continue;
             var capD = capInfo(mv, pos.board);
             pos = applyMove(pos, mv); lastMv = mv;
+            var myMv = colorOf(mv.piece) === mySide;
+            if (capD) vc(myMv ? 'me' : 'opp', myMv ? 'capture' : 'lost', '', { clip: 'japatta', ko: true, ms: 1300 });
             if (capD && KP.fx && KP.fx.captureGhost) { var dc = board.cells[capD.sq >> 3][capD.sq & 7]; if (dc) KP.fx.captureGhost(dc, capD.html, 'chess'); }
             if (capD && trays) { var dc2 = board.cells[capD.sq >> 3][capD.sq & 7]; try { trays.fly(dc2, capD.html, colorOf(mv.piece) === mySide ? 'mine' : 'opp', 'chess'); } catch (eC2) {} }
             if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'chessMove');
             var nm = legalMoves(pos);
             paint();
+            if (nm.length && inCheck(pos.board, pos.turn)) vc(myMv ? 'me' : 'opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
             if (!nm.length) { if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b'); else endDraw(KP.t('chessStalemate')); return; }
           }
           sel = -1; legal = []; paint(); statusText();

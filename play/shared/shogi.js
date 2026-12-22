@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 16단계: 초급 15급~12급(5×5) → 중급 10급~5급 · 고급 4급~1급 · 최고난도 초단·고단(9×9) */
   var STAGES = [
     { w: 5, h: 5, lv: 0 }, { w: 5, h: 5, lv: 0 }, { w: 5, h: 5, lv: 1 }, { w: 5, h: 5, lv: 1 },
@@ -376,6 +378,7 @@
       function duelFinish(winner) {
         over = true; busy = false;
         statusText(winner === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+        vc(winner === mySide ? 'me' : 'opp', 'mate', '', { ms: 1450 });
         D.finish(winner === mySide ? 'win' : 'loss', {});
       }
       function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[Math.floor(mv.to / w)][mv.to % w], Math.floor(mv.from / w), mv.from % w, Math.floor(mv.to / w), mv.to % w); } catch (e) {} }
@@ -393,17 +396,18 @@
         lastTo = mv.to; lastFrom = (mv.drop ? -1 : mv.from); sel = -1; selDrop = 0; legal = [];
         if (bumpRep()) { paint(); drawGame(); return; }
         if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
-        if (mv.promo && KP.act) KP.act.show('⬆️', '成り!', { sfx: 'gogo', speak: '成り!' });
+        if (capHtml) vc('me', 'capture', '', { clip: 'japatta', ko: true, ms: 1300 });
+        if (mv.promo) vc('me', 'promote', '', { ms: 1300 });
         if (D) {
           var opp = -mySide;
-          if (inCheck(state, w, h, opp) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
+          if (inCheck(state, w, h, opp)) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('shogiCheck'), ms: 1450 });
           paint(); capFx(mv.to, capHtml); fly(mv); dropFx(mv);
           if (!hasKing(state.board, opp) || !legalMoves(state, w, h, opp).length) { duelFinish(mySide); return; }
           statusText();
           D.send({ from: mv.from, to: mv.to, promo: mv.promo ? 1 : 0, drop: mv.drop || 0 }); applied++;
           return;
         }
-        if (inCheck(state, w, h, -1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
+        if (inCheck(state, w, h, -1)) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('shogiCheck'), ms: 1450 });
         paint(); capFx(mv.to, capHtml); fly(mv); dropFx(mv);
         if (!hasKing(state.board, -1)) { winGame(); return; }
         var opLegal = legalMoves(state, w, h, -1);
@@ -419,7 +423,9 @@
           lastTo = ai.to; lastFrom = (ai.drop ? -1 : ai.from);
           if (bumpRep()) { paint(); drawGame(); return; }
           if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
-          if (inCheck(state, w, h, 1) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
+          if (capAi) vc('opp', 'lost', '', { clip: 'japatta', ko: true, ms: 1300 });
+          if (ai.promo) vc('opp', 'promote', '', { ms: 1300 });
+          if (inCheck(state, w, h, 1)) vc('opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('shogiCheck'), ms: 1450 });
           paint(); capFx(ai.to, capAi); fly(ai); dropFx(ai);
           if (!hasKing(state.board, 1)) { loseGame(); return; }
           if (!legalMoves(state, w, h, 1).length) { loseGame(); return; }
@@ -429,10 +435,12 @@
       function winGame() {
         over = true; busy = false; statusText(KP.t('shogiWin'));
         holder.appendChild(ctx.clearStage({ title: KP.t('shogiWin'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: stName }), stars: '★★★' }));
+        vc('me', 'mate', '', { ms: 1500 });
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('shogiLoseSub') }));
+        vc('opp', 'mate', '', { ms: 1500 });
       }
       if (D) {
         (D.moves || []).forEach(function (it, i) {
@@ -450,7 +458,8 @@
             var mv = m.drop ? { drop: m.drop, to: m.to } : { from: m.from, to: m.to, promo: !!m.promo };
             state = applyMove(state, mv, w, h); lastTo = mv.to; lastFrom = (mv.drop ? -1 : mv.from);
             if (KP.sfx) KP.sfx.play('piece');
-            if (inCheck(state, w, h, mySide) && KP.act) KP.act.show('☝️', '王手!', { sfx: 'gogo', speak: '王手!' });
+            var pSide = (applied % 2 === 1) ? mySide : -mySide;
+            if (inCheck(state, w, h, -pSide)) vc(pSide === mySide ? 'me' : 'opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('shogiCheck'), ms: 1450 });
             paint();
             if (!hasKing(state.board, mySide) || !legalMoves(state, w, h, mySide).length) { duelFinish(-mySide); return; }
           }

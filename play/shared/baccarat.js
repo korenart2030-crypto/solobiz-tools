@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/뱅커=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var ROUNDS = [4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7];
   var STAGES = [];
   for (var i = 0; i < 16; i++) STAGES.push({ rounds: ROUNDS[i], lv: 1 + Math.floor(i / 2) });
@@ -91,6 +93,7 @@
         pick = side; phase = 'deal'; dealAnim = true; paint();
         KP.v6.sfx('card');
         var pt = total(pCards), bt = total(bCards);
+        var natural = (pt >= 8 || bt >= 8);
         // 정통 바카라 3번째 카드 규칙 (플레이어 → 플레이어 3번째 카드값 기준 뱅커 드로우)
         if (pt < 8 && bt < 8) {
           var playerDrew = false;
@@ -102,9 +105,10 @@
         var winner = pt > bt ? 'player' : (bt > pt ? 'banker' : 'tie');
         /* 정통 배당: 타이는 8:1, 타이 시 플레이어·뱅커 베팅은 푸시(0). 뱅커 승은 5% 수수료(0.95배) */
         var gain = winner === 'tie' ? (pick === 'tie' ? 8 : 0) : (pick === winner ? (winner === 'banker' ? 0.95 : 1) : -1);
-        if (gain > 0) { me = Math.round((me + gain) * 100) / 100; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — +' + gain); }
-        else if (gain < 0) { ai += 1; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_aiWin'), true); }
-        else { KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_draw')); }
+        var cardTx = KP.t('bc_cards', { p: pt, b: bt });
+        if (gain > 0) { me = Math.round((me + gain) * 100) / 100; KP.v6.sfx('win'); KP.v6.setMsg(msg, cardTx + ' — +' + gain); vc('me', 'win', '', { ms: 1450, sub: cardTx + (natural ? ' · ' + (window.KP.voice && KP.voice.gtext ? KP.voice.gtext('natural') : '') : '') }); }
+        else if (gain < 0) { ai += 1; KP.v6.sfx('lose'); KP.v6.setMsg(msg, cardTx + ' — ' + KP.t('v6_aiWin'), true); vc('opp', 'lose', '', { ms: 1450, sub: cardTx + (natural ? ' · ' + (window.KP.voice && KP.voice.gtext ? KP.voice.gtext('natural') : '') : '') }); }
+        else { KP.v6.setMsg(msg, cardTx + ' — ' + KP.t('v6_draw')); vc('me', 'draw', '', { ms: 1300, sub: cardTx + (natural ? ' · ' + (window.KP.voice && KP.voice.gtext ? KP.voice.gtext('natural') : '') : '') }); }
         chip.textContent = KP.t('bc_chip', { me: me, ai: ai });
         round++;
         var needMore = round < cfg.rounds || (me === ai && round >= cfg.rounds);
@@ -116,9 +120,11 @@
         if (me > ai) {
           status.textContent = KP.t('bc_win');
           KP.v6.win(holder, ctx, { title: KP.t('bc_win'), subKey: 'bc_winSub', vars: { me: me, ai: ai }, speak: KP.t('bc_win') });
+          vc('me', 'win', '', { ms: 1500, sub: me + ' : ' + ai });
         } else {
           status.textContent = KP.t('v6_loseTitle');
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bc_loseSub', vars: { me: me, ai: ai } });
+          vc('opp', 'lose', '', { ms: 1500, sub: me + ' : ' + ai });
         }
         KP.logic.baccarat.live = { me: me, ai: ai };
       }

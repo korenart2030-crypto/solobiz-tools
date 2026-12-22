@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대 AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var D = KP.data.twmahjong || { ui: {} };
   var UI = D.ui || {};
   function L(k) { return UI[k] != null ? UI[k] : k; }
@@ -251,6 +253,7 @@
           flushFlowerLogs();
           if (t === null) { finishDraw(); return; }
           if (canWinHand(st.players[p].hand, st.players[p].melds)) {
+            vc('opp', '', '', { text: '自摸!', ms: 1450 });
             finishRound({ kind: 'win', settle: settle(st, p, true, null) });
             return;
           }
@@ -259,6 +262,7 @@
           if (addT != null) {
             var km = null; st.players[p].melds.forEach(function (m) { if (m.type === 'pon' && m.tiles[0] === addT && !km) km = m; });
             if (km) {
+              vc('opp', '', '', { text: '加槓!', ms: 1350 });
               km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true;
               var kx = st.players[p].hand.indexOf(addT); if (kx >= 0) st.players[p].hand.splice(kx, 1);
               var rp = drawFor(st, p); flushFlowerLogs();
@@ -296,7 +300,7 @@
             st.phase = 'claim'; paint(); return;
           }
           log('aiHu', { name: pName(q) });
-          if (KP.act) KP.act.show('🀄', '胡了!', { sfx: 'gogo', speak: '胡了!' });
+          vc('opp', '', '', { text: '胡了!', ms: 1450 });
           finishRound({ kind: 'win', settle: settle(st, q, false, fromP) });
           return;
         }
@@ -332,7 +336,7 @@
         if (kind === 'pon') { removeN(d, 2); st.players[p].melds.push({ type: 'pon', tiles: [d, d, d], from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
         else if (kind === 'kan') { removeN(d, 3); st.players[p].melds.push({ type: 'kan', tiles: [d, d, d, d], from: fromP, concealed: false }); if (disc[disc.length - 1] === d) disc.pop(); }
         else if (kind === 'chi' && opt) { removeN(opt[0], 1); removeN(opt[1], 1); var tiles = [d, opt[0], opt[1]].sort(function (a, b) { return a - b; }); st.players[p].melds.push({ type: 'chi', tiles: tiles, from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
-        if (KP.act) KP.act.show('🀄', kind === 'pon' ? '碰!' : (kind === 'kan' ? '槓!' : '吃!'), { sfx: 'gogo' });
+        vc('opp', '', '', { text: kind === 'pon' ? '碰!' : (kind === 'kan' ? '槓!' : '吃!'), ms: 1400 });
         if (kind === 'kan') { var rep = drawFor(st, p); flushFlowerLogs(); if (rep === null) { finishDraw(); return; } }
         /* 加槓: 같은 패가 손에 남아 있으면 바로 승격 */
         var addT = findAddedKan(hand, st.players[p].melds);
@@ -408,7 +412,7 @@
           st.players[0].melds.push({ type: 'pon', tiles: [d, d, d], from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youPon', { tile: tileName(d) });
-          if (KP.act) KP.act.show('🀄', '碰!', { sfx: 'gogo', speak: '碰!' });
+          vc('me', '', '', { text: '碰!', ms: 1400 });
           st.claims = null; st.turn = 0; st.phase = 'discard'; st.humanCanHu = false; st.ankan = findAnkan(hand);
           paint(); return;
         }
@@ -417,7 +421,7 @@
           st.players[0].melds.push({ type: 'kan', tiles: [d, d, d, d], from: cl.from, concealed: false });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youKan', { tile: tileName(d) });
-          if (KP.act) KP.act.show('🀄', '槓!', { sfx: 'gogo', speak: '槓!' });
+          vc('me', '', '', { text: '槓!', ms: 1400 });
           st.claims = null; st.turn = 0;
           var rep = drawFor(st, 0); flushFlowerLogs();
           if (rep === null) { finishDraw(); return; }
@@ -433,14 +437,14 @@
           st.players[0].melds.push({ type: 'chi', tiles: tiles, from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youChi', { tile: tileName(d), set: tiles.map(tileName).join(' ') });
-          if (KP.act) KP.act.show('🀄', '吃!', { sfx: 'gogo', speak: '吃!' });
+          vc('me', '', '', { text: '吃!', ms: 1400 });
           st.claims = null; st.turn = 0; st.phase = 'discard'; st.humanCanHu = false; st.ankan = findAnkan(hand);
           paint(); return;
         }
       }
       function doHuSelf() {
         if (!aliveOk() || !st.humanCanHu) return;
-        if (KP.act) KP.act.show('🀄', '自摸!', { sfx: 'gogo', speak: '自摸!' });
+        vc('me', '', '', { text: '自摸!', ms: 1450 });
         finishRound({ kind: 'win', settle: settle(st, 0, true, null) });
       }
       function doKaKan(t) {
@@ -451,7 +455,7 @@
         var kx = hand.indexOf(t); hand.splice(kx, 1);
         km.type = 'kan'; km.tiles = [t, t, t, t]; km.added = true;
         log('youKan', { tile: tileName(t) });
-        if (KP.act) KP.act.show('🀄', '加槓!', { sfx: 'gogo', speak: '槓!' });
+        vc('me', '', '', { text: '加槓!', ms: 1350 });
         st.claims = null;
         var rep = drawFor(st, 0); flushFlowerLogs();
         if (rep === null) { finishDraw(); return; }
@@ -466,6 +470,7 @@
         for (var i = 0; i < 4; i++) { var k = hand.indexOf(t); if (k >= 0) hand.splice(k, 1); }
         st.players[0].melds.push({ type: 'kan', tiles: [t, t, t, t], from: 0, concealed: true });
         log('youKan', { tile: tileName(t) });
+        vc('me', '', '', { text: '暗槓!', ms: 1300 });
         var rep = drawFor(st, 0); flushFlowerLogs();
         if (rep === null) { finishDraw(); return; }
         st.drawn = rep;
@@ -486,6 +491,7 @@
           var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-tmj-result', 'draw');
           slot.appendChild(dbox);
+          vc('me', 'draw', '', { ms: 1400, text: L('drawTitle') });
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
           return;
         }
@@ -502,11 +508,13 @@
           var cleared = ctx.clearStage({ title: L('winTitle'), sub: winSub });
           cleared.insertBefore(taiBox, cleared.querySelector('.ctrls'));
           slot.appendChild(cleared);
+          vc('me', 'win', '', { ms: 1500, sub: winSub });
         } else {
           var lbox = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { name: pName(s.winner), tai: s.tai, pts: s.pts }) });
           lbox.setAttribute('data-tmj-result', 'lose'); lbox.setAttribute('data-tmj-tai', String(s.tai));
           lbox.insertBefore(taiBox, lbox.querySelector('.resultstats'));
           slot.appendChild(lbox);
+          vc('opp', 'lose', '', { ms: 1500, sub: Lf('loseSub', { name: pName(s.winner), tai: s.tai, pts: s.pts }) });
           if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
         }
       }
@@ -616,6 +624,17 @@
         wrap.setAttribute('data-tmj-wall', String(st.wall.length));
         wrap.setAttribute('data-tmj-hand', String(hand.length));
         wrap.setAttribute('data-tmj-over', st.over ? '1' : '0');
+        /* 2026-12-22 Wave 2 — 손패 높이 고정: 최대 17장 기준 줄 수(모바일 3줄)의 높이를 실측해 min-height 고정 */
+        try {
+          if (handRow && handRow.clientWidth > 0 && window.getComputedStyle) {
+            var csH = window.getComputedStyle(handRow);
+            var gapH = parseFloat(csH.columnGap || csH.gap || '4') || 4;
+            var colsH = (csH.gridTemplateColumns || '').trim().split(/\s+/).length || 8;
+            var thH = (handRow.children[0] && handRow.children[0].getBoundingClientRect().height) || (((handRow.clientWidth - gapH * (colsH - 1)) / colsH) * 86 / 60);
+            var rowsMax = Math.ceil(17 / colsH);
+            if (thH > 20) handRow.style.minHeight = Math.ceil(thH * rowsMax + gapH * (rowsMax - 1)) + 'px';
+          }
+        } catch (eH) {}
       }
 
       begin();

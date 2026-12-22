@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var STAGES = [
     { b: 6, d: 1, err: 0.65, cor: 0.5 }, { b: 6, d: 1, err: 0.50, cor: 0.7 }, { b: 6, d: 1, err: 0.35, cor: 0.9 }, { b: 6, d: 1, err: 0.20, cor: 1.0 },
     { b: 8, d: 1, err: 0.35, cor: 0.6 }, { b: 8, d: 1, err: 0.25, cor: 0.8 }, { b: 8, d: 2, err: 0.15, cor: 0.8 }, { b: 8, d: 2, err: 0.10, cor: 1.0 },
@@ -165,19 +167,24 @@
         over = true; busy = false;
         status.textContent = winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose'));
         paint();
+        vc(winner === 0 ? 'me' : (winner === mySeat ? 'me' : 'opp'), winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'lose'), '', { ms: 1450, sub: cn.b + ' : ' + cn.w });
         D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
       }
       function onCell(r, c) {
         if (over || busy) return;
         if (D) {
           if (turn !== mySeat || !flips(st, r, c, mySeat).length) return;
+          var nfD = flips(st, r, c, mySeat).length;
           apply(st, r, c, mySeat); moved++; if (KP.sfx) KP.sfx.play('stone');
+          vc('me', 'flip', nfD > 1 ? ' ×' + nfD : '', { ms: 1200 });
           turn = 3 - mySeat; busy = true; paint();
           D.send({ r: r, c: c }); applied++;
           return;
         }
-        if (!flips(st, r, c, 1).length) return;
+        var nf1 = flips(st, r, c, 1).length;
+        if (!nf1) return;
         apply(st, r, c, 1); moved++; if (KP.sfx) KP.sfx.play('stone');
+        vc('me', 'flip', nf1 > 1 ? ' ×' + nf1 : '', { ms: 1200 });
         paint();
         afterMove(2);
       }
@@ -187,8 +194,8 @@
         if (!nm.length) {
           var om = legal(st, 3 - next);
           if (!om.length) { finish(); return; }
-          if (next === 2) { ctx.toast(KP.t('oth_pass')); afterMove(1); setTimeout(paint, 30); return; }
-          ctx.toast(KP.t('oth_pass')); busy = true; paint(); setTimeout(function () { aiTurn(); }, 400); return;
+          if (next === 2) { ctx.toast(KP.t('oth_pass')); vc('opp', 'pass', '', { ms: 1200 }); afterMove(1); setTimeout(paint, 30); return; }
+          ctx.toast(KP.t('oth_pass')); vc('me', 'pass', '', { ms: 1200 }); busy = true; paint(); setTimeout(function () { aiTurn(); }, 400); return;
         }
         if (next === 2) { busy = true; paint(); setTimeout(aiTurn, 320); }
         else { busy = false; paint(); }
@@ -198,8 +205,10 @@
         var mv = aiMove(st, 2, sIdx, rnd);
         busy = false;
         if (!mv) { afterMove(1); return; }
+        var nf2 = flips(st, mv.r, mv.c, 2).length;
         apply(st, mv.r, mv.c, 2);
         if (KP.sfx) KP.sfx.play('stone');
+        vc('opp', 'flip', nf2 > 1 ? ' ×' + nf2 : '', { ms: 1200 });
         paint();
         afterMove(1);
       }
@@ -209,12 +218,15 @@
         if (cn.b > cn.w) {
           status.textContent = KP.t('oth_win');
           holder.appendChild(ctx.clearStage({ title: KP.t('oth_win'), sub: KP.t('oth_winSub', { b: cn.b, w: cn.w, lv: lvName }), stars: '★★★' }));
+          vc('me', 'win', '', { ms: 1500, sub: cn.b + ' : ' + cn.w });
         } else if (cn.b === cn.w) {
           status.textContent = KP.t('oth_drawTitle');
           holder.appendChild(ctx.loseStage({ title: KP.t('oth_drawTitle'), sub: KP.t('oth_drawSub', { b: cn.b, w: cn.w }) }));
+          vc('me', 'draw', '', { ms: 1400, sub: cn.b + ' : ' + cn.w });
         } else {
           status.textContent = KP.t('loseTitle');
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('oth_loseSub', { b: cn.b, w: cn.w }) }));
+          vc('opp', 'lose', '', { ms: 1500, sub: cn.b + ' : ' + cn.w });
         }
       }
       if (D) {
@@ -228,7 +240,9 @@
           while (applied < moves.length) {
             var mv = moves[applied].m; applied++;
             if (!mv) continue;
-            if (apply(st, mv.r, mv.c, applied % 2 === 0 ? 1 : 2)) { moved++; if (KP.sfx) KP.sfx.play('stone'); }
+            var sdW = applied % 2 === 0 ? 1 : 2;
+            var nfW = flips(st, mv.r, mv.c, sdW).length;
+            if (apply(st, mv.r, mv.c, sdW)) { moved++; if (KP.sfx) KP.sfx.play('stone'); if (nfW > 1) vc(sdW === mySeat ? 'me' : 'opp', 'flip', ' ×' + nfW, { ms: 1200 }); }
           }
           duelNextTurn();
         });

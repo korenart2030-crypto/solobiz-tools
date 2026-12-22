@@ -2,6 +2,18 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
+  /* 한 수 더 두면 바로 이기는 자리가 있는지(즉시 5목 위협) */
+  function hasImmediateWin(bd0, bb, p) {
+    for (var i = 0; i < bb * bb; i++) {
+      if (bd0[i]) continue;
+      var rr = Math.floor(i / bb), cc = i % bb;
+      bd0[i] = p; var w = winLine(bd0, bb, rr, cc, p); bd0[i] = 0;
+      if (w) return [rr, cc];
+    }
+    return null;
+  }
   /* 16단계: 초급(입문~초수) · 중급(중수~달인) · 고급(고수~귀곡) · 최고난도(명인·국수) */
   var STAGES = [
     { b: 9, lv: 0 }, { b: 9, lv: 1 }, { b: 9, lv: 1 }, { b: 9, lv: 2 },
@@ -203,6 +215,7 @@
       function duelFinish(winner) {
         over = true; busy = false;
         updateStatus(winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose')));
+        vc(winner === 0 ? 'me' : (winner === mySeat ? 'me' : 'opp'), winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'lose'), '', { ms: 1450 });
         if (D) D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
       }
       function onCell(r, c) {
@@ -222,6 +235,7 @@
         var line2 = winLine(bd, b, r, c, 1);
         if (line2) { finish(1, line2); return; }
         if (history.length >= b * b) { finish(0, null); return; }
+        if (hasImmediateWin(bd, b, 1)) vc('me', 'oneaway', '', { ms: 1300 });
         turn = 2; busy = true; updateStatus();
         setTimeout(function () { aiTurn(); }, 240);
       }
@@ -234,6 +248,7 @@
         var line = winLine(bd, b, mv[0], mv[1], 2);
         if (line) { finish(2, line); return; }
         if (history.length >= b * b) { finish(0, null); return; }
+        if (hasImmediateWin(bd, b, 2)) vc('opp', 'threat', '', { ms: 1350 });
         turn = 1; updateStatus();
       }
       function undo() {
@@ -261,9 +276,11 @@
             stars: '★★★'
           });
           holder.appendChild(panel);
+          vc('me', 'win', '', { ms: 1500 });
         } else {
           updateStatus(winner === 2 ? KP.t('loseTitle') : '');
           holder.appendChild(ctx.loseStage({ title: winner === 2 ? KP.t('loseTitle') : KP.t('drawTitle'), sub: KP.t('gomokuLoseSub') }));
+          vc(winner === 2 ? 'opp' : 'me', winner === 2 ? 'lose' : 'draw', '', { ms: 1500 });
         }
       }
       /* 1:1 친선 대결: 기존 수 재생 + 상대 수 수신 */
@@ -280,6 +297,7 @@
             var mv = moves[applied].m || [0, 0], p = applied % 2 === 0 ? 1 : 2;
             if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p);
             applied++;
+            if (hasImmediateWin(bd, b, p)) vc(p === mySeat ? 'me' : 'opp', p === mySeat ? 'oneaway' : 'threat', '', { ms: 1300 });
             var line = winLine(bd, b, mv[0], mv[1], p);
             if (line) { line.forEach(function (q) { board.cells[q[0]][q[1]].classList.add('is-win'); }); duelFinish(p); return; }
             if (history.length >= b * b) { duelFinish(0); return; }

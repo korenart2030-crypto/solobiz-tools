@@ -3338,3 +3338,46 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
 .nyret__tx{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;min-width:0}
 .nyret__name{font-size:16px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
 .nyret__go{font-size:15px;font-weight:900;color:#FFE99A;white-space:nowrap}
+
+/* ============================================================================
+   2026-12-22 Wave 2 — 카드·패 테이블 높이 고정 (Δh 0px) + 방향성 콜아웃 후속
+   · 블랙잭·포커5: 손패/딜러 패 한 줄 고정(6장 이상도 줄바꿈 없이 폭만 축소)
+   · 바카라: 카드 자리(2~3장) 높이 고정 · 하트: 내 패 7장×2줄 + 트릭 1줄 고정
+   · 하나후다: 바닥 2줄(8장)·손패 2줄(8장)·먹은 패 1줄 고정
+   · 타이완 마작: 중앙·상대 멜드·조작 버튼 높이 고정 (내 손패 3줄은 paint()에서 실측)
+   ============================================================================ */
+#gameview [data-bj-me], #gameview [data-bj-dealer], #gameview [data-pk-me], #gameview [data-pk-ai]{
+  flex-wrap:nowrap; align-items:center;}
+#gameview [data-bj-me] > .v6card--art, #gameview [data-bj-dealer] > .v6card--art,
+#gameview [data-pk-me] > .v6card--art, #gameview [data-pk-ai] > .v6card--art{flex:0 1 auto; min-width:0;}
+#gameview [data-bc-player], #gameview [data-bc-banker]{align-items:center;}
+#gameview [data-ht-me] .v6card--art, #gameview [data-ht-trick] .v6card--art{width:clamp(38px, calc(6.0dvh + 2px), 51px); height:clamp(52px, calc(8.4dvh + 2px), 71px);}
+#gameview [data-ht-trick]{flex-wrap:nowrap; align-items:center; min-height:clamp(52px, calc(8.4dvh + 2px), 71px);}
+#gameview .tmj__aimeld{min-height:36px;}
+#gameview .tmj__melds{min-height:35px;}
+#gameview .tmj__ctrl{min-height:46px;}
+
+@media (max-width:759px){
+  #gameview [data-bj-me], #gameview [data-bj-dealer], #gameview [data-pk-me], #gameview [data-pk-ai]{
+    min-height:clamp(73px, calc(12.38dvh + 2px), 104px);}
+  #gameview [data-bc-player], #gameview [data-bc-banker]{min-height:clamp(105px, calc(21dvh + 2px), 177px);}
+  #gameview [data-ht-me]{flex-wrap:wrap; align-content:flex-start; min-height:calc(clamp(52px, calc(8.4dvh + 2px), 71px) * 2 + 3px);}
+  #gameview .hnd__field{min-height:calc(clamp(46px, calc(9.0dvh + 2px), 68px) * 3 + 17px);}
+  #gameview .hnd__hand{min-height:calc(clamp(48px, calc(9.0dvh + 2px), 66px) * 3 + 3px);}
+  #gameview .hnd__got .hnzone__cards{max-height:clamp(28.5px, calc(4.8dvh + 2px), 40.5px); overflow:hidden;}
+  #gameview .hnd__status{min-height:42px;}
+  #gameview .tmj__center{min-height:52px;}
+  #gameview .tmj__status{min-height:44px;}
+  #gameview .tmj__aimeld{min-height:42px; height:42px; overflow:hidden;}
+  #gameview .tmjmeld .tmjtile{width:13px;}
+  #gameview .tmj__melds{min-height:35px; height:35px; overflow:hidden;}
+}
+@media (min-width:760px){
+  #gameview [data-bj-me], #gameview [data-bj-dealer], #gameview [data-pk-me], #gameview [data-pk-ai]{min-height:101px;}
+  #gameview [data-bc-player], #gameview [data-bc-banker]{min-height:101px;}
+  #gameview [data-ht-me]{flex-wrap:wrap; align-content:flex-start; min-height:clamp(52px, calc(8.4dvh + 2px), 71px);}
+  #gameview .hnd__field{min-height:calc(min(86px, 7.8dvh) * 3 + 17px);}
+  #gameview .hnd__hand{min-height:calc(min(86px, 7.8dvh) * 3 + 3px);}
+  #gameview .hnd__got .hnzone__cards{max-height:62px; overflow:hidden;}
+  #gameview .tmj__center{min-height:66px;}
+}

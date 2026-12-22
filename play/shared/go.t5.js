@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 22단계: 18급~아마 5단 — 초급부터 최고난도까지 모두 정식 19×19 바둑판에서 대국 */
   var STAGES = [
     { b: 19, lv: 0, ro: 0, ms: 0 }, { b: 19, lv: 0, ro: 0, ms: 0 }, { b: 19, lv: 1, ro: 0, ms: 0 },
@@ -397,6 +399,7 @@
         snaps.push({ bd: bd.slice(), hashes: hashes.slice(), moveNum: moveNum, passes: passes, aiPassStreak: aiPassStreak, capB: capB, capW: capW });
         if (snaps.length > 60) snaps.shift();
       }
+      function whoOf(p) { return D ? (p === mySeat ? 'me' : 'opp') : (p === 1 ? 'me' : 'opp'); }
       function doMove(r, c, p) {
         var sim = simulate(bd, b, r, c, p);
         if (!sim) return false;
@@ -417,7 +420,7 @@
           try {
             var CAPTXT = { ko: '따냄!', en: 'Captured!', ja: '取った!', zh: '提子!', de: 'Gefangen!', fr: 'Capturé !', es: '¡Capturado!' };
             var capN = sim.capStones.length;
-            if (KP.act) KP.act.show('💥', (CAPTXT[(window.KP && KP.lang) || 'ko'] || CAPTXT.ko) + (capN > 1 ? ' ×' + capN : ''), { ms: 900 });
+            vc(whoOf(p), 'capture', capN > 1 ? ' ×' + capN : '', { clip: 'japatta', ko: true, text: (CAPTXT[(window.KP && KP.lang) || 'ko'] || CAPTXT.ko), ms: 1350 });
             var gb = board.el || document.querySelector('.board--go');
             if (gb) { gb.classList.remove('is-capflash'); void gb.offsetWidth; gb.classList.add('is-capflash'); setTimeout(function () { try { gb.classList.remove('is-capflash'); } catch (e) {} }, 620); }
           } catch (e) {}
@@ -470,6 +473,7 @@
         snap();
         passes++; turn = 2; busy = true; updateStatus();
         if (passes >= 2) { endGame(true, 'pass'); return; }
+        vc('me', 'pass', '', { ms: 1200 });
         setTimeout(aiTurn, 180);
       }
       function aiTurn() {
@@ -480,6 +484,7 @@
         if (!mv || mv.pass) {
           aiPassStreak++; passes++; busy = false;
           if (passes >= 2 || aiPassStreak >= 2) { endGame(true, 'pass'); return; }
+          vc('opp', 'pass', '', { ms: 1200 });
           turn = 1; updateStatus(KP.t('goAiPassed'));
           return;
         }
@@ -544,6 +549,7 @@
           var sc0 = koreanScore(bd, b, capB, capW, komi), w0 = sc0.white, win0 = sc0.black > w0 ? 1 : 2;
           over = true; busy = false; status.textContent = win0 === mySeat ? KP.t('goWin') : KP.t('loseTitle');
           holder.appendChild(KP.h('p', { class: 'v5hint', text: KP.t('goScoreLine', { b: sc0.black, w: w0.toFixed(1), k: komi }) }));
+          vc(win0 === mySeat ? 'me' : 'opp', win0 === mySeat ? 'win' : 'lose', '', { ms: 1450 });
           D.finish(win0 === mySeat ? 'win' : 'loss', {}); D.send({ score: 1 }); applied++; return;
         }
         over = true; busy = false; turn = 0;
@@ -555,11 +561,13 @@
           updateStatus(title);
           if (KP.sfx) KP.sfx.play('win');
           holder.appendChild(ctx.clearStage({ title: title, sub: scoreTxt, stars: '★★★' }));
+          vc('me', 'win', '', { ms: 1500 });
           showWinPop(title, scoreTxt, reason || (auto ? 'auto' : 'manual'));
         } else {
           updateStatus(KP.t('loseTitle'));
           if (KP.sfx) KP.sfx.play('lose');
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: scoreTxt }));
+          vc('opp', 'lose', '', { ms: 1500 });
         }
       }
       if (D) {
@@ -569,7 +577,7 @@
           if (m.score) { duelCountFrom(seat); return; }
           var sim = simulate(bd, b, m.r, m.c, seat);
           if (!sim || hashes.indexOf(sim.hash) >= 0) return; /* 패·장생 반복 금지(원격 수도 검증) */
-          if (sim) { bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0; if (seat === 1) capB += sim.captured; else capW += sim.captured; paint(); if (KP.sfx) KP.sfx.play('stone'); }
+          if (sim) { bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0; if (seat === 1) capB += sim.captured; else capW += sim.captured; paint(); if (KP.sfx) KP.sfx.play('stone'); if (sim.captured) vc(whoOf(seat), 'capture', sim.captured > 1 ? ' ×' + sim.captured : '', { clip: 'japatta', ko: true, ms: 1300 }); }
         };
         var duelCountFrom = function () {
           if (over) return;

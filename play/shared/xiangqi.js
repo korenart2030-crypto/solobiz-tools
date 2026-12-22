@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 16단계: 초급(입문~초급) · 중급 · 고급 · 최고난도(명인·국수) */
   var STAGES = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8].map(function (lv, i) { return { lv: lv, n: i }; });
   var LV_CFG = [
@@ -333,6 +335,7 @@
       function duelFinish(winnerSide) {
         over = true; busy = false;
         statusText(winnerSide === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+        vc(winnerSide === mySide ? 'me' : 'opp', 'mate', '', { ms: 1450 });
         D.finish(winnerSide === mySide ? 'win' : 'loss', {});
       }
       function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[Math.floor(mv.to / W)][mv.to % W], Math.floor(mv.from / W), mv.from % W, Math.floor(mv.to / W), mv.to % W); } catch (e) {} }
@@ -348,16 +351,17 @@
         bd = applyMove(bd, mv); lastMv = mv; sel = -1; legal = [];
         if (KP.sfx) KP.sfx.play(capHtml ? 'capture' : 'piece');
         paint(); capFx(mv.to, capHtml, side); fly(mv);
+        if (hadCap) vc('me', 'capture', '', { clip: 'japatta', ko: true, ms: 1300 });
         if (notePos(hadCap)) { if (D) D.send({ from: mv.from, to: mv.to }), applied++; return; }
         if (D) {
           var oth = mySide === 'r' ? 'b' : 'r';
-          if (inCheck(bd, oth) && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
+          if (inCheck(bd, oth)) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('xqCheck'), ms: 1450 });
           if (!legalMoves(bd, oth).length) { duelFinish(mySide); return; }
           side = oth; statusText();
           D.send({ from: mv.from, to: mv.to }); applied++;
           return;
         }
-        if (inCheck(bd, 'b') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
+        if (inCheck(bd, 'b')) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('xqCheck'), ms: 1450 });
         /* 플레이어가 둔 뒤 흑 차례: 흑에게 합법수가 없으면 체크메이트·스테일메이트 모두 플레이어 승리 */
         if (!legalMoves(bd, 'b').length) { winGame(); return; }
         side = 'b'; busy = true; statusText();
@@ -371,8 +375,9 @@
           bd = applyMove(bd, ai); lastMv = ai;
           if (KP.sfx) KP.sfx.play(capAi ? 'capture' : 'piece');
           paint(); capFx(ai.to, capAi, 'b'); fly(ai);
+          if (aiCap) vc('opp', 'lost', '', { clip: 'japatta', ko: true, ms: 1300 });
           if (notePos(aiCap)) return;
-          if (inCheck(bd, 'r') && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
+          if (inCheck(bd, 'r')) vc('opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('xqCheck'), ms: 1450 });
           var mine = legalMoves(bd, 'r');
           if (!mine.length) {
             /* AI가 둔 뒤 홍에게 합법수가 없으면 홍 패배(중국식은 스테일메이트도 패배) */
@@ -390,10 +395,12 @@
       function winGame() {
         over = true; busy = false; statusText(KP.t('xqWin'));
         holder.appendChild(ctx.clearStage({ title: KP.t('xqWin'), sub: KP.t('xqWinSub', { lv: stName }), stars: '★★★' }));
+        vc('me', 'mate', '', { ms: 1500 });
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('xqLoseSub') }));
+        vc('opp', 'mate', '', { ms: 1500 });
       }
       if (D) {
         (D.moves || []).forEach(function (it) {
@@ -409,7 +416,7 @@
             bd = applyMove(bd, { from: m.from, to: m.to }); lastMv = { from: m.from, to: m.to };
             if (KP.sfx) KP.sfx.play('piece');
             var pSide = applied % 2 === 0 ? 'r' : 'b', oth = pSide === 'r' ? 'b' : 'r';
-            if (inCheck(bd, oth) && KP.act) KP.act.show('☝️', '將軍!', { sfx: 'gogo', speak: '將軍!' });
+            if (inCheck(bd, oth)) vc(pSide === mySide ? 'me' : 'opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('xqCheck'), ms: 1450 });
             paint();
             if (!legalMoves(bd, oth).length) { sel = -1; legal = []; duelFinish(pSide); return; }
           }

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대 AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var GOALS = [20, 20, 24, 24, 28, 28, 32, 32, 36, 36, 40, 40, 45, 45, 50, 55];
   var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
   var STAGES = [];
@@ -158,10 +160,11 @@
         });
         if (S.phase === 'pass') {
           status.textContent = KP.t('ht_pass');
-          passBtn.style.display = ''; passBtn.disabled = S.passed.length !== 3 || busy;
+          passBtn.style.display = ''; passBtn.style.visibility = ''; passBtn.disabled = S.passed.length !== 3 || busy;
           passBtn.textContent = KP.t('ht_passBtn') + ' (' + S.passed.length + '/3)';
         } else {
-          passBtn.style.display = 'none';
+          /* 2026-12-22 Wave 2 — 패스 단계가 끝나도 버튼 자리를 비워 테이블 높이 고정(Δh 0) */
+          passBtn.style.display = ''; passBtn.style.visibility = 'hidden'; passBtn.disabled = true;
           status.textContent = busy ? KP.t('v6_aiTurn') : (S.turn === 0 ? KP.t('ht_status') : KP.t('v6_aiTurn'));
         }
         if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
@@ -249,6 +252,7 @@
         var gained = 0; S.trick.forEach(function (t) { gained += pts(t.c); });
         S.roundPts[win] += gained;
         if (S.trick.some(function (t) { return pts(t.c) > 0; })) KP.v6.setMsg(msg, '+ ' + (win + 1) + 'P');
+        if (gained > 0) vc(win === 0 ? 'me' : 'opp', 'trick', '', { ms: 1350, sub: '+' + gained + ' ♥ · P' + (win + 1) });
         S.trick = []; S.led = -1; S.leader = win; S.turn = win; S.trickNo = (S.trickNo || 0) + 1;
         paint();
         if (S.hands[0].length === 0 && S.hands[1].length === 0) { setTimeout(endRound, 250); return; }
@@ -262,6 +266,7 @@
         if (shooter >= 0) {
           for (var q = 0; q < 4; q++) S.scores[q] += (q === shooter ? 0 : 26);
           if (shooter === 0) KP.v6.setMsg(msg, KP.t('ht_moon'));
+          vc(shooter === 0 ? 'me' : 'opp', 'moon', '', { ms: 1400, text: KP.t('ht_moon') });
         } else {
           for (var k = 0; k < 4; k++) S.scores[k] += S.roundPts[k];
         }
@@ -280,9 +285,11 @@
         if (win) {
           status.textContent = KP.t('ht_win');
           KP.v6.win(holder, ctx, { title: KP.t('ht_win'), subKey: 'ht_winSub', vars: { me: mine, ai: Math.max.apply(null, others) }, speak: KP.t('ht_win') });
+          vc('me', 'win', '', { ms: 1500, sub: KP.t('ht_chip', { h: 0, s: mine, a: Math.max.apply(null, others) }) });
         } else {
           status.textContent = KP.t('v6_loseTitle');
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'ht_loseSub', vars: { me: mine, ai: Math.max.apply(null, others) } });
+          vc('opp', 'lose', '', { ms: 1500, sub: mine + ' : ' + Math.max.apply(null, others) });
         }
         KP.logic.hearts.live = { scores: S.scores.slice(), win: win };
       }

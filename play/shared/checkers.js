@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 16단계: 초급(새싹~초수) · 중급 · 고급 · 최고난도(명인·국수) */
   var STAGES = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8].map(function (lv, i) { return { lv: lv, n: i }; });
   var LV_CFG = [
@@ -221,7 +223,7 @@
           var all = genMoves(bd, sd);
           var fromThis = all.filter(function (m) { return m.from === sq; });
           if (!fromThis.length) {
-            if (all.length && all[0].caps.length) ctx.toast(KP.t('chkMustCapture'));
+            if (all.length && all[0].caps.length) { ctx.toast(KP.t('chkMustCapture')); vc('me', 'mustcap', '', { ms: 1350 }); }
             sel = -1; myMoves = [];
           } else { sel = sq; myMoves = all; }
           paint();
@@ -230,14 +232,18 @@
       function duelFinish(winnerSide) {
         over = true; busy = false;
         statusText(winnerSide === mySide ? KP.t('duelYouWin') : KP.t('duelYouLose'));
+        vc(winnerSide === mySide ? 'me' : 'opp', winnerSide === mySide ? 'win' : 'lose', '', { ms: 1450 });
         D.finish(winnerSide === mySide ? 'win' : 'loss', {});
       }
       function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[mv.to >> 3][mv.to & 7], mv.from >> 3, mv.from & 7, mv.to >> 3, mv.to & 7); } catch (e) {} }
       function play(mv) {
         if (KP.sfx) KP.sfx.play('piece');
         var caps0 = (mv.caps || []).map(function (ci) { return { sq: ci, sign: Math.sign(bd[ci] || 0) }; });
+        var k0 = kingCount(bd);
         bd = mv.board; lastMv = mv; sel = -1; myMoves = [];
         paint(); fly(mv);
+        if (caps0.length) vc('me', 'capture', caps0.length > 1 ? ' ×' + caps0.length : '', { clip: 'japatta', ko: true, ms: 1300 });
+        if (kingCount(bd) > k0) vc('me', 'king', '', { ms: 1300 });
         if (caps0.length && trays) caps0.forEach(function (cc) {
           try {
             var cel = board.cells[cc.sq >> 3][cc.sq & 7];
@@ -260,7 +266,10 @@
           busy = false;
           if (!ai) { winGame(); return; }
           var capsA = (ai.caps || []).map(function (ci) { return { sq: ci, sign: Math.sign(bd[ci] || 0) }; });
+          var k1 = kingCount(bd);
           bd = ai.board; lastMv = ai; paint(); fly(ai);
+          if (capsA.length) vc('opp', 'lost', capsA.length > 1 ? ' ×' + capsA.length : '', { clip: 'japatta', ko: true, ms: 1300 });
+          if (kingCount(bd) > k1) vc('opp', 'king', '', { ms: 1300 });
           if (capsA.length && trays) capsA.forEach(function (cc) {
             try {
               var cel = board.cells[cc.sq >> 3][cc.sq & 7];
@@ -276,10 +285,12 @@
       function winGame() {
         over = true; busy = false; statusText(KP.t('chkWin'));
         holder.appendChild(ctx.clearStage({ title: KP.t('chkWin'), sub: KP.t('chkWinSub', { lv: stName }), stars: '★★★' }));
+        vc('me', 'win', '', { ms: 1500 });
       }
       function loseGame() {
         over = true; busy = false; statusText(KP.t('loseTitle'));
         holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('chkLoseSub') }));
+        vc('opp', 'lose', '', { ms: 1500 });
       }
       if (D) {
         var findMove = function (b, sd, m) {
@@ -300,7 +311,7 @@
             var m = moves[applied].m; applied++;
             if (!m) continue;
             var sd = applied % 2 === 1 ? 1 : -1, mv = findMove(bd, sd, m);
-            if (mv) { bd = mv.board; lastMv = mv; if (KP.sfx) KP.sfx.play('piece'); }
+            if (mv) { var kcD = kingCount(bd); bd = mv.board; lastMv = mv; if (KP.sfx) KP.sfx.play('piece'); if (mv.caps && mv.caps.length) vc(sd === mySide ? 'me' : 'opp', sd === mySide ? 'capture' : 'lost', mv.caps.length > 1 ? ' ×' + mv.caps.length : '', { clip: 'japatta', ko: true, ms: 1300 }); if (kingCount(bd) > kcD) vc(sd === mySide ? 'me' : 'opp', 'king', '', { ms: 1300 }); }
             paint(); fly(mv);
             var oth = -sd;
             if (!genMoves(bd, oth).length) { sel = -1; myMoves = []; duelFinish(sd); return; }

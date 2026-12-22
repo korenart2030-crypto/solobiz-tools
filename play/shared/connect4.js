@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
+  function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var STAGES = [
     { d: 1, err: 0.60 }, { d: 1, err: 0.45 }, { d: 1, err: 0.30 }, { d: 1, err: 0.15 },
     { d: 2, err: 0.30 }, { d: 2, err: 0.20 }, { d: 2, err: 0.10 }, { d: 2, err: 0.05 },
@@ -144,10 +146,20 @@
         if (!over) status.textContent = D ? (turn === mySeat ? KP.t('duelMyTurn') : KP.t('duelOppTurn')) : (busy ? KP.t('aiThinking') : KP.t('c4_status', { lv: lvName }));
       }
       function markWin(w) { w.forEach(function (i) { cells[i].classList.add('is-win'); }); }
+      /* 한 수 더 두면 바로 이기는 열이 있는지(즉시 승리 위협) */
+      function winBoard(g0, p) {
+        for (var c = 0; c < C; c++) {
+          var r = dropRow(g0, c); if (r < 0) continue;
+          g0[r * C + c] = p; var w = winAt(g0, p); g0[r * C + c] = 0;
+          if (w) return true;
+        }
+        return false;
+      }
       function duelFinish(winner) {
         over = true; busy = false;
         status.textContent = winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose'));
         paint();
+        vc(winner === 0 ? 'me' : (winner === mySeat ? 'me' : 'opp'), winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'lose'), '', { ms: 1450 });
         D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
       }
       function onCol(c) {
@@ -168,7 +180,8 @@
         if (KP.sfx) KP.sfx.play('stone');
         paint();
         var w1 = winAt(st.g, 1);
-        if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
+        if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
+        if (winBoard(st.g, 1)) vc('me', 'oneaway', '', { ms: 1250 });
         turn = 2; busy = true; status.textContent = KP.t('aiThinking');
         setTimeout(aiTurn, 260);
       }
@@ -179,9 +192,10 @@
         turn = 1; busy = false; paint(); check();
       }
       function check() {
-        var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); return; }
-        var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); return; }
-        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); }
+        var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
+        var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); vc('opp', 'lose', '', { ms: 1500 }); return; }
+        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); vc('me', 'draw', '', { ms: 1400 }); return; }
+        if (winBoard(st.g, 2)) vc('opp', 'threat', '', { ms: 1350 });
       }
       if (D) {
         (D.moves || []).forEach(function (it, i) {
