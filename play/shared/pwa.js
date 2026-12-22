@@ -340,6 +340,9 @@
   var wantInstall = false, promoShown = false;
   function doInstallPromo() {
     if (promoShown || alreadyInstalled()) return;
+    /* 2026-12-22 — korenart.kr(마스터 프레임이 있는 페이지)에서는 ?install=1 설치 모달을 마스터 프레임이 띄운다.
+       여기서는 설치 모달을 띄우거나 URL 쿼리를 지우지 않는다. */
+    if (window.KORENART_MASTER_FRAME) { wantInstall = false; return; }
     promoShown = true; wantInstall = false;
     var b = document.getElementById('pwa-install-btn');
     if (b) { b.hidden = false; b.classList.add('pwa-install-glow'); }
