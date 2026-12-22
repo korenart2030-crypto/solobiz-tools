@@ -344,6 +344,8 @@
 .km-chip-more{border:1.5px solid #C62828;background:#C62828;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.8px;font-weight:900;cursor:pointer;line-height:1.2;white-space:nowrap}
 .km-chip-more:hover{background:#A61E1E;border-color:#A61E1E}
 .km-chip-more:focus-visible{outline:2px solid #12574A;outline-offset:2px}
+/* 가입 모달 칩 글자 — sub-modal.css 의 .km-dialog button(15px) 보다 우선해 member.css 설계값 12.8px 유지 (상위 5개가 2줄에 들어오도록) */
+.km-dialog .km-chip,.km-dialog .km-chip-more{font-size:12.8px}
 /* 모바일 390 — 가입 모달의 상위 5개 칩도 2줄 안에 들어오도록 축소 */
 @media (max-width:480px){
   .km-chips .km-chip{padding:5px 8px;font-size:11.4px}
