@@ -24,7 +24,7 @@
       guideAi: '내 차례에 바로 두고, 이기면 다음 급수로 차근차근 올라가요. 전부 100% 무료예요.',
       guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
       guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 1,000만 냥 = 열람권 1장.',
-      guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 나가기]를 누르면 이 급수 선택 화면으로 돌아와 다른 급수로 다시 도전할 수 있어요.',
+      guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [← 뒤로]나 [✕ 닫기]를 누르면 위의 대분류 탭을 누르지 않고 바로 게임 목록으로 돌아갈 수 있어요.',
       guideLock: "입문·초급·중급은 전 단계 100% 무료예요. 고급은 첫 단계까지 무료이고, 이메일을 한 번 등록하면 이 게임의 고급 나머지가 바로 열려요(+전자책 열람권 1장). 미션(글로벌 AI 무료 가입 20초 +3장 / 친구 추천 +1장)을 하나만 하면 모든 게임의 고급·최고 난이도가 영구 해제돼요. 유료 구독자는 즉시 전부 열려요.",
       curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
     },
@@ -34,7 +34,7 @@
       guideAi: 'Play right away on your turn. Win and climb to the next level — 100% free.',
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
-      guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Exit] during play to come back to this level-select screen and try another level.',
+      guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [← Back] or [✕ Close] during play to go straight back to the game list — no need to tap the top category tabs.',
       guideLock: "Starter, Beginner and Intermediate are 100% free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick partner mission (open a partner offer, 20 s, +3 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
@@ -44,7 +44,7 @@
       guideAi: '自分の番にすぐ打てます。勝てば次の級へ少しずつ上がります。すべて100%無料です。',
       guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
       guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
-      guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[✕ やめる]を押すと、この級選択画面に戻って別の級に挑戦できます。',
+      guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[← 戻る]や[✕ 閉じる]を押すと、上の大分類タブを押さずにすぐゲーム一覧へ戻れます。',
       guideLock: "入門・初級・中級は全ステージ100%無料です。上級は最初の1ステージまで無料、メールを1回登録するとこのゲームの上級の残りがすぐに開きます（電子書籍チケット+1枚）。ミッション（パートナーのページを20秒チェック+3枚／友だち紹介+1枚）を1つこなすと、全ゲームの上級・最上級がずっと解放されます。有料サブスクはミッションなしで全難易度がすぐに解放！",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
@@ -52,9 +52,9 @@
       exit: '✕ 離開', lobby: '← 大廳', selectTitle: '選擇等級', entry: '🎮 進入遊戲', picked: '已選等級',
       guideTitle: '模式說明', guideAiTitle: '🤖 單人 AI 對戰',
       guideAi: '輪到你就直接落子，贏了再一步步升到下一等級。全部 100% 免費。',
-      guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「兩」遊戲幣和高手對決的專用房。',
-      guideBigTitle: '🔥 高手大局', guideBig: '用「兩」遊戲幣和高手對決的專用房。1,000 萬兩 = 圖書券 1 張。',
-      guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[✕ 離開]即可回到這個選等級畫面，再選其他等級重新挑戰。',
+      guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「金幣」遊戲幣和高手對決的專用房。',
+      guideBigTitle: '🔥 高手大局', guideBig: '用「金幣」遊戲幣和高手對決的專用房。1,000 萬金幣 = 圖書券 1 張。',
+      guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[← 返回]或[✕ 關閉]，不必按上方大分類，就能直接回到遊戲列表。',
       guideLock: "入門、初級、中級全部關卡 100% 免費。高級第一關也免費，登記一次電郵即可開啟本遊戲高級的其餘關卡（電子書閱覽券 +1 張）。完成一項任務（開啟合作夥伴頁面 20 秒 +3 張／推薦好友 +1 張），所有遊戲的高級與最高難度永久解鎖。付費訂閱不需任務，全難度立即開啟！",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
     },
@@ -62,9 +62,9 @@
       exit: '✕ Beenden', lobby: '← Spielplatz', selectTitle: 'Stufe wählen', entry: '🎮 Spiel starten', picked: 'Gewählte Stufe',
       guideTitle: 'Spielmodi', guideAiTitle: '🤖 1 Spieler gegen KI',
       guideAi: 'Zieh gleich bei deinem Zug. Wenn du gewinnst, geht es Stufe für Stufe höher. Alles 100 % gratis.',
-      guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Nyang-Spielgeld.',
-      guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Nyang-Spielgeld. 10 Mio. Nyang = 1 Buch-Pass.',
-      guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Beenden] während des Spiels kommst du zur Stufenwahl zurück und kannst eine andere Stufe versuchen.',
+      guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Münzen-Spielgeld.',
+      guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Münzen-Spielgeld. 10 Mio. Münzen = 1 Buch-Pass.',
+      guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [← Zurück] oder [✕ Schließen] während des Spiels kommst du ohne Umweg über die oberen Tabs direkt zur Spieleliste zurück.',
       guideLock: "Einstieg, Anfänger und Mittelstufe sind 100 % kostenlos. Auch die erste Fortgeschrittenen-Stufe ist frei – eine E-Mail-Registrierung öffnet die übrigen Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass). EINE kurze Mission (20 s Partnerseite öffnen +3 Pässe / Freund empfehlen +1 Pass) schaltet Fortgeschritten & Experte aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
       curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
     },
@@ -74,7 +74,7 @@
       guideAi: 'Jouez dès votre tour. Si vous gagnez, vous montez petit à petit au niveau suivant. Tout est 100 % gratuit.',
       guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
       guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 10 M de pièces = 1 Pass Livre.',
-      guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Quitter] vous ramène à cet écran de choix pour essayer un autre niveau.',
+      guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [← Retour] ou [✕ Fermer] vous ramène directement à la liste des jeux, sans passer par les onglets du haut.',
       guideLock: "Initiation, Débutant et Intermédiaire sont 100 % gratuits. Le premier niveau Avancé est aussi gratuit : une inscription e-mail ouvre le reste des niveaux Avancé de ce jeu (+1 Pass Livre). UNE petite mission — ouvrez une page partenaire, 20 s (+3 pass) ou recommandez à un ami (+1 pass) — débloque pour toujours Avancé et Expert de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
       curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
     },
@@ -84,7 +84,7 @@
       guideAi: 'Juega en cuanto sea tu turno. Si ganas, subes poco a poco al siguiente nivel. Todo es 100 % gratis.',
       guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
       guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 10 millones de monedas = 1 Pase de Libro.',
-      guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Salir] te devuelve a esta pantalla de niveles para probar otro.',
+      guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [← Atrás] o [✕ Cerrar] te devuelve directamente a la lista de juegos, sin tocar las pestañas de arriba.',
       guideLock: "Iniciación, Principiante e Intermedio son 100 % gratis. El primer nivel Avanzado también es gratis: un registro por correo abre el resto de los niveles Avanzado de este juego (+1 Pase de Libro). UNA misión rápida — abre la página del socio, 20 s (+3 pases) o recomienda a un amigo (+1 pase) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
       curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
@@ -1526,12 +1526,18 @@
         top.setAttribute('data-minbar', '1');
         var back = document.getElementById('gv-back');
         if (back) {
-          /* 2026-12-22 슬림 헤더: ✕ 닫기 버튼 하나로만 */
-          back.classList.add('gv-exit');
-          var closeLbl = KP.t('gateClose') || 'Close';
-          back.textContent = '✕';
-          back.setAttribute('aria-label', closeLbl);
-          back.title = closeLbl;
+          /* 2026-12-22: 게임 중에도 대분류 탭을 누르지 않고 한 번에 목록으로 — [← 뒤로] · [✕ 닫기] 두 버튼 */
+          var backLbl = KP.t('gvBack') || '← 뒤로';
+          back.textContent = backLbl;
+          back.setAttribute('aria-label', backLbl);
+          back.title = backLbl;
+        }
+        var closeBtn = document.getElementById('gv-close');
+        if (closeBtn) {
+          var closeLbl = KP.t('gvClose') || '✕ 닫기';
+          closeBtn.textContent = closeLbl;
+          closeBtn.setAttribute('aria-label', closeLbl);
+          closeBtn.title = closeLbl;
         }
         var title = document.getElementById('gv-title');
         if (title && !document.getElementById('gv-nowstage')) {
@@ -2565,7 +2571,9 @@
       });
     });
     var back = document.getElementById('gv-back');
-    if (back) back.addEventListener('click', function () { KP.exitGame(); });
+    if (back) back.addEventListener('click', function () { KP.showHub(); });
+    var closeBtn = document.getElementById('gv-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () { KP.showHub(); });
     KP.renderAff();
     if (KP.stats) KP.stats.load();
     KP.renderAd(document.getElementById('hub-ad'));

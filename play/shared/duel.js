@@ -7,6 +7,7 @@
   var KP = window.KP; if (!KP) return;
   function appMode() { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); }
   function appBlocked(id) { try { return !!(appMode() && window.GameokApp && window.GameokApp.isBlocked && window.GameokApp.isBlocked(String(id || ''))); } catch (e) { return false; } }
+  function nyangMode() { try { return (KP.nyang && KP.nyang.mode) ? KP.nyang.mode() : 'big'; } catch (e) { return 'big'; } }
   var API = window.KORENART_DUEL_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/duel';
   var MEMBER_API = window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
   var DUEL_GAMES = ['gomoku', 'go', 'janggi', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers'];
@@ -25,7 +26,7 @@
   };
   function bigList() { return BIG_BY_LANG[KP.lang] || BIG_GAMES; }
   var BIG_PAYOUT_NUM = 9, BIG_PAYOUT_DEN = 10; /* 큰판 승리 지급률 90% → 기대값 음수(수수료 10%) */
-  var K_NYANG = 'knplay_nyang_v1', K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1', K_LEAVE = 'knplay_leave_after_v1';
+  var K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1', K_LEAVE = 'knplay_leave_after_v1';
 
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function setLs(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -37,61 +38,8 @@
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
 
   /* ============================================================
-     KP.nyang — 냥 게임머니 지갑 (내부 단위: 만 냥)
-     1,000만 냥 = 10M Coins = 1,000万両 = 1,000萬兩
-     ============================================================ */
-  KP.nyang = (function () {
-    var listeners = [];
-    function load() {
-      var o = jget(K_NYANG);
-      if (!o || typeof o !== 'object') { o = { bal: 0, init: false, at: Date.now() }; }
-      if (typeof o.bal !== 'number' || !isFinite(o.bal)) o.bal = 0;
-      return o;
-    }
-    function save(o) { o.at = Date.now(); jset(K_NYANG, o); }
-    function ensure() {
-      var o = load();
-      if (!o.init) { o.init = true; o.bal = 500; save(o); return { granted: true, bal: o.bal }; }
-      return { granted: false, bal: o.bal };
-    }
-    function bal() { ensure(); return load().bal; }
-    function setBal(n) { var o = load(); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire(); return o.bal; }
-    function add(n) { return setBal(bal() + Math.round(num(n))); }
-    function sub(n) { return setBal(bal() - Math.round(num(n))); }
-    function fmt(n) {
-      var v = Math.round(num(n));
-      if (KP.lang === 'en') { var m = v / 100; var s = (Math.round(m * 100) / 100).toString(); return s + 'M Coins'; }
-      if (KP.lang === 'ja') return v.toLocaleString('en-US') + '万両';
-      if (KP.lang === 'zh') return v.toLocaleString('en-US') + '萬兩';
-      return v.toLocaleString('en-US') + '만 냥';
-    }
-    function fmtShort(n) {
-      var v = Math.round(num(n));
-      if (KP.lang === 'en') return (Math.round(v / 100 * 100) / 100) + 'M';
-      if (KP.lang === 'ja') return v.toLocaleString('en-US') + '万両';
-      if (KP.lang === 'zh') return v.toLocaleString('en-US') + '萬兩';
-      return v.toLocaleString('en-US') + '만 냥';
-    }
-    function tickets() { return (KP.tickets && KP.tickets.total) ? KP.tickets.total() : 0; }
-    function isVip() { if (appMode()) return false; try { return !!(window.KP.ads && KP.ads.isAdFree && KP.ads.isAdFree()); } catch (e) { return false; } }
-    function subUrl() { if (appMode()) return '#'; try { return window.KORENART_SUBSCRIBE_URL || ('https://korenart.kr/store/' + (KP.lang || 'ko') + '/?subscribe=1'); } catch (e) { return 'https://korenart.kr/store/'; } }
-    function exchangeTicket() {
-      if (!KP.tickets || !KP.tickets.spend) return false;
-      if (tickets() < 1) return false;
-      if (!KP.tickets.spend(1)) return false;
-      add(1000);
-      return true;
-    }
-    function refresh() {
-      try {
-        var els = document.querySelectorAll('[data-nyang-bal]');
-        for (var i = 0; i < els.length; i++) els[i].textContent = KP.t('nyangBalance', { n: fmt(bal()) });
-      } catch (e) {}
-    }
-    function fire() { refresh(); for (var i = 0; i < listeners.length; i++) { try { listeners[i](); } catch (e) {} } }
-    function onChange(fn) { listeners.push(fn); }
-    return { KEY: K_NYANG, load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, tickets: tickets, isVip: isVip, subUrl: subUrl, exchangeTicket: exchangeTicket, refresh: refresh, onChange: onChange };
-  })();
+  /* KP.nyang — 🪙 게임머니 지갑은 shared/nyang.js 에서 먼저 정의한다 (nyang.js → duel.js 순서로 로드). */
+  if (!KP.nyang) return;
 
   /* ============================================================
      KP.room — 고수 큰판(천만냥방) · 이번 판 치고 나가기 예약 · 하던 게임 복귀
@@ -322,12 +270,22 @@
         var hubKids = [
           KP.h('div', { class: 'vipbanner__row' }, [
             KP.h('button', { class: 'btn btn--gold vipbanner__big', type: 'button', 'data-hub-big': '1', onclick: function () { openBigPicker(); } }, '🔥 ' + KP.t('bigTitle').replace('🔥 ', '') + ' · ' + KP.t('bigAllGames'))
-          ])
+          ]),
+          KP.h('div', { class: 'nyangbar', 'data-nyang-bar': '1' }, [nyangChipEl(), nyangExchBtn()])
         ];
         if (!appMode()) hubKids.push(vipStripEl());
         var el = KP.h('div', { id: 'kp-vip-banner', class: 'vipbanner', 'data-vip-banner': '1' }, hubKids);
         hub.insertBefore(el, hub.firstChild);
       } catch (e) {}
+    }
+    function nyangChipEl() {
+      return KP.h('span', { class: 'roombar__bal nyangchip', 'data-nyang-chip': '1' }, [
+        KP.h('span', { 'aria-hidden': 'true', text: '🪙 ' }),
+        KP.h('span', { 'data-nyang-amt': '1', text: KP.nyang.fmt(KP.nyang.bal()) })
+      ]);
+    }
+    function nyangExchBtn() {
+      return KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort'));
     }
     function leaveAfterToggleBtn() {
       return KP.h('button', { class: 'btn btn--sm roombar__toggle' + (leaveAfter ? ' is-armed' : ''), type: 'button', 'data-leave-after': leaveAfter ? '1' : '0',
@@ -340,6 +298,14 @@
         KP.clear(host);
         if (KP.duel && KP.duel.active && KP.duel.active()) { host.appendChild(KP.duel.barEl()); host.hidden = false; return; }
         if (!gameId) { host.hidden = true; return; }
+        /* window.KP_NYANG_MODE = 'all' (B안): 일반 게임도 자동으로 실전 배팅(판돈 차감·승리 지급) 적용 */
+        if (nyangMode() === 'all' && !big && !appMode() && KP.games[gameId]) {
+          big = { gameId: gameId, rounds: 0 };
+          if (KP.nyang.bal() < minStake(gameId)) {
+            var stAll = (KP.cur && KP.cur.id === gameId) ? KP.cur.stage : 0;
+            setTimeout(function () { if (big && big.gameId === gameId && KP.nyang.bal() < minStake(gameId)) openAllIn(gameId, stAll, 'all'); }, 250);
+          }
+        }
         var canDuel = !appMode() && DUEL_GAMES.indexOf(gameId) >= 0, canBig = bigAllowed(gameId);
         host.hidden = false;
         if (!canDuel && !canBig) {
@@ -348,17 +314,21 @@
           return;
         }
         if (big && big.gameId === gameId) {
-          host.appendChild(KP.h('div', { class: 'roombar roombar--big', 'data-big-bar': '1' }, [
-            KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.bal()) }), 'data-nyang-bal-room': '1' }),
-            leaveAfterToggleBtn(),
-            KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-big-exit': '1', onclick: exitBig }, KP.t('bigExit'))
-          ]));
+          var bk = [
+            KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.bal()) }), 'data-nyang-bal-room': '1' })
+          ];
+          if (canDuel && nyangMode() === 'all') bk.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
+          bk.push(nyangExchBtn());
+          bk.push(leaveAfterToggleBtn());
+          bk.push(KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-big-exit': '1', onclick: exitBig }, KP.t('bigExit')));
+          host.appendChild(KP.h('div', { class: 'roombar roombar--big', 'data-big-bar': '1' }, bk));
           return;
         }
         var kids = [];
         if (canDuel) kids.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
         if (canBig) kids.push(KP.h('button', { class: 'btn btn--gold btn--sm roombar__big', type: 'button', 'data-big-open': '1', onclick: function () { openBigModal(gameId); } }, KP.t('bigBtn')));
-        kids.push(KP.h('span', { class: 'roombar__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+        kids.push(nyangChipEl());
+        kids.push(nyangExchBtn());
         kids.push(leaveAfterToggleBtn());
         host.appendChild(KP.h('div', { class: 'roombar' }, kids));
         host.appendChild(KP.h('p', { class: 'roombar__note', text: KP.t('bigMini') }));
@@ -544,6 +514,7 @@
         KP.h('span', { class: 'roombar__label', text: '🤝 ' + KP.t('duelSeat', { me: KP.t('duelYou'), rival: KP.t('duelRival') }) }),
         KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
         KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }),
+        KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort')),
         KP.h('button', { class: 'btn btn--sm roombar__toggle' + (KP.room.leaveAfter() ? ' is-armed' : ''), type: 'button', 'data-leave-after': KP.room.leaveAfter() ? '1' : '0', onclick: function () { KP.room.toggleLeaveAfter(); } }, KP.room.leaveAfter() ? KP.t('duelLeaveAfterOn') : KP.t('duelLeaveAfter')),
         KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(); } }, KP.t('duelHome'))
       ]);

@@ -3188,3 +3188,70 @@ html{touch-action:manipulation;}
     font-size:13.5px; padding:5px 7px; min-height:38px; gap:3px; white-space:nowrap; letter-spacing:-.02em;}
   #hub .topnav__lib{flex:0 1 auto;}
 }
+
+/* ============================================================================
+   2026-12-22 (송중화 님 지시) — 게임 중 [← 뒤로] · [✕ 닫기] + 🪙 냥 잔고·🎫 환전
+   · 게임 팝업 상단바(gv-top)에 ← 뒤로 / ✕ 닫기를 항상 표시 — 대분류 탭을 누르지 않고
+     한 번에 게임 목록으로 돌아간다. 최소 탭 영역 38×38px, 360px~1280px 넘침 0.
+   · 룸바에 🪙 잔고 칩 + 🎫 열람권→게임머니 환전 버튼 표시(줄바꿈 허용).
+   ============================================================================ */
+#gameview .gv-top #gv-back,
+#gameview .gv-top #gv-close{
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  height:38px; min-height:38px; min-width:38px; width:auto; flex:0 0 auto;
+  padding:0 11px; margin:0; border-radius:999px; border:1.5px solid #14342B;
+  background:#FFFFFF; color:#14342B!important; font-family:inherit;
+  font-size:clamp(13px, 3.6vw, 15.5px); font-weight:900; letter-spacing:-.02em;
+  line-height:1; white-space:nowrap; cursor:pointer; box-shadow:0 2px 0 #14342B;
+  text-transform:none;
+}
+#gameview .gv-top #gv-close{
+  order:4; border-color:#8E1F18; background:linear-gradient(180deg,#F0654F,#C8372D);
+  color:#FFF9E9!important; box-shadow:0 2px 0 #8E1F18;
+}
+#gameview .gv-top #gv-back{order:0;}
+#gameview .gv-top #gv-back:active, #gameview .gv-top #gv-close:active{transform:translateY(2px); box-shadow:none;}
+#gameview .gv-top .gv-title{order:1;}
+#gameview .gv-top #gv-nowstage{order:2;}
+@media (max-width:759px){
+  #gameview .gv-sheet{--gv-top-h: clamp(40px, calc(4.98dvh + 2px), 44px);}
+  #gameview .gv-top #gv-back, #gameview .gv-top #gv-close{height:38px; min-height:38px; padding:0 9px; font-size:clamp(12.5px, 3.4vw, 14.5px);}
+}
+@media (max-width:430px){
+  /* 좁은 폰: 게임 이름과 [← 뒤로]·[✕ 닫기]가 다 보이도록 급수 칩은 잠시 숨긴다(상세 화면·결과에 표시됨) */
+  #gameview .gv-top #gv-nowstage{display:none;}
+  #gameview .gv-top .gv-title{font-size:clamp(16px, 4.6vw, 20px);}
+}
+@media (max-width:370px){
+  #gameview .gv-top{gap:3px;}
+  #gameview .gv-top #gv-back, #gameview .gv-top #gv-close{padding:0 7px; font-size:12.5px;}
+}
+@media (min-width:760px){
+  #gameview .gv-top #gv-back, #gameview .gv-top #gv-close{height:40px; min-height:40px; padding:0 14px; font-size:16px;}
+}
+
+/* 🪙 냥 잔고 칩 + 🎫 환전 버튼 — 게임 룸바 · 허브 배너 공용 */
+.nyangbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin:6px 0 2px;}
+.nyangbar .roombar__bal, .nyangchip, .roombar__bal.nyangchip{
+  display:inline-flex; align-items:center; gap:2px; font-weight:900; font-size:15px;
+  padding:3px 10px; border-radius:999px; background:linear-gradient(90deg,#FFE29A,#FFC94F);
+  color:#3A2700; border:1.5px solid #E0A526; white-space:nowrap;
+}
+.nyangbar .roombar__exch{min-height:40px; font-size:15px; padding:4px 12px;}
+#gameview #gv-roombar .roombar{flex-wrap:wrap; overflow:visible; row-gap:3px;}
+#gameview #gv-roombar .roombar__bal,
+#gameview #gv-roombar .roombar__bal.nyangchip{
+  display:inline-flex!important; align-items:center; gap:2px; white-space:nowrap;
+  min-height:26px; padding:0 8px; font-size:13px; font-weight:900; line-height:1;
+  border-radius:999px; background:linear-gradient(90deg,#FFE29A,#FFC94F); color:#3A2700; border:1px solid #E0A526;
+  flex:0 0 auto;
+}
+#gameview #gv-roombar .roombar__exch{white-space:nowrap; flex:0 0 auto;}
+@media (min-width:760px){
+  #gameview #gv-roombar .roombar__bal, #gameview #gv-roombar .roombar__bal.nyangchip{min-height:32px; padding:0 10px; font-size:15px;}
+}
+
+/* 2026-12-22 — 게임 팝업(body.playing)에서는 통합 마스터 프레임(#mpf, z-index 9990)을 숨긴다.
+   #mpf 헤더·대분류 탭이 게임뷰 상단 [← 뒤로]·[✕ 닫기]와 룸바를 덮어, 게임 중에는 대분류 탭만
+   보이던 문제를 없앤다. (게임을 닫으면 몸통 클래스가 빠지며 #mpf 가 바로 다시 보인다) */
+body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:none!important; }
