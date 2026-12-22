@@ -25,11 +25,11 @@
     { wd: 0.70, noise: 3, rp: 0.10, block: 1, ply: 0, top: 1 },
     { wd: 0.88, noise: 2, rp: 0.04, block: 1, ply: 0, top: 1 },
     { wd: 0.95, noise: 1, rp: 0, block: 1, ply: 0, top: 1 },
-    { wd: 1.00, noise: 0.5, rp: 0, block: 1, ply: 2, top: 8 },
-    { wd: 1.05, noise: 0.6, rp: 0, block: 1, ply: 2, top: 10 },
-    { wd: 1.10, noise: 0.5, rp: 0, block: 1, ply: 3, top: 12 },
-    { wd: 1.15, noise: 0.4, rp: 0, block: 1, ply: 3, top: 14 },
-    { wd: 1.20, noise: 0.35, rp: 0, block: 1, ply: 4, top: 20 }
+    { wd: 1.00, noise: 1.0, rp: 0, block: 1, ply: 1, top: 6 },
+    { wd: 1.04, noise: 1.0, rp: 0, block: 1, ply: 2, top: 8 },
+    { wd: 1.08, noise: 0.9, rp: 0, block: 1, ply: 2, top: 8 },
+    { wd: 1.10, noise: 0.9, rp: 0, block: 1, ply: 2, top: 10 },
+    { wd: 1.12, noise: 0.85, rp: 0, block: 1, ply: 2, top: 10 }
   ];
   var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 

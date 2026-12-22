@@ -12,15 +12,15 @@
     { w: 9, h: 9, lv: 7 }, { w: 9, h: 9, lv: 8 }
   ];
   var LV_CFG = [
-    { rand: 0.45, depth: 1, noise: 18, pick: 3 },
+    { rand: 0.36, depth: 1, noise: 16, pick: 3 },
     { rand: 0.15, depth: 1, noise: 10, pick: 2 },
     { rand: 0.05, depth: 1, noise: 8, pick: 2 },
     { rand: 0, depth: 1, noise: 5, pick: 2 },
     { rand: 0, depth: 2, noise: 2, pick: 1 },
-    { rand: 0, depth: 2, noise: 6, pick: 1 },
-    { rand: 0, depth: 3, noise: 3, pick: 1 },
-    { rand: 0, depth: 4, noise: 1, pick: 1 },
-    { rand: 0, depth: 5, noise: 2, pick: 1 }
+    { rand: 0, depth: 2, noise: 9, pick: 1 },
+    { rand: 0, depth: 2, noise: 10, pick: 1 },
+    { rand: 0, depth: 3, noise: 10, pick: 1 },
+    { rand: 0, depth: 3, noise: 8, pick: 1 }
   ];
   var SEARCH_DEADLINE = 0;
   var GLYPH = { 1: '歩', 2: '香', 3: '桂', 4: '銀', 5: '金', 6: '角', 7: '飛', 8: '玉', 9: 'と', 10: '杏', 11: '圭', 12: '全', 14: '馬', 15: '龍' };

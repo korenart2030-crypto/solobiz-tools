@@ -151,7 +151,7 @@
       function aiMove() {
         if (over_) return;
         var lv = cfg.lv;
-        var depth = lv <= 2 ? 0 : (lv <= 4 ? 2 : (lv <= 6 ? 4 : 5));
+        var depth = lv <= 2 ? 0 : (lv <= 4 ? 2 : (lv <= 6 ? 3 : 4));   /* 골든 밸런스 */
         var nodes = { n: 0 };
         var pick = -1;
         if (lv <= 2 && Math.random() < 0.35) {

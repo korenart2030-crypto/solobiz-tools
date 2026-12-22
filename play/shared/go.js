@@ -10,11 +10,11 @@
     { b: 19, lv: 1, ro: 0, ms: 0 }, { b: 19, lv: 1, ro: 0, ms: 0 }, { b: 19, lv: 2, ro: 0, ms: 0 }, { b: 19, lv: 2, ro: 0, ms: 0 },
     { b: 19, lv: 3, ro: 2, ms: 0 }, { b: 19, lv: 3, ro: 4, ms: 0 }, { b: 19, lv: 4, ro: 6, ms: 0 },
     { b: 19, lv: 4, ro: 8, ms: 0 }, { b: 19, lv: 5, ro: 10, ms: 0 }, { b: 19, lv: 5, ro: 12, ms: 0 },
-    { b: 19, lv: 6, ro: 14, ms: 0 }, { b: 19, lv: 6, ro: 16, ms: 0 },
-    { b: 19, lv: 7, ro: 28, ms: 120 }, { b: 19, lv: 7, ro: 36, ms: 150 },
-    { b: 19, lv: 8, ro: 56, ms: 220 }, { b: 19, lv: 8, ro: 72, ms: 280 },
-    { b: 19, lv: 9, ro: 112, ms: 460 }, { b: 19, lv: 9, ro: 150, ms: 560 },
-    { b: 19, lv: 10, ro: 220, ms: 820 }
+    { b: 19, lv: 6, ro: 10, ms: 0 }, { b: 19, lv: 6, ro: 12, ms: 0 },
+    { b: 19, lv: 7, ro: 18, ms: 90 }, { b: 19, lv: 7, ro: 22, ms: 110 },
+    { b: 19, lv: 8, ro: 26, ms: 140 }, { b: 19, lv: 8, ro: 30, ms: 160 },
+    { b: 19, lv: 9, ro: 34, ms: 180 }, { b: 19, lv: 9, ro: 40, ms: 200 },
+    { b: 19, lv: 8, ro: 46, ms: 230 }
   ];
 
   function neighbors(b, r, c) {

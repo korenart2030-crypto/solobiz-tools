@@ -5,10 +5,10 @@
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var STAGES = [
-    { d: 1, err: 0.60 }, { d: 1, err: 0.45 }, { d: 1, err: 0.30 }, { d: 1, err: 0.15 },
+    { d: 1, err: 0.52 }, { d: 1, err: 0.42 }, { d: 1, err: 0.30 }, { d: 1, err: 0.15 },
     { d: 2, err: 0.30 }, { d: 2, err: 0.20 }, { d: 2, err: 0.10 }, { d: 2, err: 0.05 },
-    { d: 3, err: 0.12 }, { d: 3, err: 0.06 }, { d: 3, err: 0.02 }, { d: 3, err: 0 },
-    { d: 4, err: 0 }, { d: 4, err: 0 }, { d: 5, err: 0 }, { d: 5, err: 0 }
+    { d: 3, err: 0.12 }, { d: 3, err: 0.06 }, { d: 3, err: 0.02 }, { d: 3, err: 0.04 },
+    { d: 3, err: 0.04 }, { d: 3, err: 0.03 }, { d: 4, err: 0.03 }, { d: 4, err: 0.02 }
   ];
   var C = 7, R = 6;
   function init() { var g = new Array(C * R); for (var i = 0; i < C * R; i++) g[i] = 0; return { g: g }; }

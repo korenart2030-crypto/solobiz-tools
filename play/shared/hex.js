@@ -77,6 +77,8 @@
     });
     scored.sort(function (a, b) { return b.sc - a.sc; });
     var k = lv <= 1 ? 3 : (lv <= 3 ? 2 : 1);
+    /* 골든 밸런스: 초고수(lv>=6)도 30% 확률로 2순위 수 고려 */
+    if (k === 1 && lv >= 6 && rr() < 0.30) k = 2;
     return scored[Math.min(scored.length - 1, Math.floor(rr() * k))].idx;
   }
   KP.logic = KP.logic || {};

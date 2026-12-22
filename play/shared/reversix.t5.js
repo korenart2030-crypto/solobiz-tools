@@ -47,7 +47,7 @@
   }
   function aiPick(b, p, lv) {
     var ms = legal(b, p); if (!ms.length) return -1;
-    var depth = lv <= 1 ? 0 : (lv <= 3 ? 1 : (lv <= 5 ? 2 : (lv <= 7 ? 4 : 5)));
+    var depth = lv <= 1 ? 0 : (lv <= 3 ? 1 : (lv <= 5 ? 2 : 3));   /* 골든 밸런스: 초고수도 3수(기존 5수) */
     var best = ms[0], bv = -1e9;
     var order = ms.slice(); if (lv <= 3) order.sort(function () { return Math.random() - 0.5; });
     for (var k = 0; k < order.length; k++) {

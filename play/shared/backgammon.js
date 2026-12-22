@@ -68,9 +68,9 @@
         for (var m = 0; m < ms.length; m++) {
           var t = applyMove(sc, side, ms[m]);
           var val = -pipCount(t, side) * 2 + (side === 'ai' ? t.offAi : t.offMe) * 14;
-          if (lv <= 2) val += Math.random() * 6;
-          else if (lv <= 4) val += Math.random() * 2;
-          else val += Math.random() * 0.8;   /* 2026-12-23 — 최고 난이도도 확률 0 아님 */
+          if (lv <= 2) val += Math.random() * 5;
+          else if (lv <= 4) val += Math.random() * 2.5;
+          else val += Math.random() * 2.0;   /* 골든 밸런스: 최고 난이도 변동폭 확대(16% 목표) */
           if (val > bestVal) { bestVal = val; best = { mv: ms[m], di: d }; }
         }
       }

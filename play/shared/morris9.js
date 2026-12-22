@@ -119,7 +119,7 @@
     var moves = legalMoves(s, p);
     if (!moves.length) return null;
     if (lv >= 5) {
-      var depth = lv <= 6 ? 2 : (lv <= 7 ? 3 : 4);
+      var depth = lv <= 6 ? 2 : (lv <= 7 ? 2 : 3);   /* 골든 밸런스 */
       var opp = p === 1 ? 2 : 1;
       var bestMv = moves[0], bestVal = -1e9, alpha = -1e9, beta = 1e9;
       /* 1수순 평가로 정렬한 뒤 전체 수읽기 */
@@ -132,7 +132,7 @@
       for (var i = 0; i < order.length; i++) {
         var v = -searchBest(order[i].st, opp, depth - 1, -beta, -alpha).score;
         /* 2026-12-23 — 고난도도 미세한 확률 변동을 남겨 매 판 다른 수가 나온다 */
-        v += (Math.random() - 0.5) * 0.9;
+        v += (Math.random() - 0.5) * 1.6;   /* 골든 밸런스: 변동폭 확대 */
         if (v > bestVal) { bestVal = v; bestMv = order[i].mv; }
         if (bestVal > alpha) alpha = bestVal;
       }

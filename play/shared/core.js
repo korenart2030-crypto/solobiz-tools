@@ -1794,7 +1794,7 @@
      실제 사용자 통계가 아닌 난이도 설계 목표치 — 입문 90% · 초급 70% · 중급 45% · 고급 20% · 최고 난이도 5%.
      실제 기록(도전/성공/실패)은 KP.stats 가 그대로 factual 하게 표시하고, 이 값은 「목표 승률」이라고 명시한다. */
   KP.targetWin = (function () {
-    var PCT = [90, 70, 45, 20, 5];
+    var PCT = [85, 68, 50, 32, 16];   /* 2026-12-23 골든 밸런스(사용자 확정): 입문 85 · 초급 68 · 중급 50 · 고급 32 · 초고수 16(≈15~18%) — 실제 통계 아님(AI 설계 목표) */
     var TWIN = {
       ko: { pill: '🎯 목표 승률 ≈ {p}%', short: '🎯 목표 승률 ≈ {p}%', note: '※ 실제 사용자 통계가 아닌 AI 설계 목표 승률입니다', result: '🎯 AI 설계 목표 승률 ≈ {p}%' },
       en: { pill: '🎯 Target win rate ≈ {p}%', short: '🎯 Target win rate ≈ {p}%', note: '※ AI design-target win rate (not live user stats)', result: '🎯 AI design-target win rate ≈ {p}%' },

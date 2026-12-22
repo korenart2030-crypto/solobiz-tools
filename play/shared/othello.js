@@ -5,10 +5,10 @@
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var STAGES = [
-    { b: 6, d: 1, err: 0.65, cor: 0.5 }, { b: 6, d: 1, err: 0.50, cor: 0.7 }, { b: 6, d: 1, err: 0.35, cor: 0.9 }, { b: 6, d: 1, err: 0.20, cor: 1.0 },
+    { b: 6, d: 1, err: 0.58, cor: 0.55 }, { b: 6, d: 1, err: 0.50, cor: 0.7 }, { b: 6, d: 1, err: 0.35, cor: 0.9 }, { b: 6, d: 1, err: 0.20, cor: 1.0 },
     { b: 8, d: 1, err: 0.35, cor: 0.6 }, { b: 8, d: 1, err: 0.25, cor: 0.8 }, { b: 8, d: 2, err: 0.15, cor: 0.8 }, { b: 8, d: 2, err: 0.10, cor: 1.0 },
-    { b: 8, d: 2, err: 0.08, cor: 1.0 }, { b: 8, d: 2, err: 0.05, cor: 1.1 }, { b: 8, d: 2, err: 0.02, cor: 1.2 }, { b: 8, d: 3, err: 0.03, cor: 1.2 },
-    { b: 8, d: 3, err: 0, cor: 1.3 }, { b: 8, d: 3, err: 0, cor: 1.4 }, { b: 8, d: 4, err: 0, cor: 1.6 }, { b: 8, d: 5, err: 0, cor: 1.9 }
+    { b: 8, d: 2, err: 0.08, cor: 1.0 }, { b: 8, d: 2, err: 0.05, cor: 1.1 }, { b: 8, d: 2, err: 0.02, cor: 1.2 }, { b: 8, d: 2, err: 0.05, cor: 1.15 },
+    { b: 8, d: 2, err: 0.06, cor: 1.1 }, { b: 8, d: 2, err: 0.05, cor: 1.15 }, { b: 8, d: 3, err: 0.04, cor: 1.2 }, { b: 8, d: 3, err: 0.03, cor: 1.25 }
   ];
   var DIRS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
   function init(stage) {

@@ -16,7 +16,7 @@
     R: '차', H: '마', E: '상', A: '사', K: '초', C: '포', P: '졸',
     r: '차', h: '마', e: '상', a: '사', k: '한', c: '포', p: '병'
   };
-  var DEPTH = [0, 1, 1, 2, 2, 2, 3, 4, 5];
+  var DEPTH = [0, 1, 1, 2, 2, 2, 2, 3, 3];   /* 골든 밸런스: 최고 난이도 과도한 수읽기 완화 */
   var SEARCH_DEADLINE = 0;
 
   function initBoard() {
@@ -262,7 +262,7 @@
       return scored0[Math.min(scored0.length - 1, Math.floor((rnd ? rnd() : 0) * Math.min(3, scored0.length)))].mv;
     }
     var depth = DEPTH[Math.min(DEPTH.length - 1, lv)];
-    var noise = lv <= 2 ? 22 : (lv <= 4 ? 10 : (lv <= 6 ? 4 : 2));
+    var noise = lv <= 2 ? 20 : (lv <= 4 ? 10 : (lv <= 6 ? 5 : 6));
     /* 반복 심화 + 시간 상한(최고난이도도 오래 멈추지 않게) — 완료된 깊이의 최선수 유지 */
     var budget = lv >= 7 ? 1100 : (lv >= 5 ? 400 : 0);
     var t0 = Date.now();

@@ -9,14 +9,14 @@
     return { rating: r, lv: [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7][i] };
   });
   var LV_CFG = [
-    { rand: 0.55, depth: 1, noise: 70, pick: 3 },
-    { rand: 0.15, depth: 1, noise: 45, pick: 2 },
+    { rand: 0.42, depth: 1, noise: 58, pick: 3 },
+    { rand: 0.10, depth: 1, noise: 40, pick: 2 },
     { rand: 0, depth: 1, noise: 30, pick: 2 },
     { rand: 0, depth: 1, noise: 18, pick: 1 },
     { rand: 0, depth: 2, noise: 10, pick: 1 },
-    { rand: 0, depth: 3, noise: 3, pick: 1 },
-    { rand: 0, depth: 4, noise: 5, pick: 1 },
-    { rand: 0, depth: 5, noise: 3, pick: 1 }
+    { rand: 0, depth: 2, noise: 10, pick: 1 },
+    { rand: 0, depth: 3, noise: 14, pick: 1 },
+    { rand: 0, depth: 3, noise: 10, pick: 1 }
   ];
   var SEARCH_DEADLINE = 0;
   var N_DIRS = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];

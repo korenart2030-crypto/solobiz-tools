@@ -7,15 +7,15 @@
   /* 16단계: 초급(새싹~초수) · 중급 · 고급 · 최고난도(명인·국수) */
   var STAGES = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8].map(function (lv, i) { return { lv: lv, n: i }; });
   var LV_CFG = [
-    { rand: 0.35, depth: 1, noise: 120, pick: 2 },
+    { rand: 0.28, depth: 1, noise: 100, pick: 2 },
     { rand: 0.15, depth: 1, noise: 70, pick: 2 },
     { rand: 0.05, depth: 2, noise: 40, pick: 2 },
     { rand: 0, depth: 2, noise: 20, pick: 1 },
     { rand: 0, depth: 3, noise: 12, pick: 1 },
     { rand: 0, depth: 3, noise: 6, pick: 1 },
-    { rand: 0, depth: 4, noise: 2, pick: 1 },
-    { rand: 0, depth: 4, noise: 8, pick: 1 },
-    { rand: 0, depth: 5, noise: 5, pick: 1 }
+    { rand: 0, depth: 3, noise: 14, pick: 1 },
+    { rand: 0, depth: 3, noise: 18, pick: 1 },
+    { rand: 0, depth: 3, noise: 14, pick: 1 }
   ];
   var ALL4 = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
 
