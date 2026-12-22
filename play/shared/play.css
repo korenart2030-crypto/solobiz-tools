@@ -3462,3 +3462,16 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
 #gameview .result .rvquick__title{font-size:13.5px}
 #gameview .result .rvqstar{min-height:38px;font-size:25px}
 #gameview .result .rvquick__send{min-height:38px;font-size:13.5px;padding:3px 8px}
+
+/* 2026-12-23 UX 감사 ②-4 — 최근 플레이한 게임 '이어서 하기' 1탭 바 */
+.resumebar{max-width:var(--max);margin:8px auto 0;padding:0 12px}
+.resumebar[hidden]{display:none!important}
+.resumebtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid #0E6B3A;background:linear-gradient(180deg,#EAFBF0,#D2F3DE);color:#0B4A28;border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit}
+.resumebtn:active{transform:translateY(1px)}
+.resumebtn__tag{flex:0 0 auto;font-size:12px;font-weight:900;background:#0E6B3A;color:#fff;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.resumebtn__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.resumebtn__t{font-size:15px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resumebtn__s{font-size:12px;font-weight:700;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resumebtn__go{flex:0 0 auto;font-size:13px;font-weight:900;white-space:nowrap}
+.gcard--last{outline:2px solid #0E6B3A;outline-offset:2px}
+.gcard--last .gcard__cta{color:#0E6B3A;font-weight:900}

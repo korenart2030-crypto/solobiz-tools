@@ -8,20 +8,20 @@
   var HTML_LANG = { kr: "ko", en: "en", jp: "ja", cn: "zh-Hant" };
   var META = {
     kr: {
-      title: "실무 키트·전자책·명작 동화·자격증 수험서 314종 — KORENART PRESS | 전체 상품을 메인에서 한눈에 · 무료 7종 0원 · 소규모 사업자 계산기·AI 글쓰기 부업·혈당 관리",
-      desc: "4개 언어 전체 314종 — 실무 키트·전자책·명작 동화·생활회화·자격증 수험서·취미. 분류 탭으로 한눈에 보고, 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
+      title: "전체 581종 · 한국어 188종 · 웹 바로보기 301종 — KORENART PRESS | 가입 없이 무료 열람 → 이메일 +1장 · 미션 +5장 · 친구 초대 +10장",
+      desc: "전체 581종(한국어 188종 · 웹 바로보기 301종) — 실무 키트·전자책·명작 동화·생활회화·자격증 수험서·취미. 가입 없이 무료 열람 → 이메일 +1장 · 미션 +5장 · 친구 초대 +10장. 무료 7종(0원)은 회원가입 없이 바로. 런칭 특가 2,900원부터."
     },
     en: {
-      title: "All 314 titles kits, e-books, tales & exam prep | KORENART PRESS — browse the whole store by category",
-      desc: "313 products in four languages: business kits, practical e-books, audio fairy tales, exam prep and hobby titles. 7 free samples at $0; paid titles from $2.99."
+      title: "All 581 titles · Korean 188 · Web-readable 301 | KORENART PRESS — Free reading with no sign-up → Email +1 · Mission +5 · Friend invite +10",
+      desc: "All 581 titles across 7 languages (Korean 188 · Web-readable 301): business kits, practical e-books, audio fairy tales, exam prep and hobby titles. Free reading with no sign-up → Email +1 · Mission +5 · Friend invite +10. 7 free samples at $0; paid titles from $2.99."
     },
     jp: {
-      title: "4か国語・全314点 — 実務キット・電子書籍・童話・資格対策 | KORENART PRESS — 分類タブで全商品をひと目で",
-      desc: "4か国語の全314点 — 実務キット・電子書籍・名作童話・会話・資格対策・趣味。分類タブから全商品をひと目で。無料7点（0円）もすぐ、有料は¥300台から。"
+      title: "全体581点 · 韓国語188点 · ウェブで読める301点 | KORENART PRESS — 登録なしで無料閲覧 → メール +1枚 · ミッション +5枚 · 友だち招待 +10枚",
+      desc: "全体581点（韓国語188点・ウェブで読める301点）— 実務キット・電子書籍・名作童話・会話・資格対策・趣味。登録なしで無料閲覧 → メール +1枚 · ミッション +5枚 · 友だち招待 +10枚。無料7点（0円）もすぐ、有料は¥300台から。"
     },
     cn: {
-      title: "四種語言共 314 件 — 實務工具包·電子書·童話·資格考試 | KORENART PRESS — 分類標籤一眼看全",
-      desc: "四種語言共 314 件：實務工具包、實用電子書、有聲童話、資格考試與興趣資料。3 份免費試讀 $0，付費商品 $2.99 起。"
+      title: "全站581件 · 韓語188件 · 網頁直接看301件 | KORENART PRESS — 免註冊免費閱讀 → 電子郵件 +1 張 · 任務 +5 張 · 好友邀請 +10 張",
+      desc: "全站581件（韓語188件・網頁直接看301件）：實務工具包、實用電子書、有聲童話、資格考試與興趣資料。免註冊免費閱讀 → 電子郵件 +1 張 · 任務 +5 張 · 好友邀請 +10 張。3 份免費試讀 $0，付費商品 $2.99 起。"
     }
   };
 

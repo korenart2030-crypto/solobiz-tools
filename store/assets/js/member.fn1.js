@@ -436,6 +436,13 @@
       zh: "魔術連結已過期或不正確，請重新以電子郵件取得。"
     }
   };
+  /* 2026-12-23 UX 감사 ①-2 — de·fr·es 회원 페이지·모달·오류 문구 (X 표에 없는 언어는 이 표에서 채운다) */
+  (function () {
+    var X7 = {"de": {"signup_now": "🎁 Jetzt 1 Buch gratis sichern", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "🔗 Meinen Einladungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "📩 E-Mail eintragen — sofort 1 Buch gratis", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "✅ Registrierung abgeschlossen! 1 Gratis-Buch-Pass ist sofort für Sie reserviert", "keep_credits_hint": "💡 Nur im Browser-Cookie gespeichert, können Ihre Pässe beim Gerätewechsel oder Aufräumen des Browsers verloren gehen. Mit einer Zeile E-Mail bleiben Pässe und Vorteile dauerhaft sicher — auf jedem Gerät weiter nutzbar.", "keep_credits_btn": "📩 Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "🎟️ Gratis-Buch-Pässe (beliebiger Titel): {N}", "gate_steps": "① E-Mail in 1 Sekunde registrieren → Einladungslink sofort verfügbar → ② Mit Kopieren · Messenger · SMS senden → ③ Freund erhält 1 Buch + Sie erhalten 1 Buch gratis!", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "🔗 Mein Einladungslink — meldet sich Ihr Freund über diesen Link an, erhält er 1 Buch + Sie erhalten 1 Buch!", "gate_sms": "💬 SMS", "gate_share_label": "💌 Mein Einladungslink — mit einem Klick kopieren oder direkt teilen (Freund erhält 1 Buch + Sie erhalten 1 Buch!)", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Tippen Sie auf den Magic Link in der E-Mail, um Ihren Einladungslink und Ihre Gratis-Pässe sofort zu sehen.", "magic_login_ok": "✅ Sie sind angemeldet — Empfehlungscode, Gratis-Pässe und freigeschaltete Bücher wurden geladen.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "🎁 Recevoir 1 livre gratuit tout de suite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "🔗 Copier mon lien d’invitation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "📩 Saisissez votre e-mail — 1 livre gratuit tout de suite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "✅ Inscription terminée ! 1 crédit livre gratuit est à vous tout de suite", "keep_credits_hint": "💡 Enregistrés uniquement dans le cookie du navigateur, vos crédits peuvent disparaître si vous changez d’appareil ou nettoyez votre navigateur. Avec une ligne d’e-mail, vos crédits et avantages restent en sécurité pour toujours — utilisables partout.", "keep_credits_btn": "📩 Conserver pour toujours avec un e-mail (+1 crédit)", "nav_credit": "🎟️ Crédits livres gratuits (titre au choix) : {N}", "gate_steps": "① Inscription e-mail en 1 seconde → lien d’invitation émis immédiatement → ② Envoyez-le avec les boutons copier · messagerie · SMS → ③ Votre ami reçoit 1 livre + vous recevez 1 livre gratuit !", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "🔗 Mon lien d’invitation — si votre ami s’inscrit avec ce lien, il reçoit 1 livre + vous recevez 1 livre !", "gate_sms": "💬 SMS", "gate_share_label": "💌 Mon lien d’invitation — copiez en un clic ou partagez (votre ami reçoit 1 livre + vous recevez 1 livre !)", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Touchez le lien magique dans l’e-mail pour voir tout de suite votre lien d’invitation et vos crédits gratuits.", "magic_login_ok": "✅ Vous êtes connecté — votre code de parrainage, vos crédits gratuits et vos livres débloqués sont chargés.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "🎁 Recibir 1 libro gratis ahora mismo", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "🔗 Copiar mi enlace de invitación", "open_book": "📖 Abrir el libro", "email_signup_instead": "📩 Escribe tu correo — 1 libro gratis al instante", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "✅ ¡Registro completado! 1 pase de libro gratis es tuyo ahora mismo", "keep_credits_hint": "💡 Guardados solo en la cookie del navegador, tus pases pueden perderse si cambias de dispositivo o limpias el navegador. Con una línea de correo, tus pases y ventajas quedan a salvo para siempre, disponibles en cualquier lugar.", "keep_credits_btn": "📩 Conservar para siempre con un correo (+1 pase)", "nav_credit": "🎟️ Pases de libro gratis (cualquier título): {N}", "gate_steps": "① Registro con correo en 1 segundo → enlace de invitación al instante → ② Envíalo con los botones copiar · mensajería · SMS → ③ ¡Tu amigo recibe 1 libro + tú recibes 1 libro gratis!", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "🔗 Mi enlace de invitación — si tu amigo se registra con este enlace, recibe 1 libro + tú recibes 1 libro", "gate_sms": "💬 SMS", "gate_share_label": "💌 Mi enlace de invitación — copia con un clic o comparte (¡tu amigo recibe 1 libro + tú recibes 1 libro!)", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Pulsa el enlace mágico del correo para ver al instante tu enlace de invitación y tus pases gratis.", "magic_login_ok": "✅ Sesión iniciada — tu código de referido, tus pases gratis y tus libros desbloqueados ya están cargados.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
+    Object.keys(X7).forEach(function (lg) {
+      Object.keys(X7[lg]).forEach(function (k) { if (X[k]) X[k][lg] = X7[lg][k]; else X[k] = { ko: X7[lg][k] }; });
+    });
+  })();
   function x(key, lang) { return (X[key] && (X[key][lang] || X[key][fallbackLang(lang)] || X[key].ko)) || ""; }
 
   /* v5 원클릭 인증/열람 문구 — member-data.js 의 D.claim[lang] 에서 읽는다(없으면 X 표로 폴백) */
@@ -566,6 +573,63 @@
       INVALID_COUPON: "請確認優惠券代碼。（例：KRN-AB12-CD34）", COUPON_USED: "此優惠券已使用過。每張優惠券限用 1 次。",
       MAIL_UNAVAILABLE: "已達每日寄送上限，暫時無法寄送，請稍後再試。",
       SERVER_ERROR: "發生暫時性錯誤，請稍後再試。"
+    },
+    de: {
+      BAD_ACTION: "Unbekannte Anfrage.", BAD_REQUEST: "Ungültiges Anfrageformat.", INVALID_EMAIL: "Bitte prüfen Sie Ihre E-Mail-Adresse.",
+      INVALID_LANG: "Nicht unterstützte Sprache. (ko/en/ja/zh/de/fr/es)", INVALID_INTERESTS: "Bitte wählen Sie mindestens ein Interesse.",
+      CONSENT_REQUIRED: "Für die 📩 kostenlose E-Mail-Registrierung sind sowohl die Datenschutz- als auch die Newsletter-Einwilligung erforderlich.",
+      EMAIL_EXISTS: "Diese E-Mail-Adresse ist bereits über die 📩 kostenlose E-Mail-Registrierung angemeldet. Fordern Sie per E-Mail einen Magic Link an, um Einladungslink und Pässe zu sehen.",
+      RATE_LIMITED: "Zu viele Anfragen. Bitte versuchen Sie es später erneut.", UNAUTHORIZED: "Mitgliedsbestätigung erforderlich.",
+      INVALID_TOKEN: "Ihre Mitgliedssitzung konnte nicht bestätigt werden. Bitte fordern Sie per E-Mail einen Magic Link an.",
+      TOKEN_EXPIRED: "Ihre Sitzung ist abgelaufen. Bitte fordern Sie per E-Mail einen Magic Link an.",
+      ACCOUNT_DISABLED: "Dieses Konto ist nicht verfügbar.", NOT_FOUND: "Buch nicht gefunden.",
+      NOT_REDEEMABLE: "Dieses Buch ist nicht für einen Gratis-Pass geeignet. Gratis-Bücher können ohne Pass gelesen werden.",
+      ALREADY_UNLOCKED: "Dieses Buch ist bereits mit einem Pass freigeschaltet.", NO_CREDITS: "Sie haben keine Gratis-Pässe. Laden Sie einen Freund ein, um einen zu erhalten.",
+      INVALID_CODE: "Empfehlungscode nicht gefunden.",
+      INVALID_MAGIC: "Dieser Magic Link ist abgelaufen oder wurde bereits verwendet. Bitte fordern Sie per E-Mail einen neuen an.",
+      INVALID_CLAIM: "Dieser Bestätigungslink ist ungültig. Bitte fordern Sie per E-Mail einen neuen Link an.",
+      CLAIM_EXPIRED: "Dieser Bestätigungslink ist abgelaufen. Bitte fordern Sie per E-Mail einen neuen Link an.",
+      INVALID_COUPON: "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", COUPON_USED: "Dieser Gutschein wurde bereits verwendet. Jeder Gutschein gilt einmal.",
+      MAIL_UNAVAILABLE: "Der Versand ist wegen des Tageslimits vorübergehend pausiert. Bitte versuchen Sie es später erneut.",
+      SERVER_ERROR: "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es in Kürze erneut."
+    },
+    fr: {
+      BAD_ACTION: "Requête inconnue.", BAD_REQUEST: "Format de requête invalide.", INVALID_EMAIL: "Veuillez vérifier votre adresse e-mail.",
+      INVALID_LANG: "Langue non prise en charge. (ko/en/ja/zh/de/fr/es)", INVALID_INTERESTS: "Veuillez choisir au moins un centre d’intérêt.",
+      CONSENT_REQUIRED: "Pour l’📩 inscription e-mail gratuite, le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.",
+      EMAIL_EXISTS: "Cette adresse e-mail a déjà terminé une 📩 inscription e-mail gratuite. Demandez un lien magique par e-mail pour voir votre lien d’invitation et vos crédits.",
+      RATE_LIMITED: "Trop de requêtes. Veuillez réessayer plus tard.", UNAUTHORIZED: "Vérification de membre requise.",
+      INVALID_TOKEN: "Votre session membre n’a pas pu être vérifiée. Veuillez demander un lien magique par e-mail.",
+      TOKEN_EXPIRED: "Votre session a expiré. Demandez un lien magique par e-mail pour continuer.",
+      ACCOUNT_DISABLED: "Ce compte n’est pas disponible.", NOT_FOUND: "Livre introuvable.",
+      NOT_REDEEMABLE: "Ce livre n’est pas éligible à un crédit gratuit. Les livres gratuits se lisent sans crédit.",
+      ALREADY_UNLOCKED: "Ce livre est déjà débloqué avec un crédit.", NO_CREDITS: "Vous n’avez pas de crédit gratuit. Invitez un ami pour en obtenir un.",
+      INVALID_CODE: "Code de parrainage introuvable.",
+      INVALID_MAGIC: "Ce lien magique a expiré ou a déjà été utilisé. Veuillez en demander un nouveau par e-mail.",
+      INVALID_CLAIM: "Ce lien de vérification est invalide. Veuillez demander un nouveau lien par e-mail.",
+      CLAIM_EXPIRED: "Ce lien de vérification a expiré. Veuillez demander un nouveau lien par e-mail.",
+      INVALID_COUPON: "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", COUPON_USED: "Ce code promo a déjà été utilisé. Chaque code ne fonctionne qu’une fois.",
+      MAIL_UNAVAILABLE: "L’envoi est momentanément suspendu (limite quotidienne atteinte). Veuillez réessayer plus tard.",
+      SERVER_ERROR: "Une erreur est survenue. Veuillez réessayer dans un instant."
+    },
+    es: {
+      BAD_ACTION: "Solicitud desconocida.", BAD_REQUEST: "Formato de solicitud no válido.", INVALID_EMAIL: "Comprueba tu dirección de correo electrónico.",
+      INVALID_LANG: "Idioma no compatible. (ko/en/ja/zh/de/fr/es)", INVALID_INTERESTS: "Elige al menos un interés.",
+      CONSENT_REQUIRED: "Para el 📩 registro gratis por correo se necesitan tanto el consentimiento de privacidad como el del boletín.",
+      EMAIL_EXISTS: "Este correo ya completó un 📩 registro gratis por correo. Solicita un enlace mágico por correo para ver tu enlace de invitación y tus pases.",
+      RATE_LIMITED: "Demasiadas solicitudes. Inténtalo más tarde.", UNAUTHORIZED: "Se requiere verificación de miembro.",
+      INVALID_TOKEN: "No se pudo verificar tu sesión de miembro. Solicita un enlace mágico por correo.",
+      TOKEN_EXPIRED: "Tu sesión ha caducado. Solicita un enlace mágico por correo para continuar.",
+      ACCOUNT_DISABLED: "Esta cuenta no está disponible.", NOT_FOUND: "Libro no encontrado.",
+      NOT_REDEEMABLE: "Este libro no es válido para un pase gratis. Los libros gratis se leen sin pase.",
+      ALREADY_UNLOCKED: "Este libro ya está desbloqueado con un pase.", NO_CREDITS: "No tienes pases gratis. Invita a un amigo para conseguir uno.",
+      INVALID_CODE: "Código de referido no encontrado.",
+      INVALID_MAGIC: "Este enlace mágico ha caducado o ya se usó. Solicita uno nuevo por correo.",
+      INVALID_CLAIM: "Este enlace de verificación no es válido. Solicita un enlace nuevo por correo.",
+      CLAIM_EXPIRED: "Este enlace de verificación ha caducado. Solicita un enlace nuevo por correo.",
+      INVALID_COUPON: "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", COUPON_USED: "Este cupón ya se usó. Cada cupón sirve una sola vez.",
+      MAIL_UNAVAILABLE: "El envío está en pausa por el límite diario. Inténtalo más tarde.",
+      SERVER_ERROR: "Ha ocurrido un error. Inténtalo de nuevo en un momento."
     }
   };
   function errText(err, lang) {
@@ -1033,7 +1097,7 @@
     var notice = (ctx && ctx.from === "copy-link")
       ? '<p class="km-copylogin-notice" role="status" data-km-copy-notice="1" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410;font-size:13.5px;font-weight:800;line-height:1.5">' + esc(x("copy_login_notice", lang)) + '</p>'
       : '';
-    var langs = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "繁體中文"]];
+    var langs = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "繁體中文"], ["de", "Deutsch"], ["fr", "Français"], ["es", "Español"]];
     var opts = langs.map(function (p) {
       return '<option value="' + p[0] + '"' + (p[0] === lang ? " selected" : "") + ">" + p[1] + "</option>";
     }).join("");
@@ -1083,7 +1147,22 @@
           desc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 3 本書的免費閱覽券會自動發放。",
           btn: "✨ 看 {partner} 20 秒 → 3 張閱覽券",
           done: "✅ 任務完成 — 已贈送 3 張免費閱覽券！",
-          aux: "② 還不夠？— 推薦給朋友（+1 張）" }
+          aux: "② 還不夠？— 推薦給朋友（+1 張）" },
+    de: { badge: "① Top-Partnermission · Werbung", title: "20 Sekunden Partner ansehen → 5 Gratis-Buch-Pässe",
+          desc: "Öffnen Sie {partner} in einem neuen Tab, bleiben Sie 20 Sekunden und kehren Sie auf diese Seite zurück — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
+          btn: "✨ {partner} 20 s ansehen → 5 Gratis-Buch-Pässe",
+          done: "✅ Mission abgeschlossen — 5 Gratis-Buch-Pässe gutgeschrieben!",
+          aux: "② Mehr nötig? — Empfehlen Sie uns an einen Freund weiter (+1 Pass)" },
+    fr: { badge: "① Mission partenaire prioritaire · Publicité", title: "20 secondes chez un partenaire → 5 crédits livres gratuits",
+          desc: "Ouvrez {partner} dans un nouvel onglet, restez 20 secondes puis revenez sur cette page — 5 crédits livres gratuits pour n’importe quel titre sont ajoutés automatiquement.",
+          btn: "✨ Voir {partner} (20 s) → 5 crédits livres gratuits",
+          done: "✅ Mission terminée — 5 crédits livres gratuits ajoutés !",
+          aux: "② Besoin de plus ? — Recommandez-nous à un ami (+1 crédit)" },
+    es: { badge: "① Misión de socio prioritaria · Anuncio", title: "20 segundos con un socio → 5 pases de libro gratis",
+          desc: "Abre {partner} en una pestaña nueva, quédate 20 segundos y vuelve a esta página — se añaden automáticamente 5 pases de libro gratis para cualquier título.",
+          btn: "✨ Ver {partner} (20 s) → 5 pases de libro gratis",
+          done: "✅ Misión completada — ¡5 pases de libro gratis añadidos!",
+          aux: "② ¿Necesitas más? — Recomiéndanos a un amigo (+1 pase)" }
   };
   function aiMissionCfg(lang) {
     lang = normLang(lang);
@@ -2912,6 +2991,14 @@
     var lang = state.memberLang || htmlLang();
     var ui = UI(lang);
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
+    /* 2026-12-23 UX 감사 ①-2 — de·fr·es 로 열면 탭 제목·하단 '스토어로' 링크도 그 언어로 */
+    try {
+      if (lang === "de" || lang === "fr" || lang === "es") {
+        document.title = (ui.signup_title || "") + " — KORENART PRESS";
+        var bk = document.getElementById("km-mp-back");
+        if (bk) { bk.setAttribute("href", "/store/" + lang + "/"); bk.textContent = "← " + (ui.back_to_store || "Back to the store"); }
+      }
+    } catch (e) {}
     $$("[data-km-mplang]").forEach(function (b) {
       b.setAttribute("aria-pressed", normLang(b.getAttribute("data-km-mplang")) === lang ? "true" : "false");
     });
@@ -2925,7 +3012,7 @@
     if (!isLoggedIn()) {
       /* 가입 전 화면 — 0초 만에 바로 보이는 '이메일 입력칸 + 관심 분야 + 바로 1권 무료 받기' 폼.
          추천인 코드·언어는 선택 사항(접힌 details), '이미 무료 회원이신가요?' 는 맨 아래 작은 보조 링크. */
-      var langs2 = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "繁體中文"]];
+      var langs2 = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "繁體中文"], ["de", "Deutsch"], ["fr", "Français"], ["es", "Español"]];
       var opts2 = langs2.map(function (p) {
         return '<option value="' + p[0] + '"' + (p[0] === lang ? " selected" : "") + ">" + p[1] + "</option>";
       }).join("");

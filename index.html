@@ -10,7 +10,7 @@
 <link rel="manifest" id="kpManifest" href="/manifest.en.json?v=20261222v2">
 <script>(function(){try{var q=String(new URLSearchParams(location.search).get("lang")||navigator.language||"en").toLowerCase();var m=/^ko|^kr/.test(q)?"ko":/^ja|^jp/.test(q)?"ja":/^zh|^tw/.test(q)?"zh":/^de/.test(q)?"de":/^fr/.test(q)?"fr":/^es/.test(q)?"es":"en";var el=document.getElementById("kpManifest");if(el)el.setAttribute("href","/manifest."+m+".json?v=20261222v2");}catch(e){}})();</script>
 <script>
-/* 2026-12-20 — 기기 언어에 맞는 원어민 전용 스토어(/store/ko/·/en/·/ja/·/zh/)로 곧바로 보냅니다.
+/* 2026-12-20 — 기기 언어에 맞는 원어민 전용 스토어(/store/ko/·/en/·/ja/·/zh/·/de/·/fr/·/es/)로 곧바로 보냅니다. (2026-12-23 7개국 확장)
    · 봇·크롤러·링크 미리보기 수집기와 ?stay=1 · ?noredirect=1 · ?manual=1 은 그대로 둡니다.
    · 기기 언어(navigator.languages·navigator.language) → 없으면 시간대 보조 판정(서울=ko·도쿄=ja·타이베이/홍콩=zh) → 기본 en */
 (function () {
@@ -75,7 +75,8 @@
     } catch (e) {}
     var appContext = inApp || standalone;
     var install = qsp.get("install") === "1";
-    var t4 = (target === "ko" || target === "en" || target === "ja" || target === "zh") ? target : "en";
+    /* 2026-12-23 UX 감사 ①-1 — de·fr·es 도 각자 전용 스토어(/store/de/·/store/fr/·/store/es/)가 있으므로 en 으로 떨어뜨리지 않는다 */
+    var t4 = target;
     /* 2026-12-22 — 일반 브라우저에서 korenart.kr 직접 접속 → 무조건 웹스토어(/store/{lang}/) 먼저.
        저장된 '앱 시작 화면 설정'(게임·사주)은 바탕화면 앱(display-mode:standalone · navigator.standalone · ?app=1)으로 열었을 때만 따른다. */
     var home = "store";
@@ -119,7 +120,7 @@
       <span>KORENART PRESS</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a class="nav-store" href="/store/">All 188 tools</a>
+      <a class="nav-store" href="/store/">All 581 titles</a>
       <a class="hide-sm" href="/store/guides/en/">Guides</a>
       <a class="hide-sm" href="#tools">What's inside</a>
       <a class="hide-sm" href="#faq">FAQ</a>
@@ -132,11 +133,11 @@
 <main>
 
   <!-- ============ STORE BANNER ============ -->
-  <a class="store-banner" href="/store/" aria-label="Browse all 188 digital tools and eBooks in the store">
+  <a class="store-banner" href="/store/" aria-label="Browse all 581 titles in the store — Korean 188 · Web-readable 301">
     <span class="wrap">
       <span class="store-banner__text">
-        <strong>All 188 Digital Tools &amp; eBooks</strong>
-        <span class="store-banner__sub">188 titles — work kits, e-books, 11 audio fairy tales, exam prep &amp; hobby — 4 languages, one checkout</span>
+        <strong>All 581 Digital Tools &amp; eBooks — Korean 188 · Web-readable 301</strong>
+        <span class="store-banner__sub">581 titles across 7 languages — Korean 188 · Web-readable 301 — Free reading with no sign-up → Email +1 · Mission +5 · Friend invite +10</span>
         <span class="store-banner__ko">스토어 전체 보기 · 한국어 · English · 日本語 · 中文 — 실무 웹툴 키트부터 전자책·명작 동화까지</span>
       </span>
       <span class="store-banner__go">Open the store →</span>
@@ -170,7 +171,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn" href="/store/p/en/bizcalc-kit.html">Buy now — US$3.99 launch price</a>
-          <a class="btn store-cta" href="/store/">All 188 tools &amp; eBooks →</a>
+          <a class="btn store-cta" href="/store/">All 581 titles (Korean 188 · Web-readable 301) →</a>
           <a class="btn secondary" href="#tools">See what's inside</a>
         </div>
         <p class="hero-meta">
@@ -181,7 +182,7 @@
           delivered on the store checkout, in USD or KRW.
         </p>
         <p class="hero-store">
-          Looking for the full catalogue? <a href="/store/"><strong>Browse all 188 products in the store</strong></a> —
+          Looking for the full catalogue? <a href="/store/"><strong>Browse all 581 titles in the store</strong></a> —
           work kits, e-books, 11 audio fairy tales, exam prep and hobby titles, priced in KRW for Korea and in USD elsewhere.
         </p>
       </div>
@@ -205,7 +206,7 @@
         <a class="btn buy-cta" id="buy" href="/store/p/en/bizcalc-kit.html">Buy the kit — US$3.99 launch price</a>
         <p class="fine">Checkout and instant download on our store — Payhip in USD, or Littly (₩3,900) with KakaoPay and Korean cards. Tax handled at checkout.</p>
         <a class="store-link-card" href="/store/">
-          <span>Not this one? <strong>See all 188 tools &amp; eBooks →</strong></span>
+          <span>Not this one? <strong>See all 581 titles &amp; eBooks →</strong></span>
           <span class="store-link-card__sub">The whole catalogue, in Korean, English, Japanese and Chinese.</span>
         </a>
       </div>
@@ -452,7 +453,7 @@
         <span>KORENART PRESS</span>
       </a>
       <nav class="footer-links" aria-label="Legal">
-        <a href="/store/">All 188 tools &amp; eBooks</a>
+        <a href="/store/">All 581 titles (Korean 188 · Web-readable 301)</a>
         <a href="/store/guides/en/">Guides</a>
         <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy Policy</a>

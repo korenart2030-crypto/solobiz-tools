@@ -454,7 +454,7 @@
 
   function startLang4(l) {
     var s = normalizeLang(l) || 'en';
-    if (s === 'de' || s === 'fr' || s === 'es') return 'en';
+    /* 2026-12-23 UX 감사 — de·fr·es 도 현지 스토어(/store/{de,fr,es}/)가 있어 en 으로 보내지 않는다 */
     return s;
   }
   function getStartScreen() { var v = lsGet(LS_START); return (v === 'play' || v === 'store') ? v : ''; }

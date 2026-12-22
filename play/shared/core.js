@@ -420,7 +420,7 @@
       return o;
     }
     function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-    function storeUrl() { return 'https://korenart.kr/store/' + ((KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es') ? 'en' : (KP.lang || 'ko')) + '/'; }
+    function storeUrl() { return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/'; }
     /* korenart.kr 스토어와 공용인 책 무료 열람권함(korenart_pickle_bonus_v1)과 동기화 */
     var K_SHARED = 'korenart_pickle_bonus_v1';
     function sharedRemaining() {
@@ -1434,6 +1434,7 @@
     KP.renderAff();
     renderKeepBar(); renderUnlockBar();
     try { renderRecBar(); renderFavBar(); } catch (e) {}
+    try { renderResumeBar(); } catch (e) {}
     if (KP.reviews && KP.reviews.set) KP.reviews.set('gameok-hub');
     /* 게임 중 보류된 서비스워커 새로고침이 있으면 게임을 나온 지금 반영한다(게임 중 튕김 방지) */
     try { if (KP.__kpSwFlushReload) KP.__kpSwFlushReload('hub'); } catch (e) {}
@@ -1498,17 +1499,16 @@
     var host = detailEl();
     if (host.getAttribute('data-gd-shell')) return host;
     host.setAttribute('data-gd-shell', '1');
-    var isEu = (KP.lang === 'de' || KP.lang === 'fr' || KP.lang === 'es');
-    var storeUrl = 'https://korenart.kr/store/' + (isEu ? 'en' : (KP.lang || 'ko')) + '/';
-    /* 서유럽(de/fr/es)은 현지어 스토어가 없어 영어 스토어로 연결 — 도착 언어를 라벨에 명시 */
-    var libHint = KP.lang === 'de' ? ' (Englisch)' : KP.lang === 'fr' ? ' (anglais)' : KP.lang === 'es' ? ' (inglés)' : '';
+    /* 2026-12-23 UX 감사 — de·fr·es 현지 스토어(/store/{de,fr,es}/)가 있으므로 7개국 모두 현지 스토어로 연결 */
+    var storeUrl = 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
+    var libHint = '';
     var top = KP.h('div', { class: 'gd-top' });
     var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.showHub(); } }, KP.u('lobby'));
     var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
     var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, target: '_blank', rel: 'noopener', hreflang: libHint ? 'en' : null, 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary') + libHint);
     var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, target: '_blank', rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
     top.appendChild(back); top.appendChild(title);
-    if (!APP_MODE && !isEu) { top.appendChild(lib); top.appendChild(tkt); }   /* 앱 모드·서유럽(de/fr/es): 영어 스토어 링크 숨김(현지어 스토어 없음) */
+    if (!APP_MODE) { top.appendChild(lib); top.appendChild(tkt); }   /* 2026-12-23 UX 감사 — de·fr·es 도 현지 스토어 링크 노출 */
     var sheet = KP.h('div', { class: 'gd-sheet' }, [
       top,
       KP.h('div', { class: 'gd-langrow', html: detailLangbarHTML() }),
@@ -1673,6 +1673,7 @@
     }
     if (KP.gate) KP.gate.consumePass(c.id, n);
     c.stage = n;
+    try { lastGameSet(c.id, n); } catch (eLast) {}
     try {
       if (window.innerWidth < 700) {
         var tb = document.querySelector('.stagetable__body'), tg = document.querySelector('[data-kn-table-toggle]');
@@ -1696,6 +1697,7 @@
     var st = (stageOpt != null) ? stageOpt : Math.min(saved, total - 1);
     if (st < 0 || st >= total) st = 0;
     if (KP.gate && KP.gate.isStageLocked(id, st)) st = 0;
+    try { lastGameSet(id, st); } catch (eLast) {}
     /* 팝업 뒤(배경)에 급수 선택 화면을 항상 깔아 둔다 — [✕ 나가기]로 닫으면 이 화면으로 복귀 */
     if (!detail || detail.id !== id) {
       detail = { id: id, stage: st };
@@ -2264,6 +2266,78 @@
   KP.learnEasyButton = learnEasyButton;
   KP.renderRecBar = renderRecBar;
   KP.renderFavBar = renderFavBar;
+
+  /* ---------- 2026-12-23 UX 감사 ②-4 — 최근 플레이한 게임 '이어서 하기' 1탭 직통 ---------- */
+  var LAST_GAME_KEY = 'knplay_last_game_v1';
+  function lastGameGet() {
+    try {
+      var o = JSON.parse(localStorage.getItem(LAST_GAME_KEY) || 'null');
+      if (o && o.id && KP.games[o.id]) return { id: o.id, stage: Math.max(0, Number(o.stage) || 0), at: Number(o.at) || 0 };
+    } catch (e) {}
+    return null;
+  }
+  function lastGameSet(id, stage) {
+    try { if (id && KP.games[id]) localStorage.setItem(LAST_GAME_KEY, JSON.stringify({ id: id, stage: Math.max(0, Number(stage) || 0), at: Date.now() })); } catch (e) {}
+  }
+  KP.lastGame = { get: lastGameGet, set: lastGameSet };
+  var RESUME_TXT = {
+    ko: { tag: '▶ 이어서 하기', go: '계속 →' },
+    en: { tag: '▶ Continue playing', go: 'Resume →' },
+    ja: { tag: '▶ 続きから', go: '続ける →' },
+    zh: { tag: '▶ 繼續玩', go: '繼續 →' },
+    de: { tag: '▶ Weiterspielen', go: 'Weiter →' },
+    fr: { tag: '▶ Continuer', go: 'Reprendre →' },
+    es: { tag: '▶ Continuar', go: 'Seguir →' }
+  };
+  function resumeTxt() { return RESUME_TXT[KP.lang] || RESUME_TXT.ko; }
+  function renderResumeBar() {
+    try {
+      var hub = hubEl(); if (!hub) return;
+      var host = document.getElementById('resumebar');
+      if (!host) {
+        host = KP.h('div', { id: 'resumebar', class: 'resumebar', 'data-resumebar': '1' });
+        var favbar = document.getElementById('favbar');
+        if (favbar && favbar.parentNode) favbar.parentNode.insertBefore(host, favbar);
+        else { var sec = hub.querySelector('section.sec'); if (sec && sec.parentNode) sec.parentNode.insertBefore(host, sec); else hub.appendChild(host); }
+      }
+      var lg = lastGameGet();
+      var card = lg ? hubCard(lg.id) : null;
+      if (!lg || !card || appBlockedId(lg.id)) { host.hidden = true; host.innerHTML = ''; return; }
+      var info = cardInfo(lg.id);
+      var def = KP.games[lg.id];
+      var title = KP.t(def.titleKey) || info.title;
+      var stName = KP.stageName(lg.id, lg.stage) || KP.stageLabel(lg.id, lg.stage) || '';
+      var L = resumeTxt();
+      host.hidden = false;
+      KP.clear(host);
+      host.appendChild(KP.h('button', { type: 'button', class: 'resumebtn', 'data-resume-last': '1',
+        onclick: function () { resumeLast(); } }, [
+        KP.h('span', { class: 'resumebtn__tag', text: L.tag }),
+        KP.h('span', { class: 'resumebtn__main' }, [
+          KP.h('b', { class: 'resumebtn__t', text: title }),
+          KP.h('span', { class: 'resumebtn__s', text: stName })
+        ]),
+        KP.h('span', { class: 'resumebtn__go', text: L.go })
+      ]));
+      /* 최근 플레이한 카드 표시 + CTA 문구를 '이어서 하기'로 */
+      Array.prototype.forEach.call(document.querySelectorAll('#hub-games-grid .gcard'), function (c) {
+        var isLast = (c.getAttribute('data-game') === lg.id);
+        var cta = c.querySelector('.gcard__cta');
+        if (cta) {
+          if (!cta.getAttribute('data-orig-cta')) cta.setAttribute('data-orig-cta', cta.textContent || '');
+          cta.textContent = isLast ? (L.tag + ' →') : cta.getAttribute('data-orig-cta');
+        }
+        if (isLast) c.classList.add('gcard--last'); else c.classList.remove('gcard--last');
+      });
+    } catch (e) {}
+  }
+  function resumeLast() {
+    var lg = lastGameGet(); if (!lg) return;
+    try { KP.track('game_resume', { game_id: lg.id, stage: lg.stage }); } catch (e) {}
+    KP.openGame(lg.id, lg.stage);
+  }
+  KP.renderResumeBar = renderResumeBar;
+  KP.resumeLast = resumeLast;
 
   /* ---------- 보드 그리드 공용 헬퍼 ---------- */
   KP.board = function (opts) {
@@ -3012,7 +3086,13 @@
     applyGoData();
     buildDetailShell();
     document.querySelectorAll('[data-game]').forEach(function (b) {
-      b.addEventListener('click', function () { KP.openDetail(b.getAttribute('data-game')); });
+      b.addEventListener('click', function () {
+        var gid = b.getAttribute('data-game');
+        var lastg = lastGameGet();
+        /* 2026-12-23 UX 감사 ②-4 — 최근 플레이한 게임은 상세를 거치지 않고 1탭으로 바로 입장 */
+        if (lastg && lastg.id === gid) { KP.track('game_card_resume', { game_id: gid }); KP.openGame(gid, lastg.stage); return; }
+        KP.openDetail(gid);
+      });
     });
     document.querySelectorAll('[data-ai-open]').forEach(function (b) {
       b.addEventListener('click', function () { KP.openDetail(b.getAttribute('data-ai-open'), 0); });
