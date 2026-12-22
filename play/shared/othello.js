@@ -104,6 +104,8 @@
     for (var i = 0; i < moves.length; i++) {
       var t = clone(st); apply(t, moves[i].r, moves[i].c, p);
       var v = search(t, p, cfg.d - 1, -Infinity, Infinity, 3 - p, cfg.cor);
+      /* 2026-12-23 — 최고 단계(err 0)도 근소한 수 사이에서 미세한 확률 분기를 남긴다 */
+      v = v *(1 + (rr() - 0.5) * 0.03);
       if (v > bestV) { bestV = v; best = moves[i]; }
     }
     return best;

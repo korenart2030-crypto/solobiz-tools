@@ -23,6 +23,8 @@
     return { average_rating: Math.round((s / list.length) * 10) / 10, review_count: list.length };
   }
   var cur = { slug: '', box: null, list: [], summary: { average_rating: 0, review_count: 0 }, offset: 0, hasMore: false, rating: 0, loading: false, submitting: false };
+  /* 이 세션에서 방금 올린 리뷰(슬러그별) — 서버 캐시 지연에도 목록에서 사라지지 않게 */
+  var localAdded = {};
   /* 2026-12-22 — 리뷰란 제목 옆에 '출판과 개발에 반영' 안내 (7개국) */
   var RV_TITLE = {
     ko: '리뷰 (출판과 개발에 반영하겠습니다)',
@@ -47,6 +49,47 @@
   function rvq(k) {
     var d = RVQ[String(KP.lang || 'ko').toLowerCase()] || RVQ.ko;
     return d[k] != null ? d[k] : RVQ.ko[k];
+  }
+  /* 2026-12-23 — 리뷰 동선·스팸 방지(429) 안내 7개국 문구 */
+  var RVQ_MORE = {
+    ko: '리뷰 모두 보기 →', en: 'See all reviews →', ja: 'すべてのレビューを見る →',
+    zh: '查看全部評價 →', de: 'Alle Bewertungen ansehen →', fr: 'Voir tous les avis →', es: 'Ver todas las reseñas →'
+  };
+  var RVB = {
+    ko: { view: '⭐ 평점 {a} ({n}건) · 리뷰 보기 →', first: '⭐ 첫 리뷰 남기기 →' },
+    en: { view: '⭐ {a} ({n} reviews) · See reviews →', first: '⭐ Leave the first review →' },
+    ja: { view: '⭐ 評価 {a}（{n}件）・レビューを見る →', first: '⭐ 最初のレビューを書く →' },
+    zh: { view: '⭐ 評分 {a}（{n}則）· 查看評價 →', first: '⭐ 寫下第一則評價 →' },
+    de: { view: '⭐ {a} ({n}) · Bewertungen ansehen →', first: '⭐ Erste Bewertung schreiben →' },
+    fr: { view: '⭐ {a} ({n}) · Voir les avis →', first: '⭐ Laisser le premier avis →' },
+    es: { view: '⭐ {a} ({n}) · Ver reseñas →', first: '⭐ Escribir la primera reseña →' }
+  };
+  /* 429 RATE_LIMITED — 스팸 방지 제한(10분당 3건 · 하루 20건 · 연속 10초 간격) 빨간 인라인 안내 */
+  var RATE_TXT = {
+    ko: { generic: '스팸 방지를 위해 10분당 3건(하루 20건)까지 등록할 수 있어요. 잠시 후 다시 올려 주세요.', window: '스팸 방지를 위해 10분당 3건까지 등록할 수 있어요. 잠시 후 다시 올려 주세요.', interval: '연속 등록은 10초에 한 번만 할 수 있어요. 잠시 후 다시 올려 주세요.', day: '스팸 방지를 위해 하루 20건까지 등록할 수 있어요. 내일 다시 올려 주세요.', after: '약 {n}분 후 다시 시도해 주세요.' },
+    en: { generic: 'To prevent spam, you can post up to 3 reviews per 10 minutes (20 per day). Please try again shortly.', window: 'To prevent spam, you can post up to 3 reviews per 10 minutes. Please try again shortly.', interval: 'You can post once every 10 seconds. Please try again shortly.', day: 'To prevent spam, you can post up to 20 reviews per day. Please try again tomorrow.', after: 'Please try again in about {n} min.' },
+    ja: { generic: 'スパム防止のため、10分に3件（1日20件）まで投稿できます。しばらくしてから再度お試しください。', window: 'スパム防止のため、10分に3件まで投稿できます。しばらくしてから再度お試しください。', interval: '連続投稿は10秒に1回までです。しばらくしてから再度お試しください。', day: 'スパム防止のため、1日に20件まで投稿できます。明日もう一度お試しください。', after: '約{n}分後に再度お試しください。' },
+    zh: { generic: '為防止垃圾訊息，每10分鐘最多可發佈3則（每天20則）評價。請稍後再試。', window: '為防止垃圾訊息，每10分鐘最多可發佈3則評價。請稍後再試。', interval: '連續發佈需間隔10秒。請稍後再試。', day: '為防止垃圾訊息，每天最多可發佈20則評價。請明天再試。', after: '請約 {n} 分鐘後再試。' },
+    de: { generic: 'Zum Spamschutz sind bis zu 3 Bewertungen pro 10 Minuten (20 pro Tag) möglich. Bitte versuche es gleich noch einmal.', window: 'Zum Spamschutz sind bis zu 3 Bewertungen pro 10 Minuten möglich. Bitte versuche es gleich noch einmal.', interval: 'Zwischen zwei Bewertungen müssen 10 Sekunden liegen. Bitte versuche es gleich noch einmal.', day: 'Zum Spamschutz sind bis zu 20 Bewertungen pro Tag möglich. Bitte versuche es morgen erneut.', after: 'Bitte versuche es in etwa {n} Min. erneut.' },
+    fr: { generic: 'Pour lutter contre le spam, vous pouvez publier jusqu’à 3 avis par 10 minutes (20 par jour). Réessayez dans un instant.', window: 'Pour lutter contre le spam, vous pouvez publier jusqu’à 3 avis par 10 minutes. Réessayez dans un instant.', interval: 'Vous pouvez publier un avis toutes les 10 secondes. Réessayez dans un instant.', day: 'Pour lutter contre le spam, vous pouvez publier jusqu’à 20 avis par jour. Réessayez demain.', after: 'Réessayez dans environ {n} min.' },
+    es: { generic: 'Para evitar el spam, puedes publicar hasta 3 reseñas cada 10 minutos (20 al día). Inténtalo de nuevo en un momento.', window: 'Para evitar el spam, puedes publicar hasta 3 reseñas cada 10 minutos. Inténtalo de nuevo en un momento.', interval: 'Solo puedes publicar una reseña cada 10 segundos. Inténtalo de nuevo en un momento.', day: 'Para evitar el spam, puedes publicar hasta 20 reseñas al día. Inténtalo de nuevo mañana.', after: 'Inténtalo de nuevo en unos {n} min.' }
+  };
+  function rateMessage(j) {
+    var d = RATE_TXT[String(KP.lang || 'ko').toLowerCase()] || RATE_TXT.ko;
+    var detail = String((j && j.error && j.error.detail) || '');
+    var base = (detail === 'window' || detail === 'interval' || detail === 'day') ? d[detail] : d.generic;
+    var sec = 0;
+    try {
+      sec = Number((j && (j.retry_after || j.retry_after_sec)) || (j && j.error && (j.error.retry_after || j.error.retry_after_sec)) || 0) || 0;
+    } catch (e) {}
+    if (sec > 0) {
+      var mins = sec >= 60 ? Math.ceil(sec / 60) : 1;
+      base += ' ' + d.after.split('{n}').join(String(mins));
+    }
+    return base;
+  }
+  function isRateLimited(st, j) {
+    return st === 429 || (j && j.error && j.error.code === 'RATE_LIMITED') || (j && j.ok === false && j.error && /RATE/i.test(String(j.error.code || '')));
   }
   /* 결과 모달용 컴팩트 리뷰 프롬프트 — 별점 1탭 + 한 줄 후기 → POST {API}/reviews {slug, lang, rating, nickname, comment}
      · REVIEWS_API·lang 은 현재 페이지 언어(KP.lang)를 그대로 보낸다.
@@ -76,6 +119,16 @@
     var msg = KP.h('div', { class: 'rvquick__msg', 'aria-live': 'polite', 'data-rvq-msg': '1' });
     box.appendChild(KP.h('div', { class: 'rvquick__row' }, [input, submit]));
     box.appendChild(msg);
+    /* 2026-12-23 — [리뷰 모두 보기 →] : 결과 모달을 닫고 이 게임 전체 리뷰 목록(rvbox)으로 이동 */
+    var moreBtn = KP.h('button', { class: 'rvquick__more', type: 'button', 'data-rvq-more': '1' }, (RVQ_MORE[lang] || RVQ_MORE.ko));
+    moreBtn.addEventListener('click', function () {
+      try {
+        var resBox = box.closest ? box.closest('.result') : null;
+        if (resBox && typeof resBox.__kpResCloseFn === 'function') resBox.__kpResCloseFn();
+      } catch (eMC) {}
+      goReviews(slug);
+    });
+    box.appendChild(moreBtn);
     function paint() { for (var k = 0; k < 5; k++) starEls[k].classList.toggle('is-on', k < qs.rating); }
     function paintSum(s) {
       var n = Number(s && s.review_count) || 0;
@@ -85,7 +138,8 @@
       sum.textContent = '★ ' + (Number(s.average_rating) || 0).toFixed(1) + ' / 5 · ' + KP.t('rvCount', { n: n });
     }
     function loadSum() {
-      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0', { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+      /* 2026-12-23 — 엣지/브라우저 캐시에 걸린 옛 요약을 피하기 위해 cache-buster */
+      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || j.ok !== true) { box.setAttribute('data-rvq-state', 'offline'); paintSum({ review_count: 0 }); return; }
@@ -104,16 +158,22 @@
       qs.sending = true; submit.disabled = true; submit.textContent = KP.t('rvSending');
       fetch(API + '/reviews', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ slug: slug, lang: lang, rating: sent, nickname: '', comment: comment }) })
-        .then(function (r) { return r.text(); })
-        .then(function (t) {
-          var j = null; try { j = JSON.parse(t); } catch (e) {}
+        .then(function (r) { return r.text().then(function (t) { return { status: r.status, t: t }; }); })
+        .then(function (rs) {
+          var t = rs.t, j = null; try { j = JSON.parse(t); } catch (e) {}
           qs.sending = false; submit.disabled = false; submit.textContent = rvq('send');
           if (j && j.ok === true) {
             msg.className = 'rvquick__msg rvquick__msg--ok';
             msg.textContent = j.message || KP.t('rvThanks');
             input.value = ''; qs.rating = 0; paint();
-            if (j.summary) paintSum(j.summary); else loadSum();
+            if (j.summary) paintSum(j.summary);
+            loadSum();
+            /* 목록 쪽(rvbox)도 바로 새 리뷰를 보여 주도록 낙관 반영 + 캐시 우회 재조회 */
+            try { if (cur && cur.slug === slug && cur.adopt) cur.adopt(j.review, j.summary); } catch (eOpt) {}
             if (KP.track) KP.track('review_submit', { slug: slug, rating: sent });
+          } else if (isRateLimited(rs.status, j)) {
+            msg.className = 'rvquick__msg rvquick__msg--err rvquick__msg--rate';
+            msg.textContent = rateMessage(j);
           } else {
             var code = j && j.error ? j.error.code : '';
             msg.className = 'rvquick__msg rvquick__msg--err';
@@ -135,7 +195,31 @@
   function safeHtml(s) { return String(s == null ? '' : s).replace(/</g, '&lt;'); }
   function starsText(n) { var t = ''; for (var i = 1; i <= 5; i++) t += i <= Math.round(n) ? '★' : '☆'; return t; }
   function hostFor(slug) {
-    return slug === 'gameok-hub' ? document.getElementById('hub-reviews') : document.getElementById('gv-reviews');
+    if (slug === 'gameok-hub') return document.getElementById('hub-reviews');
+    /* 게임뷰가 열려 있으면 gv-reviews · 상세(급수 선택) 화면이면 gd-reviews(상세 안 리뷰 목록) */
+    var gv = document.getElementById('gameview');
+    if (gv && !gv.hidden) {
+      var gvr = document.getElementById('gv-reviews');
+      if (gvr) return gvr;
+    }
+    var gd = document.getElementById('gd-reviews');
+    if (gd) return gd;
+    return document.getElementById('gv-reviews');
+  }
+  /* 리뷰 보기 → : 해당 슬러그 리뷰 목록(rvbox)으로 스크롤 이동 */
+  function goReviews(slug) {
+    try {
+      if (appMode()) return false;
+      var gv = document.getElementById('gameview');
+      var host = null;
+      if (gv && !gv.hidden) host = document.getElementById('gv-reviews');
+      if (!host) host = document.getElementById('gd-reviews');
+      if (!host) host = document.getElementById('gv-reviews');
+      if (!host) return false;
+      if (KP.reviews && KP.reviews.set) KP.reviews.set(slug);
+      try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (eS) { host.scrollIntoView(); }
+      return true;
+    } catch (e) { return false; }
   }
   function fmtDate(s) {
     try {
@@ -150,16 +234,18 @@
     /* 앱 모드(?app=store): 리뷰(사용자 텍스트 공유) 위젯을 표시하지 않는다 — 전체이용가·현지어 혼용 0% */
     if (appMode()) {
       try {
-        var h1 = document.getElementById('hub-reviews'), h2 = document.getElementById('gv-reviews');
-        if (h1) KP.clear(h1); if (h2) KP.clear(h2);
+        var h1 = document.getElementById('hub-reviews'), h2 = document.getElementById('gv-reviews'), h3 = document.getElementById('gd-reviews');
+        if (h1) KP.clear(h1); if (h2) KP.clear(h2); if (h3) KP.clear(h3);
       } catch (e) {}
       return;
     }
     if (cur.slug === slug && cur.box && cur.box.isConnected && cur.box.getAttribute('data-rv-slug') === slug) return;
     var host = hostFor(slug);
     if (!host) return;
-    var other = slug === 'gameok-hub' ? document.getElementById('gv-reviews') : document.getElementById('hub-reviews');
-    if (other && other !== host) KP.clear(other);
+    ['hub-reviews', 'gv-reviews', 'gd-reviews'].forEach(function (hid) {
+      var el = document.getElementById(hid);
+      if (el && el !== host) KP.clear(el);
+    });
     cur = { slug: slug, box: null, list: [], summary: { average_rating: 0, review_count: 0 }, offset: 0, hasMore: false, rating: 0, loading: false, submitting: false };
     render(host, slug);
   }
@@ -199,20 +285,36 @@
       var ratingSent = cur.rating;
       cur.submitting = true; submit.disabled = true; submit.textContent = KP.t('rvSending');
       fetch(API + '/reviews', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slug: slug, lang: KP.lang, rating: cur.rating, nickname: nickname, comment: comment }) })
-        .then(function (r) { return r.text(); })
-        .then(function (t) {
-          var j = null; try { j = JSON.parse(t); } catch (e) {}
+        .then(function (r) { return r.text().then(function (t) { return { status: r.status, t: t }; }); })
+        .then(function (rs) {
+          var t = rs.t, j = null; try { j = JSON.parse(t); } catch (e) {}
           cur.submitting = false; submit.disabled = false; submit.textContent = KP.t('rvSubmit');
           if (j && j.ok === true) {
             box.setAttribute('data-rv-state', 'ready');
             msg.className = 'rvbox__msg rvbox__msg--ok';
             msg.textContent = j.message || KP.t('rvThanks');
-            if (j.review) { if (!appMode() || langMatch(j.review)) cur.list.unshift(j.review); cur.offset = cur.list.length; paintList(); }
+            /* 2026-12-23 — 등록된 새 리뷰를 즉시 목록·요약에 반영(낙관) + 캐시 우회 재조회로 서버와 동기화 */
+            if (j.review) {
+              if (!appMode() || langMatch(j.review)) {
+                var dup = false;
+                for (var li = 0; li < cur.list.length; li++) if (cur.list[li] && cur.list[li].id && cur.list[li].id === j.review.id) { dup = true; break; }
+                if (!dup) cur.list.unshift(j.review);
+                cur.offset = cur.list.length;
+                if (!localAdded[slug]) localAdded[slug] = [];
+                localAdded[slug].push(j.review);
+                paintList();
+              }
+            }
             if (appMode()) { cur.summary = localSummary(cur.list); }
             else if (j.summary) { cur.summary = { average_rating: Number(j.summary.average_rating) || 0, review_count: Number(j.summary.review_count) || 0 }; }
             paintSummary();
             ta.value = ''; nick.value = ''; cur.rating = 0; paintStars();
             if (KP.track) KP.track('review_submit', { slug: slug, rating: ratingSent });
+            /* 서버(엣지 캐시 무효화 후) 최신 목록으로 재동기화 — 실패해도 낙관 반영 유지 */
+            cur.loading = false; load(true);
+          } else if (isRateLimited(rs.status, j)) {
+            msg.className = 'rvbox__msg rvbox__msg--err rvbox__msg--rate';
+            msg.textContent = rateMessage(j);
           } else {
             var code = j && j.error ? j.error.code : '';
             msg.className = 'rvbox__msg rvbox__msg--err';
@@ -266,8 +368,9 @@
     function load(reset) {
       if (cur.loading) return;
       cur.loading = true;
-      var url = API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=' + LIMIT + '&offset=' + (reset ? 0 : cur.offset);
-      fetch(url, { method: 'GET', headers: { Accept: 'application/json' } })
+      /* 2026-12-23 — cache-buster(_t) + no-store: 등록 직후/재방문에도 엣지·브라우저 캐시에 걸린 옛 목록을 피한다 */
+      var url = API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=' + LIMIT + '&offset=' + (reset ? 0 : cur.offset) + '&_t=' + Date.now();
+      fetch(url, { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, json: (function () { try { return JSON.parse(t); } catch (e) { return null; } })() }; }); })
         .then(function (res) {
           cur.loading = false;
@@ -275,23 +378,83 @@
           box.setAttribute('data-rv-state', 'ready');
           var items = res.json.reviews || [];
           if (appMode()) items = items.filter(langMatch);
+          /* 이 세션에서 방금 올린 내 리뷰는 서버 응답이 잠시 늦어도 목록에서 사라지지 않게 합쳐 보여 준다 */
+          if (reset && localAdded[slug] && localAdded[slug].length) {
+            var seenIds = {};
+            items.forEach(function (r0) { if (r0 && r0.id) seenIds[r0.id] = 1; });
+            for (var lj = localAdded[slug].length - 1; lj >= 0; lj--) {
+              var lr = localAdded[slug][lj];
+              if (lr && lr.id && !seenIds[lr.id]) { items.unshift(lr); }
+            }
+          }
           cur.list = reset ? items.slice() : cur.list.concat(items);
           cur.offset = cur.list.length;
           if (appMode()) {
             cur.summary = localSummary(cur.list);
             cur.hasMore = false;
           } else {
-            cur.summary = { average_rating: Number(res.json.average_rating) || 0, review_count: Number(res.json.review_count) || 0 };
-            cur.hasMore = !!res.json.has_more;
+            var srvN = Number(res.json.review_count) || 0;
+            var srvAvg = Number(res.json.average_rating) || 0;
+            if (srvN < cur.list.length) { cur.summary = localSummary(cur.list); } /* 서버 집계가 지연 반영된 경우에도 실제 목록과 맞춘다 */
+            else cur.summary = { average_rating: srvAvg, review_count: srvN };
+            cur.hasMore = !!res.json.has_more || cur.list.length < (cur.summary.review_count || 0);
           }
           paintSummary(); paintList();
           more.hidden = !cur.hasMore;
         })
         .catch(function () { cur.loading = false; offline(); });
     }
+    /* 결과 모달(rvquick)에서 등록한 리뷰를 목록에 즉시 반영 */
+    cur.adopt = function (review, summary) {
+      try {
+        if (review && (!appMode() || langMatch(review))) {
+          var dup = false;
+          for (var li = 0; li < cur.list.length; li++) if (cur.list[li] && cur.list[li].id && cur.list[li].id === review.id) { dup = true; break; }
+          if (!dup) { cur.list.unshift(review); cur.offset = cur.list.length; paintList(); if (!localAdded[slug]) localAdded[slug] = []; localAdded[slug].push(review); }
+        }
+        if (summary) cur.summary = { average_rating: Number(summary.average_rating) || 0, review_count: Number(summary.review_count) || 0 };
+        else if (appMode()) cur.summary = localSummary(cur.list);
+        paintSummary();
+      } catch (e) {}
+    };
     paintStars(); paintSummary(); paintList();
     load(true);
   }
 
-  KP.reviews = { set: set, quick: quick, get slug() { return cur.slug; } };
+  /* 2026-12-23 — 게임 상세 제목 아래 평점 배지: 실제 D1 데이터만 표시 (⭐ 평균 (N건) · 리뷰 보기 → / 0건이면 첫 리뷰 남기기 →) */
+  function badge(slug, opts) {
+    if (appMode()) return null;
+    opts = opts || {};
+    var lang = String(KP.lang || 'ko').toLowerCase();
+    var d = RVB[lang] || RVB.ko;
+    var btn = KP.h('button', { class: 'gd-revbadge gd-revbadge--loading', type: 'button', 'data-gd-revbadge': '1', 'data-rev-slug': slug, 'data-rev-count': '', 'data-rev-state': 'loading' }, '⭐ …');
+    function paintBadge(sum) {
+      var n = Number(sum && sum.review_count) || 0;
+      var avg = Number(sum && sum.average_rating) || 0;
+      btn.setAttribute('data-rev-count', String(n));
+      if (n > 0) {
+        btn.setAttribute('data-rev-state', 'ready');
+        btn.classList.remove('gd-revbadge--empty', 'gd-revbadge--loading');
+        btn.textContent = d.view.split('{a}').join(avg.toFixed(1)).split('{n}').join(String(n));
+      } else {
+        btn.setAttribute('data-rev-state', 'empty');
+        btn.classList.remove('gd-revbadge--loading');
+        btn.classList.add('gd-revbadge--empty');
+        btn.textContent = d.first;
+      }
+    }
+    fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=1&offset=0&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || j.ok !== true) { btn.setAttribute('data-rev-state', 'offline'); btn.classList.remove('gd-revbadge--loading'); btn.classList.add('gd-revbadge--empty'); btn.textContent = d.first; return; }
+        paintBadge({ review_count: j.review_count, average_rating: j.average_rating });
+      })
+      .catch(function () { btn.setAttribute('data-rev-state', 'offline'); btn.classList.remove('gd-revbadge--loading'); btn.classList.add('gd-revbadge--empty'); btn.textContent = d.first; });
+    btn.addEventListener('click', function () {
+      if (typeof opts.onGo === 'function') { try { opts.onGo(slug); return; } catch (e) {} }
+      goReviews(slug);
+    });
+    return btn;
+  }
+  KP.reviews = { set: set, quick: quick, badge: badge, go: goReviews, get slug() { return cur.slug; } };
 })();

@@ -4,7 +4,9 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
-  var D = KP.data.hanafuda || { ui: {} };
+  /* 2026-12-23 — 다른 언어 페이지(예: ko)에도 KP.data.hanafuda 가 없어 문자열이 키 이름 그대로 보이던 문제 → 일본어 기본 UI 내장 */
+  var HN_UI_DEFAULT = {"subTitle":"48枚の花札でAIと一対一 — こいこいか勝負か！","months":["松","梅","桜","藤","菖蒲","牡丹","萩","芒","菊","紅葉","柳","桐"],"monthUnit":"月","kindNames":{"gwang":"光","tane":"タネ","tanzaku":"短冊","kasu":"カス"},"tanzakuNames":{"aka":"赤短","ao":"青短","normal":"短冊"},"meName":"あなた","aiName":"AI","myHandLabel":"手札 {n}枚 — 出す札をタップ","aiHandLabel":"AIの手札 {n}枚","fieldLabel":"場 {n}枚","myGotLabel":"あなたの取り札","aiGotLabel":"AIの取り札","myTurn":"あなたの番 — 手札から1枚選んでください","aiTurn":"AIが考えています…","youPlayed":"あなたが {card} を出しました","aiPlayed":"AIが {card} を出しました","took":"{card} を取りました","drawCard":"めくった札: {card}","drawTook":"めくった {card} を取りました","toField":"{card} は場に出ました","yakuNow":"役: {list}（{n}文）","noYaku":"まだ役はありません","koikoi":"こいこい","shobu":"勝負","myChallenge":"🎉 役ができました！（{n}文） こいこいで続ける？ 勝負で上がる？","btnKoikoi":"こいこい — 続ける","btnShobu":"勝負 — この点数で上がる","aiKoikoi":"AIが「こいこい！」— 倍付けチャンス！","aiShobu":"AIが「勝負！」を宣言しました","koikoiCount":"こいこい {n}回（×{m}）","winTitle":"🎉 こいこい 勝ち！","loseTitle":"😅 残念…","drawTitle":"🤝 流局","winSub":"{score}文で上がりました！","loseSub":"AIが {score}文で上がりました","drawSub":"山札がなくなりました — 次の局へチャレンジ！","yakuTitle":"できた役","yakuGoko":"五光","yakuShiko":"四光","yakuAme":"雨四光","yakuSanko":"三光","yakuIno":"猪鹿蝶","yakuHanami":"花見酒","yakuTsukimi":"月見酒","yakuAkatan":"赤短","yakuAotan":"青短","yakuTane":"タネ","yakuTan":"タン","yakuKasu":"カス","scoreTotal":"合計 {n}文","multLine":"こいこい倍率 ×{m}","baseLine":"役の合計 {n}文","meResultLabel":"あなた","aiResultLabel":"AI","rulesTitle":"こいこい 役一覧","choiceTitle":"同じ月の札が2枚あります — 取る札を選んでください","rules":"・同じ月の札を手札→山札の順にめくって合わせ、2枚とも取ります。\n・五光10文／四光8文／雨四光7文／三光5文／猪鹿蝶5文／花見酒5文／月見酒5文／赤短5文／青短5文／タネ・タン・カスは5枚（カスは10枚）から1文＋1枚ごとに＋1文。\n・役ができたら「勝負」で上がり、「こいこい」で続けて点数を伸ばせます。こいこい1回ごとに倍付け（最大×8）。\n・雨（柳に小野道風）は三光に数えません。菊に盃はタネとして数えます。","nextRoundHint":"ステージ1〜10無料 · 11（上級）はメール登録後 · 15（最高難度）はミッション後に開放","cardUnit":"枚","cardNames":{"1":{"gwang":"松に鶴","tanzaku":"松に赤短","kasu":"松のカス"},"2":{"tane":"梅に鶯","tanzaku":"梅に赤短","kasu":"梅のカス"},"3":{"gwang":"桜に幕","tanzaku":"桜に赤短","kasu":"桜のカス"},"4":{"tane":"藤に不如帰","tanzaku":"藤に短冊","kasu":"藤のカス"},"5":{"tane":"杜若に八橋","tanzaku":"杜若に短冊","kasu":"杜若のカス"},"6":{"tane":"牡丹に蝶","tanzaku":"牡丹に青短","kasu":"牡丹のカス"},"7":{"tane":"萩に猪","tanzaku":"萩に短冊","kasu":"萩のカス"},"8":{"gwang":"芒に月","tane":"芒に雁","kasu":"芒のカス"},"9":{"tane":"菊に盃","tanzaku":"菊に青短","kasu":"菊のカス"},"10":{"tane":"紅葉に鹿","tanzaku":"紅葉に青短","kasu":"紅葉のカス"},"11":{"gwang":"柳に小野道風","tane":"柳に燕","tanzaku":"柳に短冊","kasu":"柳のカス"},"12":{"gwang":"桐に鳳凰","kasu":"桐のカス"}}};
+  var D = (KP.data && KP.data.hanafuda && KP.data.hanafuda.ui) ? KP.data.hanafuda : { ui: HN_UI_DEFAULT };
   var UI = D.ui || {};
   function L(k) { return UI[k] != null ? UI[k] : k; }
   function Lf(k, vars) { var s = L(k); if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]); return s; }
@@ -104,29 +106,81 @@
     return {
       pHand: deck.slice(0, 8), aHand: deck.slice(8, 16), field: deck.slice(16, 24), stock: deck.slice(24),
       stage: stage || 0, seed: seed || 1, rnd: KP.rng(((seed || 1) + 6151) >>> 0), pGot: [], aGot: [],
-      turn: 'p', over: false, koikoiP: 0, koikoiA: 0, log: []
+      turn: 'p', over: false, koikoiP: 0, koikoiA: 0, log: [],
+      /* 2026-12-23 — 라운드마다 AI 전략 성향 (다양한 こいこい·役 각도) */
+      aiStyle: ((seed || 1) % 5)
     };
   }
+  /* AI 정직화 · 전략 다양화: st.pHand(상대 손패)는 절대 보지 않는다 — 자기 손패·장(場)·자기 획득패·남은 산더미만 본다.
+     난이도가 올라가도 확률 분기는 0으로 죽지 않는다(입문 0.52 → 최고 0.20). */
   function aiChoosePlay(st) {
     var hand = st.aHand; if (!hand.length) return 0;
-    var pNeed = {};
-    st.pHand.forEach(function (c) { pNeed[c.m] = (pNeed[c.m] || 0) + 1; });
-    var bestI = 0, bestS = -1e9;
+    var got = st.aGot || [];
+    var has = {}, nG = 0, nTane = 0, nTan = 0, nKasu = 0;
+    got.forEach(function (g) { has[g.m + '-' + g.kind] = g; if (g.kind === 'gwang') nG++; if (g.kind === 'tane') nTane++; if (g.kind === 'tanzaku') nTan++; if (g.kind === 'kasu') nKasu++; });
+    var hasCup = !!has['9-tane'];
+    var style = (st.aiStyle != null ? st.aiStyle : ((st.seed || 1) % 5)) | 0;
+    var stg = Math.min(15, st.stage || 0);
+    var amp = 0.20 + 0.32 * (1 - stg / 15);
+    var arr = [];
     for (var i = 0; i < hand.length; i++) {
-      var c = hand[i], mi = bestMatchIdx(st, c.m), s;
+      var c = hand[i], mi = bestMatchIdx(st, c.m), fc = mi >= 0 ? st.field[mi] : null, s;
       if (mi >= 0) {
-        s = rank(st.field[mi]) * 10 + rank(c) * 4;
-        if (c.m === 9 && c.kind === 'tane') s += 8;   /* 菊に盃 */
+        s = rank(fc) * 10 + rank(c) * 4;
+        if (findMatches(st, c.m).length > 1) s += 4;
+        /* 五光 계열 */
+        if (c.kind === 'gwang' || fc.kind === 'gwang') {
+          var gIn = (c.kind === 'gwang' ? 1 : 0) + (fc.kind === 'gwang' ? 1 : 0);
+          if (nG + gIn >= 3) s += 8 + (nG + gIn - 3) * 4;
+          else s += 3;
+        }
+        /* 花見酒·月見酒: 盃(9월 타네)를 이미 먹었으면 3·8월 광 가치 상승 */
+        var cupNow = hasCup || (c.m === 9 && c.kind === 'tane') || (fc.m === 9 && fc.kind === 'tane');
+        if (cupNow && ((c.m === 3 || c.m === 8) && c.kind === 'gwang' || (fc.m === 3 || fc.m === 8) && fc.kind === 'gwang')) s += 12;
+        if (c.m === 9 && c.kind === 'tane') s += 8;
+        else if (fc.m === 9 && fc.kind === 'tane') s += 8;
         if (c.m === 6 && c.kind === 'tane') s += 3;
+        /* 猪鹿蝶 (7·10·6월 타네) */
+        [c, fc].forEach(function (x) {
+          if (x && x.kind === 'tane' && (x.m === 7 || x.m === 10 || x.m === 6)) {
+            var own = 0; [7, 10, 6].forEach(function (mm) { if (has[mm + '-tane']) own++; });
+            s += 3 + own * 4;
+          }
+          /* 赤短 1·2·3 / 青短 6·9·10 */
+          if (x && x.kind === 'tanzaku' && x.tk) {
+            var cmp = (x.tk === 'aka') ? [1, 2, 3] : (x.tk === 'ao' ? [6, 9, 10] : []);
+            if (cmp.length) {
+              var ownT = 0; cmp.forEach(function (mm) { if (has[mm + '-tanzaku']) ownT++; });
+              s += ownT * 4.5 + (ownT === 2 ? 6 : 0);
+            }
+          }
+          /* 타네 5장·탄 5장·카스 10장 임박 */
+          if (x && x.kind === 'tane' && nTane >= 4) s += 5;
+          if (x && x.kind === 'tanzaku' && nTan >= 4) s += 5;
+          if (x && x.kind === 'kasu' && nKasu >= 9) s += 6;
+        });
       } else {
+        /* 장에 못 맞추는 패 → 소중한 패(광·타네·탄)를 아끼고 카스를 우선 버린다 */
         s = -rank(c) * 2;
-        if (pNeed[c.m]) s -= 6;
+        if (c.kind === 'gwang') s -= 4;
+        if (c.m === 9 && c.kind === 'tane') s -= 5;
+        if (c.kind === 'tane' && (c.m === 7 || c.m === 10 || c.m === 6)) s -= 3;
+        var same = 0; hand.forEach(function (h) { if (h.id !== c.id && h.m === c.m) same++; });
+        s -= same * 2.5;
       }
-      var stg = st.stage || 0;
-      s += Math.max(0, 0.45 - stg * 0.03) * (st.rnd() - 0.5) * 40;
-      if (s > bestS) { bestS = s; bestI = i; }
+      /* 라운드 성향 — 광·타네·탄·카스·종합 (변칙 전략) */
+      if (style === 2 && ((c.kind === 'gwang') || (fc && fc.kind === 'gwang'))) s *= 1.12;
+      if (style === 3 && ((c.kind === 'tane') || (fc && fc.kind === 'tane'))) s *= 1.10;
+      if (style === 4 && ((c.kind === 'tanzaku') || (fc && fc.kind === 'tanzaku'))) s *= 1.10;
+      if (style === 1 && mi >= 0) s *= 1.05;
+      s += (st.rnd() - 0.5) * amp * 40;
+      arr.push({ i: i, s: s });
     }
-    return bestI;
+    arr.sort(function (a, b) { return b.s - a.s; });
+    /* 변칙 수: 어느 단계든 낮은 확률로 2순위 선택 */
+    var altP = 0.12 - 0.05 * (stg / 15);
+    if (arr.length > 1 && st.rnd() < altP && (arr[0].s - arr[1].s) < 12) return arr[1].i;
+    return arr[0].i;
   }
   function settle(st, winner, reason) {
     var got = gotOf(st, winner);
@@ -244,13 +298,25 @@
         fieldHead.appendChild(KP.h('span', { text: '🎴 ' + Lf('fieldLabel', { n: st.field.length }) }));
         fieldHead.appendChild(KP.h('span', { class: 'hnd__stock', 'data-hn-stock': String(st.stock.length), text: '山 ' + st.stock.length + '枚' }));
         KP.clear(fieldEl);
-        st.field.forEach(function (c, idx) { fieldEl.appendChild(cardEl(c, 'hncard--field', 'div', { 'data-hn-field-idx': String(idx) })); });
+        /* 2026-12-23 — 골드 힌트: 내 차례에 손패와 같은 달의 장(場) 패와 짝 맞는 손패를 따뜻한 골드 테두리로 강조 */
+        var _canPlayG = !st.over && phase === 'p_turn';
+        var _pm = {}, _fm = {};
+        if (_canPlayG) st.pHand.forEach(function (c) { _pm[c.m] = 1; });
+        st.field.forEach(function (c, idx) {
+          var mhit = _canPlayG && !!_pm[c.m];
+          if (mhit) _fm[c.m] = 1;
+          var fel = cardEl(c, 'hncard--field' + (mhit ? ' kp-gold-target' : ''), 'div', { 'data-hn-field-idx': String(idx) });
+          if (mhit) fel.setAttribute('data-hn-gold-target', '1');
+          fieldEl.appendChild(fel);
+        });
         if (!st.field.length) fieldEl.appendChild(KP.h('span', { class: 'hnd__empty', text: '—' }));
         gotZones(myGot, py, 'p');
         KP.clear(handEl);
         var canPlay = !st.over && phase === 'p_turn';
         st.pHand.forEach(function (c, idx) {
-          var b = cardEl(c, 'hncard--hand', 'button', { 'data-hn-hand': String(idx), type: 'button' });
+          var mhit = canPlay && !!_fm[c.m];
+          var b = cardEl(c, 'hncard--hand' + (canPlay ? (mhit ? ' kp-gold-legal' : ' kp-gold-legal kp-gold-legal--dim') : ''), 'button', { 'data-hn-hand': String(idx), type: 'button' });
+          if (canPlay) b.setAttribute('data-hn-gold', mhit ? 'match' : 'dim');
           b.disabled = !canPlay;
           b.addEventListener('click', function () { humanPlay(idx); });
           handEl.appendChild(b);
@@ -340,7 +406,13 @@
             var left = st.aHand.length;
             var stg = st.stage || 0;
             var thr = stg < 4 ? 5 : (stg < 10 ? 6 : (stg < 14 ? 7 : 8));
-            var stop = (y.total >= thr) || (st.koikoiA >= 2) || (left <= 1);
+            /* 2026-12-23 — こいこい/勝負 判断にも 확률 분기: 문턱 근처면 때로는 こいこい로 판을 키운다(단계가 높아도 확률 0 아님) */
+            var pStop = y.total >= thr + 2 ? 0.94 : (y.total >= thr ? 0.70 : (y.total >= thr - 1 ? 0.30 : 0.10));
+            if (st.koikoiA >= 1) pStop += 0.10;
+            if (st.koikoiA >= 2) pStop += 0.16;
+            if (left <= 3) pStop += 0.14;
+            pStop = Math.min(0.98, pStop);
+            var stop = (left <= 1) || (st.koikoiA >= 3) || (st.rnd() < pStop);
             if (stop) {
               setStatus(L('aiShobu'));
               actShow('🛑', '勝負!', 'stop', 'opp');

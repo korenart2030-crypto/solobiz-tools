@@ -34,7 +34,7 @@
     if (!avail.length) return null;
     var scored = avail.map(function (c) { return { c: c, s: scoreCat(dice, c) }; });
     scored.sort(function (a, b) { return b.s - a.s; });
-    var err = [0.55, 0.42, 0.30, 0.20, 0.14, 0.08, 0.04, 0][Math.min(7, Math.max(0, lv))];
+    var err = [0.55, 0.42, 0.30, 0.20, 0.14, 0.08, 0.05, 0.03][Math.min(7, Math.max(0, lv))];   /* 2026-12-23 — 최고 단계도 확률 0 아님 */
     if (rnd() < err) return scored[Math.floor(rnd() * scored.length)].c;
     return scored[0].c;
   }

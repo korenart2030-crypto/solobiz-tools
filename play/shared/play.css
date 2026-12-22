@@ -3475,3 +3475,172 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
 .resumebtn__go{flex:0 0 auto;font-size:13px;font-weight:900;white-space:nowrap}
 .gcard--last{outline:2px solid #0E6B3A;outline-offset:2px}
 .gcard--last .gcard__cta{color:#0E6B3A;font-weight:900}
+
+/* ============================================================================
+   2026-12-23 GAMEOK 폴리시 — ① 초재기(턴 타이머) 화면 안쪽 구석 통일 ② 뻑 3단 회전 스택
+   ③ 낼 수 있는 패·수 골드 발광 힌트 ④ 리뷰 보기 동선 ⑤ 두더지 타격감
+   ============================================================================ */
+
+/* ① 초재기(턴 카운트다운) — 게임 화면(플레이판) 안쪽 우측 구석 배지 (헤더 바깥 X)
+   · 위치(top/right)는 core.js 가 gv-sheet 실측값으로 설정. default 값은 안전 폴백.
+   · 남은 시간 전체 표시, 5초 이하부터 주황/빨강 강조(.is-low) + 맥박. */
+.kp-countdown{position:fixed; right:8px; top:54px; left:auto; bottom:auto; z-index:265;
+  pointer-events:none!important; display:inline-flex; flex-direction:row; align-items:center; gap:4px;
+  height:36px; min-width:52px; box-sizing:border-box; padding:0 12px 0 8px; border-radius:999px;
+  justify-content:center;
+  background:rgba(16,32,27,.92); border:2px solid #F5C451; color:#FFF6DD;
+  box-shadow:0 6px 16px rgba(0,0,0,.34), inset 0 0 0 1px rgba(255,255,255,.12);
+  transition:background .2s ease, border-color .2s ease, transform .16s ease;}
+.kp-countdown, .kp-countdown *{pointer-events:none!important;}
+.kp-countdown[hidden]{display:none!important;}
+.kpc__label{font-size:14px; font-weight:900; color:#FFE9B0; letter-spacing:.01em; white-space:nowrap; line-height:1;}
+.kpc__num{display:inline-block; min-width:16px; text-align:center; font-size:22px; font-weight:900; line-height:1; color:#FFF6DD; letter-spacing:-.02em;
+  text-shadow:0 2px 0 #6E3A12, 0 4px 10px rgba(0,0,0,.5);}
+.kp-countdown.is-low{background:linear-gradient(180deg,#F4552D,#C21E17); border-color:#FFE07A;
+  box-shadow:0 0 0 3px rgba(255,120,70,.35), 0 6px 18px rgba(120,10,5,.45);
+  animation:kpcPulse .55s ease-in-out infinite;}
+.kp-countdown.is-low .kpc__label{color:#FFF2C2;}
+.kp-countdown.is-low .kpc__num{font-size:24px; color:#FFFDF2; text-shadow:0 2px 0 #7A1008, 0 4px 10px rgba(0,0,0,.5);}
+.kp-countdown.is-tick .kpc__num{animation:kpcPop .55s ease-out;}
+@keyframes kpcPop{0%{transform:scale(1.45)}55%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes kpcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (min-width:760px){ .kp-countdown{height:40px; min-width:58px; padding:0 14px 0 10px;} .kpc__num{font-size:25px;} .kpc__label{font-size:15px;} }
+@media (prefers-reduced-motion:reduce){ .kp-countdown.is-low, .kp-countdown.is-tick .kpc__num{animation:none;} }
+/* 초읽기 배지가 뜨는 동안 첫 상태줄 오른쪽에 자리를 비워 글자·점수줄과 겹치지 않는다 */
+body.kp-cd-on #gameview .gv-body > .statusbar,
+body.kp-cd-on #gameview .mtg__scorebar{padding-right:66px;}
+@media (min-width:760px){
+  body.kp-cd-on #gameview .gv-body > .statusbar,
+  body.kp-cd-on #gameview .mtg__scorebar{padding-right:76px;}
+}
+body.kp-cd-on #gv-nowstage{visibility:hidden;}
+
+/* ② 뻑 3단 회전 스택 — 잠긴 같은 달 3장을 한 슬롯에 비스듬히 포개(-8° · +2° · +12°) + [뻑!] 배지 */
+.mtg__field .mtgpile{position:relative; width:100%; height:100%; min-height:100%;}
+.mtgpile > .mtgcard{position:absolute; inset:0; margin:0; transform-origin:50% 62%; opacity:1;
+  box-shadow:0 3px 8px rgba(0,0,0,.45); will-change:transform;}
+.mtgpile > .mtgcard::after{display:none !important;}
+.mtgpile__badge{position:absolute; left:50%; bottom:-4px; transform:translateX(-50%) rotate(-4deg); z-index:9;
+  background:linear-gradient(180deg,#F0654A,#C22A1B); color:#FFF7E6; border:2px solid #FFE07A;
+  border-radius:999px; padding:1px 8px; font-size:13px; font-weight:900; line-height:1.25;
+  white-space:nowrap; letter-spacing:.02em; box-shadow:0 3px 8px rgba(0,0,0,.4); pointer-events:none;}
+@media (min-width:760px){ .mtgpile__badge{font-size:14.5px; padding:2px 10px;} }
+
+/* ③ 낼 수 있는 패·기물·수 골드 발광 힌트 (전 게임 기본 ON · 7개국 공통) */
+/* 보드게임: 내 차례 움직일 수 있는 기물(선택 전) — 골드 링/글로우 */
+.board .cell.is-pickable, .jgboard .jgpt.is-pickable{position:relative;}
+.board .cell.is-pickable::before, .jgboard .jgpt.is-pickable::before{
+  content:""; position:absolute; inset:6%; border-radius:14%; z-index:1; pointer-events:none;
+  box-shadow:inset 0 0 0 2.5px rgba(255,214,96,.95), 0 0 10px rgba(255,201,79,.75);
+  animation:kpGoldBreath 1.6s ease-in-out infinite;}
+.board .cell.is-pickable .piece-svg, .board .cell.is-pickable .spiece-svg, .board .cell.is-pickable .xpiece-svg,
+.jgboard .jgpt.is-pickable .jp-svg{filter:drop-shadow(0 0 5px #FFD34A) drop-shadow(0 0 1.5px #E8A81E);}
+.board .cell.is-pickable.is-dark::before, .board .cell.is-pickable.is-light::before{background:radial-gradient(circle, rgba(255,220,120,.28) 0 45%, transparent 70%);}
+@keyframes kpGoldBreath{0%,100%{box-shadow:inset 0 0 0 2.5px rgba(255,214,96,.8), 0 0 6px rgba(255,201,79,.5);}50%{box-shadow:inset 0 0 0 3px rgba(255,226,130,1), 0 0 13px rgba(255,201,79,.95);}}
+/* 보드게임: 선택 후 합법 목적지 — 골드 점(이동)·골드 링(잡기)으로 은은하게 강조 */
+.board .cell.is-move::after, .jgboard .jgpt.is-move::after{
+  background:radial-gradient(circle at 38% 34%, #FFF6C8 0 22%, #F7C948 55%, #C98A1F 100%) !important;
+  box-shadow:0 0 10px rgba(255,205,80,.95), 0 0 0 1.5px rgba(255,255,255,.55) !important;}
+.board .cell.is-cap::after, .jgboard .jgpt.is-cap::after{
+  border:4px solid #F7B733 !important;
+  box-shadow:0 0 12px rgba(255,190,60,.95), inset 0 0 8px rgba(255,205,80,.65) !important;
+  background:transparent !important;}
+.board .cell.is-sel, .jgboard .jgpt.is-sel{box-shadow:inset 0 0 0 3px #FFD34A, inset 0 0 14px rgba(255,196,60,.55);}
+.board--othello .cell.is-move::after{background:radial-gradient(circle at 38% 34%, #FFF8C9 0 30%, #F7C948 70%, #D69A20 100%) !important; box-shadow:0 0 10px rgba(255,205,80,.95) !important; width:30%; height:30%;}
+/* 카드/패 게임: 낼 수 있는(합법) 손패 — 따뜻한 골드 테두리 발광 (공통 클래스 kp-gold-legal) */
+.kp-gold-legal{outline:3px solid #F5B935 !important; outline-offset:-1px;
+  box-shadow:0 0 0 2.5px rgba(245,185,53,.55), 0 0 12px rgba(245,185,53,.8) !important;
+  animation:kpGoldBreath 1.5s ease-in-out infinite; border-radius:8px;}
+.kp-gold-legal--dim{animation:none; outline:2.5px solid #F5B935 !important; box-shadow:0 0 0 2px rgba(245,185,53,.4), 0 0 8px rgba(245,185,53,.55) !important;}
+.kp-gold-target{outline:3px solid #FFD45E !important; outline-offset:-1px; box-shadow:0 0 0 3px #FFD45E, 0 0 14px rgba(255,212,94,.95) !important;}
+@media (prefers-reduced-motion:reduce){ .board .cell.is-pickable::before, .kp-gold-legal{animation:none !important;} }
+
+/* 윷놀이: 현재 윷 결과로 내 말이 도착할 칸(골드 발광 점) */
+.yutdest{position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; pointer-events:none;
+  border:3px solid #F7C948; background:radial-gradient(circle, rgba(255,240,170,.75) 0 30%, rgba(247,201,72,.25) 60%, transparent 72%);
+  box-shadow:0 0 12px rgba(255,205,80,.95); z-index:3; animation:kpGoldBreath 1.3s ease-in-out infinite; box-sizing:border-box;}
+@media (prefers-reduced-motion:reduce){ .yutdest{animation:none !important;} }
+
+/* ④ 리뷰 보기 동선 — 상세 화면 평점 배지 · 결과 모달 [리뷰 모두 보기 →] */
+.gd-revrow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0 2px;}
+.gd-revbadge{display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:4px 12px; border-radius:999px;
+  border:1.5px solid #E0A526; background:linear-gradient(180deg,#FFF7E0,#FFE9B8); color:#5A3600;
+  font:inherit; font-size:14.5px; font-weight:900; cursor:pointer; white-space:nowrap; letter-spacing:-.01em;}
+.gd-revbadge:active{transform:translateY(1px);}
+.gd-revbadge__go{color:#0B5A45; font-weight:900;}
+.gd-revbadge--empty{background:linear-gradient(180deg,#EAFBF0,#D2F3DE); border-color:#0E6B3A; color:#0B4A28;}
+#gd-reviews{scroll-margin-top:60px;}
+#gd-reviews.rvhost:empty{display:none;}
+.rvquick__more{align-self:center; min-height:38px; margin-top:2px; padding:4px 14px; border-radius:999px;
+  border:1.5px solid #0E6B3A; background:#EAFBF0; color:#0B4A28; font:inherit; font-size:14px; font-weight:900; cursor:pointer; white-space:nowrap;}
+.rvquick__more:active{transform:translateY(1px);}
+.rvquick__msg--rate{color:#B3261A; font-weight:900;}
+/* 리뷰 429 안내(스팸 방지 제한) 빨간 인라인 메시지 */
+.rvbox__msg--rate, .rvquick__msg--rate{color:#B3261A !important; font-weight:900;}
+
+/* ⑤ 두더지 잡기 타격감 — 망치 충격파 · +10/콤보 팝 · 흔들림 · 아이쿠 말풍선 */
+.whack-wrap{position:relative;}
+.whack-wrap.is-hitflash{animation:wkShake .18s linear;}
+@keyframes wkShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
+.wk-burst{position:absolute; pointer-events:none; z-index:8; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,247,190,.95) 0 18%, rgba(255,196,60,.85) 34%, rgba(240,81,43,.55) 55%, transparent 70%);
+  animation:wkBurst .34s ease-out forwards;}
+@keyframes wkBurst{0%{transform:scale(.3); opacity:1}100%{transform:scale(1.6); opacity:0}}
+.wk-mallet{position:absolute; pointer-events:none; z-index:9; font-size:34px; line-height:1; animation:wkMallet .26s ease-out forwards;}
+@keyframes wkMallet{0%{transform:translate(-10px,-26px) rotate(-38deg) scale(1.2); opacity:1}60%{transform:translate(0,0) rotate(6deg) scale(1)}100%{transform:translate(0,4px) rotate(-6deg) scale(.92); opacity:0}}
+.wk-pop{position:absolute; pointer-events:none; z-index:10; transform:translate(-50%,-50%); font-weight:900; font-size:20px; line-height:1.1;
+  color:#FFF8DC; text-shadow:0 2px 0 #8E1F18, 0 0 8px rgba(0,0,0,.55); white-space:nowrap; animation:wkPop .62s ease-out forwards;}
+.wk-pop--combo{font-size:16px; color:#FFE07A;}
+@keyframes wkPop{0%{transform:translate(-50%,-40%) scale(.7); opacity:0}20%{transform:translate(-50%,-62%) scale(1.15); opacity:1}100%{transform:translate(-50%,-140%) scale(1); opacity:0}}
+.wk-say{position:absolute; pointer-events:none; z-index:11; transform:translate(-50%,-100%); padding:3px 9px; border-radius:999px;
+  background:#FFFDF2; color:#3A2700; border:2px solid #E0A526; font-size:13.5px; font-weight:900; white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.3); animation:wkSay .72s ease-out forwards;}
+@keyframes wkSay{0%{transform:translate(-50%,-80%) scale(.7); opacity:0}18%{transform:translate(-50%,-108%) scale(1.05); opacity:1}80%{opacity:1}100%{transform:translate(-50%,-150%) scale(1); opacity:0}}
+.whack-cell.is-dizzy .whack-mole{animation:wkDizzy .32s ease-out;}
+@keyframes wkDizzy{0%{transform:scale(1.12) rotate(-10deg)}45%{transform:scale(.86) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){ .wk-burst,.wk-mallet,.wk-pop,.wk-say,.whack-wrap.is-hitflash{animation:none !important;} }
+
+/* ⑥ 결과 모달 승리·패배·무승부 목소리형 축하/위로 팝 배지 (전 게임 공통) */
+.kp-cheer{position:fixed; left:50%; top:16%; transform:translateX(-50%); z-index:292; pointer-events:none;
+  display:inline-flex; align-items:center; gap:8px; max-width:92vw; padding:7px 16px; border-radius:999px;
+  font-weight:900; font-size:clamp(17px,4.6vw,22px); line-height:1.15; letter-spacing:-.02em; white-space:nowrap;
+  animation:kpCheerIn .3s cubic-bezier(.2,1.5,.4,1) both, kpCheerOut .4s ease 1.9s forwards;}
+.kp-cheer--win{background:linear-gradient(180deg,#FFF3C4,#FFC94F); color:#5A3600; border:2.5px solid #fff; box-shadow:0 10px 28px rgba(0,0,0,.35);}
+.kp-cheer--lose{background:linear-gradient(180deg,#EEF6FF,#CFE4FB); color:#173E6B; border:2.5px solid #fff; box-shadow:0 10px 28px rgba(0,0,0,.3);}
+.kp-cheer--draw{background:linear-gradient(180deg,#F3EFFF,#DCD2FF); color:#3B2A7A; border:2.5px solid #fff; box-shadow:0 10px 28px rgba(0,0,0,.3);}
+.kp-cheer__emo{font-size:1.15em; line-height:1;}
+@keyframes kpCheerIn{0%{opacity:0; transform:translateX(-50%) translateY(10px) scale(.8);}100%{opacity:1; transform:translateX(-50%) translateY(0) scale(1);}}
+@keyframes kpCheerOut{to{opacity:0; transform:translateX(-50%) translateY(-10px) scale(.96);}}
+@media (prefers-reduced-motion:reduce){ .kp-cheer{animation:kpCheerOut .3s ease 1.9s forwards;} }
+
+/* 2026-12-23 — 19×19 바둑 모바일: 바깥 여백·테두리 축소(가능한 한 화면 폭을 다 쓰게) + 탭 미리보기 고스트 돌 */
+@media (max-width:759px){
+  #gameview .board.board--go.iboard{width:100%; max-width:100%; border-radius:8px;
+    box-shadow:0 4px 12px -6px rgba(90,60,10,.5), inset 0 0 0 1px rgba(120,90,40,.3);}
+  #gameview .board.board--go{padding:0;}
+  #gameview .jgboard{border-radius:10px;}
+}
+.board--go .cell.is-preview{z-index:4; outline:2.5px solid #F7C948; outline-offset:-20%; border-radius:50%;
+  box-shadow:0 0 10px rgba(255,201,79,.9);}
+.stone--ghost{opacity:.46; animation:goGhostPulse .95s ease-in-out infinite;}
+@keyframes goGhostPulse{0%,100%{opacity:.36;}50%{opacity:.62;}}
+@media (prefers-reduced-motion:reduce){ .stone--ghost{animation:none;} }
+.yutdests{position:absolute; inset:0; pointer-events:none;}
+
+/* 2026-12-23 — 두더지 잡기 타격감 보강: 그리드 기준 이펙트 좌표 · 폭탄·피버·멍든 프레임 */
+.wkboard{position:relative; overflow:visible;}
+.wkboard.is-hitflash{animation:wkShake .18s linear;}
+.wkboard.is-fever{box-shadow:0 0 0 2.5px #F0512B, 0 0 18px rgba(240,81,43,.7); border-radius:18px;}
+.wkcell{border:0; padding:0; font-size:clamp(26px, calc(8vw + 4px), 46px); font-weight:900; cursor:pointer;}
+.wkcell.is-up{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);}
+.wkcell.is-up.is-bomb{background:radial-gradient(circle at 50% 35%,#FFB3A3,#B3261A 75%); animation:wkBombPulse .45s ease-in-out infinite;}
+@keyframes wkBombPulse{0%,100%{transform:scale(1.02)}50%{transform:scale(1.09)}}
+.wkcell.is-up.is-dizzy{background:radial-gradient(circle at 50% 35%,#FFE29A,#D98A18 80%); transform:scale(.9) rotate(-6deg);}
+.wkcell.is-up.is-dizzy::after{display:none;}
+@media (prefers-reduced-motion:reduce){ .wkcell.is-up.is-bomb, .wkboard.is-hitflash{animation:none !important;} }
+
+/* 2026-12-23 — 초재기 배지가 바둑 스트립·하나후다 점수줄·하트 칩·윷 던지기 줄과 겹치지 않게 우측 여백 확보 */
+body.kp-cd-on #gameview .hnd__scorebar,
+body.kp-cd-on #gameview .go-strip,
+body.kp-cd-on #gameview .v6chip.v6chip,
+body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}

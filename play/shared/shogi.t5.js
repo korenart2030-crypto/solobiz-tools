@@ -20,7 +20,7 @@
     { rand: 0, depth: 2, noise: 6, pick: 1 },
     { rand: 0, depth: 3, noise: 3, pick: 1 },
     { rand: 0, depth: 4, noise: 1, pick: 1 },
-    { rand: 0, depth: 5, noise: 0, pick: 1 }
+    { rand: 0, depth: 5, noise: 2, pick: 1 }
   ];
   var SEARCH_DEADLINE = 0;
   var GLYPH = { 1: '歩', 2: '香', 3: '桂', 4: '銀', 5: '金', 6: '角', 7: '飛', 8: '玉', 9: 'と', 10: '杏', 11: '圭', 12: '全', 14: '馬', 15: '龍' };
@@ -321,7 +321,7 @@
       function paint() {
         for (var i = 0; i < w * h; i++) {
           var cell = board.cells[Math.floor(i / w)][i % w];
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last', 'is-lastfrom', 'is-lastto');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-last', 'is-lastfrom', 'is-lastto', 'is-pickable');
           var code = state.board[i];
           KP.fx.setCell(cell, code ? ((KP.art && KP.art.shogiPiece) ? KP.art.shogiPiece(GLYPH[Math.abs(code)], code < 0, Math.abs(code) >= 9) : GLYPH[Math.abs(code)]) : '');
         }
@@ -333,10 +333,20 @@
           var to = legal[j].to, cc = board.cells[Math.floor(to / w)][to % w];
           if (state.board[to]) cc.classList.add('is-cap'); else cc.classList.add('is-move');
         }
+        if (sel < 0 && !selDrop && !over && !busy && (D ? state.side === mySide : state.side === 1)) {
+          /* 2026-12-23 — 골드 힌트: 내 차례에 움직일 수 있는 기물에 골드 링 (잡은 기물 손패 버튼에도) */
+          try {
+            var lmS = legalMoves(state, w, h, state.side), seenS = {};
+            for (var js = 0; js < lmS.length; js++) {
+              if (lmS[js].drop) continue;
+              var fqS = lmS[js].from;
+              if (fqS >= 0 && !seenS[fqS]) { seenS[fqS] = 1; board.cells[Math.floor(fqS / w)][fqS % w].classList.add('is-pickable'); }
+            }
+          } catch (ePKS) {}
+        }
         paintHands();
       }
-      function statusText(extra) {
-        if (over) { status.textContent = extra || ''; return; }
+      function statusText(extra) {        if (over) { status.textContent = extra || ''; return; }
         if (D) {
           if (state.side === mySide) {
             status.textContent = KP.t('duelMyTurn') + (inCheck(state, w, h, mySide) ? ' · ' + KP.t('shogiCheck') : '');

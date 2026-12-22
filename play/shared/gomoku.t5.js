@@ -26,10 +26,10 @@
     { wd: 0.88, noise: 2, rp: 0.04, block: 1, ply: 0, top: 1 },
     { wd: 0.95, noise: 1, rp: 0, block: 1, ply: 0, top: 1 },
     { wd: 1.00, noise: 0.5, rp: 0, block: 1, ply: 2, top: 8 },
-    { wd: 1.05, noise: 0, rp: 0, block: 1, ply: 2, top: 10 },
-    { wd: 1.10, noise: 0, rp: 0, block: 1, ply: 3, top: 12 },
-    { wd: 1.15, noise: 0, rp: 0, block: 1, ply: 3, top: 14 },
-    { wd: 1.20, noise: 0, rp: 0, block: 1, ply: 4, top: 20 }
+    { wd: 1.05, noise: 0.6, rp: 0, block: 1, ply: 2, top: 10 },
+    { wd: 1.10, noise: 0.5, rp: 0, block: 1, ply: 3, top: 12 },
+    { wd: 1.15, noise: 0.4, rp: 0, block: 1, ply: 3, top: 14 },
+    { wd: 1.20, noise: 0.35, rp: 0, block: 1, ply: 4, top: 20 }
   ];
   var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 
@@ -178,7 +178,7 @@
 
       var status = KP.h('div', { class: 'statusbar', 'data-gomoku-status': '1', 'aria-live': 'polite' });
       var holder = KP.h('div');
-      var board = KP.intersectBoard({ cols: b, cls: 'board--gomoku', onCell: onCell });
+      var board = KP.intersectBoard({ cols: b, cls: 'board--gomoku', onCell: onCell, pad: (b >= 13 ? 4.5 : 6.5) });
       var ctrls = KP.h('div', { class: 'ctrls' }, [
         D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
@@ -195,6 +195,35 @@
         else if (turn === 1) s = KP.t('gomokuTurn', { n: b, lv: stName });
         else s = KP.t('aiThinking');
         status.textContent = s;
+        refreshPickable();
+      }
+      /* 2026-12-23 — 골드 힌트: 내 차례에 둘 수 있는 빈 교차점(이미 놓인 돌 근처)을 골드로 은은하게 표시 */
+      function refreshPickable() {
+        try {
+          var show = !over && !busy && (D ? turn === mySeat : turn === 1);
+          var marks = {};
+          if (show) {
+            if (!history.length) {
+              var mid = Math.floor((b - 1) / 2);
+              marks[mid * b + mid] = 1;
+            } else {
+              for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
+                if (bd[r * b + c]) continue;
+                var near = false;
+                for (var dr = -1; dr <= 1 && !near; dr++) for (var dc = -1; dc <= 1 && !near; dc++) {
+                  var rr = r + dr, cc = c + dc;
+                  if (rr < 0 || rr >= b || cc < 0 || cc >= b || (!dr && !dc)) continue;
+                  if (bd[rr * b + cc]) near = true;
+                }
+                if (near) marks[r * b + c] = 1;
+              }
+            }
+          }
+          for (var r2 = 0; r2 < b; r2++) for (var c2 = 0; c2 < b; c2++) {
+            var cel = board.cells[r2][c2];
+            if (cel) cel.classList.toggle('is-pickable', !!marks[r2 * b + c2]);
+          }
+        } catch (ePK) {}
       }
       function markLast(r, c) {
         if (lastCell) lastCell.classList.remove('is-last');

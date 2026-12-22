@@ -20,6 +20,14 @@
   try { appStore = new URLSearchParams(location.search).get('app') === 'store'; } catch (e) {}
   var active = !!(standalone || appStore);
   if (!active) return;
+  /* 2026-12-23 — 같은 페이지에 sub-modal.ub2.js 의 옛 종료 가드(kp-exit-guard)가 함께 살아 있으면
+     뒤로가기 때 두 가드가 동시에 popstate 를 처리해 "앱을 종료하시겠습니까?" 모달이 번쩍이고 사라지는 버그가 있었다.
+     → 이 파일(exit-guard.js)을 단일 가드로 두고, 옛 가드는 끈다. */
+  try {
+    if (window.__korenartExitGuard && typeof window.__korenartExitGuard.disable === 'function') {
+      window.__korenartExitGuard.disable();
+    }
+  } catch (eDis) {}
 
   var TXT = {
     ko: { title: '앱을 종료하시겠습니까?', cancel: '취소', exit: '종료' },
@@ -58,6 +66,7 @@
     exiting: false,
     modal: null,
     modalOpen: false,
+    shownAt: 0,
     lastFocus: null
   };
 
@@ -134,6 +143,7 @@
     S.lastFocus = document.activeElement;
     ov.hidden = false;
     S.modalOpen = true;
+    S.shownAt = Date.now();
     try { var c = ov.querySelector('[data-gk-exit="cancel"]'); if (c) c.focus({ preventScroll: true }); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('gkexit:open', { detail: { lang: lang } })); } catch (e) {}
   }
@@ -373,8 +383,12 @@
     if (S.exiting) { scheduleExitStep(); return; }   /* 종료 진행 중: 가드 엔트리가 남아 있으면 계속 되감는다(reload 후 depth 불일치 대비) */
     S.guard = false;
     S.depth = Math.max(0, (S.depth || 0) - 1);
-    /* 확인 모달이 열려 있을 때 뒤로가기 → 취소(앱에 머무름) */
-    if (S.modalOpen) { hideModal(); pushGuard(); return; }
+    /* 확인 모달이 열려 있을 때 뒤로가기 → 취소(앱에 머무름)
+       · 모달이 막 뜬 직후 350ms 안의 연속 popstate 는 같은 뒤로가기 버튼의 중복 이벤트로 보고 무시한다 (깜박임 방지) */
+    if (S.modalOpen) {
+      if (Date.now() - (S.shownAt || 0) < 350) { pushGuard(); return; }
+      hideModal(); pushGuard(); return;
+    }
     var handled = false;
     try { handled = handleOpenUi(); } catch (e) { handled = false; }
     if (handled) { pushGuard(); return; }

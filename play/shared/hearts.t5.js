@@ -90,7 +90,11 @@
       if (lv <= 2) val += Math.random() * 14;
       else if (lv <= 4) val += Math.random() * 7;
       else if (lv <= 6) val += Math.random() * 3;
-      else if (lv <= 7) val += Math.random() * 1.0;
+      else if (lv <= 7) val += Math.random() * 1.2;
+      else val += Math.random() * 0.8;   /* 2026-12-23 — 최고 난이도(lv8)도 확률 0으로 죽지 않는다 */
+      /* 2026-12-23 — AI마다 라운드 성향(안전~적극?)을 살짝 달리해 매 판 수가 달라진다 */
+      var mood = (st.aiMood || (st.aiMood = [Math.random(), Math.random(), Math.random(), Math.random()]));
+      if (lv >= 5) val += (mood[p] - 0.5) * (2.2 / Math.max(1, lv - 3));
       if (val > bestVal) { bestVal = val; pick = c; }
     }
     return pick;
@@ -155,6 +159,8 @@
           var isSel = S.phase === 'pass' && S.passed.some(function (x) { return x.s === c.s && x.r === c.r; });
           var canClick = (S.phase === 'pass' && !busy) || (S.phase === 'play' && S.turn === 0 && !busy && legal.some(function (x) { return x.s === c.s && x.r === c.r; }));
           var el = cardEl(c, { ix: ix, sel: isSel, disabled: !canClick, onClick: function () { clickCard(c); } });
+          /* 2026-12-23 — 골드 힌트: 지금 낼 수 있는 (합법) 손패를 따뜻한 골드 테두리로 강조 */
+          if (canClick && S.phase === 'play') el.classList.add(legal.length < hand.length ? 'kp-gold-legal' : 'kp-gold-legal kp-gold-legal--dim');
           if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 32) + 'ms'); }
           meRow.appendChild(el);
         });

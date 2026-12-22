@@ -498,6 +498,26 @@
         bar.setAttribute('data-sol-moves', String(st.moves));
         bar.setAttribute('data-sol-home', String(homeCount(st)));
 
+        /* 2026-12-23 — 어르신 눈높이: 지금 옮길 수 있는 카드(합법 이동)에 따뜻한 골드 테두리 힌트 (기본 ON) */
+        var goldMv = {};
+        if (!over) {
+          if (st.waste.length) {
+            var gw = st.waste[st.waste.length - 1], gok = canToFoundation(st, gw);
+            if (!gok) for (var gt = 0; gt < 7 && !gok; gt++) if (canToTab(st, gw, gt)) gok = true;
+            if (gok) goldMv['waste'] = 1;
+          }
+          for (var gti = 0; gti < 7; gti++) {
+            var gp = st.tab[gti];
+            if (!gp.length) continue;
+            for (var gj = 0; gj < gp.length; gj++) {
+              if (!gp[gj].up || !validRunFrom(st, gti, gj)) continue;
+              var gc = gp[gj], gok2 = canToFoundation(st, gp[gp.length - 1]);
+              if (!gok2) for (var gtj = 0; gtj < 7 && !gok2; gtj++) if (gtj !== gti && canToTab(st, gc, gtj)) gok2 = true;
+              if (gok2) goldMv['t:' + gti + ':' + gj] = 1;
+            }
+          }
+        }
+
         /* top row: stock, waste, 4 foundations */
         KP.clear(topRow);
         var stockBtn = KP.h('button', { class: 'solpile solpile--stock' + (hint && (hint.type === 'draw' || hint.type === 'recycle') ? ' is-hint' : ''), type: 'button', 'data-sol-stock': '1', 'aria-label': L('stockLabel') });
@@ -510,6 +530,7 @@
         if (st.waste.length) {
           var wc = st.waste[st.waste.length - 1];
           var wel = cardEl(wc, { 'data-sol-waste-card': '1' }, 'span');
+          if (goldMv['waste']) { wel.classList.add('kp-gold-legal', 'kp-gold-legal--dim'); wel.setAttribute('data-sol-gold', '1'); }
           if (sel && sel.k === 'waste') wel.classList.add('is-sel');
           if (hint && hint.from && hint.from.k === 'waste') { wel.classList.add('is-hint'); wel.setAttribute('data-hint', '1'); wasteBtn.classList.add('is-hint'); }
           wasteBtn.appendChild(wel);
@@ -549,6 +570,7 @@
                 btn.type = 'button';
                 btn.style.zIndex = String(10 + j);
                 if (isSel) btn.classList.add('is-sel');
+                if (goldMv['t:' + pi + ':' + ci]) { btn.classList.add('kp-gold-legal', 'kp-gold-legal--dim'); btn.setAttribute('data-sol-gold', '1'); }
                 if (isH) { btn.classList.add('is-hint'); btn.setAttribute('data-hint', '1'); }
                 btn.addEventListener('click', function (ev) { ev.stopPropagation(); onTabCard(pi, ci); });
                 pileEl.appendChild(btn);

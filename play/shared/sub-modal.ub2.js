@@ -1322,7 +1322,7 @@
     var T = TXT[gLang] || TXT.en;
     var DOC = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
     var K_STACK = 'korenart_app_stack_v1';
-    var G = { modal: null, modalOpen: false, exiting: false, activated: false, guard: false, depth: 0, lastFocus: null };
+    var G = { modal: null, modalOpen: false, exiting: false, activated: false, guard: false, depth: 0, lastFocus: null, disabled: false };
 
     function readStack() {
       try { var a = JSON.parse(sessionStorage.getItem(K_STACK) || '[]'); return Object.prototype.toString.call(a) === '[object Array]' ? a : []; }
@@ -1493,6 +1493,7 @@
     function onConfirm() { hideModal(); doExit(); }
 
     function onPop() {
+      if (G.disabled) return;   /* 2026-12-23 — exit-guard.js 단일 가드로 통합(중복 popstate 모달 깜박임 방지) */
       if (G.exiting) { stepExit(); return; }
       var layered = hasGuardState();
       /* 다른 페이지로 나갔다가 뒤로 돌아온 도착 순간(popstate)은 종료 의사가 아니다 */
@@ -1530,6 +1531,7 @@
     }
 
     function onPageShow(ev) {
+      if (G.disabled) return;
       if (G.exiting || G.modalOpen) return;
       if (hasGuardState()) { G.guard = true; G.depth = 1; }
       else { G.guard = false; G.depth = 0; }
@@ -1537,6 +1539,7 @@
       try { markAppLinks(); } catch (e) {}
     }
     function ensureFromGesture() {
+      if (G.disabled) return;
       if (G.exiting) return;
       G.activated = true;
       if (!hasGuardState()) pushGuard();
@@ -1563,7 +1566,16 @@
       stackLen: function () { return readStack().length; },
       isActivated: function () { return !!G.activated; },
       isExiting: function () { return !!G.exiting; },
-      showModal: showModal, hideModal: hideModal, cancel: onCancel, exit: onConfirm
+      showModal: showModal, hideModal: hideModal, cancel: onCancel, exit: onConfirm,
+      /* 2026-12-23 — 다른 종료 가드(exit-guard.js)가 대신 동작할 때 이 가드를 끈다 */
+      disable: function () {
+        try {
+          G.disabled = true;
+          if (G.modalOpen) hideModal();
+          try { window.removeEventListener('popstate', onPop); } catch (e) {}
+          try { window.removeEventListener('pageshow', onPageShow); } catch (e) {}
+        } catch (e) {}
+      }
     };
   })();
 

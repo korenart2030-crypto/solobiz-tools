@@ -53,12 +53,12 @@
   }
   /* 남은 47장 덱에서 교체 EV를 계산해 가장 좋은 keep 부분집합(32개)을 고른다.
      스트레이트·플러시 드로우까지 인식. 저난이도(lv<=4)만 가끔 무작위 버리기. */
-  function bestKeepByEV(hand, step3) {
+  function bestKeepByEV(hand, step3, rnd) {
     var used = {}, i;
     hand.forEach(function (c) { used[c.s + ':' + c.r] = 1; });
     var deck = [];
     for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) if (!used[s + ':' + r]) deck.push({ s: s, r: r });
-    var bestDrop = null, bestEv = -1;
+    var bestDrop = null, bestEv = -1, secondDrop = null, secondEv = -1;
     for (var mask = 0; mask < 32; mask++) {
       var keep = [], drop = [];
       for (i = 0; i < 5; i++) { if (mask & (1 << i)) keep.push(i); else drop.push(i); }
@@ -80,14 +80,19 @@
         }
       }
       ev = ev / Math.max(1, n);
-      if (ev > bestEv) { bestEv = ev; bestDrop = drop; }
+      /* 2026-12-23 — 최고 난이도도 확률 0 아님: EV에 미세한 변동(±2.5%)을 섞어 매 판 다른 교체안이 나온다 */
+      var evJ = rnd ? ev * (1 + (rnd() - 0.5) * 0.05) : ev;
+      if (evJ > bestEv) { secondEv = bestEv; secondDrop = bestDrop; bestEv = evJ; bestDrop = drop; }
+      else if (evJ > secondEv) { secondEv = evJ; secondDrop = drop; }
     }
+    /* 변칙 수: 낮은 확률로 2순위 교체안(EV 차이가 작을 때만) */
+    if (rnd && secondDrop && secondEv > 0 && rnd() < 0.10 && secondEv >= bestEv * 0.93) return secondDrop;
     return bestDrop || [];
   }
   function aiKeepIdx(hand, level, rnd) {
-    /* 최고난이도(lv>=5)는 랜덤 버리기 없이 EV 최선 유지 */
+    /* 저난이도(lv<=4)만 가끔 무작위 버리기 · 고난이도(lv>=5)는 EV 기반 + 제어된 미세 변동 */
     if (level <= 4 && rnd() < (level <= 2 ? 0.45 : 0.12)) return [0, 1, 2];
-    if (level >= 5) return bestKeepByEV(hand, level >= 7 ? 4 : 5);
+    if (level >= 5) return bestKeepByEV(hand, level >= 7 ? 4 : 5, rnd);
     var best = [], bestScore = -1;
     var counts = {}; hand.forEach(function (c, i) { (counts[c.r] = counts[c.r] || []).push(i); });
     var keep = [];
@@ -155,7 +160,12 @@
         myRow.innerHTML = ''; aiRow.innerHTML = '';
         dealSeq = 0;
         function mark(el) { if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 45) + 'ms'); } return el; }
-        myHand.forEach(function (c, i) { myRow.appendChild(mark(cardEl(c, false, i))); });
+        myHand.forEach(function (c, i) {
+          var cel = cardEl(c, false, i);
+          /* 2026-12-23 — 골드 힌트: 지금 바꿀 카드로 고를 수 있는 내 패(합법 선택)에 따뜻한 골드 테두리 */
+          if (phase === 'pick' && !over) { cel.classList.add('kp-gold-legal', 'kp-gold-legal--dim'); cel.setAttribute('data-pk-gold', '1'); }
+          myRow.appendChild(mark(cel));
+        });
         aiHand.forEach(function (c) { aiRow.appendChild(mark(cardEl(c, phase === 'pick'))); });
         if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
         dealAnim = false;

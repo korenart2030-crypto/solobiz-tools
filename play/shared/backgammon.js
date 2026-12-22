@@ -70,6 +70,7 @@
           var val = -pipCount(t, side) * 2 + (side === 'ai' ? t.offAi : t.offMe) * 14;
           if (lv <= 2) val += Math.random() * 6;
           else if (lv <= 4) val += Math.random() * 2;
+          else val += Math.random() * 0.8;   /* 2026-12-23 — 최고 난이도도 확률 0 아님 */
           if (val > bestVal) { bestVal = val; best = { mv: ms[m], di: d }; }
         }
       }

@@ -117,7 +117,7 @@
       b[m.from] = 0; b[m.to] = side;
       var v = (depth <= 1) ? evalFor(st, side) : searchCC(st, 3 - side, depth - 1, -1e9, 1e9, side);
       b[m.to] = 0; b[m.from] = side;
-      var noise = lv <= 2 ? rndf() * 3 : (lv <= 4 ? rndf() * 1.2 : (lv <= 6 ? rndf() * 0.4 : 0));
+      var noise = lv <= 2 ? rndf() * 3 : (lv <= 4 ? rndf() * 1.2 : (lv <= 6 ? rndf() * 0.4 : rndf() * 0.25));
       v += noise;
       if (v > bestVal) { bestVal = v; best = m; }
     }

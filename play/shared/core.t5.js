@@ -271,20 +271,49 @@
 
   /* ---------- 2026-12-22 모든 게임 공통: 결과(승리·패배) 현지어 축하/위로 멘트 + 승리 박수 ---------- */
   var RESULT_VOICE = {
-    ko: { win: '축하합니다! 이겼어요!', lose: '아쉬워요. 다음에 다시 도전해요!' },
-    en: { win: 'Congratulations! You win!', lose: 'Too bad. Try again next time!' },
-    ja: { win: 'おめでとうございます！勝ちました！', lose: '残念でした。また挑戦しましょう！' },
-    zh: { win: '恭喜！你贏了！', lose: '真可惜，下次再挑戰吧！' },
-    de: { win: 'Gratulation! Du hast gewonnen!', lose: 'Schade. Versuch es beim nächsten Mal wieder!' },
-    fr: { win: 'Félicitations ! Vous avez gagné !', lose: 'Dommage. Réessayez la prochaine fois !' },
-    es: { win: '¡Felicidades! ¡Has ganado!', lose: 'Qué pena. ¡Inténtalo de nuevo la próxima vez!' }
+    ko: { win: '축하합니다! 이겼어요!', lose: '아쉬워요. 다음에 다시 도전해요!', draw: '막상막하! 팽팽했어요!' },
+    en: { win: 'Congratulations! You win!', lose: 'Too bad. Try again next time!', draw: 'Neck and neck! What a match!' },
+    ja: { win: 'おめでとうございます！勝ちました！', lose: '残念でした。また挑戦しましょう！', draw: '互角！大接戦でした！' },
+    zh: { win: '恭喜！你贏了！', lose: '真可惜，下次再挑戰吧！', draw: '旗鼓相當！真精彩！' },
+    de: { win: 'Gratulation! Du hast gewonnen!', lose: 'Schade. Versuch es beim nächsten Mal wieder!', draw: 'Kopf an Kopf! Was für ein Match!' },
+    fr: { win: 'Félicitations ! Vous avez gagné !', lose: 'Dommage. Réessayez la prochaine fois !', draw: 'Égalité parfaite ! Quel match !' },
+    es: { win: '¡Felicidades! ¡Has ganado!', lose: 'Qué pena. ¡Inténtalo de nuevo la próxima vez!', draw: '¡Parejos! ¡Qué partidazo!' }
   };
+  /* 2026-12-23 — 모든 게임 공통: 승리/패배/무승부 목소리형 축하·위로·박수 팝 배지 (7개국) */
+  var RESULT_CHEER = {
+    ko: { win: ['대단해요! 완승!', '최고예요!', '신기록!'], lose: ['아이고, 아까워요! 다시 한 판!', '거의 다 왔는데!'], draw: ['막상막하! 팽팽했어요!'] },
+    en: { win: ['Awesome! What a win!', 'You are the best!', 'New record!'], lose: ['Oh no, so close! One more round!', 'Almost had it!'], draw: ['Neck and neck! What a match!'] },
+    ja: { win: ['すごい！完勝！', '最高です！', '新記録！'], lose: ['あー、惜しい！もう一回！', 'あと少しだった！'], draw: ['互角！大接戦でした！'] },
+    zh: { win: ['太棒了！大獲全勝！', '你最厲害！', '新紀錄！'], lose: ['哎呀，好可惜！再來一局！', '就差一點點！'], draw: ['旗鼓相當！真精彩！'] },
+    de: { win: ['Wow, ein klarer Sieg!', 'Spitze!', 'Neuer Rekord!'], lose: ['Oje, so knapp! Noch eine Runde!', 'Fast geschafft!'], draw: ['Kopf an Kopf! Was für ein Match!'] },
+    fr: { win: ['Génial ! Victoire éclatante !', 'C’est le top !', 'Nouveau record !'], lose: ['Oh non, si près ! Encore une manche !', 'Presque réussi !'], draw: ['Égalité parfaite ! Quel match !'] },
+    es: { win: ['¡Genial! ¡Victoria clara!', '¡Eres el mejor!', '¡Nuevo récord!'], lose: ['¡Ay, qué pena! ¡Otra ronda!', '¡Casi lo logras!'], draw: ['¡Parejos! ¡Qué partidazo!'] }
+  };
+  function showResultCheer(kind) {
+    try {
+      var lang = String(KP.lang || 'ko').toLowerCase();
+      var set = (RESULT_CHEER[lang] || RESULT_CHEER.ko);
+      var arr = set[kind] || set.win;
+      var line = arr[Math.floor(Math.random() * arr.length)];
+      var old = document.getElementById('kp-cheer'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var emo = kind === 'win' ? '🎉' : (kind === 'lose' ? '💪' : '🤝');
+      var el = KP.h('div', { id: 'kp-cheer', class: 'kp-cheer kp-cheer--' + kind, 'data-kp-cheer': kind, 'aria-live': 'polite' }, [
+        KP.h('span', { class: 'kp-cheer__emo', text: emo }),
+        KP.h('span', { class: 'kp-cheer__txt', text: line })
+      ]);
+      document.body.appendChild(el);
+      setTimeout(function () { try { if (el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, 2600);
+      return line;
+    } catch (e) { return ''; }
+  }
+  KP.showResultCheer = showResultCheer;
   function resultLine(kind) {
     var r = RESULT_VOICE[KP.lang] || RESULT_VOICE.ko;
     return r[kind] || r.win;
   }
   KP.praiseWin = function (opts) {
     opts = opts || {};
+    showResultCheer('win');
     var voiced = false;
     try { if (KP.voice && KP.voice.callout) voiced = !!KP.voice.callout('win', 'me', { text: KP.t('calloutWin') }); } catch (eV) {}
     try {
@@ -297,12 +326,22 @@
     } catch (e) {}
   };
   KP.praiseLose = function () {
+    showResultCheer('lose');
     var voiced = false;
     try { if (KP.voice && KP.voice.callout) voiced = !!KP.voice.callout('lose', 'opp', { text: KP.t('calloutLose') }); } catch (eV) {}
     try {
       if (KP.sfx) {
         KP.sfx.play('lose');
         if (!voiced) setTimeout(function () { try { KP.sfx.speak(resultLine('lose')); } catch (e) {} }, 420);
+      }
+    } catch (e) {}
+  };
+  KP.praiseDraw = function () {
+    showResultCheer('draw');
+    try {
+      if (KP.sfx) {
+        KP.sfx.play('clap');
+        try { KP.sfx.speak(resultLine('draw')); } catch (e) {}
       }
     } catch (e) {}
   };
@@ -1549,6 +1588,24 @@
     var title = KP.t(def.titleKey);
     var tEl = document.getElementById('gd-title'); if (tEl) tEl.textContent = title;
     var body = KP.clear(document.getElementById('gd-body'));
+    /* 2026-12-23 — 게임 상세 제목 바로 아래: 실제 D1 평점 배지 (⭐ 평점 (N건) · 리뷰 보기 → / 0건이면 첫 리뷰 남기기 →) */
+    var revSlug0 = 'gameok-' + (GAME_SLUG[detail.id] || detail.id);
+    var gdRevRow = KP.h('div', { class: 'gd-revrow', 'data-gd-revrow': '1' });
+    try {
+      if (KP.reviews && typeof KP.reviews.badge === 'function') {
+        var gdBadge = KP.reviews.badge(revSlug0, { onGo: function (rl) {
+          try {
+            var gdHost = document.getElementById('gd-reviews');
+            if (gdHost) {
+              if (KP.reviews && KP.reviews.set) KP.reviews.set(rl);
+              try { gdHost.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (eSC) { gdHost.scrollIntoView(); }
+            }
+          } catch (eGO) {}
+        } });
+        if (gdBadge) gdRevRow.appendChild(gdBadge);
+      }
+    } catch (eRB) {}
+    body.appendChild(gdRevRow);
     /* 2026-12-22: 게임 소개 + 모드 안내는 기본 접힘 — 들어가자마자 급수 버튼·[게임 입장]이 한눈에 보이게 */
     var GD_INTRO_L10N = {
       ko: '게임 소개 · 모드 안내', en: 'Game intro & modes', ja: 'ゲーム紹介・モード案内', zh: '遊戲介紹・模式說明',
@@ -1604,6 +1661,12 @@
       KP.h('button', { class: 'btn btn--primary gd-enterbtn', type: 'button', 'data-gd-enter': '1', onclick: enterFromDetail }, KP.u('entry'))
     ]));
     try { if (KP.stats && KP.stats.refresh) KP.stats.refresh(); } catch (e) {}
+    /* 2026-12-23 — 이 게임 전체 리뷰 목록(rvbox)을 상세 화면 아래에 함께 보여 준다 — [리뷰 보기 →] 가 여기로 이동 */
+    try {
+      var gdRevHost = KP.h('div', { id: 'gd-reviews', class: 'rvhost', 'data-gd-reviews': '1' });
+      body.appendChild(gdRevHost);
+      if (KP.reviews && typeof KP.reviews.set === 'function') KP.reviews.set(revSlug0);
+    } catch (eRV2) {}
   }
   KP.openDetail = function (id, stageOpt) {
     if (appBlockedId(id)) return;
@@ -1914,7 +1977,10 @@
         info = info || {};
         if (KP.stats) KP.stats.record(c.id, c.stage, 'loss');
         try { KP.renderAd(document.getElementById('gv-ad')); } catch (e0) {}
-        KP.praiseLose();
+        try {
+          var isDraw0 = info.draw === true || (info.title && info.title === KP.t('drawTitle'));
+          if (isDraw0) KP.praiseDraw(); else KP.praiseLose();
+        } catch (ePR) { KP.praiseLose(); }
         var kids = [KP.h('h3', { text: info.title || KP.t('loseTitle') })];
         if (info.sub) kids.push(KP.h('p', { text: info.sub }));
         if (info.extra) kids.push(info.extra);
@@ -2381,7 +2447,8 @@
     var n = opts.cols, cls = opts.cls || '';
     var wrap = KP.h('div', { class: 'boardwrap' });
     var el = KP.h('div', { class: 'board iboard ' + cls, role: 'grid' });
-    var pad = 6.5, span = 100 - pad * 2, step = span / (n - 1);
+    /* 2026-12-23 — 19×19 바둑 좁은 폰: 바깥 여백(pad)을 줄여 실제 격자가 화면 폭을 거의 다 쓰게 한다 */
+    var pad = (opts && opts.pad != null) ? opts.pad : 6.5, span = 100 - pad * 2, step = span / (n - 1);
     var svg = '<svg class="iboard__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
     for (var i = 0; i < n; i++) {
       var p = (pad + i * step).toFixed(3);
@@ -2395,7 +2462,7 @@
     });
     svg += '</svg>';
     el.innerHTML = svg;
-    var size = (100 / n) * 0.95;
+    var size = (100 / n) * ((opts && opts.cellScale) ? opts.cellScale : 0.95);
     var cells = [];
     for (var r = 0; r < n; r++) {
       var row = [];
@@ -3009,7 +3076,7 @@
   }
   function hideCountdown() {
     if (idle.shown !== -1) { idle.shown = -1; }
-    if (idle.overlay) idle.overlay.hidden = true;
+    if (idle.overlay) { idle.overlay.hidden = true; idle.overlay.classList.remove('is-low', 'is-tick'); }
     try { document.body.classList.remove('kp-cd-on'); } catch (eCB) {}
   }
   function idleTouch() { idle.last = Date.now(); hideCountdown(); }
@@ -3036,26 +3103,38 @@
         setTimeout(function () { idle.busy = false; idle.last = Date.now(); }, 500);
         return;
       }
-      if (remain <= 5000) {
-        var num = Math.max(1, Math.ceil(remain / 1000));
-        var el = countdownEl();
-        var lbl = COUNT_L10N[KP.lang] || COUNT_L10N.ko;
-        /* 2026-12-22 (2차 지시): 헤더 우측 상단의 작은 배지 '⏱ 5' — 라벨은 아이콘만, 현지어 이름은 aria-label 로 */
-        if (el.querySelector('.kpc__label').textContent !== '⏱') el.querySelector('.kpc__label').textContent = '⏱';
-        el.setAttribute('aria-label', '⏱ ' + lbl + ' ' + num);
-        var numEl = el.querySelector('.kpc__num');
-        if (idle.shown !== num) {
-          numEl.textContent = String(num);
-          el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick');
-          try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {}
+      /* 2026-12-23 — 초재기(턴 타이머)를 게임 화면(플레이판) 안쪽 우측 상단 구석에 항상 표시.
+         · 남은 시간 전체(15s/30s) → 5s 이하부터 주황/빨강(.is-low) 강조 + 초읽기 소리
+         · 헤더(✕ 버튼) 바깥이 아니라 gv-sheet(게임 화면) 안쪽 구석으로 좌표 실측 배치 */
+      var num = Math.max(1, Math.ceil(remain / 1000));
+      var el = countdownEl();
+      var lbl = COUNT_L10N[KP.lang] || COUNT_L10N.ko;
+      if (el.querySelector('.kpc__label').textContent !== '⏱') el.querySelector('.kpc__label').textContent = '⏱';
+      el.setAttribute('aria-label', '⏱ ' + lbl + ' ' + num + 's');
+      var numEl = el.querySelector('.kpc__num');
+      var low = remain <= 5000;
+      try {
+        var sheet = document.querySelector('#gameview .gv-sheet');
+        var topBar = document.querySelector('#gameview .gv-top');
+        if (sheet && topBar) {
+          var sr = sheet.getBoundingClientRect(), tr = topBar.getBoundingClientRect(), br = root.getBoundingClientRect();
+          /* 헤더·룸바 아래 = 실제 플레이판(gv-body) 안쪽 우측 구석에 배치 (버튼·룸바를 가리지 않는다) */
+          var anchorTop = (br.top > tr.bottom + 8) ? br.top : tr.bottom;
+          el.style.top = Math.round(Math.max(tr.bottom, anchorTop) + 4) + 'px';
+          el.style.right = Math.round(Math.max(0, window.innerWidth - sr.right) + 8) + 'px';
         }
-        el.hidden = false;
-        try { document.body.classList.add('kp-cd-on'); } catch (eCB2) {}
-        el.setAttribute('data-kp-cd', String(num));
-        idle.shown = num;
-      } else {
-        hideCountdown();
+      } catch (ePos) {}
+      if (idle.shown !== num) {
+        numEl.textContent = String(num);
+        el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick');
+        if (low) { try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {} }
       }
+      el.classList.toggle('is-low', low);
+      el.hidden = false;
+      try { document.body.classList.add('kp-cd-on'); } catch (eCB2) {}
+      el.setAttribute('data-kp-cd', String(num));
+      el.setAttribute('data-kp-cd-low', low ? '1' : '0');
+      idle.shown = num;
     } catch (e) {}
   }
   function idleStart() {

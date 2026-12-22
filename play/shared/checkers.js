@@ -14,8 +14,8 @@
     { rand: 0, depth: 3, noise: 12, pick: 1 },
     { rand: 0, depth: 3, noise: 6, pick: 1 },
     { rand: 0, depth: 4, noise: 2, pick: 1 },
-    { rand: 0, depth: 4, noise: 0, pick: 1 },
-    { rand: 0, depth: 5, noise: 0, pick: 1 }
+    { rand: 0, depth: 4, noise: 8, pick: 1 },
+    { rand: 0, depth: 5, noise: 5, pick: 1 }
   ];
   var ALL4 = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
 
@@ -181,7 +181,7 @@
         for (var i = 0; i < 64; i++) {
           var cell = board.cells[i >> 3][i & 7];
           KP.clear(cell);
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-lastfrom', 'is-lastto');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-lastfrom', 'is-lastto', 'is-pickable');
           var p = bd[i];
           if (p) {
             var cls = 'checker ' + (p > 0 ? 'checker--r' : 'checker--b') + (Math.abs(p) === 2 ? ' checker--king' : '');
@@ -201,6 +201,15 @@
             var t = myMoves[j].to, cc = board.cells[t >> 3][t & 7];
             cc.classList.add(myMoves[j].caps.length ? 'is-cap' : 'is-move');
           }
+        } else if (!over && !busy && (D ? side === mySide : side === 1)) {
+          /* 2026-12-23 — 골드 힌트: 내 차례에 잡거나 움직일 수 있는 말에 골드 링 */
+          try {
+            var gm = genMoves(bd, side), seenC = {};
+            for (var jc = 0; jc < gm.length; jc++) {
+              var fqC = gm[jc].from;
+              if (!seenC[fqC]) { seenC[fqC] = 1; board.cells[fqC >> 3][fqC & 7].classList.add('is-pickable'); }
+            }
+          } catch (ePKC) {}
         }
       }
       function statusText(extra) {

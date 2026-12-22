@@ -105,6 +105,8 @@
       var v = minimax(g, cfg.d - 1, -Infinity, Infinity, 1, 2);
       g[r * C + col] = 0;
       v += (3 - Math.abs(col - 3)) * 0.5;
+      /* 2026-12-23 — 최고 단계(err 0)도 근소한 수 사이에서 미세한 확률 분기를 남긴다 */
+      v += (rr() - 0.5) * 0.15;
       if (v > bestV) { bestV = v; best = col; }
     }
     return best;

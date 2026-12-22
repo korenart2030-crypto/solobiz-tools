@@ -262,7 +262,7 @@
       return scored0[Math.min(scored0.length - 1, Math.floor((rnd ? rnd() : 0) * Math.min(3, scored0.length)))].mv;
     }
     var depth = DEPTH[Math.min(DEPTH.length - 1, lv)];
-    var noise = lv <= 2 ? 22 : (lv <= 4 ? 10 : (lv <= 6 ? 4 : 0));
+    var noise = lv <= 2 ? 22 : (lv <= 4 ? 10 : (lv <= 6 ? 4 : 2));
     /* 반복 심화 + 시간 상한(최고난이도도 오래 멈추지 않게) — 완료된 깊이의 최선수 유지 */
     var budget = lv >= 7 ? 1100 : (lv >= 5 ? 400 : 0);
     var t0 = Date.now();
@@ -462,6 +462,15 @@
             var tgt = myMoves[j].to, tc = pts[Math.floor(tgt / W)][tgt % W];
             tc.classList.add(bd[tgt] ? 'is-cap' : 'is-move');
           }
+        } else if (!over && !busy && (D ? turn === mySide : turn === 'p')) {
+          /* 2026-12-23 — 골드 힌트: 내 차례에 움직일 수 있는 기물에 골드 링 */
+          try {
+            var lmJ = legalMoves(bd, turn), seenJ = {};
+            for (var jj = 0; jj < lmJ.length; jj++) {
+              var fqJ = lmJ[jj].from;
+              if (!seenJ[fqJ]) { seenJ[fqJ] = 1; pts[Math.floor(fqJ / W)][fqJ % W].classList.add('is-pickable'); }
+            }
+          } catch (ePKJ) {}
         }
       }
       function other(s) { return s === 'p' ? 'a' : 'p'; }

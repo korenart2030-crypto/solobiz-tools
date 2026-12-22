@@ -123,7 +123,11 @@
       stage: stage || 0, seed: seed || 1, rnd: KP.rng(((seed || 1) + 7919) >>> 0),
       pHand: deck.slice(0, 10), aHand: deck.slice(10, 20), field: deck.slice(20, 28), stock: deck.slice(28),
       pGot: [], aGot: [], turn: 'p', over: false, target: TARGET, goCount: 0, goBy: [], goP: 0, goA: 0, log: [],
-      decl: { p: [], a: [] }, bombs: { p: 0, a: 0 }, ppeokBy: {}, ppeokN: { p: 0, a: 0 }
+      decl: { p: [], a: [] }, bombs: { p: 0, a: 0 }, ppeokBy: {}, ppeokN: { p: 0, a: 0 },
+      /* 정통 고 규칙: 직전에 고를 부른 점수 — 다음 고는 이 점수 +1 이상일 때만 가능 */
+      lastGo: { p: 0, a: 0 },
+      /* 라운드마다 AI 전략 성향(다양한 전략 분기) — 고정된 한 가지 패턴 반복 방지 */
+      aiStyle: ((seed || 1) % 5)
     };
   }
   function lockedMonthCount(st, m) { var n = 0; st.field.forEach(function (c) { if (c.locked && c.m === m) n++; }); return n; }
@@ -179,36 +183,114 @@
     st.field.push(card);
     return { took: false };
   }
+  /* ---------- 고스톱 AI 정직화 · 전략 다양화 ----------
+     ① st.pHand(플레이어 손패) 절대 참조 금지 — AI는 자기 손패 · 바닥 · 자기 먹은 패 · 남은 더미 수만 본다. (완전 공정)
+     ② 난이도가 올라가도 확률 분기는 0으로 죽지 않는다 — 단계별로 '전략 가중치 + 제어된 변동'을 달리해
+        매 판 다른 수(고점수·광·열끗·띠·피·쌍피 견제·폭탄·뻑 회수)가 나온다. */
+  var AI_STYLE_NAMES = ['balanced', 'greedy', 'gwang', 'yeol', 'pi'];
+  function aiSetProgress(st, color) {
+    /* AI가 이미 모은 띠 중 같은 단(홍단·청단·초단) 2장을 모았으면 그 색이 완성에 가깝다 */
+    var need = {}, own = {};
+    st.aGot.forEach(function (c) { if (c.kind === 'ttang' && c.tc) own[c.tc] = (own[c.tc] || 0) + 1; });
+    if (color && own[color] === 2) need[color] = 3; /* 다음 한 장이 단 완성 */
+    return need;
+  }
+  function aiCardScore(st, c, style) {
+    var hand = st.aHand;
+    var s = 0;
+    /* 뻑으로 잠긴 달의 4번째 패 — 회수(자뻑 포함) 최우선 */
+    if (lockedMonthCount(st, c.m) > 0) return 80 + value(c);
+    var mi = bestMatchIdx(st, c.m);
+    var sameInHand = 0;
+    hand.forEach(function (h) { if (h.id !== c.id && h.m === c.m) sameInHand++; });
+    if (mi >= 0) {
+      var fc = st.field[mi];
+      s = value(fc) + value(c) * 0.4;
+      if (findMatches(st, c.m).length > 1) s += 2.5 + value(c) * 0.1;
+      /* 쌍피·고득점 패 회수 가치 */
+      if (fc.kind === 'doublepi' || c.kind === 'doublepi') s += 3.2;
+      if (fc.kind === 'gwang' || c.kind === 'gwang') s += 2.2;
+      /* 폭탄: 손에 같은 달 2장 더 + 바닥 1장 → 4장 완성 폭탄 */
+      if (sameInHand >= 2) s += 14;
+      if (c.godori) s += 6.5;
+      /* 고도리 진행: 2·4·8월 열끗을 이미 1~2장 모았으면 가치 상승 */
+      if (c.godori) {
+        var ownG = 0; st.aGot.forEach(function (g) { if (g.godori) ownG++; });
+        if (ownG >= 1) s += 3.5 + ownG * 1.5;
+      }
+      /* 띠 단 완성·진행 (홍단 1·2·3 / 청단 6·9·10 / 초단 4·5·7) */
+      if (c.kind === 'ttang' && c.tc) {
+        var col = c.tc, ownC = 0;
+        st.aGot.forEach(function (g) { if (g.kind === 'ttang' && g.tc === col) ownC++; });
+        s += 2 + ownC * (ownC >= 2 ? 4 : 1.5);
+      }
+      /* 열끗 5장·피 10장 임박 보너스 */
+      if (c.kind === 'yeol') { var yOwn = 0; st.aGot.forEach(function (g) { if (g.kind === 'yeol') yOwn++; }); if (yOwn === 4) s += 3; }
+      if (c.kind === 'pi' || c.kind === 'doublepi') { var pOwn = 0; st.aGot.forEach(function (g) { if (g.kind === 'pi') pOwn++; else if (g.kind === 'doublepi') pOwn += 2; }); if (pOwn >= 8) s += 2.5; }
+    } else {
+      /* 짝이 없어 바닥에 버려야 하는 패 — 소중한 패를 아끼고 피를 우선 버린다 */
+      s = -value(c) * (c.kind === 'gwang' ? 0.9 : (c.kind === 'yeol' ? 0.55 : 0.28));
+      if (c.godori) s -= 3;
+      if (sameInHand >= 1) s -= 2; /* 같은 달을 손에 더 쥐고 있으면 버리기 아까움(뻑·폭탄 가능성) */
+    }
+    /* 라운드 성향(변칙 전략) */
+    var stg = st.stage || 0;
+    var styleW = [1, 1.08, 1.12, 1.05, 0.95][style || 0];
+    if ((style === 2) && c.kind === 'gwang') s *= styleW;
+    if ((style === 3) && c.kind === 'yeol') s *= styleW;
+    if ((style === 4) && (c.kind === 'pi' || c.kind === 'doublepi')) s *= styleW;
+    if ((style === 1) && mi >= 0) s *= 1.05;
+    return s;
+  }
   function aiChoosePlay(st) {
     var hand = st.aHand; if (!hand.length) return -1;
-    var pHandCount = {};
-    st.pHand.forEach(function (c) { pHandCount[c.m] = (pHandCount[c.m] || 0) + 1; });
-    var bestI = 0, bestS = -1e9;
+    var stg = Math.min(15, st.stage || 0);
+    var style = (st.aiStyle != null ? st.aiStyle : ((st.seed || 1) % 5)) | 0;
+    /* 단계별 제어된 확률 변동 — 난이도가 높아져도 0으로 죽지 않는다 (입문 0.50 → 최고 0.18) */
+    var amp = 0.18 + 0.32 * (1 - stg / 15);
+    var scores = [];
     for (var i = 0; i < hand.length; i++) {
-      var c = hand[i];
-      var mi = bestMatchIdx(st, c.m);
-      var s;
-      if (mi >= 0) {
-        s = value(st.field[mi]) + value(c) * 0.35;
-        if (findMatches(st, c.m).length > 1) s += 2;
-        if (c.godori) s += 6;
-        if (c.kind === 'ttang' && c.tc) s += 2;
-      } else {
-        s = -value(c) * 0.2;
-        if (pHandCount[c.m]) s -= 4;
-      }
-      var stg = st.stage || 0;
-      s += Math.max(0, 0.22 - stg * 0.013) * (st.rnd() - 0.5) * 20;
-      if (s > bestS) { bestS = s; bestI = i; }
+      var base = aiCardScore(st, hand[i], style);
+      var noise = (st.rnd() - 0.5) * amp * 20;
+      scores.push({ i: i, s: base + noise });
     }
-    return bestI;
+    scores.sort(function (a, b) { return b.s - a.s; });
+    /* 변칙 수: 어느 단계든 낮은 확률(약 12%→7%)로 2순위 수를 고를 수 있다 — 예측 불가능성 */
+    var altP = 0.12 - 0.05 * (stg / 15);
+    if (scores.length > 1 && st.rnd() < altP) {
+      var gap = scores[0].s - scores[1].s;
+      if (gap < 9) return scores[1].i;
+    }
+    return scores[0].i;
+  }
+  /* 고/스톱 위험-보상 판단: 점수가 낮을수록·패가 많을수록 고를 부르고, 고를 거듭할수록 신중해진다 */
+  function aiGoChance(score, goA, remain, stageNo) {
+    var base;
+    if (score <= 8) base = 0.88;
+    else if (score <= 10) base = 0.72;
+    else if (score <= 12) base = 0.50;
+    else if (score <= 14) base = 0.30;
+    else base = 0.12;
+    base *= Math.pow(0.82, goA || 0);            /* 1고 0.82x · 2고 0.67x · 3고 0.55x — 원고·투고·쓰리고가 자연스럽게 나온다 */
+    if (remain <= 2) base *= 0.55; else if (remain <= 4) base *= 0.82;
+    var lv = Math.min(8, 1 + Math.floor((stageNo || 0) / 2));
+    base *= 0.86 + lv * 0.03;                    /* 고급일수록 조금 더 합리적으로 */
+    return Math.max(0.06, Math.min(0.94, base));
+  }
+  function aiDecideGo(score, goA, remain, stageNo, rand01) {
+    /* 반환: 'stop' = 스톱 · 'go' = 고 · 'wait' = 아직 고 불가(점수 상승 대기) */
+    var last = (arguments.length > 5 && arguments[5] != null) ? arguments[5] : 0;
+    if (score < last + 1) return 'wait';       /* 정통 고 규칙: 직전 고 점수 +1 이상이어야 다음 고 가능 */
+    var p = aiGoChance(score, goA, remain, stageNo);
+    return (rand01 < p) ? 'go' : 'stop';
   }
 
   KP.logic = KP.logic || {};
   KP.logic.hwatu = {
     makeDeck: makeDeck, newRound: newRound, scoreOf: scoreOf, settle: settle, findMatches: findMatches,
     takeFromField: takeFromField, aiChoosePlay: aiChoosePlay, cardLabel: cardLabel, value: value, target: TARGET,
-    detectDecl: detectDecl, checkHundeul: checkHundeul, lockedMonthCount: lockedMonthCount
+    detectDecl: detectDecl, checkHundeul: checkHundeul, lockedMonthCount: lockedMonthCount,
+    aiCardScore: aiCardScore, aiGoChance: aiGoChance, aiDecideGo: aiDecideGo, AI_STYLE_NAMES: AI_STYLE_NAMES
   };
 
   var STAGE_COUNT = 16;
@@ -226,13 +308,39 @@
       var st = detectDecl(newRound(seed, stageNo));
       var alive = true, timer = 0, phase = 'p_turn'; /* p_turn | modal_choice | modal_gostop | busy | a_turn | over */
       var pendingChoice = null, prevFlags = {};
+      /* 뻑→finishEvents→afterTurnResolved→nextTurn 구간 멈춤 방지: 3초 busy 워치독 + try/catch */
+      var busyAt = 0, busyWho = null, busyWatch = 0;
+      function busyBeat(who) { if (who) busyWho = who; busyAt = Date.now(); }
+      function busyDone() { busyAt = 0; busyWho = null; }
+      function safeFn(fn, tag) {
+        return function () {
+          try { return fn.apply(this, arguments); }
+          catch (eW) { try { st.log.push('err:' + (tag || '') + ':' + (eW && eW.message ? eW.message : eW)); } catch (eX) {} }
+        };
+      }
 
       try { document.getElementById('gameview').classList.add('gv--matgo'); } catch (e) {}
       ctx.onCleanup(function () {
-        alive = false; clearTimeout(timer);
+        alive = false; clearTimeout(timer); clearInterval(busyWatch);
         clearFly();
         try { document.getElementById('gameview').classList.remove('gv--matgo'); } catch (e) {}
       });
+      /* 3초 busy 워치독 — 애니메이션·콜백이 어느 단계에서든 멈추면 턴을 안전 복구한다 */
+      busyWatch = setInterval(function () {
+        try {
+          if (!alive || !busyAt) return;
+          if (phase === 'busy' && (Date.now() - busyAt) > 3000) {
+            busyAt = 0;
+            var w = busyWho || 'a'; busyWho = null;
+            try { clearFly(); } catch (eF) {}
+            try { clearTimeout(timer); } catch (eT) {}
+            try { st.log.push('watchdog-recover:' + w); } catch (eL) {}
+            if (st.over) { phase = 'over'; return; }
+            try { afterTurnResolved(w); }
+            catch (eR) { try { phase = (w === 'a') ? 'p_turn' : 'a_turn'; paint(); } catch (eP) {} }
+          }
+        } catch (eI) {}
+      }, 250);
 
       var scoreBar = KP.h('div', { class: 'mtg__scorebar', 'data-mtg-scorebar': '1' });
       var aiHead = KP.h('div', { class: 'mtg__aihead' });
@@ -368,13 +476,36 @@
         });
         var bySlot = {};
         st.field.forEach(function (c, idx) { if (bySlot[c._slot] == null) bySlot[c._slot] = { c: c, idx: idx }; });
+        /* 뻑 3단 회전 스택: 같은 달에 잠긴(locked) 패 3장은 한 슬롯에 -8° · +2° · +12°로 살짝 비스듬히 포개고 [뻑!] 배지로 보여준다 */
+        var lockedMonths = {};
+        st.field.forEach(function (c) { if (c.locked) (lockedMonths[c.m] = lockedMonths[c.m] || []).push(c); });
+        var stackDrawn = {};
         for (var sl = 0; sl < needSlots; sl++) {
           var ent = bySlot[sl];
           if (ent) {
             var c = ent.c, idx = ent.idx;
+            if (c.locked) {
+              if (stackDrawn[c.m]) {
+                fieldEl.appendChild(KP.h('i', { class: 'mtgcard mtgcard--field mtgslot', 'aria-hidden': 'true', 'data-mtg-slot-empty': String(sl) }));
+                continue;
+              }
+              stackDrawn[c.m] = 1;
+              var grp = lockedMonths[c.m] || [c];
+              var pile = KP.h('div', { class: 'mtgpile', 'data-mtg-ppeok-stack': String(c.m), 'data-mtg-ppeok-n': String(grp.length), 'data-mtg-slot': String(sl), role: 'group', 'aria-label': '뻑! ' + c.m + '월 3장' });
+              var ROT = [-8, 2, 12];
+              grp.slice(0, 3).forEach(function (sc, si) {
+                var node = cardEl(sc, 'mtgcard--field mtgcard--locked', 'div', { 'data-mtg-locked-month': String(sc.m) });
+                node.style.transform = 'rotate(' + ROT[si] + 'deg)';
+                node.style.zIndex = String(si + 1);
+                pile.appendChild(node);
+              });
+              pile.appendChild(KP.h('span', { class: 'mtgpile__badge', text: '뻑!' }));
+              fieldEl.appendChild(pile);
+              continue;
+            }
             var hit = hwTurn && !!handMonth[c.m];
             if (hit) fieldMonth[c.m] = 1;
-            var fe = cardEl(c, 'mtgcard--field' + (c.locked ? ' is-locked' : '') + (hit ? ' hw-match-hint' : ''), 'div', { 'data-mtg-field-idx': String(idx), 'data-mtg-slot': String(sl) });
+            var fe = cardEl(c, 'mtgcard--field' + (hit ? ' hw-match-hint' : ''), 'div', { 'data-mtg-field-idx': String(idx), 'data-mtg-slot': String(sl) });
             if (hit) fe.setAttribute('data-hw-match-hint', '1');
             fieldEl.appendChild(fe);
           } else {
@@ -554,6 +685,9 @@
       function soundPlay(name) { try { if (KP.sfx && KP.sfx.play) KP.sfx.play(name); } catch (e) {} }
 
       /* ===== 2026-12-22 액션 이펙트: 쪽·폭탄·뻑·따닥·쓸·피박·광박 큰 배너 + 한 줄 뜻 + 폭탄 타격/피 이동 모션 ===== */
+      /* 2026-12-23 — HW_VOICE 를 모듈 스코프로 올림: 뻑 회수(4번째 패) 경로가 beginTurn 중간에 early-return 하면
+         local HW_VOICE 가 미할당인 채 finishEvents 가 실행돼 TypeError → 뻑 후 멈춤(프리즈)이 발생했음. */
+      var HW_VOICE = { 'is-jjok': 'jjok', 'is-ppeok': 'ppeok', 'is-bomb': 'poktan', 'is-godori': 'godori', 'is-hong': 'hongdan', 'is-cheong': 'cheongdan', 'is-cho': 'chodan' };
       var FX_SUB = {
         'is-jjok': '쪽! 상대 피 1장 뺏기!',
         'is-bomb': '폭탄! 손 3장+바닥 1장 4장 완성 · 상대 피 1장 뺏기 + 2배!',
@@ -633,6 +767,7 @@
         animateFly(elA, sourceRect, targetRect, FLY_MS, { r0: isStock ? -14 : (who === 'p' ? -9 : 9), r1: 3.5, arcY: -22 });
         if (isStock) { soundPlay('deal'); setTimeout(function () { elA.classList.remove('is-back'); }, Math.round(FLY_MS * 0.3)); }
         setTimeout(function () {
+          busyBeat(who);
           if (!alive) { clearFly(); return; }
           stopAnim(elA);
           placeAt(elA, targetRect, 3.5);
@@ -648,6 +783,7 @@
           /* 큰 가운데 팝업은 겹친 패를 가리므로 띄우지 않는다 — 겹친 두 패를 430ms 동안 눈으로 확인 */
           /* 약 430ms 동안 겹친 상태 유지 — '아, 이 패랑 맞았구나!' */
           setTimeout(function () {
+            busyBeat(who);
             if (!alive) { clearFly(); return; }
             var pairRect = targetRect;
             var zr = gotZoneRect(who, groupKindOf(fieldCard));
@@ -667,6 +803,7 @@
             soundPlay('sweep');
             voiceSay('sseuksseuk', 0.72);
             setTimeout(function () {
+              busyBeat(who);
               clearFly();
               if (!alive) return;
               takeFromField(st, who, card, fieldIdx);
@@ -686,6 +823,7 @@
         animateFly(el, sourceRect, targetRect, FLY_MS, { r0: isStock ? -14 : (who === 'p' ? -7 : 7), r1: 0, arcY: -20 });
         if (isStock) { soundPlay('deal'); setTimeout(function () { el.classList.remove('is-back'); }, Math.round(FLY_MS * 0.3)); }
         setTimeout(function () {
+          busyBeat(who);
           clearFly();
           if (!alive) return;
           soundPlay('card');
@@ -697,35 +835,51 @@
 
       /* 뻑: 뒤집은 패가 방금 낸 같은 달 패 위에 겹쳐 잠김 */
       function animatePpeok(who, card, stockCard, sourceRect, done) {
-        var pi = st.field.length - 1;
-        var targetEl = fieldEl.querySelector('[data-mtg-field-idx="' + pi + '"]');
-        var targetRect = targetEl ? rectOf(targetEl) : nextFieldSlotRect(card);
-        if (targetEl) targetEl.style.visibility = 'hidden';
-        var el = makeFlyCard(stockCard, true, sourceRect);
-        animateFly(el, sourceRect, targetRect, FLY_MS, { r0: -14, r1: 2, arcY: -18 });
-        soundPlay('deal');
-        setTimeout(function () { el.classList.remove('is-back'); }, Math.round(FLY_MS * 0.3));
-        setTimeout(function () {
-          if (!alive) { clearFly(); return; }
-          stopAnim(el);
-          placeAt(el, { left: targetRect.left + 4, top: targetRect.top + 2.5, width: targetRect.width, height: targetRect.height }, 5);
-          if (el.animate) el.animate([
-            { transform: 'translate(' + (targetRect.left + 4) + 'px,' + (targetRect.top + 2.5) + 'px) rotate(5deg) scale(1.1)' },
-            { transform: 'translate(' + (targetRect.left + 4) + 'px,' + (targetRect.top + 2.5) + 'px) rotate(5deg) scale(1)' }
-          ], { duration: 160, easing: 'ease-out', fill: 'forwards' });
-          soundPlay('slap'); soundPlay('bad');
-          logLine(L('ppeok')); fxShow('뻑! 쌌다!', 'is-ppeok', FX_SUB['is-ppeok']); actShow('💥', '뻑!', 'bad');
-          setTimeout(function () { if (alive) voiceSay('ssaetda', 0.98); }, 320);
-          setTimeout(function () {
-            clearFly();
-            if (!alive) return;
-            /* 같은 달 패 3장을 바닥에 뻑으로 잠근다 (4번째 패가 나오면 회수) */
-            st.field.forEach(function (fc) { if (fc.m === card.m && !fc.locked) fc.locked = true; });
-            stockCard.locked = true; st.field.push(stockCard);
-            paint();
-            done(false);
-          }, 650);
-        }, FLY_MS);
+        busyBeat(who);
+        try {
+          var pi = st.field.length - 1;
+          var targetEl = fieldEl.querySelector('[data-mtg-field-idx="' + pi + '"]');
+          var targetRect = targetEl ? rectOf(targetEl) : nextFieldSlotRect(card);
+          if (targetEl) targetEl.style.visibility = 'hidden';
+          var el = makeFlyCard(stockCard, true, sourceRect);
+          animateFly(el, sourceRect, targetRect, FLY_MS, { r0: -14, r1: 2, arcY: -18 });
+          soundPlay('deal');
+          setTimeout(function () { try { el.classList.remove('is-back'); } catch (e) {} }, Math.round(FLY_MS * 0.3));
+          setTimeout(safeFn(function () {
+            busyBeat(who);
+            if (!alive) { clearFly(); return; }
+            stopAnim(el);
+            placeAt(el, { left: targetRect.left + 4, top: targetRect.top + 2.5, width: targetRect.width, height: targetRect.height }, 5);
+            if (el.animate) el.animate([
+              { transform: 'translate(' + (targetRect.left + 4) + 'px,' + (targetRect.top + 2.5) + 'px) rotate(5deg) scale(1.1)' },
+              { transform: 'translate(' + (targetRect.left + 4) + 'px,' + (targetRect.top + 2.5) + 'px) rotate(5deg) scale(1)' }
+            ], { duration: 160, easing: 'ease-out', fill: 'forwards' });
+            soundPlay('slap'); soundPlay('bad');
+            logLine(L('ppeok')); fxShow('뻑! 쌌다!', 'is-ppeok', FX_SUB['is-ppeok']); actShow('💥', '뻑!', 'bad');
+            setTimeout(safeFn(function () { if (alive) voiceSay('ssaetda', 0.98); }, 'ppeokVoice'), 320);
+            setTimeout(safeFn(function () {
+              busyBeat(who);
+              clearFly();
+              if (!alive) return;
+              /* 같은 달 패 3장을 바닥에 뻑으로 잠근다 (4번째 패가 나오면 회수) */
+              st.field.forEach(function (fc) { if (fc.m === card.m && !fc.locked) fc.locked = true; });
+              stockCard.locked = true; st.field.push(stockCard);
+              paint();
+              try { done(false); }
+              catch (eD) { try { st.log.push('err:ppeokDone'); afterTurnResolved(who); } catch (eD2) { phase = (who === 'a') ? 'p_turn' : 'a_turn'; try { paint(); } catch (eD3) {} } }
+            }, 'ppeokDone'), 650);
+          }, 'ppeokLand'), FLY_MS);
+        } catch (eP) {
+          /* 애니메이션 중 오류 → 뻑 상태는 반드시 반영하고 턴을 이어간다 */
+          try { clearFly(); } catch (eC) {}
+          try {
+            if (alive && !st.over) {
+              st.field.forEach(function (fc) { if (fc.m === card.m && !fc.locked) fc.locked = true; });
+              stockCard.locked = true; st.field.push(stockCard);
+              paint(); done(false);
+            }
+          } catch (eF2) { try { afterTurnResolved(who); } catch (eF3) {} }
+        }
       }
 
       /* 쪽: 바닥에 짝 없이 내려놓은 손패와 뒤집은 패가 같은 달 → 두 장 모두 가져가고 상대 피 1장 */
@@ -745,6 +899,7 @@
           soundPlay('slap');
           fxShow('쪽!', 'is-jjok', FX_SUB['is-jjok']);
           setTimeout(function () {
+            busyBeat(who);
             if (!alive) { clearFly(); return; }
             /* 바닥에 내려놓은 손패를 거두고 뒤집기 패와 함께 가져간다 */
             var ci = -1;
@@ -771,11 +926,13 @@
           openChoiceModal(matches, card, function (chosenIdx) {
             if (!alive) return;
             phase = 'busy';
+            busyBeat('p');
             beginTurn('p', idx, chosenIdx);
           });
           return;
         }
         phase = 'busy';
+        busyBeat('p');
         try { wrap.setAttribute('data-mtg-turn', 'busy'); var hbs0 = handEl.querySelectorAll('button'); for (var hb0 = 0; hb0 < hbs0.length; hb0++) hbs0[hb0].disabled = true; } catch (e) {}
         beginTurn('p', idx, matches.length ? matches[0] : -1);
       }
@@ -783,6 +940,7 @@
       function beginTurn(who, handIdx, chosenIdx) {
         if (!alive || st.over) return;
         phase = 'busy';
+        busyBeat(who);
         try { wrap.setAttribute('data-mtg-turn', 'busy'); var hbs = handEl.querySelectorAll('button'); for (var hb = 0; hb < hbs.length; hb++) hbs[hb].disabled = true; } catch (e) {}
         var hand = who === 'p' ? st.pHand : st.aHand;
         if (handIdx < 0 || handIdx >= hand.length) handIdx = 0;
@@ -835,6 +993,7 @@
         }
         function afterStep1() {
           /* 2단계: 뒤집기 산더미에서 1장 뒤집기 */
+          busyBeat(who);
           if (!alive || st.over) return;
           var stockCard = null;
           if (!st.stock.length) { finishEvents(false, null); return; }
@@ -882,11 +1041,12 @@
             animateDropToField(who, stockCard, stockRect, null, { flip: true }, function () { finishEvents(false, stockCard); });
           }
         }
-        /* 2026-12-22 — 이벤트 배너 종류 → 찰진 음성 클립(voice/ko) 키. 여기 없는 이벤트는 기존 중앙 팝업 유지 */
-        var HW_VOICE = { 'is-jjok': 'jjok', 'is-ppeok': 'ppeok', 'is-bomb': 'poktan', 'is-godori': 'godori', 'is-hong': 'hongdan', 'is-cheong': 'cheongdan', 'is-cho': 'chodan' };
+        /* 2026-12-22 — 이벤트 배너 종류 → 찰진 음성 클립(voice/ko) 키. 여기 없는 이벤트는 기존 중앙 팝업 유지
+           (2026-12-23: HW_VOICE 는 모듈 스코프로 이동 — early-return 뻑 회수 경로에서도 항상 정의됨) */
         function finishEvents(tookStock, stockCard, opts) {
           opts = opts || {};
           if (!alive || st.over) return;
+          busyBeat(who);
           /* 특수 배너: 쪽/따닥/판쓸/뻑회수/폭탄/고도리/홍단/청단/초단 */
           var after = flagsOf(st, who);
           var events = [];
@@ -960,10 +1120,11 @@
             timer = setTimeout(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, who, 'chongtong') }); }, events.length ? 1600 : 640);
             return;
           }
-          timer = setTimeout(function () {
+          timer = setTimeout(safeFn(function () {
             if (!alive || st.over) return;
+            busyBeat(who);
             afterTurnResolved(who);
-          }, events.length ? 1450 : 560);
+          }, 'afterTurn'), events.length ? 1450 : 560);
         }
         if (step1Took) {
           animatePlayToMatch(who, card, fi, srcRect, srcEl, { flip: false }, function () { afterStep1(); });
@@ -981,28 +1142,38 @@
 
       function afterTurnResolved(who) {
         if (!alive || st.over) return;
+        busyBeat(who);
         var sc = scoreOf(gotOf(st, who));
+        st.lastGo = st.lastGo || { p: 0, a: 0 };
         if (sc.total >= st.target) {
           if (who === 'p') {
-            phase = 'modal_gostop';
-            paint();
-            voiceSay('assa', 0.95);
-            fxShow('아싸! ' + sc.total + '점', 'is-go');
-            openGoStopModal(sc);
-            return;
+            /* 정통 고 규칙: 직전 고 점수 대비 +1점 이상 오를 때만 다음 고/스톱을 고를 수 있다 */
+            if (sc.total >= st.lastGo.p + 1) {
+              busyDone();
+              phase = 'modal_gostop';
+              paint();
+              voiceSay('assa', 0.95);
+              fxShow('아싸! ' + sc.total + '점', 'is-go');
+              openGoStopModal(sc);
+              return;
+            }
           } else {
-            var shouldStop = aiShouldStop(sc.total);
-            if (shouldStop) {
+            var dec = aiShouldStop(sc.total);
+            if (dec === 'stop') {
+              busyDone();
               st.log.push(L('aiStop'));
               if (KP.voice && KP.voice.callout) KP.voice.callout('stop', 'opp', { text: '스톱!', ms: 1450, ko: true });
               else actShow('🛑', '스톱!', 'stop');
               finishRound({ draw: false, settle: settle(st, 'a', 'stop') });
               return;
             }
-            st.goBy.push('a'); st.goA++;
-            st.log.push(L('aiGo'));
-            var nGo = st.goBy.filter(function (x) { return x === 'a'; }).length;
-            goBanner(nGo, 'a');
+            if (dec === 'go') {
+              st.goBy.push('a'); st.goA++;
+              st.lastGo.a = sc.total;
+              st.log.push(L('aiGo'));
+              var nGo = st.goBy.filter(function (x) { return x === 'a'; }).length;
+              goBanner(nGo, 'a');
+            }
           }
         }
         nextTurn(who);
@@ -1028,6 +1199,7 @@
 
       function nextTurn(prev) {
         if (!alive || st.over) return;
+        busyDone();
         if (!st.pHand.length && !st.aHand.length) { finishRound(finishExhausted()); return; }
         var nxt = prev === 'p' ? 'a' : 'p';
         /* 중도 흔들기: 턴을 받은 사람이 같은 달 3장 + 바닥에 그 달 없음 → 선언 */
@@ -1035,40 +1207,41 @@
         if (nd.length) {
           fxShow((nxt === 'p' ? '흔들! ' : 'AI 흔들! ') + nd.map(function (m) { return m + '월'; }).join('·'), 'is-go');
           actShow('🫨', nxt === 'p' ? '흔들!' : 'AI 흔들!', 'gogo');
-          if (st.decl[nxt].length >= 3) { timer = setTimeout(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, nxt, 'chongtong') }); }, 700); return; }
+          if (st.decl[nxt].length >= 3) { timer = setTimeout(safeFn(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, nxt, 'chongtong') }); }, 'chong'), 700); return; }
         }
         if (prev === 'p') {
           phase = 'a_turn';
           paint();
-          timer = setTimeout(aiTurn, 560);
+          timer = setTimeout(safeFn(aiTurn, 'aiTurn'), 560);
         } else {
           phase = 'p_turn';
           paint();
         }
       }
 
+      /* AI 고/스톱: 전략적 확률 분기 (점수·남은 패·고 횟수·단계) — 단계가 높아도 확률은 0으로 죽지 않는다 */
       function aiShouldStop(score) {
-        var stg = st.stage || 0;
-        var remaining = st.aHand.length;
-        var go = st.goA;
-        if (stg <= 2) return score >= 8 || remaining <= 3;
-        if (stg <= 6) return score >= 8 || go >= 1 || remaining <= 4;
-        if (stg <= 11) return score >= 9 || go >= 1 || remaining <= 5;
-        return score >= 10 || go >= 2 || remaining <= 3;
+        var last = (st.lastGo && st.lastGo.a) || 0;
+        return aiDecideGo(score, st.goA || 0, st.aHand.length, st.stage || 0, st.rnd(), last);
       }
 
       function aiTurn() {
-        if (!alive || st.over || phase !== 'a_turn') return;
-        var idx = aiChoosePlay(st);
-        if (idx < 0 || idx >= st.aHand.length) idx = 0;
-        var matches = findMatches(st, st.aHand[idx].m);
-        beginTurn('a', idx, matches.length ? bestMatchIdx(st, st.aHand[idx].m) : -1);
+        try {
+          if (!alive || st.over || phase !== 'a_turn') return;
+          busyBeat('a');
+          var idx = aiChoosePlay(st);
+          if (idx < 0 || idx >= st.aHand.length) idx = 0;
+          var matches = findMatches(st, st.aHand[idx].m);
+          beginTurn('a', idx, matches.length ? bestMatchIdx(st, st.aHand[idx].m) : -1);
+        } catch (eA) { try { st.log.push('err:aiTurn'); phase = 'p_turn'; paint(); } catch (eB) { busyDone(); } }
       }
 
       function doGo() {
         if (!alive || st.over || phase !== 'modal_gostop') return;
         st.goBy.push('p'); st.goP++;
         st.goCount = st.goBy.length;
+        st.lastGo = st.lastGo || { p: 0, a: 0 };
+        st.lastGo.p = scoreOf(st.pGot).total;
         KP.clear(modalHost);
         logLine(L('youGo') || '고! — 한 판 더 갑니다');
         goBanner(st.goBy.filter(function (x) { return x === 'p'; }).length, 'p');
@@ -1139,7 +1312,7 @@
 
       function finishRound(res0) {
         if (st.over) return;
-        st.over = true; phase = 'over'; clearTimeout(timer);
+        st.over = true; phase = 'over'; clearTimeout(timer); busyDone();
         st.result = res0 || {};
         KP.clear(modalHost);
         paint();

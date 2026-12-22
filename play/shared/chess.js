@@ -15,8 +15,8 @@
     { rand: 0, depth: 1, noise: 18, pick: 1 },
     { rand: 0, depth: 2, noise: 10, pick: 1 },
     { rand: 0, depth: 3, noise: 3, pick: 1 },
-    { rand: 0, depth: 4, noise: 0, pick: 1 },
-    { rand: 0, depth: 5, noise: 0, pick: 1 }
+    { rand: 0, depth: 4, noise: 5, pick: 1 },
+    { rand: 0, depth: 5, noise: 3, pick: 1 }
   ];
   var SEARCH_DEADLINE = 0;
   var N_DIRS = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
@@ -332,7 +332,7 @@
       function paint() {
         for (var i = 0; i < 64; i++) {
           var cell = board.cells[i >> 3][i & 7];
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check', 'is-lastfrom', 'is-lastto');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check', 'is-lastfrom', 'is-lastto', 'is-pickable');
           var p = pos.board[i];
           KP.fx.setCell(cell, p ? ((KP.art && KP.art.chessPiece) ? KP.art.chessPiece(p) : GLYPH[p]) : '');
         }
@@ -347,6 +347,15 @@
             var t = legal[j].to, cc = board.cells[t >> 3][t & 7];
             if (pos.board[t] || legal[j].ep) cc.classList.add('is-cap'); else cc.classList.add('is-move');
           }
+        } else if (!over && !busy && (D ? pos.turn === mySide : pos.turn === 'w')) {
+          /* 2026-12-23 — 골드 힌트: 내 차례에 움직일 수 있는 기물에 골드 링 */
+          try {
+            var lm0 = legalMoves(pos), seen0 = {};
+            for (var pj = 0; pj < lm0.length; pj++) {
+              var fq = lm0[pj].from;
+              if (!seen0[fq]) { seen0[fq] = 1; board.cells[fq >> 3][fq & 7].classList.add('is-pickable'); }
+            }
+          } catch (ePK) {}
         }
         var ks = kingSq(pos.board, pos.turn);
         if (ks >= 0 && inCheck(pos.board, pos.turn)) board.cells[ks >> 3][ks & 7].classList.add('is-check');

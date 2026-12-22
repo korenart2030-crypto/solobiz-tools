@@ -52,7 +52,7 @@
     var order = ms.slice(); if (lv <= 3) order.sort(function () { return Math.random() - 0.5; });
     for (var k = 0; k < order.length; k++) {
       var nb = apply(b, p, order[k]);
-      var v = -minimax(nb, 3 - p, depth, -1e9, 1e9) + (lv <= 2 ? Math.random() * 4 : 0);
+      var v = -minimax(nb, 3 - p, depth, -1e9, 1e9) + (lv <= 2 ? Math.random() * 4 : (lv <= 5 ? Math.random() * 1.5 : Math.random() * 0.8));
       if (v > bv) { bv = v; best = order[k]; }
     }
     return best;

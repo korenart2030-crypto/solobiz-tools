@@ -333,7 +333,7 @@
 
       var status = KP.h('div', { class: 'statusbar go-status', 'aria-live': 'polite', 'data-go-status': '1' });
       var holder = KP.h('div', { class: 'go-holder' });
-      var board = KP.intersectBoard({ cols: b, cls: 'board--go', onCell: onCell });
+      var board = KP.intersectBoard({ cols: b, cls: 'board--go', onCell: onCell, pad: (b >= 19 ? 3.0 : (b >= 13 ? 4.5 : 6.5)), cellScale: (b >= 19 ? 1.22 : 0.95) });
       var zoomBtn = KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-zoom': '1', onclick: toggleZoom, text: '🔍 ' + ((KP.u && KP.u('goZoom')) || '') });
       var ctrls = KP.h('div', { class: 'ctrls go-ctrls' }, [
         KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-pass': '1', onclick: humanPass, text: KP.t('goPass') }),
@@ -371,13 +371,51 @@
         zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
       function closeWinPop() { try { var o = document.getElementById('go-winpop'); if (o && o.parentNode) o.parentNode.removeChild(o); } catch (e) {} }
+      var previewKey = null;
+      function isNarrowScreen() { try { return window.innerWidth < 760; } catch (e) { return false; } }
+      function clearPreviewStone() {
+        try {
+          var g = board.el.querySelectorAll('[data-go-ghost]');
+          for (var i = 0; i < g.length; i++) if (g[i].parentNode) g[i].parentNode.removeChild(g[i]);
+          var pv = board.el.querySelectorAll('.is-preview');
+          for (var j = 0; j < pv.length; j++) pv[j].classList.remove('is-preview');
+        } catch (e) {}
+      }
       function paint() {
+        previewKey = null;
         for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
           var cell = board.cells[r][c], v = bd[r * b + c];
           KP.clear(cell);
           if (v === 1) cell.appendChild(KP.h('span', { class: 'stone stone--b' }));
           else if (v === 2) cell.appendChild(KP.h('span', { class: 'stone stone--w' }));
         }
+        /* 2026-12-23 — 골드 힌트: 내 차례에 둘 수 있는 빈 교차점(돌 근처·빈 판이면 화점)을 골드로 은은하게 표시 */
+        try {
+          var myTurnGo = !over && !busy && (D ? turn === mySeat : turn === 1);
+          var anyStone = false;
+          for (var z = 0; z < b * b; z++) if (bd[z]) { anyStone = true; break; }
+          var starPoints = {};
+          if (myTurnGo && !anyStone) {
+            var lo = b >= 13 ? 3 : 1, hi = b - 1 - lo, md = Math.floor((b - 1) / 2);
+            [[lo, lo], [lo, hi], [hi, lo], [hi, hi], [md, md]].forEach(function (p) { starPoints[p[0] * b + p[1]] = 1; });
+          }
+          for (var r2 = 0; r2 < b; r2++) for (var c2 = 0; c2 < b; c2++) {
+            var cel2 = board.cells[r2][c2];
+            if (!cel2) continue;
+            var pk = false;
+            if (myTurnGo && !bd[r2 * b + c2]) {
+              if (starPoints[r2 * b + c2]) pk = true;
+              else {
+                for (var dd = 0; dd < 4 && !pk; dd++) {
+                  var nrr = r2 + (dd === 0 ? -1 : (dd === 1 ? 1 : 0)), ncc = c2 + (dd === 2 ? -1 : (dd === 3 ? 1 : 0));
+                  if (nrr < 0 || nrr >= b || ncc < 0 || ncc >= b) continue;
+                  if (bd[nrr * b + ncc]) pk = true;
+                }
+              }
+            }
+            cel2.classList.toggle('is-pickable', pk);
+          }
+        } catch (ePKG) {}
         updateStrip();
       }
       function updateStatus(extra) {
@@ -447,6 +485,26 @@
         var p = D ? mySeat : 1;
         var sim = simulate(bd, b, r, c, p);
         if (!sim || hashes.indexOf(sim.hash) >= 0) { ctx.toast(KP.t('goIllegal')); return; }
+        /* 2026-12-23 — 19×19 좁은 폰: 한 번 탭 = 반투명 고스트 돌 미리보기 → 같은 곳을 한 번 더 탭 = 착수
+           (9×9·PC는 기존처럼 1탭 즉시 착수) */
+        if (!D && b >= 19 && isNarrowScreen()) {
+          var pkKey = r + ',' + c;
+          if (previewKey !== pkKey) {
+            clearPreviewStone();
+            previewKey = pkKey;
+            var pcel = board.cells[r][c];
+            if (pcel) {
+              pcel.classList.add('is-preview');
+              pcel.appendChild(KP.h('span', { class: 'stone stone--b stone--ghost', 'data-go-ghost': '1', 'aria-hidden': 'true' }));
+            }
+            try { if (KP.sfx) KP.sfx.play('click'); } catch (ePV) {}
+            var TAP2 = { ko: '한 번 더 누르면 여기에 둡니다', en: 'Tap again to place the stone here', ja: 'もう一度タップするとここに置きます', zh: '再點一次即可下在這裡', de: 'Noch einmal tippen, um hier zu setzen', fr: 'Touchez encore pour placer ici', es: 'Toca otra vez para colocar aquí' };
+            status.textContent = TAP2[(window.KP && KP.lang) || 'ko'] || TAP2.ko;
+            return;
+          }
+          previewKey = null;
+          clearPreviewStone();
+        }
         if (D) {
           doMove(r, c, p);
           turn = 3 - p; updateStatus();

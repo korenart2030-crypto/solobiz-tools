@@ -241,6 +241,7 @@
         for (var b = 0; b < foe.length; b++) { foe[b].pos = foeSaved[b].pos; foe[b].entry = foeSaved[b].entry; }
       }
       if (lv <= 6) s += rnd() * (8 - lv) * 1.2;
+      else s += rnd() * 1.2;   /* 2026-12-23 — 최고 난이도도 확률 0 아님 */
       if (s > bestS) { bestS = s; best = o.idx; }
     });
     return best;
@@ -298,9 +299,10 @@
       var resultChip = KP.h('div', { class: 'yut__result', 'data-yut-result': '1' });
       var boardWrap = KP.h('div', { class: 'yutboardwrap' });
       var boardSvg = KP.h('div', { class: 'yutboard' });
+      var destLayer = KP.h('div', { class: 'yutdests', 'data-yut-dests': '1', 'aria-hidden': 'true' });
       var pieceLayer = KP.h('div', { class: 'yutpieces' });
       var flightLayer = KP.h('div', { class: 'yutflight', 'data-yut-flight': '1', 'aria-hidden': 'true' });
-      boardWrap.appendChild(boardSvg); boardWrap.appendChild(pieceLayer); boardWrap.appendChild(flightLayer);
+      boardWrap.appendChild(boardSvg); boardWrap.appendChild(destLayer); boardWrap.appendChild(pieceLayer); boardWrap.appendChild(flightLayer);
       var slot = KP.h('div', { class: 'yut__slot', 'data-yut-slot': '1' });
       var legend = KP.h('div', { class: 'yut__legend' });
       root.appendChild(status); root.appendChild(throwRow); root.appendChild(resultChip); root.appendChild(boardWrap); root.appendChild(legend); root.appendChild(slot);
@@ -358,6 +360,27 @@
       function paint() {
         if (!alive) return;
         KP.clear(pieceLayer);
+        /* 2026-12-23 — 골드 힌트: 이번 윷 결과로 내 말이 도착할 칸을 골드 발광 점으로 미리 보여 준다 */
+        try {
+          KP.clear(destLayer);
+          if (gm.turn === 'me' && gm.phase === 'pick' && gm.cur != null) {
+            var dOpts = movableNodes(gm, 'me', gm.cur), seenDest = {};
+            dOpts.forEach(function (o) {
+              var dp = gm.me[o.idx];
+              var dres = advance(dp.pos, dp.entry, gm.cur);
+              if (!dres || dres.blocked || dres.pos === FINISH || dres.pos === 0) return;
+              if (seenDest[dres.pos]) return;
+              seenDest[dres.pos] = 1;
+              var dxy = xyFor(dres.pos);
+              var dd = document.createElement('span');
+              dd.className = 'yutdest';
+              dd.setAttribute('data-yut-dest', String(dres.pos));
+              dd.style.left = (dxy[0] / 360 * 100) + '%';
+              dd.style.top = (dxy[1] / 360 * 100) + '%';
+              destLayer.appendChild(dd);
+            });
+          }
+        } catch (eDst) {}
         ['me', 'ai'].forEach(function (who) {
           var seen = {};
           gm[who].forEach(function (p, i) {

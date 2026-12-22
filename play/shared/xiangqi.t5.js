@@ -14,8 +14,8 @@
     { rand: 0, depth: 2, noise: 8, pick: 1 },
     { rand: 0, depth: 2, noise: 4, pick: 1 },
     { rand: 0, depth: 3, noise: 1, pick: 1 },
-    { rand: 0, depth: 4, noise: 0, pick: 1 },
-    { rand: 0, depth: 5, noise: 0, pick: 1 }
+    { rand: 0, depth: 4, noise: 3, pick: 1 },
+    { rand: 0, depth: 5, noise: 2, pick: 1 }
   ];
   var SEARCH_DEADLINE = 0;
   var W = 9, H = 10;
@@ -285,7 +285,7 @@
       function paint() {
         for (var i = 0; i < W * H; i++) {
           var cell = board.cells[Math.floor(i / W)][i % W];
-          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check', 'is-lastfrom', 'is-lastto');
+          cell.classList.remove('is-sel', 'is-move', 'is-cap', 'is-check', 'is-lastfrom', 'is-lastto', 'is-pickable');
           var p = bd[i];
           KP.fx.setCell(cell, p ? ((KP.art && KP.art.xiangqiPiece) ? KP.art.xiangqiPiece(GLYPH[p], sideOf(p) === 'r') : GLYPH[p]) : '');
         }
@@ -300,6 +300,15 @@
             var t = legal[j].to, cc = board.cells[Math.floor(t / W)][t % W];
             cc.classList.add(bd[t] ? 'is-cap' : 'is-move');
           }
+        } else if (!over && !busy && (D ? side === mySide : side === 'r')) {
+          /* 2026-12-23 — 골드 힌트: 내 차례에 움직일 수 있는 기물에 골드 링 */
+          try {
+            var lmX = legalMoves(bd, side), seenX = {};
+            for (var jx = 0; jx < lmX.length; jx++) {
+              var fqX = lmX[jx].from;
+              if (!seenX[fqX]) { seenX[fqX] = 1; board.cells[Math.floor(fqX / W)][fqX % W].classList.add('is-pickable'); }
+            }
+          } catch (ePKX) {}
         }
         var ks = kingSq(bd, side);
         if (ks >= 0 && inCheck(bd, side)) board.cells[Math.floor(ks / W)][ks % W].classList.add('is-check');

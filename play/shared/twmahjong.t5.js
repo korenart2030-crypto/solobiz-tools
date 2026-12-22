@@ -5,7 +5,9 @@
   var KP = window.KP; if (!KP) return;
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대 AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
-  var D = KP.data.twmahjong || { ui: {} };
+  /* 2026-12-23 — 다른 언어 페이지(예: ko)에도 KP.data.twmahjong 이 없어 크래시·키 이름 노출 → 중국어(繁體) 기본 UI 내장 */
+  var TW_UI_DEFAULT = {"subTitle":"你＋AI三家，16張手牌 — 吃·碰·槓·胡，大字牌面手機一手掌握","meName":"你","dealer":"莊家","seats":["東家","南家","西家","北家"],"suits":["萬","筒","條"],"honors":["東","南","西","北","中","發","白"],"flowers":["春","夏","秋","冬","梅","蘭","菊","竹"],"flowerWord":"花牌","myHandLabel":"你的手牌（{n}張）— 點一張打出去","myTurnDraw":"輪到你了 — 請先看牌，再點一張打出去","myTurnDiscard":"請點一張手牌打出去","aiTurn":"{name}思考中…","aiDraw":"{name}摸了一張牌","aiDiscard":"{name}打出 {tile}","youDiscard":"你打出 {tile}","youDraw":"你摸到 {tile}","flower":"{name}補到花牌 {f}（+1台）","claimPrompt":"{name}打出 {tile} — 要吃、碰、槓還是胡？","btnChi":"吃","btnPon":"碰","btnKan":"槓","btnAnkan":"暗槓","btnHu":"胡！","btnSkip":"跳過","youChi":"你吃了 {tile}（{set}）","youPon":"你碰了 {tile}！","youKan":"你槓了 {tile}！","aiChi":"{name}吃了 {tile}","aiPon":"{name}碰了 {tile}！","aiKan":"{name}槓了 {tile}！","aiHu":"{name}胡牌了！","youHu":"🎉 你胡牌了！","selfDraw":"自摸","byDiscard":"放槍（{who}放槍）","winTitle":"🎉 胡牌勝利！","loseTitle":"😅 這局沒胡","drawTitle":"🤝 流局","winSub":"自摸！{tai}台 · {pts}點","winSubDiscard":"放槍胡牌！{who}放槍 · {tai}台 · {pts}點","loseSub":"{name}胡牌 — {tai}台 · {pts}點","drawSub":"牌牆摸完了，沒有人胡牌 — 再來一局！","taiLabel":"台數","ptsLabel":"點數","taiBase":"底 1台","taiSelf":"自摸 +1台","taiClosed":"門清 +1台","taiDealer":"莊家 +1台","taiFlower":"花牌 {n}張 +{n}台","huTitle":"胡牌牌型","taiTotal":"合計 {n}台 · {pts}點","myDiscards":"你的捨牌","aiDiscards":"捨牌","meldsLabel":"已亮牌","wallLabel":"牌牆剩 {n}張","tileCount":"{n}張","rulesTitle":"台灣16張麻將 規則","rules":"· 每人16張手牌，胡牌為「5副面子＋1對將」。莊家多摸1張先打。\n· 摸牌後可自摸，或點一張手牌打出去。別人打的牌可以「胡」（放槍）、「碰」、「槓」；只有上家打的牌才能「吃」。\n· 槓牌後補摸一張；摸到花牌自動補牌，每張花牌 +1台。\n· 台數：底 1台、自摸 +1台、門清 +1台、莊家 +1台、花牌各 +1台；1台＝10點。\n· 第1、2局是練習局（接近聽牌開始），第3局起正式對局；第3局起需免費註冊後開啟。","nextRoundHint":"第 1–10 關免費 · 第 11 關（高級）電郵登記後 · 第 15 關（最高難度）完成任務後開啟"};
+  var D = (KP.data && KP.data.twmahjong && KP.data.twmahjong.ui) ? KP.data.twmahjong : { ui: TW_UI_DEFAULT };
   var UI = D.ui || {};
   function L(k) { return UI[k] != null ? UI[k] : k; }
   function Lf(k, vars) { var s = L(k); if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]); return s; }
@@ -78,7 +80,9 @@
 
   function newRound(stage, seed) {
     var st = { players: newPlayers(), dealer: 1, turn: 1, phase: 'deal', wall: [], lastDiscard: null, claims: null,
-      over: false, result: null, log: [], humanCanHu: false, ankan: null, drawn: null, practice: stage < 2, stage: stage };
+      over: false, result: null, log: [], humanCanHu: false, ankan: null, drawn: null, practice: stage < 2, stage: stage,
+      rnd: (function () { var s = ((seed || 1) + 6151) >>> 0; return KP.rng ? KP.rng(s) : Math.random; })(),
+      aiStyle: ((seed || 1) % 4) };
     if (stage < 2) { /* 練習局: 接近聽牌開始 (無花牌) */
       var rig = PRACTICE[stage];
       var pool = [];
@@ -137,8 +141,14 @@
     return null;
   }
 
-  function aiChooseDiscard(hand) {
-    var c = countsOf(hand), best = -1, bestScore = 1e9;
+  /* 2026-12-23 — AI 버리기: 단계·성향별 제어된 확률 변동(최고 단계도 확률 0 아님) + 변칙 수 */
+  function aiChooseDiscard(hand, st) {
+    var c = countsOf(hand);
+    var stg = Math.min(15, (st && st.stage) || 0);
+    var amp = 0.4 + 1.6 * (1 - stg / 15);
+    var style = (st && st.aiStyle != null) ? st.aiStyle : 0;
+    var rnd = (st && st.rnd) ? st.rnd : Math.random;
+    var cands = [];
     for (var t = 0; t < 34; t++) {
       if (!c[t]) continue;
       var sc;
@@ -150,10 +160,17 @@
         if (r > 1 && c[t - 2]) sc += 2;
         if (r < 7 && c[t + 2]) sc += 2;
         if (r === 0 || r === 8) sc -= 2;
+        /* 성향: 중장패 선호 · 터미널 정리 · 고립패 버리기 */
+        if (style === 1 && r >= 2 && r <= 6) sc += 1.5;
+        if (style === 2 && (r === 0 || r === 8)) sc += 2.5;
+        if (style === 3 && c[t] === 1 && !(r > 0 && c[t - 1]) && !(r < 8 && c[t + 1])) sc -= 1.5;
       }
-      if (sc < bestScore) { bestScore = sc; best = t; }
+      sc += (rnd() - 0.5) * amp;
+      cands.push({ t: t, s: sc });
     }
-    return best;
+    cands.sort(function (a, b) { return a.s - b.s; });
+    if (cands.length > 1 && rnd() < (0.14 - 0.06 * stg / 15) && (cands[1].s - cands[0].s) < 2.5) return cands[1].t;
+    return cands.length ? cands[0].t : -1;
   }
 
   function settle(st, winner, selfDraw, from) {
@@ -222,7 +239,7 @@
 
       function pName(p) {
         if (p === 0) return L('meName') + (st.dealer === 0 ? '（' + L('dealer') + '）' : '');
-        var seat = UI.seats[(p - st.dealer + 4) % 4] || ('' + p);
+        var seat = (UI.seats || ['', '南', '西', '北'])[(p - st.dealer + 4) % 4] || ('' + p);   /* 2026-12-23 — UI.seats 없는 언어 페이지에서도 크래시 없게 */
         return seat + (st.dealer === p ? '（' + L('dealer') + '）' : '');
       }
       function log(k, vars) { st.log.push(Lf(k, vars)); if (st.log.length > 30) st.log.shift(); }
@@ -271,7 +288,7 @@
             }
           }
         }
-        var d = aiChooseDiscard(st.players[p].hand);
+        var d = aiChooseDiscard(st.players[p].hand, st);
         var idx = st.players[p].hand.indexOf(d);
         st.players[p].hand.splice(idx, 1);
         st.players[p].discards.push(d);
@@ -324,7 +341,7 @@
             st.claims = { hu: false, pon: false, kan: false, chi: copt, from: fromP, t: d };
             st.phase = 'claim'; paint(); return;
           }
-          aiClaimMeld(chiP, d, 'chi', fromP, copt[0]); return;
+          aiClaimMeld(chiP, d, 'chi', fromP, copt.length > 1 ? copt[Math.floor((st.rnd ? st.rnd() : Math.random()) * copt.length)] : copt[0]); return;
         }
         nextTurn(fromP);
       }
@@ -345,7 +362,7 @@
           if (km) { km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true; removeN(addT, 1); var r2 = drawFor(st, p); flushFlowerLogs(); if (r2 === null) { finishDraw(); return; } }
         }
         st.turn = p; st.phase = 'ai';
-        var dd = aiChooseDiscard(hand);
+        var dd = aiChooseDiscard(hand, st);
         var idx = hand.indexOf(dd);
         if (idx >= 0) hand.splice(idx, 1);
         st.players[p].discards.push(dd);
@@ -561,10 +578,22 @@
         /* 手牌 */
         KP.clear(handRow);
         var hand = st.players[0].hand;
+        var canDiscardNow = !st.over && st.turn === 0 && st.phase === 'discard';
         hand.forEach(function (t, idx) {
           var b = tileEl(t, { 'data-tmj-tile': String(idx), 'data-tmj-type': String(t) }, 'button');
           b.type = 'button';
-          b.disabled = st.over || !(st.turn === 0 && st.phase === 'discard');
+          b.disabled = !canDiscardNow;
+          /* 2026-12-23 — 골드 힌트: 지금 버릴 수 있는 패 전체에 골드 테두리, 그 중 버리면 텐파이로 이어지는 패는 더 밝게 */
+          if (canDiscardNow) {
+            var goodDiscard = false;
+            try {
+              var h2 = hand.slice(); h2.splice(idx, 1);
+              for (var tt = 0; tt < 34 && !goodDiscard; tt++) { if (canWinWithTile(h2, st.players[0].melds, tt)) goodDiscard = true; }
+            } catch (eG) {}
+            b.classList.add('kp-gold-legal');
+            if (!goodDiscard) b.classList.add('kp-gold-legal--dim');
+            b.setAttribute('data-tmj-gold', goodDiscard ? 'tenpai' : 'play');
+          }
           if (st.drawn != null && t === st.drawn && idx === hand.lastIndexOf(t)) b.classList.add('is-drawn');
           b.addEventListener('click', function () { humanDiscard(idx); });
           handRow.appendChild(b);
