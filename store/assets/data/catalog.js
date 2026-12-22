@@ -8,7 +8,7 @@ window.STORE = {
    "nav_policy": "구매 안내",
    "hero_kicker": "한국어 · English · 日本語 · 中文",
    "hero_title": "네 개 언어로 읽고, 한 번에 결제하는 스토어",
-   "hero_lede": "실무 키트, 전자책, 4개국어 동화, 자격증 수험서까지 네 개 언어 313종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
+   "hero_lede": "실무 키트, 전자책, 명작 동화, 자격증 수험서까지 네 개 언어 314종. 아래 분류 탭에서 원하는 책을 골라 보세요. 무료 7종은 0원에 바로 받을 수 있습니다.",
    "stat_products": "상품",
    "stat_langs": "언어",
    "stat_stores": "판매처",
@@ -40,9 +40,9 @@ window.STORE = {
    "buy_note_booth": "일본 결제 · JPY · BOOTH 계정",
    "buy_note_pocketsflow": "해외 결제 · USD · 카드·PayPal",
    "editions": "판매 언어",
-   "all_langs": "4개국어 완비",
+   "all_langs": "4개 언어 완비",
    "littly_caveat": "리틀리 스토어에서 상품명으로 찾으실 수 있습니다.",
-   "footer_about": "KORENART PRESS는 실무 웹툴 키트, 시험 대비 전자책, 어학·생활 가이드, 4개국어 동화 오디오북을 만드는 글로벌 디지털 출판 스튜디오입니다. 혼자 일하는 사람이 매달 구독료를 내지 않고도 쓸 수 있는 계산기와 체크리스트도 여기서 만듭니다.",
+   "footer_about": "KORENART PRESS는 실무 웹툴 키트, 시험 대비 전자책, 어학·생활 가이드, 명작 동화 오디오북을 만드는 글로벌 디지털 출판 스튜디오입니다. 혼자 일하는 사람이 매달 구독료를 내지 않고도 쓸 수 있는 계산기와 체크리스트도 여기서 만듭니다.",
    "footer_stores": "판매처",
    "footer_policy": "구매 안내",
    "footer_contact": "문의",
@@ -51,21 +51,21 @@ window.STORE = {
    "lang_bar": "언어",
    "books_fmt": "PDF {p}쪽 + 전자책(EPUB)",
    "kit_fmt": "ZIP · 스마트폰·PC로 바로 쓰는 도구 {n}종",
-   "fairy_fmt": "4개 언어 ZIP + 인쇄용 그림책 PDF",
+   "fairy_fmt": "오디오 ZIP + 인쇄용 그림책 PDF",
    "conv_fmt": "4개 언어 오디오 + 웹 재생기",
    "close": "닫기",
    "prev": "이전",
    "next": "다음",
    "free_badge": "무료",
    "free_section_title": "무료 7종 — 0원, 회원가입 없이 바로",
-   "free_section_lede": "생활비 계산기, 4개국어 동화, 고정비 진단, AI 프롬프트, 혈당·수면 리셋을 네 개 언어로 무료 공개합니다. 이메일을 남기면 새 무료 도구와 보너스 계산기도 받아 볼 수 있습니다.",
+   "free_section_lede": "생활비 계산기, 명작 동화, 고정비 진단, AI 프롬프트, 혈당·수면 리셋을 네 개 언어로 무료 공개합니다. 이메일을 남기면 새 무료 도구와 보너스 계산기도 받아 볼 수 있습니다.",
    "free_section_cta": "무료 7종 보기",
    "free_dl_title": "무료 다운로드 — 언어를 고르세요",
    "free_dl_note": "회원가입도 결제도 없습니다. ZIP을 받아 압축을 풀면 바로 열립니다.",
    "free_paid_title": "이 무료판 다음에 — 유료 본품",
    "free_zero": "0원",
    "top_title": "🔥 인기 TOP · 런칭 특가",
-   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 313종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
+   "top_lede": "많이 찾는 다섯 종을 한 줄씩 모았습니다. 유료 180종은 런칭 기간에 2,900원부터 — 정가에서 최대 60% 내렸습니다. 무료까지 포함해 전체 314종입니다. 결제는 지금 쓰시는 판매처 그대로입니다.",
    "top_cta": "특가 상품 보기",
    "launch_badge": "🔥 런칭 특가",
    "launch_was": "정가",
@@ -73,7 +73,7 @@ window.STORE = {
    "sample_note": "실제 성우 음성의 도입부 15초입니다. 구매 전에 음질과 발음을 먼저 확인하세요.",
    "sample_all": "샘플 전체 보기",
    "launch_section_note": "특가 기간 한정 · 결제 페이지에서 최종 금액을 확인하세요",
-   "storewide_note": "🔥 유료 180종(전체 313종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
+   "storewide_note": "🔥 유료 180종(전체 314종) 런칭 특가 — 2,900원부터 4,900원 · 기간 한정, 결제 페이지에서 최종 금액을 확인하세요",
    "buy_on_whop": "Whop 연간 패스로 받기",
    "buy_note_whop": "연간 올액세스 · USD · 이 상품 포함",
    "view_now": "웹 바로보기 (압축 없이)",
@@ -93,7 +93,7 @@ window.STORE = {
    "nav_policy": "How buying works",
    "hero_kicker": "English · 한국어 · 日本語 · 中文",
    "hero_title": "Four languages, one store",
-   "hero_lede": "313 titles across four languages — business kits, e-books, four-language audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
+   "hero_lede": "314 titles across four languages — business kits, e-books, audio fairy tales and exam prep. Browse by category below. Seven free titles cost nothing.",
    "stat_products": "products",
    "stat_langs": "languages",
    "stat_stores": "storefronts",
@@ -127,7 +127,7 @@ window.STORE = {
    "editions": "Sold in",
    "all_langs": "All four languages",
    "littly_caveat": "Find the title by name in the Littly store.",
-   "footer_about": "KORENART PRESS is a global digital publishing studio: work tools, exam prep, language and life guides, and four-language children's audiobooks. We also make the calculators and checklists that people working on their own can use without a monthly subscription.",
+   "footer_about": "KORENART PRESS is a global digital publishing studio: work tools, exam prep, language and life guides, and children's storybook audiobooks. We also make the calculators and checklists that people working on their own can use without a monthly subscription.",
    "footer_stores": "Where to buy",
    "footer_policy": "How buying works",
    "footer_contact": "Contact",
@@ -136,14 +136,14 @@ window.STORE = {
    "lang_bar": "Language",
    "books_fmt": "PDF {p} pages + ebook (EPUB)",
    "kit_fmt": "ZIP · {n} tools that open on your phone and PC",
-   "fairy_fmt": "4 language ZIPs + printable picture-book PDF",
+   "fairy_fmt": "ZIPs + printable picture-book PDF",
    "conv_fmt": "4 language audio + HTML player",
    "close": "Close",
    "prev": "Previous",
    "next": "Next",
    "free_badge": "FREE",
    "free_section_title": "Seven free titles — $0, no signup",
-   "free_section_lede": "Free calculators, a four-language picture-book audiobook, a fixed-cost audit, 15 AI prompts and a seven-day reset — in four languages. Leave an email for new free tools and the bonus calculator.",
+   "free_section_lede": "Free calculators, a picture-book audiobook, a fixed-cost audit, 15 AI prompts and a seven-day reset . Leave an email for new free tools and the bonus calculator.",
    "free_section_cta": "See the seven free kits",
    "free_dl_title": "Free download — pick a language",
    "free_dl_note": "No sign-up and no checkout. Unzip and open.",
@@ -178,7 +178,7 @@ window.STORE = {
    "nav_policy": "購入について",
    "hero_kicker": "日本語 · 한국어 · English · 中文",
    "hero_title": "4か国語で読めて、そのまま決済できるストア",
-   "hero_lede": "4か国語・全313点 — 実務キット・電子書籍・4か国語の童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
+   "hero_lede": "4か国語・全314点 — 実務キット・電子書籍・名作童話・資格対策。下の分類タブから全商品をひと目で。無料7点は0円で。",
    "stat_products": "商品",
    "stat_langs": "言語",
    "stat_stores": "販売先",
@@ -210,9 +210,9 @@ window.STORE = {
    "buy_note_booth": "日本決済 · JPY · BOOTHアカウント",
    "buy_note_pocketsflow": "海外決済 · USD · カード・PayPal",
    "editions": "販売言語",
-   "all_langs": "4か国語そろい",
+   "all_langs": "4言語そろい",
    "littly_caveat": "Littlyストアで商品名からお探しください。",
-   "footer_about": "KORENART PRESS（コレンアート）は、実務ツール・試験対策・語学／生活ガイド・4か国語の童話オーディオブックを手がけるグローバルなデジタル出版スタジオです。ひとりで働く人が月額料金なしで使える計算機とチェックリストもつくっています。",
+   "footer_about": "KORENART PRESS（コレンアート）は、実務ツール・試験対策・語学／生活ガイド・名作童話オーディオブックを手がけるグローバルなデジタル出版スタジオです。ひとりで働く人が月額料金なしで使える計算機とチェックリストもつくっています。",
    "footer_stores": "販売先",
    "footer_policy": "購入について",
    "footer_contact": "お問い合わせ",
@@ -221,21 +221,21 @@ window.STORE = {
    "lang_bar": "言語",
    "books_fmt": "PDF {p}ページ ＋ 電子書籍(EPUB)",
    "kit_fmt": "ZIP · スマホ・PCですぐ使えるツール{n}種",
-   "fairy_fmt": "4言語ZIP ＋ 印刷用絵本PDF",
+   "fairy_fmt": "ZIP ＋ 印刷用絵本PDF",
    "conv_fmt": "4言語音声 ＋ HTMLプレーヤー",
    "close": "閉じる",
    "prev": "前へ",
    "next": "次へ",
    "free_badge": "無料",
    "free_section_title": "無料7種 — 0円、登録なしですぐ",
-   "free_section_lede": "暮らしの計算機、4か国語の童話、固定費診断、AIプロンプト15、血糖・睡眠リセットを4言語で無料公開しています。メールを残すと新しい無料ツールとボーナス計算機も届きます。",
+   "free_section_lede": "暮らしの計算機、名作童話、固定費診断、AIプロンプト15、血糖・睡眠リセットを4言語で無料公開しています。メールを残すと新しい無料ツールとボーナス計算機も届きます。",
    "free_section_cta": "無料7種を見る",
    "free_dl_title": "無料ダウンロード — 言語を選んでください",
    "free_dl_note": "会員登録も決済もありません。ZIPを解凍すればすぐ開けます。",
    "free_paid_title": "この無料版の次に — 有料版",
    "free_zero": "0円",
    "top_title": "🔥 人気TOP・発売記念価格",
-   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体313点です。",
+   "top_lede": "いちばん売れている5点を1行ずつ。行を押すと商品が開きます。有料180点すべてが発売期間だけ¥300台から、定価から最大60%OFF。決済は今お使いの販売先のままです。無料を含め全体314点です。",
    "top_cta": "セール商品を見る",
    "launch_badge": "🔥 発売記念価格",
    "launch_was": "定価",
@@ -243,7 +243,7 @@ window.STORE = {
    "sample_note": "実際の音声の冒頭15秒です。購入前に音質と発音をお確かめください。",
    "sample_all": "試聴サンプル一覧",
    "launch_section_note": "期間限定・最終金額は決済ページでご確認ください",
-   "storewide_note": "🔥 有料180点（全体313点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
+   "storewide_note": "🔥 有料180点（全体314点）が発売記念価格 — ¥300〜¥500・期間限定、最終金額は決済ページでご確認ください",
    "buy_on_whop": "Whop年間パスで受け取る",
    "buy_note_whop": "年間オールアクセス・USD・本商品を含む",
    "view_now": "ウェブで読む（解凍なし）",
@@ -263,7 +263,7 @@ window.STORE = {
    "nav_policy": "購買說明",
    "hero_kicker": "中文 · 한국어 · English · 日本語",
    "hero_title": "四種語言都能讀，也能直接下單的商店",
-   "hero_lede": "四種語言共 313 件商品 — 實務工具包、電子書、四語童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
+   "hero_lede": "四種語言共 314 件商品 — 實務工具包、電子書、童話、資格考試。用下方分類標籤查看；7 份免費內容 $0 領取。",
    "stat_products": "件商品",
    "stat_langs": "種語言",
    "stat_stores": "個平臺",
@@ -297,7 +297,7 @@ window.STORE = {
    "editions": "銷售語言",
    "all_langs": "四種語言齊全",
    "littly_caveat": "可在 Littly 商店按商品名查詢。",
-   "footer_about": "KORENART PRESS 是一家面向全球的數字出版工作室，製作實務工具、考試輔導、語言與生活指南，以及四語兒童有聲書。也為獨自工作的人制作無需每月訂閱的計算器和清單。",
+   "footer_about": "KORENART PRESS 是一家面向全球的數字出版工作室，製作實務工具、考試輔導、語言與生活指南，以及兒童有聲書。也為獨自工作的人制作無需每月訂閱的計算器和清單。",
    "footer_stores": "購買平臺",
    "footer_policy": "購買說明",
    "footer_contact": "聯絡",
@@ -313,14 +313,14 @@ window.STORE = {
    "next": "下一張",
    "free_badge": "免費",
    "free_section_title": "免費 7 份 —— $0，無需註冊",
-   "free_section_lede": "生活計算機、四語童話、固定支出診斷、15 條 AI 提示詞、血糖·睡眠 7 日重置，四種語言免費公開。留下郵箱可獲取新免費工具與獎勵計算器。",
+   "free_section_lede": "生活計算機、童話、固定支出診斷、15 條 AI 提示詞、血糖·睡眠 7 日重置，四種語言免費公開。留下郵箱可獲取新免費工具與獎勵計算器。",
    "free_section_cta": "檢視免費 7 份",
    "free_dl_title": "免費下載——選擇語言",
    "free_dl_note": "無需註冊，也不用付款。下載 ZIP 解壓即可開啟。",
    "free_paid_title": "這份免費版之後——有料版",
    "free_zero": "$0",
    "top_title": "🔥 人氣 TOP · 發售特價",
-   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 313 件。",
+   "top_lede": "最受歡迎的 5 款各佔一行，點選直達商品。180 款付費商品在發售期間全部 $2.99 起，比原價最多低 60%。結帳仍在您熟悉的老平臺。含免費共 314 件。",
    "top_cta": "檢視特價商品",
    "launch_badge": "🔥 發售特價",
    "launch_was": "原價",
@@ -328,7 +328,7 @@ window.STORE = {
    "sample_note": "真實配音的開頭 15 秒，購買前先確認音質與發音。",
    "sample_all": "全部試聽",
    "launch_section_note": "限時特價 · 最終金額以結帳頁面為準",
-   "storewide_note": "🔥 180 款（共 313 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
+   "storewide_note": "🔥 180 款（共 314 件）全部發售特價 — $2.99~$4.99 · 限時，最終金額以結帳頁面為準",
    "buy_on_whop": "用 Whop 年票取得",
    "buy_note_whop": "年度全能通行證 · USD · 含本品",
    "view_now": "線上閱讀（免解壓）",
@@ -417,19 +417,19 @@ window.STORE = {
   },
   "fairy": {
    "kr": {
-    "label": "4개국어 명작 동화",
+    "label": "명작 동화",
     "blurb": "배역마다 다른 목소리로 읽는 구연동화 + 인쇄용 그림책"
    },
    "en": {
-    "label": "4-Language Fairy Tales",
+    "label": "Fairy Tales",
     "blurb": "Multi-voice audiobooks with a printable picture book"
    },
    "jp": {
-    "label": "4か国語 名作童話",
+    "label": "名作童話",
     "blurb": "役ごとに声が変わる朗読＋印刷できる絵本"
    },
    "cn": {
-    "label": "四語經典童話",
+    "label": "經典童話",
     "blurb": "分角色配音的有聲童話＋可列印繪本"
    }
   },
@@ -538,9 +538,9 @@ window.STORE = {
  ],
  "why": {
   "free": {
-   "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+   "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어판으로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
    "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
-   "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+   "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語版で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
    "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
   },
   "kit": {
@@ -562,9 +562,9 @@ window.STORE = {
    "cn": "身體靠設計改變，不靠決心。每本書都是同一個結構：你現在的數字、為什麼會這樣、今天要改的一件事、十二週清單。指標和餐桌必須一起動，所以每一章都落到“做什麼、什麼時候、多少”。"
   },
   "fairy": {
-   "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-   "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-   "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+   "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+   "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+   "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
    "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
   },
   "conv": {
@@ -580,10 +580,10 @@ window.STORE = {
    "cn": "七本新書遵循同一條編輯原則：場景 → 原理 → 今天要用的話 → 常見錯誤 → 一行規則。不解釋理論，而是寫清週一早上先做什麼。"
   },
   "hitbook": {
-   "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 전자책(EPUB), 네 개 언어로 출간했습니다.",
-   "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised ebook (EPUB) in four languages.",
-   "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化電子書籍(EPUB)、4か国語で刊行しています。",
-   "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 電子書(EPUB)，四種語言出版。"
+   "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 전자책(EPUB)으로 출간했습니다.",
+   "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised ebook (EPUB).",
+   "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化電子書籍(EPUB)で刊行しています。",
+   "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 電子書(EPUB) 出版。"
   },
   "hitkit": {
    "kr": "이 키트들도 스마트폰·PC에서 바로 여는 도구입니다. 폴더째 저장해 두면 인터넷 없이 휴대폰에서도 열리고, 입력한 숫자는 브라우저 안에만 남습니다. 각 키트마다 계산기 3종에 A4 인쇄·PDF 저장용 리포트와 가이드, 체크리스트가 들어 있고, 375px 모바일 화면에서 검증했습니다.",
@@ -624,7 +624,7 @@ window.STORE = {
    "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
   },
   "fairy": {
-   "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+   "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
    "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
    "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
    "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -746,16 +746,16 @@ window.STORE = {
    "usd": "9.99",
    "krw": "12,900원",
    "title": {
-    "kr": "4개국어 명작 동화 11편 + 생활회화 전집",
-    "en": "11 Bedtime Tales + Conversation Audio (4 languages)",
-    "jp": "4か国語 名作童話11編＋生活会話全集",
-    "cn": "四語經典童話 11 篇＋生活會話全集"
+    "kr": "명작 동화 11편 + 생활회화 전집",
+    "en": "11 Bedtime Tales + Conversation Audio ",
+    "jp": "名作童話11編＋生活会話全集",
+    "cn": "經典童話 11 篇＋生活會話全集"
    },
    "sub": {
-    "kr": "오디오북 11편(배역 5~6목소리) + 생활회화 + 그림책 PDF · 4개 언어",
-    "en": "11 multi-voice audiobooks, conversation audio, picture-book PDFs — in four languages",
-    "jp": "5〜6役の朗読11編＋生活会話＋絵本PDF・4言語",
-    "cn": "11 篇多角色配音＋生活會話＋繪本 PDF·四種語言"
+    "kr": "오디오북 11편(배역 5~6목소리) + 생활회화 + 그림책 PDF",
+    "en": "11 multi-voice audiobooks, conversation audio, picture-book PDFs ",
+    "jp": "5〜6役の朗読11編＋生活会話＋絵本PDF",
+    "cn": "11 篇多角色配音＋生活會話＋繪本 PDF"
    },
    "save": {
     "kr": "12종 한 번에 · 단품 합계 34,800원",
@@ -775,7 +775,7 @@ window.STORE = {
     "cn": "19 本電子書全集"
    },
    "sub": {
-    "kr": "비즈니스·돈·건강·요리 19권 · 10권은 4개국어, 9권은 EN+KR",
+    "kr": "비즈니스·돈·건강·요리 19권 · 10권은 명작 동화, 9권은 EN+KR",
     "en": "Business, money, health, cooking · 10 in four languages, 9 in EN+KR",
     "jp": "ビジネス・お金・健康・料理の19冊（10冊は4か国語、9冊はEN+KR）",
     "cn": "商業·金錢·健康·料理 19 本（10 本四語，9 本英韓）"
@@ -880,10 +880,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -1117,10 +1117,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -1356,10 +1356,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -1596,10 +1596,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -2062,10 +2062,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -2301,10 +2301,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -2541,10 +2541,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -2780,10 +2780,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -3017,10 +3017,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -3475,10 +3475,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -3713,10 +3713,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -3951,10 +3951,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -4431,10 +4431,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -4672,10 +4672,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -4909,10 +4909,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -5146,10 +5146,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -5604,10 +5604,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -10354,16 +10354,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북",
-    "en": "The Three Little Pigs — 4-Language Bedtime Story Audiobook",
-    "jp": "英語の童話 三匹のこぶた — 4か国語オーディオブック",
-    "cn": "英語童話 三隻小豬 — 四語有聲繪本"
+    "kr": "아기 돼지 삼형제 — 동화 오디오북",
+    "en": "The Three Little Pigs — Bedtime Story Audiobook",
+    "jp": "三匹のこぶた — オーディオブック",
+    "cn": "三隻小豬 — 有聲繪本"
    },
    "sub": {
-    "kr": "약 12쪽 (12화면) · 5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 12 pages (12 screens) · 5 voices · 9 scenes · 14-page printable picture book — in four languages",
-    "jp": "約12ページ (12画面) · 5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約12頁 (12畫面) · 5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言"
+    "kr": "약 12쪽 (12화면) · 5인 배역 · 9장면 · 인쇄용 그림책 14쪽",
+    "en": "Approx. 12 pages (12 screens) · 5 voices · 9 scenes · 14-page printable picture book ",
+    "jp": "約12ページ (12画面) · 5役の声・9場面・印刷用絵本14ページ",
+    "cn": "約12頁 (12畫面) · 5 個角色配音 · 9 個場景 · 14 頁可列印繪本"
    },
    "hook": {
     "kr": "늑대가 문을 두드리는 소리, 아이가 웃음을 참지 못하는 가장 짧은 이야기.",
@@ -10408,10 +10408,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -10443,9 +10443,9 @@ window.STORE = {
     "cn": "三隻小豬"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "launch": true,
@@ -10468,34 +10468,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -10514,41 +10514,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "아기 돼지 삼형제 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "아기 돼지 삼형제 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The Three Little Pigs audiobook 4 languages",
-     "4-language audiobook",
+     "The Three Little Pigs audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "三匹のこぶた 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "三匹のこぶた 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "三隻小豬 童話 四語有聲書",
-     "四語有聲書",
+     "三隻小豬 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북 | 아기 돼지 삼형제 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "The Three Little Pigs — 4-Language Bedtime Story Audiobook | The Three Little Pigs audiobook 4 languages · 4-…",
-    "jp": "英語の童話 三匹のこぶた — 4か国語オーディオブック | 三匹のこぶた 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "英語童話 三隻小豬 — 四語有聲繪本 | 三隻小豬 童話 四語有聲書 · 睡前故事"
+    "kr": "아기 돼지 삼형제 — 동화 오디오북 | 아기 돼지 삼형제 동화 오디오북 · 명작 동화 들려주기",
+    "en": "The Three Little Pigs — Bedtime Story Audiobook | The Three Little Pigs audiobook · 4-…",
+    "jp": "三匹のこぶた — オーディオブック | 三匹のこぶた 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "三隻小豬 — 有聲繪本 | 三隻小豬 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어 — 아기 돼지 삼형제 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "5 voices · 9 scenes · 14-page printable picture book — in four languages — The Three Little Pigs audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語 — 三匹のこぶた 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言 — 三隻小豬 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 아기 돼지 삼형제 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "5 voices · 9 scenes · 14-page printable picture book  — The Three Little Pigs audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "5役の声・9場面・印刷用絵本14ページ — 三匹のこぶた 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 — 三隻小豬 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-three-little-pigs-kr-card.webp",
@@ -10583,10 +10583,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -10604,16 +10604,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "영어 동화 빨간 모자 — 4개국어 오디오북",
-    "en": "Little Red Riding Hood — 4-Language Bedtime Story Audiobook",
-    "jp": "英語の童話 赤ずきん — 4か国語オーディオブック",
-    "cn": "英語童話 小紅帽 — 四語有聲繪本"
+    "kr": "빨간 모자 — 동화 오디오북",
+    "en": "Little Red Riding Hood — Bedtime Story Audiobook",
+    "jp": "赤ずきん — オーディオブック",
+    "cn": "小紅帽 — 有聲繪本"
    },
    "sub": {
-    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book ",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本"
    },
    "hook": {
     "kr": "숲길, 빨간 망토, 그리고 할머니 집의 커다란 귀.",
@@ -10658,10 +10658,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -10693,9 +10693,9 @@ window.STORE = {
     "cn": "小紅帽"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "launch": true,
@@ -10718,34 +10718,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -10764,41 +10764,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "빨간 모자 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "빨간 모자 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Little Red Riding Hood audiobook 4 languages",
-     "4-language audiobook",
+     "Little Red Riding Hood audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "赤ずきん 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "赤ずきん 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "小紅帽 童話 四語有聲書",
-     "四語有聲書",
+     "小紅帽 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "영어 동화 빨간 모자 — 4개국어 오디오북 | 빨간 모자 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Little Red Riding Hood — 4-Language Bedtime Story Audiobook | Little Red Riding Hood audiobook 4 languages ·…",
-    "jp": "英語の童話 赤ずきん — 4か国語オーディオブック | 赤ずきん 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "英語童話 小紅帽 — 四語有聲繪本 | 小紅帽 童話 四語有聲書 · 睡前故事"
+    "kr": "빨간 모자 — 동화 오디오북 | 빨간 모자 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Little Red Riding Hood — Bedtime Story Audiobook | Little Red Riding Hood audiobook ·…",
+    "jp": "赤ずきん — オーディオブック | 赤ずきん 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "小紅帽 — 有聲繪本 | 小紅帽 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 빨간 모자 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Little Red Riding Hood audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 赤ずきん 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 小紅帽 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 빨간 모자 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book  — Little Red Riding Hood audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 赤ずきん 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 小紅帽 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-red-riding-hood-kr-card.webp",
@@ -10833,10 +10833,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -10854,16 +10854,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "영어 동화 헨젤과 그레텔 — 4개국어 오디오북",
-    "en": "Hansel and Gretel — 4-Language Bedtime Story Audiobook",
-    "jp": "英語の童話 ヘンゼルとグレーテル — 4か国語オーディオブック",
-    "cn": "英語童話 漢賽爾與格萊特 — 四語有聲繪本"
+    "kr": "헨젤과 그레텔 — 동화 오디오북",
+    "en": "Hansel and Gretel — Bedtime Story Audiobook",
+    "jp": "ヘンゼルとグレーテル — オーディオブック",
+    "cn": "漢賽爾與格萊特 — 有聲繪本"
    },
    "sub": {
-    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book ",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本"
    },
    "hook": {
     "kr": "어두운 숲에 떨어뜨린 조약돌과 두 아이가 손을 잡는 소리.",
@@ -10908,10 +10908,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -10943,9 +10943,9 @@ window.STORE = {
     "cn": "漢賽爾與格萊特"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "launch": true,
@@ -10968,34 +10968,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -11014,41 +11014,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "헨젤과 그레텔 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "헨젤과 그레텔 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Hansel and Gretel audiobook 4 languages",
-     "4-language audiobook",
+     "Hansel and Gretel audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "ヘンゼルとグレーテル 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "ヘンゼルとグレーテル 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "漢賽爾與格萊特 童話 四語有聲書",
-     "四語有聲書",
+     "漢賽爾與格萊特 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "영어 동화 헨젤과 그레텔 — 4개국어 오디오북 | 헨젤과 그레텔 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Hansel and Gretel — 4-Language Bedtime Story Audiobook | Hansel and Gretel audiobook 4 languages · 4-language…",
-    "jp": "英語の童話 ヘンゼルとグレーテル — 4か国語オーディオブック | ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "英語童話 漢賽爾與格萊特 — 四語有聲繪本 | 漢賽爾與格萊特 童話 四語有聲書 · 睡前故事"
+    "kr": "헨젤과 그레텔 — 동화 오디오북 | 헨젤과 그레텔 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Hansel and Gretel — Bedtime Story Audiobook | Hansel and Gretel audiobook · 4-language…",
+    "jp": "ヘンゼルとグレーテル — オーディオブック | ヘンゼルとグレーテル 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "漢賽爾與格萊特 — 有聲繪本 | 漢賽爾與格萊特 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 헨젤과 그레텔 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Hansel and Gretel audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ヘンゼルとグレーテル 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 漢賽爾與格萊特 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 헨젤과 그레텔 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book  — Hansel and Gretel audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — ヘンゼルとグレーテル 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 漢賽爾與格萊特 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-hansel-gretel-kr-card.webp",
@@ -11083,10 +11083,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -11104,16 +11104,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "미운 오리 새끼 4개국어 오디오북",
-    "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook",
-    "jp": "みにくいアヒルの子 — 4言語マルチボイス・オーディオブック",
-    "cn": "醜小鴨 · 四語分角色有聲童話"
+    "kr": "미운 오리 새끼 동화 오디오북",
+    "en": "The Ugly Duckling · Multi-Voice Audiobook",
+    "jp": "みにくいアヒルの子 — マルチボイス・オーディオブック",
+    "cn": "醜小鴨 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book ",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本"
    },
    "hook": {
     "kr": "‘나는 왜 다를까’ 묻는 아이에게 다름이 날개가 되는 순간.",
@@ -11158,10 +11158,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -11193,9 +11193,9 @@ window.STORE = {
     "cn": "醜小鴨"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -11211,34 +11211,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -11257,41 +11257,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "미운 오리 새끼 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "미운 오리 새끼 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The Ugly Duckling audiobook 4 languages",
-     "4-language audiobook",
+     "The Ugly Duckling audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "みにくいアヒルの子 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "みにくいアヒルの子 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "醜小鴨 童話 四語有聲書",
-     "四語有聲書",
+     "醜小鴨 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "미운 오리 새끼 4개국어 오디오북 | 미운 오리 새끼 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "The Ugly Duckling · 4-Language Multi-Voice Audiobook | The Ugly Duckling audiobook 4 languages · 4-language a…",
-    "jp": "みにくいアヒルの子 — 4言語マルチボイス・オーディオブック | みにくいアヒルの子 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "醜小鴨 · 四語分角色有聲童話 | 醜小鴨 童話 四語有聲書 · 睡前故事"
+    "kr": "미운 오리 새끼 동화 오디오북 | 미운 오리 새끼 동화 오디오북 · 명작 동화 들려주기",
+    "en": "The Ugly Duckling · Multi-Voice Audiobook | The Ugly Duckling audiobook · 4-language a…",
+    "jp": "みにくいアヒルの子 — マルチボイス・オーディオブック | みにくいアヒルの子 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "醜小鴨 · 分角色有聲童話 | 醜小鴨 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 미운 오리 새끼 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Ugly Duckling audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — みにくいアヒルの子 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 醜小鴨 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 미운 오리 새끼 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book  — The Ugly Duckling audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — みにくいアヒルの子 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 醜小鴨 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-ugly-duckling-kr-card.webp",
@@ -11326,10 +11326,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -11347,16 +11347,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "장화 신은 고양이 4개국어 오디오북",
-    "en": "Puss in Boots · 4-Language Multi-Voice Audiobook",
-    "jp": "長靴をはいた猫 — 4言語マルチボイス・オーディオブック",
-    "cn": "穿靴子的貓 · 四語分角色有聲童話"
+    "kr": "장화 신은 고양이 동화 오디오북",
+    "en": "Puss in Boots · Multi-Voice Audiobook",
+    "jp": "長靴をはいた猫 — マルチボイス・オーディオブック",
+    "cn": "穿靴子的貓 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book ",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本"
    },
    "hook": {
     "kr": "장화 한 켤레로 왕까지 닿는 고양이의 꾀.",
@@ -11401,10 +11401,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -11436,9 +11436,9 @@ window.STORE = {
     "cn": "穿靴子的貓"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -11454,34 +11454,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -11500,41 +11500,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "장화 신은 고양이 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "장화 신은 고양이 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Puss in Boots audiobook 4 languages",
-     "4-language audiobook",
+     "Puss in Boots audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "長靴をはいた猫 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "長靴をはいた猫 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "穿靴子的貓 童話 四語有聲書",
-     "四語有聲書",
+     "穿靴子的貓 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "장화 신은 고양이 4개국어 오디오북 | 장화 신은 고양이 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Puss in Boots · 4-Language Multi-Voice Audiobook | Puss in Boots audiobook 4 languages · 4-language audiobook",
-    "jp": "長靴をはいた猫 — 4言語マルチボイス・オーディオブック | 長靴をはいた猫 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "穿靴子的貓 · 四語分角色有聲童話 | 穿靴子的貓 童話 四語有聲書 · 睡前故事"
+    "kr": "장화 신은 고양이 동화 오디오북 | 장화 신은 고양이 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Puss in Boots · Multi-Voice Audiobook | Puss in Boots audiobook · audiobook",
+    "jp": "長靴をはいた猫 — マルチボイス・オーディオブック | 長靴をはいた猫 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "穿靴子的貓 · 分角色有聲童話 | 穿靴子的貓 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 장화 신은 고양이 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — Puss in Boots audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — 長靴をはいた猫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 穿靴子的貓 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 장화 신은 고양이 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book  — Puss in Boots audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — 長靴をはいた猫 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 穿靴子的貓 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-puss-in-boots-kr-card.webp",
@@ -11569,10 +11569,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -11590,16 +11590,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "브레멘 음악대 4개국어 오디오북",
-    "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook",
-    "jp": "ブレーメンの音楽隊 — 4言語マルチボイス・オーディオブック",
-    "cn": "不來梅的音樂家 · 四語分角色有聲童話"
+    "kr": "브레멘 음악대 동화 오디오북",
+    "en": "The Bremen Town Musicians · Multi-Voice Audiobook",
+    "jp": "ブレーメンの音楽隊 — マルチボイス・オーディオブック",
+    "cn": "不來梅的音樂家 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book — in four languages",
-    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言"
+    "kr": "약 15쪽 (15화면) · 6인 배역 · 12장면 · 인쇄용 그림책 18쪽",
+    "en": "Approx. 15 pages (15 screens) · 6 voices · 12 scenes · 18-page printable picture book ",
+    "jp": "約15ページ (15画面) · 6役の声・12場面・印刷用絵本18ページ",
+    "cn": "約15頁 (15畫面) · 6 個角色配音 · 12 個場景 · 18 頁可列印繪本"
    },
    "hook": {
     "kr": "쫓겨난 동물 넷이 노래를 시작한 밤.",
@@ -11644,10 +11644,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -11679,9 +11679,9 @@ window.STORE = {
     "cn": "不來梅的音樂家"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -11697,34 +11697,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -11743,41 +11743,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "브레멘 음악대 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "브레멘 음악대 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The Bremen Town Musicians audiobook 4 languages",
-     "4-language audiobook",
+     "The Bremen Town Musicians audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "ブレーメンの音楽隊 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "ブレーメンの音楽隊 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "不來梅的音樂家 童話 四語有聲書",
-     "四語有聲書",
+     "不來梅的音樂家 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "브레멘 음악대 4개국어 오디오북 | 브레멘 음악대 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "The Bremen Town Musicians · 4-Language Multi-Voice Audiobook | The Bremen Town Musicians audiobook 4 language…",
-    "jp": "ブレーメンの音楽隊 — 4言語マルチボイス・オーディオブック | ブレーメンの音楽隊 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "不來梅的音樂家 · 四語分角色有聲童話 | 不來梅的音樂家 童話 四語有聲書 · 睡前故事"
+    "kr": "브레멘 음악대 동화 오디오북 | 브레멘 음악대 동화 오디오북 · 명작 동화 들려주기",
+    "en": "The Bremen Town Musicians · Multi-Voice Audiobook | The Bremen Town Musicians audiobook",
+    "jp": "ブレーメンの音楽隊 — マルチボイス・オーディオブック | ブレーメンの音楽隊 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "不來梅的音樂家 · 分角色有聲童話 | 不來梅的音樂家 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 한국어·영어·일본어·중국어 — 브레멘 음악대 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 12 scenes · 18-page printable picture book — in four languages — The Bremen Town Musicians audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・12場面・印刷用絵本18ページ — 日本語・英語・韓国語・中国語 — ブレーメンの音楽隊 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 —— 四種語言 — 不來梅的音樂家 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 12장면 · 인쇄용 그림책 18쪽 — 브레멘 음악대 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 12 scenes · 18-page printable picture book  — The Bremen Town Musicians audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・12場面・印刷用絵本18ページ — ブレーメンの音楽隊 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 不來梅的音樂家 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-bremen-musicians-kr-card.webp",
@@ -11812,10 +11812,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -11833,16 +11833,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "벌거벗은 임금님 4개국어 오디오북",
-    "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook",
-    "jp": "裸の王様 — 4言語マルチボイス・オーディオブック",
-    "cn": "皇帝的新裝 · 四語分角色有聲童話"
+    "kr": "벌거벗은 임금님 동화 오디오북",
+    "en": "The Emperor's New Clothes · Multi-Voice Audiobook",
+    "jp": "裸の王様 — マルチボイス・オーディオブック",
+    "cn": "皇帝的新裝 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
-    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
+    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽",
+    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book ",
+    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ",
+    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本"
    },
    "hook": {
     "kr": "보이지 않는 옷을 ‘보인다’고 말하는 순간 아이는 용기를 배웁니다.",
@@ -11887,10 +11887,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -11922,9 +11922,9 @@ window.STORE = {
     "cn": "皇帝的新裝"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -11940,34 +11940,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -11986,41 +11986,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "벌거벗은 임금님 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "벌거벗은 임금님 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "The Emperor's New Clothes audiobook 4 languages",
-     "4-language audiobook",
+     "The Emperor's New Clothes audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "裸の王様 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "裸の王様 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "皇帝的新裝 童話 四語有聲書",
-     "四語有聲書",
+     "皇帝的新裝 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "벌거벗은 임금님 4개국어 오디오북 | 벌거벗은 임금님 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "The Emperor's New Clothes · 4-Language Multi-Voice Audiobook | The Emperor's New Clothes audiobook 4 language…",
-    "jp": "裸の王様 — 4言語マルチボイス・オーディオブック | 裸の王様 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "皇帝的新裝 · 四語分角色有聲童話 | 皇帝的新裝 童話 四語有聲書 · 睡前故事"
+    "kr": "벌거벗은 임금님 동화 오디오북 | 벌거벗은 임금님 동화 오디오북 · 명작 동화 들려주기",
+    "en": "The Emperor's New Clothes · Multi-Voice Audiobook | The Emperor's New Clothes audiobook",
+    "jp": "裸の王様 — マルチボイス・オーディオブック | 裸の王様 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "皇帝的新裝 · 分角色有聲童話 | 皇帝的新裝 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 벌거벗은 임금님 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — The Emperor's New Clothes audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 裸の王様 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 皇帝的新裝 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 벌거벗은 임금님 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book  — The Emperor's New Clothes audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・13場面・印刷用絵本19ページ — 裸の王様 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 皇帝的新裝 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-emperors-new-clothes-kr-card.webp",
@@ -12055,10 +12055,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -12076,16 +12076,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "백설 공주 4개국어 오디오북",
-    "en": "Snow White · 4-Language Multi-Voice Audiobook",
-    "jp": "白雪姫 — 4言語マルチボイス・オーディオブック",
-    "cn": "白雪公主 · 四語分角色有聲童話"
+    "kr": "백설 공주 동화 오디오북",
+    "en": "Snow White · Multi-Voice Audiobook",
+    "jp": "白雪姫 — マルチボイス・オーディオブック",
+    "cn": "白雪公主 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
-    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
+    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽",
+    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book ",
+    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ",
+    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本"
    },
    "hook": {
     "kr": "거울아 거울아, 목소리로 듣는 백설 공주.",
@@ -12130,10 +12130,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -12165,9 +12165,9 @@ window.STORE = {
     "cn": "白雪公主"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -12183,34 +12183,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -12229,41 +12229,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "백설 공주 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "백설 공주 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Snow White audiobook 4 languages",
-     "4-language audiobook",
+     "Snow White audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "白雪姫 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "白雪姫 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "白雪公主 童話 四語有聲書",
-     "四語有聲書",
+     "白雪公主 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "백설 공주 4개국어 오디오북 | 백설 공주 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Snow White · 4-Language Multi-Voice Audiobook | Snow White audiobook 4 languages · 4-language audiobook",
-    "jp": "白雪姫 — 4言語マルチボイス・オーディオブック | 白雪姫 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "白雪公主 · 四語分角色有聲童話 | 白雪公主 童話 四語有聲書 · 睡前故事"
+    "kr": "백설 공주 동화 오디오북 | 백설 공주 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Snow White · Multi-Voice Audiobook | Snow White audiobook · audiobook",
+    "jp": "白雪姫 — マルチボイス・オーディオブック | 白雪姫 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "白雪公主 · 分角色有聲童話 | 白雪公主 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 백설 공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Snow White audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — 白雪姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 白雪公主 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 백설 공주 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book  — Snow White audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・13場面・印刷用絵本19ページ — 白雪姫 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 白雪公主 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-snow-white-kr-card.webp",
@@ -12298,10 +12298,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -12319,16 +12319,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "신데렐라 4개국어 오디오북",
-    "en": "Cinderella · 4-Language Multi-Voice Audiobook",
-    "jp": "シンデレラ — 4言語マルチボイス・オーディオブック",
-    "cn": "灰姑娘 · 四語分角色有聲童話"
+    "kr": "신데렐라 동화 오디오북",
+    "en": "Cinderella · Multi-Voice Audiobook",
+    "jp": "シンデレラ — マルチボイス・オーディオブック",
+    "cn": "灰姑娘 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 17쪽 (17화면) · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 17 pages (17 screens) · 6 voices · 14 scenes · 20-page printable picture book — in four languages",
-    "jp": "約17ページ (17画面) · 6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約17頁 (17畫面) · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
+    "kr": "약 17쪽 (17화면) · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽",
+    "en": "Approx. 17 pages (17 screens) · 6 voices · 14 scenes · 20-page printable picture book ",
+    "jp": "約17ページ (17画面) · 6役の声・14場面・印刷用絵本20ページ",
+    "cn": "約17頁 (17畫面) · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本"
    },
    "hook": {
     "kr": "자정 종이 울리기 전, 아이가 쥐는 건 유리구두가 아니라 ‘나는 소중하다’는 감각.",
@@ -12373,10 +12373,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -12408,9 +12408,9 @@ window.STORE = {
     "cn": "灰姑娘"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -12426,34 +12426,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -12472,41 +12472,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "신데렐라 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "신데렐라 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Cinderella audiobook 4 languages",
-     "4-language audiobook",
+     "Cinderella audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "シンデレラ 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "シンデレラ 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "灰姑娘 童話 四語有聲書",
-     "四語有聲書",
+     "灰姑娘 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "신데렐라 4개국어 오디오북 | 신데렐라 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Cinderella · 4-Language Multi-Voice Audiobook | Cinderella audiobook 4 languages · 4-language audiobook",
-    "jp": "シンデレラ — 4言語マルチボイス・オーディオブック | シンデレラ 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "灰姑娘 · 四語分角色有聲童話 | 灰姑娘 童話 四語有聲書 · 睡前故事"
+    "kr": "신데렐라 동화 오디오북 | 신데렐라 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Cinderella · Multi-Voice Audiobook | Cinderella audiobook · audiobook",
+    "jp": "シンデレラ — マルチボイス・オーディオブック | シンデレラ 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "灰姑娘 · 分角色有聲童話 | 灰姑娘 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 신데렐라 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Cinderella audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — シンデレラ 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 灰姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 신데렐라 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 14 scenes · 20-page printable picture book  — Cinderella audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・14場面・印刷用絵本20ページ — シンデレラ 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 — 灰姑娘 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-cinderella-kr-card.webp",
@@ -12541,10 +12541,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -12562,16 +12562,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "잭과 콩나무 4개국어 오디오북",
-    "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook",
-    "jp": "ジャックと豆の木 — 4言語マルチボイス・オーディオブック",
-    "cn": "傑克與豆莖 · 四語分角色有聲童話"
+    "kr": "잭과 콩나무 동화 오디오북",
+    "en": "Jack and the Beanstalk · Multi-Voice Audiobook",
+    "jp": "ジャックと豆の木 — マルチボイス・オーディオブック",
+    "cn": "傑克與豆莖 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 17쪽 (17화면) · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 17 pages (17 screens) · 6 voices · 14 scenes · 20-page printable picture book — in four languages",
-    "jp": "約17ページ (17画面) · 6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約17頁 (17畫面) · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言"
+    "kr": "약 17쪽 (17화면) · 6인 배역 · 14장면 · 인쇄용 그림책 20쪽",
+    "en": "Approx. 17 pages (17 screens) · 6 voices · 14 scenes · 20-page printable picture book ",
+    "jp": "約17ページ (17画面) · 6役の声・14場面・印刷用絵本20ページ",
+    "cn": "約17頁 (17畫面) · 6 個角色配音 · 14 個場景 · 20 頁可列印繪本"
    },
    "hook": {
     "kr": "콩나무를 타고 올라간 아이의 두근거림을 그대로.",
@@ -12616,10 +12616,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -12651,9 +12651,9 @@ window.STORE = {
     "cn": "傑克與豆莖"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -12669,34 +12669,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -12715,41 +12715,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "잭과 콩나무 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "잭과 콩나무 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Jack and the Beanstalk audiobook 4 languages",
-     "4-language audiobook",
+     "Jack and the Beanstalk audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "ジャックと豆の木 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "ジャックと豆の木 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "傑克與豆莖 童話 四語有聲書",
-     "四語有聲書",
+     "傑克與豆莖 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "잭과 콩나무 4개국어 오디오북 | 잭과 콩나무 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Jack and the Beanstalk · 4-Language Multi-Voice Audiobook | Jack and the Beanstalk audiobook 4 languages · 4-…",
-    "jp": "ジャックと豆の木 — 4言語マルチボイス・オーディオブック | ジャックと豆の木 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "傑克與豆莖 · 四語分角色有聲童話 | 傑克與豆莖 童話 四語有聲書 · 睡前故事"
+    "kr": "잭과 콩나무 동화 오디오북 | 잭과 콩나무 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Jack and the Beanstalk · Multi-Voice Audiobook | Jack and the Beanstalk audiobook · 4-…",
+    "jp": "ジャックと豆の木 — マルチボイス・オーディオブック | ジャックと豆の木 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "傑克與豆莖 · 分角色有聲童話 | 傑克與豆莖 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 한국어·영어·일본어·중국어 — 잭과 콩나무 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 14 scenes · 20-page printable picture book — in four languages — Jack and the Beanstalk audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・14場面・印刷用絵本20ページ — 日本語・英語・韓国語・中国語 — ジャックと豆の木 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 —— 四種語言 — 傑克與豆莖 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 14장면 · 인쇄용 그림책 20쪽 — 잭과 콩나무 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 14 scenes · 20-page printable picture book  — Jack and the Beanstalk audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・14場面・印刷用絵本20ページ — ジャックと豆の木 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 — 傑克與豆莖 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card.webp",
@@ -12783,10 +12783,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -12804,16 +12804,16 @@ window.STORE = {
     "cn"
    ],
    "title": {
-    "kr": "엄지공주 4개국어 오디오북",
-    "en": "Thumbelina · 4-Language Multi-Voice Audiobook",
-    "jp": "おやゆび姫 — 4言語マルチボイス・オーディオブック",
-    "cn": "拇指姑娘 · 四語分角色有聲童話"
+    "kr": "엄지공주 동화 오디오북",
+    "en": "Thumbelina · Multi-Voice Audiobook",
+    "jp": "おやゆび姫 — マルチボイス・オーディオブック",
+    "cn": "拇指姑娘 · 分角色有聲童話"
    },
    "sub": {
-    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어",
-    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book — in four languages",
-    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語",
-    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言"
+    "kr": "약 16쪽 (16화면) · 6인 배역 · 13장면 · 인쇄용 그림책 19쪽",
+    "en": "Approx. 16 pages (16 screens) · 6 voices · 13 scenes · 19-page printable picture book ",
+    "jp": "約16ページ (16画面) · 6役の声・13場面・印刷用絵本19ページ",
+    "cn": "約16頁 (16畫面) · 6 個角色配音 · 13 個場景 · 19 頁可列印繪本"
    },
    "hook": {
     "kr": "손바닥만 한 아이가 세상만 한 용기를 냅니다.",
@@ -12858,10 +12858,10 @@ window.STORE = {
     "cn": "$2.99"
    },
    "price_note": {
-    "kr": "런칭 특가 — 언어 단품 ₩2,900 · 4개국어 통합 ₩4,900",
-    "en": "Launch price — single language $2.99 · all four $4.99",
-    "jp": "発売記念価格 — 4か国語パック ¥500",
-    "cn": "發售特價 — 單語 $2.99 · 四語 $4.99"
+    "kr": "런칭 특가 — ₩2,900",
+    "en": "Launch price — $2.99",
+    "jp": "発売記念価格 — ¥500",
+    "cn": "發售特價 — $2.99"
    },
    "buy": {
     "kr": {
@@ -12893,9 +12893,9 @@ window.STORE = {
     "cn": "拇指姑娘"
    },
    "spec": {
-    "kr": "4개 언어 ZIP + 인쇄용 그림책 PDF",
-    "en": "4 language ZIPs + printable picture-book PDF",
-    "jp": "4言語ZIP ＋ 印刷用絵本PDF",
+    "kr": "오디오 ZIP + 인쇄용 그림책 PDF",
+    "en": "ZIPs + printable picture-book PDF",
+    "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
    "list_price": {
@@ -12911,34 +12911,34 @@ window.STORE = {
    },
    "catKw": {
     "kr": [
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "4-language audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "4か国語 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "四語有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "why": {
-    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 네 언어로, 몇 번이고 다시 듣습니다.",
-    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in four languages, many times over.",
-    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を4言語で何度も聴きます。",
+    "kr": "한 사람이 끝까지 읽는 오디오북은 아이가 금방 지루해합니다. 여기서는 문장마다 그 문장을 말하는 배역의 목소리가 나옵니다. 본문을 탭하면(PC는 마우스를 올리면) 그 줄만 그 목소리로 다시 읽어 줍니다. 그래서 같은 책을 몇 번이고 다시 듣습니다.",
+    "en": "A single narrator loses a child within minutes. Here every line is spoken by the character who says it. Tap a sentence on a phone, or hover it on a PC, and that line is read again in that voice. Which is why the same book gets replayed in many times over.",
+    "jp": "一人が最後まで読むオーディオブックは、子どもがすぐ飽きます。ここでは一行ごとに、その台詞を言う役の声が出ます。本文をタップ（PCはマウスをのせる）すると、その行だけをその声で読み直します。だから同じ本を何度も聴きます。",
     "cn": "一個人從頭讀到尾，孩子很快就膩。這裡每一句都由說這句話的角色來讀。點一下句子（電腦上把滑鼠移上去），那一句就用那個聲音重讀。所以同一本書會用四種語言反覆聽很多遍。"
    },
    "who": {
-    "kr": "잠자리마다 같은 책을 다시 읽어 달라는 아이, 그리고 두 번째 언어를 놀이처럼 들려주고 싶은 부모.",
+    "kr": "잠자리마다 같은 책을 다시 읽어 달라고 조르는 아이와, 그림책처럼 함께 보고 들려주고 싶은 부모.",
     "en": "The child who asks for the same book again at bedtime, and the parent who wants a second language to arrive as play.",
     "jp": "寝る前に同じ本を「もう一回」とせがむ子と、第二言語を遊びとして聞かせたい親。",
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
@@ -12957,41 +12957,41 @@ window.STORE = {
    },
    "kw": {
     "kr": [
-     "엄지공주 동화 4개국어 오디오북",
-     "4개국어 오디오북",
-     "영어 동화 들려주기",
+     "엄지공주 동화 오디오북",
+     "동화 오디오북",
+     "명작 동화 들려주기",
      "잠자리 그림책 PDF"
     ],
     "en": [
-     "Thumbelina audiobook 4 languages",
-     "4-language audiobook",
+     "Thumbelina audiobook",
+     "audiobook",
      "bedtime story for kids",
      "printable picture book"
     ],
     "jp": [
-     "おやゆび姫 童話 4か国語 オーディオブック",
-     "4か国語 オーディオブック",
+     "おやゆび姫 童話 オーディオブック",
+     "オーディオブック",
      "寝かしつけ 絵本",
      "印刷できる絵本"
     ],
     "cn": [
-     "拇指姑娘 童話 四語有聲書",
-     "四語有聲書",
+     "拇指姑娘 童話 有聲書",
+     "有聲書",
      "睡前故事",
      "可列印繪本"
     ]
    },
    "seoTitle": {
-    "kr": "엄지공주 4개국어 오디오북 | 엄지공주 동화 4개국어 오디오북 · 영어 동화 들려주기",
-    "en": "Thumbelina · 4-Language Multi-Voice Audiobook | Thumbelina audiobook 4 languages · 4-language audiobook",
-    "jp": "おやゆび姫 — 4言語マルチボイス・オーディオブック | おやゆび姫 童話 4か国語 オーディオブック · 寝かしつけ 絵本",
-    "cn": "拇指姑娘 · 四語分角色有聲童話 | 拇指姑娘 童話 四語有聲書 · 睡前故事"
+    "kr": "엄지공주 동화 오디오북 | 엄지공주 동화 오디오북 · 명작 동화 들려주기",
+    "en": "Thumbelina · Multi-Voice Audiobook | Thumbelina audiobook · audiobook",
+    "jp": "おやゆび姫 — マルチボイス・オーディオブック | おやゆび姫 童話 オーディオブック · 寝かしつけ 絵本",
+    "cn": "拇指姑娘 · 分角色有聲童話 | 拇指姑娘 童話 有聲書 · 睡前故事"
    },
    "seoDesc": {
-    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 한국어·영어·일본어·중국어 — 엄지공주 동화 4개국어 오디오북 · 4개국어 오디오북 · 영어 동화 들려주기. KORENART PRESS.",
-    "en": "6 voices · 13 scenes · 19-page printable picture book — in four languages — Thumbelina audiobook 4 languages · 4-language audiobook · bedtime story for kids. KORENART PRESS.",
-    "jp": "6役の声・13場面・印刷用絵本19ページ — 日本語・英語・韓国語・中国語 — おやゆび姫 童話 4か国語 オーディオブック · 4か国語 オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
-    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 —— 四種語言 — 拇指姑娘 童話 四語有聲書 · 四語有聲書 · 睡前故事. KORENART PRESS."
+    "kr": "6인 배역 · 13장면 · 인쇄용 그림책 19쪽 — 엄지공주 동화 오디오북 · 동화 오디오북 · 명작 동화 들려주기. KORENART PRESS.",
+    "en": "6 voices · 13 scenes · 19-page printable picture book  — Thumbelina audiobook · audiobook · bedtime story for kids. KORENART PRESS.",
+    "jp": "6役の声・13場面・印刷用絵本19ページ — おやゆび姫 童話 オーディオブック · オーディオブック · 寝かしつけ 絵本. KORENART PRESS.",
+    "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 拇指姑娘 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/fairy-thumbelina-kr-card.webp",
@@ -13026,10 +13026,10 @@ window.STORE = {
     ]
    },
    "catLabel": {
-    "kr": "4개국어 명작 동화",
-    "en": "4-Language Fairy Tales",
-    "jp": "4か国語 名作童話",
-    "cn": "四語經典童話"
+    "kr": "명작 동화",
+    "en": "Fairy Tales",
+    "jp": "名作童話",
+    "cn": "經典童話"
    },
    "tabs": [
     "deal",
@@ -15083,10 +15083,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -15324,10 +15324,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -15836,10 +15836,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -16321,10 +16321,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -16564,10 +16564,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -16807,10 +16807,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -17048,10 +17048,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -17292,10 +17292,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -17795,10 +17795,10 @@ window.STORE = {
     "cn": []
    },
    "why": {
-    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB, 네 개 언어로 출간했습니다.",
+    "kr": "검색창에 가장 많이 올라오는 주제 12권을 같은 형식으로 만들었습니다. 장면 → Before/After 표 → 원리 → 그대로 쓰는 문장·수식 → 주의 → 한 줄 규칙, 그리고 부록 5종(한 줄 규칙·30일 캘린더·템플릿·체크리스트·참고 문헌). A4 PDF와 모바일 최적화 EPUB으로 출간했습니다.",
     "en": "Twelve of the most-searched topics, built in one format: a scene, a Before/After table, the mechanism, lines or formulas you can paste as-is, the common pitfall, and a one-line rule — plus five appendices (one-line rules, 30-day calendar, templates, checklist, references). A4 PDF and mobile-optimised EPUB in four languages.",
-    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUB、4か国語で刊行しています。",
-    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB，四種語言出版。"
+    "jp": "検索上位のテーマ12冊を同じ形式で作りました。場面 → Before/After表 → 原理 → そのまま使える文・式 → 注意 → 一行ルール、そして付録5種（一行ルール・30日カレンダー・テンプレート・チェックリスト・参考文献）。A4 PDFとスマホ最適化EPUBで刊行しています。",
+    "cn": "把搜尋量最高的 12 個主題做成同一套格式：場景 → Before/After 對照表 → 原理 → 可直接套用的句子與公式 → 注意事項 → 一行規則，另有 5 個附錄（一行規則·30 天日曆·模板·清單·參考資料）。A4 PDF 與手機最佳化 EPUB 出版。"
    },
    "who": {
     "kr": "AI로 부업을 시작하려는 직장인, 검진표 숫자가 궁금한 중장년, 월급을 나눠 굴리고 싶은 사회초년생, 부모님 병원을 혼자 챙기는 자녀.",
@@ -18204,10 +18204,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -18450,10 +18450,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -18696,10 +18696,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -18944,10 +18944,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -19191,10 +19191,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -19438,10 +19438,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -19950,10 +19950,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -20198,10 +20198,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -20444,10 +20444,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩1,900",
-    "en": "$1.99",
-    "jp": "¥290",
-    "cn": "NT$59"
+    "kr": "₩2,900",
+    "en": "$2.99",
+    "jp": "¥300",
+    "cn": "NT$89"
    },
    "buy": {
     "kr": {
@@ -21012,9 +21012,9 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어판으로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
     "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
-    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語版で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
     "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
    },
    "who": {
@@ -21150,7 +21150,7 @@ window.STORE = {
      "프롬프트 15개 전문 + Before/After 표",
      "되묻기 3회·템플릿 3칸 등 요청의 구조",
      "7일 적용 캘린더와 점검 체크리스트",
-     "A4 PDF 37쪽 + EPUB · 4개국어(한국어·영어·일본어·중국어)"
+     "A4 PDF 37쪽 + EPUB · 한국어판"
     ],
     "en": [
      "Fifteen full prompts with Before/After tables",
@@ -21162,7 +21162,7 @@ window.STORE = {
      "プロンプト15個の全文とBefore/After表",
      "問い返し3回・テンプレート3欄という依頼の構造",
      "7日間カレンダーとチェックリスト",
-     "A4 PDF 37ページ ＋ EPUB ・4か国語"
+     "A4 PDF 37ページ ＋ EPUB ・日本語版"
     ],
     "cn": [
      "15個提示詞全文與Before/After表",
@@ -21255,9 +21255,9 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어판으로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
     "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
-    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語版で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
     "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
    },
    "who": {
@@ -21498,9 +21498,9 @@ window.STORE = {
     ]
    },
    "why": {
-    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어·영어·일본어·중국어 네 언어로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
+    "kr": "무료판이라고 줄이지 않았습니다. 유료 본품과 같은 편집·검증 기준으로 만들었고, 여기 적은 A4 쪽수와 도구 수는 실제 파일을 세어 적은 값입니다. 한국어판으로 준비했고, 인터넷 없이 열립니다. 마음에 들면 각 무료판 마지막 장에 적어 둔 유료 본품으로 이어가면 됩니다.",
     "en": "Nothing was cut because it is free. These samples were built and checked to the same standard as the paid titles, and every page count and tool count here was measured in the actual file. Four languages, and they open with no connection. If one earns it, its last page points to the paid edition.",
-    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語・英語・韓国語・中国語の4言語で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
+    "jp": "無料だから削った、ということはありません。有料の本と同じ編集・検証の基準で作り、ここに書いたA4ページ数とツール数は実際のファイルを数えた値です。日本語版で、通信なしで開けます。気に入ったら、各無料版の最後のページに書いた有料版へどうぞ。",
     "cn": "因為是免費版，所以沒有刪減。它和有料商品用的是同一套編輯與驗證標準，這裡寫的 A4 頁數和工具數都是把實際檔案數出來的。四種語言，斷網也能開啟。用得順手，就接著看每份免費版最後一頁寫的有料版。"
    },
    "who": {

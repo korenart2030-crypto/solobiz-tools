@@ -46,7 +46,7 @@ body.fs-s{--fs:15.5px}body.fs-m{--fs:17px}body.fs-l{--fs:19.5px}
 .topbar .grp{display:flex;gap:.22em}
 @media(max-width:430px){.topbar .brand small{display:none}}
 main{padding:0}
-.page{display:none;padding:1.15em .95em 2.8em;touch-action:pan-y;scroll-margin-top:62px}
+.page{display:none;padding:1.15em .95em 2.8em;touch-action:manipulation;scroll-margin-top:62px}
 .page.active{display:block}
 .chnum{font-family:'SansKR','Noto Sans KR',sans-serif;font-size:.72em;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-bottom:.3em}
 .chnum span{letter-spacing:.02em;color:var(--muted);font-weight:700}
@@ -239,9 +239,9 @@ body.mz-figzoom{overflow:hidden}
 #mz-figzoom .mz-figzoom__x{position:absolute;top:8px;right:10px;font-size:15px;font-weight:900;color:#33404E;background:#EEF2F8;border-radius:999px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;line-height:1}
 @media (max-width:640px){#mz-figzoom{padding:6px}#mz-figzoom .mz-figzoom__card{padding:30px 4px 36px;border-radius:12px;max-height:97vh}#mz-figzoom svg{max-height:84vh}}
 </style>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261222a">
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261222mf1">
 <style id="ux-tlogo-css">/* 2026-12-21 서브 페이지 왼쪽 상단 로고 — 메인·상세 페이지 .brand 와 같은 톤 (모바일 상단바 28px 슬림 유지) */.ux-tlogo{display:inline-flex;align-items:center;gap:5px;flex:none;height:24px;padding:0 9px 0 2px;border-radius:8px;background:linear-gradient(180deg,#FFF9EC,#F3E3BD);border:1.5px solid #D9A94A;color:#15170F!important;text-decoration:none!important;line-height:1;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.22);vertical-align:middle;box-sizing:border-box}.ux-tlogo:hover{filter:brightness(1.03)}.ux-tlogo__mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#15170F;color:#F0C05A;font:900 10px/1 Inter,Pretendard,-apple-system,sans-serif;letter-spacing:-.02em}.ux-tlogo__tx{display:inline-flex;align-items:baseline;gap:3px;color:#15170F;font:900 11.5px/1 Inter,Pretendard,-apple-system,sans-serif;letter-spacing:-.01em}.ux-tlogo__tx small{font-size:10px;font-weight:800;color:#8A5A12}.ux-tlogo-bar{max-width:920px;margin:8px auto 0;padding:0 12px}@media(max-width:430px){.ux-tlogo{height:22px;padding:0 6px 0 1px;gap:4px;border-radius:6px}.ux-tlogo__mark{width:18px;height:18px;font-size:9px;border-radius:4px}.ux-tlogo__tx{font-size:10.5px}.ux-tlogo__tx small{font-size:9px}}</style>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/sub-modal.css?v=20261222b">
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/sub-modal.css?v=20261222mf1">
 <link rel="stylesheet" href="https://korenart.kr/store/assets/css/fortune-card.css?v=20261221b">
 <script>(function(){try{var m=JSON.parse(localStorage.getItem("korenart_member_v1")||"null");var f=m&&(m.ad_free===true||(m.ad_free!==false&&m.ad_free_until&&Date.parse(m.ad_free_until)>Date.now()));if(f||localStorage.getItem("korenart_unlock_v1")==="1")document.documentElement.classList.add("fc-paid");}catch(e){}})();</script>
 <script async src="https://s.skimresources.com/js/315218X1804084.skimlinks.js"></script>
@@ -254,7 +254,6 @@ body.mz-figzoom{overflow:hidden}
   <button class="tbtn" id="menu" aria-label="목차">☰ 목차</button>
   <div class="brand">2027 생활법률·내용증명·소액소송 실전 키트<small>코렌아트 프레스 · 2026년 12월 19일 현행 법령 기준 · 도표·도해 216개</small></div>
   <div class="grp">
-    <button class="tbtn" id="fs-s">S</button><button class="tbtn" id="fs-m">M</button><button class="tbtn on" id="fs-l">L</button>
     <button class="tbtn" id="dark" aria-label="다크 모드">☾</button>
   </div>
 </div>
@@ -995,7 +994,7 @@ body.mz-figzoom{overflow:hidden}
 <div class="chk" data-ckgroup="ch18"><div class="chk-h"><span>✓</span>강제집행 준비 체크 10<em class="chk-count"></em></div><ul><li><label><input type="checkbox" data-ck="ch18-1"><span>집행권원(확정판결·확정 지급명령·이행권고결정·조정조서·공정증서·배상명령)이 있다</span></label></li><li><label><input type="checkbox" data-ck="ch18-2"><span>확정판결·조정조서면 확정증명원과 집행문을 받았다(지급명령·이행권고는 정본만)</span></label></li><li><label><input type="checkbox" data-ck="ch18-3"><span>판결이 확정되었는지 확인했다 — 가집행선고부로는 재산명시 불가</span></label></li><li><label><input type="checkbox" data-ck="ch18-4"><span>채무자의 주소(보통재판적)를 확인했다</span></label></li><li><label><input type="checkbox" data-ck="ch18-5"><span>재산명시·재산조회 신청을 준비했다(인지 900원·송달료 5회분)</span></label></li><li><label><input type="checkbox" data-ck="ch18-6"><span>압류할 재산을 하나 이상 특정했다(은행 계좌·급여·부동산·차량·매출채권)</span></label></li><li><label><input type="checkbox" data-ck="ch18-7"><span>예금 250만 원·급여 월 250만 원·퇴직금 1/2 압류 금지를 알고 있다</span></label></li><li><label><input type="checkbox" data-ck="ch18-8"><span>채권압류·추심명령 인지 3,600원과 송달료 33,840원(은행 1곳)을 준비했다</span></label></li><li><label><input type="checkbox" data-ck="ch18-9"><span>부동산이면 강제경매 인지 4,500원과 예납금 200~300만 원을 준비했다</span></label></li><li><label><input type="checkbox" data-ck="ch18-10"><span>채무불이행자명부 등재 시점(지급명령은 확정일부터 6개월 경과 후)을 확인했다</span></label></li></ul><div class="chk-note">집행권원이 있어도 상대가 자발적으로 갚지 않으면 채권자가 신청해야 합니다. 법원이 알아서 찾아 주지 않습니다.</div></div>
 <div class="chk" data-ckgroup="ch18-2"><div class="chk-h"><span>✓</span>재산명시 신청 전 체크 6<em class="chk-count"></em></div><ul><li><label><input type="checkbox" data-ck="ch18-2-1"><span>판결·지급명령이 확정되었다(가집행선고부 판결로는 신청 불가)</span></label></li><li><label><input type="checkbox" data-ck="ch18-2-2"><span>채무자의 보통재판적 관할 법원을 확인했다</span></label></li><li><label><input type="checkbox" data-ck="ch18-2-3"><span>신청서에 채무자의 성명·주민등록번호·주소를 적었다</span></label></li><li><label><input type="checkbox" data-ck="ch18-2-4"><span>인지 1,000원(전자 900원)과 송달료 5회분을 준비했다</span></label></li><li><label><input type="checkbox" data-ck="ch18-2-5"><span>불출석 시 20일 이내 감치가 가능하다는 것을 안다</span></label></li><li><label><input type="checkbox" data-ck="ch18-2-6"><span>재산조회 신청 요건(불응·주소 불명)을 확인했다</span></label></li></ul></div>
 <div class="calc"><div class="calc-h"><span>계산 18-1</span>예금 500만 원 압류 — 실제 회수</div><div class="calcrow"><span class="cl">은행 확인 잔액</span><span class="cv">5,000,000원</span></div><div class="calcrow"><span class="cl">압류 금지 (개인별 250만 원)</span><span class="cv">−2,500,000원</span></div><div class="calcrow"><span class="cl">압류 가능 금액</span><span class="cv">2,500,000원</span></div><div class="calcrow total"><span class="cl">잔액이 250만 원 이하면 회수는 0원</span><span class="cv">2,500,000원</span></div><div class="calc-note">압류 명령이 들어가도 은행이 압류 금지 금액을 빼고 지급합니다. 잔액이 적으면 실제 회수는 0원일 수 있습니다.</div></div>
-<div class="calc"><div class="calc-h"><span>계산 18-2</span>급여 압류 — 월 급여별 압류 가능액 (2026. 2. 1.부터)</div><div class="calcrow"><span class="cl">월 300만 원 — 1/2 150만 < 250만 → 250만 보호</span><span class="cv">50만 원 압류</span></div><div class="calcrow"><span class="cl">월 500만 원 — 1/2 250만 → 250만 보호</span><span class="cv">250만 원 압류</span></div><div class="calcrow"><span class="cl">월 600만 원 — 최고금액 300만 보호</span><span class="cv">300만 원 압류</span></div><div class="calcrow"><span class="cl">월 800만 원 — 300만 + (400만−300만)×1/2 = 350만 보호</span><span class="cv">450만 원 압류</span></div><div class="calc-note">급여는 1/2을 압류할 수 없고(제246조 제1항 제4호), 그 1/2이 월 250만 원에 못 미치면 월 250만 원까지 보호합니다. 고액은 시행령 제4조(월 300만 원 + 초과분의 1/2)로 계산합니다.</div></div>
+<div class="calc"><div class="calc-h"><span>계산 18-2</span>급여 압류 — 월 급여별 압류 가능액 (2026. 2. 1.부터)</div><div class="calcrow"><span class="cl">월 300만 원 — 1/2 150만 &lt; 250만 → 250만 보호</span><span class="cv">50만 원 압류</span></div><div class="calcrow"><span class="cl">월 500만 원 — 1/2 250만 → 250만 보호</span><span class="cv">250만 원 압류</span></div><div class="calcrow"><span class="cl">월 600만 원 — 최고금액 300만 보호</span><span class="cv">300만 원 압류</span></div><div class="calcrow"><span class="cl">월 800만 원 — 300만 + (400만−300만)×1/2 = 350만 보호</span><span class="cv">450만 원 압류</span></div><div class="calc-note">급여는 1/2을 압류할 수 없고(제246조 제1항 제4호), 그 1/2이 월 250만 원에 못 미치면 월 250만 원까지 보호합니다. 고액은 시행령 제4조(월 300만 원 + 초과분의 1/2)로 계산합니다.</div></div>
 <div class="calc"><div class="calc-h"><span>계산 18-3</span>채권압류·추심명령 — 은행 1곳 (전자)</div><div class="calcrow"><span class="cl">압류명령 인지 2,000 × 0.9</span><span class="cv">1,800원</span></div><div class="calcrow"><span class="cl">추심명령 인지 2,000 × 0.9</span><span class="cv">1,800원</span></div><div class="calcrow"><span class="cl">송달료 (2회 × 5,640 × 3인 — 채권자·채무자·은행)</span><span class="cv">33,840원</span></div><div class="calcrow total"><span class="cl">예금 압류·추심 신청 비용</span><span class="cv">37,440원</span></div><div class="calc-note">제3채무자가 여러 곳이면 그 수만큼 송달료가 듭니다. 은행 1곳당 33,840원으로 계산하십시오.</div></div>
 <div class="pagefoot"><span>판결 후 강제집행 — 재산명시·통장압류·경매</span><span>24 / 31</span></div>
 </section>
@@ -1206,7 +1205,7 @@ body.mz-figzoom{overflow:hidden}
  var st={fs:'l',dark:false,idx:0,fsu:0};
  try{ var raw=localStorage.getItem(KEY); if(raw){ var __sv=JSON.parse(raw)||{}; Object.assign(st,__sv); if(!__sv.fsu){ st.fs='l'; } } }catch(e){}
  function save(){try{localStorage.setItem(KEY,JSON.stringify({fs:st.fs,dark:st.dark,idx:st.idx,fsu:st.fsu?1:0}));}catch(e){}}
- function applyFs(){body.classList.remove('fs-s','fs-m','fs-l');body.classList.add('fs-'+st.fs);
+ function applyFs(){ st.fs='l'; body.classList.remove('fs-s','fs-m','fs-l');body.classList.add('fs-'+st.fs);
    ['s','m','l'].forEach(function(k){var b=document.getElementById('fs-'+k);if(b){b.classList.toggle('on',k===st.fs);}});}
  function applyDark(){body.classList.toggle('dark',!!st.dark);var d=document.getElementById('dark');if(d)d.classList.toggle('on',!!st.dark);}
  function show(i,scroll,sethash){
@@ -1225,7 +1224,7 @@ body.mz-figzoom{overflow:hidden}
    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1100);}
  function openToc(v){toc.classList.toggle('open',v);scrim.classList.toggle('show',v);}
  applyFs();applyDark();
- ['s','m','l'].forEach(function(k){document.getElementById('fs-'+k).onclick=function(){st.fs=k;st.fsu=1;applyFs();save();};});
+ 
  document.getElementById('dark').onclick=function(){st.dark=!st.dark;applyDark();save();toast(st.dark?'다크 모드':'라이트 모드');};
  document.getElementById('menu').onclick=function(){openToc(true);};
  document.getElementById('toc2').onclick=function(){openToc(true);};
@@ -1385,10 +1384,10 @@ body.mz-figzoom{overflow:hidden}
 })();
 </script>
 </div>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261221h" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261222a" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261221h" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261222mf1" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261220o" defer></script>
 <script src="https://korenart.kr/store/assets/js/member-config.js?v=20261220o" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261221k" defer></script>
-<script src="https://korenart.kr/store/assets/js/member.js?v=20261221q" defer></script>
-<script src="https://korenart.kr/store/assets/js/sub-modal.js?v=20261222f" defer></script>
+<script src="https://korenart.kr/store/assets/js/member.js?v=20261222mf1" defer></script>
+<script src="https://korenart.kr/store/assets/js/sub-modal.js?v=20261222mf1" defer></script>
 <script src="https://korenart.kr/store/assets/js/fortune-card.js?v=20261221b" defer></script>
 </body></html>

@@ -725,3 +725,17 @@ body .botbar > *{white-space:nowrap}
 @media (max-width:900px){
   body:has(.botbar) .mz-top{bottom:84px !important}
 }
+
+
+/* ============================================================
+   2026-12-22 — 책 리더 슬림화 (전 책 L 고정 · ☰ 목차 · 🖨 인쇄는 S/M/L 자리 · 별도 인쇄/로그인 줄 제거)
+   ============================================================ */
+html.mz-reader .topbar .brand{display:none !important}
+html.mz-reader #km-nav{display:none !important}
+html.mz-reader .topbar{flex-wrap:nowrap !important;gap:.28em !important}
+html.mz-reader .topbar .tbtn#menu{font-size:.72em !important;padding:.26em .5em !important;font-weight:800 !important}
+html.mz-reader .topbar .grp{flex:none;display:flex;align-items:center;gap:.22em}
+html.mz-reader .topbar .grp button.mz-printbtn{height:22px;padding:0 .5em;border-radius:6px;font-size:.66em;font-weight:800;line-height:1;gap:3px;margin:0;background:rgba(255,255,255,.13);border:none;color:#F7F2E4;flex:none}
+html.mz-reader .topbar .grp button.mz-printbtn .mz-printbtn__i{font-size:.95em}
+html.mz-reader .topbar .grp button.mz-printbtn:hover{background:rgba(255,255,255,.24)}
+html.mz-reader .topbar a.mz-homebtn{height:22px;padding:0 .55em;font-size:.66em;margin:0;display:inline-flex;align-items:center}

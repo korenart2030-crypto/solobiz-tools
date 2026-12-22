@@ -8,7 +8,7 @@
   var L = {
     ko: { all: "전체", cert: "🎓 자격증·공무원", lang: "🎧 어학·취업", ebook: "📘 돈·재테크·전자책",
           kit: "🛠 실무 웹툴·키트", life: "🐾 생활·반려동물·건강", hobby: "🎴 취미·마인드스포츠",
-          fairy: "🧒 4개국어 동화·오디오북",
+          fairy: "🧒 명작 동화·오디오북",
           free: "🎁 무료 체험판", passes: "💎 월·연간 구독",
           aria: "상품 대분류" },
     en: { all: "All", cert: "🎓 Exam prep + Practice Test", lang: "🎧 Language & jobs", ebook: "📘 Money · investing · e-books",

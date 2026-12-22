@@ -2844,6 +2844,8 @@
       return;
     }
     renderMemberPage();
+    /* 2026-12-22 — 상단 마스터 프레임 '로그인' 으로 들어오면 이메일 로그인 모달을 바로 연다 (?open=find) */
+    if (sp.get("open") === "find" && !isLoggedIn()) { try { setTimeout(function () { openModal("find", { lang: state.memberLang || htmlLang(), email: sp.get("email") || "" }); }, 60); } catch (e) {} }
   }
 
   /* ------------------------------------------------ delegated clicks */

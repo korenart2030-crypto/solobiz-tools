@@ -33,8 +33,8 @@
       more: "이 분류 전체 보기 →",
       lead: "분류별로 골라 담았습니다 — 각 분류의 최신 12종까지 먼저 보여 드립니다. 맨 아래 버튼을 누르면 그 분류 전체로 넘어갑니다.",
       note: "최신 {shown}종 먼저 · 전체 {total}종",
-      tabsMore: "더보기 ▼", tabsLess: "접기 ▲",
-      tabsMoreAria: "분류 더보기", tabsLessAria: "분류 접기"
+      tabsMore: "서적 분류 더보기 ▼", tabsLess: "접기 ▲",
+      tabsMoreAria: "서적 분류 더보기", tabsLessAria: "서적 분류 접기"
     },
     en: {
       tabs: { all: "All", deal: "🔥 Deals & starters (from $0.99)", cert: "Exam prep",
@@ -50,8 +50,8 @@
       more: "See all in this category →",
       lead: "Picked by category — each section shows the first 12 titles. Tap the button at the bottom of a section to open the full category.",
       note: "First {shown} shown · {total} in all",
-      tabsMore: "More ▼", tabsLess: "Less ▲",
-      tabsMoreAria: "More categories", tabsLessAria: "Collapse categories"
+      tabsMore: "More book categories ▼", tabsLess: "Less ▲",
+      tabsMoreAria: "More book categories", tabsLessAria: "Collapse categories"
     },
     ja: {
       tabs: { all: "すべて", deal: "🔥 特価・入門(¥200〜)", cert: "資格・試験", money: "お金・税金・法律",
@@ -66,8 +66,8 @@
       more: "この分類をすべて見る →",
       lead: "分類ごとに並べました — 各分類の最新12点までを先に表示しています。下のボタンでその分類の全商品へ。",
       note: "最新 {shown}点を表示 · 全{total}点",
-      tabsMore: "すべて ▼", tabsLess: "閉じる ▲",
-      tabsMoreAria: "カテゴリを広げる", tabsLessAria: "カテゴリを閉じる"
+      tabsMore: "書籍分類一覧 ▼", tabsLess: "閉じる ▲",
+      tabsMoreAria: "書籍分類を広げる", tabsLessAria: "書籍分類を閉じる"
     },
     zh: {
       tabs: { all: "全部", deal: "🔥 特價·入門(¥200起)", cert: "資格·考試", money: "理財·稅務·法律",
@@ -82,8 +82,8 @@
       more: "查看此分類全部 →",
       lead: "按分類為您整理 — 每類先顯示最新 12 件，按下方按鈕即可看該分類全部。",
       note: "先顯示 {shown} 件 · 共 {total} 件",
-      tabsMore: "展開 ▼", tabsLess: "收合 ▲",
-      tabsMoreAria: "展開分類", tabsLessAria: "收合分類"
+      tabsMore: "更多書籍分類 ▼", tabsLess: "收合 ▲",
+      tabsMoreAria: "展開書籍分類", tabsLessAria: "收合書籍分類"
     }
   };
 
@@ -229,7 +229,7 @@
         return '<button type="button" class="mtab" role="tab" data-tab="' + k + '" aria-selected="' +
           (cur === k ? "true" : "false") + '">' + T.tabs[k] + "<em>" + counts[k] + "</em></button>";
       }).join("");
-      var tgLabel = (T && T.tabsMore) || "더보기 ▼";
+      var tgLabel = (T && T.tabsMore) || "서적 분류 더보기 ▼";
       html += '<button type="button" class="mtabs__toggle" data-mtabs-toggle="1" aria-expanded="false" aria-controls="maintabs">' + tgLabel + '</button>';
       nav.innerHTML = html;
       var tg = nav.querySelector(".mtabs__toggle");
@@ -244,8 +244,8 @@
       if (!toggle) return;
       if (isNarrow()) {
         toggle.style.display = "";
-        toggle.textContent = tabsExpanded ? ((T && T.tabsLess) || "접기 ▲") : ((T && T.tabsMore) || "더보기 ▼");
-        toggle.setAttribute("aria-label", tabsExpanded ? ((T && T.tabsLessAria) || "분류 접기") : ((T && T.tabsMoreAria) || "분류 더보기"));
+        toggle.textContent = tabsExpanded ? ((T && T.tabsLess) || "접기 ▲") : ((T && T.tabsMore) || "서적 분류 더보기 ▼");
+        toggle.setAttribute("aria-label", tabsExpanded ? ((T && T.tabsLessAria) || "서적 분류 접기") : ((T && T.tabsMoreAria) || "서적 분류 더보기"));
         toggle.setAttribute("aria-expanded", tabsExpanded ? "true" : "false");
       } else {
         toggle.style.display = "none";

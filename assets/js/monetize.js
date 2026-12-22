@@ -395,7 +395,10 @@
     ".mz-freead--triple .mz-pickle__t{font-size:13px}",
     ".mz-freead--triple .mz-aff__h{font-size:12px}",
     /* 무료 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
-    ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:7px 12px 8px;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.45}",
+    ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:4px 10px 5px !important;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.25 !important;white-space:nowrap;overflow:hidden}",
+    ".mz-progress__msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none !important;width:100%;margin:0 !important;font-size:11.8px !important;line-height:1.3 !important}",
+    ".mz-progress .mz-progress__now{display:none !important}",
+    ".mz-progress .mz-progress__track{position:absolute;left:0;right:0;bottom:0;max-width:none !important;height:3px !important;margin:0 !important;border-radius:0 !important}",
     ".mz-progress__msg{max-width:820px;margin:0 auto 5px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}",
     ".mz-progress button.mz-progress__open{display:inline;background:none;border:none;padding:0;margin:0;color:#C2410C !important;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer}",
     ".mz-progress__track{position:relative;max-width:820px;height:7px;margin:0 auto;border-radius:999px;background:#EADFC4;overflow:hidden}",
@@ -2613,10 +2616,10 @@
 
   /* ---------- 5a. 무료 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
   var PROGRESS_TXT = {
-    ko: { pre: "📖 전체 {N}장 중 앞 {K}장(약 {P}%) 무료 미리보기 중 · 나머지 {R}%는 ", open: "광고 없이 열기 →", now: "지금 {C}/{N}장 · 전체의 {Q}%" },
-    en: { pre: "📖 Free preview: pages 1–{K} of {N} (about {P}%) · Open the remaining {R}% ", open: "ad-free →", now: "Now page {C}/{N} · {Q}% of the book" },
-    ja: { pre: "📖 全{N}章のうち先頭{K}章（約{P}%）無料プレビュー中 · 残り{R}%は", open: "広告なしで読む →", now: "現在 {C}/{N}章 · 全体の {Q}%" },
-    zh: { pre: "📖 全{N}章中前{K}章（約{P}%）免費試閱 · 其餘{R}%", open: "無廣告閱讀 →", now: "目前 {C}/{N}章 · 全書的 {Q}%" }
+    ko: { pre: "📖 앞 {P}% 무료 · 나머지 {R}%는 ", open: "광고 없이 열기 →", now: "지금 {C}/{N}장 · 전체의 {Q}%" },
+    en: { pre: "📖 {P}% free · Read the rest {R}% ", open: "ad-free →", now: "Now page {C}/{N} · {Q}% of the book" },
+    ja: { pre: "📖 先頭{P}%無料 · 残り{R}%は", open: "広告なしで読む →", now: "現在 {C}/{N}章 · 全体の {Q}%" },
+    zh: { pre: "📖 前{P}%免費 · 其餘{R}%", open: "無廣告閱讀 →", now: "目前 {C}/{N}章 · 全書的 {Q}%" }
   };
   function mountProgress(total, limit, getCur) {
     if (C.page !== "read" || C.free) return;
@@ -3998,7 +4001,12 @@
     btn.innerHTML = '<span class="mz-printbtn__i" aria-hidden="true">🖨️</span><span class="mz-printbtn__t"></span>';
     btn.querySelector(".mz-printbtn__t").textContent = T.btn;
     btn.addEventListener("click", function (e) { e.preventDefault(); openPrintModal(); });
-    host.appendChild(btn);
+    /* 2026-12-22 — 리더 슬림화: S/M/L 글씨 크기 버튼이 있던 .grp 자리에 🖨 인쇄 버튼 배치, 별도 인쇄 줄 없음 */
+    var grp = host.querySelector ? host.querySelector(".grp") : null;
+    if (grp) {
+      var dk = grp.querySelector("#dark");
+      if (dk) grp.insertBefore(btn, dk); else grp.appendChild(btn);
+    } else host.appendChild(btn);
     document.documentElement.classList.add("mz-reader", "mz-kind-" + kind);
   }
 

@@ -22,7 +22,7 @@
   var INTEREST_LABEL = {
     kit: '실무 키트 (계산기·계약·세금)',
     book: '전자책 (돈·건강·글쓰기)',
-    tale: '동화·회화 (4개국어)'
+    tale: '동화·회화'
   };
 
   // Korean product labels for the internal lead sheet (keyed by ZIP stem).
@@ -109,10 +109,10 @@
       zh: {"t": "一人公司計算器·自由職業報價 5 件套", "s": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。", "w": "原價 $9.99", "n": "$3.99", "d": "60", "u": "https://korenart.kr/store/p/zh/bizcalc-kit.html", "b": "https://litt.ly/solobiztools/sale/fXUbadh"},
     },
     'Free-Three-Little-Pigs': {
-      ko: {"t": "영어 동화 아기 돼지 삼형제 — 4개국어 오디오북", "s": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽 — 한국어·영어·일본어·중국어", "w": "정가 ₩5,500~", "n": "₩2,900~", "d": "47", "u": "https://korenart.kr/store/p/ko/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
-      en: {"t": "The Three Little Pigs — 4-Language Bedtime Story Audiobook", "s": "5 voices · 9 scenes · 14-page printable picture book — in four languages", "w": "List $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/en/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
-      ja: {"t": "英語の童話 三匹のこぶた — 4か国語オーディオブック", "s": "5役の声・9場面・印刷用絵本14ページ — 日本語・英語・韓国語・中国語", "w": "定価 ¥990", "n": "¥500", "d": "49", "u": "https://korenart.kr/store/p/ja/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
-      zh: {"t": "英語童話 三隻小豬 — 四語有聲繪本", "s": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 —— 四種語言", "w": "原價 $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/zh/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      ko: {"t": "아기 돼지 삼형제 — 동화 오디오북", "s": "5인 배역 · 9장면 · 인쇄용 그림책 14쪽", "w": "정가 ₩5,500~", "n": "₩2,900~", "d": "47", "u": "https://korenart.kr/store/p/ko/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      en: {"t": "The Three Little Pigs — Bedtime Story Audiobook", "s": "5 voices · 9 scenes · 14-page printable picture book ", "w": "List $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/en/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      ja: {"t": "三匹のこぶた — オーディオブック", "s": "5役の声・9場面・印刷用絵本14ページ", "w": "定価 ¥990", "n": "¥500", "d": "49", "u": "https://korenart.kr/store/p/ja/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
+      zh: {"t": "三隻小豬 — 有聲繪本", "s": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本", "w": "原價 $7.99", "n": "$2.99", "d": "63", "u": "https://korenart.kr/store/p/zh/fairy-three-little-pigs.html", "b": "https://litt.ly/solobiztools/sale/JqJLYYt"},
     },
     'Free-Money-Leak-Kit': {
       ko: {"t": "구독료 절약·고정비 점검 10분 계산기", "s": "잊고 있던 구독료를 찾아내고, 끊으면 1년에 얼마가 남는지 계산합니다.", "w": "정가 ₩7,900", "n": "₩2,900", "d": "63", "u": "https://korenart.kr/store/p/ko/subscription-cut-kit.html", "b": "https://litt.ly/solobiztools/sale/tsxEWBL"},
@@ -257,10 +257,10 @@
       zh: '離線 HTML 工具＋PDF 提示詞表·手機/電腦通用·永久儲存'
     },
     tale: {
-      ko: '4개국어 오디오(MP3) + 인쇄용 그림책 PDF · 11편 전집으로 이어집니다',
-      en: 'Four-language audio (MP3) + printable picture book PDF · continues into the 11-story set',
-      ja: '4か国語音声(MP3)＋印刷用絵本PDF・全11編セットへ',
-      zh: '四語音訊(MP3)＋可列印繪本 PDF·可延伸至 11 篇全集'
+      ko: '오디오(MP3) + 인쇄용 그림책 PDF · 11편 전집으로 이어집니다',
+      en: 'Audio (MP3) + printable picture book PDF · continues into the 11-story set',
+      ja: '音声(MP3)＋印刷用絵本PDF・全11編セットへ',
+      zh: '音訊(MP3)＋可列印繪本 PDF·可延伸至 11 篇全集'
     },
     health: {
       ko: 'PDF 전자책 + 7일 기록지 · 폰·PC 겸용 · 평생 소장',

@@ -399,3 +399,22 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
   .top3__grid .pcard__s{font-size:13.8px}
   .top3__grid .pcard__p{font-size:15px}
 }
+
+/* ============================================================
+   2026-12-22 — 통합 마스터 프레임 도입: 히어로 여백 대폭 축소 · 고대비(흰색/진한색) · 중복 버튼 삭제 반영
+   ============================================================ */
+.hero--slim{padding:6px 0 4px !important}
+.hero--slim .hero__inner{padding-top:0 !important;padding-bottom:0 !important}
+.hero--slim .hero__title{margin:0 !important;font-size:clamp(19px,5.4vw,24px) !important;line-height:1.2 !important;color:#15170F !important}
+.hero--slim .hero__lede{margin-top:3px !important;font-size:13.6px !important;line-height:1.4 !important;color:#15170F !important;font-weight:800 !important}
+.hero--slim .hero__lede b{color:#0C4238 !important;font-weight:900 !important}
+.hero--slim .stats{margin-top:5px !important;gap:5px !important}
+.hero--slim .stats li{padding:2px 8px !important;font-size:12.5px !important;line-height:1.35 !important;color:#15170F !important;background:#FFFFFF !important;border:1px solid #CFC6AE !important;border-radius:9px !important;box-shadow:none !important}
+.hero--slim .stats b{color:#0C4238 !important}
+/* 이메일 무료 등록 폼 — 노란 버튼 아래 안 보이던 녹색 글씨를 흰색 고대비로 */
+#km-hero-form{padding:4px 0 6px !important}
+#km-hero-form .wrap{padding-top:0 !important;padding-bottom:0 !important}
+#km-hero-form .kmhf__label{color:#15170F !important;font-weight:900 !important}
+#km-hero-form .kmhf__note{background:#0C4238 !important;color:#FFFFFF !important;border-radius:10px !important;padding:5px 10px !important;font-weight:800 !important;line-height:1.4 !important}
+#km-hero-form .kmhf__note b{color:#FFFFFF !important}
+#km-hero-form .kmhf__note button{color:#FFFFFF !important;font-weight:900 !important;text-decoration:underline !important}
