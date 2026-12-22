@@ -36,7 +36,7 @@
       "purpose": "maskable"
     },
     {
-      "src": "/play/shared/icons/icon-v2-512.png",
+      "src": "/play/shared/icons/icon-v2.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
