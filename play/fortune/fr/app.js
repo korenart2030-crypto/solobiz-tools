@@ -1,0 +1,800 @@
+/* =====================================================================
+   Western Astrology & Numerology — page app
+   - form · report renderer (3 tiers) · bonus Eastern tab · tarot link ·
+     CJ offers (de/fr/es) · honest D1 reviews widget · optional email consent
+   ===================================================================== */
+(function (g) {
+  'use strict';
+  var E = g.WESTERN_ENGINE;
+  var doc = document;
+  var LANG = (doc.documentElement.getAttribute('lang') || 'en').slice(0, 2);
+  if (LANG === 'zh') LANG = 'zh';
+  var C = (g.WESTERN_CONTENT && (g.WESTERN_CONTENT[LANG] || g.WESTERN_CONTENT.en)) || null;
+  var CFG = g.FORTUNE_CONFIG || {};
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function t(tpl, vars) {
+    return String(tpl == null ? '' : tpl).replace(/\{(\w+)\}/g, function (m, k) {
+      return (vars && vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m;
+    });
+  }
+  function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  var DATE_LOCALE = (C && C.dateLocale) || 'en-US';
+  function fmtDate(d, opts) {
+    try { return new Intl.DateTimeFormat(DATE_LOCALE, opts || { year: 'numeric', month: 'long', day: 'numeric' }).format(d); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  function fmtMonth(m, y) {
+    try { return new Intl.DateTimeFormat(DATE_LOCALE, { month: 'short' }).format(new Date(Date.UTC(y, m - 1, 1))); }
+    catch (e) { return String(m); }
+  }
+  function ordinal(n) {
+    if (LANG === 'de') return n + '.';
+    if (LANG === 'fr') return n + (n === 1 ? 'er' : 'e');
+    if (LANG === 'es') return n + '.º';
+    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  var RULER_KEYS = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'pluto', 'jupiter', 'saturn', 'uranus', 'neptune'];
+  var ELEM_ICON = { fire: '🔥', earth: '🌿', air: '💨', water: '💧' };
+  var ELEM_COLOR = { fire: '#C4482E', earth: '#B5852A', air: '#6E7C8A', water: '#234E70' };
+  var SIGN_GLYPH = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
+
+  function signName(i) { return C.signs[i].name; }
+  function signGlyph(i) { return SIGN_GLYPH[i] || ''; }
+  function houseLabel(n) { return t(C.ui.houseN, { n: n }); }
+  function degFmt(deg) {
+    var d = Math.floor(deg), m = Math.floor((deg - d) * 60);
+    return d + '°' + pad2(m) + '′';
+  }
+  function joinWords(arr) {
+    if (arr.length <= 1) return arr.join('');
+    return arr.slice(0, -1).join(', ') + ' ' + (C.ui.and || 'and') + ' ' + arr[arr.length - 1];
+  }
+  function signMeta(i) {
+    var s = C.signs[i];
+    var el = C.ui.elements[E.elemOfSign(i)];
+    var md = C.ui.modalities[E.modOfSign(i)];
+    var ruler = C.planetNames[RULER_KEYS[i]] || '';
+    return t(C.ui.signMeta || '{elem} · {mod}', { elem: el, mod: md, ruler: ruler });
+  }
+
+  /* ---------- CITIES · TIMEZONES ---------- */
+  var CITIES = g.WESTERN_CITIES || [];
+  var TZ_LIST = [-12, -11, -10, -9.5, -9, -8, -7, -6, -5, -4, -3.5, -3, -2, -1, 0, 1, 2, 3, 3.5, 4, 4.5, 5, 5.5, 5.75, 6, 6.5, 7, 8, 9, 9.5, 10, 10.5, 11, 12, 12.75, 13, 14];
+  function tzText(off) {
+    var s = off < 0 ? '-' : '+';
+    var a = Math.abs(off), h = Math.floor(a), m = Math.round((a - h) * 60);
+    return 'UTC' + s + h + (m ? ':' + pad2(m) : '');
+  }
+
+  function initForm() {
+    var ySel = $('#birth-year'), mSel = $('#birth-month'), dSel = $('#birth-day');
+    for (var y = 1919; y <= 2026; y++) { var oy = el('option'); oy.value = y; oy.textContent = y; ySel.appendChild(oy); }
+    ySel.value = '1990';
+    for (var m = 1; m <= 12; m++) { var om = el('option'); om.value = m; om.textContent = m; mSel.appendChild(om); }
+    mSel.value = '6';
+    syncDays();
+
+    var tzSel = $('#birth-tz');
+    var browserOff = 0;
+    try { browserOff = -new Date().getTimezoneOffset() / 60; } catch (e) { browserOff = 0; }
+    var bestTz = 0, bestDiff = 99;
+    TZ_LIST.forEach(function (off) {
+      var o = el('option'); o.value = String(off); o.textContent = tzText(off); tzSel.appendChild(o);
+      var d = Math.abs(off - browserOff); if (d < bestDiff) { bestDiff = d; bestTz = off; }
+    });
+    tzSel.value = String(bestTz);
+
+    var placeSel = $('#birth-place');
+    var ph = el('option'); ph.value = ''; ph.textContent = C.ui.placePh; placeSel.appendChild(ph);
+    var regions = ['na', 'sa', 'eu', 'af', 'me', 'as', 'oc'];
+    regions.forEach(function (rg) {
+      var list = CITIES.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.r === rg; });
+      if (!list.length) return;
+      var og = doc.createElement('optgroup'); og.label = C.ui.regions[rg];
+      list.sort(function (a, b) { return a.c.n.localeCompare(b.c.n, LANG); });
+      list.forEach(function (x) {
+        var o = el('option'); o.value = String(x.i); o.textContent = x.c.n; og.appendChild(o);
+      });
+      placeSel.appendChild(og);
+    });
+    placeSel.addEventListener('change', function () {
+      if (placeSel.value === '') return;
+      var c = CITIES[parseInt(placeSel.value, 10)];
+      if (c) tzSel.value = String(c.tz);
+    });
+
+    $$('input[name="tmode"]').forEach(function (r) { r.addEventListener('change', function () { syncTimeMode(); }); });
+    ySel.addEventListener('change', syncDays);
+    mSel.addEventListener('change', syncDays);
+    $('#fortune-form').addEventListener('submit', onSubmit);
+    syncTimeMode();
+  }
+  function syncDays() {
+    var dSel = $('#birth-day'), cur = parseInt(dSel.value || '1', 10);
+    var y = parseInt($('#birth-year').value, 10), m = parseInt($('#birth-month').value, 10);
+    var max = new Date(y, m, 0).getDate() || 31;
+    dSel.innerHTML = '';
+    for (var d = 1; d <= max; d++) { var o = el('option'); o.value = d; o.textContent = d; dSel.appendChild(o); }
+    dSel.value = String(Math.min(cur || 1, max));
+  }
+  function timeMode() { var r = $('input[name="tmode"]:checked'); return r ? r.value : 'unknown'; }
+  function syncTimeMode() { $('#time-wrap').hidden = timeMode() !== 'known'; }
+
+  function readInput() {
+    var known = timeMode() === 'known';
+    var tv = known ? ($('#birth-time').value || '12:00') : '';
+    var parts = tv.split(':');
+    var placeVal = $('#birth-place').value;
+    var city = placeVal !== '' ? CITIES[parseInt(placeVal, 10)] : null;
+    return {
+      y: parseInt($('#birth-year').value, 10),
+      m: parseInt($('#birth-month').value, 10),
+      d: parseInt($('#birth-day').value, 10),
+      timeUnknown: !known,
+      hour: known ? parseInt(parts[0], 10) : null,
+      minute: known ? parseInt(parts[1], 10) : 0,
+      tz: parseFloat($('#birth-tz').value),
+      dst: $('#dst-check').checked,
+      lat: city ? city.lat : null,
+      lon: city ? city.lon : null,
+      city: city ? city.n : '',
+      gender: ($('input[name="gender"]:checked') || {}).value || 'male'
+    };
+  }
+
+  /* ---------- submit ---------- */
+  function showError(msg) {
+    var e = $('#form-error');
+    if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.hidden = false; e.textContent = msg;
+    try { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {}
+  }
+  function onSubmit(ev) {
+    ev.preventDefault();
+    showError('');
+    var input = readInput();
+    if (!(input.y >= 1919 && input.y <= 2026) || !(input.m >= 1 && input.m <= 12) || !(input.d >= 1 && input.d <= 31)) { showError(C.ui.errDate); return; }
+    if (!input.timeUnknown && (isNaN(input.hour) || isNaN(input.minute))) { input.timeUnknown = true; }
+    var consent = $('#consent') ? $('#consent').checked : false;
+    var email = ($('#email') && $('#email').value || '').trim();
+    if (consent) {
+      if (!email) { showError(C.ui.errEmail); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError(C.ui.errEmailBad); return; }
+    }
+    var q = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e2) {}
+    var report = E.analyze(input, q.now || null);
+    state.report = report;
+    g.__westernReport = report;
+    renderReport(report);
+    handleConsent(consent, email, input, report);
+    var rEl = $('#report');
+    rEl.hidden = false;
+    try { rEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e3) {}
+  }
+
+  /* ---------- consent (optional email) ---------- */
+  function buildPayload(email, input, report) {
+    var age = 2027 - input.y;
+    var band = age >= 70 ? '70s+' : age >= 60 ? '60s' : age >= 50 ? '50s' : age >= 40 ? '40s' : age >= 30 ? '30s' : age >= 20 ? '20s' : '10s';
+    return {
+      email: email,
+      birth_date: input.y + '-' + pad2(input.m) + '-' + pad2(input.d),
+      birth_time: input.timeUnknown ? null : (pad2(input.hour) + ':' + pad2(input.minute)),
+      birth_unknown: !!input.timeUnknown,
+      gender: input.gender,
+      lang: LANG,
+      interest_top: 'life',
+      age_group: band,
+      consent_fortune_newsletter: true,
+      birth_calendar: 'solar',
+      birth_leap: false,
+      birth_tz: input.dst ? (input.tz + 1) : input.tz,
+      interests: [],
+      source: 'fortune-4lang',
+      consent_version: CFG.consentVersion || '2026-12-21',
+      consent_at: new Date().toISOString()
+    };
+  }
+  function showConsentNotice(kind, msg) {
+    var box = $('#consent-notice'); if (!box) return;
+    box.hidden = false; box.setAttribute('data-state', kind);
+    var text = kind === 'posted' ? C.ui.consentSaved : kind === 'error' ? (msg || C.ui.consentFail) : kind === 'preview' ? C.ui.consentSending : C.ui.consentSkipped;
+    box.textContent = text;
+  }
+  function handleConsent(consent, email, input, report) {
+    if (!consent) { g.__lastFortunePayload = null; showConsentNotice('unchecked'); return; }
+    var payload = buildPayload(email, input, report);
+    g.__lastFortunePayload = payload;
+    var apiUrl = g.FORTUNE_API_URL || CFG.apiUrl || '';
+    if (!apiUrl) { showConsentNotice('error', C.ui.consentFail); return; }
+    showConsentNotice('preview');
+    fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json().catch(function () { return {}; }); })
+      .then(function () { showConsentNotice('posted'); })
+      .catch(function () { showConsentNotice('error'); });
+  }
+
+  /* ---------- RENDER: WESTERN TAB ---------- */
+  function big3Card(kind, signIdx, badge, text, degLine, cls) {
+    return '<article class="b3 ' + cls + '" data-big3="' + kind + '">' +
+      '<div class="b3__top"><span class="b3__label">' + esc(badge) + '</span><span class="b3__glyph" aria-hidden="true">' + signGlyph(signIdx) + '</span></div>' +
+      '<b class="b3__sign">' + esc(signName(signIdx)) + '</b>' +
+      '<span class="b3__meta">' + esc(signMeta(signIdx)) + '</span>' +
+      (degLine ? '<span class="b3__deg">' + esc(degLine) + '</span>' : '') +
+      '<p class="b3__text">' + esc(text) + '</p>' +
+      '<div class="kwrow">' + C.signs[signIdx].keywords.map(function (k) { return '<span class="kwchip">' + esc(cap(k)) + '</span>'; }).join('') + '</div>' +
+      '</article>';
+  }
+
+  function elementBarsHtml(elPct, labels, icons) {
+    var order = ['fire', 'earth', 'air', 'water'];
+    var h = '<div class="elbars">';
+    order.forEach(function (k) {
+      h += '<div class="elrow"><span class="elrow__name">' + (icons ? '<span aria-hidden="true">' + ELEM_ICON[k] + '</span> ' : '') + esc(labels[k]) + '</span>' +
+        '<div class="elbar"><i style="width:' + Math.max(2, elPct[k]) + '%;background:' + ELEM_COLOR[k] + '"></i></div><b class="elrow__pct">' + elPct[k] + '%</b></div>';
+    });
+    return h + '</div>';
+  }
+
+  function chartTableHtml(rep) {
+    var rows = '';
+    E.PLANET_KEYS.forEach(function (k) {
+      var p = rep.points[k];
+      rows += '<tr><th scope="row">' + esc(C.planetNames[k]) + (p.retro ? ' <span class="retro" title="retrograde">℞</span>' : '') + '</th>' +
+        '<td>' + signGlyph(p.sign) + ' ' + esc(signName(p.sign)) + '</td><td>' + degFmt(p.deg) + '</td><td>' + (p.house ? houseLabel(p.house) : '—') + '</td></tr>';
+    });
+    if (rep.asc) {
+      rows += '<tr class="is-angle"><th scope="row">' + esc(C.ui.ascendant) + '</th><td>' + signGlyph(rep.asc.sign) + ' ' + esc(signName(rep.asc.sign)) + '</td><td>' + degFmt(rep.asc.deg) + '</td><td>' + houseLabel(1) + '</td></tr>';
+      rows += '<tr class="is-angle"><th scope="row">' + esc(C.ui.midheaven) + '</th><td>' + signGlyph(rep.mc.sign) + ' ' + esc(signName(rep.mc.sign)) + '</td><td>' + degFmt(rep.mc.deg) + '</td><td>' + houseLabel(10) + '</td></tr>';
+    }
+    return '<details class="chart-det" id="chart-details"><summary>' + esc(C.ui.chartTableTitle) + '</summary>' +
+      '<p class="sec__lead small">' + esc(C.ui.chartTableSub) + '</p>' +
+      '<div class="ctable-wrap"><table class="ctable"><thead><tr>' +
+      C.ui.chartCols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="retro-note">' + esc(C.ui.retroNote) + '</p></details>';
+  }
+
+  function aspectBlockHtml(rep) {
+    if (!rep.aspects.length) return '';
+    var h = '<div class="asp-grid">';
+    rep.aspects.slice(0, 6).forEach(function (a) {
+      var an = C.aspectNames[a.type] || a.type;
+      h += '<div class="asp"><span class="asp__glyph" aria-hidden="true">' + (a.type === 'trine' ? '△' : a.type === 'square' ? '□' : a.type === 'opposition' ? '☍' : a.type === 'sextile' ? '⚹' : '☌') + '</span>' +
+        '<span class="asp__txt"><b>' + esc(C.planetNames[a.a]) + ' ' + esc(an) + ' ' + esc(C.planetNames[a.b]) + '</b><small>' + esc(t(C.ui.orbTpl, { x: a.orb.toFixed(1) })) + '</small></span></div>';
+    });
+    return h + '</div>';
+  }
+
+  function renderWestern(rep) {
+    var u = C.ui, signs = C.signs;
+    var sun = rep.points.sun, moon = rep.points.moon, asc = rep.asc, mc = rep.mc;
+    var html = '';
+
+    // summary head
+    var birthDate = new Date(Date.UTC(rep.input.y, rep.input.m - 1, rep.input.d));
+    var birthLine = t(u.reportBirth, {
+      date: fmtDate(birthDate, { year: 'numeric', month: 'long', day: 'numeric' }),
+      time: rep.input.timeKnown ? (pad2(rep.input.hour) + ':' + pad2(rep.input.minute)) : u.timeUnknown,
+      place: rep.input.city || u.placeUnknown
+    });
+    html += '<section class="sec report-head" id="sec-head">';
+    html += '<div class="rhead-top"><span class="rhead-birth" id="birth-line">' + esc(birthLine) + '</span>' +
+      '<button type="button" class="btn btn--ghost btn-sm" id="btn-again">' + esc(u.returnToForm) + '</button></div>';
+    html += '<div class="rhead-badges">' +
+      '<span class="pill pill--sun">☀ ' + esc(u.sun) + ' · ' + esc(signName(sun.sign)) + '</span>' +
+      '<span class="pill pill--moon">☾ ' + esc(u.moon) + ' · ' + esc(signName(moon.sign)) + '</span>' +
+      (asc ? '<span class="pill pill--asc">↗ ' + esc(u.rising) + ' · ' + esc(signName(asc.sign)) + '</span>' : '<span class="pill pill--off">↗ ' + esc(u.rising) + ' · ' + esc(rep.input.timeKnown ? '—' : u.timeUnknown) + '</span>') +
+      '<span class="pill pill--lp">#' + esc(rep.numerology.lifePath) + ' ' + esc(u.lifePathLabel) + '</span>' +
+      '</div>';
+    html += '</section>';
+
+    /* ============ TIER 1 ============ */
+    html += '<section class="sec" id="sec-core">';
+    html += '<span class="tier-tag">' + esc(u.tier1.split('·')[0].trim()) + '</span>';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(u.tier1) + '</h2>';
+    html += '<p class="sec__lead">' + esc(u.tier1Sub) + '</p>';
+
+    html += '<div class="big3">';
+    html += big3Card('sun', sun.sign, '☀ ' + u.sunSign, signs[sun.sign].sun,
+      sun.house ? t(u.degHouse, { deg: Math.round(sun.deg), sign: signName(sun.sign), house: sun.house }) : t(u.degOnly, { deg: Math.round(sun.deg), sign: signName(sun.sign) }), 'b3--sun');
+    html += big3Card('moon', moon.sign, '☾ ' + u.moonSign, signs[moon.sign].moon,
+      moon.house ? t(u.degHouse, { deg: Math.round(moon.deg), sign: signName(moon.sign), house: moon.house }) : t(u.degOnly, { deg: Math.round(moon.deg), sign: signName(moon.sign) }), 'b3--moon');
+    if (asc) {
+      html += big3Card('rising', asc.sign, '↗ ' + u.risingSign, signs[asc.sign].rising,
+        t(u.degOnly, { deg: Math.round(asc.deg), sign: signName(asc.sign) }), 'b3--asc');
+    } else {
+      html += '<article class="b3 b3--asc b3--missing" data-big3="rising"><div class="b3__top"><span class="b3__label">↗ ' + esc(u.risingSign) + '</span><span class="b3__glyph" aria-hidden="true">↗</span></div>' +
+        '<b class="b3__sign">' + esc(rep.input.timeKnown ? u.risingUnknownPlace : u.risingUnknownTime) + '</b>' +
+        '<p class="b3__text">' + esc(rep.input.timeKnown ? u.risingUnknownPlaceBody : u.risingUnknownTimeBody) + '</p></article>';
+    }
+    html += '</div>';
+
+    if (rep.moonAlt) html += '<p class="note note--warn">' + esc(t(u.moonAltNote, { a: signName(rep.moonAlt.a), b: signName(rep.moonAlt.b) })) + '</p>';
+    if (rep.sunCusp) html += '<p class="note note--warn">' + esc(t(u.sunCuspNote, { a: signName(rep.sunCusp.a), b: signName(rep.sunCusp.b) })) + '</p>';
+
+    // element balance
+    html += '<div class="elbox" id="element-balance">';
+    html += '<h3 class="sub__h">' + esc(u.elementBalanceTitle) + '</h3><p class="sec__lead small">' + esc(u.elementBalanceSub) + '</p>';
+    html += elementBarsHtml(rep.elements, u.elements, true);
+    html += '<div class="elchips">' +
+      '<span class="elchip elchip--dom"><b>' + esc(u.dominantLabel) + ':</b> ' + esc(u.elements[rep.domEl]) + '</span>' +
+      '<span class="elchip elchip--low"><b>' + esc(u.lackingLabel) + ':</b> ' + esc(u.elements[rep.lowEl]) + '</span>' +
+      '<span class="elchip">' + esc(u.modalities.cardinal) + ' ' + rep.modalities.cardinal + '% · ' + esc(u.modalities.fixed) + ' ' + rep.modalities.fixed + '% · ' + esc(u.modalities.mutable) + ' ' + rep.modalities.mutable + '%</span>' +
+      '</div></div>';
+
+    // life path
+    var lp = C.lifePath[String(rep.numerology.lifePath)];
+    html += '<div class="lpbox" id="life-path">';
+    html += '<div class="lpbox__num"><span>' + esc(u.lifePathLabel) + '</span><b>' + esc(rep.numerology.lifePath) + '</b></div>';
+    html += '<div class="lpbox__body"><h3 class="sub__h">' + esc(lp.title) + '</h3><p class="sec__lead small">' + esc(u.lifePathSub) + '</p><p>' + esc(lp.text) + '</p>' +
+      '<div class="lpminis"><span class="lpmini"><b>' + esc(u.birthdayNumber) + '</b> ' + esc(rep.numerology.birthday) + '</span>' +
+      '<span class="lpmini"><b>' + esc(u.personalYearLabel) + ' 2026</b> ' + esc(rep.numerology.py2026) + '</span>' +
+      '<span class="lpmini"><b>' + esc(u.personalYearLabel) + ' 2027</b> ' + esc(rep.numerology.py2027) + '</span></div></div>';
+    html += '</div>';
+
+    html += chartTableHtml(rep);
+    html += '</section>';
+
+    /* ============ TIER 2 ============ */
+    html += '<section class="sec" id="sec-pillars">';
+    html += '<span class="tier-tag">' + esc(u.tier2.split('·')[0].trim()) + '</span>';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(u.tier2) + '</h2>';
+    html += '<p class="sec__lead">' + esc(u.tier2Sub) + '</p>';
+
+    // Love
+    var v = rep.points.venus, ma = rep.points.mars, sa = rep.points.saturn, me = rep.points.mercury;
+    html += '<div class="pillar" id="pillar-love"><h3 class="pillar__h">' + esc(u.loveTitle) + '</h3><p class="sec__lead small">' + esc(u.loveSub) + '</p><div class="pcards">';
+    html += pcard(t(u.moonNeedsLabel, { sign: signName(moon.sign) }), signs[moon.sign].needs);
+    html += pcard(t(u.venusLabel, { sign: signName(v.sign) }), signs[v.sign].love);
+    html += pcard(t(u.marsLabel, { sign: signName(ma.sign) }), signs[ma.sign].drive);
+    if (asc) {
+      var h7sign = (asc.sign + 6) % 12;
+      html += pcard(t(u.seventhHouseLabel, { sign: signName(h7sign) }),
+        t(u.seventhHouseTpl, { sign: signName(h7sign), kw: signs[h7sign].keywords.join(', ') }));
+    } else {
+      html += '<p class="note">' + esc(u.seventhHouseNoAsc) + '</p>';
+    }
+    // compat chemistry
+    var sunEl = E.elemOfSign(sun.sign);
+    var EASY = { fire: ['fire', 'air'], earth: ['earth', 'water'], air: ['air', 'fire'], water: ['water', 'earth'] };
+    var TENSE = { fire: ['water'], earth: ['air'], air: ['earth'], water: ['fire'] };
+    var easy = EASY[sunEl].map(function (x) { return u.elements[x]; });
+    var tense = TENSE[sunEl].map(function (x) { return u.elements[x]; });
+    html += '<div class="compatbox"><b>' + esc(u.compatTitle) + '</b><p>' + esc(t(u.compatTpl, { easy: joinWords(easy), tense: joinWords(tense) })) + '</p></div>';
+    html += '</div></div>';
+
+    // Career
+    html += '<div class="pillar" id="pillar-career"><h3 class="pillar__h">' + esc(u.careerTitle) + '</h3><p class="sec__lead small">' + esc(u.careerSub) + '</p><div class="pcards">';
+    html += pcard(t(u.sunCareerLabel, { sign: signName(sun.sign) }), signs[sun.sign].career);
+    html += pcard(t(u.marsDriveLabel, { sign: signName(ma.sign) }), signs[ma.sign].drive);
+    html += pcard(t(u.saturnLessonLabel, { sign: signName(sa.sign) }), signs[sa.sign].lesson);
+    if (asc) {
+      var h10 = (asc.sign + 9) % 12, h2 = (asc.sign + 1) % 12;
+      html += pcard(t(u.tenthHouseLabel, { sign: signName(h10) }),
+        t(u.houseSignTpl, { sign: signName(h10), ord: ordinal(10), area: C.houseAreas[9], kw: signs[h10].keywords.join(', ') }));
+      html += pcard(t(u.secondHouseLabel, { sign: signName(h2) }),
+        t(u.houseSignTpl, { sign: signName(h2), ord: ordinal(2), area: C.houseAreas[1], kw: signs[h2].keywords.join(', ') }) + ' ' + signs[h2].money);
+    }
+    html += '</div></div>';
+
+    // Wellness
+    html += '<div class="pillar" id="pillar-wellness"><h3 class="pillar__h">' + esc(u.wellnessTitle) + '</h3><p class="sec__lead small">' + esc(u.wellnessSub) + '</p><div class="pcards">';
+    html += pcard(t(u.moonWellnessLabel, { sign: signName(moon.sign) }), signs[moon.sign].wellness);
+    if (asc) {
+      var h6 = (asc.sign + 5) % 12;
+      html += pcard(t(u.sixthHouseLabel, { sign: signName(h6) }),
+        t(u.houseSignTpl, { sign: signName(h6), ord: ordinal(6), area: C.houseAreas[5], kw: signs[h6].keywords.join(', ') }));
+    }
+    html += '<div class="elguide"><b>' + esc(u.elementGuideTitle) + '</b>' +
+      '<p>' + esc(t(u.dominantTpl, { el: u.elements[rep.domEl], text: C.elementsText[rep.domEl] })) + '</p>' +
+      '<p>' + esc(t(u.lackingTpl, { el: u.elements[rep.lowEl], text: C.elementsLacking[rep.lowEl] })) + '</p></div>';
+    html += '</div></div>';
+
+    // Strengths
+    html += '<div class="pillar" id="pillar-strength"><h3 class="pillar__h">' + esc(u.strengthTitle) + '</h3><p class="sec__lead small">' + esc(u.strengthSub) + '</p><div class="pcards">';
+    html += pcard(t(u.sunStrengthLabel, { sign: signName(sun.sign) }), signs[sun.sign].strength, 'is-good');
+    html += pcard(t(u.sunShadowLabel, { sign: signName(sun.sign) }), signs[sun.sign].shadow, 'is-shadow');
+    if (asc) html += pcard(t(u.risingShadowLabel, { sign: signName(asc.sign) }), signs[asc.sign].shadow, 'is-shadow');
+    html += '</div></div>';
+
+    // key aspects
+    if (rep.aspects.length) {
+      html += '<div class="pillar" id="pillar-aspects"><h3 class="pillar__h">' + esc(u.aspectsTitle || 'Key aspects in your chart') + '</h3>' + aspectBlockHtml(rep) + '</div>';
+    }
+    html += '</section>';
+
+    /* ============ TIER 3 ============ */
+    html += '<section class="sec" id="sec-timing">';
+    html += '<span class="tier-tag">' + esc(u.tier3.split('·')[0].trim()) + '</span>';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(u.tier3) + '</h2>';
+    html += '<p class="sec__lead">' + esc(u.tier3Sub) + '</p>';
+
+    // Today
+    var td = rep.today;
+    html += '<div class="pillar" id="today-focus"><h3 class="pillar__h">' + esc(u.todayTitle) + '</h3><p class="sec__lead small">' + esc(u.todaySub) + ' · ' + esc(fmtDate(new Date(td.date), { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })) + '</p>';
+    html += '<div class="todaybox">';
+    html += '<p class="todayline"><span aria-hidden="true">☾</span> ' + esc(td.moon.house ? t(u.transitMoonTpl, { sign: signName(td.moon.sign), area: C.houseAreas[td.moon.house - 1] }) : t(u.transitMoonPlain, { sign: signName(td.moon.sign), kw: signs[td.moon.sign].keywords.join(', ') })) + '</p>';
+    html += '<p class="todayline"><span aria-hidden="true">☀</span> ' + esc(td.sun.house ? t(u.transitSunTpl, { sign: signName(td.sun.sign), area: C.houseAreas[td.sun.house - 1] }) : t(u.transitSunPlain, { sign: signName(td.sun.sign) })) + '</p>';
+    if (td.aspects.length) {
+      html += '<ul class="trlist">';
+      td.aspects.forEach(function (a) {
+        var meaning = t(C.aspectMeaning[a.type], {
+          trole: C.planetRoles[a.t], nrole: C.planetRoles[a.n]
+        });
+        html += '<li><b>' + esc(C.planetNames[a.t]) + ' ' + esc(C.aspectNames[a.type]) + ' ' + esc(C.planetNames[a.n]) + '</b> (' + esc(t(C.ui.orbTpl, { x: a.orb.toFixed(1) })) + ') — ' + esc(meaning) + '</li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p class="note">' + esc(u.noTransits) + '</p>';
+    }
+    html += '<p class="note ' + (td.mercRetro ? 'note--warn' : 'note--ok') + '">' + esc(td.mercRetro ? u.mercuryRetro : u.mercuryDirect) + '</p>';
+    html += '</div></div>';
+
+    // This month
+    html += '<div class="pillar" id="this-month"><h3 class="pillar__h">' + esc(u.monthTitle) + '</h3><p class="sec__lead small">' + esc(u.monthSub) + '</p><div class="todaybox">';
+    html += '<p class="todayline">' + esc(t(u.monthSunTpl, { sign: signName(td.sun.sign), monthTheme: signs[td.sun.sign].month })) +
+      (td.sun.house ? ' ' + esc(t(u.monthSunHouseTpl, { area: C.houseAreas[td.sun.house - 1] })) : '') + '</p>';
+    var pym = C.ui.personalYears[String(rep.numerology.personalMonth)] || C.ui.personalYears['1'];
+    html += '<p class="todayline">' + esc(t(u.monthPersonalTpl, { n: rep.numerology.personalMonth, title: pym.title, text: pym.text })) + '</p>';
+    if (td.nextFull && td.nextNew) {
+      html += '<p class="todayline">' + esc(t(u.moonDatesTpl, { full: fmtDate(td.nextFull, { month: 'long', day: 'numeric' }), new: fmtDate(td.nextNew, { month: 'long', day: 'numeric' }) })) + '</p>';
+    }
+    html += '</div></div>';
+
+    // Quarters
+    html += '<div class="pillar" id="quarters"><h3 class="pillar__h">' + esc(u.quarterTitle) + '</h3><p class="sec__lead small">' + esc(u.quarterSub) + '</p><div class="qgrid">';
+    var nowD = new Date(td.date);
+    var curQ = Math.floor(nowD.getUTCMonth() / 3) + 1, curY = nowD.getUTCFullYear();
+    rep.quarters.forEach(function (q) {
+      var isNow = (q.year === curY && q.q === curQ);
+      var endM = q.startMonth + 2;
+      var qJ = signs[q.jupiterSign], qS = signs[q.saturnSign];
+      html += '<article class="qcard' + (isNow ? ' is-now' : '') + '">' +
+        '<div class="qcard__head"><b>' + esc(t(u.quarterName, { year: q.year, q: q.q })) + '</b>' +
+        (isNow ? '<span class="qnow">' + esc(u.nowBadge) + '</span>' : '') + '</div>' +
+        '<span class="qcard__range">' + esc(fmtMonth(q.startMonth, q.year) + ' – ' + fmtMonth(endM, q.year) + ' ' + q.year) + '</span>' +
+        '<p>' + esc(q.jupiterHouse ? t(u.jupiterHouseTpl, { sign: signName(q.jupiterSign), area: C.houseAreas[q.jupiterHouse - 1] }) : t(u.jupiterPlainTpl, { sign: signName(q.jupiterSign) })) + '</p>' +
+        '<p>' + esc(q.saturnHouse ? t(u.saturnHouseTpl, { sign: signName(q.saturnSign), area: C.houseAreas[q.saturnHouse - 1] }) : t(u.saturnPlainTpl, { sign: signName(q.saturnSign) })) + '</p>' +
+        '<p class="qtone qtone--' + q.tone + '">' + esc(u[q.tone === 'supportive' ? 'toneSupportive' : q.tone === 'challenging' ? 'toneChallenging' : 'toneNeutral']) + '</p>' +
+        (q.birthdayQuarter ? '<p class="qpy qbday">🎂 ' + esc(u.quarterBirthday) + '</p>' : '') +
+        '<p class="qpy">' + esc(t(u.quarterPY, { n: q.personalYear, title: (C.ui.personalYears[String(q.personalYear)] || {}).title || '' })) + '</p>' +
+        '</article>';
+    });
+    html += '</div></div>';
+
+    // Life cycles
+    html += '<div class="pillar" id="life-cycles"><h3 class="pillar__h">' + esc(u.cyclesTitle) + '</h3><p class="sec__lead small">' + esc(u.cyclesSub) + '</p>';
+    html += '<div class="cyclebox"><h4 class="sub__h">🪐 ' + esc(u.saturnReturnTitle) + '</h4><p class="sec__lead small">' + esc(u.saturnReturnSub) + '</p><p>' + esc(u.saturnReturnBody) + '</p>';
+    if (rep.saturnReturns.length) {
+      html += '<div class="sreturns">';
+      rep.saturnReturns.forEach(function (sr) {
+        var status = nowD < sr.start ? u.saturnStatusFuture : (nowD > sr.end ? u.saturnStatusPast : u.saturnStatusNow);
+        html += '<div class="sret sret--' + (nowD > sr.end ? 'past' : nowD < sr.start ? 'future' : 'now') + '">' +
+          '<b>' + esc(t(u.saturnPassLabel, { n: sr.pass, age: sr.age })) + '</b>' +
+          '<span class="sret__win">' + esc(t(u.saturnWindowTpl, { start: fmtDate(sr.start), end: fmtDate(sr.end) })) + '</span>' +
+          (sr.exact && sr.exact.length ? '<span class="sret__exact">' + esc(t(u.saturnExactTpl, { dates: sr.exact.map(function (d) { return fmtDate(d); }).join(' · ') })) + '</span>' : '') +
+          '<span class="sret__status">' + esc(status) + '</span></div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<p class="note">' + esc(u.saturnNone) + '</p>';
+    }
+    html += '</div>';
+
+    // Personal Year Cycle
+    html += '<div class="cyclebox"><h4 class="sub__h">🔁 ' + esc(u.personalCycleTitle) + '</h4><p class="sec__lead small">' + esc(u.personalCycleSub) + '</p>' +
+      '<div class="pydots">';
+    for (var n = 1; n <= 9; n++) {
+      var cls = (n === rep.numerology.py2026 ? ' is-2026' : '') + (n === rep.numerology.py2027 ? ' is-2027' : '');
+      html += '<span class="pydot' + cls + '">' + n + '</span>';
+    }
+    html += '</div><p>' + esc(t(u.personalCycleBody, {
+      y2026: rep.numerology.py2026, t2026: (C.ui.personalYears[String(rep.numerology.py2026)] || {}).title || '',
+      y2027: rep.numerology.py2027, t2027: (C.ui.personalYears[String(rep.numerology.py2027)] || {}).title || ''
+    })) + '</p>';
+    [[2026, rep.numerology.py2026], [2027, rep.numerology.py2027]].forEach(function (pair) {
+      var py = C.ui.personalYears[String(pair[1])] || {};
+      html += '<div class="pycard"><b>' + pair[0] + ' · ' + esc(py.title || '') + '</b><span>' + esc(py.text || '') + '</span></div>';
+    });
+    html += '</div></div>';
+
+    html += '</section>';
+
+    // method + disclaimer
+    html += '<section class="sec sec--method" id="sec-method"><h2 class="sec__h"><span class="dot"></span>' + esc(u.methodTitle) + '</h2><p class="method-body">' + esc(u.methodBody) + '</p><p class="disclaimer">' + esc(u.disclaimer) + '</p></section>';
+
+    return html;
+  }
+
+  function pcard(title, text, cls) {
+    return '<div class="pcard' + (cls ? ' ' + cls : '') + '"><b class="pcard__h">' + esc(title) + '</b><p>' + esc(text) + '</p></div>';
+  }
+
+  /* ---------- RENDER: EASTERN BONUS TAB ---------- */
+  function renderEastern(rep) {
+    var c = C.eastern, u = C.ui;
+    var html = '<section class="sec" id="sec-east">';
+    html += '<span class="tier-tag tier-tag--bonus">Bonus</span>';
+    html += '<h2 class="sec__h"><span class="dot"></span>' + esc(c.title) + '</h2>';
+    html += '<p class="sec__lead">' + esc(c.intro) + '</p>';
+    var e = rep.eastern;
+    if (!e || !e.ok) {
+      html += '<p class="note note--warn">' + esc(c.rangeNote) + '</p></section>';
+      return html;
+    }
+    var pillars = e.chart.pillars;
+    html += '<div class="epillars">';
+    for (var i = 0; i < 4; i++) {
+      var p = pillars[i];
+      html += '<div class="epillar' + (p ? '' : ' is-off') + '">';
+      html += '<span class="epillar__label">' + esc(c.pillars[i]) + '</span>';
+      if (p) {
+        html += '<b class="epillar__stem">' + esc(c.stems[p.stem]) + '</b>';
+        html += '<span class="epillar__branch">' + esc(c.branches[p.branch]) + '</span>';
+      } else {
+        html += '<p class="epillar__need">' + esc(c.hourNeeded) + '</p>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+
+    var an = e.analysis, dm = an.dayMaster;
+    html += '<div class="emaster"><div class="emaster__left"><span>' + esc(c.dayMasterTitle) + '</span><b>' + esc(c.stems[dm]) + '</b></div>' +
+      '<div class="emaster__right"><p class="sec__lead small">' + esc(c.dayMasterSub) + '</p><p>' + esc(c.dayMasters[dm]) + '</p></div></div>';
+
+    // five elements
+    var order = ['wood', 'fire', 'earth', 'metal', 'water'];
+    var icons = { wood: '🌳', fire: '🔥', earth: '⛰️', metal: '⚙️', water: '🌊' };
+    var colors = { wood: '#2F7D5B', fire: '#C4482E', earth: '#B5852A', metal: '#6E7C8A', water: '#234E70' };
+    html += '<h3 class="sub__h">' + esc(c.elementsTitle) + '</h3><p class="sec__lead small">' + esc(c.elementsSub) + '</p><div class="elbars elbars--five">';
+    for (var k = 0; k < 5; k++) {
+      var pct = an.pct[k] || 0;
+      html += '<div class="elrow"><span class="elrow__name"><span aria-hidden="true">' + icons[order[k]] + '</span> ' + esc(c.elements[order[k]]) + '</span>' +
+        '<div class="elbar"><i style="width:' + Math.max(2, pct) + '%;background:' + colors[order[k]] + '"></i></div><b class="elrow__pct">' + pct.toFixed(1) + '%</b></div>';
+    }
+    html += '</div>';
+
+    var stKey = an.strength.key;
+    var stGroup = (stKey === 'taegang' || stKey === 'singang') ? 'strong' : (stKey === 'junghwa' ? 'balanced' : 'weak');
+    html += '<h3 class="sub__h">' + esc(c.strengthTitle) + '</h3>';
+    html += '<p class="ebalance"><span class="chip chip--gold">' + esc(c.strengthNames[stKey] || stKey) + '</span> ' + esc(c.strengthTexts[stGroup]) + '</p>';
+
+    html += '<h3 class="sub__h">' + esc(c.usefulTitle) + '</h3>';
+    var yongEl = order[an.yongshin.yong];
+    html += '<p class="ebalance">' + esc(t(c.usefulTpl, { el: c.elements[yongEl] })) + '</p>';
+
+    html += '<div class="eyear"><h4 class="sub__h">' + esc(c.yearAheadTitle) + '</h4><p>' + esc(c.yearAheadBody) + '</p></div>';
+    html += '<p class="note">' + esc(c.note) + '</p>';
+    html += '</section>';
+    return html;
+  }
+
+  /* ---------- tarot + tabs + report assembly ---------- */
+  function renderReport(rep) {
+    var u = C.ui;
+    var root = $('#report');
+    var html = '<div id="consent-notice" class="consent-notice" hidden></div>';
+    html += '<div class="wf-tabs" role="tablist" aria-label="' + esc(u.tabs.west) + '">' +
+      '<button type="button" class="wf-tab is-on" role="tab" id="tabbtn-west" aria-selected="true" aria-controls="tab-west" data-tab="west">' + esc(u.tabs.west) + '</button>' +
+      '<button type="button" class="wf-tab" role="tab" id="tabbtn-east" aria-selected="false" aria-controls="tab-east" data-tab="east">' + esc(u.tabs.east) + '</button>' +
+      '</div>';
+    html += '<div class="wf-panel" id="tab-west" role="tabpanel" aria-labelledby="tabbtn-west">' + renderWestern(rep) + '</div>';
+    html += '<div class="wf-panel" id="tab-east" role="tabpanel" aria-labelledby="tabbtn-east" hidden>' + renderEastern(rep) + '</div>';
+
+    // tarot cross-link
+    html += '<section class="tarot-cross" id="tarot-cross" aria-label="' + esc(u.tarot.label) + '">' +
+      '<div class="tarot-cross__txt"><span class="tarot-cross__eyebrow">🔮 ' + esc(u.tarot.label) + '</span>' +
+      '<h2>' + esc(u.tarot.title) + '</h2><p>' + esc(u.tarot.sub) + '</p></div>' +
+      '<a class="btn tarot-cross__cta" href="../tarot/' + esc(LANG) + '/">' + esc(u.tarot.cta) + '</a></section>';
+
+    // reviews
+    html += '<section class="sec revbox" id="reviews" data-slug="fortune-' + esc(LANG) + '" aria-label="' + esc(u.reviews.title) + '">' +
+      '<h2 class="sec__h"><span class="dot"></span>' + esc(u.reviews.title) + '</h2>' +
+      '<p class="sec__lead small">' + esc(u.reviews.sub) + '</p>' +
+      '<div class="rev-sum" data-rev-sum="1">' + esc(u.reviews.loading) + '</div>' +
+      '<div class="rev-list" data-rev-list="1"></div>' +
+      '<div class="rev-form" data-rev-form="1">' +
+      '<div class="rev-stars" role="group" aria-label="' + esc(u.reviews.title) + '">' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="revstar" data-star="' + n + '" aria-label="' + esc(t(u.reviews.starAria, { n: n })) + '">★</button>'; }).join('') +
+      '</div>' +
+      '<div class="rev-row"><input type="text" class="rev-input" maxlength="200" placeholder="' + esc(u.reviews.ph) + '" aria-label="' + esc(u.reviews.inputAria) + '">' +
+      '<button type="button" class="btn rev-send" data-rev-send="1">' + esc(u.reviews.send) + '</button></div>' +
+      '<p class="rev-msg" data-rev-msg="1" aria-live="polite"></p></div>' +
+      '<button type="button" class="rev-more btn btn--ghost" data-rev-more="1" hidden>' + esc(u.reviews.more) + '</button>' +
+      '</section>';
+
+    root.innerHTML = html;
+
+    // tab events
+    $$('.wf-tab', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var which = btn.getAttribute('data-tab');
+        $$('.wf-tab', root).forEach(function (b) { var on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        $('#tab-west', root).hidden = which !== 'west';
+        $('#tab-east', root).hidden = which !== 'east';
+      });
+    });
+    var again = $('#btn-again');
+    if (again) again.addEventListener('click', function () { var card = $('#form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+    mountReviews(root);
+  }
+
+  /* ---------- Reviews (real D1 only, zero fake numbers) ---------- */
+  var API = (g.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api').replace(/\/+$/, '');
+  function mountReviews(root) {
+    var box = $('.revbox', root); if (!box) return;
+    var slug = box.getAttribute('data-slug');
+    var sumEl = $('[data-rev-sum]', box), listEl = $('[data-rev-list]', box), msgEl = $('[data-rev-msg]', box);
+    var moreBtn = $('[data-rev-more]', box), sendBtn = $('[data-rev-send]', box), input = $('.rev-input', box);
+    var state = { rating: 0, offset: 0, list: [], total: 0, hasMore: false, sending: false };
+    function paintStars() { $$('.revstar', box).forEach(function (b) { b.classList.toggle('is-on', parseInt(b.getAttribute('data-star'), 10) <= state.rating); }); }
+    $$('.revstar', box).forEach(function (b) {
+      b.addEventListener('click', function () { state.rating = parseInt(b.getAttribute('data-star'), 10); paintStars(); });
+    });
+    function paintSum() {
+      if (state.total > 0) sumEl.textContent = t(C.ui.reviews.summary, { avg: (state.avg || 0).toFixed(1), n: state.total });
+      else sumEl.textContent = C.ui.reviews.empty;
+    }
+    function paintList() {
+      if (!state.list.length) { listEl.innerHTML = ''; return; }
+      listEl.innerHTML = state.list.map(function (r) {
+        var stars = ''; for (var i = 0; i < 5; i++) stars += i < (r.rating || 0) ? '★' : '☆';
+        var dt = r.created_at ? fmtDate(new Date(r.created_at), { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+        return '<div class="rev-item"><div class="rev-item__top"><b class="rev-item__stars" aria-label="' + (r.rating || 0) + '/5">' + stars + '</b>' +
+          '<span class="rev-item__meta">' + esc(r.nickname || '') + (dt ? ' · ' + esc(dt) : '') + '</span></div>' +
+          (r.comment ? '<p class="rev-item__txt">' + esc(r.comment) + '</p>' : '') + '</div>';
+      }).join('');
+    }
+    function load(reset) {
+      if (reset) { state.offset = 0; state.list = []; }
+      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=3&offset=' + state.offset + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || j.ok !== true) throw new Error('bad');
+          var rows = j.reviews || [];
+          state.list = reset ? rows.slice() : state.list.concat(rows);
+          state.offset = state.list.length;
+          state.total = Number(j.review_count) || 0;
+          state.avg = Number(j.average_rating) || 0;
+          state.hasMore = !!j.has_more || state.list.length < state.total;
+          paintSum(); paintList();
+          moreBtn.hidden = !state.hasMore;
+        })
+        .catch(function () { sumEl.textContent = ''; moreBtn.hidden = true; });
+    }
+    moreBtn.addEventListener('click', function () { load(false); });
+    sendBtn.addEventListener('click', function () {
+      if (state.sending) return;
+      var comment = (input.value || '').trim();
+      if (!state.rating) { msgEl.textContent = C.ui.reviews.rate; return; }
+      if (!comment) { input.focus(); return; }
+      state.sending = true; sendBtn.disabled = true;
+      fetch(API + '/reviews', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ slug: slug, lang: LANG, rating: state.rating, nickname: '', comment: comment })
+      }).then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.j && res.j.ok) {
+            var rv = res.j.review || { rating: state.rating, comment: comment, created_at: new Date().toISOString(), nickname: '' };
+            state.list.unshift(rv); state.offset = state.list.length;
+            if (res.j.summary) { state.total = Number(res.j.summary.review_count) || state.total + 1; state.avg = Number(res.j.summary.average_rating) || state.avg; }
+            else { state.total += 1; }
+            paintSum(); paintList();
+            input.value = ''; state.rating = 0; paintStars();
+            msgEl.textContent = C.ui.reviews.thanks;
+          } else {
+            msgEl.textContent = (res.st === 429) ? C.ui.reviews.rate : C.ui.reviews.err;
+          }
+        })
+        .catch(function () { msgEl.textContent = C.ui.reviews.err; })
+        .then(function () { state.sending = false; sendBtn.disabled = false; });
+    });
+    load(true);
+  }
+
+  /* ---------- CJ offers (de/fr/es only — preserved exactly) ---------- */
+  function renderCjOffers() {
+    var cj = C.cj || (C.ui && C.ui.cj);
+    if (!cj || !cj.items || !cj.items.length) return;
+    if (doc.getElementById('cj-offers')) return;
+    var isGk = /(^|\.)gameok\.net$/i.test(location.hostname || '');
+    var pid = isGk ? '101966187' : '101966186';
+    function urlOf(it) { var u = (isGk && it.urlGameok) ? it.urlGameok : it.url; return String(u || '').replace(/\{PID\}/g, pid); }
+    var host = doc.createElement('section');
+    host.className = 'cj-box'; host.id = 'cj-offers'; host.setAttribute('data-cj', '1');
+    host.setAttribute('aria-label', cj.label || 'AD');
+    var h = '<span class="cj-label">' + esc(cj.label || '') + '</span>' +
+      '<h2 class="cj-title">' + esc(cj.title || '') + '</h2>' +
+      '<p class="cj-sub">' + esc(cj.sub || '') + '</p><div class="cj-grid">';
+    cj.items.forEach(function (it) {
+      h += '<a class="cj-card" href="' + esc(urlOf(it)) + '" target="_blank" rel="sponsored nofollow noopener" data-cj-id="' + esc(it.id || '') + '">' +
+        '<span class="cj-ico" aria-hidden="true">' + esc(it.icon || '✨') + '</span>' +
+        '<span class="cj-body"><b class="cj-name">' + esc(it.title || '') + '</b>' +
+        '<span class="cj-desc">' + esc(it.desc || '') + '</span>' +
+        '<span class="cj-cta">' + esc(it.cta || '') + '</span></span></a>';
+    });
+    h += '</div><p class="cj-note">' + esc(cj.note || '') + '</p>';
+    host.innerHTML = h;
+    var anchor = $('#ad-top');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling);
+    else { var mainEl = doc.querySelector('main') || doc.body; mainEl.appendChild(host); }
+  }
+
+  /* ---------- Ads (AdSense — same config as before) ---------- */
+  function renderAds() {
+    var cfgAds = CFG.adsense || {};
+    if (!cfgAds.client || !cfgAds.slot) return;
+    if (g.FORTUNE_NO_ADS) return;
+    $$('.ad-slot').forEach(function (host) {
+      if (host.getAttribute('data-ad-done') === '1') return;
+      try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') return; } catch (e) {}
+      host.setAttribute('data-ad-done', '1');
+      var lbl = el('span', 'adlbl', esc(C.ui.adLabel)); lbl.setAttribute('aria-hidden', 'true');
+      var ins = doc.createElement('ins'); ins.className = 'adsbygoogle'; ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', cfgAds.client);
+      ins.setAttribute('data-ad-slot', cfgAds.slot);
+      ins.setAttribute('data-ad-format', 'horizontal');
+      ins.setAttribute('data-full-width-responsive', 'false');
+      host.appendChild(lbl); host.appendChild(ins);
+      if (!doc.querySelector('script[data-fa-ads="1"]')) {
+        var s = doc.createElement('script'); s.async = true; s.setAttribute('data-fa-ads', '1');
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfgAds.client);
+        s.crossOrigin = 'anonymous'; doc.head.appendChild(s);
+      }
+      try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) {}
+    });
+  }
+
+  var state = { report: null };
+
+  function initChrome() {
+    var tb = $('#themebtn');
+    if (tb) tb.addEventListener('click', function () {
+      var root = doc.documentElement;
+      var cur = root.getAttribute('data-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    });
+    var tt = $('#toTop');
+    if (tt) tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    var ag = $('#btn-again');
+    if (ag) ag.addEventListener('click', function () { var card = $('#form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  }
+
+  /* Zero-Hanja on Western pages: the shared master frame renders language links as
+     native scripts for the Japanese and Chinese links. Rewrite only their link text for these 4 locales. */
+  var LANG_SHORT = {
+    en: { ja: 'Japanese', zh: 'Chinese (Trad.)' },
+    de: { ja: 'Japanisch', zh: 'Chinesisch' },
+    fr: { ja: 'Japonais', zh: 'Chinois' },
+    es: { ja: 'Japonés', zh: 'Chino' }
+  };
+  function sanitizeLangLinks() {
+    var m = LANG_SHORT[LANG] || LANG_SHORT.en;
+    $$('a[data-mpf-lang-btn="ja"], .langbar__btn[hreflang="ja"]').forEach(function (a) { if (a.textContent !== m.ja) a.textContent = m.ja; });
+    $$('a[data-mpf-lang-btn="zh"], .langbar__btn[hreflang="zh-Hant"]').forEach(function (a) { if (a.textContent !== m.zh) a.textContent = m.zh; });
+  }
+
+  doc.addEventListener('DOMContentLoaded', function () {
+    initForm();
+    initChrome();
+    renderCjOffers();
+    renderAds();
+    sanitizeLangLinks();
+    try {
+      var mo = new MutationObserver(function () { sanitizeLangLinks(); });
+      mo.observe(doc.body, { childList: true, subtree: true });
+    } catch (e) {}
+    setTimeout(sanitizeLangLinks, 400);
+    setTimeout(sanitizeLangLinks, 1500);
+  });
+
+  g.WesternFortuneApp = { state: state, analyze: E.analyze };
+})(typeof window !== 'undefined' ? window : globalThis);
