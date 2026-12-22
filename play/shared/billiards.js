@@ -79,12 +79,12 @@
         shootBtn.disabled = busy || over;
         KP.logic.billiards.live = { me: me, ai: ai, k: k, ang: ang, power: power, shots: shots, alive: alive, over: over };
       }
-      /* 공이 하나도 남지 않았으면 득점(me vs ai) 비교로 즉시 종국 (동점은 나의 승리로 처리) */
+      /* 공이 하나도 남지 않았으면 득점(me vs ai) 비교로 즉시 종국 — 동점은 무승부(1=승, 0=무, -1=패) */
       function endIfEmpty() {
         if (over) return true;
-        if (me >= k) { finish(true); return true; }
-        if (ai >= k) { finish(false); return true; }
-        if (remaining() === 0) { finish(me >= ai); return true; }
+        if (me >= k || ai >= k || remaining() === 0) {
+          finish(me > ai ? 1 : (me === ai ? 0 : -1)); return true;
+        }
         return false;
       }
       function shoot() {
@@ -112,14 +112,25 @@
       }
       function hint() {
         if (over || busy) return;
-        shots++;
-        for (var i = 0; i < balls.length; i++) if (!balls[i].dead) { balls[i].dead = true; break; }
-        me++; KP.v6.sfx('gogo'); KP.v6.setMsg(msg, KP.t('bil_pot')); paint();
-        endIfEmpty();
+        /* 가이드만 표시 — 공을 대신 포켓하거나 샷을 실행하지 않는다. 공을 맞히는 각도를 조준선에 보여 주고 파워만 추천 */
+        var bestAng = null, bestD = 1e9;
+        for (var deg = 0; deg < 360; deg += 3) {
+          var res = shotPath(0.25, 0.25, deg * Math.PI / 180, balls);
+          if (res.hit >= 0) {
+            var b = balls[res.hit];
+            var d = Math.hypot(b.x - 0.25, b.y - 0.25);
+            if (d < bestD) { bestD = d; bestAng = deg; }
+          }
+        }
+        if (bestAng == null) bestAng = Math.round(ang);
+        ang = bestAng; power = 3;
+        KP.v6.sfx('gogo'); paint();
+        KP.v6.setMsg(msg, '💡 ' + KP.t('bil_aim'));
       }
       function finish(win) {
         over = true;
-        if (win) { status.textContent = KP.t('bil_win'); KP.v6.win(holder, ctx, { title: KP.t('bil_win'), subKey: 'bil_winSub', vars: { s: shots }, speak: KP.t('bil_win') }); }
+        if (win > 0) { status.textContent = KP.t('bil_win'); KP.v6.win(holder, ctx, { title: KP.t('bil_win'), subKey: 'bil_winSub', vars: { s: shots }, speak: KP.t('bil_win') }); }
+        else if (win === 0) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bil_loseSub', vars: { n: remaining() } }); }
         try { KP.logic.billiards.live = { me: me, ai: ai, k: k, shots: shots, alive: remaining(), over: over }; } catch (e) {}
       }

@@ -12,10 +12,11 @@
     { rand: 0, depth: 1, noise: 30, pick: 2 },
     { rand: 0, depth: 1, noise: 18, pick: 1 },
     { rand: 0, depth: 2, noise: 10, pick: 1 },
-    { rand: 0, depth: 2, noise: 3, pick: 1 },
-    { rand: 0, depth: 3, noise: 0, pick: 1 },
-    { rand: 0, depth: 3, noise: 0, pick: 1 }
+    { rand: 0, depth: 3, noise: 3, pick: 1 },
+    { rand: 0, depth: 4, noise: 0, pick: 1 },
+    { rand: 0, depth: 5, noise: 0, pick: 1 }
   ];
+  var SEARCH_DEADLINE = 0;
   var N_DIRS = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
   var B_DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
   var R_DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
@@ -195,6 +196,7 @@
     return (c ? PVAL[c.toLowerCase()] : 0) + (mv.promo ? 800 : 0);
   }
   function search(pos, depth, alpha, beta) {
+    if (SEARCH_DEADLINE && Date.now() > SEARCH_DEADLINE) return evalPos(pos);
     var moves = legalMoves(pos);
     if (!moves.length) {
       if (inCheck(pos.board, pos.turn)) return pos.turn === 'w' ? (-90000 - depth) : (90000 + depth);
@@ -230,14 +232,29 @@
     var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
     if (cfg.rand && rnd() < cfg.rand) return moves[Math.floor(rnd() * moves.length)];
     var depth = cfg.depth;
-    var scored = moves.map(function (mv) {
-      var np = applyMove(pos, mv);
-      var sc = search(np, depth - 1, -Infinity, Infinity); /* white-perspective; AI is black → minimize */
-      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
-    });
-    scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
-    return scored[0].mv;
+    /* 반복 심화 + 시간 상한 — 최고난이도(깊이 5)도 멈추지 않고, 완료된 깊이의 최선수 유지 */
+    var budget = depth >= 4 ? 1200 : (depth >= 3 ? 500 : 0);
+    var t0 = Date.now();
+    var order = moves.slice(), bestMv = order[0];
+    for (var d = 1; d <= depth; d++) {
+      var scored = [], aborted = false;
+      for (var i = 0; i < order.length; i++) {
+        if (budget && Date.now() - t0 > budget) { aborted = true; break; }
+        var mv = order[i];
+        var np = applyMove(pos, mv);
+        SEARCH_DEADLINE = budget ? (t0 + budget) : 0;
+        var sc = search(np, d - 1, -Infinity, Infinity); /* white-perspective; AI is black → minimize */
+        SEARCH_DEADLINE = 0;
+        scored.push({ mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise });
+      }
+      if (!scored.length || scored.length < order.length) break;
+      scored.sort(function (a, b) { return a.sc - b.sc; });
+      order = scored.map(function (x) { return x.mv; });
+      bestMv = order[0];
+      if (cfg.pick > 1 || d >= depth) break;
+    }
+    if (cfg.pick > 1) return order[Math.min(order.length - 1, Math.floor(rnd() * cfg.pick))];
+    return bestMv;
   }
   function sqName(sq) { return 'abcdefgh'[sq & 7] + (8 - (sq >> 3)); }
 

@@ -9,7 +9,7 @@
   var SUITS = ['♣', '♦', '♠', '♥'], RNAMES = ['', '', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
   function makeDeck(rnd) { var d = []; for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
   function pts(c) { return c.s === 3 ? 1 : ((c.s === 2 && c.r === 12) ? 13 : 0); }
-  function newState() { return { hands: [[], [], [], []], scores: [0, 0, 0, 0], trick: [], led: -1, leader: 0, turn: 0, heartsBroken: false, phase: 'pass', passed: [], roundPts: [0, 0, 0, 0], trickNo: 0, passDir: 1 }; }
+  function newState() { return { hands: [[], [], [], []], scores: [0, 0, 0, 0], trick: [], led: -1, leader: 0, turn: 0, heartsBroken: false, phase: 'pass', passed: [], roundPts: [0, 0, 0, 0], trickNo: 0, passDir: 1, played: [] }; }
   function sortHand(h) { var so = [0, 1, 2, 3]; return h.slice().sort(function (a, b) { var d = so.indexOf(a.s) - so.indexOf(b.s); return d ? d : a.r - b.r; }); }
   function legalCards(st, p) {
     var h = st.hands[p]; if (!h.length) return [];
@@ -40,31 +40,55 @@
     function ptsOf(c) { return pts(c); }
     var trickPts = 0, qsInTrick = false, maxLed = -1;
     trick.forEach(function (t) { trickPts += ptsOf(t.c); if (t.c.s === 2 && t.c.r === 12) qsInTrick = true; if (t.c.s === st.led) maxLed = Math.max(maxLed, t.c.r); });
+    /* 카드 카운팅 — 이미 나온 카드(st.played)와 내 손패로 남은 카드를 파악 */
+    var seen = {};
+    (st.played || []).forEach(function (c) { seen[c.s + ':' + c.r] = 1; });
+    st.hands[p].forEach(function (c) { seen[c.s + ':' + c.r] = 1; });
+    var led = st.led;
+    function leftAbove(suit, rank) { var n = 0; for (var r = rank + 1; r <= 14; r++) if (!seen[suit + ':' + r]) n++; return n; }
+    var qsLeft = !seen['2:12'];
+    var unknown = Math.max(1, 52 - (st.played ? st.played.length : 0) - st.hands[p].length);
+    var lastToPlay = (trick.length === 3);
     var pick = legal[0], bestVal = -1e9;
     for (var i = 0; i < legal.length; i++) {
       var c = legal[i], val;
       var isQS = (c.s === 2 && c.r === 12), isHeart = (c.s === 3);
       if (trick.length === 0) {
-        // 선(리드): 낮은 일반 카드 우선, 하트·Q스페이드 리드 꺼림
+        /* 선(리드): 낮은 카드로 안전하게, 하트·Q스페이드·고위 카드는 꺼림 */
         val = -c.r * 1.0 - (isHeart ? 8 : 0) - (isQS ? 14 : 0);
+        if (c.s === 2 && c.r >= 12) val -= 3; /* 스페이드 고위 카드 리드 자제(Q♠ 유도 위험) */
       } else {
-        var wins = (c.s === st.led) && (c.r > maxLed);
+        var following = (c.s === led);
+        var wins = following && (c.r > maxLed);
         if (wins) {
-          // 이 트릭을 가져감 → 걸린 벌점 전부 내 몫 (나쁨)
-          val = -(trickPts + ptsOf(c)) * 2.0 - c.r * 0.2;
+          /* 이 트릭을 가져갈 위험 — 나보다 높은 같은 무늬 미확인 카드 수로 추정, 마지막 순서는 확정 */
+          var take = trickPts + ptsOf(c);
+          var risk;
+          if (lastToPlay) risk = 1;
+          else {
+            var above = leftAbove(led, c.r);
+            risk = Math.min(0.95, 0.12 + 0.88 * (above / unknown));
+            if (trick.length === 2) risk = Math.max(risk, 0.3);
+          }
+          var danger = take > 0 ? take : (qsLeft ? 2.2 : 0.35);
+          val = -danger * (0.75 + risk * 1.6) - c.r * 0.12;
+          /* 달 쏘기: 내가 이미 벌점을 많이 모았으면 남은 하트를 쓸어담는 것도 가치 */
+          if ((st.roundPts[p] || 0) >= 14) val += take * 0.8;
+        } else if (following) {
+          /* 같은 무늬로 따라가되 이기지 않을 때: 높은 카드를 털어내는 것이 좋다 */
+          val = c.r * 0.3;
         } else {
-          // 남에게 벌점을 넘김 → 좋음
-          val = 0;
-          if (isQS && !wins) val += 16;
-          else if (isHeart) val += 3.5;
-          val -= c.r * 0.45; /* 높은 카드는 아껴요 */
-          if (isQS) val += (c.s === st.led ? 0 : 2);
+          /* 무늬가 없을 때(버리기): Q♠·하트를 먼저 턴다 */
+          val = -c.r * 0.1;
+          if (isQS) val += qsLeft ? 30 : 6;
+          else if (isHeart) val += 4 + c.r * 0.25;
+          else val -= 2;
         }
       }
       if (lv <= 2) val += Math.random() * 14;
       else if (lv <= 4) val += Math.random() * 7;
       else if (lv <= 6) val += Math.random() * 3;
-      else val += Math.random() * 0.4;
+      else if (lv <= 7) val += Math.random() * 1.0;
       if (val > bestVal) { bestVal = val; pick = c; }
     }
     return pick;
@@ -149,7 +173,7 @@
         var deck = makeDeck(KP.rng(69000 + ctx.stage * 173 + roundNo * 41 + 5));
         for (var p = 0; p < 4; p++) S.hands[p] = sortHand(deck.slice(p * 13, p * 13 + 13));
         S.trick = []; S.led = -1; S.heartsBroken = false; S.roundPts = [0, 0, 0, 0]; S.phase = 'pass'; S.passed = []; dealAnim = true;
-        S.trickNo = 0;
+        S.trickNo = 0; S.played = [];
         /* 패스 방향 회전: 좌(+1) → 우(-1) → 마주보기(+2) → 패스 없음(0) */
         S.passDir = [1, -1, 2, 0][(roundNo - 1) % 4];
         S.leader = rnd() < 0.25 ? 0 : 1 + Math.floor(rnd() * 3);
@@ -202,6 +226,7 @@
       function playCard(p, c) {
         if (over || S.trick.length >= 4) return;
         removeCard(S.hands[p], c); S.trick.push({ p: p, c: c }); trickAnim = true;
+        if (!S.played) S.played = []; S.played.push(c);
         if (S.trick.length === 1) S.led = c.s;
         if (c.s === 3) S.heartsBroken = true;
         KP.v6.sfx('card');

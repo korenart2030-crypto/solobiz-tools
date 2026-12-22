@@ -95,7 +95,7 @@
       var cfg = STAGES[ctx.stage];
       var rnd = KP.rng(66000 + ctx.stage * 157 + 23);
       var st = init(cfg.p, cfg.stones);
-      var P = cfg.p, over_ = false, busy = false;
+      var P = cfg.p, over_ = false, busy = false, hintPit = -1;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-mc-status': '1', text: KP.t('mc_status') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-mc-chip': '1' });
       var msg = KP.v6.msg();
@@ -107,17 +107,18 @@
       board.appendChild(aiRow); board.appendChild(midRow); board.appendChild(meRow);
       var hintBtn = KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-mc-hint': '1' }, function () {
         if (over_ || busy || st.turn !== 'me') return;
+        /* 가이드만 표시 — 추천 밭을 반짝 강조하고 씨앗은 사용자가 고른다 */
         var nodes = { n: 0 };
         var mv = bestMove(st, 'me', 4, -1e12, 1e12, nodes).pit;
         if (mv < 0 || st.me[mv] <= 0) { for (var k = 0; k < P; k++) if (st.me[k] > 0) { mv = k; break; } }
-        if (mv >= 0) { KP.v6.sfx('gogo'); playerMove(mv); }
+        if (mv >= 0) { hintPit = mv; KP.v6.sfx('gogo'); paint(); KP.v6.setMsg(msg, '💡 ' + KP.t('v6_hint')); }
       });
       root.appendChild(status); root.appendChild(chip); root.appendChild(msg); root.appendChild(board); root.appendChild(KP.h('div', { class: 'v6row' }, [hintBtn, KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })])); root.appendChild(holder);
       ctx.onCleanup(function () { over_ = true; });
 
       function pitBtn(side, i) {
         var v = side === 'me' ? st.me[i] : st.ai[i];
-        var b = KP.h('button', { class: 'v6cell', type: 'button', 'data-mc-pit': side + i, 'aria-label': side + ' ' + i },
+        var b = KP.h('button', { class: 'v6cell' + (side === 'me' && i === hintPit ? ' is-hint' : ''), type: 'button', 'data-mc-pit': side + i, 'aria-label': side + ' ' + i },
           [KP.h('b', { text: String(v) }), KP.h('small', { text: side === 'me' ? '▲' : '▼' })]);
         b.style.width = '48px'; b.style.height = '48px'; b.style.aspectRatio = 'auto'; b.style.fontSize = '18px';
         if (side === 'me') b.addEventListener('click', function () { playerMove(i); });
@@ -135,6 +136,7 @@
       }
       function playerMove(i) {
         if (over_ || busy || st.turn !== 'me' || st.me[i] <= 0) return;
+        hintPit = -1;
         var r = sow(st, 'me', i);
         KP.v6.sfx('tile');
         if (r.extra) KP.v6.setMsg(msg, KP.t('mc_extra'));

@@ -25,7 +25,7 @@
       guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
       guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 1,000만 냥 = 열람권 1장.',
       guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 나가기]를 누르면 이 급수 선택 화면으로 돌아와 다른 급수로 다시 도전할 수 있어요.',
-      guideLock: "초급·중급은 전 단계 100% 무료예요. 고급은 이메일을 한 번 등록하면 이 게임이 바로 열리고(전자책 열람권 +1장), 친구 추천(+1장) 또는 글로벌 AI 무료 가입 20초(+3장) 중 하나만 하면 모든 게임의 고급·초고난도까지 영구 해제돼요. 유료 구독자는 미션 없이 전 난이도 즉시 오픈!",
+      guideLock: "입문·초급·중급은 전 단계 100% 무료예요. 고급은 첫 단계까지 무료이고, 이메일을 한 번 등록하면 이 게임의 고급 나머지가 바로 열려요(+전자책 열람권 1장). 미션(글로벌 AI 무료 가입 20초 +3장 / 친구 추천 +1장)을 하나만 하면 모든 게임의 고급·최고 난이도가 영구 해제돼요. 유료 구독자는 즉시 전부 열려요.",
       curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
     },
     en: {
@@ -35,7 +35,7 @@
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
       guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Exit] during play to come back to this level-select screen and try another level.',
-      guideLock: "Beginner and Intermediate are 100% free. One email registration opens this game’s Advanced levels (+1 Book Pass), and ONE quick mission — share with a friend (+1 pass) or a free global AI sign-up, 20 s (+3 passes) — unlocks every game’s Advanced and Master levels forever. Subscribers get every level instantly with no mission!",
+      guideLock: "Starter, Beginner and Intermediate are 100% free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick mission (free global AI sign-up, 20 s, +3 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
@@ -45,7 +45,7 @@
       guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
       guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
       guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[✕ やめる]を押すと、この級選択画面に戻って別の級に挑戦できます。',
-      guideLock: "初級・中級は全ステージ100%無料です。上級はメールを1回登録するとこのゲームがすぐに開き（電子書籍チケット+1枚）、友だち紹介（+1枚）またはグローバルAI無料登録20秒（+3枚）のどちらか1つで、全ゲームの上級・最高難度までずっと解放されます。有料サブスクはミッションなしで全難易度すぐに解放！",
+      guideLock: "入門・初級・中級は全ステージ100%無料です。上級は最初の1ステージまで無料、メールを1回登録するとこのゲームの上級の残りがすぐに開きます（電子書籍チケット+1枚）。ミッション（グローバルAI無料登録20秒+3枚／友だち紹介+1枚）を1つこなすと、全ゲームの上級・最上級がずっと解放されます。有料サブスクはミッションなしで全難易度がすぐに解放！",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
     zh: {
@@ -55,7 +55,7 @@
       guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「兩」遊戲幣和高手對決的專用房。',
       guideBigTitle: '🔥 高手大局', guideBig: '用「兩」遊戲幣和高手對決的專用房。1,000 萬兩 = 圖書券 1 張。',
       guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[✕ 離開]即可回到這個選等級畫面，再選其他等級重新挑戰。',
-      guideLock: "初級・中級全部關卡 100% 免費。只要登記一次電郵，本遊戲的高級立刻開啟（電子書閱覽券 +1 張）；推薦好友（+1 張）或全球 AI 免費註冊 20 秒（+3 張）任選其一，就能永久解鎖所有遊戲的高級與最高難度。付費訂閱不需任務，全難度立即開啟！",
+      guideLock: "入門、初級、中級全部關卡 100% 免費。高級第一關也免費，登記一次電郵即可開啟本遊戲高級的其餘關卡（電子書閱覽券 +1 張）。完成一項任務（全球 AI 免費註冊 20 秒 +3 張／推薦好友 +1 張），所有遊戲的高級與最高難度永久解鎖。付費訂閱不需任務，全難度立即開啟！",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
     },
     de: {
@@ -65,7 +65,7 @@
       guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Nyang-Spielgeld.',
       guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Nyang-Spielgeld. 10 Mio. Nyang = 1 Buch-Pass.',
       guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Beenden] während des Spiels kommst du zur Stufenwahl zurück und kannst eine andere Stufe versuchen.',
-      guideLock: "Anfänger und Mittelstufe sind 100 % kostenlos. Einmal E-Mail registrieren öffnet die Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass), und EINE kurze Mission – Freund empfehlen (+1 Pass) oder 20 s kostenlose globale KI-Anmeldung (+3 Pässe) – schaltet Fortgeschritten & Meister aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
+      guideLock: "Einstieg, Anfänger und Mittelstufe sind 100 % kostenlos. Auch die erste Fortgeschrittenen-Stufe ist frei – eine E-Mail-Registrierung öffnet die übrigen Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass). EINE kurze Mission (20 s kostenlose globale KI-Anmeldung +3 Pässe / Freund empfehlen +1 Pass) schaltet Fortgeschritten & Experte aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
       curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
     },
     fr: {
@@ -75,7 +75,7 @@
       guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
       guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 10 M de pièces = 1 Pass Livre.',
       guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Quitter] vous ramène à cet écran de choix pour essayer un autre niveau.',
-      guideLock: "Débutant et Intermédiaire sont 100 % gratuits. Une inscription e-mail ouvre les niveaux Avancé de ce jeu (+1 Pass Livre), et UNE petite mission — recommander à un ami (+1 pass) ou inscription gratuite à l’IA mondiale, 20 s (+3 pass) — débloque pour toujours Avancé et Maître de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
+      guideLock: "Initiation, Débutant et Intermédiaire sont 100 % gratuits. Le premier niveau Avancé est aussi gratuit : une inscription e-mail ouvre le reste des niveaux Avancé de ce jeu (+1 Pass Livre). UNE petite mission — inscription gratuite à l’IA mondiale, 20 s (+3 pass) ou recommandation à un ami (+1 pass) — débloque pour toujours Avancé et Expert de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
       curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
     },
     es: {
@@ -85,7 +85,7 @@
       guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
       guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 10 millones de monedas = 1 Pase de Libro.',
       guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Salir] te devuelve a esta pantalla de niveles para probar otro.',
-      guideLock: "Principiante e Intermedio son 100 % gratis. Un registro por correo abre los niveles Avanzado de este juego (+1 Pase de Libro), y UNA misión rápida — recomendar a un amigo (+1 pase) o registro gratis en la IA global, 20 s (+3 pases) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
+      guideLock: "Iniciación, Principiante e Intermedio son 100 % gratis. El primer nivel Avanzado también es gratis: un registro por correo abre el resto de los niveles Avanzado de este juego (+1 Pase de Libro). UNA misión rápida — registro gratis en la IA global, 20 s (+3 pases) o recomendar a un amigo (+1 pase) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
       curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
   };
@@ -402,7 +402,7 @@
   /* ---------- 책 열람권: 게임 난이도 그룹(초급·중급·고급·최고난도) 완주 → korenart.kr 서재로 유도 ---------- */
   KP.tickets = (function () {
     var KEY = 'knplay_tickets_v1';
-    var REWARD = [1, 1, 3, 3]; /* 초급 +1 · 중급 +1 · 고급 +3 · 최고난도(보너스) +3 */
+    var REWARD = [1, 1, 1, 3, 3]; /* 입문 +1 · 초급 +1 · 중급 +1 · 고급 +3 · 최고 난이도(보너스) +3 */
     function load() {
       var o = null;
       try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
@@ -479,7 +479,7 @@
       refreshChips(gameId, g);
       refreshHeader(true);
       try { if (KP.track) KP.track('ticket_grant', { game_id: gameId, group: g, reward: reward, total: o.count }); } catch (e) {}
-      return { gameId: gameId, g: g, reward: reward, total: o.count, groupLabel: glabel, bonus: g >= 3 };
+      return { gameId: gameId, g: g, reward: reward, total: o.count, groupLabel: glabel, bonus: g >= 4 };
     }
     function refreshChips(gameId, g) {
       try {
@@ -655,18 +655,18 @@
     var WAIT_MS = 20000;
     var modal = null, pending = null, aiBtn = null, msg2 = null, listenersOn = false;
     var FB = {
-      gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Beginner and Intermediate are all 100% free. ① Email registration opens this game’s Advanced levels. ② One quick mission unlocks Advanced & Master levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
-      gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick mission first — free global AI sign-up, 20 s (+3 passes) — to unlock Advanced & Master levels of every game forever; ③ a subscription opens everything instantly.',
+      gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One mission unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick mission first (free global AI sign-up, 20 s, +3 passes) to unlock Advanced & Expert levels of every game forever; ③ a subscription opens everything instantly.',
       gatePlayBtn: '▶ Play this level',
-      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Free global AI sign-up, 20 s (+3 passes) unlocks Advanced & Master levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
-      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Beginner and Intermediate are 100% free. ① Email registration opens this game’s Advanced levels right away. ② One quick mission (free global AI sign-up, 20 s, +3 passes first) unlocks Advanced & Master levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
-      gateOpt1Title: '① Email registration (first time only) — current game’s Advanced + 1 free Book Pass', gateOpt1Desc: 'Register your email once and this game’s Advanced levels open right away. You also get 1 free Book Pass for ebooks. Already registered? No need to enter it again.',
-      gateOpt2Title: '② Quick mission — Advanced & Master levels of ALL games forever + Book Passes (global AI 20 s +3 first · friend share +1 backup)', gateOpt2Desc: 'Start with the free global AI sign-up, 20 s (+3 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
+      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Free global AI sign-up, 20 s (+3 passes) unlocks Advanced & Expert levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
+      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One quick mission (free global AI sign-up, 20 s, +3 passes first) unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateOpt1Title: '① Email registration (first time only) — current game’s remaining Advanced levels + 1 free Book Pass', gateOpt1Desc: 'Register your email once and the rest of this game’s Advanced levels open right away. You also get 1 free Book Pass for ebooks. Already registered? No need to enter it again.',
+      gateOpt2Title: '② Quick mission — Advanced & Expert levels of ALL games forever + Book Passes (global AI 20 s +3 first · friend share +1 backup)', gateOpt2Desc: 'Start with the free global AI sign-up, 20 s (+3 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
       gateOpt3Title: '③ Monthly/yearly ad-free subscription — everything unlocked instantly, no mission', gateOpt3Desc: 'A subscription with no ads opens every level of every game immediately — 2.99 €/month or yearly.',
       gateRefBtn: '💬 Share with a friend (+1 pass)', gateAi2Btn: '✨ Free global AI sign-up, 20 s (+3 passes)', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
       gateStage2Missing: 'Finish ① email registration first and everything unlocks right away!', gateAlready: '✓ Email registration complete — no need to enter it again',
       gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Global AI sign-up confirmed',
-      gateMissionDone: '🎉 Advanced & Master levels of every game are unlocked forever! +{n} Book Passes added!',
+      gateMissionDone: '🎉 Advanced & Expert levels of every game are unlocked forever! +{n} Book Passes added!',
       gateAiFast: 'Wait a moment, then come back to this screen.', gateM2ShareText: '🎮 gameok.net — 100% free games & puzzles'
     };
     function t(k, v) { var x = KP.t(k, v); return (x !== k || !FB[k]) ? x : FB[k]; }
@@ -690,11 +690,12 @@
       try { if (window.GAMEOK_APP_MODE === true) return ''; if (typeof window.KORENART_SUBSCRIBE_URL === 'string' && window.KORENART_SUBSCRIBE_URL) return window.KORENART_SUBSCRIBE_URL; } catch (e) {}
       return SUB_DEFAULT;
     }
-    /* 2026-12-21 v9 단계 잠금 최종 규칙 (모든 게임 공통 · 전 언어):
-       · 초급(g=0) + 중급(g=1): 전 단계 100% 무료 오픈 (가입 없이)
-       · 1단계 — 이메일 등록 (최초 1회): 현재 게임의 고급(g=2) 잠금 해제 + 전자책 무료 열람권 1장
+    /* 2026-12-22 v10 5단 난이도 잠금 최종 규칙 (모든 게임 공통 · 전 언어):
+       · 입문(g=0) + 초급(g=1) + 중급(g=2): 전 단계 100% 무료 오픈 (가입 없이)
+       · 고급(g=3): 첫 1단계만 무료 오픈, 나머지는 아래 1단계로 해제
+       · 1단계 — 이메일 등록 (최초 1회): 현재 게임의 고급(g=3) 나머지 잠금 해제 + 전자책 무료 열람권 1장
               (이미 등록한 회원에게는 이메일을 다시 묻지 않고 그 게임 고급을 바로 열어 준다)
-       · 2단계 — 친구 추천(+1장) 또는 글로벌 AI 20초 무료 가입(+1장) 중 하나: 전체 모든 게임의 고급 + 초고난도(g=3) 영구 해제
+       · 2단계 — 친구 추천(+1장) 또는 글로벌 AI 20초 무료 가입(+3장) 중 하나: 전체 모든 게임의 고급 + 최고 난이도(g=4) 영구 해제
        · 3단계 — 월/연 유료 구독: 미션 없이 전부 즉시 해제 (광고 0)
        · 설치 보상 프리패스(10판)는 그대로 사용 가능 */
     function stageGroup(id, idx) {
@@ -702,20 +703,24 @@
         var sm = KP.data && KP.data.stageMeta && KP.data.stageMeta[id];
         if (sm && sm.stages && sm.stages[idx] && sm.stages[idx].g != null) return Number(sm.stages[idx].g) || 0;
       } catch (e) {}
-      return idx <= 2 ? 0 : (idx <= 4 ? 1 : 2);
+      return idx <= 2 ? 0 : (idx <= 4 ? 1 : (idx <= 6 ? 2 : (idx <= 8 ? 3 : 4)));
     }
     function stagePosInGroup(id, idx) {
       var gg = stageGroup(id, idx), pos = 0;
       for (var i = 0; i < idx; i++) if (stageGroup(id, i) === gg) pos++;
       return pos;
     }
-    function stageLockBase(id, idx) { return stageGroup(id, idx) >= 2; }
+    function stageLockBase(id, idx) { var gg = stageGroup(id, idx); return gg >= 4 || (gg === 3 && stagePosInGroup(id, idx) > 0); }
     function isStageLocked(id, idx) {
       if (isAi() || adFree()) return false;
       var gg = stageGroup(id, idx);
-      if (gg < 2) return false;
-      if (gg === 2 && gameEmailUnlocked(id)) return false;
-      return passLeft() <= 0;
+      if (gg <= 2) return false;                                  /* 입문(0)·초급(1)·중급(2) 전 단계 무료 */
+      if (gg === 3) {                                             /* 고급(3): 첫 1단계만 무료, 나머지는 이메일/미션 */
+        if (stagePosInGroup(id, idx) === 0) return false;
+        if (gameEmailUnlocked(id)) return false;
+        return passLeft() <= 0;
+      }
+      return passLeft() <= 0;                                     /* 최고 난이도(4): 미션/AI/구독 */
     }
     function stageUnlocked(id, idx) { return !isStageLocked(id, idx); }
     function consumePass(id, idx) {
@@ -874,8 +879,8 @@
       var gate = KP.data.aiGate || { partner: 'AI', url: '#' };
       var partner = gate.partner || 'AI';
       var gg = stageGroup(gameId, stageIdx);
-      if (gg < 2) gg = 2;
-      var isExpert = gg >= 3;
+      if (gg < 3) gg = 3;                 /* 잠긴 첫 그룹 = 고급(3) */
+      var isExpert = gg >= 4;             /* 최고 난이도(4)만 미션 모달 */
       var registered = isRegistered();
       if (modal) finish(false);
       pending = { id: gameId, stage: stageIdx, cb: cb, g: gg };
@@ -896,7 +901,7 @@
       var ehost = KP.h('div', { class: 'gate__emailhost', 'data-gate-emailhost': '1' });
       if (registered) ehost.hidden = true;
       else ehost.appendChild(emailOption(function () {
-        if (pending && pending.g >= 3) { refreshMission(); }
+        if (pending && pending.g >= 4) { refreshMission(); }
         else { finish(true); }
       }));
       opt1.appendChild(ehost);

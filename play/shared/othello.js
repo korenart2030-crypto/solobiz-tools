@@ -6,7 +6,7 @@
     { b: 6, d: 1, err: 0.65, cor: 0.5 }, { b: 6, d: 1, err: 0.50, cor: 0.7 }, { b: 6, d: 1, err: 0.35, cor: 0.9 }, { b: 6, d: 1, err: 0.20, cor: 1.0 },
     { b: 8, d: 1, err: 0.35, cor: 0.6 }, { b: 8, d: 1, err: 0.25, cor: 0.8 }, { b: 8, d: 2, err: 0.15, cor: 0.8 }, { b: 8, d: 2, err: 0.10, cor: 1.0 },
     { b: 8, d: 2, err: 0.08, cor: 1.0 }, { b: 8, d: 2, err: 0.05, cor: 1.1 }, { b: 8, d: 2, err: 0.02, cor: 1.2 }, { b: 8, d: 3, err: 0.03, cor: 1.2 },
-    { b: 8, d: 3, err: 0, cor: 1.3 }, { b: 8, d: 3, err: 0, cor: 1.4 }, { b: 8, d: 4, err: 0, cor: 1.5 }, { b: 8, d: 4, err: 0, cor: 1.8 }
+    { b: 8, d: 3, err: 0, cor: 1.3 }, { b: 8, d: 3, err: 0, cor: 1.4 }, { b: 8, d: 4, err: 0, cor: 1.6 }, { b: 8, d: 5, err: 0, cor: 1.9 }
   ];
   var DIRS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
   function init(stage) {
@@ -50,12 +50,14 @@
     return 2;
   }
   function evaluate(st, p, cor) {
-    var b = st.b, g = st.g, my = 0, opp = 0, pos = 0;
+    var b = st.b, g = st.g, my = 0, opp = 0, pos = 0, empties = 0;
     for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
-      var v = g[r * b + c]; if (!v) continue;
+      var v = g[r * b + c]; if (!v) { empties++; continue; }
       if (v === p) { my++; pos += weight(b, r, c) * cor; } else { opp++; pos -= weight(b, r, c) * cor; }
     }
     var myMob = legal(st, p).length, opMob = legal(st, 3 - p).length;
+    /* 끝내기 국면에서는 돌 수(확정돌) 비중을 올리고, 중반에는 기동력·코너를 본다 */
+    if (empties <= 12) return pos + (my - opp) * 5.0 + (myMob - opMob) * 2;
     return pos + (my - opp) * 1.6 + (myMob - opMob) * 6;
   }
   var NODES = 0, BUDGET = 140000;
@@ -95,7 +97,7 @@
     if (!moves.length) return null;
     var rr = rnd || Math.random;
     if (cfg.err > 0 && rr() < cfg.err) return moves[Math.floor(rr() * moves.length)];
-    NODES = 0; BUDGET = cfg.d >= 4 ? 60000 : 140000;
+    NODES = 0; BUDGET = cfg.d >= 5 ? 400000 : (cfg.d >= 4 ? 200000 : 140000);
     var best = moves[0], bestV = -Infinity;
     for (var i = 0; i < moves.length; i++) {
       var t = clone(st); apply(t, moves[i].r, moves[i].c, p);

@@ -55,8 +55,9 @@
     if (b.cls === 'ttaengjabi' && a.cls === 'ttaeng') return -1;
     if (a.cls === 'ttaengjabi' && b.cls === 'gwangdaeng') return -1;
     if (b.cls === 'ttaengjabi' && a.cls === 'gwangdaeng') return 1;
-    if (a.cls === 'ttaengjabi' && b.cls === 'amhaeng') return 0;
-    if (a.cls === 'amhaeng' && b.cls === 'ttaengjabi') return 0;
+    /* 암행어사(일반패 환산 3끗) vs 땡잡이(0끗) → 암행어사 승 (정통) */
+    if (a.cls === 'ttaengjabi' && b.cls === 'amhaeng') return -1;
+    if (a.cls === 'amhaeng' && b.cls === 'ttaengjabi') return 1;
     if (a.cls === 'ttaengjabi' || a.cls === 'amhaeng') {
       if (b.cls === 'kkeut') return kkeutCmp(a, b);
       return -1;

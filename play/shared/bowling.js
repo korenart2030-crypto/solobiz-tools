@@ -7,9 +7,14 @@
   var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ frames: FRAMES[i], lv: AI_LV[i] });
   function pinsFor(aim, spin, power, lv, rnd) {
     // aim: 0 left,1 center,2 right ; spin: 0 left,1 straight,2 right ; power: 0 soft,1 full
-    if (aim === 1 && spin === 1 && power === 1) return 10;
     /* 급수(lv)가 높을수록 미세하게 더 정확한 투구 */
     var sk = Math.min(0.09, Math.max(0, (lv || 0)) * 0.012);
+    /* 완벽 조합(가운데·스트레이트·힘껏): 초급 단계(lv<=4)는 10핀 확정,
+       최고난이도 단계(lv>=5)는 미세한 타이밍 편차로 10핀이 확정되지 않는다(정답만 찍어 100% 승리 방지) */
+    if (aim === 1 && spin === 1 && power === 1) {
+      if ((lv || 0) <= 4) return 10;
+      return rnd() < (0.30 + (lv || 0) * 0.03) ? 10 : 9;
+    }
     if (aim === spin && power === 1) return 8 + Math.floor(Math.min(0.999, rnd() + sk) * 2);
     if (power === 1) return 5 + Math.floor(Math.min(0.999, rnd() + sk) * 3);
     return 3 + Math.floor(Math.min(0.999, rnd() + sk * 0.5) * 4);
@@ -58,7 +63,8 @@
         if (over || locked) return;
         locked = true; KP.v6.sfx('tile');
         var got = pinsFor(aim, spin, power, lv, rnd);
-        var aiGot = 5 + Math.floor(rnd() * (3 + Math.floor(lv / 3))); if (aiGot > 10) aiGot = 10;
+        /* AI 실력 상향: 최고난이도(lv8)는 9~10핀(AI 최대 10핀), 저난이도는 5~10핀 */
+        var aiGot = 5 + Math.floor(lv * 0.5) + Math.floor(rnd() * (lv >= 8 ? 2 : 3)); if (aiGot > 10) aiGot = 10;
         me += got; ai += aiGot; frame++;
         KP.v6.setMsg(msg, KP.t('bw_result', { me: got, ai: aiGot }));
         paint();
@@ -69,11 +75,14 @@
       }
       function hint() {
         if (over || locked) return;
-        aim = 1; spin = 1; power = 1; roll();
+        /* 가이드만 표시 — 추천 조합을 강조하고 투구는 사용자가 누른다 */
+        aim = 1; spin = 1; power = 1; KP.v6.sfx('gogo'); paint();
+        KP.v6.setMsg(msg, '💡 ' + KP.t('bw_center') + ' · ' + KP.t('bw_spinS') + ' · ' + KP.t('bw_full') + ' → ' + KP.t('bw_roll'));
       }
       function finish() {
         over = true;
-        if (me >= ai) { status.textContent = KP.t('bw_win'); KP.v6.win(holder, ctx, { title: KP.t('bw_win'), subKey: 'bw_winSub', vars: { s: me, ai: ai }, speak: KP.t('bw_win') }); }
+        if (me > ai) { status.textContent = KP.t('bw_win'); KP.v6.win(holder, ctx, { title: KP.t('bw_win'), subKey: 'bw_winSub', vars: { s: me, ai: ai }, speak: KP.t('bw_win') }); }
+        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bw_loseSub', vars: { s: me, ai: ai } }); }
       }
       paint();

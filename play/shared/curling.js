@@ -6,7 +6,13 @@
   var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
   var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ ends: ENDS[i], lv: AI_LV[i] });
   function dist(aim, pow, wind, ice) { return Math.abs(aim - wind) + Math.abs(pow - ice) + 0.3; }
-  function aiDist(lv, rnd) { var max = 2.4 - lv * 0.16; if (max < 0.6) max = 0.6; return 0.6 + Math.round(rnd() * (max - 0.6) * 10) / 10; }
+  /* 최고난이도(lv8)일수록 정답(0.3)에 근접·상회하는 정확도 — lv8은 0.1~0.5 오차로 정답만 찍어도 100% 승리하지 못한다 */
+  function aiDist(lv, rnd) {
+    var min = Math.max(0.1, 0.9 - lv * 0.1);
+    var max = lv >= 8 ? 0.5 : (2.4 - lv * 0.16);
+    if (max < min + 0.15) max = min + 0.15;
+    return min + Math.round(rnd() * (max - min) * 10) / 10;
+  }
   KP.logic = KP.logic || {};
   KP.logic.curling = { STAGES: STAGES, dist: dist, aiDist: aiDist };
 
@@ -64,12 +70,15 @@
       }
       function hint() {
         if (over || locked) return;
-        aim = wind; pow = ice; KP.v6.sfx('gogo'); paint();
-        slide();
+        /* 가이드만 표시 — 정답을 미리 채워 주되 밀기는 사용자가 누른다 */
+        aim = Math.max(-2, Math.min(2, wind)); pow = Math.max(-2, Math.min(2, ice));
+        KP.v6.sfx('gogo'); paint();
+        KP.v6.setMsg(msg, '💡 ' + KP.t('cl_aim') + ' ' + aim + ' · ' + KP.t('cl_pow') + ' ' + pow + ' → ' + KP.t('cl_slide'));
       }
       function finish() {
         over = true;
-        if (me >= ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_winSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) }, speak: KP.t('cl_win') }); }
+        if (me > ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_winSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) }, speak: KP.t('cl_win') }); }
+        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'cl_loseSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) } }); }
         KP.logic.curling.live = { me: me, ai: ai, over: over };
       }

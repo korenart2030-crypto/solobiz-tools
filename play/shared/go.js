@@ -9,10 +9,10 @@
     { b: 19, lv: 3, ro: 2, ms: 0 }, { b: 19, lv: 3, ro: 4, ms: 0 }, { b: 19, lv: 4, ro: 6, ms: 0 },
     { b: 19, lv: 4, ro: 8, ms: 0 }, { b: 19, lv: 5, ro: 10, ms: 0 }, { b: 19, lv: 5, ro: 12, ms: 0 },
     { b: 19, lv: 6, ro: 14, ms: 0 }, { b: 19, lv: 6, ro: 16, ms: 0 },
-    { b: 19, lv: 7, ro: 20, ms: 100 }, { b: 19, lv: 7, ro: 24, ms: 120 },
-    { b: 19, lv: 8, ro: 28, ms: 140 }, { b: 19, lv: 8, ro: 32, ms: 160 },
-    { b: 19, lv: 9, ro: 38, ms: 180 }, { b: 19, lv: 9, ro: 44, ms: 200 },
-    { b: 19, lv: 10, ro: 56, ms: 240 }
+    { b: 19, lv: 7, ro: 28, ms: 120 }, { b: 19, lv: 7, ro: 36, ms: 150 },
+    { b: 19, lv: 8, ro: 56, ms: 220 }, { b: 19, lv: 8, ro: 72, ms: 280 },
+    { b: 19, lv: 9, ro: 112, ms: 460 }, { b: 19, lv: 9, ro: 150, ms: 560 },
+    { b: 19, lv: 10, ro: 220, ms: 820 }
   ];
 
   function neighbors(b, r, c) {
@@ -161,7 +161,7 @@
   }
   /* 몬테카를로 플레이아웃: 고속 휴리스틱 정책으로 끝까지 두어 승패를 셈 (AI = 백(2), 덤 포함) */
   function playout(bd, b, komi, rnd, maxMoves) {
-    var nb = bd.slice(), turn = 1, passes = 0;
+    var nb = bd.slice(), turn = 1, passes = 0, capB = 0, capW = 0;
     for (var m = 0; m < maxMoves; m++) {
       var cs = candidatePoints(nb, b);
       if (!cs.length) break;
@@ -174,13 +174,15 @@
         if (!sim) continue;
         /* 상대의 즉시 잡힘(단수)은 가급적 피함 */
         if (sim.ownLibs === 1 && sim.captured === 0 && rnd() < 0.8) continue;
+        if (turn === 1) capB += sim.captured; else capW += sim.captured;
         nb = sim.nb; turn = 3 - turn; passes = 0; played = true;
         break;
       }
       if (!played) { passes++; if (passes >= 2) break; turn = 3 - turn; }
     }
-    var sc = areaScore(nb, b);
-    return (sc.white + komi) > sc.black;   /* white = AI(2) 승리 여부 */
+    /* 최종 계가와 같은 기준(한국식 집+사석, 덤 포함)으로 승패 판정 */
+    var sc = koreanScore(nb, b, capB, capW, komi);
+    return sc.white > sc.black;   /* white = AI(2) 승리 여부 */
   }
   function aiMove(bd, b, lv, rnd, hashTwoAgo, moveNum, prevPass, stageCfg) {
     var ro = (stageCfg && stageCfg.ro) || 0;
@@ -201,7 +203,7 @@
     if (best.score < -40) return { pass: true };
     /* 깊은 수읽기(2수 앞 상대 위협) — 고급 이상 */
     if (lv >= 5) {
-      var topK = Math.min(list.length, lv >= 8 ? 6 : 4), bestNet = -Infinity, pick5 = best;
+      var topK = Math.min(list.length, lv >= 10 ? 8 : (lv >= 8 ? 6 : 4)), bestNet = -Infinity, pick5 = best;
       for (var t = 0; t < topK; t++) {
         var cand = list[t];
         var threat = oppThreat(cand.nb, b);
@@ -213,7 +215,7 @@
     }
     /* 몬테카를로 수읽기: 상위 후보에 롤아웃을 나눠 승률을 반영 (단계별 ro·시간 상한) */
     if (ro > 0) {
-      var k = Math.min(list.length, lv >= 8 ? 3 : 2);
+      var k = Math.min(list.length, lv >= 10 ? 5 : (lv >= 8 ? 3 : 2));
       var per = Math.max(1, Math.round(ro / k));
       var komi = 6.5; /* 한국식 덤 6.5집 */
       var t0 = Date.now();
@@ -385,7 +387,7 @@
       function duelCount() {
         if (over) return;
         over = true; busy = false;
-        var sc = areaScore(bd, b), w = sc.white + komi, winnerSeat = sc.black > w ? 1 : 2;
+        var sc = koreanScore(bd, b, capB, capW, komi), w = sc.white, winnerSeat = sc.black > w ? 1 : 2;
         var scoreTxt = KP.t('goScoreLine', { b: sc.black, w: w.toFixed(1), k: komi });
         status.textContent = winnerSeat === mySeat ? KP.t('goWin') : KP.t('loseTitle');
         D.finish(winnerSeat === mySeat ? 'win' : 'loss', {});
@@ -427,7 +429,7 @@
       /* 자동 종국 판정 — ① 상대(AI) 전멸 ② 압도적 점수차 ③ AI가 연속으로 유효한 수를 찾지 못함 */
       function checkAutoEnd() {
         if (over || D) return false;
-        var sc = areaScore(bd, b), w = sc.white + komi, lead = sc.black - w;
+        var sc = koreanScore(bd, b, capB, capW, komi), w = sc.white, lead = sc.black - w;
         var sb = countColor(1), sw = countColor(2);
         if (sw === 0 && sb >= 4) { endGame(true, 'wipe'); return true; }
         var minMoves = Math.max(16, Math.round(b * 1.1));
@@ -556,6 +558,7 @@
           if (m.pass) { passes++; return; }
           if (m.score) { duelCountFrom(seat); return; }
           var sim = simulate(bd, b, m.r, m.c, seat);
+          if (!sim || hashes.indexOf(sim.hash) >= 0) return; /* 패·장생 반복 금지(원격 수도 검증) */
           if (sim) { bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0; if (seat === 1) capB += sim.captured; else capW += sim.captured; paint(); if (KP.sfx) KP.sfx.play('stone'); }
         };
         var duelCountFrom = function () {

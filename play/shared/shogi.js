@@ -14,12 +14,13 @@
     { rand: 0.15, depth: 1, noise: 10, pick: 2 },
     { rand: 0.05, depth: 1, noise: 8, pick: 2 },
     { rand: 0, depth: 1, noise: 5, pick: 2 },
-    { rand: 0, depth: 1, noise: 2, pick: 1 },
-    { rand: 0, depth: 2, noise: 8, pick: 1 },
-    { rand: 0, depth: 2, noise: 4, pick: 1 },
-    { rand: 0, depth: 2, noise: 1.5, pick: 1 },
-    { rand: 0, depth: 2, noise: 0, pick: 1 }
+    { rand: 0, depth: 2, noise: 2, pick: 1 },
+    { rand: 0, depth: 2, noise: 6, pick: 1 },
+    { rand: 0, depth: 3, noise: 3, pick: 1 },
+    { rand: 0, depth: 4, noise: 1, pick: 1 },
+    { rand: 0, depth: 5, noise: 0, pick: 1 }
   ];
+  var SEARCH_DEADLINE = 0;
   var GLYPH = { 1: '歩', 2: '香', 3: '桂', 4: '銀', 5: '金', 6: '角', 7: '飛', 8: '玉', 9: 'と', 10: '杏', 11: '圭', 12: '全', 14: '馬', 15: '龍' };
   var VAL = { 1: 1, 2: 3, 3: 4, 4: 6, 5: 7, 6: 9, 7: 11, 8: 1000, 9: 6, 10: 6, 11: 6, 12: 6, 14: 13, 15: 15 };
   var BASE = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 1, 10: 2, 11: 3, 12: 4, 14: 6, 15: 7 };
@@ -191,10 +192,12 @@
   }
   function hasKing(board, side) { return kingSq(board, side) >= 0; }
   function search(state, w, h, depth, alpha, beta) {
+    if (SEARCH_DEADLINE && Date.now() > SEARCH_DEADLINE) return evalState(state);
     var side = state.side;
     if (!hasKing(state.board, side)) return side === 1 ? -90000 - depth : 90000 + depth;
     if (depth <= 0) return evalState(state);
-    var ms = genMoves(state, w, h, side, true);
+    /* 합법수만 탐색(장군 방치·打ち歩詰め 금지) — 이전에는 비합법수 genMoves 를 써서 평가가 왜곡됨 */
+    var ms = legalMoves(state, w, h, side);
     if (!ms.length) return side === 1 ? -90000 - depth : 90000 + depth;
     ms.sort(function (a, b) {
       var ca = a.drop ? 0 : (state.board[a.to] ? VAL[Math.abs(state.board[a.to])] : 0);
@@ -229,15 +232,32 @@
     if (!ms.length) return null;
     var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
     if (cfg.rand && rnd() < cfg.rand) return ms[Math.floor(rnd() * ms.length)];
-    var depth = Math.min(cfg.depth, w === 5 ? 2 : 2);
-    var scored = ms.map(function (mv) {
-      var ns = applyMove(state, mv, w, h);
-      var sc = search(ns, w, h, depth, -Infinity, Infinity); /* sente perspective → AI minimizes */
-      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
-    });
-    scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
-    return scored[0].mv;
+    /* 최고난이도 탐색 깊이 상향(2 고정 캡 제거) — 반복 심화 + 시간 상한(초과 시 이전 완료 깊이의 최선수 유지) */
+    var maxDepth = w === 5 ? Math.min(cfg.depth, 3) : cfg.depth;
+    var budget = lv >= 8 ? 800 : (lv >= 6 ? 400 : 0);
+    var t0 = Date.now();
+    var order = ms.slice(), bestMv = order[0], prevOrder = order;
+    for (var d = 1; d <= maxDepth; d++) {
+      var scored = [], aborted = false;
+      for (var i = 0; i < order.length; i++) {
+        if (budget && Date.now() - t0 > budget) { aborted = true; break; }
+        var mv = order[i];
+        var ns = applyMove(state, mv, w, h);
+        SEARCH_DEADLINE = budget ? (t0 + budget) : 0;
+        var sc = search(ns, w, h, d - 1, -Infinity, Infinity); /* sente perspective → AI minimizes */
+        SEARCH_DEADLINE = 0;
+        scored.push({ mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise });
+      }
+      if (!scored.length || scored.length < order.length) break; /* 시간 초과: 이전 깊이 결과 유지 */
+      scored.sort(function (a, b) { return a.sc - b.sc; });
+      order = scored.map(function (x) { return x.mv; });
+      bestMv = order[0];
+      if (cfg.pick > 1) { prevOrder = order; break; }
+      prevOrder = order;
+      if (d >= maxDepth) break;
+    }
+    if (cfg.pick > 1 && prevOrder.length) return prevOrder[Math.min(prevOrder.length - 1, Math.floor(rnd() * cfg.pick))];
+    return bestMv;
   }
 
   KP.logic = KP.logic || {};

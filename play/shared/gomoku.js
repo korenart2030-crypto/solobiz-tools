@@ -17,7 +17,7 @@
     { wd: 1.05, noise: 0, rp: 0, block: 1, ply: 2, top: 10 },
     { wd: 1.10, noise: 0, rp: 0, block: 1, ply: 3, top: 12 },
     { wd: 1.15, noise: 0, rp: 0, block: 1, ply: 3, top: 14 },
-    { wd: 1.20, noise: 0, rp: 0, block: 1, ply: 3, top: 18 }
+    { wd: 1.20, noise: 0, rp: 0, block: 1, ply: 4, top: 20 }
   ];
   var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 
@@ -125,9 +125,18 @@
         if (cfg.ply >= 3 && oppBest.r >= 0) {
           var oi = oppBest.r * b + oppBest.c;
           bd[oi] = 1;
-          var follow = bestThreat(bd, b, 2).score;
-          bd[oi] = 0;
+          var followMv = bestThreat(bd, b, 2);
+          var follow = followMv.score;
           net += 0.58 * follow;
+          /* 최고난이도(ply 4): 내 후속수 뒤 상대의 재반격 위협까지 반영 */
+          if (cfg.ply >= 4 && followMv.r >= 0) {
+            var fi = followMv.r * b + followMv.c;
+            bd[fi] = 2;
+            var opp2 = bestThreat(bd, b, 1);
+            net -= 0.34 * opp2.score;
+            bd[fi] = 0;
+          }
+          bd[oi] = 0;
         }
         bd[idx] = 0;
         if (net > bestNet) { bestNet = net; bestMv = x; }

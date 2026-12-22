@@ -86,9 +86,56 @@
     }
     return best;
   }
+  /* 전체 수읽기 미니맥스(알파-베타) — 밀 형성·더블밀·제거를 포함, 상대 최선 응수까지 본다 */
+  function searchBest(s, p, depth, alpha, beta) {
+    var opp = p === 1 ? 2 : 1;
+    var ms = legalMoves(s, p);
+    if (!ms.length) return { score: s.phase === 'place' ? 0 : -100000 - depth };
+    if (depth <= 0) return { score: evalBoard(s, p) };
+    var scored = [];
+    for (var i = 0; i < ms.length; i++) {
+      var res = applyMove(s, p, ms[i]);
+      var st2 = res.st, formed = res.formed;
+      if (formed) {
+        var rm = aiBestRemove(st2, p);
+        if (rm >= 0) {
+          st2 = { b: st2.b.slice(), placed: st2.placed.slice(), on: st2.on.slice(), turn: st2.turn, phase: st2.phase, sel: -1, remove: 0 };
+          st2.b[rm] = 0;
+        }
+      }
+      scored.push({ st: st2, formed: formed });
+    }
+    scored.sort(function (a, b) { return (b.formed ? 1 : 0) - (a.formed ? 1 : 0); });
+    var best = -1e9;
+    for (var k = 0; k < scored.length; k++) {
+      var v = -searchBest(scored[k].st, opp, depth - 1, -beta, -alpha).score;
+      if (v > best) best = v;
+      if (best > alpha) alpha = best;
+      if (alpha >= beta) break;
+    }
+    return { score: best };
+  }
   function aiChoose(s, p, lv) {
     var moves = legalMoves(s, p);
     if (!moves.length) return null;
+    if (lv >= 5) {
+      var depth = lv <= 6 ? 2 : (lv <= 7 ? 3 : 4);
+      var opp = p === 1 ? 2 : 1;
+      var bestMv = moves[0], bestVal = -1e9, alpha = -1e9, beta = 1e9;
+      /* 1수순 평가로 정렬한 뒤 전체 수읽기 */
+      var order = moves.map(function (mv) {
+        var res = applyMove(s, p, mv), st2 = res.st;
+        if (res.formed) { var rm = aiBestRemove(st2, p); if (rm >= 0) st2.b[rm] = 0; }
+        return { mv: mv, st: st2, val: evalBoard(st2, p) };
+      });
+      order.sort(function (a, b) { return b.val - a.val; });
+      for (var i = 0; i < order.length; i++) {
+        var v = -searchBest(order[i].st, opp, depth - 1, -beta, -alpha).score;
+        if (v > bestVal) { bestVal = v; bestMv = order[i].mv; }
+        if (bestVal > alpha) alpha = bestVal;
+      }
+      return bestMv;
+    }
     var scored = moves.map(function (mv) {
       var res = applyMove(s, p, mv), st2 = res.st, val;
       if (res.formed) {
@@ -96,20 +143,10 @@
         if (rm >= 0) st2.b[rm] = 0;
         val = evalBoard(st2, p) + 12;
       } else val = evalBoard(st2, p);
-      // look one move ahead for opponent threat at higher levels
-      if (lv >= 5) {
-        var opp = p === 1 ? 2 : 1;
-        var om = legalMoves(st2, opp), worst = 1e9, cnt = 0;
-        for (var i = 0; i < om.length && cnt < 14; i++, cnt++) {
-          var r2 = applyMove(st2, opp, om[i]); var v2 = evalBoard(r2.st, p) - (r2.formed ? 14 : 0);
-          if (v2 < worst) worst = v2;
-        }
-        if (cnt) val = val * 0.6 + worst * 0.4;
-      }
       return { mv: mv, val: val };
     });
     scored.sort(function (a, b) { return b.val - a.val; });
-    var noise = lv <= 2 ? 0.75 : (lv <= 4 ? 0.4 : (lv <= 6 ? 0.15 : 0.04));
+    var noise = lv <= 2 ? 0.75 : (lv <= 4 ? 0.4 : 0.15);
     if (lv <= 2 && Math.random() < 0.45) return scored[Math.floor(Math.random() * scored.length)].mv;
     if (Math.random() < noise) return scored[Math.min(scored.length - 1, 1 + Math.floor(Math.random() * 2))].mv;
     return scored[0].mv;
@@ -124,6 +161,7 @@
       var cfg = STAGES[ctx.stage], lv = cfg.lv;
       var S = newState();
       var over = false, busy = false;
+      var hintMv = null, hintRm = -1;
       /* 무승부: 같은 국면 3회 반복 */
       var posCount = {};
       function posKey() { return S.b.join(',') + '|' + S.phase + '|' + S.turn + '|' + S.on[0] + ',' + S.on[1]; }
@@ -156,17 +194,15 @@
 
       function hintMove() {
         if (over || busy) return;
+        /* 가이드만 표시 — 추천 수를 대신 두거나 상대 말을 대신 지우지 않는다 */
         if (S.remove) {
           var rm = aiBestRemove(S, 1);
-          if (rm >= 0) { S.b[rm] = 0; S.on[1]--; S.remove = 0; KP.v6.sfx('gogo'); paint(); afterMeAction(); }
+          if (rm >= 0) { hintRm = rm; KP.v6.sfx('gogo'); paint(); KP.v6.setMsg(msg, '💡 ' + KP.t('mr_formed')); }
           return;
         }
         var mv = aiChoose(S, 1, 8);
         if (!mv) { if (S.phase === 'move') finish(false); return; }
-        var res = applyMove(S, 1, mv);
-        S = res.st; KP.v6.sfx('gogo'); paint();
-        if (res.formed) { S.remove = 1; paint(); return; }
-        afterMeAction();
+        hintMv = mv; KP.v6.sfx('gogo'); paint(); KP.v6.setMsg(msg, '💡 ' + KP.t('v6_hint'));
       }
 
       function phaseName() { return KP.t(S.phase === 'place' ? 'mr_phase1' : (KP.logic.morris9.countOn(S.b, 1) <= 3 || KP.logic.morris9.countOn(S.b, 2) <= 3 ? 'mr_phase3' : 'mr_phase2')); }
@@ -179,8 +215,9 @@
           for (var k = 0; k < 24; k++) if (POS[k][0] === rr && POS[k][1] === cc) { pi = k; break; }
           if (pi < 0) continue;
           var v = S.b[pi];
-          cells[i].textContent = v === 1 ? '⚫' : (v === 2 ? '⚪' : '');
-          cells[i].className = 'v6cell' + (v === 1 ? ' is-dark' : '') + (S.sel === pi ? ' is-sel' : '');
+          var isHint = (pi === hintRm) || (hintMv && (hintMv.to === pi || hintMv.from === pi));
+          cells[i].textContent = v === 1 ? '⚫' : (v === 2 ? '⚪' : (isHint ? '★' : ''));
+          cells[i].className = 'v6cell' + (v === 1 ? ' is-dark' : '') + (S.sel === pi ? ' is-sel' : '') + (isHint ? ' is-hint' : '');
         }
       }
       function finish(win, reason) {
@@ -201,6 +238,7 @@
       }
       function click(pi) {
         if (over || busy) return;
+        hintMv = null; hintRm = -1;
         if (S.remove) {
           if (!canRemove(S.b, 1, pi)) { KP.v6.setMsg(msg, KP.t('v6_wrong'), true); return; }
           S.b[pi] = 0; S.on[1]--; S.remove = 0; KP.v6.sfx('piece');

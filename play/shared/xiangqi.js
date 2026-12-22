@@ -11,10 +11,11 @@
     { rand: 0, depth: 2, noise: 14, pick: 1 },
     { rand: 0, depth: 2, noise: 8, pick: 1 },
     { rand: 0, depth: 2, noise: 4, pick: 1 },
-    { rand: 0, depth: 2, noise: 2, pick: 1 },
-    { rand: 0, depth: 3, noise: 0, pick: 1 },
-    { rand: 0, depth: 3, noise: 0, pick: 1 }
+    { rand: 0, depth: 3, noise: 1, pick: 1 },
+    { rand: 0, depth: 4, noise: 0, pick: 1 },
+    { rand: 0, depth: 5, noise: 0, pick: 1 }
   ];
+  var SEARCH_DEADLINE = 0;
   var W = 9, H = 10;
   var GLYPH = { K: '帥', A: '仕', E: '相', H: '馬', R: '車', C: '炮', P: '兵', k: '將', a: '士', e: '象', h: '馬', r: '車', c: '砲', p: '卒' };
   var XVAL = { k: 1000, r: 90, c: 45, h: 40, e: 20, a: 20, p: 10 };
@@ -174,6 +175,7 @@
     return s;
   }
   function search(bd, side, depth, alpha, beta) {
+    if (SEARCH_DEADLINE && Date.now() > SEARCH_DEADLINE) return evalBoard(bd);
     var ms = legalMoves(bd, side);
     if (!ms.length) return side === 'r' ? (-90000 - depth) : (90000 + depth);
     if (depth <= 0) return evalBoard(bd);
@@ -204,13 +206,28 @@
     var cfg = LV_CFG[Math.min(LV_CFG.length - 1, Math.max(0, lv))];
     if (cfg.rand && rnd() < cfg.rand) return ms[Math.floor(rnd() * ms.length)];
     var depth = cfg.depth;
-    var scored = ms.map(function (mv) {
-      var sc = search(applyMove(bd, mv), 'r', depth - 1, -Infinity, Infinity);
-      return { mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise };
-    });
-    scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (cfg.pick > 1) return scored[Math.min(scored.length - 1, Math.floor(rnd() * cfg.pick))].mv;
-    return scored[0].mv;
+    /* 반복 심화 + 시간 상한 — 최고난이도(깊이 5)도 멈추지 않고, 완료된 깊이의 최선수 유지 */
+    var budget = depth >= 4 ? 1200 : (depth >= 3 ? 500 : 0);
+    var t0 = Date.now();
+    var order = ms.slice(), bestMv = order[0];
+    for (var d = 1; d <= depth; d++) {
+      var scored = [], aborted = false;
+      for (var i = 0; i < order.length; i++) {
+        if (budget && Date.now() - t0 > budget) { aborted = true; break; }
+        var mv = order[i];
+        SEARCH_DEADLINE = budget ? (t0 + budget) : 0;
+        var sc = search(applyMove(bd, mv), 'r', d - 1, -Infinity, Infinity);
+        SEARCH_DEADLINE = 0;
+        scored.push({ mv: mv, sc: sc + (rnd() - 0.5) * cfg.noise });
+      }
+      if (!scored.length || scored.length < order.length) break;
+      scored.sort(function (a, b) { return a.sc - b.sc; });
+      order = scored.map(function (x) { return x.mv; });
+      bestMv = order[0];
+      if (cfg.pick > 1 || d >= depth) break;
+    }
+    if (cfg.pick > 1) return order[Math.min(order.length - 1, Math.floor(rnd() * cfg.pick))];
+    return bestMv;
   }
 
   KP.logic = KP.logic || {};

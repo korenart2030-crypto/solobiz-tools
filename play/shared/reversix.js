@@ -45,7 +45,7 @@
   }
   function aiPick(b, p, lv) {
     var ms = legal(b, p); if (!ms.length) return -1;
-    var depth = lv <= 1 ? 0 : (lv <= 3 ? 1 : (lv <= 5 ? 2 : (lv <= 7 ? 3 : 4)));
+    var depth = lv <= 1 ? 0 : (lv <= 3 ? 1 : (lv <= 5 ? 2 : (lv <= 7 ? 4 : 5)));
     var best = ms[0], bv = -1e9;
     var order = ms.slice(); if (lv <= 3) order.sort(function () { return Math.random() - 0.5; });
     for (var k = 0; k < order.length; k++) {
@@ -63,7 +63,7 @@
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], lv = cfg.lv;
       var b = newBoard();
-      var over = false, busy = false, passShown = false;
+      var over = false, busy = false, passShown = false, hintCell = -1;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-rx-status': '1', text: KP.t('rx_turn') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-rx-chip': '1' });
       var msg = KP.v6.msg();
@@ -81,8 +81,9 @@
       root.appendChild(status); root.appendChild(chip); root.appendChild(msg); root.appendChild(grid);
       root.appendChild(KP.h('div', { class: 'v6row' }, [KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-rx-hint': '1' }, function () {
         if (over || busy || passShown) return;
+        /* 가이드만 표시 — 추천 수를 미리 두지 않고 칸만 반짝 강조한다 */
         var pick = aiPick(b, 1, 8);
-        if (pick >= 0) { click(pick); }
+        if (pick >= 0) { hintCell = pick; KP.v6.sfx('gogo'); paint(); }
       }), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
@@ -92,13 +93,15 @@
         var legalMe = legal(b, 1);
         for (var i = 0; i < N * N; i++) {
           var v = b[i];
-          cells[i].textContent = v === 1 ? '⚫' : (v === 2 ? '⚪' : (legalMe.indexOf(i) >= 0 && !busy && !over && !passShown ? '·' : ''));
-          cells[i].className = 'v6cell' + (v === 1 ? ' is-dark' : (v === 2 ? ' is-done' : '')) + (legalMe.indexOf(i) >= 0 && !busy && !over && !passShown && v === 0 ? ' is-hit' : '');
+          var isHint = (i === hintCell && v === 0 && legalMe.indexOf(i) >= 0);
+          cells[i].textContent = v === 1 ? '⚫' : (v === 2 ? '⚪' : (isHint ? '★' : (legalMe.indexOf(i) >= 0 && !busy && !over && !passShown ? '·' : '')));
+          cells[i].className = 'v6cell' + (v === 1 ? ' is-dark' : (v === 2 ? ' is-done' : '')) + (legalMe.indexOf(i) >= 0 && !busy && !over && !passShown && v === 0 ? ' is-hit' : '') + (isHint && !busy && !over && !passShown ? ' is-hint' : '');
         }
       }
       function click(idx) {
         if (over || busy || passShown) return;
         if (b[idx] !== 0 || !flips(b, 1, idx).length) { KP.v6.sfx('click'); return; }
+        hintCell = -1;
         b = apply(b, 1, idx); KP.v6.sfx('stone'); paint();
         if (legal(b, 2).length) { busy = true; status.textContent = KP.t('rx_aiTurn'); setTimeout(aiFn, 380); }
         else if (legal(b, 1).length) { KP.v6.setMsg(msg, KP.t('oth_pass') || ''); paint(); }
@@ -110,27 +113,39 @@
         if (pick >= 0) { b = apply(b, 2, pick); KP.v6.sfx('stone'); }
         paint();
         busy = false;
-        if (!legal(b, 1).length) {
-          if (legal(b, 2).length) {
-            passShown = true; status.textContent = KP.t('rx_aiTurn'); paint();
-            setTimeout(function () { if (over) return; var p2 = aiPick(b, 2, lv); if (p2 >= 0) b = apply(b, 2, p2); passShown = false; paint(); if (!legal(b, 1).length) finish(); else busy = false; }, 500);
-            return;
-          }
-          finish(); return;
+        stepTurn();
+      }
+      /* 플레이어가 둘 수 없으면 패스 공지 후 AI가 둘 수 있는 만큼 연속으로 둔다(패스 1회로 끝내지 않는다) */
+      function stepTurn() {
+        if (over) return;
+        if (legal(b, 1).length) { status.textContent = KP.t('rx_turn'); paint(); return; }
+        if (legal(b, 2).length) {
+          passShown = true; status.textContent = KP.t('rx_aiTurn'); paint();
+          setTimeout(function () {
+            if (over) return;
+            var p2 = aiPick(b, 2, lv);
+            if (p2 >= 0) b = apply(b, 2, p2);
+            passShown = false; paint();
+            stepTurn();
+          }, 500);
+          return;
         }
-        status.textContent = KP.t('rx_turn'); paint();
+        finish();
       }
       function finish() {
         over = true;
         var sb = score(b, 1), sw = score(b, 2);
-        if (sb >= sw) {
+        if (sb > sw) {
           status.textContent = KP.t('rx_win');
           KP.v6.win(holder, ctx, { title: KP.t('rx_win'), subKey: 'rx_winSub', vars: { b: sb, w: sw }, speak: KP.t('rx_win') });
+        } else if (sb === sw) {
+          status.textContent = KP.t('drawTitle');
+          holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
         } else {
           status.textContent = KP.t('v6_loseTitle');
           KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'rx_loseSub', vars: { b: sb, w: sw } });
         }
-        KP.logic.reversix.live = { b: sb, w: sw, win: sb >= sw };
+        KP.logic.reversix.live = { b: sb, w: sw, win: sb > sw };
       }
       paint();
     }

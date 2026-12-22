@@ -300,24 +300,27 @@
           finishRound({ kind: 'win', settle: settle(st, q, false, fromP) });
           return;
         }
-        /* 2) 碰/槓(槓은 보충 패) — 吃보다 우선, 방위 순. 사람 차례면 선택 모달, AI면 자동 클레임 */
+        /* 2) 碰/槓 — 吃보다 항상 우선. 방위 순으로 전 좌석을 먼저 판정한다 */
         for (var step2 = 1; step2 <= 3; step2++) {
           var pq = (fromP + step2) % 4;
-          if (pq === 0) {
-            var hc = countsOf(st.players[0].hand);
-            var hchi = (fromP === 3) ? chiOptions(st.players[0].hand, d) : [];  /* 只吃上家 */
-            if (hc[d] >= 2 || hchi.length) {
-              st.claims = { hu: false, pon: hc[d] >= 2, kan: hc[d] >= 3, chi: hchi, from: fromP, t: d };
+          var ac = countsOf(st.players[pq].hand);
+          if (ac[d] >= 2) {
+            if (pq === 0) {
+              st.claims = { hu: false, pon: true, kan: ac[d] >= 3, chi: [], from: fromP, t: d };
               st.phase = 'claim'; paint(); return;
             }
-            continue;
+            aiClaimMeld(pq, d, ac[d] >= 3 ? 'kan' : 'pon', fromP, null); return;
           }
-          var ac = countsOf(st.players[pq].hand);
-          if (ac[d] >= 2) { aiClaimMeld(pq, d, ac[d] >= 3 ? 'kan' : 'pon', fromP, null); return; }
-          if (step2 === 1) {
-            var copt = chiOptions(st.players[pq].hand, d);
-            if (copt.length) { aiClaimMeld(pq, d, 'chi', fromP, copt[0]); return; }
+        }
+        /* 3) 吃 — 碰/槓 가능한 좌석이 없을 때만, 상가(다음 순서 좌석)에서만 */
+        var chiP = (fromP + 1) % 4;
+        var copt = chiOptions(st.players[chiP].hand, d);
+        if (copt.length) {
+          if (chiP === 0) {
+            st.claims = { hu: false, pon: false, kan: false, chi: copt, from: fromP, t: d };
+            st.phase = 'claim'; paint(); return;
           }
+          aiClaimMeld(chiP, d, 'chi', fromP, copt[0]); return;
         }
         nextTurn(fromP);
       }

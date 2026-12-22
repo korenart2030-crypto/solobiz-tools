@@ -16,7 +16,8 @@
     R: '차', H: '마', E: '상', A: '사', K: '초', C: '포', P: '졸',
     r: '차', h: '마', e: '상', a: '사', k: '한', c: '포', p: '병'
   };
-  var DEPTH = [0, 1, 1, 2, 2, 2, 2, 3, 3];
+  var DEPTH = [0, 1, 1, 2, 2, 2, 3, 4, 5];
+  var SEARCH_DEADLINE = 0;
 
   function initBoard() {
     var rows = [
@@ -219,6 +220,7 @@
     return s;
   }
   function search(bd, side, depth, alpha, beta) {
+    if (SEARCH_DEADLINE && Date.now() > SEARCH_DEADLINE) return evalBoard(bd);
     var ms = legalMoves(bd, side);
     if (!ms.length) return side === 'p' ? (-90000 - depth) : (90000 + depth);
     if (depth <= 0) return evalBoard(bd);
@@ -261,13 +263,28 @@
     }
     var depth = DEPTH[Math.min(DEPTH.length - 1, lv)];
     var noise = lv <= 2 ? 22 : (lv <= 4 ? 10 : (lv <= 6 ? 4 : 0));
-    var scored = ms.map(function (mv) {
-      var sc = search(applyMove(bd, mv), 'p', depth - 1, -Infinity, Infinity);
-      return { mv: mv, sc: sc + (rnd ? (rnd() - 0.5) * noise : 0) };
-    });
-    scored.sort(function (a, b) { return a.sc - b.sc; });
-    if (lv <= 2) return scored[Math.min(scored.length - 1, Math.floor((rnd ? rnd() : 0) * Math.min(2, scored.length)))].mv;
-    return scored[0].mv;
+    /* 반복 심화 + 시간 상한(최고난이도도 오래 멈추지 않게) — 완료된 깊이의 최선수 유지 */
+    var budget = lv >= 7 ? 1100 : (lv >= 5 ? 400 : 0);
+    var t0 = Date.now();
+    var order = ms.slice(), bestMv = order[0];
+    for (var d = 1; d <= depth; d++) {
+      var scored = [], aborted = false;
+      for (var i = 0; i < order.length; i++) {
+        if (budget && Date.now() - t0 > budget) { aborted = true; break; }
+        var mv = order[i];
+        SEARCH_DEADLINE = budget ? (t0 + budget) : 0;
+        var sc = search(applyMove(bd, mv), 'p', d - 1, -Infinity, Infinity);
+        SEARCH_DEADLINE = 0;
+        scored.push({ mv: mv, sc: sc + (rnd ? (rnd() - 0.5) * noise : 0) });
+      }
+      if (!scored.length || scored.length < order.length) break;
+      scored.sort(function (a, b) { return a.sc - b.sc; });
+      order = scored.map(function (x) { return x.mv; });
+      bestMv = order[0];
+      if (lv <= 2 || d >= depth) break;
+    }
+    if (lv <= 2) return order[Math.min(order.length - 1, Math.floor((rnd ? rnd() : 0) * Math.min(2, order.length)))];
+    return bestMv;
   }
 
   KP.logic = KP.logic || {};
@@ -322,6 +339,21 @@
       var stName = D ? KP.t('duelNote') : (KP.stageName('janggi', ctx.stage) || KP.t('lv' + lv));
       var rnd = KP.rng(6701 + ctx.stage * 53);
       var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [], lastFrom = -1, lastTo = -1;
+      /* 무승부: 같은 국면 3회 반복(repetition) 또는 120수 연속 캡처 없음 */
+      var posCount = {}, quietMoves = 0;
+      posCount[bd.join('') + '|' + turn] = 1;
+      function notePos(captured) {
+        quietMoves = captured ? 0 : quietMoves + 1;
+        var k = bd.join('') + '|' + turn;
+        posCount[k] = (posCount[k] || 0) + 1;
+        if (posCount[k] >= 3 || quietMoves >= 120) { drawGame(); return true; }
+        return false;
+      }
+      function drawGame() {
+        over = true; busy = false;
+        statusText(KP.t('drawTitle'));
+        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
+      }
       var capMine = [], capOpp = [];   /* 내가 잡은 상대 기물(아래 트레이) · 상대가 잡은 내 기물(위 트레이) */
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', 'data-jg-status': '1' });
       var holder = KP.h('div');
@@ -493,6 +525,7 @@
         else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!');
         var opp = legalMoves(bd, 'a');
         if (!opp.length || kingSq(bd, 'a') < 0) { winGame(); return; }
+        if (notePos(!!capP)) return;   /* 반복 3회·120수 무진전 → 무승부 */
         turn = 'a'; busy = true; statusText();
         setTimeout(function () {
           var wasCheckA = inCheck(bd, 'a');   /* AI가 장군을 피하는 수인지 */
@@ -509,6 +542,7 @@
           else if (wasCheckA) jvoice('jmungun', '🛡️', '멍군!');
           var mine = legalMoves(bd, 'p');
           if (!mine.length || kingSq(bd, 'p') < 0) { loseGame(); return; }
+          if (notePos(!!capA)) return;   /* 반복 3회·120수 무진전 → 무승부 */
           turn = 'p'; statusText();
         }, 220);
       }

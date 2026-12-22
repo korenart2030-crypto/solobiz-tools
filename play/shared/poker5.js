@@ -49,11 +49,45 @@
     }
     return { cat: cat, score: score, name: KP.t('pk_h' + cat) };
   }
+  /* 남은 47장 덱에서 교체 EV를 계산해 가장 좋은 keep 부분집합(32개)을 고른다.
+     스트레이트·플러시 드로우까지 인식. 저난이도(lv<=4)만 가끔 무작위 버리기. */
+  function bestKeepByEV(hand, step3) {
+    var used = {}, i;
+    hand.forEach(function (c) { used[c.s + ':' + c.r] = 1; });
+    var deck = [];
+    for (var s = 0; s < 4; s++) for (var r = 2; r <= 14; r++) if (!used[s + ':' + r]) deck.push({ s: s, r: r });
+    var bestDrop = null, bestEv = -1;
+    for (var mask = 0; mask < 32; mask++) {
+      var keep = [], drop = [];
+      for (i = 0; i < 5; i++) { if (mask & (1 << i)) keep.push(i); else drop.push(i); }
+      if (drop.length > 3 || keep.length === 0) continue;
+      var kept = keep.map(function (x) { return hand[x]; });
+      var ev = 0, n = 0, a, b2, c2;
+      if (drop.length === 0) { ev = evalHand(hand).score; n = 1; }
+      else if (drop.length === 1) {
+        for (a = 0; a < deck.length; a++) { ev += evalHand(kept.concat([deck[a]])).score; n++; }
+      } else if (drop.length === 2) {
+        for (a = 0; a < deck.length; a++) for (b2 = a + 1; b2 < deck.length; b2++) {
+          ev += evalHand(kept.concat([deck[a], deck[b2]])).score; n++;
+        }
+      } else {
+        /* 3장 교체는 표본 간격으로 근사(성능) */
+        var stp = step3 || 5;
+        for (a = 0; a < deck.length; a += stp) for (b2 = a + 1; b2 < deck.length; b2 += stp) for (c2 = b2 + 1; c2 < deck.length; c2 += stp) {
+          ev += evalHand(kept.concat([deck[a], deck[b2], deck[c2]])).score; n++;
+        }
+      }
+      ev = ev / Math.max(1, n);
+      if (ev > bestEv) { bestEv = ev; bestDrop = drop; }
+    }
+    return bestDrop || [];
+  }
   function aiKeepIdx(hand, level, rnd) {
-    if (rnd() < (level <= 2 ? 0.45 : 0.12)) return [0, 1, 2]; // 아무거나 2장 버리기
+    /* 최고난이도(lv>=5)는 랜덤 버리기 없이 EV 최선 유지 */
+    if (level <= 4 && rnd() < (level <= 2 ? 0.45 : 0.12)) return [0, 1, 2];
+    if (level >= 5) return bestKeepByEV(hand, level >= 7 ? 4 : 5);
     var best = [], bestScore = -1;
     var counts = {}; hand.forEach(function (c, i) { (counts[c.r] = counts[c.r] || []).push(i); });
-    // keep pairs/trips/4, or 4-card flush/straight draw
     var keep = [];
     Object.keys(counts).forEach(function (k) { if (counts[k].length >= 2) keep = keep.concat(counts[k]); });
     if (!keep.length) {
@@ -62,11 +96,9 @@
       if (sCount[fs].length >= 4) keep = sCount[fs].slice();
     }
     if (!keep.length) {
-      // keep highest 2-3 cards
       var sorted = hand.map(function (c, i) { return i; }).sort(function (a, b) { return hand[b].r - hand[a].r; });
       keep = sorted.slice(0, level >= 5 ? 3 : 2);
     }
-    // drop indices not in keep
     var drop = [];
     for (var i = 0; i < 5; i++) if (keep.indexOf(i) < 0) drop.push(i);
     while (drop.length > 3) drop.pop();

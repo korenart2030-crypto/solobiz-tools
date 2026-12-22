@@ -36,14 +36,15 @@
      · isStartStep === false: 이동 도중(i>0)에 지나가는 경우
          - 5 → 6, 10 → 11 : 외곽 직각으로 직진
          - 28 → entry 방향 유지('a'→22→23→15, 'b'→26→27→도착, 없으면 19) */
-  function nextNode(n, entry, isStartStep) {
+  /* opt: 선택 경로(선택) — 'outer' = 모서리에서 외곽으로 직진, 'turn' = 중심에서 90도 꺾기 */
+  function nextNode(n, entry, isStartStep, opt) {
     /* entry: 'a' (5→중앙→15 대각선) | 'b' (10→중앙→도착 대각선) | null */
     if (n === 5) {
-      if (isStartStep && entry !== 'out') return { n: 20, entry: 'a' };
+      if (isStartStep && opt !== 'outer' && entry !== 'out') return { n: 20, entry: 'a' };
       return { n: 6, entry: null };
     }
     if (n === 10) {
-      if (isStartStep && entry !== 'out') return { n: 24, entry: 'b' };
+      if (isStartStep && opt !== 'outer' && entry !== 'out') return { n: 24, entry: 'b' };
       return { n: 11, entry: null };
     }
     if (n === 20) return { n: 21, entry: 'a' };
@@ -51,7 +52,12 @@
     if (n === 24) return { n: 25, entry: 'b' };
     if (n === 25) return { n: 28, entry: 'b' };
     if (n === 28) {
-      if (isStartStep) return { n: 26, entry: 'b' };
+      /* 정통: 중심에 멈춘 말은 들어온 방향을 유지해 직진하거나('a'→22→23→15, 'b'→26→27→도착)
+         또는 90도 꺾어 최단 코스(→26)로 갈 수 있다. 기본값은 진입 방향 유지 */
+      if (isStartStep) {
+        if (opt === 'turn' || entry !== 'a') return { n: 26, entry: 'b' };
+        return { n: 22, entry: 'a' };
+      }
       return entry === 'a' ? { n: 22, entry: 'a' } : (entry === 'b' ? { n: 26, entry: 'b' } : { n: 19, entry: null });
     }
     if (n === 22) return { n: 23, entry: 'a' };
@@ -62,12 +68,12 @@
     return { n: n + 1, entry: null };
   }
   /* 말 이동: count>0 정방향, count<0 백도 */
-  function advance(pos, entry, count) {
+  function advance(pos, entry, count, opt) {
     var cur = pos, e = entry || null;
     if (cur === FINISH) return { pos: FINISH, entry: null };
     if (count > 0) {
       for (var i = 0; i < count; i++) {
-        var nx = nextNode(cur, e, i === 0);
+        var nx = nextNode(cur, e, i === 0, i === 0 ? opt : null);
         cur = nx.n; e = nx.entry;
         if (cur === FINISH) return { pos: FINISH, entry: null };
       }
@@ -149,6 +155,52 @@
     });
     return out;
   }
+  /* AI 평가: 위치 가치(도착 임박·중앙/모서리 지름길·골인 근접) */
+  function posScore(pos, entry) {
+    if (pos === FINISH) return 100;
+    if (pos === 0) return 0;
+    if (pos === 19) return 46;
+    if (pos === 18) return 34;
+    if (pos === 17) return 26;
+    if (pos === 22 || pos === 23 || pos === 26 || pos === 27) return 40;
+    if (pos === 20 || pos === 21 || pos === 24 || pos === 25) return 24;
+    if (pos === 28) return 30;
+    if (pos === 5 || pos === 10) return 19;
+    return pos * 1.6;
+  }
+  function evalSide(gm, who) {
+    var mine = gm[who], foe = who === 'ai' ? gm.me : gm.ai;
+    var s = 0;
+    mine.forEach(function (p) { s += posScore(p.pos, p.entry); });
+    foe.forEach(function (p) { s -= posScore(p.pos, p.entry) * 1.05; });
+    return s;
+  }
+  /* 해당 던지기 결과에서 who의 최선 수 하나를 가상 적용한 평가 */
+  function bestForSteps(gm, who, steps) {
+    var mine = gm[who], foe = who === 'ai' ? gm.me : gm.ai;
+    var opts = movableNodes(gm, who, steps);
+    if (!opts.length) return evalSide(gm, who);
+    var best = -1e9;
+    for (var i = 0; i < opts.length; i++) {
+      var o = opts[i];
+      var from = mine[o.idx].pos, entry = mine[o.idx].entry;
+      var res = advance(from, entry, steps);
+      if (res.blocked) continue;
+      var saved = mine.map(function (p) { return { pos: p.pos, entry: p.entry }; });
+      var foeSaved = foe.map(function (p) { return { pos: p.pos, entry: p.entry }; });
+      var group = from === 0 ? [o.idx] : [];
+      if (from !== 0) mine.forEach(function (p, ix) { if (p.pos === from) group.push(ix); });
+      group.forEach(function (ix) { mine[ix].pos = res.pos; mine[ix].entry = res.entry; });
+      var cap = 0;
+      if (res.pos !== FINISH && res.pos !== 0) foe.forEach(function (p) { if (p.pos === res.pos) { p.pos = 0; p.entry = null; cap++; } });
+      var s = evalSide(gm, who) + cap * 15;
+      for (var a = 0; a < mine.length; a++) { mine[a].pos = saved[a].pos; mine[a].entry = saved[a].entry; }
+      for (var b = 0; b < foe.length; b++) { foe[b].pos = foeSaved[b].pos; foe[b].entry = foeSaved[b].entry; }
+      if (s > best) best = s;
+    }
+    return best;
+  }
+  var YUT_STEPS = [1, 2, 3, 4, 5], YUT_WGT = [4, 6, 4, 1, 1];
   function aiPick(gm, steps, lv, rnd) {
     var opts = movableNodes(gm, 'ai', steps);
     if (!opts.length) return null;
@@ -158,14 +210,29 @@
       var mine = gm.ai, foe = gm.me;
       var from = mine[o.idx].pos, entry = mine[o.idx].entry;
       var res = advance(from, entry, steps);
-      var s = res.pos * 0.5 + o.count * 2;
-      if (res.pos === FINISH) s += 200;
-      else {
-        var cap = 0, nearFinish = 0;
-        foe.forEach(function (p) { if (p.pos === res.pos) cap++; if (res.pos !== FINISH && Math.abs(p.pos - res.pos) <= 2) nearFinish += 0.5; });
-        s += cap * 90 + nearFinish;
+      var s = posScore(res.pos, res.entry) + o.count * 0.5;
+      var cap = 0;
+      if (res.pos !== FINISH && res.pos !== 0) foe.forEach(function (p) { if (p.pos === res.pos) cap++; });
+      s += cap * 60;
+      if (lv >= 4) {
+        /* 2~3수 기대값: 가상 착지 후 [상대 최선 응수 − 내 다음 던지기 기대값] */
+        var saved = mine.map(function (p) { return { pos: p.pos, entry: p.entry }; });
+        var foeSaved = foe.map(function (p) { return { pos: p.pos, entry: p.entry }; });
+        var group = from === 0 ? [o.idx] : [];
+        if (from !== 0) mine.forEach(function (p, ix) { if (p.pos === from) group.push(ix); });
+        group.forEach(function (ix) { mine[ix].pos = res.pos; mine[ix].entry = res.entry; });
+        if (res.pos !== FINISH && res.pos !== 0) foe.forEach(function (p) { if (p.pos === res.pos) { p.pos = 0; p.entry = null; } });
+        var oppExp = 0, myNext = 0;
+        for (var yi = 0; yi < 5; yi++) {
+          oppExp += YUT_WGT[yi] * bestForSteps(gm, 'me', YUT_STEPS[yi]);
+          myNext += YUT_WGT[yi] * bestForSteps(gm, 'ai', YUT_STEPS[yi]);
+        }
+        oppExp /= 16; myNext /= 16;
+        s = s * 0.55 + (myNext - oppExp * 0.95) * 0.6;
+        for (var a = 0; a < mine.length; a++) { mine[a].pos = saved[a].pos; mine[a].entry = saved[a].entry; }
+        for (var b = 0; b < foe.length; b++) { foe[b].pos = foeSaved[b].pos; foe[b].entry = foeSaved[b].entry; }
       }
-      s += rnd() * (8 - lv) * 2;
+      if (lv <= 6) s += rnd() * (8 - lv) * 1.2;
       if (s > bestS) { bestS = s; best = o.idx; }
     });
     return best;
@@ -269,10 +336,10 @@
             '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (big ? '#9A2612' : '#7A521E') + '"/>' +
             '<circle cx="' + (p[0] - r * 0.3) + '" cy="' + (p[1] - r * 0.3) + '" r="' + (r * 0.36) + '" fill="#FFF3CE" opacity=".65"/>';
         }).join('') + '</g>';
-        /* 출발·도착 표식 */
+        /* 출발·도착 표식 — 로직상 도착(FINISH)은 19 다음(좌하단 출발점 쪽)이므로 도착 라벨도 좌하단에 둔다 */
         svg += '<g font-weight="900" font-size="14">' +
           '<rect x="8" y="322" width="46" height="24" rx="12" fill="#144C9E"/><text x="31" y="339" text-anchor="middle" fill="#FFF6DD">출발</text>' +
-          '<rect x="302" y="322" width="46" height="24" rx="12" fill="#A8261A"/><text x="325" y="339" text-anchor="middle" fill="#FFF6DD">도착</text></g>';
+          '<rect x="8" y="292" width="46" height="24" rx="12" fill="#A8261A"/><text x="31" y="309" text-anchor="middle" fill="#FFF6DD">도착</text></g>';
         svg += '<rect x="11" y="11" width="338" height="338" rx="14" fill="url(#yutVig)"/>';
         svg += '</svg>';
         boardSvg.innerHTML = svg;

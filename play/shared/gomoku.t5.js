@@ -1,0 +1,294 @@
+/* KORENART PLAY — 오목/五目並べ/五子棋 (9×9 → 15×15, 입문·초급·중급·고수 AI) 2026-12-21 */
+(function () {
+  'use strict';
+  var KP = window.KP;
+  /* 16단계: 초급(입문~초수) · 중급(중수~달인) · 고급(고수~귀곡) · 최고난도(명인·국수) */
+  var STAGES = [
+    { b: 9, lv: 0 }, { b: 9, lv: 1 }, { b: 9, lv: 1 }, { b: 9, lv: 2 },
+    { b: 9, lv: 2 }, { b: 9, lv: 3 }, { b: 13, lv: 3 }, { b: 13, lv: 4 }, { b: 13, lv: 4 }, { b: 13, lv: 5 },
+    { b: 13, lv: 5 }, { b: 13, lv: 6 }, { b: 15, lv: 6 }, { b: 15, lv: 7 }, { b: 15, lv: 7 }, { b: 15, lv: 8 }
+  ];
+  var LEVEL = [
+    { wd: 0.35, noise: 5, rp: 0.25, block: 0.6, ply: 0, top: 1 },
+    { wd: 0.70, noise: 3, rp: 0.10, block: 1, ply: 0, top: 1 },
+    { wd: 0.88, noise: 2, rp: 0.04, block: 1, ply: 0, top: 1 },
+    { wd: 0.95, noise: 1, rp: 0, block: 1, ply: 0, top: 1 },
+    { wd: 1.00, noise: 0.5, rp: 0, block: 1, ply: 2, top: 8 },
+    { wd: 1.05, noise: 0, rp: 0, block: 1, ply: 2, top: 10 },
+    { wd: 1.10, noise: 0, rp: 0, block: 1, ply: 3, top: 12 },
+    { wd: 1.15, noise: 0, rp: 0, block: 1, ply: 3, top: 14 },
+    { wd: 1.20, noise: 0, rp: 0, block: 1, ply: 4, top: 20 }
+  ];
+  var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+
+  function inB(b, r, c) { return r >= 0 && r < b && c >= 0 && c < b; }
+
+  function winLine(bd, b, r, c, p) {
+    for (var d = 0; d < 4; d++) {
+      var dr = DIRS[d][0], dc = DIRS[d][1];
+      var cells = [[r, c]];
+      var rr, cc, s;
+      for (s = 1; s < 5; s++) { rr = r + dr * s; cc = c + dc * s; if (inB(b, rr, cc) && bd[rr * b + cc] === p) cells.push([rr, cc]); else break; }
+      for (s = 1; s < 5; s++) { rr = r - dr * s; cc = c - dc * s; if (inB(b, rr, cc) && bd[rr * b + cc] === p) cells.unshift([rr, cc]); else break; }
+      if (cells.length >= 5) return cells.slice(0, 5 + (cells.length - 5));
+    }
+    return null;
+  }
+
+  function pat(cnt, open) {
+    if (cnt >= 5) return 1000000;
+    if (cnt === 4) return open === 2 ? 100000 : (open === 1 ? 12000 : 0);
+    if (cnt === 3) return open === 2 ? 9000 : (open === 1 ? 900 : 0);
+    if (cnt === 2) return open === 2 ? 500 : (open === 1 ? 90 : 0);
+    if (cnt === 1) return open === 2 ? 30 : (open === 1 ? 8 : 0);
+    return 0;
+  }
+
+  function pointScore(bd, b, r, c, p) {
+    var total = 0;
+    for (var d = 0; d < 4; d++) {
+      var dr = DIRS[d][0], dc = DIRS[d][1];
+      var cnt = 1, open = 0, rr, cc;
+      rr = r + dr; cc = c + dc;
+      while (inB(b, rr, cc) && bd[rr * b + cc] === p) { cnt++; rr += dr; cc += dc; }
+      if (inB(b, rr, cc) && bd[rr * b + cc] === 0) open++;
+      rr = r - dr; cc = c - dc;
+      while (inB(b, rr, cc) && bd[rr * b + cc] === p) { cnt++; rr -= dr; cc -= dc; }
+      if (inB(b, rr, cc) && bd[rr * b + cc] === 0) open++;
+      total += pat(cnt, open);
+    }
+    return total;
+  }
+
+  function candidates(bd, b) {
+    var out = [], any = false, i;
+    for (i = 0; i < b * b; i++) if (bd[i]) { any = true; break; }
+    if (!any) return [[(b >> 1), (b >> 1)]];
+    for (var r = 0; r < b; r++) for (var c = 0; c < b; c++) {
+      if (bd[r * b + c]) continue;
+      var near = false;
+      for (var dr = -2; dr <= 2 && !near; dr++) for (var dc = -2; dc <= 2; dc++) {
+        var rr = r + dr, cc = c + dc;
+        if (inB(b, rr, cc) && bd[rr * b + cc]) { near = true; break; }
+      }
+      if (near) out.push([r, c]);
+    }
+    return out;
+  }
+
+  function bestReply(bd, b, p) {
+    var cs = candidates(bd, b), best = 0;
+    for (var i = 0; i < cs.length; i++) {
+      var s = pointScore(bd, b, cs[i][0], cs[i][1], p) + 0.55 * pointScore(bd, b, cs[i][0], cs[i][1], 3 - p);
+      if (s > best) best = s;
+    }
+    return best;
+  }
+
+  function bestThreat(bd, b, p) {
+    var cs = candidates(bd, b), best = null, bestS = -1;
+    for (var i = 0; i < cs.length; i++) {
+      var s = pointScore(bd, b, cs[i][0], cs[i][1], p) + 0.6 * pointScore(bd, b, cs[i][0], cs[i][1], 3 - p);
+      if (s > bestS) { bestS = s; best = cs[i]; }
+    }
+    return { r: best ? best[0] : -1, c: best ? best[1] : -1, score: Math.max(0, bestS) };
+  }
+
+  function aiMove(bd, b, lv, rnd) {
+    var cs = candidates(bd, b);
+    if (!cs.length) return null;
+    if (cs.length === 1) return cs[0];
+    var cfg = LEVEL[Math.min(LEVEL.length - 1, Math.max(0, lv))];
+    var scored = cs.map(function (p) {
+      return { r: p[0], c: p[1], atk: pointScore(bd, b, p[0], p[1], 2), def: pointScore(bd, b, p[0], p[1], 1) };
+    });
+    var win = null, block = null, i;
+    for (i = 0; i < scored.length; i++) {
+      if (!win && scored[i].atk >= 1000000) win = scored[i];
+      if (!block && scored[i].def >= 1000000) block = scored[i];
+    }
+    if (win) return [win.r, win.c];
+    if (block && rnd() < cfg.block) return [block.r, block.c];
+    for (i = 0; i < scored.length; i++) scored[i].s = scored[i].atk + cfg.wd * scored[i].def + (rnd() - 0.5) * cfg.noise;
+    scored.sort(function (a, c) { return c.s - a.s; });
+    if (cfg.rp && rnd() < cfg.rp) {
+      var q = cs[Math.floor(rnd() * cs.length)];
+      return [q[0], q[1]];
+    }
+    if (cfg.ply >= 2) {
+      var top = scored.slice(0, cfg.top), bestNet = -Infinity, bestMv = top[0];
+      for (i = 0; i < top.length; i++) {
+        var x = top[i], idx = x.r * b + x.c;
+        bd[idx] = 2;
+        var oppBest = bestThreat(bd, b, 1);
+        var net = x.atk + 0.95 * x.def - 0.85 * oppBest.score;
+        if (cfg.ply >= 3 && oppBest.r >= 0) {
+          var oi = oppBest.r * b + oppBest.c;
+          bd[oi] = 1;
+          var followMv = bestThreat(bd, b, 2);
+          var follow = followMv.score;
+          net += 0.58 * follow;
+          /* 최고난이도(ply 4): 내 후속수 뒤 상대의 재반격 위협까지 반영 */
+          if (cfg.ply >= 4 && followMv.r >= 0) {
+            var fi = followMv.r * b + followMv.c;
+            bd[fi] = 2;
+            var opp2 = bestThreat(bd, b, 1);
+            net -= 0.34 * opp2.score;
+            bd[fi] = 0;
+          }
+          bd[oi] = 0;
+        }
+        bd[idx] = 0;
+        if (net > bestNet) { bestNet = net; bestMv = x; }
+      }
+      return [bestMv.r, bestMv.c];
+    }
+    var k = Math.min(cfg.noise > 0 ? Math.max(1, Math.round(cfg.noise)) : 0, scored.length - 1);
+    var pick = scored[Math.floor(rnd() * (k + 1))];
+    return [pick.r, pick.c];
+  }
+
+  KP.logic = KP.logic || {};
+  KP.logic.gomoku = { winLine: winLine, pointScore: pointScore, aiMove: aiMove, candidates: candidates, bestThreat: bestThreat, STAGES: STAGES, LEVEL: LEVEL };
+
+  KP.register('gomoku', {
+    titleKey: 'g_gomoku',
+    stages: STAGES,
+    render: function (root, ctx) {
+      var D = ctx.duel || null;
+      var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
+      if (window.KP.room && KP.room.bigFor && KP.room.bigFor('gomoku')) lv = 8;   /* 🔥 고수 큰판 = 최고수 AI */
+      var mySeat = D ? D.seat : 1, applied = 0;
+      var stName = D ? KP.t('duelNote') : (KP.stageLabel('gomoku', ctx.stage) || KP.t('lv' + lv));
+      var rnd = KP.rng(9001 + ctx.stage * 131);
+      var bd = new Array(b * b); for (var z = 0; z < b * b; z++) bd[z] = 0;
+      var turn = 1, over = false, busy = false, history = [], lastCell = null;
+
+      var status = KP.h('div', { class: 'statusbar', 'data-gomoku-status': '1', 'aria-live': 'polite' });
+      var holder = KP.h('div');
+      var board = KP.intersectBoard({ cols: b, cls: 'board--gomoku', onCell: onCell });
+      var ctrls = KP.h('div', { class: 'ctrls' }, [
+        D ? null : KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-undo': '1', onclick: undo, text: KP.t('undo') }),
+        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-restart': '1', onclick: function () { ctx.restart(); }, text: KP.t('again') })
+      ].filter(Boolean));
+      root.appendChild(status);
+      root.appendChild(board.wrap);
+      root.appendChild(ctrls);
+      root.appendChild(holder);
+
+      function updateStatus(extra) {
+        var s;
+        if (over) s = extra || '';
+        else if (D) s = (turn === mySeat) ? KP.t('duelMyTurn') : KP.t('duelOppTurn');
+        else if (turn === 1) s = KP.t('gomokuTurn', { n: b, lv: stName });
+        else s = KP.t('aiThinking');
+        status.textContent = s;
+      }
+      function markLast(r, c) {
+        if (lastCell) lastCell.classList.remove('is-last');
+        lastCell = board.cells[r][c];
+        lastCell.classList.add('is-last');
+      }
+      function place(r, c, p, quiet) {
+        bd[r * b + c] = p;
+        var cell = board.cells[r][c];
+        KP.clear(cell);
+        cell.appendChild(KP.h('span', { class: 'stone stone--' + (p === 1 ? 'b' : 'w') + ' is-drop' }));
+        cell.classList.remove('is-placed'); void cell.offsetWidth; cell.classList.add('is-placed');
+        (function (cl) { setTimeout(function () { try { cl.classList.remove('is-placed'); } catch (e) {} }, 620); })(cell);
+        history.push([r, c]);
+        markLast(r, c);
+        if (!quiet && KP.sfx) KP.sfx.play('stone');
+      }
+      function duelFinish(winner) {
+        over = true; busy = false;
+        updateStatus(winner === mySeat ? KP.t('duelYouWin') : (winner === 0 ? KP.t('duelDraw') : KP.t('duelYouLose')));
+        if (D) D.finish(winner === 0 ? 'draw' : (winner === mySeat ? 'win' : 'loss'), {});
+      }
+      function onCell(r, c) {
+        if (over || busy) return;
+        if (D) {
+          if (turn !== mySeat || bd[r * b + c]) return;
+          place(r, c, mySeat);
+          D.send([r, c]); applied++;
+          var line = winLine(bd, b, r, c, mySeat);
+          if (line) { line.forEach(function (p) { board.cells[p[0]][p[1]].classList.add('is-win'); }); duelFinish(mySeat); return; }
+          if (history.length >= b * b) { duelFinish(0); return; }
+          turn = 3 - mySeat; updateStatus();
+          return;
+        }
+        if (turn !== 1 || bd[r * b + c]) return;
+        place(r, c, 1);
+        var line2 = winLine(bd, b, r, c, 1);
+        if (line2) { finish(1, line2); return; }
+        if (history.length >= b * b) { finish(0, null); return; }
+        turn = 2; busy = true; updateStatus();
+        setTimeout(function () { aiTurn(); }, 240);
+      }
+      function aiTurn() {
+        if (over) return;
+        var mv = aiMove(bd, b, lv, rnd);
+        busy = false;
+        if (!mv) { finish(0, null); return; }
+        place(mv[0], mv[1], 2);
+        var line = winLine(bd, b, mv[0], mv[1], 2);
+        if (line) { finish(2, line); return; }
+        if (history.length >= b * b) { finish(0, null); return; }
+        turn = 1; updateStatus();
+      }
+      function undo() {
+        if (D || over || busy || !history.length) return;
+        var n = Math.min(2, history.length);
+        for (var i = 0; i < n; i++) {
+          var m = history.pop();
+          bd[m[0] * b + m[1]] = 0;
+          KP.clear(board.cells[m[0]][m[1]]);
+        }
+        if (lastCell) lastCell.classList.remove('is-last');
+        lastCell = null;
+        if (history.length) { var lm = history[history.length - 1]; markLast(lm[0], lm[1]); }
+        turn = 1;
+        updateStatus();
+      }
+      function finish(winner, line) {
+        over = true; busy = false;
+        if (line) line.forEach(function (p) { board.cells[p[0]][p[1]].classList.add('is-win'); });
+        if (winner === 1) {
+          updateStatus(KP.t('gomokuWin'));
+          var panel = ctx.clearStage({
+            title: KP.t('gomokuWin'),
+            sub: KP.t('gomokuWinSub', { n: b, lv: stName }),
+            stars: '★★★'
+          });
+          holder.appendChild(panel);
+        } else {
+          updateStatus(winner === 2 ? KP.t('loseTitle') : '');
+          holder.appendChild(ctx.loseStage({ title: winner === 2 ? KP.t('loseTitle') : KP.t('drawTitle'), sub: KP.t('gomokuLoseSub') }));
+        }
+      }
+      /* 1:1 친선 대결: 기존 수 재생 + 상대 수 수신 */
+      if (D) {
+        (D.moves || []).forEach(function (it, i) {
+          var mv = it.m || [0, 0], p = i % 2 === 0 ? 1 : 2;
+          if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p, i < D.moves.length - 1);
+        });
+        applied = D.moves.length;
+        turn = (applied % 2 === 0) ? 1 : 2;
+        D.watch(function (moves) {
+          if (over) return;
+          while (applied < moves.length) {
+            var mv = moves[applied].m || [0, 0], p = applied % 2 === 0 ? 1 : 2;
+            if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p);
+            applied++;
+            var line = winLine(bd, b, mv[0], mv[1], p);
+            if (line) { line.forEach(function (q) { board.cells[q[0]][q[1]].classList.add('is-win'); }); duelFinish(p); return; }
+            if (history.length >= b * b) { duelFinish(0); return; }
+          }
+          turn = (applied % 2 === 0) ? 1 : 2;
+          updateStatus();
+        });
+      }
+      updateStatus();
+    }
+  });
+})();

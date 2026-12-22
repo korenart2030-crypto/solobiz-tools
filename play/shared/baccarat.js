@@ -8,10 +8,15 @@
   function makeShoe(rnd) { var d = []; for (var k = 0; k < 8; k++) for (var s = 0; s < 4; s++) for (var r = 1; r <= 13; r++) d.push({ s: s, r: r }); return KP.shuffle(d, rnd); }
   function val(c) { return c.r >= 10 ? 0 : c.r; }
   function total(cards) { var t = 0; cards.forEach(function (c) { t += val(c); }); return t % 10; }
-  /* 정통 뱅커 3번째 카드 규칙: playerDrew=true면 p3(플레이어 3번째 카드 값)로 판정 */
+  /* 정통 뱅커 3번째 카드 규칙: playerDrew=true면 p3(플레이어 3번째 카드 값)로 판정
+     · 내추럴 8·9는 '처음 받은 2장' 기준이다(playerDrew=false일 때만 pt>=8이 내추럴).
+     · 플레이어가 3번째 카드로 총점 8이 되어도(playerDrew=true) 뱅커는 아래 표대로 뽑는다(bt>=8만 스탠드). */
   function bankerDraws(bt, pt, p3, playerDrew) {
-    if (pt >= 8 || bt >= 8) return false;   /* 내추럴 8·9는 게임 종료 */
-    if (!playerDrew) return bt <= 5;          /* 플레이어 스탠드(6·7): 뱅커 0~5에서 뽑음 */
+    if (bt >= 8) return false;                /* 뱅커 내추럴 → 스탠드 */
+    if (!playerDrew) {                        /* 플레이어 스탠드(내추럴 8·9 또는 6·7) */
+      if (pt >= 8) return false;              /* 플레이어 내추럴 8·9 → 게임 종료 */
+      return bt <= 5;                         /* 플레이어 스탠드(6·7): 뱅커 0~5에서 뽑음 */
+    }
     if (bt <= 2) return true;
     if (bt === 3) return p3 !== 8;
     if (bt === 4) return p3 >= 2 && p3 <= 7;
@@ -95,9 +100,9 @@
         }
         paint();
         var winner = pt > bt ? 'player' : (bt > pt ? 'banker' : 'tie');
-        /* 정통 배당: 타이는 8:1, 타이 시 플레이어·뱅커 베팅은 푸시(0) */
-        var gain = winner === 'tie' ? (pick === 'tie' ? 8 : 0) : (pick === winner ? 1 : -1);
-        if (gain > 0) { me += gain; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — +' + gain); }
+        /* 정통 배당: 타이는 8:1, 타이 시 플레이어·뱅커 베팅은 푸시(0). 뱅커 승은 5% 수수료(0.95배) */
+        var gain = winner === 'tie' ? (pick === 'tie' ? 8 : 0) : (pick === winner ? (winner === 'banker' ? 0.95 : 1) : -1);
+        if (gain > 0) { me = Math.round((me + gain) * 100) / 100; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — +' + gain); }
         else if (gain < 0) { ai += 1; KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_aiWin'), true); }
         else { KP.v6.setMsg(msg, KP.t('bc_cards', { p: pt, b: bt }) + ' — ' + KP.t('v6_draw')); }
         chip.textContent = KP.t('bc_chip', { me: me, ai: ai });
