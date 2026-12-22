@@ -36,7 +36,7 @@
      · isStartStep === false: 이동 도중(i>0)에 지나가는 경우
          - 5 → 6, 10 → 11 : 외곽 직각으로 직진
          - 28 → entry 방향 유지('a'→22→23→15, 'b'→26→27→도착, 없으면 19) */
-  /* opt: 선택 경로(선택) — 'outer' = 모서리에서 외곽으로 직진, 'turn' = 중심에서 90도 꺾기 */
+  /* opt: 선택 경로(선택) — 'outer' = 모서리에서 외곽으로 직진, 'straight' = 중심 28에서 꺾지 않고 직진, 'turn' = 중심에서 도착 쪽(26)으로 90도 꺾기(기본값) */
   function nextNode(n, entry, isStartStep, opt) {
     /* entry: 'a' (5→중앙→15 대각선) | 'b' (10→중앙→도착 대각선) | null */
     if (n === 5) {
@@ -52,8 +52,10 @@
     if (n === 24) return { n: 25, entry: 'b' };
     if (n === 25) return { n: 28, entry: 'b' };
     if (n === 28) {
-      /* 정통: 중심에 멈춘 말은 들어온 방향을 유지해 직진하거나('a'→22→23→15, 'b'→26→27→도착)
-         또는 90도 꺾어 최단 코스(→26)로 갈 수 있다. 기본값은 진입 방향 유지 */
+      /* 정통: 중심 28에 '딱 멈춘' 말은 다음 이동 첫 칸에서 도착 쪽(26→27→도착)으로 꺾는다.
+         · isStartStep === true (28에 멈춰 새 이동을 시작) → 26('b')  [기본값 'turn']
+         · isStartStep === false (28을 지나가는 중) → 들어온 길 그대로('a'→22→23→15, 'b'→26→27→도착)
+         · opt==='straight'를 명시하면 예전처럼 진입 방향 유지('a'→22) */
       if (isStartStep) {
         if (opt === 'turn' || entry !== 'a') return { n: 26, entry: 'b' };
         return { n: 22, entry: 'a' };
@@ -73,7 +75,8 @@
     if (cur === FINISH) return { pos: FINISH, entry: null };
     if (count > 0) {
       for (var i = 0; i < count; i++) {
-        var nx = nextNode(cur, e, i === 0, i === 0 ? opt : null);
+        /* 중심 28에 멈춰 새 이동을 시작하면(첫 칸) 자동으로 도착 쪽(26)으로 꺾는다 */
+        var nx = nextNode(cur, e, i === 0, i === 0 ? (opt || (cur === CENTER ? 'turn' : null)) : null);
         cur = nx.n; e = nx.entry;
         if (cur === FINISH) return { pos: FINISH, entry: null };
       }
