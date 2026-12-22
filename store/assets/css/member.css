@@ -741,6 +741,12 @@ html.mz-reader .topbar .grp button.mz-printbtn{height:22px;padding:0 .5em;border
 html.mz-reader .topbar .grp button.mz-printbtn .mz-printbtn__i{font-size:.95em}
 html.mz-reader .topbar .grp button.mz-printbtn:hover{background:rgba(255,255,255,.24)}
 html.mz-reader .topbar a.mz-homebtn{height:22px;padding:0 .55em;font-size:.66em;margin:0;display:inline-flex;align-items:center}
+/* 2026-12-22 — 리더 상단바 🏠 홈 버튼이 390px에서 13px 넘치던 문제 교정 (영어권 '🏠 Home': comptia-aplus-en 등 scrollWidth 403→390) */
+@media (max-width:430px){
+  html.mz-reader .topbar{gap:.12em !important}
+  html.mz-reader .topbar a.mz-homebtn{padding:0 .4em !important;font-size:.60em !important}
+  html.mz-reader .topbar .tbtn#menu{padding:.1em .3em !important}
+}
 
 /* ══ 2026-12-22 📚 내 소장 도서 (평생 무광고 열람 · 최신판 PDF/EPUB 다운로드) ══ */
 .km-library__sub{margin:0 0 4px}

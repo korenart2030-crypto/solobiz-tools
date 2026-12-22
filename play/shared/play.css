@@ -2484,6 +2484,12 @@ main#hub{max-width:960px}
 .gate__state{align-self:flex-end;font-size:15px;font-weight:900;color:var(--ok)}
 /* v9 mission order reversal (2026-12-21): 고단가 글로벌 AI(+3장) 위·크게 / 친구 추천(+1장) 아래·보조 */
 .gate__aibtn--main{min-height:56px;font-size:19.5px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+/* 2026-12-22 — 해외 승인 제휴 로테이션 '↻ Show another offer' 버튼 (게이트 ② 미션, en/ja/zh/de/fr/es) */
+.gate__offermore{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:2px auto 8px;padding:7px 14px;min-height:40px;border-radius:999px;background:var(--panel);border:1.5px solid #9FB8E6;color:#1F4B99;font:inherit;font-weight:800;font-size:14.5px;line-height:1.35;cursor:pointer}
+.gate__offermore:hover{background:var(--soft)}
+:root[data-theme="dark"] .gate__offermore{color:#A9C8FF;border-color:#4C6FA8}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .gate__offermore{color:#A9C8FF;border-color:#4C6FA8} }
+
 .gate__or--aux{margin:12px 0 6px}
 .gate__auxlabel{display:block;font-size:14.5px;font-weight:800;color:var(--muted);text-align:center;margin:0 0 4px;line-height:1.4}
 .gate__refbtn--aux{min-height:44px;font-size:16.5px;opacity:.92}

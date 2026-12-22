@@ -35,7 +35,7 @@
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
       guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Exit] during play to come back to this level-select screen and try another level.',
-      guideLock: "Starter, Beginner and Intermediate are 100% free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick mission (free global AI sign-up, 20 s, +3 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
+      guideLock: "Starter, Beginner and Intermediate are 100% free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick partner mission (open a partner offer, 20 s, +3 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
@@ -45,7 +45,7 @@
       guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
       guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
       guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[✕ やめる]を押すと、この級選択画面に戻って別の級に挑戦できます。',
-      guideLock: "入門・初級・中級は全ステージ100%無料です。上級は最初の1ステージまで無料、メールを1回登録するとこのゲームの上級の残りがすぐに開きます（電子書籍チケット+1枚）。ミッション（グローバルAI無料登録20秒+3枚／友だち紹介+1枚）を1つこなすと、全ゲームの上級・最上級がずっと解放されます。有料サブスクはミッションなしで全難易度がすぐに解放！",
+      guideLock: "入門・初級・中級は全ステージ100%無料です。上級は最初の1ステージまで無料、メールを1回登録するとこのゲームの上級の残りがすぐに開きます（電子書籍チケット+1枚）。ミッション（パートナーのページを20秒チェック+3枚／友だち紹介+1枚）を1つこなすと、全ゲームの上級・最上級がずっと解放されます。有料サブスクはミッションなしで全難易度がすぐに解放！",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
     zh: {
@@ -55,7 +55,7 @@
       guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「兩」遊戲幣和高手對決的專用房。',
       guideBigTitle: '🔥 高手大局', guideBig: '用「兩」遊戲幣和高手對決的專用房。1,000 萬兩 = 圖書券 1 張。',
       guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[✕ 離開]即可回到這個選等級畫面，再選其他等級重新挑戰。',
-      guideLock: "入門、初級、中級全部關卡 100% 免費。高級第一關也免費，登記一次電郵即可開啟本遊戲高級的其餘關卡（電子書閱覽券 +1 張）。完成一項任務（全球 AI 免費註冊 20 秒 +3 張／推薦好友 +1 張），所有遊戲的高級與最高難度永久解鎖。付費訂閱不需任務，全難度立即開啟！",
+      guideLock: "入門、初級、中級全部關卡 100% 免費。高級第一關也免費，登記一次電郵即可開啟本遊戲高級的其餘關卡（電子書閱覽券 +1 張）。完成一項任務（開啟合作夥伴頁面 20 秒 +3 張／推薦好友 +1 張），所有遊戲的高級與最高難度永久解鎖。付費訂閱不需任務，全難度立即開啟！",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
     },
     de: {
@@ -65,7 +65,7 @@
       guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Nyang-Spielgeld.',
       guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Nyang-Spielgeld. 10 Mio. Nyang = 1 Buch-Pass.',
       guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Beenden] während des Spiels kommst du zur Stufenwahl zurück und kannst eine andere Stufe versuchen.',
-      guideLock: "Einstieg, Anfänger und Mittelstufe sind 100 % kostenlos. Auch die erste Fortgeschrittenen-Stufe ist frei – eine E-Mail-Registrierung öffnet die übrigen Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass). EINE kurze Mission (20 s kostenlose globale KI-Anmeldung +3 Pässe / Freund empfehlen +1 Pass) schaltet Fortgeschritten & Experte aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
+      guideLock: "Einstieg, Anfänger und Mittelstufe sind 100 % kostenlos. Auch die erste Fortgeschrittenen-Stufe ist frei – eine E-Mail-Registrierung öffnet die übrigen Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass). EINE kurze Mission (20 s Partnerseite öffnen +3 Pässe / Freund empfehlen +1 Pass) schaltet Fortgeschritten & Experte aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
       curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
     },
     fr: {
@@ -75,7 +75,7 @@
       guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
       guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 10 M de pièces = 1 Pass Livre.',
       guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Quitter] vous ramène à cet écran de choix pour essayer un autre niveau.',
-      guideLock: "Initiation, Débutant et Intermédiaire sont 100 % gratuits. Le premier niveau Avancé est aussi gratuit : une inscription e-mail ouvre le reste des niveaux Avancé de ce jeu (+1 Pass Livre). UNE petite mission — inscription gratuite à l’IA mondiale, 20 s (+3 pass) ou recommandation à un ami (+1 pass) — débloque pour toujours Avancé et Expert de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
+      guideLock: "Initiation, Débutant et Intermédiaire sont 100 % gratuits. Le premier niveau Avancé est aussi gratuit : une inscription e-mail ouvre le reste des niveaux Avancé de ce jeu (+1 Pass Livre). UNE petite mission — ouvrez une page partenaire, 20 s (+3 pass) ou recommandez à un ami (+1 pass) — débloque pour toujours Avancé et Expert de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
       curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
     },
     es: {
@@ -85,7 +85,7 @@
       guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
       guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 10 millones de monedas = 1 Pase de Libro.',
       guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Salir] te devuelve a esta pantalla de niveles para probar otro.',
-      guideLock: "Iniciación, Principiante e Intermedio son 100 % gratis. El primer nivel Avanzado también es gratis: un registro por correo abre el resto de los niveles Avanzado de este juego (+1 Pase de Libro). UNA misión rápida — registro gratis en la IA global, 20 s (+3 pases) o recomendar a un amigo (+1 pase) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
+      guideLock: "Iniciación, Principiante e Intermedio son 100 % gratis. El primer nivel Avanzado también es gratis: un registro por correo abre el resto de los niveles Avanzado de este juego (+1 Pase de Libro). UNA misión rápida — abre la página del socio, 20 s (+3 pases) o recomienda a un amigo (+1 pase) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
       curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
   };
@@ -656,20 +656,20 @@
     var modal = null, pending = null, aiBtn = null, msg2 = null, listenersOn = false;
     var FB = {
       gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One mission unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
-      gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick mission first (free global AI sign-up, 20 s, +3 passes) to unlock Advanced & Expert levels of every game forever; ③ a subscription opens everything instantly.',
+      gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick partner mission first (open a partner offer, 20 s, +3 passes) to unlock Advanced & Expert levels of every game forever; ③ a subscription opens everything instantly.',
       gatePlayBtn: '▶ Play this level',
-      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Free global AI sign-up, 20 s (+3 passes) unlocks Advanced & Expert levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
-      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One quick mission (free global AI sign-up, 20 s, +3 passes first) unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Open a partner offer for 20 s (+3 passes) to unlock Advanced & Expert levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
+      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One quick partner mission (open a partner offer, 20 s, +3 passes first) unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
       gateOpt1Title: '① Email registration (first time only) — current game’s remaining Advanced levels + 1 free Book Pass', gateOpt1Desc: 'Register your email once and the rest of this game’s Advanced levels open right away. You also get 1 free Book Pass for ebooks. Already registered? No need to enter it again.',
-      gateOpt2Title: '② Quick mission — Advanced & Expert levels of ALL games forever + Book Passes (global AI 20 s +3 first · friend share +1 backup)', gateOpt2Desc: 'Start with the free global AI sign-up, 20 s (+3 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
+      gateOpt2Title: '② Quick mission — Advanced & Expert levels of ALL games forever + Book Passes (partner mission 20 s +3 first · friend share +1 backup)', gateOpt2Desc: 'Start with the partner mission — open a partner offer and stay 20 s (+3 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
       gateOpt3Title: '③ Monthly/yearly ad-free subscription — everything unlocked instantly, no mission', gateOpt3Desc: 'A subscription with no ads opens every level of every game immediately — 2.99 €/month or yearly.',
-      gateRefBtn: '💬 Share with a friend (+1 pass)', gateAi2Btn: '✨ Free global AI sign-up, 20 s (+3 passes)', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
+      gateRefBtn: '💬 Share with a friend (+1 pass)', gateAi2Btn: '✨ Open {partner} (20 s) → 3 free book passes', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
       gateStage2Missing: 'Finish ① email registration first and everything unlocks right away!', gateAlready: '✓ Email registration complete — no need to enter it again',
-      gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Global AI sign-up confirmed',
+      gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Partner mission confirmed',
       gateMissionDone: '🎉 Advanced & Expert levels of every game are unlocked forever! +{n} Book Passes added!',
-      gateAiFast: 'Wait a moment, then come back to this screen.', gateM2ShareText: '🎮 gameok.net — 100% free games & puzzles'
+      gateAiFast: 'You have not finished the 20-second visit yet. Once you return to this screen after 20 seconds, it unlocks automatically.', gateM2ShareText: '🎮 gameok.net — 100% free games & puzzles'
     };
-    function t(k, v) { var x = KP.t(k, v); return (x !== k || !FB[k]) ? x : FB[k]; }
+    function t(k, v) { var x = KP.t(k, v); if (x === k && FB[k]) { x = FB[k]; if (v) for (var q in v) x = x.split('{' + q + '}').join(v[q]); } return x; }
     function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
     function s(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function token() { return g(K_TOKEN) || g('knplay_token_v1'); }
@@ -695,7 +695,7 @@
        · 고급(g=3): 첫 1단계만 무료 오픈, 나머지는 아래 1단계로 해제
        · 1단계 — 이메일 등록 (최초 1회): 현재 게임의 고급(g=3) 나머지 잠금 해제 + 전자책 무료 열람권 1장
               (이미 등록한 회원에게는 이메일을 다시 묻지 않고 그 게임 고급을 바로 열어 준다)
-       · 2단계 — 친구 추천(+1장) 또는 글로벌 AI 20초 무료 가입(+3장) 중 하나: 전체 모든 게임의 고급 + 최고 난이도(g=4) 영구 해제
+       · 2단계 — 친구 추천(+1장) 또는 해외 승인 제휴(파트너) 20초 미션(+3장) 중 하나: 전체 모든 게임의 고급 + 최고 난이도(g=4) 영구 해제
        · 3단계 — 월/연 유료 구독: 미션 없이 전부 즉시 해제 (광고 0)
        · 설치 보상 프리패스(10판)는 그대로 사용 가능 */
     function stageGroup(id, idx) {
@@ -756,7 +756,7 @@
       var n = grantStage2();
       unlockAll();
       persist('ai_all', gameId || '');
-      KP.track('gate_unlock', { method: (refShared() && aiDone()) ? 'ref_and_ai' : (refShared() ? 'ref_share' : 'ai'), partner: (KP.data.aiGate || {}).partner || '', from: gameId || '' });
+      KP.track('gate_unlock', { method: (refShared() && aiDone()) ? 'ref_and_ai' : (refShared() ? 'ref_share' : 'ai'), partner: (curOffer && curOffer.partner) || (KP.data.aiGate || {}).partner || '', from: gameId || '' });
       KP.toast(t('gateMissionDone', { n: n }));
       if (typeof window.__kpOnUnlock === 'function') { try { window.__kpOnUnlock(); } catch (e) {} }
       try { renderKeepBar(); renderUnlockBar(); } catch (e) {}
@@ -773,7 +773,7 @@
         var rb = modal.querySelector('[data-gate-ref]');
         if (rb) { rb.disabled = refShared(); rb.textContent = refShared() ? t('gateM2Done') : t('gateRefBtn'); }
         var ab = modal.querySelector('[data-gate-ai]');
-        if (ab) { ab.textContent = aiDone() ? t('gateM3Done') : t('gateAi2Btn'); }
+        if (ab) { ab.textContent = offerBtnText(curOffer); }
         if (msg2 && aiDone() && isRegistered() && !isAi()) msg2.textContent = t('gateM3Done');
         var play = modal.querySelector('[data-gate-play]'); if (play) play.hidden = !isRegistered();
       } catch (e) {}
@@ -875,9 +875,91 @@
       });
       return opt;
     }
+    /* ── 2026-12-22 해외 승인 제휴 로테이션 (CJ Affiliate: NordVPN 40% · Corel 5~10%) ──
+       · ko(피클)는 그대로 — 이 헬퍼는 en/ja/zh/de/fr/es 게이트 ② 미션에만 쓰인다.
+       · 풀: KP.data.aiGate.pool[lang] — 페이지/방문마다 랜덤 1곳(단일 제휴 고정 금지)
+       · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 60일 기록 → 다음 방문엔 미가입 제휴 우선(모두 완료면 풀 전체 폴백)
+       · [data-kp-offer-rotate] "↻ Show another offer" 버튼 → 같은 언어 풀에서 즉시 교체
+       · {PID} 는 사이트별 CJ Website property 번호(gameok.net=101966187 · korenart.kr=101966186)로 치환 */
+    var OFFER_DONE_KEY = 'korenart_offer_done_v1';
+    var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
+    var OFFER_PID_FALLBACK = { korenart: '101966186', gameok: '101966187' };
+    var OFFER_MORE_TXT = {
+      en: '↻ Show another offer', ja: '↻ 別のミッションを見る', zh: '↻ 查看另一個任務',
+      de: '↻ Anderes Angebot anzeigen', fr: '↻ Voir une autre offre', es: '↻ Ver otra oferta'
+    };
+    var curOffer = null;
+    function offerLangKey(lang) {
+      var x = String(lang || '').toLowerCase();
+      if (x.indexOf('ja') === 0 || x === 'jp') return 'ja';
+      if (x.indexOf('zh') === 0) return 'zh';
+      if (x.indexOf('de') === 0) return 'de';
+      if (x.indexOf('fr') === 0) return 'fr';
+      if (x.indexOf('es') === 0) return 'es';
+      return 'en';
+    }
+    function offerPid() {
+      try {
+        var ids = ((KP.data && KP.data.aiGate) || {}).pid || {};
+        var isGameok = /(^|\.)gameok\.net$/i.test(location.hostname || '');
+        return String(isGameok ? (ids.gameok || OFFER_PID_FALLBACK.gameok) : (ids.korenart || OFFER_PID_FALLBACK.korenart));
+      } catch (e) { return OFFER_PID_FALLBACK.korenart; }
+    }
+    function offerResolveUrl(u) { return String(u || '').replace(/\{PID\}/g, offerPid()); }
+    function offerDoneMap() { try { var o = JSON.parse(g(OFFER_DONE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+    function offerMarkDone(id) { if (!id) return; try { var o = offerDoneMap(); o[id] = Date.now(); s(OFFER_DONE_KEY, JSON.stringify(o)); } catch (e) {} }
+    function offerIsDone(id, map) { var t0 = Number((map || offerDoneMap())[id] || 0); return !!(t0 && (Date.now() - t0) < OFFER_DONE_TTL); }
+    function offerPool(lang) {
+      var key = offerLangKey(lang);
+      try {
+        var pool = ((KP.data && KP.data.aiGate) || {}).pool || {};
+        var arr = pool[key];
+        if (!arr || !arr.length) return [];
+        return arr.filter(function (o) { return o && o.url; }).map(function (o) {
+          var c = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k];
+          c.id = c.id || c.partner || 'offer';
+          c.partner = c.partner || 'Partner';
+          c.url = offerResolveUrl(c.url);
+          return c;
+        });
+      } catch (e) { return []; }
+    }
+    function offerPick(lang, rotate) {
+      var key = offerLangKey(lang);
+      var pool = offerPool(key);
+      if (!pool.length) return null;
+      var st = window.__KP_OFFER_PICK = window.__KP_OFFER_PICK || {};
+      var cur = st[key] || null;
+      var done = offerDoneMap();
+      var fresh = pool.filter(function (o) { return !offerIsDone(o.id, done); });
+      var list = fresh.length ? fresh : pool;
+      var pick = null;
+      function same(a, b) { return !!(a && b && a.id === b.id); }
+      if (rotate) {
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) if (same(list[i], cur)) { idx = i; break; }
+        pick = list[(idx + 1) % list.length];
+        if (list.length > 1 && same(pick, cur)) pick = list[(idx + 2) % list.length];
+      } else if (cur) {
+        for (var j = 0; j < pool.length; j++) if (same(pool[j], cur)) { pick = pool[j]; break; }
+      }
+      if (!pick) {
+        if (list.length === 1) pick = list[0];
+        else {
+          var cand = list[Math.floor(Math.random() * list.length)], tries = 0;
+          while (cur && same(cand, cur) && tries++ < 8) cand = list[Math.floor(Math.random() * list.length)];
+          pick = cand;
+        }
+      }
+      st[key] = pick;
+      return pick;
+    }
+    function offerBtnText(o) { return aiDone() ? t('gateM3Done') : KP.t('gateAi2Btn', { partner: (o && o.partner) || '' }); }
     function open(gameId, stageIdx, cb) {
       var gate = KP.data.aiGate || { partner: 'AI', url: '#' };
-      var partner = gate.partner || 'AI';
+      var isPickle = (KP.lang === 'ko') || gate.mode === 'pickle';
+      curOffer = isPickle ? null : offerPick(KP.lang, false);
+      var partner = curOffer ? curOffer.partner : (gate.partner || 'AI');
       var gg = stageGroup(gameId, stageIdx);
       if (gg < 3) gg = 3;                 /* 잠긴 첫 그룹 = 고급(3) */
       var isExpert = gg >= 4;             /* 최고 난이도(4)만 미션 모달 */
@@ -910,16 +992,49 @@
       /* ② 미션 — 2026-12-21 순서 역전: 1순위 고단가 미션(글로벌 AI 20초 +3장) 위·크게, 2순위 친구 추천(+1장) 아래·보조 */
       msg2 = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' }, aiDone() ? t('gateM3Done') : '');
       var refBtn = KP.h('button', { class: 'btn btn--ghost gate__refbtn gate__refbtn--aux', type: 'button', 'data-gate-ref': '1', onclick: shareRef }, refShared() ? t('gateM2Done') : t('gateRefBtn'));
-      aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn gate__aibtn--main', href: gate.url, target: '_blank', rel: 'sponsored noopener', 'data-kn-gate-ai': '1', 'data-gate-ai': '1' }, aiDone() ? t('gateM3Done') : t('gateAi2Btn'));
-      aiBtn.addEventListener('click', function () {
+      aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn gate__aibtn--main', href: curOffer ? curOffer.url : gate.url, target: '_blank', rel: curOffer ? 'sponsored noopener noreferrer' : 'sponsored noopener', 'data-kn-gate-ai': '1', 'data-gate-ai': '1' }, offerBtnText(curOffer));
+      if (curOffer) { aiBtn.setAttribute('data-kp-offer-id', curOffer.id || ''); }
+      aiBtn.addEventListener('click', function (e) {
         s(K_WAIT, String(Date.now()));
-        msg2.textContent = KP.t('gateAiWaitNote');
+        msg2.textContent = curOffer ? KP.t('gateAiWaitNote', { partner: curOffer.partner }) : KP.t('gateAiWaitNote');
+        if (curOffer) {
+          /* 2026-12-22 — 클릭한 제휴는 '완료'로 기록 → 다음 방문엔 다른 제휴 우선 노출 */
+          try { offerMarkDone(curOffer.id); } catch (e0) {}
+          /* standalone PWA 앱에서 외부 링크가 앱 창을 바꾸지 않도록 window.open(..., '_blank', 'noopener,noreferrer')
+             · master-frame.mf5.js 캡처 핸들러가 이미 처리(defaultPrevented)했으면 중복으로 열지 않는다 */
+          if (!(e && e.defaultPrevented)) {
+            try {
+              if (e && e.preventDefault) e.preventDefault();
+              window.open(curOffer.url, '_blank', 'noopener,noreferrer');
+            } catch (e1) {}
+          }
+        }
       });
+      var aiDesc = KP.h('p', { class: 'gate__aidesc', text: KP.t('gateAiDesc', { partner: partner }) });
+      var offerMore = null;
+      if (curOffer && offerPool(KP.lang).length > 1) {
+        offerMore = KP.h('button', { class: 'btn btn--ghost gate__offermore', type: 'button', 'data-kp-offer-rotate': '1' }, OFFER_MORE_TXT[offerLangKey(KP.lang)] || OFFER_MORE_TXT.en);
+        offerMore.addEventListener('click', function (e) {
+          try { if (e && e.preventDefault) e.preventDefault(); } catch (e0) {}
+          var nxt = offerPick(KP.lang, true);
+          if (!nxt) return;
+          curOffer = nxt;
+          try {
+            aiBtn.setAttribute('href', nxt.url);
+            aiBtn.setAttribute('data-kp-offer-id', nxt.id || '');
+            if (!aiDone()) aiBtn.textContent = KP.t('gateAi2Btn', { partner: nxt.partner });
+            aiDesc.textContent = KP.t('gateAiDesc', { partner: nxt.partner });
+            if (msg2) msg2.textContent = aiDone() ? t('gateM3Done') : '';
+          } catch (e1) {}
+          KP.track('offer_rotate', { partner: nxt.partner, id: nxt.id || '', lang: KP.lang });
+        });
+      }
       var opt2 = KP.h('section', { class: 'gate__optv gate__optv--s2', 'data-gate-opt': 's2', 'data-gate-step': 's2' }, [
         KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt2Title') }),
         KP.h('small', { class: 'gate__optvdesc', text: t('gateOpt2Desc') }),
         aiBtn,
-        KP.h('p', { class: 'gate__aidesc', text: KP.t('gateAiDesc', { partner: partner }) }),
+        offerMore,
+        aiDesc,
         msg2,
         KP.h('div', { class: 'gate__or gate__or--aux', text: t('gateM2Or') }),
         KP.h('small', { class: 'gate__auxlabel', text: t('gateRefAuxLabel') }),
