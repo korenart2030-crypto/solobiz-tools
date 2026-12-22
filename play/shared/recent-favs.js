@@ -264,14 +264,14 @@
     '.rfs__box{background:var(--r4-panel,#FFF);border:2px solid var(--r4-line,#E2DCCD);border-left:6px solid var(--r4-gold2,#C3A05A);border-radius:14px;padding:7px 9px 9px;box-shadow:0 2px 4px rgba(16,50,43,.06)}',
     '.rfs__head{display:flex;align-items:center;gap:6px;min-width:0;margin:0 2px 6px}',
     '.rfs__title{font-size:clamp(14px,3.8vw,16px);font-weight:900;color:var(--r4-ink,var(--ink,#1C2A24));letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.rfs__row{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px}',
-    '.rfs__chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:100%;min-height:52px;padding:6px 4px;margin:0;border:1.5px solid var(--r4-line2,#CBC4B2);border-radius:12px;background:var(--r4-soft,#FAF8F2);color:var(--r4-ink,#16232C)!important;text-decoration:none!important;font:inherit;font-weight:900;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent}',
+    '.rfs__row{display:flex;flex-wrap:nowrap;gap:6px}',
+    '.rfs__chip{flex:1 1 0;max-width:calc((100% - 18px) / 4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:100%;min-height:52px;padding:6px 4px;margin:0;border:1.5px solid var(--r4-line2,#CBC4B2);border-radius:12px;background:var(--r4-soft,#FAF8F2);color:var(--r4-ink,#16232C)!important;text-decoration:none!important;font:inherit;font-weight:900;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent}',
     '.rfs__chip:hover{border-color:var(--r4-gold2,#C3A05A);background:var(--r4-panel,#FFF)}',
     '.rfs__chip:active{transform:translateY(1px)}',
     '.rfs__chip:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}',
     '.rfs__ico{font-size:19px;line-height:1;flex:0 0 auto}',
     '.rfs__t{font-size:clamp(11.5px,3vw,13px);font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '@media (max-width:360px){.rfs__row{gap:4px}.rfs__chip{min-height:48px;padding:5px 2px}.rfs__t{font-size:11px}}'
+    '@media (max-width:360px){.rfs__row{gap:4px}.rfs__chip{max-width:calc((100% - 12px) / 4);min-height:48px;padding:5px 2px}.rfs__t{font-size:11px}}'
   ].join('\n');
 
   function ensureCss() {
@@ -380,7 +380,6 @@
 
       var row = document.createElement('div');
       row.className = 'rfs__row';
-      row.style.setProperty('--n', String(list.length));
 
       list.forEach(function (info) {
         var chip;
