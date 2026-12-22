@@ -411,7 +411,7 @@
     wheel: { center: 'MI CARTA', dayMaster: 'Amo del Día', elements: 'Elementos' },
     /* 2026-12-22 — caja naranja de publicidad/recomendación + rotación 1-2-3 */
     spider: {
-      label: 'PUBLICIDAD · RECOMENDADO',
+      label: 'GRATIS · RECOMENDADO',
       title: 'Lecturas y herramientas gratis para explorar luego',
       sub: 'Los tres enlaces de abajo son otros servicios gratuitos recomendados por el operador: un espacio de publicidad/recomendación separado de tu lectura.',
       ranks: ['N.º 1', 'N.º 2', 'N.º 3'],

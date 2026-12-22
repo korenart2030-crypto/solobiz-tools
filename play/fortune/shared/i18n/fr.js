@@ -411,7 +411,7 @@
     wheel: { center: 'MON THÈME', dayMaster: 'Maître du Jour', elements: 'Éléments' },
     /* 2026-12-22 — encadré publicité/recommandation orange + rotation 1-2-3 */
     spider: {
-      label: 'PUBLICITÉ · RECOMMANDÉ',
+      label: 'GRATUIT · RECOMMANDÉ',
       title: 'Lectures et outils gratuits à explorer ensuite',
       sub: 'Les trois liens ci-dessous sont d’autres services gratuits recommandés par l’éditeur — un espace publicité/recommandation séparé de votre lecture.',
       ranks: ['N° 1', 'N° 2', 'N° 3'],

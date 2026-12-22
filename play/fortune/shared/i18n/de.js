@@ -411,7 +411,7 @@
     wheel: { center: 'MEIN CHART', dayMaster: 'Tagesmeister', elements: 'Elemente' },
     /* 2026-12-22 — oranger Werbe-/Empfehlungskasten + 1-2-3-Rotation */
     spider: {
-      label: 'ANZEIGE · EMPFOHLEN',
+      label: 'GRATIS · EMPFOHLEN',
       title: 'Kostenlose Lektüren & Tools zum Weiterstöbern',
       sub: 'Die drei Links unten sind weitere kostenlose Dienste, die der Betreiber empfiehlt — ein Werbe-/Empfehlungsbereich, getrennt von Ihrer Lesung.',
       ranks: ['Nr. 1', 'Nr. 2', 'Nr. 3'],
