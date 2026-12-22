@@ -21,7 +21,7 @@
     var qs = new URLSearchParams(loc.search);
     if (qs.get("stay") === "1" || qs.get("noredirect") === "1" || qs.get("manual") === "1") return;
     var ua = navigator.userAgent || "";
-    if (/(googlebot|adsbot|mediapartners|google-inspectiontool|bingbot|bingpreview|msnbot|yandex|duckduckbot|baiduspider|sogou|exabot|facebot|facebookexternalhit|twitterbot|slackbot|slack-imgproxy|discordbot|telegrambot|whatsapp|skypeuripreview|linkedinbot|pinterest|embedly|quora link preview|vkshare|w3c_validator|applebot|petalbot|semrushbot|ahrefsbot|mj12bot|dataforseo|screaming frog|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|python-requests|python-urllib|curl\/|wget\/|go-http-client|libwww-perl|httpclient|scrapy|(^|[^a-z])(bot|crawler|spider)([^a-z]|$))/i.test(ua)) return;
+    if (/(googlebot|yeti|naverbot|daumoa|daum|adsbot|mediapartners|google-inspectiontool|bingbot|bingpreview|msnbot|yandex|duckduckbot|baiduspider|sogou|exabot|facebot|facebookexternalhit|twitterbot|slackbot|slack-imgproxy|discordbot|telegrambot|whatsapp|skypeuripreview|linkedinbot|pinterest|embedly|quora link preview|vkshare|w3c_validator|applebot|petalbot|semrushbot|ahrefsbot|mj12bot|dataforseo|screaming frog|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|python-requests|python-urllib|curl\/|wget\/|go-http-client|libwww-perl|httpclient|scrapy|(^|[^a-z])(bot|crawler|spider)([^a-z]|$))/i.test(ua)) return;
     var target = null;
     var lp = String(qs.get("lang") || "").toLowerCase().replace(/_/g, "-");
     if (lp) {
