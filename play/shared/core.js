@@ -924,6 +924,8 @@
           c.id = c.id || c.partner || 'offer';
           c.partner = c.partner || 'Partner';
           c.url = offerResolveUrl(c.url);
+          /* 2026-12-22 — CJ 광고주별 사이트 전용 실링크(예: Rocket Languages → gameok.net=jdoqocy·korenart.kr=dpbolvw) */
+          if (c.urlGameok && /(^|\.)gameok\.net$/i.test(location.hostname || '')) c.url = offerResolveUrl(c.urlGameok);
           return c;
         });
       } catch (e) { return []; }

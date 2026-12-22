@@ -312,30 +312,37 @@
   function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + S4 + '/') : ('/fortune/' + S4 + '/')) : ('/play/fortune/' + S4 + '/'); }
   function memberHome() { return IS_GAMEOK ? (KA + '/store/member/?lang=' + S4) : ('/store/member/?lang=' + S4); }
 
+  /* 2026-12-22 — 언어 전환 링크에는 ?lang=<t> 를 반드시 붙인다.
+     (안 붙이면 각 언어 페이지 <head> 의 즉시 리다이렉트가 브라우저 언어(예: ko-KR)를 보고 곧바로 /play/ko/ 로 되돌려 버림)
+     · 앱(app=1 · standalone) 안에서는 appQuery() 가 app=1(·start=)을 그대로 보존한다. */
   function langHref(t) {
     var main = MAIN4.indexOf(t) >= 0;
+    var base = '';
     if (IS_GAMEOK) {
       var p = path.replace(/^\/play(?=\/)/, '');
       var m = p.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m) {
         var tool = m[1];
-        if (tool === 'fortune' && !main) return '/' + t + '/';
-        return '/' + tool + '/' + t + '/';
-      }
-      return '/' + t + '/';
-    }
-    if (IS_PLAY) {
+        base = (tool === 'fortune' && !main) ? ('/' + t + '/') : ('/' + tool + '/' + t + '/');
+      } else base = '/' + t + '/';
+    } else if (IS_PLAY) {
       var p2 = path.replace(/^\/play(?=\/)/, '');
       var m2 = p2.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m2) {
         var tool2 = m2[1];
-        if (tool2 === 'fortune' && !main) return '/play/' + t + '/';
-        return '/play/' + tool2 + '/' + t + '/';
-      }
-      return '/play/' + t + '/';
+        base = (tool2 === 'fortune' && !main) ? ('/play/' + t + '/') : ('/play/' + tool2 + '/' + t + '/');
+      } else base = '/play/' + t + '/';
+    } else if (PAGE === 'member') {
+      base = '/store/member/?lang=' + t;
+    } else {
+      base = '/store/' + (main ? t : 'en') + '/';
     }
-    if (PAGE === 'member') return '/store/member/?lang=' + t;
-    return '/store/' + (main ? t : 'en') + '/';
+    if (base.indexOf('lang=') < 0) base += (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + t;
+    return appQuery(base);
+  }
+  /* 2026-12-22 — 언어 버튼([data-mpf-lang-btn])을 누르면 선택 언어를 저장한다(리다이렉트 스크립트의 자동 감지보다 우선) */
+  function rememberLang(t) {
+    try { localStorage.setItem('knplay_lang_v1', t); } catch (e) {}
   }
 
   /* ---------- DOM helpers ---------- */
@@ -729,6 +736,7 @@
       MAIN4.forEach(function (t) {
         var a = el('a', { class: 'mpf-lang__a' + (t === LANG ? ' is-on' : ''), href: langHref(t), hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
         if (t === LANG) a.setAttribute('aria-current', 'true');
+        a.addEventListener('click', function () { rememberLang(t); });
         lang.appendChild(a);
       });
       var moreWrap = el('span', { style: 'position:relative;display:inline-flex' });
@@ -736,6 +744,7 @@
       var menu = el('span', { class: 'mpf-lang__menu', id: 'mpf-lang-menu', role: 'menu', hidden: 'hidden' });
       ['de', 'fr', 'es'].forEach(function (t) {
         var a = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
+        a.addEventListener('click', function () { rememberLang(t); });
         menu.appendChild(a);
       });
       moreBtn.addEventListener('click', function (ev) {
