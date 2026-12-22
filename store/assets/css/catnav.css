@@ -70,3 +70,32 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + var(--cg
 .catnav__btn{font-size:13.2px;padding:7px 13px}
 .catnav__btn em{font-size:11.8px}
 @media (max-width:720px){ .catnav__btn{font-size:13px;padding:6px 11px} .catnav__btn em{font-size:11.6px} }
+
+/* ── 2026-12-23 UX감사 구조 호환: #maintabs 가 짧은 .ux-topsearch 섹션 안으로 옮겨져도
+      sticky 가 main 전체에 걸리도록 두 래퍼를 박스에서 제외(display:contents)하고
+      .wrap 이 하던 중앙 정렬·좌우 여백을 자식들에게 그대로 옮긴다(STICKY 보존). ── */
+.ux-topsearch{display:contents}
+.ux-topsearch>.wrap{display:contents}
+.ux-topsearch .mtabs,
+.ux-topsearch .mbar{
+  width:calc(100% - 40px);max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box;
+}
+.ux-topsearch .ux-wt{
+  width:calc(100% - 40px);max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box;
+}
+
+/* ── 2026-12-23 계층형 대분류→중분류→소분류 문맥 바 ─────────────────────────────
+   · 전체: 대분류 칩 / 대분류 안: [← 전체] + 중분류 칩 / 중분류 안: [← 상위] + 소분류 칩
+   · 0권(미리 만들어 둔 빈 분류) 칩은 catnav.js 가 아예 그리지 않는다.
+   · 더보기 토글 라벨은 현재 단계에 맞춰 '대분류/중분류/소분류 더보기'로 바뀐다. */
+.mtab--back{background:var(--paper-2);border-color:var(--green);color:var(--green);font-weight:800}
+.mtab--back:hover{background:#fff;border-color:#0C4A3D;color:#0C4A3D}
+@media (max-width:720px){
+  /* main-ui.css 가 뒤에 로드되므로 토글 글씨·여백만 !important 로 확실히 덮는다 */
+  .mtabs .mtabs__toggle{font-size:12.6px!important;padding:0 11px!important;min-width:0!important;letter-spacing:-.01em}
+  .mtabs .mtab--back{padding:8px 10px}
+  /* 계층형 바는 뒤로가기 칩 + 현재 단계 칩 + 더보기 토글이 1줄에 함께 보여야 하므로 칩 여백만 살짝 줄인다 */
+  #maintabs .mtab{padding:7px 10px;gap:4px}
+  #maintabs .mtab em{font-size:11.6px;padding:1px 5px;min-width:16px}
+  #maintabs .mtab--back{padding:7px 9px}
+}

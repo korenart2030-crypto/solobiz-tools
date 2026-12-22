@@ -1,8 +1,11 @@
-/* KORENART PRESS — 7개국 네이티브 서점 대분류(catnav.js) — 2026-12-22 개편
-   7개국(ko·en·ja·zh·de·fr·es)이 같은 category id(cert·lang·money·legal·ai·webtoon·life·game·fairy·free·passes)를
-   쓰고, 나라별로 쓰는 id·순서·현지어 라벨만 다르게 표시한다.
-   - 578권(ko 188 · en 136 · ja 129 · zh 125) 슬러그→대분류 100% 매핑 + de/fr/es 현행 3종 = 581슬러그
-   - store/{ko,en,ja,zh}/index.html 의 #maintabs / #catalogGrid / #msearch 를 제어한다:
+/* KORENART PRESS — 7개국 네이티브 서점 계층형 분류(catnav.js) — 2026-12-23 전면 개편
+   7개국(ko·en·ja·zh·de·fr·es) 현지식 「대분류 → 중분류 → 소분류」 전체 뼈대를 미리 갖추고,
+   581 슬러그(ko 188 · en 136 · ja 129 · zh 125 · de/fr/es 각 1)를 "top/mid/sub" 경로로 100% 매핑한다.
+   - 전체(맨 위) → sticky 바에 대분류 칩
+   - 대분류 안 → ← 전체 + 중분류 칩 (0권인 칩은 숨김)
+   - 중분류 안(살아있는 소분류가 있을 때) → ← 상위 + 소분류 칩
+   - 더보기(접기/펼치기) 라벨도 현재 단계에 맞춰 '대분류/중분류/소분류 더보기'로 바뀐다.
+   - store/{ko,en,ja,zh,de,fr,es}/index.html 의 #maintabs / #catalogGrid / #msearch 를 제어한다:
      탭 필터·카운트 자동 계산 · 검색 · 웹툰 장르 바 · '전체' 분류별 쇼케이스(최대 12장) · 해시(#cert·#biz…) · 모바일 접힘
    - 카드의 분류는 href 의 /p/<lang>/<slug>.html 슬러그로만 판정한다(data-tabs 호환 fallback 유지).
    - 현지 오리지널이 아닌 카드(체험판·무료 도구, data-trial)는 'free' 로 묶는다.
@@ -10,17 +13,19 @@
 (function () {
   "use strict";
 
-  /* 7개국 대분류 순서·현지어 라벨 (work/overseas-parity-audit-2026-12-22/catnav_7country_plan.json) */
-  var COUNTRIES = {"ko":{"order":["cert","lang","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 자격증·공무원","lang":"🎧 어학·취업","money":"📘 돈·세금·재테크","ai":"🛠 실무 AI·키트","webtoon":"📱 웹툰","life":"🐾 생활·건강","game":"🎮 게임 쉽게 배우기","fairy":"🧒 명작 동화·오디오북","free":"🎁 무료","passes":"💎 구독"}},"en":{"order":["cert","money","legal","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Exam Prep (Certifications & Tests)","money":"📘 Money, Taxes & Investing","legal":"⚖️ Legal & Real Estate","ai":"🛠 AI & Career Tools","webtoon":"📱 Comics","life":"🐾 Health & Living","game":"🎮 Game Guides","fairy":"🎧 Audio Tales","free":"🎁 Free","passes":"💎 Passes"}},"ja":{"order":["cert","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 資格・検定・公務員","money":"📘 マネー・税金・NISA","ai":"🛠 AI・ビジネス・副業","webtoon":"📱 マンガ","life":"🐾 暮らし・健康","game":"🎮 ゲーム攻略","fairy":"🎧 童話・オーディオ","free":"🎁 無料","passes":"💎 会員"}},"zh":{"order":["cert","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 國考・證照・檢定","money":"📘 理財・稅務・法拍","ai":"🛠 AI實戰・職場工具","webtoon":"📱 漫畫","life":"🐾 生活・健康","game":"🎮 遊戲攻略","fairy":"🎧 童話・有聲","free":"🎁 免費","passes":"💎 訂閱"}},"de":{"order":["cert","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Prüfungen & IHK","money":"📘 Steuern, Recht & Finanzen","ai":"🛠 KI & Beruf","webtoon":"📱 Comics & Webtoons","life":"🐾 Alltag & Gesundheit","game":"🎮 Spiel-Anleitungen","fairy":"🎧 Märchen & Hörbücher","free":"🎁 Kostenlos","passes":"💎 Abo"}},"fr":{"order":["cert","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Concours & Diplômes","money":"📘 Impôts, Droit & Patrimoine","ai":"🛠 IA & Travail","webtoon":"📱 BD & Webtoons","life":"🐾 Vie pratique & Santé","game":"🎮 Guides de jeux","fairy":"🎧 Contes & Livres audio","free":"🎁 Gratuit","passes":"💎 Abonnement"}},"es":{"order":["cert","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Oposiciones y Exámenes","money":"📘 Autónomos, Impuestos y Ley","ai":"🛠 IA y Trabajo","webtoon":"📱 Cómics y Webtoons","life":"🐾 Salud y Día a día","game":"🎮 Guías de juegos","fairy":"🎧 Cuentos y Audiolibros","free":"🎁 Gratis","passes":"💎 Suscripción"}}};
-  var BOOKS = {"ko":{"adsp-kr":"cert","ai-workflow":"ai","ai-writing-income":"ai","attraction-style":"ai","auction-dividend-d14":"webtoon","bigdata-analyst-kr":"cert","bizcalc-kit":"ai","blood-test-decoder":"ai","burnout-reset-21":"ai","cafe-cost-kit":"ai","calm-boundary":"ai","camping-car":"life","car-maintenance":"life","care-worker-kr":"cert","career-40-reset":"ai","cert-accounting":"cert","cert-baking-craftsman":"cert","cert-civil-admin":"cert","cert-civil-adminlaw":"cert","cert-civil-khistory":"cert","cert-civil-korean":"cert","cert-civil9-english":"cert","cert-comhal-1":"cert","cert-computer-skills-lv2":"cert","cert-comskill-kr":"cert","cert-confectionery-craftsman":"cert","cert-driver":"cert","cert-eip":"cert","cert-elec-kr":"cert","cert-electrical-engineer":"cert","cert-electrical":"cert","cert-electrician-craftsman":"cert","cert-engineer-info-processing":"cert","cert-fire-elec":"cert","cert-forklift-craftsman":"cert","cert-hazmat-craftsman":"cert","cert-hazmat-ind-eng":"cert","cert-industrial-safety":"cert","cert-info-proc-kr":"cert","cert-job-counselor-kr":"cert","cert-khistory-1st":"cert","cert-khistory-kr":"cert","cert-khistory":"cert","cert-korean-cooking-craftsman":"cert","cert-realestate2-kr":"cert","cert-realtor-1st":"cert","cert-realtor-all":"cert","cert-safety-kr":"cert","cert-social-worker-lv1":"cert","cert-sqld":"cert","client-ops-kit":"ai","coaching-class-kit":"ai","comic-money-escape":"webtoon","content-seo-kit":"ai","contract-check-kit":"ai","contract-shield":"ai","creator-kit":"ai","daily-law":"money","deep-sleep-routine":"ai","diet-fasting-kit":"ai","digital-asset-playbook":"ai","driver-license-kr":"cert","ecom-profit-kit":"ai","eldercare-guide":"ai","etf-dividend-start":"money","everyday-defense":"ai","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"ai","finance-kit":"ai","first-year-numbers":"ai","fitness-kit":"ai","focus-pomodoro-kit":"ai","food-chinese":"life","food-korean":"life","food-western":"life","food-world":"life","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","gift-inheritance-tax":"money","go-baduk-kr":"game","goal-sprint-kit":"ai","golf-90-kit":"life","gostop-guide-kr":"game","gut-health-reset":"ai","health-aging":"life","health-diabetes":"life","health-hyperlipidemia":"life","health-hypertension":"life","healthy-meeting-guide":"life","home-baking-25":"ai","home-reno-kit":"ai","housing-manager-kr":"cert","janggi-guide-kr":"game","janggi-kr":"game","jeonse-d30":"webtoon","jeonse-defense-kr":"money","jeonse-shield-kit":"money","job-interview-kit":"ai","kids-vocab-hanja":"life","kr-adopted-son-hidden-heir":"webtoon","kr-audit-whistleblower":"webtoon","kr-campus-secret-contract-love":"webtoon","kr-coachman-god-queen-fall":"webtoon","kr-contract-atelier-ceo":"webtoon","kr-contract-empress-second-chance":"webtoon","kr-coward-coach-champion":"webtoon","kr-driver-tycoon-wife-fall":"webtoon","kr-f-rank-hunter-chronicle":"webtoon","kr-janitor-creditor-chairman":"webtoon","kr-midnight-penthouse-owner":"webtoon","kr-regression-ledger":"webtoon","kr-returned-heiress-ceo":"webtoon","kr-secret-stake-51":"webtoon","kr-vip-ward-director":"webtoon","kr-yearend-tax":"money","lang-daily-conversations":"lang","loan-credit-refinance":"money","math-csat-kr":"cert","meal-prep-15":"ai","medical-claim-kit":"ai","meeting-notes-kit":"ai","money-leaks":"money","moving-house-kit":"ai","multi-lang-flashcard":"ai","music-hobby":"game","ncs-core":"lang","neck-back-reset":"ai","njob-tax-reverse":"webtoon","nursing-rn-kr":"cert","one-line-biz":"ai","parenting-teen-guide":"life","pension-tax-saving":"money","pet-care-guide":"life","pet-care-kit":"ai","phone-photo-reels":"ai","plant-care-kit":"life","poker-holdem-kr":"game","product-photo-kit":"ai","prompt-workbench-kit":"ai","quick-save-990":"money","quiet-closer":"ai","realestate-auction":"money","realestate-kit":"ai","resale-margin-kit":"ai","running-posture":"life","salary-split-plan":"money","self-interior":"life","seller-margin-dashboard":"ai","senior-care":"life","sheet-automation-30":"ai","shortform-ops":"ai","side-income-tracker":"ai","sidejob-tax-healthins":"money","sleep-condition-kit":"ai","small-team-hr-kit":"ai","sns-first-10k":"ai","social-worker-kr":"cert","sqld-kr":"cert","startup-kit":"ai","stock-chart-starter":"money","study-exam-kit":"ai","study-habit-kids":"ai","subscription-cut-kit":"ai","tax-acct-kr":"cert","tax-prep-kit":"ai","toeic-850-free":"free","toeic-850":"lang","toeic-900-kr":"lang","travel-bangkok-chiangmai":"life","travel-japan-cheat":"life","travel-kit":"ai","two-hour-focus":"ai","used-car-check":"life","video-prod-kit":"ai","wedding-event-kit":"ai","yutnori-guide-kr":"game","zero-ad-regulars":"ai"},"en":{"ai-workflow":"ai","ai-writing-income":"ai","aws-clf-en":"cert","aws-saa-en":"cert","azure-az104-en":"cert","bizcalc-kit":"money","blood-test-decoder":"life","burnout-reset-21":"life","cafe-cost-kit":"ai","calm-boundary":"ai","career-40-reset":"ai","cert-aws-aif-c01":"cert","cert-aws-clf-c02":"cert","cert-aws-saa-c03":"cert","cert-comptia-a-core2":"cert","cert-comptia-a-plus-220-1201":"cert","cert-comptia-netplus":"cert","cert-comptia-secplus":"cert","cert-pmp-en":"cert","cfa-l1-en":"cert","chess-en":"game","client-ops-kit":"ai","cna-care-en":"cert","coaching-class-kit":"ai","comic-money-escape":"webtoon","comptia-aplus-en":"cert","comptia-net-en":"cert","comptia-sec-en":"cert","content-seo-kit":"ai","contract-check-kit":"legal","contract-shield":"legal","cpa-far-en":"cert","creator-kit":"ai","deep-sleep-routine":"life","diet-fasting-kit":"life","digital-asset-playbook":"ai","ecom-profit-kit":"ai","eldercare-guide":"life","etf-dividend-start":"money","everyday-defense":"legal","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life","finance-kit":"money","finra-sie-en":"cert","first-year-numbers":"ai","fitness-kit":"life","focus-pomodoro-kit":"ai","food-chinese":"life","food-korean":"life","food-western":"life","food-world":"life","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","go-en":"game","goal-sprint-kit":"ai","gut-health-reset":"life","health-aging":"life","health-diabetes":"life","health-hyperlipidemia":"life","health-hypertension":"life","home-baking-25":"life","home-reno-kit":"ai","jlpt-en":"cert","job-interview-kit":"ai","korean-topik1":"cert","lang-daily-conversations":"life","meal-prep-15":"life","medical-bill-audit":"webtoon","medical-claim-kit":"money","meeting-notes-kit":"ai","money-leaks":"money","moving-house-kit":"ai","multi-lang-flashcard":"ai","nclex-rn-en":"cert","neck-back-reset":"life","one-line-biz":"ai","pet-care-kit":"life","phone-photo-reels":"ai","poker-holdem-en":"game","prompt-workbench-kit":"ai","quick-save-099":"money","quiet-closer":"ai","realestate-kit":"legal","resale-margin-kit":"ai","salary-split-plan":"money","sat-math-en":"cert","sat-rw-en":"cert","sheet-automation-30":"ai","shortform-ops":"ai","side-income-tracker":"money","sleep-condition-kit":"life","small-team-hr-kit":"ai","sns-first-10k":"ai","startup-kit":"ai","stock-chart-starter":"money","study-exam-kit":"ai","study-habit-kids":"life","subscription-cut-kit":"ai","tax-prep-kit":"money","topik2-en":"cert","travel-kit":"ai","two-hour-focus":"ai","unpaid-invoice-72h":"webtoon","us-billionaire-clause":"webtoon","us-billionaire-mechanic-ex-bride":"webtoon","us-credit-mortgage-free":"legal","us-credit-mortgage":"legal","us-deposit-2x-reverse":"webtoon","us-foreclosure-taxlien":"legal","us-forgotten-veteran-tech-founder":"webtoon","us-freelancer-tax":"money","us-janitor-bought-bank":"webtoon","us-legal-shield":"legal","us-midnight-heiress":"webtoon","us-probono-majority-shareholder":"webtoon","us-realtor-en":"cert","us-rented-throat-master-tape":"webtoon","us-retirement-401k":"money","us-rival-editors-fake-fiance":"webtoon","us-secret-chef-empire":"webtoon","us-silent-alibi-courtroom":"webtoon","us-stolen-patent-direct":"webtoon","video-prod-kit":"ai","wedding-event-kit":"ai","zero-ad-regulars":"ai"},"ja":{"ai-workflow":"ai","ai-writing-income":"ai","bizcalc-kit":"money","blood-test-decoder":"life","boki2-jp":"cert","boki3-jp":"cert","burnout-reset-21":"life","cafe-cost-kit":"ai","calm-boundary":"ai","career-40-reset":"ai","cert-boki-jp":"cert","cert-fe-exam-jp":"cert","cert-fe-jp":"cert","cert-it-passport-jp":"cert","cert-otsu4-hazmat-jp":"cert","client-ops-kit":"ai","coaching-class-kit":"ai","comic-money-escape":"webtoon","content-seo-kit":"ai","contract-check-kit":"money","contract-shield":"money","creator-kit":"ai","deep-sleep-routine":"life","diet-fasting-kit":"life","digital-asset-playbook":"ai","ecom-profit-kit":"ai","eisei-jp":"cert","eldercare-guide":"life","etf-dividend-start":"money","everyday-defense":"money","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life","finance-kit":"money","first-year-numbers":"ai","fitness-kit":"life","focus-pomodoro-kit":"ai","food-chinese":"life","food-korean":"life","food-western":"life","food-world":"life","fp2-jp":"cert","fp3-jp":"cert","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","go-igo-jp":"game","goal-sprint-kit":"ai","gut-health-reset":"life","gyoseishoshi-jp":"cert","health-aging":"life","health-diabetes":"life","health-hyperlipidemia":"life","health-hypertension":"life","holdem-jp":"game","home-baking-25":"life","home-reno-kit":"ai","job-interview-kit":"ai","jp-akiya-auction":"money","jp-appraiser-awakening":"webtoon","jp-banished-head-chef-ryotei":"webtoon","jp-divine-blacksmith-exile":"webtoon","jp-driver-hidden-zaibatsu":"webtoon","jp-expelled-hanabi-master-fireworks":"webtoon","jp-expelled-master-dyer-kimono":"webtoon","jp-isekai-apothecary-frontier":"webtoon","jp-original-sage-exile":"webtoon","jp-porter-dragon-knight":"webtoon","jp-rainy-station-architect-love":"webtoon","jp-shadow-bank-heiress":"webtoon","jp-tax-nisa-ja-free":"money","jp-tax-nisa-ja":"money","jp-unfair-dismissal-reverse":"webtoon","jp-unpaid-72h":"webtoon","jp-villainess-awake":"webtoon","kaigo-fukushi-jp":"cert","lang-daily-conversations":"life","mahjong-jp":"game","meal-prep-15":"life","medical-claim-kit":"money","meeting-notes-kit":"ai","money-leaks":"money","moving-house-kit":"ai","multi-lang-flashcard":"ai","neck-back-reset":"life","nursing-rn-jp":"cert","one-line-biz":"ai","otsu4-jp":"cert","pet-care-kit":"life","phone-photo-reels":"ai","prompt-workbench-kit":"ai","quick-save-200-jp":"money","quiet-closer":"ai","realestate-kit":"money","resale-margin-kit":"ai","salary-split-plan":"money","sharoushi-jp":"cert","sheet-automation-30":"ai","shogi-jp":"game","shoken-gaimuin-jp":"cert","shortform-ops":"ai","side-income-tracker":"money","sleep-condition-kit":"life","small-team-hr-kit":"ai","sns-first-10k":"ai","startup-kit":"ai","stock-chart-starter":"money","study-exam-kit":"ai","study-habit-kids":"life","subscription-cut-kit":"ai","taikyo-38":"webtoon","takken-jp":"cert","tax-prep-kit":"money","toeic-800-jp":"cert","toeic-900-jp":"cert","travel-kit":"ai","two-hour-focus":"ai","video-prod-kit":"ai","wedding-event-kit":"ai","zero-ad-regulars":"ai"},"zh":{"ai-workflow":"ai","ai-writing-income":"ai","bizcalc-kit":"money","blood-test-decoder":"life","bookkeeper-zh":"cert","burnout-reset-21":"life","cafe-cost-kit":"ai","calm-boundary":"ai","care-worker-zh":"cert","career-40-reset":"ai","client-ops-kit":"ai","coaching-class-kit":"ai","comic-money-escape":"webtoon","content-seo-kit":"ai","contract-check-kit":"money","contract-shield":"money","creator-kit":"ai","deep-sleep-routine":"life","diet-fasting-kit":"life","digital-asset-playbook":"ai","ecom-profit-kit":"ai","eldercare-guide":"life","etf-dividend-start":"money","everyday-defense":"money","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life","finance-kit":"money","first-year-numbers":"ai","fitness-kit":"life","focus-pomodoro-kit":"ai","food-chinese":"life","food-korean":"life","food-western":"life","food-world":"life","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","go-zh":"game","goal-sprint-kit":"ai","gsat-chinese-zh":"cert","gsat-english-zh":"cert","gsat-math-zh":"cert","gut-health-reset":"life","health-aging":"life","health-diabetes":"life","health-hyperlipidemia":"life","health-hypertension":"life","hk-mpf-tax-rent":"money","home-baking-25":"life","home-reno-kit":"ai","jlpt-n1-zh":"cert","job-interview-kit":"ai","lang-daily-conversations":"life","meal-prep-15":"life","medical-claim-kit":"money","meeting-notes-kit":"ai","money-leaks":"money","moving-house-kit":"ai","multi-lang-flashcard":"ai","neck-back-reset":"life","nursing-rn-zh":"cert","one-line-biz":"ai","pet-care-kit":"life","phone-photo-reels":"ai","prompt-workbench-kit":"ai","quick-save-099-zh":"money","quiet-closer":"ai","realestate-kit":"money","resale-margin-kit":"ai","salary-split-plan":"money","sheet-automation-30":"ai","shortform-ops":"ai","side-income-tracker":"money","sleep-condition-kit":"life","small-team-hr-kit":"ai","sns-first-10k":"ai","startup-kit":"ai","stock-chart-starter":"money","study-exam-kit":"ai","study-habit-kids":"life","subscription-cut-kit":"ai","tax-prep-kit":"money","toeic-850-zh":"cert","toeic-900-zh":"cert","tour-guide-zh":"cert","travel-kit":"ai","tw-broken-meridian-sword-sect-zh":"webtoon","tw-campus-band-first-love-zh":"webtoon","tw-civil-admin-zh":"cert","tw-deposit-defense":"webtoon","tw-empire-counter-zh":"webtoon","tw-etf-cashflow-free":"money","tw-etf-cashflow":"money","tw-foreclosure":"money","tw-golden-eye-auction-zh":"webtoon","tw-golden-lion-return-zh":"webtoon","tw-hidden-heir-board-zh":"webtoon","tw-hidden-master-tea-empire-zh":"webtoon","tw-inheritance-3m":"webtoon","tw-labor-tax-zh":"money","tw-life-ins-zh":"cert","tw-miracle-healer-zh":"webtoon","tw-mountain-god-porter-zh":"webtoon","tw-nightmarket-chef-secret-recipe-zh":"webtoon","tw-re-agent-zh":"cert","tw-realtor-zh":"cert","tw-reborn-heiress-zh":"webtoon","tw-silent-surgeon-heir-zh":"webtoon","tw-stolen-jade-heiress-zh":"webtoon","tw-stunt-king-return-zh":"webtoon","tw-trust-zh":"cert","two-hour-focus":"ai","video-prod-kit":"ai","wedding-event-kit":"ai","zero-ad-regulars":"ai"},"de":{"ai-praxis-de":"ai"},"fr":{"ia-pratique-fr":"ai"},"es":{"ia-practica-es":"ai"}};
+  /* 7개국 현지식 대분류→중분류→소분류 뼈대: {order, labels, tree:{top:[[midId,midLabel,[[subId,subLabel]...]]...]}} */
+  var TAX = {"ko":{"order":["cert","study","lang","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 자격증·공무원","study":"📚 수능·입시·학업","lang":"🎧 어학·취업","money":"📘 돈·세금·재테크","ai":"🛠 실무 AI·키트","webtoon":"📱 웹툰","life":"🐾 생활·건강","game":"🎮 게임 쉽게 배우기","fairy":"🧒 명작 동화·오디오북","free":"🎁 무료","passes":"💎 구독"},"tree":{"cert":[["g9","9급 공무원",[["common","공통"],["admin","행정직"],["tech","기술직"],["police","소방·경찰"]]],["g7","7급 공무원",[["admin","행정직"],["tech","기술직"]]],["it","IT·데이터",[["info","정보처리·정보보안"],["office","컴퓨터활용능력"],["data","SQLD·ADSP"]]],["realty","부동산·세무·회계",[["realtor","공인중개사"],["taxacct","전산회계·세무"],["housing","주택관리사"]]],["techcert","국가기술·기능사",[["elec","전기·전자"],["safety","안전·위험물"],["cook","조리·제과"],["heavy","운전·중장비"]]],["care","보건·복지",[["nurse","간호·의료"],["welfare","요양·사회복지"],["counsel","직업상담"]]],["driver","운전·면허",[["car","1종·2종"],["rider","이륜·원동기"],["large","대형·버스·화물"],["heavy","지게차·건설기계"]]],["khistory","한국사·공인자격",[["kh","한국사능력검정"],["civil","공인민간"]]]],"study":[["csat","수능",[["math","수학"],["korean","국어"],["english","영어"],["history","한국사·탐구"]]],["school","내신·학교",[["elementary","초등 학습"],["middle","중등"],["high","고등·내신"],["habit","학습 습관"]]],["college","대학·전공",[["humanities","인문·사회"],["stem","이공·공학"],["business","경상·상경"],["grad","대학원·자격"]]],["tools","학업·스터디 도구",[["planner","복습 플래너"],["focus","시간관리"]]]],"lang":[["english","영어·TOEIC",[["toeic","TOEIC"],["english-exam","편입·내신"],["english-conv","회화·문법"]]],["jpcn","일본어·중국어",[["jlpt","JLPT"],["hsk","HSK·중국어"]]],["conv","회화·여행 외국어",[["phrase","4개국어 회화"],["vocab","단어장"],["travel","여행 회화"]]],["career","취업·커리어",[["ncs","NCS"],["interview","면접·연봉"],["reset","커리어·이직"],["resume","이력서·자소서"]]]],"money":[["tax","세금·절세",[["yearend","연말정산·종소세"],["pension","연금·ISA"],["inherit","상속·증여"],["check","절세 점검"],["vat","부가세·사업세"]]],["invest","재테크·투자",[["etf","ETF·배당"],["stock","주식·차트"],["crypto","기타 투자"]]],["realestate","부동산·임대차",[["jeonse","전세·임대차"],["auction","법원경매"],["buy","매매·청약"]]],["loan","대출·신용",[["refinance","대출·대환"],["credit","신용점수"]]],["budget","가계·예산",[["salary","월급 관리"],["leak","고정비·누수"],["finance","가계부·재무"]]],["law","생활법률",[["demand","내용증명·소송"],["contract","계약서·견적"],["consumer","소비자·협상"],["accident","교통·사고"]]]],"ai":[["aiwork","AI·업무자동화",[["prompt","AI 프롬프트"],["workflow","AI·업무 자동화"],["aiwriting","AI 글쓰기"],["sheets","엑셀·시트"]]],["biz","비즈니스·영업",[["writing","비즈니스 글쓰기"],["sales","가격·영업 심리"],["start","창업·첫해"],["mind","커뮤니케이션"]]],["ops","사업 운영 키트",[["calc","원가·손익 계산"],["client","고객·프로젝트"],["ecom","셀러·이커머스"],["hr","인사·급여·근태"],["taxkit","세금·경비"],["contractkit","계약·증빙"],["startupkit","창업·손익"],["class","강의·코칭"]]],["marketing","마케팅·콘텐츠",[["sns","SNS·숏폼"],["video","영상·유튜브"],["seo","블로그·SEO"],["creator","크리에이터"],["photo","상품 사진"]]],["productivity","생산성·문서",[["goal","목표·집중"],["meeting","회의·일정"]]]],"webtoon":[],"life":[["health","건강",[["metabolic","혈당·혈압"],["checkup","검진·검사"],["fatigue","피로·수면"],["fitness","운동·체형"],["insurance","병원비·실손"]]],["food","요리·레시피",[["korean","한식"],["chinese","중식"],["western","양식"],["world","세계 요리"],["meal","밀프렙·베이킹"]]],["self","관계·자기계발",[["relation","관계·대화"],["boundary","심리 방어"],["focus","시간·집중"]]],["care","시니어·육아",[["senior","시니어·간병"],["parenting","육아·자녀"]]],["home","주거·인테리어",[["interior","인테리어"],["moving","이사"],["plant","반려식물"]]],["pet","반려동물",[["dogcat","반려견·고양이"],["etc","기타 소동물"]]],["car","자동차",[["buy","중고차"],["maintain","유지비·정비"]]],["travel","여행·레저",[["japan","일본"],["thailand","태국"],["camp","캠핑·차박"],["planner","여행 플래너"],["golf","골프"]]],["event","모임·행사",[["meeting","모임·대화"],["wedding","결혼·행사"]]],["hobby","취미·음악",[["music","악기·보컬"],["etc","기타 취미"]]]],"game":[["traditional","전통 게임",[["gostop","고스톱·맞고"],["yut","윷놀이"],["janggi","장기"],["baduk","바둑"]]],["poker","카드·포커",[["holdem","텍사스 홀덤"],["etc","기타 카드"]]],["mind","마인드스포츠",[["chess","체스"],["etc","기타 두뇌 게임"]]]],"fairy":[],"free":[]}},"en":{"order":["cert","study","money","legal","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Certifications & Exams","study":"📚 College & Test Prep","money":"📘 Money, Taxes & Investing","legal":"⚖️ Legal & Real Estate","ai":"🛠 AI & Career Tools","webtoon":"📱 Comics","life":"🐾 Health & Living","game":"🎮 Game Guides","fairy":"🎧 Audio Tales","free":"🎁 Free","passes":"💎 Passes"},"tree":{"cert":[["cloud","Cloud & IT",[["aws","AWS"],["azure","Azure"],["comptia","CompTIA"],["cyber","Cybersecurity"],["devops","DevOps & Cloud"]]],["finance","Finance & Legal",[["cpa","CPA"],["cfa","CFA"],["sie","FINRA SIE"],["law","Law / LSAT"]]],["health","Healthcare",[["nursing","Nursing (NCLEX)"],["cna","CNA"],["allied","Allied Health"]]],["realestate","Real Estate",[["salesperson","License Exam"],["appraisal","Appraisal"],["mortgage","Mortgage"]]],["trades","Trades",[["electric","Electrical"],["hvac","HVAC"],["plumbing","Plumbing"],["welding","Welding"]]],["business","Business & Management",[["pmp","PMP"],["shrm","HR / SHRM"],["supply","Supply Chain"]]],["language","Language Exams",[["topik","Korean TOPIK"],["jlpt","JLPT"],["toefl","TOEFL / IELTS"],["english","English"]]]],"study":[["sat","SAT / ACT",[["math","SAT Math"],["rw","SAT R&W"],["act","ACT"]]],["ap","AP",[["calc","AP Calculus"],["bio","AP Biology"],["history","AP History"],["econ","AP Economics"]]],["major","Major",[["stem","STEM"],["business","Business"],["humanities","Humanities"],["prelaw","Pre-Law"],["premed","Pre-Med"]]],["grad","Grad School",[["gre","GRE / GMAT"],["mcat","MCAT"],["lsat","LSAT"]]],["school","Study Skills",[["habit","Study Habits"],["planner","Study Planner"]]]],"money":[["tax","Taxes & Tax Planning",[["freelancer","Freelancer 1099"],["side","Side Income"],["income","Income Tax & Deductions"],["state","State Tax"]]],["invest","Investing & Retirement",[["stocks","Stocks & Charts"],["etf","ETF & Dividends"],["retirement","401(k) & IRA"]]],["budget","Budgeting & Saving",[["salary","Salary Plan"],["leaks","Money Leaks"],["finance","Finance Tools"]]],["business","Business Finance",[["calc","Rate & Cost"],["bookkeeping","Bookkeeping"]]]],"legal":[["realestate","Real Estate",[["buyrent","Buy vs Rent"],["mortgage","Mortgage & Credit"],["foreclosure","Foreclosure"],["lease","Lease & Tenant"]]],["contracts","Contracts & Claims",[["contract","Contract Shield"],["smallclaims","Small Claims"],["invoice","Invoicing & Debt"]]],["daily","Everyday Law",[["consumer","Consumer"],["estate","Estate"],["employment","Employment"]]]],"ai":[["aiwork","AI & Automation",[["prompt","Prompting"],["workflow","AI Workflow"],["aiwriting","AI Writing"],["sheets","Excel & Sheets"]]],["biz","Business & Sales",[["writing","Business Writing"],["sales","Sales"],["start","First Year"],["mind","Communication"]]],["ops","Business Operations",[["calc","Cost & Pricing"],["client","Clients"],["ecom","E-commerce"],["hr","HR & Payroll"],["taxkit","Tax & Books"],["startupkit","Startup Kit"],["class","Coaching"]]],["marketing","Marketing & Content",[["sns","Shortform"],["video","Video"],["seo","Blog & SEO"],["creator","Creator"],["photo","Product Photos"]]],["productivity","Productivity",[["goal","Goals"],["meeting","Meetings"]]],["career","Career & Interview",[["interview","Interview"],["reset","Career Reset"],["resume","Resume"]]]],"webtoon":[],"life":[["health","Health",[["metabolic","Glucose & Heart"],["checkup","Lab & Checkup"],["fatigue","Sleep & Fatigue"],["fitness","Fitness & Posture"],["insurance","Medical Bills"]]],["food","Food & Cooking",[["world","Regional & World"],["meal","Meal Prep"]]],["self","Relationships & Self",[["family","Family"],["boundary","Boundaries"],["focus","Focus & Time"]]],["care","Senior & Parenting",[["senior","Aging Parents"],["parenting","Parenting"]]],["home","Home & Living",[["interior","Renovation"],["moving","Moving"],["wedding","Weddings"]]],["pet","Pets",[["dogcat","Dogs & Cats"]]],["travel","Travel & Leisure",[["phrase","Phrases"],["planner","Travel Planner"]]]],"game":[["board","Board Games",[["go","Go"],["chess","Chess"],["backgammon","Backgammon"]]],["card","Card & Poker",[["poker","Poker"],["etc","Other Card Games"]]]],"fairy":[],"free":[]}},"ja":{"order":["cert","study","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 資格・検定・公務員","study":"📝 受験・学校","money":"📘 マネー・税金・NISA","ai":"🛠 AI・ビジネス・副業","webtoon":"📱 マンガ","life":"🐾 暮らし・健康","game":"🎮 ゲーム攻略","fairy":"🎧 童話・オーディオ","free":"🎁 無料","passes":"💎 会員"},"tree":{"cert":[["kounin","公務員",[["national","国家公務員"],["local","地方公務員"],["police","警察・消防"]]],["kokka","国家資格",[["takken","宅建士"],["gyosei","行政書士"],["sharoushi","社会保険労務士"],["kaigo","介護福祉士"],["nurse","看護師"],["eisei","衛生管理者"],["hazmat","危険物取扱者"],["shoken","証券外務員"]]],["it","IT・情報",[["fe","基本情報技術者"],["ip","ITパスポート"],["security","情報セキュリティ"],["ai","AI・データ"]]],["boki","簿記・FP",[["boki","日商簿記"],["fp","FP技能士"],["kikei","税理士・診断士"]]],["lang","語学・TOEIC",[["toeic","TOEIC"],["eigo","英検"]]]],"study":[["kyotsu","共通テスト",[["kokugo","国語"],["suugaku","数学"],["eigo","英語"],["rika","理科・社会"]]],["daigaku","大学",[["bunkei","文系"],["rikei","理系"],["shoron","小論文・面接"]]],["koko","高校受験",[["koritsu","公立"],["shiritsu","私立"]]],["gakushu","学習・受験ツール",[["planner","勉強計画・復習"],["habit","学習習慣"],["shogaku","小学生の学習"]]]],"money":[["tax","税金・NISA・節税",[["nisa","新NISA・iDeCo"],["furusato","ふるさと納税・確定申告"],["fuyo","扶養・副業"]]],["invest","投資・資産形成",[["chart","株チャート"],["etf","ETF・配当"],["crypto","暗号資産"]]],["budget","家計・節約",[["salary","給与分配"],["household","家計・固定費"],["side","副業・収入"]]],["business","事業・フリーランス",[["bizcalc","単価・原価"],["taxfile","事業税・確定申告"],["hr","労務・給与"]]],["realestate","不動産・空き家・競売",[["akiya","空き家・競売"],["calc","売買・住宅ローン"],["lease","賃貸契約"]]],["legal","法務・契約・生活法律",[["contract","契約・見積"],["consumer","消費生活"],["demand","内容証明・訴訟"]]]],"ai":[["aiwork","AI・自動化",[["prompt","AIプロンプト"],["workflow","業務自動化"],["aiwriting","AIライティング"],["sheets","Excel"]]],["biz","ビジネス・営業",[["writing","ビジネス文章"],["sales","価格・営業心理"],["start","起業・最初の一年"]]],["ops","事業運営キット",[["calc","原価・損益"],["client","顧客・案件"],["ecom","EC・リセール"],["class","講演・コーチング"],["startupkit","起業・開業"],["hr","労務・給与"]]],["marketing","マーケティング",[["sns","SNS・ショート"],["video","動画・YouTube"],["seo","ブログ・SEO"],["creator","クリエイター"]]],["productivity","生産性・文書",[["goal","目標・集中"],["meeting","会議・予定"]]],["career","仕事・キャリア",[["interview","面接・年収"],["reset","キャリア再設計"]]]],"webtoon":[],"life":[["health","健康",[["metabolic","血糖・血圧"],["checkup","健診・血液"],["fatigue","疲労・睡眠"],["fitness","運動・姿勢"],["insurance","医療費・保険"]]],["food","料理・レシピ",[["washoku","和食・韓国料理"],["chuka","中華"],["yoshoku","洋食"],["world","世界の料理"],["meal","作り置き・製菓"]]],["self","自己啓発・関係",[["family","家族・夫婦"],["boundary","心理防御"],["focus","時間・集中"]]],["care","介護・育児",[["kaigo","親の介護"],["kosodate","子育て"]]],["home","住まい・リフォーム",[["reform","リフォーム"],["hikkoshi","引っ越し"],["wedding","結婚・イベント"]]],["pet","ペット",[["dogcat","犬・猫"]]],["travel","旅行・レジャー",[["phrase","旅行会話"],["planner","旅行プランナー"]]]],"game":[["board","ボード・頭脳",[["igo","囲碁"],["shogi","将棋"],["mahjong","麻雀"],["chess","チェス"]]],["card","カード・ポーカー",[["holdem","ポーカー"]]]],"fairy":[],"free":[]}},"zh":{"order":["cert","study","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 國考・證照・檢定","study":"📝 升學・學測","money":"📘 理財・稅務・法拍","ai":"🛠 AI實戰・職場工具","webtoon":"📱 漫畫","life":"🐾 生活・健康","game":"🎮 遊戲攻略","fairy":"🎧 童話・有聲","free":"🎁 免費","passes":"💎 訂閱"},"tree":{"cert":[["public","公職國考",[["civil","高普考・地方特考"],["tour","領隊・導遊"],["police","警察・消防"]]],["finance","金融・會計・不動產",[["realtor","不動產經紀人"],["bookkeeper","記帳士"],["trust","信託業務"],["insurance","保險業務員"]]],["info","資訊",[["it","電腦・資訊"],["data","資料分析"]]],["health","醫護・長照",[["nurse","護理師"],["care","照顧服務員"],["pharm","藥師"]]],["lang","語言檢定",[["toeic","多益 TOEIC"],["jlpt","日檢 JLPT"],["english","全民英檢"]]]],"study":[["gsat","學測",[["chinese","國文"],["english","英文"],["math","數學"],["science","自然・社會"]]],["fenke","分科測驗",[["physics","物理"],["chemistry","化學"],["biology","生物"],["history","歷史"]]],["college","大學・科系",[["stem","理工"],["business","商管"],["humanities","人文社會"]]],["middle","國中・會考",[["junior","國中"]]],["tools","學習工具",[["planner","備考計畫"],["habit","學習習慣"]]]],"money":[["tax","稅務・節稅",[["tw","綜所稅・勞保"],["tw-etf","ETF・股息"],["hk","香港稅務・MPF"],["side","副業報稅"]]],["invest","投資・理財",[["stock","股票・K線"],["etf","ETF・股息"]]],["budget","預算・記帳",[["salary","薪資分配"],["household","家庭財務・固定支出"]]],["business","生意・計價",[["calc","報價・成本"],["taxfile","營業稅・記帳"]]],["realestate","不動產・法拍",[["foreclosure","法拍屋"],["calc","買賣・房貸"],["lease","租屋・合約"]]],["legal","法務・契約",[["contract","合約・報價"],["consumer","生活消費"],["demand","存證信函"]]]],"ai":[["aiwork","AI・自動化",[["prompt","AI 提示詞"],["workflow","辦公自動化"],["aiwriting","AI 寫作"],["sheets","Excel・表格"]]],["biz","商業・銷售",[["writing","商業寫作"],["sales","定價・銷售心理"],["start","創業・第一年"]]],["ops","事業營運工具包",[["calc","成本・損益"],["client","客戶・專案"],["ecom","電商・轉售"],["class","演講・教練"],["startupkit","創業・開業"],["hr","人資・薪資"]]],["marketing","行銷・內容",[["sns","社群・短影音"],["video","影片・YouTube"],["seo","部落格・SEO"],["creator","創作者"]]],["productivity","生產力・文書",[["goal","目標・專注"],["meeting","會議・行程"]]],["career","職涯・面試",[["interview","面試・薪資"],["reset","職涯重構"]]]],"webtoon":[],"life":[["health","健康",[["metabolic","血糖・血壓"],["checkup","健檢・血液"],["fatigue","疲勞・睡眠"],["fitness","運動・體態"],["insurance","醫療費・保險"]]],["food","料理・食譜",[["korean","韓式料理"],["chinese","中式料理"],["western","西式料理"],["world","世界料理"],["meal","備餐・烘焙"]]],["self","人際・成長",[["family","家庭・夫妻"],["boundary","心理防禦"],["focus","時間・專注"]]],["care","長照・育兒",[["senior","長輩照護"],["parenting","育兒"]]],["home","居家・裝修",[["interior","室內裝修"],["moving","搬家"],["wedding","婚禮・活動"]]],["pet","寵物",[["dogcat","狗貓"]]],["travel","旅行・休閒",[["phrase","旅遊會話"],["planner","旅遊規劃"]]]],"game":[["board","棋牌・益智",[["go","圍棋"],["chess","象棋・西洋棋"],["mahjong","麻將"]]],["card","撲克",[["holdem","德州撲克"]]]],"fairy":[],"free":[]}},"de":{"order":["cert","study","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Prüfungen & IHK","study":"🎓 Schule & Studium","money":"📘 Steuern, Recht & Finanzen","ai":"🛠 KI & Beruf","webtoon":"📱 Comics & Webtoons","life":"🐾 Alltag & Gesundheit","game":"🎮 Spiel-Anleitungen","fairy":"🎧 Märchen & Hörbücher","free":"🎁 Kostenlos","passes":"💎 Abo"},"tree":{"cert":[["ihk","IHK & Ausbildung",[["ihk","IHK-Abschluss"],["ausbildung","Ausbildung"],["meister","Meisterbrief"]]],["it","IT & Cloud",[["aws","AWS"],["azure","Azure"],["comptia","CompTIA"],["data","Data & KI"]]],["finance","Finanzen & Steuern",[["buchhaltung","Buchhaltung"],["steuer","Steuerfach"],["bank","Bank & Finance"]]],["health","Gesundheit",[["pflege","Pflege"],["krankenpflege","Krankenpflege"],["therapie","Therapie"]]],["public","Öffentlicher Dienst",[["verwaltung","Verwaltung"],["polizei","Polizei & Feuerwehr"]]],["language","Sprachtests",[["goethe","Goethe / TestDaF"],["toefl","TOEFL / IELTS"]]]],"study":[["abitur","Abitur",[["mathe","Mathematik"],["deutsch","Deutsch"],["englisch","Englisch"]]],["studium","Studium",[["bwl","BWL & VWL"],["jura","Jura"],["medizin","Medizin"],["informatik","Informatik"]]],["lerntools","Lerntechnik & Tools",[["planung","Lernplanung"],["organisation","Selbstorganisation"]]]],"money":[["steuern","Steuern & Steuererklärung",[["einkommen","Einkommensteuer"],["freiberufler","Freiberufler"],["kleinunternehmen","Kleinunternehmen"]]],["finanzen","Finanzen & Vorsorge",[["etf","ETF & Aktien"],["altersvorsorge","Altersvorsorge"],["haushalt","Haushalt & Budget"]]],["recht","Recht & Verträge",[["mietrecht","Mietrecht"],["vertragsrecht","Vertragsrecht"],["verbraucher","Verbraucherrecht"]]],["immobilien","Immobilien",[["kauf","Kaufen & Finanzieren"],["vermietung","Vermietung"]]]],"ai":[["ki","KI im Alltag",[["praxis","Praxis"],["prompting","Prompting"],["automatisierung","Automatisierung"]]],["business","Business & Selbst.",[["preise","Preise & Kalkulation"],["kunden","Kunden & Projekte"],["marketing","Marketing & SEO"]]],["produktivitaet","Produktivität",[["meetings","Meetings"],["zeit","Zeitmanagement"],["excel","Excel & Sheets"]]]],"webtoon":[],"life":[["gesundheit","Gesundheit",[["blutwerte","Blutwerte & Check-up"],["schlaf","Schlaf & Energie"],["herz","Diabetes & Herz"]]],["kochen","Kochen & Ernährung",[["kueche","Regionale Küche"],["backen","Backen & Mealprep"]]],["wohnen","Wohnen & Haushalt",[["renovierung","Renovierung"],["umzug","Umzug"]]],["familie","Familie & Beziehungen",[["kinder","Kinder & Schule"],["pflege","Pflege der Eltern"]]],["reisen","Reisen & Freizeit",[["urlaub","Urlaub planen"]]],["haustiere","Haustiere",[["hundkatze","Hund & Katze"]]]],"game":[["brett","Brett- & Denkspiele",[["schach","Schach"],["go","Go"]]],["karten","Kartenspiele",[["poker","Poker"]]]],"fairy":[],"free":[]}},"fr":{"order":["cert","study","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Concours & Diplômes","study":"🎓 Études & Examens","money":"📘 Impôts, Droit & Patrimoine","ai":"🛠 IA & Travail","webtoon":"📱 BD & Webtoons","life":"🐾 Vie pratique & Santé","game":"🎮 Guides de jeux","fairy":"🎧 Contes & Livres audio","free":"🎁 Gratuit","passes":"💎 Abonnement"},"tree":{"cert":[["concours","Concours publics",[["administratif","Administration"],["police","Police & Pompiers"]]],["diplomes","Diplômes",[["compta","Comptabilité DCG/DSCG"],["info","Informatique & Cloud"],["finance","Finance"]]],["sante","Santé & Social",[["infirmier","Infirmier"],["aide","Aide-soignant & Accompagnement"]]],["langues","Langues",[["toeic","TOEIC"],["delf","DELF / DALF"],["toefl","TOEFL"]]]],"study":[["bac","Baccalauréat",[["maths","Mathématiques"],["francais","Français"],["philo","Philosophie"]]],["superieur","Supérieur",[["licence","Licences"],["prepa","Prépa"],["medecine","Médecine"],["droit","Droit"]]],["methodes","Méthodes & Organisation",[["planning","Planning de révision"],["organisation","Organisation"]]]],"money":[["impots","Impôts & Déclarations",[["revenus","Impôt sur le revenu"],["freelance","Freelance & Auto-entrepreneur"],["immobilier-fiscal","Fiscalité immobilière"]]],["patrimoine","Épargne & Investissement",[["etf","ETF & Actions"],["retraite","Retraite"],["budget","Budget familial"]]],["droit","Droit & Contrats",[["location","Location"],["travail","Travail"],["consommation","Consommation"]]],["immobilier","Immobilier",[["achat","Achat & Prêt"],["locatif","Investissement locatif"]]]],"ai":[["ia","IA au quotidien",[["pratique","Pratique"],["prompts","Prompts"],["automatisation","Automatisation"]]],["business","Indépendants",[["tarifs","Tarifs & Rentabilité"],["clients","Clients & Projets"],["marketing","Marketing & SEO"]]],["productivite","Bureautique",[["reunions","Réunions"],["excel","Excel & Tableurs"],["temps","Gestion du temps"]]]],"webtoon":[],"life":[["sante","Santé",[["analyses","Analyses & Bilan"],["sommeil","Sommeil & Énergie"],["coeur","Diabète & Cœur"]]],["cuisine","Cuisine & Alimentation",[["cuisine-regionale","Cuisine régionale"],["patisserie","Pâtisserie & Meal prep"]]],["logement","Logement & Maison",[["renovation","Rénovation"],["demenagement","Déménagement"]]],["famille","Famille & Relations",[["enfants","Enfants & École"],["aidants","Aidants familiaux"]]],["voyage","Voyage & Loisirs",[["voyage-plan","Organiser son voyage"]]],["animaux","Animaux",[["chienchat","Chien & Chat"]]]],"game":[["echiquier","Échecs & Jeux de réflexion",[["echecs","Échecs"],["go","Go"]]],["cartes","Jeux de cartes",[["poker","Poker"]]]],"fairy":[],"free":[]}},"es":{"order":["cert","study","money","ai","webtoon","life","game","fairy","free","passes"],"labels":{"cert":"🎓 Oposiciones y Exámenes","study":"🎓 Estudios & Selectividad","money":"📘 Autónomos, Impuestos y Ley","ai":"🛠 IA y Trabajo","webtoon":"📱 Cómics y Webtoons","life":"🐾 Salud y Día a día","game":"🎮 Guías de juegos","fairy":"🎧 Cuentos y Audiolibros","free":"🎁 Gratis","passes":"💎 Suscripción"},"tree":{"cert":[["oposiciones","Oposiciones",[["administracion","Administración General"],["seguridad","Policía & Bomberos"]]],["profesional","Certificados",[["contabilidad","Contabilidad"],["informatica","Informática & Cloud"],["finanzas","Finanzas"]]],["sanidad","Sanidad",[["enfermeria","Enfermería"],["auxiliar","Auxiliar de enfermería & Cuidados"]]],["idiomas","Certificados de idiomas",[["toeic","TOEIC"],["dele","DELE"],["toefl","TOEFL"]]]],"study":[["selectividad","Selectividad / EBAU",[["matematicas","Matemáticas"],["lengua","Lengua"],["ingles","Inglés"]]],["universidad","Universidad",[["grados","Grados"],["master","Máster"],["medicina","Medicina"],["derecho","Derecho"]]],["metodos","Técnicas de estudio",[["planificacion","Planificación"],["organizacion","Organización"]]]],"money":[["impuestos","Impuestos & Autónomos",[["irpf","IRPF"],["autonomo","Autónomo"],["iva","IVA"]]],["inversion","Ahorro & Inversión",[["etf","ETF & Bolsa"],["jubilacion","Jubilación"],["presupuesto","Presupuesto familiar"]]],["derecho","Derecho & Contratos",[["alquiler","Alquiler"],["consumo","Consumo"],["laboral","Laboral"]]],["inmobiliario","Inmobiliario",[["compra","Compra & Hipoteca"],["alquiler-inv","Alquiler e inversión"]]]],"ai":[["ia","IA en el día a día",[["practica","Práctica"],["prompts","Prompts"],["automatizacion","Automatización"]]],["negocio","Autónomos",[["precios","Precios & Rentabilidad"],["clientes","Clientes & Proyectos"],["marketing","Marketing & SEO"]]],["productividad","Oficina",[["reuniones","Reuniones"],["excel","Excel & Hojas"],["tiempo","Gestión del tiempo"]]]],"webtoon":[],"life":[["salud","Salud",[["analiticas","Analíticas & Revisión"],["sueno","Sueño & Energía"],["corazon","Diabetes & Corazón"]]],["cocina","Cocina & Alimentación",[["regional","Cocina regional"],["reposteria","Repostería & Meal prep"]]],["hogar","Hogar & Vivienda",[["reformas","Reformas"],["mudanza","Mudanza"]]],["familia","Familia & Relaciones",[["hijos","Hijos & Escuela"],["cuidadores","Cuidado de mayores"]]],["viajes","Viajes & Ocio",[["planificar","Planificar viaje"]]],["mascotas","Mascotas",[["perrogato","Perro & Gato"]]]],"game":[["tablero","Juegos de tablero",[["ajedrez","Ajedrez"],["go","Go"]]],["cartas","Juegos de cartas",[["poker","Póker"]]]],"fairy":[],"free":[]}}};
+  /* 슬러그→경로(100%): "top" | "top/mid" | "top/mid/sub" */
+  var BOOKS = {"ko":{"adsp-kr":"cert/it/data","ai-workflow":"ai/aiwork/workflow","ai-writing-income":"ai/aiwork/aiwriting","attraction-style":"life/self/relation","auction-dividend-d14":"webtoon","bigdata-analyst-kr":"cert/it/data","bizcalc-kit":"ai/ops/calc","blood-test-decoder":"life/health/checkup","burnout-reset-21":"life/health/fatigue","cafe-cost-kit":"ai/ops/calc","calm-boundary":"life/self/boundary","camping-car":"life/travel/camp","car-maintenance":"life/car/maintain","care-worker-kr":"cert/care/welfare","career-40-reset":"lang/career/reset","cert-accounting":"cert/realty/taxacct","cert-baking-craftsman":"cert/techcert/cook","cert-civil-admin":"cert/g9/admin","cert-civil-adminlaw":"cert/g9/admin","cert-civil-khistory":"cert/g9/common","cert-civil-korean":"cert/g9/common","cert-civil9-english":"cert/g9/common","cert-comhal-1":"cert/it/office","cert-computer-skills-lv2":"cert/it/office","cert-comskill-kr":"cert/it/office","cert-confectionery-craftsman":"cert/techcert/cook","cert-driver":"cert/driver/car","cert-eip":"cert/it/info","cert-elec-kr":"cert/techcert/elec","cert-electrical":"cert/techcert/elec","cert-electrical-engineer":"cert/techcert/elec","cert-electrician-craftsman":"cert/techcert/elec","cert-engineer-info-processing":"cert/it/info","cert-fire-elec":"cert/techcert/elec","cert-forklift-craftsman":"cert/techcert/heavy","cert-hazmat-craftsman":"cert/techcert/safety","cert-hazmat-ind-eng":"cert/techcert/safety","cert-industrial-safety":"cert/techcert/safety","cert-info-proc-kr":"cert/it/info","cert-job-counselor-kr":"cert/care/counsel","cert-khistory":"cert/khistory/kh","cert-khistory-1st":"cert/khistory/kh","cert-khistory-kr":"cert/khistory/kh","cert-korean-cooking-craftsman":"cert/techcert/cook","cert-realestate2-kr":"cert/realty/realtor","cert-realtor-1st":"cert/realty/realtor","cert-realtor-all":"cert/realty/realtor","cert-safety-kr":"cert/techcert/safety","cert-social-worker-lv1":"cert/care/welfare","cert-sqld":"cert/it/data","client-ops-kit":"ai/ops/client","coaching-class-kit":"ai/ops/class","comic-money-escape":"webtoon","content-seo-kit":"ai/marketing/seo","contract-check-kit":"ai/ops/contractkit","contract-shield":"money/law/contract","creator-kit":"ai/marketing/creator","daily-law":"money/law/demand","deep-sleep-routine":"life/health/fatigue","diet-fasting-kit":"life/health/fatigue","digital-asset-playbook":"ai/biz/start","driver-license-kr":"cert/driver/car","ecom-profit-kit":"ai/ops/ecom","eldercare-guide":"life/care/senior","etf-dividend-start":"money/invest/etf","everyday-defense":"money/law/consumer","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life/self/relation","finance-kit":"money/budget/finance","first-year-numbers":"ai/biz/start","fitness-kit":"life/health/fitness","focus-pomodoro-kit":"ai/productivity/goal","food-chinese":"life/food/chinese","food-korean":"life/food/korean","food-western":"life/food/western","food-world":"life/food/world","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","gift-inheritance-tax":"money/tax/inherit","go-baduk-kr":"game/traditional/baduk","goal-sprint-kit":"ai/productivity/goal","golf-90-kit":"life/travel/golf","gostop-guide-kr":"game/traditional/gostop","gut-health-reset":"life/health/fatigue","health-aging":"life/health/metabolic","health-diabetes":"life/health/metabolic","health-hyperlipidemia":"life/health/metabolic","health-hypertension":"life/health/metabolic","healthy-meeting-guide":"life/event/meeting","home-baking-25":"life/food/meal","home-reno-kit":"life/home/interior","housing-manager-kr":"cert/realty/housing","janggi-guide-kr":"game/traditional/janggi","janggi-kr":"game/traditional/janggi","jeonse-d30":"webtoon","jeonse-defense-kr":"money/realestate/jeonse","jeonse-shield-kit":"money/realestate/jeonse","job-interview-kit":"lang/career/interview","kids-vocab-hanja":"study/school/elementary","kr-adopted-son-hidden-heir":"webtoon","kr-audit-whistleblower":"webtoon","kr-campus-secret-contract-love":"webtoon","kr-coachman-god-queen-fall":"webtoon","kr-contract-atelier-ceo":"webtoon","kr-contract-empress-second-chance":"webtoon","kr-coward-coach-champion":"webtoon","kr-driver-tycoon-wife-fall":"webtoon","kr-f-rank-hunter-chronicle":"webtoon","kr-janitor-creditor-chairman":"webtoon","kr-midnight-penthouse-owner":"webtoon","kr-regression-ledger":"webtoon","kr-returned-heiress-ceo":"webtoon","kr-secret-stake-51":"webtoon","kr-vip-ward-director":"webtoon","kr-yearend-tax":"money/tax/yearend","lang-daily-conversations":"lang/conv/phrase","loan-credit-refinance":"money/loan/refinance","math-csat-kr":"study/csat/math","meal-prep-15":"life/food/meal","medical-claim-kit":"life/health/insurance","meeting-notes-kit":"ai/productivity/meeting","money-leaks":"money/budget/leak","moving-house-kit":"life/home/moving","multi-lang-flashcard":"lang/conv/vocab","music-hobby":"life/hobby/music","ncs-core":"lang/career/ncs","neck-back-reset":"life/health/fatigue","njob-tax-reverse":"webtoon","nursing-rn-kr":"cert/care/nurse","one-line-biz":"ai/biz/writing","parenting-teen-guide":"life/care/parenting","pension-tax-saving":"money/tax/pension","pet-care-guide":"life/pet/dogcat","pet-care-kit":"life/pet/dogcat","phone-photo-reels":"ai/marketing/video","plant-care-kit":"life/home/plant","poker-holdem-kr":"game/poker/holdem","product-photo-kit":"ai/marketing/photo","prompt-workbench-kit":"ai/aiwork/prompt","quick-save-990":"money/tax/check","quiet-closer":"ai/biz/sales","realestate-auction":"money/realestate/auction","realestate-kit":"money/realestate/buy","resale-margin-kit":"ai/ops/ecom","running-posture":"life/health/fitness","salary-split-plan":"money/budget/salary","self-interior":"life/home/interior","seller-margin-dashboard":"ai/ops/ecom","senior-care":"life/care/senior","sheet-automation-30":"ai/aiwork/sheets","shortform-ops":"ai/marketing/sns","side-income-tracker":"money/tax/yearend","sidejob-tax-healthins":"money/tax/yearend","sleep-condition-kit":"life/health/fatigue","small-team-hr-kit":"ai/ops/hr","sns-first-10k":"ai/marketing/sns","social-worker-kr":"cert/care/welfare","sqld-kr":"cert/it/data","startup-kit":"ai/ops/startupkit","stock-chart-starter":"money/invest/stock","study-exam-kit":"study/tools/planner","study-habit-kids":"study/school/habit","subscription-cut-kit":"money/budget/leak","tax-acct-kr":"cert/realty/taxacct","tax-prep-kit":"ai/ops/taxkit","toeic-850":"lang/english/toeic","toeic-850-free":"free","toeic-900-kr":"lang/english/toeic","travel-bangkok-chiangmai":"life/travel/thailand","travel-japan-cheat":"life/travel/japan","travel-kit":"life/travel/planner","two-hour-focus":"life/self/focus","used-car-check":"life/car/buy","video-prod-kit":"ai/marketing/video","wedding-event-kit":"life/event/wedding","yutnori-guide-kr":"game/traditional/yut","zero-ad-regulars":"ai/biz/sales"},"en":{"ai-workflow":"ai/aiwork/workflow","ai-writing-income":"ai/aiwork/aiwriting","aws-clf-en":"cert/cloud/aws","aws-saa-en":"cert/cloud/aws","azure-az104-en":"cert/cloud/azure","bizcalc-kit":"money/business/calc","blood-test-decoder":"life/health/checkup","burnout-reset-21":"life/health/fatigue","cafe-cost-kit":"ai/ops/calc","calm-boundary":"life/self/boundary","career-40-reset":"ai/career/reset","cert-aws-aif-c01":"cert/cloud/aws","cert-aws-clf-c02":"cert/cloud/aws","cert-aws-saa-c03":"cert/cloud/aws","cert-comptia-a-core2":"cert/cloud/comptia","cert-comptia-a-plus-220-1201":"cert/cloud/comptia","cert-comptia-netplus":"cert/cloud/comptia","cert-comptia-secplus":"cert/cloud/comptia","cert-pmp-en":"cert/business/pmp","cfa-l1-en":"cert/finance/cfa","chess-en":"game/board/chess","client-ops-kit":"ai/ops/client","cna-care-en":"cert/health/cna","coaching-class-kit":"ai/ops/class","comic-money-escape":"webtoon","comptia-aplus-en":"cert/cloud/comptia","comptia-net-en":"cert/cloud/comptia","comptia-sec-en":"cert/cloud/comptia","content-seo-kit":"ai/marketing/seo","contract-check-kit":"legal/contracts/contract","contract-shield":"legal/contracts/contract","cpa-far-en":"cert/finance/cpa","creator-kit":"ai/marketing/creator","deep-sleep-routine":"life/health/fatigue","diet-fasting-kit":"life/health/fatigue","digital-asset-playbook":"ai/biz/start","ecom-profit-kit":"ai/ops/ecom","eldercare-guide":"life/care/senior","etf-dividend-start":"money/invest/etf","everyday-defense":"legal/daily/consumer","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life/self/family","finance-kit":"money/budget/finance","finra-sie-en":"cert/finance/sie","first-year-numbers":"ai/biz/start","fitness-kit":"life/health/fitness","focus-pomodoro-kit":"ai/productivity/goal","food-chinese":"life/food/world","food-korean":"life/food/world","food-western":"life/food/world","food-world":"life/food/world","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","go-en":"game/board/go","goal-sprint-kit":"ai/productivity/goal","gut-health-reset":"life/health/fatigue","health-aging":"life/health/metabolic","health-diabetes":"life/health/metabolic","health-hyperlipidemia":"life/health/metabolic","health-hypertension":"life/health/metabolic","home-baking-25":"life/food/meal","home-reno-kit":"life/home/interior","jlpt-en":"cert/language/jlpt","job-interview-kit":"ai/career/interview","korean-topik1":"cert/language/topik","lang-daily-conversations":"life/travel/phrase","meal-prep-15":"life/food/meal","medical-bill-audit":"webtoon","medical-claim-kit":"life/health/insurance","meeting-notes-kit":"ai/productivity/meeting","money-leaks":"money/budget/leaks","moving-house-kit":"life/home/moving","multi-lang-flashcard":"life/travel/phrase","nclex-rn-en":"cert/health/nursing","neck-back-reset":"life/health/fatigue","one-line-biz":"ai/biz/writing","pet-care-kit":"life/pet/dogcat","phone-photo-reels":"ai/marketing/video","poker-holdem-en":"game/card/poker","prompt-workbench-kit":"ai/aiwork/prompt","quick-save-099":"money/budget/leaks","quiet-closer":"ai/biz/sales","realestate-kit":"legal/realestate/buyrent","resale-margin-kit":"ai/ops/calc","salary-split-plan":"money/budget/salary","sat-math-en":"study/sat/math","sat-rw-en":"study/sat/rw","sheet-automation-30":"ai/aiwork/sheets","shortform-ops":"ai/marketing/sns","side-income-tracker":"money/tax/side","sleep-condition-kit":"life/health/fatigue","small-team-hr-kit":"ai/ops/hr","sns-first-10k":"ai/marketing/sns","startup-kit":"ai/ops/startupkit","stock-chart-starter":"money/invest/stocks","study-exam-kit":"study/school/planner","study-habit-kids":"study/school/habit","subscription-cut-kit":"money/budget/leaks","tax-prep-kit":"ai/ops/hr","topik2-en":"cert/language/topik","travel-kit":"life/travel/planner","two-hour-focus":"life/self/focus","unpaid-invoice-72h":"webtoon","us-billionaire-clause":"webtoon","us-billionaire-mechanic-ex-bride":"webtoon","us-credit-mortgage":"legal/realestate/mortgage","us-credit-mortgage-free":"legal/realestate/mortgage","us-deposit-2x-reverse":"webtoon","us-foreclosure-taxlien":"legal/realestate/foreclosure","us-forgotten-veteran-tech-founder":"webtoon","us-freelancer-tax":"money/tax/freelancer","us-janitor-bought-bank":"webtoon","us-legal-shield":"legal/contracts/smallclaims","us-midnight-heiress":"webtoon","us-probono-majority-shareholder":"webtoon","us-realtor-en":"cert/realestate/salesperson","us-rented-throat-master-tape":"webtoon","us-retirement-401k":"money/invest/retirement","us-rival-editors-fake-fiance":"webtoon","us-secret-chef-empire":"webtoon","us-silent-alibi-courtroom":"webtoon","us-stolen-patent-direct":"webtoon","video-prod-kit":"ai/marketing/video","wedding-event-kit":"life/home/wedding","zero-ad-regulars":"ai/biz/sales"},"ja":{"ai-workflow":"ai/aiwork/workflow","ai-writing-income":"ai/aiwork/aiwriting","bizcalc-kit":"money/business/bizcalc","blood-test-decoder":"life/health/checkup","boki2-jp":"cert/boki/boki","boki3-jp":"cert/boki/boki","burnout-reset-21":"life/health/fatigue","cafe-cost-kit":"ai/ops/calc","calm-boundary":"life/self/boundary","career-40-reset":"ai/career/reset","cert-boki-jp":"cert/boki/boki","cert-fe-exam-jp":"cert/it/fe","cert-fe-jp":"cert/it/fe","cert-it-passport-jp":"cert/it/ip","cert-otsu4-hazmat-jp":"cert/kokka/hazmat","client-ops-kit":"ai/ops/client","coaching-class-kit":"ai/ops/class","comic-money-escape":"webtoon","content-seo-kit":"ai/marketing/seo","contract-check-kit":"money/legal/contract","contract-shield":"money/legal/contract","creator-kit":"ai/marketing/creator","deep-sleep-routine":"life/health/fatigue","diet-fasting-kit":"life/health/fatigue","digital-asset-playbook":"ai/biz/start","ecom-profit-kit":"ai/ops/ecom","eisei-jp":"cert/kokka/eisei","eldercare-guide":"life/care/kaigo","etf-dividend-start":"money/invest/etf","everyday-defense":"money/legal/consumer","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life/self/family","finance-kit":"money/budget/household","first-year-numbers":"ai/biz/start","fitness-kit":"life/health/fitness","focus-pomodoro-kit":"ai/productivity/goal","food-chinese":"life/food/chuka","food-korean":"life/food/washoku","food-western":"life/food/yoshoku","food-world":"life/food/world","fp2-jp":"cert/boki/fp","fp3-jp":"cert/boki/fp","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","go-igo-jp":"game/board/igo","goal-sprint-kit":"ai/productivity/goal","gut-health-reset":"life/health/fatigue","gyoseishoshi-jp":"cert/kokka/gyosei","health-aging":"life/health/metabolic","health-diabetes":"life/health/metabolic","health-hyperlipidemia":"life/health/metabolic","health-hypertension":"life/health/metabolic","holdem-jp":"game/card/holdem","home-baking-25":"life/food/meal","home-reno-kit":"life/home/reform","job-interview-kit":"ai/career/interview","jp-akiya-auction":"money/realestate/akiya","jp-appraiser-awakening":"webtoon","jp-banished-head-chef-ryotei":"webtoon","jp-divine-blacksmith-exile":"webtoon","jp-driver-hidden-zaibatsu":"webtoon","jp-expelled-hanabi-master-fireworks":"webtoon","jp-expelled-master-dyer-kimono":"webtoon","jp-isekai-apothecary-frontier":"webtoon","jp-original-sage-exile":"webtoon","jp-porter-dragon-knight":"webtoon","jp-rainy-station-architect-love":"webtoon","jp-shadow-bank-heiress":"webtoon","jp-tax-nisa-ja":"money/tax/nisa","jp-tax-nisa-ja-free":"money/tax/nisa","jp-unfair-dismissal-reverse":"webtoon","jp-unpaid-72h":"webtoon","jp-villainess-awake":"webtoon","kaigo-fukushi-jp":"cert/kokka/kaigo","lang-daily-conversations":"life/travel/phrase","mahjong-jp":"game/board/mahjong","meal-prep-15":"life/food/meal","medical-claim-kit":"life/health/insurance","meeting-notes-kit":"ai/productivity/meeting","money-leaks":"money/budget/household","moving-house-kit":"life/home/hikkoshi","multi-lang-flashcard":"life/travel/phrase","neck-back-reset":"life/health/fatigue","nursing-rn-jp":"cert/kokka/nurse","one-line-biz":"ai/biz/writing","otsu4-jp":"cert/kokka/hazmat","pet-care-kit":"life/pet/dogcat","phone-photo-reels":"ai/marketing/video","prompt-workbench-kit":"ai/aiwork/prompt","quick-save-200-jp":"money/tax/furusato","quiet-closer":"ai/biz/sales","realestate-kit":"money/realestate/calc","resale-margin-kit":"ai/ops/calc","salary-split-plan":"money/budget/salary","sharoushi-jp":"cert/kokka/sharoushi","sheet-automation-30":"ai/aiwork/sheets","shogi-jp":"game/board/shogi","shoken-gaimuin-jp":"cert/kokka/shoken","shortform-ops":"ai/marketing/sns","side-income-tracker":"money/budget/side","sleep-condition-kit":"life/health/fatigue","small-team-hr-kit":"money/business/hr","sns-first-10k":"ai/marketing/sns","startup-kit":"ai/ops/startupkit","stock-chart-starter":"money/invest/chart","study-exam-kit":"study/gakushu/planner","study-habit-kids":"study/gakushu/habit","subscription-cut-kit":"money/budget/household","taikyo-38":"webtoon","takken-jp":"cert/kokka/takken","tax-prep-kit":"money/business/hr","toeic-800-jp":"cert/lang/toeic","toeic-900-jp":"cert/lang/toeic","travel-kit":"life/travel/planner","two-hour-focus":"life/self/focus","video-prod-kit":"ai/marketing/video","wedding-event-kit":"life/home/wedding","zero-ad-regulars":"ai/biz/sales"},"zh":{"ai-workflow":"ai/aiwork/workflow","ai-writing-income":"ai/aiwork/aiwriting","bizcalc-kit":"money/business/calc","blood-test-decoder":"life/health/checkup","bookkeeper-zh":"cert/finance/bookkeeper","burnout-reset-21":"life/health/fatigue","cafe-cost-kit":"ai/ops/calc","calm-boundary":"life/self/boundary","care-worker-zh":"cert/health/care","career-40-reset":"ai/career/reset","client-ops-kit":"ai/ops/client","coaching-class-kit":"ai/ops/class","comic-money-escape":"webtoon","content-seo-kit":"ai/marketing/seo","contract-check-kit":"money/legal/contract","contract-shield":"money/legal/contract","creator-kit":"ai/marketing/creator","deep-sleep-routine":"life/health/fatigue","diet-fasting-kit":"life/health/fatigue","digital-asset-playbook":"ai/biz/start","ecom-profit-kit":"ai/ops/ecom","eldercare-guide":"life/care/senior","etf-dividend-start":"money/invest/etf","everyday-defense":"money/legal/consumer","fairy-bremen-musicians":"fairy","fairy-cinderella":"fairy","fairy-emperors-new-clothes":"fairy","fairy-hansel-gretel":"fairy","fairy-jack-and-the-beanstalk":"fairy","fairy-puss-in-boots":"fairy","fairy-red-riding-hood":"fairy","fairy-snow-white":"fairy","fairy-three-little-pigs":"fairy","fairy-thumbelina":"fairy","fairy-ugly-duckling":"fairy","family-talk-24":"life/self/family","finance-kit":"money/budget/household","first-year-numbers":"ai/biz/start","fitness-kit":"life/health/fitness","focus-pomodoro-kit":"ai/productivity/goal","food-chinese":"life/food/chinese","food-korean":"life/food/korean","food-western":"life/food/western","food-world":"life/food/world","free-ai-prompts-15":"free","free-blood-sugar-sleep-reset":"free","free-money-leak-kit":"free","go-zh":"game/board/go","goal-sprint-kit":"ai/productivity/goal","gsat-chinese-zh":"study/gsat/chinese","gsat-english-zh":"study/gsat/english","gsat-math-zh":"study/gsat/math","gut-health-reset":"life/health/fatigue","health-aging":"life/health/metabolic","health-diabetes":"life/health/metabolic","health-hyperlipidemia":"life/health/metabolic","health-hypertension":"life/health/metabolic","hk-mpf-tax-rent":"money/tax/hk","home-baking-25":"life/food/meal","home-reno-kit":"life/home/interior","jlpt-n1-zh":"cert/lang/jlpt","job-interview-kit":"ai/career/interview","lang-daily-conversations":"life/travel/phrase","meal-prep-15":"life/food/meal","medical-claim-kit":"life/health/insurance","meeting-notes-kit":"ai/productivity/meeting","money-leaks":"money/budget/household","moving-house-kit":"life/home/moving","multi-lang-flashcard":"life/travel/phrase","neck-back-reset":"life/health/fatigue","nursing-rn-zh":"cert/health/nurse","one-line-biz":"ai/biz/writing","pet-care-kit":"life/pet/dogcat","phone-photo-reels":"ai/marketing/video","prompt-workbench-kit":"ai/aiwork/prompt","quick-save-099-zh":"money/tax/tw","quiet-closer":"ai/biz/sales","realestate-kit":"money/realestate/calc","resale-margin-kit":"ai/ops/calc","salary-split-plan":"money/budget/salary","sheet-automation-30":"ai/aiwork/sheets","shortform-ops":"ai/marketing/sns","side-income-tracker":"money/tax/side","sleep-condition-kit":"life/health/fatigue","small-team-hr-kit":"money/business/taxfile","sns-first-10k":"ai/marketing/sns","startup-kit":"ai/ops/startupkit","stock-chart-starter":"money/invest/stock","study-exam-kit":"study/tools/planner","study-habit-kids":"study/tools/habit","subscription-cut-kit":"money/budget/household","tax-prep-kit":"money/business/taxfile","toeic-850-zh":"cert/lang/toeic","toeic-900-zh":"cert/lang/toeic","tour-guide-zh":"cert/public/tour","travel-kit":"life/travel/planner","tw-broken-meridian-sword-sect-zh":"webtoon","tw-campus-band-first-love-zh":"webtoon","tw-civil-admin-zh":"cert/public/civil","tw-deposit-defense":"webtoon","tw-empire-counter-zh":"webtoon","tw-etf-cashflow":"money/tax/tw-etf","tw-etf-cashflow-free":"money/tax/tw-etf","tw-foreclosure":"money/realestate/foreclosure","tw-golden-eye-auction-zh":"webtoon","tw-golden-lion-return-zh":"webtoon","tw-hidden-heir-board-zh":"webtoon","tw-hidden-master-tea-empire-zh":"webtoon","tw-inheritance-3m":"webtoon","tw-labor-tax-zh":"money/tax/tw","tw-life-ins-zh":"cert/finance/insurance","tw-miracle-healer-zh":"webtoon","tw-mountain-god-porter-zh":"webtoon","tw-nightmarket-chef-secret-recipe-zh":"webtoon","tw-re-agent-zh":"cert/finance/realtor","tw-realtor-zh":"cert/finance/realtor","tw-reborn-heiress-zh":"webtoon","tw-silent-surgeon-heir-zh":"webtoon","tw-stolen-jade-heiress-zh":"webtoon","tw-stunt-king-return-zh":"webtoon","tw-trust-zh":"cert/finance/trust","two-hour-focus":"life/self/focus","video-prod-kit":"ai/marketing/video","wedding-event-kit":"life/home/wedding","zero-ad-regulars":"ai/biz/sales"},"de":{"ai-praxis-de":"ai/ki/praxis"},"fr":{"ia-pratique-fr":"ai/ia/pratique"},"es":{"ia-practica-es":"ai/ia/practica"}};
+  var UI = {"ko":{"unit":"종","searchNone":"조건에 맞는 상품이 없습니다. 다른 검색어나 분류로 찾아보세요.","more":"이 분류 전체 보기 →","lead":"분류별로 골라 담았습니다 — 각 분류의 최신 12종까지 먼저 보여 드립니다. 맨 아래 버튼을 누르면 그 분류 전체로 넘어갑니다.","note":"최신 {shown}종 먼저 · 전체 {total}종","tabsLess":"접기 ▲","tabsLessAria":"서적 분류 접기","tabsMoreByLevel":{"top":"서적 대분류 더보기","mid":"서적 중분류 더보기","sub":"서적 소분류 더보기"},"backTop":"← 전체","backMid":"← 상위","sep":" › ","genreAria":"만화 장르별 보기","genreEmpty":"곧 신작 업데이트 예정","genres":{"all":"전체","comeback":"인생역전","romance":"로맨스","fantasy":"판타지","thriller":"스릴러·미스터리","life":"생활·실전"}},"en":{"unit":" titles","searchNone":"No matching titles. Try another word or category.","more":"See all in this category →","lead":"Picked by category — each section shows the first 12 titles. Tap the button at the bottom of a section to open the full category.","note":"First {shown} shown · {total} in all","tabsLess":"Less ▲","tabsLessAria":"Collapse categories","tabsMoreByLevel":{"top":"More book categories","mid":"More subcategories","sub":"More topics"},"backTop":"← All","backMid":"← Up","sep":" › ","genreAria":"Comic genres","genreEmpty":"New titles coming soon","genres":{"all":"All","comeback":"Comeback","romance":"Romance","fantasy":"Fantasy","thriller":"Thriller & Mystery","life":"Life & Practical"}},"ja":{"unit":"点","searchNone":"条件に合う商品がありません。別の言葉や分類でお試しください。","more":"この分類をすべて見る →","lead":"分類ごとに並べました — 各分類の最新12点までを先に表示しています。下のボタンでその分類の全商品へ。","note":"最新 {shown}点を表示 · 全{total}点","tabsLess":"閉じる ▲","tabsLessAria":"書籍分類を閉じる","tabsMoreByLevel":{"top":"書籍の大分類をもっと見る","mid":"書籍の中分類をもっと見る","sub":"書籍の小分類をもっと見る"},"backTop":"← すべて","backMid":"← 上層","sep":" › ","genreAria":"漫画ジャンル別に見る","genreEmpty":"新作を近日公開予定","genres":{"all":"すべて","comeback":"人生逆転","romance":"ロマンス","fantasy":"ファンタジー","thriller":"サスペンス・推理","life":"生活・実用"}},"zh":{"unit":"件","searchNone":"沒有符合條件的商品，換個詞或分類試試。","more":"查看此分類全部 →","lead":"按分類為您整理 — 每類先顯示最新 12 件，按下方按鈕即可看該分類全部。","note":"先顯示 {shown} 件 · 共 {total} 件","tabsLess":"收合 ▲","tabsLessAria":"收合書籍分類","tabsMoreByLevel":{"top":"查看更多書籍大分類","mid":"查看更多書籍中分類","sub":"查看更多書籍小分類"},"backTop":"← 全部","backMid":"← 上層","sep":" › ","genreAria":"漫畫類型","genreEmpty":"新作即將上線","genres":{"all":"全部","comeback":"逆襲人生","romance":"言情羅曼史","fantasy":"奇幻仙俠","thriller":"懸疑推理","life":"生活實戰"}},"de":{"unit":" Titel","searchNone":"Keine passenden Titel. Bitte ein anderes Wort oder eine andere Kategorie versuchen.","more":"Alle in dieser Kategorie →","lead":"Nach Kategorien sortiert — jede Sektion zeigt die ersten 12 Titel. Mit dem Button unten öffnen Sie die ganze Kategorie.","note":"Erste {shown} · {total} insgesamt","tabsLess":"Weniger ▲","tabsLessAria":"Kategorien schließen","tabsMoreByLevel":{"top":"Weitere Hauptkategorien","mid":"Weitere Unterkategorien","sub":"Weitere Themenbereiche"},"backTop":"← Alle","backMid":"← Zurück","sep":" › ","genreAria":"Comic-Genres","genreEmpty":"Neue Titel bald verfügbar","genres":{"all":"Alle","comeback":"Comeback","romance":"Romance","fantasy":"Fantasy","thriller":"Thriller & Mystery","life":"Alltag"}},"fr":{"unit":" titres","searchNone":"Aucun titre correspondant. Essayez un autre mot ou une autre catégorie.","more":"Voir toute cette catégorie →","lead":"Par catégorie — chaque section montre les 12 premiers titres. Le bouton en bas ouvre toute la catégorie.","note":"Premiers {shown} · {total} au total","tabsLess":"Moins ▲","tabsLessAria":"Réduire les catégories","tabsMoreByLevel":{"top":"Plus de catégories principales","mid":"Plus de sous-catégories","sub":"Plus de thèmes"},"backTop":"← Tout","backMid":"← Retour","sep":" › ","genreAria":"Genres BD","genreEmpty":"Nouveaux titres bientôt","genres":{"all":"Tout","comeback":"Revanche","romance":"Romance","fantasy":"Fantasy","thriller":"Thriller & Mystère","life":"Vie pratique"}},"es":{"unit":" títulos","searchNone":"No hay títulos que coincidan. Prueba otra palabra o categoría.","more":"Ver toda esta categoría →","lead":"Por categoría — cada sección muestra los 12 primeros títulos. El botón de abajo abre la categoría completa.","note":"Primeros {shown} · {total} en total","tabsLess":"Menos ▲","tabsLessAria":"Cerrar categorías","tabsMoreByLevel":{"top":"Más categorías principales","mid":"Más subcategorías","sub":"Más temas"},"backTop":"← Todo","backMid":"← Atrás","sep":" › ","genreAria":"Géneros de cómic","genreEmpty":"Nuevos títulos próximamente","genres":{"all":"Todos","comeback":"Revancha","romance":"Romance","fantasy":"Fantasía","thriller":"Thriller y Misterio","life":"Vida práctica"}}};
   var ALL_LABEL = {"ko":"전체","en":"All","ja":"すべて","zh":"全部","de":"Alle","fr":"Tout","es":"Todo"};
-  var UI = {"ko":{"unit":"종","searchNone":"조건에 맞는 상품이 없습니다. 다른 검색어나 분류로 찾아보세요.","more":"이 분류 전체 보기 →","lead":"분류별로 골라 담았습니다 — 각 분류의 최신 12종까지 먼저 보여 드립니다. 맨 아래 버튼을 누르면 그 분류 전체로 넘어갑니다.","note":"최신 {shown}종 먼저 · 전체 {total}종","tabsMore":"서적 분류 더보기 ▼","tabsLess":"접기 ▲","tabsMoreAria":"서적 분류 더보기","tabsLessAria":"서적 분류 접기","genreAria":"만화 장르별 보기","genreEmpty":"곧 신작 업데이트 예정","genres":{"all":"전체","comeback":"인생역전","romance":"로맨스","fantasy":"판타지","thriller":"스릴러·미스터리","life":"생활·실전"}},"en":{"unit":" titles","searchNone":"No matching titles. Try another word or category.","more":"See all in this category →","lead":"Picked by category — each section shows the first 12 titles. Tap the button at the bottom of a section to open the full category.","note":"First {shown} shown · {total} in all","tabsMore":"More book categories ▼","tabsLess":"Less ▲","tabsMoreAria":"More book categories","tabsLessAria":"Collapse categories","genreAria":"Comic genres","genreEmpty":"New titles coming soon","genres":{"all":"All","comeback":"Comeback","romance":"Romance","fantasy":"Fantasy","thriller":"Thriller & Mystery","life":"Life & Practical"}},"ja":{"unit":"点","searchNone":"条件に合う商品がありません。別の言葉や分類でお試しください。","more":"この分類をすべて見る →","lead":"分類ごとに並べました — 各分類の最新12点までを先に表示しています。下のボタンでその分類の全商品へ。","note":"最新 {shown}点を表示 · 全{total}点","tabsMore":"書籍分類一覧 ▼","tabsLess":"閉じる ▲","tabsMoreAria":"書籍分類を広げる","tabsLessAria":"書籍分類を閉じる","genreAria":"漫画ジャンル別に見る","genreEmpty":"新作を近日公開予定","genres":{"all":"すべて","comeback":"人生逆転","romance":"ロマンス","fantasy":"ファンタジー","thriller":"サスペンス・推理","life":"生活・実用"}},"zh":{"unit":"件","searchNone":"沒有符合條件的商品，換個詞或分類試試。","more":"查看此分類全部 →","lead":"按分類為您整理 — 每類先顯示最新 12 件，按下方按鈕即可看該分類全部。","note":"先顯示 {shown} 件 · 共 {total} 件","tabsMore":"更多書籍分類 ▼","tabsLess":"收合 ▲","tabsMoreAria":"展開書籍分類","tabsLessAria":"收合書籍分類","genreAria":"漫畫類型","genreEmpty":"新作即將上線","genres":{"all":"全部","comeback":"逆襲人生","romance":"言情羅曼史","fantasy":"奇幻仙俠","thriller":"懸疑推理","life":"生活實戰"}},"de":{"unit":" Titel","searchNone":"Keine passenden Titel. Bitte ein anderes Wort oder eine andere Kategorie versuchen.","more":"Alle in dieser Kategorie →","lead":"Nach Kategorien sortiert — jede Sektion zeigt die ersten 12 Titel. Mit dem Button unten öffnen Sie die ganze Kategorie.","note":"Erste {shown} · {total} insgesamt","tabsMore":"Mehr Kategorien ▼","tabsLess":"Weniger ▲","tabsMoreAria":"Mehr Kategorien","tabsLessAria":"Kategorien schließen","genreAria":"Comic-Genres","genreEmpty":"Neue Titel bald verfügbar","genres":{"all":"Alle","comeback":"Comeback","romance":"Romance","fantasy":"Fantasy","thriller":"Thriller & Mystery","life":"Alltag"}},"fr":{"unit":" titres","searchNone":"Aucun titre correspondant. Essayez un autre mot ou une autre catégorie.","more":"Voir toute cette catégorie →","lead":"Par catégorie — chaque section montre les 12 premiers titres. Le bouton en bas ouvre toute la catégorie.","note":"Premiers {shown} · {total} au total","tabsMore":"Plus de catégories ▼","tabsLess":"Moins ▲","tabsMoreAria":"Plus de catégories","tabsLessAria":"Réduire les catégories","genreAria":"Genres BD","genreEmpty":"Nouveaux titres bientôt","genres":{"all":"Tout","comeback":"Revanche","romance":"Romance","fantasy":"Fantasy","thriller":"Thriller & Mystère","life":"Vie pratique"}},"es":{"unit":" títulos","searchNone":"No hay títulos que coincidan. Prueba otra palabra o categoría.","more":"Ver toda esta categoría →","lead":"Por categoría — cada sección muestra los 12 primeros títulos. El botón de abajo abre la categoría completa.","note":"Primeros {shown} · {total} en total","tabsMore":"Más categorías ▼","tabsLess":"Menos ▲","tabsMoreAria":"Más categorías","tabsLessAria":"Cerrar categorías","genreAria":"Géneros de cómic","genreEmpty":"Nuevos títulos próximamente","genres":{"all":"Todos","comeback":"Revancha","romance":"Romance","fantasy":"Fantasía","thriller":"Thriller y Misterio","life":"Vida práctica"}}};
 
   var SHOW_LIMIT = 12;
   var GENRE_ORDER = ["all", "comeback", "romance", "fantasy", "thriller", "life"];
   var HASH_ALIAS = {
     cert: "cert", certs: "cert", civil: "cert",
     lang: "__lang", career: "__lang", toeic: "__lang", ncs: "__lang", langjob: "__lang", conv: "__lang",
+    study: "study", csat: "study", exam: "study", sat: "study", school: "study",
     money: "money", biz: "money", hitbook: "money", akiya: "money", foreclosure: "__legal",
     ai: "ai", kit: "ai", hitkit: "ai", "new-kit": "ai", new: "ai", "new-zh": "ai",
     ebook: "ai", ebooks: "ai", book: "ai", books: "ai", guide: "ai", guides: "ai",
@@ -77,7 +82,7 @@
     if (!nav || !grid) return;
 
     var lang = loc();
-    var C = COUNTRIES[lang] || COUNTRIES.en;
+    var C = TAX[lang] || TAX.en;
     var T = UI[lang] || UI.en;
     var MAP = BOOKS[lang] || {};
     var tabOrder = ["all"].concat(C.order);          /* 계획 순서: all → 국가별 order(passes 포함) */
@@ -113,37 +118,65 @@
       var s = c.getAttribute("data-comic-genre") || "";
       return s ? s.split(/\s+/) : [];
     }
-    /* 카드 → 대분류 id: 슬러그 매핑(100%) 우선, 비도서(체험판·무료 도구)는 free */
-    function catOf(c) {
-      if (c.__cnCat) return c.__cnCat;
+
+    /* 카드 → 경로("top/mid/sub"): 슬러그 매핑(100%) 우선, 비도서(체험판·무료 도구)는 free */
+    function pathOf(c) {
+      if (c.__cnPath) return c.__cnPath;
       var s = slugOf(c);
-      var k = s && MAP[s];
-      if (!k) {
-        if (isTrial(c)) k = "free";
+      var p = s && MAP[s];
+      if (!p) {
+        if (isTrial(c)) p = "free";
         else {
           var dt = (c.getAttribute("data-tabs") || "").split(/\s+/);
-          for (var i = 0; i < dt.length; i++) { if (OLD_TAB_FALLBACK[dt[i]]) { k = OLD_TAB_FALLBACK[dt[i]]; break; } }
+          for (var i = 0; i < dt.length; i++) { if (OLD_TAB_FALLBACK[dt[i]]) { p = OLD_TAB_FALLBACK[dt[i]]; break; } }
         }
       }
-      if (!k || tabOrder.indexOf(k) === -1) k = "free";
-      c.__cnCat = k;
-      return k;
+      if (!p) p = "free";
+      var top = p.split("/")[0];
+      if (tabOrder.indexOf(top) === -1 || top === "passes") p = "free";
+      c.__cnPath = p;
+      return p;
     }
+    function catOf(c) { return pathOf(c).split("/")[0]; }
+    function midOf(c) { var a = pathOf(c).split("/"); return a[1] || ""; }
+    function subOf(c) { var a = pathOf(c).split("/"); return a[2] || ""; }
 
     function labelOf(k) {
       if (k === "all") return ALL_LABEL[lang] || ALL_LABEL.en || "All";
       return (C.labels && C.labels[k]) || k;
+    }
+    function treeOf(k) { return (C.tree && C.tree[k]) || []; }
+    function findMid(k, m) {
+      var mids = treeOf(k);
+      for (var i = 0; i < mids.length; i++) if (mids[i][0] === m) return mids[i];
+      return null;
+    }
+    function midLabel(k, m) { var o = findMid(k, m); return o ? o[1] : ""; }
+    function subsOf(k, m) { var o = findMid(k, m); return (o && o[2]) || []; }
+    function subLabel(k, m, s) {
+      var subs = subsOf(k, m);
+      for (var i = 0; i < subs.length; i++) if (subs[i][0] === s) return subs[i][1];
+      return "";
     }
 
     function countUnit() { return T.unit || ""; }
 
     var counts = { all: 0 };
     tabOrder.forEach(function (k) { if (k !== "all") counts[k] = 0; });
+    var midCounts = {}, subCounts = {};
     cards.forEach(function (c) {
-      var k = catOf(c);
+      var a = pathOf(c).split("/");
+      var k = a[0], m = a[1] || "", s = a[2] || "";
       if (counts[k] !== undefined) counts[k]++;
       if (!isTrial(c)) counts.all++;
+      if (m) {
+        var km = k + "|" + m;
+        midCounts[km] = (midCounts[km] || 0) + 1;
+        if (s) subCounts[km + "|" + s] = (subCounts[km + "|" + s] || 0) + 1;
+      }
     });
+    function midCount(k, m) { return midCounts[k + "|" + m] || 0; }
+    function subCount(k, m, s) { return subCounts[k + "|" + m + "|" + s] || 0; }
 
     /* 웹툰 장르별 카운트 */
     var comicCards = cards.filter(function (c) { return catOf(c) === "webtoon"; });
@@ -160,47 +193,97 @@
     showcase.hidden = true;
     grid.parentNode.insertBefore(showcase, grid.nextSibling);
 
-    var cur = "all";
+    var cur = "all";     /* 대분류 id | "all" */
+    var mid = null;      /* 중분류 id | null */
+    var sub = null;      /* 소분류 id | null */
     var genre = "all";
     var q = "";
     var narrowMq = window.matchMedia ? window.matchMedia("(max-width:720px)") : null;
     var tabsExpanded = false;
 
     function isNarrow() { return narrowMq ? narrowMq.matches : (window.innerWidth <= 720); }
-    function tabButtons() { return Array.prototype.slice.call(nav.querySelectorAll("button[data-tab]")); }
+    function tabButtons() { return Array.prototype.slice.call(nav.querySelectorAll("button.mtab")); }
+
+    function liveSubs(k, m) {
+      return subsOf(k, m).filter(function (s) { return subCount(k, m, s[0]) > 0; });
+    }
+    function level() {
+      if (cur === "all") return 0;
+      if (!mid) return 1;
+      return liveSubs(cur, mid).length ? 2 : 1;
+    }
+    function moreLabel() {
+      var M = T.tabsMoreByLevel || {};
+      var lv = level();
+      if (lv === 0) return M.top || T.tabsMore || "More";
+      if (lv === 1) return M.mid || T.tabsMore || "More";
+      return M.sub || T.tabsMore || "More";
+    }
+    function lessLabel() { return T.tabsLess || "Less"; }
+
+    function topChip(k) {
+      if (k === "all") {
+        return '<button type="button" class="mtab" role="tab" data-tab="all" aria-selected="' +
+          (cur === "all" ? "true" : "false") + '">' + labelOf("all") + "<em>" + counts.all + "</em></button>";
+      }
+      if (k === "passes") {
+        if (!passesEl) return "";
+        return '<a class="mtab" data-cat-link="passes" href="#passes">' + labelOf("passes") + "</a>";
+      }
+      var n = counts[k] || 0;
+      if (!n) return "";                           /* 0권 대분류·미사용 분류는 고객 화면에서 숨김 */
+      return '<button type="button" class="mtab" role="tab" data-tab="' + k + '" aria-selected="' +
+        (cur === k ? "true" : "false") + '">' + labelOf(k) + "<em>" + n + "</em></button>";
+    }
 
     function buildNav() {
-      var html = tabOrder.map(function (k) {
-        if (k === "all") {
-          return '<button type="button" class="mtab" role="tab" data-tab="all" aria-selected="' +
-            (cur === "all" ? "true" : "false") + '">' + labelOf("all") + "<em>" + counts.all + "</em></button>";
+      var lv = level();
+      var html = "";
+      if (lv === 0) {
+        html = tabOrder.map(topChip).join("");
+      } else if (lv === 1) {
+        html += '<button type="button" class="mtab mtab--back" data-cn-back="top">' + (T.backTop || "←") + "</button>";
+        var mids = treeOf(cur);
+        if (mids.length) {
+          var live = mids.filter(function (m) { return midCount(cur, m[0]) > 0; });
+          if (live.length) {
+            html += live.map(function (m) {
+              return '<button type="button" class="mtab" role="tab" data-mid="' + m[0] + '" aria-selected="' +
+                (mid === m[0] ? "true" : "false") + '">' + m[1] + "<em>" + midCount(cur, m[0]) + "</em></button>";
+            }).join("");
+          } else {
+            html += '<button type="button" class="mtab" role="tab" data-tab-cur="1" aria-selected="true">' +
+              labelOf(cur) + "<em>" + (counts[cur] || 0) + "</em></button>";
+          }
+        } else {
+          html += '<button type="button" class="mtab" role="tab" data-tab-cur="1" aria-selected="true">' +
+            labelOf(cur) + "<em>" + (counts[cur] || 0) + "</em></button>";
         }
-        if (k === "passes") {
-          if (!passesEl) return "";
-          return '<a class="mtab" data-cat-link="passes" href="#passes">' + labelOf("passes") + "</a>";
-        }
-        var n = counts[k] || 0;
-        if (!n) return "";
-        return '<button type="button" class="mtab" role="tab" data-tab="' + k + '" aria-selected="' +
-          (cur === k ? "true" : "false") + '">' + labelOf(k) + "<em>" + n + "</em></button>";
-      }).join("");
+      } else {
+        html += '<button type="button" class="mtab mtab--back" data-cn-back="mid">' + (T.backMid || "←") + "</button>";
+        html += liveSubs(cur, mid).map(function (s) {
+          return '<button type="button" class="mtab" role="tab" data-sub="' + s[0] + '" aria-selected="' +
+            (sub === s[0] ? "true" : "false") + '">' + s[1] + "<em>" + subCount(cur, mid, s[0]) + "</em></button>";
+        }).join("");
+      }
       html += '<button type="button" class="mtabs__toggle" data-cn-tabs-toggle="1" aria-expanded="false" aria-controls="maintabs">' +
-        (T.tabsMore || "") + "</button>";
+        moreLabel() + "</button>";
       nav.innerHTML = html;
+      nav.classList.remove("is-open", "is-collapsed");
       var tg = nav.querySelector(".mtabs__toggle");
-      if (tg) tg.setAttribute("aria-label", T.tabsMoreAria || T.tabsMore || "");
+      if (tg) tg.setAttribute("aria-label", moreLabel());
     }
 
     function layoutTabs() {
       var btns = tabButtons();
       var toggle = nav.querySelector(".mtabs__toggle");
-      var passLink = nav.querySelector("a[data-cat-link]");
+      var passLink = nav.querySelector('a.mtab[data-cat-link]');
       if (!toggle) return;
+      toggle.textContent = tabsExpanded ? lessLabel() : moreLabel();
+      toggle.setAttribute("aria-label", tabsExpanded ? (T.tabsLessAria || lessLabel()) : moreLabel());
+      toggle.setAttribute("aria-expanded", tabsExpanded ? "true" : "false");
       if (isNarrow()) {
         toggle.style.display = "";
-        toggle.textContent = tabsExpanded ? (T.tabsLess || "") : (T.tabsMore || "");
-        toggle.setAttribute("aria-label", tabsExpanded ? (T.tabsLessAria || "") : (T.tabsMoreAria || ""));
-        toggle.setAttribute("aria-expanded", tabsExpanded ? "true" : "false");
       } else {
         toggle.style.display = "none";
         btns.forEach(function (b) { b.classList.remove("mtab--off"); });
@@ -227,7 +310,7 @@
         if (used + add > avail) break;
         visible.push(i); used += add;
       }
-      var active = nav.querySelector('button[data-tab][aria-selected="true"]');
+      var active = nav.querySelector('button.mtab[aria-selected="true"]');
       var ai = active ? btns.indexOf(active) : -1;
       if (ai >= 0 && visible.indexOf(ai) === -1) {
         while (visible.length > 1 && used + gap + widths[ai] > avail) {
@@ -238,8 +321,6 @@
       }
       btns.forEach(function (b, idx) { if (visible.indexOf(idx) === -1) b.classList.add("mtab--off"); });
     }
-
-    function collapseTabs() { tabsExpanded = false; layoutTabs(); }
 
     function buildGenres() {
       var G = T.genres || UI.en.genres;
@@ -287,6 +368,13 @@
       showcase.innerHTML = html;
     }
 
+    function pathLabel() {
+      var s = labelOf(cur);
+      if (mid) { var ml = midLabel(cur, mid); if (ml) s += (T.sep || " › ") + ml; }
+      if (sub) { var sl = subLabel(cur, mid, sub); if (sl) s += (T.sep || " › ") + sl; }
+      return s;
+    }
+
     function apply(animate) {
       var qq = q.trim().toLowerCase();
       var showAll = (cur === "all") && !qq;
@@ -295,7 +383,13 @@
       grid.hidden = showAll;
       var shown = 0;
       cards.forEach(function (c) {
-        var ok = (cur === "all") ? !isTrial(c) : (catOf(c) === cur);
+        var ok;
+        if (cur === "all") ok = !isTrial(c);
+        else {
+          ok = (catOf(c) === cur);
+          if (ok && mid && midOf(c) !== mid) ok = false;
+          if (ok && sub && subOf(c) !== sub) ok = false;
+        }
         if (ok && cur === "webtoon" && genre !== "all") ok = genresOf(c).indexOf(genre) !== -1;
         if (ok && qq) ok = c.textContent.toLowerCase().indexOf(qq) !== -1;
         if (ok) {
@@ -315,14 +409,26 @@
       }
       if (countEl) {
         if (qq) countEl.textContent = "“" + q.trim() + "” — " + shown + countUnit();
-        else countEl.textContent = labelOf(cur) + " " + shown + countUnit();
+        else countEl.textContent = pathLabel() + " " + shown + countUnit();
       }
-      Array.prototype.forEach.call(nav.querySelectorAll("button[data-tab]"), function (b) {
-        b.setAttribute("aria-selected", b.getAttribute("data-tab") === cur ? "true" : "false");
+      Array.prototype.forEach.call(nav.querySelectorAll("button.mtab"), function (b) {
+        if (b.hasAttribute("data-tab")) b.setAttribute("aria-selected", b.getAttribute("data-tab") === cur ? "true" : "false");
+        else if (b.hasAttribute("data-mid")) b.setAttribute("aria-selected", b.getAttribute("data-mid") === mid ? "true" : "false");
+        else if (b.hasAttribute("data-sub")) b.setAttribute("aria-selected", b.getAttribute("data-sub") === sub ? "true" : "false");
       });
     }
 
-    function topbarH() { return header ? Math.round(header.getBoundingClientRect().height) : 0; }
+    /* 실제로 화면 맨 위에 고정되는 헤더만 높이로 인정한다. 지금 store 페이지는 마스터 프레임(#mpf)이 상단을 맡고
+       원래 header.topbar는 display:none 이라 스크롤하면 헤더가 사라진다 — 이때 sticky 분류 바를 56px 아래로
+       띄우면 빈틈이 생기므로 --hdr 를 0px 로 내려 바를 화면 맨 위에 붙인다. (topbar 가 sticky 로 보이는 페이지는 그 높이) */
+    function topbarH() {
+      if (!header) return 0;
+      var cs = window.getComputedStyle ? window.getComputedStyle(header) : null;
+      if (cs && (cs.display === "none" || cs.visibility === "hidden")) return 0;
+      var pos = cs ? cs.position : "";
+      if (pos !== "sticky" && pos !== "fixed") return 0;
+      return (cs && cs.display === "contents") ? 0 : Math.round(header.getBoundingClientRect().height);
+    }
     function stickyExtraH() {
       var h = 0;
       var cs = window.getComputedStyle ? window.getComputedStyle(nav) : null;
@@ -358,30 +464,62 @@
       catch (e) { window.scrollTo(0, y); }
     }
 
-    function setTab(k, animate) {
-      if (k !== "all" && (tabOrder.indexOf(k) === -1 || k === "passes")) k = "all";
-      cur = k;
-      if (cur !== "webtoon") genre = "all";
-      syncGenreBar();
+    function rebuild(animate) {
+      buildNav();
       apply(animate !== false);
       syncHdr();
+      layoutTabs();
+    }
+
+    function setTop(k, animate) {
+      if (k !== "all" && (tabOrder.indexOf(k) === -1 || k === "passes" || !counts[k])) k = "all";
+      cur = k; mid = null; sub = null;
+      if (cur !== "webtoon") genre = "all";
+      tabsExpanded = false;
+      syncGenreBar();
+      rebuild(animate);
+    }
+    function setMid(m, animate) {
+      if (cur === "all") return;
+      if (m && m === mid) m = null;                 /* 같은 중분류를 다시 누르면 해제(대분류 전체로) */
+      if (m && !findMid(cur, m)) m = null;
+      if (m && !midCount(cur, m)) m = null;
+      mid = m; sub = null;
+      tabsExpanded = false;
+      rebuild(animate);
+    }
+    function setSub(s, animate) {
+      if (cur === "all" || !mid) return;
+      var ok = subsOf(cur, mid).some(function (x) { return x[0] === s; });
+      if (!ok || !subCount(cur, mid, s)) return;
+      if (s === sub) { sub = null; } else { sub = s; }
+      tabsExpanded = false;
+      rebuild(animate);
+    }
+    function goBack() {
+      if (level() === 2) setMid(null, true);
+      else setTop("all", true);
     }
 
     nav.addEventListener("click", function (e) {
-      var tg = e.target && e.target.closest ? e.target.closest("button[data-cn-tabs-toggle]") : null;
+      function closest(sel) { return e.target && e.target.closest ? e.target.closest(sel) : null; }
+      var tg = closest("button[data-cn-tabs-toggle]");
       if (tg) { tabsExpanded = !tabsExpanded; layoutTabs(); syncHdr(); return; }
-      var b = e.target && e.target.closest ? e.target.closest("button[data-tab]") : null;
-      if (!b) return;
-      setTab(b.getAttribute("data-tab"), true);
-      collapseTabs(); syncHdr();
-      scrollToFirst(true);
+      var bk = closest("button[data-cn-back]");
+      if (bk) { goBack(); scrollToFirst(true); return; }
+      var tb = closest("button[data-tab]");
+      if (tb) { setTop(tb.getAttribute("data-tab"), true); scrollToFirst(true); return; }
+      var mb = closest("button[data-mid]");
+      if (mb) { setMid(mb.getAttribute("data-mid"), true); scrollToFirst(true); return; }
+      var sb = closest("button[data-sub]");
+      if (sb) { setSub(sb.getAttribute("data-sub"), true); scrollToFirst(true); return; }
     });
 
     genreBar.addEventListener("click", function (e) {
       var b = e.target && e.target.closest ? e.target.closest("button[data-genre]") : null;
       if (!b) return;
       genre = b.getAttribute("data-genre") || "all";
-      syncGenreBar(); apply(true); collapseTabs(); syncHdr();
+      syncGenreBar(); apply(true); tabsExpanded = false; layoutTabs(); syncHdr();
     });
 
     showcase.addEventListener("click", function (e) {
@@ -389,7 +527,7 @@
       if (!b) return;
       var k = b.getAttribute("data-tab-open");
       if (tabOrder.indexOf(k) === -1) return;
-      setTab(k, true); collapseTabs(); syncHdr(); scrollToFirst(true);
+      setTop(k, true); scrollToFirst(true);
     });
 
     if (search) {
@@ -398,8 +536,14 @@
         clearTimeout(timer);
         timer = setTimeout(function () {
           q = search.value || "";
-          if (q.trim() && cur !== "all") { cur = "all"; genre = "all"; syncGenreBar(); }
-          apply(true);
+          if (q.trim() && (cur !== "all" || mid || sub)) {
+            cur = "all"; mid = null; sub = null; genre = "all";
+            tabsExpanded = false;
+            syncGenreBar();
+            rebuild(true);
+          } else {
+            apply(true);
+          }
         }, 100);
       });
     }
@@ -409,27 +553,27 @@
       if (!h || h.indexOf("/") === 0) return null;
       if (h === "all") return "all";
       if (h === "passes") return "passes";
-      if (tabOrder.indexOf(h) !== -1) return h;
+      if (tabOrder.indexOf(h) !== -1) return counts[h] ? h : "all";
       var a = HASH_ALIAS[h];
       if (!a) return null;
       if (a === "__lang") a = (tabOrder.indexOf("lang") !== -1) ? "lang" : "cert";
       if (a === "__legal") a = (tabOrder.indexOf("legal") !== -1) ? "legal" : "money";
       if (a !== "all" && (tabOrder.indexOf(a) === -1 || a === "passes")) a = "all";
+      if (a !== "all" && !counts[a]) a = "all";
       return a;
     }
     function goHash(hash) {
       var k = mapHash(hash);
       if (!k) return false;
       if (k === "passes") return false;   /* #passes 는 브라우저 기본 앵커 스크롤 */
-      if (cur !== k) setTab(k, false);
+      if (cur !== k) setTop(k, false);
       window.setTimeout(function () { scrollToFirst(false); }, 40);
       return true;
     }
 
-    function headerH() { return header ? Math.round(header.getBoundingClientRect().height) : 0; }
     function syncHdr() {
-      var h = headerH();
-      if (h > 0) document.documentElement.style.setProperty("--hdr", h + "px");
+      var h = topbarH();
+      document.documentElement.style.setProperty("--hdr", h + "px");
       var mh = Math.round(nav.getBoundingClientRect().height);
       if (mh > 0) document.documentElement.style.setProperty("--mtabs-h", mh + "px");
       if (genreBar && !genreBar.hidden) {
