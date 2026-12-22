@@ -595,7 +595,10 @@
     magicError: "",
     claimNotice: "",
     claimErrorText: "",
-    legalLoaded: {}
+    legalLoaded: {},
+    myBooks: null,
+    myBooksLoading: false,
+    myBooksTried: false
   };
   function isLoggedIn() { return !!(state.token && state.member); }
   /* 무광고 구독(ad_free) — 회원 API member.ad_free === true 면 사이트 전체 광고·AI 미션·잠금 게이트를 100% 숨긴다 (2026-12-21) */
@@ -618,6 +621,7 @@
   }
   function clearSession() {
     state.token = ""; state.member = null; state.access = null;
+    state.myBooks = null; state.myBooksLoading = false; state.myBooksTried = false;
     lsDel(K.token); lsDel(K.member); lsDel(K.ref); lsDel(K.coupon); lsDel(K.picks);
     /* 2026-12-22 — 게임(play) 게이트가 같은 origin 에 저장하는 토큰·이메일도 함께 지워 완전한 로그아웃 */
     try { lsDel("knplay_member_email_v1"); lsDel("knplay_token_v1"); } catch (e) {}
@@ -1860,7 +1864,9 @@
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var n = totalFreeLeft();
     var fl = bookFlags(pi.slug, pi.lang);
-    var done = (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || pickleUnlockedSlug(pi.slug);
+    /* 2026-12-22 — 단권 소장(owned_slugs) 책도 '책 전체 바로 보기' 상태로 */
+    var owned = !!(isLoggedIn() && state.member && (state.member.owned_slugs || []).indexOf(pi.slug) >= 0);
+    var done = owned || (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || pickleUnlockedSlug(pi.slug);
     var mode = done ? "done" : ((n >= 1 && fl.redeemable) ? "credit" : "");
     patchPdpFreeCta(mode, n, pi.slug, currentLang());
   }
@@ -2661,6 +2667,84 @@
       "</div>";
   }
 
+  /* ── 2026-12-22 📚 내 소장 도서 (평생 무광고 열람 · 최신판 PDF/EPUB 다운로드) ── */
+  var MYBOOKS_L = {
+    ko: { title: "📚 내 소장 도서", sub: "평생 무광고 열람 · 최신판 PDF/EPUB 다운로드", note: "법률·세법·출제기준·학제가 개정되면 최신판으로 자동 무료 업데이트됩니다.", empty: "아직 단권으로 구매한 책이 없어요. 책 상세 페이지에서 [이 책만 구매하기]로 구매하면 이곳에 평생 보관됩니다.", read: "광고 없이 바로 읽기 →", pdf: "⬇️ PDF 다운로드", epub: "⬇️ EPUB 다운로드", notready: "최신판 PDF·EPUB 파일은 준비 중입니다 — 웹 리더에서 최신판을 바로 읽을 수 있어요.", loading: "내 소장 도서를 불러오는 중…" },
+    en: { title: "📚 My Library", sub: "Lifetime ad-free reading · latest-edition PDF/EPUB downloads", note: "Whenever laws, tax rules, exam standards or curricula change, your book updates to the latest edition for free.", empty: "You haven't bought a single book yet. Buy one with [Buy just this book] on any book page and it stays here for life.", read: "Read now, ad-free →", pdf: "⬇️ Download PDF", epub: "⬇️ Download EPUB", notready: "The latest PDF/EPUB file is being prepared — you can read the latest edition right away in the web reader.", loading: "Loading your library…" },
+    ja: { title: "📚 購入済みの本棚", sub: "永久に広告なしで閲覧・最新版 PDF/EPUB ダウンロード", note: "法改正・税制・試験範囲・学制の改定時は最新版へ自動で無料更新されます。", empty: "まだ単冊購入した本はありません。書籍ページの［この本だけ購入する］で購入すると、ここに永久に保存されます。", read: "広告なしですぐ読む →", pdf: "⬇️ PDF ダウンロード", epub: "⬇️ EPUB ダウンロード", notready: "最新版の PDF・EPUB ファイルは準備中です — ウェブリーダーで最新版をすぐに読めます。", loading: "購入済みの本棚を読み込み中…" },
+    zh: { title: "📚 我的書庫", sub: "永久免廣告閱讀・最新版 PDF/EPUB 下載", note: "法規・稅制・考綱・學制更新時，會自動免費更新為最新版。", empty: "還沒有單冊購買的書。在書籍頁面點［只購買這一本］後，就會永久保存在這裡。", read: "免廣告立即閱讀 →", pdf: "⬇️ PDF 下載", epub: "⬇️ EPUB 下載", notready: "最新版 PDF・EPUB 檔案準備中 — 可先在網頁閱讀器立即閱讀最新版。", loading: "正在載入我的書庫…" },
+    de: { title: "📚 Meine Bibliothek", sub: "Lebenslang werbefrei lesen · neueste PDF/EPUB-Ausgaben herunterladen", note: "Bei Änderungen von Gesetzen, Steuern, Prüfungsinhalten oder Lehrplänen wird Ihr Buch automatisch kostenlos aktualisiert.", empty: "Sie haben noch kein Einzelbuch gekauft. Kaufen Sie eines über [Nur dieses Buch kaufen] – es bleibt lebenslang hier.", read: "Jetzt werbefrei lesen →", pdf: "⬇️ PDF herunterladen", epub: "⬇️ EPUB herunterladen", notready: "Die neueste PDF/EPUB-Datei wird vorbereitet – lesen Sie die neueste Ausgabe sofort im Web-Reader.", loading: "Bibliothek wird geladen…" },
+    fr: { title: "📚 Ma bibliothèque", sub: "Lecture à vie sans publicité · téléchargement des dernières éditions PDF/EPUB", note: "À chaque réforme des lois, de la fiscalité, des examens ou des programmes, votre livre passe gratuitement à la dernière édition.", empty: "Vous n'avez pas encore acheté de livre à l'unité. Achetez-le via [Acheter uniquement ce livre] : il reste ici à vie.", read: "Lire maintenant, sans publicité →", pdf: "⬇️ Télécharger le PDF", epub: "⬇️ Télécharger l'EPUB", notready: "Le fichier PDF/EPUB de la dernière édition est en préparation — vous pouvez lire la dernière édition tout de suite dans le lecteur web.", loading: "Chargement de votre bibliothèque…" },
+    es: { title: "📚 Mi biblioteca", sub: "Lectura sin anuncios de por vida · descarga de las últimas ediciones PDF/EPUB", note: "Cuando cambien las leyes, los impuestos, los exámenes o los planes de estudio, su libro se actualiza gratis a la última edición.", empty: "Aún no ha comprado ningún libro individual. Cómprelo con [Comprar solo este libro] y se guardará aquí para siempre.", read: "Leer ahora sin anuncios →", pdf: "⬇️ Descargar PDF", epub: "⬇️ Descargar EPUB", notready: "El archivo PDF/EPUB más reciente está en preparación: puede leer la última edición ahora mismo en el lector web.", loading: "Cargando su biblioteca…" }
+  };
+  function myBooksLangKey(lang) {
+    var s = String(lang || "").toLowerCase();
+    if (s.indexOf("zh") === 0) return "zh";
+    if (s.indexOf("ja") === 0 || s === "jp") return "ja";
+    if (s.indexOf("de") === 0) return "de";
+    if (s.indexOf("fr") === 0) return "fr";
+    if (s.indexOf("es") === 0) return "es";
+    if (s.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+  function myBooksT(lang) { return MYBOOKS_L[myBooksLangKey(lang)] || MYBOOKS_L.en; }
+  function myBooksLoad(force) {
+    if (!isLoggedIn() || !hasApi()) return;
+    if (state.myBooksLoading) return;
+    if (!force && state.myBooksTried) return;
+    state.myBooksTried = true;
+    state.myBooksLoading = true;
+    apiPost("my_books", { token: state.token, lang: modalLang() }).then(function (d) {
+      state.myBooksLoading = false;
+      state.myBooks = (d && typeof d === "object") ? d : { count: 0, books: [] };
+      if (pathInfo().type === "member") renderMemberPage();
+    }).catch(function () {
+      state.myBooksLoading = false;
+      if (pathInfo().type === "member") renderMemberPage();
+    });
+  }
+  function myBooksDownloadHref(slug, fmt, lang) {
+    var base = apiBase();
+    if (!base) return "";
+    var u = base + (base.indexOf("?") >= 0 ? "&" : "?") + "action=download&slug=" + encodeURIComponent(slug) + "&fmt=" + encodeURIComponent(fmt) + "&lang=" + encodeURIComponent(myBooksLangKey(lang));
+    if (state.token) u += "&token=" + encodeURIComponent(state.token);
+    return u;
+  }
+  function myBooksSectionHtml(m, lang) {
+    var L = myBooksT(lang);
+    var owned = (m && m.owned_slugs) || [];
+    var mb = (state.myBooks && state.myBooks.books) || [];
+    var bySlug = {};
+    for (var i = 0; i < mb.length; i++) bySlug[mb[i].slug] = mb[i];
+    var h = '<section class="km-mcard km-library" id="km-my-books" data-km-mybooks="1"><h2>' + esc(L.title) + '</h2>' +
+      '<p class="km-note km-library__sub">' + esc(L.sub) + '</p>';
+    if (!owned.length) {
+      h += '<p class="km-note" data-km-mybooks-empty="1">' + esc(L.empty) + '</p></section>';
+      return h;
+    }
+    h += '<p class="km-note km-library__note">✨ ' + esc(L.note) + '</p>';
+    for (var j = 0; j < owned.length; j++) {
+      var sl = owned[j];
+      var b = bySlug[sl] || { slug: sl, title: sl, cover_url: "", download: { pdf: false, epub: false } };
+      var dl = b.download || {};
+      var readerHref = b.reader_url || ("/read/" + encodeURIComponent(sl) + "/");
+      h += '<div class="km-mbook km-libbook" data-km-lib-slug="' + esc(sl) + '">' +
+        (b.cover_url ? '<img loading="lazy" src="' + esc(b.cover_url) + '" alt="">' : "") +
+        '<div class="km-mbook__b"><b>' + esc(b.title || sl) + '</b>' +
+        '<small>' + esc(L.sub) + '</small>' +
+        '<div class="km-libbook__acts">' +
+        '<a class="km-btn km-btn--green km-btn--sm" href="' + esc(readerHref) + '" data-km-read="' + esc(sl) + '">' + esc(L.read) + '</a>' +
+        (dl.pdf ? '<a class="km-btn km-btn--ghost km-btn--sm" href="' + esc(myBooksDownloadHref(sl, "pdf", lang)) + '" data-km-dl="pdf" rel="noopener">' + esc(L.pdf) + '</a>' : "") +
+        (dl.epub ? '<a class="km-btn km-btn--ghost km-btn--sm" href="' + esc(myBooksDownloadHref(sl, "epub", lang)) + '" data-km-dl="epub" rel="noopener">' + esc(L.epub) + '</a>' : "") +
+        '</div>' +
+        ((!dl.pdf && !dl.epub) ? '<small class="km-libbook__warn" data-km-lib-notready="1">' + esc(L.notready) + '</small>' : "") +
+        '</div></div>';
+    }
+    if (state.myBooksLoading) h += '<p class="km-note" data-km-mybooks-loading="1">' + esc(L.loading) + '</p>';
+    h += '</section>';
+    return h;
+  }
+
   function renderMemberPage() {
     var root = document.getElementById("km-member-app");
     if (!root) return;
@@ -2737,6 +2821,9 @@
       h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
     }
     h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
+    /* 2026-12-22 📚 내 소장 도서 (평생 무광고 열람 · 최신판 PDF/EPUB 다운로드) */
+    if (isLoggedIn() && hasApi()) myBooksLoad(false);
+    h += myBooksSectionHtml(m, lang);
     h += '<section class="km-mcard">' + aimAuxLabelHtml(lang) + referralCardHtml(m, lang) + "</section>";
 
     var ud = m.unlocked_details || [];
@@ -3153,7 +3240,7 @@
     });
 
     if (pi.type === "member") {
-      document.addEventListener("km:member", function () { try { mountNav(); } catch (e) {} });
+      document.addEventListener("km:member", function () { try { mountNav(); } catch (e) {} state.myBooksTried = false; });
       bootMemberPage();
       return;
     }

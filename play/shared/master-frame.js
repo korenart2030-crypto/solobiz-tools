@@ -347,8 +347,10 @@
     /* 2026-12-22 — 어디서 설치하든 korenart.kr 단일 도메인 통합 PWA(scope "/") 하나로:
        gameok.net 에서는 그 자리에서 설치하지 않고 korenart.kr 설치 화면으로 이동한다. */
     if (IS_GAMEOK) {
-      var stGame = (PAGE === 'fortune') ? 'fortune' : 'game';
-      try { location.href = KA + '/?install=1&start=' + stGame + '&lang=' + encodeURIComponent(LANG); } catch (e) {}
+      /* 2026-12-22 — 설치 버튼을 누르면 모달에서 고른(또는 저장된) 시작 화면 설정을 그대로 korenart.kr 설치 화면으로 넘긴다 */
+      var stPick = curScreen();
+      if (stPick !== 'store' && stPick !== 'play' && stPick !== 'fortune') stPick = 'play';
+      try { location.href = KA + '/?install=1&start=' + encodeURIComponent(stPick) + '&lang=' + encodeURIComponent(LANG); } catch (e) {}
       return;
     }
     var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');

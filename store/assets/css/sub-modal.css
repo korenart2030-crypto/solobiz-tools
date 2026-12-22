@@ -384,3 +384,16 @@ body.fs-l{--fs:21.5px}
 .kptab:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}
 @media (max-width:420px){.kptabs{gap:4px;padding:6px 8px}.kptab{font-size:13.4px;padding:7px 5px;min-height:40px}}
 .webstrip,.freehub,[data-kp-disable-webstrip]{display:none!important}
+
+
+/* ══ 2026-12-22 단권 구매 — 무료 최신판 업데이트 홍보 문구 · 소장 완료(PDP 버튼 전환) ══ */
+.ksm-updates{margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:linear-gradient(180deg,#FFF7E6,#FFFDF6);border:1.5px solid #E0B34C;color:#5A3A0B;font-size:13.5px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all}
+.ksm-plan--single[data-owned="1"]{border-color:#12574A;background:linear-gradient(180deg,#F2FBF7 0%,#FFFFFF 70%)}
+.ksm-plan--single[data-owned="1"] .ksm-plan__kicker{color:#12574A}
+.ksm-plan--single[data-owned="1"] .ksm-btn--primary{background:#12574A;color:#FFFFFF}
+.pdp-hero__cta--owned{background:linear-gradient(180deg,#12805E 0%,#0B5640 100%);border-color:#0A4A37!important;color:#FFFFFF!important;justify-content:center;text-align:center}
+.pdp-hero__cta--owned .pdp-hero__tx{align-items:center}
+.pdp-hero__cta--owned .pdp-hero__tx b{color:#FFFFFF;font-size:17.5px;font-weight:900}
+.pdp-hero__cta--owned .pdp-hero__tx small{color:#D6F5E8;font-weight:700}
+.pdp-hero__tx small,.pdp-hero--simple .pdp-hero__tx small,.pdp-hero__cta--sub .pdp-hero__tx small,.pdp-hero__cta--free .pdp-hero__tx small,.pdp-hero__cta--owned .pdp-hero__tx small{font-size:14.5px!important}
+@media (max-width:420px){.pdp-hero__cta--owned .pdp-hero__tx b{font-size:16px}}

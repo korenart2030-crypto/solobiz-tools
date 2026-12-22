@@ -68,16 +68,25 @@
     var sp0 = qsp.get("start");
     if (sp0 === "game") sp0 = "play";
     if (sp0 === "store" || sp0 === "play" || sp0 === "fortune") { try { localStorage.setItem("korenart_start_screen_v1", sp0); } catch (e) {} }
-    var home = "store";
-    try { var hs = localStorage.getItem("korenart_start_screen_v1"); if (hs === "play" || hs === "store" || hs === "fortune") home = hs; } catch (e) {}
     var inApp = /(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(loc.search);
+    var standalone = false;
+    try {
+      standalone = (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: minimal-ui)").matches || matchMedia("(display-mode: window-controls-overlay)").matches)) || navigator.standalone === true;
+    } catch (e) {}
+    var appContext = inApp || standalone;
     var install = qsp.get("install") === "1";
     var t4 = (target === "ko" || target === "en" || target === "ja" || target === "zh") ? target : "en";
+    /* 2026-12-22 — 일반 브라우저에서 korenart.kr 직접 접속 → 무조건 웹스토어(/store/{lang}/) 먼저.
+       저장된 '앱 시작 화면 설정'(게임·사주)은 바탕화면 앱(display-mode:standalone · navigator.standalone · ?app=1)으로 열었을 때만 따른다. */
+    var home = "store";
+    if (appContext) {
+      try { var hs = localStorage.getItem("korenart_start_screen_v1"); if (hs === "play" || hs === "store" || hs === "fortune") home = hs; } catch (e) {}
+    }
     var qs2 = [];
     if (inApp) qs2.push("app=1");
     if (install) qs2.push("install=1");
-    qs2.push("start=" + home);
-    var suffix = "?" + qs2.join("&");
+    if (appContext) qs2.push("start=" + home);
+    var suffix = qs2.length ? ("?" + qs2.join("&")) : "";
     if (home === "fortune") loc.replace("/play/fortune/" + t4 + "/" + suffix);
     else if (home === "play") loc.replace("/play/" + target + "/" + suffix);
     else loc.replace("/store/" + t4 + "/" + suffix);
@@ -461,6 +470,6 @@
 
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261221h" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261222a" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261220o" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261220o" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261221k" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261221q" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261220o" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261221k" defer></script><script src="https://korenart.kr/store/assets/js/member.js?v=20261222ub1" defer></script>
 </body>
 </html>

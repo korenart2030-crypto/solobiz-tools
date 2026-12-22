@@ -1,0 +1,14 @@
+{
+  "generated": "2026-12-22",
+  "note": "단권 결제 단일 창구 — ko=그로블(Groble, 원화), en/ja/zh/de/fr/es=Polar (?locale= + 현지 통화 상품). korenart.kr 단권 구매 버튼은 이 파일에 등록된 상품만 사용한다(리틀리·BOOTH·Payhip·Gumroad 미사용). 상품을 등록하면 products[slug][lang] = { provider, product_id, url, currency, price } 한 줄을 추가한다. 상품명에는 반드시 [slug] 태그를 포함한다 (예: '[aws-clf-en] 2027 AWS ...') — 워커 웹훅이 이 태그·metadata.slug·reference_id(book:<slug>:<lang>) 로 소장 기록을 매칭한다.",
+  "locales": {
+    "ko": { "provider": "groble", "locale": "ko", "currency": "krw" },
+    "en": { "provider": "polar", "locale": "en", "currency": "usd" },
+    "ja": { "provider": "polar", "locale": "ja", "currency": "jpy" },
+    "zh": { "provider": "polar", "locale": "zh-TW", "currency": "twd" },
+    "de": { "provider": "polar", "locale": "de", "currency": "eur" },
+    "fr": { "provider": "polar", "locale": "fr", "currency": "eur" },
+    "es": { "provider": "polar", "locale": "es", "currency": "eur" }
+  },
+  "products": {}
+}
