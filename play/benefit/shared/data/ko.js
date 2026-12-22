@@ -68,7 +68,7 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: '광고 영역 — AdSense 승인 후 이 자리에 표시됩니다.',
-    spiderLabel: 'AD · 추천',
+    spiderLabel: '추천 · 무료 서비스',
     spiderTitle: '이어서 보면 좋은 무료 콘텐츠',
     spiderSub: '아래 3곳은 운영사가 추천하는 다른 서비스입니다. 진단 결과와 분리된 광고·추천 영역입니다.',
     spiderRank: '{n}순위',

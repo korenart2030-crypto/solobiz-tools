@@ -182,7 +182,7 @@ window.BRAIN_I18N = {
     btn: "고급 두뇌 게임 도전하기 →",
     note: "선택 사항 · 가입 없이 무료"
   },
-  ad: { topLabel: "AD · 광고", recLabel: "AD · 추천", topPh: "광고 영역" },
+  ad: { topLabel: "AD · 광고", recLabel: "추천 · 무료 서비스", topPh: "광고 영역" },
   rec: {
     title: "다음에 볼 만한 것",
     ranks: ["1순위", "2순위", "3순위"],

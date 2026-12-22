@@ -68,7 +68,7 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: 'Werbeplatz — hier erscheint nach der AdSense-Freigabe eine Anzeige.',
-    spiderLabel: 'AD · Empfehlung',
+    spiderLabel: 'GRATIS · EMPFEHLUNG',
     spiderTitle: 'Kostenlose Inhalte, die sich als Nächstes lohnen',
     spiderSub: 'Die drei Punkte sind andere Dienste des Betreibers. Dieser Empfehlungsbereich ist von Ihrem Ergebnis getrennt.',
     spiderRank: 'Empfehlung {n}',

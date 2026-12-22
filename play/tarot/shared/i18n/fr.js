@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: 'Ensuite — rang 1 → 2 → 3', sectionSub: 'D’abord la correspondance exacte, puis une chose similaire, puis une nouvelle curiosité — pour ne pas s’arrêter à une page.',
-      adLabel: 'AD · Recommandé', affiliateLabel: 'AD · Partenaire', subscribeBtn: '✨ Sans publicité',
+      adLabel: 'GRATUIT · RECOMMANDÉ', affiliateLabel: 'AD · Partenaire', subscribeBtn: '✨ Sans publicité',
       rankLabels: ['#1 · Meilleur choix', '#2 · Choix similaire', '#3 · Nouvelle curiosité'],
       pool: {
         fortune: { icon: '🔮', title: 'Votre thème des Quatre Piliers gratuit', desc: 'Entrez votre date de naissance pour la chance du jour, 2026–2027 et toute la vie, avec votre carte de naissance — gratuit.', cta: 'Voir mon thème →' },

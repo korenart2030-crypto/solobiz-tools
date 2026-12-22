@@ -721,7 +721,7 @@
       '<a class="btn btn--big" href="' + esc(L.play) + '" target="_blank" rel="noopener" id="btn-challenge">' + esc(T.challenge.btn) + '</a>' +
       '<span class="ch-note">' + esc(T.challenge.note) + '</span></div>' +
 
-      '<aside class="adbox" id="adbox-rec" aria-label="AD">' +
+      '<aside class="adbox" id="adbox-rec" aria-label="' + esc(T.rec.title) + '">' +
       '<span class="adbox__label" id="rec-label">' + esc(T.ad.recLabel) + '</span>' +
       '<h3 class="rec-title">' + esc(T.rec.title) + '</h3>' +
       '<div class="rec-list" id="rec-list">' + recHtml + '</div></aside>' +

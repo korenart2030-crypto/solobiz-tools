@@ -21,6 +21,118 @@
   function uiGetOr(k, dflt) { var v = uiGet(k); return v || dflt; }
   function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 
+  /* ---------- IANA 시간대 + 출생 날짜(DST) 자동 계산 (2026-12-23) ----------
+     브라우저 IANA 시간대와 출생 날짜로 표준시/서머타임 오프셋을 정확히 계산한다(예: America/New_York 1990-05-15 → UTC-4).
+     기본값은 브라우저 시간대(국가별 폴백)이고, 적용값은 제출 전에 #tz-applied 에 표시한다. */
+  var SH_TZ_L10N = {
+    ko: { applied: '적용 시간대: {zone} · {off} ({name})', dst: '서머타임', std: '표준시', manual: '수동 선택: {off}', noon: ' · 출생 시각 모름 — 정오 12:00 기준', nozone: '시간대를 계산할 수 없습니다 — UTC 오프셋을 직접 골라 주세요' },
+    ja: { applied: '適用タイムゾーン：{zone} · {off}（{name}）', dst: '夏時間', std: '標準時', manual: '手動選択：{off}', noon: ' · 出生時刻不明 — 12:00 基準', nozone: 'タイムゾーンを計算できません — UTC オフセットを直接選んでください' },
+    zh: { applied: '套用時區：{zone} · {off}（{name}）', dst: '夏令時間', std: '標準時間', manual: '手動選擇：{off}', noon: ' · 出生時辰不詳 — 以 12:00 計算', nozone: '無法計算時區 — 請直接選擇 UTC 時差' }
+  };
+  var SH_TZ_OFFSETS = [-12, -11, -10, -9.5, -9, -8.5, -8, -7, -6, -5, -4.5, -4, -3.5, -3, -2.5, -2, -1, 0, 1, 2, 3, 3.5, 4, 4.5, 5, 5.5, 5.75, 6, 6.5, 7, 8, 8.75, 9, 9.5, 10, 10.5, 11, 12, 12.75, 13, 13.75, 14];
+  var shTz = { manual: false, guard: false, zone: '', offMin: null, stdMin: null };
+  function shTzL() { return SH_TZ_L10N[LANG] || SH_TZ_L10N.ko; }
+  function shTzText(off) {
+    var sg = off < 0 ? '-' : '+', a = Math.abs(off), h = Math.floor(a + 1e-9), m = Math.round((a - h) * 60);
+    return 'UTC' + sg + h + (m ? ':' + pad2(m) : '');
+  }
+  function shBrowserZone() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; if (z) return z; } catch (e) {}
+    try {
+      var loc = (Intl.DateTimeFormat().resolvedOptions().locale || (g.navigator && g.navigator.language) || '').toUpperCase();
+      var rg = (loc.split(/[-_]/)[1] || '');
+      var FALL = { KR: 'Asia/Seoul', JP: 'Asia/Tokyo', TW: 'Asia/Taipei', HK: 'Asia/Hong_Kong', MO: 'Asia/Macau', CN: 'Asia/Shanghai', SG: 'Asia/Singapore' };
+      return FALL[rg] || '';
+    } catch (e2) { return ''; }
+  }
+  function shZoneOffMin(zone, utcMs) {
+    try {
+      var dtf = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var p = dtf.formatToParts(new Date(utcMs)), o = {};
+      for (var i = 0; i < p.length; i++) if (p[i].type !== 'literal') o[p[i].type] = p[i].value;
+      var asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+      return Math.round((asUTC - utcMs) / 60000);
+    } catch (e) { return null; }
+  }
+  function shZoneOffAtLocal(zone, y, m, d, h, mi) {
+    var guess = Date.UTC(y, m - 1, d, h, mi);
+    var a = shZoneOffMin(zone, guess); if (a === null) return null;
+    var b = shZoneOffMin(zone, guess - a * 60000);
+    if (b !== null && b !== a) { var c = shZoneOffMin(zone, guess - b * 60000); return c === null ? b : c; }
+    return a;
+  }
+  function shZoneStdOff(zone, y) {
+    var a = shZoneOffMin(zone, Date.UTC(y, 0, 15, 12)), b = shZoneOffMin(zone, Date.UTC(y, 6, 15, 12));
+    if (a === null || b === null) return null;
+    return Math.min(a, b);
+  }
+  function shZoneAbbr(zone, utcMs) {
+    try {
+      var dtf = new Intl.DateTimeFormat(T.dateLocale || 'en-US', { timeZone: zone, timeZoneName: 'short', hour: '2-digit', minute: '2-digit' });
+      var p = dtf.formatToParts(new Date(utcMs)), n = '';
+      for (var i = 0; i < p.length; i++) if (p[i].type === 'timeZoneName') n = p[i].value;
+      return n || '';
+    } catch (e) { return ''; }
+  }
+  function shEnsureTzOption(tzSel, off) {
+    var v = String(off);
+    for (var i = 0; i < tzSel.options.length; i++) if (tzSel.options[i].value === v) return;
+    var o = el('option'); o.value = v; o.textContent = shTzText(off);
+    tzSel.appendChild(o);
+    var arr = Array.prototype.slice.call(tzSel.options).sort(function (a, b) { return parseFloat(a.value) - parseFloat(b.value); });
+    while (tzSel.firstChild) tzSel.removeChild(tzSel.firstChild);
+    arr.forEach(function (x) { tzSel.appendChild(x); });
+  }
+  function shPaintTzApplied() {
+    var box = $('#tz-applied'); if (!box) return;
+    var L = shTzL(), eff = parseFloat($('#birth-tz').value); if (isNaN(eff)) eff = 0;
+    var txt;
+    if (shTz.manual || !shTz.zone) {
+      txt = L.manual.replace('{off}', shTzText(eff));
+    } else {
+      var known = timeMode() === 'known', tv = ($('#birth-time').value || '09:30').split(':');
+      var h = known ? (parseInt(tv[0], 10) || 0) : 12, mi = known ? (parseInt(tv[1], 10) || 0) : 0;
+      var yy = parseInt($('#birth-year').value, 10) || 1980, mm = parseInt($('#birth-month').value, 10) || 1, dd = parseInt($('#birth-day').value, 10) || 1;
+      if (calMode() === 'lunar' && E && E.lunarToSolar) {
+        var sol = E.lunarToSolar(yy, mm, $('#birth-leap').checked, dd);
+        if (sol) { yy = sol.y; mm = sol.m; dd = sol.d; }
+      }
+      var utcMs = Date.UTC(yy, mm - 1, dd, h, mi) - eff * 3600000;
+      var abbr = shZoneAbbr(shTz.zone, utcMs);
+      if (abbr && /^(UTC|GMT)[\u2212+\-]?\d/i.test(abbr)) abbr = '';
+      var dst = !!(shTz.stdMin !== null && shTz.offMin !== null && shTz.offMin > shTz.stdMin);
+      var nm = (abbr ? abbr + ' · ' : '') + (dst ? L.dst : L.std);
+      txt = L.applied.replace('{zone}', shTz.zone).replace('{off}', shTzText(eff)).replace('{name}', nm);
+      if (!known) txt += L.noon;
+    }
+    box.textContent = txt;
+    box.setAttribute('data-tz-zone', shTz.zone || '');
+    box.setAttribute('data-tz-offset', String(eff));
+  }
+  function applyAutoTz() {
+    if (shTz.manual) { shPaintTzApplied(); return; }
+    var zone = shBrowserZone();
+    if (!zone) { shPaintTzApplied(); return; }
+    var yy = parseInt($('#birth-year').value, 10) || 1980, mm = parseInt($('#birth-month').value, 10) || 1, dd = parseInt($('#birth-day').value, 10) || 1;
+    if (calMode() === 'lunar' && E && E.lunarToSolar) {
+      var sol = E.lunarToSolar(yy, mm, $('#birth-leap').checked, dd);
+      if (sol) { yy = sol.y; mm = sol.m; dd = sol.d; }
+    }
+    var known = timeMode() === 'known';
+    var tv = ($('#birth-time').value || '09:30').split(':');
+    var h = known ? (parseInt(tv[0], 10) || 0) : 12, mi = known ? (parseInt(tv[1], 10) || 0) : 0;
+    var offMin = shZoneOffAtLocal(zone, yy, mm, dd, h, mi);
+    if (offMin === null) { shPaintTzApplied(); return; }
+    var stdMin = shZoneStdOff(zone, yy); if (stdMin === null) stdMin = offMin;
+    var tzSel = $('#birth-tz');
+    shTz.guard = true;
+    shEnsureTzOption(tzSel, stdMin / 60);
+    shTz.guard = false;
+    /* 서머타임 보정: 엔진은 tz(시간대)만 받으므로 실제 적용 오프셋(offMin)을 전달한다 */
+    shTz.zone = zone; shTz.offMin = offMin; shTz.stdMin = stdMin;
+    tzSel.value = String(offMin / 60);
+    shPaintTzApplied();
+  }
   /* ---------- 폼 초기화 ---------- */
   function addOpt(sel, val, text) { var o = doc.createElement('option'); o.value = String(val); o.textContent = text; sel.appendChild(o); }
   function initForm() {
@@ -28,13 +140,22 @@
     for (var y = 1919; y <= 2026; y++) addOpt(ySel, y, y + (LANG === 'ko' ? '년' : LANG === 'ja' || LANG === 'zh' ? '年' : ''));
     ySel.value = '1980';
     for (var m = 1; m <= 12; m++) addOpt(mSel, m, m + (LANG === 'ko' ? '월' : LANG === 'ja' || LANG === 'zh' ? '月' : ''));
-    /* 시간대 옵션 */
+    /* 시간대 옵션 — 기존 9개 지역명 + 나머지 표준/서머타임 오프셋(브라우저 시간대 자동 계산용) */
     var tzSel = $('#birth-tz');
-    T.labels.tzOffsets.forEach(function (off, i) {
-      var o = el('option', '', esc(T.labels.tzNames[i])); o.value = String(off); tzSel.appendChild(o);
+    var tzNameMap = {};
+    (T.labels.tzOffsets || []).forEach(function (off, i) { tzNameMap[String(off)] = T.labels.tzNames[i]; });
+    SH_TZ_OFFSETS.forEach(function (off) {
+      var o = el('option', '', esc(tzNameMap[String(off)] || shTzText(off))); o.value = String(off); tzSel.appendChild(o);
     });
-    /* de/fr/es — Central European Time (UTC+1) as the default birthplace timezone */
-    tzSel.value = (LANG === 'de' || LANG === 'fr' || LANG === 'es') ? '1' : '9';
+    tzSel.value = '0';
+    /* 적용 시간대(read-only) 표시 — 접힌 설정 밖, 제출 전에 보인다 */
+    if (!$('#tz-applied')) {
+      var tzBox = el('p', 'fhint fhint--block tz-applied');
+      tzBox.id = 'tz-applied'; tzBox.setAttribute('aria-live', 'polite');
+      var more = $('#opt-more');
+      if (more && more.parentNode) more.parentNode.insertBefore(tzBox, more); else tzSel.parentNode.insertBefore(tzBox, tzSel.nextSibling);
+    }
+    tzSel.addEventListener('change', function () { if (!shTz.guard) { shTz.manual = true; shPaintTzApplied(); } });
     /* 시진 빠른 선택 (드롭다운 — 기본 화면 접힘 안) */
     var sijSel = $('#sijin-select');
     if (sijSel) {
@@ -65,18 +186,20 @@
       chipBox.appendChild(b);
     });
     /* 달력·윤달 */
-    $$('input[name="cal"]').forEach(function (r) { r.addEventListener('change', function () { syncDaySelect(); syncLeap(); }); });
-    $('#birth-year').addEventListener('change', function () { syncDaySelect(); syncLeap(); });
-    $('#birth-month').addEventListener('change', function () { syncDaySelect(); syncLeap(); });
-    $('#birth-leap').addEventListener('change', function () { syncDaySelect(); });
+    $$('input[name="cal"]').forEach(function (r) { r.addEventListener('change', function () { syncDaySelect(); syncLeap(); applyAutoTz(); }); });
+    $('#birth-year').addEventListener('change', function () { syncDaySelect(); syncLeap(); applyAutoTz(); });
+    $('#birth-month').addEventListener('change', function () { syncDaySelect(); syncLeap(); applyAutoTz(); });
+    $('#birth-leap').addEventListener('change', function () { syncDaySelect(); applyAutoTz(); });
+    $('#birth-day').addEventListener('change', function () { applyAutoTz(); });
     /* 시간 모드 */
-    $$('input[name="tmode"]').forEach(function (r) { r.addEventListener('change', function () { syncTimeMode(); }); });
-    $('#birth-time').addEventListener('input', updateTimeLabel);
+    $$('input[name="tmode"]').forEach(function (r) { r.addEventListener('change', function () { syncTimeMode(); applyAutoTz(); }); });
+    $('#birth-time').addEventListener('input', function () { updateTimeLabel(); applyAutoTz(); });
     /* 제출 */
     $('#fortune-form').addEventListener('submit', onSubmit);
     var br = $('#btn-reset');
     if (br) br.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeMode('known'); });
     syncDaySelect(); syncLeap(); syncTimeMode();
+    applyAutoTz();
   }
   function calMode() { var r = $('input[name="cal"]:checked'); return r ? r.value : 'solar'; }
   function timeMode() { var r = $('input[name="tmode"]:checked'); return r ? r.value : 'unknown'; }
@@ -159,7 +282,7 @@
       y: parseInt($('#birth-year').value, 10), m: parseInt($('#birth-month').value, 10), d: parseInt($('#birth-day').value, 10),
       calendar: cal, leap: cal === 'lunar' && $('#birth-leap').checked,
       timeUnknown: !known, hour: hh, minute: mm,
-      tz: parseInt($('#birth-tz').value, 10),
+      tz: parseFloat($('#birth-tz').value),
       gender: ($('input[name="gender"]:checked') || {}).value || 'male',
       interests: state.interests.slice()
     };

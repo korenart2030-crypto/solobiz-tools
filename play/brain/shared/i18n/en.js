@@ -182,7 +182,7 @@ window.BRAIN_I18N = {
     btn: "Try the advanced brain games →",
     note: "Optional · free, no sign-up"
   },
-  ad: { topLabel: "AD · Ad", recLabel: "AD · Recommended", topPh: "Ad space" },
+  ad: { topLabel: "AD · Ad", recLabel: "FREE · RECOMMENDED", topPh: "Ad space" },
   rec: {
     title: "Worth a look next",
     ranks: ["Top pick", "#2", "#3"],

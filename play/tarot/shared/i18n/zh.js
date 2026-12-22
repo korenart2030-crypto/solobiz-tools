@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: '接下來看 — 1 → 2 → 3 名', sectionSub: '從最貼近現在運勢的內容開始，接著是相似的，再來是新鮮的好奇心。',
-      adLabel: 'AD · 推薦', affiliateLabel: 'AD · 合作', subscribeBtn: '✨ 免廣告訂閱',
+      adLabel: '免費 · 推薦', affiliateLabel: 'AD · 合作', subscribeBtn: '✨ 免廣告訂閱',
       rankLabels: ['第1名 · 最相關', '第2名 · 相似推薦', '第3名 · 新鮮探索'],
       pool: {
         fortune: { icon: '🔮', title: '免費正統四柱八字命盤', desc: '只要輸入出生年月日，就能免費看到今日運勢、2026・2027・一生運勢與出生命盤。', cta: '看我的命盤 →' },

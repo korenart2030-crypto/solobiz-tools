@@ -79,7 +79,7 @@
     },
     rec: {
       sectionTitle: '이어서 볼 것 — 1 → 2 → 3 순위', sectionSub: '지금 본 운세와 딱 맞는 것부터, 비슷한 것, 새로운 호기심까지 순서대로 이어집니다.',
-      adLabel: 'AD · 추천', affiliateLabel: 'AD · 제휴', subscribeBtn: '✨ 광고 없이 구독',
+      adLabel: '추천 · 무료 서비스', affiliateLabel: 'AD · 제휴', subscribeBtn: '✨ 광고 없이 구독',
       rankLabels: ['1순위 · 딱 맞는 콘텐츠', '2순위 · 비슷한 콘텐츠', '3순위 · 새로운 호기심'],
       pool: {
         fortune: { icon: '🔮', title: '내 정통 사주 무료 리포트', desc: '생년월일만 넣으면 오늘의 운수·2026·2027·평생 운세와 출생차트를 무료로 풀어 드립니다.', cta: '사주 보러 가기 →' },

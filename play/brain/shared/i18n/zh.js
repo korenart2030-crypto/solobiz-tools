@@ -182,7 +182,7 @@ window.BRAIN_I18N = {
     btn: "挑戰高階腦力遊戲 →",
     note: "選做 · 免註冊免費"
   },
-  ad: { topLabel: "AD · 廣告", recLabel: "AD · 推薦", topPh: "廣告區" },
+  ad: { topLabel: "AD · 廣告", recLabel: "免費 · 推薦", topPh: "廣告區" },
   rec: {
     title: "接下來可以看",
     ranks: ["第 1 推薦", "第 2 推薦", "第 3 推薦"],

@@ -271,6 +271,8 @@
     render: function (root, ctx) {
       var D = ctx.duel || null;
       var st = STAGES[ctx.stage], w = st.w, h = st.h, lv = st.lv;
+      /* 2026-12-23 F03 — 5×5 初級ミニ将棋 / 9×9 標準将棋 구분 라벨 */
+      var wLabel = (w === 5) ? KP.t('shogiMini') : KP.t('shogiStd');
       if (window.KP.room && KP.room.bigFor && KP.room.bigFor('shogi')) lv = 8;
       var mySide = D ? (D.seat === 1 ? 1 : -1) : 1, applied = D ? (D.moves || []).length : 0;
       var stName = D ? KP.t('duelNote') : (KP.stageLabel('shogi', ctx.stage) || KP.t('lv' + lv));
@@ -279,7 +281,7 @@
       var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastFrom = -1, lastTo = -1;
       var posCount = {}; posCount[stateKey(state)] = 1;
       function bumpRep() { var k = stateKey(state); posCount[k] = (posCount[k] || 0) + 1; return posCount[k] >= 4; } /* 千日手(4회 동일 국면) → 무승부 */
-      function drawGame() { over = true; busy = false; status.textContent = KP.t('v6_draw'); holder.appendChild(ctx.loseStage({ title: KP.t('v6_draw'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: stName }) })); }
+      function drawGame() { over = true; busy = false; status.textContent = KP.t('v6_draw'); holder.appendChild(ctx.loseStage({ title: KP.t('v6_draw'), sub: KP.t('shogiWinSub', { w: wLabel, lv: stName }) })); }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var handRow = KP.h('div', { class: 'selrow', id: 'shogi-hand' });
@@ -354,7 +356,7 @@
           return;
         }
         if (state.side === 1) {
-          var s = KP.t('shogiTurn', { w: w + '×' + h, lv: stName });
+          var s = KP.t('shogiTurn', { w: wLabel, lv: stName });
           if (inCheck(state, w, h, 1)) s += ' · ' + KP.t('shogiCheck');
           status.textContent = s;
         } else status.textContent = KP.t('aiThinking');
@@ -444,7 +446,7 @@
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('shogiWin'));
-        holder.appendChild(ctx.clearStage({ title: KP.t('shogiWin'), sub: KP.t('shogiWinSub', { w: w + '×' + h, lv: stName }), stars: '★★★' }));
+        holder.appendChild(ctx.clearStage({ title: KP.t('shogiWin'), sub: KP.t('shogiWinSub', { w: wLabel, lv: stName }), stars: '★★★' }));
         vc('me', 'mate', '', { ms: 1500 });
       }
       function loseGame() {

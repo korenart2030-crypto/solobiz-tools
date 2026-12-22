@@ -72,6 +72,108 @@
     return 'UTC' + s + h + (m ? ':' + pad2(m) : '');
   }
 
+  /* ---------- IANA 시간대 + 출생 날짜(DST) 자동 계산 (2026-12-23) ----------
+     브라우저의 IANA 시간대(또는 고른 출생 도시의 IANA 시간대)와 출생 날짜로 표준시/서머타임 오프셋을 정확히 계산한다.
+     예: America/New_York · 1990-05-15 → UTC-4 (EDT). 적용값은 제출 전에 #tz-applied 에 표시한다. */
+  var TZ_L10N = {
+    en: { applied: 'Time zone applied: {zone} · {off} ({name})', dst: 'daylight saving time', std: 'standard time', manual: 'Manual choice: {off}', noon: ' · birth time unknown — calculated at 12:00' },
+    de: { applied: 'Angewandte Zeitzone: {zone} · {off} ({name})', dst: 'Sommerzeit', std: 'Standardzeit', manual: 'Manuelle Auswahl: {off}', noon: ' · Geburtszeit unbekannt – Berechnung um 12:00 Uhr' },
+    fr: { applied: 'Fuseau appliqué : {zone} · {off} ({name})', dst: 'heure d’été', std: 'heure d’hiver', manual: 'Choix manuel : {off}', noon: ' · heure de naissance inconnue — calcul à 12 h' },
+    es: { applied: 'Zona horaria aplicada: {zone} · {off} ({name})', dst: 'horario de verano', std: 'hora estándar', manual: 'Selección manual: {off}', noon: ' · hora de nacimiento desconocida — se calcula a las 12:00' }
+  };
+  var tzState = { manual: false, guard: false, zone: '', offMin: null, stdMin: null };
+  function tzL() { return TZ_L10N[LANG] || TZ_L10N.en; }
+  function browserZone() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone; if (z) return z; } catch (e) {}
+    try {
+      var loc = (Intl.DateTimeFormat().resolvedOptions().locale || (g.navigator && g.navigator.language) || '').toUpperCase();
+      var rg = (loc.split(/[-_]/)[1] || '');
+      var FALL = { KR: 'Asia/Seoul', JP: 'Asia/Tokyo', TW: 'Asia/Taipei', HK: 'Asia/Hong_Kong', MO: 'Asia/Macau', CN: 'Asia/Shanghai', SG: 'Asia/Singapore', DE: 'Europe/Berlin', AT: 'Europe/Vienna', CH: 'Europe/Zurich', FR: 'Europe/Paris', BE: 'Europe/Brussels', ES: 'Europe/Madrid', IT: 'Europe/Rome', NL: 'Europe/Amsterdam', PT: 'Europe/Lisbon', GB: 'Europe/London', IE: 'Europe/Dublin', US: 'America/New_York', CA: 'America/Toronto', AU: 'Australia/Sydney', NZ: 'Pacific/Auckland', IN: 'Asia/Kolkata', BR: 'America/Sao_Paulo', MX: 'America/Mexico_City', VN: 'Asia/Ho_Chi_Minh', TH: 'Asia/Bangkok', ID: 'Asia/Jakarta', PH: 'Asia/Manila', TR: 'Europe/Istanbul', RU: 'Europe/Moscow', SA: 'Asia/Riyadh', AE: 'Asia/Dubai', ZA: 'Africa/Johannesburg', EG: 'Africa/Cairo', NG: 'Africa/Lagos', AR: 'America/Argentina/Buenos_Aires', CO: 'America/Bogota', CL: 'America/Santiago', PE: 'America/Lima' };
+      return FALL[rg] || '';
+    } catch (e2) { return ''; }
+  }
+  function zoneOffMin(zone, utcMs) {
+    try {
+      var dtf = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var p = dtf.formatToParts(new Date(utcMs)), o = {};
+      for (var i = 0; i < p.length; i++) if (p[i].type !== 'literal') o[p[i].type] = p[i].value;
+      var asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+      return Math.round((asUTC - utcMs) / 60000);
+    } catch (e) { return null; }
+  }
+  function zoneOffAtLocal(zone, y, m, d, h, mi) {
+    var guess = Date.UTC(y, m - 1, d, h, mi);
+    var a = zoneOffMin(zone, guess); if (a === null) return null;
+    var b = zoneOffMin(zone, guess - a * 60000);
+    if (b !== null && b !== a) { var c = zoneOffMin(zone, guess - b * 60000); return c === null ? b : c; }
+    return a;
+  }
+  function zoneStdOff(zone, y) {
+    var a = zoneOffMin(zone, Date.UTC(y, 0, 15, 12)), b = zoneOffMin(zone, Date.UTC(y, 6, 15, 12));
+    if (a === null || b === null) return null;
+    return Math.min(a, b);
+  }
+  function zoneAbbr(zone, utcMs) {
+    try {
+      var dtf = new Intl.DateTimeFormat(DATE_LOCALE, { timeZone: zone, timeZoneName: 'short', hour: '2-digit', minute: '2-digit' });
+      var p = dtf.formatToParts(new Date(utcMs)), n = '';
+      for (var i = 0; i < p.length; i++) if (p[i].type === 'timeZoneName') n = p[i].value;
+      return n || '';
+    } catch (e) { return ''; }
+  }
+  function ensureTzOption(tzSel, off) {
+    var v = String(off);
+    for (var i = 0; i < tzSel.options.length; i++) if (tzSel.options[i].value === v) return;
+    var o = el('option'); o.value = v; o.textContent = tzText(off); tzSel.appendChild(o);
+  }
+  function curTzEff() { return (parseFloat($('#birth-tz').value) || 0) + ($('#dst-check').checked ? 1 : 0); }
+  function paintTzApplied() {
+    var box = $('#tz-applied'); if (!box) return;
+    var L = tzL(), known = timeMode() === 'known', eff = curTzEff();
+    var txt;
+    if (tzState.manual || !tzState.zone) {
+      txt = L.manual.replace('{off}', tzText(eff));
+    } else {
+      var y = parseInt($('#birth-year').value, 10) || 1990, m = parseInt($('#birth-month').value, 10) || 1, d = parseInt($('#birth-day').value, 10) || 1;
+      var h = known ? (parseInt(($('#birth-time').value || '12:00').split(':')[0], 10) || 12) : 12;
+      var mi = known ? (parseInt(($('#birth-time').value || '12:00').split(':')[1], 10) || 0) : 0;
+      var utcMs = Date.UTC(y, m - 1, d, h, mi) - eff * 3600000;
+      var abbr = zoneAbbr(tzState.zone, utcMs);
+      if (abbr && /^(UTC|GMT)[\u2212+\-]?\d/i.test(abbr)) abbr = '';
+      var dst = !!(tzState.stdMin !== null && tzState.offMin !== null && tzState.offMin > tzState.stdMin);
+      var nm = (abbr ? abbr + ' · ' : '') + (dst ? L.dst : L.std);
+      txt = L.applied.replace('{zone}', tzState.zone).replace('{off}', tzText(eff)).replace('{name}', nm);
+      if (!known) txt += L.noon;
+    }
+    box.textContent = txt;
+    box.setAttribute('data-tz-zone', tzState.zone || '');
+    box.setAttribute('data-tz-offset', String(eff));
+  }
+  function applyAutoTz() {
+    if (tzState.manual) { paintTzApplied(); return; }
+    var placeSel = $('#birth-place');
+    var city = (placeSel && placeSel.value !== '') ? CITIES[parseInt(placeSel.value, 10)] : null;
+    var zone = (city && city.z) ? city.z : browserZone();
+    if (!zone) { paintTzApplied(); return; }
+    var y = parseInt($('#birth-year').value, 10) || 1990, m = parseInt($('#birth-month').value, 10) || 1, d = parseInt($('#birth-day').value, 10) || 1;
+    var known = timeMode() === 'known';
+    var tv = ($('#birth-time').value || '12:00').split(':');
+    var h = known ? (parseInt(tv[0], 10) || 0) : 12, mi = known ? (parseInt(tv[1], 10) || 0) : 0;
+    var offMin = zoneOffAtLocal(zone, y, m, d, h, mi);
+    if (offMin === null) { paintTzApplied(); return; }
+    var stdMin = zoneStdOff(zone, y);
+    if (stdMin === null) stdMin = offMin;
+    var dst = offMin > stdMin;
+    var tzSel = $('#birth-tz'), dstChk = $('#dst-check');
+    tzState.guard = true;
+    ensureTzOption(tzSel, stdMin / 60);
+    tzSel.value = String(stdMin / 60);
+    dstChk.checked = dst;
+    tzState.guard = false;
+    tzState.zone = zone; tzState.offMin = offMin; tzState.stdMin = stdMin;
+    paintTzApplied();
+  }
+
   function initForm() {
     var ySel = $('#birth-year'), mSel = $('#birth-month'), dSel = $('#birth-day');
     for (var y = 1919; y <= 2026; y++) { var oy = el('option'); oy.value = y; oy.textContent = y; ySel.appendChild(oy); }
@@ -81,14 +183,18 @@
     syncDays();
 
     var tzSel = $('#birth-tz');
-    var browserOff = 0;
-    try { browserOff = -new Date().getTimezoneOffset() / 60; } catch (e) { browserOff = 0; }
-    var bestTz = 0, bestDiff = 99;
     TZ_LIST.forEach(function (off) {
       var o = el('option'); o.value = String(off); o.textContent = tzText(off); tzSel.appendChild(o);
-      var d = Math.abs(off - browserOff); if (d < bestDiff) { bestDiff = d; bestTz = off; }
     });
-    tzSel.value = String(bestTz);
+    tzSel.value = '0';
+    /* 적용 시간대(read-only) 표시 — 제출 전에 시간대·오프셋을 보여 준다 */
+    if (!$('#tz-applied')) {
+      var tzGrp = tzSel.parentNode, tzBox = doc.createElement('p');
+      tzBox.id = 'tz-applied'; tzBox.className = 'fhint fhint--block tz-applied'; tzBox.setAttribute('aria-live', 'polite');
+      if (tzGrp && tzGrp.parentNode) tzGrp.parentNode.insertBefore(tzBox, tzGrp.nextSibling);
+    }
+    tzSel.addEventListener('change', function () { if (!tzState.guard) { tzState.manual = true; paintTzApplied(); } });
+    $('#dst-check').addEventListener('change', function () { if (!tzState.guard) { tzState.manual = true; paintTzApplied(); } });
 
     var placeSel = $('#birth-place');
     var ph = el('option'); ph.value = ''; ph.textContent = C.ui.placePh; placeSel.appendChild(ph);
@@ -103,17 +209,16 @@
       });
       placeSel.appendChild(og);
     });
-    placeSel.addEventListener('change', function () {
-      if (placeSel.value === '') return;
-      var c = CITIES[parseInt(placeSel.value, 10)];
-      if (c) tzSel.value = String(c.tz);
-    });
+    placeSel.addEventListener('change', function () { tzState.manual = false; applyAutoTz(); });
 
-    $$('input[name="tmode"]').forEach(function (r) { r.addEventListener('change', function () { syncTimeMode(); }); });
-    ySel.addEventListener('change', syncDays);
-    mSel.addEventListener('change', syncDays);
+    $$('input[name="tmode"]').forEach(function (r) { r.addEventListener('change', function () { syncTimeMode(); applyAutoTz(); }); });
+    $('#birth-time').addEventListener('input', function () { applyAutoTz(); });
+    ySel.addEventListener('change', function () { syncDays(); applyAutoTz(); });
+    mSel.addEventListener('change', function () { syncDays(); applyAutoTz(); });
+    $('#birth-day').addEventListener('change', function () { applyAutoTz(); });
     $('#fortune-form').addEventListener('submit', onSubmit);
     syncTimeMode();
+    applyAutoTz();
   }
   function syncDays() {
     var dSel = $('#birth-day'), cur = parseInt(dSel.value || '1', 10);

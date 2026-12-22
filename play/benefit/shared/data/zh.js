@@ -68,7 +68,7 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: '廣告版位 — AdSense 審核通過後會顯示在這裡。',
-    spiderLabel: 'AD · 推薦',
+    spiderLabel: '免費 · 推薦',
     spiderTitle: '延伸看這些免費內容',
     spiderSub: '下面三項是營運者推薦的其他服務，與檢查結果分開的廣告·推薦區塊。',
     spiderRank: '推薦 {n}',

@@ -68,7 +68,7 @@ window.BENEFIT_DATA = {
 
     adLabel: 'AD',
     adSlotText: 'Espacio publicitario — aquí se mostrará un anuncio cuando AdSense lo apruebe.',
-    spiderLabel: 'AD · Recomendación',
+    spiderLabel: 'GRATIS · RECOMENDACIÓN',
     spiderTitle: 'Contenido gratuito que quizá le interese',
     spiderSub: 'Estos tres son otros servicios recomendados por el operador. Es una zona de recomendación separada de su resultado.',
     spiderRank: 'Recomendado {n}',

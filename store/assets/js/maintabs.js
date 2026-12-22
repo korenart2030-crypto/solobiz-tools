@@ -89,13 +89,13 @@
 
   /* 2026-12-22 — 광고 배너처럼 보이던 '거미줄 1줄 바'는 상단 3탭 네비게이션(📚 책·웹툰 | 🎮 게임 | 🔮 사주·운세, sub-modal.js 가 상단에 그림)으로 대체되어 더 이상 렌더링하지 않는다. */
   var FREE_HUB = {
-    ko: { badge: "AD · 추천", game: "🎮 무료 게임", luck: "🔮 무료 사주", book: "📖 무료 전자책", aria: "무료 바로가기",
+    ko: { badge: "추천 · 무료 서비스", game: "🎮 무료 게임", luck: "🔮 무료 사주", book: "📖 무료 전자책", aria: "무료 바로가기",
           play: "https://korenart.kr/play/ko/", fortune: "https://gameok.net/fortune/ko/" },
-    en: { badge: "SPONSORED · PICK", game: "🎮 Free Games", luck: "🔮 Free Astrology", book: "📖 Free E-books", aria: "Free shortcuts",
+    en: { badge: "FREE · PICKS", game: "🎮 Free Games", luck: "🔮 Free Astrology", book: "📖 Free E-books", aria: "Free shortcuts",
           play: "https://korenart.kr/play/en/", fortune: "https://gameok.net/fortune/en/" },
-    ja: { badge: "AD・おすすめ", game: "🎮 無料ゲーム", luck: "🔮 無料占い", book: "📖 無料の電子書籍", aria: "無料ショートカット",
+    ja: { badge: "無料・おすすめ", game: "🎮 無料ゲーム", luck: "🔮 無料占い", book: "📖 無料の電子書籍", aria: "無料ショートカット",
           play: "https://korenart.kr/play/ja/", fortune: "https://gameok.net/fortune/ja/" },
-    zh: { badge: "AD・推薦", game: "🎮 免費遊戲", luck: "🔮 免費命理", book: "📖 免費電子書", aria: "免費快捷入口",
+    zh: { badge: "免費・推薦", game: "🎮 免費遊戲", luck: "🔮 免費命理", book: "📖 免費電子書", aria: "免費快捷入口",
           play: "https://korenart.kr/play/zh/", fortune: "https://gameok.net/fortune/zh/" }
   };
   function webstripHtml(l) {
