@@ -116,6 +116,9 @@
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
   var MAIN4 = ['ko', 'en', 'ja', 'zh'];
   var NATIVE = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', de: 'Deutsch', fr: 'Français', es: 'Español' };
+  /* 2026-12-24 #66002 — 재설치 라벨·2단계 설치 안내 문구 (7개국) */
+  var INSTALL_X = {"ko": {"reinstallHint": "아이콘을 지웠다면 다시 추가하는 방법", "guideTitle": "바탕화면에 바로가기 다시 추가하는 방법", "gStep1": "크롬 오른쪽 위 메뉴 ⋮ 누르기", "gStep2": "‘앱 설치’ 또는 ‘홈 화면에 추가’ 누르기", "gIphone": "아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.", "gWhy": "크롬은 설치 팝업을 이미 한 번 닫았거나 이미 설치된 상태면 자동 팝업을 다시 띄우지 않아요. 그래서 위 메뉴에서 직접 추가해야 합니다."}, "en": {"reinstallHint": "Deleted the icon? How to add it again", "guideTitle": "How to add the Home screen shortcut again", "gStep1": "Tap the Chrome menu ⋮ (top right)", "gStep2": "Tap “Install app” or “Add to Home screen”", "gIphone": "On iPhone Safari: tap the Share button → “Add to Home Screen”.", "gWhy": "Chrome won’t show the install popup again once you’ve dismissed it or the app is already installed — so add it manually from the menu above."}, "ja": {"reinstallHint": "アイコンを削除した方は再追加の方法", "guideTitle": "ホーム画面のショートカットを再追加する方法", "gStep1": "Chrome 右上のメニュー ⋮ を押す", "gStep2": "「アプリをインストール」または「ホーム画面に追加」を押す", "gIphone": "iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。", "gWhy": "Chrome はインストールのポップアップを一度閉じた後や、すでにインストール済みの場合は自動で再表示しません。上のメニューから直接追加してください。"}, "zh": {"reinstallHint": "刪除了圖示嗎？再次加入的方法", "guideTitle": "再次加入主畫面捷徑的方法", "gStep1": "按 Chrome 右上角選單 ⋮", "gStep2": "按「安裝應用程式」或「加到主畫面」", "gIphone": "iPhone Safari 請按分享按鈕 →「加到主畫面」。", "gWhy": "Chrome 在您關閉過安裝提示或已安裝時，不會再次自動顯示提示，請從上方選單手動加入。"}, "de": {"reinstallHint": "Symbol gelöscht? So fügen Sie es wieder hinzu", "guideTitle": "Startbildschirm-Verknüpfung erneut hinzufügen", "gStep1": "Chrome-Menü ⋮ (oben rechts) antippen", "gStep2": "„App installieren“ oder „Zum Startbildschirm hinzufügen“ antippen", "gIphone": "iPhone Safari: Teilen-Button → „Zum Home-Bildschirm“.", "gWhy": "Chrome zeigt das Installations-Fenster nicht noch einmal, wenn Sie es schon geschlossen haben oder die App bereits installiert ist – fügen Sie sie daher manuell über das Menü oben hinzu."}, "fr": {"reinstallHint": "Icône supprimée ? Comment l’ajouter à nouveau", "guideTitle": "Comment ajouter à nouveau le raccourci d’accueil", "gStep1": "Touchez le menu Chrome ⋮ (en haut à droite)", "gStep2": "Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil »", "gIphone": "Sur iPhone Safari : bouton Partager → « Sur l’écran d’accueil ».", "gWhy": "Chrome n’affiche plus la fenêtre d’installation après l’avoir fermée ou si l’application est déjà installée — ajoutez-la manuellement via le menu ci-dessus."}, "es": {"reinstallHint": "¿Borraste el icono? Cómo añadirlo de nuevo", "guideTitle": "Cómo volver a añadir el acceso a la pantalla de inicio", "gStep1": "Pulse el menú de Chrome ⋮ (arriba a la derecha)", "gStep2": "Pulse «Instalar aplicación» o «Añadir a pantalla de inicio»", "gIphone": "En iPhone Safari: Compartir → «Añadir a pantalla de inicio».", "gWhy": "Chrome no vuelve a mostrar la ventana de instalación si ya la cerró o si la app ya está instalada: añádala manualmente desde el menú de arriba."}};
+  LANGS.forEach(function (k) { if (L[k] && INSTALL_X[k]) for (var kk in INSTALL_X[k]) L[k][kk] = INSTALL_X[k][kk]; });
 
   /* 2026-12-23 — 탭·버튼 앞의 작은 장식 이모지(📚🎮🔮🌐📱🎫👑🛍️💬👤 등)는 표시에서만 제거(글자만 또렷하게). 기능 기호(→ ▾ ★ ✕)는 유지 */
   function stripIco(s) {
@@ -533,18 +536,83 @@
     return card;
   }
   /* KM-CANCEL-LINK-HELPER-START */
-  /* 2026-12-23 #64118/#64123 — 7개국 구독 관리·해지 링크: Groble(한국) / Polar(해외) 공식 포털 */
+  /* 2026-12-24 #65948/#65974/#65991 — 구독 관리·해지: 1단계 안내 팝업 + 실제 구독자 주문조회 URL
+     · 한국 Groble = 비회원 주문조회 https://www.groble.im/guest/auth (결제 시 휴대폰 번호 인증 · 회원가입 불필요)
+     · 해외 Polar   = 고객 포털 https://polar.sh/solobiz-tools/portal (결제 시 이메일로 인증 코드) */
   var CANCEL_LINK_LABEL = {"ko": "구독 관리·해지", "en": "Manage / cancel subscription", "ja": "サブスクリプションの管理・解約", "zh": "管理・取消訂閱", "de": "Abo verwalten · kündigen", "fr": "Gérer · résilier l’abonnement", "es": "Gestionar · cancelar suscripción"};
-  var CANCEL_LINK_GROBLE = 'https://www.groble.im/manage/purchase';
+  var CANCEL_LINK_GROBLE = 'https://www.groble.im/guest/auth';
   var CANCEL_LINK_POLAR = 'https://polar.sh/solobiz-tools/portal';
   var CANCEL_LINK_POLAR_LOCALE = {"ko": "ko", "en": "en", "ja": "ja", "zh": "zh-TW", "de": "de", "fr": "fr", "es": "es"};
-  function cancelLinkUrl(lang) {
+  var CANCEL_GUIDE = {"groble": {"ko": {"note": "비회원도 결제 시 휴대폰 인증만으로 바로 관리·해지할 수 있어요", "title": "구독 관리·해지 안내", "body": "회원가입 없이도 결제 시 사용한 휴대폰 번호 인증만으로 바로 구독을 관리·해지할 수 있어요. 다음 화면에 '인증이 필요합니다'가 떠도 정상 본인 확인 화면이니 안심하세요.", "steps": ["'그로블 주문조회로 이동'을 누르세요.", "주문할 때 입력한 휴대폰 번호로 인증번호를 받아 인증하세요.", "주문 목록에서 구독을 선택해 해지·관리하세요."], "btn": "그로블 주문조회로 이동 →"}, "en": {"note": "No account needed — verify the phone number you paid with.", "title": "Manage / cancel your subscription", "body": "No sign-up is needed: just verify the phone number you used at checkout to manage or cancel your subscription right away. If the next screen says “verification required”, that is the normal identity check — no need to worry.", "steps": ["Tap “Go to Groble order lookup”.", "Verify with the phone number you entered at checkout (you’ll get a code).", "Pick your subscription in the order list to cancel or manage it."], "btn": "Go to Groble order lookup →"}, "ja": {"note": "会員登録なしでも決済時の携帯電話番号の認証だけで管理・解約できます", "title": "サブスクリプションの管理・解約", "body": "会員登録なしでも、決済時に使った携帯電話番号の認証だけで、すぐにサブスクリプションを管理・解約できます。次の画面で「認証が必要です」と表示されても通常の本人確認画面ですのでご安心ください。", "steps": ["「グローブル注文照会へ移動」を押します。", "注文時に入力した携帯電話番号で認証コードを受け取り認証します。", "注文一覧からサブスクリプションを選んで解約・管理します。"], "btn": "グローブル注文照会へ移動 →"}, "zh": {"note": "免註冊，用結帳時的手機號碼驗證即可管理・取消", "title": "管理・取消訂閱", "body": "無需註冊會員，只要用結帳時填寫的手機號碼完成驗證，即可直接管理或取消訂閱。下一頁若顯示「需要驗證」，那是正常的身分確認畫面，請放心。", "steps": ["點按「前往 Groble 訂單查詢」。", "用訂購時填寫的手機號碼收取驗證碼並完成驗證。", "在訂單清單中選擇訂閱即可取消或管理。"], "btn": "前往 Groble 訂單查詢 →"}, "de": {"note": "Kein Konto nötig – mit der Handynummer vom Kauf bestätigen.", "title": "Abo verwalten · kündigen", "body": "Keine Registrierung nötig – bestätigen Sie einfach die Rufnummer, die Sie beim Kauf angegeben haben, und verwalten oder kündigen Sie Ihr Abo sofort. Der Hinweis „Verifizierung erforderlich“ ist die normale Identitätsprüfung – kein Fehler.", "steps": ["„Zur Groble-Bestellabfrage“ antippen.", "Mit der beim Kauf angegebenen Rufnummer einen Code anfordern und bestätigen.", "In der Bestellliste das Abo auswählen und kündigen oder verwalten."], "btn": "Zur Groble-Bestellabfrage →"}, "fr": {"note": "Sans compte — confirmez avec le numéro de téléphone utilisé au paiement.", "title": "Gérer · résilier l’abonnement", "body": "Aucune inscription requise : confirmez simplement le numéro de téléphone utilisé lors de l’achat pour gérer ou résilier votre abonnement immédiatement. L’écran « vérification requise » est la vérification d’identité normale, rassurez-vous.", "steps": ["Appuyez sur « Aller à la recherche de commande Groble ».", "Recevez un code sur le numéro saisi lors de l’achat et validez-le.", "Sélectionnez l’abonnement dans la liste des commandes pour le résilier ou le gérer."], "btn": "Aller à la recherche de commande Groble →"}, "es": {"note": "Sin cuenta: verifique con el teléfono que usó al pagar.", "title": "Gestionar · cancelar suscripción", "body": "No hace falta registrarse: basta con verificar el número de teléfono que usó al pagar para gestionar o cancelar su suscripción al instante. Si en la siguiente pantalla aparece «se requiere verificación», es la comprobación de identidad normal; no se preocupe.", "steps": ["Pulse «Ir a la consulta de pedidos de Groble».", "Reciba un código en el teléfono indicado al comprar y verifíquelo.", "Elija la suscripción en la lista de pedidos para cancelarla o gestionarla."], "btn": "Ir a la consulta de pedidos de Groble →"}}, "polar": {"ko": {"note": "결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 관리·해지할 수 있어요", "title": "구독 관리·해지 안내", "body": "결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 구독을 관리·해지할 수 있어요.", "steps": ["'Polar 포털로 이동'을 누르세요.", "결제할 때 사용한 이메일 주소를 입력하고 인증 코드를 받으세요.", "받은 코드를 입력하면 내 구독을 관리·해지할 수 있어요."], "btn": "Polar 포털로 이동 →"}, "en": {"note": "Verify with the email address you paid with — no account needed.", "title": "Manage / cancel your subscription", "body": "Get a verification code at the email address you used at checkout to manage or cancel your subscription right away.", "steps": ["Tap “Go to the Polar portal”.", "Enter the email address you used at checkout and request a code.", "Enter the code to open your subscription and manage or cancel it."], "btn": "Go to the Polar portal →"}, "ja": {"note": "決済時のメールアドレスに届く認証コードだけで管理・解約できます", "title": "サブスクリプションの管理・解約", "body": "決済時に使用したメールアドレスに認証コードが届き、それで認証するとすぐにサブスクリプションを管理・解約できます。", "steps": ["「Polar ポータルへ移動」を押します。", "決済時に使ったメールアドレスを入力して認証コードを受け取ります。", "コードを入力するとサブスクリプションを管理・解約できます。"], "btn": "Polar ポータルへ移動 →"}, "zh": {"note": "用結帳時的電子郵件地址收取驗證碼即可管理・取消", "title": "管理・取消訂閱", "body": "用結帳時的電子郵件地址收取驗證碼，完成驗證後即可直接管理或取消訂閱。", "steps": ["點按「前往 Polar 入口」。", "輸入結帳時的電子郵件地址並取得驗證碼。", "輸入驗證碼後即可管理或取消訂閱。"], "btn": "前往 Polar 入口 →"}, "de": {"note": "Mit der E-Mail-Adresse vom Kauf bestätigen – kein Konto nötig.", "title": "Abo verwalten · kündigen", "body": "Fordern Sie einen Bestätigungscode an die E-Mail-Adresse an, die Sie beim Kauf verwendet haben, und verwalten oder kündigen Sie Ihr Abo sofort.", "steps": ["„Zum Polar-Portal“ antippen.", "Die beim Kauf verwendete E-Mail-Adresse eingeben und einen Code anfordern.", "Code eingeben und das Abo verwalten oder kündigen."], "btn": "Zum Polar-Portal →"}, "fr": {"note": "Confirmez avec l’e-mail utilisé au paiement — sans compte.", "title": "Gérer · résilier l’abonnement", "body": "Recevez un code de vérification à l’adresse e-mail utilisée lors de l’achat pour gérer ou résilier votre abonnement immédiatement.", "steps": ["Appuyez sur « Aller au portail Polar ».", "Saisissez l’adresse e-mail utilisée lors de l’achat et demandez un code.", "Saisissez le code pour gérer ou résilier votre abonnement."], "btn": "Aller au portail Polar →"}, "es": {"note": "Verifique con el correo que usó al pagar, sin crear cuenta.", "title": "Gestionar · cancelar suscripción", "body": "Reciba un código de verificación en el correo que usó al pagar para gestionar o cancelar su suscripción al instante.", "steps": ["Pulse «Ir al portal de Polar».", "Escriba el correo usado al pagar y solicite un código.", "Introduzca el código para gestionar o cancelar la suscripción."], "btn": "Ir al portal de Polar →"}}};
+  function cancelProvider(lang) {
     var l = CANCEL_LINK_POLAR_LOCALE[lang] ? lang : 'en';
     var src = '';
     try { var _cm = JSON.parse(lsGet('korenart_member_v1') || 'null'); src = String((_cm && _cm.sub_source) || '').toLowerCase(); } catch (e) {}
-    if (src === 'groble') return CANCEL_LINK_GROBLE;
-    if (src === 'polar' || src === 'creem') return CANCEL_LINK_POLAR + '?locale=' + CANCEL_LINK_POLAR_LOCALE[l];
-    return l === 'ko' ? CANCEL_LINK_GROBLE : CANCEL_LINK_POLAR + '?locale=' + CANCEL_LINK_POLAR_LOCALE[l];
+    if (src === 'groble') return 'groble';
+    if (src === 'polar' || src === 'creem') return 'polar';
+    return l === 'ko' ? 'groble' : 'polar';
+  }
+  function cancelLinkUrl(lang) {
+    var l = CANCEL_LINK_POLAR_LOCALE[lang] ? lang : 'en';
+    if (cancelProvider(lang) === 'groble') return CANCEL_LINK_GROBLE;
+    return CANCEL_LINK_POLAR + '?locale=' + CANCEL_LINK_POLAR_LOCALE[l];
+  }
+  function cancelGuide(prov, lang) {
+    var g = CANCEL_GUIDE[prov] || CANCEL_GUIDE.polar;
+    return g[lang] || g.en || CANCEL_GUIDE.polar.en;
+  }
+  function ensureCancelStyle() {
+    try {
+      if (document.getElementById('mpf-cancel-style')) return;
+      var st = document.createElement('style'); st.id = 'mpf-cancel-style';
+      st.textContent =
+        '.mpf-c-ov{position:fixed;inset:0;z-index:2147483600;background:rgba(8,14,30,.58);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}' +
+        '.mpf-c-box{position:relative;width:100%;max-width:420px;max-height:86vh;overflow:auto;background:#FFFDF8;color:#15170F;border-radius:18px;padding:20px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.4);text-align:left;box-sizing:border-box;font-family:inherit}' +
+        '.mpf-c-title{margin:0 30px 8px 0;font-size:18px;font-weight:900;color:#10368B;line-height:1.35;word-break:keep-all}' +
+        '.mpf-c-body{margin:0 0 10px;font-size:14.5px;line-height:1.6;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}' +
+        '.mpf-c-steps{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}' +
+        '.mpf-c-steps li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;font-weight:700;background:#F4EFE2;border-radius:10px;padding:8px 10px;word-break:keep-all;overflow-wrap:anywhere}' +
+        '.mpf-c-steps li i{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;background:#10368B;color:#fff;font-style:normal;font-size:11.5px;font-weight:900;margin-top:1px}' +
+        '.mpf-c-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:13px;background:#10368B;color:#FFFFFF !important;font-weight:900;font-size:16px;text-decoration:none;padding:8px 12px;text-align:center;box-sizing:border-box;line-height:1.3}' +
+        '.mpf-c-xl{display:block;margin:8px auto 0;background:none;border:0;color:#6C6F63;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 10px}' +
+        '.mpf-c-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:999px;border:0;background:#EFEADC;color:#3B4A63;font-size:20px;font-weight:900;cursor:pointer;line-height:1}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  function closeCancelGuide() { var o = document.getElementById('mpf-cancel-ov'); if (o && o.parentNode) o.parentNode.removeChild(o); }
+  function openCancelGuide() {
+    ensureCancelStyle(); closeCancelGuide();
+    var prov = cancelProvider(LANG);
+    var G = cancelGuide(prov, LANG);
+    var T0 = L[LANG] || L.ko;
+    var ov = el('div', { id: 'mpf-cancel-ov', class: 'mpf-c-ov', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mpf-c-title', 'data-mpf': 'cancel-guide', 'data-provider': prov });
+    var box = el('div', { class: 'mpf-c-box' });
+    var x = el('button', { type: 'button', class: 'mpf-c-x', 'aria-label': T0.close || 'close', 'data-mpf': 'cancel-guide-close' }, '×');
+    x.addEventListener('click', closeCancelGuide);
+    box.appendChild(x);
+    box.appendChild(el('h3', { class: 'mpf-c-title', id: 'mpf-c-title', 'data-mpf': 'cancel-guide-title' }, G.title));
+    box.appendChild(el('p', { class: 'mpf-c-body', 'data-mpf': 'cancel-guide-body' }, G.body));
+    var ol = el('ol', { class: 'mpf-c-steps' });
+    G.steps.forEach(function (st, i) {
+      var li = el('li');
+      li.appendChild(el('i', { 'aria-hidden': 'true' }, String(i + 1)));
+      li.appendChild(el('span', null, st));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    var url = cancelLinkUrl(LANG);
+    var go = el('a', { class: 'mpf-c-go', href: url, target: '_blank', rel: 'noopener', 'data-mpf': 'cancel-go' }, G.btn);
+    box.appendChild(go);
+    var xl = el('button', { type: 'button', class: 'mpf-c-xl', 'data-mpf': 'cancel-guide-close2' }, T0.close || 'Close');
+    xl.addEventListener('click', closeCancelGuide);
+    box.appendChild(xl);
+    ov.appendChild(box);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) closeCancelGuide(); });
+    document.body.appendChild(ov);
+    try {
+      var kd = function (ev) { if (ev.key === 'Escape') { document.removeEventListener('keydown', kd, true); closeCancelGuide(); } };
+      document.addEventListener('keydown', kd, true);
+    } catch (e) {}
   }
   /* KM-CANCEL-LINK-HELPER-END */
   function renderModal() {
@@ -572,16 +640,20 @@
     if (!IS_GAMEOK) ig.hidden = true;
     dlg.appendChild(ig);
     var g = el('div', { class: 'mpf-guide', 'data-mpf': 'install-guide', hidden: 'hidden' }, T.guide);
+    try { ensureGuideStyle(); g.innerHTML = installGuideHtml(); } catch (eG) {}
     dlg.appendChild(g);
     /* 설치됨으로 숨어 있을 때만 보이는 아주 작은 보조 링크 — 아이콘을 지운 사용자가 다시 설치할 길 (standalone 앱 모드에서는 완전 숨김) */
     var rl = el('button', { type: 'button', class: 'mpf-reinstall', 'data-mpf': 'reinstall', hidden: 'hidden' }, T.reinstallHint || 'Reinstall');
-    rl.addEventListener('click', function () { MODAL.bypassInstalled = true; applyInstallVisibility(); onInstallClick(); });
+    rl.addEventListener('click', function () { MODAL.bypassInstalled = true; applyInstallVisibility(); onInstallClick(true); });
     dlg.appendChild(rl);
     /* KM-CANCEL-LINK-UI-START */
     /* 앱 설정 모달 맨 아래 — 작은 회색 구독 관리·해지 링크 1개 */
     try {
-      var _clw = el('p', { class: 'mpf-cancel', 'data-mpf': 'cancel-wrap', style: 'margin:14px auto 0;text-align:center;font-size:11.5px;line-height:1.4' });
-      _clw.appendChild(el('a', { href: cancelLinkUrl(LANG), target: '_blank', rel: 'noopener', 'data-mpf': 'cancel-link', style: 'color:#8A8F8A;text-decoration:underline;font-weight:500' }, CANCEL_LINK_LABEL[LANG] || CANCEL_LINK_LABEL.en));
+      var _clw = el('p', { class: 'mpf-cancel', 'data-mpf': 'cancel-wrap', style: 'margin:14px auto 0;text-align:center;font-size:11.5px;line-height:1.45' });
+      var _clb = el('button', { type: 'button', 'data-mpf': 'cancel-link', style: 'background:none;border:0;padding:4px 8px;color:#8A8F8A;text-decoration:underline;font-weight:600;font-size:12px;cursor:pointer;line-height:1.4;font-family:inherit' }, CANCEL_LINK_LABEL[LANG] || CANCEL_LINK_LABEL.en);
+      _clb.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openCancelGuide(); });
+      _clw.appendChild(_clb);
+      _clw.appendChild(el('span', { 'data-mpf': 'cancel-note', style: 'display:block;margin-top:2px;color:#9AA09A;font-size:11px;line-height:1.45' }, cancelGuide(cancelProvider(LANG), LANG).note));
       dlg.appendChild(_clw);
     } catch (e) {}
     /* KM-CANCEL-LINK-UI-END */
@@ -634,13 +706,43 @@
     ib.textContent = txt || ib.getAttribute('data-label0');
   }
   /* 마지막 수단 안내 — 모달 안에서 눈에 띄는 강조 카드로 바로 보이게 (scrollIntoView) */
-  function showInstallGuide(msg) {
+  /* 2026-12-24 #66002 — 설치 안내 카드: 다시 눌러도 사라졌다 깜빡이지 않게 · 스크롤+강조 펄스 · 2단계 아이콘 + 이유 한 줄 */
+  function ensureGuideStyle() {
+    try {
+      if (document.getElementById('mpf-guide-style')) return;
+      var st = document.createElement('style'); st.id = 'mpf-guide-style';
+      st.textContent =
+        '.mpf-guide[hidden]{display:none !important}' +
+        '.mpf-guide{display:block;margin-top:10px;padding:12px 13px;border-radius:12px;background:#FFF4D6;border:2px solid #C2410C;box-shadow:0 6px 18px rgba(194,65,12,.18);font-size:13.5px;line-height:1.5;color:#5A3A0B}' +
+        '.mpf-g__h{font-weight:900;font-size:14px;margin-bottom:7px;word-break:keep-all}' +
+        '.mpf-g__steps{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}' +
+        '.mpf-g__steps li{display:flex;align-items:center;gap:8px;background:#FFFBEF;border:1px solid #E7C27A;border-radius:10px;padding:7px 9px;font-weight:800;word-break:keep-all}' +
+        '.mpf-g__ico{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#5A3A0B;color:#FFF4D6;font-size:15px;font-weight:900;line-height:1}' +
+        '.mpf-g__ip{margin:0 0 6px;font-weight:700;font-size:12.5px;color:#7A5A1E;word-break:keep-all}' +
+        '.mpf-g__why{margin:0;font-weight:600;font-size:12px;line-height:1.5;color:#8A6A2E;word-break:keep-all;border-top:1px dashed #E7C27A;padding-top:6px}' +
+        '.mpf-guide.is-pulse{animation:mpfgPulse .85s ease 2}' +
+        '@keyframes mpfgPulse{0%,100%{box-shadow:0 6px 18px rgba(194,65,12,.18)}50%{box-shadow:0 0 0 5px rgba(194,65,12,.35),0 6px 18px rgba(194,65,12,.25)}}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  function installGuideHtml() {
+    return '<div class="mpf-g__h">📲 ' + (T.guideTitle || '') + '</div>' +
+      '<ol class="mpf-g__steps">' +
+        '<li><span class="mpf-g__ico" aria-hidden="true">⋮</span><span>' + (T.gStep1 || '') + '</span></li>' +
+        '<li><span class="mpf-g__ico" aria-hidden="true">＋</span><span>' + (T.gStep2 || '') + '</span></li>' +
+      '</ol>' +
+      (T.gIphone ? '<p class="mpf-g__ip">' + T.gIphone + '</p>' : '') +
+      (T.gWhy ? '<p class="mpf-g__why">' + T.gWhy + '</p>' : '');
+  }
+  function showInstallGuide(msg, opt) {
     var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
     if (!g) return;
+    ensureGuideStyle();
     g.hidden = false;
-    g.style.cssText = 'display:block;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF4D6;border:2px solid #C2410C;box-shadow:0 6px 18px rgba(194,65,12,.18);font-size:13.5px;line-height:1.5;color:#5A3A0B;font-weight:800';
-    if (msg) g.textContent = msg;
+    g.style.display = 'block';
+    if (msg) g.textContent = msg; else g.innerHTML = installGuideHtml();
     try { g.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { g.scrollIntoView(true); } catch (e1) {} }
+    try { g.classList.remove('is-pulse'); void g.offsetWidth; g.classList.add('is-pulse'); } catch (e2) {}
   }
   function hideInstallGuide() {
     var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
@@ -648,6 +750,7 @@
   }
   function runNativePrompt(dp) {
     try {
+      hideInstallGuide();
       setInstallBtnLabel('⏳ 설치 창 여는 중…');
       var p = dp.prompt();
       function clearPrompt() { window.__kpDeferredPrompt = null; deferredInstall = null; setInstallBtnLabel(); }
@@ -662,8 +765,8 @@
       showInstallGuide();
     }
   }
-  function onInstallClick() {
-    hideInstallGuide();
+  function onInstallClick(fromReinstall) {
+    /* 2026-12-24 #66002 — 안내 카드를 먼저 숨겼다 다시 띄우지 않는다(깜빡임 제거). 네이티브 프롬프트를 실제로 열 때만 숨김(runNativePrompt) */
     /* 1) 안드로이드에서 크롬이 아닌 모든 브라우저 → 안내글 없이 즉시 크롬 앱 자동 실행(intent://) */
     if (IS_ANDROID_NONCHROME) {
       var intent = installIntentUrl();
@@ -680,6 +783,8 @@
     /* 3) 크롬 — beforeinstallprompt 를 잡았으면 즉시 네이티브 설치 팝업 */
     var dp = getDeferredPrompt();
     if (dp) { runNativePrompt(dp); return; }
+    /* 3-b) 2026-12-24 #66002 — 재설치 버튼: 네이티브 프롬프트가 없으면 400ms 기다리지 말고 바로 2단계 안내 카드 */
+    if (fromReinstall) { showInstallGuide(); return; }
     /* 4) 아직 안 잡힌 크롬 — SW ready 후 최대 400ms 기다려 늦게 오는 beforeinstallprompt 도 잡아 prompt() 실행 */
     setInstallBtnLabel('⏳ 설치 창 준비 중…');
     var settled = false, started = Date.now();

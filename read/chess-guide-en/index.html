@@ -1359,7 +1359,7 @@ The twelve Staunton piece drawings are by <b>Cburnett, CC BY-SA 3.0</b> (Wikimed
     if(next) next.disabled=(i===total-1);
     var t=pages[i].getAttribute('data-toc')||'';
     document.title = t ? (t+' · Chess Master Guide') : document.title;
-    try{ if(history.replaceState) history.replaceState(null,'','#p'+i); }catch(e){}
+    try{ if(history.replaceState&&(!opts||!opts.noHash)) history.replaceState(null,'','#p'+i); }catch(e){}
     if(!opts||!opts.keepScroll) window.scrollTo(0,0);
     save();
   }
@@ -1405,7 +1405,7 @@ The twelve Staunton piece drawings are by <b>Cburnett, CC BY-SA 3.0</b> (Wikimed
   var m=/#p(\d+)/.exec(location.hash||''); var start=m? (+m[1]) : st.idx;
   window.addEventListener('hashchange', function(){ var mm=/#p(\d+)/.exec(location.hash||''); if(mm) show(+mm[1], {keepScroll:true}); });
   window.__reader={show:show, state:st, total:total}; window.show=show; window.__show=show;
-  apply(); show(start, {keepScroll:true});
+  apply(); show(start, {keepScroll:true, noHash:!/#p\d+/.test(location.hash||'')});
 })();
 </script>
 <div class="kn-play-wrap" data-kn-play-wrap="1" style="max-width:820px;margin:0 auto;box-sizing:border-box;padding:10px 12px 84px">
@@ -1432,6 +1432,6 @@ The twelve Staunton piece drawings are by <b>Cburnett, CC BY-SA 3.0</b> (Wikimed
 <script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261224rv1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261223d3" defer></script>
 <script src="https://korenart.kr/store/assets/js/sub-modal.ub1.js?v=20261223t6" defer></script>
 <script src="https://korenart.kr/store/assets/js/fortune-card.js?v=20261223ir2" defer></script>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/reader-zoom.css?v=20261224rz1"><script src="https://korenart.kr/store/assets/js/reader-zoom.js?v=20261224rz1" defer></script>
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/reader-zoom.css?v=20261224rz1"><script src="https://korenart.kr/store/assets/js/reader-zoom.js?v=20261224rz2" defer></script>
 </body>
 </html>

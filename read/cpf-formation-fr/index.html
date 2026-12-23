@@ -550,7 +550,7 @@ Signature : [Prénom Nom]</pre></div><div class="chk" data-ckgroup="p10"><div cl
     document.getElementById('next').disabled=(i===pages.length-1);
     var bar=document.getElementById('bar'); if(bar) bar.style.width=Math.min(100,((i)/total*100))+'%';
     if(scroll!==false) window.scrollTo(0,0);
-    if(sethash!==false){ try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){} }
+    if(sethash!==false&&scroll!==false){ try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){} }
     if(typeof fitBar==='function'){ fitBar(); setTimeout(fitBar,60); setTimeout(fitBar,320); }
     try{ document.dispatchEvent(new CustomEvent('kitshow',{detail:{idx:i,id:pages[i].id}})); }catch(e){}
   }
@@ -692,5 +692,5 @@ Signature : [Prénom Nom]</pre></div><div class="chk" data-ckgroup="p10"><div cl
 })();
 </script>
 <script src="https://korenart.kr/store/assets/js/sub-modal.ub1.js?v=20261223t6" defer></script>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/reader-zoom.css?v=20261224rz1"><script src="https://korenart.kr/store/assets/js/reader-zoom.js?v=20261224rz1" defer></script>
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/reader-zoom.css?v=20261224rz1"><script src="https://korenart.kr/store/assets/js/reader-zoom.js?v=20261224rz2" defer></script>
 </body></html>

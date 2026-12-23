@@ -2003,7 +2003,7 @@ body.mz-figzoom{overflow:hidden}
     document.getElementById('next').disabled=(i===pages.length-1);
     var bar=document.getElementById('bar'); if(bar) bar.style.width=Math.min(100,((i)/total*100))+'%';
     if(scroll!==false) window.scrollTo(0,0);
-    if(sethash!==false){ try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){} }
+    if(sethash!==false&&scroll!==false){ try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){} }
     if(typeof fitBar==='function'){ fitBar(); setTimeout(fitBar,60); setTimeout(fitBar,320); }
   }
   window.show=show; window.__show=show;
@@ -2210,5 +2210,5 @@ body.mz-figzoom{overflow:hidden}
 <script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261224rv1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261223d3" defer></script>
 <script src="https://korenart.kr/store/assets/js/sub-modal.ub1.js?v=20261223t6" defer></script>
 <script src="https://korenart.kr/store/assets/js/fortune-card.js?v=20261223ir2" defer></script>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/reader-zoom.css?v=20261224rz1"><script src="https://korenart.kr/store/assets/js/reader-zoom.js?v=20261224rz1" defer></script>
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/reader-zoom.css?v=20261224rz1"><script src="https://korenart.kr/store/assets/js/reader-zoom.js?v=20261224rz2" defer></script>
 </body></html>

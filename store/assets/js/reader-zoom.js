@@ -209,5 +209,23 @@
     }
   }, true);
 
+  /* ── 2026-12-24 #66023 — 무료 보기로 /read/ 새로 진입하면 프래그먼트 스크롤이나 늦게 삽입되는 상단 배너에 밀려도
+     최상단(프로모션 배너 포함)에서 열리도록 스크롤을 0 으로 고정 (사용자가 직접 스크롤하기 전까지) ── */
+  (function () {
+    try {
+      if (location.hash) return;
+      var userScrolled = false;
+      window.addEventListener('wheel', function () { userScrolled = true; }, { passive: true });
+      window.addEventListener('touchstart', function () { userScrolled = true; }, { passive: true });
+      window.addEventListener('touchmove', function () { userScrolled = true; }, { passive: true });
+      window.addEventListener('mousedown', function () { userScrolled = true; });
+      window.addEventListener('keydown', function () { userScrolled = true; });
+      function topIfFresh() { if (userScrolled || location.hash) return; try { window.scrollTo(0, 0); } catch (e) {} }
+      topIfFresh();
+      window.addEventListener('load', topIfFresh);
+      [60, 200, 450, 900, 1600, 2600, 4000].forEach(function (ms) { setTimeout(topIfFresh, ms); });
+    } catch (e) {}
+  })();
+
   window.KRZ = { open: open, close: close, setScale: setScale, state: state, nativeFig: nativeFig };
 })();
