@@ -860,6 +860,15 @@
       grp.insertBefore(bi, grp.firstChild);
       return;
     }
+    /* 2026-12-23 — 웹툰·동화형 리더(header.top .topin): 떠다니는 배지가 인쇄 버튼과 겹치던 결함 → 헤더 안 인라인 배지로 */
+    var topin = document.querySelector('header.top .topin');
+    if (topin) {
+      if (topin.querySelector('[data-ktl-badge]')) return;
+      var bi2 = makeBadge();
+      bi2.classList.add('ktl-badge--inline');
+      topin.appendChild(bi2);
+      return;
+    }
     if (document.querySelector('.ktl-badge--float')) return;
     var b = makeBadge();
     b.classList.add('ktl-badge--float');
