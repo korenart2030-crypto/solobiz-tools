@@ -1117,3 +1117,10 @@ html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !i
 html body .top3 .card__btn--free { background: #EA580C !important; color: #FFFFFF !important; border-color: #EA580C !important; }
 html body .top3 .card__btn--buy { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 html body .top3 .pcard__img { background: #FFFFFF !important; }
+
+/* 2026-12-23 u8 — #63283 대표 3종: 카드 간격 확대 + 위(미션 배너)·아래(카탈로그 섹션)와 좌우 정렬 일치 (7개국, 390/1280) */
+html body .top3__grid { gap: 12px !important; }
+@media (min-width: 821px) { html body .top3__grid { gap: 20px !important; } }
+html body .top3 .wrap { padding-left: 20px !important; padding-right: 20px !important; }
+html body .km-hero-form { width: calc(100% - 40px) !important; max-width: 1180px !important; }
+html body #km-hero-form { width: calc(100% - 40px) !important; max-width: 1180px !important; }

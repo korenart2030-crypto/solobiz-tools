@@ -138,8 +138,6 @@
               if (p0[1] !== LANG) continue;
               if (e0.lang && e0.lang !== LANG) continue;
               out0.items[k0] = { c: c0, t: Number(e0.t) || 0, title: typeof e0.title === 'string' ? e0.title.slice(0, MAX_TITLE) : '', cover: typeof e0.cover === 'string' ? e0.cover.slice(0, 240) : '', href: typeof e0.href === 'string' ? e0.href.slice(0, 240) : '', kind: (e0.kind === 'webtoon' ? 'webtoon' : (e0.kind === 'book' ? 'book' : '')), lang: LANG };
-            } else if (k0.indexOf('s:') === 0) {
-              out0.items[k0] = { c: c0, t: Number(e0.t) || 0, title: '', cover: '', href: '', kind: '', lang: '' };
             }
           }
           if (Object.keys(out0.items).length || out0.visits) { try { localStorage.setItem(KEY, JSON.stringify(out0)); } catch (e2) {} return out0; }
@@ -153,7 +151,7 @@
       var ks = Object.keys(src);
       for (var i = 0; i < ks.length; i++) {
         var k = String(ks[i] || '');
-        if (!/^(p|s):/.test(k)) continue;
+        if (k.indexOf('p:') !== 0) continue;   /* 2026-12-23 u8 — 대분류(s:) 바로가기는 넣지 않는다: 실제 상품만 */
         var e = src[k];
         if (!e || typeof e !== 'object') continue;
         if (k.indexOf('p:') === 0) {
@@ -330,9 +328,7 @@
       var anchor = up(t, function (n) { return n.tagName && n.tagName.toLowerCase() === 'a' && n.getAttribute && n.getAttribute('href'); });
       if (!anchor) return;
       var prod = productInfo(anchor);
-      if (prod) { recordProduct(prod); return; }
-      var svc = serviceFromHref(anchor);
-      if (svc) recordService(svc);
+      if (prod) { recordProduct(prod); }
     } catch (e) {}
   }
 
@@ -461,25 +457,10 @@
       if (!own || !(own.c > 0)) continue;
       var it = itemFromKey(id, own);
       if (!it) continue;
-      if (it.kind !== 'svc' && it.lang && it.lang !== LANG) continue;
-      if (it.kind !== 'svc' && it.href && it.href.indexOf('/store/p/' + LANG + '/') !== 0) continue;
+      if (it.kind === 'svc') continue;   /* 대분류 제외 — 실제 들어간 상품(책·웹툰)만 */
+      if (it.lang && it.lang !== LANG) continue;
+      if (it.href && it.href.indexOf('/store/p/' + LANG + '/') !== 0) continue;
       map[id] = it;
-    }
-    /* 플레이 허브(같은 도메인)의 서비스·게임 클릭 기록을 읽기 전용으로 합산 */
-    var play = playMerged();
-    for (var svc in play) {
-      if (!Object.prototype.hasOwnProperty.call(play, svc)) continue;
-      if (!SVC[svc]) continue;
-      var addC = play[svc];
-      if (!(addC > 0)) continue;
-      var mid = 's:' + svc;
-      if (map[mid]) { map[mid].c += addC; }
-      else {
-        map[mid] = {
-          id: mid, kind: 'svc', svc: svc, ico: SVC[svc].ico,
-          title: svcLabel(svc), href: svcUrl(svc), c: addC, t: 0
-        };
-      }
     }
     var list = [];
     for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) list.push(map[k]);

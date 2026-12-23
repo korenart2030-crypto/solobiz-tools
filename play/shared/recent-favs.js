@@ -108,8 +108,7 @@
             if (!e1 || typeof e1 !== 'object') continue;
             var c1 = Math.max(0, Math.floor(Number(e1.c) || 0));
             if (!c1) continue;
-            if (k1.indexOf('s:') === 0) out1.items[k1] = { c: c1, t: Number(e1.t) || 0, n: '', i: '' };
-            else if (k1.indexOf('g:') === 0 || k1.indexOf('q:') === 0) out1.items[k1] = { c: c1, t: Number(e1.t) || 0, n: '', i: typeof e1.i === 'string' ? e1.i.slice(0, 8) : '' };
+            if (k1.indexOf('g:') === 0 || k1.indexOf('q:') === 0) out1.items[k1] = { c: c1, t: Number(e1.t) || 0, n: '', i: typeof e1.i === 'string' ? e1.i.slice(0, 8) : '' };
           }
           if (Object.keys(out1.items).length || out1.visits) { try { localStorage.setItem(KEY, JSON.stringify(out1)); } catch (e2) {} return out1; }
         }
@@ -124,6 +123,7 @@
         var e = src[ks[i]];
         if (!e || typeof e !== 'object') continue;
         if (e.lang && e.lang !== LANG) continue;   /* 다른 언어 항목은 버린다 */
+        if (String(ks[i] || '').indexOf('s:') === 0) continue;   /* 2026-12-23 u8 — 대분류(서비스) 바로가기 제외: 실제 게임·퀴즈만 */
         var c = Math.max(0, Math.floor(Number(e.c) || 0));
         if (!c) continue;
         out.items[ks[i]] = {
@@ -244,11 +244,7 @@
       if (a) { recordGame(a.getAttribute('data-ai-open'), a); return; }
       var q = upAttr(t, 'data-quiz');
       if (q) { recordQuiz(q.getAttribute('data-quiz'), q); return; }
-      var link = upAttr(t, 'href');
-      if (link && link.tagName && link.tagName.toLowerCase() === 'a') {
-        var svc = svcFromHref(link.getAttribute('href'));
-        if (svc) recordSvc(svc);
-      }
+      /* 2026-12-23 u8 — 대분류(서비스) 클릭은 기록하지 않는다 (게임 g:/퀴즈 q: 만) */
     } catch (e) {}
   }
 
@@ -327,12 +323,6 @@
       if (!qtitle && e && e.n) qtitle = e.n;
       if (!qtitle) return null;
       return { kind: 'quiz', id: qid, ico: qico || (e && e.i) || '📝', title: qtitle };
-    }
-    if (id.indexOf('s:') === 0) {
-      var svc = id.slice(2);
-      var def = SVC[svc];
-      if (!def) return null;
-      return { kind: 'svc', id: svc, ico: def.ico, title: def.t[LANG] || def.t.en, href: svcUrl(svc) };
     }
     return null;
   }
