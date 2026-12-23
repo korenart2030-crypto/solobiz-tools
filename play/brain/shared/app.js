@@ -763,7 +763,7 @@
     var host = $('#ad-top');
     if (!host) return;
     if (g.BRAIN_NO_ADS) { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; }
-    try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; } } catch (e) { }
+    try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1' || (window.KPAdTrial && window.KPAdTrial.active())) { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; } } catch (e) { }
     var ads = CFG.adsense || {};
     if (!ads.client || !ads.slot) { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; }
     host.innerHTML = '<div class="adbox__ph" id="ad-ph">' + esc(T.ad.topPh) + '</div>' +

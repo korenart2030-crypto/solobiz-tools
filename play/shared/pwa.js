@@ -286,7 +286,12 @@
     if (o && o.at && (Date.now() - Number(o.at)) > 30 * 24 * 60 * 60 * 1000) cur = 0;   /* 만료된 옛 보너스는 0부터 */
     jset(K_PICKLE, { remaining: Math.max(0, cur) + n, at: Date.now() });
   }
+  /* ::KP_INSTALL_REWARD_20261223:: 1회 보상 3종(열람권 +3 · 게임머니 3,000단위 · 24h 광고 없음) — 단일 구현은 ticket-loop.js 의 window.KPInstallReward */
   function grantInstallReward(source) {
+    if (window.KPInstallReward && window.KPInstallReward.grant) { try { return window.KPInstallReward.grant(source || 'game'); } catch (eIR) {} }
+    return false;
+  }
+  function grantInstallRewardLegacy(source) {
     var had = jget(K_REWARD);
     if (had && had.claimed) { showRewardCard(had, true); return; }
     var src = source || 'game';

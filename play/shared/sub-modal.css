@@ -270,3 +270,9 @@ html[lang^="ja"] .ksm-plans--buy .ksm-btn,html[lang^="zh"] .ksm-plans--buy .ksm-
   .ksm-plans--buy .ksm-plan__feats li{font-size:13px;line-height:1.45}
   .ksm-plan__art,.ksm-plan__artwrap{border-radius:12px}
 }
+
+/* ksm-truthful-note-20261223t2 — 구독 전환 안내 (광고·제휴·홍보 없는 무제한 이용) */
+.ksm-conv{margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:#EEF3FB;border:1.5px solid #10368B;color:#10368B;font-size:13px;font-weight:800;line-height:1.45;word-break:keep-all;text-align:left}
+html[lang^="ja"] .ksm-conv,html[lang^="zh"] .ksm-conv{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:640px){.ksm-conv{font-size:13.5px}}
+/* /ksm-truthful-note-20261223t2 */

@@ -866,7 +866,7 @@
     if (g.FORTUNE_NO_ADS) return;
     $$('.ad-slot').forEach(function (host) {
       if (host.getAttribute('data-ad-done') === '1') return;
-      try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') return; } catch (e) { }
+      try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1' || (window.KPAdTrial && window.KPAdTrial.active())) return; } catch (e) { }
       host.setAttribute('data-ad-done', '1');
       var lbl = el('span', 'adlbl', esc(T.sections.adLabel)); lbl.setAttribute('aria-hidden', 'true');
       var ins = doc.createElement('ins');

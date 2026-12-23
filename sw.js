@@ -8,7 +8,7 @@
        기존 korenart-* 캐시를 activate 에서 즉시 삭제한다.
    · 이미지·폰트·오디오 등 정적 미디어만 stale-while-revalidate(빠른 표시 + 백그라운드 갱신).
    · /play/ 의 gameok-pwa-* 캐시는 같은 오리진이지만 다른 스코프라 절대 건드리지 않는다. */
-var CACHE = 'korenart-pwa-v6-20261223d1';
+var CACHE = 'korenart-pwa-v6-20261223t2';
 var CORE = [
   '/manifest.ko.json', '/manifest.en.json', '/manifest.ja.json', '/manifest.zh.json',
   '/manifest.de.json', '/manifest.fr.json', '/manifest.es.json',
@@ -19,11 +19,11 @@ var CORE = [
   '/store/assets/css/main-ui.css?v=20261223u1',
   '/store/assets/css/master-frame.css?v=20261223u1',
   '/store/assets/css/member.css?v=20261223u1',
-  '/store/assets/css/sub-modal.css?v=20261223art1',
+  '/store/assets/css/sub-modal.css?v=20261223t2',
   '/store/assets/js/catnav.js?v=20261223u1',
   '/store/assets/js/master-frame.mf5.js?v=20261223u8',
-  '/store/assets/js/ticket-loop.js?v=20261223u8',
-  '/store/assets/js/sub-modal.ub1.js?v=20261223art1',
+  '/store/assets/js/ticket-loop.js?v=20261223ir1',
+  '/store/assets/js/sub-modal.ub1.js?v=20261223t2',
   '/__app-start-sync.html',
   '/assets/data/checkout-links.json',
   '/assets/data/single-products.json'

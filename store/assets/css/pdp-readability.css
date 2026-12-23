@@ -1,0 +1,70 @@
+/* ==========================================================================
+   KORENART PRESS — PDP 설명문 가독성 (2026-12-23, #63316)
+   파일: store/assets/css/pdp-readability.css
+   링크: <link rel="stylesheet" href="../../assets/css/pdp-readability.css?v=20261223r1">
+   목적: 한 줄로 쭉 이어지던 상세 설명을 문맥·문단별로 나눠(HTML 변환 스크립트
+        format_pdp_descriptions.py 가 <p> 를 문단별로 분리) 읽기 편하게.
+        · 문단 사이 여백(.7em) · 줄간격 1.78 · 문단 내 줄바꿈 보기 좋게(text-wrap)
+        · 한글 단어가 중간에서 잘리지 않게 word-break:keep-all / 긴 URL 만 overflow-wrap
+        · 7개 언어 공통, 모바일 390px · PC 1280px 대응
+   ========================================================================== */
+
+.pdone__body .pd__sub{
+  line-height:1.62;
+  letter-spacing:-.005em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+/* 소제목 줄(.pd__sub)을 문맥 두 줄로 나눌 때 쓰는 줄바꿈 */
+.pdone__body .pd__sub br.pd-sub-br{display:block; content:""; margin-top:.28em}
+
+/* ── 본문 문단 ─────────────────────────────────────────────────────── */
+.pdone__body .section{padding-top:2px}
+.pdone__body .section > p,
+.pdone__body .section p{
+  margin:0 0 .78em;
+  line-height:1.78;
+  letter-spacing:-.003em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+  text-align:left;
+  hyphens:none;
+}
+.pdone__body .section > p:last-child,
+.pdone__body .section p:last-child{margin-bottom:0}
+/* 문단 첫 줄을 살짝 띄워 문맥 전환을 눈에 띄게 */
+.pdone__body .section > p + p{ margin-top:.12em }
+
+/* 목록(무엇이 들어 있나) */
+.pdone__body .inside li{
+  line-height:1.66;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.pdone__body .inside li .pd-li-p{
+  display:block;
+  margin:.28em 0 0;
+}
+.pdone__body .inside li .pd-li-p:first-child{margin-top:0}
+
+/* 표·캡션 */
+.pdone__body .section table{font-size:14px; line-height:1.55}
+.pdone__body .section .pd-note{font-size:13px; line-height:1.65; color:var(--muted)}
+
+/* 모바일 390px — 글자를 살짝 줄여 줄 길이를 맞추고 줄간격은 넉넉히 */
+@media (max-width:520px){
+  .pdone__body .pd__sub{font-size:13.6px; line-height:1.62}
+  .pdone__body .section p,
+  .pdone__body .section > p{font-size:15.3px; line-height:1.76}
+  .pdone__body .inside li{font-size:14.9px; line-height:1.64}
+  .pdone__body .section > p + p{margin-top:.1em}
+}
+/* PC 1280px — 본문 폭이 넓어도 한 줄이 길지 않게 */
+@media (min-width:1280px){
+  .pdone__body .section p,
+  .pdone__body .section > p{max-width:72ch}
+  .pdone__body .pd__sub{max-width:80ch}
+}

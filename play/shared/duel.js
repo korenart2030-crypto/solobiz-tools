@@ -255,6 +255,8 @@
       box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
       /* 2026-12-22 — 열람권 0장이면 다음 할 일 한 단계 카드 먼저 */
       try { if (tks < 1 && KP.nyang.funnelCard) box.appendChild(KP.nyang.funnelCard()); } catch (eFC2) {}
+      /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA — 티켓 0장이면 funnelCard 안에 이미 포함, tks>=1 일 때만 단독 */
+      try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircA = KPInstallReward.cta('game'); if (ircA) box.appendChild(ircA); } } catch (eIRA) {}
       var row = KP.h('div', { class: 'roommodal__btns' });
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
@@ -273,9 +275,17 @@
         setTimeout(function () { location.href = booksUrl(gameId); }, 350);
       } }, KP.t('allInBooks'));
       row.appendChild(goBooks);
-      /* ③ ✨ 월 구독 — 전 사이트 무광고 + 책 무제한 + 실전 게임머니 무한 리필 */
+      /* ::KP_INSTALL_REWARD_20261223:: ② 친구 초대(상시 · 한도 명시) — 티켓 0장이면 funnelCard 가 ①②③ 를 모두 담당하므로 tks>=1 일 때만 */
+      if (tks >= 1) {
+        var invB = KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-allin-invite': '1', onclick: function () {
+          try { if (window.KTlLoop && KTlLoop.share) KTlLoop.share(); } catch (e0) {}
+        } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv = KTlLoop.t('shareT'); if (sv) return sv; } } catch (e) {} return '💌'; })());
+        row.appendChild(invB);
+      }
+      /* ③ ✨ 광고 없음 구독 — 어디서든 똑같은 통합 sub-modal 팝업 (없으면 구독 주소로 이동) */
       var goSub = KP.h('button', { class: 'btn btn--vip', type: 'button', 'data-allin-sub': '1', onclick: function () {
         try { KP.track && KP.track('allin_sub_click', { game_id: gameId || '' }); } catch (e) {}
+        if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
         saveReturn(gameId, stage || 0, mode || 'big');
         location.href = KP.nyang.subUrl();
       } }, KP.t('allInSubBtn'));
@@ -349,6 +359,8 @@
       panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(bal) }) }));
       /* 2026-12-22 — 패배·0냥 안내를 먼저 보여준 뒤, 바로 아래에 '다음 할 일' 한 단계 카드 (열람권 0장일 때) */
       try { if (tks < 1 && KP.nyang.funnelCard) panel.appendChild(KP.nyang.funnelCard()); } catch (eFC) {}
+      /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA (tks>=1 일 때만 단독) */
+      try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircB = KPInstallReward.cta('game'); if (ircB) panel.appendChild(ircB); } } catch (eIRB2) {}
       var btns = KP.h('div', { class: 'allinbox__btns' });
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
@@ -374,6 +386,21 @@
         setTimeout(function () { location.href = booksUrl(gameId); }, 350);
       });
       btns.appendChild(tBtn); btns.appendChild(bBtn);
+      /* ::KP_INSTALL_REWARD_20261223:: ② 친구 초대 · ③ 광고 없음 구독(통합 sub-modal) — tks>=1 일 때만 (0장이면 funnelCard 가 담당) */
+      if (tks >= 1) {
+        try {
+          var invB2 = KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-allin-invite': '1', onclick: function () {
+            try { if (window.KTlLoop && KTlLoop.share) KTlLoop.share(); } catch (e0) {}
+          } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv = KTlLoop.t('shareT'); if (sv) return sv; } } catch (e) {} return '💌'; })());
+          btns.appendChild(invB2);
+          var subB2 = KP.h('button', { class: 'btn btn--vip allinbox__btn', type: 'button', 'data-allin-sub': '1', onclick: function () {
+            try { KP.track && KP.track('allin_sub_click', { game_id: gameId || '' }); } catch (e1) {}
+            if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
+            saveReturn(gameId, stage || 0, mode || 'big'); location.href = KP.nyang.subUrl();
+          } }, KP.t('allInSubBtn'));
+          btns.appendChild(subB2);
+        } catch (eB2) {}
+      }
       panel.appendChild(btns);
       if (ctrls) box.insertBefore(panel, ctrls); else box.appendChild(panel);
       /* 찰진 '올인' 외침 + 내 쪽(아래) 배지 */

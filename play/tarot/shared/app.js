@@ -84,7 +84,7 @@
     return /(^|\.)gameok\.net$/.test(h) || /(^|\.)korenart\.kr$/.test(h);
   }
   function isAdFree() {
-    try { return lsGet('knplay_adfree_v1', '') === '1' || lsGet('korenart_adfree_v1', '') === '1'; } catch (e) { return false; }
+    try { return lsGet('knplay_adfree_v1', '') === '1' || lsGet('korenart_adfree_v1', '') === '1' || !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; }
   }
   function renderAdSlot(host) {
     if (!host || host.getAttribute('data-ad-ready') === '1') return;

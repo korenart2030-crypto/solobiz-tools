@@ -1,0 +1,102 @@
+/* ==========================================================================
+   KORENART PRESS — PDP 3-highlight page preview (2026-12-23)
+   파일: store/assets/css/pdp-highlights.css
+   링크: <link rel="stylesheet" href="../../assets/css/pdp-highlights.css?v=20261223h1">
+   목적: 표지 아래 '웹 화면' 미리보기(썸네일 클릭 시 표지가 늘었다 줄었다 하던 것)를
+        도형·그래프가 들어 있는 실제 책 3쪽(3:4 고정 비율 WebP)으로 교체.
+        · 모든 미리보기 이미지 3:4 고정 (aspect-ratio:3/4 + object-fit:cover) → 0 왜곡
+        · 높이가 절대 변하지 않음 → 0 layout shift (클릭해도 표지/img 박스 크기 불변)
+        · 클릭 = 고정 오버레이 라이트박스(스크롤/리플로우 0)에서 크게 보기
+   ========================================================================== */
+
+/* ── 표지 아래 3쪽 하이라이트 그리드 ─────────────────────────────────── */
+/* 일부 PDP 는 인라인 <style> 로 .pdone__media{display:grid;3열} 를 덮어쓴다 →
+   두 경우( flex-column / 3열 grid ) 모두에서 전체 폭으로 놓이도록 grid-column:1/-1 */
+.pdone__media > .pdone__hl{grid-column:1 / -1; width:100%}
+.pdone__hl{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+  align-items:start;
+}
+.pdone__hlbtn{
+  position:relative; display:block; width:100%; margin:0; padding:0;
+  border:1px solid var(--line,#DDE3EA); border-radius:9px;
+  background:#FCFBF7; overflow:hidden; cursor:zoom-in;
+  -webkit-tap-highlight-color:transparent;
+  aspect-ratio:3 / 4;                 /* 고정 비율 — 절대 늘거나 줄지 않는다 */
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.pdone__hlbtn:hover{border-color:#B58420; box-shadow:0 4px 14px -6px rgba(15,27,43,.35)}
+.pdone__hlbtn:focus-visible{outline:2px solid #B58420; outline-offset:2px}
+.pdone__hlbtn img{
+  display:block; width:100%; height:100%;
+  aspect-ratio:3 / 4; object-fit:cover; object-position:top center;
+  border:0; border-radius:0; background:#FCFBF7;
+  pointer-events:none;                 /* 클릭은 button 이 받는다 */
+}
+.pdone__hlno{
+  position:absolute; left:5px; bottom:5px; z-index:1;
+  padding:2px 6px; border-radius:999px;
+  background:rgba(15,27,43,.84); color:#fff;
+  font-size:10.5px; font-weight:800; letter-spacing:.02em; line-height:1.35;
+  pointer-events:none; white-space:nowrap;
+}
+/* 썸네일 아래/위 캡션은 두지 않는다 — 3쪽이 한 줄에 또렷이 보이게(모바일 390px) */
+.pdone__hlcap{display:none}
+
+/* 데스크톱: .pdone__media 는 flex-column(표지 + 그리드) — 폭 280~360px 에서 3열 */
+@media (min-width:880px){
+  .pdone__media>.pdone__hl{margin-top:0}
+  .pdone__hlbtn{border-radius:8px}
+}
+/* 모바일(≤879px): .pdone__media 는 3열 grid + 표지는 grid-column:1/-1(가운데)
+   → 하이라이트 그리드는 전체 폭 3열 한 줄로 (기존 height:52px 썸네일 규칙 덮어씀) */
+@media (max-width:879px){
+  .pdone__media>.pdone__hl{grid-column:1 / -1; width:100%; gap:6px}
+  .pdone__media>.pdone__hl .pdone__hlbtn{border-radius:8px}
+  .pdone__hlno{font-size:9.5px; padding:1px 5px; left:4px; bottom:4px}
+}
+
+/* ── 라이트박스 (JS 가 body 끝에 1개 생성) ───────────────────────────── */
+.kp-hlbox{
+  position:fixed; inset:0; z-index:2147482000;
+  display:none; align-items:center; justify-content:center;
+  background:rgba(6,12,20,.93);
+  padding:14px; box-sizing:border-box;
+  touch-action:pan-y pinch-zoom;     /* 핀치 확대는 브라우저 기본 허용 */
+}
+.kp-hlbox.is-open{display:flex}
+.kp-hlbox__img{
+  display:block; width:auto; height:auto;
+  max-width:min(94vw, 720px); max-height:86vh;
+  aspect-ratio:3 / 4; object-fit:contain;
+  border-radius:10px; background:#FCFBF7;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+  user-select:none; -webkit-user-drag:none;
+}
+.kp-hlbox__btn{
+  position:absolute; display:flex; align-items:center; justify-content:center;
+  width:44px; height:44px; border-radius:999px; border:1px solid rgba(255,255,255,.28);
+  background:rgba(15,27,43,.72); color:#fff; font-size:24px; line-height:1;
+  cursor:pointer; padding:0; margin:0; -webkit-tap-highlight-color:transparent;
+}
+.kp-hlbox__btn:hover{background:rgba(181,132,32,.92); border-color:#B58420}
+.kp-hlbox__btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.kp-hlbox__x{top:10px; right:10px; font-size:20px}
+.kp-hlbox__prev{left:8px; top:50%; transform:translateY(-50%); font-size:28px}
+.kp-hlbox__next{right:8px; top:50%; transform:translateY(-50%); font-size:28px}
+.kp-hlbox__cap{
+  position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+  max-width:min(92vw,720px); margin:0; padding:5px 12px; border-radius:999px;
+  background:rgba(15,27,43,.80); color:#fff;
+  font-size:12.5px; font-weight:700; line-height:1.4; text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none;
+}
+@media (max-width:520px){
+  .kp-hlbox__btn{width:38px; height:38px}
+  .kp-hlbox__prev{left:4px} .kp-hlbox__next{right:4px}
+  .kp-hlbox__cap{font-size:11.5px; bottom:8px}
+}
+html.kp-hlbox-lock, html.kp-hlbox-lock body{overflow:hidden!important}

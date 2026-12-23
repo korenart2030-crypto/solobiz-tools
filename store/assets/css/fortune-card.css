@@ -37,11 +37,11 @@ html[lang^="es"] .fc-card::before{content:"GRATIS RECOMENDADO"}
 .fc-partner-link:focus-visible{outline:2px solid #5b21b6;outline-offset:2px}
 .fc-cta{
   display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border-radius:11px;
-  background:linear-gradient(135deg,#12574A,#1B7A63);color:#FFFDF4 !important;font-weight:900;font-size:14px;line-height:1.3;
-  text-decoration:none !important;text-align:center;box-shadow:0 5px 14px -10px rgba(12,66,56,.9);
+  background:linear-gradient(135deg,#10368B,#1B4FA8);color:#FFFFFF !important;font-weight:900;font-size:14px;line-height:1.3;
+  text-decoration:none !important;text-align:center;box-shadow:0 5px 14px -10px rgba(16,54,139,.9);
 }
 .fc-cta:hover{filter:brightness(1.06)}
-.fc-cta:focus-visible{outline:2px solid #12574A;outline-offset:2px}
+.fc-cta:focus-visible{outline:2px solid #10368B;outline-offset:2px}
 
 /* 2026-12-22 — 사주·운세 광고·제휴 박스(.fc-card) 밖·바로 아래에 따로 선 독립 행동 버튼.
    AD 뱃지·주황 테두리 박스 안에 버튼을 넣지 않아 ‘광고’로 오인되지 않는다. */
@@ -50,14 +50,14 @@ html[lang^="es"] .fc-card::before{content:"GRATIS RECOMENDADO"}
 .fc-wrap--store{max-width:100%;margin:0}
 .fc-cta--outside{
   margin:10px 0 0;min-height:50px;padding:13px 14px;border-radius:13px;
-  border:2px solid #0B3A2E;background:linear-gradient(135deg,#12574A,#1B7A63);
-  color:#FFFDF4 !important;font-size:15.5px;font-weight:900;line-height:1.3;
-  box-shadow:0 10px 20px -12px rgba(12,66,56,.85);letter-spacing:-.01em;
+  border:2px solid #0A2463;background:linear-gradient(135deg,#10368B,#1B4FA8);
+  color:#FFFFFF !important;font-size:15.5px;font-weight:900;line-height:1.3;
+  box-shadow:0 10px 20px -12px rgba(16,54,139,.85);letter-spacing:-.01em;
 }
 .fc-cta--outside:hover{filter:brightness(1.07)}
-.fc-cta--outside:focus-visible{outline:3px solid #12574A;outline-offset:2px}
+.fc-cta--outside:focus-visible{outline:3px solid #10368B;outline-offset:2px}
 body.dark .fc-cta--outside,[data-theme="dark"] .fc-cta--outside{
-  background:linear-gradient(135deg,#1E7A65,#2A9C80);color:#06110E !important;border-color:#7CE0C4;
+  background:linear-gradient(135deg,#1B4FA8,#2A62C9);color:#FFFFFF !important;border-color:#8FB4FF;
   box-shadow:0 10px 20px -12px rgba(0,0,0,.9);
 }
 
@@ -78,7 +78,7 @@ body.dark .fc-partner-link,[data-theme="dark"] .fc-partner-link,.fc-card--dark .
 body.dark .fc-partner-link:hover,body.dark .fc-partner-link:focus,[data-theme="dark"] .fc-partner-link:hover,[data-theme="dark"] .fc-partner-link:focus,.fc-card--dark .fc-partner-link:hover,.fc-card--dark .fc-partner-link:focus{color:#fff3c4 !important;background:#4a351f}
 body.dark .fc-partner-link:focus-visible,[data-theme="dark"] .fc-partner-link:focus-visible,.fc-card--dark .fc-partner-link:focus-visible{outline:2px solid #fcd34d;outline-offset:2px}
 body.dark .fc-cta,[data-theme="dark"] .fc-cta,.fc-card--dark .fc-cta{
-  background:linear-gradient(135deg,#1E7A65,#2A9C80);color:#06110E !important;
+  background:linear-gradient(135deg,#1B4FA8,#2A62C9);color:#FFFFFF !important;
 }
 
 /* 스토어 메인·상세 하단 카드 1칸 */

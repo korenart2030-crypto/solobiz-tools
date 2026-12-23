@@ -40,6 +40,560 @@
   }
   var LANG = detectLang();
 
+  /* ===== ::KP_INSTALL_REWARD_20261223:: 24시간 광고 없음 체험 — 유료 구독(ad_free)과 완전히 분리된 전용 저장소 =====
+     · 키 korenart_adfree_trial_v1 = {until:ms, at:ms, src}
+       유료 구독 키(korenart_adfree_v1 · knplay_adfree_v1 · member.ad_free / ad_free_until)는 절대 읽거나 쓰지 않는다.
+     · 화면에는 html/body.kp-adfree-trial 클래스 + 단일 CSS 숨김만 적용한다 (광고·제휴·미션 DOM 노드를 지우지 않는다).
+     · 만료: 로드 · visibilitychange · focus · pageshow + 종료 시각에 맞춘 setTimeout
+             → 즉시 클래스 제거 + 키 삭제 → 이 세션에서 켜져 있었다면 1회 새로고침으로 정상 화면 100% 복원. */
+  var KP_TRIAL_KEY = 'korenart_adfree_trial_v1';
+  var KP_TRIAL_CLS = 'kp-adfree-trial';
+  window.KPAdTrial = (function () {
+    var KEY = KP_TRIAL_KEY, CLS = KP_TRIAL_CLS, RELOAD_KEY = 'korenart_adfree_trial_reload_v1';
+    var DAY = 24 * 60 * 60 * 1000;
+    var timer = null, bound = false, wasOn = false, pendingReload = false;
+    function now() { return Date.now(); }
+    function read() {
+      try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return (o && typeof o === 'object') ? o : null; } catch (e) { return null; }
+    }
+    function endAt() {
+      var o = read(); if (!o) return 0;
+      var u = Number(o.until) || 0, a = Number(o.at) || 0;
+      if (!(u > 0)) return 0;
+      if (a > 0 && a + DAY < u) u = a + DAY;      /* 시계를 되돌려도 체험이 24시간을 넘기지 못한다 */
+      return u;
+    }
+    function until() { return endAt(); }
+    function left() { var r = endAt() - now(); return r > 0 ? r : 0; }
+    function active() { return endAt() > now(); }
+    function apply() {
+      var on = active();
+      if (on) wasOn = true;
+      try { if (document.documentElement) document.documentElement.classList.toggle(CLS, on); } catch (e) {}
+      try { if (document.body) document.body.classList.toggle(CLS, on); } catch (e2) {}
+      return on;
+    }
+    function set(ms, src) {
+      var u = Number(ms) || 0;
+      if (!(u > now())) return 0;
+      if (u > endAt()) {
+        try { localStorage.setItem(KEY, JSON.stringify({ until: u, at: now(), src: src || 'pwa_install' })); } catch (e) {}
+      }
+      apply(); watch();
+      return endAt();
+    }
+    function clear() { try { localStorage.removeItem(KEY); } catch (e) {} apply(); }
+    function reloadOnce() {
+      var last = 0; try { last = parseInt(sessionStorage.getItem(RELOAD_KEY) || '0', 10) || 0; } catch (e) {}
+      if (now() - last < 15000) return;           /* 새로고침 루프 방지 */
+      try { sessionStorage.setItem(RELOAD_KEY, String(now())); } catch (e2) {}
+      pendingReload = false;
+      try { location.reload(); } catch (e3) {}
+    }
+    function expire() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (read()) clear();                        /* 만료 즉시: 클래스 제거 + 키 삭제 */
+      try { document.dispatchEvent(new CustomEvent('kp:adfree-trial-end')); } catch (e) {}
+      if (!wasOn) return;                         /* 처음부터 정상 모드였으면 새로고침 불필요 */
+      wasOn = false;
+      if (document.visibilityState === 'hidden') { pendingReload = true; return; }
+      reloadOnce();
+    }
+    function schedule() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      var r = left();
+      if (r <= 0) { expire(); return; }
+      timer = setTimeout(function () { timer = null; check(); }, Math.min(r + 40, 2147483000));
+    }
+    function check() {
+      if (!read()) { apply(); return; }
+      if (active()) { apply(); schedule(); return; }
+      expire();
+    }
+    function onBack() {
+      if (document.visibilityState === 'hidden') return;
+      if (pendingReload) { reloadOnce(); return; }
+      check();
+    }
+    function watch() {
+      if (!bound) {
+        bound = true;
+        try { document.addEventListener('visibilitychange', onBack); } catch (e) {}
+        try { window.addEventListener('focus', onBack); } catch (e1) {}
+        try { window.addEventListener('pageshow', function () { check(); }); } catch (e2) {}
+        try { window.addEventListener('storage', function (ev) { if (ev && ev.key === KEY) check(); }); } catch (e3) {}
+      }
+      schedule();
+    }
+    try {
+      apply(); watch();
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply(); });
+    } catch (e0) {}
+    return { KEY: KEY, CLS: CLS, active: active, until: until, left: left, set: set, clear: clear, apply: apply, check: check };
+  })();
+
+  /* 24시간 체험 동안 한 줄로 숨기는 대상 (Store · Readers · GAMEOK · Fortune · Tarot · Brain · Benefit · Talk 공통) */
+  var KP_TRIAL_HIDE = [
+    '[data-mz-ad]', '.mz-ad', '.mz-adslot', '.mz-topstrip', '[data-mz-top]', '[data-mz-preview-ad]', '[data-mz-free-ad]', '.mz-freead', '.mz-midblock', '.mz-trialnote',
+    '.ad-slot', '.ad-box', '.adbox', '.adsbygoogle', '.adlbl', '.ad-label', '.ad-ph', '.ad-slot-inner', '[data-kp-ad]',
+    '[data-mz-aff]', '.mz-aff', '.mz-affwrap', '[data-mz-affwrap]', '.mz-partner', '[data-mz-partner]',
+    '.affbox', '.affslot', '.playaff', '#gv-playaff', '.affiliate-card', '[data-affiliate]', '.partner-sec', '[data-partner]',
+    '[id^="sec-partner"]', '[id^="aff-card"]', '[id^="aff-cta"]', '.cj-card', '.counselor-cta', '#counselor-all', '#partner-counselor-slot', '.p-svc', 'a[href="#sec-partner"]',
+    '[data-fortune-card]', '.fc-wrap', '.fc-card',
+    '[data-mz-pickle]', '.mz-pickle', '.mz-pickle-slot', '[data-mz-pickle-aux]', '[data-mz-pickle-link]', '[data-mz-global-ai]', '.mz-gate__pickleaux', '.mz-gate__pickle',
+    '#km-hero-form', '[data-km-hero-form]', '.km-signup-hero', '#km-banner', '.km-banner', '[data-km-banner]', '#km-ai-mission', '#km-share-end', '.km-inline-share',
+    '#km-refwelcome', '.km-refwelcome', '#km-uxhub', '.km-uxhub', '#km-credit-banner', '.km-tagbox'
+  ];
+  function kpTrialCss() {
+    if (document.getElementById('kp-trial-css')) return;
+    try {
+      var rules = [], i;
+      for (i = 0; i < KP_TRIAL_HIDE.length; i++) rules.push('html.kp-adfree-trial ' + KP_TRIAL_HIDE[i]);
+      var st = document.createElement('style');
+      st.id = 'kp-trial-css';
+      st.textContent = rules.join(',') + '{display:none !important}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  try { kpTrialCss(); } catch (eT0) {}
+
+  /* ===== ::KP_INSTALL_REWARD_20261223:: 바탕화면(PWA) 추가 1회 보상 3종 + 부족 모달 CTA =====
+     · 보상: 무료 열람권 +3장 · 게임머니 +3000단위(ko "3,000만 냥" …) · 24시간 광고 없음 체험
+     · 1회 한정: localStorage(knplay_install_reward_v1.claimed) + 로그인 회원은 Worker D1(members.install_reward_at) 계정 1회 가드
+     · 이미 설치 앱(standalone) · 앱 모드 · 유료 VIP · 이미 받음 → CTA 자동 숨김 */
+  window.KPInstallReward = (function () {
+    var K_REWARD = 'knplay_install_reward_v1';
+    var K_DEVICE = 'korenart_device_id_v1';
+    var K_MEMBER = 'korenart_member_v1';
+    var API = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
+    var TICKETS = 3, NYANG = 3000, DAY = 86400000;
+    var IR = {
+      ko: {
+        ctaTitle: '📲 바탕화면에 추가하면 바로 드려요',
+        ctaBtn: '📲 바탕화면에 추가하고 3가지 받기',
+        l1: '🎫 무료 열람권 +{N}장', l2: '🪙 게임머니 +{M}', l3: '🚫 24시간 광고 없음',
+        guideTitle: '📲 바탕화면에 추가하는 방법 (2단계)',
+        g1: '① 브라우저 메뉴(⋮)를 누르세요', g2: '② ‘홈 화면에 추가’를 누르면 끝!',
+        g1i: '① 화면 맨 아래 가운데 □↑(공유) 버튼을 누르세요', g2i: '② 목록에서 ‘홈 화면에 추가’를 누르면 끝!',
+        goChrome: '🌐 크롬으로 열어 바로 설치하기',
+        gDone: '✅ 추가했어요 — 보상 받기', later: '나중에', close: '닫기',
+        okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 광고 없음',
+        rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
+        rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
+        rwNote: '🚫 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. (유료 구독과는 별개예요)',
+        alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인'
+      },
+      en: {
+        ctaTitle: '📲 Add to your home screen — get all three right now',
+        ctaBtn: '📲 Add to Home Screen & claim 3 rewards',
+        l1: '🎫 {N} free book passes', l2: '🪙 Game money +{M}', l3: '🚫 24h ad-free',
+        guideTitle: '📲 How to add to your home screen (2 steps)',
+        g1: '① Tap the browser menu (⋮)', g2: '② Tap “Add to Home screen” — done!',
+        g1i: '① Tap □↑ (Share) at the bottom center', g2i: '② Tap “Add to Home Screen” — done!',
+        goChrome: '🌐 Open in Chrome to install now',
+        gDone: '✅ I added it — claim reward', later: 'Later', close: 'Close',
+        okToast: '🎁 Home screen reward unlocked! 🎫 +{N} free book passes · 🪙 +{M} · 🚫 24h ad-free',
+        rwTitle: '🎁 Your home screen reward has arrived!',
+        rwSub: 'All three benefits are active right now.',
+        rwNote: '🚫 The ad-free period ends automatically 24 hours from now (separate from a paid subscription).',
+        alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK'
+      },
+      ja: {
+        ctaTitle: '📲 ホーム画面に追加すると3つをもらえます',
+        ctaBtn: '📲 ホーム画面に追加して3つ受け取る',
+        l1: '🎫 無料閲覧券 +{N}枚', l2: '🪙 ゲームマネー +{M}', l3: '🚫 24時間広告なし',
+        guideTitle: '📲 ホーム画面に追加する方法（2ステップ）',
+        g1: '① ブラウザのメニュー(⋮)を押します', g2: '②「ホーム画面に追加」を押せば完了！',
+        g1i: '① 画面のいちばん下、中央の □↑（共有）を押します', g2i: '② 一覧から「ホーム画面に追加」を押せば完了！',
+        goChrome: '🌐 Chromeで開いてすぐインストール',
+        gDone: '✅ 追加しました — 報酬を受け取る', later: 'あとで', close: '閉じる',
+        okToast: '🎁 ホーム画面追加の特典が届きました！🎫 無料閲覧券 +{N}枚 · 🪙 +{M} · 🚫 24時間広告なし',
+        rwTitle: '🎁 ホーム画面追加の特典が届きました！',
+        rwSub: '3つの特典が今すぐ適用されました。',
+        rwNote: '🚫 広告なしは今から24時間後に自動で終了します（有料サブスクとは別です）。',
+        alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK'
+      },
+      zh: {
+        ctaTitle: '📲 加到主畫面，馬上送 3 項獎勵',
+        ctaBtn: '📲 加到主畫面並領取 3 項獎勵',
+        l1: '🎫 免費閱覽券 +{N} 張', l2: '🪙 遊戲金幣 +{M}', l3: '🚫 24 小時無廣告',
+        guideTitle: '📲 如何加到主畫面（2 步驟）',
+        g1: '① 點瀏覽器選單 (⋮)', g2: '② 點「加入主畫面」即完成！',
+        g1i: '① 點螢幕最下方中間的 □↑（分享）', g2i: '② 在選單中點「加入主畫面」即完成！',
+        goChrome: '🌐 用 Chrome 開啟立即安裝',
+        gDone: '✅ 已加入 — 領取獎勵', later: '稍後', close: '關閉',
+        okToast: '🎁 主畫面獎勵已解鎖！🎫 免費閱覽券 +{N} 張 · 🪙 +{M} · 🚫 24 小時無廣告',
+        rwTitle: '🎁 主畫面獎勵已送達！',
+        rwSub: '三項好禮已立即生效。',
+        rwNote: '🚫 無廣告將在 24 小時後自動結束（與付費訂閱無關）。',
+        alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定'
+      },
+      de: {
+        ctaTitle: '📲 Zum Startbildschirm hinzufügen – sofort 3 Prämien',
+        ctaBtn: '📲 Zum Startbildschirm hinzufügen & 3 Prämien holen',
+        l1: '🎫 {N} Gratis-Lesepässe', l2: '🪙 Spielgeld +{M}', l3: '🚫 24 Std. werbefrei',
+        guideTitle: '📲 So fügst du zum Startbildschirm hinzu (2 Schritte)',
+        g1: '① Menü (⋮) des Browsers antippen', g2: '② „Zum Startbildschirm hinzufügen“ antippen – fertig!',
+        g1i: '① Unten in der Mitte auf □↑ (Teilen) tippen', g2i: '② In der Liste „Zum Startbildschirm hinzufügen“ tippen – fertig!',
+        goChrome: '🌐 In Chrome öffnen und sofort installieren',
+        gDone: '✅ Hinzugefügt — Prämie holen', later: 'Später', close: 'Schließen',
+        okToast: '🎁 Startbildschirm-Prämie freigeschaltet! 🎫 +{N} Gratis-Lesepässe · 🪙 +{M} · 🚫 24 Std. werbefrei',
+        rwTitle: '🎁 Deine Startbildschirm-Prämie ist da!',
+        rwSub: 'Alle drei Vorteile sind sofort aktiv.',
+        rwNote: '🚫 Werbefrei endet automatisch nach 24 Stunden (unabhängig vom Abo).',
+        alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK'
+      },
+      fr: {
+        ctaTitle: '📲 Ajoutez à l’écran d’accueil — 3 récompenses tout de suite',
+        ctaBtn: '📲 Ajouter à l’écran d’accueil et recevoir les 3',
+        l1: '🎫 {N} passes de lecture offerts', l2: '🪙 Monnaie de jeu +{M}', l3: '🚫 24 h sans pub',
+        guideTitle: '📲 Comment ajouter à l’écran d’accueil (2 étapes)',
+        g1: '① Touchez le menu (⋮) du navigateur', g2: '② Touchez « Sur l’écran d’accueil » — terminé !',
+        g1i: '① Touchez □↑ (Partager) en bas au centre', g2i: '② Touchez « Sur l’écran d’accueil » — terminé !',
+        goChrome: '🌐 Ouvrir dans Chrome pour installer',
+        gDone: '✅ C’est ajouté — réclamer', later: 'Plus tard', close: 'Fermer',
+        okToast: '🎁 Récompense écran d’accueil débloquée ! 🎫 +{N} passes de lecture · 🪙 +{M} · 🚫 24 h sans pub',
+        rwTitle: '🎁 Votre récompense écran d’accueil est arrivée !',
+        rwSub: 'Les trois avantages sont actifs tout de suite.',
+        rwNote: '🚫 La période sans pub se termine automatiquement après 24 h (indépendante de l’abonnement).',
+        alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK'
+      },
+      es: {
+        ctaTitle: '📲 Añádelo a tu pantalla de inicio y llévate las 3',
+        ctaBtn: '📲 Añadir a pantalla de inicio y recibir las 3',
+        l1: '🎫 {N} pases de lectura gratis', l2: '🪙 Moneda de juego +{M}', l3: '🚫 24 h sin anuncios',
+        guideTitle: '📲 Cómo añadir a la pantalla de inicio (2 pasos)',
+        g1: '① Toca el menú (⋮) del navegador', g2: '② Toca «Añadir a pantalla de inicio» — ¡listo!',
+        g1i: '① Toca □↑ (Compartir) en el centro de abajo', g2i: '② Toca «Añadir a pantalla de inicio» — ¡listo!',
+        goChrome: '🌐 Abrir en Chrome e instalar ya',
+        gDone: '✅ Ya lo añadí — recibir premio', later: 'Más tarde', close: 'Cerrar',
+        okToast: '🎁 ¡Recompensa de pantalla de inicio desbloqueada! 🎫 +{N} pases de lectura · 🪙 +{M} · 🚫 24 h sin anuncios',
+        rwTitle: '🎁 ¡Tu recompensa de pantalla de inicio ha llegado!',
+        rwSub: 'Las tres ventajas ya están activas.',
+        rwNote: '🚫 El periodo sin anuncios termina automáticamente en 24 h (independiente de la suscripción).',
+        alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK'
+      }
+    };
+    function L() { return IR[LANG] || IR.ko; }
+    function jget(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    function claimed() { var o = jget(K_REWARD); return !!(o && o.claimed); }
+    function memberDone() {
+      var m = jget(K_MEMBER);
+      return !!(m && (m.install_rewarded === true || m.install_reward_at));
+    }
+    function standalone() {
+      try {
+        var mq = window.matchMedia;
+        if (mq) {
+          if (mq('(display-mode: standalone)').matches) return true;
+          if (mq('(display-mode: fullscreen)').matches) return true;
+          if (mq('(display-mode: minimal-ui)').matches) return true;
+          if (mq('(display-mode: window-controls-overlay)').matches) return true;
+        }
+      } catch (e) {}
+      try { if (navigator.standalone === true) return true; } catch (e2) {}
+      return false;
+    }
+    function appMode() {
+      try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
+      try { if (/(?:[?&])app=1(?:&|$)/.test(location.search || '')) return true; } catch (e2) {}
+      return false;
+    }
+    function eligible() {
+      if (claimed() || memberDone()) return false;
+      if (standalone() || appMode()) return false;
+      try { if (isVip()) return false; } catch (e) {}
+      return true;
+    }
+    function device() {
+      var v = ''; try { v = localStorage.getItem(K_DEVICE) || ''; } catch (e) {}
+      if (!v) {
+        v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+        try { localStorage.setItem(K_DEVICE, v); } catch (e2) {}
+      }
+      return v;
+    }
+    function token() {
+      try { var t = localStorage.getItem('korenart_member_token_v1') || localStorage.getItem('knplay_token_v1') || ''; if (t) return t; } catch (e) {}
+      try { if (window.KP && KP.gate && KP.gate.token) return KP.gate.token() || ''; } catch (e2) {}
+      return '';
+    }
+    /* 게임머니 표기 — nyang.js CUR 과 같은 공식 (내부 단위 1 = 1만 냥) */
+    function nyangFmt(v) {
+      try { if (window.KP && KP.nyang && KP.nyang.fmt) return KP.nyang.fmt(v); } catch (e) {}
+      try {
+        if (LANG === 'ko') return v.toLocaleString('en-US') + '만 냥';
+        if (LANG === 'en') return (Math.round(v / 100 * 100) / 100) + 'M Coins';
+        if (LANG === 'ja') return v.toLocaleString('en-US') + '万両';
+        if (LANG === 'zh') return v.toLocaleString('en-US') + '萬金幣';
+        var c = v * 10000;
+        if (c >= 1000000) {
+          if (LANG === 'de') return (Math.round(c / 10000) / 100).toLocaleString('de-DE') + ' Mio. Münzen';
+          if (LANG === 'fr') return (Math.round(c / 10000) / 100).toLocaleString('fr-FR') + ' M Pièces';
+          if (LANG === 'es') return (Math.round(c / 10000) / 100).toLocaleString('es-ES') + ' M Monedas';
+        }
+        return String(c);
+      } catch (e2) { return String(v); }
+    }
+    function fill(s) { return String(s == null ? '' : s).replace(/\{N\}/g, String(TICKETS)).replace(/\{M\}/g, nyangFmt(NYANG)); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+    var promptEv = null;
+    try { window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e0) {} promptEv = e; }); } catch (e) {}
+    try { window.addEventListener('appinstalled', function () { promptEv = null; grant('install'); }); } catch (e1) {}
+
+    function nyangAdd(units) {
+      try { if (window.KP && KP.nyang && KP.nyang.add && KP.nyang.ensure) { KP.nyang.ensure(); KP.nyang.add(units); try { KP.nyang.refresh(); } catch (e) {} return; } } catch (e0) {}
+      try {
+        var o = JSON.parse(localStorage.getItem('knplay_nyang_v2') || 'null');
+        if (!o || typeof o !== 'object') o = { bal: 0, init: false, v: 2 };
+        o.init = true; o.v = 2; o.at = Date.now();
+        o.bal = Math.max(0, Math.round((Number(o.bal) || 0) + units));
+        localStorage.setItem('knplay_nyang_v2', JSON.stringify(o));
+      } catch (e1) {}
+    }
+
+    function cta(kind) {
+      if (!eligible()) return null;
+      var T = L();
+      var box = el('div', 'kp-ircta');
+      box.setAttribute('data-kp-ircta', kind || 'book');
+      box.setAttribute('role', 'note');
+      box.appendChild(el('b', 'kp-ircta__h', T.ctaTitle));
+      var ul = el('ul', 'kp-ircta__l');
+      [T.l1, T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-ircta__i', fill(s))); });
+      box.appendChild(ul);
+      var b = el('button', 'kp-ircta__btn', T.ctaBtn); b.type = 'button'; b.setAttribute('data-kp-ircta-btn', '1');
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); start(kind || 'book'); });
+      box.appendChild(b);
+      return box;
+    }
+
+    var guideEl = null, rwEl = null;
+    function closeGuide() { if (guideEl && guideEl.parentNode) guideEl.parentNode.removeChild(guideEl); guideEl = null; }
+    function closeReward() { if (rwEl && rwEl.parentNode) rwEl.parentNode.removeChild(rwEl); rwEl = null; }
+
+    function openGuide(kind) {
+      closeGuide();
+      var T = L();
+      var ua = navigator.userAgent || '';
+      var isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroidInApp = /android/i.test(ua) && /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
+      var back = el('div', 'kp-irguide-back'); back.id = 'kp-irguide';
+      back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true');
+      back.addEventListener('click', function (ev) { if (ev.target === back) closeGuide(); });
+      var box = el('div', 'kp-irguide');
+      var x = el('button', 'kp-irguide__x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.close);
+      x.addEventListener('click', closeGuide); box.appendChild(x);
+      box.appendChild(el('h3', 'kp-irguide__h', T.guideTitle));
+      var ol = el('ol', 'kp-irguide__steps');
+      var li1 = el('li', 'kp-irguide__s'); li1.appendChild(el('span', 'kp-irguide__n', '1')); li1.appendChild(el('span', 'kp-irguide__t', isIos ? T.g1i : T.g1)); ol.appendChild(li1);
+      var li2 = el('li', 'kp-irguide__s'); li2.appendChild(el('span', 'kp-irguide__n', '2')); li2.appendChild(el('span', 'kp-irguide__t', isIos ? T.g2i : T.g2)); ol.appendChild(li2);
+      box.appendChild(ol);
+      var rw = el('ul', 'kp-ircta__l');
+      [T.l1, T.l2, T.l3].forEach(function (s) { rw.appendChild(el('li', 'kp-ircta__i', fill(s))); });
+      box.appendChild(rw);
+      if (isAndroidInApp) {
+        var ib = el('a', 'kp-irguide__alt', T.goChrome);
+        ib.href = 'intent://' + location.host + location.pathname + (location.search || '') + '#Intent;scheme=https;package=com.android.chrome;end';
+        ib.setAttribute('data-kp-irguide-chrome', '1'); box.appendChild(ib);
+      }
+      var ok = el('button', 'kp-ircta__btn', T.gDone); ok.type = 'button'; ok.setAttribute('data-kp-irguide-done', '1');
+      ok.addEventListener('click', function () { closeGuide(); grant(kind); });
+      box.appendChild(ok);
+      var later = el('button', 'kp-irguide__later', T.later); later.type = 'button'; later.addEventListener('click', closeGuide); box.appendChild(later);
+      back.appendChild(box);
+      document.body.appendChild(back);
+      guideEl = back;
+      try { if (window.KP && KP.track) KP.track('install_reward_guide_open', { kind: kind || '' }); } catch (e) {}
+    }
+
+    function showReward(already) {
+      closeReward(); closeGuide();
+      var T = L();
+      var back = el('div', 'kp-irguide-back'); back.id = 'kp-irreward';
+      back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true');
+      var box = el('div', 'kp-irrw');
+      var x = el('button', 'kp-irguide__x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.close);
+      x.addEventListener('click', closeReward); box.appendChild(x);
+      box.appendChild(el('h3', 'kp-irrw__h', already ? T.alreadyTitle : T.rwTitle));
+      if (already) {
+        box.appendChild(el('p', 'kp-irrw__sub', T.alreadySub));
+      } else {
+        box.appendChild(el('p', 'kp-irrw__sub', T.rwSub));
+        var ul = el('ul', 'kp-irrw__l');
+        [T.l1, T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-irrw__i', fill(s))); });
+        box.appendChild(ul);
+        box.appendChild(el('p', 'kp-irrw__note', T.rwNote));
+      }
+      var ok = el('button', 'kp-ircta__btn', T.ok); ok.type = 'button'; ok.setAttribute('data-kp-irrw-ok', '1');
+      ok.addEventListener('click', closeReward); box.appendChild(ok);
+      back.appendChild(box);
+      document.body.appendChild(back);
+      rwEl = back;
+    }
+
+    function dropCtas() {
+      try {
+        var ns = document.querySelectorAll('[data-kp-ircta]');
+        for (var i = 0; i < ns.length; i++) if (ns[i].parentNode) ns[i].parentNode.removeChild(ns[i]);
+      } catch (e) {}
+    }
+
+    function start(kind) {
+      if (!eligible()) return;
+      var dp = promptEv || ((window.__kpDeferredPrompt && window.__kpDeferredPrompt.prompt) ? window.__kpDeferredPrompt : null);
+      if (dp) {
+        promptEv = null; try { window.__kpDeferredPrompt = null; } catch (e0) {}
+        try {
+          dp.prompt();
+          if (dp.userChoice && dp.userChoice.then) {
+            dp.userChoice.then(function (ch) { if (ch && ch.outcome === 'accepted') grant(kind); }).catch(function () {});
+          }
+          return;
+        } catch (e1) {}
+      }
+      openGuide(kind);
+    }
+
+    var granting = false;
+    function grant(source) {
+      if (claimed() || granting) return false;
+      granting = true;
+      var now = Date.now();
+      var src = source || 'game';
+      function finish(already, serverUntil) {
+        granting = false;
+        if (already) {
+          try { localStorage.setItem(K_REWARD, JSON.stringify({ v: 2, claimed: true, at: now, already: true, source: src })); } catch (e) {}
+          if (serverUntil && serverUntil > now) { try { KPAdTrial.set(serverUntil, 'pwa_install'); } catch (e2) {} }
+          try { refreshBadges(false); } catch (e3) {}
+          dropCtas();
+          showReward(true);
+          return false;
+        }
+        var until = (serverUntil && serverUntil > now) ? serverUntil : (now + DAY);
+        var rec = { v: 2, claimed: true, at: now, tickets: TICKETS, nyang: NYANG, adfree_until: until, source: src };
+        try { localStorage.setItem(K_REWARD, JSON.stringify(rec)); } catch (e) {}
+        try { add(TICKETS, 'install'); } catch (e4) {}
+        try { nyangAdd(NYANG); } catch (e5) {}
+        try { KPAdTrial.set(until, 'pwa_install'); } catch (e6) {}
+        try { if (window.KP && KP.track) KP.track('install_reward_granted', { tickets: TICKETS, nyang: NYANG, adfree_until: until, source: src }); } catch (e7) {}
+        try { if (window.KP && KP.toast) KP.toast(fill(L().okToast)); } catch (e8) {}
+        try { refreshBadges(true); } catch (e9) {}
+        try { if (window.KP && KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e10) {}
+        try { if (window.KP && KP.refreshKeepBar) KP.refreshKeepBar(); } catch (e11) {}
+        dropCtas();
+        showReward(false);
+        return true;
+      }
+      var tk = token();
+      if (tk) {
+        var body = JSON.stringify({ action: 'install_reward', token: tk, device: device(), lang: LANG });
+        var done = false;
+        function go(already, su) { if (done) return; done = true; finish(already, su); }
+        try {
+          var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          if (ctrl) setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4500);
+          fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, signal: ctrl ? ctrl.signal : undefined })
+            .then(function (r) { return r.text(); })
+            .then(function (txt) {
+              var j = null; try { j = JSON.parse(txt); } catch (e) {}
+              if (j && j.ok === true && j.data) {
+                var su = Date.parse(j.data.trial_adfree_until || '') || 0;
+                go(!!j.data.already, su);
+              } else { go(false, 0); }
+            }).catch(function () { go(false, 0); });
+        } catch (eF) { go(false, 0); }
+        return true;
+      }
+      return finish(false, 0);
+    }
+
+    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
+  })();
+
+  /* 로그인 회원 동기화 — 서버가 내려준 adfree_trial_until(체험 전용)만 체험 타이머에 반영한다. ad_free(유료)는 절대 건드리지 않는다. */
+  function kpTrialFromMember() {
+    try {
+      var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
+      if (!m) return;
+      var u = Date.parse(m.adfree_trial_until || '') || 0;
+      if (u > Date.now()) window.KPAdTrial.set(u, 'server');
+    } catch (e) {}
+  }
+  try {
+    kpTrialFromMember();
+    document.addEventListener('km:member', kpTrialFromMember);
+    window.addEventListener('storage', function (ev) { if (ev && (ev.key === 'korenart_member_v1' || ev.key === 'korenart_member_token_v1')) kpTrialFromMember(); });
+  } catch (eTM) {}
+
+  /* CTA · 가이드 · 보상 카드 스타일 — KORENART 오렌지(#EA580C) 미션 스타일 */
+  var KP_IR_CSS = '' +
+    '.kp-ircta{margin:10px 0 4px;padding:11px 12px;border-radius:14px;border:2px solid #EA580C;background:linear-gradient(180deg,#FFF7F0,#FFE7D4);color:#7C2D12;font-family:inherit;box-sizing:border-box;text-align:center}' +
+    '.kp-ircta__h{display:block;font-size:14.5px;font-weight:900;line-height:1.35;color:#9A3412;word-break:keep-all}' +
+    '.kp-ircta__l{list-style:none;margin:7px 0 9px;padding:0;display:grid;gap:5px}' +
+    '.kp-ircta__i{background:#fff;border:1.5px solid #FDBA74;border-radius:10px;padding:7px 9px;font-size:13.5px;font-weight:900;color:#7C2D12;line-height:1.3}' +
+    '.kp-ircta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 12px;border:none;border-radius:12px;background:#EA580C;color:#fff;font-family:inherit;font-weight:900;font-size:15.5px;line-height:1.25;cursor:pointer;box-shadow:0 3px 0 #9A3412}' +
+    '.kp-ircta__btn:active{transform:translateY(1px);box-shadow:0 2px 0 #9A3412}' +
+    '.kp-irguide-back{position:fixed;inset:0;z-index:100400;background:rgba(12,10,8,.6);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}' +
+    '.kp-irguide,.kp-irrw{position:relative;width:100%;max-width:400px;max-height:88vh;overflow:auto;background:#FFFDF8;border:2px solid #EA580C;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);color:#2B1405;font-family:inherit;text-align:center;box-sizing:border-box}' +
+    '.kp-irguide__x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1.5px solid #E7C9B0;background:#fff;font-size:16px;font-weight:900;cursor:pointer;line-height:1;color:#7C2D12}' +
+    '.kp-irguide__h,.kp-irrw__h{margin:0 26px 8px 0;font-size:18px;font-weight:900;line-height:1.35;color:#9A3412;text-align:left;word-break:keep-all}' +
+    '.kp-irguide__steps{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px;text-align:left}' +
+    '.kp-irguide__s{display:flex;align-items:flex-start;gap:9px;background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px 11px}' +
+    '.kp-irguide__n{flex:none;width:26px;height:26px;border-radius:50%;background:#EA580C;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}' +
+    '.kp-irguide__t{font-size:14.5px;font-weight:800;line-height:1.45;color:#3B1A06;word-break:keep-all}' +
+    '.kp-irguide__alt{display:block;margin:4px 0 8px;font-size:13.5px;font-weight:900;color:#C2410C;text-decoration:underline}' +
+    '.kp-irguide__later{display:block;width:100%;margin-top:8px;min-height:40px;border:1.5px solid #E7C9B0;border-radius:10px;background:#fff;color:#7C5A3C;font-weight:900;font-size:13.5px;cursor:pointer}' +
+    '.kp-irrw__sub{margin:0 0 10px;font-size:13.5px;font-weight:700;line-height:1.5;color:#5B3A22;text-align:left}' +
+    '.kp-irrw__l{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}' +
+    '.kp-irrw__i{background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px;font-size:15px;font-weight:900;color:#7C2D12}' +
+    '.kp-irrw__note{margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.45;color:#7C5A3C;text-align:left}' +
+    /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널(① 1회성 미션 → ② 친구 초대 → ③ 구독) 스텝 헤더 */
+    '.nyfunnel__step{font-size:13.5px;font-weight:900;color:#9A3412;background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:10px;padding:6px 9px;line-height:1.35;margin-top:2px;word-break:keep-all}' +
+    '.ktl-step{margin-top:4px}';
+
+  /* ===== ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 공용 도우미 =====
+     · 어디서든 "마지막 단계 = 어디서든 똑같은 통합 구독 팝업(sub-modal)" 으로 연결한다.
+       (KORENART_SUB_MODAL.open() → sub_monthly.webp / sub_annual.webp · 7개국 혜택 팝업과 동일한 그 팝업)
+     · sub-modal 스크립트가 없는 페이지(brain · fortune · talk)에서는 같은 주소로 이동한다. */
+  function kpSubModalOpen() {
+    try {
+      if (window.KORENART_SUB_MODAL && typeof window.KORENART_SUB_MODAL.open === 'function') { window.KORENART_SUB_MODAL.open(); return true; }
+    } catch (e) {}
+    return false;
+  }
+  function kpSubUrl() {
+    try { if (window.KP && KP.nyang && KP.nyang.subUrl) return KP.nyang.subUrl(); } catch (e) {}
+    try { if (window.KORENART_SUBSCRIBE_URL) return window.KORENART_SUBSCRIBE_URL; } catch (e1) {}
+    return 'https://korenart.kr/store/' + (LANG === 'ko' ? 'ko' : LANG) + '/?subscribe=1';
+  }
+  window.KPSub = { open: kpSubModalOpen, url: kpSubUrl };
+
+  /* 1회성 미션이 완료되면 열린 모달에서도 즉시 그 줄을 지운다(이메일 · AI 미션 · PWA 바탕화면 추가) */
+  function kpRowOf(el) { try { return (el.closest && el.closest('.ktl-row')) || el; } catch (e) { return el; } }
+  function kpTicketFunnelSync(root) {
+    if (!root) return;
+    var iv = setInterval(function () {
+      try {
+        if (!document.body.contains(root)) { clearInterval(iv); return; }
+        var logged = isLoggedIn(), mission = missionDone();
+        if (logged) { var e = root.querySelector('[data-kp-m="email"]'); if (e) { var er = kpRowOf(e); if (er.parentNode) er.parentNode.removeChild(er); } }
+        if (mission) { var a = root.querySelector('[data-kp-m="ai"]'); if (a) { var ar = kpRowOf(a); if (ar.parentNode) ar.parentNode.removeChild(ar); } }
+        var ins = root.querySelector('[data-kp-m="install"]');
+        if (ins) { var ok = false; try { ok = !!(window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()); } catch (e0) {} if (!ok && ins.parentNode) ins.parentNode.removeChild(ins); }
+        var s1 = root.querySelector('[data-kp-step="1"]');
+        if (s1) {
+          var left = s1.querySelectorAll('[data-kp-m]').length;
+          var head = s1.querySelector('[data-kp-step1-head]');
+          if (head) head.style.display = left ? '' : 'none';
+          if (!left) { s1.style.display = 'none'; try { s1.setAttribute('data-kp-step-done', '1'); } catch (e2) {} }
+        }
+      } catch (e) {}
+    }, 900);
+  }
+
   /* ---------- 7개국 문구 ---------- */
   var TX = {
     ko: {
@@ -47,7 +601,7 @@
       modalTitle: '🎫 무료 열람권', modalCount: '지금 {N}장 보유',
       def: '무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓. (무광고는 단권 구매·구독 전용)',
       exchange: '🎫 1장 → 게임머니 교환', exchangeNote: '열람권 1장 = 게임머니 1,000 ({U})', exchangeOk: '🎫 열람권 1장 → 게임머니 +{U} 충전 완료!', exchangeNone: '교환할 열람권이 없어요. 아래 무료 받기로 1장 받으세요.',
-      earnTitle: '무료로 받기', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
+      earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: '② 친구 초대 — 상시 (전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장)', step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
       missionT: '🎁 무료 미션 20초 — +5장', missionS: '미션 한 번 하면 원하는 책 5권이 열람권으로 지급됩니다.', missionB: '🎁 미션 하러 가기',
       shareT: '💌 전하기 +1장 · 친구 가입 시 +3장', shareS: '링크 전하기는 하루 최대 2장(+1장/회) · 초대받은 친구가 이메일 등록(가입 완료)하면 +3장을 더 드려요.', shareB: '💌 내 초대 링크 복사',
       shareCap: '오늘 전하기 보상 2/2장 완료 — 내일 다시 받을 수 있어요', shareCopied: '💌 초대 링크를 복사했어요 — 친구에게 보내면 +1장!',
@@ -61,7 +615,7 @@
       modalTitle: '🎫 Free Book Pass', modalCount: 'You have {N} now',
       def: 'A free book pass keeps the ads and opens the book or webtoon all the way past the 20%·30% preview lock. (Ad-free is only for single purchases and subscriptions.)',
       exchange: '🎫 1 pass → exchange for game money', exchangeNote: '1 pass = 1,000 game money ({U})', exchangeOk: '🎫 1 pass → +{U} game money added!', exchangeNone: 'No pass to exchange. Get 1 free below.',
-      earnTitle: 'Get more free', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
+      earnTitle: 'Get more free', step1: '① Free missions — just once', step2: '② Invite friends — always (Share +1 pass · max 2 a day · +3 when a friend verifies email)', step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
       missionT: '🎁 20-second free mission — +5 passes', missionS: 'One quick mission adds 5 passes for any books you want.', missionB: '🎁 Go to mission',
       shareT: '💌 Share +1 · +3 when a friend signs up', shareS: 'Sharing your link gives +1 pass, up to 2 a day. When your invited friend completes email sign-up, you get +3 more.', shareB: '💌 Copy my invite link',
       shareCap: "Today's share reward 2/2 done — you can get it again tomorrow", shareCopied: '💌 Invite link copied — send it to a friend for +1 pass!',
@@ -75,7 +629,7 @@
       modalTitle: '🎫 無料閲覧券', modalCount: '現在 {N}枚',
       def: '無料閲覧券 = 広告はそのまま、本・ウェブトゥーンの20%・30%ロック以降を最後まで100%開くチケット。（広告なしは単冊購入・サブスク限定）',
       exchange: '🎫 1枚 → ゲームマネーに交換', exchangeNote: '閲覧券1枚 = ゲームマネー 1,000（{U}）', exchangeOk: '🎫 閲覧券1枚 → ゲームマネー +{U} チャージ完了！', exchangeNone: '交換できる閲覧券がありません。下の無料受取から1枚どうぞ。',
-      earnTitle: '無料でもらう', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
+      earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: '② 友だち招待 — いつでも（共有 +1枚 · 1日最大2枚 · 友だちがメール認証登録で +3枚）', step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
       missionT: '🎁 無料ミッション20秒 — +5枚', missionS: 'ミッション1回で好きな本5冊分の閲覧券が付与されます。', missionB: '🎁 ミッションへ',
       shareT: '💌 共有 +1枚 · 友だち登録で +3枚', shareS: 'リンク共有は1日最大2枚（1回+1枚）· 招待された友だちがメール登録（登録完了）すると+3枚。', shareB: '💌 招待リンクをコピー',
       shareCap: '本日の共有報酬 2/2枚 完了 — 明日また受け取れます', shareCopied: '💌 招待リンクをコピーしました — 友だちに送ると+1枚！',
@@ -89,7 +643,7 @@
       modalTitle: '🎫 免費閱覽券', modalCount: '目前 {N} 張',
       def: '免費閱覽券 = 廣告照常包含，可把書籍・條漫的 20%·30% 鎖定之後一路開到 100% 的票券。（無廣告僅限單冊購買・訂閱）',
       exchange: '🎫 1張 → 兌換遊戲金幣', exchangeNote: '閱覽券 1 張 = 遊戲金幣 1,000（{U}）', exchangeOk: '🎫 閱覽券 1 張 → 遊戲金幣 +{U} 已儲值！', exchangeNone: '沒有可兌換的閱覽券，請從下方免費領取 1 張。',
-      earnTitle: '免費領取', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
+      earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: '② 邀請好友 — 隨時（分享 +1 張 · 每天最多 2 張 · 好友信箱驗證註冊 +3 張）', step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
       missionT: '🎁 免費任務 20 秒 — +5 張', missionS: '完成一次任務，立刻贈送可看 5 本書的閱覽券。', missionB: '🎁 前往任務',
       shareT: '💌 分享 +1 張 · 好友註冊 +3 張', shareS: '分享連結每天最多 2 張（每次 +1 張）· 受邀好友完成信箱註冊（註冊完成）再送 +3 張。', shareB: '💌 複製我的邀請連結',
       shareCap: '今日分享獎勵 2/2 張已完成 — 明天可再領', shareCopied: '💌 已複製邀請連結 — 傳給好友 +1 張！',
@@ -103,7 +657,7 @@
       modalTitle: '🎫 Gratis-Lesepass', modalCount: 'Jetzt {N}',
       def: 'Ein Gratis-Lesepass behält die Werbung und öffnet Buch oder Webtoon über die 20 %·30 %-Sperre hinaus bis zum Ende. (Werbefrei gilt nur für Einzelkauf & Abo.)',
       exchange: '🎫 1 Pass → in Spielgeld tauschen', exchangeNote: '1 Pass = 1.000 Spielgeld ({U})', exchangeOk: '🎫 1 Pass → +{U} Spielgeld gutgeschrieben!', exchangeNone: 'Kein Pass zum Tauschen. Hol dir unten einen gratis.',
-      earnTitle: 'Gratis dazugewinnen', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
+      earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: '② Freunde einladen — jederzeit (Teilen +1 Pass · max. 2 pro Tag · +3 wenn ein Freund die E-Mail bestätigt)', step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
       missionT: '🎁 20-Sekunden-Gratismission — +5 Pässe', missionS: 'Eine kurze Mission bringt 5 Pässe für beliebige Bücher.', missionB: '🎁 Zur Mission',
       shareT: '💌 Teilen +1 · +3 bei Anmeldung eines Freundes', shareS: 'Link teilen bringt +1 Pass, max. 2 pro Tag. Meldet sich der eingeladene Freund mit E-Mail an, gibt es +3 dazu.', shareB: '💌 Einladungslink kopieren',
       shareCap: 'Heutige Teilen-Belohnung 2/2 erledigt — morgen wieder verfügbar', shareCopied: '💌 Einladungslink kopiert — an einen Freund senden für +1 Pass!',
@@ -117,7 +671,7 @@
       modalTitle: '🎫 Passe de lecture offert', modalCount: 'Vous en avez {N}',
       def: "Un passe de lecture gratuit garde la publicité et ouvre le livre ou le webtoon jusqu'au bout, au-delà du verrou de 20 %·30 %. (Sans pub : achat à l'unité ou abonnement uniquement.)",
       exchange: '🎫 1 passe → échanger contre de la monnaie de jeu', exchangeNote: '1 passe = 1 000 de monnaie de jeu ({U})', exchangeOk: '🎫 1 passe → +{U} de monnaie de jeu ajoutés !', exchangeNone: "Aucun passe à échanger. Prenez-en un gratuitement ci-dessous.",
-      earnTitle: 'En gagner gratuitement', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
+      earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: '② Inviter des amis — toujours (Partager +1 passe · max. 2 par jour · +3 quand un ami valide son e-mail)', step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
       missionT: '🎁 Mission gratuite de 20 s — +5 passes', missionS: 'Une mission rapide ajoute 5 passes pour les livres de votre choix.', missionB: '🎁 Aller à la mission',
       shareT: '💌 Partager +1 · +3 quand un ami s’inscrit', shareS: 'Partager le lien donne +1 passe, max. 2 par jour. Quand l’ami invité complète son inscription par e-mail, vous gagnez +3 de plus.', shareB: '💌 Copier mon lien d’invitation',
       shareCap: 'Récompense de partage du jour 2/2 — de retour demain', shareCopied: '💌 Lien d’invitation copié — envoyez-le à un ami pour +1 passe !',
@@ -131,7 +685,7 @@
       modalTitle: '🎫 Pase de lectura gratis', modalCount: 'Tienes {N} ahora',
       def: 'Un pase de lectura gratis mantiene los anuncios y abre el libro o webtoon hasta el final, más allá del bloqueo de 20 %·30 %. (Sin anuncios es solo para compra individual y suscripción.)',
       exchange: '🎫 1 pase → cambiar por moneda de juego', exchangeNote: '1 pase = 1.000 de moneda de juego ({U})', exchangeOk: '🎫 1 pase → ¡+{U} de moneda de juego añadidos!', exchangeNone: 'No hay pase para cambiar. Consigue uno gratis abajo.',
-      earnTitle: 'Conseguir más gratis', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
+      earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: '② Invitar amigos — siempre (Compartir +1 pase · máx. 2 al día · +3 cuando un amigo verifica su correo)', step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
       missionT: '🎁 Misión gratis de 20 s — +5 pases', missionS: 'Una misión rápida añade 5 pases para los libros que quieras.', missionB: '🎁 Ir a la misión',
       shareT: '💌 Compartir +1 · +3 cuando tu amigo se registra', shareS: 'Compartir tu enlace da +1 pase, máximo 2 al día. Cuando tu amigo invitado completa el registro por correo, ganas +3 más.', shareB: '💌 Copiar mi enlace de invitación',
       shareCap: 'Recompensa de hoy 2/2 lista — vuelve mañana', shareCopied: '💌 Enlace de invitación copiado: ¡envíaselo a un amigo y +1 pase!',
@@ -441,7 +995,7 @@
       '@keyframes ktlWiggle{0%{transform:rotate(-6deg) scale(1)}100%{transform:rotate(6deg) scale(1.08)}}' +
       '@media (prefers-reduced-motion: reduce){.ktl-badge.has-tickets::after,.ktl-bump,.ktl-pcard,.ktl-pc,.ktl-pcard__ico{animation:none!important}.ktl-pc{display:none}}';
     var st = document.createElement('style');
-    st.id = 'ktl-css'; st.textContent = css;
+    st.id = 'ktl-css'; st.textContent = css + KP_IR_CSS;
     (document.head || document.documentElement).appendChild(st);
   }
 
@@ -678,43 +1232,65 @@
       var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : t('exchangeNote', { U: t('unit') }); box.appendChild(exn);
     }
 
-    /* 순차 스마트 펀널 — 완료 항목은 숨김 */
+    /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
+       ① 미완료 1회성 미션만 (이메일 등록 · AI 미션 · 바탕화면 추가 3종 보상) — 완료 즉시 자동 숨김
+       ② 친구 초대 (상시 · 전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장)
+       ③ 광고 없음 구독 (어디서든 똑같은 통합 sub-modal 팝업) */
     if (!vip) {
-      var sect = document.createElement('div'); sect.className = 'ktl-sect'; sect.textContent = t('earnTitle'); box.appendChild(sect);
+      var step1 = document.createElement('div'); step1.className = 'ktl-step'; step1.setAttribute('data-kp-step', '1');
+      var s1h = document.createElement('div'); s1h.className = 'ktl-sect'; s1h.setAttribute('data-kp-step1-head', '1'); s1h.textContent = t('step1'); step1.appendChild(s1h);
       if (!logged) {
-        box.appendChild(row(t('emailT'), t('emailS'), t('emailB'), function () {
+        step1.appendChild(row(t('emailT'), t('emailS'), t('emailB'), function () {
           closeModal();
           try {
             if (window.KorenartMember && KorenartMember.openSignup) { KorenartMember.openSignup({ lang: LANG }); return; }
             if (window.KP && KP.gate && KP.gate.openEmailSignup) { KP.gate.openEmailSignup(); return; }
           } catch (e) {}
           location.href = 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
-        }, { 'data-ktl-email': '1' }));
+        }, { 'data-ktl-email': '1', 'data-kp-m': 'email' }));
       }
       if (!mission) {
-        box.appendChild(row(t('missionT'), t('missionS'), t('missionB'), null, { 'data-ktl-mission': '1' }, missionHref()));
+        step1.appendChild(row(t('missionT'), t('missionS'), t('missionB'), null, { 'data-ktl-mission': '1', 'data-kp-m': 'ai' }, missionHref()));
       }
-    }
-    /* 친구 초대 — VIP 는 조용한 선택 버튼만 */
-    var shRow = document.createElement('div'); shRow.className = 'ktl-row';
-    if (!vip) {
+      try {
+        if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) {
+          var ircSt = window.KPInstallReward.cta('book');
+          if (ircSt) { ircSt.setAttribute('data-kp-m', 'install'); step1.appendChild(ircSt); }
+        }
+      } catch (eIr1) {}
+      box.appendChild(step1);
+
+      var shRow = document.createElement('div'); shRow.className = 'ktl-row ktl-step'; shRow.setAttribute('data-kp-step', '2');
+      var s2h = document.createElement('div'); s2h.className = 'ktl-sect'; s2h.textContent = t('step2'); shRow.appendChild(s2h);
       var sb = document.createElement('b'); sb.textContent = t('shareT'); shRow.appendChild(sb);
       var ss = document.createElement('small'); ss.textContent = t('shareS'); shRow.appendChild(ss);
-    }
-    var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.className = 'ktl-btn ktl-btn--gold'; shBtn.setAttribute('data-ktl-share', '1');
-    shBtn.textContent = vip ? t('quietShare') : (shareLeftToday() <= 0 ? t('shareCap') : t('shareB'));
-    if (!vip) shBtn.disabled = shareLeftToday() <= 0;
-    shBtn.addEventListener('click', function () {
-      if (vip) { copyText(inviteLink()); try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e) {} return; }
-      doShare(shBtn); try { if (window.KorenartMember && KorenartMember.fillReferralBlocks) KorenartMember.fillReferralBlocks(); } catch (e1) {}
-    });
-    shRow.appendChild(shBtn);
-    if (!vip) { var cap = document.createElement('div'); cap.className = 'ktl-cap'; cap.setAttribute('data-ktl-sharecap', '1'); cap.textContent = shareLeftToday() <= 0 ? t('shareCap') : ''; shRow.appendChild(cap); }
-    box.appendChild(shRow);
+      var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.className = 'ktl-btn ktl-btn--gold'; shBtn.setAttribute('data-ktl-share', '1');
+      shBtn.textContent = shareLeftToday() <= 0 ? t('shareCap') : t('shareB');
+      shBtn.disabled = shareLeftToday() <= 0;
+      shBtn.addEventListener('click', function () {
+        doShare(shBtn); try { if (window.KorenartMember && KorenartMember.fillReferralBlocks) KorenartMember.fillReferralBlocks(); } catch (e1) {}
+      });
+      shRow.appendChild(shBtn);
+      var cap = document.createElement('div'); cap.className = 'ktl-cap'; cap.setAttribute('data-ktl-sharecap', '1'); cap.textContent = shareLeftToday() <= 0 ? t('shareCap') : ''; shRow.appendChild(cap);
+      box.appendChild(shRow);
 
-    if (!vip) {
-      var subRow = row(t('subT'), t('subS'), t('subB'), null, { 'data-ktl-sub': '1' }, (function () { try { if (window.KP && KP.nyang && KP.nyang.subUrl) return KP.nyang.subUrl(); } catch (e) {} return 'https://korenart.kr/store/' + LANG + '/?subscribe=1'; })());
+      var s3h = document.createElement('div'); s3h.className = 'ktl-sect'; s3h.setAttribute('data-kp-step', '3'); s3h.textContent = t('step3'); box.appendChild(s3h);
+      var subRow = row(t('subT'), t('subS'), t('subB'), function () {
+        try { if (window.KP && KP.track) KP.track('sub_cta_click', { from: 'ticket_modal', lang: LANG }); } catch (e0) {}
+        if (typeof kpSubModalOpen === 'function' && kpSubModalOpen()) return;
+        location.href = kpSubUrl();
+      }, { 'data-ktl-sub': '1' });
+      subRow.setAttribute('data-kp-step', '3');
       box.appendChild(subRow);
+      try { kpTicketFunnelSync(back); } catch (eSync) {}
+    } else {
+      /* VIP(무광고 구독자) — 조용한 초대 공유 버튼만 */
+      var shRowV = document.createElement('div'); shRowV.className = 'ktl-row';
+      var shBtnV = document.createElement('button'); shBtnV.type = 'button'; shBtnV.className = 'ktl-btn ktl-btn--ghost'; shBtnV.setAttribute('data-ktl-share', '1');
+      shBtnV.textContent = t('quietShare');
+      shBtnV.addEventListener('click', function () { copyText(inviteLink()); try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e) {} });
+      shRowV.appendChild(shBtnV);
+      box.appendChild(shRowV);
     }
     box.appendChild((function () { var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ktl-btn ktl-btn--ghost'; cl.style.cssText = 'width:100%;margin-top:6px'; cl.textContent = t('close'); cl.addEventListener('click', closeModal); return cl; })());
     back.appendChild(box);

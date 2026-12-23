@@ -51,6 +51,10 @@
       return isFinite(t) && t > Date.now();
     } catch (e) { return false; }
   }
+  /* ::KP_INSTALL_REWARD_20261223:: 24h 광고 없음 체험(유료 ad_free 와 분리) — 광고·제휴·미션 렌더만 건너뛴다.
+     잠금 해제(initGate 의 isAdFree 분기)·applyAdFreeMode(DOM 삭제)에는 절대 쓰지 않는다. */
+  function adFreeTrialOn() { try { return !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; } }
+  function isAdFreeOrTrial() { return isAdFree() || adFreeTrialOn(); }
   function rmNode(n) { try { if (n && n.parentNode) n.parentNode.removeChild(n); } catch (e) {} }
   var ADFREE_SEL = "[data-mz-ad],.mz-ad,ins.adsbygoogle,[data-mz-pickle],.mz-pickle,.mz-pickle-slot,[data-mz-pickle-aux],.mz-gate__pickleaux,[data-mz-global-ai],[data-mz-aff],.mz-aff,.mz-partner,.mz-midblock,.mz-freead,.mz-trialnote,.mz-gate-inline,[data-mz-preview-ad],[data-mz-free-ad]";
   function applyAdFreeMode() {
@@ -812,7 +816,7 @@
   }
 
   function mountAds() {
-    if (isAdFree()) { [].slice.call(document.querySelectorAll("[data-mz-ad],.mz-ad,ins.adsbygoogle")).forEach(rmNode); return; }
+    if (isAdFreeOrTrial()) { if (isAdFree()) [].slice.call(document.querySelectorAll("[data-mz-ad],.mz-ad,ins.adsbygoogle")).forEach(rmNode); return; }
     var node = placeAdSlot();
     if (!node) return;
     var cfg = M.adsense || {};
@@ -1325,7 +1329,7 @@
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(makeMidBlock("product"), anchor);
   }
   function mountMidBlocks() {
-    if (isAdFree()) return;
+    if (isAdFreeOrTrial()) return;
     if (isStoreCatalogPage()) { mountCatalogMid(); mountPrePartner(); return; }
     if (C.page === "product") { mountProductMid(); return; }
   }
@@ -1351,7 +1355,7 @@
      2026-12-19 최우선 지시 — 'read && !free' 예외 제거: 무료 미리보기 만화·전자책 리더 맨 위에도
      (1화/본문 시작 직전) 노출 광고 + 피클 초대 배너를 제일 먼저 크게 띄운다. 유료 해독(광고 없음)만 제외. */
   function mountPickleTop() {
-    if (isAdFree()) return;
+    if (isAdFreeOrTrial()) return;
     if (C.page === "other" || C.page === "members") return;
     if (!C.adsAllowed) return;
     if (C.page === "read" && !C.free && isUnlocked()) return;   /* 유료 해독 = 광고 없음 */
@@ -1563,7 +1567,7 @@
     if (foot) host.insertBefore(node, foot); else host.appendChild(node);
   }
   function mountAff() {
-    if (isAdFree()) { [].slice.call(document.querySelectorAll("[data-mz-aff],.mz-aff")).forEach(rmNode); return; }
+    if (isAdFreeOrTrial()) { if (isAdFree()) [].slice.call(document.querySelectorAll("[data-mz-aff],.mz-aff")).forEach(rmNode); return; }
     var nodes = [].slice.call(document.querySelectorAll("[data-mz-aff]"));
     var canAff = C.affAllowed && (C.page === "read" || C.page === "list" || C.page === "tool" || C.page === "landing" || C.page === "guide" || C.page === "product");
     /* 리더(/read/*)에 하단 추천 도구 자리가 아직 없으면 본문 맨 끝(마지막 장 끝)에 만든다 */
@@ -2519,7 +2523,7 @@
     if (gpk) {
       while (gpk.firstChild) gpk.removeChild(gpk.firstChild);
       gpk.hidden = true; gpk.style.display = "none";
-      var gocfg = isAdFree() ? null : offerCfg(lang);
+      var gocfg = isAdFreeOrTrial() ? null : offerCfg(lang);
       var gpt = gocfg ? gateOfferTxt(lang) : null;
       var gbon = pickleBonusGet();
       var gdone = pickleClaimed() || (gbon && gbon.remaining <= 0);
@@ -2629,8 +2633,22 @@
     }
   }
 
+  /* ::KP_INSTALL_REWARD_20261223:: 잠금 모달 = 열람권이 더 필요할 때 — 바탕화면 추가 3종 보상 CTA */
+  function kpIrGateCta() {
+    try {
+      var g = document.getElementById('mz-gate'); if (!g) return;
+      var old = g.querySelector('#kp-ircta-gate'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (isAdFreeOrTrial() && !adFreeTrialOn()) return;
+      if (!window.KPInstallReward || !window.KPInstallReward.cta) return;
+      var host = g.querySelector('.mz-gate__block--free') || g.querySelector('.mz-gate__panel'); if (!host) return;
+      var block = window.KPInstallReward.cta('book'); if (!block) return;
+      block.id = 'kp-ircta-gate';
+      host.insertBefore(block, host.firstChild);
+    } catch (e) {}
+  }
   function openGate() {
     if (GATE.unlocked) return;
+    try { kpIrGateCta(); } catch (eIG) {}
     buildGateDom();
     fillGateDom();
     var g = document.getElementById("mz-gate");
@@ -2920,7 +2938,7 @@
     var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
     var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
     /* 2026-12-21 순서 역전 — AI 미션(피클·글로벌 AI 20초 → +5장)을 무료 블록 맨 위 1순위로 */
-    if (!isAdFree() && offerCfg(ilang)) {
+    if (!isAdFreeOrTrial() && offerCfg(ilang)) {
       var ipb = pickleBoxFor(ilang);
       var aihost = box.querySelector('.mz-gate-inline__ai');
       if (ipb && aihost) { ipb.className += " mz-pickle--inline"; aihost.appendChild(ipb); }
@@ -3611,7 +3629,7 @@
   }
 
   function initFreeBookAds() {
-    if (isAdFree()) return;
+    if (isAdFreeOrTrial()) return;
     if (C.page !== "read") return;
     /* 2026-12-19 — 상시 무료 책(C.free)뿐 아니라 유료 책의 무료 미리보기 구간(잠금 전 30%/40%)에도 슬림 AdSense 광고 */
     var previewOnly = !C.free;

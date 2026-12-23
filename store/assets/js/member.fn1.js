@@ -693,6 +693,8 @@
     return isFinite(t) && t > Date.now();
   }
 
+  /* ::KP_INSTALL_REWARD_20261223:: 24h 광고 없음 체험 — 배너·이메일 입력폼 숨김에만 사용 (유료 잠금해제·isAdFree 반환값은 그대로) */
+  function adFreeTrialOn() { try { return !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; } }
   function emitMember() {
     try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
   }
@@ -2440,7 +2442,7 @@
       row.querySelector(".km-banner__t").textContent = ctext;
       return;
     }
-    if (isLoggedIn() || isAdFree()) { /* 2026-12-23 — 로그인/이메일 등록· VIP 완료: 이메일 등록 배너 전면 숨김 */
+    if (isLoggedIn() || isAdFree() || adFreeTrialOn()) { /* 2026-12-23 — 로그인/이메일 등록· VIP·24h 체험: 이메일 등록 배너 전면 숨김 */
       b.className = "km-banner";
       b.setAttribute("aria-label", "");
       b.setAttribute("data-km-banner-mode", "hidden");
@@ -3492,7 +3494,7 @@
   function applyHeroFormVisibility() {
     try {
       var boxes = $$("[data-km-hero-form], #km-hero-form");
-      var hide = isLoggedIn() || isAdFree();
+      var hide = isLoggedIn() || isAdFree() || adFreeTrialOn();
       for (var i = 0; i < boxes.length; i++) {
         if (hide) { boxes[i].setAttribute("hidden", "hidden"); boxes[i].style.display = "none"; }
         else { boxes[i].removeAttribute("hidden"); boxes[i].style.display = ""; }

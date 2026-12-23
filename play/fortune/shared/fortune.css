@@ -675,3 +675,200 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 .rev-msg { margin: 6px 0 0; font-size: 14.5px; font-weight: 800; color: var(--warn); min-height: 1.2em; }
 .rev-more { margin-top: 10px; }
 @media print { .revbox { display: none !important; } }
+
+/* FX3-GATE-CSS-START */
+/* ============================================================================
+   7-country Fortune 3-ticket gate + clean A4 print / PDF (2026-12-23)
+   Spec: work/roadmap/fortune-3ticket-gate-print-spec-2026-12-23.md
+   Appended to play/fortune/shared/fortune.css (loaded by ALL 7 locales).
+   ============================================================================ */
+.fx-hidden { display: none !important; }
+.fx-locked { display: none !important; }
+#report .fx-locked { display: none !important; }
+
+/* ---------- (a) pre-action notice near the submit button ---------- */
+.fx-pre-notice {
+  margin: 16px 0 2px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid #10368B; border-left: 5px solid #10368B; background: #EEF3FC; color: #13213E;
+  font-size: 15.5px; line-height: 1.55; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere;
+}
+.fx-pre-notice b, .fx-notice b { display: block; font-weight: 900; color: #10368B; font-size: 16px; line-height: 1.5; }
+.fx-notice__conv, .fx-pre-notice .fx-notice__conv { display: block; margin-top: 6px; font-weight: 800; color: #13213E; font-size: 14.5px; line-height: 1.5; }
+.fx-pre-notice small, .fx-notice small { display: block; margin-top: 5px; font-weight: 600; font-size: 13.5px; line-height: 1.55; color: #3B4A63; }
+:root[data-theme="dark"] .fx-pre-notice,
+:root[data-theme="dark"] .fx-notice { background: #12203D; color: #DCE6FB; border-color: #5B86D6; }
+:root[data-theme="dark"] .fx-pre-notice b,
+:root[data-theme="dark"] .fx-pre-notice .fx-notice__conv,
+:root[data-theme="dark"] .fx-notice b,
+:root[data-theme="dark"] .fx-notice .fx-notice__conv { color: #A8C5FF; }
+:root[data-theme="dark"] .fx-pre-notice small,
+:root[data-theme="dark"] .fx-notice small { color: #B9C7E4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fx-pre-notice,
+  :root:not([data-theme="light"]) .fx-notice { background: #12203D; color: #DCE6FB; border-color: #5B86D6; }
+  :root:not([data-theme="light"]) .fx-pre-notice b,
+  :root:not([data-theme="light"]) .fx-pre-notice .fx-notice__conv,
+  :root:not([data-theme="light"]) .fx-notice b,
+  :root:not([data-theme="light"]) .fx-notice .fx-notice__conv { color: #A8C5FF; }
+  :root:not([data-theme="light"]) .fx-pre-notice small,
+  :root:not([data-theme="light"]) .fx-notice small { color: #B9C7E4; }
+}
+
+/* ---------- lock boundary box (spot b: notice right above the unlock button) ---------- */
+.fx-lock-box {
+  position: relative; margin: 16px 0 6px; padding: 22px 16px 16px; border-radius: 18px;
+  border: 2px solid #10368B; background: var(--panel); box-shadow: var(--shadow); overflow: hidden;
+}
+.fx-lock-box::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: repeating-linear-gradient(135deg, #10368B 0 14px, #FFFFFF 14px 20px, #10368B 20px 34px, #FFFFFF 34px 40px);
+}
+.fx-lock-tag { display: inline-block; margin: 2px 0 6px; background: #10368B; color: #FFFFFF; font-size: 13.5px; font-weight: 900; letter-spacing: .02em; border-radius: 999px; padding: 4px 11px; line-height: 1.4; }
+.fx-lock-title { margin: 4px 0 8px; font-size: clamp(20px, calc(4.6vw + 4px), 25px); line-height: 1.3; color: var(--ink); font-weight: 900; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-lock-today { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed #10368B; background: var(--soft); font-size: 15.5px; line-height: 1.55; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-lock-today b { display: block; font-size: 13px; font-weight: 900; color: #10368B; letter-spacing: .03em; margin-bottom: 2px; }
+:root[data-theme="dark"] .fx-lock-today b { color: #A8C5FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-lock-today b { color: #A8C5FF; } }
+.fx-lock-desc { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; color: var(--muted); font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-notice { margin: 10px 0 12px; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #10368B; background: #EEF3FC; color: #13213E; font-size: 14.5px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-notice b { font-size: 15px; }
+.fx-unlock-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 58px;
+  border: 0; border-radius: 13px; background: linear-gradient(180deg, #1A48B8, #10368B); color: #FFFFFF;
+  font-weight: 900; font-size: 18px; line-height: 1.3; cursor: pointer; padding: 10px 14px; text-align: center;
+  box-shadow: 0 10px 22px -12px #10368B; word-break: keep-all; overflow-wrap: anywhere;
+}
+.fx-unlock-btn:hover { filter: brightness(1.06); }
+.fx-need { margin: 8px 0 0; font-size: 14.5px; font-weight: 800; color: var(--warn); line-height: 1.5; }
+.fx-conv { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---------- unlocked print bar (only for 3-ticket unlockers + VIP) ---------- */
+.fx-print-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; padding: 11px 13px; border-radius: 13px; border: 1.5px solid #10368B; background: #EEF3FC; color: #13213E; }
+:root[data-theme="dark"] .fx-print-bar { background: #12203D; color: #DCE6FB; border-color: #5B86D6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-print-bar { background: #12203D; color: #DCE6FB; border-color: #5B86D6; } }
+.fx-unlocked-badge { flex: 1 1 170px; font-size: 14px; font-weight: 900; color: #10368B; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+:root[data-theme="dark"] .fx-unlocked-badge { color: #A8C5FF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-unlocked-badge { color: #A8C5FF; } }
+.fx-print-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 0; border-radius: 11px; background: #10368B; color: #FFFFFF; font-weight: 900; font-size: 16.5px; cursor: pointer; line-height: 1.25; }
+.fx-print-btn:hover { filter: brightness(1.08); }
+.fx-print-note { flex: 1 1 100%; margin: 0; font-size: 12.5px; line-height: 1.5; color: #3B4A63; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+:root[data-theme="dark"] .fx-print-note { color: #B9C7E4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-print-note { color: #B9C7E4; } }
+
+/* print-only head + the ONE source footer line (hidden on screen) */
+.fx-print-head, .fx-print-source { display: none; }
+
+/* ============================================================================
+   CLEAN A4 PRINT / PDF  —  0% ads · 0% affiliate · 0% mission · 0% nav/buttons
+   white paper · #10368B navy divider rules · A4 margins · clean page breaks
+   Applies to BOTH 3-ticket unlockers AND subscribers (VIP).
+   ============================================================================ */
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  html, body { background: #FFFFFF !important; color: #111111 !important; }
+  html { font-size: 9pt !important; }
+  body { font-size: 9pt !important; line-height: 1.42 !important; padding: 0 !important; max-width: none !important; overflow: visible !important; margin: 0 !important; }
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    --bg: #FFFFFF !important; --panel: #FFFFFF !important; --soft: #FFFFFF !important; --ico: #F2F5FC !important;
+    --ink: #111111 !important; --muted: #3C4654 !important; --line: #10368B !important; --line2: #10368B !important;
+    --navy: #10368B !important; --navy2: #10368B !important; --emerald: #10368B !important; --emerald-soft: #DCE4F5 !important;
+    --gold: #10368B !important; --gold2: #10368B !important; --gold-soft: #EEF2FA !important;
+    --warn: #8A2B1D !important; --warn-soft: #FBEAE6 !important; --ok: #0F5132 !important; --navy-soft: #DCE4F5 !important;
+    --shadow: none !important;
+    --el-wood: #2F7D5B !important; --el-fire: #C4482E !important; --el-earth: #B5852A !important; --el-metal: #6E7C8A !important; --el-water: #234E70 !important;
+  }
+  body * { box-shadow: none !important; text-shadow: none !important; }
+
+  /* ---- hide all chrome: nav, ads, affiliates, missions, buttons, prompts ----
+     :is(...):not(#fx-keep) gives the rule an ID-level specificity so it beats the
+     later-loaded kp-classic-theme.css rules such as `html body .btn{display:inline-flex!important}`. ---- */
+  html body :is(#mpf, #mpf *, #recent-favs, #gk-exit-guard, .topbar, .hero, #km-hero-form, .km-hero-form, .site-foot, #toTop,
+  .ktl-badge, .ktl-back, .ktl-parade, .pc-toast, .zs-ov, #zsign-card,
+  .ad-slot, .ad-box, #fortune-spider, .cj-box, ins.adsbygoogle, #ad-top, #ad-bottom, #ad-mid,
+  #sec-partner, .partner-sec, .aff-disclosure, .counselor-panel, .tarot-cross, #tarot-cross,
+  #sec-related, .rel-grid, .rel-card, .revbox, #reviews, #report-toc, .toc, .wf-tabs, .report-foot,
+  #sec-method, [data-scoreboard],
+  .fx-pre-notice, .fx-lock-box, .fx-print-bar, .fx-unlocked-badge, .fx-lock-today, .fx-print-note, .fx-conv,
+  .consent-notice, #consent-notice, .form-card, #form-card,
+  button, .btn, .ktl-sect, .panel-idx, .tier-tag, .focus-tag, .back-to-top):not(#fx-keep) { display: none !important; }
+  html body #report :is(.fx-locked, .wf-panel.fx-locked):not(#fx-keep) { display: none !important; }
+
+  main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  #report, .report { display: block !important; margin: 0 !important; padding: 0 !important; }
+  .wf-panel { display: block !important; margin: 0 !important; padding: 0 !important; }
+
+  /* ---- print header: title · birth line · date ---- */
+  .fx-print-head { display: block !important; border-bottom: 2.5pt solid #10368B !important; padding: 0 0 5pt !important; margin: 0 0 8pt !important; break-after: avoid; page-break-after: avoid; }
+  .fx-ph-brand { font-size: 8.5pt; font-weight: 800; letter-spacing: .14em; color: #10368B; }
+  .fx-ph-title { font-size: 15pt !important; line-height: 1.25 !important; margin: 2pt 0 !important; color: #0E1D3D !important; font-weight: 900 !important; }
+  .fx-ph-birth { font-size: 9pt; font-weight: 700; color: #222222; }
+  .fx-ph-date { font-size: 7.5pt; color: #5A6472; }
+
+  /* ---- sections on white paper with #10368B navy rules ---- */
+  .sec, .card, .ppanel, .report-head {
+    background: #FFFFFF !important; color: #111111 !important; border: 0 !important;
+    border-top: 1.5pt solid #10368B !important; border-radius: 0 !important;
+    box-shadow: none !important; padding: 6pt 0 0 !important; margin: 0 0 8pt !important;
+  }
+  .report-head { border-top: 2.5pt solid #10368B !important; }
+  .sec__h, h2.sec__h {
+    font-size: 11.5pt !important; line-height: 1.25 !important; color: #10368B !important;
+    margin: 0 0 3pt !important; padding: 0 0 1.5pt !important; border-bottom: 1pt solid #10368B !important;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .sec__h .dot { display: none !important; }
+  .phead { break-after: avoid; page-break-after: avoid; margin-bottom: 4pt !important; padding-bottom: 4pt !important; }
+  .sec__lead { font-size: 8.5pt !important; color: #3C4654 !important; margin: 0 0 3pt !important; }
+  .sub__h, .pillar__h, .phead__pillar, .dcard__t b, .blunt-item__t, .viz-t, .child-t, .gauge-head b, .blunt-box__t, .lucky-k, .avoid-t, .builder-h { color: #10368B !important; }
+  .sub__h { font-size: 10pt !important; margin: 5pt 0 1.5pt !important; break-after: avoid; page-break-after: avoid; }
+  .pillar__h { font-size: 10.5pt !important; margin: 5pt 0 1.5pt !important; break-after: avoid; page-break-after: avoid; }
+  .sec__lead.small { font-size: 8pt !important; }
+  p { orphans: 2; widows: 2; }
+  a { color: #10368B !important; text-decoration: none !important; }
+
+  /* ---- reading cards: light borders, keep together across pages ---- */
+  .dcard, .pcard, .b3, .chapter, .qcard, .dw-item, .dline, .blunt-item, .lpbox, .elbox, .gauge-card, .ycard,
+  .blunt-box, .child-box, .lucky-box, .avoid-box, .todaybox, .cyclebox, .compatbox, .elguide, .viz-card,
+  .scoreboard, .sret, .pycard, .emaster, .epillar, .eyear, .elchip, .pill, .kwchip, .lpmini, .mchip, .elrow .b-tag {
+    background: #FFFFFF !important; color: #111111 !important; border-color: #9FB3D9 !important;
+  }
+  .dcard, .pcard, .b3, .chapter, .qcard, .dw-item, .blunt-item, .viz-card, .sret, .pycard, .scoreboard,
+  .blunt-box, .child-box, .lucky-box, .avoid-box, .todaybox, .cyclebox, .compatbox, .elguide, .lpbox, .elbox, .gauge-card, .emaster, .epillar, .eyear {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .dcard, .pcard, .b3, .chapter, .qcard, .blunt-item { padding: 4pt 5pt !important; margin: 0 0 2pt !important; }
+  .dcard__why, .dcard__tips, .pcard p, .blunt-item__body p, .todayline, .qcard p, .dcard__one, .dline__one, .compatbox p {
+    font-size: 8.5pt !important; line-height: 1.42 !important; color: #222222 !important;
+  }
+  .dcard__one { font-size: 9pt !important; color: #0E1D3D !important; font-weight: 800 !important; }
+  .dlines { gap: 2pt !important; margin-top: 3pt !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 6pt !important; }
+  .dline { padding: 2.5pt 4pt !important; border-left: 3pt solid #10368B !important; }
+  .dline.t3, .dline.t2, .dline.t0 { border-left-color: #10368B !important; }
+  .big3, .day-x, .pillar, .compat, .pcards { gap: 4pt !important; }
+  .big3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .chapter-grid, .qgrid, .daewoon-list, .today-grid { gap: 4pt !important; }
+  .qgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .chapter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .domain-cards { gap: 3pt !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* scoreboards, gauges, bars keep their colored fills (inline styles) */
+  .elbar, .bar-track, .sb-track, .gauge { background: #EEF2FA !important; border-color: #9FB3D9 !important; }
+  .ctable .is-angle th, .ctable .is-angle td { background: #EEF2FA !important; }
+  .ctable th, .ctable td { border-color: #9FB3D9 !important; color: #111111 !important; font-size: 8.5pt !important; }
+  .chart-det { background: #FFFFFF !important; border-color: #9FB3D9 !important; }
+  .chart-det > summary { font-weight: 900; color: #10368B !important; font-size: 9.5pt; }
+  .chart-det > summary::marker { content: ""; }
+  .board-wrap, .radar-wrap, .wheel-wrap, .ctable-wrap, .zodiac-grid, .zodiac-txt, .wheel-cap, .viz-sub, .viz-t { background: #FFFFFF !important; border-color: #9FB3D9 !important; }
+  .rel-chips .rel-chip, .kw, .pill, .elchip, .kwchip, .mchip, .lpmini, .badge, .sret__status { border-color: #9FB3D9 !important; color: #111111 !important; }
+  #report svg, #report img, #report table { max-width: 100% !important; }
+  #report svg { break-inside: avoid; page-break-inside: avoid; }
+
+  /* ---- the ONE refined source line at the very bottom (publisher imprint feel) ---- */
+  .fx-print-source {
+    display: block !important; margin: 12pt 0 0 !important; padding: 5pt 0 0 !important;
+    border-top: 1pt solid #10368B !important; font-size: 8pt !important; letter-spacing: .05em;
+    color: #10368B !important; font-weight: 800; text-align: center;
+  }
+}
+/* FX3-GATE-CSS-END */

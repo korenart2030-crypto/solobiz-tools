@@ -269,8 +269,9 @@
       var host = KP.h('div', { class: 'nyfunnel', 'data-nyang-funnel': '1', role: 'region' });
       var lastSig = '', timer = null, built = false;
       function tt(k, fb) { try { if (window.KTlLoop && KTlLoop.t) { var v = KTlLoop.t(k); if (v && v !== k) return v; } } catch (e) {} return fb || ''; }
+      function stripNum(s) { s = String(s || ''); var c = s.charCodeAt(0); return (c >= 0x2460 && c <= 0x2468) ? s.slice(1).trim() : s; }
       function shareLeft() { try { if (window.KTlLoop && KTlLoop.shareLeftToday) return KTlLoop.shareLeftToday(); } catch (e) {} return 2; }
-      function sigOf(st) { return st.step + '|' + tickets() + '|' + shareLeft() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm'); }
+      function sigOf(st) { return st.step + '|' + tickets() + '|' + shareLeft() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm') + '|' + ((window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) ? 'I' : 'i'); }
       function doShareClick() {
         markNeedCharge();
         try {
@@ -290,9 +291,11 @@
         host.hidden = false; try { host.style.display = ''; } catch (e1) {}
         host.removeAttribute('data-funnel-hidden');
         host.appendChild(KP.h('b', { class: 'nyfunnel__h', text: '🎫 ' + KP.t('tkFunnelHeading') }));
+        /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 — ① 미완료 1회성 미션만 ② 친구 초대(상시·한도 명시) ③ 광고 없음 구독(통합 sub-modal) */
+        host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '1', text: tt('step1', '①') }));
         /* ① 이메일 등록(+1장) — 미등록일 때만 */
         if (!st.loggedIn) {
-          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelEmailTitle') }));
+          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: stripNum(KP.t('tkFunnelEmailTitle')) }));
           host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelEmailSub') }));
           var eb = KP.h('button', { class: 'btn btn--gold nyfunnel__btn', type: 'button', 'data-nyang-funnel-email': '1', text: KP.t('tkFunnelEmailBtn') });
           eb.addEventListener('click', function () {
@@ -303,14 +306,17 @@
         }
         /* ② 무료 미션(+5장) — 미완료일 때만 */
         if (!st.missionDone) {
-          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: KP.t('tkFunnelMissionTitle') }));
+          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: stripNum(KP.t('tkFunnelMissionTitle')) }));
           host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelMissionSub') }));
           var offer = st.offer || { url: '#', partner: 'AI', id: 'ai' };
           var mb = KP.h('a', { class: 'btn ' + (st.loggedIn ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', 'data-nyang-funnel-mission': '1', href: offer.url || '#', target: '_blank', rel: 'sponsored noopener noreferrer' }, KP.t('tkFunnelMissionBtn', { partner: offer.partner || 'AI' }));
           mb.addEventListener('click', function () { markNeedCharge(); try { if (KP.gate && KP.gate.noteMissionClick) KP.gate.noteMissionClick(offer); } catch (e) {} });
           host.appendChild(mb);
         }
-        /* ③ 친구 초대 — 링크 전하기 +1장(하루 최대 2장) · 친구 가입 시 +3장 */
+        /* ①-3 PWA 바탕화면 추가 3종 보상 CTA — 미완료일 때만 (수령 즉시 사라짐) */
+        try { if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) { var ircN = window.KPInstallReward.cta('game'); if (ircN) host.appendChild(ircN); } } catch (eIrN) {}
+        /* ② 친구 초대 — 상시 · 한도 명시: 전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장 */
+        host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '2', text: tt('step2', '②') }));
         host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: tt('shareT', KP.t('tkFunnelShareTitle')) }));
         host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: tt('shareS', KP.t('tkFunnelShareSub')) }));
         var left = shareLeft();
@@ -318,9 +324,16 @@
           text: left <= 0 ? tt('shareCap', KP.t('tkFunnelShareTitle')) : KP.t('tkFunnelCopy') });
         cbtn.addEventListener('click', doShareClick);
         host.appendChild(cbtn);
-        /* ④ 무광고 구독 */
+        /* ③ 광고 없음 구독 — 어디서든 똑같은 통합 sub-modal 팝업 */
+        host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '3', text: tt('step3', '③') }));
         try {
-          host.appendChild(KP.h('a', { class: 'btn btn--vip nyfunnel__btn', 'data-nyang-funnel-sub': '1', href: subUrl(), target: '_blank', rel: 'noopener' }, tt('subB', KP.t('vipGo'))));
+          var subb = KP.h('button', { class: 'btn btn--vip nyfunnel__btn', type: 'button', 'data-nyang-funnel-sub': '1' }, tt('subB', KP.t('vipGo')));
+          subb.addEventListener('click', function () {
+            try { if (KP.track) KP.track('sub_cta_click', { from: 'nyang_funnel', lang: KP.lang }); } catch (e0) {}
+            if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
+            location.href = subUrl();
+          });
+          host.appendChild(subb);
         } catch (eS) {}
       }
       build();
@@ -377,6 +390,8 @@
       var tkLine = KP.h('div', { class: 'roommodal__tk', 'data-nyang-exchange-tk': '1', text: KP.t('nyangTicketCount', { n: tks }) });
       box.appendChild(tkLine);
       box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('nyangExchangeNote') }));
+      /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA (티켓 0장이면 funnelCard 안에 포함 · tks>=1 일 때만 단독) */
+      try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircC = KPInstallReward.cta('game'); if (ircC) box.appendChild(ircC); } } catch (eIRC) {}
       var row = KP.h('div', { class: 'roommodal__btns' });
       /* 2026-12-22 — 열람권 0장 안내: 모달 뒤(z-index 99)에 가려 안 보이던 토스트와 별개로,
          교환 버튼 바로 아래에 눈에 띄는 경고 박스(role=alert)로도 반드시 보이게 한다. */
@@ -436,6 +451,11 @@
       row.appendChild(msgEl);
       if (retBtn) row.appendChild(retBtn);
       row.appendChild(KP.h('a', { class: 'btn btn--book', href: storeUrl(), rel: 'noopener', 'data-nyang-books': '1', onclick: function () { markNeedCharge(); } }, KP.t('allInBooks')));
+      /* ::KP_INSTALL_REWARD_20261223:: ② 친구 초대 · ③ 광고 없음 구독(통합 sub-modal) — tks>=1 일 때만 (0장이면 funnelCard 가 담당) */
+      if (tks >= 1) {
+        row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-nyang-invite': '1', onclick: function () { try { if (window.KTlLoop && KTlLoop.share) KTlLoop.share(); } catch (e0) {} } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv = KTlLoop.t('shareT'); if (sv) return sv; } } catch (e) {} return '💌'; })()));
+        row.appendChild(KP.h('button', { class: 'btn btn--vip', type: 'button', 'data-nyang-sub': '1', onclick: function () { try { if (KP.track) KP.track('sub_cta_click', { from: 'nyang_exchange', lang: KP.lang }); } catch (e1) {} if (window.KPSub && window.KPSub.open && window.KPSub.open()) return; location.href = subUrl(); } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv2 = KTlLoop.t('subB'); if (sv2) return sv2; } } catch (e) {} return KP.t('vipGo'); })()));
+      }
       box.appendChild(row);
       /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
       try { box.appendChild(funnelCard()); } catch (eF) {}
