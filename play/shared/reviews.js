@@ -59,6 +59,20 @@
     fr: { empty: 'Aucun avis pour l’instant — laissez le premier !', loading: 'Chargement des avis…', ph: 'Avis en une ligne (ex. : Simple pour mes parents !)', send: 'Publier l’avis' },
     es: { empty: 'Aún no hay reseñas — ¡deja la primera!', loading: 'Cargando reseñas…', ph: 'Reseña en una línea (p. ej. ¡Fácil para mis padres!)', send: 'Publicar reseña' }
   };
+  /* 2026-12-24 — 운영팀(공식) 답글 · 작성자 이어 답글 (7개국) */
+  var RVR = {
+    ko: { btnAdmin: '운영팀 답변 달기', btnAuthor: '이어서 답글 달기', authorTag: '작성자', official: '운영팀 (공식)', ph: '답글 내용을 입력하세요', send: '답글 등록', sending: '등록 중…', cancel: '취소', thanks: '답글이 등록되었습니다.', err: '답글을 등록하지 못했습니다.', errAuth: '권한이 없습니다. 로그인 상태를 확인해 주세요.', short: '2자 이상 입력해 주세요.' },
+    en: { btnAdmin: 'Reply as Support Team', btnAuthor: 'Add a follow-up reply', authorTag: 'Author', official: 'Support Team (Official)', ph: 'Write your reply', send: 'Post reply', sending: 'Posting…', cancel: 'Cancel', thanks: 'Your reply has been posted.', err: 'Could not post the reply.', errAuth: 'Not permitted. Please check that you are signed in.', short: 'Please write at least 2 characters.' },
+    ja: { btnAdmin: '運営チームとして返信', btnAuthor: '続けて返信する', authorTag: '投稿者', official: '運営チーム（公式）', ph: '返信内容を入力してください', send: '返信を投稿', sending: '投稿中…', cancel: 'キャンセル', thanks: '返信を投稿しました。', err: '返信を投稿できませんでした。', errAuth: '権限がありません。ログイン状態をご確認ください。', short: '2文字以上で入力してください。' },
+    zh: { btnAdmin: '以營運團隊身分回覆', btnAuthor: '追加後續回覆', authorTag: '原作者', official: '營運團隊（官方）', ph: '請輸入回覆內容', send: '送出回覆', sending: '送出中…', cancel: '取消', thanks: '回覆已送出。', err: '回覆送出失敗。', errAuth: '沒有權限，請確認登入狀態。', short: '請至少輸入 2 個字。' },
+    de: { btnAdmin: 'Als Support-Team antworten', btnAuthor: 'Nachtrag schreiben', authorTag: 'Verfasser', official: 'Support-Team (Offiziell)', ph: 'Antwort eingeben', send: 'Antwort senden', sending: 'Wird gesendet…', cancel: 'Abbrechen', thanks: 'Antwort wurde gesendet.', err: 'Antwort konnte nicht gesendet werden.', errAuth: 'Keine Berechtigung. Bitte Anmeldestatus prüfen.', short: 'Bitte mindestens 2 Zeichen eingeben.' },
+    fr: { btnAdmin: 'Répondre au nom de l’équipe', btnAuthor: 'Ajouter une réponse', authorTag: 'Auteur', official: 'Équipe officielle', ph: 'Écrivez votre réponse', send: 'Publier la réponse', sending: 'Envoi…', cancel: 'Annuler', thanks: 'Votre réponse a été publiée.', err: 'La réponse n’a pas pu être publiée.', errAuth: 'Action non autorisée. Vérifiez votre connexion.', short: 'Veuillez écrire au moins 2 caractères.' },
+    es: { btnAdmin: 'Responder como equipo', btnAuthor: 'Añadir una respuesta', authorTag: 'Autor', official: 'Equipo oficial', ph: 'Escriba su respuesta', send: 'Publicar respuesta', sending: 'Enviando…', cancel: 'Cancelar', thanks: 'Su respuesta se ha publicado.', err: 'No se pudo publicar la respuesta.', errAuth: 'Sin permiso. Compruebe su sesión.', short: 'Escriba al menos 2 caracteres.' }
+  };
+  function rvr() { return RVR[String(KP.lang || 'ko').toLowerCase()] || RVR.ko; }
+  function memberToken() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+  function adminToken() { try { return localStorage.getItem('korenart_admin_token_v1') || ''; } catch (e) { return ''; } }
+  var adminState = { on: false, tok: '', checked: false };
   function rvq(k) {
     var d = RVQ[String(KP.lang || 'ko').toLowerCase()] || RVQ.ko;
     return d[k] != null ? d[k] : RVQ.ko[k];
@@ -402,17 +416,48 @@
       sum.appendChild(KP.h('span', { class: 'rvbox__avg', text: '★ ' + (Number(s.average_rating) || 0).toFixed(1) }));
       sum.appendChild(KP.h('span', { class: 'rvbox__unit', text: KP.t('rvAvg') + ' · ' + KP.t('rvCount', { n: n }) }));
     }
+    function replyEl(rp) {
+      var isAuthor = String(rp.author_type || 'admin') === 'author';
+      var D = rvr();
+      return KP.h('li', { class: 'rvreply' + (isAuthor ? ' rvreply--author' : ' rvreply--admin'), 'data-rv-reply-id': String(rp.id) }, [
+        KP.h('div', { class: 'rvreply__head' }, [
+          KP.h('span', { class: 'rvreply__badge', text: rp.author_name || (isAuthor ? '' : D.official) }),
+          isAuthor ? KP.h('span', { class: 'rvreply__tag', text: D.authorTag }) : null,
+          KP.h('time', { class: 'rvreply__date', text: fmtDate(rp.created_at) })
+        ].filter(Boolean)),
+        KP.h('p', { class: 'rvreply__text', html: safeHtml(rp.body) })
+      ]);
+    }
     function itemEl(r) {
       var rt = Number(r.rating) || 0;
       var who = (r.nickname || '') ? String(r.nickname) : '';
-      return KP.h('li', { class: 'rvitem' }, [
+      var D = rvr();
+      var kids = [
         KP.h('div', { class: 'rvitem__top' }, [
           KP.h('span', { class: 'rvitem__stars', 'aria-label': KP.t('rvStar', { n: rt }), text: starsText(rt) }),
           who ? KP.h('span', { class: 'rvitem__nick', text: who }) : null,
           KP.h('time', { class: 'rvitem__date', text: fmtDate(r.created_at) })
         ].filter(Boolean)),
         KP.h('p', { class: 'rvitem__text', html: safeHtml(r.comment) })
-      ]);
+      ];
+      var reps = r.replies || [];
+      if (reps.length) kids.push(KP.h('ul', { class: 'rvreplies' }, reps.map(replyEl)));
+      var canAuthor = Number(r.mine) === 1;
+      if (adminState.on || canAuthor) {
+        var acts = KP.h('div', { class: 'rvreply-actions' });
+        if (adminState.on) acts.appendChild(KP.h('button', { class: 'rvreplybtn rvreplybtn--admin', type: 'button', 'data-rv-reply-admin': String(r.id) }, D.btnAdmin));
+        if (canAuthor) acts.appendChild(KP.h('button', { class: 'rvreplybtn', type: 'button', 'data-rv-reply-author': String(r.id) }, D.btnAuthor));
+        kids.push(acts);
+        kids.push(KP.h('div', { class: 'rvreplyform', 'data-rv-replyform': String(r.id), 'data-mode': adminState.on ? 'admin' : 'author', hidden: true }, [
+          KP.h('textarea', { class: 'rvreplytext', rows: '2', maxlength: '1500', placeholder: D.ph }),
+          KP.h('div', { class: 'rvreplyrow' }, [
+            KP.h('button', { class: 'rvreplysend', type: 'button', 'data-rv-replysend': String(r.id) }, D.send),
+            KP.h('button', { class: 'rvreplycancel', type: 'button', 'data-rv-replycancel': '1' }, D.cancel)
+          ]),
+          KP.h('p', { class: 'rvreplymsg', role: 'status' })
+        ]));
+      }
+      return KP.h('li', { class: 'rvitem' }, kids);
     }
     function paintList() {
       KP.clear(list);
@@ -429,7 +474,8 @@
       cur.loading = true;
       /* 2026-12-23 — cache-buster(_t) + no-store: 등록 직후/재방문에도 엣지·브라우저 캐시에 걸린 옛 목록을 피한다 */
       var url = API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=' + LIMIT + '&offset=' + (reset ? 0 : cur.offset) + '&lang=' + encodeURIComponent(curLang()) + '&_t=' + Date.now();
-      fetch(url, { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+      var __hdrs = { Accept: 'application/json' }; var __mt = memberToken(); if (__mt) __hdrs['Authorization'] = 'Bearer ' + __mt;
+      fetch(url, { method: 'GET', cache: 'no-store', headers: __hdrs })
         .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, json: (function () { try { return JSON.parse(t); } catch (e) { return null; } })() }; }); })
         .then(function (res) {
           cur.loading = false;
@@ -480,6 +526,52 @@
     };
     paintStars(); paintSummary(); paintList();
     load(true);
+
+    /* ── 2026-12-24 답글 스레드: 운영팀(공식) 답글(어드민 세션 전용) + 작성자 본인 이어 답글 ── */
+    function sendReply(id, form) {
+      if (!form) return;
+      var D = rvr();
+      var ta = form.querySelector('.rvreplytext');
+      var msg = form.querySelector('.rvreplymsg');
+      var btn = form.querySelector('.rvreplysend');
+      var mode = form.getAttribute('data-mode') === 'author' ? 'author' : 'admin';
+      var text = String((ta && ta.value) || '').trim();
+      msg.className = 'rvreplymsg';
+      if (text.length < 2) { msg.textContent = D.short; if (ta) { try { ta.focus(); } catch (e) {} } return; }
+      btn.disabled = true; btn.textContent = D.sending;
+      var hdrs = { 'Content-Type': 'text/plain;charset=utf-8' };
+      if (mode === 'admin') hdrs['Authorization'] = 'Bearer ' + adminState.tok;
+      else { var mt = memberToken(); if (mt) hdrs['Authorization'] = 'Bearer ' + mt; }
+      var path = (mode === 'admin') ? ('/admin/reviews/' + id + '/reply') : ('/reviews/' + id + '/author-reply');
+      fetch(API + path, { method: 'POST', headers: hdrs, body: JSON.stringify({ text: text }) })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { st: r.status, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false; btn.textContent = D.send;
+          if (res.j && res.j.ok && res.j.reply) { msg.className = 'rvreplymsg is-ok'; msg.textContent = D.thanks; cur.loading = false; load(true); }
+          else { msg.className = 'rvreplymsg is-error'; msg.textContent = (res.st === 401 || res.st === 403) ? D.errAuth : D.err; }
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = D.send; msg.className = 'rvreplymsg is-error'; msg.textContent = D.err; });
+    }
+    box.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      var ab = t.closest('[data-rv-reply-admin]');
+      if (ab) { var f = box.querySelector('[data-rv-replyform="' + ab.getAttribute('data-rv-reply-admin') + '"]'); if (f) { f.setAttribute('data-mode', 'admin'); f.hidden = !f.hidden; } return; }
+      var au = t.closest('[data-rv-reply-author]');
+      if (au) { var f2 = box.querySelector('[data-rv-replyform="' + au.getAttribute('data-rv-reply-author') + '"]'); if (f2) { f2.setAttribute('data-mode', 'author'); f2.hidden = !f2.hidden; } return; }
+      var sb = t.closest('[data-rv-replysend]');
+      if (sb) { var id = sb.getAttribute('data-rv-replysend'); sendReply(id, box.querySelector('[data-rv-replyform="' + id + '"]')); return; }
+      var cb = t.closest('[data-rv-replycancel]');
+      if (cb) { var fc = cb.closest('[data-rv-replyform]'); if (fc) fc.hidden = true; return; }
+    });
+    (function () {
+      if (adminState.checked) { if (adminState.on) paintList(); return; }
+      adminState.checked = true;
+      var tk = adminToken(); if (!tk) return;
+      fetch(API + '/admin/me', { method: 'GET', headers: { 'Authorization': 'Bearer ' + tk, 'Accept': 'application/json' }, cache: 'no-store' })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) { if (j && j.ok) { adminState.on = true; adminState.tok = tk; if (cur.list.length) paintList(); } })
+        .catch(function () {});
+    })();
   }
 
   /* 2026-12-23 — 게임 상세 제목 아래 평점 배지: 실제 D1 데이터만 표시 (⭐ 평균 (N건) · 리뷰 보기 → / 0건이면 첫 리뷰 남기기 →) */

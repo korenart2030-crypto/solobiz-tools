@@ -278,6 +278,19 @@
       dateLocale: 'es-ES'
     }
   };
+  /* 2026-12-24 — 운영팀(공식) 답글 · 작성자 본인 이어 답글 UI 문구 (7개국 · 브랜드명 없음) */
+  var REPLY_I18N = {
+    ko: { btnAdmin: '운영팀 답변 달기', btnAuthor: '이어서 답글 달기', authorTag: '작성자', official: '운영팀 (공식)', ph: '답글 내용을 입력하세요', send: '답글 등록', sending: '등록 중…', cancel: '취소', thanks: '답글이 등록되었습니다.', err: '답글을 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.', errAuth: '권한이 없습니다. 로그인 상태를 확인해 주세요.', short: '2자 이상 입력해 주세요.' },
+    en: { btnAdmin: 'Reply as Support Team', btnAuthor: 'Add a follow-up reply', authorTag: 'Author', official: 'Support Team (Official)', ph: 'Write your reply', send: 'Post reply', sending: 'Posting…', cancel: 'Cancel', thanks: 'Your reply has been posted.', err: 'Could not post the reply. Please try again shortly.', errAuth: 'Not permitted. Please check that you are signed in.', short: 'Please write at least 2 characters.' },
+    ja: { btnAdmin: '運営チームとして返信', btnAuthor: '続けて返信する', authorTag: '投稿者', official: '運営チーム（公式）', ph: '返信内容を入力してください', send: '返信を投稿', sending: '投稿中…', cancel: 'キャンセル', thanks: '返信を投稿しました。', err: '返信を投稿できませんでした。しばらくしてから再度お試しください。', errAuth: '権限がありません。ログイン状態をご確認ください。', short: '2文字以上で入力してください。' },
+    zh: { btnAdmin: '以營運團隊身分回覆', btnAuthor: '追加後續回覆', authorTag: '原作者', official: '營運團隊（官方）', ph: '請輸入回覆內容', send: '送出回覆', sending: '送出中…', cancel: '取消', thanks: '回覆已送出。', err: '回覆送出失敗，請稍後再試。', errAuth: '沒有權限，請確認登入狀態。', short: '請至少輸入 2 個字。' },
+    de: { btnAdmin: 'Als Support-Team antworten', btnAuthor: 'Nachtrag schreiben', authorTag: 'Verfasser', official: 'Support-Team (Offiziell)', ph: 'Antwort eingeben', send: 'Antwort senden', sending: 'Wird gesendet…', cancel: 'Abbrechen', thanks: 'Antwort wurde gesendet.', err: 'Antwort konnte nicht gesendet werden. Bitte gleich noch einmal versuchen.', errAuth: 'Keine Berechtigung. Bitte Anmeldestatus prüfen.', short: 'Bitte mindestens 2 Zeichen eingeben.' },
+    fr: { btnAdmin: 'Répondre au nom de l’équipe', btnAuthor: 'Ajouter une réponse', authorTag: 'Auteur', official: 'Équipe officielle', ph: 'Écrivez votre réponse', send: 'Publier la réponse', sending: 'Envoi…', cancel: 'Annuler', thanks: 'Votre réponse a été publiée.', err: 'La réponse n’a pas pu être publiée. Réessayez dans un instant.', errAuth: 'Action non autorisée. Vérifiez votre connexion.', short: 'Veuillez écrire au moins 2 caractères.' },
+    es: { btnAdmin: 'Responder como equipo', btnAuthor: 'Añadir una respuesta', authorTag: 'Autor', official: 'Equipo oficial', ph: 'Escriba su respuesta', send: 'Publicar respuesta', sending: 'Enviando…', cancel: 'Cancelar', thanks: 'Su respuesta se ha publicado.', err: 'No se pudo publicar la respuesta. Inténtelo en un momento.', errAuth: 'Sin permiso. Compruebe su sesión.', short: 'Escriba al menos 2 caracteres.' }
+  };
+
+  function memberToken() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+  function adminToken() { try { return localStorage.getItem('korenart_admin_token_v1') || ''; } catch (e) { return ''; } }
 
   function detectContext() {
     var path = '';
@@ -332,7 +345,7 @@
     if (document.querySelector('link[data-krv-css]')) return;
     var href = window.KORENART_REVIEWS_CSS || '';
     if (!href && SCRIPT_SRC) {
-      try { href = new URL('../css/reviews.css', SCRIPT_SRC).href; } catch (e) {}
+      try { href = new URL('../css/reviews.css', SCRIPT_SRC).href + '?v=20261224rv1'; } catch (e) {}
     }
     if (!href) return;
     var link = document.createElement('link');
@@ -377,6 +390,8 @@
   function start(ctx) {
     var T = I18N[ctx.lang] || I18N.ko;
     var state = { rating: 0, list: [], summary: { average_rating: 0, review_count: 0, distribution: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 } }, offset: 0, limit: 10, hasMore: false, loading: false, submitting: false, online: false };
+    var R = REPLY_I18N[ctx.lang] || REPLY_I18N.ko;
+    state.adminOn = false; state.adminTok = '';
 
     function mountEl() {
       var existing = document.getElementById('korenart-reviews');
@@ -512,19 +527,46 @@
       els.bars.innerHTML = html;
     }
 
+    function replyHtml(rp) {
+      var isAuthor = String(rp.author_type || 'admin') === 'author';
+      var nm = rp.author_name || (isAuthor ? '' : R.official);
+      return '<li class="krv__reply' + (isAuthor ? ' krv__reply--author' : ' krv__reply--admin') + '" data-krv-reply-id="' + esc(rp.id) + '">' +
+        '<div class="krv__reply-head">' +
+          '<span class="krv__reply-badge">' + serverEscapedHtml(nm) + '</span>' +
+          (isAuthor ? '<span class="krv__reply-tag">' + esc(R.authorTag) + '</span>' : '') +
+          '<time class="krv__reply-date">' + esc(formatDate(rp.created_at, T.dateLocale)) + '</time>' +
+        '</div>' +
+        '<p class="krv__reply-text">' + serverEscapedHtml(rp.body) + '</p></li>';
+    }
+
     function reviewItemHtml(r) {
       var isMember = Number(r.is_member) ? 1 : 0;
       var rt = Math.max(1, Math.min(5, Number(r.rating) || 0));
       var date = formatDate(r.created_at, T.dateLocale);
-      return '<li class="krv__item" data-krv-review-id="' + esc(r.id) + '">' +
+      var rep = r.replies || [];
+      var canAuthor = Number(r.mine) === 1;
+      var h = '<li class="krv__item" data-krv-review-id="' + esc(r.id) + '">' +
         '<div class="krv__item-head">' +
           '<span class="krv__item-nick">' + serverEscapedHtml(r.nickname) + '</span>' +
           (isMember ? '<span class="krv__badge">' + esc(T.memberBadge) + '</span>' : '') +
           '<span class="krv__item-stars" aria-label="' + rt + esc(T.pointsSuffix) + '">' + starsText(rt) + '</span>' +
           '<time class="krv__item-date" datetime="' + esc(r.created_at) + '">' + esc(date) + '</time>' +
         '</div>' +
-        '<p class="krv__item-text">' + serverEscapedHtml(r.comment) + '</p>' +
-      '</li>';
+        '<p class="krv__item-text">' + serverEscapedHtml(r.comment) + '</p>';
+      if (rep.length) h += '<ul class="krv__replies">' + rep.map(replyHtml).join('') + '</ul>';
+      if (state.adminOn || canAuthor) {
+        h += '<div class="krv__reply-actions">' +
+          (state.adminOn ? '<button type="button" class="krv__replybtn krv__replybtn--admin" data-krv-reply-admin="' + esc(r.id) + '">✎ ' + esc(R.btnAdmin) + '</button>' : '') +
+          (canAuthor ? '<button type="button" class="krv__replybtn" data-krv-reply-author="' + esc(r.id) + '">↩ ' + esc(R.btnAuthor) + '</button>' : '') +
+          '</div>' +
+          '<div class="krv__replyform" data-krv-replyform="' + esc(r.id) + '" data-mode="' + (state.adminOn ? 'admin' : 'author') + '" hidden>' +
+          '<textarea class="krv__replytext" rows="2" maxlength="1500" placeholder="' + esc(R.ph) + '"></textarea>' +
+          '<div class="krv__replyrow"><button type="button" class="krv__replysend" data-krv-replysend="' + esc(r.id) + '">' + esc(R.send) + '</button>' +
+          '<button type="button" class="krv__replycancel" data-krv-replycancel="1">' + esc(R.cancel) + '</button></div>' +
+          '<p class="krv__replymsg" role="status"></p></div>';
+      }
+      h += '</li>';
+      return h;
     }
 
     function paintList() {
@@ -548,6 +590,7 @@
       if (reset) { state.offset = 0; state.list = []; }
       var url = apiUrl('/reviews?slug=' + encodeURIComponent(ctx.slug) + '&limit=' + state.limit + '&offset=' + state.offset + '&lang=' + encodeURIComponent(ctx.lang));
       var opts = { method: 'GET', headers: { 'Accept': 'application/json' } };
+      var __mt = memberToken(); if (__mt) { opts.headers['Authorization'] = 'Bearer ' + __mt; opts.cache = 'no-store'; }
       fetch(url, opts).then(function (resp) {
         return resp.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} return { ok: resp.ok, status: resp.status, json: j }; });
       }).then(function (res) {
@@ -673,6 +716,66 @@
     });
 
     els.more.addEventListener('click', function () { loadReviews(false); });
+
+    /* ── 2026-12-24 답글 스레드: 운영팀(공식) 답글(어드민 세션 전용) + 작성자 본인 이어 답글 ── */
+    function toggleReply(id) {
+      var f = root.querySelector('[data-krv-replyform="' + id + '"]');
+      if (!f) return;
+      var show = f.hidden;
+      var all = root.querySelectorAll('[data-krv-replyform]');
+      for (var i = 0; i < all.length; i++) all[i].hidden = true;
+      f.hidden = !show;
+      if (show) { var ta = f.querySelector('.krv__replytext'); if (ta) setTimeout(function () { try { ta.focus(); } catch (e) {} }, 30); }
+    }
+    function sendReply(id, form) {
+      if (!form) return;
+      var ta = form.querySelector('.krv__replytext');
+      var msg = form.querySelector('.krv__replymsg');
+      var btn = form.querySelector('[data-krv-replysend]');
+      var mode = form.getAttribute('data-mode') === 'author' ? 'author' : 'admin';
+      var text = String((ta && ta.value) || '').trim();
+      msg.className = 'krv__replymsg';
+      if (text.length < 2) { msg.textContent = R.short; if (ta) { try { ta.focus(); } catch (e) {} } return; }
+      btn.disabled = true; btn.textContent = R.sending;
+      var headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+      if (mode === 'admin') headers['Authorization'] = 'Bearer ' + state.adminTok;
+      else { var mt = memberToken(); if (mt) headers['Authorization'] = 'Bearer ' + mt; }
+      var path = (mode === 'admin') ? ('/admin/reviews/' + id + '/reply') : ('/reviews/' + id + '/author-reply');
+      fetch(apiBase() + path, { method: 'POST', headers: headers, body: JSON.stringify({ text: text }) })
+        .then(function (resp) { return resp.json().catch(function () { return null; }).then(function (j) { return { st: resp.status, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false; btn.textContent = R.send;
+          if (res.j && res.j.ok && res.j.reply) {
+            msg.className = 'krv__replymsg is-ok'; msg.textContent = R.thanks;
+            loadReviews(true);
+          } else {
+            msg.className = 'krv__replymsg is-error';
+            msg.textContent = (res.st === 401 || res.st === 403) ? R.errAuth : R.err;
+          }
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = R.send; msg.className = 'krv__replymsg is-error'; msg.textContent = R.err; });
+    }
+    root.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      var ab = t.closest('[data-krv-reply-admin]');
+      if (ab) { var ida = ab.getAttribute('data-krv-reply-admin'); var fa = root.querySelector('[data-krv-replyform="' + ida + '"]'); if (fa) fa.setAttribute('data-mode', 'admin'); toggleReply(ida); return; }
+      var au = t.closest('[data-krv-reply-author]');
+      if (au) { var idb = au.getAttribute('data-krv-reply-author'); var fb = root.querySelector('[data-krv-replyform="' + idb + '"]'); if (fb) fb.setAttribute('data-mode', 'author'); toggleReply(idb); return; }
+      var sb = t.closest('[data-krv-replysend]');
+      if (sb) { var idc = sb.getAttribute('data-krv-replysend'); sendReply(idc, root.querySelector('[data-krv-replyform="' + idc + '"]')); return; }
+      var cb = t.closest('[data-krv-replycancel]');
+      if (cb) { var fc = cb.closest('[data-krv-replyform]'); if (fc) fc.hidden = true; return; }
+    });
+
+    /* 어드민 세션 확인: /admin/ 비밀번호 로그인으로 받은 어드민 토큰이 있고 서버 /api/admin/me 가 확인할 때만 [운영팀 답변 달기] 노출 */
+    (function () {
+      var tk = adminToken();
+      if (!tk) return;
+      fetch(apiUrl('/admin/me'), { method: 'GET', headers: { 'Authorization': 'Bearer ' + tk, 'Accept': 'application/json' }, cache: 'no-store' })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) { if (j && j.ok) { state.adminOn = true; state.adminTok = tk; if (state.list.length) paintList(); } })
+        .catch(function () {});
+    })();
 
     paintSummary(state.summary);
     root.setAttribute('data-krv-state', 'loading');

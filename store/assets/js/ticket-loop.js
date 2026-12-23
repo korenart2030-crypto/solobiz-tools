@@ -851,6 +851,14 @@
        master-frame 인라인 배지(#mpf [data-ktl-badge])가 화면에 보이는 동안은 float 를 숨겨(중복 0)
        그 배지가 스크롤로 화면 밖으로 나가면(rect.bottom <= 4) sticky '더보기' 바 바로 아래에 나타난다. */
   var floatSyncFn = null;
+  /* 2026-12-24 — 사주·운세·AI 상담 페이지(로컬 /play/fortune/* · gameok /fortune/*): 상단 헤더 스트립(#mpf)에
+     인라인 `N장` 배지가 있으므로 떠다니는 float 배지를 만들지 않는다(390px 본문 글자 겹침 0). */
+  function isFortunePage() {
+    try {
+      var p = String(location.pathname || '');
+      return /^\/(play\/)?fortune\//.test(p);
+    } catch (e) { return false; }
+  }
   function injectReadBadge() {
     var grp = document.querySelector('.topbar .grp');
     if (grp) {
@@ -869,6 +877,7 @@
       topin.appendChild(bi2);
       return;
     }
+    if (isFortunePage()) return; /* 헤더 스트립 인라인 배지만 사용 */
     if (document.querySelector('.ktl-badge--float')) return;
     var b = makeBadge();
     b.classList.add('ktl-badge--float');

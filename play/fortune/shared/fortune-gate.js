@@ -152,6 +152,50 @@
   };
   var T = G[LANG] || G.ko;
 
+  /* ── 2026-12-24 — 요약본 맨 끝 CTA 1개 (7개국 현지어 · 단일언어) ── */
+  var CTA = {
+    ko: { tag: '정밀 분석 · 열람권 3장', title: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장', btn: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장', btnVip: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장 — 구독자 무제한', sub: '열람권 3장 · 구독자는 광고·제휴·홍보 없는 무제한', vaultLink: '📚 내 보관함에 영구 보관 →', saved: '내 보관함에 저장됨' },
+    en: { tag: 'Detailed analysis · 3 tickets', title: 'View the full detailed analysis + A4 Print / PDF save', btn: 'View full detailed analysis + A4 Print/PDF', btnVip: 'View full detailed analysis + A4 Print/PDF — Subscriber Unlimited', sub: '3 tickets · Subscribers: unlimited with no ads, affiliate links or promos', vaultLink: '📚 Saved forever in My Vault →', saved: 'Saved in My Vault' },
+    ja: { tag: '詳細鑑定 · 閲覧券 3枚', title: '詳細鑑定の全文を見る + A4 印刷／PDF 保存', btn: '詳細鑑定の全文を見る + A4 印刷／PDF', btnVip: '詳細鑑定の全文を見る + A4 印刷／PDF — 購読者は無制限', sub: '閲覧券 3枚 · 購読者は広告・提携・宣伝なしの無制限', vaultLink: '📚 マイ保管庫に永久保存 →', saved: 'マイ保管庫に保存済み' },
+    zh: { tag: '詳細解讀 · 閱覽券 3 張', title: '查看完整詳細解讀 + A4 列印／PDF 儲存', btn: '查看完整詳細解讀 + A4 列印／PDF', btnVip: '查看完整詳細解讀 + A4 列印／PDF — 訂閱者無限', sub: '閱覽券 3 張 · 訂閱者可享無廣告、無聯盟、無宣傳的無限閱覽', vaultLink: '📚 永久保存在我的保管庫 →', saved: '已保存至我的保管庫' },
+    de: { tag: 'Ausführliche Deutung · 3 Pässe', title: 'Vollständige ausführliche Deutung ansehen + A4-Druck/PDF speichern', btn: 'Vollständige Deutung ansehen + A4-Druck/PDF', btnVip: 'Vollständige Deutung ansehen + A4-Druck/PDF — Abonnenten unbegrenzt', sub: '3 Pässe · Abonnenten: unbegrenzt ohne Werbung, Partnerlinks oder Aktionen', vaultLink: '📚 Dauerhaft in „Mein Tresor“ gespeichert →', saved: 'In „Mein Tresor“ gespeichert' },
+    fr: { tag: 'Lecture détaillée · 3 passes', title: 'Voir la lecture détaillée complète + impression A4 / PDF', btn: 'Voir la lecture complète + A4 / PDF', btnVip: 'Voir la lecture complète + A4 / PDF — abonnés illimité', sub: '3 passes · Abonnés : illimité sans publicité, affiliation ni promotion', vaultLink: '📚 Conservé à vie dans « Mon coffre » →', saved: 'Enregistré dans « Mon coffre »' },
+    es: { tag: 'Lectura detallada · 3 pases', title: 'Ver la lectura detallada completa + impresión A4 / PDF', btn: 'Ver la lectura completa + A4 / PDF', btnVip: 'Ver la lectura completa + A4 / PDF — suscriptores ilimitado', sub: '3 pases · Suscriptores: ilimitado sin anuncios, afiliación ni promociones', vaultLink: '📚 Guardado para siempre en «Mi baúl» →', saved: 'Guardado en «Mi baúl»' }
+  };
+  function _cta() { return CTA[LANG] || CTA.ko; }
+
+  /* ── 2026-12-24 — 통합 보관함(내 사주·타로) 영구 저장 · 다시 열기 ── */
+  var K_MTOKEN = 'korenart_member_token_v1';
+  var K_REPLAY = 'fx_replay_v1';
+  var API_BASE = String((g.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api')).replace(/\/+$/, '');
+  function memberToken() { try { return localStorage.getItem(K_MTOKEN) || ''; } catch (e) { return ''; } }
+  function replayItem() { try { var o = JSON.parse(localStorage.getItem(K_REPLAY) || 'null'); return (o && o.key) ? o : null; } catch (e) { return null; } }
+  function isReplayKey(k) { var it = replayItem(); return !!(it && it.key === k); }
+  function vaultUrl() { return '/store/vault/' + (LANG === 'ko' ? '' : LANG + '/'); }
+  function saveVault(silent) {
+    if (!cur || !cur.rpt || !cur.rpt.input) return;
+    var mt = memberToken();
+    if (!mt) return;
+    if (cur.savedFor === cur.key) return;
+    cur.savedFor = cur.key;
+    var label = '';
+    try { var bl = doc.getElementById('birth-line'); if (bl) label = String(bl.textContent || '').trim(); } catch (e) {}
+    if (!label) label = String(cur.rpt.birthLine || '').trim();
+    var payload = { kind: cur.type, lang: LANG, key: cur.key, label: String(label || '').slice(0, 150), input: cur.rpt.input };
+    fetch(API_BASE + '/vault/fortune', {
+      method: 'POST', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + mt },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        if (j && j.ok) {
+          try { doc.documentElement.setAttribute('data-fx-vault', 'saved'); } catch (e0) {}
+          try { var n = doc.querySelector('[data-fx-vault-note]'); if (n) n.textContent = _cta().saved; } catch (e1) {}
+        } else { cur.savedFor = ''; }
+      })
+      .catch(function () { cur.savedFor = ''; });
+  }
+
   var DATE_LOCALE = { ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-TW', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' }[LANG] || 'en-US';
 
   /* ---------- tiny helpers ---------- */
@@ -353,26 +397,41 @@
     }
   }
 
-  /* ---------- lock boundary box (spot b: notice right above the unlock button) ---------- */
+  /* ---------- 2026-12-24 — 요약본 맨 끝 CTA 박스 (중간 반복 잠금 버튼 제거 · 큰 버튼 1개) ---------- */
   function buildLockBox(root, type) {
     if (root.querySelector('#fx-lock-box')) return;
-    var box = mkEl('section', 'fx-lock-box');
+    var C = _cta();
+    var box = mkEl('section', 'fx-cta-box');
     box.id = 'fx-lock-box';
     box.setAttribute('data-fx', 'lock-box');
-    box.setAttribute('aria-label', T.lockTag);
+    box.setAttribute('aria-label', C.tag);
     box.innerHTML =
-      '<span class="fx-lock-tag">🔒 ' + esc(T.lockTag) + '</span>' +
-      '<h2 class="fx-lock-title">' + esc(T.lockTitle) + '</h2>' +
-      '<div class="fx-lock-today" id="fx-lock-today"><b>' + esc(T.todayLabel) + '</b><span data-fx-today-text="1"></span></div>' +
-      '<p class="fx-lock-desc">' + esc(T.lockDesc) + '</p>' +
-      '<div class="fx-notice" data-fx-notice="lock">' + noticeHtml() + '</div>' +
+      '<span class="fx-cta-tag">🔒 ' + esc(C.tag) + '</span>' +
+      '<h2 class="fx-cta-title">' + esc(C.title) + '</h2>' +
+      '<p class="fx-cta-today"><b>' + esc(T.todayLabel) + '</b> <span data-fx-today-text="1"></span></p>' +
       '<button type="button" class="fx-unlock-btn" id="fx-unlock-btn" data-fx="unlock" data-fx-cost="' + COST + '"></button>' +
-      '<p class="fx-need" id="fx-need" hidden role="alert"></p>' +
-      '<p class="fx-conv" data-fx-conv="1">' + esc(T.convLine + ' ' + T.truthLine) + '</p>';
-    var anchor = (type === 'west') ? root.querySelector('#sec-core') : (root.querySelector('#sec-elem') || root.querySelector('#sec-board') || root.querySelector('#sec-chart'));
-    insertAfter(anchor, box);
+      '<p class="fx-cta-sub">' + esc(C.sub) + '</p>' +
+      '<p class="fx-need" id="fx-need" hidden role="alert"></p>';
+    placeLockBox(root, type, box);
     var btn = box.querySelector('#fx-unlock-btn');
     if (btn) btn.addEventListener('click', onClickUnlock);
+  }
+
+  /* 요약본 맨 끝에 1개만 배치: east = 별자리 섹션 뒤(관련 책 섹션 바로 앞) · west = Tier 1 요약(sec-core) 끝 */
+  function placeLockBox(root, type, box) {
+    if (type === 'west') {
+      var pil = root.querySelector('#sec-pillars');
+      if (pil && pil.parentNode) { pil.parentNode.insertBefore(box, pil); return; }
+      var core = root.querySelector('#sec-core');
+      if (core) { insertAfter(core, box); return; }
+      insertAfter(root.querySelector('#sec-head') || root.firstChild, box);
+      return;
+    }
+    var rel = root.querySelector('#sec-related');
+    if (rel && rel.parentNode) { rel.parentNode.insertBefore(box, rel); return; }
+    var zodi = root.querySelector('#sec-zodiac');
+    if (zodi) { insertAfter(zodi, box); return; }
+    insertAfter(root.querySelector('#sec-elem') || root.querySelector('#sec-board') || root.querySelector('#sec-chart'), box);
   }
 
   /* ---------- print bar (visible only when unlocked / VIP) ---------- */
@@ -384,7 +443,8 @@
     bar.innerHTML =
       '<span class="fx-unlocked-badge" data-fx-unlocked-badge="1"></span>' +
       '<button type="button" class="fx-print-btn" id="fx-print-btn" data-fx="print">' + esc(T.printBtn) + '</button>' +
-      '<small class="fx-print-note">' + esc(T.convLine + ' ' + T.truthLine) + '</small>';
+      (memberToken() ? '<a class="fx-vault-link" href="' + esc(vaultUrl()) + '" data-fx-vault-link="1">' + esc(_cta().vaultLink) + '</a>' : '') +
+      '<small class="fx-print-note">' + esc(T.convLine + ' ' + T.truthLine) + ' <span data-fx-vault-note="1"></span></small>';
     var head = root.querySelector('#fx-print-head');
     if (head && head.parentNode === root) insertAfter(head, bar);
     else root.insertBefore(bar, root.firstChild);
@@ -421,7 +481,7 @@
         var tt = box.querySelector('[data-fx-today-text]');
         if (tt) tt.textContent = (type === 'west') ? westToday(cur.rpt) : eastToday(cur.rpt);
         var ub = box.querySelector('#fx-unlock-btn');
-        if (ub) ub.textContent = vip ? T.unlockVip : T.unlockBtn;
+        if (ub) ub.textContent = vip ? _cta().btnVip : _cta().btn;
         var need = box.querySelector('#fx-need');
         if (need) need.hidden = true;
       }
@@ -432,7 +492,7 @@
   function repaint() {
     if (!cur) return;
     var vip = isVip();
-    var paid = isKeyUnlocked(cur.key);
+    var paid = isKeyUnlocked(cur.key) || isReplayKey(cur.key);
     paint(vip || paid, vip, paid);
   }
 
@@ -446,10 +506,13 @@
     if (!rpt || !rpt.input) return;
     var key = readingKey(type, rpt.input);
     cur = { root: root, type: type, rpt: rpt, key: key };
+    if (isReplayKey(key)) { try { rememberKey(key); } catch (eR) {} }
     buildPrintParts(root, type, rpt);
     buildLockBox(root, type);
     buildPrintBar(root);
     repaint();
+    /* 2026-12-24 — 열려 있는 상태(3장 해금 기억 · 보관함에서 다시 열기 · 구독자)면 회원 이메일 보관함에 영구 저장 */
+    try { if (isVip() || isKeyUnlocked(key) || isReplayKey(key)) saveVault(true); } catch (eV) {}
   }
 
   function onClickUnlock() {
@@ -469,6 +532,7 @@
     }
     rememberKey(cur.key);
     paint(true, false, true);
+    try { saveVault(true); } catch (eV) {}
     try { if (g.KTlLoop && g.KTlLoop.refreshBadges) g.KTlLoop.refreshBadges(true); } catch (e1) {}
     try { doc.dispatchEvent(new CustomEvent('fx:unlock', { detail: { key: cur.key, cost: COST } })); } catch (e2) {}
   }

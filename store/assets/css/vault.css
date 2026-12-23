@@ -1,0 +1,60 @@
+/* ============================================================================
+   korenart.kr — 통합 보관함 `내 보관함` (2탭: 내 사주·타로 / 내 AI 상담) 2026-12-24
+   · 회원 이메일(korenart_member_token_v1) 기준 D1 영구 보관
+   · 스토어 톤: paper #FFFDF8 · ink #15170F · navy #10368B · gold #B58420
+   ============================================================================ */
+.vlt-wrap { max-width: 920px; margin: 0 auto; padding: 14px 16px 40px; box-sizing: border-box; }
+.vlt-head { margin: 6px 0 12px; }
+.vlt-h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 32px); font-weight: 900; letter-spacing: -.02em; color: #15170F; line-height: 1.25; }
+.vlt-lead { margin: 0; font-size: 15px; line-height: 1.55; color: #6C6F63; font-weight: 600; word-break: keep-all; }
+.vlt-email { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #10368B; background: #EEF3FB; border: 1px solid rgba(16, 54, 139, .25); border-radius: 999px; padding: 3px 10px; }
+
+.vlt-tabs { display: flex; gap: 8px; margin: 14px 0 14px; border-bottom: 2px solid #E2DCCE; }
+.vlt-tab { appearance: none; border: 1.5px solid #E2DCCE; border-bottom: 0; background: #F7F4EA; color: #4A4D43; font: inherit; font-size: 15.5px; font-weight: 900; padding: 12px 16px; border-radius: 14px 14px 0 0; cursor: pointer; line-height: 1.3; margin-bottom: -2px; }
+.vlt-tab[aria-selected="true"] { background: #FFFFFF; color: #10368B; border-color: #10368B; border-bottom: 2px solid #FFFFFF; box-shadow: 0 -2px 0 #10368B inset; }
+.vlt-tab:hover { color: #10368B; }
+.vlt-tab__n { display: inline-block; margin-left: 6px; font-size: 12.5px; font-weight: 900; color: #FFFFFF; background: #10368B; border-radius: 999px; padding: 1px 7px; vertical-align: 1px; }
+
+.vlt-panel[hidden] { display: none !important; }
+.vlt-panel__lead { margin: 0 0 10px; font-size: 14px; color: #6C6F63; line-height: 1.55; font-weight: 600; word-break: keep-all; }
+.vlt-empty { border: 1.5px dashed #C9C2AD; border-radius: 16px; padding: 26px 16px; text-align: center; background: #FBF8F0; }
+.vlt-empty b { display: block; font-size: 16.5px; font-weight: 900; color: #15170F; margin-bottom: 6px; }
+.vlt-empty p { margin: 0 0 12px; font-size: 14.5px; color: #6C6F63; line-height: 1.55; word-break: keep-all; }
+.vlt-empty a, .vlt-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 8px 18px; border-radius: 12px; background: #10368B; color: #FFFFFF !important; font-weight: 900; font-size: 15.5px; text-decoration: none; border: 0; cursor: pointer; }
+.vlt-login { border: 1.5px solid #10368B; border-radius: 16px; padding: 20px 16px; background: #EEF3FB; text-align: center; }
+.vlt-login b { display: block; font-size: 17px; font-weight: 900; color: #10368B; margin-bottom: 6px; }
+.vlt-login p { margin: 0 0 12px; font-size: 14.5px; color: #3B4A63; line-height: 1.55; word-break: keep-all; }
+
+.vlt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.vlt-item { border: 1.5px solid #E2DCCE; border-radius: 16px; padding: 13px 14px; background: #FFFDF8; box-shadow: 0 1px 2px rgba(21,23,15,.04); }
+.vlt-item__top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 4px; }
+.vlt-badge { font-size: 12px; font-weight: 900; color: #10368B; background: #EEF3FB; border: 1px solid rgba(16,54,139,.28); border-radius: 999px; padding: 2px 9px; line-height: 1.5; }
+.vlt-badge--gold { color: #6B4A0B; background: #FBF0D3; border-color: #E2C785; }
+.vlt-item__date { margin-left: auto; font-size: 12.5px; color: #6C6F63; font-weight: 700; }
+.vlt-item__label { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; color: #15170F; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.vlt-item__q { margin: 0 0 8px; font-size: 15px; color: #33362E; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vlt-item__meta { font-size: 13px; color: #6C6F63; font-weight: 700; }
+.vlt-item__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vlt-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: 11px; border: 0; background: #10368B; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 900; cursor: pointer; text-decoration: none; line-height: 1.25; }
+.vlt-btn:hover { filter: brightness(1.08); }
+.vlt-btn--ghost { background: transparent; color: #6C6F63 !important; border: 1.5px solid #D8D2C3; font-weight: 800; font-size: 13.5px; min-height: 40px; padding: 6px 12px; }
+.vlt-btn--ghost:hover { background: #F4EFE2; filter: none; }
+.vlt-msg { margin: 8px 0 0; font-size: 13.5px; font-weight: 800; color: #B3261E; min-height: 1em; }
+.vlt-foot { margin-top: 22px; font-size: 12.5px; color: #8A8F8A; text-align: center; line-height: 1.6; }
+
+@media (max-width: 480px) {
+  .vlt-wrap { padding: 10px 12px 32px; }
+  .vlt-tabs { gap: 6px; }
+  .vlt-tab { flex: 1 1 0; padding: 11px 8px; font-size: 14px; text-align: center; }
+  .vlt-tab__n { margin-left: 4px; }
+  .vlt-item__date { margin-left: 0; width: 100%; }
+}
+
+/* 상단 바 (자체 — 스토어·플레이 공통 헤더와 별도로 가벼운 자체 상단 바) */
+.vlt-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;max-width:920px;margin:0 auto;padding:12px 16px 4px}
+.vlt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:16px;color:#15170F;text-decoration:none}
+.vlt-brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#10368B;color:#fff;font-style:normal;font-size:12px;font-weight:900}
+.vlt-lang{display:flex;flex-wrap:wrap;gap:4px}
+.vlt-lang a{font-size:12.5px;font-weight:800;color:#10368B;text-decoration:none;padding:4px 8px;border-radius:999px;border:1px solid #D8D2C3;background:#FFFDF8;line-height:1.4}
+.vlt-lang a.is-on{background:#10368B;color:#fff;border-color:#10368B}
+.vlt-backstore{font-size:13px;font-weight:800;color:#10368B;text-decoration:none}

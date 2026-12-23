@@ -406,12 +406,49 @@ table.src-tbl a:hover{text-decoration:underline}
 <meta name="keywords" content="코렌아트 프레스, KORENART PRESS, 게임오케이, GAMEOK, 무료 전자책, 무료 수험서, 무료 웹툰, 무료 웹게임, 무료 사주, 무료 운세, 사주팔자, 자격증, 공무원, 전기기사, 공인중개사, 요양보호사, 고스톱, 사주, 타로, 웹툰, korenart.kr">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "코렌아트 프레스", "alternateName": ["코렌아트 프레스", "KORENART PRESS", "게임오케이", "GAMEOK"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/icon-v2-192.png", "sameAs": ["https://korenart.kr/play/", "https://gameok.net/"], "description": "코렌아트 프레스(KORENART PRESS) · 게임오케이(GAMEOK) — 무료 전자책 · 수험서 · 웹툰 · 무료 웹게임 · 사주/운세 종합 아카이브. 부제: 평생놀이터."}</script>
 <link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261223u21">
+<style>
+  /* 2026-12-24 — 리뷰 · 운영팀 답글 관리 */
+  #toMainBtn{white-space:nowrap}
+  .rv-top{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .rv-search{flex:1 1 240px;min-width:0;padding:9px 12px;border:1.5px solid var(--line,#E2DAC7);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:inherit}
+  .rv-sel{padding:9px 10px;border:1.5px solid var(--line,#E2DAC7);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:inherit}
+  .rv-count{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+  .rv-card{border:1.5px solid var(--line,#E2DAC7);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#fff}
+  .rv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+  .rv-id{color:var(--muted);font-weight:800}
+  .rv-slug{font-weight:800;color:#10368B;word-break:break-all}
+  .rv-lang{padding:1px 7px;border-radius:999px;border:1px solid var(--line,#E2DAC7);font-weight:800;font-size:11.5px;text-transform:uppercase}
+  .rv-stars{color:#E0A526;letter-spacing:1px;font-size:14px}
+  .rv-nick{font-weight:800}
+  .rv-mem{padding:1px 7px;border-radius:999px;background:#EEF3FB;color:#10368B;font-weight:800;font-size:11.5px}
+  .rv-date{color:var(--muted);font-size:12px;margin-left:auto}
+  .rv-mail{color:var(--muted);font-size:12px}
+  .rv-comment{margin:6px 0 0;font-size:14.5px;line-height:1.55;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .rv-replies{list-style:none;margin:9px 0 0;padding:0 0 0 10px;border-left:3px solid var(--line,#E2DAC7);display:flex;flex-direction:column;gap:7px}
+  .rv-reply{border:1px solid var(--line,#E2DAC7);border-radius:11px;padding:8px 11px;background:#FAF9F4;font-size:13.5px}
+  .rv-reply--admin{background:#EEF3FB;border-color:rgba(16,54,139,.3);border-left:4px solid #10368B}
+  .rv-reply__head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:2px}
+  .rv-reply__head b{color:#10368B;font-weight:900}
+  .rv-reply--author .rv-reply__head b{color:inherit}
+  .rv-reply__head time{color:var(--muted);font-size:12px;margin-left:auto}
+  .rv-tag{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;border:1px solid var(--line,#E2DAC7);color:var(--muted)}
+  .rv-tag--admin{color:#10368B;border-color:rgba(16,54,139,.35);background:#fff}
+  .rv-reply p{margin:0;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+  .rv-form{margin-top:9px}
+  .rv-text{width:100%;min-height:58px;padding:9px 11px;border:1.5px solid var(--line,#E2DAC7);border-radius:10px;font:inherit;font-size:14px;line-height:1.5;background:#fff;color:inherit;resize:vertical;box-sizing:border-box}
+  .rv-frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+  .rv-msg{font-size:12.5px;font-weight:800}
+  .rv-msg.is-err{color:#B3261E}
+  .rv-msg.is-ok{color:#15803D}
+  @media (max-width:640px){.rv-date{margin-left:0;width:100%}.rv-text{font-size:16px}}
+</style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
     <div class="brand"><span class="dot"></span>KORENART <small>ADMIN</small></div>
+    <a class="tbtn" id="toMainBtn" href="https://korenart.kr/" style="margin-left:12px;text-decoration:none;display:inline-flex;align-items:center">🏠 메인 사이트로 이동</a>
     <div class="spacer"></div>
     <div class="top-actions" id="topActions" hidden>
       <span class="who" id="who"></span>
@@ -490,6 +527,7 @@ table.src-tbl a:hover{text-decoration:underline}
       <button type="button" class="dash-tab" data-view="revenue" role="tab" aria-selected="false">💰 수익 통합</button>
       <button type="button" class="dash-tab" data-view="sources" role="tab" aria-selected="false">🧾 내 수익원·정산 총괄표</button>
       <button type="button" class="dash-tab" data-view="links" role="tab" aria-selected="false">🔗 사이트별 링크</button>
+      <button type="button" class="dash-tab" data-view="reviews" role="tab" aria-selected="false">⭐ 리뷰 · 운영팀 답글</button>
     </nav>
 
     <!-- ① 트래픽·퍼널 -->
@@ -614,6 +652,22 @@ table.src-tbl a:hover{text-decoration:underline}
         <div class="lk-jump" id="lkJump" aria-label="카테고리 바로가기"></div>
         <div class="lk-count" id="lkCount" role="status"></div>
         <div id="linkDir"></div>
+      </section>
+    </div>
+
+    <!-- ⑤ 리뷰 · 운영팀 (공식) 답글 -->
+    <div class="dash-view" id="view-reviews" data-view="reviews" hidden>
+      <section class="panel">
+        <h2>⭐ 리뷰 · 운영팀 (공식) 답글 <small>최신 리뷰 목록 · 운영팀 공식 답글 작성/수정 · 작성자 이어 답글 확인</small></h2>
+        <p class="hint">운영팀 답글은 <b>/admin/ 비밀번호 로그인</b>으로 발급된 관리자 세션에서만 등록됩니다(일반 이메일 로그인으로는 불가). 리뷰 작성자 본인은 <b>같은 이메일로 로그인했을 때만</b> 이어 답글을 달 수 있습니다 — 제3자 자유 댓글 없음.</p>
+        <div class="rv-top">
+          <input id="rvSearch" class="rv-search" type="search" autocomplete="off" placeholder="🔎 리뷰 내용 · 닉네임 · 슬러그 · 번호 검색" aria-label="리뷰 검색">
+          <select id="rvLang" class="rv-sel" aria-label="언어">
+            <option value="">전체 언어</option><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option>
+          </select>
+          <button type="button" class="tbtn" id="rvRefresh">↻ 새로고침</button>
+        </div>
+        <div id="adminReviews"><p class="mut" style="font-size:13px;color:var(--muted)">불러오는 중…</p></div>
       </section>
     </div>
 
@@ -1291,7 +1345,80 @@ table.src-tbl a:hover{text-decoration:underline}
     [].forEach.call(document.querySelectorAll(".dash-view"), function (el) {
       el.hidden = el.getAttribute("data-view") !== v;
     });
+    if (v === "reviews" && state.token) { try { loadAdminReviews(); } catch (eRV) {} }
   }
+
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-24 — 리뷰 · 운영팀(공식) 답글 관리 (관리자 세션 전용 API)
+     ══════════════════════════════════════════════════════════════ */
+  var RV_OFFICIAL = { ko: "운영팀 (공식)", en: "Support Team (Official)", ja: "運営チーム（公式）", zh: "營運團隊（官方）", de: "Support-Team (Offiziell)", fr: "Équipe officielle", es: "Equipo oficial" };
+  var rvState = { loaded: false, list: [], q: "", lang: "", total: 0 };
+  function rvStars(n) { var s = ""; for (var i = 0; i < 5; i++) s += i < n ? "★" : "☆"; return s; }
+  function rvDate(iso) { try { var d = new Date(iso); return d.toLocaleString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return String(iso || "").slice(0, 16); } }
+  function rvUnesc(s) { return String(s == null ? "" : s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '\"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"); }
+  function paintAdminReviews() {
+    var box = $("adminReviews"); if (!box) return;
+    if (!rvState.list.length) { box.innerHTML = '<div class="empty-box">조건에 맞는 리뷰가 없습니다.</div>'; return; }
+    var h = '<div class="rv-count">총 ' + fmtNum(rvState.total) + '건 · 표시 ' + rvState.list.length + '건</div>';
+    rvState.list.forEach(function (r) {
+      var off = RV_OFFICIAL[r.lang] || RV_OFFICIAL.ko;
+      h += '<article class="rv-card" data-rv-id="' + r.id + '">';
+      h += '<div class="rv-head"><b class="rv-id">#' + r.id + '</b><span class="rv-slug">' + esc(r.slug) + '</span><span class="rv-lang">' + esc(r.lang) + '</span><span class="rv-stars">' + rvStars(Number(r.rating) || 0) + '</span><span class="rv-nick">' + esc(r.nickname || "(익명)") + '</span>' + (Number(r.is_member) ? '<span class="rv-mem">회원</span>' : '') + '<time class="rv-date">' + esc(rvDate(r.created_at)) + '</time>' + (r.has_author_email ? '<span class="rv-mail">✉ ' + esc(r.author_email) + '</span>' : '') + '</div>';
+      h += '<p class="rv-comment">' + esc(rvUnesc(r.comment)) + '</p>';
+      if (r.replies && r.replies.length) {
+        h += '<ul class="rv-replies">';
+        r.replies.forEach(function (rp) {
+          var isAuthor = rp.author_type === "author";
+          h += '<li class="rv-reply ' + (isAuthor ? "rv-reply--author" : "rv-reply--admin") + '"><div class="rv-reply__head"><b>' + esc(rp.author_name || (isAuthor ? "작성자" : off)) + '</b><span class="rv-tag' + (isAuthor ? "" : " rv-tag--admin") + '">' + (isAuthor ? "작성자 이어 답글" : "공식 답글") + '</span><time>' + esc(rvDate(rp.created_at)) + (rp.updated_at ? " · 수정 " + esc(rvDate(rp.updated_at)) : "") + '</time></div><p>' + esc(rvUnesc(rp.body)) + '</p></li>';
+        });
+        h += '</ul>';
+      }
+      var myAdmin = (r.replies || []).filter(function (x) { return x.author_type !== "author"; })[0] || null;
+      h += '<div class="rv-form" data-rv-form="' + r.id + '" data-reply-id="' + (myAdmin ? myAdmin.id : "") + '"><textarea class="rv-text" rows="2" maxlength="2000" placeholder="' + esc(off + " 답글 내용을 입력하세요") + '">' + (myAdmin ? esc(rvUnesc(myAdmin.body)) : "") + '</textarea><div class="rv-frow"><button type="button" class="tbtn rv-send" data-rv-send="' + r.id + '">' + (myAdmin ? "✎ 운영팀 답글 수정" : "✎ 운영팀 답변 달기") + '</button><span class="rv-msg" data-rv-msg="' + r.id + '" role="status"></span></div></div>';
+      h += '</article>';
+    });
+    box.innerHTML = h;
+  }
+  function loadAdminReviews() {
+    var box = $("adminReviews"); if (!box) return Promise.resolve();
+    box.innerHTML = '<p class="mut" style="font-size:13px;color:var(--muted)">불러오는 중…</p>';
+    var qs = "?limit=100" + (rvState.lang ? "&lang=" + encodeURIComponent(rvState.lang) : "") + (rvState.q ? "&q=" + encodeURIComponent(rvState.q) : "");
+    return api("/api/admin/reviews" + qs).then(function (j) {
+      rvState.loaded = true; rvState.list = j.reviews || []; rvState.total = Number(j.total) || rvState.list.length;
+      paintAdminReviews();
+    }).catch(function (e) {
+      box.innerHTML = '<div class="empty-box">리뷰를 불러오지 못했습니다: ' + esc(e && e.message ? e.message : e) + '</div>';
+    });
+  }
+  function sendAdminReply(id) {
+    var form = document.querySelector('[data-rv-form="' + id + '"]'); if (!form) return;
+    var ta = form.querySelector(".rv-text"), msg = form.querySelector('[data-rv-msg="' + id + '"]'), btn = form.querySelector(".rv-send");
+    var text = String((ta && ta.value) || "").trim();
+    msg.className = "rv-msg";
+    if (text.length < 2) { msg.textContent = "2자 이상 입력해 주세요."; msg.className = "rv-msg is-err"; return; }
+    btn.disabled = true;
+    var payload = { text: text };
+    var rid = form.getAttribute("data-reply-id");
+    if (rid) payload.reply_id = Number(rid);
+    api("/api/admin/reviews/" + id + "/reply", { method: "POST", body: payload })
+      .then(function () { msg.textContent = "저장됨 ✓"; msg.className = "rv-msg is-ok"; return loadAdminReviews(); })
+      .catch(function (e) { msg.textContent = "실패: " + (e && e.message ? e.message : e); msg.className = "rv-msg is-err"; btn.disabled = false; });
+  }
+  (function () {
+    var box = $("adminReviews");
+    if (box) box.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-rv-send]") : null;
+      if (!b) return;
+      sendAdminReply(b.getAttribute("data-rv-send"));
+    });
+    var rf = $("rvRefresh"); if (rf) rf.addEventListener("click", function () { loadAdminReviews(); });
+    var rl = $("rvLang"); if (rl) rl.addEventListener("change", function () { rvState.lang = rl.value || ""; loadAdminReviews(); });
+    var rs = $("rvSearch");
+    if (rs) {
+      var tmr = 0;
+      rs.addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(function () { rvState.q = String(rs.value || "").trim(); loadAdminReviews(); }, 320); });
+    }
+  })();
   (function () {
     var bar = $("dashTabs");
     if (!bar) return;

@@ -357,3 +357,32 @@
 /* 2026-12-20 — 상단 제목 아래 [★ 평점 · 리뷰 보기 ↓] 앵커 */
 .krv-jump{display:inline-flex;align-items:center;gap:6px;margin:2px 0 12px;padding:6px 12px;border-radius:999px;border:1.5px solid #E8590C;background:#FFF4E8;color:#9A3D08!important;font-size:13px;font-weight:800;text-decoration:none!important;line-height:1.3}
 .krv-jump:hover{filter:brightness(.98)}
+
+/* ── 2026-12-24 운영팀(공식) 답글 스레드 + 작성자 이어 답글 ── */
+.krv__replies { list-style: none; margin: 10px 0 0; padding: 0 0 0 12px; border-left: 3px solid var(--krv-line); display: flex; flex-direction: column; gap: 8px; }
+.krv__reply { background: var(--krv-paper2); border: 1px solid var(--krv-line); border-radius: 12px; padding: 9px 12px; }
+.krv__reply--admin { background: var(--krv-green-soft); border-color: rgba(16, 54, 139, .28); border-left: 4px solid var(--krv-green); }
+.krv__reply-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 3px; }
+.krv__reply-badge { font-size: 13px; font-weight: 900; color: var(--krv-green); letter-spacing: -.01em; }
+.krv__reply--author .krv__reply-badge { color: var(--krv-ink); }
+.krv__reply-tag { font-size: 11.5px; font-weight: 800; color: var(--krv-green); background: var(--krv-card); border: 1px solid rgba(16, 54, 139, .3); border-radius: 999px; padding: 1px 8px; line-height: 1.5; }
+.krv__reply-date { font-size: 12px; color: var(--krv-muted); margin-left: auto; }
+.krv__reply-text { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--krv-ink2); word-break: keep-all; overflow-wrap: anywhere; }
+.krv__reply-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.krv__replybtn { font: inherit; font-size: 13px; font-weight: 800; padding: 7px 12px; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--krv-line); background: var(--krv-card); color: var(--krv-green); cursor: pointer; }
+.krv__replybtn--admin { border-color: var(--krv-green); background: var(--krv-green); color: #fff; }
+.krv__replybtn:hover { filter: brightness(.97); }
+.krv__replyform { margin-top: 8px; }
+.krv__replytext { width: 100%; min-height: 64px; font: inherit; font-size: 15px; line-height: 1.55; padding: 9px 11px; border: 1.5px solid var(--krv-line); border-radius: 11px; background: var(--krv-card); color: var(--krv-ink); resize: vertical; }
+.krv__replytext:focus { outline: 2px solid var(--krv-green); outline-offset: 1px; }
+.krv__replyrow { display: flex; gap: 8px; margin-top: 6px; }
+.krv__replysend { font: inherit; font-size: 14px; font-weight: 800; padding: 9px 16px; min-height: 42px; border-radius: 10px; border: 0; background: var(--krv-green); color: #fff; cursor: pointer; }
+.krv__replysend:disabled { opacity: .6; }
+.krv__replycancel { font: inherit; font-size: 14px; font-weight: 700; padding: 9px 14px; min-height: 42px; border-radius: 10px; border: 1.5px solid var(--krv-line); background: var(--krv-card); color: var(--krv-ink2); cursor: pointer; }
+.krv__replymsg { margin: 5px 0 0; font-size: 13px; font-weight: 700; min-height: 1em; }
+.krv__replymsg.is-error { color: var(--krv-red); }
+.krv__replymsg.is-ok { color: var(--krv-green); }
+@media (max-width: 720px) {
+  .krv__reply-date { margin-left: 0; width: 100%; }
+  .krv__replybtn { min-height: 40px; font-size: 13.5px; }
+}

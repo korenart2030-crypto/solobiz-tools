@@ -779,6 +779,21 @@
 
   /* ---------- Reviews (real D1 only, zero fake numbers) ---------- */
   var API = (g.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api').replace(/\/+$/, '');
+
+  /* 2026-12-24 — 운영팀(공식) 답글 · 작성자 이어 답글 (7개국) */
+  var RVR = {
+    ko: { btnAdmin: '운영팀 답변 달기', btnAuthor: '이어서 답글 달기', authorTag: '작성자', official: '운영팀 (공식)', ph: '답글 내용을 입력하세요', send: '답글 등록', sending: '등록 중…', cancel: '취소', thanks: '답글이 등록되었습니다.', err: '답글을 등록하지 못했습니다.', errAuth: '권한이 없습니다. 로그인 상태를 확인해 주세요.', short: '2자 이상 입력해 주세요.' },
+    en: { btnAdmin: 'Reply as Support Team', btnAuthor: 'Add a follow-up reply', authorTag: 'Author', official: 'Support Team (Official)', ph: 'Write your reply', send: 'Post reply', sending: 'Posting…', cancel: 'Cancel', thanks: 'Your reply has been posted.', err: 'Could not post the reply.', errAuth: 'Not permitted. Please check that you are signed in.', short: 'Please write at least 2 characters.' },
+    ja: { btnAdmin: '運営チームとして返信', btnAuthor: '続けて返信する', authorTag: '投稿者', official: '運営チーム（公式）', ph: '返信内容を入力してください', send: '返信を投稿', sending: '投稿中…', cancel: 'キャンセル', thanks: '返信を投稿しました。', err: '返信を投稿できませんでした。', errAuth: '権限がありません。ログイン状態をご確認ください。', short: '2文字以上で入力してください。' },
+    zh: { btnAdmin: '以營運團隊身分回覆', btnAuthor: '追加後續回覆', authorTag: '原作者', official: '營運團隊（官方）', ph: '請輸入回覆內容', send: '送出回覆', sending: '送出中…', cancel: '取消', thanks: '回覆已送出。', err: '回覆送出失敗。', errAuth: '沒有權限，請確認登入狀態。', short: '請至少輸入 2 個字。' },
+    de: { btnAdmin: 'Als Support-Team antworten', btnAuthor: 'Nachtrag schreiben', authorTag: 'Verfasser', official: 'Support-Team (Offiziell)', ph: 'Antwort eingeben', send: 'Antwort senden', sending: 'Wird gesendet…', cancel: 'Abbrechen', thanks: 'Antwort wurde gesendet.', err: 'Antwort konnte nicht gesendet werden.', errAuth: 'Keine Berechtigung. Bitte Anmeldestatus prüfen.', short: 'Bitte mindestens 2 Zeichen eingeben.' },
+    fr: { btnAdmin: 'Répondre au nom de l’équipe', btnAuthor: 'Ajouter une réponse', authorTag: 'Auteur', official: 'Équipe officielle', ph: 'Écrivez votre réponse', send: 'Publier la réponse', sending: 'Envoi…', cancel: 'Annuler', thanks: 'Votre réponse a été publiée.', err: 'La réponse n’a pas pu être publiée.', errAuth: 'Action non autorisée. Vérifiez votre connexion.', short: 'Veuillez écrire au moins 2 caractères.' },
+    es: { btnAdmin: 'Responder como equipo', btnAuthor: 'Añadir una respuesta', authorTag: 'Autor', official: 'Equipo oficial', ph: 'Escriba su respuesta', send: 'Publicar respuesta', sending: 'Enviando…', cancel: 'Cancelar', thanks: 'Su respuesta se ha publicado.', err: 'No se pudo publicar la respuesta.', errAuth: 'Sin permiso. Compruebe su sesión.', short: 'Escriba al menos 2 caracteres.' }
+  };
+  var __rvAdmin = { checked: false, on: false, tok: '' };
+  function __memberTok() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+  function __adminTok() { try { return localStorage.getItem('korenart_admin_token_v1') || ''; } catch (e) { return ''; } }
+
   function mountReviews(root) {
     var box = $('.revbox', root); if (!box) return;
     var slug = box.getAttribute('data-slug');
@@ -793,19 +808,47 @@
       if (state.total > 0) sumEl.textContent = t(C.ui.reviews.summary, { avg: (state.avg || 0).toFixed(1), n: state.total });
       else sumEl.textContent = C.ui.reviews.empty;
     }
+    function __rvReplyHtml(rp) {
+      var isAuthor = String(rp.author_type || 'admin') === 'author';
+      var D = RVR[LANG] || RVR.ko;
+      var dt = rp.created_at ? fmtDate(new Date(rp.created_at), { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+      return '<li class="rev-reply' + (isAuthor ? ' rev-reply--author' : ' rev-reply--admin') + '" data-rev-reply-id="' + esc(rp.id) + '">' +
+        '<div class="rev-reply__head"><span class="rev-reply__badge">' + esc(rp.author_name || (isAuthor ? '' : D.official)) + '</span>' +
+        (isAuthor ? '<span class="rev-reply__tag">' + esc(D.authorTag) + '</span>' : '') +
+        (dt ? '<time class="rev-reply__date">' + esc(dt) + '</time>' : '') + '</div>' +
+        '<p class="rev-reply__txt">' + esc(rp.body || '') + '</p></li>';
+    }
     function paintList() {
       if (!state.list.length) { listEl.innerHTML = ''; return; }
+      var D = RVR[LANG] || RVR.ko;
       listEl.innerHTML = state.list.map(function (r) {
         var stars = ''; for (var i = 0; i < 5; i++) stars += i < (r.rating || 0) ? '★' : '☆';
         var dt = r.created_at ? fmtDate(new Date(r.created_at), { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-        return '<div class="rev-item"><div class="rev-item__top"><b class="rev-item__stars" aria-label="' + (r.rating || 0) + '/5">' + stars + '</b>' +
+        var reps = r.replies || [];
+        var canAuthor = Number(r.mine) === 1;
+        var h = '<div class="rev-item" data-rev-id="' + esc(r.id) + '"><div class="rev-item__top"><b class="rev-item__stars" aria-label="' + (r.rating || 0) + '/5">' + stars + '</b>' +
           '<span class="rev-item__meta">' + esc(r.nickname || '') + (dt ? ' · ' + esc(dt) : '') + '</span></div>' +
-          (r.comment ? '<p class="rev-item__txt">' + esc(r.comment) + '</p>' : '') + '</div>';
+          (r.comment ? '<p class="rev-item__txt">' + esc(r.comment) + '</p>' : '');
+        if (reps.length) h += '<ul class="rev-replies">' + reps.map(__rvReplyHtml).join('') + '</ul>';
+        if (__rvAdmin.on || canAuthor) {
+          h += '<div class="rev-reply-actions">' +
+            (__rvAdmin.on ? '<button type="button" class="rev-replybtn rev-replybtn--admin" data-rev-reply-admin="' + esc(r.id) + '">✎ ' + esc(D.btnAdmin) + '</button>' : '') +
+            (canAuthor ? '<button type="button" class="rev-replybtn" data-rev-reply-author="' + esc(r.id) + '">↩ ' + esc(D.btnAuthor) + '</button>' : '') +
+            '</div>' +
+            '<div class="rev-replyform" data-rev-replyform="' + esc(r.id) + '" data-mode="' + (__rvAdmin.on ? 'admin' : 'author') + '" hidden>' +
+            '<textarea class="rev-replytext" rows="2" maxlength="1500" placeholder="' + esc(D.ph) + '"></textarea>' +
+            '<div class="rev-replyrow"><button type="button" class="rev-replysend" data-rev-replysend="' + esc(r.id) + '">' + esc(D.send) + '</button>' +
+            '<button type="button" class="rev-replycancel" data-rev-replycancel="1">' + esc(D.cancel) + '</button></div>' +
+            '<p class="rev-replymsg" role="status"></p></div>';
+        }
+        h += '</div>';
+        return h;
       }).join('');
     }
     function load(reset) {
       if (reset) { state.offset = 0; state.list = []; }
-      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=3&offset=' + state.offset + '&lang=' + encodeURIComponent(LANG) + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+      var __lh = { Accept: 'application/json' }; var __mt = __memberTok(); if (__mt) __lh['Authorization'] = 'Bearer ' + __mt;
+      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=3&offset=' + state.offset + '&lang=' + encodeURIComponent(LANG) + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: __lh })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || j.ok !== true) throw new Error('bad');
@@ -848,6 +891,50 @@
         .then(function () { state.sending = false; sendBtn.disabled = false; });
     });
     load(true);
+
+    /* ── 2026-12-24 답글 스레드: 운영팀(공식) + 작성자 이어 답글 ── */
+    function __sendReply(id, form) {
+      if (!form) return;
+      var D = RVR[LANG] || RVR.ko;
+      var ta = form.querySelector('.rev-replytext'), msg = form.querySelector('.rev-replymsg'), btn = form.querySelector('.rev-replysend');
+      var mode = form.getAttribute('data-mode') === 'author' ? 'author' : 'admin';
+      var text = String((ta && ta.value) || '').trim();
+      msg.className = 'rev-replymsg';
+      if (text.length < 2) { msg.textContent = D.short; if (ta) { try { ta.focus(); } catch (e) {} } return; }
+      btn.disabled = true; btn.textContent = D.sending;
+      var hdrs = { 'Content-Type': 'text/plain;charset=utf-8' };
+      if (mode === 'admin') hdrs['Authorization'] = 'Bearer ' + __rvAdmin.tok;
+      else { var mt = __memberTok(); if (mt) hdrs['Authorization'] = 'Bearer ' + mt; }
+      var path = (mode === 'admin') ? ('/admin/reviews/' + id + '/reply') : ('/reviews/' + id + '/author-reply');
+      fetch(API + path, { method: 'POST', headers: hdrs, body: JSON.stringify({ text: text }) })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { st: r.status, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false; btn.textContent = D.send;
+          if (res.j && res.j.ok && res.j.reply) { msg.className = 'rev-replymsg is-ok'; msg.textContent = D.thanks; load(true); }
+          else { msg.className = 'rev-replymsg is-error'; msg.textContent = (res.st === 401 || res.st === 403) ? D.errAuth : D.err; }
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = D.send; msg.className = 'rev-replymsg is-error'; msg.textContent = D.err; });
+    }
+    box.addEventListener('click', function (ev) {
+      var t = ev.target; if (!t || !t.closest) return;
+      var ab = t.closest('[data-rev-reply-admin]');
+      if (ab) { var f = box.querySelector('[data-rev-replyform="' + ab.getAttribute('data-rev-reply-admin') + '"]'); if (f) { f.setAttribute('data-mode', 'admin'); f.hidden = !f.hidden; } return; }
+      var au = t.closest('[data-rev-reply-author]');
+      if (au) { var f2 = box.querySelector('[data-rev-replyform="' + au.getAttribute('data-rev-reply-author') + '"]'); if (f2) { f2.setAttribute('data-mode', 'author'); f2.hidden = !f2.hidden; } return; }
+      var sb = t.closest('[data-rev-replysend]');
+      if (sb) { var id = sb.getAttribute('data-rev-replysend'); __sendReply(id, box.querySelector('[data-rev-replyform="' + id + '"]')); return; }
+      var cb = t.closest('[data-rev-replycancel]');
+      if (cb) { var fc = cb.closest('[data-rev-replyform]'); if (fc) fc.hidden = true; return; }
+    });
+    (function () {
+      if (__rvAdmin.checked) { if (__rvAdmin.on) paintList(); return; }
+      __rvAdmin.checked = true;
+      var tk = __adminTok(); if (!tk) return;
+      fetch(API + '/admin/me', { method: 'GET', headers: { 'Authorization': 'Bearer ' + tk, 'Accept': 'application/json' }, cache: 'no-store' })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) { if (j && j.ok) { __rvAdmin.on = true; __rvAdmin.tok = tk; if (state.list.length) paintList(); } })
+        .catch(function () {});
+    })();
   }
 
   /* ---------- CJ offers (de/fr/es only — preserved exactly) ---------- */
@@ -1024,6 +1111,39 @@
     initChrome();
     renderZodiacShelf();
     renderCjOffers();
+
+  /* ── 2026-12-24 — 통합 보관함 '다시 보기' (D1 저장 입력값으로 즉시 재계산 · 잠금 없음) ── */
+  function maybeReplay() {
+    try {
+      var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
+      if (q.replay !== '1') return;
+      var raw = ''; try { raw = localStorage.getItem('fx_replay_v1') || ''; } catch (e) { return; }
+      if (!raw) return;
+      var it = JSON.parse(raw); var inp = it && it.input;
+      if (!inp || !inp.y) return;
+      $('#birth-year').value = String(inp.y);
+      $('#birth-month').value = String(inp.m);
+      syncDays();
+      $('#birth-day').value = String(inp.d);
+      var tm = $('input[name="tmode"][value="' + (inp.timeUnknown ? 'unknown' : 'known') + '"]');
+      if (tm) { tm.checked = true; syncTimeMode(); }
+      if (!inp.timeUnknown) { $('#birth-time').value = pad2(Number(inp.hour) || 0) + ':' + pad2(Number(inp.minute) || 0); }
+      var gR = $('input[name="gender"][value="' + (inp.gender === 'female' ? 'female' : 'male') + '"]'); if (gR) gR.checked = true;
+      try {
+        var tzSel = $('#birth-tz');
+        if (tzSel && inp.tz !== undefined && inp.tz !== null && !isNaN(Number(inp.tz))) {
+          var tvz = String(Number(inp.tz));
+          for (var i = 0; i < tzSel.options.length; i++) { if (tzSel.options[i].value === tvz) { tzSel.value = tvz; break; } }
+        }
+        var dc = $('#dst-check'); if (dc) dc.checked = !!inp.dst;
+        var bp = $('#birth-place');
+        if (bp && inp.city) { for (var k = 0; k < CITIES.length; k++) { if (CITIES[k].n === inp.city) { bp.value = String(k); break; } } }
+      } catch (e0) {}
+      var ck = $('#consent'); if (ck) ck.checked = false;
+      setTimeout(function () { try { onSubmit({ preventDefault: function () {} }); } catch (e) {} }, 60);
+    } catch (e) {}
+  }
+
     renderAds();
     sanitizeLangLinks();
     try {
@@ -1032,6 +1152,7 @@
     } catch (e) {}
     setTimeout(sanitizeLangLinks, 400);
     setTimeout(sanitizeLangLinks, 1500);
+    maybeReplay();
   });
 
   g.WesternFortuneApp = { state: state, analyze: E.analyze };

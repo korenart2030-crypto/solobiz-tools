@@ -3749,3 +3749,26 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
   :root:not([data-theme="light"]) .pwa-welcome{background:#3B2F10; border-color:#7A6327}
   :root:not([data-theme="light"]) .pwa-welcome__head, :root:not([data-theme="light"]) .pwa-welcome__li{color:#FFE9B0}
 }
+
+/* ── 2026-12-24 운영팀(공식) 답글 스레드 + 작성자 이어 답글 (GAMEOK 리뷰 위젯) ── */
+.rvreplies{list-style:none; margin:8px 0 0; padding:0 0 0 10px; border-left:3px solid var(--line); display:flex; flex-direction:column; gap:7px}
+.rvreply{background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:8px 11px}
+.rvreply--admin{background:rgba(16,54,139,.07); border-color:rgba(16,54,139,.28); border-left:4px solid #10368B}
+.rvreply__head{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin-bottom:2px}
+.rvreply__badge{font-size:13.5px; font-weight:900; color:#10368B}
+.rvreply--author .rvreply__badge{color:var(--ink)}
+.rvreply__tag{font-size:12px; font-weight:800; color:#10368B; border:1px solid rgba(16,54,139,.32); border-radius:999px; padding:1px 8px; line-height:1.5}
+.rvreply__date{font-size:12.5px; color:var(--muted); margin-left:auto}
+.rvreply__text{margin:0; font-size:15.5px; line-height:1.55; color:var(--ink); overflow-wrap:anywhere; white-space:pre-line}
+.rvreply-actions{display:flex; flex-wrap:wrap; gap:7px; margin-top:7px}
+.rvreplybtn{font:inherit; font-size:13.5px; font-weight:800; padding:8px 13px; min-height:40px; border-radius:999px; border:1.5px solid var(--line); background:var(--panel); color:#10368B; cursor:pointer}
+.rvreplybtn--admin{border-color:#10368B; background:#10368B; color:#fff}
+.rvreplyform{margin-top:7px}
+.rvreplytext{width:100%; min-height:62px; font:inherit; font-size:16px; line-height:1.5; padding:9px 11px; border:1.5px solid var(--line); border-radius:11px; background:var(--bg); color:var(--ink); resize:vertical}
+.rvreplyrow{display:flex; gap:7px; margin-top:6px}
+.rvreplysend{font:inherit; font-size:15px; font-weight:800; padding:9px 16px; min-height:44px; border-radius:10px; border:0; background:#10368B; color:#fff; cursor:pointer}
+.rvreplysend:disabled{opacity:.6}
+.rvreplycancel{font:inherit; font-size:15px; font-weight:700; padding:9px 14px; min-height:44px; border-radius:10px; border:1.5px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer}
+.rvreplymsg{margin:5px 0 0; font-size:13.5px; font-weight:700; min-height:1em}
+.rvreplymsg.is-error{color:#B3261E}
+.rvreplymsg.is-ok{color:#1B6B67}
