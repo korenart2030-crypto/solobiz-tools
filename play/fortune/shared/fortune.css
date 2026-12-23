@@ -939,3 +939,15 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 .ac-feature__btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:14px;background:#FFD75E;color:#2A1A00!important;font-weight:900;font-size:16.5px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);width:100%;max-width:420px;box-sizing:border-box;}
 .ac-feature__btn:hover{background:#FFE48C;}
 @media (max-width:420px){.ac-feature{margin:10px 12px 4px;padding:12px 12px 14px}.ac-feature__d{font-size:13.5px}}
+
+/* ══ 2026-12-24 v3 — ① (#66904) 하단 AI 정밀 상담 카드 ② (#66670) 커뮤니티 배너 카드 (Rule #34 가운데 정렬) ══ */
+.ac-feature--bottom{margin:20px auto 22px;box-shadow:0 12px 30px -10px rgba(16,54,139,.55);border:2px solid #FFD75E}
+.ac-feature--bottom .ac-feature__t{font-size:clamp(23px,6vw,29px)}
+.ac-promo-more{display:inline-block;margin-top:2px}
+.cm-promo{max-width:640px;margin:18px auto 8px;padding:18px 16px 16px;border-radius:18px;background:linear-gradient(160deg,#FFF8EC 0%,#FFEFD2 100%);border:1.5px solid #F0C87A;box-shadow:0 6px 20px -10px rgba(180,120,20,.35);text-align:center;box-sizing:border-box}
+.cm-promo *{box-sizing:border-box}
+.cm-promo__ico{display:block;font-size:36px;line-height:1;margin:0 auto 6px}
+.cm-promo__t{margin:0 0 6px;font-size:clamp(18px,4.8vw,23px);font-weight:900;color:#10368B;letter-spacing:-.01em;line-height:1.3;text-align:center}
+.cm-promo__d{margin:0 auto 12px;max-width:520px;font-size:14px;line-height:1.55;color:#334155;font-weight:600;text-align:center}
+.cm-promo__btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:999px;background:#10368B;color:#FFFFFF!important;font-weight:900;font-size:15.5px;text-decoration:none!important;box-shadow:0 4px 12px -6px rgba(16,54,139,.7);text-align:center}
+.cm-promo__btn:hover{background:#0C2A6E}

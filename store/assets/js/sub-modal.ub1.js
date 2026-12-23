@@ -279,13 +279,13 @@
 
   /* ---------- 상단 3탭 네비게이션: 📚 책·웹툰 | 🎮 게임 | 🔮 사주·운세 (korenart.kr · gameok.net · 사주·운세 공통 디자인) ---------- */
   var PLAT_TABS = {
-    ko: ["📚 책·웹툰", "🎮 게임", "🔮 사주·운세"],
-    en: ["📚 Books·Webtoons", "🎮 Games", "🔮 Astrology"],
-    ja: ["📚 本・ウェブトゥーン", "🎮 ゲーム", "🔮 占い・運勢"],
-    zh: ["📚 書籍・條漫", "🎮 遊戲", "🔮 命理・運勢"],
-    de: ["📚 Bücher·Webtoons", "🎮 Spiele", "🔮 Astrologie"],
-    fr: ["📚 Livres·Webtoons", "🎮 Jeux", "🔮 Thème astral"],
-    es: ["📚 Libros·Webtoons", "🎮 Juegos", "🔮 Astrología"]
+    ko: ["📚 책·웹툰", "🎮 게임", "🔮 사주·운세", "🛍 쇼핑"],
+    en: ["📚 Books·Webtoons", "🎮 Games", "🔮 Astrology", "🛍 Shop"],
+    ja: ["📚 本・ウェブトゥーン", "🎮 ゲーム", "🔮 占い・運勢", "🛍 ショッピング"],
+    zh: ["📚 書籍・條漫", "🎮 遊戲", "🔮 命理・運勢", "🛍 購物"],
+    de: ["📚 Bücher·Webtoons", "🎮 Spiele", "🔮 Astrologie", "🛍 Shopping"],
+    fr: ["📚 Livres·Webtoons", "🎮 Jeux", "🔮 Thème astral", "🛍 Boutique"],
+    es: ["📚 Libros·Webtoons", "🎮 Juegos", "🔮 Astrología", "🛍 Tienda"]
   };
   function mountPlatformTabs() {
     try {
@@ -297,12 +297,14 @@
       /* 2026-12-23 #12 — 현재 location.pathname 기준으로 활성 탭을 맞춘다 (게임 허브=games · fortune/tarot/brain/benefit=fortune · store=books) */
       var pthNow = String(location.pathname || '/');
       var pNow = pthNow.replace(/^\/play(?=\/)/, '');
-      var actKey = /^\/(fortune|tarot|brain|benefit)(\/|$)/.test(pNow) ? 'fortune' : (/^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(pNow) || /^\/play(\/|$)/.test(pthNow) ? 'games' : (/^\/store\//.test(pthNow) ? 'books' : 'games'));
-      var a1 = el('a', { class: 'kptab' + (actKey === 'books' ? ' kptab--on' : ''), 'data-kptab': 'books', href: '/store/' + s4 + '/' }, lb[0]);
-      var a2 = el('a', { class: 'kptab' + (actKey === 'games' ? ' kptab--on' : ''), 'data-kptab': 'games', href: '/play/' + lg + '/' }, lb[1]);
+      var actKey = /^\/(fortune|tarot|brain|benefit)(\/|$)/.test(pNow) ? 'fortune' : (/^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(pNow) || /^\/play(\/|$)/.test(pthNow) ? 'games' : (/^\/shop\//.test(pthNow) ? 'shop' : (/^\/store\//.test(pthNow) ? 'books' : 'games')));
+      var a1 = el('a', { class: 'kptab' + (actKey === 'books' ? ' kptab--on' : ''), 'data-kptab': 'books', href: 'https://korenart.kr/store/' + s4 + '/' }, lb[0]);
+      var a2 = el('a', { class: 'kptab' + (actKey === 'games' ? ' kptab--on' : ''), 'data-kptab': 'games', href: 'https://korenart.kr/play/' + lg + '/' }, lb[1]);
       var a3 = el('a', { class: 'kptab' + (actKey === 'fortune' ? ' kptab--on' : ''), 'data-kptab': 'fortune', href: 'https://korenart.kr/play/fortune/' + lg + '/' }, lb[2]);
+      var a4 = el('a', { class: 'kptab' + (actKey === 'shop' ? ' kptab--on' : ''), 'data-kptab': 'shop', href: 'https://korenart.kr/shop/' + lg + '/' }, lb[3]);
       if (actKey === 'books') a1.setAttribute('aria-current', 'page');
-      nav.appendChild(a1); nav.appendChild(a2); nav.appendChild(a3);
+      if (actKey === 'shop') a4.setAttribute('aria-current', 'page');
+      nav.appendChild(a1); nav.appendChild(a2); nav.appendChild(a3); nav.appendChild(a4);
       var host = document.body;
       if (!host) return;
       var ref = (S.barEl && S.barEl.parentNode === host) ? S.barEl : host.firstChild;

@@ -289,3 +289,22 @@ button,input,select,textarea{font:inherit;color:inherit}
   .topbar,.cm-hero,.cm-tabs,.cm-ref,.cm-write,.cm-groups,.cm-ad,.cm-side,.cm-cta,.cm-post__acts,.cm-comments,.cm-reportbox{display:none!important}
   body{background:#fff}
 }
+
+/* ══ 2026-12-24 v3 (#66681·#66692) — 커뮤니티 헤더 브랜드 + 미니내비 대비 ══ */
+html body .cm-topl{color:#FFFFFF !important;background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.30) !important;font-weight:800 !important}
+html body .cm-topl__ico{color:#FFFFFF !important}
+html body .cm-topl:hover{background:rgba(255,255,255,.28) !important}
+html body .cm-brand__txt strong{color:#FFFFFF !important;font-size:20px !important;font-weight:900 !important;letter-spacing:.01em !important}
+html body .cm-brand__txt small{color:#FFFFFF !important;opacity:.95;font-size:13px !important;font-weight:800 !important;letter-spacing:.02em !important}
+html body .cm-brand__mark{background:#0B2A8E !important;padding:0 !important;overflow:hidden;border-radius:10px !important}
+html body .cm-brand__app{width:36px !important;height:36px !important;object-fit:cover;display:block}
+@media (max-width:720px){
+  html body .cm-brand__txt{display:flex !important}
+  html body .cm-brand__txt strong{font-size:14px !important}
+  html body .cm-brand__txt small{font-size:10.5px !important}
+  html body .cm-brand__mark,html body .cm-brand__app{width:30px !important;height:30px !important}
+  html body .cm-topl{padding:5px 4px !important}
+}
+@media (max-width:380px){
+  html body .cm-brand__txt small{display:none !important}
+}

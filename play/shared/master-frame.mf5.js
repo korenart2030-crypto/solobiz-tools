@@ -51,7 +51,7 @@
   var L = {
     ko: { more: '🌐 기타', login: '로그인', signup: '무료 등록', logout: '로그아웃', myacct: '내 구독/계정',
       tickets: '🎫 {N}장', vip: '👑 VIP 무제한', start: '📱 시작 화면 설정', installGo: '잠시 후 통합 앱 설치 화면으로 이동합니다.',
-      tabs: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세'], tabsAria: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기'],
+      tabs: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세', '🛍 쇼핑'], tabsAria: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기', '쇼핑 보기'],
       startTitle: '📱 앱 시작 화면 설정', startSub: '홈 화면 앱을 열 때 어느 화면을 먼저 보여 줄지 고르세요. 언제든 바꿀 수 있습니다.',
       optStore: ['📚 책·웹툰 먼저 열기', '전자책·수험서·웹툰·웹툴'], optPlay: ['🎮 게임 먼저 열기', '무료 게임 100종 놀이터'], optFortune: ['🔮 사주·운세 먼저 열기', '사주·타로·두뇌 나이·지원금'],
       openNow: '지금 바로 열기 →', setThis: '이걸로 설정', current: '✓ 지금 설정됨',
@@ -60,7 +60,7 @@
       guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르면 바탕화면에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
     en: { more: '🌐 More', login: 'Log in', signup: 'Free sign-up', logout: 'Log out', myacct: 'My plan',
       tickets: '🎫 {N}', vip: '👑 VIP Unlimited', start: '📱 Start Screen Settings', installGo: 'Opening the app install screen…',
-      tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology'], tabsAria: ['Books & webtoons', 'Games', 'Astrology & birth chart'],
+      tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology', '🛍 Shop'], tabsAria: ['Books & webtoons', 'Games', 'Astrology & birth chart', 'Shop & picks'],
       startTitle: '📱 App start screen', startSub: 'Choose which screen opens first when you launch the home-screen app. You can change it anytime.',
       optStore: ['📚 Books & webtoons first', 'E-books, exam prep, webtoons, web tools'], optPlay: ['🎮 Games first', '100 free games playground'], optFortune: ['🔮 Astrology first', 'Birth chart, tarot, brain age, benefits'],
       openNow: 'Open now →', setThis: 'Use this', current: '✓ Currently set',
@@ -69,7 +69,7 @@
       guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
     ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
       tickets: '🎫 {N}枚', vip: '👑 VIP 無制限', start: '📱 起動画面の設定', installGo: '統合アプリのインストール画面へ移動します。',
-      tabs: ['📚 本・漫画', '🎮 ゲーム', '🔮 占い・運勢'], tabsAria: ['本・漫画（ウェブトゥーン）', 'ゲーム', '占い・運勢'],
+      tabs: ['📚 本・漫画', '🎮 ゲーム', '🔮 占い・運勢', '🛍 ショッピング'], tabsAria: ['本・漫画（ウェブトゥーン）', 'ゲーム', '占い・運勢', 'ショッピング'],
       startTitle: '📱 アプリの起動画面', startSub: 'ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。',
       optStore: ['📚 本・ウェブトゥーンを先に開く', '電子書籍・問題集・ウェブトゥーン・Webツール'], optPlay: ['🎮 ゲームを先に開く', '無料ゲーム100種の広場'], optFortune: ['🔮 占い・運勢を先に開く', '四柱・タロット・脳年齢・支援金'],
       openNow: '今すぐ開く →', setThis: 'これに設定', current: '✓ 現在の設定',
@@ -78,7 +78,7 @@
       guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「ホーム画面に追加」。iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
     zh: { more: '🌐 其他', login: '登入', signup: '免費註冊', logout: '登出', myacct: '我的訂閱・帳戶',
       tickets: '🎫 {N}張', vip: '👑 VIP 無限', start: '📱 啟動畫面設定', installGo: '正在前往 整合應用程式安裝畫面…',
-      tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢'],
+      tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢', '🛍 購物'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢', '購物'],
       startTitle: '📱 應用程式啟動畫面', startSub: '選擇從主畫面開啟應用程式時，先顯示哪個畫面。隨時都能更改。',
       optStore: ['📚 先開書籍・條漫', '電子書・考試教材・條漫・網頁工具'], optPlay: ['🎮 先開遊戲', '100 款免費遊戲樂園'], optFortune: ['🔮 先開命理・運勢', '四柱・塔羅・腦齡・補助金'],
       openNow: '立即開啟 →', setThis: '設為這個', current: '✓ 目前設定',
@@ -87,7 +87,7 @@
       guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
     de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
       tickets: '🎫 {N}', vip: '👑 VIP Unbegrenzt', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der App weitergeleitet …',
-      tabs: ['📚 Bücher·Comics', '🎮 Spiele', '🔮 Astrologie'], tabsAria: ['Bücher & Comics (Webtoons)', 'Spiele', 'Astrologie'],
+      tabs: ['📚 Bücher·Comics', '🎮 Spiele', '🔮 Astrologie', '🛍 Shopping'], tabsAria: ['Bücher & Comics (Webtoons)', 'Spiele', 'Astrologie', 'Shopping & Angebote'],
       startTitle: '📱 Startbildschirm der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
       optStore: ['📚 Zuerst Bücher & Webtoons', 'E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools'], optPlay: ['🎮 Zuerst Spiele', 'Spielplatz mit 100 kostenlosen Spielen'], optFortune: ['🔮 Zuerst Astrologie', 'Geburtshoroskop, Tarot, Gehirnalter, Förderungen'],
       openNow: 'Jetzt öffnen →', setThis: 'So einstellen', current: '✓ Aktuell eingestellt',
@@ -96,7 +96,7 @@
       guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
     fr: { more: '🌐 Autres', login: 'Connexion', signup: 'Inscription gratuite', logout: 'Déconnexion', myacct: 'Mon compte',
       tickets: '🎫 {N}', vip: '👑 VIP Illimité', start: "📱 Écran de démarrage", installGo: "Ouverture de l'écran d'installation de l'app …",
-      tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral'], tabsAria: ['Livres & webtoons', 'Jeux', 'Thème astral'],
+      tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral', '🛍 Boutique'], tabsAria: ['Livres & webtoons', 'Jeux', 'Thème astral', 'Boutique'],
       startTitle: "📱 Écran de démarrage de l'app", startSub: "Choisissez l'écran affiché en premier à l'ouverture de l'app depuis l'écran d'accueil. Modifiable à tout moment.",
       optStore: ["📚 Livres et webtoons d'abord", 'ebooks, préparation d’examens, webtoons, outils web'], optPlay: ['🎮 Jeux d’abord', '100 jeux gratuits'], optFortune: ['🔮 Thème astral d’abord', 'Thème astral, tarot, âge cérébral, aides'],
       openNow: 'Ouvrir maintenant →', setThis: 'Choisir', current: '✓ Défini actuellement',
@@ -105,7 +105,7 @@
       guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer', reinstallHint: 'Icône supprimée ? Réinstaller ici' },
     es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
       tickets: '🎫 {N}', vip: '👑 VIP Ilimitado', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app …',
-      tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología'], tabsAria: ['Libros & webtoons', 'Juegos', 'Astrología'],
+      tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología', '🛍 Tienda'], tabsAria: ['Libros & webtoons', 'Juegos', 'Astrología', 'Tienda'],
       startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elija qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puede cambiarla cuando quiera.',
       optStore: ['📚 Primero libros y webtoons', 'ebooks, guías de examen, webtoons, herramientas web'], optPlay: ['🎮 Primero juegos', '100 juegos gratis'], optFortune: ['🔮 Primero astrología', 'Carta natal, tarot, edad cerebral, ayudas'],
       openNow: 'Abrir ahora →', setThis: 'Usar esta', current: '✓ Configurado ahora',
@@ -117,7 +117,7 @@
   var MAIN4 = ['ko', 'en', 'ja', 'zh'];
   var NATIVE = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', de: 'Deutsch', fr: 'Français', es: 'Español' };
   /* 2026-12-24 #66002 — 재설치 라벨·2단계 설치 안내 문구 (7개국) */
-  var INSTALL_X = {"ko": {"reinstallHint": "아이콘을 지웠다면 다시 추가하는 방법", "guideTitle": "바탕화면에 바로가기 다시 추가하는 방법", "gStep1": "크롬 오른쪽 위 메뉴 ⋮ 누르기", "gStep2": "‘앱 설치’ 또는 ‘홈 화면에 추가’ 누르기", "gIphone": "아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.", "gWhy": "크롬은 설치 팝업을 이미 한 번 닫았거나 이미 설치된 상태면 자동 팝업을 다시 띄우지 않아요. 그래서 위 메뉴에서 직접 추가해야 합니다."}, "en": {"reinstallHint": "Deleted the icon? How to add it again", "guideTitle": "How to add the Home screen shortcut again", "gStep1": "Tap the Chrome menu ⋮ (top right)", "gStep2": "Tap “Install app” or “Add to Home screen”", "gIphone": "On iPhone Safari: tap the Share button → “Add to Home Screen”.", "gWhy": "Chrome won’t show the install popup again once you’ve dismissed it or the app is already installed — so add it manually from the menu above."}, "ja": {"reinstallHint": "アイコンを削除した方は再追加の方法", "guideTitle": "ホーム画面のショートカットを再追加する方法", "gStep1": "Chrome 右上のメニュー ⋮ を押す", "gStep2": "「アプリをインストール」または「ホーム画面に追加」を押す", "gIphone": "iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。", "gWhy": "Chrome はインストールのポップアップを一度閉じた後や、すでにインストール済みの場合は自動で再表示しません。上のメニューから直接追加してください。"}, "zh": {"reinstallHint": "刪除了圖示嗎？再次加入的方法", "guideTitle": "再次加入主畫面捷徑的方法", "gStep1": "按 Chrome 右上角選單 ⋮", "gStep2": "按「安裝應用程式」或「加到主畫面」", "gIphone": "iPhone Safari 請按分享按鈕 →「加到主畫面」。", "gWhy": "Chrome 在您關閉過安裝提示或已安裝時，不會再次自動顯示提示，請從上方選單手動加入。"}, "de": {"reinstallHint": "Symbol gelöscht? So fügen Sie es wieder hinzu", "guideTitle": "Startbildschirm-Verknüpfung erneut hinzufügen", "gStep1": "Chrome-Menü ⋮ (oben rechts) antippen", "gStep2": "„App installieren“ oder „Zum Startbildschirm hinzufügen“ antippen", "gIphone": "iPhone Safari: Teilen-Button → „Zum Home-Bildschirm“.", "gWhy": "Chrome zeigt das Installations-Fenster nicht noch einmal, wenn Sie es schon geschlossen haben oder die App bereits installiert ist – fügen Sie sie daher manuell über das Menü oben hinzu."}, "fr": {"reinstallHint": "Icône supprimée ? Comment l’ajouter à nouveau", "guideTitle": "Comment ajouter à nouveau le raccourci d’accueil", "gStep1": "Touchez le menu Chrome ⋮ (en haut à droite)", "gStep2": "Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil »", "gIphone": "Sur iPhone Safari : bouton Partager → « Sur l’écran d’accueil ».", "gWhy": "Chrome n’affiche plus la fenêtre d’installation après l’avoir fermée ou si l’application est déjà installée — ajoutez-la manuellement via le menu ci-dessus."}, "es": {"reinstallHint": "¿Borraste el icono? Cómo añadirlo de nuevo", "guideTitle": "Cómo volver a añadir el acceso a la pantalla de inicio", "gStep1": "Pulse el menú de Chrome ⋮ (arriba a la derecha)", "gStep2": "Pulse «Instalar aplicación» o «Añadir a pantalla de inicio»", "gIphone": "En iPhone Safari: Compartir → «Añadir a pantalla de inicio».", "gWhy": "Chrome no vuelve a mostrar la ventana de instalación si ya la cerró o si la app ya está instalada: añádala manualmente desde el menú de arriba."}};
+  var INSTALL_X = {"ko": {"reinstallHint": "아이콘을 지웠다면 다시 추가하는 방법", "guideTitle": "바탕화면에 바로가기 추가하는 방법 (3단계)", "gStep1": "오른쪽 위 ⋮ 메뉴 누르기", "gStep2": "‘홈 화면에 추가’ 또는 ‘앱 설치’ 누르기", "gIphone": "아이폰 사파리: 아래 공유 버튼(□↑) → ‘홈 화면에 추가’", "gWhy": "크롬은 설치 팝업을 이미 한 번 닫았거나 이미 설치된 상태면 자동 팝업을 다시 띄우지 않아요. 그래서 위 메뉴에서 직접 추가해야 합니다.", "gStep0": "먼저 Chrome 브라우저로 열어 주세요", "gStep0sub": "인앱 브라우저라면 ⋮ → 다른 브라우저로 열기", "gStep3": "‘추가’를 누르면 끝!"}, "en": {"reinstallHint": "Deleted the icon? How to add it again", "guideTitle": "How to add the Home screen shortcut (3 steps)", "gStep1": "Tap the ⋮ menu (top right)", "gStep2": "Tap “Add to Home screen” or “Install app”", "gIphone": "iPhone Safari: Share button (□↑) → “Add to Home Screen”", "gWhy": "Chrome won’t show the install popup again once you’ve dismissed it or the app is already installed — so add it manually from the menu above.", "gStep0": "First, open this page in Chrome", "gStep0sub": "In an in-app browser: ⋮ → Open in browser", "gStep3": "Tap “Add” — done!"}, "ja": {"reinstallHint": "アイコンを削除した方は再追加の方法", "guideTitle": "ホーム画面にショートカットを追加する方法（3ステップ）", "gStep1": "右上の ⋮ メニューを押す", "gStep2": "「ホーム画面に追加」または「アプリをインストール」を押す", "gIphone": "iPhone Safari：共有ボタン（□↑）→「ホーム画面に追加」", "gWhy": "Chrome はインストールのポップアップを一度閉じた後や、すでにインストール済みの場合は自動で再表示しません。上のメニューから直接追加してください。", "gStep0": "まず Chrome ブラウザで開いてください", "gStep0sub": "アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」", "gStep3": "「追加」を押せば完了！"}, "zh": {"reinstallHint": "刪除了圖示嗎？再次加入的方法", "guideTitle": "如何加到主畫面捷徑（3 步驟）", "gStep1": "點右上角 ⋮ 選單", "gStep2": "點「加到主畫面」或「安裝應用程式」", "gIphone": "iPhone Safari：分享按鈕（□↑）→「加到主畫面」", "gWhy": "Chrome 在您關閉過安裝提示或已安裝時，不會再次自動顯示提示，請從上方選單手動加入。", "gStep0": "請先用 Chrome 瀏覽器開啟", "gStep0sub": "在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」", "gStep3": "點「新增」即完成！"}, "de": {"reinstallHint": "Symbol gelöscht? So fügen Sie es wieder hinzu", "guideTitle": "Startbildschirm-Verknüpfung hinzufügen (3 Schritte)", "gStep1": "Oben rechts auf ⋮ tippen", "gStep2": "„Zum Startbildschirm hinzufügen“ oder „App installieren“ tippen", "gIphone": "iPhone Safari: Teilen-Button (□↑) → „Zum Home-Bildschirm“", "gWhy": "Chrome zeigt das Installations-Fenster nicht noch einmal, wenn Sie es schon geschlossen haben oder die App bereits installiert ist – fügen Sie sie daher manuell über das Menü oben hinzu.", "gStep0": "Bitte zuerst in Chrome öffnen", "gStep0sub": "Im In-App-Browser: ⋮ → Im Browser öffnen", "gStep3": "„Hinzufügen“ tippen – fertig!"}, "fr": {"reinstallHint": "Icône supprimée ? Comment l’ajouter à nouveau", "guideTitle": "Ajouter le raccourci à l’écran d’accueil (3 étapes)", "gStep1": "Touchez le menu ⋮ (en haut à droite)", "gStep2": "Touchez « Ajouter à l’écran d’accueil » ou « Installer l’application »", "gIphone": "iPhone Safari : bouton Partager (□↑) → « Sur l’écran d’accueil »", "gWhy": "Chrome n’affiche plus la fenêtre d’installation après l’avoir fermée ou si l’application est déjà installée — ajoutez-la manuellement via le menu ci-dessus.", "gStep0": "Ouvrez d’abord cette page dans Chrome", "gStep0sub": "Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur", "gStep3": "Touchez « Ajouter » — terminé !"}, "es": {"reinstallHint": "¿Borraste el icono? Cómo añadirlo de nuevo", "guideTitle": "Añadir el acceso a la pantalla de inicio (3 pasos)", "gStep1": "Pulse el menú ⋮ (arriba a la derecha)", "gStep2": "Pulse «Añadir a pantalla de inicio» o «Instalar aplicación»", "gIphone": "iPhone Safari: botón Compartir (□↑) → «Añadir a pantalla de inicio»", "gWhy": "Chrome no vuelve a mostrar la ventana de instalación si ya la cerró o si la app ya está instalada: añádala manualmente desde el menú de arriba.", "gStep0": "Primero abra esta página en Chrome", "gStep0sub": "En un navegador integrado: ⋮ → Abrir en el navegador", "gStep3": "Pulse «Añadir» — ¡listo!"}};
   LANGS.forEach(function (k) { if (L[k] && INSTALL_X[k]) for (var kk in INSTALL_X[k]) L[k][kk] = INSTALL_X[k][kk]; });
 
   /* 2026-12-23 — 탭·버튼 앞의 작은 장식 이모지(📚🎮🔮🌐📱🎫👑🛍️💬👤 등)는 표시에서만 제거(글자만 또렷하게). 기능 기호(→ ▾ ★ ✕)는 유지 */
@@ -191,8 +191,9 @@
       else if (/^\/store\/free/.test(pathNow)) page = 'free';
       else if (/^\/store\/samples/.test(pathNow)) page = 'samples';
       else if (/^\/store\//.test(pathNow)) page = 'store';
+      else if (/^\/shop(\/|$)/.test(pathNow)) page = 'shop';
       else page = 'store';
-      active = 'books';
+      active = (page === 'shop') ? 'shop' : 'books';
     }
     return { page: page, active: active };
   }
@@ -371,7 +372,7 @@
     /* gameok.net 허브가 첫 화면이면: 책·웹툰/사주·운세 시작 선택 시 korenart.kr 해당 화면으로 */
     if (IS_GAMEOK && /^\/(ko|en|ja|zh|de|fr|es)\/?$/.test(path)) {
       if (pref === 'store') { location.replace(KA + '/store/' + S4 + '/?app=1&start=store'); return; }
-      if (pref === 'fortune') { location.replace(GK + '/fortune/' + LANG + '/?app=1&start=fortune'); return; }
+      if (pref === 'fortune') { location.replace(KA + '/play/fortune/' + LANG + '/?app=1&start=fortune'); return; }
     }
   })();
 
@@ -388,9 +389,11 @@
      일반 웹 브라우저에서 gameok.net 은 기존처럼 gameok.net 경로를 그대로 쓴다. */
   /* 2026-12-23 Rule #30 — 탭 이동 URL 에 항상 ?lang=<lang> 을 붙인다. (홈화면 앱에서 남아 있던 localStorage(knplay_lang_v1)로 해외 언어판으로 튕기던 버그) */
   function storeHome() { return (IS_GAMEOK ? (KA + '/store/' + S4 + '/') : ('/store/' + S4 + '/')) + '?lang=' + S4; }
-  function gamesHome() { return (IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/')) + '?lang=' + LANG; }
+  /* Rule #35 — gameok.net 에서도 내부 이동은 korenart.kr/play 로 */
+  function gamesHome() { return (IS_GAMEOK ? KA : '') + '/play/' + LANG + '/?lang=' + LANG; }
   /* 2026-12-22 EU — fortune/{de,fr,es}/ now exists → every language keeps its own fortune page */
-  function fortuneHome() { return (IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + LANG + '/') : ('/fortune/' + LANG + '/')) : ('/play/fortune/' + LANG + '/')) + '?lang=' + LANG; }
+  function fortuneHome() { return (IS_GAMEOK ? KA : '') + '/play/fortune/' + LANG + '/?lang=' + LANG; }
+  function shopHome() { return (IS_GAMEOK ? KA : '') + '/shop/' + LANG + '/'; }
   function memberUrl(t) { return '/store/member/' + (t === 'ko' ? '' : String(t || 'ko') + '/'); }
   function memberHome() { return (IS_GAMEOK ? KA : '') + memberUrl(S4); }
 
@@ -401,12 +404,13 @@
     var main = MAIN4.indexOf(t) >= 0;
     var base = '';
     if (IS_GAMEOK) {
+      /* Rule #35 — gameok.net 언어 전환도 korenart.kr/play 로 */
       var p = path.replace(/^\/play(?=\/)/, '');
       var m = p.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
       if (m) {
         var tool = m[1];
-        base = '/' + tool + '/' + t + '/';
-      } else base = '/' + t + '/';
+        base = KA + '/play/' + tool + '/' + t + '/';
+      } else base = KA + '/play/' + t + '/';
     } else if (IS_PLAY) {
       var p2 = path.replace(/^\/play(?=\/)/, '');
       var m2 = p2.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
@@ -720,6 +724,9 @@
         '.mpf-g__ico{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#5A3A0B;color:#FFF4D6;font-size:15px;font-weight:900;line-height:1}' +
         '.mpf-g__ip{margin:0 0 6px;font-weight:700;font-size:12.5px;color:#7A5A1E;word-break:keep-all}' +
         '.mpf-g__why{margin:0;font-weight:600;font-size:12px;line-height:1.5;color:#8A6A2E;word-break:keep-all;border-top:1px dashed #E7C27A;padding-top:6px}' +
+        '.mpf-g__zero{margin:0 0 8px;display:flex;flex-direction:column;gap:2px;background:#FFF0D0;border:1px solid #E7C27A;border-radius:10px;padding:7px 9px;font-size:13px;line-height:1.4}' +
+        '.mpf-g__zero b{font-weight:900;color:#7A4A00}' +
+        '.mpf-g__zero small{font-weight:700;font-size:11.5px;color:#8A6A2E}' +
         '.mpf-guide.is-pulse{animation:mpfgPulse .85s ease 2}' +
         '@keyframes mpfgPulse{0%,100%{box-shadow:0 6px 18px rgba(194,65,12,.18)}50%{box-shadow:0 0 0 5px rgba(194,65,12,.35),0 6px 18px rgba(194,65,12,.25)}}';
       (document.head || document.documentElement).appendChild(st);
@@ -727,12 +734,13 @@
   }
   function installGuideHtml() {
     return '<div class="mpf-g__h">📲 ' + (T.guideTitle || '') + '</div>' +
+      (T.gStep0 ? '<p class="mpf-g__zero"><b>' + T.gStep0 + '</b>' + (T.gStep0sub ? '<small>' + T.gStep0sub + '</small>' : '') + '</p>' : '') +
       '<ol class="mpf-g__steps">' +
         '<li><span class="mpf-g__ico" aria-hidden="true">⋮</span><span>' + (T.gStep1 || '') + '</span></li>' +
         '<li><span class="mpf-g__ico" aria-hidden="true">＋</span><span>' + (T.gStep2 || '') + '</span></li>' +
+        '<li><span class="mpf-g__ico" aria-hidden="true">✓</span><span>' + (T.gStep3 || '') + '</span></li>' +
       '</ol>' +
-      (T.gIphone ? '<p class="mpf-g__ip">' + T.gIphone + '</p>' : '') +
-      (T.gWhy ? '<p class="mpf-g__why">' + T.gWhy + '</p>' : '');
+      (T.gIphone ? '<p class="mpf-g__ip">' + T.gIphone + '</p>' : '');
   }
   function showInstallGuide(msg, opt) {
     var g = MODAL.ov && MODAL.ov.querySelector('[data-mpf="install-guide"]');
@@ -1107,6 +1115,28 @@
   }
   function refresh() { try { renderUtil(); } catch (e) {} }
 
+
+  /* 2026-12-24 v3 — 4탭(책·웹툰|게임|사주·운세|쇼핑)이 390px 에서도 1줄에 꽉 차도록 글씨 자동 맞춤 */
+  function fitTabs() {
+    try {
+      var root = document.getElementById('mpf');
+      var tabs = root && root.querySelectorAll('#mpf-tabs .kptab');
+      if (!root || !tabs || !tabs.length) return;
+      var fs = 17;
+      root.style.setProperty('--kptab-fs', fs + 'px', 'important');
+      for (var g = 0; g < 28; g++) {
+        var ok = true;
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].scrollWidth > tabs[i].clientWidth + 1) { ok = false; break; }
+        }
+        if (ok) break;
+        fs -= 0.5;
+        if (fs < 9) break;
+        root.style.setProperty('--kptab-fs', fs + 'px', 'important');
+      }
+    } catch (e) {}
+  }
+
   function mount() {
     try {
       if (document.getElementById('mpf')) return;
@@ -1199,12 +1229,15 @@
       addTab('books', storeHome(), T.tabs[0], T.tabsAria[0], ACTIVE === 'books');
       addTab('games', gamesHome(), T.tabs[1], T.tabsAria[1], ACTIVE === 'games');
       addTab('fortune', fortuneHome(), T.tabs[2], T.tabsAria[2], ACTIVE === 'fortune');
+      addTab('shop', shopHome(), T.tabs[3], T.tabsAria[3], ACTIVE === 'shop');
       nav.appendChild(track);
       root.appendChild(nav);
 
       var host = document.body || document.documentElement;
       host.insertBefore(root, host.firstChild);
       try { syncActiveTabs(); } catch (e) {}
+      try { fitTabs(); setTimeout(fitTabs, 80); setTimeout(fitTabs, 400); } catch (e) {}
+      try { window.addEventListener('resize', function () { try { fitTabs(); } catch (e) {} }); } catch (e) {}
       renderUtil();
       try { injectMission(); } catch (e) {}
 

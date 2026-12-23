@@ -265,3 +265,9 @@ html[lang^="ja"] .ksm-plans--buy .ksm-btn,html[lang^="zh"] .ksm-plans--buy .ksm-
 html[lang^="ja"] .ksm-conv,html[lang^="zh"] .ksm-conv{word-break:normal;overflow-wrap:anywhere}
 @media (max-width:640px){.ksm-conv{font-size:13.5px}}
 /* /ksm-truthful-note-20261223t2 */
+
+/* 2026-12-24 v3 — 4탭(책·웹툰|게임|사주·운세|쇼핑) 균등 폭 · 390px 1줄 */
+@media (max-width:480px){
+  .kptabs{gap:4px;padding:6px 5px}
+  .kptab{flex:1 1 0;font-size:12px;padding:7px 3px;min-height:40px;letter-spacing:-.02em}
+}

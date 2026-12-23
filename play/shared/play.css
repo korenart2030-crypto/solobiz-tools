@@ -3813,3 +3813,19 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
 .rvquick__row--send .rvquick__send{flex:1 1 100%;min-height:42px}
 .rvbox__nick{min-height:42px;padding:8px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;flex:1 1 160px}
 .rvform__row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+
+/* ══ 2026-12-24 v3 (#66858) — 게임 분류 더보기 토글: 모바일·PC 모두 1줄 접힘, 44px 코랄 레드 캡슐 ══ */
+.hubcats{overflow:visible !important; flex-wrap:nowrap}
+.hubcats.is-open{flex-wrap:wrap !important; overflow:visible !important; row-gap:5px; padding-bottom:6px}
+.hubcats__toggle{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 auto;position:sticky;right:0;margin-left:auto;min-width:92px;min-height:44px;height:44px;padding:0 14px;border:0;border-radius:999px;background:#e11d48;color:#FFFFFF;font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px -6px rgba(225,29,72,.7),-10px 0 10px -6px var(--r4-bar,#FBF7EE);z-index:2}
+.hubcats__toggle[hidden]{display:none !important}
+.hubcats__toggle:hover,.hubcats__toggle:active{background:#dc2626}
+.hubcats__toggle:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}
+.hubcats.is-open .hubcats__toggle{position:static;margin-left:auto}
+@media (min-width:760px){
+  .hubcats{align-items:center;padding-bottom:2px;border-bottom:1px solid var(--r4-line)}
+  .hubcats.is-open{row-gap:6px}
+}
+.hubtools{background:var(--r4-bar) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+/* 빈 광고칸은 자리까지 접는다 */
+.ad-slot:empty,.ad-slot[data-mz-state="collapsed"]{display:none !important}

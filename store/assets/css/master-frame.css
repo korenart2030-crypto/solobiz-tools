@@ -103,3 +103,10 @@ html[data-mpf-page="free"] .top{display:none !important}
 @keyframes mpfTkBump{0%{transform:scale(1)}35%{transform:scale(1.2)}70%{transform:scale(.96)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.mpf-ubtn--ticket.has-tickets::after,.mpf-ubtn--ticket.ktl-bump{animation:none!important}}
 body.playing [data-ktl-badge],body.playing [data-mpf="tickets"]{display:none!important}
+
+/* 2026-12-24 v3 — 4탭 균등 폭 (master-frame.css 단독 로드 페이지용) */
+@media (max-width:600px){
+  .kptabs{padding:5px 6px}
+  .kptabs__track{gap:3px;padding:3px}
+  .kptab{flex:1 1 0;max-width:none;padding:7px 3px;font-size:12px;letter-spacing:-.02em}
+}

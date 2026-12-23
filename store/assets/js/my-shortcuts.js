@@ -63,6 +63,17 @@
     es: '⭐ Mis visitas frecuentes'
   };
 
+  /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 늘 보여 주는 따뜻한 1줄 안내 */
+  var EMPTY = {
+    ko: '아직 자주 본 책이 없어요 — 마음에 드는 책을 한 권 눌러 보시면 여기에 모아 드려요.',
+    en: 'No frequent picks yet — tap a book you like and it will appear here.',
+    ja: 'まだよく見る本はありません — 気になる本を押すと、ここに表示されます。',
+    zh: '還沒有常看的書 — 點一本喜歡的書，就會收在這裡。',
+    de: 'Noch nichts häufig besucht — tippen Sie ein Buch an, dann erscheint es hier.',
+    fr: 'Aucune visite fréquente pour l’instant — touchez un livre et il apparaîtra ici.',
+    es: 'Aún no hay visitas frecuentes: toque un libro y aparecerá aquí.'
+  };
+
   /* ---------- 저장소 (공용 키 · p: 책·웹툰) ---------- */
   function blank() { return { v: 3, lang: LANG, visits: 0, items: {} }; }
   function isPKey(k) { return String(k || '').indexOf('p:') === 0; }
@@ -299,6 +310,7 @@
     '.ms__head{display:flex;align-items:center;gap:6px;min-width:0;margin:0 2px 6px}',
     '.ms__title{font-size:clamp(14px,3.6vw,15.5px);font-weight:800;color:#10368B;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.ms__row{display:flex;flex-wrap:nowrap;gap:8px}',
+    '.ms__empty{margin:0;padding:10px 6px;text-align:center;font-size:clamp(12.5px,3.2vw,14px);font-weight:700;color:#334155;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}',
     '.ms__chip{flex:1 1 0;max-width:calc((100% - 24px) / 4);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 5px;margin:0;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#10368B!important;text-decoration:none!important;font:inherit;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}',
     '.ms__chip:hover{background:#FFFFFF;border-color:#10368B}',
     '.ms__chip:active{transform:translateY(1px)}',
@@ -429,13 +441,8 @@
       ensureCss();
       var host = document.getElementById(MOUNT_ID) || mountHost();
       if (!host) return;
-      var list = [];
-      if ((STATE.visits || 0) >= MIN_VISITS) list = buildList();
-      if (!list.length) {
-        host.hidden = true;
-        while (host.firstChild) host.removeChild(host.firstChild);
-        return;
-      }
+      var list = buildList();
+      /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 박스를 늘 보여 주고, 비면 따뜻한 1줄 안내를 둔다 */
       var box = document.createElement('div');
       box.className = 'ms__box';
       var head = document.createElement('div');
@@ -446,10 +453,18 @@
       head.appendChild(b);
       box.appendChild(head);
 
-      var row = document.createElement('div');
-      row.className = 'ms__row';
-      for (var i = 0; i < list.length; i++) row.appendChild(makeChip(list[i]));
-      box.appendChild(row);
+      if (!list.length) {
+        var em = document.createElement('p');
+        em.className = 'ms__empty';
+        em.setAttribute('data-ms-empty', '1');
+        em.textContent = EMPTY[LANG] || EMPTY.en;
+        box.appendChild(em);
+      } else {
+        var row = document.createElement('div');
+        row.className = 'ms__row';
+        for (var i = 0; i < list.length; i++) row.appendChild(makeChip(list[i]));
+        box.appendChild(row);
+      }
 
       while (host.firstChild) host.removeChild(host.firstChild);
       host.appendChild(box);

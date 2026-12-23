@@ -13,22 +13,22 @@
   try { if (document.documentElement.getAttribute('data-app-mode') === 'store') return; } catch (e) {}
 
   var TABS = {
-    ko: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세'],
-    en: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology'],
-    ja: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢'],
-    zh: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢'],
-    de: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Astrologie'],
-    fr: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral'],
-    es: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología']
+    ko: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세', '🛍 쇼핑'],
+    en: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology', '🛍 Shop'],
+    ja: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢', '🛍 ショッピング'],
+    zh: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢', '🛍 購物'],
+    de: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Astrologie', '🛍 Shopping'],
+    fr: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral', '🛍 Boutique'],
+    es: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología', '🛍 Tienda']
   };
   var ARIA = {
-    ko: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기'],
-    en: ['Books & webtoons', 'Games', 'Astrology & birth chart'],
-    ja: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢'],
-    zh: ['書籍・條漫', '遊戲', '命理・運勢'],
-    de: ['Bücher & Webtoons', 'Spiele', 'Astrologie'],
-    fr: ['Livres & webtoons', 'Jeux', 'Thème astral'],
-    es: ['Libros & webtoons', 'Juegos', 'Astrología']
+    ko: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기', '🛍 쇼핑'],
+    en: ['Books & webtoons', 'Games', 'Astrology & birth chart', '🛍 Shop'],
+    ja: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢', '🛍 ショッピング'],
+    zh: ['書籍・條漫', '遊戲', '命理・運勢', '🛍 購物'],
+    de: ['Bücher & Webtoons', 'Spiele', 'Astrologie', '🛍 Shopping'],
+    fr: ['Livres & webtoons', 'Jeux', 'Thème astral', '🛍 Boutique'],
+    es: ['Libros & webtoons', 'Juegos', 'Astrología', '🛍 Tienda']
   };
   var CSS = [
     /* 2026-12-22 (2차 지시): 뚜렷한 바깥 테두리 + 대비되는 트랙 배경 · 활성=코랄레드/흰 굵은 글씨 · 비활성=흰 바탕/진한 글씨+테두리 */
@@ -79,7 +79,7 @@
       var booksHref = 'https://korenart.kr/store/' + s4 + '/';
       var gamesHref = location.origin + (isGk ? ('/' + lg + '/') : ('/play/' + lg + '/'));
       var fortuneHref = location.origin + (isGk ? ('/fortune/' + s4 + '/') : ('/play/fortune/' + s4 + '/'));
-      var active = isToolPath() ? 'fortune' : 'games';
+      var active = /^\/shop(\/|$)/.test(String(location.pathname || '')) ? 'shop' : (isToolPath() ? 'fortune' : 'games');
 
       if (!document.getElementById('kptabs-css')) {
         var st = document.createElement('style');
@@ -107,6 +107,8 @@
       add('books', booksHref, lb[0], ar[0], active === 'books', s4 !== lg ? { hreflang: 'en', title: 'English' } : null);
       add('games', gamesHref, lb[1], ar[1], active === 'games', null);
       add('fortune', fortuneHref, lb[2], ar[2], active === 'fortune', s4 !== lg ? { hreflang: 'en', title: 'English' } : null);
+      var shopHref = 'https://korenart.kr/shop/' + lg + '/';
+      add('shop', shopHref, lb[3], ar[3], active === 'shop', null);
       nav.appendChild(track);
 
       host.insertBefore(nav, host.firstChild);

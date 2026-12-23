@@ -172,9 +172,10 @@
         ctaTitle: '📲 바탕화면에 추가하면 바로 드려요',
         ctaBtn: '📲 바탕화면에 추가하고 3가지 받기',
         l1: '🎫 무료 열람권 +{N}장', l2: '🪙 게임머니 +{M}', l3: '🚫 24시간 광고 없음',
-        guideTitle: '📲 바탕화면에 추가하는 방법 (2단계)',
-        g1: '① 브라우저 메뉴(⋮)를 누르세요', g2: '② ‘홈 화면에 추가’를 누르면 끝!',
-        g1i: '① 화면 맨 아래 가운데 □↑(공유) 버튼을 누르세요', g2i: '② 목록에서 ‘홈 화면에 추가’를 누르면 끝!',
+        guideTitle: '📲 바탕화면에 추가하는 방법 (3단계)',
+        g0: '먼저 Chrome 브라우저로 열어 주세요', g0a: '인앱 브라우저라면 ⋮ → 다른 브라우저로 열기', g0i: 'iPhone은 Safari로 열어 주세요',
+        g1: '① 오른쪽 위 ⋮ 메뉴 누르기', g2: '② 홈 화면에 추가 / 앱 설치 누르기', g3: '③ 추가 누르면 끝!',
+        g1i: '① 아래 □↑(공유) 버튼 누르기', g2i: '② 홈 화면에 추가 누르기', g3i: '③ 추가 누르면 끝!',
         goChrome: '🌐 크롬으로 열어 바로 설치하기',
         gDone: '✅ 추가했어요 — 보상 받기', later: '나중에', close: '닫기',
         okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 광고 없음',
@@ -187,9 +188,10 @@
         ctaTitle: '📲 Add to your home screen — get all three right now',
         ctaBtn: '📲 Add to Home Screen & claim 3 rewards',
         l1: '🎫 {N} free book passes', l2: '🪙 Game money +{M}', l3: '🚫 24h ad-free',
-        guideTitle: '📲 How to add to your home screen (2 steps)',
-        g1: '① Tap the browser menu (⋮)', g2: '② Tap “Add to Home screen” — done!',
-        g1i: '① Tap □↑ (Share) at the bottom center', g2i: '② Tap “Add to Home Screen” — done!',
+        guideTitle: '📲 How to add to your home screen (3 steps)',
+        g0: 'First, open this page in Chrome', g0a: 'In an in-app browser: ⋮ → Open in browser', g0i: 'On iPhone, open this page in Safari',
+        g1: '① Tap the ⋮ menu (top right)', g2: '② Tap “Add to Home screen” / “Install app”', g3: '③ Tap “Add” — done!',
+        g1i: '① Tap □↑ (Share) at the bottom', g2i: '② Tap “Add to Home Screen”', g3i: '③ Tap “Add” — done!',
         goChrome: '🌐 Open in Chrome to install now',
         gDone: '✅ I added it — claim reward', later: 'Later', close: 'Close',
         okToast: '🎁 Home screen reward unlocked! 🎫 +{N} free book passes · 🪙 +{M} · 🚫 24h ad-free',
@@ -202,9 +204,10 @@
         ctaTitle: '📲 ホーム画面に追加すると3つをもらえます',
         ctaBtn: '📲 ホーム画面に追加して3つ受け取る',
         l1: '🎫 無料閲覧券 +{N}枚', l2: '🪙 ゲームマネー +{M}', l3: '🚫 24時間広告なし',
-        guideTitle: '📲 ホーム画面に追加する方法（2ステップ）',
-        g1: '① ブラウザのメニュー(⋮)を押します', g2: '②「ホーム画面に追加」を押せば完了！',
-        g1i: '① 画面のいちばん下、中央の □↑（共有）を押します', g2i: '② 一覧から「ホーム画面に追加」を押せば完了！',
+        guideTitle: '📲 ホーム画面に追加する方法（3ステップ）',
+        g0: 'まず Chrome ブラウザで開いてください', g0a: 'アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」', g0i: 'iPhone は Safari で開いてください',
+        g1: '① 右上の ⋮ メニューを押す', g2: '②「ホーム画面に追加」／「アプリをインストール」を押す', g3: '③「追加」を押せば完了！',
+        g1i: '① 画面下の □↑（共有）を押す', g2i: '②「ホーム画面に追加」を押す', g3i: '③「追加」を押せば完了！',
         goChrome: '🌐 Chromeで開いてすぐインストール',
         gDone: '✅ 追加しました — 報酬を受け取る', later: 'あとで', close: '閉じる',
         okToast: '🎁 ホーム画面追加の特典が届きました！🎫 無料閲覧券 +{N}枚 · 🪙 +{M} · 🚫 24時間広告なし',
@@ -217,9 +220,10 @@
         ctaTitle: '📲 加到主畫面，馬上送 3 項獎勵',
         ctaBtn: '📲 加到主畫面並領取 3 項獎勵',
         l1: '🎫 免費閱覽券 +{N} 張', l2: '🪙 遊戲金幣 +{M}', l3: '🚫 24 小時無廣告',
-        guideTitle: '📲 如何加到主畫面（2 步驟）',
-        g1: '① 點瀏覽器選單 (⋮)', g2: '② 點「加入主畫面」即完成！',
-        g1i: '① 點螢幕最下方中間的 □↑（分享）', g2i: '② 在選單中點「加入主畫面」即完成！',
+        guideTitle: '📲 如何加到主畫面（3 步驟）',
+        g0: '請先用 Chrome 瀏覽器開啟', g0a: '在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」', g0i: 'iPhone 請用 Safari 開啟',
+        g1: '① 點右上角 ⋮ 選單', g2: '② 點「加到主畫面」／「安裝應用程式」', g3: '③ 點「新增」即完成！',
+        g1i: '① 點下方 □↑（分享）', g2i: '② 點「加到主畫面」', g3i: '③ 點「新增」即完成！',
         goChrome: '🌐 用 Chrome 開啟立即安裝',
         gDone: '✅ 已加入 — 領取獎勵', later: '稍後', close: '關閉',
         okToast: '🎁 主畫面獎勵已解鎖！🎫 免費閱覽券 +{N} 張 · 🪙 +{M} · 🚫 24 小時無廣告',
@@ -232,9 +236,10 @@
         ctaTitle: '📲 Zum Startbildschirm hinzufügen – sofort 3 Prämien',
         ctaBtn: '📲 Zum Startbildschirm hinzufügen & 3 Prämien holen',
         l1: '🎫 {N} Gratis-Lesepässe', l2: '🪙 Spielgeld +{M}', l3: '🚫 24 Std. werbefrei',
-        guideTitle: '📲 So fügst du zum Startbildschirm hinzu (2 Schritte)',
-        g1: '① Menü (⋮) des Browsers antippen', g2: '② „Zum Startbildschirm hinzufügen“ antippen – fertig!',
-        g1i: '① Unten in der Mitte auf □↑ (Teilen) tippen', g2i: '② In der Liste „Zum Startbildschirm hinzufügen“ tippen – fertig!',
+        guideTitle: '📲 So fügst du zum Startbildschirm hinzu (3 Schritte)',
+        g0: 'Bitte zuerst in Chrome öffnen', g0a: 'Im In-App-Browser: ⋮ → Im Browser öffnen', g0i: 'Auf dem iPhone in Safari öffnen',
+        g1: '① Oben rechts ⋮ antippen', g2: '② „Zum Startbildschirm hinzufügen“ / „App installieren“ antippen', g3: '③ „Hinzufügen“ antippen – fertig!',
+        g1i: '① Unten auf □↑ (Teilen) tippen', g2i: '② „Zum Startbildschirm hinzufügen“ tippen', g3i: '③ „Hinzufügen“ antippen – fertig!',
         goChrome: '🌐 In Chrome öffnen und sofort installieren',
         gDone: '✅ Hinzugefügt — Prämie holen', later: 'Später', close: 'Schließen',
         okToast: '🎁 Startbildschirm-Prämie freigeschaltet! 🎫 +{N} Gratis-Lesepässe · 🪙 +{M} · 🚫 24 Std. werbefrei',
@@ -247,9 +252,10 @@
         ctaTitle: '📲 Ajoutez à l’écran d’accueil — 3 récompenses tout de suite',
         ctaBtn: '📲 Ajouter à l’écran d’accueil et recevoir les 3',
         l1: '🎫 {N} passes de lecture offerts', l2: '🪙 Monnaie de jeu +{M}', l3: '🚫 24 h sans pub',
-        guideTitle: '📲 Comment ajouter à l’écran d’accueil (2 étapes)',
-        g1: '① Touchez le menu (⋮) du navigateur', g2: '② Touchez « Sur l’écran d’accueil » — terminé !',
-        g1i: '① Touchez □↑ (Partager) en bas au centre', g2i: '② Touchez « Sur l’écran d’accueil » — terminé !',
+        guideTitle: '📲 Comment ajouter à l’écran d’accueil (3 étapes)',
+        g0: 'Ouvrez d’abord cette page dans Chrome', g0a: 'Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur', g0i: 'Sur iPhone, ouvrez cette page dans Safari',
+        g1: '① Touchez le menu ⋮ (en haut à droite)', g2: '② Touchez « Ajouter à l’écran d’accueil » / « Installer l’application »', g3: '③ Touchez « Ajouter » — terminé !',
+        g1i: '① Touchez □↑ (Partager) en bas', g2i: '② Touchez « Sur l’écran d’accueil »', g3i: '③ Touchez « Ajouter » — terminé !',
         goChrome: '🌐 Ouvrir dans Chrome pour installer',
         gDone: '✅ C’est ajouté — réclamer', later: 'Plus tard', close: 'Fermer',
         okToast: '🎁 Récompense écran d’accueil débloquée ! 🎫 +{N} passes de lecture · 🪙 +{M} · 🚫 24 h sans pub',
@@ -262,9 +268,10 @@
         ctaTitle: '📲 Añádelo a tu pantalla de inicio y llévate las 3',
         ctaBtn: '📲 Añadir a pantalla de inicio y recibir las 3',
         l1: '🎫 {N} pases de lectura gratis', l2: '🪙 Moneda de juego +{M}', l3: '🚫 24 h sin anuncios',
-        guideTitle: '📲 Cómo añadir a la pantalla de inicio (2 pasos)',
-        g1: '① Toca el menú (⋮) del navegador', g2: '② Toca «Añadir a pantalla de inicio» — ¡listo!',
-        g1i: '① Toca □↑ (Compartir) en el centro de abajo', g2i: '② Toca «Añadir a pantalla de inicio» — ¡listo!',
+        guideTitle: '📲 Cómo añadir a la pantalla de inicio (3 pasos)',
+        g0: 'Primero abra esta página en Chrome', g0a: 'En un navegador integrado: ⋮ → Abrir en el navegador', g0i: 'En iPhone, abra esta página en Safari',
+        g1: '① Pulse el menú ⋮ (arriba a la derecha)', g2: '② Pulse «Añadir a pantalla de inicio» / «Instalar aplicación»', g3: '③ Pulse «Añadir» — ¡listo!',
+        g1i: '① Pulse □↑ (Compartir) abajo', g2i: '② Pulse «Añadir a pantalla de inicio»', g3i: '③ Pulse «Añadir» — ¡listo!',
         goChrome: '🌐 Abrir en Chrome e instalar ya',
         gDone: '✅ Ya lo añadí — recibir premio', later: 'Más tarde', close: 'Cerrar',
         okToast: '🎁 ¡Recompensa de pantalla de inicio desbloqueada! 🎫 +{N} pases de lectura · 🪙 +{M} · 🚫 24 h sin anuncios',
@@ -386,9 +393,14 @@
       var x = el('button', 'kp-irguide__x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.close);
       x.addEventListener('click', closeGuide); box.appendChild(x);
       box.appendChild(el('h3', 'kp-irguide__h', T.guideTitle));
+      var z0 = el('p', 'kp-irguide__zero');
+      z0.appendChild(el('b', '', isIos ? T.g0i : T.g0));
+      if (isAndroidInApp) z0.appendChild(el('small', '', T.g0a));
+      box.appendChild(z0);
       var ol = el('ol', 'kp-irguide__steps');
       var li1 = el('li', 'kp-irguide__s'); li1.appendChild(el('span', 'kp-irguide__n', '1')); li1.appendChild(el('span', 'kp-irguide__t', isIos ? T.g1i : T.g1)); ol.appendChild(li1);
       var li2 = el('li', 'kp-irguide__s'); li2.appendChild(el('span', 'kp-irguide__n', '2')); li2.appendChild(el('span', 'kp-irguide__t', isIos ? T.g2i : T.g2)); ol.appendChild(li2);
+      var li3 = el('li', 'kp-irguide__s'); li3.appendChild(el('span', 'kp-irguide__n', '3')); li3.appendChild(el('span', 'kp-irguide__t', isIos ? T.g3i : T.g3)); ol.appendChild(li3);
       box.appendChild(ol);
       var rw = el('ul', 'kp-ircta__l');
       [T.l1, T.l2, T.l3].forEach(function (s) { rw.appendChild(el('li', 'kp-ircta__i', fill(s))); });
@@ -542,6 +554,9 @@
     '.kp-irguide__h,.kp-irrw__h{margin:0 26px 8px 0;font-size:18px;font-weight:900;line-height:1.35;color:#9A3412;text-align:left;word-break:keep-all}' +
     '.kp-irguide__steps{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px;text-align:left}' +
     '.kp-irguide__s{display:flex;align-items:flex-start;gap:9px;background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px 11px}' +
+    '.kp-irguide__zero{margin:0 0 8px;display:flex;flex-direction:column;gap:2px;background:#FFF0D0;border:1px solid #E7C27A;border-radius:10px;padding:7px 9px;font-size:13px;line-height:1.4;text-align:center}' +
+    '.kp-irguide__zero b{font-weight:900;color:#7A4A00}' +
+    '.kp-irguide__zero small{font-weight:700;font-size:11.5px;color:#8A6A2E}' +
     '.kp-irguide__n{flex:none;width:26px;height:26px;border-radius:50%;background:#EA580C;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}' +
     '.kp-irguide__t{font-size:14.5px;font-weight:800;line-height:1.45;color:#3B1A06;word-break:keep-all}' +
     '.kp-irguide__alt{display:block;margin:4px 0 8px;font-size:13.5px;font-weight:900;color:#C2410C;text-decoration:underline}' +
@@ -859,6 +874,10 @@
       return /^\/(play\/)?fortune\//.test(p);
     } catch (e) { return false; }
   }
+  /* 2026-12-24 v3 (#66736) — 쇼핑 페이지도 헤더 인라인 N장 배지만: 떠다니는 0장 배지(겹침) 금지 */
+  function isShopPage() {
+    try { return /^\/shop\//.test(String(location.pathname || '')); } catch (e) { return false; }
+  }
   function injectReadBadge() {
     var grp = document.querySelector('.topbar .grp');
     if (grp) {
@@ -878,6 +897,7 @@
       return;
     }
     if (isFortunePage()) return; /* 헤더 스트립 인라인 배지만 사용 */
+    if (isShopPage()) return;   /* 쇼핑: 상단 헤더 인라인 배지만 */
     if (document.querySelector('.ktl-badge--float')) return;
     var b = makeBadge();
     b.classList.add('ktl-badge--float');

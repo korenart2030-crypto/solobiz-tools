@@ -1378,10 +1378,19 @@
       document.head.appendChild(s);
     }
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    /* 2026-12-24 v3 (#66549) — 빈 광고칸: unfilled 즉시 / 4.2초까지 채워지지 않으면 자리까지 접는다 */
+    try {
+      var moF = new MutationObserver(function () {
+        var st0 = ins.getAttribute('data-ad-status');
+        if (st0 === 'filled') { host.setAttribute('data-mz-state', 'filled'); }
+        else if (st0 === 'unfilled') { host.style.display = 'none'; host.setAttribute('data-mz-state', 'collapsed'); try { moF.disconnect(); } catch (e0) {} }
+      });
+      moF.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    } catch (eM) {}
     setTimeout(function () {
       var st = ins.getAttribute('data-ad-status');
-      if (st === 'unfilled') host.style.display = 'none';
-    }, 4500);
+      if (st !== 'filled') { host.style.display = 'none'; host.setAttribute('data-mz-state', 'collapsed'); }
+    }, 4200);
   };
 
   /* ---------- 제휴 카드(data-mz-aff="auto") 순환 ---------- */
@@ -3366,3 +3375,18 @@
     else host.hidden = true;
   }
 })();
+
+/* 2026-12-24 v3 (#66549) — 깨진 제휴 배너 이미지는 카드째 숨김 */
+(function () {
+  try {
+    document.addEventListener('error', function (ev) {
+      var t = ev.target;
+      if (!t || t.tagName !== 'IMG' || !t.closest) return;
+      var box = t.closest('[data-mz-aff],.mz-aff,.mz-affwrap,.affbox,.mz-partner,.affcard,.mz-affcard,[data-kn-aff-box]');
+      if (box) { box.style.display = 'none'; box.setAttribute('data-mz-state', 'broken'); return; }
+      var ad = t.closest('[data-mz-ad],.mz-ad');
+      if (ad) { ad.style.display = 'none'; ad.setAttribute('data-mz-state', 'broken'); }
+    }, true);
+  } catch (e) {}
+})();
+

@@ -171,7 +171,7 @@
   function memberToken() { try { return localStorage.getItem(K_MTOKEN) || ''; } catch (e) { return ''; } }
   function replayItem() { try { var o = JSON.parse(localStorage.getItem(K_REPLAY) || 'null'); return (o && o.key) ? o : null; } catch (e) { return null; } }
   function isReplayKey(k) { var it = replayItem(); return !!(it && it.key === k); }
-  function vaultUrl() { return '/store/vault/' + (LANG === 'ko' ? '' : LANG + '/'); }
+  function vaultUrl() { return 'https://korenart.kr/store/vault/' + (LANG === 'ko' ? '' : LANG + '/'); }
   function saveVault(silent) {
     if (!cur || !cur.rpt || !cur.rpt.input) return;
     var mt = memberToken();

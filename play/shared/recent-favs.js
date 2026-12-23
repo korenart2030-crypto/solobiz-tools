@@ -84,7 +84,29 @@
   /* 2026-12-24 — 사주·운세 탭 고정 「🗂️ 내 보관함」 칩 (흰 배경 + 2px #10368B 테두리 + 굵은 #10368B 글씨) → 통합 2탭 /store/vault/ */
   var VAULT_LABEL = { ko: '내 보관함', en: 'My Library', ja: 'マイ保管庫', zh: '我的收藏庫', de: 'Meine Sammlung', fr: 'Ma bibliothèque', es: 'Mi biblioteca' };
   function isFortuneCtx() { try { return /\/fortune\//.test(String(location.pathname || '')); } catch (e) { return false; } }
-  function vaultHref() { return 'https://korenart.kr/store/vault/' + LANG + '/'; }
+  function vaultHref() { return 'https://korenart.kr/store/vault/' + (LANG === 'ko' ? '' : LANG + '/'); }
+
+  /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 늘 보여 주는 따뜻한 1줄 안내 (게임 / 사주·운세) */
+  var EMPTY = {
+    game: {
+      ko: '아직 자주 한 게임이 없어요 — 마음에 드는 게임을 눌러 보시면 여기에 모아 드려요.',
+      en: 'No frequent games yet — tap a game you like and it will appear here.',
+      ja: 'まだよく遊ぶゲームはありません — 気になるゲームを押すと、ここに表示されます。',
+      zh: '還沒有常玩的遊戲 — 點一款喜歡的遊戲，就會收在這裡。',
+      de: 'Noch keine häufigen Spiele — tippen Sie ein Spiel an, dann erscheint es hier.',
+      fr: 'Aucun jeu fréquent pour l’instant — touchez un jeu et il apparaîtra ici.',
+      es: 'Aún no hay juegos frecuentes: toque uno y aparecerá aquí.'
+    },
+    fortune: {
+      ko: '아직 자주 본 운세 도구가 없어요 — 사주·타로를 한 번 눌러 보시면 여기에 모아 드려요.',
+      en: 'No frequent readings yet — try a reading once and it will appear here.',
+      ja: 'まだよく見る占いツールはありません — 一度試すと、ここに表示されます。',
+      zh: '還沒有常看的命理工具 — 試一次，就會收在這裡。',
+      de: 'Noch keine häufigen Horoskop-Tools — einmal testen und es erscheint hier.',
+      fr: 'Aucun outil d’astrologie fréquent — essayez-en un et il apparaîtra ici.',
+      es: 'Aún no hay herramientas de astrología: pruebe una y aparecerá aquí.'
+    }
+  };
 
   /* 사주·운세 탭의 세부 도구 (f:) — 7개 언어 현지어 이름·아이콘·경로 */
   var FT = {
@@ -315,6 +337,8 @@
     '.rfs__head{display:flex;align-items:center;gap:6px;min-width:0;margin:0 2px 6px}',
     '.rfs__title{font-size:clamp(14px,3.6vw,15.5px);font-weight:800;color:#10368B;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.rfs__row{display:flex;flex-wrap:nowrap;gap:8px}',
+    '.rfs__empty{margin:0;padding:10px 6px;text-align:center;font-size:clamp(12.5px,3.2vw,14px);font-weight:700;color:#334155;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}',
+    '.rfs__row--solo .rfs__chip{max-width:none}',
     '.rfs__chip{flex:1 1 0;max-width:calc((100% - 24px) / 4);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 5px;margin:0;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#10368B!important;text-decoration:none!important;font:inherit;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}',
     '.rfs__chip:hover{background:#FFFFFF;border-color:#10368B}',
     '.rfs__chip--vault{background:#FFFFFF!important;border:2px solid #10368B!important;color:#10368B!important;box-shadow:0 1px 0 rgba(16,54,139,.12);}',
@@ -413,7 +437,7 @@
         list = list.slice(0, MAX);
       }
       var vault = isFortuneCtx();
-      if (!list.length && !vault) { host.hidden = true; while (host.firstChild) host.removeChild(host.firstChild); return; }
+      /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도(게임·운세 모두) 박스를 늘 보여 주고, 비면 따뜻한 1줄 안내 */
 
       var box = document.createElement('div');
       box.className = 'rfs__box';
@@ -426,7 +450,7 @@
       box.appendChild(head);
 
       var row = document.createElement('div');
-      row.className = 'rfs__row';
+      row.className = 'rfs__row' + (list.length ? '' : ' rfs__row--solo');
 
       list.forEach(function (info) {
         var chip;
@@ -472,7 +496,14 @@
         vc.appendChild(vic); vc.appendChild(vtt);
         row.appendChild(vc);
       }
-      box.appendChild(row);
+      if (!list.length) {
+        var em = document.createElement('p');
+        em.className = 'rfs__empty';
+        em.setAttribute('data-rfs-empty', '1');
+        em.textContent = ((EMPTY[MODE] || EMPTY.game)[LANG]) || EMPTY.game.en;
+        box.appendChild(em);
+      }
+      if (row.childNodes.length) box.appendChild(row);
 
       while (host.firstChild) host.removeChild(host.firstChild);
       host.appendChild(box);

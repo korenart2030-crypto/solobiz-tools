@@ -4684,3 +4684,17 @@
   }
 
 })();
+
+/* 2026-12-24 v3 (#66549) — 깨진 제휴 배너 이미지는 카드째 숨김 */
+(function () {
+  try {
+    document.addEventListener('error', function (ev) {
+      var t = ev.target;
+      if (!t || t.tagName !== 'IMG' || !t.closest) return;
+      var box = t.closest('[data-mz-aff],.mz-aff,.mz-affwrap,.affbox,.mz-partner,.affcard,.mz-affcard,[data-kn-aff-box]');
+      if (box) { box.style.display = 'none'; box.setAttribute('data-mz-state', 'broken'); return; }
+      var ad = t.closest('[data-mz-ad],.mz-ad');
+      if (ad) { ad.style.display = 'none'; ad.setAttribute('data-mz-state', 'broken'); }
+    }, true);
+  } catch (e) {}
+})();

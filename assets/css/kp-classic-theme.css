@@ -1336,3 +1336,77 @@ html[lang^="zh"] .ptitle .p2::after { content: " 畫面"; }
 html[lang^="de"] .ptitle .p2::after { content: " Bildschirme"; }
 html[lang^="fr"] .ptitle .p2::after { content: " écrans"; }
 html[lang^="es"] .ptitle .p2::after { content: " pantallas"; }
+
+/* ══ 2026-12-24 v3 — 4탭 통일 내비(책·웹툰 | 게임 | 사주·운세 | 쇼핑): 4등분 균등 폭 · 390px 1줄 보장 ══ */
+#mpf .kptabs__track{gap:5px !important}
+#mpf .kptab{flex:1 1 0 !important;min-width:0 !important;max-width:none !important;padding:7px 2px !important;letter-spacing:-.02em !important}
+#mpf .kptab{font-size:var(--kptab-fs,13px) !important}
+html[lang="ko"] #mpf{--kptab-fs:15px !important}
+html[lang="ja"] #mpf{--kptab-fs:14px !important}
+html[lang^="zh"] #mpf{--kptab-fs:14.5px !important}
+html[lang="en"] #mpf{--kptab-fs:11.5px !important}
+html[lang="de"] #mpf{--kptab-fs:11.5px !important}
+html[lang="fr"] #mpf{--kptab-fs:11px !important}
+html[lang="es"] #mpf{--kptab-fs:11.5px !important}
+@media (max-width:600px){
+  #mpf .kptabs{padding:5px 5px !important}
+  #mpf .kptabs__track{gap:4px !important}
+  #mpf .kptab{padding:6px 2px !important;min-height:42px !important}
+}
+
+/* 2026-12-24 v3 (#66549) — 빈 광고칸(미채움)은 자리까지 접는다 */
+html body .ad-slot:empty,html body .ad-slot[data-mz-state="collapsed"],
+html body .mz-ad[data-mz-state="collapsed"],html body [data-mz-ad][data-mz-state="collapsed"],
+html body ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important}
+
+/* ══ 2026-12-24 v3 (#66681·#66692) — 커뮤니티 헤더 브랜드 + 미니내비 대비 ══ */
+html body .cm-topl{color:#FFFFFF !important;background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.30) !important;font-weight:800 !important}
+html body .cm-topl__ico{color:#FFFFFF !important}
+html body .cm-topl:hover{background:rgba(255,255,255,.28) !important}
+html body .cm-brand__txt strong{color:#FFFFFF !important;font-size:20px !important;font-weight:900 !important;letter-spacing:.01em !important}
+html body .cm-brand__txt small{color:#FFFFFF !important;opacity:.95;font-size:13px !important;font-weight:800 !important;letter-spacing:.02em !important}
+html body .cm-brand__mark{background:#0B2A8E !important;padding:0 !important;overflow:hidden;border-radius:10px !important}
+html body .cm-brand__app{width:36px !important;height:36px !important;object-fit:cover;display:block}
+@media (max-width:720px){
+  html body .cm-brand__txt{display:flex !important}
+  html body .cm-brand__txt strong{font-size:14px !important}
+  html body .cm-brand__txt small{font-size:10.5px !important}
+  html body .cm-brand__mark,html body .cm-brand__app{width:30px !important;height:30px !important}
+  html body .cm-topl{padding:5px 4px !important}
+}
+@media (max-width:380px){
+  html body .cm-brand__txt small{display:none !important}
+}
+
+/* ══ 2026-12-24 v3 — 영구 규칙 #34 정렬: 카드·표·홍보 박스 가운데(margin:0 auto),
+      짧은 제목·배지·버튼·1줄 홍보배너 가운데, 긴 설명·문단·목록은 왼쪽 (전 서비스·7개국) ══ */
+html body .top3, html body .top5, html body #passes, html body .catguide, html body .fc-store-sec,
+html body .ac-hub, html body .partner, html body .km-banner, html body .km-share-end,
+html body .bundlegrid, html body .catshow, html body .catshow__sec, html body .catshow__grid,
+html body .topstrip, html body table, html body .sh-sec, html body .sh-catblock, html body .sh-foryou,
+html body .sh-mission, html body .cm-promo { margin-left: auto !important; margin-right: auto !important; }
+
+html body table { border-collapse: separate; }
+html body .sectionhead, html body .sectionhead h2, html body .sectionhead p,
+html body .top3__h, html body .top3__note, html body .launchnote, html body .launchtag,
+html body .top5 .sectionhead h2, html body .top5 .sectionhead p,
+html body #passes .sectionhead h2, html body #passes .sectionhead p,
+html body .bundle h3, html body .bundle .save, html body .bundle__price,
+html body .catguide summary, html body .catguide .cathead,
+html body .ac-hub__badge, html body .ac-hub__t, html body .ac-hub__d, html body .ac-hub__cta,
+html body .fc-cta, html body .catshow__title, html body .catshow__note, html body .catshow__head,
+html body .sh-mission__t, html body .sh-mission__s, html body .cm-promo__t, html body .cm-promo__d,
+html body .km-share-end__t, html body .km-banner__row { text-align: center !important; }
+
+html body #passes .bundle p, html body #passes .bundle .subnote, html body .subnote, html body .refundnote,
+html body .catguide .catblurb, html body .catguide .pd__fold p, html body .catguide .gblock p,
+html body .partner p, html body .uxblk p, html body .topstrip .t, html body .topstrip .p,
+html body table.t td, html body .sh-trust__d, html body .sh-disc__txt { text-align: left !important; }
+
+html body .bundle .btn, html body .bundle .save, html body .bundle__price { align-self: center !important; }
+html body .launchtag { align-self: center !important; }
+html body .ac-hub__link { align-items: center !important; text-align: center !important; }
+html body .ac-hub__cta { align-self: center !important; }
+html body .bundle { margin-left: auto !important; margin-right: auto !important; }
+html body .catguide .gdet, html body .catguide details { margin-left: auto !important; margin-right: auto !important; }
+html body .topstrip { max-width: 100%; margin-left: auto !important; margin-right: auto !important; }

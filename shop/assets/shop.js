@@ -306,3 +306,53 @@
     try { document.documentElement.setAttribute('data-sh-ready', '1'); } catch (e) {}
   });
 })();
+
+/* 2026-12-24 v3 — 쇼핑 상단 4탭 글씨 자동 맞춤 (390px 1줄 보장) */
+(function () {
+  function fit() {
+    try {
+      var tabs = document.querySelectorAll('#shTabs .kptab');
+      if (!tabs.length) return;
+      var fs = 15;
+      for (var g = 0; g < 24; g++) {
+        var ok = true;
+        for (var i = 0; i < tabs.length; i++) if (tabs[i].scrollWidth > tabs[i].clientWidth + 1) { ok = false; break; }
+        if (ok) break;
+        fs -= 0.5; if (fs < 8.5) break;
+        for (var j = 0; j < tabs.length; j++) tabs[j].style.setProperty('font-size', fs + 'px', 'important');
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit);
+  else fit();
+  try { window.addEventListener('load', fit); window.addEventListener('resize', fit); } catch (e) {}
+})();
+
+/* 2026-12-24 v3 (#66736·#66745·#66765) — 쇼핑 클릭 미션: 추천 상품 구경 → 열람권 +1장 (하루 최대 1장) */
+(function () {
+  var K = 'knplay_shop_click_day_v1';
+  function today() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); } catch (e) { return ''; } }
+  function usedToday() { try { return localStorage.getItem(K) === today(); } catch (e) { return true; } }
+  function markDone() {
+    try {
+      var el = document.getElementById('shMission'); if (!el) return;
+      el.classList.add('is-done');
+      var s = el.querySelector('.sh-mission__s');
+      if (s && s.getAttribute('data-done')) s.textContent = s.getAttribute('data-done');
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    try {
+      var t = ev.target; if (!t || !t.closest) return;
+      var a = t.closest('a[target="_blank"]'); if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/coupang\.com|link\.coupang|amazon\.|amzn\.to|shopee\.tw/.test(href)) return;
+      if (usedToday()) { markDone(); return; }
+      try { localStorage.setItem(K, today()); } catch (e0) {}
+      if (window.KTlLoop && typeof window.KTlLoop.add === 'function') window.KTlLoop.add(1, 'shop_click');
+      markDone();
+    } catch (e) {}
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (usedToday()) markDone(); });
+  else if (usedToday()) markDone();
+})();
