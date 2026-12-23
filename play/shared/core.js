@@ -2118,7 +2118,7 @@
   KP.bookCta = function (book, opts) {
     if (APP_MODE || !book) return null;   /* 앱 모드: 교재·유료 스토어 CTA 숨김 */
     opts = opts || {};
-    var memberUrl = book.memberUrl || ('https://korenart.kr/store/member/?lang=' + KP.lang);
+    var memberUrl = book.memberUrl || ('https://korenart.kr/store/member/' + (KP.lang === 'ko' ? '' : KP.lang + '/'));
     return KP.h('div', { class: 'bookcta' }, [
       KP.h('div', { class: 'bookcta__kicker', text: opts.kicker || KP.t('bookKicker') }),
       KP.h('b', { text: book.title }),

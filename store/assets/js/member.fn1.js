@@ -2371,7 +2371,7 @@
     if (tot >= 1) badge = '<span class="km-credit" data-km-credit="1">' + esc(nfmt(x("nav_credit", lang), tot)) + "</span>";
     if (isLoggedIn()) {
       return badge +
-        '<a class="km-navbtn km-navbtn--me" href="/store/member/?lang=' + esc(lang) + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
+        '<a class="km-navbtn km-navbtn--me" href="/store/member/' + (lang === "ko" ? "" : esc(lang) + "/") + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
         '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="logout">' + esc(ui.nav_logout || "로그아웃") + "</button>";
     }
     return badge + '<button type="button" class="km-navbtn km-navbtn--ghost" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
@@ -3082,13 +3082,18 @@
     var lang = state.memberLang || htmlLang();
     var ui = UI(lang);
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
-    /* 2026-12-23 UX 감사 ①-2 — de·fr·es 로 열면 탭 제목·하단 '스토어로' 링크도 그 언어로 */
+    /* 2026-12-23 r01 — 7개국 모두 탭 제목·OG 설명·하단 '스토어로' 링크를 그 언어로 (정적 /store/member/{lang}/ 와 같은 문구) */
     try {
-      if (lang === "de" || lang === "fr" || lang === "es") {
-        document.title = (ui.signup_title || "KORENART PRESS") + " — KORENART PRESS";
-        var bk = document.getElementById("km-mp-back");
-        if (bk) { bk.setAttribute("href", "/store/" + lang + "/"); bk.textContent = "← " + (ui.back_to_store || "Back to the store"); }
-      }
+      var MT = {"ko": "코렌아트 프레스 (KORENART PRESS) — 무료 열람권 받는 방법 · 이메일 +1장 · 미션 +5장 · 전하기 +1장 · 친구 가입 +3장", "en": "Free Email Sign-Up — 1 free book pass instantly · share +1 · friend sign-up +3 — KORENART PRESS", "ja": "メールで無料登録 — 無料閲覧券1枚を即時付与・シェア+1枚・友だち登録+3枚 — KORENART PRESS", "zh": "電子郵件免費註冊 — 免費閱覽券 1 張立即贈送・分享 +1 張・朋友註冊 +3 張 — KORENART PRESS", "de": "Kostenlos per E-Mail registrieren — sofort 1 Gratis-Buch-Pass · Teilen +1 · Freund registriert +3 — KORENART PRESS", "fr": "Inscription e-mail gratuite — 1 crédit livre gratuit immédiat · partager +1 · ami inscrit +3 — KORENART PRESS", "es": "Registro gratis por correo — 1 pase de libro gratis al instante · compartir +1 · amigo registrado +3 — KORENART PRESS"};
+      var MD = {"ko": "이메일만 넣으면 무료 열람권 1장이 즉시 지급됩니다 · 친구에게 전하기 +1장(하루 최대 2장) · 친구가 이메일 등록하면 +3장. 무료 전자책·수험서·웹툰·무료 웹게임 — 가입 없이 무료 열람.", "en": "Enter your email and 1 free book pass is added instantly · share a link with a friend +1 (max 2 a day) · friend signs up by email +3. Read free e-books, exam prep, webtoons and web games — no sign-up needed to read.", "ja": "メールを入れるだけで無料閲覧券1枚を即時付与 · 友だちにシェアで +1枚（1日最大2枚）· 友だちがメール登録で +3枚。無料の電子書籍・資格教材・ウェブトゥーン・無料ゲームは登録なしで読めます。", "zh": "填寫信箱立即贈送免費閱覽券 1 張 · 分享連結給朋友 +1 張（每天最多 2 張）· 朋友完成信箱註冊 +3 張。免費電子書・考試教材・條漫・免費網頁遊戲，免註冊即可閱讀。", "de": "E-Mail eintragen und sofort wird 1 Gratis-Buch-Pass gutgeschrieben · Link mit Freunden teilen +1 (max. 2 pro Tag) · Freund registriert sich per E-Mail +3. Kostenlose E-Books, Prüfungsvorbereitung, Webtoons und Webspiele — Lesen ohne Anmeldung.", "fr": "Saisissez votre e-mail et 1 crédit livre gratuit est ajouté immédiatement · partagez votre lien avec un ami +1 (max. 2 par jour) · votre ami s’inscrit par e-mail +3. E-books, préparation d’examens, webtoons et jeux web gratuits — lecture sans inscription.", "es": "Escribe tu correo y recibes al instante 1 pase de libro gratis · comparte tu enlace con un amigo +1 (máx. 2 al día) · tu amigo se registra por correo +3. Ebooks, preparación de exámenes, webtoons y juegos web gratis — lectura sin registro."};
+      var mt = MT[lang] || MT.en, md = MD[lang] || MD.en;
+      document.title = mt;
+      var setm = function (sel, v) { var e = document.querySelector(sel); if (e) e.setAttribute("content", v); };
+      setm('meta[name="description"]', md);
+      setm('meta[property="og:title"]', mt);
+      setm('meta[property="og:description"]', md);
+      var bk = document.getElementById("km-mp-back");
+      if (bk) { bk.setAttribute("href", "/store/" + lang + "/"); bk.textContent = "← " + (ui.back_to_store || "Back to the store"); }
     } catch (e) {}
     $$("[data-km-mplang]").forEach(function (b) {
       b.setAttribute("aria-pressed", normLang(b.getAttribute("data-km-mplang")) === lang ? "true" : "false");
@@ -3248,8 +3253,12 @@
           state.memberLang = normLang(b.getAttribute("data-km-mplang"));
           try {
             var u = new URL(location.href);
-            u.searchParams.set("lang", state.memberLang);
-            history.replaceState(null, "", u.pathname + "?" + u.searchParams.toString());
+            /* 2026-12-23 r01 — 언어별 정적 페이지(/store/member/{lang}/)로 주소를 바꿔 <title>/OG 도 현지어로 유지 */
+            if (/^\/store\/member(\/|$)/.test(u.pathname)) {
+              u.pathname = "/store/member/" + (state.memberLang === "ko" ? "" : state.memberLang + "/");
+            }
+            u.searchParams.delete("lang");
+            history.replaceState(null, "", u.pathname + (u.searchParams.toString() ? "?" + u.searchParams.toString() : "") + u.hash);
           } catch (e) {}
           renderMemberPage();
         });

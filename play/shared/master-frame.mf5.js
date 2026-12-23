@@ -381,7 +381,8 @@
   function gamesHome() { return (IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/')) + '?lang=' + LANG; }
   /* 2026-12-22 EU — fortune/{de,fr,es}/ now exists → every language keeps its own fortune page */
   function fortuneHome() { return (IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + LANG + '/') : ('/fortune/' + LANG + '/')) : ('/play/fortune/' + LANG + '/')) + '?lang=' + LANG; }
-  function memberHome() { return IS_GAMEOK ? (KA + '/store/member/?lang=' + S4) : ('/store/member/?lang=' + S4); }
+  function memberUrl(t) { return '/store/member/' + (t === 'ko' ? '' : String(t || 'ko') + '/'); }
+  function memberHome() { return (IS_GAMEOK ? KA : '') + memberUrl(S4); }
 
   /* 2026-12-22 — 언어 전환 링크에는 ?lang=<t> 를 반드시 붙인다.
      (안 붙이면 각 언어 페이지 <head> 의 즉시 리다이렉트가 브라우저 언어(예: ko-KR)를 보고 곧바로 /play/ko/ 로 되돌려 버림)
@@ -404,7 +405,7 @@
         base = '/play/' + tool2 + '/' + t + '/';
       } else base = '/play/' + t + '/';
     } else if (PAGE === 'member') {
-      base = '/store/member/?lang=' + t;
+      base = '/store/member/' + (t === 'ko' ? '' : t + '/');
     } else {
       base = '/store/' + t + '/';
     }
@@ -768,8 +769,8 @@
         addBtn('', T.login, { 'data-km-act': 'find', 'data-mpf': 'login' }, TSX.login);
         addBtn('mpf-ubtn--signup', T.signup, { 'data-km-act': 'signup', 'data-mpf': 'signup' }, TSX.signup);
       } else {
-        addLink('', T.login, KA + '/store/member/?lang=' + S4 + '&open=find', { 'data-mpf': 'login' }, TSX.login);
-        addLink('mpf-ubtn--signup', T.signup, KA + '/store/member/?lang=' + S4, { 'data-mpf': 'signup' }, TSX.signup);
+        addLink('', T.login, memberHome() + '?open=find', { 'data-mpf': 'login' }, TSX.login);
+        addLink('mpf-ubtn--signup', T.signup, memberHome(), { 'data-mpf': 'signup' }, TSX.signup);
       }
     }
     var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' }, TSX.start);
@@ -821,7 +822,7 @@
       var LOGO_H = LOGO_KIND === 'ja' ? '185' : (LOGO_KIND === 'zh' ? '189' : '104');
       var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KORENART' });
       var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
-      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223ui4', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223r01', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
       brand.appendChild(kpMark);
       brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });

@@ -900,3 +900,17 @@ html body .mz-pickle-slot { background: transparent !important; }
   #mpf .mpf-langm__btn { font-size: 11px !important; padding: 0 4px !important; height: 28px !important; }
   #mpf .kptab { font-size: 13px !important; min-height: 40px !important; }
 }
+
+/* ───────────────────────── 9. PDP tables (table.t) — global fallback (2026-12-23 r01) ─────────────────────────
+   en/topik2-en · ja/jp-akiya-auction · ko/jeonse-shield-kit · zh/tw-etf-cashflow had <table class="t">
+   without the inline table.t CSS → opening the folded 「more」 section overflowed 14px at 390px (42 cells).
+   Same values as the inline <style> already used by the other PDPs. */
+html body table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55; margin: .9em 0; table-layout: fixed; }
+html body table.t th { background: var(--ink); color: var(--paper); text-align: left; padding: 8px; border: 1px solid var(--ink); font-size: .95em; overflow-wrap: anywhere; }
+html body table.t td { border: 1px solid var(--line); padding: 7px 8px; vertical-align: top; overflow-wrap: anywhere; word-break: normal; }
+html body table.t tr:nth-child(even) td { background: rgba(127,127,127,.055); }
+html body table.t code { font-size: .92em; background: rgba(127,127,127,.14); padding: 1px 4px; border-radius: 4px; }
+@media (max-width: 520px) {
+  html body table.t { font-size: 12.5px; }
+  html body table.t th, html body table.t td { padding: 6px 5px; }
+}

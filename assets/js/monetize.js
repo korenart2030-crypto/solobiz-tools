@@ -2079,7 +2079,7 @@
     if (CHECKOUT) { cb && cb(); return; }
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open("GET", "/assets/data/checkout-links.json?v=20261222a", true);
+      xhr.open("GET", "/assets/data/checkout-links.json?v=20261223r01", true);
       xhr.onload = function () {
         try { if (xhr.status >= 200 && xhr.status < 300) CHECKOUT = JSON.parse(xhr.responseText); } catch (e) {}
         cb && cb();

@@ -134,7 +134,7 @@
 .km-mbook__b b{display:block;font-size:13.2px;line-height:1.4}
 .km-mbook__b small{display:block;color:#12574A;font-weight:800;font-size:11.6px}
 .km-badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#E6EFEA;color:#12574A;margin-left:4px}
-.km-mlangs{display:flex;gap:4px}
+.km-mlangs{display:flex;gap:4px;flex-wrap:wrap}
 .km-mlangs button{border:1px solid var(--line,#E2DAC7);background:#FBF8F0;color:#15170F;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 .km-mlangs button[aria-pressed="true"]{background:#15170F;border-color:#15170F;color:#FFF8E7}
 /* 추천 링크 공유 버튼 세트 (monetize.js 국민 앱 공유 바와 같은 모양) — 가입 완료 모달 · 마이페이지 · 잠금 창 초대 영역 */

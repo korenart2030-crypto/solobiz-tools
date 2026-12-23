@@ -627,7 +627,7 @@
     if (a && a.href) return a.href;
     var prop = document.querySelector('#km-ai-mission a[href], .km-aimis a[href]');
     if (prop && prop.href) return prop.href;
-    return 'https://korenart.kr/store/member/?lang=' + LANG;
+    return 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
   }
   function refreshModal() {
     if (!modalEl) return;
@@ -687,7 +687,7 @@
             if (window.KorenartMember && KorenartMember.openSignup) { KorenartMember.openSignup({ lang: LANG }); return; }
             if (window.KP && KP.gate && KP.gate.openEmailSignup) { KP.gate.openEmailSignup(); return; }
           } catch (e) {}
-          location.href = 'https://korenart.kr/store/member/?lang=' + LANG;
+          location.href = 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
         }, { 'data-ktl-email': '1' }));
       }
       if (!mission) {

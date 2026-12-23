@@ -132,7 +132,7 @@
     return list.indexOf(String(slug)) >= 0;
   }
   function readerUrl(slug) { return '/read/' + encodeURIComponent(String(slug || '')) + '/'; }
-  function libraryUrl() { return S.cfg.memberUrl + '?lang=' + encodeURIComponent(startLang4(S.lang || 'en')); }
+  function libraryUrl() { var _l = startLang4(S.lang || 'en'); return S.cfg.memberUrl + (_l === 'ko' ? '' : encodeURIComponent(_l) + '/'); }
   function isLoggedIn() { return !!(S.token && S.member); }
 
   /* PDP 상세의 '구매하기 (광고 없음)' 버튼(.pdp-hero__cta--sub)을 소장 책이면
@@ -511,7 +511,7 @@
     if (CHECKOUT_PROMISE) return CHECKOUT_PROMISE;
     try {
       /* 2026-12-22 — 단권 결제 단일 창구: ko=그로블 · 해외 6개국=Polar (single-products.json 만 사용 · 리틀리/BOOTH/Payhip 제거) */
-      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261222ub1', { credentials: 'same-origin' })
+      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261223r01', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j) CHECKOUT_CACHE = j; return j; })
         .catch(function () { return null; });
