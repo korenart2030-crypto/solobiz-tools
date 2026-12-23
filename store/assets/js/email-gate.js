@@ -17,7 +17,7 @@
   var REF_KEY = 'korenart_ref_v1';
   var CONSENT_VERSION = '2026-12-19';
   var STORE_KEY = 'korenart_free_lead_v1';
-  var SOURCE_LABEL = '웹스토어(korenart.kr)';
+  var SOURCE_LABEL = '웹스토어';
   var LANG_LABEL = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var INTEREST_LABEL = {
     kit: '실무 키트 (계산기·계약·세금)',

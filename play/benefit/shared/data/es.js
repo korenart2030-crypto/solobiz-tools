@@ -89,7 +89,7 @@ window.BENEFIT_DATA = {
     emailError: 'Ahora mismo no se puede completar el alta. Inténtelo de nuevo en un momento.',
     emailInvalid: 'Revise su dirección de correo.',
     consentRequired: 'Marque la casilla de consentimiento para recibir correos.',
-    emailFine: 'Usamos su correo y las respuestas elegidas (edad, hogar, vivienda, casillas — sin nombre, teléfono ni datos de cuenta) solo para enviar avisos que encajen, y los conservamos hasta que retire el consentimiento o pida su eliminación. Puede darse de baja en cualquier momento con el enlace de cada correo. Política de privacidad: korenart.kr/privacy.html',
+    emailFine: 'Usamos su correo y las respuestas elegidas (edad, hogar, vivienda, casillas — sin nombre, teléfono ni datos de cuenta) solo para enviar avisos que encajen, y los conservamos hasta que retire el consentimiento o pida su eliminación. Puede darse de baja en cualquier momento con el enlace de cada correo. Política de privacidad: /privacy.html',
 
     discTitle: 'Lea, por favor.',
     discBody: 'Este chequeo es una guía gratuita que selecciona posibles programas oficiales a partir de las cuatro condiciones que eligió. Si cumple y cuánto cobra depende de la revisión oficial del organismo competente. No promete ningún pago, no es un intermediario de préstamos y no recoge nombre, teléfono, número de identidad ni cuenta bancaria.',

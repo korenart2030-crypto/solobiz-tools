@@ -10,7 +10,7 @@
     brand: { name: '命理堂', sub: '八字命理·今日運勢·2027流年', heroTitle: '正統八字命理·免費算命', heroSub: '用出生年、月、日、時排出真正依節氣計算的命盤，五行平衡、用神、十年大運一次看懂——把您在別處聽不到的命理關鍵，用最白話的方式說給您聽。' },
     heroChips: ['免註冊·100%免費', '三柱·四柱精準分析', '8大領域·4個時間軸', '只有同意者才儲存Email'],
     nav: { chart: '我的命盤', today: '今日運勢', thisYear: '2026流年', nextYear: '2027流年', life: '一生大運', related: '養運好書', zodiac: '圖表·出生盤', partner: '諮詢' },
-    langLabel: '語言', themeToggle: '夜／日模式切換', topbar: { store: '📚 書店', play: '🎮 gameok.net' },
+    langLabel: '語言', themeToggle: '夜／日模式切換', topbar: { store: '📚 書店', play: '🎮 ' },
     ui: {
       formTitle: '看我的命盤·運勢',
       formSub: '只要選出生年、月、日，馬上免費算命。出生時辰與性別是選填。',
@@ -101,7 +101,7 @@
       childTitle: '子女運·晚年宮位',
       zodiacTitle: '西洋星座加值', zodiacSub: '出生日期的星座與2027年一句話運勢',
       wheelTitle: '東西出生星盤輪', wheelSub: '12星座與四柱放在同一個圓裡',
-      relatedTitle: '養運的 korenart.kr 好書·免費遊戲', relatedSub: '與命理解讀相連的實用教材與免費遊戲園地',
+      relatedTitle: '養運的 好書·免費遊戲', relatedSub: '與命理解讀相連的實用教材與免費遊戲園地',
       methodTitle: '計算基準說明', methodBody: '本命盤以天文計算的24節氣時刻（韓國標準時間）與韓國天文研究院（KASI）農曆資料排出年柱·月柱·日柱·時柱。年柱以立春為界，日柱在23時（夜子時）進入隔日。五行比例合計三柱（6字）·四柱（8字）的天干與地支藏干；用神依身強身弱與季節（調候）共同判斷；大運起運年齡以3日＝1年計算。',
       disclaimer: '運勢是傳統命理學的解釋，供參考與娛樂之用。重大決定請依現實條件審慎判斷。',
       backTop: '回到頂端', adLabel: '廣告',
@@ -393,9 +393,9 @@
       }
     },
     related: {
-      freeLabel: '免費', storeName: 'korenart.kr 書店', storeDesc: '電子書·實務工具包·證照教材，4種語言一次看',
+      freeLabel: '免費', storeName: '書店', storeDesc: '電子書·實務工具包·證照教材，4種語言一次看',
       guidesName: '2027 免費指南', guidesDesc: '考試·稅務·健康·生活法律的免費指南合集',
-      playName: 'gameok.net 免費遊戲園地', playDesc: '花牌·象棋·圍棋·數獨·文字拼圖100種，免註冊免費玩',
+      playName: '免費遊戲園地', playDesc: '花牌·象棋·圍棋·數獨·文字拼圖100種，免註冊免費玩',
       titles: {
         'money-leaks': '錢漏掉的33個洞', 'etf-dividend-start': '新手ETF與分紅股定投入門25條', 'bizcalc-kit': '一人公司計算器·自由職業報價', 'one-line-biz': '一行字讓人行動的商務寫作', 'career-40-reset': '40歲後的職業與資產重構', 'job-interview-kit': '面試與薪資談判模擬工具包', 'ai-workflow': 'AI 辦公自動化·Excel 自動化 12 個工作流', 'creator-kit': '創作者變現與內容日曆工具包', 'calm-boundary': '笑著化解難纏的人：心理防禦術25', 'burnout-reset-21': '慢性疲勞與倦怠21天重置', 'healthy-meeting-guide': '健康認識與對話指南', 'health-aging': '十年慢慢變老 肌肉、血糖、睡眠、炎症', 'deep-sleep-routine': '召喚深睡的20分鐘夜間流程', 'blood-test-decoder': '看懂體檢報告：30分鐘讀懂血液指標', 'comic-money-escape': '薪水逃生術：實戰漫畫（全10話）'
       }

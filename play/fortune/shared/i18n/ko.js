@@ -10,7 +10,7 @@
     brand: { name: '명리당', sub: '정통 사주팔자 · 오늘의 운수 · 2027 신수', heroTitle: '정통 사주팔자 · 무료 운세', heroSub: '태어난 연·월·일·시로 만세력 원국을 세우고, 오행의 균형과 용신, 10년 대운까지 — 어디서도 쉽게 못 들으셨던 내 사주의 속살을 풀어 드립니다.' },
     heroChips: ['가입 없이 100% 무료', '삼주(3柱)·사주(4柱) 정밀 분석', '8대 분야 · 4단계 기간', '이메일 저장은 동의하신 분만'],
     nav: { chart: '내 사주 원국', today: '오늘의 운수', thisYear: '2026 올해운', nextYear: '2027 신수', life: '평생운', related: '함께 보면 좋은 책', zodiac: '도표·출생차트', partner: '상담' },
-    langLabel: '언어', themeToggle: '밤/낮 화면 바꾸기', topbar: { store: '📚 korenart.kr 책방', play: '🎮 gameok.net 놀이터' },
+    langLabel: '언어', themeToggle: '밤/낮 화면 바꾸기', topbar: { store: '📚 책방', play: '🎮 놀이터' },
     ui: {
       formTitle: '내 사주 · 운세 보기',
       formSub: '태어난 연·월·일만 고르면 바로 무료 풀이가 나와요. 태어난 시와 성별은 선택이에요.',
@@ -98,7 +98,7 @@
       childTitle: '자식운 · 말년 자리',
       zodiacTitle: '서양 별자리 보너스', zodiacSub: '태어난 날짜의 별자리와 2027년 한 줄 운세',
       wheelTitle: '동서양 출생차트 휠', wheelSub: '12별자리와 사주 기둥을 한 바퀴에 담았어요',
-      relatedTitle: '운을 키우는 korenart.kr 책 · 함께 즐기기',
+      relatedTitle: '운을 키우는 책 · 함께 즐기기',
       relatedSub: '운세 풀이와 이어지는 실전 교재와 무료 놀이터를 이어 드려요',
       methodTitle: '계산 기준 안내', methodBody: '이 사주는 실제 천문 계산으로 만든 24절기 시각(한국 표준시)과 한국천문연구원(KASI) 음력 데이터로 연주·월주·일주·시주를 세웁니다. 연주는 입춘을 기준으로 바뀌고, 일주는 23시(야자시)에 다음 날로 넘어갑니다. 오행 비율은 삼주(6글자)·사주(8글자)의 천간과 지지 지장간을 합산했고, 용신은 신강·신약과 조후(계절)를 함께 살펴 정했습니다. 대운 시작 나이는 3일=1년으로 계산합니다.',
       disclaimer: '운세는 전통 명리학 해석으로, 참고와 즐거움을 위한 안내입니다. 큰 결정은 현실의 조건을 살펴 신중하게 내려 주세요.',
@@ -393,11 +393,11 @@
     },
     related: {
       freeLabel: '무료',
-      storeName: 'korenart.kr 책방',
+      storeName: '책방',
       storeDesc: '전자책·실무 키트·자격증 교재를 4개국어로 만나 보세요',
       guidesName: '2027 무료 가이드',
       guidesDesc: '시험·세금·건강·생활법률 무료 가이드 모음',
-      playName: 'gameok.net 무료 게임 놀이터',
+      playName: '무료 게임 놀이터',
       playDesc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 가입 없이 무료로',
       titles: {
         'money-leaks': '내 돈 새는 구멍 33가지',

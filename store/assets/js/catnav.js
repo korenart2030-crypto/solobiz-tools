@@ -142,7 +142,7 @@
     function subOf(c) { var a = pathOf(c).split("/"); return a[2] || ""; }
 
     function stripLabelIco(s) {
-      /* 2026-12-23 08:55 사용자 지시 — 분류 칩 앞의 작은 이모지(🎓📚📘…)를 표시에서만 제거(데이터·id·트리·필터 로직은 그대로). */
+      /* 2026-12-23 사용자 지시 — 분류 칩 앞의 작은 이모지(🎓📚📘…)를 표시에서만 제거(데이터·id·트리·필터 로직은 그대로). */
       return String(s == null ? "" : s).replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{FE0F}\u{200D}]+\s*/u, "");
     }
     function labelOf(k) {

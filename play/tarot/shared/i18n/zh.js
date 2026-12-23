@@ -88,7 +88,7 @@
         familyTalk: { icon: '💬', title: '夫妻與家人不吵架的24個說話方式', desc: '同一句話不吵成衝突的24種對話方法。', cta: '看這本書 →', slug: 'family-talk-24' },
         dream: { icon: '🌙', title: '想知道昨晚的夢？ — 解夢辭典', desc: '豬、蛇、水、火、祖先等36種夢境，點一下就有吉夢・注意夢指數。', cta: '看解夢 →', anchor: 'dream' },
         tarot: { icon: '🔮', title: '今日塔羅抽3張', desc: '選主題、點3張卡，今日運勢解讀立刻出現。', cta: '去抽塔羅 →', anchor: 'tarot' },
-        randomGame: { icon: '🎲', title: '今日熱門免費遊戲', desc: '用 gameok.net 現在最多人玩的免費遊戲，讓腦袋休息1分鐘。', cta: '去玩遊戲 →' },
+        randomGame: { icon: '🎲', title: '今日熱門免費遊戲', desc: '用 現在最多人玩的免費遊戲，讓腦袋休息1分鐘。', cta: '去玩遊戲 →' },
         moneyLeaks: { icon: '💸', title: '錢漏掉的33個洞', desc: '訂閱、手續費、習慣性花費，找出並堵住每個月默默流走的錢。', cta: '看這本書 →', slug: 'money-leaks' },
         freeMoneyLeak: { icon: '🧾', title: '【免費】固定支出・訂閱3分鐘診斷與省錢計算', desc: '3分鐘檢查每月固定支出與訂閱，馬上算出能省多少。', cta: '免費診斷 →', slug: 'free-money-leak-kit' },
         comicMoney: { icon: '🗯️', title: '薪水逃生術：固定支出・訂閱・稅金 實戰漫畫（全10話）', desc: '用漫畫跟著處理固定支出、訂閱與稅金陷阱，第1～4話免費。', cta: '看漫畫 →', slug: 'comic-money-escape' },

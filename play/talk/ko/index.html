@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../shared/talk.css?v=20261223tl1">
 <link rel="stylesheet" href="../../shared/master-frame.css?v=20261223dv2">
 <link rel="manifest" href="/manifest.ko.json?v=20261222v2">
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261223rb1">
 </head>
 <body>
 <header class="topbar">
@@ -65,7 +66,7 @@
       <span class="stage-prog" id="stage-prog"></span>
     </div>
     <div class="talk-cards" id="talk-cards"></div>
-    <button type="button" class="btn-next" id="btn-next" aria-label="다음 새 문장 3개 보기 (하루 제한 없음)">↻ 다음 3문장 보기</button>
+    <button type="button" class="btn-next" id="btn-next" aria-label="다음 새 문장 3개 보기 (하루 제한 없음)">다음 3문장 보기</button>
     <p class="stage-note">원어민 TTS MP3 · 0.8× / 1.0× 속도 · 연속 자동 듣기</p>
   </section>
   <section class="card-box talk-favs" id="talk-favs" aria-label="⭐ 찜한 문장">
@@ -80,7 +81,7 @@
   <section class="talk-recs" id="talk-recs">
     <h2>이어서 보면 좋은 무료 서비스</h2>
     <p class="rec-sub">회화 다음엔 이 코너들이 좋아요. 모두 가입 없이 무료예요.</p>
-    <div class="rec-grid" id="rec-grid"><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🎮</span> 무료 게임 놀이터</h3><p class="rec-card__desc">스도쿠·장기·화투·퍼즐 100종을 가입 없이 무료로.</p><a class="rec-card__cta" href="../../ko/">놀이터 가기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🔮</span> 정통 사주 · 오늘의 운세</h3><p class="rec-card__desc">태어난 연월일시로 오늘·올해·평생 운을 무료로.</p><a class="rec-card__cta" href="../../fortune/ko/">운세 보기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🃏</span> 별빛 타로 · 꿈해몽</h3><p class="rec-card__desc">카드 3장으로 오늘의 운세, 꿈해몽 36종.</p><a class="rec-card__cta" href="../../tarot/ko/">타로 보기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">💸</span> 숨은 지원금 30초 자가진단</h3><p class="rec-card__desc">이름·전화 입력 없이 놓친 지원금·환급금 확인.</p><a class="rec-card__cta" href="../../benefit/ko/">진단하기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🧠</span> 두뇌 나이 1분 측정</h3><p class="rec-card__desc">3~5자리 기억·판단 속도·생활 계산 3문제.</p><a class="rec-card__cta" href="../../brain/ko/">측정하기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">📚</span> korenart.kr 책방</h3><p class="rec-card__desc">수험서·실용서·웹툰을 무료 열람권으로.</p><a class="rec-card__cta" href="https://korenart.kr/store/ko/">책방 가기 →</a></article></div>
+    <div class="rec-grid" id="rec-grid"><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🎮</span> 무료 게임 놀이터</h3><p class="rec-card__desc">스도쿠·장기·화투·퍼즐 100종을 가입 없이 무료로.</p><a class="rec-card__cta" href="../../ko/">놀이터 가기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🔮</span> 정통 사주 · 오늘의 운세</h3><p class="rec-card__desc">태어난 연월일시로 오늘·올해·평생 운을 무료로.</p><a class="rec-card__cta" href="../../fortune/ko/">운세 보기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🃏</span> 별빛 타로 · 꿈해몽</h3><p class="rec-card__desc">카드 3장으로 오늘의 운세, 꿈해몽 36종.</p><a class="rec-card__cta" href="../../tarot/ko/">타로 보기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">💸</span> 숨은 지원금 30초 자가진단</h3><p class="rec-card__desc">이름·전화 입력 없이 놓친 지원금·환급금 확인.</p><a class="rec-card__cta" href="../../benefit/ko/">진단하기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">🧠</span> 두뇌 나이 1분 측정</h3><p class="rec-card__desc">3~5자리 기억·판단 속도·생활 계산 3문제.</p><a class="rec-card__cta" href="../../brain/ko/">측정하기 →</a></article><article class="rec-card"><span class="rec-card__label">무료 추천 서비스</span><h3 class="rec-card__title"><span aria-hidden="true">📚</span> 책방</h3><p class="rec-card__desc">수험서·실용서·웹툰을 무료 열람권으로.</p><a class="rec-card__cta" href="https://korenart.kr/store/ko/">책방 가기 →</a></article></div>
   </section>
   <div class="adbox" id="adbox-bottom" aria-label="광고">
     <span class="adbox__label">광고</span>
@@ -94,14 +95,14 @@
 <footer class="site-foot">
   <p>회화 문장과 뜻·상황 설명은 학습 참고용입니다. 실제 현지 표현은 지역과 상황에 따라 다를 수 있어요.</p>
   <p>음성: 원어민 TTS MP3 (영어 · 일본어) · 0.8× / 1.0× 지원 · 연속 자동 듣기</p>
-  <p><a href="../../ko/">🎮 놀이터</a> · <a href="https://korenart.kr/store/ko/">📚 책방</a> · <a href="../../privacy.html#ko">개인정보 처리방침</a></p>
-  <p class="community-cta"><a href="https://korenart.kr/community/ko/?cat=qa">💬 오늘 배운 문장 나누기 →</a></p>
+  <p><a href="../../ko/">놀이터</a> · <a href="https://korenart.kr/store/ko/">책방</a> · <a href="../../privacy.html#ko">개인정보 처리방침</a></p>
+  <p class="community-cta"><a href="https://korenart.kr/community/ko/?cat=qa">오늘 배운 문장 나누기 →</a></p>
 </footer>
 <button id="toTop" type="button" aria-label="Top">↑</button>
-<script src="data.js?v=20261223tl1"></script>
+<script src="data.js?v=20261223rb1"></script>
 <script src="../shared/talk.js?v=20261223tl1"></script>
-<script src="../../shared/ticket-loop.js?v=20261223dv2"></script>
-<script src="../../shared/master-frame.mf5.js?v=20261223dv5"></script>
+<script src="../../shared/ticket-loop.js?v=20261223rb1"></script>
+<script src="../../shared/master-frame.mf5.js?v=20261223rb1"></script>
 <script src="../../shared/exit-guard.js?v=20261223uxh2"></script>
 </body>
 </html>

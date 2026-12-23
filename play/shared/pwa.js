@@ -146,7 +146,7 @@
       '<svg viewBox="0 0 330 150" class="iosfig" aria-hidden="true">' +
       '<rect x="6" y="8" width="318" height="134" rx="20" fill="var(--soft)" stroke="var(--line)" stroke-width="2.5"/>' +
       '<rect x="86" y="22" width="158" height="34" rx="17" fill="var(--panel)" stroke="var(--line)" stroke-width="2.5"/>' +
-      '<text x="165" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="var(--muted)">korenart.kr/play</text>' +
+      '<text x="165" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="var(--muted)">KORENART PRESS</text>' +
       '<path d="M34 108 l-14 0 l10 -10 M20 108 l10 10" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="M296 98 v20 M288 106 h16" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="165" cy="106" r="27" fill="#FFE9B0" stroke="#F0A928" stroke-width="4"/>' +

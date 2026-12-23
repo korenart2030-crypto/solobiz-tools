@@ -887,13 +887,13 @@
     es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 5 pases de libro automáticamente."
   };
   var INVITE_SUB_NOTE = {
-    ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 하며, 전할 때마다 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3장이 자동 지급됩니다",
-    en: "※ Only this store's own referral link (korenart.kr/?ref=…) counts — +1 each time you share (max 2 a day), and 3 more when a friend signs up with email",
-    ja: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの紹介が対象です · 送るたびに＋1枚（1日最大2枚）、友だちがメール登録するとさらに＋3枚",
-    zh: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）：每分享一次 +1 張（每天最多 2 張），朋友完成信箱註冊再 +3 張",
-    de: "※ Nur der Store-eigene Empfehlungslink (korenart.kr/?ref=…) zählt — +1 pro Teilen (max. 2 pro Tag), +3 weitere, wenn sich ein Freund per E-Mail anmeldet",
-    fr: "※ Seul le lien de parrainage de la boutique (korenart.kr/?ref=…) compte — +1 par partage (max. 2 par jour), +3 de plus quand un ami s’inscrit par e-mail",
-    es: "※ Solo cuenta el enlace de referidos de esta tienda (korenart.kr/?ref=…) — +1 por compartir (máx. 2 al día), +3 más cuando un amigo se registra con su correo"
+    ko: "※ 피클 링크가 아닌 이 스토어 전용 추천 링크로 전해야 하며, 전할 때마다 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3장이 자동 지급됩니다",
+    en: "※ Only this store's own referral link  counts — +1 each time you share (max 2 a day), and 3 more when a friend signs up with email",
+    ja: "※ このストア専用の紹介リンクからの紹介が対象です · 送るたびに＋1枚（1日最大2枚）、友だちがメール登録するとさらに＋3枚",
+    zh: "※ 僅限使用本商店專屬推薦連結：每分享一次 +1 張（每天最多 2 張），朋友完成信箱註冊再 +3 張",
+    de: "※ Nur der Store-eigene Empfehlungslink  zählt — +1 pro Teilen (max. 2 pro Tag), +3 weitere, wenn sich ein Freund per E-Mail anmeldet",
+    fr: "※ Seul le lien de parrainage de la boutique  compte — +1 par partage (max. 2 par jour), +3 de plus quand un ami s’inscrit par e-mail",
+    es: "※ Solo cuenta el enlace de referidos de esta tienda  — +1 por compartir (máx. 2 al día), +3 más cuando un amigo se registra con su correo"
   };
   /* 2026-12-23 P0-2 — 추천 어뷰징(본인 추천·같은 기기·네트워크 IP) 안내 7개국 */
   var REF_ABUSE_NOTE = {
@@ -907,7 +907,7 @@
   };
   var PICKLE_INVITE_TXT = {
     ko: {
-      l1: "🎉 무료 열람권 5장을 받으셨습니다 — 공유 버튼으로 친구에게 전하면 바로 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3권 더!",
+      l1: "🎉 무료 열람권 5장을 받으셨습니다",
       guest: "📩 이메일 등록하고 내 초대 링크 받기",
       login: "🔗 내 추천 링크 복사하고 친구에게 전하기"
     }
@@ -922,13 +922,14 @@
     try { return !!(window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
   }
   function pickleReceived() {
+    /* 2026-12-23 — 실제로 받은 적이 있을 때만 true (30일 만료·0장 상태·깨진 값에서 '받으셨습니다'가 뜨던 것 수정).
+       pickleBonusGet() 은 30일 TTL 과 {remaining} 형식을 검증한다. */
     if (pickleClaimed()) return true;
     try {
-      var raw = lsGet(PICKLE_BONUS_KEY);
-      if (!raw) return false;
-      var o = JSON.parse(raw);
-      if (typeof o === "number") return o >= 0;
-      return !!(o && typeof o.remaining === "number");
+      var b = pickleBonusGet();
+      if (!b) return false;
+      if (b.granted === true) return true;
+      return typeof b.remaining === "number" && b.remaining > 0;
     } catch (e) { return false; }
   }
   function inviteBtnAction(btn, src) {
@@ -1135,6 +1136,14 @@
   function fillPickleSlot(slot, lang) {
     if (!slot) return;
     while (slot.firstChild) slot.removeChild(slot.firstChild);
+    /* 2026-12-23 #61518 — 로그인 상태 + AI 미션(5장) 이미 완료 → 이 배너를 통째로 숨긴다(중복 안내 제거, 7개국 공통) */
+    if (memberLoggedIn() && pickleReceived()) {
+      slot.style.display = "none";
+      slot.setAttribute("data-mz-hidden-done", "1");
+      return;
+    }
+    slot.style.display = "";
+    slot.removeAttribute("data-mz-hidden-done");
     var box;
     if (lang === "ko") {
       box = pickleReceived() ? pickleInviteBoxFor() : pickleBoxFor(lang);

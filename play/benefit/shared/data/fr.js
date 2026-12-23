@@ -89,7 +89,7 @@ window.BENEFIT_DATA = {
     emailError: 'L’inscription ne passe pas pour le moment. Merci de réessayer dans un instant.',
     emailInvalid: 'Veuillez vérifier votre adresse e-mail.',
     consentRequired: 'Merci de cocher la case de consentement à l’e-mail.',
-    emailFine: 'Votre adresse e-mail et les réponses choisies (âge, foyer, logement, cases — sans nom, téléphone ni coordonnées bancaires) servent uniquement à envoyer les informations correspondantes et sont conservées jusqu’au retrait du consentement ou à une demande de suppression. Vous pouvez vous désinscrire à tout moment par le lien présent dans chaque e-mail. Politique de confidentialité : korenart.kr/privacy.html',
+    emailFine: 'Votre adresse e-mail et les réponses choisies (âge, foyer, logement, cases — sans nom, téléphone ni coordonnées bancaires) servent uniquement à envoyer les informations correspondantes et sont conservées jusqu’au retrait du consentement ou à une demande de suppression. Vous pouvez vous désinscrire à tout moment par le lien présent dans chaque e-mail. Politique de confidentialité : /privacy.html',
 
     discTitle: 'À lire, s’il vous plaît.',
     discBody: 'Ce diagnostic est un guide gratuit qui sélectionne des dispositifs officiels à partir des quatre réponses que vous avez choisies. L’attribution et le montant dépendent de l’examen officiel de l’organisme compétent. Il ne promet aucun versement, n’est pas un courtier ou intermédiaire en crédit et ne collecte ni nom, ni téléphone, ni numéro national, ni compte bancaire.',

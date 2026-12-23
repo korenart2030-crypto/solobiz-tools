@@ -776,7 +776,7 @@
       gateStage2Missing: 'Finish ① email registration first and everything unlocks right away!', gateAlready: '✓ Email registration complete — no need to enter it again',
       gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Partner mission confirmed',
       gateMissionDone: '🎉 Advanced & Expert levels of every game are unlocked forever! +{n} Book Passes added!',
-      gateAiFast: 'You have not finished the 20-second visit yet. Once you return to this screen after 20 seconds, it unlocks automatically.', gateM2ShareText: '🎮 gameok.net — 100% free games & puzzles'
+      gateAiFast: 'You have not finished the 20-second visit yet. Once you return to this screen after 20 seconds, it unlocks automatically.', gateM2ShareText: '🎮 100% free games & puzzles'
     };
     function t(k, v) { var x = KP.t(k, v); if (x === k && FB[k]) { x = FB[k]; if (v) for (var q in v) x = x.split('{' + q + '}').join(v[q]); } return x; }
     function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -895,7 +895,7 @@
       var url = location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=friend';
       var text = t('gateM2ShareText');
       try {
-        if (navigator.share) { navigator.share({ title: 'gameok.net', text: text, url: url }).catch(function () {}); }
+        if (navigator.share) { navigator.share({ title: 'GAMEOK', text: text, url: url }).catch(function () {}); }
         else if (KP.copyText) { KP.copyText(text + ' ' + url, function () { KP.toast(t('gateM2Done')); }); }
         else { KP.toast(t('gateM2Done')); }
       } catch (e) { KP.toast(t('gateM2Done')); }

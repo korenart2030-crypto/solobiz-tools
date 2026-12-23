@@ -1,23 +1,22 @@
 /* ============================================================
-   KORENART PRESS — 사주·운세 컴팩트 카드 (2026-12-21 · 2026-12-23 Design v2 Sky-Indigo)
+   KORENART PRESS — 사주·운세 컴팩트 카드 (2026-12-21)
    · 리더: 첫 화면 상단 + 20화면마다(무료 열람자에게만 / 유료·구독자는 JS가 제거)
    · 스토어 메인·상세: 하단 관련 추천 아래 컴팩트 카드 1칸
    클래스 접두어 fc- (Fortune Card) — 기존 사이트 CSS와 충돌 없음
-   · 3단 라벨(#23) 유지: Tier 1 '무료 추천 서비스'(#EFF6FF / #DBEAFE / #1D4ED8) · Tier 2 '제휴 서비스'(#F1F5F9 / #334155)
    ============================================================ */
 .fc-card{
   box-sizing:border-box;width:100%;max-width:760px;margin:14px auto 18px;
   padding:12px 14px 13px;border-radius:16px;
-  border:1px solid #DBEAFE;
-  background:#EFF6FF;
-  color:#334155;
-  font-family:"Pretendard Variable",Pretendard,"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Hiragino Sans","PingFang TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;
+  border:2px solid #ea580c;
+  background:#fff7ed;
+  color:#3a2a1c;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Hiragino Sans","PingFang TC","Microsoft JhengHei","Segoe UI",Roboto,sans-serif;
   font-size:14px;line-height:1.58;letter-spacing:-.01em;
-  box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(37,99,235,.06);
+  box-shadow:0 10px 26px -18px rgba(194,65,12,.6);
   text-align:left;
 }
 /* 2026-12-23 — 3단 라벨 분리: Tier 1(우리 자체 무료 서비스)은 AD 표기 없이 '무료 추천 서비스' 뱃지(7개국) */
-.fc-card::before{content:"무료 추천 서비스";display:inline-block;margin:0 0 8px;padding:3px 11px;border-radius:999px;background:#2563EB;color:#fff;font-size:12px;font-weight:800;letter-spacing:.03em;line-height:1.2;box-shadow:0 2px 8px -2px rgba(37,99,235,.45)}
+.fc-card::before{content:"무료 추천 서비스";display:inline-block;margin:0 0 7px;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5}
 html[lang^="en"] .fc-card::before{content:"FREE RECOMMENDED"}
 html[lang^="ja"] .fc-card::before{content:"無料おすすめサービス"}
 html[lang^="zh"] .fc-card::before{content:"免費推薦服務"}
@@ -26,75 +25,75 @@ html[lang^="fr"] .fc-card::before{content:"GRATUIT RECOMMANDÉ"}
 html[lang^="es"] .fc-card::before{content:"GRATIS RECOMENDADO"}
 .fc-card *{box-sizing:border-box}
 .fc-head{display:flex;align-items:flex-start;gap:7px;margin:0 0 4px}
-.fc-ico{display:none!important}
-.fc-title{font-size:16px;font-weight:800;line-height:1.3;color:#0F172A;letter-spacing:-.015em}
-.fc-desc{margin:0 0 6px;font-size:14px;line-height:1.55;color:#475569;word-break:keep-all;overflow-wrap:break-word}
-.fc-desc b{color:#1E3A8A}
-.fc-partner{margin:0 0 9px;padding:7px 9px;border-radius:10px;border:1px dashed #CBD5E1;background:#F1F5F9;font-size:13.5px;line-height:1.5;color:#334155;word-break:keep-all;overflow-wrap:break-word}
-.fc-partner b{color:#0F172A}
-/* 2026-12-22 — 육공사주(60saju.com) 제휴 실링크: 밝은 스토어 카드=브랜드 블루, 어두운 리더 카드=밝은 스카이 */
-.fc-partner-link{color:#2563EB !important;font-weight:900;text-decoration:underline !important;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px;transition:background-color .15s ease,color .15s ease}
-.fc-partner-link:hover,.fc-partner-link:focus{color:#1D4ED8 !important;background:#DBEAFE;text-decoration-thickness:3px}
-.fc-partner-link:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.fc-ico{flex:0 0 auto;font-size:18px;line-height:1.25}
+.fc-title{font-size:15px;font-weight:900;line-height:1.35;color:#4A3407;letter-spacing:-.015em}
+.fc-desc{margin:0 0 6px;font-size:13.5px;line-height:1.58;color:#3B3626;word-break:keep-all;overflow-wrap:break-word}
+.fc-desc b{color:#5A3E08}
+.fc-partner{margin:0 0 9px;padding:7px 9px;border-radius:10px;border:1px dashed #fdba74;background:#fffbeb;font-size:12.5px;line-height:1.55;color:#4A4433;word-break:keep-all;overflow-wrap:break-word}
+.fc-partner b{color:#5A3E08}
+/* 2026-12-22 — 육공사주(60saju.com) 제휴 실링크: 밝은 스토어 카드=진한 보라, 어두운 리더 카드=밝은 골드 */
+.fc-partner-link{color:#5b21b6 !important;font-weight:900;text-decoration:underline !important;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;padding:0 2px;transition:background-color .15s ease,color .15s ease}
+.fc-partner-link:hover,.fc-partner-link:focus{color:#3b1580 !important;background:#ede9fe;text-decoration-thickness:3px}
+.fc-partner-link:focus-visible{outline:2px solid #5b21b6;outline-offset:2px}
 .fc-cta{
-  display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border-radius:11px;
-  background:linear-gradient(135deg,#0EA5E9 0%,#4F46E5 100%);color:#FFFFFF !important;font-weight:800;font-size:15.5px;line-height:1.2;
-  text-decoration:none !important;text-align:center;box-shadow:0 5px 14px -8px rgba(37,99,235,.55);
+  display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border-radius:11px;
+  background:linear-gradient(135deg,#12574A,#1B7A63);color:#FFFDF4 !important;font-weight:900;font-size:14px;line-height:1.3;
+  text-decoration:none !important;text-align:center;box-shadow:0 5px 14px -10px rgba(12,66,56,.9);
 }
-.fc-cta:hover{filter:brightness(1.05)}
-.fc-cta:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.fc-cta:hover{filter:brightness(1.06)}
+.fc-cta:focus-visible{outline:2px solid #12574A;outline-offset:2px}
 
 /* 2026-12-22 — 사주·운세 광고·제휴 박스(.fc-card) 밖·바로 아래에 따로 선 독립 행동 버튼.
-   AD 뱃지·박스 안에 버튼을 넣지 않아 ‘광고’로 오인되지 않는다. */
+   AD 뱃지·주황 테두리 박스 안에 버튼을 넣지 않아 ‘광고’로 오인되지 않는다. */
 .fc-wrap{box-sizing:border-box;width:100%;max-width:760px;margin:14px auto 18px;display:flex;flex-direction:column;text-align:left}
 .fc-wrap>.fc-card{width:100%;max-width:100%;margin:0}
 .fc-wrap--store{max-width:100%;margin:0}
 .fc-cta--outside{
-  margin:10px 0 0;min-height:50px;padding:10px 14px;border-radius:13px;
-  border:2px solid #2563EB;background:linear-gradient(135deg,#0EA5E9 0%,#4F46E5 100%);
-  color:#FFFFFF !important;font-size:16px;font-weight:800;line-height:1.2;
-  box-shadow:0 10px 20px -12px rgba(37,99,235,.6);letter-spacing:-.01em;
+  margin:10px 0 0;min-height:50px;padding:13px 14px;border-radius:13px;
+  border:2px solid #0B3A2E;background:linear-gradient(135deg,#12574A,#1B7A63);
+  color:#FFFDF4 !important;font-size:15.5px;font-weight:900;line-height:1.3;
+  box-shadow:0 10px 20px -12px rgba(12,66,56,.85);letter-spacing:-.01em;
 }
-.fc-cta--outside:hover{filter:brightness(1.05)}
-.fc-cta--outside:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.fc-cta--outside:hover{filter:brightness(1.07)}
+.fc-cta--outside:focus-visible{outline:3px solid #12574A;outline-offset:2px}
 body.dark .fc-cta--outside,[data-theme="dark"] .fc-cta--outside{
-  background:linear-gradient(135deg,#0EA5E9,#4F46E5);color:#FFFFFF !important;border-color:#60A5FA;
+  background:linear-gradient(135deg,#1E7A65,#2A9C80);color:#06110E !important;border-color:#7CE0C4;
   box-shadow:0 10px 20px -12px rgba(0,0,0,.9);
 }
 
 /* 다크 모드 리더(body.dark / data-theme=dark / 웹툰 리더 상시 다크) */
 body.dark .fc-card,[data-theme="dark"] .fc-card,.fc-card--dark{
-  background:#0F172A;
-  border-color:#334155;color:#CBD5E1;
+  background:#271c12;
+  border-color:#d97706;color:#f5e6d3;
   box-shadow:0 8px 22px -16px rgba(0,0,0,.85);
 }
-body.dark .fc-card::before,[data-theme="dark"] .fc-card::before,.fc-card--dark::before{background:#3B82F6;color:#fff;box-shadow:none}
-body.dark .fc-partner,[data-theme="dark"] .fc-partner,.fc-card--dark .fc-partner{background:#1E293B;border-color:#475569}
-body.dark .fc-title,[data-theme="dark"] .fc-title,.fc-card--dark .fc-title{color:#F1F5F9}
-body.dark .fc-desc,[data-theme="dark"] .fc-desc,.fc-card--dark .fc-desc{color:#CBD5E1}
-body.dark .fc-desc b,[data-theme="dark"] .fc-desc b,.fc-card--dark .fc-desc b{color:#93C5FD}
-body.dark .fc-partner,[data-theme="dark"] .fc-partner,.fc-card--dark .fc-partner{color:#CBD5E1}
-body.dark .fc-partner b,[data-theme="dark"] .fc-partner b,.fc-card--dark .fc-partner b{color:#F1F5F9}
-body.dark .fc-partner-link,[data-theme="dark"] .fc-partner-link,.fc-card--dark .fc-partner-link{color:#93C5FD !important}
-body.dark .fc-partner-link:hover,body.dark .fc-partner-link:focus,[data-theme="dark"] .fc-partner-link:hover,[data-theme="dark"] .fc-partner-link:focus,.fc-card--dark .fc-partner-link:hover,.fc-card--dark .fc-partner-link:focus{color:#DBEAFE !important;background:#1E3A8A}
-body.dark .fc-partner-link:focus-visible,[data-theme="dark"] .fc-partner-link:focus-visible,.fc-card--dark .fc-partner-link:focus-visible{outline:2px solid #93C5FD;outline-offset:2px}
+body.dark .fc-card::before,[data-theme="dark"] .fc-card::before,.fc-card--dark::before{background:#f59e0b;color:#1a1207}
+body.dark .fc-partner,[data-theme="dark"] .fc-partner,.fc-card--dark .fc-partner{background:#33251a;border-color:#b45309}
+body.dark .fc-title,[data-theme="dark"] .fc-title,.fc-card--dark .fc-title{color:#FFE7A8}
+body.dark .fc-desc,[data-theme="dark"] .fc-desc,.fc-card--dark .fc-desc{color:#E9DFC6}
+body.dark .fc-desc b,[data-theme="dark"] .fc-desc b,.fc-card--dark .fc-desc b{color:#FFE29A}
+body.dark .fc-partner,[data-theme="dark"] .fc-partner,.fc-card--dark .fc-partner{color:#D6CBAE}
+body.dark .fc-partner b,[data-theme="dark"] .fc-partner b,.fc-card--dark .fc-partner b{color:#FFE29A}
+body.dark .fc-partner-link,[data-theme="dark"] .fc-partner-link,.fc-card--dark .fc-partner-link{color:#fcd34d !important}
+body.dark .fc-partner-link:hover,body.dark .fc-partner-link:focus,[data-theme="dark"] .fc-partner-link:hover,[data-theme="dark"] .fc-partner-link:focus,.fc-card--dark .fc-partner-link:hover,.fc-card--dark .fc-partner-link:focus{color:#fff3c4 !important;background:#4a351f}
+body.dark .fc-partner-link:focus-visible,[data-theme="dark"] .fc-partner-link:focus-visible,.fc-card--dark .fc-partner-link:focus-visible{outline:2px solid #fcd34d;outline-offset:2px}
 body.dark .fc-cta,[data-theme="dark"] .fc-cta,.fc-card--dark .fc-cta{
-  background:linear-gradient(135deg,#0EA5E9,#4F46E5);color:#FFFFFF !important;
+  background:linear-gradient(135deg,#1E7A65,#2A9C80);color:#06110E !important;
 }
 
 /* 스토어 메인·상세 하단 카드 1칸 */
-.fc-store-sec{padding:8px 0 48px}
+.fc-store-sec{padding:8px 0 44px}
 .fc-card--store{max-width:100%;margin:0}
 
 @media (max-width:520px){
-  .fc-card{padding:11px 12px 12px;border-radius:14px}
+  .fc-card{padding:11px 12px 12px;border-radius:13px}
   .fc-wrap{margin:12px auto 16px}
   .fc-wrap--store{margin:0}
-  .fc-title{font-size:16px}
-  .fc-desc{font-size:14px}
-  .fc-partner{font-size:13.5px}
-  .fc-cta{font-size:15px}
-  .fc-cta--outside{font-size:16px;min-height:50px;padding:10px 12px;margin-top:9px;border-radius:12px}
+  .fc-title{font-size:14.5px}
+  .fc-desc{font-size:13px}
+  .fc-partner{font-size:12px}
+  .fc-cta{font-size:13.5px}
+  .fc-cta--outside{font-size:14.5px;min-height:50px;padding:12px 12px;margin-top:9px;border-radius:12px}
 }
 html.fc-paid [data-fortune-card],html.fc-paid .fc-card,html.fc-paid .fc-wrap{display:none !important}
 @media print{.fc-card,.fc-wrap,.fc-cta--outside{display:none !important}}

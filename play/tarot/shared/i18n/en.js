@@ -88,7 +88,7 @@
         familyTalk: { icon: '💬', title: '24 Ways to Talk Without a Family Fight', desc: '24 ways to say the same thing without it turning into an argument at home.', cta: 'Read the book →', slug: 'family-talk-24' },
         dream: { icon: '🌙', title: 'Curious about last night’s dream? — Dream Dictionary', desc: '36 dreams — pig, snake, water, fire, ancestors and more — with a good/caution index in one tap.', cta: 'Open the Dream Dictionary →', anchor: 'dream' },
         tarot: { icon: '🔮', title: 'Today’s 3-card tarot draw', desc: 'Pick a topic, tap three cards and get today’s reading right away.', cta: 'Draw the cards →', anchor: 'tarot' },
-        randomGame: { icon: '🎲', title: 'Popular free game today', desc: 'Take a one-minute break with a game people are playing on gameok.net right now.', cta: 'Play a game →' },
+        randomGame: { icon: '🎲', title: 'Popular free game today', desc: 'Take a one-minute break with a game people are playing on right now.', cta: 'Play a game →' },
         moneyLeaks: { icon: '💸', title: '33 Silent Money Leaks', desc: 'Subscriptions, fees and habit spending — the practical list to find and plug money that slips away each month.', cta: 'Read the book →', slug: 'money-leaks' },
         freeMoneyLeak: { icon: '🧾', title: '[FREE] 3-minute fixed-cost & subscription check + savings calculator', desc: 'Review your monthly fixed costs and subscriptions in three minutes and see how much you can save.', cta: 'Get the free check →', slug: 'free-money-leak-kit' },
         comicMoney: { icon: '🗯️', title: 'Paycheck Escape — practical webtoon, episodes 1–10', desc: 'A free webtoon (episodes 1–4 free) that walks through fixed costs, subscriptions and tax traps.', cta: 'Read the webtoon →', slug: 'comic-money-escape' },

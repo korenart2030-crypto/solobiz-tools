@@ -108,7 +108,7 @@
       childTitle: 'Kinder- und Alterspalast',
       zodiacTitle: 'Bonus: westliches Sternzeichen', zodiacSub: 'Ihr Sonnenzeichen nach Datum, mit einem Ausblick für 2027',
       wheelTitle: 'Östlich-westliche Geburtsrad', wheelSub: 'Die 12 Sternbilder und Ihre Vier Säulen in einem Kreis',
-      relatedTitle: 'Bücher & gratis Spielen für mehr Glück', relatedSub: 'Praktische korenart.kr-Ratgeber und ein kostenloser Spielplatz passend zu Ihrer Lesung',
+      relatedTitle: 'Bücher & gratis Spielen für mehr Glück', relatedSub: 'Praktische -Ratgeber und ein kostenloser Spielplatz passend zu Ihrer Lesung',
       methodTitle: 'So wird dieses Chart berechnet', methodBody: 'Ihre Säulen entstehen aus astronomisch berechneten Zeiten der 24 Sonnenbegriffe (ostasiatische Normalzeit) und den Mondkalender-Daten des Korea Astronomy Institute. Die Jahressäule wechselt zum Frühlingsanfang (Lichun), die Tagessäule um 23:00 (Nacht-Zi-Stunde). Die Elementanteile addieren die verborgenen Stämme jedes Zweigs für sechs (drei Säulen) oder acht (vier Säulen) Zeichen. Das nützliche Element wird aus Stark/Schwach-Balance und der Jahreszeit bestimmt. Die Glückszyklen beginnen nach der Regel 3 Tage = 1 Jahr.',
       disclaimer: 'Horoskoplesungen sind traditionelle Deutungshilfen zum Nachdenken und zur Unterhaltung. Treffen Sie große Entscheidungen bitte mit den Fakten der realen Welt in der Hand.',
       backTop: 'Nach oben', adLabel: 'Werbeanzeige',
@@ -400,9 +400,9 @@
       }
     },
     related: {
-      freeLabel: 'Kostenlos', storeName: 'korenart.kr Buchladen', storeDesc: 'E-Books, Praxis-Kits und Prüfungsratgeber in vier Sprachen',
+      freeLabel: 'Kostenlos', storeName: 'Buchladen', storeDesc: 'E-Books, Praxis-Kits und Prüfungsratgeber in vier Sprachen',
       guidesName: '2027 Gratis-Ratgeber', guidesDesc: 'Kostenlose Ratgeber zu Prüfungen, Steuern, Gesundheit und Alltagsrecht',
-      playName: 'gameok.net Gratis-Spielplatz', playDesc: '100 Spiele — Karten, Schach, Go, Sudoku, Worträtsel — kostenlos, ohne Anmeldung',
+      playName: 'Gratis-Spielplatz', playDesc: '100 Spiele — Karten, Schach, Go, Sudoku, Worträtsel — kostenlos, ohne Anmeldung',
       guidesGo: 'Ratgeber →',
       titles: {
         'money-leaks': '33 stille Geldlecks', 'etf-dividend-start': 'Erster ETF & Dividenden-Start', 'bizcalc-kit': 'Rechner für Freiberufler & Solo-Selbstständige', 'one-line-biz': 'Ein-Satz-Hebel', 'career-40-reset': 'Karriere & Vermögen mit 40+ neu ordnen', 'job-interview-kit': 'Interview- & Gehaltsverhandlungs-Kit', 'ai-workflow': 'KI-Workflows im Alltag — 12 Abläufe', 'creator-kit': 'Creator-Monetarisierung & Content-Kalender', 'calm-boundary': 'Ruhige Grenzen: 25 Sätze', 'burnout-reset-21': 'Der 21-Tage-Burnout-Reset', 'healthy-meeting-guide': 'Leitfaden für gesunde Treffen', 'health-aging': 'Langsam altern: Muskeln, Blutzucker, Schlaf', 'deep-sleep-routine': '20-Minuten-Abendroutine für tiefen Schlaf', 'blood-test-decoder': 'Ihre Blutwerte lesen', 'comic-money-escape': 'Dem Gehaltsscheck entkommen — Webtoon'

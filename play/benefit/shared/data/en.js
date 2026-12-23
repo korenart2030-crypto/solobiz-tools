@@ -89,7 +89,7 @@ window.BENEFIT_DATA = {
     emailError: 'We cannot accept sign-ups right now. Please try again in a moment.',
     emailInvalid: 'Please check your email address.',
     consentRequired: 'Please tick the email consent box.',
-    emailFine: 'We use your email address and the selected conditions (age band, household, housing, check items — no name, phone or account details) only to send matching program notices, kept until you withdraw consent or ask for deletion. You can opt out with the link in any email. Privacy policy: korenart.kr/privacy.html',
+    emailFine: 'We use your email address and the selected conditions (age band, household, housing, check items — no name, phone or account details) only to send matching program notices, kept until you withdraw consent or ask for deletion. You can opt out with the link in any email. Privacy policy: /privacy.html',
 
     discTitle: 'Please read.',
     discBody: 'This check is a free guide that narrows down official programs using the four answers you chose. Whether you qualify and how much you get depend on the responsible agency’s official review. It promises no payment, is not a loan broker or agent, and never collects your name, phone number, national ID or bank account.',

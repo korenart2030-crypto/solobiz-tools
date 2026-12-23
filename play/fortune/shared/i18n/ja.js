@@ -10,7 +10,7 @@
     brand: { name: '命理堂', sub: '四柱推命・今日の運勢・2027年運', heroTitle: '本格四柱推命・無料鑑定', heroSub: '生まれた年・月・日・時の暦から命式を立て、五行のバランスと用神、十年ごとの大運まで。どこでも聞けなかったあなたの命式の真ん中を、やさしい言葉で読み解きます。' },
     heroChips: ['登録なし・完全無料', '三柱・四柱の精密分析', '8分野・4つの期間', 'メール保存は同意した方だけ'],
     nav: { chart: '命式', today: '今日の運勢', thisYear: '2026年運', nextYear: '2027年運', life: '一生運', related: '運を育てる本', zodiac: '図表・出生チャート', partner: '鑑定' },
-    langLabel: '言語', themeToggle: 'ダーク／ライト切替', topbar: { store: '📚 書店', play: '🎮 gameok.net' },
+    langLabel: '言語', themeToggle: 'ダーク／ライト切替', topbar: { store: '📚 書店', play: '🎮 ' },
     ui: {
       formTitle: 'あなたの命式・運勢を鑑定',
       formSub: '生まれた年・月・日を選ぶだけで、無料鑑定がすぐに出ます。出生時刻と性別は任意です。',
@@ -100,7 +100,7 @@
       childTitle: '子ども運・晩年の宮',
       zodiacTitle: '西洋星座ボーナス', zodiacSub: '生まれた日付の星座と2027年のひと言運勢',
       wheelTitle: '東西 出生チャートホイール', wheelSub: '12星座と四柱を一つの輪に',
-      relatedTitle: '運を育てる korenart.kr の本・無料あそび', relatedSub: '鑑定とつながる実践ガイドと無料あそび場',
+      relatedTitle: '運を育てる の本・無料あそび', relatedSub: '鑑定とつながる実践ガイドと無料あそび場',
       methodTitle: '計算の基準について', methodBody: 'この命式は、天文計算による二十四節気の時刻（日本・韓国標準時）と韓国天文研究院（KASI）の旧暦データから年柱・月柱・日柱・時柱を立てています。年柱は立春で切り替わり、日柱は23時（夜子刻）に翌日へ進みます。五行の比率は三柱（6文字）・四柱（8文字）の天干と地支の蔵干を合計し、用神は身強・身弱と季節（調候）を合わせて定めました。大運の開始年齢は3日＝1年で計算します。',
       disclaimer: '運勢は伝統的な命理学の解釈で、参考と楽しみのための案内です。大きな決断は現実の条件を確かめて慎重にしてください。',
       backTop: 'ページ上部へ', adLabel: '広告',
@@ -392,9 +392,9 @@
       }
     },
     related: {
-      freeLabel: '無料', storeName: 'korenart.kr 書店', storeDesc: '電子書籍・実務キット・資格教材を4か国語で',
+      freeLabel: '無料', storeName: '書店', storeDesc: '電子書籍・実務キット・資格教材を4か国語で',
       guidesName: '2027 無料ガイド', guidesDesc: '試験・税金・健康・暮らしの法律の無料ガイド集',
-      playName: 'gameok.net 無料ゲーム広場', playDesc: '花札・将棋・囲碁・数独・ことばパズル100種を登録なしで無料',
+      playName: '無料ゲーム広場', playDesc: '花札・将棋・囲碁・数独・ことばパズル100種を登録なしで無料',
       titles: {
         'money-leaks': 'お金が漏れる穴 33', 'etf-dividend-start': 'はじめてのETF・配当株 積立投資25', 'bizcalc-kit': '1人事業者・フリーランスの単価計算ツール', 'one-line-biz': '一行で人を動かすビジネス文章術', 'career-40-reset': '40代からのキャリア・資産再設計', 'job-interview-kit': '面接・年収交渉シミュレーターキット', 'ai-workflow': 'AI業務自動化・Excel自動化 12ワークフロー', 'creator-kit': 'クリエイター収益化・コンテンツカレンダー', 'calm-boundary': '扱いにくい人を笑顔でかわす心理防衛術25', 'burnout-reset-21': '慢性疲労・バーンアウト 21日リセット', 'healthy-meeting-guide': '健全な出会い・会話ガイド', 'health-aging': '十年かけてゆっくり老いる 筋肉・血糖・睡眠・炎症', 'deep-sleep-routine': '深い眠りを呼ぶ20分の夜ルーティン', 'blood-test-decoder': '血液検査の数値を読み解く', 'comic-money-escape': '給料日から3日で口座0円 — 脱出実践マンガ'
       }

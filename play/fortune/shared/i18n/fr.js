@@ -108,7 +108,7 @@
       childTitle: 'Palais des enfants et de la fin de vie',
       zodiacTitle: 'Bonus : signe du zodiaque occidental', zodiacSub: 'Votre signe solaire selon la date, avec une perspective pour 2027',
       wheelTitle: 'Roue de naissance est-ouest', wheelSub: 'Les 12 signes du zodiaque et vos Quatre Piliers en un seul cercle',
-      relatedTitle: 'Livres & jeux gratuits pour nourrir votre chance', relatedSub: 'Guides pratiques korenart.kr et aire de jeux gratuite liés à votre lecture',
+      relatedTitle: 'Livres & jeux gratuits pour nourrir votre chance', relatedSub: 'Guides pratiques et aire de jeux gratuite liés à votre lecture',
       methodTitle: 'Comment ce thème est calculé', methodBody: 'Vos piliers sont construits à partir des temps astronomiquement calculés des 24 termes solaires (heure normale d’Asie orientale) et des données du calendrier lunaire de l’Institut d’astronomie de Corée. Le pilier de l’année tourne au début du printemps (Lichun) et le pilier du jour change à 23:00 (heure Zi nocturne). Les ratios d’éléments additionnent les troncs cachés de chaque branche pour six caractères (trois piliers) ou huit (quatre piliers). L’élément utile est choisi d’après l’équilibre fort/faible et la saison. Les cycles de chance démarrent selon la règle 3 jours = 1 an.',
       disclaimer: 'Les lectures horoscopiques sont des repères d’interprétation traditionnelle pour la réflexion et le plaisir. Prenez les grandes décisions avec les faits du monde réel en main.',
       backTop: 'Retour en haut', adLabel: 'Publicité',
@@ -400,9 +400,9 @@
       }
     },
     related: {
-      freeLabel: 'Gratuit', storeName: 'Librairie korenart.kr', storeDesc: 'E-books, kits pratiques et guides d’examen en quatre langues',
+      freeLabel: 'Gratuit', storeName: 'Librairie ', storeDesc: 'E-books, kits pratiques et guides d’examen en quatre langues',
       guidesName: 'Guides gratuits 2027', guidesDesc: 'Guides gratuits sur les examens, les impôts, la santé et le droit du quotidien',
-      playName: 'Aire de jeux gratuite gameok.net', playDesc: '100 jeux — cartes, échecs, go, sudoku, mots — gratuits, sans inscription',
+      playName: 'Aire de jeux gratuite ', playDesc: '100 jeux — cartes, échecs, go, sudoku, mots — gratuits, sans inscription',
       guidesGo: 'Guides →',
       titles: {
         'money-leaks': '33 fuites d’argent silencieuses', 'etf-dividend-start': 'Premier ETF & premiers dividendes', 'bizcalc-kit': 'Calculateurs pour indépendants et micro-entreprises', 'one-line-biz': 'Le levier d’une phrase', 'career-40-reset': 'Réinventer carrière et patrimoine après 40 ans', 'job-interview-kit': 'Kit entretien & négociation salariale', 'ai-workflow': 'Automatiser son travail avec l’IA — 12 flux', 'creator-kit': 'Monétisation de créateur & calendrier de contenu', 'calm-boundary': 'Limites sereines : 25 phrases', 'burnout-reset-21': 'Le reset burnout de 21 jours', 'healthy-meeting-guide': 'Guide des rencontres saines', 'health-aging': 'Vieillir lentement : muscles, glycémie, sommeil', 'deep-sleep-routine': 'Routine du soir de 20 minutes pour un sommeil profond', 'blood-test-decoder': 'Lire votre bilan sanguin', 'comic-money-escape': 'Échapper au salaire — webtoon'

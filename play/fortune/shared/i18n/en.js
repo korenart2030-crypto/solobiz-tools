@@ -10,7 +10,7 @@
     brand: { name: 'Myeongri Hall', sub: 'Daily Horoscope & Eastern-Western Birth Chart', heroTitle: 'Daily Horoscope & Eastern-Western Birth Chart', heroSub: 'Your real Four Pillars chart is calculated from the exact 24 solar terms, then blended with your Western sun sign — five-element balance, your useful element, 10-year luck cycles and eight life areas, explained in plain words.' },
     heroChips: ['100% free · no sign-up', 'Three Pillars (3柱) & Four Pillars (4柱)', '8 life areas · 4 time horizons', 'Email saved only with your consent'],
     nav: { chart: 'Your Chart', today: 'Today', thisYear: '2026', nextYear: '2027', life: 'Lifetime', related: 'Books to grow your luck', zodiac: 'Charts', partner: 'Consultation' },
-    langLabel: 'Language', themeToggle: 'Toggle dark / light', topbar: { store: '📚 Bookstore', play: '🎮 gameok.net' },
+    langLabel: 'Language', themeToggle: 'Toggle dark / light', topbar: { store: '📚 Bookstore', play: '🎮 ' },
     ui: {
       formTitle: 'See your birth chart & fortune',
       formSub: 'Just choose your year, month and day to get a free reading. Birth time and gender are optional.',
@@ -102,7 +102,7 @@
       childTitle: 'Children & later-life palace',
       zodiacTitle: 'Western Zodiac Bonus', zodiacSub: 'Your sun sign by date, with a one-line 2027 outlook',
       wheelTitle: 'Eastern-Western Birth Chart Wheel', wheelSub: 'The 12 zodiac signs and your Four Pillars in one circle',
-      relatedTitle: 'Books & free play to grow your luck', relatedSub: 'Practical korenart.kr guides and a free games playground linked to your reading',
+      relatedTitle: 'Books & free play to grow your luck', relatedSub: 'Practical guides and a free games playground linked to your reading',
       methodTitle: 'How this chart is calculated', methodBody: 'Your pillars are built from astronomically computed times of the 24 solar terms (Korea Standard Time) and Korea Astronomy Institute lunar calendar data. The year pillar turns at the Start of Spring (Lichun), and the day pillar changes at 23:00 (the night Zi hour). Element ratios add the hidden stems of every branch for six characters (Three Pillars) or eight (Four Pillars). The useful element is chosen from your strong/weak balance and the season. Luck cycles start on the 3-days-equals-1-year rule.',
       disclaimer: 'Fortune readings are traditional interpretative guidance for reflection and enjoyment. Please make big decisions with real-world facts in hand.',
       backTop: 'Back to top', adLabel: 'Advertisement',
@@ -394,9 +394,9 @@
       }
     },
     related: {
-      freeLabel: 'Free', storeName: 'korenart.kr Bookstore', storeDesc: 'E-books, practical kits and exam guides in four languages',
+      freeLabel: 'Free', storeName: 'Bookstore', storeDesc: 'E-books, practical kits and exam guides in four languages',
       guidesName: '2027 Free Guides', guidesDesc: 'Free guides on exams, tax, health and everyday law',
-      playName: 'gameok.net Free Playground', playDesc: '100 games — cards, chess, Go, sudoku, word puzzles — free, no sign-up',
+      playName: 'Free Playground', playDesc: '100 games — cards, chess, Go, sudoku, word puzzles — free, no sign-up',
       titles: {
         'money-leaks': '33 Silent Money Leaks', 'etf-dividend-start': 'First ETF & Dividend Investing', 'bizcalc-kit': 'Freelance & Solo Business Calculators', 'one-line-biz': 'One-Line Leverage', 'career-40-reset': '40+ Career & Asset Reset', 'job-interview-kit': 'Interview & Salary Negotiation Kit', 'ai-workflow': 'AI Workflow Automation — 12 Workflows', 'creator-kit': 'Creator Monetization & Content Calendar', 'calm-boundary': 'Calm Boundaries: 25 Scripts', 'burnout-reset-21': 'The 21-Day Burnout Reset', 'healthy-meeting-guide': 'Healthy Meeting Guide', 'health-aging': 'Slow Aging: Muscle, Glucose, Sleep', 'deep-sleep-routine': '20-Minute Night Routine for Deep Sleep', 'blood-test-decoder': 'Reading Your Blood Test', 'comic-money-escape': 'Paycheck Escape — Webtoon'
       }

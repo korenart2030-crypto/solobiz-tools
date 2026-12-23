@@ -89,7 +89,7 @@ window.BENEFIT_DATA = {
     emailError: 'Die Anmeldung klappt gerade nicht. Bitte versuchen Sie es gleich noch einmal.',
     emailInvalid: 'Bitte prüfen Sie Ihre E-Mail-Adresse.',
     consentRequired: 'Bitte setzen Sie das Häkchen zur E-Mail-Einwilligung.',
-    emailFine: 'Ihre E-Mail-Adresse und die ausgewählten Angaben (Altersgruppe, Haushalt, Wohnen, Häkchen – ohne Name, Telefon oder Kontodaten) nutzen wir nur für passende Leistungshinweise und speichern sie bis zum Widerruf oder Löschwunsch. Abmelden können Sie sich jederzeit über den Link in jeder E-Mail. Datenschutz: korenart.kr/privacy.html',
+    emailFine: 'Ihre E-Mail-Adresse und die ausgewählten Angaben (Altersgruppe, Haushalt, Wohnen, Häkchen – ohne Name, Telefon oder Kontodaten) nutzen wir nur für passende Leistungshinweise und speichern sie bis zum Widerruf oder Löschwunsch. Abmelden können Sie sich jederzeit über den Link in jeder E-Mail. Datenschutz: /privacy.html',
 
     discTitle: 'Bitte lesen.',
     discBody: 'Dieser Check ist ein kostenloser Ratgeber, der anhand Ihrer vier Angaben mögliche offizielle Leistungen eingrenzt. Ob und in welcher Höhe Sie einen Anspruch haben, entscheidet die zuständige Behörde nach ihren offiziellen Regeln. Es wird keine Zahlung zugesagt, keine Kreditvermittlung angeboten und es werden weder Name noch Telefonnummer, Ausweisnummer oder Bankkonto erhoben.',

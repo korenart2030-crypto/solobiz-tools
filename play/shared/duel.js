@@ -565,7 +565,7 @@
       } }, KP.t('duelCopy')));
       var shareBtn = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-share': '1', onclick: function () {
         var txt = KP.t('duelShareText') + ' ' + link;
-        if (navigator.share) { try { navigator.share({ title: 'gameok.net', text: txt, url: link }).catch(function () {}); return; } catch (e) {} }
+        if (navigator.share) { try { navigator.share({ title: 'GAMEOK', text: txt, url: link }).catch(function () {}); return; } catch (e) {} }
         KP.copyText(txt, function () { KP.toast(KP.t('duelLinkCopied')); });
       } }, KP.t('duelShare'));
       linkRow.appendChild(shareBtn);

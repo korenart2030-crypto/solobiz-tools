@@ -900,7 +900,7 @@
   function nativeShareOrCopy(text, url, lang) {
     var ui = UI(lang);
     if (navigator.share) {
-      try { navigator.share({ title: ui.signup_title || "korenart.kr", text: text, url: url }).catch(function () {}); return true; } catch (e) {}
+      try { navigator.share({ title: ui.signup_title || "KORENART PRESS", text: text, url: url }).catch(function () {}); return true; } catch (e) {}
     }
     copyText(text && text.indexOf(url) >= 0 ? text : ((text || "") + " " + url), function () { toast(ui.copied || "copied"); });
     return false;
@@ -1528,7 +1528,7 @@
       case "couponDone": return viewCouponDone(ctx, lang);
       case "privacy": return viewPrivacy(ctx, lang);
       case "terms": return viewTerms(ctx, lang);
-      default: return viewMessage("korenart.kr", "", lang);
+      default: return viewMessage("KORENART PRESS", "", lang);
     }
   }
 
@@ -1699,22 +1699,22 @@
           gB: "이메일 등록(무료)",
           lT: "📣 친구에게 카톡·라인으로 전하기만 해도 무료 열람권 1장을 더 받으실 수 있어요(하루 최대 2장)! 초대받은 친구가 이메일 등록(가입 완료)하면 3장 더 드립니다!",
           done: "✅ 공유할 때마다 +1장(하루 최대 2장) — 친구가 가입하면 3장 더!",
-          note: "※ 이 스토어 전용 추천 링크(korenart.kr/?ref=…)로 전해야 지급됩니다" },
+          note: "※ 이 스토어 전용 추천 링크로 전해야 지급됩니다" },
     en: { gT: "📣 Sign up with email → 1 free book! Send it to a friend → 1 more (max 2 a day) · your friend completes email sign-up → 3 more!",
           gB: "Sign up free",
           lT: "📣 Just send your link to a friend on WhatsApp · LINE → 1 more free book (up to 2 a day). When your friend completes email sign-up, you get 3 more free books!",
           done: "✅ +1 free book per share (max 2 a day) — 3 more when your friend signs up by email!",
-          note: "※ Only this store's own referral link (korenart.kr/?ref=…) counts" },
+          note: "※ Only this store's own referral link  counts" },
     ja: { gT: "📣 メール登録で無料閲覧券1枚！友だちに送ると1枚ふえ（1日最大2枚）・友だちがメール登録（登録完了）するとさらに3枚！",
           gB: "メール登録（無料）",
           lT: "📣 友だちに LINE・カカオトークで送るだけで無料閲覧券が1枚ふえます（1日最大2枚）！友だちがメール登録（登録完了）してくれたら、さらに3枚！",
           done: "✅ シェアするたびに＋1枚（1日最大2枚）— 友だちが登録すると＋3枚！",
-          note: "※ このストア専用の紹介リンク（korenart.kr/?ref=…）からの招待が対象です" },
+          note: "※ このストア専用の紹介リンクからの招待が対象です" },
     zh: { gT: "📣 填信箱註冊送免費閱覽券 1 張！傳給朋友多送 1 張（每天最多 2 張）· 朋友完成信箱註冊再送 3 張！",
           gB: "免費信箱註冊",
           lT: "📣 只要把連結傳給朋友（LINE、WhatsApp 都可以），就能多免費看 1 本（每天最多 2 張）。朋友點開並完成信箱註冊（註冊完成），再送您 3 本！",
           done: "✅ 每分享一次 +1 張（每天最多 2 張）— 朋友完成註冊再 +3 張！",
-          note: "※ 僅限使用本商店專屬推薦連結（korenart.kr/?ref=…）邀請才計入" }
+          note: "※ 僅限使用本商店專屬推薦連結邀請才計入" }
   };
   var SHARE_REWARD_TXT = {
     ko: "🎉 공유 완료! 무료 열람권 +1장이 더 쌓였어요 (남은 {N}장)",
@@ -3066,7 +3066,7 @@
     /* 2026-12-23 UX 감사 ①-2 — de·fr·es 로 열면 탭 제목·하단 '스토어로' 링크도 그 언어로 */
     try {
       if (lang === "de" || lang === "fr" || lang === "es") {
-        document.title = (ui.signup_title || "") + " — KORENART PRESS";
+        document.title = (ui.signup_title || "KORENART PRESS") + " — KORENART PRESS";
         var bk = document.getElementById("km-mp-back");
         if (bk) { bk.setAttribute("href", "/store/" + lang + "/"); bk.textContent = "← " + (ui.back_to_store || "Back to the store"); }
       }

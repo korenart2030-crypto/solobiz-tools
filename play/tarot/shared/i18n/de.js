@@ -88,7 +88,7 @@
         familyTalk: { icon: '💬', title: '24 Wege, ohne Familienstreit zu reden', desc: '24 Arten, dasselbe zu sagen, ohne dass es zu Hause zum Streit wird.', cta: 'Zum Buch →', slug: 'family-talk-24' },
         dream: { icon: '🌙', title: 'Neugierig auf den Traum der letzten Nacht? — Traumdeutung', desc: '36 Träume – Schwein, Schlange, Wasser, Feuer, Vorfahren und mehr – mit Gut/Vorsicht-Index in einem Tipp.', cta: 'Zur Traumdeutung →', anchor: 'dream' },
         tarot: { icon: '🔮', title: 'Die 3 Tarotkarten von heute', desc: 'Thema wählen, drei Karten tippen und die Lesung für heute sofort erhalten.', cta: 'Karten ziehen →', anchor: 'tarot' },
-        randomGame: { icon: '🎲', title: 'Beliebtes kostenloses Spiel heute', desc: 'Eine Minute Pause mit einem Spiel, das gerade viele auf gameok.net spielen.', cta: 'Spiel starten →' },
+        randomGame: { icon: '🎲', title: 'Beliebtes kostenloses Spiel heute', desc: 'Eine Minute Pause mit einem Spiel, das gerade viele auf spielen.', cta: 'Spiel starten →' },
         moneyLeaks: { icon: '💸', title: '33 stille Geldlecks', desc: 'Abos, Gebühren und Gewohnheitsausgaben – die praktische Liste, um Geld zu finden und zu stopfen, das jeden Monat entweicht.', cta: 'Zum Buch →', slug: 'money-leaks' },
         freeMoneyLeak: { icon: '🧾', title: '[KOSTENLOS] 3-Minuten-Check für Fixkosten & Abos + Sparrechner', desc: 'Monatliche Fixkosten und Abos in drei Minuten prüfen und sehen, wie viel Sie sparen können.', cta: 'Gratis prüfen →', slug: 'free-money-leak-kit' },
         comicMoney: { icon: '🗯️', title: 'Gehalt entkommen – Praxis-Webtoon, Folgen 1–10', desc: 'Ein kostenloser Webtoon (Folgen 1–4 gratis), der durch Fixkosten, Abos und Steuerfallen führt.', cta: 'Zum Webtoon →', slug: 'comic-money-escape' },

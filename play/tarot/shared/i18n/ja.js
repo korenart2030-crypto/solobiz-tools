@@ -88,7 +88,7 @@
         familyTalk: { icon: '💬', title: '夫婦・家族がぶつからない会話術24', desc: '同じ言葉も喧嘩に膨らませないための24の会話法。', cta: '本を見る →', slug: 'family-talk-24' },
         dream: { icon: '🌙', title: '昨夜の夢が気になるなら — 夢占い辞典', desc: '豚・蛇・水・火・先祖など36種の夢を、アイコン1回で吉夢・注意夢指数まで。', cta: '夢占いを見る →', anchor: 'dream' },
         tarot: { icon: '🔮', title: '今日のタロット3枚引き', desc: 'テーマを押してカードを3枚選ぶと、今日の運勢リーディングがすぐに出ます。', cta: 'タロットを引く →', anchor: 'tarot' },
-        randomGame: { icon: '🎲', title: '今日の人気無料ゲーム', desc: 'gameok.netで今よく遊ばれている無料ゲームで、1分だけ頭を休めましょう。', cta: 'ゲームへ →' },
+        randomGame: { icon: '🎲', title: '今日の人気無料ゲーム', desc: 'で今よく遊ばれている無料ゲームで、1分だけ頭を休めましょう。', cta: 'ゲームへ →' },
         moneyLeaks: { icon: '💸', title: 'お金が漏れる穴 33', desc: 'サブスク・手数料・習慣の出費まで、毎月静かに消えるお金を見つけて塞ぐ実践リスト。', cta: '本を見る →', slug: 'money-leaks' },
         freeMoneyLeak: { icon: '🧾', title: '【無料】固定費・サブスク3分診断＆節約計算ツール', desc: '毎月の固定費とサブスクを3分で点検し、いくら節約できるかすぐ計算します。', cta: '無料診断へ →', slug: 'free-money-leak-kit' },
         comicMoney: { icon: '🗯️', title: '給料日から3日で口座0円 — 脱出実践マンガ 全10話', desc: '固定費・サブスク・税金の罠を漫画でたどりながら直す、第1〜4話無料のマンガ。', cta: 'マンガを見る →', slug: 'comic-money-escape' },

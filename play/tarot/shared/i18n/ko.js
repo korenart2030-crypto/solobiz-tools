@@ -88,7 +88,7 @@
         familyTalk: { icon: '💬', title: '부부·가족 갈등 없이 말하는 대화 기술 24', desc: '같은 말도 싸움으로 번지지 않게 하는 24가지 대화법.', cta: '책 보러 가기 →', slug: 'family-talk-24' },
         dream: { icon: '🌙', title: '어젯밤 꿈이 궁금하면 — 꿈해몽 사전', desc: '돼지·뱀·물·불·조상 등 36가지 꿈을 아이콘 한 번으로 길몽·주의몽 지수까지 확인하세요.', cta: '꿈해몽 보러 가기 →', anchor: 'dream' },
         tarot: { icon: '🔮', title: '오늘의 타로 3장 뽑기', desc: '주제를 누르고 카드 3장을 고르면 오늘의 운세 리포트가 바로 나옵니다.', cta: '타로 뽑으러 가기 →', anchor: 'tarot' },
-        randomGame: { icon: '🎲', title: '오늘의 인기 무료 게임', desc: 'gameok.net에서 지금 많이 하는 무료 게임으로 1분만 머리를 식혀 보세요.', cta: '게임 하러 가기 →' },
+        randomGame: { icon: '🎲', title: '오늘의 인기 무료 게임', desc: '에서 지금 많이 하는 무료 게임으로 1분만 머리를 식혀 보세요.', cta: '게임 하러 가기 →' },
         moneyLeaks: { icon: '💸', title: '내 돈 새는 구멍 33가지', desc: '구독·수수료·습관 지출까지, 매달 조용히 빠져나가는 돈을 찾아 막는 실전 목록.', cta: '책 보러 가기 →', slug: 'money-leaks' },
         freeMoneyLeak: { icon: '🧾', title: '[무료] 고정비·구독 3분 진단 & 절감 계산기', desc: '월 고정비와 구독을 3분 만에 점검하고 얼마를 아낄 수 있는지 바로 계산합니다.', cta: '무료 진단 받기 →', slug: 'free-money-leak-kit' },
         comicMoney: { icon: '🗯️', title: '월급쟁이 탈출 실전 웹툰 1~10화', desc: '고정비·구독·세금의 함정을 웹툰으로 따라가며 고치는 1~4화 무료 웹툰.', cta: '웹툰 보러 가기 →', slug: 'comic-money-escape' },

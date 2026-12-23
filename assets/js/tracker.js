@@ -81,7 +81,7 @@
       try {
         var u = new URL(r);
         var h = u.hostname.replace(/^www\./, "").toLowerCase();
-        if (h && h !== "korenart.kr" && !/\.korenart\.kr$/.test(h)) { host = h; url = u.href.slice(0, 500); }
+        if (h && h !== "" && !/\.korenart\.kr$/.test(h)) { host = h; url = u.href.slice(0, 500); }
       } catch (e) {}
     }
     var utm = "";

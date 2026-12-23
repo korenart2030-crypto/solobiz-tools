@@ -22642,28 +22642,28 @@ window.STORE = {
      "7대 영역 완전 정리 — 행정학의 기초 · 행정철학과 행정윤리 · 정책학 · 조직론 · 인사행정 · 재무행정 · 지방자치·전자정부·행정환류",
      "실전 기출 변형 100문항(문제 5쪽 + 정답·해설·오답 함정·근거 5쪽) · 빈출 OX 100제(O 55 / X 45) · 핵심 학자·이론·법령 60선",
      "부록 A~G — 숫자·법령 50 · 학자 40 · 비교 카드 20 · 함정 50 · 직전 10분·14주 플랜 체크(저장형) · 용어 60",
-     "웹 리더 바로보기 — korenart.kr/read/civil-service-admin · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 바로보기 — · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 336 pages (100 screens) — 322 SVG figures · 73 saved checklists (446 items) · 9 calculator cards · 36 comparison cards · 100 key cards · 68 tables · 100-link contents · 100 practice questions · 100 OX items · 60 scholars, theories and statutes · Appendices A–G",
      "Seven areas — Foundations · Administrative Philosophy and Ethics · Policy Studies · Organization · Personnel · Financial Administration · Local Autonomy, e-Government and Administrative Feedback",
      "100 practice questions (5 areas × 20) with answers, solutions and traps · 100 OX items · 60 scholars, theories and statutes",
      "Appendices A–G — numbers and statutes 50 · scholars 40 · comparison cards 20 · traps 50 · last-10-minutes and 14-week checklist · glossary 60",
-     "Web reader — korenart.kr/read/civil-service-admin · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約336ページ (100画面) — 図解322点 · 保存チェックリスト73ボックス（446項目） · 計算・公式カード9点 · 比較カード36点 · 要点カード100枚 · 表68点 · 全体目次100リンク · 実戦100問 · OX 100問 · 核心学者・理論・法令60選 · 付録A〜G",
      "7大領域 — 行政学の基礎 · 行政哲学と行政倫理 · 政策学 · 組織論 · 人事行政 · 財務行政 · 地方自治・電子政府・行政フィードバック",
      "実戦100問（5領域×20問）の解答・解説・罠・根拠 · OX 100問 · 核心学者・理論・法令60選",
      "付録A〜G — 数字・法令50 · 学者40 · 比較カード20 · 罠50 · 直前10分・14週プラン · 用語60",
-     "ウェブリーダー — korenart.kr/read/civil-service-admin · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 336 頁 (100 畫面) — 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 計算·公式卡 9 張 · 比較卡 36 張 · 重點卡 100 張 · 表格 68 個 · 完整目錄 100 連結 · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G",
      "七大領域 — 行政學基礎 · 行政哲學與行政倫理 · 政策學 · 組織論 · 人事行政 · 財務行政 · 地方自治·電子政府·行政回饋",
      "實戰 100 題（5 領域×20 題）含答案·解析·陷阱·依據 · OX 100 題 · 核心學者·理論·法令 60 選",
      "附錄 A~G — 數字·法令 50 · 學者 40 · 比較卡 20 · 陷阱 50 · 考前 10 分鐘·14 週計畫 · 術語 60",
-     "網頁閱讀器 — korenart.kr/read/civil-service-admin · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -22853,28 +22853,28 @@ window.STORE = {
      "6대 단원 — 지수함수와 로그함수 · 삼각함수 · 수열 · 함수의 극한과 연속 · 다항함수의 미분법 · 다항함수의 적분법",
      "실전 기출 변형 100문항 — 수학 I 50문항 + 수학 II 50문항, 정답·해설·오답 함정·그래프 팁·근거 화면, 정답 ①~④ 각 25개",
      "핵심 공식·정리 60선(F01~F60) — 지수·로그 12 · 삼각함수 12 · 수열 12 · 극한·연속·미분 12 · 미분 활용·적분 12",
-     "웹 리더 — korenart.kr/read/math-csat-kr · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 434 pages (100 screens) — 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 20 comparison cards · 100 key cards · 79 tables · 100-link contents · 100 practice questions · 60 key formulas · Appendices A–G",
      "Six units — Exponential & Logarithmic Functions · Trigonometric Functions · Sequences · Limits & Continuity · Differentiation of Polynomials · Integration of Polynomials",
      "100 practice questions (Math I 50 + Math II 50) with solutions, traps, graph tips and source screens — answers ①–④, 25 each",
      "60 Key Formulas & Theorems (F01–F60) — exponential/log 12 · trig 12 · sequences 12 · limits/continuity/derivatives 12 · applications/integrals 12",
-     "Web reader — korenart.kr/read/math-csat-kr · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 434 ページ (100 画面) — 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 公式・計算カード 76 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 79 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G",
      "6大単元 — 指数関数と対数関数 · 三角関数 · 数列 · 関数の極限と連続 · 多項関数の微分法 · 多項関数の積分法",
      "実戦 100 問（数学 I 50＋数学 II 50）— 解答・解説・罠・グラフのヒント・根拠画面つき、正解 ①〜④ 各 25 問",
      "核心公式・整理 60 選（F01〜F60）— 指数・対数 12 · 三角関数 12 · 数列 12 · 極限・連続・微分 12 · 微分活用・積分 12",
-     "ウェブリーダー — korenart.kr/read/math-csat-kr · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 434 頁 (100 畫面) — 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 公式·計算卡 76 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 79 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G",
      "6 大單元 — 指數函數與對數函數 · 三角函數 · 數列 · 函數的極限與連續 · 多項函數的微分法 · 多項函數的積分法",
      "實戰 100 題（數學 I 50＋數學 II 50）— 附解答·解析·陷阱·圖形提示·依據畫面，正解 ①〜④ 各 25 題",
      "核心公式·整理 60 選（F01〜F60）— 指數·對數 12 · 三角函數 12 · 數列 12 · 極限·連續·微分 12 · 微分應用·積分 12",
-     "網頁閱讀器 — korenart.kr/read/math-csat-kr · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -23060,28 +23060,28 @@ window.STORE = {
      "필기 4과목 + 실기 파이썬 3유형 — 빅데이터 분석 기획 · 빅데이터 탐색 · 빅데이터 모델링 · 빅데이터 결과 해석 · 실기 파이썬 제1·2·3유형",
      "실전 기출 변형 100문항 — 제1~4과목 각 25문항, 해설·오답 함정·풀이 팁·근거 화면, 정답 ①~④ 각 25개",
      "핵심 공식·알고리즘·코드 60선(F01~F60) — 12개 × 5쪽으로 정리한 PART 6",
-     "웹 리더 — korenart.kr/read/bigdata-analyst-kr · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 464 pages (100 screens) — 318 SVG figures · 99 saved checklists (604 items) · 26 formula cards · 20 comparison cards · 100 key cards · 91 tables · 100-link contents · 100 practice questions · 60 key formulas, algorithms & code · Appendices A–G",
      "Four written subjects + three practical Python types — Planning · Exploration · Modeling · Interpretation · Python types 1–3",
      "100 practice questions (25 per subject) with solutions, traps, tips and source screens — answers ①–④, 25 each",
      "60 Key Formulas, Algorithms & Code (F01–F60) in Part 6",
-     "Web reader — korenart.kr/read/bigdata-analyst-kr · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 464 ページ (100 画面) — 図解 318 点 · 保存チェックリスト 99 ボックス（604 項目） · 計算・公式カード 26 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 91 点 · 全体目次 100 リンク · 実戦 100 問 · 核心公式・アルゴリズム・コード 60 選 · 付録 A〜G",
      "筆記4科目＋実技パイソン3類型 — ビッグデータ分析企画・探索・モデリング・結果解釈・実技パイソン第1〜3類型",
      "実戦100問（第1〜4科目 各25問）— 解説・罠・ヒント・根拠画面つき、正解 ①〜④ 各25問",
      "核心公式・アルゴリズム・コード 60 選（F01〜F60）— PART 6",
-     "ウェブリーダー — korenart.kr/read/bigdata-analyst-kr · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 464 頁 (100 畫面) — 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 計算·公式卡 26 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 91 個 · 完整目錄 100 連結 · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G",
      "筆試 4 科目＋實技 Python 3 類型 — 大數據分析企劃·探索·建模·結果解讀·實技 Python 第1〜3類型",
      "實戰 100 題（第1〜4科目 各25題）— 附解析·陷阱·提示·依據畫面，正解 ①〜④ 各 25 題",
      "核心公式·演算法·程式碼 60 選（F01〜F60）— PART 6",
-     "網頁閱讀器 — korenart.kr/read/bigdata-analyst-kr · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -23266,28 +23266,28 @@ window.STORE = {
      "Four domains — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
      "100 practice questions (4 domains × 25) with full solution, trap answer, Desmos tip and review page",
      "Essential 60 Formulas & Rules (F01–F60) · 3 Desmos labs · Appendices A–G (108-term glossary, FAQ 20, answer map, test-day checklist)",
-     "Web reader — korenart.kr/read/sat-math-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · night mode · resume"
     ],
     "en": [
      "Textbook-grade web reader, approx. 880 pages (100 screens) — 261 SVG diagrams · 100 saved checklists (459 items) · 57 formula cards · 80 tables · 100 key cards · 100 practice questions · F01–F60 · 3 Desmos labs · Appendices A–G",
      "Four domains — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
      "100 practice questions (4 domains × 25) with full solution, trap answer, Desmos tip and review page",
      "Essential 60 Formulas & Rules (F01–F60) · 3 Desmos labs · Appendices A–G (108-term glossary, FAQ 20, answer map, test-day checklist)",
-     "Web reader — korenart.kr/read/sat-math-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · night mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約880ページ (100画面) — 図解261点 · 保存チェックリスト100ボックス（459項目） · 公式カード57点 · 表80点 · 要点カード100枚 · 実戦100問 · F01–F60 · Desmos ラボ3 · 付録A〜G",
      "4領域 — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
      "実戦100問（4領域×25問） — 解説・罠・Desmos ヒント・復習ページ付き",
      "必須公式60（F01–F60） · Desmos ラボ3 · 付録A〜G（用語108・FAQ 20・解答マップ・試験当日チェック）",
-     "ウェブリーダー — korenart.kr/read/sat-math-en · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 880 頁 (100 畫面) — 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G",
      "四大領域 — Algebra · Advanced Math · Problem-Solving & Data Analysis · Geometry & Trigonometry",
      "實戰 100 題（4 領域×25 題）含完整解答·陷阱·Desmos 提示·複習頁",
      "必備公式 60（F01–F60） · Desmos 實驗 3 · 附錄 A~G（術語 108·FAQ 20·答案地圖·考試當天檢核）",
-     "網頁閱讀器 — korenart.kr/read/sat-math-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
     ]
    },
    "price": {
@@ -23478,28 +23478,28 @@ window.STORE = {
      "Four domains — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
      "100 practice questions (4 domains × 25) with full explanation, common trap, strategy tip and review page",
      "60 rule & pattern cards (V01–V20 · R01–R20 · P01–P20) · 24 classic traps · 71-second budget · 700-to-800 blueprint · Appendices A–G",
-     "Web reader — korenart.kr/read/sat-rw-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · night mode · resume"
     ],
     "en": [
      "Textbook-grade web reader, approx. 908 pages (100 screens) — 254 SVG diagrams · 100 saved checklists (415 items) · 60 rule & pattern cards · 20 comparison cards · 87 tables · 100 key cards · 100 practice questions · Appendices A–G",
      "Four domains — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
      "100 practice questions (4 domains × 25) with full explanation, common trap, strategy tip and review page",
      "60 rule & pattern cards (V01–V20 · R01–R20 · P01–P20) · 24 classic traps · 71-second budget · 700-to-800 blueprint · Appendices A–G",
-     "Web reader — korenart.kr/read/sat-rw-en · swipe and arrow keys · text size S/M/L · night mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · night mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約908ページ (100画面) — 図解254点 · 保存チェックリスト100ボックス（415項目） · ルール・パターンカード60点 · 比較カード20点 · 表87点 · 要点カード100枚 · 実戦100問 · 付録A〜G",
      "4領域 — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
      "実戦100問（4領域×25問） — 解説・罠・戦略ヒント・復習ページ付き、解答 A/B/C/D 各25問",
      "ルール・パターンカード60点（V01–V20 · R01–R20 · P01–P20） · 定番の罠24 · 71秒予算 · 700→800 設計図 · 付録A〜G",
-     "ウェブリーダー — korenart.kr/read/sat-rw-en · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ナイトモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 908 頁 (100 畫面) — 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 比較卡 20 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G",
      "四大領域 — Craft & Structure · Information & Ideas · Standard English Conventions · Expression of Ideas",
      "實戰 100 題（4 領域×25 題）含完整解析·陷阱·策略提示·複習頁，答案 A/B/C/D 各 25 題",
      "規則·模式卡 60 張（V01–V20 · R01–R20 · P01–P20） · 經典陷阱 24 · 71 秒預算 · 700→800 藍圖 · 附錄 A~G",
-     "網頁閱讀器 — korenart.kr/read/sat-rw-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀"
     ]
    },
    "price": {
@@ -23690,28 +23690,28 @@ window.STORE = {
      "PART 1 Domain 1 Design Secure Architectures (30%) · PART 2 Domain 2 Design Resilient Architectures (26%) · PART 3 Domain 3 Design High-Performing Architectures (24%) · PART 4 Domain 4 Design Cost-Optimized Architectures (20%) — IAM, Organizations, KMS, VPC endpoints, PrivateLink, Route 53, ELB, Auto Scaling, S3, RDS, Aurora, DynamoDB, Lambda, containers, CloudFront, Global Accelerator, Savings Plans, Spot and S3 storage classes",
      "PART 5 12 High-Frequency Scenario Patterns & Exam Traps (40 decision rules, stem decoder, 7-step framework) · PART 6 Scenario Case Lab — 12 worked cases",
      "PART 7 60 Must-Knows (C01–C60) · PART 8 Practice Exam 100 Questions (Q01–Q100, options A–D, 25 each) · PART 9 Detailed Rationales (A01–A100) · Appendices A–G (50 AWS numbers & limits · 40 decision rules · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 60 glossary terms)",
-     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "en": [
      "Textbook-grade web reader, approx. 538 pages (100 screens) — 355 SVG figures · 101 saved checklists (601 items) · 143 tables · 53 calculation cards · 25 comparison cards · 100 key cards · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
      "PART 1 Domain 1 Design Secure Architectures (30%) · PART 2 Domain 2 Design Resilient Architectures (26%) · PART 3 Domain 3 Design High-Performing Architectures (24%) · PART 4 Domain 4 Design Cost-Optimized Architectures (20%) — IAM, Organizations, KMS, VPC endpoints, PrivateLink, Route 53, ELB, Auto Scaling, S3, RDS, Aurora, DynamoDB, Lambda, containers, CloudFront, Global Accelerator, Savings Plans, Spot and S3 storage classes",
      "PART 5 12 High-Frequency Scenario Patterns & Exam Traps (40 decision rules, stem decoder, 7-step framework) · PART 6 Scenario Case Lab — 12 worked cases",
      "PART 7 60 Must-Knows (C01–C60) · PART 8 Practice Exam 100 Questions (Q01–Q100, options A–D, 25 each) · PART 9 Detailed Rationales (A01–A100) · Appendices A–G (50 AWS numbers & limits · 40 decision rules · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 60 glossary terms)",
-     "Web reader — korenart.kr/read/aws-saa-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約538ページ (100画面) — 図解355点 · 保存チェックリスト101ボックス（601項目） · 表143点 · 計算カード53点 · 比較カード25点 · 要点カード100枚 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 付録A〜G",
      "PART 1 Domain 1 Design Secure Architectures（30%）· PART 2 Domain 2 Design Resilient Architectures（26%）· PART 3 Domain 3 Design High-Performing Architectures（24%）· PART 4 Domain 4 Design Cost-Optimized Architectures（20%）— IAM・Organizations・KMS・VPCエンドポイント・PrivateLink・Route 53・ELB・Auto Scaling・S3・RDS・Aurora・DynamoDB・Lambda・コンテナ・CloudFront・Global Accelerator・Savings Plans・Spot・S3ストレージクラス",
      "PART 5 頻出シナリオ12パターン＆試験の罠（決定ルール40・設問デコーダー・7ステップ設計フレーム） · PART 6 シナリオ演習ケース12",
      "PART 7 重要事項60（C01–C60） · PART 8 実戦模擬100問（Q01–Q100・4択A〜D・各25問） · PART 9 詳細解説（A01–A100） · 付録A〜G（AWSの数値・上限50 · 決定ルール40 · 比較カード25 · 試験の罠50 · 直前10分 · 16週間チェックリスト · 用語60）",
-     "ウェブリーダー — korenart.kr/read/aws-saa-en · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 538 頁 (100 畫面) — 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 附錄 A~G",
      "PART 1 Domain 1 Design Secure Architectures（30%）· PART 2 Domain 2 Design Resilient Architectures（26%）· PART 3 Domain 3 Design High-Performing Architectures（24%）· PART 4 Domain 4 Design Cost-Optimized Architectures（20%）— IAM·Organizations·KMS·VPC 端點·PrivateLink·Route 53·ELB·Auto Scaling·S3·RDS·Aurora·DynamoDB·Lambda·容器·CloudFront·Global Accelerator·Savings Plans·Spot·S3 儲存類別",
      "PART 5 12 大高頻考題型與考試陷阱（40 條決策規則·題幹解碼·7 步設計框架） · PART 6 情境實作案例 12",
      "PART 7 必備重點 60（C01–C60） · PART 8 實戰模擬 100 題（Q01–Q100，四選一 A~D，各 25 題） · PART 9 詳細解析（A01–A100） · 附錄 A~G（AWS 數字與上限 50 · 決策規則 40 · 比較卡 25 · 考試陷阱 50 · 考前 10 分鐘 · 16 週清單 · 術語 60）",
-     "網頁閱讀器 — korenart.kr/read/aws-saa-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -23898,28 +23898,28 @@ window.STORE = {
      "4分野 — 宅建業法（20問）· 権利関係（14問）· 法令上の制限（8問）· 税・その他（8問）",
      "実戦問題100問（4択）— 答え・解説・ひっかけの罠・根拠画面つき、正解 ①〜④ 各25問",
      "2027年度の最新法改正に対応 — 区分所有法改正・住所等変更登記義務化・固定資産税の免税点改正・特定業務施設等誘導地区",
-     "ウェブリーダー — korenart.kr/read/takken-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 170 pages (100 screens) — 252 SVG figures · 90 saved checklists (450 items) · 40 calculator cards · 95 tables · 90 key cards · 100-link contents · 100 practice questions · 60 rules & numbers · Appendices A–G",
      "Four subjects — Real Estate Brokerage Act (20) · Rights & Obligations (14) · Statutory Restrictions (8) · Tax & Other (8)",
      "100 practice questions (4-choice) with answers, explanations, traps and source screens — answers ①–④, 25 each",
      "Updated for 2027 revisions — Condominium Ownership Act, address-change registration, fixed-asset tax threshold, designated guided districts",
-     "Web reader — korenart.kr/read/takken-jp · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 170 ページ (100 画面) — 図解252点 · 保存チェックリスト90ボックス(450項目) · 計算・公式カード40点 · 表95点 · 要点カード90枚 · 全体目次100リンク · 実戦問題100問 · 重要暗記ルール＆数字60選 · 付録A〜G",
      "4分野 — 宅建業法（20問）· 権利関係（14問）· 法令上の制限（8問）· 税・その他（8問）",
      "実戦問題100問（4択）— 答え・解説・ひっかけの罠・根拠画面つき、正解 ①〜④ 各25問",
      "2027年度の最新法改正に対応 — 区分所有法改正・住所等変更登記義務化・固定資産税の免税点改正・特定業務施設等誘導地区",
-     "ウェブリーダー — korenart.kr/read/takken-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 170 頁 (100 畫面) — 圖解 252 點 · 儲存型檢核表 90 盒（450 項） · 計算·公式卡 40 點 · 表 95 點 · 要點卡 90 枚 · 完整目錄 100 連結 · 實戰問題 100 問 · 重要暗記規則＆數字 60 選 · 附錄 A〜G",
      "4大科目 — 宅建業法（20 問）· 權利關係（14 問）· 法令上的限制（8 問）· 稅·其他（8 問）",
      "實戰問題 100 問（4 選 1）— 附答案·解析·陷阱·依據畫面，正解 ①〜④ 各 25 問",
      "對應 2027 年度最新法改正 — 區分所有法·地址等變更登記義務化·固定資產稅免稅點改正·特定業務設施等誘導地區",
-     "網頁閱讀器 — korenart.kr/read/takken-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -24107,28 +24107,28 @@ window.STORE = {
      "2科目 — 商業簿記60点（第1問〜第3問）· 工業簿記40点（第4問・第5問）。90分・100点満点・70点合格の本試験の配分どおり",
      "模擬試験100選（4択）— 答え・解説・よくある罠・根拠画面つき、正解 ①〜④ 各25問",
      "重要仕訳・公式暗記60選（F01〜F60）— 現金過不足から連結・標準原価差異・CVPまで",
-     "ウェブリーダー — korenart.kr/read/boki2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 162 pages (100 screens) — 268 SVG figures · 101 saved checklists (515 items) · 71 formula cards · 76 tables · 100 key cards · 100-link contents · 100 mock questions · 60 journal entries & formulas · Appendices A–G",
      "Two subjects — Commercial Bookkeeping 60 points (Q1–Q3) · Industrial Bookkeeping 40 points (Q4–Q5), 90 minutes, 100 points, pass 70",
      "100 mock questions (4-choice) with answers, explanations, common traps and source screens — answers ①–④, 25 each",
      "60 Essential Journal Entries & Formulas (F01–F60) · 268 diagrams · Appendices A–G",
-     "Web reader — korenart.kr/read/boki2-jp · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 162 ページ (100 画面) — 図解268点 · 保存チェックリスト101ボックス(515項目) · 計算・公式カード71点 · 表76点 · 要点カード100枚 · 全体目次100リンク · 模擬試験100選 · 重要仕訳・公式暗記60選 · 付録A〜G",
      "2科目 — 商業簿記60点（第1問〜第3問）· 工業簿記40点（第4問・第5問）。90分・100点満点・70点合格の本試験の配分どおり",
      "模擬試験100選（4択）— 答え・解説・よくある罠・根拠画面つき、正解 ①〜④ 各25問",
      "重要仕訳・公式暗記60選（F01〜F60）— 現金過不足から連結・標準原価差異・CVPまで",
-     "ウェブリーダー — korenart.kr/read/boki2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 162 頁 (100 畫面) — 圖解 268 點 · 儲存型檢核表 101 盒（515 項） · 計算·公式卡 71 點 · 表 76 點 · 要點卡 100 枚 · 完整目錄 100 連結 · 模擬試験 100 選 · 重要分錄·公式背誦 60 選 · 附錄 A〜G",
      "2 科目 — 商業簿記 60 分（第1〜3問）· 工業簿記 40 分（第4・5問）。90 分鐘・100 分滿分・70 分合格",
      "模擬試験 100 選（4 選 1）— 附答案·解析·常見陷阱·依據畫面，正解 ①〜④ 各 25 問",
      "重要分錄·公式背誦 60 選（F01〜F60）— 從現金過不足到合併·標準成本差異·CVP",
-     "網頁閱讀器 — korenart.kr/read/boki2-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -24317,7 +24317,7 @@ window.STORE = {
      "韻文與現代詩文 · 國學常識 · 閱讀素養與長文判讀（含混合題） · 國寫（知性題·情意題·滿分結構）完整攻略",
      "全真模擬實戰 100 題（5 大題型 × 20 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
      "核心古文·修辭·詞語 60 選（c01~c60）— 古文名句 20 · 修辭格 20 · 字詞辨析 20",
-     "網頁閱讀器 — korenart.kr/read/gsat-chinese-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ],
     "en": [
      "Textbook-grade web reader, approx. 400 pages (100 screens) — 357 charts & diagrams · 99 saved checklists (656 items) · 8 formula & calc cards · 35 comparison cards · 176 key cards · 201 tables · 100-link contents · 60 core classical texts, rhetoric & vocabulary · 100 mock questions · Appendices A–G",
@@ -24325,7 +24325,7 @@ window.STORE = {
      "Classical & modern poetry · Chinese literary knowledge · Reading literacy & long-passage analysis (with mixed questions) · Writing (argumentative & expressive tasks, top-score structures)",
      "100 mock questions (5 question types × 20) with full solutions, common traps and source screens — answers ①–④, 25 each",
      "60 Core Classical Texts, Rhetoric & Vocabulary (c01–c60) — 20 key lines · 20 rhetoric devices · 20 word-discrimination items",
-     "Web reader — korenart.kr/read/gsat-chinese-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 400 ページ (100 画面) — 図表357点 · 保存チェックリスト99ボックス（656項目） · 計算・公式カード8点 · 比較カード35点 · 要点カード176枚 · 表201点 · 全体目次100リンク · 核心古文・修辞・語彙60選 · 全真模擬100題 · 付録A〜G",
@@ -24333,7 +24333,7 @@ window.STORE = {
      "韻文と現代詩文 · 国学常識 · 読解素養と長文読解（混合問題含む） · 国写（知性題・情意題・満点構造）完全攻略",
      "全真模擬100題（5大題型×20題）— 詳解・誤答トラップ・根拠画面つき、正解 ①〜④ 各25題",
      "核心古文・修辞・語彙60選（c01〜c60）— 古文名句20 · 修辞20 · 語彙辨析20",
-     "ウェブリーダー — korenart.kr/read/gsat-chinese-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 400 頁 (100 畫面) — 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 計算·公式卡 8 張 · 比較卡 35 張 · 核心卡 176 張 · 表格 201 個 · 完整目錄 100 連結 · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G",
@@ -24341,7 +24341,7 @@ window.STORE = {
      "韻文與現代詩文 · 國學常識 · 閱讀素養與長文判讀（含混合題） · 國寫（知性題·情意題·滿分結構）完整攻略",
      "全真模擬實戰 100 題（5 大題型 × 20 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
      "核心古文·修辭·詞語 60 選（c01~c60）— 古文名句 20 · 修辭格 20 · 字詞辨析 20",
-     "網頁閱讀器 — korenart.kr/read/gsat-chinese-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ]
    },
    "price": {
@@ -24534,28 +24534,28 @@ window.STORE = {
      "八大題型 — 詞彙題 · 綜合測驗 · 文意選填 · 篇章結構 · 閱讀測驗 · 混合題 · 中譯英 · 英文作文",
      "全真模擬實戰 100 題（5 大題型 × 20 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
      "核心句型與高頻規則 60 選（c01~c60）— 句子結構與時態·被動·假設·關係詞·子句·分詞·不定詞·比較·倒裝·平行·一致·寫作·翻譯·篇章",
-     "網頁閱讀器 — korenart.kr/read/gsat-english-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ],
     "en": [
      "Textbook-grade web reader, approx. 390 pages (100 screens) — 308 charts & diagrams · 89 saved checklists (742 items) · 18 formula cards · 53 comparison cards · 99 key cards · 81 tables · 100-link contents · 100 mock questions · 60 core sentence patterns · Appendices A–G",
      "Eight question types — Vocabulary · Integrated Test · Cloze · Sentence/Paragraph Structure · Reading Comprehension · Mixed Questions · Chinese-to-English Translation · English Composition",
      "100 mock questions (5 types × 20) with full solutions, traps and source screens — answers ①–④, 25 each",
      "60 Core Sentence Patterns & High-Frequency Rules (c01–c60) — structure, tense, passive, conditionals, relatives, clauses, participles, infinitives, comparison, inversion, parallelism, agreement, writing",
-     "Web reader — korenart.kr/read/gsat-english-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 390 ページ (100 画面) — 図表308点 · 保存チェックリスト89ボックス（742項目） · 計算・公式カード18点 · 比較カード53点 · 要点カード99枚 · 表81点 · 全体目次100リンク · 全真模擬実戦100題 · 核心句型・高頻規則60選 · 付録A〜G",
      "8大題型 — 語彙問題 · 総合測験 · 文意選填 · 篇章結構 · 読解測験 · 混合問題 · 中訳英 · 英文作文",
      "全真模擬実戦100題（5大題型×20題）— 詳解・誤答トラップ・根拠画面つき、正解 ①〜④ 各25題",
      "核心句型・高頻規則60選（c01〜c60）— 文構造と時制・受動態・仮定法・関係詞・節・分詞・不定詞・比較・倒置・並列・一致・作文・翻訳・篇章",
-     "ウェブリーダー — korenart.kr/read/gsat-english-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 390 頁 (100 畫面) — 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 計算·公式卡 18 張 · 比較卡 53 張 · 核心卡 99 張 · 表格 81 個 · 完整目錄 100 連結 · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G",
      "八大題型 — 詞彙題 · 綜合測驗 · 文意選填 · 篇章結構 · 閱讀測驗 · 混合題 · 中譯英 · 英文作文",
      "全真模擬實戰 100 題（5 大題型 × 20 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
      "核心句型與高頻規則 60 選（c01~c60）— 句子結構與時態·被動·假設·關係詞·子句·分詞·不定詞·比較·倒裝·平行·一致·寫作·翻譯·篇章",
-     "網頁閱讀器 — korenart.kr/read/gsat-english-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ]
    },
    "price": {
@@ -24741,28 +24741,28 @@ window.STORE = {
      "108 課綱五大主線 — 數與式·直線與圓 · 多項式·指數對數 · 三角函數·向量·空間 · 數列級數·排列組合·機率統計·數據分析 · 矩陣·空間幾何·跨單元素養題（數學A·數學B 一冊對應）",
      "實戰模擬 100 題（四大領域 × 25 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
      "核心公式·解題技巧 60 選（c01~c60）— 數與式·直線與圓、多項式·指數對數、三角·向量·空間、數列·排列組合·機率統計、矩陣·空間幾何·數B",
-     "網頁閱讀器 — korenart.kr/read/gsat-math-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ],
     "en": [
      "Textbook-grade web reader, approx. 352 pages (100 screens) — 314 charts & diagrams · 99 saved checklists (604 items) · 126 formula cards · 20 comparison cards · 100 key cards · 63 tables · 100-link contents · 60 core formulas & problem-solving tips · 100 mock questions · Appendices A–G",
      "Five strands of the 108 Curriculum — Numbers & Expressions · Lines & Circles · Polynomials · Exponential & Logarithmic Functions · Trigonometry, Vectors & Space · Sequences & Series · Permutations & Combinations · Probability & Statistics · Matrices & Spatial Geometry · Cross-strand literacy questions (Math A · Math B in one book)",
      "100 mock questions (4 domains × 25) with full solutions, common traps and source screens — answers ①–④, 25 each",
      "60 Core Formulas & Problem-Solving Tips (c01–c60) — Numbers & Expressions, Lines & Circles, Polynomials, Exponentials & Logarithms, Trigonometry, Vectors, Space, Sequences & Series, Permutations & Combinations, Probability & Statistics, Matrices & Spatial Geometry",
-     "Web reader — korenart.kr/read/gsat-math-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 352 ページ (100 画面) — 図表314点 · 保存チェックリスト99ボックス（604項目） · 核心公式カード126点 · 比較カード20点 · 要点カード100枚 · 表63点 · 全体目次100リンク · 核心公式・解法のコツ60選 · 実戦模擬100題 · 付録A〜G",
      "108課綱5大単元 — 数と式・直線と円 · 多項式・指数対数 · 三角関数・ベクトル・空間 · 数列・順列組合せ・確率統計・データ分析 · 行列・空間幾何・単元横断の素養問題（数A・数B 一冊対応）",
      "実戦模擬100題（4領域×25題）— 詳解・誤答トラップ・根拠画面つき、正解 ①〜④ 各25題",
      "核心公式・解法のコツ60選（c01〜c60）— 数と式・直線と円、多項式・指数対数、三角・ベクトル・空間、数列・順列組合せ・確率統計、行列・空間幾何・数B",
-     "ウェブリーダー — korenart.kr/read/gsat-math-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 352 頁 (100 畫面) — 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式卡 126 張 · 比較卡 20 張 · 核心卡 100 張 · 表格 63 個 · 完整目錄 100 連結 · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G",
      "108 課綱五大主線 — 數與式·直線與圓 · 多項式·指數對數 · 三角函數·向量·空間 · 數列級數·排列組合·機率統計·數據分析 · 矩陣·空間幾何·跨單元素養題（數學A·數學B 一冊對應）",
      "實戰模擬 100 題（四大領域 × 25 題）— 附詳解·錯誤陷阱·依據畫面，答案 ①~④ 各 25 題",
      "核心公式·解題技巧 60 選（c01~c60）— 數與式·直線與圓、多項式·指數對數、三角·向量·空間、數列·排列組合·機率統計、矩陣·空間幾何·數B",
-     "網頁閱讀器 — korenart.kr/read/gsat-math-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ]
    },
    "price": {
@@ -24955,28 +24955,28 @@ window.STORE = {
      "五大科目 — 國文（作文）·民法概要·不動產估價概要·土地法與土地相關稅法概要·不動產經紀相關法規概要",
      "實戰模擬 100 題（4 大專業科目 × 25 題）— 民法 25·土地法稅法 25·經紀法規 25·估價 25，答案 ①~④ 各 25 題",
      "核心法條·稅率計算 60 選（c01~c60）— 民法·物權·土地法與稅法·經紀法規·不動產估價",
-     "網頁閱讀器 — korenart.kr/read/tw-realtor-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ],
     "en": [
      "Textbook-grade web reader, approx. 404 pages (100 screens) — 314 charts & diagrams · 99 saved checklists (677 items) · 58 formula cards · 32 comparison cards · 99 key cards · 92 tables · 100-link contents · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G",
      "Five subjects — Chinese Composition · Civil Law · Real Estate Valuation · Land Law & Land-related Tax Law · Real Estate Brokerage Regulations",
      "100 mock questions (4 subjects × 25) with solutions, traps and source screens — answers ①–④, 25 each",
      "60 Key Statutes & Tax Calculations (c01–c60) — civil law, property, land law & tax, brokerage regulations, valuation",
-     "Web reader — korenart.kr/read/tw-realtor-zh · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 404 ページ (100 画面) — 図表314点 · 保存チェックリスト99ボックス（677項目） · 計算・公式カード58点 · 比較カード32点 · 要点カード99枚 · 表92点 · 全体目次100リンク · 実戦模擬100題 · 核心法条・税率計算60選 · 付録A〜G",
      "5科目 — 國文（作文）·民法概要·不動産估価概要·土地法と土地関連税法概要·不動産経紀関連法規概要",
      "実戦模擬100題（4専門科目×25題）— 民法25・土地法税法25・経紀法規25・估価25、正解 ①〜④ 各25題",
      "核心法条・税率計算60選（c01〜c60）— 民法・物権・土地法と税法・経紀法規・不動産估価",
-     "ウェブリーダー — korenart.kr/read/tw-realtor-zh · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 404 頁 (100 畫面) — 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 計算·公式卡 58 張 · 比較卡 32 張 · 核心卡 99 張 · 表格 92 個 · 完整目錄 100 連結 · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G",
      "五大科目 — 國文（作文）·民法概要·不動產估價概要·土地法與土地相關稅法概要·不動產經紀相關法規概要",
      "實戰模擬 100 題（4 大專業科目 × 25 題）— 民法 25·土地法稅法 25·經紀法規 25·估價 25，答案 ①~④ 各 25 題",
      "核心法條·稅率計算 60 選（c01~c60）— 民法·物權·土地法與稅法·經紀法規·不動產估價",
-     "網頁閱讀器 — korenart.kr/read/tw-realtor-zh · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 自動接續"
     ]
    },
    "price": {
@@ -25162,28 +25162,28 @@ window.STORE = {
      "3과목 68화면 — 공인중개사법령 및 중개실무(01~20) · 부동산공법(21~48) · 부동산공시법령 및 부동산 관련 세법(49~68)",
      "고난도·개정 포인트·다빈출 판례 60선(c01~c60) — 질문 → 정답/핵심 → 팁의 3칸 카드",
      "실전 100제(Q01~Q100) — 5지선다, 중개사법 34·부동산공법 34·공시세법 32문항, 정답 ①~⑤ 각 20문항, 해설 100(A01~A100)",
-     "웹 리더 — korenart.kr/read/cert-realestate2-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 454 pages (100 screens) — 370 SVG figures · 99 saved checklists (604 items) · 8 formula cards · 20 comparison cards · 100 key cards · 78 tables · 100-link contents · 60 cases · 100 practice questions with solutions · Appendices A–G",
      "Three subjects in 68 screens — Brokerage Act & Practice (01–20) · Public Real Estate Law (21–48) · Cadastral, Registration & Tax Law (49–68)",
      "60 High-Difficulty Cases (c01–c60) — question, answer and tip cards",
      "100 practice questions (Q01–Q100), 5-choice, with 100 solutions (A01–A100)",
-     "Web reader — korenart.kr/read/cert-realestate2-kr · first 20% free · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 454 ページ (100 画面) — 図解 370 点 · 保存チェックリスト 99 ボックス（604 項目） · 計算・公式カード 8 点 · 比較カード 20 点 · 要点カード 100 枚 · 表 78 点 · 全体目次 100 リンク · 判例 60 選 · 実戦 100 題・解説 100 · 付録 A〜G",
      "3科目68画面 — 公認仲介士法令及び仲介実務（01〜20） · 不動産公法（21〜48） · 不動産公示法令及び関連税法（49〜68）",
      "高難度・頻出判例 60 選（c01〜c60） — 質問 → 正解/核心 → ヒントの3枠カード",
      "実戦 100 題（Q01〜Q100） — 5肢択一、解説 100（A01〜A100）、正解 ①〜⑤ 各20問",
-     "ウェブリーダー — korenart.kr/read/cert-realestate2-kr · 先頭20%無料 · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字 S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 454 頁 (100 畫面) — 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 計算·公式卡 8 張 · 比較卡 20 張 · 重點卡 100 張 · 表格 78 個 · 完整目錄 100 連結 · 判例 60 選 · 實戰 100 題·解析 100 · 附錄 A~G",
      "3 科目 68 畫面 — 公認仲介士法令及仲介實務（01〜20） · 不動產公法（21〜48） · 不動產公示法令及相關稅法（49〜68）",
      "高難度·高頻判例 60 選（c01〜c60） — 題目 → 正解/核心 → 提示三欄卡",
      "實戰 100 題（Q01〜Q100） — 5 選 1、解析 100（A01〜A100）、正解 ①〜⑤ 各 20 題",
-     "網頁閱讀器 — korenart.kr/read/cert-realestate2-kr · 前 20% 免費 · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前 20% 免費 · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -25370,28 +25370,28 @@ window.STORE = {
      "6分野 — ライフプランニングと資金計画 · リスク管理 · 金融資産運用 · タックスプランニング · 不動産 · 相続・事業承継",
      "実戦模擬100問（4択）— 6分野均等（各17問・不動産/相続は各16問）、正解 ①〜④ 各25問、詳細解説100（正解の理由・ひっかけポイント・根拠画面）",
      "核心計算公式・税率・特例60選（C01〜C60）— 6つの係数から相続税・贈与税・事業承継まで",
-     "ウェブリーダー — korenart.kr/read/fp2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 178 pages (100 screens) — 325 SVG figures · 100 saved checklists (527 items) · 58 formula cards · 71 tables · 101 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core formulas · Appendices A–G",
      "Six fields — Life planning & funding · Risk management · Financial asset management · Tax planning · Real estate · Inheritance & business succession",
      "100 mock questions (4-choice) with 100 detailed solutions — answer, reason, trap point and source screen; answers ①–④, 25 each",
      "60 Core Calculation Formulas, Rates & Special Rules (C01–C60)",
-     "Web reader — korenart.kr/read/fp2-jp · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 178 ページ (100 画面) — 図解325点 · 保存チェックリスト100ボックス(527項目) · 計算・公式カード58点 · 表71点 · 要点カード101点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心計算公式・税率・特例60選 · 付録A〜G",
      "6分野 — ライフプランニングと資金計画 · リスク管理 · 金融資産運用 · タックスプランニング · 不動産 · 相続・事業承継",
      "実戦模擬100問（4択）— 6分野均等（各17問・不動産/相続は各16問）、正解 ①〜④ 各25問、詳細解説100（正解の理由・ひっかけポイント・根拠画面）",
      "核心計算公式・税率・特例60選（C01〜C60）— 6つの係数から相続税・贈与税・事業承継まで",
-     "ウェブリーダー — korenart.kr/read/fp2-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 178 頁 (100 畫面) — 圖解 325 點 · 儲存型檢核表 100 盒（527 項） · 計算·公式卡 58 點 · 表 71 點 · 要點卡 101 枚 · 完整目錄 100 連結 · 實戰模擬 100 問 · 詳細解析 100 · 核心計算公式·稅率·特例 60 選 · 附錄 A〜G",
      "六大分野 — 生涯規劃與資金計劃 · 風險管理 · 金融資產運用 · 稅務規劃 · 不動產 · 繼承·事業傳承",
      "實戰模擬 100 問（4 選 1）— 六分野均等、正解 ①〜④ 各 25 問、詳細解析 100",
      "核心計算公式·稅率·特例 60 選（C01〜C60）",
-     "網頁閱讀器 — korenart.kr/read/fp2-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -25583,28 +25583,28 @@ window.STORE = {
      "이론 3개 PART 64화면 — 요양보호 개론(01~18) · 의학·간호학적 기초지식(01~20) · 요양보호 각론(01~26)",
      "실기 핵심 동작 60선(c01~c60) — 질문 → 핵심 동작/정답 → 팁의 3칸 카드",
      "실전 CBT 100제(Q01~Q100) — 5지선다, 필기 50·실기 50문항, 정답 ①~⑤ 각 20문항, 해설 100(A01~A100)",
-     "웹 리더 — korenart.kr/read/care-worker-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 546 pages (100 screens) — 436 SVG figures · 99 saved checklists (603 items) · 7 formula cards · 20 comparison cards · 100 key cards · 60 tables · 100-link contents · 60 core practical skills · 100 CBT questions with solutions · Appendices A–G",
      "Three theory parts, 64 screens — Overview of Care Work (01–18) · Medical & Nursing Basics (01–20) · Care Work Practice (01–26)",
      "60 core practical skills (c01–c60) — three-slot cards: question → skill/answer → tip",
      "100 CBT practice questions (Q01–Q100) — five-choice, 50 written + 50 practical, answers ①–⑤ 20 each, 100 explanations (A01–A100)",
-     "Web reader — korenart.kr/read/care-worker-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 546 ページ (100 画面) — 図解436点 · 保存チェックリスト99ボックス(603項目) · 計算・基準カード7点 · 比較カード20枚 · 要点カード100点 · 表60点 · 全体目次100リンク · 実技核心動作60選 · 実戦CBT 100題・解説100 · 付録A〜G",
      "理論3パート64画面 — 療養保護概論(01〜18) · 医学・看護学的基礎知識(01〜20) · 療養保護各論(01〜26)",
      "実技核心動作60選(c01〜c60) — 質問 → 核心動作/正解 → ヒントの3枠カード",
      "実戦CBT 100題(Q01〜Q100) — 五肢択一、筆記50・実技50問、正解①〜⑤各20問、解説100(A01〜A100)",
-     "ウェブリーダー — korenart.kr/read/care-worker-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 546 頁 (100 畫面) — 圖表·圖解436張 · 儲存型檢核表99盒(603項) · 計算·基準卡7張 · 比較卡20張 · 重點卡100張 · 表60個 · 完整目錄100連結 · 實技核心動作60選 · 實戰CBT 100題·解析100 · 附錄A~G",
      "理論3部64畫面 — 療養保護概論(01~18) · 醫學·護理學基礎知識(01~20) · 療養保護各論(01~26)",
      "實技核心動作60選(c01~c60) — 問題 → 核心動作/答案 → 提示的三格卡",
      "實戰CBT 100題(Q01~Q100) — 五選一、筆試50·實技50題、答案①~⑤各20題、解析100(A01~A100)",
-     "網頁閱讀器 — korenart.kr/read/care-worker-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -25792,28 +25792,28 @@ window.STORE = {
      "4領域13科目 — 人間と社会（3科目）· 介護（4科目）· こころとからだのしくみ（4科目）· 医療的ケア（喀痰吸引・経管栄養）＋総合問題",
      "核心暗記・実務60選（C01〜C60）— 6つの係数ではなく、数字と制度を一問一答の3枠カードで確認",
      "実戦模擬100問(Q01〜Q100) — 五肢択一、正解①〜⑤各20問、詳細解説100(A01〜A100)",
-     "ウェブリーダー — korenart.kr/read/kaigo-fukushi-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 192 pages (100 screens) — 308 SVG figures · 100 saved checklists (511 items) · 50 review cards · 78 tables · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core memorization & practice items · Appendices A–G",
      "4 domains, 13 subjects — Human & Society (3) · Care (4) · Understanding the Mind & Body (4) · Medical Care (sputum suction, tube feeding) + comprehensive questions",
      "60 core memorization & practice items (C01–C60) — numbers and systems in quick three-slot cards",
      "100 mock questions (Q01–Q100) — five-choice, answers ①–⑤ 20 each, 100 detailed explanations (A01–A100)",
-     "Web reader — korenart.kr/read/kaigo-fukushi-jp · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 192 ページ (100 画面) — 図解308点 · 保存チェックリスト100ボックス(511項目) · 整理カード50点 · 表78点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
      "4領域13科目 — 人間と社会（3科目）· 介護（4科目）· こころとからだのしくみ（4科目）· 医療的ケア（喀痰吸引・経管栄養）＋総合問題",
      "核心暗記・実務60選（C01〜C60）— 数字と制度を一問一答の3枠カードで確認",
      "実戦模擬100問（Q01〜Q100）— 五肢択一、正解①〜⑤各20問、詳細解説100（A01〜A100）",
-     "ウェブリーダー — korenart.kr/read/kaigo-fukushi-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 192 頁 (100 畫面) — 圖解308點 · 儲存型檢核表100盒(511項) · 整理卡50張 · 表78個 · 要點卡100張 · 完整目錄100連結 · 實戰模擬100問 · 詳細解析100 · 核心背誦·實務60選 · 附錄A~G",
      "4領域13科目 — 人間與社會（3科目）· 介護（4科目）· 身心機制（4科目）· 醫療照護（吸痰·管灌）＋綜合問題",
      "核心背誦·實務60選（C01~C60）— 以三格問答卡確認數字與制度",
      "實戰模擬100問（Q01~Q100）— 五選一、答案①~⑤各20題、詳細解析100（A01~A100）",
-     "網頁閱讀器 — korenart.kr/read/kaigo-fukushi-jp · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -26000,28 +26000,28 @@ window.STORE = {
      "PART 1 인간 중심 돌봄의 기초 (15장) — 역할·업무 범위, 입소자 권리, 학대·방임·신고 의무, 의사소통, 감염관리, 안전·낙상·응급, 신체계통, 노화, 활력징후, 영양, 배설, 이동·체위·ROM, 피부·욕창, 만성질환, 치매·정신·임종",
      "PART 2 임상 술기 실전 (24장) — 손 위생·PPE, 침대 정리, 체위변경, 관절가동범위, 이동·보행, 활력징후, 식사·연하, 회음부·도뇨관, 배설, 목욕, 구강, 그루밍, 검체, 온열·냉요법, 억제대, 산소·기도, 응급, 입퇴원, 사후처치, 기록",
      "PART 3 25개 임상 술기 단계별 + PART 4 임상 핵심 60선(C01~C60) + PART 5 100문항 실전 모의고사(Q01~Q100)·해설 100(A01~A100)",
-     "웹 리더 — korenart.kr/read/cna-care-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 344 pages (100 screens) — 304 SVG figures · 99 saved checklists (589 items) · 65 tables · 7 calculation cards · 20 comparison cards · 100 key cards · 25 clinical skills · 60 clinical pearls · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Foundations of person-centered care (15 chapters) — role & scope, residents' rights, abuse and mandatory reporting, communication, infection control, safety and emergencies, body systems, aging, vital signs, nutrition, elimination, mobility and ROM, skin integrity, chronic illness, dementia and end-of-life care",
      "Part 2 Clinical skills in practice (24 chapters) — hand hygiene and PPE, bed making, positioning, range of motion, transfers and ambulation, vital signs, feeding and dysphagia, perineal and catheter care, elimination, bathing, oral care, grooming, specimen collection, heat and cold, restraints, oxygen and airway, emergencies, admission/transfer/discharge, documentation",
      "Part 3 25 clinical skills step by step + Part 4 60 clinical pearls (C01–C60) + Part 5 100-question practice exam (Q01–Q100) and 100 explanations (A01–A100)",
-     "Web reader — korenart.kr/read/cna-care-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 344 ページ (100 画面) — 図解304点 · 保存チェックリスト99ボックス(589項目) · 表65点 · 計算カード7点 · 比較カード20枚 · 要点カード100点 · 25の臨床スキル · 臨床パール60選 · 実戦100問·解説100 · 付録A〜G",
      "第1部 人間中心ケアの基礎（15章）— 役割と業務範囲、入所者の権利、虐待・ネグレクト・通報義務、コミュニケーション、感染管理、安全・転倒・救急、身体系統、加齢、バイタルサイン、栄養、排泄、移動・体位・ROM、皮膚・褥瘡、慢性疾患、認知症・精神・終末期ケア",
      "第2部 臨床スキル実践（24章）— 手指衛生・PPE、ベッドメイキング、体位変換、関節可動域、移乗・歩行、バイタルサイン、食事・嚥下、会陰・導尿、排泄、入浴、口腔ケア、身だしなみ、検体採取、温罨法・冷罨法、身体拘束、酸素・気道、救急、入退院、記録",
      "第3部 25の臨床スキルを段階別 + 第4部 臨床パール60選(C01〜C60) + 第5部 100問実戦模擬(Q01〜Q100)·解説100(A01〜A100)",
-     "ウェブリーダー — korenart.kr/read/cna-care-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 344 頁 (100 畫面) — 圖解 304 張 · 儲存型檢核表 99 盒(589 項) · 表 65 個 · 計算卡 7 張 · 比較卡 20 張 · 重點卡 100 張 · 25 項臨床技能 · 臨床重點 60 則 · 實戰 100 題·解析 100 · 附錄 A~G",
      "第1部 以人為本的照護基礎（15章）— 角色與工作範圍、住民權利、虐待·疏忽·通報義務、溝通、感染管制、安全·跌倒·急救、身體系統、老化、生命徵象、營養、排泄、移動·體位·ROM、皮膚·壓瘡、慢性病、失智·精神·臨終照護",
      "第2部 臨床技能實務（24章）— 手部衛生·PPE、鋪床、翻身擺位、關節活動度、轉位·步行、生命徵象、餵食·吞嚥、會陰·導尿、排泄、沐浴、口腔、儀容、檢體採集、冷熱敷、約束、氧氣·呼吸道、急救、入出院、記錄",
      "第3部 25 項臨床技能逐步解析 + 第4部 臨床重點 60 則(C01~C60) + 第5部 100 題實戰模擬考(Q01~Q100)·解析 100(A01~A100)",
-     "網頁閱讀器 — korenart.kr/read/cna-care-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -26213,28 +26213,28 @@ window.STORE = {
      "PART 1 학과 (p5~p18) — 6대 작업항목(신체돌봄·생활돌봄·가사처리·긴급 및 사고·가족지원·직업윤리)＋4대 공통과목(직업안전위생·업무윤리·환경보호·에너지절약)",
      "PART 2 술과 7대 항목 (p19~p38) — 401 생명징후 측정 · 402 성인 이물질 폐색 응급처치 · 403 성인 심폐소생술 · 404 배식 급식 및 투약 보조(비위관 투약 포함) · 405 머리감기·의복 교체 · 406 회음부 세척 및 유치도뇨관 청결 · 407 침대 오르내리기 및 휠체어 · 침상 목욕·환복 확장 · 갑·을·병 3세트 모의 출제",
      "PART 3 장기요양 1.0→2.0→3.0 (p39~p50) · PART 4 임상 간호 18편 (p51~p68) · PART 5 핵심 기억·실무 60선 (C01~C60, p69~p78) · PART 6 실전 100문항(Q01~Q100)＋100문항 상세 해설(A01~A100) (p79~p93) · 부록 A~G (p94~p99)",
-     "웹 리더 — korenart.kr/read/care-worker-zh · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 376 pages (100 screens) — 306 SVG figures · 99 saved checklists (604 items) · 80 tables · 9 calculation cards · 20 comparison cards · 100 key cards · 60 core memory cards · 7 practical skill items · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Academic (p5–p18) — 6 work areas (personal care, daily living care, household chores, emergencies and accidents, family support, professional ethics) + 4 common subjects (occupational safety and health, work ethics, environmental protection, energy saving)",
      "Part 2 Practical — 7 skill items step by step (p19–p38): 401 vital signs · 402 adult foreign-body airway obstruction first aid · 403 adult CPR · 404 meal preparation, feeding and helping with medication (including nasogastric medication) · 405 hair washing and changing clothes · 406 perineal rinse and urinary catheter care · 407 getting in and out of bed and wheelchair · bed bath extension · 3 simulated test sets (A/B/C)",
      "Part 3 Long-term care 1.0→2.0→3.0 (p39–p50) · Part 4 18 clinical care topics (p51–p68) · Part 5 60 core memory & practice cards (C01–C60, p69–p78) · Part 6 100 practice questions (Q01–Q100) + 100 explanations (A01–A100) (p79–p93) · Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/care-worker-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 376 ページ (100 画面) — 図解306点 · 保存チェックリスト99ボックス(604項目) · 表80点 · 計算カード9点 · 比較カード20枚 · 要点カード100点 · 核心暗記カード60点 · 実技7大項目 · 実戦100問·解説100 · 付録A〜G",
      "第1部 学科 (p5〜p18) — 6大作業項目（身体介護・生活介護・家事処理・緊急及び事故・家族支援・職業倫理）＋4大共通科目（職業安全衛生・業務倫理・環境保護・省エネ）",
      "第2部 実技 7大項目 (p19〜p38) — 401 バイタルサイン測定 · 402 成人異物閉塞の応急処置 · 403 成人心肺蘇生術 · 404 配膳・食事介助・服薬介助（経鼻胃管投薬を含む）· 405 洗髪・衣類交換 · 406 会陰洗浄・尿道カテーテル清潔 · 407 ベッド昇降・車椅子 · 床上浴・更衣拡張 · 甲乙丙 3セット模擬出題",
      "第3部 長照 1.0→2.0→3.0 (p39〜p50) · 第4部 臨床照護 18篇 (p51〜p68) · 第5部 核心記憶·実務 60選 (C01〜C60, p69〜p78) · 第6部 実戦模擬100問(Q01〜Q100)＋100問解説(A01〜A100) (p79〜p93) · 付録 A〜G (p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/care-worker-zh · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 376 頁 (100 畫面) — 圖解 306 張 · 儲存型檢核表 99 盒(604 項) · 表格 80 個 · 計算卡 9 張 · 比較卡 20 張 · 核心卡 100 張 · 核心記憶卡 60 張 · 術科 7 大項目 · 實戰 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 學科 (p5~p18) — 6 大工作項目（身體照顧·生活照顧·家務處理·緊急及意外事件·家庭支持·職業倫理）＋4 大共同科目（職業安全衛生·工作倫理與職業道德·環境保護·節能減碳）",
      "PART 2 術科 7 大項目 (p19~p38) — 401 生命徵象測量 · 402 成人異物哽塞急救法 · 403 成人心肺甦醒術 · 404 備餐餵食及協助用藥（含鼻胃管灌藥）· 405 洗頭衣物更換 · 406 會陰沖洗及尿管清潔 · 407 協助上下床及坐輪椅 · 床上沐浴及更衣延伸 · 甲·乙·丙 3 套模擬抽題",
      "PART 3 長照 1.0→2.0→3.0 (p39~p50) · PART 4 臨床照護專題 18 篇 (p51~p68) · PART 5 核心記憶·實務 60 選 (C01~C60, p69~p78) · PART 6 實戰模擬 100 題(Q01~Q100)＋100 題詳解(A01~A100) (p79~p93) · 附錄 A~G (p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/care-worker-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -26422,28 +26422,28 @@ window.STORE = {
      "PART 1 Domain 1.0 General Security Concepts(12%, p5~p11) — 통제 분류·유형, CIA·AAA·부인방지, 제로 트러스트, 물리 보안·기만 기술, 변경 관리, 암호화(대칭·비대칭·해시·솔팅·키 스트레칭·PFS·TPM/HSM), PKI·인증서·전자서명·블록체인",
      "PART 2 Threats, Vulnerabilities & Mitigations(22%, p12~p22) · PART 3 Security Architecture(18%, p23~p31) · PART 4 Security Operations(28%, p32~p46) · PART 5 Security Program Management & Oversight(20%, p47~p56)",
      "PART 6 15개 PBQ 시나리오(p57~p68) + PART 7 핵심 드릴 60선(C01~C60, p69~p78) + PART 8 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/comptia-sec-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 378 pages (100 screens) — 303 SVG figures · 99 saved checklists (600 items) · 97 tables · 8 calculation cards · 20 comparison cards · 100 key cards · 15 PBQ scenarios · 60 core drills · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Domain 1.0 General Security Concepts (12%, p5–p11) — control categories and types, CIA/AAA/non-repudiation, zero trust, physical security and deception technology, change management, cryptography (symmetric, asymmetric, hashing, salting, key stretching, PFS, TPM/HSM), PKI, certificates, signatures and blockchain",
      "Part 2 Domain 2.0 Threats, Vulnerabilities, and Mitigations (22%, p12–p22) · Part 3 Domain 3.0 Security Architecture (18%, p23–p31) · Part 4 Domain 4.0 Security Operations (28%, p32–p46) · Part 5 Domain 5.0 Security Program Management and Oversight (20%, p47–p56)",
      "Part 6 15 PBQ scenarios (p57–p68) + Part 7 60 core drills (C01–C60, p69–p78) + Part 8 100-question practice exam (Q01–Q100, p79–p88) and 100 explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/comptia-sec-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 378 ページ (100 画面) — 図解303点 · 保存チェックリスト99ボックス(600項目) · 表97点 · 計算カード8点 · 比較カード20枚 · 要点カード100点 · PBQ 15シナリオ · 核心ドリル60選 · 実戦100問·解説100 · 付録A〜G",
      "第1部 Domain 1.0 General Security Concepts（12%, p5〜p11）— 統制の分類・種類、CIA・AAA・否認防止、ゼロトラスト、物理セキュリティと欺瞞技術、変更管理、暗号（共通鍵・公開鍵・ハッシュ・ソルト・鍵ストレッチ・PFS・TPM/HSM）、PKI・証明書・電子署名・ブロックチェーン",
      "第2部 Domain 2.0 Threats, Vulnerabilities, and Mitigations（22%, p12〜p22）· 第3部 Domain 3.0 Security Architecture（18%, p23〜p31）· 第4部 Domain 4.0 Security Operations（28%, p32〜p46）· 第5部 Domain 5.0 Security Program Management and Oversight（20%, p47〜p56）",
      "第6部 15のPBQシナリオ（p57〜p68）＋ 第7部 核心ドリル60選(C01〜C60, p69〜p78) ＋ 第8部 100問実戦模擬(Q01〜Q100, p79〜p88)·解説100(A01〜A100, p89〜p93) ＋ 付録A〜G（p94〜p99）",
-     "ウェブリーダー — korenart.kr/read/comptia-sec-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 378 頁 (100 畫面) — 圖解 303 張 · 儲存型檢核表 99 盒(600 項) · 表 97 個 · 計算卡 8 張 · 比較卡 20 張 · 重點卡 100 張 · PBQ 15 個 · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G",
      "第1部 Domain 1.0 General Security Concepts（12%, p5~p11）— 控制分類與類型、CIA·AAA·不可否認性、零信任、實體安全與欺騙技術、變更管理、密碼學（對稱·非對稱·雜湊·加鹽·金鑰延伸·PFS·TPM/HSM）、PKI·憑證·數位簽章·區塊鏈",
      "第2部 Domain 2.0 Threats, Vulnerabilities, and Mitigations（22%, p12~p22）· 第3部 Domain 3.0 Security Architecture（18%, p23~p31）· 第4部 Domain 4.0 Security Operations（28%, p32~p46）· 第5部 Domain 5.0 Security Program Management and Oversight（20%, p47~p56）",
      "第6部 15 個 PBQ 情境（p57~p68）＋ 第7部 核心練習 60 則(C01~C60, p69~p78) ＋ 第8部 100 題實戰模擬(Q01~Q100, p79~p88)·解析 100(A01~A100, p89~p93) ＋ 附錄 A~G（p94~p99）",
-     "網頁閱讀器 — korenart.kr/read/comptia-sec-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -26638,7 +26638,7 @@ window.STORE = {
      "科目A マネジメント系・ストラテジ系20画面 — プロジェクトマネジメント・ITIL・監査と内部統制・システム戦略・EA・経営戦略・マーケティング・企業活動・会計財務・知的財産権・関連法規",
      "科目B アルゴリズム・データ構造・情報セキュリティ14画面 — 擬似言語・トレース・スタック/キュー/リスト・木構造とヒープ・探索と整列・文字列処理・再帰・動的計画法・計算量・暗号・PKI・攻撃手法・防御技術",
      "核心暗記・実務60選(C01~C60, p79~p83) + 実戦模擬100問(Q01~Q100, p84~p88)・詳細解説100(A01~A100, p89~p93) + 付録A〜G(p94~p99)",
-     "ウェブリーダー — korenart.kr/read/cert-fe-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 166 pages (100 screens) — 326 SVG figures · 99 saved checklists (635 items) · 37 review cards · 91 tables · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 core memorization & practice items · Appendices A–G",
@@ -26646,7 +26646,7 @@ window.STORE = {
      "Subject A — Management and Strategy, 20 screens: project management, ITIL and service management, audit and internal control, system strategy and enterprise architecture, management strategy, marketing, corporate activities, accounting and finance, intellectual property and law",
      "Subject B — Algorithms, Data Structures and Information Security, 14 screens: pseudocode and tracing, stacks/queues/lists, trees and heaps, searching and sorting, string processing, recursion, dynamic programming, complexity, cryptography, PKI, attacks and defenses",
      "60 core memorization & practice items (C01–C60, p79–p83) + 100 mock questions (Q01–Q100, p84–p88) and 100 detailed explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/cert-fe-jp · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 166 ページ (100 画面) — 図解326点 · 保存チェックリスト99ボックス(635項目) · 整理カード37点 · 表91点 · 要点カード100点 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 核心暗記・実務60選 · 付録A〜G",
@@ -26654,7 +26654,7 @@ window.STORE = {
      "科目A マネジメント系・ストラテジ系20画面 — プロジェクトマネジメント・EVM・ITIL・監査と内部統制・システム戦略・EA・経営戦略・マーケティング・企業活動・会計財務・損益分岐点・知的財産権・関連法規",
      "科目B アルゴリズム・データ構造・情報セキュリティ14画面 — 擬似言語・トレース・スタック/キュー/リスト・木構造とヒープ・探索と整列・文字列処理・再帰・動的計画法・計算量・暗号・ハッシュ・電子署名・PKI・攻撃手法・防御技術",
      "核心暗記・実務60選(C01〜C60, p79〜p83) ＋ 実戦模擬100問(Q01〜Q100, p84〜p88)·詳細解説100(A01〜A100, p89〜p93) ＋ 付録A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/cert-fe-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 166 頁 (100 畫面) — 圖解326點 · 儲存型檢核表99盒(635項) · 整理卡37張 · 表91個 · 要點卡100張 · 完整目錄100連結 · 實戰模擬100問 · 詳細解析100 · 核心背誦·實務60選 · 附錄A~G",
@@ -26662,7 +26662,7 @@ window.STORE = {
      "科目A 管理系·策略系20畫面 — 專案管理、EVM、ITIL、稽核與內部控制、系統策略、EA、經營策略、行銷、企業活動、會計財務、損益平衡、智慧財產權與法規",
      "科目B 演算法·資料結構·資訊安全14畫面 — 虛擬語言與追蹤、堆疊/佇列/串列、樹與堆積、搜尋與排序、字串處理、遞迴、動態規劃、複雜度、密碼學、PKI、攻擊手法與防禦技術",
      "核心背誦·實務60選(C01~C60, p79~p83) ＋ 實戰模擬100問(Q01~Q100, p84~p88)·解析100(A01~A100, p89~p93) ＋ 附錄A~G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/cert-fe-jp · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -26852,28 +26852,28 @@ window.STORE = {
      "필기 5과목 58화면 — 소프트웨어 설계(01~14) · 소프트웨어 개발(01~11) · 데이터베이스 구축(01~11) · 프로그래밍 언어 활용(01~11) · 정보시스템 구축 관리(01~11)",
      "실기 핵심 12유형(p63~p68) · 실전·약술형 핵심 60선(c01~c60, p69~p78) — 질문 → 정답 → 팁의 3칸 카드",
      "실전 모의고사 100제(Q01~Q100, p79~p88) — 5지선다, 정답 ①~⑤ 각 20문항, 과목 분포 15·20·19·21·15·10, 해설 100(a01~a100, p89~p93)",
-     "웹 리더 — korenart.kr/read/cert-info-proc-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 536 pages (100 screens) — 307 SVG figures · 99 saved checklists (604 items) · 22 formula cards · 20 comparison cards · 100 key cards · 87 tables · 100-link contents · 60 short-answer drills · 100-question mock exam with 100 explanations · Appendices A–G",
      "Five written subjects, 58 screens — Software Design (01–14) · Software Development (01–11) · Database Construction (01–11) · Programming Language Utilization (01–11) · Information System Construction Management (01–11)",
      "12 practical exam types (p63–p68) · 60 short-answer drills (c01–c60, p69–p78) — three-slot cards: question → answer → tip",
      "100-question mock exam (Q01–Q100, p79–p88) — five-choice, answers ①–⑤ 20 each, subject split 15·20·19·21·15·10, 100 explanations (a01–a100, p89–p93)",
-     "Web reader — korenart.kr/read/cert-info-proc-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 536 ページ (100 画面) — 図解307点 · 保存チェックリスト99ボックス(604項目) · 計算・基準カード22点 · 比較カード20枚 · 要点カード100点 · 表87点 · 全体目次100リンク · 実戦・略述型60選 · 実戦模擬100問·解説100 · 付録A〜G",
      "筆記5科目58画面 — ソフトウェア設計(01〜14) · ソフトウェア開発(01〜11) · データベース構築(01〜11) · プログラミング言語活用(01〜11) · 情報システム構築管理(01〜11)",
      "実技核心12類型(p63〜p68) · 実戦・略述型60選(c01〜c60, p69〜p78) — 質問 → 正解 → ヒントの3枠カード",
      "実戦模擬100問(Q01〜Q100, p79〜p88) — 五肢択一、正解①〜⑤各20問、科目配分 15·20·19·21·15·10、解説100(a01〜a100, p89〜p93)",
-     "ウェブリーダー — korenart.kr/read/cert-info-proc-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 536 頁 (100 畫面) — 圖表·圖解307張 · 儲存型檢核表99盒(604項) · 計算·基準卡22張 · 比較卡20張 · 重點卡100張 · 表87個 · 完整目錄100連結 · 實戰·略述型60選 · 實戰模擬100題·解析100 · 附錄A~G",
      "筆試5科58畫面 — 軟體設計(01~14) · 軟體開發(01~11) · 資料庫建構(01~11) · 程式語言活用(01~11) · 資訊系統建構管理(01~11)",
      "實技核心12類型(p63~p68) · 實戰·略述型60選(c01~c60, p69~p78) — 問題 → 答案 → 提示的三格卡",
      "實戰模擬100題(Q01~Q100, p79~p88) — 五選一、答案①~⑤各20題、科目配分 15·20·19·21·15·10、解析100(a01~a100, p89~p93)",
-     "網頁閱讀器 — korenart.kr/read/cert-info-proc-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -27060,28 +27060,28 @@ window.STORE = {
      "필기 5과목 52화면 — 전기자기학(01~11) · 전력공학(12~22) · 전기기기(23~33) · 회로이론 및 제어공학(34~43) · 전기설비기술기준 KEC(44~52)",
      "실기 핵심 12유형(p57~p68) · 핵심 공식·KEC 암기 60선(c01~c60, p69~p78) — 질문 → 정답 → 팁의 3칸 카드",
      "실전 모의고사 100제(Q01~Q100, p79~p88) — 4지선다, 정답 ①~④ 각 25문항, 과목별 20문항 배치, 해설 100(a01~a100, p89~p93)",
-     "웹 리더 — korenart.kr/read/cert-elec-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 488 pages (100 screens) — 345 SVG figures · 99 saved checklists (604 items) · 45 formula cards · 20 comparison cards · 100 key cards · 75 tables · 60 formula & KEC drills · 100-question mock exam with 100 explanations · Appendices A–G",
      "Five written subjects, 52 screens — Electromagnetism (01–11) · Electric Power Engineering (12–22) · Electrical Machines (23–33) · Circuit Theory & Control (34–43) · Electrical Installation Standards KEC (44–52)",
      "12 practical exam types (p57–p68) · 60 formula & KEC drills (c01–c60, p69–p78) — three-slot cards: question → answer → tip",
      "100-question mock exam (Q01–Q100, p79–p88) — four-choice, answers ①–④ 25 each, 20 questions per subject, 100 explanations (a01–a100, p89–p93)",
-     "Web reader — korenart.kr/read/cert-elec-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 488 ページ (100 画面) — 図解345点 · 保存チェックリスト99ボックス(604項目) · 計算・基準カード45点 · 比較カード20枚 · 要点カード100点 · 表75点 · 公式・KEC暗記60選 · 実戦模擬100問·解説100 · 付録A〜G",
      "筆記5科目52画面 — 電磁気学(01〜11) · 電力工学(12〜22) · 電気機器(23〜33) · 回路理論・制御(34〜43) · 電気設備技術基準KEC(44〜52)",
      "実技核心12類型(p57〜p68) · 公式・KEC暗記60選(c01〜c60, p69〜p78) — 質問 → 正解 → ヒントの3枠カード",
      "実戦模擬100問(Q01〜Q100, p79〜p88) — 四択、正解①〜④各25問、科目別20問、解説100(a01〜a100, p89〜p93)",
-     "ウェブリーダー — korenart.kr/read/cert-elec-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 488 頁 (100 畫面) — 圖表·圖解345張 · 儲存型檢核表99盒(604項) · 計算·基準卡45張 · 比較卡20張 · 重點卡100張 · 表75個 · 公式·KEC記憶60選 · 實戰模擬100題·解析100 · 附錄A~G",
      "筆試5科52畫面 — 電磁學(01~11) · 電力工學(12~22) · 電氣機器(23~33) · 電路理論·控制(34~43) · 電氣設備技術基準KEC(44~52)",
      "實技核心12類型(p57~p68) · 公式·KEC記憶60選(c01~c60, p69~p78) — 問題 → 答案 → 提示的三格卡",
      "實戰模擬100題(Q01~Q100, p79~p88) — 四選一、答案①~④各25題、每科20題、解析100(a01~a100, p89~p93)",
-     "網頁閱讀器 — korenart.kr/read/cert-elec-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -27269,28 +27269,28 @@ window.STORE = {
      "PART 1 People(33%, 8태스크, p5~p24) — 공동 비전·갈등 해결·팀 리딩·역할과 RACI·이해관계자 참여·기대 정렬·지식 이전·커뮤니케이션·팀 빌딩·동기부여·협상·감성지능·코칭·애자일/하이브리드 팀 + 30개 규칙",
      "PART 2 Process(41%, 10태스크, p25~p48) — 통합 계획·라이프사이클·범위와 WBS·가치 기반 전달·자원·조달·재무·품질과 품질 도구·일정(임계경로·압축·벨로시티)·상태 보고·종료·애자일/하이브리드 실행·변경 통제·리스크·트레이드오프 + 30개 규칙",
      "PART 3 Business Environment(26%, 8태스크, p49~p54) + PART 4 예측·애자일·하이브리드 시나리오 8개(p55~p62) + PART 5 EVM(p63~p68) + PART 6 핵심 드릴 60선(C01~C60, p69~p78) + PART 7 100문항 실전 모의고사(Q01~Q100, p79~p88)·PART 8 해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/cert-pmp-en · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 396 pages (100 screens) — 327 SVG figures · 99 saved checklists (604 items) · 86 tables · 31 calculation cards · 20 comparison cards · 100 key cards · 8 predictive vs agile vs hybrid scenarios · Earned Value Management · 60 core drills · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 People (33%, 8 tasks, p5–p24) — shared vision, conflict sources and modes, ground rules, leading the team, roles and RACI, stakeholder engagement and alignment, expectations and knowledge transfer, communication models and channels, team building, delegation, motivation, negotiation, emotional intelligence, mentoring and coaching, agile and hybrid teams, review with 30 rules",
      "Part 2 Process (41%, 10 tasks, p25–p48) — integrated plan, life cycles, scope and WBS, requirements and backlog, value-based delivery, resources, procurement, finance, quality and quality tools, schedule (critical path, compression, velocity), status and reporting, closure, agile and hybrid delivery, change control, risk, integrated trade-offs, review with 30 rules",
      "Part 3 Business Environment (26%, 8 tasks, p49–p54) + Part 4 eight scenarios (p55–p62) + Part 5 Earned Value Management (p63–p68) + Part 6 60 core drills C01–C60 (p69–p78) + Part 7 100-question practice exam Q01–Q100 (p79–p88) and Part 8 100 explanations A01–A100 (p89–p93) + Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/cert-pmp-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 396 ページ (100 画面) — 図解327点 · 保存チェックリスト99ボックス(604項目) · 表86点 · 計算カード31点 · 比較カード20枚 · 要点カード100点 · 8シナリオ · EVM · 核心ドリル60選 · 実戦100問·解説100 · 付録A〜G",
      "第1部 People（33%, 8タスク, p5〜p24）— 共通ビジョン・利害対立・グランドルール・チームリーディング・役割とRACI・ステークホルダー・期待調整・知識移転・コミュニケーション・チームビルディング・動機付け・交渉・EQ・コーチング・アジャイル/ハイブリッドチーム ＋30ルール",
      "第2部 Process（41%, 10タスク, p25〜p48）— 統合計画・ライフサイクル・スコープとWBS・価値ベースのデリバリー・資源・調達・財務・品質と品質ツール・スケジュール（クリティカルパス・短縮・ベロシティ）· 状況報告・クロージング・アジャイル/ハイブリッド実行・変更管理・リスク・トレードオフ ＋30ルール",
      "第3部 Business Environment（26%, 8タスク, p49〜p54）＋ 第4部 予測・アジャイル・ハイブリッド8シナリオ(p55〜p62) ＋ 第5部 EVM(p63〜p68) ＋ 第6部 核心ドリル60選(C01〜C60, p69〜p78) ＋ 第7部 100問実戦模擬(Q01〜Q100, p79〜p88)·第8部 解説100(A01〜A100, p89〜p93) ＋ 付録A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/cert-pmp-en · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 396 頁 (100 畫面) — 圖解 327 張 · 儲存型檢核表 99 盒(604 項) · 表 86 個 · 計算卡 31 張 · 比較卡 20 張 · 重點卡 100 張 · 8 個情境 · EVM · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G",
      "第1部 People（33%, 8 項任務, p5~p24）— 共同願景・衝突來源與模式・基本規則・團隊領導・角色與 RACI・利害關係人參與・期望對齊・知識轉移・溝通模型・團隊建立・授權・激勵・談判・情緒智商・輔導・敏捷/混合團隊 ＋30 條規則",
      "第2部 Process（41%, 10 項任務, p25~p48）— 整合計畫・生命週期・範圍與 WBS・需求與待辦清單・價值導向交付・資源・採購・財務・品質與品管工具・時程（要徑・壓縮・速度）・狀態報告・結案・敏捷/混合執行・變更控制・風險・整合取捨 ＋30 條規則",
      "第3部 Business Environment（26%, 8 項任務, p49~p54）＋ 第4部 預測·敏捷·混合 8 情境(p55~p62) ＋ 第5部 EVM(p63~p68) ＋ 第6部 核心練習 60 則(C01~C60, p69~p78) ＋ 第7部 100 題實戰模擬(Q01~Q100, p79~p88)·第8部 解析 100(A01~A100, p89~p93) ＋ 附錄 A~G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/cert-pmp-en · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -27485,28 +27485,28 @@ window.STORE = {
      "聽力 Part 1~4 (p6~p42) — 照片描述(6題)·應答問題(25題)·簡短對話(39題)·簡短獨白(30題)",
      "閱讀 Part 5~7 (p43~p68) — 句子填空(30題)·段落填空(16題·4篇)·閱讀理解(54題: 單篇10·雙篇2조·三篇3조)",
      "商務核心句型與搭配詞 60選(C01~C60, p69~p78) + 實戰模擬 100題(Q01~Q100, p79~p88)·100題詳解(A01~A100, p89~p93) + 附錄A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/toeic-900-zh · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 384 pages (100 screens) — 302 SVG figures · 99 saved checklists (516 items) · 81 tables · 10 calculation cards · 20 comparison cards · 100 key cards · 60 high-frequency business patterns · 100 practice questions with 100 explanations · Appendices A–G",
      "Listening Part 1–4 (p6–p42) — Photographs (6 questions), Question-Response (25), Short Conversations (39), Short Talks (30)",
      "Reading Part 5–7 (p43–p68) — Sentence Completion (30 questions), Text Completion (16 questions, 4 passages), Reading Comprehension (54 questions: single, double and triple passages)",
      "60 high-frequency business sentence patterns and collocations (C01–C60, p69–p78) + 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/toeic-900-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 384 ページ (100 画面) — 図解 302 点 · 保存チェックリスト 99 ボックス(516 項目) · 表 81 点 · 計算カード 10 点 · 比較カード 20 枚 · 要点カード 100 点 · 頻出ビジネス表現 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
      "リスニング Part 1〜4（p6〜p42）— 写真描写（6 問）· 応答問題（25 問）· 会話問題（39 問）· 説明文問題（30 問）",
      "リーディング Part 5〜7（p43〜p68）— 短文穴埋め（30 問）· 長文穴埋め（16 問・4 篇）· 読解（54 問：単篇・複篇・三篇）",
      "頻出ビジネス表現 60 選(C01〜C60, p69〜p78) ＋ 実戦模擬 100 題(Q01〜Q100, p79〜p88)·100 題解説(A01〜A100, p89〜p93) ＋ 付録 A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/toeic-900-zh · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 384 頁 (100 畫面) — 圖解 302 張 · 儲存型檢核表 99 盒(516 項) · 表格 81 個 · 計算卡 10 張 · 比較卡 20 張 · 核心卡 100 張 · 高頻商務核心句型與搭配詞 60 選 · 實戰模擬 100 題＋100 題詳解 · 附錄 A~G",
      "聽力 Part 1~4（p6~p42）— Part 1 照片描述（6 題）· Part 2 應答問題（25 題）· Part 3 簡短對話（39 題）· Part 4 簡短獨白（30 題）",
      "閱讀 Part 5~7（p43~p68）— Part 5 句子填空（30 題）· Part 6 段落填空（16 題·4 篇）· Part 7 閱讀理解（54 題：單篇·雙篇·三篇）",
      "高頻商務核心句型與搭配詞 60 選(C01~C60, p69~p78) ＋ 實戰模擬 100 題(Q01~Q100, p79~p88)·100 題詳解(A01~A100, p89~p93) ＋ 附錄 A~G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/toeic-900-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -27697,28 +27697,28 @@ window.STORE = {
      "청해 Part 1~4 (p6~p42) — PART 1 사진 묘사(6문) · PART 2 응답 문제(25문) · PART 3 짧은 회화(39문·13조) · PART 4 짧은 설명문(30문·10강화)",
      "독해 Part 5~7 (p43~p68) — PART 5 단문 빈칸(30문·순살 공식 30) · PART 6 장문 빈칸(16문·4문서·문 삽입) · PART 7 독해(54문: 단편·더블·트리플)",
      "비즈니스 핵심 표현·콜로케이션 60선(C01~C60, p69~p78) ＋ 실전 모의 100문(Q01~Q100, p79~p88)·상세 해설(A01~A100, p89~p93) ＋ 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/toeic-900-jp · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 192 pages (100 screens) — 309 SVG figures · 99 saved checklists (506 items) · 86 tables · 11 calculation cards · 20 comparison cards · 100 key cards · 60 business patterns and collocations · 100 practice questions with 100 explanations · Appendices A–G",
      "Listening Part 1–4 (p6–p42) — Photographs (6 questions), Question-Response (25), Short Conversations (39, 13 sets), Short Talks (30, 10 talks)",
      "Reading Part 5–7 (p43–p68) — Incomplete Sentences (30 questions), Text Completion (16 questions, 4 passages), Reading Comprehension (54 questions: single, double and triple passages)",
      "60 business patterns and collocations (C01–C60, p69–p78) + 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/toeic-900-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 192 ページ (100 画面) — 図解309点 · 保存チェックリスト99ボックス(506項目) · 表86点 · 計算カード11点 · 比較カード20枚 · 要点カード100点 · ビジネス核心表現・コロケーション60選 · 実戦模擬100問·詳細解説100 · 付録A〜G",
      "リスニング Part 1〜4（p6〜p42）— Part 1 写真描写（6問）· Part 2 応答問題（25問）· Part 3 短い会話（39問・13組）· Part 4 短い説明文（30問・10講話）",
      "リーディング Part 5〜7（p43〜p68）— Part 5 短文穴埋め（30問・瞬殺公式30）· Part 6 長文穴埋め（16問・4文書・文挿入）· Part 7 読解（54問：単篇・ダブル・トリプル）",
      "ビジネス核心表現・コロケーション60選(C01〜C60, p69〜p78) ＋ 実戦模擬100問(Q01〜Q100, p79〜p88)·詳細解説(A01〜A100, p89〜p93) ＋ 付録A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/toeic-900-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 192 頁 (100 畫面) — 圖解 309 點 · 儲存型檢核表 99 盒(506 項) · 表 86 個 · 計算卡 11 張 · 比較卡 20 張 · 重點卡 100 張 · 商務核心表現·搭配詞 60 選 · 實戰模擬 100 題·詳解 100 · 附錄 A~G",
      "聽力 Part 1~4（p6~p42）— Part 1 照片描述（6 題）· Part 2 應答問題（25 題）· Part 3 簡短對話（39 題·13 組）· Part 4 簡短說明文（30 題·10 篇）",
      "閱讀 Part 5~7（p43~p68）— Part 5 短文填空（30 題）· Part 6 長文填空（16 題·4 篇）· Part 7 閱讀理解（54 題：單篇·雙篇·三篇）",
      "商務核心表現·搭配詞 60 選(C01~C60, p69~p78) ＋ 實戰模擬 100 題(Q01~Q100, p79~p88)·詳解(A01~A100, p89~p93) ＋ 附錄 A~G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/toeic-900-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -27907,28 +27907,28 @@ window.STORE = {
      "청해 Part 1~4 (p6~p42) — PART 1 사진 묘사(6문항) · PART 2 응답 문제(25문항) · PART 3 짧은 대화(39문항·13세트) · PART 4 짧은 담화(30문항·10강연)",
      "독해 Part 5~7 (p43~p68) — PART 5 단문 빈칸 3초 문법 공식(30문항) · PART 6 장문 빈칸(16문항·4지문) · PART 7 독해(54문항: 단일 10·이중 2세트·삼중 3세트)",
      "고빈출 비즈니스 핵심 표현·콜로케이션 60선(c01~c60, p69~p78) ＋ 실전 모의고사 100문항(Q01~Q100, p79~p88)·100문항 해설(A01~A100, p89~p93) ＋ 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/toeic-900-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 416 pages (100 screens) — 305 SVG figures · 99 saved checklists (516 items) · 81 tables · 10 calculation cards · 20 comparison cards · 100 key cards · 60 high-frequency business expressions and collocations · 100 practice questions with 100 explanations · Appendices A–G",
      "Listening Part 1–4 (p6–p42) — Photographs (6 questions), Question-Response (25), Short Conversations (39, 13 sets), Short Talks (30, 10 talks)",
      "Reading Part 5–7 (p43–p68) — Incomplete Sentences (30 questions), Text Completion (16 questions, 4 passages), Reading Comprehension (54 questions: single, double and triple passages)",
      "60 high-frequency business expressions and collocations (c01–c60, p69–p78) + 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) + Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/toeic-900-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 416 ページ (100 画面) — 図解 305 点 · 保存チェックリスト 99 ボックス(516 項目) · 表 81 点 · 計算カード 10 点 · 比較カード 20 枚 · 要点カード 100 点 · 頻出ビジネス核心表現・コロケーション 60 選 · 実戦模擬 100 問·解説 100 · 付録 A〜G",
      "リスニング Part 1〜4（p6〜p42）— Part 1 写真描写（6 問）· Part 2 応答問題（25 問）· Part 3 短い会話（39 問·13 組）· Part 4 短い説明文（30 問·10 講話）",
      "リーディング Part 5〜7（p43〜p68）— Part 5 短文穴埋め（30 問）· Part 6 長文穴埋め（16 問·4 文書）· Part 7 読解（54 問：単篇·複篇·三篇）",
      "頻出ビジネス核心表現・コロケーション 60 選(c01〜c60, p69〜p78) ＋ 実戦模擬 100 問(Q01〜Q100, p79〜p88)·100 問解説(A01〜A100, p89〜p93) ＋ 付録 A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/toeic-900-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 416 頁 (100 畫面) — 圖解 305 張 · 儲存型檢核表 99 盒(516 項) · 表 81 個 · 計算卡 10 張 · 比較卡 20 張 · 重點卡 100 張 · 高頻商務核心表現與搭配詞 60 選 · 實戰模擬 100 題·詳解 100 · 附錄 A~G",
      "聽力 Part 1~4（p6~p42）— Part 1 照片描述（6 題）· Part 2 應答問題（25 題）· Part 3 簡短對話（39 題·13 組）· Part 4 簡短說明文（30 題·10 篇）",
      "閱讀 Part 5~7（p43~p68）— Part 5 短文填空（30 題）· Part 6 長文填空（16 題·4 篇）· Part 7 閱讀理解（54 題：單篇·雙篇·三篇）",
      "高頻商務核心表現與搭配詞 60 選(c01~c60, p69~p78) ＋ 實戰模擬 100 題(Q01~Q100, p79~p88)·解析 100(A01~A100, p89~p93) ＋ 附錄 A~G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/toeic-900-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -28116,28 +28116,28 @@ window.STORE = {
      "PART 1 Next Generation NCLEX & 임상판단 측정모형(p5~p9) · PART 2 Safe & Effective Care + Health Promotion(p10~p18, 무료 미리보기 끝 p18)",
      "PART 3 Physiological Integrity — Med-Surg(p19~p41: 심장·호흡·신경·신장·소화기·내분비) · PART 4 약리·고위험 약물(p42~p46) · PART 5 검사실 수치(p47~p49) · PART 6 혈액가스·산염기·수액(p50~p52)",
      "PART 7 모성·신생아·소아(p53~p58) · PART 8 정신건강(p59~p62) · PART 9 NGN 케이스 스터디 4개(p63~p68) · PART 10 핵심 60선(C01~C60, p69~p78) · PART 11 실전 100문항(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/nclex-rn-en · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 410 pages (100 screens) — 304 SVG figures · 99 saved checklists (603 items) · 92 tables · 29 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Next Generation NCLEX & the Clinical Judgment Measurement Model (p5–p9) · Part 2 Safe & Effective Care Environment + Health Promotion (p10–p18, free preview ends at p18)",
      "Part 3 Physiological Integrity — Med-Surg (p19–p41: cardiac, respiratory, neurological, renal, GI, endocrine) · Part 4 Pharmacology & high-alert medications (p42–p46) · Part 5 Lab values and diagnostics (p47–p49) · Part 6 Acid-base, ABG and fluids/electrolytes (p50–p52)",
      "Part 7 Maternal/Newborn & Pediatrics (p53–p58) · Part 8 Mental Health & Psychosocial Integrity (p59–p62) · Part 9 NGN clinical judgment case studies (p63–p68) · Part 10 60 must-knows (C01–C60, p69–p78) · Part 11 100-question practice exam (Q01–Q100, p79–p88) with 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/nclex-rn-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 410 ページ (100 画面) — 図解 304 点 · 保存チェックリスト 99 ボックス(603 項目) · 表 92 点 · 計算カード 29 点 · 比較カード 20 枚 · 要点カード 100 点 · 全体目次 100 リンク · 必須 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 Next Generation NCLEX・臨床判断測定モデル(p5〜p9) · PART 2 Safe & Effective Care + Health Promotion(p10〜p18、無料プレビュー終了は p18)",
      "PART 3 Physiological Integrity — Med-Surg(p19〜p41：心臓・呼吸・神経・腎臓・消化器・内分泌) · PART 4 薬理・ハイアラート薬(p42〜p46) · PART 5 検査値(p47〜p49) · PART 6 血液ガス・酸塩基・輸液(p50〜p52)",
      "PART 7 母性・新生児・小児(p53〜p58) · PART 8 メンタルヘルス(p59〜p62) · PART 9 NGN ケーススタディ 4 例(p63〜p68) · PART 10 必須 60 選(C01〜C60、p69〜p78) · PART 11 実戦 100 問(Q01〜Q100、p79〜p88)·解説 100(A01〜A100、p89〜p93) · 付録 A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/nclex-rn-en · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 410 頁 (100 畫面) — 圖解 304 張 · 儲存型檢核表 99 盒(603 項) · 表 92 個 · 計算卡 29 張 · 比較卡 20 張 · 重點卡 100 張 · 完整目錄 100 連結 · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G",
      "PART 1 Next Generation NCLEX・臨床判斷測量模型(p5~p9) · PART 2 Safe & Effective Care + Health Promotion(p10~p18，免費試閱結束於 p18)",
      "PART 3 Physiological Integrity — Med-Surg(p19~p41：心臟・呼吸・神經・腎臟・消化・內分泌) · PART 4 藥理・高風險藥物(p42~p46) · PART 5 檢驗值(p47~p49) · PART 6 血液氣體・酸鹼・輸液(p50~p52)",
      "PART 7 母性・新生兒・小兒(p53~p58) · PART 8 心理健康(p59~p62) · PART 9 NGN 案例研究 4 例(p63~p68) · PART 10 核心 60 選(C01~C60，p69~p78) · PART 11 實戰 100 題(Q01~Q100，p79~p88)·解析 100(A01~A100，p89~p93) · 附錄 A~G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/nclex-rn-en · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -28326,28 +28326,28 @@ window.STORE = {
      "PART 1 基礎法学(p6〜p9) · PART 2 憲法(p10〜p15) · PART 3 行政法(p16〜p35、20画面：総論・組織・行政行為・行政手続法・行政不服審査法・行政事件訴訟法・国家賠償法・地方自治法)",
      "PART 4 民法(p36〜p49、14画面：総則・物権・担保物権・債権・親族・相続) · PART 5 商法・会社法(p50〜p55) · PART 6 基礎知識(p56〜p60：個人情報保護法・情報通信・行政書士法と諸法令・一般知識・文章理解)",
      "PART 7 記述式12類型(p61〜p66) · PART 8 直前総整理(p67〜p68) · 重要判例・条文核心60選(C01〜C60、p69〜p78) · 実戦模擬100問(Q01〜Q100、p79〜p88) · 詳細解説(A01〜A100、p89〜p93) · 付録A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/gyoseishoshi-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 170 pages (100 screens) — 314 SVG figures · 99 saved checklists (506 items) · 84 tables · 17 summary cards · 20 comparison cards · 100 key cards · 100-link contents · 60 key cases & statutes · 100 practice questions · 100 explanations · Appendices A–G",
      "Part 1 Fundamentals of Law (p6–p9) · Part 2 Constitution (p10–p15) · Part 3 Administrative Law (p16–p35, 20 screens)",
      "Part 4 Civil Law (p36–p49, 14 screens) · Part 5 Commercial Law and Companies Act (p50–p55) · Part 6 Basic Knowledge (p56–p60)",
      "Part 7 12 written-answer patterns (p61–p66) · Part 8 final summary (p67–p68) · 60 key cases & statutes (C01–C60, p69–p78) · 100 practice questions (Q01–Q100, p79–p88) · 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/gyoseishoshi-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 170 ページ (100 画面) — 図解314点 · 保存チェックリスト99ボックス(506項目) · 表84点 · 整理カード17点 · 比較カード20枚 · 要点カード100点 · 全体目次100リンク · 重要判例・条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
      "PART 1 基礎法学（p6〜p9）· PART 2 憲法（p10〜p15）· PART 3 行政法（p16〜p35・20画面：総論・組織・行政行為・行政手続法・行政不服審査法・行政事件訴訟法・国家賠償法・地方自治法）",
      "PART 4 民法（p36〜p49・14画面：総則・物権・担保物権・債権・親族・相続）· PART 5 商法・会社法（p50〜p55）· PART 6 基礎知識（p56〜p60：個人情報保護法・情報通信・行政書士法と諸法令・一般知識・文章理解）",
      "PART 7 記述式12類型（p61〜p66）· PART 8 直前総整理（p67〜p68）· 重要判例・条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/gyoseishoshi-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 170 頁 (100 畫面) — 圖解 314 點 · 儲存型檢核表 99 盒（506 項） · 表 84 點 · 整理卡 17 點 · 比較卡 20 枚 · 重點卡 100 枚 · 完整目錄 100 連結 · 重要判例·條文核心 60 選 · 實戰模擬 100 問 · 詳細解析 100 · 附錄 A〜G",
      "PART 1 基礎法學（p6~p9）· PART 2 憲法（p10~p15）· PART 3 行政法（p16~p35·20 畫面）",
      "PART 4 民法（p36~p49·14 畫面）· PART 5 商法·會社法（p50~p55）· PART 6 基礎知識（p56~p60）",
      "PART 7 記述式 12 類型（p61~p66）· PART 8 直前總整理（p67~p68）· 重要判例·條文核心 60 選(C01~C60, p69~p78) · 實戰模擬 100 問(Q01~Q100, p79~p88) · 詳細解析(A01~A100, p89~p93) · 附錄 A〜G(p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/gyoseishoshi-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -28535,28 +28535,28 @@ window.STORE = {
      "PART 1 基礎醫學 (p5~p14) — 해부·생리 I–II · 병리학 · 약리학 I–II · 미생물면역",
      "PART 2 基本護理學與護理行政 (p15~p24) — 감염관리·생명징후·투약주사·무균창상·응급산소·관영양수혈·간호행정·환자안전·간호법규와 윤리 (무료 미리보기 끝 p18)",
      "PART 3 內外科護理學 (p25~p48) · PART 4 產兒科護理學 (p49~p56) · PART 5 精神科與社區衛生護理學 (p57~p62) · PART 6 高分臨床情境判讀 12 題型 (p63~p68)",
-     "PART 7 考前核心 60 選 (C01~C60, p69~p78) · PART 8 實戰模擬 100 題 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — korenart.kr/read/nursing-rn-zh · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "PART 7 考前核心 60 選 (C01~C60, p69~p78) · PART 8 實戰模擬 100 題 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 360 pages (100 screens) — 304 SVG figures · 99 saved checklists (532 items) · 99 tables · 18 calculation cards · 30 comparison cards · 100 key cards · 12 clinical scenario question types · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Basic Medicine (p5–p14) — Anatomy & Physiology I–II · Pathology · Pharmacology I–II · Microbiology & Immunology",
      "Part 2 Fundamentals of Nursing & Nursing Administration (p15–p24) — Infection control · Vital signs & assessment · Medication & injections · Asepsis & wounds · First aid & oxygen therapy · Tube feeding, transfusion & lines · Nursing administration & management · Patient safety & quality · Nursing law & ethics (free preview ends at p18)",
      "Part 3 Medical-Surgical Nursing (p25–p48) · Part 4 Maternal-Child Nursing (p49–p56) · Part 5 Psychiatric & Community Health Nursing (p57–p62) · Part 6 12 high-score clinical scenario question types (p63–p68)",
-     "Part 7 60 must-knows (C01–C60, p69–p78) · Part 8 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Web reader — korenart.kr/read/nursing-rn-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Part 7 60 must-knows (C01–C60, p69–p78) · Part 8 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 360 ページ (100 画面) — 図解 304 点 · 保存チェックリスト 99 ボックス(532 項目) · 表 99 点 · 計算カード 18 点 · 比較カード 30 枚 · 要点カード 100 点 · 臨床シナリオ判読 12 題型 · 試験前核心 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 基礎醫學（p5〜p14）— 解剖・生理 I〜II · 病理学 · 薬理学 I〜II · 微生物免疫",
      "PART 2 基本護理学と護理行政（p15〜p24）— 感染管理・バイタルサイン・与薬注射・無菌と創傷・救急と酸素療法・経管栄養と輸血・看護管理・患者安全・看護法規と倫理（無料プレビュー終了は p18）",
      "PART 3 内科外科護理学（p25〜p48）· PART 4 産児科護理学（p49〜p56）· PART 5 精神科と社區衛生護理学（p57〜p62）· PART 6 高分臨床シナリオ判読 12 題型（p63〜p68）",
-     "PART 7 試験前核心 60 選（C01〜C60, p69〜p78）· PART 8 実戦模擬 100 題（Q01〜Q100, p79〜p88）· 解説 100（A01〜A100, p89〜p93）· 付録 A〜G（p94〜p99）· ウェブリーダー — korenart.kr/read/nursing-rn-zh · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "PART 7 試験前核心 60 選（C01〜C60, p69〜p78）· PART 8 実戦模擬 100 題（Q01〜Q100, p79〜p88）· 解説 100（A01〜A100, p89〜p93）· 付録 A〜G（p94〜p99）· ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 360 頁 (100 畫面) — 圖解 304 張 · 儲存型檢核表 99 盒(532 項) · 表格 99 個 · 計算卡 18 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 100 連結 · 高分臨床情境判讀 12 題型 · 考前核心 60 選（C01–C60）· 實戰模擬 100 題＋100 題詳解 · 附錄 A~G",
      "PART 1 基礎醫學（p5~p14）— 解剖與生理 I–II · 病理學 · 藥理學 I–II · 微生物免疫",
      "PART 2 基本護理學與護理行政（p15~p24）— 感染控制 · 生命徵象與評估 · 給藥與注射 · 無菌與傷口 · 急救與氧療 · 灌食輸血與管路 · 護理行政與管理理論 · 病人安全與品質 · 護理法規與倫理（免費試閱結束於 p18）",
      "PART 3 內外科護理學（p25~p48）· PART 4 產兒科護理學（p49~p56）· PART 5 精神科與社區衛生護理學（p57~p62）· PART 6 高分臨床情境判讀 12 題型（p63~p68）",
-     "PART 7 考前核心 60 選（C01~C60, p69~p78）· PART 8 實戰模擬 100 題（Q01~Q100, p79~p88）· PART 9 詳解（A01~A100, p89~p93）· 附錄 A~G（p94~p99）· 網頁閱讀器 — korenart.kr/read/nursing-rn-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "PART 7 考前核心 60 選（C01~C60, p69~p78）· PART 8 實戰模擬 100 題（Q01~Q100, p79~p88）· PART 9 詳解（A01~A100, p89~p93）· 附錄 A~G（p94~p99）· 網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -28746,28 +28746,28 @@ window.STORE = {
      "PART 1 人体の構造と機能·疾病の成り立ちと回復の促進 (p5~p14) — 골격·근·순환·호흡·비뇨·신경·감각·내분비·혈액·세포손상과 염증·감염과 쇼크·약리 I–II",
      "PART 2 健康支援と社会保障制度·基礎看護学 (p15~p24) — 보건통계·사회보장·의료보험·개호보험·법규 · 감염예방·바이탈·투약주사·무균창상·응급산소·간호과정과 기록·안전과 윤리 (무료 미리보기 끝 p18)",
      "PART 3 成人看護学·老年看護学 (p25~p48) · PART 4 小児看護学·母性看護学 (p49~p56) · PART 5 精神看護学·地域·在宅看護論·看護の統合と実践 (p57~p62) · PART 6 状況設定問題 12類型 (p63~p68)",
-     "PART 7 直前必修·重要項目60選 (C01~C60, p69~p78) · PART 8 実戦模擬100問 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — korenart.kr/read/nursing-rn-jp · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "PART 7 直前必修·重要項目60選 (C01~C60, p69~p78) · PART 8 実戦模擬100問 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 270 pages (100 screens) — 303 SVG figures · 99 saved checklists (506 items) · 21 calculation cards · 30 comparison cards · 72 tables · 100 key cards · 100-link contents · 100 practice questions · 100 detailed explanations · 60 must-knows · Appendices A–G",
      "Part 1 Human Structure & Function · Disease & Recovery (p5–p14) — Skeleton & muscles · Circulation · Respiration · Urinary · Nervous & sensory · Endocrine & blood · Cell injury & inflammation · Infection & shock · Pharmacology I–II",
      "Part 2 Health Support & Social Security · Fundamentals of Nursing (p15–p24) — Health statistics · Social & medical insurance · Long-term care insurance & law · Infection control · Vital signs · Medication & injections · Asepsis & wounds · First aid & oxygen · Nursing process & records · Safety & ethics (free preview ends at p18)",
      "Part 3 Adult & Gerontological Nursing (p25–p48) · Part 4 Pediatric & Maternal Nursing (p49–p56) · Part 5 Psychiatric · Community & Home Nursing · Integrated Practice (p57–p62) · Part 6 12 scenario-based question types (p63–p68)",
-     "Part 7 60 must-knows (C01–C60, p69–p78) · Part 8 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Web reader — korenart.kr/read/nursing-rn-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Part 7 60 must-knows (C01–C60, p69–p78) · Part 8 100-question practice exam (Q01–Q100, p79–p88) with 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 270 ページ (100 画面) — 図解303点 · 保存チェックリスト99箱(506項目) · 計算カード21枚 · 比較カード30枚 · 表72枚 · 要点カード100枚 · 全体目次100リンク · 実戦模擬100問 · 詳細解説100 · 直前必修・重要項目60選 · 付録A〜G",
      "PART 1 人体の構造と機能・疾病の成り立ちと回復の促進（p5〜p14）— 骨格・筋 · 循環 · 呼吸 · 泌尿 · 神経・感覚 · 内分泌・血液 · 細胞障害と炎症 · 感染とショック · 薬理学 I〜II",
      "PART 2 健康支援と社会保障制度・基礎看護学（p15〜p24）— 保健統計 · 社会保障・医療保険 · 介護保険・法規 · 感染予防 · バイタルとアセスメント · 与薬・注射 · 無菌・褥瘡 · 救急・酸素 · 看護過程と記録 · 安全・倫理（無料プレビュー終了は p18）",
      "PART 3 成人看護学・老年看護学（p25〜p48）· PART 4 小児看護学・母性看護学（p49〜p56）· PART 5 精神看護学・地域・在宅看護論・看護の統合と実践（p57〜p62）· PART 6 状況設定問題 12類型（p63〜p68）",
-     "PART 7 直前必修・重要項目60選（C01〜C60, p69〜p78）· PART 8 実戦模擬100問（Q01〜Q100, p79〜p88）· 詳細解説100（A01〜A100, p89〜p93）· 付録A〜G（p94〜p99）· ウェブリーダー — korenart.kr/read/nursing-rn-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "PART 7 直前必修・重要項目60選（C01〜C60, p69〜p78）· PART 8 実戦模擬100問（Q01〜Q100, p79〜p88）· 詳細解説100（A01〜A100, p89〜p93）· 付録A〜G（p94〜p99）· ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 270 頁 (100 畫面) — 圖解 303 點 · 儲存型檢核表 99 盒(506 項) · 計算卡 21 張 · 比較卡 30 張 · 表 72 個 · 要點卡 100 張 · 完整目錄 100 連結 · 實戰模擬 100 題 · 詳細解析 100 · 考前必修·重要項目 60 選 · 附錄 A〜G",
      "PART 1 人體結構與功能·疾病的成立與恢復促進（p5~p14）— 骨骼·肌肉 · 循環 · 呼吸 · 泌尿 · 神經·感覺 · 內分泌·血液 · 細胞損傷與發炎 · 感染與休克 · 藥理學 I–II",
      "PART 2 健康支援與社會保障制度·基礎護理學（p15~p24）— 保健統計 · 社會保障·醫療保險 · 介護保險·法規 · 感染預防 · 生命徵象 · 給藥·注射 · 無菌·壓瘡 · 急救·氧氣 · 護理過程與記錄 · 安全·倫理（免費試閱結束於 p18）",
      "PART 3 成人護理學·老年護理學（p25~p48）· PART 4 小兒護理學·母性護理學（p49~p56）· PART 5 精神護理學·地域·在宅護理論·護理的統合與實踐（p57~p62）· PART 6 狀況設定問題 12 題型（p63~p68）",
-     "PART 7 考前必修·重要項目 60 選（C01~C60, p69~p78）· PART 8 實戰模擬 100 題（Q01~Q100, p79~p88）· 詳細解析 100（A01~A100, p89~p93）· 附錄 A〜G（p94~p99）· 網頁閱讀器 — korenart.kr/read/nursing-rn-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "PART 7 考前必修·重要項目 60 選（C01~C60, p69~p78）· PART 8 實戰模擬 100 題（Q01~Q100, p79~p88）· 詳細解析 100（A01~A100, p89~p93）· 附錄 A〜G（p94~p99）· 網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -28956,28 +28956,28 @@ window.STORE = {
      "PART 1 성인간호학(p5~p24, 20화면) — 심혈관·호흡·신경·신장·소화·내분비·혈액·근골격·감염·응급/수술·산염기·중환자·노인·종양",
      "PART 2 모성간호학(p25~p30) · PART 3 아동간호학(p31~p36) · PART 4 지역사회간호학(p37~p42) · PART 5 정신간호학(p43~p47) · PART 6 기본간호학(p48~p52) · PART 7 간호관리학(p53~p57) · PART 8 보건의약관계법규(p58~p62)",
      "PART 9 임상 통합 사례 12유형(p63~p68) · PART 10 직전 핵심 60선(C01~C60, p69~p78) · PART 11 실전 모의 100문항(p79~p88, 5지선다 50＋4지선다 50) · PART 12 상세 해설(p89~p93, A01~A100) · 부록 A~G(p94~p98) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/nursing-rn-kr · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
+     "웹 리더 — · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 420 pages (100 screens) — 317 figures · 115 tables · 99 saved checklists (506 items) · 39 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 12 integrated clinical cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · Appendices A–G",
      "Part 1 Adult Nursing (p5–p24, 20 screens) — cardiovascular · respiratory · neurological · renal · digestive · endocrine · hematology · musculoskeletal · infection · emergency/surgery · acid-base · critical care · geriatric · oncology",
      "Part 2 Maternal Nursing (p25–p30) · Part 3 Pediatric Nursing (p31–p36) · Part 4 Community Health Nursing (p37–p42) · Part 5 Psychiatric Nursing (p43–p47) · Part 6 Fundamentals of Nursing (p48–p52) · Part 7 Nursing Management (p53–p57) · Part 8 Medical & Health Law (p58–p62)",
      "Part 9 12 integrated clinical cases (p63–p68) · Part 10 60 must-knows (C01–C60, p69–p78) · Part 11 100 practice questions (p79–p88, 50 five-choice + 50 four-choice) · Part 12 100 explanations (p89–p93, A01–A100) · Appendices A–G (p94–p98) · final review (p99)",
-     "Web reader — korenart.kr/read/nursing-rn-kr · first 20% free preview (cover + p0–p18) · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom full screen"
+     "Web reader — · first 20% free preview (cover + p0–p18) · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom full screen"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 420 ページ (100 画面) — 図解317点 · 表115個 · 保存チェックリスト99個(506項目) · 計算カード39枚 · 比較カード28枚 · 要点カード100枚 · 全体目次100リンク · 臨床統合事例12類型 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)・詳細解説100(A01〜A100) · 付録A〜G",
      "PART 1 成人看護学(p5〜p24, 20画面) — 心血管·呼吸·神経·腎臓·消化·内分泌·血液·筋骨格·感染·救急/手術·酸塩基·集中治療·老年·腫瘍",
      "PART 2 母性看護学(p25〜p30) · PART 3 小児看護学(p31〜p36) · PART 4 地域社会看護学(p37〜p42) · PART 5 精神看護学(p43〜p47) · PART 6 基礎看護学(p48〜p52) · PART 7 看護管理学(p53〜p57) · PART 8 保健医療関係法規(p58〜p62)",
      "PART 9 臨床統合事例12類型(p63〜p68) · PART 10 直前核心60選(C01〜C60, p69〜p78) · PART 11 実戦模擬100問(p79〜p88, 五肢択一50＋四択50) · PART 12 詳細解説(p89〜p93, A01〜A100) · 付録A〜G(p94〜p98) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/nursing-rn-kr · 先頭20%無料プレビュー(表紙+p0〜p18) · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップで全画面拡大"
+     "ウェブリーダー — · 先頭20%無料プレビュー(表紙+p0〜p18) · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップで全画面拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 420 頁 (100 畫面) — 圖解317張 · 表115個 · 儲存型檢核表99盒(506項) · 計算卡39張 · 比較卡28張 · 要點卡100張 · 完整目錄100連結 · 臨床統合案例12類型 · 考前核心60選(C01~C60) · 實戰模擬100題(Q01~Q100)·詳細解析100(A01~A100) · 附錄A~G",
      "PART 1 成人護理學(p5~p24, 20畫面) — 心血管·呼吸·神經·腎臟·消化·內分泌·血液·骨骼肌肉·感染·急救/手術·酸鹼·重症·老年·腫瘤",
      "PART 2 母性護理學(p25~p30) · PART 3 兒科護理學(p31~p36) · PART 4 社區護理學(p37~p42) · PART 5 精神護理學(p43~p47) · PART 6 基本護理學(p48~p52) · PART 7 護理管理學(p53~p57) · PART 8 保健醫療關係法規(p58~p62)",
      "PART 9 臨床統合案例12類型(p63~p68) · PART 10 考前核心60選(C01~C60, p69~p78) · PART 11 實戰模擬100題(p79~p88, 五選一50＋四選一50) · PART 12 詳細解析(p89~p93, A01~A100) · 附錄A~G(p94~p98) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/nursing-rn-kr · 前20%免費試閱(封面+p0~p18) · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表全螢幕放大"
+     "網頁閱讀器 — · 前20%免費試閱(封面+p0~p18) · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -29167,28 +29167,28 @@ window.STORE = {
      "PART 1 인간행동과 사회환경(p5~p12, 8화면) — 총론·발달의 기초·정신역동(프로이트·에릭슨·아들러·융)·행동주의·사회학습·인지발달·인본주의·성격이론·생태체계·방어기제·사회체계와 생애주기",
      "PART 2 사회복지조사론(p13~p20) · PART 3 사회복지실천론(p21~p27) · PART 4 사회복지실천기술론(p28~p34) · PART 5 지역사회복지론(p35~p40) · PART 6 사회복지정책론(p41~p47) · PART 7 사회복지행정론(p48~p53) · PART 8 사회복지법제론(p54~p62)",
      "PART 9 고난도 사례형 12유형(p63~p68) · PART 10 직전 핵심 60선(C01~C60, p69~p78) · PART 11 실전 모의 100문항(p79~p88, Q01~Q50 5지선다＋Q51~Q100 4지선다) · PART 12 상세 해설(p89~p93, A01~A100) · 부록 A~G(p94~p99) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/social-worker-kr · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
+     "웹 리더 — · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 328 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (506 items) · 16 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 12 high-difficulty case types · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · Appendices A–G",
      "Part 1 Human Behavior & the Social Environment (p5–p12, 8 screens) — introduction · developmental foundations · psychodynamics (Freud · Erikson · Adler · Jung) · behaviorism · social learning · cognitive development · humanism · personality theories · ecological systems · defense mechanisms · social systems and the life cycle",
      "Part 2 Social Welfare Research (p13–p20) · Part 3 Social Work Practice (p21–p27) · Part 4 Practice Skills (p28–p34) · Part 5 Community Welfare (p35–p40) · Part 6 Social Welfare Policy (p41–p47) · Part 7 Social Welfare Administration (p48–p53) · Part 8 Social Welfare Law (p54–p62)",
      "Part 9 12 high-difficulty case types (p63–p68) · Part 10 60 must-knows (C01–C60, p69–p78) · Part 11 100 practice questions (p79–p88, Q01–Q50 five-choice + Q51–Q100 four-choice) · Part 12 100 explanations (p89–p93, A01–A100) · Appendices A–G (p94–p99) · final review (p99)",
-     "Web reader — korenart.kr/read/social-worker-kr · first 20% free preview (cover + p0–p18) · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom full screen"
+     "Web reader — · first 20% free preview (cover + p0–p18) · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom full screen"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 328 ページ (100 画面) — 図解303点 · 表72個 · 保存チェックリスト99個(506項目) · 計算カード16枚 · 比較カード30枚 · 要点カード100枚 · 全体目次100リンク · 高難度事例型12類型 · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)・詳細解説100(A01〜A100) · 付録A〜G",
      "PART 1 人間行動と社会環境(p5〜p12, 8画面) — 総論·発達の基礎·精神力学(フロイト·エリクソン·アドラー·ユング)·行動主義·社会学習·認知発達·人間性心理学·性格理論·生態体系·防衛機制·社会体系とライフサイクル",
      "PART 2 社会福祉調査論(p13〜p20) · PART 3 社会福祉実践論(p21〜p27) · PART 4 実践技術論(p28〜p34) · PART 5 地域社会福祉論(p35〜p40) · PART 6 社会福祉政策論(p41〜p47) · PART 7 社会福祉行政論(p48〜p53) · PART 8 社会福祉法制論(p54〜p62)",
      "PART 9 高難度事例型12類型(p63〜p68) · PART 10 直前核心60選(C01〜C60, p69〜p78) · PART 11 実戦模擬100問(p79〜p88, 五肢択一50＋四択50) · PART 12 詳細解説(p89〜p93, A01〜A100) · 付録A〜G(p94〜p99) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/social-worker-kr · 先頭20%無料プレビュー(表紙+p0〜p18) · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップで全画面拡大"
+     "ウェブリーダー — · 先頭20%無料プレビュー(表紙+p0〜p18) · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップで全画面拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 328 頁 (100 畫面) — 圖解303張 · 表72個 · 儲存型檢核表99盒(506項) · 計算卡16張 · 比較卡30張 · 要點卡100張 · 完整目錄100連結 · 高難度案例型12類型 · 考前核心60選(C01~C60) · 實戰模擬100題(Q01~Q100)·詳細解析100(A01~A100) · 附錄A~G",
      "PART 1 人類行為與社會環境(p5~p12, 8畫面) — 總論·發展基礎·精神動力(佛洛伊德·艾瑞克森·阿德勒·榮格)·行為主義·社會學習·認知發展·人本主義·人格理論·生態體系·防衛機制·社會體系與生命週期",
      "PART 2 社會福利調查論(p13~p20) · PART 3 社會福利實踐論(p21~p27) · PART 4 實踐技術論(p28~p34) · PART 5 地域社會福利論(p35~p40) · PART 6 社會福利政策論(p41~p47) · PART 7 社會福利行政論(p48~p53) · PART 8 社會福利法制論(p54~p62)",
      "PART 9 高難度案例型12類型(p63~p68) · PART 10 考前核心60選(C01~C60, p69~p78) · PART 11 實戰模擬100題(p79~p88, 五選一50＋四選一50) · PART 12 詳細解析(p89~p93, A01~A100) · 附錄A~G(p94~p99) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/social-worker-kr · 前20%免費試閱(封面+p0~p18) · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表全螢幕放大"
+     "網頁閱讀器 — · 前20%免費試閱(封面+p0~p18) · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -29378,28 +29378,28 @@ window.STORE = {
      "PART 1 부동산 소유와 지분(p5~p10) · PART 2 토지이용 규제·환경법(p11~p16) · PART 3 평가·시장분석(p17~p22, 무료 미리보기 끝 p18) · PART 4 융자·모기지(p23~p28)",
      "PART 5 대리·공정주택법(p29~p35) · PART 6 공시(p36~p39) · PART 7 계약·임대차(p40~p46) · PART 8 소유권 이전·클로징(p47~p53) · PART 9 부동산 수학(p54~p60) · PART 10 부동산 실무·12사례(p61~p68)",
      "PART 11 핵심 60선(C01~C60, p69~p78) · PART 12 실전 100문항(Q01~Q100, p79~p88) · PART 13 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p99: 핵심 법령·숫자 50 · 공식 40 · 비교 카드 20 · 함정 50 · 16주 체크리스트 · 용어 60)",
-     "웹 리더 — korenart.kr/read/us-realtor-en · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 360 pages (100 screens) — 303 SVG figures · 99 saved checklists (605 items) · 96 tables · 37 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 12 scenario cases · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Property Ownership & Estates (p5–p10) · Part 2 Land Use Controls & Environmental Laws (p11–p16) · Part 3 Valuation & Market Analysis (p17–p22, free preview ends at p18) · Part 4 Financing & Mortgages (p23–p28)",
      "Part 5 General Principles of Agency & Fair Housing (p29–p35) · Part 6 Property Disclosures (p36–p39) · Part 7 Contracts & Leases (p40–p46) · Part 8 Transfer of Title & Closing (p47–p53) · Part 9 Real Estate Math Mastery (p54–p60) · Part 10 Practice of Real Estate + 12 scenario cases (p61–p68)",
      "Part 11 60 must-knows (C01–C60, p69–p78) · Part 12 100-question practice exam (Q01–Q100, p79–p88) · Part 13 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99: 50 core laws & numbers · 40 formulas · 20 comparison cards · 50 traps · 16-week checklist · 60 terms)",
-     "Web reader — korenart.kr/read/us-realtor-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 360 ページ (100 画面) — 図解 303 点 · 保存チェックリスト 99 ボックス(605 項目) · 表 96 点 · 計算カード 37 点 · 比較カード 20 枚 · 要点カード 100 点 · 全体目次 100 リンク · 実戦 12 事例 · 必須 60 選 · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 不動産所有と権利(p5〜p10) · PART 2 土地利用規制·環境法(p11〜p16) · PART 3 鑑定評価·市場分析(p17〜p22、無料プレビュー終了は p18) · PART 4 融資·モーゲージ(p23〜p28)",
      "PART 5 代理·公正住宅法(p29〜p35) · PART 6 開示(p36〜p39) · PART 7 契約·賃貸借(p40〜p46) · PART 8 権利移転·クロージング(p47〜p53) · PART 9 不動産数学(p54〜p60) · PART 10 不動産実務·12 事例(p61〜p68)",
      "PART 11 必須 60 選(C01〜C60、p69〜p78) · PART 12 実戦 100 問(Q01〜Q100、p79〜p88) · PART 13 解説 100(A01〜A100、p89〜p93) · 付録 A〜G(p94〜p99：核心法令·数字 50 · 公式 40 · 比較カード 20 · 罠 50 · 16週チェックリスト · 用語 60)",
-     "ウェブリーダー — korenart.kr/read/us-realtor-en · 先頭20%無料 · スワイプ·矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ·矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 360 頁 (100 畫面) — 圖解 303 張 · 儲存型檢核表 99 盒(605 項) · 表 96 個 · 計算卡 37 張 · 比較卡 20 張 · 重點卡 100 張 · 完整目錄 100 連結 · 實戰 12 案例 · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G",
      "PART 1 產權所有與權利(p5~p10) · PART 2 土地利用規制·環境法(p11~p16) · PART 3 估價·市場分析(p17~p22，免費試閱結束於 p18) · PART 4 融資·房貸(p23~p28)",
      "PART 5 代理·公平住宅法(p29~p35) · PART 6 揭露(p36~p39) · PART 7 契約·租賃(p40~p46) · PART 8 所有權移轉·交屋(p47~p53) · PART 9 房地產數學(p54~p60) · PART 10 房地產實務·12 案例(p61~p68)",
      "PART 11 核心 60 選(C01~C60，p69~p78) · PART 12 實戰 100 題(Q01~Q100，p79~p88) · PART 13 解析 100(A01~A100，p89~p93) · 附錄 A~G(p94~p99：核心法令·數字 50 · 公式 40 · 比較卡 20 · 陷阱 50 · 16 週檢核表 · 術語 60)",
-     "網頁閱讀器 — korenart.kr/read/us-realtor-en · 前20%免費試閱 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費試閱 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -29587,28 +29587,28 @@ window.STORE = {
      "PART 1 労働基準法(p6〜p14, 9화면) · PART 2 労働安全衛生法(p15〜p18, 4화면, 무료 미리보기 끝 p18) · PART 3 労災保険法(p19〜p24, 6화면) · PART 4 雇用保険法(p25〜p30, 6화면) · PART 5 労働保険徴収法(p31〜p34, 4화면)",
      "PART 6 労働一般常識(p35〜p37, 3화면) · PART 7 健康保険法(p38〜p44, 7화면) · PART 8 国民年金法(p45〜p50, 6화면) · PART 9 厚生年金保険法(p51〜p57, 7화면) · PART 10 社会保険一般常識(p58〜p60, 3화면) · 選択式·事例問題12類型(p61〜p66) · 直前総整理(p67〜p68)",
      "条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88, 4択①〜④ 정답 각25문) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99: 届出期限·時効·数字50 · 給付率·支給要件40 · 比較カード20 · ひっかけ罠50 · 試験直前10分 · 16週間チェックリスト · 社会保険労務用語60)",
-     "웹 리더 — korenart.kr/read/sharoushi-jp · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 150 pages (100 screens) — 331 SVG figures · 99 saved checklists (516 items) · 88 tables · 33 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 core statutory provisions · 100 practice questions · 100 explanations · Appendices A–G",
      "Part 1 Labor Standards Act (p6–p14, 9 screens) · Part 2 Industrial Safety and Health Act (p15–p18, 4 screens, free preview ends at p18) · Part 3 Workers' Compensation Insurance Act (p19–p24, 6 screens) · Part 4 Employment Insurance Act (p25–p30, 6 screens) · Part 5 Labor Insurance Collection Act (p31–p34, 4 screens)",
      "Part 6 Labor General Knowledge (p35–p37, 3 screens) · Part 7 Health Insurance Act (p38–p44, 7 screens) · Part 8 National Pension Act (p45–p50, 6 screens) · Part 9 Employees' Pension Insurance Act (p51–p57, 7 screens) · Part 10 Social Insurance General Knowledge (p58–p60, 3 screens) · 12 selection & case question types (p61–p66) · Final summary (p67–p68)",
      "60 core statutory provisions (C01–C60, p69–p78) · 100 practice questions (Q01–Q100, p79–p88, 4 choices ①–④, 25 each) · 100 explanations (A01–A100, p89–p93) · Appendices A–G (p94–p99: filing deadlines, prescription & figures 50 · benefit rates & requirements 40 · 20 comparison cards · 50 traps · final 10 minutes · 16-week checklist · 60 labor & social insurance terms)",
-     "Web reader — korenart.kr/read/sharoushi-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 150 ページ (100 画面) — 図解331点 · 保存チェックリスト99ボックス(516項目) · 表88点 · 計算カード33枚 · 比較カード20枚 · 要点カード100点 · 全体目次100リンク · 条文核心60選 · 実戦模擬100問 · 詳細解説100 · 付録A〜G",
      "PART 1 労働基準法（p6〜p14・9画面）· PART 2 労働安全衛生法（p15〜p18・4画面、無料プレビュー終了はp18）· PART 3 労災保険法（p19〜p24・6画面）· PART 4 雇用保険法（p25〜p30・6画面）· PART 5 労働保険徴収法（p31〜p34・4画面）",
      "PART 6 労働一般常識（p35〜p37・3画面）· PART 7 健康保険法（p38〜p44・7画面）· PART 8 国民年金法（p45〜p50・6画面）· PART 9 厚生年金保険法（p51〜p57・7画面）· PART 10 社会保険一般常識（p58〜p60・3画面）· 選択式・事例問題12類型（p61〜p66）· 直前総整理（p67〜p68）",
      "条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88, 4択①〜④ 正解各25問) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99: 届出期限・時効・数字50 · 給付率・支給要件40 · 比較カード20 · ひっかけ罠50 · 試験直前10分 · 16週間チェックリスト · 社会保険労務用語60)",
-     "ウェブリーダー — korenart.kr/read/sharoushi-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 150 頁 (100 畫面) — 圖解 331 點 · 儲存型檢核表 99 盒（516 項）· 表 88 點 · 計算卡 33 張 · 比較卡 20 張 · 要點卡 100 張 · 完整目錄 100 連結 · 條文核心 60 選 · 實戰模擬 100 問 · 詳細解說 100 · 附錄 A〜G",
      "PART 1 労働基準法（p6~p14·9 畫面）· PART 2 労働安全衛生法（p15~p18·4 畫面，免費試閱結束於 p18）· PART 3 労災保険法（p19~p24·6 畫面）· PART 4 雇用保険法（p25~p30·6 畫面）· PART 5 労働保険徴収法（p31~p34·4 畫面）",
      "PART 6 労働一般常識（p35~p37·3 畫面）· PART 7 健康保険法（p38~p44·7 畫面）· PART 8 国民年金法（p45~p50·6 畫面）· PART 9 厚生年金保険法（p51~p57·7 畫面）· PART 10 社会保険一般常識（p58~p60·3 畫面）· 選擇式·案例題 12 類型（p61~p66）· 直前總整理（p67~p68）",
      "條文核心 60 選(C01~C60, p69~p78) · 實戰模擬 100 問(Q01~Q100, p79~p88, 4 選 ①〜④ 各 25 題) · 詳細解說(A01~A100, p89~p93) · 附錄 A〜G(p94~p99: 屆出期限·時效·數字 50 · 給付率·支給要件 40 · 比較卡 20 · 陷阱 50 · 考前 10 分鐘 · 16 週檢核表 · 社會保險勞務用語 60)",
-     "網頁閱讀器 — korenart.kr/read/sharoushi-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -29796,28 +29796,28 @@ window.STORE = {
      "PART 1 會計學概要(p5~p18) — 회계순환·현금과 채권·재고·유형자산·부채·자본·수익인식·재무비율·현금흐름표·원가관리회계 (무료 미리보기 끝 p18)",
      "PART 2 稅務相關法規概要(p19~p32) — 稅捐稽徵法·所得稅法·營業稅法·遺產及贈與稅法·기타 세목 · PART 3 租稅申報實務(p33~p46) — 401 신고·원천징수·종합소득세·법인세 결산신고·미배분이익·부동산합일 2.0·유산증여세 신고",
      "PART 4 記帳相關法規概要(p47~p58) — 記帳士法·商業會計法·商業會計處理準則·公司法·상업등기법·행정절차법·직업윤리 · PART 5 申報計算綜合實戰 12題型(p59~p68) · PART 6 考前核心條文數字 60選(C01~C60, p69~p78) · PART 7 實戰模擬 100題(Q01~Q100, p79~p88) · PART 8 詳解(A01~A100, p89~p93)",
-     "부록 A~G(p94~p99: 중요 세율·한도 50 · 법규 벌칙·기한 40 · 비교 카드 20 · 함정 50 · 시험 10분 전 · 16주 독서목록 · 회계세무 용어 60) · 웹 리더 — korenart.kr/read/bookkeeper-zh · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "부록 A~G(p94~p99: 중요 세율·한도 50 · 법규 벌칙·기한 40 · 비교 카드 20 · 함정 50 · 시험 10분 전 · 16주 독서목록 · 회계세무 용어 60) · 웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 352 pages (100 screens) — 303 SVG figures · 99 saved checklists (506 items) · 72 tables · 39 calculation examples · 20 comparison cards · 100 key cards · 100-link contents · 60 core provisions & figures (C01–C60) · 100 practice questions with 100 explanations · Appendices A–G",
      "Part 1 Accounting Principles (p5–p18) — accounting cycle · cash & receivables · inventories · PP&E · intangibles & liabilities · equity · revenue recognition · financial ratios · cash flow statement · cost & management accounting (free preview ends at p18)",
      "Part 2 Tax Laws (p19–p32) — Tax Collection Act · Income Tax Act · Business Tax Act · Estate and Gift Tax Act · other taxes · Part 3 Tax Return Practice (p33–p46) — 401 filing · withholding · individual and corporate income tax returns · undistributed earnings · house & land transaction tax 2.0 · estate and gift tax returns",
      "Part 4 Bookkeeping Regulations (p47–p58) — Bookkeeper Act · Business Accounting Act · Regulations on Business Accounting · Company Act · Business Registration Act · Administrative Procedure Act · professional ethics · Part 5 12 comprehensive filing & calculation question types (p59–p68) · Part 6 60 core provisions & figures (C01–C60, p69–p78) · Part 7 100-question practice exam (Q01–Q100, p79–p88) · Part 8 100 explanations (A01–A100, p89–p93)",
-     "Appendices A–G (p94–p99: 50 tax rates & limits · 40 penalties & deadlines · 20 comparison cards · 50 exam traps · final 10 minutes · 16-week study list · 60 accounting & tax terms) · Web reader — korenart.kr/read/bookkeeper-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Appendices A–G (p94–p99: 50 tax rates & limits · 40 penalties & deadlines · 20 comparison cards · 50 exam traps · final 10 minutes · 16-week study list · 60 accounting & tax terms) · Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 352 ページ (100 画面) — 図表 303 点 · 保存チェックリスト 99 ボックス(506 項目) · 表 72 点 · 計算例 39 点 · 比較カード 20 枚 · 要点カード 100 点 · 全体目次 100 リンク · 試験前核心条文数字 60 選（C01〜C60）· 実戦模擬 100 題＋解説 100 · 付録 A〜G",
      "PART 1 會計學概要（p5〜p18）— 会計循環・現金と債権・棚卸資産・有形固定資産・負債・資本・収益認識・財務比率・キャッシュフロー計算書・原価管理会計（無料プレビュー終了は p18）",
      "PART 2 稅務相關法規概要（p19〜p32）— 稅捐稽徵法・所得稅法・營業稅法・遺產及贈與稅法・その他税目 · PART 3 租稅申報實務（p33〜p46）— 401 申告・源泉徴収・総合所得税・法人所得税確定申告・未分配利益・不動産合一 2.0・遺産贈与税申告",
      "PART 4 記帳相關法規概要（p47〜p58）— 記帳士法・商業會計法・商業會計處理準則・公司法・商業登記法・行政手続法・職業倫理 · PART 5 申報計算 綜合実戦 12 題型（p59〜p68）· PART 6 試験前核心条文数字 60 選（C01〜C60, p69〜p78）· PART 7 実戦模擬 100 題（Q01〜Q100, p79〜p88）· PART 8 解説（A01〜A100, p89〜p93）",
-     "付録 A〜G（p94〜p99：重要税率と限度額 50 · 法規罰則と期限 40 · 比較カード 20 · 国家試験の罠 50 · 試験直前 10 分 · 16 週読書リスト · 会計税務用語 60）· ウェブリーダー — korenart.kr/read/bookkeeper-zh · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "付録 A〜G（p94〜p99：重要税率と限度額 50 · 法規罰則と期限 40 · 比較カード 20 · 国家試験の罠 50 · 試験直前 10 分 · 16 週読書リスト · 会計税務用語 60）· ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 352 頁 (100 畫面) — 圖表 303 張 · 儲存型檢核表 99 盒(506 項) · 表格 72 個 · 計算例 39 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前核心條文數字 60 選（C01–C60）· 實戰模擬 100 題＋100 題詳解 · 附錄 A~G",
      "PART 1 會計學概要（p5~p18）— 財務報導架構與借貸法則 · 會計循環 · 現金與應收款項 · 存貨 · 不動產廠房及設備 · 無形資產與負債 · 權益 · 收入認列 · 財務比率 · 現金流量表 · 管理會計與成本會計（免費試閱結束於 p18）",
      "PART 2 稅務相關法規概要（p19~p32）— 稅捐稽徵法 · 所得稅法 · 營業稅法 · 遺產及贈與稅法 · 其他稅目與租稅優惠 · PART 3 租稅申報實務（p33~p46）— 401 申報 · 403/404 · 扣繳 · 綜所稅結算 · 營所稅結算 · 未分配盈餘 · 房地合一 2.0 · 遺贈稅申報",
      "PART 4 記帳相關法規概要（p47~p58）— 記帳士法 · 商業會計法 · 商業會計處理準則 · 公司法 · 商業登記法 · 行政程序法 · 職業倫理 · PART 5 申報計算綜合實戰 12 題型（p59~p68）· PART 6 考前核心條文數字 60 選（C01~C60，p69~p78）· PART 7 實戰模擬 100 題（Q01~Q100，p79~p88）· PART 8 詳解（A01~A100，p89~p93）",
-     "附錄 A–G（p94~p99：重要稅率與限額 50 · 法規罰則與期限 40 · 比較卡 20 · 國考陷阱 50 · 考前 10 分鐘 · 16 週讀書清單 · 會計稅務專業術語 60）· 網頁閱讀器 — korenart.kr/read/bookkeeper-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "附錄 A–G（p94~p99：重要稅率與限額 50 · 法規罰則與期限 40 · 比較卡 20 · 國考陷阱 50 · 考前 10 分鐘 · 16 週讀書清單 · 會計稅務專業術語 60）· 網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -30005,28 +30005,28 @@ window.STORE = {
      "PART 1 컴퓨터 일반(p5~p18, 14화면) — 컴퓨터 시스템·CPU와 기억장치·운영체제·Windows 11과 파일 관리·네트워크와 인터넷·정보보안·최신 정보통신기술·AI 기초 활용과 AI 윤리·멀티미디어·계산 정리·총정리 (무료 미리보기 끝 p18)",
      "PART 2 스프레드시트 일반(p19~p35, 17화면) — 셀 서식·참조·함수·찾기 참조·배열수식·날짜와 재무 함수·고급 필터·정렬과 부분합·조건부 서식·차트·피벗 테이블·매크로/VBA · PART 3 데이터베이스 일반(p36~p50, 15화면) — DB 기초·ER 모델·키·정규화·Access 개체·쿼리·SQL·JOIN·트랜잭션",
      "PART 4 실기 엑셀·액세스 작업형 12유형(p51~p68, 18화면) · PART 5 직전 핵심 60선(C01~C60, p69~p78) · PART 6 실전 모의 100문항(Q01~Q100, p79~p88, 4지선다 ①~④) · PART 7 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/cert-comskill-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 430 pages (100 screens) — 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 42 calculation cards · 30 comparison cards · 100 key cards · 16-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "Part 1 Computer General (p5–p18, 14 screens) — computer systems · CPU & memory · operating systems · Windows 11 & file management · networks & the Internet · information security · latest ICT · AI basics & AI ethics · multimedia · calculation review (free preview ends at p18)",
      "Part 2 Spreadsheet General (p19–p35, 17 screens) — cell formats · references · functions · lookup · array formulas · date & financial functions · advanced filter · sort & subtotal · conditional formatting · charts · pivot tables · macros/VBA · Part 3 Database General (p36–p50, 15 screens) — DB basics · ER model · keys · normalization · Access objects · queries · SQL · JOIN · transactions",
      "Part 4 12 practical Excel & Access task types (p51–p68, 18 screens) · Part 5 60 must-knows (C01–C60, p69–p78) · Part 6 100 practice questions (Q01–Q100, p79–p88) · Part 7 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final review (p99)",
-     "Web reader — korenart.kr/read/cert-comskill-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 430 ページ (100 画面) — 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 42 枚 · 比較カード 30 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問＋詳細解説 100 · 付録 A〜G",
      "PART 1 コンピュータ一般（p5〜p18・14画面）— コンピュータシステム・CPUと記憶装置・OS・Windows 11とファイル管理・ネットワークとインターネット・情報セキュリティ・最新ICT・AI 基礎活用とAI 倫理・マルチメディア・計算整理（無料プレビュー終了は p18）",
      "PART 2 スプレッドシート一般（p19〜p35・17画面）— セル書式・参照・関数・検索参照・配列数式・日付と財務関数・高級フィルター・並べ替えと集計・条件付き書式・グラフ・ピボットテーブル・マクロ/VBA · PART 3 データベース一般（p36〜p50・15画面）— DB 基礎・ER モデル・キー・正規化・Access オブジェクト・クエリ・SQL・JOIN・トランザクション",
      "PART 4 実技 エクセル・アクセス作業型 12 類型（p51〜p68・18画面）· PART 5 直前核心 60 選(C01〜C60, p69〜p78) · PART 6 実戦模擬 100 問(Q01〜Q100, p79〜p88) · PART 7 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/cert-comskill-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 430 頁 (100 畫面) — 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 42 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 電腦一般（p5~p18·14 畫面）— 電腦系統・CPU 與記憶體・作業系統・Windows 11 與檔案管理・網路與網際網路・資訊安全・最新 ICT・AI 基礎活用與 AI 倫理・多媒體・計算整理（免費試閱結束於 p18）",
      "PART 2 試算表一般（p19~p35·17 畫面）— 儲存格格式・參照・函數・查找參照・陣列公式・日期與財務函數・進階篩選・排序與小計・條件式格式・圖表・樞紐分析表・巨集/VBA · PART 3 資料庫一般（p36~p50·15 畫面）— DB 基礎・ER 模型・鍵・正規化・Access 物件・查詢・SQL・JOIN・交易",
      "PART 4 實技 Excel・Access 作業型 12 題型（p51~p68·18 畫面）· PART 5 考前核心 60 選(C01~C60, p69~p78) · PART 6 實戰模擬 100 題(Q01~Q100, p79~p88) · PART 7 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/cert-comskill-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -30222,28 +30222,28 @@ window.STORE = {
      "PART 1 개념체계·재무제표(p4~p9) · PART 2 현금·매출채권·재고(p10~p18, 무료 미리보기 끝 p18) · PART 3 PP&E·무형자산·손상(p19~p24) · PART 4 투자·지분법·연결(p25~p32, CAR IN BIG) · PART 5 부채·사채·우발부채(p33~p38)",
      "PART 6 리스 ASC 842(p39~p43) · PART 7 법인세 ASC 740과 자본/EPS ASC 260(p44~p50) · PART 8 수익인식 ASC 606(p51~p55) · PART 9 정부회계 GASB와 비영리 ASC 958(p56~p62) · PART 10 TBS 마스터리 12사례(p63~p68)",
      "PART 11 핵심 60선(C01~C60, p69~p78) · PART 12 실전 100문항(Q01~Q100, p79~p88, A~D 4지선다 각 25문항 균형) · PART 13 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p99) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/cpa-far-en · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 442 pages (100 screens) — 303 SVG figures · 88 tables · 99 saved checklists (604 items) · 92 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 12 TBS cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "Part 1 Conceptual Framework & Financial Statements (p4–p9) · Part 2 Cash, Receivables & Inventory (p10–p18, free preview ends at p18) · Part 3 PP&E, Intangibles & Impairment (p19–p24) · Part 4 Investments, Equity Method & Consolidations (p25–p32, CAR IN BIG) · Part 5 Liabilities, Bonds & Contingencies (p33–p38)",
      "Part 6 Leases — ASC 842 (p39–p43) · Part 7 Income Taxes (ASC 740) & Stockholders’ Equity / EPS (ASC 260) (p44–p50) · Part 8 Revenue Recognition — ASC 606 (p51–p55) · Part 9 Governmental Accounting (GASB) & Not-for-Profit (ASC 958) (p56–p62) · Part 10 TBS Mastery — 12 Cases (p63–p68)",
      "Part 11 60 Must-Knows (C01–C60, p69–p78) · Part 12 Practice Exam 100 Questions (Q01–Q100, p79–p88, four options A–D, 25 each) · Part 13 Answer Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99) · Final Review (p99)",
-     "Web reader — korenart.kr/read/cpa-far-en · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 442 ページ (100 画面) — 図解 303 点 · 表 88 点 · 保存チェックリスト 99 個(604 項目) · 計算カード 92 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 全体目次 100 リンク · TBS 12 事例 · 核心 60 選(C01〜C60) · 実戦 100 問＋解説 100 · 付録 A〜G",
      "PART 1 概念フレームワーク・財務諸表（p4〜p9）· PART 2 現金・売上債権・棚卸資産（p10〜p18、無料プレビュー終了は p18）· PART 3 有形固定資産・無形資産・減損（p19〜p24）· PART 4 投資・持分法・連結（p25〜p32、CAR IN BIG）· PART 5 負債・社債・偶発債務（p33〜p38）",
      "PART 6 リース ASC 842（p39〜p43）· PART 7 法人税 ASC 740 と資本・EPS ASC 260（p44〜p50）· PART 8 収益認識 ASC 606（p51〜p55）· PART 9 政府会計 GASB・非営利 ASC 958（p56〜p62）· PART 10 TBS マスタリー 12 事例（p63〜p68）",
      "PART 11 核心 60 選(C01〜C60, p69〜p78) · PART 12 実戦 100 問(Q01〜Q100, p79〜p88) · PART 13 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p99) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/cpa-far-en · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 442 頁 (100 畫面) — 圖解 303 張 · 表 88 個 · 儲存型檢核表 99 個(604 項) · 計算卡 92 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 100 連結 · TBS 12 案例 · 核心 60 選(C01~C60) · 實戰 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 概念架構・財務報表（p4~p9）· PART 2 現金・應收帳款・存貨（p10~p18，免費試閱結束於 p18）· PART 3 不動產廠房設備・無形資產・減損（p19~p24）· PART 4 投資・權益法・合併（p25~p32，CAR IN BIG）· PART 5 負債・公司債・或有負債（p33~p38）",
      "PART 6 租賃 ASC 842（p39~p43）· PART 7 所得稅 ASC 740 與權益・EPS ASC 260（p44~p50）· PART 8 收入認列 ASC 606（p51~p55）· PART 9 政府會計 GASB・非營利 ASC 958（p56~p62）· PART 10 TBS 精通 12 案例（p63~p68）",
      "PART 11 核心 60 選(C01~C60, p69~p78) · PART 12 實戰 100 題(Q01~Q100, p79~p88) · PART 13 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p99) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/cpa-far-en · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -30443,28 +30443,28 @@ window.STORE = {
      "PART 1 선사·고조선·여러 나라(p5~p8) · PART 1 삼국·남북국(p9~p18, 무료 미리보기 끝 p18) · PART 2 고려(p19~p32) · PART 3 조선(p33~p48)",
      "PART 4 개항기(p49~p54) · PART 5 일제강점기(p55~p60) · PART 6 현대사(p61~p65) · PART 7 문화유산·유네스코 세계유산·지역사와 사료·유물 판독 12유형(p66~p68)",
      "PART 8 직전 핵심 60선(C01~C60, p69~p78) · PART 9 실전 모의 100문항(Q01~Q100, p79~p88, 5지선다 ①~⑤ 각 20문항) · PART 10 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/cert-khistory-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 370 pages (100 screens) — 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 24 calculation cards · 30 comparison cards · 100 key cards · 16-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "Part 1 Prehistoric·Gojoseon·Early States (p5–p8) · Part 1 Three Kingdoms·North-South States (p9–p18, free preview ends at p18) · Part 2 Goryeo (p19–p32) · Part 3 Joseon (p33–p48)",
      "Part 4 Opening Era (p49–p54) · Part 5 Japanese Colonial Period (p55–p60) · Part 6 Modern History (p61–p65) · Part 7 Cultural Heritage·UNESCO World Heritage·Regional History and Source & Artifact Reading 12 Types (p66–p68)",
      "Part 8 60 Must-Knows (C01–C60, p69–p78) · Part 9 100 Practice Questions (Q01–Q100, p79–p88, five options ①–⑤, 20 each) · Part 10 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/cert-khistory-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 370 ページ (100 画面) — 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 24 枚 · 比較カード 30 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問＋詳細解説 100 · 付録 A〜G",
      "PART 1 先史・古朝鮮・諸国（p5〜p8）· PART 1 三国・南北国（p9〜p18、無料プレビュー終了は p18）· PART 2 高麗（p19〜p32）· PART 3 朝鮮（p33〜p48）",
      "PART 4 開港期（p49〜p54）· PART 5 日帝強占期（p55〜p60）· PART 6 現代史（p61〜p65）· PART 7 文化遺産・ユネスコ世界遺産・地域史と史料・遺物の読解 12 類型（p66〜p68）",
      "PART 8 直前核心 60 選(C01〜C60, p69〜p78) · PART 9 実戦模擬 100 問(Q01〜Q100, p79〜p88) · PART 10 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/cert-khistory-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 370 頁 (100 畫面) — 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 24 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 史前・古朝鮮・諸國（p5~p8）· PART 1 三國・南北國（p9~p18，免費試閱結束於 p18）· PART 2 高麗（p19~p32）· PART 3 朝鮮（p33~p48）",
      "PART 4 開港期（p49~p54）· PART 5 日帝強占期（p55~p60）· PART 6 現代史（p61~p65）· PART 7 文化遺產・聯合國教科文組織世界遺產・地域史與史料・遺物判讀 12 類型（p66~p68）",
      "PART 8 考前核心 60 選(C01~C60, p69~p78) · PART 9 實戰模擬 100 題(Q01~Q100, p79~p88) · PART 10 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/cert-khistory-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -30662,28 +30662,28 @@ window.STORE = {
      "PART 1 行政法概要與救濟體系(p5~p22, 무료 미리보기 끝 p18) · PART 2 行政學(p23~p37) · PART 3 政治學與政府體制(p38~p49)",
      "PART 4 公共政策與治理(p50~p58) · PART 5 申論題解題與實例 12 題型(p59~p68)",
      "PART 6 考前核心條文與理論 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88, 4지선다 ①~④ 각 25題) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "웹 리더 — korenart.kr/read/tw-civil-admin-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 382 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (516 items) · 41 calculation examples · 20 comparison cards · 100 key cards · 16-link contents · 60 must-know provisions and theories (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "Part 1 Administrative Law and Remedies (p5–p22, free preview ends at p18) · Part 2 Public Administration (p23–p37) · Part 3 Political Science and Government Systems (p38–p49)",
      "Part 4 Public Policy and Governance (p50–p58) · Part 5 Essay Questions and 12 Question Types (p59–p68)",
      "Part 6 60 Must-Know Provisions and Theories (C01–C60, p69–p78) · Part 7 100 Practice Questions (Q01–Q100, p79–p88, four options ①–④, 25 each) · Part 8 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/tw-civil-admin-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 382 ページ (100 画面) — 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 計算例 41 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心条文・理論 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100 · 付録 A〜G",
      "PART 1 行政法概要と救済体系（p5〜p22、無料プレビュー終了は p18）· PART 2 行政学（p23〜p37）· PART 3 政治学と政府体制（p38〜p49）",
      "PART 4 公共政策と治理（p50〜p58）· PART 5 申論題の解法と実例 12 類型（p59〜p68）",
      "PART 6 直前核心条文・理論 60 選(C01〜C60, p69〜p78) · PART 7 実戦模擬 100 題(Q01〜Q100, p79〜p88) · PART 8 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/tw-civil-admin-zh · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 382 頁 (100 畫面) — 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 41 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心條文與理論 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
      "PART 1 行政法概要與救濟體系（p5~p22，免費試閱結束於 p18）· PART 2 行政學（p23~p37）· PART 3 政治學與政府體制（p38~p49）",
      "PART 4 公共政策與治理（p50~p58）· PART 5 申論題解題與實例 12 題型（p59~p68）",
      "PART 6 考前核心條文與理論 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/tw-civil-admin-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -30888,28 +30888,28 @@ window.STORE = {
      "PART 1 Mobile Devices(Core 1·13%, p5~p8) · PART 2 Networking(Core 1·23%, p9~p18) · PART 3 Hardware(Core 1·25%, p19~p26) · PART 4 Virtualization & Cloud(Core 1·11%, p27~p30) · PART 5 Hardware & Network Troubleshooting(Core 1·28%, p31~p39)",
      "PART 6 Operating Systems(Core 2·28%, p40~p49) · PART 7 Security(Core 2·28%, p50~p57) · PART 8 Software Troubleshooting(Core 2·23%, p58~p61) · PART 9 Operational Procedures & Scripting(Core 2·21%, p62~p65)",
      "PART 10 PBQ Lab 12사례(p66~p68) + PART 11 핵심 60선(C01~C60, p69~p78) + PART 12 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/comptia-aplus-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 402 pages (100 screens) — 327 SVG figures · 101 saved checklists (612 items) · 88 tables · 26 calculation cards · 20 comparison cards · 100 key cards · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Mobile Devices (Core 1 · 13%, p5–p8) · PART 2 Networking (Core 1 · 23%, p9–p18) · PART 3 Hardware (Core 1 · 25%, p19–p26) · PART 4 Virtualization & Cloud (Core 1 · 11%, p27–p30) · PART 5 Hardware & Network Troubleshooting (Core 1 · 28%, p31–p39)",
      "PART 6 Operating Systems (Core 2 · 28%, p40–p49) · PART 7 Security (Core 2 · 28%, p50–p57) · PART 8 Software Troubleshooting (Core 2 · 23%, p58–p61) · PART 9 Operational Procedures & Scripting (Core 2 · 21%, p62–p65)",
      "PART 10 PBQ Lab — 12 Cases (p66–p68) · PART 11 60 Must-Knows (C01–C60, p69–p78) · PART 12 Practice Exam 100 Questions (Q01–Q100, p79–p88) + 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/comptia-aplus-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 402 ページ (100 画面) — 図解 327 点 · 保存チェックリスト 101 個(612 項目) · 表 88 点 · 計算カード 26 枚 · 比較カード 20 枚 · 要点カード 100 枚 · PBQ 12 事例 · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 Mobile Devices (Core 1·13%, p5〜p8) · PART 2 Networking (Core 1·23%, p9〜p18) · PART 3 Hardware (Core 1·25%, p19〜p26) · PART 4 Virtualization & Cloud (Core 1·11%, p27〜p30) · PART 5 Hardware & Network Troubleshooting (Core 1·28%, p31〜p39)",
      "PART 6 Operating Systems (Core 2·28%, p40〜p49) · PART 7 Security (Core 2·28%, p50〜p57) · PART 8 Software Troubleshooting (Core 2·23%, p58〜p61) · PART 9 Operational Procedures & Scripting (Core 2·21%, p62〜p65)",
      "PART 10 PBQ Lab 12 事例 (p66〜p68) · PART 11 核心 60 選 (C01〜C60, p69〜p78) · PART 12 実戦 100 問 (Q01〜Q100, p79〜p88)＋解説 100 (A01〜A100, p89〜p93) · 付録 A〜G (p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/comptia-aplus-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 402 頁 (100 畫面) — 圖解 327 張 · 儲存型檢核表 101 個(612 項) · 表 88 個 · 計算卡 26 張 · 比較卡 20 張 · 核心卡 100 張 · PBQ 12 案例 · 核心 60 選(C01~C60) · 實戰 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 Mobile Devices (Core 1·13%, p5~p8) · PART 2 Networking (Core 1·23%, p9~p18) · PART 3 Hardware (Core 1·25%, p19~p26) · PART 4 Virtualization & Cloud (Core 1·11%, p27~p30) · PART 5 Hardware & Network Troubleshooting (Core 1·28%, p31~p39)",
      "PART 6 Operating Systems (Core 2·28%, p40~p49) · PART 7 Security (Core 2·28%, p50~p57) · PART 8 Software Troubleshooting (Core 2·23%, p58~p61) · PART 9 Operational Procedures & Scripting (Core 2·21%, p62~p65)",
      "PART 10 PBQ Lab 12 案例 (p66~p68) · PART 11 核心 60 選 (C01~C60, p69~p78) · PART 12 實戰 100 題 (Q01~Q100, p79~p88)＋詳解 100 (A01~A100, p89~p93) · 附錄 A~G (p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/comptia-aplus-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -31115,28 +31115,28 @@ window.STORE = {
      "PART 1 직업상담학(p5~p17) · PART 2 직업심리학(p18~p30) · PART 3 직업정보론(p31~p41) · PART 4 노동시장론(p42~p51) · PART 5 노동관계법규(p52~p63)",
      "PART 6 실기 주관식 서술형 12대 핵심 유형(p64~p68, 출제기준 12개 주요항목·54개 세부항목·모의 12문제) · PART 7 직전 핵심 60선(C01~C60, p69~p78)",
      "PART 8 실전 모의 100문항(Q01~Q100, p79~p88, 4지선다 ①~④ 각 25문항, 10도메인×10문항) · PART 9 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98: 법률 기한·벌칙 50·학자별 이론 40·비교 카드 20·빈출 함정 50·16주 플랜·실기 키워드 60) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/cert-job-counselor-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 346 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 47 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Vocational Counseling (p5–p17) · PART 2 Vocational Psychology (p18–p30) · PART 3 Job Information (p31–p41) · PART 4 Labor Market (p42–p51) · PART 5 Labor Relations Law (p52–p63)",
      "PART 6 Practical Essay — 12 core types (p64–p68, 12 major items and 54 sub-items, 12 mock questions) · PART 7 60 Must-Knows (C01–C60, p69–p78)",
      "PART 8 100 Practice Questions (Q01–Q100, p79–p88, four options ①–④, 25 each) · PART 9 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/cert-job-counselor-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 346 ページ (100 画面) — 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード47枚 · 比較カード30枚 · 要点カード100枚 · 全体目次100リンク · 直前核心60選(C01〜C60) · 実戦模擬100問·詳細解説100 · 付録A〜G",
      "PART 1 職業相談学（p5〜p17）· PART 2 職業心理学（p18〜p30）· PART 3 職業情報論（p31〜p41）· PART 4 労働市場論（p42〜p51）· PART 5 労働関係法規（p52〜p63）",
      "PART 6 実技主観式12大核心類型（p64〜p68）· PART 7 直前核心60選（C01〜C60, p69〜p78）",
      "PART 8 実戦模擬100問（Q01〜Q100, p79〜p88, 4択①〜④ 各25問）· PART 9 詳細解説100（A01〜A100, p89〜p93）· 付録A〜G（p94〜p98）· 最終整理（p99）",
-     "ウェブリーダー — korenart.kr/read/cert-job-counselor-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 346 頁 (100 畫面) — 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡47張 · 比較卡30張 · 核心卡100張 · 完整目錄100連結 · 考前核心60選(C01~C60) · 實戰模擬100題·詳解100 · 附錄A~G",
      "PART 1 職業諮詢學（p5~p17）· PART 2 職業心理學（p18~p30）· PART 3 職業資訊論（p31~p41）· PART 4 勞動市場論（p42~p51）· PART 5 勞動關係法規（p52~p63）",
      "PART 6 實技主觀式12大核心類型（p64~p68）· PART 7 考前核心60選（C01~C60, p69~p78）",
      "PART 8 實戰模擬100題（Q01~Q100, p79~p88, 4選1 ①~④ 各25題）· PART 9 詳解100（A01~A100, p89~p93）· 附錄A~G（p94~p98）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/cert-job-counselor-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -31333,28 +31333,28 @@ window.STORE = {
      "PART 1 法令・諸規則(p5〜p22) · PART 2 商品業務(p23〜p36) · PART 3 経済・金融・財政の常識(p37〜p43) · PART 4 財務諸表と企業分析(p44〜p50) · PART 5 証券税制・新NISA(p51〜p55)",
      "PART 6 一種固有科目(p56〜p64: 信用取引·先物取引·オプション取引·特定店頭デリバティブ取引) · PART 7 計算・複合問題 12類型(p65〜p68)",
      "PART 8 直前重要数字・条文60選(C01〜C60, p69〜p78) · PART 9 実戦模擬100問(Q01〜Q100, p79〜p88: 法令・諸規則20·商品業務20·関連科目30·一種固有20·総合10) · PART 10 詳細解説100(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 総復習と次の一歩(p99)",
-     "ウェブリーダー — korenart.kr/read/shoken-gaimuin-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 142 pages (100 screens) — 304 SVG figures · 97 tables · 100 saved checklists (522 items) · 37 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 must-know numbers and provisions (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Laws and Regulations (p5–p22) · PART 2 Products (p23–p36) · PART 3 Economy, Finance and Public Finance (p37–p43) · PART 4 Financial Statements and Analysis (p44–p50) · PART 5 Securities Taxation and New NISA (p51–p55)",
      "PART 6 Class 1 Topics (p56–p64: margin trading, futures, options, OTC derivatives) · PART 7 Calculation and Combined Questions — 12 types (p65–p68)",
      "PART 8 60 Must-Know Numbers and Provisions (C01–C60, p69–p78) · PART 9 100 Practice Questions (Q01–Q100, p79–p88) · PART 10 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/shoken-gaimuin-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 142 ページ (100 画面) — 図解 304点 · 表 97点 · 保存チェックリスト 100箱（522項目）· 計算カード 37枚 · 比較カード 20枚 · 要点カード 100点 · 全体目次 100リンク · 直前重要数字・条文60選（C01〜C60）· 実戦模擬100問（Q01〜Q100、4択①〜④ 正解各25問）· 詳細解説（A01〜A100）· 付録 A〜G",
      "PART 1 法令・諸規則（p5〜p22）· PART 2 商品業務（p23〜p36）· PART 3 経済・金融・財政の常識（p37〜p43）· PART 4 財務諸表と企業分析（p44〜p50）· PART 5 証券税制・新NISA（p51〜p55）",
      "PART 6 一種固有科目（p56〜p64：信用取引・先物取引・オプション取引・特定店頭デリバティブ取引）· PART 7 計算・複合問題 12類型（p65〜p68）",
      "PART 8 直前重要数字・条文60選（C01〜C60, p69〜p78）· PART 9 実戦模擬100問（Q01〜Q100, p79〜p88：法令・諸規則20·商品業務20·関連科目30·一種固有20·総合10）· PART 10 詳細解説100（A01〜A100, p89〜p93）· 付録 A〜G（p94〜p98）· 総復習と次の一歩（p99）",
-     "ウェブリーダー — korenart.kr/read/shoken-gaimuin-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 142 頁 (100 畫面) — 圖解 304 張 · 表 97 個 · 儲存型檢核表 100 盒（522 項）· 計算卡 37 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前重要數字·條文 60 選（C01~C60）· 實戰模擬 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 法令·諸規則（p5~p22）· PART 2 商品業務（p23~p36）· PART 3 經濟·金融·財政常識（p37~p43）· PART 4 財務報表與企業分析（p44~p50）· PART 5 證券稅制·新NISA（p51~p55）",
      "PART 6 一種固有科目（p56~p64：信用交易·期貨·選擇權·店頭衍生性商品）· PART 7 計算·複合問題 12 類型（p65~p68）",
      "PART 8 考前重要數字·條文 60 選（C01~C60, p69~p78）· PART 9 實戰模擬 100 題（Q01~Q100, p79~p88）· PART 10 詳解 100（A01~A100, p89~p93）· 附錄 A~G（p94~p98）· 總複習與下一步（p99）",
-     "網頁閱讀器 — korenart.kr/read/shoken-gaimuin-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -31555,28 +31555,28 @@ window.STORE = {
      "PART 1 민법(p5~p18) · PART 2 회계원리(p19~p32) · PART 3 공동주택시설개론(p33~p46) · PART 4 주택관리관계법규(p47~p57) · PART 5 공동주택관리실무(p58~p65)",
      "PART 6 2차 주관식·계산 12대 핵심 유형(p66~p68) · PART 7 직전 핵심 60선(C01~C60, p69~p78)",
      "PART 8 실전 모의 100문항(Q01~Q100, p79~p88, 5지선다 ①~⑤ 각 20문항, 10개 영역×10문항) · PART 9 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98: 하자담보·장기수선·의결정족수 숫자 50·회계 공식 40·비교 카드 20·빈출 함정 50·16주 체크리스트·실무 키워드 60) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/housing-manager-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 392 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 67 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Civil Law (p5–p18) · PART 2 Accounting Principles (p19–p32) · PART 3 Apartment Facilities (p33–p46) · PART 4 Housing Management Law (p47–p57) · PART 5 Apartment Management Practice (p58–p65)",
      "PART 6 Written & calculation — 12 core types (p66–p68) · PART 7 60 Must-Knows (C01–C60, p69–p78)",
      "PART 8 100 Practice Questions (Q01–Q100, p79–p88, five options ①–⑤, 20 each) · PART 9 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/housing-manager-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 392 ページ (100 画面) — 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード67枚 · 比較カード30枚 · 要点カード100枚 · 全体目次100リンク · 直前核心60選(C01〜C60) · 実戦模擬100問·詳細解説100 · 付録A〜G",
      "PART 1 民法（p5〜p18）· PART 2 会計原理（p19〜p32）· PART 3 共同住宅施設概論（p33〜p46）· PART 4 住宅管理関係法規（p47〜p57）· PART 5 共同住宅管理実務（p58〜p65）",
      "PART 6 2次主観式・計算12大核心類型（p66〜p68）· PART 7 直前核心60選（C01〜C60, p69〜p78）",
      "PART 8 実戦模擬100問（Q01〜Q100, p79〜p88, 5択①〜⑤ 各20問）· PART 9 詳細解説100（A01〜A100, p89〜p93）· 付録A〜G（p94〜p98）· 最終整理（p99）",
-     "ウェブリーダー — korenart.kr/read/housing-manager-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 392 頁 (100 畫面) — 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡67張 · 比較卡30張 · 核心卡100張 · 完整目錄100連結 · 考前核心60選(C01~C60) · 實戰模擬100題·詳解100 · 附錄A~G",
      "PART 1 民法（p5~p18）· PART 2 會計原理（p19~p32）· PART 3 共同住宅設施概論（p33~p46）· PART 4 住宅管理關係法規（p47~p57）· PART 5 共同住宅管理實務（p58~p65）",
      "PART 6 2次主觀式·計算12大核心類型（p66~p68）· PART 7 考前核心60選（C01~C60, p69~p78）",
      "PART 8 實戰模擬100題（Q01~Q100, p79~p88, 5選1 ①~⑤ 各20題）· PART 9 詳解100（A01~A100, p89~p93）· 附錄A~G（p94~p98）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/housing-manager-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -31775,28 +31775,28 @@ window.STORE = {
      "PART 1 Ethics & Professional Standards(p5~p12) · PART 2 Quantitative Methods(p13~p18) · PART 3 Economics(p19~p24) · PART 4 Corporate Issuers(p25~p29) · PART 5 Financial Statement Analysis(p30~p39)",
      "PART 6 Equity Investments(p40~p46) · PART 7 Fixed Income(p47~p53) · PART 8 Derivatives(p54~p57) · PART 9 Alternative Investments(p58~p61) · PART 10 Portfolio Management(p62~p65)",
      "PART 11 Item-Set & Vignette Calculation Lab 12사례(p66~p68) + PART 12 핵심 60선(C01~C60, p69~p78) + PART 13 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — korenart.kr/read/cfa-l1-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 442 pages (100 screens) — 303 SVG figures · 101 saved checklists (601 items) · 85 tables · 169 calculation cards · 20 comparison cards · 100 key cards · 12 item-set cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Ethics & Professional Standards (p5–p12) · PART 2 Quantitative Methods (p13–p18) · PART 3 Economics (p19–p24) · PART 4 Corporate Issuers (p25–p29) · PART 5 Financial Statement Analysis (p30–p39)",
      "PART 6 Equity Investments (p40–p46) · PART 7 Fixed Income (p47–p53) · PART 8 Derivatives (p54–p57) · PART 9 Alternative Investments (p58–p61) · PART 10 Portfolio Management (p62–p65)",
      "PART 11 Item-Set & Vignette Calculation Lab — 12 Cases (p66–p68) · PART 12 60 Must-Knows (C01–C60, p69–p78) · PART 13 Practice Exam 100 Questions (Q01–Q100, p79–p88) + 100 rationales (A01–A100, p89–p93) · Appendices A–G (p94–p99)",
-     "Web reader — korenart.kr/read/cfa-l1-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 442 ページ (100 画面) — 図解 303 点 · 保存チェックリスト 101 個(601 項目) · 表 85 点 · 計算カード 169 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 12 Item-Set 事例 · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 Ethics & Professional Standards (p5〜p12) · PART 2 Quantitative Methods (p13〜p18) · PART 3 Economics (p19〜p24) · PART 4 Corporate Issuers (p25〜p29) · PART 5 Financial Statement Analysis (p30〜p39)",
      "PART 6 Equity Investments (p40〜p46) · PART 7 Fixed Income (p47〜p53) · PART 8 Derivatives (p54〜p57) · PART 9 Alternative Investments (p58〜p61) · PART 10 Portfolio Management (p62〜p65)",
      "PART 11 Item-Set & Vignette Calculation Lab 12 事例 (p66〜p68) · PART 12 核心 60 選 (C01〜C60, p69〜p78) · PART 13 実戦 100 問 (Q01〜Q100, p79〜p88)＋解説 100 (A01〜A100, p89〜p93) · 付録 A〜G (p94〜p99)",
-     "ウェブリーダー — korenart.kr/read/cfa-l1-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 442 頁 (100 畫面) — 圖解 303 張 · 儲存型檢核表 101 個(601 項) · 表 85 個 · 計算卡 169 張 · 比較卡 20 張 · 核心卡 100 張 · 12 個 Item-Set 案例 · 核心 60 選(C01~C60) · 實戰 100 題＋詳解 100 · 附錄 A~G",
      "PART 1 Ethics & Professional Standards (p5~p12) · PART 2 Quantitative Methods (p13~p18) · PART 3 Economics (p19~p24) · PART 4 Corporate Issuers (p25~p29) · PART 5 Financial Statement Analysis (p30~p39)",
      "PART 6 Equity Investments (p40~p46) · PART 7 Fixed Income (p47~p53) · PART 8 Derivatives (p54~p57) · PART 9 Alternative Investments (p58~p61) · PART 10 Portfolio Management (p62~p65)",
      "PART 11 Item-Set & Vignette Calculation Lab 12 案例 (p66~p68) · PART 12 核心 60 選 (C01~C60, p69~p78) · PART 13 實戰 100 題 (Q01~Q100, p79~p88)＋詳解 100 (A01~A100, p89~p93) · 附錄 A~G (p94~p99)",
-     "網頁閱讀器 — korenart.kr/read/cfa-l1-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -32006,28 +32006,28 @@ window.STORE = {
      "PART 1 觀光法規與發展觀光條例(p5~p18, 무료 미리보기 끝 p18) · PART 2 民法旅遊專節與定型化契約(p19~p28) · PART 3 領隊實務(p29~p44)",
      "PART 4 導遊實務(p45~p60) · PART 5 帶團實務情境 12 題型(p61~p68)",
      "PART 6 考前核心條文與數字 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88, 4지선다 ①~④ 각 25題) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "웹 리더 — korenart.kr/read/tour-guide-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 416 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (516 items) · 29 calculation examples · 20 comparison cards · 100 key cards · 16-link contents · 60 must-know provisions and numbers (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "Part 1 Travel Act and Tourism Regulations (p5–p18, free preview ends at p18) · Part 2 Civil Code Travel Section and Standard Contracts (p19–p28) · Part 3 Tour Manager Practice (p29–p44)",
      "Part 4 Tour Guide Practice (p45–p60) · Part 5 12 Practical Case Types (p61–p68)",
      "Part 6 60 Must-Know Provisions and Numbers (C01–C60, p69–p78) · Part 7 100 Practice Questions (Q01–Q100, p79–p88, four options ①–④, 25 each) · Part 8 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/tour-guide-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 416 ページ (100 画面) — 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 計算例 29 枚 · 比較カード 20 枚 · 要点カード 100 枚 · 全体目次 16 リンク · 直前核心条文・数字 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100 · 付録 A〜G",
      "PART 1 観光法規と発展観光条例（p5〜p18、無料プレビュー終了は p18）· PART 2 民法旅遊専節と定型化契約（p19〜p28）· PART 3 領隊実務（p29〜p44）",
      "PART 4 導遊実務（p45〜p60）· PART 5 帶團実務情境 12 類型（p61〜p68）",
      "PART 6 直前核心条文・数字 60 選(C01〜C60, p69〜p78) · PART 7 実戦模擬 100 題(Q01〜Q100, p79〜p88) · PART 8 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/tour-guide-zh · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 416 頁 (100 畫面) — 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 計算例 29 張 · 比較卡 20 張 · 核心卡 100 張 · 完整目錄 16 連結 · 考前核心條文與數字 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
      "PART 1 觀光法規與發展觀光條例（p5~p18，免費試閱結束於 p18）· PART 2 民法旅遊專節與定型化契約（p19~p28）· PART 3 領隊實務（p29~p44）",
      "PART 4 導遊實務（p45~p60）· PART 5 帶團實務情境 12 題型（p61~p68）",
      "PART 6 考前核心條文與數字 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/tour-guide-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -32235,28 +32235,28 @@ window.STORE = {
      "지난(序章) p0~p5 — 전체 목차 · 책의 구성과 학습 사이클 · 4가지 학습 플랜(16주·100일·30일·10일) · 2026년 기준 시험 제도(5지선다 35문항·2시간·응시수수료 5,300엔) · 출제 범위와 합격 기준 · 16주 학습 플랜",
      "PART 1 위험물에 관한 법령(p6~p30, 25화면) · PART 2 기초 물리학 및 화학(p31~p48, 18화면)",
      "PART 3 위험물의 성질 및 화재예방과 소화 방법(p49~p62, 14화면) · 직전 총정리(p63~p68, 6화면) · 직전 중요용어·계산 60선(C01~C60, p69~p78) · 실전 모의 100문항(Q01~Q100, p79~p88) · 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 총복습(p99)",
-     "웹 리더 — korenart.kr/read/otsu4-jp · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 138 pages (100 screens) — 319 figures · 95 tables · 100 saved checklists (511 items) · 56 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
      "Front matter p0–p5 — full contents · how the book works · four study plans (16 weeks, 100 days, 30 days, 10 days) · the 2026 exam system (35 five-choice questions, 2 hours, ¥5,300 fee) · scope and pass standard · 16-week plan",
      "PART 1 Laws on Hazardous Materials (p6–p30, 25 screens) · PART 2 Basic Physics and Chemistry (p31–p48, 18 screens)",
      "PART 3 Properties, Fire Prevention and Extinguishing (p49–p62, 14 screens) · Final review (p63–p68, 6 screens) · 60 Must-Knows (C01–C60, p69–p78) · 100 Practice Questions (Q01–Q100, p79–p88) · 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final review (p99)",
-     "Web reader — korenart.kr/read/otsu4-jp · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 138 ページ (100 画面) — 図解 319点 · 表 95点 · 保存チェックリスト 100箱(511項目) · 計算カード 56枚 · 比較カード 30枚 · 要点カード 100枚 · 全体目次 100リンク · 直前重要用語・計算60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)＋詳細解説100(A01〜A100) · 付録 A〜G",
      "序章 p0〜p5 — 全体目次 · 本書の構成と学習サイクル · 4つの学習プラン（16週間・100日・30日・10日）· 2026年時点の試験制度（五肢択一35問・2時間・受験手数料5,300円）· 出題範囲と合格基準 · 16週間学習プラン",
      "PART 1 危険物に関する法令（p6〜p30・25画面）· PART 2 基礎的な物理学及び基礎的な化学（p31〜p48・18画面）",
      "PART 3 危険物の性質並びにその火災予防及び消火の方法（p49〜p62・14画面）· 直前総整理（p63〜p68・6画面）· 直前重要用語・計算60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88) · 詳細解説(A01〜A100, p89〜p93) · 付録 A〜G(p94〜p98) · 総復習(p99)",
-     "ウェブリーダー — korenart.kr/read/otsu4-jp · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 138 頁 (100 畫面) — 圖解 319 張 · 表 95 個 · 儲存型檢核表 100 盒(511 項) · 計算卡 56 張 · 比較卡 30 張 · 核心卡 100 張 · 完整目錄 100 連結 · 直前重要用語·計算 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)＋詳解 100(A01~A100) · 附錄 A~G",
      "前言 p0~p5 — 全書目錄 · 本書構成與學習循環 · 四種學習計畫（16 週·100 日·30 日·10 日）· 2026 年考試制度（五選一 35 題·2 小時·報名費 5,300 日圓）· 出題範圍與合格標準 · 16 週學習計畫",
      "PART 1 危險物相關法令（p6~p30·25 畫面）· PART 2 基礎物理學及化學（p31~p48·18 畫面）",
      "PART 3 危險物的性質及火災預防與滅火方法（p49~p62·14 畫面）· 直前總整理（p63~p68·6 畫面）· 直前重要用語·計算 60 選(C01~C60, p69~p78) · 實戰模擬 100 題(Q01~Q100, p79~p88) · 詳解(A01~A100, p89~p93) · 附錄 A~G(p94~p98) · 總複習(p99)",
-     "網頁閱讀器 — korenart.kr/read/otsu4-jp · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -32457,28 +32457,28 @@ window.STORE = {
      "前言與考試分析(p0~p4) · PART 1 文字·語彙(p5~p18, 14화면) · PART 2 文法(p19~p41, 23화면)",
      "PART 3 讀解(p42~p56, 15화면) · PART 4 聽解(p57~p66, 10화면)",
      "PART 5 直前核心 60 選(C01–C60, p67~p76) · PART 6 實戰模擬 100 題(Q01–Q100, p77~p86, 4지선다 ①~④ 각 25題) · PART 7 詳解(A01–A100, p87~p91) · 附錄 A~G(p92~p98) · 最終整理(p99)",
-     "웹 리더 — korenart.kr/read/jlpt-n1-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 324 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (517 items) · 59 analysis cards · 40 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
      "Introduction and exam analysis (p0–p4) · Part 1 Vocabulary (p5–p18, 14 screens) · Part 2 Grammar (p19–p41, 23 screens)",
      "Part 3 Reading (p42–p56, 15 screens) · Part 4 Listening (p57–p66, 10 screens)",
      "Part 5 60 Must-Knows (C01–C60, p67–p76) · Part 6 100 Practice Questions (Q01–Q100, p77–p86, four options ①–④, 25 each) · Part 7 100 Rationales (A01–A100, p87–p91) · Appendices A–G (p92–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/jlpt-n1-zh · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 324 ページ (100 画面) — 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(517 項目) · 分析カード 59 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 題＋詳細解説 100 · 付録 A〜G",
      "前言と試験分析(p0〜p4) · PART 1 文字・語彙(p5〜p18, 14画面) · PART 2 文法(p19〜p41, 23画面)",
      "PART 3 読解(p42〜p56, 15画面) · PART 4 聴解(p57〜p66, 10画面)",
      "PART 5 直前核心 60 選(C01〜C60, p67〜p76) · PART 6 実戦模擬 100 題(Q01〜Q100, p77〜p86) · PART 7 詳細解説(A01〜A100, p87〜p91) · 付録 A〜G(p92〜p98) · 最終整理(p99)",
-     "ウェブリーダー — korenart.kr/read/jlpt-n1-zh · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図表タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 324 頁 (100 畫面) — 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 分析卡 59 張 · 比較卡 40 張 · 核心卡 100 張 · 完整目錄 100 連結 · 直前核心 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)＋詳解 100(A01–A100) · 附錄 A~G",
      "前言與考試分析（p0~p4）· PART 1 文字·語彙（p5~p18，14 畫面）· PART 2 文法（p19~p41，23 畫面）",
      "PART 3 讀解（p42~p56，15 畫面）· PART 4 聽解（p57~p66，10 畫面）",
      "PART 5 直前核心 60 選(C01–C60, p67~p76) · PART 6 實戰模擬 100 題(Q01–Q100, p77~p86, 四選一 ①~④ 各 25 題) · PART 7 詳解(A01–A100, p87~p91) · 附錄 A~G(p92~p98) · 最終整理(p99)",
-     "網頁閱讀器 — korenart.kr/read/jlpt-n1-zh · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -32688,28 +32688,28 @@ window.STORE = {
      "PART 1 재무회계(p5~p18) · PART 2 원가회계(p19~p27) · PART 3 부가가치세(p28~p38) · PART 4 소득세(p39~p49) · PART 5 케이랩(KcLep) 실기(p50~p62)",
      "PART 6 직전 핵심 60선(C01~C60, p63~p72) · PART 7 실전 모의 100문항(Q01~Q100, p73~p82) · PART 8 상세 해설 100(A01~A100, p83~p87)",
      "PART 9 부록 A~G(p88~p97: 숫자 50·공식·분개 40·비교 카드 20·빈출 함정 50·시험 직전 10분·16주 체크리스트·키워드 60·서식 항목 60) · 최종 점검(p98) · 최종 정리(p99)",
-     "웹 리더 — korenart.kr/read/tax-acct-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 336 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Financial Accounting (p5–p18) · PART 2 Cost Accounting (p19–p27) · PART 3 VAT (p28–p38) · PART 4 Income Tax (p39–p49) · PART 5 KcLep Practice (p50–p62)",
      "PART 6 60 Must-Knows (C01–C60, p63–p72) · PART 7 100 Practice Questions (Q01–Q100, p73–p82) · PART 8 100 Rationales (A01–A100, p83–p87)",
      "PART 9 Appendices A–G (p88–p97: numbers 50·formulas and journal entries 40·comparison cards 20·traps 50·last 10 minutes·16-week checklist·keywords 60·forms 60) · Final Check (p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/tax-acct-kr · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe & arrow keys · tap a figure to zoom full screen · text S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 336 ページ (100 画面) — 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード73枚 · 比較カード32枚 · 要点カード100枚 · 全体目次100リンク · 直前核心60選(C01〜C60) · 実戦模擬100問·詳細解説100 · 付録A〜G",
      "PART 1 財務会計（p5〜p18）· PART 2 原価会計（p19〜p27）· PART 3 付加価値税（p28〜p38）· PART 4 所得税（p39〜p49）· PART 5 KcLep 実務（p50〜p62）",
      "PART 6 直前核心60選（C01〜C60, p63〜p72）· PART 7 実戦模擬100問（Q01〜Q100, p73〜p82）· PART 8 詳細解説100（A01〜A100, p83〜p87）",
      "PART 9 付録A〜G（p88〜p97：数字50・公式・仕訳40・比較カード20・頻出の落とし穴50・直前10分・16週チェックリスト・キーワード60・様式項目60）· 最終点検（p98）· 最終整理（p99）",
-     "ウェブリーダー — korenart.kr/read/tax-acct-kr · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 図解タップで全画面拡大 · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 336 頁 (100 畫面) — 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 完整目錄100連結 · 考前核心60選(C01~C60) · 實戰模擬100題·詳解100 · 附錄A~G",
      "PART 1 財務會計（p5~p18）· PART 2 成本會計（p19~p27）· PART 3 加值型營業稅（p28~p38）· PART 4 所得稅（p39~p49）· PART 5 KcLep 實務（p50~p62）",
      "PART 6 考前核心60選（C01~C60, p63~p72）· PART 7 實戰模擬100題（Q01~Q100, p73~p82）· PART 8 詳解100（A01~A100, p83~p87）",
      "PART 9 附錄A~G（p88~p97：數字50·公式與分錄40·比較卡20·常考陷阱50·考前10分鐘·16週檢核表·關鍵字60·表單項目60）· 最終檢查（p98）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/tax-acct-kr · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 點圖表全螢幕放大 · 字體S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -32915,28 +32915,28 @@ window.STORE = {
      "PART 1 Networking Concepts(p5~p18, 23%) · PART 2 Network Implementation(p19~p29, 20%) · PART 3 Network Operations(p30~p39, 19%)",
      "PART 4 Network Security(p40~p47, 14%) · PART 5 Network Troubleshooting(p48~p60, 24%) · PART 6 PBQ Lab 12 Cases(p61~p63)",
      "PART 7 핵심 60선(C01~C60, p64~p73) · PART 8 실전 모의 100문항(Q01~Q100, p74~p83) · PART 9 상세 해설 100(A01~A100, p84~p88) · 부록 A~G + Numbers Wall + Final Review(p89~p99)",
-     "웹 리더 — korenart.kr/read/comptia-net-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 422 pages (100 screens) — 347 SVG figures · 82 tables · 101 saved checklists (606 items) · 62 calculation cards · 25 comparison cards · 100 key cards · 100-link contents · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Networking Concepts (p5–p18, 23%) · PART 2 Network Implementation (p19–p29, 20%) · PART 3 Network Operations (p30–p39, 19%)",
      "PART 4 Network Security (p40–p47, 14%) · PART 5 Network Troubleshooting (p48–p60, 24%) · PART 6 PBQ Lab — 12 Cases (p61–p63)",
      "PART 7 60 Must-Knows (C01–C60, p64–p73) · PART 8 Practice Exam 100 Questions (Q01–Q100, p74–p83) · PART 9 Detailed Rationales (A01–A100, p84–p88) · Appendices A–G + Numbers Wall + Final Review (p89–p99)",
-     "Web reader — korenart.kr/read/comptia-net-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 422 ページ (100 画面) — 図解 347 点 · 表 82 点 · 保存チェックリスト 101 個(606 項目) · 計算カード 62 枚 · 比較カード 25 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 12 PBQ 事例 · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 Networking Concepts（p5〜p18, 23%）· PART 2 Network Implementation（p19〜p29, 20%）· PART 3 Network Operations（p30〜p39, 19%）",
      "PART 4 Network Security（p40〜p47, 14%）· PART 5 Network Troubleshooting（p48〜p60, 24%）· PART 6 PBQ Lab 12 事例（p61〜p63）",
      "PART 7 核心 60 選（C01〜C60, p64〜p73）· PART 8 実戦 100 問（Q01〜Q100, p74〜p83）· PART 9 解説 100（A01〜A100, p84〜p88）· 付録 A〜G + Numbers Wall + Final Review（p89〜p99）",
-     "ウェブリーダー — korenart.kr/read/comptia-net-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 422 頁 (100 畫面) — 圖解 347 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 62 張 · 比較卡 25 張 · 核心卡 100 張 · 完整目錄 100 連結 · 12 個 PBQ 案例 · 核心 60 選(C01~C60) · 實戰 100 題·詳解 100 · 附錄 A~G",
      "PART 1 Networking Concepts（p5~p18, 23%）· PART 2 Network Implementation（p19~p29, 20%）· PART 3 Network Operations（p30~p39, 19%）",
      "PART 4 Network Security（p40~p47, 14%）· PART 5 Network Troubleshooting（p48~p60, 24%）· PART 6 PBQ Lab 12 案例（p61~p63）",
      "PART 7 核心 60 選（C01~C60, p64~p73）· PART 8 實戰 100 題（Q01~Q100, p74~p83）· PART 9 詳解 100（A01~A100, p84~p88）· 附錄 A~G + Numbers Wall + Final Review（p89~p99）",
-     "網頁閱讀器 — korenart.kr/read/comptia-net-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -33149,28 +33149,28 @@ window.STORE = {
      "제1장 부기의 기초·5요소·분개 룰(p5~p15) · 제2장 현금·예금·상품매매(p16~p27) · 제3장 어음·전자기록채권·기타 채권채무(p28~p40)",
      "제4장 고정자산·조세공과·주식·잉여금(p41~p51) · 제5장 시산표·8대 결산정리·8자리 정산표·재무제표(p52~p63) · 제6장 실전 패턴(p64~p68)",
      "직전 핵심 60선(C01~C60, p69~p78) · 실전 모의 100문항(Q01~Q100, p79~p88) · 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 총복습(p99)",
-     "웹 리더 — korenart.kr/read/boki3-jp · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 152 pages (100 screens) — 303 SVG figures · 100 tables · 100 saved checklists (511 items) · 48 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "Ch.1 Bookkeeping basics, five elements & journal rules (p5–p15) · Ch.2 Cash, deposits & merchandise sales (p16–p27) · Ch.3 Notes, electronic receivables & other receivables and payables (p28–p40)",
      "Ch.4 Fixed assets, taxes, shares & retained earnings (p41–p51) · Ch.5 Trial balance, eight closing adjustments, worksheet & financial statements (p52–p63) · Ch.6 Exam patterns (p64–p68)",
      "60 Must-Knows (C01–C60, p69–p78) · 100 Practice Questions (Q01–Q100, p79–p88) · 100 Rationales (A01–A100, p89–p93) · Appendices A–G (p94–p98) · Final Review (p99)",
-     "Web reader — korenart.kr/read/boki3-jp · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 152 ページ (100 画面) — 図解 303 点 · 表 100 点 · 保存チェックリスト 100 箱（511 項目）· 計算カード 48 枚 · 比較カード 28 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心60選(C01〜C60) · 実戦模擬100問(Q01〜Q100)·詳細解説100(A01〜A100) · 付録 A〜G",
      "第1章 簿記の基礎・5要素・仕訳ルール（p5〜p15）· 第2章 現金・預金・商品売買（p16〜p27）· 第3章 手形・電子記録債権・その他の債権債務（p28〜p40）",
      "第4章 固定資産・租税公課・株式・剰余金（p41〜p51）· 第5章 試算表・8大決算整理・8桁精算表・財務諸表（p52〜p63）· 第6章 実戦パターン（p64〜p68）",
      "直前核心60選（C01〜C60, p69〜p78）· 実戦模擬100問（Q01〜Q100, p79〜p88）· 詳細解説100（A01〜A100, p89〜p93）· 付録 A〜G（p94〜p98）· 総復習（p99）",
-     "ウェブリーダー — korenart.kr/read/boki3-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 152 頁 (100 畫面) — 圖解 303 張 · 表 100 個 · 儲存型檢核表 100 盒（511 項）· 計算卡 48 張 · 比較卡 28 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳解 100(A01~A100) · 附錄 A~G",
      "第1章 簿記基礎·5 要素·分錄規則（p5~p15）· 第2章 現金存款·商品買賣（p16~p27）· 第3章 票據·電子記錄債權·其他債權債務（p28~p40）",
      "第4章 固定資產·租稅公課·股票·保留盈餘（p41~p51）· 第5章 試算表·8 大決算整理·8 欄精算表·財務報表（p52~p63）· 第6章 實戰題型（p64~p68）",
      "考前核心 60 選（C01~C60, p69~p78）· 實戰模擬 100 題（Q01~Q100, p79~p88）· 詳解 100（A01~A100, p89~p93）· 附錄 A~G（p94~p98）· 總複習（p99）",
-     "網頁閱讀器 — korenart.kr/read/boki3-jp · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -33379,7 +33379,7 @@ window.STORE = {
      "第二篇 信託實務(p19~p64) — 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用帳戶·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託",
      "不動產信託與 REITs/REATs · 金融資產證券化 · 公益信託 · 安養信託與信託 2.0 · 家族與保險金信託 · 信託監察人 · 綜合比較與計算題型",
      "考前高頻 60 選(C01–C60, p65~p74) · 實戰模擬 100 題(Q01–Q100, p75~p84) · 詳細解析 100(A01–A100, p85~p89) · 附錄 A~G(p90~p98) · 最終整理(p99)",
-     "웹 리더 — korenart.kr/read/tw-trust-zh · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 圖表 탭 확대"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 圖表 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 470 pages (100 screens) — 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
@@ -33387,7 +33387,7 @@ window.STORE = {
      "Part 2 Trust Practice (p19–p64) — specific money trusts · offshore and onshore structured products · KYC · collective management accounts · common trust funds · securities trusts · custodian banks · employee stock ownership and welfare trusts",
      "Real estate trusts and REITs/REATs · financial asset securitization · charitable trusts · elder-care trusts and Trust 2.0 · family and insurance trusts · trust supervisors · comparisons and calculation drills",
      "60 Must-Knows (C01–C60, p65–p74) · 100 mock questions (Q01–Q100, p75–p84) · 100 rationales (A01–A100, p85–p89) · Appendices A–G (p90–p98) · Final review (p99)",
-     "Web reader — korenart.kr/read/tw-trust-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 470 ページ (100 画面) — 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 考前高頻 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100)·詳細解析 100(A01〜A100) · 付録 A〜G",
@@ -33395,7 +33395,7 @@ window.STORE = {
      "第2篇 信託実務（p19〜p64）— 特定金銭信託·域内外の仕組商品·KYC·集合管理運用·共同信託基金·有価証券信託·保管銀行·従業員持株・福利信託",
      "不動産信託と REITs/REATs · 金融資産証券化 · 公益信託 · 安養信託と信託 2.0 · 家族・保険金信託 · 信託監督人 · 総合比較と計算問題",
      "考前高頻 60 選（C01〜C60, p65〜p74）· 実戦模擬 100 題（Q01〜Q100, p75〜p84）· 詳細解析 100（A01〜A100, p85〜p89）· 付録 A〜G（p90〜p98）· 最終整理（p99）",
-     "ウェブリーダー — korenart.kr/read/tw-trust-zh · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 470 頁 (100 畫面) — 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
@@ -33403,7 +33403,7 @@ window.STORE = {
      "第二篇 信託實務（p19~p64）— 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用帳戶·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託",
      "不動產信託與 REITs/REATs · 金融資產證券化 · 公益信託 · 安養信託與信託 2.0 · 家族信託與保險金信託 · 信託監察人 · 綜合比較與計算題型",
      "考前高頻 60 選（C01–C60, p65~p74）· 實戰模擬 100 題（Q01–Q100, p75~p84）· 詳細解析 100（A01–A100, p85~p89）· 附錄 A~G（p90~p98）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/tw-trust-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -33609,7 +33609,7 @@ window.STORE = {
      "PART 2 SQL 기본(p19~p34, 16화면) — 관계형 데이터베이스·SELECT·WHERE·함수·GROUP BY와 HAVING·ORDER BY·조인·표준 조인·관리 구문(DML·TCL·DDL·DCL)",
      "PART 3 SQL 활용(p35~p53, 19화면) — 서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server·실전 함정",
      "PART 4~5 실전 정리·고득점 12대 함정 패턴(p54~p62, 9화면) · 직전 핵심 60선(p63~p72) · 실전 모의 100문항(p73~p82) · 상세 해설 100(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)",
-     "웹 리더 — korenart.kr/read/sqld-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 414 pages (100 screens) — 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
@@ -33617,7 +33617,7 @@ window.STORE = {
      "Part 2 SQL Basics (p19–p34, 16 screens) — relational databases, SELECT, WHERE, functions, GROUP BY & HAVING, ORDER BY, joins, standard joins, DML·TCL·DDL·DCL",
      "Part 3 SQL Utilization (p35–p53, 19 screens) — subqueries, set operators, group functions, window functions, Top N, hierarchical queries, PIVOT/UNPIVOT, regular expressions, Oracle vs SQL Server, exam traps",
      "Parts 4–5 review and 12 high-score trap patterns (p54–p62, 9 screens) · 60 must-knows (p63–p72) · 100 mock questions (p73–p82) · 100 rationales (p83–p87) · Appendices A–G (p88–p97) · final review (p98–p99)",
-     "Web reader — korenart.kr/read/sqld-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 414 ページ (100 画面) — 図表 304 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 73 枚 · 比較カード 32 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
@@ -33625,7 +33625,7 @@ window.STORE = {
      "PART 2 SQL 基本（p19〜p34, 16画面）— 関係型データベース·SELECT·WHERE·関数·GROUP BY と HAVING·ORDER BY·結合·標準結合·管理構文(DML·TCL·DDL·DCL)",
      "PART 3 SQL 活用（p35〜p53, 19画面）— サブクエリ·集合演算子·グループ関数·ウィンドウ関数·Top N·階層クエリ·PIVOT/UNPIVOT·正規表現·Oracle vs SQL Server·実戦の罠",
      "PART 4〜5 実戦整理·高得点 12 大罠パターン（p54〜p62, 9画面）· 直前核心 60 選(p63〜p72) · 実戦模擬 100 問(p73〜p82) · 詳細解説 100(p83〜p87) · 付録 A〜G(p88〜p97) · 最終点検·整理(p98〜p99)",
-     "ウェブリーダー — korenart.kr/read/sqld-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 414 頁 (100 畫面) — 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 重點卡 100 張 · 完整目錄 100 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳細解析 100(A01~A100) · 附錄 A~G",
@@ -33633,7 +33633,7 @@ window.STORE = {
      "PART 2 SQL 基本（p19~p34, 16 畫面）— 關聯式資料庫·SELECT·WHERE·函數·GROUP BY 與 HAVING·ORDER BY·結合·標準結合·管理語法(DML·TCL·DDL·DCL)",
      "PART 3 SQL 活用（p35~p53, 19 畫面）— 子查詢·集合運算子·群組函數·視窗函數·Top N·階層查詢·PIVOT/UNPIVOT·正規表現式·Oracle vs SQL Server·實戰陷阱",
      "PART 4~5 實戰整理·高分 12 大陷阱模式（p54~p62, 9 畫面）· 考前核心 60 選(p63~p72) · 實戰模擬 100 題(p73~p82) · 詳細解析 100(p83~p87) · 附錄 A~G(p88~p97) · 最終點檢·整理(p98~p99)",
-     "網頁閱讀器 — korenart.kr/read/sqld-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -33840,28 +33840,28 @@ window.STORE = {
      "PART 1 Manage Azure Identities and Governance(p5~p18, 20–25%) · PART 2 Implement and Manage Storage(p19~p29, 15–20%) · PART 3 Deploy and Manage Azure Compute Resources(p30~p42, 20–25%)",
      "PART 4 Implement and Manage Virtual Networking(p43~p54, 15–20%) · PART 5 Monitor and Maintain Azure Resources(p55~p60, 10–15%) · PART 6 12 Scenario Patterns(p61~p63)",
      "PART 7 핵심 60선(C01~C60, p64~p73) · PART 8 실전 모의 100문항(Q01~Q100, p74~p83) · PART 9 상세 해설 100(A01~A100, p84~p88) · 부록 A~G + Numbers Wall + Final Review(p89~p99)",
-     "웹 리더 — korenart.kr/read/azure-az104-en · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 466 pages (100 screens) — 348 SVG figures · 82 tables · 101 saved checklists (606 items) · 60 calculation cards · 25 comparison cards · 100 key cards · 100-link contents · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
      "PART 1 Manage Azure Identities and Governance (p5–p18, 20–25%) · PART 2 Implement and Manage Storage (p19–p29, 15–20%) · PART 3 Deploy and Manage Azure Compute Resources (p30–p42, 20–25%)",
      "PART 4 Implement and Manage Virtual Networking (p43–p54, 15–20%) · PART 5 Monitor and Maintain Azure Resources (p55–p60, 10–15%) · PART 6 12 Scenario Patterns (p61–p63)",
      "PART 7 60 Must-Knows (C01–C60, p64–p73) · PART 8 Practice Exam 100 Questions (Q01–Q100, p74–p83) · PART 9 Detailed Rationales (A01–A100, p84–p88) · Appendices A–G + Numbers Wall + Final Review (p89–p99)",
-     "Web reader — korenart.kr/read/azure-az104-en · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 466 ページ (100 画面) — 図解 348 点 · 表 82 点 · 保存チェックリスト 101 個(606 項目) · 計算カード 60 枚 · 比較カード 25 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 12 Scenario Patterns · 核心 60 選(C01〜C60) · 実戦 100 問·解説 100 · 付録 A〜G",
      "PART 1 Manage Azure Identities and Governance（p5〜p18, 20–25%）· PART 2 Implement and Manage Storage（p19〜p29, 15–20%）· PART 3 Deploy and Manage Azure Compute Resources（p30〜p42, 20–25%）",
      "PART 4 Implement and Manage Virtual Networking（p43〜p54, 15–20%）· PART 5 Monitor and Maintain Azure Resources（p55〜p60, 10–15%）· PART 6 12 Scenario Patterns（p61〜p63）",
      "PART 7 核心 60 選（C01〜C60, p64〜p73）· PART 8 実戦 100 問（Q01〜Q100, p74〜p83）· PART 9 解説 100（A01〜A100, p84〜p88）· 付録 A〜G + Numbers Wall + Final Review（p89〜p99）",
-     "ウェブリーダー — korenart.kr/read/azure-az104-en · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図解タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 466 頁 (100 畫面) — 圖解 348 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 60 張 · 比較卡 25 張 · 核心卡 100 張 · 完整目錄 100 連結 · 12 Scenario Patterns · 核心 60 選(C01~C60) · 實戰 100 題·詳解 100 · 附錄 A~G",
      "PART 1 Manage Azure Identities and Governance（p5~p18, 20–25%）· PART 2 Implement and Manage Storage（p19~p29, 15–20%）· PART 3 Deploy and Manage Azure Compute Resources（p30~p42, 20–25%）",
      "PART 4 Implement and Manage Virtual Networking（p43~p54, 15–20%）· PART 5 Monitor and Maintain Azure Resources（p55~p60, 10–15%）· PART 6 12 Scenario Patterns（p61~p63）",
      "PART 7 核心 60 選（C01~C60, p64~p73）· PART 8 實戰 100 題（Q01~Q100, p74~p83）· PART 9 詳解 100（A01~A100, p84~p88）· 附錄 A~G + Numbers Wall + Final Review（p89~p99）",
-     "網頁閱讀器 — korenart.kr/read/azure-az104-en · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -34075,7 +34075,7 @@ window.STORE = {
      "PART 2 데이터 분석 기획(p19~p26, 8화면) — 분석 기획의 방향성·KDD·CRISP-DM·SEMMA·DMAIC·하향식·상향식 과제 발굴·타당성·우선순위·성숙도 5단계·거버넌스·마스터 플랜",
      "PART 3 데이터 분석(p27~p56, 30화면) — R 기초와 데이터 마트(5) · 통계 분석(13) · 정형 데이터 마이닝(12)",
      "PART 4 고득점 12대 계산·함정 패턴(p57~p62) · 직전 핵심 60선(p63~p72) · 실전 모의 100문항(p73~p82) · 상세 해설 100(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)",
-     "웹 리더 — korenart.kr/read/adsp-kr · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 374 pages (100 screens) — 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
@@ -34083,7 +34083,7 @@ window.STORE = {
      "Part 2 Data Analytics Planning (p19–p26, 8 screens) — planning direction, KDD, CRISP-DM, SEMMA, DMAIC, top-down and bottom-up task discovery, feasibility, prioritization, maturity level 5, governance, master plan",
      "Part 3 Data Analytics (p27–p56, 30 screens) — R basics and data mart (5) · statistical analysis (13) · structured data mining (12)",
      "Part 4 12 high-score calculation & trap patterns (p57–p62) · 60 must-knows (p63–p72) · 100 mock questions (p73–p82) · 100 rationales (p83–p87) · Appendices A–G (p88–p97) · final review (p98–p99)",
-     "Web reader — korenart.kr/read/adsp-kr · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 374 ページ (100 画面) — 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 76 枚 · 比較カード 40 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 直前核心 60 選(C01〜C60) · 実戦模擬 100 問(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
@@ -34091,7 +34091,7 @@ window.STORE = {
      "PART 2 データ分析企画（p19〜p26, 8画面）— 分析企画の方向性·KDD·CRISP-DM·SEMMA·DMAIC·トップダウン·ボトムアップ課題発掘·妥当性·優先順位·成熟度 5 段階·ガバナンス·マスタープラン",
      "PART 3 データ分析（p27〜p56, 30画面）— R 基礎とデータマート(5) · 統計分析(13) · 構造化データマイニング(12)",
      "PART 4 高得点 12 大計算·罠パターン(p57〜p62) · 直前核心 60 選(p63〜p72) · 実戦模擬 100 問(p73〜p82) · 詳細解説 100(p83〜p87) · 付録 A〜G(p88〜p97) · 最終点検·整理(p98〜p99)",
-     "ウェブリーダー — korenart.kr/read/adsp-kr · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 374 頁 (100 畫面) — 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 重點卡 100 張 · 完整目錄 100 連結 · 考前核心 60 選(C01~C60) · 實戰模擬 100 題(Q01~Q100)·詳細解析 100(A01~A100) · 附錄 A~G",
@@ -34099,7 +34099,7 @@ window.STORE = {
      "PART 2 資料分析規劃（p19~p26, 8 畫面）— 分析規劃的方向·KDD·CRISP-DM·SEMMA·DMAIC·由上而下·由下而上課題發掘·妥當性·優先順序·成熟度 5 階段·治理·主計畫",
      "PART 3 資料分析（p27~p56, 30 畫面）— R 基礎與資料超市(5) · 統計分析(13) · 結構化資料探勘(12)",
      "PART 4 高分 12 大計算與陷阱模式(p57~p62) · 考前核心 60 選(p63~p72) · 實戰模擬 100 題(p73~p82) · 詳細解析 100(p83~p87) · 附錄 A~G(p88~p97) · 最終點檢與整理(p98~p99)",
-     "網頁閱讀器 — korenart.kr/read/adsp-kr · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -34312,28 +34312,28 @@ window.STORE = {
      "第1章 ライフプランニングと資金計画（14画面）· 第2章 リスク管理（11画面）· 第3章 金融資産運用（13画面）",
      "第4章 タックスプランニング（9画面）· 第5章 不動産（8画面）· 第6章 相続・事業承継（6画面）· 第7章 実戦 資産設計提案業務（3画面）",
      "直前核心 60選（C01〜C60）· 実戦模擬 100問（Q01〜Q100、三答択一①〜③）· 詳細解説 100（A01〜A100）",
-     "ウェブリーダー — korenart.kr/read/fp3-jp · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · 先頭20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "en": [
      "Textbook-grade web reader, approx. 152 pages (100 screens) — 341 SVG figures · 41 tables · 100 saved checklists (511 items) · 133 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 100 mock questions · 100 detailed solutions · 60 must-knows · Appendices A–G",
      "Chapter 1 Life planning & funding (14 screens) · Chapter 2 Risk management (11) · Chapter 3 Financial asset management (13)",
      "Chapter 4 Tax planning (9) · Chapter 5 Real estate (8) · Chapter 6 Inheritance & business succession (6) · Chapter 7 Practical asset plan proposal (3)",
      "60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) · 100 detailed solutions (A01–A100)",
-     "Web reader — korenart.kr/read/fp3-jp · first 20% free · swipe and arrow keys · text size S/M/L · dark mode · resume"
+     "Web reader — · first 20% free · swipe and arrow keys · text size S/M/L · dark mode · resume"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 152 ページ (100 画面) — 図解 341点 · 表 41点 · 保存チェックリスト 100箱（511項目）· 計算カード 133枚 · 比較カード 28枚 · 要点カード 100枚 · 全体目次 100リンク · 実戦模擬100問 · 詳細解説100 · 直前核心60選 · 付録A〜G",
      "第1章 ライフプランニングと資金計画（14画面）· 第2章 リスク管理（11画面）· 第3章 金融資産運用（13画面）",
      "第4章 タックスプランニング（9画面）· 第5章 不動産（8画面）· 第6章 相続・事業承継（6画面）· 第7章 実戦 資産設計提案業務（3画面）",
      "直前核心60選（C01〜C60）· 実戦模擬100問（Q01〜Q100、三答択一①〜③）· 詳細解説（A01〜A100）",
-     "ウェブリーダー — korenart.kr/read/fp3-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 152 頁 (100 畫面) — 圖解 341 點 · 表 41 點 · 儲存型檢核表 100 盒（511 項）· 計算卡 133 張 · 比較卡 28 張 · 要點卡 100 枚 · 完整目錄 100 連結 · 實戰模擬 100 問 · 詳細解析 100 · 考前核心 60 選 · 附錄 A〜G",
      "第1章 生涯規劃與資金計劃（14 畫面）· 第2章 風險管理（11 畫面）· 第3章 金融資產運用（13 畫面）",
      "第4章 稅務規劃（9 畫面）· 第5章 不動產（8 畫面）· 第6章 繼承·事業傳承（6 畫面）· 第7章 實戰 資產設計提案業務（3 畫面）",
      "考前核心 60 選（C01〜C60）· 實戰模擬 100 問（Q01〜Q100、三答択一①〜③）· 詳細解析（A01〜A100）",
-     "網頁閱讀器 — korenart.kr/read/fp3-jp · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 深色模式 · 續讀"
     ]
    },
    "price": {
@@ -34526,7 +34526,7 @@ window.STORE = {
      "第二篇 民法·土地法·公寓大廈與消費者保護（p19~p40, 22 畫面）— 民法總則·債編·買賣·租賃·定金與違約金·物權·土地法總則與地籍·土地登記·土地法 34-1 條·優先購買權·97/100 條·公寓大廈管理條例·消費者保護法·公平交易法·土地使用分區與坪數換算",
      "第三篇 平均地權條例 2.0·實價登錄·不動產稅制（p41~p60, 20 畫面）— 公告地價·平均地權條例 2.0 五大重點·紅單與換約·禁止炒作·私法人購屋許可·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅與印花稅·房屋稅 2.0·地價稅·贈與稅與遺產稅·稅費全圖與計算",
      "實戰案例 12 大陷阱（p61~p63）· 考前高頻 60 選（p64~p73）· 實戰模擬 100 題（p74~p83）· 詳細解析 100（p84~p88）· 附錄 A~G（p89~p99）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/tw-re-agent-zh · 前 20% 免費 · 左右滑動·方向鍵 · 字體 S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前 20% 免費 · 左右滑動·方向鍵 · 字體 S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ],
     "en": [
      "Textbook-grade web reader, approx. 394 pages (100 screens) — 305 figures · 70 tables · 99 saved checklists (541 items) · 69 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 12 practical traps · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
@@ -34534,7 +34534,7 @@ window.STORE = {
      "Part 2 Civil Code, Land Act, Condominiums and Consumer Protection (p19–p40, 22 screens) — general provisions, obligations, sale, lease, deposits and penalties, property rights, land law and cadastre, land registration, Article 34-1 and 104 pre-emption rights, Articles 97/100, Condominium Act, Consumer Protection Act, Fair Trade Act, zoning and area conversion",
      "Part 3 Equalization of Land Rights Act 2.0, Real-Price Registration and Real Estate Taxation (p41–p60, 20 screens) — announced land value, five points of the 2.0 amendment, red slips and contract transfers, speculation ban, corporate purchase permit, real-price registration 2.0, house-and-land tax 2.0, land value increment tax, deed and stamp tax, house tax 2.0, land tax, gift and inheritance tax, tax maps and calculations",
      "12 practical traps (p61–p63) · 60 must-knows (p64–p73) · 100 mock questions (p74–p83) · 100 rationales (p84–p88) · Appendices A–G (p89–p99) · final review (p99)",
-     "Web reader — korenart.kr/read/tw-re-agent-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 394 ページ (100 画面) — 図表 305 点 · 表 70 点 · 保存チェックリスト 99 個(541 項目) · 計算カード 69 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 全体目次 100 リンク · 実戦事例 12 大罠 · 考前高頻 60 選(C01〜C60) · 実戦模擬 100 題(Q01〜Q100)·詳細解説 100(A01〜A100) · 付録 A〜G",
@@ -34542,7 +34542,7 @@ window.STORE = {
      "第二篇 民法·土地法·集合住宅と消費者保護（p19〜p40, 22 画面）— 民法総則·債権·売買·賃貸·手付と違約金·物権·土地法総則と地籍·土地登記·土地法 34-1 条·先買権·97/100 条·集合住宅管理条例·消費者保護法·公正取引法·土地利用区分と坪換算",
      "第三篇 平均地権条例 2.0·実価登録·不動産税制（p41〜p60, 20 画面）— 公告地価·平均地権条例 2.0 の五大重点·赤単と契約譲渡·投機禁止·法人の住宅購入許可·実価登録 2.0·房地合一税 2.0·土地増値税·契税と印紙税·房屋税 2.0·地価税·贈与税と遺産税·税費全図と計算",
      "実戦事例 12 大罠（p61〜p63）· 考前高頻 60 選（p64〜p73）· 実戦模擬 100 題（p74〜p83）· 詳細解説 100（p84〜p88）· 付録 A〜G（p89〜p99）· 最終整理（p99）",
-     "ウェブリーダー — korenart.kr/read/tw-re-agent-zh · 前20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · 前20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 394 頁 (100 畫面) — 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
@@ -34550,7 +34550,7 @@ window.STORE = {
      "第二篇 民法·土地法·公寓大廈與消費者保護（p19~p40, 22 畫面）— 民法總則·債編·買賣·租賃·定金與違約金·物權·土地法總則與地籍·土地登記·土地法 34-1 條·優先購買權·97/100 條·公寓大廈管理條例·消費者保護法·公平交易法·土地使用分區與坪數換算",
      "第三篇 平均地權條例 2.0·實價登錄·不動產稅制（p41~p60, 20 畫面）— 公告地價·平均地權條例 2.0 五大重點·紅單與換約·禁止炒作·私法人購屋許可·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅與印花稅·房屋稅 2.0·地價稅·贈與稅與遺產稅·稅費全圖與計算",
      "實戰案例 12 大陷阱（p61~p63）· 考前高頻 60 選（p64~p73）· 實戰模擬 100 題（p74~p83）· 詳細解析 100（p84~p88）· 附錄 A~G（p89~p99）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/tw-re-agent-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {
@@ -34989,25 +34989,25 @@ window.STORE = {
      "Textbook-grade web reader, approx. 444 pages (100 screens) — 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
      "PART 1 Domain 1 Cloud Concepts (24%) · PART 2 Domain 2 Security and Compliance (30%) · PART 3 Domain 3 Cloud Technology and Services (34%) · PART 4 Domain 4 Billing, Pricing and Support (12%) — Regions & AZs, Well-Architected 6 pillars, Shared Responsibility, IAM, Organizations, KMS, S3 security, WAF & Shield, EC2, Lambda, S3 storage classes, RDS & Aurora, DynamoDB, VPC, Route 53, CloudFront, SQS & SNS, Bedrock, Cost Explorer, Support plans",
      "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 AWS facts & numbers · 40 one-line service facts · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 80 key acronyms · AWS Service Selector 100)",
-     "Web reader — korenart.kr/read/aws-clf-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "en": [
      "Textbook-grade web reader, approx. 444 pages (100 screens) — 350 SVG figures · 101 saved checklists (601 items) · 81 tables · 45 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
      "PART 1 Domain 1 Cloud Concepts (24%) · PART 2 Domain 2 Security and Compliance (30%) · PART 3 Domain 3 Cloud Technology and Services (34%) · PART 4 Domain 4 Billing, Pricing and Support (12%) — Regions & AZs, Well-Architected 6 pillars, Shared Responsibility, IAM, Organizations, KMS, S3 security, WAF & Shield, EC2, Lambda, S3 storage classes, RDS & Aurora, DynamoDB, VPC, Route 53, CloudFront, SQS & SNS, Bedrock, Cost Explorer, Support plans",
      "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 AWS facts & numbers · 40 one-line service facts · 25 comparison cards · 50 exam traps · last 10 minutes · 16-week checklist · 80 key acronyms · AWS Service Selector 100)",
-     "Web reader — korenart.kr/read/aws-clf-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約444ページ (100画面) — 図解350点 · 保存チェックリスト101ボックス（601項目） · 表81点 · 計算カード45点 · 比較カード25点 · 要点カード100枚 · 頻出シナリオ12 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 付録A〜H",
      "PART 1 Domain 1 Cloud Concepts（24%）· PART 2 Domain 2 Security and Compliance（30%）· PART 3 Domain 3 Cloud Technology and Services（34%）· PART 4 Domain 4 Billing, Pricing and Support（12%）— リージョン・AZ・Well-Architected 6本柱・責任共有モデル・IAM・Organizations・KMS・S3セキュリティ・WAF＆Shield・EC2・Lambda・RDS・Aurora・DynamoDB・VPC・Route 53・CloudFront・SQS＆SNS・Bedrock・Cost Explorer・サポートプラン",
      "PART 5 頻出シナリオ12 · PART 6 重要事項60（C01–C60） · PART 7 実戦模擬100問（Q01–Q100） · PART 8 詳細解説（A01–A100） · 付録A〜H（AWSの数値50・サービス一行事実40・比較カード25・試験の罠50・直前10分・16週間チェックリスト・略語80・AWS Service Selector 100）",
-     "ウェブリーダー — korenart.kr/read/aws-clf-en · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 444 頁 (100 畫面) — 圖表 350 張 · 儲存型檢核表 101 盒（601 項） · 表格 81 個 · 計算卡 45 張 · 比較卡 25 張 · 重點卡 100 張 · 12 大情境題型 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 附錄 A~H",
      "PART 1 Domain 1 Cloud Concepts（24%）· PART 2 Domain 2 Security and Compliance（30%）· PART 3 Domain 3 Cloud Technology and Services（34%）· PART 4 Domain 4 Billing, Pricing and Support（12%）— 區域與可用區·Well-Architected 六大支柱·責任共用模型·IAM·Organizations·KMS·S3 安全·WAF 與 Shield·EC2·Lambda·RDS 與 Aurora·DynamoDB·VPC·Route 53·CloudFront·SQS 與 SNS·Bedrock·Cost Explorer·支援方案",
      "PART 5 12 大情境題型 · PART 6 必備重點 60（C01–C60） · PART 7 實戰模擬 100 題（Q01–Q100） · PART 8 詳細解析（A01–A100） · 附錄 A~H（AWS 數字 50·服務一句話 40·比較卡 25·考試陷阱 50·考前 10 分鐘·16 週清單·縮寫 80·AWS Service Selector 100）",
-     "網頁閱讀器 — korenart.kr/read/aws-clf-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -35197,25 +35197,25 @@ window.STORE = {
      "Textbook-grade web reader, approx. 446 pages (100 screens) — 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
      "PART 1 Section 1 Knowledge of Capital Markets (16%) · PART 2 Section 2 Understanding Products and Their Risks (44%) · PART 3 Section 3 Understanding Trading, Customer Accounts and Prohibited Activities (31%) · PART 4 Section 4 Overview of the Regulatory Framework (9%) — SEC, FINRA, MSRB, SIPC, FDIC, IPOs & underwriting, Reg D, Rule 144/144A, Fed and fiscal policy, yields & duration, mutual funds A/B/C, ETFs, annuities, options, margin Reg T, T+1, AML, Form U4",
      "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 SIE numbers & limits · 40 one-line product & rule facts · 25 comparison cards · 50 exam traps · last 10 minutes · 12-week checklist · 80 key acronyms · Formula Vault 24 + Calculation Lab 20 + Numbers Wall 40 + Glossary 80)",
-     "Web reader — korenart.kr/read/finra-sie-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "en": [
      "Textbook-grade web reader, approx. 446 pages (100 screens) — 356 SVG figures · 101 saved checklists (606 items) · 82 tables · 81 calculation cards · 25 comparison cards · 100 key cards · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–H",
      "PART 1 Section 1 Knowledge of Capital Markets (16%) · PART 2 Section 2 Understanding Products and Their Risks (44%) · PART 3 Section 3 Understanding Trading, Customer Accounts and Prohibited Activities (31%) · PART 4 Section 4 Overview of the Regulatory Framework (9%) — SEC, FINRA, MSRB, SIPC, FDIC, IPOs & underwriting, Reg D, Rule 144/144A, Fed and fiscal policy, yields & duration, mutual funds A/B/C, ETFs, annuities, options, margin Reg T, T+1, AML, Form U4",
      "PART 5 12 Scenario Patterns · PART 6 60 Must-Knows (C01–C60) · PART 7 100 Practice Questions (Q01–Q100, options A–D, 25 each) · PART 8 Detailed Rationales (A01–A100) · Appendices A–H (50 SIE numbers & limits · 40 one-line product & rule facts · 25 comparison cards · 50 exam traps · last 10 minutes · 12-week checklist · 80 key acronyms · Formula Vault 24 + Calculation Lab 20 + Numbers Wall 40 + Glossary 80)",
-     "Web reader — korenart.kr/read/finra-sie-en · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約446ページ (100画面) — 図解356点 · 保存チェックリスト101ボックス（606項目） · 表82点 · 計算カード81点 · 比較カード25点 · 要点カード100枚 · 頻出シナリオ12 · 重要事項60（C01–C60） · 実戦100問（Q01–Q100）＋解説100（A01–A100） · 付録A〜H",
      "PART 1 Section 1 Knowledge of Capital Markets（16%）· PART 2 Products and Their Risks（44%）· PART 3 Trading, Customer Accounts and Prohibited Activities（31%）· PART 4 Regulatory Framework（9%）— SEC・FINRA・MSRB・SIPC・FDIC・IPO・引受・Reg D・Rule 144A・FRB・債券利回りとデュレーション・投資信託A/B/C・ETF・年金・オプション・信用取引・T+1・AML・Form U4",
      "PART 5 頻出シナリオ12 · PART 6 重要事項60（C01–C60） · PART 7 実戦模擬100問（Q01–Q100） · PART 8 詳細解説（A01–A100） · 付録A〜H（SIE数値50・商品ルール一行40・比較カード25・試験の罠50・直前10分・12週間チェックリスト・略語80・Formula Vault 24＋計算ラボ20＋数値ウォール40＋用語80）",
-     "ウェブリーダー — korenart.kr/read/finra-sie-en · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 446 頁 (100 畫面) — 圖表 356 張 · 儲存型檢核表 101 盒（606 項） · 表格 82 個 · 計算卡 81 張 · 比較卡 25 張 · 重點卡 100 張 · 12 大情境題型 · 必備重點 60（C01–C60） · 實戰 100 題（Q01–Q100）＋詳解 100（A01–A100） · 附錄 A~H",
      "PART 1 Section 1 Knowledge of Capital Markets（16%）· PART 2 Products and Their Risks（44%）· PART 3 Trading, Customer Accounts and Prohibited Activities（31%）· PART 4 Regulatory Framework（9%）— SEC·FINRA·MSRB·SIPC·FDIC·IPO 與承銷·Reg D·Rule 144A·Fed·債券殖利率與存續期間·共同基金 A/B/C·ETF·年金·選擇權·融資 Reg T·T+1·AML·Form U4",
      "PART 5 12 大情境題型 · PART 6 必備重點 60（C01–C60） · PART 7 實戰模擬 100 題（Q01–Q100） · PART 8 詳細解析（A01–A100） · 附錄 A~H（SIE 數字 50·商品規則一句話 40·比較卡 25·考試陷阱 50·考前 10 分鐘·12 週清單·縮寫 80·Formula Vault 24＋計算實驗 20＋數值牆 40＋詞彙 80）",
-     "網頁閱讀器 — korenart.kr/read/finra-sie-en · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -35405,25 +35405,25 @@ window.STORE = {
      "Textbook-grade web reader, approx. 220 pages (100 screens) — 367 figures · 104 tables · 100 saved checklists (572 items) · 245 calculation cards · 40 comparison cards · 100 key cards · 6 parts · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
      "PART 1 関係法令① 共通 (p5–p18) · PART 2 関係法令② 有害 (p19–p28) · PART 3 労働衛生① 共通 (p29–p40) · PART 4 労働衛生② 有害 (p41–p54) · PART 5 労働生理① (p55–p60) · PART 6 労働生理② (p61–p66) — 50/100/300/1,000人, 産業医, 事務所衛生基準, 有機則, 特化則, 粉じん則, 電離則, 酸欠則, WBGT, 照度, 換気量, 騒音, VDT, 血液, 循環, 呼吸, 代謝, 内分泌",
      "PART 7 直前核心60選 (p67–p76, C01–C60) · PART 8 実戦模擬100問 (p77–p86, Q01–Q100, 五肢択一 ①〜⑤ 各20問) · PART 9 詳細解説 (p87–p91, A01–A100) · Appendices A–G (p92–p98: 重要数値・計算公式50 · 制度・化学物質パターン40 · 比較カード30 · ひっかけ罠50 · 直前10分 · 16週間チェックリスト · 衛生管理者用語60) · 総復習 (p99)",
-     "Web reader — korenart.kr/read/eisei-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "Web reader — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "en": [
      "Textbook-grade web reader, approx. 220 pages (100 screens) — 367 figures · 104 tables · 100 saved checklists (572 items) · 245 calculation cards · 40 comparison cards · 100 key cards · 6 parts · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
      "PART 1 Labor Regulations ① Common (p5–p18) · PART 2 Labor Regulations ② Hazardous (p19–p28) · PART 3 Occupational Health ① Common (p29–p40) · PART 4 Occupational Health ② Hazardous (p41–p54) · PART 5 Labor Physiology ① (p55–p60) · PART 6 Labor Physiology ② (p61–p66)",
      "PART 7 60 Must-Knows (p67–p76, C01–C60) · PART 8 100 Practice Questions (p77–p86, Q01–Q100) · PART 9 Detailed Rationales (p87–p91, A01–A100) · Appendices A–G (p92–p98) · Final review (p99)",
-     "Web reader — korenart.kr/read/eisei-jp · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
+     "Web reader — · swipe and arrow keys · text size S/M/L · dark mode · resume · tap-to-zoom figures"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約220ページ (100画面) — 図解367点 · 表104点 · 保存チェックリスト100箱（572項目） · 計算カード245枚 · 比較カード40枚 · 要点カード100枚 · 直前核心60選（C01〜C60） · 実戦模擬100問（Q01〜Q100）＋詳細解説100（A01〜A100） · 付録A〜G",
      "PART 1 関係法令①共通（p5〜p18）· PART 2 関係法令②有害（p19〜p28）· PART 3 労働衛生①共通（p29〜p40）· PART 4 労働衛生②有害（p41〜p54）· PART 5 労働生理①（p55〜p60）· PART 6 労働生理②（p61〜p66）— 選任基準50/100/300/1,000人・産業医・事務所衛生基準・作業環境測定・健康診断・有機則・特化則・粉じん則・電離則・酸欠則・WBGT・照度・換気量・騒音・VDT・血液・循環・呼吸・代謝・内分泌",
      "PART 7 直前核心60選（p67〜p76・C01〜C60）· PART 8 実戦模擬100問（p77〜p86・Q01〜Q100・五肢択一①〜⑤各20問）· PART 9 詳細解説（p87〜p91・A01〜A100）· 付録A〜G（p92〜p98：重要数値・計算公式50・制度・化学物質パターン40・比較カード30・ひっかけ罠50・直前10分・16週間チェックリスト・衛生管理者用語60）· 総復習（p99）",
-     "ウェブリーダー — korenart.kr/read/eisei-jp · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 220 頁 (100 畫面) — 圖解 367 點 · 表 104 點 · 儲存型檢核表 100 盒（572 項） · 計算卡 245 張 · 比較卡 40 張 · 核心卡 100 張 · 考前核心 60 選（C01~C60） · 實戰模擬 100 題（Q01~Q100）＋詳細解析 100（A01~A100） · 附錄 A~G",
      "PART 1 關係法令①共通（p5~p18）· PART 2 關係法令②有害（p19~p28）· PART 3 勞動衛生①共通（p29~p40）· PART 4 勞動衛生②有害（p41~p54）· PART 5 勞動生理①（p55~p60）· PART 6 勞動生理②（p61~p66）",
      "PART 7 考前核心 60 選（p67~p76·C01~C60）· PART 8 實戰模擬 100 題（p77~p86·Q01~Q100）· PART 9 詳細解析（p87~p91·A01~A100）· 附錄 A~G（p92~p98）· 總復習（p99）",
-     "網頁閱讀器 — korenart.kr/read/eisei-jp · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
+     "網頁閱讀器 — · 左右滑動·方向鍵 · 字級 S/M/L · 夜間模式 · 續讀 · 點圖表全螢幕放大"
     ]
    },
    "price": {
@@ -35626,28 +35626,28 @@ window.STORE = {
      "第一篇 保險法規（p5~p18, 14 畫面）— 保險法總則·保險契約（第1–124條）·人壽/健康/傷害/年金保險（第125–135-4條）· 保險金信託（第138-2·16-1條）· 業務員管理規則（第3–19-1條）· 洗錢防制法·個人資料保護法·金融消費者保護法",
      "第二篇 保險實務（p19~p64, 46 畫面）— 分類·壽險·年金·健康保險與實支實付新制（2024/7/1 損害填補·正本理賠）· 癌症與重大疾病·長期照顧·傷害保險與失能等級 11 級 80 項· 保費計算·責任準備金·保單借款·核保理賠·稅務（所得稅 24,000 元·遺產稅 1,333 萬·贈與稅 244 萬·實質課稅 8 特徵）· 保險金信託·外幣保單·團體與微型保險",
      "實戰案例 12 大陷阱 · 考前高頻 60 選（p65~p74）· 實戰模擬 100 題（p75~p84）· 詳細解析 100（p85~p89）· 附錄 A~G（p90~p98）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/tw-life-ins-zh · 前 20% 免費 · 左右滑動·方向鍵 · 字體 S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前 20% 免費 · 左右滑動·方向鍵 · 字體 S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ],
     "en": [
      "Textbook-grade web reader, approx. 420 pages (100 screens) — 303 figures · 70 tables · 99 saved checklists (516 items) · 85 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 12 practical traps · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
      "Part 1 Insurance Law (p5–p18, 14 screens) — Insurance Act general provisions and contract (Arts. 1–124), life/health/accident/annuity insurance (Arts. 125–135-4), insurance trust (Arts. 138-2, 16-1), salesperson rules (Arts. 3–19-1), AML Act, privacy Act, FSC Act",
      "Part 2 Insurance Practice (p19–p64, 46 screens) — classification, life, annuity, health and the 2024/7/1 reimbursement reform, critical illness, long-term care, accident and disability grades 11 levels 80 items, premium calculation, reserves, policy loans, underwriting and claims, tax (income deduction 24,000, estate 13.33M / gift 2.44M, 8 substance-over-form features), insurance trust, foreign-currency policies, group and micro insurance",
      "12 practical traps · 60 must-knows (p65–p74) · 100 mock questions (p75–p84) · 100 rationales (p85–p89) · Appendices A–G (p90–p98) · final review (p99)",
-     "Web reader — korenart.kr/read/tw-life-ins-zh · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
+     "Web reader — · first 20% free · swipe & arrow keys · text S/M/L · dark mode · resume · tap a figure to zoom"
     ],
     "jp": [
      "正規教材級ウェブリーダー 約 420 ページ (100 画面) — 図表 303 点 · 表 70 点 · 保存チェックリスト 99 個（516 項目）· 計算カード 85 枚 · 比較カード 35 枚 · 要点カード 100 枚 · 実戦事例 12 大罠 · 考前高頻 60 選(C01–C60) · 実戦模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 付録 A~G",
      "第一篇 保険法規（p5〜p18, 14 画面）— 保険法総則・保険契約（第1–124条）・生命/健康/傷害/年金保険（第125–135-4条）・保険金信託・業務員管理規則・マネーロンダリング防止法・個人情報保護法・金融消費者保護法",
      "第二篇 保険実務（p19〜p64, 46 画面）— 分類・終身・年金・健康保険と実額払い新制（2024/7/1）・がんと重大疾病・長期介護・傷害保険と障害等級 11 級 80 項目・保険料計算・責任準備金・貸付・引受と請求・税務・保険金信託・外貨保険",
      "実戦事例 12 大罠 · 考前高頻 60 選（p65〜p74）· 実戦模擬 100 題（p75〜p84）· 詳細解析 100（p85〜p89）· 付録 A~G（p90〜p98）· 最終整理（p99）",
-     "ウェブリーダー — korenart.kr/read/tw-life-ins-zh · 前20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
+     "ウェブリーダー — · 前20%無料 · スワイプ・矢印キー · 文字S/M/L · ダークモード · 続きから · 図表タップ拡大"
     ],
     "cn": [
      "正規教材級網頁閱讀器 約 420 頁 (100 畫面) — 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 比較卡 35 張 · 核心卡 100 張 · 完整目錄 100 連結 · 實戰案例 12 大陷阱 · 考前高頻 60 選(C01–C60) · 實戰模擬 100 題(Q01–Q100)·詳細解析 100(A01–A100) · 附錄 A~G",
      "第一篇 保險法規（p5~p18, 14 畫面）— 保險法總則·保險契約（第1–124條）·人壽/健康/傷害/年金保險（第125–135-4條）· 保險金信託（第138-2·16-1條）· 業務員管理規則（第3–19-1條）· 洗錢防制法·個人資料保護法·金融消費者保護法",
      "第二篇 保險實務（p19~p64, 46 畫面）— 分類·壽險·年金·健康保險與實支實付新制（2024/7/1 損害填補·正本理賠）· 癌症與重大疾病·長期照顧·傷害保險與失能等級 11 級 80 項· 保費計算·責任準備金·保單借款·核保理賠·稅務（所得稅 24,000 元·遺產稅 1,333 萬·贈與稅 244 萬·實質課稅 8 特徵）· 保險金信託·外幣保單·團體與微型保險",
      "實戰案例 12 大陷阱 · 考前高頻 60 選（p65~p74）· 實戰模擬 100 題（p75~p84）· 詳細解析 100（p85~p89）· 附錄 A~G（p90~p98）· 最終整理（p99）",
-     "網頁閱讀器 — korenart.kr/read/tw-life-ins-zh · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
+     "網頁閱讀器 — · 前20%免費 · 左右滑動·方向鍵 · 字體S/M/L · 深色模式 · 續讀 · 點圖表放大"
     ]
    },
    "price": {

@@ -1,0 +1,354 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   KORENART PRESS — Classic theme overlay (2026-12-23 rollback)
+   Base: pre-design-v2 classic site, 100% same layout / position / sticky / JS.
+   Only colors, borders, surfaces, text size/weight & 3-zone separation:
+     zone ① same-section content : #FFF8EE  + 1.5px solid #E5CFA8
+     zone ② cross-service link    : #EEF3FB  + 1.5px solid #10368B
+     zone ③ ads / promos          : #F3F4F6  + 1.5px dashed #CBD5E1
+   brand navy #10368B · accent orange #EE990B · page background #FFFFFF
+   ══════════════════════════════════════════════════════════════════════════ */
+
+html body {
+  background: #FFFFFF !important;
+}
+html {
+  background: #FFFFFF !important;
+}
+
+/* ───────────────────────── 1. master-frame header (#mpf) ───────────────────────── */
+#mpf {
+  background: #FFFFFF !important;
+  border-bottom: 1.5px solid #CBD5E1 !important;
+}
+#mpf .mpf-row1 { background: #FFFFFF !important; }
+#mpf .mpf-brand--logo .mpf-kp {
+  width: auto !important; height: 26px !important; padding: 0 !important;
+  border-radius: 0 !important; background: transparent !important;
+  box-shadow: none !important; overflow: visible !important;
+  display: inline-flex; align-items: center;
+}
+#mpf .mpf-brand--logo .mpf-kp__img {
+  width: auto !important; height: 26px !important; max-width: 210px !important;
+  display: block !important; border-radius: 0 !important; object-fit: contain;
+}
+#mpf .mpf-brand--logo .mpf-brandtx { display: none !important; }
+
+#mpf .kptabs { background: transparent !important; }
+#mpf .kptab {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important;
+  font-weight: 800 !important; font-size: 15px !important;
+  padding: 10px 10px !important; min-height: 42px;
+  background: #FFFFFF !important; color: #10368B !important;
+  border: 1.5px solid #CBD5E1 !important; border-radius: 12px !important;
+  box-shadow: none !important; filter: none !important;
+}
+#mpf .kptab--on,
+#mpf .kptab[aria-current="page"],
+#mpf .kptab.kptab--on {
+  background: #10368B !important; color: #FFFFFF !important;
+  border-color: #10368B !important;
+}
+
+#mpf .mpf-ubtn {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important;
+  font-weight: 700 !important; font-size: 14px !important;
+  padding: 7px 12px !important; min-height: 34px;
+  background: #FFFFFF !important; color: #10368B !important;
+  border: 1.5px solid #CBD5E1 !important; border-radius: 999px !important;
+  box-shadow: none !important;
+}
+#mpf .mpf-ubtn--signup { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+#mpf .mpf-ubtn--start  { background: #FFFFFF !important; color: #10368B !important; border-color: #10368B !important; }
+#mpf .mpf-ubtn--ticket,
+#mpf .mpf-ubtn--ticket.is-vip {
+  background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important;
+  font-weight: 800 !important;
+}
+#mpf .mpf-lang__a.is-on { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+#mpf .mpf-lang__more { color: #10368B !important; border-color: #CBD5E1 !important; font-weight: 700 !important; }
+
+/* ───────────────────────── 2. ticket badge (orange pill, white bold) ───────────────────────── */
+html body .ktl-badge,
+html body .ktl-badge:not(.is-vip),
+html body .ktl-badge.is-vip {
+  background: #EE990B !important; color: #FFFFFF !important;
+  font-weight: 800 !important; border-color: #EE990B !important;
+  box-shadow: 0 2px 8px rgba(238,153,11,.35) !important;
+}
+html body .ktl-badge .ktl-ico { color: #FFFFFF !important; }
+
+/* ───────────────────────── 3. store hub (korenart.kr/store/*) ───────────────────────── */
+html body .km-banner { background: #10368B !important; color: #FFFFFF !important; }
+html body .km-banner * { color: #FFFFFF !important; }
+html body .hero--slim { background: #FFFFFF !important; }
+html body .hero--slim .hero__title { color: #10368B !important; }
+/* play / fortune top hero → deep navy band with white bold text */
+html body > header.hero { background: #10368B !important; color: #FFFFFF !important; }
+html body > header.hero h1, html body > header.hero .hero__sub { color: #FFFFFF !important; }
+html body > header.hero .hero__sub { color: #D6E0F5 !important; }
+html body > header.hero .hero__chip { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.35) !important; color: #FFFFFF !important; }
+html body .hero__benefit { color: #10368B !important; }
+html body .hero__lede { color: #334155 !important; }
+html body .km-hero-form {
+  background: #FFF8EE !important;
+  border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+}
+html body .kmhf__input { background: #FFFFFF !important; border: 1.5px solid #CBD5E1 !important; color: #0F172A !important; }
+html body .kmhf__btn,
+html body #km-hero-form .kmhf__btn {
+  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+  font-weight: 800 !important; display: inline-flex !important;
+  align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important;
+}
+html body .kmhf__note { background: #10368B !important; color: #FFFFFF !important; border-radius: 10px !important; }
+html body .kmhf__note * { color: #FFFFFF !important; }
+html body .kmhf__label, html body .km-banner { letter-spacing: -.01em; }
+
+/* top3 flagship band → deep navy band with white bold text */
+html body .top3 {
+  background: #10368B !important; color: #FFFFFF !important;
+}
+html body .top3__h { color: #FFFFFF !important; }
+html body .top3__h small { color: #D6E0F5 !important; }
+html body .top3 .pcard {
+  background: #0C2B70 !important; border: 1.5px solid #FFFFFF33 !important; color: #FFFFFF !important;
+}
+html body .top3 .pcard__t, html body .top3 .pcard__s, html body .top3 .pcard__p { color: #FFFFFF !important; }
+html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; }
+html body .top3 .card__btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .top3 .card__btn--buy { background: #FFFFFF !important; color: #10368B !important; border-color: #FFFFFF !important; }
+
+/* category boxes (store hub) */
+html body .catshow__sec {
+  background: #FFF8EE !important;
+  border: 1.5px solid #E5CFA8 !important;
+  border-radius: 14px !important;
+  padding: 14px 14px 12px !important;
+  margin: 14px 0 !important;
+}
+html body .catshow__head { margin: 0 0 8px !important; }
+html body .catshow__sec .catshow__head a,
+html body .catshow__sec .catshow__head h2,
+html body .catshow__sec .catshow__head h3 { color: #10368B !important; }
+html body .catshow__more {
+  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+  border-radius: 999px !important;
+}
+html body .cathead { color: #10368B !important; }
+html body .gblock {
+  background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+  padding: 14px !important; margin: 12px 0 !important;
+}
+
+/* cards on store hub */
+html body .card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E5CFA8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(16,54,139,.05) !important;
+}
+html body .card:hover { border-color: #10368B !important; }
+html body .card__title { color: #10368B !important; }
+html body .card__cat { color: #4B5563 !important; }
+html body .badge-launch { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .card__adflag { background: #F3F4F6 !important; color: #475569 !important; border: 1px dashed #CBD5E1 !important; }
+html body .badge-free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .card__btn--free {
+  background: #FFFFFF !important; color: #10368B !important; border: 1.5px solid #10368B !important;
+}
+html body .card__btn--buy {
+  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+}
+html body .card .card__btn .cb__t,
+html body .pcard__actions .card__btn .cb__t {
+  font-size: 14px !important; font-weight: 800 !important; line-height: 1.1 !important;
+}
+html body .card__btn .cb__s { font-size: 11px !important; line-height: 1.15 !important; }
+html body .card__btn, html body .pcard__actions .card__btn {
+  display: flex !important; flex-direction: column !important;
+  align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important;
+}
+
+/* store: catnav chips / comic genre chips / misc buttons */
+html body .mtab,
+html body #maintabs .mtab,
+html body .cgenre,
+html body .hubcat,
+html body .hubcats__toggle,
+html body .hubsort,
+html body .hcat__more,
+html body .chips a, html body .chip,
+html body .kwchip {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important;
+  font-weight: 700 !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #FFFFFF !important; color: #10368B !important;
+  border-radius: 999px !important;
+}
+html body #maintabs .mtab[aria-selected="true"],
+html body .mtab[aria-selected="true"],
+html body .mtab.is-on,
+html body .mtab[aria-pressed="true"],
+html body #maintabs .mtab.is-on,
+html body .cgenre[aria-selected="true"],
+html body .cgenre.is-on,
+html body .hubcat.is-on,
+html body .hubcat.is-on b,
+html body .hubsort.is-on {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+}
+html body .hubcats__toggle[aria-expanded="true"] { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .kwrow { background: transparent !important; }
+html body .kwchip { font-size: 12.5px !important; padding: 5px 10px !important; }
+
+/* store: top5 / bundles / passes / share end / fortune cross link */
+html body .top5 { background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important; }
+html body .bundles, html body .subs { background: #FFFFFF !important; }
+html body .fc-store-sec {
+  background: #EEF3FB !important; border: 1.5px solid #10368B !important; border-radius: 14px !important;
+}
+html body .km-share-end {
+  background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+}
+html body .km-share-end .km-copybig { color: #10368B !important; }
+html body .btn--primary { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .btn--ghost { background: #FFFFFF !important; color: #10368B !important; border: 1.5px solid #10368B !important; }
+html body .btn {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+}
+
+/* ───────────────────────── 4. play hub (gameok / play/*) ───────────────────────── */
+html body main#hub .sec,
+html body main#hub .why,
+html body main#hub .freemap,
+html body main#hub .adfree,
+html body main#hub .dailysec {
+  background: #FFF8EE !important;
+  border: 1.5px solid #E5CFA8 !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+  margin: 14px 0 !important;
+}
+html body main#hub .hcat {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E5CFA8 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  margin: 12px 0 !important;
+}
+html body main#hub .hcat__head { color: #10368B !important; }
+html body main#hub .hcat__head h3, html body main#hub .hcat__head a { color: #10368B !important; }
+html body #hub h2 { color: #10368B !important; }
+html body .vipbanner, html body .vipbanner__row { background: #FFFFFF !important; }
+html body .vipstrip, html body .vipstrip.is-vip { background: #10368B !important; color: #FFFFFF !important; }
+html body .vipstrip .btn--vip { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .vipbanner__big { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .nyangbar { background: #EE990B !important; color: #FFFFFF !important; }
+html body .topnav { background: #FFFFFF !important; border-bottom: 1.5px solid #CBD5E1 !important; }
+html body .topnav a { color: #10368B !important; font-weight: 700 !important; }
+html body .aistrip {
+  background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+}
+html body .aistrip__btn {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+}
+/* cross-service cards (brain / benefit / tarot / fortune-slim / recbar / freemap links) */
+html body .xstrip .xcard,
+html body .xcard,
+html body .xcard--benefit,
+html body .xcard--tarot,
+html body .fortune-slim,
+html body .recbar,
+html body .recbar__card,
+html body .freemap__card,
+html body .freemap__card--book,
+html body .gd-link--lib {
+  background: #EEF3FB !important;
+  border: 1.5px solid #10368B !important;
+  border-radius: 14px !important;
+}
+html body .xcard .xcard__go, html body .fortune-slim__go, html body .recbar__learn {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+}
+/* ads / promo / monetize slots → neutral dashed gray */
+html body .ad-slot,
+html body [data-mz-ad],
+html body .mz-adslot,
+html body .mz-midblock,
+html body .affslot,
+html body .affbox,
+html body .mz-affwrap,
+html body .mz-pickle,
+html body .mz-invitebar,
+html body .recbar__card .ad,
+html body ins.adsbygoogle {
+  background: #F3F4F6 !important;
+  border: 1.5px dashed #CBD5E1 !important;
+  border-radius: 12px !important;
+}
+html body .mz-pickle__cta,
+html body .mz-invitebar__cta,
+html body .mz-aff__cta {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+}
+
+/* play game cards */
+html body .gcard {
+  background: #FFFFFF !important; border: 1.5px solid #E5CFA8 !important; border-radius: 12px !important;
+}
+html body .gcard__free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+
+/* ───────────────────────── 5. shop / community / fortune / tarot / benefit / brain ───────────────────────── */
+html body .sh-top, html body .cm-top { background: #FFFFFF !important; border-bottom: 1.5px solid #CBD5E1 !important; }
+html body .sh-catblock, html body .sh-pick, html body .sh-trust__card, html body .sh-foryou, html body .sh-sec,
+html body .cm-post, html body .cm-card, html body .cm-hero, html body .cm-sec {
+  background: #FFF8EE !important;
+  border: 1.5px solid #E5CFA8 !important;
+  border-radius: 14px !important;
+}
+html body .cm-hero { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .cm-hero__h1, html body .cm-hero p { color: #FFFFFF !important; }
+html body .sh-pill, html body .sh-quick__chip, html body .cm-gchip, html body .cm-tab, html body .sh-qlink {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important; font-weight: 700 !important;
+  background: #FFFFFF !important; color: #10368B !important;
+  border: 1.5px solid #CBD5E1 !important; border-radius: 999px !important;
+}
+html body .cm-tab.is-on, html body .sh-pill.is-on, html body .sh-quick__chip.is-on {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+}
+html body .cm-btn, html body .sh-search__btn, html body .sh-pick__cta, html body .cm-act, html body .cm-cta__a,
+html body .cm-btn--sm, html body .sh-sec__more, html body .sh-catblock__head a, html body .sh-foryou__chip {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+}
+
+
+/* ───────────────────────── 6. footer / small bits ───────────────────────── */
+html body .footer, html body .site-foot, html body .sh-foot, html body .cm-foot {
+  background: #FFFFFF !important; border-top: 1.5px solid #CBD5E1 !important;
+}
+html body #toTop, html body .mz-top {
+  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+}
+
+@media (max-width: 460px) {
+  #mpf .mpf-brand--logo .mpf-kp,
+  #mpf .mpf-brand--logo .mpf-kp__img { height: 20px !important; max-width: 150px !important; }
+  #mpf .mpf-kptab, #mpf .kptab { font-size: 14px !important; padding: 9px 6px !important; }
+  #mpf .mpf-ubtn { font-size: 13px !important; padding: 6px 10px !important; }
+}

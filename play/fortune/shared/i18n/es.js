@@ -108,7 +108,7 @@
       childTitle: 'Palacio de los hijos y de la vejez',
       zodiacTitle: 'Bonus: signo zodiacal occidental', zodiacSub: 'Tu signo solar según la fecha, con una previsión para 2027',
       wheelTitle: 'Rueda natal oriental-occidental', wheelSub: 'Los 12 signos zodiacales y tus Cuatro Pilares en un solo círculo',
-      relatedTitle: 'Libros y juegos gratis para cultivar tu suerte', relatedSub: 'Guías prácticas de korenart.kr y un patio de juegos gratis relacionados con tu lectura',
+      relatedTitle: 'Libros y juegos gratis para cultivar tu suerte', relatedSub: 'Guías prácticas de y un patio de juegos gratis relacionados con tu lectura',
       methodTitle: 'Cómo se calcula esta carta', methodBody: 'Tus pilares se construyen con los tiempos calculados astronómicamente de los 24 términos solares (hora normal de Asia Oriental) y los datos del calendario lunar del Instituto de Astronomía de Corea. El pilar del año cambia en el inicio de la primavera (Lichun) y el pilar del día cambia a las 23:00 (hora Zi nocturna). Los porcentajes de elementos suman los troncos ocultos de cada rama para seis caracteres (tres pilares) u ocho (cuatro pilares). El elemento útil se elige según el equilibrio fuerte/débil y la estación. Los ciclos de suerte comienzan con la regla 3 días = 1 año.',
       disclaimer: 'Las lecturas de fortuna son orientaciones interpretativas tradicionales para reflexionar y disfrutar. Toma las grandes decisiones con los hechos del mundo real en la mano.',
       backTop: 'Volver arriba', adLabel: 'Publicidad',
@@ -400,9 +400,9 @@
       }
     },
     related: {
-      freeLabel: 'Gratis', storeName: 'Librería korenart.kr', storeDesc: 'Ebooks, kits prácticos y guías de examen en cuatro idiomas',
+      freeLabel: 'Gratis', storeName: 'Librería ', storeDesc: 'Ebooks, kits prácticos y guías de examen en cuatro idiomas',
       guidesName: 'Guías gratis 2027', guidesDesc: 'Guías gratuitas sobre exámenes, impuestos, salud y derecho cotidiano',
-      playName: 'Patio de juegos gratis gameok.net', playDesc: '100 juegos — cartas, ajedrez, go, sudoku, palabras — gratis y sin registro',
+      playName: 'Patio de juegos gratis ', playDesc: '100 juegos — cartas, ajedrez, go, sudoku, palabras — gratis y sin registro',
       guidesGo: 'Guías →',
       titles: {
         'money-leaks': '33 fugas silenciosas de dinero', 'etf-dividend-start': 'Primer ETF y primeros dividendos', 'bizcalc-kit': 'Calculadoras para autónomos y microempresas', 'one-line-biz': 'La palanca de una frase', 'career-40-reset': 'Reiniciar carrera y patrimonio a los 40+', 'job-interview-kit': 'Kit de entrevista y negociación salarial', 'ai-workflow': 'Automatizar el trabajo con IA — 12 flujos', 'creator-kit': 'Monetización de creador y calendario de contenido', 'calm-boundary': 'Límites serenos: 25 frases', 'burnout-reset-21': 'El reinicio de burnout de 21 días', 'healthy-meeting-guide': 'Guía de reuniones sanas', 'health-aging': 'Envejecer despacio: músculo, glucosa, sueño', 'deep-sleep-routine': 'Rutina nocturna de 20 minutos para dormir profundo', 'blood-test-decoder': 'Leer tu análisis de sangre', 'comic-money-escape': 'Escapar del sueldo — webtoon'
