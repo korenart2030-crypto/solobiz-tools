@@ -90,7 +90,8 @@
     brain: { ico: '🧠', t: { ko: '두뇌 나이 테스트', en: 'Brain Age Test', ja: '脳年齢テスト', zh: '腦年齡測試', de: 'Gehirnalter-Test', fr: 'Test d’âge cérébral', es: 'Test de edad cerebral' } },
     benefit: { ico: '💰', t: { ko: '숨은 지원금 자가진단', en: 'Hidden Benefits Check', ja: '給付・還付金セルフ診断', zh: '隱藏補助金自我檢測', de: 'Förderungen-Check', fr: 'Aides cachées', es: 'Ayudas ocultas' } }
   };
-  var s4 = (LANG === 'ko' || LANG === 'en' || LANG === 'ja' || LANG === 'zh') ? LANG : 'en';
+  /* 2026-12-23 — de/fr/es 도 fortune·tarot·brain·benefit 7개 언어 페이지가 있으므로 en 으로 떨어뜨리지 않는다 */
+  var s4 = LANG;
   function toolUrl(fid) {
     var base = IS_GAMEOK ? '/' : '/play/';
     if (fid === 'saju') return base + 'fortune/' + s4 + '/';
