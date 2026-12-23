@@ -114,3 +114,53 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + var(--cg
   #maintabs .mtab em{font-size:11.6px;padding:1px 5px;min-width:16px}
   #maintabs .mtab--back{padding:7px 9px}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 Design v2 — Sky-Indigo Bright Modern (Slot 1)
+   · 흰색 sticky 바 + 1px #E2E8F0 헤어라인 · 활성 알약 #2563EB · 더보기 칩 흰 바탕 + #2563EB 보더
+   · 이 파일은 main-ui.css 보다 먼저 로드되므로 html .mtabs ... 로 특이도를 올려 덮는다.
+   · #11 1줄 최소화 JS 로직(catnav.js)은 0줄 변경 — 색·테두리·터치 높이만 손댄다.
+   ══════════════════════════════════════════════════════════════════════════ */
+html .catnav{background:#FFFFFF;border-top:0;border-bottom:1px solid var(--kp-line,#E2E8F0);box-shadow:none}
+html .catnav__btn{background:#FFFFFF;border:1px solid var(--kp-line,#E2E8F0);color:var(--kp-ink2,#475569);font-weight:700;min-height:38px}
+html .catnav__btn:hover{background:#F8FAFC;border-color:var(--kp-brand-ring,#BFDBFE);color:var(--kp-brand-deep,#1D4ED8)}
+html .catnav__btn em{background:#F1F5F9;color:var(--kp-muted,#64748B)}
+html .catnav__btn[aria-pressed="true"]{background:var(--kp-brand,#2563EB);border-color:var(--kp-brand,#2563EB);color:#FFFFFF;box-shadow:0 4px 12px -6px rgba(37,99,235,.55)}
+html .catnav__btn[aria-pressed="true"] em{background:rgba(255,255,255,.22);color:#FFFFFF}
+
+/* 분류 바 (nav.mtabs#maintabs) — 흰 바탕 + 헤어라인 */
+html .mtabs{background:#FFFFFF;border-bottom:1px solid var(--kp-line,#E2E8F0)}
+html .mtabs .mtab{background:#FFFFFF;border:1px solid var(--kp-line,#E2E8F0);color:var(--kp-ink2,#475569);font-weight:700;min-height:38px;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+html .mtabs .mtab:hover{background:#F8FAFC;border-color:var(--kp-brand-ring,#BFDBFE);color:var(--kp-brand-deep,#1D4ED8)}
+html .mtabs .mtab em{background:#F1F5F9;color:var(--kp-muted,#64748B);font-weight:700}
+html .mtabs .mtab[aria-selected="true"]{background:var(--kp-brand,#2563EB);border-color:var(--kp-brand,#2563EB);color:#FFFFFF;font-weight:800;box-shadow:0 4px 12px -6px rgba(37,99,235,.55)}
+html .mtabs .mtab[aria-selected="true"] em{background:rgba(255,255,255,.24);color:#FFFFFF}
+html .mtabs .mtab--back{background:var(--kp-brand-soft,#EFF6FF);border-color:var(--kp-brand-ring,#BFDBFE);color:var(--kp-brand-deep,#1D4ED8);font-weight:800}
+html .mtabs .mtab--back:hover{background:#DBEAFE;border-color:#93C5FD;color:var(--kp-brand-deep,#1D4ED8)}
+
+/* 더보기/접기 칩 — 빨간 원색 알약 폐지 → #FFFFFF + 1.5px #2563EB 보더 + #1D4ED8 글씨 */
+html .mtabs .mtabs__toggle{background:#FFFFFF;border:1.5px solid var(--kp-brand,#2563EB);color:var(--kp-brand-deep,#1D4ED8);font-weight:800;border-radius:999px;box-shadow:0 2px 8px -4px rgba(37,99,235,.45)}
+html .mtabs .mtabs__toggle:hover,html .mtabs .mtabs__toggle:active{background:var(--kp-brand-soft,#EFF6FF);border-color:var(--kp-brand-deep,#1D4ED8);color:var(--kp-brand-deep,#1D4ED8)}
+html .mtabs .mtabs__toggle:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+
+@media (max-width:720px){
+  /* 터치 목표 높이 40px — 한 줄 최소화(#11) 폭 계산은 catnav.js 가 실측한다 */
+  html .mtabs .mtab{min-height:40px}
+  html .mtabs .mtabs__toggle{min-height:40px}
+}
+
+/* 검색 위 작은 배너(.ux-wt) — 베이지 → 흰 카드 + 블루 포인트 */
+html .ux-topsearch .ux-wt{background:#FFFFFF;border:1px solid var(--kp-line,#E2E8F0);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(37,99,235,.06)}
+html .ux-wt__tag{color:var(--kp-brand-deep,#1D4ED8)}
+html .ux-wt__t{color:var(--kp-ink,#0F172A);letter-spacing:-.02em}
+html .ux-wt__go{color:var(--kp-brand,#2563EB)}
+
+/* 2026-12-23 08:52~08:55 사용자 지시 — 안쪽 여백은 줄이고 글씨는 시원하게(14.5px, 700) · 칩 앞 이모지는 catnav.js labelOf 가 표시에서만 제거 */
+@media (max-width:720px){
+  html .mtabs .mtab{padding:7px 10px;font-size:14.5px;line-height:1.15;font-weight:700}
+  html .mtabs .mtab em{font-size:12.4px;padding:1px 6px;min-width:18px}
+  html .mtabs .mtabs__toggle{padding:0 12px;font-size:14.5px;font-weight:700}
+}
+@media (min-width:721px){
+  html .mtabs .mtab{padding:7px 12px;font-size:14.5px;line-height:1.15}
+}

@@ -1,0 +1,114 @@
+/* ============================================================
+   KORENART PRESS × GAMEOK — Design System v2
+   🩵 Sky-Indigo Bright Modern Editorial (2026-12-23 확정)
+   ------------------------------------------------------------
+   · 사용자 최종 선택: "스카이-인디고 블루 (책 + 플레이 결합 · 밝고 세련된 올인원 앱)"
+   · 이 파일은 "디자인 토큰 + 전역 타이포 + 3단 라벨 배지 + 포커스"만 담당한다.
+     JS 로직 · 라우팅 · URL · API · 결제 · 티켓 경제 · 광고 슬롯 · hreflang 은 0줄 변경.
+   · 롤백: 이 stylesheet 를 부르는 <link> 한 줄(master-frame.js 의 #kp-design-v2 주입 또는 HTML link)을
+     지우면 1초 만에 이전 디자인으로 돌아간다.
+   · 배포 위치: korenart.kr/assets/css/kp-design-v2.css · gameok.net/assets/css/kp-design-v2.css (동일 바이트)
+   ============================================================ */
+
+:root{
+  /* ---- Brand & surfaces (Sky-Indigo) ---- */
+  --kp-bg:#FFFFFF;                 /* 카드·헤더 베이스 */
+  --kp-surface:#F6F8FC;            /* 섹션 바닥 — 맑은 쿨화이트 */
+  --kp-surface-2:#F1F5F9;          /* 트랙·칩 바닥 */
+  --kp-ink:#0F172A;                /* Slate-900 주 텍스트 */
+  --kp-ink2:#475569;               /* Slate-600 보조 텍스트 */
+  --kp-muted:#64748B;              /* Slate-500 보조·비활성 아이콘 */
+  --kp-line:#E2E8F0;               /* 1px 헤어라인 */
+  --kp-brand:#2563EB;              /* Royal Trust Blue — 단색 액션·링크·버튼 */
+  --kp-brand-deep:#1D4ED8;         /* 호버·진한 텍스트 (Blue-700) */
+  --kp-brand-hover:#1D4ED8;
+  --kp-brand-ink:#1E3A8A;          /* Blue-900 — 틴트 위 본문 */
+  --kp-brand-soft:#EFF6FF;         /* Blue-50 틴트 배경 */
+  --kp-brand-soft-border:#DBEAFE;  /* Blue-100 틴트 테두리 */
+  --kp-brand-ring:#BFDBFE;         /* Blue-200 — 알약 테두리·포커스 */
+  --kp-grad:linear-gradient(135deg,#0EA5E9 0%,#4F46E5 100%);  /* 브랜드 그라디언트 (로고·주요 CTA·히어로 포인트) */
+  --kp-sky:#0EA5E9;
+  --kp-indigo:#4F46E5;
+  --kp-rose:#E11D48;               /* 활성 포인트·마감·경고만 절제 사용 */
+  --kp-red:#DC2626;
+  --kp-violet-soft:#F5F3FF;
+  --kp-violet-border:#C4B5FD;
+  --kp-violet:#4F46E5;
+  /* ---- Shape & elevation ---- */
+  --kp-radius:16px;
+  --kp-radius-sm:10px;
+  --kp-radius-pill:999px;
+  --kp-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(37,99,235,.06);
+  --kp-shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --kp-shadow-lg:0 20px 50px -12px rgba(15,23,42,.25);
+  /* ---- Type ---- */
+  --kp-font:"Pretendard Variable","Pretendard","Inter",system-ui,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;
+  /* ---- 3-tier label badges (#23) ---- */
+  --kp-tier1-bg:#EFF6FF; --kp-tier1-ink:#1D4ED8; --kp-tier1-line:#DBEAFE;
+  --kp-tier2-bg:#F1F5F9; --kp-tier2-ink:#334155; --kp-tier2-line:#E2E8F0;
+  --kp-tier3-bg:#F8FAFC; --kp-tier3-ink:#94A3B8; --kp-tier3-line:#EEF2F7;
+}
+
+/* ---------- 전역 타이포 (밝고 선명한 본문) ---------- */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{
+  font-family:var(--kp-font);
+  color:var(--kp-ink);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+p,li,dd,dt,figcaption,blockquote{ word-break:keep-all; overflow-wrap:break-word; }
+h1,h2,h3,h4,h5,h6{ letter-spacing:-.02em; color:var(--kp-ink); }
+::selection{ background:#DBEAFE; color:#0F172A; }
+
+/* ---------- 키보드 포커스 (crisp ring · :where 로 0 특이도 → 기존 컴포넌트 스타일을 이기지 않는다) ---------- */
+:where(a,button,[role="button"],summary,select,textarea,input[type="button"],input[type="submit"]):focus-visible{
+  outline:2.5px solid var(--kp-brand);
+  outline-offset:2px;
+  border-radius:8px;
+}
+
+/* ---------- 3단 라벨 배지 통일 (#23) ----------
+   ① 무료 추천 서비스(우리 자체 무료 서비스) ② 제휴 서비스(외부 제휴 링크) ③ AD/광고(AdSense 등 법적 명시) */
+.kp-tier{
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 10px; border-radius:999px;
+  border:1px solid transparent;
+  font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1.5;
+  white-space:nowrap; vertical-align:middle;
+}
+.kp-tier--free,.kp-tier--tier1{ background:var(--kp-tier1-bg); color:var(--kp-tier1-ink); border-color:var(--kp-tier1-line); }
+.kp-tier--partner,.kp-tier--tier2{ background:var(--kp-tier2-bg); color:var(--kp-tier2-ink); border-color:var(--kp-tier2-line); }
+.kp-tier--ad,.kp-tier--tier3{ background:var(--kp-tier3-bg); color:var(--kp-tier3-ink); border-color:var(--kp-tier3-line); font-weight:700; }
+
+/* ---------- 공용 유틸리티 (새 컴포넌트·슬롯 2/3에서 선택적으로 사용) ---------- */
+.kp-card{
+  background:var(--kp-bg); border:1px solid var(--kp-line); border-radius:var(--kp-radius);
+  box-shadow:var(--kp-shadow);
+}
+.kp-pill{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:40px; padding:0 14px; border-radius:999px;
+  border:1px solid var(--kp-line); background:var(--kp-bg); color:var(--kp-ink2);
+  font-weight:700; font-size:13px; line-height:1; text-decoration:none;
+}
+.kp-pill:hover{ border-color:var(--kp-brand-ring); background:#F8FAFC; color:var(--kp-brand-deep); }
+.kp-pill--primary{ background:var(--kp-brand); border-color:var(--kp-brand); color:#FFFFFF; font-weight:800; }
+.kp-pill--primary:hover{ background:var(--kp-brand-deep); border-color:var(--kp-brand-deep); color:#FFFFFF; }
+.kp-pill--on{ background:var(--kp-brand-soft); border-color:var(--kp-brand-ring); color:var(--kp-brand-deep); font-weight:800; }
+.kp-ico{ flex:none; display:block; }
+
+/* ---------- 라인 SVG 아이콘 공통 (이모지 대체 · 단색 currentColor) ---------- */
+.kptab__ico,.mpf-ico,.ktl-ico svg{ stroke:currentColor; }
+
+/* ---------- 티켓 배지 안 라인 SVG · 접근성 전용 텍스트 ---------- */
+.ktl-ico{ display:inline-flex; align-items:center; justify-content:center; flex:none; color:currentColor; }
+.ktl-ico svg{ display:block; width:16px; height:16px; }
+.ktl-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ scroll-behavior:auto !important; }
+}

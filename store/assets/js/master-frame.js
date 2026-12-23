@@ -36,7 +36,7 @@
   var GK = 'https://' + 'gameok' + '.net';
   var K_START = 'korenart_start_screen_v1';
   var K_FROMAPP = 'korenart_from_app_v1';
-  var VERSION = '2026-12-23tl1';
+  var VERSION = '2026-12-23dv2';
   /* 2026-12-22 — 기기·브라우저 판별 (설치 버튼: 안드로이드 비크롬 → intent:// 로 크롬 자동 실행) */
   var UA = '';
   try { UA = navigator.userAgent || ''; } catch (e0) {}
@@ -113,6 +113,10 @@
       install: '📲 Añadir a pantalla de inicio', installNote: 'Añádalo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
       guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone Safari: Compartir → «Añadir a pantalla de inicio».', close: 'Cerrar', reinstallHint: '¿Borraste el icono? Instalar de nuevo aquí' }
   };
+
+  /* ---------- Design System v2 (2026-12-23 Sky-Indigo) — 표시 전용 텍스트 정리 ----------
+     2026-12-23 08:54 사용자 지시: 탭·버튼 앞의 작은 그림·이모지(📚🎮🔮🌐📱 등)를 없애고 또렷한 글씨만 남긴다. */
+  function stripIco(s) { return String(s == null ? '' : s).replace(/^(?:📚|🎮|🔮|🌐|📱|🛍️|💬|👤|🎫|👑)+\s*/u, ''); }
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
   var MAIN4 = ['ko', 'en', 'ja', 'zh'];
   var NATIVE = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', de: 'Deutsch', fr: 'Français', es: 'Español' };
@@ -360,10 +364,12 @@
   }
   /* 2026-12-22 — 앱 안(standalone/?app=1)에서는 3탭 모두 korenart.kr 내부 경로만 (주소창 0px 유지).
      일반 웹 브라우저에서 gameok.net 은 기존처럼 gameok.net 경로를 그대로 쓴다. */
-  function storeHome() { return IS_GAMEOK ? (KA + '/store/' + S4 + '/') : ('/store/' + S4 + '/'); }
-  function gamesHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/'); }
+  /* 2026-12-23 dv2 — 탭 이동 URL 에 항상 ?lang=<lang> 을 붙인다. (실사용자 버그: 홈화면 앱에서 /store/ko/ → '게임' 탭을 눌렀을 때
+     play/ko/ 의 즉시 리다이렉트가 남아 있던 localStorage(knplay_lang_v1='en')를 보고 해외 언어판으로 튕겼다.) */
+  function storeHome() { return (IS_GAMEOK ? (KA + '/store/' + S4 + '/') : ('/store/' + S4 + '/')) + '?lang=' + S4; }
+  function gamesHome() { return (IS_GAMEOK ? (INAPP ? (KA + '/play/' + LANG + '/') : ('/' + LANG + '/')) : ('/play/' + LANG + '/')) + '?lang=' + LANG; }
   /* 2026-12-22 EU — fortune/{de,fr,es}/ now exists → every language keeps its own fortune page */
-  function fortuneHome() { return IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + LANG + '/') : ('/fortune/' + LANG + '/')) : ('/play/fortune/' + LANG + '/'); }
+  function fortuneHome() { return (IS_GAMEOK ? (INAPP ? (KA + '/play/fortune/' + LANG + '/') : ('/fortune/' + LANG + '/')) : ('/play/fortune/' + LANG + '/')) + '?lang=' + LANG; }
   function memberHome() { return IS_GAMEOK ? (KA + '/store/member/?lang=' + S4) : ('/store/member/?lang=' + S4); }
 
   /* 2026-12-22 — 언어 전환 링크에는 ?lang=<t> 를 반드시 붙인다.
@@ -718,6 +724,8 @@
     /* 🎫 무료 열람권 N장 (또는 👑 VIP 무제한) — 로그인 여부와 관계없이 항상 표시 (body.playing 게임 플레이 중에만 CSS 로 숨김) */
     var tl = window.KTlLoop;
     var tbt = tl ? tl.badgeText() : (tl && tl.isVip && tl.isVip() ? T.vip : fmtTickets(st.credits));
+    /* 08:54 사용자 지시 — 배지 알약 안에 이모지(🎫/👑) 없이 또렷한 글씨만. (2.5초 refresh 가 다시 그릴 때도 이모지가 되살아나지 않도록 여기서 제거) */
+    tbt = String(tbt == null ? '' : tbt).replace(/^(?:🎫|👑)\s*/u, '');
     var badge = addBtn('mpf-ubtn--ticket' + ((tl && tl.isVip && tl.isVip()) ? ' is-vip' : ''), tbt, { 'data-mpf': 'tickets', 'data-ktl-badge': '1' });
     badge.addEventListener('click', function () { if (window.KTlLoop && KTlLoop.openModal) { try { KTlLoop.openModal(); } catch (e) {} } else { location.href = memberHome(); } });
     if (st.logged) {
@@ -740,7 +748,7 @@
         addLink('mpf-ubtn--signup', T.signup, KA + '/store/member/?lang=' + S4, { 'data-mpf': 'signup' });
       }
     }
-    var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' });
+    var sb = addBtn('mpf-ubtn--start', stripIco(T.start), { 'data-mpf': 'start' });
     sb.addEventListener('click', openStart);
     if (INAPP) {
       /* 앱 안에서는 반대 도메인 링크도 history 를 쌓지 않고 교체 이동 */
@@ -780,12 +788,25 @@
       document.documentElement.classList.add('mpf-on');
       try { document.documentElement.setAttribute('data-mpf-page', PAGE); } catch (e) {}
 
+      /* Design System v2 — Bright Modern Sky-Indigo 토큰 CSS. 이 link 한 줄(또는 이 블록)을 지우면 즉시 원상복구(1초 롤백). */
+      try {
+        if (!document.getElementById('kp-design-v2')) {
+          var d2 = document.createElement('link');
+          d2.id = 'kp-design-v2'; d2.rel = 'stylesheet';
+          d2.href = (IS_GAMEOK ? GK : KA) + '/assets/css/kp-design-v2.css?v=20261223dv2';
+          (document.head || document.documentElement).appendChild(d2);
+        }
+      } catch (eD2) {}
+
       var root = el('div', { id: 'mpf', 'data-mpf': 'root', 'data-mpf-page': PAGE, 'data-mpf-lang': LANG });
 
       /* Row 1 */
       var r1 = el('div', { class: 'mpf-row1', 'data-mpf': 'row1' });
       var brand = el('a', { class: 'mpf-brand', href: appQuery(storeHome()), 'aria-label': 'KORENART PRESS' });
-      brand.appendChild(el('span', { class: 'mpf-kp', 'aria-hidden': 'true' }, 'KP'));
+      /* 2026-12-23 08:53 사용자 지시 — 헤더의 KP 글자 박스 폐지. 새 Sky-Indigo 책+플레이 아이콘 이미지로 통일(파비콘·앱 아이콘과 같은 파일). */
+      var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img', src: (IS_GAMEOK ? (GK + '/shared/icons/icon-v2-192.png') : (KA + '/assets/icon-v2-192.png')) + '?v=20261223dv2', alt: '', width: '32', height: '32', decoding: 'async' }));
+      brand.appendChild(kpMark);
       brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART PRESS'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
       r1.appendChild(brand);
@@ -797,7 +818,8 @@
         lang.appendChild(a);
       });
       var moreWrap = el('span', { style: 'position:relative;display:inline-flex' });
-      var moreBtn = el('button', { type: 'button', class: 'mpf-lang__more', 'data-mpf': 'lang-more', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-lang-menu' }, (MAIN4.indexOf(LANG) < 0 ? ('🌐 ' + NATIVE[LANG]) : T.more) + ' ▾');
+      var moreTxt = (MAIN4.indexOf(LANG) < 0 ? NATIVE[LANG] : stripIco(T.more));
+      var moreBtn = el('button', { type: 'button', class: 'mpf-lang__more', 'data-mpf': 'lang-more', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-lang-menu' }, moreTxt + ' ▾');
       var menu = el('span', { class: 'mpf-lang__menu', id: 'mpf-lang-menu', role: 'menu', hidden: 'hidden' });
       ['de', 'fr', 'es'].forEach(function (t) {
         var a = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
@@ -821,7 +843,8 @@
       var nav = el('nav', { class: 'kptabs', id: 'mpf-tabs', 'data-kp-tabs': '1', 'data-mpf': 'tabs', 'aria-label': 'KORENART PRESS · GAMEOK' });
       var track = el('div', { class: 'kptabs__track' });
       function addTab(key, href, label, aria, on) {
-        var a = el('a', { class: 'kptab' + (on ? ' kptab--on' : ''), 'data-kptab': key, href: appQuery(href), 'aria-label': aria }, label);
+        var a = el('a', { class: 'kptab' + (on ? ' kptab--on' : ''), 'data-kptab': key, href: appQuery(href), 'aria-label': aria });
+        a.textContent = stripIco(label);
         if (on) a.setAttribute('aria-current', 'page');
         if (INAPP) a.addEventListener('click', function (ev) { ev.preventDefault(); location.replace(appQuery(href)); });
         track.appendChild(a);
