@@ -160,8 +160,12 @@ html body .ktl-badge.is-vip {
 html body .ktl-badge .ktl-ico { color: #FFFFFF !important; }
 
 /* ───────────────────────── 3. store hub (korenart.kr/store/*) ───────────────────────── */
-html body .km-banner { background: #10368B !important; color: #FFFFFF !important; }
-html body .km-banner * { color: #FFFFFF !important; }
+/* ② MISSION — de/fr/es hub email+invite text banner → same orange mission banner */
+html body .km-banner {
+  background: #EA580C !important; border: 1px solid #C2410C !important; border-radius: 12px !important;
+  color: #FFFFFF !important; font-weight: 500 !important;
+}
+html body .km-banner * { color: #FFFFFF !important; font-weight: 500 !important; }
 html body .hero--slim { background: #FFFFFF !important; }
 html body .hero--slim .hero__title { color: #10368B !important; }
 /* play / fortune top hero → deep navy band with white text */
