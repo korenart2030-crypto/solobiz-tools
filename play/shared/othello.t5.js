@@ -140,7 +140,7 @@
         ]);
       }
       function paint() {
-        var lg = legal(st, 1);
+        var lg = legal(st, D ? mySeat : 1);
         for (var i = 0; i < b * b; i++) {
           var cell = board.cells[Math.floor(i / b)][i % b], v = st.g[i];
           KP.clear(cell);

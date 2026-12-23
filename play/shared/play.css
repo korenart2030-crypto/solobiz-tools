@@ -3679,3 +3679,21 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
    칸들이 문서 흐름에 들어가 aspect-ratio 판 높이가 탭할 때마다 386→489→733→1141px 로 커진다.
    ══════════════════════════════════════════════════════════════════════════ */
 .board.iboard .cell.is-pickable{position:absolute;}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 deep audit — 판 흔들림(layout jitter) 방지
+   · 볼소트/프리셀/빙고: 상태줄이 1줄↔2줄로 바뀔 때 또는 플렉스 압축으로 판 전체가 위아래로 튀던 문제
+   · 섯다: 내용이 긴 화면에서 상태줄이 플렉스로 눌려(21→11px) 테이블이 10px 튀던 문제
+   · 화투: 상태 로그가 2줄이 되는 순간 손패 줄이 18px 아래로 밀리던 문제
+   · 수학스프린트: 피드백 문구 길이에 따라 .mspwrap 폭이 230→273px로 늘어나 보기 버튼이 가로로 밀리던 문제
+   ══════════════════════════════════════════════════════════════════════════ */
+#gameview [data-bs-status], #gameview [data-fc-status], #gameview [data-bg-status]{min-height:2.44em; flex-shrink:0;}
+#gameview [data-sdt-status]{min-height:1.22em; flex-shrink:0;}
+#gameview .sdt__ctrl{flex-shrink:0;}
+#gameview .mtg__status{min-height:calc(2.4em + 2px); flex-shrink:0;}
+#gameview .mspwrap{width:100%;}
+#gameview .bggrid:not(.bggrid--ai){width:min(94vw, 41dvh, 368px);} /* 빙고 상태줄 2줄 고정분을 상판을 조금 줄여 한 화면에 유지 */
+
+/* 2026-12-23 사용자 지적 — 바둑(Go) 골드 is-pickable 점 반짝임 제거 (안전 이중 가드) */
+.board--go .cell.is-pickable::before{content:none !important; animation:none !important; box-shadow:none !important;}
+.board--go .cell.is-pickable{box-shadow:none !important;}

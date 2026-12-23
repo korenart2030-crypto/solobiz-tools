@@ -1202,3 +1202,24 @@ html:root {
   --gold: #EE990B !important;
   --soft: #EEF3FB !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 u15 — /read/ 상단바 로고를 「KORENART」 1단어로 통일
+   · 옛 [KP] 배지(.ux-tlogo__mark)·PRESS(.ux-tlogo__tx small) 숨김
+   · 남색(#10368B) 상단바 위 흰 글씨 (옛 베이지/금색 배경·검정 글씨 제거)
+   ══════════════════════════════════════════════════════════════════════════ */
+html body .topbar .ux-tlogo {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 4px 0 0 !important; gap: 0 !important; height: auto !important;
+  color: #FFFFFF !important;
+}
+html body .topbar .ux-tlogo:hover { filter: none !important; }
+html body .topbar .ux-tlogo__mark { display: none !important; }
+html body .topbar .ux-tlogo__tx small { display: none !important; }
+html body .topbar .ux-tlogo__tx {
+  color: #FFFFFF !important; font-size: 16px !important; font-weight: 900 !important;
+  letter-spacing: .01em !important; line-height: 1 !important;
+}
+@media (max-width: 430px) {
+  html body .topbar .ux-tlogo__tx { font-size: 14.5px !important; }
+}

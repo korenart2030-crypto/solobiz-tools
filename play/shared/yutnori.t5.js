@@ -104,7 +104,8 @@
   }
 
   /* ---------- 윷 결과 (오프판 4가락 공정: 도4·개6·걸4·윷1·모1 = 16) ---------- */
-  var THROW_PROB = [['do', 4], ['gae', 6], ['geol', 4], ['yut', 1], ['mo', 1]];
+  /* 2026-12-23 fix: 표시 가락 1개 포함 정통 16분할 — 도3·백도1·개6·걸4·윷1·모1 */
+  var THROW_PROB = [['do', 3], ['back', 1], ['gae', 6], ['geol', 4], ['yut', 1], ['mo', 1]];
   var THROW_LABEL = { do: LX('lbl_do', '도'), gae: LX('lbl_gae', '개'), geol: LX('lbl_geol', '걸'), yut: LX('lbl_yut', '윷'), mo: LX('lbl_mo', '모'), back: LX('lbl_back', '백도') };
   var THROW_STEPS = { do: 1, gae: 2, geol: 3, yut: 4, mo: 5, back: -1 };
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
@@ -124,7 +125,7 @@
     if (kind === 'geol') return ['b', 'f', 'f', 'f'];
     if (kind === 'yut') return ['f', 'f', 'f', 'f'];
     if (kind === 'mo') return ['b', 'b', 'b', 'b'];
-    return ['b', 'b', 'b', 'f']; /* back: 표시된 가락이 등 */
+    return ['f', 'b', 'b', 'b']; /* 2026-12-23 fix: back = 표시된 가락(i=0)만 평평 */
   }
 
   function newGame() {
@@ -475,6 +476,8 @@
           if (!alive) return;
           renderSticks(kind, false);
           gm.cur = THROW_STEPS[kind];
+          /* 2026-12-23 fix: 판 위에 내 말이 없으면 백도는 도(1칸 전진)로 처리 */
+          if (kind === 'back' && !gm[who].some(function (p) { return p.pos > 0 && p.pos !== FINISH; })) gm.cur = 1;
           resultChip.textContent = Lf('resultMsg', { who: who === 'me' ? whoMe() : '🤖 AI', r: THROW_LABEL[kind] }) + (kind === 'yut' || kind === 'mo' ? ' ✨ ' + L('bonusMsg') : '');
           resultChip.classList.remove('is-pop'); void resultChip.offsetWidth; resultChip.classList.add('is-pop');
           if (KP.sfx && KP.sfx.play) KP.sfx.play(kind === 'yut' || kind === 'mo' ? 'ok' : 'click');

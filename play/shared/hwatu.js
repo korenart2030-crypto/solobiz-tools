@@ -1016,7 +1016,9 @@
             return;
           }
           /* 뻑: 바닥 1장에 손패를 맞춰 2장을 가져간 뒤, 뒤집은 패가 같은 달 → 3장을 바닥에 뻑으로 쌓는다 */
-          if (step1Took && stockCard.m === card.m) {
+          if (step1Took && stockCard.m === card.m && !findMatches(st, card.m).length) {
+            /* 2026-12-23 fix: 바닥에 같은 달이 한 장 더 남아 있으면 뻑이 아니라 '따닥'(4장 습득) —
+               이 조건이 없으면 2장+손패+뒤집은 패가 뻑 4장으로 바닥에 묻혔다. */
             logLine(L('ppeok'));
             var gotArr = gotOf(st, who);
             if (gotArr.length >= 2) {

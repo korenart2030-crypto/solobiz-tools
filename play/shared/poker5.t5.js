@@ -39,16 +39,10 @@
     else if (shape === '221') { cat = 2; }
     else if (shape === '2111') { cat = 1; }
     else { cat = 0; }
+    /* 2026-12-23 fix: tie(=vals)는 이미 [그룹 랭크 내림차순 → 키커 내림차순]으로 정렬돼 있어
+       15진 가중치 사전식 합산만으로 충분하다. 키커를 다시 더하던 블록을 제거(이중 가산으로 순위 역전). */
     var score = cat * 1000000;
     for (var i = 0; i < 5; i++) score += (tie[i] || 0) * Math.pow(15, 4 - i);
-    if (cat === 1 || cat === 2 || cat === 3 || cat === 6 || cat === 7) {
-      // tie-break: group ranks then kickers
-      score = cat * 1000000;
-      vals.forEach(function (v, i) { score += v * Math.pow(15, 4 - i); });
-      /* 키커는 내림차순 자리별 가중치(사전식) 비교 — 합산 금지 */
-      var singles = c.filter(function (r) { return counts[r] === 1; }).sort(function (a, b) { return b - a; });
-      for (var k = 0; k < singles.length && k < 5 - vals.length; k++) score += singles[k] * Math.pow(15, 3 - k);
-    }
     return { cat: cat, score: score, name: KP.t('pk_h' + cat) };
   }
   /* 남은 47장 덱에서 교체 EV를 계산해 가장 좋은 keep 부분집합(32개)을 고른다.

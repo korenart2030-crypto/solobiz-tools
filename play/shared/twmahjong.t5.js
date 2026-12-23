@@ -6,7 +6,7 @@
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대 AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 2026-12-23 — 다른 언어 페이지(예: ko)에도 KP.data.twmahjong 이 없어 크래시·키 이름 노출 → 중국어(繁體) 기본 UI 내장 */
-  var TW_UI_DEFAULT = {"subTitle":"你＋AI三家，16張手牌 — 吃·碰·槓·胡，大字牌面手機一手掌握","meName":"你","dealer":"莊家","seats":["東家","南家","西家","北家"],"suits":["萬","筒","條"],"honors":["東","南","西","北","中","發","白"],"flowers":["春","夏","秋","冬","梅","蘭","菊","竹"],"flowerWord":"花牌","myHandLabel":"你的手牌（{n}張）— 點一張打出去","myTurnDraw":"輪到你了 — 請先看牌，再點一張打出去","myTurnDiscard":"請點一張手牌打出去","aiTurn":"{name}思考中…","aiDraw":"{name}摸了一張牌","aiDiscard":"{name}打出 {tile}","youDiscard":"你打出 {tile}","youDraw":"你摸到 {tile}","flower":"{name}補到花牌 {f}（+1台）","claimPrompt":"{name}打出 {tile} — 要吃、碰、槓還是胡？","btnChi":"吃","btnPon":"碰","btnKan":"槓","btnAnkan":"暗槓","btnHu":"胡！","btnSkip":"跳過","youChi":"你吃了 {tile}（{set}）","youPon":"你碰了 {tile}！","youKan":"你槓了 {tile}！","aiChi":"{name}吃了 {tile}","aiPon":"{name}碰了 {tile}！","aiKan":"{name}槓了 {tile}！","aiHu":"{name}胡牌了！","youHu":"🎉 你胡牌了！","selfDraw":"自摸","byDiscard":"放槍（{who}放槍）","winTitle":"🎉 胡牌勝利！","loseTitle":"😅 這局沒胡","drawTitle":"🤝 流局","winSub":"自摸！{tai}台 · {pts}點","winSubDiscard":"放槍胡牌！{who}放槍 · {tai}台 · {pts}點","loseSub":"{name}胡牌 — {tai}台 · {pts}點","drawSub":"牌牆摸完了，沒有人胡牌 — 再來一局！","taiLabel":"台數","ptsLabel":"點數","taiBase":"底 1台","taiSelf":"自摸 +1台","taiClosed":"門清 +1台","taiDealer":"莊家 +1台","taiFlower":"花牌 {n}張 +{n}台","huTitle":"胡牌牌型","taiTotal":"合計 {n}台 · {pts}點","myDiscards":"你的捨牌","aiDiscards":"捨牌","meldsLabel":"已亮牌","wallLabel":"牌牆剩 {n}張","tileCount":"{n}張","rulesTitle":"台灣16張麻將 規則","rules":"· 每人16張手牌，胡牌為「5副面子＋1對將」。莊家多摸1張先打。\n· 摸牌後可自摸，或點一張手牌打出去。別人打的牌可以「胡」（放槍）、「碰」、「槓」；只有上家打的牌才能「吃」。\n· 槓牌後補摸一張；摸到花牌自動補牌，每張花牌 +1台。\n· 台數：底 1台、自摸 +1台、門清 +1台、莊家 +1台、花牌各 +1台；1台＝10點。\n· 第 1–11 關免費（入門・初級・中級全部＋高級第一關）；第 12 關起的高級關卡需電郵登記後開啟，第 15 關起的最高難度需完成任務後開啟。","nextRoundHint":"第 1–11 關免費 · 第 12 關起（高級）電郵登記後 · 第 15 關起（最高難度）完成任務後開啟"};
+  var TW_UI_DEFAULT = {"subTitle":"你＋AI三家，16張手牌 — 吃·碰·槓·胡，大字牌面手機一手掌握","meName":"你","dealer":"莊家","seats":["東家","南家","西家","北家"],"suits":["萬","筒","條"],"honors":["東","南","西","北","中","發","白"],"flowers":["春","夏","秋","冬","梅","蘭","菊","竹"],"flowerWord":"花牌","myHandLabel":"你的手牌（{n}張）— 點一張打出去","myTurnDraw":"輪到你了 — 請先看牌，再點一張打出去","myTurnDiscard":"請點一張手牌打出去","aiTurn":"{name}思考中…","aiDraw":"{name}摸了一張牌","aiDiscard":"{name}打出 {tile}","youDiscard":"你打出 {tile}","youDraw":"你摸到 {tile}","flower":"{name}補到花牌 {f}（+1台）","claimPrompt":"{name}打出 {tile} — 要吃、碰、槓還是胡？","btnChi":"吃","btnPon":"碰","btnKan":"槓","btnAnkan":"暗槓","btnHu":"胡！","btnSkip":"跳過","youChi":"你吃了 {tile}（{set}）","youPon":"你碰了 {tile}！","youKan":"你槓了 {tile}！","aiChi":"{name}吃了 {tile}","aiPon":"{name}碰了 {tile}！","aiKan":"{name}槓了 {tile}！","aiHu":"{name}胡牌了！","youHu":"🎉 你胡牌了！","selfDraw":"自摸","byDiscard":"放槍（{who}放槍）","winTitle":"🎉 胡牌勝利！","loseTitle":"😅 這局沒胡","drawTitle":"🤝 流局","winSub":"自摸！{tai}台 · {pts}點","winSubDiscard":"放槍胡牌！{who}放槍 · {tai}台 · {pts}點","loseSub":"{name}胡牌 — {tai}台 · {pts}點","drawSub":"牌牆摸完了，沒有人胡牌 — 再來一局！","taiLabel":"台數","ptsLabel":"點數","taiBase":"底 1台","taiSelf":"自摸 +1台","taiClosed":"門清 +1台","taiDealer":"莊家 +1台","taiFlower":"花牌 {n}張 +{n}台","huTitle":"胡牌牌型","taiTotal":"合計 {n}台 · {pts}點","myDiscards":"你的捨牌","aiDiscards":"捨牌","meldsLabel":"已亮牌","wallLabel":"牌牆剩 {n}張","tileCount":"{n}張","rulesTitle":"台灣16張麻將 規則","rules":"· 每人16張手牌，胡牌為「5副面子＋1對將」。莊家多摸1張先打。\n· 摸牌後可自摸，或點一張手牌打出去。別人打的牌可以「胡」（放槍）、「碰」、「槓」；只有上家打的牌才能「吃」。\n· 槓牌後補摸一張；摸到花牌自動補牌，每張花牌 +1台。\n· 台數：底 1台、自摸 +1台、門清 +1台（門清自摸合計 3台）、莊家 +1台、花牌各 +1台；1台＝10點。\n· 第 1–11 關免費（入門・初級・中級全部＋高級第一關）；第 12 關起的高級關卡需電郵登記後開啟，第 15 關起的最高難度需完成任務後開啟。","nextRoundHint":"第 1–11 關免費 · 第 12 關起（高級）電郵登記後 · 第 15 關起（最高難度）完成任務後開啟"};
   var D = (KP.data && KP.data.twmahjong && KP.data.twmahjong.ui) ? KP.data.twmahjong : { ui: TW_UI_DEFAULT };
   var UI = D.ui || {};
   function L(k) { return UI[k] != null ? UI[k] : k; }
@@ -179,8 +179,12 @@
     var closed = pl.melds.every(function (m) { return m.concealed === true; });
     var lines = ['taiBase'];
     var tai = 1;
-    if (selfDraw) { lines.push('taiSelf'); tai += 1; }
-    if (closed) { lines.push('taiClosed'); tai += (selfDraw ? 3 : 1); } /* 門清 1台 · 門清自摸 3台 */
+    /* 2026-12-23 fix: 門清自摸=3台(자모·문청 합산 별도 카운트 금지) — 그 외에는 自摸+1 / 門清+1 */
+    if (closed && selfDraw) { lines.push('taiClosedSelf'); tai += 3; }
+    else {
+      if (selfDraw) { lines.push('taiSelf'); tai += 1; }
+      if (closed) { lines.push('taiClosed'); tai += 1; }
+    }
     if (winner === st.dealer) { lines.push('taiDealer'); tai += 1; }
     if (pl.flowers.length) { lines.push('taiFlower'); tai += pl.flowers.length; }
     return { winner: winner, selfDraw: selfDraw, from: from, tai: tai, pts: tai * 10, lines: lines, closed: closed, flowerN: pl.flowers.length };
@@ -354,12 +358,12 @@
         else if (kind === 'kan') { removeN(d, 3); st.players[p].melds.push({ type: 'kan', tiles: [d, d, d, d], from: fromP, concealed: false }); if (disc[disc.length - 1] === d) disc.pop(); }
         else if (kind === 'chi' && opt) { removeN(opt[0], 1); removeN(opt[1], 1); var tiles = [d, opt[0], opt[1]].sort(function (a, b) { return a - b; }); st.players[p].melds.push({ type: 'chi', tiles: tiles, from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
         vc('opp', '', '', { text: kind === 'pon' ? '碰!' : (kind === 'kan' ? '槓!' : '吃!'), ms: 1400 });
-        if (kind === 'kan') { var rep = drawFor(st, p); flushFlowerLogs(); if (rep === null) { finishDraw(); return; } }
+        if (kind === 'kan') { var rep = drawFor(st, p); flushFlowerLogs(); if (rep === null) { finishDraw(); return; } if (canWinHand(hand, st.players[p].melds)) { finishRound({ kind: 'win', settle: settle(st, p, true, null) }); return; } }
         /* 加槓: 같은 패가 손에 남아 있으면 바로 승격 */
         var addT = findAddedKan(hand, st.players[p].melds);
         if (addT != null) {
           var km = null; st.players[p].melds.forEach(function (m) { if (m.type === 'pon' && m.tiles[0] === addT && !km) km = m; });
-          if (km) { km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true; removeN(addT, 1); var r2 = drawFor(st, p); flushFlowerLogs(); if (r2 === null) { finishDraw(); return; } }
+          if (km) { km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true; removeN(addT, 1); var r2 = drawFor(st, p); flushFlowerLogs(); if (r2 === null) { finishDraw(); return; } if (canWinHand(hand, st.players[p].melds)) { finishRound({ kind: 'win', settle: settle(st, p, true, null) }); return; } }
         }
         st.turn = p; st.phase = 'ai';
         var dd = aiChooseDiscard(hand, st);
@@ -516,7 +520,7 @@
         var taiBox = KP.h('div', { class: 'tmj__tai', 'data-tmj-tai': String(s.tai) }, [
           KP.h('b', { text: Lf('taiTotal', { n: s.tai, pts: s.pts }) }),
           KP.h('div', { class: 'tmj__taitags' }, s.lines.map(function (k) {
-            var txt = k === 'taiBase' ? L('taiBase') : k === 'taiSelf' ? L('taiSelf') : k === 'taiClosed' ? L('taiClosed') : k === 'taiDealer' ? L('taiDealer') : Lf('taiFlower', { n: s.flowerN });
+            var txt = k === 'taiBase' ? L('taiBase') : k === 'taiSelf' ? L('taiSelf') : k === 'taiClosedSelf' ? '門清自摸 +3台' : k === 'taiClosed' ? L('taiClosed') : k === 'taiDealer' ? L('taiDealer') : Lf('taiFlower', { n: s.flowerN });
             return KP.h('span', { class: 'tmj__taitag', text: txt });
           }))
         ]);

@@ -13,7 +13,7 @@ var CORE = [
   '/manifest.ko.json', '/manifest.en.json', '/manifest.ja.json', '/manifest.zh.json',
   '/manifest.de.json', '/manifest.fr.json', '/manifest.es.json',
   '/assets/favicon.svg?v=20261223d1',
-  '/assets/css/kp-classic-theme.css?v=20261223u11',
+  '/assets/css/kp-classic-theme.css?v=20261223u15',
   '/store/assets/css/site.fix2.css?v=20261223u1',
   '/store/assets/css/catnav.css?v=20261223u1',
   '/store/assets/css/main-ui.css?v=20261223u1',

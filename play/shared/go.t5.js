@@ -413,7 +413,8 @@
                 }
               }
             }
-            cel2.classList.toggle('is-pickable', pk);
+            /* 2026-12-23 사용자 지적: 바둑은 골드 is-pickable 점이 반짝여 어지럽다 → 표시 안 함 */
+            cel2.classList.remove('is-pickable');
           }
         } catch (ePKG) {}
         updateStrip();
@@ -443,6 +444,7 @@
         if (!sim) return false;
         if (hashes.indexOf(sim.hash) >= 0) return false; /* 패(ko)·장생 반복 금지(위치 슈퍼코: 흑·백 모두) */
         bd = sim.nb; hashes.push(sim.hash); moveNum++; passes = 0;
+        if (p === 1) aiPassStreak = 0; /* 2026-12-23 fix: 사람이 두면 AI 연속패스 카운트 초기화(비연속 2패스 종국 방지) */
         if (p === 1) capB += sim.captured; else capW += sim.captured;
         if (KP.sfx) KP.sfx.play('stone');
         paint();
@@ -485,26 +487,7 @@
         var p = D ? mySeat : 1;
         var sim = simulate(bd, b, r, c, p);
         if (!sim || hashes.indexOf(sim.hash) >= 0) { ctx.toast(KP.t('goIllegal')); return; }
-        /* 2026-12-23 — 19×19 좁은 폰: 한 번 탭 = 반투명 고스트 돌 미리보기 → 같은 곳을 한 번 더 탭 = 착수
-           (9×9·PC는 기존처럼 1탭 즉시 착수) */
-        if (!D && b >= 19 && isNarrowScreen()) {
-          var pkKey = r + ',' + c;
-          if (previewKey !== pkKey) {
-            clearPreviewStone();
-            previewKey = pkKey;
-            var pcel = board.cells[r][c];
-            if (pcel) {
-              pcel.classList.add('is-preview');
-              pcel.appendChild(KP.h('span', { class: 'stone stone--b stone--ghost', 'data-go-ghost': '1', 'aria-hidden': 'true' }));
-            }
-            try { if (KP.sfx) KP.sfx.play('click'); } catch (ePV) {}
-            var TAP2 = { ko: '한 번 더 누르면 여기에 둡니다', en: 'Tap again to place the stone here', ja: 'もう一度タップするとここに置きます', zh: '再點一次即可下在這裡', de: 'Noch einmal tippen, um hier zu setzen', fr: 'Touchez encore pour placer ici', es: 'Toca otra vez para colocar aquí' };
-            status.textContent = TAP2[(window.KP && KP.lang) || 'ko'] || TAP2.ko;
-            return;
-          }
-          previewKey = null;
-          clearPreviewStone();
-        }
+        /* 2026-12-23 사용자 지적: 19×19 좁은 폰에서도 한 번 탭 = 즉시 착수 (2탭 고스트 미리보기 제거) */
         if (D) {
           doMove(r, c, p);
           turn = 3 - p; updateStatus();
@@ -544,6 +527,7 @@
           if (passes >= 2 || aiPassStreak >= 2) { endGame(true, 'pass'); return; }
           vc('opp', 'pass', '', { ms: 1200 });
           turn = 1; updateStatus(KP.t('goAiPassed'));
+          paint(); /* 2026-12-23 fix: 내 턴 복귀 시 합법수 골드 힌트 재계산 */
           return;
         }
         var ok = doMove(mv.r, mv.c, 2);
@@ -559,11 +543,14 @@
           aiPassStreak++; passes++; busy = false;
           if (passes >= 2 || aiPassStreak >= 2) { endGame(true, 'nopass'); return; }
           turn = 1; updateStatus(KP.t('goAiPassed'));
+          paint(); /* 2026-12-23 fix */
           return;
         }
         aiPassStreak = 0; busy = false; turn = 1;
         updateStatus();
         checkAutoEnd();                     /* AI가 둔 뒤에도 압도적 승세·전멸이면 자동 계가 */
+        /* 2026-12-23 fix: 따낸 돌 모션(약 380ms) 뒤에 힌트를 다시 그린다 */
+        setTimeout(function () { if (!over && !busy && turn === 1) { try { paint(); } catch (eH) {} } }, 420);
       }
       function undo() {
         if (busy || over || !snaps.length) return;

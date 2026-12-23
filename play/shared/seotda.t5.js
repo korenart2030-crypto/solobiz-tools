@@ -28,8 +28,9 @@
     if (bothGwang && x === 3 && y === 8) return { r: 1000, cls: 'gwangdaeng', name: '38광땡', h: 0 };
     if (bothGwang && x === 1 && y === 3) return { r: 990, cls: 'gwangdaeng', name: '13광땡', h: 0 };
     if (bothGwang && x === 1 && y === 8) return { r: 980, cls: 'gwangdaeng', name: '18광땡', h: 0 };
-    if (x === 3 && y === 7) return { r: 55, cls: 'ttaengjabi', name: '땡잡이', h: 11 };
-    if (x === 4 && y === 9) return { r: 55, cls: 'amhaeng', name: '암행어사', h: 12 };
+    /* 2026-12-23 fix: 땡잡이=3월 광+7월 열끗, 암행어사=4월 열끗+7월 열끗 (무늬까지 맞아야 성립; 아니면 일반 끗) */
+    if (bothGwang && x === 3 && y === 7) return { r: 55, cls: 'ttaengjabi', name: '땡잡이', h: 11 };
+    if (bothGwang && x === 4 && y === 7) return { r: 55, cls: 'amhaeng', name: '암행어사', h: 12 };
     if (x === y) return { r: 300 + x, cls: 'ttaeng', name: x + '땡', h: 1 };
     if (x === 1 && y === 2) return { r: 95, cls: 'ali', name: '알리', h: 2 };
     if (x === 1 && y === 4) return { r: 94, cls: 'jok', name: '독사', h: 3 };
@@ -42,7 +43,7 @@
     if (k === 0) return { r: 0, cls: 'kkeut', name: '망통', h: 10 };
     return { r: 30 + k, cls: 'kkeut', name: k + '끗', h: 9 };
   }
-  /* 일반패 환산 끗수: 땡잡이(3+7=10→0끗), 암행어사(4+9=13→3끗)도 끗수로 통일 비교 */
+  /* 일반패 환산 끗수: 땡잡이(3+7=10→0끗), 암행어사(4+7=11→1끗)도 끗수로 통일 비교 */
   function kkeutOf(h) { return (h._x + h._y) % 10; }
   function kkeutCmp(a, b) { var ka = kkeutOf(a), kb = kkeutOf(b); return ka === kb ? 0 : (ka > kb ? 1 : -1); }
   /* a가 b를 이기면 1, 지면 -1, 비기면 0 */
@@ -51,11 +52,12 @@
     if (a.cls === 'amhaeng' && b.cls === 'gwangdaeng') return b.r === 1000 ? -1 : 1;
     if (b.cls === 'amhaeng' && a.cls === 'gwangdaeng') return a.r === 1000 ? 1 : -1;
     /* 땡잡이: 땡을 잡고 광땡·암행어사·일반 족보에는 진다(일반 끗수에는 0끗으로 동점) */
-    if (a.cls === 'ttaengjabi' && b.cls === 'ttaeng') return 1;
-    if (b.cls === 'ttaengjabi' && a.cls === 'ttaeng') return -1;
+    /* 2026-12-23 fix: 땡잡이는 1~9땡만 잡는다 — 장땡(10땡, _y===10)에는 진다 */
+    if (a.cls === 'ttaengjabi' && b.cls === 'ttaeng') return b._y === 10 ? -1 : 1;
+    if (b.cls === 'ttaengjabi' && a.cls === 'ttaeng') return a._y === 10 ? 1 : -1;
     if (a.cls === 'ttaengjabi' && b.cls === 'gwangdaeng') return -1;
     if (b.cls === 'ttaengjabi' && a.cls === 'gwangdaeng') return 1;
-    /* 암행어사(일반패 환산 3끗) vs 땡잡이(0끗) → 암행어사 승 (정통) */
+    /* 암행어사(일반패 환산 1끗) vs 땡잡이(0끗) → 암행어사 승 (정통) */
     if (a.cls === 'ttaengjabi' && b.cls === 'amhaeng') return -1;
     if (a.cls === 'amhaeng' && b.cls === 'ttaengjabi') return 1;
     if (a.cls === 'ttaengjabi' || a.cls === 'amhaeng') {
