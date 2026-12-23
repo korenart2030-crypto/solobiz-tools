@@ -1410,3 +1410,11 @@ html body .ac-hub__cta { align-self: center !important; }
 html body .bundle { margin-left: auto !important; margin-right: auto !important; }
 html body .catguide .gdet, html body .catguide details { margin-left: auto !important; margin-right: auto !important; }
 html body .topstrip { max-width: 100%; margin-left: auto !important; margin-right: auto !important; }
+
+/* ══ 2026-12-24 v3 (#67442) — 비로그인 열람권 보관 안내 1줄 + [로그인] ══ */
+.ktl-guest-note{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px auto 0;padding:8px 12px;max-width:1120px;box-sizing:border-box;background:#EEF3FB;border:1.5px solid #B7C8EE;border-radius:12px;text-align:center}
+.ktl-guest-note[hidden]{display:none !important}
+.ktl-guest-note__t{font-size:13.5px;font-weight:800;color:#10368B;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.ktl-guest-note__btn{flex:0 0 auto;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:#10368B;color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.ktl-guest-note__btn:hover{background:#0C2A6E}
+@media (max-width:600px){.ktl-guest-note{margin:5px 8px 0;padding:7px 10px}.ktl-guest-note__t{font-size:12.5px}}

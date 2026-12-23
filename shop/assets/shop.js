@@ -328,17 +328,38 @@
   try { window.addEventListener('load', fit); window.addEventListener('resize', fit); } catch (e) {}
 })();
 
-/* 2026-12-24 v3 (#66736·#66745·#66765) — 쇼핑 클릭 미션: 추천 상품 구경 → 열람권 +1장 (하루 최대 1장) */
+/* 2026-12-24 v3 (#66736·#66745·#66765 · #67429/#67453) — 쇼핑 클릭 미션: 추천 상품 구경 → 열람권 +1장 (하루 최대 1장)
+   · 탭하는 순간 지급하지 않는다: 새 창으로 실제 이동(페이지 숨김) 후 최소 5초 이상 머물렀다 돌아왔을 때만 지급
+   · 새 창이 숨김을 일으키지 않는 환경은 최소 8초 체류 후 지급 (타이머 폴백) */
 (function () {
   var K = 'knplay_shop_click_day_v1';
+  var KPENDING = 'knplay_shop_click_pending_v1';
+  var MIN_AWAY_MS = 5000, MIN_FALLBACK_MS = 8000;
+  var sawHidden = false;
   function today() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); } catch (e) { return ''; } }
   function usedToday() { try { return localStorage.getItem(K) === today(); } catch (e) { return true; } }
+  function readPending() { try { var o = JSON.parse(localStorage.getItem(KPENDING) || 'null'); return (o && o.day === today()) ? o : null; } catch (e) { return null; } }
+  function writePending() { try { localStorage.setItem(KPENDING, JSON.stringify({ day: today(), t: Date.now() })); } catch (e) {} }
+  function clearPending() { try { localStorage.removeItem(KPENDING); } catch (e) {} }
   function markDone() {
     try {
       var el = document.getElementById('shMission'); if (!el) return;
       el.classList.add('is-done');
       var s = el.querySelector('.sh-mission__s');
       if (s && s.getAttribute('data-done')) s.textContent = s.getAttribute('data-done');
+    } catch (e) {}
+  }
+  function tryGrant() {
+    try {
+      if (usedToday()) { clearPending(); markDone(); return; }
+      var p = readPending(); if (!p) return;
+      var away = Date.now() - p.t;
+      if (sawHidden ? (away >= MIN_AWAY_MS) : (away >= MIN_FALLBACK_MS)) {
+        try { localStorage.setItem(K, today()); } catch (e0) {}
+        clearPending();
+        if (window.KTlLoop && typeof window.KTlLoop.add === 'function') window.KTlLoop.add(1, 'shop_click');
+        markDone();
+      }
     } catch (e) {}
   }
   document.addEventListener('click', function (ev) {
@@ -348,11 +369,14 @@
       var href = a.getAttribute('href') || '';
       if (!/coupang\.com|link\.coupang|amazon\.|amzn\.to|shopee\.tw/.test(href)) return;
       if (usedToday()) { markDone(); return; }
-      try { localStorage.setItem(K, today()); } catch (e0) {}
-      if (window.KTlLoop && typeof window.KTlLoop.add === 'function') window.KTlLoop.add(1, 'shop_click');
-      markDone();
+      if (!readPending()) writePending();     /* 지급은 하지 않고 '구경 시작'만 기록 */
     } catch (e) {}
   }, true);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (readPending()) sawHidden = true; return; }
+    tryGrant();
+  });
+  setInterval(function () { if (!document.hidden) tryGrant(); }, 1000);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (usedToday()) markDone(); });
   else if (usedToday()) markDone();
 })();

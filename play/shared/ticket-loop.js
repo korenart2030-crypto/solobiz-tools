@@ -998,6 +998,53 @@
       }
     } catch (e) {}
   }
+
+  /* 2026-12-24 #67442 — 비로그인 상태에서 열람권이 1장 이상이면 「로그인해 두세요 — 영구 보관」 1줄 안내 + [로그인] */
+  var GUEST_NOTE = {
+    ko: ['🔒 모은 열람권을 안전하게 지키려면 로그인해 두세요 — 영구 보관됩니다.', '로그인'],
+    en: ['🔒 Log in to keep your passes safe — they are stored permanently.', 'Log in'],
+    ja: ['🔒 集めた閲覧券を安全に守るにはログインしてください — 永久に保存されます。', 'ログイン'],
+    zh: ['🔒 想安全保存已累積的閱覽券，請先登入 — 永久保存。', '登入'],
+    de: ['🔒 Melden Sie sich an, um Ihre Lesepässe sicher zu behalten — sie bleiben dauerhaft gespeichert.', 'Anmelden'],
+    fr: ['🔒 Connectez-vous pour garder vos passes en sécurité — ils sont conservés définitivement.', 'Se connecter'],
+    es: ['🔒 Inicie sesión para guardar sus pases con seguridad: se conservan de forma permanente.', 'Iniciar sesión']
+  };
+  var guestNoteEl = null;
+  function ensureGuestNote() {
+    try {
+      if (guestNoteEl && guestNoteEl.parentNode) return guestNoteEl;
+      var mpf = document.getElementById('mpf');
+      var host = mpf || document.querySelector('header') || document.body;
+      if (!host) return null;
+      var el = document.createElement('div');
+      el.className = 'ktl-guest-note'; el.id = 'ktl-guest-note'; el.setAttribute('data-ktl-guest-note', '1'); el.hidden = true;
+      el.innerHTML = '<span class="ktl-guest-note__t" data-ktl-guest-note-t="1"></span><button type="button" class="ktl-guest-note__btn" data-ktl-guest-login="1"></button>';
+      el.querySelector('[data-ktl-guest-login]').addEventListener('click', function () {
+        try { if (window.KORENART_MASTER_FRAME && typeof window.KORENART_MASTER_FRAME.openAuth === 'function') { window.KORENART_MASTER_FRAME.openAuth('login'); return; } } catch (e0) {}
+        try { if (window.KP && KP.gate && KP.gate.openEmailKeep) { KP.gate.openEmailKeep(); return; } } catch (e1) {}
+        try { location.href = 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/') + '?open=login'; } catch (e2) {}
+      });
+      if (mpf && mpf.parentNode) mpf.parentNode.insertBefore(el, mpf.nextSibling);
+      else host.insertBefore(el, host.firstChild);
+      guestNoteEl = el;
+      return el;
+    } catch (e) { return null; }
+  }
+  function updateGuestNote() {
+    try {
+      var el = guestNoteEl || ensureGuestNote();
+      if (!el) return;
+      var show = !isLoggedIn() && total() >= 1;
+      el.hidden = !show;
+      if (!show) return;
+      var lg = String((window.KP && KP.lang) || LANG || 'ko');
+      var row = GUEST_NOTE[lg] || GUEST_NOTE.en;
+      var te = el.querySelector('[data-ktl-guest-note-t]'), be = el.querySelector('[data-ktl-guest-login]');
+      if (te && te.textContent !== row[0]) te.textContent = row[0];
+      if (be && be.textContent !== row[1]) be.textContent = row[1];
+    } catch (e) {}
+  }
+
   function refreshBadges(bump) {
     var vip = isVip(), n = total(), txt = badgeText(n);
     try {
@@ -1438,6 +1485,8 @@
       injectReadBadge();
       refreshBadges(false);
       setInterval(function () { refreshBadges(false); }, 2500);
+      /* 2026-12-24 #67442 — 비로그인 + 열람권 ≥ 1 이면 로그인 보관 안내 (로그인하면 자동 숨김) */
+      try { updateGuestNote(); setInterval(updateGuestNote, 2500); } catch (eGN) {}
     } catch (e) {}
   }
   /* 2026-12-23 #10 — defer 스크립트 실행 시점(readyState=interactive)에는 아직 master-frame 이 mount 되기 전이라
