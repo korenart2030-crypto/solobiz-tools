@@ -962,7 +962,7 @@ body.fs-l{--fs:21.5px}
 #mpf { --kptab-fs: 16.5px !important; }
 html[lang="ko"] #mpf { --kptab-fs: 20px !important; }
 html[lang="ja"] #mpf { --kptab-fs: 19px !important; }
-html[lang="zh"] #mpf { --kptab-fs: 19px !important; }
+html[lang^="zh"] #mpf { --kptab-fs: 19px !important; }
 html[lang="en"] #mpf { --kptab-fs: 16px !important; }
 html[lang="de"] #mpf { --kptab-fs: 16.5px !important; }
 html[lang="fr"] #mpf { --kptab-fs: 16px !important; }
@@ -974,7 +974,7 @@ html[lang="es"] #mpf { --kptab-fs: 16px !important; }
 @media (max-width: 600px) {
   html[lang="ko"] #mpf { --kptab-fs: 19px !important; }
   html[lang="ja"] #mpf { --kptab-fs: 18.5px !important; }
-  html[lang="zh"] #mpf { --kptab-fs: 18.5px !important; }
+  html[lang^="zh"] #mpf { --kptab-fs: 18.5px !important; }
   html[lang="en"] #mpf { --kptab-fs: 15.5px !important; }
   html[lang="de"] #mpf { --kptab-fs: 15.5px !important; }
   html[lang="fr"] #mpf { --kptab-fs: 15.5px !important; }
@@ -984,7 +984,7 @@ html[lang="es"] #mpf { --kptab-fs: 16px !important; }
 @media (max-width: 380px) {
   html[lang="ko"] #mpf { --kptab-fs: 18px !important; }
   html[lang="ja"] #mpf { --kptab-fs: 17.5px !important; }
-  html[lang="zh"] #mpf { --kptab-fs: 18px !important; }
+  html[lang^="zh"] #mpf { --kptab-fs: 18px !important; }
   html[lang="en"] #mpf { --kptab-fs: 14.5px !important; }
   html[lang="de"] #mpf { --kptab-fs: 14.5px !important; }
   html[lang="fr"] #mpf { --kptab-fs: 14.5px !important; }
@@ -1070,9 +1070,9 @@ html body #km-hero-form .kmhf__btn { min-height: 40px !important; padding: 4px 1
 /* 2026-12-23 u4 — ja / zh 헤더 로고 + 로고 아래 현지어(コレンアート · 科倫藝創) 확대 (390/360 한 줄 유지) */
 @media (max-width: 600px) {
   html[lang="ja"] #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 22px !important; }
-  html[lang="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 26px !important; }
+  html[lang^="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 26px !important; }
 }
 @media (max-width: 380px) {
   html[lang="ja"] #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 19px !important; }
-  html[lang="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 24px !important; }
+  html[lang^="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 24px !important; }
 }
