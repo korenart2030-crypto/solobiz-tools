@@ -405,7 +405,8 @@
     '.rfs__title{font-size:clamp(14px,3.6vw,15.5px);font-weight:800;color:#10368B;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.rfs__row{display:flex;flex-wrap:nowrap;gap:8px}',
     '.rfs__empty{margin:0;padding:10px 6px;text-align:center;font-size:clamp(12.5px,3.2vw,14px);font-weight:700;color:#334155;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}',
-    '.rfs__row--solo .rfs__chip{max-width:none}',
+    '.rfs__row--solo{justify-content:center}',
+    '.rfs__row--solo .rfs__chip{flex:0 1 calc((100% - 24px) / 4);max-width:calc((100% - 24px) / 4)}',
     '.rfs__chip{flex:1 1 0;max-width:calc((100% - 24px) / 4);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 5px;margin:0;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#10368B!important;text-decoration:none!important;font:inherit;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}',
     '.rfs__chip:hover{background:#FFFFFF;border-color:#10368B}',
     '.rfs__chip--vault{background:#FFFFFF!important;border:2px solid #10368B!important;color:#10368B!important;box-shadow:0 1px 0 rgba(16,54,139,.12);}',
@@ -420,7 +421,7 @@
     '.rfs__chip{flex-direction:row;gap:10px;min-height:58px;padding:8px 10px}',
     '.rfs__t{text-align:left;font-size:13px}',
     '}',
-    '@media (max-width:360px){.rfs__row{gap:5px}.rfs__chip{max-width:calc((100% - 15px) / 4);min-height:52px;padding:5px 3px;gap:2px}.rfs__t{font-size:10.5px}}'
+    '@media (max-width:360px){.rfs__row{gap:5px}.rfs__chip{max-width:calc((100% - 15px) / 4);min-height:52px;padding:5px 3px;gap:2px}.rfs__t{font-size:10.5px}.rfs__row--solo .rfs__chip{flex-basis:calc((100% - 15px) / 4);max-width:calc((100% - 15px) / 4)}}'
   ].join('\n');
 
   function ensureCss() {
@@ -664,7 +665,7 @@
       if (!window.__KN_VAULT_SAVE__ && !document.getElementById('kn-vault-save-js')) {
         var _vs = document.createElement('script');
         _vs.id = 'kn-vault-save-js';
-        _vs.src = '/store/assets/js/vault-save.js?v=20261224uf1';
+        _vs.src = 'https://korenart.kr/store/assets/js/vault-save.js?v=20261224uf1';
         _vs.defer = true;
         (document.head || document.documentElement).appendChild(_vs);
       }

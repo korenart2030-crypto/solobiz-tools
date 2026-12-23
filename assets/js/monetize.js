@@ -2515,7 +2515,7 @@
     put("#mz-gate-friend-s", iv.friendS);
     put("#mz-gate-invite-guest", iv.guest);
     var mailGo = g.querySelector("#mz-gate-email-go");
-    if (mailGo) { mailGo.textContent = iv.mailBtn; mailGo.href = "/store/member/?lang=" + lang; }
+    if (mailGo) { mailGo.textContent = iv.mailBtn; var _mpl = (String(document.documentElement.getAttribute("lang") || "").toLowerCase().match(/^(ko|en|ja|zh|de|fr|es)/) || [0, lang])[1]; mailGo.href = "/store/member/" + (_mpl === "ko" ? "" : _mpl + "/"); }
     var invShareReset = g.querySelector("#mz-gate-invite-share");
     if (invShareReset) invShareReset.innerHTML = "";
     var guestReset = g.querySelector("#mz-gate-invite-guest");

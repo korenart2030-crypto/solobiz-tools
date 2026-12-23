@@ -237,7 +237,7 @@ html body .top3 .pcard:hover { border-color: #EE990B !important; }
 html body .top3 .pcard__t, html body .top3 .pcard__s, html body .top3 .pcard__p { color: #FFFFFF !important; }
 html body .top3 .pcard__s { color: #D1D5DB !important; }
 html body .top3 .pcard__p s, html body .top3 .price-was { color: #9CA3AF !important; }
-html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
+html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; padding: 2px 10px !important; }
 html body .top3 .card__btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
 html body .top3 .card__btn--buy { background: #FFFFFF !important; color: #111827 !important; border-color: #FFFFFF !important; }
 html body .top3 .pcard__ad { background: rgba(255, 255, 255, .16) !important; color: #F3F4F6 !important; }
@@ -1113,7 +1113,7 @@ html body .top3 .pcard__p, html body .top3 .pcard__p s, html body .top3 .price-w
 html body .top3 .pcard__p s, html body .top3 .price-was { color: #6B7280 !important; }
 html body .top3 .pcard__ad { background: #EEF3FB !important; color: #10368B !important; }
 html body .top3 .pcard__ad--free { background: #E6F4EF !important; color: #0E6B57 !important; }
-html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
+html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; padding: 2px 10px !important; }
 html body .top3 .card__btn--free { background: #EA580C !important; color: #FFFFFF !important; border-color: #EA580C !important; }
 html body .top3 .card__btn--buy { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 html body .top3 .pcard__img { background: #FFFFFF !important; }

@@ -827,25 +827,10 @@
   function setStartScreen(v) {
     if (v !== 'store' && v !== 'play' && v !== 'fortune') return;
     lsSet(K_START, v);
-    syncSibling(v);
     MODAL.saved = v;
     renderModal();
     refresh();
   }
-  /* 도메인 간 시작 화면 동기화: 반대쪽 도메인의 __app-start-sync.html 을 숨은 iframe 으로 호출 */
-  function syncSibling(v) {
-    try {
-      var sibling = IS_GAMEOK ? KA : GK;
-      var url = sibling + '/__app-start-sync.html?v=' + encodeURIComponent(v) + '&t=' + Date.now();
-      var f = document.createElement('iframe');
-      f.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;border:0;opacity:0';
-      f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1');
-      f.src = url;
-      document.body.appendChild(f);
-      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 2600);
-    } catch (e) {}
-  }
-
   /* ---------- 로그인 상태 / 열람권 ---------- */
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function memberState() {
