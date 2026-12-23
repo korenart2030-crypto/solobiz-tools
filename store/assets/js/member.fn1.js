@@ -966,13 +966,13 @@
   /* 2026-12-23 P0-2 — 추천 어뷰징(본인 추천·같은 기기·네트워크 IP) 안내 7개국.
      차가운 거절 대신 친절하게 이유를 보여 준다: 공정한 운영을 위해 본인 추천 및 같은 기기·네트워크(IP)에서는 중복 보상이 제한됩니다 (1인 1회 지급). */
   var REF_ABUSE_NOTE = {
-    ko: "공정한 운영을 위해 본인 추천 및 같은 기기·네트워크(IP)에서는 중복 보상이 제한됩니다 (1인 1회 지급).",
-    en: "To keep referrals fair, duplicate rewards from self-referrals or the same device or network (IP) are limited (1 reward per person).",
-    ja: "公平な運営のため、ご本人による紹介や同じ端末・ネットワーク（IP）からの重複報酬は制限されます（お1人1回）。",
-    zh: "為維護公平，本人推薦及同一裝置／網路（IP）的重複獎勵將受到限制（每人 1 次）。",
-    de: "Für eine faire Nutzung sind doppelte Prämien bei Eigenempfehlungen oder über dasselbe Gerät bzw. Netzwerk (IP) begrenzt (1 Prämie pro Person).",
-    fr: "Pour un fonctionnement équitable, les récompenses en double (auto-parrainage ou même appareil/réseau (IP)) sont limitées (1 récompense par personne).",
-    es: "Para un funcionamiento justo, las recompensas duplicadas por autoreferencia o desde el mismo dispositivo o red (IP) están limitadas (1 recompensa por persona)."
+    ko: "공정한 운영을 위해 본인 추천이나 같은 기기·와이파이(IP)에서 여러 계정을 만드는 경우는 제외됩니다.\n추천 링크 보내기 +1장 (하루 최대 2장) · 친구 가입 +3장 (새 친구 1명당 1회 지급)",
+    en: "For fair operation, self-referrals and creating multiple accounts on the same device or Wi-Fi (IP) are excluded.\nSending your referral link +1 credit (up to 2 a day) · friend signs up +3 credits (granted once per new friend)",
+    ja: "公平な運営のため、ご本人による紹介や同じ端末・Wi-Fi（IP）で複数のアカウントを作る場合は対象外です。\n紹介リンクを送る +1枚（1日最大2枚） · 友だち登録 +3枚（新しい友だち1人につき1回付与）",
+    zh: "為維護公平運營，本人推薦或同一裝置／Wi-Fi（IP）建立多個帳號的情況將不予計入。\n傳送推薦連結 +1 張（每日最多 2 張） · 好友註冊 +3 張（每位新好友只發 1 次）",
+    de: "Aus Gründen einer fairen Nutzung sind Selbstempfehlungen sowie mehrere Konten auf demselben Gerät oder WLAN (IP) ausgeschlossen.\nEmpfehlungslink senden +1 Lesecredit (bis zu 2 pro Tag) · Freund registriert +3 (einmal pro neuem Freund)",
+    fr: "Pour un fonctionnement équitable, les auto-parrainages et la création de plusieurs comptes sur le même appareil ou Wi-Fi (IP) sont exclus.\nEnvoyer votre lien de parrainage +1 crédit (jusqu'à 2 par jour) · inscription d'un ami +3 (une fois par nouvel ami)",
+    es: "Por un funcionamiento justo, las autorreferencias y la creación de varias cuentas en el mismo dispositivo o Wi-Fi (IP) quedan excluidas.\nEnviar tu enlace de recomendación +1 crédito (hasta 2 al día) · registro de un amigo +3 (una vez por cada amigo nuevo)"
   };
   var REF_ABUSE_REASONS = { self_referral: 1, same_ip: 1, same_device: 1, duplicate_ip: 1, duplicate_device: 1 };
   function refAbuseNote(lang) {
@@ -980,7 +980,7 @@
     return REF_ABUSE_NOTE[lang] || REF_ABUSE_NOTE.ko;
   }
   function refAbuseNoteHtml(lang) {
-    return '<p class="km-ref-abuse" data-km-ref-abuse="1" style="margin:6px 0 0;font-size:12.5px;line-height:1.55;font-weight:600;color:#5B4310;background:#FFF9EC;border:1px solid #E8D4A0;border-radius:8px;padding:6px 9px">⚠️ ' + esc(refAbuseNote(lang)) + '</p>';
+    return '<p class="km-ref-abuse" data-km-ref-abuse="1" style="margin:6px 0 0;font-size:12.5px;line-height:1.55;font-weight:600;color:#5B4310;background:#FFF9EC;border:1px solid #E8D4A0;border-radius:8px;padding:6px 9px;white-space:pre-line">⚠️ ' + esc(refAbuseNote(lang)) + '</p>';
   }
   function refHeadlineText(lang) {
     lang = normalizeGateLang(lang || htmlLang());
@@ -1378,7 +1378,7 @@
     var refInfo = data.referral || {};
     var abuseHtml = "";
     if (refInfo && refInfo.applied === false && (refInfo.notice || REF_ABUSE_REASONS[refInfo.reason])) {
-      abuseHtml = '<div class="km-ref-abuse km-ref-abuse--box" role="status" data-km-ref-abuse-box="1" style="margin:0 0 10px;padding:10px 12px;border:1.5px solid #E8B54B;background:#FFF9EC;border-radius:10px;font-size:13px;line-height:1.55;font-weight:600;color:#5B4310">⚠️ ' + esc(refInfo.notice || refAbuseNote(lang)) + "</div>";
+      abuseHtml = '<div class="km-ref-abuse km-ref-abuse--box" role="status" data-km-ref-abuse-box="1" style="margin:0 0 10px;padding:10px 12px;border:1.5px solid #E8B54B;background:#FFF9EC;border-radius:10px;font-size:13px;line-height:1.55;font-weight:600;color:#5B4310;white-space:pre-line">⚠️ ' + esc(refInfo.notice || refAbuseNote(lang)) + "</div>";
     }
     var html = '<div class="km-done-big" role="status" id="km-done-big">' + esc(x("done_big", lang)) + "</div>" + abuseHtml +
       '<h2 class="km-title" id="km-title">' + esc(cx("signup_guide_title", lang)) + "</h2>" +
