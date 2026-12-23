@@ -793,7 +793,7 @@
         if (!document.getElementById('kp-design-v2')) {
           var d2 = document.createElement('link');
           d2.id = 'kp-design-v2'; d2.rel = 'stylesheet';
-          d2.href = (IS_GAMEOK ? GK : KA) + '/assets/css/kp-design-v2.css?v=20261223dv2';
+          d2.href = (IS_GAMEOK ? GK : KA) + '/assets/css/kp-design-v2.css?v=20261223dv5';
           (document.head || document.documentElement).appendChild(d2);
         }
       } catch (eD2) {}
@@ -802,10 +802,10 @@
 
       /* Row 1 */
       var r1 = el('div', { class: 'mpf-row1', 'data-mpf': 'row1' });
-      var brand = el('a', { class: 'mpf-brand', href: appQuery(storeHome()), 'aria-label': 'KORENART PRESS' });
+      var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KORENART PRESS' });
       /* 2026-12-23 08:53 사용자 지시 — 헤더의 KP 글자 박스 폐지. 새 Sky-Indigo 책+플레이 아이콘 이미지로 통일(파비콘·앱 아이콘과 같은 파일). */
       var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
-      kpMark.appendChild(el('img', { class: 'mpf-kp__img', src: (IS_GAMEOK ? (GK + '/shared/icons/icon-v2-192.png') : (KA + '/assets/icon-v2-192.png')) + '?v=20261223dv2', alt: '', width: '32', height: '32', decoding: 'async' }));
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-logo__img', src: (IS_GAMEOK ? (GK + '/assets/brand/korenart-press-logo.svg') : (KA + '/assets/brand/korenart-press-logo.svg')) + '?v=20261223dv5', alt: 'KORENART PRESS', width: '172', height: '26', decoding: 'async' }));
       brand.appendChild(kpMark);
       brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART PRESS'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });

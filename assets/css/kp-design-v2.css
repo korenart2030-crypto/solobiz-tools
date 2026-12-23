@@ -1,35 +1,58 @@
 /* ============================================================
-   KORENART PRESS × GAMEOK — Design System v2
-   🩵 Sky-Indigo Bright Modern Editorial (2026-12-23 확정)
+   KORENART PRESS × GAMEOK — Design System v2 · FINISH
+   🎨 KOREN ART FINAL PALETTE (2026-12-23 09:38 KST — 사용자 확정)
    ------------------------------------------------------------
-   · 사용자 최종 선택: "스카이-인디고 블루 (책 + 플레이 결합 · 밝고 세련된 올인원 앱)"
-   · 이 파일은 "디자인 토큰 + 전역 타이포 + 3단 라벨 배지 + 포커스"만 담당한다.
-     JS 로직 · 라우팅 · URL · API · 결제 · 티켓 경제 · 광고 슬롯 · hreflang 은 0줄 변경.
+   · 남색 #10368B (hover #0B2666 · tint #EBF0F9 / #D6E1F5 · line #C5D4EE)
+   · 주황 #EE990B (hover #D48200 · tint #FFF7E6)
+   · 배경 흰색 #FFFFFF · 캔버스/섹션 대비 #F3F6FB
+   · 카드 #FFFFFF + 1px solid #CBD5E1 + 0 2px 8px rgba(15,23,42,.06)
+   · 섹션 헤더·추천/베스트·하이라이트 밴드 = #10368B + #FFFFFF bold
+   · 주요 CTA = #10368B + #FFFFFF · 보조 CTA = #EBF0F9 + #10368B + #C5D4EE
+   · 활성 탭/칩 = #10368B + #FFFFFF (+ #EE990B 포인트)
+   · 비활성 탭/칩 = #EBF0F9 + #10368B + 1px #C5D4EE
+   · 열람권/쿠폰 배지(🎫 N장) = #EE990B + #FFFFFF + 0 4px 12px rgba(238,153,11,.30)
+   · 이 파일은 "토큰 + 3단 위계 + 타이포 + 정렬 + 활성 상태"만 담당한다.
+     JS 로직 · 라우팅 · URL · API · 결제 · 티켓 경제 · 광고 슬롯 · hreflang ·
+     position/sticky/스크롤 동작은 0줄 변경 (색·글씨·테두리·정렬만).
    · 롤백: 이 stylesheet 를 부르는 <link> 한 줄(master-frame.js 의 #kp-design-v2 주입 또는 HTML link)을
      지우면 1초 만에 이전 디자인으로 돌아간다.
    · 배포 위치: korenart.kr/assets/css/kp-design-v2.css · gameok.net/assets/css/kp-design-v2.css (동일 바이트)
    ============================================================ */
 
 :root{
-  /* ---- Brand & surfaces (Sky-Indigo) ---- */
-  --kp-bg:#FFFFFF;                 /* 카드·헤더 베이스 */
-  --kp-surface:#F6F8FC;            /* 섹션 바닥 — 맑은 쿨화이트 */
-  --kp-surface-2:#F1F5F9;          /* 트랙·칩 바닥 */
-  --kp-ink:#0F172A;                /* Slate-900 주 텍스트 */
-  --kp-ink2:#475569;               /* Slate-600 보조 텍스트 */
-  --kp-muted:#64748B;              /* Slate-500 보조·비활성 아이콘 */
-  --kp-line:#E2E8F0;               /* 1px 헤어라인 */
-  --kp-brand:#2563EB;              /* Royal Trust Blue — 단색 액션·링크·버튼 */
-  --kp-brand-deep:#1D4ED8;         /* 호버·진한 텍스트 (Blue-700) */
-  --kp-brand-hover:#1D4ED8;
-  --kp-brand-ink:#1E3A8A;          /* Blue-900 — 틴트 위 본문 */
-  --kp-brand-soft:#EFF6FF;         /* Blue-50 틴트 배경 */
-  --kp-brand-soft-border:#DBEAFE;  /* Blue-100 틴트 테두리 */
-  --kp-brand-ring:#BFDBFE;         /* Blue-200 — 알약 테두리·포커스 */
-  --kp-grad:linear-gradient(135deg,#0EA5E9 0%,#4F46E5 100%);  /* 브랜드 그라디언트 (로고·주요 CTA·히어로 포인트) */
-  --kp-sky:#0EA5E9;
-  --kp-indigo:#4F46E5;
-  --kp-rose:#E11D48;               /* 활성 포인트·마감·경고만 절제 사용 */
+  /* ---- KOREN ART final palette ---- */
+  --kp-bg:#FFFFFF;
+  --kp-surface:#F3F6FB;
+  --kp-surface-2:#EBF0F9;
+  --kp-ink:#0F172A;
+  --kp-ink2:#334155;
+  --kp-muted:#64748B;
+  --kp-line:#CBD5E1;
+  --kp-navy:#10368B;
+  --kp-navy-deep:#0B2666;
+  --kp-navy-soft:#EBF0F9;
+  --kp-navy-soft2:#D6E1F5;
+  --kp-navy-line:#C5D4EE;
+  --kp-orange:#EE990B;
+  --kp-orange-deep:#D48200;
+  --kp-orange-soft:#FFF7E6;
+  --kp-canvas:#F3F6FB;
+  --kp-card:#FFFFFF;
+  --kp-card-line:#CBD5E1;
+  --kp-card-shadow:0 2px 8px rgba(15,23,42,.06);
+  --kp-band:#10368B;
+  /* ---- Brand aliases (Slot 1~4 공용 토큰 → KOREN ART 남색) ---- */
+  --kp-brand:#10368B;
+  --kp-brand-deep:#0B2666;
+  --kp-brand-hover:#0B2666;
+  --kp-brand-ink:#0B2666;
+  --kp-brand-soft:#EBF0F9;
+  --kp-brand-soft-border:#D6E1F5;
+  --kp-brand-ring:#C5D4EE;
+  --kp-grad:linear-gradient(135deg,#10368B 0%,#0B2666 100%);
+  --kp-sky:#EE990B;
+  --kp-indigo:#10368B;
+  --kp-rose:#E11D48;
   --kp-red:#DC2626;
   --kp-violet-soft:#F5F3FF;
   --kp-violet-border:#C4B5FD;
@@ -38,15 +61,29 @@
   --kp-radius:16px;
   --kp-radius-sm:10px;
   --kp-radius-pill:999px;
-  --kp-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(37,99,235,.06);
+  --kp-shadow:0 2px 8px rgba(15,23,42,.06);
   --kp-shadow-sm:0 1px 2px rgba(15,23,42,.05);
   --kp-shadow-lg:0 20px 50px -12px rgba(15,23,42,.25);
   /* ---- Type ---- */
   --kp-font:"Pretendard Variable","Pretendard","Inter",system-ui,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;
   /* ---- 3-tier label badges (#23) ---- */
-  --kp-tier1-bg:#EFF6FF; --kp-tier1-ink:#1D4ED8; --kp-tier1-line:#DBEAFE;
+  --kp-tier1-bg:#EBF0F9; --kp-tier1-ink:#10368B; --kp-tier1-line:#D6E1F5;
   --kp-tier2-bg:#F1F5F9; --kp-tier2-ink:#334155; --kp-tier2-line:#E2E8F0;
   --kp-tier3-bg:#F8FAFC; --kp-tier3-ink:#94A3B8; --kp-tier3-line:#EEF2F7;
+}
+:root[data-theme="dark"]{
+  --kp-canvas:#0B1220; --kp-card:#111C30; --kp-card-line:#334155;
+  --kp-surface:#0B1220; --kp-surface-2:#16233A;
+  --kp-navy-soft:#16233A; --kp-navy-soft2:#1E2B45; --kp-navy-line:#334155; --kp-band:#0B2666;
+  --kp-brand-soft:#16233A; --kp-brand-soft-border:#243453; --kp-brand-ring:#334155;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --kp-canvas:#0B1220; --kp-card:#111C30; --kp-card-line:#334155;
+    --kp-surface:#0B1220; --kp-surface-2:#16233A;
+    --kp-navy-soft:#16233A; --kp-navy-soft2:#1E2B45; --kp-navy-line:#334155; --kp-band:#0B2666;
+    --kp-brand-soft:#16233A; --kp-brand-soft-border:#243453; --kp-brand-ring:#334155;
+  }
 }
 
 /* ---------- 전역 타이포 (밝고 선명한 본문) ---------- */
@@ -62,11 +99,11 @@ body{
 }
 p,li,dd,dt,figcaption,blockquote{ word-break:keep-all; overflow-wrap:break-word; }
 h1,h2,h3,h4,h5,h6{ letter-spacing:-.02em; color:var(--kp-ink); }
-::selection{ background:#DBEAFE; color:#0F172A; }
+::selection{ background:#D6E1F5; color:#0F172A; }
 
 /* ---------- 키보드 포커스 (crisp ring · :where 로 0 특이도 → 기존 컴포넌트 스타일을 이기지 않는다) ---------- */
 :where(a,button,[role="button"],summary,select,textarea,input[type="button"],input[type="submit"]):focus-visible{
-  outline:2.5px solid var(--kp-brand);
+  outline:2.5px solid var(--kp-navy);
   outline-offset:2px;
   border-radius:8px;
 }
@@ -86,19 +123,19 @@ h1,h2,h3,h4,h5,h6{ letter-spacing:-.02em; color:var(--kp-ink); }
 
 /* ---------- 공용 유틸리티 (새 컴포넌트·슬롯 2/3에서 선택적으로 사용) ---------- */
 .kp-card{
-  background:var(--kp-bg); border:1px solid var(--kp-line); border-radius:var(--kp-radius);
-  box-shadow:var(--kp-shadow);
+  background:var(--kp-card); border:1px solid var(--kp-card-line); border-radius:var(--kp-radius);
+  box-shadow:var(--kp-card-shadow);
 }
 .kp-pill{
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
   min-height:40px; padding:0 14px; border-radius:999px;
-  border:1px solid var(--kp-line); background:var(--kp-bg); color:var(--kp-ink2);
-  font-weight:700; font-size:13px; line-height:1; text-decoration:none;
+  border:1px solid #C5D4EE; background:#EBF0F9; color:#10368B;
+  font-weight:700; font-size:13px; line-height:1.1; text-decoration:none;
 }
-.kp-pill:hover{ border-color:var(--kp-brand-ring); background:#F8FAFC; color:var(--kp-brand-deep); }
-.kp-pill--primary{ background:var(--kp-brand); border-color:var(--kp-brand); color:#FFFFFF; font-weight:800; }
-.kp-pill--primary:hover{ background:var(--kp-brand-deep); border-color:var(--kp-brand-deep); color:#FFFFFF; }
-.kp-pill--on{ background:var(--kp-brand-soft); border-color:var(--kp-brand-ring); color:var(--kp-brand-deep); font-weight:800; }
+.kp-pill:hover{ border-color:#10368B; background:#D6E1F5; color:#0B2666; }
+.kp-pill--primary{ background:#10368B; border-color:#10368B; color:#FFFFFF; font-weight:800; }
+.kp-pill--primary:hover{ background:#0B2666; border-color:#0B2666; color:#FFFFFF; }
+.kp-pill--on{ background:#10368B; border-color:#10368B; color:#FFFFFF; font-weight:800; }
 .kp-ico{ flex:none; display:block; }
 
 /* ---------- 라인 SVG 아이콘 공통 (이모지 대체 · 단색 currentColor) ---------- */
@@ -109,6 +146,595 @@ h1,h2,h3,h4,h5,h6{ letter-spacing:-.02em; color:var(--kp-ink); }
 .ktl-ico svg{ display:block; width:16px; height:16px; }
 .ktl-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   DESIGN v2-FINISH — KOREN ART 3단 위계 · 정중앙 큰 글씨 · 활성 상태 · 주황 배지
+   (2026-12-23 09:22~09:40 KST 사용자 피드백 통합 마감 — 위치/sticky/JS 0 변경)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 캔버스 #F3F6FB ─────────────────────────────────────────────────── */
+html{ background:var(--kp-canvas); }
+html body{ background:var(--kp-canvas) !important; }
+
+/* ── ①-2 카드: 순백 + 1px #CBD5E1 + 0 2px 8px rgba(15,23,42,.06) ───────── */
+html body .card,
+html body .pcard,
+html body .bundle,
+html body .topstrip,
+html body .gdet,
+html body .gcard,
+html body .xcard,
+html body .why__item,
+html body .freemap,
+html body .rvbox,
+html body .affbox,
+html body .fortune-slim,
+html body .adfree,
+html body .recbar__card,
+html body .fc-card,
+html body .sh-pick__a,
+html body .sh-catblock,
+html body .sh-trust__card,
+html body .sh-foryou,
+html body .sh-search,
+html body .sh-adslot.sh-ad,
+html body .cm-card,
+html body .cm-post,
+html body .cm-pro,
+html body .cm-adslot.cm-ad,
+html body .ppanel,
+html body .viz-card,
+html body .lucky-box,
+html body .ux-wt{
+  background:var(--kp-card) !important;
+  border:1px solid var(--kp-card-line) !important;
+  box-shadow:var(--kp-card-shadow) !important;
+}
+/* 좌측 남색 강조선을 유지하는 카드 */
+html body .aistrip,
+html body .dailycard{
+  background:var(--kp-card) !important;
+  border:1px solid var(--kp-card-line) !important;
+  border-left:4px solid #10368B !important;
+  box-shadow:var(--kp-card-shadow) !important;
+}
+/* 상단 남색 강조선을 유지하는 폼 카드 */
+html body .form-card{
+  background:var(--kp-card) !important;
+  border:1px solid var(--kp-card-line) !important;
+  border-top:4px solid #10368B !important;
+  box-shadow:var(--kp-card-shadow) !important;
+}
+
+/* ── ①-3 섹션 헤더 · 추천/베스트 하이라이트 밴드 = #10368B + #FFFFFF ──── */
+html body .catshow__head,
+html body .sectionhead,
+html body .sec > h2,
+html body .hcat__head,
+html body .sh-sec__head,
+html body .sh-catblock__head,
+html body .form-card > h2,
+html body .cm-h2,
+html body .freemap__title,
+html body .top3__h{
+  background:var(--kp-band) !important;
+  color:#FFFFFF !important;
+  border:1px solid #10368B !important;
+  border-radius:12px !important;
+  padding:8px 12px !important;
+  box-shadow:0 3px 10px rgba(16,54,139,.20) !important;
+}
+html body .catshow__head .catshow__title,
+html body .catshow__head .catshow__title em,
+html body .catshow__head .catshow__note,
+html body .sectionhead h2,
+html body .sectionhead p,
+html body .sec > h2,
+html body .hcat__head .hcat__title,
+html body .hcat__head .hcat__count,
+html body .sh-sec__head .sh-sec__h,
+html body .sh-catblock__head h3,
+html body .form-card > h2,
+html body .cm-h2,
+html body .freemap__title,
+html body .top3__h,
+html body .top3__h small{
+  color:#FFFFFF !important;
+}
+html body .sectionhead .launchtag,
+html body .catshow__head .launchtag{
+  background:rgba(255,255,255,.18) !important;
+  border-color:transparent !important;
+  color:#FFFFFF !important;
+}
+html body .hcat__head .hcat__more,
+html body .sh-sec__head .sh-sec__more,
+html body .sh-catblock__head a{
+  background:#FFFFFF !important;
+  border:1px solid #C5D4EE !important;
+  color:#10368B !important;
+  box-shadow:none !important;
+}
+html body .hcat__head .hcat__more:hover,
+html body .sh-sec__head .sh-sec__more:hover,
+html body .sh-catblock__head a:hover{
+  background:#FFF7E6 !important;
+  border-color:#EE990B !important;
+  color:#10368B !important;
+}
+
+/* ── ①-4 밴드 · 섹션 대비면 (캔버스 #F3F6FB 위 #FFFFFF 섹션) ───────────── */
+html body .top3,
+html body .top5{
+  background:#FFFFFF !important;
+  border-top:1px solid var(--kp-card-line) !important;
+  border-bottom:1px solid var(--kp-card-line) !important;
+}
+html body .hero.hero--slim{
+  background:#FFFFFF !important;
+  border-bottom:1px solid var(--kp-card-line) !important;
+  border-top:3px solid #10368B !important;
+}
+html body .km-hero-form{
+  background:#FFFFFF !important;
+  border-bottom:1px solid var(--kp-card-line) !important;
+}
+html body .ux-wt{
+  border:1px solid var(--kp-card-line) !important;
+}
+/* play 허브 히어로 — 밴드가 아니라 흰 섹션 (다른 서브앱의 그라디언트 히어로는 건드리지 않는다) */
+html body:has(main#hub) > header.hero{
+  background:#FFFFFF !important;
+  border-bottom:1px solid var(--kp-card-line) !important;
+}
+html body:has(main#hub) .hero__badge,
+html body:has(main#hub) .hero__chip{
+  background:#EBF0F9 !important;
+  border:1px solid #C5D4EE !important;
+  color:#10368B !important;
+}
+
+/* ── ② 헤더 (#mpf) — 흰 바 · 1.5px #CBD5E1 · 그림자 · 활성=남색 / 비활성=#EBF0F9 ── */
+#mpf{ background:#FFFFFF !important; border-bottom:1.5px solid #CBD5E1 !important; box-shadow:0 4px 14px rgba(15,23,42,.08) !important; }
+#mpf .mpf-row1{ background:#FFFFFF !important; border-bottom:1px solid #E2E8F0 !important; }
+#mpf .kptabs{ background:#FFFFFF !important; border-bottom:1px solid #EEF2F7 !important; box-shadow:none !important; }
+#mpf .kptabs__track{ background:#FFFFFF !important; border:1px solid #CBD5E1 !important; padding:4px !important; }
+#mpf .kptab{
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  text-align:center !important; line-height:1.1 !important;
+  background:#EBF0F9 !important; border:1px solid #C5D4EE !important; color:#10368B !important;
+  font-size:15px !important; font-weight:700 !important; letter-spacing:-.02em;
+}
+#mpf .kptab:hover{ background:#D6E1F5 !important; border-color:#C5D4EE !important; color:#0B2666 !important; box-shadow:none !important; }
+#mpf .kptab.kptab--on,
+#mpf .kptab.kptab--on:hover,
+#mpf .kptab[aria-current="page"]{
+  background:#10368B !important; border:1px solid #10368B !important; border-bottom:3px solid #EE990B !important;
+  color:#FFFFFF !important; font-weight:800 !important;
+  box-shadow:0 3px 10px rgba(16,54,139,.30) !important;
+}
+#mpf .mpf-util{ background:#FFFFFF !important; border-bottom:0 !important; }
+#mpf .mpf-ubtn{
+  display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1.1;
+  height:40px; padding:0 12px; font-size:14.5px; font-weight:800;
+  background:#FFFFFF !important; border:1px solid #CBD5E1 !important; color:#10368B !important;
+}
+#mpf .mpf-ubtn:hover{ background:#EBF0F9 !important; border-color:#C5D4EE !important; color:#0B2666 !important; }
+#mpf .mpf-ubtn--signup{ background:#10368B !important; border-color:#10368B !important; color:#FFFFFF !important; box-shadow:0 4px 12px -6px rgba(16,54,139,.60) !important; }
+#mpf .mpf-ubtn--signup:hover{ background:#0B2666 !important; border-color:#0B2666 !important; color:#FFFFFF !important; }
+#mpf .mpf-ubtn--start{ background:#EBF0F9 !important; border-color:#C5D4EE !important; color:#10368B !important; }
+#mpf .mpf-ubtn--start:hover{ background:#D6E1F5 !important; }
+#mpf .mpf-lang__a.is-on{ background:#10368B !important; border-color:#10368B !important; color:#FFFFFF !important; }
+/* 상단 로고 — KOREN ART 워드마크 SVG */
+#mpf .mpf-brand--logo .mpf-kp{ width:auto; height:26px; border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
+#mpf .mpf-brand--logo .mpf-kp__img{ width:auto; height:26px; max-width:210px; border-radius:0; object-fit:contain; }
+#mpf .mpf-brand--logo .mpf-brandtx{ display:none; }
+
+/* ── ②-2 열람권/쿠폰 배지(🎫 N장) — 주황 #EE990B + 흰 글씨 (위치·동작 0 변경) ── */
+#mpf .mpf-ubtn--ticket[data-ktl-badge],
+#mpf .mpf-ubtn--ticket[data-ktl-badge]:hover,
+.ktl-badge:not(.is-vip){
+  background:linear-gradient(135deg,#F5A623 0%,#EE990B 45%,#D48200 100%) !important;
+  border-color:#D48200 !important;
+  color:#FFFFFF !important;
+  text-shadow:0 1px 1px rgba(120,60,0,.28);
+  box-shadow:0 4px 12px rgba(238,153,11,.32) !important;
+  font-weight:800 !important;
+}
+#mpf .mpf-ubtn--ticket[data-ktl-badge] .ktl-ico,
+.ktl-badge:not(.is-vip) .ktl-ico{ color:#FFFFFF !important; }
+#mpf .mpf-ubtn--ticket.has-tickets::after,
+.ktl-badge.has-tickets::after{ background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent) !important; }
+.ktl-badge.is-vip{ background:#10368B !important; border-color:#10368B !important; color:#FFFFFF !important; box-shadow:0 4px 12px rgba(16,54,139,.30) !important; }
+
+/* ── ③ 모든 버튼·칩·탭·알약·배지: 정중앙 + line-height 1.1 ───────────────── */
+:is(.btn, .btn--sm, .btn--big, .chip, .mtab, .cgenre, .catnav__btn, .mtabs__toggle, .catshow__more,
+    .card__btn, .smpbtn, .dlbtn, .pdp-hero__btn, .buylink, .kmhf__btn, .km-copybig, .storewide,
+    .hubcat, .hubcats__toggle, .hubsort, .hcat__more, .gcard__cta, .aistrip__btn, .dailycard__badge,
+    .recbar__rotate, .recbar__learn, .recbar__play, .vipbanner__big, .vipstrip .btn,
+    .langbar__btn, .hero__chip, .hero__badge, .xcard__go, .nyangchip,
+    .toc__btn, .ichip, .opt-acc > summary, .topbar__link, .themebtn, .seg > span,
+    .sh-search__btn, .sh-qlink, .sh-quick__chip, .sh-pill, .sh-sec__more, .sh-catblock__head a,
+    .sh-foryou__chip, .sh-foryou__badge, .sh-pick__badge, .sh-pick__cta, .sh-lang summary, .sh-topl,
+    .sh-disc__tag,
+    .cm-tab, .cm-btn, .cm-gchip, .cm-act, .cm-chip, .cm-ref, .cm-lang summary, .cm-topl, .cm-cta__a,
+    .kwchip, .tag, .badge-launch, .badge-free, .card__cat, .card__adflag, .pcard__ad, .gcard__free, .pcard__rank,
+    .launchtag, .save, .pcard__for){
+  display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1.1;
+}
+
+/* ── ③-2 주요 CTA — 남색 #10368B + 순백 글씨 ─────────────────────────── */
+html body .btn--primary,
+html body .card__btn--free,
+html body .buylink--main,
+html body .buylink--free,
+html body .pdp-hero__btn--read,
+html body .pdp-hero__btn--preview,
+html body .pdp-hero__btn--main,
+html body .pdp-hero__btn--buy,
+html body #km-hero-form .kmhf__btn,
+html body .kmhf__btn,
+html body .gcard__cta,
+html body .dailycard__badge,
+html body .vipbanner__big,
+html body .btn--gold,
+html body .btn--launch,
+html body .btn--free,
+html body .btn--book,
+html body .vipstrip .btn--vip,
+html body .fc-cta,
+html body .sh-search__btn,
+html body .cm-btn--primary,
+html body .cm-btn--pro,
+html body .cm-cta__a,
+html body .btn--big,
+html body .smpbtn--on,
+html body .pdp-hero__gift-btn,
+html body .buybox__gift-btn,
+html body .langbar__btn.is-on{
+  background:#10368B !important;
+  border-color:#10368B !important;
+  color:#FFFFFF !important;
+  font-weight:800 !important;
+  box-shadow:0 6px 16px -8px rgba(16,54,139,.55) !important;
+}
+html body .btn--primary:hover,
+html body .card__btn--free:hover,
+html body .buylink--main:hover,
+html body .buylink--free:hover,
+html body .pdp-hero__btn--read:hover,
+html body .pdp-hero__btn--preview:hover,
+html body .pdp-hero__btn--main:hover,
+html body .pdp-hero__btn--buy:hover,
+html body .gcard__cta:hover,
+html body .vipbanner__big:hover,
+html body .btn--gold:hover,
+html body .btn--launch:hover,
+html body .btn--free:hover,
+html body .btn--book:hover,
+html body .vipstrip .btn--vip:hover,
+html body .fc-cta:hover,
+html body .sh-search__btn:hover,
+html body .cm-btn--primary:hover,
+html body .cm-btn--pro:hover,
+html body .btn--big:hover,
+html body .smpbtn--on:hover,
+html body .kmhf__btn:hover{
+  background:#0B2666 !important;
+  border-color:#0B2666 !important;
+  color:#FFFFFF !important;
+}
+
+/* ── ③-3 보조 CTA — #EBF0F9 + #10368B + 1px #C5D4EE ──────────────────── */
+html body .btn--ghost,
+html body .card__btn--buy,
+html body .catshow__more,
+html body .hcat__more,
+html body .hubcats__toggle,
+html body .mtabs__toggle,
+html body .recbar__rotate,
+html body .recbar__play,
+html body .pdp-hero__btn--zip,
+html body .gd-link:not(.gd-link--lib),
+html body .gd-back,
+html body .adfree__btn,
+html body .sh-qlink,
+html body .sh-sec__more,
+html body .sh-catblock__head a,
+html body .sh-foryou__chip,
+html body .sh-quick__chip,
+html body .cm-btn--ghost,
+html body .cm-gchip,
+html body .cm-act,
+html body .cm-ref,
+html body .topbar__link,
+html body .langbar__btn,
+html body .toc__btn,
+html body .opt-acc > summary,
+html body .mtab--back,
+html body .buylink--paid,
+html body .storewide,
+html body .smpbtn,
+html body .dlbtn,
+html body .sh-lang summary,
+html body .cm-lang summary,
+html body .kp-pill{
+  background:#EBF0F9 !important;
+  border:1px solid #C5D4EE !important;
+  color:#10368B !important;
+  font-weight:800 !important;
+}
+html body .btn--ghost:hover,
+html body .catshow__more:hover,
+html body .hcat__more:hover,
+html body .hubcats__toggle:hover,
+html body .mtabs__toggle:hover,
+html body .recbar__rotate:hover,
+html body .sh-qlink:hover,
+html body .cm-btn--ghost:hover,
+html body .cm-gchip:hover,
+html body .cm-act:hover,
+html body .toc__btn:hover{
+  background:#D6E1F5 !important;
+  border-color:#10368B !important;
+  color:#0B2666 !important;
+}
+
+/* ── ③-4 비활성 탭·칩 (sticky 포함) — #EBF0F9 + #10368B + #C5D4EE ─────── */
+html body .mtab,
+html body .catnav__btn,
+html body .cgenre,
+html body .hubcat,
+html body .cm-tab,
+html body .sh-pill,
+html body .ichip{
+  background:#EBF0F9 !important;
+  border:1px solid #C5D4EE !important;
+  color:#10368B !important;
+  font-weight:700 !important;
+}
+html body .mtab em,
+html body .catnav__btn em,
+html body .cgenre em,
+html body .hubcat b{
+  background:#FFFFFF !important;
+  color:#10368B !important;
+  font-weight:800 !important;
+}
+html body .mtabs .mtab:hover,
+html body .hubcat:hover,
+html body .cm-tab:hover,
+html body .sh-pill:hover,
+html body .ichip:hover,
+html body .cgenre:hover{
+  background:#D6E1F5 !important;
+  border-color:#10368B !important;
+  color:#0B2666 !important;
+}
+
+/* ── ③-5 활성(현재 위치) 탭·칩 — #10368B + 순백 글씨 + 남색 글로우 ──────── */
+html body .mtab[aria-selected="true"],
+html body .cgenre[aria-selected="true"],
+html body .catnav__btn[aria-pressed="true"],
+html body .hubcat.is-on,
+html body .cm-tab.is-on,
+html body .sh-pill.is-top,
+html body .ichip.is-on,
+html body .seg input:checked + span,
+html body .cm-act.is-on,
+html body .hubcats__toggle[aria-expanded="true"]{
+  background:#10368B !important;
+  border:1px solid #10368B !important;
+  color:#FFFFFF !important;
+  font-weight:800 !important;
+  box-shadow:0 3px 10px rgba(16,54,139,.30) !important;
+}
+html body .mtab[aria-selected="true"] em,
+html body .catnav__btn[aria-pressed="true"] em,
+html body .cgenre[aria-selected="true"] em,
+html body .hubcat.is-on b{
+  background:rgba(255,255,255,.22) !important;
+  color:#FFFFFF !important;
+}
+
+/* ── ③-6 sticky 바 — 흰 바탕 불투명 · 1.5px #CBD5E1 · 그림자 (위치 0 변경) ── */
+html body .mtabs,
+html body .catnav,
+html body .hubtools{
+  background:#FFFFFF !important;
+  border-bottom:1.5px solid #CBD5E1 !important;
+  box-shadow:0 4px 14px rgba(15,23,42,.08) !important;
+}
+html body .sh-top,
+html body .cm-top{
+  background:#FFFFFF !important;
+  border-bottom:1.5px solid #CBD5E1 !important;
+  box-shadow:0 4px 14px rgba(15,23,42,.08) !important;
+}
+
+/* ── ③-7 글씨 크기·굵기 보강 (14~15.5px · 700~900) ─────────────────────── */
+html body .mtabs .mtabs__toggle{ font-size:14.5px !important; font-weight:800 !important; padding:0 12px !important; }
+html body #km-hero-form .kmhf__btn{ font-size:15px !important; font-weight:900 !important; }
+html body .card__btn .cb__t{ font-size:15.5px !important; font-weight:900 !important; }
+html body .pcard__actions .card__btn .cb__t{ font-size:14.5px !important; }
+html body .sh-quick__chip{ font-size:14px !important; }
+html body .sh-pill{ font-size:14.5px !important; }
+html body .sh-sec__more{ font-size:14px !important; }
+html body .sh-catblock__head a{ font-size:13px !important; white-space:normal !important; max-width:100%; }
+html body .sh-pick__cta{ font-size:14px !important; }
+html body .sh-qlink{ font-size:14.5px !important; }
+html body .sh-foryou__chip{ font-size:13.5px !important; }
+html body .cm-tab{ font-size:15px !important; }
+html body .cm-btn--sm{ font-size:14px !important; }
+html body .cm-act{ font-size:14px !important; }
+html body .cm-gchip{ font-size:14.5px !important; }
+html body .cm-ref{ font-size:14px !important; }
+html body .cm-cta__a{ font-size:14px !important; }
+html body .hubcat{ font-size:16.5px !important; }
+html body .hubcats__toggle{ font-size:15px !important; }
+html body .hubsort{ font-size:16px !important; }
+html body .hcat__more{ font-size:15.5px !important; }
+html body .gcard__free{ font-size:14px !important; }
+html body .mtab{ font-size:14.5px !important; }
+html body .cgenre{ font-size:14.5px !important; }
+
+/* ── ④ 색 포인트 — 주황 #EE990B (런칭·NEW) · 남색 틴트 배지 ────────────── */
+html body .badge-launch,
+html body .launchtag{
+  background:#EE990B !important;
+  border-color:#EE990B !important;
+  color:#FFFFFF !important;
+  box-shadow:0 4px 12px -4px rgba(238,153,11,.45) !important;
+  font-weight:800 !important;
+}
+html body .sectionhead .launchtag,
+html body .catshow__head .launchtag{ background:rgba(255,255,255,.18) !important; border-color:transparent !important; box-shadow:none !important; }
+html body .badge-free,
+html body .card__adflag--free,
+html body .pcard__ad--free,
+html body .freeshow__badge,
+html body .pdp-hero__chip,
+html body .gcard__free,
+html body .adfree__pill--free,
+html body .unlockbar,
+html body .save{
+  background:#EBF0F9 !important;
+  border-color:#C5D4EE !important;
+  color:#10368B !important;
+}
+html body .pcard__ad,
+html body .save--soft,
+html body .adfree__pill--sub,
+html body .card__adflag{
+  background:#FFF7E6 !important;
+  border-color:#F5D08A !important;
+  color:#8A5A00 !important;
+}
+html body .pcard__rank,
+html body .pcard__p,
+html body .card__price,
+html body .pd__price b,
+html body .pcard__for{ color:#D48200 !important; }
+
+/* play 허브 포인트 */
+html body .vipstrip{
+  background:#EBF0F9 !important;
+  border:1px solid #C5D4EE !important;
+  color:#10368B !important;
+}
+html body .vipstrip__txt{ color:#10368B !important; }
+html body .nyangchip{
+  background:#FFF7E6 !important;
+  border:1px solid #F5C46B !important;
+  color:#8A5A00 !important;
+}
+html body .aistrip__btn{ background:#EBF0F9 !important; border:1px solid #C5D4EE !important; color:#10368B !important; }
+html body .aistrip__btn:hover{ background:#10368B !important; border-color:#10368B !important; color:#FFFFFF !important; }
+html body .freemap__card,
+html body .freemap__card--game,
+html body .freemap__card--book{ background:#F3F6FB !important; border:1px solid var(--kp-card-line) !important; }
+html body .recbar__card{ border:1px solid var(--kp-card-line) !important; }
+html body .why__item b{ color:#10368B !important; }
+
+/* store 운세 카드 · 공유 밴드 */
+html body .fc-card{ background:#FFFFFF !important; }
+html body .km-share-end{ background:#EBF0F9 !important; border:1px solid #C5D4EE !important; }
+
+/* 광고·제휴 박스 (monetize.js 주입 베이지 → 흰 카드 + 남색/주황) */
+html body .mz-ad.mz-ad--top,
+html body .mz-ad.mz-ad--slim,
+html body .mz-aff.mz-aff,
+html body .mz-adslot,
+html body .ad-slot{
+  background:#FFFFFF !important;
+  border:1px solid #CBD5E1 !important;
+}
+html body .mz-aff__badge{ background:#EE990B !important; border-color:#D48200 !important; color:#FFFFFF !important; }
+html body .mz-aff__cta{ background:#EBF0F9 !important; border-color:#C5D4EE !important; color:#10368B !important; }
+html body .mz-pickle{ background:#EBF0F9 !important; border-color:#C5D4EE !important; }
+
+/* shop 제휴 고지 = 주황 틴트 콜아웃 */
+html body .sh-disc{ background:#FFF7E6 !important; border:1px solid #F5D08A !important; }
+html body .sh-disc__tag{ background:#EE990B !important; color:#FFFFFF !important; }
+html body .sh-disc__txt{ color:#7A4A00 !important; }
+html body .sh-brand__mark,
+html body .cm-brand__mark{ background:#10368B !important; }
+
+/* ── ⑤ fortune — 그라디언트 히어로를 남색으로 (서브앱 공통) ─────────────── */
+html body:has(#fortune-form) > header.hero{
+  background:linear-gradient(135deg,#10368B 0%,#0B2666 100%) !important;
+}
+html body .opt-acc{
+  background:#FFFFFF !important;
+  border:1px solid var(--kp-card-line) !important;
+}
+html body .opt-acc > summary{ color:#10368B !important; }
+html body .opt-acc > summary::after{ color:#EE990B !important; }
+html body .consent-box,
+html body .frow--cal{
+  background:#F3F6FB !important;
+  border:1px solid var(--kp-card-line) !important;
+}
+html body .seg > span{ color:#10368B; }
+html body .seg input:checked + span{ color:#FFFFFF !important; }
+
+/* ── ⑥ 작은 화면 — mpf-lang__more/타이틀 줄임으로 7개국 390px 가로 넘침 0 ── */
+@media (max-width:420px){
+  #mpf .mpf-lang__a{ font-size:10px !important; padding:0 2px !important; height:30px !important; }
+  #mpf .mpf-lang__more{ font-size:10px !important; padding:0 3px !important; gap:0 !important; height:30px !important; }
+  #mpf .mpf-brand--logo .mpf-kp,
+  #mpf .mpf-brand--logo .mpf-kp__img{ height:20px !important; max-width:150px !important; }
+  #mpf .mpf-ubtn{ font-size:13.6px !important; padding:0 9px !important; height:38px !important; }
+  #mpf .mpf-ubtn--ticket{ padding:0 8px !important; }
+  #mpf .kptab{ font-size:14.5px !important; }
+}
+
 @media (prefers-reduced-motion: reduce){
   *{ scroll-behavior:auto !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DESIGN v2-FINISH · ⑦ 팔레트 잔여 정리 (Sky-Indigo 잔재 → KOREN ART 남색·주황)
+   ══════════════════════════════════════════════════════════════════════════ */
+html body .sh-hero,
+html body .cm-hero{
+  background:linear-gradient(135deg,#10368B 0%,#0B2666 100%) !important;
+}
+/* fortune · tarot · brain 그라디언트 히어로의 h1·브랜드명은 흰 글씨 */
+html body:not(:has(main#hub)) > header.hero h1,
+html body:not(:has(main#hub)) > header.hero .brand__name{ color:#FFFFFF !important; }
+
+html body .xcard{ border-left:4px solid #10368B !important; }
+html body .xcard--benefit{ border-left-color:#EE990B !important; }
+html body .xcard--tarot{ border-left-color:#10368B !important; }
+html body .xcard__go{ color:#10368B !important; }
+html body .xcard:hover{ border-color:#10368B !important; }
+html body .recbar__learn{ background:#10368B !important; border-color:#10368B !important; color:#FFFFFF !important; }
+html body .recbar__learn:hover{ background:#0B2666 !important; border-color:#0B2666 !important; }
+html body .fortune-slim__go{ color:#10368B !important; }
+html body .gcard__meta{ color:#10368B !important; }
+html body .freemap__note{ color:#10368B !important; }
+html body .gd-link--lib{ background:#EBF0F9 !important; border:1px solid #C5D4EE !important; color:#10368B !important; }
+html body #toTop{ background:#10368B !important; border-color:#10368B !important; }
+html body:has(#fortune-form) a{ color:#10368B; }
+html body .km-copybig{ background:#EBF0F9 !important; border:1px solid #C5D4EE !important; color:#10368B !important; }
+html body .fc-partner-link{ color:#10368B !important; border-color:#10368B !important; }
+html body #km-hero-form .kmhf__note{ background:#10368B !important; }
+html body .km-banner{ background:linear-gradient(90deg,#0B2666 0%,#10368B 55%,#1B4FA8 100%) !important; }
+html body .subbar{ background:linear-gradient(90deg,#0B2666 0%,#10368B 60%,#1B4FA8 100%) !important; }
+html body .subbar__c{ background:#EE990B !important; color:#FFFFFF !important; }
+html body .km-hero-form{ border-top:1px solid #CBD5E1 !important; }
+html body .kmhf__input{ border-color:#C5D4EE !important; }
+html body .sh-lang__menu a[aria-current="page"],
+html body .cm-lang__menu a[aria-current="page"]{ background:#EBF0F9 !important; color:#10368B !important; }
+html body .sh-foryou__badge,
+html body .sh-pick__badge{ background:#EBF0F9 !important; border:1px solid #C5D4EE !important; color:#10368B !important; }
+html body .sh-pick__cta{ color:#10368B !important; }
+html body .cm-kicker{ color:#10368B !important; }
+html body .card:hover .card__btn--buy,
+html body .card__btn--buy:hover{ background:#10368B !important; border-color:#10368B !important; color:#FFFFFF !important; }
+
+/* shop · community 히어로 h1 도 흰 글씨 (새로 kp-design-v2 를 불러오면서 전역 h1 색이 닿는 것 보정) */
+html body .sh-hero__h1,
+html body .cm-hero__h1{ color:#FFFFFF !important; }
+
+@media (prefers-reduced-motion: reduce){ *{ scroll-behavior:auto !important; } }
