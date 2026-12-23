@@ -86,12 +86,15 @@
     }).join('');
     var cmp = D.compareValue ? ('<tr class="c-compare"><th scope="row">' + esc(D.compareLabel) + '</th><td><b>' + esc(D.compareValue) + '</b><small class="c-cmp-note">' + esc(D.compareNote || '') + '</small></td></tr>') : '';
     var strengths = (D.strengths || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    /* 2026-12-24 — 보관함 평생 안내 문장을 메인 체크리스트(✓)로 통합 (같은 글자 크기·체크 스타일) */
+    if (D.libraryKeepNote) strengths += '<li class="c-strengths__keep" data-keep-line="1">' + esc(D.libraryKeepNote) + '</li>';
     var html = '';
     html += '<section class="c-hero" aria-labelledby="c-title">';
     html += '<a class="c-back" href="../">' + esc(D.back) + '</a>';
     html += '<div class="c-hero__tags"><span class="c-badge">' + esc(D.promoBadge || D.heroTitle) + '</span></div>';
     html += '<h1 class="c-h1" id="c-title">' + esc(D.heroTitle) + '</h1>';
     html += '<p class="c-lead">' + esc(D.heroSub) + '</p>';
+    html += '<p class="c-trust" data-trust-line="1">🔎 ' + esc(D.trustLine || '') + '</p>';
     html += '<p class="c-honest">🪪 ' + esc(D.honest) + '</p>';
     html += '</section>';
 
@@ -102,8 +105,7 @@
     if (D.phoneLine) html += '<p class="c-phone-line">' + esc(D.phoneLine) + '</p>';
     html += '<ul class="c-strengths">' + strengths + '</ul>';
     html += '<p class="c-engine">' + esc(D.engineLine) + ' <small class="c-engine__p">' + esc(D.enginePowered || 'powered by OpenAI API') + '</small></p>';
-    html += '<div class="c-cta-wrap"><button type="button" class="c-cta" id="cStartBtn">' + esc(D.ctaStart) + '</button>';
-    html += '<p class="c-cta-note">' + esc(D.libraryKeepNote) + '</p></div>';
+    html += '<div class="c-cta-wrap"><button type="button" class="c-cta" id="cStartBtn">' + esc(D.ctaStart) + '</button></div>';
     html += '</section>';
 
     /* 내 상담 보관함 */
@@ -115,6 +117,23 @@
     /* 채팅 (세션 활성 시 표시) */
     html += '<section class="c-chat" id="cChat" hidden aria-label="' + esc(D.aiLabel) + '">';
     html += '<div class="c-chat__head" id="cChatHead"></div>';
+    /* 2026-12-24 — 상담 전 확인 카드 (질문 횟수 차감 0회, [✅ 위 사항이 맞습니다 — 상담 시작] 눌러야 Q1 시작) */
+    var pf = '';
+    pf += '<label class="c-pre__l" for="cPreTarget">' + esc(D.preTarget || '') + '</label><select id="cPreTarget" class="c-pre__in"><option value="me">' + esc(D.preTargetMe || '') + '</option><option value="fam">' + esc(D.preTargetFam || '') + '</option><option value="friend">' + esc(D.preTargetFriend || '') + '</option></select>';
+    pf += '<label class="c-pre__l" for="cPreName">' + esc(D.preName || '') + '</label><input id="cPreName" class="c-pre__in" type="text" autocomplete="off" placeholder="' + esc(D.preNamePh || '') + '">';
+    pf += '<label class="c-pre__l" for="cPreDate">' + esc(D.preDate || '') + '</label><input id="cPreDate" class="c-pre__in" type="date">';
+    pf += '<label class="c-pre__l" for="cPreTime">' + esc(D.preTime || '') + '</label><div class="c-pre__row"><input id="cPreTime" class="c-pre__in" type="time"><label class="c-pre__chk"><input id="cPreTimeUnk" type="checkbox"> ' + esc(D.preTimeUnknown || '') + '</label></div>';
+    if (D.preShowCal) pf += '<label class="c-pre__l" for="cPreCal">' + esc(D.preCal || '') + '</label><select id="cPreCal" class="c-pre__in"><option value="solar">' + esc(D.preSolar || '') + '</option><option value="lunar">' + esc(D.preLunar || '') + '</option></select>';
+    if (D.preShowPlace) pf += '<label class="c-pre__l" for="cPrePlace">' + esc(D.prePlace || '') + '</label><input id="cPrePlace" class="c-pre__in" type="text" autocomplete="off" placeholder="' + esc(D.prePlacePh || '') + '">';
+    html += '<section class="c-pre" id="cPreCard" hidden data-pre-card="1" aria-labelledby="cPreTitle">';
+    html += '<div class="c-pre__top"><span class="c-pre__free">0</span><h2 class="c-pre__t" id="cPreTitle">' + esc(D.preTitle || '') + '</h2></div>';
+    html += '<p class="c-pre__sub">' + esc(D.preSub || '') + '</p>';
+    html += '<div class="c-pre__grid">' + pf + '</div>';
+    html += '<p class="c-pre__note">' + esc(D.preNote || '') + '</p>';
+    html += '<p class="c-pre__err" id="cPreErr" hidden role="alert"></p>';
+    html += '<button type="button" class="c-cta c-cta--block c-pre__go" id="cPreConfirm" data-pre-confirm="1">' + esc(D.preConfirm || '') + '</button>';
+    html += '<button type="button" class="c-pre__edit" id="cPreEdit" data-pre-edit="1">' + esc(D.preEdit || '') + '</button>';
+    html += '</section>';
     html += '<div class="c-msgs" id="cMsgs" aria-live="polite"></div>';
     html += '<div class="c-inputrow" id="cInputRow">';
     html += '<textarea id="cInput" class="c-input" rows="2" autocomplete="off" aria-label="' + esc(D.placeholder) + '"></textarea>';
@@ -150,6 +169,7 @@
     doc.body.appendChild(mod);
 
     $('#cStartBtn').addEventListener('click', onStartClick);
+    wirePreCard();
     $('#cModalClose').addEventListener('click', closeModal);
     mod.addEventListener('click', function (ev) { if (ev.target === mod) closeModal(); });
     $('#cGoPay').addEventListener('click', onGoPay);
@@ -350,6 +370,52 @@
     var ex = $('#cExpire'); if (ex) ex.textContent = String(D.expiresTpl || '').replace('{date}', fmtDate(s.expires_at));
   }
 
+  /* ---------- 상담 전 확인 카드 (질문 차감 0회) ---------- */
+  var K_PRE = 'korenart_consult_prefill_v1';
+  function preStore() { return jget(K_PRE) || {}; }
+  function preDone(sid) { var m = preStore(); return !!(sid && m[sid]); }
+  function markPreDone(sid) { if (!sid) return; var m = preStore(); m[sid] = Date.now(); try { var ks = Object.keys(m); if (ks.length > 30) { ks.sort(function (a, b) { return m[a] - m[b]; }); delete m[ks[0]]; } } catch (e) { } jset(K_PRE, m); }
+  function showPreCard(sess) {
+    var card = $('#cPreCard'); if (!card) return;
+    card.hidden = false;
+    var msgs = $('#cMsgs'); if (msgs) msgs.style.display = 'none';
+    var row = $('#cInputRow'); if (row) row.style.display = 'none';
+    var im = doc.querySelector('.c-inputmeta'); if (im) im.style.display = 'none';
+    setInputEnabled(false);
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+  }
+  function hidePreCard() {
+    var card = $('#cPreCard'); if (card) card.hidden = true;
+    var msgs = $('#cMsgs'); if (msgs) msgs.style.display = '';
+    var row = $('#cInputRow'); if (row) row.style.display = '';
+    var im = doc.querySelector('.c-inputmeta'); if (im) im.style.display = '';
+  }
+  function confirmPre() {
+    var sess = state.session; if (!sess) return;
+    var nameEl = $('#cPreName'), dateEl = $('#cPreDate'), errEl = $('#cPreErr');
+    var nm = String((nameEl && nameEl.value) || '').trim();
+    var dt = String((dateEl && dateEl.value) || '').trim();
+    if (!nm || !dt) { if (errEl) { errEl.hidden = false; errEl.textContent = D.preNeed || ''; } try { (nm ? dateEl : nameEl).focus(); } catch (e) { } return; }
+    if (errEl) errEl.hidden = true;
+    var tSel = $('#cPreTarget'); var tv = tSel ? tSel.value : 'me';
+    var tl = tv === 'fam' ? D.preTargetFam : (tv === 'friend' ? D.preTargetFriend : D.preTargetMe);
+    var calSel = $('#cPreCal'); var cv = calSel ? calSel.value : 'solar';
+    var cl = cv === 'lunar' ? (D.preLunar || 'Lunar') : (D.preSolar || 'Solar');
+    var timeEl = $('#cPreTime'), unkEl = $('#cPreTimeUnk');
+    var tm = (unkEl && unkEl.checked) ? (D.preTimeUnknownTxt || '') : (String((timeEl && timeEl.value) || '') || (D.preTimeUnknownTxt || ''));
+    var plEl = $('#cPrePlace'); var pl = String((plEl && plEl.value) || '').trim() || (D.preTimeUnknownTxt || '');
+    var msg = String(D.preMsgTpl || '{t} {n} {d} {c} {tm} {p}')
+      .replace('{t}', tl || '').replace('{n}', nm).replace('{d}', dt).replace('{c}', cl || '').replace('{tm}', tm).replace('{p}', pl);
+    markPreDone(sess.session_id);
+    hidePreCard();
+    if ((Number(sess.remaining_q) || 0) > 0 && !state.busy) { sendMessage(msg); }
+  }
+  function wirePreCard() {
+    var b = $('#cPreConfirm'); if (b) b.addEventListener('click', confirmPre);
+    var e = $('#cPreEdit'); if (e) e.addEventListener('click', function () { var n = $('#cPreName'); if (n) { try { n.focus(); } catch (x) { } } });
+    var u = $('#cPreTimeUnk'); if (u) u.addEventListener('change', function () { var t = $('#cPreTime'); if (t) t.disabled = !!u.checked; });
+  }
+
   function enterChat(sess, messages) {
     state.session = sess;
     state.messages = messages || [];
@@ -366,7 +432,9 @@
       else if (state.messages.length === 0 && !expired) { notice.hidden = true; }
       else notice.hidden = true;
     }
-    setInputEnabled(!expired && (Number(sess.remaining_q) || 0) > 0 && !state.busy);
+    var needPre = (!expired) && ((Number(sess.remaining_q) || 0) > 0) && (state.messages.length === 0) && !preDone(sess.session_id);
+    if (needPre) { showPreCard(sess); }
+    else { hidePreCard(); setInputEnabled(!expired && (Number(sess.remaining_q) || 0) > 0 && !state.busy); }
     try { if (chat) chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
   }
   function setInputEnabled(on) {

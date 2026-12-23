@@ -104,7 +104,8 @@
   }
 
   /* ---------- 윷 결과 (오프판 4가락 공정: 도4·개6·걸4·윷1·모1 = 16) ---------- */
-  var THROW_PROB = [['do', 4], ['gae', 6], ['geol', 4], ['yut', 1], ['mo', 1]];
+  /* 표시 가락 1개 포함 정통 16분할 — 도3·백도1·개6·걸4·윷1·모1 */
+  var THROW_PROB = [['do', 3], ['back', 1], ['gae', 6], ['geol', 4], ['yut', 1], ['mo', 1]];
   var THROW_LABEL = { do: LX('lbl_do', '도'), gae: LX('lbl_gae', '개'), geol: LX('lbl_geol', '걸'), yut: LX('lbl_yut', '윷'), mo: LX('lbl_mo', '모'), back: LX('lbl_back', '백도') };
   var THROW_STEPS = { do: 1, gae: 2, geol: 3, yut: 4, mo: 5, back: -1 };
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
@@ -118,13 +119,17 @@
     return 'do';
   }
   function stickPattern(kind) {
-    /* 4개 윷가락: f=배(평평한 면), b=등(둥근 면) */
-    if (kind === 'do') return ['b', 'b', 'b', 'f'];
-    if (kind === 'gae') return ['b', 'b', 'f', 'f'];
-    if (kind === 'geol') return ['b', 'f', 'f', 'f'];
+    /* 4개 윷가락(0번 = 빨간 × 표시 가락): f=배(평평), b=등(둥근)
+       · 도 = 표시 없는 가락 1개만 배(3/16)
+       · 빽도 = 표시 가락(0번)만 배(1/16)
+       · 개·걸 = 배가 2개·3개 · 윷 = 모두 배 · 모 = 모두 등 */
+    if (kind === 'back') return ['f', 'b', 'b', 'b'];
+    if (kind === 'do') return ['b', 'f', 'b', 'b'];
+    if (kind === 'gae') return ['f', 'f', 'b', 'b'];
+    if (kind === 'geol') return ['f', 'f', 'f', 'b'];
     if (kind === 'yut') return ['f', 'f', 'f', 'f'];
     if (kind === 'mo') return ['b', 'b', 'b', 'b'];
-    return ['b', 'b', 'b', 'f']; /* back: 표시된 가락이 등 */
+    return ['b', 'f', 'b', 'b'];
   }
 
   function newGame() {
@@ -260,23 +265,27 @@
     var u = ++stickUid;
     var svg = '<svg viewBox="0 0 120 34" class="yutstick-svg" preserveAspectRatio="none" aria-hidden="true">';
     if (face === 'f') {
+      /* 배(평평한 면) — 밝은 크림 나무결 + 음각 두 줄 */
       svg += '<defs><linearGradient id="yl' + u + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#FFF4D6"/><stop offset=".45" stop-color="#F1D599"/><stop offset="1" stop-color="#C0904A"/></linearGradient></defs>' +
-        '<rect x="2" y="3" width="116" height="28" rx="14" fill="url(#yl' + u + ')" stroke="#5E3D14" stroke-width="2.6"/>' +
-        '<path d="M14 9 Q40 6 60 9 T106 9" stroke="#FBE9BE" stroke-width="1.6" fill="none" opacity=".75"/>' +
-        '<path d="M12 25 Q40 28 60 25 T108 25" stroke="#A87838" stroke-width="1.4" fill="none" opacity=".55"/>' +
-        '<path d="M30 17 L90 17" stroke="#8A5E22" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' +
-        '<path d="M8 11 Q20 7 34 9" stroke="#FFFFFF" stroke-width="1.8" fill="none" opacity=".65" stroke-linecap="round"/>';
+        '<stop offset="0" stop-color="#FFFBE9"/><stop offset=".48" stop-color="#F6E2B4"/><stop offset="1" stop-color="#D9AE67"/></linearGradient></defs>' +
+        '<rect x="2" y="3" width="116" height="28" rx="14" fill="url(#yl' + u + ')" stroke="#6B4516" stroke-width="3"/>' +
+        '<path d="M18 10 Q60 7.5 102 10" stroke="#FFF4D2" stroke-width="2.2" fill="none" opacity=".95"/>' +
+        '<path d="M18 24 Q60 26.5 102 24" stroke="#B48A48" stroke-width="1.8" fill="none" opacity=".85"/>' +
+        '<path d="M26 17 H94" stroke="#C99A55" stroke-width="1.6" stroke-linecap="round" opacity=".8" stroke-dasharray="5 3"/>' +
+        '<circle cx="17" cy="17" r="2.2" fill="#E9C98D"/><circle cx="103" cy="17" r="2.2" fill="#E9C98D"/>';
+      if (marked) svg += '<g class="yutstick-mark"><path d="M50 9.5 L70 24.5 M70 9.5 L50 24.5" stroke="#D32017" stroke-width="5" stroke-linecap="round" fill="none"/></g>';
     } else {
+      /* 등(둥근 면) — 짙은 껍질색 + 음각 나무결 + 가운데 눌린 자국 */
       svg += '<defs><linearGradient id="yd' + u + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#E2AA60"/><stop offset=".5" stop-color="#B67430"/><stop offset="1" stop-color="#6C3C10"/></linearGradient></defs>' +
-        '<rect x="2" y="3" width="116" height="28" rx="14" fill="url(#yd' + u + ')" stroke="#4A2A0A" stroke-width="2.6"/>' +
-        '<path d="M14 19 Q36 8 60 17 Q84 26 106 14" stroke="#8A5520" stroke-width="1.8" fill="none" opacity=".6"/>' +
-        '<ellipse cx="60" cy="17" rx="7.5" ry="5.5" fill="#4A2A0A"/>' +
-        '<ellipse cx="58.5" cy="15.5" rx="2.2" ry="1.5" fill="#F3D79E" opacity=".6"/>' +
-        '<path d="M8 10 Q22 6 36 8" stroke="#FFD9A0" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>';
+        '<stop offset="0" stop-color="#6E4116"/><stop offset=".5" stop-color="#472608"/><stop offset="1" stop-color="#291503"/></linearGradient></defs>' +
+        '<rect x="2" y="3" width="116" height="28" rx="14" fill="url(#yd' + u + ')" stroke="#1B0D02" stroke-width="3"/>' +
+        '<path d="M14 11.5 Q34 7.5 54 11.5 T94 11.5 T108 10.5" stroke="#A0703A" stroke-width="1.9" fill="none" opacity=".85"/>' +
+        '<path d="M14 22.5 Q34 26.5 54 22.5 T94 22.5 T108 23.5" stroke="#A0703A" stroke-width="1.9" fill="none" opacity=".75"/>' +
+        '<path d="M24 17 H96" stroke="#C99A5E" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>' +
+        '<ellipse cx="60" cy="17" rx="6.8" ry="5" fill="#120901" opacity=".9"/>' +
+        '<ellipse cx="58.5" cy="15.6" rx="2" ry="1.3" fill="#D9AB6C" opacity=".45"/>';
+      if (marked) svg += '<g class="yutstick-mark"><path d="M50 9.5 L70 24.5 M70 9.5 L50 24.5" stroke="#FF3B2E" stroke-width="5" stroke-linecap="round" fill="none"/></g>';
     }
-    if (marked) svg += '<circle cx="103" cy="17" r="7" fill="none" stroke="#E0492B" stroke-width="3"/>';
     svg += '</svg>';
     return svg;
   }
@@ -425,31 +434,38 @@
         var pat = stickPattern(kind || 'do');
         pat.forEach(function (face, i) {
           var el = document.createElement('span');
-          el.className = 'yutstick yutstick--' + face + (rolling ? ' is-rolling' : '') + (kind === 'back' && i === 0 ? ' is-marked' : '');
+          el.className = 'yutstick yutstick--' + face + (face === 'f' ? ' is-up' : ' is-down') + (rolling ? ' is-rolling' : '') + (i === 0 ? ' is-marked-stick' : '') + (face === 'f' && i === 0 ? ' is-backstick' : '');
           el.style.setProperty('--d', (i * 0.09) + 's');
-          el.innerHTML = stickFaceSvg(face, kind === 'back' && i === 0);
+          el.innerHTML = stickFaceSvg(face, i === 0);
           sticks.appendChild(el);
         });
       }
 
       /* ---------- 멍석 위 3D 윷가락 비행 ---------- */
       var SPOTS = [[27, 57, -16], [47, 46, 7], [68, 55, -5], [47, 69, 13]];
+      function rnd(a, b) { return a + Math.random() * (b - a); }
       function flySticks(kind) {
         KP.clear(flightLayer);
         var pat = stickPattern(kind || 'do');
         var W = boardWrap.clientWidth || 360, H = boardWrap.clientHeight || 360;
+        /* 던질 때마다 다른 위치·각도·회전·튀김 높이 — 매번 같은 그림이 나오지 않는다 */
+        var baseAng = rnd(-28, 28);
         pat.forEach(function (face, i) {
-          var sp = SPOTS[i];
+          var jx = rnd(-13, 13), jy = rnd(-8, 8);
+          var sp = [SPOTS[i][0] + jx, SPOTS[i][1] + jy, Math.round(baseAng * .35 + rnd(-30, 30))];
           var el = document.createElement('div');
-          el.className = 'yutfly yutfly--' + (face === 'f' ? 'f' : 'b') + (kind === 'back' && i === 0 ? ' is-marked' : '');
+          el.className = 'yutfly yutfly--' + (face === 'f' ? 'f' : 'b') + (i === 0 ? ' is-marked-stick' : '') + (face === 'f' ? ' is-up' : ' is-down');
           el.style.setProperty('--dx', ((sp[0] - 50) / 100 * W).toFixed(1) + 'px');
           el.style.setProperty('--dy', ((sp[1] - 88) / 100 * H).toFixed(1) + 'px');
-          el.style.setProperty('--arc', (W * (0.36 + i * 0.025)).toFixed(0) + 'px');
-          el.style.setProperty('--spin', (face === 'f' ? 1080 : 1260) + 'deg');
+          el.style.setProperty('--arc', (W * rnd(0.26, 0.5)).toFixed(0) + 'px');
+          /* 착지 면: 배(f)는 360의 배수, 등(b)은 180 + 360의 배수로 끝나야 정확히 그 면이 위로 온다 */
+          var turns = Math.floor(rnd(2, 5));
+          el.style.setProperty('--spin', String((face === 'f' ? 360 * turns : 180 + 360 * turns)));
           el.style.setProperty('--rz', sp[2] + 'deg');
-          el.style.setProperty('--delay', (i * 70) + 'ms');
-          el.innerHTML = '<div class="yutfly__flip"><div class="yutfly__face yutfly__face--front">' + stickFaceSvg('f', kind === 'back' && i === 0) + '</div>' +
-            '<div class="yutfly__face yutfly__face--back">' + stickFaceSvg('b', kind === 'back' && i === 0) + '</div></div>';
+          el.style.setProperty('--delay', Math.round(rnd(0, 110)) + 'ms');
+          el.style.setProperty('--wob', (rnd(-10, 10)).toFixed(1) + 'px');
+          el.innerHTML = '<div class="yutfly__flip"><div class="yutfly__face yutfly__face--front">' + stickFaceSvg('f', i === 0) + '</div>' +
+            '<div class="yutfly__face yutfly__face--back">' + stickFaceSvg('b', i === 0) + '</div></div>';
           flightLayer.appendChild(el);
         });
       }
@@ -475,7 +491,12 @@
           if (!alive) return;
           renderSticks(kind, false);
           gm.cur = THROW_STEPS[kind];
-          resultChip.textContent = Lf('resultMsg', { who: who === 'me' ? whoMe() : '🤖 AI', r: THROW_LABEL[kind] }) + (kind === 'yut' || kind === 'mo' ? ' ✨ ' + L('bonusMsg') : '');
+          /* 참먹이 규칙: 판 위에 말이 없으면 빽도는 도(1칸 전진)로 처리 */
+          if (kind === 'back' && !gm[who].some(function (p) { return p.pos > 0 && p.pos !== FINISH; })) gm.cur = 1;
+          var stepTxt = (kind === 'back') ? LX('stepBack', '뒤로 1칸') : Lf('stepN', { n: THROW_STEPS[kind] });
+          var stampTxt = THROW_LABEL[kind] + ' (' + stepTxt + ((kind === 'yut' || kind === 'mo') ? ' · ' + LX('stampBonus', '한 번 더!') : '') + ')';
+          resultChip.setAttribute('data-yut-kind', kind);
+          resultChip.textContent = stampTxt;
           resultChip.classList.remove('is-pop'); void resultChip.offsetWidth; resultChip.classList.add('is-pop');
           if (KP.sfx && KP.sfx.play) KP.sfx.play(kind === 'yut' || kind === 'mo' ? 'ok' : 'click');
           say(VOICE_BY_KIND[kind] || 'ydo');
@@ -557,9 +578,7 @@
           }
         } else if (res.finished) {
           msg = Lf('finishMsg', { who: who === 'me' ? whoMe() : '🤖 AI', n: res.finished });
-          if (KP.sfx && KP.sfx.play) KP.sfx.play('win');
-          say('yfinish');
-          KP.act && KP.act.show('🏁', LX('calFinish', '도착!'), { ms: 1200 });
+          celebrateFinish(who, fromPos, res.finished);
         } else if (upN) {
           msg = Lf('moveMsg', { who: who === 'me' ? whoMe() : '🤖 AI' });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
@@ -587,6 +606,43 @@
           if (who === 'me') { gm.turn = 'ai'; gm.phase = 'ready'; paint(); timer = setTimeout(function () { if (alive) aiThrow(); }, 450); }
           else { gm.turn = 'me'; gm.phase = 'ready'; throwBtn.disabled = false; paint(); setStatus(L('myTurnMsg')); }
         }, 520);
+      }
+      /* ---------- 완주(났다!/완주) 축하: 말이 판 밖으로 미끄러져 나가는 연출 + 배너 + 차임·박수 + 버스트 ---------- */
+      function celebrateFinish(who, fromPos, cnt) {
+        try { if (KP.sfx && KP.sfx.play) { KP.sfx.play('win'); setTimeout(function () { if (alive && KP.sfx && KP.sfx.play) KP.sfx.play('ok'); }, 220); } } catch (eS) {}
+        try { say('yfinish'); } catch (eY) {}
+        try {
+          var xy = xyFor(fromPos == null ? 19 : fromPos);
+          var g = document.createElement('span');
+          g.className = 'yutpiece yutpiece--' + who + ' yutpiece--glideout';
+          g.style.left = (xy[0] / 360 * 100) + '%';
+          g.style.top = (xy[1] / 360 * 100) + '%';
+          g.textContent = cnt > 1 ? String(cnt) : '●';
+          g.setAttribute('aria-hidden', 'true');
+          pieceLayer.appendChild(g);
+          setTimeout(function () { try { g.classList.add('is-gone'); } catch (e0) {} }, 30);
+          setTimeout(function () { try { g.parentNode && g.parentNode.removeChild(g); } catch (e1) {} }, 1100);
+          var burst = document.createElement('span');
+          burst.className = 'yut-cel-burst';
+          burst.setAttribute('aria-hidden', 'true');
+          burst.style.left = (xy[0] / 360 * 100) + '%';
+          burst.style.top = (xy[1] / 360 * 100) + '%';
+          pieceLayer.appendChild(burst);
+          setTimeout(function () { try { burst.parentNode && burst.parentNode.removeChild(burst); } catch (e2) {} }, 1200);
+        } catch (eG) {}
+        try {
+          var oldB = document.querySelector('.yut-cel-banner'); if (oldB && oldB.parentNode) oldB.parentNode.removeChild(oldB);
+          var ban = document.createElement('div');
+          ban.className = 'yut-cel-banner yut-cel-banner--' + who;
+          ban.setAttribute('role', 'status');
+          ban.setAttribute('data-yut-celebrate', who);
+          ban.textContent = LX('finBanner', '🎉 났다! (완주)') + (cnt > 1 ? ' ×' + cnt : '');
+          boardWrap.appendChild(ban);
+          setTimeout(function () { try { ban.classList.add('is-out'); } catch (e3) {} }, 1500);
+          setTimeout(function () { try { ban.parentNode && ban.parentNode.removeChild(ban); } catch (e4) {} }, 2100);
+        } catch (eB) {}
+        try { KP.act && KP.act.show('🎉', LX('calFinish', '났다! (완주)'), { ms: 1500, sub: (who === 'me' ? whoMe() : '🤖 AI') }); } catch (eA) {}
+        try { if (KP.voice && KP.voice.callout) KP.voice.callout('yfinish', who === 'me' ? 'me' : 'opp', { text: LX('calFinish', '났다! (완주)'), ms: 1400, ko: true }); } catch (eV) {}
       }
       function aiThrow() {
         if (!alive || gm.phase === 'over') return;
