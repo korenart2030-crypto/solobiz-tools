@@ -1076,3 +1076,29 @@ html body #km-hero-form .kmhf__btn { min-height: 40px !important; padding: 4px 1
   html[lang="ja"] #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 19px !important; }
   html[lang^="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 24px !important; }
 }
+
+/* 2026-12-23 u6 — #63009 분류 더보기 토글 통일 (세로 32px·남색 테두리·흰 배경·둥근 알약·끝에 ▾) */
+html body .mtabs__toggle, html body .hubcats__toggle {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px !important;
+  min-height: 32px !important; height: 32px !important; line-height: 1 !important;
+  padding: 0 12px !important; box-sizing: border-box !important;
+  font-size: 14px !important; font-weight: 500 !important;
+  color: #10368B !important; background: #FFFFFF !important;
+  border: 1px solid #10368B !important; border-radius: 999px !important;
+  white-space: nowrap !important;
+}
+html body .mtabs__toggle::after { content: "▾"; font-size: 12px; line-height: 1; margin-left: 4px; }
+html body .mtabs__toggle[aria-expanded="true"]::after { content: "▴"; }
+html body .mtabs__toggle[aria-expanded="true"], html body .hubcats__toggle[aria-expanded="true"] { background: #10368B !important; color: #FFFFFF !important; }
+
+/* 2026-12-23 u6 — #63022 대표 웹툰(.ux-wt) 소개 중앙정렬 (7개국) */
+html body .ux-wt { justify-content: center !important; text-align: center !important; }
+html body .ux-wt__body { align-items: center !important; text-align: center !important; }
+html body .ux-wt__tag, html body .ux-wt__t, html body .ux-wt__go { text-align: center !important; }
+
+/* 2026-12-23 u6 — #63033 검색 영역 중앙정렬 (Store · GAMEOK, 7개국) */
+html body .ux-topsearch .mbar { justify-content: center !important; }
+html body .ux-topsearch .searchbox { margin-left: auto !important; margin-right: auto !important; max-width: 520px !important; width: 100% !important; }
+html body .ux-topsearch .searchbox input, html body #msearch { text-align: center !important; }
+html body #hub-tools .hubsearch { margin-left: auto !important; margin-right: auto !important; max-width: 520px !important; }
+html body #hub-tools .hubsearch__in, html body #hub-search { text-align: center !important; }
