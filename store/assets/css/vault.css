@@ -91,3 +91,25 @@
   .vlt-thumb--ico{width:48px;height:48px;font-size:24px}
 }
 /* ==== end unified-4tab-vault-patch : vault ==== */
+
+/* ==== MOBILE-READABILITY-PLUS1-20261224 (#69150) — 내 보관함 모바일 설명 +1px & 대비 ==== */
+@media (max-width: 768px) {
+  html body .vlt-lead { font-size: 16px !important; color: #334155 !important; }
+  html body .vlt-panel__lead { font-size: 15px !important; color: #334155 !important; }
+  html body .vlt-empty p { font-size: 15.5px !important; color: #334155 !important; }
+  html body .vlt-login p { font-size: 15.5px !important; }
+  html body .vlt-sync--guest p { font-size: 14.5px !important; color: #334155 !important; }
+  html body .vlt-sync--on { font-size: 13.5px !important; }
+  html body .vlt-item__q { font-size: 16px !important; color: #334155 !important; }
+  html body .vlt-item__meta { font-size: 14px !important; color: #475569 !important; }
+  html body .vlt-item__date { font-size: 13.5px !important; color: #475569 !important; }
+  html body .vlt-badge { font-size: 13px !important; }
+  html body .vlt-btn--ghost { font-size: 14.5px !important; color: #334155 !important; }
+  html body .vlt-cta--sm { font-size: 15px !important; }
+  html body .vlt-foot { font-size: 13.5px !important; color: #475569 !important; }
+  html body .vlt-lang a { font-size: 13.5px !important; }
+  html body .vlt-backstore { font-size: 14px !important; }
+  html body .vlt-tab__lb { font-size: 12.5px !important; }
+  html body .vlt-tabs .vlt-tab__n { font-size: 10.5px !important; }
+}
+/* ==== end MOBILE-READABILITY-PLUS1-20261224 : vault ==== */

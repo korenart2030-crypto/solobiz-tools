@@ -493,3 +493,31 @@ html body main#shMain .sh-hero__inner > .sh-hero__kicker { margin-top: 20px !imp
   html body main#shMain .sh-hero__inner > .sh-hero__kicker { margin-top: 16px !important; }
 }
 /* ==== end 68453 ==== */
+
+/* ==== MOBILE-READABILITY-PLUS1-20261224 (#69150) — 쇼핑 모바일 작은 설명 +1px & 대비 보정 ====
+   · 구조·여백·색감(#68927 "너무 깔끔하다" 확정 그대로)은 건드리지 않는다.
+   · 모바일(≤768px)에서 카드 설명·섹션 안내·푸터 고지 같은 작은 글씨만 +1px, 회색은 #334155로 선명하게. */
+@media (max-width: 768px) {
+  html body.sh main#shMain .sh-pick__title { font-size: 13.5px !important; }
+  html body.sh main#shMain .sh-pick__desc { font-size: 12px !important; color: #334155 !important; line-height: 1.48 !important; }
+  html body.sh main#shMain .sh-pick__badge { font-size: 11.5px !important; }
+  html body.sh main#shMain .sh-pick__cta { font-size: 14.5px !important; }
+  html body.sh main#shMain .sh-catblock__blurb { font-size: 13px !important; color: #334155 !important; }
+  html body.sh main#shMain .sh-catblock__head a { font-size: 15px !important; }
+  html body.sh main#shMain .sh-sec__lead { font-size: 13.5px !important; color: #334155 !important; }
+  html body.sh main#shMain .sh-trust__t { font-size: 14px !important; }
+  html body.sh main#shMain .sh-trust__d { font-size: 13px !important; color: #334155 !important; }
+  html body.sh main#shMain .sh-search__note { font-size: 12.5px !important; }
+  html body.sh main#shMain .sh-quick__lbl { font-size: 12.5px !important; }
+  html body.sh main#shMain .sh-mission__s { font-size: 12.5px !important; }
+  html body.sh main#shMain .sh-hero__kicker { font-size: 13px !important; }
+  html body.sh main#shMain .sh-hero__sub { font-size: 15.5px !important; }
+  html body.sh main#shMain .sh-hero__ovl span { font-size: 13.5px !important; }
+  html body.sh main#shMain .sh-hero__chips li { font-size: 12.5px !important; }
+  html body.sh main#shMain .sh-disc__txt, html body.sh main#shMain .sh-disc__txt strong, html body.sh main#shMain .sh-disc__txt span { font-size: 14px !important; }
+  html body.sh footer.sh-foot .sh-foot__disc, html body.sh footer.sh-foot .sh-foot__disc strong, html body.sh footer.sh-foot .sh-foot__disc span { font-size: 13.5px !important; }
+  html body.sh footer.sh-foot .sh-foot__links a { font-size: 13px !important; }
+  html body.sh footer.sh-foot .sh-foot__copy, html body.sh footer.sh-foot .sh-foot__note { font-size: 12px !important; color: #334155 !important; }
+  html body.sh footer.sh-foot .sh-foot__pending { font-size: 13px !important; }
+}
+/* ==== end MOBILE-READABILITY-PLUS1-20261224 : shop ==== */

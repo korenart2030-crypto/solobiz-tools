@@ -194,6 +194,7 @@
         rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
         rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
         rwNote: '🚫 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. (유료 구독과는 별개예요)',
+        multiNote: '다른 브라우저에서 설치·열어도 로그인만 하면 보상·열람권이 계정으로 합쳐집니다.',
         alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인'
       },
       en: {
@@ -210,6 +211,7 @@
         rwTitle: '🎁 Your home screen reward has arrived!',
         rwSub: 'All three benefits are active right now.',
         rwNote: '🚫 The ad-free period ends automatically 24 hours from now (separate from a paid subscription).',
+        multiNote: 'Installed or opened in another browser? Just sign in and your rewards and passes merge into your account.',
         alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK'
       },
       ja: {
@@ -226,6 +228,7 @@
         rwTitle: '🎁 ホーム画面追加の特典が届きました！',
         rwSub: '3つの特典が今すぐ適用されました。',
         rwNote: '🚫 広告なしは今から24時間後に自動で終了します（有料サブスクとは別です）。',
+        multiNote: '別のブラウザでインストール・開いても、ログインすれば特典・閲覧券はアカウントにまとめられます。',
         alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK'
       },
       zh: {
@@ -242,6 +245,7 @@
         rwTitle: '🎁 主畫面獎勵已送達！',
         rwSub: '三項好禮已立即生效。',
         rwNote: '🚫 無廣告將在 24 小時後自動結束（與付費訂閱無關）。',
+        multiNote: '在其他瀏覽器安裝或開啟也一樣，只要登入，獎勵與閱覽券就會合併到您的帳號。',
         alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定'
       },
       de: {
@@ -258,6 +262,7 @@
         rwTitle: '🎁 Deine Startbildschirm-Prämie ist da!',
         rwSub: 'Alle drei Vorteile sind sofort aktiv.',
         rwNote: '🚫 Werbefrei endet automatisch nach 24 Stunden (unabhängig vom Abo).',
+        multiNote: 'Auch in einem anderen Browser installiert oder geöffnet? Einfach anmelden – Prämien und Pässe werden im Konto zusammengeführt.',
         alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK'
       },
       fr: {
@@ -274,6 +279,7 @@
         rwTitle: '🎁 Votre récompense écran d’accueil est arrivée !',
         rwSub: 'Les trois avantages sont actifs tout de suite.',
         rwNote: '🚫 La période sans pub se termine automatiquement après 24 h (indépendante de l’abonnement).',
+        multiNote: 'Installée ou ouverte dans un autre navigateur ? Connectez-vous : récompenses et pass sont réunis dans votre compte.',
         alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK'
       },
       es: {
@@ -290,6 +296,7 @@
         rwTitle: '🎁 ¡Tu recompensa de pantalla de inicio ha llegado!',
         rwSub: 'Las tres ventajas ya están activas.',
         rwNote: '🚫 El periodo sin anuncios termina automáticamente en 24 h (independiente de la suscripción).',
+        multiNote: '¿Instalada o abierta en otro navegador? Inicia sesión y tus premios y pases se unen a tu cuenta.',
         alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK'
       }
     };
@@ -321,6 +328,16 @@
     function eligible() {
       if (claimed() || memberDone()) return false;
       if (standalone() || appMode()) return false;
+      try { if (isVip()) return false; } catch (e) {}
+      return true;
+    }
+    /* 2026-12-24 #69197 — 자동 지급 전용 가드.
+       eligible()는 'CTA를 보여 줄지'(일반 브라우저 탭에서만) 판단이라 standalone()/appMode()면 false가 된다.
+       설치된 앱(standalone)으로 열었을 때 자동 지급이 영영 안 되던 자기모순을 고치려면
+       자동 지급은 '실제 설치 환경(isTrulyInstalled)' + '1회 가드(claimed/memberDone/VIP)' 로만 판단해야 한다.
+       (app=1 쿼리만 붙은 일반 브라우저 탭은 isTrulyInstalled()가 false라서 지급되지 않는다) */
+    function canInstallGrant() {
+      if (claimed() || memberDone()) return false;
       try { if (isVip()) return false; } catch (e) {}
       return true;
     }
@@ -423,6 +440,7 @@
       var rw = el('ul', 'kp-ircta__l');
       [T.l1, T.l2, T.l3].forEach(function (s) { rw.appendChild(el('li', 'kp-ircta__i', fill(s))); });
       box.appendChild(rw);
+      box.appendChild(el('p', 'kp-irguide__hint', T.multiNote || ''));
       /* 2026-12-24 #67298 — '추가했어요'를 눌러도 실제 standalone/appinstalled 가 확인되지 않으면 지급하지 않고 1줄 안내 */
       var notiEl = el('p', 'kp-irguide__note'); notiEl.setAttribute('data-kp-irguide-note', '1'); notiEl.hidden = true;
       var ok = el('button', 'kp-ircta__btn', T.gDone); ok.type = 'button'; ok.setAttribute('data-kp-irguide-done', '1');
@@ -463,6 +481,7 @@
         [T.l1, T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-irrw__i', fill(s))); });
         box.appendChild(ul);
         box.appendChild(el('p', 'kp-irrw__note', T.rwNote));
+        box.appendChild(el('p', 'kp-irrw__hint', T.multiNote || ''));
       }
       var ok = el('button', 'kp-ircta__btn', T.ok); ok.type = 'button'; ok.setAttribute('data-kp-irrw-ok', '1');
       ok.addEventListener('click', closeReward); box.appendChild(ok);
@@ -558,11 +577,11 @@
 
     /* 2026-12-24 #67298 — 설치된 앱(standalone)으로 열었으면 보상 자동 지급. appinstalled 이벤트 직후에도 같은 창고 */
     function autoGrantIfInstalled() {
-      try { if (isTrulyInstalled() && eligible()) grant('app_installed', true); } catch (e) {}
+      try { if (isTrulyInstalled() && canInstallGrant()) grant('app_installed', true); } catch (e) {}
     }
     try { window.__kpOnAppInstalled = autoGrantIfInstalled; } catch (eG) {}
     try { setTimeout(autoGrantIfInstalled, 900); } catch (eG2) {}
-    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, isTrulyInstalled: isTrulyInstalled, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
+    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, isTrulyInstalled: isTrulyInstalled, canInstallGrant: canInstallGrant, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
   })();
 
   /* 로그인 회원 동기화 — 서버가 내려준 adfree_trial_until(체험 전용)만 체험 타이머에 반영한다. ad_free(유료)는 절대 건드리지 않는다. */
@@ -605,6 +624,7 @@
     '.kp-irrw__l{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}' +
     '.kp-irrw__i{background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px;font-size:15px;font-weight:900;color:#7C2D12}' +
     '.kp-irrw__note{margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.45;color:#7C5A3C;text-align:left}' +
+    '.kp-irguide__hint,.kp-irrw__hint{margin:0 0 10px;font-size:11.5px;font-weight:700;line-height:1.45;color:#6B4A2A;text-align:center}' +
     /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널(① 1회성 미션 → ② 친구 초대 → ③ 구독) 스텝 헤더 */
     '.nyfunnel__step{font-size:13.5px;font-weight:900;color:#9A3412;background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:10px;padding:6px 9px;line-height:1.35;margin-top:2px;word-break:keep-all}' +
     '.ktl-step{margin-top:4px}';
