@@ -43,7 +43,7 @@
       ratingLabel: '별점 (1~5점)',
       starNames: ['별로예요', '아쉬워요', '괜찮아요', '좋아요', '최고예요'],
       starAria: '{n}점',
-      nicknameLabel: '닉네임 (선택)',
+      nicknameLabel: '닉네임 (선택 · 비우면 익명)',
       nicknamePlaceholder: '미입력 시 익명 독자',
       commentLabel: '솔직한 리뷰',
       commentPlaceholder: '좋았던 점, 보완할 점을 자유롭게 적어주세요 (최소 2자)',
@@ -78,7 +78,7 @@
       ratingLabel: 'Rating (1–5 stars)',
       starNames: ['Poor', 'Below average', 'Okay', 'Good', 'Excellent'],
       starAria: '{n} star(s)',
-      nicknameLabel: 'Nickname (optional)',
+      nicknameLabel: 'Nickname (optional · blank = Anonymous)',
       nicknamePlaceholder: 'Leave blank to post as Anonymous Reader',
       commentLabel: 'Your honest review',
       commentPlaceholder: 'What did you like? What could be improved? (minimum 2 characters)',
@@ -113,7 +113,7 @@
       ratingLabel: '評価（星1〜5）',
       starNames: ['イマイチ', 'もう一歩', 'ふつう', '良い', '最高'],
       starAria: '星{n}',
-      nicknameLabel: 'ニックネーム（任意）',
+      nicknameLabel: 'ニックネーム（任意・空欄なら匿名）',
       nicknamePlaceholder: '未入力の場合は匿名の読者',
       commentLabel: '率直なレビュー',
       commentPlaceholder: '良かった点、改善してほしい点をご自由にお書きください（2文字以上）',
@@ -148,7 +148,7 @@
       ratingLabel: '評分（1～5 星）',
       starNames: ['很差', '待加強', '還不錯', '很好', '超棒'],
       starAria: '{n} 星',
-      nicknameLabel: '暱稱（選填）',
+      nicknameLabel: '暱稱（選填・留空為匿名）',
       nicknamePlaceholder: '未填寫時顯示為匿名讀者',
       commentLabel: '真實評價',
       commentPlaceholder: '哪裡好、哪裡可以再補強，請自由填寫（至少 2 字）',
@@ -183,7 +183,7 @@
       ratingLabel: 'Sterne (1–5)',
       starNames: ['Mangelhaft', 'Geht besser', 'Okay', 'Gut', 'Ausgezeichnet'],
       starAria: '{n} Sterne',
-      nicknameLabel: 'Spitzname (optional)',
+      nicknameLabel: 'Spitzname (optional · leer = Anonym)',
       nicknamePlaceholder: 'Leer lassen für anonym',
       commentLabel: 'Ihre ehrliche Bewertung',
       commentPlaceholder: 'Was hat gefallen? Was kann besser werden? (mind. 2 Zeichen)',
@@ -218,7 +218,7 @@
       ratingLabel: 'Note (1 à 5 étoiles)',
       starNames: ['Insuffisant', 'Peut mieux faire', 'Correct', 'Bien', 'Excellent'],
       starAria: '{n} étoile(s)',
-      nicknameLabel: 'Pseudo (facultatif)',
+      nicknameLabel: 'Pseudo (facultatif · vide = Anonyme)',
       nicknamePlaceholder: 'Vide = lecteur anonyme',
       commentLabel: 'Votre avis honnête',
       commentPlaceholder: 'Ce qui vous a plu, ce qui peut être amélioré (2 caractères min.)',
@@ -253,7 +253,7 @@
       ratingLabel: 'Valoración (1–5 estrellas)',
       starNames: ['Malo', 'Mejorable', 'Aceptable', 'Bueno', 'Excelente'],
       starAria: '{n} estrella(s)',
-      nicknameLabel: 'Apodo (opcional)',
+      nicknameLabel: 'Apodo (opcional · vacío = Anónimo)',
       nicknamePlaceholder: 'Vacío = lector anónimo',
       commentLabel: 'Su reseña honesta',
       commentPlaceholder: '¿Qué le gustó? ¿Qué se puede mejorar? (mín. 2 caracteres)',
@@ -444,13 +444,13 @@
               '<span class="krv__rating-name" data-krv-rating-name></span>' +
             '</div>' +
           '</div>' +
-          '<div class="krv__field krv__field--nick">' +
-            '<label class="krv__label" for="krv-nick">' + esc(T.nicknameLabel) + '</label>' +
-            '<input class="krv__input" id="krv-nick" data-krv-nick type="text" maxlength="24" autocomplete="nickname" placeholder="' + esc(T.nicknamePlaceholder) + '">' +
-          '</div>' +
           '<div class="krv__field">' +
             '<label class="krv__label" for="krv-comment">' + esc(T.commentLabel) + '</label>' +
             '<textarea class="krv__textarea" id="krv-comment" data-krv-comment rows="3" maxlength="1500" placeholder="' + esc(T.commentPlaceholder) + '"></textarea>' +
+          '</div>' +
+          '<div class="krv__field krv__field--nick">' +
+            '<label class="krv__label" for="krv-nick">' + esc(T.nicknameLabel) + '</label>' +
+            '<input class="krv__input" id="krv-nick" data-krv-nick type="text" maxlength="24" autocomplete="nickname" placeholder="' + esc(T.nicknamePlaceholder) + '">' +
           '</div>' +
           '<div class="krv__formfoot">' +
             '<span class="krv__chars" data-krv-chars>0 / 1500</span>' +

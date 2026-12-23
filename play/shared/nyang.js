@@ -22,9 +22,10 @@
   var STARTER = 1000;     /* 첫 방문 지급 = 1,000만 냥 (골든 이코노미 2026-12-23 유지) */
   var PASS_UNITS = 1000;  /* 열람권 1장 → 1,000만 냥 (유지) */
   var DAILY_CHECKIN = 300;      /* 2026-12-23 골든 이코노미 — 하루 1회 출석 게임머니 +300 (열람권 아님!) */
-  var VIP_REFILL = 500;         /* VIP: 3시간마다 +500 자동 충전 */
-  var VIP_PERIOD = 3 * 60 * 60 * 1000;
-  var VIP_CAP = 2000;           /* VIP 최대 보유 2,000 */
+  var VIP_REFILL = 5000;        /* VIP: 매일 자정 +5,000단위(=5,000만 냥) 자동 충전 (2026-12-24) */
+  var VIP_PERIOD = 24 * 60 * 60 * 1000;
+  var VIP_CAP = 50000;          /* VIP 최대 보유 50,000단위(=5억 냥) */
+  var VIP_INSTANT = 300;        /* VIP 올인 구제: 즉시 +300단위(=+300만 냥) 충전 */
   var VIP_SHARE = 500;          /* VIP '친구에게 나눠 주기' → 게임머니 +500 (열람권 아님!) */
   function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); } catch (e) { return ''; } }
 
@@ -92,7 +93,7 @@
     function add(n) { return setBal(bal() + Math.round(num(n))); }
     function sub(n) { return setBal(bal() - Math.round(num(n))); }
 
-    /* ---------- 2026-12-23 골든 이코노미 — 일일 출석 +300 · VIP 3시간 +500(최대 2,000) · VIP 나눠주기 +500 ---------- */
+    /* ---------- 2026-12-24 — 일일 출석 +300 · VIP 매일 자정 +5,000(최대 50,000) · VIP 나눠주기 +500 · 올인 즉시 +300 ---------- */
     var VIP_SHARE_DAILY = 2;   /* VIP '친구에게 나눠 주기' 하루 최대 2회 (+500만 냥 × 2 = 최대 +1,000만 냥/일) */
     function dailyCheckin() {
       if (appMode()) return 0;
@@ -112,25 +113,39 @@
     function vipRefill() {
       if (appMode() || !isVip()) return 0;
       ensure();
-      var o = load(), now = Date.now();
-      if (!o.vipAt) { o.vipAt = now; save(o); return 0; }
-      var added = 0, ticks = 0;
-      while ((now - num(o.vipAt)) >= VIP_PERIOD && o.bal < VIP_CAP && ticks < 24) {
-        var give = Math.min(VIP_REFILL, VIP_CAP - num(o.bal));
-        o.bal = Math.max(0, Math.round(num(o.bal) + give));
-        added += give; o.vipAt = num(o.vipAt) + VIP_PERIOD; ticks++;
-      }
-      if (ticks > 0) {
-        save(o); fire();
-        try { KP.toast(KP.t('vipRefill', { n: fmt(added), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
-        try { if (KP.track) KP.track('vip_refill', { units: added, bal: o.bal, lang: KP.lang }); } catch (e2) {}
-      }
-      return added;
+      var o = load(), td = todayStr();
+      /* 2026-12-24 — 매일 자정(현지 시간) 1회 +5,000단위(=5,000만 냥) 자동 충전 · 최대 50,000단위(=5억 냥) */
+      if (o.vipDay === td) return 0;
+      var room = VIP_CAP - num(o.bal);
+      o.vipDay = td;
+      if (room <= 0) { save(o); return 0; }
+      var give = Math.min(VIP_REFILL, room);
+      o.bal = Math.max(0, Math.round(num(o.bal) + give));
+      o.vipAt = Date.now();
+      save(o); fire();
+      try { KP.toast(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
+      try { if (KP.track) KP.track('vip_refill', { units: give, bal: o.bal, lang: KP.lang }); } catch (e2) {}
+      return give;
+    }
+    /* VIP 올인 구제 — 즉시 +300단위(=+300만 냥) 충전 (최대 보유 상한 안에서) */
+    function vipInstantTopUp() {
+      if (appMode() || !isVip()) return 0;
+      ensure();
+      var o = load();
+      var room = VIP_CAP - num(o.bal);
+      if (room <= 0) { try { KP.toast(KP.t('vipCapReached')); } catch (e0) {} return 0; }
+      var give = Math.min(VIP_INSTANT, room);
+      o.bal = Math.max(0, Math.round(num(o.bal) + give));
+      save(o); fire();
+      try { KP.toast(KP.t('vipInstantOk')); } catch (e2) {}
+      try { if (KP.track) KP.track('vip_instant_topup', { units: give, bal: o.bal, lang: KP.lang }); } catch (e3) {}
+      return give;
     }
     function vipNextMs() {
-      var o = load(); var now = Date.now();
-      var at = num(o.vipAt) || now;
-      return Math.max(0, at + VIP_PERIOD - now);
+      /* 다음 자정(현지 시간)까지 남은 ms */
+      var now = Date.now(), d = new Date(now);
+      var nx = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
+      return Math.max(0, nx - now);
     }
     function vipShareLeftToday() {
       var o = load(), vs = o.vipShare;
@@ -466,8 +481,8 @@
       try { if (KP.track) KP.track('nyang_exchange_open', { lang: KP.lang, tickets: tks }); } catch (e) {}
     }
 
-    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, VIP_REFILL: VIP_REFILL, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, VIP_SHARE: VIP_SHARE, VIP_SHARE_DAILY: VIP_SHARE_DAILY, mode: mode,
-      dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
+    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, VIP_REFILL: VIP_REFILL, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, VIP_INSTANT: VIP_INSTANT, VIP_SHARE: VIP_SHARE, VIP_SHARE_DAILY: VIP_SHARE_DAILY, mode: mode,
+      dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
       load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
