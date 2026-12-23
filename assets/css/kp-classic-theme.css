@@ -1528,3 +1528,7 @@ html body:has(#form-card) .mz-pickle, html body:has(#form-card) .mz-invitebar, h
 html body > header.hero { min-height: 232px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding-top: 16px !important; padding-bottom: 16px !important; box-sizing: border-box !important; }
 @media (max-width: 720px) { html body > header.hero { min-height: 196px !important; padding-top: 12px !important; padding-bottom: 12px !important; } }
 /* ==== end 68419-68433-20261224 ==== */
+
+/* ==== 68509-20261224 — 4탭 히어로(대표3종·게임·사주운세·쇼핑) 직각 모서리 통일 ==== */
+html body #top3.top3, html body #top3, html body > header.hero, html body main .hero, html body .hero.hero--slim, html body .sh-hero, html body main#shMain .sh-hero { border-radius: 0 !important; }
+/* ==== end 68509-20261224 ==== */
