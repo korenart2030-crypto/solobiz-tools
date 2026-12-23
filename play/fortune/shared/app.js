@@ -707,19 +707,33 @@
       h += '</div>';
     }
 
-    /* 분야 카드 8개 */
-    h += '<div class="domain-cards" data-cards="' + key + '">';
-    p.domains.forEach(function (d, idx) {
-      var focus = r.interests.length && idx === 0;
-      h += '<article class="dcard t' + d.tier + (focus ? ' is-focus' : '') + '" data-domain="' + d.key + '" data-score="' + d.score + '" data-tier="' + d.tier + '" data-rank="' + (idx + 1) + '">';
-      h += '<header class="dcard__h"><span class="dcard__ico" aria-hidden="true">' + d.icon + '</span><div class="dcard__t"><b>' + esc(d.name) + '</b>' + (focus ? '<span class="focus-tag">' + esc(T.sections.focusTag || '') + '</span>' : '') + '<small>' + esc(d.q || d.tierHint) + '</small></div><span class="dcard__score"><b>' + d.score + '</b><small>' + esc(d.tierName) + '</small></span></header>';
-      h += '<p class="dcard__one">' + esc(d.oneLine) + '</p>';
-      h += '<p class="dcard__why">' + esc(d.why) + '</p>';
-      h += '<ul class="dcard__tips">' + d.tips.map(function (tp) { return '<li>' + esc(tp) + '</li>'; }).join('') + '</ul>';
-      h += '<div class="dcard__foot"><div class="badges"><span class="badge"><i class="badge__dot" style="background:' + esc(d.badges.colorHex) + '"></i>' + esc(T.lucky.color) + ' ' + esc(d.badges.color) + '</span><span class="badge">' + esc(T.lucky.number) + ' ' + esc(d.badges.number) + '</span><span class="badge">' + esc(T.lucky.direction) + ' ' + esc(d.badges.direction) + '</span></div><span class="dcard__caution">⚠ ' + esc(d.caution) + '</span></div>';
-      h += '</article>';
-    });
-    h += '</div></section>';
+    /* 분야 카드 8개 — 2026-12-23 §7: 상세 카드(dcard)는 평생운(life) 1곳에만, 나머지 기간은 한 줄 요약(dline) 8개 */
+    if (key === 'life') {
+      h += '<div class="domain-cards" data-cards="' + key + '">';
+      p.domains.forEach(function (d, idx) {
+        var focus = r.interests.length && idx === 0;
+        h += '<article class="dcard t' + d.tier + (focus ? ' is-focus' : '') + '" data-domain="' + d.key + '" data-score="' + d.score + '" data-tier="' + d.tier + '" data-rank="' + (idx + 1) + '">';
+        h += '<header class="dcard__h"><span class="dcard__ico" aria-hidden="true">' + d.icon + '</span><div class="dcard__t"><b>' + esc(d.name) + '</b>' + (focus ? '<span class="focus-tag">' + esc(T.sections.focusTag || '') + '</span>' : '') + '<small>' + esc(d.q || d.tierHint) + '</small></div><span class="dcard__score"><b>' + d.score + '</b><small>' + esc(d.tierName) + '</small></span></header>';
+        h += '<p class="dcard__one">' + esc(d.oneLine) + '</p>';
+        h += '<p class="dcard__why">' + esc(d.why) + '</p>';
+        h += '<ul class="dcard__tips">' + d.tips.map(function (tp) { return '<li>' + esc(tp) + '</li>'; }).join('') + '</ul>';
+        h += '<div class="dcard__foot"><div class="badges"><span class="badge"><i class="badge__dot" style="background:' + esc(d.badges.colorHex) + '"></i>' + esc(T.lucky.color) + ' ' + esc(d.badges.color) + '</span><span class="badge">' + esc(T.lucky.number) + ' ' + esc(d.badges.number) + '</span><span class="badge">' + esc(T.lucky.direction) + ' ' + esc(d.badges.direction) + '</span></div><span class="dcard__caution">⚠ ' + esc(d.caution) + '</span></div>';
+        h += '</article>';
+      });
+      h += '</div>';
+    } else {
+      h += '<ul class="dlines" data-dlines="' + key + '">';
+      p.domains.forEach(function (d, idx) {
+        var focus = r.interests.length && idx === 0;
+        h += '<li class="dline t' + d.tier + (focus ? ' is-focus' : '') + '" data-domain="' + d.key + '" data-score="' + d.score + '" data-tier="' + d.tier + '">' +
+          '<span class="dline__ico" aria-hidden="true">' + d.icon + '</span>' +
+          '<b class="dline__nm">' + esc(d.name) + (focus ? ' <span class="focus-tag">' + esc(T.sections.focusTag || '') + '</span>' : '') + '</b>' +
+          '<span class="dline__sc"><b>' + d.score + '</b> <small>' + esc(d.tierName) + '</small></span>' +
+          '<span class="dline__one">' + esc(d.oneLine) + '</span></li>';
+      });
+      h += '</ul>';
+    }
+    h += '</section>';
     return h;
   }
 

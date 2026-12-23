@@ -590,3 +590,69 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sub-open-btn { background: var(--gold-soft); color: #F3E7C6; } }
 .sub-open-btn:hover { border-color: var(--gold); }
 @media print { .site-foot__sub { display: none; } }
+
+/* ===== 2026-12-23 §7 — 기간별 8분야 한 줄 요약 + 시기·주제·챕터 미세 톤 ===== */
+/* ① 기간별 8분야 한 줄 요약(오늘·2026·2027) — 상세 카드는 평생운 1곳에만 */
+.dlines { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.dline { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; align-items: center; gap: 2px 8px; padding: 9px 12px; border: 1px solid var(--line); border-left: 4px solid var(--line2); border-radius: 12px; background: var(--panel); }
+.dline.t3 { border-left-color: var(--gold2); }
+.dline.t2 { border-left-color: var(--emerald); }
+.dline.t0 { border-left-color: var(--warn); }
+.dline__ico { font-size: 19px; line-height: 1; text-align: center; }
+.dline__nm { font-size: 17px; font-weight: 900; min-width: 0; }
+.dline__nm .focus-tag { margin-left: 4px; }
+.dline__sc { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13.5px; font-weight: 900; color: var(--muted); }
+.dline__sc b { font-size: 19px; color: var(--ink); }
+.dline__sc small { font-size: 12.5px; font-weight: 900; color: var(--gold); }
+.dline__one { grid-column: 1 / -1; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.dline.is-focus { box-shadow: 0 0 0 2px var(--gold2); }
+
+/* ② 시기(ppanel) 미세 톤 — 한 시기 안은 같은 배경, 시기끼리만 살짝 다른 톤 + 독립 테두리 */
+.ppanel[data-period="today"] { --pp-bg:#F4F8FE; --pp-line:#C5D6EC; }
+.ppanel[data-period="y2026"] { --pp-bg:#F3FAF5; --pp-line:#BFDAC7; }
+.ppanel[data-period="y2027"] { --pp-bg:#FEF9EE; --pp-line:#E6D1A6; }
+.ppanel[data-period="life"]  { --pp-bg:#F7F4FC; --pp-line:#D6C9E7; }
+.ppanel { background: var(--pp-bg); border: 1.5px solid var(--pp-line); border-radius: 16px; }
+.ppanel .dcard, .ppanel .chapter, .ppanel .dw-item, .ppanel .viz-card,
+.ppanel .scoreboard, .ppanel .blunt-box, .ppanel .child-box, .ppanel .avoid-box { background: #FFFFFF; }
+.ppanel .phead { border-bottom-color: var(--pp-line); }
+
+/* ③ 챕터(초년·중년·장년·노년): 조금씩만 다른 카드 톤 */
+.chapter[data-chapter="early"] { background:#FFF9EC; border-color:#E8D3A8; }
+.chapter[data-chapter="mid"]   { background:#F1F8F4; border-color:#BED9C9; }
+.chapter[data-chapter="prime"] { background:#F2F6FD; border-color:#C4D5EC; }
+.chapter[data-chapter="late"]  { background:#F8F4FB; border-color:#D7C9E2; }
+
+/* ④ 주제(dcard/dline) 미세 톤 — 8대 분야, 배경만(등급 색 상단 테두리·관심 1순위 강조는 유지) */
+.ppanel .dcard[data-domain="wealth"]:not(.is-focus),   .ppanel .dline[data-domain="wealth"]:not(.is-focus)   { background:#FFF7E8; }
+.ppanel .dcard[data-domain="business"]:not(.is-focus), .ppanel .dline[data-domain="business"]:not(.is-focus) { background:#F3F8F4; }
+.ppanel .dcard[data-domain="career"]:not(.is-focus),   .ppanel .dline[data-domain="career"]:not(.is-focus)   { background:#F2F6FD; }
+.ppanel .dcard[data-domain="study"]:not(.is-focus),    .ppanel .dline[data-domain="study"]:not(.is-focus)    { background:#F7F4FC; }
+.ppanel .dcard[data-domain="marriage"]:not(.is-focus), .ppanel .dline[data-domain="marriage"]:not(.is-focus) { background:#FDF4F7; }
+.ppanel .dcard[data-domain="love"]:not(.is-focus),     .ppanel .dline[data-domain="love"]:not(.is-focus)     { background:#FFF4F2; }
+.ppanel .dcard[data-domain="health"]:not(.is-focus),   .ppanel .dline[data-domain="health"]:not(.is-focus)   { background:#F2FAF8; }
+.ppanel .dcard[data-domain="noble"]:not(.is-focus),    .ppanel .dline[data-domain="noble"]:not(.is-focus)    { background:#FFF9EC; }
+.dcard.is-focus { background: linear-gradient(180deg, var(--gold-soft) 0%, var(--panel) 46%); }
+.dline.is-focus { background: linear-gradient(180deg, var(--gold-soft) 0%, var(--panel) 80%); }
+
+/* ⑤ 다크 테마 — 밝은 톤이 글씨와 충돌하지 않게 rgba 로만 아주 약하게 */
+:root[data-theme="dark"] .ppanel[data-period] { border-color: var(--line); }
+:root[data-theme="dark"] .ppanel[data-period="today"] { background: rgba(96,140,220,.10); }
+:root[data-theme="dark"] .ppanel[data-period="y2026"] { background: rgba(60,160,120,.10); }
+:root[data-theme="dark"] .ppanel[data-period="y2027"] { background: rgba(200,150,50,.10); }
+:root[data-theme="dark"] .ppanel[data-period="life"]  { background: rgba(140,110,200,.12); }
+:root[data-theme="dark"] .chapter[data-chapter] { background: var(--soft); border-color: var(--line); }
+:root[data-theme="dark"] .ppanel .dcard, :root[data-theme="dark"] .ppanel .dline,
+:root[data-theme="dark"] .ppanel .chapter, :root[data-theme="dark"] .ppanel .dw-item, :root[data-theme="dark"] .ppanel .viz-card,
+:root[data-theme="dark"] .ppanel .scoreboard, :root[data-theme="dark"] .ppanel .blunt-box, :root[data-theme="dark"] .ppanel .child-box, :root[data-theme="dark"] .ppanel .avoid-box { background: var(--panel); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ppanel[data-period] { border-color: var(--line); }
+  :root:not([data-theme="light"]) .ppanel[data-period="today"] { background: rgba(96,140,220,.10); }
+  :root:not([data-theme="light"]) .ppanel[data-period="y2026"] { background: rgba(60,160,120,.10); }
+  :root:not([data-theme="light"]) .ppanel[data-period="y2027"] { background: rgba(200,150,50,.10); }
+  :root:not([data-theme="light"]) .ppanel[data-period="life"]  { background: rgba(140,110,200,.12); }
+  :root:not([data-theme="light"]) .chapter[data-chapter] { background: var(--soft); border-color: var(--line); }
+  :root:not([data-theme="light"]) .ppanel .dcard, :root:not([data-theme="light"]) .ppanel .dline,
+  :root:not([data-theme="light"]) .ppanel .chapter, :root:not([data-theme="light"]) .ppanel .dw-item, :root:not([data-theme="light"]) .ppanel .viz-card,
+  :root:not([data-theme="light"]) .ppanel .scoreboard, :root:not([data-theme="light"]) .ppanel .blunt-box, :root:not([data-theme="light"]) .ppanel .child-box, :root:not([data-theme="light"]) .ppanel .avoid-box { background: var(--panel); }
+}

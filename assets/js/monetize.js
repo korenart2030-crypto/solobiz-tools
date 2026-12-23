@@ -1353,6 +1353,8 @@
     if (C.page === "other" || C.page === "members") return;
     if (!C.adsAllowed) return;
     if (C.page === "read" && !C.free && isUnlocked()) return;   /* 유료 해독 = 광고 없음 */
+    /* 2026-12-23 §7 — 상품 상세는 상단 미션 박스(#km-uxhub) 1회만: mz-pickle 중복 제거 */
+    if (C.page === "product" && document.getElementById("km-uxhub")) return;
     /* 다시 불릴 때(회원 열람권 해제 등) 이전 상단 피클 슬롯은 정리해 중복을 막는다 */
     [].forEach.call(document.querySelectorAll('[data-mz-pickle-top="1"]'), function (s) { s.parentNode && s.parentNode.removeChild(s); });
     var ad = document.querySelector('[data-mz-ad="top-slim"]');

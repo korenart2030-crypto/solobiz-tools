@@ -215,6 +215,7 @@
     bump('g:' + id, name, ico);
     save();
     render();
+    boostFrequent();
   }
   function recordQuiz(qid, srcEl) {
     var id = safeId(qid);
@@ -225,6 +226,7 @@
     bump('q:' + id, name, ico);
     save();
     render();
+    boostFrequent();
   }
   function recordSvc(svc) {
     var def = SVC[svc];
@@ -422,6 +424,33 @@
     } catch (e) {}
   }
 
+  /* 2026-12-23 §7 — 많이 한 게임을 먼저 (data-pop 재기록 → 기존 sortGrid 가 그대로 처리) */
+  function boostFrequent() {
+    try {
+      var gc = {}, qc = {}, k;
+      for (k in STATE.items) {
+        if (k.indexOf('g:') === 0) gc[k.slice(2)] = STATE.items[k].c || 0;
+        else if (k.indexOf('q:') === 0) qc[k.slice(2)] = STATE.items[k].c || 0;
+      }
+      var cards = document.querySelectorAll('#hub-games-grid .gcard[data-game]');
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i], id = c.getAttribute('data-game');
+        if (!c.getAttribute('data-pop0')) c.setAttribute('data-pop0', c.getAttribute('data-pop') || String(i));
+        var n = gc[id] || 0, base = parseInt(c.getAttribute('data-pop0'), 10) || i;
+        c.setAttribute('data-pop', n > 0 ? String(-n) : String(base));   /* 누른 수가 클수록 음수 → 앞으로 */
+      }
+      var qs = document.querySelectorAll('#hub-quiz-grid .gcard[data-quiz]');
+      for (var j = 0; j < qs.length; j++) {
+        var q = qs[j], qid = q.getAttribute('data-quiz');
+        if (!q.getAttribute('data-pop0')) q.setAttribute('data-pop0', q.getAttribute('data-pop') || String(j));
+        var qn = qc[qid] || 0, qb = parseInt(q.getAttribute('data-pop0'), 10) || j;
+        q.setAttribute('data-pop', qn > 0 ? String(-qn) : String(qb));
+      }
+      if (typeof window.__kpHubApply === 'function') window.__kpHubApply();
+      /* data-pop 이 data-pop0 에서 다시 씌워지므로, sortGrid 재실행은 __kpHubApply 가 처리 */
+    } catch (e) {}
+  }
+
   /* ---------- 시작 ---------- */
   function boot() {
     try {
@@ -430,6 +459,7 @@
       save();
       mountHost();
       render();
+      boostFrequent();
       try { document.addEventListener('click', onClickCapture, true); } catch (e) {}
     } catch (e) {}
   }

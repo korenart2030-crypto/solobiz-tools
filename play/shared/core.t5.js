@@ -2893,6 +2893,7 @@
       apply();
     });
     paintCounts(); apply();
+    try { window.__kpHubApply = function () { try { sortAll(); apply(); } catch (e) {} }; } catch (e) {}
   }
 
   /* ---------- 서비스 워커 구버전 캐시 고착 방지: updateViaCache none · reg.update() · controllerchange 자동 새로고침

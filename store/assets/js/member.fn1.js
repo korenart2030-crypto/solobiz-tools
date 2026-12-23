@@ -2448,6 +2448,15 @@
       row.innerHTML = "";
       return;
     }
+    /* 2026-12-23 §7 — 메인 페이지 상단 이메일 등록은 #km-hero-form 1곳만(배너 중복 제거) */
+    if (pathInfo().type === "main") {
+      b.className = "km-banner";
+      b.setAttribute("aria-label", "");
+      b.setAttribute("data-km-banner-mode", "hidden");
+      b.style.display = "none";
+      row.innerHTML = "";
+      return;
+    }
     b.style.display = "";
     b.className = "km-banner";
     b.setAttribute("aria-label", UI(lang).signup_title || "");
@@ -2679,6 +2688,13 @@
       if (firstSec && firstSec.parentNode) firstSec.parentNode.insertBefore(sec, firstSec);
       else body.appendChild(sec);
     }
+    /* 2026-12-23 §7 — 상세 페이지: 초대 박스(#km-share-end)를 미션 박스(km-uxhub) 바로 아래 상단으로 모으고, mz-pickle 중복은 제거 */
+    try {
+      var se = document.getElementById("km-share-end");
+      if (se && sec.parentNode) sec.parentNode.insertBefore(se, sec.nextSibling);
+      var pks = document.querySelectorAll('[data-mz-pickle-top="1"]');
+      for (var pki = 0; pki < pks.length; pki++) { if (pks[pki].parentNode) pks[pki].parentNode.removeChild(pks[pki]); }
+    } catch (e) {}
   }
 
   function mountProduct() {
@@ -2884,7 +2900,10 @@
     sec.id = "km-share-end"; sec.className = "km-share-end";
     sec.setAttribute("aria-label", cx("free_reader_share_title", lang));
     sec.innerHTML = html;
-    host.appendChild(sec);
+    /* 2026-12-23 §7 — 메인 페이지는 검색바 위(이메일 폼·미션 박스 아래) 상단에 초대 박스 1회만 */
+    var topSlot = (pi && pi.type === "main") ? document.querySelector(".ux-topsearch") : null;
+    if (topSlot && topSlot.parentNode) topSlot.parentNode.insertBefore(sec, topSlot);
+    else host.appendChild(sec);
   }
   function patchGateDom() {
     var gm = document.getElementById("mz-gate-member");
