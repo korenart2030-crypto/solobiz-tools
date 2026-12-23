@@ -1030,6 +1030,19 @@
   /* ---------- 2026-12-23 #63598/#63614 — 어떤 구독 버튼/링크를 눌러도 같은 구독 팝업(월/연 + 일러스트·혜택)이 뜬다 ----------
      · 분류 더보기 '구독' 칩(a.mtab[data-cat-link=passes]) · 그로블/폴라 구독 결제 링크 · GAMEOK 광고 없는 구독 버튼(.adfree__btn)
      · 팝업(.ksm-overlay) 안의 결제 버튼은 그대로 결제되도록 건드리지 않는다. */
+  /* 2026-12-23 — /read/ 상단 '상품 안내 · 정가 → 특가' 링크 → 3단 구매/구독 팝업 바로 열기 (PDP 우회 없이) */
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('.pagetop a[href*="/store/p/"]');
+    if (!a) return;
+    if (!/\/read\//.test(location.pathname || '')) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openBuy({ lang: pageLang() || S.lang });
+  }, true);
   var KSM_SUB_SEL = 'a.mtab[data-cat-link="passes"], a[href*="#passes"], a[data-kn-subscribe], a[href*="groble.im/products/"], a[href*="buy.polar.sh/"], .adfree__btn, [data-km-sub-open]';
   document.addEventListener('click', function (ev) {
     if (ev.defaultPrevented) return;
