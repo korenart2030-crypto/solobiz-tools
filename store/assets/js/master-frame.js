@@ -532,6 +532,21 @@
     card.appendChild(row);
     return card;
   }
+  /* KM-CANCEL-LINK-HELPER-START */
+  /* 2026-12-23 #64118/#64123 — 7개국 구독 관리·해지 링크: Groble(한국) / Polar(해외) 공식 포털 */
+  var CANCEL_LINK_LABEL = {"ko": "구독 관리·해지", "en": "Manage / cancel subscription", "ja": "サブスクリプションの管理・解約", "zh": "管理・取消訂閱", "de": "Abo verwalten · kündigen", "fr": "Gérer · résilier l’abonnement", "es": "Gestionar · cancelar suscripción"};
+  var CANCEL_LINK_GROBLE = 'https://www.groble.im/manage/purchase';
+  var CANCEL_LINK_POLAR = 'https://polar.sh/solobiz-tools/portal';
+  var CANCEL_LINK_POLAR_LOCALE = {"ko": "ko", "en": "en", "ja": "ja", "zh": "zh-TW", "de": "de", "fr": "fr", "es": "es"};
+  function cancelLinkUrl(lang) {
+    var l = CANCEL_LINK_POLAR_LOCALE[lang] ? lang : 'en';
+    var src = '';
+    try { var _cm = JSON.parse(lsGet('korenart_member_v1') || 'null'); src = String((_cm && _cm.sub_source) || '').toLowerCase(); } catch (e) {}
+    if (src === 'groble') return CANCEL_LINK_GROBLE;
+    if (src === 'polar' || src === 'creem') return CANCEL_LINK_POLAR + '?locale=' + CANCEL_LINK_POLAR_LOCALE[l];
+    return l === 'ko' ? CANCEL_LINK_GROBLE : CANCEL_LINK_POLAR + '?locale=' + CANCEL_LINK_POLAR_LOCALE[l];
+  }
+  /* KM-CANCEL-LINK-HELPER-END */
   function renderModal() {
     if (!MODAL.ov) return;
     MODAL.ov.innerHTML = '';
@@ -562,6 +577,14 @@
     var rl = el('button', { type: 'button', class: 'mpf-reinstall', 'data-mpf': 'reinstall', hidden: 'hidden' }, T.reinstallHint || 'Reinstall');
     rl.addEventListener('click', function () { MODAL.bypassInstalled = true; applyInstallVisibility(); onInstallClick(); });
     dlg.appendChild(rl);
+    /* KM-CANCEL-LINK-UI-START */
+    /* 앱 설정 모달 맨 아래 — 작은 회색 구독 관리·해지 링크 1개 */
+    try {
+      var _clw = el('p', { class: 'mpf-cancel', 'data-mpf': 'cancel-wrap', style: 'margin:14px auto 0;text-align:center;font-size:11.5px;line-height:1.4' });
+      _clw.appendChild(el('a', { href: cancelLinkUrl(LANG), target: '_blank', rel: 'noopener', 'data-mpf': 'cancel-link', style: 'color:#8A8F8A;text-decoration:underline;font-weight:500' }, CANCEL_LINK_LABEL[LANG] || CANCEL_LINK_LABEL.en));
+      dlg.appendChild(_clw);
+    } catch (e) {}
+    /* KM-CANCEL-LINK-UI-END */
     MODAL.ov.appendChild(dlg);
     if (MODAL.saved) { msg.hidden = false; }
     applyInstallVisibility();

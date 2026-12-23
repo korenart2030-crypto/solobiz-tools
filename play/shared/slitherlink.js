@@ -76,7 +76,7 @@
         } else {
           var r6 = (rr - 1) / 2, c6 = (cc - 1) / 2, clue = P.clues[r6 * n + c6];
           var cd = KP.h('div', { class: 'sl-clue', 'data-sl-clue': String(r6 * n + c6), text: clue >= 0 ? String(clue) : '' });
-          cd.style.cssText = 'display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;min-width:0;min-height:0;font-weight:900;font-size:clamp(12px,3.6vw,20px);color:#123329;background:#F2F8F5;border-radius:6px';
+          cd.style.cssText = 'display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;min-width:0;min-height:0;font-weight:900;font-size:clamp(12px,3.6vw,20px);color:#123329;background:#EEF3FB;border-radius:6px';
           grid.appendChild(cd);
         }
       }

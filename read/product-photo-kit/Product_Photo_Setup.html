@@ -88,7 +88,7 @@ footer{text-align:center;font-size:.72em;color:var(--muted);padding:1.4em .8em 2
 @media(max-width:520px){ .qrow{grid-template-columns:1fr;gap:.1em} .qrow .qh{padding-top:0} }
 .out{display:grid;grid-template-columns:1fr;gap:.7em}
 @media(min-width:640px){ .out{grid-template-columns:1fr 1fr} }
-.diagram{background:#0F2A24;border-radius:12px;padding:.4em;margin:.2em 0}
+.diagram{background:#0B2A6F;border-radius:12px;padding:.4em;margin:.2em 0}
 .diagram svg{display:block;width:100%;height:auto;border-radius:9px}
 .kv{display:flex;justify-content:space-between;gap:.6em;font-size:.86em;padding:.32em 0;
  border-bottom:1px dotted var(--rule)}
@@ -99,8 +99,8 @@ ul.warn{margin:.3em 0 .2em;padding-left:1.1em;font-size:.84em;line-height:1.55}
 ul.warn li{margin:.2em 0}
 .copybar{display:flex;gap:.5em;flex-wrap:wrap;margin:.6em 0 0}
 </style>
-<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261223u3">
-<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261223u17">
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261223u4">
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261223u18">
 </head>
 <body>
 <header>
@@ -259,7 +259,7 @@ function diagram(setup){
   const sy = y => pad + y*(H-2*pad)/70;
   const col = {window:'#7FB6D9', softbox:'#F0BE7A', lamp:'#F0BE7A', rim:'#E7A659', reflector:'#F4F2EC', black:'#2A2E2C'};
   let s = '<svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="조명 배치도">';
-  s += '<rect x="0" y="0" width="360" height="250" fill="#0F2A24"/>';
+  s += '<rect x="0" y="0" width="360" height="250" fill="#0B2A6F"/>';
   s += '<rect x="10" y="10" width="340" height="230" rx="10" fill="#123B32" stroke="#2C6B5E"/>';
   // table area
   s += `<rect x="${sx(26)}" y="${sy(22)}" width="${sx(78)-sx(26)}" height="${sy(58)-sy(22)}" rx="8" fill="#1B4A3C" stroke="#2C6B5E"/>`;
@@ -388,8 +388,8 @@ load(); buildChoices(); syncOn(); render();
 /* 검증용 */
 window.__setup = {pickSetup:pickSetup, recommend:recommend, state:G, summary:summary};
 </script>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261223d4" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261223d5" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261223ir1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261223d2" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261223ir1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261223d3" defer></script>
 </body>
 </html>

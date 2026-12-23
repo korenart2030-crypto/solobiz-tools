@@ -1251,3 +1251,7 @@ html body .ux-topsearch .searchbox input, html body #msearch { text-align: cente
 html body .sh-search, html body .sh-search__row { margin-left: auto !important; margin-right: auto !important; }
 html body .sh-search__in, html body #shSearchInput { text-align: center !important; }
 html body .sh-search__in::placeholder, html body #shSearchInput::placeholder { text-align: center !important; }
+
+/* 2026-12-23 pa — /read/ pagetop: meta line + link line clean wrap (no orphan '·', keep-all, balanced) */
+html body .pagetop{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;align-items:center !important;gap:0 6px !important;line-height:1.45 !important;padding:5px 10px !important;word-break:keep-all !important}
+html body .pagetop a{display:inline-block !important;text-wrap:balance;line-height:1.45 !important;border-bottom:1px solid #10368B !important}

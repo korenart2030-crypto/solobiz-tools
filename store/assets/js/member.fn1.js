@@ -191,6 +191,30 @@
     }
     return info;
   }
+  /* 2026-12-23 — 슬러그 불일치 보정: PDP 슬러그(cert-baking-craftsman)와 리더 슬러그(baking-craftsman,
+     ai-workflow-en 등)가 다른 226종에서 리더 주소·로컬 열람 표시를 리더 슬러그 기준으로 맞춘다.
+     상세 페이지의 '무료 보기' 링크(.pdp-hero__cta--free)의 /read/<read_slug>/ 에서 리더 슬러그를 읽는다. */
+  function readerSlugFor(slug) {
+    if (!slug) return "";
+    var pi = pathInfo();
+    if (pi.type === "reader") return pi.slug || slug;
+    try {
+      var sels = [".pdp-hero__cta--free", ".pdp-hero__btn--preview", 'a[href*="/read/"]'];
+      for (var i = 0; i < sels.length; i++) {
+        var a = document.querySelector(sels[i]);
+        var h = a ? (a.getAttribute("data-km-orig-href") || a.getAttribute("href") || "") : "";
+        var m = String(h).match(/\/read\/([a-z0-9-]+)\/?/);
+        if (m) return m[1];
+      }
+    } catch (e) {}
+    return slug;
+  }
+  function readerPathFor(slug) { return "/read/" + readerSlugFor(slug) + "/"; }
+  function isLocalUnlocked(slug) {
+    if (pickleUnlockedSlug(slug)) return true;
+    var rs = readerSlugFor(slug);
+    return rs !== slug && pickleUnlockedSlug(rs);
+  }
   function currentLang() {
     var i = pathInfo();
     if (i.pLang) return i.pLang;
@@ -1489,7 +1513,7 @@
     return '<h2 class="km-title" id="km-title">' + esc(x("coupon_success", lang)) + "</h2>" +
       (d.title ? '<div class="km-book"><b>' + esc(d.title) + "</b></div>" : "") +
       '<p class="km-sub">' + esc(note) + "</p>" +
-      '<a class="km-btn km-btn--green km-btn--block" href="' + esc(d.reader_url || ("/read/" + (d.unlocked_slug || ctx.slug || "") + "/")) + '">' + esc(x("open_book", lang)) + "</a>" +
+      '<a class="km-btn km-btn--green km-btn--block" href="' + esc(d.reader_url || readerPathFor(d.unlocked_slug || ctx.slug || "")) + '">' + esc(x("open_book", lang)) + "</a>" +
       '<button type="button" class="km-btn km-btn--ghost km-btn--block" style="margin-top:8px" data-km-act="close">' + esc(x("close", lang)) + "</button>";
   }
 
@@ -1977,7 +2001,7 @@
       o.slug = slug || ""; o.at = Date.now();
       lsSet(WELCOME_KEY, JSON.stringify(o));
     } catch (e) {}
-    try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") window.KorenartGate.unlockLocal(slug); } catch (e) {}
+    try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") window.KorenartGate.unlockLocal(readerSlugFor(slug)); } catch (e) {}
     return 0;
   }
   /*::MZ_READREWARD_MEMBER:: 2026-12-21 독서 완료 보상 — 유료 구간 60화면 정독 시 무료 열람권 +1장(하루 최대 1장) */
@@ -2127,7 +2151,7 @@
         a.setAttribute("data-km-act", "credit-cta");
         a.setAttribute("data-km-slug", slug);
         a.setAttribute("data-km-pdp-credit", "1");
-        a.setAttribute("href", "/read/" + slug + "/");
+        a.setAttribute("href", readerPathFor(slug));
       } else {
         a.removeAttribute("data-km-act");
         a.removeAttribute("data-km-slug");
@@ -2155,7 +2179,7 @@
     var fl = bookFlags(pi.slug, pi.lang);
     /* 2026-12-22 — 단권 소장(owned_slugs) 책도 '책 전체 바로 보기' 상태로 */
     var owned = !!(isLoggedIn() && state.member && (state.member.owned_slugs || []).indexOf(pi.slug) >= 0);
-    var done = owned || (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || pickleUnlockedSlug(pi.slug);
+    var done = owned || (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug);
     var mode = done ? "done" : ((n >= 1 && fl.redeemable) ? "credit" : "");
     patchPdpFreeCta(mode, n, pi.slug, currentLang());
   }
@@ -2168,11 +2192,11 @@
     /* ① 피클 5권 보너스가 남아 있으면 보너스부터 1권 차감·즉시 해제 */
     if (pickleBonusLeft() >= 1 && window.KorenartGate && typeof window.KorenartGate.usePickleBonus === "function") {
       var left = null;
-      try { left = window.KorenartGate.usePickleBonus(slug); } catch (e) {}
+      try { left = window.KorenartGate.usePickleBonus(readerSlugFor(slug)); } catch (e) {}
       if (left !== null && left !== undefined) {
         toast(nfmt(CREDIT_USED_PICKLE[lang] || CREDIT_USED_PICKLE.ko, left), 4200);
         if (pi.type === "reader") { refreshGates(); renderGateCreditCta(); return; }
-        location.href = "/read/" + slug + "/";
+        location.href = readerPathFor(slug);
         return;
       }
     }
@@ -2181,7 +2205,7 @@
       useWelcomeCredit(slug);
       toast(CREDIT_USED_WELCOME[lang] || CREDIT_USED_WELCOME.ko, 4200);
       if (pi.type === "reader") { refreshGates(); renderGateCreditCta(); return; }
-      location.href = "/read/" + slug + "/";
+      location.href = readerPathFor(slug);
       return;
     }
     /* ③ 없으면 회원 무료 열람권 차감·즉시 해제 */
@@ -2300,7 +2324,7 @@
         var done = document.getElementById("km-mp-coupon-done");
         if (done) {
           done.innerHTML = '<p class="km-ok">' + esc(x("coupon_success", lang)) + "</p>" +
-            '<a class="km-btn km-btn--green km-btn--block" href="' + esc(data.reader_url || ("/read/" + slug + "/")) + '">' + esc(x("open_book", lang)) + "</a>" +
+            '<a class="km-btn km-btn--green km-btn--block" href="' + esc(data.reader_url || readerPathFor(slug)) + '">' + esc(x("open_book", lang)) + "</a>" +
             '<p class="km-note">' + esc(data.ad_supported === false ? "" : (UI(lang).credit_reader_ad_note || "")) + "</p>";
         }
         toast(x("coupon_success", lang), 4200);
@@ -2349,7 +2373,7 @@
       el.disabled = false;
       toast(errText(e, lang), 4800);
       if (e && e.code === "ALREADY_UNLOCKED") {
-        var url = "/read/" + slug + "/";
+        var url = readerPathFor(slug);
         if (pathInfo().type !== "reader") location.href = url; else readerApplied({ unlocked_slug: slug, ad_supported: true });
       }
       if (e && (e.code === "INVALID_TOKEN" || e.code === "TOKEN_EXPIRED")) { clearSession(); openModal("find", { lang: lang }); }
@@ -2628,7 +2652,9 @@
     var red = (D.books.redeem[lang] || []).some(function (x) { return x.s === slug; });
     var known = free || red;
     if (!known) {
-      var hasReader = !!document.querySelector('a[href*="/read/' + slug + '/"]');
+      /* 2026-12-23 — PDP 슬러그 ≠ 리더 슬러그(cert-* 22종)에서도 리더 링크를 찾는다 */
+      var rs = readerSlugFor(slug);
+      var hasReader = !!document.querySelector('a[href*="/read/' + slug + '/"]') || (!!rs && rs !== slug && !!document.querySelector('a[href*="/read/' + rs + '/"]'));
       var ld = parseProductLd();
       if (ld.price === 0) free = true;
       if (!free && hasReader) red = true;
@@ -2723,11 +2749,11 @@
        같은 안내를 이미 한 블록으로 보여 준다. 중복 박스를 숨겨 안내를 한곳으로 모은다. */
     if (!isLoggedIn() && document.querySelector("[data-pdp-hero]")) { box.style.display = "none"; box.innerHTML = ""; return; }
     box.style.display = "";
-    if ((isLoggedIn() && state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0) || pickleUnlockedSlug(pi.slug)) {
+    if ((isLoggedIn() && state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug)) {
       var m0 = state.member || {};
       box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
         '<p class="km-pd__line">' + esc(ui.reader_unlocked || "") + "</p>" +
-        '<div class="km-pd__btns"><a class="km-btn km-btn--green km-btn--claim" href="/read/' + esc(pi.slug) + '/">' + esc(x("open_book", lang)) + "</a></div>" +
+        '<div class="km-pd__btns"><a class="km-btn km-btn--green km-btn--claim" href="' + esc(readerPathFor(pi.slug)) + '">' + esc(x("open_book", lang)) + "</a></div>" +
         (isLoggedIn() && !document.getElementById("km-share-end") ? refHeadlineHtml(lang) + viralShareHtml(lang, m0.referral_link, m0.referral_share_text || String(ui.share_text || "").replace("{link}", m0.referral_link || ""), { compact: true }) : "");
       return;
     }
@@ -3177,7 +3203,7 @@
       ud.forEach(function (b) {
         h += '<div class="km-mbook">' + (b.cover_url ? '<img loading="lazy" src="' + esc(b.cover_url) + '" alt="">' : "") +
           '<div class="km-mbook__b"><b>' + esc(b.title || b.slug) + '</b><small>' + esc(ui.unlocked_badge || "") + "</small></div>" +
-          '<a class="km-btn km-btn--green km-btn--sm" href="' + esc(b.reader_url || ("/read/" + b.slug + "/")) + '">' + esc(x("open_book", lang)) + "</a></div>";
+          '<a class="km-btn km-btn--green km-btn--sm" href="' + esc(b.reader_url || readerPathFor(b.slug)) + '">' + esc(x("open_book", lang)) + "</a></div>";
       });
     }
     h += "</section>";
@@ -3439,7 +3465,7 @@
         var piw = pathInfo();
         if (piw.type === "reader" || opts.reader) readerApplied({ unlocked_slug: slug, title: bookTitleOf(slug, wl), ad_supported: true });
         else if (opts.inline) refreshGates();
-        else location.href = "/read/" + slug + "/";
+        else location.href = readerPathFor(slug);
         resolve({ local: true, unlocked_slug: slug });
         return;
       }
@@ -3466,7 +3492,7 @@
         resolve(data);
       }).catch(function (err) {
         if (err && err.code === "ALREADY_UNLOCKED") {
-          var url = "/read/" + slug + "/";
+          var url = readerPathFor(slug);
           if (pathInfo().type === "reader") readerApplied({ unlocked_slug: slug, title: bookTitleOf(slug, lang), ad_supported: true });
           else location.href = url;
           resolve({ already: true });
@@ -3732,7 +3758,7 @@
     try { mission = missionAiDone() || pickleBonusLeft() >= 1; } catch (e1) {}
     try { if (state.member && (state.member.play_all === true || state.member.play_all === 1 || state.member.play_all === '1' || state.member.ai_done === true || state.member.ai_done === 1)) mission = true; } catch (e2) {}
     var hasPass = false;
-    try { hasPass = totalFreeLeft() >= 1 || window.__kmReaderUnlocked === true || pickleUnlockedSlug(slug); } catch (e3) {}
+    try { hasPass = totalFreeLeft() >= 1 || window.__kmReaderUnlocked === true || isLocalUnlocked(slug); } catch (e3) {}
     try { if (typeof isAdFree === 'function' && isAdFree()) hasPass = true; } catch (e4) {}
     return { on: !hasPass, step: !logged ? 1 : (!mission ? 2 : 3), logged: logged, mission: mission, slug: slug, lang: normalizeGateLang(htmlLang()) };
   }

@@ -450,22 +450,22 @@
     '.klg-m *{box-sizing:border-box}' +
     '.klg-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:26px;line-height:1;color:#6C6F63;cursor:pointer;border-radius:50%}' +
     '.klg-x:hover{background:#F4EFE2;color:#15170F}' +
-    '.klg-badge{display:inline-block;background:#E6EFEA;color:#12574A;font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:5px 11px;border-radius:999px;margin-bottom:10px}' +
+    '.klg-badge{display:inline-block;background:#EEF3FB;color:#10368B;font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:5px 11px;border-radius:999px;margin-bottom:10px}' +
     '.klg-t{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:0 0 8px;font-weight:800}' +
     '.klg-sub{margin:0 0 18px;font-size:14.5px;color:#2C2F26}' +
-    '.klg-sub b{color:#12574A}' +
+    '.klg-sub b{color:#10368B}' +
     '.klg-label{display:block;font-size:13px;font-weight:800;color:#15170F;margin:0 0 6px}' +
     '.klg-input{width:100%;height:48px;padding:0 14px;border:1.5px solid #CFC6AF;border-radius:11px;background:#FFFFFF;font-size:16px;color:#15170F;outline:none;font-family:inherit}' +
-    '.klg-input:focus{border-color:#12574A;box-shadow:0 0 0 3px rgba(18,87,74,.14)}' +
+    '.klg-input:focus{border-color:#10368B;box-shadow:0 0 0 3px rgba(18,87,74,.14)}' +
     '.klg-input.klg-bad{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.12)}' +
     '.klg-err{color:#B3261E;font-size:13px;font-weight:700;margin:6px 0 0}' +
     '.klg-err[hidden]{display:none}' +
-    '.klg-btn{display:block;width:100%;margin:14px 0 0;height:50px;border:0;border-radius:12px;background:#12574A;color:#FFFFFF;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}' +
-    '.klg-btn:hover{background:#0E463C}' +
+    '.klg-btn{display:block;width:100%;margin:14px 0 0;height:50px;border:0;border-radius:12px;background:#10368B;color:#FFFFFF;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}' +
+    '.klg-btn:hover{background:#0B2A6F}' +
     '.klg-btn[disabled]{opacity:.65;cursor:default}' +
     '.klg-cs{font-size:12px;color:#6C6F63;line-height:1.55;margin:10px 0 0}' +
     '.klg-succ{text-align:center;padding:6px 0 2px}' +
-    '.klg-ico{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#E6EFEA;color:#12574A;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}' +
+    '.klg-ico{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#EEF3FB;color:#10368B;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}' +
     '.klg-succ h3{font-size:20px;margin:0 0 8px;font-weight:800}' +
     '.klg-succ p{font-size:14px;color:#2C2F26;margin:0 0 12px}' +
     '.klg-up{margin:4px 0 14px;padding:14px 14px 12px;border:1.5px solid #E0C170;background:#FFF7E6;border-radius:13px;text-align:left}' +
@@ -478,9 +478,9 @@
     '.klg-up-p em{font-style:normal;background:#B3261E;color:#fff;font-weight:800;font-size:11.5px;padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:2px}' +
     '.klg-up-s{margin:0 0 7px;font-size:12.5px;line-height:1.55;color:#4A4D42}' +
     '.klg-up-i{margin:0 0 10px;font-size:12px;line-height:1.5;color:#6B5326;font-weight:700}' +
-    '.klg-up-a{display:block;text-align:center;background:#12574A;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 14px;border-radius:10px}' +
-    '.klg-up-a:active{background:#0E463C}' +
-    '.klg-up-b{display:block;text-align:center;margin-top:7px;color:#12574A;font-weight:800;font-size:13px;text-decoration:underline}' +
+    '.klg-up-a{display:block;text-align:center;background:#10368B;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:12px 14px;border-radius:10px}' +
+    '.klg-up-a:active{background:#0B2A6F}' +
+    '.klg-up-b{display:block;text-align:center;margin-top:7px;color:#10368B;font-weight:800;font-size:13px;text-decoration:underline}' +
     '.klg-remember{font-size:12.5px;color:#6C6F63;margin:0 0 14px}' +
     '.klg-signup{margin:0 0 12px}' +
     '.klg-signup[hidden]{display:none!important}' +

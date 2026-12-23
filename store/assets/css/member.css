@@ -1,8 +1,8 @@
 /* ============================================================
    korenart.kr — 📩 이메일 무료 등록 · 무료 열람권 쿠폰 · 회원 화면 스타일 (member.css)
-   기존 웹스토어 톤: paper #FBF8F0 · ink #15170F · green #12574A · gold #B58420
+   기존 웹스토어 톤: paper #FFFFFF · ink #15170F · green #10368B · gold #B58420
    ============================================================ */
-.km-banner{background:linear-gradient(90deg,#0F2A24 0%,#12574A 52%,#1E6B57 100%);border-bottom:1px solid rgba(255,255,255,.12)}
+.km-banner{background:linear-gradient(90deg,#0B2A6F 0%,#10368B 52%,#1D4ED8 100%);border-bottom:1px solid rgba(255,255,255,.12)}
 .km-banner__in{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:var(--page,1120px);margin:0 auto;padding:11px 18px;border:0;background:transparent;color:#FFF6DC;font:inherit;font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;cursor:pointer;text-align:center}
 .km-banner__in:hover{color:#fff}
 .km-banner__t{word-break:keep-all}
@@ -21,10 +21,10 @@
 }
 
 .km-nav{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:8px;max-width:100%}
-.km-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #12574A;background:#12574A;color:#F4F9F5;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.8px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
+.km-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #10368B;background:#10368B;color:#FFFFFF;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.8px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer}
 .km-navbtn:hover{filter:brightness(1.08)}
-.km-navbtn--ghost{background:transparent;color:#12574A}
-.km-navbtn--ghost:hover{background:#E6EFEA}
+.km-navbtn--ghost{background:transparent;color:#10368B}
+.km-navbtn--ghost:hover{background:#EEF3FB}
 .km-navbtn--me{background:#F1D9A2;border-color:#D8B768;color:#2B2208}
 .km-navbtn--coupon{background:linear-gradient(180deg,#FFE9AE,#F1D9A2);border-color:#D8B768;color:#2B2208;font-weight:900;box-shadow:0 2px 0 #b9974b}
 .km-navbtn--coupon:hover{filter:brightness(1.05)}
@@ -39,63 +39,63 @@
   .km-nav.km-nav--wrap{flex-basis:100%;justify-content:flex-end}
 }
 
-.km-pd{margin:18px 0 6px;padding:16px 18px;border:1.5px solid #D9C99B;border-radius:16px;background:linear-gradient(180deg,#FFF8E6,#FFFDF6);box-shadow:0 10px 26px -22px rgba(21,23,15,.6)}
+.km-pd{margin:18px 0 6px;padding:16px 18px;border:1.5px solid #D9C99B;border-radius:16px;background:linear-gradient(180deg,#FFF8E6,#FFFFFF);box-shadow:0 10px 26px -22px rgba(21,23,15,.6)}
 .km-pd__h{margin:0 0 6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:#15170F}
 .km-pd__tg{margin:0 0 4px;font-size:13.2px;font-weight:800;line-height:1.55;color:#7A4E0C;word-break:keep-all}
 .km-pd__line{margin:0 0 10px;font-size:12.8px;line-height:1.55;color:#5B5548}
 .km-pd__btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .km-pd .km-note{margin-top:8px}
-.km-pd__state{margin:8px 0 0;font-size:13px;font-weight:800;color:#12574A}
+.km-pd__state{margin:8px 0 0;font-size:13px;font-weight:800;color:#10368B}
 
-.km-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #12574A;background:#12574A;color:#F4F9F5;border-radius:12px;padding:11px 16px;font:inherit;font-size:14px;font-weight:900;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center}
+.km-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #10368B;background:#10368B;color:#FFFFFF;border-radius:12px;padding:11px 16px;font:inherit;font-size:14px;font-weight:900;line-height:1.3;cursor:pointer;text-decoration:none;text-align:center}
 .km-btn:hover{filter:brightness(1.07)}
 .km-btn:disabled{opacity:.55;cursor:progress}
 .km-btn--gold{background:#B58420;border-color:#B58420;color:#FFF9E8}
-.km-btn--green{background:#12574A;border-color:#12574A;color:#F4F9F5}
-.km-btn--ghost{background:#FFFDF6;border-color:#CFC6AE;color:#15170F}
+.km-btn--green{background:#10368B;border-color:#10368B;color:#FFFFFF}
+.km-btn--ghost{background:#FFFFFF;border-color:#CFC6AE;color:#15170F}
 .km-btn--ghost:hover{background:#fff}
 .km-btn--block{display:flex;width:100%}
 .km-btn--sm{padding:8px 12px;font-size:12.8px;border-radius:10px}
-.km-link{display:inline-block;margin:8px auto 0;border:0;background:transparent;padding:2px 4px;font:inherit;font-size:12.8px;font-weight:800;color:#12574A;text-decoration:underline;cursor:pointer}
+.km-link{display:inline-block;margin:8px auto 0;border:0;background:transparent;padding:2px 4px;font:inherit;font-size:12.8px;font-weight:800;color:#10368B;text-decoration:underline;cursor:pointer}
 .km-center{display:block;text-align:center}
 .km-note{margin:8px 0 0;font-size:11.8px;line-height:1.55;color:#6B6558;word-break:keep-all}
 .km-hint{margin:2px 0 8px;font-size:12px;color:#6B6558;line-height:1.5}
 .km-err{min-height:16px;margin:6px 0 2px;font-size:12.4px;font-weight:800;color:#B3261E;line-height:1.45}
-.km-ok{margin:6px 0 2px;font-size:12.8px;font-weight:800;color:#12574A;line-height:1.5}
+.km-ok{margin:6px 0 2px;font-size:12.8px;font-weight:800;color:#10368B;line-height:1.5}
 
 .km-overlay{position:fixed;inset:0;z-index:99995;display:flex;align-items:flex-start;justify-content:center;padding:max(18px,4vh) 12px 24px;background:rgba(12,22,18,.62);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .km-overlay[hidden]{display:none!important}
-.km-dialog{position:relative;width:100%;max-width:470px;box-sizing:border-box;background:#FFFDF6;border:1px solid #E2DAC7;border-radius:20px;padding:24px 22px 20px;color:#15170F;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","Microsoft YaHei",sans-serif;text-align:left}
+.km-dialog{position:relative;width:100%;max-width:470px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2DAC7;border-radius:20px;padding:24px 22px 20px;color:#15170F;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","Microsoft YaHei",sans-serif;text-align:left}
 .km-x{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:#4B4638;font-size:22px;line-height:1;cursor:pointer}
 .km-x:hover{background:rgba(128,120,105,.14)}
 .km-title{margin:0 0 8px;padding-right:26px;font-size:20px;line-height:1.3;font-weight:900;letter-spacing:-.02em;color:#141A24;word-break:keep-all}
 .km-sub{margin:0 0 12px;font-size:13.2px;line-height:1.6;color:#5B5548;word-break:keep-all}
 .km-tagbox{margin:0 0 14px;padding:10px 12px;border:1px solid #E7C99A;border-radius:12px;background:#FFF5DE;font-size:12.9px;font-weight:800;line-height:1.55;color:#7A4E0C;word-break:keep-all}
 /* 등록 완료 팝업 — 메일로 보낸 무료 쿠폰 강조 배너 */
-.km-coupon-alert{margin:2px 0 12px;padding:12px 14px;border:2px solid #1E8E6E;border-radius:13px;background:linear-gradient(180deg,#E7F8F0,#D2F1E3);color:#0B3D2E;font-size:14px;font-weight:800;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;box-shadow:0 8px 20px -14px rgba(18,87,74,.55)}
-.km-coupon-alert b{font-weight:900;color:#0A4A38;word-break:break-all;text-decoration:underline;text-decoration-color:rgba(18,87,74,.4);text-underline-offset:2px}
+.km-coupon-alert{margin:2px 0 12px;padding:12px 14px;border:2px solid #1E8E6E;border-radius:13px;background:linear-gradient(180deg,#E7F8F0,#D2F1E3);color:#0B3D2E;font-size:14px;font-weight:800;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;box-shadow:0 8px 20px -14px rgba(16,54,139,.55)}
+.km-coupon-alert b{font-weight:900;color:#0A4A38;word-break:break-all;text-decoration:underline;text-decoration-color:rgba(16,54,139,.4);text-underline-offset:2px}
 .km-coupon-alert__btn{margin:0 0 12px;font-size:14.5px;padding:13px 14px;box-shadow:0 3px 0 #7E5C12,0 10px 22px -14px rgba(181,132,32,.7)}
 .km-coupon-alert__btn:active{transform:translateY(1px);box-shadow:0 1px 0 #7E5C12}
 .km-label{display:block;margin:12px 0 5px;font-size:12.6px;font-weight:800;color:#3A3A32}
 .km-input{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1.5px solid #D5CCB6;border-radius:11px;background:#fff;font:inherit;font-size:15px;color:#15170F}
-.km-input:focus{outline:none;border-color:#12574A;box-shadow:0 0 0 3px rgba(18,87,74,.14)}
+.km-input:focus{outline:none;border-color:#10368B;box-shadow:0 0 0 3px rgba(16,54,139,.14)}
 .km-input--code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
 .km-input[aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
 .km-select{width:100%;box-sizing:border-box;min-height:46px;padding:9px 10px;border:1.5px solid #D5CCB6;border-radius:11px;background:#fff;font:inherit;font-size:14px;color:#15170F}
 .km-coupon-search{margin:0 0 6px;min-height:42px;font-size:13.6px}
 .km-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}
 .km-chip{border:1.5px solid #D5CCB6;background:#fff;color:#3A3A32;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer;line-height:1.2}
-.km-chip[aria-pressed="true"]{background:#12574A;border-color:#12574A;color:#F4F9F5}
+.km-chip[aria-pressed="true"]{background:#10368B;border-color:#10368B;color:#FFFFFF}
 .km-check{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;font-size:12.3px;line-height:1.55;color:#3A3A32;cursor:pointer}
-.km-check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#12574A}
+.km-check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#10368B}
 .km-check[aria-invalid="true"]{color:#B3261E}
 .km-links{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0;font-size:12px}
-.km-links button{border:0;background:transparent;padding:0;font:inherit;font-weight:800;color:#12574A;text-decoration:underline;cursor:pointer}
+.km-links button{border:0;background:transparent;padding:0;font:inherit;font-weight:800;color:#10368B;text-decoration:underline;cursor:pointer}
 .km-divider{height:1px;margin:14px 0 12px;background:repeating-linear-gradient(90deg,#CFC6AE 0 4px,transparent 4px 8px)}
 .km-code{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px;padding:10px 12px;border:1.5px dashed #B58420;border-radius:12px;background:#FFF8E6}
 .km-code b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;letter-spacing:.08em;color:#15170F;word-break:break-all}
 .km-code span{font-size:12.6px;color:#3A3A32;word-break:break-all;line-height:1.4}
-.km-copy{flex:none;border:1px solid #CFC6AE;background:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;color:#12574A;cursor:pointer}
+.km-copy{flex:none;border:1px solid #CFC6AE;background:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;color:#10368B;cursor:pointer}
 .km-copy:hover{background:#F4F0E4}
 .km-list{margin:8px 0 0;padding-left:18px;font-size:12.6px;line-height:1.65;color:#3A3A32}
 .km-privacy{max-height:52vh;overflow:auto;padding-right:4px}
@@ -113,34 +113,34 @@
 .km-gate .km-btn{width:100%;margin:0 0 8px;font-size:13.4px;padding:10px 12px}
 .km-gate .km-link{display:block;text-align:center;margin:2px auto 0}
 
-.km-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:99999;max-width:min(92vw,520px);padding:11px 16px;border-radius:14px;background:#0F2A24;color:#F7F2E4;font-size:13px;font-weight:800;line-height:1.5;box-shadow:0 16px 40px -18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.km-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:99999;max-width:min(92vw,520px);padding:11px 16px;border-radius:14px;background:#0B2A6F;color:#F7F2E4;font-size:13px;font-weight:800;line-height:1.5;box-shadow:0 16px 40px -18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
 .km-toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* 회원 화면 (/store/member/) */
-.km-mp{padding:26px 0 60px;min-height:56vh;background:#FBF8F0}
+.km-mp{padding:26px 0 60px;min-height:56vh;background:#FFFFFF}
 .km-mp__wrap{max-width:840px;margin:0 auto;padding:0 18px}
 .km-mp h1{font-size:clamp(22px,3.6vw,30px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.25}
 .km-mp .km-lede{margin:0 0 18px;color:#5B5548;font-size:13.6px;line-height:1.6}
-.km-mcard{background:#FFFDF6;border:1px solid #E2DAC7;border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(21,23,15,.04),0 10px 26px -22px rgba(21,23,15,.5)}
+.km-mcard{background:#FFFFFF;border:1px solid #E2DAC7;border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(21,23,15,.04),0 10px 26px -22px rgba(21,23,15,.5)}
 .km-mcard h2{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;line-height:1.35}
 .km-mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .km-mstat{display:flex;align-items:baseline;gap:6px;margin:2px 0 8px}
-.km-mstat b{font-size:32px;font-weight:900;color:#12574A;line-height:1.1}
+.km-mstat b{font-size:32px;font-weight:900;color:#10368B;line-height:1.1}
 .km-mstat span{font-size:13px;font-weight:800;color:#5B5548}
 .km-mbook{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #EFE8D6}
 .km-mbook:first-child{border-top:0}
 .km-mbook img{width:46px;height:66px;object-fit:contain;object-position:center center;border-radius:6px;flex:none;background:#0d1626}
 .km-mbook__b{flex:1;min-width:0}
 .km-mbook__b b{display:block;font-size:13.2px;line-height:1.4}
-.km-mbook__b small{display:block;color:#12574A;font-weight:800;font-size:11.6px}
-.km-badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#E6EFEA;color:#12574A;margin-left:4px}
+.km-mbook__b small{display:block;color:#10368B;font-weight:800;font-size:11.6px}
+.km-badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;background:#EEF3FB;color:#10368B;margin-left:4px}
 .km-mlangs{display:flex;gap:4px;flex-wrap:wrap}
-.km-mlangs button{border:1px solid var(--line,#E2DAC7);background:#FBF8F0;color:#15170F;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-.km-mlangs button[aria-pressed="true"]{background:#15170F;border-color:#15170F;color:#FFF8E7}
+.km-mlangs button{border:1px solid var(--line,#E2DAC7);background:#FFFFFF;color:#15170F;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.km-mlangs button[aria-pressed="true"]{background:#15170F;border-color:#15170F;color:#FFFFFF}
 /* 추천 링크 공유 버튼 세트 (monetize.js 국민 앱 공유 바와 같은 모양) — 가입 완료 모달 · 마이페이지 · 잠금 창 초대 영역 */
 .km-share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px}
 .km-share__btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;border:1px solid rgba(128,120,105,.42);border-radius:999px;background:rgba(128,120,105,.08);color:inherit;font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.35;text-decoration:none;cursor:pointer;white-space:nowrap;max-width:100%;transition:background .12s,color .12s,border-color .12s}
-.km-share__btn:hover{background:#141A24;color:#FFF8E7;border-color:#141A24}
+.km-share__btn:hover{background:#141A24;color:#FFFFFF;border-color:#141A24}
 .km-share__btn--kakao{background:#FEE500;color:#1B1B1B;border-color:#E6CF00}
 .km-share__btn--kakao:hover{background:#FFD400;color:#1B1B1B;border-color:#D9C200}
 .km-share__btn--line{background:#06C755;color:#fff;border-color:#05A948}
@@ -158,24 +158,24 @@
 }
 
 /* ===== 히어로 바로 아래 1줄 이메일 무료 등록 폼 (store/{ko,en,ja,zh}/ 홈 — 2026-12-19) ===== */
-.km-hero-form{background:linear-gradient(180deg,#FFF9E8 0%,#FFFDF6 100%);border-top:1px solid #E7D9AE;border-bottom:1px solid #E7D9AE}
+.km-hero-form{background:linear-gradient(180deg,#FFF9E8 0%,#FFFFFF 100%);border-top:1px solid #E7D9AE;border-bottom:1px solid #E7D9AE}
 .km-hero-form>.wrap{max-width:var(--page,1120px);margin:0 auto;padding:12px 18px 10px}
 .kmhf{margin:0 auto;max-width:920px;display:flex;flex-direction:column;gap:6px}
 .kmhf__label{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:#15170F;text-align:center;word-break:keep-all}
 .kmhf__row{display:flex;align-items:stretch;gap:8px;width:100%}
-.kmhf__input{flex:1 1 auto;min-width:0;box-sizing:border-box;min-height:50px;padding:10px 14px;border:2px solid #12574A;border-radius:12px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:#15170F}
+.kmhf__input{flex:1 1 auto;min-width:0;box-sizing:border-box;min-height:50px;padding:10px 14px;border:2px solid #10368B;border-radius:12px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:#15170F}
 .kmhf__input::placeholder{color:#9A9484;font-weight:500}
-.kmhf__input:focus{outline:none;border-color:#0B3F35;box-shadow:0 0 0 3px rgba(18,87,74,.18)}
+.kmhf__input:focus{outline:none;border-color:#0B3F35;box-shadow:0 0 0 3px rgba(16,54,139,.18)}
 .kmhf__input[aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
 .kmhf__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:10px 22px;border-radius:12px;border:1.5px solid #B58420;background:linear-gradient(180deg,#FFE9AE,#F1D9A2);color:#2B2208;font:inherit;font-size:15.5px;font-weight:900;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 #b9974b}
 .kmhf__btn:hover{filter:brightness(1.04)}
 .kmhf__btn:active{transform:translateY(1px);box-shadow:0 1px 0 #b9974b}
 .kmhf__btn:disabled{opacity:.6;cursor:progress}
 .kmhf__note{margin:0;font-size:11.5px;line-height:1.5;color:#6B6659;text-align:center}
-.kmhf__note button{border:0;background:none;padding:0;font:inherit;color:#12574A;font-weight:800;text-decoration:underline;cursor:pointer}
+.kmhf__note button{border:0;background:none;padding:0;font:inherit;color:#10368B;font-weight:800;text-decoration:underline;cursor:pointer}
 .kmhf__msg{display:none;margin:2px 0 0;font-size:13px;font-weight:800;line-height:1.5;text-align:center}
 .kmhf__msg[data-km-tone]{display:block}
-.kmhf__msg[data-km-tone="ok"]{color:#12574A}
+.kmhf__msg[data-km-tone="ok"]{color:#10368B}
 .kmhf__msg[data-km-tone="err"]{color:#B3261E}
 .kmhf__msg .km-link{margin:0 0 0 4px;font-size:12.8px}
 @media (max-width:640px){
@@ -225,7 +225,7 @@
 /* 가입 직후 3단계 친절 안내 */
 .km-steps{list-style:none;margin:10px 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
 .km-step{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1.5px solid #D9C99B;border-radius:13px;background:#FFF9E8}
-.km-step__n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#12574A;color:#FFF8E7;font-weight:900;font-size:13px;line-height:1}
+.km-step__n{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#10368B;color:#FFFFFF;font-weight:900;font-size:13px;line-height:1}
 .km-step__t{font-size:14px;line-height:1.55;font-weight:800;color:#1F2A22;word-break:keep-all}
 .km-step-note{margin-top:4px;text-align:center}
 .km-sent-alert{margin-bottom:10px}
@@ -243,13 +243,13 @@
 .km-share__btn--wa:hover{background:#1DA851;color:#fff;border-color:#188F45}
 .km-share__btn--x{background:#141A24;color:#fff;border-color:#141A24}
 .km-share__btn--x:hover{background:#000;color:#fff;border-color:#000}
-.km-share__btn--copy{background:#FFFDF6;color:#12574A;border-color:#12574A}
-.km-share__btn--copy:hover{background:#E6EFEA;color:#0B3F35;border-color:#0B3F35}
+.km-share__btn--copy{background:#FFFFFF;color:#10368B;border-color:#10368B}
+.km-share__btn--copy:hover{background:#EEF3FB;color:#0B3F35;border-color:#0B3F35}
 #mz-gate-invite-share .km-vshare{border:0;background:transparent;padding:4px 0 0;margin:4px 0 0}
 #mz-gate-invite-share .km-vshare__btns{justify-content:center}
 
 /* 1클릭 무료 열람 버튼 */
-.km-claim-big{font-size:15.5px;padding:14px 16px;border-radius:14px;box-shadow:0 3px 0 #0B3F35,0 10px 22px -14px rgba(18,87,74,.7);line-height:1.35}
+.km-claim-big{font-size:15.5px;padding:14px 16px;border-radius:14px;box-shadow:0 3px 0 #0B3F35,0 10px 22px -14px rgba(16,54,139,.7);line-height:1.35}
 .km-claim-big:active{transform:translateY(1px);box-shadow:0 1px 0 #0B3F35}
 .km-gate__ready{margin:0 0 10px;padding:9px 10px;border:1px solid #E7C99A;border-radius:10px;background:#FFF5DE;color:#7A4E0C;font-weight:800;font-size:12.4px;line-height:1.5}
 .km-claim-inline{margin:10px 0 2px !important;font-size:14px !important}
@@ -258,7 +258,7 @@
 
 /* 회원 페이지 — 무료 열람권 준비 배너 카드 · 레거시 쿠폰 접기 */
 .km-credit-banner{margin:4px 0 10px;padding:10px 12px;border:1.5px solid #E7C99A;border-radius:12px;background:#FFF5DE;color:#7A4E0C;font-size:13px;font-weight:800;line-height:1.55}
-.km-legacy{margin:16px 0 6px;padding:10px 12px;border:1px solid #E2DAC7;border-radius:12px;background:#FBF8F0}
+.km-legacy{margin:16px 0 6px;padding:10px 12px;border:1px solid #E2DAC7;border-radius:12px;background:#FFFFFF}
 .km-legacy>summary{cursor:pointer;font-size:12.4px;font-weight:800;color:#6B6558}
 .km-legacy[open]>summary{margin-bottom:6px;color:#3A3A32}
 
@@ -325,13 +325,13 @@
 .km-mpform{margin:0}
 .km-signup-hero .km-signup-hero__cta{font-size:16px;padding:14px 16px}
 .km-optbox{margin:10px 0 0;border:1px dashed #D5CCB6;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.6)}
-.km-optbox summary{cursor:pointer;font-size:12.8px;font-weight:800;color:#12574A}
+.km-optbox summary{cursor:pointer;font-size:12.8px;font-weight:800;color:#10368B}
 .km-optbox[open] summary{margin-bottom:6px}
 .km-sub--small{font-size:12.6px;line-height:1.6;margin:12px 0 0;color:#5C5A50}
 .km-link--sm{font-size:12px;font-weight:700;text-decoration:none;color:#6B6558;opacity:.9}
 .km-link--sm:hover{text-decoration:underline}
 .km-findbox{padding:0;overflow:hidden}
-.km-findbox__sum{cursor:pointer;padding:14px 18px;font-size:12.8px;font-weight:800;color:#12574A;list-style:none}
+.km-findbox__sum{cursor:pointer;padding:14px 18px;font-size:12.8px;font-weight:800;color:#10368B;list-style:none}
 .km-findbox__sum::-webkit-details-marker{display:none}
 .km-findbox__sum::before{content:"＋ ";font-weight:900}
 .km-findbox[open] .km-findbox__sum::before{content:"－ "}
@@ -343,7 +343,7 @@
 .km-chips__more[hidden]{display:none}
 .km-chip-more{border:1.5px solid #C62828;background:#C62828;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.8px;font-weight:900;cursor:pointer;line-height:1.2;white-space:nowrap}
 .km-chip-more:hover{background:#A61E1E;border-color:#A61E1E}
-.km-chip-more:focus-visible{outline:2px solid #12574A;outline-offset:2px}
+.km-chip-more:focus-visible{outline:2px solid #10368B;outline-offset:2px}
 /* 가입 모달 칩 글자 — sub-modal.css 의 .km-dialog button(15px) 보다 우선해 member.css 설계값 12.8px 유지 (상위 5개가 2줄에 들어오도록) */
 .km-dialog .km-chip,.km-dialog .km-chip-more{font-size:12.8px}
 /* 모바일 390 — 가입 모달의 상위 5개 칩도 2줄 안에 들어오도록 축소 */
@@ -532,7 +532,7 @@ button.mz-printbtn .mz-printbtn__i{font-size:13px;line-height:1}
 .mz-print-modal__card h2,.mz-print-modal__card p,.mz-print-modal__card small,.mz-print-modal__card b,.mz-print-modal__card button{font-family:inherit}
 .mz-print-modal__h{margin:0 0 6px;padding:0 34px 0 0;border:0!important;background:none!important;font-size:19px;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:#12212C}
 .mz-print-modal__lead{margin:0 0 14px;font-size:13.8px;font-weight:600;line-height:1.6;color:#37474F;word-break:keep-all}
-.mz-print-modal__scope{margin:0 0 14px;padding:12px 13px;border-radius:14px;border:1.5px solid #E8D8AE;background:linear-gradient(180deg,#FFF8E6,#FFFDF6);display:flex;flex-direction:column;gap:3px}
+.mz-print-modal__scope{margin:0 0 14px;padding:12px 13px;border-radius:14px;border:1.5px solid #E8D8AE;background:linear-gradient(180deg,#FFF8E6,#FFFFFF);display:flex;flex-direction:column;gap:3px}
 .mz-print-modal__scope-k{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#8A6A2F;text-transform:uppercase}
 .mz-print-modal__scope-v{font-size:16.5px;font-weight:900;line-height:1.35;letter-spacing:-.01em;color:#1E1405}
 .mz-print-modal__scope-v.mz-print-modal__range--preview{color:#B45309}
@@ -543,9 +543,9 @@ button.mz-printbtn .mz-printbtn__i{font-size:13px;line-height:1}
 .mz-print-modal__btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;padding:11px 14px;border-radius:13px;
   font-family:inherit;font-size:14px;font-weight:900;line-height:1.35;letter-spacing:-.01em;cursor:pointer;text-align:center;border:1.5px solid transparent;
   -webkit-tap-highlight-color:transparent}
-.mz-print-modal__btn--cur{background:#FFFFFF;border-color:#12574A;color:#12574A}
+.mz-print-modal__btn--cur{background:#FFFFFF;border-color:#10368B;color:#10368B}
 .mz-print-modal__btn--cur:hover{background:#EAF4F0}
-.mz-print-modal__btn--all{background:linear-gradient(180deg,#15705F,#12574A);border-color:#0E463C;color:#F4FBF8;box-shadow:0 6px 16px -8px rgba(18,87,74,.7)}
+.mz-print-modal__btn--all{background:linear-gradient(180deg,#1D4ED8,#10368B);border-color:#0B2A6F;color:#FFFFFF;box-shadow:0 6px 16px -8px rgba(16,54,139,.7)}
 .mz-print-modal__btn--all:hover{filter:brightness(1.06)}
 .mz-print-modal__btn:active{transform:translateY(1px)}
 .mz-print-modal__btn:focus-visible{outline:3px solid #B58420;outline-offset:2px}
@@ -646,12 +646,12 @@ body.dark .km-uxhub__it span,[data-theme='dark'] .km-uxhub__it span{color:#CFE0F
    2026-12-21 상세 페이지 심플화 + 고대비 '이메일로 로그인' 버튼
    ══════════════════════════════════════════════════════════════════════════ */
 /* 상세 히어로 — ① 무료 보기(가장 큼) ② 광고 없이 구독 ③ 종이책 */
-.pdp-hero--simple{display:block;padding:12px;border:1.5px solid #D9C99B;border-radius:16px;background:linear-gradient(180deg,#FFF9EC,#FFFDF6);margin:12px 0}
+.pdp-hero--simple{display:block;padding:12px;border:1.5px solid #D9C99B;border-radius:16px;background:linear-gradient(180deg,#FFF9EC,#FFFFFF);margin:12px 0}
 .pdp-hero--simple .pdp-hero__top{display:flex;flex-direction:column;gap:10px}
 .pdp-hero--simple .pdp-hero__btn{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:62px;padding:15px 16px;border-radius:14px;text-decoration:none !important;border:2px solid transparent}
 .pdp-hero--simple .pdp-hero__tx b{font-size:19px;line-height:1.25;font-weight:900}
 .pdp-hero--simple .pdp-hero__tx small{font-size:12.5px;line-height:1.35}
-.pdp-hero__cta--free{background:linear-gradient(180deg,#12805E 0%,#0B5640 100%);border-color:#0A4A37 !important;color:#FFFFFF !important;box-shadow:0 10px 20px -12px rgba(11,86,64,.9)}
+.pdp-hero__cta--free{background:linear-gradient(180deg,#1D4ED8 0%,#10368B 100%);border-color:#0B2A6F !important;color:#FFFFFF !important;box-shadow:0 10px 20px -12px rgba(11,86,64,.9)}
 .pdp-hero__cta--free .pdp-hero__tx b{color:#FFFFFF;font-size:21px;font-weight:900}
 .pdp-hero__cta--free .pdp-hero__tx small{color:#D6F5E8;font-weight:700}
 /* 2026-12-21 — 열람권 보유 시 메인 버튼 전환 상태(열람권으로 책 전체 무료 보기) */
@@ -683,7 +683,7 @@ body.dark .km-uxhub__it span,[data-theme='dark'] .km-uxhub__it span{color:#CFE0F
 .pd__fold[open]>summary::before{content:"▾ "}
 .pd__fold .section{border-top:1px dashed #DDD5C4;padding-top:8px}
 /* 심플 안내 박스 (#km-uxhub) — 🎁 평생 무료로 보는 방법 3줄 + [공유하기] + 작은 GAMEOK 링크 */
-.km-uxhub.km-uxhub--simple{display:block;margin:12px 0 4px;padding:12px 14px;border:1.5px solid #BCD9CE;border-radius:14px;background:#F4FBF8}
+.km-uxhub.km-uxhub--simple{display:block;margin:12px 0 4px;padding:12px 14px;border:1.5px solid #BCD9CE;border-radius:14px;background:#FFFFFF}
 .km-uxhub__title{margin:0 0 6px;font-size:14.6px;font-weight:900;line-height:1.35;color:#0E3B31}
 .km-uxhub__list{margin:0 0 10px;padding:0;list-style:none}
 .km-uxhub__list li{font-size:13px;font-weight:700;line-height:1.6;color:#22332E;word-break:keep-all}
