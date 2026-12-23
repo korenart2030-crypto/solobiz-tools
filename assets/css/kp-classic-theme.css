@@ -1419,14 +1419,15 @@ html body .topstrip { max-width: 100%; margin-left: auto !important; margin-righ
 .ktl-guest-note__btn:hover{background:#0C2A6E}
 @media (max-width:600px){.ktl-guest-note{margin:5px 8px 0;padding:7px 10px}.ktl-guest-note__t{font-size:12.5px}}
 
-/* ══ 2026-12-24 v3 (#67628) — 데스크톱에서도 쇼핑처럼 max-width 프레임 컨테이너 + 다크 히어로 설명 왼쪽 정렬 ══ */
-@media (min-width: 760px) {
-  html body #mpf .mpf-row1, html body #mpf .kptabs__track { max-width: 1120px; margin-left: auto; margin-right: auto; }
-  html body main > .wrap, html body main .wrap { max-width: 1120px; margin-left: auto; margin-right: auto; }
-  html body main > .grid, html body #catalogGrid, html body .catshow__grid, html body .bundlegrid,
-  html body .topstrip, html body .hero .wrap, html body .hero__inner { max-width: 1120px; margin-left: auto !important; margin-right: auto !important; }
+/* ══ 2026-12-24 v3 (#67676·#67687) — 기준은 쇼핑(--max:1180px) 프레임: Shopping 은 원래 좁은 프레임 유지,
+   다른 3탭(책·웹툰·게임·사주·운세)을 같은 1180px 좌우 여백· 같은 정렬 리듬으로 안쪽으로 맞춘다 ══ */
+@media (min-width: 1220px) {
+  html body #mpf .mpf-row1, html body #mpf .kptabs__track { max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 16px; padding-right: 16px; box-sizing: border-box; }
+  html body .ux-topsearch > .wrap, html body .hero .wrap, html body .hero__inner,
+  html body main > .wrap, html body main .wrap:not(.sh-wrap) { max-width: 1180px; margin-left: auto; margin-right: auto; }
+  html body .catshow, html body #catalogGrid, html body .catshow__grid, html body .bundlegrid,
+  html body .topstrip, html body .catguide, html body #passes > .wrap { max-width: 1180px; margin-left: auto !important; margin-right: auto !important; }
   html body .hero .hero__inner, html body .hero__title, html body .hero__lede, html body .hero__sub,
-  html body .hero__benefit, html body .hero .wrap { text-align: left !important; }
-  html body .hero__title, html body .hero__lede, html body .hero__sub { margin-left: 0 !important; margin-right: 0 !important; }
+  html body .hero__benefit { text-align: left !important; margin-left: 0 !important; }
   html body .hero .stats { justify-content: flex-start !important; }
 }
