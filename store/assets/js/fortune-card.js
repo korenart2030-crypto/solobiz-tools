@@ -50,6 +50,7 @@
     return n.length;
   }
 
+  /* WAVE3-CONSULT (#68466) 외부 제휴 → 자체 AI 정밀 상담 */
   /* 웹툰 리더 주입용 카드 (책 리더의 정적 카드와 같은 문구·같은 클래스)
      2026-12-22 — 광고·제휴 박스(.fc-card, AD 뱃지) 안에는 안내 문구만 두고, 행동 버튼(.fc-cta--outside)은
      박스 바깥·바로 아래에 독립 버튼으로 둔다(광고로 오인해 못 누르는 문제 수정). */
@@ -58,7 +59,7 @@
       '<aside class="fc-card fc-card--dark" aria-label="사주·운세 무료 보기">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">사주·운세 — 무료 사주팔자·2027 신수</strong></div>' +
       '<p class="fc-desc">생년월일(시)만 넣으면 오늘의 운수 · 2026 올해운 · 2027 신수 · 평생운과 출생차트를 무료로 풀어 드립니다.</p>' +
-      '<p class="fc-partner"><b>더 깊은 분석은 제휴 서비스 <a class=\"fc-partner-link\" href=\"https://lpweb.kr/click.php?m=60saju&a=A100712522&l=0000\" target=\"_blank\" rel=\"sponsored noopener\">육공사주(60saju.com) ↗</a></b> — 무료 「나 사용법」(사주×MBTI)·궁합·재회운·2027 띠별 신년운세 / 유료 2027 연간운세·재물운 리포트는 공식 결제 화면에서 금액을 확인하세요.</p>' +
+      '<p class="fc-partner"><b>더 깊은 분석은 자체 <a class=\"fc-partner-link\" href=\"https://korenart.kr/play/fortune/ko/consult/\" rel=\"noopener\">AI 정밀 상담 ↗</a></b> — 정통 명리·타로를 교차 검증하고 질문에 답해 드리는 KORENART 자체 AI 정밀 상담 (₩2,900 · 총 5회 · 72시간 유지 · A4 인쇄/PDF 평생 소장).</p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/ko/" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></div>',
     en: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="en">' +

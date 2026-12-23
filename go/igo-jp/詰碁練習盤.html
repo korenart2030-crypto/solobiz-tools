@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head>
+<html lang="ja"><head>
 <script>/* r01c SW registration cache-buster: CF edge caches /sw.js 4h; normalize register('.../sw.js') to ?v=20261223u1 */!function(){try{var c=navigator&&navigator.serviceWorker;if(!c||c.register.__swb)return;var r=c.register.bind(c);var w=function(u,o){try{if(/\/sw\.js(\?|$)/.test(String(u)))u=String(u).replace(/(\/sw\.js)(\?.*)?$/,'$1?v=20261223d1');}catch(e){}return r(u,o);};w.__swb=1;try{c.register=w;}catch(e){try{Object.defineProperty(c,'register',{value:w,configurable:true});}catch(e2){}}}catch(e){}}();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script><meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>바둑 사활 연습판 — 퍼즐 33문제 + 계가 연습기</title>
+<title>囲碁 詰碁練習盤 — 詰碁33問 + 地合い練習機</title>
 <style>
 :root{--bg:#FCFAF5;--panel:#fff;--ink:#14181F;--ink2:#333B47;--muted:#6B6459;--rule:#D8CFBC;
  --accent:#A8402A;--accent-soft:#F7E9E2;--teal:#0B4F45;--teal-soft:#E4EFEA;--navy:#101B2B;--gold:#B98A34}
@@ -61,68 +61,68 @@ h1{font-size:1.1em;margin:.4em 0 .2em}
 footer{text-align:center;font-size:.78em;color:var(--muted);padding:2em 1em 3em}
 @media(max-width:420px){ .topbar .brand small{display:none} }
 </style><link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261223u4">
-<meta name="keywords" content="코렌아트 프레스, KORENART PRESS, 게임오케이, GAMEOK, 무료 전자책, 무료 수험서, 무료 웹툰, 무료 웹게임, 무료 사주, 무료 운세, 사주팔자, 자격증, 공무원, 전기기사, 공인중개사, 요양보호사, 고스톱, 사주, 타로, 웹툰, korenart.kr">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "코렌아트 프레스", "alternateName": ["코렌아트 프레스", "KORENART PRESS", "게임오케이", "GAMEOK"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/icon-v2-192.png", "sameAs": ["https://korenart.kr/play/", "https://gameok.net/"], "description": "코렌아트 프레스(KORENART PRESS) · 게임오케이(GAMEOK) — 무료 전자책 · 수험서 · 웹툰 · 무료 웹게임 · 사주/운세 종합 아카이브. 부제: 평생놀이터."}</script>
-<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261224v18">
+<meta name="keywords" content="コレンアートプレス, KORENART PRESS, GAMEOK, 無料電子書籍, 無料問題集, ウェブトゥーン, 無料ゲーム, 無料占い, 四柱推命, タロット, 宅建士, 花札, 将棋, 囲碁, 麻雀, 数独, korenart.kr">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "コレンアートプレス", "alternateName": ["コレンアートプレス", "KORENART PRESS", "GAMEOK"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/icon-v2-192.png", "sameAs": ["https://korenart.kr/play/", "https://gameok.net/"], "description": "コレンアートプレス（KORENART PRESS）・GAMEOK — 無料電子書籍・資格試験問題集・ウェブトゥーン・無料ウェブゲーム・占い/四柱推命の総合アーカイブ。副題：生涯の遊び場。"}</script>
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261224v19">
 </head>
 <body>
 <div class="topbar">
-  <div class="brand">바둑 사활 연습판<small>퍼즐 33문제 · 자가 계가 연습기 · 한국 룰</small></div>
+  <div class="brand">囲碁 詰碁練習盤<small>詰碁33問 · セルフ地合い練習機 · 日本ルール</small></div>
   <button onclick="document.body.classList.toggle('dark')">◐</button>
 </div>
 <div class="tabs">
-  <button class="tab on" data-view="v-puzzle">사활 퍼즐</button>
-  <button class="tab" data-view="v-score">계가 연습기</button>
+  <button class="tab on" data-view="v-puzzle">詰碁パズル</button>
+  <button class="tab" data-view="v-score">地合い練習機</button>
 </div>
 
 
 <div class="view on" id="v-puzzle">
-  <h1 id="pzTitle">문제 1</h1>
+  <h1 id="pzTitle">問題 1</h1>
   <div class="meta" id="pzMeta"></div>
   <div id="board"></div>
   <div class="msg" id="msg"></div>
   <div class="controls">
     <button class="ghost" id="btnPrev">‹ 前へ</button>
-    <button id="btnHint">힌트</button>
+    <button id="btnHint">ヒント</button>
     <button id="btnReset">もう一度</button>
     <button class="primary" id="btnAnswer">答えを見る</button>
     <button class="ghost" id="btnNext">次へ ›</button>
   </div>
   <div class="box" id="hintBox" style="display:none"></div>
   <div class="box" id="solBox" style="display:none"></div>
-  <div class="meta">푼 문제 <b id="doneCount">0</b> / 33 · <span id="pzCount">1 / 33</span></div>
+  <div class="meta">解いた問題 <b id="doneCount">0</b> / 33 · <span id="pzCount">1 / 33</span></div>
   <div class="chips" id="pzChips"></div>
-  <p class="note">초록 테두리는 이미 푼 문제입니다. 모든 문제는 흑 차례이고, 흑이 클릭해 둡니다.
-  백의 응수는 자동으로 놓입니다.</p>
+  <p class="note">緑の枠はすでに解いた問題です。すべての問題は黒番で、黒がクリックして置きます。
+  白の応手は自動で置かれます。</p>
   <p class="note"><span class="note">取り 8</span>　<span class="note">アタリ 4</span>　<span class="note">シチョウ 4</span>　<span class="note">ウッテガエシ 3</span>　<span class="note">コウ 3</span>　<span class="note">生き死に・殺し 4</span>　<span class="note">生き死に・生き 4</span>　<span class="note">ヨセ 3</span>　</p>
 </div>
 
 <div class="view" id="v-score">
-  <h1>자가 계가 연습기</h1>
-  <p class="note">끝난 판에서 <b>죽은 돌을 클릭</b>해 표시한 뒤 계산 버튼을 누르세요. 죽은 돌은 흐려지고 × 표시가 붙습니다.</p>
+  <h1>セルフ地合い練習機</h1>
+  <p class="note">終わった盤面で<b>死んでいる石をクリック</b>して印を付けたあと、計算ボタンを押してください。死んだ石は薄くなり × 印が付きます。</p>
   <div class="scbar">
-    <button class="scsel on" data-i="0">연습 1</button>
-    <button class="scsel" data-i="1">연습 2</button>
-    <button class="scsel" data-i="2">연습 3</button>
+    <button class="scsel on" data-i="0">練習 1</button>
+    <button class="scsel" data-i="1">練習 2</button>
+    <button class="scsel" data-i="2">練習 3</button>
   </div>
   <h1 id="scTitle" style="font-size:1em"></h1>
   <div class="note" id="scNote"></div>
   <div id="scBoard"></div>
   <div class="scbar">
-    <button id="btnKr">한국 룰로 계산 (집)</button>
-    <button id="btnJp">일본 룰로 계산 (目)</button>
+    <button id="btnKr">韓国ルールで計算（地）</button>
+    <button id="btnJp">日本ルールで計算（目）</button>
   </div>
   <div id="scResult"></div>
-  <p class="note">한국 룰은 <b>집</b>만, 일본 룰은 <b>집 + 잡은 돌</b>을 셉니다. 덤은 두 룰 모두 백에게 6.5(6目半)입니다.</p>
+  <p class="note">韓国ルールは<b>地</b>だけ、日本ルールは<b>地＋取った石</b>を数えます。コミは両ルールとも白に6.5（6目半）です。</p>
 </div>
-<footer>바둑 입문 · KORENART · 인터넷 없이 동작합니다</footer>
+<footer>囲碁入門 · KORENART · インターネットなしで動きます</footer>
 <script>
 const PUZ = [{"no": 1, "cat": "capture", "goal": "capture", "stones": {"3,3": 2, "2,3": 1, "4,3": 1, "3,2": 1}, "line": [[3, 4]], "replies": [null], "target": [[3, 3]], "title": "白石一子の呼吸点", "lv": 1, "hint": "白石に接した空点を数えてみましょう。一つだけです。", "sol": "1の点が白の最後の呼吸点です。ここに打てば白石がすぐ取れます。", "why": "取りは難しくありません。最後の呼吸点を見つければ終わりです。その点が自分の石に囲まれていないかだけ確かめます。"}, {"no": 2, "cat": "capture", "goal": "capture", "stones": {"2,0": 2, "3,0": 2, "1,0": 1, "4,0": 1, "3,1": 1}, "line": [[2, 1]], "replies": [null], "target": [[2, 0], [3, 0]], "title": "辺の二子", "lv": 1, "hint": "白石二子は一つの塊です。塊全体の呼吸点を数えます。", "sol": "1の点が二子の最後の呼吸点です。一手で二子をまとめて取れます。", "why": "くっついた石は一つとして動きます。だから呼吸点を一つふさぐだけで複数の石が一度に消えます。"}, {"no": 3, "cat": "capture", "goal": "capture", "stones": {"4,1": 2, "3,1": 1, "5,1": 1, "4,2": 1}, "line": [[4, 0]], "replies": [null], "target": [[4, 1]], "title": "隅の一子", "lv": 1, "hint": "隅の石の呼吸点はいくつでしょうか。", "sol": "1の点（一路）が最後の呼吸点です。白石を取ります。", "why": "隅では石の呼吸点が二つしかないので最も取りやすいのです。だから地も隅から作ります。"}, {"no": 4, "cat": "capture", "goal": "capture", "stones": {"4,4": 2, "3,4": 1, "4,3": 1, "5,4": 1, "3,5": 1, "5,5": 1}, "line": [[4, 5]], "replies": [null], "target": [[4, 4]], "title": "壁の中の白", "lv": 1, "hint": "白は黒の壁に囲まれています。残った呼吸点はどこでしょう。", "sol": "1の点で白石を取ります。白は上下ともふさがれていました。", "why": "相手の石を壁で囲むときは、最後の一点を残しておいて、そこに打てば取れます。"}, {"no": 5, "cat": "capture", "goal": "capture", "stones": {"1,1": 2, "1,2": 2, "0,1": 1, "2,1": 1, "2,2": 1, "1,3": 1, "0,2": 1}, "line": [[1, 0]], "replies": [null], "target": [[1, 1], [1, 2]], "title": "隅の縦二子", "lv": 1, "hint": "白石二子が縦に並んでいます。", "sol": "1の点（最上段）が最後の呼吸点です。", "why": "縦に並んだ石も一つの塊です。呼吸点は両端と横のうち空いている点です。"}, {"no": 6, "cat": "capture", "goal": "capture", "stones": {"4,4": 2, "5,4": 2, "5,3": 2, "3,4": 1, "6,4": 1, "4,3": 1, "6,3": 1, "5,2": 1, "4,5": 1}, "line": [[5, 5]], "replies": [null], "target": [[5, 4], [5, 3], [4, 4]], "title": "三子を一度に", "lv": 2, "hint": "白石三子がL字に並んでいます。", "sol": "1の点をふさげば三子がまとめて取れます。", "why": "白は三子でも呼吸点は一つです。石の数ではなく呼吸点の数が大事です。"}, {"no": 7, "cat": "capture", "goal": "capture", "stones": {"2,2": 2, "3,2": 2, "1,2": 1, "4,2": 1, "2,1": 1, "3,1": 1, "2,3": 1}, "line": [[3, 3]], "replies": [null], "target": [[3, 2], [2, 2]], "title": "中央の二子", "lv": 1, "hint": "白石二子の呼吸点は下の一つです。", "sol": "1の点で二子を取ります。", "why": "中央でも呼吸点をすべてふさげば取れます。ただし自殺手にならないよう自分の呼吸点を確かめます。"}, {"no": 8, "cat": "capture", "goal": "capture", "stones": {"5,0": 2, "6,0": 2, "4,0": 1, "7,0": 1, "5,1": 1}, "line": [[6, 1]], "replies": [null], "target": [[6, 0], [5, 0]], "title": "上辺の二子", "lv": 1, "hint": "一路に付いた二子です。", "sol": "1の点（下の段）が最後の呼吸点です。", "why": "一路の石は呼吸点が少ないのです。ヨセでこうした石を取れば地が一目増えます。"}, {"no": 9, "cat": "atari", "goal": "capture", "stones": {"3,3": 2, "4,3": 2, "2,3": 1, "5,3": 1, "3,2": 1, "4,2": 1, "3,5": 1, "4,5": 1}, "line": [[3, 4], [5, 4]], "replies": [[4, 4], null], "target": [[3, 3], [4, 3]], "title": "アタリして取る", "lv": 2, "hint": "まず白をアタリに追い込む必要があります。", "sol": "1でアタリ → 白2（唯一の呼吸点）→ 3で取ります。", "why": "白は2しか打つところがありません。その手が白の呼吸点を一つに減らし、3で取られます。"}, {"no": 10, "cat": "atari", "goal": "capture", "stones": {"4,2": 2, "4,3": 2, "3,2": 1, "5,2": 1, "3,3": 1, "5,3": 1, "3,4": 1, "5,4": 1, "3,5": 1}, "line": [[4, 1], [4, 5]], "replies": [[4, 4], null], "target": [[4, 2], [4, 3]], "title": "縦二子を追う", "lv": 2, "hint": "白は縦に二子です。どちらから迫るか考えます。", "sol": "1でアタリ → 白2 → 3で取ります。", "why": "アタリはいつも相手の呼吸点を一つにする手です。白が受ける点まで読んでおけば3が見えます。"}, {"no": 11, "cat": "atari", "goal": "capture", "stones": {"2,1": 2, "3,1": 2, "1,1": 1, "4,1": 1, "2,2": 1, "3,2": 1}, "line": [[2, 0], [4, 0]], "replies": [[3, 0], null], "target": [[2, 1], [3, 1]], "title": "一路へ追う", "lv": 2, "hint": "白を一路へ追えば呼吸点が減ります。", "sol": "1でアタリ → 白2（一路）→ 3で取ります。", "why": "盤の端（一路）は石の味方ではなく自分を縛る側です。端へ追えば呼吸点が早く減ります。"}, {"no": 12, "cat": "atari", "goal": "capture", "stones": {"2,2": 2, "3,2": 2, "3,3": 2, "1,2": 1, "4,2": 1, "2,3": 1, "4,3": 1, "2,1": 1, "4,1": 1, "1,3": 1}, "line": [[3, 4], [3, 0]], "replies": [[3, 1], null], "target": [[3, 3], [3, 2], [2, 2]], "title": "三子を追い詰める", "lv": 2, "hint": "白石三子の呼吸点は二つです。", "sol": "1でアタリ → 白2 → 3で取ります。", "why": "白が逃げても新しく得る呼吸点が一つだけになるよう、黒石が先に位置を取っています。"}, {"no": 13, "cat": "ladder", "goal": "capture", "stones": {"4,7": 2, "4,6": 1, "5,7": 1, "3,8": 1}, "line": [[3, 7], [5, 8]], "replies": [[4, 8], null], "target": [[4, 7]], "title": "シチョウの始まり", "lv": 2, "hint": "白一子がアタリです。逃げる場所は一つ。", "sol": "1でアタリ → 白2と逃げる → 3でまたアタリ、白が取れます。", "why": "シチョウはアタリを繰り返して階段のように追う技術です。支える黒石があって初めて成立します。"}, {"no": 14, "cat": "ladder", "goal": "capture", "stones": {"4,6": 2, "4,5": 1, "5,6": 1, "5,7": 1}, "line": [[3, 6], [3, 7], [5, 8], [2, 8]], "replies": [[4, 7], [4, 8], [3, 8], null], "target": [[4, 6]], "title": "長いシチョウ", "lv": 3, "hint": "シチョウが下へ続きます。最後まで読んでみてください。", "sol": "1アタリ → 白2 → 3アタリ → 白4 → 5アタリ → 白6 → 7で取ります。", "why": "シチョウは一手読み違えると破れます。逃げ道に黒石があるかを先に確かめる習慣が大事です。"}, {"no": 15, "cat": "ladder", "goal": "capture", "stones": {"1,4": 2, "0,4": 1, "1,3": 1, "2,5": 1, "2,6": 1, "0,6": 1}, "line": [[2, 4], [0, 5], [1, 7]], "replies": [[1, 5], [1, 6], null], "target": [[1, 4]], "title": "左辺のシチョウ", "lv": 3, "hint": "白を左辺へ追い込んでみましょう。", "sol": "1アタリ → 白2 → 3アタリ → 白4 → 5で取ります。", "why": "辺と隅はシチョウを助ける壁です。盤の端を使えばシチョウが短くなります。"}, {"no": 16, "cat": "ladder", "goal": "capture", "stones": {"7,4": 2, "8,4": 1, "7,3": 1, "6,5": 1, "6,6": 1, "8,6": 1}, "line": [[6, 4], [8, 5], [7, 7]], "replies": [[7, 5], [7, 6], null], "target": [[7, 4]], "title": "右辺のシチョウ", "lv": 3, "hint": "今度は右辺です。", "sol": "1アタリ → 白2 → 3アタリ → 白4 → 5で取ります。", "why": "シチョウの方向を決めるのが初手です。どちらに黒石が支えているかを見て向きを選びます。"}, {"no": 17, "cat": "snapback", "goal": "capture", "stones": {"0,1": 2, "1,1": 2, "2,1": 2, "2,0": 2, "0,2": 1, "1,2": 1, "2,2": 1, "3,0": 1, "3,1": 1, "3,2": 1}, "line": [[0, 0], [0, 0]], "replies": [[1, 0], null], "target": [[0, 1], [1, 1], [2, 1], [2, 0]], "title": "ウッテガエシ — 餌", "lv": 3, "hint": "白の地の中へわざと入れてみましょう。", "sol": "1で中に入れます → 白が取ります → もう一度1の点に打てば白五子が丸ごと取れます。", "why": "餌一つで相手の呼吸点を自分で埋めさせる技術です。取られることを恐れないでください。"}, {"no": 18, "cat": "snapback", "goal": "capture", "stones": {"0,7": 2, "1,7": 2, "2,7": 2, "2,8": 2, "0,6": 1, "1,6": 1, "2,6": 1, "3,6": 1, "3,7": 1, "3,8": 1}, "line": [[0, 8], [0, 8]], "replies": [[1, 8], null], "target": [[0, 7], [1, 7], [2, 7], [2, 8]], "title": "ウッテガエシ — 下の隅", "lv": 3, "hint": "同じ原理を下の隅で試します。", "sol": "1 → 白が取る → 1の点に再度 → 白が丸ごと取られます。", "why": "ウッテガエシは形ではなく原理です。相手が取ったあとの形を想像すれば見えてきます。"}, {"no": 19, "cat": "snapback", "goal": "capture", "stones": {"8,1": 2, "7,1": 2, "6,1": 2, "6,0": 2, "8,2": 1, "7,2": 1, "6,2": 1, "5,0": 1, "5,1": 1, "5,2": 1}, "line": [[8, 0], [8, 0]], "replies": [[7, 0], null], "target": [[8, 1], [7, 1], [6, 1], [6, 0]], "title": "ウッテガエシ — 右の隅", "lv": 3, "hint": "右上の隅で同じ形です。", "sol": "1 → 白が取る → 1の点に再度 → 白四子が取れます。", "why": "ウッテガエシは相手が一子を得て五子を失う交換です。この差がウッテガエシの値です。"}, {"no": 20, "cat": "ko", "goal": "ko", "stones": {"4,4": 2, "6,4": 2, "5,3": 2, "5,5": 2, "3,4": 1, "4,3": 1, "4,5": 1}, "line": [[5, 4]], "replies": [null], "target": [[6, 4], [4, 4], [5, 5], [5, 3]], "title": "コウを作る手", "lv": 2, "hint": "白一子を取るとどんな形が残るでしょうか。", "sol": "1で白一子を取ります。このとき黒石一つがコウの点に置かれます。", "why": "コウは一子を取ったときに生まれる点です。次の手で白がすぐ取り返すことはできません。"}, {"no": 21, "cat": "ko", "goal": "ko", "stones": {"2,2": 2, "4,2": 2, "3,1": 2, "3,3": 2, "1,2": 1, "2,1": 1, "2,3": 1}, "line": [[3, 2]], "replies": [null], "target": [[4, 2], [2, 2], [3, 3], [3, 1]], "title": "コウ — 二つ目の形", "lv": 2, "hint": "同じ原理、違う位置です。", "sol": "1で白一子を取ります。", "why": "コウが出たらその点を覚えておきましょう。相手がコウ材を使うたびに盤が揺れます。"}, {"no": 22, "cat": "ko", "goal": "ko", "stones": {"6,6": 2, "8,6": 2, "7,5": 2, "7,7": 2, "5,6": 1, "6,5": 1, "6,7": 1}, "line": [[7, 6]], "replies": [null], "target": [[8, 6], [6, 6], [7, 7], [7, 5]], "title": "コウ — 右側", "lv": 2, "hint": "右側でも同じ形が作れます。", "sol": "1で白一子を取ります。", "why": "コウは盤のどこでも生まれます。コウを作る手はたいてい相手の呼吸点を減らす手です。"}, {"no": 23, "cat": "kill", "goal": "capture", "stones": {"0,1": 2, "1,2": 2, "4,0": 2, "2,1": 2, "3,1": 2, "1,1": 2, "3,0": 2, "0,2": 2, "2,2": 2, "1,3": 1, "5,0": 1, "4,1": 1, "3,2": 1, "0,3": 1, "2,3": 1}, "line": [[1, 0], [2, 0]], "replies": [[0, 0], null], "target": [[0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [3, 1], [3, 0], [4, 0], [1, 1]], "title": "三目 — 真ん中が急所", "lv": 2, "hint": "白の地は三点が一直線です。", "sol": "1（真ん中）を占めます → 白2 → 3で取ります。", "why": "三目は真ん中を占められると左右に分かれ二眼を作れません。白が先なら生きていた形です。"}, {"no": 24, "cat": "kill", "goal": "capture", "stones": {"4,0": 2, "1,2": 2, "2,1": 2, "3,1": 2, "1,1": 2, "0,3": 2, "3,0": 2, "0,2": 2, "2,2": 2, "5,0": 1, "4,1": 1, "1,3": 1, "3,2": 1, "0,4": 1, "2,3": 1}, "line": [[1, 0], [0, 0], [2, 0]], "replies": [[0, 1], null, null], "target": [[2, 1], [2, 2], [1, 2], [0, 2], [0, 3], [3, 1], [3, 0], [4, 0], [1, 1]], "title": "曲がり四目", "lv": 3, "hint": "白の地の形がL字に曲がっています。", "sol": "1が急所 → 白2 → 3 → 白は打つところがなく取られます。", "why": "地の形が曲がれば急所も曲がる点にあります。四目でも形によっては死にます。"}, {"no": 25, "cat": "kill", "goal": "capture", "stones": {"1,3": 2, "1,2": 2, "0,0": 2, "3,1": 2, "0,3": 2, "2,0": 2, "3,0": 2, "2,3": 2, "0,2": 2, "2,2": 2, "3,2": 2, "4,1": 2, "1,4": 1, "0,4": 1, "4,0": 1, "3,3": 1, "2,4": 1, "4,2": 1, "5,1": 1}, "line": [[1, 1], [1, 0], [2, 1]], "replies": [[0, 1], null, null], "target": [[1, 2], [1, 3], [2, 3], [0, 3], [2, 2], [3, 2], [3, 1], [3, 0], [2, 0], [4, 1], [0, 2], [0, 0]], "title": "四目の急所", "lv": 3, "hint": "白の地は四目です。どこが急所でしょう。", "sol": "1（真ん中）→ 白2 → 3で取ります。", "why": "四目でも片側が薄ければ死にます。地の広さより形を先に見てください。"}, {"no": 26, "cat": "kill", "goal": "capture", "stones": {"1,2": 2, "4,0": 2, "2,1": 2, "0,0": 2, "3,1": 2, "0,3": 2, "3,0": 2, "0,2": 2, "2,2": 2, "1,3": 2, "5,0": 1, "4,1": 1, "3,2": 1, "0,4": 1, "2,3": 1, "1,4": 1}, "line": [[1, 0], [0, 1], [1, 1]], "replies": [[2, 0], null, null], "target": [[1, 2], [1, 3], [0, 3], [2, 2], [2, 1], [3, 1], [3, 0], [4, 0], [0, 2], [0, 0]], "title": "隅の生き死に", "lv": 3, "hint": "隅に付いた地の形です。急所は一点。", "sol": "1 → 白2 → 3で取ります。", "why": "隅では地が小さくても急所一つで生死が分かれます。白の呼吸点を数えながら打ちます。"}, {"no": 27, "cat": "live", "goal": "live", "stones": {"0,1": 1, "1,2": 1, "4,0": 1, "2,1": 1, "3,1": 1, "1,1": 1, "3,0": 1, "0,2": 1, "2,2": 1, "1,3": 2, "5,0": 2, "4,1": 2, "3,2": 2, "0,3": 2, "2,3": 2}, "line": [[1, 0]], "replies": [null], "target": [[0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [3, 1], [3, 0], [4, 0], [1, 1]], "title": "二眼を作る", "lv": 1, "hint": "三点の地です。真ん中を占めたらどうなるでしょう。", "sol": "1（真ん中）に打てば両側に眼ができます。", "why": "三目はどちらが真ん中を占めるかで決まります。黒が先なら生き、白が打てば死にます。"}, {"no": 28, "cat": "live", "goal": "live", "stones": {"0,2": 1, "1,2": 1, "2,1": 1, "1,1": 1, "0,3": 1, "2,0": 1, "3,0": 1, "2,2": 2, "1,3": 2, "3,1": 2, "0,4": 2, "4,0": 2}, "line": [[0, 0]], "replies": [null], "target": [[0, 2], [0, 3], [1, 2], [1, 1], [2, 1], [2, 0], [3, 0]], "title": "曲がり三目を活かす", "lv": 1, "hint": "三点がL字に曲がっています。", "sol": "1（曲がる点）に打てば二眼になります。", "why": "曲がり三目も急所は曲がる点です。眼が二つあれば相手がどちらをふさいでも生きています。"}, {"no": 29, "cat": "live", "goal": "live", "stones": {"0,1": 1, "2,1": 1, "0,0": 1, "3,1": 1, "0,3": 1, "2,0": 1, "1,4": 1, "3,0": 1, "2,3": 1, "0,2": 1, "2,2": 1, "3,2": 1, "1,3": 1, "4,1": 2, "0,4": 2, "2,4": 2, "1,5": 2, "4,0": 2, "3,3": 2, "4,2": 2}, "line": [[1, 1]], "replies": [null], "target": [[0, 1], [0, 2], [0, 3], [1, 3], [1, 4], [2, 3], [2, 2], [2, 1], [2, 0], [3, 0], [3, 1], [3, 2], [0, 0]], "title": "縦の三目", "lv": 1, "hint": "三点が縦に並んでいます。", "sol": "1（真ん中）で二眼を作ります。", "why": "地の向きが違っても原理は同じです。三目なら真ん中、四目なら形を見ます。"}, {"no": 30, "cat": "live", "goal": "live", "stones": {"1,2": 1, "0,4": 1, "2,1": 1, "0,0": 1, "1,1": 1, "1,4": 1, "2,3": 1, "0,5": 1, "2,2": 1, "1,0": 1, "1,3": 1, "3,1": 2, "2,0": 2, "2,4": 2, "1,5": 2, "3,3": 2, "0,6": 2, "3,2": 2}, "line": [[0, 2]], "replies": [null], "target": [[1, 2], [1, 3], [1, 4], [0, 4], [0, 5], [2, 3], [1, 1], [1, 0], [0, 0], [2, 1], [2, 2]], "title": "隅の三目", "lv": 1, "hint": "隅に付いた縦の三点です。", "sol": "1（真ん中）で二眼。", "why": "隅では眼一つがとくに堅いのです。盤の端が壁の役をしてくれるからです。"}, {"no": 31, "cat": "yose", "goal": "capture", "stones": {"4,1": 2, "3,1": 1, "5,1": 1, "3,0": 1, "5,0": 1, "0,2": 1, "1,2": 1, "2,2": 1, "3,2": 1, "4,2": 1, "5,2": 1, "6,2": 1, "7,2": 1, "8,2": 1}, "line": [[4, 0]], "replies": [null], "target": [[4, 1]], "title": "ヨセ — 境界の一点", "lv": 2, "hint": "境界に残った白一子を見ます。", "sol": "1で白一子を取ります。その点が黒の地になります。", "why": "ヨセで一子を取れば地が一目増え、相手の地が一目減ります。差は二目です。"}, {"no": 32, "cat": "yose", "goal": "capture", "stones": {"7,6": 2, "7,5": 1, "6,6": 1, "8,6": 1, "6,7": 1, "8,7": 1, "6,8": 1, "8,8": 1, "0,6": 1, "1,6": 1, "2,6": 1, "3,6": 1, "4,6": 1}, "line": [[7, 7]], "replies": [null], "target": [[7, 6]], "title": "ヨセ — 右の境界", "lv": 2, "hint": "右の境界に白一子が残っています。", "sol": "1で取ります。", "why": "小さく見える手が地合いで二目の差を生みます。ヨセでは二目は大きいのです。"}, {"no": 33, "cat": "yose", "goal": "capture", "stones": {"1,7": 2, "0,7": 1, "2,7": 1, "0,8": 1, "2,8": 1, "3,7": 1, "3,8": 1, "0,6": 1, "1,6": 1, "2,6": 1}, "line": [[1, 8]], "replies": [null], "target": [[1, 7]], "title": "ヨセ — 下の隅", "lv": 2, "hint": "下の隅の境界を確かめてください。", "sol": "1で取ります。", "why": "境界を正確に引くことがヨセのすべてです。残った一点をそのままにすれば相手が占めます。"}];
-const SCORES = [{"name": "연습 1 — 기본", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2}, "dead": [], "note": "흑 36집, 백 27집 + 덤 6.5"}, {"name": "연습 2 — 죽은 돌", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2, "2,4": 2}, "dead": [["2", "4"]], "note": "죽은 백돌을 클릭해 표시한 뒤 계산"}, {"name": "연습 3 — 자기 집", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2, "0,0": 1}, "dead": [], "note": "흑이 자기 집을 메운 경우"}];
+const SCORES = [{"name": "練習 1 — 基本", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2}, "dead": [], "note": "黒 36地、白 27地 + コミ 6.5"}, {"name": "練習 2 — 死んだ石", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2, "2,4": 2}, "dead": [["2", "4"]], "note": "死んだ白石をクリックして印を付け、計算"}, {"name": "練習 3 — 自分の地", "stones": {"4,0": 1, "4,1": 1, "4,2": 1, "4,3": 1, "4,4": 1, "4,5": 1, "4,6": 1, "4,7": 1, "4,8": 1, "5,0": 2, "5,1": 2, "5,2": 2, "5,3": 2, "5,4": 2, "5,5": 2, "5,6": 2, "5,7": 2, "5,8": 2, "0,0": 1}, "dead": [], "note": "黒が自分の地を埋めた場合"}];
 const CATS = [["capture", "取り", "呼吸点を数え最後の一点をふさぐ問題"], ["atari", "アタリ", "アタリで追い二手で取る問題"], ["ladder", "シチョウ", "階段のように追って取る問題"], ["snapback", "ウッテガエシ", "餌を渡して丸ごと取り返す問題"], ["ko", "コウ", "コウを作る手を見つける問題"], ["kill", "生き死に・殺し", "急所を占めて白を殺す問題"], ["live", "生き死に・生き", "二眼を作って生きる問題"], ["yose", "ヨセ", "境界で一子を取る問題"]];
-const STR = {"illegal": "그 자리에는 둘 수 없습니다 (이미 돌이 있거나 자충수·패).", "wrong": "정답이 아닙니다. 백의 활로와 급소를 다시 세어 보세요.", "good": "좋습니다. 계속 두세요.", "done": "정답입니다! 해설을 확인해 보세요.", "notYet": "수순은 맞았지만 목표를 이루지 못했습니다. [다시]로 처음부터.", "answer": "해설", "hint": "힌트", "turn": "黒番", "prev": "‹ 前へ", "next": "次へ ›", "reset": "もう一度", "answerBtn": "答えを見る"};
+const STR = {"illegal": "そこには打てません（すでに石があるか、自殺手・コウ）。", "wrong": "正解ではありません。白の呼吸点と急所を数え直してみましょう。", "good": "いい手です。続けて打ってください。", "done": "正解です！解説を確認しましょう。", "notYet": "手順は合っていましたが、目標を達成できませんでした。[もう一度] で最初から。", "answer": "解説", "hint": "ヒント", "turn": "黒番", "prev": "‹ 前へ", "next": "次へ ›", "reset": "もう一度", "answerBtn": "答えを見る"};
 
-/* ---------------- 바둑 엔진 ---------------- */
+/* ---------------- 囲碁エンジン ---------------- */
 function newBoard(stones, size){
   size = size || 9;
   const b = {n:size, g:new Uint8Array(size*size), ko:-1, caps:[0,0,0], last:-1};
@@ -154,7 +154,7 @@ function legal(b,x,y,c){
         if(vv===0) libs.add(kk); else if(vv===opp && !seen.has(kk)){ seen.add(kk); stack.push([ax,ay]); } } }
     if(libs.size===0) captured=captured.concat(st); } }
   for(const q of captured) g[q]=0;
-  // 내 활로
+  // 自分の呼吸点
   const st=[], libs=new Set(), seen=new Set([k]), stack=[[x,y]];
   while(stack.length){ const [cx,cy]=stack.pop(); st.push(idx(b,cx,cy));
     for(const [ax,ay] of nbrs(b,cx,cy)){ const kk=idx(b,ax,ay), vv=g[kk];
@@ -199,7 +199,7 @@ function territories(b){
 function cloneBoard(b){ return {n:b.n, g:Uint8Array.from(b.g), ko:b.ko, caps:[...b.caps], last:b.last}; }
 function stonesOf(b,c){ return b.g.reduce((a,v,i)=> a + (v===c?1:0), 0); }
 
-/* ---------------- 화면 ---------------- */
+/* ---------------- 画面 ---------------- */
 let cur = 0, state = null;
 const boardEl = () => document.getElementById('board');
 function stars(lv){ return '★'.repeat(lv)+'☆'.repeat(3-lv); }
@@ -209,7 +209,7 @@ function startPuzzle(i){
   cur = i; const p = PUZ[i];
   const b = newBoard(p.stones, 9);
   state = {b, step:0, done:false, tries:0, hintShown:false};
-  document.getElementById('pzTitle').textContent = '문제 ' + p.no + ' · ' + p.title;
+  document.getElementById('pzTitle').textContent = '問題 ' + p.no + ' · ' + p.title;
   document.getElementById('pzMeta').textContent = tagName(p.cat) + ' · ' + stars(p.lv) + ' · ' + STR.turn;
   document.getElementById('msg').textContent = '';
   document.getElementById('msg').className = 'msg';
@@ -262,7 +262,7 @@ function goalMet(){
 
 function onClick(x,y){
   const p = PUZ[cur];
-  if(state.done){ setMsg('이미 푼 문제입니다. 다시 풀려면 [다시]를 누르세요.', 'info'); return; }
+  if(state.done){ setMsg('すでに解いた問題です。もう一度解くには [もう一度] を押してください。', 'info'); return; }
   const expect = p.line[state.step];
   if(!expect || expect[0]!==x || expect[1]!==y){
     state.tries++;
@@ -337,7 +337,7 @@ function paintDone(){
   document.getElementById('doneCount').textContent = done.length;
 }
 
-/* ---------------- 계가 연습기 ---------------- */
+/* ---------------- 地合い練習機 ---------------- */
 let sIdx = 0, sBoard = null, sDead = new Set();
 function startScore(i){
   sIdx = i; const cfg = SCORES[i];
@@ -385,18 +385,18 @@ function computeScore(rule){
     return {bt, wt, bs, ws, detail:`地 ${bt} + 取り石 ${b.caps[1]+wDead} = ${bs} / 地 ${wt} + 取り石 ${b.caps[2]+bDead} + コミ6.5 = ${ws}`};
   }
   const bs = bt, ws = wt + 6.5;
-  return {bt, wt, bs, ws, detail:`흑 집 ${bt} / 백 집 ${wt} + 덤 6.5 = ${ws}`};
+  return {bt, wt, bs, ws, detail:`黒地 ${bt} / 白地 ${wt} + コミ 6.5 = ${ws}`};
 }
 function showScore(rule){
   const r = computeScore(rule);
-  const win = r.bs > r.ws ? '흑 승' : (r.bs < r.ws ? '백 승' : '무승부');
+  const win = r.bs > r.ws ? '黒勝ち' : (r.bs < r.ws ? '白勝ち' : '引き分け');
   document.getElementById('scResult').innerHTML =
-    `<div class="calcbox"><div class="calcbox-h">${rule==='jp'?'일본 룰(目)':'한국 룰(집)'}</div>` +
-    `<div class="calcrow"><span>계산</span><span>${r.detail}</span></div>` +
-    `<div class="calcrow big"><span>결과</span><span>흑 ${r.bs} : 백 ${r.ws} · ${win}</span></div></div>`;
+    `<div class="calcbox"><div class="calcbox-h">${rule==='jp'?'日本ルール（目）':'韓国ルール（地）'}</div>` +
+    `<div class="calcrow"><span>計算</span><span>${r.detail}</span></div>` +
+    `<div class="calcrow big"><span>結果</span><span>黒 ${r.bs} : 白 ${r.ws} · ${win}</span></div></div>`;
 }
 
-/* ---------------- 초기화 ---------------- */
+/* ---------------- 初期化 ---------------- */
 function initTabs(){
   document.querySelectorAll('.tab').forEach(t=>{
     t.onclick=()=>{
@@ -427,6 +427,6 @@ document.addEventListener('DOMContentLoaded', init);
 </script>
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261224v3" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261223d3" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261224w1" defer></script>
 <script src="/assets/js/back-to-top.js?v=20261224bt2" defer></script>
 </body></html>

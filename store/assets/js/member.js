@@ -2303,6 +2303,8 @@
     var lang = currentLang();
     var row = b.querySelector(".km-banner__row");
     if (!row) { row = document.createElement("div"); row.className = "km-banner__row"; b.appendChild(row); }
+    /* WAVE3-MAIN-NOBANNER (#68681 #68772) — 메인 4탭 허브에서는 무료 열람권/이메일 등록 배너를 표시하지 않는다 */
+    if (pathInfo().type === "main") { b.className = "km-banner"; b.setAttribute("aria-label", ""); b.setAttribute("data-km-banner-mode", "hidden"); b.style.display = "none"; row.innerHTML = ""; return; }
     var tot = totalFreeLeft();
     if (tot >= 1) {
       var ctext = nfmt(cx("credits_banner", lang), tot);
@@ -2739,6 +2741,8 @@
     var old = all.length ? all[0] : null;
     for (var di = 1; di < all.length; di++) { if (all[di].parentNode) all[di].parentNode.removeChild(all[di]); }
     if (pi && pi.type === "member") { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    /* WAVE3-MAIN-NOSHARE (#68681 #68772) — 메인 4탭 허브에는 추천 링크 복사 블록을 자동 삽입하지 않는다 */
+    if (pi && pi.type === "main") { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
     if (isPaidUnlockedReader()) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
     var lang = normalizeGateLang(htmlLang());
     var html = '<h3 class="km-share-end__t" data-km-ref-headline="1">' + esc(cx("free_reader_share_title", lang)) + "</h3>" + keepCreditsHintHtml(lang) + referralBlockHtml(lang);

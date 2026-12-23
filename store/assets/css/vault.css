@@ -6,7 +6,7 @@
 .vlt-wrap { max-width: 920px; margin: 0 auto; padding: 14px 16px 40px; box-sizing: border-box; }
 .vlt-head { margin: 6px 0 12px; }
 .vlt-h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 32px); font-weight: 900; letter-spacing: -.02em; color: #15170F; line-height: 1.25; }
-.vlt-lead { margin: 0; font-size: 15px; line-height: 1.55; color: #6C6F63; font-weight: 600; word-break: keep-all; }
+.vlt-lead { margin: 0; font-size: 15px; line-height: 1.55; color: #6C6F63; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
 .vlt-email { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #10368B; background: #EEF3FB; border: 1px solid rgba(16, 54, 139, .25); border-radius: 999px; padding: 3px 10px; }
 
 .vlt-tabs { display: flex; gap: 8px; margin: 14px 0 14px; border-bottom: 2px solid #E2DCCE; }
@@ -16,14 +16,14 @@
 .vlt-tab__n { display: inline-block; margin-left: 6px; font-size: 12.5px; font-weight: 900; color: #FFFFFF; background: #10368B; border-radius: 999px; padding: 1px 7px; vertical-align: 1px; }
 
 .vlt-panel[hidden] { display: none !important; }
-.vlt-panel__lead { margin: 0 0 10px; font-size: 14px; color: #6C6F63; line-height: 1.55; font-weight: 600; word-break: keep-all; }
+.vlt-panel__lead { margin: 0 0 10px; font-size: 14px; color: #6C6F63; line-height: 1.55; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
 .vlt-empty { border: 1.5px dashed #C9C2AD; border-radius: 16px; padding: 26px 16px; text-align: center; background: #FBF8F0; }
 .vlt-empty b { display: block; font-size: 16.5px; font-weight: 900; color: #15170F; margin-bottom: 6px; }
-.vlt-empty p { margin: 0 0 12px; font-size: 14.5px; color: #6C6F63; line-height: 1.55; word-break: keep-all; }
+.vlt-empty p { margin: 0 0 12px; font-size: 14.5px; color: #6C6F63; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 .vlt-empty a, .vlt-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 8px 18px; border-radius: 12px; background: #10368B; color: #FFFFFF !important; font-weight: 900; font-size: 15.5px; text-decoration: none; border: 0; cursor: pointer; }
 .vlt-login { border: 1.5px solid #10368B; border-radius: 16px; padding: 20px 16px; background: #EEF3FB; text-align: center; }
 .vlt-login b { display: block; font-size: 17px; font-weight: 900; color: #10368B; margin-bottom: 6px; }
-.vlt-login p { margin: 0 0 12px; font-size: 14.5px; color: #3B4A63; line-height: 1.55; word-break: keep-all; }
+.vlt-login p { margin: 0 0 12px; font-size: 14.5px; color: #3B4A63; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 
 .vlt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .vlt-item { border: 1.5px solid #E2DCCE; border-radius: 16px; padding: 13px 14px; background: #FFFDF8; box-shadow: 0 1px 2px rgba(21,23,15,.04); }

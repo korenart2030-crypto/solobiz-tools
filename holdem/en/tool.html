@@ -96,7 +96,7 @@ footer{max-width:1080px;margin:0 auto;padding:2rem .9rem 3rem;font-size:.76rem;c
 <link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261223u4">
 <meta name="keywords" content="KORENART PRESS, GAMEOK, free e-books, free exam prep, free webtoons, free web games, free fortune, saju, tarot, online exam prep, real estate, chess, sudoku, korenart.kr">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "KORENART PRESS", "alternateName": ["KORENART PRESS", "GAMEOK"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/icon-v2-192.png", "sameAs": ["https://korenart.kr/play/", "https://gameok.net/"], "description": "KORENART PRESS · GAMEOK — free e-books, exam prep, webtoons, free web games and fortune/saju archive. Subtitle: Lifetime Playground."}</script>
-<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261224v18">
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261224v19">
 </head>
 <body>
 <header>
@@ -148,7 +148,7 @@ footer{max-width:1080px;margin:0 auto;padding:2rem .9rem 3rem;font-size:.76rem;c
         <div class="line">Your equity <b id="eq">35.0%</b> · margin <b id="diff">+10.0 pp</b></div>
         <div class="line">EV of the call <b id="ev">+0</b> · pot after calling <b id="potAfter">200</b></div>
         <div class="line">Required equity with implied winnings <b id="needImp">25.0%</b></div>
-        <div id="verdict" class="verdict call">콜</div>
+        <div id="verdict" class="verdict call">Call</div>
       </div>
       <div class="tip"><b>Formulas</b> required = call ÷ (pot + bet + call). Two cards = 1 − C(47−o,2)/C(47,2);
       one card = outs ÷ 46.</div>
@@ -388,7 +388,7 @@ renderMatrix(pos);
       const bluff = bet / (100 + 2 * bet) * 100;
       const ratio = (100 - bluff) / bluff;
       const tr = document.createElement('tr');
-      tr.innerHTML = '<td class="b">' + label + ' 팟</td><td>' + fmt(bet, 0) + '</td><td>' + fmt(need) +
+      tr.innerHTML = '<td class="b">' + label + ' pot</td><td>' + fmt(bet, 0) + '</td><td>' + fmt(need) +
         '%</td><td>' + fmt(mdf) + '%</td><td>' + fmt(bluff) + '%</td><td>' + fmt(ratio) + ' : 1</td>';
       t.appendChild(tr);
     });
@@ -431,7 +431,7 @@ calc();
 </script>
 <script src="https://korenart.kr/assets/js/monetize-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261224v3" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261223d3" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261224w1" defer></script>
 <script src="/assets/js/back-to-top.js?v=20261224bt2" defer></script>
 </body>
 </html>
