@@ -1,0 +1,120 @@
+/* ============================================================
+   hero-art.css — GAMEOK(/play/{lang}/) · 사주·운세(/play/fortune/{lang}/)
+   다크 럭셔리 히어로 일러스트 (hero-luxury-art-2026-12-24, #67656)
+   - 배경 #0d111a → #101622, 1180px 프레임(#67687) 좌·우 대칭 블렌딩
+   - 이미지 자체에 글자/로고 없음 · WebP RGBA(가장자리 페더) · 28장 1.15MB
+   - 적용: apply_hero_art.py (--dry-run 기본 / --apply)
+   ============================================================ */
+
+/* 1) 히어로 호스트: 다크 배경 + 아트 레이어 기준 */
+html body:has(> main#hub) > header.hero:has(> .hero-art),
+html body:has(> main > #form-card) > header.hero:has(> .hero-art) {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background-image: linear-gradient(180deg, #0d111a 0%, #101622 100%) !important;
+  background-color: #0d111a !important;
+}
+@media (min-width: 900px) {
+  html body:has(> main#hub) > header.hero:has(> .hero-art),
+  html body:has(> main > #form-card) > header.hero:has(> .hero-art) {
+    padding-top: 22px !important;
+    padding-bottom: 24px !important;
+  }
+  /* 긴 제목(de/fr/es)이 아트 위를 지날 때도 또렷하게 */
+  html body:has(> main#hub) > header.hero:has(> .hero-art) h1,
+  html body:has(> main > #form-card) > header.hero:has(> .hero-art) h1 {
+    text-shadow: 0 2px 18px rgba(5, 8, 15, .92), 0 1px 3px rgba(5, 8, 15, .75);
+  }
+}
+
+/* 2) 아트 레이어 — 1180px 프레임 안에서 좌·우 가장자리에 고정 */
+header.hero > .hero-art {
+  position: absolute;
+  top: 0; bottom: 0; left: 0; right: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  line-height: 0;
+  font-size: 0;
+}
+header.hero > .hero-art > .hero-art__img {
+  position: absolute;
+  top: 50%;
+  width: clamp(184px, 18.6vw, 252px);
+  height: auto;
+  max-width: none;
+  transform: translateY(-50%);
+  display: block;
+  border: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+header.hero > .hero-art > .hero-art__img--left { left: 0; }
+header.hero > .hero-art > .hero-art__img--right { right: 0; }
+
+/* 안쪽(가운데)으로 갈수록 미리 사라지게 — 텍스트와 겹침 최소화 */
+header.hero > .hero-art > .hero-art__img--left {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 60%, rgba(0, 0, 0, 0) 100%);
+}
+header.hero > .hero-art > .hero-art__img--right {
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to left, #000 0%, #000 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* 3) 가운데 텍스트 가독성 — 중앙 스크림(아트는 좌우라 그대로 보임) */
+header.hero > .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(62% 125% at 50% 50%,
+    rgba(13, 17, 26, .95) 0%,
+    rgba(13, 17, 26, .80) 48%,
+    rgba(13, 17, 26, 0) 82%);
+}
+
+/* 4) 텍스트·배지·칩을 아트 위로 */
+header.hero > .hero-art ~ * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 5) 태블릿 이하 — 아트를 코너 글로우처럼 낮춰 가독성 유지 */
+@media (max-width: 899px) {
+  header.hero > .hero-art::after {
+    background: radial-gradient(72% 110% at 50% 50%,
+      rgba(13, 17, 26, .90) 0%,
+      rgba(13, 17, 26, .70) 52%,
+      rgba(13, 17, 26, .18) 100%);
+  }
+  header.hero > .hero-art > .hero-art__img {
+    top: auto;
+    transform: none;
+    width: 56%;
+    opacity: .5;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  header.hero > .hero-art > .hero-art__img--left {
+    left: -10%; bottom: -14%; top: auto;
+  }
+  header.hero > .hero-art > .hero-art__img--right {
+    right: -10%; top: -14%; bottom: auto;
+  }
+}
+@media (max-width: 480px) {
+  header.hero > .hero-art > .hero-art__img { width: 60%; opacity: .42; }
+}
+
+/* 6) 인쇄 — 장식이므로 숨김 */
+@media print {
+  header.hero > .hero-art { display: none !important; }
+}
+/* 68509 — 직각 유지 */
+header.hero > .hero-art, header.hero > .hero-art > .hero-art__img { border-radius: 0 !important; }
