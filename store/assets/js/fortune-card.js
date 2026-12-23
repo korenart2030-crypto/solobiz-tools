@@ -76,7 +76,25 @@
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">命理・占卜 — 免費八字命盤</strong></div>' +
       '<p class="fc-desc">只要輸入出生年月日（時辰可不填），就能免費排出正統八字命盤並結合西洋星座：五行平衡、今日運勢、2026、2027 流年與一生大運，財運、事業、感情、健康等 8 大領域一次看懂。</p>' +
       '</aside>' +
-      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/zh/" rel="noopener">🔮 先看免費命盤報告 →</a></div>'
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/zh/" rel="noopener">🔮 先看免費命盤報告 →</a></div>',
+    de: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="de">' +
+      '<aside class="fc-card fc-card--dark" aria-label="Kostenlose Astrologie">' +
+      '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrologie — Geburtshoroskop &amp; Tarot</strong></div>' +
+      '<p class="fc-desc">Geburtsdatum (Uhrzeit optional) eingeben und kostenlos lesen: Sonne, Mond, Aszendent, ganzes Geburtshoroskop, Elemente, Lebenszahl, Tageshoroskop, 2026, 2027 und Lebenslesung in 8 Bereichen.</p>' +
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/de/" rel="noopener">🔮 Kostenlose Lesung öffnen →</a></div>',
+    fr: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="fr">' +
+      '<aside class="fc-card fc-card--dark" aria-label="Astrologie gratuite">' +
+      '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrologie — Thème astral &amp; Tarot</strong></div>' +
+      '<p class="fc-desc">Entrez votre date de naissance (heure facultative) pour une lecture gratuite : Soleil, Lune, Ascendant, thème natal complet, équilibre des éléments, chemin de vie, horoscope du jour, 2026, 2027 et lecture de vie en 8 domaines.</p>' +
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/fr/" rel="noopener">🔮 Ouvrir ma lecture gratuite →</a></div>',
+    es: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="es">' +
+      '<aside class="fc-card fc-card--dark" aria-label="Astrología gratis">' +
+      '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrología — Carta natal y Tarot</strong></div>' +
+      '<p class="fc-desc">Escribe tu fecha de nacimiento (hora opcional) y lee gratis: Sol, Luna, Ascendente, carta natal completa, equilibrio de elementos, camino de vida, horóscopo de hoy, 2026, 2027 y lectura de vida en 8 áreas.</p>' +
+      '</aside>' +
+      '<a class="fc-cta fc-cta--outside" href="https://gameok.net/fortune/es/" rel="noopener">🔮 Ver mi lectura gratis →</a></div>'
   };
   function detectLang() {
     var l = String((document.documentElement && document.documentElement.getAttribute('lang')) || '').toLowerCase();
@@ -84,6 +102,9 @@
     if (/^ja/.test(l) || l === 'jp') return 'ja';
     if (/^zh/.test(l)) return 'zh';
     if (/^en/.test(l)) return 'en';
+    if (/^de/.test(l)) return 'de';
+    if (/^fr/.test(l)) return 'fr';
+    if (/^es/.test(l)) return 'es';
     return 'ko';
   }
 

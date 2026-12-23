@@ -69,7 +69,7 @@
       guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
     ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
       tickets: '🎫 {N}枚', vip: '👑 VIP 無制限', start: '📱 起動画面の設定', installGo: '統合アプリのインストール画面へ移動します。',
-      tabs: ['📚 本・ウェブトゥーン', '🎮 ゲーム', '🔮 占い・運勢'], tabsAria: ['本・ウェブトゥーン', 'ゲーム', '占い・運勢'],
+      tabs: ['📚 本・漫画', '🎮 ゲーム', '🔮 占い・運勢'], tabsAria: ['本・漫画（ウェブトゥーン）', 'ゲーム', '占い・運勢'],
       startTitle: '📱 アプリの起動画面', startSub: 'ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。',
       optStore: ['📚 本・ウェブトゥーンを先に開く', '電子書籍・問題集・ウェブトゥーン・Webツール'], optPlay: ['🎮 ゲームを先に開く', '無料ゲーム100種の広場'], optFortune: ['🔮 占い・運勢を先に開く', '四柱・タロット・脳年齢・支援金'],
       openNow: '今すぐ開く →', setThis: 'これに設定', current: '✓ 現在の設定',
@@ -87,7 +87,7 @@
       guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
     de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
       tickets: '🎫 {N}', vip: '👑 VIP Unbegrenzt', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der App weitergeleitet …',
-      tabs: ['📚 Bücher·Webtoons', '🎮 Spiele', '🔮 Astrologie'], tabsAria: ['Bücher & Webtoons', 'Spiele', 'Astrologie'],
+      tabs: ['📚 Bücher·Comics', '🎮 Spiele', '🔮 Astrologie'], tabsAria: ['Bücher & Comics (Webtoons)', 'Spiele', 'Astrologie'],
       startTitle: '📱 Startbildschirm der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
       optStore: ['📚 Zuerst Bücher & Webtoons', 'E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools'], optPlay: ['🎮 Zuerst Spiele', 'Spielplatz mit 100 kostenlosen Spielen'], optFortune: ['🔮 Zuerst Astrologie', 'Geburtshoroskop, Tarot, Gehirnalter, Förderungen'],
       openNow: 'Jetzt öffnen →', setThis: 'So einstellen', current: '✓ Aktuell eingestellt',
@@ -134,19 +134,26 @@
     if (/^es/.test(v)) return 'es';
     return '';
   }
+  /* 2026-12-23 u1 — P0 언어 고정: 현재 URL 경로 언어(/ko/ …)가 항상 1순위, 다음 <html lang>.
+     ?lang= · localStorage(knplay_lang_v1) 는 경로에 언어가 없을 때만(루트) 참고한다.
+     → 상단 언어 버튼을 누르기 전에는 어디로 가도 다른 언어로 바뀌지 않는다. */
   function detectLang() {
-    var q = '';
-    try { q = normLang(new URLSearchParams(location.search).get('lang')); } catch (e) {}
-    if (q) return q;
     var p = path.replace(/^\/play(?=\/)/, '');
     var m = p.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
     if (m) return normLang(m[1]);
     var h = '';
     try { h = normLang(document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang')); } catch (e) {}
     if (h) return h;
+    var q = '';
+    try { q = normLang(new URLSearchParams(location.search).get('lang')); } catch (e) {}
+    if (q) return q;
+    var st = '';
+    try { st = normLang(localStorage.getItem('knplay_lang_v1')); } catch (e) {}
+    if (st) return st;
     return 'en';
   }
   var LANG = detectLang();
+  try { localStorage.setItem('knplay_lang_v1', LANG); } catch (e0) {}
   var T = L[LANG] || L.en;
   /* 2026-12-23 ui2 — 모바일 한 줄 헤더용 짧은 라벨(전체 라벨은 데스크톱·aria-label 에 유지) */
   var TS = {
@@ -764,14 +771,11 @@
         addBtn('', T.logout, { 'data-km-act': 'logout', 'data-mpf': 'logout' }, TSX.logout);
       }
     } else {
-      if (!IS_GAMEOK) {
-        /* korenart.kr: member.js 모달(이메일 로그인 / 무료 등록) */
-        addBtn('', T.login, { 'data-km-act': 'find', 'data-mpf': 'login' }, TSX.login);
-        addBtn('mpf-ubtn--signup', T.signup, { 'data-km-act': 'signup', 'data-mpf': 'signup' }, TSX.signup);
-      } else {
-        addLink('', T.login, memberHome() + '?open=find', { 'data-mpf': 'login' }, TSX.login);
-        addLink('mpf-ubtn--signup', T.signup, memberHome(), { 'data-mpf': 'signup' }, TSX.signup);
-      }
+      /* 2026-12-23 u1 — 로그인·무료등록은 페이지 이동 없이 제자리 팝업(앱 설정과 동일)으로 연다 — 3대 서비스 공통 */
+      var loginBtn = addBtn('', T.login, { 'data-mpf': 'login' }, TSX.login);
+      loginBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('login'); });
+      var signupBtn = addBtn('mpf-ubtn--signup', T.signup, { 'data-mpf': 'signup' }, TSX.signup);
+      signupBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('signup'); });
     }
     var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' }, TSX.start);
     sb.addEventListener('click', openStart);
@@ -787,6 +791,179 @@
       });
     }
   }
+  /* ══════════ 2026-12-23 u1 — 오렌지 미션 배너 + 로그인/무료등록 팝업 (3대 서비스 공통) ══════════ */
+  var MISSION = {
+    ko: { aria: '이메일 무료 등록', label: '이메일만 넣으면 무료 열람권 1장 즉시 지급', ph: 'you@example.com', btn: '무료 1권 받기 →', note: '누르면 무료 열람권 1장이 즉시 지급 · 개인정보처리방침 · 주 1회 뉴스레터 (언제든 해지)', ok: '✓ 등록 완료 — 무료 열람권 1장이 지급됐어요!', emailErr: '올바른 이메일 주소를 입력해 주세요.', err: '잠시 후 다시 시도해 주세요.' },
+    en: { aria: 'Free email sign-up', label: 'Enter your email — 1 free book credit added instantly', ph: 'you@example.com', btn: 'Get 1 free book →', note: 'By tapping “Get 1 free book”, 1 free book credit is added instantly · Privacy Policy · weekly newsletter (unsubscribe anytime)', ok: '✓ Signed up — 1 free book credit added!', emailErr: 'Please enter a valid email address.', err: 'Please try again in a moment.' },
+    ja: { aria: 'メールで無料登録', label: 'メールアドレスを入れるだけ — 無料閲覧券1枚をすぐ付与', ph: 'you@example.com', btn: '無料で1冊もらう →', note: '押すと無料閲覧券1枚がすぐ付与 · プライバシーポリシー · 週1回のニュースレター（いつでも配信停止）', ok: '✓ 登録完了 — 無料閲覧券1枚を付与しました！', emailErr: '正しいメールアドレスを入力してください。', err: 'しばらくしてからもう一度お試しください。' },
+    zh: { aria: '電子郵件免費註冊', label: '只要填寫電子郵件 — 免費閱覽券 1 張立即贈送', ph: 'you@example.com', btn: '免費拿 1 本 →', note: '按下即立即贈送免費閱覽券 1 張 · 隱私權政策 · 每週電子報（可隨時取消）', ok: '✓ 註冊完成 — 已贈送免費閱覽券 1 張！', emailErr: '請輸入正確的電子郵件地址。', err: '請稍後再試一次。' },
+    de: { aria: 'Newsletter', label: 'E-Mail eintragen — sofort 1 Gratis-Buch-Pass', ph: 'name@example.com', btn: '1 Gratis-Buch holen →', note: 'Mit dem Klick auf „1 Gratis-Buch holen“ wird sofort 1 Gratis-Buch-Pass gutgeschrieben · Datenschutzerklärung · wöchentlicher Newsletter', ok: '✓ Registriert — 1 Gratis-Buch-Pass gutgeschrieben!', emailErr: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', err: 'Bitte versuchen Sie es gleich noch einmal.' },
+    fr: { aria: 'Newsletter', label: 'Entrez votre e-mail — 1 Pass Livre offert tout de suite', ph: 'name@example.com', btn: 'Obtenir 1 livre gratuit →', note: 'En cliquant sur « Obtenir 1 livre gratuit », 1 Pass Livre est crédité immédiatement · Politique de confidentialité · lettre hebdomadaire', ok: '✓ Inscription réussie — 1 Pass Livre ajouté !', emailErr: 'Veuillez saisir une adresse e-mail valide.', err: 'Merci de réessayer dans un instant.' },
+    es: { aria: 'Newsletter', label: 'Escribe tu correo — 1 Pase de Libro gratis al instante', ph: 'name@example.com', btn: 'Conseguir 1 libro gratis →', note: 'Al pulsar « Conseguir 1 libro gratis » se suma 1 Pase de Libro al instante · Política de privacidad · boletín semanal', ok: '✓ Registro completado — ¡1 Pase de Libro añadido!', emailErr: 'Introduce una dirección de correo válida.', err: 'Inténtalo de nuevo en un momento.' }
+  };
+  var AUTH = {
+    ko: { loginT: '로그인', loginS: '가입한 이메일로 로그인 링크를 보내 드려요.', signupT: '무료 등록', signupS: '이메일만 넣으면 무료 열람권 1장이 즉시 지급됩니다.', email: '이메일', loginB: '로그인 링크 받기', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 메일함을 확인해 주세요 — 로그인 링크를 보냈어요.', sentSignup: '✓ 등록 완료 — 무료 열람권을 확인하려면 메일함의 링크를 눌러 주세요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '가입하면 개인정보 처리방침과 주 1회 뉴스레터 수신에 동의하는 것으로 봅니다 (언제든 해지).' },
+    en: { loginT: 'Log in', loginS: 'We will email you a login link.', signupT: 'Free sign-up', signupS: 'Enter your email and get 1 free book credit instantly.', email: 'Email', loginB: 'Send login link', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ Check your inbox — we sent a login link.', sentSignup: '✓ Done — tap the link in your inbox to see your free credit.', busy: 'Working…', need: 'Please enter your email address.', cons: 'By signing up you agree to the Privacy Policy and the weekly newsletter (unsubscribe anytime).' },
+    ja: { loginT: 'ログイン', loginS: '登録したメールアドレスにログインリンクをお送りします。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与します。', email: 'メールアドレス', loginB: 'ログインリンクを受け取る', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ メールボックスをご確認ください — ログインリンクを送りました。', sentSignup: '✓ 登録完了 — メール内のリンクから無料閲覧券を確認してください。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: '登録するとプライバシーポリシーと週1回のニュースレター配信に同意したものとみなします（いつでも停止可）。' },
+    zh: { loginT: '登入', loginS: '我們會寄送登入連結到您註冊的電子郵件。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張。', email: '電子郵件', loginB: '取得登入連結', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 請查看信箱 — 已寄出登入連結。', sentSignup: '✓ 註冊完成 — 請點擊信箱中的連結查看免費閱覽券。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '註冊即表示同意隱私權政策與每週電子報（可隨時取消）。' },
+    de: { loginT: 'Anmelden', loginS: 'Wir senden Ihnen einen Anmeldelink per E-Mail.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten.', email: 'E-Mail', loginB: 'Anmeldelink senden', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Prüfen Sie Ihr Postfach — wir haben einen Anmeldelink gesendet.', sentSignup: '✓ Fertig — klicken Sie auf den Link in Ihrer E-Mail für Ihren Gratis-Pass.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Mit der Anmeldung stimmen Sie der Datenschutzerklärung und dem wöchentlichen Newsletter zu (jederzeit kündbar).' },
+    fr: { loginT: 'Connexion', loginS: 'Nous vous envoyons un lien de connexion par e-mail.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement.', email: 'E-mail', loginB: 'Recevoir le lien de connexion', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Vérifiez votre boîte de réception — lien de connexion envoyé.', sentSignup: '✓ Terminé — cliquez sur le lien dans votre e-mail pour voir votre Pass Livre.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'En vous inscrivant, vous acceptez la Politique de confidentialité et la lettre hebdomadaire (résiliable à tout moment).' },
+    es: { loginT: 'Entrar', loginS: 'Te enviamos un enlace de acceso por correo.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante.', email: 'Correo', loginB: 'Recibir enlace de acceso', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ Revisa tu correo — te enviamos un enlace de acceso.', sentSignup: '✓ Listo — pulsa el enlace de tu correo para ver tu Pase de Libro.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Al registrarte aceptas la Política de privacidad y el boletín semanal (puedes cancelar cuando quieras).' }
+  };
+  var AUTH_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
+  function authT() { return AUTH[LANG] || AUTH.en; }
+  function missionT() { return MISSION[LANG] || MISSION.en; }
+
+  /* 오렌지 미션 배너 — Store 허브에는 정적으로 이미 있고, GAMEOK 허브·Fortune 에는 없으므로 같은 마크업을 주입 */
+  function injectMission() {
+    try {
+      if (PAGE !== 'hub' && PAGE !== 'fortune') return;   /* Store 허브는 HTML 에 있음 */
+      if (document.getElementById('km-hero-form')) return;
+      var hero = document.querySelector('header.hero');
+      if (!hero || !hero.parentNode) return;
+      var m = missionT();
+      var t = authT();
+      var sec = document.createElement('section');
+      sec.className = 'km-hero-form';
+      sec.id = 'km-hero-form';
+      sec.setAttribute('data-km-hero-form', '1');
+      sec.setAttribute('data-km-lang', LANG);
+      sec.setAttribute('aria-label', m.aria);
+      sec.innerHTML = '<div class="wrap">' +
+        '<form class="kmhf" id="km-hero-form-el" novalidate>' +
+        '<label class="kmhf__label" for="km-hero-email">' + m.label + '</label>' +
+        '<div class="kmhf__row">' +
+        '<input id="km-hero-email" class="kmhf__input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="' + m.ph + '" aria-label="' + m.email + '">' +
+        '<button type="submit" class="kmhf__btn" id="km-hero-submit">' + m.btn + '</button>' +
+        '</div>' +
+        '<p class="kmhf__note">' + m.note + '</p>' +
+        '<p class="kmhf__msg" id="km-hero-msg" data-km-msg="1" role="alert" aria-live="polite"></p>' +
+        '</form></div>';
+      hero.parentNode.insertBefore(sec, hero.nextSibling);
+      var form = sec.querySelector('form');
+      form.addEventListener('submit', function (ev) {
+        if (window.KorenartMember) return;   /* Store 의 member 스크립트가 처리 */
+        ev.preventDefault();
+        var inp = form.querySelector('input[type=email]');
+        var msg = form.querySelector('[data-km-msg]');
+        var btn = form.querySelector('button[type=submit]');
+        var email = ((inp && inp.value) || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = m.emailErr; } try { inp.focus(); } catch (e) {} return; }
+        if (btn) { btn.disabled = true; btn.textContent = t.busy; }
+        apiPost('signup', { email: email, lang: LANG, consent_newsletter: true, consent_privacy: true }).then(function (data) {
+          if (btn) { btn.disabled = false; btn.textContent = m.btn; }
+          if (data && data.token) { saveSession(data.token, data.member, email); }
+          if (msg) { msg.setAttribute('data-km-tone', 'ok'); msg.textContent = m.ok; }
+          try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
+          refresh();
+          try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
+          try { if (data && data.token) setTimeout(function () { try { location.reload(); } catch (e) {} }, 700); } catch (e) {}
+        }).catch(function (err) {
+          if (btn) { btn.disabled = false; btn.textContent = m.btn; }
+          if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.code === 'EMAIL_EXISTS') ? (t.sentSignup || m.err) : m.err; }
+        });
+      });
+    } catch (e) {}
+  }
+
+  function apiPost(action, payload) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+        fetch(AUTH_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow' })
+          .then(function (r) { return r.text(); })
+          .then(function (tx) {
+            var j = null; try { j = JSON.parse(tx); } catch (e) {}
+            if (j && j.ok === true) resolve(j.data || {});
+            else reject((j && j.error) || { code: 'SERVER_ERROR' });
+          }).catch(function () { reject({ code: 'NETWORK' }); });
+      } catch (e) { reject({ code: 'NETWORK' }); }
+    });
+  }
+  function saveSession(token, member, email) {
+    try { if (token) localStorage.setItem('korenart_member_token_v1', token); } catch (e) {}
+    try { if (member) localStorage.setItem('korenart_member_v1', JSON.stringify(member)); } catch (e) {}
+    try { if (email || (member && member.email)) localStorage.setItem('knplay_member_email_v1', email || member.email); } catch (e) {}
+  }
+
+  /* 로그인 / 무료등록 — 앱 설정과 같은 제자리 팝업 */
+  var AUTH_OV = null;
+  function closeAuth() {
+    try { if (AUTH_OV && AUTH_OV.parentNode) AUTH_OV.parentNode.removeChild(AUTH_OV); } catch (e) {}
+    AUTH_OV = null;
+    try { document.removeEventListener('keydown', authEsc, true); } catch (e) {}
+  }
+  function authEsc(ev) { if (ev.key === 'Escape') { try { ev.stopPropagation(); } catch (e) {} closeAuth(); } }
+  function openAuth(view) {
+    try {
+      closeAuth();
+      var t = authT();
+      var signup = view === 'signup';
+      var ov = document.createElement('div');
+      ov.id = 'mpf-auth-ov';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:99995;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+      var card = document.createElement('div');
+      card.style.cssText = 'position:relative;width:100%;max-width:380px;max-height:86vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:20px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.32);font-family:inherit;color:#10368B;box-sizing:border-box;';
+      card.innerHTML =
+        '<button type="button" data-mpf-auth="close" aria-label="' + t.close + '" style="position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:999px;background:#EEF3FB;color:#10368B;font-size:20px;font-weight:700;line-height:1;cursor:pointer;">×</button>' +
+        '<h2 style="margin:0 0 6px;font-size:20px;font-weight:800;color:#10368B;letter-spacing:-.01em;">' + (signup ? t.signupT : t.loginT) + '</h2>' +
+        '<p style="margin:0 0 14px;font-size:14px;font-weight:500;line-height:1.45;color:#475569;">' + (signup ? t.signupS : t.loginS) + '</p>' +
+        '<form id="mpf-auth-form" novalidate>' +
+        '<label for="mpf-auth-email" style="display:block;margin:0 0 5px;font-size:13px;font-weight:600;color:#10368B;">' + t.email + '</label>' +
+        '<input id="mpf-auth-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#1F2937;font:inherit;font-size:16px;">' +
+        (signup ? '<p style="margin:8px 0 0;font-size:11.5px;line-height:1.45;color:#64748B;font-weight:500;">' + t.cons + '</p>' : '') +
+        '<p id="mpf-auth-msg" role="alert" aria-live="polite" style="margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.4;min-height:18px;color:#B3261E;"></p>' +
+        '<button type="submit" id="mpf-auth-submit" style="margin-top:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#10368B;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer;">' + (signup ? t.signupB : t.loginB) + '</button>' +
+        '</form>';
+      ov.appendChild(card);
+      document.body.appendChild(ov);
+      AUTH_OV = ov;
+      document.addEventListener('keydown', authEsc, true);
+      ov.addEventListener('click', function (ev) { if (ev.target === ov) closeAuth(); });
+      card.querySelector('[data-mpf-auth="close"]').addEventListener('click', closeAuth);
+      var form = card.querySelector('#mpf-auth-form');
+      var inp = card.querySelector('#mpf-auth-email');
+      var msg = card.querySelector('#mpf-auth-msg');
+      var btn = card.querySelector('#mpf-auth-submit');
+      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var email = (inp.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#B3261E'; msg.textContent = t.need; try { inp.focus(); } catch (e) {} return; }
+        msg.style.color = '#475569'; msg.textContent = t.busy;
+        btn.disabled = true;
+        var action = signup ? 'signup' : 'request_magic_link';
+        var payload = { email: email, lang: LANG };
+        if (signup) { payload.consent_newsletter = true; payload.consent_privacy = true; }
+        apiPost(action, payload).then(function (data) {
+          btn.disabled = false;
+          if (data && data.token) {
+            saveSession(data.token, data.member, email);
+            msg.style.color = '#0E7A5F'; msg.textContent = t.sentSignup;
+            refresh();
+            try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
+            try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
+            try { var b = document.getElementById('km-hero-form'); if (b) b.style.display = 'none'; } catch (e) {}
+            setTimeout(function () { closeAuth(); try { location.reload(); } catch (e) {} }, 500);
+          } else {
+            msg.style.color = '#0E7A5F'; msg.textContent = (data && data.message) || (signup ? t.sentSignup : t.sentLogin);
+            try { var b2 = document.getElementById('km-hero-form'); if (signup && b2) b2.style.display = 'none'; } catch (e) {}
+            refresh();
+          }
+        }).catch(function (err) {
+          btn.disabled = false;
+          msg.style.color = '#B3261E';
+          var code = err && err.code;
+          if (code === 'EMAIL_EXISTS') msg.textContent = signup ? t.sentSignup : t.sentLogin;
+          else if (code === 'INVALID_EMAIL') msg.textContent = (missionT().emailErr || t.need);
+          else msg.textContent = (missionT().err || t.need);
+        });
+      });
+    } catch (e) {}
+  }
+
   function doLogout() {
     try {
       var tk = lsGet('korenart_member_token_v1');
@@ -822,7 +999,7 @@
       var LOGO_H = LOGO_KIND === 'ja' ? '185' : (LOGO_KIND === 'zh' ? '189' : '104');
       var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KORENART' });
       var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
-      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223r02', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223u1', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
       brand.appendChild(kpMark);
       brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
@@ -901,6 +1078,7 @@
       host.insertBefore(root, host.firstChild);
       try { syncActiveTabs(); } catch (e) {}
       renderUtil();
+      try { injectMission(); } catch (e) {}
 
       /* 로그인 상태·열람권 갱신 */
       document.addEventListener('km:member', function () { refresh(); });
@@ -913,7 +1091,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261223r02', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261223u1', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */
@@ -949,7 +1127,7 @@
 
   window.KORENART_MASTER_FRAME = {
     version: VERSION, lang: LANG, page: PAGE, active: ACTIVE, inApp: INAPP, standalone: STANDALONE,
-    openStart: openStart, closeStart: closeStart, getStartScreen: getStartScreen, curScreen: curScreen,
+    openStart: openStart, closeStart: closeStart, openAuth: openAuth, closeAuth: closeAuth, injectMission: injectMission, getStartScreen: getStartScreen, curScreen: curScreen,
     setStartScreen: setStartScreen, refresh: refresh,
     installIntentUrl: installIntentUrl, onInstallClick: onInstallClick, fitCardCats: fitCardCats
   };

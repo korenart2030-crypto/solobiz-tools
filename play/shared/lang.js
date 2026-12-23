@@ -76,7 +76,14 @@
     if (/Madrid/.test(tz)) return 'es';
     return 'en';
   }
+  /* 2026-12-23 u1 — 언어 고정: URL 경로 언어(/ko/ …) > <html lang> > ?lang= > 저장값 > 자동감지 */
   function resolve() {
+    var pn = String(location.pathname || '').replace(/\\/g, '/');
+    var mp = pn.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
+    if (mp) return { lang: normLang(mp[1]), source: 'path' };
+    var h = '';
+    try { h = normLang(document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang') || ''); } catch (e) {}
+    if (h) return { lang: h, source: 'html' };
     var p = normLang(getParam('lang'));
     if (p) return { lang: p, source: 'url' };
     var s = stored();
@@ -191,6 +198,11 @@
   };
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   ready(function () {
+    /* 경로 언어가 있으면 저장값을 그 언어로 덮어쓴다(옛 저장값이 다른 언어 페이지로 끌고 가지 못하게) */
+    try {
+      var r = resolve();
+      if (r && (r.source === 'path' || r.source === 'html') && r.lang) setManual(r.lang);
+    } catch (e) {}
     try { bindSwitchers(); } catch (e) {}
     try { initTopBtn(); } catch (e) {}
   });

@@ -8,22 +8,22 @@
        기존 korenart-* 캐시를 activate 에서 즉시 삭제한다.
    · 이미지·폰트·오디오 등 정적 미디어만 stale-while-revalidate(빠른 표시 + 백그라운드 갱신).
    · /play/ 의 gameok-pwa-* 캐시는 같은 오리진이지만 다른 스코프라 절대 건드리지 않는다. */
-var CACHE = 'korenart-pwa-v4-20261223r02';
+var CACHE = 'korenart-pwa-v5-20261223u1';
 var CORE = [
   '/manifest.ko.json', '/manifest.en.json', '/manifest.ja.json', '/manifest.zh.json',
   '/manifest.de.json', '/manifest.fr.json', '/manifest.es.json',
   '/assets/favicon.svg',
-  '/assets/css/kp-classic-theme.css?v=20261223r02',
-  '/store/assets/css/site.fix2.css?v=20261223r02',
-  '/store/assets/css/catnav.css?v=20261223r02',
-  '/store/assets/css/main-ui.css?v=20261223r02',
-  '/store/assets/css/master-frame.css?v=20261223r02',
-  '/store/assets/css/member.css?v=20261223r02',
-  '/store/assets/css/sub-modal.css?v=20261223r02',
-  '/store/assets/js/catnav.js?v=20261223r02',
-  '/store/assets/js/master-frame.mf5.js?v=20261223r02',
-  '/store/assets/js/ticket-loop.js?v=20261223r02',
-  '/store/assets/js/sub-modal.ub1.js?v=20261223r02',
+  '/assets/css/kp-classic-theme.css?v=20261223u1',
+  '/store/assets/css/site.fix2.css?v=20261223u1',
+  '/store/assets/css/catnav.css?v=20261223u1',
+  '/store/assets/css/main-ui.css?v=20261223u1',
+  '/store/assets/css/master-frame.css?v=20261223u1',
+  '/store/assets/css/member.css?v=20261223u1',
+  '/store/assets/css/sub-modal.css?v=20261223u1',
+  '/store/assets/js/catnav.js?v=20261223u1',
+  '/store/assets/js/master-frame.mf5.js?v=20261223u1',
+  '/store/assets/js/ticket-loop.js?v=20261223u1',
+  '/store/assets/js/sub-modal.ub1.js?v=20261223u1',
   '/__app-start-sync.html',
   '/assets/data/checkout-links.json',
   '/assets/data/single-products.json'
@@ -42,7 +42,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return /^korenart-/.test(k) && k !== CACHE; }).map(function (k) { return caches.delete(k).catch(function () {}); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k).catch(function () {}); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -53,7 +53,7 @@ self.addEventListener('message', function (e) {
     if (d === 'skipWaiting' || d === 'SKIP_WAITING' || (d && d.type === 'SKIP_WAITING')) self.skipWaiting();
     if (d === 'CLEAR_CACHES' || (d && d.type === 'CLEAR_CACHES')) {
       e.waitUntil(caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return /^korenart-/.test(k) && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+        return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
       }));
     }
   } catch (err) {}

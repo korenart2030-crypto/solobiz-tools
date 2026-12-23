@@ -15,9 +15,9 @@
   if (window.__KN_MY_SHORTCUTS__) return;
   window.__KN_MY_SHORTCUTS__ = true;
 
-  var KEY = 'kn_my_shortcuts_v1';
-  var PLAY_KEY = 'kn_recent_favs_v1';
-  var SESS_KEY = 'kn_my_shortcuts_sess_v1';
+  var KEY = '';
+  var PLAY_KEY = '';
+  var SESS_KEY = 'kn_my_shortcuts_sess_v2';
   var MAX = 4;            /* 1줄 최대 바로가기 수 */
   var MIN_VISITS = 2;     /* 2회 이상 방문(재방문)한 분에게만 */
   var MAX_ITEMS = 80;     /* 기억해 두는 항목 상한 */
@@ -40,15 +40,18 @@
   }
   function detectLang() {
     try {
+      /* 2026-12-23 u1 — 현재 URL 경로 언어가 항상 1순위 (언어 고정 원칙) */
+      var m0 = String(location.pathname || '').match(/\/store\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
+      if (m0) return m0[1];
       var d = document.documentElement || {};
       var l = normLang((d.getAttribute && (d.getAttribute('data-lang') || d.getAttribute('lang'))) || '');
       if (l) return l;
-      var m = String(location.pathname || '').match(/\/store\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
-      if (m) return m[1];
     } catch (e) {}
     return 'en';
   }
   var LANG = detectLang();
+  KEY = 'kn_my_shortcuts_v2_' + LANG;
+  PLAY_KEY = 'kn_recent_favs_v2_' + LANG;
 
   /* ---------- 현지어 문구 (7개국 100% 현지어 · 타국 언어 0) ---------- */
   var TITLE = {
@@ -128,6 +131,11 @@
         if (!/^(p|s):/.test(k)) continue;
         var e = src[k];
         if (!e || typeof e !== 'object') continue;
+        if (k.indexOf('p:') === 0) {
+          var pp = k.split(':');
+          if (pp[1] && pp[1] !== LANG) continue;    /* 다른 언어 책은 절대 섞지 않는다 */
+        }
+        if (e.lang && e.lang !== LANG) continue;
         var c = Math.max(0, Math.floor(Number(e.c) || 0));
         if (!c) continue;
         out.items[k] = {
@@ -428,6 +436,8 @@
       if (!own || !(own.c > 0)) continue;
       var it = itemFromKey(id, own);
       if (!it) continue;
+      if (it.kind !== 'svc' && it.lang && it.lang !== LANG) continue;
+      if (it.kind !== 'svc' && it.href && it.href.indexOf('/store/p/' + LANG + '/') !== 0) continue;
       map[id] = it;
     }
     /* 플레이 허브(같은 도메인)의 서비스·게임 클릭 기록을 읽기 전용으로 합산 */

@@ -25,16 +25,17 @@
     if (/^en/.test(v)) return 'en';
     return '';
   }
+  /* 2026-12-23 u1 — 언어 고정: URL 경로 언어가 항상 1순위, 다음 <html lang>. ?lang·저장값은 경로에 언어가 없을 때만. */
   function detectLang() {
+    var p = String(location.pathname || '');
+    var m = p.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
+    if (m) return normLang(m[1]);
+    try { var h = normLang(document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang')); if (h) return h; } catch (e2) {}
     try {
       var q = normLang(new URLSearchParams(location.search).get('lang'));
       if (q) return q;
     } catch (e) {}
     try { var st = localStorage.getItem('knplay_lang_v1'); if (normLang(st)) return normLang(st); } catch (e1) {}
-    var p = String(location.pathname || '');
-    var m = p.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
-    if (m) return normLang(m[1]);
-    try { var h = normLang(document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang')); if (h) return h; } catch (e2) {}
     return 'ko';
   }
   var LANG = detectLang();

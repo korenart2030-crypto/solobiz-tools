@@ -1,22 +1,21 @@
-/* KORENART PRESS · GAMEOK — 「내가 자주 찾는 것」 1줄 바로가기 (2026-12-23)
-   · 완전 익명: 이 브라우저의 localStorage(kn_recent_favs_v1)에만 기록한다.
-     외부 전송 · 쿠키 · 추적 픽셀 0. 서버로 아무것도 보내지 않는다.
-   · 기록: 허브 방문 횟수 + 게임 카드 클릭 + 서비스(책·웹툰 / 사주·운세 / 타로 / 두뇌 나이 / 지원금 / 쇼핑 / 커뮤니티) 클릭.
-   · 표시: 2회 이상 방문한 분에게만, 맨 위(고정 3탭 바로 아래)에 1줄 · 최대 4개(클릭 많은 순)로 띄운다.
-   · 처음 온 분 화면에는 아무것도 보이지 않는다. 기존 3탭 · 추천 · 찜 리스트는 건드리지 않는다. */
+/* KORENART PRESS · GAMEOK — 「내가 자주 찾는 것」 1줄 바로가기 (2026-12-23 u1)
+   · 완전 익명: 이 브라우저의 localStorage 에만 기록한다. 외부 전송 · 쿠키 · 추적 픽셀 0.
+   · 2026-12-23 u1 — Store(my-shortcuts.js) 와 100% 같은 모양·색·크기 (.ms 와 동일 CSS).
+     GAMEOK · Fortune · Store 3곳 모두 이 컴포넌트를 쓴다.
+   · 언어 격리: 저장 키가 언어별로 분리된다 (kn_recent_favs_v2_<ko|en|ja|zh|de|fr|es>).
+     다른 언어에서 기록한 항목은 절대 섞이지 않으며, 예전 섞인 키(kn_recent_favs_v1)는 버린다.
+   · 표시: 2회 이상 방문한 분에게만, 상단 3탭 바로 아래 1줄 · 최대 4개(클릭 많은 순). */
 (function () {
   'use strict';
   if (window.__KN_RECENT_FAVS__) return;
   window.__KN_RECENT_FAVS__ = true;
 
-  var KEY = 'kn_recent_favs_v1';
-  var MAX = 4;            /* 1줄에 보여 줄 최대 바로가기 수 */
-  var MIN_VISITS = 2;     /* 2회 이상 방문한 분에게만 */
-  var MAX_ITEMS = 80;     /* 기억해 두는 항목 상한 */
+  var MAX = 4;
+  var MIN_VISITS = 2;
+  var MAX_ITEMS = 80;
   var MOUNT_ID = 'recent-favs';
   var STYLE_ID = 'recent-favs-css';
 
-  /* ---------- 언어 ---------- */
   function normLang(v) {
     v = String(v || '').toLowerCase().replace('_', '-');
     if (/^ko|^kr/.test(v)) return 'ko';
@@ -30,16 +29,16 @@
   }
   function detectLang() {
     try {
+      var m0 = String(location.pathname || '').match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/);
+      if (m0) return m0[1];
       var d = document.documentElement || {};
       var l = normLang((d.getAttribute && (d.getAttribute('data-lang') || d.getAttribute('lang'))) || '');
       if (l) return l;
-      var m = String(location.pathname || '').match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
-      if (m) return m[1];
     } catch (e) {}
     return 'en';
   }
-
   var LANG = detectLang();
+  var KEY = 'kn_recent_favs_v2_' + LANG;
   var HOST = String(location.hostname || '').toLowerCase();
   var IS_GAMEOK = /(^|\.)gameok\.net$/.test(HOST);
   function isInApp() {
@@ -54,7 +53,6 @@
   }
   var INAPP = isInApp();
 
-  /* ---------- 현지어 문구 (7개국 · ko 외에는 Pickle 언급 0) ---------- */
   var TITLE = {
     ko: '⭐ 내가 자주 찾는 것',
     en: '⭐ My Frequent Picks',
@@ -65,37 +63,16 @@
     es: '⭐ Mis visitas frecuentes'
   };
   var SVC = {
-    books: {
-      ico: '📚',
-      t: { ko: '책·웹툰', en: 'Books·Webtoons', ja: '本・ウェブトゥーン', zh: '書籍·條漫', de: 'Bücher·Webtoons', fr: 'Livres·Webtoons', es: 'Libros·Webtoons' }
-    },
-    fortune: {
-      ico: '🔮',
-      t: { ko: '사주·운세', en: 'Astrology', ja: '占い・運勢', zh: '命理・運勢', de: 'Astrologie', fr: 'Thème astral', es: 'Astrología' }
-    },
-    tarot: {
-      ico: '🃏',
-      t: { ko: '타로·꿈해몽', en: 'Tarot·Dreams', ja: 'タロット・夢占い', zh: '塔羅·解夢', de: 'Tarot·Traumdeutung', fr: 'Tarot·Rêves', es: 'Tarot·Sueños' }
-    },
-    brain: {
-      ico: '🧠',
-      t: { ko: '두뇌 나이', en: 'Brain Age', ja: '脳年齢', zh: '腦年齡', de: 'Gehirnalter', fr: 'Âge cérébral', es: 'Edad cerebral' }
-    },
-    benefit: {
-      ico: '💰',
-      t: { ko: '숨은 지원금', en: 'Hidden Benefits', ja: '給付・還付金', zh: '隱藏補助金', de: 'Förderungen', fr: 'Aides cachées', es: 'Ayudas ocultas' }
-    },
-    shop: {
-      ico: '🛒',
-      t: { ko: '쇼핑', en: 'Shopping', ja: 'ショッピング', zh: '購物', de: 'Einkaufen', fr: 'Achats', es: 'Compras' }
-    },
-    community: {
-      ico: '💬',
-      t: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', zh: '社群', de: 'Community', fr: 'Communauté', es: 'Comunidad' }
-    }
+    books: { ico: '📚', t: { ko: '책·웹툰', en: 'Books·Webtoons', ja: '本・漫画', zh: '書籍·條漫', de: 'Bücher·Comics', fr: 'Livres·Webtoons', es: 'Libros·Webtoons' } },
+    game: { ico: '🎮', t: { ko: '게임', en: 'Games', ja: 'ゲーム', zh: '遊戲', de: 'Spiele', fr: 'Jeux', es: 'Juegos' } },
+    fortune: { ico: '🔮', t: { ko: '사주·운세', en: 'Astrology', ja: '占い・運勢', zh: '命理・運勢', de: 'Astrologie', fr: 'Thème astral', es: 'Astrología' } },
+    tarot: { ico: '🃏', t: { ko: '타로·꿈해몽', en: 'Tarot·Dreams', ja: 'タロット・夢占い', zh: '塔羅·解夢', de: 'Tarot·Traumdeutung', fr: 'Tarot·Rêves', es: 'Tarot·Sueños' } },
+    brain: { ico: '🧠', t: { ko: '두뇌 나이', en: 'Brain Age', ja: '脳年齢', zh: '腦年齡', de: 'Gehirnalter', fr: 'Âge cérébral', es: 'Edad cerebral' } },
+    benefit: { ico: '💰', t: { ko: '숨은 지원금', en: 'Hidden Benefits', ja: '給付・還付金', zh: '隱藏補助金', de: 'Förderungen', fr: 'Aides cachées', es: 'Ayudas ocultas' } },
+    shop: { ico: '🛒', t: { ko: '쇼핑', en: 'Shopping', ja: 'ショッピング', zh: '購物', de: 'Einkaufen', fr: 'Achats', es: 'Compras' } },
+    community: { ico: '💬', t: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', zh: '社群', de: 'Community', fr: 'Communauté', es: 'Comunidad' } }
   };
 
-  /* ---------- 바로가기 주소 (korenart.kr / gameok.net 모두에서 실제 페이지) ---------- */
   function kaUrl(path) {
     var u = (IS_GAMEOK ? 'https://korenart.kr' : '') + path;
     if (IS_GAMEOK && INAPP) u += '?app=1';
@@ -106,6 +83,7 @@
     if (svc === 'books') return kaUrl('/store/' + lg + '/');
     if (svc === 'shop') return kaUrl('/shop/' + lg + '/');
     if (svc === 'community') return kaUrl('/community/' + lg + '/');
+    if (svc === 'game') return IS_GAMEOK ? (INAPP ? 'https://korenart.kr/play/' + lg + '/?app=1' : '/' + lg + '/') : '/play/' + lg + '/';
     if (IS_GAMEOK) {
       if (INAPP) return 'https://korenart.kr/play/' + svc + '/' + lg + '/?app=1';
       return '/' + svc + '/' + lg + '/';
@@ -113,12 +91,11 @@
     return '/play/' + svc + '/' + lg + '/';
   }
 
-  /* ---------- 저장소 ---------- */
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
       var o = raw ? JSON.parse(raw) : null;
-      var out = { v: 1, visits: 0, items: {} };
+      var out = { v: 2, lang: LANG, visits: 0, items: {} };
       if (!o || typeof o !== 'object') return out;
       out.visits = Math.max(0, Math.floor(Number(o.visits) || 0));
       var src = (o.items && typeof o.items === 'object') ? o.items : {};
@@ -126,17 +103,17 @@
       for (var i = 0; i < ks.length; i++) {
         var e = src[ks[i]];
         if (!e || typeof e !== 'object') continue;
+        if (e.lang && e.lang !== LANG) continue;   /* 다른 언어 항목은 버린다 */
         var c = Math.max(0, Math.floor(Number(e.c) || 0));
         if (!c) continue;
         out.items[ks[i]] = {
-          c: c,
-          t: Number(e.t) || 0,
+          c: c, t: Number(e.t) || 0,
           n: typeof e.n === 'string' ? e.n.slice(0, 80) : '',
           i: typeof e.i === 'string' ? e.i.slice(0, 8) : ''
         };
       }
       return out;
-    } catch (e) { return { v: 1, visits: 0, items: {} }; }
+    } catch (e) { return { v: 2, lang: LANG, visits: 0, items: {} }; }
   }
   function save() {
     try {
@@ -147,6 +124,7 @@
         for (var i = 0; i < MAX_ITEMS; i++) keep[ks[i]] = STATE.items[ks[i]];
         STATE.items = keep;
       }
+      STATE.lang = LANG;
       localStorage.setItem(KEY, JSON.stringify(STATE));
     } catch (e) {}
   }
@@ -159,9 +137,9 @@
     e.t = Date.now();
     if (name) e.n = String(name).slice(0, 80);
     if (ico) e.i = String(ico).slice(0, 8);
+    e.lang = LANG;
   }
 
-  /* ---------- DOM 도우미 ---------- */
   function txt(el) { try { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; } catch (e) { return ''; } }
   function safeId(v) { v = String(v || ''); return /^[a-z0-9_-]{1,40}$/i.test(v) ? v : ''; }
   function cardOf(gameId) {
@@ -187,6 +165,9 @@
     }
     var m = h.match(/\/(store|shop|community|fortune|tarot|brain|benefit)\//);
     if (!m) return '';
+    /* 다른 언어 경로는 절대 기록/연결하지 않는다 */
+    var lm = h.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
+    if (lm && lm[1] !== LANG) return '';
     return m[1] === 'store' ? 'books' : m[1];
   }
   function upAttr(el, attr) {
@@ -204,7 +185,6 @@
     return null;
   }
 
-  /* ---------- 기록 ---------- */
   function recordGame(gameId, srcEl) {
     var id = safeId(gameId);
     if (!id) return;
@@ -213,9 +193,7 @@
     var ico = card ? txt(card.querySelector('.gcard__ico')) : '';
     if (!name && srcEl) name = txt(srcEl).replace(/^[^\w\u3131-\uD7A3\u4e00-\u9fff]+\s*/, '').slice(0, 40);
     bump('g:' + id, name, ico);
-    save();
-    render();
-    boostFrequent();
+    save(); render(); boostFrequent();
   }
   function recordQuiz(qid, srcEl) {
     var id = safeId(qid);
@@ -224,26 +202,22 @@
     var name = card ? txt(card.querySelector ? card.querySelector('.gcard__title') : null) : '';
     var ico = card ? txt(card.querySelector ? card.querySelector('.gcard__ico') : null) : '';
     bump('q:' + id, name, ico);
-    save();
-    render();
-    boostFrequent();
+    save(); render(); boostFrequent();
   }
   function recordSvc(svc) {
     var def = SVC[svc];
     if (!def) return;
     bump('s:' + svc, def.t[LANG] || def.t.en, def.ico);
-    save();
-    render();
+    save(); render();
   }
 
-  /* 모든 클릭을 캡처 단계에서 조용히 엿본다 (전파 막지 않음 · 다른 동작에 영향 0) */
   function onClickCapture(ev) {
     try {
       var t = ev.target;
       if (!t) return;
       if (t.nodeType !== 1) t = t.parentNode;
       if (!t || t.nodeType !== 1) return;
-      if (upId(t, MOUNT_ID)) return; /* 우리 바로가기 칩은 자체 처리 */
+      if (upId(t, MOUNT_ID)) return;
       var g = upAttr(t, 'data-game');
       if (g) { recordGame(g.getAttribute('data-game'), g); return; }
       var a = upAttr(t, 'data-ai-open');
@@ -258,22 +232,28 @@
     } catch (e) {}
   }
 
-  /* ---------- 화면 ---------- */
+  /* Store(my-shortcuts.js .ms) 와 100% 동일한 CSS — 색·테두리·라운드·패딩·글씨 크기·칩 모양 */
   var CSS = [
-    '.rfs{max-width:960px;margin:8px auto 0;padding:0 12px;box-sizing:border-box;font-family:inherit}',
+    '.rfs{max-width:1200px;margin:8px auto 0;padding:0 12px;box-sizing:border-box;font-family:inherit}',
     '.rfs[hidden]{display:none!important}',
     '.rfs *,.rfs *::before,.rfs *::after{box-sizing:border-box}',
-    '.rfs__box{background:var(--r4-panel,#FFF);border:2px solid var(--r4-line,#E2DCCD);border-left:6px solid var(--r4-gold2,#C3A05A);border-radius:14px;padding:7px 9px 9px;box-shadow:0 2px 4px rgba(16,50,43,.06)}',
+    '.rfs__box{background:#FFFFFF;border:1.5px solid #CBD5E1;border-left:5px solid #10368B;border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 8px rgba(15,23,42,.06)}',
     '.rfs__head{display:flex;align-items:center;gap:6px;min-width:0;margin:0 2px 6px}',
-    '.rfs__title{font-size:clamp(14px,3.8vw,16px);font-weight:900;color:var(--r4-ink,var(--ink,#1C2A24));letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.rfs__row{display:flex;flex-wrap:nowrap;gap:6px}',
-    '.rfs__chip{flex:1 1 0;max-width:calc((100% - 18px) / 4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:100%;min-height:52px;padding:6px 4px;margin:0;border:1.5px solid var(--r4-line2,#CBC4B2);border-radius:12px;background:var(--r4-soft,#FAF8F2);color:var(--r4-ink,#16232C)!important;text-decoration:none!important;font:inherit;font-weight:900;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent}',
-    '.rfs__chip:hover{border-color:var(--r4-gold2,#C3A05A);background:var(--r4-panel,#FFF)}',
+    '.rfs__title{font-size:clamp(14px,3.6vw,15.5px);font-weight:800;color:#10368B;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.rfs__row{display:flex;flex-wrap:nowrap;gap:8px}',
+    '.rfs__chip{flex:1 1 0;max-width:calc((100% - 24px) / 4);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 5px;margin:0;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#10368B!important;text-decoration:none!important;font:inherit;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}',
+    '.rfs__chip:hover{background:#FFFFFF;border-color:#10368B}',
     '.rfs__chip:active{transform:translateY(1px)}',
-    '.rfs__chip:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}',
-    '.rfs__ico{font-size:19px;line-height:1;flex:0 0 auto}',
-    '.rfs__t{font-size:clamp(11px,2.9vw,13px);font-weight:900;max-width:100%;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all;overflow-wrap:anywhere}',
-    '@media (max-width:360px){.rfs__row{gap:4px}.rfs__chip{max-width:calc((100% - 12px) / 4);min-height:48px;padding:5px 2px}.rfs__t{font-size:10.5px}}'
+    '.rfs__chip:focus-visible{outline:3px solid #10368B;outline-offset:2px}',
+    '.rfs__ico{font-size:20px;line-height:1;flex:0 0 auto}',
+    '.rfs__t{font-size:clamp(11px,2.9vw,13px);font-weight:800;max-width:100%;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all;overflow-wrap:anywhere;color:#10368B}',
+    '@media (min-width:720px){',
+    '.rfs{padding:0 16px;margin-top:10px}',
+    '.rfs__box{padding:9px 12px 11px}',
+    '.rfs__chip{flex-direction:row;gap:10px;min-height:58px;padding:8px 10px}',
+    '.rfs__t{text-align:left;font-size:13px}',
+    '}',
+    '@media (max-width:360px){.rfs__row{gap:5px}.rfs__chip{max-width:calc((100% - 15px) / 4);min-height:52px;padding:5px 3px;gap:2px}.rfs__t{font-size:10.5px}}'
   ].join('\n');
 
   function ensureCss() {
@@ -295,7 +275,7 @@
       el.className = 'rfs';
       el.setAttribute('data-recent-favs', '1');
       el.hidden = true;
-      var mpf = document.getElementById('mpf'); /* KORENART PRESS 고정 헤더(3탭 포함) 바로 아래 */
+      var mpf = document.getElementById('mpf');
       if (mpf && mpf.parentNode) { mpf.parentNode.insertBefore(el, mpf.nextSibling); return el; }
       var tabs = document.querySelector('nav.kptabs, .kptabs');
       if (tabs && tabs.parentNode) { tabs.parentNode.insertBefore(el, tabs.nextSibling); return el; }
@@ -398,9 +378,7 @@
           chip.setAttribute('data-rfs-item', (info.kind === 'game' ? 'g:' : 'q:') + info.id);
           chip.addEventListener('click', function () {
             bump((info.kind === 'game' ? 'g:' : 'q:') + info.id, info.title, info.ico);
-            save();
-            render();
-            openItem(info);
+            save(); render(); openItem(info);
           });
         }
         chip.setAttribute('title', info.title);
@@ -424,7 +402,6 @@
     } catch (e) {}
   }
 
-  /* 2026-12-23 §7 — 많이 한 게임을 먼저 (data-pop 재기록 → 기존 sortGrid 가 그대로 처리) */
   function boostFrequent() {
     try {
       var gc = {}, qc = {}, k;
@@ -437,7 +414,7 @@
         var c = cards[i], id = c.getAttribute('data-game');
         if (!c.getAttribute('data-pop0')) c.setAttribute('data-pop0', c.getAttribute('data-pop') || String(i));
         var n = gc[id] || 0, base = parseInt(c.getAttribute('data-pop0'), 10) || i;
-        c.setAttribute('data-pop', n > 0 ? String(-n) : String(base));   /* 누른 수가 클수록 음수 → 앞으로 */
+        c.setAttribute('data-pop', n > 0 ? String(-n) : String(base));
       }
       var qs = document.querySelectorAll('#hub-quiz-grid .gcard[data-quiz]');
       for (var j = 0; j < qs.length; j++) {
@@ -447,11 +424,9 @@
         q.setAttribute('data-pop', qn > 0 ? String(-qn) : String(qb));
       }
       if (typeof window.__kpHubApply === 'function') window.__kpHubApply();
-      /* data-pop 이 data-pop0 에서 다시 씌워지므로, sortGrid 재실행은 __kpHubApply 가 처리 */
     } catch (e) {}
   }
 
-  /* ---------- 시작 ---------- */
   function boot() {
     try {
       ensureCss();
