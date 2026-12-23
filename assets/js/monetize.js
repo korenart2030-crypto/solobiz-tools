@@ -702,7 +702,9 @@
     ".mz-rb__status{margin:0 0 9px;padding:8px 10px;border-radius:11px;font-size:13.2px;font-weight:900;line-height:1.4;word-break:keep-all}",
     ".mz-rb__status.is-ready{background:#E6F6EF;border:1.5px solid #0E7C66;color:#0B4A3E}",
     ".mz-rb__status.is-wait{background:#FFF4DD;border:1.5px solid #D79A4E;color:#7A3E05}",
-    "@media (max-width:400px){#mz-rewardbreak .mz-rb__card{padding:13px 11px 11px}.mz-rb__title{font-size:18px}.mz-rb__list li{font-size:13.4px;padding:6px 9px}.mz-rb__close{font-size:14.5px;padding:12px 10px}}"
+    "@media (max-width:400px){#mz-rewardbreak .mz-rb__card{padding:13px 11px 11px}.mz-rb__title{font-size:18px}.mz-rb__list li{font-size:13.4px;padding:6px 9px}.mz-rb__close{font-size:14.5px;padding:12px 10px}}",
+    /* 2026-12-23 — 목차(TOC) 무료·유료 경계 🔒 잠금 배지 (미구매·비구독 시 표시 → 해제 시 자동 제거) */
+    "a.mz-toc-locked::after{content:\"🔒\";display:inline-block;flex:none;margin-left:.42em;line-height:1;font-size:.95em;font-style:normal;vertical-align:-.05em;text-decoration:none;white-space:nowrap}"
   ].join("");
   function injectCss() {
     if (document.getElementById("mz-css")) return;
@@ -2731,6 +2733,7 @@
     GATE.unlocked = true;
     closeGate();
     [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
+    clearTocLocks();   /* 2026-12-23 — 해제 즉시 목차 🔒 제거 */
     [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
     if (paid === true) {
       /* 무료 미리보기 구간 광고는 유료 완독 시에만 제거 — 광고 없는 유료 리더 */
@@ -2982,12 +2985,57 @@
     return null;
   }
 
+  /* ───────── 2026-12-23 — 목차(TOC) 무료·유료 경계 🔒 잠금 표시 ─────────
+     · 무료 미리보기(일반 30% · 100화면+ 전문서 20% · 웹툰 40%) 밖의 잠긴 화면을 가리키는
+       목차 항목에만 🔒 배지를 붙인다. (미구매·비구독 상태에서만)
+     · 구매 코드(?unlock=·?vip=1)·회원 열람권·피클 열람권·무광고 구독으로 해제되면
+       clearTocLocks() 가 즉시 전부 지운다. */
+  var TOC_LOCK_TXT = {
+    ko: "잠금 — 무료 미리보기 이후",
+    en: "Locked — after the free preview",
+    ja: "ロック — 無料プレビューの先",
+    zh: "鎖定 — 免費預覽之後",
+    de: "Gesperrt — nach der kostenlosen Vorschau",
+    fr: "Verrouillé — après l’aperçu gratuit",
+    es: "Bloqueado — después de la vista previa gratuita"
+  };
+  function tocLockTitle() { return TOC_LOCK_TXT[C.lang] || TOC_LOCK_TXT.ko; }
+  function clearTocLocks() {
+    if (!document.querySelectorAll) return;
+    [].slice.call(document.querySelectorAll("a.mz-toc-locked")).forEach(function (a) {
+      a.classList.remove("mz-toc-locked");
+      a.removeAttribute("data-mz-toc-lock");
+      if (a.getAttribute("data-mz-toc-titled") === "1") {
+        a.removeAttribute("title");
+        a.removeAttribute("data-mz-toc-titled");
+      }
+    });
+  }
+  function applyTocLocks(units, limit) {
+    clearTocLocks();
+    if (GATE.unlocked || !units || !limit || limit >= units.length) return;
+    var idIndex = {};
+    for (var i = 0; i < units.length; i++) { if (units[i].id) idIndex[units[i].id] = i; }
+    var links = [].slice.call(document.querySelectorAll('#toc a[href^="#"], .tocpage a[href^="#"]'));
+    var title = tocLockTitle();
+    for (var k = 0; k < links.length; k++) {
+      var a = links[k];
+      var tid = (a.getAttribute("href") || "").slice(1);
+      var ui = idIndex[tid];
+      if (ui == null || ui < limit) continue;
+      a.classList.add("mz-toc-locked");
+      a.setAttribute("data-mz-toc-lock", "1");
+      if (!a.getAttribute("title")) { a.setAttribute("title", title); a.setAttribute("data-mz-toc-titled", "1"); }
+    }
+  }
+
   /* activeClass 기반 (section.sec / section.page) */
   function setupToggle(U) {
     var units = U.units, cls = U.activeClass, total = units.length;
     var limit = previewLimit(total);
     GATE.total = total; GATE.limit = limit;
     for (var i = limit; i < total; i++) units[i].classList.add("mz-off");
+    applyTocLocks(units, limit);   /* 2026-12-23 — 잠금 화면 이후 목차 항목에 🔒 */
 
     function activeIndex() {
       for (var k = 0; k < total; k++) if (units[k].classList.contains(cls)) return k;
@@ -3768,6 +3816,7 @@
         }
       } catch (e) {}
       GATE.unlocked = true;
+      clearTocLocks();   /* 2026-12-23 — 피클 열람권으로 이미 열린 책은 목차 🔒 없음 */
       [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
       [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
       try { mountWebtoonRestAds(); } catch (e) {}

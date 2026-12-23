@@ -1324,3 +1324,15 @@ html body .mz-invitebar button.mz-invitebar__cta:active,
 html body .mz-invitebar button.mz-invitebar__cta:focus {
   background: #FFF1E6 !important; color: #9A3412 !important; border-color: #FFFFFF !important;
 }
+
+/* ── 2026-12-23 — 웹 리더 화면 번호 단위 통일 (541권 · 7개국) ──────────────────
+   상단 .ptitle .p2 가 '39 / 40' 처럼 숫자만 보여 종이책 쪽수('쪽')로 오해받던 문제.
+   html[lang] 에 맞는 '화면' 단위를 뒤에 붙여 '39 / 40 화면' 으로 읽히게 한다.
+   (인쇄 쪽수는 종이책에서 '쪽', 웹 리더는 '화면' — 절대 규칙) */
+html[lang^="ko"] .ptitle .p2::after { content: " 화면"; }
+html[lang^="en"] .ptitle .p2::after { content: " screens"; }
+html[lang^="ja"] .ptitle .p2::after { content: " 画面"; }
+html[lang^="zh"] .ptitle .p2::after { content: " 畫面"; }
+html[lang^="de"] .ptitle .p2::after { content: " Bildschirme"; }
+html[lang^="fr"] .ptitle .p2::after { content: " écrans"; }
+html[lang^="es"] .ptitle .p2::after { content: " pantallas"; }
