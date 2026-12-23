@@ -2829,7 +2829,15 @@
       '<div class="mz-progress__now"></div>';
     bar.querySelector(".mz-progress__pre").textContent = fill(tx.pre);
     bar.querySelector(".mz-progress__open").textContent = tx.open;
-    bar.querySelector(".mz-progress__open").addEventListener("click", function () { openGate(); });
+    bar.querySelector(".mz-progress__open").addEventListener("click", function (ev) {
+      /* 2026-12-23 — 상단 '앞 40% 무료 · 나머지 60%는 광고 없이 열기 →' → 통일 3단 구매·구독 팝업(sub-modal) 먼저 */
+      try {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        var ksm = window.KORENART_SUB_MODAL;
+        if (ksm && typeof ksm.openBuy === "function") { ksm.openBuy({ lang: shareLang() }); return; }
+      } catch (eKS) {}
+      openGate();
+    });
     bar.querySelector(".mz-progress__lock").style.left = Math.min(99, Math.max(1, pct)) + "%";
 
     /* 2026-12-20 — 평범한 <header> / body > .top 상단 바 리더에서도 진행 바가 헤더(인쇄 버튼 포함)를 가리지 않게 바로 아래에 붙인다 */

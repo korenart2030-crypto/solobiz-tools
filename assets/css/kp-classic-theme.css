@@ -1277,3 +1277,50 @@ html body header.top .ux-tlogo__tx {
 @media (max-width: 430px) {
   html body header.top .ux-tlogo__tx { font-size: 14.5px !important; }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 u20 — 웹툰·동화·만화 리더(67종) 픽셀 결함 6종 수정
+   · 옛 초록-금색 KRN 정사각 로고(.brand .logo) 숨김 (KORENART 1단어 헤더)
+   · 공유 버튼(mz-share) 흰 배경 위에서 글씨 안 보이던 것 → 진한 슬레이트/남색 + 외곽선
+   · 하단 고정 바(.bottom) 대비 보강 + 본문·푸터에 하단 여백(고정 바 겹침 0)
+   · 우측 하단 ↑(.mz-top) 버튼이 하단 바와 겹치지 않게 위로
+   · 하단 이동 버튼 비활성 상태도 읽히게 opacity 상향
+   ══════════════════════════════════════════════════════════════════════════ */
+html body header.top .brand .logo { display: none !important; }
+
+/* 공유 버튼 — 흰 바탕·진한 글씨·뚜렷한 테두리 (카카오/라인/스카이블루 제외) */
+html body .mz-share__btn { background: #FFFFFF !important; color: #1E293B !important; border: 1.5px solid #94A3B8 !important; }
+html body .mz-share__btn:hover,
+html body .mz-share__btn:active,
+html body .mz-share__btn:focus,
+html body .mz-share__btn:focus-visible { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .mz-share__btn--kakao { background: #FEE500 !important; color: #1B1B1B !important; border-color: #E6CF00 !important; }
+html body .mz-share__btn--line { background: #06C755 !important; color: #FFFFFF !important; border-color: #05A948 !important; }
+
+/* 하단 고정 바 — 본문·푸터가 바에 가리지 않도록 하단 여백 + 대비 보강 */
+html body:has(> .bottom) { padding-bottom: 60px !important; }
+html body:has(> .bottom) #scroll { padding-bottom: 96px !important; }
+html body:has(> .bottom) footer { padding-bottom: 110px !important; }
+html body .bottom { background: rgba(7, 11, 18, .97) !important; border-top: 1px solid #334155 !important; }
+html body .bottom .navbtn { color: #FFFFFF !important; border-color: #475569 !important; background: #1E293B !important; }
+html body .bottom .navbtn:disabled { opacity: .55 !important; }
+html body .bottom .cnt { color: #CBD5E1 !important; font-weight: 600 !important; }
+html body:has(> .bottom) .mz-top { bottom: 64px !important; }
+
+/* Pickle AI / Global AI 주황 미션 카드 흰 CTA — hover/active/focus 에서도 흰 바탕에 주황 글씨 유지 (흰 글씨 소실 방지) */
+html body .mz-pickle a.mz-pickle__cta:hover,
+html body .mz-pickle a.mz-pickle__cta:active,
+html body .mz-pickle a.mz-pickle__cta:focus,
+html body .mz-pickle a.mz-pickle__cta:focus-visible,
+html body .mz-pickle__cta:hover,
+html body .mz-pickle__cta:active,
+html body .mz-pickle__cta:focus,
+html body .mz-invitebar__cta:hover,
+html body .mz-invitebar__cta:active,
+html body .mz-invitebar__cta:focus,
+html body .mz-invitebar button.mz-invitebar__cta:hover,
+html body .mz-invitebar button.mz-invitebar__cta:active,
+html body .mz-invitebar button.mz-invitebar__cta:focus {
+  background: #FFF1E6 !important; color: #9A3412 !important; border-color: #FFFFFF !important;
+}
