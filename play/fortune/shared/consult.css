@@ -68,7 +68,7 @@ body.c-page *{box-sizing:border-box;}
 .c-lib-view{border:none;border-radius:9px;background:var(--c-navy);color:#FFF8E7;font-weight:900;font-size:13px;padding:6px 12px;cursor:pointer;}
 
 /* 채팅 */
-.c-chat{background:var(--c-card);border:1.5px solid var(--c-line);border-radius:18px;box-shadow:var(--c-shadow);padding:10px 10px 12px;margin:0 0 14px;}
+.c-chat{background:var(--c-card);border:1.5px solid var(--c-line);border-radius:18px;box-shadow:var(--c-shadow);padding:10px 8px 12px;margin:0 0 14px;}
 .c-chat__head{display:flex;flex-direction:column;gap:4px;padding:2px 2px 8px;border-bottom:1px solid var(--c-line);}
 .c-chat__tags{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
 .c-topic{background:var(--c-navy);color:#FFF8E7;border-radius:999px;padding:3px 10px;font-weight:900;font-size:12.5px;}
@@ -79,11 +79,11 @@ body.c-page *{box-sizing:border-box;}
 .c-printbtn,.c-newbtn{border:1.5px solid var(--c-line);background:#fff;border-radius:9px;font-weight:800;font-size:12px;padding:5px 9px;cursor:pointer;color:var(--c-ink2);}
 .c-printbtn{border-color:#9DB2D8;color:var(--c-navy);}
 
-.c-msgs{display:flex;flex-direction:column;gap:10px;padding:10px 2px 6px;}
+.c-msgs{display:flex;flex-direction:column;gap:10px;padding:10px 0 6px;}
 .c-msg{display:flex;flex-direction:column;max-width:100%;}
 .c-who{font-size:11.5px;font-weight:800;color:var(--c-muted);margin:0 4px 3px;}
-.c-bubble{border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
-.c-msg--ai .c-bubble{background:#F2F6FF;border:1px solid #D4E0F7;align-self:flex-start;}
+.c-bubble{border-radius:14px;padding:10px 10px;font-size:15px;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere;}
+.c-msg--ai .c-bubble{background:#F2F6FF;border:1px solid #D4E0F7;align-self:stretch;width:100%;}
 .c-msg--user{align-items:flex-end;}
 .c-msg--user .c-who{margin-right:4px;}
 .c-msg--user .c-bubble{background:var(--c-navy);color:#FFF8E7;align-self:flex-end;max-width:92%;border-bottom-right-radius:4px;}
@@ -95,17 +95,17 @@ body.c-page *{box-sizing:border-box;}
 
 /* SVG 차트 + 요약표 */
 .c-charts{display:grid;gap:8px;margin-top:10px;}
-.c-chart{background:#fff;border:1.5px solid var(--c-line);border-radius:12px;padding:8px 8px 6px;}
-.c-chart__t{display:block;font-size:13.5px;font-weight:900;color:var(--c-navy);margin-bottom:2px;}
-.c-svg{width:100%;height:auto;display:block;overflow:visible;}
-.c-svg__lbl{font-size:11.5px;font-weight:800;fill:#2B3A43;}
-.c-svg__val{font-size:12.5px;font-weight:900;fill:#10368B;}
-.c-svg__track{fill:#E9E4D6;}
+.c-chart{background:#fff;border:1.5px solid var(--c-line);border-radius:12px;padding:6px 6px 5px;}
+.c-chart__t{display:block;font-size:14px;font-weight:900;color:var(--c-navy);margin:0 0 2px 2px;}
+.c-svg{width:100%;max-width:560px;height:auto;display:block;overflow:visible;}
+.c-svg__lbl{font-size:13.5px;font-weight:800;fill:#1E2C35;}
+.c-svg__val{font-size:14px;font-weight:900;fill:#10368B;}
+.c-svg__track{fill:#E6E1D2;}
 .c-svg__bar{fill:#2E66C8;}
-.c-svg__axis{stroke:#C9C2B0;stroke-width:1.5;}
-.c-svg__line{fill:none;stroke:#B8822C;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
-.c-svg__dot{fill:#B8822C;stroke:#fff;stroke-width:1.5;}
-.c-acttable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+.c-svg__axis{stroke:#B9B2A0;stroke-width:1.5;}
+.c-svg__line{fill:none;stroke:#B8822C;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;}
+.c-svg__dot{fill:#B8822C;stroke:#fff;stroke-width:1.6;}
+.c-acttable{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
 .c-acttable th,.c-acttable td{border-bottom:1px solid var(--c-line);padding:6px 5px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere;}
 .c-acttable th{font-size:11.5px;color:var(--c-muted);font-weight:800;background:#FBF8EF;}
 .c-acttable th:first-child,.c-acttable td:first-child{width:26%;font-weight:900;color:var(--c-navy);}
@@ -171,7 +171,8 @@ body.c-page *{box-sizing:border-box;}
   #consultPrint .p-foot small{font-size:8pt;color:#666;}
 }
 @media (max-width:400px){
-  #consultApp{padding:8px 8px 32px;}
+  #consultApp{padding:8px 6px 32px;}
   .c-table th{width:34%;font-size:13px;}
   .c-table td{font-size:14.5px;}
+  .c-inputmeta{padding:4px 2px 0;}
 }

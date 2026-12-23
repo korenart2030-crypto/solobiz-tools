@@ -236,32 +236,40 @@
     return h;
   }
 
+  function truncLabel(s, maxLatin, maxCjk) {
+    var isCjk = (LANG === 'ko' || LANG === 'ja' || LANG === 'zh');
+    var n = isCjk ? maxCjk : maxLatin;
+    s = String(s === undefined || s === null ? '' : s);
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
   function chartHtml(chart) {
     if (!chart) return '';
     var h = '';
     var scores = chart.scores || [], tl = chart.timeline || [], acts = chart.actions || [];
     if (scores.length) {
-      var rowH = 44, W = 340, top = 6;
+      /* 390px 모바일 실측 비율 ≈ 1:1 (viewBox 310 · 글자 13.5~14px → 실제 14px+) */
+      var rowH = 46, W = 310, top = 4;
       var H = top + scores.length * rowH + 4;
       h += '<div class="c-chart c-chart--scores" data-chart="scores"><b class="c-chart__t">' + esc(D.chartScoresTitle || '') + '</b>';
       h += '<svg class="c-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(D.chartScoresTitle || '') + '">';
       for (var i = 0; i < scores.length; i++) {
         var y = top + i * rowH, v = Math.max(0, Math.min(100, Math.round(Number(scores[i].value) || 0)));
-        var bw = Math.max(4, Math.round(190 * v / 100));
-        h += '<text x="0" y="' + (y + 25) + '" class="c-svg__lbl">' + esc(String(scores[i].label || '').slice(0, 14)) + '</text>';
-        h += '<rect x="118" y="' + (y + 12) + '" width="190" height="18" rx="9" class="c-svg__track"></rect>';
-        h += '<rect x="118" y="' + (y + 12) + '" width="' + bw + '" height="18" rx="9" class="c-svg__bar"></rect>';
-        h += '<text x="' + (W - 2) + '" y="' + (y + 26) + '" text-anchor="end" class="c-svg__val">' + v + '</text>';
+        var bw = Math.max(6, Math.round(178 * v / 100));
+        h += '<text x="0" y="' + (y + 27) + '" class="c-svg__lbl">' + esc(truncLabel(scores[i].label, 17, 7)) + '</text>';
+        h += '<rect x="102" y="' + (y + 11) + '" width="178" height="20" rx="10" class="c-svg__track"></rect>';
+        h += '<rect x="102" y="' + (y + 11) + '" width="' + bw + '" height="20" rx="10" class="c-svg__bar"></rect>';
+        h += '<text x="308" y="' + (y + 27) + '" text-anchor="end" class="c-svg__val">' + v + '</text>';
       }
       h += '</svg></div>';
     }
     if (tl.length) {
-      var W2 = 340, H2 = 168, padL = 26, padR = 26, topY = 34, baseY = 128, n = tl.length;
-      var xs = [], pts = [];
+      var W2 = 310, H2 = 172, padL = 30, padR = 30, topY = 36, baseY = 128, n = tl.length;
+      var pts = [];
       for (var j = 0; j < n; j++) {
         var x = n === 1 ? W2 / 2 : padL + (W2 - padL - padR) * j / (n - 1);
         var vv = Math.max(0, Math.min(100, Math.round(Number(tl[j].value) || 0)));
-        xs.push(x); pts.push([x, topY + (baseY - topY) * (1 - vv / 100), vv]);
+        pts.push([x, topY + (baseY - topY) * (1 - vv / 100), vv]);
       }
       var poly = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
       h += '<div class="c-chart c-chart--timeline" data-chart="timeline"><b class="c-chart__t">' + esc(D.chartTimelineTitle || '') + '</b>';
@@ -269,9 +277,9 @@
       h += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W2 - padR) + '" y2="' + baseY + '" class="c-svg__axis"></line>';
       if (pts.length > 1) h += '<polyline points="' + poly + '" class="c-svg__line"></polyline>';
       for (var k = 0; k < pts.length; k++) {
-        h += '<circle cx="' + pts[k][0].toFixed(1) + '" cy="' + pts[k][1].toFixed(1) + '" r="5" class="c-svg__dot"></circle>';
-        h += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (pts[k][1] - 10).toFixed(1) + '" text-anchor="middle" class="c-svg__val">' + pts[k][2] + '</text>';
-        h += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (baseY + 20) + '" text-anchor="middle" class="c-svg__lbl">' + esc(String(tl[k].label || '').slice(0, 12)) + '</text>';
+        h += '<circle cx="' + pts[k][0].toFixed(1) + '" cy="' + pts[k][1].toFixed(1) + '" r="5.5" class="c-svg__dot"></circle>';
+        h += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (pts[k][1] - 11).toFixed(1) + '" text-anchor="middle" class="c-svg__val">' + pts[k][2] + '</text>';
+        h += '<text x="' + pts[k][0].toFixed(1) + '" y="' + (baseY + 22) + '" text-anchor="middle" class="c-svg__lbl">' + esc(truncLabel(tl[k].label, 13, 5)) + '</text>';
       }
       h += '</svg></div>';
     }
