@@ -7,10 +7,14 @@
 <title>무료 112종 — 무료 모의고사 · 세금·환급액 계산기 · 로그인 없이 바로해보기 | KORENART PRESS</title>
 <meta name="description" content="무료 모의고사 32종 · 세금·환급액 계산기 · 생활 할인·대출 이자 계산기 · 명작 동화 · 로그인 없이 바로해보기. 산업안전기사·전기기사·컴퓨터활용능력·한능검·SQLD·TOPIK·JLPT 등 자격증 무료 모의고사와 AI 프롬프트, 혈당·수면 7일 리셋까지 — 무료 체험판 112종을 회원가입·결제 없이 폰·PC에서 바로 받아 보세요.">
 <link rel="canonical" href="https://korenart.kr/store/free/">
-<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/free/?lang=ko">
-<link rel="alternate" hreflang="en" href="https://korenart.kr/store/free/?lang=en">
-<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/free/?lang=ja">
-<link rel="alternate" hreflang="zh" href="https://korenart.kr/store/free/?lang=zh">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/free/">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/en/free/">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/ja/free/">
+<link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/zh/free/">
+<link rel="alternate" hreflang="de" href="https://korenart.kr/store/de/free/">
+<link rel="alternate" hreflang="fr" href="https://korenart.kr/store/fr/free/">
+<link rel="alternate" hreflang="es" href="https://korenart.kr/store/es/free/">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/free/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="무료 112종 — 무료 모의고사 · 세금·환급액 계산기 · 로그인 없이 바로해보기">
 <meta property="og:description" content="무료 모의고사 · 세금·환급액 계산기 · 로그인 없이 바로해보기 — 0원, 회원가입 없이.">
@@ -116,11 +120,14 @@ section.partner h2,section.partner p,section.partner .pb,section.partner .pc{wor
     </p>
   </header>
 
-  <nav class="langtabs" id="langtabs" aria-label="언어별 무료 체험판 / Free trials by language">
-    <a class="lt" href="?lang=ko" data-lang="ko">한국어</a>
-    <a class="lt" href="?lang=en" data-lang="en">English</a>
-    <a class="lt" href="?lang=ja" data-lang="ja">日本語</a>
-    <a class="lt" href="?lang=zh" data-lang="zh">中文</a>
+  <nav class="langtabs" id="langtabs" aria-label="언어별 무료 페이지 / Free pages by language">
+    <a class="lt" href="../free/" data-lang="ko" aria-current="true">한국어</a>
+    <a class="lt" href="../en/free/" data-lang="en">English</a>
+    <a class="lt" href="../ja/free/" data-lang="ja">日本語</a>
+    <a class="lt" href="../zh/free/" data-lang="zh">中文</a>
+    <a class="lt" href="../de/free/" data-lang="de">Deutsch</a>
+    <a class="lt" href="../fr/free/" data-lang="fr">Français</a>
+    <a class="lt" href="../es/free/" data-lang="es">Español</a>
   </nav>
   <p class="langnote" id="langnote"></p>
 
@@ -420,40 +427,21 @@ section.partner h2,section.partner p,section.partner .pb,section.partner .pc{wor
 </div>
 <script>
 (function(){
-  var MAP={kr:'ko',ko:'ko',en:'en',jp:'ja',ja:'ja',cn:'zh',zh:'zh'};
-  var NOTE={
-    ko:'한국어 체험판만 보고 있습니다. 다른 언어는 위 탭에서 고르세요.',
-    en:'Showing English free kits only — switch language above.',
-    ja:'日本語の無料お試しだけを表示しています。言語は上のタブで切り替えられます。',
-    zh:'當前只顯示中文免費試讀，可在上方切換語言。'
-  };
-  function current(){
-    var q=new URLSearchParams(location.search).get('lang');
-    return MAP[(q||'').toLowerCase()]||'ko';
-  }
-  function apply(){
-    var lang=current();
-    document.querySelectorAll('#langtabs .lt').forEach(function(a){
-      a.setAttribute('aria-current', a.getAttribute('data-lang')===lang ? 'true':'false');
-    });
-    document.querySelectorAll('article.card[data-lang], .mobilenote p[data-lang]').forEach(function(card){
-      var langs=(card.getAttribute('data-lang')||'').split(/\s+/);
-      var on=langs.indexOf(lang)>-1;
-      card.hidden=!on;
-      card.style.display=on?'':'none';
-    });
-    var n=document.getElementById('langnote');
-    if(n) n.textContent=NOTE[lang]||'';
-    document.documentElement.setAttribute('lang', lang==='zh'?'zh-Hant':lang);
-  }
-  apply();
-  document.querySelectorAll('#langtabs .lt').forEach(function(a){
-    a.addEventListener('click',function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey) return;
-      e.preventDefault();
-      history.replaceState(null,'','?lang='+a.getAttribute('data-lang'));
-      apply();
-    });
+  /* 2026-12-23 규칙 #28 — 비한국어 링크는 각 언어 전용 /store/{lang}/free/ 페이지로 보낸다.
+     옛 ?lang=en|ja|zh(de|fr|es) 주소로 들어오면 새 페이지로 즉시 이동. 이 문서는 한국어 전용(html lang=ko). */
+  var REDIRECT={en:'/store/en/free/',ja:'/store/ja/free/',zh:'/store/zh/free/',de:'/store/de/free/',fr:'/store/fr/free/',es:'/store/es/free/'};
+  try{
+    var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+    if(q==='kr') q='ko';
+    if(q==='jp') q='ja';
+    if(q==='cn'||q==='tw') q='zh';
+    if(q && q!=='ko' && REDIRECT[q]){ location.replace(REDIRECT[q]); return; }
+  }catch(e){}
+  document.querySelectorAll('article.card[data-lang], .mobilenote p[data-lang]').forEach(function(card){
+    var langs=(card.getAttribute('data-lang')||'').split(/\s+/);
+    var on=langs.indexOf('ko')>-1;
+    card.hidden=!on;
+    card.style.display=on?'':'none';
   });
 })();
 </script>

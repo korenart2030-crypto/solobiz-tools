@@ -102,7 +102,7 @@
 <p class="hero__lede">KORENART PRESS · guides pratiques en français · <b>extrait gratuit</b> · <b>achat unique sans abonnement</b> dès 2,99 €</p>
 <ul class="stats"><li><b>25</b>livres · 2026</li><li><b>12</b>écrans par livre</li><li><b>dès 2,99 €</b>paiement unique</li><li><b>sans abonnement</b>à vie</li></ul><p class="hero__benefit" style="margin:5px 0 0;font-size:12.5px;line-height:1.45;font-weight:800;color:#0C4238">Lecture gratuite sans inscription → E-mail +1 · Mission +5 · Partage +1 · Ami inscrit +3 · 25 éditions originales en français</p>
 </div></section>
-<section class="km-hero-form" id="km-hero-form" data-km-lang="fr" aria-label="Newsletter">
+<section class="km-hero-form" id="km-hero-form" data-km-hero-form="1" data-km-lang="fr" aria-label="Newsletter">
 <div class="wrap">
 <form class="kmhf" id="km-hero-form-el" novalidate>
 <label class="kmhf__label" for="km-hero-email">Entrez votre e-mail — 1 Pass Livre offert tout de suite</label>
@@ -111,7 +111,7 @@
 <button type="submit" class="kmhf__btn" id="km-hero-submit">Obtenir 1 livre gratuit →</button>
 </div>
 <p class="kmhf__note">En cliquant sur « Obtenir 1 livre gratuit », <b>1 Pass Livre</b> est crédité immédiatement · <a href="confidentialite.html">Politique de confidentialité</a> · lettre d'information hebdomadaire (désinscription à tout moment)</p>
-<p class="kmhf__msg" id="km-hero-msg" role="alert" aria-live="polite"></p>
+<p class="kmhf__msg" id="km-hero-msg" data-km-msg="1" role="alert" aria-live="polite"></p>
 </form>
 </div>
 </section>
@@ -458,7 +458,7 @@
 <footer class="footer"><div class="wrap footer__inner">
 <div class="footer__col"><h3>KORENART PRESS</h3><p>KORENART PRESS est une maison d'édition numérique : guides pratiques, préparation aux examens, langues et vie quotidienne, histoires audio pour enfants. Tous les titres sont aussi publiés en lecteur web.</p>
 <p class="footer__contact">Contact : <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a></p></div>
-<div class="footer__col"><h3>Mentions légales &amp; contact</h3><ul class="plainlist"><li><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></li><li><a href="../en/">English store</a></li></ul></div>
+<div class="footer__col"><h3>Mentions légales &amp; contact</h3><ul class="plainlist"><li><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></li><li><a href="../en/">English store</a></li><li><a href="free/">Lecture gratuite</a></li></ul></div>
 <div class="footer__col"><h3>Autres langues</h3><p><a href="../de/">Deutsch</a> · <a href="../es/">Español</a> · <a href="../en/">English</a> · <a href="../ko/">한국어</a> · <a href="../ja/">日本語</a> · <a href="../zh/">中文</a></p></div>
 </div><div class="wrap footer__base"><p>© 2026 KORENART PRESS. Fichiers sous licence pour usage personnel ; revente et redistribution interdites. Prix TTC le cas échéant.</p></div></footer>
 <script src="https://korenart.kr/store/assets/js/master-frame.mf5.js?v=20261223rb3" defer></script>
@@ -466,26 +466,117 @@
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261223rb3" defer></script>
 <script>
 (function(){
+  var LANG='fr';
+  var API='https://korenart-reviews-api.korenart2030.workers.dev/api/member';
+  var K_T='korenart_member_token_v1', K_M='korenart_member_v1', K_W='korenart_welcome_credit_v1', K_R='korenart_ref_v1';
+  var MSG={err:'Veuillez saisir une adresse e-mail valide.',wait:'Un instant …',ok:'✓ C\'est fait — 1 Pass Livre est crédité. Consultez votre boîte mail.',exists:'Cet e-mail est déjà inscrit. Connectez-vous via le menu ci-dessus.',existsLink:'Demander un lien de connexion →',fail:'Cela n\'a pas fonctionné. Veuillez réessayer plus tard.'};
+  var sec=document.getElementById('km-hero-form');
   var f=document.getElementById('km-hero-form-el'); if(!f) return;
-  var ref=''; try{ var q=new URLSearchParams(location.search); ref=(q.get('ref')||q.get('referred_by')||'').trim().toUpperCase(); }catch(e){}
-  var MSG={err:'Veuillez saisir une adresse e-mail valide.',wait:'Un instant …',ok:"✓ C'est fait — 1 Pass Livre est crédité. Consultez votre boîte mail.",exists:'Cet e-mail est déjà inscrit. Connectez-vous via le menu ci-dessus.',fail:"Cela n'a pas fonctionné. Veuillez réessayer plus tard."};
+  var inp=document.getElementById('km-hero-email'), msg=document.getElementById('km-hero-msg'), btn=document.getElementById('km-hero-submit');
+  function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function lset(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function cookieGet(){ try{ var m=document.cookie.match(/(?:^|;\s*)korenart_member_token_v1=([^;]+)/); return m?decodeURIComponent(m[1]):''; }catch(e){ return ''; } }
+  function cookieSet(v,maxAge){ try{ document.cookie='korenart_member_token_v1='+encodeURIComponent(v)+'; Path=/; Max-Age='+maxAge+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':''); }catch(e){} }
+  function hasToken(){ return !!(ls(K_T)||cookieGet()); }
+  function hideForm(on){
+    if(!sec) return;
+    if(on){ sec.setAttribute('hidden','hidden'); sec.style.display='none'; sec.setAttribute('data-km-hero-hidden','1'); }
+    else { sec.removeAttribute('hidden'); sec.style.display=''; sec.setAttribute('data-km-hero-hidden','0'); }
+  }
+  function grantWelcome(){
+    try{
+      var o=JSON.parse(ls(K_W)||'null');
+      var cur=(o&&!o.used&&(!o.at||(Date.now()-Number(o.at))<90*86400000))?(Number(o.n)||0):0;
+      if(cur<1) lset(K_W, JSON.stringify({n:1, at:Date.now()}));
+    }catch(e){ try{ lset(K_W, JSON.stringify({n:1, at:Date.now()})); }catch(e2){} }
+  }
+  function saveSession(d){
+    if(!d||!d.token) return;
+    lset(K_T, d.token);
+    cookieSet(d.token, 31536000);
+    if(d.member) lset(K_M, JSON.stringify(d.member));
+    grantWelcome();
+    hideForm(true);
+    try{ document.dispatchEvent(new CustomEvent('km:member', {detail:{member:d.member||null, token:d.token}})); }catch(e){}
+  }
+  function refCode(){
+    var r='';
+    try{ var q=new URLSearchParams(location.search); r=(q.get('ref')||q.get('referred_by')||'').trim().toUpperCase(); }catch(e){}
+    if(r){ try{ lset(K_R, JSON.stringify({code:r, at:Date.now()})); }catch(e){} return r; }
+    try{ var o=JSON.parse(ls(K_R)||'null'); if(o&&o.code&&(!o.at||(Date.now()-Number(o.at))<2*3600000)) return String(o.code).toUpperCase(); }catch(e){}
+    return '';
+  }
+  function say(t, tone, href, hrefText){
+    if(!msg) return;
+    msg.textContent='';
+    if(tone) msg.setAttribute('data-km-tone', tone);
+    if(!t) return;
+    msg.appendChild(document.createTextNode(t));
+    if(href){
+      msg.appendChild(document.createTextNode(' '));
+      var a=document.createElement('a'); a.href=href; a.textContent=hrefText||''; a.style.fontWeight='800'; a.style.textDecoration='underline';
+      msg.appendChild(a);
+    }
+  }
+  function once(payload){
+    return new Promise(function(resolve,reject){
+      var ctrl=null, timer=null;
+      try{ if(window.AbortController) ctrl=new AbortController(); }catch(e){}
+      if(ctrl) timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 25000);
+      var opts={method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload), redirect:'follow'};
+      if(ctrl) opts.signal=ctrl.signal;
+      fetch(API, opts).then(function(r){ return r.text(); }).then(function(t){
+        if(timer) clearTimeout(timer);
+        var j=null; try{ j=JSON.parse(t); }catch(e){}
+        if(!j||typeof j!=='object'){ reject({code:'SERVER_ERROR'}); return; }
+        if(j.ok===true){ resolve(j.data||{}); return; }
+        var er=(j.error&&typeof j.error==='object')?j.error:{code:'SERVER_ERROR'};
+        reject(er);
+      }).catch(function(e){
+        if(timer) clearTimeout(timer);
+        var nm=e&&e.name, ms=String((e&&e.message)||'');
+        if(nm==='AbortError'||nm==='TimeoutError'||/abort/i.test(ms)){ reject({code:'TIMEOUT'}); return; }
+        if(e&&typeof e.code==='string'&&e.code){ reject(e); return; }
+        reject({code:'NETWORK'});
+      });
+    });
+  }
+  function post(payload){
+    return once(payload).catch(function(e){
+      var code=e&&e.code;
+      if(code!=='TIMEOUT'&&code!=='NETWORK') throw e;
+      return once(payload);
+    });
+  }
+  if(hasToken()) hideForm(true);
+  window.addEventListener('storage', function(ev){ if(ev&&(ev.key===K_T||ev.key===K_M)) hideForm(hasToken()); });
+  document.addEventListener('km:member', function(){ hideForm(hasToken()); });
+  var busy=false;
+  try{ var qref=new URLSearchParams(location.search).get('ref'); if(qref) refCode(); }catch(e){}
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var inp=document.getElementById('km-hero-email'), msg=document.getElementById('km-hero-msg'), btn=document.getElementById('km-hero-submit');
-    var email=(inp.value||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.textContent=MSG.err; return; }
-    msg.textContent=MSG.wait; if(btn) btn.disabled=true;
-    var body={action:'signup', email:email, lang:'fr', consent_privacy:true, consent_newsletter:true, interests:['ai','living','money']};
-    if(ref) body.referred_by=ref;
-    fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if(j && j.ok){ msg.textContent=MSG.ok; inp.value=''; }
-        else if(j && j.error && j.error.code==='EMAIL_EXISTS'){ msg.textContent=MSG.exists; }
-        else { msg.textContent=MSG.fail; }
-      })
-      .catch(function(){ msg.textContent=MSG.fail; })
-      .then(function(){ if(btn) btn.disabled=false; });
+    if(busy) return;
+    var email=(inp&&inp.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      say(MSG.err,'err');
+      if(inp){ inp.setAttribute('aria-invalid','true'); try{ inp.focus(); }catch(e0){} }
+      return;
+    }
+    if(inp) inp.removeAttribute('aria-invalid');
+    busy=true; if(btn) btn.disabled=true; say(MSG.wait,'wait');
+    var body={action:'signup', email:email, lang:LANG, consent_privacy:true, consent_newsletter:true, interests:['ai','living','money']};
+    var ref=refCode(); if(ref) body.referred_by=ref;
+    post(body).then(function(d){
+      busy=false; if(btn) btn.disabled=false;
+      say(MSG.ok,'ok');
+      if(d&&d.token){ saveSession(d); if(inp) inp.value=''; }
+    }).catch(function(er){
+      busy=false; if(btn) btn.disabled=false;
+      var code=(er&&er.code)||'';
+      if(code==='EMAIL_EXISTS'){ say(MSG.exists,'err','/store/member/?lang='+LANG+'&open=find',MSG.existsLink); }
+      else if(code==='INVALID_EMAIL'){ say(MSG.err,'err'); }
+      else { say((er&&typeof er.message==='string'&&er.message)?er.message:MSG.fail,'err'); }
+    });
   });
 })();
 </script>
