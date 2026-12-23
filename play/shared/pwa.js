@@ -29,6 +29,18 @@
     es: { intentBtn: '📲 Instalar ahora', naverGuide: 'O bien menú ≡ abajo a la derecha → «Añadir a pantalla de inicio»' }
   };
   function i18n() { return I18N[KP.lang || window.KP_LANG || 'ko'] || I18N.en; }
+  /* 2026-12-23 — 게임 종료 PWA 설치 팝업에 1회 웰컴팩 보상 표시 (#63778 흐름 · 7개국 · 이미 받음/VIP/standalone 이면 숨김) */
+  var IRT = {
+    ko: { title: '📲 바탕화면에 추가하고 보상 받기', pack: '🎁 바탕화면 추가 1회 웰컴팩', l1: '🎫 열람권 +3장', l2: '🪙 게임머니 +3,000만 냥', l3: '🚫 24시간 광고·제휴·홍보 0% (24시간 후 자동 복귀)' },
+    en: { title: '📲 Add to Home Screen & get rewards', pack: '🎁 One-time Home Screen Welcome Pack', l1: '🎫 Book passes +3', l2: '🪙 Game money +30M Coins', l3: '🚫 24h with 0% ads, affiliate links & promos (auto-restores after 24h)' },
+    ja: { title: '📲 ホーム画面に追加・特典を受け取る', pack: '🎁 ホーム画面追加 1回限定ウェルカムパック', l1: '🎫 閲覧券 +3枚', l2: '🪙 ゲームマネー +3,000万両', l3: '🚫 24時間 広告・提携・PR 0%（24時間後に自動で戻ります）' },
+    zh: { title: '📲 加到主畫面並領取獎勵', pack: '🎁 加入主畫面 限時 1 次迎新禮包', l1: '🎫 閱覽券 +3 張', l2: '🪙 遊戲金幣 +3,000萬金幣', l3: '🚫 24 小時 廣告・聯盟・推廣 0%（24 小時後自動恢復）' },
+    de: { title: '📲 Zum Startbildschirm hinzufügen & Prämie holen', pack: '🎁 Einmaliges Startbildschirm-Willkommenspaket', l1: '🎫 Lesepässe +3', l2: '🪙 Spielgeld +30 Mio. Münzen', l3: '🚫 24 Std. 0 % Werbung, Partnerlinks & Promos (nach 24 Std. automatisch zurück)' },
+    fr: { title: '📲 Ajouter à l’écran d’accueil et recevoir la récompense', pack: '🎁 Pack de bienvenue unique pour l’écran d’accueil', l1: '🎫 Passes de lecture +3', l2: '🪙 Monnaie de jeu +30 M Pièces', l3: '🚫 24 h : 0 % pub, liens partenaires et promotions (retour auto après 24 h)' },
+    es: { title: '📲 Añadir a pantalla de inicio y recibir el premio', pack: '🎁 Paquete de bienvenida único por añadir a la pantalla de inicio', l1: '🎫 Pases de lectura +3', l2: '🪙 Moneda de juego +30 M Monedas', l3: '🚫 24 h: 0 % anuncios, afiliados y promociones (se restaura auto a las 24 h)' }
+  };
+  function irt() { return IRT[KP.lang || window.KP_LANG || 'ko'] || IRT.en; }
+
   function chromeIntentUrl() {
     return 'intent://' + location.host + location.pathname + '?install=1#Intent;scheme=https;package=com.android.chrome;end';
   }
@@ -214,8 +226,19 @@
       box.appendChild(KP.h('h2', { class: 'gate__h', id: 'pwa-modal-title', text: KP.t('bookBannerTitle') }));
       box.appendChild(KP.h('p', { class: 'gate__sub', text: KP.t('bookBannerSub') }));
     } else {
-      box.appendChild(KP.h('h2', { class: 'gate__h', id: 'pwa-modal-title', text: KP.t('installTitle') }));
+      var irOk = false;
+      try { irOk = !!(window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()); } catch (eIr) {}
+      box.appendChild(KP.h('h2', { class: 'gate__h', id: 'pwa-modal-title', text: irOk ? irt().title : KP.t('installTitle') }));
       box.appendChild(KP.h('p', { class: 'gate__sub', text: KP.t('installSub') }));
+      if (irOk) {
+        var Lw = irt();
+        var wbox = KP.h('div', { class: 'pwa-welcome', 'data-pwa-welcome': '1' });
+        wbox.appendChild(KP.h('div', { class: 'pwa-welcome__head', text: Lw.pack }));
+        var wlist = KP.h('ul', { class: 'pwa-welcome__list' });
+        [Lw.l1, Lw.l2, Lw.l3].forEach(function (tw) { wlist.appendChild(KP.h('li', { class: 'pwa-welcome__li', text: tw })); });
+        wbox.appendChild(wlist);
+        box.appendChild(wbox);
+      }
     }
     box.appendChild(KP.h('div', { class: 'pwa-preview' }, [
       KP.h('img', { class: 'pwa-preview__icon', src: '../shared/icons/icon-192.png', width: '96', height: '96', alt: KP.t('appName') }),

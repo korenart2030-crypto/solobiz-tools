@@ -3697,3 +3697,17 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
 /* 2026-12-23 사용자 지적 — 바둑(Go) 골드 is-pickable 점 반짝임 제거 (안전 이중 가드) */
 .board--go .cell.is-pickable::before{content:none !important; animation:none !important; box-shadow:none !important;}
 .board--go .cell.is-pickable{box-shadow:none !important;}
+
+/* 2026-12-23 — 게임 종료 PWA 설치 팝업: 1회 웰컴팩 박스 + 한글 단어 중간 줄바꿈 방지(keep-all) */
+.pmodal__box .gate__h{word-break:keep-all; overflow-wrap:break-word; text-wrap:balance}
+.pmodal__box .gate__sub, .pmodal__box .pwa-find, .pmodal__box .pwa-fallback{word-break:keep-all; overflow-wrap:break-word}
+.pwa-welcome{margin:2px 0 12px; padding:10px 12px; border-radius:14px; background:#FFF3D6; border:2px solid #E3BF5A; text-align:left}
+.pwa-welcome__head{font-size:15px; font-weight:900; color:#7A4E00; margin-bottom:6px; word-break:keep-all}
+.pwa-welcome__list{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+.pwa-welcome__li{position:relative; padding-left:2px; font-size:15px; font-weight:800; line-height:1.45; color:#5A3A00; word-break:keep-all; overflow-wrap:break-word}
+:root[data-theme="dark"] .pwa-welcome{background:#3B2F10; border-color:#7A6327}
+:root[data-theme="dark"] .pwa-welcome__head, :root[data-theme="dark"] .pwa-welcome__li{color:#FFE9B0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .pwa-welcome{background:#3B2F10; border-color:#7A6327}
+  :root:not([data-theme="light"]) .pwa-welcome__head, :root:not([data-theme="light"]) .pwa-welcome__li{color:#FFE9B0}
+}
