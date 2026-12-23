@@ -17,6 +17,7 @@
 html body { background: #FFFFFF !important; }
 html { background: #FFFFFF !important; }
 
+
 /* ───────────────────────── 1. master-frame header (#mpf) — ONE LINE ───────────────────────── */
 #mpf {
   background: #FFFFFF !important;
@@ -168,11 +169,28 @@ html body .km-banner {
 html body .km-banner * { color: #FFFFFF !important; font-weight: 500 !important; }
 html body .hero--slim { background: #FFFFFF !important; }
 html body .hero--slim .hero__title { color: #10368B !important; }
-/* play / fortune top hero → deep navy band with white text */
+/* play / fortune top hero — tarot/brain keep navy; 2026-12-23 ui5: GAMEOK hub + Fortune(정통 사주팔자) → BLACK #0B0F19 + white text */
 html body > header.hero { background: #10368B !important; color: #FFFFFF !important; }
 html body > header.hero h1, html body > header.hero .hero__sub { color: #FFFFFF !important; }
 html body > header.hero .hero__sub { color: #D6E0F5 !important; }
 html body > header.hero .hero__chip { background: rgba(255, 255, 255, .14) !important; border-color: rgba(255, 255, 255, .35) !important; color: #FFFFFF !important; font-weight: 500 !important; }
+html body:has(> main#hub) > header.hero,
+html body:has(> main > #form-card) > header.hero {
+  background: #0B0F19 !important; background-image: none !important; color: #FFFFFF !important;
+}
+html body:has(> main#hub) > header.hero h1,
+html body:has(> main#hub) > header.hero .brand__logo,
+html body:has(> main#hub) > header.hero .brand__ok,
+html body:has(> main > #form-card) > header.hero h1,
+html body:has(> main > #form-card) > header.hero .brand__name { color: #FFFFFF !important; }
+html body:has(> main#hub) > header.hero .brand__sub,
+html body:has(> main#hub) > header.hero .hero__sub,
+html body:has(> main > #form-card) > header.hero .hero__sub { color: #D1D5DB !important; }
+html body:has(> main#hub) > header.hero .hero__chip,
+html body:has(> main > #form-card) > header.hero .hero__chip {
+  background: rgba(255, 255, 255, .10) !important; border-color: rgba(255, 255, 255, .30) !important;
+  color: #FFFFFF !important; font-weight: 500 !important;
+}
 html body .hero__benefit { color: #10368B !important; }
 html body .hero__lede { color: #334155 !important; }
 
@@ -208,23 +226,31 @@ html body .km-hero-form .kmhf__note *,
 html body #km-hero-form .kmhf__note * { color: #FFFFFF !important; font-weight: 500 !important; }
 html body .kmhf__label, html body .km-banner { letter-spacing: -.01em; }
 
-/* top3 flagship band → deep navy band with white text */
-html body .top3 { background: #10368B !important; color: #FFFFFF !important; }
+/* top3 flagship band → 2026-12-23 ui5 BLACK (#0B0F19) band + white text so covers pop */
+html body .top3 { background: #0B0F19 !important; color: #FFFFFF !important; }
 html body .top3__h { color: #FFFFFF !important; }
-html body .top3__h small { color: #D6E0F5 !important; }
+html body .top3__h small { color: #D1D5DB !important; }
 html body .top3 .pcard {
-  background: #0C2B70 !important; border: 1px solid #FFFFFF33 !important; color: #FFFFFF !important;
+  background: #111827 !important; border: 1px solid rgba(255, 255, 255, .18) !important; color: #FFFFFF !important;
 }
+html body .top3 .pcard:hover { border-color: #EE990B !important; }
 html body .top3 .pcard__t, html body .top3 .pcard__s, html body .top3 .pcard__p { color: #FFFFFF !important; }
+html body .top3 .pcard__s { color: #D1D5DB !important; }
+html body .top3 .pcard__p s, html body .top3 .price-was { color: #9CA3AF !important; }
 html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
 html body .top3 .card__btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .top3 .card__btn--buy { background: #FFFFFF !important; color: #10368B !important; border-color: #FFFFFF !important; }
+html body .top3 .card__btn--buy { background: #FFFFFF !important; color: #111827 !important; border-color: #FFFFFF !important; }
+html body .top3 .pcard__ad { background: rgba(255, 255, 255, .16) !important; color: #F3F4F6 !important; }
+html body .top3 .pcard__ad--free { background: #1E8A70 !important; color: #F3FBF6 !important; }
+html body .top3__note { color: #D1D5DB !important; }
 
 /* ── store category sections: NO nested boxes — navy category bar spans 100% edge-to-edge ── */
 html body .catshow { gap: 18px !important; }
+/* 2026-12-23 ui5 — 둥근 테두리 + 상단 컬러 바: border 대신 inset 1px 선(같은 두께) + overflow hidden + background-clip:padding-box
+   → 바깥 라운드(14px)를 헤더 바가 그대로 채워 모서리에서 선이 꺾여 보이던 이음매(안티앨리어싱 실금) 제거 */
 html body .catshow__sec {
-  background: #FFF8EE !important;
-  border: 1px solid #10368B !important;
+  background: #FFF8EE !important; background-clip: padding-box !important;
+  border: 0 !important; box-shadow: inset 0 0 0 1px #10368B !important;
   border-radius: 14px !important;
   padding: 0 0 12px !important;
   margin: 14px 0 !important;
@@ -236,6 +262,7 @@ html body .catshow__head {
   width: 100% !important; margin: 0 !important; padding: 11px 14px !important;
   background: #10368B !important; color: #FFFFFF !important;
   border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  box-sizing: border-box !important;
 }
 html body .catshow__head .catshow__title,
 html body .catshow__title {
@@ -382,8 +409,8 @@ html body .btn--sm { font-size: 14px !important; padding: 7px 11px !important; }
 /* section boxes: full-bleed navy title bar, children padded inside (no nested box) */
 html body main#hub .sec,
 html body main#hub .freemap {
-  background: #FFF8EE !important;
-  border: 1px solid #10368B !important;
+  background: #FFF8EE !important; background-clip: padding-box !important;
+  border: 0 !important; box-shadow: inset 0 0 0 1px #10368B !important;
   border-radius: 14px !important;
   padding: 0 0 12px !important;
   margin: 14px 0 !important;
@@ -403,7 +430,7 @@ html body main#hub .freemap__title {
   display: flex !important; align-items: center !important; gap: 8px !important;
   width: 100% !important; margin: 0 !important; padding: 11px 14px !important;
   background: #10368B !important; color: #FFFFFF !important;
-  border: 0 !important; border-radius: 0 !important;
+  border: 0 !important; border-radius: 0 !important; box-sizing: border-box !important;
   font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important;
   letter-spacing: -.01em !important; box-shadow: none !important;
 }
@@ -914,3 +941,9 @@ html body table.t code { font-size: .92em; background: rgba(127,127,127,.14); pa
   html body table.t { font-size: 12.5px; }
   html body table.t th, html body table.t td { padding: 6px 5px; }
 }
+
+/* 2026-12-23 ui5 — [hidden] 은 항상 숨김: 테마의 `html body .btn{display:inline-flex!important}` 가 hidden 버튼(리뷰 더 보기 등)을 다시 보이게 하던 것 차단 */
+html body [hidden],
+html body button[hidden],
+html body .btn[hidden],
+html body .rev-more[hidden] { display: none !important; }

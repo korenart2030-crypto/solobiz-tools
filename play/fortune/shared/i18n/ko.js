@@ -431,6 +431,22 @@
         { key: 'tarot', icon: '🔮', title: '무료 타로·꿈해몽', desc: '주제를 고르고 카드 3장 — 오늘의 운세와 꿈 해몽까지 무료.', url: 'https://korenart.kr/play/tarot/ko/' },
         { key: 'games', icon: '🎮', title: 'GAMEOK 무료 게임·퍼즐', desc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 가입 없이 무료로.', url: 'https://korenart.kr/play/ko/' }
       ]
+    },
+    reviews: {
+      title: '리뷰 (출판과 개발에 반영하겠습니다)',
+      sub: '실제 방문자 리뷰입니다 — 꾸미거나 지우지 않습니다.',
+      loading: '리뷰 불러오는 중…',
+      empty: '아직 리뷰가 없어요 — 첫 번째 솔직한 리뷰를 남겨 주세요!',
+      ph: '한 줄 리뷰 (예: 정말 맞아요!)',
+      send: '리뷰 남기기',
+      thanks: '감사합니다 — 리뷰가 등록되었어요.',
+      err: '지금은 등록할 수 없어요. 잠시 후 다시 시도해 주세요.',
+      rate: '스팸 방지: 10분에 최대 3건까지 남길 수 있어요. 잠시 후 다시 시도해 주세요.',
+      pick: '별점을 먼저 골라 주세요.',
+      summary: '⭐ {avg} · 리뷰 {n}개',
+      more: '리뷰 더 보기',
+      starAria: '별점 {n}점',
+      inputAria: '한 줄 리뷰'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

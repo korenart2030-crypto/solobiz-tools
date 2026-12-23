@@ -656,3 +656,22 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
   :root:not([data-theme="light"]) .ppanel .chapter, :root:not([data-theme="light"]) .ppanel .dw-item, :root:not([data-theme="light"]) .ppanel .viz-card,
   :root:not([data-theme="light"]) .ppanel .scoreboard, :root:not([data-theme="light"]) .ppanel .blunt-box, :root:not([data-theme="light"]) .ppanel .child-box, :root:not([data-theme="light"]) .ppanel .avoid-box { background: var(--panel); }
 }
+
+/* ---------- reviews (2026-12-23 ui5 — ko/ja/zh 사주 페이지에도 en/de/fr/es와 동일한 D1 리뷰 위젯) ---------- */
+.revbox { border-top: 4px solid var(--gold2) !important; }
+.rev-sum { font-weight: 900; font-size: 17px; margin: 4px 0 8px; color: var(--emerald); }
+.rev-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.rev-item { border: 1.5px solid var(--line2); border-radius: 12px; padding: 8px 11px; background: var(--soft); font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.rev-item__top { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.rev-item__stars { color: var(--gold); letter-spacing: 1px; }
+.rev-item__meta { font-size: 13px; color: var(--muted); font-weight: 700; }
+.rev-item__txt { margin: 4px 0 0; }
+.rev-stars { display: flex; gap: 4px; margin-bottom: 8px; }
+.revstar { background: none; border: 1px solid var(--line2); border-radius: 10px; font-size: 28px; line-height: 1; min-width: 46px; min-height: 46px; color: var(--line2); cursor: pointer; padding: 2px 6px; }
+.revstar.is-on { color: var(--gold); border-color: var(--gold2); }
+.rev-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.rev-input { flex: 1 1 200px; min-width: 0; min-height: 50px; border: 1.5px solid var(--line2); border-radius: 10px; padding: 8px 12px; font-size: 17px; background: var(--panel); }
+.rev-send { flex: 0 0 auto; min-height: 50px; padding: 8px 16px; font-size: 16.5px; }
+.rev-msg { margin: 6px 0 0; font-size: 14.5px; font-weight: 800; color: var(--warn); min-height: 1.2em; }
+.rev-more { margin-top: 10px; }
+@media print { .revbox { display: none !important; } }

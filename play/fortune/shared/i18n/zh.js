@@ -416,6 +416,22 @@
         { key: 'tarot', icon: '🔮', title: '免費塔羅・解夢', desc: '選主題、抽三張牌 — 今日運勢與夢境解析全免費。', url: 'https://korenart.kr/play/tarot/zh/' },
         { key: 'games', icon: '🎮', title: 'GAMEOK 免費遊戲・益智', desc: '花牌、象棋、圍棋、數獨、文字拼圖 100 款，免註冊免費玩。', url: 'https://korenart.kr/play/zh/' }
       ]
+    },
+    reviews: {
+      title: '評論（將反映於出版與開發改進）',
+      sub: '真實訪客的評價 — 沒有造假或修改。',
+      loading: '載入中…',
+      empty: '還沒有評價 — 歡迎留下第一則真實評價！',
+      ph: '一句評價（例：真的很準！）',
+      send: '發佈評價',
+      thanks: '謝謝 — 評價已發佈。',
+      err: '目前無法發佈，請稍後再試。',
+      rate: '防垃圾機制：每 10 分鐘最多發佈 3 則。請稍後再試。',
+      pick: '請先選擇星等。',
+      summary: '⭐ {avg} · {n} 則評價',
+      more: '查看更多評價',
+      starAria: '{n} 星',
+      inputAria: '一句評價'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

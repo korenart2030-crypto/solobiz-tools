@@ -507,6 +507,22 @@
     html += '</section>';
     /* 5-2) 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 (brain·benefit·tarot와 동일 장치) */
     html += fortuneSpiderHtml();
+    /* 5-3) 2026-12-23 ui5 — 사주 리뷰(ko/ja/zh): 해외 4개국(en/de/fr/es)과 같은 실제 D1 리뷰 위젯 (slug=fortune-{lang}) */
+    var RV = T.reviews || {};
+    html += '<section class="sec revbox" id="reviews" data-slug="fortune-' + esc(LANG) + '" aria-label="' + esc(RV.title || '') + '">' +
+      '<h2 class="sec__h"><span class="dot"></span>' + esc(RV.title || '') + '</h2>' +
+      '<p class="sec__lead small">' + esc(RV.sub || '') + '</p>' +
+      '<div class="rev-sum" data-rev-sum="1">' + esc(RV.loading || '') + '</div>' +
+      '<div class="rev-list" data-rev-list="1"></div>' +
+      '<div class="rev-form" data-rev-form="1">' +
+      '<div class="rev-stars" role="group" aria-label="' + esc(RV.title || '') + '">' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="revstar" data-star="' + n + '" aria-label="' + esc(String(RV.starAria || '{n}').replace('{n}', n)) + '">★</button>'; }).join('') +
+      '</div>' +
+      '<div class="rev-row"><input type="text" class="rev-input" maxlength="200" placeholder="' + esc(RV.ph || '') + '" aria-label="' + esc(RV.inputAria || '') + '">' +
+      '<button type="button" class="btn rev-send" data-rev-send="1">' + esc(RV.send || '') + '</button></div>' +
+      '<p class="rev-msg" data-rev-msg="1" aria-live="polite"></p></div>' +
+      '<button type="button" class="rev-more btn btn--ghost" data-rev-more="1" hidden>' + esc(RV.more || '') + '</button>' +
+      '</section>';
     /* 6) 기준 · 고지 */
     html += '<section class="sec sec--method" id="sec-method"><h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.methodTitle) + '</h2><p class="method-body">' + esc(T.sections.methodBody) + '</p><p class="disclaimer">' + esc(T.sections.disclaimer) + '</p></section>';
 
@@ -520,7 +536,89 @@
     var pSlot = $('#partner-counselor-slot');
     if (pSlot && r.affiliate) mountCounselorPanel(pSlot, r.affiliate);
     bindReportEvents(r);
+    mountReviews(root);
     renderAds();
+  }
+
+  /* ---------- Reviews (real D1 only, zero fake numbers) — 2026-12-23 ui5: ko/ja/zh 사주에도 동일 위젯 ---------- */
+  var RV_API = (g.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api').replace(/\/+$/, '');
+  function fmtRevDate(iso) {
+    try {
+      var d = new Date(iso); if (isNaN(d.getTime())) return '';
+      if (g.Intl && Intl.DateTimeFormat) return new Intl.DateTimeFormat(T.dateLocale || LANG, { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
+    } catch (e) {}
+    return '';
+  }
+  function mountReviews(root) {
+    var box = $('.revbox', root); if (!box) return;
+    var slug = box.getAttribute('data-slug');
+    var RV = T.reviews || {};
+    var sumEl = $('[data-rev-sum]', box), listEl = $('[data-rev-list]', box), msgEl = $('[data-rev-msg]', box);
+    var moreBtn = $('[data-rev-more]', box), sendBtn = $('[data-rev-send]', box), input = $('.rev-input', box);
+    var state = { rating: 0, offset: 0, list: [], total: 0, avg: 0, hasMore: false, sending: false };
+    function paintStars() { $$('.revstar', box).forEach(function (b) { b.classList.toggle('is-on', parseInt(b.getAttribute('data-star'), 10) <= state.rating); }); }
+    $$('.revstar', box).forEach(function (b) {
+      b.addEventListener('click', function () { state.rating = parseInt(b.getAttribute('data-star'), 10); paintStars(); });
+    });
+    function paintSum() {
+      if (state.total > 0) sumEl.textContent = String(RV.summary || '{avg} / 5 · {n}').replace('{avg}', (state.avg || 0).toFixed(1)).replace('{n}', state.total);
+      else sumEl.textContent = RV.empty || '';
+    }
+    function paintList() {
+      if (!state.list.length) { listEl.innerHTML = ''; return; }
+      listEl.innerHTML = state.list.map(function (r) {
+        var stars = ''; for (var i = 0; i < 5; i++) stars += i < (r.rating || 0) ? '★' : '☆';
+        var dt = r.created_at ? fmtRevDate(r.created_at) : '';
+        return '<div class="rev-item"><div class="rev-item__top"><b class="rev-item__stars" aria-label="' + (r.rating || 0) + '/5">' + stars + '</b>' +
+          '<span class="rev-item__meta">' + esc(r.nickname || '') + (dt ? ' · ' + esc(dt) : '') + '</span></div>' +
+          (r.comment ? '<p class="rev-item__txt">' + esc(r.comment) + '</p>' : '') + '</div>';
+      }).join('');
+    }
+    function load(reset) {
+      if (reset) { state.offset = 0; state.list = []; }
+      fetch(RV_API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=3&offset=' + state.offset + '&lang=' + encodeURIComponent(LANG) + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || j.ok !== true) throw new Error('bad');
+          var rows = j.reviews || [];
+          state.list = reset ? rows.slice() : state.list.concat(rows);
+          state.offset = state.list.length;
+          state.total = Number(j.review_count) || 0;
+          state.avg = Number(j.average_rating) || 0;
+          state.hasMore = !!j.has_more || state.list.length < state.total;
+          paintSum(); paintList();
+          moreBtn.hidden = !state.hasMore;
+        })
+        .catch(function () { sumEl.textContent = ''; moreBtn.hidden = true; });
+    }
+    moreBtn.addEventListener('click', function () { load(false); });
+    sendBtn.addEventListener('click', function () {
+      if (state.sending) return;
+      var comment = (input.value || '').trim();
+      if (!state.rating) { msgEl.textContent = RV.pick || ''; return; }
+      if (!comment) { input.focus(); return; }
+      state.sending = true; sendBtn.disabled = true;
+      fetch(RV_API + '/reviews', {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ slug: slug, lang: LANG, rating: state.rating, nickname: '', comment: comment })
+      }).then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.j && res.j.ok) {
+            var rv = res.j.review || { rating: state.rating, comment: comment, created_at: new Date().toISOString(), nickname: '' };
+            state.list.unshift(rv); state.offset = state.list.length;
+            if (res.j.summary) { state.total = Number(res.j.summary.review_count) || state.total + 1; state.avg = Number(res.j.summary.average_rating) || state.avg; }
+            else { state.total += 1; }
+            paintSum(); paintList();
+            input.value = ''; state.rating = 0; paintStars();
+            msgEl.textContent = RV.thanks || '';
+          } else {
+            msgEl.textContent = (res.st === 429) ? (RV.rate || '') : (RV.err || '');
+          }
+        })
+        .catch(function () { msgEl.textContent = RV.err || ''; })
+        .then(function () { state.sending = false; sendBtn.disabled = false; });
+    });
+    load(true);
   }
   function yongCard(label, name, hint, hex, kind) {
     return '<div class="ycard ycard--' + kind + '"><span class="ycard__k">' + esc(label) + '</span><span class="ycard__sw" style="background:' + esc(hex) + '"></span><b class="ycard__n">' + esc(name) + '</b><small class="ycard__h">' + esc(hint) + '</small></div>';

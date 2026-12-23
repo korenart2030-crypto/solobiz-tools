@@ -511,7 +511,7 @@
     if (CHECKOUT_PROMISE) return CHECKOUT_PROMISE;
     try {
       /* 2026-12-22 — 단권 결제 단일 창구: ko=그로블 · 해외 6개국=Polar (single-products.json 만 사용 · 리틀리/BOOTH/Payhip 제거) */
-      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261223r01', { credentials: 'same-origin' })
+      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261223ui5', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j) CHECKOUT_CACHE = j; return j; })
         .catch(function () { return null; });
@@ -1113,7 +1113,7 @@
       if ('serviceWorker' in navigator) {
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
-          navigator.serviceWorker.register('/sw.js?v=20261223r01b', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          navigator.serviceWorker.register('/sw.js?v=20261223ui5', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
             try { reg.update(); } catch (e) {}
           }).catch(function () {});
         }

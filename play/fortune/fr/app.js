@@ -803,7 +803,7 @@
     }
     function load(reset) {
       if (reset) { state.offset = 0; state.list = []; }
-      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=3&offset=' + state.offset + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
+      fetch(API + '/reviews?slug=' + encodeURIComponent(slug) + '&limit=3&offset=' + state.offset + '&lang=' + encodeURIComponent(LANG) + '&_t=' + Date.now(), { method: 'GET', cache: 'no-store', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || j.ok !== true) throw new Error('bad');

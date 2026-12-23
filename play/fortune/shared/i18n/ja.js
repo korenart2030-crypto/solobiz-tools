@@ -415,6 +415,22 @@
         { key: 'tarot', icon: '🔮', title: '無料タロット・夢占い', desc: 'テーマを選んでカードを3枚 — 今日の運勢と夢占いまで無料。', url: 'https://korenart.kr/play/tarot/ja/' },
         { key: 'games', icon: '🎮', title: 'GAMEOK 無料ゲーム・パズル', desc: '花札・将棋・囲碁・数独・ことばパズル100種を登録なしで無料。', url: 'https://korenart.kr/play/ja/' }
       ]
+    },
+    reviews: {
+      title: 'レビュー（出版・開発の改善に反映します）',
+      sub: '実際の訪問者のレビューです — 偽造や編集はしていません。',
+      loading: '読み込み中…',
+      empty: 'まだレビューがありません — 最初の率直なレビューをお聞かせください！',
+      ph: 'ひと言レビュー（例：よく当たります！）',
+      send: 'レビューを投稿',
+      thanks: 'ありがとうございます — レビューを投稿しました。',
+      err: '今は投稿できません。しばらくしてから再度お試しください。',
+      rate: 'スパム防止：10分に最大3件まで投稿できます。しばらくしてから再度お試しください。',
+      pick: 'まず星の評価を選んでください。',
+      summary: '⭐ {avg} · レビュー {n}件',
+      more: 'もっと見る',
+      starAria: '星{n}',
+      inputAria: 'ひと言レビュー'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
