@@ -118,3 +118,18 @@ header.hero > .hero-art ~ * {
 }
 /* 68509 — 직각 유지 */
 header.hero > .hero-art, header.hero > .hero-art > .hero-art__img { border-radius: 0 !important; }
+
+/* 68533 — play·fortune 다크 히어로 높이 1px도 다르지 않게 고정 (232px desktop) */
+@media (min-width: 900px) {
+  html body:has(> main#hub) > header.hero:has(> .hero-art),
+  html body:has(> main > #form-card) > header.hero:has(> .hero-art) {
+    height: 232px !important; min-height: 232px !important;
+    padding-top: 12px !important; padding-bottom: 14px !important;
+  }
+}
+@media (max-width: 899px) {
+  html body:has(> main#hub) > header.hero:has(> .hero-art),
+  html body:has(> main > #form-card) > header.hero:has(> .hero-art) {
+    min-height: 196px !important;
+  }
+}
