@@ -420,6 +420,8 @@
       } else base = '/play/' + t + '/';
     } else if (PAGE === 'member') {
       base = '/store/member/' + (t === 'ko' ? '' : t + '/');
+    } else if (PAGE === 'shop') {
+      base = '/shop/' + t + '/';
     } else {
       base = '/store/' + t + '/';
     }
