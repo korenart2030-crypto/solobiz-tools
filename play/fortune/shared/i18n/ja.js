@@ -430,7 +430,9 @@
       summary: '⭐ {avg} · レビュー {n}件',
       more: 'もっと見る',
       starAria: '星{n}',
-      inputAria: 'ひと言レビュー'
+      inputAria: 'ひと言レビュー',
+      nickPh: 'ニックネーム（任意・空欄なら匿名）', anon: '匿名'
+
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

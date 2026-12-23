@@ -431,7 +431,9 @@
       summary: '⭐ {avg} · {n} 則評價',
       more: '查看更多評價',
       starAria: '{n} 星',
-      inputAria: '一句評價'
+      inputAria: '一句評價',
+      nickPh: '暱稱（選填・留空為匿名）', anon: '匿名'
+
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

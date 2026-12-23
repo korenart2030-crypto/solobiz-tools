@@ -2335,7 +2335,7 @@
         KP.h('b', { class: 'recbar__title', text: L.recTitle }),
         KP.h('span', { class: 'recbar__sub', text: L.recSub }),
         KP.h('button', { class: 'recbar__rotate', id: 'rec-rotate', type: 'button', 'data-rec-rotate': '1',
-          onclick: function () { recOff = (recOff + 1) % pool.length; renderRecBar(); try { KP.track('rec_rotate', {}); } catch (e) {} } }, L.recRotate)
+          onclick: function () { var sy = (window.pageYOffset || document.documentElement.scrollTop || 0); recOff = (recOff + 1) % pool.length; renderRecBar(); try { window.scrollTo(0, sy); } catch (eS0) {} try { KP.track('rec_rotate', {}); } catch (e) {} } }, L.recRotate)
       ]));
       var learnEl;
       if (g) {

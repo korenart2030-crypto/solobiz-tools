@@ -415,6 +415,24 @@
         { key: 'tarot', icon: '🔮', title: 'Free Tarot & Dream Dictionary', desc: 'Choose a topic, tap three cards — today’s reading plus 36 dream meanings, free.', url: 'https://korenart.kr/play/tarot/en/' },
         { key: 'games', icon: '🎮', title: 'GAMEOK Free Games & Puzzles', desc: '100 free games — cards, chess, Go, sudoku, word puzzles — no sign-up.', url: 'https://korenart.kr/play/en/' }
       ]
+    } ,
+    reviews: {
+      title: 'Reviews (used to improve our books & games)',
+      sub: 'Real visitor reviews — never edited or deleted.',
+      loading: 'Loading reviews…',
+      empty: 'No reviews yet — be the first to leave an honest one!',
+      ph: 'One-line review (e.g. Spot on!)',
+      nickPh: 'Nickname (optional · blank = Anonymous)',
+      anon: 'Anonymous',
+      send: 'Post review',
+      thanks: 'Thank you — your review is posted.',
+      err: 'Could not post right now. Please try again shortly.',
+      rate: 'Spam guard: up to 3 reviews per 10 minutes. Please try again shortly.',
+      pick: 'Please choose a star rating first.',
+      summary: '⭐ {avg} · {n} reviews',
+      more: 'See more reviews',
+      starAria: '{n} stars',
+      inputAria: 'One-line review'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

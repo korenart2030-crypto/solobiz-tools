@@ -446,7 +446,9 @@
       summary: '⭐ {avg} · 리뷰 {n}개',
       more: '리뷰 더 보기',
       starAria: '별점 {n}점',
-      inputAria: '한 줄 리뷰'
+      inputAria: '한 줄 리뷰',
+      nickPh: '닉네임 (선택 · 비우면 익명)', anon: '익명'
+
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

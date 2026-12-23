@@ -435,6 +435,24 @@
         { id: 'corel', icon: '🎨', title: 'CorelDRAW Graphics Suite 2026', desc: 'Logiciel de design professionnel pour Windows, Mac et Web', cta: 'En savoir plus →', url: 'https://www.tkqlhce.com/click-{PID}-17254962' },
         { id: 'rocket', icon: '🗣️', title: 'Rocket Languages — 20 % de réduction sur les cours primés', desc: 'Coréen, japonais, espagnol et plus · cours de langues en ligne', cta: 'Voir les cours →', url: 'https://www.dpbolvw.net/click-{PID}-15467038', urlGameok: 'https://www.jdoqocy.com/click-101966187-15467038' }
       ]
+    } ,
+    reviews: {
+      title: 'Avis (pris en compte pour nos livres et jeux)',
+      sub: 'De vrais avis de visiteurs — jamais retouchés ni supprimés.',
+      loading: 'Chargement des avis…',
+      empty: 'Aucun avis pour l’instant — laissez le premier avis sincère !',
+      ph: 'Avis en une ligne (ex. : C’est tout à fait ça !)',
+      nickPh: 'Pseudo (facultatif · vide = Anonyme)',
+      anon: 'Anonyme',
+      send: 'Publier l’avis',
+      thanks: 'Merci — votre avis est publié.',
+      err: 'Impossible d’enregistrer pour l’instant. Réessayez dans un instant.',
+      rate: 'Anti-spam : jusqu’à 3 avis par 10 minutes. Réessayez dans un instant.',
+      pick: 'Choisissez d’abord une note en étoiles.',
+      summary: '⭐ {avg} · {n} avis',
+      more: 'Voir plus d’avis',
+      starAria: '{n} étoiles',
+      inputAria: 'Avis en une ligne'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

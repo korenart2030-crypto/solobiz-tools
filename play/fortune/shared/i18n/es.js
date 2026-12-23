@@ -435,6 +435,24 @@
         { id: 'corel', icon: '🎨', title: 'CorelDRAW Graphics Suite 2026', desc: 'Software de diseño profesional para Windows, Mac y Web', cta: 'Saber más →', url: 'https://www.tkqlhce.com/click-{PID}-17254962' },
         { id: 'rocket', icon: '🗣️', title: 'Rocket Languages — 20 % de descuento en cursos premiados', desc: 'Coreano, japonés, español y más · cursos de idiomas en línea', cta: 'Ver cursos →', url: 'https://www.dpbolvw.net/click-{PID}-15467038', urlGameok: 'https://www.jdoqocy.com/click-101966187-15467038' }
       ]
+    } ,
+    reviews: {
+      title: 'Reseñas (las aplicamos en libros y juegos)',
+      sub: 'Reseñas reales de visitantes — nunca editadas ni borradas.',
+      loading: 'Cargando reseñas…',
+      empty: 'Aún no hay reseñas — ¡deja la primera sincera!',
+      ph: 'Reseña en una línea (p. ej. ¡Diste en el clavo!)',
+      nickPh: 'Apodo (opcional · vacío = Anónimo)',
+      anon: 'Anónimo',
+      send: 'Publicar reseña',
+      thanks: 'Gracias — tu reseña está publicada.',
+      err: 'No se pudo publicar ahora. Inténtalo de nuevo en un momento.',
+      rate: 'Antispam: hasta 3 reseñas cada 10 minutos. Inténtalo de nuevo en un momento.',
+      pick: 'Elige primero una puntuación con estrellas.',
+      summary: '⭐ {avg} · {n} reseñas',
+      more: 'Ver más reseñas',
+      starAria: '{n} estrellas',
+      inputAria: 'Reseña en una línea'
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
