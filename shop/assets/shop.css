@@ -479,3 +479,17 @@ body.lang-zh .sh-disc__pending{color:#a92c14}
   .sh-hero__ovl{left:0;right:0}
 }
 /* ==== end 68388 ==== */
+
+/* ==== 68453 — 쇼핑 히어로 직선 마감: 위 여백 0 · 이미지 1120 끝까지 직선 · 아래 글만 안쪽 들여쓰기 ==== */
+html body main#shMain .sh-hero { border-radius: 0 !important; padding: 0 0 24px !important; }
+html body main#shMain .sh-hero__inner { padding: 0 !important; }
+html body main#shMain .sh-hero__img { border-radius: 0 !important; margin: 0 !important; }
+html body main#shMain .sh-hero__ovl { border-radius: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; }
+html body main#shMain .sh-hero__inner > :not(.sh-hero__img):not(.sh-hero__ovl) { margin-left: 24px !important; margin-right: 24px !important; }
+html body main#shMain .sh-hero__inner > .sh-hero__kicker { margin-top: 20px !important; }
+@media (max-width: 600px) {
+  html body main#shMain .sh-hero { padding-bottom: 20px !important; }
+  html body main#shMain .sh-hero__inner > :not(.sh-hero__img):not(.sh-hero__ovl) { margin-left: 14px !important; margin-right: 14px !important; }
+  html body main#shMain .sh-hero__inner > .sh-hero__kicker { margin-top: 16px !important; }
+}
+/* ==== end 68453 ==== */
