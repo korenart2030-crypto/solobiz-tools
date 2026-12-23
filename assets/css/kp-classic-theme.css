@@ -1066,3 +1066,13 @@ html body #km-hero-form .kmhf__btn { min-height: 40px !important; padding: 4px 1
   html body #km-hero-form .kmhf__input { min-height: 50px !important; padding: 10px 14px !important; font-size: 16px !important; }
   html body #km-hero-form .kmhf__btn { min-height: 50px !important; padding: 10px 22px !important; font-size: 15px !important; }
 }
+
+/* 2026-12-23 u4 — ja / zh 헤더 로고 + 로고 아래 현지어(コレンアート · 科倫藝創) 확대 (390/360 한 줄 유지) */
+@media (max-width: 600px) {
+  html[lang="ja"] #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 22px !important; }
+  html[lang="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 26px !important; }
+}
+@media (max-width: 380px) {
+  html[lang="ja"] #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 19px !important; }
+  html[lang="zh"] #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 24px !important; }
+}
