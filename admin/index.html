@@ -583,6 +583,10 @@ table.src-tbl a:hover{text-decoration:underline}
         <h2>💰 수익 통합 카드 <small>실측 = Worker API · D1 회원 DB 구독 / 추정 = 광고·제휴·도서(직접 연동 전)</small></h2>
         <div id="revenue"></div>
       </section>
+      <section class="panel" id="consultPanel">
+        <h2>🔮 AI 정밀 상담 — 매출 · 원가 · 마진 <small>실측 OpenAI usage(대화 + TTS) · KST 오늘/이번 달/누적</small> <button type="button" class="chip" id="consultRefreshBtn" style="cursor:pointer;border:none">↻ 새로고침</button></h2>
+        <div id="consultStats"><p class="mut" style="font-size:13px;color:var(--muted)">불러오는 중…</p></div>
+      </section>
       <section class="panel">
         <h2>📐 집계·추정 기준 <small>숫자 읽는 법</small></h2>
         <div id="revNotes"></div>
@@ -760,6 +764,7 @@ table.src-tbl a:hover{text-decoration:underline}
       .then(function (d) {
         state.data = d;
         renderAll(d);
+        try { loadConsultStats(); } catch (eCS) {}
       })
       .catch(function (e) {
         if (e && e.status === 401) { logoutLocal("세션이 만료되었습니다. 다시 로그인해 주세요."); return; }
@@ -767,6 +772,55 @@ table.src-tbl a:hover{text-decoration:underline}
         setError("통계를 불러오지 못했습니다: " + (e && e.message ? e.message : e));
       })
       .then(function () { state.loading = false; });
+  }
+
+  /* ── 🔮 AI 정밀 상담 — 매출 · 원가 · 마진 (2026-12-24 · /api/admin/consult-stats) ── */
+  var CS_LANG = { ko: "한국어", en: "English", ja: "日本語", zh: "繁體中文", de: "Deutsch", fr: "Français", es: "Español" };
+  var csState = { loading: false, data: null };
+  function csUsd(v) { var n = Number(v || 0); return "$" + (n !== 0 && Math.abs(n) < 0.01 ? n.toFixed(4) : n.toFixed(2)); }
+  function csKrw(v) { return "₩" + Math.round(Number(v || 0)).toLocaleString("ko-KR"); }
+  function csNum(v) { return Number(v || 0).toLocaleString("ko-KR"); }
+  function loadConsultStats(force) {
+    if (csState.loading && !force) return;
+    var btn = $("consultRefreshBtn");
+    if (btn && !btn.__bound) {
+      btn.__bound = 1;
+      btn.addEventListener("click", function () { loadConsultStats(true); });
+    }
+    csState.loading = true;
+    api("/api/admin/consult-stats").then(function (d) {
+      csState.data = d; renderConsultStats(d);
+    }).catch(function (e) {
+      var box = $("consultStats");
+      if (box) box.innerHTML = '<p class="mut" style="color:var(--muted);font-size:13px">AI 상담 통계를 불러오지 못했습니다: ' + esc(e && e.message ? e.message : String(e)) + '</p>';
+    }).then(function () { csState.loading = false; });
+  }
+  function renderConsultStats(d) {
+    var box = $("consultStats"); if (!box) return;
+    var P = d.periods || {}, langs = ["ko", "en", "ja", "zh", "de", "fr", "es"];
+    var h = "";
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:0 0 12px">';
+    [["today", "오늘"], ["month", "이번 달"], ["all", "누적"]].forEach(function (pr) {
+      var p = P[pr[0]] || {};
+      h += '<div class="kpi tone-money"><div class="kpi-l">' + pr[1] + ' · 세션 <b>' + csNum(p.sessions) + '</b> <small>(결제 ' + csNum(p.paid_sessions) + ' · QA ' + csNum(p.test_sessions) + ')</small></div>';
+      h += '<div class="kpi-v">' + csKrw(p.revenue_krw) + ' <small>' + csUsd(p.revenue_usd) + '</small></div>';
+      h += '<div class="kpi-s">질문 <b>' + csNum(p.questions) + '</b> · 원가 <b>' + csKrw(p.cost_krw) + ' (' + csUsd(p.cost_usd) + ')</b><br>대화 ' + csUsd(p.chat_cost_usd) + ' + TTS ' + csUsd(p.tts_cost_usd) + ' (' + csNum(p.tts_count) + '건 · ' + csNum(p.tts_chars) + '자)<br>순마진 <b>' + csKrw(p.margin_krw) + '</b> · <b>' + (Number(p.margin_pct) || 0).toFixed(1) + '%</b></div></div>';
+    });
+    h += "</div>";
+    h += '<div class="table-wrap"><table class="tbl"><thead><tr><th>언어</th><th class="num">세션</th><th class="num">질문</th><th class="num">매출</th><th class="num">대화 원가</th><th class="num">TTS 원가 (건)</th><th class="num">총 원가</th><th class="num">순마진</th><th class="num">마진율</th></tr></thead><tbody>';
+    langs.forEach(function (l) {
+      var r = ((d.by_lang || {})[l] || {}).all || {};
+      h += '<tr><td><b>' + CS_LANG[l] + '</b> <small>' + l + '</small></td><td class="num">' + csNum(r.sessions) + '</td><td class="num">' + csNum(r.questions) + '</td><td class="num">' + csKrw(r.revenue_krw) + '<br><small>' + csUsd(r.revenue_usd) + '</small></td><td class="num">' + csUsd(r.chat_cost_usd) + '</td><td class="num">' + csUsd(r.tts_cost_usd) + ' <small>(' + csNum(r.tts_count) + ')</small></td><td class="num">' + csKrw(r.cost_krw) + '</td><td class="num">' + csKrw(r.margin_krw) + '</td><td class="num">' + (Number(r.margin_pct) || 0).toFixed(1) + '%</td></tr>';
+    });
+    h += "</tbody></table></div>";
+    var c = d.credit || {};
+    h += '<div style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:12.5px;line-height:1.6">';
+    h += '<b>💳 OpenAI 크레딧</b> — 최초 ' + csUsd(c.initial_usd) + ' · 실측 사용(대화+TTS) <b>' + csUsd(c.spent_usd) + '</b> (' + csKrw(c.spent_krw) + ') · 예상 잔여 <b>' + csUsd(c.estimated_remaining_usd) + '</b> (' + csKrw(c.estimated_remaining_krw) + ')';
+    h += ' · <a href="' + esc(c.billing_url || "https://platform.openai.com/settings/organization/billing") + '" target="_blank" rel="noopener">OpenAI Billing에서 실제 잔액 확인 ↗</a></div>';
+    h += '<ul style="margin:8px 0 0;padding-left:18px;font-size:11.5px;color:var(--muted);line-height:1.6">';
+    (d.notes || []).forEach(function (n) { h += "<li>" + esc(n) + "</li>"; });
+    h += "</ul>";
+    box.innerHTML = h;
   }
 
   /* ── 📄 관리자 전용 마스터 인수인계 개발서 (D1 admin_handoff_docs · admin 세션 인증) ── */

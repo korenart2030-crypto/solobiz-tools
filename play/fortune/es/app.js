@@ -773,6 +773,8 @@
     if (again) again.addEventListener('click', function () { var card = $('#form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
     mountReviews(root);
+    /* 2026-12-24 — AI 정밀 상담 문맥 맞춤 카드 (무료: 섹션 사이 3장 + 끝 1장 · 구독자/광고없음: 끝 1장만) */
+    try { if (g.ConsultPromo && g.ConsultPromo.mount) g.ConsultPromo.mount(root, { topic: 'general' }); } catch (eCP) {}
   }
 
   /* ---------- Reviews (real D1 only, zero fake numbers) ---------- */
