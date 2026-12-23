@@ -51,13 +51,13 @@
   function rvTitle() { return RV_TITLE[String(KP.lang || 'ko').toLowerCase()] || KP.t('rvTitle'); }
   /* 2026-12-23 결과 모달 한 줄 리뷰 프롬프트(실제 /api/reviews 로만 전송·가짜 수치 0) 7개국 문구 */
   var RVQ = {
-    ko: { empty: '아직 리뷰가 없어요 — 첫 후기를 남겨 주세요!', loading: '리뷰 불러오는 중…', ph: '한 줄 후기 (예: 어르신도 쉬워요!)', send: '리뷰 남기기' },
-    en: { empty: 'No reviews yet — be the first to leave one!', loading: 'Loading reviews…', ph: 'One-line review (e.g. Easy for my parents!)', send: 'Post review' },
-    ja: { empty: 'まだレビューはありません — 最初のひと言をお願いします！', loading: 'レビューを読み込み中…', ph: 'ひと言レビュー（例：お年寄りでも簡単！）', send: 'レビューを投稿' },
-    zh: { empty: '還沒有評價 — 歡迎留下第一句！', loading: '正在載入評價…', ph: '一句評價（例：長輩也能輕鬆玩！）', send: '送出評價' },
-    de: { empty: 'Noch keine Bewertungen — schreib die erste!', loading: 'Bewertungen werden geladen…', ph: 'Kurzfazit (z. B. Selbst für meine Eltern leicht!)', send: 'Bewertung senden' },
-    fr: { empty: 'Aucun avis pour l’instant — laissez le premier !', loading: 'Chargement des avis…', ph: 'Avis en une ligne (ex. : Simple pour mes parents !)', send: 'Publier l’avis' },
-    es: { empty: 'Aún no hay reseñas — ¡deja la primera!', loading: 'Cargando reseñas…', ph: 'Reseña en una línea (p. ej. ¡Fácil para mis padres!)', send: 'Publicar reseña' }
+    ko: { empty: '아직 리뷰가 없어요 — 첫 후기를 남겨 주세요!', loading: '리뷰 불러오는 중…', ph: '한 줄 평을 적어 주세요 (예: 어르신도 하기 쉬워요!)', nick: '닉네임 (선택 · 비우면 익명)', anon: '익명', send: '리뷰 남기기' },
+    en: { empty: 'No reviews yet — be the first to leave one!', loading: 'Loading reviews…', ph: 'Write a one-line review (e.g. Easy for my parents!)', nick: 'Nickname (optional · blank = Anonymous)', anon: 'Anonymous', send: 'Post review' },
+    ja: { empty: 'まだレビューはありません — 最初のひと言をお願いします！', loading: 'レビューを読み込み中…', ph: 'ひと言レビュー（例：お年寄りでも簡単！）', nick: 'ニックネーム（任意・空欄なら匿名）', anon: '匿名', send: 'レビューを投稿' },
+    zh: { empty: '還沒有評價 — 歡迎留下第一句！', loading: '正在載入評價…', ph: '一句評價（例：長輩也能輕鬆玩！）', nick: '暱稱（選填・留空為匿名）', anon: '匿名', send: '送出評價' },
+    de: { empty: 'Noch keine Bewertungen — schreib die erste!', loading: 'Bewertungen werden geladen…', ph: 'Kurzfazit schreiben (z. B. Selbst für meine Eltern leicht!)', nick: 'Spitzname (optional · leer = Anonym)', anon: 'Anonym', send: 'Bewertung senden' },
+    fr: { empty: 'Aucun avis pour l’instant — laissez le premier !', loading: 'Chargement des avis…', ph: 'Avis en une ligne (ex. : Simple pour mes parents !)', nick: 'Pseudo (facultatif · vide = Anonyme)', anon: 'Anonyme', send: 'Publier l’avis' },
+    es: { empty: 'Aún no hay reseñas — ¡deja la primera!', loading: 'Cargando reseñas…', ph: 'Reseña en una línea (p. ej. ¡Fácil para mis padres!)', nick: 'Apodo (opcional · vacío = Anónimo)', anon: 'Anónimo', send: 'Publicar reseña' }
   };
   /* 2026-12-24 — 운영팀(공식) 답글 · 작성자 이어 답글 (7개국) */
   var RVR = {
@@ -141,10 +141,14 @@
       })(i);
     }
     box.appendChild(starRow);
+    /* 2026-12-24 — 통일 양식: ① 한 줄 평 입력 ② 닉네임(선택 · 비우면 현지어 익명) ③ 리뷰 남기기 버튼 */
     var input = KP.h('input', { class: 'rvquick__text', type: 'text', maxlength: '200', placeholder: rvq('ph'), 'aria-label': rvq('ph') });
+    var nickIn = KP.h('input', { class: 'rvquick__nick', type: 'text', maxlength: '24', autocomplete: 'nickname', placeholder: rvq('nick'), 'aria-label': rvq('nick') });
     var submit = KP.h('button', { class: 'btn btn--primary btn--sm rvquick__send', type: 'button', 'data-rvq-send': '1' }, rvq('send'));
     var msg = KP.h('div', { class: 'rvquick__msg', 'aria-live': 'polite', 'data-rvq-msg': '1' });
-    box.appendChild(KP.h('div', { class: 'rvquick__row' }, [input, submit]));
+    box.appendChild(KP.h('div', { class: 'rvquick__row rvquick__row--text' }, [input]));
+    box.appendChild(KP.h('div', { class: 'rvquick__row rvquick__row--nick' }, [nickIn]));
+    box.appendChild(KP.h('div', { class: 'rvquick__row rvquick__row--send' }, [submit]));
     box.appendChild(msg);
     /* 2026-12-23 — [리뷰 모두 보기 →] : 결과 모달을 닫고 이 게임 전체 리뷰 목록(rvbox)으로 이동 */
     var moreBtn = KP.h('button', { class: 'rvquick__more', type: 'button', 'data-rvq-more': '1' }, (RVQ_MORE[lang] || RVQ_MORE.ko));
@@ -185,7 +189,7 @@
       var sent = qs.rating;
       qs.sending = true; submit.disabled = true; submit.textContent = KP.t('rvSending');
       fetch(API + '/reviews', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ slug: slug, lang: lang, rating: sent, nickname: '', comment: comment }) })
+        body: JSON.stringify({ slug: slug, lang: lang, rating: sent, nickname: (function () { var v = String((nickIn && nickIn.value) || '').trim(); return v || rvq('anon'); })(), comment: comment }) })
         .then(function (r) { return r.text().then(function (t) { return { status: r.status, t: t }; }); })
         .then(function (rs) {
           var t = rs.t, j = null; try { j = JSON.parse(t); } catch (e) {}
@@ -193,7 +197,7 @@
           if (j && j.ok === true) {
             msg.className = 'rvquick__msg rvquick__msg--ok';
             msg.textContent = j.message || KP.t('rvThanks');
-            input.value = ''; qs.rating = 0; paint();
+            input.value = ''; if (nickIn) nickIn.value = ''; qs.rating = 0; paint();
             if (j.summary && langMatch(j.review || { lang: lang })) paintSum(j.summary);
             loadSum();
             /* 목록 쪽(rvbox)도 바로 새 리뷰를 보여 주도록 낙관 반영 + 캐시 우회 재조회 */
@@ -357,7 +361,7 @@
       if (comment.length < 2) { msg.textContent = KP.t('rvErrShort'); try { ta.focus(); } catch (e) {} return; }
       var ratingSent = cur.rating;
       cur.submitting = true; submit.disabled = true; submit.textContent = KP.t('rvSending');
-      fetch(API + '/reviews', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slug: slug, lang: KP.lang, rating: cur.rating, nickname: nickname, comment: comment }) })
+      fetch(API + '/reviews', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slug: slug, lang: KP.lang, rating: cur.rating, nickname: nickname || (RVQ[String(KP.lang || 'ko').toLowerCase()] || RVQ.ko).anon || '익명', comment: comment }) })
         .then(function (r) { return r.text().then(function (t) { return { status: r.status, t: t }; }); })
         .then(function (rs) {
           var t = rs.t, j = null; try { j = JSON.parse(t); } catch (e) {}
