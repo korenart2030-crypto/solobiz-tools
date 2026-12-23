@@ -947,3 +947,7 @@ html body [hidden],
 html body button[hidden],
 html body .btn[hidden],
 html body .rev-more[hidden] { display: none !important; }
+
+/* 2026-12-23 r02 — 리더 본문 크기 7개국 통일: ko/en/ja/zh(sub-modal.css)와 같게 de/fr/es 도 --fs 21.5px(모바일)·23px(≥768) */
+body.fs-l{--fs:21.5px}
+@media (min-width:768px){body.fs-l{--fs:23px}}

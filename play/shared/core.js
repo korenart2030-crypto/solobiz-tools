@@ -2918,7 +2918,7 @@
       return true;
     };
     try {
-      navigator.serviceWorker.register('../sw.js?v=20261223ui5', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('../sw.js?v=20261223r02', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
         try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
         try {

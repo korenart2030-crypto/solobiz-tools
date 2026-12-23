@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * · 상품 상세 페이지(/store/p/{ko,en,ja,zh}/{slug}.html) 하단에 자동으로 붙습니다.
  *   (스크립트 한 줄만 넣으면 reviews.css 도 자동 주입)
- *     <script src="https://korenart.kr/store/assets/js/reviews.js?v=20261223ui5" defer></script>
+ *     <script src="https://korenart.kr/store/assets/js/reviews.js?v=20261223r02" defer></script>
  * · API 기본 주소: window.KORENART_REVIEWS_API_BASE || <meta name="korenart-reviews-api">
  *                  || https://korenart-reviews-api.korenart2030.workers.dev/api   (Cloudflare Worker 실서버)
  * · 서버가 아직 배포되지 않았거나 오프라인이어도 UI 는 깨짐/에러 없이 렌더링됩니다.

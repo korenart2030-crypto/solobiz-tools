@@ -822,7 +822,7 @@
       var LOGO_H = LOGO_KIND === 'ja' ? '185' : (LOGO_KIND === 'zh' ? '189' : '104');
       var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KORENART' });
       var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
-      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223ui5', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223r02', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
       brand.appendChild(kpMark);
       brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
@@ -913,7 +913,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261223ui5', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261223r02', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */
