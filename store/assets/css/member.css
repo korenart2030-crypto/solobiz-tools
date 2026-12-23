@@ -781,3 +781,7 @@ html.mz-reader .topbar a.mz-homebtn{height:22px;padding:0 .55em;font-size:.66em;
 .km-libbook__acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .km-libbook__acts .km-btn{text-decoration:none !important;display:inline-flex;align-items:center;justify-content:center;min-height:36px}
 .km-libbook__warn{display:block;margin-top:6px;color:#8A5A12 !important;font-weight:700;font-size:11.8px;line-height:1.4}
+
+/* 2026-12-23 — 인앱 브라우저(네이버·카톡) 인쇄 제한 안내 토스트 */
+.mz-print-toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:100100;display:none;padding:12px 14px;border-radius:14px;background:#10368B;color:#FFFFFF;font-size:14px;font-weight:800;line-height:1.5;text-align:center;box-shadow:0 10px 26px -10px rgba(0,0,0,.5);word-break:keep-all;overflow-wrap:break-word}
+.mz-print-toast.on{display:block}

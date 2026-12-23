@@ -3894,6 +3894,34 @@
   };
   var PRINT_MODAL_ID = "mz-print-modal";
 
+  /* 2026-12-23 — 인앱 브라우저(네이버·카카오톡 등)는 window.print() 가 열리지 않는다 → 친절 안내 토스트 */
+  var PRINT_INAPP_TXT = {
+    ko: "📱 네이버·카카오톡 같은 앱 안에서는 인쇄 창이 열리지 않아요. 오른쪽 위 ⋮ → ‘다른 브라우저로 열기(크롬)’ 후 인쇄해 주세요.",
+    en: "📱 Print dialogs don't open inside in-app browsers like Naver or KakaoTalk. Tap ⋮ (top right) → ‘Open in browser (Chrome)’ and print from there.",
+    ja: "📱 Naver や KakaoTalk などのアプリ内ブラウザでは印刷画面が開きません。右上の ⋮ →「ブラウザで開く（Chrome）」から印刷してください。",
+    zh: "📱 在 Naver、KakaoTalk 等 App 內建瀏覽器中無法開啟列印視窗。請點右上角 ⋮ →「以其他瀏覽器開啟（Chrome）」後再列印。",
+    de: "📱 In In-App-Browsern wie Naver oder KakaoTalk öffnet sich kein Druckdialog. Oben rechts ⋮ → „In anderem Browser öffnen (Chrome)“ und dort drucken.",
+    fr: "📱 La fenêtre d’impression ne s’ouvre pas dans les navigateurs intégrés (Naver, KakaoTalk…). En haut à droite ⋮ → « Ouvrir dans un navigateur (Chrome) », puis imprimez.",
+    es: "📱 El diálogo de impresión no se abre en navegadores integrados como Naver o KakaoTalk. Arriba a la derecha ⋮ → «Abrir en navegador (Chrome)» y luego imprima."
+  };
+  function printInApp() {
+    try { return /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || ""); } catch (e) { return false; }
+  }
+  function printInappMsg() {
+    var l = String(C.lang || (document.documentElement.getAttribute("lang") || "ko")).toLowerCase().slice(0, 2);
+    return PRINT_INAPP_TXT[l] || PRINT_INAPP_TXT.ko;
+  }
+  function printToast(msg) {
+    try {
+      var t = document.getElementById("mz-print-toast");
+      if (!t) { t = document.createElement("div"); t.id = "mz-print-toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); }
+      t.textContent = msg;
+      t.className = "mz-print-toast on";
+      clearTimeout(t.__tm);
+      t.__tm = setTimeout(function () { t.className = "mz-print-toast"; }, 7000);
+    } catch (e) {}
+  }
+
   function printIsOff(el) {
     if (!el) return true;
     return el.classList.contains("mz-off") || !!(el.closest && el.closest(".mz-off"));
@@ -4108,6 +4136,9 @@
     m.querySelector(".mz-print-modal__btn--cur").textContent = T.btnCur;
     m.querySelector(".mz-print-modal__btn--all").textContent = T.btnAll;
     m.querySelector(".mz-print-modal__tip").innerHTML = T.tip;
+    if (printInApp() || typeof window.print !== "function") {
+      try { m.querySelector(".mz-print-modal__tip").innerHTML = T.tip + '<br><b style="color:#B45309">' + printInappMsg() + '</b>'; } catch (e) {}
+    }
     m.querySelector(".mz-print-modal__x").setAttribute("aria-label", T.close);
     clearPrintState();
     m.classList.add("on");
@@ -4137,6 +4168,7 @@
     /* print() 직후(대화상자가 닫히면 afterprint) 원래 화면으로 복구 */
     setTimeout(function () {
       try { window.print(); } catch (e) { clearPrintState(); }
+      if (printInApp() || typeof window.print !== "function") setTimeout(function () { printToast(printInappMsg()); }, 350);
     }, 60);
   }
 

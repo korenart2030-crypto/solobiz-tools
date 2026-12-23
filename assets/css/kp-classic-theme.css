@@ -1238,3 +1238,16 @@ html body .kn-play-entry__txt small { color: #CFE0FF !important; }
 @media (prefers-color-scheme: dark) {
   html body .kn-play-entry a { background: linear-gradient(135deg, #091B4D, #10368B) !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 u17 — 검색창 텍스트·플레이스홀더 중앙 정렬 + 컨테이너 정중앙 (Store 7개국 · Shop 7개국)
+   · Store(.mbar): 오른쪽 '총 N종' 카운트 때문에 검색창이 왼쪽으로 20px 치우치던 것 → mbar 블록화 + 카운트 가운데
+   · Shop(.sh-search__in / #shSearchInput): text-align:start 였음 → center
+   ══════════════════════════════════════════════════════════════════════════ */
+html body .ux-topsearch .mbar { display: block !important; margin-left: auto !important; margin-right: auto !important; }
+html body .ux-topsearch .mbar .mcount { text-align: center !important; margin: 4px 0 0 !important; }
+html body .ux-topsearch .searchbox { margin-left: auto !important; margin-right: auto !important; max-width: 520px !important; width: 100% !important; }
+html body .ux-topsearch .searchbox input, html body #msearch { text-align: center !important; }
+html body .sh-search, html body .sh-search__row { margin-left: auto !important; margin-right: auto !important; }
+html body .sh-search__in, html body #shSearchInput { text-align: center !important; }
+html body .sh-search__in::placeholder, html body #shSearchInput::placeholder { text-align: center !important; }
