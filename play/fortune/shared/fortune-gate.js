@@ -9,8 +9,7 @@
    · Same birth data (date|hour|gender|calendar|type hash in localStorage) stays
      unlocked after paying once → reloading / printing never double-charges.
    · Transparent pre-action notice in TWO places (form submit area + right above
-     the unlock button); truthful rule: eBook PDF/EPUB file downloads are for
-     single-book buyers only — never promised to subscribers.
+     the unlock button); truthful rule: eBook PDF/EPUB downloads = single-book lifetime · monthly 1 book · annual 13 books (12+1 bonus) on payment.
    · @media print: 0% ads / 0% affiliate / 0% missions / 0% nav/buttons for
      both 3-ticket unlockers and subscribers; white paper, #10368B navy rules,
      A4 margins, ONE source line at the very bottom (KORENART · gameok.net).
@@ -34,7 +33,7 @@
     ko: {
       preLead: '📄 요약은 무료입니다. 상세 풀이 전체 + 광고·제휴·홍보 없는 깔끔한 A4 인쇄/PDF 저장 = 열람권 3장',
       convLine: '👑 구독자는 광고·제휴·홍보 없는 무제한 열람 + A4 사주 결과지 인쇄/PDF 무제한.',
-      truthLine: '전자책 파일(PDF·EPUB) 다운로드는 단권 구매자 전용입니다 — 구독에 포함되지 않습니다.',
+      truthLine: '전자책 파일(PDF·EPUB) 다운로드: 단권 구매 = 그 책 평생 소장 · 월 구독 = 매달 1권 · 연 구독 = 구독 즉시 보너스 1권 + 매달 1권(연 총 13권) 소장 다운로드.',
       lockTag: '상세 풀이 · 열람권 3장',
       lockTitle: '상세 풀이 전체 + A4 인쇄/PDF 저장',
       todayLabel: '오늘의 핵심 한 줄 (무료)',
@@ -51,7 +50,7 @@
     en: {
       preLead: '📄 The summary is free. Full detailed reading + clean A4 print / PDF save with zero ads, zero affiliate links and zero promos = 3 tickets',
       convLine: '👑 Subscribers get unlimited ad-free, affiliate-free and promo-free access, including A4 Fortune Print/PDF.',
-      truthLine: 'eBook file downloads (PDF/EPUB) are for single-book buyers only — never included with a subscription.',
+      truthLine: 'eBook file (PDF/EPUB) downloads: single book = yours forever · monthly = 1 book per month · annual = 1 bonus book instantly on subscribing + 1 every month (13 a year).',
       lockTag: 'Detailed reading · 3 tickets',
       lockTitle: 'Full detailed reading + A4 Print / PDF save',
       todayLabel: 'Today at a glance (free)',
@@ -68,7 +67,7 @@
     ja: {
       preLead: '📄 要約は無料です。詳細鑑定の全文 + 広告・提携・宣伝なしのきれいな A4 印刷／PDF 保存 = 閲覧券 3枚',
       convLine: '👑 購読者は広告・提携・宣伝なしの無制限閲覧 + A4 鑑定結果の印刷／PDF が無制限。',
-      truthLine: '電子書籍ファイル（PDF・EPUB）のダウンロードは単冊購入者専用です — 購読には含まれません。',
+      truthLine: '電子書籍ファイル（PDF・EPUB）のダウンロード：単冊購入＝その本を永久保存・月額プラン＝毎月1冊・年額プラン＝購読ですぐボーナス1冊＋毎月1冊（年間合計13冊）保存ダウンロード。',
       lockTag: '詳細鑑定 · 閲覧券 3枚',
       lockTitle: '詳細鑑定の全文 + A4 印刷／PDF 保存',
       todayLabel: '今日のひとこと（無料）',
@@ -85,7 +84,7 @@
     zh: {
       preLead: '📄 摘要免費。完整詳細解讀 + 無廣告・無聯盟・無宣傳的乾淨 A4 列印／PDF 儲存 = 閱覽券 3 張',
       convLine: '👑 訂閱者可享無廣告、無聯盟、無宣傳的無限閱覽 + A4 命盤結果列印／PDF 無限使用。',
-      truthLine: '電子書檔案（PDF・EPUB）下載僅限單冊購買者 — 不含在訂閱內。',
+      truthLine: '電子書檔案（PDF・EPUB）下載：單冊購買＝該書永久保存・月繳方案＝每月 1 本・年繳方案＝訂閱即送贈品 1 本＋每月 1 本（全年共 13 本）下載保存。',
       lockTag: '詳細解讀 · 閱覽券 3 張',
       lockTitle: '完整詳細解讀 + A4 列印／PDF 儲存',
       todayLabel: '今日重點一句（免費）',
@@ -102,7 +101,7 @@
     de: {
       preLead: '📄 Die Zusammenfassung ist gratis. Vollständige ausführliche Deutung + sauberer A4-Druck / PDF-Speichern ohne Werbung, ohne Partnerlinks und ohne Aktionen = 3 Pässe',
       convLine: '👑 Abonnenten erhalten unbegrenzt werbe-, partner- und aktionsfreien Zugang inklusive A4-Horoskop-Druck/PDF.',
-      truthLine: 'E-Book-Dateien (PDF/EPUB) stehen nur Einzelkäufern zum Download zur Verfügung – nicht im Abo enthalten.',
+      truthLine: 'E-Book-Datei (PDF/EPUB)-Downloads: Einzelkauf = für immer · Monatsabo = 1 Buch pro Monat · Jahresabo = 1 Bonus-Buch sofort beim Abschluss + 1 Buch pro Monat (13 pro Jahr).',
       lockTag: 'Ausführliche Deutung · 3 Pässe',
       lockTitle: 'Vollständige ausführliche Deutung + A4-Druck/PDF',
       todayLabel: 'Heute auf einen Blick (gratis)',
@@ -119,7 +118,7 @@
     fr: {
       preLead: '📄 Le résumé est gratuit. Lecture détaillée complète + impression A4 / enregistrement PDF propre, sans publicité, sans liens d’affiliation et sans promotion = 3 passes',
       convLine: '👑 Les abonnés bénéficient d’un accès illimité sans publicité, sans affiliation et sans promotion, y compris l’impression A4 du thème / PDF.',
-      truthLine: 'Le téléchargement des fichiers e-book (PDF/EPUB) est réservé aux acheteurs d’un seul livre — non inclus dans l’abonnement.',
+      truthLine: 'Téléchargement des fichiers e-book (PDF/EPUB) : achat à l’unité = à vie · mensuel = 1 livre par mois · annuel = 1 livre bonus dès l’abonnement + 1 par mois (13 par an).',
       lockTag: 'Lecture détaillée · 3 passes',
       lockTitle: 'Lecture détaillée complète + impression A4 / PDF',
       todayLabel: 'L’essentiel du jour (gratuit)',
@@ -136,7 +135,7 @@
     es: {
       preLead: '📄 El resumen es gratis. Lectura detallada completa + impresión A4 / guardar en PDF limpio, sin anuncios, sin enlaces de afiliado y sin promociones = 3 pases',
       convLine: '👑 Los suscriptores tienen acceso ilimitado sin anuncios, sin afiliación y sin promociones, incluida la impresión A4 de la carta / PDF.',
-      truthLine: 'La descarga de archivos de e-book (PDF/EPUB) es solo para compradores de un solo libro: no está incluida en la suscripción.',
+      truthLine: 'Descarga de archivos de e-book (PDF/EPUB): compra individual = para siempre · mensual = 1 libro al mes · anual = 1 libro de regalo al suscribirse + 1 al mes (13 al año).',
       lockTag: 'Lectura detallada · 3 pases',
       lockTitle: 'Lectura detallada completa + impresión A4 / PDF',
       todayLabel: 'Lo esencial de hoy (gratis)',
