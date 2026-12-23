@@ -1064,9 +1064,19 @@
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1) return;
     var t = ev.target;
     if (!t || !t.closest) return;
-    var a = t.closest('.pagetop a[href*="/store/p/"]');
+    var a = t.closest('.pagetop a[href*="/store/p/"], a[href*="/store/p/"]');
     if (!a) return;
     if (!/\/read\//.test(location.pathname || '')) return;
+    if (!a.closest('.pagetop')) {
+      /* 2026-12-23 — 구형 리더(.pagetop 없음): 이 책의 상품/완결판 링크도 PDP 이동 대신 3단 구매·구독 모달로 */
+      var _h = a.getAttribute('href') || '';
+      var _m = _h.match(/\/store\/p\/[a-z]{2}\/([a-z0-9-]+)\.html/);
+      var _p = String(location.pathname || '').match(/^\/read\/([a-z0-9-]+)\//);
+      if (!_m || !_p) return;
+      var _ts = _m[1], _rs = _p[1];
+      var _nm = function (x) { return String(x).replace(/^cert-/, ''); };
+      if (!(_ts === _rs || _nm(_ts) === _nm(_rs) || _ts.indexOf(_rs) >= 0 || _rs.indexOf(_ts) >= 0)) return;
+    }
     ev.preventDefault();
     ev.stopPropagation();
     openBuy({ lang: pageLang() || S.lang });
@@ -1093,7 +1103,7 @@
         b.removeAttribute('disabled');
         b.setAttribute('aria-disabled', 'false');
         b.setAttribute('data-ksm-sub', '1');
-        try { b.textContent = LBL[S.lang] || LBL.en; b.style.opacity = '1'; b.style.cursor = 'pointer'; } catch (e1) {}
+        try { var _lg = (S.inited && S.lang) ? S.lang : (typeof detectLang === 'function' ? detectLang(S.cfg || {}) : (S.lang || 'en')); b.textContent = LBL[_lg] || LBL.en; b.style.opacity = '1'; b.style.cursor = 'pointer'; } catch (e1) {}
       }
     } catch (e) {}
   }

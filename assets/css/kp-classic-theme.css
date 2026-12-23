@@ -1255,3 +1255,25 @@ html body .sh-search__in::placeholder, html body #shSearchInput::placeholder { t
 /* 2026-12-23 pa — /read/ pagetop: meta line + link line clean wrap (no orphan '·', keep-all, balanced) */
 html body .pagetop{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;align-items:center !important;gap:0 6px !important;line-height:1.45 !important;padding:5px 10px !important;word-break:keep-all !important}
 html body .pagetop a{display:inline-block !important;text-wrap:balance;line-height:1.45 !important;border-bottom:1px solid #10368B !important}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 u19 — 웹툰·동화형 리더(header.top > .topin) 67종 로고도 KORENART 1단어로 통일
+   · 옛 베이지 [KP] 배지(.ux-tlogo__mark)·PRESS(.ux-tlogo__tx small) 숨김
+   · 남색/흑색 상단바 위 흰 글씨
+   ══════════════════════════════════════════════════════════════════════════ */
+html body header.top .ux-tlogo {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 4px 0 0 !important; gap: 0 !important; height: auto !important;
+  color: #FFFFFF !important;
+}
+html body header.top .ux-tlogo:hover { filter: none !important; }
+html body header.top .ux-tlogo__mark { display: none !important; }
+html body header.top .ux-tlogo__tx small { display: none !important; }
+html body header.top .ux-tlogo__tx {
+  color: #FFFFFF !important; font-size: 16px !important; font-weight: 900 !important;
+  letter-spacing: .01em !important; line-height: 1 !important;
+}
+@media (max-width: 430px) {
+  html body header.top .ux-tlogo__tx { font-size: 14.5px !important; }
+}

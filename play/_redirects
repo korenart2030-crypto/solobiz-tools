@@ -1,0 +1,8 @@
+# 2026-12-23 — gameok.net 레거시 /play/{lang}/ · /play/fortune/{lang}/ (구 외부 링크·북마크) 301 정리
+# fortune 규칙을 먼저(첫 매치 우선) — /play/:lang/* 가 /play/fortune/... 를 먼저 삼키지 않도록.
+/play/fortune/:lang/*  /fortune/:lang/:splat  301
+/play/fortune/:lang    /fortune/:lang/        301
+/play/fortune/:lang/   /fortune/:lang/        301
+/play/:lang/*          /:lang/:splat          301
+/play/:lang            /:lang/                301
+/play/:lang/           /:lang/                301
