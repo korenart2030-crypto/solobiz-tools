@@ -1124,3 +1124,14 @@ html body .top3__grid { gap: 12px !important; }
 html body .top3 .wrap { padding-left: 20px !important; padding-right: 20px !important; }
 html body .km-hero-form { width: calc(100% - 40px) !important; max-width: 1180px !important; }
 html body #km-hero-form { width: calc(100% - 40px) !important; max-width: 1180px !important; }
+
+/* 2026-12-23 u9 — #63327 대표 웹툰(.ux-wt): 박스는 가운데 정렬, 글씨는 왼쪽 정렬 */
+html body .ux-wt { margin-left: auto !important; margin-right: auto !important; justify-content: center !important; text-align: left !important; }
+html body .ux-wt__body { align-items: flex-start !important; text-align: left !important; }
+html body .ux-wt__tag, html body .ux-wt__t, html body .ux-wt__go { text-align: left !important; }
+
+/* 2026-12-23 u9 — #63294/#63305 괄호 안내가 어색하게 2줄로 끊기지 않게: 단어 단위 줄바꿈 + 줄 균형 */
+html body .km-share-end .km-share-end__t, html body .kmhf__label, html body .km-banner,
+html body .vipstrip__txt, html body .top3__h, html body .hero__lede, html body .sec__lead {
+  word-break: keep-all !important; overflow-wrap: break-word !important; text-wrap: balance;
+}
