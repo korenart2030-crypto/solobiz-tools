@@ -18,12 +18,15 @@
   var KEY = '';
   var LEGACY_KEY = '';
   var SESS_KEY = 'kn_my_shortcuts_sess_v2';
-  var MAX = 4;            /* 1줄 최대 바로가기 수 */
+  var MAX = 3;            /* 1줄 최대 바로가기 수 (unified-4tab-vault-patch-2026-12-24 — 고정 🗂️ 내 보관함 칩과 함께 4칸) */
   var MIN_VISITS = 2;     /* 2회 이상 방문(재방문)한 분에게만 */
   var MAX_ITEMS = 80;     /* 기억해 두는 항목 상한 */
   var MAX_TITLE = 120;
   var MOUNT_ID = 'my-shortcuts';
   var STYLE_ID = 'my-shortcuts-css';
+  /* unified-4tab-vault-patch-2026-12-24 — 책·웹툰 탭 고정 끝 칩 「🗂️ 내 보관함」 (흰 바탕 + 2px #10368B 테두리 + 굵은 #10368B 글씨, korenart.kr 단일 오리진) */
+  var VAULT_LABEL = { ko: '내 보관함', en: 'My Library', ja: 'マイ保管庫', zh: '我的收藏庫', de: 'Meine Sammlung', fr: 'Ma bibliothèque', es: 'Mi biblioteca' };
+  function vaultHref() { return 'https://korenart.kr/store/vault/' + (LANG === 'ko' ? '' : LANG + '/'); }
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
 
   /* ---------- 언어 ---------- */
@@ -114,8 +117,10 @@
       if ((t[f] === undefined || t[f] === '' || t[f] === null) && e[f] !== undefined) t[f] = e[f];
     }
   }
+  var ALLOWED_F = ['summary', 'detail', 'consult', 'today', 'tarot', 'compat', 'community'];
   function load() {
     var out = blank();
+    var purged = 0;
     var o = null;
     try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (o && typeof o === 'object') {
@@ -128,11 +133,17 @@
         if (k.indexOf('s:') === 0) continue;       /* 대분류 제외 */
         var v = null;
         if (isPKey(k)) v = normP(k, e);
-        else if (k.indexOf('g:') === 0 || k.indexOf('f:') === 0 || k.indexOf('q:') === 0) v = normOther(k, e);
+        else if (k.indexOf('f:') === 0) {
+          /* #67772 — 자주 찾는 것은 세부 기능 7개만: 포괄 라벨 f:saju 는 저장소에서도 제거 */
+          if (ALLOWED_F.indexOf(k.slice(2)) < 0) { purged++; continue; }
+          v = normOther(k, e);
+        }
+        else if (k.indexOf('g:') === 0 || k.indexOf('q:') === 0) v = normOther(k, e);
         if (v) out.items[k] = v;
       }
       if (o.msMerged) out.msMerged = 1;
     }
+    if (purged) { try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (eP) {} }
     /* 예전 Store 전용 키(kn_my_shortcuts_v2_<lang>) → 공용 키로 1회 합치기 */
     if (!out.msMerged) {
       try {
@@ -174,6 +185,54 @@
   }
   var STATE = load();
 
+  /* #67772 — 폰·PC·PWA 아이콘은 localStorage 가 서로 별개(기기·오리진별)라서, 이메일 로그인 상태면
+     자주 찾는 것(kn_recent_favs_v2_<lang>)을 D1 계정과 GET/POST /api/favs 로 합쳐 모든 기기에서 같게 만든다. */
+  var K_TOKEN = 'korenart_member_token_v1';
+  var SYNC_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
+  var _syncTimer = 0, _syncing = false, _applyingSync = false;
+  function syncToken() { try { return localStorage.getItem(K_TOKEN) || ''; } catch (e) { return ''; } }
+  function mergeFavStates(local, remote) {
+    var out = { visits: Math.max(Number(local && local.visits) || 0, Number(remote && remote.visits) || 0), items: {} };
+    var ks = Object.keys((local && local.items) || {});
+    for (var i = 0; i < ks.length; i++) { var e = local.items[ks[i]]; if (e) out.items[ks[i]] = JSON.parse(JSON.stringify(e)); }
+    var rk = Object.keys((remote && remote.items) || {});
+    for (var j = 0; j < rk.length; j++) {
+      var k = rk[j], r = remote.items[k]; if (!r) continue;
+      if (k.indexOf('f:') === 0 && ALLOWED_F.indexOf(k.slice(2)) < 0) continue;
+      if (!out.items[k]) { out.items[k] = JSON.parse(JSON.stringify(r)); continue; }
+      var t = out.items[k];
+      t.c = Math.max(Number(t.c) || 0, Number(r.c) || 0);
+      t.t = Math.max(Number(t.t) || 0, Number(r.t) || 0);
+      for (var f in r) { if (f === 'c' || f === 't') continue; if ((t[f] === undefined || t[f] === '' || t[f] === null) && r[f] !== undefined) t[f] = r[f]; }
+    }
+    return out;
+  }
+  function favsSyncNow() {
+    var tok = syncToken(); if (!tok || _syncing) return;
+    _syncing = true;
+    fetch(SYNC_API + '/favs?token=' + encodeURIComponent(tok) + '&lang=' + LANG, { cache: 'no-store', headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + tok } })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        if (j && j.ok && j.state && j.state.items) {
+          _applyingSync = true;
+          var merged = mergeFavStates(STATE, j.state);
+          STATE.items = merged.items; STATE.visits = merged.visits;
+          save();
+          _applyingSync = false;
+          try { render(); } catch (eR) {}
+        }
+        return fetch(SYNC_API + '/favs', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ token: tok, lang: LANG, state: { visits: STATE.visits || 0, items: STATE.items } }) });
+      })
+      .catch(function () {})
+      .then(function () { _syncing = false; });
+  }
+  function scheduleFavsSync() {
+    if (_applyingSync) return;
+    if (!syncToken()) return;
+    try { clearTimeout(_syncTimer); } catch (e) {}
+    _syncTimer = setTimeout(favsSyncNow, 1200);
+  }
+
   function save() {
     try {
       var ks = Object.keys(STATE.items);
@@ -186,6 +245,7 @@
       STATE.v = 3;
       STATE.lang = LANG;
       localStorage.setItem(KEY, JSON.stringify(STATE));
+      try { scheduleFavsSync(); } catch (eS) {}
     } catch (e) {}
   }
 
@@ -310,11 +370,14 @@
     '.ms__head{display:flex;align-items:center;gap:6px;min-width:0;margin:0 2px 6px}',
     '.ms__title{font-size:clamp(14px,3.6vw,15.5px);font-weight:800;color:#10368B;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.ms__row{display:flex;flex-wrap:nowrap;gap:8px}',
+    '.ms__row--solo .ms__chip{max-width:none!important}',
     '.ms__empty{margin:0;padding:10px 6px;text-align:center;font-size:clamp(12.5px,3.2vw,14px);font-weight:700;color:#334155;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}',
     '.ms__chip{flex:1 1 0;max-width:calc((100% - 24px) / 4);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 5px;margin:0;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#10368B!important;text-decoration:none!important;font:inherit;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}',
     '.ms__chip:hover{background:#FFFFFF;border-color:#10368B}',
     '.ms__chip:active{transform:translateY(1px)}',
     '.ms__chip:focus-visible{outline:3px solid #10368B;outline-offset:2px}',
+    '.ms__chip--vault{background:#FFFFFF!important;border:2px solid #10368B!important;color:#10368B!important;box-shadow:0 1px 0 rgba(16,54,139,.12)}',
+    '.ms__chip--vault .ms__t{color:#10368B!important;font-weight:900}',
     '.ms__thumb{width:24px;height:32px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:hidden;background:#FFFFFF;border:1px solid #CBD5E1}',
     '.ms__thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}',
     '.ms__ico{font-size:20px;line-height:1;flex:0 0 auto}',
@@ -436,6 +499,18 @@
     return chip;
   }
 
+  function makeVaultChip() {
+    var a = document.createElement('a');
+    a.className = 'ms__chip ms__chip--vault';
+    a.setAttribute('href', vaultHref());
+    a.setAttribute('data-ms-vault', '1');
+    a.setAttribute('title', VAULT_LABEL[LANG] || VAULT_LABEL.en);
+    var ic = document.createElement('span'); ic.className = 'ms__ico'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = '🗂️';
+    var tt = document.createElement('span'); tt.className = 'ms__t'; tt.textContent = VAULT_LABEL[LANG] || VAULT_LABEL.en;
+    a.appendChild(ic); a.appendChild(tt);
+    return a;
+  }
+
   function render() {
     try {
       ensureCss();
@@ -459,12 +534,13 @@
         em.setAttribute('data-ms-empty', '1');
         em.textContent = EMPTY[LANG] || EMPTY.en;
         box.appendChild(em);
-      } else {
-        var row = document.createElement('div');
-        row.className = 'ms__row';
-        for (var i = 0; i < list.length; i++) row.appendChild(makeChip(list[i]));
-        box.appendChild(row);
       }
+      /* unified-4tab-vault-patch — 내가 본 책·웹툰(최대 3) + 맨 끝 고정 「🗂️ 내 보관함」 칩 */
+      var row = document.createElement('div');
+      row.className = 'ms__row' + (list.length ? '' : ' ms__row--solo');
+      for (var i = 0; i < list.length; i++) row.appendChild(makeChip(list[i]));
+      row.appendChild(makeVaultChip());
+      box.appendChild(row);
 
       while (host.firstChild) host.removeChild(host.firstChild);
       host.appendChild(box);
@@ -480,6 +556,7 @@
       countVisit();
       mountHost();
       render();
+      try { scheduleFavsSync(); } catch (eS0) {}
       try { document.addEventListener('click', onClickCapture, true); } catch (e) {}
     } catch (e) {}
   }

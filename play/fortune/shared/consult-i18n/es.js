@@ -157,5 +157,12 @@ window.CONSULT_I18N = {
  "preMsgTpl": "Lectura para: {t} · Nombre: {n} · Nacimiento: {d} ({c}) · Hora: {tm} · Ciudad: {p}",
  "preTimeUnknownTxt": "no la sé",
  "preShowCal": false,
- "preShowPlace": true
+ "preShowPlace": true,
+ "subCredHaveTpl": "🎁 Ventaja de suscripción · aún te quedan {n} consulta(s) IA incluidas este mes",
+ "subCredCtaTpl": "🎁 Empezar gratis con una consulta incluida (quedan {n})",
+ "subCredNone": "Has usado todas las consultas IA incluidas este mes — el próximo mes se añadirá 1 nueva.",
+ "subCredAnnualNote": "Mensual: 1 al mes · Anual: 3 de regalo + 1 al mes = 15 al año",
+ "subCredModalHint": "Las consultas incluidas en tu suscripción empiezan al instante sin coste extra (72 h · A4/PDF de por vida).",
+ "errSubRequired": "Esta ventaja es solo para suscriptores — las consultas incluidas están disponibles con una suscripción activa.",
+ "errNoCredit": "Has usado todas las consultas IA incluidas este mes — el próximo mes se añadirá 1 nueva."
 };

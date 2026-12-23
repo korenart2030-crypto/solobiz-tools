@@ -157,5 +157,12 @@ window.CONSULT_I18N = {
  "preMsgTpl": "諮詢對象：{t}・姓名：{n}・出生日期：{d}（{c}）・出生時辰：{tm}・出生地：{p}",
  "preTimeUnknownTxt": "不清楚",
  "preShowCal": true,
- "preShowPlace": false
+ "preShowPlace": false,
+ "subCredHaveTpl": "🎁 訂閱禮遇 · 本月尚餘 {n} 次內含 AI 諮詢",
+ "subCredCtaTpl": "🎁 用訂閱內含諮詢免費開始（尚餘 {n} 次）",
+ "subCredNone": "本月內含的 AI 諮詢已全部使用 — 下個月將再贈送 1 次。",
+ "subCredAnnualNote": "月訂閱：每月 1 次 · 年訂閱：迎賓 3 次＋每月 1 次＝每年 15 次",
+ "subCredModalHint": "訂閱內含諮詢不需額外付費即可開始（72 小時 · A4/PDF 永久保存）。",
+ "errSubRequired": "此禮遇僅限訂閱會員 — 僅在訂閱有效期內可使用內含諮詢。",
+ "errNoCredit": "本月內含的 AI 諮詢已全部使用 — 下個月將再贈送 1 次。"
 };

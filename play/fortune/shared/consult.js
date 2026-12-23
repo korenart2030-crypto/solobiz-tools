@@ -53,7 +53,10 @@
     currentAudio: null,
     currentTtsBtn: null,
     lastMemberToken: '',
-    loginPoll: null
+    loginPoll: null,
+    subCredits: null,
+    subCredErr: '',
+    subBusy: false
   };
 
   /* ── 공통: API ─────────────────────────────────────────────────────────── */
@@ -72,7 +75,8 @@
       CONSULT_ORDER_USED: D.errOrderUsed, CONSULT_ORDER_NOT_PAID: D.errOrderNotPaid,
       CONSULT_EMPTY_MESSAGE: D.errEmpty, CONSULT_MESSAGE_TOO_LONG: D.errLong,
       CONSULT_QUOTA_EXCEEDED: D.errQuota, CONSULT_SESSION_EXPIRED: D.errExpired,
-      CONSULT_UPSTREAM_ERROR: D.errUpstream, CONSULT_LANGUAGE_GUARD: D.errUpstream
+      CONSULT_UPSTREAM_ERROR: D.errUpstream, CONSULT_LANGUAGE_GUARD: D.errUpstream,
+      CONSULT_SUB_REQUIRED: D.errSubRequired, CONSULT_NO_CREDIT: D.errNoCredit
     };
     return (code && map[code]) || (res && res.j && res.j.error && res.j.error.message) || D.errGeneric;
   }
@@ -105,6 +109,7 @@
     if (D.phoneLine) html += '<p class="c-phone-line">' + esc(D.phoneLine) + '</p>';
     html += '<ul class="c-strengths">' + strengths + '</ul>';
     html += '<p class="c-engine">' + esc(D.engineLine) + ' <small class="c-engine__p">' + esc(D.enginePowered || 'powered by OpenAI API') + '</small></p>';
+    html += '<div class="c-subcred" id="cSubCred" hidden data-subcred="1"></div>';
     html += '<div class="c-cta-wrap"><button type="button" class="c-cta" id="cStartBtn">' + esc(D.ctaStart) + '</button></div>';
     html += '</section>';
 
@@ -157,6 +162,7 @@
       '<div class="c-modal__box">' +
       '<button type="button" class="c-modal__x" id="cModalClose" aria-label="' + esc(D.close) + '">✕</button>' +
       '<h2 class="c-modal__t">' + esc(D.checkoutTitle) + '</h2>' +
+      '<div id="cSubCredModal" data-subcred-modal="1" hidden></div>' +
       '<p class="c-modal__price">' + esc(D.checkoutPriceLine) + '</p>' +
       '<button type="button" class="c-cta c-cta--block" id="cGoPay">' + esc(D.goPay) + '</button>' +
       '<p class="c-pending" id="cPayPending" hidden>' + esc(D.payPending) + '</p>' +
@@ -770,6 +776,7 @@
     $$('.c-savebar').forEach(function (el) { el.remove(); });
     bindCurrentSession();
     loadLibrary();
+    loadSubCredits();
     if (state.session && state.session.session_id) {
       var n = $('#cNotice');
       if (n && n.hidden) { n.hidden = false; n.textContent = D.savedBadge; }
@@ -781,7 +788,7 @@
     state.loginPoll = setInterval(function () {
       var t = memberToken();
       if (t && t !== state.lastMemberToken) { state.lastMemberToken = t; onLoggedIn(); }
-      else if (!t && state.lastMemberToken) { state.lastMemberToken = ''; loadLibrary(); }
+      else if (!t && state.lastMemberToken) { state.lastMemberToken = ''; loadLibrary(); state.subCredits = null; state.subCredErr = ''; renderSubCredits(); }
     }, 2500);
     try { window.addEventListener('storage', function (ev) { if (ev && ev.key === K_MEMBER_TOKEN) { var t = memberToken(); if (t && t !== state.lastMemberToken) { state.lastMemberToken = t; onLoggedIn(); } } }); } catch (e) { }
     try { doc.addEventListener('km:member', function () { var t = memberToken(); if (t && t !== state.lastMemberToken) { state.lastMemberToken = t; onLoggedIn(); } }); } catch (e2) { }
@@ -795,11 +802,86 @@
     openModal();
   }
 
+  /* ── CONSULT-SUBCREDITS-20261224 — 구독 포함 AI 상담 크레딧 (월 1 · 연 15) — Worker 2026-12-24-subconsultcredits-v1 ── */
+  function renderSubCredits() {
+    var c = state.subCredits || null;
+    var html = '';
+    if (c && c.subscriber) {
+      var n = Number(c.remaining) || 0;
+      if (n > 0) {
+        html += '<p class="c-subcred__line"><b>' + esc((D.subCredHaveTpl || '').replace('{n}', String(n))) + '</b>';
+        html += '<small>' + esc(D.subCredAnnualNote || '') + '</small></p>';
+        html += '<button type="button" class="c-subcred__btn" id="cSubRedeemBtn" data-sub-redeem="1">' + esc((D.subCredCtaTpl || '').replace('{n}', String(n))) + '</button>';
+      } else {
+        html += '<p class="c-subcred__line c-subcred__line--none">' + esc(D.subCredNone || '') + '</p>';
+      }
+      if (state.subCredErr) html += '<p class="c-subcred__err" role="alert">' + esc(state.subCredErr) + '</p>';
+    }
+    var box = $('#cSubCred'); if (box) { box.innerHTML = html; box.hidden = !html; }
+    var mbox = $('#cSubCredModal');
+    if (mbox) {
+      var mc = (c && c.subscriber && (Number(c.remaining) || 0) > 0);
+      var mh = '';
+      if (mc) {
+        mh += '<button type="button" class="c-subcred__btn c-subcred__btn--modal" id="cSubRedeemBtn2" data-sub-redeem="1">' + esc((D.subCredCtaTpl || '').replace('{n}', String(Number(c.remaining)))) + '</button>';
+        mh += '<p class="c-subcred__hint">' + esc(D.subCredModalHint || '') + '</p>';
+      }
+      if (state.subCredErr && mc) mh += '<p class="c-subcred__err" role="alert">' + esc(state.subCredErr) + '</p>';
+      mbox.innerHTML = mh; mbox.hidden = !mh;
+    }
+    $$('[data-sub-redeem]').forEach(function (b) { b.addEventListener('click', onSubRedeemClick); });
+  }
+  function loadSubCredits() {
+    var mt = memberToken();
+    if (!mt) { state.subCredits = null; state.subCredErr = ''; renderSubCredits(); return; }
+    apiGet('/api/consult/credits?token=' + encodeURIComponent(mt)).then(function (res) {
+      if (res.status !== 200 || !res.j || !res.j.ok) { state.subCredits = null; renderSubCredits(); return; }
+      state.subCredits = res.j;
+      renderSubCredits();
+    }).catch(function () { });
+  }
+  function onSubRedeemClick() {
+    var mt = memberToken();
+    if (!mt) { openLogin(); return; }
+    if (state.subBusy) return;
+    state.subBusy = true;
+    state.subCredErr = '';
+    $$('[data-sub-redeem]').forEach(function (b) { b.disabled = true; });
+    apiPost('/api/consult/redeem-sub-credit', { token: mt, lang: LANG, topic: state.topic }).then(function (res) {
+      state.subBusy = false;
+      $$('[data-sub-redeem]').forEach(function (b) { b.disabled = false; });
+      if (res.status !== 200 || !res.j || !res.j.ok) {
+        state.subCredErr = errMsgFrom(res);
+        renderSubCredits();
+        showOrderErr(state.subCredErr);
+        return;
+      }
+      state.subCredErr = '';
+      saveSession(res.j);
+      if (state.subCredits) {
+        var rc = res.j.remaining_credits;
+        state.subCredits.remaining = (rc == null) ? Math.max(0, (Number(state.subCredits.remaining) || 0) - 1) : Number(rc);
+      }
+      closeModal();
+      enterChat(res.j, []);
+      renderSubCredits();
+      loadSubCredits();
+    }).catch(function () {
+      state.subBusy = false;
+      $$('[data-sub-redeem]').forEach(function (b) { b.disabled = false; });
+      state.subCredErr = D.errGeneric || '';
+      renderSubCredits();
+      showOrderErr(state.subCredErr);
+    });
+  }
+  /* == CONSULT-SUBCREDITS-20261224 end == */
+
   /* ── 부팅 ──────────────────────────────────────────────────────────────── */
   function boot() {
     if (!D || !D.heroTitle) return;
     mountShell();
     loadLibrary();
+    loadSubCredits();
     watchLogin();
     var oid = query('order_id') || query('checkout_id') || query('merchant_uid') || '';
     if (oid) { redeemOrder(oid); return; }
@@ -808,5 +890,5 @@
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  g.ConsultApp = { state: state, restore: restoreSession, openModal: openModal, buildPrint: buildPrint };
+  g.ConsultApp = { state: state, restore: restoreSession, openModal: openModal, buildPrint: buildPrint, loadSubCredits: loadSubCredits };
 })(window);

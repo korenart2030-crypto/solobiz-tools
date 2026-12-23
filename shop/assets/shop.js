@@ -380,3 +380,246 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (usedToday()) markDone(); });
   else if (usedToday()) markDone();
 })();
+
+/* ==== unified-4tab-vault-patch-2026-12-24 : 쇼핑 '내가 자주 찾는 것' + ☆/⭐ 찜 우선 정렬 ====
+   · #67709 — 「익명 관심사 / 도서·웹툰·게임·운세 방문 기록」 배너(#shForyou) 제거.
+     Store(.ms)·GAMEOK/Fortune(.rfs) 과 100% 동일한 컴팩트 박스(흰 바탕 + 왼쪽 5px #10368B + 얇은 테두리 + 1줄 칩 4칸, 최대 높이 동일).
+     들어가는 것은 **쇼핑 상품만**: ① ⭐ 찜한 상품(방문 횟수 많은 순 → 최근 순) → ② 일반 자주 방문 상품(방문 횟수 많은 순 → 최근 순).
+   · 상품 카드(article.sh-pick)마다 ☆/⭐ 찜 토글 버튼 1개 (카드 우상단 고정 — 레이아웃 점프 0)
+   · 저장: localStorage kn_shop_favs_v1_<lang> · kn_shop_visits_v1_<lang> (완전 익명·이 기기에만)
+   · 비어 있을 때도 박스 유지 + 1줄 현지어 안내 (#67141 · #66878 · Rule #34) */
+(function () {
+  'use strict';
+  if (window.__KN_SHOP_FAVS__) return;
+  window.__KN_SHOP_FAVS__ = true;
+
+  var L = {
+    ko: { title: '⭐ 내가 자주 찾는 것', empty: '아직 자주 본 상품이 없어요 — 마음에 드는 상품을 눌러 보시면 여기에 모아 드려요.', fav: '찜하기', faved: '찜함' },
+    en: { title: '⭐ My Frequent Picks', empty: 'No frequent products yet — tap a product you like and it will appear here.', fav: 'Add to favorites', faved: 'Favorited' },
+    ja: { title: '⭐ よく見るもの', empty: 'まだよく見る商品はありません — 気になる商品を押すと、ここに表示されます。', fav: 'お気に入りに追加', faved: 'お気に入り済み' },
+    zh: { title: '⭐ 我常看的', empty: '還沒有常看的商品 — 點一個喜歡的商品，就會收在這裡。', fav: '加入最愛', faved: '已加入最愛' },
+    de: { title: '⭐ Häufig besucht', empty: 'Noch keine häufig besuchten Produkte — tippen Sie ein Produkt an, dann erscheint es hier.', fav: 'Zu Favoriten', faved: 'Favorisiert' },
+    fr: { title: '⭐ Mes visites fréquentes', empty: 'Aucun produit consulté fréquemment — touchez un produit et il apparaîtra ici.', fav: 'Ajouter aux favoris', faved: 'En favori' },
+    es: { title: '⭐ Mis visitas frecuentes', empty: 'Aún no hay productos visitados con frecuencia: toque uno y aparecerá aquí.', fav: 'Añadir a favoritos', faved: 'En favoritos' }
+  };
+  var MAX_SHOW = 4;   /* 1줄 4칸 — Store·GAMEOK·Fortune '내가 자주 찾는 것' 과 동일 */
+  var lang = 'en';
+  var FAV_KEY = '', VIS_KEY = '';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  function readFavs() {
+    try {
+      var o = JSON.parse(localStorage.getItem(FAV_KEY) || 'null');
+      if (Array.isArray(o)) return o.map(String);
+      if (o && Array.isArray(o.ids)) return o.ids.map(String);
+    } catch (e) {}
+    return [];
+  }
+  function writeFavs(ids) { try { localStorage.setItem(FAV_KEY, JSON.stringify(ids || [])); } catch (e) {} }
+  function readVisits() {
+    try {
+      var o = JSON.parse(localStorage.getItem(VIS_KEY) || 'null');
+      if (o && o.items && typeof o.items === 'object' && !Array.isArray(o.items)) return o.items;
+      if (o && typeof o === 'object' && !Array.isArray(o)) return o;
+    } catch (e) {}
+    return {};
+  }
+  function writeVisits(items) { try { localStorage.setItem(VIS_KEY, JSON.stringify({ v: 1, items: items || {} })); } catch (e) {} }
+
+  function cardInfo(card) {
+    try {
+      if (!card) return null;
+      var a = card.querySelector('a.sh-pick__a') || card.querySelector('a[href]');
+      if (!a) return null;
+      var href = a.getAttribute('href') || '';
+      if (!/^https?:/.test(href)) return null;
+      var titleEl = card.querySelector('.sh-pick__title');
+      var title = '';
+      if (titleEl) {
+        var c = titleEl.cloneNode(true);
+        var forEl = c.querySelector('.sh-pick__for');
+        if (forEl && forEl.parentNode) forEl.parentNode.removeChild(forEl);
+        title = clean(c.textContent);
+      }
+      if (!title) title = clean(a.textContent).slice(0, 60);
+      if (!title) return null;
+      var cat = card.getAttribute('data-cat') || a.getAttribute('data-sh-cat') || 'x';
+      var img = card.querySelector('img.sh-pick__img, img');
+      var icoEl = card.querySelector('.sh-pick__ico');
+      return {
+        id: cat + '|' + title,
+        title: title, href: href, cat: cat,
+        img: img ? (img.getAttribute('src') || '') : '',
+        ico: icoEl ? clean(icoEl.textContent).slice(0, 4) || '🛍️' : '🛍️'
+      };
+    } catch (e) { return null; }
+  }
+
+  function paintStar(btn, on) {
+    var T = L[lang] || L.en;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? T.faved : T.fav);
+    btn.setAttribute('title', on ? T.faved : T.fav);
+    btn.textContent = on ? '⭐' : '☆';
+  }
+
+  function toggleFav(id) {
+    var favs = readFavs();
+    var i = favs.indexOf(id);
+    var on;
+    if (i >= 0) { favs.splice(i, 1); on = false; } else { favs.push(id); on = true; }
+    writeFavs(favs);
+    var btns = document.querySelectorAll('button[data-sh-fav]');
+    for (var k = 0; k < btns.length; k++) if (btns[k].getAttribute('data-sh-fav') === id) paintStar(btns[k], on);
+    renderBox();
+  }
+
+  function recordVisit(info) {
+    try {
+      if (!info) return;
+      var visits = readVisits();
+      var cur = visits[info.id] || { c: 0, t: 0 };
+      cur.c = Math.min(9999, (Number(cur.c) || 0) + 1);
+      cur.t = Date.now();
+      cur.title = info.title; cur.href = info.href; cur.cat = info.cat;
+      if (info.img) cur.img = info.img;
+      if (info.ico) cur.ico = info.ico;
+      visits[info.id] = cur;
+      var ks = Object.keys(visits);
+      if (ks.length > 80) {
+        ks.sort(function (a, b) { return (visits[b].c || 0) - (visits[a].c || 0); });
+        var keep = {};
+        for (var i = 0; i < 80; i++) keep[ks[i]] = visits[ks[i]];
+        visits = keep;
+      }
+      writeVisits(visits);
+      renderBox();
+    } catch (e) {}
+  }
+
+  function dropInterestBanner() {
+    /* #67709 — 「익명 관심사 / 도서·웹툰·게임·운세 방문 기록」 배너(#shForyou)는 쇼핑 '내가 자주 찾는 것' 에 넣지 않는다 */
+    try {
+      var fy = document.getElementById('shForyou');
+      if (fy && fy.parentNode) fy.parentNode.removeChild(fy);
+    } catch (e) {}
+  }
+
+  function ensureBox() {
+    var old = document.getElementById('shFavs');
+    if (old) return old;
+    var pills0 = document.getElementById('shPills');
+    var wrap = pills0 ? pills0.parentNode : (document.querySelector('#shMain .sh-wrap') || document.querySelector('.sh-wrap'));
+    if (!wrap) return null;
+    var sec = document.createElement('section');
+    sec.id = 'shFavs';
+    sec.className = 'sh-favs';
+    sec.setAttribute('data-sh-favs', '1');
+    sec.setAttribute('aria-labelledby', 'shFavsH');
+    sec.innerHTML = '<div class="sh-favs__box">' +
+      '<div class="sh-favs__head"><b id="shFavsH" class="sh-favs__title"></b></div>' +
+      '<p class="sh-favs__empty" id="shFavsEmpty" hidden></p>' +
+      '<div class="sh-favs__row" id="shFavsRow" hidden></div>' +
+      '</div>';
+    var pills = document.getElementById('shPills');
+    if (pills && pills.parentNode === wrap) wrap.insertBefore(sec, pills);
+    else wrap.insertBefore(sec, wrap.firstChild);
+    return sec;
+  }
+
+  function renderBox() {
+    var sec = ensureBox(); if (!sec) return;
+    var T = L[lang] || L.en;
+    var hEl = sec.querySelector('.sh-favs__title'); if (hEl) hEl.textContent = T.title;
+    var visits = readVisits(), favs = readFavs();
+    var items = [];
+    for (var id in visits) {
+      if (!Object.prototype.hasOwnProperty.call(visits, id)) continue;
+      var v = visits[id]; if (!v || !v.href || !v.title) continue;
+      items.push({ id: id, c: Number(v.c) || 0, t: Number(v.t) || 0, title: v.title, href: v.href, img: v.img || '', ico: v.ico || '🛍️', fav: favs.indexOf(id) >= 0 });
+    }
+    /* ① ⭐ 찜한 상품 (방문 횟수 많은 순 → 최근 순) → ② 일반 상품 (방문 횟수 많은 순 → 최근 순) */
+    items.sort(function (a, b) {
+      if (a.fav !== b.fav) return a.fav ? -1 : 1;
+      return (b.c - a.c) || (b.t - a.t);
+    });
+    items = items.slice(0, MAX_SHOW);
+    var row = sec.querySelector('#shFavsRow'), empty = sec.querySelector('#shFavsEmpty');
+    if (!items.length) {
+      row.innerHTML = ''; row.hidden = true; empty.hidden = false; empty.textContent = T.empty;
+      return;
+    }
+    empty.hidden = true; row.hidden = false;
+    var h = '';
+    items.forEach(function (it) {
+      var badge = it.fav ? '<span class="sh-favs__ico" aria-hidden="true">⭐</span>' : (it.img
+        ? '<span class="sh-favs__thumb"><img src="' + esc(it.img) + '" alt="" loading="lazy" decoding="async"></span>'
+        : '<span class="sh-favs__ico" aria-hidden="true">' + esc(it.ico) + '</span>');
+      h += '<a class="sh-favs__chip' + (it.fav ? ' is-fav' : '') + '" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer sponsored" data-fav-link="' + esc(it.id) + '" title="' + esc(it.title) + '">' +
+        badge + '<span class="sh-favs__t">' + esc(it.title) + '</span></a>';
+    });
+    row.innerHTML = h;
+  }
+
+  function addCardStars() {
+    var T = L[lang] || L.en;
+    var favs = readFavs();
+    var cards = document.querySelectorAll('article.sh-pick');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var ex = card.querySelector('button.sh-fav');
+      if (ex && ex.parentNode === card) continue;
+      var info = cardInfo(card); if (!info) continue;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sh-fav';
+      btn.setAttribute('data-sh-fav', info.id);
+      paintStar(btn, favs.indexOf(info.id) >= 0);
+      card.insertBefore(btn, card.firstChild);
+    }
+  }
+
+  function boot() {
+    var cfgEl = document.getElementById('shopConfig');
+    var cfg = {};
+    if (cfgEl) { try { cfg = JSON.parse(cfgEl.textContent || '{}') || {}; } catch (e) { cfg = {}; } }
+    lang = String(cfg.lang || (document.body && document.body.getAttribute('data-sh-lang')) || document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    if (!L[lang]) lang = 'en';
+    FAV_KEY = 'kn_shop_favs_v1_' + lang;
+    VIS_KEY = 'kn_shop_visits_v1_' + lang;
+    dropInterestBanner();
+    addCardStars();
+    renderBox();
+    try { setTimeout(dropInterestBanner, 300); setTimeout(function () { addCardStars(); renderBox(); }, 600); setTimeout(function () { addCardStars(); renderBox(); }, 1600); } catch (e) {}
+    document.addEventListener('click', function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.closest) return;
+        var fb = t.closest('button[data-sh-fav]');
+        if (fb) {
+          try { ev.preventDefault(); ev.stopPropagation(); } catch (e0) {}
+          toggleFav(fb.getAttribute('data-sh-fav'));
+          return;
+        }
+        var link = t.closest('a.sh-pick__a, a.sh-favs__chip');
+        if (link) {
+          var card = link.closest('article.sh-pick');
+          var info = card ? cardInfo(card) : null;
+          if (!info) {
+            var fid = link.getAttribute('data-fav-link') || '';
+            var visits = readVisits();
+            var v = visits[fid];
+            if (fid && v) info = { id: fid, title: v.title, href: v.href, cat: v.cat || 'x', img: v.img || '', ico: v.ico || '🛍️' };
+          }
+          if (info) recordVisit(info);
+        }
+      } catch (e) {}
+    }, true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.KNShopFavs = { render: renderBox, toggle: toggleFav };
+})();
+/* ==== end unified-4tab-vault-patch : shop ==== */

@@ -17,7 +17,7 @@
   if (window.__KN_RECENT_FAVS__) return;
   window.__KN_RECENT_FAVS__ = true;
 
-  var MAX = 4;
+  var MAX = 3;   /* unified-4tab-vault-patch — 고정 「🗂️ 내 보관함」 칩과 함께 한 줄 4칸 */
   var MIN_VISITS = 2;
   var MAX_ITEMS = 80;
   var MOUNT_ID = 'recent-favs';
@@ -108,24 +108,28 @@
     }
   };
 
-  /* 사주·운세 탭의 세부 도구 (f:) — 7개 언어 현지어 이름·아이콘·경로 */
+  /* unified-4tab-vault-patch-2026-12-24 — 사주·운세 탭 '내가 자주 찾는 것' 은 세부 기능만 기록·노출한다.
+     상단 탭과 겹치는 포괄 라벨 「사주·운세」 는 절대 기록/표시하지 않는다 (#67152).
+     요약 보기 · 정밀 분석 보기 · AI 정밀 상담 · 오늘의 운세 · 타로 · 궁합 · 커뮤니티 (7개국 현지어 · Rule #35 korenart.kr 단일 오리진) */
   var FT = {
-    saju: { ico: '🔮', t: { ko: '사주·운세', en: 'Astrology', ja: '占い・運勢', zh: '命理・運勢', de: 'Astrologie', fr: 'Thème astral', es: 'Astrología' } },
-    tarot: { ico: '🃏', t: { ko: '타로 3장 뽑기', en: 'Tarot 3-Card Draw', ja: 'タロット3枚引き', zh: '塔羅3張抽牌', de: 'Tarot: 3 Karten', fr: 'Tarot : 3 cartes', es: 'Tarot: 3 cartas' } },
-    dream: { ico: '🌙', t: { ko: '꿈해몽 사전', en: 'Dream Dictionary', ja: '夢占い辞典', zh: '解夢辭典', de: 'Traumdeutung', fr: 'Dictionnaire des rêves', es: 'Diccionario de sueños' } },
-    brain: { ico: '🧠', t: { ko: '두뇌 나이 테스트', en: 'Brain Age Test', ja: '脳年齢テスト', zh: '腦年齡測試', de: 'Gehirnalter-Test', fr: 'Test d’âge cérébral', es: 'Test de edad cerebral' } },
-    benefit: { ico: '💰', t: { ko: '숨은 지원금 자가진단', en: 'Hidden Benefits Check', ja: '給付・還付金セルフ診断', zh: '隱藏補助金自我檢測', de: 'Förderungen-Check', fr: 'Aides cachées', es: 'Ayudas ocultas' } }
+    summary: { ico: '📄', u: 'fortune', t: { ko: '요약 보기', en: 'Summary', ja: '要約を見る', zh: '查看摘要', de: 'Zusammenfassung', fr: 'Résumé', es: 'Resumen' } },
+    detail: { ico: '🔍', u: 'fortune', t: { ko: '정밀 분석 보기', en: 'Detailed reading', ja: '詳細鑑定を見る', zh: '查看詳細解讀', de: 'Ausführliche Deutung', fr: 'Lecture détaillée', es: 'Lectura detallada' } },
+    consult: { ico: '🤖', u: 'consult', t: { ko: 'AI 정밀 상담', en: 'AI Consultation', ja: 'AI精密相談', zh: 'AI 精準諮詢', de: 'KI-Präzisionsberatung', fr: 'Consultation IA', es: 'Consulta IA' } },
+    today: { ico: '🌞', u: 'today', t: { ko: '오늘의 운세', en: "Today's Fortune", ja: '今日の運勢', zh: '今日運勢', de: 'Tageshoroskop', fr: 'Horoscope du jour', es: 'Horóscopo de hoy' } },
+    tarot: { ico: '🃏', u: 'tarot', t: { ko: '타로', en: 'Tarot', ja: 'タロット', zh: '塔羅', de: 'Tarot', fr: 'Tarot', es: 'Tarot' } },
+    compat: { ico: '💞', u: 'partner', t: { ko: '궁합', en: 'Compatibility', ja: '相性', zh: '合盤', de: 'Kompatibilität', fr: 'Compatibilité', es: 'Compatibilidad' } },
+    community: { ico: '💬', u: 'community', t: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', zh: '社群', de: 'Community', fr: 'Communauté', es: 'Comunidad' } }
   };
-  /* 2026-12-23 — de/fr/es 도 fortune·tarot·brain·benefit 7개 언어 페이지가 있으므로 en 으로 떨어뜨리지 않는다 */
-  var s4 = LANG;
+  /* Rule #35 — 모든 내부 바로가기는 korenart.kr 단일 오리진 절대 주소 */
+  var KR = 'https://korenart.kr';
   function toolUrl(fid) {
-    var base = IS_GAMEOK ? '/' : '/play/';
-    if (fid === 'saju') return base + 'fortune/' + s4 + '/';
-    if (fid === 'dream') return base + 'tarot/' + s4 + '/#dream';
-    if (fid === 'tarot') return base + 'tarot/' + s4 + '/';
-    if (fid === 'brain') return base + 'brain/' + s4 + '/';
-    if (fid === 'benefit') return base + 'benefit/' + s4 + '/';
-    return base + LANG + '/';
+    var d = FT[fid]; if (!d) return KR + '/play/' + LANG + '/';
+    if (d.u === 'consult') return KR + '/play/fortune/' + LANG + '/consult/';
+    if (d.u === 'tarot') return KR + '/play/tarot/' + LANG + '/';
+    if (d.u === 'today') return KR + '/play/fortune/' + LANG + '/#panel-today';
+    if (d.u === 'partner') return KR + '/play/fortune/' + LANG + '/#sec-partner';
+    if (d.u === 'community') return KR + '/community/' + LANG + '/?cat=fortune';
+    return KR + '/play/fortune/' + LANG + '/';
   }
   function ftLabel(fid) { var d = FT[fid]; return d ? (d.t[LANG] || d.t.en) : ''; }
   function ftIco(fid) { var d = FT[fid]; return d ? d.ico : '🔮'; }
@@ -170,6 +174,7 @@
   }
   function load() {
     var out = blank();
+    var purged = 0;
     var o = null;
     try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (o && typeof o === 'object') {
@@ -181,12 +186,18 @@
         if (!e || typeof e !== 'object') continue;
         if (k.indexOf('s:') === 0) continue;         /* 대분류 제외 */
         var v = null;
-        if (k.indexOf('g:') === 0 || k.indexOf('f:') === 0 || k.indexOf('q:') === 0) v = normGQF(k, e);
+        if (k.indexOf('f:') === 0) {
+          /* #67772 — 자주 찾는 것은 세부 기능 7개만: 포괄 라벨 f:saju 는 저장소에서도 제거 */
+          if (!FT[k.slice(2)]) { purged++; continue; }
+          v = normGQF(k, e);
+        }
+        else if (k.indexOf('g:') === 0 || k.indexOf('q:') === 0) v = normGQF(k, e);
         else if (k.indexOf('p:') === 0) v = normP(k, e);
         if (v) out.items[k] = v;
       }
       if (o.msMerged) out.msMerged = 1;
     }
+    if (purged) { try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (eP) {} }
     /* 예전 Store 전용 키 → 공용 키로 1회 합치기 (책·웹툰 p: 항목 유실 0) */
     if (!out.msMerged) {
       try {
@@ -230,6 +241,54 @@
   }
   var STATE = load();
 
+  /* #67772 — 폰·PC·PWA 아이콘은 localStorage 가 기기·오리진별로 따로 놀므로, 이메일 로그인 상태면
+     자주 찾는 것(kn_recent_favs_v2_<lang>)을 D1 계정과 GET/POST /api/favs 로 합쳐 모든 기기에서 같게 만든다. */
+  var K_TOKEN = 'korenart_member_token_v1';
+  var SYNC_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
+  var _syncTimer = 0, _syncing = false, _applyingSync = false;
+  function syncToken() { try { return localStorage.getItem(K_TOKEN) || ''; } catch (e) { return ''; } }
+  function mergeFavStates(local, remote) {
+    var out = { visits: Math.max(Number(local && local.visits) || 0, Number(remote && remote.visits) || 0), items: {} };
+    var ks = Object.keys((local && local.items) || {});
+    for (var i = 0; i < ks.length; i++) { var e = local.items[ks[i]]; if (e) out.items[ks[i]] = JSON.parse(JSON.stringify(e)); }
+    var rk = Object.keys((remote && remote.items) || {});
+    for (var j = 0; j < rk.length; j++) {
+      var k = rk[j], r = remote.items[k]; if (!r) continue;
+      if (k.indexOf('f:') === 0 && !FT[k.slice(2)]) continue;
+      if (!out.items[k]) { out.items[k] = JSON.parse(JSON.stringify(r)); continue; }
+      var t = out.items[k];
+      t.c = Math.max(Number(t.c) || 0, Number(r.c) || 0);
+      t.t = Math.max(Number(t.t) || 0, Number(r.t) || 0);
+      for (var f in r) { if (f === 'c' || f === 't') continue; if ((t[f] === undefined || t[f] === '' || t[f] === null) && r[f] !== undefined) t[f] = r[f]; }
+    }
+    return out;
+  }
+  function favsSyncNow() {
+    var tok = syncToken(); if (!tok || _syncing) return;
+    _syncing = true;
+    fetch(SYNC_API + '/favs?token=' + encodeURIComponent(tok) + '&lang=' + LANG, { cache: 'no-store', headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + tok } })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        if (j && j.ok && j.state && j.state.items) {
+          _applyingSync = true;
+          var merged = mergeFavStates(STATE, j.state);
+          STATE.items = merged.items; STATE.visits = merged.visits;
+          save();
+          _applyingSync = false;
+          try { render(); boostFrequent(); } catch (eR) {}
+        }
+        return fetch(SYNC_API + '/favs', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ token: tok, lang: LANG, state: { visits: STATE.visits || 0, items: STATE.items } }) });
+      })
+      .catch(function () {})
+      .then(function () { _syncing = false; });
+  }
+  function scheduleFavsSync() {
+    if (_applyingSync) return;
+    if (!syncToken()) return;
+    try { clearTimeout(_syncTimer); } catch (e) {}
+    _syncTimer = setTimeout(favsSyncNow, 1200);
+  }
+
   function save() {
     try {
       var ks = Object.keys(STATE.items);
@@ -242,6 +301,7 @@
       STATE.v = 3;
       STATE.lang = LANG;
       localStorage.setItem(KEY, JSON.stringify(STATE));
+      try { scheduleFavsSync(); } catch (eS) {}
     } catch (e) {}
   }
 
@@ -321,9 +381,16 @@
       if (a) { recordGame(a.getAttribute('data-ai-open'), a); return; }
       var q = upAttr(t, 'data-quiz');
       if (q) { recordQuiz(q.getAttribute('data-quiz'), q); return; }
-      /* 사주·운세 탭 세부 도구 — 타로/꿈해몽 탭 전환 · 허브의 운세 도구 링크 */
-      var tt = t.closest ? t.closest('.tooltab[data-tool]') : null;
-      if (tt) { var tn = tt.getAttribute('data-tool'); if (tn === 'tarot' || tn === 'dream') { recordFTool(tn); } }
+      /* unified-4tab-vault-patch — 사주·운세 탭 세부 기능 기록 (요약/정밀/AI상담/오늘의운세/타로/궁합/커뮤니티만) */
+      if (t.closest) {
+        if (t.closest('.cm-promo, a[href*="/community/"]')) { recordFTool('community'); return; }
+        if (t.closest('[data-consult-feature], .ac-feature__btn, .ac-promo, a[href*="consult"]')) { recordFTool('consult'); return; }
+        if (t.closest('#fx-unlock-btn, [data-fx="unlock"]')) { recordFTool('detail'); return; }
+        if (t.closest('a.toc__btn[href="#panel-today"]')) { recordFTool('today'); return; }
+        if (t.closest('#sec-partner a, #aff-cta, a.toc__btn[href="#sec-partner"]')) { recordFTool('compat'); return; }
+        var tt = t.closest('.tooltab[data-tool]');
+        if (tt && tt.getAttribute('data-tool') === 'tarot') { recordFTool('tarot'); return; }
+      }
       /* 허브의 운세 도구 링크(data-xentry·data-fortune-entry)는 도착 페이지에서 1회 기록되므로 여기서는 세지 않는다(중복 카운트 방지) */
     } catch (e) {}
   }
@@ -427,16 +494,15 @@
       var host = document.getElementById(MOUNT_ID) || mountHost();
       if (!host) return;
       var list = [];
-      if ((STATE.visits || 0) >= MIN_VISITS) {
-        var ids = Object.keys(STATE.items);
-        for (var i = 0; i < ids.length; i++) {
-          var info = itemInfo(ids[i]);
-          if (info) list.push(info);
-        }
-        list.sort(function (a, b) { return (b.c - a.c) || (b.t - a.t); });
-        list = list.slice(0, MAX);
+      var ids = Object.keys(STATE.items);
+      for (var i = 0; i < ids.length; i++) {
+        var info = itemInfo(ids[i]);
+        if (info) list.push(info);
       }
-      var vault = isFortuneCtx();
+      list.sort(function (a, b) { return (b.c - a.c) || (b.t - a.t); });
+      list = list.slice(0, MAX);
+      /* unified-4tab-vault-patch — 게임·사주·운세 탭 모두 맨 끝 고정 「🗂️ 내 보관함」 칩 노출 */
+      var vault = true;
       /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도(게임·운세 모두) 박스를 늘 보여 주고, 비면 따뜻한 1줄 안내 */
 
       var box = document.createElement('div');
@@ -541,10 +607,31 @@
   function recordCurrentTool() {
     try {
       var p = String(location.pathname || '');
-      if (/\/fortune(\/|$)/.test(p)) recordFTool('saju');
-      else if (/\/tarot(\/|$)/.test(p)) recordFTool((location.hash || '') === '#dream' ? 'dream' : 'tarot');
-      else if (/\/brain(\/|$)/.test(p)) recordFTool('brain');
-      else if (/\/benefit(\/|$)/.test(p)) recordFTool('benefit');
+      /* unified-4tab-vault-patch — 포괄 라벨(사주·운세)·두뇌·지원금은 기록하지 않는다. 세부 기능만 */
+      if (/\/tarot(\/|$)/.test(p)) { if ((location.hash || '') !== '#dream') recordFTool('tarot'); }
+      else if (/\/fortune\/[a-z]{2}\/consult(\/|$)/.test(p)) recordFTool('consult');
+      else if (/\/consult(\/|$)/.test(p) && /\/fortune\//.test(p)) recordFTool('consult');
+      else if (/\/community(\/|$)/.test(p)) recordFTool('community');
+    } catch (e) {}
+  }
+
+  /* unified-4tab-vault-patch — 요약 보기(무료 결과 표시) · 정밀 분석(fx:unlock) 을 실제 행동에만 기록 */
+  function hookFortuneActions() {
+    try {
+      var f = document.getElementById('fortune-form');
+      if (f && !f.getAttribute('data-rf-hooked')) {
+        f.setAttribute('data-rf-hooked', '1');
+        f.addEventListener('submit', function () {
+          setTimeout(function () {
+            var r = document.getElementById('report');
+            if (r && !r.hidden && r.childNodes && r.childNodes.length) { recordFTool('summary'); render(); }
+          }, 900);
+        });
+      }
+      if (!window.__rfFxHooked) {
+        window.__rfFxHooked = true;
+        document.addEventListener('fx:unlock', function () { recordFTool('detail'); render(); });
+      }
     } catch (e) {}
   }
 
@@ -555,8 +642,10 @@
       save();
       mountHost();
       recordCurrentTool();
+      hookFortuneActions();
       render();
       boostFrequent();
+      try { scheduleFavsSync(); } catch (eS0) {}
       try { document.addEventListener('click', onClickCapture, true); } catch (e) {}
     } catch (e) {}
   }
@@ -568,4 +657,18 @@
   else boot();
   try { window.addEventListener('load', ensure); } catch (e) {}
   try { setTimeout(ensure, 400); setTimeout(ensure, 1500); } catch (e) {}
+
+  /* unified-4tab-vault-patch — 게임 허브에서 [♡ 보관함에 담기] 토글(vault-save.js) 로드 */
+  try {
+    if (/^\/(?:play\/)?(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/.test(String(location.pathname || ''))) {
+      if (!window.__KN_VAULT_SAVE__ && !document.getElementById('kn-vault-save-js')) {
+        var _vs = document.createElement('script');
+        _vs.id = 'kn-vault-save-js';
+        _vs.src = '/store/assets/js/vault-save.js?v=20261224uf1';
+        _vs.defer = true;
+        (document.head || document.documentElement).appendChild(_vs);
+      }
+    }
+  } catch (e) {}
+  /* == unified-4tab-vault-patch end == */
 })();

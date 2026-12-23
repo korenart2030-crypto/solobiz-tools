@@ -157,5 +157,12 @@ window.CONSULT_I18N = {
  "preMsgTpl": "Lecture pour : {t} · Prénom : {n} · Naissance : {d} ({c}) · Heure : {tm} · Ville : {p}",
  "preTimeUnknownTxt": "inconnue",
  "preShowCal": false,
- "preShowPlace": true
+ "preShowPlace": true,
+ "subCredHaveTpl": "🎁 Avantage abonnement · encore {n} consultation(s) IA incluse(s) ce mois-ci",
+ "subCredCtaTpl": "🎁 Commencer gratuitement avec une consultation incluse (encore {n})",
+ "subCredNone": "Vous avez utilisé toutes les consultations IA incluses ce mois-ci — 1 nouvelle sera ajoutée le mois prochain.",
+ "subCredAnnualNote": "Mensuel : 1 par mois · Annuel : 3 bonus + 1 par mois = 15 par an",
+ "subCredModalHint": "Les consultations incluses dans votre abonnement démarrent aussitôt, sans frais supplémentaires (72 h · A4/PDF à vie).",
+ "errSubRequired": "Cet avantage est réservé aux abonnés — les consultations incluses sont disponibles pendant l’abonnement actif.",
+ "errNoCredit": "Vous avez utilisé toutes les consultations IA incluses ce mois-ci — 1 nouvelle sera ajoutée le mois prochain."
 };

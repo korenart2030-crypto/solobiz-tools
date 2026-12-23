@@ -157,5 +157,12 @@ window.CONSULT_I18N = {
  "preMsgTpl": "Beratung für: {t} · Name: {n} · Geburtsdatum: {d} ({c}) · Geburtszeit: {tm} · Geburtsort: {p}",
  "preTimeUnknownTxt": "unbekannt",
  "preShowCal": false,
- "preShowPlace": true
+ "preShowPlace": true,
+ "subCredHaveTpl": "🎁 Abo-Vorteil · noch {n} inkludierte KI-Beratung(en) diesen Monat",
+ "subCredCtaTpl": "🎁 Kostenlos mit einer inkludierten Beratung starten (noch {n})",
+ "subCredNone": "Sie haben alle inkludierten KI-Beratungen dieses Monats genutzt — nächsten Monat gibt es 1 neue.",
+ "subCredAnnualNote": "Monatsabo: 1 pro Monat · Jahresabo: 3 Bonus + 1 pro Monat = 15 pro Jahr",
+ "subCredModalHint": "Inkludierte Beratungen starten sofort ohne Zusatzkosten (72 Stunden · A4/PDF lebenslang).",
+ "errSubRequired": "Dieser Vorteil gilt nur für Abonnenten — inkludierte Beratungen sind bei aktivem Abo verfügbar.",
+ "errNoCredit": "Sie haben alle inkludierten KI-Beratungen dieses Monats genutzt — nächsten Monat gibt es 1 neue."
 };

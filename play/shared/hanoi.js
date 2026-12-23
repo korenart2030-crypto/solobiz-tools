@@ -47,7 +47,9 @@
           var pe = pegEls[pi]; KP.clear(pe);
           pe.classList.toggle('is-sel', sel === pi);
           var col = KP.h('div', { class: 'hndisks' });
-          for (var k = pegs[pi].length - 1; k >= 0; k--) {
+          /* KORENART-GAME-BUGFIX-20261224 P0-1 — .hndisks 가 column-reverse 라 DOM 순서는 작은 원판부터(맨 아래→위).
+             역순 루프 + column-reverse 이중 반전으로 큰 원판이 맨 위에 그려지던 것 → 정방향 루프. */
+          for (var k = 0; k < pegs[pi].length; k++) {
             var d = pegs[pi][k];
             col.appendChild(KP.h('span', { class: 'hndisk hndisk--' + d, style: 'width:' + Math.round(30 + (d / n) * 66) + '%', text: '' }));
           }

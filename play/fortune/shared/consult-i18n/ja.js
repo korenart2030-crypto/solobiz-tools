@@ -157,5 +157,12 @@ window.CONSULT_I18N = {
  "preMsgTpl": "鑑定対象：{t}・お名前：{n}・生年月日：{d}（{c}）・出生時刻：{tm}・出生地：{p}",
  "preTimeUnknownTxt": "不明",
  "preShowCal": true,
- "preShowPlace": false
+ "preShowPlace": false,
+ "subCredHaveTpl": "🎁 会員特典 · 今月分のAI鑑定が {n}回 残っています",
+ "subCredCtaTpl": "🎁 会員特典の鑑定で無料スタート（残り {n}回）",
+ "subCredNone": "今月分のAI鑑定をすべて使用しました — 来月また1回付与されます。",
+ "subCredAnnualNote": "月額プラン：毎月1回 · 年額プラン：ボーナス3回＋毎月1回＝年間15回",
+ "subCredModalHint": "会員特典の鑑定は追加料金なしですぐ始まります（72時間 · A4/PDF 永久保存）。",
+ "errSubRequired": "会員限定の特典です — 有効なサブスクリプション期間中のみご利用いただけます。",
+ "errNoCredit": "今月分のAI鑑定をすべて使用しました — 来月また1回付与されます。"
 };

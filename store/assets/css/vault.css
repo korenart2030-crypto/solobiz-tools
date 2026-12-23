@@ -58,3 +58,36 @@
 .vlt-lang a{font-size:12.5px;font-weight:800;color:#10368B;text-decoration:none;padding:4px 8px;border-radius:999px;border:1px solid #D8D2C3;background:#FFFDF8;line-height:1.4}
 .vlt-lang a.is-on{background:#10368B;color:#fff;border-color:#10368B}
 .vlt-backstore{font-size:13px;font-weight:800;color:#10368B;text-decoration:none}
+
+/* ==== unified-4tab-vault-patch-2026-12-24 : 4탭(📚 내 책·웹툰 · 🎮 내 게임 · 🔮 내 사주·타로 · 🤖 내 AI 상담) ==== */
+.vlt-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-bottom:2px solid #E2DCCE}
+.vlt-tabs .vlt-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:9px 5px;margin-bottom:-2px;font-size:14px;line-height:1.2;text-align:center;border-radius:14px 14px 0 0}
+.vlt-tab__ic{font-size:18px;line-height:1}
+.vlt-tab__lb{display:block;font-size:clamp(11.5px,3vw,14px);font-weight:900;line-height:1.22;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.vlt-tabs .vlt-tab__n{position:absolute;top:4px;right:4px;margin:0;font-size:10.5px;padding:0 5px;line-height:1.55}
+
+.vlt-item--media{display:flex;gap:12px;align-items:flex-start;text-align:left}
+.vlt-thumb{flex:0 0 auto;width:56px;height:78px;border-radius:8px;overflow:hidden;background:#F3F0E6;border:1px solid #E2DCCE;display:flex;align-items:center;justify-content:center}
+.vlt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vlt-thumb--ico{width:56px;height:56px;border-radius:12px;font-size:28px;background:#EEF3FB;border-color:rgba(16,54,139,.2)}
+.vlt-item__main{flex:1 1 auto;min-width:0}
+.vlt-btn--soft{background:#EEF3FB;color:#10368B!important;border:1.5px solid rgba(16,54,139,.3)}
+.vlt-btn--soft:hover{background:#E2EAF8;filter:none}
+
+.vlt-sync{margin-top:12px;text-align:center}
+.vlt-sync--on{margin:10px 2px 0;font-size:12.5px;font-weight:800;color:#10368B;text-align:center}
+.vlt-sync--guest{border:1.5px solid #CBD5E1;background:#F7F9FC;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.vlt-sync--guest p{margin:0;font-size:13.5px;line-height:1.5;font-weight:700;color:#334155;word-break:keep-all;overflow-wrap:anywhere}
+.vlt-cta--sm{min-height:40px;font-size:14px;padding:6px 14px}
+
+@media (max-width:480px){
+  .vlt-tabs{gap:4px}
+  .vlt-tabs .vlt-tab{padding:8px 3px;border-radius:12px 12px 0 0}
+  .vlt-tab__ic{font-size:16px}
+  .vlt-tab__lb{font-size:11.5px}
+  .vlt-tabs .vlt-tab__n{top:2px;right:2px;font-size:9.5px;padding:0 4px}
+  .vlt-item--media{gap:10px}
+  .vlt-thumb{width:48px;height:68px}
+  .vlt-thumb--ico{width:48px;height:48px;font-size:24px}
+}
+/* ==== end unified-4tab-vault-patch : vault ==== */

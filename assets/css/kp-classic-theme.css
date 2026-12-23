@@ -1431,3 +1431,10 @@ html body .topstrip { max-width: 100%; margin-left: auto !important; margin-righ
   html body .hero__benefit { text-align: left !important; margin-left: 0 !important; }
   html body .hero .stats { justify-content: flex-start !important; }
 }
+
+/* ==== 67787-logo-cleanup-20261224 — 옛 [KP] 배지·PRESS 마크가 0ms FCP에도 보이지 않게 ==== */
+html body .brand__mark, html body .brand__text small,
+html body .ux-tlogo__mark, html body .ux-tlogo__tx small,
+html body .sh-brand__mark, html body .brand-mark, html body .vlt-brand i,
+html body .brand .logo{display:none!important;}
+/* ==== end 67787-logo-cleanup-20261224 ==== */

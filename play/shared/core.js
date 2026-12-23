@@ -891,18 +891,47 @@
         finish(true);
       }
     }
-    function shareRef() {
-      var url = location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=friend';
-      var text = t('gateM2ShareText');
-      try {
-        if (navigator.share) { navigator.share({ title: 'GAMEOK', text: text, url: url }).catch(function () {}); }
-        else if (KP.copyText) { KP.copyText(text + ' ' + url, function () { KP.toast(t('gateM2Done')); }); }
-        else { KP.toast(t('gateM2Done')); }
-      } catch (e) { KP.toast(t('gateM2Done')); }
+    var refSharing = false;
+    function shareRefDone() {
+      refSharing = false;
       s(K_REFS, '1');
       KP.track('ref_share', { from: 'gate' });
       if (!isRegistered() && msg2) msg2.textContent = t('gateStage2Missing');
       refreshMission();
+    }
+    /* KORENART-GAME-BUGFIX-20261224 P0-3 — navigator.share() 가 성공(resolve)했을 때만 지급. 취소·실패(.catch)는 지급하지 않는다.
+       폴백(복사)은 복사 후 최소 5초 대기 + (가능하면) 클립보드 확인 후에만 지급 (ticket-loop shareAction 과 동일). */
+    function shareRef() {
+      if (refSharing || g(K_REFS) === '1') return;
+      var url = location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=friend';
+      var text = t('gateM2ShareText');
+      var payload = text + ' ' + url;
+      try {
+        if (navigator.share) {
+          refSharing = true;
+          try {
+            navigator.share({ title: 'GAMEOK', text: text, url: url }).then(function () {
+              shareRefDone();
+            }).catch(function () { refSharing = false; });
+            return;
+          } catch (eS) { refSharing = false; }
+        }
+        if (KP.copyText) {
+          refSharing = true;
+          KP.copyText(payload, function () { KP.toast(t('gateM2Done')); });
+          setTimeout(function () {
+            try {
+              if (navigator.clipboard && navigator.clipboard.readText) {
+                navigator.clipboard.readText().then(function (txt) {
+                  var v = String(txt || '').trim();
+                  if (v === payload || v.indexOf(url) >= 0) shareRefDone(); else refSharing = false;
+                }).catch(function () { shareRefDone(); });
+              } else shareRefDone();
+            } catch (eC) { shareRefDone(); }
+          }, 5000);
+          return;
+        }
+      } catch (e) { refSharing = false; }
     }
     function onAiElapsed() {
       s(K_AIDONE, '1');
@@ -3213,7 +3242,10 @@
         }
       }
     } catch (e0) {}
-    idle.last = Date.now(); hideCountdown();
+    /* KORENART-GAME-BUGFIX-20261224 P0 — pointerdown 에서 hideCountdown()(kp-cd-on 제거) 금지: 그 순간 패딩이 사라지며
+       보드·버튼이 17~44px 튀어 click 이 gv-body 로 빗나갔다(바둑·장기·윷놀이 탭 먹통).
+       마지막 입력 시각만 갱신하고 표시 갱신·숨김은 200ms 주기 idleStep 이 맡는다. */
+    idle.last = Date.now();
   }
   /* 2026-12-24 #67278 — 게임 밖(문서 직속) 오버레이 모달 감지: 올인·구독(sub-modal)·교환·공유·설정·도움말·규칙
      · 화면 전체를 덮는 fixed(z>=100) 오버레이만 모달로 본다.
@@ -3295,16 +3327,20 @@
           var mr = mtt.getBoundingClientRect();
           var mh = mtt.querySelector('.mtg__fieldhead');
           var mhr = mh ? mh.getBoundingClientRect() : null;
+          var mhs = mh ? mh.querySelector('span') : null;   /* 「🎴 바닥 N장」 글자 영역 */
+          var mhsr = mhs ? mhs.getBoundingClientRect() : null;
           var stk = mtt.querySelector('.mtg__stock');
           var stkr = stk ? stk.getBoundingClientRect() : null;
           var pw = el.offsetWidth || 62, ph = el.offsetHeight || 34;
           if (mr.width > 80) {
-            var mL = mhr ? Math.round(mhr.right + 10) : Math.round(mr.left + mr.width / 2 - pw / 2);  /* 「바닥 N장」 바로 오른쪽 */
-            var mMin = mhr ? Math.round(mhr.right + 10) : Math.round(mr.left + 10);
-            if (mL < mMin) mL = mMin;
-            var mMax = stkr ? Math.round(stkr.left - pw - 10) : Math.round(mr.right - pw - 10);
-            if (mMax < mMin) mMax = Math.round(window.innerWidth - 8 - pw);
+            /* KORENART-GAME-BUGFIX-20261224 P1 — fieldhead 는 flex:1 이라 mhr.right 가 곧 stock 왼쪽(「뒤집기 N장」 시작) → 276px 겹침.
+               → 「바닥 N장」 라벨 span 오른쪽 빈 곳에 둔다(스톡 왼쪽 - pw - 8 로 상한). */
+            var mL = mhsr ? Math.round(mhsr.right + 10) : Math.round(mr.left + 10);
+            var mMin = mhsr ? Math.round(mhsr.right + 8) : Math.round(mr.left + 8);
+            var mMax = stkr ? Math.round(stkr.left - pw - 8) : Math.round(mr.right - pw - 8);
+            if (mMax < mMin) mMax = mMin;
             if (mL > mMax) mL = mMax;
+            if (mL < mMin) mL = mMin;
             el.style.left = mL + 'px';
             el.style.right = 'auto';
             el.style.top = Math.round(mr.top + (mr.height - ph) / 2) + 'px';

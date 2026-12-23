@@ -3506,12 +3506,14 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
 @keyframes kpcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (min-width:760px){ .kp-countdown{height:40px; min-width:58px; padding:0 14px 0 10px;} .kpc__num{font-size:25px;} .kpc__label{font-size:15px;} }
 @media (prefers-reduced-motion:reduce){ .kp-countdown.is-low, .kp-countdown.is-tick .kpc__num{animation:none;} }
-/* 초읽기 배지가 뜨는 동안 첫 상태줄 오른쪽에 자리를 비워 글자·점수줄과 겹치지 않는다 */
-body.kp-cd-on #gameview .gv-body > .statusbar,
-body.kp-cd-on #gameview .mtg__scorebar{padding-right:66px;}
+/* 초읽기 배지가 뜨는 동안 첫 상태줄 오른쪽에 자리를 비워 글자·점수줄과 겹치지 않는다
+   KORENART-GAME-BUGFIX-20261224 P0 — kp-cd-on 토글에 따라 padding 이 바뀌면 pointerdown 순간 레이아웃이 밀려(17~44px)
+   탭이 gv-body 로 빗나간다(바둑·장기·윷놀이). → 자리 비움을 항상 고정(좌우 대칭)하고 kp-cd-on 은 시각 표시만. */
+#gameview .gv-body > .statusbar,
+#gameview .mtg__scorebar{padding-left:66px; padding-right:66px;}
 @media (min-width:760px){
-  body.kp-cd-on #gameview .gv-body > .statusbar,
-  body.kp-cd-on #gameview .mtg__scorebar{padding-right:76px;}
+  #gameview .gv-body > .statusbar,
+  #gameview .mtg__scorebar{padding-left:76px; padding-right:76px;}
 }
 body.kp-cd-on #gv-nowstage{visibility:hidden;}
 
@@ -3639,14 +3641,15 @@ body.kp-cd-on #gv-nowstage{visibility:hidden;}
 .wkcell.is-up.is-dizzy::after{display:none;}
 @media (prefers-reduced-motion:reduce){ .wkcell.is-up.is-bomb, .wkboard.is-hitflash{animation:none !important;} }
 
-/* 2026-12-23 — 초재기 배지가 바둑 스트립·하나후다 점수줄·하트 칩·윷 던지기 줄과 겹치지 않게 우측 여백 확보 */
-body.kp-cd-on #gameview .hnd__scorebar,
-body.kp-cd-on #gameview .go-strip,
-body.kp-cd-on #gameview .v6chip.v6chip,
-body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
+/* 2026-12-23 — 초재기 배지가 바둑 스트립·하나후다 점수줄·하트 칩·윷 던지기 줄과 겹치지 않게 우측 여백 확보
+   KORENART-GAME-BUGFIX-20261224 P0 — kp-cd-on 토글 시 padding 이 바뀌면 탭 순간 보드·버튼이 튄다 → 항상 고정(좌우 대칭). */
+#gameview .hnd__scorebar,
+#gameview .go-strip,
+#gameview .v6chip.v6chip,
+#gameview .yut__throwrow{padding-left:70px; padding-right:70px;}
 @media (max-width:759px){
-  body.kp-cd-on #gameview .mtg__scorebar,
-  body.kp-cd-on #gameview .hnd__scorebar{padding-right:84px;}
+  #gameview .mtg__scorebar,
+  #gameview .hnd__scorebar{padding-left:84px; padding-right:84px;}
 }
 
 /* 2026-12-23 🎫 단계별 첫 클리어 +1장 칩 (열람권 2장/3장 옛 표기 전면 교체) */
@@ -3850,3 +3853,10 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
 .pwa-steps{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px;text-align:left}
 .pwa-steps__i{display:flex;align-items:flex-start;gap:8px;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
 .pwa-steps__n{flex:none;width:24px;height:24px;border-radius:50%;background:#10368B;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+
+/* ==== 67787-logo-cleanup-20261224 — 옛 [KP] 배지·PRESS 마크가 0ms FCP에도 보이지 않게 ==== */
+html body .brand__mark, html body .brand__text small,
+html body .ux-tlogo__mark, html body .ux-tlogo__tx small,
+html body .sh-brand__mark, html body .brand-mark, html body .vlt-brand i,
+html body .brand .logo{display:none!important;}
+/* ==== end 67787-logo-cleanup-20261224 ==== */

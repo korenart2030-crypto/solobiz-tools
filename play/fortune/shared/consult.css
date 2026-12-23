@@ -197,3 +197,18 @@ body.c-page *{box-sizing:border-box;}
 .c-pre__go{margin-top:12px;}
 .c-pre__edit{margin-top:8px;width:100%;min-height:42px;border:1.5px solid #C9D3E4;border-radius:10px;background:#fff;color:#26324A;font-weight:800;font-size:14.5px;cursor:pointer;}
 @media (max-width:420px){.c-pre{padding:12px}.c-pre__t{font-size:16.5px}}
+/* ==== CONSULT-SUBCREDITS-20261224 — 구독 포함 AI 상담 크레딧 (월 1 · 연 15) ==== */
+.c-subcred{margin:10px 0 2px;padding:12px 12px 10px;border:1.5px solid #B6C6E8;border-left:5px solid var(--c-navy);border-radius:14px;background:#F4F8FF;text-align:center;}
+.c-subcred[hidden]{display:none!important;}
+.c-subcred__line{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--c-ink);}
+.c-subcred__line b{color:var(--c-navy);font-weight:900;}
+.c-subcred__line small{display:block;margin-top:3px;font-size:12px;color:var(--c-muted);}
+.c-subcred__line--none{margin-bottom:0;font-size:13.5px;color:var(--c-ink2);}
+.c-subcred__btn{display:block;width:100%;border:none;border-radius:12px;background:linear-gradient(180deg,#1E8A4A,#15803D);color:#FFFFFF;font-weight:900;font-size:15.5px;padding:13px 10px;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,.24);letter-spacing:-.01em;}
+.c-subcred__btn:hover{filter:brightness(1.06);}
+.c-subcred__btn:active{transform:translateY(1px);}
+.c-subcred__btn[disabled]{opacity:.6;cursor:wait;}
+.c-subcred__btn--modal{margin:4px 0 6px;}
+.c-subcred__hint{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--c-muted);text-align:center;}
+.c-subcred__err{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--c-bad);text-align:center;}
+/* ==== end CONSULT-SUBCREDITS-20261224 ==== */

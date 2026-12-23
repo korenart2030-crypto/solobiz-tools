@@ -157,5 +157,12 @@ window.CONSULT_I18N = {
  "preMsgTpl": "Reading for: {t} · Name: {n} · Birth date: {d} ({c}) · Birth time: {tm} · Birth city: {p}",
  "preTimeUnknownTxt": "unknown",
  "preShowCal": false,
- "preShowPlace": true
+ "preShowPlace": true,
+ "subCredHaveTpl": "🎁 Subscription perk · {n} included AI consultation(s) left this month",
+ "subCredCtaTpl": "🎁 Start free with an included consultation ({n} left)",
+ "subCredNone": "You have used all included AI consultations this month — 1 new one is added next month.",
+ "subCredAnnualNote": "Monthly plan: 1 per month · Annual plan: 3 bonus + 1 per month = 15 per year",
+ "subCredModalHint": "Consultations included in your subscription start right away at no extra cost (72 hours · lifetime A4/PDF).",
+ "errSubRequired": "This perk is for subscribers only — included consultations are available with an active subscription.",
+ "errNoCredit": "You have used all included AI consultations this month — 1 new one is added next month."
 };

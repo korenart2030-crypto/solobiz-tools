@@ -1298,3 +1298,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+/* unified-4tab-vault-patch-2026-12-24 — 책/웹툰 상세(PDP) 에서 [♡ 보관함에 담기] 토글(vault-save.js) 로드 */
+(function(){try{if(!/^\/store\/p\/(ko|en|ja|zh|de|fr|es)\/[a-z0-9_-]+\.html$/i.test(String(location.pathname||'')))return;if(window.__KN_VAULT_SAVE__||document.getElementById('kn-vault-save-js'))return;var s=document.createElement('script');s.id='kn-vault-save-js';s.src='/store/assets/js/vault-save.js?v=20261224uf1';s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+/* == unified-4tab-vault-patch end == */

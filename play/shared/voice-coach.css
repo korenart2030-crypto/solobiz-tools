@@ -1,0 +1,156 @@
+/* GAMEOK — 🎓 음성 코치 배움터 (한국 대표 3종: 고스톱·장기·바둑) 2026-12-24
+   · 서버비 0원: Web Speech TTS + 기존 게임 엔진(KP.logic.*)만 사용
+   · 어르신 눈높이: 큰 자막 · 큰 버튼 · 차분한 정적 강조(무한 깜빡임/무한 애니메이션 0)
+   · 모든 규칙은 .vc- 접두사로 범위를 좁혀 기존 놀이터 스타일과 충돌하지 않는다. */
+
+.vc-root{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:stretch;justify-content:center;background:rgba(7,20,16,.74);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.vc-root[hidden]{display:none!important}
+body.vc-open{overflow:hidden!important}
+
+.vc-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:860px;height:100%;background:#FFFBF2;color:#14342B;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+@media (min-width:760px){
+  .vc-root{align-items:center;padding:18px}
+  .vc-panel{height:auto;max-height:94vh;border-radius:22px;border:2px solid #14342B}
+}
+
+/* ---------- 헤더 ---------- */
+.vc-head{flex:0 0 auto;background:#14342B;color:#FFF8E1;padding:10px 12px 8px;display:flex;flex-direction:column;gap:8px}
+.vc-head__top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vc-title{font-size:clamp(17px,4.6vw,21px);font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.vc-head__tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vc-tool{min-height:40px;padding:6px 11px;border-radius:999px;border:1.5px solid #FFC94F;background:rgba(255,201,79,.12);color:#FFF3C4;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.vc-tool:active{transform:translateY(1px)}
+.vc-tool[aria-pressed="true"]{background:#FFC94F;color:#14342B}
+.vc-tool.vc-close{border-color:#E9DCC0;background:transparent;color:#FFF8E1;min-width:42px;font-size:18px;line-height:1}
+.vc-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.vc-tab{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:12px 12px 0 0;border:1.5px solid #2E5C4C;border-bottom:none;background:#0F2A22;color:#CFE6DA;font-size:15.5px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+.vc-tab.is-on{background:#FFC94F;color:#14342B;border-color:#FFC94F}
+.vc-crumb{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#CFE6DA}
+.vc-back{min-height:38px;padding:4px 12px;border-radius:999px;border:1.5px solid #9CC4B5;background:transparent;color:#FFF8E1;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.vc-stepno{font-variant-numeric:tabular-nums;color:#FFE9A6}
+
+/* ---------- 본문 ---------- */
+.vc-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 26px}
+.vc-list__lead{margin:2px 0 12px;font-size:17px;line-height:1.55;color:#3C5148;font-weight:700}
+.vc-list{display:flex;flex-direction:column;gap:10px}
+.vc-lcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:74px;padding:12px 14px;border-radius:16px;border:2px solid #D7E5DE;background:#FFFFFF;cursor:pointer;font-family:inherit;color:#14342B;box-shadow:0 2px 0 #C7DDD3}
+.vc-lcard:hover{border-color:#0F8A70;background:#F4FBF7}
+.vc-lcard:active{transform:translateY(1px);box-shadow:none}
+.vc-lcard__no{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#14342B;color:#FFC94F;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.vc-lcard.is-done .vc-lcard__no{background:#0B8A52;color:#FFFFFF}
+.vc-lcard__tx{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
+.vc-lcard__t{font-size:19px;font-weight:900;line-height:1.3}
+.vc-lcard__s{font-size:14px;font-weight:700;color:#5C6B63}
+.vc-lcard__go{flex:0 0 auto;font-size:20px;color:#0F8A70;font-weight:900}
+
+/* ---------- 레슨(단계) ---------- */
+.vc-lesson__title{margin:0 0 8px;font-size:clamp(19px,5vw,24px);font-weight:900;letter-spacing:-.01em;line-height:1.3}
+.vc-subtitle{margin:0 0 10px;padding:15px 16px;border-radius:16px;background:#123026;color:#FFF8E1;border-left:8px solid #FFC94F;font-size:clamp(20px,5.6vw,27px);font-weight:800;line-height:1.55;letter-spacing:-.01em;min-height:70px}
+.vc-subtitle:empty{display:none}
+.vc-prompt{margin:0 0 10px;font-size:clamp(17px,4.6vw,20px);font-weight:900;color:#0E5E50;line-height:1.45}
+.vc-prompt:empty{display:none}
+.vc-board{margin:4px 0 10px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.vc-boardrow{width:100%;display:flex;flex-direction:column;gap:5px}
+.vc-boardrow__lb{font-size:14px;font-weight:900;color:#5C6B63;letter-spacing:.01em}
+.vc-cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+
+/* 화투 패 */
+.vc-hcard{position:relative;width:66px;height:99px;padding:0;border-radius:9px;border:2px solid #14342B;background:#FFFDF6;overflow:hidden;cursor:pointer;flex:0 0 auto;box-shadow:0 2px 0 #14342B}
+.vc-hcard svg{display:block;width:100%;height:100%}
+.vc-hcard:active{transform:translateY(2px);box-shadow:none}
+.vc-hcard.is-got{cursor:default;border-color:#8FB3A5;width:58px;height:87px}
+.vc-hcard.is-found{border-color:#0B8A52;box-shadow:0 0 0 3px rgba(11,138,82,.28)}
+.vc-hcard.is-wrong{border-color:#C42B20;box-shadow:0 0 0 3px rgba(196,43,32,.22)}
+.vc-hcard.is-reco{border-color:#C98A1F;box-shadow:0 0 0 3px rgba(255,201,79,.55)}
+.vc-rank{position:absolute;top:-1px;left:-1px;min-width:24px;height:24px;padding:0 5px;border-radius:0 0 10px 0;background:#FFC94F;color:#14342B;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+.vc-foundmark{position:absolute;right:2px;bottom:2px;min-width:24px;height:24px;border-radius:50%;background:#0B8A52;color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* 장기판 */
+.vc-jgwrap{width:100%;max-width:min(100%,420px);margin:0 auto}
+.vc-jgboard{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(10,1fr);width:100%;aspect-ratio:9/10;border:3px solid #7A4E1E;border-radius:10px;background:#E8C385;overflow:hidden;box-shadow:0 4px 0 #A8783A}
+.vc-jcell{position:relative;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;cursor:pointer;min-width:0;min-height:0;font-family:inherit}
+.vc-jcell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(122,78,30,.42)}
+.vc-jcell::before{content:"";position:absolute;top:0;right:0;bottom:0;width:1px;background:rgba(122,78,30,.42)}
+.vc-jcell.is-sel{background:rgba(255,201,79,.5)}
+.vc-jcell.is-target{background:rgba(15,138,112,.18)}
+.vc-jcell.is-target::before,.vc-jcell.is-target::after{background:rgba(15,138,112,.35)}
+.vc-jcell.is-reco{background:rgba(255,201,79,.42);box-shadow:inset 0 0 0 2px #C98A1F}
+.vc-jcell.is-found{background:rgba(11,138,82,.2);box-shadow:inset 0 0 0 2px #0B8A52}
+.vc-jcell.is-wrong{background:rgba(196,43,32,.16)}
+.vc-jp{position:relative;z-index:1;width:82%;height:82%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.4vw,18px);font-weight:900;line-height:1;border:2px solid;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.vc-jp--p{background:#FFF6DC;color:#9A2A18;border-color:#9A2A18}
+.vc-jp--a{background:#F2EFE4;color:#173E6B;border-color:#173E6B}
+.vc-rank--cell{position:absolute;top:2px;right:2px;z-index:3;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#FFC94F;color:#14342B;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+
+/* 바둑판 */
+.vc-gowrap{width:100%;max-width:min(100%,400px);margin:0 auto}
+.vc-goboard{--vc-n:7;position:relative;display:grid;grid-template-columns:repeat(var(--vc-n),1fr);grid-template-rows:repeat(var(--vc-n),1fr);width:100%;aspect-ratio:1/1;border:3px solid #7A4E1E;border-radius:10px;background-color:#E8C385;background-image:linear-gradient(to right,rgba(90,58,20,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(90,58,20,.55) 1px,transparent 1px);background-size:calc(100% / (var(--vc-n) - 1)) calc(100% / (var(--vc-n) - 1));background-position:0 0;box-shadow:0 4px 0 #A8783A;overflow:hidden}
+.vc-gcell{position:relative;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;cursor:pointer;min-width:0;min-height:0;font-family:inherit}
+.vc-gcell.is-reco{background:rgba(255,201,79,.36);box-shadow:inset 0 0 0 2px #C98A1F}
+.vc-gcell.is-found{box-shadow:inset 0 0 0 2px #0B8A52}
+.vc-gcell.is-wrong{box-shadow:inset 0 0 0 2px #C42B20}
+.vc-stone{width:78%;height:78%;border-radius:50%;display:block;box-shadow:0 2px 3px rgba(0,0,0,.35);transition:opacity .55s ease,transform .55s ease}
+.vc-stone--b{background:radial-gradient(circle at 34% 30%,#5a5a5a 0%,#111 58%,#000 100%)}
+.vc-stone--w{background:radial-gradient(circle at 34% 30%,#ffffff 0%,#f1f1ea 55%,#c9c7ba 100%);border:1.5px solid #666}
+.vc-stone.is-new{box-shadow:0 0 0 4px rgba(255,201,79,.85),0 2px 3px rgba(0,0,0,.35)}
+.vc-stone.is-captured{opacity:0;transform:scale(.35)}
+
+/* 선택형(객관식) 버튼 */
+.vc-choices{display:flex;flex-direction:column;gap:10px;width:100%}
+.vc-choice{width:100%;min-height:62px;padding:12px 16px;border-radius:16px;border:2px solid #9CC4B5;background:#FFFFFF;color:#14342B;font-size:clamp(18px,4.8vw,21px);font-weight:900;cursor:pointer;font-family:inherit;text-align:center;line-height:1.35;box-shadow:0 3px 0 #C7DDD3}
+.vc-choice:hover{border-color:#0F8A70;background:#F4FBF7}
+.vc-choice:active{transform:translateY(2px);box-shadow:none}
+.vc-choice.is-found{border-color:#0B8A52;background:#EAF8F0;box-shadow:0 0 0 3px rgba(11,138,82,.2)}
+.vc-choice.is-wrong{border-color:#C42B20;background:#FDF0EE}
+
+/* AI 추천 자리 */
+.vc-reco{display:flex;flex-direction:column;gap:6px;margin:2px 0 10px;width:100%}
+.vc-reco:empty{display:none}
+.vc-reco__lb{font-size:14.5px;font-weight:900;color:#8A5A00}
+.vc-reco__it{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-radius:12px;background:#FFF6DD;border:1.5px solid #E7C36A;font-size:16px;font-weight:800;line-height:1.45;color:#3F2C05}
+.vc-reco__it b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#FFC94F;color:#14342B;display:flex;align-items:center;justify-content:center;font-size:15px}
+.vc-reco__it small{display:block;font-size:14px;font-weight:700;color:#6B5120;line-height:1.45}
+
+/* 피드백 */
+.vc-feedback{margin:0 0 10px;padding:12px 14px;border-radius:14px;font-size:clamp(17px,4.5vw,20px);font-weight:800;line-height:1.5;display:none}
+.vc-feedback.is-on{display:block}
+.vc-feedback.is-ok{background:#E7F6EE;border:2px solid #0B8A52;color:#0B4E33}
+.vc-feedback.is-warn{background:#FFF4E5;border:2px solid #D98A00;color:#6B3E00}
+
+.vc-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:4px}
+.vc-btn{min-height:54px;padding:10px 18px;border-radius:14px;border:2px solid #14342B;background:#FFFFFF;color:#14342B;font-size:clamp(17px,4.6vw,19px);font-weight:900;cursor:pointer;font-family:inherit;line-height:1.3}
+.vc-btn:active{transform:translateY(2px)}
+.vc-btn--next{background:#FFC94F;border-color:#C98A1F;color:#14342B;min-width:160px;box-shadow:0 4px 0 #C98A1F}
+.vc-btn--next:disabled{opacity:.42;cursor:default;box-shadow:none;transform:none}
+.vc-btn--link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#14342B;color:#FFF8E1;border-color:#14342B}
+
+/* 완료 화면 */
+.vc-done{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:18px 6px 8px}
+.vc-done__big{font-size:64px;line-height:1}
+.vc-done__t{font-size:clamp(22px,6vw,28px);font-weight:900;color:#0B6B4F}
+.vc-done__s{font-size:18px;font-weight:800;color:#3C5148;line-height:1.55}
+.vc-done__btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;margin-top:6px}
+
+/* ---------- 놀이터 진입 스트립 / 듀얼 버튼 ---------- */
+.vcstrip{display:flex;flex-direction:column;gap:5px;background:linear-gradient(160deg,#EAF8F2,#D2F0E5);border:2px solid #0F8A70;border-radius:16px;padding:8px 9px;margin:6px 0 4px;box-shadow:0 6px 16px -10px rgba(10,80,60,.5)}
+.vcstrip__label{font-size:15px;font-weight:900;color:#0B4E3F;letter-spacing:-.01em}
+.vcstrip__row{display:flex;flex-wrap:wrap;gap:5px}
+.vcstrip__btn{min-height:42px;padding:5px 11px;border-radius:999px;border:1.5px solid #0F8A70;background:#fff;color:#0B4E3F;font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #0F8A70}
+.vcstrip__btn:hover{background:#EAF8F2}
+.vcstrip__btn:active{transform:translateY(2px);box-shadow:none}
+
+.vc-dual{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;width:100%;margin:8px 0 0}
+.vc-dual > a{flex:1 1 44%;min-width:150px;display:flex;align-items:center;justify-content:center;text-align:center;margin:0!important;width:auto!important}
+.vc-pair-btn{flex:1 1 44%;min-width:150px;min-height:46px;padding:8px 14px;border-radius:12px;border:2px solid #0F8A70;background:#EAF8F2;color:#0B4E3F;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1.3;white-space:nowrap}
+.vc-pair-btn:hover{background:#D2F0E5}
+.vc-pair-btn:active{transform:translateY(1px)}
+.vc-mini-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid #0F8A70;background:#EAF8F2;color:#0B4E3F;font-size:14px;font-weight:900;text-decoration:none;white-space:nowrap}
+
+/* TTS 미지원 안내 */
+.vc-ttsnote{margin:0 0 8px;font-size:13.5px;font-weight:800;color:#8A5A00;background:#FFF6DD;border:1.5px dashed #E7C36A;border-radius:10px;padding:7px 10px}
+.vc-ttsnote[hidden]{display:none!important}
+
+/* prefers-reduced-motion: 전환 최소화 */
+@media (prefers-reduced-motion: reduce){
+  .vc-stone,.vc-hcard,.vc-jcell{transition:none!important}
+}
