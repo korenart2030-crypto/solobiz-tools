@@ -3698,6 +3698,44 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
 .board--go .cell.is-pickable::before{content:none !important; animation:none !important; box-shadow:none !important;}
 .board--go .cell.is-pickable{box-shadow:none !important;}
 
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 체감 UX 감사 — 깜빡임·판 흔들림 제거 + 고스톱 폭탄 3장 낙하 연출
+   · 합법 힌트(is-pickable / kp-gold-legal / hw-match-hint / yutdest / is-selectable / is-cap)의
+     무한 반복 깜빡임을 정지 → 판은 가만히, 합법 수만 은은한 정적 강조.
+   · 필드 카드가 paint() 마다 hwDeal(위에서 툭 떨어짐)을 다시 재생해 판이 흔들리던 문제 제거.
+   · 고스톱 폭탄의 .mtg__table.is-shake(회전·이동 11px) / 바둑 .is-capflash / 장기 .is-jcheck
+     transform 흔들림 제거(빛 강조는 유지).
+   · 고스톱 폭탄: 3장의 진짜 카드 앞면이 부채꼴로 내려찍히고 충격 버스트와 함께 1.9초 머무는 연출.
+   ══════════════════════════════════════════════════════════════════════════ */
+.board .cell.is-pickable::before, .jgboard .jgpt.is-pickable::before,
+.kp-gold-legal, .mtgcard.hw-match-hint, .yutdest, .yutpiece.is-selectable,
+.jgpt.is-cap::after { animation: none !important; }
+.board .cell.is-pickable::before, .jgboard .jgpt.is-pickable::before {
+  box-shadow: inset 0 0 0 2px rgba(255,214,96,.72), 0 0 5px rgba(255,201,79,.4) !important; }
+.kp-gold-legal { box-shadow: 0 0 0 2px rgba(245,185,53,.42), 0 0 6px rgba(245,185,53,.5) !important; }
+.mtg__field .mtgcard--field, .hnd__field .hncard--field { animation: none !important; }
+.mtg__table.is-shake, .board--go.is-capflash, .jgboard.is-jcheck { animation: none !important; }
+
+.mtgbombdrop { position: absolute; inset: 0; pointer-events: none; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.mtgbombdrop::before { content: ""; position: absolute; left: 50%; top: 50%; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,248,205,.98) 0 16%, rgba(255,201,79,.72) 36%, rgba(255,120,50,0) 70%);
+  animation: mtgBombBurst .7s ease-out .26s both; pointer-events: none; }
+@keyframes mtgBombBurst { 0% { transform: scale(.2); opacity: 0; } 22% { opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+.mtgbombcard { display: block; width: 54px; height: 80px; border-radius: 8px; overflow: hidden; padding: 0;
+  background: #FBF2DB; border: 2.5px solid #FFD45C; box-shadow: 0 10px 20px rgba(0,0,0,.5), 0 0 14px rgba(255,212,92,.65);
+  opacity: 0; animation: mtgBombSlam .56s cubic-bezier(.2,.9,.25,1.12) both; animation-delay: var(--d,0s); will-change: transform, opacity; }
+.mtgbombcard svg { display: block; width: 100%; height: 100%; }
+@keyframes mtgBombSlam {
+  0% { transform: translate3d(var(--bx,0px), -130px, 0) rotate(var(--r,-14deg)) scale(1.4); opacity: 0; }
+  55% { transform: translate3d(0, 5px, 0) rotate(var(--r,-14deg)) scale(.93); opacity: 1; }
+  72% { transform: translate3d(0, -6px, 0) rotate(var(--r,-14deg)) scale(1.07); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(var(--r,-14deg)) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mtgbombcard, .mtgbombdrop::before { animation: none !important; opacity: 1; }
+}
+
+
 /* 2026-12-23 — 게임 종료 PWA 설치 팝업: 1회 웰컴팩 박스 + 한글 단어 중간 줄바꿈 방지(keep-all) */
 .pmodal__box .gate__h{word-break:keep-all; overflow-wrap:break-word; text-wrap:balance}
 .pmodal__box .gate__sub, .pmodal__box .pwa-find, .pmodal__box .pwa-fallback{word-break:keep-all; overflow-wrap:break-word}

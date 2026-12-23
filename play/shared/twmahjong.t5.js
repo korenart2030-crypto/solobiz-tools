@@ -308,16 +308,20 @@
         st.log = st.log.filter(function (x) { return !(typeof x === 'object' && x && x.k === 'flower'); });
         rest.forEach(function (e) { log('flower', { name: pName(e.p), f: tileName(e.t) }); });
       }
-      function afterDiscard(fromP, d) {
+      /* 2026-12-23 fix (P2-5): resume 로 사람이 '跳過'한 뒤 나머지 좌석의 碰/胡/吃 기회를 이어서 판정한다.
+         resume = { skipHu?:bool, huFrom?:n, ponFrom?:n, skipChi?:bool } */
+      function afterDiscard(fromP, d, resume) {
         if (!aliveOk()) return;
+        resume = resume || {};
         st.lastDiscard = { t: d, from: fromP };
         st.phase = 'wait';
         /* 1) 胡(放槍) — 버린 사람 다음 순서(방위 순)부터 판정: 먼저 닿는 쪽이 우선 */
-        for (var step = 1; step <= 3; step++) {
+        var huStart = resume.huFrom || 1;
+        if (!resume.skipHu) for (var step = huStart; step <= 3; step++) {
           var q = (fromP + step) % 4;
           if (!canWinWithTile(st.players[q].hand, st.players[q].melds, d)) continue;
           if (q === 0) {
-            st.claims = { hu: true, pon: false, kan: false, chi: [], from: fromP, t: d };
+            st.claims = { hu: true, pon: false, kan: false, chi: [], from: fromP, t: d, huStep: step, ponStep: 0 };
             st.phase = 'claim'; paint(); return;
           }
           log('aiHu', { name: pName(q) });
@@ -326,12 +330,15 @@
           return;
         }
         /* 2) 碰/槓 — 吃보다 항상 우선. 방위 순으로 전 좌석을 먼저 판정한다 */
-        for (var step2 = 1; step2 <= 3; step2++) {
+        var ponStart = resume.ponFrom || 1;
+        for (var step2 = ponStart; step2 <= 3; step2++) {
           var pq = (fromP + step2) % 4;
           var ac = countsOf(st.players[pq].hand);
           if (ac[d] >= 2) {
             if (pq === 0) {
-              st.claims = { hu: false, pon: true, kan: ac[d] >= 3, chi: [], from: fromP, t: d };
+              var chiP0 = (fromP + 1) % 4;
+              var copt0 = (chiP0 === 0) ? chiOptions(st.players[0].hand, d) : [];
+              st.claims = { hu: false, pon: true, kan: ac[d] >= 3, chi: copt0, from: fromP, t: d, huStep: 0, ponStep: step2 };
               st.phase = 'claim'; paint(); return;
             }
             aiClaimMeld(pq, d, ac[d] >= 3 ? 'kan' : 'pon', fromP, null); return;
@@ -339,10 +346,10 @@
         }
         /* 3) 吃 — 碰/槓 가능한 좌석이 없을 때만, 상가(다음 순서 좌석)에서만 */
         var chiP = (fromP + 1) % 4;
-        var copt = chiOptions(st.players[chiP].hand, d);
+        var copt = resume.skipChi ? [] : chiOptions(st.players[chiP].hand, d);
         if (copt.length) {
           if (chiP === 0) {
-            st.claims = { hu: false, pon: false, kan: false, chi: copt, from: fromP, t: d };
+            st.claims = { hu: false, pon: false, kan: false, chi: copt, from: fromP, t: d, huStep: 0, ponStep: 0 };
             st.phase = 'claim'; paint(); return;
           }
           aiClaimMeld(chiP, d, 'chi', fromP, copt.length > 1 ? copt[Math.floor((st.rnd ? st.rnd() : Math.random()) * copt.length)] : copt[0]); return;
@@ -422,8 +429,16 @@
           return;
         }
         if (kind === 'skip') {
+          /* 2026-12-23 fix (P2-5): 跳過해도 뒤 좌석들의 碰/胡 기회를 잃지 않도록, 건너뛴 단계 다음 좌석부터 재판정 */
+          var sk = cl;
           st.claims = null;
-          nextTurn(cl.from);
+          if (sk.hu) { afterDiscard(sk.from, d, { huFrom: (sk.huStep || 1) + 1 }); return; }
+          if (sk.pon) {
+            var resumePon = { skipHu: true, ponFrom: (sk.ponStep || 1) + 1 };
+            if (sk.chi && sk.chi.length) resumePon.skipChi = true; /* 함께 받은 吃 선택지도 이미 거절했으므로 다시 묻지 않는다 */
+            afterDiscard(sk.from, d, resumePon); return;
+          }
+          nextTurn(sk.from);
           return;
         }
         function removeN(t, n) { for (var i = 0; i < n; i++) { var k = hand.indexOf(t); if (k >= 0) hand.splice(k, 1); } }
@@ -670,6 +685,8 @@
         } catch (eH) {}
       }
 
+      /* 2026-12-23 — 상태머신 검증·디버그용 라이브 핸들(다른 게임의 KP.logic.<id>.live 관례와 동일) */
+      try { KP.logic.twmahjong.live = { st: st, afterDiscard: afterDiscard, claimChoice: claimChoice, humanDiscard: humanDiscard, humanDraw: humanDraw, nextTurn: nextTurn, aiTurn: aiTurn, paint: paint }; } catch (eLive) {}
       begin();
       paint();
       KP.track('twmahjong_start', { stage: ctx.stage + 1 });

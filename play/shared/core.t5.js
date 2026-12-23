@@ -411,7 +411,7 @@
   /* ---------- 타임어택 카운트다운 타이머 바 (마지막 5초 째깍 SFX · 시간 초과 콜백) ---------- */
   KP.raceTimer = function (opts) {
     var total = Math.max(1, Number(opts && opts.seconds) || 30);
-    var ended = false, lastTickSec = -1, iv = 0, t0 = Date.now();
+    var ended = false, lastTickSec = -1, iv = 0, t0 = Date.now(), paused = false, pausedAt = 0;
     var bar = KP.h('div', { class: 'tbar', 'data-kp-tbar': '1', role: 'timer', 'aria-label': 'timer' }, [
       KP.h('div', { class: 'tbar__fill' }),
       KP.h('span', { class: 'tbar__txt' })
@@ -427,8 +427,11 @@
       bar.setAttribute('data-remain', String(Math.ceil(r)));
     }
     function stop() { if (ended) return; ended = true; clearInterval(iv); }
+    /* 2026-12-23 UX audit — pause()/resume(): 제시·피드백처럼 입력이 잠긴 동안 제한시간이 흐르지 않는다 */
+    function pause() { if (ended || paused) return; paused = true; pausedAt = Date.now(); }
+    function resume() { if (ended || !paused) return; paused = false; t0 += Date.now() - pausedAt; lastTickSec = -1; step(); }
     function step() {
-      if (ended) return;
+      if (ended || paused) return;
       var remain = total - (Date.now() - t0) / 1000;
       if (remain <= 0) {
         paint(0); stop();
@@ -442,7 +445,7 @@
     }
     paint(total);
     iv = setInterval(step, 100);
-    return { el: bar, stop: stop, remaining: function () { return Math.max(0, total - (Date.now() - t0) / 1000); }, total: total };
+    return { el: bar, stop: stop, pause: pause, resume: resume, isPaused: function () { return paused; }, remaining: function () { return Math.max(0, total - ((paused ? pausedAt : Date.now()) - t0) / 1000); }, total: total };
   };
 
   /* ---------- 🎫 무료 열람권 (2026-12-23 Ticket Loop v2) ----------
@@ -3206,6 +3209,17 @@
       if (!gv || gv.hidden || !root || !kind || appBlockedId(id)) { hideCountdown(); idle.last = Date.now(); return; }
       if (idle.busy) return;
       var ad = TURN_ADAPTERS[id]; if (!ad) { hideCountdown(); return; }
+      /* 2026-12-23 UX audit: AI 차례('상대가 생각하는 중…') · 승격 선택 · 모달이 열려 있는 동안에는 초읽기를 멈추고
+         마지막 입력 시각을 갱신한다 (AI 턴/팝업 중에도 타이머가 흐르는 것처럼 보이던 문제) */
+      try {
+        var stEl0 = root.querySelector('.statusbar');
+        var thinkTxt0 = (KP.t && KP.t('aiThinking')) || '';
+        var stTxt0 = (stEl0 && stEl0.textContent || '').trim();
+        if (stTxt0 && (stTxt0 === thinkTxt0 || stTxt0 === KP.t('rx_aiTurn') || stTxt0 === KP.t('duelOppTurn'))) { hideCountdown(); idle.last = Date.now(); return; }
+        if (root.querySelector('[data-chess-promo-box] button, [data-kn-promo]')) { hideCountdown(); idle.last = Date.now(); return; }
+        var dlgEl0 = root.querySelector('[role="dialog"]');
+        if (dlgEl0 && dlgEl0.getClientRects && dlgEl0.getClientRects().length) { hideCountdown(); idle.last = Date.now(); return; }
+      } catch (eG0) {}
       var active = false;
       try { active = !gameOverEl(root) && !!ad.detect(root); } catch (e) { active = false; }
       if (!active) { hideCountdown(); idle.last = Date.now(); return; }

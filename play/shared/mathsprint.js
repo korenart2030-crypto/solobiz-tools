@@ -97,6 +97,7 @@
       function choose(oi, btn) {
         if (over || lock) return;
         lock = true;
+        try { rt.pause(); } catch (eP0) {} /* 2026-12-23: 정답/오답 피드백(380·1050ms) 동안 제한시간 정지 */
         var q = qs[idx], ok = oi === q.ans;
         var all = optsEl.querySelectorAll('.mspopt');
         for (var i = 0; i < all.length; i++) {
@@ -121,6 +122,7 @@
             holder.appendChild(ctx.clearStage({ title: KP.t('msp_win'), sub: KP.t('msp_winSub', { n: qs.length, c: correct }), stars: correct === qs.length ? '★★★' : (correct >= 6 ? '★★☆' : '★☆☆') }));
             return;
           }
+          try { rt.resume(); } catch (eR0) {}
           idx++; paint();
         }, ok ? 380 : 1050);
       }

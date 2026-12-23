@@ -39,6 +39,7 @@
       function paint() {
         var q = qs[qi];
         locked = false;
+        try { timer.resume(); } catch (eR0) {} /* 2026-12-23: 새 문제가 뜨면 제한시간 재개 */
         chip.textContent = KP.t('tv_chip', { i: qi + 1, n: qs.length, r: right });
         status.textContent = KP.t('tv_status', { i: qi + 1, n: qs.length });
         qbox.textContent = q.q;
@@ -54,6 +55,7 @@
       function pick(k) {
         if (over || locked) return;
         locked = true;
+        try { timer.pause(); } catch (eP0) {} /* 2026-12-23: 정답 850ms 피드백 동안 제한시간 정지 */
         var q = qs[qi], aBtn = opts.querySelector('[data-tv-opt="' + q.a + '"]');
         KP.logic.trivia.live.locked = true;
         if (k === q.a) {

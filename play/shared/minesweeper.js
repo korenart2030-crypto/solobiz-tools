@@ -92,7 +92,7 @@
       }
       function onCell(idx) {
         if (over) return;
-        if (flagMode) { if (!open[idx]) { flag[idx] = !flag[idx]; flags = Math.max(0, Math.min(m, flags + (flag[idx] ? 1 : -1))); if (KP.sfx) KP.sfx.play('click'); paint(); } return; }
+        if (flagMode) { if (!open[idx]) { if (!flag[idx] && flags >= m) return; /* 2026-12-23: 깃발은 지뢰 수(m)까지만 — 초과 설치 시 남은 지뢰 수 표시가 틀어지던 문제 */ flag[idx] = !flag[idx]; flags = Math.max(0, Math.min(m, flags + (flag[idx] ? 1 : -1))); if (KP.sfx) KP.sfx.play('click'); paint(); } return; }
         if (open[idx] || flag[idx]) return;
         if (!started) {
           started = true;

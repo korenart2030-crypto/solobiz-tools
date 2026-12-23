@@ -219,9 +219,11 @@
               }
             }
           }
+          /* 2026-12-23 UX audit — 오목은 모든 빈 칸이 합법수라 돌 주변 수십 곳이 골드로 깜빡이던 문제(바둑과 같은 유형)
+             → is-pickable 표시를 하지 않는다 */
           for (var r2 = 0; r2 < b; r2++) for (var c2 = 0; c2 < b; c2++) {
             var cel = board.cells[r2][c2];
-            if (cel) cel.classList.toggle('is-pickable', !!marks[r2 * b + c2]);
+            if (cel) cel.classList.remove('is-pickable');
           }
         } catch (ePK) {}
       }

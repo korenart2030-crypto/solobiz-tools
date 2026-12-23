@@ -50,6 +50,7 @@
 
       function startRound() {
         if (over) return;
+        try { timer.pause(); } catch (eP0) {} /* 2026-12-23: 숫자 제시(show) 동안 제한시간 정지 */
         cur = makeRound(6600 + ctx.stage * 53 + round * 19 + misses * 7, ctx.stage);
         KP.logic.flashmem.live = { seq: cur.seq, round: round, pos: 0, phase: 'show', cfg: cfg };
         pos = 0; phase = 'show';
@@ -73,6 +74,7 @@
           if (over) return;
           for (var j = 0; j < seq.length; j++) { cells[seq[j]].classList.remove('is-show'); cells[seq[j]].textContent = ''; }
           phase = 'input'; KP.logic.flashmem.live.phase = 'input';
+          try { timer.resume(); } catch (eR0) {}
           paint('input');
         }, cfg.show);
       }
@@ -96,6 +98,7 @@
             if (KP.sfx) KP.sfx.play('gogo');
             if (round >= cfg.rounds) { win(); return; }
             paint('input'); status.textContent = KP.t('fm_roundOk');
+            try { timer.pause(); } catch (eP1) {} /* 다음 패턴 전환 380ms 동안 정지 */
             setTimeout(function () { if (!over) startRound(); }, 380);
             phase = 'wait';
             KP.logic.flashmem.live.phase = 'wait';
@@ -110,6 +113,7 @@
             if (c2) { c2.classList.add('is-show'); c2.textContent = String(k + 1); }
           }
           paint('reveal');
+          try { timer.pause(); } catch (eP2) {} /* 정답 공개 1000ms 동안 정지 */
           nextT = setTimeout(function () { if (!over) startRound(); }, 1000);
         }
       }

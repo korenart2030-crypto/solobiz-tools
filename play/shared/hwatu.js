@@ -727,27 +727,33 @@
           setTimeout(function () { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, 700);
         } catch (e) {}
       }
-      function tableShake() {
+      function tableShake() { /* 2026-12-23 사용자 지적: 폭탄을 내도 판은 흔들리지 않는다 — 카드 액션으로만 보여준다 */ }
+      /* 2026-12-23 사용자 지적 — 폭탄: 빨간 빈 상자 대신 진짜 카드 앞면 3장이 부채꼴로 내려찍히고 충격 버스트와 함께 1.9초 머무는 연출 */
+      function bombDropFx(card, who) {
         try {
-          var t = wrap.querySelector('.mtg__table'); if (!t) return;
-          t.classList.remove('is-shake'); void t.offsetWidth; t.classList.add('is-shake');
-          setTimeout(function () { try { t.classList.remove('is-shake'); } catch (e) {} }, 680);
-        } catch (e) {}
-      }
-      function bombDropFx() {
-        try {
-          var t = wrap.querySelector('.mtg__table'); if (!t) return;
-          var host = KP.h('div', { class: 'mtgbombdrop', 'data-mtg-bombdrop': '1' });
-          for (var i = 0; i < 3; i++) host.appendChild(KP.h('i', { class: 'mtgbombcard', style: '--d:' + (i * 0.17) + 's' }));
+          var t = wrap.querySelector('.mtg__table'); if (!t || !card) return;
+          var host = KP.h('div', { class: 'mtgbombdrop', 'data-mtg-bombdrop': '1', 'aria-hidden': 'true' });
+          var pool = [];
+          try { pool = gotOf(st, who || 'p').filter(function (c) { return c.m === card.m; }); } catch (eP) { pool = []; }
+          var three = pool.length >= 3 ? pool.slice(pool.length - 3) : [card, card, card];
+          for (var i = 0; i < 3; i++) {
+            var el = document.createElement('i');
+            el.className = 'mtgbombcard';
+            el.style.setProperty('--d', (i * 0.11) + 's');
+            el.style.setProperty('--r', ((i - 1) * 13) + 'deg');
+            el.style.setProperty('--bx', ((i - 1) * 7) + 'px');
+            el.innerHTML = cardSvg(three[i] || card);
+            host.appendChild(el);
+          }
           t.appendChild(host);
-          setTimeout(function () { try { if (host.parentNode) host.parentNode.removeChild(host); } catch (e) {} }, 1450);
+          setTimeout(function () { try { if (host.parentNode) host.parentNode.removeChild(host); } catch (eR) {} }, 1900);
           for (var j = 0; j < 3; j++) {
             (function (jj) {
               setTimeout(function () {
                 if (!alive) return;
                 soundPlay('slap');
                 if (jj === 2) voiceSay('poktan', 0.98); else voiceSay('ttadak', 0.6);
-              }, jj * 170);
+              }, jj * 130);
             })(j);
           }
         } catch (e) {}
@@ -1081,7 +1087,7 @@
           }
           var stoleCards = [];
           for (var si = 0; si < steals; si++) { var sc = stealOpponentPi(who); if (sc) stoleCards.push(sc); }
-          if (isBomb) { bombDropFx(); tableShake(); }
+          if (isBomb) { bombDropFx(card, who); } /* 2026-12-23: 판 흔들림 제거, 3장 카드 낙하 연출만 */
           if (events.length) {
             var evTitle = events.map(function (e) { return e[0]; }).join(' ');
             var evSub = FX_SUB[events[0][2]] || '';

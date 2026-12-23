@@ -85,10 +85,13 @@
           if (turns <= 0) { over = true; rt.stop(); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('mem_loseSub', { k: pairs - leftPairs() }) })); }
         } else {
           lock = true;
+          try { rt.pause(); } catch (eP0) {} /* 2026-12-23: 짝 불일치 620ms 잠금 동안 제한시간 정지 */
           setTimeout(function () {
+            try { rt.resume(); } catch (eR0) {}
             flipped = []; lock = false; paint();
             if (turns <= 0 && leftPairs() > 0) {
-              over = true; status.textContent = KP.t('loseTitle');
+              over = true; try { rt.stop(); } catch (eS0) {}
+              status.textContent = KP.t('loseTitle');
               holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('mem_loseSub', { k: pairs - leftPairs() }) }));
             }
           }, 620);
