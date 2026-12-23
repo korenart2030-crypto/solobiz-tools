@@ -1102,3 +1102,18 @@ html body .ux-topsearch .searchbox { margin-left: auto !important; margin-right:
 html body .ux-topsearch .searchbox input, html body #msearch { text-align: center !important; }
 html body #hub-tools .hubsearch { margin-left: auto !important; margin-right: auto !important; max-width: 520px !important; }
 html body #hub-tools .hubsearch__in, html body #hub-search { text-align: center !important; }
+
+/* 2026-12-23 u7 — #63049 대표 3종: 카드를 통째로 흰 바탕 + 글씨 검정 (표지~캡션까지 한 장의 흰 카드) */
+html body .top3 .pcard { background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; color: #111827 !important; }
+html body .top3 .pcard:hover { border-color: #EE990B !important; }
+html body .top3 .pcard__t, html body .top3 .pcard__s, html body .top3 .pcard__p { color: #111827 !important; }
+html body .top3 .pcard__t { color: #000000 !important; }
+html body .top3 .pcard__s { color: #374151 !important; }
+html body .top3 .pcard__p, html body .top3 .pcard__p s, html body .top3 .price-was { color: #111827 !important; }
+html body .top3 .pcard__p s, html body .top3 .price-was { color: #6B7280 !important; }
+html body .top3 .pcard__ad { background: #EEF3FB !important; color: #10368B !important; }
+html body .top3 .pcard__ad--free { background: #E6F4EF !important; color: #0E6B57 !important; }
+html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
+html body .top3 .card__btn--free { background: #EA580C !important; color: #FFFFFF !important; border-color: #EA580C !important; }
+html body .top3 .card__btn--buy { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .top3 .pcard__img { background: #FFFFFF !important; }
