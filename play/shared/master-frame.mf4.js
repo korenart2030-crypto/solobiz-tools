@@ -791,11 +791,14 @@
 
       /* Row 1 */
       var r1 = el('div', { class: 'mpf-row1', 'data-mpf': 'row1' });
-      var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KORENART PRESS' });
+      /* 2026-12-23 — Pure Typography KOREN ART wordmark 3종 (global / ja / zh): no arcs, upright 0°, #10368B */
+      var LOGO_KIND = LANG === 'ja' ? 'ja' : (LANG === 'zh' ? 'zh' : 'global');
+      var LOGO_H = LOGO_KIND === 'ja' ? '185' : (LOGO_KIND === 'zh' ? '188' : '104');
+      var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KOREN ART' });
       var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
-      kpMark.appendChild(el('img', { class: 'mpf-kp__img', src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-press-logo.svg?v=20261223kb1', alt: 'KORENART PRESS', width: '172', height: '24', decoding: 'async' }));
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223rb2', alt: 'KOREN ART', width: '928', height: LOGO_H, decoding: 'async' }));
       brand.appendChild(kpMark);
-      brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART PRESS'));
+      brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KOREN ART'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
       r1.appendChild(brand);
       var lang = el('div', { class: 'mpf-lang', 'data-mpf': 'lang', role: 'navigation', 'aria-label': 'Language' });

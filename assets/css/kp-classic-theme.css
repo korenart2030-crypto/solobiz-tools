@@ -1,11 +1,12 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   KORENART PRESS — Classic theme overlay (2026-12-23 rollback)
+   KORENART PRESS — Classic theme overlay (2026-12-23 rollback + rb2 polish)
    Base: pre-design-v2 classic site, 100% same layout / position / sticky / JS.
-   Only colors, borders, surfaces, text size/weight & 3-zone separation:
-     zone ① same-section content : #FFF8EE  + 1.5px solid #E5CFA8
-     zone ② cross-service link    : #EEF3FB  + 1.5px solid #10368B
-     zone ③ ads / promos          : #F3F4F6  + 1.5px dashed #CBD5E1
-   brand navy #10368B · accent orange #EE990B · page background #FFFFFF
+   Palette : white page #FFFFFF · deep navy #10368B · orange #EE990B (ticket / key emphasis only)
+   Zones   : ① same-section content #FFF8EE + 1px solid #10368B
+             ② cross-service link   #EEF3FB + 1px solid #10368B
+             ③ ads / promos / aff   #334155 dark slate frame + #FFFFFF label
+   All category/section heading bars  = solid #10368B + #FFFFFF bold text
+   All card / book / section / divider borders = 1px solid #10368B (single crisp border)
    ══════════════════════════════════════════════════════════════════════════ */
 
 html body {
@@ -18,31 +19,51 @@ html {
 /* ───────────────────────── 1. master-frame header (#mpf) ───────────────────────── */
 #mpf {
   background: #FFFFFF !important;
-  border-bottom: 1.5px solid #CBD5E1 !important;
+  border-bottom: 1px solid #10368B !important;
 }
 #mpf .mpf-row1 { background: #FFFFFF !important; }
 #mpf .mpf-brand--logo .mpf-kp {
-  width: auto !important; height: 26px !important; padding: 0 !important;
+  width: auto !important; height: auto !important; padding: 0 !important;
   border-radius: 0 !important; background: transparent !important;
   box-shadow: none !important; overflow: visible !important;
   display: inline-flex; align-items: center;
 }
+/* 2026-12-23 — Pure Typography KOREN ART wordmarks (no arcs, upright 0°, #10368B)
+   global(en/de/fr/es/ko) height 34px · ja 44px · zh 46px (desktop) */
 #mpf .mpf-brand--logo .mpf-kp__img {
-  width: auto !important; height: 26px !important; max-width: 210px !important;
+  width: auto !important; height: 34px !important; max-width: none !important;
   display: block !important; border-radius: 0 !important; object-fit: contain;
 }
+#mpf .mpf-brand--logo .mpf-kp__img--ja { height: 44px !important; }
+#mpf .mpf-brand--logo .mpf-kp__img--zh { height: 46px !important; }
 #mpf .mpf-brand--logo .mpf-brandtx { display: none !important; }
 
-#mpf .kptabs { background: transparent !important; }
+/* 2026-12-23 — 상단 3탭: 둥근 pill 테두리 제거 → 꽉 찬 직각 바 (탭 사이 직선 구분선)
+   활성 #10368B + #FFFFFF, 비활성 #EBF0F9 + #10368B. position/스크롤 동작은 원본 그대로. */
+#mpf .kptabs {
+  padding: 0 !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #10368B !important;
+}
+#mpf .kptabs__track {
+  display: flex !important;
+  width: 100% !important; max-width: none !important;
+  gap: 0 !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important;
+  background: #EBF0F9 !important;
+  box-shadow: none !important;
+}
 #mpf .kptab {
+  flex: 1 1 0 !important; max-width: none !important; width: auto !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important;
-  font-weight: 800 !important; font-size: 15px !important;
-  padding: 10px 10px !important; min-height: 42px;
-  background: #FFFFFF !important; color: #10368B !important;
-  border: 1.5px solid #CBD5E1 !important; border-radius: 12px !important;
-  box-shadow: none !important; filter: none !important;
+  font-weight: 800 !important; font-size: 15px !important; letter-spacing: -.01em !important;
+  min-height: 46px !important; padding: 12px 8px !important;
+  border: 0 !important; border-right: 1px solid #10368B !important;
+  border-radius: 0 !important; box-shadow: none !important; filter: none !important;
+  background: #EBF0F9 !important; color: #10368B !important;
 }
+#mpf .kptab:last-child { border-right: 0 !important; }
 #mpf .kptab--on,
 #mpf .kptab[aria-current="page"],
 #mpf .kptab.kptab--on {
@@ -56,7 +77,7 @@ html {
   font-weight: 700 !important; font-size: 14px !important;
   padding: 7px 12px !important; min-height: 34px;
   background: #FFFFFF !important; color: #10368B !important;
-  border: 1.5px solid #CBD5E1 !important; border-radius: 999px !important;
+  border: 1px solid #10368B !important; border-radius: 999px !important;
   box-shadow: none !important;
 }
 #mpf .mpf-ubtn--signup { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
@@ -67,7 +88,7 @@ html {
   font-weight: 800 !important;
 }
 #mpf .mpf-lang__a.is-on { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
-#mpf .mpf-lang__more { color: #10368B !important; border-color: #CBD5E1 !important; font-weight: 700 !important; }
+#mpf .mpf-lang__more { color: #10368B !important; border: 1px solid #10368B !important; font-weight: 700 !important; }
 
 /* ───────────────────────── 2. ticket badge (orange pill, white bold) ───────────────────────── */
 html body .ktl-badge,
@@ -93,12 +114,12 @@ html body .hero__benefit { color: #10368B !important; }
 html body .hero__lede { color: #334155 !important; }
 html body .km-hero-form {
   background: #FFF8EE !important;
-  border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+  border: 1px solid #10368B !important; border-radius: 14px !important;
 }
-html body .kmhf__input { background: #FFFFFF !important; border: 1.5px solid #CBD5E1 !important; color: #0F172A !important; }
+html body .kmhf__input { background: #FFFFFF !important; border: 1px solid #10368B !important; color: #0F172A !important; }
 html body .kmhf__btn,
 html body #km-hero-form .kmhf__btn {
-  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+  background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
   font-weight: 800 !important; display: inline-flex !important;
   align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important;
@@ -114,7 +135,7 @@ html body .top3 {
 html body .top3__h { color: #FFFFFF !important; }
 html body .top3__h small { color: #D6E0F5 !important; }
 html body .top3 .pcard {
-  background: #0C2B70 !important; border: 1.5px solid #FFFFFF33 !important; color: #FFFFFF !important;
+  background: #0C2B70 !important; border: 1px solid #FFFFFF33 !important; color: #FFFFFF !important;
 }
 html body .top3 .pcard__t, html body .top3 .pcard__s, html body .top3 .pcard__p { color: #FFFFFF !important; }
 html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; }
@@ -124,45 +145,40 @@ html body .top3 .card__btn--buy { background: #FFFFFF !important; color: #10368B
 /* category boxes (store hub) */
 html body .catshow__sec {
   background: #FFF8EE !important;
-  border: 1.5px solid #E5CFA8 !important;
+  border: 1px solid #10368B !important;
   border-radius: 14px !important;
   padding: 14px 14px 12px !important;
   margin: 14px 0 !important;
 }
-html body .catshow__head { margin: 0 0 8px !important; }
-html body .catshow__sec .catshow__head a,
-html body .catshow__sec .catshow__head h2,
-html body .catshow__sec .catshow__head h3 { color: #10368B !important; }
 html body .catshow__more {
-  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+  background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
   border-radius: 999px !important;
 }
-html body .cathead { color: #10368B !important; }
 html body .gblock {
-  background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+  background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important;
   padding: 14px !important; margin: 12px 0 !important;
 }
 
 /* cards on store hub */
 html body .card {
   background: #FFFFFF !important;
-  border: 1.5px solid #E5CFA8 !important;
+  border: 1px solid #10368B !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(16,54,139,.05) !important;
+  box-shadow: none !important;
 }
-html body .card:hover { border-color: #10368B !important; }
+html body .card:hover { border-color: #10368B !important; box-shadow: none !important; }
 html body .card__title { color: #10368B !important; }
 html body .card__cat { color: #4B5563 !important; }
 html body .badge-launch { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .card__adflag { background: #F3F4F6 !important; color: #475569 !important; border: 1px dashed #CBD5E1 !important; }
+html body .card__adflag { background: #334155 !important; color: #FFFFFF !important; border: 1px solid #334155 !important; }
 html body .badge-free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
 html body .card__btn--free {
-  background: #FFFFFF !important; color: #10368B !important; border: 1.5px solid #10368B !important;
+  background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important;
 }
 html body .card__btn--buy {
-  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+  background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
 }
 html body .card .card__btn .cb__t,
 html body .pcard__actions .card__btn .cb__t {
@@ -188,7 +204,7 @@ html body .kwchip {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important;
   font-weight: 700 !important;
-  border: 1.5px solid #CBD5E1 !important;
+  border: 1px solid #10368B !important;
   background: #FFFFFF !important; color: #10368B !important;
   border-radius: 999px !important;
 }
@@ -209,18 +225,18 @@ html body .kwrow { background: transparent !important; }
 html body .kwchip { font-size: 12.5px !important; padding: 5px 10px !important; }
 
 /* store: top5 / bundles / passes / share end / fortune cross link */
-html body .top5 { background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important; }
+html body .top5 { background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important; }
 html body .bundles, html body .subs { background: #FFFFFF !important; }
 html body .fc-store-sec {
-  background: #EEF3FB !important; border: 1.5px solid #10368B !important; border-radius: 14px !important;
+  background: #EEF3FB !important; border: 1px solid #10368B !important; border-radius: 14px !important;
 }
 html body .km-share-end {
-  background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+  background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important;
 }
 html body .km-share-end .km-copybig { color: #10368B !important; }
 html body .btn--primary { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 html body .btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .btn--ghost { background: #FFFFFF !important; color: #10368B !important; border: 1.5px solid #10368B !important; }
+html body .btn--ghost { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
 html body .btn {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
@@ -233,30 +249,27 @@ html body main#hub .freemap,
 html body main#hub .adfree,
 html body main#hub .dailysec {
   background: #FFF8EE !important;
-  border: 1.5px solid #E5CFA8 !important;
+  border: 1px solid #10368B !important;
   border-radius: 14px !important;
   padding: 14px !important;
   margin: 14px 0 !important;
 }
 html body main#hub .hcat {
   background: #FFFFFF !important;
-  border: 1.5px solid #E5CFA8 !important;
+  border: 1px solid #10368B !important;
   border-radius: 14px !important;
   padding: 12px !important;
   margin: 12px 0 !important;
 }
-html body main#hub .hcat__head { color: #10368B !important; }
-html body main#hub .hcat__head h3, html body main#hub .hcat__head a { color: #10368B !important; }
-html body #hub h2 { color: #10368B !important; }
 html body .vipbanner, html body .vipbanner__row { background: #FFFFFF !important; }
 html body .vipstrip, html body .vipstrip.is-vip { background: #10368B !important; color: #FFFFFF !important; }
 html body .vipstrip .btn--vip { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
 html body .vipbanner__big { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 html body .nyangbar { background: #EE990B !important; color: #FFFFFF !important; }
-html body .topnav { background: #FFFFFF !important; border-bottom: 1.5px solid #CBD5E1 !important; }
+html body .topnav { background: #FFFFFF !important; border-bottom: 1px solid #10368B !important; }
 html body .topnav a { color: #10368B !important; font-weight: 700 !important; }
 html body .aistrip {
-  background: #FFF8EE !important; border: 1.5px solid #E5CFA8 !important; border-radius: 14px !important;
+  background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important;
 }
 html body .aistrip__btn {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
@@ -275,48 +288,83 @@ html body .freemap__card,
 html body .freemap__card--book,
 html body .gd-link--lib {
   background: #EEF3FB !important;
-  border: 1.5px solid #10368B !important;
+  border: 1px solid #10368B !important;
   border-radius: 14px !important;
 }
 html body .xcard .xcard__go, html body .fortune-slim__go, html body .recbar__learn {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
 }
-/* ads / promo / monetize slots → neutral dashed gray */
+/* ── zone ③ ads / promos / affiliate → STRONG dark slate (#334155) frame + crisp #FFFFFF labels ── */
 html body .ad-slot,
+html body .adbox,
 html body [data-mz-ad],
+html body .mz-ad,
 html body .mz-adslot,
 html body .mz-midblock,
 html body .affslot,
 html body .affbox,
 html body .mz-affwrap,
+html body .recbar__card .ad,
+html body .sh-ad,
 html body .mz-pickle,
 html body .mz-invitebar,
-html body .recbar__card .ad,
-html body ins.adsbygoogle {
-  background: #F3F4F6 !important;
-  border: 1.5px dashed #CBD5E1 !important;
+html body .mz-aff {
+  background: #334155 !important;
+  border: 1px solid #1E293B !important;
   border-radius: 12px !important;
+  color: #FFFFFF !important;
 }
+html body .mz-ad__label,
+html body .adbox__label,
+html body .sh-ad__lbl,
+html body .ad-label,
+html body .ad-slot__label {
+  color: #FFFFFF !important; font-weight: 800 !important; opacity: 1 !important;
+}
+html body .adbox .adbox__label,
+html body .ad-label { background: #1E293B !important; color: #FFFFFF !important; border-color: #1E293B !important; }
+/* keep the AdSense ad well white behind the iframe → unobstructed, high-contrast creatives */
+html body ins.adsbygoogle { background: #FFFFFF !important; border-radius: 8px !important; }
+html body .adbox .ad-slot { background: transparent !important; }
+html body .adbox .adbox__ph { color: #FFFFFF !important; border-color: #94A3B8 !important; }
+/* text inside dark promo boxes */
+html body .mz-pickle__t,
+html body .mz-pickle__t .mz-pickle__l1,
+html body .mz-pickle__t .mz-pickle__l2,
+html body .mz-pickle__hint,
+html body .mz-invitebar__t,
+html body .mz-invitebar__t .mz-invitebar__l1,
+html body .mz-invitebar__t .mz-invitebar__l2,
+html body .mz-invitebar__hint { color: #FFFFFF !important; }
 html body .mz-pickle__cta,
 html body .mz-invitebar__cta,
 html body .mz-aff__cta {
-  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+  background: #EE990B !important; color: #FFFFFF !important; border: 1px solid #EE990B !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
 }
+html body .mz-pickle button.mz-pickle__more,
+html body .mz-invitebar__ai a {
+  background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.55) !important; color: #FFFFFF !important;
+}
+html body .mz-aff .mz-aff__h { color: #FFFFFF !important; }
+html body .mz-aff .mz-aff__badge { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .mz-aff a.mz-aff__cta { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important; }
+html body .mz-aff a.mz-aff__cta:visited { color: #10368B !important; }
+html body .mz-aff .mz-aff__note { color: #CBD5E1 !important; }
 
 /* play game cards */
 html body .gcard {
-  background: #FFFFFF !important; border: 1.5px solid #E5CFA8 !important; border-radius: 12px !important;
+  background: #FFFFFF !important; border: 1px solid #10368B !important; border-radius: 12px !important;
 }
 html body .gcard__free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
 
 /* ───────────────────────── 5. shop / community / fortune / tarot / benefit / brain ───────────────────────── */
-html body .sh-top, html body .cm-top { background: #FFFFFF !important; border-bottom: 1.5px solid #CBD5E1 !important; }
-html body .sh-catblock, html body .sh-pick, html body .sh-trust__card, html body .sh-foryou, html body .sh-sec,
+html body .sh-top, html body .cm-top { background: #FFFFFF !important; border-bottom: 1px solid #10368B !important; }
+html body .sh-catblock, html body .sh-trust__card, html body .sh-foryou,
 html body .cm-post, html body .cm-card, html body .cm-hero, html body .cm-sec {
   background: #FFF8EE !important;
-  border: 1.5px solid #E5CFA8 !important;
+  border: 1px solid #10368B !important;
   border-radius: 14px !important;
 }
 html body .cm-hero { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
@@ -325,7 +373,7 @@ html body .sh-pill, html body .sh-quick__chip, html body .cm-gchip, html body .c
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important; font-weight: 700 !important;
   background: #FFFFFF !important; color: #10368B !important;
-  border: 1.5px solid #CBD5E1 !important; border-radius: 999px !important;
+  border: 1px solid #10368B !important; border-radius: 999px !important;
 }
 html body .cm-tab.is-on, html body .sh-pill.is-on, html body .sh-quick__chip.is-on {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
@@ -337,18 +385,223 @@ html body .cm-btn--sm, html body .sh-sec__more, html body .sh-catblock__head a, 
   text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
 }
 
-
 /* ───────────────────────── 6. footer / small bits ───────────────────────── */
 html body .footer, html body .site-foot, html body .sh-foot, html body .cm-foot {
-  background: #FFFFFF !important; border-top: 1.5px solid #CBD5E1 !important;
+  background: #FFFFFF !important; border-top: 1px solid #10368B !important;
 }
+/* store footer text on white (was cream-on-dark) */
+html body .footer h3 { color: #10368B !important; }
+html body .footer p, html body .footer li { color: #334155 !important; }
+html body .footer a { color: #10368B !important; }
+html body .footer__base { border-top: 1px solid #10368B !important; }
+html body .footer__base p { color: #4B5563 !important; }
 html body #toTop, html body .mz-top {
-  background: #10368B !important; color: #FFFFFF !important; border: 1.5px solid #10368B !important;
+  background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
 }
 
+/* 2026-12-23 — 모바일(≤600px): KOREN ART 워드마크를 크게 읽히도록 로고 줄 + 언어 줄 2줄 배치 (390px 가로 넘침 0)
+   global 32px · ja 42px · zh 44px */
+@media (max-width: 600px) {
+  #mpf .mpf-row1 { flex-wrap: wrap !important; row-gap: 4px !important; padding: 6px 8px !important; }
+  #mpf .mpf-brand { flex: 0 0 auto !important; }
+  #mpf .mpf-lang { margin-left: auto !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img { height: 32px !important; max-width: none !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 42px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 44px !important; }
+}
 @media (max-width: 460px) {
-  #mpf .mpf-brand--logo .mpf-kp,
-  #mpf .mpf-brand--logo .mpf-kp__img { height: 20px !important; max-width: 150px !important; }
-  #mpf .mpf-kptab, #mpf .kptab { font-size: 14px !important; padding: 9px 6px !important; }
+  #mpf .mpf-kptab, #mpf .kptab { font-size: 14px !important; padding: 12px 6px !important; }
   #mpf .mpf-ubtn { font-size: 13px !important; padding: 6px 10px !important; }
+}
+
+/* ───────────────────────── 6b. category / section heading bars — solid navy + white (all services) ───────────────────────── */
+html body .catshow__head,
+html body .cathead,
+html body .sectionhead > h2,
+html body main#hub .hcat__head,
+html body main#hub .sec > h2,
+html body main#hub .freemap__title,
+html body .sh-sec__h,
+html body .sh-catblock__head h3,
+html body .cm-h2,
+html body .sec-h,
+html body .cov-cat h3,
+html body .how-title,
+html body .step-title,
+html body .form-card > h2 {
+  background: #10368B !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  box-shadow: none !important;
+}
+html body .catshow__head > *,
+html body .cathead *,
+html body .sectionhead > h2 *,
+html body main#hub .hcat__head *,
+html body main#hub .sec > h2 *,
+html body main#hub .freemap__title *,
+html body .sh-sec__h *,
+html body .sh-catblock__head h3 *,
+html body .cm-h2 *,
+html body .sec-h *,
+html body .cov-cat h3 *,
+html body .how-title *,
+html body .step-title *,
+html body .form-card > h2 * { color: #FFFFFF !important; }
+/* things inside a navy heading bar must invert (buttons / pills / dots) */
+html body main#hub .hcat__head .hcat__more {
+  background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important;
+  font-weight: 800 !important;
+}
+html body main#hub .sec > h2 .dot { background: #FFFFFF !important; }
+html body .sh-catblock__head .sh-sec__more { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
+/* store hub: long keyword-list headings inside the collapsed '카테고리 소개' details stay plain navy text (no bar) */
+html body .gdet .sectionhead > h2 { background: transparent !important; color: #10368B !important; border-radius: 0 !important; padding: 0 !important; font-size: 15.5px !important; }
+
+/* ───────────────────────── 5b. SHOP (7 langs) — crisp white #FFFFFF · navy #10368B · orange #EE990B ───────────────────────── */
+html body.sh {
+  --ink: #0F172A; --ink-2: #334155; --muted: #4B5563;
+  --line: #10368B; --line-2: #E5E7EB; --bg: #FFFFFF; --panel: #FFFFFF;
+  --accent: #10368B; --accent-2: #EE990B; --accent-ink: #FFFFFF;
+  --accent-soft: #FFF8EE; --accent-line: #10368B; --accent-deep: #10368B;
+  --ok: #10368B; --ok-soft: #EEF3FB;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+}
+html body.sh .sh-top { background: #FFFFFF !important; border-bottom: 1px solid #10368B !important; }
+html body.sh .sh-brand__mark { background: #10368B !important; color: #FFFFFF !important; box-shadow: none !important; }
+html body.sh .sh-brand__txt strong { color: #10368B !important; }
+html body.sh .sh-brand__txt small { color: #4B5563 !important; }
+html body.sh .sh-topl { color: #10368B !important; }
+html body.sh .sh-lang summary { color: #10368B !important; border: 1px solid #10368B !important; }
+html body.sh .sh-lang__menu { border: 1px solid #10368B !important; }
+html body.sh .sh-lang__menu a[aria-current="page"] { background: #10368B !important; color: #FFFFFF !important; }
+html body.sh .sh-lang__menu a:hover { background: #EEF3FB !important; }
+/* hero → deep navy band with white bold text (same as play / fortune / community hero) */
+html body.sh .sh-hero { background: #10368B !important; color: #FFFFFF !important; }
+html body.sh .sh-hero__kicker { background: #EE990B !important; border: 1px solid #EE990B !important; color: #FFFFFF !important; }
+html body.sh .sh-hero__h1 { color: #FFFFFF !important; }
+html body.sh .sh-hero__sub { color: #D6E0F5 !important; }
+html body.sh .sh-hero__chips li { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.38) !important; color: #FFFFFF !important; }
+html body.sh .sh-search { background: #FFFFFF !important; border: 1px solid #10368B !important; box-shadow: none !important; }
+html body.sh .sh-search__lbl { color: #10368B !important; font-weight: 800 !important; }
+html body.sh .sh-search__in { background: #FFFFFF !important; border: 1px solid #10368B !important; color: #0F172A !important; }
+html body.sh .sh-search__btn { background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important; box-shadow: none !important; }
+html body.sh .sh-search__note { color: #D6E0F5 !important; }
+html body.sh .sh-quick__lbl { color: #D6E0F5 !important; }
+html body.sh .sh-quick__chip { background: #FFFFFF !important; border: 1px solid #FFFFFF !important; color: #10368B !important; }
+html body.sh .sh-qlink { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important; box-shadow: none !important; }
+/* affiliate disclosure bar */
+html body.sh .sh-disc { background: #FFF8EE !important; border-top: 1px solid #10368B !important; border-bottom: 1px solid #10368B !important; }
+html body.sh .sh-disc__tag { background: #EE990B !important; color: #FFFFFF !important; }
+html body.sh .sh-disc__txt,
+html body.sh.lang-ko .sh-disc__txt,
+html body.sh.lang-zh .sh-disc__txt { color: #1F2937 !important; }
+html body.sh .sh-disc__pending { color: #10368B !important; }
+/* personalized strip */
+html body.sh .sh-foryou__badge { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
+html body.sh .sh-foryou[data-state="personalized"] .sh-foryou__badge { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body.sh .sh-foryou__chip { background: #FFFFFF !important; border: 1px solid #10368B !important; color: #10368B !important; }
+html body.sh .sh-pill.is-top { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+/* category blocks & pick cards */
+html body.sh .sh-sec__lead { color: #4B5563 !important; }
+html body.sh .sh-catblock { background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important; }
+html body.sh .sh-catblock__blurb { color: #4B5563 !important; }
+html body.sh .sh-pick { background: transparent !important; border: 0 !important; }
+html body.sh .sh-pick__a { background: #FFFFFF !important; border: 1px solid #10368B !important; border-radius: 14px !important; box-shadow: none !important; }
+html body.sh .sh-pick__a:hover { border-color: #10368B !important; box-shadow: none !important; }
+html body.sh .sh-pick.is-top .sh-pick__a { border-color: #EE990B !important; box-shadow: none !important; }
+html body.sh .sh-pick__ico { background: #EEF3FB !important; }
+html body.sh .sh-pick__title { color: #10368B !important; }
+html body.sh .sh-pick__desc { color: #4B5563 !important; }
+html body.sh .sh-pick__badge { background: #EEF3FB !important; color: #10368B !important; }
+html body.sh .sh-pick__for { background: #EE990B !important; color: #FFFFFF !important; }
+html body.sh .sh-pick__cta {
+  flex: 0 0 auto !important; padding: 6px 10px !important; border-radius: 999px !important;
+  min-height: 30px; font-size: 11.5px !important; font-weight: 800 !important; line-height: 1.1 !important;
+  white-space: nowrap !important; background: #10368B !important; color: #FFFFFF !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important;
+}
+html body.sh .sh-trust__t { color: #10368B !important; }
+html body.sh .sh-trust__d { color: #4B5563 !important; }
+/* footer → white with navy links (was dark #141922) */
+html body.sh .sh-foot { background: #FFFFFF !important; color: #0F172A !important; border-top: 1px solid #10368B !important; }
+html body.sh .sh-foot__disc { background: #FFF8EE !important; border: 1px solid #10368B !important; color: #1F2937 !important; }
+html body.sh .sh-foot__disc strong { color: #10368B !important; }
+html body.sh .sh-foot__disc span { color: #334155 !important; }
+html body.sh .sh-foot__pending { color: #10368B !important; }
+html body.sh .sh-foot__links a { color: #10368B !important; }
+html body.sh .sh-foot__copy, html body.sh .sh-foot__note { color: #4B5563 !important; }
+
+/* ───────────────────────── 7. Book PDP (store/p/*) — comfortable paragraphs + clear section gap ───────────────────────── */
+html body .pdone__body .section {
+  margin: 34px 0 0 !important;
+  padding: 24px 0 0 !important;
+  border-top: 1px solid #10368B !important;
+}
+html body .pdone__body .section > h3 {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  margin: 0 0 14px !important;
+  padding: 10px 14px !important;
+  background: #10368B !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -.01em !important;
+}
+html body .pdone__body .section > h3 i {
+  width: 26px !important; height: 26px !important;
+  background: #EE990B !important; color: #FFFFFF !important;
+  font-size: 12.5px !important; font-weight: 800 !important;
+}
+html body .pdone__body .section p {
+  margin: 0 0 1em !important;
+  font-size: 16px !important;
+  line-height: 1.75 !important;
+  letter-spacing: -.005em !important;
+  color: #1F2937 !important;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html body .pdone__body .section p:last-child { margin-bottom: 0 !important; }
+html body .pdone__body .section p b,
+html body .pdone__body .section li b { color: #10368B !important; font-weight: 800 !important; }
+html body .pdone__body .section .inside { gap: 10px !important; margin: 2px 0 0 !important; }
+html body .pdone__body .section .inside li {
+  background: #FFFFFF !important;
+  border: 1px solid #10368B !important;
+  border-radius: 10px !important;
+  padding: 12px 14px 12px 32px !important;
+  font-size: 15.5px !important;
+  line-height: 1.75 !important;
+  color: #1F2937 !important;
+}
+html body .pdone__body .section .inside li::before { background: #EE990B !important; top: 19px !important; }
+/* folded 'more details' block */
+html body .pdone__body .pd__fold {
+  margin-top: 28px !important;
+  border: 1px solid #10368B !important; border-radius: 14px !important;
+  background: #FFF8EE !important; padding: 4px 14px 14px !important;
+}
+html body .pdone__body .pd__fold > summary { cursor: pointer; padding: 14px 2px !important; font-size: 16px !important; font-weight: 800 !important; color: #10368B !important; }
+html body .pdone__body .pd__fold[open] > summary { border-bottom: 1px solid #10368B; }
+html body .pdone__body .pd__fold .section { border-top: 0 !important; margin-top: 18px !important; padding-top: 0 !important; }
+
+/* ───────────────────────── 8. Web Reader (read/*) — comfortable paragraph spacing + section gap ───────────────────────── */
+html body .page p { margin: 0 0 1em !important; line-height: 1.75 !important; }
+html body .page .chlead { margin: 0 0 1em !important; line-height: 1.75 !important; }
+html body .page h2 { margin: 1.5em 0 .6em !important; padding-bottom: .45em !important; }
+html body .page .chhead { margin-top: .6em !important; }
+html body .page .chhead h2 { margin-top: .2em !important; }
+html body .page h3 {
+  margin: 1.8em 0 .6em !important;
+  padding-top: .9em !important;
+  border-top: 1px solid var(--rule) !important;
 }
