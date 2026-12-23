@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>1분 원어민 생활 회화 · 1-Minute Everyday Phrases</title>
+<link rel="canonical" href="https://korenart.kr/play/talk/">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/play/talk/ko/"><link rel="alternate" hreflang="en" href="https://korenart.kr/play/talk/en/"><link rel="alternate" hreflang="ja" href="https://korenart.kr/play/talk/ja/"><link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/play/talk/zh/"><link rel="alternate" hreflang="de" href="https://korenart.kr/play/talk/de/"><link rel="alternate" hreflang="fr" href="https://korenart.kr/play/talk/fr/"><link rel="alternate" hreflang="es" href="https://korenart.kr/play/talk/es/"><link rel="alternate" hreflang="x-default" href="https://korenart.kr/play/talk/">
+<script>
+(function () {
+  var LANGS = ['ko','en','ja','zh','de','fr','es'];
+  var q = '';
+  try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  q = String(q || '').toLowerCase();
+  if (q.indexOf('zh') === 0) q = 'zh';
+  if (q.indexOf('ja') === 0 || q === 'jp') q = 'ja';
+  if (q.indexOf('ko') === 0) q = 'ko';
+  if (q.indexOf('de') === 0) q = 'de';
+  if (q.indexOf('fr') === 0) q = 'fr';
+  if (q.indexOf('es') === 0) q = 'es';
+  if (q.indexOf('en') === 0) q = 'en';
+  if (LANGS.indexOf(q) !== -1) { location.replace('./' + q + '/'); return; }
+  var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (var i = 0; i < list.length; i++) {
+    var l = String(list[i] || '').toLowerCase().replace(/_/g, '-');
+    if (l.indexOf('ko') === 0) { location.replace('./ko/'); return; }
+    if (l.indexOf('ja') === 0) { location.replace('./ja/'); return; }
+    if (l.indexOf('zh') === 0) { location.replace('./zh/'); return; }
+    if (l.indexOf('de') === 0) { location.replace('./de/'); return; }
+    if (l.indexOf('fr') === 0) { location.replace('./fr/'); return; }
+    if (l.indexOf('es') === 0) { location.replace('./es/'); return; }
+    if (l.indexOf('en') === 0) { location.replace('./en/'); return; }
+  }
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (/Seoul|Pyongyang/.test(tz)) { location.replace('./ko/'); return; }
+  if (/Tokyo/.test(tz)) { location.replace('./ja/'); return; }
+  if (/Taipei|Hong_Kong/.test(tz)) { location.replace('./zh/'); return; }
+  if (/Berlin|Vienna|Zurich/.test(tz)) { location.replace('./de/'); return; }
+  if (/Paris/.test(tz)) { location.replace('./fr/'); return; }
+  if (/Madrid/.test(tz)) { location.replace('./es/'); return; }
+  location.replace('./en/');
+})();
+</script>
+</head>
+<body style="background:#F4F0E4;color:#14231F;font-family:system-ui,sans-serif;text-align:center;padding:40px 16px">
+<p><a href="./ko/">한국어</a> · <a href="./en/">English</a> · <a href="./ja/">日本語</a> · <a href="./zh/">繁體中文</a> · <a href="./de/">Deutsch</a> · <a href="./fr/">Français</a> · <a href="./es/">Español</a></p>
+</body>
+</html>
