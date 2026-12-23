@@ -81,6 +81,10 @@
     fr: '⭐ Mes visites fréquentes',
     es: '⭐ Mis visitas frecuentes'
   };
+  /* 2026-12-24 — 사주·운세 탭 고정 「🗂️ 내 보관함」 칩 (흰 배경 + 2px #10368B 테두리 + 굵은 #10368B 글씨) → 통합 2탭 /store/vault/ */
+  var VAULT_LABEL = { ko: '내 보관함', en: 'My Library', ja: 'マイ保管庫', zh: '我的收藏庫', de: 'Meine Sammlung', fr: 'Ma bibliothèque', es: 'Mi biblioteca' };
+  function isFortuneCtx() { try { return /\/fortune\//.test(String(location.pathname || '')); } catch (e) { return false; } }
+  function vaultHref() { return 'https://korenart.kr/store/vault/' + LANG + '/'; }
 
   /* 사주·운세 탭의 세부 도구 (f:) — 7개 언어 현지어 이름·아이콘·경로 */
   var FT = {
@@ -313,6 +317,8 @@
     '.rfs__row{display:flex;flex-wrap:nowrap;gap:8px}',
     '.rfs__chip{flex:1 1 0;max-width:calc((100% - 24px) / 4);min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 5px;margin:0;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#10368B!important;text-decoration:none!important;font:inherit;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}',
     '.rfs__chip:hover{background:#FFFFFF;border-color:#10368B}',
+    '.rfs__chip--vault{background:#FFFFFF!important;border:2px solid #10368B!important;color:#10368B!important;box-shadow:0 1px 0 rgba(16,54,139,.12);}',
+    '.rfs__chip--vault .rfs__t{color:#10368B!important;font-weight:900;}',
     '.rfs__chip:active{transform:translateY(1px)}',
     '.rfs__chip:focus-visible{outline:3px solid #10368B;outline-offset:2px}',
     '.rfs__ico{font-size:20px;line-height:1;flex:0 0 auto}',
@@ -406,7 +412,8 @@
         list.sort(function (a, b) { return (b.c - a.c) || (b.t - a.t); });
         list = list.slice(0, MAX);
       }
-      if (!list.length) { host.hidden = true; while (host.firstChild) host.removeChild(host.firstChild); return; }
+      var vault = isFortuneCtx();
+      if (!list.length && !vault) { host.hidden = true; while (host.firstChild) host.removeChild(host.firstChild); return; }
 
       var box = document.createElement('div');
       box.className = 'rfs__box';
@@ -453,6 +460,18 @@
         chip.appendChild(tt);
         row.appendChild(chip);
       });
+      /* 2026-12-24 — '내가 자주 찾는 것' 맨 끝에 고정 「🗂️ 내 보관함」 칩 (통합 2탭 /store/vault/) */
+      if (vault) {
+        var vc = document.createElement('a');
+        vc.className = 'rfs__chip rfs__chip--vault';
+        vc.setAttribute('href', vaultHref());
+        vc.setAttribute('data-rfs-vault', '1');
+        vc.setAttribute('title', VAULT_LABEL[LANG] || VAULT_LABEL.en);
+        var vic = document.createElement('span'); vic.className = 'rfs__ico'; vic.setAttribute('aria-hidden', 'true'); vic.textContent = '🗂️';
+        var vtt = document.createElement('span'); vtt.className = 'rfs__t'; vtt.textContent = VAULT_LABEL[LANG] || VAULT_LABEL.en;
+        vc.appendChild(vic); vc.appendChild(vtt);
+        row.appendChild(vc);
+      }
       box.appendChild(row);
 
       while (host.firstChild) host.removeChild(host.firstChild);

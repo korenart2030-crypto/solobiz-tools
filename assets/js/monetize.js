@@ -429,7 +429,7 @@
     "  .mz-aff--top{font-size:11.5px;padding:6px 10px;gap:0 7px;margin:10px auto 13px}",
     "  .mz-aff--top .mz-aff__h{font-size:11.5px}.mz-aff--top .mz-aff__note{font-size:10px;display:block;width:100%}}",
     /* 국민 앱 공유 바 — 컴팩트 1줄, 375px 자연 줄바꿈 */
-    ".mz-share{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;margin:12px 0;",
+    ".mz-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;max-width:100%;margin:12px auto;text-align:center;",
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
     "  font-size:12.5px;line-height:1.4;box-sizing:border-box}",
     ".mz-share *{box-sizing:border-box}",
@@ -444,6 +444,7 @@
     ".mz-share__btn--line:hover{background:#05A948;color:#fff;border-color:#04893B}",
     /* 도구·체험판·무료 페이지 공유 바 — 차분한 얇은 테두리, 1줄 컴팩트 */
     ".mz-share--tool{margin:14px auto;padding:9px 12px;border:1px solid rgba(128,120,105,.28);border-radius:12px;background:rgba(128,120,105,.05)}",
+    "@media (min-width:900px){.mz-share{justify-content:center;margin-left:auto;margin-right:auto;width:fit-content;max-width:760px}}",
     ".mz-share__lead{font-weight:800;opacity:.92;margin-right:2px}",
     "body.dark .mz-share__btn,[data-theme=\"dark\"] .mz-share__btn{border-color:rgba(210,205,190,.36);background:rgba(210,205,190,.09)}",
     "body.dark .mz-share__btn:hover,[data-theme=\"dark\"] .mz-share__btn:hover{background:#EDE7D8;color:#101725}",
@@ -1447,7 +1448,7 @@
         store = "쿠팡";
       } else if (lang === "ja" && jpTag) {
         /* 일본어 페이지: 미국 amazon.com 대신 일본 amazon.co.jp + 일본어 검색어 + tag=korenart-22 */
-        url = "https://www.amazon.co.jp/s?k=" + encodeURIComponent(it.q);
+        url = "https://www.amazon.co.jp/s?language=ja_JP&k=" + encodeURIComponent(it.q);
         url += "&tag=" + encodeURIComponent(jpTag); paid = true;
         store = "Amazon.co.jp";
       } else {

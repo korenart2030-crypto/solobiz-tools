@@ -930,3 +930,12 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 :root[data-theme="dark"] .fx-vault-link{color:#A8C5FF;border-color:#5B86D6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fx-vault-link{color:#A8C5FF;border-color:#5B86D6}}
 @media (max-width:420px){.fx-cta-box{padding:16px 12px 14px}.fx-cta-title{font-size:20px}.fx-unlock-btn{font-size:17px;min-height:56px}}
+/* 2026-12-24 — 사주·운세 메인 메뉴 상단 「🔮 AI 정밀 상담」 대표 카드 (7개국 공통) */
+.ac-feature{max-width:760px;margin:12px auto 4px;padding:14px 14px 16px;border-radius:18px;background:linear-gradient(150deg,#10368B 0%,#1E4FBF 55%,#2F6BE0 100%);color:#fff;box-shadow:0 8px 24px rgba(16,54,139,.28);text-align:center;}
+.ac-feature__badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#FFD75E;color:#3A2400;font-weight:900;font-size:12.5px;letter-spacing:.02em;}
+.ac-feature__t{margin:8px 0 4px;font-size:clamp(21px,5.6vw,26px);font-weight:900;line-height:1.25;color:#fff;}
+.ac-feature__d{margin:0 auto 8px;max-width:600px;font-size:14.5px;line-height:1.55;font-weight:700;color:#EAF1FF;}
+.ac-feature__note{margin:0 auto 10px;max-width:640px;font-size:12.5px;line-height:1.55;color:#D5E2FF;font-weight:600;}
+.ac-feature__btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:14px;background:#FFD75E;color:#2A1A00!important;font-weight:900;font-size:16.5px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);width:100%;max-width:420px;box-sizing:border-box;}
+.ac-feature__btn:hover{background:#FFE48C;}
+@media (max-width:420px){.ac-feature{margin:10px 12px 4px;padding:12px 12px 14px}.ac-feature__d{font-size:13.5px}}

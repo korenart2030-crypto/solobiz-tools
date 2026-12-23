@@ -518,8 +518,9 @@
       '<div class="rev-stars" role="group" aria-label="' + esc(RV.title || '') + '">' +
       [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="revstar" data-star="' + n + '" aria-label="' + esc(String(RV.starAria || '{n}').replace('{n}', n)) + '">★</button>'; }).join('') +
       '</div>' +
-      '<div class="rev-row"><input type="text" class="rev-input" maxlength="200" placeholder="' + esc(RV.ph || '') + '" aria-label="' + esc(RV.inputAria || '') + '">' +
-      '<button type="button" class="btn rev-send" data-rev-send="1">' + esc(RV.send || '') + '</button></div>' +
+      '<div class="rev-row"><input type="text" class="rev-input" maxlength="200" placeholder="' + esc(RV.ph || '') + '" aria-label="' + esc(RV.inputAria || '') + '"></div>' +
+      '<div class="rev-row rev-row--nick"><input type="text" class="rev-input rev-nick" maxlength="24" autocomplete="nickname" placeholder="' + esc(RV.nickPh || '') + '" aria-label="' + esc(RV.nickPh || '') + '"></div>' +
+      '<div class="rev-row rev-row--send"><button type="button" class="btn rev-send" data-rev-send="1">' + esc(RV.send || '') + '</button></div>' +
       '<p class="rev-msg" data-rev-msg="1" aria-live="polite"></p></div>' +
       '<button type="button" class="rev-more btn btn--ghost" data-rev-more="1" hidden>' + esc(RV.more || '') + '</button>' +
       '</section>';
@@ -576,7 +577,7 @@
     var slug = box.getAttribute('data-slug');
     var RV = T.reviews || {};
     var sumEl = $('[data-rev-sum]', box), listEl = $('[data-rev-list]', box), msgEl = $('[data-rev-msg]', box);
-    var moreBtn = $('[data-rev-more]', box), sendBtn = $('[data-rev-send]', box), input = $('.rev-input', box);
+    var moreBtn = $('[data-rev-more]', box), sendBtn = $('[data-rev-send]', box), input = $('.rev-input:not(.rev-nick)', box), nickInp = $('.rev-nick', box);
     var state = { rating: 0, offset: 0, list: [], total: 0, avg: 0, hasMore: false, sending: false };
     function paintStars() { $$('.revstar', box).forEach(function (b) { b.classList.toggle('is-on', parseInt(b.getAttribute('data-star'), 10) <= state.rating); }); }
     $$('.revstar', box).forEach(function (b) {
@@ -650,7 +651,7 @@
       state.sending = true; sendBtn.disabled = true;
       fetch(RV_API + '/reviews', {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ slug: slug, lang: LANG, rating: state.rating, nickname: '', comment: comment })
+        body: JSON.stringify({ slug: slug, lang: LANG, rating: state.rating, nickname: (function(){ var v = String((nickInp && nickInp.value) || '').trim(); return v || (RV && RV.anon) || ''; })(), comment: comment })
       }).then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j }; }); })
         .then(function (res) {
           if (res.j && res.j.ok) {

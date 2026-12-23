@@ -105,5 +105,32 @@
     try { root.setAttribute('data-consult-promo', vip ? 'vip-end-only' : 'free-mid-and-end'); } catch (e) { }
   }
 
-  g.ConsultPromo = { mount: mount, isVip: isVip, cardHtml: cardHtml, lang: LANG };
+  /* 2026-12-24 — 사주·운세 메인 메뉴(/play/fortune/{lang}/) 상단에 「🔮 AI 정밀 상담」 대표 카드/버튼 고정 노출 */
+  function mountMainFeature() {
+    try {
+      var path = String(location.pathname || '');
+      if (!/\/fortune\/[a-z]{2}\/?(index\.html)?$/.test(path)) return;
+      if (doc.querySelector('[data-consult-feature="1"]')) return;
+      var hero = doc.querySelector('header.hero') || doc.querySelector('.hero');
+      if (!hero || !hero.parentNode) return;
+      var el = doc.createElement('section');
+      el.className = 'ac-feature';
+      el.setAttribute('data-consult-feature', '1');
+      el.setAttribute('aria-label', D.heroTitle || 'AI');
+      var h = '<span class="ac-feature__badge">' + esc(D.promoBadge || D.badge || '') + '</span>';
+      h += '<h2 class="ac-feature__t">' + esc(D.heroTitle || '') + '</h2>';
+      h += '<p class="ac-feature__d">' + esc(D.hubDesc || D.promoMore || '') + '</p>';
+      h += '<p class="ac-feature__note">🔎 ' + esc(D.trustLine || '') + '</p>';
+      h += '<a class="ac-feature__btn" href="consult/">' + esc(D.hubCta || D.promoCta || D.ctaStart || '') + '</a>';
+      el.innerHTML = h;
+      hero.parentNode.insertBefore(el, hero.nextSibling);
+    } catch (e) { }
+  }
+  try {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mountMainFeature);
+    else setTimeout(mountMainFeature, 0);
+    setTimeout(mountMainFeature, 600);
+  } catch (e) { }
+
+  g.ConsultPromo = { mount: mount, mountMainFeature: mountMainFeature, isVip: isVip, cardHtml: cardHtml, lang: LANG };
 })(window);
