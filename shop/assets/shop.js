@@ -394,13 +394,13 @@
   window.__KN_SHOP_FAVS__ = true;
 
   var L = {
-    ko: { title: '⭐ 내가 자주 찾는 것', empty: '아직 자주 본 상품이 없어요 — 마음에 드는 상품을 눌러 보시면 여기에 모아 드려요.', fav: '찜하기', faved: '찜함' },
-    en: { title: '⭐ My Frequent Picks', empty: 'No frequent products yet — tap a product you like and it will appear here.', fav: 'Add to favorites', faved: 'Favorited' },
-    ja: { title: '⭐ よく見るもの', empty: 'まだよく見る商品はありません — 気になる商品を押すと、ここに表示されます。', fav: 'お気に入りに追加', faved: 'お気に入り済み' },
-    zh: { title: '⭐ 我常看的', empty: '還沒有常看的商品 — 點一個喜歡的商品，就會收在這裡。', fav: '加入最愛', faved: '已加入最愛' },
-    de: { title: '⭐ Häufig besucht', empty: 'Noch keine häufig besuchten Produkte — tippen Sie ein Produkt an, dann erscheint es hier.', fav: 'Zu Favoriten', faved: 'Favorisiert' },
-    fr: { title: '⭐ Mes visites fréquentes', empty: 'Aucun produit consulté fréquemment — touchez un produit et il apparaîtra ici.', fav: 'Ajouter aux favoris', faved: 'En favori' },
-    es: { title: '⭐ Mis visitas frecuentes', empty: 'Aún no hay productos visitados con frecuencia: toque uno y aparecerá aquí.', fav: 'Añadir a favoritos', faved: 'En favoritos' }
+    ko: { title: '☆ 내가 자주 찾는 것', empty: '아직 담은 상품이 없어요', fav: '찜하기', faved: '찜함' },
+    en: { title: '☆ My Frequent Picks', empty: 'No products saved yet', fav: 'Add to favorites', faved: 'Favorited' },
+    ja: { title: '☆ よく見るもの', empty: 'まだ保存した商品はありません', fav: 'お気に入りに追加', faved: 'お気に入り済み' },
+    zh: { title: '☆ 我常看的', empty: '還沒有收藏的商品', fav: '加入最愛', faved: '已加入最愛' },
+    de: { title: '☆ Häufig besucht', empty: 'Noch keine Produkte gespeichert', fav: 'Zu Favoriten', faved: 'Favorisiert' },
+    fr: { title: '☆ Mes visites fréquentes', empty: 'Aucun produit enregistré', fav: 'Ajouter aux favoris', faved: 'En favori' },
+    es: { title: '☆ Mis visitas frecuentes', empty: 'Aún no hay productos guardados', fav: 'Añadir a favoritos', faved: 'En favoritos' }
   };
   var MAX_SHOW = 4;   /* 1줄 4칸 — Store·GAMEOK·Fortune '내가 자주 찾는 것' 과 동일 */
   var lang = 'en';
@@ -524,7 +524,9 @@
       '<div class="sh-favs__row" id="shFavsRow" hidden></div>' +
       '</div>';
     var pills = document.getElementById('shPills');
-    if (pills && pills.parentNode === wrap) wrap.insertBefore(sec, pills);
+    var navt = document.getElementById('shTabs');
+    if (navt && navt.parentNode) navt.parentNode.insertBefore(sec, navt.nextSibling);
+    else if (pills && pills.parentNode === wrap) wrap.insertBefore(sec, pills);
     else wrap.insertBefore(sec, wrap.firstChild);
     return sec;
   }

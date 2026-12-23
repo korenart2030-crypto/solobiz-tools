@@ -456,3 +456,18 @@ body.lang-zh .sh-disc__pending{color:#a92c14}
   .sh-favs__thumb{width:20px;height:27px}
 }
 /* ==== end unified-4tab-vault-patch : shop ==== */
+
+
+/* ==== 68243-68209 shop — 히어로 와이드 배너(1120 프레임 폭·슬림 높이·문구 오버레이) ==== */
+.sh-hero__inner{position:relative}
+.sh-hero__img{display:block!important;width:100%!important;max-width:none!important;height:230px!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;border-radius:16px!important;margin:0 0 16px!important}
+.sh-hero__ovl{position:absolute;left:0;right:0;top:0;height:230px;margin:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 30px;border-radius:16px;background:linear-gradient(90deg,rgba(16,54,139,.62) 0%,rgba(16,54,139,.22) 55%,transparent 100%);pointer-events:none;box-sizing:border-box;z-index:1}
+.sh-hero__ovl b{font-size:clamp(22px,3.4vw,36px);font-weight:900;color:#FFFFFF;line-height:1.15;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.35);word-break:keep-all}
+.sh-hero__ovl span{font-size:clamp(12.5px,1.4vw,15.5px);font-weight:700;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(0,0,0,.4);word-break:keep-all}
+@media (max-width:720px){
+  .sh-hero__img{height:130px!important;border-radius:14px!important;margin-bottom:12px!important}
+  .sh-hero__ovl{left:12px;right:12px;height:130px;padding:0 16px;border-radius:14px}
+  .sh-hero__ovl b{font-size:22px}
+  .sh-hero__ovl span{font-size:12.5px}
+}
+/* ==== end 68243-68209 shop ==== */

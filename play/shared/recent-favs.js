@@ -73,13 +73,13 @@
   var MODE = tabMode();
 
   var TITLE = {
-    ko: '⭐ 내가 자주 찾는 것',
-    en: '⭐ My Frequent Picks',
-    ja: '⭐ よく見るもの',
-    zh: '⭐ 我常看的',
-    de: '⭐ Häufig besucht',
-    fr: '⭐ Mes visites fréquentes',
-    es: '⭐ Mis visitas frecuentes'
+    ko: '☆ 내가 자주 찾는 것',
+    en: '☆ My Frequent Picks',
+    ja: '☆ よく見るもの',
+    zh: '☆ 我常看的',
+    de: '☆ Häufig besucht',
+    fr: '☆ Mes visites fréquentes',
+    es: '☆ Mis visitas frecuentes'
   };
   /* 2026-12-24 — 사주·운세 탭 고정 「🗂️ 내 보관함」 칩 (흰 배경 + 2px #10368B 테두리 + 굵은 #10368B 글씨) → 통합 2탭 /store/vault/ */
   var VAULT_LABEL = { ko: '내 보관함', en: 'My Library', ja: 'マイ保管庫', zh: '我的收藏庫', de: 'Meine Sammlung', fr: 'Ma bibliothèque', es: 'Mi biblioteca' };
@@ -89,22 +89,22 @@
   /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 늘 보여 주는 따뜻한 1줄 안내 (게임 / 사주·운세) */
   var EMPTY = {
     game: {
-      ko: '아직 자주 한 게임이 없어요 — 마음에 드는 게임을 눌러 보시면 여기에 모아 드려요.',
-      en: 'No frequent games yet — tap a game you like and it will appear here.',
-      ja: 'まだよく遊ぶゲームはありません — 気になるゲームを押すと、ここに表示されます。',
-      zh: '還沒有常玩的遊戲 — 點一款喜歡的遊戲，就會收在這裡。',
-      de: 'Noch keine häufigen Spiele — tippen Sie ein Spiel an, dann erscheint es hier.',
-      fr: 'Aucun jeu fréquent pour l’instant — touchez un jeu et il apparaîtra ici.',
-      es: 'Aún no hay juegos frecuentes: toque uno y aparecerá aquí.'
+      ko: '아직 담은 게임이 없어요',
+      en: 'No games saved yet',
+      ja: 'まだ保存したゲームはありません',
+      zh: '還沒有收藏的遊戲',
+      de: 'Noch keine Spiele gespeichert',
+      fr: 'Aucun jeu enregistré',
+      es: 'Aún no hay juegos guardados'
     },
     fortune: {
-      ko: '아직 자주 본 운세 도구가 없어요 — 사주·타로를 한 번 눌러 보시면 여기에 모아 드려요.',
-      en: 'No frequent readings yet — try a reading once and it will appear here.',
-      ja: 'まだよく見る占いツールはありません — 一度試すと、ここに表示されます。',
-      zh: '還沒有常看的命理工具 — 試一次，就會收在這裡。',
-      de: 'Noch keine häufigen Horoskop-Tools — einmal testen und es erscheint hier.',
-      fr: 'Aucun outil d’astrologie fréquent — essayez-en un et il apparaîtra ici.',
-      es: 'Aún no hay herramientas de astrología: pruebe una y aparecerá aquí.'
+      ko: '아직 담은 운세 도구가 없어요',
+      en: 'No readings saved yet',
+      ja: 'まだ保存した占いツールはありません',
+      zh: '還沒有收藏的命理工具',
+      de: 'Noch keine Horoskop-Tools gespeichert',
+      fr: 'Aucun outil enregistré',
+      es: 'Aún no hay herramientas guardadas'
     }
   };
 

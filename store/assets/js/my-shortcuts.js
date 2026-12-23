@@ -57,24 +57,24 @@
 
   /* ---------- 현지어 문구 ---------- */
   var TITLE = {
-    ko: '⭐ 내가 자주 찾는 것',
-    en: '⭐ My Frequent Picks',
-    ja: '⭐ よく見るもの',
-    zh: '⭐ 我常看的',
-    de: '⭐ Häufig besucht',
-    fr: '⭐ Mes visites fréquentes',
-    es: '⭐ Mis visitas frecuentes'
+    ko: '☆ 내가 자주 찾는 것',
+    en: '☆ My Frequent Picks',
+    ja: '☆ よく見るもの',
+    zh: '☆ 我常看的',
+    de: '☆ Häufig besucht',
+    fr: '☆ Mes visites fréquentes',
+    es: '☆ Mis visitas frecuentes'
   };
 
   /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 늘 보여 주는 따뜻한 1줄 안내 */
   var EMPTY = {
-    ko: '아직 자주 본 책이 없어요 — 마음에 드는 책을 한 권 눌러 보시면 여기에 모아 드려요.',
-    en: 'No frequent picks yet — tap a book you like and it will appear here.',
-    ja: 'まだよく見る本はありません — 気になる本を押すと、ここに表示されます。',
-    zh: '還沒有常看的書 — 點一本喜歡的書，就會收在這裡。',
-    de: 'Noch nichts häufig besucht — tippen Sie ein Buch an, dann erscheint es hier.',
-    fr: 'Aucune visite fréquente pour l’instant — touchez un livre et il apparaîtra ici.',
-    es: 'Aún no hay visitas frecuentes: toque un libro y aparecerá aquí.'
+    ko: '아직 담은 책이 없어요',
+    en: 'Nothing saved yet',
+    ja: 'まだ保存した本はありません',
+    zh: '還沒有收藏的書',
+    de: 'Noch nichts gespeichert',
+    fr: 'Rien d’enregistré',
+    es: 'Aún no hay nada guardado'
   };
 
   /* ---------- 저장소 (공용 키 · p: 책·웹툰) ---------- */

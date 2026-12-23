@@ -1438,3 +1438,63 @@ html body .ux-tlogo__mark, html body .ux-tlogo__tx small,
 html body .sh-brand__mark, html body .brand-mark, html body .vlt-brand i,
 html body .brand .logo{display:none!important;}
 /* ==== end 67787-logo-cleanup-20261224 ==== */
+
+
+/* ══ 2026-12-24 #68209 — 1120px 단일 프레임: 헤더·4탭·자주찾는박스·히어로·배너·카드·표 전부 같은 좌우 끝선(80~1200 @1280) ══ */
+@media (min-width: 1100px) {
+  html body #mpf .mpf-row1 { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body #mpf .kptabs__track { max-width: 1120px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; }
+  html body #my-shortcuts.ms, html body #recent-favs.rfs, html body .sh-favs {
+    max-width: 1120px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important;
+    padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box !important;
+  }
+  html body #km-hero-form { max-width: 1120px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+  html body main > *:not(script):not(style):not(#gameview):not(#gamedetail) { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+  html body main .wrap, html body .hero .wrap, html body #top3 .wrap { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box !important; }
+  html body main#shMain .sh-hero__inner { max-width: 1120px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body main#shMain .sh-wrap { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body main#hub { max-width: 1120px !important; }
+  html body main#hub .sec > *:not(h2):not(.hubgroups) { margin-left: 0 !important; margin-right: 0 !important; }
+  html body main#hub .sec > .hubgroups { margin: 0 !important; }
+  html body main#hub .hcat > *:not(.hcat__head) { margin-left: 0 !important; margin-right: 0 !important; }
+  html body main#hub .affslot, html body main#hub .freemap, html body main#hub .adfree,
+  html body main#hub #recbar, html body main#hub .recbar, html body main#hub .favbar,
+  html body main#hub #hub-reviews, html body main#hub #hub-reviews.rvhost { max-width: 1120px !important; }
+  /* 히어로 = 풀블리드 띠 대신 1120px 라운드 박스 */
+  html body > header.hero, html body main .hero, html body #top3.top3, html body .sh-hero, html body .hero.hero--slim {
+    max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important;
+    border-radius: 18px !important; overflow: hidden !important;
+  }
+  html body .catshow, html body #catalogGrid, html body .catshow__grid, html body .bundlegrid,
+  html body .topstrip, html body .catguide, html body #passes > .wrap, html body #ai-consult-hub, html body .ac-hub,
+  html body .ac-feature, html body .site-foot, html body .site-foot > *, html body #fortune-saju > *, html body .fc-store-sec > * {
+    max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important;
+  }
+  html body #km-share-end { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
+  html body .mz-midblock { max-width: 1120px !important; margin-left: auto !important; margin-right: auto !important; }
+}
+
+/* 모바일 — 좌우 12px 패딩으로 4탭 모두 같은 끝선(12~378 @390) · 가로 오버플로 0 */
+@media (max-width: 700px) {
+  html body #mpf .kptabs { padding-left: 12px !important; padding-right: 12px !important; box-sizing: border-box !important; }
+  html body #my-shortcuts.ms, html body #recent-favs.rfs, html body .sh-favs { padding-left: 12px !important; padding-right: 12px !important; }
+  html body main#shMain .sh-wrap { padding-left: 12px !important; padding-right: 12px !important; }
+  html body #km-hero-form { margin-left: 12px !important; margin-right: 12px !important; }
+}
+
+/* ==== end 68209-1120-frame-20261224 ==== */
+
+
+/* ══ 2026-12-24 68289-68331-cleanup-20261224 — 미채움 광고 숨김 · 모바일 대표3종 가로 스크롤 · 표지 배지 정리 · 자주찾는 박스 타이포 ══ */
+html body .mz-ad[data-mz-state="loading"], html body .mz-ad[data-mz-state="waiting"] { display: none !important; }
+html body p, html body li, html body dd { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  html body .top3__grid { display: flex !important; grid-template-columns: none !important; overflow-x: auto !important; gap: 10px !important; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  html body .top3__grid > .pcard { flex: 0 0 72% !important; max-width: 300px !important; min-width: 0 !important; scroll-snap-align: start; }
+  html body .top3__grid .pcard__t { -webkit-line-clamp: 3 !important; font-size: 14.5px !important; line-height: 1.3 !important; }
+  html body .top3__grid .pcard__s { display: block !important; }
+  html body .top3__grid .pcard__actions { display: flex !important; }
+  html body .card__media .card__cat, html body .card__media .badge-launch { display: none !important; }
+}
+html body .ms__empty, html body .rfs__empty, html body .sh-favs__empty { font-weight: 600 !important; }
+/* ==== end 68289-68331-cleanup-20261224 ==== */

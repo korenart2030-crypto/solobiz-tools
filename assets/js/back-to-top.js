@@ -46,10 +46,19 @@
     });
     upd();
   }
+  function cleanup() {
+    /* 다른 스크립트(.mz-top · #kn-top)가 늦게 같은 버튼을 붙이면 내 버튼은 제거(중복 방지) */
+    if (!document.getElementById('kn-btt')) return;
+    if (document.querySelector('.mz-top, #kn-top, #toTop')) {
+      var e = document.getElementById('kn-btt'); if (e && e.parentNode) e.parentNode.removeChild(e);
+      var st = document.getElementById('kn-btt-css'); if (st && st.parentNode) st.parentNode.removeChild(st);
+    }
+  }
   function start() {
     mount();
     /* .mz-top · #kn-top 은 다른 스크립트가 늦게 붙일 수 있으므로 잠시 후 한 번 더 확인 */
     setTimeout(function () { if (!busy() && !document.getElementById('kn-btt')) mount(); }, 700);
+    setTimeout(cleanup, 500); setTimeout(cleanup, 1200); setTimeout(cleanup, 2400);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
