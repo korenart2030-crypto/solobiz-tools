@@ -191,7 +191,8 @@
   function inCheck(bd, side) {
     var ks = kingSq(bd, side);
     if (ks < 0) return true;
-    if (facingKings(bd)) return true;
+    /* 2026-12-23 #63109 — 한국 장기의 빅장(궁끼리 마주보기)은 장군이 아니다(궁끼리 서로 잡을 수 없다).
+       facingKings 를 장군으로 보면 그 세로줄을 열는 합법 수가 전부 막힌다 → 제외. */
     var opp = side === 'p' ? 'a' : 'p';
     var ps = genPseudo(bd, opp);
     for (var i = 0; i < ps.length; i++) if (ps[i].to === ks) return true;

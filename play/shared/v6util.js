@@ -39,5 +39,6 @@
   function rndInt(n) { return Math.floor(Math.random() * n); }
   function shuffleArr(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   KP.v6 = { stages: stages, el: el, status: statusBar, chip: chip, btn: btn, msg: msgEl, setMsg: setMsg, sfx: sfx, act: act, speak: speak,
-    win: win, lose: lose, fmt: fmt, rndInt: rndInt, shuffle: shuffleArr };
+    win: win, lose: lose, fmt: fmt, rndInt: rndInt, shuffle: shuffleArr,
+    toast: function (m) { try { if (KP.toast) KP.toast(m); } catch (e) {} } };
 })();

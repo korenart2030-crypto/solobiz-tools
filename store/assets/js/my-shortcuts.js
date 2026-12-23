@@ -1,13 +1,13 @@
-/* KORENART PRESS — 「내가 자주 찾는 것」 1줄 바로가기 · 웹스토어 7개국 전용 (2026-12-23)
-   · 완전 익명 · 이 브라우저의 localStorage(kn_my_shortcuts_v1)에만 기록한다.
-     외부 전송 · 쿠키 · 추적 픽셀 0. 서버로 아무것도 보내지 않는다.
-   · 기록 대상:
-       1) 책·웹툰 상품 카드 클릭  → p:{lang}:{slug}  (제목·표지·PDP 주소)
-       2) 서비스 바로가기 클릭     → s:books / s:game / s:fortune / s:tarot / s:brain / s:benefit / s:shop / s:community
-     (플레이 허브의 recent-favs.js 가 같은 도메인 localStorage(kn_recent_favs_v1)에 남긴
-      서비스·게임 기록은 읽기만 해서 합산한다 — 그쪽 데이터는 건드리지 않는다.)
-   · 표시: 2회 이상 방문(재방문)한 분에게만, 상단 3탭 바로 아래에 1줄 · 최대 4개(클릭 많은 순).
-     처음 온 분 화면에는 아무것도 그리지 않는다(hidden = 레이아웃 이동 0 · 가짜 항목 0).
+/* KORENART PRESS — 「내가 자주 찾는 것」 1줄 바로가기 · 웹스토어 7개국 전용 (2026-12-23 d1)
+   · 완전 익명 · 이 브라우저의 localStorage 에만 기록한다. 외부 전송 · 쿠키 · 추적 픽셀 0.
+   · 2026-12-23 #63582 — 저장소를 GAMEOK/Fortune 과 하나로 통일:
+       공용 키 kn_recent_favs_v2_<lang> 하나에 p:(책·웹툰) · g:(게임) · f:(사주·운세 도구) 를 함께 보관한다.
+       예전 Store 전용 키 kn_my_shortcuts_v2_<lang> 의 기록은 첫 로드 때 1회 합친다(더 많이 본 횟수 c · 최신 t 유지, 항목 유실 0).
+   · 화면(Store = 책·웹툰 탭)에는 이 탭의 것만 — p:<현재 언어>:<slug> 책·웹툰만 — 보여 준다.
+     게임(g:) · 사주 도구(f:) 는 섞지 않는다. 클릭 많은 순(c 내림차순, 같으면 최신 t).
+   · 표시: 2회 이상 방문(재방문)한 분에게만, 상단 3탭 바로 아래에 1줄 · 최대 4개.
+     이 탭에 보여 줄 항목이 없으면 바를 조용히 숨긴다(hidden).
+   · 대분류(s:) 바로가기는 저장·표시하지 않는다.
    · 기존 3탭 · 추천 · 분류(catnav) · 찜 목록은 건드리지 않는다. CSS 파일도 편집하지 않는다
      (스타일은 이 파일이 <style> 로 1회 주입). */
 (function () {
@@ -16,7 +16,7 @@
   window.__KN_MY_SHORTCUTS__ = true;
 
   var KEY = '';
-  var PLAY_KEY = '';
+  var LEGACY_KEY = '';
   var SESS_KEY = 'kn_my_shortcuts_sess_v2';
   var MAX = 4;            /* 1줄 최대 바로가기 수 */
   var MIN_VISITS = 2;     /* 2회 이상 방문(재방문)한 분에게만 */
@@ -40,7 +40,6 @@
   }
   function detectLang() {
     try {
-      /* 2026-12-23 u1 — 현재 URL 경로 언어가 항상 1순위 (언어 고정 원칙) */
       var m0 = String(location.pathname || '').match(/\/store\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
       if (m0) return m0[1];
       var d = document.documentElement || {};
@@ -50,10 +49,10 @@
     return 'en';
   }
   var LANG = detectLang();
-  KEY = 'kn_my_shortcuts_v2_' + LANG;
-  PLAY_KEY = 'kn_recent_favs_v2_' + LANG;
+  KEY = 'kn_recent_favs_v2_' + LANG;
+  LEGACY_KEY = 'kn_my_shortcuts_v2_' + LANG;
 
-  /* ---------- 현지어 문구 (7개국 100% 현지어 · 타국 언어 0) ---------- */
+  /* ---------- 현지어 문구 ---------- */
   var TITLE = {
     ko: '⭐ 내가 자주 찾는 것',
     en: '⭐ My Frequent Picks',
@@ -63,116 +62,104 @@
     fr: '⭐ Mes visites fréquentes',
     es: '⭐ Mis visitas frecuentes'
   };
-  var SVC = {
-    books: {
-      ico: '📚',
-      t: { ko: '책·웹툰', en: 'Books·Webtoons', ja: '本・ウェブトゥーン', zh: '書籍·條漫', de: 'Bücher·Webtoons', fr: 'Livres·Webtoons', es: 'Libros·Webtoons' },
-      p: { ko: '/store/', en: '/store/', ja: '/store/', zh: '/store/', de: '/store/', fr: '/store/', es: '/store/' }
-    },
-    game: {
-      ico: '🎮',
-      t: { ko: '게임', en: 'Games', ja: 'ゲーム', zh: '遊戲', de: 'Spiele', fr: 'Jeux', es: 'Juegos' },
-      p: { ko: '/play/', en: '/play/', ja: '/play/', zh: '/play/', de: '/play/', fr: '/play/', es: '/play/' }
-    },
-    fortune: {
-      ico: '🔮',
-      t: { ko: '사주·운세', en: 'Astrology', ja: '占い・運勢', zh: '命理・運勢', de: 'Astrologie', fr: 'Thème astral', es: 'Astrología' },
-      p: { ko: '/play/fortune/', en: '/play/fortune/', ja: '/play/fortune/', zh: '/play/fortune/', de: '/play/fortune/', fr: '/play/fortune/', es: '/play/fortune/' }
-    },
-    tarot: {
-      ico: '🃏',
-      t: { ko: '타로·꿈해몽', en: 'Tarot·Dreams', ja: 'タロット・夢占い', zh: '塔羅·解夢', de: 'Tarot·Traumdeutung', fr: 'Tarot·Rêves', es: 'Tarot·Sueños' },
-      p: { ko: '/play/tarot/', en: '/play/tarot/', ja: '/play/tarot/', zh: '/play/tarot/', de: '/play/tarot/', fr: '/play/tarot/', es: '/play/tarot/' }
-    },
-    brain: {
-      ico: '🧠',
-      t: { ko: '두뇌 나이', en: 'Brain Age', ja: '脳年齢', zh: '腦年齡', de: 'Gehirnalter', fr: 'Âge cérébral', es: 'Edad cerebral' },
-      p: { ko: '/play/brain/', en: '/play/brain/', ja: '/play/brain/', zh: '/play/brain/', de: '/play/brain/', fr: '/play/brain/', es: '/play/brain/' }
-    },
-    benefit: {
-      ico: '💰',
-      t: { ko: '숨은 지원금', en: 'Hidden Benefits', ja: '給付・還付金', zh: '隱藏補助金', de: 'Förderungen', fr: 'Aides cachées', es: 'Ayudas ocultas' },
-      p: { ko: '/play/benefit/', en: '/play/benefit/', ja: '/play/benefit/', zh: '/play/benefit/', de: '/play/benefit/', fr: '/play/benefit/', es: '/play/benefit/' }
-    },
-    shop: {
-      ico: '🛒',
-      t: { ko: '쇼핑', en: 'Shopping', ja: 'ショッピング', zh: '購物', de: 'Einkaufen', fr: 'Achats', es: 'Compras' },
-      p: { ko: '/shop/', en: '/shop/', ja: '/shop/', zh: '/shop/', de: '/shop/', fr: '/shop/', es: '/shop/' }
-    },
-    community: {
-      ico: '💬',
-      t: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', zh: '社群', de: 'Community', fr: 'Communauté', es: 'Comunidad' },
-      p: { ko: '/community/', en: '/community/', ja: '/community/', zh: '/community/', de: '/community/', fr: '/community/', es: '/community/' }
-    }
-  };
-  function svcLabel(svc) {
-    var def = SVC[svc];
-    return def ? (def.t[LANG] || def.t.en) : '';
-  }
-  function svcUrl(svc) {
-    var def = SVC[svc];
-    if (!def) return '';
-    return (def.p[LANG] || def.p.en) + LANG + '/';
-  }
 
-  /* ---------- 저장소 ---------- */
-  function blank() { return { v: 1, visits: 0, items: {} }; }
+  /* ---------- 저장소 (공용 키 · p: 책·웹툰) ---------- */
+  function blank() { return { v: 3, lang: LANG, visits: 0, items: {} }; }
+  function isPKey(k) { return String(k || '').indexOf('p:') === 0; }
+  function normP(k, e) {
+    var pp = String(k).split(':');
+    if (pp[1] && pp[1] !== LANG) return null;
+    var c = Math.max(0, Math.floor(Number(e && e.c) || 0));
+    if (!c) return null;
+    if (e && e.lang && e.lang !== LANG) return null;
+    return {
+      c: c, t: Number(e && e.t) || 0,
+      title: typeof e.title === 'string' ? e.title.slice(0, MAX_TITLE) : (typeof e.n === 'string' ? e.n.slice(0, MAX_TITLE) : ''),
+      cover: typeof e.cover === 'string' ? e.cover.slice(0, 240) : '',
+      href: typeof e.href === 'string' ? e.href.slice(0, 240) : '',
+      kind: (e && e.kind === 'webtoon') ? 'webtoon' : ((e && e.kind === 'book') ? 'book' : ''),
+      lang: LANG
+    };
+  }
+  function normOther(k, e) {   /* g: · f: · q: — Play 쪽이 관리하는 항목, 그대로 보존 */
+    var c = Math.max(0, Math.floor(Number(e && e.c) || 0));
+    if (!c) return null;
+    return {
+      c: c, t: Number(e && e.t) || 0,
+      n: typeof (e && e.n) === 'string' ? e.n.slice(0, 80) : '',
+      i: typeof (e && e.i) === 'string' ? e.i.slice(0, 8) : '',
+      lang: typeof (e && e.lang) === 'string' ? e.lang.slice(0, 8) : ''
+    };
+  }
+  function absorb(out, e) {
+    if (!e || typeof e !== 'object') return;
+    if (!out.items[e.id]) { out.items[e.id] = e; return; }
+    var t = out.items[e.id];
+    /* 1회 합치기 — 더 많이 본 횟수 · 더 최신 시각 유지, 항목은 절대 버리지 않는다 */
+    t.c = Math.max(t.c || 0, e.c || 0);
+    t.t = Math.max(t.t || 0, e.t || 0);
+    for (var f in e) {
+      if (f === 'c' || f === 't') continue;
+      if ((t[f] === undefined || t[f] === '' || t[f] === null) && e[f] !== undefined) t[f] = e[f];
+    }
+  }
   function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      /* 2026-12-23 u3 — 예전 v1(언어 섞임) 기록 중 이 언어에 맞는 것만 새 언어별 키로 1회 이전 */
-      if (!raw) {
-        var old = null;
-        try { old = JSON.parse(localStorage.getItem('kn_my_shortcuts_v1') || 'null'); } catch (e1) {}
-        if (old && old.items && typeof old.items === 'object') {
-          var out0 = blank();
-          out0.visits = Math.max(0, Math.floor(Number(old.visits) || 0));
-          var ks0 = Object.keys(old.items);
-          for (var j = 0; j < ks0.length; j++) {
-            var k0 = String(ks0[j] || ''), e0 = old.items[k0];
-            if (!e0 || typeof e0 !== 'object') continue;
-            var c0 = Math.max(0, Math.floor(Number(e0.c) || 0));
-            if (!c0) continue;
-            if (k0.indexOf('p:') === 0) {
-              var p0 = k0.split(':');
-              if (p0[1] !== LANG) continue;
-              if (e0.lang && e0.lang !== LANG) continue;
-              out0.items[k0] = { c: c0, t: Number(e0.t) || 0, title: typeof e0.title === 'string' ? e0.title.slice(0, MAX_TITLE) : '', cover: typeof e0.cover === 'string' ? e0.cover.slice(0, 240) : '', href: typeof e0.href === 'string' ? e0.href.slice(0, 240) : '', kind: (e0.kind === 'webtoon' ? 'webtoon' : (e0.kind === 'book' ? 'book' : '')), lang: LANG };
-            }
-          }
-          if (Object.keys(out0.items).length || out0.visits) { try { localStorage.setItem(KEY, JSON.stringify(out0)); } catch (e2) {} return out0; }
-        }
-      }
-      var o = raw ? JSON.parse(raw) : null;
-      var out = blank();
-      if (!o || typeof o !== 'object') return out;
+    var out = blank();
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (o && typeof o === 'object') {
       out.visits = Math.max(0, Math.floor(Number(o.visits) || 0));
       var src = (o.items && typeof o.items === 'object') ? o.items : {};
       var ks = Object.keys(src);
       for (var i = 0; i < ks.length; i++) {
-        var k = String(ks[i] || '');
-        if (k.indexOf('p:') !== 0) continue;   /* 2026-12-23 u8 — 대분류(s:) 바로가기는 넣지 않는다: 실제 상품만 */
-        var e = src[k];
+        var k = String(ks[i] || ''), e = src[k];
         if (!e || typeof e !== 'object') continue;
-        if (k.indexOf('p:') === 0) {
-          var pp = k.split(':');
-          if (pp[1] && pp[1] !== LANG) continue;    /* 다른 언어 책은 절대 섞지 않는다 */
-        }
-        if (e.lang && e.lang !== LANG) continue;
-        var c = Math.max(0, Math.floor(Number(e.c) || 0));
-        if (!c) continue;
-        out.items[k] = {
-          c: c,
-          t: Number(e.t) || 0,
-          title: typeof e.title === 'string' ? e.title.slice(0, MAX_TITLE) : '',
-          cover: typeof e.cover === 'string' ? e.cover.slice(0, 240) : '',
-          href: typeof e.href === 'string' ? e.href.slice(0, 240) : '',
-          kind: (e.kind === 'webtoon' ? 'webtoon' : (e.kind === 'book' ? 'book' : '')),
-          lang: typeof e.lang === 'string' ? e.lang.slice(0, 8) : ''
-        };
+        if (k.indexOf('s:') === 0) continue;       /* 대분류 제외 */
+        var v = null;
+        if (isPKey(k)) v = normP(k, e);
+        else if (k.indexOf('g:') === 0 || k.indexOf('f:') === 0 || k.indexOf('q:') === 0) v = normOther(k, e);
+        if (v) out.items[k] = v;
       }
-      return out;
-    } catch (e) { return blank(); }
+      if (o.msMerged) out.msMerged = 1;
+    }
+    /* 예전 Store 전용 키(kn_my_shortcuts_v2_<lang>) → 공용 키로 1회 합치기 */
+    if (!out.msMerged) {
+      try {
+        var old2 = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
+        if (old2 && old2.items && typeof old2.items === 'object') {
+          var ks2 = Object.keys(old2.items);
+          for (var j = 0; j < ks2.length; j++) {
+            var k2 = String(ks2[j] || ''), e2 = old2.items[k2];
+            if (!e2 || typeof e2 !== 'object' || !isPKey(k2)) continue;
+            var v2 = normP(k2, e2);
+            if (v2) absorb(out, { id: k2, c: v2.c, t: v2.t, title: v2.title, cover: v2.cover, href: v2.href, kind: v2.kind, lang: LANG });
+          }
+          out.visits = Math.max(out.visits, Math.max(0, Math.floor(Number(old2.visits) || 0)));
+          out.msMerged = 1;
+          try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (eS) {}
+        }
+      } catch (e2) {}
+    }
+    /* 옛 v1(언어 섞임) 기록 중 이 언어 책만 1회 이전 */
+    if (!Object.keys(out.items).length && !out.visits) {
+      try {
+        var old1 = JSON.parse(localStorage.getItem('kn_my_shortcuts_v1') || 'null');
+        if (old1 && old1.items && typeof old1.items === 'object') {
+          var ks1 = Object.keys(old1.items);
+          var added1 = false;
+          for (var m = 0; m < ks1.length; m++) {
+            var k1 = String(ks1[m] || ''), e1 = old1.items[k1];
+            if (!e1 || typeof e1 !== 'object' || !isPKey(k1)) continue;
+            var p1 = k1.split(':');
+            if (p1[1] !== LANG) continue;
+            var v1 = normP(k1, e1);
+            if (v1) { absorb(out, { id: k1, c: v1.c, t: v1.t, title: v1.title, cover: v1.cover, href: v1.href, kind: v1.kind, lang: LANG }); added1 = true; }
+          }
+          if (added1) { out.visits = Math.max(out.visits, Math.max(0, Math.floor(Number(old1.visits) || 0))); }
+        }
+      } catch (e1) {}
+    }
+    return out;
   }
   var STATE = load();
 
@@ -185,6 +172,8 @@
         for (var i = 0; i < MAX_ITEMS; i++) keep[ks[i]] = STATE.items[ks[i]];
         STATE.items = keep;
       }
+      STATE.v = 3;
+      STATE.lang = LANG;
       localStorage.setItem(KEY, JSON.stringify(STATE));
     } catch (e) {}
   }
@@ -215,10 +204,6 @@
   function recordProduct(p) {
     if (!p || !p.id) return;
     bump(p.id, p.title, p.cover, p.href, p.kind, p.lang);
-  }
-  function recordService(svc) {
-    if (!SVC[svc]) return;
-    bump('s:' + svc, '', '', '', '', '');
   }
 
   /* ---------- DOM 도우미 ---------- */
@@ -270,6 +255,7 @@
       var lang = m[1].toLowerCase();
       var slug = m[2];
       if (!validLang(lang) || !validSlug(slug)) return null;
+      if (lang !== LANG) return null;               /* 다른 언어 책은 기록하지 않는다 */
       var card = closest(anchor, '.card, .pcard, .ux-wt, article, li') || anchor;
       var tEl = card.querySelector ? card.querySelector('.card__title, .pcard__t, .ux-wt__t') : null;
       var title = cleanText(tEl ? tEl.textContent : '');
@@ -289,34 +275,6 @@
     } catch (e) { return null; }
   }
 
-  function serviceFromHref(anchor) {
-    try {
-      var raw = anchor && anchor.getAttribute ? anchor.getAttribute('href') : '';
-      if (!raw || /^(?:mailto:|tel:|javascript:|#)/i.test(raw)) return '';
-      var u = new URL(raw, location.href);
-      var host = String(u.hostname || '').toLowerCase();
-      var p = u.pathname || '';
-      if (u.origin !== location.origin) {
-        /* 게임오케이 운세 허브(gameok.net/fortune/{lang}/) → 사주·운세 */
-        if (/(^|\.)gameok\.net$/.test(host) && /^\/fortune\//.test(p)) return 'fortune';
-        return '';
-      }
-      if (/^\/play\/fortune\//.test(p)) return 'fortune';
-      if (/^\/play\/tarot\//.test(p)) return 'tarot';
-      if (/^\/play\/brain\//.test(p)) return 'brain';
-      if (/^\/play\/benefit\//.test(p)) return 'benefit';
-      if (/^\/play\/(?:ko|en|ja|zh|de|fr|es)?\/?$/.test(p) || p === '/play') return 'game';
-      if (/^\/shop\//.test(p)) return 'shop';
-      if (/^\/community\//.test(p)) return 'community';
-      if (/^\/store\/(?:ko|en|ja|zh|de|fr|es)?\/?$/.test(p) || p === '/store') {
-        /* 상단 3탭의 '책·웹툰'(kptab)만 서비스 클릭으로 센다 — 로고·언어 전환 링크는 제외 */
-        var cls = String(anchor.className || '');
-        if (/(?:^|\s)kptab(?:\s|$)/.test(cls)) return 'books';
-      }
-    } catch (e) {}
-    return '';
-  }
-
   /* 모든 클릭을 캡처 단계에서 조용히 엿본다 (전파 막지 않음 · 다른 동작에 영향 0) */
   function onClickCapture(ev) {
     try {
@@ -330,31 +288,6 @@
       var prod = productInfo(anchor);
       if (prod) { recordProduct(prod); }
     } catch (e) {}
-  }
-
-  /* ---------- 플레이 허브 기록(읽기 전용 합산) ---------- */
-  function playMerged() {
-    var out = {};
-    try {
-      var raw = localStorage.getItem(PLAY_KEY);
-      if (!raw) return out;
-      var o = JSON.parse(raw);
-      var items = (o && o.items && typeof o.items === 'object') ? o.items : {};
-      var ks = Object.keys(items);
-      for (var i = 0; i < ks.length; i++) {
-        var k = String(ks[i] || '');
-        var e = items[k];
-        var c = Math.max(0, Math.floor(Number(e && e.c) || 0));
-        if (!c) continue;
-        if (k.indexOf('s:') === 0) {
-          var svc = k.slice(2);
-          if (SVC[svc]) out[svc] = (out[svc] || 0) + c;
-        } else if (k.indexOf('g:') === 0 || k.indexOf('q:') === 0) {
-          out.game = (out.game || 0) + c;
-        }
-      }
-    } catch (e) {}
-    return out;
   }
 
   /* ---------- 화면 ---------- */
@@ -374,7 +307,6 @@
     '.ms__thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}',
     '.ms__ico{font-size:20px;line-height:1;flex:0 0 auto}',
     '.ms__t{font-size:clamp(11px,2.9vw,13px);font-weight:800;max-width:100%;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all;overflow-wrap:anywhere;color:#10368B}',
-    '.ms__sub{font-size:10.5px;font-weight:600;color:#64748B;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '@media (min-width:720px){',
     '.ms{padding:0 16px;margin-top:10px}',
     '.ms__box{padding:9px 12px 11px}',
@@ -414,56 +346,35 @@
   }
 
   function itemFromKey(id, own) {
-    if (id.indexOf('p:') === 0) {
-      var parts = id.split(':');
-      var lang = parts[1] || '', slug = parts[2] || '';
-      if (!validLang(lang) || !validSlug(slug)) return null;
-      var title = cleanText(own.title);
-      if (!title) return null;
-      return {
-        id: id,
-        kind: own.kind === 'webtoon' ? 'webtoon' : 'book',
-        lang: lang,
-        title: title,
-        href: '/store/p/' + lang + '/' + slug + '.html',
-        cover: own.cover || '',
-        c: own.c,
-        t: own.t || 0
-      };
-    }
-    if (id.indexOf('s:') === 0) {
-      var svc = id.slice(2);
-      if (!SVC[svc]) return null;
-      return {
-        id: id,
-        kind: 'svc',
-        svc: svc,
-        ico: SVC[svc].ico,
-        title: svcLabel(svc),
-        href: svcUrl(svc),
-        c: own.c,
-        t: own.t || 0
-      };
-    }
-    return null;
+    if (!isPKey(id)) return null;
+    var parts = id.split(':');
+    var lang = parts[1] || '', slug = parts[2] || '';
+    if (lang !== LANG || !validLang(lang) || !validSlug(slug)) return null;
+    var title = cleanText(own.title);
+    if (!title) return null;
+    return {
+      id: id,
+      kind: own.kind === 'webtoon' ? 'webtoon' : 'book',
+      lang: lang,
+      title: title,
+      href: '/store/p/' + lang + '/' + slug + '.html',
+      cover: own.cover || '',
+      c: own.c,
+      t: own.t || 0
+    };
   }
 
+  /* Store(책·웹툰 탭) — 이 탭의 것(p:)만. 클릭 많은 순, 같으면 최신 순. */
   function buildList() {
-    var map = {};
+    var list = [];
     var ids = Object.keys(STATE.items);
     for (var i = 0; i < ids.length; i++) {
-      var id = ids[i];
-      var own = STATE.items[id];
+      var id = ids[i], own = STATE.items[id];
       if (!own || !(own.c > 0)) continue;
       var it = itemFromKey(id, own);
       if (!it) continue;
-      if (it.kind === 'svc') continue;   /* 대분류 제외 — 실제 들어간 상품(책·웹툰)만 */
-      if (it.lang && it.lang !== LANG) continue;
-      if (it.href && it.href.indexOf('/store/p/' + LANG + '/') !== 0) continue;
-      map[id] = it;
+      list.push(it);
     }
-    var list = [];
-    for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) list.push(map[k]);
     list.sort(function (a, b) { return (b.c - a.c) || (b.t - a.t); });
     return list.slice(0, MAX);
   }
@@ -475,13 +386,7 @@
     chip.setAttribute('title', info.title);
     chip.setAttribute('data-ms-item', info.id);
 
-    if (info.kind === 'svc') {
-      var ic = document.createElement('span');
-      ic.className = 'ms__ico';
-      ic.setAttribute('aria-hidden', 'true');
-      ic.textContent = info.ico;
-      chip.appendChild(ic);
-    } else if (info.cover) {
+    if (info.cover) {
       var th = document.createElement('span');
       th.className = 'ms__thumb';
       var img = document.createElement('img');
@@ -514,10 +419,7 @@
     chip.appendChild(tt);
 
     chip.addEventListener('click', function () {
-      try {
-        if (info.kind === 'svc') bump('s:' + info.svc, '', '', '', '', '');
-        else bump(info.id, info.title, info.cover, info.href, info.kind, info.lang);
-      } catch (e) {}
+      try { bump(info.id, info.title, info.cover, info.href, info.kind, info.lang); } catch (e) {}
     });
     return chip;
   }

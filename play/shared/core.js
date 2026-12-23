@@ -1616,7 +1616,6 @@
     if (!APP_MODE) { top.appendChild(lib); top.appendChild(tkt); }   /* 2026-12-23 UX 감사 — de·fr·es 도 현지 스토어 링크 노출 */
     var sheet = KP.h('div', { class: 'gd-sheet' }, [
       top,
-      KP.h('div', { class: 'gd-langrow', html: detailLangbarHTML() }),
       KP.h('div', { class: 'gd-body', id: 'gd-body' })
     ]);
     host.appendChild(sheet);
@@ -2502,6 +2501,7 @@
     var cols = opts.cols, rows = opts.rows || opts.cols;
     var el = KP.h('div', { class: 'board ' + (opts.cls || ''), role: 'grid' });
     el.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    el.style.gridTemplateRows = 'repeat(' + rows + ', 1fr)';
     if (rows !== cols) {
       el.style.aspectRatio = cols + ' / ' + rows;
       el.style.width = 'min(96vw, 500px, calc((100dvh - 250px) * ' + (cols / rows).toFixed(3) + '))';
@@ -2650,16 +2650,16 @@
       var old = document.getElementById('hub-cats-toggle');
       if (old && old.parentNode) old.parentNode.removeChild(old);
       catsEl.classList.remove('is-open');
-      /* 2026-12-22 — korenart.kr 과 똑같은 빨간 캡슐(더보기 ▼ / 접기 ▲) 7개국 라벨 */
+      /* 2026-12-22 — korenart.kr 과 똑같은 빨간 캡슐(더보기 ▼ / 접기 ▴) 7개국 라벨 */
       var TGL = {
-        ko: ['게임 종류 더보기 ▼', '접기 ▲', '게임 종류 더 보기', '게임 종류 접기'],
-        en: ['More game types ▼', 'Less ▲', 'More game types', 'Collapse game types'],
-        ja: ['ゲーム種類一覧 ▼', '閉じる ▲', 'ゲーム種類一覧を開く', 'ゲーム種類を閉じる'],
-        zh: ['更多遊戲類型 ▼', '收合 ▲', '更多遊戲類型', '收合遊戲類型'],
-        de: ['Mehr Spielarten ▼', 'Weniger ▲', 'Mehr Spielarten', 'Spielarten einklappen'],
-        fr: ['Plus de types de jeux ▼', 'Moins ▲', 'Plus de types de jeux', 'Réduire les types de jeux'],
-        es: ['Más tipos de juegos ▼', 'Menos ▲', 'Más tipos de juegos', 'Menos tipos de juegos']
-      }[KP.lang] || ['More game types ▼', 'Less ▲', 'More game types', 'Collapse game types'];
+        ko: ['게임 종류 더보기 ▾', '접기 ▴', '게임 종류 더 보기', '게임 종류 접기'],
+        en: ['More game types ▾', 'Less ▴', 'More game types', 'Collapse game types'],
+        ja: ['ゲーム種類一覧 ▾', '閉じる ▴', 'ゲーム種類一覧を開く', 'ゲーム種類を閉じる'],
+        zh: ['更多遊戲類型 ▾', '收合 ▴', '更多遊戲類型', '收合遊戲類型'],
+        de: ['Mehr Spielarten ▾', 'Weniger ▴', 'Mehr Spielarten', 'Spielarten einklappen'],
+        fr: ['Plus de types de jeux ▾', 'Moins ▴', 'Plus de types de jeux', 'Réduire les types de jeux'],
+        es: ['Más tipos de juegos ▾', 'Menos ▴', 'Más tipos de juegos', 'Menos tipos de juegos']
+      }[KP.lang] || ['More game types ▾', 'Less ▴', 'More game types', 'Collapse game types'];
       var tg = document.createElement('button');
       tg.type = 'button'; tg.id = 'hub-cats-toggle'; tg.className = 'hubcats__toggle';
       tg.setAttribute('data-hub-cats-toggle', '1');
@@ -2671,6 +2671,7 @@
         tg.setAttribute('title', open ? TGL[3] : TGL[2]);
         tg.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) tg.hidden = false;
+        try { layoutCats(); } catch (eLC) {}
       }
       tg.addEventListener('click', function (ev) {
         ev.preventDefault(); ev.stopPropagation();
@@ -2679,10 +2680,30 @@
       });
       catsEl.appendChild(tg);
       setOpen(false);
-      function refreshToggle() {
-        if (catsEl.classList.contains('is-open')) { tg.hidden = false; return; }
-        tg.hidden = (catsEl.scrollWidth <= catsEl.clientWidth + 2);
+      /* 2026-12-23 #62918 — sticky 토글이 마지막 칩 위에 겹치던 문제: Store(catnav.js)처럼
+         한 줄에 들어갈 만큼만 칩을 보여 주고(.hubcat--off 로 숨김) 나머지는 '더보기'로 펼친다. */
+      function layoutCats() {
+        var chips = Array.prototype.slice.call(catsEl.querySelectorAll('.hubcat'));
+        chips.forEach(function (c) { c.classList.remove('hubcat--off'); });
+        tg.hidden = false;
+        if (catsEl.classList.contains('is-open')) return;
+        if (!catsEl.clientWidth) return;
+        var cs = window.getComputedStyle(catsEl);
+        var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+        var padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+        var avail = catsEl.clientWidth - padL - padR - tg.offsetWidth - gap - 2;
+        var used = 0, fits = 0;
+        for (var i = 0; i < chips.length; i++) {
+          var w = chips[i].getBoundingClientRect().width;
+          var add = w + (fits ? gap : 0);
+          if (used + add > avail) break;
+          used += add; fits++;
+        }
+        if (fits >= chips.length) { tg.hidden = true; return; }
+        if (fits < 1) fits = 1;
+        chips.forEach(function (c, i) { if (i >= fits) c.classList.add('hubcat--off'); });
       }
+      function refreshToggle() { layoutCats(); }
       try { window.addEventListener('resize', refreshToggle); } catch (e) {}
       setTimeout(refreshToggle, 50); setTimeout(refreshToggle, 500);
       catBtns.forEach(function (b) {
@@ -2918,7 +2939,7 @@
       return true;
     };
     try {
-      navigator.serviceWorker.register('../sw.js?v=20261223u1', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('../sw.js?v=20261223d1', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
         try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
         try {

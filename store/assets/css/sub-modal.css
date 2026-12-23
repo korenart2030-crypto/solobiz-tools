@@ -397,3 +397,25 @@ body.fs-l{--fs:21.5px}
 .pdp-hero__cta--owned .pdp-hero__tx small{color:#D6F5E8;font-weight:700}
 .pdp-hero__tx small,.pdp-hero--simple .pdp-hero__tx small,.pdp-hero__cta--sub .pdp-hero__tx small,.pdp-hero__cta--free .pdp-hero__tx small,.pdp-hero__cta--owned .pdp-hero__tx small{font-size:14.5px!important}
 @media (max-width:420px){.pdp-hero__cta--owned .pdp-hero__tx b{font-size:16px}}
+
+/* KSM-ART-20261223 — 구독 일러스트(고정 2:1, 레이아웃 시프트 0) + 선택지별 혜택 불릿 */
+.ksm-plans--buy .ksm-plan{min-width:0}
+@media (min-width:641px){.ksm-plans--buy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ksm-plan__art{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:10px;background:#F4F6FC;margin:0 0 2px}
+.ksm-plan--annual .ksm-plan__art{margin-top:4px}
+.ksm-plan__artwrap{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/1;border-radius:10px;background:linear-gradient(180deg,#F8FAFE 0%,#EEF2FB 100%);overflow:hidden;margin:0 0 2px}
+.ksm-plan__artwrap--single{padding:6px 0}
+.ksm-plan__art--cover{height:100%;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;border-radius:5px;background:transparent;box-shadow:0 6px 14px rgba(16,54,139,.28)}
+.ksm-plan__art--fallback{height:72%;width:auto;box-shadow:none;border-radius:8px}
+.ksm-plan__feats{list-style:none;margin:2px 0 6px;padding:0;display:grid;gap:4px}
+.ksm-plan__feats li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.42;color:#33362E;word-break:keep-all}
+html[lang^="ja"] .ksm-plan__feats li,html[lang^="zh"] .ksm-plan__feats li{word-break:normal;overflow-wrap:anywhere}
+html[lang^="ja"] .ksm-plans--buy .ksm-btn,html[lang^="zh"] .ksm-plans--buy .ksm-btn{word-break:normal;overflow-wrap:anywhere}
+.ksm-plan__feats li::before{content:"";position:absolute;left:2px;top:.56em;width:6px;height:6px;border-radius:50%;background:#EE990B}
+.ksm-plans--buy .ksm-plan__feats{margin:0 0 5px;gap:3px}
+.ksm-plans--buy .ksm-plan__feats li{font-size:12px;line-height:1.4}
+@media (max-width:640px){
+  .ksm-plan__feats li{font-size:13.5px}
+  .ksm-plans--buy .ksm-plan__feats li{font-size:13px;line-height:1.45}
+  .ksm-plan__art,.ksm-plan__artwrap{border-radius:12px}
+}

@@ -1,10 +1,17 @@
-/* KORENART PRESS · GAMEOK — 「내가 자주 찾는 것」 1줄 바로가기 (2026-12-23 u1)
+/* KORENART PRESS · GAMEOK — 「내가 자주 찾는 것」 1줄 바로가기 (2026-12-23 d1)
    · 완전 익명: 이 브라우저의 localStorage 에만 기록한다. 외부 전송 · 쿠키 · 추적 픽셀 0.
-   · 2026-12-23 u1 — Store(my-shortcuts.js) 와 100% 같은 모양·색·크기 (.ms 와 동일 CSS).
-     GAMEOK · Fortune · Store 3곳 모두 이 컴포넌트를 쓴다.
-   · 언어 격리: 저장 키가 언어별로 분리된다 (kn_recent_favs_v2_<ko|en|ja|zh|de|fr|es>).
-     다른 언어에서 기록한 항목은 절대 섞이지 않으며, 예전 섞인 키(kn_recent_favs_v1)는 버린다.
-   · 표시: 2회 이상 방문한 분에게만, 상단 3탭 바로 아래 1줄 · 최대 4개(클릭 많은 순). */
+   · 2026-12-23 #63582 — 저장소를 Store(my-shortcuts.js) 와 하나로 통일:
+       공용 키 kn_recent_favs_v2_<lang> 하나에 p:(책·웹툰) · g:(게임) · f:(사주·운세 도구) 를 함께 보관.
+       예전 Store 전용 키 kn_my_shortcuts_v2_<lang> 의 기록은 첫 로드 때 1회 합친다(더 많이 본 횟수 c · 최신 t 유지, 유실 0).
+       옛 v1(언어 섞임) 키(kn_recent_favs_v1)도 이 언어 것만 1회 옮긴다.
+   · 화면은 탭별로 그 탭의 것만 보여 준다(섞지 않는다):
+       GAMEOK 게임 허브(/play/<lang>/, gameok.net /<lang>/)  → g:(실제 게임)만
+       사주·운세 도구(/fortune/ · /tarot/ · /brain/ · /benefit/) → f:(사주·타로·꿈해몽·두뇌 나이·지원금)만
+       Store(책·웹툰, my-shortcuts.js)                          → p:(책·웹툰)만
+     정렬은 클릭 많은 순(c 내림차순, 같으면 최신 t) · 최대 4개. 그 탭에 보여 줄 항목이 없으면 바를 숨긴다.
+     대분류(s:) 바로가기는 저장·표시하지 않는다.
+   · 표시: 2회 이상 방문한 분에게만, 상단 3탭 바로 아래 1줄.
+   · Store(my-shortcuts.js .ms) 와 100% 같은 모양·색·크기 (.rfs 와 동일 CSS). */
 (function () {
   'use strict';
   if (window.__KN_RECENT_FAVS__) return;
@@ -15,6 +22,7 @@
   var MAX_ITEMS = 80;
   var MOUNT_ID = 'recent-favs';
   var STYLE_ID = 'recent-favs-css';
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
 
   function normLang(v) {
     v = String(v || '').toLowerCase().replace('_', '-');
@@ -39,6 +47,7 @@
   }
   var LANG = detectLang();
   var KEY = 'kn_recent_favs_v2_' + LANG;
+  var LEGACY_STORE_KEY = 'kn_my_shortcuts_v2_' + LANG;
   var HOST = String(location.hostname || '').toLowerCase();
   var IS_GAMEOK = /(^|\.)gameok\.net$/.test(HOST);
   function isInApp() {
@@ -53,6 +62,16 @@
   }
   var INAPP = isInApp();
 
+  /* 이 페이지가 3탭 중 어느 탭인가 — 'game' 이면 g:, 'fortune' 이면 f: 만 보여 준다 */
+  function tabMode() {
+    try {
+      var p = String(location.pathname || '');
+      if (/\/(fortune|tarot|brain|benefit)(\/|$)/.test(p)) return 'fortune';
+      return 'game';
+    } catch (e) { return 'game'; }
+  }
+  var MODE = tabMode();
+
   var TITLE = {
     ko: '⭐ 내가 자주 찾는 것',
     en: '⭐ My Frequent Picks',
@@ -62,79 +81,128 @@
     fr: '⭐ Mes visites fréquentes',
     es: '⭐ Mis visitas frecuentes'
   };
-  var SVC = {
-    books: { ico: '📚', t: { ko: '책·웹툰', en: 'Books·Webtoons', ja: '本・漫画', zh: '書籍·條漫', de: 'Bücher·Comics', fr: 'Livres·Webtoons', es: 'Libros·Webtoons' } },
-    game: { ico: '🎮', t: { ko: '게임', en: 'Games', ja: 'ゲーム', zh: '遊戲', de: 'Spiele', fr: 'Jeux', es: 'Juegos' } },
-    fortune: { ico: '🔮', t: { ko: '사주·운세', en: 'Astrology', ja: '占い・運勢', zh: '命理・運勢', de: 'Astrologie', fr: 'Thème astral', es: 'Astrología' } },
-    tarot: { ico: '🃏', t: { ko: '타로·꿈해몽', en: 'Tarot·Dreams', ja: 'タロット・夢占い', zh: '塔羅·解夢', de: 'Tarot·Traumdeutung', fr: 'Tarot·Rêves', es: 'Tarot·Sueños' } },
-    brain: { ico: '🧠', t: { ko: '두뇌 나이', en: 'Brain Age', ja: '脳年齢', zh: '腦年齡', de: 'Gehirnalter', fr: 'Âge cérébral', es: 'Edad cerebral' } },
-    benefit: { ico: '💰', t: { ko: '숨은 지원금', en: 'Hidden Benefits', ja: '給付・還付金', zh: '隱藏補助金', de: 'Förderungen', fr: 'Aides cachées', es: 'Ayudas ocultas' } },
-    shop: { ico: '🛒', t: { ko: '쇼핑', en: 'Shopping', ja: 'ショッピング', zh: '購物', de: 'Einkaufen', fr: 'Achats', es: 'Compras' } },
-    community: { ico: '💬', t: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', zh: '社群', de: 'Community', fr: 'Communauté', es: 'Comunidad' } }
+
+  /* 사주·운세 탭의 세부 도구 (f:) — 7개 언어 현지어 이름·아이콘·경로 */
+  var FT = {
+    saju: { ico: '🔮', t: { ko: '사주·운세', en: 'Astrology', ja: '占い・運勢', zh: '命理・運勢', de: 'Astrologie', fr: 'Thème astral', es: 'Astrología' } },
+    tarot: { ico: '🃏', t: { ko: '타로 3장 뽑기', en: 'Tarot 3-Card Draw', ja: 'タロット3枚引き', zh: '塔羅3張抽牌', de: 'Tarot: 3 Karten', fr: 'Tarot : 3 cartes', es: 'Tarot: 3 cartas' } },
+    dream: { ico: '🌙', t: { ko: '꿈해몽 사전', en: 'Dream Dictionary', ja: '夢占い辞典', zh: '解夢辭典', de: 'Traumdeutung', fr: 'Dictionnaire des rêves', es: 'Diccionario de sueños' } },
+    brain: { ico: '🧠', t: { ko: '두뇌 나이 테스트', en: 'Brain Age Test', ja: '脳年齢テスト', zh: '腦年齡測試', de: 'Gehirnalter-Test', fr: 'Test d’âge cérébral', es: 'Test de edad cerebral' } },
+    benefit: { ico: '💰', t: { ko: '숨은 지원금 자가진단', en: 'Hidden Benefits Check', ja: '給付・還付金セルフ診断', zh: '隱藏補助金自我檢測', de: 'Förderungen-Check', fr: 'Aides cachées', es: 'Ayudas ocultas' } }
   };
-
-  function kaUrl(path) {
-    var u = (IS_GAMEOK ? 'https://korenart.kr' : '') + path;
-    if (IS_GAMEOK && INAPP) u += '?app=1';
-    return u;
+  var s4 = (LANG === 'ko' || LANG === 'en' || LANG === 'ja' || LANG === 'zh') ? LANG : 'en';
+  function toolUrl(fid) {
+    var base = IS_GAMEOK ? '/' : '/play/';
+    if (fid === 'saju') return base + 'fortune/' + s4 + '/';
+    if (fid === 'dream') return base + 'tarot/' + s4 + '/#dream';
+    if (fid === 'tarot') return base + 'tarot/' + s4 + '/';
+    if (fid === 'brain') return base + 'brain/' + s4 + '/';
+    if (fid === 'benefit') return base + 'benefit/' + s4 + '/';
+    return base + LANG + '/';
   }
-  function svcUrl(svc) {
-    var lg = LANG;
-    if (svc === 'books') return kaUrl('/store/' + lg + '/');
-    if (svc === 'shop') return kaUrl('/shop/' + lg + '/');
-    if (svc === 'community') return kaUrl('/community/' + lg + '/');
-    if (svc === 'game') return IS_GAMEOK ? (INAPP ? 'https://korenart.kr/play/' + lg + '/?app=1' : '/' + lg + '/') : '/play/' + lg + '/';
-    if (IS_GAMEOK) {
-      if (INAPP) return 'https://korenart.kr/play/' + svc + '/' + lg + '/?app=1';
-      return '/' + svc + '/' + lg + '/';
+  function ftLabel(fid) { var d = FT[fid]; return d ? (d.t[LANG] || d.t.en) : ''; }
+  function ftIco(fid) { var d = FT[fid]; return d ? d.ico : '🔮'; }
+
+  function blank() { return { v: 3, lang: LANG, visits: 0, items: {} }; }
+  function normGQF(k, e) {
+    var c = Math.max(0, Math.floor(Number(e && e.c) || 0));
+    if (!c) return null;
+    if (e && e.lang && e.lang !== LANG) return null;
+    return {
+      c: c, t: Number(e && e.t) || 0,
+      n: typeof (e && e.n) === 'string' ? e.n.slice(0, 80) : '',
+      i: typeof (e && e.i) === 'string' ? e.i.slice(0, 8) : '',
+      lang: LANG
+    };
+  }
+  function normP(k, e) {
+    var pp = String(k).split(':');
+    if (pp[1] && pp[1] !== LANG) return null;
+    var c = Math.max(0, Math.floor(Number(e && e.c) || 0));
+    if (!c) return null;
+    if (e && e.lang && e.lang !== LANG) return null;
+    return {
+      c: c, t: Number(e && e.t) || 0,
+      title: typeof e.title === 'string' ? e.title.slice(0, 120) : (typeof e.n === 'string' ? e.n.slice(0, 120) : ''),
+      cover: typeof e.cover === 'string' ? e.cover.slice(0, 240) : '',
+      href: typeof e.href === 'string' ? e.href.slice(0, 240) : '',
+      kind: (e && e.kind === 'webtoon') ? 'webtoon' : ((e && e.kind === 'book') ? 'book' : ''),
+      lang: LANG
+    };
+  }
+  function absorb(out, id, e) {
+    if (!e) return;
+    if (!out.items[id]) { out.items[id] = e; return; }
+    var t = out.items[id];
+    t.c = Math.max(t.c || 0, e.c || 0);
+    t.t = Math.max(t.t || 0, e.t || 0);
+    for (var f in e) {
+      if (f === 'c' || f === 't') continue;
+      if ((t[f] === undefined || t[f] === '' || t[f] === null) && e[f] !== undefined) t[f] = e[f];
     }
-    return '/play/' + svc + '/' + lg + '/';
   }
-
   function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      /* 2026-12-23 u3 — 예전에 쌓아 둔 「내가 자주 찾는 것」(v1, 언어 섞임)을 잃지 않도록
-         현재 언어 키로 1회 이전한다. 서비스·게임·퀴즈만 옮기고(제목은 현재 페이지 DOM 에서 현지어로 다시 읽음)
-         다른 언어로 적힌 옛 제목은 버린다. */
-      if (!raw) {
-        var old = null;
-        try { old = JSON.parse(localStorage.getItem('kn_recent_favs_v1') || 'null'); } catch (e1) {}
-        if (old && old.items && typeof old.items === 'object') {
-          var src1 = old.items, out1 = { v: 2, lang: LANG, visits: Math.max(0, Math.floor(Number(old.visits) || 0)), items: {} };
-          var ks1 = Object.keys(src1);
-          for (var j = 0; j < ks1.length; j++) {
-            var k1 = String(ks1[j] || ''), e1 = src1[k1];
-            if (!e1 || typeof e1 !== 'object') continue;
-            var c1 = Math.max(0, Math.floor(Number(e1.c) || 0));
-            if (!c1) continue;
-            if (k1.indexOf('g:') === 0 || k1.indexOf('q:') === 0) out1.items[k1] = { c: c1, t: Number(e1.t) || 0, n: '', i: typeof e1.i === 'string' ? e1.i.slice(0, 8) : '' };
-          }
-          if (Object.keys(out1.items).length || out1.visits) { try { localStorage.setItem(KEY, JSON.stringify(out1)); } catch (e2) {} return out1; }
-        }
-      }
-      var o = raw ? JSON.parse(raw) : null;
-      var out = { v: 2, lang: LANG, visits: 0, items: {} };
-      if (!o || typeof o !== 'object') return out;
+    var out = blank();
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (o && typeof o === 'object') {
       out.visits = Math.max(0, Math.floor(Number(o.visits) || 0));
       var src = (o.items && typeof o.items === 'object') ? o.items : {};
       var ks = Object.keys(src);
       for (var i = 0; i < ks.length; i++) {
-        var e = src[ks[i]];
+        var k = String(ks[i] || ''), e = src[k];
         if (!e || typeof e !== 'object') continue;
-        if (e.lang && e.lang !== LANG) continue;   /* 다른 언어 항목은 버린다 */
-        if (String(ks[i] || '').indexOf('s:') === 0) continue;   /* 2026-12-23 u8 — 대분류(서비스) 바로가기 제외: 실제 게임·퀴즈만 */
-        var c = Math.max(0, Math.floor(Number(e.c) || 0));
-        if (!c) continue;
-        out.items[ks[i]] = {
-          c: c, t: Number(e.t) || 0,
-          n: typeof e.n === 'string' ? e.n.slice(0, 80) : '',
-          i: typeof e.i === 'string' ? e.i.slice(0, 8) : ''
-        };
+        if (k.indexOf('s:') === 0) continue;         /* 대분류 제외 */
+        var v = null;
+        if (k.indexOf('g:') === 0 || k.indexOf('f:') === 0 || k.indexOf('q:') === 0) v = normGQF(k, e);
+        else if (k.indexOf('p:') === 0) v = normP(k, e);
+        if (v) out.items[k] = v;
       }
-      return out;
-    } catch (e) { return { v: 2, lang: LANG, visits: 0, items: {} }; }
+      if (o.msMerged) out.msMerged = 1;
+    }
+    /* 예전 Store 전용 키 → 공용 키로 1회 합치기 (책·웹툰 p: 항목 유실 0) */
+    if (!out.msMerged) {
+      try {
+        var old2 = JSON.parse(localStorage.getItem(LEGACY_STORE_KEY) || 'null');
+        if (old2 && old2.items && typeof old2.items === 'object') {
+          var ks2 = Object.keys(old2.items);
+          for (var j = 0; j < ks2.length; j++) {
+            var k2 = String(ks2[j] || ''), e2 = old2.items[k2];
+            if (!e2 || typeof e2 !== 'object' || k2.indexOf('p:') !== 0) continue;
+            var v2 = normP(k2, e2);
+            if (v2) absorb(out, k2, v2);
+          }
+          out.visits = Math.max(out.visits, Math.max(0, Math.floor(Number(old2.visits) || 0)));
+          out.msMerged = 1;
+          try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (eS) {}
+        }
+      } catch (e2) {}
+    }
+    /* 옛 v1(언어 섞임) 기록 — 게임·퀴즈만 이 언어 키로 1회 이전 */
+    if (!Object.keys(out.items).length && !out.visits) {
+      try {
+        var old1 = JSON.parse(localStorage.getItem('kn_recent_favs_v1') || 'null');
+        if (old1 && old1.items && typeof old1.items === 'object') {
+          var src1 = old1.items, added = false;
+          var ks1 = Object.keys(src1);
+          for (var m = 0; m < ks1.length; m++) {
+            var k1 = String(ks1[m] || ''), e1 = src1[k1];
+            if (!e1 || typeof e1 !== 'object') continue;
+            var c1 = Math.max(0, Math.floor(Number(e1.c) || 0));
+            if (!c1) continue;
+            if (k1.indexOf('g:') === 0 || k1.indexOf('q:') === 0 || k1.indexOf('f:') === 0) {
+              absorb(out, k1, { c: c1, t: Number(e1.t) || 0, n: '', i: typeof e1.i === 'string' ? e1.i.slice(0, 8) : '', lang: LANG });
+              added = true;
+            }
+          }
+          if (added) { out.visits = Math.max(out.visits, Math.max(0, Math.floor(Number(old1.visits) || 0))); }
+        }
+      } catch (e1) {}
+    }
+    return out;
   }
+  var STATE = load();
+
   function save() {
     try {
       var ks = Object.keys(STATE.items);
@@ -144,11 +212,11 @@
         for (var i = 0; i < MAX_ITEMS; i++) keep[ks[i]] = STATE.items[ks[i]];
         STATE.items = keep;
       }
+      STATE.v = 3;
       STATE.lang = LANG;
       localStorage.setItem(KEY, JSON.stringify(STATE));
     } catch (e) {}
   }
-  var STATE = load();
 
   function bump(id, name, ico) {
     if (!id) return;
@@ -158,6 +226,7 @@
     if (name) e.n = String(name).slice(0, 80);
     if (ico) e.i = String(ico).slice(0, 8);
     e.lang = LANG;
+    save();
   }
 
   function txt(el) { try { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; } catch (e) { return ''; } }
@@ -171,24 +240,6 @@
     var id = safeId(qid);
     if (!id) return null;
     try { return document.querySelector('.gcard[data-quiz="' + id + '"]'); } catch (e) { return null; }
-  }
-  function svcFromHref(href) {
-    var h = String(href || '');
-    if (!h) return '';
-    if (/^(?:https?:)?\/\//i.test(h)) {
-      try {
-        var u = new URL(h, location.href);
-        var host = String(u.hostname || '').toLowerCase();
-        if (!/(^|\.)korenart\.kr$/.test(host) && !/(^|\.)gameok\.net$/.test(host)) return '';
-        h = u.pathname;
-      } catch (e) { return ''; }
-    }
-    var m = h.match(/\/(store|shop|community|fortune|tarot|brain|benefit)\//);
-    if (!m) return '';
-    /* 다른 언어 경로는 절대 기록/연결하지 않는다 */
-    var lm = h.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
-    if (lm && lm[1] !== LANG) return '';
-    return m[1] === 'store' ? 'books' : m[1];
   }
   function upAttr(el, attr) {
     while (el && el.nodeType === 1) {
@@ -213,22 +264,21 @@
     var ico = card ? txt(card.querySelector('.gcard__ico')) : '';
     if (!name && srcEl) name = txt(srcEl).replace(/^[^\w\u3131-\uD7A3\u4e00-\u9fff]+\s*/, '').slice(0, 40);
     bump('g:' + id, name, ico);
-    save(); render(); boostFrequent();
+    render(); boostFrequent();
   }
   function recordQuiz(qid, srcEl) {
     var id = safeId(qid);
     if (!id) return;
     var card = quizOf(id) || srcEl;
-    var name = card ? txt(card.querySelector ? card.querySelector('.gcard__title') : null) : '';
-    var ico = card ? txt(card.querySelector ? card.querySelector('.gcard__ico') : null) : '';
+    var name = card && card.querySelector ? txt(card.querySelector('.gcard__title')) : '';
+    var ico = card && card.querySelector ? txt(card.querySelector('.gcard__ico')) : '';
     bump('q:' + id, name, ico);
-    save(); render(); boostFrequent();
+    render(); boostFrequent();
   }
-  function recordSvc(svc) {
-    var def = SVC[svc];
-    if (!def) return;
-    bump('s:' + svc, def.t[LANG] || def.t.en, def.ico);
-    save(); render();
+  function recordFTool(fid) {
+    if (!FT[fid]) return;
+    bump('f:' + fid, ftLabel(fid), ftIco(fid));
+    render();
   }
 
   function onClickCapture(ev) {
@@ -244,7 +294,10 @@
       if (a) { recordGame(a.getAttribute('data-ai-open'), a); return; }
       var q = upAttr(t, 'data-quiz');
       if (q) { recordQuiz(q.getAttribute('data-quiz'), q); return; }
-      /* 2026-12-23 u8 — 대분류(서비스) 클릭은 기록하지 않는다 (게임 g:/퀴즈 q: 만) */
+      /* 사주·운세 탭 세부 도구 — 타로/꿈해몽 탭 전환 · 허브의 운세 도구 링크 */
+      var tt = t.closest ? t.closest('.tooltab[data-tool]') : null;
+      if (tt) { var tn = tt.getAttribute('data-tool'); if (tn === 'tarot' || tn === 'dream') { recordFTool(tn); } }
+      /* 허브의 운세 도구 링크(data-xentry·data-fortune-entry)는 도착 페이지에서 1회 기록되므로 여기서는 세지 않는다(중복 카운트 방지) */
     } catch (e) {}
   }
 
@@ -304,25 +357,25 @@
     return null;
   }
 
+  /* 탭별로 그 탭의 것만 — GAMEOK 은 g:, 사주·운세는 f: (섞지 않는다) */
   function itemInfo(id) {
     var e = STATE.items[id];
-    if (id.indexOf('g:') === 0) {
+    if (!e || !(e.c > 0)) return null;
+    if (MODE === 'game') {
+      if (id.indexOf('g:') !== 0) return null;
       var gid = id.slice(2);
       var card = cardOf(gid);
       var title = card ? txt(card.querySelector('.gcard__title')) : '';
       var ico = card ? txt(card.querySelector('.gcard__ico')) : '';
-      if (!title && e && e.n) title = e.n;
+      if (!title && e.n) title = e.n;
       if (!title) return null;
-      return { kind: 'game', id: gid, ico: ico || (e && e.i) || '🎮', title: title };
+      return { kind: 'game', id: gid, ico: ico || e.i || '🎮', title: title, c: e.c, t: e.t };
     }
-    if (id.indexOf('q:') === 0) {
-      var qid = id.slice(2);
-      var qc = quizOf(qid);
-      var qtitle = qc ? txt(qc.querySelector('.gcard__title')) : '';
-      var qico = qc ? txt(qc.querySelector('.gcard__ico')) : '';
-      if (!qtitle && e && e.n) qtitle = e.n;
-      if (!qtitle) return null;
-      return { kind: 'quiz', id: qid, ico: qico || (e && e.i) || '📝', title: qtitle };
+    if (MODE === 'fortune') {
+      if (id.indexOf('f:') !== 0) return null;
+      var fid = id.slice(2);
+      if (!FT[fid]) return null;
+      return { kind: 'ftool', id: fid, ico: ftIco(fid), title: ftLabel(fid), href: toolUrl(fid), c: e.c, t: e.t };
     }
     return null;
   }
@@ -333,9 +386,6 @@
         if (window.KP && typeof window.KP.openDetail === 'function') { window.KP.openDetail(info.id); return; }
         var card = cardOf(info.id);
         if (card) card.click();
-      } else if (info.kind === 'quiz') {
-        var qc = quizOf(info.id);
-        if (qc) qc.click();
       }
     } catch (e) {}
   }
@@ -350,10 +400,7 @@
         var ids = Object.keys(STATE.items);
         for (var i = 0; i < ids.length; i++) {
           var info = itemInfo(ids[i]);
-          if (!info) continue;
-          info.c = STATE.items[ids[i]].c;
-          info.t = STATE.items[ids[i]].t;
-          list.push(info);
+          if (info) list.push(info);
         }
         list.sort(function (a, b) { return (b.c - a.c) || (b.t - a.t); });
         list = list.slice(0, MAX);
@@ -375,20 +422,22 @@
 
       list.forEach(function (info) {
         var chip;
-        if (info.kind === 'svc') {
+        if (info.kind === 'ftool') {
           chip = document.createElement('a');
           chip.className = 'rfs__chip';
           chip.setAttribute('href', info.href);
-          chip.setAttribute('data-rfs-svc', info.id);
-          chip.addEventListener('click', function () { bump('s:' + info.id, info.title, info.ico); save(); });
+          chip.setAttribute('data-rfs-item', 'f:' + info.id);
+          chip.addEventListener('click', function () {
+            bump('f:' + info.id, info.title, info.ico); render();
+          });
         } else {
           chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'rfs__chip';
-          chip.setAttribute('data-rfs-item', (info.kind === 'game' ? 'g:' : 'q:') + info.id);
+          chip.setAttribute('data-rfs-item', 'g:' + info.id);
           chip.addEventListener('click', function () {
-            bump((info.kind === 'game' ? 'g:' : 'q:') + info.id, info.title, info.ico);
-            save(); render(); openItem(info);
+            bump('g:' + info.id, info.title, info.ico);
+            render(); openItem(info);
           });
         }
         chip.setAttribute('title', info.title);
@@ -437,12 +486,24 @@
     } catch (e) {}
   }
 
+  /* 사주·운세 세부 도구 페이지를 실제로 열면 그 도구를 1회 사용으로 기록 */
+  function recordCurrentTool() {
+    try {
+      var p = String(location.pathname || '');
+      if (/\/fortune(\/|$)/.test(p)) recordFTool('saju');
+      else if (/\/tarot(\/|$)/.test(p)) recordFTool((location.hash || '') === '#dream' ? 'dream' : 'tarot');
+      else if (/\/brain(\/|$)/.test(p)) recordFTool('brain');
+      else if (/\/benefit(\/|$)/.test(p)) recordFTool('benefit');
+    } catch (e) {}
+  }
+
   function boot() {
     try {
       ensureCss();
       STATE.visits = Math.min(999999, (STATE.visits || 0) + 1);
       save();
       mountHost();
+      recordCurrentTool();
       render();
       boostFrequent();
       try { document.addEventListener('click', onClickCapture, true); } catch (e) {}

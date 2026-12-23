@@ -1147,3 +1147,58 @@ html body .progress { background: #EA580C !important; }
 html body .botbar { background: #10368B !important; color: #FFFFFF !important; box-shadow: 0 4px 14px rgba(16, 54, 139, .30) !important; }
 html body .botbar button, html body .botbar a#store { background: rgba(255, 255, 255, .16) !important; color: #FFFFFF !important; }
 html body.dark .topbar, html body.dark .botbar { background: #0B1F4D !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 #63009 — 분류 '더보기' / 게임 종류 '더보기' 버튼 통일 (Store · GAMEOK · 7개 언어)
+   높이 44px · 흰 바탕 + 남색(#10368B) 글씨/테두리 · 알약(999px) · 꼬리 ▾ (펼치면 남색 바탕 + 흰 글씨 ▴)
+   ══════════════════════════════════════════════════════════════════════════ */
+html body #maintabs .mtabs__toggle,
+html body #hub-cats .hubcats__toggle,
+html body .mtabs__toggle,
+html body .hubcats__toggle {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  height: 44px !important; min-height: 44px !important; max-height: 44px !important;
+  box-sizing: border-box !important; padding: 0 16px !important;
+  border: 1.5px solid #10368B !important; border-radius: 999px !important;
+  background: #FFFFFF !important; color: #10368B !important;
+  font-size: 15px !important; font-weight: 500 !important; line-height: 1 !important;
+  letter-spacing: -.01em !important; white-space: nowrap !important; box-shadow: none !important;
+}
+html body #maintabs .mtabs__toggle[aria-expanded="true"],
+html body #hub-cats .hubcats__toggle[aria-expanded="true"],
+html body .mtabs__toggle[aria-expanded="true"],
+html body .hubcats__toggle[aria-expanded="true"] {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+}
+/* #62918 — 게임 종류 더보기 토글이 sticky 로 마지막 칩 위에 겹치던 문제:
+   Store(catnav.js)처럼 한 줄에 들어갈 만큼만 칩을 보여 주고(.hubcat--off 는 core.js 가 붙임),
+   토글은 sticky 없이 제 줄을 차지한다. */
+html body #hub-cats .hubcats__toggle { position: static !important; right: auto !important; margin-left: auto !important; }
+@media (max-width: 759px) {
+  html body #hub-cats { overflow-x: hidden !important; }
+  html body #hub-cats.is-open { flex-wrap: wrap !important; overflow-x: visible !important; row-gap: 4px !important; }
+  html body #hub-cats .hubcat.hubcat--off { display: none !important; }
+}
+
+/* 2026-12-23 #63009 보완 — 360px 이하 좁은 폰에서 긴 언어(ja·fr) 토글이 커져 칩이 0개가 되던 문제:
+   높이는 44px 그대로 두고 글씨·좌우 여백만 조금 줄여 첫 칩이 최소 1개는 보이게 한다. */
+@media (max-width: 380px) {
+  html body #maintabs .mtabs__toggle,
+  html body #hub-cats .hubcats__toggle,
+  html body .mtabs__toggle,
+  html body .hubcats__toggle { font-size: 12.5px !important; padding: 0 10px !important; letter-spacing: -.02em !important; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   2026-12-23 #63636 — 무료 보기(/read/*) 옛 인라인 :root 변수 교정 (7개 언어 공통)
+   · 각 /read/*/index.html 인라인 <style> 의 :root{--paper:#FCFBF7;--navy:#0F1B2B;
+     --teal:#1B4A82;--gold:#B4712A;--soft:#EEF2F8} 보다 특이도가 높은 html:root 로 덮어쓴다.
+   · 다크 모드는 body.dark 가 body 에서 변수를 다시 정의(더 가까운 스코프)하므로 그대로 유지된다.
+   · 마커: KORENART-READ-ROOT-20261223d1 */
+html:root {
+  --paper: #FFFFFF !important;
+  --navy: #10368B !important;
+  --teal: #10368B !important;
+  --gold: #EE990B !important;
+  --soft: #EEF3FB !important;
+}

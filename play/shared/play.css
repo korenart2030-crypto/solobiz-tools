@@ -3656,3 +3656,26 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
 .stcell.is-on .stcell__tk.is-open{background:#FFD34D;color:#4A2A00}
 .ticketbox--cap{border-color:#B8B3A4;background:#F7F5EE}
 @media (max-width:420px){.stcell__tk{font-size:9.5px;padding:1px 4px}}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 — 체스 흔들림 · 중복 언어선택 · ✕ 닫기 버튼 복원 (전 게임 공통)
+   work/chess-midlang-mission-sep-2026-12-23/tools/apply_patches.py
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ① KP.board 행 트랙 고정(체스·쇼기·상치) — 자동 행 높이가 말 이미지에 따라 69px/25px 로 바뀌며
+      수를 둘 때마다 판이 흔들리고 칸 높이가 들쭉날쭉하던 문제의 CSS 안전망 */
+.board:not(.iboard){grid-auto-rows:1fr}
+/* ② 게임 상세 화면(gd-langrow)·게임뷰(gv-langrow)의 중복 언어 선택줄 — 상단 헤더(master-frame) 하나만 남긴다 */
+.gd-langrow,#gameview .gv-langrow{display:none!important}
+/* ③ ✕ 닫기 버튼 — kp-classic-theme 의 `html body .btn--ghost{background:#FFF!important;color:#10368B!important}` 가
+      빨간 배경을 덮어 흰 바탕 + 크림 글씨(#FFF9E9)로 안 보이던 문제(#62877). ID 특이도로 이겨 빨간 버튼 복원 */
+#gameview .gv-top #gv-close{
+  background:linear-gradient(180deg,#F0654F,#C8372D)!important;
+  color:#FFF9E9!important;border:1.5px solid #8E1F18!important;box-shadow:0 2px 0 #8E1F18!important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-23 #63109 — 오목·바둑(.iboard) 교차점 칸은 position:absolute 를 유지
+   `.board .cell.is-pickable{position:relative}`(골드 힌트)가 .iboard 칸까지 덮어쓰면
+   칸들이 문서 흐름에 들어가 aspect-ratio 판 높이가 탭할 때마다 386→489→733→1141px 로 커진다.
+   ══════════════════════════════════════════════════════════════════════════ */
+.board.iboard .cell.is-pickable{position:absolute;}

@@ -87,10 +87,11 @@
       var ts = movesFor(b, w, h, r, c, code);
       for (var j = 0; j < ts.length; j++) {
         var to = ts[j], tr = Math.floor(to / w);
-        var canPromo = PROMO[t] && (inZone(r, h, side) || inZone(tr, h, side));
         var forced = false;
         if (t === 1 || t === 2) forced = (side === 1 ? tr === 0 : tr === h - 1);
         if (t === 3) forced = (side === 1 ? tr <= 1 : tr >= h - 2);
+        /* 2026-12-23 #63109 — 강제 승격 칸이면 승격존 밖(5×5 계마의 2행)이어도 반드시 승격 */
+        var canPromo = !!PROMO[t] && (inZone(r, h, side) || inZone(tr, h, side) || forced);
         if (canPromo) {
           out.push({ from: i, to: to, promo: true });
           if (!forced) out.push({ from: i, to: to, promo: false });
