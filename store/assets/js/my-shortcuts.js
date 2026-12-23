@@ -120,6 +120,31 @@
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
+      /* 2026-12-23 u3 — 예전 v1(언어 섞임) 기록 중 이 언어에 맞는 것만 새 언어별 키로 1회 이전 */
+      if (!raw) {
+        var old = null;
+        try { old = JSON.parse(localStorage.getItem('kn_my_shortcuts_v1') || 'null'); } catch (e1) {}
+        if (old && old.items && typeof old.items === 'object') {
+          var out0 = blank();
+          out0.visits = Math.max(0, Math.floor(Number(old.visits) || 0));
+          var ks0 = Object.keys(old.items);
+          for (var j = 0; j < ks0.length; j++) {
+            var k0 = String(ks0[j] || ''), e0 = old.items[k0];
+            if (!e0 || typeof e0 !== 'object') continue;
+            var c0 = Math.max(0, Math.floor(Number(e0.c) || 0));
+            if (!c0) continue;
+            if (k0.indexOf('p:') === 0) {
+              var p0 = k0.split(':');
+              if (p0[1] !== LANG) continue;
+              if (e0.lang && e0.lang !== LANG) continue;
+              out0.items[k0] = { c: c0, t: Number(e0.t) || 0, title: typeof e0.title === 'string' ? e0.title.slice(0, MAX_TITLE) : '', cover: typeof e0.cover === 'string' ? e0.cover.slice(0, 240) : '', href: typeof e0.href === 'string' ? e0.href.slice(0, 240) : '', kind: (e0.kind === 'webtoon' ? 'webtoon' : (e0.kind === 'book' ? 'book' : '')), lang: LANG };
+            } else if (k0.indexOf('s:') === 0) {
+              out0.items[k0] = { c: c0, t: Number(e0.t) || 0, title: '', cover: '', href: '', kind: '', lang: '' };
+            }
+          }
+          if (Object.keys(out0.items).length || out0.visits) { try { localStorage.setItem(KEY, JSON.stringify(out0)); } catch (e2) {} return out0; }
+        }
+      }
       var o = raw ? JSON.parse(raw) : null;
       var out = blank();
       if (!o || typeof o !== 'object') return out;

@@ -94,6 +94,26 @@
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
+      /* 2026-12-23 u3 — 예전에 쌓아 둔 「내가 자주 찾는 것」(v1, 언어 섞임)을 잃지 않도록
+         현재 언어 키로 1회 이전한다. 서비스·게임·퀴즈만 옮기고(제목은 현재 페이지 DOM 에서 현지어로 다시 읽음)
+         다른 언어로 적힌 옛 제목은 버린다. */
+      if (!raw) {
+        var old = null;
+        try { old = JSON.parse(localStorage.getItem('kn_recent_favs_v1') || 'null'); } catch (e1) {}
+        if (old && old.items && typeof old.items === 'object') {
+          var src1 = old.items, out1 = { v: 2, lang: LANG, visits: Math.max(0, Math.floor(Number(old.visits) || 0)), items: {} };
+          var ks1 = Object.keys(src1);
+          for (var j = 0; j < ks1.length; j++) {
+            var k1 = String(ks1[j] || ''), e1 = src1[k1];
+            if (!e1 || typeof e1 !== 'object') continue;
+            var c1 = Math.max(0, Math.floor(Number(e1.c) || 0));
+            if (!c1) continue;
+            if (k1.indexOf('s:') === 0) out1.items[k1] = { c: c1, t: Number(e1.t) || 0, n: '', i: '' };
+            else if (k1.indexOf('g:') === 0 || k1.indexOf('q:') === 0) out1.items[k1] = { c: c1, t: Number(e1.t) || 0, n: '', i: typeof e1.i === 'string' ? e1.i.slice(0, 8) : '' };
+          }
+          if (Object.keys(out1.items).length || out1.visits) { try { localStorage.setItem(KEY, JSON.stringify(out1)); } catch (e2) {} return out1; }
+        }
+      }
       var o = raw ? JSON.parse(raw) : null;
       var out = { v: 2, lang: LANG, visits: 0, items: {} };
       if (!o || typeof o !== 'object') return out;
