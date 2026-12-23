@@ -1190,8 +1190,8 @@ html body #hub-cats .hubcats__toggle { position: static !important; right: auto 
 }
 
 /* ───────────────────────────────────────────────────────────────────────────
-   2026-12-23 #63636 — 무료 보기(/read/*) 옛 인라인 :root 변수 교정 (7개 언어 공통)
-   · 각 /read/*/index.html 인라인 <style> 의 :root{--paper:#FCFBF7;--navy:#0F1B2B;
+   2026-12-23 #63636 — 무료 보기(/read/…) 옛 인라인 :root 변수 교정 (7개 언어 공통)
+   · 각 /read/(언어별)/index.html 인라인 <style> 의 :root{--paper:#FCFBF7;--navy:#0F1B2B;
      --teal:#1B4A82;--gold:#B4712A;--soft:#EEF2F8} 보다 특이도가 높은 html:root 로 덮어쓴다.
    · 다크 모드는 body.dark 가 body 에서 변수를 다시 정의(더 가까운 스코프)하므로 그대로 유지된다.
    · 마커: KORENART-READ-ROOT-20261223d1 */
