@@ -29,6 +29,22 @@
     es: { intentBtn: '📲 Instalar ahora', naverGuide: 'O bien menú ≡ abajo a la derecha → «Añadir a pantalla de inicio»' }
   };
   function i18n() { return I18N[KP.lang || window.KP_LANG || 'ko'] || I18N.en; }
+  var I18N_STEPS = {
+    ko: ['오른쪽 위 ⋮ 메뉴 누르기', '‘홈 화면에 추가’ 또는 ‘앱 설치’ 누르기', '‘추가’를 누르면 끝!'],
+    en: ['Tap the ⋮ menu (top right)', 'Tap “Add to Home screen” or “Install app”', 'Tap “Add” — done!'],
+    ja: ['右上の ⋮ メニューを押す', '「ホーム画面に追加」または「アプリをインストール」を押す', '「追加」を押せば完了！'],
+    zh: ['點右上角 ⋮ 選單', '點「加到主畫面」或「安裝應用程式」', '點「新增」即完成！'],
+    de: ['Oben rechts auf ⋮ tippen', '„Zum Startbildschirm hinzufügen“ oder „App installieren“ tippen', '„Hinzufügen“ tippen – fertig!'],
+    fr: ['Touchez le menu ⋮ (en haut à droite)', 'Touchez « Ajouter à l’écran d’accueil » ou « Installer l’application »', 'Touchez « Ajouter » — terminé !'],
+    es: ['Pulse el menú ⋮ (arriba a la derecha)', 'Pulse «Añadir a pantalla de inicio» o «Instalar aplicación»', 'Pulse «Añadir» — ¡listo!']
+  };
+  var I18N_CHROME = {
+    ko: '🌐 크롬으로 열기', en: '🌐 Open in Chrome', ja: '🌐 Chrome で開く', zh: '🌐 用 Chrome 開啟',
+    de: '🌐 In Chrome öffnen', fr: '🌐 Ouvrir dans Chrome', es: '🌐 Abrir en Chrome'
+  };
+  function steps3() { return I18N_STEPS[KP.lang || window.KP_LANG || 'ko'] || I18N_STEPS.en; }
+  function chromeBtnLabel() { return I18N_CHROME[KP.lang || window.KP_LANG || 'ko'] || I18N_CHROME.en; }
+
   /* 2026-12-23 — 게임 종료 PWA 설치 팝업에 1회 웰컴팩 보상 표시 (#63778 흐름 · 7개국 · 이미 받음/VIP/standalone 이면 숨김) */
   var IRT = {
     ko: { title: '바탕화면에 추가하고 보상 받기', pack: '🎁 바탕화면 추가 1회 웰컴팩', l1: '🎫 열람권 +3장', l2: '🪙 게임머니 +3,000만 냥', l3: '🚫 24시간 광고·제휴·홍보 0% (24시간 후 자동 복귀)' },
@@ -42,7 +58,10 @@
   function irt() { return IRT[KP.lang || window.KP_LANG || 'ko'] || IRT.en; }
 
   function chromeIntentUrl() {
-    return 'intent://' + location.host + location.pathname + '?install=1#Intent;scheme=https;package=com.android.chrome;end';
+    /* 2026-12-24 — 기존 쿼리(?lang= 등)를 살리고 install=1 을 붙인 intent://<host><path><search> */
+    var search = location.search || '';
+    if (!/[?&]install=1/.test(search)) search = (search ? search + '&' : '?') + 'install=1';
+    return 'intent://' + location.host + location.pathname + search + '#Intent;scheme=https;package=com.android.chrome;end';
   }
   function androidBranch() { return isAndroid && !isAndroidChrome; }   /* 네이버 앱·카톡·삼성인터넷 등 인앱 */
   /* ---------- 앱(standalone) 안인지 · 앱에서 넘어왔는지 — 이때는 설치 배너/모달을 절대 띄우지 않는다 ---------- */
@@ -120,6 +139,7 @@
   window.addEventListener('appinstalled', function () {
     deferred = null;
     setLs(K_INSTALLED, '1');
+    try { window.__kpAppInstalledEv = true; } catch (eAI0) {}
     KP.track('pwa_installed', {});
     closeModal();
     showTopInstallBtn();
@@ -257,6 +277,7 @@
           dp.prompt();
           if (dp.userChoice && dp.userChoice.then) dp.userChoice.then(function (ch) {
             if (ch && ch.outcome === 'accepted') {
+              try { window.__kpInstallAcceptedAt = Date.now(); } catch (eAcc) {}
               setLs(K_INSTALLED, '1'); KP.track('pwa_installed', {}); closeModal(); showTopInstallBtn(); grantInstallReward();
             } else { dismiss(); }
           });
@@ -271,7 +292,7 @@
           try {
             dp2.prompt();
             dp2.userChoice.then(function (ch) {
-              if (ch && ch.outcome === 'accepted') { setLs(K_INSTALLED, '1'); closeModal(); grantInstallReward('book'); }
+              if (ch && ch.outcome === 'accepted') { try { window.__kpInstallAcceptedAt = Date.now(); } catch (eAcc2) {} setLs(K_INSTALLED, '1'); closeModal(); grantInstallReward('book'); }
               else dismiss();
             });
           } catch (e) { closeModal(); }
@@ -289,6 +310,12 @@
         try { location.href = chromeIntentUrl(); } catch (e) {}
       });
       box.appendChild(ibtn);
+      var s3 = steps3();
+      var ol3 = KP.h('ol', { class: 'pwa-steps', 'data-pwa-steps': '1' });
+      [s3[0], s3[1], s3[2]].forEach(function (txt, i) {
+        ol3.appendChild(KP.h('li', { class: 'pwa-steps__i' }, [KP.h('span', { class: 'pwa-steps__n', text: String(i + 1) }), KP.h('span', { text: txt })]));
+      });
+      box.appendChild(ol3);
       box.appendChild(KP.h('p', { class: 'pwa-fallback', 'data-pwa-branch': 'android-guide', 'data-pwa-guide': isNaverApp ? 'naver' : 'android', text: isNaverApp ? L.naverGuide : KP.t('installFallback') }));
     } else {
       box.appendChild(KP.h('p', { class: 'pwa-fallback', 'data-pwa-branch': 'fallback', text: KP.t('installFallback') }));

@@ -3208,7 +3208,40 @@
     if (idle.overlay) { idle.overlay.hidden = true; idle.overlay.classList.remove('is-low', 'is-tick'); }
     try { document.body.classList.remove('kp-cd-on'); } catch (eCB) {}
   }
-  function idleTouch() { idle.last = Date.now(); hideCountdown(); }
+  /* 2026-12-24 #67193 — 화투(맞고·고스톱): 내 차례에 손패를 아직 고르지 않고
+     바닥(하이라이트된 패 포함)을 먼저 누른 '무효 클릭'은 초읽기를 15초로 되돌리지 않는다. */
+  function idleTouch(ev) {
+    try {
+      var t = ev && ev.target;
+      if (t && t.closest) {
+        var mtg = t.closest('.mtg');
+        if (mtg && mtg.getAttribute('data-mtg-turn') === 'p') {
+          if (t.closest('.mtg__field, .mtg__tabletop, .mtg__got, .mtg__scorebar')) return;
+        }
+      }
+    } catch (e0) {}
+    idle.last = Date.now(); hideCountdown();
+  }
+  /* 2026-12-24 #67278 — 게임 밖(문서 직속) 오버레이 모달 감지: 올인·구독(sub-modal)·교환·공유·설정·도움말·규칙
+     화면에 실제로 보이는 오버레이가 하나라도 있으면 true */
+  function anyModalOpen() {
+    try {
+      var sels = '.roommodal-back,.ksm-overlay,.kp-irguide-back,.pmodal,.rulesheet,.gd-sheet,.gate[role="dialog"],[role="dialog"][aria-modal="true"]';
+      var els = document.querySelectorAll(sels);
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (!e || e.hidden) continue;
+        try {
+          var cs = window.getComputedStyle(e);
+          if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+        } catch (eC) {}
+        var r = e.getBoundingClientRect();
+        if (r.width > 4 && r.height > 4) return true;
+      }
+    } catch (e0) {}
+    return false;
+  }
+
   function idleStep() {
     try {
       var gv = document.getElementById('gameview');
@@ -3228,6 +3261,8 @@
         if (root.querySelector('[data-chess-promo-box] button, [data-kn-promo]')) { hideCountdown(); idle.last = Date.now(); return; }
         var dlgEl0 = root.querySelector('[role="dialog"]');
         if (dlgEl0 && dlgEl0.getClientRects && dlgEl0.getClientRects().length) { hideCountdown(); idle.last = Date.now(); return; }
+        /* 2026-12-24 #67278 — 문서 직속 오버레이 모달(올인·구독·교환·공유·설정·도움말)이 열려 있으면 초읽기·자동 진행을 멈춘다 */
+        if (anyModalOpen()) { hideCountdown(); idle.last = Date.now(); return; }
       } catch (eG0) {}
       var active = false;
       try { active = !gameOverEl(root) && !!ad.detect(root); } catch (e) { active = false; }
@@ -3253,6 +3288,7 @@
       el.setAttribute('aria-label', '⏱ ' + lbl + ' ' + num + 's');
       var numEl = el.querySelector('.kpc__num');
       var low = remain <= 5000;
+      try { el.hidden = false; } catch (eH0) {}
       try {
         var sheet = document.querySelector('#gameview .gv-sheet');
         var topBar = document.querySelector('#gameview .gv-top');
@@ -3262,6 +3298,29 @@
           var anchorTop = (br.top > tr.bottom + 8) ? br.top : tr.bottom;
           el.style.top = Math.round(Math.max(tr.bottom, anchorTop) + 4) + 'px';
           el.style.right = Math.round(Math.max(0, window.innerWidth - sr.right) + 8) + 'px';
+          el.style.left = 'auto';
+        }
+        /* 2026-12-24 #67193 — 화투(맞고·고스톱): ⏱ 알약이 상대 먹은 패(피) 위에 겹치지 않도록
+           초록 매트 머리줄(「🎴 바닥 N장」 … 「뒤집기 N장」)의 가운데 빈 곳에 둔다 */
+        var mtt = root.querySelector('.mtg__tabletop');
+        if (mtt) {
+          var mr = mtt.getBoundingClientRect();
+          var mh = mtt.querySelector('.mtg__fieldhead');
+          var mhr = mh ? mh.getBoundingClientRect() : null;
+          var stk = mtt.querySelector('.mtg__stock');
+          var stkr = stk ? stk.getBoundingClientRect() : null;
+          var pw = el.offsetWidth || 62, ph = el.offsetHeight || 34;
+          if (mr.width > 80) {
+            var mL = Math.round(mr.left + mr.width / 2 - pw / 2);
+            var mMin = mhr ? Math.round(mhr.right + 10) : Math.round(mr.left + 10);
+            if (mL < mMin) mL = mMin;
+            var mMax = stkr ? Math.round(stkr.left - pw - 10) : Math.round(mr.right - pw - 10);
+            if (mMax < mMin) mMax = Math.round(window.innerWidth - 8 - pw);
+            if (mL > mMax) mL = mMax;
+            el.style.left = mL + 'px';
+            el.style.right = 'auto';
+            el.style.top = Math.round(mr.top + (mr.height - ph) / 2) + 'px';
+          }
         }
       } catch (ePos) {}
       if (idle.shown !== num) {
@@ -3277,6 +3336,26 @@
       idle.shown = num;
     } catch (e) {}
   }
+  /* 2026-12-24 #67278 — 전역 모달 일시정지 가드: 모달이 열려 있는 동안 게임의 setTimeout(AI 차례·연출·자동수, 200ms 이상)을
+     미뤄 두고, 모달이 닫히면 이어서 실행한다. (짧은 UI 딜레이는 그대로) */
+  (function () {
+    try {
+      if (window.__kpPauseWrap || typeof window.setTimeout !== 'function') return;
+      window.__kpPauseWrap = 1;
+      var _st = window.setTimeout;
+      window.setTimeout = function (fn, ms) {
+        var args = Array.prototype.slice.call(arguments, 2);
+        var delay = Number(ms) || 0;
+        if (typeof fn !== 'function' || delay < 200) return _st.apply(window, arguments);
+        function run() {
+          if (anyModalOpen()) { _st.call(window, run, 240); return; }
+          fn.apply(null, args);
+        }
+        return _st.call(window, run, delay);
+      };
+    } catch (e) {}
+  })();
+
   function idleStart() {
     idle.last = Date.now(); idle.shown = -1;
     if (idle.iv) return;

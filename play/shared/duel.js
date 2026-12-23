@@ -134,6 +134,18 @@
        다음 3시간 +500 자동 충전 카운트다운 + '👑 친구에게 나눠 주기 → 게임머니 +500' (열람권 아님!) */
     function openVipAllIn(gameId, stage, mode) {
       closeAllIn();
+      /* 2026-12-24 #67267 — 거짓 올인 방지(표시 직전 재확인) */
+      try {
+        KP.nyang.ensure();
+        var balV = KP.nyang.bal();
+        var minV = gameId ? (minStake(gameId, stage) || 1) : 1;
+        if (balV > 0 && balV >= minV) {
+          try { if (KP.track) KP.track('allin_false_alarm_skipped', { game_id: gameId || '', bal: balV, min: minV, mode: mode || 'vip' }); } catch (eT1) {}
+          if (big && big.gameId === gameId) { try { KP.renderGame(); } catch (eR2) {} }
+          try { renderBar(KP.cur && KP.cur.id); } catch (eR3) {}
+          return;
+        }
+      } catch (eCk2) {}
       if (appMode()) return;
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
       var box = KP.h('div', { class: 'roommodal roommodal--allin roommodal--vip', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1', 'data-vip-allin': '1' });
@@ -248,6 +260,19 @@
     function openAllIn(gameId, stage, mode) {
       closeAllIn();
       if (appMode()) return; /* 앱 모드: 충전·올인 모달 없음 */
+      /* 2026-12-24 #67267 — '거짓 올인' 방지: 띄우기 직전에 실제 잔고·최소 판돈을 다시 확인한다.
+         잔고가 최소 판돈 이상이면 올인 팝업을 띄우지 않고 조용히 게임을 이어 간다. */
+      try {
+        KP.nyang.ensure();
+        var balNow = KP.nyang.bal();
+        var minNow = gameId ? (minStake(gameId, stage) || 1) : 1;
+        if (balNow > 0 && balNow >= minNow) {
+          try { if (KP.track) KP.track('allin_false_alarm_skipped', { game_id: gameId || '', bal: balNow, min: minNow, mode: mode || '' }); } catch (eT0) {}
+          if (big && big.gameId === gameId) { try { KP.renderGame(); } catch (eR0) {} }
+          try { renderBar(KP.cur && KP.cur.id); } catch (eR1) {}
+          return;
+        }
+      } catch (eCk) {}
       if (vipAutoRefill(gameId) && KP.nyang.bal() >= minStake(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
       /* 👑 VIP(무광고 구독): 광고 0 · 열람권 적립/소모 없음 — 전용 카운트다운 + 나눠주기(+500 게임머니) 화면 */
       if (KP.nyang.isVip && KP.nyang.isVip() && KP.nyang.bal() < minStake(gameId)) { openVipAllIn(gameId, stage, mode); return; }

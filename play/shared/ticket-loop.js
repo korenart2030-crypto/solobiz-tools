@@ -162,6 +162,18 @@
      · 1회 한정: localStorage(knplay_install_reward_v1.claimed) + 로그인 회원은 Worker D1(members.install_reward_at) 계정 1회 가드
      · 이미 설치 앱(standalone) · 앱 모드 · 유료 VIP · 이미 받음 → CTA 자동 숨김 */
   window.KPInstallReward = (function () {
+    /* 2026-12-24 #67298 — 설치 보상은 '실제 설치'가 확인될 때만: standalone 표시창 · iOS navigator.standalone · appinstalled 이벤트 */
+    var evInstalled = false, installAcceptAt = 0;
+    try { window.addEventListener('appinstalled', function () { evInstalled = true; try { if (typeof window.__kpOnAppInstalled === 'function') window.__kpOnAppInstalled(); } catch (eAI) {} }); } catch (eAI0) {}
+    function isTrulyInstalled() {
+      try { if (window.matchMedia) { if (window.matchMedia('(display-mode: standalone)').matches) return true; if (window.matchMedia('(display-mode: fullscreen)').matches) return true; if (window.matchMedia('(display-mode: minimal-ui)').matches) return true; if (window.matchMedia('(display-mode: window-controls-overlay)').matches) return true; } } catch (e1) {}
+      try { if (navigator.standalone === true) return true; } catch (e2) {}
+      if (evInstalled || window.__kpAppInstalledEv === true) return true;
+      /* 설치 프롬프트에서 '설치'를 방금 수락한 직후(30초)는 허용 (브라우저가 appinstalled 를 곧 보낸다) */
+      if (window.__kpInstallAcceptedAt && (Date.now() - Number(window.__kpInstallAcceptedAt)) < 30000) return true;
+      if (installAcceptAt && (Date.now() - installAcceptAt) < 30000) return true;
+      return false;
+    }
     var K_REWARD = 'knplay_install_reward_v1';
     var K_DEVICE = 'korenart_device_id_v1';
     var K_MEMBER = 'korenart_member_v1';
@@ -177,7 +189,7 @@
         g1: '① 오른쪽 위 ⋮ 메뉴 누르기', g2: '② 홈 화면에 추가 / 앱 설치 누르기', g3: '③ 추가 누르면 끝!',
         g1i: '① 아래 □↑(공유) 버튼 누르기', g2i: '② 홈 화면에 추가 누르기', g3i: '③ 추가 누르면 끝!',
         goChrome: '🌐 크롬으로 열어 바로 설치하기',
-        gDone: '✅ 추가했어요 — 보상 받기', later: '나중에', close: '닫기',
+        gDone: '✅ 추가했어요 — 보상 받기', notInstalled: '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열어 주시면 보상이 자동 지급돼요!', later: '나중에', close: '닫기',
         okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 광고 없음',
         rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
         rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
@@ -193,7 +205,7 @@
         g1: '① Tap the ⋮ menu (top right)', g2: '② Tap “Add to Home screen” / “Install app”', g3: '③ Tap “Add” — done!',
         g1i: '① Tap □↑ (Share) at the bottom', g2i: '② Tap “Add to Home Screen”', g3i: '③ Tap “Add” — done!',
         goChrome: '🌐 Open in Chrome to install now',
-        gDone: '✅ I added it — claim reward', later: 'Later', close: 'Close',
+        gDone: '✅ I added it — claim reward', notInstalled: 'You are still in the regular browser! Open the app from the icon on your home screen and the reward is granted automatically!', later: 'Later', close: 'Close',
         okToast: '🎁 Home screen reward unlocked! 🎫 +{N} free book passes · 🪙 +{M} · 🚫 24h ad-free',
         rwTitle: '🎁 Your home screen reward has arrived!',
         rwSub: 'All three benefits are active right now.',
@@ -209,7 +221,7 @@
         g1: '① 右上の ⋮ メニューを押す', g2: '②「ホーム画面に追加」／「アプリをインストール」を押す', g3: '③「追加」を押せば完了！',
         g1i: '① 画面下の □↑（共有）を押す', g2i: '②「ホーム画面に追加」を押す', g3i: '③「追加」を押せば完了！',
         goChrome: '🌐 Chromeで開いてすぐインストール',
-        gDone: '✅ 追加しました — 報酬を受け取る', later: 'あとで', close: '閉じる',
+        gDone: '✅ 追加しました — 報酬を受け取る', notInstalled: 'まだ通常のブラウザ画面です！ホーム画面に追加したアイコンからアプリを開くと報酬が自動で付与されます！', later: 'あとで', close: '閉じる',
         okToast: '🎁 ホーム画面追加の特典が届きました！🎫 無料閲覧券 +{N}枚 · 🪙 +{M} · 🚫 24時間広告なし',
         rwTitle: '🎁 ホーム画面追加の特典が届きました！',
         rwSub: '3つの特典が今すぐ適用されました。',
@@ -225,7 +237,7 @@
         g1: '① 點右上角 ⋮ 選單', g2: '② 點「加到主畫面」／「安裝應用程式」', g3: '③ 點「新增」即完成！',
         g1i: '① 點下方 □↑（分享）', g2i: '② 點「加到主畫面」', g3i: '③ 點「新增」即完成！',
         goChrome: '🌐 用 Chrome 開啟立即安裝',
-        gDone: '✅ 已加入 — 領取獎勵', later: '稍後', close: '關閉',
+        gDone: '✅ 已加入 — 領取獎勵', notInstalled: '您還在一般瀏覽器畫面中！請從主畫面新增的圖示開啟 App，獎勵會自動發放！', later: '稍後', close: '關閉',
         okToast: '🎁 主畫面獎勵已解鎖！🎫 免費閱覽券 +{N} 張 · 🪙 +{M} · 🚫 24 小時無廣告',
         rwTitle: '🎁 主畫面獎勵已送達！',
         rwSub: '三項好禮已立即生效。',
@@ -241,7 +253,7 @@
         g1: '① Oben rechts ⋮ antippen', g2: '② „Zum Startbildschirm hinzufügen“ / „App installieren“ antippen', g3: '③ „Hinzufügen“ antippen – fertig!',
         g1i: '① Unten auf □↑ (Teilen) tippen', g2i: '② „Zum Startbildschirm hinzufügen“ tippen', g3i: '③ „Hinzufügen“ antippen – fertig!',
         goChrome: '🌐 In Chrome öffnen und sofort installieren',
-        gDone: '✅ Hinzugefügt — Prämie holen', later: 'Später', close: 'Schließen',
+        gDone: '✅ Hinzugefügt — Prämie holen', notInstalled: 'Sie sind noch im normalen Browser! Öffnen Sie die App über das Symbol auf dem Startbildschirm – die Prämie wird automatisch gutgeschrieben!', later: 'Später', close: 'Schließen',
         okToast: '🎁 Startbildschirm-Prämie freigeschaltet! 🎫 +{N} Gratis-Lesepässe · 🪙 +{M} · 🚫 24 Std. werbefrei',
         rwTitle: '🎁 Deine Startbildschirm-Prämie ist da!',
         rwSub: 'Alle drei Vorteile sind sofort aktiv.',
@@ -257,7 +269,7 @@
         g1: '① Touchez le menu ⋮ (en haut à droite)', g2: '② Touchez « Ajouter à l’écran d’accueil » / « Installer l’application »', g3: '③ Touchez « Ajouter » — terminé !',
         g1i: '① Touchez □↑ (Partager) en bas', g2i: '② Touchez « Sur l’écran d’accueil »', g3i: '③ Touchez « Ajouter » — terminé !',
         goChrome: '🌐 Ouvrir dans Chrome pour installer',
-        gDone: '✅ C’est ajouté — réclamer', later: 'Plus tard', close: 'Fermer',
+        gDone: '✅ C’est ajouté — réclamer', notInstalled: 'Vous êtes encore dans le navigateur normal ! Ouvrez l’application par l’icône de l’écran d’accueil : la récompense sera attribuée automatiquement !', later: 'Plus tard', close: 'Fermer',
         okToast: '🎁 Récompense écran d’accueil débloquée ! 🎫 +{N} passes de lecture · 🪙 +{M} · 🚫 24 h sans pub',
         rwTitle: '🎁 Votre récompense écran d’accueil est arrivée !',
         rwSub: 'Les trois avantages sont actifs tout de suite.',
@@ -273,7 +285,7 @@
         g1: '① Pulse el menú ⋮ (arriba a la derecha)', g2: '② Pulse «Añadir a pantalla de inicio» / «Instalar aplicación»', g3: '③ Pulse «Añadir» — ¡listo!',
         g1i: '① Pulse □↑ (Compartir) abajo', g2i: '② Pulse «Añadir a pantalla de inicio»', g3i: '③ Pulse «Añadir» — ¡listo!',
         goChrome: '🌐 Abrir en Chrome e instalar ya',
-        gDone: '✅ Ya lo añadí — recibir premio', later: 'Más tarde', close: 'Cerrar',
+        gDone: '✅ Ya lo añadí — recibir premio', notInstalled: '¡Todavía está en el navegador normal! Abra la app desde el icono de la pantalla de inicio y la recompensa se otorgará automáticamente!', later: 'Más tarde', close: 'Cerrar',
         okToast: '🎁 ¡Recompensa de pantalla de inicio desbloqueada! 🎫 +{N} pases de lectura · 🪙 +{M} · 🚫 24 h sin anuncios',
         rwTitle: '🎁 ¡Tu recompensa de pantalla de inicio ha llegado!',
         rwSub: 'Las tres ventajas ya están activas.',
@@ -397,6 +409,12 @@
       z0.appendChild(el('b', '', isIos ? T.g0i : T.g0));
       if (isAndroidInApp) z0.appendChild(el('small', '', T.g0a));
       box.appendChild(z0);
+      /* 2026-12-24 — 안드로이드 인앱(네이버·카톡·라인·FB·인스타): [🌐 크롬으로 열기] 1탭 버튼을 맨 위에 두고, 3단계 수동 안내는 그대로 아래에 둔다 */
+      if (isAndroidInApp) {
+        var ib = el('a', 'kp-irguide__alt kp-irguide__chrome', T.goChrome || '🌐 크롬으로 열기');
+        ib.href = 'intent://' + location.host + location.pathname + (location.search || '') + '#Intent;scheme=https;package=com.android.chrome;end';
+        ib.setAttribute('data-kp-irguide-chrome', '1'); box.appendChild(ib);
+      }
       var ol = el('ol', 'kp-irguide__steps');
       var li1 = el('li', 'kp-irguide__s'); li1.appendChild(el('span', 'kp-irguide__n', '1')); li1.appendChild(el('span', 'kp-irguide__t', isIos ? T.g1i : T.g1)); ol.appendChild(li1);
       var li2 = el('li', 'kp-irguide__s'); li2.appendChild(el('span', 'kp-irguide__n', '2')); li2.appendChild(el('span', 'kp-irguide__t', isIos ? T.g2i : T.g2)); ol.appendChild(li2);
@@ -405,14 +423,22 @@
       var rw = el('ul', 'kp-ircta__l');
       [T.l1, T.l2, T.l3].forEach(function (s) { rw.appendChild(el('li', 'kp-ircta__i', fill(s))); });
       box.appendChild(rw);
-      if (isAndroidInApp) {
-        var ib = el('a', 'kp-irguide__alt', T.goChrome);
-        ib.href = 'intent://' + location.host + location.pathname + (location.search || '') + '#Intent;scheme=https;package=com.android.chrome;end';
-        ib.setAttribute('data-kp-irguide-chrome', '1'); box.appendChild(ib);
-      }
+      /* 2026-12-24 #67298 — '추가했어요'를 눌러도 실제 standalone/appinstalled 가 확인되지 않으면 지급하지 않고 1줄 안내 */
+      var notiEl = el('p', 'kp-irguide__note'); notiEl.setAttribute('data-kp-irguide-note', '1'); notiEl.hidden = true;
       var ok = el('button', 'kp-ircta__btn', T.gDone); ok.type = 'button'; ok.setAttribute('data-kp-irguide-done', '1');
-      ok.addEventListener('click', function () { closeGuide(); grant(kind); });
+      ok.addEventListener('click', function () {
+        if (!isTrulyInstalled()) {
+          notiEl.textContent = T.notInstalled || '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열어 주시면 보상이 자동 지급돼요!';
+          notiEl.hidden = false;
+          try { notiEl.classList.remove('is-pop'); void notiEl.offsetWidth; notiEl.classList.add('is-pop'); } catch (eN) {}
+          try { if (window.KP && KP.track) KP.track('install_reward_not_installed_tap', { kind: kind || '' }); } catch (eT2) {}
+          try { if (window.KP && KP.toast) KP.toast(T.notInstalled || ''); } catch (eT3) {}
+          return;
+        }
+        closeGuide(); grant(kind);
+      });
       box.appendChild(ok);
+      box.appendChild(notiEl);
       var later = el('button', 'kp-irguide__later', T.later); later.type = 'button'; later.addEventListener('click', closeGuide); box.appendChild(later);
       back.appendChild(box);
       document.body.appendChild(back);
@@ -460,7 +486,9 @@
         try {
           dp.prompt();
           if (dp.userChoice && dp.userChoice.then) {
-            dp.userChoice.then(function (ch) { if (ch && ch.outcome === 'accepted') grant(kind); }).catch(function () {});
+            dp.userChoice.then(function (ch) {
+              if (ch && ch.outcome === 'accepted') { installAcceptAt = Date.now(); try { window.__kpInstallAcceptedAt = installAcceptAt; } catch (eA0) {} grant(kind); }
+            }).catch(function () {});
           }
           return;
         } catch (e1) {}
@@ -469,8 +497,14 @@
     }
 
     var granting = false;
-    function grant(source) {
+    function grant(source, force) {
       if (claimed() || granting) return false;
+      /* 2026-12-24 #67298 — 일반 브라우저 탭에서는 절대 지급하지 않는다 (실제 설치 확인 시에만) */
+      if (!force && !isTrulyInstalled()) {
+        try { if (window.KP && KP.track) KP.track('install_reward_blocked_not_installed', { source: source || '' }); } catch (eB0) {}
+        try { if (window.KP && KP.toast) KP.toast(L().notInstalled || ''); } catch (eB1) {}
+        return false;
+      }
       granting = true;
       var now = Date.now();
       var src = source || 'game';
@@ -522,7 +556,13 @@
       return finish(false, 0);
     }
 
-    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
+    /* 2026-12-24 #67298 — 설치된 앱(standalone)으로 열었으면 보상 자동 지급. appinstalled 이벤트 직후에도 같은 창고 */
+    function autoGrantIfInstalled() {
+      try { if (isTrulyInstalled() && eligible()) grant('app_installed', true); } catch (e) {}
+    }
+    try { window.__kpOnAppInstalled = autoGrantIfInstalled; } catch (eG) {}
+    try { setTimeout(autoGrantIfInstalled, 900); } catch (eG2) {}
+    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, isTrulyInstalled: isTrulyInstalled, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
   })();
 
   /* 로그인 회원 동기화 — 서버가 내려준 adfree_trial_until(체험 전용)만 체험 타이머에 반영한다. ad_free(유료)는 절대 건드리지 않는다. */
@@ -1186,14 +1226,48 @@
       return true;
     } catch (e2) { return false; }
   }
-  function shareAction() {
-    if (isVip()) { copyText(inviteLink()); return false; }
+  /* 2026-12-24 #67267 — 버튼 탭만으로 +1장이 찍히던 익스플로잇 수정:
+     · navigator.share: 공유가 '성공(resolve)' 했을 때만 지급 (취소 AbortError → 지급 없음)
+     · 공유 시트가 없는 브라우저: 링크 복사 후 최소 5초 기다렸다가, 가능하면 클립보드에 링크가 그대로 있는지 확인 후 지급 */
+  var sharePending = false;
+  function shareAwardNow() {
+    sharePending = false;
     if (shareLeftToday() <= 0) { if (modalEl) refreshModal(); return false; }
-    copyText(inviteLink());
     markShareUsed();
     add(SHARE_REWARD, 'share');
     try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e) {}
     if (modalEl) refreshModal();
+    return true;
+  }
+  function shareAction() {
+    if (isVip()) { copyText(inviteLink()); return false; }
+    if (shareLeftToday() <= 0) { if (modalEl) refreshModal(); return false; }
+    if (sharePending) return false;
+    var url = inviteLink();
+    if (navigator.share) {
+      sharePending = true;
+      try {
+        navigator.share({ title: 'KORENART · GAMEOK', text: 'KORENART · GAMEOK — 무료 전자책·게임', url: url }).then(function () {
+          shareAwardNow();           /* 실제 공유 성공 후에만 +1장 */
+        }).catch(function () {
+          sharePending = false;      /* 취소·실패: 지급하지 않는다 */
+        });
+        return true;
+      } catch (eS) { sharePending = false; }
+    }
+    /* 폴백: 복사 + 최소 5초 대기 + (가능하면) 클립보드 확인 후 지급 */
+    copyText(url);
+    try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e0) {}
+    sharePending = true;
+    setTimeout(function () {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (txt) {
+            if (String(txt || '').trim() === url) shareAwardNow(); else sharePending = false;
+          }).catch(function () { shareAwardNow(); });   /* 권한 없음 → 5초 경과로 간주 */
+        } else shareAwardNow();
+      } catch (eC) { shareAwardNow(); }
+    }, 5000);
     return true;
   }
   function doShare(btn) { return shareAction(); }

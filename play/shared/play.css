@@ -3829,3 +3829,24 @@ body.kp-cd-on #gameview .yut__throwrow{padding-right:70px;}
 .hubtools{background:var(--r4-bar) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 /* 빈 광고칸은 자리까지 접는다 */
 .ad-slot:empty,.ad-slot[data-mz-state="collapsed"]{display:none !important}
+
+/* ══ 2026-12-24 v3 (#67193·#67227) — 화투 「손패 먼저」 1줄 안내 알약 ══ */
+.mtg__table{position:relative}
+.mtg__hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;margin:0;padding:7px 14px;border-radius:999px;
+  background:#FFF3C4;border:1.5px solid #E0A526;color:#6B4300;font-size:14.5px;font-weight:900;line-height:1.35;text-align:center;
+  max-width:calc(100% - 16px);box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.mtg__hint[hidden]{display:none !important}
+.mtg__hint.is-pop{animation:mtgHintPop .18s ease-out}
+@keyframes mtgHintPop{0%{transform:translateX(-50%) scale(.94);opacity:.4}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.mtg__hint.is-pop{animation:none !important}}
+
+/* ══ 2026-12-24 v3 (#67298·#67299·#67278) — 설치 보상 미설치 안내 · 인앱 [크롬으로 열기] 버튼 · 3단계 폴백 ══ */
+.kp-irguide__note{margin:6px 0 4px;padding:8px 10px;border-radius:10px;background:#FFF3C4;border:1.5px solid #E0A526;color:#6B4300;font-size:13px;font-weight:900;line-height:1.4;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.kp-irguide__note[hidden]{display:none !important}
+.kp-irguide__note.is-pop{animation:kpIrNotePop .18s ease-out}
+@keyframes kpIrNotePop{0%{transform:scale(.95);opacity:.4}100%{transform:scale(1);opacity:1}}
+.kp-irguide__chrome.kp-irguide__alt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:2px 0 8px;padding:10px 14px;border-radius:12px;background:#10368B;color:#FFFFFF !important;font-size:15.5px;font-weight:900;text-decoration:none !important;box-shadow:0 6px 16px -8px rgba(16,54,139,.8)}
+.kp-irguide__chrome.kp-irguide__alt:active{transform:translateY(1px)}
+.pwa-steps{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px;text-align:left}
+.pwa-steps__i{display:flex;align-items:flex-start;gap:8px;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all}
+.pwa-steps__n{flex:none;width:24px;height:24px;border-radius:50%;background:#10368B;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}

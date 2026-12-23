@@ -322,6 +322,7 @@
       try { document.getElementById('gameview').classList.add('gv--matgo'); } catch (e) {}
       ctx.onCleanup(function () {
         alive = false; clearTimeout(timer); clearInterval(busyWatch);
+        try { clearTimeout(hintTimer); } catch (eHT) {}
         clearFly();
         try { document.getElementById('gameview').classList.remove('gv--matgo'); } catch (e) {}
       });
@@ -349,9 +350,12 @@
       var fieldHead = KP.h('div', { class: 'mtg__fieldhead' });
       var fieldEl = KP.h('div', { class: 'mtg__field', 'data-mtg-field': '1' });
       var fxEl = KP.h('div', { class: 'mtg__fx', 'data-mtg-fx': '1', 'aria-live': 'polite' });
+      /* 2026-12-24 #67193 — 바닥 패를 먼저 누르면 뜨는 1줄 안내 (초록 매트 아래쪽에 겹침 표시) */
+      var hintEl = KP.h('p', { class: 'mtg__hint', 'data-mtg-hint': '1', role: 'status', 'aria-live': 'polite' });
+      hintEl.hidden = true;
       var tableEl = KP.h('div', { class: 'mtg__table' }, [
         KP.h('div', { class: 'mtg__tabletop' }, [fieldHead, stockEl]),
-        fieldEl, fxEl
+        fieldEl, fxEl, hintEl
       ]);
       var myGot = KP.h('div', { class: 'mtg__got mtg__got--me', 'data-mtg-mygot': '1' });
       var status = KP.h('div', { class: 'mtg__status', 'aria-live': 'polite', 'data-mtg-status': '1' });
@@ -366,6 +370,31 @@
       ]);
       root.appendChild(wrap);
       root.appendChild(modalHost);
+
+      /* 2026-12-24 #67193 — 손패를 고르기 전에 바닥(하이라이트 패)을 누르면
+         조용히 초읽기만 되돌리던 문제 → 「아래 손패에서 같은 달 패를 먼저 눌러 주세요!」 1줄 안내 */
+      var hintTimer = 0;
+      function showHintPickFirst() {
+        try {
+          hintEl.textContent = UI.pickHandFirst || '아래 손패에서 같은 달 패를 먼저 눌러 주세요!';
+          hintEl.hidden = false;
+          hintEl.classList.remove('is-pop'); try { void hintEl.offsetWidth; } catch (eOF) {}
+          hintEl.classList.add('is-pop');
+          try { soundPlay('bad'); } catch (eS) {}
+          if (hintTimer) clearTimeout(hintTimer);
+          hintTimer = setTimeout(function () { try { hintEl.hidden = true; } catch (eH) {} }, 2200);
+        } catch (e) {}
+      }
+      fieldEl.addEventListener('click', function (ev) {
+        try {
+          if (!alive || st.over) return;
+          if (phase !== 'p_turn') return;
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          showHintPickFirst();
+          try { ev.stopPropagation(); } catch (eP) {}
+        } catch (e) {}
+      });
 
       function cardSvg(c) { return (KP.hwatuArt && KP.hwatuArt.svg) ? KP.hwatuArt.svg(c, { mode: 'ko', lang: 'ko' }) : ''; }
       function cardEl(c, cls, tag, attrs) {
@@ -846,7 +875,7 @@
           var pi = st.field.length - 1;
           var targetEl = fieldEl.querySelector('[data-mtg-field-idx="' + pi + '"]');
           var targetRect = targetEl ? rectOf(targetEl) : nextFieldSlotRect(card);
-          if (targetEl) targetEl.style.visibility = 'hidden';
+          /* 2026-12-27 #67227 — 뒤집은 패가 날아오는 동안 바닥의 손패를 숨기지 않는다 (순간 투명 카드 0) */
           var el = makeFlyCard(stockCard, true, sourceRect);
           animateFly(el, sourceRect, targetRect, FLY_MS, { r0: -14, r1: 2, arcY: -18 });
           soundPlay('deal');
@@ -888,12 +917,71 @@
         }
       }
 
+
+      /* 2026-12-24 #67227 — 뻑 3장 회수 연출: 4번째 패 → 바닥 더미로 겹침(약 200ms) → 잠긴 3장+4번째 패 → 먹은 구역으로 쓸기(약 400ms)
+         회수 상태 변경(grabLockedPpeok)은 날아간 뒤 콜백에서 한 번만 반영한다. */
+      function animatePpeokTake(who, month, extraCard, srcRect, srcEl, done) {
+        try {
+          var lockedNodes = [];
+          var nodes = fieldEl.querySelectorAll('.mtgcard');
+          for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            if (n.getAttribute && String(n.getAttribute('data-mtg-locked-month')) === String(month)) lockedNodes.push(n);
+          }
+          var pileEl = fieldEl.querySelector('.mtgpile[data-mtg-ppeok-stack="' + month + '"]');
+          var pileRect = pileEl ? rectOf(pileEl) : nextFieldSlotRect(extraCard);
+          var lockedCards = [];
+          for (var k = 0; k < st.field.length; k++) if (st.field[k].locked && st.field[k].m === month) lockedCards.push(st.field[k]);
+          try { busyBeat(who); } catch (e0) {}
+          if (srcEl) srcEl.style.visibility = 'hidden';
+          for (var j = 0; j < lockedNodes.length; j++) lockedNodes[j].style.visibility = 'hidden';
+          var flyX = null;
+          if (extraCard && srcRect) {
+            flyX = makeFlyCard(extraCard, false, srcRect);
+            animateFly(flyX, srcRect, pileRect, 200, { r0: who === 'p' ? -10 : 10, r1: 3, arcY: -16 });
+            soundPlay('deal');
+          }
+          setTimeout(safeFn(function () {
+            if (!alive) { clearFly(); return; }
+            soundPlay('slap');
+            /* 잠긴 3장 + 4번째 패 → 각자 종류(광·열끗·띠·피) 구역으로 쓱쓱 */
+            var items = lockedCards.slice(0, 3);
+            if (extraCard) items.push(extraCard);
+            items.forEach(function (c, idx) {
+              var fromR;
+              if (idx < lockedCards.length && lockedNodes[idx]) fromR = rectOf(lockedNodes[idx]);
+              else fromR = centerRect(pileRect, pileRect.width, pileRect.height);
+              var zr = gotZoneRect(who, groupKindOf(c));
+              var el = makeFlyCard(c, false, fromR);
+              el.classList.add('is-sweeping');
+              el.style.zIndex = '99992';
+              animateFly(el, fromR, zr, 300 + idx * 40, {
+                arcY: -24, arcX: who === 'p' ? -14 : 14,
+                r0: idx * 3 - 4, r1: who === 'p' ? 18 : -18,
+                easing: 'cubic-bezier(.45,.05,.25,1)'
+              });
+            });
+            if (flyX && flyX.parentNode) { try { flyX.parentNode.removeChild(flyX); } catch (eR) {} }
+            soundPlay('sweep'); voiceSay('sseuksseuk', 0.7);
+            setTimeout(safeFn(function () {
+              busyBeat(who);
+              clearFly();
+              if (!alive) return;
+              try { done(); } catch (eD) { try { afterTurnResolved(who); } catch (eD2) {} }
+            }, 'ppeokTakeDone'), 420);
+          }, 'ppeokTakeGo'), (extraCard && srcRect) ? 210 : 10);
+        } catch (e) {
+          try { clearFly(); } catch (eC) {}
+          try { if (alive) done(); } catch (eD0) {}
+        }
+      }
+
       /* 쪽: 바닥에 짝 없이 내려놓은 손패와 뒤집은 패가 같은 달 → 두 장 모두 가져가고 상대 피 1장 */
       function animateJjok(who, card, stockCard, sourceRect, done) {
         var pi = st.field.length - 1;
         var targetEl = fieldEl.querySelector('[data-mtg-field-idx="' + pi + '"]');
         var targetRect = targetEl ? rectOf(targetEl) : nextFieldSlotRect(card);
-        if (targetEl) targetEl.style.visibility = 'hidden';
+        /* 2026-12-24 #67227 — 쪽: 뒤집은 패가 날아오는 동안 내려놓은 패를 숨기지 않는다 (순간 투명 카드 0) */
         var el = makeFlyCard(stockCard, true, sourceRect);
         animateFly(el, sourceRect, targetRect, FLY_MS, { r0: -14, r1: 2, arcY: -18 });
         soundPlay('deal');
@@ -980,9 +1068,12 @@
         if (lockedMonthCount(st, card.m) > 0) {
           ppeokTakeSelf = !!(st.ppeokBy && st.ppeokBy[card.m] === who);
           logLine(Lf(who === 'p' ? 'youPlayed' : 'aiPlayed', { card: cardLabel(card) }) + ' → 뻑 회수' + (ppeokTakeSelf ? ' (자뻑!)' : ''));
-          grabLockedPpeok(who, card.m, card);
-          paint();
-          afterStep1();
+          /* 2026-12-24 #67227 — 바닥 3장이 순간이동하던 문제: 4번째 패가 날아가 겹친 뒤 4장이 먹은 구역으로 쓸려 간다 */
+          animatePpeokTake(who, card.m, card, srcRect, srcEl, function () {
+            grabLockedPpeok(who, card.m, card);
+            paint();
+            afterStep1();
+          });
           return;
         }
 
@@ -1010,9 +1101,12 @@
           if (lockedMonthCount(st, stockCard.m) > 0) {
             ppeokTakeSelf = !!(st.ppeokBy && st.ppeokBy[stockCard.m] === who);
             logLine(Lf('drawCard', { card: cardLabel(stockCard) }) + ' → 뻑 회수' + (ppeokTakeSelf ? ' (자뻑!)' : ''));
-            grabLockedPpeok(who, stockCard.m, stockCard);
-            paint();
-            finishEvents(true, stockCard);
+            /* 2026-12-24 #67227 — 뒤집은 4번째 패가 바닥 3장 위로 날아가 겹친 뒤 4장이 먹은 구역으로 쓸려 간다 */
+            animatePpeokTake(who, stockCard.m, stockCard, stockRect, null, function () {
+              grabLockedPpeok(who, stockCard.m, stockCard);
+              paint();
+              finishEvents(true, stockCard);
+            });
             return;
           }
           /* 쪽: 바닥에 짝 없이 내려놓은 손패와 뒤집은 패가 같은 달 → 둘 다 가져가고 상대 피 1장 */
@@ -1208,7 +1302,18 @@
       function nextTurn(prev) {
         if (!alive || st.over) return;
         busyDone();
-        if (!st.pHand.length && !st.aHand.length) { finishRound(finishExhausted()); return; }
+        if (!st.pHand.length && !st.aHand.length) {
+          /* 2026-12-24 #67227 — 라운드 마지막 패: 바닥에 내려앉은 마지막 장면을 ~600ms 보여 준 뒤 결과판을 띄운다
+             (마지막 플레이를 결과 모달이 바로 덮어 버리지 않게) */
+          busyBeat(prev);
+          try { wrap.setAttribute('data-mtg-turn', 'over'); var hb1 = handEl.querySelectorAll('button'); for (var hbi = 0; hbi < hb1.length; hbi++) hb1[hbi].disabled = true; } catch (eLast) {}
+          var resLast = finishExhausted();
+          timer = setTimeout(safeFn(function () {
+            if (!alive || st.over) return;
+            finishRound(resLast);
+          }, 'lastCardBeat'), 600);
+          return;
+        }
         var nxt = prev === 'p' ? 'a' : 'p';
         /* 중도 흔들기: 턴을 받은 사람이 같은 달 3장 + 바닥에 그 달 없음 → 선언 */
         var nd = checkHundeul(st, nxt);
