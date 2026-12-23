@@ -3,10 +3,11 @@
    · 내부 단위 1 = 1만(10,000). 1,000 = 1,000만 냥 = 10M Coins = 1,000万両
      = 1,000萬金幣 = 10 Mio. Münzen = 10 M Pièces = 10 M Monedas = 📚 책 열람권 1장
    · window.KP_NYANG_MODE:
-       'big' (기본 A안) — 일반 AI 연습 대전은 100% 무료, 🔥 큰판(고수 큰판)에서만 배팅
-       'all' (B안)      — 모든 게임에 배팅 적용 (window.KP_NYANG_MODE = 'all' 한 줄로 전환)
+       'all' (기본 · 현행) — 모든 게임(일반 AI 대전 포함)이 냥 게임머니 판돈으로 겨루는 실전 모드 (차감·지급)
+       'big' (A안)        — 일반 AI 대전은 무료 연습, 🔥 큰판(고수 큰판)에서만 배팅 (window.KP_NYANG_MODE = 'big' 한 줄로 전환)
    · 첫 방문 1,000(=1,000만 냥) 무료 지급 → 바로 큰판 체험 가능
    · 열람권 1장 → 1,000 충전 (KP.tickets.spend(1) — korenart.kr 서재와 공용 열람권함)
+   · 2,000만 냥 → 열람권 1장 역방향 환전 (SELL_UNITS=2000 · SELL_DAILY_CAP=1 · 2× sink, 2026-12-24 #67473 확정)
    · 앱 모드(GAMEOK_APP_MODE)에서는 배팅·충전 요소를 전부 숨긴다.
 */
 (function () {
@@ -27,6 +28,8 @@
   var VIP_CAP = 50000;          /* VIP 최대 보유 50,000단위(=5억 냥) */
   var VIP_INSTANT = 300;        /* VIP 올인 구제: 즉시 +300단위(=+300만 냥) 충전 */
   var VIP_SHARE = 500;          /* VIP '친구에게 나눠 주기' → 게임머니 +500 (열람권 아님!) */
+  var SELL_UNITS = 2000;        /* 2026-12-24 #67473 확정 — 2,000만 냥 → 열람권 1장 (2× sink, 차익거래 차단) */
+  var SELL_DAILY_CAP = 1;       /* 역방향 환전 하루 최대 1장 (VIP 자정 충전으로도 최대 1장/일) */
   function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); } catch (e) { return ''; } }
 
   /* 언어별 게임머니 표기 — ko 냥 · en Coins · ja 両 · zh 金幣 · de Münzen · fr Pièces · es Monedas */
@@ -191,6 +194,31 @@
       add(PASS_UNITS);
       try { if (KP.track) KP.track('nyang_exchange', { units: PASS_UNITS, bal: bal(), lang: KP.lang }); } catch (e) {}
       try { if (KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
+      return true;
+    }
+
+    /* ---------- KORENART-GAME-ECON-20261224 · 2026-12-24 #67473 확정 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
+    function sellUsedToday() {
+      var o = load(), s = o.sell;
+      if (!s || s.d !== todayStr()) return 0;
+      return Math.max(0, Math.round(num(s.n)));
+    }
+    function sellLeftToday() { return Math.max(0, SELL_DAILY_CAP - sellUsedToday()); }
+    function exchangeToTicket() {
+      if (appMode()) return false;
+      ensure();
+      if (isVip()) return false;                      /* VIP 는 열람권 없이 무제한 — 적립 없음 */
+      var o = load(), td = todayStr();
+      if (num(o.bal) < SELL_UNITS) return false;
+      var s = (o.sell && o.sell.d === td) ? o.sell : { d: td, n: 0 };
+      if ((Number(s.n) || 0) >= SELL_DAILY_CAP) return false;
+      o.bal = Math.max(0, Math.round(num(o.bal) - SELL_UNITS));
+      s.n = (Number(s.n) || 0) + 1; o.sell = s;
+      save(o);
+      try { if (KP.tickets && KP.tickets.add) KP.tickets.add(1, 'nyang_sell'); } catch (e1) {}
+      fire();
+      try { if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
+      try { if (KP.track) KP.track('nyang_sell_ticket', { units: SELL_UNITS, tickets: tickets(), bal: o.bal, lang: KP.lang }); } catch (e3) {}
       return true;
     }
 
@@ -472,6 +500,31 @@
         row.appendChild(KP.h('button', { class: 'btn btn--vip', type: 'button', 'data-nyang-sub': '1', onclick: function () { try { if (KP.track) KP.track('sub_cta_click', { from: 'nyang_exchange', lang: KP.lang }); } catch (e1) {} if (window.KPSub && window.KPSub.open && window.KPSub.open()) return; location.href = subUrl(); } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv2 = KTlLoop.t('subB'); if (sv2) return sv2; } } catch (e) {} return KP.t('vipGo'); })()));
       }
       box.appendChild(row);
+      /* ---------- 2026-12-24 #67473 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
+      function sellBtnText() { return KP.t('nyangSell', { n: fmt(SELL_UNITS) }) + ' · ' + KP.t('nyangSellLeft', { n: sellLeftToday(), c: SELL_DAILY_CAP }); }
+      var sellNoteEl = KP.h('p', { class: 'roommodal__sub', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', { n: fmt(SELL_UNITS), u: fmt(PASS_UNITS), c: SELL_DAILY_CAP }) });
+      var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: function () {
+        if (exchangeToTicket()) {
+          var n3 = tickets();
+          KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
+          balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
+          tkLine.textContent = KP.t('nyangTicketCount', { n: n3 });
+          msgEl.textContent = ''; msgEl.className = 'roommodal__msg roommodal__err';
+          exBtn.className = 'btn ' + (n3 >= 1 ? 'btn--gold' : 'btn--ghost');
+          exBtn.setAttribute('data-has-ticket', n3 >= 1 ? '1' : '0');
+          sellBtn.className = 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost');
+          sellBtn.setAttribute('data-sell-left', String(sellLeftToday()));
+          sellBtn.textContent = sellBtnText();
+          refreshRet(); refresh();
+        } else {
+          var why = isVip() ? 'nyangSellVip' : (sellLeftToday() <= 0 ? 'nyangSellLimit' : 'nyangSellShort');
+          KP.toast(KP.t(why, { n: fmt(SELL_UNITS), c: SELL_DAILY_CAP }));
+          msgEl.textContent = '⚠️ ' + KP.t(why, { n: fmt(SELL_UNITS), c: SELL_DAILY_CAP });
+          msgEl.className = 'roommodal__msg roommodal__err is-on';
+        }
+      } }, sellBtnText());
+      box.appendChild(sellNoteEl);
+      box.appendChild(sellBtn);
       /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
       try { box.appendChild(funnelCard()); } catch (eF) {}
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeExchange }, KP.t('bigClose')));
@@ -485,6 +538,7 @@
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
       load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket,
+      SELL_UNITS: SELL_UNITS, SELL_DAILY_CAP: SELL_DAILY_CAP, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
       funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,
       setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta, __bootAuto: bootAuto };

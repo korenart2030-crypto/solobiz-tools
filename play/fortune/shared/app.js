@@ -819,7 +819,9 @@
     if (aff.counselors && aff.counselors.length) {
       h += '<div class="partner-counselor-slot" id="partner-counselor-slot"></div>';
     }
-    h += '<a class="btn btn--gold aff-card__cta" id="aff-cta" href="' + esc(aff.url) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(aff.cta) + '</a>';
+/* WAVE3-CONSULT-AFFLINK (#68466) */
+    var affLinkAttr = aff.internal ? ' rel="noopener"' : ' target="_blank" rel="sponsored nofollow noopener"';
+    h += '<a class="btn btn--gold aff-card__cta" id="aff-cta" href="' + esc(aff.url) + '"' + affLinkAttr + '>' + esc(aff.cta) + '</a>';
     if (aff.priceNote) h += '<p class="aff-price">' + esc(aff.priceNote) + '</p>';
     h += '<p class="aff-disclosure">' + esc(aff.disclosure) + '</p>';
     h += '</div></section>';

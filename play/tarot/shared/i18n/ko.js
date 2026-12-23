@@ -99,10 +99,10 @@
         zeroAd: { icon: '🏪', title: '광고비 0원으로 단골 만드는 장사 심리학 25', desc: '동네 가게와 소규모 사업이 광고 없이 단골을 만드는 25가지 원칙.', cta: '책 보러 가기 →', slug: 'zero-ad-regulars' },
         burnoutReset: { icon: '🔋', title: '만성 피로·번아웃 21일 리셋', desc: '쉬어도 안 풀리는 피로와 번아웃을 21일 루틴으로 되돌리는 방법.', cta: '책 보러 가기 →', slug: 'burnout-reset-21' },
         affiliate: {
-          icon: '✨', title: '육공사주 — 사주 × MBTI 무료 풀이', tag: '제휴 서비스',
-          desc: '사주와 MBTI를 결합한 「나 사용법」, 궁합·재회운, 2027 띠별 신년운세를 무료로 확인해 보세요. 유료 리포트 금액은 공식 결제 화면에서 확인하실 수 있습니다.',
-          note: '이 링크는 제휴(광고) 링크로, 이용 시 운영자에게 소정의 수수료가 지급될 수 있습니다. 실제 상담사가 아닌 AI 리포트 서비스입니다.',
-          url: 'https://lpweb.kr/click.php?m=60saju&a=A100712522&l=0000', cta: '육공사주에서 더 깊이 보기 →'
+          icon: '💬', title: 'AI 정밀 상담 — 정통 명리·타로 교차 검증', tag: '자체 추천 서비스',
+          desc: '궁금한 점을 직접 질문하고 답을 받아 보세요. 정통 명리와 타로를 교차 검증하는 KORENART 자체 AI 정밀 상담입니다. ₩2,900 · 총 5회 · 72시간 유지 · A4 인쇄/PDF 평생 소장.',
+          note: 'KORENART가 직접 운영하는 자체 AI 정밀 상담입니다(제휴·광고 수수료 없음). 사람 상담사가 아닌 AI가 정밀하게 풀이합니다.',
+          url: 'https://korenart.kr/play/fortune/ko/consult/', cta: 'AI 정밀 상담 보기 →'
         }
       }
     },

@@ -323,12 +323,13 @@
   }
   function affiliateCardHtml() {
     var af = (R.pool || {}).affiliate; if (!af) return '';
-    return '<aside class="affiliate-card" data-affiliate="60saju" aria-label="' + esc(R.affiliateLabel) + '">' +
+    return '<aside class="affiliate-card" data-affiliate="ai-consult" aria-label="' + esc(R.affiliateLabel) + '">' +
       '<div class="spider-card__top"><span class="ad-label">' + esc(R.affiliateLabel) + '</span><span class="affiliate-card__tag">' + esc(af.tag || '') + '</span></div>' +
       '<h4 class="spider-card__title"><span class="spider-card__ico" aria-hidden="true">' + af.icon + '</span> ' + esc(af.title) + '</h4>' +
       '<p class="spider-card__desc">' + esc(af.desc) + '</p>' +
       '<p class="affiliate-card__note">' + esc(af.note) + '</p>' +
-      '<a class="spider-card__cta" href="' + esc(af.url) + '" target="_blank" rel="sponsored nofollow noopener">' + esc(af.cta) + '</a>' +
+/* WAVE3-CONSULT (#68466) 자체 AI 정밀 상담 */
+      '<a class="spider-card__cta" href="' + esc(af.url) + '" rel="noopener">' + esc(af.cta) + '</a>' +
       '</aside>';
   }
 

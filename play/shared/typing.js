@@ -11,7 +11,7 @@
     titleKey: 'g_typing', stages: STAGES,
     render: function (root, ctx) {
       var S = data().stages[ctx.stage]; if (!S) { root.appendChild(KP.h('p', { class: 'statusbar', text: '—' })); return; }
-      var text = S.text, chars = Array.from(text), over = false, started = 0, timerId = null;
+      var text = S.text, chars = Array.from(text), over = false, started = 0, timerId = null, modalBase = 0;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-ty-status': '1', text: KP.t('ty_prompt') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-ty-chip': '1' });
       var msg = KP.v6.msg();
@@ -37,18 +37,21 @@
         var correct = 0; for (var i = 0; i < Math.min(val.length, chars.length); i++) if (val[i] === chars[i]) correct++;
         var pct = Math.round(correct / chars.length * 100);
         bar.firstChild.style.width = pct + '%';
-        var secs = started ? Math.round((Date.now() - started) / 100) / 10 : 0;
+        /* KORENART-GAMEPAUSE-20261224 — 모달이 열려 있던 시간은 타자 속도 계산에서 뺀다 */
+        var modalShift = (window.KP && KP.modalPausedMs) ? (KP.modalPausedMs() - modalBase) : 0;
+        var secs = started ? Math.round((Date.now() - modalShift - started) / 100) / 10 : 0;
         chip.textContent = KP.t('ty_chip', { p: pct, s: secs });
         KP.logic.typing.live = { len: val.length, pct: pct, over: over };
         return pct;
       }
       input.addEventListener('input', function () {
         if (over) return;
-        if (!started) { started = Date.now(); timerId = setInterval(function () { if (!over) paint(); }, 100); }
+        if (!started) { started = Date.now(); try { if (window.KP && KP.modalPausedMs) modalBase = KP.modalPausedMs(); } catch (eMB) {} timerId = setInterval(function () { if (!over) paint(); }, 100); }
         var pct = paint();
         if ((input.value || '') === text) {
           over = true; if (timerId) clearInterval(timerId);
-          var secs = Math.round((Date.now() - started) / 100) / 10;
+          var modalShiftW = (window.KP && KP.modalPausedMs) ? (KP.modalPausedMs() - modalBase) : 0;
+          var secs = Math.round((Date.now() - modalShiftW - started) / 100) / 10;
           status.textContent = KP.t('ty_win');
           KP.v6.win(holder, ctx, { title: KP.t('ty_win'), subKey: 'ty_winSub', vars: { p: pct, s: secs }, speak: KP.t('ty_win') });
         }

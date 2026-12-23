@@ -411,7 +411,7 @@
   /* ---------- 타임어택 카운트다운 타이머 바 (마지막 5초 째깍 SFX · 시간 초과 콜백) ---------- */
   KP.raceTimer = function (opts) {
     var total = Math.max(1, Number(opts && opts.seconds) || 30);
-    var ended = false, lastTickSec = -1, iv = 0, t0 = Date.now(), paused = false, pausedAt = 0;
+    var ended = false, lastTickSec = -1, iv = 0, t0 = Date.now(), paused = false, pausedAt = 0, modalAt = 0;
     var bar = KP.h('div', { class: 'tbar', 'data-kp-tbar': '1', role: 'timer', 'aria-label': 'timer' }, [
       KP.h('div', { class: 'tbar__fill' }),
       KP.h('span', { class: 'tbar__txt' })
@@ -428,10 +428,19 @@
     }
     function stop() { if (ended) return; ended = true; clearInterval(iv); }
     /* 2026-12-23 UX audit — pause()/resume(): 제시·피드백처럼 입력이 잠긴 동안 제한시간이 흐르지 않는다 */
-    function pause() { if (ended || paused) return; paused = true; pausedAt = Date.now(); }
+    function pause() {
+      if (ended || paused) return;
+      var now = Date.now();
+      if (modalAt) { t0 += now - modalAt; modalAt = 0; }   /* KORENART-GAMEPAUSE-20261224 — 모달 정지분 먼저 반영 */
+      paused = true; pausedAt = now;
+    }
     function resume() { if (ended || !paused) return; paused = false; t0 += Date.now() - pausedAt; lastTickSec = -1; step(); }
     function step() {
       if (ended || paused) return;
+      /* KORENART-GAMEPAUSE-20261224 — 올인·구독·교환·설정 등 모달이 열려 있는 동안 제한시간 정지.
+         __kpKeepAlive 로 모달 중에도 호출되어 열린 시각을 기록하고, 닫히면 그만큼 t0 를 민다. */
+      if (typeof KP.anyModalOpen === 'function' && KP.anyModalOpen()) { if (!modalAt) modalAt = Date.now(); return; }
+      if (modalAt) { t0 += Date.now() - modalAt; modalAt = 0; lastTickSec = -1; }
       var remain = total - (Date.now() - t0) / 1000;
       if (remain <= 0) {
         paint(0); stop();
@@ -443,9 +452,11 @@
       var sec = Math.ceil(remain);
       if (remain <= 5.001 && sec !== lastTickSec) { lastTickSec = sec; if (KP.sfx) KP.sfx.play('tick'); }
     }
+    step.__kpKeepAlive = true;
     paint(total);
     iv = setInterval(step, 100);
-    return { el: bar, stop: stop, pause: pause, resume: resume, isPaused: function () { return paused; }, remaining: function () { return Math.max(0, total - ((paused ? pausedAt : Date.now()) - t0) / 1000); }, total: total };
+    return { el: bar, stop: stop, pause: pause, resume: resume, isPaused: function () { return paused; },
+      remaining: function () { if (ended) return 0; var now = Date.now(); var eff = paused ? pausedAt : (modalAt ? modalAt : now); return Math.max(0, total - (eff - t0) / 1000); }, total: total };
   };
 
   /* ---------- 🎫 무료 열람권 (2026-12-23 Ticket Loop v2) ----------
@@ -3267,8 +3278,10 @@
       for (var i = 0; i < els.length; i++) {
         var e = els[i];
         if (!e || e.hidden) continue;
+        try { if (e.getAttribute('aria-hidden') === 'true') continue; } catch (eAH) {}
         if (gv && gv.contains(e)) continue;
-        try { if (e.closest && e.closest('#detail, .gd-sheet, #hub')) continue; } catch (eCl) {}
+        /* KORENART-GAMEPAUSE-20261224 회귀 재발 방지 가드 — 상세 시트(#gamedetail/#detail/.gd-sheet/#hub)는 게임 뒤에 늘 깔려 있어 모달이 아니다 */
+        try { if (e.closest && e.closest('#detail, #gamedetail, .gd-sheet, #hub')) continue; } catch (eCl) {}
         var cs = null;
         try { cs = window.getComputedStyle(e); } catch (eC) { cs = null; }
         if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0' || cs.pointerEvents === 'none') continue;
@@ -3281,9 +3294,26 @@
     } catch (e0) {}
     return false;
   }
+  /* KORENART-GAMEPAUSE-20261224 — 모달 열림 구간 누적(ms). idleStep(200ms)이 샘플링하고,
+     벽시계 기반 게임 타이머(raceTimer · typing)가 보정한다. */
+  var __mp = { total: 0, since: 0 };
+  function sampleModalPause() {
+    try {
+      var open = anyModalOpen(), now = Date.now();
+      if (open) { if (!__mp.since) __mp.since = now; }
+      else if (__mp.since) { __mp.total += now - __mp.since; __mp.since = 0; }
+      try { document.body.classList.toggle('kp-modal-open', open); } catch (eB) {}
+      return open;
+    } catch (e) { return false; }
+  }
+  function modalPausedMs() { return __mp.total + (__mp.since ? (Date.now() - __mp.since) : 0); }
+  KP.anyModalOpen = anyModalOpen;
+  KP.modalPausedMs = modalPausedMs;
+  KP.sampleModalPause = sampleModalPause;
 
   function idleStep() {
     try {
+      sampleModalPause();   /* KORENART-GAMEPAUSE-20261224 — 모달 열림 구간 누적(벽시계 타이머 보정용) */
       var gv = document.getElementById('gameview');
       var root = document.getElementById('gv-body');
       var id = (KP.cur && KP.cur.id) || '';
@@ -3385,18 +3415,73 @@
   (function () {
     try {
       if (window.__kpPauseWrap || typeof window.setTimeout !== 'function') return;
-      window.__kpPauseWrap = 1;
-      var _st = window.setTimeout;
+      window.__kpPauseWrap = 2;   /* v2 = setTimeout + setInterval + requestAnimationFrame 통합 모달 일시정지 가드 */
+      var _st = window.setTimeout, _ct = window.clearTimeout;
+      var _si = window.setInterval, _ci = window.clearInterval;
+      var _raf = window.requestAnimationFrame, _caf = window.cancelAnimationFrame;
+      var stMap = {}, rafMap = {};
+      /* setTimeout(≥200ms) — 모달 중 재연기 + clearTimeout 이 미뤄진 타이머도 정확히 취소(id→레코드 맵) */
       window.setTimeout = function (fn, ms) {
         var args = Array.prototype.slice.call(arguments, 2);
         var delay = Number(ms) || 0;
-        if (typeof fn !== 'function' || delay < 200) return _st.apply(window, arguments);
-        function run() {
-          if (anyModalOpen()) { _st.call(window, run, 240); return; }
-          fn.apply(null, args);
+        if (typeof fn !== 'function' || delay < 200 || fn.__kpKeepAlive) return _st.apply(window, arguments);
+        var rec = { fn: fn, args: args, cancelled: false, native: 0, pub: 0 };
+        function arm(d) {
+          rec.native = _st.call(window, function () {
+            if (rec.cancelled) return;
+            if (anyModalOpen()) { arm(240); return; }
+            rec.cancelled = true; delete stMap[rec.pub];
+            rec.fn.apply(null, rec.args);
+          }, d);
         }
-        return _st.call(window, run, delay);
+        arm(delay);
+        rec.pub = rec.native; stMap[rec.pub] = rec;
+        return rec.pub;
       };
+      window.clearTimeout = function (id) {
+        var rec = stMap[id];
+        if (rec) { rec.cancelled = true; try { _ct.call(window, rec.native); } catch (e) {} delete stMap[id]; return; }
+        return _ct.call(window, id);
+      };
+      /* setInterval — 모달 중에는 틱을 건너뛴다(실시간 게임 tick·제한시간·워치독 일시정지) */
+      if (typeof _si === 'function') {
+        window.setInterval = function (fn, ms) {
+          var args = Array.prototype.slice.call(arguments, 2);
+          if (typeof fn !== 'function') return _si.apply(window, arguments);
+          var wrapped = function () {
+            if (!fn.__kpKeepAlive && anyModalOpen()) return;
+            return fn.apply(null, args);
+          };
+          wrapped.__kpKeepAlive = !!fn.__kpKeepAlive;
+          return _si.call(window, wrapped, ms);
+        };
+        window.clearInterval = function (id) { return _ci.call(window, id); };
+      }
+      /* requestAnimationFrame — 모달 중에는 프레임을 건너뛰고, cancelAnimationFrame 이 재예약분까지 취소 */
+      if (typeof _raf === 'function') {
+        window.requestAnimationFrame = function (cb) {
+          if (typeof cb !== 'function') return _raf.call(window, cb);
+          var rec = { cb: cb, cancelled: false, native: 0, pub: 0 };
+          function arm() {
+            rec.native = _raf.call(window, function (ts) {
+              if (rec.cancelled) return;
+              if (anyModalOpen()) { arm(); return; }
+              rec.cancelled = true; delete rafMap[rec.pub];
+              rec.cb(ts);
+            });
+          }
+          arm();
+          rec.pub = rec.native; rafMap[rec.pub] = rec;
+          return rec.pub;
+        };
+        if (typeof _caf === 'function') {
+          window.cancelAnimationFrame = function (id) {
+            var rec = rafMap[id];
+            if (rec) { rec.cancelled = true; try { _caf.call(window, rec.native); } catch (e) {} delete rafMap[id]; return; }
+            return _caf.call(window, id);
+          };
+        }
+      }
     } catch (e) {}
   })();
 
@@ -3406,6 +3491,7 @@
     ['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousedown'].forEach(function (ev) {
       try { document.addEventListener(ev, idleTouch, { passive: true, capture: true }); } catch (e) { try { document.addEventListener(ev, idleTouch); } catch (e2) {} }
     });
+    idleStep.__kpKeepAlive = true;   /* KORENART-GAMEPAUSE-20261224 — 모달 중에도 초읽기 숨김·모달 시간 샘플링을 위해 계속 실행 */
     idle.iv = setInterval(idleStep, 200);
   }
   KP.idleTurn = { touch: idleTouch, cfg: IDLE_CFG, has: function (id) { return !!turnKind(id); } };

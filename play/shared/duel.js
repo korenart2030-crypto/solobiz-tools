@@ -19,16 +19,17 @@
     zh: ['twmahjong', 'xiangqi', 'gomoku', 'checkers', 'othello', 'connect4', 'chess', 'go', 'janggi', 'shogi', 'hwatu']
   };
   var BIG_GAMES = ['hwatu', 'hanafuda', 'twmahjong', 'janggi', 'shogi', 'xiangqi', 'chess', 'checkers', 'go', 'gomoku', 'othello', 'connect4', 'yacht'];
-  /* 2026-12-23 모바일-세션 골든 이코노미 (사용자 확정):
-     · 기본 판돈 150 (150만 냥 상당) — 화투·하나후다만 점당 20 (7점 ≈ 140~150)
-     · 난이도 배수: 입문 0.2× · 초급 0.5× · 중급 1.0× · 고급 2.0× · 초고수 3.5×
-       → 30 / 75 / 150 / 300 / 525 */
+  /* 2026-12-24 KORENART-GAME-ECON-20261224 — 골든 이코노미 (E1~E3 패치 반영 · 단일 상수 소스 = DIFF_MULT):
+     · 기본 판돈 150 (150만 냥 상당) — 화투·하나후다만 점당 20 (7점 기준 140)
+     · 난이도 배수 DIFF_MULT: 입문 0.5× · 초급 1× · 중급 2.5× · 고급 5× · 초고수 10×
+       → 고정 판돈 75 / 150 / 375 / 750 / 1,500만 냥 (화투·하나후다 7점 기준 70 / 140 / 350 / 700 / 1,400만 냥)
+     · 입장 최소 잔고(minStake) = 판돈 전액 · 승리 지급 = 판돈×0.9 · 패배 차감 = 판돈 (보상/패배 대칭 · 손익분기 52.6%) */
   var STAKE = {
     hwatu: { perPoint: 20 }, hanafuda: { perPoint: 20 }, twmahjong: { fixed: 150 },
     janggi: { fixed: 150 }, shogi: { fixed: 150 }, xiangqi: { fixed: 150 }, chess: { fixed: 150 }, go: { fixed: 150 },
     gomoku: { fixed: 150 }, othello: { fixed: 150 }, connect4: { fixed: 150 }, checkers: { fixed: 150 }, yacht: { fixed: 150 }
   };
-  var DIFF_MULT = [0.5, 1, 2.5, 5, 10];   /* 2026-12-24 — 입문 0.5× · 초급 1× · 중급 2.5× · 고급 5× · 초고수 10× (고난도 = 최대 5~10배 판돈) */
+  var DIFF_MULT = [0.5, 1, 2.5, 5, 10];   /* 2026-12-24 — 입문 0.5× · 초급 1× · 중급 2.5× · 고급 5× · 초고수 10× (단일 상수 소스: 판돈 계산·모달 판돈표 모두 여기서 파생) */
   function bigList() { return BIG_BY_LANG[KP.lang] || BIG_GAMES; }
   var BIG_PAYOUT_NUM = 9, BIG_PAYOUT_DEN = 10; /* 큰판 승리 지급률 90% → 기대값 음수(수수료 10%) */
   var K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1', K_LEAVE = 'knplay_leave_after_v1';
@@ -85,9 +86,11 @@
       return Math.max(1, Math.round(base * diffMult(id, st)));
     }
     function minStake(id, stageIdx) {
-      var c = stakeCfg(id);
       var st = (stageIdx == null) ? curStage(id) : stageIdx;
-      var base = c.fixed ? Math.max(5, Math.round(c.fixed / 2)) : Math.max(5, c.perPoint * 2);
+      /* KORENART-GAME-ECON-20261224 E1 — 입장 최소 잔고 = 판돈 전액(기본 판돈 × 난이도 배수).
+         종전 '기본 판돈의 절반'(stake/2)은 패배 정산 min(잔고, 판돈) 과 겹쳐, 잔고를 최소치 근처로 맞추면
+         손익분기 승률이 35.7%까지 떨어지는 양수 EV 익스플로잇(중급 EV +0.2×판돈)이었다. */
+      var base = Math.max(1, Math.round(fixedStake(id)));
       return Math.max(1, Math.round(base * diffMult(id, st)));
     }
     function saveReturn(gameId, stage, mode) {
@@ -198,9 +201,10 @@
       box.appendChild(KP.h('div', { class: 'roommodal__stake', text: cfg.perPoint ? KP.t('bigStake', { n: KP.nyang.fmt(cfg.perPoint) }) : KP.t('bigStakeFixed', { n: KP.nyang.fmt(cfg.fixed) }) }));
       try {
         var baseF = fixedStake(gameId);
-        box.appendChild(KP.h('p', { class: 'roommodal__note', 'data-stake-diff': '1', text: KP.t('bigStakeDiff', {
-          a: KP.nyang.fmt(Math.round(baseF * 0.2)), b: KP.nyang.fmt(Math.round(baseF * 0.5)), c: KP.nyang.fmt(Math.round(baseF * 1)),
-          d: KP.nyang.fmt(Math.round(baseF * 2)), e: KP.nyang.fmt(Math.round(baseF * 3.5)) }) }));
+        /* KORENART-GAME-ECON-20261224 E2 — 모달 판돈표를 실제 차감(stakeOfStage)과 같은 DIFF_MULT 단일 소스에서 계산 (불일치 0) */
+        var stakeVals = DIFF_MULT.map(function (m) { return KP.nyang.fmt(Math.max(1, Math.round(baseF * m))); });
+        box.appendChild(KP.h('p', { class: 'roommodal__note', 'data-stake-diff': '1', 'data-stake-source': 'DIFF_MULT', 'data-stake-base': String(baseF), text: KP.t('bigStakeDiff', {
+          a: stakeVals[0], b: stakeVals[1], c: stakeVals[2], d: stakeVals[3], e: stakeVals[4] }) }));
       } catch (eSD) {}
       box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule1') }));
       box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule2') }));
@@ -214,6 +218,11 @@
       row.appendChild(startBtn); if (!appMode()) row.appendChild(exBtn);
       box.appendChild(row);
       box.appendChild(KP.h('p', { class: 'roommodal__note', text: KP.t('nyangTrialNote') }));
+      /* KORENART-GAME-ECON-20261224 — 확정 환율 안내: 열람권 1장 → 1,000만 냥 / 2,000만 냥 → 열람권 1장(하루 1장) */
+      try {
+        box.appendChild(KP.h('p', { class: 'roommodal__note', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', {
+          n: KP.nyang.fmt(KP.nyang.SELL_UNITS || 2000), u: KP.nyang.fmt(KP.nyang.PASS_UNITS || 1000), c: KP.nyang.SELL_DAILY_CAP || 1 }) }));
+      } catch (eSN) {}
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeModal }, KP.t('bigClose')));
       modal = KP.h('div', { id: 'kp-room-modal', class: 'roommodal-back' }, box);
       modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
@@ -445,12 +454,15 @@
       if (!big || big.gameId !== ctx.id) return false;
       var stage0 = (ctx && ctx.stage != null) ? ctx.stage : curStage(ctx.id);
       var stake = stakeOfStage(ctx.id, info, stage0);
+      /* KORENART-GAME-ECON-20261224 E1 — 보상·패배 대칭: 실제 적용 판돈 = min(잔고, 판돈).
+         (입장 조건 minStake = 판돈 전액과 함께, 화투·하나후다에서 판돈이 잔고를 넘어도 승패 손익이 같은 기준이 된다) */
+      var effStake = Math.min(KP.nyang.bal(), stake);
       var delta, payout = 0;
       if (outcome === 'win') {
-        payout = Math.max(1, Math.floor(stake * BIG_PAYOUT_NUM / BIG_PAYOUT_DEN));
-        KP.nyang.add(payout); delta = payout;
+        payout = effStake > 0 ? Math.max(1, Math.floor(effStake * BIG_PAYOUT_NUM / BIG_PAYOUT_DEN)) : 0;
+        if (payout > 0) { KP.nyang.add(payout); delta = payout; } else delta = 0;
       } else if (outcome === 'loss') {
-        var loss = Math.min(KP.nyang.bal(), stake);
+        var loss = Math.min(KP.nyang.bal(), effStake);
         KP.nyang.sub(loss); delta = -loss;
       } else delta = 0;
       big.rounds++;

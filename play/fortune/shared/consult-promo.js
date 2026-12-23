@@ -105,6 +105,10 @@
     try { root.setAttribute('data-consult-promo', vip ? 'vip-end-only' : 'free-mid-and-end'); } catch (e) { }
   }
 
+  /* WAVE3 (#68794) — AI 정밀 상담 카드 정돈: 이모지 제거 + 720px 좌측정렬 래퍼 */
+  function w3Plain(s) {
+    try { return String(s == null ? '' : s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s{2,}/g, ' ').trim(); } catch (e) { return String(s == null ? '' : s); }
+  }
   /* 2026-12-24 — 사주·운세 메인 메뉴(/play/fortune/{lang}/) 상단에 「🔮 AI 정밀 상담」 대표 카드/버튼 고정 노출 */
   function mountMainFeature() {
     try {
@@ -117,11 +121,13 @@
       el.className = 'ac-feature';
       el.setAttribute('data-consult-feature', '1');
       el.setAttribute('aria-label', D.heroTitle || 'AI');
-      var h = '<span class="ac-feature__badge">' + esc(D.promoBadge || D.badge || '') + '</span>';
-      h += '<h2 class="ac-feature__t">' + esc(D.heroTitle || '') + '</h2>';
-      h += '<p class="ac-feature__d">' + esc(D.hubDesc || D.promoMore || '') + '</p>';
-      h += '<p class="ac-feature__note">🔎 ' + esc(D.trustLine || '') + '</p>';
-      h += '<a class="ac-feature__btn" href="consult/">' + esc(D.hubCta || D.promoCta || D.ctaStart || '') + '</a>';
+      var h = '<div class="ac-feature__in">';
+      h += '<span class="ac-feature__badge">' + esc(w3Plain(D.promoBadge || D.badge || '')) + '</span>';
+      h += '<h2 class="ac-feature__t">' + esc(w3Plain(D.heroTitle || '')) + '</h2>';
+      h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubDesc || D.promoMore || '')) + '</p>';
+      h += '<p class="ac-feature__note">' + esc(w3Plain(D.trustLine || '')) + '</p>';
+      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain(D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
+      h += '</div>';
       el.innerHTML = h;
       hero.parentNode.insertBefore(el, hero.nextSibling);
     } catch (e) { }
@@ -139,12 +145,14 @@
       el.className = 'ac-feature ac-feature--bottom';
       el.setAttribute('data-consult-feature', 'bottom');
       el.setAttribute('aria-label', D.heroTitle || 'AI');
-      var h = '<span class="ac-feature__badge">' + esc(D.promoBadge || D.badge || '') + '</span>';
-      h += '<h2 class="ac-feature__t">' + esc(D.heroTitle || '') + '</h2>';
-      h += '<p class="ac-feature__d">' + esc(D.hubTitle || '') + '</p>';
-      h += '<p class="ac-feature__d">' + esc(D.hubDesc || D.promoMore || '') + '</p>';
-      if (D.trustLine) h += '<p class="ac-feature__note">🔎 ' + esc(D.trustLine) + '</p>';
-      h += '<a class="ac-feature__btn" href="consult/">' + esc(D.hubCta || D.promoCta || D.ctaStart || '') + '</a>';
+      var h = '<div class="ac-feature__in">';
+      h += '<span class="ac-feature__badge">' + esc(w3Plain(D.promoBadge || D.badge || '')) + '</span>';
+      h += '<h2 class="ac-feature__t">' + esc(w3Plain(D.heroTitle || '')) + '</h2>';
+      h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubTitle || '')) + '</p>';
+      h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubDesc || D.promoMore || '')) + '</p>';
+      if (D.trustLine) h += '<p class="ac-feature__note">' + esc(w3Plain(D.trustLine)) + '</p>';
+      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain(D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
+      h += '</div>';
       el.innerHTML = h;
       main.appendChild(el);
     } catch (e) { }
