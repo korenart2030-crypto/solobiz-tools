@@ -3223,20 +3223,28 @@
     idle.last = Date.now(); hideCountdown();
   }
   /* 2026-12-24 #67278 — 게임 밖(문서 직속) 오버레이 모달 감지: 올인·구독(sub-modal)·교환·공유·설정·도움말·규칙
-     화면에 실제로 보이는 오버레이가 하나라도 있으면 true */
+     · 화면 전체를 덮는 fixed(z>=100) 오버레이만 모달로 본다.
+     · 게임 화면(#gameview) 안쪽 다이얼로그는 idleStep 의 root 검사가 처리하고,
+       상세 시트(#detail/.gd-sheet)처럼 게임 뒤에 늘 깔려 있는 화면은 절대 모달이 아니다. (2026-12-24 P0 hotfix) */
   function anyModalOpen() {
     try {
-      var sels = '.roommodal-back,.ksm-overlay,.kp-irguide-back,.pmodal,.rulesheet,.gd-sheet,.gate[role="dialog"],[role="dialog"][aria-modal="true"]';
+      var sels = '.roommodal-back,.ksm-overlay,.kp-irguide-back,.pmodal,.rulesheet,.gate[role="dialog"],[role="dialog"][aria-modal="true"]';
       var els = document.querySelectorAll(sels);
+      var gv = document.getElementById('gameview');
+      var vw = window.innerWidth || 0, vh = window.innerHeight || 0;
       for (var i = 0; i < els.length; i++) {
         var e = els[i];
         if (!e || e.hidden) continue;
-        try {
-          var cs = window.getComputedStyle(e);
-          if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
-        } catch (eC) {}
+        if (gv && gv.contains(e)) continue;
+        try { if (e.closest && e.closest('#detail, .gd-sheet, #hub')) continue; } catch (eCl) {}
+        var cs = null;
+        try { cs = window.getComputedStyle(e); } catch (eC) { cs = null; }
+        if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0' || cs.pointerEvents === 'none') continue;
+        if (cs.position !== 'fixed') continue;
+        if (cs.zIndex && cs.zIndex !== 'auto' && Number(cs.zIndex) < 100) continue;
         var r = e.getBoundingClientRect();
-        if (r.width > 4 && r.height > 4) return true;
+        if (r.width < vw * 0.5 || r.height < vh * 0.25) continue;
+        return true;
       }
     } catch (e0) {}
     return false;
