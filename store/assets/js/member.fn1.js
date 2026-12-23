@@ -1989,10 +1989,10 @@
   };
   /* 2026-12-21 최종 확정 — 선행 미션(이메일 등록 + AI 무료 가입 + 공유/친구 초대)을 마치면 '평생 매일 1권 무료 독서 보상' 활성화 */
   var MISSION_TXT = {
-    ko: { ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", pendingToast: "앞 미션(이메일·AI·공유)만 마치면 평생 매일 1권 공짜가 열려요!", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
-    en: { ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", pendingToast: "Finish the quick missions (email · AI · share) to unlock a free book every day!", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
-    ja: { ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", pendingToast: "前のミッション（メール・AI・シェア）をクリアすると、毎日1冊無料が開きます！", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
-    zh: { ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", pendingToast: "完成前置任務（信箱·AI·分享），立即開啟每天免費 1 本！", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
+    ko: { ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", pendingToast: "앞 미션(이메일·AI·공유)을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
+    en: { ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", pendingToast: "Finish the quick missions (email · AI · share) to unlock the 25-screen reading reward (max 1 pass a day)!", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
+    ja: { ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", pendingToast: "前のミッション（メール・AI・シェア）をクリアすると、25画面読了の特典（1日最大1枚）が開きます！", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
+    zh: { ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", pendingToast: "完成前置任務（信箱·AI·分享），立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
   };
   function missionEmailDone() { return !!(isLoggedIn() && state.member); }
   function missionAiDone() { try { return !!lsGet("korenart_pickle_bonus_v1"); } catch (e) { return false; } }
@@ -2637,22 +2637,22 @@
   var UXM_TXT = {
     ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
           l1: "① 먼저 AI 무료 가입(20초) → 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
-          l2: "② 유료 본문 25화면 정독 → 매일 열람권 +1장 자동 지급",
+          l2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)",
           l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900($2.99/¥390) 구독",
           share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
           l1: "① First: free AI sign-up (20 s) → 5 free book passes · then email · share with a friend if you need more",
-          l2: "② Read 25 paid screens → +1 free book pass every day",
+          l2: "② Read 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish 25)",
           l3: "③ Prefer it simple, no ads → ₩2,900 ($2.99 / ¥390) a month",
           share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
           l1: "① まずAI無料登録（20秒）→ 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
-          l2: "② 有料本文25画面読了 → 毎日閲覧券 +1枚を自動プレゼント",
+          l2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・25画面読み切った日のみ）",
           l3: "③ 広告なしですっきり読みたい方は月額 ¥390（₩2,900 / $2.99）プラン",
           share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
           l1: "① 先免費註冊 AI（20 秒）→ 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
-          l2: "② 讀完付費本文 25 畫面 → 每天自動 +1 張閱覽券",
+          l2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完 25 畫面的當天）",
           l3: "③ 想更輕鬆無廣告 → 每月 $2.99（₩2,900 / ¥390）訂閱",
           share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" }
   };

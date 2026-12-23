@@ -4493,10 +4493,10 @@
 
   /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
   var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① AI 무료 체험(20초) → +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 읽을 때마다 → 평생 매일 1권 공짜", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션만 마치면 평생 매일 1권 공짜가 열려요!", close: "계속 읽기 →" },
-    en: { title: "🎁 Read One Book Free Every Day", s1: "① Free AI trial (20 s) → +5 passes first · then email · share if needed", s2: "② Every 25 paid screens → 1 free book every day, forever", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock a free book every day!", close: "Keep reading →" },
-    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずAI無料体験（20秒）→ +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面読むたび → 毎日1冊ずっと無料", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、毎日1冊無料が開きます！", close: "続きを読む →" },
-    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先免費體驗 AI（20 秒）→ +5 張 · 需要更多再填信箱・分享", s2: "② 每讀付費本文 25 畫面 → 每天免費 1 本", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟每天免費 1 本！", close: "繼續閱讀 →" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① AI 무료 체험(20초) → +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", close: "계속 읽기 →" },
+    en: { title: "🎁 Read One Book Free Every Day", s1: "① Free AI trial (20 s) → +5 passes first · then email · share if needed", s2: "② Finish 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish)", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", close: "Keep reading →" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずAI無料体験（20秒）→ +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・読み切った日のみ）", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", close: "続きを読む →" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先免費體驗 AI（20 秒）→ +5 張 · 需要更多再填信箱・分享", s2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完當天）", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", close: "繼續閱讀 →" }
   };
   function rewardBreakSvg() {
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
