@@ -1,102 +1,161 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   KORENART PRESS — Classic theme overlay (2026-12-23 rollback + rb2 polish)
+   KORENART PRESS — Classic theme overlay (2026-12-23 rollback + rb2 + ui2 polish)
    Base: pre-design-v2 classic site, 100% same layout / position / sticky / JS.
-   Palette : white page #FFFFFF · deep navy #10368B · orange #EE990B (ticket / key emphasis only)
-   Zones   : ① same-section content #FFF8EE + 1px solid #10368B
-             ② cross-service link   #EEF3FB + 1px solid #10368B
-             ③ ads / promos / aff   #334155 dark slate frame + #FFFFFF label
-   All category/section heading bars  = solid #10368B + #FFFFFF bold text
-   All card / book / section / divider borders = 1px solid #10368B (single crisp border)
+   Palette (3-color role system — all 7 countries, all services):
+     ① NAVY   #10368B — our content · main nav (책·게임·사주) · category title bars
+     ② ORANGE #EA580C (accent #EE990B / light #FFF7ED) — ALL Missions
+        (email sign-up · friend invite · Pickle AI / Global AI)
+     ③ SLATE  #334155 — ALL external ads (AD) & affiliate blocks
+   Typography: ONLY the 3 top tabs (책 · 게임 · 사주) are font-weight 700.
+     Every other button / chip / category tab / banner body text = 400~500,
+     larger (14~16px) and tighter padding.
+   Layout: header = one horizontal line (shrunken KORENART logo left + buttons right),
+     navy 3-tab bar with 3 rounded buttons, category navy bar spans 100% full width,
+     no box-inside-box-inside-box nesting.
    ══════════════════════════════════════════════════════════════════════════ */
 
-html body {
-  background: #FFFFFF !important;
-}
-html {
-  background: #FFFFFF !important;
-}
+html body { background: #FFFFFF !important; }
+html { background: #FFFFFF !important; }
 
-/* ───────────────────────── 1. master-frame header (#mpf) ───────────────────────── */
+/* ───────────────────────── 1. master-frame header (#mpf) — ONE LINE ───────────────────────── */
 #mpf {
   background: #FFFFFF !important;
   border-bottom: 1px solid #10368B !important;
 }
-#mpf .mpf-row1 { background: #FFFFFF !important; }
+#mpf .mpf-row1 {
+  display: flex !important; align-items: center !important; flex-wrap: nowrap !important;
+  gap: 8px !important; width: 100% !important; padding: 5px 12px !important;
+  min-height: 0 !important; background: #FFFFFF !important; border-bottom: 0 !important;
+}
+#mpf .mpf-brand { flex: 0 0 auto !important; }
 #mpf .mpf-brand--logo .mpf-kp {
   width: auto !important; height: auto !important; padding: 0 !important;
   border-radius: 0 !important; background: transparent !important;
   box-shadow: none !important; overflow: visible !important;
   display: inline-flex; align-items: center;
 }
-/* 2026-12-23 — Pure Typography KOREN ART wordmarks (no arcs, upright 0°, #10368B)
-   global(en/de/fr/es/ko) height 34px · ja 44px · zh 46px (desktop) */
+/* 2026-12-23 ui2 — ONE WORD "KORENART" wordmark (even tracking, upright 0°, #10368B)
+   shrunken: desktop 24px · tablet 22px · mobile 13px (ja/zh 17px) */
 #mpf .mpf-brand--logo .mpf-kp__img {
-  width: auto !important; height: 34px !important; max-width: none !important;
+  width: auto !important; height: 24px !important; max-width: none !important;
   display: block !important; border-radius: 0 !important; object-fit: contain;
 }
-#mpf .mpf-brand--logo .mpf-kp__img--ja { height: 44px !important; }
-#mpf .mpf-brand--logo .mpf-kp__img--zh { height: 46px !important; }
+#mpf .mpf-brand--logo .mpf-kp__img--ja { height: 30px !important; }
+#mpf .mpf-brand--logo .mpf-kp__img--zh { height: 31px !important; }
 #mpf .mpf-brand--logo .mpf-brandtx { display: none !important; }
 
-/* 2026-12-23 — 상단 3탭: 둥근 pill 테두리 제거 → 꽉 찬 직각 바 (탭 사이 직선 구분선)
-   활성 #10368B + #FFFFFF, 비활성 #EBF0F9 + #10368B. position/스크롤 동작은 원본 그대로. */
-#mpf .kptabs {
-  padding: 0 !important;
-  background: #FFFFFF !important;
-  border-bottom: 1px solid #10368B !important;
-}
-#mpf .kptabs__track {
-  display: flex !important;
-  width: 100% !important; max-width: none !important;
-  gap: 0 !important; padding: 0 !important;
-  border: 0 !important; border-radius: 0 !important;
-  background: #EBF0F9 !important;
-  box-shadow: none !important;
-}
-#mpf .kptab {
-  flex: 1 1 0 !important; max-width: none !important; width: auto !important;
-  display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important;
-  font-weight: 800 !important; font-size: 15px !important; letter-spacing: -.01em !important;
-  min-height: 46px !important; padding: 12px 8px !important;
-  border: 0 !important; border-right: 1px solid #10368B !important;
-  border-radius: 0 !important; box-shadow: none !important; filter: none !important;
-  background: #EBF0F9 !important; color: #10368B !important;
-}
-#mpf .kptab:last-child { border-right: 0 !important; }
-#mpf .kptab--on,
-#mpf .kptab[aria-current="page"],
-#mpf .kptab.kptab--on {
-  background: #10368B !important; color: #FFFFFF !important;
-  border-color: #10368B !important;
+#mpf .mpf-right {
+  display: flex !important; align-items: center !important; justify-content: flex-end !important;
+  gap: 8px !important; margin-left: auto !important; min-width: 0 !important; flex-wrap: nowrap !important;
 }
 
+/* desktop inline language links (≤980px hidden → compact .mpf-langm dropdown) */
+#mpf .mpf-lang {
+  display: flex !important; align-items: center !important; gap: 2px !important;
+  flex: 0 1 auto !important; flex-wrap: nowrap !important; position: relative;
+}
+#mpf .mpf-lang__a {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  height: 30px !important; padding: 0 7px !important; border: 1px solid transparent !important;
+  border-radius: 8px !important; color: #10368B !important; font-size: 13px !important;
+  font-weight: 500 !important; line-height: 1 !important; white-space: nowrap !important;
+  text-decoration: none !important; background: transparent !important;
+}
+#mpf .mpf-lang__a.is-on { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+#mpf .mpf-lang__more {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  height: 30px !important; padding: 0 8px !important; border-radius: 8px !important;
+  border: 1px solid #10368B !important; background: #FFFFFF !important; color: #10368B !important;
+  font-family: inherit; font-size: 13px !important; font-weight: 500 !important;
+  line-height: 1 !important; white-space: nowrap; cursor: pointer;
+}
+#mpf .mpf-lang__menu { border: 1.5px solid #10368B; border-radius: 12px; background: #FFFFFF; }
+#mpf .mpf-lang__menu a { color: #10368B !important; font-size: 14px !important; font-weight: 500; }
+#mpf .mpf-lang__menu a.is-on { background: #10368B !important; color: #FFFFFF !important; }
+
+/* mobile compact language dropdown (shown ≤980px) */
+#mpf .mpf-langm { display: none; position: relative; }
+#mpf .mpf-langm__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  height: 30px; padding: 0 6px; border-radius: 999px; border: 1px solid #10368B;
+  background: #FFFFFF; color: #10368B; font-family: inherit; font-size: 12px;
+  font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+#mpf .mpf-langm__menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 2147483000;
+  min-width: 150px; padding: 5px; border-radius: 12px; background: #FFFFFF;
+  border: 1.5px solid #10368B; box-shadow: 0 10px 28px -8px rgba(16, 54, 139, .35);
+  display: flex; flex-direction: column; gap: 2px;
+}
+#mpf .mpf-langm__menu[hidden] { display: none !important; }
+#mpf .mpf-langm__menu a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 8px; color: #10368B !important;
+  font-size: 14.5px; font-weight: 500; line-height: 1.1; text-decoration: none;
+}
+#mpf .mpf-langm__menu a.is-on, #mpf .mpf-langm__menu a[aria-current="true"] { background: #10368B !important; color: #FFFFFF !important; }
+
+/* util buttons (ticket · login/signup · start) — right side of the same row */
+#mpf .mpf-util {
+  display: flex !important; align-items: center !important; justify-content: flex-end !important;
+  gap: 4px !important; flex-wrap: nowrap !important; width: auto !important;
+  padding: 0 !important; margin: 0 !important; background: transparent !important;
+  border: 0 !important; overflow: visible !important;
+}
 #mpf .mpf-ubtn {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important;
-  font-weight: 700 !important; font-size: 14px !important;
-  padding: 7px 12px !important; min-height: 34px;
+  text-align: center !important; line-height: 1.1 !important; white-space: nowrap;
+  font-weight: 500 !important; font-size: 14px !important;
+  padding: 0 10px !important; height: 32px !important; min-height: 32px;
   background: #FFFFFF !important; color: #10368B !important;
   border: 1px solid #10368B !important; border-radius: 999px !important;
-  box-shadow: none !important;
+  box-shadow: none !important; flex: 0 0 auto;
 }
 #mpf .mpf-ubtn--signup { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 #mpf .mpf-ubtn--start  { background: #FFFFFF !important; color: #10368B !important; border-color: #10368B !important; }
 #mpf .mpf-ubtn--ticket,
 #mpf .mpf-ubtn--ticket.is-vip {
   background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important;
-  font-weight: 800 !important;
 }
-#mpf .mpf-lang__a.is-on { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
-#mpf .mpf-lang__more { color: #10368B !important; border: 1px solid #10368B !important; font-weight: 700 !important; }
+#mpf .mpf-lbl-f { display: inline !important; }
+#mpf .mpf-lbl-s { display: none !important; }
 
-/* ───────────────────────── 2. ticket badge (orange pill, white bold) ───────────────────────── */
+/* ── Row 2 — top 3 tabs: full-width NAVY bar + 3 rounded buttons, ONLY these are 700 ── */
+#mpf .kptabs {
+  display: flex !important; justify-content: center !important; width: 100% !important;
+  padding: 6px 8px !important; background: #10368B !important;
+  border-bottom: 1px solid #10368B !important;
+}
+#mpf .kptabs__track {
+  display: flex !important; align-items: stretch !important;
+  width: 100% !important; max-width: none !important; gap: 6px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: transparent !important;
+  box-shadow: none !important;
+}
+#mpf .kptab {
+  flex: 1 1 0 !important; max-width: none !important; width: auto !important; min-width: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  gap: 4px; text-align: center !important; line-height: 1.15 !important;
+  font-weight: 700 !important; font-size: 16.5px !important; letter-spacing: -.01em !important;
+  min-height: 44px !important; padding: 8px 10px !important; margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, .30) !important; border-radius: 11px !important;
+  background: rgba(255, 255, 255, .10) !important; color: #FFFFFF !important;
+  box-shadow: none !important; filter: none !important;
+}
+#mpf .kptab:hover { background: rgba(255, 255, 255, .18) !important; }
+#mpf .kptab--on,
+#mpf .kptab[aria-current="page"],
+#mpf .kptab.kptab--on {
+  background: #FFFFFF !important; color: #10368B !important; border-color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18) !important;
+}
+
+/* ───────────────────────── 2. ticket badge (orange pill, white) ───────────────────────── */
 html body .ktl-badge,
 html body .ktl-badge:not(.is-vip),
 html body .ktl-badge.is-vip {
-  background: #EE990B !important; color: #FFFFFF !important;
-  font-weight: 800 !important; border-color: #EE990B !important;
-  box-shadow: 0 2px 8px rgba(238,153,11,.35) !important;
+  background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important;
+  border-color: #EE990B !important; box-shadow: 0 2px 8px rgba(238, 153, 11, .35) !important;
 }
 html body .ktl-badge .ktl-ico { color: #FFFFFF !important; }
 
@@ -105,60 +164,100 @@ html body .km-banner { background: #10368B !important; color: #FFFFFF !important
 html body .km-banner * { color: #FFFFFF !important; }
 html body .hero--slim { background: #FFFFFF !important; }
 html body .hero--slim .hero__title { color: #10368B !important; }
-/* play / fortune top hero → deep navy band with white bold text */
+/* play / fortune top hero → deep navy band with white text */
 html body > header.hero { background: #10368B !important; color: #FFFFFF !important; }
 html body > header.hero h1, html body > header.hero .hero__sub { color: #FFFFFF !important; }
 html body > header.hero .hero__sub { color: #D6E0F5 !important; }
-html body > header.hero .hero__chip { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.35) !important; color: #FFFFFF !important; }
+html body > header.hero .hero__chip { background: rgba(255, 255, 255, .14) !important; border-color: rgba(255, 255, 255, .35) !important; color: #FFFFFF !important; font-weight: 500 !important; }
 html body .hero__benefit { color: #10368B !important; }
 html body .hero__lede { color: #334155 !important; }
+
+/* ② MISSION — email sign-up form → vibrant orange banner */
 html body .km-hero-form {
-  background: #FFF8EE !important;
-  border: 1px solid #10368B !important; border-radius: 14px !important;
+  background: #EA580C !important; background-image: none !important;
+  border: 1px solid #C2410C !important; border-radius: 14px !important;
+  color: #FFFFFF !important; box-shadow: none !important;
 }
-html body .kmhf__input { background: #FFFFFF !important; border: 1px solid #10368B !important; color: #0F172A !important; }
-html body .kmhf__btn,
+html body .km-hero-form .kmhf__label,
+html body #km-hero-form .kmhf__label {
+  color: #FFFFFF !important; font-size: 15.5px !important; font-weight: 500 !important;
+}
+html body .km-hero-form .kmhf__input,
+html body #km-hero-form .kmhf__input {
+  background: #FFFFFF !important; border: 1px solid #FFFFFF !important; color: #1F2937 !important;
+  border-radius: 10px !important; font-size: 15px !important;
+}
+html body .km-hero-form .kmhf__btn,
 html body #km-hero-form .kmhf__btn {
-  background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
-  font-weight: 800 !important; display: inline-flex !important;
+  background: #FFFFFF !important; color: #C2410C !important; border: 1px solid #FFFFFF !important;
+  font-weight: 500 !important; font-size: 15px !important; border-radius: 10px !important;
+  padding: 8px 12px !important; display: inline-flex !important;
   align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important;
+  text-align: center !important; line-height: 1.15 !important; white-space: nowrap;
 }
-html body .kmhf__note { background: #10368B !important; color: #FFFFFF !important; border-radius: 10px !important; }
-html body .kmhf__note * { color: #FFFFFF !important; }
+html body .km-hero-form .kmhf__note,
+html body #km-hero-form .kmhf__note {
+  background: transparent !important; color: #FFE8D6 !important; border-radius: 0 !important;
+  font-size: 12.5px !important; font-weight: 400 !important; padding: 0 !important;
+}
+html body .km-hero-form .kmhf__note *,
+html body #km-hero-form .kmhf__note * { color: #FFFFFF !important; font-weight: 500 !important; }
 html body .kmhf__label, html body .km-banner { letter-spacing: -.01em; }
 
-/* top3 flagship band → deep navy band with white bold text */
-html body .top3 {
-  background: #10368B !important; color: #FFFFFF !important;
-}
+/* top3 flagship band → deep navy band with white text */
+html body .top3 { background: #10368B !important; color: #FFFFFF !important; }
 html body .top3__h { color: #FFFFFF !important; }
 html body .top3__h small { color: #D6E0F5 !important; }
 html body .top3 .pcard {
   background: #0C2B70 !important; border: 1px solid #FFFFFF33 !important; color: #FFFFFF !important;
 }
 html body .top3 .pcard__t, html body .top3 .pcard__s, html body .top3 .pcard__p { color: #FFFFFF !important; }
-html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; }
+html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
 html body .top3 .card__btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
 html body .top3 .card__btn--buy { background: #FFFFFF !important; color: #10368B !important; border-color: #FFFFFF !important; }
 
-/* category boxes (store hub) */
+/* ── store category sections: NO nested boxes — navy category bar spans 100% edge-to-edge ── */
+html body .catshow { gap: 18px !important; }
 html body .catshow__sec {
   background: #FFF8EE !important;
   border: 1px solid #10368B !important;
   border-radius: 14px !important;
-  padding: 14px 14px 12px !important;
+  padding: 0 0 12px !important;
   margin: 14px 0 !important;
+  overflow: hidden !important;
 }
+html body .catshow__head {
+  display: flex !important; align-items: baseline !important; justify-content: space-between !important;
+  flex-wrap: wrap !important; gap: 2px 10px !important;
+  width: 100% !important; margin: 0 !important; padding: 11px 14px !important;
+  background: #10368B !important; color: #FFFFFF !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html body .catshow__head .catshow__title,
+html body .catshow__title {
+  margin: 0 !important; color: #FFFFFF !important;
+  font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: -.01em !important;
+}
+html body .catshow__head .catshow__title em,
+html body .catshow__title em {
+  font-style: normal !important; color: #D6E0F5 !important;
+  font-size: .72em !important; font-weight: 500 !important; margin-left: 6px; vertical-align: middle;
+}
+html body .catshow__head .catshow__note { margin: 0 !important; color: #D6E0F5 !important; font-size: 13.5px !important; font-weight: 400 !important; }
+html body .catshow__grid { padding: 12px 12px 0 !important; gap: 10px !important; }
 html body .catshow__more {
+  width: auto !important; margin: 12px 12px 0 !important;
   background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
-  display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
-  border-radius: 999px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+  text-align: center !important; line-height: 1.15 !important; font-weight: 500 !important;
+  font-size: 15px !important; padding: 10px 12px !important; border-radius: 10px !important;
 }
+html body .catshow__more span { font-size: 13.5px !important; font-weight: 400 !important; opacity: .9 !important; }
+
+/* collapsed keyword guide blocks (inside details.gdet) — keep box plainly */
 html body .gblock {
   background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important;
-  padding: 14px !important; margin: 12px 0 !important;
+  padding: 12px 14px !important; margin: 12px 0 !important;
 }
 
 /* cards on store hub */
@@ -171,43 +270,48 @@ html body .card {
 html body .card:hover { border-color: #10368B !important; box-shadow: none !important; }
 html body .card__title { color: #10368B !important; }
 html body .card__cat { color: #4B5563 !important; }
-html body .badge-launch { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .card__adflag { background: #334155 !important; color: #FFFFFF !important; border: 1px solid #334155 !important; }
-html body .badge-free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .card__btn--free {
-  background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important;
-}
-html body .card__btn--buy {
-  background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
-}
+html body .badge-launch { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; font-weight: 500 !important; }
+html body .card__adflag { background: #334155 !important; color: #FFFFFF !important; border: 1px solid #334155 !important; font-weight: 400 !important; }
+html body .badge-free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; font-weight: 500 !important; }
+html body .card__btn--free { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
+html body .card__btn--buy { background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important; }
 html body .card .card__btn .cb__t,
 html body .pcard__actions .card__btn .cb__t {
-  font-size: 14px !important; font-weight: 800 !important; line-height: 1.1 !important;
+  font-size: 14.5px !important; font-weight: 500 !important; line-height: 1.15 !important;
 }
-html body .card__btn .cb__s { font-size: 11px !important; line-height: 1.15 !important; }
+html body .card__btn .cb__s { font-size: 11px !important; line-height: 1.15 !important; font-weight: 400 !important; }
 html body .card__btn, html body .pcard__actions .card__btn {
   display: flex !important; flex-direction: column !important;
   align-items: center !important; justify-content: center !important;
   text-align: center !important; line-height: 1.1 !important;
+  padding: 6px 6px !important; border-radius: 9px !important;
 }
 
-/* store: catnav chips / comic genre chips / misc buttons */
+/* store: catnav chips / comic genre chips / misc buttons — normal weight, larger, tighter padding */
 html body .mtab,
 html body #maintabs .mtab,
 html body .cgenre,
 html body .hubcat,
 html body .hubcats__toggle,
+html body .mtabs__toggle,
 html body .hubsort,
 html body .hcat__more,
 html body .chips a, html body .chip,
 html body .kwchip {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important;
-  font-weight: 700 !important;
+  text-align: center !important; line-height: 1.15 !important;
+  font-weight: 500 !important;
   border: 1px solid #10368B !important;
   background: #FFFFFF !important; color: #10368B !important;
-  border-radius: 999px !important;
+  border-radius: 999px !important; box-shadow: none !important;
 }
+html body #maintabs .mtab { font-size: 14.5px !important; padding: 7px 11px !important; gap: 5px !important; }
+html body .cgenre { font-size: 14px !important; padding: 6px 11px !important; }
+html body .hubcat { font-size: 16px !important; padding: 7px 12px !important; }
+html body .hubcats__toggle, html body .mtabs__toggle { font-size: 14px !important; padding: 7px 11px !important; min-height: 0 !important; height: auto !important; }
+html body .hubsort { font-size: 15px !important; padding: 6px 11px !important; }
+html body .hcat__more { font-size: 14.5px !important; padding: 6px 10px !important; min-height: 0 !important; }
+html body .kwchip { font-size: 13px !important; padding: 4px 9px !important; font-weight: 400 !important; }
 html body #maintabs .mtab[aria-selected="true"],
 html body .mtab[aria-selected="true"],
 html body .mtab.is-on,
@@ -220,65 +324,128 @@ html body .hubcat.is-on b,
 html body .hubsort.is-on {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
 }
+html body .mtabs__toggle[aria-expanded="true"],
+html body .hubcats__toggle[aria-expanded="true"] { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 /* 2026-12-23 P0 — 모바일 1줄 분류 바 접힘: 숨김 칩(.mtab--off)이 바로 위 ID 선택자 !important 규칙에 밀려
    모두 한 줄에 늘어서면서 '더보기' 토글이 화면 오른쪽 밖으로 밀려 사라지던 버그.
    ID + 클래스 2개로 우선순위를 올려 확실히 숨긴다(펼치면 catnav.js 가 mtab--off 를 떼므로 그대로 보인다). */
 html body #maintabs .mtab.mtab--off { display: none !important; }
-html body .hubcats__toggle[aria-expanded="true"] { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 html body .kwrow { background: transparent !important; }
-html body .kwchip { font-size: 12.5px !important; padding: 5px 10px !important; }
 
-/* store: top5 / bundles / passes / share end / fortune cross link */
+/* ② MISSION — friend invite block → vibrant orange banner (was cream/navy) */
+html body .km-share-end {
+  background: #EA580C !important; background-image: none !important;
+  border: 1px solid #C2410C !important; border-radius: 14px !important;
+  color: #FFFFFF !important; padding: 14px !important; box-shadow: none !important;
+}
+html body .km-share-end .km-share-end__t { color: #FFFFFF !important; font-size: 17px !important; font-weight: 500 !important; line-height: 1.35 !important; }
+html body .km-share-end * { color: #FFFFFF !important; }
+html body .km-share-end .km-copybig {
+  background: #FFFFFF !important; color: #C2410C !important; border: 1px solid #FFFFFF !important;
+  border-radius: 10px !important; font-size: 16px !important; font-weight: 500 !important;
+  padding: 10px 12px !important; min-height: 0 !important; display: flex !important;
+  align-items: center !important; justify-content: center !important; gap: 6px !important; line-height: 1.2 !important;
+}
+html body .km-share-end .km-copybig * { color: #C2410C !important; }
+html body .km-share-end .km-ref-abuse,
+html body .km-share-end p.km-ref-abuse {
+  background: rgba(255, 255, 255, .16) !important; border: 1px solid rgba(255, 255, 255, .35) !important;
+  color: #FFFFFF !important; border-radius: 8px !important; padding: 6px 9px !important;
+  font-size: 13px !important; font-weight: 400 !important; line-height: 1.5 !important;
+}
+html body .km-share-end input, html body .km-share-end select {
+  background: #FFFFFF !important; color: #1F2937 !important; border: 1px solid #FFFFFF !important; border-radius: 8px !important;
+}
+html body .km-share-end .km-ginv { background: transparent !important; }
+
+/* store: top5 / bundles / passes / cross-service link */
 html body .top5 { background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important; }
 html body .bundles, html body .subs { background: #FFFFFF !important; }
 html body .fc-store-sec {
   background: #EEF3FB !important; border: 1px solid #10368B !important; border-radius: 14px !important;
 }
-html body .km-share-end {
-  background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important;
-}
-html body .km-share-end .km-copybig { color: #10368B !important; }
 html body .btn--primary { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
-html body .btn--free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .btn--free { background: #EA580C !important; color: #FFFFFF !important; border-color: #EA580C !important; }
 html body .btn--ghost { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
 html body .btn {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+  text-align: center !important; line-height: 1.2 !important; font-weight: 500 !important;
+  font-size: 14.5px !important; padding: 8px 14px !important; border-radius: 10px !important;
 }
+html body .btn--sm { font-size: 14px !important; padding: 7px 11px !important; }
 
 /* ───────────────────────── 4. play hub (gameok / play/*) ───────────────────────── */
+/* section boxes: full-bleed navy title bar, children padded inside (no nested box) */
 html body main#hub .sec,
+html body main#hub .freemap {
+  background: #FFF8EE !important;
+  border: 1px solid #10368B !important;
+  border-radius: 14px !important;
+  padding: 0 0 12px !important;
+  margin: 14px 0 !important;
+  overflow: hidden !important;
+}
 html body main#hub .why,
-html body main#hub .freemap,
 html body main#hub .adfree,
 html body main#hub .dailysec {
   background: #FFF8EE !important;
   border: 1px solid #10368B !important;
   border-radius: 14px !important;
-  padding: 14px !important;
+  padding: 12px 14px !important;
   margin: 14px 0 !important;
 }
-html body main#hub .hcat {
-  background: #FFFFFF !important;
-  border: 1px solid #10368B !important;
-  border-radius: 14px !important;
-  padding: 12px !important;
-  margin: 12px 0 !important;
+html body main#hub .sec > h2,
+html body main#hub .freemap__title {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  width: 100% !important; margin: 0 !important; padding: 11px 14px !important;
+  background: #10368B !important; color: #FFFFFF !important;
+  border: 0 !important; border-radius: 0 !important;
+  font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important;
+  letter-spacing: -.01em !important; box-shadow: none !important;
 }
+html body main#hub .sec > *:not(h2):not(.hubgroups) { margin-left: 12px !important; margin-right: 12px !important; }
+html body main#hub .freemap > *:not(.freemap__title) { margin-left: 12px !important; margin-right: 12px !important; }
+html body main#hub .sec > .sec__lead { margin-top: 8px !important; margin-bottom: 0 !important; font-size: 15px !important; font-weight: 400 !important; }
+html body main#hub .hubgroups { margin: 0 !important; padding: 0 !important; }
+/* category blocks inside a section: flat (no inner white box) + full-width navy category bar */
+html body main#hub .hcat {
+  background: transparent !important;
+  border: 0 !important; border-radius: 0 !important;
+  padding: 0 !important; margin: 10px 0 0 !important;
+  box-shadow: none !important;
+}
+html body main#hub .hcat + .hcat { border-top: 1px solid #10368B !important; padding-top: 0 !important; }
+html body main#hub .hcat__head {
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important;
+  width: 100% !important; margin: 0 !important; padding: 10px 14px !important;
+  background: #10368B !important; color: #FFFFFF !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html body main#hub .hcat__head .hcat__title { color: #FFFFFF !important; font-size: 18px !important; font-weight: 600 !important; }
+html body main#hub .hcat__head .hcat__count { color: #D6E0F5 !important; font-size: 13.5px !important; font-weight: 400 !important; }
+html body main#hub .hcat__head .hcat__more {
+  background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important;
+  font-weight: 500 !important; font-size: 14px !important; padding: 5px 10px !important; border-radius: 999px !important;
+}
+html body main#hub .hcat > *:not(.hcat__head) { margin-left: 12px !important; margin-right: 12px !important; }
+html body main#hub .hcat__grid { margin-top: 10px !important; gap: 8px !important; }
+html body main#hub .hcat > .fortune-slim { margin-top: 8px !important; }
+
 html body .vipbanner, html body .vipbanner__row { background: #FFFFFF !important; }
 html body .vipstrip, html body .vipstrip.is-vip { background: #10368B !important; color: #FFFFFF !important; }
 html body .vipstrip .btn--vip { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .vipbanner__big { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .vipbanner__big { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; font-weight: 500 !important; }
 html body .nyangbar { background: #EE990B !important; color: #FFFFFF !important; }
 html body .topnav { background: #FFFFFF !important; border-bottom: 1px solid #10368B !important; }
-html body .topnav a { color: #10368B !important; font-weight: 700 !important; }
+html body .topnav a { color: #10368B !important; font-weight: 500 !important; font-size: 14px !important; }
 html body .aistrip {
   background: #FFF8EE !important; border: 1px solid #10368B !important; border-radius: 14px !important;
 }
 html body .aistrip__btn {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+  text-align: center !important; line-height: 1.15 !important; font-weight: 500 !important;
+  font-size: 15px !important; padding: 6px 11px !important; border-radius: 9px !important;
 }
 /* cross-service cards (brain / benefit / tarot / fortune-slim / recbar / freemap links) */
 html body .xstrip .xcard,
@@ -295,10 +462,13 @@ html body .gd-link--lib {
   border: 1px solid #10368B !important;
   border-radius: 14px !important;
 }
-html body .xcard .xcard__go, html body .fortune-slim__go, html body .recbar__learn {
+html body .xcard .xcard__go, html body .fortune-slim__go, html body .recbar__learn, html body .recbar__play, html body .recbar__rotate {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+  font-weight: 500 !important; font-size: 14px !important; padding: 6px 11px !important; border-radius: 9px !important;
 }
-/* ── zone ③ ads / promos / affiliate → STRONG dark slate (#334155) frame + crisp #FFFFFF labels ── */
+html body .recbar__play { background: #FFFFFF !important; color: #10368B !important; }
+
+/* ───────────────────────── 5. zone ③ — ads / affiliate → SLATE #334155 (all services) ───────────────────────── */
 html body .ad-slot,
 html body .adbox,
 html body [data-mz-ad],
@@ -310,10 +480,14 @@ html body .affbox,
 html body .mz-affwrap,
 html body .recbar__card .ad,
 html body .sh-ad,
-html body .mz-pickle,
-html body .mz-invitebar,
-html body .mz-aff {
+html body .cm-ad,
+html body .mz-aff,
+html body [data-mz-aff],
+html body .mz-partner,
+html body [data-mz-partner],
+html body .mz-freead {
   background: #334155 !important;
+  background-image: none !important;
   border: 1px solid #1E293B !important;
   border-radius: 12px !important;
   color: #FFFFFF !important;
@@ -321,49 +495,43 @@ html body .mz-aff {
 html body .mz-ad__label,
 html body .adbox__label,
 html body .sh-ad__lbl,
+html body .adlbl,
 html body .ad-label,
 html body .ad-slot__label {
-  color: #FFFFFF !important; font-weight: 800 !important; opacity: 1 !important;
+  color: #FFFFFF !important; font-weight: 400 !important; opacity: 1 !important; font-size: 13px !important;
 }
 html body .adbox .adbox__label,
 html body .ad-label { background: #1E293B !important; color: #FFFFFF !important; border-color: #1E293B !important; }
 /* keep the AdSense ad well white behind the iframe → unobstructed, high-contrast creatives */
 html body ins.adsbygoogle { background: #FFFFFF !important; border-radius: 8px !important; }
-html body .adbox .ad-slot { background: transparent !important; }
+html body .adbox .ad-slot { background: transparent !important; border: 0 !important; }
 html body .adbox .adbox__ph { color: #FFFFFF !important; border-color: #94A3B8 !important; }
-/* text inside dark promo boxes */
-html body .mz-pickle__t,
-html body .mz-pickle__t .mz-pickle__l1,
-html body .mz-pickle__t .mz-pickle__l2,
-html body .mz-pickle__hint,
-html body .mz-invitebar__t,
-html body .mz-invitebar__t .mz-invitebar__l1,
-html body .mz-invitebar__t .mz-invitebar__l2,
-html body .mz-invitebar__hint { color: #FFFFFF !important; }
-html body .mz-pickle__cta,
-html body .mz-invitebar__cta,
-html body .mz-aff__cta {
-  background: #EE990B !important; color: #FFFFFF !important; border: 1px solid #EE990B !important;
+html body .ad-slot__body { background: transparent !important; }
+
+/* affiliate (mz-aff / affbox / sh-ad) text + CTAs on slate */
+html body .mz-aff__h { color: #FFFFFF !important; font-weight: 500 !important; font-size: 14px !important; }
+html body .mz-aff .mz-aff__badge { background: #FFFFFF !important; color: #1E293B !important; border-color: #FFFFFF !important; font-weight: 500 !important; }
+html body .mz-aff a.mz-aff__cta,
+html body .mz-aff .mz-aff__cta {
+  background: #FFFFFF !important; color: #1E293B !important; border: 1px solid #FFFFFF !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+  text-align: center !important; line-height: 1.2 !important; font-weight: 500 !important;
+  font-size: 13px !important; padding: 4px 8px !important; border-radius: 8px !important;
 }
-html body .mz-pickle button.mz-pickle__more,
-html body .mz-invitebar__ai a {
-  background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.55) !important; color: #FFFFFF !important;
-}
-html body .mz-aff .mz-aff__h { color: #FFFFFF !important; }
-html body .mz-aff .mz-aff__badge { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
-html body .mz-aff a.mz-aff__cta { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important; }
-html body .mz-aff a.mz-aff__cta:visited { color: #10368B !important; }
-html body .mz-aff .mz-aff__note { color: #CBD5E1 !important; }
+html body .mz-aff a.mz-aff__cta:visited { color: #1E293B !important; }
+html body .mz-aff .mz-aff__note { color: #CBD5E1 !important; font-weight: 400 !important; font-size: 11px !important; }
+html body .affbox * { color: #FFFFFF !important; }
+html body .affbox .affbox__tag { color: #FFFFFF !important; font-weight: 500 !important; font-size: 13.5px !important; }
+html body .affbox a em { color: #FFFFFF !important; font-style: normal !important; font-weight: 500 !important; }
+html body .affbox small { color: #CBD5E1 !important; font-size: 12px !important; }
 
 /* play game cards */
 html body .gcard {
   background: #FFFFFF !important; border: 1px solid #10368B !important; border-radius: 12px !important;
 }
-html body .gcard__free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
+html body .gcard__free { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; font-weight: 500 !important; }
 
-/* ───────────────────────── 5. shop / community / fortune / tarot / benefit / brain ───────────────────────── */
+/* ───────────────────────── 5a. shop / community / fortune / tarot / benefit / brain ───────────────────────── */
 html body .sh-top, html body .cm-top { background: #FFFFFF !important; border-bottom: 1px solid #10368B !important; }
 html body .sh-catblock, html body .sh-trust__card, html body .sh-foryou,
 html body .cm-post, html body .cm-card, html body .cm-hero, html body .cm-sec {
@@ -375,7 +543,8 @@ html body .cm-hero { background: #10368B !important; color: #FFFFFF !important; 
 html body .cm-hero__h1, html body .cm-hero p { color: #FFFFFF !important; }
 html body .sh-pill, html body .sh-quick__chip, html body .cm-gchip, html body .cm-tab, html body .sh-qlink {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important; font-weight: 700 !important;
+  text-align: center !important; line-height: 1.15 !important; font-weight: 500 !important;
+  font-size: 14px !important; padding: 6px 11px !important;
   background: #FFFFFF !important; color: #10368B !important;
   border: 1px solid #10368B !important; border-radius: 999px !important;
 }
@@ -386,14 +555,14 @@ html body .cm-btn, html body .sh-search__btn, html body .sh-pick__cta, html body
 html body .cm-btn--sm, html body .sh-sec__more, html body .sh-catblock__head a, html body .sh-foryou__chip {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  text-align: center !important; line-height: 1.1 !important; font-weight: 800 !important;
+  text-align: center !important; line-height: 1.15 !important; font-weight: 500 !important;
+  font-size: 14px !important; padding: 7px 11px !important; border-radius: 999px !important;
 }
 
 /* ───────────────────────── 6. footer / small bits ───────────────────────── */
 html body .footer, html body .site-foot, html body .sh-foot, html body .cm-foot {
   background: #FFFFFF !important; border-top: 1px solid #10368B !important;
 }
-/* store footer text on white (was cream-on-dark) */
 html body .footer h3 { color: #10368B !important; }
 html body .footer p, html body .footer li { color: #334155 !important; }
 html body .footer a { color: #10368B !important; }
@@ -403,28 +572,9 @@ html body #toTop, html body .mz-top {
   background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important;
 }
 
-/* 2026-12-23 — 모바일(≤600px): KOREN ART 워드마크를 크게 읽히도록 로고 줄 + 언어 줄 2줄 배치 (390px 가로 넘침 0)
-   global 32px · ja 42px · zh 44px */
-@media (max-width: 600px) {
-  #mpf .mpf-row1 { flex-wrap: wrap !important; row-gap: 4px !important; padding: 6px 8px !important; }
-  #mpf .mpf-brand { flex: 0 0 auto !important; }
-  #mpf .mpf-lang { margin-left: auto !important; }
-  #mpf .mpf-brand--logo .mpf-kp__img { height: 32px !important; max-width: none !important; }
-  #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 42px !important; }
-  #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 44px !important; }
-}
-@media (max-width: 460px) {
-  #mpf .mpf-kptab, #mpf .kptab { font-size: 14px !important; padding: 12px 6px !important; }
-  #mpf .mpf-ubtn { font-size: 13px !important; padding: 6px 10px !important; }
-}
-
 /* ───────────────────────── 6b. category / section heading bars — solid navy + white (all services) ───────────────────────── */
-html body .catshow__head,
 html body .cathead,
 html body .sectionhead > h2,
-html body main#hub .hcat__head,
-html body main#hub .sec > h2,
-html body main#hub .freemap__title,
 html body .sh-sec__h,
 html body .sh-catblock__head h3,
 html body .cm-h2,
@@ -438,14 +588,13 @@ html body .form-card > h2 {
   border: 0 !important;
   border-radius: 10px !important;
   padding: 10px 14px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
   line-height: 1.35 !important;
   box-shadow: none !important;
 }
-html body .catshow__head > *,
 html body .cathead *,
 html body .sectionhead > h2 *,
-html body main#hub .hcat__head *,
 html body main#hub .sec > h2 *,
 html body main#hub .freemap__title *,
 html body .sh-sec__h *,
@@ -457,10 +606,6 @@ html body .how-title *,
 html body .step-title *,
 html body .form-card > h2 * { color: #FFFFFF !important; }
 /* things inside a navy heading bar must invert (buttons / pills / dots) */
-html body main#hub .hcat__head .hcat__more {
-  background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important;
-  font-weight: 800 !important;
-}
 html body main#hub .sec > h2 .dot { background: #FFFFFF !important; }
 html body .sh-catblock__head .sh-sec__more { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
 /* store hub: long keyword-list headings inside the collapsed '카테고리 소개' details stay plain navy text (no bar) */
@@ -485,27 +630,27 @@ html body.sh .sh-lang summary { color: #10368B !important; border: 1px solid #10
 html body.sh .sh-lang__menu { border: 1px solid #10368B !important; }
 html body.sh .sh-lang__menu a[aria-current="page"] { background: #10368B !important; color: #FFFFFF !important; }
 html body.sh .sh-lang__menu a:hover { background: #EEF3FB !important; }
-/* hero → deep navy band with white bold text (same as play / fortune / community hero) */
+/* hero → deep navy band with white text (same as play / fortune / community hero) */
 html body.sh .sh-hero { background: #10368B !important; color: #FFFFFF !important; }
-html body.sh .sh-hero__kicker { background: #EE990B !important; border: 1px solid #EE990B !important; color: #FFFFFF !important; }
+html body.sh .sh-hero__kicker { background: #EE990B !important; border: 1px solid #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
 html body.sh .sh-hero__h1 { color: #FFFFFF !important; }
 html body.sh .sh-hero__sub { color: #D6E0F5 !important; }
-html body.sh .sh-hero__chips li { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.38) !important; color: #FFFFFF !important; }
+html body.sh .sh-hero__chips li { background: rgba(255, 255, 255, .14) !important; border: 1px solid rgba(255, 255, 255, .38) !important; color: #FFFFFF !important; font-weight: 500 !important; }
 html body.sh .sh-search { background: #FFFFFF !important; border: 1px solid #10368B !important; box-shadow: none !important; }
-html body.sh .sh-search__lbl { color: #10368B !important; font-weight: 800 !important; }
+html body.sh .sh-search__lbl { color: #10368B !important; font-weight: 500 !important; font-size: 14px !important; }
 html body.sh .sh-search__in { background: #FFFFFF !important; border: 1px solid #10368B !important; color: #0F172A !important; }
 html body.sh .sh-search__btn { background: #10368B !important; color: #FFFFFF !important; border: 1px solid #10368B !important; box-shadow: none !important; }
 html body.sh .sh-search__note { color: #D6E0F5 !important; }
 html body.sh .sh-quick__lbl { color: #D6E0F5 !important; }
 html body.sh .sh-quick__chip { background: #FFFFFF !important; border: 1px solid #FFFFFF !important; color: #10368B !important; }
 html body.sh .sh-qlink { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #FFFFFF !important; box-shadow: none !important; }
-/* affiliate disclosure bar */
-html body.sh .sh-disc { background: #FFF8EE !important; border-top: 1px solid #10368B !important; border-bottom: 1px solid #10368B !important; }
-html body.sh .sh-disc__tag { background: #EE990B !important; color: #FFFFFF !important; }
+/* affiliate disclosure bar → slate (affiliate family) */
+html body.sh .sh-disc { background: #334155 !important; border-top: 1px solid #1E293B !important; border-bottom: 1px solid #1E293B !important; }
+html body.sh .sh-disc__tag { background: #FFFFFF !important; color: #1E293B !important; font-weight: 500 !important; }
 html body.sh .sh-disc__txt,
 html body.sh.lang-ko .sh-disc__txt,
-html body.sh.lang-zh .sh-disc__txt { color: #1F2937 !important; }
-html body.sh .sh-disc__pending { color: #10368B !important; }
+html body.sh.lang-zh .sh-disc__txt { color: #FFFFFF !important; }
+html body.sh .sh-disc__pending { color: #FFFFFF !important; }
 /* personalized strip */
 html body.sh .sh-foryou__badge { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
 html body.sh .sh-foryou[data-state="personalized"] .sh-foryou__badge { background: #EE990B !important; color: #FFFFFF !important; border-color: #EE990B !important; }
@@ -523,21 +668,21 @@ html body.sh .sh-pick__ico { background: #EEF3FB !important; }
 html body.sh .sh-pick__title { color: #10368B !important; }
 html body.sh .sh-pick__desc { color: #4B5563 !important; }
 html body.sh .sh-pick__badge { background: #EEF3FB !important; color: #10368B !important; }
-html body.sh .sh-pick__for { background: #EE990B !important; color: #FFFFFF !important; }
+html body.sh .sh-pick__for { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; }
 html body.sh .sh-pick__cta {
   flex: 0 0 auto !important; padding: 6px 10px !important; border-radius: 999px !important;
-  min-height: 30px; font-size: 11.5px !important; font-weight: 800 !important; line-height: 1.1 !important;
+  min-height: 30px; font-size: 13.5px !important; font-weight: 500 !important; line-height: 1.2 !important;
   white-space: nowrap !important; background: #10368B !important; color: #FFFFFF !important;
   display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important;
 }
 html body.sh .sh-trust__t { color: #10368B !important; }
 html body.sh .sh-trust__d { color: #4B5563 !important; }
-/* footer → white with navy links (was dark #141922) */
+/* footer → white with navy links */
 html body.sh .sh-foot { background: #FFFFFF !important; color: #0F172A !important; border-top: 1px solid #10368B !important; }
-html body.sh .sh-foot__disc { background: #FFF8EE !important; border: 1px solid #10368B !important; color: #1F2937 !important; }
-html body.sh .sh-foot__disc strong { color: #10368B !important; }
-html body.sh .sh-foot__disc span { color: #334155 !important; }
-html body.sh .sh-foot__pending { color: #10368B !important; }
+html body.sh .sh-foot__disc { background: #334155 !important; border: 1px solid #1E293B !important; color: #FFFFFF !important; }
+html body.sh .sh-foot__disc strong { color: #FFFFFF !important; }
+html body.sh .sh-foot__disc span { color: #CBD5E1 !important; }
+html body.sh .sh-foot__pending { color: #FFFFFF !important; }
 html body.sh .sh-foot__links a { color: #10368B !important; }
 html body.sh .sh-foot__copy, html body.sh .sh-foot__note { color: #4B5563 !important; }
 
@@ -556,14 +701,14 @@ html body .pdone__body .section > h3 {
   border: 0 !important;
   border-radius: 10px !important;
   font-size: 17px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   line-height: 1.35 !important;
   letter-spacing: -.01em !important;
 }
 html body .pdone__body .section > h3 i {
   width: 26px !important; height: 26px !important;
   background: #EE990B !important; color: #FFFFFF !important;
-  font-size: 12.5px !important; font-weight: 800 !important;
+  font-size: 12.5px !important; font-weight: 500 !important;
 }
 html body .pdone__body .section p {
   margin: 0 0 1em !important;
@@ -576,7 +721,7 @@ html body .pdone__body .section p {
 }
 html body .pdone__body .section p:last-child { margin-bottom: 0 !important; }
 html body .pdone__body .section p b,
-html body .pdone__body .section li b { color: #10368B !important; font-weight: 800 !important; }
+html body .pdone__body .section li b { color: #10368B !important; font-weight: 600 !important; }
 html body .pdone__body .section .inside { gap: 10px !important; margin: 2px 0 0 !important; }
 html body .pdone__body .section .inside li {
   background: #FFFFFF !important;
@@ -594,7 +739,7 @@ html body .pdone__body .pd__fold {
   border: 1px solid #10368B !important; border-radius: 14px !important;
   background: #FFF8EE !important; padding: 4px 14px 14px !important;
 }
-html body .pdone__body .pd__fold > summary { cursor: pointer; padding: 14px 2px !important; font-size: 16px !important; font-weight: 800 !important; color: #10368B !important; }
+html body .pdone__body .pd__fold > summary { cursor: pointer; padding: 12px 2px !important; font-size: 16px !important; font-weight: 500 !important; color: #10368B !important; }
 html body .pdone__body .pd__fold[open] > summary { border-bottom: 1px solid #10368B; }
 html body .pdone__body .pd__fold .section { border-top: 0 !important; margin-top: 18px !important; padding-top: 0 !important; }
 
@@ -608,4 +753,146 @@ html body .page h3 {
   margin: 1.8em 0 .6em !important;
   padding-top: .9em !important;
   border-top: 1px solid var(--rule) !important;
+}
+
+/* ───────────────────────── 9. ui2 typography hierarchy ─────────────────────────
+   ONLY the top 3 tabs (#mpf .kptab) are font-weight 700.
+   Every other button, chip, category tab and banner body text: 400~500, bigger text, tighter padding. */
+html body button:not(.kptab),
+html body select,
+html body .btn,
+html body .mtab,
+html body .cgenre,
+html body .hubcat,
+html body .hubcats__toggle,
+html body .mtabs__toggle,
+html body .hubsort,
+html body .hcat__more,
+html body .catshow__more,
+html body .chip, html body .chips a,
+html body .sh-pill, html body .sh-quick__chip, html body .sh-qlink,
+html body .cm-gchip, html body .cm-tab, html body .cm-btn, html body .cm-act, html body .cm-cta__a,
+html body .sh-pick__cta, html body .sh-sec__more, html body .sh-catblock__head a, html body .sh-foryou__chip,
+html body .sh-search__btn, html body .sh-pick__for,
+html body .aistrip__btn, html body .xcard__go, html body .fortune-slim__go,
+html body .recbar__learn, html body .recbar__play, html body .recbar__rotate,
+html body .kmhf__btn, html body .km-copybig,
+html body .mz-pickle__cta, html body .mz-pickle button.mz-pickle__more, html body .mz-invitebar__cta,
+html body .mz-invitebar button.mz-invitebar__cta, html body .mz-aff__cta,
+html body .card__btn, html body .card__btn .cb__t,
+html body .pcard__actions .card__btn .cb__t,
+html body .vipbanner__big, html body .gcard__free, html body .badge-launch, html body .badge-free,
+html body .ktl-badge,
+html body .gf-btn, html body .gf-opt, html body .pd__buy, html body .buybtn {
+  font-weight: 500 !important;
+}
+html body button:not(.kptab) { font-weight: 500 !important; }
+html body b, html body strong { font-weight: 600; }
+
+/* ui2 — card titles stay medium (600), every badge / label / meta / chip / banner line = 500 */
+html body .card__title, html body .pcard__t, html body .gcard__title, html body .sh-pick__title, html body .ux-wt__t { font-weight: 600 !important; }
+html body .card__cat, html body .card__price, html body .price-was, html body .card__ad,
+html body .pcard__p, html body .pcard__ad, html body .save, html body .launchtag,
+html body .ux-wt__tag, html body .ux-wt__go,
+html body .gcard__meta, html body .gcard__cta,
+html body .fortune-slim, html body .fortune-slim__txt, html body .fortune-slim__ico,
+html body .xcard__sub, html body .langbar__btn, html body .aistrip__label,
+html body .recbar__desc, html body .recbar__meta, html body .recbar__title, html body .recbar__name,
+html body .hubcount, html body .dailycard__sub, html body .dailycard__badge, html body .dailycard__cta, html body .dailycard__streak,
+html body .freemap__note, html body .adfree__pill, html body .adfree__vs,
+html body .gd-link, html body .sf-adfree, html body .hero__badge, html body .vipstrip__txt,
+html body .roombar__bal, html body .nyangchip,
+html body .sh-pick__badge, html body .sh-quick__lbl, html body .sh-topl, html body .sh-topl__ico,
+html body .sh-foryou__badge, html body .sh-brand__mark,
+html body .cm-topl, html body .cm-topl__ico, html body .cm-lbl, html body .cm-ad__lbl,
+html body .cm-hero__kicker, html body .cm-kicker, html body .cm-state, html body .cm-foot__copy,
+html body .cm-brand__mark, html body .cm-hero__chips li, html body .hero__chip,
+html body .flabel, html body .stepper__i, html body .opt-l, html body .wz-stepword, html body .start-meta,
+html body summary, html body .kmhf__input, html body .hubsearch__in {
+  font-weight: 500 !important;
+}
+html body .hero--slim .hero__lede { font-weight: 500 !important; font-size: 14.5px !important; }
+html body .hero--slim .hero__lede b { font-weight: 500 !important; color: #10368B !important; }
+html body .hero--slim .stats li { font-weight: 500 !important; font-size: 13.5px !important; }
+
+/* ───────────────────────── 10. ui2 — missions (ORANGE) ─────────────────────────
+   Pickle AI / Global AI = MISSION (not "홍보"), same orange family as email sign-up & friend invite. */
+html body .mz-pickle,
+html body .mz-pickle.mz-pickle--invite,
+html body .mz-invitebar,
+html body [data-mz-global-ai],
+html body .mz-global-ai,
+html body .mz-gate-offer-mail,
+html body .mz-gate-offer-friend,
+html body .mz-gate-inline-ai {
+  background: #EA580C !important; background-image: none !important;
+  border: 1.5px solid #C2410C !important; border-radius: 14px !important;
+  color: #FFFFFF !important; box-shadow: none !important;
+}
+html body .mz-pickle__t,
+html body .mz-pickle__t .mz-pickle__l1,
+html body .mz-pickle__t .mz-pickle__l2,
+html body .mz-invitebar__t,
+html body .mz-invitebar__t .mz-invitebar__l1,
+html body .mz-invitebar__t .mz-invitebar__l2 {
+  color: #FFFFFF !important; font-weight: 500 !important;
+}
+html body .mz-pickle__t { font-size: 15px !important; line-height: 1.35 !important; }
+html body .mz-pickle__t .mz-pickle__l2 { font-size: 13.5px !important; }
+html body .mz-pickle__hint,
+html body .mz-invitebar__hint {
+  color: #FFE8D6 !important; font-weight: 400 !important; font-size: 13px !important; line-height: 1.45 !important; opacity: 1 !important;
+}
+html body .mz-pickle a.mz-pickle__cta,
+html body .mz-pickle__cta,
+html body .mz-invitebar button.mz-invitebar__cta,
+html body .mz-invitebar__cta {
+  background: #FFFFFF !important; color: #C2410C !important; border: 1px solid #FFFFFF !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important; line-height: 1.2 !important; font-weight: 500 !important;
+  font-size: 14.5px !important; padding: 8px 12px !important; border-radius: 10px !important;
+  filter: none !important; box-shadow: none !important;
+}
+html body .mz-pickle button.mz-pickle__more,
+html body .mz-invitebar__ai a {
+  background: rgba(255, 255, 255, .18) !important; border: 1px solid rgba(255, 255, 255, .55) !important;
+  color: #FFFFFF !important; font-weight: 500 !important;
+}
+html body .mz-pickle-slot { background: transparent !important; }
+
+/* ───────────────────────── 11. responsive header (ui2) ───────────────────────── */
+@media (max-width: 980px) {
+  #mpf .mpf-lang { display: none !important; }
+  #mpf .mpf-langm { display: inline-flex !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img { height: 22px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 27px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 28px !important; }
+  #mpf .mpf-ubtn { font-size: 13px !important; padding: 0 9px !important; height: 31px !important; }
+}
+@media (max-width: 600px) {
+  #mpf .mpf-row1 { padding: 4px 4px !important; gap: 6px !important; }
+  #mpf .mpf-right { gap: 3px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img { height: 12px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 16px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 16px !important; }
+  #mpf .mpf-lbl-f { display: none !important; }
+  #mpf .mpf-lbl-s { display: inline !important; }
+  #mpf .mpf-util { gap: 2px !important; }
+  #mpf .mpf-ubtn { font-size: 13px !important; padding: 0 5px !important; height: 30px !important; min-height: 30px !important; }
+  #mpf .mpf-langm__btn { font-size: 12px !important; padding: 0 4px !important; height: 30px !important; }
+  #mpf .kptabs { padding: 5px 6px !important; }
+  #mpf .kptabs__track { gap: 4px !important; }
+  #mpf .kptab { font-size: 14.5px !important; padding: 8px 6px !important; min-height: 42px !important; border-radius: 10px !important; }
+  html body .btn { font-size: 14px !important; padding: 8px 11px !important; }
+  html body .btn--sm { font-size: 13.5px !important; padding: 6px 10px !important; }
+}
+@media (max-width: 380px) {
+  #mpf .mpf-row1 { padding: 4px 4px !important; gap: 3px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img { height: 11px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--ja { height: 15px !important; }
+  #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 15px !important; }
+  #mpf .mpf-util { gap: 2px !important; }
+  #mpf .mpf-ubtn { font-size: 12px !important; padding: 0 5px !important; height: 28px !important; min-height: 28px !important; }
+  #mpf .mpf-langm__btn { font-size: 11px !important; padding: 0 4px !important; height: 28px !important; }
+  #mpf .kptab { font-size: 13px !important; min-height: 40px !important; }
 }

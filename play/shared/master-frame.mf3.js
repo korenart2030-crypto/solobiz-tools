@@ -36,7 +36,7 @@
   var GK = 'https://' + 'gameok' + '.net';
   var K_START = 'korenart_start_screen_v1';
   var K_FROMAPP = 'korenart_from_app_v1';
-  var VERSION = '2026-12-23kb1';
+  var VERSION = '2026-12-23ui2';
   /* 2026-12-22 — 기기·브라우저 판별 (설치 버튼: 안드로이드 비크롬 → intent:// 로 크롬 자동 실행) */
   var UA = '';
   try { UA = navigator.userAgent || ''; } catch (e0) {}
@@ -148,6 +148,17 @@
   }
   var LANG = detectLang();
   var T = L[LANG] || L.en;
+  /* 2026-12-23 ui2 — 모바일 한 줄 헤더용 짧은 라벨(전체 라벨은 데스크톱·aria-label 에 유지) */
+  var TS = {
+    ko: { login: '로그인', signup: '무료등록', logout: '로그아웃', myacct: '내 계정', start: '앱 설정' },
+    en: { login: 'Log in', signup: 'Sign up', logout: 'Log out', myacct: 'Account', start: 'Start' },
+    ja: { login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ', start: '起動' },
+    zh: { login: '登入', signup: '免費註冊', logout: '登出', myacct: '帳戶', start: '啟動' },
+    de: { login: 'Login', signup: 'Anmelden', logout: 'Abmelden', myacct: 'Konto', start: 'Start' },
+    fr: { login: 'Entrer', signup: 'Inscrire', logout: 'Quitter', myacct: 'Compte', start: 'Démarrer' },
+    es: { login: 'Entrar', signup: 'Registro', logout: 'Salir', myacct: 'Cuenta', start: 'Inicio' }
+  };
+  var TSX = TS[LANG] || TS.en;
   /* 2026-12-23 UX 감사 ①-4 — /store/{de,fr,es}/ 도 각자 있으므로 de·fr·es 를 en 으로 떨어뜨리지 않는다 (책 탭·브랜드·회원 링크·앱 시작 모두 현지 언어 유지) */
   var S4 = LANG;
 
@@ -416,6 +427,18 @@
     }
     if (text !== undefined && text !== null) n.textContent = String(text);
     return n;
+  }
+  /* 전체 라벨(데스크톱)과 짧은 라벨(모바일 ≤600px)을 한 버튼에 넣는다 — CSS 가 화면 폭에 따라 하나만 보여 준다 */
+  function setLbl(node, label, shortLabel) {
+    var full = stripIco(label);
+    if (!shortLabel) { node.textContent = full; return; }
+    var sShort = stripIco(shortLabel);
+    if (sShort === full) { node.textContent = full; return; }
+    node.setAttribute('aria-label', full);
+    node.textContent = '';
+    var a = document.createElement('span'); a.className = 'mpf-lbl-f'; a.textContent = full;
+    var b = document.createElement('span'); b.className = 'mpf-lbl-s'; b.textContent = sShort;
+    node.appendChild(a); node.appendChild(b);
   }
 
   /* ---------- 헤더 마운트 ---------- */
@@ -711,13 +734,15 @@
     if (!utilEl) return;
     var st = memberState();
     utilEl.innerHTML = '';
-    function addBtn(cls, label, attrs) {
-      var b = el('button', Object.assign({ type: 'button', class: 'mpf-ubtn ' + (cls || '') }, attrs || {}), stripIco(label));
+    function addBtn(cls, label, attrs, shortLabel) {
+      var b = el('button', Object.assign({ type: 'button', class: 'mpf-ubtn ' + (cls || '') }, attrs || {}));
+      setLbl(b, label, shortLabel);
       utilEl.appendChild(b);
       return b;
     }
-    function addLink(cls, label, href, attrs) {
-      var a = el('a', Object.assign({ class: 'mpf-ubtn ' + (cls || ''), href: href }, attrs || {}), stripIco(label));
+    function addLink(cls, label, href, attrs, shortLabel) {
+      var a = el('a', Object.assign({ class: 'mpf-ubtn ' + (cls || ''), href: href }, attrs || {}));
+      setLbl(a, label, shortLabel);
       utilEl.appendChild(a);
       return a;
     }
@@ -729,25 +754,25 @@
     badge.addEventListener('click', function () { if (window.KTlLoop && KTlLoop.openModal) { try { KTlLoop.openModal(); } catch (e) {} } else { location.href = memberHome(); } });
     if (st.logged) {
       /* 내 구독/계정 */
-      addLink('', T.myacct, memberHome(), { 'data-mpf': 'account' });
+      addLink('', T.myacct, memberHome(), { 'data-mpf': 'account' }, TSX.myacct);
       /* 로그아웃 */
       if (IS_GAMEOK) {
-        var lo = addBtn('', T.logout, { 'data-mpf': 'logout' });
+        var lo = addBtn('', T.logout, { 'data-mpf': 'logout' }, TSX.logout);
         lo.addEventListener('click', function () { doLogout(); });
       } else {
-        addBtn('', T.logout, { 'data-km-act': 'logout', 'data-mpf': 'logout' });
+        addBtn('', T.logout, { 'data-km-act': 'logout', 'data-mpf': 'logout' }, TSX.logout);
       }
     } else {
       if (!IS_GAMEOK) {
         /* korenart.kr: member.js 모달(이메일 로그인 / 무료 등록) */
-        addBtn('', T.login, { 'data-km-act': 'find', 'data-mpf': 'login' });
-        addBtn('mpf-ubtn--signup', T.signup, { 'data-km-act': 'signup', 'data-mpf': 'signup' });
+        addBtn('', T.login, { 'data-km-act': 'find', 'data-mpf': 'login' }, TSX.login);
+        addBtn('mpf-ubtn--signup', T.signup, { 'data-km-act': 'signup', 'data-mpf': 'signup' }, TSX.signup);
       } else {
-        addLink('', T.login, KA + '/store/member/?lang=' + S4 + '&open=find', { 'data-mpf': 'login' });
-        addLink('mpf-ubtn--signup', T.signup, KA + '/store/member/?lang=' + S4, { 'data-mpf': 'signup' });
+        addLink('', T.login, KA + '/store/member/?lang=' + S4 + '&open=find', { 'data-mpf': 'login' }, TSX.login);
+        addLink('mpf-ubtn--signup', T.signup, KA + '/store/member/?lang=' + S4, { 'data-mpf': 'signup' }, TSX.signup);
       }
     }
-    var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' });
+    var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' }, TSX.start);
     sb.addEventListener('click', openStart);
     if (INAPP) {
       /* 앱 안에서는 반대 도메인 링크도 history 를 쌓지 않고 교체 이동 */
@@ -789,18 +814,19 @@
 
       var root = el('div', { id: 'mpf', 'data-mpf': 'root', 'data-mpf-page': PAGE, 'data-mpf-lang': LANG });
 
-      /* Row 1 */
+      /* Row 1 (ui2 — 로고 왼쪽 + 우측 버튼 가로 한 줄, 390px 모바일도 줄바꿈 없음) */
       var r1 = el('div', { class: 'mpf-row1', 'data-mpf': 'row1' });
-      /* 2026-12-23 — Pure Typography KOREN ART wordmark 3종 (global / ja / zh): no arcs, upright 0°, #10368B */
+      /* 2026-12-23 ui2 — 한 단어 KORENART 워드마크 3종 (global / ja / zh): 균등 자간, 정자 0°, #10368B */
       var LOGO_KIND = LANG === 'ja' ? 'ja' : (LANG === 'zh' ? 'zh' : 'global');
-      var LOGO_H = LOGO_KIND === 'ja' ? '185' : (LOGO_KIND === 'zh' ? '188' : '104');
-      var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KOREN ART' });
+      var LOGO_H = LOGO_KIND === 'ja' ? '185' : (LOGO_KIND === 'zh' ? '189' : '104');
+      var brand = el('a', { class: 'mpf-brand mpf-brand--logo', href: appQuery(storeHome()), 'aria-label': 'KORENART' });
       var kpMark = el('span', { class: 'mpf-kp', 'aria-hidden': 'true' });
-      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223rb3', alt: 'KOREN ART', width: '928', height: LOGO_H, decoding: 'async' }));
+      kpMark.appendChild(el('img', { class: 'mpf-kp__img mpf-kp__img--' + LOGO_KIND, src: (IS_GAMEOK ? GK : KA) + '/assets/brand/korenart-wordmark-' + LOGO_KIND + '.svg?v=20261223ui2', alt: 'KORENART', width: '934', height: LOGO_H, decoding: 'async' }));
       brand.appendChild(kpMark);
-      brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KOREN ART'));
+      brand.appendChild(el('span', { class: 'mpf-brandtx' }, 'KORENART'));
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
       r1.appendChild(brand);
+      var rightEl = el('div', { class: 'mpf-right', 'data-mpf': 'right' });
       var lang = el('div', { class: 'mpf-lang', 'data-mpf': 'lang', role: 'navigation', 'aria-label': 'Language' });
       MAIN4.forEach(function (t) {
         var a = el('a', { class: 'mpf-lang__a' + (t === LANG ? ' is-on' : ''), href: langHref(t), hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
@@ -826,7 +852,33 @@
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !menu.hidden) { menu.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); } if (ev.key === 'Escape' && MODAL.open) closeStart(); });
       moreWrap.appendChild(moreBtn); moreWrap.appendChild(menu);
       lang.appendChild(moreWrap);
-      r1.appendChild(lang);
+      rightEl.appendChild(lang);
+
+      /* 2026-12-23 ui2 — 모바일(≤900px) 컴팩트 언어 메뉴: 현재 언어 1버튼 + 7개국 목록 */
+      var mlang = el('div', { class: 'mpf-langm', 'data-mpf': 'langm' });
+      var mlangBtn = el('button', { type: 'button', class: 'mpf-langm__btn', 'data-mpf': 'langm-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-langm-menu', 'aria-label': 'Language: ' + NATIVE[LANG] }, NATIVE[LANG] + ' ▾');
+      var mlangMenu = el('span', { class: 'mpf-langm__menu', id: 'mpf-langm-menu', role: 'menu', hidden: 'hidden' });
+      LANGS.forEach(function (t) {
+        var ma = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
+        if (t === LANG) ma.setAttribute('aria-current', 'true');
+        ma.addEventListener('click', function () { rememberLang(t); });
+        mlangMenu.appendChild(ma);
+      });
+      mlangBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var open = mlangMenu.hidden;
+        mlangMenu.hidden = !open;
+        mlangBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function () { if (!mlangMenu.hidden) { mlangMenu.hidden = true; mlangBtn.setAttribute('aria-expanded', 'false'); } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !mlangMenu.hidden) { mlangMenu.hidden = true; mlangBtn.setAttribute('aria-expanded', 'false'); } });
+      mlang.appendChild(mlangBtn); mlang.appendChild(mlangMenu);
+      rightEl.appendChild(mlang);
+
+      /* Row 1 우측 — 유틸 버튼(열람권·로그인/무료등록·시작 화면) */
+      utilEl = el('div', { class: 'mpf-util', 'data-mpf': 'util' });
+      rightEl.appendChild(utilEl);
+      r1.appendChild(rightEl);
       root.appendChild(r1);
 
       /* Row 2 — 3탭 */
@@ -843,10 +895,6 @@
       addTab('fortune', fortuneHome(), T.tabs[2], T.tabsAria[2], ACTIVE === 'fortune');
       nav.appendChild(track);
       root.appendChild(nav);
-
-      /* Row 3 — 유틸 바 */
-      utilEl = el('div', { class: 'mpf-util', 'data-mpf': 'util' });
-      root.appendChild(utilEl);
 
       var host = document.body || document.documentElement;
       host.insertBefore(root, host.firstChild);
