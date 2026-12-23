@@ -3299,7 +3299,7 @@
           var stkr = stk ? stk.getBoundingClientRect() : null;
           var pw = el.offsetWidth || 62, ph = el.offsetHeight || 34;
           if (mr.width > 80) {
-            var mL = Math.round(mr.left + mr.width / 2 - pw / 2);
+            var mL = mhr ? Math.round(mhr.right + 10) : Math.round(mr.left + mr.width / 2 - pw / 2);  /* 「바닥 N장」 바로 오른쪽 */
             var mMin = mhr ? Math.round(mhr.right + 10) : Math.round(mr.left + 10);
             if (mL < mMin) mL = mMin;
             var mMax = stkr ? Math.round(stkr.left - pw - 10) : Math.round(mr.right - pw - 10);
