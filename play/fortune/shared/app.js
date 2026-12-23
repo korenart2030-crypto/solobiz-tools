@@ -495,14 +495,14 @@
     html += '<p class="sec__lead">' + esc(T.sections.relatedSub) + '</p>';
     html += '<div class="rel-grid">';
     r.related.forEach(function (x) {
-      html += '<a class="rel-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="rel-card__tag">' + esc(T.domains[r.topDomain].icon + ' ' + T.domains[r.topDomain].short) + '</span><b>' + esc(x.title) + '</b><span class="rel-card__go">korenart.kr →</span></a>';
+      html += '<a class="rel-card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="rel-card__tag">' + esc(T.domains[r.topDomain].icon + ' ' + T.domains[r.topDomain].short) + '</span><b>' + esc(x.title) + '</b><span class="rel-card__go">→</span></a>';
     });
     var EU = (LANG === 'de' || LANG === 'fr' || LANG === 'es');
     var SL = EU ? 'en' : LANG;  /* de/fr/es: bookstore & guides exist in en only for now — no 404 */
     var PLAY_HOME = EU ? ('https://korenart.kr/play/' + LANG + '/') : 'https://korenart.kr/play/';
-    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/' + SL + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📚 ' + esc(T.related.storeName) + '</span><b>' + esc(T.related.storeDesc) + '</b><span class="rel-card__go">korenart.kr/store →</span></a>';
+    html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/' + SL + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📚 ' + esc(T.related.storeName) + '</span><b>' + esc(T.related.storeDesc) + '</b><span class="rel-card__go">→</span></a>';
     html += '<a class="rel-card rel-card--shop" href="https://korenart.kr/store/guides/' + SL + '/" target="_blank" rel="noopener"><span class="rel-card__tag">📖 ' + esc(T.related.guidesName) + '</span><b>' + esc(T.related.guidesDesc) + '</b><span class="rel-card__go">' + esc(T.related.guidesGo || 'guides →') + '</span></a>';
-    html += '<a class="rel-card rel-card--play" href="' + PLAY_HOME + '" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">gameok.net →</span></a>';
+    html += '<a class="rel-card rel-card--play" href="' + PLAY_HOME + '" target="_blank" rel="noopener"><span class="rel-card__tag">🎮 ' + esc(T.related.playName) + '</span><b>' + esc(T.related.playDesc) + '</b><span class="rel-card__go">→</span></a>';
     html += '</div>';
     html += '</section>';
     /* 5-2) 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 (brain·benefit·tarot와 동일 장치) */
