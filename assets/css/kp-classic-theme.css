@@ -220,6 +220,10 @@ html body .hubcat.is-on b,
 html body .hubsort.is-on {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
 }
+/* 2026-12-23 P0 — 모바일 1줄 분류 바 접힘: 숨김 칩(.mtab--off)이 바로 위 ID 선택자 !important 규칙에 밀려
+   모두 한 줄에 늘어서면서 '더보기' 토글이 화면 오른쪽 밖으로 밀려 사라지던 버그.
+   ID + 클래스 2개로 우선순위를 올려 확실히 숨긴다(펼치면 catnav.js 가 mtab--off 를 떼므로 그대로 보인다). */
+html body #maintabs .mtab.mtab--off { display: none !important; }
 html body .hubcats__toggle[aria-expanded="true"] { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
 html body .kwrow { background: transparent !important; }
 html body .kwchip { font-size: 12.5px !important; padding: 5px 10px !important; }
