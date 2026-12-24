@@ -1022,7 +1022,7 @@
       if (__pin6Loading) return;
       __pin6Loading = true;
       var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
-      var v = '?v=20261224w151';
+      var v = '?v=20261224w152';
       if (!document.getElementById('kpin6-css')) {
         var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
         l.href = base + '/store/assets/js/pin6-wire.css' + v;
@@ -1158,7 +1158,7 @@
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w151'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w152'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}
@@ -1291,7 +1291,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261224w151', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261224w152', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */

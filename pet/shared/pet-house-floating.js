@@ -510,7 +510,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20261224w151';
+    var APP_VER = '20261224w152';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}
@@ -533,7 +533,7 @@
           g.caches.keys().then(function (keys) {
             for (var i = 0; i < keys.length; i++) {
               var k = String(keys[i]);
-              if (k.indexOf('w17') < 0) { try { g.caches.delete(k); } catch (e3) {} }
+              if (k.indexOf('w18') < 0) { try { g.caches.delete(k); } catch (e3) {} }
             }
           }).catch(function () {});
         }

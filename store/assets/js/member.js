@@ -3746,7 +3746,7 @@
   (function () {
     try {
       var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
-      var v6 = "?v=20261224w151";
+      var v6 = "?v=20261224w152";
       if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
       if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js" + v6; s6.defer = true; document.head.appendChild(s6); }
     } catch (eKP6L) {}

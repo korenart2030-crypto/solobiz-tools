@@ -1250,7 +1250,7 @@
       if ('serviceWorker' in navigator) {
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
-          navigator.serviceWorker.register('/sw.js?v=20261224w151', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          navigator.serviceWorker.register('/sw.js?v=20261224w152', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
             try { reg.update(); } catch (e) {}
           }).catch(function () {});
         }

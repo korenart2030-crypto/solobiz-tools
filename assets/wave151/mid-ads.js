@@ -127,5 +127,5 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init);
   else init();
   try { g.addEventListener('load', function () { setTimeout(function () { try { d.dispatchEvent(new g.CustomEvent('kp:midads-ready')); } catch (e) {} }, 50); }); } catch (e9) {}
-  g.KPV151MidAds = { version: '20261224w151', rescan: function () { try { var f = g.__kpV151MidAds; } catch (e) {} } };
+  g.KPV151MidAds = { version: '20261224w152', rescan: function () { try { var f = g.__kpV151MidAds; } catch (e) {} } };
 })(window);
