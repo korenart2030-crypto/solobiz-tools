@@ -7,7 +7,7 @@ window.WESTERN_CONTENT.de = {
   "desc": "Geburtsdatum, Uhrzeit und Ort eingeben und eine kostenlose astrologische Deutung auf Expertinnenniveau erhalten: Sonnen-, Mond- und Aszendenten-Zeichen, komplettes Horoskop, Elementebalance, Lebensweg-Zahl, Liebe, Beruf, Gesundheit, heutige Transite, Quartalsausblick 2026–2027 und Saturn-Wiederkehr. Ohne Anmeldung."
  },
  "brand": {
-  "name": "Starlight Astrologie",
+  "name": "KORENART PRESS",
   "sub": "Westliche Astrologie · Geburtshoroskop · Numerologie",
   "heroTitle": "Dein Geburtshoroskop — gelesen wie von einer echten Astrologin",
   "heroSub": "Sonne, Mond und Aszendent, dein komplettes Horoskop, Elementebalance und Lebensweg-Zahl — dazu die Transite von heute, ein Fahrplan für 2026–2027 und deine Saturn-Wiederkehr. Direkt im Browser aus Geburtsdatum, Uhrzeit und Ort berechnet. Kostenlos, ohne Anmeldung.",

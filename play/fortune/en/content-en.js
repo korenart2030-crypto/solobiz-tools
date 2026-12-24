@@ -7,7 +7,7 @@ window.WESTERN_CONTENT.en = {
   "desc": "Enter your birth date, time and place for a free expert-level Western astrology reading: Sun, Moon and Rising signs, full birth chart, element balance, Life Path number, love, career, wellness, today's transits, 2026–2027 quarterly outlook and Saturn Return. No sign-up."
  },
  "brand": {
-  "name": "Starlight Astrology",
+  "name": "KORENART PRESS",
   "sub": "Western Astrology · Birth Chart · Numerology",
   "heroTitle": "Your Birth Chart, Read Like a Real Astrologer",
   "heroSub": "Sun, Moon and Rising signs, your full chart, element balance and Life Path number — plus today's transits, a 2026–2027 roadmap and your Saturn Return. Calculated in your browser from your birth date, time and place. Free, no sign-up.",

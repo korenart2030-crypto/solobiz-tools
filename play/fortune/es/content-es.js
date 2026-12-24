@@ -7,7 +7,7 @@ window.WESTERN_CONTENT.es = {
   "desc": "Introduce tu fecha, hora y lugar de nacimiento para una lectura astrológica gratuita de nivel experto: signos solar, lunar y ascendente, carta completa, equilibrio de elementos, número de camino de vida, amor, carrera, bienestar, tránsitos de hoy, perspectivas trimestrales 2026–2027 y retorno de Saturno. Sin registro."
  },
  "brand": {
-  "name": "Starlight Astrología",
+  "name": "KORENART PRESS",
   "sub": "Astrología occidental · Carta natal · Numerología",
   "heroTitle": "Tu carta natal, leída como por un astrólogo de verdad",
   "heroSub": "Sol, Luna y Ascendente, tu carta completa, equilibrio de elementos y número de camino de vida — además de los tránsitos de hoy, una hoja de ruta 2026–2027 y tu retorno de Saturno. Calculado en tu navegador a partir de tu fecha, hora y lugar de nacimiento. Gratis, sin registro.",

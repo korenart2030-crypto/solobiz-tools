@@ -7,7 +7,7 @@ window.WESTERN_CONTENT.fr = {
   "desc": "Entrez votre date, heure et lieu de naissance pour une lecture astrologique gratuite de niveau expert : signes solaire, lunaire et ascendant, thème complet, équilibre des éléments, nombre de chemin de vie, amour, carrière, bien-être, transits du jour, perspectives trimestrielles 2026–2027 et retour de Saturne. Sans inscription."
  },
  "brand": {
-  "name": "Starlight Astrologie",
+  "name": "KORENART PRESS",
   "sub": "Astrologie occidentale · Thème astral · Numérologie",
   "heroTitle": "Votre thème astral, lu comme par un véritable astrologue",
   "heroSub": "Soleil, Lune et Ascendant, votre thème complet, l'équilibre des éléments et votre nombre de chemin de vie — plus les transits du jour, une feuille de route 2026–2027 et votre retour de Saturne. Calculé dans votre navigateur à partir de votre date, heure et lieu de naissance. Gratuit, sans inscription.",
