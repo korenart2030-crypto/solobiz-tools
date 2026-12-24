@@ -104,7 +104,11 @@
           function settle() {
             if (settled) return;
             var stt = adEl.getAttribute('data-ad-status');
-            if (stt === 'filled' || adEl.querySelector('iframe')) {
+            /* #75412 hotfix (2026-12-25) — AdSense 는 unfilled 응답에도 내부 iframe(높이 0)을 넣는다.
+               unfilled 이거나 iframe 이 비가시(높이 0)면 filled 로 오인하지 않고 폴백을 유지한다. */
+            var ifr = adEl.querySelector('iframe');
+            var ifrVis = !!(ifr && ifr.getBoundingClientRect().height > 10 && g.getComputedStyle(ifr).display !== 'none');
+            if (stt === 'filled' || (stt !== 'unfilled' && ifrVis)) {
               settled = true;
               if (fbEl) { fbEl.hidden = true; fbEl.style.display = 'none'; }
               slotEl.setAttribute('data-mz-state', 'filled');
