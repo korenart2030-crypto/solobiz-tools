@@ -992,13 +992,28 @@ html[lang="es"] #mpf { --kptab-fs: 16px !important; }
   #mpf .kptab { min-height: 40px !important; padding: 5px 3px !important; }
 }
 
-/* ② Store 대표 3종 — 검은 밴드 위에서 어두운 표지가 또렷하게 보이도록 표지 칸만 흰 프레임 */
+/* ② Store 대표 3종 — 2026-12-24 #70476: 검은 레터박스 0px · 실제 책 비율(5:8 = 400×640) · 얇은 테두리 + 종이책 그림자 */
 html body .top3 .pcard__img {
-  background: #FFFFFF !important; padding: 6px !important;
-  border-radius: 10px !important; display: block !important; overflow: hidden !important;
-  box-sizing: border-box !important;
+  background: transparent !important; padding: 0 !important;
+  border: 1px solid #E2E8F0 !important; border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(15,23,42,.10) !important;
+  display: block !important; overflow: hidden !important; box-sizing: border-box !important;
+  aspect-ratio: 5 / 8 !important; height: auto !important; flex: 0 0 auto !important; align-self: flex-start !important;
 }
-html body .top3 .pcard__img img { border-radius: 5px !important; display: block !important; }
+html body .top3 .pcard__img img {
+  width: 100% !important; height: 100% !important; aspect-ratio: 5 / 8 !important;
+  object-fit: cover !important; object-position: center center !important;
+  background: transparent !important; border-radius: 0 !important; display: block !important;
+}
+/* 2026-12-24 #70476 — 정보 영역 세로 flex(height:100%) + 버튼 행 margin-top:auto → 제목·가격 줄 수와 무관하게 3개 카드 버튼 하단 일직선 */
+html body .top3__grid { align-items: stretch !important; }
+html body .top3 .pcard { height: auto !important; }
+html body .top3 .pcard__b {
+  display: flex !important; flex-direction: column !important; align-items: stretch !important;
+  flex: 1 1 auto !important; height: 100% !important; align-self: stretch !important; box-sizing: border-box !important;
+}
+html body .top3 .pcard__p { margin-top: 0 !important; }
+html body .top3 .pcard__actions { margin-top: auto !important; }
 
 /* ③ 오렌지 미션 배너 — Store · GAMEOK · Fortune 3곳에서 완전히 같은 모양·색·패딩·테두리·글씨 크기 */
 html body .km-hero-form {
@@ -1116,7 +1131,6 @@ html body .top3 .pcard__ad--free { background: #E6F4EF !important; color: #0E6B5
 html body .top3 .pcard__rank { background: #EE990B !important; color: #FFFFFF !important; font-weight: 500 !important; padding: 2px 10px !important; }
 html body .top3 .card__btn--free { background: #EA580C !important; color: #FFFFFF !important; border-color: #EA580C !important; }
 html body .top3 .card__btn--buy { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
-html body .top3 .pcard__img { background: #FFFFFF !important; }
 
 /* 2026-12-23 u8 — #63283 대표 3종: 카드 간격 확대 + 위(미션 배너)·아래(카탈로그 섹션)와 좌우 정렬 일치 (7개국, 390/1280) */
 html body .top3__grid { gap: 12px !important; }

@@ -191,8 +191,8 @@ main [id]{scroll-margin-top:calc(var(--hdr,60px) + var(--mtabs-h,0px) + 12px)}
 .uxblk--free .save{background:#D8F0E6;color:#0B5745}
 .uxblk--sub{background:linear-gradient(170deg,#F5F8FF,#E8EFFF);border-color:#B7C8EE}
 .uxblk--sub .save{background:#DCE7FF;color:#1B3E91}
-.uxblk--play{background:linear-gradient(170deg,#F1FBF6,#DFF5EC);border-color:#A9DCC8}
-.uxblk--play .save{background:#D8F0E6;color:#0B5745}
+.uxblk--play{background:linear-gradient(170deg,#FFFFFF,#EEF3FB);border-color:#10368B}
+.uxblk--play .save{background:#10368B;color:#FFFFFF}
 .uxblk .btn+.btn{margin-top:0}
 .uxblk .btn{margin-top:2px;align-self:stretch;text-align:center}
 @media (max-width:640px){.uxhub{grid-template-columns:1fr}}

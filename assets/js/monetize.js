@@ -642,7 +642,7 @@
     ".mz-gate-inline .mz-pickle{max-width:none;width:100%;margin:12px 0 0;padding:9px 12px;gap:6px 10px;font-size:12.5px;border-width:1.5px;box-shadow:none}",
     ".mz-gate-inline .mz-pickle .mz-pickle__t{font-size:12.5px;color:#17305C}",
     ".mz-gate-inline .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}",
-    /* ===== 2026-12-21 UX 대정리 — 무광고 구독(ad_free) 숨김 + 잠금 창·인라인 게이트 3블록(① 무료 열람·보관 ② 광고 없이 보기 ③ GAMEOK 놀이터) ===== */
+    /* ===== 2026-12-21 UX 대정리 — 무광고 구독(ad_free) 숨김 + 잠금 창·인라인 게이트 3블록(① 무료 열람·보관 ② 광고 없이 보기 ③ 무료 게임 놀이터) ===== */
     "html.mz-adfree .mz-ad,html.mz-adfree .adsbygoogle,html.mz-adfree [data-mz-ad],html.mz-adfree .mz-pickle,html.mz-adfree [data-mz-pickle],html.mz-adfree .mz-pickle-slot,html.mz-adfree .mz-gate__pickleaux,html.mz-adfree .mz-aff,html.mz-adfree [data-mz-aff],html.mz-adfree .mz-partner,html.mz-adfree .mz-midblock,html.mz-adfree .mz-freead,html.mz-adfree .mz-adslot,html.mz-adfree .mz-trialnote,html.mz-adfree .mz-gate-inline,html.mz-adfree .mz-progress,html.mz-adfree [data-mz-preview-ad],html.mz-adfree [data-mz-free-ad]{display:none !important}",
     ".mz-gate__head{text-align:center;margin:0 0 12px}",
     ".mz-gate__bhead{margin:0 0 8px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#12352C;text-align:left;line-height:1.3}",
@@ -650,8 +650,8 @@
     ".mz-gate__block--free{border-color:#10368B;background:linear-gradient(180deg,#F3FBF8 0%,#E6F6EF 100%)}",
     ".mz-gate__block--paid{border-color:#1D4ED8;background:linear-gradient(180deg,#F5F8FF 0%,#EAF1FF 100%)}",
     ".mz-gate__block--paid .mz-gate__bhead{color:#1E3A8A}",
-    ".mz-gate__block--play{border-color:#0E7C66;background:linear-gradient(180deg,#F1FBF6 0%,#DFF5EC 100%)}",
-    ".mz-gate__block--play .mz-gate__bhead{color:#0B4F3F}",
+    ".mz-gate__block--play{border-color:#10368B;background:linear-gradient(180deg,#FFFFFF 0%,#EEF3FB 100%)}",
+    ".mz-gate__block--play .mz-gate__bhead{color:#10368B}",
     ".mz-gate__block .mz-gate__offer{border-width:1.5px;padding:9px 9px 10px}",
     ".mz-gate__block .mz-gate__offer-t{font-size:14.8px}",
     ".mz-gate__block .mz-gate__offer-s{font-size:11.8px}",
@@ -665,29 +665,29 @@
     ".mz-gate__block--paid .mz-gate__buy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;margin:0 0 6px;padding:12px 12px;border-radius:11px;border:1.5px solid #E8590C;background:linear-gradient(180deg,#F97316 0%,#EA580C 100%);color:#fff !important;font-weight:900;font-size:15px;line-height:1.35;text-decoration:none !important;text-align:center}",
     ".mz-gate__block--paid .mz-gate__note{margin:0 0 6px;font-size:11.8px;line-height:1.5;color:#4A4335;text-align:center;word-break:keep-all}",
     ".mz-gate__block--paid .mz-gate__store{display:inline-block;margin:0;font-size:12px;font-weight:700;color:#5B5548;text-decoration:underline}",
-    ".mz-gate__play,.mz-gate-inline a.mz-gate__play{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;padding:10px 11px;border-radius:11px;border:1.5px solid #0E7C66;background:#FFFFFF;text-decoration:none !important;color:#0B3B30 !important}",
+    ".mz-gate__play,.mz-gate-inline a.mz-gate__play{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;padding:10px 11px;border-radius:11px;border:1.5px solid #10368B;background:#FFFFFF;text-decoration:none !important;color:#10368B !important}",
     ".mz-gate__play:hover{filter:brightness(.99)}",
     ".mz-gate__play-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}",
-    ".mz-gate__play-t,.mz-gate-inline .mz-gate__play-t{display:block;font-size:13px;font-weight:900;line-height:1.35;color:#0B3B30;letter-spacing:-.01em}",
-    ".mz-gate__play-s,.mz-gate-inline .mz-gate__play-s{display:block;font-size:11.5px;font-weight:700;line-height:1.35;color:#356B5B;margin-top:1px}",
-    ".mz-gate__play-go,.mz-gate-inline .mz-gate__play-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#3A2700;background:linear-gradient(90deg,#FFE29A,#FFC94F);border-radius:999px;padding:6px 9px;white-space:nowrap}",
+    ".mz-gate__play-t,.mz-gate-inline .mz-gate__play-t{display:block;font-size:13px;font-weight:900;line-height:1.35;color:#10368B;letter-spacing:-.01em}",
+    ".mz-gate__play-s,.mz-gate-inline .mz-gate__play-s{display:block;font-size:11.5px;font-weight:700;line-height:1.35;color:#334155;margin-top:1px}",
+    ".mz-gate__play-go,.mz-gate-inline .mz-gate__play-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#FFFFFF;background:linear-gradient(180deg,#F97316 0%,#EA580C 100%);border-radius:999px;padding:6px 9px;white-space:nowrap}",
     ".mz-gate-inline{padding:16px 14px;text-align:left}",
     ".mz-gate-inline__blk{margin:0 0 10px;padding:10px 11px 11px;border-radius:12px;border:1.5px solid #D9D2C2;background:#FFFDF7}",
     ".mz-gate-inline__blk:last-child{margin-bottom:0}",
     ".mz-gate-inline__blk--free{border-color:#10368B;background:#F3FBF8}",
     ".mz-gate-inline__blk--paid{border-color:#1D4ED8;background:#F5F8FF}",
-    ".mz-gate-inline__blk--play{border-color:#0E7C66;background:#F1FBF6}",
+    ".mz-gate-inline__blk--play{border-color:#10368B;background:#FFFFFF}",
     ".mz-gate-inline__blk--paid .mz-gate__bhead{color:#1E3A8A}",
-    ".mz-gate-inline__blk--play .mz-gate__bhead{color:#0B4F3F}",
+    ".mz-gate-inline__blk--play .mz-gate__bhead{color:#10368B}",
     ".mz-gate-inline .mz-gate__bhead{display:block;margin:0 0 7px;font-size:13px}",
     ".mz-gate-inline button.mz-gate-inline__invite{display:block;width:100%;margin:0;padding:11px 12px;border-radius:11px;border:1.5px solid #E8590C;background:#FFF1DC;color:#7A3410;font:inherit;font-weight:900;font-size:13px;line-height:1.4;cursor:pointer;text-align:left}",
     ".mz-gate-inline__msg,.mz-gate-inline p.mz-gate-inline__msg{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#4A4335;text-align:center;word-break:keep-all}",
     ".mz-gate-inline .mz-gate__soon{margin:0 0 8px}",
     "body.dark .mz-gate__block,[data-theme='dark'] .mz-gate__block,body.dark .mz-gate-inline__blk,[data-theme='dark'] .mz-gate-inline__blk{background:#1A2230;border-color:#3A4454}",
     "body.dark .mz-gate__bhead,[data-theme='dark'] .mz-gate__bhead{color:#E7F5EF}",
-    "body.dark .mz-gate__play,[data-theme='dark'] .mz-gate__play,body.dark .mz-gate-inline a.mz-gate__play,[data-theme='dark'] .mz-gate-inline a.mz-gate__play{background:#12201C;border-color:#4FB79C}",
-    "body.dark .mz-gate__play-t,[data-theme='dark'] .mz-gate__play-t{color:#D9F3EA}",
-    "body.dark .mz-gate__play-s,[data-theme='dark'] .mz-gate__play-s{color:#9CD8C6}",
+    "body.dark .mz-gate__play,[data-theme='dark'] .mz-gate__play,body.dark .mz-gate-inline a.mz-gate__play,[data-theme='dark'] .mz-gate-inline a.mz-gate__play{background:#0F1B3A;border-color:#5B84E8}",
+    "body.dark .mz-gate__play-t,[data-theme='dark'] .mz-gate__play-t{color:#DCE7FF}",
+    "body.dark .mz-gate__play-s,[data-theme='dark'] .mz-gate__play-s{color:#9DB4E8}",
     "body.dark .mz-gate__soon,[data-theme='dark'] .mz-gate__soon,body.dark .mz-gate__block--paid .mz-gate__note,[data-theme='dark'] .mz-gate__block--paid .mz-gate__note,body.dark .mz-gate-inline__msg,[data-theme='dark'] .mz-gate-inline__msg{color:#CFE0FF}",
     "body.dark .mz-gate__block--paid .mz-gate__store,[data-theme='dark'] .mz-gate__block--paid .mz-gate__store{color:#CFE0FF}",
     /* 2026-12-21 25·50·75화면 독립 안내 카드 — 평생 무료로 보는 법 */
@@ -1766,6 +1766,13 @@
     var l = C.lang;
     return (l === "ko" || l === "en" || l === "ja" || l === "zh") ? l : "ko";
   }
+  /* 2026-12-24 Wave 7 — ③ 무료 게임 놀이터 블록은 7개국 모두 현지어 단일언어(#31) */
+  function uiLang7() {
+    var dl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var m7 = dl.match(/^(de|fr|es)/);
+    if (m7) return m7[1];
+    return shareLang();
+  }
   function canonicalUrl() {
     var l = document.querySelector('link[rel="canonical"]');
     var u = (l && l.href) ? l.href : location.href;
@@ -2061,16 +2068,22 @@
           pending: "⏳ 全球信用卡結帳（Payhip）準備中 — 填信箱立即免費 1 本" }
   };
 
-  /* ③ GAMEOK 놀이터 — ③ 블록 머리말·버튼 문구 (4개국) */
+  /* ③ 무료 게임 놀이터 — ③ 블록 머리말·버튼 문구 (7개국 단일언어 · #31/#40) 2026-12-24 Wave 7: GAMEOK 명칭 제거 · 남색/흰색/오렌지 톤 */
   var GATE_BLOCK_TXT = {
-    ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기", play: "③ GAMEOK 놀이터",
-          playT: "🎮 GAMEOK — 100% 무료 게임·퍼즐 놀이터", playS: "가입 없이 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
-    en: { free: "🎁 How to get free book passes — start with ① the partner mission", paid: "② Ad-free reading", play: "③ GAMEOK Playground",
-          playT: "🎮 GAMEOK — 100% free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
-    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション", paid: "② 広告なしで読む", play: "③ GAMEOK ひろば",
-          playT: "🎮 GAMEOK — 100% 無料ゲーム・パズル", playS: "登録なしで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
-    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務", paid: "② 無廣告閱讀", play: "③ GAMEOK 遊樂場",
-          playT: "🎮 GAMEOK — 100% 免費遊戲·益智", playS: "免註冊：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" }
+    ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기", play: "③ 무료 게임 놀이터",
+          playT: "🎮 무료 게임 놀이터 — 100% 무료 게임·퍼즐", playS: "가입 없이 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
+    en: { free: "🎁 How to get free book passes — start with ① the partner mission", paid: "② Ad-free reading", play: "③ Free Game Playground",
+          playT: "🎮 Free Game Playground — 100% free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
+    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション", paid: "② 広告なしで読む", play: "③ 無料ゲーム広場",
+          playT: "🎮 無料ゲーム広場 — 100% 無料ゲーム・パズル", playS: "登録なしで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
+    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務", paid: "② 無廣告閱讀", play: "③ 免費遊戲樂園",
+          playT: "🎮 免費遊戲樂園 — 100% 免費遊戲·益智", playS: "免註冊：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" },
+    de: { free: "🎁 So bekommst du Gratis-Lesepässe — zuerst ① die Partner-Mission", paid: "② Ohne Werbung lesen", play: "③ Kostenloser Spielplatz",
+          playT: "🎮 Kostenloser Spielplatz — 100 % kostenlose Spiele & Rätsel", playS: "Ohne Anmeldung: Gomoku · Sudoku · 1-Minuten-Quiz", playBtn: "Loslegen →" },
+    fr: { free: "🎁 Comment obtenir des passes de lecture gratuites — commencez par ① la mission partenaire", paid: "② Lecture sans publicité", play: "③ Espace de jeux gratuits",
+          playT: "🎮 Espace de jeux gratuits — jeux et puzzles 100 % gratuits", playS: "Sans inscription : gomoku · sudoku · quiz d’une minute", playBtn: "Ouvrir →" },
+    es: { free: "🎁 Cómo conseguir pases de lectura gratis — empieza por ① la misión de socio", paid: "② Leer sin anuncios", play: "③ Zona de juegos gratis",
+          playT: "🎮 Zona de juegos gratis — juegos y puzles 100 % gratis", playS: "Sin registro: gomoku · sudoku · test de 1 minuto", playBtn: "Abrir →" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -2465,10 +2478,10 @@
       '<p class="mz-gate__note"></p>' +
       '<a class="mz-gate__store" rel="noopener"></a>' +
       '</section>' +
-      /* ③ GAMEOK 놀이터 */
+      /* ③ 무료 게임 놀이터 */
       '<section class="mz-gate__block mz-gate__block--play" id="mz-gate-play">' +
       '<p class="mz-gate__bhead" id="mz-gate-play-head"></p>' +
-      '<a class="mz-gate__play" id="mz-gate-play-link" target="_blank" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
+      '<a class="mz-gate__play" id="mz-gate-play-link" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
       '</section>' +
       '<div class="mz-gate__unlock">' +
       '<label for="mz-gate-code"></label>' +
@@ -2497,7 +2510,7 @@
     var t = gateTexts();
     var info = productInfo();
     var lang = shareLang();
-    var bt = GATE_BLOCK_TXT[lang] || GATE_BLOCK_TXT.ko;
+    var bt = GATE_BLOCK_TXT[uiLang7()] || GATE_BLOCK_TXT.ko;
     var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
     g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
     g.querySelector(".mz-gate__title").textContent = t.title;
@@ -2604,11 +2617,11 @@
     if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
     else store.style.display = "none";
 
-    /* ③ GAMEOK 놀이터 */
+    /* ③ 무료 게임 놀이터 */
     put("#mz-gate-play-head", bt.play);
     var play = g.querySelector("#mz-gate-play-link");
     if (play) {
-      play.href = "https://korenart.kr/play/" + lang + "/";
+      play.href = "https://korenart.kr/play/" + uiLang7() + "/";
       var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
       var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
       var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
@@ -2903,7 +2916,7 @@
     var box = text("div", "mz-gate-inline");
     var ilang = shareLang();
     var itxt = GATE_PAY_TXT[ilang] || GATE_PAY_TXT.ko;
-    var bt = GATE_BLOCK_TXT[ilang] || GATE_BLOCK_TXT.ko;
+    var bt = GATE_BLOCK_TXT[uiLang7()] || GATE_BLOCK_TXT.ko;
     var ivt = GATE_INVITE_TXT[ilang] || GATE_INVITE_TXT.ko;
     var ibuyOk = domesticBuyOk(ilang, info.url);
     box.innerHTML =
@@ -2921,7 +2934,7 @@
       '</div>' +
       '<div class="mz-gate-inline__blk mz-gate-inline__blk--play">' +
       '<span class="mz-gate__bhead"></span>' +
-      '<a class="mz-gate__play" href="https://korenart.kr/play/' + ilang + '/" target="_blank" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
+      '<a class="mz-gate__play" href="https://korenart.kr/play/' + uiLang7() + '/" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
       '</div>';
     var bh = box.querySelectorAll(".mz-gate__bhead");
     if (bh[0]) bh[0].textContent = ivt.head || bt.free;

@@ -70,6 +70,8 @@
 .mpf-guide{margin-top:8px;padding:10px 11px;border-radius:10px;background:#FFF4D6;border:1px solid #E7C27A;font-size:12.5px;line-height:1.5;color:#5A3A0B}
 .mpf-guide[hidden]{display:none !important}
 
+/* ---------- 2026-12-24 Wave 7 — 초기 HTML·구 캐시에서 옛 GAMEOK 로고와 언어 드롭다운이 깜빡이지 않도록 항상 숨김 ---------- */
+html body header.hero .hero__top, html body header.hero .brand { display: none !important; }
 /* ---------- 구 헤더(마스터 프레임 적용 페이지에서만 숨김) ---------- */
 html.mpf-on header.topbar,html.mpf-on .topbar,html.mpf-on .subbar,html.mpf-on .ksm-bar,html.mpf-on #km-nav-host{display:none !important}
 html.mpf-on header.hero .hero__top,html.mpf-on header.hero .brand,html.mpf-on #hub > .topnav,html.mpf-on .bc-header{display:none !important}

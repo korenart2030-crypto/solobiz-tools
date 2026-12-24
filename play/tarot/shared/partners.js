@@ -37,8 +37,9 @@
     var a = TAROT_PARTNER[lang];
     var sfx = suffix ? '-' + String(suffix).replace(/[^a-z0-9]/gi, '') : '';
     if (!a || !a.services || !a.services.length) return '';
+    /* 2026-12-24 Wave 7 P0 — var lk 를 함수 스코프로 올림(아래 aff-card__cta 에서 참조 · ReferenceError: lk is not defined) */
+    var lk = a.internal ? ' rel="noopener"' : ' target="_blank" rel="sponsored nofollow noopener"';
     var svcs = a.services.map(function (s) {
-      var lk = a.internal ? ' rel="noopener"' : ' target="_blank" rel="sponsored nofollow noopener"';
       return '<a class="p-svc" href="' + esc(a.url) + '"' + lk + '>' +
         '<span class="p-svc__ico" aria-hidden="true">' + esc(s.icon || '✨') + '</span>' +
         '<span class="p-svc__body"><span class="p-svc__t"><b>' + esc(s.title) + '</b>' +

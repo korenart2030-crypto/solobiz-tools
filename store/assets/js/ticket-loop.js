@@ -195,7 +195,10 @@
         rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
         rwNote: '🚫 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. (유료 구독과는 별개예요)',
         multiNote: '다른 브라우저에서 설치·열어도 로그인만 하면 보상·열람권이 계정으로 합쳐집니다.',
-        alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인'
+        alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인',
+        inappTitle: '이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요!',
+        inappSub: '지금 창은 카카오톡·네이버 같은 앱 안이라 설치 여부를 알 수 없어요. 크롬으로 열어 설치하거나, 이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요.',
+        guideBtn: '설치 방법 보기'
       },
       en: {
         ctaTitle: '📲 Add to your home screen — get all three right now',
@@ -212,7 +215,10 @@
         rwSub: 'All three benefits are active right now.',
         rwNote: '🚫 The ad-free period ends automatically 24 hours from now (separate from a paid subscription).',
         multiNote: 'Installed or opened in another browser? Just sign in and your rewards and passes merge into your account.',
-        alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK'
+        alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK',
+        inappTitle: 'If you already installed it, open it from your Home screen icon!',
+        inappSub: 'This window is inside an app like KakaoTalk or Naver, so we can’t check whether it is installed. Open in Chrome to install, or use the Home screen icon if it is already installed.',
+        guideBtn: 'See install steps'
       },
       ja: {
         ctaTitle: '📲 ホーム画面に追加すると3つをもらえます',
@@ -229,7 +235,10 @@
         rwSub: '3つの特典が今すぐ適用されました。',
         rwNote: '🚫 広告なしは今から24時間後に自動で終了します（有料サブスクとは別です）。',
         multiNote: '別のブラウザでインストール・開いても、ログインすれば特典・閲覧券はアカウントにまとめられます。',
-        alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK'
+        alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK',
+        inappTitle: 'すでにインストール済みの方は、ホーム画面のアイコンから開いてください！',
+        inappSub: 'この画面はカカオトーク・Naver などのアプリ内ブラウザのため、インストール済みか確認できません。Chrome で開いてインストールするか、インストール済みならホーム画面のアイコンから開いてください。',
+        guideBtn: 'インストール方法を見る'
       },
       zh: {
         ctaTitle: '📲 加到主畫面，馬上送 3 項獎勵',
@@ -246,7 +255,10 @@
         rwSub: '三項好禮已立即生效。',
         rwNote: '🚫 無廣告將在 24 小時後自動結束（與付費訂閱無關）。',
         multiNote: '在其他瀏覽器安裝或開啟也一樣，只要登入，獎勵與閱覽券就會合併到您的帳號。',
-        alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定'
+        alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定',
+        inappTitle: '如果您已經安裝過，請從主畫面的圖示開啟！',
+        inappSub: '目前的視窗位於 KakaoTalk、Naver 等 App 內建瀏覽器，無法確認是否已安裝。請用 Chrome 開啟安裝，或已安裝時從主畫面圖示開啟。',
+        guideBtn: '查看安裝方法'
       },
       de: {
         ctaTitle: '📲 Zum Startbildschirm hinzufügen – sofort 3 Prämien',
@@ -263,7 +275,10 @@
         rwSub: 'Alle drei Vorteile sind sofort aktiv.',
         rwNote: '🚫 Werbefrei endet automatisch nach 24 Stunden (unabhängig vom Abo).',
         multiNote: 'Auch in einem anderen Browser installiert oder geöffnet? Einfach anmelden – Prämien und Pässe werden im Konto zusammengeführt.',
-        alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK'
+        alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK',
+        inappTitle: 'Wenn Sie die App schon installiert haben, öffnen Sie sie über das Symbol auf dem Startbildschirm!',
+        inappSub: 'Dieses Fenster läuft im In-App-Browser von KakaoTalk oder Naver – wir können nicht prüfen, ob die App installiert ist. In Chrome öffnen zum Installieren oder das Symbol auf dem Startbildschirm verwenden.',
+        guideBtn: 'Installationsschritte anzeigen'
       },
       fr: {
         ctaTitle: '📲 Ajoutez à l’écran d’accueil — 3 récompenses tout de suite',
@@ -280,7 +295,10 @@
         rwSub: 'Les trois avantages sont actifs tout de suite.',
         rwNote: '🚫 La période sans pub se termine automatiquement après 24 h (indépendante de l’abonnement).',
         multiNote: 'Installée ou ouverte dans un autre navigateur ? Connectez-vous : récompenses et pass sont réunis dans votre compte.',
-        alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK'
+        alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK',
+        inappTitle: 'Si vous l’avez déjà installée, ouvrez-la depuis l’icône de l’écran d’accueil !',
+        inappSub: 'Cette fenêtre est dans le navigateur intégré de KakaoTalk ou Naver : impossible de savoir si l’app est installée. Ouvrez dans Chrome pour installer, ou utilisez l’icône de l’écran d’accueil.',
+        guideBtn: 'Voir les étapes d’installation'
       },
       es: {
         ctaTitle: '📲 Añádelo a tu pantalla de inicio y llévate las 3',
@@ -297,7 +315,10 @@
         rwSub: 'Las tres ventajas ya están activas.',
         rwNote: '🚫 El periodo sin anuncios termina automáticamente en 24 h (independiente de la suscripción).',
         multiNote: '¿Instalada o abierta en otro navegador? Inicia sesión y tus premios y pases se unen a tu cuenta.',
-        alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK'
+        alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK',
+        inappTitle: 'Si ya la ha instalado, ábrala desde el icono de la pantalla de inicio.',
+        inappSub: 'Esta ventana está en el navegador integrado de KakaoTalk o Naver, así que no podemos comprobar si está instalada. Abra en Chrome para instalar o use el icono de la pantalla de inicio.',
+        guideBtn: 'Ver pasos de instalación'
       }
     };
     function L() { return IR[LANG] || IR.ko; }
@@ -389,12 +410,39 @@
       } catch (e1) {}
     }
 
+    function androidInApp() {
+      try { var ua = navigator.userAgent || ''; return /android/i.test(ua) && /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua); } catch (e) { return false; }
+    }
+    function chromeIntent() {
+      return 'intent://' + location.host + location.pathname + (location.search || '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    }
     function cta(kind) {
       if (!eligible()) return null;
       var T = L();
       var box = el('div', 'kp-ircta');
       box.setAttribute('data-kp-ircta', kind || 'book');
       box.setAttribute('role', 'note');
+      /* 2026-12-24 Wave 7 — Android 인앱 브라우저(카톡·네이버·라인·FB·인스타)는 Chrome 과 저장소가 분리돼
+         설치 여부를 알 수 없다. 이미 설치한 분께는 바탕화면 아이콘으로 열라고 안내하고,
+         [크롬으로 열기] 인텐트 버튼으로 바로 분기한다(일반 Chrome CTA 는 그대로). */
+      if (androidInApp()) {
+        box.setAttribute('data-kp-ircta-inapp', '1');
+        box.appendChild(el('b', 'kp-ircta__h', T.inappTitle || T.ctaTitle));
+        box.appendChild(el('p', 'kp-ircta__sub', T.inappSub || ''));
+        var ul0 = el('ul', 'kp-ircta__l');
+        [T.l1, T.l2, T.l3].forEach(function (s) { ul0.appendChild(el('li', 'kp-ircta__i', fill(s))); });
+        box.appendChild(ul0);
+        var ch = el('a', 'kp-ircta__btn kp-ircta__btn--chrome', T.goChrome || '🌐 크롬으로 열기');
+        ch.href = chromeIntent();
+        ch.setAttribute('rel', 'noopener');
+        ch.setAttribute('data-kp-ircta-chrome', '1');
+        box.appendChild(ch);
+        var gb = el('button', 'kp-ircta__more', T.guideBtn || T.later || '');
+        gb.type = 'button'; gb.setAttribute('data-kp-ircta-guide', '1');
+        gb.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openGuide(kind || 'book'); });
+        box.appendChild(gb);
+        return box;
+      }
       box.appendChild(el('b', 'kp-ircta__h', T.ctaTitle));
       var ul = el('ul', 'kp-ircta__l');
       [T.l1, T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-ircta__i', fill(s))); });
@@ -414,7 +462,7 @@
       var T = L();
       var ua = navigator.userAgent || '';
       var isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      var isAndroidInApp = /android/i.test(ua) && /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
+      var isAndroidInApp = androidInApp();
       var back = el('div', 'kp-irguide-back'); back.id = 'kp-irguide';
       back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true');
       back.addEventListener('click', function (ev) { if (ev.target === back) closeGuide(); });
@@ -429,7 +477,7 @@
       /* 2026-12-24 — 안드로이드 인앱(네이버·카톡·라인·FB·인스타): [🌐 크롬으로 열기] 1탭 버튼을 맨 위에 두고, 3단계 수동 안내는 그대로 아래에 둔다 */
       if (isAndroidInApp) {
         var ib = el('a', 'kp-irguide__alt kp-irguide__chrome', T.goChrome || '🌐 크롬으로 열기');
-        ib.href = 'intent://' + location.host + location.pathname + (location.search || '') + '#Intent;scheme=https;package=com.android.chrome;end';
+        ib.href = chromeIntent();
         ib.setAttribute('data-kp-irguide-chrome', '1'); box.appendChild(ib);
       }
       var ol = el('ol', 'kp-irguide__steps');
@@ -566,6 +614,17 @@
               var j = null; try { j = JSON.parse(txt); } catch (e) {}
               if (j && j.ok === true && j.data) {
                 var su = Date.parse(j.data.trial_adfree_until || '') || 0;
+                /* 2026-12-24 Wave 7 — D1 동기화: Worker 가 계정 1회 보상(members.install_reward_at)을 확인·기록하면
+                   이 브라우저의 member 캐시에도 install_rewarded=true 를 남겨 다른 기기·브라우저에서도 CTA 가 즉시 사라진다. */
+                try {
+                  if (j.data.install_rewarded !== false) {
+                    var mm = jget(K_MEMBER);
+                    if (mm && typeof mm === 'object' && mm.install_rewarded !== true) {
+                      mm.install_rewarded = true;
+                      try { localStorage.setItem(K_MEMBER, JSON.stringify(mm)); } catch (eM1) {}
+                    }
+                  }
+                } catch (eM2) {}
                 go(!!j.data.already, su);
               } else { go(false, 0); }
             }).catch(function () { go(false, 0); });
@@ -581,7 +640,7 @@
     }
     try { window.__kpOnAppInstalled = autoGrantIfInstalled; } catch (eG) {}
     try { setTimeout(autoGrantIfInstalled, 900); } catch (eG2) {}
-    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, isTrulyInstalled: isTrulyInstalled, canInstallGrant: canInstallGrant, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
+    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, dropCtas: dropCtas, isTrulyInstalled: isTrulyInstalled, canInstallGrant: canInstallGrant, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
   })();
 
   /* 로그인 회원 동기화 — 서버가 내려준 adfree_trial_until(체험 전용)만 체험 타이머에 반영한다. ad_free(유료)는 절대 건드리지 않는다. */
@@ -607,6 +666,9 @@
     '.kp-ircta__i{background:#fff;border:1.5px solid #FDBA74;border-radius:10px;padding:7px 9px;font-size:13.5px;font-weight:900;color:#7C2D12;line-height:1.3}' +
     '.kp-ircta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 12px;border:none;border-radius:12px;background:#EA580C;color:#fff;font-family:inherit;font-weight:900;font-size:15.5px;line-height:1.25;cursor:pointer;box-shadow:0 3px 0 #9A3412}' +
     '.kp-ircta__btn:active{transform:translateY(1px);box-shadow:0 2px 0 #9A3412}' +
+    'a.kp-ircta__btn{text-decoration:none !important;box-sizing:border-box}' +
+    '.kp-ircta__sub{margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:#7C2D12;word-break:keep-all}' +
+    '.kp-ircta__more{display:block;width:100%;margin-top:8px;min-height:38px;border:1.5px solid #E7C9B0;border-radius:10px;background:#fff;color:#7C5A3C;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer}' +
     '.kp-irguide-back{position:fixed;inset:0;z-index:100400;background:rgba(12,10,8,.6);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}' +
     '.kp-irguide,.kp-irrw{position:relative;width:100%;max-width:400px;max-height:88vh;overflow:auto;background:#FFFDF8;border:2px solid #EA580C;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);color:#2B1405;font-family:inherit;text-align:center;box-sizing:border-box}' +
     '.kp-irguide__x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1.5px solid #E7C9B0;background:#fff;font-size:16px;font-weight:900;cursor:pointer;line-height:1;color:#7C2D12}' +
@@ -1485,7 +1547,7 @@
       if (!ev || !ev.key) return;
       if (ev.key === K_TK || ev.key === K_SHARED || ev.key === K_MEMBER || ev.key === K_NAV || ev.key === K_WELCOME) { refreshBadges(false); refreshModal(); }
     });
-    document.addEventListener('km:member', function () { refreshBadges(false); refreshModal(); });
+    document.addEventListener('km:member', function () { try { if (window.KPInstallReward && window.KPInstallReward.eligible && !window.KPInstallReward.eligible() && window.KPInstallReward.dropCtas) window.KPInstallReward.dropCtas(); } catch (eD) {} refreshBadges(false); refreshModal(); });
     document.addEventListener('click', function (e) {
       var tgt = e.target && e.target.closest ? e.target.closest('[data-mpf="tickets"]') : null;
       if (!tgt) return;
