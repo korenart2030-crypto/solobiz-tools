@@ -95,7 +95,7 @@
 }
 .kpw-hide:hover{background:#EEF3FB}
 .kpw-showtab{
-  display:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #10368B;background:#FFFFFF;color:#10368B;
+  display:none;flex:0 0 auto;aspect-ratio:1/1;width:28px;height:28px;border-radius:50%;border:1.5px solid #10368B;background:#FFFFFF;color:#10368B;
   font-size:13px;font-weight:900;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(16,54,139,.2)
 }
 .kpw.kpw-hidden .kpw-face,.kpw.kpw-hidden .kpw-side{display:none}

@@ -97,6 +97,16 @@ html body .kpe-wrap .kpw.kpw-inflow{
 }
 html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden{display:flex !important;justify-content:flex-end}
 html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-inline{display:none!important}
+/* 2026-12-24 Wave 11 hotfix #71958 — .kpw-side{display:contents} 가 .kpw-hidden .kpw-side{display:none} 를 덮어
+   접힘 상태에서도 건강·행복·0/5·× 가 남아 왼쪽으로 삐져나오고 발바닥(🐾)이 세로 타원으로 찌그러지던 버그 */
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-face,
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-side,
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-gauges,
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-gauge-mini,
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-hide,
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-inline{display:none!important}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-showtab{flex:0 0 auto;width:32px;height:32px;aspect-ratio:1/1;border-radius:50%;display:none}
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-showtab{display:inline-flex!important;align-items:center;justify-content:center}
 
 html body .kpe-wrap .kpw.kpw-inflow .kpw-face{
   grid-area:face;width:40px;height:40px;box-shadow:none;border-width:2px;
@@ -153,19 +163,25 @@ html body .kpe-wrap .kpw.kpw-inflow .kpw-popcard{top:4px;right:6px;transform-ori
 }
 
 @media (max-width:639px){
+  /* 2026-12-24 Wave 11 hotfix #71958 — 모바일 기본 상태 1줄 초슬림: [36px 정원 사진] 건강 50% · 행복 70% [━━─] 0/5 [×] */
   html body .kpe-wrap .kpw.kpw-inflow{
-    grid-template-columns:auto minmax(0,1fr) auto;
-    grid-template-areas:
-      "face hi hide"
-      "stat stat stat"
-      "save save go";
-    row-gap:5px;
+    grid-template-columns:36px minmax(0,1fr) auto;
+    grid-template-areas:"face stat hide";
+    column-gap:7px;row-gap:0;
+    padding:5px 8px;
+    border-radius:999px;
   }
-  html body .kpe-wrap .kpw.kpw-inflow .kpw-inline{display:contents}
-  html body .kpe-wrap .kpw.kpw-inflow .kpw-hi{grid-area:hi;font-size:13px;overflow:hidden;text-overflow:ellipsis}
-  html body .kpe-wrap .kpw.kpw-inflow .kpw-go{grid-area:go;justify-self:end;height:30px}
-  html body .kpe-wrap .kpw.kpw-inflow .kpw-save{grid-area:save;justify-self:start;justify-content:flex-start}
-  html body .kpe-wrap .kpw.kpw-inflow .kpw-gauge-mini{width:100%;box-sizing:border-box}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-face{grid-area:face;width:36px;height:36px}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-inline{display:none!important}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-gauge-mini{
+    grid-area:stat;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;
+    background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;gap:6px;
+  }
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-mini-txt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-mini-track{flex:1 1 22px;min-width:22px}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-stamp--mini{flex:0 0 auto}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-hide{grid-area:hide;align-self:center;width:26px;height:26px}
+  html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden{grid-template-columns:1fr;grid-template-areas:"inline"}
   html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-showtab{grid-area:auto}
 }
 

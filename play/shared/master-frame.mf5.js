@@ -1112,11 +1112,11 @@
     try {
       var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
       if (!document.getElementById('kpb-css')) {
-        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261224w11';
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261224w11b';
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w11'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w11b'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}
