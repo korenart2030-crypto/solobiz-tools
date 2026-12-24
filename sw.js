@@ -21,7 +21,7 @@ var CORE = [
   '/store/assets/css/member.css?v=20261223u3',
   '/store/assets/css/sub-modal.css?v=20261223t4',
   '/store/assets/js/catnav.js?v=20261224w11',
-  '/store/assets/js/master-frame.mf5.js?v=20261224w11',
+  '/store/assets/js/master-frame.mf5.js?v=20261224w12',
   '/store/assets/js/ticket-loop.js?v=20261224w11',
   '/store/assets/js/sub-modal.ub1.js?v=20261224w11',
   '/__app-start-sync.html',
