@@ -3127,16 +3127,6 @@
   <url><loc>https://korenart.kr/store/p/es/crear-sl-autonomo-es.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://korenart.kr/read/crear-sl-autonomo-es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/store/p/ko/baduk-guide-kr.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
-  <url><loc>https://korenart.kr/shop/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/shop/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/shop/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/shop/zh/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
-  </url>
   <url><loc>https://korenart.kr/shop/ko/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/shop/en/"/>
@@ -3145,7 +3135,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/shop/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
@@ -3155,7 +3145,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/shop/ja/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
@@ -3165,7 +3155,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/shop/zh/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
@@ -3175,7 +3165,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/shop/de/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
@@ -3185,7 +3175,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/shop/fr/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
@@ -3195,7 +3185,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/shop/es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/shop/ko/"/>
@@ -3205,7 +3195,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/shop/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/shop/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/shop/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/shop/ko/"/>
   </url>
   <url><loc>https://korenart.kr/store/p/de/rente-vorsorge-de.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://korenart.kr/read/rente-vorsorge-de/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -3231,16 +3221,6 @@
   <url><loc>https://korenart.kr/read/hipoteca-vivienda-es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/store/p/es/despido-paro-es.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://korenart.kr/read/despido-paro-es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/community/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/community/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/community/zh/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
-  </url>
   <url><loc>https://korenart.kr/community/ko/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/community/en/"/>
@@ -3249,7 +3229,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/community/en/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
@@ -3259,7 +3239,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/community/ja/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
@@ -3269,7 +3249,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/community/zh/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
@@ -3279,7 +3259,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/community/de/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
@@ -3289,7 +3269,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/community/fr/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
@@ -3299,7 +3279,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/community/es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/community/ko/"/>
@@ -3309,7 +3289,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/community/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/community/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/community/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/community/ko/"/>
   </url>
   <url><loc>https://korenart.kr/store/p/de/pflege-eltern-de.html</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://korenart.kr/read/pflege-eltern-de/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
