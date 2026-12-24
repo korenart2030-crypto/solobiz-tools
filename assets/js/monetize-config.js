@@ -80,21 +80,21 @@ window.MONETIZE = {
          반드시 lang:"ko" 만 둔다(100% 현지 언어 절대 규칙). 클룩은 글로벌 판본 숏링크를 언어별로 연결한다.
        · paidEndCard 가 현재 페이지 언어(C.lang)의 항목만 골라 모두 보여 주고, 아래 affiliateDisclosure 대가성 문구를 붙인다. */
     exam: [
-      { lang: "ko", label: "예스이십사", url: "http://app.ac/xjpvPUa03", store: "예스24", note: "도서·문화 쇼핑몰" },
-      { lang: "ko", label: "인터넷교보문고", url: "http://app.ac/IqDHCF273", store: "교보문고", note: "도서·문화 쇼핑몰" }
+      { lang: "ko", label: "예스이십사", url: "https://app.ac/xjpvPUa03", store: "예스24", note: "도서·문화 쇼핑몰" },
+      { lang: "ko", label: "인터넷교보문고", url: "https://app.ac/IqDHCF273", store: "교보문고", note: "도서·문화 쇼핑몰" }
     ],
     language: [],
     realestate: [], legal: [], health: [], sleep: [], cooking: [], pet: [], kids: [],
     travel: [
-      { lang: "ko", label: "클룩", url: "http://app.ac/YEwNIJS33", store: "Klook", note: "항공·액티비티·호텔 예약" },
-      { lang: "ko", label: "마이리얼트립", url: "http://app.ac/MqDHCm233", store: "MyRealTrip", note: "국내·해외 여행·투어 예약" },
-      { lang: "en", label: "Klook", url: "http://app.ac/jAVzMb553", store: "Klook", note: "Tours, activities and hotels" },
-      { lang: "ja", label: "Klook", url: "http://app.ac/hEwNPjS23", store: "Klook", note: "アクティビティ・ホテル・ツアー予約" },
-      { lang: "zh", label: "Klook", url: "http://app.ac/LEwNPbS73", store: "Klook", note: "當地行程·體驗·飯店預訂" }
+      { lang: "ko", label: "클룩", url: "https://app.ac/YEwNIJS33", store: "Klook", note: "항공·액티비티·호텔 예약" },
+      { lang: "ko", label: "마이리얼트립", url: "https://app.ac/MqDHCm233", store: "MyRealTrip", note: "국내·해외 여행·투어 예약" },
+      { lang: "en", label: "Klook", url: "https://app.ac/jAVzMb553", store: "Klook", note: "Tours, activities and hotels" },
+      { lang: "ja", label: "Klook", url: "https://app.ac/hEwNPjS23", store: "Klook", note: "アクティビティ・ホテル・ツアー予約" },
+      { lang: "zh", label: "Klook", url: "https://app.ac/LEwNPbS73", store: "Klook", note: "當地行程·體驗·飯店預訂" }
     ],
     auto: [],
     home: [
-      { lang: "ko", label: "숨고", url: "http://app.ac/xAVz63583", store: "숨고", note: "집수리·인테리어·생활 서비스 견적" }
+      { lang: "ko", label: "숨고", url: "https://app.ac/xAVz63583", store: "숨고", note: "집수리·인테리어·생활 서비스 견적" }
     ],
     focus: [], mind: [], tech: [],
     default: []
@@ -472,20 +472,10 @@ window.MONETIZE = {
     }
   },
 
-  /* ---------- 7b. 해외 6개국(en/ja/zh/de/fr/es) 승인 제휴 미션 로테이션 풀 (2026-12-22) ----------
-     CJ Affiliate(CID 8162035 · Website PID: korenart.kr=101966186 · gameok.net=101966187) 에서
-     실제 승인(ACTIVE) 된 광고주만 넣는다. 현재 NordVPN(4837117 · Sale 40% · EPC $127.89) ·
-     Corel Corporation(998086 · Sale 5~10%) · Rocket Languages(4437213 · Sale 20% · EPC $16.04,
-     2026-12-22 승인 · 일반 링크 15467038 / 한국어 배너 12147734 = tkqlhce click-101966186-12147734) 3곳.
-     (대기 중: NordPass·ExpertRating·CuriosityStream·O'Reilly · Awin 5건 · Impact Kasamba/Keen — 승인되면 같은 형식으로 추가)
-     · 페이지/방문마다 풀에서 랜덤 1곳 노출(단일 제휴 고정 금지 — 이미 가입한 방문자는 수수료 0원)
-     · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 기록해 다음 방문엔 미가입 제휴 우선 노출
-     · "다른 미션 보기 ↻" 버튼 → 같은 언어 풀에서 즉시 교체
-     · URL 의 {PID} 는 사이트별 CJ Website property 번호로 치환된다 (korenart.kr / gameok.net).
-     · 20초 체류 후 복귀 → 원하는 책 무료 열람권 5장 (피클과 같은 엔진)
-     · offer[lang] 은 풀을 못 읽는 구버전 스크립트용 폴백(풀 첫 항목과 동일). */
+
+
   globalAI: {
-    pid: { korenart: "101966186", gameok: "101966187" },
+    pid: { korenart: "101966186" },
     pool: {
       en: [
         { id: "nordvpn", partner: "NordVPN", url: "https://www.kqzyfj.com/click-{PID}-13756265",

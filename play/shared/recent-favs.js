@@ -411,6 +411,10 @@
     '.rfs__chip:hover{background:#FFFFFF;border-color:#10368B}',
     '.rfs__chip--vault{background:#FFFFFF!important;border:2px solid #10368B!important;color:#10368B!important;box-shadow:0 1px 0 rgba(16,54,139,.12);}',
     '.rfs__chip--vault .rfs__t{color:#10368B!important;font-weight:900;}',
+
+    '@media (max-width:430px){.rfs__chip--vault .rfs__t{-webkit-line-clamp:3;font-size:10.5px;letter-spacing:-.02em}}',
+
+    '@media (max-width:600px){.rfs__empty{padding-right:56px}}',
     '.rfs__chip:active{transform:translateY(1px)}',
     '.rfs__chip:focus-visible{outline:3px solid #10368B;outline-offset:2px}',
     '.rfs__ico{font-size:20px;line-height:1;flex:0 0 auto}',

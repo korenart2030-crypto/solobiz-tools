@@ -1,4 +1,4 @@
-/* GAMEOK+ PWA — 서비스워커 등록 + 비방해 설치 유도(2판 완료 결과 화면 · 4판 쿨다운) + 설치 즉시 보상 + iOS 3단계 그림 가이드 2026-12-21 */
+
 (function () {
   'use strict';
   var KP = window.KP;
@@ -225,7 +225,7 @@
     if (!rewardModal) { try { document.body.classList.remove('gate-open'); } catch (e) {} }
   }
   function dismiss() {
-    setLs(K_COOLDOWN, String(rounds() + COOLDOWN_ROUNDS));   /* 4판 쿨다운 */
+    setLs(K_COOLDOWN, String(rounds() + COOLDOWN_ROUNDS));   
     shownThisSession = false;
     closeModal();
   }

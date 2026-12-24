@@ -183,7 +183,7 @@
       function endPlayerTurn() {
         if (over || turn !== 'me') return;
         turn = 'ai'; left = []; busy = true; KP.v6.setMsg(msg, ''); paint();
-        setTimeout(aiTurnFn, 500);
+        setTimeout(aiTurnFn, 760);
       }
       function aiTurnFn() {
         if (over) return;

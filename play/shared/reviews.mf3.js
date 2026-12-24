@@ -91,30 +91,8 @@
     fr: { view: '⭐ {a} ({n}) · Voir les avis →', first: '⭐ Laisser le premier avis →' },
     es: { view: '⭐ {a} ({n}) · Ver reseñas →', first: '⭐ Escribir la primera reseña →' }
   };
-  /* 429 RATE_LIMITED — 스팸 방지 제한(10분당 3건 · 하루 20건 · 연속 10초 간격) 빨간 인라인 안내 */
-  var RATE_TXT = {
-    ko: { generic: '스팸 방지를 위해 10분당 3건(하루 20건)까지 등록할 수 있어요. 잠시 후 다시 올려 주세요.', window: '스팸 방지를 위해 10분당 3건까지 등록할 수 있어요. 잠시 후 다시 올려 주세요.', interval: '잠시 후 다시 등록해 주세요.', day: '스팸 방지를 위해 하루 20건까지 등록할 수 있어요. 내일 다시 올려 주세요.', after: '약 {n}분 후 다시 시도해 주세요.' },
-    en: { generic: 'To prevent spam, you can post up to 3 reviews per 10 minutes (20 per day). Please try again shortly.', window: 'To prevent spam, you can post up to 3 reviews per 10 minutes. Please try again shortly.', interval: 'Please try again shortly.', day: 'To prevent spam, you can post up to 20 reviews per day. Please try again tomorrow.', after: 'Please try again in about {n} min.' },
-    ja: { generic: 'スパム防止のため、10分に3件（1日20件）まで投稿できます。しばらくしてから再度お試しください。', window: 'スパム防止のため、10分に3件まで投稿できます。しばらくしてから再度お試しください。', interval: 'しばらくしてから再度お試しください。', day: 'スパム防止のため、1日に20件まで投稿できます。明日もう一度お試しください。', after: '約{n}分後に再度お試しください。' },
-    zh: { generic: '為防止垃圾訊息，每10分鐘最多可發佈3則（每天20則）評價。請稍後再試。', window: '為防止垃圾訊息，每10分鐘最多可發佈3則評價。請稍後再試。', interval: '請稍後再試。', day: '為防止垃圾訊息，每天最多可發佈20則評價。請明天再試。', after: '請約 {n} 分鐘後再試。' },
-    de: { generic: 'Zum Spamschutz sind bis zu 3 Bewertungen pro 10 Minuten (20 pro Tag) möglich. Bitte versuche es gleich noch einmal.', window: 'Zum Spamschutz sind bis zu 3 Bewertungen pro 10 Minuten möglich. Bitte versuche es gleich noch einmal.', interval: 'Bitte versuche es gleich noch einmal.', day: 'Zum Spamschutz sind bis zu 20 Bewertungen pro Tag möglich. Bitte versuche es morgen erneut.', after: 'Bitte versuche es in etwa {n} Min. erneut.' },
-    fr: { generic: 'Pour lutter contre le spam, vous pouvez publier jusqu’à 3 avis par 10 minutes (20 par jour). Réessayez dans un instant.', window: 'Pour lutter contre le spam, vous pouvez publier jusqu’à 3 avis par 10 minutes. Réessayez dans un instant.', interval: 'Réessayez dans un instant.', day: 'Pour lutter contre le spam, vous pouvez publier jusqu’à 20 avis par jour. Réessayez demain.', after: 'Réessayez dans environ {n} min.' },
-    es: { generic: 'Para evitar el spam, puedes publicar hasta 3 reseñas cada 10 minutos (20 al día). Inténtalo de nuevo en un momento.', window: 'Para evitar el spam, puedes publicar hasta 3 reseñas cada 10 minutos. Inténtalo de nuevo en un momento.', interval: 'Inténtalo de nuevo en un momento.', day: 'Para evitar el spam, puedes publicar hasta 20 reseñas al día. Inténtalo de nuevo mañana.', after: 'Inténtalo de nuevo en unos {n} min.' }
-  };
-  function rateMessage(j) {
-    var d = RATE_TXT[String(KP.lang || 'ko').toLowerCase()] || RATE_TXT.ko;
-    var detail = String((j && j.error && j.error.detail) || '');
-    var base = (detail === 'window' || detail === 'interval' || detail === 'day') ? d[detail] : d.generic;
-    var sec = 0;
-    try {
-      sec = Number((j && (j.retry_after || j.retry_after_sec)) || (j && j.error && (j.error.retry_after || j.error.retry_after_sec)) || 0) || 0;
-    } catch (e) {}
-    if (sec > 0) {
-      var mins = sec >= 60 ? Math.ceil(sec / 60) : 1;
-      base += ' ' + d.after.split('{n}').join(String(mins));
-    }
-    return base;
-  }
+  var RATE_TXT = { ko: '잠시 후 다시 시도해 주세요.', en: 'Please try again later.', ja: 'しばらくしてからもう一度お試しください。', zh: '請稍後再試。', de: 'Bitte versuche es später erneut.', fr: 'Veuillez réessayer plus tard.', es: 'Vuelve a intentarlo más tarde.' };
+  function rateMessage() { return RATE_TXT[String(KP.lang || "ko").toLowerCase()] || RATE_TXT.en; }
   function isRateLimited(st, j) {
     return st === 429 || (j && j.error && j.error.code === 'RATE_LIMITED') || (j && j.ok === false && j.error && /RATE/i.test(String(j.error.code || '')));
   }
@@ -201,7 +179,7 @@
             if (KP.track) KP.track('review_submit', { slug: slug, rating: sent });
           } else if (isRateLimited(rs.status, j)) {
             msg.className = 'rvquick__msg rvquick__msg--err rvquick__msg--rate';
-            msg.textContent = rateMessage(j);
+            msg.textContent = rateMessage();
           } else {
             var code = j && j.error ? j.error.code : '';
             msg.className = 'rvquick__msg rvquick__msg--err';
@@ -387,7 +365,7 @@
             cur.loading = false; load(true);
           } else if (isRateLimited(rs.status, j)) {
             msg.className = 'rvbox__msg rvbox__msg--err rvbox__msg--rate';
-            msg.textContent = rateMessage(j);
+            msg.textContent = rateMessage();
           } else {
             var code = j && j.error ? j.error.code : '';
             msg.className = 'rvbox__msg rvbox__msg--err';

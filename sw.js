@@ -8,7 +8,7 @@
        기존 korenart-* 캐시를 activate 에서 즉시 삭제한다.
    · 이미지·폰트·오디오 등 정적 미디어만 stale-while-revalidate(빠른 표시 + 백그라운드 갱신).
    · /play/ 의 gameok-pwa-* 캐시는 같은 오리진이지만 다른 스코프라 절대 건드리지 않는다. */
-var CACHE = 'korenart-pwa-v9-20261224w21';
+var CACHE = 'korenart-pwa-v10-20261225r2';
 var CORE = [
   '/manifest.ko.json', '/manifest.en.json', '/manifest.ja.json', '/manifest.zh.json',
   '/manifest.de.json', '/manifest.fr.json', '/manifest.es.json',

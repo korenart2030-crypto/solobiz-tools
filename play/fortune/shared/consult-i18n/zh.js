@@ -170,5 +170,20 @@ window.CONSULT_I18N = {
  "listeningFull": "正在聆聽… 說完後請再按一下",
  "micCoach1": "打字不方便嗎？按這個大大的麥克風按鈕，輕鬆說出來就好！",
  "micCoach2": "不要按住，只要輕點一下！慢慢想也不會中斷，說完再按［■ 我說完了］按鈕。",
- "micEmpty": "還沒有聽到聲音，請再按一下大麥克風按鈕說話。"
+ "micEmpty": "還沒有聽到聲音，請再按一下大麥克風按鈕說話。",
+ "autoMemberTag": "會員自動開通・免輸入訂單編號",
+ "autoMemberHint": "會員登入後，不必輸入訂單編號，直接用付款時的電子郵件即可立即使用！",
+ "autoOpenBtnLogin": "登入並自動開啟",
+ "autoOpenBtnReady": "立即開始我的諮詢",
+ "autoPaidReady": "已有一筆付款完成的諮詢（{n}）在等您 — 按一下即可開啟。",
+ "autoNoOrder": "這個電子郵件還沒有確認到已付款的諮詢。請用付款時相同的電子郵件登入。",
+ "autoNeedLogin": "登入後，系統會用您付款的電子郵件自動查找。",
+ "guestSummary": "只有以訪客身分付款時，才請在此輸入訂單編號。",
+ "guestLoginHint": "若是會員，只要登入即可免訂單編號立即開啟。",
+ "payOr": "或付款後立即開始",
+ "petAutoMsg": "登入後就不用訂單編號，馬上就能開啟喔！",
+ "errEmailNoOrder": "這個電子郵件查不到已付款的諮詢。請確認與付款時使用的電子郵件相同。",
+ "errOrderRefunded": "這筆訂單已退款。重新付款後即可立即使用。",
+ "errEmailMismatch": "登入的電子郵件與付款的電子郵件不同。請用付款時的電子郵件登入。",
+ "errLoginRequired": "登入狀態已過期，請重新登入。"
 };

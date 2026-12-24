@@ -107,7 +107,7 @@
         hintCell = -1;
         b = apply(b, 1, idx); KP.v6.sfx('stone'); paint();
         vc('me', 'flip', nf > 1 ? ' ×' + nf : '', { ms: 1200 });
-        if (legal(b, 2).length) { busy = true; status.textContent = KP.t('rx_aiTurn'); setTimeout(aiFn, 380); }
+        if (legal(b, 2).length) { busy = true; status.textContent = KP.t('rx_aiTurn'); setTimeout(aiFn, 680); }
         else if (legal(b, 1).length) { KP.v6.setMsg(msg, KP.t('oth_pass') || ''); vc('opp', 'pass', '', { ms: 1200 }); paint(); }
         else finish();
       }
@@ -135,7 +135,7 @@
             passShown = false; paint();
             if (nfP > 0) vc('opp', 'flip', nfP > 1 ? ' ×' + nfP : '', { ms: 1200 });
             stepTurn();
-          }, 500);
+          }, 700);
           return;
         }
         finish();

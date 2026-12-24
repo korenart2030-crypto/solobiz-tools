@@ -5,10 +5,10 @@
     loc: 'ko', htmlLang: 'ko', dateLocale: 'ko-KR',
     meta: {
       title: '정통 사주팔자 무료 운세 — 오늘의 운수 · 2026 올해운 · 2027 신수 · 평생운 (삼주·사주 정밀 분석)',
-      desc: '태어난 연월일시로 만세력 원국·오행·용신·대운을 정밀하게 풀어 드리는 무료 사주풀이. 재물·사업·직업·진학·결혼·애정·건강·귀인 8대 분야를 오늘·올해·2027년·평생으로 나누어 풀어 드립니다. 가입 없이 무료.'
+      desc: '태어난 연월일시로 만세력 원국·오행·용신·대운을 정밀하게 풀어 드리는 무료 사주풀이. 재물·사업·직업·진학·결혼·애정·건강·귀인 8대 분야를 오늘·올해·2027년·평생으로 나누어 풀어 드립니다. 무료 이용.'
     },
     brand: { name: 'KORENART PRESS', sub: '정통 사주팔자 · 오늘의 운수 · 2027 신수', heroTitle: '정통 사주팔자 · 무료 운세', heroSub: '태어난 연·월·일·시로 만세력 원국을 세우고, 오행의 균형과 용신, 10년 대운까지 — 어디서도 쉽게 못 들으셨던 내 사주의 속살을 풀어 드립니다.' },
-    heroChips: ['가입 없이 100% 무료', '삼주(3柱)·사주(4柱) 정밀 분석', '8대 분야 · 4단계 기간', '이메일 저장은 동의하신 분만'],
+    heroChips: ['무료 이용', '삼주(3柱)·사주(4柱) 정밀 분석', '8대 분야 · 4단계 기간', '이메일 저장은 동의하신 분만'],
     nav: { chart: '내 사주 원국', today: '오늘의 운수', thisYear: '2026 올해운', nextYear: '2027 신수', life: '평생운', related: '함께 보면 좋은 책', zodiac: '도표·출생차트', partner: '상담' },
     langLabel: '언어', themeToggle: '밤/낮 화면 바꾸기', topbar: { store: '📚 책방', play: '🎮 놀이터' },
     ui: {
@@ -398,7 +398,7 @@
       guidesName: '2027 무료 가이드',
       guidesDesc: '시험·세금·건강·생활법률 무료 가이드 모음',
       playName: '무료 게임 놀이터',
-      playDesc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 가입 없이 무료로',
+      playDesc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 무료로',
       titles: {
         'money-leaks': '내 돈 새는 구멍 33가지',
         'etf-dividend-start': '초보 ETF·배당주 적립식 투자 25',
@@ -429,7 +429,7 @@
         { key: 'brain', icon: '🧠', title: '두뇌 나이 테스트', desc: '3분이면 내 두뇌 나이를 확인 — 기억·반응·논리 3단계, 무료·가입 없음.', url: 'https://korenart.kr/play/brain/ko/' },
         { key: 'benefit', icon: '💸', title: '숨은 지원금·환급금 30초 진단', desc: '연령대·가구·상황만 고르면 받을 수 있는 지원금·환급금을 찾아 드려요.', url: 'https://korenart.kr/play/benefit/ko/' },
         { key: 'tarot', icon: '🔮', title: '무료 타로·꿈해몽', desc: '주제를 고르고 카드 3장 — 오늘의 운세와 꿈 해몽까지 무료.', url: 'https://korenart.kr/play/tarot/ko/' },
-        { key: 'games', icon: '🎮', title: 'GAMEOK 무료 게임·퍼즐', desc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 가입 없이 무료로.', url: 'https://korenart.kr/play/ko/' }
+        { key: 'games', icon: '🎮', title: 'GAMEOK 무료 게임·퍼즐', desc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 무료로.', url: 'https://korenart.kr/play/ko/' }
       ]
     },
     reviews: {

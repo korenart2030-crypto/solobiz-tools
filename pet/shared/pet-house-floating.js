@@ -68,6 +68,92 @@
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
+/* companion-motion-v2 */
+
+  // Keep the original portraits when present. Missing portraits get a local fallback.
+  function substitutePortrait(img) {
+    if (!img || !img.matches || !img.matches('.kphf-img,.kphf-pimg,.kpb-avatar__img,.kpb-intro__pet')) return;
+    var box = img.parentElement;
+    if (!box) return;
+    var api = global.korenPetBubble;
+    if (img.hasAttribute('data-kpb-anim') && api && api.avatar) {
+      img.removeAttribute('data-kpb-anim');
+      box.classList.remove('is-anim');
+      img.classList.remove('kpb-intro__pet--anim');
+      img.src = api.avatar('happy').url;
+      return;
+    }
+    var cat = /kitten|calico|russianblue|ragdoll/.test(img.src);
+    var old = box.querySelector('.kp-companion');
+    if (old) old.remove();
+    var fallback=document.createElement('span');
+    fallback.className='kp-companion';
+    fallback.textContent=cat?'🐱':'🐶';
+    fallback.setAttribute('aria-hidden','true');
+    img.style.display='none';
+    box.appendChild(fallback);
+  }
+  function wagWhenAwake(face) {
+    var hour=new Date().getHours();
+    var holder=elImg.parentElement;
+    var photo=holder.querySelector('.kp-wag');
+    var media=face.match(/(?:head_)?([a-z]+_(?:kid|baby|young|adult))_happy[.]webp$/);
+    if(!media || hour<8 || hour>=22 || document.hidden ||
+       document.body.matches('.playing,.detail-open') ||
+       global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if(photo) photo.remove();
+      return;
+    }
+    var src=ASSETS.replace(/pet\/$/,'anim/')+media[1]+'_wag.webp';
+    if(photo && photo.getAttribute('src')===src) return;
+    if(photo) photo.remove();
+    photo=document.createElement('img');
+    photo.className='kp-wag'; photo.alt=''; photo.setAttribute('aria-hidden','true');
+    photo.onload=function(){photo.classList.add('is-ready');};
+    photo.src=src;
+    holder.appendChild(photo);
+  }
+  function portraitLoaded(ev) {
+    var img=ev.target;
+    if (!img || !img.matches || !img.matches('.kphf-img,.kphf-pimg,.kpb-avatar__img,.kpb-intro__pet')) return;
+    img.style.removeProperty('display');
+    var fallback=img.parentElement && img.parentElement.querySelector('.kp-companion');
+    if (fallback) fallback.remove();
+  }
+  document.addEventListener('error',function(ev){substitutePortrait(ev.target);},true);
+  document.addEventListener('load',portraitLoaded,true);
+  document.querySelectorAll('.kpb-avatar__img,.kpb-intro__pet').forEach(function(img){
+    if (img.complete && img.src && !img.naturalWidth) substitutePortrait(img);
+  });
+  // A silent nod stays inside the corner capsule. No new reader overlays or reward requests.
+  var lastGreeting=0;
+  function greet(kind) {
+    if (!elHouse || document.hidden || Date.now()-lastGreeting<4500 ||
+        document.body.matches('.playing,.detail-open') || !elHouse.getClientRects().length) return;
+    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lastGreeting=Date.now();
+    elHouse.setAttribute('data-greet',kind);
+    setTimeout(function(){elHouse.removeAttribute('data-greet');},1250);
+  }
+  document.addEventListener('click',function(ev) {
+    if (!ev.target.closest) return;
+    var path=location.pathname;
+    if (ev.target.closest('.kphf-house,.kphf-feed')) greet('touch');
+    else if (/^\/read\//.test(path) && ev.target.closest('button,a[href^="#p"],[data-page]')) greet('read');
+    else if (/^\/shop\//.test(path) && ev.target.closest('button,summary,a[href^="#"]')) greet('shop');
+    else if (/^\/play\/(fortune|tarot)\//.test(path) && ev.target.closest('button,[role="tab"],select,input[type=radio]')) greet('fortune');
+    else if (/^\/store\//.test(path) && ev.target.closest('[data-cat],button[aria-pressed]')) greet('shelf');
+  },true);
+  document.addEventListener('change',function(ev){
+    if (location.pathname.indexOf('/play/fortune/')===0 && ev.target.matches('select,input[type=radio]')) greet('fortune');
+  });
+  if (/^\/read\//.test(location.pathname)) {
+    global.addEventListener('hashchange',function(){greet('read');});
+    global.addEventListener('scroll',function(){
+      if (global.scrollY > 80 && !lastGreeting) greet('read');
+    },{passive:true,once:false});
+  }
+
   function build() {
     if (built || !document.body) return;
     built = true;
@@ -197,7 +283,7 @@
       if (!root) return;
       var vw = global.innerWidth || document.documentElement.clientWidth || 390;
       var vh = global.innerHeight || document.documentElement.clientHeight || 844;
-      var colL = vw - 10 - 42;      /* 캡슐 열: right:10 · 폭 40(개집)~42(0장) */
+      var colL = vw - 10 - 54;      /* 캡슐 열: right:10 · 폭 40(개집)~42(0장) */
       var colR = vw - 10;
       var best = 0;
       function isStickyOrFixed(el) {
@@ -293,7 +379,7 @@
       for (var i = 0; i < ns.length; i++) {
         var r = ns[i].getBoundingClientRect();
         if (r.width < 1 || r.height < 1) continue;
-        if (r.bottom < top - 2 || r.top > top + 88) continue;
+        if (r.bottom < top - 2 || r.top > top + 106) continue;
         if (r.right < colL || r.left > colR) continue;
         return true;
       }
@@ -303,7 +389,7 @@
 
   function positionPanel(top) {
     try {
-      var h = 78;
+      var h = 102;
       try { var c = root && root.querySelector('.kphf-cap'); if (c) { var cr = c.getBoundingClientRect(); if (cr.height > 0) h = cr.height; } } catch (e0) {}
       elPanel.style.top = Math.round((top || 8) + h + 8) + 'px';
     } catch (e) {}
@@ -317,10 +403,12 @@
     if (open) {
       positionPanel(parseInt(root.style.getPropertyValue('--kphf-top') || '8', 10) || 8);
       elPanel.hidden = false;
+      elPanel.setAttribute('aria-label',fb('room'));
       render();
       try { elPanel.classList.remove('is-in'); void elPanel.offsetWidth; elPanel.classList.add('is-in'); } catch (e) {}
     } else {
       try { elPanel.classList.remove('is-in'); } catch (e) {}
+      if(elPanel.contains(document.activeElement)) elHouse.focus({preventScroll:true});
       elPanel.hidden = true;
     }
   }
@@ -350,10 +438,12 @@
       try { hungry = hasPet && core.isHungry(s, core.nowOf(s)); } catch (e2) {}
       var emo = hungry ? 'hungry' : 'happy';
       var face = ASSETS + 'head_' + (hasPet ? imgPrefix(s) : 'puppy') + '_' + stg + '_' + (hasPet ? emo : 'happy') + '.webp';
+      if (!hasPet) face=face.replace('head_puppy_baby_','puppy_baby_');
       if (elImg.getAttribute('src') !== face) elImg.setAttribute('src', face);
       elImg.alt = hasPet ? t('pet.alt', fb('noPet')).replace('{name}', s.name || '') : fb('noPet');
       if (elPImg.getAttribute('src') !== face) elPImg.setAttribute('src', face);
       elPImg.alt = elImg.alt;
+      wagWhenAwake(face);
 
       var body = hasPet ? Math.max(0, Math.min(100, Math.round(+s.body || 0))) : 0;
       var mind = hasPet ? Math.max(0, Math.min(100, Math.round(+s.mind || 0))) : 0;
@@ -632,7 +722,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20261225w5';
+    var APP_VER = '20261225w6';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}

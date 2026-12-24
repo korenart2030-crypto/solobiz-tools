@@ -295,7 +295,7 @@
           var mine = genMoves(bd, 1);
           if (!mine.length) { loseGame(); return; }
           side = 1; statusText(); paint();
-        }, 220);
+        }, 700);
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('chkWin'));

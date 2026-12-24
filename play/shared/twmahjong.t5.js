@@ -141,7 +141,7 @@
     return null;
   }
 
-  /* 2026-12-23 — AI 버리기: 단계·성향별 제어된 확률 변동(최고 단계도 확률 0 아님) + 변칙 수 */
+  
   function aiChooseDiscard(hand, st) {
     var c = countsOf(hand);
     var stg = Math.min(15, (st && st.stage) || 0);
@@ -258,7 +258,7 @@
         } else {
           st.turn = st.dealer; st.phase = 'ai';
           paint();
-          timer = setTimeout(function () { aiTurn(st.dealer, true); }, 320);
+          timer = setTimeout(function () { aiTurn(st.dealer, true); }, 700);
         }
       }
       function findAnkan(hand) {
@@ -274,7 +274,7 @@
           flushFlowerLogs();
           if (t === null) { finishDraw(); return; }
           if (canWinHand(st.players[p].hand, st.players[p].melds)) {
-            vc('opp', '', '', { text: '自摸!', ms: 1450 });
+            vc('opp', '', '', { text: (UI.selfDraw || '自摸!'), ms: 1450 });
             finishRound({ kind: 'win', settle: settle(st, p, true, null) });
             return;
           }
@@ -283,7 +283,7 @@
           if (addT != null) {
             var km = null; st.players[p].melds.forEach(function (m) { if (m.type === 'pon' && m.tiles[0] === addT && !km) km = m; });
             if (km) {
-              vc('opp', '', '', { text: '加槓!', ms: 1350 });
+              vc('opp', '', '', { text: (UI.addedKan || '加槓!'), ms: 1350 });
               km.type = 'kan'; km.tiles = [addT, addT, addT, addT]; km.added = true;
               var kx = st.players[p].hand.indexOf(addT); if (kx >= 0) st.players[p].hand.splice(kx, 1);
               var rp = drawFor(st, p); flushFlowerLogs();
@@ -325,7 +325,7 @@
             st.phase = 'claim'; paint(); return;
           }
           log('aiHu', { name: pName(q) });
-          vc('opp', '', '', { text: '胡了!', ms: 1450 });
+          vc('opp', '', '', { text: (UI.btnHu || '胡了!'), ms: 1450 });
           finishRound({ kind: 'win', settle: settle(st, q, false, fromP) });
           return;
         }
@@ -364,7 +364,7 @@
         if (kind === 'pon') { removeN(d, 2); st.players[p].melds.push({ type: 'pon', tiles: [d, d, d], from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
         else if (kind === 'kan') { removeN(d, 3); st.players[p].melds.push({ type: 'kan', tiles: [d, d, d, d], from: fromP, concealed: false }); if (disc[disc.length - 1] === d) disc.pop(); }
         else if (kind === 'chi' && opt) { removeN(opt[0], 1); removeN(opt[1], 1); var tiles = [d, opt[0], opt[1]].sort(function (a, b) { return a - b; }); st.players[p].melds.push({ type: 'chi', tiles: tiles, from: fromP }); if (disc[disc.length - 1] === d) disc.pop(); }
-        vc('opp', '', '', { text: kind === 'pon' ? '碰!' : (kind === 'kan' ? '槓!' : '吃!'), ms: 1400 });
+        vc('opp', '', '', { text: kind === 'pon' ? (UI.btnPon || '碰!') : (kind === 'kan' ? (UI.btnKan || '槓!') : (UI.btnChi || '吃!')), ms: 1400 });
         if (kind === 'kan') { var rep = drawFor(st, p); flushFlowerLogs(); if (rep === null) { finishDraw(); return; } if (canWinHand(hand, st.players[p].melds)) { finishRound({ kind: 'win', settle: settle(st, p, true, null) }); return; } }
         /* 加槓: 같은 패가 손에 남아 있으면 바로 승격 */
         var addT = findAddedKan(hand, st.players[p].melds);
@@ -393,7 +393,7 @@
         } else {
           st.phase = 'ai';
           paint();
-          timer = setTimeout(function () { aiTurn(nx, false); }, 300);
+          timer = setTimeout(function () { aiTurn(nx, false); }, 700);
         }
       }
       function humanDraw() {
@@ -448,7 +448,7 @@
           st.players[0].melds.push({ type: 'pon', tiles: [d, d, d], from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youPon', { tile: tileName(d) });
-          vc('me', '', '', { text: '碰!', ms: 1400 });
+          vc('me', '', '', { text: (UI.btnPon || '碰!'), ms: 1400 });
           st.claims = null; st.turn = 0; st.phase = 'discard'; st.humanCanHu = false; st.ankan = findAnkan(hand);
           paint(); return;
         }
@@ -457,7 +457,7 @@
           st.players[0].melds.push({ type: 'kan', tiles: [d, d, d, d], from: cl.from, concealed: false });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youKan', { tile: tileName(d) });
-          vc('me', '', '', { text: '槓!', ms: 1400 });
+          vc('me', '', '', { text: (UI.btnKan || '槓!'), ms: 1400 });
           st.claims = null; st.turn = 0;
           var rep = drawFor(st, 0); flushFlowerLogs();
           if (rep === null) { finishDraw(); return; }
@@ -473,14 +473,14 @@
           st.players[0].melds.push({ type: 'chi', tiles: tiles, from: cl.from });
           if (disc[disc.length - 1] === d) disc.pop();
           log('youChi', { tile: tileName(d), set: tiles.map(tileName).join(' ') });
-          vc('me', '', '', { text: '吃!', ms: 1400 });
+          vc('me', '', '', { text: (UI.btnChi || '吃!'), ms: 1400 });
           st.claims = null; st.turn = 0; st.phase = 'discard'; st.humanCanHu = false; st.ankan = findAnkan(hand);
           paint(); return;
         }
       }
       function doHuSelf() {
         if (!aliveOk() || !st.humanCanHu) return;
-        vc('me', '', '', { text: '自摸!', ms: 1450 });
+        vc('me', '', '', { text: (UI.selfDraw || '自摸!'), ms: 1450 });
         finishRound({ kind: 'win', settle: settle(st, 0, true, null) });
       }
       function doKaKan(t) {
@@ -491,7 +491,7 @@
         var kx = hand.indexOf(t); hand.splice(kx, 1);
         km.type = 'kan'; km.tiles = [t, t, t, t]; km.added = true;
         log('youKan', { tile: tileName(t) });
-        vc('me', '', '', { text: '加槓!', ms: 1350 });
+        vc('me', '', '', { text: (UI.addedKan || '加槓!'), ms: 1350 });
         st.claims = null;
         var rep = drawFor(st, 0); flushFlowerLogs();
         if (rep === null) { finishDraw(); return; }
@@ -506,7 +506,7 @@
         for (var i = 0; i < 4; i++) { var k = hand.indexOf(t); if (k >= 0) hand.splice(k, 1); }
         st.players[0].melds.push({ type: 'kan', tiles: [t, t, t, t], from: 0, concealed: true });
         log('youKan', { tile: tileName(t) });
-        vc('me', '', '', { text: '暗槓!', ms: 1300 });
+        vc('me', '', '', { text: (UI.btnAnkan || '暗槓!'), ms: 1300 });
         var rep = drawFor(st, 0); flushFlowerLogs();
         if (rep === null) { finishDraw(); return; }
         st.drawn = rep;
@@ -535,7 +535,7 @@
         var taiBox = KP.h('div', { class: 'tmj__tai', 'data-tmj-tai': String(s.tai) }, [
           KP.h('b', { text: Lf('taiTotal', { n: s.tai, pts: s.pts }) }),
           KP.h('div', { class: 'tmj__taitags' }, s.lines.map(function (k) {
-            var txt = k === 'taiBase' ? L('taiBase') : k === 'taiSelf' ? L('taiSelf') : k === 'taiClosedSelf' ? '門清自摸 +3台' : k === 'taiClosed' ? L('taiClosed') : k === 'taiDealer' ? L('taiDealer') : Lf('taiFlower', { n: s.flowerN });
+            var txt = k === 'taiBase' ? L('taiBase') : k === 'taiSelf' ? L('taiSelf') : k === 'taiClosedSelf' ? (UI.taiClosedSelf || '門清自摸 +3台') : k === 'taiClosed' ? L('taiClosed') : k === 'taiDealer' ? L('taiDealer') : Lf('taiFlower', { n: s.flowerN });
             return KP.h('span', { class: 'tmj__taitag', text: txt });
           }))
         ]);
@@ -576,7 +576,7 @@
           var box = KP.h('div', { class: 'tmj__ai' + (st.turn === p && !st.over ? ' is-turn' : ''), 'data-tmj-ai': String(p) }, [
             KP.h('div', { class: 'tmj__ainame' }, [KP.h('b', { text: pName(p) }), KP.h('span', { class: 'tmj__aicount', text: ' ' + Lf('tileCount', { n: pl.hand.length }) })]),
             backRow,
-            KP.h('div', { class: 'tmj__aimeld' }, pl.melds.length ? pl.melds.map(meldEl) : [KP.h('span', { class: 'tmj__aif', text: '花 ' + pl.flowers.length + ' · 捨 ' + pl.discards.length + (pl.discards.length ? ' · ' + tileName(pl.discards[pl.discards.length - 1]) : '') })])
+            KP.h('div', { class: 'tmj__aimeld' }, pl.melds.length ? pl.melds.map(meldEl) : [KP.h('span', { class: 'tmj__aif', text: (UI.flowerWord || '花') + ' ' + pl.flowers.length + ' · ' + (UI.discardShort || '捨') + ' ' + pl.discards.length + (pl.discards.length ? ' · ' + tileName(pl.discards[pl.discards.length - 1]) : '') })])
           ]);
           aiRow.appendChild(box);
         }
@@ -587,12 +587,12 @@
           center.appendChild(KP.h('span', { class: 'tmj__lastlbl', text: ' → ' }));
           center.appendChild(tileEl(st.lastDiscard.t, { 'data-tmj-last': '1' }, 'span'));
         }
-        if (st.practice && !st.over) center.appendChild(KP.h('span', { class: 'tmj__practice', text: '練習局' }));
+        if (st.practice && !st.over) center.appendChild(KP.h('span', { class: 'tmj__practice', text: (UI.practice || '練習局') }));
 
         /* 我的亮牌 + 花牌 */
         KP.clear(meMelds);
         st.players[0].melds.forEach(function (m) { meMelds.appendChild(meldEl(m)); });
-        if (st.players[0].flowers.length) meMelds.appendChild(KP.h('span', { class: 'tmj__fl', text: '花: ' + st.players[0].flowers.map(tileName).join(' ') }));
+        if (st.players[0].flowers.length) meMelds.appendChild(KP.h('span', { class: 'tmj__fl', text: (UI.flowerWord || '花') + ': ' + st.players[0].flowers.map(tileName).join(' ') }));
 
         /* 手牌 */
         KP.clear(handRow);

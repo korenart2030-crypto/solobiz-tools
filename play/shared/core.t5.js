@@ -21,71 +21,71 @@
     ko: {
       exit: '✕ 나가기', lobby: '← 놀이터', selectTitle: '급수 선택', entry: '🎮 게임 입장', picked: '선택한 급수',
       guideTitle: '모드 안내', guideAiTitle: '🤖 1인 AI 대전',
-      guideAi: '내 차례에 바로 두고, 이기면 다음 급수로 차근차근 올라가요. 전부 100% 무료예요.',
+      guideAi: '내 차례에 바로 두고, 이기면 다음 급수로 차근차근 올라가요. 전부 무료예요.',
       guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
       guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 1,000만 냥 = 열람권 1장.',
-      guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [← 뒤로]나 [✕ 닫기]를 누르면 위의 대분류 탭을 누르지 않고 바로 게임 목록으로 돌아갈 수 있어요.',
-      guideLock: "입문·초급·중급은 전 단계 100% 무료예요. 고급은 첫 단계까지 무료이고, 이메일을 한 번 등록하면 이 게임의 고급 나머지가 바로 열려요(+전자책 열람권 1장). 미션(무료 회원 가입 후 +5장 / 친구 추천 +1장)을 하나만 하면 모든 게임의 고급·최고 난이도가 영구 해제돼요. 유료 구독자는 즉시 전부 열려요.",
+      guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 닫기]를 누르면 위의 대분류 탭을 누르지 않고 바로 게임 목록으로 돌아갈 수 있어요.',
+      guideLock: "입문·초급·중급은 전 단계 무료예요. 고급은 첫 단계까지 무료이고, 이메일을 한 번 등록하면 이 게임의 고급 나머지가 바로 열려요(+전자책 열람권 1장). 미션(무료 회원 가입 후 +5장 / 친구 추천 +1장)을 하나만 하면 모든 게임의 고급·최고 난이도가 영구 해제돼요. 유료 구독자는 즉시 전부 열려요.",
       curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
     },
     en: {
       exit: '✕ Exit', lobby: '← Lobby', selectTitle: 'Choose your level', entry: '🎮 Enter game', picked: 'Selected level',
       guideTitle: 'Game modes', guideAiTitle: '🤖 Solo vs AI',
-      guideAi: 'Play right away on your turn. Win and climb to the next level — 100% free.',
+      guideAi: 'Play right away on your turn. Win and climb to the next level — free.',
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
-      guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [← Back] or [✕ Close] during play to go straight back to the game list — no need to tap the top category tabs.',
-      guideLock: "Starter, Beginner and Intermediate are 100% free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick partner mission (sign up free with a partner and come back, +5 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
+      guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Close] during play to go straight back to the game list — no need to tap the top category tabs.',
+      guideLock: "Starter, Beginner and Intermediate are free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick partner mission (sign up free with a partner and come back, +5 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
       exit: '✕ やめる', lobby: '← ロビー', selectTitle: '級を選ぶ', entry: '🎮 ゲーム開始', picked: '選択した級',
       guideTitle: 'モード案内', guideAiTitle: '🤖 1人AI対戦',
-      guideAi: '自分の番にすぐ打てます。勝てば次の級へ少しずつ上がります。すべて100%無料です。',
+      guideAi: '自分の番にすぐ打てます。勝てば次の級へ少しずつ上がります。すべて無料です。',
       guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
       guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
       guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[← 戻る]や[✕ 閉じる]を押すと、上の大分類タブを押さずにすぐゲーム一覧へ戻れます。',
-      guideLock: "入門・初級・中級は全ステージ100%無料です。上級は最初の1ステージまで無料、メールを1回登録するとこのゲームの上級の残りがすぐに開きます（電子書籍チケット+1枚）。ミッション（無料会員登録して戻ると+5枚／友だち紹介+1枚）を1つこなすと、全ゲームの上級・最上級がずっと解放されます。有料サブスクはミッションなしで全難易度がすぐに解放！",
+      guideLock: "入門・初級・中級は全ステージ無料です。上級は最初の1ステージまで無料、メールを1回登録するとこのゲームの上級の残りがすぐに開きます（電子書籍チケット+1枚）。ミッション（無料会員登録して戻ると+5枚／友だち紹介+1枚）を1つこなすと、全ゲームの上級・最上級がずっと解放されます。有料サブスクはミッションなしで全難易度がすぐに解放！",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
     zh: {
       exit: '✕ 離開', lobby: '← 大廳', selectTitle: '選擇等級', entry: '🎮 進入遊戲', picked: '已選等級',
       guideTitle: '模式說明', guideAiTitle: '🤖 單人 AI 對戰',
-      guideAi: '輪到你就直接落子，贏了再一步步升到下一等級。全部 100% 免費。',
+      guideAi: '輪到你就直接落子，贏了再一步步升到下一等級。全部 免費。',
       guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「金幣」遊戲幣和高手對決的專用房。',
       guideBigTitle: '🔥 高手大局', guideBig: '用「金幣」遊戲幣和高手對決的專用房。1,000 萬金幣 = 圖書券 1 張。',
       guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[← 返回]或[✕ 關閉]，不必按上方大分類，就能直接回到遊戲列表。',
-      guideLock: "入門、初級、中級全部關卡 100% 免費。高級第一關也免費，登記一次電郵即可開啟本遊戲高級的其餘關卡（電子書閱覽券 +1 張）。完成一項任務（免費註冊並回到本頁 +5 張／推薦好友 +1 張），所有遊戲的高級與最高難度永久解鎖。付費訂閱不需任務，全難度立即開啟！",
+      guideLock: "入門、初級、中級全部關卡 免費。高級第一關也免費，登記一次電郵即可開啟本遊戲高級的其餘關卡（電子書閱覽券 +1 張）。完成一項任務（免費註冊並回到本頁 +5 張／推薦好友 +1 張），所有遊戲的高級與最高難度永久解鎖。付費訂閱不需任務，全難度立即開啟！",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
     },
     de: {
       exit: '✕ Beenden', lobby: '← Spielplatz', selectTitle: 'Stufe wählen', entry: '🎮 Spiel starten', picked: 'Gewählte Stufe',
       guideTitle: 'Spielmodi', guideAiTitle: '🤖 1 Spieler gegen KI',
-      guideAi: 'Zieh gleich bei deinem Zug. Wenn du gewinnst, geht es Stufe für Stufe höher. Alles 100 % gratis.',
+      guideAi: 'Zieh gleich bei deinem Zug. Wenn du gewinnst, geht es Stufe für Stufe höher. Alles gratis.',
       guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Münzen-Spielgeld.',
       guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Münzen-Spielgeld. 10 Mio. Münzen = 1 Buch-Pass.',
-      guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [← Zurück] oder [✕ Schließen] während des Spiels kommst du ohne Umweg über die oberen Tabs direkt zur Spieleliste zurück.',
-      guideLock: "Einstieg, Anfänger und Mittelstufe sind 100 % kostenlos. Auch die erste Fortgeschrittenen-Stufe ist frei – eine E-Mail-Registrierung öffnet die übrigen Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass). EINE kurze Mission (beim Partner kostenlos registrieren +5 Pässe / Freund empfehlen +1 Pass) schaltet Fortgeschritten & Experte aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
+      guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Schließen] während des Spiels kommst du ohne Umweg über die oberen Tabs direkt zur Spieleliste zurück.',
+      guideLock: "Einstieg, Anfänger und Mittelstufe sind kostenlos. Auch die erste Fortgeschrittenen-Stufe ist frei – eine E-Mail-Registrierung öffnet die übrigen Fortgeschrittenen-Stufen dieses Spiels (+1 Buch-Pass). EINE kurze Mission (beim Partner kostenlos registrieren +5 Pässe / Freund empfehlen +1 Pass) schaltet Fortgeschritten & Experte aller Spiele für immer frei. Abonnenten öffnen sofort alles ohne Mission!",
       curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
     },
     fr: {
       exit: '✕ Quitter', lobby: '← Aire de jeux', selectTitle: 'Choisir le niveau', entry: '🎮 Lancer le jeu', picked: 'Niveau choisi',
       guideTitle: 'Modes de jeu', guideAiTitle: '🤖 1 joueur contre l’IA',
-      guideAi: 'Jouez dès votre tour. Si vous gagnez, vous montez petit à petit au niveau suivant. Tout est 100 % gratuit.',
+      guideAi: 'Jouez dès votre tour. Si vous gagnez, vous montez petit à petit au niveau suivant. Tout est gratuit.',
       guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
       guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 10 M de pièces = 1 Pass Livre.',
-      guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [← Retour] ou [✕ Fermer] vous ramène directement à la liste des jeux, sans passer par les onglets du haut.',
-      guideLock: "Initiation, Débutant et Intermédiaire sont 100 % gratuits. Le premier niveau Avancé est aussi gratuit : une inscription e-mail ouvre le reste des niveaux Avancé de ce jeu (+1 Pass Livre). UNE petite mission — inscrivez-vous gratuitement chez le partenaire puis revenez (+5 pass) ou recommandez à un ami (+1 pass) — débloque pour toujours Avancé et Expert de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
+      guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Fermer] vous ramène directement à la liste des jeux, sans passer par les onglets du haut.',
+      guideLock: "Initiation, Débutant et Intermédiaire sont gratuits. Le premier niveau Avancé est aussi gratuit : une inscription e-mail ouvre le reste des niveaux Avancé de ce jeu (+1 Pass Livre). UNE petite mission — inscrivez-vous gratuitement chez le partenaire puis revenez (+5 pass) ou recommandez à un ami (+1 pass) — débloque pour toujours Avancé et Expert de tous les jeux. Un abonnement ouvre tout instantanément, sans mission !",
       curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
     },
     es: {
       exit: '✕ Salir', lobby: '← Plaza de juegos', selectTitle: 'Elegir nivel', entry: '🎮 Entrar al juego', picked: 'Nivel elegido',
       guideTitle: 'Modos de juego', guideAiTitle: '🤖 1 jugador contra la IA',
-      guideAi: 'Juega en cuanto sea tu turno. Si ganas, subes poco a poco al siguiente nivel. Todo es 100 % gratis.',
+      guideAi: 'Juega en cuanto sea tu turno. Si ganas, subes poco a poco al siguiente nivel. Todo es gratis.',
       guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
       guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 10 millones de monedas = 1 Pase de Libro.',
-      guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [← Atrás] o [✕ Cerrar] te devuelve directamente a la lista de juegos, sin tocar las pestañas de arriba.',
-      guideLock: "Iniciación, Principiante e Intermedio son 100 % gratis. El primer nivel Avanzado también es gratis: un registro por correo abre el resto de los niveles Avanzado de este juego (+1 Pase de Libro). UNA misión rápida — regístrate gratis en el socio y vuelve (+5 pases) o recomienda a un amigo (+1 pase) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
+      guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Cerrar] te devuelve directamente a la lista de juegos, sin tocar las pestañas de arriba.',
+      guideLock: "Iniciación, Principiante e Intermedio son gratis. El primer nivel Avanzado también es gratis: un registro por correo abre el resto de los niveles Avanzado de este juego (+1 Pase de Libro). UNA misión rápida — regístrate gratis en el socio y vuelve (+5 pases) o recomienda a un amigo (+1 pase) — desbloquea para siempre Avanzado y Experto de todos los juegos. ¡Con la suscripción todo se abre al instante, sin misión!",
       curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
   };
@@ -786,27 +786,27 @@
     var FREE = 2;
     var SUB_DEFAULT = 'https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH';
     var K_TOKEN = 'korenart_member_token_v1', K_EMAIL = 'knplay_member_email_v1', K_REF = 'korenart_ref_code_v1';
-    var K_GAMES = 'knplay_unlocked_games_v1', K_AI = 'knplay_ai_unlocked_v1', K_WAIT = 'knplay_ai_wait_v1';
+    var K_GAMES = 'knplay_unlocked_games_v1', K_AI = 'knplay_ai_unlocked_v1', K_MISSION = 'knplay_mission_pending_v2';
     var K_PASS = 'knplay_allgames_pass_v1';   /* 설치 보상: 전 게임 10판 프리패스 {left, at} */
     var K_REFS = 'knplay_ref_shared_v1', K_AIDONE = 'knplay_ai_done_v1';
-    var K_BREF = 'knplay_bonus_ref_v1', K_BAI = 'knplay_bonus_ai_v1';
+    var K_BREF = 'knplay_bonus_ref_v1';
     var API = (window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
-    var WAIT_MS = 20000;
+    var activeMission = null;
     var modal = null, pending = null, aiBtn = null, msg2 = null, listenersOn = false;
     var FB = {
-      gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One mission unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Starter, Beginner, Intermediate and the first Advanced stage are free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One mission unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
       gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick partner mission first (sign up free with a partner and come back, +5 passes) to unlock Advanced & Expert levels of every game forever; ③ a subscription opens everything instantly.',
       gatePlayBtn: '▶ Play this level',
       gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Sign up free with a partner and come back (+5 passes) to unlock Advanced & Expert levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
-      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Starter, Beginner, Intermediate and the first Advanced stage are 100% free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One quick partner mission (sign up free with a partner and come back, +5 passes first) unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
+      gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Starter, Beginner, Intermediate and the first Advanced stage are free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One quick partner mission (sign up free with a partner and come back, +5 passes first) unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
       gateOpt1Title: '① Email registration (first time only) — current game’s remaining Advanced levels + 1 free Book Pass', gateOpt1Desc: 'Register your email once and the rest of this game’s Advanced levels open right away. You also get 1 free Book Pass for ebooks. Already registered? No need to enter it again.',
       gateOpt2Title: '② Quick mission — Advanced & Expert levels of ALL games forever + Book Passes (free sign-up +5 first · friend share +1 backup)', gateOpt2Desc: 'Start with the partner mission — sign up free with a partner and come back (+5 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
-      gateOpt3Title: '③ Monthly/yearly ad-free subscription — everything unlocked instantly, no mission', gateOpt3Desc: 'A subscription with no ads opens every level of every game immediately — 2.99 €/month or yearly.',
+      gateOpt3Title: '③ Monthly/yearly ad-free subscription — everything unlocked instantly, no mission', gateOpt3Desc: 'A subscription with no ads opens every level of every game immediately — $2.99/month ($24.99/yr).',
       gateRefBtn: '💬 Share with a friend (+1 pass)', gateAi2Btn: '✨ Sign up free with {partner} → 5 free book passes', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
       gateStage2Missing: 'Finish ① email registration first and everything unlocks right away!', gateAlready: '✓ Email registration complete — no need to enter it again',
       gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Partner mission confirmed',
       gateMissionDone: '🎉 Advanced & Expert levels of every game are unlocked forever! +{n} Book Passes added!',
-      gateAiFast: 'Your free sign-up isn’t confirmed yet. Finish signing up and come back to this screen — it unlocks automatically.', gateM2ShareText: '🎮 100% free games & puzzles'
+      gateAiFast: 'Your free sign-up isn’t confirmed yet. Finish signing up and come back to this screen — it unlocks automatically.', gateM2ShareText: '🎮 free games & puzzles'
     };
     function t(k, v) { var x = KP.t(k, v); if (x === k && FB[k]) { x = FB[k]; if (v) for (var q in v) x = x.split('{' + q + '}').join(v[q]); } return x; }
     function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -822,21 +822,15 @@
     function usePass() { var n = passLeft(); if (n <= 0) return 0; n--; s(K_PASS, JSON.stringify({ left: n, at: Date.now() })); return n; }
     function refShared() { return g(K_REFS) === '1'; }
     function aiDone() { return g(K_AIDONE) === '1'; }
-    function stage2Done() { return refShared() || aiDone(); }
+    function stage2Done() { return refShared(); }
     function adFree() { try { return (typeof adFreeOn === 'function') && adFreeOn(); } catch (e) { return false; } }
     function appMode() { try { return window.GAMEOK_APP_MODE === true; } catch (e) { return false; } }
     function subUrl() {
       try { if (window.GAMEOK_APP_MODE === true) return ''; if (typeof window.KORENART_SUBSCRIBE_URL === 'string' && window.KORENART_SUBSCRIBE_URL) return window.KORENART_SUBSCRIBE_URL; } catch (e) {}
       return SUB_DEFAULT;
     }
-    /* 2026-12-22 v10 5단 난이도 잠금 최종 규칙 (모든 게임 공통 · 전 언어):
-       · 입문(g=0) + 초급(g=1) + 중급(g=2): 전 단계 100% 무료 오픈 (가입 없이)
-       · 고급(g=3): 첫 1단계만 무료 오픈, 나머지는 아래 1단계로 해제
-       · 1단계 — 이메일 등록 (최초 1회): 현재 게임의 고급(g=3) 나머지 잠금 해제 + 전자책 무료 열람권 1장
-              (이미 등록한 회원에게는 이메일을 다시 묻지 않고 그 게임 고급을 바로 열어 준다)
-       · 2단계 — 친구 추천(+1장) 또는 해외 승인 제휴(파트너) 20초 미션(+3장) 중 하나: 전체 모든 게임의 고급 + 최고 난이도(g=4) 영구 해제
-       · 3단계 — 월/연 유료 구독: 미션 없이 전부 즉시 해제 (광고 0)
-       · 설치 보상 프리패스(10판)는 그대로 사용 가능 */
+
+
     function stageGroup(id, idx) {
       try {
         var sm = KP.data && KP.data.stageMeta && KP.data.stageMeta[id];
@@ -870,7 +864,7 @@
       }
     }
     function unlockGame(id) { var a = unlockedGames(); if (a.indexOf(id) < 0) { a.push(id); s(K_GAMES, JSON.stringify(a)); } }
-    function unlockAll() { s(K_AI, '1'); try { localStorage.removeItem(K_WAIT); } catch (e) {} }
+    function unlockAll() { s(K_AI, '1'); }
     function persist(method, gameId) {
       var tk = token(); if (!tk) return;
       apiPost('play_unlock', { token: tk, method: method, game_id: gameId || '', lang: KP.lang }).catch(function () {});
@@ -882,21 +876,22 @@
         .then(function (r) { return r.text(); })
         .then(function (t2) { var j = null; try { j = JSON.parse(t2); } catch (e) {} if (!j || typeof j !== 'object') throw { code: 'SERVER_ERROR' }; if (j.ok === true) return j.data || {}; throw (j.error || { code: 'SERVER_ERROR' }); });
     }
-    /* 2단계 보상: 친구 추천 +1장 · 피클 AI 20초 +3장 (이메일 등록 +1장은 grantEmailSignup 이 지급) */
+
     function grantStage2() {
       var n = 0;
       if (refShared() && g(K_BREF) !== '1') { s(K_BREF, '1'); n += 1; }
-      if (aiDone() && g(K_BAI) !== '1') { s(K_BAI, '1'); n += 5; }
       if (n > 0) { try { if (KP.tickets) KP.tickets.add(n, 'stage2_unlock'); } catch (e) {} }
       return n;
     }
-    function completeAll(gameId) {
-      if (isAi()) return;
-      var n = grantStage2();
+    function completeAll(gameId, verifiedCredits) {
+      var verified = arguments.length > 1;
+      if (!verified && isAi()) return;
+      var n = verified ? verifiedCredits : grantStage2();
       unlockAll();
       persist('ai_all', gameId || '');
       KP.track('gate_unlock', { method: (refShared() && aiDone()) ? 'ref_and_ai' : (refShared() ? 'ref_share' : 'ai'), partner: (curOffer && curOffer.partner) || (KP.data.aiGate || {}).partner || '', from: gameId || '' });
-      KP.toast(t('gateMissionDone', { n: n }));
+      if (n > 0) KP.toast(t('gateMissionDone', { n: n }));
+      else if (verified) KP.toast(t('gateM3Done'));
       if (typeof window.__kpOnUnlock === 'function') { try { window.__kpOnUnlock(); } catch (e) {} }
       try { renderKeepBar(); renderUnlockBar(); } catch (e) {}
     }
@@ -929,8 +924,8 @@
       if (!isRegistered() && msg2) msg2.textContent = t('gateStage2Missing');
       refreshMission();
     }
-    /* KORENART-GAME-BUGFIX-20261224 P0-3 — navigator.share() 가 성공(resolve)했을 때만 지급. 취소·실패(.catch)는 지급하지 않는다.
-       폴백(복사)은 복사 후 최소 5초 대기 + (가능하면) 클립보드 확인 후에만 지급 (ticket-loop shareAction 과 동일). */
+    
+
     function shareRef() {
       if (refSharing || g(K_REFS) === '1') return;
       var url = location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=friend';
@@ -963,27 +958,86 @@
         }
       } catch (e) { refSharing = false; }
     }
-    function onAiElapsed() {
-      s(K_AIDONE, '1');
-      try { localStorage.removeItem(K_WAIT); } catch (e) {}
-      if (isRegistered()) {
-        completeAll(pending ? pending.id : '');
-        finish(true);
-      } else {
-        if (msg2) msg2.textContent = t('gateStage2Missing');
-        refreshMission();
+    var missionLogin = { ko: '로그인한 뒤 미션을 시작해 주세요.', en: 'Sign in to start the mission.', ja: 'ログインしてからミッションを始めてください。', zh: '請先登入再開始任務。', de: 'Melde dich an, um die Mission zu starten.', fr: 'Connectez-vous pour commencer la mission.', es: 'Inicia sesión para empezar la misión.' };
+    var missionRetry = { ko: '잠시 후 다시 시도해 주세요.', en: 'Please try again later.', ja: 'しばらくしてからもう一度お試しください。', zh: '請稍後再試。', de: 'Bitte versuche es später erneut.', fr: 'Veuillez réessayer plus tard.', es: 'Vuelve a intentarlo más tarde.' };
+    function missionNotice(dict) {
+      var text = dict[KP.lang] || dict.en;
+      if (msg2) msg2.textContent = text;
+      KP.toast(text);
+    }
+    function askForLogin() {
+      missionNotice(missionLogin);
+      try {
+        if (window.KorenartMember && typeof window.KorenartMember.openSignup === 'function') { window.KorenartMember.openSignup({ from: 'ticket_login_gate' }); return; }
+        if (!modal) openEmailSignup();
+      } catch (e) {}
+    }
+    window.addEventListener('click', function (e) {
+      if (token() || !e.target || !e.target.closest || !e.target.closest('a[data-gate-ai],a[data-nyang-funnel-mission]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      askForLogin();
+    }, true);
+    function requestReward(tk, action) {
+      var url = new URL(API, location.href);
+      url.pathname = action ? '/api/reward/mission_event' : '/api/reward/status';
+      url.search = ''; url.hash = '';
+      var options = { method: action ? 'POST' : 'GET', redirect: 'error', cache: 'no-store', headers: { Authorization: 'Bearer ' + tk } };
+      if (action) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify({ token: tk, source: 'ai_mission', action: action });
+        options.keepalive = true;
       }
+      return fetch(url.href, options).then(function (r) {
+        if (!r.ok) throw new Error('request');
+        return r.json();
+      }).then(function (j) {
+        if (!j || j.ok !== true || !tk || token() !== tk) throw new Error('request');
+        return j;
+      });
+    }
+    function refreshReward(tk) {
+      return requestReward(tk, null).then(function (j) {
+        if (token() !== tk || !Number.isSafeInteger(j.free_credits) || j.free_credits < 0) return;
+        var m = memberCached() || {};
+        m.free_credits = j.free_credits;
+        s('korenart_member_v1', JSON.stringify(m));
+        document.dispatchEvent(new CustomEvent('km:member'));
+        if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true);
+      }).catch(function () { if (token() === tk) missionNotice(missionRetry); });
+    }
+    function forgetMission(m) {
+      if (m !== activeMission) return;
+      activeMission = null;
+      try { sessionStorage.removeItem(K_MISSION); } catch (e) {}
     }
     function onChange() {
-      if (document.visibilityState === 'hidden') return;
-      var w = parseInt(g(K_WAIT) || '0', 10);
-      if (!w || isAi()) return;
-      var elapsed = Date.now() - w;
-      if (elapsed >= WAIT_MS) {
-        onAiElapsed();
-      } else if (elapsed >= 500 && msg2) {
-        msg2.textContent = t('gateAiFast');
-      }
+      var m = activeMission;
+      if (!m || document.visibilityState === 'hidden' || m.checking) return;
+      if (m.tk !== token()) { forgetMission(m); return; }
+      if (m.starting) { m.returned = true; return; }
+      m.checking = true;
+      requestReward(m.tk, 'return').then(function (j) {
+        if (m !== activeMission || m.tk !== token()) return;
+        if (j.granted !== true) {
+          m.checking = false;
+          if (j.already === true) { forgetMission(m); syncMe(); return; }
+          missionNotice(missionRetry);
+          return;
+        }
+        forgetMission(m);
+        if (m.offerId) offerMarkDone(m.offerId);
+        s(K_AIDONE, '1');
+        refreshReward(m.tk);
+        var n = Number.isSafeInteger(j.credits) && j.credits > 0 ? j.credits : null;
+        completeAll(m.gameId, n);
+        if (pending && pending.id === m.gameId) finish(true);
+      }).catch(function () {
+        if (m !== activeMission) return;
+        m.checking = false;
+        if (m.tk !== token()) forgetMission(m);
+        else missionNotice(missionRetry);
+      });
     }
     function bindListeners() {
       if (listenersOn) return; listenersOn = true;
@@ -1047,15 +1101,11 @@
       });
       return opt;
     }
-    /* ── 2026-12-22 해외 승인 제휴 로테이션 (CJ Affiliate: NordVPN 40% · Corel 5~10%) ──
-       · ko(피클)는 그대로 — 이 헬퍼는 en/ja/zh/de/fr/es 게이트 ② 미션에만 쓰인다.
-       · 풀: KP.data.aiGate.pool[lang] — 페이지/방문마다 랜덤 1곳(단일 제휴 고정 금지)
-       · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 60일 기록 → 다음 방문엔 미가입 제휴 우선(모두 완료면 풀 전체 폴백)
-       · [data-kp-offer-rotate] "↻ Show another offer" 버튼 → 같은 언어 풀에서 즉시 교체
-       · {PID} 는 사이트별 CJ Website property 번호(gameok.net=101966187 · korenart.kr=101966186)로 치환 */
+
+
     var OFFER_DONE_KEY = 'korenart_offer_done_v1';
     var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
-    var OFFER_PID_FALLBACK = { korenart: '101966186', gameok: '101966187' };
+    var OFFER_PID_FALLBACK = { korenart: '101966186' };
     var OFFER_MORE_TXT = {
       en: '↻ Show another offer', ja: '↻ 別のミッションを見る', zh: '↻ 查看另一個任務',
       de: '↻ Anderes Angebot anzeigen', fr: '↻ Voir une autre offre', es: '↻ Ver otra oferta'
@@ -1092,8 +1142,7 @@
           c.id = c.id || c.partner || 'offer';
           c.partner = c.partner || 'Partner';
           c.url = offerResolveUrl(c.url);
-          /* 2026-12-22 — CJ 광고주별 사이트 전용 실링크(예: Rocket Languages → gameok.net=jdoqocy·korenart.kr=dpbolvw) */
-          if (c.urlGameok && /(^|\.)gameok\.net$/i.test(location.hostname || '')) c.url = offerResolveUrl(c.urlGameok);
+
           return c;
         });
       } catch (e) { return []; }
@@ -1163,17 +1212,15 @@
       opt1.appendChild(ehost);
       box.appendChild(opt1);
 
-      /* ② 미션 — 2026-12-21 순서 역전: 1순위 고단가 미션(피클 AI 20초 +3장) 위·크게, 2순위 친구 추천(+1장) 아래·보조 */
+
       msg2 = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' }, aiDone() ? t('gateM3Done') : '');
       var refBtn = KP.h('button', { class: 'btn btn--ghost gate__refbtn gate__refbtn--aux', type: 'button', 'data-gate-ref': '1', onclick: shareRef }, refShared() ? t('gateM2Done') : t('gateRefBtn'));
       aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn gate__aibtn--main', href: curOffer ? curOffer.url : gate.url, target: '_blank', rel: curOffer ? 'sponsored noopener noreferrer' : 'sponsored noopener', 'data-kn-gate-ai': '1', 'data-gate-ai': '1' }, offerBtnText(curOffer));
       if (curOffer) { aiBtn.setAttribute('data-kp-offer-id', curOffer.id || ''); }
       aiBtn.addEventListener('click', function (e) {
-        s(K_WAIT, String(Date.now()));
+        if (!noteMissionClick(curOffer)) { e.preventDefault(); return; }
         msg2.textContent = curOffer ? KP.t('gateAiWaitNote', { partner: curOffer.partner }) : KP.t('gateAiWaitNote');
         if (curOffer) {
-          /* 2026-12-22 — 클릭한 제휴는 '완료'로 기록 → 다음 방문엔 다른 제휴 우선 노출 */
-          try { offerMarkDone(curOffer.id); } catch (e0) {}
           /* standalone PWA 앱에서 외부 링크가 앱 창을 바꾸지 않도록 window.open(..., '_blank', 'noopener,noreferrer')
              · master-frame.mf5.js 캡처 핸들러가 이미 처리(defaultPrevented)했으면 중복으로 열지 않는다 */
           if (!(e && e.defaultPrevented)) {
@@ -1311,14 +1358,19 @@
       } catch (e) {}
     }
     function checkReturn() {
-      if (isAi() || adFree()) return;
-      if (isRegistered() && stage2Done()) { completeAll(''); return; }
-      var w = parseInt(g(K_WAIT) || '0', 10);
-      if (w && Date.now() - w >= WAIT_MS) {
-        s(K_AIDONE, '1');
-        try { localStorage.removeItem(K_WAIT); } catch (e) {}
-        if (isRegistered()) completeAll('');
+      var tk = token();
+      if (tk && !activeMission) {
+        try {
+          if (sessionStorage.getItem(K_MISSION) === '1') {
+            activeMission = { tk: tk, gameId: '' };
+            bindListeners();
+            onChange();
+            return;
+          }
+        } catch (e) {}
       }
+      if (isAi() || adFree()) return;
+      if (isRegistered() && stage2Done()) completeAll('');
     }
     function openEmailKeep() {
       if (modal) finish(false);
@@ -1372,12 +1424,32 @@
       KP.track('email_signup_view', { from: 'funnel' });
       try { var fi2 = box.querySelector('.gate__input'); if (fi2) fi2.focus(); } catch (e3) {}
     }
-    /* ② 미션 클릭 처리: 20초 대기 시작 + 완료 기록 + 복귀 감지 리스너 */
+
     function noteMissionClick(offer) {
-      s(K_WAIT, String(Date.now()));
-      try { if (offer && offer.id) offerMarkDone(offer.id); } catch (e) {}
+      var tk = token();
+      if (!tk) { askForLogin(); return false; }
+      if (activeMission && (activeMission.starting || activeMission.checking)) return false;
+      var m = { tk: tk, gameId: pending ? pending.id : '', offerId: offer && offer.id || '', starting: true, returned: false };
+      activeMission = m;
       bindListeners();
-      KP.track('offer_click', { partner: (offer && offer.partner) || '', id: (offer && offer.id) || '', from: 'funnel' });
+      requestReward(tk, 'start').then(function (j) {
+        if (m !== activeMission || token() !== tk) return;
+        m.starting = false;
+        if (j.started !== true) {
+          forgetMission(m);
+          if (j.already === true) syncMe();
+          else missionNotice(missionRetry);
+          return;
+        }
+        try { sessionStorage.setItem(K_MISSION, '1'); } catch (e) {}
+        if (m.returned) onChange();
+      }).catch(function () {
+        if (m !== activeMission) return;
+        forgetMission(m);
+        if (token() === tk) missionNotice(missionRetry);
+      });
+      KP.track('offer_click', { partner: (offer && offer.partner) || '', id: m.offerId, from: 'funnel' });
+      return true;
     }
     return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: unlockGame, unlockAll: unlockAll, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
   })();
@@ -1587,13 +1659,23 @@
 
   /* ---------- 토스트 ---------- */
   var toastTimer = 0;
-  KP.toast = function (msg) {
+  KP.toast = function (msg, opts) {
+
+    opts = opts || {};
+    var ms = Math.max(1500, Math.min(15000, Number(opts.ms) || 2600));
     var el = document.getElementById('toast');
     if (!el) { el = KP.h('div', { id: 'toast', class: 'toast', role: 'status' }); document.body.appendChild(el); }
-    el.textContent = msg;
+    el.innerHTML = '';
+    el.appendChild(KP.h('span', { class: 'toast__msg', text: msg == null ? '' : String(msg) }));
+    var xb = KP.h('button', { type: 'button', class: 'toast__x', 'aria-label': String(opts.closeLabel || '×') }, '×');
+    el.appendChild(xb);
+    el.setAttribute('data-toast-ms', String(ms));
+    el.setAttribute('data-toast-tone', String(opts.tone || ''));
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.hidden = true; }, 1900);
+    var hide = function () { el.hidden = true; };
+    xb.addEventListener('click', hide);
+    toastTimer = setTimeout(hide, ms);
   };
 
   /* ---------- 뷰 전환 ---------- */
@@ -1779,6 +1861,8 @@
         meta ? KP.h('span', { class: 'gd-hero__meta', text: meta }) : null
       ])
     ]));
+
+    try { var __grb = KP.gameRuleBox ? KP.gameRuleBox(detail.id, detail.stage) : null; if (__grb) intro.appendChild(__grb); } catch (eGRB) {}
     /* 모드 안내 */
     var gc = KP.h('div', { class: 'gd-guide__cards' });
     gc.appendChild(KP.h('div', { class: 'gd-gcard gd-gcard--ai' }, [KP.h('b', { text: KP.u('guideAiTitle') }), KP.h('span', { text: KP.u('guideAi') })]));
@@ -1805,6 +1889,20 @@
     ]));
     /* 선택한 급수 + [게임 입장] */
     var picked = KP.stageName(detail.id, detail.stage) || KP.stageLabel(detail.id, detail.stage) || '';
+
+    try {
+      if (!APP_MODE && KP.nyang && KP.room && KP.room.minStake) {
+        var __bE = KP.nyang.bal(), __mE = KP.room.minStake(detail.id, detail.stage) || 1, __okE = __bE >= __mE;
+        var __affE = KP.room.highestAffordable ? KP.room.highestAffordable(detail.id) : null;
+        var __bkE = [
+          KP.h('span', { class: 'gd-stakebar__bal', 'data-gd-stake-bal': '1', text: KP.t('stakeBalNow', { bal: KP.nyang.fmt(__bE) }) }),
+          KP.h('span', { class: 'gd-stakebar__req', 'data-gd-stake-req': '1', text: __okE ? KP.t('stakeOkForStage') : KP.t('stakeNeedMore', { min: KP.nyang.fmt(__mE), diff: KP.nyang.fmt(Math.max(0, __mE - __bE)) }) })
+        ];
+        if (!__okE && __affE) __bkE.push(KP.h('button', { class: 'btn btn--primary btn--sm gd-stakebar__go', type: 'button', 'data-short-play-lower': '1', onclick: function () { pickDetailStage(__affE.stage); } }, KP.t('shortStakePlayLower', { label: __affE.label, stake: KP.nyang.fmt(__affE.stake) })));
+        if (!__okE) __bkE.push(KP.h('p', { class: 'gd-stakebar__hint', 'data-gd-stake-hint': '1', text: __affE ? KP.t('stakePickLowerHint', { label: __affE.label }) : KP.t('shortStakeNone') }));
+        body.appendChild(KP.h('div', { class: 'gd-stakebar', 'data-gd-stakebar': '1', 'data-need': String(__mE), 'data-gd-stake-ok': __okE ? '1' : '0' }, __bkE));
+      }
+    } catch (eGSB3) {}
     body.appendChild(KP.h('div', { class: 'gd-enterbar', 'data-gd-enterbar': '1' }, [
       KP.h('div', { class: 'gd-picked' }, [KP.h('small', { text: KP.u('picked') }), KP.h('b', { id: 'gd-picked-label', 'data-gd-picked': '1', text: picked }), KP.h('span', { class: 'gd-picked__win', 'data-gd-targetwin': '1', 'data-target-win': String(KP.targetWin.pctForGame(detail.id, detail.stage)), text: KP.targetWin.shortText(KP.targetWin.tierOf(detail.id, detail.stage)), title: KP.targetWin.noteText() })]),
       KP.h('button', { class: 'btn btn--primary gd-enterbtn', type: 'button', 'data-gd-enter': '1', onclick: enterFromDetail }, KP.u('entry'))
@@ -1828,7 +1926,8 @@
     document.body.classList.remove('playing');
     var gv = gvEl(); if (gv) gv.hidden = true;
     var total = def.stages.length, saved = KP.progress.get(id);
-    var st = (stageOpt != null) ? stageOpt : Math.min(saved, total - 1);
+    var __lgd = null; try { __lgd = lastGameGet(); } catch (eLGD) {}
+    var st = (stageOpt != null) ? stageOpt : ((__lgd && __lgd.id === id && __lgd.stage != null) ? Number(__lgd.stage) : Math.min(saved, total - 1));
     if (st < 0 || st >= total) st = 0;
     if (KP.gate && KP.gate.isStageLocked(id, st)) st = 0;
     detail = { id: id, stage: st };
@@ -1845,14 +1944,7 @@
       var top = gv.querySelector('.gv-top');
       if (top && !top.getAttribute('data-minbar')) {
         top.setAttribute('data-minbar', '1');
-        var back = document.getElementById('gv-back');
-        if (back) {
-          /* 2026-12-22: 게임 중에도 대분류 탭을 누르지 않고 한 번에 목록으로 — [← 뒤로] · [✕ 닫기] 두 버튼 */
-          var backLbl = KP.t('gvBack') || '← 뒤로';
-          back.textContent = backLbl;
-          back.setAttribute('aria-label', backLbl);
-          back.title = backLbl;
-        }
+
         var closeBtn = document.getElementById('gv-close');
         if (closeBtn) {
           var closeLbl = KP.t('gvClose') || '✕ 닫기';
@@ -1900,6 +1992,7 @@
   };
   KP.openGame = function (id, stageOpt) {
     if (appBlockedId(id)) return;
+    try { KP._curGameEnded = false; document.body.removeAttribute('data-kp-game-ended'); } catch (eEnd1) {}
     var def = KP.games[id];
     if (!def) return;
     try { favAdd(id); } catch (eFav) {}
@@ -1977,12 +2070,155 @@
     };
   })();
 
+
+  KP.GAME_RULES = {
+    "go": { how: "집(영역)을 더 많이 차지한 쪽이 이겨요.", tip: "패(자리 되돌리기)와 자충은 금지, 계가하기로 점수를 세요." },
+    "crossword": { how: "가로·세로 힌트에 맞는 낱말을 모두 채우면 이겨요.", tip: "칸을 누르고 글자를 골라 채우며, 확인 버튼으로 맞힌 칸을 검사해요." },
+    "gomoku": { how: "가로·세로·대각선으로 5개를 먼저 이으면 이겨요.", tip: "6개 이상 이어지는 장목은 이기지 못하는 경우가 있어요." },
+    "janggi": { how: "상대 왕(장)을 잡거나 외통수로 가두면 이겨요.", tip: "포는 한 개를 건너뛰어 잡고, 궁은 궁성 안에서만 움직여요." },
+    "shogi": { how: "상대 왕(옥장)을 외통수로 가두면 이겨요.", tip: "잡은 말은 손패에 두고 다시 놓을 수 있으며, 승격하면 금장이 돼요." },
+    "chess": { how: "상대 왕을 체크메이트하면 이겨요.", tip: "캐슬링·앙파상·승격이 있고, 스테일메이트와 반복은 무승부예요." },
+    "xiangqi": { how: "상대 장(將)을 외통수로 가두면 이겨요.", tip: "장은 강(궁)을 넘지 못하고, 포는 한 개를 건너뛰어 잡아요." },
+    "checkers": { how: "상대 말을 모두 잡거나 움직이지 못하게 하면 이겨요.", tip: "잡을 수 있는 말은 반드시 잡아야 해요." },
+    "sudoku": { how: "빈 칸에 1~9를 채워 모든 행·열·상자에 겹치지 않게 하면 이겨요.", tip: "먼저 빈 칸을 누르고 숫자를 골라요." },
+    "wordle": { how: "뜻을 보고 3글자 낱말을 정해진 횟수 안에 맞히면 이겨요.", tip: "자리와 글자가 맞으면 초록, 글자만 맞으면 노랑으로 알려 줘요." },
+    "mahjong": { how: "16장 손패에서 이기는 패(텐파이) 한 장을 고르면 이겨요.", tip: "5개 면자와 1개 대자를 완성하는 패가 정답이에요." },
+    "twmahjong": { how: "묶음 다섯 개와 같은 패 한 쌍을 완성하고 화료를 누르세요.", tip: "처음 두 단계는 연습 판이에요. 패를 뽑은 뒤 바로 화료할 수 있는지 살펴보세요." },
+    "hwatu": { how: "7점을 먼저 내면 이겨요. 점수가 높을수록 판돈도 커져요(점당 판돈).", tip: "고·박·폭탄이 터지면 판돈이 커지고, 3점 이하면 스톱·고를 고를 수 있어요." },
+    "hanafuda": { how: "같은 달의 패를 모아 점수 조합을 완성하세요. 점수가 났을 때 먼저 정산하면 이겨요.", tip: "계속하기를 고르면 배수가 올라가지만 상대가 먼저 정산하면 져요." },
+    "solitaire": { how: "카드 52장을 네 기초 더미에 모두 올리면 이겨요.", tip: "1장/3장 뒤집기, 되돌리기, 힌트를 쓸 수 있어요." },
+    "g2048": { how: "같은 숫자 타일을 밀어 합쳐 목표 타일을 만들면 이겨요.", tip: "한 번 밀 때마다 새 타일이 생겨요." },
+    "othello": { how: "돌을 뒤집어 마지막에 돌이 더 많은 쪽이 이겨요.", tip: "둘 곳이 없으면 차례를 넘겨요." },
+    "connect2": { how: "같은 그림 두 장을 두 번 이하로 꺾어 이어 모두 맞추면 이겨요.", tip: "이을 수 있는 짝이 없으면 자동으로 다시 섞어요." },
+    "memory": { how: "카드를 뒤집어 같은 그림을 모두 맞추면 이겨요.", tip: "정해진 턴 안에 모두 맞혀야 해요." },
+    "minesweeper": { how: "지뢰가 아닌 모든 칸을 열면 이겨요.", tip: "첫 클릭은 항상 안전하고, 깃발 모드로 지뢰를 표시해요." },
+    "blockpuzzle": { how: "조각을 놓아 줄을 지워 목표 점수를 넘기면 이겨요.", tip: "10×10 판에 조각을 고르고 놓을 칸을 눌러요." },
+    "connect4": { how: "가로·세로·대각선으로 4개를 먼저 이으면 이겨요.", tip: "돌은 아래부터 쌓여요." },
+    "slide15": { how: "1~15 숫자를 순서대로 맞추면 이겨요.", tip: "빈 칸 옆 타일을 눌러 움직여요." },
+    "bulls": { how: "숫자를 불러 스트라이크·볼 힌트로 정답을 맞히면 이겨요.", tip: "같은 숫자는 두 번 넣을 수 없어요." },
+    "pipes": { how: "새는 곳 없이 모든 파이프를 이으면 이겨요.", tip: "파이프를 눌러 돌려요." },
+    "flow": { how: "모든 칸을 색깔별로 한 줄로 이으면 이겨요.", tip: "끝점을 누르고 이웃 칸을 이어요." },
+    "hanoi": { how: "원판을 모두 다른 기둥으로 옮기면 이겨요.", tip: "큰 원판은 작은 원판 위에 놓을 수 없어요." },
+    "nonogram": { how: "숫자 단서대로 칸을 칠해 그림을 완성하면 이겨요.", tip: "채움 모드와 ✕ 표시 모드를 바꿔 써요." },
+    "peg": { how: "말을 하나만 남기면 이겨요.", tip: "말을 누르고 건너뛸 빈 곳을 눌러요." },
+    "mathsprint": { how: "제한 시간 안에 암산 문제를 모두 맞히면 이겨요.", tip: "틀리면 목숨이 하나 줄어요." },
+    "brick": { how: "벽돌을 모두 깨면 이겨요.", tip: "패들을 손가락으로 끌거나 ←→ 키로 움직여요." },
+    "whack": { how: "제한 시간 안에 두더지를 목표 수만큼 잡으면 이겨요.", tip: "구멍을 톡톡 눌러 잡아요." },
+    "stroop": { how: "글자의 뜻이 아니라 글자의 잉크 색깔을 고르세요.", tip: "틀리는 횟수가 적을수록 좋아요." },
+    "oddone": { how: "격자에서 다른 그림 하나를 찾아 누르면 이겨요.", tip: "틀리면 다시 찾을 수 있어요." },
+    "flashmem": { how: "1.5초 동안 보여 준 숫자 패턴을 순서대로 누르면 이겨요.", tip: "틀리면 정답을 보여 줘요." },
+    "wordmatch": { how: "짝이 되는 두 단어·속담을 차례로 눌러 모두 맞추면 이겨요.", tip: "제한 시간 안에 맞혀요." },
+    "trivia": { how: "제한 시간 안에 상식·생활 퀴즈 문제를 모두 맞히면 이겨요.", tip: "문제마다 정답을 고르면 바로 넘어가요." },
+    "tetris": { how: "블록을 옆으로 옮기고 돌려 줄을 지워 목표 줄을 채우면 이겨요.", tip: "줄이 쌓여 천장까지 닿으면 져요." },
+    "snake": { how: "먹이를 먹고 벽과 내 몸을 피하면 이겨요.", tip: "먹이를 먹을수록 뱀이 길어져요." },
+    "ballsort": { how: "공을 옮겨 통마다 같은 색으로 정리하면 이겨요.", tip: "옮길 통을 누르고 옮겨 담을 통을 눌러요." },
+    "hex": { how: "빨강(나)이 왼쪽과 오른쪽을 먼저 이으면 이겨요.", tip: "무승부가 없는 게임이에요." },
+    "freecell": { how: "카드 52장을 프리셀·기초 더미를 써서 모두 정리하면 이겨요.", tip: "카드를 누르고 옮길 곳을 눌러요." },
+    "spider": { how: "카드 여덟 벌(K~A)을 모두 모으면 이겨요.", tip: "빈 열이 있으면 카드를 나눌 수 없어요." },
+    "numrummy": { how: "손 타일을 같은 숫자 세트나 같은 색 연속으로 모두 내려놓으면 이겨요.", tip: "세트는 3~4장, 연속은 3장 이상이에요." },
+    "yacht": { how: "12라운드 동안 족보 점수를 더 많이 모은 쪽이 이겨요.", tip: "야추(같은 눈 5개)가 50점으로 가장 커요." },
+    "bingo": { how: "내 빙고판에서 한 줄을 먼저 완성하면 이겨요.", tip: "부른 번호는 상대 판에도 함께 표시돼요." },
+    "sudokux": { how: "대각선 두 줄에도 1~9가 한 번씩 들어가게 채우면 이겨요.", tip: "두 대각선 모두 겹치지 않아야 해요." },
+    "wordscramble": { how: "섞인 글자를 순서대로 눌러 낱말을 만들면 이겨요.", tip: "틀리면 다시 만들 수 있어요." },
+    "maze": { how: "열쇠를 모두 모아 문을 열고 출구로 가면 이겨요.", tip: "화살표로 움직여요." },
+    "seotda": { how: "두 장의 족보를 비교해 높은 쪽이 이겨요.", tip: "광땡·땡·알리·독사 순으로 세고, 같은 족보는 끗수로 가려요." },
+    "poker5": { how: "5장 중 0~3장을 바꿔 더 높은 포커 족보가 이겨요.", tip: "로열 플러시가 최고, 그다음 스트레이트 플러시·포카드 순이에요." },
+    "blackjack": { how: "21에 가깝게 카드를 모으는 쪽이 이겨요.", tip: "21을 넘으면 버스트로 바로 지고, 상대도 넘으면 내가 이겨요." },
+    "baccarat": { how: "플레이어·뱅커·무승부 중 이길 쪽을 골라 카드를 뒤집어요.", tip: "9에 가까운 쪽이 이겨요." },
+    "battleship": { how: "상대 함대를 먼저 모두 격침하면 이겨요.", tip: "탄약이 떨어지면 지고, 배는 2~5칸 크기예요." },
+    "backgammon": { how: "내 말을 모두 홈으로 먼저 들여보내면 이겨요.", tip: "주사위 두 개를 굴려 말을 옮겨요." },
+    "mancala": { how: "씨앗을 더 많이 모은 쪽이 이겨요.", tip: "한 바퀴를 돌아오면 한 번 더 둬요." },
+    "morris9": { how: "삼삼을 만들어 상대 말을 2개 이하로 줄이면 이겨요.", tip: "배치→이동→날기 3단계로 진행해요." },
+    "hearts": { how: "하트를 피해 점수가 가장 낮은 사람이 이겨요.", tip: "하트를 모두 담으면 달 쏘기로 판이 뒤집혀요." },
+    "chinesecheckers": { how: "내 말을 모두 반대편 진영으로 먼저 옮기면 이겨요.", tip: "한 칸 이동 또는 점프로 건너뛰어요." },
+    "reversix": { how: "6×6 판에서 돌을 뒤집어 마지막에 더 많은 쪽이 이겨요.", tip: "둘 곳이 없으면 차례를 넘겨요." },
+    "kenken": { how: "케이지의 계산 힌트에 맞게 1~n을 채우면 이겨요.", tip: "같은 줄에 같은 숫자는 한 번씩만 들어가요." },
+    "kakuro": { how: "빈 칸에 1~9를 채워 가로세로 합을 힌트와 같게 하면 이겨요.", tip: "한 조합 안에서 같은 숫자는 한 번씩만 써요." },
+    "slitherlink": { how: "숫자만큼 변이 둘러싸이게 선을 그어 고리를 완성하면 이겨요.", tip: "점 사이를 눌러 선을 그어요." },
+    "hitori": { how: "같은 숫자가 겹치지 않게 칸을 검게 칠하면 이겨요.", tip: "검은 칸은 이웃할 수 없어요." },
+    "nurikabe": { how: "숫자만큼 섬을 만들고 나머지를 바다로 채우면 이겨요.", tip: "바다는 하나로 이어져야 해요." },
+    "futoshiki": { how: "1~n을 한 번씩 넣고 부등호 방향을 맞히면 이겨요.", tip: "부등호는 두 칸의 크기 관계를 뜻해요." },
+    "takuzu": { how: "0과 1을 세 개 연속 없이 가로세로 반반으로 채우면 이겨요.", tip: "한 줄에 0과 1이 같은 개수여야 해요." },
+    "magicsq": { how: "모든 행·열·대각선의 합이 같아지게 채우면 이겨요.", tip: "4×4와 5×5가 있어요." },
+    "game24": { how: "숫자 두 개와 연산을 골라 24를 만들면 이겨요.", tip: "남은 수를 모두 쓰면 완성돼요." },
+    "eqmaker": { how: "빈칸에 연산을 넣어 목표 수를 만들면 이겨요.", tip: "합이 목표와 같아야 통과해요." },
+    "primes": { how: "소수만 모두 누르면 이겨요.", tip: "합성수를 누르면 바로 실패예요." },
+    "fracscale": { how: "저울이 평형이 되도록 알맞은 것을 고르면 이겨요.", tip: "분수의 크기를 비교해 골라요." },
+    "dominoes": { how: "인접한 두 칸의 합이 목표가 되게 도미노를 모두 놓으면 이겨요.", tip: "놓은 도미노가 판을 다 덮어야 해요." },
+    "tetravex": { how: "조각을 놓아 맞닿은 숫자가 같게 하면 이겨요.", tip: "조각을 누르고 칸에 놓아요." },
+    "hangman": { how: "낱말을 맞히면 이겨요.", tip: "틀릴 때마다 기회가 하나씩 줄어요." },
+    "wordsearch": { how: "격자에서 낱말을 모두 찾으면 이겨요.", tip: "첫 글자 힌트를 쓸 수 있어요." },
+    "chosung": { how: "초성·첫 글자와 힌트를 보고 알맞은 낱말을 고르면 이겨요.", tip: "문제를 모두 맞히면 완성돼요." },
+    "busu": { how: "부수·어원의 뜻을 맞히면 이겨요.", tip: "문제를 모두 맞히면 완성돼요." },
+    "engquiz": { how: "영단어의 뜻을 맞히면 이겨요.", tip: "문제를 모두 맞히면 완성돼요." },
+    "idiommatch": { how: "사자성어·고전어의 짝을 맞추면 이겨요.", tip: "짝이 되는 두 장을 차례로 눌러요." },
+    "wordfill": { how: "문장의 빈칸에 알맞은 말을 넣으면 이겨요.", tip: "문맥에 맞는 낱말을 골라요." },
+    "wordchain": { how: "끝말잇기 — 앞 낱말의 끝 글자로 시작하는 낱말을 대면 이어져요.", tip: "틀린 답이 3번이면 사슬이 끊겨 져요." },
+    "typing": { how: "제시된 문장을 제한 시간 안에 정확히 치면 이겨요.", tip: "오타 없이 빠르게 치는 것이 핵심이에요." },
+    "colorguide": { how: "색상 지시(청기백기)대로 맞는 색을 누르면 이겨요.", tip: "지시와 반대되는 함정 문구를 조심해요." },
+    "simon": { how: "순서대로 보여 준 색·소리 패턴을 같은 순서로 누르면 이겨요.", tip: "단계가 올라갈수록 패턴이 길어져요." },
+    "hex2048": { how: "같은 숫자를 밀어 합쳐 목표 타일을 만들면 이겨요.", tip: "육각 칸이라 여섯 방향으로 밀 수 있어요." },
+    "bubbles": { how: "거품을 모두 터뜨리면 이겨요.", tip: "같은 색 거품 3개 이상이 붙으면 터져요." },
+    "pacmaze": { how: "미로의 점을 다 먹고 탈출하면 이겨요.", tip: "유령에게 잡히면 목숨이 줄어요." },
+    "spacedef": { how: "적을 막아내며 정해진 웨이브를 버티면 이겨요.", tip: "포수를 움직여 적을 격추해요." },
+    "rhythmwhack": { how: "리듬에 맞춰 두더지를 목표 수만큼 잡으면 이겨요.", tip: "박자를 놓치면 점수가 줄어요." },
+    "billiards": { how: "8번 공을 먼저 넣으면 이겨요.", tip: "파울(공이 안 맞음·쿠션 부족)은 공수 기회를 넘겨요." },
+    "bowling": { how: "10프레임 합계 점수가 높은 쪽이 이겨요.", tip: "스페어·스트라이크에 보너스 점수가 붙어요." },
+    "darts": { how: "501점에서 0으로 먼저 떨어뜨리면 이겨요.", tip: "정확히 0을 만들어야 해요." },
+    "curling": { how: "하우스(동그라미) 안에 스톤이 더 가까운 쪽이 이겨요.", tip: "스핀·파워로 스톤을 밀어요." },
+    "pentomino": { how: "다섯 칸 조각을 모두 채워 판을 채우면 이겨요.", tip: "조각을 눌러 돌리고 놓아요." },
+    "rotmatch": { how: "패턴을 돌려 같은 모양을 맞추면 이겨요.", tip: "회전만으로 맞춰요(뒤집기 없음)." },
+    "hexmines": { how: "육각 격자에서 지뢰가 아닌 모든 칸을 열면 이겨요.", tip: "첫 클릭은 항상 안전해요." },
+    "pipesrot": { how: "파이프를 돌려 모두 이으면 이겨요.", tip: "새는 곳 없이 이어야 해요." },
+    "towerdef": { how: "적이 기지에 닿기 전에 물리치면 이겨요.", tip: "타워를 지어 길목을 막아요." },
+    "yutnori": { how: "말 4개를 모두 먼저 완주시키면 이겨요.", tip: "참먹이(★)로 한 번에 완주하고, 상대 말을 잡으면 한 번 더 던져요." },
+  };
+  KP.gameRuleInfo = function (gameId, stageIdx) {
+    try {
+      var R = (KP.GAME_RULES || {})[gameId] || null;
+      var si = null;
+      try {
+        var g = (KP.gate && KP.gate.stageGroup) ? KP.gate.stageGroup(gameId, Number(stageIdx) || 0) : 0;
+        if (KP.room && KP.room.groupStakeInfo) si = KP.room.groupStakeInfo(gameId, g);
+      } catch (e0) {}
+      var type = (si && si.perPoint) ? 'perPoint' : 'fixed';
+      var stakeLine = '';
+      if (si && KP.nyang) stakeLine = si.perPoint
+        ? KP.t('stakePerPointLine', { p: KP.nyang.fmt(si.perPointUnit), min: KP.nyang.fmt(si.minStake) })
+        : KP.t('stakeFixedLine', { stake: KP.nyang.fmt(si.stake), min: KP.nyang.fmt(si.minStake) });
+      return { type: type, how: (R && R.how) || '목표를 먼저 달성하면 이겨요.', tip: (R && R.tip) || '', stakeLine: stakeLine,
+        winLine: KP.t('ruleWin90'), loseLine: KP.t('ruleLose100'),
+        minLine: si ? KP.t('ruleMinBal', { min: KP.nyang.fmt(si.minStake) }) : '' };
+    } catch (e) { return null; }
+  };
+  KP.gameRuleBox = function (gameId, stageIdx) {
+    try {
+      if (typeof APP_MODE !== 'undefined' && APP_MODE) return null;
+      var ri = KP.gameRuleInfo(gameId, stageIdx); if (!ri) return null;
+      var box = KP.h('div', { class: 'gd-rulebox', 'data-gd-rulebox': gameId, 'data-rule-type': ri.type });
+      box.appendChild(KP.h('h3', { class: 'gd-rulebox__h', text: '📖 ' + KP.t('ruleTitle') }));
+      box.appendChild(KP.h('p', { class: 'gd-rulebox__line' }, [KP.h('b', { text: KP.t('ruleHowLabel') + ' · ' }), KP.h('span', { 'data-rule-how': '1', text: ri.how })]));
+      box.appendChild(KP.h('p', { class: 'gd-rulebox__line' }, [KP.h('b', { text: KP.t('ruleTipLabel') + ' · ' }), KP.h('span', { 'data-rule-tip': '1', text: ri.tip || KP.t('ruleNoneTip') })]));
+      if (ri.stakeLine) box.appendChild(KP.h('p', { class: 'gd-rulebox__stake', 'data-rule-stake': '1', text: '💰 ' + ri.stakeLine }));
+      box.appendChild(KP.h('p', { class: 'gd-rulebox__note', 'data-rule-wl': '1', text: ri.winLine + ' · ' + ri.loseLine + (ri.minLine ? ' · ' + ri.minLine : '') }));
+      return box;
+    } catch (e) { return null; }
+  };
+
   /* 난이도 그룹 테이블(초급·중급·고급·최고난도) + 단계별 실시간 도전/성공/실패 카운터 */
   KP.stageTable = function (gameId, curStage, onPick, clearedMax, opts) {
     var meta = KP.stageMeta(gameId);
     var host = KP.h('div', { class: 'stagetable', 'data-stage-table': gameId });
     if (!meta) return host;
     var body = KP.h('div', { class: 'stagetable__body' });
+
+    var __noStake = (typeof APP_MODE !== 'undefined' && APP_MODE);
+    if (!__noStake && KP.nyang && KP.room && KP.room.groupStakeInfo) {
+      try {
+        host.appendChild(KP.h('p', { class: 'stagetable__bal', 'data-stage-bal': '1', text: KP.t('stakeBalNow', { bal: KP.nyang.fmt(KP.nyang.bal()) }) }));
+        host.appendChild(KP.h('p', { class: 'stagetable__note stagetable__wl', 'data-stage-wl': '1', text: KP.t('stakeWinLoseNote') }));
+      } catch (eSB0) {}
+    }
     var cur = meta.stages[curStage] || meta.stages[0] || { label: '' };
     var toggle = KP.h('button', { class: 'stagetable__toggle', type: 'button', 'aria-expanded': 'true', 'data-kn-table-toggle': '1' }, KP.t('stageTableHide'));
     toggle.addEventListener('click', function () {
@@ -1999,7 +2235,20 @@
     try { host.appendChild(KP.targetWin.note()); } catch (eTW) {}
     meta.groups.forEach(function (g, gi) {
       var grp = KP.h('div', { class: 'stgroup', 'data-group': String(gi) });
-      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, [KP.h('b', { text: g.label }), KP.targetWin.pill(gi), KP.h('small', { text: g.sub })].filter(Boolean)));
+      var __gk = [KP.h('b', { text: g.label }), KP.targetWin.pill(gi), KP.h('small', { text: g.sub })].filter(Boolean);
+
+      if (!__noStake && KP.nyang && KP.room && KP.room.groupStakeInfo) {
+        try {
+          var __si = KP.room.groupStakeInfo(gameId, gi);
+          var __balG = KP.nyang.bal();
+          var __okG = __balG >= __si.minStake;
+          __gk.push(KP.h('span', { class: 'stgroup__stake', 'data-stk-group': String(gi), 'data-stk-min': String(__si.minStake), 'data-stk-stake': String(__si.stake), 'data-stk-pp': __si.perPoint ? String(__si.perPointUnit) : '',
+            text: __si.perPoint ? KP.t('stakePerPointLine', { p: KP.nyang.fmt(__si.perPointUnit), min: KP.nyang.fmt(__si.minStake) }) : KP.t('stakeFixedLine', { stake: KP.nyang.fmt(__si.stake), min: KP.nyang.fmt(__si.minStake) }) }));
+          __gk.push(KP.h('span', { class: 'stk-badge ' + (__okG ? 'is-ok' : 'is-short'), 'data-stk-badge': String(gi), 'data-stk-min': String(__si.minStake),
+            text: __okG ? ('✓ ' + KP.t('stakeCanEnter')) : KP.t('stakeShortBadge', { diff: KP.nyang.fmt(Math.max(0, __si.minStake - __balG)) }) }));
+        } catch (eSG3) {}
+      }
+      grp.appendChild(KP.h('div', { class: 'stgroup__head' }, __gk));
       var cells = KP.h('div', { class: 'stgroup__cells' });
       meta.stages.forEach(function (st, idx) {
         if (st.g !== gi) return;
@@ -2028,6 +2277,34 @@
     }
     return host;
   };
+
+  KP.refreshStageStakes = function () {
+    try {
+      if (!KP.nyang) return;
+      var bal = KP.nyang.bal(), fmt = KP.nyang.fmt;
+      var els = document.querySelectorAll('[data-stage-bal]');
+      for (var i = 0; i < els.length; i++) els[i].textContent = KP.t('stakeBalNow', { bal: fmt(bal) });
+      var bdg = document.querySelectorAll('[data-stk-badge]');
+      for (var j = 0; j < bdg.length; j++) {
+        var el = bdg[j], min = Number(el.getAttribute('data-stk-min')) || 0, ok = bal >= min;
+        el.className = 'stk-badge ' + (ok ? 'is-ok' : 'is-short');
+        el.textContent = ok ? ('✓ ' + KP.t('stakeCanEnter')) : KP.t('stakeShortBadge', { diff: fmt(Math.max(0, min - bal)) });
+      }
+      var gs = document.querySelectorAll('[data-stk-group]');
+      for (var k = 0; k < gs.length; k++) {
+        var gel = gs[k], gmin = Number(gel.getAttribute('data-stk-min')) || 0, gst = Number(gel.getAttribute('data-stk-stake')) || gmin, gpp = gel.getAttribute('data-stk-pp') || '';
+        gel.textContent = gpp ? KP.t('stakePerPointLine', { p: fmt(Number(gpp)), min: fmt(gmin) }) : KP.t('stakeFixedLine', { stake: fmt(gst), min: fmt(gmin) });
+      }
+      var sb = document.querySelectorAll('[data-gd-stakebar]');
+      for (var m = 0; m < sb.length; m++) {
+        var bar = sb[m], need = Number(bar.getAttribute('data-need')) || 0, okb = bal >= need;
+        bar.setAttribute('data-gd-stake-ok', okb ? '1' : '0');
+        var bEl = bar.querySelector('[data-gd-stake-bal]'); if (bEl) bEl.textContent = KP.t('stakeBalNow', { bal: fmt(bal) });
+        var rEl = bar.querySelector('[data-gd-stake-req]'); if (rEl) rEl.textContent = okb ? KP.t('stakeOkForStage') : KP.t('stakeNeedMore', { min: fmt(need), diff: fmt(Math.max(0, need - bal)) });
+        var goEl = bar.querySelector('[data-short-play-lower]'); if (goEl) goEl.hidden = okb;
+      }
+    } catch (eRS) {}
+  };
   /* ---------- 결과(승/패/무) 모달 공통 닫기 — ✕ 버튼·하단 닫기·바깥 어두운 배경 클릭·Escape ---------- */
   function ensureResultCloseStyle() {
     try {
@@ -2043,6 +2320,8 @@
     } catch (e) {}
   }
   function attachResultClose(box) {
+
+    try { KP._curGameEnded = true; document.body.setAttribute('data-kp-game-ended', '1'); } catch (eEnd) {}
     if (!box || box.__kpResClose) return box;
     box.__kpResClose = true;
     ensureResultCloseStyle();
@@ -2101,6 +2380,8 @@
 
   KP.renderGame = function () {
     var c = KP.cur; if (!c || !c.def) return;
+
+    try { KP._curGameEnded = false; document.body.removeAttribute('data-kp-game-ended'); } catch (eEnd0) {}
     if (c.cleanup) { try { c.cleanup(); } catch (e) {} c.cleanup = null; }
     closeWinPop();
     try { if (KP.sfx) KP.sfx.play('entry'); } catch (eE) {}   /* 게임 입장 팡파레(딘-디-딘-딘~) */
@@ -3058,7 +3339,7 @@
       return true;
     };
     try {
-      navigator.serviceWorker.register('../sw.js?v=20261225w5', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('../sw.js?v=20261225w6', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
         try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
         try {
@@ -3088,8 +3369,9 @@
        · 전략 보드 대전(장기·바둑·오목·체스·쇼기·샹치·리버시·커넥트4·체커·리버시X·윷놀이): 30초 무입력 → 마지막 5초 → 자동 착수/던지기
        · 혼자 푸는 퍼즐(스도쿠·2048·낱말·지뢰찾기·솔리테어 등)은 제외
      ============================================================================ */
-  var TURN_CARD = ['hwatu', 'hanafuda', 'seotda', 'poker5', 'blackjack', 'baccarat', 'mahjong', 'twmahjong', 'hearts', 'yacht'];
-  var TURN_BOARD = ['janggi', 'go', 'gomoku', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers', 'reversix', 'yutnori', 'backgammon', 'chinesecheckers', 'morris9', 'hex', 'mancala'];
+
+  var TURN_CARD = ['hwatu', 'hanafuda', 'seotda', 'poker5', 'blackjack', 'baccarat', 'mahjong', 'twmahjong', 'hearts', 'yacht', 'yutnori'];
+  var TURN_BOARD = ['janggi', 'go', 'gomoku', 'chess', 'shogi', 'xiangqi', 'othello', 'connect4', 'checkers', 'reversix', 'backgammon', 'chinesecheckers', 'morris9', 'hex', 'mancala'];
   var COUNT_L10N = { ko: '초읽기', en: 'Time', ja: 'カウントダウン', zh: '倒數', de: 'Countdown', fr: 'Décompte', es: 'Cuenta atrás' };
 
   function turnKind(id) {
@@ -3103,9 +3385,12 @@
     return null;
   }
   function gameOverEl(root) {
+
+    try { if (KP._curGameEnded === true || document.body.getAttribute('data-kp-game-ended') === '1') return true; } catch (eL0) {}
+    try { if (root.querySelector('[data-over="1"], [data-mtg-over="1"], [data-tmj-over="1"], [data-game-over="1"]')) return true; } catch (eL1) {}
     var r = root.querySelector('.result');
     if (!r) return false;
-    try { return r.getClientRects().length > 0; } catch (e) { return false; }
+    try { if (r.hidden || getComputedStyle(r).display === 'none' || getComputedStyle(r).visibility === 'hidden') return true; return r.getClientRects().length > 0; } catch (e) { return false; }
   }
   /* 보드: 선택→이동 2단계 게임은 후보 기물을 차례로 눌러 이동점이 뜨면 그곳을 누른다 */
   function boardSelectMove(root, pieceSel, targetSel) {
@@ -3314,7 +3599,13 @@
   };
 
   var idle = { last: 0, shown: -1, busy: false, overlay: null, iv: 0 };
-  var IDLE_CFG = { card: 15000, board: 30000 };
+
+
+  var GRACE_CFG = { card: 11000, board: 22000 };
+  var COUNT_CFG = { card: 10000, board: 15000 };
+  var LOW_CFG = { card: 3000, board: 5000 };
+  var SOFT_CFG = { card: 3000, board: 3000 };
+  var IDLE_CFG = { card: GRACE_CFG.card + COUNT_CFG.card, board: GRACE_CFG.board + COUNT_CFG.board };
   function countdownEl() {
     if (idle.overlay && idle.overlay.parentNode) return idle.overlay;
     var el = KP.h('div', { id: 'kp-countdown', class: 'kp-countdown', 'data-kp-countdown': '1', 'aria-live': 'assertive' }, [
@@ -3328,7 +3619,7 @@
   }
   function hideCountdown() {
     if (idle.shown !== -1) { idle.shown = -1; }
-    if (idle.overlay) { idle.overlay.hidden = true; idle.overlay.classList.remove('is-low', 'is-tick'); }
+    if (idle.overlay) { idle.overlay.hidden = true; idle.overlay.classList.remove('is-low', 'is-soft', 'is-tick'); }
     try { document.body.classList.remove('kp-cd-on'); } catch (eCB) {}
   }
   /* 2026-12-24 #67193 — 화투(맞고·고스톱): 내 차례에 손패를 아직 고르지 않고
@@ -3396,6 +3687,8 @@
 
   function idleStep() {
     try {
+
+      if (KP._curGameEnded === true || document.body.getAttribute('data-kp-game-ended') === '1') { hideCountdown(); idle.last = Date.now(); idle.fails = 0; return; }
       sampleModalPause();   /* KORENART-GAMEPAUSE-20261224 — 모달 열림 구간 누적(벽시계 타이머 보정용) */
       var gv = document.getElementById('gameview');
       var root = document.getElementById('gv-body');
@@ -3423,10 +3716,19 @@
       var limit = IDLE_CFG[kind] || 15000;
       var elapsed = Date.now() - idle.last;
       var remain = limit - elapsed;
+
+      var graceMs = GRACE_CFG[kind] || 0;
+      if (remain > limit - graceMs) {
+        hideCountdown();
+        idle.shown = -1;
+        return;
+      }
       if (remain <= 0) {
         hideCountdown();
+        var __acted = false;
+        try { __acted = ad.act(root) === true; } catch (eAct) { __acted = false; }
+        if (!__acted) { idle.fails = (idle.fails || 0) + 1; if (idle.fails >= 2) { idle.last = Date.now(); idle.shown = -1; idle.fails = 0; return; } } else { idle.fails = 0; }
         idle.busy = true;
-        try { ad.act(root); } catch (e) {}
         idle.last = Date.now(); idle.shown = -1;
         setTimeout(function () { idle.busy = false; idle.last = Date.now(); }, 500);
         return;
@@ -3440,7 +3742,8 @@
       if (el.querySelector('.kpc__label').textContent !== '⏱') el.querySelector('.kpc__label').textContent = '⏱';
       el.setAttribute('aria-label', '⏱ ' + lbl + ' ' + num + 's');
       var numEl = el.querySelector('.kpc__num');
-      var low = remain <= 5000;
+      var low = remain <= (LOW_CFG[kind] || 5000);
+      var soft3 = remain <= (SOFT_CFG[kind] || 3000);
       try { el.hidden = false; } catch (eH0) {}
       try {
         var sheet = document.querySelector('#gameview .gv-sheet');
@@ -3483,13 +3786,15 @@
       if (idle.shown !== num) {
         numEl.textContent = String(num);
         el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick');
-        if (low) { try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {} }
+        if (soft3) { try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {} }
       }
       el.classList.toggle('is-low', low);
+      el.classList.toggle('is-soft', soft3);
       el.hidden = false;
       try { document.body.classList.add('kp-cd-on'); } catch (eCB2) {}
       el.setAttribute('data-kp-cd', String(num));
       el.setAttribute('data-kp-cd-low', low ? '1' : '0');
+      el.setAttribute('data-kp-cd-soft', soft3 ? '1' : '0');
       idle.shown = num;
     } catch (e) {}
   }
@@ -3577,7 +3882,7 @@
     idleStep.__kpKeepAlive = true;   /* KORENART-GAMEPAUSE-20261224 — 모달 중에도 초읽기 숨김·모달 시간 샘플링을 위해 계속 실행 */
     idle.iv = setInterval(idleStep, 200);
   }
-  KP.idleTurn = { touch: idleTouch, cfg: IDLE_CFG, has: function (id) { return !!turnKind(id); } };
+  KP.idleTurn = { touch: idleTouch, cfg: IDLE_CFG, grace: GRACE_CFG, count: COUNT_CFG, low: LOW_CFG, soft: SOFT_CFG, has: function (id) { return !!turnKind(id); } };
   try { idleStart(); } catch (e) {}
 
   KP.boot = function () {
@@ -3599,9 +3904,7 @@
     document.querySelectorAll('[data-game]').forEach(function (b) {
       b.addEventListener('click', function () {
         var gid = b.getAttribute('data-game');
-        var lastg = lastGameGet();
-        /* 2026-12-23 UX 감사 ②-4 — 최근 플레이한 게임은 상세를 거치지 않고 1탭으로 바로 입장 */
-        if (lastg && lastg.id === gid) { KP.track('game_card_resume', { game_id: gid }); KP.openGame(gid, lastg.stage); return; }
+
         KP.openDetail(gid);
       });
     });
@@ -3615,10 +3918,9 @@
         else if (KP.openQuiz) KP.openQuiz(qid);
       });
     });
-    var back = document.getElementById('gv-back');
-    if (back) back.addEventListener('click', function () { KP.showHub(); });
+
     var closeBtn = document.getElementById('gv-close');
-    if (closeBtn) closeBtn.addEventListener('click', function () { KP.showHub(); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { KP.exitGame(); });
     KP.renderAff();
     if (KP.stats) KP.stats.load();
     KP.renderAd(document.getElementById('hub-ad'));

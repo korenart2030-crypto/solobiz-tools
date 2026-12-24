@@ -1,15 +1,15 @@
-/* GAMEOK — 🪙 게임머니(냥) 지갑 · 실전 배팅 모드 · 열람권 환전 2026-12-22 · 서버 D1 원장 W17 2026-12-25
-   ------------------------------------------------------------------
-   · 내부 단위 1 = 1만(10,000). 1,000 = 1,000만 냥 = 10M Coins = 1,000万両
-     = 1,000萬金幣 = 10 Mio. Münzen = 10 M Pièces = 10 M Monedas = 📚 책 열람권 1장
-   · window.KP_NYANG_MODE:
-       'all' (기본 · 현행) — 모든 게임(일반 AI 대전 포함)이 냥 게임머니 판돈으로 겨루는 실전 모드 (차감·지급)
-       'big' (A안)        — 일반 AI 대전은 무료 연습, 🔥 큰판(고수 큰판)에서만 배팅 (window.KP_NYANG_MODE = 'big' 한 줄로 전환)
-   · 첫 방문 1,000(=1,000만 냥) 무료 지급 → 바로 큰판 체험 가능
-   · 열람권 1장 → 1,000 충전 (KP.tickets.spend(1) — korenart.kr 서재와 공용 열람권함)
-   · 2,000만 냥 → 열람권 1장 역방향 환전 (SELL_UNITS=2000 · SELL_DAILY_CAP=1 · 2× sink, 2026-12-24 #67473 확정)
-   · 앱 모드(GAMEOK_APP_MODE)에서는 배팅·충전 요소를 전부 숨긴다.
-*/
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
@@ -88,17 +88,17 @@
 
     function ensure() {
       var o = load();
-      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter' } })); } catch (eEn) {} return { granted: true, bal: o.bal }; }
+      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter' } })); } catch (eEn) {} try { announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 2300); } catch (eT0) {} return { granted: true, bal: o.bal }; }
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
     function setBal(n, silent) { var o = load(); var prev = Math.max(0, Math.round(num(o.bal))); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire({ before: prev, after: o.bal, delta: o.bal - prev, silent: !!silent }); return o.bal; }
     function add(n, silent) { return setBal(bal() + Math.round(num(n)), silent); }
     function sub(n, silent) { return setBal(bal() - Math.round(num(n)), silent); }
-    /* ::KP_NYANG_SERVER_V1:: 2026-12-25 W17 — VIP 게임머니(냥) 서버 D1 원장 연동 (korenart-reviews-api /api/nyang/*)
-       · 서버(nyang_wallets + nyang_ledger)가 진실. 로그인 토큰(korenart_member_token_v1)이 있을 때만 호출하고,
-         토큰 없음/서버 무응답은 기존 localStorage 로직으로 폴백한다.
-       · 단위 1 = 1만 냥 (서버 balance_man 과 동일). 서버 응답의 balance_man 을 로컬 bal 로 반영한다. */
+
+
+
+
     var KP_NY_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
     var nyApplying = false, nySeq = 0, nyAck = 0, nyBusy = { daily: false, allin: false };
     function nyToken() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
@@ -121,7 +121,7 @@
       try { setBal(want, true); } finally { nyApplying = false; }
       return true;
     }
-    /* 게임 승패 델타를 서버 원장에 기록 — client_id 로 재전송 멱등, 서버가 상한(요청/하루/잔고)을 강제 */
+
     function nyServerSync(delta, extra) {
       if (nyApplying || appMode() || !delta || !nyToken()) return;
       var seq = ++nySeq;
@@ -148,6 +148,18 @@
 
     /* ---------- 2026-12-24 — 일일 출석 +300 · VIP 매일 자정 +5,000(최대 50,000) · VIP 나눠주기 +500 · 올인 즉시 +300 ---------- */
     var VIP_SHARE_DAILY = 2;   /* VIP '친구에게 나눠 주기' 하루 최대 2회 (+500만 냥 × 2 = 최대 +1,000만 냥/일) */
+
+    function announceGrant(msg, delayMs) {
+      if (!msg) return;
+      try { KP.toast(msg, { ms: 4800, tone: 'nyang' }); } catch (e) {}
+      var sayIt = function () {
+        try {
+          var say = (window.korenPetBubble && window.korenPetBubble.say) || (window.korenPet && window.korenPet.say);
+          if (typeof say === 'function') say('nyang_change', msg, null, { duration: 4800 });
+        } catch (e2) {}
+      };
+      if (delayMs) { var fn = function () { sayIt(); }; fn.__kpKeepAlive = true; setTimeout(fn, delayMs); } else sayIt();
+    }
     function dailyCheckin() {
       if (appMode()) return 0;
       if (isVip()) return 0;
@@ -160,7 +172,7 @@
       var preD = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + DAILY_CHECKIN));
       save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD });
-      try { KP.toast(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN) })); } catch (e) {}
+      try { announceGrant(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN), b: fmt(o.bal) })); } catch (e) {}
       try { if (KP.track) KP.track('nyang_daily_checkin', { units: DAILY_CHECKIN, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return DAILY_CHECKIN;
     }
@@ -168,7 +180,7 @@
       if (appMode() || !isVip()) return 0;
       ensure();
       var o = load(), td = todayStr();
-      /* ::KP_NYANG_SERVER_V1:: 서버 D1 원장 우선 — POST /api/nyang/refill {type:'daily'} (KST 하루 1회 멱등 +5,000 · 상한 50,000) */
+
       if (nyToken()) {
         if (o.vipDay === td && o.vipSrv === true) return 0;   /* 서버가 오늘 처리 완료라고 확인한 날 */
         if (nyBusy.daily) return 0;
@@ -183,7 +195,7 @@
             o2.vipDay = td; o2.vipAt = Date.now(); save(o2);
             nyApplyServerBalance(j);
             try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), noSync: true }); } catch (eF) {}
-            try { KP.toast(KP.t('vipRefill', { n: fmt(num(j.amount_man)), b: fmt(num(j.balance_man)), c: fmt(num(j.cap_man || VIP_CAP)) })); } catch (e) {}
+            try { announceGrant(KP.t('vipRefill', { n: fmt(num(j.amount_man)), b: fmt(num(j.balance_man)), c: fmt(num(j.cap_man || VIP_CAP)) })); } catch (e) {}
             try { if (KP.track) KP.track('vip_refill', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e2) {}
             return;
           }
@@ -202,7 +214,7 @@
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       o.vipAt = Date.now();
       save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV });
-      try { KP.toast(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
+      try { announceGrant(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
       try { if (KP.track) KP.track('vip_refill', { units: give, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return give;
     }
@@ -210,7 +222,7 @@
     function vipInstantTopUp() {
       if (appMode() || !isVip()) return 0;
       ensure();
-      /* ::KP_NYANG_SERVER_V1:: 서버 D1 원장 우선 — POST /api/nyang/refill {type:'allin'} (잔고<=0 서버 검증 · 쿨다운 · 하루 상한) 후 +300만 냥 */
+
       if (nyToken()) {
         if (nyBusy.allin) return 0;
         nyBusy.allin = true;
@@ -226,8 +238,7 @@
             return;
           }
           try {
-            if (j.error && j.error.code === 'NYANG_ALLIN_COOLDOWN') KP.toast(KP.t('vipInstant') + ' · ' + String(Number(j.retry_after_sec) || 0) + 's');
-            else if (j.error && (j.error.code === 'NYANG_ALLIN_DAILY_CAP' || j.error.code === 'NYANG_ALLIN_NOT_ELIGIBLE')) KP.toast(KP.t('vipCapReached'));
+            if (j.error) KP.toast(({ ko: '잠시 후 다시 시도해 주세요.', en: 'Please try again later.', ja: 'しばらくしてからもう一度お試しください。', zh: '請稍後再試。', de: 'Bitte versuche es später erneut.', fr: 'Veuillez réessayer plus tard.', es: 'Vuelve a intentarlo más tarde.' })[KP.lang] || 'Please try again later.');
           } catch (e5) {}
         });
         return 0;
@@ -290,7 +301,7 @@
     var _exchLock = 0;
     function exchangeTicket() {
       if (!KP.tickets) return false;
-      if (Date.now() - _exchLock < 800) return false; /* 연타 방지 800ms */
+      if (Date.now() - _exchLock < 800) return false;
       if (tickets() < 1) return false;
       _exchLock = Date.now();
       var bT = tickets();
@@ -321,7 +332,7 @@
       if (appMode()) return false;
       ensure();
       if (isVip()) return false;                      /* VIP 는 열람권 없이 무제한 — 적립 없음 */
-      if (Date.now() - _sellLock < 800) return false; /* 연타 방지 800ms */
+      if (Date.now() - _sellLock < 800) return false;
       var o = load(), td = todayStr();
       if (num(o.bal) < SELL_UNITS) return false;
       var s = (o.sell && o.sell.d === td) ? o.sell : { d: td, n: 0 };
@@ -349,6 +360,7 @@
         for (var j = 0; j < amt.length; j++) amt[j].textContent = fmt(v);
         var tks = document.querySelectorAll('[data-nyang-tickets]');
         for (var k = 0; k < tks.length; k++) tks[k].textContent = String(tickets());
+        try { if (KP.refreshStageStakes) KP.refreshStageStakes(); } catch (eRS0) {}
       } catch (e) {}
     }
     var _lastBal = null;
@@ -362,7 +374,7 @@
         var delta = after - before;
         if (delta !== 0) {
           document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: before, after: after, delta: delta, silent: !!(meta && meta.silent) } }));
-          /* ::KP_NYANG_SERVER_V1:: 로컬 델타를 서버 D1 원장에도 기록 (로그인 + nyApplying 아님 + 서버가 준 리필은 noSync 로 제외) */
+
           if (!(meta && meta.noSync)) nyServerSync(delta);
         }
       } catch (eF) {}
@@ -486,7 +498,7 @@
           host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelMissionSub') }));
           var offer = st.offer || { url: '#', partner: 'AI', id: 'ai' };
           var mb = KP.h('a', { class: 'btn ' + (st.loggedIn ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', 'data-nyang-funnel-mission': '1', href: offer.url || '#', target: '_blank', rel: 'sponsored noopener noreferrer' }, KP.t('tkFunnelMissionBtn', { partner: offer.partner || 'AI' }));
-          mb.addEventListener('click', function () { markNeedCharge(); try { if (KP.gate && KP.gate.noteMissionClick) KP.gate.noteMissionClick(offer); } catch (e) {} });
+          mb.addEventListener('click', function (e) { if (!KP.gate || !KP.gate.noteMissionClick || !KP.gate.noteMissionClick(offer)) { e.preventDefault(); return; } markNeedCharge(); });
           host.appendChild(mb);
         }
         /* ①-3 PWA 바탕화면 추가 3종 보상 CTA — 미완료일 때만 (수령 즉시 사라짐) */
@@ -679,7 +691,7 @@
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
       funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,
       setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta, __bootAuto: bootAuto,
-      /* ::KP_NYANG_SERVER_V1:: 서버 D1 원장 연동 */ syncServer: nyServerBoot, serverSync: nyServerSync, serverFetch: nyFetch };
+       syncServer: nyServerBoot, serverSync: nyServerSync, serverFetch: nyFetch };
   })();
   /* 자동 충전 감시 시작 (DOM 준비 후) */
   function __tlBoot() {

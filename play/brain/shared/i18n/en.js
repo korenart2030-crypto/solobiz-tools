@@ -4,7 +4,7 @@ window.BRAIN_I18N = {
   locale: "en_US",
   meta: {
     title: "Free 1-Minute Brain Age Test — Memory, Reaction & Everyday Math (No Sign-Up)",
-    desc: "Find out your brain age in 1 minute. A 3→5-digit memory span, a colour and Stroop reaction check, and 3 everyday math questions. Big buttons, no sign-up, 100% free, instant one-page report."
+    desc: "Find out your brain age in 1 minute. A 3→5-digit memory span, a colour and Stroop reaction check, and 3 everyday math questions. Big buttons, free trial, free, instant one-page report."
   },
   brand: { name: "Brain Age Lab", sub: "1-MINUTE COGNITIVE CHECK" },
   top: { store: "📚 Books", play: "🎮 Games", themeAria: "Switch light/dark screen", langAria: "Choose language" },
@@ -16,7 +16,7 @@ window.BRAIN_I18N = {
   },
   landing: {
     startBtn: "🧠 Start My Brain Age Test Now",
-    startMeta: "About 1 minute · big buttons · no sign-up · 100% free",
+    startMeta: "About 1 minute · big buttons · free trial · free",
     howTitle: "How it works",
     how: [
       { t: "① Instant memory", d: "3-digit warm-up → 5 digits → 3 positions. Look for about 4 seconds, then tap what you saw." },
@@ -180,13 +180,13 @@ window.BRAIN_I18N = {
     title: "🔥 One level up: advanced brain challenge",
     desc: "Optional. If your score felt short, give your brain 5 more minutes with free Sudoku, memory and mental-math games.",
     btn: "Try the advanced brain games →",
-    note: "Optional · free, no sign-up"
+    note: "Optional · free trial"
   },
   ad: { topLabel: "AD · Ad", recLabel: "FREE RECOMMENDED", topPh: "Ad space" },
   rec: {
     title: "Worth a look next",
     ranks: ["Top pick", "#2", "#3"],
-    games: { ico: "🧩", title: "Free brain-training games", desc: "Sudoku, memory, mental math and card puzzles — free, no sign-up", cta: "Play the games →", bookCta: "📖 Health & longevity books →" },
+    games: { ico: "🧩", title: "Free brain-training games", desc: "Sudoku, memory, mental math and card puzzles — free trial", cta: "Play the games →", bookCta: "📖 Health & longevity books →" },
     fortune: { ico: "🔮", title: "Today's tarot, dream meaning & fortune", desc: "Daily fortune, dream dictionary and four-pillar reading — free", cta: "See today's fortune →" },
     money: { ico: "💸", title: "30-second tax & money check", desc: "Money people miss simply because nobody told them — check first", cta: "Take the 30-second check →" }
   },

@@ -356,34 +356,32 @@
 
         /* ---- 4. 고/스톱 ---- */
         {
-          id: 'hwatu-gostop', icon: '✋', title: '고(GO)냐 스톱이냐 — 욕심의 타이밍', desc: '엔진 승률로 판단 배우기',
+          id: 'hwatu-gostop', icon: '✋', title: '고(GO)냐 스톱이냐 — 욕심의 타이밍', desc: '내 점수와 남은 패로 판단하기',
           intro: '7점부터 고를 부를 수 있어요. 고를 부르면 판이 커지고, 스톱을 부르면 지금 점수로 이겨요.',
           steps: [
             {
               mode: 'choice', say: '지금 7점이에요. 남은 패도 넉넉해요. 고를 부르면 판이 커지고, 스톱을 부르면 지금 점수로 이겨요. 어떻게 할까요?',
-              hint: 'AI 엔진 계산으로는 지금 고를 부를 확률이 아주 높아요.',
+              hint: '남은 패가 많을 때는 점수를 더 얻을 기회도 많아요.',
               view: { kind: 'hwatu', got: concat(cs([[1, 'gwang'], [3, 'gwang'], [8, 'gwang']]), cs([[1, 'ttang'], [2, 'ttang'], [3, 'ttang']]), cs([[2, 'yeol'], [4, 'yeol'], [5, 'yeol'], [6, 'yeol'], [7, 'yeol']])), gotLabel: '내가 먹은 패 — 7점' },
               choices: ['🔥 고! (계속 가기)', '✋ 스톱! (지금 이기기)'],
               judge: function (sel, api) {
                 var v = api.state().step.view;
                 var sc = hwScore(v.got).total;
-                var chance = HW.aiGoChance(sc, 0, 9, 0);
-                if (sel.choice === 0) return { ok: true, say: '좋아요! 엔진 계산으로도 지금은 고를 부를 확률이 ' + Math.round(chance * 100) + '%로 높아요. 점수가 낮고 남은 패가 많을 때는 욕심내도 좋아요.' };
-                return { ok: false, say: '지금 점수 ' + sc + '점은 낮은 편이고 남은 패도 많아요. 엔진 계산으로는 고를 부를 확률이 ' + Math.round(chance * 100) + '%예요. 조금 더 욕심내도 좋아요.' };
+                if (sel.choice === 0) return { ok: true, say: '좋아요! 지금은 남은 패가 많아서 점수를 더 올려 볼 만해요.' };
+                return { ok: false, say: '지금 ' + sc + '점을 지키는 방법도 있어요. 이번에는 남은 패가 많으니 고를 골라 점수를 더 모아 볼까요?' };
               },
               sol: { choice: 0 }
             },
             {
               mode: 'choice', say: '이번엔 12점인데, 벌써 한 번 고를 불렀고 남은 패가 두 장뿐이에요. 계속 갈까요, 여기서 멈출까요?',
-              hint: 'AI 엔진 계산으로는 스톱 확률이 높아요.',
+              hint: '남은 패가 적을 때는 지금 점수를 지키는 것도 좋은 선택이에요.',
               view: { kind: 'hwatu', got: concat(cs([[1, 'gwang'], [3, 'gwang'], [8, 'gwang']]), cs([[2, 'yeol'], [4, 'yeol'], [8, 'yeol'], [5, 'yeol'], [6, 'yeol'], [7, 'yeol']]), cs([[1, 'ttang'], [4, 'ttang'], [6, 'ttang'], [9, 'ttang'], [12, 'ttang']]), cs([[1, 'pi', 0], [2, 'pi', 0], [3, 'pi', 0], [4, 'pi', 0], [5, 'pi', 0], [6, 'pi', 0], [7, 'pi', 0], [9, 'pi', 0], [10, 'pi', 0], [11, 'pi', 0]])), gotLabel: '내가 먹은 패 — 12점' },
               choices: ['🔥 고! (계속 가기)', '✋ 스톱! (지금 이기기)'],
               judge: function (sel, api) {
                 var v = api.state().step.view;
                 var sc = hwScore(v.got).total;
-                var chance = HW.aiGoChance(sc, 1, 2, 0);
-                if (sel.choice === 1) return { ok: true, say: '정확해요! 점수 12점에 한 번 고, 남은 패 두 장 — 엔진 계산으로 고를 부를 확률은 ' + Math.round(chance * 100) + '%뿐이에요. 계속 가다 상대가 크게 이기면 그만큼 잃어요. 지금 멈추는 게 좋아요.' };
-                return { ok: false, say: '12점에 한 번 고, 남은 패가 두 장뿐이에요. 엔진 계산으로 계속 갈 확률은 ' + Math.round(chance * 100) + '%뿐! 욕심을 내면 상대에게 기회가 가요.' };
+                if (sel.choice === 1) return { ok: true, say: '좋아요! 한 번 고를 불렀고 두 장만 남았으니 스톱으로 점수를 지켰어요.' };
+                return { ok: false, say: '이미 ' + sc + '점을 모았고 두 장만 남았어요. 이번에는 스톱을 골라 점수를 지켜 볼까요?' };
               },
               sol: { choice: 1 }
             }

@@ -293,7 +293,7 @@
       var lg = normalizeLang(S.lang) || pageLang() || 'ko';
       var lb = PLAT_TABS[lg] || PLAT_TABS.ko;
       var s4 = startLang4(lg);
-      var nav = el('nav', { class: 'kptabs', 'data-kp-tabs': '1', 'aria-label': 'KORENART PRESS · GAMEOK' });
+      var nav = el('nav', { class: 'kptabs', 'data-kp-tabs': '1', 'aria-label': 'KORENART' });
       /* 2026-12-23 #12 — 현재 location.pathname 기준으로 활성 탭을 맞춘다 (게임 허브=games · fortune/tarot/brain/benefit=fortune · store=books) */
       var pthNow = String(location.pathname || '/');
       var pNow = pthNow.replace(/^\/play(?=\/)/, '');
@@ -556,14 +556,14 @@
   function pageSlug() {
     var p = String(location.pathname || '');
     var m = p.match(/\/read\/([a-z0-9-]+)\//i); if (m) return m[1];
-    m = p.match(/\/store\/p\/(?:ko|en|ja|zh)\/([a-z0-9-]+)\.html/i); if (m) return m[1];
+    m = p.match(/\/store\/p\/(?:ko|en|ja|zh|de|fr|es)\/([a-z0-9-]+)\.html/i); if (m) return m[1];
     return '';
   }
   function pageLang() {
     var h = '';
     try { h = normalizeLang(document.documentElement && document.documentElement.getAttribute('lang')); } catch (e) {}
     if (h) return h;
-    var m = String(location.pathname || '').match(/\/(?:store\/p|store)\/(ko|en|ja|zh)(?:\/|\.|$)/i);
+    var m = String(location.pathname || '').match(/\/(?:store\/p|store)\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
     if (m) return normalizeLang(m[1]);
     return normalizeLang(navigator.language || '') || 'en';
   }
@@ -976,7 +976,7 @@
 
     if (cfg.autoMount !== false) {
       /* 2026-12-22 — 통합 마스터 프레임이 구독 바·3탭을 대신 그린다. 책 리더(/read/) 본문 화면에서도 마운트하지 않는다. */
-      var __skipMpf = /^\/read(\/|$)/.test(String(location.pathname || '')) || !!window.KORENART_MASTER_FRAME;
+      var __skipMpf = document.documentElement.classList.contains('mpf-pending') || !!document.querySelector('script[src*="/master-frame.mf5.js"]') || /^\/read(\/|$)/.test(String(location.pathname || '')) || !!window.KORENART_MASTER_FRAME;
       if (!__skipMpf) {
         if (document.body) { mountBar(); mountPlatformTabs(); }
         else document.addEventListener('DOMContentLoaded', function () { mountBar(); mountPlatformTabs(); });
@@ -1265,7 +1265,7 @@
       if ('serviceWorker' in navigator) {
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
-          navigator.serviceWorker.register('/sw.js?v=20261225w5', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          navigator.serviceWorker.register('/sw.js?v=20261225w6', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
             try { reg.update(); } catch (e) {}
           }).catch(function () {});
         }

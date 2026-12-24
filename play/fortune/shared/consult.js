@@ -57,12 +57,19 @@
     loginPoll: null,
     subCredits: null,
     subCredErr: '',
-    subBusy: false
+    subBusy: false,
+
+    pending: null,
+    pendingBusy: false,
+    autoBusy: false,
+    loginHintShown: false
   };
 
   /* ── 공통: API ─────────────────────────────────────────────────────────── */
-  function apiGet(path) {
-    return fetch(API + path, { method: 'GET', cache: 'no-store', headers: { 'Accept': 'application/json' } })
+  function apiGet(path, auth) {
+    var headers = { 'Accept': 'application/json' };
+    if (auth) headers[path.indexOf('/api/consult/session/') === 0 ? 'X-Consult-Token' : 'X-Member-Token'] = auth;
+    return fetch(API + path, { method: 'GET', cache: 'no-store', headers: headers, redirect: 'error', referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); });
   }
   function apiPost(path, payload) {
@@ -77,7 +84,11 @@
       CONSULT_EMPTY_MESSAGE: D.errEmpty, CONSULT_MESSAGE_TOO_LONG: D.errLong,
       CONSULT_QUOTA_EXCEEDED: D.errQuota, CONSULT_SESSION_EXPIRED: D.errExpired,
       CONSULT_UPSTREAM_ERROR: D.errUpstream, CONSULT_LANGUAGE_GUARD: D.errUpstream,
-      CONSULT_SUB_REQUIRED: D.errSubRequired, CONSULT_NO_CREDIT: D.errNoCredit
+      CONSULT_SUB_REQUIRED: D.errSubRequired, CONSULT_NO_CREDIT: D.errNoCredit,
+      CONSULT_NO_PAID_ORDER: D.errEmailNoOrder, CONSULT_ORDER_REFUNDED: D.errOrderRefunded,
+      CONSULT_EMAIL_MISMATCH: D.errEmailMismatch, CONSULT_LOGIN_REQUIRED: D.errLoginRequired,
+      CONSULT_ACCOUNT_DISABLED: D.errLoginRequired,
+      EMAIL_VERIFICATION_REQUIRED: ({ko:'이메일 인증을 마친 후 다시 시도해 주세요.', en:'Verify your email and try again.', ja:'メール認証を済ませてから再度お試しください。', zh:'請先驗證電子郵件，再試一次。', de:'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.', fr:'Veuillez d’abord confirmer votre adresse e-mail.', es:'Confirma primero tu correo electrónico.'})[LANG] || D.errLoginRequired
     };
     return (code && map[code]) || (res && res.j && res.j.error && res.j.error.message) || D.errGeneric;
   }
@@ -172,13 +183,27 @@
       '<h2 class="c-modal__t">' + esc(D.checkoutTitle) + '</h2>' +
       '<div id="cSubCredModal" data-subcred-modal="1" hidden></div>' +
       '<p class="c-modal__price">' + esc(D.checkoutPriceLine) + '</p>' +
+
+      '<section class="c-auto" id="cAutoBox" data-w156="member-auto" aria-label="' + esc(D.autoMemberTag) + '">' +
+      '<span class="c-auto__tag">' + esc(D.autoMemberTag) + '</span>' +
+      '<p class="c-auto__hint">' + esc(D.autoMemberHint) + '</p>' +
+      '<p class="c-auto__state" id="cAutoState">' + esc(D.autoNeedLogin) + '</p>' +
+      '<button type="button" class="c-cta c-cta--block c-auto__btn" id="cAutoOpen">' + esc(D.autoOpenBtnLogin) + '</button>' +
+      '<p class="c-order-err" id="cAutoErr" hidden role="alert"></p>' +
+      '</section>' +
+      '<p class="c-modal__or">' + esc(D.payOr) + '</p>' +
       '<button type="button" class="c-cta c-cta--block" id="cGoPay">' + esc(D.goPay) + '</button>' +
       '<p class="c-pending" id="cPayPending" hidden>' + esc(D.payPending) + '</p>' +
       '<hr class="c-modal__hr">' +
+      /* 비회원(접이식 보조) — 비회원으로 결제하신 경우에만 주문 번호 입력 */
+      '<details class="c-guest" id="cGuestDetails" data-w156="guest-order">' +
+      '<summary class="c-guest__sum">' + esc(D.guestSummary) + '</summary>' +
+      '<p class="c-guest__hint">' + esc(D.guestLoginHint) + '</p>' +
       '<label class="c-order-l" for="cOrderId">' + esc(D.orderLabel) + '</label>' +
       '<div class="c-order-row"><input type="text" id="cOrderId" class="c-order-in" autocomplete="off" placeholder="' + esc(D.orderPh) + '"><button type="button" class="c-order-btn" id="cOrderBtn">' + esc(D.orderBtn) + '</button></div>' +
       '<p class="c-order-hint">' + esc(D.orderHint) + '</p>' +
       '<p class="c-order-err" id="cOrderErr" hidden role="alert"></p>' +
+      '</details>' +
       '</div>';
     doc.body.appendChild(mod);
 
@@ -186,6 +211,7 @@
     wirePreCard();
     $('#cModalClose').addEventListener('click', closeModal);
     mod.addEventListener('click', function (ev) { if (ev.target === mod) closeModal(); });
+    $('#cAutoOpen').addEventListener('click', onAutoOpenClick);
     $('#cGoPay').addEventListener('click', onGoPay);
     $('#cOrderBtn').addEventListener('click', onOrderSubmit);
     $('#cOrderId').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); onOrderSubmit(); } });
@@ -199,8 +225,70 @@
   }
 
   /* ── 체크아웃 (서버 주문 검증만!) ─────────────────────────────────────── */
-  function openModal() { var m = $('#cCheckoutModal'); if (m) { m.hidden = false; var i = $('#cOrderId'); if (i) try { i.focus(); } catch (e) {} } }
+  function openModal() {
+    var m = $('#cCheckoutModal'); if (!m) return;
+    m.hidden = false;
+
+    renderAutoEntry();
+    fetchPending();
+    petSayAutoHint();
+  }
   function closeModal() { var m = $('#cCheckoutModal'); if (m) m.hidden = true; }
+
+  function petSayAutoHint() {
+    try {
+      if (state.loginHintShown) return;
+      state.loginHintShown = true;
+      var say = (g.korenPetBubble && g.korenPetBubble.say) || (g.korenPet && g.korenPet.say);
+      if (typeof say === 'function') say('ai_consult_login_hint', D.petAutoMsg || '', null, { duration: 3200 });
+    } catch (e) {}
+  }
+  function showAutoErr(msg) { var e = $('#cAutoErr'); if (!e) return; e.hidden = !msg; e.textContent = msg || ''; }
+  function renderAutoEntry() {
+    var box = $('#cAutoBox'), btn = $('#cAutoOpen'), st = $('#cAutoState');
+    if (!box || !btn) return;
+    var logged = !!memberToken();
+    var p = state.pending;
+    box.classList.toggle('is-ready', !!(logged && p && p.auto_available));
+    if (!logged) {
+      if (st) st.textContent = D.autoNeedLogin || '';
+      btn.textContent = D.autoOpenBtnLogin || '';
+    } else if (p && p.auto_available) {
+      if (st) st.textContent = (D.autoPaidReady || '').replace('{n}', String(p.paid_orders || 1));
+      btn.textContent = D.autoOpenBtnReady || '';
+    } else if (state.pendingBusy) {
+      if (st) st.textContent = D.autoNeedLogin || '';
+      btn.textContent = D.autoOpenBtnReady || '';
+    } else {
+      if (st) st.textContent = (p && p.last_status === 'redeemed') ? (D.errOrderUsed || '') : (D.autoNoOrder || '');
+      btn.textContent = D.autoOpenBtnReady || '';
+    }
+  }
+  function fetchPending(cb) {
+    var mt = memberToken();
+    if (!mt) { state.pending = null; state.pendingBusy = false; renderAutoEntry(); if (cb) cb(null); return; }
+    state.pendingBusy = true;
+    renderAutoEntry();
+    apiGet('/api/consult/pending?lang=' + encodeURIComponent(LANG), mt).then(function (res) {
+      state.pendingBusy = false;
+      state.pending = (res.status === 200 && res.j && res.j.ok) ? res.j : null;
+      renderAutoEntry();
+      if (res.status === 403 && res.j && res.j.error && res.j.error.code === 'EMAIL_VERIFICATION_REQUIRED') showAutoErr(errMsgFrom(res));
+      if (cb) cb(state.pending);
+    }).catch(function () { state.pendingBusy = false; state.pending = null; renderAutoEntry(); if (cb) cb(null); });
+  }
+  function onAutoOpenClick() {
+    if (!memberToken()) { openLogin(); return; }
+    if (state.autoBusy) return;
+    state.autoBusy = true; showAutoErr('');
+    var btn = $('#cAutoOpen'); if (btn) btn.disabled = true;
+    apiPost('/api/consult/session', { token: memberToken(), lang: LANG, topic: state.topic }).then(function (res) {
+      state.autoBusy = false; if (btn) btn.disabled = false;
+      if (res.status === 200 && res.j && res.j.ok) { saveSession(res.j); closeModal(); enterChat(res.j, []); return; }
+      showAutoErr(errMsgFrom(res));
+      if (res.status === 404 || res.status === 409 || res.status === 403) fetchPending();
+    }).catch(function () { state.autoBusy = false; if (btn) btn.disabled = false; showAutoErr(D.errGeneric); });
+  }
   function onGoPay() {
     var url = (CFG.checkout && CFG.checkout[LANG]) || '';
     var pend = $('#cPayPending');
@@ -240,7 +328,7 @@
   function restoreSession() {
     var saved = jget(K_SESSION);
     if (!saved || !saved.session_id || !saved.access_token) return;
-    apiGet('/api/consult/session/' + encodeURIComponent(saved.session_id) + '?token=' + encodeURIComponent(saved.access_token)).then(function (res) {
+    apiGet('/api/consult/session/' + encodeURIComponent(saved.session_id), saved.access_token).then(function (res) {
       if (res.status !== 200 || !res.j || !res.j.ok) { clearSaved(); return; }
       var s = res.j.session;
       var sess = { session_id: s.id, access_token: saved.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
@@ -832,7 +920,7 @@
     });
   }
   function openLibrarySession(item) {
-    apiGet('/api/consult/session/' + encodeURIComponent(item.id) + '?token=' + encodeURIComponent(item.access_token)).then(function (res) {
+    apiGet('/api/consult/session/' + encodeURIComponent(item.id), item.access_token).then(function (res) {
       if (res.status !== 200 || !res.j || !res.j.ok) return;
       var s = res.j.session;
       var sess = { session_id: s.id, access_token: item.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
@@ -844,7 +932,7 @@
     var mt = memberToken();
     if (!mt) { renderLibraryLogin(); return; }
     state.lastMemberToken = mt;
-    apiGet('/api/consult/my-sessions?token=' + encodeURIComponent(mt)).then(function (res) {
+    apiGet('/api/consult/my-sessions', mt).then(function (res) {
       if (res.status !== 200 || !res.j || !res.j.ok) { renderLibraryLogin(); return; }
       renderLibraryList(res.j.sessions || []);
     }).catch(function () { renderLibraryLogin(); });
@@ -865,6 +953,7 @@
     bindCurrentSession();
     loadLibrary();
     loadSubCredits();
+    fetchPending();
     if (state.session && state.session.session_id) {
       var n = $('#cNotice');
       if (n && n.hidden) { n.hidden = false; n.textContent = D.savedBadge; }
@@ -876,7 +965,7 @@
     state.loginPoll = setInterval(function () {
       var t = memberToken();
       if (t && t !== state.lastMemberToken) { state.lastMemberToken = t; onLoggedIn(); }
-      else if (!t && state.lastMemberToken) { state.lastMemberToken = ''; loadLibrary(); state.subCredits = null; state.subCredErr = ''; renderSubCredits(); }
+      else if (!t && state.lastMemberToken) { state.lastMemberToken = ''; loadLibrary(); state.subCredits = null; state.subCredErr = ''; renderSubCredits(); state.pending = null; renderAutoEntry(); }
     }, 2500);
     try { window.addEventListener('storage', function (ev) { if (ev && ev.key === K_MEMBER_TOKEN) { var t = memberToken(); if (t && t !== state.lastMemberToken) { state.lastMemberToken = t; onLoggedIn(); } } }); } catch (e) { }
     try { doc.addEventListener('km:member', function () { var t = memberToken(); if (t && t !== state.lastMemberToken) { state.lastMemberToken = t; onLoggedIn(); } }); } catch (e2) { }
@@ -922,7 +1011,7 @@
   function loadSubCredits() {
     var mt = memberToken();
     if (!mt) { state.subCredits = null; state.subCredErr = ''; renderSubCredits(); return; }
-    apiGet('/api/consult/credits?token=' + encodeURIComponent(mt)).then(function (res) {
+    apiGet('/api/consult/credits', mt).then(function (res) {
       if (res.status !== 200 || !res.j || !res.j.ok) { state.subCredits = null; renderSubCredits(); return; }
       state.subCredits = res.j;
       renderSubCredits();
@@ -972,11 +1061,12 @@
     loadSubCredits();
     watchLogin();
     var oid = query('order_id') || query('checkout_id') || query('merchant_uid') || '';
+    if (oid || query('paid') === '1') { setTimeout(function () { petSayAutoHint(); if (memberToken()) fetchPending(); }, 700); }
     if (oid) { redeemOrder(oid); return; }
     if (jget(K_SESSION)) { restoreSession(); }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  g.ConsultApp = { state: state, restore: restoreSession, openModal: openModal, buildPrint: buildPrint, loadSubCredits: loadSubCredits };
+  g.ConsultApp = { state: state, restore: restoreSession, openModal: openModal, buildPrint: buildPrint, loadSubCredits: loadSubCredits, fetchPending: fetchPending, autoOpen: onAutoOpenClick };
 })(window);

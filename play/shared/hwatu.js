@@ -183,10 +183,10 @@
     st.field.push(card);
     return { took: false };
   }
-  /* ---------- 고스톱 AI 정직화 · 전략 다양화 ----------
-     ① st.pHand(플레이어 손패) 절대 참조 금지 — AI는 자기 손패 · 바닥 · 자기 먹은 패 · 남은 더미 수만 본다. (완전 공정)
-     ② 난이도가 올라가도 확률 분기는 0으로 죽지 않는다 — 단계별로 '전략 가중치 + 제어된 변동'을 달리해
-        매 판 다른 수(고점수·광·열끗·띠·피·쌍피 견제·폭탄·뻑 회수)가 나온다. */
+  
+
+
+
   var AI_STYLE_NAMES = ['balanced', 'greedy', 'gwang', 'yeol', 'pi'];
   function aiSetProgress(st, color) {
     /* AI가 이미 모은 띠 중 같은 단(홍단·청단·초단) 2장을 모았으면 그 색이 완성에 가깝다 */
@@ -246,7 +246,7 @@
     var hand = st.aHand; if (!hand.length) return -1;
     var stg = Math.min(15, st.stage || 0);
     var style = (st.aiStyle != null ? st.aiStyle : ((st.seed || 1) % 5)) | 0;
-    /* 단계별 제어된 확률 변동 — 난이도가 높아져도 0으로 죽지 않는다 (입문 0.50 → 최고 0.18) */
+    
     var amp = 0.18 + 0.32 * (1 - stg / 15);
     var scores = [];
     for (var i = 0; i < hand.length; i++) {
@@ -255,7 +255,7 @@
       scores.push({ i: i, s: base + noise });
     }
     scores.sort(function (a, b) { return b.s - a.s; });
-    /* 변칙 수: 어느 단계든 낮은 확률(약 12%→7%)로 2순위 수를 고를 수 있다 — 예측 불가능성 */
+    
     var altP = 0.12 - 0.05 * (stg / 15);
     if (scores.length > 1 && st.rnd() < altP) {
       var gap = scores[0].s - scores[1].s;
@@ -1347,14 +1347,14 @@
         if (nxt === 'a') {
           phase = 'a_turn';
           paint();
-          timer = setTimeout(safeFn(aiTurn, 'aiTurn'), 560);
+          timer = setTimeout(safeFn(aiTurn, 'aiTurn'), 760);
         } else {
           phase = 'p_turn';
           paint();
         }
       }
 
-      /* AI 고/스톱: 전략적 확률 분기 (점수·남은 패·고 횟수·단계) — 단계가 높아도 확률은 0으로 죽지 않는다 */
+      
       function aiShouldStop(score) {
         var last = (st.lastGo && st.lastGo.a) || 0;
         return aiDecideGo(score, st.goA || 0, st.aHand.length, st.stage || 0, st.rnd(), last);

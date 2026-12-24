@@ -55,7 +55,7 @@
      박스 바깥·바로 아래에 독립 버튼으로 둔다(광고로 오인해 못 누르는 문제 수정). */
   var CARD = {
     ko: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ko">' +
-      '<aside class="fc-card fc-card--dark" aria-label="사주·운세 무료 보기">' +
+      '<aside class="fc-card" aria-label="사주·운세 무료 보기">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">사주·운세 — 무료 사주팔자·2027 신수</strong></div>' +
       '<p class="fc-desc">생년월일(시)만 넣으면 오늘의 운수 · 2026 올해운 · 2027 신수 · 평생운과 출생차트를 무료로 풀어 드립니다.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="ko">' +
@@ -65,7 +65,7 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/ko/" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></div>',
     en: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="en">' +
-      '<aside class="fc-card fc-card--dark" aria-label="Free astrology birth chart">' +
+      '<aside class="fc-card" aria-label="Free astrology birth chart">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrology · Birth Chart &amp; Tarot</strong></div>' +
       '<p class="fc-desc">Enter your birth date (time optional) for a free Western astrology reading: Sun, Moon and Rising signs, your full birth chart, element balance, Life Path number, today\'s horoscope, 2026, 2027 and a lifetime reading across 8 life areas.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="en">' +
@@ -75,7 +75,7 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/en/" rel="noopener">🔮 Open my free birth chart →</a></div>',
     ja: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="ja">' +
-      '<aside class="fc-card fc-card--dark" aria-label="無料の四柱推命・出生図">' +
+      '<aside class="fc-card" aria-label="無料の四柱推命・出生図">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">占い・開運 — 無料の四柱推命・出生図</strong></div>' +
       '<p class="fc-desc">生年月日（出生時刻は任意）だけで、本格的な四柱推命の命式と西洋の星座・出生図を無料鑑定。今日の運勢・2026年運・2027年運・一生運を、財運・仕事・恋愛・健康など8分野でやさしく。</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="ja">' +
@@ -85,7 +85,7 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/ja/" rel="noopener">🔮 無料の鑑定書を先に見る →</a></div>',
     zh: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="zh">' +
-      '<aside class="fc-card fc-card--dark" aria-label="免費八字命盤">' +
+      '<aside class="fc-card" aria-label="免費八字命盤">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">命理・占卜 — 免費八字命盤</strong></div>' +
       '<p class="fc-desc">只要輸入出生年月日（時辰可不填），就能免費排出正統八字命盤並結合西洋星座：五行平衡、今日運勢、2026、2027 流年與一生大運，財運、事業、感情、健康等 8 大領域一次看懂。</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="zh">' +
@@ -95,7 +95,7 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/zh/" rel="noopener">🔮 先看免費命盤報告 →</a></div>',
     de: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="de">' +
-      '<aside class="fc-card fc-card--dark" aria-label="Kostenlose Astrologie">' +
+      '<aside class="fc-card" aria-label="Kostenlose Astrologie">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrologie — Geburtshoroskop &amp; Tarot</strong></div>' +
       '<p class="fc-desc">Geburtsdatum (Uhrzeit optional) eingeben und kostenlos lesen: Sonne, Mond, Aszendent, ganzes Geburtshoroskop, Elemente, Lebenszahl, Tageshoroskop, 2026, 2027 und Lebenslesung in 8 Bereichen.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="de">' +
@@ -105,7 +105,7 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/de/" rel="noopener">🔮 Kostenlose Lesung öffnen →</a></div>',
     fr: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="fr">' +
-      '<aside class="fc-card fc-card--dark" aria-label="Astrologie gratuite">' +
+      '<aside class="fc-card" aria-label="Astrologie gratuite">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrologie — Thème astral &amp; Tarot</strong></div>' +
       '<p class="fc-desc">Entrez votre date de naissance (heure facultative) pour une lecture gratuite : Soleil, Lune, Ascendant, thème natal complet, équilibre des éléments, chemin de vie, horoscope du jour, 2026, 2027 et lecture de vie en 8 domaines.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="fr">' +
@@ -115,7 +115,7 @@
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/fr/" rel="noopener">🔮 Ouvrir ma lecture gratuite →</a></div>',
     es: '<div class="fc-wrap" data-fortune-card="1" data-fc-reader="1" data-fc-lang="es">' +
-      '<aside class="fc-card fc-card--dark" aria-label="Astrología gratis">' +
+      '<aside class="fc-card" aria-label="Astrología gratis">' +
       '<div class="fc-head"><span class="fc-ico" aria-hidden="true">🔮</span><strong class="fc-title">Astrología — Carta natal y Tarot</strong></div>' +
       '<p class="fc-desc">Escribe tu fecha de nacimiento (hora opcional) y lee gratis: Sol, Luna, Ascendente, carta natal completa, equilibrio de elementos, camino de vida, horóscopo de hoy, 2026, 2027 y lectura de vida en 8 áreas.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="es">' +

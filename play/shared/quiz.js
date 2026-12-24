@@ -117,8 +117,7 @@
     wrap.appendChild(holder);
 
     wrap.appendChild(KP.h('div', { class: 'ctrls' }, [
-      KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-retry': '1', onclick: function () { openQuiz(quiz.id); }, text: KP.t('retryQuiz') }),
-      KP.h('button', { class: 'btn btn--ghost', type: 'button', onclick: function () { KP.showHub(); }, text: KP.t('backToList') })
+      KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-retry': '1', onclick: function () { openQuiz(quiz.id); }, text: KP.t('retryQuiz') })
     ]));
     if (quiz.shareNote) wrap.appendChild(KP.h('p', { style: 'text-align:center;font-size:13px;color:var(--muted);margin:8px 4px 0', text: quiz.shareNote }));
     body.appendChild(wrap);
@@ -238,8 +237,7 @@
         KP.h('h3', { text: KP.t('brainAllDone') }),
         KP.h('p', { text: KP.t('brainAllScore', { got: brain.totalCorrect, total: brain.totalAnswered }) }),
         KP.h('div', { class: 'ctrls' }, [
-          KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-retry': '1', onclick: function () { KP.openBrain(); }, text: KP.t('again') }),
-          KP.h('button', { class: 'btn btn--ghost', type: 'button', onclick: function () { KP.showHub(); }, text: KP.t('backToList') })
+          KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-retry': '1', onclick: function () { KP.openBrain(); }, text: KP.t('again') })
         ])
       ]));
       KP.track('quiz_complete', { quiz_id: 'brain', score: brain.totalCorrect, total: brain.totalAnswered });

@@ -149,7 +149,7 @@
           var ml2 = hasLine(cards.mine, marked);
           if (ml2) { markLine(mineHost, cards.mine, ml2); finish('win'); return; }
           turn = 1; paint();
-        }, 380);
+        }, 700);
       }
       function markLine(host, card, line) {
         var set = {}; line.cells.forEach(function (ci) { set[card[ci]] = 1; });

@@ -541,14 +541,14 @@
   function pageSlug() {
     var p = String(location.pathname || '');
     var m = p.match(/\/read\/([a-z0-9-]+)\//i); if (m) return m[1];
-    m = p.match(/\/store\/p\/(?:ko|en|ja|zh)\/([a-z0-9-]+)\.html/i); if (m) return m[1];
+    m = p.match(/\/store\/p\/(?:ko|en|ja|zh|de|fr|es)\/([a-z0-9-]+)\.html/i); if (m) return m[1];
     return '';
   }
   function pageLang() {
     var h = '';
     try { h = normalizeLang(document.documentElement && document.documentElement.getAttribute('lang')); } catch (e) {}
     if (h) return h;
-    var m = String(location.pathname || '').match(/\/(?:store\/p|store)\/(ko|en|ja|zh)(?:\/|\.|$)/i);
+    var m = String(location.pathname || '').match(/\/(?:store\/p|store)\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
     if (m) return normalizeLang(m[1]);
     return normalizeLang(navigator.language || '') || 'en';
   }
@@ -1250,7 +1250,7 @@
       if ('serviceWorker' in navigator) {
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
-          navigator.serviceWorker.register('/sw.js?v=20261225w5', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          navigator.serviceWorker.register('/sw.js?v=20261225w6', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
             try { reg.update(); } catch (e) {}
           }).catch(function () {});
         }

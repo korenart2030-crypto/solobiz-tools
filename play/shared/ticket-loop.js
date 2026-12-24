@@ -1294,7 +1294,7 @@
   function shareLeftToday() { return Math.max(0, DAILY_SHARE_CAP - shareUsedToday()); }
   function markShareUsed() { var o = shareDay(); o.n = Math.min(DAILY_SHARE_CAP, num(o.n) + 1); jset(K_SHARE_DAY, o); }
 
-  /* 자기 추천(셀프 초대) 방지 — 같은 기기에서 내 초대 코드로 들어온 경우 무시 */
+
   function myRefCodes() {
     var out = [];
     try {
@@ -1398,7 +1398,7 @@
     try { window.addEventListener('scroll', onScroll, { passive: true }); } catch (e1) {}
     try { window.addEventListener('resize', syncFloat); window.addEventListener('orientationchange', syncFloat); } catch (e2) {}
     try { setTimeout(syncFloat, 60); setTimeout(syncFloat, 350); setTimeout(syncFloat, 900); setTimeout(syncFloat, 1800); } catch (e3) {}
-    /* master-frame 이 늦게 #mpf 인라인 배지를 심는 경우를 잡는 감시(8초 후 해제 — 이후엔 2.5초 refreshBadges 가 동기화) */
+
     try {
       var mo = new MutationObserver(function () { onScroll(); });
       mo.observe(document.documentElement, { childList: true, subtree: true });
@@ -1710,7 +1710,7 @@
   }
   var ktlExchangeLock = 0;
   function exchangeTicket() {
-    if (Date.now() - ktlExchangeLock < 800) return false;      /* 연타 방지 800ms */
+    if (Date.now() - ktlExchangeLock < 800) return false;
     if (!kpLoginOk()) { kpTicketLoginPrompt(); return false; }  /* WAVE14-LOGIN-GATE */
     if (total() < 1) return false;
     /* 2026-12-24 #71118 — 구독자도 모은 열람권을 게임머니로 바꿀 수 있다(원장에서 실제 차감) */
@@ -1751,9 +1751,9 @@
       return true;
     } catch (e2) { return false; }
   }
-  /* 2026-12-24 #67267 — 버튼 탭만으로 +1장이 찍히던 익스플로잇 수정:
-     · navigator.share: 공유가 '성공(resolve)' 했을 때만 지급 (취소 AbortError → 지급 없음)
-     · 공유 시트가 없는 브라우저: 링크 복사 후 최소 5초 기다렸다가, 가능하면 클립보드에 링크가 그대로 있는지 확인 후 지급 */
+
+
+
   var sharePending = false;
   function shareAwardNow() {
     sharePending = false;
@@ -1780,7 +1780,7 @@
         return true;
       } catch (eS) { sharePending = false; }
     }
-    /* 폴백: 복사 + 최소 5초 대기 + (가능하면) 클립보드 확인 후 지급 */
+
     copyText(url);
     try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e0) {}
     sharePending = true;
@@ -1789,7 +1789,7 @@
         if (navigator.clipboard && navigator.clipboard.readText) {
           navigator.clipboard.readText().then(function (txt) {
             if (String(txt || '').trim() === url) shareAwardNow(); else sharePending = false;
-          }).catch(function () { shareAwardNow(); });   /* 권한 없음 → 5초 경과로 간주 */
+          }).catch(function () { shareAwardNow(); });
         } else shareAwardNow();
       } catch (eC) { shareAwardNow(); }
     }, 5000);

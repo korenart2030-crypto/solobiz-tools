@@ -146,7 +146,7 @@
         if (checkEnd()) return;
         if (r.extra) { st.turn = 'me'; status.textContent = KP.t('mc_status'); paint(); return; }
         st.turn = 'ai'; busy = true; paint();
-        setTimeout(aiMove, 550);
+        setTimeout(aiMove, 700);
       }
       function aiMove() {
         if (over_) return;
@@ -165,7 +165,7 @@
         var r = sow(st, 'ai', pick);
         KP.v6.sfx('tile'); paint();
         if (checkEnd()) return;
-        if (r.extra) { setTimeout(aiMove, 500); return; }
+        if (r.extra) { setTimeout(aiMove, 700); return; }
         st.turn = 'me'; busy = false; paint();
       }
       function checkEnd() {

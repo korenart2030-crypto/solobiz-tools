@@ -74,12 +74,12 @@
         }
       }
       ev = ev / Math.max(1, n);
-      /* 2026-12-23 — 최고 난이도도 확률 0 아님: EV에 미세한 변동(±2.5%)을 섞어 매 판 다른 교체안이 나온다 */
+      
       var evJ = rnd ? ev * (1 + (rnd() - 0.5) * 0.05) : ev;
       if (evJ > bestEv) { secondEv = bestEv; secondDrop = bestDrop; bestEv = evJ; bestDrop = drop; }
       else if (evJ > secondEv) { secondEv = evJ; secondDrop = drop; }
     }
-    /* 변칙 수: 낮은 확률로 2순위 교체안(EV 차이가 작을 때만) */
+    
     if (rnd && secondDrop && secondEv > 0 && rnd() < 0.10 && secondEv >= bestEv * 0.93) return secondDrop;
     return bestDrop || [];
   }

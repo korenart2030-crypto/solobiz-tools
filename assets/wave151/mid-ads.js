@@ -1,3 +1,14 @@
+(function(d,w) {
+  'use strict';
+  if (!d.querySelector('[data-mz-mid-slot]') || !d.querySelector('section.page')) return;
+  w.__kpW156Spacing = true;
+  var file = new URL('../wave15/js/kp-w156-midcards.js?v=20261225w6', d.currentScript.src);
+  var script = d.createElement('script');
+  script.src = file.href;
+  script.async = false;
+  script.onerror = function(){w.__kpW156Spacing = false};
+  d.head.appendChild(script);
+})(document,window);
 /* ============================================================
    Wave 15.4 · #74649 · #75412 — 리더 본문 중간 유효타 광고 렌더러 (mid-ads.js)
    ------------------------------------------------------------
@@ -133,6 +144,7 @@
 
       /* #75412 — 정적 슬롯이 없는 활성 화면 아래에 같은 폴백 슬롯을 하나 복제해 바로 배치 */
       function ensureDyn(act) {
+        if (g.__kpW156Spacing) { removeDyn(); return null; }
         if (dynSlot && dynFor === act && dynSlot.parentNode) return dynSlot;
         removeDyn();
         var proto = slots[0];
@@ -168,10 +180,10 @@
           else hideSlot(slot);
         }
         var curLocked = pages[act] && pages[act].classList.contains('mz-off');
-        if (!shownHere && !curLocked) {
+        if (!shownHere && !curLocked && !g.__kpW156Spacing) {
           var ds = ensureDyn(act);
           if (ds) showSlot(ds);
-        } else if (dynSlot && dynFor !== act) {
+        } else if (dynSlot && (dynFor !== act || g.__kpW156Spacing)) {
           removeDyn();
         }
       }
@@ -192,5 +204,5 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init);
   else init();
   try { g.addEventListener('load', function () { setTimeout(function () { try { d.dispatchEvent(new g.CustomEvent('kp:midads-ready')); } catch (e) {} }, 50); }); } catch (e9) {}
-  g.KPV151MidAds = { version: '20261225w5', rescan: function () { try { var f = g.__kpV151MidAds; } catch (e) {} } };
+  g.KPV151MidAds = { version: '20261225w6', rescan: function () { try { var f = g.__kpV151MidAds; } catch (e) {} } };
 })(window);

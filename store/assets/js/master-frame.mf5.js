@@ -549,7 +549,7 @@
   var CANCEL_LINK_GROBLE = 'https://www.groble.im/guest/auth';
   var CANCEL_LINK_POLAR = 'https://polar.sh/solobiz-tools/portal';
   var CANCEL_LINK_POLAR_LOCALE = {"ko": "ko", "en": "en", "ja": "ja", "zh": "zh-TW", "de": "de", "fr": "fr", "es": "es"};
-  var CANCEL_GUIDE = {"groble": {"ko": {"note": "비회원도 결제 시 휴대폰 인증만으로 바로 관리·해지할 수 있어요", "title": "구독 관리·해지 안내", "body": "회원가입 없이도 결제 시 사용한 휴대폰 번호 인증만으로 바로 구독을 관리·해지할 수 있어요. 다음 화면에 '인증이 필요합니다'가 떠도 정상 본인 확인 화면이니 안심하세요.", "steps": ["'그로블 주문조회로 이동'을 누르세요.", "주문할 때 입력한 휴대폰 번호로 인증번호를 받아 인증하세요.", "주문 목록에서 구독을 선택해 해지·관리하세요."], "btn": "그로블 주문조회로 이동 →"}, "en": {"note": "No account needed — verify the phone number you paid with.", "title": "Manage / cancel your subscription", "body": "No sign-up is needed: just verify the phone number you used at checkout to manage or cancel your subscription right away. If the next screen says “verification required”, that is the normal identity check — no need to worry.", "steps": ["Tap “Go to Groble order lookup”.", "Verify with the phone number you entered at checkout (you’ll get a code).", "Pick your subscription in the order list to cancel or manage it."], "btn": "Go to Groble order lookup →"}, "ja": {"note": "会員登録なしでも決済時の携帯電話番号の認証だけで管理・解約できます", "title": "サブスクリプションの管理・解約", "body": "会員登録なしでも、決済時に使った携帯電話番号の認証だけで、すぐにサブスクリプションを管理・解約できます。次の画面で「認証が必要です」と表示されても通常の本人確認画面ですのでご安心ください。", "steps": ["「グローブル注文照会へ移動」を押します。", "注文時に入力した携帯電話番号で認証コードを受け取り認証します。", "注文一覧からサブスクリプションを選んで解約・管理します。"], "btn": "グローブル注文照会へ移動 →"}, "zh": {"note": "免註冊，用結帳時的手機號碼驗證即可管理・取消", "title": "管理・取消訂閱", "body": "無需註冊會員，只要用結帳時填寫的手機號碼完成驗證，即可直接管理或取消訂閱。下一頁若顯示「需要驗證」，那是正常的身分確認畫面，請放心。", "steps": ["點按「前往 Groble 訂單查詢」。", "用訂購時填寫的手機號碼收取驗證碼並完成驗證。", "在訂單清單中選擇訂閱即可取消或管理。"], "btn": "前往 Groble 訂單查詢 →"}, "de": {"note": "Kein Konto nötig – mit der Handynummer vom Kauf bestätigen.", "title": "Abo verwalten · kündigen", "body": "Keine Registrierung nötig – bestätigen Sie einfach die Rufnummer, die Sie beim Kauf angegeben haben, und verwalten oder kündigen Sie Ihr Abo sofort. Der Hinweis „Verifizierung erforderlich“ ist die normale Identitätsprüfung – kein Fehler.", "steps": ["„Zur Groble-Bestellabfrage“ antippen.", "Mit der beim Kauf angegebenen Rufnummer einen Code anfordern und bestätigen.", "In der Bestellliste das Abo auswählen und kündigen oder verwalten."], "btn": "Zur Groble-Bestellabfrage →"}, "fr": {"note": "Sans compte — confirmez avec le numéro de téléphone utilisé au paiement.", "title": "Gérer · résilier l’abonnement", "body": "Aucune inscription requise : confirmez simplement le numéro de téléphone utilisé lors de l’achat pour gérer ou résilier votre abonnement immédiatement. L’écran « vérification requise » est la vérification d’identité normale, rassurez-vous.", "steps": ["Appuyez sur « Aller à la recherche de commande Groble ».", "Recevez un code sur le numéro saisi lors de l’achat et validez-le.", "Sélectionnez l’abonnement dans la liste des commandes pour le résilier ou le gérer."], "btn": "Aller à la recherche de commande Groble →"}, "es": {"note": "Sin cuenta: verifique con el teléfono que usó al pagar.", "title": "Gestionar · cancelar suscripción", "body": "No hace falta registrarse: basta con verificar el número de teléfono que usó al pagar para gestionar o cancelar su suscripción al instante. Si en la siguiente pantalla aparece «se requiere verificación», es la comprobación de identidad normal; no se preocupe.", "steps": ["Pulse «Ir a la consulta de pedidos de Groble».", "Reciba un código en el teléfono indicado al comprar y verifíquelo.", "Elija la suscripción en la lista de pedidos para cancelarla o gestionarla."], "btn": "Ir a la consulta de pedidos de Groble →"}}, "polar": {"ko": {"note": "결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 관리·해지할 수 있어요", "title": "구독 관리·해지 안내", "body": "결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 구독을 관리·해지할 수 있어요.", "steps": ["'Polar 포털로 이동'을 누르세요.", "결제할 때 사용한 이메일 주소를 입력하고 인증 코드를 받으세요.", "받은 코드를 입력하면 내 구독을 관리·해지할 수 있어요."], "btn": "Polar 포털로 이동 →"}, "en": {"note": "Verify with the email address you paid with — no account needed.", "title": "Manage / cancel your subscription", "body": "Get a verification code at the email address you used at checkout to manage or cancel your subscription right away.", "steps": ["Tap “Go to the Polar portal”.", "Enter the email address you used at checkout and request a code.", "Enter the code to open your subscription and manage or cancel it."], "btn": "Go to the Polar portal →"}, "ja": {"note": "決済時のメールアドレスに届く認証コードだけで管理・解約できます", "title": "サブスクリプションの管理・解約", "body": "決済時に使用したメールアドレスに認証コードが届き、それで認証するとすぐにサブスクリプションを管理・解約できます。", "steps": ["「Polar ポータルへ移動」を押します。", "決済時に使ったメールアドレスを入力して認証コードを受け取ります。", "コードを入力するとサブスクリプションを管理・解約できます。"], "btn": "Polar ポータルへ移動 →"}, "zh": {"note": "用結帳時的電子郵件地址收取驗證碼即可管理・取消", "title": "管理・取消訂閱", "body": "用結帳時的電子郵件地址收取驗證碼，完成驗證後即可直接管理或取消訂閱。", "steps": ["點按「前往 Polar 入口」。", "輸入結帳時的電子郵件地址並取得驗證碼。", "輸入驗證碼後即可管理或取消訂閱。"], "btn": "前往 Polar 入口 →"}, "de": {"note": "Mit der E-Mail-Adresse vom Kauf bestätigen – kein Konto nötig.", "title": "Abo verwalten · kündigen", "body": "Fordern Sie einen Bestätigungscode an die E-Mail-Adresse an, die Sie beim Kauf verwendet haben, und verwalten oder kündigen Sie Ihr Abo sofort.", "steps": ["„Zum Polar-Portal“ antippen.", "Die beim Kauf verwendete E-Mail-Adresse eingeben und einen Code anfordern.", "Code eingeben und das Abo verwalten oder kündigen."], "btn": "Zum Polar-Portal →"}, "fr": {"note": "Confirmez avec l’e-mail utilisé au paiement — sans compte.", "title": "Gérer · résilier l’abonnement", "body": "Recevez un code de vérification à l’adresse e-mail utilisée lors de l’achat pour gérer ou résilier votre abonnement immédiatement.", "steps": ["Appuyez sur « Aller au portail Polar ».", "Saisissez l’adresse e-mail utilisée lors de l’achat et demandez un code.", "Saisissez le code pour gérer ou résilier votre abonnement."], "btn": "Aller au portail Polar →"}, "es": {"note": "Verifique con el correo que usó al pagar, sin crear cuenta.", "title": "Gestionar · cancelar suscripción", "body": "Reciba un código de verificación en el correo que usó al pagar para gestionar o cancelar su suscripción al instante.", "steps": ["Pulse «Ir al portal de Polar».", "Escriba el correo usado al pagar y solicite un código.", "Introduzca el código para gestionar o cancelar la suscripción."], "btn": "Ir al portal de Polar →"}}};
+  var CANCEL_GUIDE = {"groble": {"ko": {"note": "비회원도 결제 시 휴대폰 인증만으로 바로 관리·해지할 수 있어요", "title": "구독 관리·해지 안내", "body": "무료 이용도 결제 시 사용한 휴대폰 번호 인증만으로 바로 구독을 관리·해지할 수 있어요. 다음 화면에 '인증이 필요합니다'가 떠도 정상 본인 확인 화면이니 안심하세요.", "steps": ["'그로블 주문조회로 이동'을 누르세요.", "주문할 때 입력한 휴대폰 번호로 인증번호를 받아 인증하세요.", "주문 목록에서 구독을 선택해 해지·관리하세요."], "btn": "그로블 주문조회로 이동 →"}, "en": {"note": "No account needed — verify the phone number you paid with.", "title": "Manage / cancel your subscription", "body": "No sign-up is needed: just verify the phone number you used at checkout to manage or cancel your subscription right away. If the next screen says “verification required”, that is the normal identity check — no need to worry.", "steps": ["Tap “Go to Groble order lookup”.", "Verify with the phone number you entered at checkout (you’ll get a code).", "Pick your subscription in the order list to cancel or manage it."], "btn": "Go to Groble order lookup →"}, "ja": {"note": "無料お試しでも決済時の携帯電話番号の認証だけで管理・解約できます", "title": "サブスクリプションの管理・解約", "body": "無料お試しでも、決済時に使った携帯電話番号の認証だけで、すぐにサブスクリプションを管理・解約できます。次の画面で「認証が必要です」と表示されても通常の本人確認画面ですのでご安心ください。", "steps": ["「グローブル注文照会へ移動」を押します。", "注文時に入力した携帯電話番号で認証コードを受け取り認証します。", "注文一覧からサブスクリプションを選んで解約・管理します。"], "btn": "グローブル注文照会へ移動 →"}, "zh": {"note": "免費體驗，用結帳時的手機號碼驗證即可管理・取消", "title": "管理・取消訂閱", "body": "免費體驗會員，只要用結帳時填寫的手機號碼完成驗證，即可直接管理或取消訂閱。下一頁若顯示「需要驗證」，那是正常的身分確認畫面，請放心。", "steps": ["點按「前往 Groble 訂單查詢」。", "用訂購時填寫的手機號碼收取驗證碼並完成驗證。", "在訂單清單中選擇訂閱即可取消或管理。"], "btn": "前往 Groble 訂單查詢 →"}, "de": {"note": "Kein Konto nötig – mit der Handynummer vom Kauf bestätigen.", "title": "Abo verwalten · kündigen", "body": "Keine Registrierung nötig – bestätigen Sie einfach die Rufnummer, die Sie beim Kauf angegeben haben, und verwalten oder kündigen Sie Ihr Abo sofort. Der Hinweis „Verifizierung erforderlich“ ist die normale Identitätsprüfung – kein Fehler.", "steps": ["„Zur Groble-Bestellabfrage“ antippen.", "Mit der beim Kauf angegebenen Rufnummer einen Code anfordern und bestätigen.", "In der Bestellliste das Abo auswählen und kündigen oder verwalten."], "btn": "Zur Groble-Bestellabfrage →"}, "fr": {"note": "Sans compte — confirmez avec le numéro de téléphone utilisé au paiement.", "title": "Gérer · résilier l’abonnement", "body": "Aucune inscription requise : confirmez simplement le numéro de téléphone utilisé lors de l’achat pour gérer ou résilier votre abonnement immédiatement. L’écran « vérification requise » est la vérification d’identité normale, rassurez-vous.", "steps": ["Appuyez sur « Aller à la recherche de commande Groble ».", "Recevez un code sur le numéro saisi lors de l’achat et validez-le.", "Sélectionnez l’abonnement dans la liste des commandes pour le résilier ou le gérer."], "btn": "Aller à la recherche de commande Groble →"}, "es": {"note": "Sin cuenta: verifique con el teléfono que usó al pagar.", "title": "Gestionar · cancelar suscripción", "body": "No hace falta registrarse: basta con verificar el número de teléfono que usó al pagar para gestionar o cancelar su suscripción al instante. Si en la siguiente pantalla aparece «se requiere verificación», es la comprobación de identidad normal; no se preocupe.", "steps": ["Pulse «Ir a la consulta de pedidos de Groble».", "Reciba un código en el teléfono indicado al comprar y verifíquelo.", "Elija la suscripción en la lista de pedidos para cancelarla o gestionarla."], "btn": "Ir a la consulta de pedidos de Groble →"}}, "polar": {"ko": {"note": "결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 관리·해지할 수 있어요", "title": "구독 관리·해지 안내", "body": "결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 구독을 관리·해지할 수 있어요.", "steps": ["'Polar 포털로 이동'을 누르세요.", "결제할 때 사용한 이메일 주소를 입력하고 인증 코드를 받으세요.", "받은 코드를 입력하면 내 구독을 관리·해지할 수 있어요."], "btn": "Polar 포털로 이동 →"}, "en": {"note": "Verify with the email address you paid with — no account needed.", "title": "Manage / cancel your subscription", "body": "Get a verification code at the email address you used at checkout to manage or cancel your subscription right away.", "steps": ["Tap “Go to the Polar portal”.", "Enter the email address you used at checkout and request a code.", "Enter the code to open your subscription and manage or cancel it."], "btn": "Go to the Polar portal →"}, "ja": {"note": "決済時のメールアドレスに届く認証コードだけで管理・解約できます", "title": "サブスクリプションの管理・解約", "body": "決済時に使用したメールアドレスに認証コードが届き、それで認証するとすぐにサブスクリプションを管理・解約できます。", "steps": ["「Polar ポータルへ移動」を押します。", "決済時に使ったメールアドレスを入力して認証コードを受け取ります。", "コードを入力するとサブスクリプションを管理・解約できます。"], "btn": "Polar ポータルへ移動 →"}, "zh": {"note": "用結帳時的電子郵件地址收取驗證碼即可管理・取消", "title": "管理・取消訂閱", "body": "用結帳時的電子郵件地址收取驗證碼，完成驗證後即可直接管理或取消訂閱。", "steps": ["點按「前往 Polar 入口」。", "輸入結帳時的電子郵件地址並取得驗證碼。", "輸入驗證碼後即可管理或取消訂閱。"], "btn": "前往 Polar 入口 →"}, "de": {"note": "Mit der E-Mail-Adresse vom Kauf bestätigen – kein Konto nötig.", "title": "Abo verwalten · kündigen", "body": "Fordern Sie einen Bestätigungscode an die E-Mail-Adresse an, die Sie beim Kauf verwendet haben, und verwalten oder kündigen Sie Ihr Abo sofort.", "steps": ["„Zum Polar-Portal“ antippen.", "Die beim Kauf verwendete E-Mail-Adresse eingeben und einen Code anfordern.", "Code eingeben und das Abo verwalten oder kündigen."], "btn": "Zum Polar-Portal →"}, "fr": {"note": "Confirmez avec l’e-mail utilisé au paiement — sans compte.", "title": "Gérer · résilier l’abonnement", "body": "Recevez un code de vérification à l’adresse e-mail utilisée lors de l’achat pour gérer ou résilier votre abonnement immédiatement.", "steps": ["Appuyez sur « Aller au portail Polar ».", "Saisissez l’adresse e-mail utilisée lors de l’achat et demandez un code.", "Saisissez le code pour gérer ou résilier votre abonnement."], "btn": "Aller au portail Polar →"}, "es": {"note": "Verifique con el correo que usó al pagar, sin crear cuenta.", "title": "Gestionar · cancelar suscripción", "body": "Reciba un código de verificación en el correo que usó al pagar para gestionar o cancelar su suscripción al instante.", "steps": ["Pulse «Ir al portal de Polar».", "Escriba el correo usado al pagar y solicite un código.", "Introduzca el código para gestionar o cancelar la suscripción."], "btn": "Ir al portal de Polar →"}}};
   function cancelProvider(lang) {
     var l = CANCEL_LINK_POLAR_LOCALE[lang] ? lang : 'en';
     var src = '';
@@ -929,13 +929,13 @@
     es: { aria: 'Newsletter', label: 'Escribe tu correo — 1 Pase de Libro gratis al instante', ph: 'name@example.com', btn: 'Conseguir 1 libro gratis →', note: 'Al pulsar « Conseguir 1 libro gratis » se suma 1 Pase de Libro al instante · Política de privacidad · boletín semanal', ok: '✓ Registro completado — ¡1 Pase de Libro añadido!', emailErr: 'Introduce una dirección de correo válida.', err: 'Inténtalo de nuevo en un momento.' }
   };
   var AUTH = {
-    ko: { loginT: '로그인', loginS: '비밀번호가 없어요! 이 기기에서는 처음 한 번만 메일 링크를 누르면 이후엔 바로 로그인 유지됩니다. 새 폰·PC로 바꿀 때만 한 번 더 확인해 주세요.', signupT: '무료 등록', signupS: '이메일만 넣으면 무료 열람권 1장이 즉시 지급됩니다.', email: '이메일', loginB: '로그인 링크 받기', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 입력하신 메일함으로 로그인 링크를 보냈어요! (스팸함도 확인해 주세요)', sentSignup: '✓ 등록 완료 — 무료 열람권을 확인하려면 메일함의 링크를 눌러 주세요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '가입하면 개인정보 처리방침과 주 1회 뉴스레터 수신에 동의하는 것으로 봅니다 (언제든 해지).' },
-    en: { loginT: 'Log in', loginS: 'No password! On this device, just tap the email link once and you stay logged in. Only when you switch to a new phone or PC, please confirm once more.', signupT: 'Free sign-up', signupS: 'Enter your email and get 1 free book credit instantly.', email: 'Email', loginB: 'Send login link', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ We sent a login link to your inbox! (Please check spam too)', sentSignup: '✓ Done — tap the link in your inbox to see your free credit.', busy: 'Working…', need: 'Please enter your email address.', cons: 'By signing up you agree to the Privacy Policy and the weekly newsletter (unsubscribe anytime).' },
-    ja: { loginT: 'ログイン', loginS: 'パスワードはありません！この端末では、メールのリンクを一度押すだけで、あとはログインしたままになります。新しいスマホ・PCに変えるときだけ、もう一度確認してください。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与します。', email: 'メールアドレス', loginB: 'ログインリンクを受け取る', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ ご入力のメールアドレスにログインリンクを送りました！（迷惑メールフォルダもご確認ください）', sentSignup: '✓ 登録完了 — メール内のリンクから無料閲覧券を確認してください。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: '登録するとプライバシーポリシーと週1回のニュースレター配信に同意したものとみなします（いつでも停止可）。' },
-    zh: { loginT: '登入', loginS: '沒有密碼！在這台裝置上，只要點一次郵件連結，之後就會保持登入。只有換新手機或電腦時，請再確認一次。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張。', email: '電子郵件', loginB: '取得登入連結', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 已將登入連結寄到您的信箱！（請也檢查垃圾郵件匣）', sentSignup: '✓ 註冊完成 — 請點擊信箱中的連結查看免費閱覽券。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '註冊即表示同意隱私權政策與每週電子報（可隨時取消）。' },
-    de: { loginT: 'Anmelden', loginS: 'Kein Passwort! Auf diesem Gerät tippen Sie nur einmal auf den E-Mail-Link und bleiben danach angemeldet. Nur bei einem neuen Handy oder PC bestätigen Sie bitte noch einmal.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten.', email: 'E-Mail', loginB: 'Anmeldelink senden', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Wir haben einen Anmeldelink an Ihr Postfach gesendet! (Bitte auch im Spam prüfen)', sentSignup: '✓ Fertig — klicken Sie auf den Link in Ihrer E-Mail für Ihren Gratis-Pass.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Mit der Anmeldung stimmen Sie der Datenschutzerklärung und dem wöchentlichen Newsletter zu (jederzeit kündbar).' },
-    fr: { loginT: 'Connexion', loginS: 'Pas de mot de passe ! Sur cet appareil, touchez une seule fois le lien e-mail et vous restez connecté(e). Ce n’est que sur un nouveau téléphone ou PC qu’il faudra confirmer encore une fois.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement.', email: 'E-mail', loginB: 'Recevoir le lien de connexion', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Nous avons envoyé un lien de connexion à votre boîte mail ! (Vérifiez aussi les spams)', sentSignup: '✓ Terminé — cliquez sur le lien dans votre e-mail pour voir votre Pass Livre.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'En vous inscrivant, vous acceptez la Politique de confidentialité et la lettre hebdomadaire (résiliable à tout moment).' },
-    es: { loginT: 'Entrar', loginS: '¡Sin contraseña! En este dispositivo, toque una sola vez el enlace del correo y seguirá con la sesión iniciada. Solo al cambiar a un teléfono o PC nuevo, confirme una vez más.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante.', email: 'Correo', loginB: 'Recibir enlace de acceso', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ ¡Enviamos un enlace de acceso a su correo! (Revise también el spam)', sentSignup: '✓ Listo — pulsa el enlace de tu correo para ver tu Pase de Libro.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Al registrarte aceptas la Política de privacidad y el boletín semanal (puedes cancelar cuando quieras).' }
+    ko: { loginT: '로그인', loginS: '이메일을 넣고 [다음 · 6자리 번호 입력]을 누르면 6자리 간편 번호 숫자판이 열려요. 이 기기에서는 다음부터 자동으로 로그인됩니다.', signupT: '무료 등록', signupS: '이메일만 넣으면 무료 열람권 1장이 즉시 지급되고, 바로 6자리 간편 번호를 정합니다.', email: '이메일', loginB: '다음 · 6자리 번호 입력', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 6자리 간편 번호를 입력해 주세요.', sentSignup: '✓ 등록 완료 — 이제 6자리 간편 번호를 정해 주세요.', emailExists: '이미 가입된 이메일이에요 — 6자리 간편 번호로 바로 로그인해 주세요!', forgotLink: '번호를 잊으셨나요? 이메일 인증코드로 재설정', forgotSent: '✓ 인증코드를 메일로 보냈어요 — 메일의 코드로 6자리 번호를 다시 정할 수 있어요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '가입하면 개인정보 처리방침과 주 1회 뉴스레터 수신에 동의하는 것으로 봅니다 (언제든 해지).' },
+    en: { loginT: 'Log in', loginS: 'Enter your email and tap [Next · 6-digit code] — the 6-digit quick PIN pad opens. On this device you’ll be signed in automatically next time.', signupT: 'Free sign-up', signupS: 'Enter your email to get 1 free book credit instantly, then set your 6-digit quick PIN.', email: 'Email', loginB: 'Next · enter 6-digit code', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ Please enter your 6-digit quick PIN.', sentSignup: '✓ Signed up — now set your 6-digit quick PIN.', emailExists: 'This email is already registered — log in right away with your 6-digit quick PIN!', forgotLink: 'Forgot your PIN? Reset it with an email verification code', forgotSent: '✓ We sent a verification code by email — use it to set a new 6-digit PIN.', busy: 'Working…', need: 'Please enter your email address.', cons: 'By signing up you agree to the Privacy Policy and the weekly newsletter (unsubscribe anytime).' },
+    ja: { loginT: 'ログイン', loginS: 'メールアドレスを入れて［次へ・6桁の暗証番号入力］を押すと、6桁の暗証番号パッドが開きます。この端末では次回から自動でログインされます。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与し、そのまま6桁の暗証番号を決めます。', email: 'メールアドレス', loginB: '次へ・6桁の暗証番号入力', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ 6桁の暗証番号を入力してください。', sentSignup: '✓ 登録完了 — 続けて6桁の暗証番号を決めてください。', emailExists: 'すでに登録済みのメールアドレスです — 6桁の暗証番号ですぐログインできます！', forgotLink: '暗証番号を忘れた方 — メール認証コードで再設定', forgotSent: '✓ 認証コードをメールで送りました — メールのコードで6桁の番号を決め直せます。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: '登録するとプライバシーポリシーと週1回のニュースレター配信に同意したものとみなします（いつでも停止可）。' },
+    zh: { loginT: '登入', loginS: '輸入電子郵件並按［下一步・輸入 6 位數簡易密碼］，就會打開 6 位數密碼鍵盤。在這台裝置下次起會自動登入。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張，並馬上設定 6 位數簡易密碼。', email: '電子郵件', loginB: '下一步・輸入 6 位數密碼', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 請輸入 6 位數簡易密碼。', sentSignup: '✓ 註冊完成 — 接著請設定 6 位數簡易密碼。', emailExists: '這個電子郵件已經註冊過了 — 請用 6 位數簡易密碼直接登入！', forgotLink: '忘記密碼了嗎？用電子郵件驗證碼重新設定', forgotSent: '✓ 驗證碼已寄到信箱 — 用信中的驗證碼即可重新設定 6 位數密碼。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '註冊即表示同意隱私權政策與每週電子報（可隨時取消）。' },
+    de: { loginT: 'Anmelden', loginS: 'E-Mail eingeben und auf [Weiter · 6-stellige PIN eingeben] tippen – das 6-stellige PIN-Tastenfeld öffnet sich. Auf diesem Gerät bleiben Sie ab dem nächsten Mal automatisch angemeldet.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten – danach legen Sie Ihre 6-stellige PIN fest.', email: 'E-Mail', loginB: 'Weiter · 6-stellige PIN eingeben', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Bitte geben Sie Ihre 6-stellige PIN ein.', sentSignup: '✓ Registriert — legen Sie jetzt Ihre 6-stellige PIN fest.', emailExists: 'Diese E-Mail ist bereits registriert – melden Sie sich sofort mit Ihrer 6-stelligen PIN an!', forgotLink: 'PIN vergessen? Mit einem E-Mail-Bestätigungscode zurücksetzen', forgotSent: '✓ Wir haben einen Bestätigungscode per E-Mail gesendet – damit legen Sie eine neue 6-stellige PIN fest.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Mit der Anmeldung stimmen Sie der Datenschutzerklärung und dem wöchentlichen Newsletter zu (jederzeit kündbar).' },
+    fr: { loginT: 'Connexion', loginS: 'Saisissez votre e-mail et touchez [Suivant · code à 6 chiffres] : le pavé du code PIN à 6 chiffres s’ouvre. Sur cet appareil, vous serez connecté(e) automatiquement la prochaine fois.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement, puis choisissez votre code PIN à 6 chiffres.', email: 'E-mail', loginB: 'Suivant · saisir le code à 6 chiffres', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Veuillez saisir votre code PIN à 6 chiffres.', sentSignup: '✓ Inscription terminée — choisissez maintenant votre code PIN à 6 chiffres.', emailExists: 'Cet e-mail est déjà inscrit — connectez-vous tout de suite avec votre code PIN à 6 chiffres !', forgotLink: 'Code PIN oublié ? Réinitialisez-le avec un code de vérification par e-mail', forgotSent: '✓ Nous avons envoyé un code de vérification par e-mail — utilisez-le pour choisir un nouveau code PIN à 6 chiffres.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'En vous inscrivant, vous acceptez la Politique de confidentialité et la lettre hebdomadaire (résiliable à tout moment).' },
+    es: { loginT: 'Entrar', loginS: 'Escribe tu correo y pulsa [Siguiente · código de 6 dígitos]: se abre el teclado del PIN de 6 dígitos. En este dispositivo entrarás automáticamente la próxima vez.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante; después eliges tu PIN de 6 dígitos.', email: 'Correo', loginB: 'Siguiente · escribir código de 6 dígitos', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ Escribe tu PIN de 6 dígitos.', sentSignup: '✓ Registro completado — ahora elige tu PIN de 6 dígitos.', emailExists: 'Este correo ya está registrado — ¡inicia sesión al instante con tu PIN de 6 dígitos!', forgotLink: '¿Olvidaste tu PIN? Restablécelo con un código de verificación por correo', forgotSent: '✓ Enviamos un código de verificación a tu correo: úsalo para elegir un nuevo PIN de 6 dígitos.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Al registrarte aceptas la Política de privacidad y el boletín semanal (puedes cancelar cuando quieras).' }
   };
   var AUTH_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
   function authT() { return AUTH[LANG] || AUTH.en; }
@@ -988,7 +988,18 @@
           try { if (data && data.token) { var __hrGo = function () { try { location.reload(); } catch (e) {} }; __hrGo.__kpKeepAlive = true; setTimeout(__hrGo, 700); } } catch (e) {}  /* W151_73098 */
         }).catch(function (err) {
           if (btn) { btn.disabled = false; btn.textContent = m.btn; }
-          if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.code === 'EMAIL_EXISTS') ? (t.sentSignup || m.err) : ((err && err.message) || m.err); /* KPB_HOTFIX_73098 */ }
+          if (err && err.code === 'EMAIL_EXISTS') {
+
+            if (msg) { msg.setAttribute('data-km-tone', 'ok'); msg.textContent = t.emailExists || (t.sentLogin || m.err); }
+            try { if (window.korenPet && korenPet.say) korenPet.say('login_guide'); } catch (eKbE) {}
+            var __exGo = function () {
+              try {
+                if (window.KorenartPin6 && typeof window.KorenartPin6.openPad === 'function') { window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG }); return; }
+              } catch (eExP) {}
+              ensurePin6(function () { try { if (window.KorenartPin6 && window.KorenartPin6.openPad) window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG }); else openAuth('login', { email: email, bubbleKey: 'login_guide' }); } catch (eExP2) {} });
+            };
+            __exGo.__kpKeepAlive = true; setTimeout(__exGo, 650);
+          } else if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.message) || m.err; /* KPB_HOTFIX_73098 */ }
         });
       });
     } catch (e) {}
@@ -1032,7 +1043,7 @@
       if (__pin6Loading) return;
       __pin6Loading = true;
       var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
-      var v = '?v=20261225w5';
+      var v = '?v=20261225w6';
       if (!document.getElementById('kpin6-css')) {
         var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
         l.href = base + '/store/assets/js/pin6-wire.css' + v;
@@ -1078,6 +1089,7 @@
         (signup ? '<p style="margin:8px 0 0;font-size:11.5px;line-height:1.45;color:#64748B;font-weight:500;">' + t.cons + '</p>' : '') +
         '<p id="mpf-auth-msg" role="alert" aria-live="polite" style="margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.4;min-height:18px;color:#B3261E;"></p>' +
         '<button type="submit" id="mpf-auth-submit" style="margin-top:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#10368B;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer;">' + (signup ? t.signupB : t.loginB) + '</button>' +
+        (!signup ? '<button type="button" id="mpf-auth-forgot" style="margin-top:8px;width:100%;min-height:36px;padding:6px 4px;border:0;border-radius:8px;background:transparent;color:#475569;font:inherit;font-size:12.5px;font-weight:600;line-height:1.45;text-decoration:underline;cursor:pointer;">' + t.forgotLink + '</button>' : '') +
         '</form>';
       ov.appendChild(card);
       document.body.appendChild(ov);
@@ -1089,6 +1101,19 @@
       var inp = card.querySelector('#mpf-auth-email');
       var msg = card.querySelector('#mpf-auth-msg');
       var btn = card.querySelector('#mpf-auth-submit');
+      var fg = card.querySelector('#mpf-auth-forgot');
+      if (fg) fg.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var emF = (inp.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emF)) { msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = t.need; try { inp.focus(); } catch (e) {} return; }
+        msg.style.color = '#475569'; msg.setAttribute('data-tone', 'info'); msg.textContent = t.busy;
+        apiPost('pin_reset_request', { email: emF, lang: LANG }).then(function (dF) {
+          msg.style.color = '#0E7A5F'; msg.setAttribute('data-tone', 'ok');
+          msg.textContent = (dF && dF.message) || t.forgotSent || t.sentLogin;
+        }).catch(function (errF) {
+          msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = (errF && errF.message) || missionT().err || t.need;
+        });
+      });
       if (presetEmail) { try { inp.value = presetEmail; } catch (ePe) {} }
       try { if (window.korenPetBubble && korenPetBubble.inline) korenPetBubble.inline(card.querySelector('[data-kpb-host]'), bubbleKey); } catch (eKb1) {}
       try { if (window.korenPet && korenPet.say) korenPet.say(bubbleKey); } catch (eKb2) {}
@@ -1099,7 +1124,36 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = t.need;  /* W151_73098 */ try { inp.focus(); } catch (e) {} return; }
         msg.style.color = '#475569'; msg.setAttribute('data-tone', 'info'); msg.textContent = t.busy;  /* W151_73098 */
         btn.disabled = true;
-        var action = signup ? 'signup' : 'request_magic_link';
+
+        if (!signup) {
+          var goPin = function () {
+            btn.disabled = false;
+            msg.style.color = '#0E7A5F'; msg.setAttribute('data-tone', 'ok');
+            msg.textContent = t.sentLogin || '';
+            var __openPad = function () {
+              try {
+                if (window.KorenartPin6 && typeof window.KorenartPin6.openPad === 'function') {
+                  window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG });
+                  closeAuth();
+                  return true;
+                }
+              } catch (eP1) {}
+              return false;
+            };
+            ensurePin6(function () {
+              if (!__openPad()) { msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = missionT().err || t.need; }
+            });
+          };
+          apiPost('email_registered', { email: email, lang: LANG }).then(function (d) {
+            if (d && d.registered === false) {
+              /* 미가입 이메일 → 무료 등록 화면 자동 전환 (기존 흐름 유지) */
+              try { openAuth('signup', { email: email, bubbleKey: 'login_unregistered' }); return; } catch (eSw2) {}
+            }
+            goPin();
+          }).catch(function () { goPin(); });
+          return;
+        }
+        var action = 'signup';
         var payload = { email: email, lang: LANG };
         if (signup) { payload.consent_newsletter = true; payload.consent_privacy = true; payload.interests = ['book']; } /* KPB_HOTFIX_73098 */
         apiPost(action, payload).then(function (data) {
@@ -1150,9 +1204,9 @@
           btn.disabled = false;
           msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err');  /* W151_73098 */
           var code = err && err.code;
-          if (code === 'EMAIL_EXISTS') msg.textContent = signup ? t.sentSignup : t.sentLogin;
+          if (code === 'EMAIL_EXISTS') { msg.style.color = '#0E7A5F'; msg.setAttribute('data-tone', 'ok'); msg.textContent = t.emailExists || t.sentLogin; try { openAuth('login', { email: (inp.value || '').trim(), bubbleKey: 'login_guide' }); } catch (eAE2) {} }
           else if (code === 'INVALID_EMAIL') msg.textContent = (missionT().emailErr || t.need);
-          else if (code === 'RATE_LIMITED' && err && err.message) msg.textContent = err.message;
+          else if (code === 'RATE_LIMITED') msg.textContent = ({ko:'잠시 후 다시 시도해 주세요.',en:'Please try again later.',ja:'しばらくしてからもう一度お試しください。',zh:'請稍後再試。',de:'Bitte versuchen Sie es später erneut.',fr:'Veuillez réessayer plus tard.',es:'Vuelve a intentarlo más tarde.'})[LANG] || T.error;
           else msg.textContent = (err && err.message) || missionT().err || t.need; /* KPB_HOTFIX_73098 */
         });
       });
@@ -1164,11 +1218,11 @@
     try {
       var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
       if (!document.getElementById('kpb-css')) {
-        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261224w13';
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261225w6';
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w5'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w6'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}
@@ -1220,10 +1274,11 @@
 
   function mount() {
     try {
-      if (document.getElementById('mpf')) return;
+      var prebuilt = document.getElementById('mpf');
+      if (prebuilt && !prebuilt.hasAttribute('data-static')) return;
       try { ensurePetBubble(); } catch (eKb0) {}
       /* 구 헤더 흔적 정리 (혹시 먼저 마운트된 경우) */
-      var oldTabs = document.querySelectorAll('nav.kptabs[data-kp-tabs], .ksm-bar');
+      var oldTabs = document.querySelectorAll('nav.kptabs[data-kp-tabs]:not(#mpf-tabs), .ksm-bar');
       for (var i = 0; i < oldTabs.length; i++) {
         if (oldTabs[i].parentNode) oldTabs[i].parentNode.removeChild(oldTabs[i]);
       }
@@ -1245,7 +1300,7 @@
       brand.addEventListener('click', function (ev) { if (INAPP) { ev.preventDefault(); location.replace(appQuery(storeHome())); } });
       r1.appendChild(brand);
       var rightEl = el('div', { class: 'mpf-right', 'data-mpf': 'right' });
-      var lang = el('div', { class: 'mpf-lang', 'data-mpf': 'lang', role: 'navigation', 'aria-label': 'Language' });
+      var lang = el('div', { class: 'mpf-lang', 'data-mpf': 'lang', role: 'navigation', 'aria-label': ({ ko: '언어', en: 'Language', ja: '言語', zh: '語言', de: 'Sprache', fr: 'Langue', es: 'Idioma' })[LANG] || 'Language' });
       MAIN4.forEach(function (t) {
         var a = el('a', { class: 'mpf-lang__a' + (t === LANG ? ' is-on' : ''), href: langHref(t), hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
         if (t === LANG) a.setAttribute('aria-current', 'true');
@@ -1257,6 +1312,7 @@
       var menu = el('span', { class: 'mpf-lang__menu', id: 'mpf-lang-menu', role: 'menu', hidden: 'hidden' });
       ['de', 'fr', 'es'].forEach(function (t) {
         var a = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
+        if (t === LANG) a.setAttribute('aria-current', 'true');
         a.addEventListener('click', function () { rememberLang(t); });
         menu.appendChild(a);
       });
@@ -1274,7 +1330,7 @@
 
       /* 2026-12-23 ui2 — 모바일(≤900px) 컴팩트 언어 메뉴: 현재 언어 1버튼 + 7개국 목록 */
       var mlang = el('div', { class: 'mpf-langm', 'data-mpf': 'langm' });
-      var mlangBtn = el('button', { type: 'button', class: 'mpf-langm__btn', 'data-mpf': 'langm-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-langm-menu', 'aria-label': 'Language: ' + NATIVE[LANG] }, NATIVE[LANG] + ' ▾');
+      var mlangBtn = el('button', { type: 'button', class: 'mpf-langm__btn', 'data-mpf': 'langm-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-langm-menu', 'aria-label': ({ ko: '언어', en: 'Language', ja: '言語', zh: '語言', de: 'Sprache', fr: 'Langue', es: 'Idioma' })[LANG] || 'Language' + ': ' + NATIVE[LANG] }, NATIVE[LANG] + ' ▾');
       var mlangMenu = el('span', { class: 'mpf-langm__menu', id: 'mpf-langm-menu', role: 'menu', hidden: 'hidden' });
       LANGS.forEach(function (t) {
         var ma = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
@@ -1300,7 +1356,7 @@
       root.appendChild(r1);
 
       /* Row 2 — 3탭 */
-      var nav = el('nav', { class: 'kptabs', id: 'mpf-tabs', 'data-kp-tabs': '1', 'data-mpf': 'tabs', 'aria-label': 'KORENART PRESS · GAMEOK' });
+      var nav = el('nav', { class: 'kptabs', id: 'mpf-tabs', 'data-kp-tabs': '1', 'data-mpf': 'tabs', 'aria-label': 'KORENART' });
       var track = el('div', { class: 'kptabs__track' });
       function addTab(key, href, label, aria, on) {
         var a = el('a', { class: 'kptab' + (on ? ' kptab--on' : ''), 'data-kptab': key, href: appQuery(href), 'aria-label': aria }, stripIco(label));
@@ -1316,7 +1372,18 @@
       root.appendChild(nav);
 
       var host = document.body || document.documentElement;
-      host.insertBefore(root, host.firstChild);
+      var focused = prebuilt && prebuilt.contains(document.activeElement) ? document.activeElement : null;
+      if (prebuilt) prebuilt.replaceWith(root);
+      else host.insertBefore(root, host.firstChild);
+      document.documentElement.classList.remove('mpf-pending');
+      if (focused) {
+        var links = root.querySelectorAll('a');
+        for (var k = 0; k < links.length; k++) {
+          if (links[k].href === focused.href && links[k].className === focused.className) {
+            links[k].focus({preventScroll:true}); break;
+          }
+        }
+      }
       try { syncActiveTabs(); } catch (e) {}
       try { fitTabs(); setTimeout(fitTabs, 80); setTimeout(fitTabs, 400); } catch (e) {}
       try { window.addEventListener('resize', function () { try { fitTabs(); } catch (e) {} }); } catch (e) {}
@@ -1334,7 +1401,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261225w5', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261225w6', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */

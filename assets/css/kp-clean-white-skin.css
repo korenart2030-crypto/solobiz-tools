@@ -1195,3 +1195,29 @@ html body .ksm-dialog .ksm-plan__artwrap { aspect-ratio: auto !important; height
 html body .ksm-dialog .ksm-plan__artwrap .ksm-plan__art--cover { height: auto !important; width: auto !important; max-height: 250px !important; max-width: 68% !important; aspect-ratio: 2 / 3 !important; object-fit: contain !important; }
 html body .ksm-dialog__head, html body .ksm-dialog__title { border-bottom: 0 !important; box-shadow: none !important; }
 html body .ksm-dialog [data-ksm="single-login-hint"] { word-break: keep-all !important; overflow-wrap: normal !important; }
+
+
+html body .km-x, html body .km-dialog .km-x, html body .km-dialog [data-km-act="close"], html body .km-dialog button[aria-label="Close"], html body .km-dialog button[aria-label="닫기"],
+html body .mz-gate__x, html body .klg-x, html body .ksm-close, html body .ksm-dialog__x, html body .roommodal__x, html body .hndmodal__x, html body .mtgmodal__x,
+html body .rulesheet__x, html body .pmodal__x, html body .gowinpop__x, html body .c-modal__x, html body .kpin6-x, html body .pmodal-x, html body .modal-x, html body [data-kp-modal-x] {
+  color: #FFFFFF !important;
+  background: rgba(255,255,255,.22) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  font-size: 20px !important; font-weight: 800 !important; line-height: 1 !important;
+  width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  opacity: 1 !important; text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+}
+html body .km-x:hover, html body .km-dialog .km-x:hover, html body .mz-gate__x:hover, html body .ksm-close:hover, html body .ksm-dialog__x:hover,
+html body .roommodal__x:hover, html body .c-modal__x:hover, html body .kpin6-x:hover { background: rgba(255,255,255,.38) !important; }
+body.dark .km-x, body.dark .km-dialog .km-x { color: #FFFFFF !important; }
+
+
+html body .km-hero-form .kmhf__msg:not(:empty){display:inline-block !important; align-self:center !important; margin:4px auto 0 !important; padding:5px 12px !important; border-radius:999px !important; background:#FFFFFF !important; color:#0F172A !important; font-weight:800 !important;}
+html body .km-hero-form .kmhf__msg[data-km-tone="ok"]{background:#FFFFFF !important; color:#15803D !important;}
+html body .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#FFFFFF !important; color:#B91C1C !important;}
+html body .km-hero-form .kmhf__msg[data-km-tone="info"]{background:#FFFFFF !important; color:#1D4ED8 !important;}
+body.dark .km-hero-form .kmhf__msg:not(:empty){background:#16202B !important;}
+body.dark .km-hero-form .kmhf__msg[data-km-tone="ok"]{background:#16202B !important; color:#86EFAC !important;}
+body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !important; color:#FCA5A5 !important;}

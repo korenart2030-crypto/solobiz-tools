@@ -1,3 +1,4 @@
+@import url("./kp-w156-surface.css?v=20261225w6");
 /* ══════════════════════════════════════════════════════════════════════════
    KORENART PRESS — Classic theme overlay (2026-12-23 rollback + rb2 + ui2 polish)
    Base: pre-design-v2 classic site, 100% same layout / position / sticky / JS.
@@ -2030,7 +2031,8 @@ html body .krv__star.is-on { color: #B45309 !important; }
 /* RC-N04 — 리더 하단바 「‹ 이전 장」 비활성 상태 (2.10:1) — 흰 글씨 유지 + 배경으로 구분 */
 html body .botbar button:disabled { opacity: 1 !important; color: #C7D6F5 !important; background: rgba(255, 255, 255, .10) !important; }
 /* RC-N05 — EU 리더 AI 상담 슬림 박스(.ct-trust--slim) 노란 글씨 on 흰 배경 (1.27/1.44:1) */
-html body p.fc-partner.ct-trust--slim b, html body p.fc-partner.ct-trust--slim { color: #16202B !important; }
+
+html body:not(.dark) p.fc-partner.ct-trust--slim b, html body:not(.dark) p.fc-partner.ct-trust--slim { color: #16202B !important; background: #FFFFFF !important; }
 html body p.fc-partner.ct-trust--slim a.fc-partner-link, html body p.fc-partner.ct-trust--slim .fc-partner-link { color: #C2410C !important; }
 /* RC-N06 — EU play 「광고 없는 구독」 금색 버튼 (2.00:1) → 진한 남색 글씨 on 금색 */
 html body a.btn--gold.adfree__btn, html body .adfree__btn.btn--gold { color: #1C1200 !important; }
@@ -2097,3 +2099,35 @@ html body .pdp-hero__cta.km-ticket-cta { background: #C2410C !important; color: 
 html body .pdp-hero__cta.km-ticket-cta b, html body .pdp-hero__cta.km-ticket-cta small, html body .pdp-hero__cta.km-ticket-cta .pdp-hero__go { color: #FFFFFF !important; }
 /* Wave 15.5 — shop 골드박스 정직 안내 */
 html body .sh-goldbox-note { margin: 10px auto 0; max-width: 920px; padding: 9px 12px; border-radius: 12px; background: #EEF3FB; border: 1px solid #C7D2E5; color: #10368B; font-size: 13px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+
+
+.stagetable__bal{margin:2px 0 0;font-size:13px;font-weight:800;color:#0F3B35}
+.stagetable__wl{font-weight:600}
+.stgroup__stake{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#EEF3FB;color:#10368B;font-size:12px;font-weight:800;white-space:nowrap}
+.stk-badge{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+.stk-badge.is-ok{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.stk-badge.is-short{background:#FEF2F2;color:#B91C1C;border:1px solid #FCA5A5}
+.gd-stakebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px auto 6px;max-width:780px;padding:8px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #CBD5E1;font-size:13.5px;font-weight:800;color:#0F172A}
+.gd-stakebar[data-gd-stake-ok="0"]{background:#FEF2F2;border-color:#FCA5A5;color:#991B1B}
+.gd-stakebar__hint{flex-basis:100%;margin:0;font-weight:700;font-size:13px}
+.gd-rulebox{margin:12px auto 4px;max-width:780px;padding:12px 14px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #C2410C;color:#1F2937}
+.gd-rulebox__h{margin:0 0 6px;font-size:15px;font-weight:900;color:#7C2D12}
+.gd-rulebox__line{margin:4px 0;font-size:14px;line-height:1.5}
+.gd-rulebox__line b{color:#7C2D12}
+.gd-rulebox__stake{margin:6px 0 2px;font-size:14px;font-weight:900;color:#0F3B35}
+.gd-rulebox__note{margin:4px 0 0;font-size:12.5px;color:#475569}
+
+
+@media (min-width: 601px) {
+  html body #mpf .kptabs { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #mpf .kptabs__track { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #mpf .kptabs__track .kptab { flex: 1 1 0 !important; max-width: none !important; }
+}
+
+html.mpf-pending #mpf,html.mpf-on #mpf{box-sizing:border-box}
+html body #mpf .mpf-row1 .mpf-brand,html body #mpf .mpf-row1 :is(.mpf-ubtn,.mpf-langm__btn,.mpf-lang__a,.mpf-lang__more),html body #mpf #mpf-tabs .kptab,html body.sh .sh-qlink,html body.sh .sh-quick__chip,html body .kcx-pill,html body .ac-feature .ac-feature__btn,html body .ac-feature--bottom .ac-feature__btn{
+ min-height:44px!important;box-sizing:border-box}
+html body #mpf .mpf-row1 :is(.mpf-ubtn,.mpf-langm__btn,.mpf-lang__a,.mpf-lang__more){min-width:44px!important}
+html body #mpf .mpf-row1{height:auto!important;min-height:52px!important;max-height:none!important}
+html body .ac-feature .ac-feature__btn,html body .ac-feature--bottom .ac-feature__btn,html body .fc-card .fc-cta{font-size:16px!important;line-height:1.45!important;white-space:normal!important}
+html body #mpf :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:-3px}
