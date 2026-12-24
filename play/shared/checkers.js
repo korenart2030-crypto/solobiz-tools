@@ -288,7 +288,7 @@
           if (notePos(ai)) return;
           var mine = genMoves(bd, 1);
           if (!mine.length) { loseGame(); return; }
-          side = 1; statusText();
+          side = 1; statusText(); paint();
         }, 220);
       }
       function winGame() {

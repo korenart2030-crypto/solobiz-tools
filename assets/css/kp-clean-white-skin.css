@@ -1,0 +1,512 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   KORENART · GAMEOK — Clean White Skin (CSS-only · 2026-12-24)
+   Wave 13 staging (#72300 · #72325 · #72333 · #72350 · #72425 · #72460)
+   + P2 1글자 줄바꿈(text-wrap:balance) + 결과 모달 위 추임새 배너 겹침 0
+   + CTA 오렌지 AA 고대비 토큰(--kpw-cta: #C2410C = 흰 글씨 5.18:1)
+
+   ※ 오렌지 원본 시안값(#E85D04, 3.50:1)으로 되돌리려면 아래 --kpw-cta 한 줄만 교체.
+
+   규칙: 이 파일은 "색"만 바꾼다.
+   - font-family / font-size / line-height / HTML / JS / 구조 / 레이아웃 수정 0%
+   - 실제 게임 판 내부(바둑·장기·윷놀이·화투 나무·초록 담요·멍석 질감) 0% 수정
+   - 적용: <link rel="stylesheet" href="/assets/css/kp-clean-white-skin.css"> 1줄 (맨 마지막)
+   - 롤백: <link> 1줄 제거 = 1초 100% 원복
+   - 히어로 실사 이미지 3장: /assets/hero/hero_{books,games,fortune}_light.webp (16:9 · 글자 0)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root { --kpw-cta: #C2410C; }   /* Wave 13 AA: 흰 글씨 대비 5.18:1 (원 시안 #E85D04 = 3.50:1) */
+
+/* ───────────────────────── 0. 바탕 — 깨끗한 화이트 ───────────────────────── */
+html, html body:not(.dark) { background: #FFFFFF !important; }   /* 리더 read/* 의 다크 모드 토글(body.dark)은 그대로 유지 */
+html body { color: #0F172A !important; }
+
+/* ───────────────────────── 1. 상단 바 · 3탭 — 화이트 바 + 남색 활성 탭 ───────────────────────── */
+#mpf { background: #FFFFFF !important; border-bottom: 1px solid #E2E8F0 !important; }
+#mpf .mpf-row1 { background: #FFFFFF !important; }
+#mpf .kptabs { background: #FFFFFF !important; border-bottom: 1px solid #E2E8F0 !important; }
+#mpf .kptab {
+  background: #FFFFFF !important; color: #334155 !important;
+  border: 1px solid #CBD5E1 !important;
+}
+#mpf .kptab:hover { background: #F1F5F9 !important; }
+#mpf .kptab--on,
+#mpf .kptab[aria-current="page"],
+#mpf .kptab.kptab--on {
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
+}
+/* 노란 열람권 배지 — #EE990B + #0B2B6B (5.85:1 AA) 유지 */
+#mpf .mpf-ubtn--ticket,
+#mpf .mpf-ubtn--ticket.is-vip {
+  background: #EE990B !important; color: #0B2B6B !important; border-color: #EE990B !important;
+}
+html body .ktl-badge,
+html body .ktl-badge:not(.is-vip),
+html body .ktl-badge.is-vip { background: #EE990B !important; color: #0B2B6B !important; border-color: #EE990B !important; }
+html body .ktl-badge .ktl-ico { color: #0B2B6B !important; }
+
+/* ───────────────────────── 2. 상단 히어로 — 밝은 실사 에디토리얼 이미지 3장 ───────────────────────── */
+/* 2a. 게임 허브 · 사주 허브 — header.hero (기존 검정 아트 레이어 OFF → 흰 스크림 + 실사) */
+html body:has(> main#hub) > header.hero,
+html body:has(> main > #form-card) > header.hero {
+  background-color: #F8FAFC !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html body > header.hero > .hero-art { display: none !important; }
+
+/* 무료 게임 — 밝은 원목 테이블 위 바둑알·윷·체스 실사 */
+html body:has(> main#hub) > header.hero:has(> .hero-art) {
+  background-color: #F8FAFC !important;   /* hero-art.css(다크 #0d111a !important, 같은 선택자·뒤 로드)보다 먼저 이기도록 동일 선택자에 지정 */
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.16) 55%, rgba(255,255,255,.42) 100%),
+    linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.92) 30%, rgba(255,255,255,.70) 52%, rgba(255,255,255,.34) 76%, rgba(255,255,255,.16) 100%),
+    url('/assets/hero/hero_games_light.webp') !important;
+  background-size: cover, cover, cover !important;
+  background-position: center, center, 72% 62% !important;
+  background-repeat: no-repeat !important;
+}
+/* 사주·타로·AI 인생 상담 — 리넨 위 나침반·타로 카드·유리 프리즘 실사 */
+html body:has(> main > #form-card) > header.hero:has(> .hero-art) {
+  background-color: #F8FAFC !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.14) 55%, rgba(255,255,255,.40) 100%),
+    linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.90) 34%, rgba(255,255,255,.62) 56%, rgba(255,255,255,.26) 80%, rgba(255,255,255,.12) 100%),
+    url('/assets/hero/hero_fortune_light.webp') !important;
+  background-size: cover, cover, cover !important;
+  background-position: center, center, 74% 58% !important;
+  background-repeat: no-repeat !important;
+}
+/* 히어로 글씨 — 진한 고대비 먹색 / 남색 + 옅은 흰 스크림 */
+html body > header.hero:has(> .hero__badge) h1,
+html body:has(> main#hub) > header.hero h1,
+html body:has(> main > #form-card) > header.hero h1 { color: #0F172A !important; text-shadow: none !important; }
+html body > header.hero:has(> .hero__badge) .hero__sub,
+html body:has(> main#hub) > header.hero .hero__sub,
+html body:has(> main > #form-card) > header.hero .hero__sub { color: #334155 !important; }
+html body > header.hero:has(> .hero__badge) .hero__badge,
+html body:has(> main#hub) > header.hero .hero__badge,
+html body:has(> main > #form-card) > header.hero .hero__badge {
+  background: rgba(255,255,255,.94) !important; color: #10368B !important;
+  border: 1px solid #CBD5E1 !important;
+}
+html body:has(> main > #form-card) > header.hero .hero__badge { color: #312E81 !important; }
+html body > header.hero:has(> .hero__badge) .hero__chip,
+html body:has(> main#hub) > header.hero .hero__chip,
+html body:has(> main > #form-card) > header.hero .hero__chip {
+  background: rgba(255,255,255,.94) !important; border-color: #CBD5E1 !important; color: #0F172A !important;
+}
+
+/* 2b. 책·웹툰(store) — '대표 3종' 검정 밴드 → 화이트 + 책 실사 */
+html body .top3 {
+  background-color: #FFFFFF !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.70) 32%, rgba(255,255,255,.80) 68%, rgba(255,255,255,.94) 100%),
+    linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 42%, rgba(255,255,255,.40) 100%),
+    url('/assets/hero/hero_books_light.webp') !important;
+  background-size: cover, cover, cover !important;
+  background-position: center, center, 76% 56% !important;
+  background-repeat: no-repeat !important;
+  color: #0F172A !important;
+}
+/* 책·웹툰 상단 슬림 히어로 — 화이트 바 + 책 실사 이미지(오른쪽) */
+html body .hero--slim {
+  background-color: #FFFFFF !important;
+  /* Wave 13: 390px에서 lede 2번째 줄이 사진(어두운 책등) 위로 걸쳐 최악 대비 1.05 → 흰 스크림 강화(우측 .88) */
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.99) 0%, rgba(255,255,255,.97) 52%, rgba(255,255,255,.94) 74%, rgba(255,255,255,.88) 100%),
+    url('/assets/hero/hero_books_light.webp') !important;
+  background-size: cover, cover !important;
+  background-position: center, 84% 62% !important;
+  background-repeat: no-repeat !important;
+}
+html body .hero--slim .hero__title { color: #10368B !important; }
+html body .hero--slim .hero__lede { color: #334155 !important; }
+html body .hero--slim .hero__lede b { color: #10368B !important; }
+html body .top3__h { color: #0F172A !important; }
+html body .top3__h small { color: #475569 !important; }
+html body .top3__note { color: #475569 !important; }
+html body .top3 .pcard {
+  background: #FFFFFF !important; border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 6px 18px rgba(15,23,42,.10) !important; color: #0F172A !important;
+}
+html body .top3 .pcard:hover { border-color: #10368B !important; }
+html body .top3 .pcard__t { color: #0F172A !important; }
+html body .top3 .pcard__s { color: #475569 !important; }
+html body .top3 .pcard__p { color: #0F172A !important; }
+html body .top3 .pcard__p s, html body .top3 .price-was { color: #64748B !important; }
+html body .top3 .pcard__rank { background: #EE990B !important; color: #0B2B6B !important; }
+html body .top3 .pcard__ad { background: #F1F5F9 !important; color: #475569 !important; border: 1px solid #CBD5E1 !important; }
+html body .top3 .pcard__ad--free { background: #E6F4EF !important; color: #0E6B57 !important; border-color: #A7DCCB !important; }
+html body .top3 .card__btn--free { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+html body .top3 .card__btn--buy { background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important; }
+html body .top3 .pcard__img img { box-shadow: 0 6px 18px rgba(15,23,42,.14) !important; }
+
+/* ───────────────────────── 3. 책·웹툰(store) — 흰 카드 + 얇은 회색 테두리 + 먹색 글씨 ───────────────────────── */
+html body .card {
+  background: #FFFFFF !important; border-color: #E2E8F0 !important;
+  box-shadow: 0 4px 14px rgba(15,23,42,.06) !important;
+}
+html body .card:hover { border-color: #10368B !important; }
+html body .card__title { color: #0F172A !important; }
+html body .card__sub { color: #475569 !important; }
+html body .kwchip { border-color: #CBD5E1 !important; color: #10368B !important; }
+html body .card__adflag { background: #F1F5F9 !important; color: #475569 !important; border-color: #CBD5E1 !important; }
+html body .badge-launch, html body .badge-free { background: #EE990B !important; color: #0B2B6B !important; border-color: #EE990B !important; }
+html body .card__media img { box-shadow: 0 6px 18px rgba(15,23,42,.10) !important; }
+/* 분류 블록 — 크림/남색 바 → 화이트/슬레이트 + 남색 얇은 포인트 */
+html body .catshow__sec { background: #F8FAFC !important; box-shadow: inset 0 0 0 1px #E2E8F0 !important; }
+html body .catshow__head {
+  background: #FFFFFF !important; color: #0F172A !important;
+  box-shadow: inset 3px 0 0 #10368B, inset 0 -1px 0 #E2E8F0 !important;
+}
+html body .catshow__head .catshow__title, html body .catshow__title { color: #0F172A !important; }
+html body .catshow__head .catshow__title em, html body .catshow__title em { color: #475569 !important; }
+html body .catshow__head .catshow__note { color: #475569 !important; }
+html body .catshow__more { background: #FFFFFF !important; color: #10368B !important; border: 1px solid #10368B !important; }
+html body .top5, html body .fc-store-sec, html body .kcx-cm, html body .ac-hub__link, html body .gblock {
+  background: #F8FAFC !important; border-color: #E2E8F0 !important;
+}
+html body .footer { background: #FFFFFF !important; border-top: 1px solid #E2E8F0 !important; color: #475569 !important; }
+html body .footer h3 { color: #0F172A !important; }
+html body .footer p, html body .footer li { color: #475569 !important; }
+html body .footer a { color: #10368B !important; }
+html body .footer__base { border-top: 1px solid #E2E8F0 !important; }
+html body .footer__base p { color: #64748B !important; }
+
+/* ───────────────────────── 4. 무료 게임(play) 허브 — 화이트 + 스틸블루(#1D4ED8) 미세 포인트 ───────────────────────── */
+html body main#hub .sec,
+html body main#hub .freemap, html body main#hub .why, html body main#hub .adfree, html body main#hub .dailysec {
+  background: #F8FAFC !important;
+  box-shadow: inset 0 0 0 1px #E2E8F0 !important; border-color: #E2E8F0 !important;
+}
+html body main#hub .sec > h2,
+html body main#hub .freemap__title {
+  background: #FFFFFF !important; color: #0F172A !important;
+  box-shadow: inset 4px 0 0 #1D4ED8, inset 0 -1px 0 #E2E8F0 !important;
+}
+html body main#hub .sec > h2,
+html body main#hub .sec > h2 *,
+html body main#hub .freemap__title,
+html body main#hub .freemap__title * { color: #0F172A !important; }
+html body main#hub .sec > h2 .dot { background: #1D4ED8 !important; }
+html body .hcat { background: #FFFFFF !important; box-shadow: inset 0 0 0 1px #E2E8F0 !important; }
+html body main#hub .hcat__head {
+  background: #FFFFFF !important; color: #0F172A !important;
+  box-shadow: inset 3px 0 0 #1D4ED8, inset 0 -1px 0 #E2E8F0 !important;
+}
+html body main#hub .hcat__head .hcat__title { color: #0F172A !important; }
+html body main#hub .hcat__head .hcat__count { color: #475569 !important; }
+html body main#hub .hcat__head .hcat__more {
+  background: #FFFFFF !important; color: #1D4ED8 !important; border: 1px solid #1D4ED8 !important;
+}
+html body .hubcat, html body .hubcats__toggle, html body .hubsort {
+  background: #FFFFFF !important; color: #1D4ED8 !important; border-color: #CBD5E1 !important;
+}
+html body .hubcat.is-on, html body .hubcat.is-on b { background: #1D4ED8 !important; color: #FFFFFF !important; border-color: #1D4ED8 !important; }
+html body .gcard {
+  background: #FFFFFF !important; border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 14px rgba(15,23,42,.06) !important;
+}
+html body .gcard:hover { border-color: #1D4ED8 !important; }
+html body .gcard__free { background: #EE990B !important; color: #0B2B6B !important; border-color: #EE990B !important; }
+html body .gcard__title { color: #0F172A !important; }
+html body .gcard__desc { color: #475569 !important; }
+html body .gcard__meta { color: #1D4ED8 !important; }
+html body .gcard__cta { color: #1D4ED8 !important; }
+html body .gcard__ico { background: #F8FAFC !important; border-color: #E2E8F0 !important; }
+html body .aistrip { background: #F8FAFC !important; border-color: #E2E8F0 !important; }
+html body .aistrip__btn { background: #1D4ED8 !important; color: #FFFFFF !important; border-color: #1D4ED8 !important; }
+html body .xcard, html body .xcard--benefit, html body .xcard--tarot, html body .fortune-slim,
+html body .recbar, html body .recbar__card, html body .freemap__card, html body .freemap__card--book {
+  background: #F8FAFC !important; border-color: #E2E8F0 !important;
+}
+html body .xcard .xcard__go, html body .fortune-slim__go, html body .recbar__learn, html body .recbar__play {
+  background: #1D4ED8 !important; color: #FFFFFF !important; border-color: #1D4ED8 !important;
+}
+html body .vcstrip { background-image: none !important; background: #F8FAFC !important; border: 1px solid #E2E8F0 !important; }
+html body .dailycard, html body .gd-sheet { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+html body .vcstrip { background-image: none !important; background-color: #F8FAFC !important; border: 1px solid #E2E8F0 !important; }
+html body .vipbanner, html body .vipbanner__row { background: #FFFFFF !important; }
+html body .vipbanner__big { background: #F8FAFC !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+html body .vipstrip, html body .vipstrip.is-vip { background: #F8FAFC !important; color: #0F172A !important; border-color: #E2E8F0 !important; }
+html body .vipstrip__txt { color: #0F172A !important; }
+html body .vipstrip .btn--vip, html body .btn--vip { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+html body .nyangbar { background: #EE990B !important; color: #0B2B6B !important; }
+html body .nyangbar .nyangchip, html body .nyangbar .nyangchip * { color: #0B2B6B !important; }
+html body .nyangbar .btn--book { background: #0B2B6B !important; color: #FFFFFF !important; border-color: #0B2B6B !important; }
+html body .sitefoot { background: #FFFFFF !important; border-top: 1px solid #E2E8F0 !important; color: #475569 !important; }
+html body .sitefoot .sf-in { color: #475569 !important; }
+html body .sitefoot a { color: #1D4ED8 !important; }
+html body .sitefoot h3, html body .sitefoot strong { color: #0F172A !important; }
+
+/* ───────────────────────── 5. 사주·타로·AI 상담(fortune) — 화이트 + 딥 인디고(#312E81) 미세 포인트 ───────────────────────── */
+html body .ac-feature { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+html body .ac-feature__badge { background: #F1F5F9 !important; color: #312E81 !important; border-color: #CBD5E1 !important; }
+html body .ac-feature__t { color: #312E81 !important; }
+html body .ac-feature__d { color: #334155 !important; }
+html body .ac-feature__note { color: #475569 !important; }
+html body .ac-feature__btn { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+html body .form-card { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+html body .form-card > h2 {
+  background: #FFFFFF !important; color: #0F172A !important;
+  box-shadow: inset 4px 0 0 #312E81, inset 0 -1px 0 #E2E8F0 !important;
+}
+html body .form-card > h2 * { color: #0F172A !important; }
+html body .ichip { background: #F8FAFC !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+html body .seg span { border-color: #CBD5E1 !important; }
+html body .seg input:checked + span { background: #312E81 !important; color: #FFFFFF !important; border-color: #312E81 !important; }
+html body #fortune-form .btn--big { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+
+/* ───────────────────────── 6. 광고 · 제휴 — 옅은 웜그레이(#F1F5F9) + #CBD5E1 ───────────────────────── */
+html body .ad-slot, html body .adbox, html body [data-mz-ad], html body .mz-ad, html body .mz-adslot,
+html body .mz-midblock, html body .affslot, html body .affbox, html body .mz-affwrap, html body .recbar__card .ad,
+html body .sh-ad, html body .cm-ad, html body .mz-aff, html body [data-mz-aff], html body .mz-partner,
+html body [data-mz-partner], html body .mz-freead {
+  background: #F1F5F9 !important; background-image: none !important;
+  border: 1px solid #CBD5E1 !important; color: #475569 !important;
+}
+html body .adlbl, html body .ad-label, html body .ad-slot__label, html body .mz-ad__label,
+html body .adbox__label, html body .sh-ad__lbl, html body .adbox .adbox__label, html body .ad-label {
+  background: #E2E8F0 !important; color: #475569 !important; border-color: #CBD5E1 !important; opacity: 1 !important;
+}
+html body ins.adsbygoogle { background: #FFFFFF !important; }
+html body .adbox .adbox__ph { color: #475569 !important; border-color: #CBD5E1 !important; }
+html body .affbox, html body .affbox * { color: #334155 !important; }
+html body .affbox b { color: #0F172A !important; }
+html body .affbox small { color: #64748B !important; }
+html body .affbox .affbox__tag { color: #475569 !important; font-weight: 500 !important; }
+html body .affbox a em { color: #0F172A !important; }
+html body .mz-aff .mz-aff__h { color: #0F172A !important; }
+html body .mz-aff .mz-aff__note { color: #64748B !important; }
+html body .mz-aff .mz-aff__badge { background: #FFFFFF !important; color: #475569 !important; border-color: #CBD5E1 !important; }
+html body .mz-aff a.mz-aff__cta, html body .mz-aff .mz-aff__cta {
+  background: #FFFFFF !important; color: #10368B !important; border: 1px solid #CBD5E1 !important;
+}
+html body .mz-aff a.mz-aff__cta:visited { color: #10368B !important; }
+
+/* ───────────────────────── 7. 모달 · 팝업 공통 통일 (#72425) ─────────────────────────
+   상단 헤더 띠: linear-gradient(135deg,#10368B,#1E40AF) + 흰 글씨
+   본문: #FFFFFF / #0F172A · 부가 #475569
+   모서리 18px · 그림자 0 20px 50px rgba(15,23,42,.22)
+   핵심 버튼 #E85D04 · 보조 #10368B
+   ------------------------------------------------------------------------- */
+
+/* 7a. 로그인 모달 (#mpf-auth-ov — 인라인 스타일 → !important로만 덮는다) */
+#mpf-auth-ov { background: rgba(15, 23, 42, .58) !important; }
+#mpf-auth-ov > div {
+  background: #FFFFFF !important; border-radius: 18px !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; color: #0F172A !important;
+  overflow: hidden !important; padding: 0 0 18px !important;
+  display: flex !important; flex-direction: column !important;
+}
+#mpf-auth-ov > div > button[data-mpf-auth="close"] {
+  position: absolute !important; top: 10px !important; right: 12px !important;
+  background: rgba(255,255,255,.16) !important; color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.5) !important; z-index: 3 !important;
+}
+#mpf-auth-ov h2 {
+  order: 1 !important;
+  background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
+  margin: 0 !important; padding: 16px 52px 14px 18px !important; font-weight: 800 !important;
+}
+#mpf-auth-ov #mpf-auth-bubble { order: 2 !important; padding: 14px 18px 0 !important; margin: 0 !important; }
+#mpf-auth-ov > div > p { order: 3 !important; }
+#mpf-auth-ov #mpf-auth-form { order: 4 !important; }
+#mpf-auth-ov p { color: #475569 !important; padding: 0 18px !important; }
+#mpf-auth-ov form { padding: 0 18px !important; }
+#mpf-auth-ov label { color: #0F172A !important; }
+#mpf-auth-ov input[type="email"] {
+  background: #FFFFFF !important; border: 1.5px solid #CBD5E1 !important; color: #0F172A !important;
+}
+#mpf-auth-ov #mpf-auth-submit {
+  background: var(--kpw-cta) !important; color: #FFFFFF !important; border: 0 !important; border-radius: 12px !important;
+}
+#mpf-auth-ov #mpf-auth-msg { color: #B3261E !important; }
+
+/* 7b. 열람권 모달 (#ktl-modal) */
+html body .ktl-back { background: rgba(15, 23, 42, .58) !important; }
+html body #ktl-modal .ktl-box, html body .ktl-box {
+  background: #FFFFFF !important; color: #0F172A !important;
+  border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
+  overflow: hidden !important; padding: 0 14px 14px !important;
+}
+html body .ktl-h {
+  background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
+  margin: 0 -14px 10px !important; padding: 16px 52px 14px 16px !important;
+}
+html body .ktl-x {
+  position: absolute !important; top: 10px !important; right: 10px !important;
+  background: rgba(255,255,255,.16) !important; color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+}
+html body .ktl-count { color: #312E81 !important; }
+html body .ktl-def, html body .ktl-exnote { color: #475569 !important; }
+html body .ktl-sect { color: #10368B !important; }
+html body .ktl-row { background: #FFFFFF !important; border-color: #E2E8F0 !important; color: #0F172A !important; }
+html body .ktl-row b { color: #0F172A !important; }
+html body .ktl-row small { color: #475569 !important; }
+html body .ktl-btn--gold { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+html body .ktl-btn--ghost { background: #FFFFFF !important; color: #10368B !important; border-color: #10368B !important; }
+html body .kp-ircta { background: #F8FAFC !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+html body .kp-ircta__h, html body .kp-ircta__l, html body .kp-ircta__i { color: #0F172A !important; }
+html body .kp-ircta__btn { background: var(--kpw-cta) !important; color: #FFFFFF !important; }
+
+/* 7c. 구독 모달 (.ksm-overlay / .ksm-dialog) */
+html body .ksm-overlay { background: rgba(15, 23, 42, .58) !important; }
+html body .ksm-dialog {
+  background: #FFFFFF !important; color: #0F172A !important;
+  border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
+  overflow: hidden !important;
+}
+html body .ksm-dialog__head {
+  background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
+  margin: 0 0 10px !important; padding: 14px 16px !important;
+}
+html body .ksm-dialog__title { color: #FFFFFF !important; }
+html body .ksm-dialog p, html body .ksm-dialog small { color: #475569 !important; }
+html body .ksm-btn { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+html body .ksm-plan { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+html body .ksm-close, html body .ksm-dialog__x {
+  background: rgba(255,255,255,.16) !important; color: #FFFFFF !important; border-color: rgba(255,255,255,.45) !important;
+}
+
+/* 7d. 이메일·로그인 공용 모달 (.km-dialog / .klg-m) */
+html body .km-dialog, html body .klg-m {
+  background: #FFFFFF !important; color: #0F172A !important;
+  border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
+  overflow: hidden !important;
+}
+html body .km-dialog h2, html body .km-dialog .km-title, html body .klg-m h2 {
+  background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
+  margin: 0 !important; padding: 14px 52px 14px 16px !important;
+}
+html body .km-dialog p, html body .km-dialog li, html body .km-dialog label { color: #475569 !important; }
+html body .km-dialog .km-close, html body .km-dialog button[aria-label="닫기"], html body .klg-m .klg-x {
+  background: rgba(255,255,255,.16) !important; color: #FFFFFF !important; border-color: rgba(255,255,255,.45) !important;
+}
+html body .km-dialog button.km-btn, html body .km-dialog a.km-btn { background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important; }
+
+/* 7e. 게임 결과 · 룸 · 룰 · 핸드 · 마작 팝업 (.roommodal .hndmodal .mtgmodal .rulesheet__box .pmodal__box .gowinpop) */
+html body .roommodal, html body .hndmodal, html body .mtgmodal, html body .rulesheet__box,
+html body .pmodal__box, html body .gowinpop {
+  background: #FFFFFF !important; color: #0F172A !important;
+  border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
+  border-color: #E2E8F0 !important;
+}
+html body .roommodal { overflow: hidden !important; padding: 0 14px 14px !important; }
+html body .roommodal__h, html body .hndmodal__title, html body .mtgmodal__title, html body .rulesheet__name, html body .gowinpop__title {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #10368B, #1E40AF) !important;
+  margin: 0 -14px 10px !important; padding: 14px 52px 14px 16px !important;
+}
+html body .roommodal__sub, html body .hndmodal__sub, html body .mtgmodal__sub, html body .rulesheet__desc,
+html body .rulesheet__note, html body .gowinpop__sub, html body .gowinpop__note,
+html body .roommodal__lead, html body .roommodal__note, html body .hndmodal__hint, html body .mtgmodal__hint { color: #475569 !important; }
+html body .roommodal .roommodal__x, html body .rulesheet__x, html body .gowinpop__x {
+  background: rgba(255,255,255,.16) !important; color: #FFFFFF !important; border-color: rgba(255,255,255,.45) !important;
+}
+html body .roommodal__rule, html body .rulesheet__lvl, html body .rulesheet__rules, html body .hndmodal__cards, html body .mtgmodal__cards {
+  background: #F8FAFC !important; border-color: #E2E8F0 !important; color: #0F172A !important;
+}
+html body .roommodal .btn--primary, html body .hndmodal__btn, html body .mtgmodal__btn, html body .gowinpop__btns .btn--primary {
+  background: var(--kpw-cta) !important; color: #FFFFFF !important; border-color: var(--kpw-cta) !important;
+}
+html body .roommodal .btn--ghost, html body .hndmodal__btn--ghost { background: #FFFFFF !important; color: #10368B !important; border-color: #10368B !important; }
+html body .roommodal__bal { background: #EE990B !important; color: #0B2B6B !important; }
+
+/* ───────────────────────── 7f. Wave 13 추가 — 7개국 파생 클래스 · 대비 AA 보정 ─────────────────────────
+   실측(도구 tools/audit_7country.py · 7개국 55페이지)에서 잡힌 <4.5:1 항목만 최소 규칙으로 교정. */
+/* ① tarot · brain 등 body 직속 header.hero(hero-art 없음·남색 배경) → 같은 화이트 스킨 (H1 어두운 글씨가 남색 위 1.63 되던 것) */
+html body > header.hero:not(:has(> .hero-art)):has(> .hero__badge) {
+  background-color: #F8FAFC !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+  color: #0F172A !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+/* ② 순위 숫자·카테고리 라벨 금색 글씨 on 흰/크림(2.24~2.28) → AA */
+html body .topstrip .no { color: #92400E !important; }
+html body .pd__cat { color: #10368B !important; }
+html body .krv__kicker { color: #92400E !important; }
+html body .kpa-brand .b2 { color: #10368B !important; }
+html body .section h3 > i { color: #0B2B6B !important; }
+html body .nb { color: #0B2B6B !important; }
+html body.sh .sh-hero__kicker { color: #0B2B6B !important; }
+/* 7개국 파생 클래스 — 파트너·제휴 섹션: en #partner(인라인 다크), de/fr/es #partner-offers .pcard(다크 카드) */
+html body section.partner, html body #partner, html body #partner-offers {
+  background: #F1F5F9 !important; color: #334155 !important;
+  border: 1px solid #CBD5E1 !important; border-radius: 16px !important;
+}
+html body #partner h2, html body #partner-offers h2 { color: #0F172A !important; }
+html body #partner p, html body #partner li { color: #334155 !important; opacity: 1 !important; }
+html body #partner b { color: #0F172A !important; }
+html body #partner .pb, html body #partner .pc { background: #10368B !important; color: #FFFFFF !important; text-decoration: none !important; }
+html body .pcard { background: #FFFFFF !important; border-color: #E2E8F0 !important; color: #0F172A !important; }
+html body .pcard__t { color: #0F172A !important; }
+html body .pcard__s { color: #475569 !important; }
+html body .pcard__p { color: #10368B !important; }
+/* 제휴(쿠팡/CJ) 라벨·CTA — 금색 위 흰 글씨 2.28 → #0B2B6B(5.85) · 금색 글씨 → 남색 */
+html body .cj-box .cj-label { background: #EE990B !important; color: #0B2B6B !important; }
+html body .cj-cta { color: #10368B !important; }
+
+/* ③ 오렌지 배너(#EA580C + 흰 글씨 3.56, #ED7333 2.96) → AA 토큰 #C2410C(5.18) · 내부 반투명 상자 → #9A3412(7.31) */
+html body .km-share-end,
+html body .mz-global-ai, html body .mz-gate-offer-mail, html body .mz-gate-offer-friend, html body .mz-gate-inline-ai {
+  background: var(--kpw-cta) !important; border-color: #9A3412 !important;
+}
+html body .km-share-end .km-ref-abuse,
+html body .km-share-end p.km-ref-abuse,
+html body p.km-ref-abuse {
+  background: #9A3412 !important; border-color: #FDBA74 !important; color: #FFFFFF !important;
+}
+html body .mz-pickle__hint, html body .mz-invitebar__hint { color: #FFFFFF !important; }
+/* ④ 멤버·리뷰·공유 공용 컴포넌트 AA */
+html body .km-btn--gold { background: var(--kpw-cta) !important; border-color: var(--kpw-cta) !important; color: #FFFFFF !important; }
+html body .km-aimis__badge { background: #9A3412 !important; color: #FFFFFF !important; }
+html body .km-mp-cancel a, html body .km-mp-cancel [data-km-cancel-link] { color: #475569 !important; }
+html body .km-mp-cancel span, html body .km-mp-cancel [data-km-cancel-note] { color: #475569 !important; }
+html body .krv__kicker { color: #92400E !important; }
+/* ⑤ 리더(read/*) 목차 금색 글씨 on 종이(2.28) → 먹색/남색 (본문 종이·글씨 크기·다크모드 0% 수정) */
+html body #toc h2 { color: #10368B !important; }
+html body #toc a, html body #toc a:not(.sub), html body #toc a.active { color: #0F172A !important; }
+html body #toc a.active { background: #EEF3FB !important; border-left-color: #10368B !important; }
+html body #toc a.mz-toc-locked { color: #92400E !important; }
+/* ⑥ 말하기 배움터(talk) · 지원금(benefit) · 무료관(free) 미세 대비 */
+html body .tcard__lab { color: #6B5216 !important; }
+html body .favs-toggle b { color: #9A3412 !important; }
+html body .opt-s { color: #475569 !important; }
+html body .bc-footer p, html body .bc-foot, html body .bc-note { color: #475569 !important; }
+html body .qc small { color: #475569 !important; }
+/* ⑦ 피클 배너·리더 본문 금색 글씨(2.28) → AA */
+html body .mz-pickle, html body .mz-invitebar { background: var(--kpw-cta) !important; border-color: #9A3412 !important; }
+html body .pdone__body .section > h3 i { color: #0B2B6B !important; }
+html body .figno, html body .k, html body .coverp .price b, html body .tocpage .tp-meta b,
+html body .fq b, html body .worked .wans, html body .tool .resrow.total .rv { color: #92400E !important; }
+html body .pagetop b, html body .pagetop a b { color: #10368B !important; }
+html body #toc b { color: #0F172A !important; }
+html body .cbtn b { color: #92400E !important; }
+html body .cl-cta b { color: #141C18 !important; }
+html body .mz-aff .mz-aff__note,
+html body .mz-aff small,
+html body .ad-slot small, html body .affbox small { color: #475569 !important; }
+
+/* ───────────────────────── 8. Wave 13 추가 — 게임 P0 감사 P2 (1글자 줄바꿈 0) ─────────────────────────
+   play/shared/play.css:3512-3513 초읽기 배지 자리 고정 여백(66px) 때문에 390px에서 상태줄 마지막
+   1글자가 2줄째로 떨어지던 8곳(#hwatu·xiangqi·wordmatch·mancala·kenken·game24·wordchain·checkers).
+   문구는 그대로, 줄바꿈 균형(text-wrap:balance)만 CSS 1회로 해결(7개국 공통). */
+#gameview .gv-body > .statusbar,
+#gameview .mtg__scorebar,
+#gameview .statusbar.v6status { text-wrap: balance; }
+.wmbtn { text-wrap: balance; word-break: keep-all; }
+
+/* ───────────────────────── 9. Wave 13 추가 — 결과 모달 위 추임새 배너 겹침 0 ─────────────────────────
+   .result.result--modal (z-index 290, 중앙 고정) 이 떠 있을 때 .kp-cheer(z-index 292, top:16%)가
+   모달 제목("무승부" 등)을 덮던 문제 → 모달이 있는 동안만 상단 10px로 올리고 모달 아래 레이어(289)로.
+   actpop(z-index 130)도 같은 순간 모달 아래·상단으로 고정해 어떤 뷰포트에서도 제목 겹침 0px. */
+html body:has(.result.result--modal) #kp-cheer,
+html body:has(.result.result--modal) .kp-cheer {
+  top: 10px !important; z-index: 289 !important;
+}
+html body:has(.result.result--modal) #kp-actpop,
+html body:has(.result.result--modal) .actpop {
+  top: 46px !important; z-index: 289 !important;
+}

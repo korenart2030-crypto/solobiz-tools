@@ -570,7 +570,7 @@
           var mine = legalMoves(bd, 'p');
           if (!mine.length || kingSq(bd, 'p') < 0) { loseGame(); return; }
           if (notePos(!!capA)) return;   /* 반복 3회·120수 무진전 → 무승부 */
-          turn = 'p'; statusText();
+          turn = 'p'; statusText(); paint();
         }, 220);
       }
       function winGame() {

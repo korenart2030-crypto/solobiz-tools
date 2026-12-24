@@ -393,7 +393,7 @@
             loseGame();
             return;
           }
-          side = 'r'; statusText();
+          side = 'r'; statusText(); paint();
         }, 220);
       }
       function undo() {
