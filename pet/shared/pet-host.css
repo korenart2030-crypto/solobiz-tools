@@ -1,0 +1,39 @@
+/* pet-host.css — Wave 9 내 반려친구 호스트 페이지(4대 탭 + AI 상담) 통합 스타일
+ *  · #pet-entry : 본문 시작점의 작은 인플로 진입 칩 (겹침 0 — 인플로 배치)
+ *  · .kpw.kpw-dk-* : 미니 위젯 도킹 방향(위/아래 × 왼쪽/오른쪽). pet-host.js 가
+ *      실제 박스 겹침을 재어 '보이는 조작 요소와 겹침 0' 인 자리를 골라
+ *      inline(top/right/bottom/left) + kpw-dk-{tl,tr,bl,br} 클래스를 붙인다.
+ *      → 말풍선·팝 카드는 위젯이 붙은 모서리 쪽에 맞춰 위/아래로 열린다.
+ *  · 색: 남색 #10368B · 오렌지 #EA580C · 흰색 (#41) · Pretendard
+ */
+html body .kpe-wrap{
+  display:flex;justify-content:flex-end;align-items:center;
+  max-width:1120px;margin:8px auto 0;padding:0 12px;box-sizing:border-box;
+}
+html body .kpe-wrap[hidden]{display:none}
+html body #pet-entry.kpe{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;
+  border:1.5px solid #10368B;border-radius:999px;background:#FFFFFF;color:#10368B!important;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,'Segoe UI',sans-serif;
+  font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;
+  text-decoration:none!important;white-space:nowrap;box-sizing:border-box;
+}
+html body #pet-entry.kpe:hover{background:#EEF3FB}
+html body #pet-entry.kpe:focus-visible{outline:3px solid #EA580C;outline-offset:2px}
+
+/* ---- 미니 위젯 도킹: 아래/위 × 왼쪽/오른쪽 ---- */
+html body .kpw.kpw-dk-mid{transform:translateY(-50%)}
+html body .kpw.kpw-dk-bl .kpw-bubble,
+html body .kpw.kpw-dk-br .kpw-bubble{top:auto;bottom:calc(100% + 6px)}
+html body .kpw.kpw-dk-tl .kpw-bubble,
+html body .kpw.kpw-dk-tr .kpw-bubble{top:calc(100% + 6px);bottom:auto}
+html body .kpw.kpw-dk-bl .kpw-bubble,
+html body .kpw.kpw-dk-tl .kpw-bubble{right:auto;left:0}
+html body .kpw.kpw-dk-br .kpw-bubble,
+html body .kpw.kpw-dk-tr .kpw-bubble{right:0;left:auto}
+html body .kpw.kpw-dk-bl .kpw-popcard,
+html body .kpw.kpw-dk-br .kpw-popcard{top:auto;bottom:calc(100% + 8px)}
+html body .kpw.kpw-dk-bl .kpw-popcard{right:auto;left:0;transform-origin:0 100%}
+html body .kpw.kpw-dk-br .kpw-popcard{right:0;left:auto;transform-origin:100% 100%}
+html body .kpw.kpw-dk-tl .kpw-popcard{right:auto;left:0;top:116px;transform-origin:0 0}
+html body .kpw.kpw-dk-tr .kpw-popcard{right:0;left:auto;top:116px;transform-origin:100% 0}

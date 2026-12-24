@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es" translate="no" data-lang="es" data-intl="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Mi fiel compañero · KORENART</title>
+<link rel="canonical" href="https://korenart.kr/pet/es/">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/pet/ko/">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/pet/en/">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/pet/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/pet/zh/">
+<link rel="alternate" hreflang="de" href="https://korenart.kr/pet/de/">
+<link rel="alternate" hreflang="fr" href="https://korenart.kr/pet/fr/">
+<link rel="alternate" hreflang="es" href="https://korenart.kr/pet/es/">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/pet/en/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="../shared/pet-common.css">
+<link rel="stylesheet" href="../shared/pet-app.css">
+</head>
+<body data-lang="es">
+<header class="kpa-header">
+  <a class="kpa-brand" href="index.html" aria-label="KORENART"><span class="b1">KOREN</span><span class="b2">ART</span></a>
+  <div class="kpa-hbtns">
+    <button id="btnMute" class="kpa-iconbtn" type="button" aria-pressed="false" aria-label="" data-i18n-aria="nav.muteOn"><span id="muteIcon" aria-hidden="true">🔊</span></button>
+    <div class="kpa-langwrap">
+      <button id="btnLang" class="kpa-langbtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-title="nav.langTitle"><span data-i18n="nav.langBtn"></span> ▾</button>
+      <nav id="langMenu" class="kpa-langmenu" hidden aria-label="">
+  <a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a>
+  <a href="../en/index.html" lang="en" hreflang="en">English</a>
+  <a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a>
+  <a href="../zh/index.html" lang="zh-TW" hreflang="zh-TW">中文</a>
+  <a href="../de/index.html" lang="de" hreflang="de">Deutsch</a>
+  <a href="../fr/index.html" lang="fr" hreflang="fr">Français</a>
+  <a href="../es/index.html" lang="es" hreflang="es" aria-current="true">Español</a>
+</nav>
+    </div>
+  </div>
+</header>
+
+<main class="kpa-main">
+  <!-- ===== ADOPT ===== -->
+  <section id="adoptView" class="kpa-card kpa-adopt" hidden>
+    <h1 data-i18n="adopt.h1"></h1>
+    <p class="kpa-sub" data-i18n="adopt.sub"></p>
+    <div class="kpa-kinds">
+      <button class="kpa-kind" data-kind="puppy" type="button" aria-pressed="true">
+        <img src="../assets/pet/puppy_baby_happy.webp" alt="">
+        <span data-i18n="adopt.kindPuppy"></span><small data-i18n="adopt.kindPuppyDesc"></small>
+      </button>
+      <button class="kpa-kind" data-kind="kitten" type="button" aria-pressed="false">
+        <img src="../assets/pet/kitten_baby_happy.webp" alt="">
+        <span data-i18n="adopt.kindKitten"></span><small data-i18n="adopt.kindKittenDesc"></small>
+      </button>
+    </div>
+    <h2 class="kpa-h2" data-i18n="adopt.breedLabel"></h2>
+    <div id="breedGrid" class="kpa-breeds"></div>
+    <label for="nameInput" data-i18n="adopt.nameLabel"></label>
+    <input id="nameInput" type="text" maxlength="12" autocomplete="off" data-i18n-ph="adopt.namePlaceholder">
+    <p id="nameErr" class="kpa-err" hidden></p>
+    <button id="btnAdopt" class="kpa-btn kpa-btn-primary" type="button" data-i18n="adopt.adoptBtn"></button>
+    <p class="kpa-forever" data-i18n="adopt.forever"></p>
+  </section>
+
+  <!-- ===== PET ROOM ===== -->
+  <section id="roomView" hidden>
+    <div class="kpa-card kpa-petcard">
+      <div class="kpa-pettop">
+        <div class="kpa-namewrap">
+          <strong id="petName"></strong>
+          <span id="stageBadge" class="kpa-badge"></span>
+          <span id="vipBadge" class="kpa-vip" hidden><i></i><span data-i18n="pet.vipLabel"></span></span>
+        </div>
+        <button id="btnChange" class="kpa-linkbtn" type="button" data-i18n="change.btn"></button>
+      </div>
+
+      <div class="kpa-stagewrap">
+        <div id="bubble" class="kpa-bubble" role="status" aria-live="polite"></div>
+        <div class="kpa-petbox anim-happy" id="petBox">
+          <img id="petImg" alt="">
+          <span id="zzz" class="kpa-zzz" hidden>Zzz</span>
+          <span id="sparkles" class="kpa-sparkles" aria-hidden="true"></span>
+          <i id="vipRibbon" class="kpa-vipribbon" hidden></i>
+        </div>
+      </div>
+      <p id="stageDesc" class="kpa-stagedesc"></p>
+
+      <div class="kpa-row kpa-affrow">
+        <span class="kpa-afflabel"><span data-i18n="pet.affinityLabel"></span> <b id="affVal">0</b></span>
+        <span id="nextStageTxt" class="kpa-nextstage"></span>
+      </div>
+      <div class="kpa-bar kpa-affbar"><i id="affBar"></i></div>
+
+      <div class="kpa-cond">
+        <h2 class="kpa-h2" data-i18n="cond.h2"></h2>
+        <div class="kpa-gauge kpa-g-body" id="gaugeBody">
+          <div class="kpa-g-top">
+            <span class="kpa-g-name"><i class="kpa-dot body"></i><span data-i18n="cond.body"></span></span>
+            <b id="bodyPct" class="kpa-g-pct">0%</b>
+          </div>
+          <div class="kpa-g-track"><i id="bodyBar"></i></div>
+        </div>
+        <div class="kpa-gauge kpa-g-mind" id="gaugeMind">
+          <div class="kpa-g-top">
+            <span class="kpa-g-name"><i class="kpa-dot mind"></i><span data-i18n="cond.mind"></span></span>
+            <b id="mindPct" class="kpa-g-pct">0%</b>
+          </div>
+          <div class="kpa-g-track"><i id="mindBar"></i></div>
+        </div>
+        <div id="stampBox" class="kpa-stamp" data-count="0" role="status" aria-live="polite">
+          <span class="kpa-stamp-label" data-i18n="stamp.label"></span>
+          <span id="stampDots" class="kpa-stamp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <b id="stampCount" class="kpa-stamp-count">0/5</b>
+        </div>
+        <p class="kpa-note" data-i18n="cond.floorNote"></p>
+        <h3 class="kpa-h3" data-i18n="cond.trendTitle"></h3>
+        <div id="trendWrap" class="kpa-trend"></div>
+        <div class="kpa-legend">
+          <span><i class="kpa-dot body"></i><span data-i18n="cond.legendBody"></span></span>
+          <span><i class="kpa-dot mind"></i><span data-i18n="cond.legendMind"></span></span>
+        </div>
+      </div>
+
+      <div class="kpa-actions">
+        <button id="btnFeed" class="kpa-btn kpa-btn-primary kpa-btn-feed" type="button"><span id="feedLabel" data-i18n="pet.feedBtn"></span></button>
+        <button id="btnPat" class="kpa-btn kpa-btn-ghost" type="button" data-i18n="pet.patBtn"></button>
+      </div>
+      <p id="mealTimer" class="kpa-timer"></p>
+      <p id="introLine" class="kpa-intro" data-i18n="intro.line" hidden></p>
+      <p id="metaLine" class="kpa-metaline"></p>
+    </div>
+
+    <div id="nudgeCard" class="kpa-card kpa-nudge" hidden></div>
+
+    <div id="ctaCard" class="kpa-card kpa-cta" hidden>
+      <h2 class="kpa-h2" data-i18n="pet.ctaTitle"></h2>
+      <div class="kpa-ctalinks">
+        <a class="kpa-chip" id="ctaGame" href="/play/es/"><span data-i18n="pet.ctaGame"></span></a>
+        <a class="kpa-chip" id="ctaFortune" href="/play/fortune/es/"><span data-i18n="pet.ctaFortune"></span></a>
+        <a class="kpa-chip" id="ctaBook" href="/store/es/"><span data-i18n="pet.ctaBook"></span></a>
+      </div>
+    </div>
+
+    <a id="petCommunity" class="kpa-card kpa-comm" href="https://korenart.kr/community/es/?cat=pet"><span data-i18n="pet.communityLink"></span></a>
+
+    <div id="missionCard" class="kpa-card kpa-mission">
+      <h2 class="kpa-h2" data-i18n="mission.h2"></h2>
+      <p class="kpa-sub" data-i18n="mission.sub"></p>
+      <div class="kpa-missions">
+        <a class="kpa-mission-item" id="mGame" href="/play/es/"><b data-i18n="mission.game"></b></a>
+        <a class="kpa-mission-item" id="mRead" href="/store/es/"><b data-i18n="mission.read"></b></a>
+        <a class="kpa-mission-item" id="mFortune" href="/play/fortune/es/"><b data-i18n="mission.fortune"></b></a>
+        <button class="kpa-mission-item" id="mPat" type="button"><b data-i18n="mission.pat"></b></button>
+        <button class="kpa-mission-item" id="mFeed" type="button"><b data-i18n="mission.feed"></b></button>
+      </div>
+    </div>
+
+    <div class="kpa-card kpa-notify" id="notifyCard">
+      <h2 class="kpa-h2" data-i18n="notify.h2"></h2>
+      <p class="kpa-sub" data-i18n="notify.desc"></p>
+      <button id="btnNotify" class="kpa-btn kpa-btn-orange" type="button" data-i18n="notify.btn"></button>
+      <p id="notifyStatus" class="kpa-status"></p>
+      <div class="kpa-plat">
+        <div><h3 data-i18n="notify.androidPcTitle"></h3><p data-i18n="notify.androidPcBody"></p></div>
+        <div><h3 data-i18n="notify.iphoneTitle"></h3><p data-i18n="notify.iphoneBody"></p></div>
+      </div>
+      <p class="kpa-note" data-i18n="notify.protoNote"></p>
+    </div>
+
+    <div class="kpa-card kpa-email" id="emailCard">
+      <h2 class="kpa-h2" data-i18n="email.h2"></h2>
+      <p class="kpa-sub" data-i18n="email.desc"></p>
+      <p id="emailRegistered" class="kpa-status" hidden></p>
+      <div id="emailForm">
+        <input id="setEmailInput" type="email" inputmode="email" autocomplete="email" data-i18n-ph="email.placeholder">
+        <label class="kpa-consent"><input id="setEmailConsent" type="checkbox"> <span data-i18n="email.consentLabel"></span></label>
+        <p class="kpa-boldnotice" data-i18n="email.boldNotice"></p>
+        <p id="emailMsg" class="kpa-msg" hidden></p>
+        <button id="btnEmailSave" class="kpa-btn kpa-btn-primary" type="button" data-i18n="email.saveBtn"></button>
+      </div>
+    </div>
+
+    <details class="kpa-card kpa-demo" id="demoPanel" hidden style="display:none">
+      <summary data-i18n="demo.summary"></summary>
+      <p id="demoDay" class="kpa-note"></p>
+      <div class="kpa-demo-grid">
+        <button type="button" data-demo="feed1" data-i18n="demo.feed1"></button>
+        <button type="button" data-demo="active4" data-i18n="demo.active4"></button>
+        <button type="button" data-demo="nextDay" data-i18n="demo.nextDay"></button>
+        <button type="button" data-demo="skipDay" data-i18n="demo.skipDay"></button>
+        <button type="button" data-demo="resetBaby" data-i18n="demo.resetBaby"></button>
+        <button type="button" data-demo="gotoAdult" data-i18n="demo.gotoAdult"></button>
+        <button type="button" data-demo="fillMax" data-i18n="demo.fillMax"></button>
+        <button type="button" data-demo="unsnooze" data-i18n="demo.unsnooze"></button>
+        <button type="button" data-demo="welcomePreview" data-i18n="demo.welcomePreview"></button>
+        <button type="button" data-demo="reset" data-i18n="demo.reset"></button>
+      </div>
+      <div class="kpa-demo-toggles">
+        <label><input type="checkbox" data-toggle="subscribed"> <span data-i18n="demo.subToggle"></span></label>
+        <label><input type="checkbox" data-toggle="registered"> <span data-i18n="demo.regToggle"></span></label>
+        <label><input type="checkbox" data-toggle="fortuneUser"> <span data-i18n="demo.fortuneToggle"></span></label>
+        <label><input type="checkbox" data-toggle="simNight"> <span data-i18n="demo.nightToggle"></span></label>
+      </div>
+      <p id="nudgePreview" class="kpa-note" role="status"></p>
+    </details>
+  </section>
+</main>
+
+<footer class="kpa-footer"><span>KORENART</span> · <span data-i18n="footer.proto"></span></footer>
+
+<!-- welcome modal (1 per day) -->
+<div id="welcomeModal" class="kpa-modal" hidden>
+  <div class="kpa-modal-box" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <button id="welcomeCloseX" class="kpa-modal-x" type="button" aria-label="✕" data-i18n-aria="welcome.close">✕</button>
+    <h2 id="welcomeTitle" class="kpa-modal-title" data-i18n="welcome.title"></h2>
+    <img id="welcomeImg" class="kpa-modal-img" alt="">
+    <p id="welcomeMsg" class="kpa-modal-msg"></p>
+    <div class="kpa-modal-btns">
+      <button id="welcomeFeed" class="kpa-btn kpa-btn-primary" type="button" hidden data-i18n="pet.feedBtn"></button>
+      <button id="welcomeClose" class="kpa-btn kpa-btn-ghost" type="button" data-i18n="welcome.close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- change companion modal -->
+<div id="changeModal" class="kpa-modal" hidden>
+  <div class="kpa-modal-box kpa-modal-wide" role="dialog" aria-modal="true">
+    <button id="changeCloseX" class="kpa-modal-x" type="button" aria-label="✕" data-i18n-aria="welcome.close">✕</button>
+    <h2 id="changeTitle" class="kpa-modal-title"></h2>
+    <p id="changeDesc" class="kpa-modal-msg"></p>
+    <p id="changeSubBenefit" class="kpa-subbenefit" hidden data-i18n="change.subBenefit"></p>
+    <div id="changeStory" hidden>
+      <div class="kpa-storyopts">
+        <button id="optSecond" class="kpa-storyopt" type="button" aria-pressed="false"><b data-i18n="change.secondTitle"></b><small data-i18n="change.secondDesc"></small></button>
+        <button id="optVilla" class="kpa-storyopt" type="button" aria-pressed="false"><b data-i18n="change.villaTitle"></b><small data-i18n="change.villaDesc"></small></button>
+      </div>
+    </div>
+    <div id="changeFree" hidden>
+      <h3 data-i18n="change.chooseTitle"></h3>
+      <div class="kpa-kinds kpa-kinds-mini">
+        <button class="kpa-kind" id="changeKindPuppy" type="button" aria-pressed="false"><span data-i18n="adopt.kindPuppy"></span></button>
+        <button class="kpa-kind" id="changeKindKitten" type="button" aria-pressed="false"><span data-i18n="adopt.kindKitten"></span></button>
+      </div>
+      <div id="changeBreedGrid" class="kpa-breeds"></div>
+      <label class="kpa-fieldlabel" for="changeName" data-i18n="adopt.nameLabel"></label>
+      <input id="changeName" type="text" maxlength="12" autocomplete="off" data-i18n-ph="adopt.namePlaceholder">
+      <p id="changeErr" class="kpa-err" hidden></p>
+      <p id="changeSubBenefit2" class="kpa-subbenefit" hidden data-i18n="change.subBenefit"></p>
+      <button id="btnChangeConfirm" class="kpa-btn kpa-btn-primary" type="button" data-i18n="change.confirmBtn"></button>
+    </div>
+    <div id="changePay" hidden>
+      <h3 data-i18n="change.payTitle"></h3>
+      <p id="payNote" class="kpa-note" data-i18n="change.payNote"></p>
+      <p id="payPrice" class="kpa-price">₩2,900</p>
+      <button id="btnPayAdopt" class="kpa-btn kpa-btn-primary" type="button" data-i18n="change.payBtn"></button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/i18n/es.js"></script>
+<script src="../shared/pet-core.js"></script>
+<script src="../shared/pet-live-adapter.js?v=20261224pt1"></script>
+<script src="../shared/pet-app.js"></script>
+</body>
+</html>

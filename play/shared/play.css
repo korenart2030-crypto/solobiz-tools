@@ -3530,7 +3530,9 @@ body.kp-cd-on #gv-nowstage{visibility:hidden;}
 
 /* ③ 낼 수 있는 패·기물·수 골드 발광 힌트 (전 게임 기본 ON · 7개국 공통) */
 /* 보드게임: 내 차례 움직일 수 있는 기물(선택 전) — 골드 링/글로우 */
-.board .cell.is-pickable, .jgboard .jgpt.is-pickable{position:relative;}
+/* 2026-12-24 Wave 9 #70809 — 한국 장기 .jgpt(absolute·left%/top% 교차점 배치)는 .is-pickable 가 덮어도 position:absolute 유지 */
+.board .cell.is-pickable{position:relative;}
+.jgboard .jgpt.is-pickable{position:absolute;}
 .board .cell.is-pickable::before, .jgboard .jgpt.is-pickable::before{
   content:""; position:absolute; inset:6%; border-radius:14%; z-index:1; pointer-events:none;
   box-shadow:inset 0 0 0 2.5px rgba(255,214,96,.95), 0 0 10px rgba(255,201,79,.75);

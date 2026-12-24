@@ -13,6 +13,9 @@
   var API = String(CFG.apiBase || 'https://korenart-reviews-api.korenart2030.workers.dev/api/community');
   var LOCALE = String(CFG.locale || 'en-US');
   var CATS = ['qa', 'book', 'game', 'fortune', 'talent'];
+  /* kcx community CTA aliases (#70381): ?cat=books|qna|shop|pet -> nearest real tab */
+  var CAT_ALIAS = { books: 'book', qna: 'qa', shop: 'qa', pet: 'qa' };
+  function aliasCat(v) { v = String(v || '').toLowerCase(); return CAT_ALIAS[v] || v; }
   var state = { cat: 'all', ref: '', posts: [] };
 
   function $(id) { return document.getElementById(id); }
@@ -36,7 +39,7 @@
     node.hidden = !text;
   }
   function acceptableCat(v) {
-    v = String(v || '').toLowerCase();
+    v = aliasCat(String(v || '').toLowerCase());
     return CATS.indexOf(v) >= 0 ? v : '';
   }
   function safeRef(v) {

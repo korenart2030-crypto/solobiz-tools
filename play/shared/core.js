@@ -1560,6 +1560,7 @@
   function gvEl() { return document.getElementById('gameview'); }
   function closeWinPop() { try { var o = document.getElementById('go-winpop'); if (o && o.parentNode) o.parentNode.removeChild(o); } catch (e) {} }
   KP.showHub = function () {
+    var wasDetail = false; try { wasDetail = !!(document.body && document.body.classList && document.body.classList.contains('detail-open')); } catch (eWas) {}
     if (KP.duel && KP.duel.leave) { try { KP.duel.leave(true); } catch (e) {} }
     if (KP.room && KP.room.clearBig) { try { KP.room.clearBig(); } catch (e) {} }
     if (KP.cur && KP.cur.cleanup) { try { KP.cur.cleanup(); } catch (e) {} KP.cur.cleanup = null; }
@@ -1580,8 +1581,10 @@
     try { renderResumeBar(); } catch (e) {}
     if (KP.reviews && KP.reviews.set) KP.reviews.set('gameok-hub');
     /* 게임 중 보류된 서비스워커 새로고침이 있으면 게임을 나온 지금 반영한다(게임 중 튕김 방지) */
-    try { if (KP.__kpSwFlushReload) KP.__kpSwFlushReload('hub'); } catch (e) {}
+    try { if (KP.__kpSwFlushReload) KP.__kpSwFlushReload(wasDetail ? 'detail-close' : 'hub'); } catch (e) {}
   };
+  /* 2026-12-24 Wave 9 #70777 — 게임 상세(급수·모드 선택) 화면 닫기 → 허브 복귀 전용. 상세를 완전히 벗어날 때만 보류된 SW 업데이트를 반영한다 */
+  KP.closeDetail = function () { KP.showHub(); };
   function enterGameView() {
     document.body.classList.add('playing');
     hubEl().hidden = true;
@@ -1646,7 +1649,7 @@
     var storeUrl = 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
     var libHint = '';
     var top = KP.h('div', { class: 'gd-top' });
-    var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.showHub(); } }, KP.u('lobby'));
+    var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.closeDetail(); } }, KP.u('lobby'));
     var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
     var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, rel: 'noopener', hreflang: libHint ? 'en' : null, 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary') + libHint);
     var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
@@ -2956,11 +2959,12 @@
 
   /* ---------- 서비스 워커 구버전 캐시 고착 방지: updateViaCache none · reg.update() · controllerchange 자동 새로고침
      · 2026-12-22: 게임 플레이 중(body.playing)에 SW가 교체돼도 절대 새로고침(튕김)하지 않는다!
-       → window.__kpSwReloadPending = true 로 보류하고, 게임을 나가 허브로 돌아올 때(KP.showHub) 또는 다음 방문에 반영. ---------- */
+       → window.__kpSwReloadPending = true 로 보류하고, 게임을 나가 허브로 돌아올 때(KP.showHub) 또는 다음 방문에 반영.
+     · 2026-12-24 Wave 9 #70777: 급수·모드 선택 상세 화면(body.detail-open)에서도 보류 — 바둑 등 상세 화면을 보다가 새 SW 로 새로고침되어 허브로 튕기던 문제 수정. 상세를 닫아 허브로 나올 때(KP.closeDetail→KP.showHub)만 flush. ---------- */
   function initSWUpdate() {
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
     var K_RL = 'knplay_sw_reload_at', K_PEND = 'knplay_sw_reload_pending';
-    function isPlaying() { try { return !!(document.body && document.body.classList && document.body.classList.contains('playing')); } catch (e) { return false; } }
+    function isPlaying() { try { var cl = document.body && document.body.classList; return !!(cl && (cl.contains('playing') || cl.contains('detail-open'))); } catch (e) { return false; } }
     function canReload() {
       try { var t = Number(sessionStorage.getItem(K_RL) || 0); if (t && (Date.now() - t) < 20000) return false; sessionStorage.setItem(K_RL, String(Date.now())); return true; } catch (e) { return true; }
     }

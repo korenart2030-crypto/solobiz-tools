@@ -664,7 +664,7 @@
     var freeHtml = "";    if (p.free) {
       var dl = LANGS.map(function (l) {
         if (!p.free[l]) return "";
-        return '<a class="dlbtn" target="_blank" rel="noopener" href="' + esc(p.free[l]) + '">' +
+        return '<a class="dlbtn" rel="noopener" href="' + esc(p.free[l]) + '">' +
           '<b>' + esc(STORE.langLabel[l]) + '</b><small>ZIP · ' + esc((p.freeSize || {})[l] || "") + "</small></a>";
       }).join("");
       freeHtml = '<div class="freedl"><h3>' + esc(t("free_dl_title")) + '</h3><div class="freedl__grid">' + dl +

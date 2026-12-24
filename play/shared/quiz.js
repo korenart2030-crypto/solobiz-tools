@@ -218,6 +218,7 @@
     var cleared = Math.max(KP.progress.get('brain'), Math.min(br.stages.length - 1, brain.stage + 1));
     KP.progress.set('brain', cleared);
     if (KP.stats) KP.stats.record('brain', brain.stage, got >= Math.ceil(n / 2) ? 'win' : 'loss');
+    try{window.korenPet&&window.korenPet.react(got >= Math.ceil(n / 2) ? 'game_win' : 'game_lose');}catch(e){} /*W9PET:brain_result*/
     KP.track('stage_clear', { game_id: 'brain', stage: brain.stage + 1, correct: got, total: n });
     if (KP.pwa && KP.pwa.onRoundComplete) { try { KP.pwa.onRoundComplete(); } catch (e) {} }
 

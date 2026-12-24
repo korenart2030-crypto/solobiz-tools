@@ -1943,3 +1943,16 @@ html body .ac-feature__btn:hover { background: #0C2A6E !important; }
   html body .mtabs__toggle, html body .hubcats__toggle { font-size: 15px !important; }
 }
 /* ==== end MOBILE-READABILITY-PLUS1-20261224 ==== */
+
+/* ==== KCX-COMMUNITY-CTA-20261224 BEGIN ==== */
+html body .kcx-cm{max-width:1080px;margin:16px auto;padding:16px 14px;box-sizing:border-box;background:#FFF8EE;border:1.5px solid #10368B;border-radius:14px;text-align:center;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif}
+html body .kcx-cm__ico{display:block;font-size:30px;line-height:1;margin:0 auto 4px}
+html body .kcx-cm__t{margin:0 0 6px;font-size:18px;font-weight:900;color:#10368B;line-height:1.3}
+html body .kcx-cm__d{margin:0 auto 10px;max-width:560px;font-size:14px;line-height:1.55;color:#334155;font-weight:600}
+html body .kcx-cm__btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#10368B;color:#FFFFFF;font-weight:800;font-size:14.5px;text-decoration:none;border:1.5px solid #10368B;border-radius:12px}
+html body .kcx-cm__btn:hover{background:#0B2A6F}
+html body .kcx-pillwrap{display:flex;justify-content:flex-end;margin-top:6px}
+html body .kcx-pill{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:5px 12px;min-height:28px;background:#FFFFFF;color:#10368B!important;border:1.5px solid #10368B;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap}
+html body .kcx-pill:hover{background:#EEF3FB}
+@media (max-width:420px){html body .kcx-cm{margin:12px 10px;padding:14px 12px}html body .kcx-cm__t{font-size:16.5px}}
+/* ==== KCX-COMMUNITY-CTA-20261224 END ==== */

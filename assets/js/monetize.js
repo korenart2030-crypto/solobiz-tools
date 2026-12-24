@@ -1185,7 +1185,7 @@
     var tx = (P.text || {}).en || "Earn 40% on every Payhip sale — one Payhip partner link covers the whole store";
     var box = text("div", "mz-partner");
     box.setAttribute("data-mz-partner", "1");
-    box.innerHTML = '🤝 <a href="' + url + '" target="_blank" rel="noopener">' + tx + ' →</a>';
+    box.innerHTML = '🤝 <a href="' + url + '" rel="noopener">' + tx + ' →</a>';
     return box;
   }
 

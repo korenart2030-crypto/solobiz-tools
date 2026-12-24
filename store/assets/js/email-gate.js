@@ -579,7 +579,7 @@
       price +
       (u.s ? '<div class="klg-up-s">' + esc(u.s) + '</div>' : '') +
       '<div class="klg-up-i">' + esc(incLine) + '</div>' +
-      '<a class="klg-up-a" href="' + esc(u.u) + '" target="_blank" rel="noopener">' + esc(t.upCta) + '</a>' +
+      '<a class="klg-up-a" href="' + esc(u.u) + '" rel="noopener">' + esc(t.upCta) + '</a>' +
       (u.b ? '<a class="klg-up-b" href="' + esc(u.b) + '" target="_blank" rel="noopener">' + esc(t.upBuy) + '</a>' : '');
     refs.up.hidden = false;
   }

@@ -548,6 +548,7 @@
         var sb2 = doc.createElement('div'); sb2.innerHTML = saveBarHtml(true); var sbNode = sb2.firstChild;
         if (sbNode) { box2.appendChild(sbNode); bindMessageEvents(box2); }
         updateQuotaBadge();
+        try{window.korenPet&&window.korenPet.react('ai_consult');}catch(e){} /*W9PET:ai_consult*/
         var notice = $('#cNotice');
         if (notice) {
           if ((Number(s.remaining_q) || 0) <= 0) { notice.hidden = false; notice.textContent = D.spentAll; setInputEnabled(false); }

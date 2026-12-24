@@ -1021,14 +1021,14 @@ window.STORE = {
     "cn": "5 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/bizcalc-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/bizcalc-kit-ko-58-v3.webp",
-    "en": "assets/covers/bizcalc-kit-en-58-v3.webp",
-    "big_en": "assets/covers/bizcalc-kit-en-58-v3.webp",
-    "xjp": "assets/covers/bizcalc-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/bizcalc-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/bizcalc-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/bizcalc-kit-zh-58-v3.webp"
+    "kr": "assets/covers/bizcalc-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/bizcalc-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/bizcalc-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/bizcalc-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/bizcalc-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/bizcalc-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/bizcalc-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/bizcalc-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -1255,14 +1255,14 @@ window.STORE = {
     "cn": "客戶與專案管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/client-ops-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/client-ops-kit-ko-58-v3.webp",
-    "en": "assets/covers/client-ops-kit-en-58-v3.webp",
-    "big_en": "assets/covers/client-ops-kit-en-58-v3.webp",
-    "xjp": "assets/covers/client-ops-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/client-ops-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/client-ops-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/client-ops-kit-zh-58-v3.webp"
+    "kr": "assets/covers/client-ops-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/client-ops-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/client-ops-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/client-ops-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/client-ops-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/client-ops-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/client-ops-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/client-ops-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -1498,14 +1498,14 @@ window.STORE = {
     "cn": "家庭財務工具包——記帳·訂閱·債務·儲蓄 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/finance-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/finance-kit-ko-58-v3.webp",
-    "en": "assets/covers/finance-kit-en-58-v3.webp",
-    "big_en": "assets/covers/finance-kit-en-58-v3.webp",
-    "xjp": "assets/covers/finance-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/finance-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/finance-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/finance-kit-zh-58-v3.webp"
+    "kr": "assets/covers/finance-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/finance-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/finance-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/finance-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/finance-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/finance-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/finance-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/finance-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -1738,14 +1738,14 @@ window.STORE = {
     "cn": "90 天衝刺工具包——目標·習慣·專注·時間塊 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/goal-sprint-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/goal-sprint-kit-ko-58-v3.webp",
-    "en": "assets/covers/goal-sprint-kit-en-58-v3.webp",
-    "big_en": "assets/covers/goal-sprint-kit-en-58-v3.webp",
-    "xjp": "assets/covers/goal-sprint-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/goal-sprint-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/goal-sprint-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/goal-sprint-kit-zh-58-v3.webp"
+    "kr": "assets/covers/goal-sprint-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/goal-sprint-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/goal-sprint-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/goal-sprint-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/goal-sprint-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/goal-sprint-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/goal-sprint-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/goal-sprint-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -1961,14 +1961,14 @@ window.STORE = {
     "cn": "電商·平臺利潤與 ROAS 計算器套裝 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/ecom-profit-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/ecom-profit-kit-ko-58-v3.webp",
-    "en": "assets/covers/ecom-profit-kit-en-58-v3.webp",
-    "big_en": "assets/covers/ecom-profit-kit-en-58-v3.webp",
-    "xjp": "assets/covers/ecom-profit-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/ecom-profit-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/ecom-profit-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/ecom-profit-kit-zh-58-v3.webp"
+    "kr": "assets/covers/ecom-profit-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/ecom-profit-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/ecom-profit-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/ecom-profit-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/ecom-profit-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/ecom-profit-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/ecom-profit-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/ecom-profit-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -2202,14 +2202,14 @@ window.STORE = {
     "cn": "房產買賣·全租月租·房貸·收益率計算器 4 件 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/realestate-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/realestate-kit-ko-58-v3.webp",
-    "en": "assets/covers/realestate-kit-en-58-v3.webp",
-    "big_en": "assets/covers/realestate-kit-en-58-v3.webp",
-    "xjp": "assets/covers/realestate-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/realestate-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/realestate-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/realestate-kit-zh-58-v3.webp"
+    "kr": "assets/covers/realestate-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/realestate-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/realestate-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/realestate-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/realestate-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/realestate-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/realestate-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/realestate-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -2440,14 +2440,14 @@ window.STORE = {
     "cn": "創作者變現與內容日曆工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/creator-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/creator-kit-ko-58-v3.webp",
-    "en": "assets/covers/creator-kit-en-58-v3.webp",
-    "big_en": "assets/covers/creator-kit-en-58-v3.webp",
-    "xjp": "assets/covers/creator-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/creator-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/creator-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/creator-kit-zh-58-v3.webp"
+    "kr": "assets/covers/creator-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/creator-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/creator-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/creator-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/creator-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/creator-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/creator-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/creator-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -2679,14 +2679,14 @@ window.STORE = {
     "cn": "AI 提示詞工作臺（離線 4 件工具） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/prompt-workbench-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/prompt-workbench-kit-ko-58-v3.webp",
-    "en": "assets/covers/prompt-workbench-kit-en-58-v3.webp",
-    "big_en": "assets/covers/prompt-workbench-kit-en-58-v3.webp",
-    "xjp": "assets/covers/prompt-workbench-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/prompt-workbench-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/prompt-workbench-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/prompt-workbench-kit-zh-58-v3.webp"
+    "kr": "assets/covers/prompt-workbench-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/prompt-workbench-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/prompt-workbench-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/prompt-workbench-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/prompt-workbench-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/prompt-workbench-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/prompt-workbench-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/prompt-workbench-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -2920,14 +2920,14 @@ window.STORE = {
     "cn": "飲食·熱量·TDEE 與訓練記錄工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fitness-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/fitness-kit-ko-58-v3.webp",
-    "en": "assets/covers/fitness-kit-en-58-v3.webp",
-    "big_en": "assets/covers/fitness-kit-en-58-v3.webp",
-    "xjp": "assets/covers/fitness-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/fitness-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/fitness-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/fitness-kit-zh-58-v3.webp"
+    "kr": "assets/covers/fitness-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/fitness-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/fitness-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/fitness-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/fitness-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/fitness-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/fitness-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/fitness-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -3157,14 +3157,14 @@ window.STORE = {
     "cn": "智慧旅行行程·預算·AA 分帳與打包清單 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/travel-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/travel-kit-ko-58-v3.webp",
-    "en": "assets/covers/travel-kit-en-58-v3.webp",
-    "big_en": "assets/covers/travel-kit-en-58-v3.webp",
-    "xjp": "assets/covers/travel-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/travel-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/travel-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/travel-kit-zh-58-v3.webp"
+    "kr": "assets/covers/travel-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/travel-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/travel-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/travel-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/travel-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/travel-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/travel-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/travel-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -3379,14 +3379,14 @@ window.STORE = {
     "cn": "備考離線工具包——學習計劃·遺忘曲線複習·成績 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/study-exam-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/study-exam-kit-ko-58-v3.webp",
-    "en": "assets/covers/study-exam-kit-en-58-v3.webp",
-    "big_en": "assets/covers/study-exam-kit-en-58-v3.webp",
-    "xjp": "assets/covers/study-exam-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/study-exam-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/study-exam-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/study-exam-kit-zh-58-v3.webp"
+    "kr": "assets/covers/study-exam-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/study-exam-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/study-exam-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/study-exam-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/study-exam-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/study-exam-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/study-exam-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/study-exam-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -3616,14 +3616,14 @@ window.STORE = {
     "cn": "會議運營離線工具包——議程·紀要·行動項·會議成本 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/meeting-notes-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/meeting-notes-kit-ko-58-v3.webp",
-    "en": "assets/covers/meeting-notes-kit-en-58-v3.webp",
-    "big_en": "assets/covers/meeting-notes-kit-en-58-v3.webp",
-    "xjp": "assets/covers/meeting-notes-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/meeting-notes-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/meeting-notes-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/meeting-notes-kit-zh-58-v3.webp"
+    "kr": "assets/covers/meeting-notes-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/meeting-notes-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/meeting-notes-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/meeting-notes-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/meeting-notes-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/meeting-notes-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/meeting-notes-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/meeting-notes-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -3854,14 +3854,14 @@ window.STORE = {
     "cn": "活動策劃工具包——預算·賓客·時間表·供應商比價 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/wedding-event-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/wedding-event-kit-ko-58-v3.webp",
-    "en": "assets/covers/wedding-event-kit-en-58-v3.webp",
-    "big_en": "assets/covers/wedding-event-kit-en-58-v3.webp",
-    "xjp": "assets/covers/wedding-event-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/wedding-event-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/wedding-event-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/wedding-event-kit-zh-58-v3.webp"
+    "kr": "assets/covers/wedding-event-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/wedding-event-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/wedding-event-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/wedding-event-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/wedding-event-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/wedding-event-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/wedding-event-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/wedding-event-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -4090,14 +4090,14 @@ window.STORE = {
     "cn": "裝修·搬家管理工具包（離線 4 件） — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/home-reno-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/home-reno-kit-ko-58-v3.webp",
-    "en": "assets/covers/home-reno-kit-en-58-v3.webp",
-    "big_en": "assets/covers/home-reno-kit-en-58-v3.webp",
-    "xjp": "assets/covers/home-reno-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/home-reno-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/home-reno-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/home-reno-kit-zh-58-v3.webp"
+    "kr": "assets/covers/home-reno-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/home-reno-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/home-reno-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/home-reno-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/home-reno-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/home-reno-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/home-reno-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/home-reno-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -4331,14 +4331,14 @@ window.STORE = {
     "cn": "約 240 頁 (60 畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（306 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 勞動契約書 7 要素·2027 最低工資·週休津貼·年假·加成·四大保險 2027 費率·退職金 — 小團隊人事 · 薪資計算 · 考勤管理. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/small-team-hr-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/small-team-hr-kit-ko-58-v3.webp",
-    "en": "assets/covers/small-team-hr-kit-en-58-v3.webp",
-    "big_en": "assets/covers/small-team-hr-kit-en-58-v3.webp",
-    "xjp": "assets/covers/small-team-hr-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/small-team-hr-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp"
+    "kr": "assets/covers/small-team-hr-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/small-team-hr-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/small-team-hr-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/small-team-hr-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/small-team-hr-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/small-team-hr-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -4571,14 +4571,14 @@ window.STORE = {
     "cn": "部落格·郵件通訊·SEO 內容規劃工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/content-seo-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/content-seo-kit-ko-58-v3.webp",
-    "en": "assets/covers/content-seo-kit-en-58-v3.webp",
-    "big_en": "assets/covers/content-seo-kit-en-58-v3.webp",
-    "xjp": "assets/covers/content-seo-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/content-seo-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/content-seo-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/content-seo-kit-zh-58-v3.webp"
+    "kr": "assets/covers/content-seo-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/content-seo-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/content-seo-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/content-seo-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/content-seo-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/content-seo-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/content-seo-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/content-seo-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -4812,14 +4812,14 @@ window.STORE = {
     "cn": "影片·YouTube·播客製作工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/video-prod-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/video-prod-kit-ko-58-v3.webp",
-    "en": "assets/covers/video-prod-kit-en-58-v3.webp",
-    "big_en": "assets/covers/video-prod-kit-en-58-v3.webp",
-    "xjp": "assets/covers/video-prod-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/video-prod-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/video-prod-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/video-prod-kit-zh-58-v3.webp"
+    "kr": "assets/covers/video-prod-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/video-prod-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/video-prod-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/video-prod-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/video-prod-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/video-prod-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/video-prod-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/video-prod-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -5049,14 +5049,14 @@ window.STORE = {
     "cn": "課程·教練·工作坊運營工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/coaching-class-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/coaching-class-kit-ko-58-v3.webp",
-    "en": "assets/covers/coaching-class-kit-en-58-v3.webp",
-    "big_en": "assets/covers/coaching-class-kit-en-58-v3.webp",
-    "xjp": "assets/covers/coaching-class-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/coaching-class-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/coaching-class-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/coaching-class-kit-zh-58-v3.webp"
+    "kr": "assets/covers/coaching-class-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/coaching-class-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/coaching-class-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/coaching-class-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/coaching-class-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/coaching-class-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/coaching-class-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/coaching-class-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -5286,14 +5286,14 @@ window.STORE = {
     "cn": "合同·租賃·憑證核查工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/contract-check-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/contract-check-kit-ko-58-v3.webp",
-    "en": "assets/covers/contract-check-kit-en-58-v3.webp",
-    "big_en": "assets/covers/contract-check-kit-en-58-v3.webp",
-    "xjp": "assets/covers/contract-check-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/contract-check-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/contract-check-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/contract-check-kit-zh-58-v3.webp"
+    "kr": "assets/covers/contract-check-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/contract-check-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/contract-check-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/contract-check-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/contract-check-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/contract-check-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/contract-check-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/contract-check-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -5507,14 +5507,14 @@ window.STORE = {
     "cn": "約274頁 (60畫面) · 圖解 200 點 · 儲存型檢查表 61 盒（342 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 一人公司稅務·增值稅·預扣·經費結算工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/tax-prep-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/tax-prep-kit-ko-58-v3.webp",
-    "en": "assets/covers/tax-prep-kit-en-58-v3.webp",
-    "big_en": "assets/covers/tax-prep-kit-en-58-v3.webp",
-    "xjp": "assets/covers/tax-prep-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/tax-prep-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp"
+    "kr": "assets/covers/tax-prep-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/tax-prep-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/tax-prep-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/tax-prep-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/tax-prep-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/tax-prep-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -5744,14 +5744,14 @@ window.STORE = {
     "cn": "創業啟動成本·盈虧平衡·簡易帳簿工具包 — 4 件離線 HTML 工具，無需安裝與註冊，一次買斷。 — 離線計算工具 · 表格模板 · 效率工具. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/startup-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/startup-kit-ko-58-v3.webp",
-    "en": "assets/covers/startup-kit-en-58-v3.webp",
-    "big_en": "assets/covers/startup-kit-en-58-v3.webp",
-    "xjp": "assets/covers/startup-kit-ja-58-v3.webp",
-    "big_xjp": "assets/covers/startup-kit-ja-58-v3.webp",
-    "xcn": "assets/covers/startup-kit-zh-58-v3.webp",
-    "big_xcn": "assets/covers/startup-kit-zh-58-v3.webp"
+    "kr": "assets/covers/startup-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/startup-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/startup-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/startup-kit-en-58-v3.webp?v=20261224w9",
+    "xjp": "assets/covers/startup-kit-ja-58-v3.webp?v=20261224w9",
+    "big_xjp": "assets/covers/startup-kit-ja-58-v3.webp?v=20261224w9",
+    "xcn": "assets/covers/startup-kit-zh-58-v3.webp?v=20261224w9",
+    "big_xcn": "assets/covers/startup-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -5982,14 +5982,14 @@ window.STORE = {
     "cn": "不提高嗓門也能劃線的句子 — 場景話術25與三句法·12週訓練。正式教材級 60 畫面（共 62 畫面） · 圖解 236 點 · 儲存型檢查表 61 盒（355 項） · 計算·公式卡 46 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/calm-boundary-kr-card-v2.webp",
-    "big_kr": "assets/covers/calm-boundary-kr-v2.webp",
-    "en": "assets/covers/calm-boundary-en-card-v2.webp",
-    "big_en": "assets/covers/calm-boundary-en-v2.webp",
-    "jp": "assets/covers/calm-boundary-jp-card-v2.webp",
-    "big_jp": "assets/covers/calm-boundary-jp-v2.webp",
-    "cn": "assets/covers/calm-boundary-cn-card-v2.webp",
-    "big_cn": "assets/covers/calm-boundary-cn-v2.webp"
+    "kr": "assets/covers/calm-boundary-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/calm-boundary-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/calm-boundary-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/calm-boundary-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/calm-boundary-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/calm-boundary-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/calm-boundary-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/calm-boundary-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -6219,14 +6219,14 @@ window.STORE = {
     "cn": "自由職業者與一人公司的生存術 — 報價三欄、合同八條款、欠款四階段、事故應對五場景 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/contract-shield-kr-card-v2.webp",
-    "big_kr": "assets/covers/contract-shield-kr-v2.webp",
-    "en": "assets/covers/contract-shield-en-card-v2.webp",
-    "big_en": "assets/covers/contract-shield-en-v2.webp",
-    "jp": "assets/covers/contract-shield-jp-card-v2.webp",
-    "big_jp": "assets/covers/contract-shield-jp-v2.webp",
-    "cn": "assets/covers/contract-shield-cn-card-v2.webp",
-    "big_cn": "assets/covers/contract-shield-cn-v2.webp"
+    "kr": "assets/covers/contract-shield-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/contract-shield-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/contract-shield-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/contract-shield-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/contract-shield-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/contract-shield-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/contract-shield-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/contract-shield-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -6454,14 +6454,14 @@ window.STORE = {
     "cn": "做一次賣很多次的結構 — 產品設計·銷售結構·自動化·擴張的35個設計術。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/digital-asset-playbook-kr-card-v2.webp",
-    "big_kr": "assets/covers/digital-asset-playbook-kr-v2.webp",
-    "en": "assets/covers/digital-asset-playbook-en-card-v2.webp",
-    "big_en": "assets/covers/digital-asset-playbook-en-v2.webp",
-    "jp": "assets/covers/digital-asset-playbook-jp-card-v2.webp",
-    "big_jp": "assets/covers/digital-asset-playbook-jp-v2.webp",
-    "cn": "assets/covers/digital-asset-playbook-cn-card-v2.webp",
-    "big_cn": "assets/covers/digital-asset-playbook-cn-v2.webp"
+    "kr": "assets/covers/digital-asset-playbook-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/digital-asset-playbook-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/digital-asset-playbook-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/digital-asset-playbook-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/digital-asset-playbook-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/digital-asset-playbook-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/digital-asset-playbook-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/digital-asset-playbook-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -6691,14 +6691,14 @@ window.STORE = {
     "cn": "一句話決定幾百萬韓元的瞬間 — 要核對的檔案、該問的問題、可以直接照讀的句子60。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 61 盒（356 項） · 計算·公式卡 49 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/everyday-defense-kr-card-v2.webp",
-    "big_kr": "assets/covers/everyday-defense-kr-v2.webp",
-    "en": "assets/covers/everyday-defense-en-card-v2.webp",
-    "big_en": "assets/covers/everyday-defense-en-v2.webp",
-    "jp": "assets/covers/everyday-defense-jp-card-v2.webp",
-    "big_jp": "assets/covers/everyday-defense-jp-v2.webp",
-    "cn": "assets/covers/everyday-defense-cn-card-v2.webp",
-    "big_cn": "assets/covers/everyday-defense-cn-v2.webp"
+    "kr": "assets/covers/everyday-defense-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/everyday-defense-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/everyday-defense-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/everyday-defense-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/everyday-defense-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/everyday-defense-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/everyday-defense-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/everyday-defense-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -6929,14 +6929,14 @@ window.STORE = {
     "cn": "銷售額是錯覺，剩下的錢是計算 —— 給開業第一年老闆的數字防禦手冊21條。正式教材級 60 畫面（共 62 畫面） · 圖解 241 點 · 儲存型檢查表 60 盒（382 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/first-year-numbers-kr-card-v2.webp",
-    "big_kr": "assets/covers/first-year-numbers-kr-v2.webp",
-    "en": "assets/covers/first-year-numbers-en-card-v2.webp",
-    "big_en": "assets/covers/first-year-numbers-en-v2.webp",
-    "jp": "assets/covers/first-year-numbers-jp-card-v2.webp",
-    "big_jp": "assets/covers/first-year-numbers-jp-v2.webp",
-    "cn": "assets/covers/first-year-numbers-cn-card-v2.webp",
-    "big_cn": "assets/covers/first-year-numbers-cn-v2.webp"
+    "kr": "assets/covers/first-year-numbers-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/first-year-numbers-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/first-year-numbers-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/first-year-numbers-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/first-year-numbers-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/first-year-numbers-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/first-year-numbers-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/first-year-numbers-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -7166,14 +7166,14 @@ window.STORE = {
     "cn": "上班族與一人公司忽略的稅金·固定費用·訂閱實用省錢白皮書 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/money-leaks-kr-card-v2.webp",
-    "big_kr": "assets/covers/money-leaks-kr-v2.webp",
-    "en": "assets/covers/money-leaks-en-card-v2.webp",
-    "big_en": "assets/covers/money-leaks-en-v2.webp",
-    "jp": "assets/covers/money-leaks-jp-card-v2.webp",
-    "big_jp": "assets/covers/money-leaks-jp-v2.webp",
-    "cn": "assets/covers/money-leaks-cn-card-v2.webp",
-    "big_cn": "assets/covers/money-leaks-cn-v2.webp"
+    "kr": "assets/covers/money-leaks-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/money-leaks-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/money-leaks-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/money-leaks-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/money-leaks-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/money-leaks-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/money-leaks-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/money-leaks-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -7402,14 +7402,14 @@ window.STORE = {
     "cn": "請求、彙報、拒絕、提案、道歉、催款 — 今天就能照抄的聊天與郵件模板50。正式教材級 60 畫面（共 62 畫面） · 圖解 208 點 · 儲存型檢查表 62 盒（380 項） · 計算·公式卡 52 個 · 重點卡 86 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·句子 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/one-line-biz-kr-card-v2.webp",
-    "big_kr": "assets/covers/one-line-biz-kr-v2.webp",
-    "en": "assets/covers/one-line-biz-en-card-v2.webp",
-    "big_en": "assets/covers/one-line-biz-en-v2.webp",
-    "jp": "assets/covers/one-line-biz-jp-card-v2.webp",
-    "big_jp": "assets/covers/one-line-biz-jp-v2.webp",
-    "cn": "assets/covers/one-line-biz-cn-card-v2.webp",
-    "big_cn": "assets/covers/one-line-biz-cn-v2.webp"
+    "kr": "assets/covers/one-line-biz-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/one-line-biz-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/one-line-biz-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/one-line-biz-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/one-line-biz-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/one-line-biz-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/one-line-biz-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/one-line-biz-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -7641,14 +7641,14 @@ window.STORE = {
     "cn": "顛覆日常與商業局勢的實戰心理談判術25 — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/quiet-closer-kr-card-v2.webp",
-    "big_kr": "assets/covers/quiet-closer-kr-v2.webp",
-    "en": "assets/covers/quiet-closer-en-card-v2.webp",
-    "big_en": "assets/covers/quiet-closer-en-v2.webp",
-    "jp": "assets/covers/quiet-closer-jp-card-v2.webp",
-    "big_jp": "assets/covers/quiet-closer-jp-v2.webp",
-    "cn": "assets/covers/quiet-closer-cn-card-v2.webp",
-    "big_cn": "assets/covers/quiet-closer-cn-v2.webp"
+    "kr": "assets/covers/quiet-closer-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/quiet-closer-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/quiet-closer-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/quiet-closer-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/quiet-closer-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/quiet-closer-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/quiet-closer-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/quiet-closer-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -7876,14 +7876,14 @@ window.STORE = {
     "cn": "終結拖延的行為心理學24 — 不靠意志力，改造環境的實戰設計圖。正式教材級 60 畫面（共 62 畫面） · 圖解 265 點 · 儲存型檢查表 61 盒（365 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/two-hour-focus-kr-card-v2.webp",
-    "big_kr": "assets/covers/two-hour-focus-kr-v2.webp",
-    "en": "assets/covers/two-hour-focus-en-card-v2.webp",
-    "big_en": "assets/covers/two-hour-focus-en-v2.webp",
-    "jp": "assets/covers/two-hour-focus-jp-card-v2.webp",
-    "big_jp": "assets/covers/two-hour-focus-jp-v2.webp",
-    "cn": "assets/covers/two-hour-focus-cn-card-v2.webp",
-    "big_cn": "assets/covers/two-hour-focus-cn-v2.webp"
+    "kr": "assets/covers/two-hour-focus-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/two-hour-focus-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/two-hour-focus-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/two-hour-focus-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/two-hour-focus-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/two-hour-focus-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/two-hour-focus-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/two-hour-focus-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -8111,14 +8111,14 @@ window.STORE = {
     "cn": "把第一次變成常客，把常客變成介紹 — 小店與在地品牌的25個場景。正式教材級 60 畫面（共 62 畫面） · 圖解 204 點 · 儲存型檢查表 61 盒（370 項） · 計算·公式卡 42 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 商業書 · 談判技巧 · 電子書. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/zero-ad-regulars-kr-card-v2.webp",
-    "big_kr": "assets/covers/zero-ad-regulars-kr-v2.webp",
-    "en": "assets/covers/zero-ad-regulars-en-card-v2.webp",
-    "big_en": "assets/covers/zero-ad-regulars-en-v2.webp",
-    "jp": "assets/covers/zero-ad-regulars-jp-card-v2.webp",
-    "big_jp": "assets/covers/zero-ad-regulars-jp-v2.webp",
-    "cn": "assets/covers/zero-ad-regulars-cn-card-v2.webp",
-    "big_cn": "assets/covers/zero-ad-regulars-cn-v2.webp"
+    "kr": "assets/covers/zero-ad-regulars-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/zero-ad-regulars-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/zero-ad-regulars-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/zero-ad-regulars-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/zero-ad-regulars-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/zero-ad-regulars-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/zero-ad-regulars-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/zero-ad-regulars-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -8350,14 +8350,14 @@ window.STORE = {
     "cn": "守住帳戶的技術分析 32 — 股票 入門 · K線 怎麼看 · 成交量. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/stock-chart-starter-kr-card-v2.webp",
-    "big_kr": "assets/covers/stock-chart-starter-kr-v2.webp",
-    "en": "assets/covers/stock-chart-starter-en-card-v2.webp",
-    "big_en": "assets/covers/stock-chart-starter-en-v2.webp",
-    "jp": "assets/covers/stock-chart-starter-jp-card-v2.webp",
-    "big_jp": "assets/covers/stock-chart-starter-jp-v2.webp",
-    "cn": "assets/covers/stock-chart-starter-cn-card-v2.webp",
-    "big_cn": "assets/covers/stock-chart-starter-cn-v2.webp"
+    "kr": "assets/covers/stock-chart-starter-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/stock-chart-starter-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/stock-chart-starter-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/stock-chart-starter-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/stock-chart-starter-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/stock-chart-starter-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/stock-chart-starter-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/stock-chart-starter-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -8597,14 +8597,14 @@ window.STORE = {
     "cn": "從糖尿病前期到治療中的人，以餐桌、運動、睡眠、藥物四大支柱改變血糖數字的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 222 點 · 儲存型檢查表 56 盒（333 項） · 計算·公式卡 39 個 · 重點卡 54 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血糖 · 糖尿病前期 · 餐後血糖. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-diabetes-kr-card-v2.webp",
-    "big_kr": "assets/covers/health-diabetes-kr-v2.webp",
-    "en": "assets/covers/health-diabetes-en-card-v2.webp",
-    "big_en": "assets/covers/health-diabetes-en-v2.webp",
-    "jp": "assets/covers/health-diabetes-jp-card-v2.webp",
-    "big_jp": "assets/covers/health-diabetes-jp-v2.webp",
-    "cn": "assets/covers/health-diabetes-cn-card-v2.webp",
-    "big_cn": "assets/covers/health-diabetes-cn-v2.webp"
+    "kr": "assets/covers/health-diabetes-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/health-diabetes-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/health-diabetes-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/health-diabetes-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/health-diabetes-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/health-diabetes-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/health-diabetes-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/health-diabetes-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -8843,14 +8843,14 @@ window.STORE = {
     "cn": "改變一天的鈉、睡眠、呼吸與測量，把血壓的基準線降下來的 24 小時設計。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 61 盒（364 項） · 計算·公式卡 55 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰計算 20 題 · 最終檢查 OX 40 題 · 實戰句型 50 選 — 血壓 · 高血壓 · 減鹽. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-hypertension-kr-card-v2.webp",
-    "big_kr": "assets/covers/health-hypertension-kr-v2.webp",
-    "en": "assets/covers/health-hypertension-en-card-v2.webp",
-    "big_en": "assets/covers/health-hypertension-en-v2.webp",
-    "jp": "assets/covers/health-hypertension-jp-card-v2.webp",
-    "big_jp": "assets/covers/health-hypertension-jp-v2.webp",
-    "cn": "assets/covers/health-hypertension-cn-card-v2.webp",
-    "big_cn": "assets/covers/health-hypertension-cn-v2.webp"
+    "kr": "assets/covers/health-hypertension-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/health-hypertension-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/health-hypertension-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/health-hypertension-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/health-hypertension-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/health-hypertension-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/health-hypertension-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/health-hypertension-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -9088,14 +9088,14 @@ window.STORE = {
     "cn": "用購物車與烹調油、檢查數值與12周流程改變血脂的 60 畫面設計。正式教材級 60 畫面（共 62 畫面） · 圖解 226 點 · 儲存型檢查表 60 盒（361 項） · 計算·公式卡 45 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 低密度脂蛋白 · 甘油三酯 · 膽固醇. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-hyperlipidemia-kr-card-v2.webp",
-    "big_kr": "assets/covers/health-hyperlipidemia-kr-v2.webp",
-    "en": "assets/covers/health-hyperlipidemia-en-card-v2.webp",
-    "big_en": "assets/covers/health-hyperlipidemia-en-v2.webp",
-    "jp": "assets/covers/health-hyperlipidemia-jp-card-v2.webp",
-    "big_jp": "assets/covers/health-hyperlipidemia-jp-v2.webp",
-    "cn": "assets/covers/health-hyperlipidemia-cn-card-v2.webp",
-    "big_cn": "assets/covers/health-hyperlipidemia-cn-v2.webp"
+    "kr": "assets/covers/health-hyperlipidemia-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/health-hyperlipidemia-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/health-hyperlipidemia-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/health-hyperlipidemia-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/health-hyperlipidemia-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/health-hyperlipidemia-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/health-hyperlipidemia-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/health-hyperlipidemia-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -9334,14 +9334,14 @@ window.STORE = {
     "cn": "肌肉、血糖、睡眠、炎症，每三週加一樣，12周做出四樣的低速度老化實踐書。正式教材級 60 畫面（共 62 畫面） · 圖解 235 點 · 儲存型檢查表 55 盒（332 項） · 計算·公式卡 46 個 · 重點卡 56 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 抗衰老 · 肌力 · 睡眠質量. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/health-aging-kr-card-v2.webp",
-    "big_kr": "assets/covers/health-aging-kr-v2.webp",
-    "en": "assets/covers/health-aging-en-card-v2.webp",
-    "big_en": "assets/covers/health-aging-en-v2.webp",
-    "jp": "assets/covers/health-aging-jp-card-v2.webp",
-    "big_jp": "assets/covers/health-aging-jp-v2.webp",
-    "cn": "assets/covers/health-aging-cn-card-v2.webp",
-    "big_cn": "assets/covers/health-aging-cn-v2.webp"
+    "kr": "assets/covers/health-aging-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/health-aging-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/health-aging-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/health-aging-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/health-aging-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/health-aging-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/health-aging-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/health-aging-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -9576,14 +9576,14 @@ window.STORE = {
     "cn": "水10：骨1、醬油1：水3：糖0.5、泡菜鹹度2.5% — 用25個數字定住韓國料理的味道。正式教材級 60 畫面（共 62 畫面） · 圖解 221 點 · 儲存型檢查表 61 盒（358 項） · 計算·公式卡 47 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 黃金公式·數字 60 選 · 附錄 A~G — 韓國料理 · 食譜 · 黃金比例. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-korean-kr-card-v2.webp",
-    "big_kr": "assets/covers/food-korean-kr-v2.webp",
-    "en": "assets/covers/food-korean-en-card-v2.webp",
-    "big_en": "assets/covers/food-korean-en-v2.webp",
-    "jp": "assets/covers/food-korean-jp-card-v2.webp",
-    "big_jp": "assets/covers/food-korean-jp-v2.webp",
-    "cn": "assets/covers/food-korean-cn-card-v2.webp",
-    "big_cn": "assets/covers/food-korean-cn-v2.webp"
+    "kr": "assets/covers/food-korean-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/food-korean-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/food-korean-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/food-korean-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/food-korean-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/food-korean-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/food-korean-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/food-korean-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -9818,14 +9818,14 @@ window.STORE = {
     "cn": "約300頁 (60畫面) · 圖解 237 點 · 儲存型檢查表 60 盒（333 項） · 計算·公式卡 45 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 鍋200℃、油炸175℃、水澱粉分兩次 — 用家用火力的七分之一做出飯店味道的22條規則 — 中餐 · 食譜 · 爆炒. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-chinese-kr-card-v2.webp",
-    "big_kr": "assets/covers/food-chinese-kr-v2.webp",
-    "en": "assets/covers/food-chinese-en-card-v2.webp",
-    "big_en": "assets/covers/food-chinese-en-v2.webp",
-    "jp": "assets/covers/food-chinese-jp-card-v2.webp",
-    "big_jp": "assets/covers/food-chinese-jp-v2.webp",
-    "cn": "assets/covers/food-chinese-cn-card-v2.webp",
-    "big_cn": "assets/covers/food-chinese-cn-v2.webp"
+    "kr": "assets/covers/food-chinese-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/food-chinese-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/food-chinese-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/food-chinese-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/food-chinese-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/food-chinese-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/food-chinese-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/food-chinese-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -10055,14 +10055,14 @@ window.STORE = {
     "cn": "約114頁 (60畫面) · 圖解 239 點 · 儲存型檢查表 61 盒（302 項） · 計算·公式卡 32 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 熱、乳化、濃度 — 中心54℃、鹽1%、油麵醬1：1。用24章講清西餐的三條原理 — 義大利麵 · 牛排 · 醬汁. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-western-kr-card-v2.webp",
-    "big_kr": "assets/covers/food-western-kr-v2.webp",
-    "en": "assets/covers/food-western-en-card-v2.webp",
-    "big_en": "assets/covers/food-western-en-v2.webp",
-    "jp": "assets/covers/food-western-jp-card-v2.webp",
-    "big_jp": "assets/covers/food-western-jp-v2.webp",
-    "cn": "assets/covers/food-western-cn-card-v2.webp",
-    "big_cn": "assets/covers/food-western-cn-v2.webp"
+    "kr": "assets/covers/food-western-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/food-western-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/food-western-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/food-western-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/food-western-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/food-western-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/food-western-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/food-western-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -10302,14 +10302,14 @@ window.STORE = {
     "cn": "高湯1升配醬油15毫升、魚露1：青檸1、洋蔥二十分鐘、莎莎250℃ — 五國餐桌的25個數字 — 世界美食 · 食譜 · 泰國菜. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/food-world-kr-card-v2.webp",
-    "big_kr": "assets/covers/food-world-kr-v2.webp",
-    "en": "assets/covers/food-world-en-card-v2.webp",
-    "big_en": "assets/covers/food-world-en-v2.webp",
-    "jp": "assets/covers/food-world-jp-card-v2.webp",
-    "big_jp": "assets/covers/food-world-jp-v2.webp",
-    "cn": "assets/covers/food-world-cn-card-v2.webp",
-    "big_cn": "assets/covers/food-world-cn-v2.webp"
+    "kr": "assets/covers/food-world-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/food-world-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/food-world-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/food-world-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/food-world-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/food-world-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/food-world-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/food-world-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -10551,14 +10551,14 @@ window.STORE = {
     "cn": "5 個角色配音 · 9 個場景 · 14 頁可列印繪本 — 三隻小豬 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-three-little-pigs-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-three-little-pigs-kr-v2.webp",
-    "en": "assets/covers/fairy-three-little-pigs-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-three-little-pigs-en-v2.webp",
-    "jp": "assets/covers/fairy-three-little-pigs-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-three-little-pigs-jp-v2.webp",
-    "cn": "assets/covers/fairy-three-little-pigs-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-three-little-pigs-cn-v2.webp"
+    "kr": "assets/covers/fairy-three-little-pigs-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-three-little-pigs-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-three-little-pigs-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-three-little-pigs-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-three-little-pigs-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-three-little-pigs-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-three-little-pigs-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-three-little-pigs-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -10801,14 +10801,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 小紅帽 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-red-riding-hood-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-red-riding-hood-kr-v2.webp",
-    "en": "assets/covers/fairy-red-riding-hood-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-red-riding-hood-en-v2.webp",
-    "jp": "assets/covers/fairy-red-riding-hood-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-red-riding-hood-jp-v2.webp",
-    "cn": "assets/covers/fairy-red-riding-hood-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-red-riding-hood-cn-v2.webp"
+    "kr": "assets/covers/fairy-red-riding-hood-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-red-riding-hood-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-red-riding-hood-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-red-riding-hood-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-red-riding-hood-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-red-riding-hood-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-red-riding-hood-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-red-riding-hood-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -11051,14 +11051,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 漢賽爾與格萊特 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-hansel-gretel-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-hansel-gretel-kr-v2.webp",
-    "en": "assets/covers/fairy-hansel-gretel-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-hansel-gretel-en-v2.webp",
-    "jp": "assets/covers/fairy-hansel-gretel-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-hansel-gretel-jp-v2.webp",
-    "cn": "assets/covers/fairy-hansel-gretel-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-hansel-gretel-cn-v2.webp"
+    "kr": "assets/covers/fairy-hansel-gretel-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-hansel-gretel-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-hansel-gretel-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-hansel-gretel-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-hansel-gretel-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-hansel-gretel-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-hansel-gretel-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-hansel-gretel-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -11294,14 +11294,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 醜小鴨 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-ugly-duckling-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-ugly-duckling-kr-v2.webp",
-    "en": "assets/covers/fairy-ugly-duckling-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-ugly-duckling-en-v2.webp",
-    "jp": "assets/covers/fairy-ugly-duckling-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-ugly-duckling-jp-v2.webp",
-    "cn": "assets/covers/fairy-ugly-duckling-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-ugly-duckling-cn-v2.webp"
+    "kr": "assets/covers/fairy-ugly-duckling-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-ugly-duckling-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-ugly-duckling-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-ugly-duckling-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-ugly-duckling-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-ugly-duckling-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-ugly-duckling-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-ugly-duckling-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -11537,14 +11537,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 穿靴子的貓 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-puss-in-boots-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-puss-in-boots-kr-v2.webp",
-    "en": "assets/covers/fairy-puss-in-boots-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-puss-in-boots-en-v2.webp",
-    "jp": "assets/covers/fairy-puss-in-boots-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-puss-in-boots-jp-v2.webp",
-    "cn": "assets/covers/fairy-puss-in-boots-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-puss-in-boots-cn-v2.webp"
+    "kr": "assets/covers/fairy-puss-in-boots-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-puss-in-boots-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-puss-in-boots-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-puss-in-boots-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-puss-in-boots-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-puss-in-boots-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-puss-in-boots-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-puss-in-boots-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -11780,14 +11780,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 12 個場景 · 18 頁可列印繪本 — 不來梅的音樂家 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-bremen-musicians-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-bremen-musicians-kr-v2.webp",
-    "en": "assets/covers/fairy-bremen-musicians-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-bremen-musicians-en-v2.webp",
-    "jp": "assets/covers/fairy-bremen-musicians-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-bremen-musicians-jp-v2.webp",
-    "cn": "assets/covers/fairy-bremen-musicians-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-bremen-musicians-cn-v2.webp"
+    "kr": "assets/covers/fairy-bremen-musicians-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-bremen-musicians-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-bremen-musicians-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-bremen-musicians-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-bremen-musicians-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-bremen-musicians-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-bremen-musicians-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-bremen-musicians-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -12023,14 +12023,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 皇帝的新裝 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-emperors-new-clothes-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-emperors-new-clothes-kr-v2.webp",
-    "en": "assets/covers/fairy-emperors-new-clothes-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-emperors-new-clothes-en-v2.webp",
-    "jp": "assets/covers/fairy-emperors-new-clothes-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-emperors-new-clothes-jp-v2.webp",
-    "cn": "assets/covers/fairy-emperors-new-clothes-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-emperors-new-clothes-cn-v2.webp"
+    "kr": "assets/covers/fairy-emperors-new-clothes-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-emperors-new-clothes-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-emperors-new-clothes-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-emperors-new-clothes-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-emperors-new-clothes-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-emperors-new-clothes-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-emperors-new-clothes-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-emperors-new-clothes-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -12266,14 +12266,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 白雪公主 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-snow-white-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-snow-white-kr-v2.webp",
-    "en": "assets/covers/fairy-snow-white-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-snow-white-en-v2.webp",
-    "jp": "assets/covers/fairy-snow-white-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-snow-white-jp-v2.webp",
-    "cn": "assets/covers/fairy-snow-white-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-snow-white-cn-v2.webp"
+    "kr": "assets/covers/fairy-snow-white-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-snow-white-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-snow-white-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-snow-white-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-snow-white-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-snow-white-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-snow-white-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-snow-white-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -12509,14 +12509,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 — 灰姑娘 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-cinderella-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-cinderella-kr-v2.webp",
-    "en": "assets/covers/fairy-cinderella-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-cinderella-en-v2.webp",
-    "jp": "assets/covers/fairy-cinderella-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-cinderella-jp-v2.webp",
-    "cn": "assets/covers/fairy-cinderella-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-cinderella-cn-v2.webp"
+    "kr": "assets/covers/fairy-cinderella-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-cinderella-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-cinderella-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-cinderella-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-cinderella-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-cinderella-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-cinderella-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-cinderella-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -12752,14 +12752,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 14 個場景 · 20 頁可列印繪本 — 傑克與豆莖 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-v2.webp",
-    "en": "assets/covers/fairy-jack-and-the-beanstalk-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-jack-and-the-beanstalk-en-v2.webp",
-    "jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-v2.webp",
-    "cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-v2.webp"
+    "kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-jack-and-the-beanstalk-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-jack-and-the-beanstalk-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-jack-and-the-beanstalk-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-jack-and-the-beanstalk-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-jack-and-the-beanstalk-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -12994,14 +12994,14 @@ window.STORE = {
     "cn": "6 個角色配音 · 13 個場景 · 19 頁可列印繪本 — 拇指姑娘 童話 有聲書 · 有聲書 · 睡前故事. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/fairy-thumbelina-kr-card-v2.webp",
-    "big_kr": "assets/covers/fairy-thumbelina-kr-v2.webp",
-    "en": "assets/covers/fairy-thumbelina-en-card-v2.webp",
-    "big_en": "assets/covers/fairy-thumbelina-en-v2.webp",
-    "jp": "assets/covers/fairy-thumbelina-jp-card-v2.webp",
-    "big_jp": "assets/covers/fairy-thumbelina-jp-v2.webp",
-    "cn": "assets/covers/fairy-thumbelina-cn-card-v2.webp",
-    "big_cn": "assets/covers/fairy-thumbelina-cn-v2.webp"
+    "kr": "assets/covers/fairy-thumbelina-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/fairy-thumbelina-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/fairy-thumbelina-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/fairy-thumbelina-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/fairy-thumbelina-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/fairy-thumbelina-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/fairy-thumbelina-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/fairy-thumbelina-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -13262,14 +13262,14 @@ window.STORE = {
     "cn": "約 340 頁 (60 畫面) · 圖表·圖解 215 張 · 儲存型檢核表 69 盒（399 項） · 計算·公式卡 39 張 · 重點卡 61 張 · 完整目錄 60 連結 · 8 場景 40 句·40 個詞·錄音 80 條（四語） · 文法 6 章·羅馬字 12 規則·旅行擴充 72 句 — 四語會話 · 旅行常用句 · 有聲. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/lang-daily-conversations-kr-card-v2.webp",
-    "big_kr": "assets/covers/lang-daily-conversations-kr-v2.webp",
-    "en": "assets/covers/lang-daily-conversations-en-card-v2.webp",
-    "big_en": "assets/covers/lang-daily-conversations-en-v2.webp",
-    "jp": "assets/covers/lang-daily-conversations-jp-card-v2.webp",
-    "big_jp": "assets/covers/lang-daily-conversations-jp-v2.webp",
-    "cn": "assets/covers/lang-daily-conversations-cn-card-v2.webp",
-    "big_cn": "assets/covers/lang-daily-conversations-cn-v2.webp"
+    "kr": "assets/covers/lang-daily-conversations-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/lang-daily-conversations-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/lang-daily-conversations-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/lang-daily-conversations-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/lang-daily-conversations-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/lang-daily-conversations-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/lang-daily-conversations-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/lang-daily-conversations-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -13492,14 +13492,14 @@ window.STORE = {
     "cn": "約130頁 (60畫面) · 圖解 208 點 · 儲存型檢查表 63 盒（396 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是提示詞，而是能走完的流程——完成、材料、角色、檢查四原則與12個實戰 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/ai-workflow-kr-card-v2.webp",
-    "big_kr": "assets/covers/ai-workflow-kr-v2.webp",
-    "en": "assets/covers/ai-workflow-en-card-v2.webp",
-    "big_en": "assets/covers/ai-workflow-en-v2.webp",
-    "jp": "assets/covers/ai-workflow-jp-card-v2.webp",
-    "big_jp": "assets/covers/ai-workflow-jp-v2.webp",
-    "cn": "assets/covers/ai-workflow-cn-card-v2.webp",
-    "big_cn": "assets/covers/ai-workflow-cn-v2.webp"
+    "kr": "assets/covers/ai-workflow-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/ai-workflow-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/ai-workflow-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/ai-workflow-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/ai-workflow-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/ai-workflow-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/ai-workflow-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/ai-workflow-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -13725,14 +13725,14 @@ window.STORE = {
     "cn": "一天三次五分鐘——切斷久坐的12個裝置與四周複測 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/neck-back-reset-kr-card-v2.webp",
-    "big_kr": "assets/covers/neck-back-reset-kr-v2.webp",
-    "en": "assets/covers/neck-back-reset-en-card-v2.webp",
-    "big_en": "assets/covers/neck-back-reset-en-v2.webp",
-    "jp": "assets/covers/neck-back-reset-jp-card-v2.webp",
-    "big_jp": "assets/covers/neck-back-reset-jp-v2.webp",
-    "cn": "assets/covers/neck-back-reset-cn-card-v2.webp",
-    "big_cn": "assets/covers/neck-back-reset-cn-v2.webp"
+    "kr": "assets/covers/neck-back-reset-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/neck-back-reset-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/neck-back-reset-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/neck-back-reset-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/neck-back-reset-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/neck-back-reset-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/neck-back-reset-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/neck-back-reset-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -13958,14 +13958,14 @@ window.STORE = {
     "cn": "不靠監督，靠環境——10~15歲每天20分鐘的裝置與12周學期設計 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/study-habit-kids-kr-card-v2.webp",
-    "big_kr": "assets/covers/study-habit-kids-kr-v2.webp",
-    "en": "assets/covers/study-habit-kids-en-card-v2.webp",
-    "big_en": "assets/covers/study-habit-kids-en-v2.webp",
-    "jp": "assets/covers/study-habit-kids-jp-card-v2.webp",
-    "big_jp": "assets/covers/study-habit-kids-jp-v2.webp",
-    "cn": "assets/covers/study-habit-kids-cn-card-v2.webp",
-    "big_cn": "assets/covers/study-habit-kids-cn-v2.webp"
+    "kr": "assets/covers/study-habit-kids-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/study-habit-kids-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/study-habit-kids-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/study-habit-kids-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/study-habit-kids-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/study-habit-kids-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/study-habit-kids-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/study-habit-kids-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -14190,14 +14190,14 @@ window.STORE = {
     "cn": "既不是重新就業也不是創業的第三條路 — 職業資產、現金流、90天實驗與資產配置12章 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/career-40-reset-kr-card-v2.webp",
-    "big_kr": "assets/covers/career-40-reset-kr-v2.webp",
-    "en": "assets/covers/career-40-reset-en-card-v2.webp",
-    "big_en": "assets/covers/career-40-reset-en-v2.webp",
-    "jp": "assets/covers/career-40-reset-jp-card-v2.webp",
-    "big_jp": "assets/covers/career-40-reset-jp-v2.webp",
-    "cn": "assets/covers/career-40-reset-cn-card-v2.webp",
-    "big_cn": "assets/covers/career-40-reset-cn-v2.webp"
+    "kr": "assets/covers/career-40-reset-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/career-40-reset-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/career-40-reset-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/career-40-reset-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/career-40-reset-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/career-40-reset-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/career-40-reset-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/career-40-reset-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -14422,14 +14422,14 @@ window.STORE = {
     "cn": "約242頁 (60畫面) · 圖解 238 點 · 儲存型檢查表 61 盒（344 項） · 計算·公式卡 48 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 睡眠不是意志，而是順序 — 晚間20分鐘六步與14天睡眠重置 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/deep-sleep-routine-kr-card-v2.webp",
-    "big_kr": "assets/covers/deep-sleep-routine-kr-v2.webp",
-    "en": "assets/covers/deep-sleep-routine-en-card-v2.webp",
-    "big_en": "assets/covers/deep-sleep-routine-en-v2.webp",
-    "jp": "assets/covers/deep-sleep-routine-jp-card-v2.webp",
-    "big_jp": "assets/covers/deep-sleep-routine-jp-v2.webp",
-    "cn": "assets/covers/deep-sleep-routine-cn-card-v2.webp",
-    "big_cn": "assets/covers/deep-sleep-routine-cn-v2.webp"
+    "kr": "assets/covers/deep-sleep-routine-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/deep-sleep-routine-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/deep-sleep-routine-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/deep-sleep-routine-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/deep-sleep-routine-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/deep-sleep-routine-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/deep-sleep-routine-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/deep-sleep-routine-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -14677,14 +14677,14 @@ window.STORE = {
     "cn": "約 226 頁 (60 畫面) · 圖表·圖解 211 張 · 儲存型檢核表 61 盒（306 項） · 計算·公式卡 45 張 · 重點卡 61 張 · 完整目錄 60 連結 · 改變便秘、腹脹和午後睏倦的一盤順序與 21 天記錄 — 腸道健康 · 便秘改善 · 腹脹. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gut-health-reset-kr-card-v2.webp",
-    "big_kr": "assets/covers/gut-health-reset-kr-v2.webp",
-    "en": "assets/covers/gut-health-reset-en-card-v2.webp",
-    "big_en": "assets/covers/gut-health-reset-en-v2.webp",
-    "jp": "assets/covers/gut-health-reset-jp-card-v2.webp",
-    "big_jp": "assets/covers/gut-health-reset-jp-v2.webp",
-    "cn": "assets/covers/gut-health-reset-cn-card-v2.webp",
-    "big_cn": "assets/covers/gut-health-reset-cn-v2.webp"
+    "kr": "assets/covers/gut-health-reset-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/gut-health-reset-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/gut-health-reset-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/gut-health-reset-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/gut-health-reset-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/gut-health-reset-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/gut-health-reset-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/gut-health-reset-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -14908,14 +14908,14 @@ window.STORE = {
     "cn": "一個人拍、一個人發，用30條日曆把播放變成諮詢的三階段變現 — 新書 · AI 工作流 · 習慣養成. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/shortform-ops-kr-card-v2.webp",
-    "big_kr": "assets/covers/shortform-ops-kr-v2.webp",
-    "en": "assets/covers/shortform-ops-en-card-v2.webp",
-    "big_en": "assets/covers/shortform-ops-en-v2.webp",
-    "jp": "assets/covers/shortform-ops-jp-card-v2.webp",
-    "big_jp": "assets/covers/shortform-ops-jp-v2.webp",
-    "cn": "assets/covers/shortform-ops-cn-card-v2.webp",
-    "big_cn": "assets/covers/shortform-ops-cn-v2.webp"
+    "kr": "assets/covers/shortform-ops-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/shortform-ops-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/shortform-ops-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/shortform-ops-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/shortform-ops-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/shortform-ops-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/shortform-ops-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/shortform-ops-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -15149,14 +15149,14 @@ window.STORE = {
     "cn": "靠順序不靠文筆——從選題到第一筆訂單，每天90分鐘 — AI寫作兼職 · ChatGPT賺錢 · 公眾號變現. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/ai-writing-income-kr-card-v2.webp",
-    "big_kr": "assets/covers/ai-writing-income-kr-v2.webp",
-    "en": "assets/covers/ai-writing-income-en-card-v2.webp",
-    "big_en": "assets/covers/ai-writing-income-en-v2.webp",
-    "jp": "assets/covers/ai-writing-income-jp-card-v2.webp",
-    "big_jp": "assets/covers/ai-writing-income-jp-v2.webp",
-    "cn": "assets/covers/ai-writing-income-cn-card-v2.webp",
-    "big_cn": "assets/covers/ai-writing-income-cn-v2.webp"
+    "kr": "assets/covers/ai-writing-income-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/ai-writing-income-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/ai-writing-income-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/ai-writing-income-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/ai-writing-income-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/ai-writing-income-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/ai-writing-income-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/ai-writing-income-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -15390,14 +15390,14 @@ window.STORE = {
     "cn": "半天的月報壓縮到三分鐘——可直接套用的30個函式與自動化流程。正式教材級 60 畫面（共 62 畫面） · 圖解 213 點 · 儲存型檢查表 61 盒（357 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — Excel函式大全 · 表格自動化 · VLOOKUP用法. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sheet-automation-30-kr-card-v2.webp",
-    "big_kr": "assets/covers/sheet-automation-30-kr-v2.webp",
-    "en": "assets/covers/sheet-automation-30-en-card-v2.webp",
-    "big_en": "assets/covers/sheet-automation-30-en-v2.webp",
-    "jp": "assets/covers/sheet-automation-30-jp-card-v2.webp",
-    "big_jp": "assets/covers/sheet-automation-30-jp-v2.webp",
-    "cn": "assets/covers/sheet-automation-30-cn-card-v2.webp",
-    "big_cn": "assets/covers/sheet-automation-30-cn-v2.webp"
+    "kr": "assets/covers/sheet-automation-30-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/sheet-automation-30-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/sheet-automation-30-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/sheet-automation-30-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/sheet-automation-30-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/sheet-automation-30-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/sheet-automation-30-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/sheet-automation-30-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -15660,14 +15660,14 @@ window.STORE = {
     "cn": "約 226 頁 (60 畫面) · 圖表·圖解 209 張 · 儲存型檢核表 62 盒（366 項） · 計算·公式卡 44 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不用相機和影棚——光、構圖、色彩、剪輯、釋出，25個方法 — 手機拍照技巧 · 短影片剪輯 · 修圖app. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/phone-photo-reels-kr-card-v2.webp",
-    "big_kr": "assets/covers/phone-photo-reels-kr-v2.webp",
-    "en": "assets/covers/phone-photo-reels-en-card-v2.webp",
-    "big_en": "assets/covers/phone-photo-reels-en-v2.webp",
-    "jp": "assets/covers/phone-photo-reels-jp-card-v2.webp",
-    "big_jp": "assets/covers/phone-photo-reels-jp-v2.webp",
-    "cn": "assets/covers/phone-photo-reels-cn-card-v2.webp",
-    "big_cn": "assets/covers/phone-photo-reels-cn-v2.webp"
+    "kr": "assets/covers/phone-photo-reels-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/phone-photo-reels-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/phone-photo-reels-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/phone-photo-reels-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/phone-photo-reels-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/phone-photo-reels-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/phone-photo-reels-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/phone-photo-reels-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -15903,14 +15903,14 @@ window.STORE = {
     "cn": "每個數字什麼意思、正常範圍到哪、哪種情況這周就該去醫院。正式教材級 60 畫面（共 62 畫面） · 圖解 229 點 · 儲存型檢查表 60 盒（350 項） · 計算·公式卡 51 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 血常規指標解讀 · 體檢報告怎麼看 · 膽固醇正常值. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/blood-test-decoder-kr-card-v2.webp",
-    "big_kr": "assets/covers/blood-test-decoder-kr-v2.webp",
-    "en": "assets/covers/blood-test-decoder-en-card-v2.webp",
-    "big_en": "assets/covers/blood-test-decoder-en-v2.webp",
-    "jp": "assets/covers/blood-test-decoder-jp-card-v2.webp",
-    "big_jp": "assets/covers/blood-test-decoder-jp-v2.webp",
-    "cn": "assets/covers/blood-test-decoder-cn-card-v2.webp",
-    "big_cn": "assets/covers/blood-test-decoder-cn-v2.webp"
+    "kr": "assets/covers/blood-test-decoder-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/blood-test-decoder-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/blood-test-decoder-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/blood-test-decoder-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/blood-test-decoder-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/blood-test-decoder-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/blood-test-decoder-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/blood-test-decoder-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -16145,14 +16145,14 @@ window.STORE = {
     "cn": "睡再多也緩不過來 —— 21天，每天改一個恢復順序 — 慢性疲勞恢復 · 職業倦怠 · 早上起不來. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/burnout-reset-21-kr-card-v2.webp",
-    "big_kr": "assets/covers/burnout-reset-21-kr-v2.webp",
-    "en": "assets/covers/burnout-reset-21-en-card-v2.webp",
-    "big_en": "assets/covers/burnout-reset-21-en-v2.webp",
-    "jp": "assets/covers/burnout-reset-21-jp-card-v2.webp",
-    "big_jp": "assets/covers/burnout-reset-21-jp-v2.webp",
-    "cn": "assets/covers/burnout-reset-21-cn-card-v2.webp",
-    "big_cn": "assets/covers/burnout-reset-21-cn-v2.webp"
+    "kr": "assets/covers/burnout-reset-21-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/burnout-reset-21-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/burnout-reset-21-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/burnout-reset-21-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/burnout-reset-21-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/burnout-reset-21-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/burnout-reset-21-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/burnout-reset-21-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -16388,14 +16388,14 @@ window.STORE = {
     "cn": "週日90分鐘，換來工作日晚飯15分鐘 —— 從採購、備菜到裝盒全流程，30套照做 — 備餐食譜 · 一人食 · 上班族晚餐. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/meal-prep-15-kr-card-v2.webp",
-    "big_kr": "assets/covers/meal-prep-15-kr-v2.webp",
-    "en": "assets/covers/meal-prep-15-en-card-v2.webp",
-    "big_en": "assets/covers/meal-prep-15-en-v2.webp",
-    "jp": "assets/covers/meal-prep-15-jp-card-v2.webp",
-    "big_jp": "assets/covers/meal-prep-15-jp-v2.webp",
-    "cn": "assets/covers/meal-prep-15-cn-card-v2.webp",
-    "big_cn": "assets/covers/meal-prep-15-cn-v2.webp"
+    "kr": "assets/covers/meal-prep-15-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/meal-prep-15-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/meal-prep-15-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/meal-prep-15-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/meal-prep-15-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/meal-prep-15-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/meal-prep-15-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/meal-prep-15-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -16631,14 +16631,14 @@ window.STORE = {
     "cn": "約310頁 (60畫面) · 圖解 201 點 · 儲存型檢查表 59 盒（343 項） · 計算·公式卡 33 個 · 重點卡 59 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 為什麼每次都乾裂掉渣？把溫度、水分、攪拌順序講清楚的25個配方 — 家庭烘焙 · 餅乾配方 · 烘焙失敗原因. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/home-baking-25-kr-card-v2.webp",
-    "big_kr": "assets/covers/home-baking-25-kr-v2.webp",
-    "en": "assets/covers/home-baking-25-en-card-v2.webp",
-    "big_en": "assets/covers/home-baking-25-en-v2.webp",
-    "jp": "assets/covers/home-baking-25-jp-card-v2.webp",
-    "big_jp": "assets/covers/home-baking-25-jp-v2.webp",
-    "cn": "assets/covers/home-baking-25-cn-card-v2.webp",
-    "big_cn": "assets/covers/home-baking-25-cn-v2.webp"
+    "kr": "assets/covers/home-baking-25-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/home-baking-25-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/home-baking-25-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/home-baking-25-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/home-baking-25-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/home-baking-25-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/home-baking-25-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/home-baking-25-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -16873,14 +16873,14 @@ window.STORE = {
     "cn": "約132頁 (60畫面) · 圖解 283 點 · 儲存型檢查表 61 盒（348 項） · 計算·公式卡 31 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 同一句話換個順序就不再是爭吵 —— 24個可直接套用的說法與失敗案例 — 夫妻溝通 · 家庭矛盾 · 吵架怎麼辦. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/family-talk-24-kr-card-v2.webp",
-    "big_kr": "assets/covers/family-talk-24-kr-v2.webp",
-    "en": "assets/covers/family-talk-24-en-card-v2.webp",
-    "big_en": "assets/covers/family-talk-24-en-v2.webp",
-    "jp": "assets/covers/family-talk-24-jp-card-v2.webp",
-    "big_jp": "assets/covers/family-talk-24-jp-v2.webp",
-    "cn": "assets/covers/family-talk-24-cn-card-v2.webp",
-    "big_cn": "assets/covers/family-talk-24-cn-v2.webp"
+    "kr": "assets/covers/family-talk-24-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/family-talk-24-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/family-talk-24-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/family-talk-24-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/family-talk-24-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/family-talk-24-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/family-talk-24-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/family-talk-24-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -17116,14 +17116,14 @@ window.STORE = {
     "cn": "約89頁 (60畫面) · 圖解 221 點 · 儲存型檢查表 56 盒（340 項） · 計算·公式卡 46 個 · 重點卡 62 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 不是把剩下的錢存起來，而是錢一到帳就先分開——五個帳戶的結構與12個月運營 — 工資管理 · 應急金 · 固定支出. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/salary-split-plan-kr-card-v2.webp",
-    "big_kr": "assets/covers/salary-split-plan-kr-v2.webp",
-    "en": "assets/covers/salary-split-plan-en-card-v2.webp",
-    "big_en": "assets/covers/salary-split-plan-en-v2.webp",
-    "jp": "assets/covers/salary-split-plan-jp-card-v2.webp",
-    "big_jp": "assets/covers/salary-split-plan-jp-v2.webp",
-    "cn": "assets/covers/salary-split-plan-cn-card-v2.webp",
-    "big_cn": "assets/covers/salary-split-plan-cn-v2.webp"
+    "kr": "assets/covers/salary-split-plan-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/salary-split-plan-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/salary-split-plan-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/salary-split-plan-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/salary-split-plan-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/salary-split-plan-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/salary-split-plan-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/salary-split-plan-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -17358,14 +17358,14 @@ window.STORE = {
     "cn": "買什麼、買多少、什麼時候買、什麼時候什麼都不做——25條判斷標準，風險用大白話講清。正式教材級 60 畫面（共 62 畫面） · 圖解 227 點 · 儲存型檢查表 60 盒（357 項） · 計算·公式卡 50 個 · 重點卡 61 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — ETF入門 · 分紅股 · 定投. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/etf-dividend-start-kr-card-v2.webp",
-    "big_kr": "assets/covers/etf-dividend-start-kr-v2.webp",
-    "en": "assets/covers/etf-dividend-start-en-card-v2.webp",
-    "big_en": "assets/covers/etf-dividend-start-en-v2.webp",
-    "jp": "assets/covers/etf-dividend-start-jp-card-v2.webp",
-    "big_jp": "assets/covers/etf-dividend-start-jp-v2.webp",
-    "cn": "assets/covers/etf-dividend-start-cn-card-v2.webp",
-    "big_cn": "assets/covers/etf-dividend-start-cn-v2.webp"
+    "kr": "assets/covers/etf-dividend-start-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/etf-dividend-start-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/etf-dividend-start-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/etf-dividend-start-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/etf-dividend-start-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/etf-dividend-start-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/etf-dividend-start-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/etf-dividend-start-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -17620,14 +17620,14 @@ window.STORE = {
     "cn": "約 266 頁 (60 畫面) · 圖表·圖解 226 張 · 儲存型檢核表 61 盒（361 項） · 計算·公式卡 38 張 · 重點卡 61 張 · 完整目錄 60 連結 · 不買粉絲，只定好前30天發什麼、按什麼順序發、數字怎麼看——30天日曆與30個開頭 — Instagram漲粉 · Threads運營 · 自然漲粉. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sns-first-10k-kr-card-v2.webp",
-    "big_kr": "assets/covers/sns-first-10k-kr-v2.webp",
-    "en": "assets/covers/sns-first-10k-en-card-v2.webp",
-    "big_en": "assets/covers/sns-first-10k-en-v2.webp",
-    "jp": "assets/covers/sns-first-10k-jp-card-v2.webp",
-    "big_jp": "assets/covers/sns-first-10k-jp-v2.webp",
-    "cn": "assets/covers/sns-first-10k-cn-card-v2.webp",
-    "big_cn": "assets/covers/sns-first-10k-cn-v2.webp"
+    "kr": "assets/covers/sns-first-10k-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/sns-first-10k-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/sns-first-10k-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/sns-first-10k-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/sns-first-10k-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/sns-first-10k-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/sns-first-10k-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/sns-first-10k-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -17862,14 +17862,14 @@ window.STORE = {
     "cn": "約130頁 (60畫面) · 圖解 214 點 · 儲存型檢查表 61 盒（367 項） · 計算·公式卡 36 個 · 重點卡 60 張 · 完整目錄 60 連結 · 實戰檢查 100 題 · 核心公式·數字 60 選 · 附錄 A~G — 第一次住院、手術、護理申請：從材料到順序，連在醫院怎麼開口都寫好 — 陪父母看病 · 長期護理保險 · 照護清單. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/eldercare-guide-kr-card-v2.webp",
-    "big_kr": "assets/covers/eldercare-guide-kr-v2.webp",
-    "en": "assets/covers/eldercare-guide-en-card-v2.webp",
-    "big_en": "assets/covers/eldercare-guide-en-v2.webp",
-    "jp": "assets/covers/eldercare-guide-jp-card-v2.webp",
-    "big_jp": "assets/covers/eldercare-guide-jp-v2.webp",
-    "cn": "assets/covers/eldercare-guide-cn-card-v2.webp",
-    "big_cn": "assets/covers/eldercare-guide-cn-v2.webp"
+    "kr": "assets/covers/eldercare-guide-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/eldercare-guide-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/eldercare-guide-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/eldercare-guide-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/eldercare-guide-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/eldercare-guide-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/eldercare-guide-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/eldercare-guide-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -18108,14 +18108,14 @@ window.STORE = {
     "cn": "從一杯的成本到今天要賣多少杯，輸入數字三分鐘出結果。 — 餐飲成本率 · 咖啡店利潤 · 盈虧平衡點. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/cafe-cost-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/cafe-cost-kit-ko-58-v3.webp",
-    "en": "assets/covers/cafe-cost-kit-en-58-v3.webp",
-    "big_en": "assets/covers/cafe-cost-kit-en-58-v3.webp",
-    "jp": "assets/covers/cafe-cost-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/cafe-cost-kit-ja-58-v3.webp",
-    "cn": "assets/covers/cafe-cost-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/cafe-cost-kit-zh-58-v3.webp"
+    "kr": "assets/covers/cafe-cost-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/cafe-cost-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/cafe-cost-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/cafe-cost-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/cafe-cost-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/cafe-cost-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/cafe-cost-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/cafe-cost-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -18353,14 +18353,14 @@ window.STORE = {
     "cn": "總包對比、回答自評、通勤時間價值——談判前先把數字理清。 — 面試常見問題 · 薪資談判 · 自我介紹. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/job-interview-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/job-interview-kit-ko-58-v3.webp",
-    "en": "assets/covers/job-interview-kit-en-58-v3.webp",
-    "big_en": "assets/covers/job-interview-kit-en-58-v3.webp",
-    "jp": "assets/covers/job-interview-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/job-interview-kit-ja-58-v3.webp",
-    "cn": "assets/covers/job-interview-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/job-interview-kit-zh-58-v3.webp"
+    "kr": "assets/covers/job-interview-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/job-interview-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/job-interview-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/job-interview-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/job-interview-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/job-interview-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/job-interview-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/job-interview-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -18599,14 +18599,14 @@ window.STORE = {
     "cn": "輸入體重就有每日餵食量，輸入上次接種日就有下次時間。 — 狗狗疫苗時間表 · 寵物醫療費用 · 貓糧餵食量. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/pet-care-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/pet-care-kit-ko-58-v3.webp",
-    "en": "assets/covers/pet-care-kit-en-58-v3.webp",
-    "big_en": "assets/covers/pet-care-kit-en-58-v3.webp",
-    "jp": "assets/covers/pet-care-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/pet-care-kit-ja-58-v3.webp",
-    "cn": "assets/covers/pet-care-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/pet-care-kit-zh-58-v3.webp"
+    "kr": "assets/covers/pet-care-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/pet-care-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/pet-care-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/pet-care-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/pet-care-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/pet-care-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/pet-care-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/pet-care-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -18846,14 +18846,14 @@ window.STORE = {
     "cn": "找出被遺忘的訂閱，算出取消後一年能留下多少。 — 訂閱管理 · 降低固定支出 · 通訊費省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/subscription-cut-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/subscription-cut-kit-ko-58-v3.webp",
-    "en": "assets/covers/subscription-cut-kit-en-58-v3.webp",
-    "big_en": "assets/covers/subscription-cut-kit-en-58-v3.webp",
-    "jp": "assets/covers/subscription-cut-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/subscription-cut-kit-ja-58-v3.webp",
-    "cn": "assets/covers/subscription-cut-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/subscription-cut-kit-zh-58-v3.webp"
+    "kr": "assets/covers/subscription-cut-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/subscription-cut-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/subscription-cut-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/subscription-cut-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/subscription-cut-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/subscription-cut-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/subscription-cut-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/subscription-cut-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -19093,14 +19093,14 @@ window.STORE = {
     "cn": "25分鐘計時和周覆盤放在一頁，記錄積累後專注就變成看得見的數字。 — 番茄鍾 · 提高專注力 · 周覆盤. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/focus-pomodoro-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/focus-pomodoro-kit-ko-58-v3.webp",
-    "en": "assets/covers/focus-pomodoro-kit-en-58-v3.webp",
-    "big_en": "assets/covers/focus-pomodoro-kit-en-58-v3.webp",
-    "jp": "assets/covers/focus-pomodoro-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/focus-pomodoro-kit-ja-58-v3.webp",
-    "cn": "assets/covers/focus-pomodoro-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/focus-pomodoro-kit-zh-58-v3.webp"
+    "kr": "assets/covers/focus-pomodoro-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/focus-pomodoro-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/focus-pomodoro-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/focus-pomodoro-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/focus-pomodoro-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/focus-pomodoro-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/focus-pomodoro-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/focus-pomodoro-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -19340,14 +19340,14 @@ window.STORE = {
     "cn": "進食時間、卡路里、喝水量三欄，斷食時長自動算。 — 輕斷食方法 · 卡路里計算 · 減肥記錄. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/diet-fasting-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/diet-fasting-kit-ko-58-v3.webp",
-    "en": "assets/covers/diet-fasting-kit-en-58-v3.webp",
-    "big_en": "assets/covers/diet-fasting-kit-en-58-v3.webp",
-    "jp": "assets/covers/diet-fasting-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/diet-fasting-kit-ja-58-v3.webp",
-    "cn": "assets/covers/diet-fasting-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/diet-fasting-kit-zh-58-v3.webp"
+    "kr": "assets/covers/diet-fasting-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/diet-fasting-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/diet-fasting-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/diet-fasting-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/diet-fasting-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/diet-fasting-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/diet-fasting-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/diet-fasting-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -19587,14 +19587,14 @@ window.STORE = {
     "cn": "輸入杯數和時間就自動算殘留咖啡因，睡眠和狀態會留下數字。 — 睡眠記錄 · 咖啡因計算 · 狀態管理. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sleep-condition-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/sleep-condition-kit-ko-58-v3.webp",
-    "en": "assets/covers/sleep-condition-kit-en-58-v3.webp",
-    "big_en": "assets/covers/sleep-condition-kit-en-58-v3.webp",
-    "jp": "assets/covers/sleep-condition-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/sleep-condition-kit-ja-58-v3.webp",
-    "cn": "assets/covers/sleep-condition-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/sleep-condition-kit-zh-58-v3.webp"
+    "kr": "assets/covers/sleep-condition-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/sleep-condition-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/sleep-condition-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/sleep-condition-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/sleep-condition-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/sleep-condition-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/sleep-condition-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/sleep-condition-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -19854,14 +19854,14 @@ window.STORE = {
     "cn": "約 274 頁 (60 畫面) · 圖表·圖解 220 張 · 儲存型檢核表 60 盒（345 項） · 計算·公式卡 42 張 · 重點卡 61 張 · 完整目錄 60 連結 · 每天 10 個詞·三種語言·5 分鐘·30 天 300 詞 — 間隔複習 1·3·7·14·30 天·30 天日曆·學習量計算機 — 背單詞 · 閃卡記憶 · 日語單詞. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/multi-lang-flashcard-ko-58-v3.webp",
-    "big_kr": "assets/covers/multi-lang-flashcard-ko-58-v3.webp",
-    "en": "assets/covers/multi-lang-flashcard-en-58-v3.webp",
-    "big_en": "assets/covers/multi-lang-flashcard-en-58-v3.webp",
-    "jp": "assets/covers/multi-lang-flashcard-ja-58-v3.webp",
-    "big_jp": "assets/covers/multi-lang-flashcard-ja-58-v3.webp",
-    "cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp",
-    "big_cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp"
+    "kr": "assets/covers/multi-lang-flashcard-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/multi-lang-flashcard-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/multi-lang-flashcard-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/multi-lang-flashcard-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/multi-lang-flashcard-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/multi-lang-flashcard-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -20099,14 +20099,14 @@ window.STORE = {
     "cn": "上架前就算清到手多少錢：平臺費、運費、包裝費一屏算完。 — 二手平臺手續費 · 閒魚賣貨 · 運費計算. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/resale-margin-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/resale-margin-kit-ko-58-v3.webp",
-    "en": "assets/covers/resale-margin-kit-en-58-v3.webp",
-    "big_en": "assets/covers/resale-margin-kit-en-58-v3.webp",
-    "jp": "assets/covers/resale-margin-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/resale-margin-kit-ja-58-v3.webp",
-    "cn": "assets/covers/resale-margin-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/resale-margin-kit-zh-58-v3.webp"
+    "kr": "assets/covers/resale-margin-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/resale-margin-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/resale-margin-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/resale-margin-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/resale-margin-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/resale-margin-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/resale-margin-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/resale-margin-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -20347,14 +20347,14 @@ window.STORE = {
     "cn": "從D-30到搬家當天，按順序列出忘記就要多花錢的每一項。 — 搬家清單 · 搬家費用 · 遷戶口. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/moving-house-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/moving-house-kit-ko-58-v3.webp",
-    "en": "assets/covers/moving-house-kit-en-58-v3.webp",
-    "big_en": "assets/covers/moving-house-kit-en-58-v3.webp",
-    "jp": "assets/covers/moving-house-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/moving-house-kit-ja-58-v3.webp",
-    "cn": "assets/covers/moving-house-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/moving-house-kit-zh-58-v3.webp"
+    "kr": "assets/covers/moving-house-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/moving-house-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/moving-house-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/moving-house-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/moving-house-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/moving-house-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/moving-house-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/moving-house-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -20594,14 +20594,14 @@ window.STORE = {
     "cn": "副業收入、被代扣的稅、能退回來多少，提前算清楚。 — 副業交稅 · 代扣稅 · 個稅申報. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/side-income-tracker-ko-58-v3.webp",
-    "big_kr": "assets/covers/side-income-tracker-ko-58-v3.webp",
-    "en": "assets/covers/side-income-tracker-en-58-v3.webp",
-    "big_en": "assets/covers/side-income-tracker-en-58-v3.webp",
-    "jp": "assets/covers/side-income-tracker-ja-58-v3.webp",
-    "big_jp": "assets/covers/side-income-tracker-ja-58-v3.webp",
-    "cn": "assets/covers/side-income-tracker-zh-58-v3.webp",
-    "big_cn": "assets/covers/side-income-tracker-zh-58-v3.webp"
+    "kr": "assets/covers/side-income-tracker-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/side-income-tracker-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/side-income-tracker-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/side-income-tracker-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/side-income-tracker-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/side-income-tracker-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/side-income-tracker-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/side-income-tracker-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -20836,14 +20836,14 @@ window.STORE = {
     "cn": "把每次理賠都搞不清的材料和自付部分整理好，算清能報回多少。 — 醫療險理賠 · 住院報銷 · 理賠材料. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/medical-claim-kit-ko-58-v3.webp",
-    "big_kr": "assets/covers/medical-claim-kit-ko-58-v3.webp",
-    "en": "assets/covers/medical-claim-kit-en-58-v3.webp",
-    "big_en": "assets/covers/medical-claim-kit-en-58-v3.webp",
-    "jp": "assets/covers/medical-claim-kit-ja-58-v3.webp",
-    "big_jp": "assets/covers/medical-claim-kit-ja-58-v3.webp",
-    "cn": "assets/covers/medical-claim-kit-zh-58-v3.webp",
-    "big_cn": "assets/covers/medical-claim-kit-zh-58-v3.webp"
+    "kr": "assets/covers/medical-claim-kit-ko-58-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/medical-claim-kit-ko-58-v3.webp?v=20261224w9",
+    "en": "assets/covers/medical-claim-kit-en-58-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/medical-claim-kit-en-58-v3.webp?v=20261224w9",
+    "jp": "assets/covers/medical-claim-kit-ja-58-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/medical-claim-kit-ja-58-v3.webp?v=20261224w9",
+    "cn": "assets/covers/medical-claim-kit-zh-58-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/medical-claim-kit-zh-58-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -21076,14 +21076,14 @@ window.STORE = {
     "cn": "填八行，自動算出每月與每年白花的錢、5年機會成本、該先取消哪一個。離線HTML，手機電腦通用，附A4執行表。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/free-money-leak-kit-kr-card-v2.webp",
-    "big_kr": "assets/covers/free-money-leak-kit-kr-v2.webp",
-    "en": "assets/covers/free-money-leak-kit-en-card-v2.webp",
-    "big_en": "assets/covers/free-money-leak-kit-en-v2.webp",
-    "jp": "assets/covers/free-money-leak-kit-jp-card-v2.webp",
-    "big_jp": "assets/covers/free-money-leak-kit-jp-v2.webp",
-    "cn": "assets/covers/free-money-leak-kit-cn-card-v2.webp",
-    "big_cn": "assets/covers/free-money-leak-kit-cn-v2.webp"
+    "kr": "assets/covers/free-money-leak-kit-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/free-money-leak-kit-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/free-money-leak-kit-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/free-money-leak-kit-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/free-money-leak-kit-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/free-money-leak-kit-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/free-money-leak-kit-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/free-money-leak-kit-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -21319,14 +21319,14 @@ window.STORE = {
     "cn": "郵件、會議記錄、企劃、客戶回覆、表格，加四個日常場景，15 個可直接貼上的提示詞與 Before/After 示例，7 天應用表。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/free-ai-prompts-15-kr-card-v2.webp",
-    "big_kr": "assets/covers/free-ai-prompts-15-kr-v2.webp",
-    "en": "assets/covers/free-ai-prompts-15-en-card-v2.webp",
-    "big_en": "assets/covers/free-ai-prompts-15-en-v2.webp",
-    "jp": "assets/covers/free-ai-prompts-15-jp-card-v2.webp",
-    "big_jp": "assets/covers/free-ai-prompts-15-jp-v2.webp",
-    "cn": "assets/covers/free-ai-prompts-15-cn-card-v2.webp",
-    "big_cn": "assets/covers/free-ai-prompts-15-cn-v2.webp"
+    "kr": "assets/covers/free-ai-prompts-15-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/free-ai-prompts-15-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/free-ai-prompts-15-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/free-ai-prompts-15-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/free-ai-prompts-15-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/free-ai-prompts-15-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/free-ai-prompts-15-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/free-ai-prompts-15-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -21562,14 +21562,14 @@ window.STORE = {
     "cn": "用進食順序和睡前九十分鐘，改變下午的塌陷與凌晨醒來。四國餐桌搭配表、自檢清單、五條就醫訊號。A4 PDF＋EPUB。 — 免費 · 試讀 · 省錢. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card-v2.webp",
-    "big_kr": "assets/covers/free-blood-sugar-sleep-reset-kr-v2.webp",
-    "en": "assets/covers/free-blood-sugar-sleep-reset-en-card-v2.webp",
-    "big_en": "assets/covers/free-blood-sugar-sleep-reset-en-v2.webp",
-    "jp": "assets/covers/free-blood-sugar-sleep-reset-jp-card-v2.webp",
-    "big_jp": "assets/covers/free-blood-sugar-sleep-reset-jp-v2.webp",
-    "cn": "assets/covers/free-blood-sugar-sleep-reset-cn-card-v2.webp",
-    "big_cn": "assets/covers/free-blood-sugar-sleep-reset-cn-v2.webp"
+    "kr": "assets/covers/free-blood-sugar-sleep-reset-kr-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/free-blood-sugar-sleep-reset-kr-v2.webp?v=20261224w9",
+    "en": "assets/covers/free-blood-sugar-sleep-reset-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/free-blood-sugar-sleep-reset-en-v2.webp?v=20261224w9",
+    "jp": "assets/covers/free-blood-sugar-sleep-reset-jp-card-v2.webp?v=20261224w9",
+    "big_jp": "assets/covers/free-blood-sugar-sleep-reset-jp-v2.webp?v=20261224w9",
+    "cn": "assets/covers/free-blood-sugar-sleep-reset-cn-card-v2.webp?v=20261224w9",
+    "big_cn": "assets/covers/free-blood-sugar-sleep-reset-cn-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -21730,14 +21730,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/go-baduk-kr-ko-58-v2.webp",
-    "big_kr": "assets/covers/go-baduk-kr-ko-58-v2.webp",
-    "en": "assets/covers/go-baduk-kr-en-58.webp",
-    "big_en": "assets/covers/go-baduk-kr-en-58.webp",
-    "xjp": "assets/covers/go-baduk-kr-ja-58.webp",
-    "big_xjp": "assets/covers/go-baduk-kr-ja-58.webp",
-    "xcn": "assets/covers/go-baduk-kr-zh-58.webp",
-    "big_xcn": "assets/covers/go-baduk-kr-zh-58.webp"
+    "kr": "assets/covers/go-baduk-kr-ko-58-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/go-baduk-kr-ko-58-v2.webp?v=20261224w9",
+    "en": "assets/covers/go-baduk-kr-en-58.webp?v=20261224w9",
+    "big_en": "assets/covers/go-baduk-kr-en-58.webp?v=20261224w9",
+    "xjp": "assets/covers/go-baduk-kr-ja-58.webp?v=20261224w9",
+    "big_xjp": "assets/covers/go-baduk-kr-ja-58.webp?v=20261224w9",
+    "xcn": "assets/covers/go-baduk-kr-zh-58.webp?v=20261224w9",
+    "big_xcn": "assets/covers/go-baduk-kr-zh-58.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -21898,14 +21898,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/go-igo-jp-ko-58.webp",
-    "big_kr": "assets/covers/go-igo-jp-ko-58.webp",
-    "en": "assets/covers/go-igo-jp-en-58.webp",
-    "big_en": "assets/covers/go-igo-jp-en-58.webp",
-    "xjp": "assets/covers/go-igo-jp-ja-58-v2.webp",
-    "big_xjp": "assets/covers/go-igo-jp-ja-58-v2.webp",
-    "xcn": "assets/covers/go-igo-jp-zh-58.webp",
-    "big_xcn": "assets/covers/go-igo-jp-zh-58.webp"
+    "kr": "assets/covers/go-igo-jp-ko-58.webp?v=20261224w9",
+    "big_kr": "assets/covers/go-igo-jp-ko-58.webp?v=20261224w9",
+    "en": "assets/covers/go-igo-jp-en-58.webp?v=20261224w9",
+    "big_en": "assets/covers/go-igo-jp-en-58.webp?v=20261224w9",
+    "xjp": "assets/covers/go-igo-jp-ja-58-v2.webp?v=20261224w9",
+    "big_xjp": "assets/covers/go-igo-jp-ja-58-v2.webp?v=20261224w9",
+    "xcn": "assets/covers/go-igo-jp-zh-58.webp?v=20261224w9",
+    "big_xcn": "assets/covers/go-igo-jp-zh-58.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -22066,14 +22066,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/go-en-ko-58.webp",
-    "big_kr": "assets/covers/go-en-ko-58.webp",
-    "en": "assets/covers/go-en-en-58-v2.webp",
-    "big_en": "assets/covers/go-en-en-58-v2.webp",
-    "xjp": "assets/covers/go-en-ja-58.webp",
-    "big_xjp": "assets/covers/go-en-ja-58.webp",
-    "xcn": "assets/covers/go-en-zh-58.webp",
-    "big_xcn": "assets/covers/go-en-zh-58.webp"
+    "kr": "assets/covers/go-en-ko-58.webp?v=20261224w9",
+    "big_kr": "assets/covers/go-en-ko-58.webp?v=20261224w9",
+    "en": "assets/covers/go-en-en-58-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/go-en-en-58-v2.webp?v=20261224w9",
+    "xjp": "assets/covers/go-en-ja-58.webp?v=20261224w9",
+    "big_xjp": "assets/covers/go-en-ja-58.webp?v=20261224w9",
+    "xcn": "assets/covers/go-en-zh-58.webp?v=20261224w9",
+    "big_xcn": "assets/covers/go-en-zh-58.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -22234,14 +22234,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/go-zh-ko-58.webp",
-    "big_kr": "assets/covers/go-zh-ko-58.webp",
-    "en": "assets/covers/go-zh-en-58.webp",
-    "big_en": "assets/covers/go-zh-en-58.webp",
-    "xjp": "assets/covers/go-zh-ja-58.webp",
-    "big_xjp": "assets/covers/go-zh-ja-58.webp",
-    "xcn": "assets/covers/go-zh-zh-58-v2.webp",
-    "big_xcn": "assets/covers/go-zh-zh-58-v2.webp"
+    "kr": "assets/covers/go-zh-ko-58.webp?v=20261224w9",
+    "big_kr": "assets/covers/go-zh-ko-58.webp?v=20261224w9",
+    "en": "assets/covers/go-zh-en-58.webp?v=20261224w9",
+    "big_en": "assets/covers/go-zh-en-58.webp?v=20261224w9",
+    "xjp": "assets/covers/go-zh-ja-58.webp?v=20261224w9",
+    "big_xjp": "assets/covers/go-zh-ja-58.webp?v=20261224w9",
+    "xcn": "assets/covers/go-zh-zh-58-v2.webp?v=20261224w9",
+    "big_xcn": "assets/covers/go-zh-zh-58-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -22402,14 +22402,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
-    "big_kr": "assets/covers/poker-holdem-kr-ko-v2.webp",
-    "en": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
-    "big_en": "assets/covers/poker-holdem-kr-ko-v2.webp",
-    "xjp": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
-    "big_xjp": "assets/covers/poker-holdem-kr-ko-v2.webp",
-    "xcn": "assets/covers/poker-holdem-kr-ko-card-v2.webp",
-    "big_xcn": "assets/covers/poker-holdem-kr-ko-v2.webp"
+    "kr": "assets/covers/poker-holdem-kr-ko-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/poker-holdem-kr-ko-v2.webp?v=20261224w9",
+    "en": "assets/covers/poker-holdem-kr-ko-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/poker-holdem-kr-ko-v2.webp?v=20261224w9",
+    "xjp": "assets/covers/poker-holdem-kr-ko-card-v2.webp?v=20261224w9",
+    "big_xjp": "assets/covers/poker-holdem-kr-ko-v2.webp?v=20261224w9",
+    "xcn": "assets/covers/poker-holdem-kr-ko-card-v2.webp?v=20261224w9",
+    "big_xcn": "assets/covers/poker-holdem-kr-ko-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -22570,14 +22570,14 @@ window.STORE = {
     ]
    },
    "cover": {
-    "kr": "assets/covers/poker-holdem-en-en-card-v2.webp",
-    "big_kr": "assets/covers/poker-holdem-en-en-v2.webp",
-    "en": "assets/covers/poker-holdem-en-en-card-v2.webp",
-    "big_en": "assets/covers/poker-holdem-en-en-v2.webp",
-    "xjp": "assets/covers/poker-holdem-en-en-card-v2.webp",
-    "big_xjp": "assets/covers/poker-holdem-en-en-v2.webp",
-    "xcn": "assets/covers/poker-holdem-en-en-card-v2.webp",
-    "big_xcn": "assets/covers/poker-holdem-en-en-v2.webp"
+    "kr": "assets/covers/poker-holdem-en-en-card-v2.webp?v=20261224w9",
+    "big_kr": "assets/covers/poker-holdem-en-en-v2.webp?v=20261224w9",
+    "en": "assets/covers/poker-holdem-en-en-card-v2.webp?v=20261224w9",
+    "big_en": "assets/covers/poker-holdem-en-en-v2.webp?v=20261224w9",
+    "xjp": "assets/covers/poker-holdem-en-en-card-v2.webp?v=20261224w9",
+    "big_xjp": "assets/covers/poker-holdem-en-en-v2.webp?v=20261224w9",
+    "xcn": "assets/covers/poker-holdem-en-en-card-v2.webp?v=20261224w9",
+    "big_xcn": "assets/covers/poker-holdem-en-en-v2.webp?v=20261224w9"
    },
    "previews": {
     "kr": [
@@ -22797,14 +22797,14 @@ window.STORE = {
     "cn": "約 336 頁 (100 畫面) · 圖表·圖解 322 張 · 儲存型檢核表 73 盒（446 項） · 實戰 100 題 · OX 100 題 · 核心學者·理論·法令 60 選 · 附錄 A~G. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/cert-civil-admin-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-civil-admin-ko-v4.webp",
-    "en": "assets/covers/cert-civil-admin-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-civil-admin-ko-v4.webp",
-    "jp": "assets/covers/cert-civil-admin-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-civil-admin-ko-v4.webp",
-    "cn": "assets/covers/cert-civil-admin-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-civil-admin-ko-v4.webp"
+    "kr": "assets/covers/cert-civil-admin-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-civil-admin-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-civil-admin-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-civil-admin-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-civil-admin-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-civil-admin-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-civil-admin-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-civil-admin-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -23004,14 +23004,14 @@ window.STORE = {
     "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/math-csat-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/math-csat-kr-ko-v4.webp",
-    "en": "assets/covers/math-csat-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/math-csat-kr-ko-v4.webp",
-    "jp": "assets/covers/math-csat-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/math-csat-kr-ko-v4.webp",
-    "cn": "assets/covers/math-csat-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/math-csat-kr-ko-v4.webp"
+    "kr": "assets/covers/math-csat-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/math-csat-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/math-csat-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/math-csat-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/math-csat-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/math-csat-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/math-csat-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/math-csat-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -23210,14 +23210,14 @@ window.STORE = {
     "cn": "約 464 頁 (100 畫面) · 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/bigdata-analyst-kr-ko-v4.webp",
-    "en": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/bigdata-analyst-kr-ko-v4.webp",
-    "jp": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/bigdata-analyst-kr-ko-v4.webp",
-    "cn": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/bigdata-analyst-kr-ko-v4.webp"
+    "kr": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/bigdata-analyst-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/bigdata-analyst-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/bigdata-analyst-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/bigdata-analyst-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -23422,14 +23422,14 @@ window.STORE = {
     "cn": "約 880 頁 (100 畫面) · 英文原版 · 圖表·圖解 261 張 · 儲存型檢核表 100 盒（459 項） · 公式卡 57 張 · 表格 80 個 · 重點卡 100 張 · 實戰 100 題 · F01–F60 · Desmos 實驗 3 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sat-math-en-en-card-v3.webp",
-    "big_kr": "assets/covers/sat-math-en-en-v3.webp",
-    "en": "assets/covers/sat-math-en-en-card-v3.webp",
-    "big_en": "assets/covers/sat-math-en-en-v3.webp",
-    "jp": "assets/covers/sat-math-en-en-card-v3.webp",
-    "big_jp": "assets/covers/sat-math-en-en-v3.webp",
-    "cn": "assets/covers/sat-math-en-en-card-v3.webp",
-    "big_cn": "assets/covers/sat-math-en-en-v3.webp"
+    "kr": "assets/covers/sat-math-en-en-card-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/sat-math-en-en-v3.webp?v=20261224w9",
+    "en": "assets/covers/sat-math-en-en-card-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/sat-math-en-en-v3.webp?v=20261224w9",
+    "jp": "assets/covers/sat-math-en-en-card-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/sat-math-en-en-v3.webp?v=20261224w9",
+    "cn": "assets/covers/sat-math-en-en-card-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/sat-math-en-en-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -23634,14 +23634,14 @@ window.STORE = {
     "cn": "約 908 頁 (100 畫面) · 英文原版 · 圖表·圖解 254 張 · 儲存型檢核表 100 盒（415 項） · 規則·模式卡 60 張 · 表格 87 個 · 重點卡 100 張 · 實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/sat-rw-en-en-card-v4.webp",
-    "big_kr": "assets/covers/sat-rw-en-en-v4.webp",
-    "en": "assets/covers/sat-rw-en-en-card-v4.webp",
-    "big_en": "assets/covers/sat-rw-en-en-v4.webp",
-    "jp": "assets/covers/sat-rw-en-en-card-v4.webp",
-    "big_jp": "assets/covers/sat-rw-en-en-v4.webp",
-    "cn": "assets/covers/sat-rw-en-en-card-v4.webp",
-    "big_cn": "assets/covers/sat-rw-en-en-v4.webp"
+    "kr": "assets/covers/sat-rw-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/sat-rw-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/sat-rw-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/sat-rw-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/sat-rw-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/sat-rw-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/sat-rw-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/sat-rw-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -23842,14 +23842,14 @@ window.STORE = {
     "cn": "約 538 頁 (100 畫面) · 圖表·圖解 355 張 · 儲存型檢核表 101 盒（601 項） · 表格 143 個 · 計算卡 53 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/aws-saa-en-en-card-v4.webp",
-    "big_kr": "assets/covers/aws-saa-en-en-v4.webp",
-    "en": "assets/covers/aws-saa-en-en-card-v4.webp",
-    "big_en": "assets/covers/aws-saa-en-en-v4.webp",
-    "jp": "assets/covers/aws-saa-en-en-card-v4.webp",
-    "big_jp": "assets/covers/aws-saa-en-en-v4.webp",
-    "cn": "assets/covers/aws-saa-en-en-card-v4.webp",
-    "big_cn": "assets/covers/aws-saa-en-en-v4.webp"
+    "kr": "assets/covers/aws-saa-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/aws-saa-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/aws-saa-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/aws-saa-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/aws-saa-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/aws-saa-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/aws-saa-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/aws-saa-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -24051,14 +24051,14 @@ window.STORE = {
     "cn": "約 170 頁 (100 畫面) · 圖解 252 點 · 儲存型檢核表 90 盒（450 項） · 實戰問題 100 問 · 重要暗記規則＆數字 60 選 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/takken-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/takken-jp-ja-v4.webp",
-    "en": "assets/covers/takken-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/takken-jp-ja-v4.webp",
-    "jp": "assets/covers/takken-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/takken-jp-ja-v4.webp",
-    "cn": "assets/covers/takken-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/takken-jp-ja-v4.webp"
+    "kr": "assets/covers/takken-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/takken-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/takken-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/takken-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/takken-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/takken-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/takken-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/takken-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -24260,14 +24260,14 @@ window.STORE = {
     "cn": "約 162 頁 (100 畫面) · 圖解 268 點 · 儲存型檢核表 101 盒（515 項） · 模擬試験 100 選 · 重要分錄·公式背誦 60 選 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/boki2-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/boki2-jp-ja-v4.webp",
-    "en": "assets/covers/boki2-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/boki2-jp-ja-v4.webp",
-    "jp": "assets/covers/boki2-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/boki2-jp-ja-v4.webp",
-    "cn": "assets/covers/boki2-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/boki2-jp-ja-v4.webp"
+    "kr": "assets/covers/boki2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/boki2-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/boki2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/boki2-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/boki2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/boki2-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/boki2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/boki2-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -24478,14 +24478,14 @@ window.STORE = {
     "cn": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gsat-chinese-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/gsat-chinese-zh-zh-v4.webp",
-    "en": "assets/covers/gsat-chinese-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/gsat-chinese-zh-zh-v4.webp",
-    "jp": "assets/covers/gsat-chinese-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/gsat-chinese-zh-zh-v4.webp",
-    "cn": "assets/covers/gsat-chinese-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/gsat-chinese-zh-zh-v4.webp"
+    "kr": "assets/covers/gsat-chinese-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/gsat-chinese-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/gsat-chinese-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/gsat-chinese-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/gsat-chinese-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/gsat-chinese-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/gsat-chinese-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/gsat-chinese-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -24685,14 +24685,14 @@ window.STORE = {
     "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gsat-english-zh-zh-card-v3.webp",
-    "big_kr": "assets/covers/gsat-english-zh-zh-v3.webp",
-    "en": "assets/covers/gsat-english-zh-zh-card-v3.webp",
-    "big_en": "assets/covers/gsat-english-zh-zh-v3.webp",
-    "jp": "assets/covers/gsat-english-zh-zh-card-v3.webp",
-    "big_jp": "assets/covers/gsat-english-zh-zh-v3.webp",
-    "cn": "assets/covers/gsat-english-zh-zh-card-v3.webp",
-    "big_cn": "assets/covers/gsat-english-zh-zh-v3.webp"
+    "kr": "assets/covers/gsat-english-zh-zh-card-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/gsat-english-zh-zh-v3.webp?v=20261224w9",
+    "en": "assets/covers/gsat-english-zh-zh-card-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/gsat-english-zh-zh-v3.webp?v=20261224w9",
+    "jp": "assets/covers/gsat-english-zh-zh-card-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/gsat-english-zh-zh-v3.webp?v=20261224w9",
+    "cn": "assets/covers/gsat-english-zh-zh-card-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/gsat-english-zh-zh-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -24899,14 +24899,14 @@ window.STORE = {
     "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/gsat-math-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/gsat-math-zh-zh-v4.webp",
-    "en": "assets/covers/gsat-math-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/gsat-math-zh-zh-v4.webp",
-    "jp": "assets/covers/gsat-math-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/gsat-math-zh-zh-v4.webp",
-    "cn": "assets/covers/gsat-math-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/gsat-math-zh-zh-v4.webp"
+    "kr": "assets/covers/gsat-math-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/gsat-math-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/gsat-math-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/gsat-math-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/gsat-math-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/gsat-math-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/gsat-math-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/gsat-math-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -25106,14 +25106,14 @@ window.STORE = {
     "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/tw-realtor-zh-zh-card-v3.webp",
-    "big_kr": "assets/covers/tw-realtor-zh-zh-v3.webp",
-    "en": "assets/covers/tw-realtor-zh-zh-card-v3.webp",
-    "big_en": "assets/covers/tw-realtor-zh-zh-v3.webp",
-    "jp": "assets/covers/tw-realtor-zh-zh-card-v3.webp",
-    "big_jp": "assets/covers/tw-realtor-zh-zh-v3.webp",
-    "cn": "assets/covers/tw-realtor-zh-zh-card-v3.webp",
-    "big_cn": "assets/covers/tw-realtor-zh-zh-v3.webp"
+    "kr": "assets/covers/tw-realtor-zh-zh-card-v3.webp?v=20261224w9",
+    "big_kr": "assets/covers/tw-realtor-zh-zh-v3.webp?v=20261224w9",
+    "en": "assets/covers/tw-realtor-zh-zh-card-v3.webp?v=20261224w9",
+    "big_en": "assets/covers/tw-realtor-zh-zh-v3.webp?v=20261224w9",
+    "jp": "assets/covers/tw-realtor-zh-zh-card-v3.webp?v=20261224w9",
+    "big_jp": "assets/covers/tw-realtor-zh-zh-v3.webp?v=20261224w9",
+    "cn": "assets/covers/tw-realtor-zh-zh-card-v3.webp?v=20261224w9",
+    "big_cn": "assets/covers/tw-realtor-zh-zh-v3.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -25314,14 +25314,14 @@ window.STORE = {
     "cn": "約 454 頁 (100 畫面) · 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 判例 60 選 · 實戰 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-realestate2-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-realestate2-kr-ko-v4.webp",
-    "en": "assets/covers/cert-realestate2-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-realestate2-kr-ko-v4.webp",
-    "jp": "assets/covers/cert-realestate2-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-realestate2-kr-ko-v4.webp",
-    "cn": "assets/covers/cert-realestate2-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-realestate2-kr-ko-v4.webp"
+    "kr": "assets/covers/cert-realestate2-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-realestate2-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-realestate2-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-realestate2-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-realestate2-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-realestate2-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-realestate2-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-realestate2-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -25527,14 +25527,14 @@ window.STORE = {
     "cn": "約 178 頁 (100 畫面) · 圖解 325 點 · 儲存型檢核表 100 盒（527 項） · 實戰模擬 100 問 · 詳細解析 100 · 核心計算公式·稅率·特例 60 選 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/fp2-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/fp2-jp-ja-v4.webp",
-    "en": "assets/covers/fp2-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/fp2-jp-ja-v4.webp",
-    "jp": "assets/covers/fp2-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/fp2-jp-ja-v4.webp",
-    "cn": "assets/covers/fp2-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/fp2-jp-ja-v4.webp"
+    "kr": "assets/covers/fp2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/fp2-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/fp2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/fp2-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/fp2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/fp2-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/fp2-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/fp2-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -25736,14 +25736,14 @@ window.STORE = {
     "cn": "約 546 頁 (100 畫面) · 圖表·圖解 436 張 · 儲存型檢核表 99 盒（603 項） · 實技核心動作 60 選 · 實戰 CBT 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/care-worker-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/care-worker-kr-ko-v4.webp",
-    "en": "assets/covers/care-worker-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/care-worker-kr-ko-v4.webp",
-    "jp": "assets/covers/care-worker-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/care-worker-kr-ko-v4.webp",
-    "cn": "assets/covers/care-worker-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/care-worker-kr-ko-v4.webp"
+    "kr": "assets/covers/care-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/care-worker-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/care-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/care-worker-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/care-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/care-worker-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/care-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/care-worker-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -25944,14 +25944,14 @@ window.STORE = {
     "cn": "約 192 頁 (100 畫面) · 圖解 308 點 · 儲存型檢核表 100 盒（511 項） · 實戰模擬 100 問 · 詳細解析 100 · 核心背誦·實務 60 選 · 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/kaigo-fukushi-jp-ja-v4.webp",
-    "en": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/kaigo-fukushi-jp-ja-v4.webp",
-    "jp": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/kaigo-fukushi-jp-ja-v4.webp",
-    "cn": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/kaigo-fukushi-jp-ja-v4.webp"
+    "kr": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/kaigo-fukushi-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/kaigo-fukushi-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/kaigo-fukushi-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/kaigo-fukushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/kaigo-fukushi-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -26157,14 +26157,14 @@ window.STORE = {
     "cn": "約 344 頁 (100 畫面) · 圖解 304 張 · 儲存型檢核表 99 盒（589 項） · 25 項臨床技能 · 臨床重點 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cna-care-en-en-card-v4.webp",
-    "big_kr": "assets/covers/cna-care-en-en-v4.webp",
-    "en": "assets/covers/cna-care-en-en-card-v4.webp",
-    "big_en": "assets/covers/cna-care-en-en-v4.webp",
-    "jp": "assets/covers/cna-care-en-en-card-v4.webp",
-    "big_jp": "assets/covers/cna-care-en-en-v4.webp",
-    "cn": "assets/covers/cna-care-en-en-card-v4.webp",
-    "big_cn": "assets/covers/cna-care-en-en-v4.webp"
+    "kr": "assets/covers/cna-care-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cna-care-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/cna-care-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cna-care-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cna-care-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cna-care-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cna-care-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cna-care-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -26366,14 +26366,14 @@ window.STORE = {
     "cn": "約 376 頁 (100 畫面) · 圖解 306 張 · 儲存型檢核表 99 盒（604 項） · 術科 7 大項目 · 實戰 100 題＋解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/care-worker-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/care-worker-zh-zh-v4.webp",
-    "en": "assets/covers/care-worker-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/care-worker-zh-zh-v4.webp",
-    "jp": "assets/covers/care-worker-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/care-worker-zh-zh-v4.webp",
-    "cn": "assets/covers/care-worker-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/care-worker-zh-zh-v4.webp"
+    "kr": "assets/covers/care-worker-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/care-worker-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/care-worker-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/care-worker-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/care-worker-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/care-worker-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/care-worker-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/care-worker-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -26581,14 +26581,14 @@ window.STORE = {
     "cn": "約 378 頁 (100 畫面) · 圖解 303 張 · 儲存型檢核表 99 盒（600 項） · PBQ 15 個 · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/comptia-sec-en-en-card-v4.webp",
-    "big_kr": "assets/covers/comptia-sec-en-en-v4.webp",
-    "en": "assets/covers/comptia-sec-en-en-card-v4.webp",
-    "big_en": "assets/covers/comptia-sec-en-en-v4.webp",
-    "jp": "assets/covers/comptia-sec-en-en-card-v4.webp",
-    "big_jp": "assets/covers/comptia-sec-en-en-v4.webp",
-    "cn": "assets/covers/comptia-sec-en-en-card-v4.webp",
-    "big_cn": "assets/covers/comptia-sec-en-en-v4.webp"
+    "kr": "assets/covers/comptia-sec-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/comptia-sec-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/comptia-sec-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/comptia-sec-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/comptia-sec-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/comptia-sec-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/comptia-sec-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/comptia-sec-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -26796,14 +26796,14 @@ window.STORE = {
     "cn": "約 166 頁 (100 畫面) · 圖解 326 點 · 儲存型檢核表 99 盒（635 項） · 核心背誦·實務 60 選 · 實戰模擬 100 問·解析 100 · 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/cert-fe-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/cert-fe-jp-ja-v4.webp",
-    "en": "assets/covers/cert-fe-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/cert-fe-jp-ja-v4.webp",
-    "jp": "assets/covers/cert-fe-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/cert-fe-jp-ja-v4.webp",
-    "cn": "assets/covers/cert-fe-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/cert-fe-jp-ja-v4.webp"
+    "kr": "assets/covers/cert-fe-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-fe-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-fe-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-fe-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-fe-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-fe-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-fe-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-fe-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -27004,14 +27004,14 @@ window.STORE = {
     "cn": "約 536 頁 (100 畫面) · 圖表·圖解 307 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 實戰·略述型 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-info-proc-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-info-proc-kr-ko-v4.webp",
-    "en": "assets/covers/cert-info-proc-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-info-proc-kr-ko-v4.webp",
-    "jp": "assets/covers/cert-info-proc-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-info-proc-kr-ko-v4.webp",
-    "cn": "assets/covers/cert-info-proc-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-info-proc-kr-ko-v4.webp"
+    "kr": "assets/covers/cert-info-proc-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-info-proc-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-info-proc-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-info-proc-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-info-proc-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-info-proc-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-info-proc-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-info-proc-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -27213,14 +27213,14 @@ window.STORE = {
     "cn": "約 488 頁 (100 畫面) · 圖表·圖解 345 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 公式·KEC 記憶 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-elec-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-elec-kr-ko-v4.webp",
-    "en": "assets/covers/cert-elec-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-elec-kr-ko-v4.webp",
-    "jp": "assets/covers/cert-elec-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-elec-kr-ko-v4.webp",
-    "cn": "assets/covers/cert-elec-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-elec-kr-ko-v4.webp"
+    "kr": "assets/covers/cert-elec-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-elec-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-elec-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-elec-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-elec-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-elec-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-elec-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-elec-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -27429,14 +27429,14 @@ window.STORE = {
     "cn": "約 396 頁 (100 畫面) · 圖解 327 張 · 儲存型檢核表 99 盒（604 項） · 8 個情境 · EVM · 核心練習 60 則 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cert-pmp-en-en-card-v4.webp",
-    "big_kr": "assets/covers/cert-pmp-en-en-v4.webp",
-    "en": "assets/covers/cert-pmp-en-en-card-v4.webp",
-    "big_en": "assets/covers/cert-pmp-en-en-v4.webp",
-    "jp": "assets/covers/cert-pmp-en-en-card-v4.webp",
-    "big_jp": "assets/covers/cert-pmp-en-en-v4.webp",
-    "cn": "assets/covers/cert-pmp-en-en-card-v4.webp",
-    "big_cn": "assets/covers/cert-pmp-en-en-v4.webp"
+    "kr": "assets/covers/cert-pmp-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-pmp-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-pmp-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-pmp-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-pmp-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-pmp-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-pmp-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-pmp-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -27641,14 +27641,14 @@ window.STORE = {
     "cn": "約 384 頁 (100 畫面) · Part 1~7 題型全解 · 高頻商務核心句型 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 302 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/toeic-900-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/toeic-900-zh-zh-v4.webp",
-    "en": "assets/covers/toeic-900-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/toeic-900-zh-zh-v4.webp",
-    "jp": "assets/covers/toeic-900-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/toeic-900-zh-zh-v4.webp",
-    "cn": "assets/covers/toeic-900-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/toeic-900-zh-zh-v4.webp"
+    "kr": "assets/covers/toeic-900-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/toeic-900-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/toeic-900-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/toeic-900-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/toeic-900-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/toeic-900-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/toeic-900-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/toeic-900-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -27851,14 +27851,14 @@ window.STORE = {
     "cn": "約 192 頁 (100 畫面) · Part 1~7 完全攻略 · 商務核心表現·搭配詞 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 309 點 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/toeic-900-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/toeic-900-jp-ja-v4.webp",
-    "en": "assets/covers/toeic-900-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/toeic-900-jp-ja-v4.webp",
-    "jp": "assets/covers/toeic-900-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/toeic-900-jp-ja-v4.webp",
-    "cn": "assets/covers/toeic-900-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/toeic-900-jp-ja-v4.webp"
+    "kr": "assets/covers/toeic-900-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/toeic-900-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/toeic-900-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/toeic-900-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/toeic-900-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/toeic-900-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/toeic-900-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/toeic-900-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -28060,14 +28060,14 @@ window.STORE = {
     "cn": "約 416 頁 (100 畫面) · Part 1~7 完全攻略 · 高頻商務核心表現與搭配詞 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 305 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/toeic-900-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/toeic-900-kr-ko-v4.webp",
-    "en": "assets/covers/toeic-900-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/toeic-900-kr-ko-v4.webp",
-    "jp": "assets/covers/toeic-900-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/toeic-900-kr-ko-v4.webp",
-    "cn": "assets/covers/toeic-900-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/toeic-900-kr-ko-v4.webp"
+    "kr": "assets/covers/toeic-900-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/toeic-900-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/toeic-900-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/toeic-900-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/toeic-900-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/toeic-900-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/toeic-900-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/toeic-900-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -28270,14 +28270,14 @@ window.STORE = {
     "cn": "約 410 頁 (100 畫面) · 2026 NCLEX-RN 測驗大綱 · Next Generation NCLEX · 臨床判斷 6 步驟 · 圖解 304 張 · 儲存型檢核表 99 盒（603 項） · 核心 60 選 · 實戰 100 題·解析 100 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/nclex-rn-en-en-card-v4.webp",
-    "big_kr": "assets/covers/nclex-rn-en-en-v4.webp",
-    "en": "assets/covers/nclex-rn-en-en-card-v4.webp",
-    "big_en": "assets/covers/nclex-rn-en-en-v4.webp",
-    "jp": "assets/covers/nclex-rn-en-en-card-v4.webp",
-    "big_jp": "assets/covers/nclex-rn-en-en-v4.webp",
-    "cn": "assets/covers/nclex-rn-en-en-card-v4.webp",
-    "big_cn": "assets/covers/nclex-rn-en-en-v4.webp"
+    "kr": "assets/covers/nclex-rn-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/nclex-rn-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/nclex-rn-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/nclex-rn-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/nclex-rn-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/nclex-rn-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/nclex-rn-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/nclex-rn-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -28479,14 +28479,14 @@ window.STORE = {
     "cn": "約 170 頁 (100 畫面) · 圖解 314 點 · 儲存型檢核表 99 盒（506 項） · 重要判例·條文核心 60 選 · 實戰模擬 100 問·詳細解析 100 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/gyoseishoshi-jp-ja-v4.webp",
-    "en": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/gyoseishoshi-jp-ja-v4.webp",
-    "jp": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/gyoseishoshi-jp-ja-v4.webp",
-    "cn": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/gyoseishoshi-jp-ja-v4.webp"
+    "kr": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/gyoseishoshi-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/gyoseishoshi-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/gyoseishoshi-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/gyoseishoshi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/gyoseishoshi-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -28690,14 +28690,14 @@ window.STORE = {
     "cn": "約 360 頁 (100 畫面) · 5 大考科 · 高分臨床情境判讀 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 304 張 · 儲存型檢核表 99 盒（532 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/nursing-rn-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/nursing-rn-zh-zh-v4.webp",
-    "en": "assets/covers/nursing-rn-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/nursing-rn-zh-zh-v4.webp",
-    "jp": "assets/covers/nursing-rn-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/nursing-rn-zh-zh-v4.webp",
-    "cn": "assets/covers/nursing-rn-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/nursing-rn-zh-zh-v4.webp"
+    "kr": "assets/covers/nursing-rn-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/nursing-rn-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/nursing-rn-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/nursing-rn-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/nursing-rn-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/nursing-rn-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/nursing-rn-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/nursing-rn-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -28900,14 +28900,14 @@ window.STORE = {
     "cn": "約 270 頁 (100 畫面) · 出題基準 11 科目 · 狀況設定問題 12 題型 · 考前必修·重要項目 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 點 · 儲存型檢核表 99 盒（506 項） · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/nursing-rn-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/nursing-rn-jp-ja-v4.webp",
-    "en": "assets/covers/nursing-rn-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/nursing-rn-jp-ja-v4.webp",
-    "jp": "assets/covers/nursing-rn-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/nursing-rn-jp-ja-v4.webp",
-    "cn": "assets/covers/nursing-rn-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/nursing-rn-jp-ja-v4.webp"
+    "kr": "assets/covers/nursing-rn-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/nursing-rn-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/nursing-rn-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/nursing-rn-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/nursing-rn-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/nursing-rn-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/nursing-rn-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/nursing-rn-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -29111,14 +29111,14 @@ window.STORE = {
     "cn": "約 420 頁 (100 畫面) · 8 科目 295 題 · 臨床統合案例 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 317 張 · 表 115 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/nursing-rn-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/nursing-rn-kr-ko-v4.webp",
-    "en": "assets/covers/nursing-rn-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/nursing-rn-kr-ko-v4.webp",
-    "jp": "assets/covers/nursing-rn-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/nursing-rn-kr-ko-v4.webp",
-    "cn": "assets/covers/nursing-rn-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/nursing-rn-kr-ko-v4.webp"
+    "kr": "assets/covers/nursing-rn-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/nursing-rn-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/nursing-rn-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/nursing-rn-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/nursing-rn-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/nursing-rn-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/nursing-rn-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/nursing-rn-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -29322,14 +29322,14 @@ window.STORE = {
     "cn": "約 328 頁 (100 畫面) · 3 節次 8 領域 200 題 · 高難度案例型 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/social-worker-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/social-worker-kr-ko-v4.webp",
-    "en": "assets/covers/social-worker-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/social-worker-kr-ko-v4.webp",
-    "jp": "assets/covers/social-worker-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/social-worker-kr-ko-v4.webp",
-    "cn": "assets/covers/social-worker-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/social-worker-kr-ko-v4.webp"
+    "kr": "assets/covers/social-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/social-worker-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/social-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/social-worker-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/social-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/social-worker-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/social-worker-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/social-worker-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -29531,14 +29531,14 @@ window.STORE = {
     "cn": "約 360 頁 (100 畫面) · 2027 美國房地產執照考試 · 10 大領域 · 實戰 12 案例 · 核心 60 選 · 實戰 100 題·解析 100 · 圖解 303 張 · 表 96 個 · 儲存型檢核表 99 盒（605 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/us-realtor-en-en-card-v4.webp",
-    "big_kr": "assets/covers/us-realtor-en-en-v4.webp",
-    "en": "assets/covers/us-realtor-en-en-card-v4.webp",
-    "big_en": "assets/covers/us-realtor-en-en-v4.webp",
-    "jp": "assets/covers/us-realtor-en-en-card-v4.webp",
-    "big_jp": "assets/covers/us-realtor-en-en-v4.webp",
-    "cn": "assets/covers/us-realtor-en-en-card-v4.webp",
-    "big_cn": "assets/covers/us-realtor-en-en-v4.webp"
+    "kr": "assets/covers/us-realtor-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/us-realtor-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/us-realtor-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/us-realtor-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/us-realtor-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/us-realtor-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/us-realtor-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/us-realtor-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -29740,14 +29740,14 @@ window.STORE = {
     "cn": "約 150 頁 (100 畫面) · 圖解 331 點 · 儲存型檢核表 99 盒（516 項） · 條文核心 60 選 · 實戰模擬 100 問·詳細解說 100 · 附錄 A〜G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/sharoushi-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/sharoushi-jp-ja-v4.webp",
-    "en": "assets/covers/sharoushi-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/sharoushi-jp-ja-v4.webp",
-    "jp": "assets/covers/sharoushi-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/sharoushi-jp-ja-v4.webp",
-    "cn": "assets/covers/sharoushi-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/sharoushi-jp-ja-v4.webp"
+    "kr": "assets/covers/sharoushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/sharoushi-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/sharoushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/sharoushi-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/sharoushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/sharoushi-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/sharoushi-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/sharoushi-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -29949,14 +29949,14 @@ window.STORE = {
     "cn": "約 352 頁 (100 畫面) · 四大專業科目 · 申報計算綜合實戰 12 題型 · 考前核心條文數字 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖表 303 張 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/bookkeeper-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/bookkeeper-zh-zh-v4.webp",
-    "en": "assets/covers/bookkeeper-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/bookkeeper-zh-zh-v4.webp",
-    "jp": "assets/covers/bookkeeper-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/bookkeeper-zh-zh-v4.webp",
-    "cn": "assets/covers/bookkeeper-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/bookkeeper-zh-zh-v4.webp"
+    "kr": "assets/covers/bookkeeper-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/bookkeeper-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/bookkeeper-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/bookkeeper-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/bookkeeper-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/bookkeeper-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/bookkeeper-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/bookkeeper-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -30166,14 +30166,14 @@ window.STORE = {
     "cn": "約 430 頁 (100 畫面) · 筆試 3 科目 · 實技 Excel·Access 12 題型 · Windows 11·Office 2021·AI 基礎活用·AI 倫理 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-comskill-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-comskill-kr-ko-v4.webp",
-    "en": "assets/covers/cert-comskill-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-comskill-kr-ko-v4.webp",
-    "jp": "assets/covers/cert-comskill-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-comskill-kr-ko-v4.webp",
-    "cn": "assets/covers/cert-comskill-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-comskill-kr-ko-v4.webp"
+    "kr": "assets/covers/cert-comskill-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-comskill-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-comskill-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-comskill-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-comskill-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-comskill-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-comskill-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-comskill-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -30387,14 +30387,14 @@ window.STORE = {
     "cn": "約 442 頁 (100 畫面) · AICPA CPA Evolution FAR Core（4 小時·50 MCQ＋7 TBS·75 分）· PART 1〜13 · TBS 12 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 303 張 · 表 88 個 · 儲存型檢核表 99 個(604 項) · 計算卡 92 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cpa-far-en-en-card-v4.webp",
-    "big_kr": "assets/covers/cpa-far-en-en-v4.webp",
-    "en": "assets/covers/cpa-far-en-en-card-v4.webp",
-    "big_en": "assets/covers/cpa-far-en-en-v4.webp",
-    "jp": "assets/covers/cpa-far-en-en-card-v4.webp",
-    "big_jp": "assets/covers/cpa-far-en-en-v4.webp",
-    "cn": "assets/covers/cpa-far-en-en-card-v4.webp",
-    "big_cn": "assets/covers/cpa-far-en-en-v4.webp"
+    "kr": "assets/covers/cpa-far-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cpa-far-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/cpa-far-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cpa-far-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cpa-far-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cpa-far-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cpa-far-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cpa-far-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -30606,14 +30606,14 @@ window.STORE = {
     "cn": "約 370 頁 (100 畫面) · 2027 韓國史能力檢定考試（심화）· 50 題・80 分 · 1 級 80 分・2 級 70 分・3 級 60 分 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-khistory-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-khistory-kr-ko-v4.webp",
-    "en": "assets/covers/cert-khistory-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-khistory-kr-ko-v4.webp",
-    "jp": "assets/covers/cert-khistory-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-khistory-kr-ko-v4.webp",
-    "cn": "assets/covers/cert-khistory-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-khistory-kr-ko-v4.webp"
+    "kr": "assets/covers/cert-khistory-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-khistory-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-khistory-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-khistory-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-khistory-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-khistory-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-khistory-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-khistory-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -30832,14 +30832,14 @@ window.STORE = {
     "cn": "約 382 頁 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 四大科目 · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/tw-civil-admin-zh-zh-v4.webp",
-    "en": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/tw-civil-admin-zh-zh-v4.webp",
-    "jp": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/tw-civil-admin-zh-zh-v4.webp",
-    "cn": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/tw-civil-admin-zh-zh-v4.webp"
+    "kr": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/tw-civil-admin-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/tw-civil-admin-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/tw-civil-admin-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/tw-civil-admin-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -31059,14 +31059,14 @@ window.STORE = {
     "cn": "約 402 頁 (100 畫面) · CompTIA A+ V15 Core 1（220-1201）· Core 2（220-1202）· 每科最多 90 題·90 分鐘 · 100–900 分制 · 及格 675/700 · PBQ 12 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 327 張 · 表 88 個 · 儲存型檢核表 101 個(612 項) · 計算卡 26 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/comptia-aplus-en-en-card-v4.webp",
-    "big_kr": "assets/covers/comptia-aplus-en-en-v4.webp",
-    "en": "assets/covers/comptia-aplus-en-en-card-v4.webp",
-    "big_en": "assets/covers/comptia-aplus-en-en-v4.webp",
-    "jp": "assets/covers/comptia-aplus-en-en-card-v4.webp",
-    "big_jp": "assets/covers/comptia-aplus-en-en-v4.webp",
-    "cn": "assets/covers/comptia-aplus-en-en-card-v4.webp",
-    "big_cn": "assets/covers/comptia-aplus-en-en-v4.webp"
+    "kr": "assets/covers/comptia-aplus-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/comptia-aplus-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/comptia-aplus-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/comptia-aplus-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/comptia-aplus-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/comptia-aplus-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/comptia-aplus-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/comptia-aplus-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -31277,14 +31277,14 @@ window.STORE = {
     "cn": "約 346 頁 (100 畫面) · 2027 職業諮詢士2級 · 筆試5科100題·150分 · 實技筆答式150分·60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/cert-job-counselor-kr-ko-v4.webp",
-    "en": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/cert-job-counselor-kr-ko-v4.webp",
-    "jp": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/cert-job-counselor-kr-ko-v4.webp",
-    "cn": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/cert-job-counselor-kr-ko-v4.webp"
+    "kr": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cert-job-counselor-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cert-job-counselor-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cert-job-counselor-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cert-job-counselor-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -31499,14 +31499,14 @@ window.STORE = {
     "cn": "約 142 頁 (100 畫面) · 2027 證券外務員 一種·二種 · 一種 100 題·160 分·440 分滿分（7成 308 分）· 二種 70 題·120 分·300 分滿分（7成 210 分）· 12 類型 · 考前重要數字·條文 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 304 張 · 表 97 個 · 儲存型檢核表 100 盒（522 項）· 附錄 A~G · ¥500."
    },
    "cover": {
-    "kr": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/shoken-gaimuin-jp-ja-v4.webp",
-    "en": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/shoken-gaimuin-jp-ja-v4.webp",
-    "jp": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/shoken-gaimuin-jp-ja-v4.webp",
-    "cn": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/shoken-gaimuin-jp-ja-v4.webp"
+    "kr": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/shoken-gaimuin-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/shoken-gaimuin-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/shoken-gaimuin-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/shoken-gaimuin-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/shoken-gaimuin-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -31719,14 +31719,14 @@ window.STORE = {
     "cn": "約 392 頁 (100 畫面) · 2027 住宅管理士（補）· 1次 120題·150分 · 2次 80題·100分 · 全科目40分以上＋平均60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/housing-manager-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/housing-manager-kr-ko-v4.webp",
-    "en": "assets/covers/housing-manager-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/housing-manager-kr-ko-v4.webp",
-    "jp": "assets/covers/housing-manager-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/housing-manager-kr-ko-v4.webp",
-    "cn": "assets/covers/housing-manager-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/housing-manager-kr-ko-v4.webp"
+    "kr": "assets/covers/housing-manager-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/housing-manager-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/housing-manager-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/housing-manager-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/housing-manager-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/housing-manager-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/housing-manager-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/housing-manager-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -31950,14 +31950,14 @@ window.STORE = {
     "cn": "約 442 頁 (100 畫面) · CFA Level I 2027 · 兩場 135 分鐘（各 90 題）· 180 題 · 三選一 · 答錯不倒扣 · 2026/2027 權重 · Ethics · Quantitative Methods · Economics · Corporate Issuers · FSA · Equity · Fixed Income · Derivatives · Alternative Investments · Portfolio Management · 12 個 Item-Set 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 303 張 · 表 85 個 · 儲存型檢核表 101 個(601 項) · 計算卡 169 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/cfa-l1-en-en-card-v4.webp",
-    "big_kr": "assets/covers/cfa-l1-en-en-v4.webp",
-    "en": "assets/covers/cfa-l1-en-en-card-v4.webp",
-    "big_en": "assets/covers/cfa-l1-en-en-v4.webp",
-    "jp": "assets/covers/cfa-l1-en-en-card-v4.webp",
-    "big_jp": "assets/covers/cfa-l1-en-en-v4.webp",
-    "cn": "assets/covers/cfa-l1-en-en-card-v4.webp",
-    "big_cn": "assets/covers/cfa-l1-en-en-v4.webp"
+    "kr": "assets/covers/cfa-l1-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/cfa-l1-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/cfa-l1-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/cfa-l1-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/cfa-l1-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/cfa-l1-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/cfa-l1-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/cfa-l1-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -32179,14 +32179,14 @@ window.STORE = {
     "cn": "約 416 頁 (100 畫面) · 2027 台灣領隊·導遊人員 國家考試 · 華語導遊·華語領隊 3 科 · 外語類科加考外國語 1 科 · 專業科目 50 題·60 分鐘 · 外國語 80 題·80 分鐘 · 各科平均 60 分及格 · 一科 0 分不予及格 · 發展觀光條例 · 民法旅遊專節與定型化契約 · 領隊實務 · 導遊實務 · 帶團實務情境 12 題型 · 考前核心條文與數字 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tour-guide-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/tour-guide-zh-zh-v4.webp",
-    "en": "assets/covers/tour-guide-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/tour-guide-zh-zh-v4.webp",
-    "jp": "assets/covers/tour-guide-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/tour-guide-zh-zh-v4.webp",
-    "cn": "assets/covers/tour-guide-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/tour-guide-zh-zh-v4.webp"
+    "kr": "assets/covers/tour-guide-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/tour-guide-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/tour-guide-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/tour-guide-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/tour-guide-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/tour-guide-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/tour-guide-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/tour-guide-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -32401,14 +32401,14 @@ window.STORE = {
     "cn": "約 138 頁 (100 畫面) · 日本 危險物取扱者 乙種第4類（乙4）· 五選一 35 題·2 小時 · 各科目 60% 以上 · 報名費 5,300 日圓 · 指定數量與倍數·保安距離·保有空地·第4類 7 品名 · 直前重要用語·計算 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 319 張 · 表 95 個 · 儲存型檢核表 100 盒(511 項) · 附錄 A~G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/otsu4-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/otsu4-jp-ja-v4.webp",
-    "en": "assets/covers/otsu4-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/otsu4-jp-ja-v4.webp",
-    "jp": "assets/covers/otsu4-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/otsu4-jp-ja-v4.webp",
-    "cn": "assets/covers/otsu4-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/otsu4-jp-ja-v4.webp"
+    "kr": "assets/covers/otsu4-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/otsu4-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/otsu4-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/otsu4-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/otsu4-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/otsu4-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/otsu4-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/otsu4-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -32632,14 +32632,14 @@ window.STORE = {
     "cn": "約 324 頁 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識（文字·語彙·文法）·讀解 110 分鐘＋聽解 55 分鐘 · 四選一 約 96 題 · 三區分各 60 分·總分 180 分中合格 100 分·各區分 19 分以上 · 文字·語彙·文法·讀解·聽解 · N1 核心文型 120 選 · 直前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/jlpt-n1-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/jlpt-n1-zh-zh-v4.webp",
-    "en": "assets/covers/jlpt-n1-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/jlpt-n1-zh-zh-v4.webp",
-    "jp": "assets/covers/jlpt-n1-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/jlpt-n1-zh-zh-v4.webp",
-    "cn": "assets/covers/jlpt-n1-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/jlpt-n1-zh-zh-v4.webp"
+    "kr": "assets/covers/jlpt-n1-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/jlpt-n1-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/jlpt-n1-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/jlpt-n1-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/jlpt-n1-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/jlpt-n1-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/jlpt-n1-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/jlpt-n1-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -32859,14 +32859,14 @@ window.STORE = {
     "cn": "約 336 頁 (100 畫面) · 2027 電算會計1級·電算稅務2級 · 韓國稅務士會 國家公認 · 1級60分鐘·2級90分鐘 · 理論30分＋實務70分(KcLep) · 70分以上合格 · 財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 附錄A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/tax-acct-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/tax-acct-kr-ko-v4.webp",
-    "en": "assets/covers/tax-acct-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/tax-acct-kr-ko-v4.webp",
-    "jp": "assets/covers/tax-acct-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/tax-acct-kr-ko-v4.webp",
-    "cn": "assets/covers/tax-acct-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/tax-acct-kr-ko-v4.webp"
+    "kr": "assets/covers/tax-acct-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/tax-acct-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/tax-acct-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/tax-acct-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/tax-acct-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/tax-acct-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/tax-acct-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/tax-acct-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -33093,14 +33093,14 @@ window.STORE = {
     "cn": "約 422 頁 (100 畫面) · CompTIA Network+ N10-009（V9）· 單一考試·最多 90 題·90 分鐘·選擇題＋PBQ · 100–900 分·合格 720 · Networking Concepts 23%·Network Implementation 20%·Network Operations 19%·Network Security 14%·Network Troubleshooting 24% · OSI·TCP/IP·19 埠·子網路·VLSM·IPv6·路由·VLAN·STP·無線·WPA3·SNMP·DHCP·DNS·NTP·VPN·防火牆·PKI·零信任 · 12 個 PBQ 案例 · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 347 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 62 張 · 比較卡 25 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/comptia-net-en-en-card-v4.webp",
-    "big_kr": "assets/covers/comptia-net-en-en-v4.webp",
-    "en": "assets/covers/comptia-net-en-en-card-v4.webp",
-    "big_en": "assets/covers/comptia-net-en-en-v4.webp",
-    "jp": "assets/covers/comptia-net-en-en-card-v4.webp",
-    "big_jp": "assets/covers/comptia-net-en-en-v4.webp",
-    "cn": "assets/covers/comptia-net-en-en-card-v4.webp",
-    "big_cn": "assets/covers/comptia-net-en-en-v4.webp"
+    "kr": "assets/covers/comptia-net-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/comptia-net-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/comptia-net-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/comptia-net-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/comptia-net-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/comptia-net-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/comptia-net-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/comptia-net-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -33322,14 +33322,14 @@ window.STORE = {
     "cn": "約 152 頁 (100 畫面) · 日商簿記3級 · 商業簿記 1 科 · 60 分鐘·100 分·70 分以上合格 · 第1問分錄 45 分·第2問補助簿 20 分·第3問決算 35 分（2027 年 4 月起 45·25·30）· CBT 隨時·統一年 3 次 · 報名費 3,300 日圓 · 簿記基礎·5 要素·現金存款·商品買賣·票據·電子記錄債權·固定資產·租稅公課·股票·試算表·8 大決算整理·精算表·財務報表 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 100 個 · 儲存型檢核表 100 盒(511 項) · 計算卡 48 張 · 比較卡 28 張 · 附錄 A~G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/boki3-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/boki3-jp-ja-v4.webp",
-    "en": "assets/covers/boki3-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/boki3-jp-ja-v4.webp",
-    "jp": "assets/covers/boki3-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/boki3-jp-ja-v4.webp",
-    "cn": "assets/covers/boki3-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/boki3-jp-ja-v4.webp"
+    "kr": "assets/covers/boki3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/boki3-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/boki3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/boki3-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/boki3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/boki3-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/boki3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/boki3-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -33552,14 +33552,14 @@ window.STORE = {
     "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99. KORENART PRESS."
    },
    "cover": {
-    "kr": "assets/covers/tw-trust-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/tw-trust-zh-zh-v4.webp",
-    "en": "assets/covers/tw-trust-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/tw-trust-zh-zh-v4.webp",
-    "jp": "assets/covers/tw-trust-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/tw-trust-zh-zh-v4.webp",
-    "cn": "assets/covers/tw-trust-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/tw-trust-zh-zh-v4.webp"
+    "kr": "assets/covers/tw-trust-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/tw-trust-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/tw-trust-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/tw-trust-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/tw-trust-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/tw-trust-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/tw-trust-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/tw-trust-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -33784,14 +33784,14 @@ window.STORE = {
     "cn": "約 414 頁 (100 畫面) · SQLD（SQL 開發者）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 40 題 80 分 · 總分 60 分以上·各科 40% 以上 · 資料建模·SQL 基本·SQL 活用·視窗函數·階層查詢 · 高分 12 大陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/sqld-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/sqld-kr-ko-v4.webp",
-    "en": "assets/covers/sqld-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/sqld-kr-ko-v4.webp",
-    "jp": "assets/covers/sqld-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/sqld-kr-ko-v4.webp",
-    "cn": "assets/covers/sqld-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/sqld-kr-ko-v4.webp"
+    "kr": "assets/covers/sqld-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/sqld-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/sqld-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/sqld-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/sqld-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/sqld-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/sqld-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/sqld-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -34018,14 +34018,14 @@ window.STORE = {
     "cn": "約 466 頁 (100 畫面) · Microsoft AZ-104: Microsoft Azure Administrator · 100 分鐘·約 40–60 題·1000 分制 700 分合格 · Manage Azure Identities and Governance 20–25%·Implement and Manage Storage 15–20%·Deploy and Manage Azure Compute Resources 20–25%·Implement and Manage Virtual Networking 15–20%·Monitor and Maintain Azure Resources 10–15% · Microsoft Entra ID·Azure RBAC·Azure Policy·資源鎖定·儲存體帳戶·LRS·ZRS·GRS·GZRS·RA-GRS·SAS·Blob·Azure Files·VM·VMSS·ARM·Bicep·App Service·容器·VNet·NSG·負載平衡·VPN Gateway·ExpressRoute·私人端點·Azure Monitor·KQL·Backup·Site Recovery · 12 Scenario Patterns · 核心 60 選 · 實戰 100 題＋詳解 100 · 圖解 348 張 · 表 82 個 · 儲存型檢核表 101 個(606 項) · 計算卡 60 張 · 比較卡 25 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/azure-az104-en-en-card-v4.webp",
-    "big_kr": "assets/covers/azure-az104-en-en-v4.webp",
-    "en": "assets/covers/azure-az104-en-en-card-v4.webp",
-    "big_en": "assets/covers/azure-az104-en-en-v4.webp",
-    "jp": "assets/covers/azure-az104-en-en-card-v4.webp",
-    "big_jp": "assets/covers/azure-az104-en-en-v4.webp",
-    "cn": "assets/covers/azure-az104-en-en-card-v4.webp",
-    "big_cn": "assets/covers/azure-az104-en-en-v4.webp"
+    "kr": "assets/covers/azure-az104-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/azure-az104-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/azure-az104-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/azure-az104-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/azure-az104-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/azure-az104-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/azure-az104-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/azure-az104-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -34256,14 +34256,14 @@ window.STORE = {
     "cn": "約 374 頁 (100 畫面) · ADSP（資料分析準專家）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 10 題 20 分＋第3科目 30 題 60 分 · 總分 60 分以上·各科 40% 以上 · 資料的理解·資料分析規劃·資料分析·統計分析·資料探勘 · 高分 12 大計算與陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/adsp-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/adsp-kr-ko-v4.webp",
-    "en": "assets/covers/adsp-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/adsp-kr-ko-v4.webp",
-    "jp": "assets/covers/adsp-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/adsp-kr-ko-v4.webp",
-    "cn": "assets/covers/adsp-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/adsp-kr-ko-v4.webp"
+    "kr": "assets/covers/adsp-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/adsp-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/adsp-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/adsp-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/adsp-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/adsp-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/adsp-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/adsp-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -34469,14 +34469,14 @@ window.STORE = {
     "cn": "約 152 頁 (100 畫面) · FP3級 100畫面完全攻略（3級ファイナンシャル・プランニング技能検定）（日文版）· 2026 年度 CBT 方式 · 学科 60 題 90 分·36 分以上（60 分滿分）／實技 20 題 60 分·60 分以上（100 分滿分）· 受檢費 學科 4,000 円·實技 4,000 円 · 圖解 341 點 · 表 41 點 · 儲存型檢核表 100 盒（511 項）· 計算卡 133 張 · 比較卡 28 張 · 實戰模擬 100 問 · 詳細解析 100 · 考前核心 60 選 · 附錄 A〜G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/fp3-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/fp3-jp-ja-v4.webp",
-    "en": "assets/covers/fp3-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/fp3-jp-ja-v4.webp",
-    "jp": "assets/covers/fp3-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/fp3-jp-ja-v4.webp",
-    "cn": "assets/covers/fp3-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/fp3-jp-ja-v4.webp"
+    "kr": "assets/covers/fp3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/fp3-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/fp3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/fp3-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/fp3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/fp3-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/fp3-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/fp3-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -34699,14 +34699,14 @@ window.STORE = {
     "cn": "約 394 頁 (100 畫面) · 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例 · 民法 · 土地法 · 公寓大廈管理條例 · 消費者保護法 · 公平交易法 · 平均地權條例 2.0 · 實價登錄 2.0 · 房地合一稅 2.0 · 土地增值稅 · 契稅 · 房屋稅 2.0 · 地價稅 · 贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tw-re-agent-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/tw-re-agent-zh-zh-v4.webp",
-    "en": "assets/covers/tw-re-agent-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/tw-re-agent-zh-zh-v4.webp",
-    "jp": "assets/covers/tw-re-agent-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/tw-re-agent-zh-zh-v4.webp",
-    "cn": "assets/covers/tw-re-agent-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/tw-re-agent-zh-zh-v4.webp"
+    "kr": "assets/covers/tw-re-agent-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/tw-re-agent-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/tw-re-agent-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/tw-re-agent-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/tw-re-agent-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/tw-re-agent-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/tw-re-agent-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/tw-re-agent-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -34934,14 +34934,14 @@ window.STORE = {
     "cn": "約 384 頁 (100 畫面) · 2027 韓國駕照筆試（1種·2種普通）· 韓國道路交通公團 學科考試 · 40 題 40 分鐘·四選一·每題 2.5 分 · 1種普通 70 分(28 題)／2種普通 60 分(24 題) 以上 · 報名費 10,000 韓元 · 2026 年 3 月 9 日改編題庫 · 第1篇 道路交通法用語·駕照制度·交通信號·安全標誌 · 第2篇 通行方法·交叉路口·超車·停車·停靠 · 第3篇 速度·高速公路·惡劣天氣·環保·先進安全 · 第4篇 酒駕·事故處理·記點·行政處分 · 高分 12 大混淆陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 附錄 A~G · ₩4,900."
    },
    "cover": {
-    "kr": "assets/covers/driver-license-kr-ko-card-v4.webp",
-    "big_kr": "assets/covers/driver-license-kr-ko-v4.webp",
-    "en": "assets/covers/driver-license-kr-ko-card-v4.webp",
-    "big_en": "assets/covers/driver-license-kr-ko-v4.webp",
-    "jp": "assets/covers/driver-license-kr-ko-card-v4.webp",
-    "big_jp": "assets/covers/driver-license-kr-ko-v4.webp",
-    "cn": "assets/covers/driver-license-kr-ko-card-v4.webp",
-    "big_cn": "assets/covers/driver-license-kr-ko-v4.webp"
+    "kr": "assets/covers/driver-license-kr-ko-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/driver-license-kr-ko-v4.webp?v=20261224w9",
+    "en": "assets/covers/driver-license-kr-ko-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/driver-license-kr-ko-v4.webp?v=20261224w9",
+    "jp": "assets/covers/driver-license-kr-ko-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/driver-license-kr-ko-v4.webp?v=20261224w9",
+    "cn": "assets/covers/driver-license-kr-ko-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/driver-license-kr-ko-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -35142,14 +35142,14 @@ window.STORE = {
     "cn": "約 444 頁 (100 畫面) · 圖表 350 張 · 儲存型檢核表 101 盒（601 項） · 表格 81 個 · 計算卡 45 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~H · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/aws-clf-en-en-card-v4.webp",
-    "big_kr": "assets/covers/aws-clf-en-en-v4.webp",
-    "en": "assets/covers/aws-clf-en-en-card-v4.webp",
-    "big_en": "assets/covers/aws-clf-en-en-v4.webp",
-    "jp": "assets/covers/aws-clf-en-en-card-v4.webp",
-    "big_jp": "assets/covers/aws-clf-en-en-v4.webp",
-    "cn": "assets/covers/aws-clf-en-en-card-v4.webp",
-    "big_cn": "assets/covers/aws-clf-en-en-v4.webp"
+    "kr": "assets/covers/aws-clf-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/aws-clf-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/aws-clf-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/aws-clf-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/aws-clf-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/aws-clf-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/aws-clf-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/aws-clf-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -35350,14 +35350,14 @@ window.STORE = {
     "cn": "約 446 頁 (100 畫面) · 圖表 356 張 · 儲存型檢核表 101 盒（606 項） · 表格 82 個 · 計算卡 81 張 · 比較卡 25 張 · 重點卡 100 張 · 必備重點 60（C01–C60） · 實戰 100 題＋詳解 100 · 附錄 A~H · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/finra-sie-en-en-card-v4.webp",
-    "big_kr": "assets/covers/finra-sie-en-en-v4.webp",
-    "en": "assets/covers/finra-sie-en-en-card-v4.webp",
-    "big_en": "assets/covers/finra-sie-en-en-v4.webp",
-    "jp": "assets/covers/finra-sie-en-en-card-v4.webp",
-    "big_jp": "assets/covers/finra-sie-en-en-v4.webp",
-    "cn": "assets/covers/finra-sie-en-en-card-v4.webp",
-    "big_cn": "assets/covers/finra-sie-en-en-v4.webp"
+    "kr": "assets/covers/finra-sie-en-en-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/finra-sie-en-en-v4.webp?v=20261224w9",
+    "en": "assets/covers/finra-sie-en-en-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/finra-sie-en-en-v4.webp?v=20261224w9",
+    "jp": "assets/covers/finra-sie-en-en-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/finra-sie-en-en-v4.webp?v=20261224w9",
+    "cn": "assets/covers/finra-sie-en-en-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/finra-sie-en-en-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -35570,14 +35570,14 @@ window.STORE = {
     "cn": "約 220 頁 (100 畫面) · 圖解 367 點 · 儲存型檢核表 100 盒（572 項） · 表 104 點 · 計算卡 245 張 · 比較卡 40 張 · 核心卡 100 張 · 考前核心 60 選（C01~C60） · 實戰模擬 100 題＋詳細解析 100 · 附錄 A~G · ¥490."
    },
    "cover": {
-    "kr": "assets/covers/eisei-jp-ja-card-v4.webp",
-    "big_kr": "assets/covers/eisei-jp-ja-v4.webp",
-    "en": "assets/covers/eisei-jp-ja-card-v4.webp",
-    "big_en": "assets/covers/eisei-jp-ja-v4.webp",
-    "jp": "assets/covers/eisei-jp-ja-card-v4.webp",
-    "big_jp": "assets/covers/eisei-jp-ja-v4.webp",
-    "cn": "assets/covers/eisei-jp-ja-card-v4.webp",
-    "big_cn": "assets/covers/eisei-jp-ja-v4.webp"
+    "kr": "assets/covers/eisei-jp-ja-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/eisei-jp-ja-v4.webp?v=20261224w9",
+    "en": "assets/covers/eisei-jp-ja-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/eisei-jp-ja-v4.webp?v=20261224w9",
+    "jp": "assets/covers/eisei-jp-ja-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/eisei-jp-ja-v4.webp?v=20261224w9",
+    "cn": "assets/covers/eisei-jp-ja-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/eisei-jp-ja-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],
@@ -35791,14 +35791,14 @@ window.STORE = {
     "cn": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法 · 業務員管理規則 · 洗錢防制法 · 個資法 · 金融消費者保護法 · 壽險 · 年金 · 健康 · 傷害 · 稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · US$4.99."
    },
    "cover": {
-    "kr": "assets/covers/tw-life-ins-zh-zh-card-v4.webp",
-    "big_kr": "assets/covers/tw-life-ins-zh-zh-v4.webp",
-    "en": "assets/covers/tw-life-ins-zh-zh-card-v4.webp",
-    "big_en": "assets/covers/tw-life-ins-zh-zh-v4.webp",
-    "jp": "assets/covers/tw-life-ins-zh-zh-card-v4.webp",
-    "big_jp": "assets/covers/tw-life-ins-zh-zh-v4.webp",
-    "cn": "assets/covers/tw-life-ins-zh-zh-card-v4.webp",
-    "big_cn": "assets/covers/tw-life-ins-zh-zh-v4.webp"
+    "kr": "assets/covers/tw-life-ins-zh-zh-card-v4.webp?v=20261224w9",
+    "big_kr": "assets/covers/tw-life-ins-zh-zh-v4.webp?v=20261224w9",
+    "en": "assets/covers/tw-life-ins-zh-zh-card-v4.webp?v=20261224w9",
+    "big_en": "assets/covers/tw-life-ins-zh-zh-v4.webp?v=20261224w9",
+    "jp": "assets/covers/tw-life-ins-zh-zh-card-v4.webp?v=20261224w9",
+    "big_jp": "assets/covers/tw-life-ins-zh-zh-v4.webp?v=20261224w9",
+    "cn": "assets/covers/tw-life-ins-zh-zh-card-v4.webp?v=20261224w9",
+    "big_cn": "assets/covers/tw-life-ins-zh-zh-v4.webp?v=20261224w9"
    },
    "previews": {
     "kr": [],

@@ -1,0 +1,42 @@
+/* pet-demo.css — staging demo bar page for the embeddable mini widget */
+body{background:linear-gradient(180deg,#F2F7FF 0%,#FBFDFF 320px,#FBFDFF 100%);min-height:100vh;padding-bottom:30px}
+.kpd-header{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  height:56px;padding:0 14px;padding-right:228px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+  border-bottom:1.5px solid var(--kp-line);
+}
+.kpd-brand{text-decoration:none;font-weight:900;font-size:22px;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.kpd-brand .b1{color:var(--kp-navy)}
+.kpd-brand .b2{color:var(--kp-orange-2)}
+.kpd-main{max-width:720px;margin:0 auto;padding:16px 12px 0}
+.kpd-card{background:#fff;border:1.5px solid var(--kp-line);border-radius:18px;padding:16px 14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(16,54,139,.06)}
+.kpd-card h1{font-size:23px;font-weight:900;color:var(--kp-navy);margin:0 0 8px;line-height:1.35}
+.kpd-card h2{font-size:17px;font-weight:800;color:var(--kp-navy);margin:0 0 10px}
+.kpd-card p{margin:0 0 10px;color:var(--kp-muted);font-size:15px;line-height:1.65}
+.kpd-hint{font-size:13px!important}
+.kpd-statebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#F8FAFF;border:1.5px solid var(--kp-line);border-radius:12px;padding:10px 12px;margin:4px 0 12px}
+.kpd-state-label{font-weight:700;color:var(--kp-muted);font-size:14px}
+.kpd-state-val{font-weight:900;font-size:17px;color:var(--kp-navy)}
+.kpd-gauge-read{margin-left:auto;font-weight:800;font-size:13.5px;color:#15803D;font-variant-numeric:tabular-nums}
+.kpd-row{display:flex;flex-wrap:wrap;gap:8px}
+.kpd-btn{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--kp-navy);background:#fff;color:var(--kp-navy);font-weight:800;font-size:14px;cursor:pointer}
+.kpd-btn-primary{background:var(--kp-navy);color:#fff}
+.kpd-react{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpd-react button{min-height:46px;border-radius:12px;border:2px solid var(--kp-orange);background:var(--kp-orange-soft);color:#7A2E05;font-weight:800;font-size:13.5px;cursor:pointer;font-family:ui-monospace,Menlo,monospace}
+.kpd-howto{font-size:13px!important}
+.kpd-langbox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kpd-roomlink{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--kp-orange);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.kpd-footer{max-width:720px;margin:4px auto 0;padding:0 14px;text-align:center;color:var(--kp-muted);font-size:12.5px}
+.kpa-langbtn{height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--kp-navy);background:#fff;color:var(--kp-navy);font-weight:700;font-size:14px;cursor:pointer}
+.kpa-langwrap{position:relative}
+.kpa-langmenu{position:absolute;left:0;top:46px;min-width:170px;background:#fff;border:1.5px solid var(--kp-navy);border-radius:14px;box-shadow:0 12px 30px rgba(16,54,139,.22);padding:6px;display:flex;flex-direction:column;gap:2px;z-index:60}
+.kpa-langmenu[hidden]{display:none}
+.kpa-langmenu a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--kp-ink);font-weight:700;font-size:15px}
+.kpa-langmenu a:hover{background:var(--kp-navy-soft)}
+.kpa-langmenu a[aria-current="true"]{background:var(--kp-navy);color:#fff}
+@media (min-width:640px){ .kpd-header{padding-right:218px} }
+@media (max-width:420px){
+  .kpd-react{grid-template-columns:repeat(2,1fr)}
+  .kpd-header{padding-right:222px}
+}
+.kpd-btn-night[aria-pressed="true"]{background:#10368B;color:#fff}

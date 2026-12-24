@@ -2081,6 +2081,7 @@
         o.pages[slug] = np;
         rrSave(o);
         rrGrantCredit();
+        try{window.korenPet&&window.korenPet.react('read_done');}catch(e){} /*W9PET:read_done*/
         var l = currentLang();
         toast(READ_REWARD_TXT[l] || READ_REWARD_TXT.ko, 5600);
         return;
@@ -2969,6 +2970,7 @@
   }
 
   function bootReader(pi) {
+    try{window.korenPet&&window.korenPet.react('read_start');}catch(e){} /*W9PET:read_start*/
     state.readerSlug = pi.slug;
     var lang = normalizeGateLang(htmlLang());
     if (isFreeReaderSlug(pi.slug)) {

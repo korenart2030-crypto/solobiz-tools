@@ -469,7 +469,7 @@
     var favs = readFavs();
     var i = favs.indexOf(id);
     var on;
-    if (i >= 0) { favs.splice(i, 1); on = false; } else { favs.push(id); on = true; }
+    if (i >= 0) { favs.splice(i, 1); on = false; } else { favs.push(id); on = true; try{window.korenPet&&window.korenPet.react('shop_wish');}catch(e){} /*W9PET:shop_wish*/ }
     writeFavs(favs);
     var btns = document.querySelectorAll('button[data-sh-fav]');
     for (var k = 0; k < btns.length; k++) if (btns[k].getAttribute('data-sh-fav') === id) paintStar(btns[k], on);

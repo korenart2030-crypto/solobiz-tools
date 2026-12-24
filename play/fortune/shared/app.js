@@ -307,6 +307,7 @@
     state.report = report;
     g.__fortuneReport = report; /* 검증용(메모리만) */
     renderReport(report);
+    try{window.korenPet&&window.korenPet.react((report&&report.today&&Number(report.today.overallScore)>=59)?'fortune_good':'fortune_care');}catch(e){} /*W9PET:fortune_result*/
     handleConsent(consent, email, input, report);
     var rEl = $('#report');
     rEl.hidden = false;
