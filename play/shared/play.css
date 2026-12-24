@@ -1490,7 +1490,7 @@ body.playing .kn-top{display:none!important}
 .sdt__btn{flex:1 1 120px;min-height:46px;font-size:16px}
 
 /* 윷놀이 */
-.yut__status{font-size:15px}
+.yut__status{font-size:15px;word-break:keep-all}
 .yut__throwrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:2px 0}
 .yut__sticks{display:flex;gap:4px;align-items:center;min-height:34px;padding:2px 6px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
 .yutstick{display:inline-block;width:46px;height:20px;transition:transform .12s}
@@ -1509,7 +1509,7 @@ body.playing .kn-top{display:none!important}
 .yutpiece.is-selectable{cursor:pointer;z-index:4;animation:piecePulse 1.1s ease-in-out infinite}
 .yutpiece.is-selectable::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #F6C93A;pointer-events:none}
 .yutpiece.is-last{animation:pieceLand .4s cubic-bezier(.2,1.6,.4,1)}
-.yut__legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:800;text-align:center}
+.yut__legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:800;text-align:center;word-break:keep-all}
 .yut__lbl--me{color:#144C9E}.yut__lbl--ai{color:#A8261A}
 
 /* 장기 교차점 판 + 팔각 나무알 */
@@ -3649,6 +3649,13 @@ body.kp-cd-on #gv-nowstage{visibility:hidden;}
 #gameview .go-strip,
 #gameview .v6chip.v6chip,
 #gameview .yut__throwrow{padding-left:70px; padding-right:70px;}
+/* 2026-12-24 #72195 — 윷놀이: 30초 초읽기 배지(상단 우측 · 높이 36px)가 갈색 윷가락 줄·상태줄을 덮지 않도록 간격 확보 (390px 겹침 0px) */
+#gameview .yut__throwrow{margin-top:42px}
+#gameview .yut__status{padding-right:78px; padding-left:10px}
+@media (min-width:760px){
+  #gameview .yut__throwrow{margin-top:6px}
+  #gameview .yut__status{padding-right:0; padding-left:0}
+}
 @media (max-width:759px){
   #gameview .mtg__scorebar,
   #gameview .hnd__scorebar{padding-left:84px; padding-right:84px;}

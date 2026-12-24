@@ -1009,6 +1009,20 @@
     var xb = overlay.querySelector(".km-x");
     if (xb) xb.setAttribute("aria-label", x("close", lang));
     if (state.modalView === "coupon") bindCouponModal();
+    /* KMB_WAVE12 — 반려친구 인라인 말풍선(로그인 안내·발송 완료·미가입 전환·등록 완료) */
+    try {
+      var kbKey = ({ find: "login_guide", findSent: "login_sent", signup: "login_guide", done: "signup_done" })[state.modalView] || "";
+      if (kbKey && window.korenPetBubble && typeof korenPetBubble.inline === "function") {
+        if (state.modalCtx && state.modalCtx.bubbleKey) kbKey = state.modalCtx.bubbleKey;
+        var khost = document.createElement("div");
+        khost.setAttribute("data-kpb-host", "member-modal");
+        viewEl.insertBefore(khost, viewEl.firstChild);
+        korenPetBubble.inline(khost, kbKey);
+        var kbox = khost.querySelector("[data-kpb-inline]");
+        if (kbox) { try { kbox.classList.remove("is-pop"); void kbox.offsetWidth; kbox.classList.add("is-pop"); } catch (ePop) {} }
+        try { if (window.korenPet && typeof korenPet.say === "function") korenPet.say(kbKey); } catch (eSay) {}
+      }
+    } catch (eKbM) {}
   }
   function prepareModalFocus() {
     setTimeout(function () {
@@ -2126,12 +2140,24 @@
     var btn = inline ? $("#km-mp-find-submit") : $("#km-find-submit");
     if (btn) { btn.disabled = true; btn.textContent = UI(lang).magic_working || "…"; }
     apiPost("request_magic_link", { email: email, lang: normLang(lang) }).then(function (data) {
+      /* KMB_WAVE12 — 미가입(registered:false) 이메일: 방금 입력한 이메일 그대로 [무료등록] 자동 전환 */
+      if (data && data.registered === false) {
+        try { if (window.korenPet && typeof korenPet.say === "function") korenPet.say("login_unregistered"); } catch (eKbU) {}
+        if (inline) {
+          var box0 = document.getElementById("km-mp-find-done");
+          if (box0) box0.innerHTML = '<p class="km-ok">' + esc(data.message || "") + '</p><button type="button" class="km-btn km-btn--green km-btn--block" data-km-act="signup" data-km-email="' + esc(email) + '">' + esc(x("signup_now", lang)) + "</button>";
+          if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
+        }
+        openModal("signup", { lang: lang, email: email, bubbleKey: "login_unregistered" });
+        return;
+      }
       if (inline) {
         var box = document.getElementById("km-mp-find-done");
         if (box) box.innerHTML = '<p class="km-ok">' + esc((data && data.message) || UI(lang).magic_sent || "") + "</p>";
         if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
+        try { if (window.korenPet && typeof korenPet.say === "function") korenPet.say("login_sent"); } catch (eKbS2) {}
       } else {
-        state.modalCtx = { lang: lang, message: (data && data.message) || UI(lang).magic_sent || "" };
+        state.modalCtx = { lang: lang, message: (data && data.message) || UI(lang).magic_sent || "", bubbleKey: "login_sent" };
         state.modalView = "findSent";
         renderModal();
       }
@@ -3144,6 +3170,8 @@
       apiPost("magic", { m: magic, lang: normLang(state.memberLang || currentLang()) }).then(function (data) {
         if (data && data.token) setSession(data.token, data.member);
         renderMemberPage();
+        /* KMB_WAVE12 — 매직 링크 로그인 완료 말풍선 */
+        try { if (window.korenPet && typeof korenPet.say === "function") korenPet.say("login_done"); } catch (eKbD) {}
       }).catch(function (err) {
         state.magicError = (err && err.code === "INVALID_MAGIC") ? "expired" : "error";
         renderMemberPage();

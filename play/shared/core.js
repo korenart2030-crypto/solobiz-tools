@@ -3070,7 +3070,7 @@
       detect: function (root) { var w = root.querySelector('.mtg'); if (!w || w.getAttribute('data-mtg-over') === '1') return false; var t = w.getAttribute('data-mtg-turn'); return t === 'p' || t === 'pick' || t === 'choice'; },
       act: function (root) {
         var w = root.querySelector('.mtg'); if (!w) return false; var t = w.getAttribute('data-mtg-turn');
-        if (t === 'p') { var b = firstEnabled(w, '.mtg__hand .mtgcard'); if (b) { b.click(); return true; } }
+        if (t === 'p') { var b = firstEnabled(w, '.mtg__hand .mtgcard'); if (b) { b.click(); return true; } /* 2026-12-24 P0 #72141·#72159 — 빈 손패면 15초 초읽기 만료 시 즉시 턴을 넘긴다(hwatu.js wrap.__hwSkipEmpty) */ if (typeof w.__hwSkipEmpty === 'function' && w.__hwSkipEmpty()) return true; }
         if (t === 'pick') { var c = w.querySelector('[data-mtg-choice]'); if (c) { c.click(); return true; } }
         if (t === 'choice') { var s = w.querySelector('[data-mtg-stop-btn]'); if (s) { s.click(); return true; } }
         return false;

@@ -107,6 +107,9 @@ html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-hide,
 html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-inline{display:none!important}
 html body .kpe-wrap .kpw.kpw-inflow .kpw-showtab{flex:0 0 auto;width:32px;height:32px;aspect-ratio:1/1;border-radius:50%;display:none}
 html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-showtab{display:inline-flex!important;align-items:center;justify-content:center}
+/* 2026-12-24 Wave 12 — 접힘(kpw-hidden): 긴 빈 흰 바·말풍선("배고파요, 배고파요...") 0, 작은 32×32 원형 🐾 버튼만 깔끔히 */
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden{width:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-left:auto!important}
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-bubble{display:none!important}
 
 html body .kpe-wrap .kpw.kpw-inflow .kpw-face{
   grid-area:face;width:40px;height:40px;box-shadow:none;border-width:2px;

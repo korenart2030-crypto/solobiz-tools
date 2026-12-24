@@ -298,7 +298,7 @@
       var gm = newGame();
       var alive = true, timer = null, bonusTimer = null, lastMoved = null;
       try { document.getElementById('gameview').classList.add('gv--yut'); } catch (e) {}
-      ctx.onCleanup(function () { alive = false; clearTimeout(timer); clearTimeout(bonusTimer); try { document.getElementById('gameview').classList.remove('gv--yut'); } catch (e) {} });
+      ctx.onCleanup(function () { alive = false; clearTimeout(timer); clearTimeout(bonusTimer); try { clearTimeout(flyClearTimer); KP.clear(flightLayer); } catch (eCF0) {} try { document.getElementById('gameview').classList.remove('gv--yut'); } catch (e) {} });
 
       var status = KP.h('div', { class: 'statusbar yut__status', 'aria-live': 'polite', 'data-yut-status': '1' });
       var throwRow = KP.h('div', { class: 'yut__throwrow' });
@@ -311,6 +311,7 @@
       var destLayer = KP.h('div', { class: 'yutdests', 'data-yut-dests': '1', 'aria-hidden': 'true' });
       var pieceLayer = KP.h('div', { class: 'yutpieces' });
       var flightLayer = KP.h('div', { class: 'yutflight', 'data-yut-flight': '1', 'aria-hidden': 'true' });
+      var flyClearTimer = 0; /* 2026-12-24 #72186 — 비행 윷가락 잔류(5번째 윷) 0: 완료 콜백 + 안전 타이머 1400ms + onCleanup 정리 */
       boardWrap.appendChild(boardSvg); boardWrap.appendChild(destLayer); boardWrap.appendChild(pieceLayer); boardWrap.appendChild(flightLayer);
       var slot = KP.h('div', { class: 'yut__slot', 'data-yut-slot': '1' });
       var legend = KP.h('div', { class: 'yut__legend' });
@@ -363,7 +364,8 @@
         svg += '</svg>';
         boardSvg.innerHTML = svg;
       })();
-      legend.innerHTML = '' + LX('lblMe', '🔵 내 말') + '</span><span class="yut__lbl yut__lbl--ai">' + LX('lblAi', '🔴 AI 말') + '<span class="yut__lbl">' + L('legendHint') + '</span>';
+      /* 2026-12-24 #72186 — 깨진 태그(여는 내 말 span·닫는 AI 말 span 누락) 교정: 「🔴 AI 말내 말을 눌러 이동」 붙음 0 */
+      legend.innerHTML = '<span class="yut__lbl yut__lbl--me">' + LX('lblMe', '🔵 내 말') + '</span>' + '<span class="yut__lbl yut__lbl--ai">' + LX('lblAi', '🔴 AI 말') + '</span>' + '<span class="yut__lbl">' + L('legendHint') + '</span>';
 
       function xyFor(node) { return NODES[node] || [180, 180]; }
       function paint() {
@@ -444,8 +446,12 @@
       /* ---------- 멍석 위 3D 윷가락 비행 ---------- */
       var SPOTS = [[27, 57, -16], [47, 46, 7], [68, 55, -5], [47, 69, 13]];
       function rnd(a, b) { return a + Math.random() * (b - a); }
+      function clearFlight() { if (flyClearTimer) { clearTimeout(flyClearTimer); flyClearTimer = 0; } try { KP.clear(flightLayer); } catch (eCF) {} }
+      function prefersReducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (ePR) { return false; } }
       function flySticks(kind) {
-        KP.clear(flightLayer);
+        clearFlight();
+        /* 2026-12-24 #72186 — prefers-reduced-motion 이면 비행 레이어를 아예 쓰지 않는다 */
+        if (prefersReducedMotion()) return;
         var pat = stickPattern(kind || 'do');
         var W = boardWrap.clientWidth || 360, H = boardWrap.clientHeight || 360;
         /* 던질 때마다 다른 위치·각도·회전·튀김 높이 — 매번 같은 그림이 나오지 않는다 */
@@ -483,12 +489,18 @@
         var kind = rollThrow(gm.rnd);
         renderSticks(kind, true);
         flySticks(kind);
+        /* 2026-12-24 #72186 — 안전 타이머 1400ms: 완료 콜백이 어떤 이유로든 못 비워도 판 하단 잔류 0 */
+        if (flyClearTimer) clearTimeout(flyClearTimer);
+        flyClearTimer = setTimeout(clearFlight, 1400);
         if (KP.sfx && KP.sfx.play) { KP.sfx.play('yutThrow'); KP.sfx.play('yut'); }
         timer = setTimeout(function () { if (alive && KP.sfx && KP.sfx.play) KP.sfx.play('yutLand'); }, 560);
         setStatus(Lf(who === 'me' ? 'throwingYou' : 'throwingAi', {}));
         paint();
         timer = setTimeout(function () {
           if (!alive) return;
+          /* 2026-12-24 #72186 — 착지한 윷가락을 0.5초 보여 준 뒤 비행 레이어를 깔끔히 비운다(잔류 0) */
+          if (flyClearTimer) clearTimeout(flyClearTimer);
+          flyClearTimer = setTimeout(clearFlight, 500);
           renderSticks(kind, false);
           gm.cur = THROW_STEPS[kind];
           /* 참먹이 규칙: 판 위에 말이 없으면 빽도는 도(1칸 전진)로 처리 */

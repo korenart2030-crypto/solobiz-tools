@@ -263,3 +263,28 @@
   .kpb-intro__petwrap, .kpb-intro__pet { width: 128px; height: 128px; }
   .kpb-intro__text { font-size: 14.5px; }
 }
+
+/* Wave 12 — 큰 판 승리 큰 재롱(128px happy) 은 첫 접속 인트로와 같은 규격, 세션 키 소비 0 */
+.kpb-intro.is-celebrate { background: radial-gradient(circle at 50% 26%, rgba(234, 88, 12, .10), rgba(15, 23, 42, .20) 72%); }
+.kpb-intro.is-celebrate .kpb-intro__petwrap::after {
+  content: "✨"; position: absolute; top: -8px; left: -10px; font-size: 20px; pointer-events: none;
+}
+
+/* Wave 12 — 아기 8품종 실사 animated WebP(280×498 · 9:16) 첫 접속 재롱
+   · 영상 자체가 재롱(꼬리 흔들기)이라 CSS 점프는 끄고, 사진 카드(둥근 사각)로 세로 비율 그대로 보여 준다
+   · 비행(포물선 축소)·하트는 기존 규격 그대로 / 영상 없는 단계는 기존 정지 happy WebP + CSS 점프 폴백 */
+.kpb-intro__petwrap.is-anim { width: 132px; height: 232px; animation: none; transform-origin: 50% 92%; }
+.kpb-intro__petwrap.is-anim .kpb-intro__pet,
+.kpb-intro__pet--anim {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 24px;
+  animation: none; border-width: 3px; background: #FFF8EF;
+}
+.kpb-intro.is-flying .kpb-intro__petwrap.is-anim {
+  animation: kpbIntroFly .56s cubic-bezier(.35, .05, .55, .32) forwards;
+  opacity: .92;
+}
+@media (max-width: 480px) {
+  .kpb-intro__petwrap.is-anim { width: 122px; height: 216px; }
+  .kpb-intro__petwrap.is-anim .kpb-intro__pet,
+  .kpb-intro__pet--anim { width: 100%; height: 100%; }
+}

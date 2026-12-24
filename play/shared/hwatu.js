@@ -370,6 +370,16 @@
       ]);
       root.appendChild(wrap);
       root.appendChild(modalHost);
+      /* 2026-12-24 P0 (#72141 · #72159) — 15초 초읽기 만료(autoAct)가 빈 손패에서 아무 일도 못 하고
+         무한 반복되던 문제: core TURN_ADAPTERS.hwatu.act 가 손패가 비었으면 이 훅으로 턴을 넘긴다. */
+      wrap.__hwSkipEmpty = function () {
+        try {
+          if (!alive || st.over) return false;
+          if (phase === 'p_turn' && !st.pHand.length) { nextTurn('p'); return true; }
+          if (phase === 'a_turn' && !st.aHand.length) { nextTurn('a'); return true; }
+        } catch (eSE) {}
+        return false;
+      };
 
       /* 2026-12-24 #67193 — 손패를 고르기 전에 바닥(하이라이트 패)을 누르면
          조용히 초읽기만 되돌리던 문제 → 「아래 손패에서 같은 달 패를 먼저 눌러 주세요!」 1줄 안내 */
@@ -577,6 +587,10 @@
         else if (phase === 'modal_gostop') status.textContent = Lf('myChallenge', { n: p.total });
         else if (phase === 'p_turn') status.textContent = L('myTurn');
         else if (phase === 'a_turn') status.textContent = L('aiTurn');
+        /* 2026-12-24 P0 (#72141 · #72159) 안전망 — 빈 손패로 내 차례가 표시되면 다음 틱에 즉시 턴을 넘긴다 */
+        if (!st.over && phase === 'p_turn' && !st.pHand.length && alive) {
+          timer = setTimeout(safeFn(function () { if (alive && !st.over && phase === 'p_turn' && !st.pHand.length) nextTurn('p'); }, 'emptyHandHeal'), 0);
+        }
         wrap.setAttribute('data-mtg-turn', st.over ? 'over' : (phase === 'modal_gostop' ? 'choice' : (phase === 'modal_choice' ? 'pick' : (phase === 'p_turn' ? 'p' : (phase === 'a_turn' ? 'a' : 'busy')))));
         wrap.setAttribute('data-mtg-over', st.over ? '1' : '0');
         wrap.setAttribute('data-mtg-go', String(st.goBy.length));
@@ -1010,6 +1024,8 @@
       /* ---------- 차례 진행 (사람 눈에 보이는 단계별 연출) ---------- */
       function humanPlay(idx) {
         if (!alive || st.over || phase !== 'p_turn') return;
+        /* 2026-12-24 P0 (#72141 · #72159) — 빈 손패로 내 차례가 오면(15초 만료 클릭 포함) 즉시 턴을 넘긴다 */
+        if (!st.pHand.length) { nextTurn('p'); return; }
         if (idx < 0 || idx >= st.pHand.length) return;
         var card = st.pHand[idx];
         var matches = findMatches(st, card.m);
@@ -1315,6 +1331,10 @@
           return;
         }
         var nxt = prev === 'p' ? 'a' : 'p';
+        /* 2026-12-24 P0 (#72141 · #72159) — 폭탄 등으로 한쪽 손패가 0장이 되면
+           빈 손패 쪽에 턴이 멈춰 15초 초읽기가 무한 반복되던 문제: 손패가 있는 쪽으로 즉시 넘긴다. */
+        if (nxt === 'p' && !st.pHand.length) nxt = 'a';
+        if (nxt === 'a' && !st.aHand.length) nxt = 'p';
         /* 중도 흔들기: 턴을 받은 사람이 같은 달 3장 + 바닥에 그 달 없음 → 선언 */
         var nd = checkHundeul(st, nxt);
         if (nd.length) {
@@ -1341,6 +1361,8 @@
       function aiTurn() {
         try {
           if (!alive || st.over || phase !== 'a_turn') return;
+          /* 2026-12-24 P0 (#72141 · #72159) — AI 손패가 비었으면 낼 패를 찾지 않고 즉시 넘긴다 */
+          if (!st.aHand.length) { nextTurn('a'); return; }
           busyBeat('a');
           var idx = aiChoosePlay(st);
           if (idx < 0 || idx >= st.aHand.length) idx = 0;
