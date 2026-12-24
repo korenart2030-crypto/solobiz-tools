@@ -1,0 +1,229 @@
+/*!
+ * kp-trust-card.css — Wave 15.3 · AI 정밀 인생 상담 「4기둥 신뢰 문구」 미니 안내 (7개국)
+ * 2026-12-25
+ * · 로그인 창 톤: 흰 카드 #FFFFFF + 좌측 4px #EA580C (다크 #16202B / #FB923C)
+ * · C1 미니 카드(끝 카드) · C2 슬림 파트너(로그인 창 톤 한 줄) · C3 결과지 슬림 · C4 허브 각주
+ * · 추가 자동 팝업 0 · 게임 결과 모달 0 · 새 링크는 같은 언어 상대경로만
+ */
+:root {
+  --kp15-bg: #FFFFFF;
+  --kp15-ink: #16202B;
+  --kp15-sub: #475569;
+  --kp15-line: #E2E8F0;
+  --kp15-accent: #EA580C;
+  --kp15-accent-soft: #FFF4EC;
+}
+html[data-theme="dark"] .ct-trust, .dark .ct-trust {
+  --kp15-bg: #16202B; --kp15-ink: #F1F5F9; --kp15-sub: #CBD5E1;
+  --kp15-line: #334155; --kp15-accent: #FB923C; --kp15-accent-soft: #2B1A0E;
+}
+@media (prefers-color-scheme: dark) {
+  html.auto-dark .ct-trust {
+    --kp15-bg: #16202B; --kp15-ink: #F1F5F9; --kp15-sub: #CBD5E1;
+    --kp15-line: #334155; --kp15-accent: #FB923C; --kp15-accent-soft: #2B1A0E;
+  }
+}
+
+/* ── C1 · 미니 카드 (끝 카드) ─────────────────────────────── */
+.ct-trust {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 14px auto;
+  padding: 12px 14px 12px 16px;
+  background: var(--kp15-bg, #FFFFFF);
+  color: var(--kp15-ink, #16202B);
+  border: 1px solid var(--kp15-line, #E2E8F0);
+  border-left: 4px solid var(--kp15-accent, #EA580C);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+  font-family: inherit;
+  line-height: 1.5;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ct-trust__badge {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kp15-accent-soft, #FFF4EC);
+  color: var(--kp15-accent, #EA580C);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.ct-trust__t {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--kp15-ink, #16202B);
+  letter-spacing: -.01em;
+}
+.ct-trust__line {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kp15-ink, #16202B);
+}
+.ct-trust__cmp { display: block; margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--kp15-ink, #16202B); }
+.ct-trust__cmp small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--kp15-sub, #475569); }
+.ct-trust__chip {
+  display: inline-block;
+  margin: 2px 0 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  color: var(--kp15-sub, #475569);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.ct-trust__foot { display: block; margin: 4px 0 0; font-size: 11.5px; font-weight: 500; color: var(--kp15-sub, #475569); }
+.ct-trust__cta {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--kp15-accent, #EA580C);
+  color: #FFFFFF !important;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.ct-trust__cta:hover { filter: brightness(.96); }
+
+/* ── C2 · 슬림 파트너 (로그인 창 톤 한 줄 안내) ───────────── */
+.ct-trust--slim,
+p.fc-partner.ct-trust--slim {
+  display: block;
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  background: var(--kp15-bg, #FFFFFF);
+  color: var(--kp15-ink, #16202B);
+  border: 1px solid var(--kp15-line, #E2E8F0);
+  border-left: 4px solid var(--kp15-accent, #EA580C);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ct-trust--slim b { font-weight: 800; }
+.ct-trust--slim .fc-partner-link { color: var(--kp15-accent, #EA580C); font-weight: 800; text-decoration: underline; }
+.ct-trust--slim .ct-trust__cmp { display: inline; margin: 0; font-size: 12.5px; font-weight: 600; }
+.ct-trust--slim .ct-trust__cmp small { display: inline; font-size: 11px; }
+.ct-trust--slim .ct-trust__foot { display: block; margin: 3px 0 0; font-size: 11px; }
+
+/* ── C3 · 결과지 슬림 카드 (표 없음) ─────────────────────── */
+.ct-trust--result { margin: 16px auto; }
+.ct-trust--result .ct-trust__t { font-size: 14.5px; }
+
+/* ── C4 · 허브 각주 ─────────────────────────────────────── */
+.ct-trust--hubfoot {
+  display: block;
+  margin: 8px auto 0;
+  max-width: 720px;
+  padding: 8px 12px;
+  background: var(--kp15-bg, #FFFFFF);
+  color: var(--kp15-sub, #475569);
+  border: 1px solid var(--kp15-line, #E2E8F0);
+  border-left: 4px solid var(--kp15-accent, #EA580C);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* ── fortune 허브 상단 ac-feature 슬림 (200px+ → ~100px) ── */
+html body section.ac-feature.ac-feature--slim {
+  padding: 8px 12px !important;
+  margin: 10px 0 !important;
+}
+html body section.ac-feature.ac-feature--slim .ac-feature__in {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-areas: "badge btn" "title btn" "mini btn" !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  row-gap: 1px !important;
+  padding: 0 !important;
+}
+html body section.ac-feature.ac-feature--slim .ac-feature__badge {
+  grid-area: badge !important;
+  justify-self: start !important;
+  font-size: 10.5px !important;
+  padding: 2px 6px !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+html body section.ac-feature.ac-feature--slim .ac-feature__t {
+  grid-area: title !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+html body section.ac-feature.ac-feature--slim .ac-feature__d,
+html body section.ac-feature.ac-feature--slim .ac-feature__note { display: none !important; }
+html body section.ac-feature.ac-feature--slim .ac-feature__mini {
+  grid-area: mini !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: #475569 !important;
+}
+html body section.ac-feature.ac-feature--slim .ac-feature__btn {
+  grid-area: btn !important;
+  align-self: center !important;
+  min-height: 36px !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 132px !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+@media (max-width: 600px) {
+  html body section.ac-feature.ac-feature--slim { padding: 8px 10px !important; }
+  html body section.ac-feature.ac-feature--slim .ac-feature__btn {
+    width: auto !important;
+    max-width: 120px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* ── read(de/fr/es) W152-05 안전 부착 보조 ─────────────── */
+.mz-aff--read-safe { margin: 18px auto !important; }
+
+/* ── RA-P1-4 · 흰 스킨에서도 「AI 정밀 인생 상담」 대표 카드 강조 복원 ── */
+html body:not(.dark) .ac-feature:not(.ac-feature--slim) {
+  background: linear-gradient(150deg, #10368B 0%, #1E4FBF 55%, #2F6BE0 100%) !important;
+  border: 2px solid #FFD75E !important;
+  box-shadow: 0 10px 26px -8px rgba(16, 54, 139, .45) !important;
+}
+html body:not(.dark) .ac-feature:not(.ac-feature--slim) .ac-feature__badge {
+  background: #FFD75E !important; color: #3A2400 !important; border-color: #FFD75E !important;
+}
+html body:not(.dark) .ac-feature:not(.ac-feature--slim) .ac-feature__t { color: #FFFFFF !important; }
+html body:not(.dark) .ac-feature:not(.ac-feature--slim) .ac-feature__d { color: #EAF1FF !important; }
+html body:not(.dark) .ac-feature:not(.ac-feature--slim) .ac-feature__note { color: #D5E2FF !important; }
+html body:not(.dark) .ac-feature:not(.ac-feature--slim) .ac-feature__btn {
+  background: #FFD75E !important; color: #2A1A00 !important; border-color: #FFD75E !important;
+}
+/* 상단 슬림 카드: 옅은 파란 틴트 + 파란 강조 테두리 (촌스럽지 않게) */
+html body:not(.dark) section.ac-feature.ac-feature--slim {
+  background: #F3F7FF !important;
+  border: 1.5px solid #1E4FBF !important;
+  box-shadow: 0 2px 8px -4px rgba(16, 54, 139, .35) !important;
+}
+html body:not(.dark) section.ac-feature.ac-feature--slim .ac-feature__badge {
+  background: #1E4FBF !important; color: #FFFFFF !important; border-color: #1E4FBF !important;
+}

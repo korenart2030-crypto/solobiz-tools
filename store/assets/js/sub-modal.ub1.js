@@ -637,7 +637,7 @@
       if (km && typeof km.openSignup === 'function') {
         km.openSignup({ slug: b.slug, bookTitle: b.title || '', lang: b.lang, from: 'buy-single' });
       } else {
-        location.href = S.cfg.memberUrl + '?lang=' + encodeURIComponent(startLang4(b.lang)) + '&open=find';
+        location.href = S.cfg.memberUrl + '?lang=' + encodeURIComponent(startLang4(b.lang)) + '&open=signup';
       }
       return;
     }
@@ -1265,7 +1265,7 @@
       if ('serviceWorker' in navigator) {
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
-          navigator.serviceWorker.register('/sw.js?v=20261224w152', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          navigator.serviceWorker.register('/sw.js?v=20261225w1', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
             try { reg.update(); } catch (e) {}
           }).catch(function () {});
         }

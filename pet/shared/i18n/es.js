@@ -111,7 +111,7 @@ window.KP_I18N={
  "demo.dayNow": "Fecha simulada: +{n} día(s)",
  "demo.previewLabel": "Sugerencias en esta etapa: ",
  "demo.reset": "Empezar de nuevo",
- "footer.proto": "Vista previa de pruebas — antes de conectar al servicio real",
+ "footer.proto": "Compañero",
  "w.game_win": "¡Ganaste! ¡Qué genial!",
  "w.game_lose": "¡No pasa nada, la próxima ganas!",
  "w.read_start": "¡Leamos juntos! Disfrútalo.",

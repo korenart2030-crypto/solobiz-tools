@@ -774,7 +774,7 @@
 
     mountReviews(root);
     renderAds();
-    /* 2026-12-24 — AI 정밀 상담 문맥 맞춤 카드 (무료: 섹션 사이 3장 + 끝 1장 · 구독자/광고없음: 끝 1장만) */
+    /* 2026-12-24 — AI 정밀 인생 상담 문맥 맞춤 카드 (무료: 섹션 사이 3장 + 끝 1장 · 구독자/광고없음: 끝 1장만) */
     try { if (g.ConsultPromo && g.ConsultPromo.mount) g.ConsultPromo.mount(root, { topic: 'general' }); } catch (eCP) {}
   }
 

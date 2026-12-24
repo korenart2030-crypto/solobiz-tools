@@ -30,19 +30,19 @@
       PC에서 자동으로 모바일 안내 토스트가 뜹니다.
    ===================================================================== */
 window.FORTUNE_PARTNERS = {
-  /* WAVE3-CONSULT (#68466) — 외부 사주·운세 제휴(육공사주) 제거 → KORENART 자체 AI 정밀 상담 연결 */
+  /* WAVE3-CONSULT (#68466) — 외부 사주·운세 제휴(육공사주) 제거 → KORENART 자체 AI 정밀 인생 상담 연결 */
   ko: {
     id: 'ai-consult',
     internal: true,
-    name: 'AI 정밀 상담',
+    name: 'AI 정밀 인생 상담',
     latin: 'korenart.kr/consult',
     operator: 'KORENART 자체 AI 상담 · 정통 명리와 타로 교차 검증',
-    tag: '자체 추천 서비스 · AI 정밀 상담',
-    headline: '더 깊은 풀이, AI 정밀 상담에서 이어가기',
-    intro: '이 페이지의 무료 풀이를 넘어, 궁금한 점을 직접 질문하고 답을 받아 보세요. 정통 명리와 타로를 교차 검증하는 KORENART 자체 AI 정밀 상담입니다.',
+    tag: '자체 추천 서비스 · AI 정밀 인생 상담',
+    headline: '더 깊은 풀이, AI 정밀 인생 상담에서 이어가기',
+    intro: '이 페이지의 무료 풀이를 넘어, 궁금한 점을 직접 질문하고 답을 받아 보세요. 정통 명리와 타로를 교차 검증하는 KORENART 자체 AI 정밀 인생 상담입니다.',
     trustLine: '사람인 척하지 않는 솔직한 AI 상담 — 근거가 되는 사주·운세 원리를 함께 짚어 드립니다.',
     url: 'https://korenart.kr/play/fortune/ko/consult/',
-    cta: 'AI 정밀 상담 보기 →',
+    cta: 'AI 정밀 인생 상담 보기 →',
     services: [
       { icon: '💬', title: '질문 1회당 음성 최대 5분', desc: '궁금한 점을 직접 묻고, 맥락을 이어서 답을 받습니다.', badge: '총 5회' },
       { icon: '🧭', title: '정통 명리 × 타로 교차 검증', desc: '사주·오행·대운과 타로·출생차트를 함께 대조해 해석합니다.', badge: '₩2,900' },
@@ -50,7 +50,7 @@ window.FORTUNE_PARTNERS = {
     ],
     counselors: [],
     priceNote: '₩2,900 · 총 5회 · 질문 1회당 음성 최대 5분 · 72시간 유지 · A4 인쇄/PDF 평생 소장 (광고 0%)',
-    disclosure: 'KORENART가 직접 운영하는 자체 AI 정밀 상담입니다(제휴·광고 수수료 없음). AI가 정밀하게 풀이하며 사람 상담사가 아니라는 점을 솔직하게 안내합니다.'
+    disclosure: 'KORENART가 직접 운영하는 자체 AI 정밀 인생 상담입니다(제휴·광고 수수료 없음). AI가 정밀하게 풀이하며 사람 상담사가 아니라는 점을 솔직하게 안내합니다.'
   },
   en: null,
   ja: null,

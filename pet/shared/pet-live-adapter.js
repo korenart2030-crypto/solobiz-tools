@@ -84,7 +84,7 @@
   }
   function isFortuneUser() {
     try {
-      if (jget('korenart_consult_session_v1')) return true;   /* AI 정밀 상담 세션 보유 */
+      if (jget('korenart_consult_session_v1')) return true;   /* AI 정밀 인생 상담 세션 보유 */
       var m = member();
       if (m && Object.prototype.toString.call(m.interests) === '[object Array]' && m.interests.indexOf('fortune') >= 0) return true;
       if (ls('fortune_spider_rot_v1')) return true;           /* 사주 리포트를 한 번이라도 본 기기 */

@@ -111,7 +111,7 @@ window.KP_I18N={
  "demo.dayNow": "시뮬레이션 날짜: +{n}일",
  "demo.previewLabel": "이 단계 전환 제안: ",
  "demo.reset": "처음부터",
- "footer.proto": "스테이징 미리보기 — 실제 서비스 연결 전",
+ "footer.proto": "반려친구",
  "w.game_win": "이겼어요! 정말 대단해요!",
  "w.game_lose": "괜찮아요, 다음에 또 이겨요!",
  "w.read_start": "같이 읽어요! 재미있게 봐요.",

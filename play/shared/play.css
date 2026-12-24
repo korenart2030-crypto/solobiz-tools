@@ -3873,3 +3873,8 @@ html body .ux-tlogo__mark, html body .ux-tlogo__tx small,
 html body .sh-brand__mark, html body .brand-mark, html body .vlt-brand i,
 html body .brand .logo{display:none!important;}
 /* ==== end 67787-logo-cleanup-20261224 ==== */
+
+/* W153 RA-P1-1 — 제휴 카드(.affbox) 제목 ↔ 배지 겹침 0 (7개국 · 390px) */
+.affbox{display:flex;flex-direction:column;gap:8px}
+.affbox__tag{position:static;align-self:flex-start}
+.affbox a{padding-right:0}

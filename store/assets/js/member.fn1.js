@@ -1448,8 +1448,9 @@
       '<label class="km-label" for="km-find-email">' + esc(ui.magic_email_label || "") + "</label>" +
       '<input id="km-find-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
       '<p class="km-err" id="km-find-err" role="alert"></p>' +
-      '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-find-submit" data-km-act="find-submit">' + esc(ui.magic_button || "") + "</button>" +
-      '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-kpin6="login">' + esc(window.KorenartPin6 && window.KorenartPin6.t ? window.KorenartPin6.t("login_cta", lang) : "6자리 간편 번호로 로그인") + "</button>" +
+      '<button type="button" class="km-btn km-btn--green km-btn--block km-find-pin" id="km-find-pin" data-kpin6="login">' + esc(window.KorenartPin6 && window.KorenartPin6.t ? window.KorenartPin6.t("login_cta", lang) : "6자리 간편 번호로 로그인") + "</button>" +
+      '<p class="km-note km-find-note" style="margin:6px 0 8px;font-size:12px;line-height:1.45;color:#64748B">' + esc(ui.magic_pin_note || "") + "</p>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" id="km-find-submit" data-km-act="find-submit">' + esc(ui.magic_button || "") + "</button>" +
       '<button type="button" class="km-link km-center" data-km-act="signup">' + esc(ui.no_account || "") + "</button>";
   }
 
@@ -2729,23 +2730,38 @@
     ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
           l1: "① 먼저 AI 무료 가입(20초) → 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
           l2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)",
-          l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900($2.99/¥390) 구독",
-          share: "공유하기", play: "🎮 GAMEOK 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
+          l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독",
+          share: "공유하기", play: "🎮 코렌아트 플레이 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
           l1: "① First: free AI sign-up (20 s) → 5 free book passes · then email · share with a friend if you need more",
           l2: "② Read 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish 25)",
-          l3: "③ Prefer it simple, no ads → ₩2,900 ($2.99 / ¥390) a month",
-          share: "Share", play: "🎮 GAMEOK free game playground", aria: "How to read one book free every day" },
+          l3: "③ Prefer it simple, no ads → $2.99 a month",
+          share: "Share", play: "🎮 KORENART PLAY free game playground", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
           l1: "① まずAI無料登録（20秒）→ 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
           l2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・25画面読み切った日のみ）",
-          l3: "③ 広告なしですっきり読みたい方は月額 ¥390（₩2,900 / $2.99）プラン",
-          share: "シェアする", play: "🎮 GAMEOK 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
+          l3: "③ 広告なしですっきり読みたい方は月額 ¥390 プラン",
+          share: "シェアする", play: "🎮 KORENART PLAY 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
           l1: "① 先免費註冊 AI（20 秒）→ 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
           l2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完 25 畫面的當天）",
-          l3: "③ 想更輕鬆無廣告 → 每月 $2.99（₩2,900 / ¥390）訂閱",
-          share: "分享", play: "🎮 GAMEOK 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" }
+          l3: "③ 想更輕鬆無廣告 → 每月 US$2.99 訂閱",
+          share: "分享", play: "🎮 KORENART PLAY 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" },
+    de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es",
+          l1: "① Zuerst AI-Konto kostenlos (20 Sek.) → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen",
+          l2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (8+ Sek. pro Bildschirm · max. 1 pro Tag · nur an Tagen mit 25)",
+          l3: "③ Einfach ohne Werbung → 2,99 € im Monat",
+          share: "Teilen", play: "🎮 KORENART PLAY kostenloser Spielplatz", aria: "Täglich 1 Buch kostenlos lesen" },
+    fr: { title: "🎁 Lire 1 livre gratuit chaque jour",
+          l1: "① D’abord le compte AI gratuit (20 s) → 5 passes gratuits · plus besoin ? e-mail · inviter un ami",
+          l2: "② Lire 25 écrans payants → +1 pass gratuit (8 s+ par écran · max. 1 par jour · les jours où 25 écrans sont lus)",
+          l3: "③ Plus simple, sans pub → 2,99 € par mois",
+          share: "Partager", play: "🎮 KORENART PLAY espace de jeux gratuits", aria: "Lire 1 livre gratuit chaque jour" },
+    es: { title: "🎁 Leer 1 libro gratis cada día",
+          l1: "① Primero registro AI gratis (20 s) → 5 pases gratis · ¿más? correo · invitar a un amigo",
+          l2: "② Leer 25 pantallas de pago → +1 pase gratis (8 s+ por pantalla · máx. 1 al día · solo los días que leas 25)",
+          l3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes",
+          share: "Compartir", play: "🎮 KORENART PLAY zona de juegos gratis", aria: "Leer 1 libro gratis cada día" }
   };
   function mountProductHub() {
     var pi = pathInfo();
@@ -3411,6 +3427,8 @@
     renderMemberPage();
     /* 2026-12-22 — 상단 마스터 프레임 '로그인' 으로 들어오면 이메일 로그인 모달을 바로 연다 (?open=find) */
     if (sp.get("open") === "find" && !isLoggedIn()) { try { setTimeout(function () { openModal("find", { lang: state.memberLang || htmlLang(), email: sp.get("email") || "" }); }, 60); } catch (e) {} }
+    /* W153: sub-modal 단건구매 낙하산 → 이메일 등록 모달 */
+    if (sp.get("open") === "signup" && !isLoggedIn()) { try { setTimeout(function () { openModal("signup", { lang: state.memberLang || htmlLang(), email: sp.get("email") || "" }); }, 60); } catch (e) {} }
   }
 
   /* ------------------------------------------------ delegated clicks */
@@ -3958,7 +3976,7 @@
   (function () {
     try {
       var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
-      var v6 = "?v=20261224w152";
+      var v6 = "?v=20261225w1";
       if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
       if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js" + v6; s6.defer = true; document.head.appendChild(s6); }
     } catch (eKP6L) {}

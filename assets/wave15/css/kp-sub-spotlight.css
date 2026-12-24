@@ -127,3 +127,7 @@ body.dark .kp-spot__list li,[data-theme="dark"] .kp-spot__list li{color:#E2E8F0;
 
 /* W15-MICROFIX-20261224 — 리더 인라인 h3{border-left:4px gold} 등 전역 제목 규칙 차단 */
 .kp-spot .kp-spot__title{border-left:0!important;padding-left:0!important;margin-left:0!important;color:var(--kp-spot-ink)!important;background:none!important}
+
+/* W153 RA-P1-3 — 구독 스포트라이트 할인 배지(.kp-spot__disc) 가로 넘침 0 (fr/es) */
+.kp-spot__top{flex-wrap:wrap;row-gap:4px}
+.kp-spot__disc{margin-left:auto;max-width:100%;white-space:normal;line-height:1.25;text-align:center}

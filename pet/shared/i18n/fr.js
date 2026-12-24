@@ -111,7 +111,7 @@ window.KP_I18N={
  "demo.dayNow": "Date simulée : +{n} jour(s)",
  "demo.previewLabel": "Suggestions à ce stade : ",
  "demo.reset": "Recommencer",
- "footer.proto": "Aperçu de préproduction — avant la mise en service",
+ "footer.proto": "Compagnon",
  "w.game_win": "Gagné ! Bravo !",
  "w.game_lose": "Pas grave, tu gagneras la prochaine fois !",
  "w.read_start": "Lisons ensemble ! Prends du plaisir.",

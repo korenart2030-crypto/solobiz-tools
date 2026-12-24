@@ -122,6 +122,8 @@
     }
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
       c.slug = m[1]; c.page = "read"; c.free = isFreeSlug(m[1]);
+      /* W153 W152-05: de/fr/es 리더 안전 부착 — 게이트/잠금 없이 제휴·광고만 (속성 1개로 제어) */
+      if (document.documentElement.getAttribute("data-mz-read-free") === "1") c.free = true;
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
       c.lang = pageLang();
@@ -888,13 +890,13 @@
      · en/ja/zh : 피클 배너·피클 5장 보너스 UI 완전 제거 → [이메일 무료 1권 + 친구 초대(1+1)] 배너
                   (+ PartnerStack 승인 후 monetize-config.js globalAI.partners[].url 이 채워지면 고단가 AI 제휴 링크 자동 표시, data-mz-global-ai) */
   var PICKLE_HINT_TXT = {
-    ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 5권 열람권이 자동 지급됩니다",
-    en: "Open in a new tab, stay 20 seconds and come back — 5 free book passes are added automatically.",
-    ja: "新しいタブで開いて20秒たったらこのページに戻るだけで、無料閲覧券5枚が自動付与されます。",
-    zh: "在新分頁開啟並停留 20 秒後回到本頁，任選 5 本書的免費閱覽券會自動發放。",
-    de: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben.",
-    fr: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 5 Pass Livre sont ajoutés automatiquement.",
-    es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 5 pases de libro automáticamente."
+    ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 5권 열람권이 자동 지급됩니다 — 무료 로그인(이메일) 후 지급됩니다.",
+    en: "Open in a new tab, stay 20 seconds and come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
+    ja: "新しいタブで開いて20秒たったらこのページに戻るだけで、無料閲覧券5枚が自動付与されます。 — 無料ログイン（メール）後に付与されます。",
+    zh: "在新分頁開啟並停留 20 秒後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
+    de: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
+    fr: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 5 Pass Livre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
+    es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 5 pases de libro automáticamente. — se requiere inicio de sesión gratuito (correo)."
   };
   /* W152-BANNER-20261224 (#73855) — 리더·상세 배너 문구 전면 정리:
      제목(l1) · 부제(l2) · 버튼(guest/login) · 각주(REF_ABUSE_NOTE) 4단 구조, 이모지 0, 같은 규칙 문장 중복 0, 7개국 현지화.
@@ -1460,6 +1462,9 @@
     var usTag = ((M.amazon || {}).usTag || "").trim();
     var jpTag = ((M.amazon || {}).jpTag || "").trim();
     var ukTag = ((M.amazon || {}).ukTag || "").trim();
+    var deTag = ((M.amazon || {}).deTag || "").trim();
+    var frTag = ((M.amazon || {}).frTag || "").trim();
+    var esTag = ((M.amazon || {}).esTag || "").trim();
 
     items.forEach(function (it) {
       if (!it || !it.q) return;
@@ -1468,6 +1473,15 @@
         url = "https://www.coupang.com/np/search?q=" + encodeURIComponent(it.q);
         if (/^AF[0-9A-Za-z]+$/.test(cAf)) { url += "&lptag=" + encodeURIComponent(cAf); paid = true; }
         store = "쿠팡";
+      } else if (lang === "de" && deTag) {
+        url = "https://www.amazon.de/s?language=de_DE&k=" + encodeURIComponent(it.q) + "&tag=" + encodeURIComponent(deTag);
+        paid = true; store = "Amazon.de";
+      } else if (lang === "fr" && frTag) {
+        url = "https://www.amazon.fr/s?language=fr_FR&k=" + encodeURIComponent(it.q) + "&tag=" + encodeURIComponent(frTag);
+        paid = true; store = "Amazon.fr";
+      } else if (lang === "es" && esTag) {
+        url = "https://www.amazon.es/s?language=es_ES&k=" + encodeURIComponent(it.q) + "&tag=" + encodeURIComponent(esTag);
+        paid = true; store = "Amazon.es";
       } else if (lang === "ja" && jpTag) {
         /* 일본어 페이지: 미국 amazon.com 대신 일본 amazon.co.jp + 일본어 검색어 + tag=korenart-22 */
         url = "https://www.amazon.co.jp/s?language=ja_JP&k=" + encodeURIComponent(it.q);
@@ -1643,22 +1657,31 @@
       ko: "이 자료와 함께 쓰면 좋은 도구",
       en: "Tools that go with this",
       ja: "この資料と一緒に使う道具",
-      zh: "配套實用工具"
+      zh: "配套實用工具",
+      de: "Nützliche Tools dazu",
+      fr: "Outils utiles à utiliser avec ce guide",
+      es: "Herramientas útiles para acompañar esta guía"
     };
     var headsList = {
       ko: "함께 쓰면 좋은 실용 도구",
       en: "Handy tools that go with our kits",
       ja: "一緒に使うと便利な道具",
-      zh: "配套實用工具"
+      zh: "配套實用工具",
+      de: "Nützliche Alltagstools",
+      fr: "Des outils pratiques à emporter",
+      es: "Herramientas prácticas que complementan tu kit"
     };
-    var badges = { ko: "추천", en: "PICK", ja: "おすすめ", zh: "推薦" };
+    var badges = { ko: "추천", en: "PICK", ja: "おすすめ", zh: "推薦", de: "TIPP", fr: "TOP", es: "TOP" };
     var notes = {
       ko: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
       en: "As an Amazon Associate we earn from qualifying purchases. (Amazon.com · Amazon.co.uk)",
       ja: "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。",
-      zh: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。"
+      zh: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。",
+      de: "Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. (Amazon.de)",
+      fr: "En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises. (Amazon.fr)",
+      es: "Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. (Amazon.es)"
     };
-    var refWord = { ko: "추천 툴", en: "tool", ja: "ツール", zh: "工具" };
+    var refWord = { ko: "추천 툴", en: "tool", ja: "ツール", zh: "工具", de: "Tool", fr: "outil", es: "herramienta" };
 
     nodes.forEach(function (node) {
       var isTop = node.getAttribute("data-mz-aff") === "top";   /* (예전) 목록 상단 1줄 바 */
@@ -3688,7 +3711,10 @@
     ko: { free: "🎁 무료 · 광고 포함 — 읽는 동안 광고가 함께 표시됩니다." },
     en: { free: "🎁 Free · Ad-supported — ads are shown while you read." },
     ja: { free: "🎁 無料・広告あり — 読んでいる間に広告が表示されます。" },
-    zh: { free: "🎁 免費・含廣告 — 閱讀時會顯示廣告。" }
+    zh: { free: "🎁 免費・含廣告 — 閱讀時會顯示廣告。" },
+    de: { free: "🎁 Kostenlos · werbefinanziert — während des Lesens werden Anzeigen eingeblendet." },
+    fr: { free: "🎁 Gratuit · avec publicité — des annonces s’affichent pendant votre lecture." },
+    es: { free: "🎁 Gratis · con anuncios — mientras lees se muestran anuncios." }
   };
   function mountReaderFlag() {
     if (C.page !== "read") return;
@@ -4189,13 +4215,58 @@
       btnAll: "📚 列印全部可閱讀內容 · 儲存 PDF",
       tip: "若要存成 PDF，請在列印視窗的「目的地」選擇<b>「另存為 PDF」</b>。",
       close: "關閉"
+    },
+    de: {
+      btn: "Drucken", title: "Druckhinweis",
+      lead: "Anzeigen, Banner, Menüs und Schaltflächen werden automatisch weggelassen — nur Text und Abbildungen werden sauber auf A4 gedruckt.",
+      scopeK: "Druckbereich",
+      previewRange: "1–{N} {U} (Vorschau)",
+      paidRange: "Alle {N} {U} (gekauft)",
+      fullRange: "Alle {N} {U} (lesbar)",
+      lockedNote: "Die übrigen {M} {U} bleiben gesperrt und werden nicht gedruckt.",
+      curNow: "Aktuell {U1}: {C} / {N}",
+      btnCur: "📄 Nur diese Seite drucken",
+      btnAll: "📚 Alle lesbaren Seiten drucken · als PDF speichern",
+      tip: "Zum Speichern als PDF wählen Sie im Druckdialog als Ziel <b>Als PDF speichern</b>.",
+      close: "Schließen"
+    },
+    fr: {
+      btn: "Imprimer", title: "Guide d’impression",
+      lead: "Publicités, bannières, menus et boutons sont automatiquement exclus — seuls le texte et les figures sont imprimés proprement au format A4.",
+      scopeK: "Plage d’impression",
+      previewRange: "1–{N} {U} (aperçu)",
+      paidRange: "Tout {N} {U} (acheté)",
+      fullRange: "Tout {N} {U} (disponible)",
+      lockedNote: "Les {M} {U} restantes restent verrouillées et ne sont pas imprimées.",
+      curNow: "Actuel {U1} : {C} / {N}",
+      btnCur: "📄 Imprimer uniquement cette page",
+      btnAll: "📚 Imprimer toutes les pages disponibles · Enregistrer en PDF",
+      tip: "Pour enregistrer en PDF, choisissez <b>Enregistrer au format PDF</b> comme destination dans la fenêtre d’impression.",
+      close: "Fermer"
+    },
+    es: {
+      btn: "Imprimir", title: "Guía de impresión",
+      lead: "Los anuncios, banners, menús y botones se excluyen automáticamente — solo se imprime el texto y las figuras, ajustado a papel A4.",
+      scopeK: "Rango de impresión",
+      previewRange: "1–{N} {U} (vista previa)",
+      paidRange: "Todo {N} {U} (comprado)",
+      fullRange: "Todo {N} {U} (disponible)",
+      lockedNote: "Las {M} {U} restantes siguen bloqueadas y no se imprimen.",
+      curNow: "Actual {U1}: {C} / {N}",
+      btnCur: "📄 Imprimir solo esta página",
+      btnAll: "📚 Imprimir todas las páginas disponibles · Guardar en PDF",
+      tip: "Para guardar en PDF, elige <b>Guardar como PDF</b> como destino en el diálogo de impresión.",
+      close: "Cerrar"
     }
   };
   var PRINT_UNIT = {
     ko: { page: { U: "화면", UC: "화면", U1: "화면" }, comic: { U: "컷", UC: "컷", U1: "컷" } },
     en: { page: { U: "pages", UC: "Pages", U1: "page" }, comic: { U: "cuts", UC: "Cuts", U1: "cut" } },
     ja: { page: { U: "ページ", UC: "ページ", U1: "ページ" }, comic: { U: "コマ", UC: "コマ", U1: "コマ" } },
-    zh: { page: { U: "頁", UC: "頁", U1: "頁" }, comic: { U: "格", UC: "格", U1: "格" } }
+    zh: { page: { U: "頁", UC: "頁", U1: "頁" }, comic: { U: "格", UC: "格", U1: "格" } },
+    de: { page: { U: "Seiten", UC: "Seiten", U1: "Seite" }, comic: { U: "Panels", UC: "Panels", U1: "Panel" } },
+    fr: { page: { U: "pages", UC: "Pages", U1: "page" }, comic: { U: "cases", UC: "Cases", U1: "case" } },
+    es: { page: { U: "páginas", UC: "Páginas", U1: "página" }, comic: { U: "viñetas", UC: "Viñetas", U1: "viñeta" } }
   };
   var PRINT_MODAL_ID = "mz-print-modal";
 
@@ -4496,7 +4567,7 @@
   }
 
   /* 2026-12-20 — 모든 책 리더 상단에 🏠 메인 버튼(1터치로 해당 언어 메인 스토어 이동). 인쇄물에는 숨김 */
-  var HOME_TXT = { ko: "🏠 메인", en: "🏠 Home", ja: "🏠 ホーム", zh: "🏠 首頁" };
+  var HOME_TXT = { ko: "🏠 메인", en: "🏠 Home", ja: "🏠 ホーム", zh: "🏠 首頁", de: "🏠 Start", fr: "🏠 Accueil", es: "🏠 Inicio" };
   function mountHomeBtn() {
     if (C.page !== "read") return;
     if (document.querySelector(".mz-homebtn")) return;
@@ -4852,12 +4923,15 @@
 
   /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
   var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", s1: "① AI 무료 체험(20초) → +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", close: "계속 읽기 →" },
-    en: { title: "🎁 Read One Book Free Every Day", s1: "① Free AI trial (20 s) → +5 passes first · then email · share if needed", s2: "② Finish 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish)", s3: "③ Prefer no ads? ₩2,900 / $2.99 / ¥390 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", close: "Keep reading →" },
-    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", s1: "① まずAI無料体験（20秒）→ +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・読み切った日のみ）", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", close: "続きを読む →" },
-    zh: { title: "🎁 每天免費讀 1 本的秘訣", s1: "① 先免費體驗 AI（20 秒）→ +5 張 · 需要更多再填信箱・分享", s2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完當天）", s3: "③ 想無廣告輕鬆看 → 每月 $2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", close: "繼續閱讀 →" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", price: "₩2,900", s1: "① AI 무료 체험(20초) → +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", close: "계속 읽기 →" },
+    en: { title: "🎁 Read One Book Free Every Day", price: "$2.99", s1: "① Free AI trial (20 s) → +5 passes first · then email · share if needed", s2: "② Finish 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish)", s3: "③ Prefer no ads? $2.99 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", close: "Keep reading →" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", price: "¥390", s1: "① まずAI無料体験（20秒）→ +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・読み切った日のみ）", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", close: "続きを読む →" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣", price: "US$2.99", s1: "① 先免費體驗 AI（20 秒）→ +5 張 · 需要更多再填信箱・分享", s2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完當天）", s3: "③ 想無廣告輕鬆看 → 每月 US$2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", close: "繼續閱讀 →" },
+    de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es", price: "2,99 €", s1: "① Zuerst AI-Konto kostenlos (20 Sek.) → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen", s2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (8+ Sek. pro Bildschirm · max. 1 pro Tag · nur an Tagen mit 25)", s3: "③ Einfach ohne Werbung → 2,99 € im Monat", ready: "✅ Dein täglicher Gratis-Buch-Reward ist aktiv", pending: "Schließe die schnellen Missionen ab, um den 25-Bildschirm-Reward freizuschalten (max. 1 Pass pro Tag)!", close: "Weiterlesen →" },
+    fr: { title: "🎁 Lire 1 livre gratuit chaque jour", price: "2,99 €", s1: "① D’abord le compte AI gratuit (20 s) → 5 passes gratuits · plus besoin ? e-mail · inviter un ami", s2: "② Lire 25 écrans payants → +1 pass gratuit (8 s+ par écran · max. 1 par jour · les jours où 25 écrans sont lus)", s3: "③ Plus simple, sans pub → 2,99 € par mois", ready: "✅ Votre récompense quotidienne de lecture gratuite est active", pending: "Terminez les missions rapides pour débloquer la récompense des 25 écrans (max. 1 pass par jour) !", close: "Continuer la lecture →" },
+    es: { title: "🎁 Leer 1 libro gratis cada día", price: "2,99 €", s1: "① Primero registro AI gratis (20 s) → 5 pases gratis · ¿más? correo · invitar a un amigo", s2: "② Leer 25 pantallas de pago → +1 pase gratis (8 s+ por pantalla · máx. 1 al día · solo los días que leas 25)", s3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes", ready: "✅ Tu recompensa diaria de lectura gratis está activa", pending: "Completa las misiones rápidas para desbloquear la recompensa de 25 pantallas (máx. 1 pase al día).", close: "Seguir leyendo →" }
   };
-  function rewardBreakSvg() {
+  function rewardBreakSvg(priceLabel) {
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
       '<rect x="4" y="10" width="104" height="92" rx="16" fill="#F1FBF6" stroke="#9FD6C2" stroke-width="2"/>' +
       '<circle cx="56" cy="42" r="20" fill="#0E7C66"/><text x="56" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">1</text>' +
@@ -4869,7 +4943,7 @@
       '<path d="M236 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="246,48 258,56 246,64" fill="#7A8B84"/>' +
       '<rect x="252" y="10" width="104" height="92" rx="16" fill="#FFF9EC" stroke="#E7C27A" stroke-width="2"/>' +
       '<circle cx="304" cy="42" r="20" fill="#B58420"/><text x="304" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">3</text>' +
-      '<text x="304" y="86" text-anchor="middle" font-size="14" font-weight="900" fill="#7A5310">₩2,900</text>' +
+      '<text x="304" y="86" text-anchor="middle" font-size="14" font-weight="900" fill="#7A5310">' + (priceLabel || '') + '</text>' +
       '</svg>';
   }
   function closeRewardBreak() {
@@ -4880,7 +4954,7 @@
     if (isAdFree()) return;
     if (document.getElementById("mz-rewardbreak")) return;
     var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
-    var lang = /^(ko|kr)/.test(l) ? "ko" : /^ja/.test(l) ? "ja" : /^zh/.test(l) ? "zh" : "en";
+    var lang = /^(ko|kr)/.test(l) ? "ko" : /^ja/.test(l) ? "ja" : /^zh/.test(l) ? "zh" : /^de/.test(l) ? "de" : /^fr/.test(l) ? "fr" : /^es/.test(l) ? "es" : "en";
     var t = REWARDBREAK_TXT[lang] || REWARDBREAK_TXT.ko;
     var rdy = false;
     try { rdy = !!(window.KorenartMember && typeof window.KorenartMember.readingRewardReady === "function" && window.KorenartMember.readingRewardReady()); } catch (e) {}
@@ -4889,7 +4963,7 @@
     o.setAttribute("role", "dialog");
     o.setAttribute("aria-modal", "true");
     o.setAttribute("aria-label", t.title);
-    o.innerHTML = '<div class="mz-rb__card">' + rewardBreakSvg() +
+    o.innerHTML = '<div class="mz-rb__card">' + rewardBreakSvg(t.price) +
       '<h2 class="mz-rb__title">' + t.title + '</h2>' +
       '<p class="mz-rb__status ' + (rdy ? "is-ready" : "is-wait") + '">' + (rdy ? t.ready : t.pending) + '</p>' +
       '<ul class="mz-rb__list"><li>' + t.s1 + '</li><li>' + t.s2 + '</li><li>' + t.s3 + '</li></ul>' +
@@ -4909,6 +4983,7 @@
   }
   function initRewardBreak() {
     if (C.page !== "read") return;
+    if (document.documentElement.getAttribute("data-mz-read-free") === "1") return; /* W153: 새 자동 팝업 0 */
     if (document.documentElement.getAttribute("data-mz-rewardbreak") === "1") return;
     var pages = [].slice.call(document.querySelectorAll("section.page"));
     if (pages.length < 5) return;

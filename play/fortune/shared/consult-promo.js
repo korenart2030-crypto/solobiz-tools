@@ -1,10 +1,12 @@
 /* ============================================================================
-   KORENART · AI 정밀 상담 — 사주·운세 결과지 문맥 맞춤 카드 (2026-12-24)
+   KORENART · AI 정밀 인생 상담 — 사주·운세 결과지 문맥 맞춤 카드 (2026-12-25 Wave 15.3)
    ----------------------------------------------------------------------------
-   · 무료/일반 열람자: 섹션 사이 주제 맞춤 카드 3장 (애정 → 재물 → 진로·직업) + 맨 끝 카드 1장
-   · 구독자 · 24시간 광고 없음(체험 포함): 본문 중간 0장 → 맨 끝 카드 1장만
-   · 라벨 = "AI 정밀 상담 · 추천" (AD · 제휴 아님 — 자체 유료 서비스)
-   · 단일 언어: 이 페이지 언어 사전(window.CONSULT_I18N)만 사용
+   · 과부하 축소: 중간 카드 3장 → 1장 (결과지 슬림 C3) + 맨 끝 카드 1장 (C1 미니 카드) = 최대 2장
+   · 구독자 · 광고 없음 체험(KPAdTrial 포함): 중간 0장 → 맨 끝 1장
+   · 상단 대표 카드 ac-feature → 슬림(ac-feature--slim, ~100px): 제목 + 신뢰 한 줄 + CTA
+   · 4기둥 신뢰 문구: window.KPV15Trust (kp-trust-card.js) 에서 7개국 단일언어로 읽는다
+   · 라벨 = "AI 정밀 인생 상담 · 추천" (AD · 제휴 아님 — 자체 유료 서비스)
+   · 새 자동 팝업 0 · 게임 결과 모달 0
    ============================================================================ */
 (function (g) {
   'use strict';
@@ -22,9 +24,16 @@
   function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function jget(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+  function T() { return g.KPV15Trust || null; }
+  function copy() {
+    var K = T();
+    if (K && K.copy) { try { return K.copy(LANG); } catch (e) { } }
+    return null;
+  }
 
   function isVip() {
     try { if (g.KTlLoop && typeof g.KTlLoop.isVip === 'function' && g.KTlLoop.isVip()) return true; } catch (e0) { }
+    try { if (g.KPAdTrial && typeof g.KPAdTrial.active === 'function' && g.KPAdTrial.active()) return true; } catch (eAdj) { }
     try {
       if (ls('korenart_adfree_v1') === '1' || ls('knplay_adfree_v1') === '1') return true;
       if (g.KP_AD_FREE === true) return true;
@@ -39,22 +48,41 @@
     return false;
   }
 
+  /* C3 · 결과지 슬림 카드 (표 없음) */
   function cardHtml(topic) {
+    topic = topic || 'general';
+    var K = T();
+    if (K && K.resultCardHtml) return K.resultCardHtml(LANG, topic);
     if (!D || !D.rows) return '';
-    var t = (D.promoTitles && D.promoTitles[topic]) ? topic : 'general';
-    var title = (D.promoTitles && D.promoTitles[t]) || D.promoBadge || '';
-    var rows = D.rows.map(function (r) {
-      return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
-    }).join('');
-    var cmp = D.compareValue ? ('<tr class="ac-compare"><th scope="row">' + esc(D.compareLabel) + '</th><td><b>' + esc(D.compareValue) + '</b><small class="ac-cmp-note">' + esc(D.compareNote || '') + '</small></td></tr>') : '';
-    var h = '<aside class="ac-card" data-consult-card="1" data-topic="' + esc(t) + '" aria-label="' + esc(D.promoBadge || title) + '">';
-    h += '<div class="ac-head"><span class="ac-badge">' + esc(D.promoBadge || '') + '</span><a class="ac-cta ac-cta--top" href="consult/?topic=' + esc(t) + '">' + esc(D.promoCta || '') + '</a></div>';
-    h += '<h3 class="ac-title">' + esc(title) + '</h3>';
-    h += '<table class="ac-table"><tbody>' + rows + cmp + '</tbody></table>';
-    h += '<p class="ac-cheap">💡 ' + esc(D.cheapLine || '') + '</p>';
-    h += '<div class="ac-foot"><span class="ac-more">' + esc(D.promoMore || '') + '</span><a class="ac-cta" href="consult/?topic=' + esc(t) + '">' + esc(D.promoCta || '') + '</a></div>';
-    h += '</aside>';
-    return h;
+    return '<aside class="ct-trust ct-trust--result" data-ct-trust="result" data-topic="' + esc(topic) + '">' +
+      '<h3 class="ct-trust__t">' + esc(D.heroTitle || D.promoBadge || '') + '</h3>' +
+      '<p class="ct-trust__line">' + esc(D.trustLine || '') + '</p>' +
+      '<span class="ct-trust__cmp">' + esc(D.compareValue || '') + ' <small>' + esc(D.compareNote || '') + '</small></span>' +
+      '<span class="ct-trust__foot">' + esc(D.honest || '') + '</span>' +
+      '<a class="ct-trust__cta" href="consult/?topic=' + esc(topic) + '">' + esc(D.promoCta || '') + '</a>' +
+      '</aside>';
+  }
+
+  /* C1 · 맨 끝 미니 카드 */
+  function endCardHtml(topic) {
+    topic = topic || 'general';
+    var K = T();
+    if (K && K.miniCardHtml) {
+      var title = '';
+      try {
+        var pt = D && D.promoTitles ? (D.promoTitles[topic] || D.promoTitles.general) : '';
+        if (pt) title = K.naming(LANG) + ' — ' + pt;
+      } catch (e0) { }
+      return K.miniCardHtml(LANG, topic, title || '');
+    }
+    if (!D || !D.rows) return '';
+    return '<aside class="ct-trust" data-ct-trust="mini" data-topic="' + esc(topic) + '">' +
+      '<h3 class="ct-trust__t">' + esc(D.promoTitles && (D.promoTitles[topic] || D.promoTitles.general) || D.promoBadge || '') + '</h3>' +
+      '<p class="ct-trust__line">' + esc(D.trustLine || '') + '</p>' +
+      '<span class="ct-trust__cmp">' + esc(D.compareValue || '') + ' <small>' + esc(D.compareNote || '') + '</small></span>' +
+      '<span class="ct-trust__foot">' + esc(D.honest || '') + '</span>' +
+      '<a class="ct-trust__cta" href="consult/?topic=' + esc(topic) + '">' + esc(D.promoCta || '') + '</a>' +
+      '</aside>';
   }
 
   function insertAfter(anchor, node) {
@@ -68,46 +96,43 @@
     return null;
   }
 
-  var MID = [
-    { topic: 'love', sels: ['#sec-chart', '#sec-head'] },
-    { topic: 'money', sels: ['#sec-board', '#sec-core'] },
-    { topic: 'career', sels: ['#sec-zodiac', '#tarot-cross'] }
-  ];
+  /* 중간 1장 — 결과지 맨 앞 차트/머리 다음에만 슬림 카드 1장 (옛 3장 → 1장) */
+  var MID = [{ sels: ['#sec-chart', '#sec-head'] }];
 
   function mount(root, opts) {
     root = root || doc.getElementById('report');
-    if (!root || !D || !D.rows) return;
-    /* 이전 렌더 카드 제거 (재렌더 대비) */
-    Array.prototype.slice.call(root.querySelectorAll('[data-consult-card="1"]')).forEach(function (n) { n.remove(); });
+    if (!root || (!D.rows && !T())) return;
+    Array.prototype.slice.call(root.querySelectorAll('[data-consult-card="1"],[data-ct-trust]')).forEach(function (n) { n.remove(); });
     var vip = isVip();
+    var endTopic = (opts && opts.topic) || 'general';
     if (!vip) {
-      for (var i = 0; i < MID.length; i++) {
-        var anchor = findAnchor(root, MID[i].sels);
-        if (!anchor) continue;
+      var anchor = findAnchor(root, MID[0].sels);
+      if (anchor) {
         var wrap = doc.createElement('div');
-        wrap.innerHTML = cardHtml(MID[i].topic);
+        wrap.innerHTML = cardHtml(endTopic);
         var card = wrap.firstChild;
-        if (card) insertAfter(anchor, card);
+        if (card) { card.setAttribute('data-consult-card', '1'); insertAfter(anchor, card); }
       }
     }
     /* 맨 끝 카드 — 무료·구독자 모두 1장 */
-    var endTopic = (opts && opts.topic) || 'general';
     var endAnchor = root.querySelector('#sec-method') || root.querySelector('#reviews') || root.querySelector('#sec-related');
     var ew = doc.createElement('div');
-    ew.innerHTML = cardHtml(endTopic);
+    ew.innerHTML = endCardHtml(endTopic);
     var endCard = ew.firstChild;
     if (endCard) {
+      endCard.setAttribute('data-consult-card', '1');
       if (endAnchor && endAnchor.parentNode) insertAfter(endAnchor, endCard);
       else root.appendChild(endCard);
     }
-    try { root.setAttribute('data-consult-promo', vip ? 'vip-end-only' : 'free-mid-and-end'); } catch (e) { }
+    var total = root.querySelectorAll('[data-consult-card="1"]').length;
+    try { root.setAttribute('data-consult-promo', vip ? 'vip-end-only' : ('max2:' + total)); } catch (e) { }
   }
 
-  /* WAVE3 (#68794) — AI 정밀 상담 카드 정돈: 이모지 제거 + 720px 좌측정렬 래퍼 */
   function w3Plain(s) {
     try { return String(s == null ? '' : s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s{2,}/g, ' ').trim(); } catch (e) { return String(s == null ? '' : s); }
   }
-  /* 2026-12-24 — 사주·운세 메인 메뉴(/play/fortune/{lang}/) 상단에 「🔮 AI 정밀 상담」 대표 카드/버튼 고정 노출 */
+
+  /* 상단 대표 카드 — 슬림(~100px): 배지 + 제목 + 신뢰 한 줄 + CTA */
   function mountMainFeature() {
     try {
       var path = String(location.pathname || '');
@@ -115,23 +140,28 @@
       if (doc.querySelector('[data-consult-feature="1"]')) return;
       var hero = doc.querySelector('header.hero') || doc.querySelector('.hero');
       if (!hero || !hero.parentNode) return;
+      var c = copy();
       var el = doc.createElement('section');
-      el.className = 'ac-feature';
+      el.className = 'ac-feature ac-feature--slim';
       el.setAttribute('data-consult-feature', '1');
-      el.setAttribute('aria-label', D.heroTitle || 'AI');
+      el.setAttribute('aria-label', (c && c.hero_title) || D.heroTitle || 'AI');
+      var badge = (c && c.promo_badge) || D.promoBadge || '';
+      var title = (c && c.hero_title) || D.heroTitle || '';
+      var mini = '';
+      /* 2026-12-25 육안검수 수정 — trust_line_mini 가 이미 '사람이 아닌 AI가 답합니다' 를 포함하므로 honest_short 를 덧붙이면 같은 말이 두 번 나온다(7개국 공통). 슬림 배너 부제는 trust_line_mini 한 줄만 쓴다. */
+      if (c) mini = c.trust_line_mini;
       var h = '<div class="ac-feature__in">';
-      h += '<span class="ac-feature__badge">' + esc(w3Plain(D.promoBadge || D.badge || '')) + '</span>';
-      h += '<h2 class="ac-feature__t">' + esc(w3Plain(D.heroTitle || '')) + '</h2>';
-      h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubDesc || D.promoMore || '')) + '</p>';
-      h += '<p class="ac-feature__note">' + esc(w3Plain(D.trustLine || '')) + '</p>';
-      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain(D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
+      h += '<span class="ac-feature__badge">' + esc(w3Plain(badge)) + '</span>';
+      h += '<h2 class="ac-feature__t">' + esc(w3Plain(title)) + '</h2>';
+      h += '<p class="ac-feature__mini">' + esc(w3Plain(mini)) + '</p>';
+      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain((c && c.cta_link) || D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
       h += '</div>';
       el.innerHTML = h;
       hero.parentNode.insertBefore(el, hero.nextSibling);
     } catch (e) { }
   }
 
-  /* 2026-12-24 v3 (#66904) — 사주·운세 메인(/play/fortune/{lang}/) 맨 아래에도 「🔮 AI 정밀 상담」 대표 카드 */
+  /* 메인 맨 아래 대표 카드 — 신뢰 문구는 KPV15Trust 기준 */
   function mountMainBottom() {
     try {
       var path = String(location.pathname || '');
@@ -139,17 +169,17 @@
       if (doc.querySelector('[data-consult-feature="bottom"]')) return;
       var main = doc.querySelector('main') || doc.body;
       if (!main) return;
+      var c = copy();
       var el = doc.createElement('section');
       el.className = 'ac-feature ac-feature--bottom';
       el.setAttribute('data-consult-feature', 'bottom');
-      el.setAttribute('aria-label', D.heroTitle || 'AI');
+      el.setAttribute('aria-label', (c && c.hero_title) || D.heroTitle || 'AI');
       var h = '<div class="ac-feature__in">';
-      h += '<span class="ac-feature__badge">' + esc(w3Plain(D.promoBadge || D.badge || '')) + '</span>';
-      h += '<h2 class="ac-feature__t">' + esc(w3Plain(D.heroTitle || '')) + '</h2>';
-      h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubTitle || '')) + '</p>';
+      h += '<span class="ac-feature__badge">' + esc(w3Plain((c && c.promo_badge) || D.promoBadge || D.badge || '')) + '</span>';
+      h += '<h2 class="ac-feature__t">' + esc(w3Plain((c && c.hero_title) || D.heroTitle || '')) + '</h2>';
       h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubDesc || D.promoMore || '')) + '</p>';
-      if (D.trustLine) h += '<p class="ac-feature__note">' + esc(w3Plain(D.trustLine)) + '</p>';
-      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain(D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
+      if (c && c.trust_line_mini) h += '<p class="ac-feature__note">' + esc(w3Plain(c.trust_line_mini)) + '</p>';
+      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain((c && c.cta_link) || D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
       h += '</div>';
       el.innerHTML = h;
       main.appendChild(el);
@@ -162,5 +192,5 @@
     setTimeout(function () { mountMainFeature(); mountMainBottom(); }, 600);
   } catch (e) { }
 
-  g.ConsultPromo = { mount: mount, mountMainFeature: mountMainFeature, mountMainBottom: mountMainBottom, isVip: isVip, cardHtml: cardHtml, lang: LANG };
+  g.ConsultPromo = { mount: mount, mountMainFeature: mountMainFeature, mountMainBottom: mountMainBottom, isVip: isVip, cardHtml: cardHtml, endCardHtml: endCardHtml, lang: LANG };
 })(window);

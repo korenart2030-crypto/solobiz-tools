@@ -111,7 +111,7 @@ window.KP_I18N={
  "demo.dayNow": "シミュレーション日付：+{n}日",
  "demo.previewLabel": "この段階のご提案：",
  "demo.reset": "最初から",
- "footer.proto": "ステージング試作 — 本番接続前",
+ "footer.proto": "お供キャラクター",
  "w.game_win": "かった！すごいね！",
  "w.game_lose": "だいじょうぶ、次はかてるよ！",
  "w.read_start": "いっしょに読もう！たのしんでね。",

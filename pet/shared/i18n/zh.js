@@ -111,7 +111,7 @@ window.KP_I18N={
  "demo.dayNow": "模擬日期：+{n}日",
  "demo.previewLabel": "此階段推播建議：",
  "demo.reset": "重新開始",
- "footer.proto": "測試版預覽 — 尚未正式上線",
+ "footer.proto": "陪伴小幫手",
  "w.game_win": "贏了！好厲害！",
  "w.game_lose": "沒關係，下次再贏回來！",
  "w.read_start": "一起讀吧！好好享受。",
