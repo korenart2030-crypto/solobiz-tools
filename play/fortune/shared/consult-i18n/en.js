@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ Print A4 / Save as PDF",
  "newSession": "Start a new consultation",
  "printTitle": "AI Precision Consultation — Record",
- "printSource": "Source · KORENART · gameok.net",
+ "printSource": "Source · KORENART · korenart.kr",
  "printKeepNote": "Received readings (text · charts · audio) stay in your library for life when signed in by email.",
  "spentAll": "You have used all 7 questions. Please start a new consultation.",
  "expiredMsg": "The 72-hour conversation window has ended. Your saved reading is still viewable — start a new consultation for new questions.",

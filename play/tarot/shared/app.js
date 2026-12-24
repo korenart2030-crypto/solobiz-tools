@@ -84,15 +84,43 @@
     return /(^|\.)gameok\.net$/.test(h) || /(^|\.)korenart\.kr$/.test(h);
   }
   function isAdFree() {
-    try { return lsGet('knplay_adfree_v1', '') === '1' || lsGet('korenart_adfree_v1', '') === '1' || !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; }
+    try {
+      if (g.KNAdFree && g.KNAdFree.isAdFree()) return true;
+      if (g.KP_AD_FREE === true) return true;
+      if (lsGet('knplay_adfree_v1', '') === '1' || lsGet('korenart_adfree_v1', '') === '1') return true;
+      /* 2026-12-24 (#70116) — 회원 무광고 구독(korenart_member_v1.ad_free / ad_free_until) 누락 구멍 수정 */
+      var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
+      if (m) {
+        if (m.ad_free === true) return true;
+        if (m.ad_free_until) { var t = Date.parse(m.ad_free_until); if (isFinite(t) && t > Date.now()) return true; }
+      }
+      var u = JSON.parse(localStorage.getItem('korenart_user_v1') || 'null');
+      if (u && (u.ad_free === true || u.adFree === true)) return true;
+      if (window.KPAdTrial && window.KPAdTrial.active()) return true;
+      if (doc.documentElement.classList.contains('kp-adfree-trial')) return true;
+    } catch (e) { return false; }
+    return false;
   }
+  function collapseAdSlot(host) {
+    if (!host) return;
+    host.setAttribute('data-mz-state', 'collapsed');
+    try { host.innerHTML = ''; } catch (e) { }
+    host.style.display = 'none';
+  }
+  try {
+    doc.addEventListener('km:member', function () { try { if (isAdFree()) $$('.ad-slot').forEach(collapseAdSlot); } catch (e) { } });
+    g.addEventListener('storage', function (ev) { if (ev && /adfree|member|ad_free/i.test(ev.key || '') && isAdFree()) $$('.ad-slot').forEach(collapseAdSlot); });
+  } catch (eL) { }
   function renderAdSlot(host) {
     if (!host || host.getAttribute('data-ad-ready') === '1') return;
     host.setAttribute('data-ad-ready', '1');
+    /* 2026-12-24 (#70116) — 무광고 구독자·체험·미승인: 라벨·빈 박스도 만들지 않고 슬롯을 거둔다 */
+    if (g.TAROT_NO_ADS || !CFG.adsense || !isProdHost() || isAdFree()) { collapseAdSlot(host); return; }
     host.innerHTML = '<span class="ad-label">' + esc((ADS.label || 'AD') + ' · ' + (ADS.note || '')) + '</span><div class="ad-slot__body"></div>';
     var body = $('.ad-slot__body', host);
     if (!body) return;
-    if (g.TAROT_NO_ADS || !CFG.adsense || !isProdHost() || isAdFree()) return;
+    host.style.display = '';
+    host.setAttribute('data-mz-state', 'pending');
     var ins = doc.createElement('ins');
     ins.className = 'adsbygoogle';
     ins.style.display = 'block';
@@ -110,6 +138,20 @@
       s.crossOrigin = 'anonymous'; doc.head.appendChild(s);
     }
     try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) { }
+    /* 2026-12-24 (#70116) — 규칙 #34: unfilled 즉시 / 9초까지 안 채워지면 자리까지 접는다 */
+    try {
+      var moA = new MutationObserver(function () {
+        var stA = ins.getAttribute('data-ad-status');
+        if (stA === 'filled') { host.setAttribute('data-mz-state', 'filled'); try { moA.disconnect(); } catch (e0) { } }
+        else if (stA === 'unfilled') { collapseAdSlot(host); try { moA.disconnect(); } catch (e1) { } }
+      });
+      moA.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    } catch (eM) { }
+    setTimeout(function () {
+      var st = ins.getAttribute('data-ad-status');
+      if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) host.setAttribute('data-mz-state', 'filled');
+      else collapseAdSlot(host);
+    }, 9000);
   }
 
   /* ============================ 도구 탭 ============================ */

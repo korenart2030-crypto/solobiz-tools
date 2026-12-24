@@ -951,3 +951,6 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 .cm-promo__d{margin:0 auto 12px;max-width:520px;font-size:14px;line-height:1.55;color:#334155;font-weight:600;text-align:center}
 .cm-promo__btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:999px;background:#10368B;color:#FFFFFF!important;font-weight:900;font-size:15.5px;text-decoration:none!important;box-shadow:0 4px 12px -6px rgba(16,54,139,.7);text-align:center}
 .cm-promo__btn:hover{background:#0C2A6E}
+
+/* 2026-12-24 (#70116) — 빈 광고칸 접힘 · 무광고 구독자 숨김 */
+.ad-slot[data-mz-state="collapsed"],html.kn-adfree .ad-slot{display:none !important}

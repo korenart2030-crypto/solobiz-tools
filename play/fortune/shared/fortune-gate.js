@@ -12,7 +12,7 @@
      the unlock button); truthful rule: eBook PDF/EPUB downloads = single-book lifetime · monthly 1 book · annual 13 books (12+1 bonus) on payment.
    · @media print: 0% ads / 0% affiliate / 0% missions / 0% nav/buttons for
      both 3-ticket unlockers and subscribers; white paper, #10368B navy rules,
-     A4 margins, ONE source line at the very bottom (KORENART · gameok.net).
+     A4 margins, ONE source line at the very bottom (KORENART · korenart.kr).
    ============================================================================ */
 (function (g) {
   'use strict';
@@ -45,7 +45,7 @@
       unlockedVip: '👑 VIP 무제한 열람 중 — 열람권 차감 없음',
       needMore: '열람권이 {n}장 부족합니다 (보유 {have}장). 무료 열람권을 더 받거나 구독하면 바로 열 수 있습니다.',
       printBtn: '🖨️ A4 인쇄 / PDF 저장',
-      source: '출처 · KORENART · gameok.net'
+      source: '출처 · KORENART · korenart.kr'
     },
     en: {
       preLead: '📄 The summary is free. Full detailed reading + clean A4 print / PDF save with zero ads, zero affiliate links and zero promos = 3 tickets',
@@ -62,7 +62,7 @@
       unlockedVip: '👑 VIP Unlimited — no tickets used',
       needMore: 'You need {n} more tickets (you have {have}). Get free tickets below or subscribe to open it right away.',
       printBtn: '🖨️ Print A4 / Save as PDF',
-      source: 'Source · KORENART · gameok.net'
+      source: 'Source · KORENART · korenart.kr'
     },
     ja: {
       preLead: '📄 要約は無料です。詳細鑑定の全文 + 広告・提携・宣伝なしのきれいな A4 印刷／PDF 保存 = 閲覧券 3枚',
@@ -79,7 +79,7 @@
       unlockedVip: '👑 VIP 無制限 — 閲覧券消費なし',
       needMore: '閲覧券が {n}枚 足りません（現在 {have}枚）。下で無料受け取り、または購読ですぐに開けます。',
       printBtn: '🖨️ A4 印刷／PDF 保存',
-      source: '出典 · KORENART · gameok.net'
+      source: '出典 · KORENART · korenart.kr'
     },
     zh: {
       preLead: '📄 摘要免費。完整詳細解讀 + 無廣告・無聯盟・無宣傳的乾淨 A4 列印／PDF 儲存 = 閱覽券 3 張',
@@ -96,7 +96,7 @@
       unlockedVip: '👑 VIP 無限閱覽中 — 不扣閱覽券',
       needMore: '還差 {n} 張閱覽券（目前有 {have} 張）。可在下方免費領取，或訂閱後立即開啟。',
       printBtn: '🖨️ A4 列印／儲存 PDF',
-      source: '來源 · KORENART · gameok.net'
+      source: '來源 · KORENART · korenart.kr'
     },
     de: {
       preLead: '📄 Die Zusammenfassung ist gratis. Vollständige ausführliche Deutung + sauberer A4-Druck / PDF-Speichern ohne Werbung, ohne Partnerlinks und ohne Aktionen = 3 Pässe',
@@ -113,7 +113,7 @@
       unlockedVip: '👑 VIP Unbegrenzt — keine Pässe verbraucht',
       needMore: 'Es fehlen {n} Pässe (Sie haben {have}). Holen Sie sich unten gratis Pässe oder abonnieren Sie, um sofort zu öffnen.',
       printBtn: '🖨️ A4 drucken / als PDF speichern',
-      source: 'Quelle · KORENART · gameok.net'
+      source: 'Quelle · KORENART · korenart.kr'
     },
     fr: {
       preLead: '📄 Le résumé est gratuit. Lecture détaillée complète + impression A4 / enregistrement PDF propre, sans publicité, sans liens d’affiliation et sans promotion = 3 passes',
@@ -130,7 +130,7 @@
       unlockedVip: '👑 VIP Illimité — aucun passe utilisé',
       needMore: 'Il manque {n} passes (vous en avez {have}). Obtenez-en gratuitement ci-dessous ou abonnez-vous pour ouvrir tout de suite.',
       printBtn: '🖨️ Imprimer A4 / Enregistrer en PDF',
-      source: 'Source · KORENART · gameok.net'
+      source: 'Source · KORENART · korenart.kr'
     },
     es: {
       preLead: '📄 El resumen es gratis. Lectura detallada completa + impresión A4 / guardar en PDF limpio, sin anuncios, sin enlaces de afiliado y sin promociones = 3 pases',
@@ -147,7 +147,7 @@
       unlockedVip: '👑 VIP Ilimitado — sin usar pases',
       needMore: 'Faltan {n} pases (tienes {have}). Consigue pases gratis abajo o suscríbete para abrirlo al instante.',
       printBtn: '🖨️ Imprimir A4 / Guardar en PDF',
-      source: 'Fuente · KORENART · gameok.net'
+      source: 'Fuente · KORENART · korenart.kr'
     }
   };
   var T = G[LANG] || G.ko;

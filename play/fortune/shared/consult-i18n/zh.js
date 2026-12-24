@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ A4 列印／PDF 儲存",
  "newSession": "開始新的諮詢",
  "printTitle": "AI 精準諮詢紀錄",
- "printSource": "來源 · KORENART · gameok.net",
+ "printSource": "來源 · KORENART · korenart.kr",
  "printKeepNote": "已收到的諮詢（文字・圖表・語音）在用 Email 登入後，會永久保存在「我的諮詢收藏」。",
  "spentAll": "已用完 7 次提問，請開始新的諮詢。",
  "expiredMsg": "對話保留期間（72 小時）已過。已收到的諮詢仍可查看；新的提問請開始新的諮詢。",

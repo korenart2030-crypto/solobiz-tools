@@ -522,10 +522,11 @@
       .then(function (fin) {
         state.busy = false;
         if (typingEl) typingEl.remove();
-        if (!fin) { showChatNotice(D.errGeneric); setInputEnabled(true); return; }
+        if (!fin) { showChatNotice(D.errGeneric); setInputEnabled(true); try { restoreSession(); } catch (eR) { } return; }   /* 2026-12-24 (#70116) 스트림이 done 없이 끊기면 서버 차감분을 재동기화 */
         if (fin.type === 'error') {
           aNode.remove();
-          var uNode2 = box.querySelector('.c-msg--user:last-of-type'); if (uNode2) uNode2.remove();
+          /* 2026-12-24 (#70116) — ':last-of-type' 는 뒤따르는 div(저장바 등) 때문에 매치되지 않아 실패 말풍선이 남았다 → 마지막 .c-msg--user 를 직접 찾는다 */
+          var uNodes2 = box.querySelectorAll('.c-msg--user'); if (uNodes2.length) uNodes2[uNodes2.length - 1].remove();
           state.messages.pop();
           showChatNotice(fin.message || D.errUpstream);
           setInputEnabled(true);
@@ -559,7 +560,7 @@
         if (typingEl) typingEl.remove();
         aNode.remove();
         if (err && err.res) {
-          var uNode3 = box.querySelector('.c-msg--user:last-of-type'); if (uNode3) uNode3.remove();
+          var uNodes3 = box.querySelectorAll('.c-msg--user'); if (uNodes3.length) uNodes3[uNodes3.length - 1].remove();
           if (state.messages.length) state.messages.pop();
           showChatNotice(errMsgFrom(err.res));
           if (err.res.status === 410) { state.session.expired = true; state.session.status = 'expired'; setInputEnabled(false); }

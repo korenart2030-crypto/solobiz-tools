@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ Imprimer A4 / Enregistrer en PDF",
  "newSession": "Commencer une nouvelle consultation",
  "printTitle": "Consultation IA de précision — Compte rendu",
- "printSource": "Source · KORENART · gameok.net",
+ "printSource": "Source · KORENART · korenart.kr",
  "printKeepNote": "Les consultations reçues (texte · graphiques · audio) restent dans votre bibliothèque à vie après connexion e-mail.",
  "spentAll": "Vous avez utilisé vos 7 questions. Veuillez commencer une nouvelle consultation.",
  "expiredMsg": "La période de 72 heures est terminée. Vos consultations restent consultables — commencez une nouvelle consultation pour de nouvelles questions.",

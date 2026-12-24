@@ -773,6 +773,7 @@
     if (again) again.addEventListener('click', function () { var card = $('#form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
     mountReviews(root);
+    renderAds();
     /* 2026-12-24 — AI 정밀 상담 문맥 맞춤 카드 (무료: 섹션 사이 3장 + 끝 1장 · 구독자/광고없음: 끝 1장만) */
     try { if (g.ConsultPromo && g.ConsultPromo.mount) g.ConsultPromo.mount(root, { topic: 'general' }); } catch (eCP) {}
   }
@@ -966,14 +967,44 @@
   }
 
   /* ---------- Ads (AdSense — same config as before) ---------- */
+  /* 2026-12-24 (#70116) — 무광고 판정: 회원 무광고 구독(korenart_member_v1.ad_free / ad_free_until)·24h 체험·앱 모드까지 한 곳에서 본다 */
+  function isAdFreeNow() {
+    try {
+      if (g.KNAdFree && g.KNAdFree.isAdFree()) return true;
+      if (g.KP_AD_FREE === true) return true;
+      if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') return true;
+      var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
+      if (m) {
+        if (m.ad_free === true) return true;
+        if (m.ad_free_until) { var t = Date.parse(m.ad_free_until); if (isFinite(t) && t > Date.now()) return true; }
+      }
+      var u = JSON.parse(localStorage.getItem('korenart_user_v1') || 'null');
+      if (u && (u.ad_free === true || u.adFree === true)) return true;
+      if (g.KPAdTrial && g.KPAdTrial.active && g.KPAdTrial.active()) return true;
+      if (doc.documentElement.classList.contains('kp-adfree-trial')) return true;
+    } catch (e) { }
+    return false;
+  }
+  function collapseAdSlot(host) {
+    if (!host) return;
+    host.setAttribute('data-mz-state', 'collapsed');
+    try { host.innerHTML = ''; } catch (e) { }
+    host.style.display = 'none';
+  }
+  /* 무광고로 바뀌면(로그인·구독·체험 시작) 이미 그린 광고도 즉시 거둔다 */
+  try {
+    doc.addEventListener('km:member', function () { try { if (isAdFreeNow()) $$('.ad-slot').forEach(collapseAdSlot); } catch (e) { } });
+    g.addEventListener('storage', function (ev) { if (ev && /adfree|member|ad_free/i.test(ev.key || '') && isAdFreeNow()) $$('.ad-slot').forEach(collapseAdSlot); });
+  } catch (eL) { }
   function renderAds() {
     var cfgAds = CFG.adsense || {};
-    if (!cfgAds.client || !cfgAds.slot) return;
-    if (g.FORTUNE_NO_ADS) return;
+    if (g.FORTUNE_NO_ADS || !cfgAds.client || !cfgAds.slot) return;
     $$('.ad-slot').forEach(function (host) {
       if (host.getAttribute('data-ad-done') === '1') return;
-      try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') return; } catch (e) {}
+      if (isAdFreeNow()) { collapseAdSlot(host); return; }
       host.setAttribute('data-ad-done', '1');
+      host.setAttribute('data-mz-state', 'pending');
+      host.style.display = '';
       var lbl = el('span', 'adlbl', esc(C.ui.adLabel)); lbl.setAttribute('aria-hidden', 'true');
       var ins = doc.createElement('ins'); ins.className = 'adsbygoogle'; ins.style.display = 'block';
       ins.setAttribute('data-ad-client', cfgAds.client);
@@ -987,6 +1018,20 @@
         s.crossOrigin = 'anonymous'; doc.head.appendChild(s);
       }
       try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) {}
+      /* 2026-12-24 (#70116) — 규칙 #34: unfilled 즉시 / 9초까지 안 채워지면 자리까지 접는다 */
+      try {
+        var moA = new MutationObserver(function () {
+          var stA = ins.getAttribute('data-ad-status');
+          if (stA === 'filled') { host.setAttribute('data-mz-state', 'filled'); try { moA.disconnect(); } catch (e0) { } }
+          else if (stA === 'unfilled') { collapseAdSlot(host); try { moA.disconnect(); } catch (e1) { } }
+        });
+        moA.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+      } catch (eM) { }
+      setTimeout(function () {
+        var st = ins.getAttribute('data-ad-status');
+        if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) host.setAttribute('data-mz-state', 'filled');
+        else collapseAdSlot(host);
+      }, 9000);
     });
   }
 
@@ -1144,7 +1189,7 @@
     } catch (e) {}
   }
 
-    renderAds();
+    /* 2026-12-24 (#70116) — 첫 화면(입력 폼) 광고 0: renderAds() 는 renderReport() 끝에서만 호출한다 */
     sanitizeLangLinks();
     try {
       var mo = new MutationObserver(function () { sanitizeLangLinks(); });

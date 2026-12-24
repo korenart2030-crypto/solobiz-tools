@@ -3831,7 +3831,11 @@ body.kp-cd-on #gv-nowstage{visibility:hidden;}
 }
 .hubtools{background:var(--r4-bar) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 /* 빈 광고칸은 자리까지 접는다 */
-.ad-slot:empty,.ad-slot[data-mz-state="collapsed"]{display:none !important}
+/* 2026-12-24 (#70116) — 빈 광고칸은 접되, pending/filled 상태는 표시(닭-달걀 해소) */
+.ad-slot:empty:not([data-mz-state="pending"]):not([data-mz-state="filled"]),.ad-slot[data-mz-state="collapsed"]{display:none !important}
+.ad-slot[data-mz-state="pending"],.ad-slot[data-mz-state="filled"]{display:block}
+html.kn-adfree .ad-slot{display:none !important}
+html body.playing #gv-ad,html body.playing #gv-ad-top{display:none !important}
 
 /* ══ 2026-12-24 v3 (#67193·#67227) — 화투 「손패 먼저」 1줄 안내 알약 ══ */
 .mtg__table{position:relative}

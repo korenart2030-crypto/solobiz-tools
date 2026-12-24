@@ -1390,10 +1390,17 @@
   KP.ads = { count: 0, isAdFree: adFreeOn, setAdFree: function (v) { try { localStorage.setItem('knplay_adfree_v1', v ? '1' : '0'); } catch (e) {} } };
   KP.renderAd = function (host) {
     if (!host) return;
-    if (adFreeOn()) { host.style.display = 'none'; KP.clear(host); return; }   /* 유료 구독자(ad_free === true): 광고 100% 숨김 */
+    if (adFreeOn()) { host.style.display = 'none'; host.setAttribute('data-mz-state', 'collapsed'); KP.clear(host); return; }   /* 유료 구독자(ad_free === true): 광고 100% 숨김 */
     if (trialAdFreeOn()) { host.style.display = 'none'; return; }             /* ::KP_INSTALL_REWARD_20261223:: 체험 중 — 노드 삭제 없이 숨김 */
-    try { if (host.offsetParent === null && window.getComputedStyle(host).display === 'none') return; } catch (e) {}
+    /* 2026-12-24 (#70116) — host 자신은 .ad-slot 기본 숨김(:empty)이라 자기 display 를 보면 영원히 return 한다(닭-달걀 버그).
+       조상(뷰 컨테이너)이 숨겨져 있을 때만 마운트를 보류한다. */
+    try {
+      var _pa = host.parentElement, _hid = false;
+      while (_pa && _pa !== document.body) { if (_pa.hidden || window.getComputedStyle(_pa).display === 'none') { _hid = true; break; } _pa = _pa.parentElement; }
+      if (_hid) return;
+    } catch (e) {}
     host.style.display = '';
+    host.setAttribute('data-mz-state', 'pending');
     KP.clear(host);
     KP.ads.count++;
     host.setAttribute('data-ad-count', String(KP.ads.count));
@@ -1422,15 +1429,16 @@
     try {
       var moF = new MutationObserver(function () {
         var st0 = ins.getAttribute('data-ad-status');
-        if (st0 === 'filled') { host.setAttribute('data-mz-state', 'filled'); }
-        else if (st0 === 'unfilled') { host.style.display = 'none'; host.setAttribute('data-mz-state', 'collapsed'); try { moF.disconnect(); } catch (e0) {} }
+        if (st0 === 'filled') { host.setAttribute('data-mz-state', 'filled'); try { moF.disconnect(); } catch (e1) {} }
+        else if (st0 === 'unfilled') { host.setAttribute('data-mz-state', 'collapsed'); host.style.display = 'none'; host.innerHTML = ''; try { moF.disconnect(); } catch (e0) {} }
       });
       moF.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
     } catch (eM) {}
     setTimeout(function () {
       var st = ins.getAttribute('data-ad-status');
-      if (st !== 'filled') { host.style.display = 'none'; host.setAttribute('data-mz-state', 'collapsed'); }
-    }, 4200);
+      if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) host.setAttribute('data-mz-state', 'filled');
+      else { host.setAttribute('data-mz-state', 'collapsed'); host.style.display = 'none'; host.innerHTML = ''; }
+    }, 9000);
   };
 
   /* ---------- 제휴 카드(data-mz-aff="auto") 순환 ---------- */

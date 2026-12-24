@@ -325,7 +325,8 @@
 
     html += checklistHtml(res, p);
 
-    html += '<section class="ad-slot" id="repAd" aria-label="' + esc(L.adLabel) + '">' +
+    /* 2026-12-24 (#70116) — 규칙 #34: AdSense 미연결 상태의 빈 광고 자리(placeholder)는 기본 숨김 */
+    html += '<section class="ad-slot" id="repAd" data-mz-state="collapsed" hidden aria-label="' + esc(L.adLabel) + '">' +
       '<span class="ad-label">' + esc(L.adLabel) + '</span>' +
       '<div class="ad-slot-inner">' + esc(L.adSlotText) + '</div></section>';
 

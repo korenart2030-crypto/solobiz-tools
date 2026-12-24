@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ A4 인쇄 / PDF 저장",
  "newSession": "새 상담 시작하기",
  "printTitle": "AI 정밀 상담 기록",
- "printSource": "출처 · KORENART · gameok.net",
+ "printSource": "출처 · KORENART · korenart.kr",
  "printKeepNote": "받은 상담(글·도표·음성)은 이메일 로그인 시 내 상담 보관함에 평생 보관됩니다.",
  "spentAll": "질문 5회를 모두 사용했어요. 새 상담을 시작해 주세요.",
  "expiredMsg": "대화 유지 기간(72시간)이 지났어요. 받은 상담 보기는 그대로 가능하고, 새 질문은 새 상담으로 시작해 주세요.",

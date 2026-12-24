@@ -759,13 +759,42 @@
   }
 
   /* ---------- 광고 ---------- */
+  /* 2026-12-24 (#70116) — 무광고 판정: 회원 무광고 구독(korenart_member_v1.ad_free / ad_free_until)·24h 체험·앱 모드 포함 */
+  function isAdFreeNow() {
+    try {
+      if (g.KNAdFree && g.KNAdFree.isAdFree()) return true;
+      if (g.KP_AD_FREE === true) return true;
+      if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1') return true;
+      var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
+      if (m) {
+        if (m.ad_free === true) return true;
+        if (m.ad_free_until) { var t = Date.parse(m.ad_free_until); if (isFinite(t) && t > Date.now()) return true; }
+      }
+      var u = JSON.parse(localStorage.getItem('korenart_user_v1') || 'null');
+      if (u && (u.ad_free === true || u.adFree === true)) return true;
+      if (window.KPAdTrial && window.KPAdTrial.active()) return true;
+      if (doc.documentElement.classList.contains('kp-adfree-trial')) return true;
+    } catch (e) { return false; }
+    return false;
+  }
+  function hideBrainAdBox() {
+    var bx = $('#adbox-top'); if (bx) bx.style.display = 'none';
+    var h = $('#ad-top'); if (h) { h.setAttribute('data-mz-state', 'collapsed'); h.style.display = 'none'; try { h.innerHTML = ''; } catch (e) { } }
+  }
+  try {
+    doc.addEventListener('km:member', function () { try { if (isAdFreeNow()) hideBrainAdBox(); } catch (e) { } });
+    g.addEventListener('storage', function (ev) { if (ev && /adfree|member|ad_free/i.test(ev.key || '') && isAdFreeNow()) hideBrainAdBox(); });
+  } catch (eL) { }
   function renderAds() {
     var host = $('#ad-top');
     if (!host) return;
-    if (g.BRAIN_NO_ADS) { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; }
-    try { if (localStorage.getItem('knplay_adfree_v1') === '1' || localStorage.getItem('korenart_adfree_v1') === '1' || (window.KPAdTrial && window.KPAdTrial.active())) { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; } } catch (e) { }
+    /* 2026-12-24 (#70116) — 무광고 구독자·체험·미승인: '광고' 박스(#adbox-top)째 숨긴다(placeholder 0) */
+    if (g.BRAIN_NO_ADS || isAdFreeNow()) { hideBrainAdBox(); return; }
     var ads = CFG.adsense || {};
-    if (!ads.client || !ads.slot) { host.innerHTML = '<div class="adbox__ph">' + esc(T.ad.topPh) + '</div>'; return; }
+    if (!ads.client || !ads.slot) { hideBrainAdBox(); return; }
+    var bx0 = $('#adbox-top'); if (bx0) bx0.style.display = '';
+    host.style.display = '';
+    host.setAttribute('data-mz-state', 'pending');
     host.innerHTML = '<div class="adbox__ph" id="ad-ph">' + esc(T.ad.topPh) + '</div>' +
       '<ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="' + esc(ads.client) + '" data-ad-slot="' + esc(ads.slot) + '" data-ad-format="horizontal" data-full-width-responsive="false"></ins>';
     if (!doc.querySelector('script[data-ba-ads="1"]')) {
@@ -774,11 +803,24 @@
       s.crossOrigin = 'anonymous'; doc.head.appendChild(s);
     }
     try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) { }
+    /* 2026-12-24 (#70116) — 규칙 #34: unfilled 즉시 / 9초까지 안 채워지면 광고 박스까지 접는다 */
+    var ins = host.querySelector('ins');
+    try {
+      if (ins) {
+        var moA = new MutationObserver(function () {
+          var stA = ins.getAttribute('data-ad-status');
+          if (stA === 'filled') { host.setAttribute('data-mz-state', 'filled'); try { moA.disconnect(); } catch (e0) { } }
+          else if (stA === 'unfilled') { hideBrainAdBox(); try { moA.disconnect(); } catch (e1) { } }
+        });
+        moA.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+      }
+    } catch (eM) { }
     setTimeout(function () {
-      var ins = host.querySelector('ins');
+      var i2 = host.querySelector('ins');
       var ph = doc.getElementById('ad-ph');
-      if (ins && ph && ins.offsetHeight > 12) ph.hidden = true;
-    }, 2500);
+      if (i2 && (i2.getAttribute('data-ad-status') === 'filled' || i2.offsetHeight > 12)) { host.setAttribute('data-mz-state', 'filled'); if (ph) ph.hidden = true; }
+      else hideBrainAdBox();
+    }, 9000);
   }
 
   /* ---------- 초기화 ---------- */

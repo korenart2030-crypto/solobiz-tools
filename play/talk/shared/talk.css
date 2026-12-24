@@ -204,3 +204,6 @@ img,svg{max-width:100%}
   html{scroll-behavior:auto}
   .tcard.is-playing .tcard__eq i{animation:none}
 }
+
+/* 2026-12-24 (#70116) — 빈 광고칸 접힘 · 무광고 구독자 광고박스 숨김 */
+.ad-slot[data-mz-state="collapsed"],html.kn-adfree .ad-slot,html.kn-adfree .adbox{display:none !important}

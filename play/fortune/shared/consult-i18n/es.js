@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ Imprimir A4 / Guardar PDF",
  "newSession": "Iniciar una nueva consulta",
  "printTitle": "Consulta IA de precisión — Registro",
- "printSource": "Fuente · KORENART · gameok.net",
+ "printSource": "Fuente · KORENART · korenart.kr",
  "printKeepNote": "Las consultas recibidas (texto · gráficos · audio) quedan en tu biblioteca para siempre al iniciar sesión con email.",
  "spentAll": "Has usado tus 7 preguntas. Inicia una nueva consulta.",
  "expiredMsg": "El periodo de 72 horas ha terminado. Tus consultas guardadas siguen visibles: inicia una nueva consulta para nuevas preguntas.",

@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ A4 印刷／PDF 保存",
  "newSession": "新しい鑑定をはじめる",
  "printTitle": "AI 精密鑑定 記録",
- "printSource": "出典 · KORENART · gameok.net",
+ "printSource": "出典 · KORENART · korenart.kr",
  "printKeepNote": "受けた鑑定（文章・図表・音声）は、メールログインで「わたしの鑑定保管庫」にずっと保管されます。",
  "spentAll": "質問7回を使い切りました。新しい鑑定をはじめてください。",
  "expiredMsg": "会話の保持期間（72時間）が過ぎました。受けた鑑定の見返しはこのまま可能です。新しい質問は新しい鑑定ではじめてください。",

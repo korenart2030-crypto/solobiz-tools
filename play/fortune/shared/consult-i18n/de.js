@@ -94,7 +94,7 @@ window.CONSULT_I18N = {
  "print": "🖨️ A4 drucken / als PDF speichern",
  "newSession": "Neue Beratung starten",
  "printTitle": "AI-Präzisionsberatung — Protokoll",
- "printSource": "Quelle · KORENART · gameok.net",
+ "printSource": "Quelle · KORENART · korenart.kr",
  "printKeepNote": "Erhaltene Beratungen (Text · Diagramme · Audio) bleiben mit E-Mail-Anmeldung für immer in Ihrer Ablage.",
  "spentAll": "Sie haben alle 7 Fragen verbraucht. Bitte starten Sie eine neue Beratung.",
  "expiredMsg": "Der 72-Stunden-Zeitraum ist abgelaufen. Gespeicherte Beratungen bleiben lesbar — für neue Fragen starten Sie eine neue Beratung.",

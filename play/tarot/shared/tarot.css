@@ -495,3 +495,9 @@ img.tcard-svg { display: block; width: 100%; height: 100%; object-fit: cover; bo
   .p-svc__d { font-size:15px; }
 }
 @media print { .report .partner-sec { display: none !important; } }
+
+/* 2026-12-24 (#70116) — 빈 광고칸 접힘 · 무광고 구독자 숨김 */
+.ad-slot[data-mz-state="collapsed"],html.kn-adfree .ad-slot{display:none !important}
+
+/* 2026-12-24 (#70116) — 390px: 선택 카운트가 한 줄을 차지해 picked-chip 이 잘리지 않게 */
+@media (max-width:480px){.pickbar .pickcount{flex:1 1 100%}}
