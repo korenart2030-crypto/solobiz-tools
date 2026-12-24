@@ -1342,7 +1342,9 @@
           actShow('🫨', nxt === 'p' ? '흔들!' : 'AI 흔들!', 'gogo');
           if (st.decl[nxt].length >= 3) { timer = setTimeout(safeFn(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, nxt, 'chongtong') }); }, 'chong'), 700); return; }
         }
-        if (prev === 'p') {
+        /* 2026-12-24 P0 (#72141 · #72159) — 다음 차례는 prev 가 아니라 nxt(손패가 있는 쪽) 기준으로 연다.
+           (prev='a' 인데 pHand 가 비어 nxt 가 'a' 로 남은 경우 p_turn 을 거치지 않고 AI 가 연속으로 둔다) */
+        if (nxt === 'a') {
           phase = 'a_turn';
           paint();
           timer = setTimeout(safeFn(aiTurn, 'aiTurn'), 560);
