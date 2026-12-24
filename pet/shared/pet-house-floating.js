@@ -496,3 +496,66 @@
     getState: function () { return stateCache; }
   };
 })(window);
+
+
+/* ═══════════ Wave 15.1 #73548 · W151-CACHE-REFRESH — 구버전 캐시 자동 정리 + 새 SW 인계 시 1회 자동 새로고침 ═══════════
+   페이지를 여는 순간 localStorage.kp_app_ver ≠ 현재 버전이면:
+     ① Cache Storage 구버전(새 CACHE w17 표식 이외) 전부 삭제
+     ② 구버전 테스트 잔여 플래그 korenart_unlock_v1 1회 정리 (서버 실구독·실구매자 = member 계정에 권한 있으면 보존)
+     ③ kp_app_ver = 현재 버전 기록
+   · 로그인 토큰(korenart_member_token_v1)·반려친구·독서 진행·게임머니 등 localStorage 사용자 데이터는 절대 건드리지 않는다.
+   · controllerchange(새 SW 인계) → sessionStorage 1회 가드로 자동 새로고침 1회 (무한 루프 0, 게임 대국 중이면 보류) */
+(function (g) {
+  'use strict';
+  try {
+    if (g.__kpW151CacheRefresh) return;
+    g.__kpW151CacheRefresh = 1;
+    var APP_VER = '20261224w151';
+    var K_VER = 'kp_app_ver';
+    var prev = '';
+    try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}
+    function serverEntitled() {
+      try {
+        var m = null;
+        try { var st = (g.KorenartMember && g.KorenartMember.getState) ? g.KorenartMember.getState() : null; m = st && st.member; } catch (e1) {}
+        if (!m) { try { m = JSON.parse(g.localStorage.getItem('korenart_member_v1') || 'null'); } catch (e2) {} }
+        if (!m) return false;
+        if (m.ad_free === true) return true;
+        if (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()) return true;
+        if (m.owned_slugs && m.owned_slugs.length) return true;
+        if (m.unlocked_slugs && m.unlocked_slugs.length) return true;
+        return false;
+      } catch (e) { return false; }
+    }
+    if (prev !== APP_VER) {
+      try {
+        if (g.caches && g.caches.keys) {
+          g.caches.keys().then(function (keys) {
+            for (var i = 0; i < keys.length; i++) {
+              var k = String(keys[i]);
+              if (k.indexOf('w17') < 0) { try { g.caches.delete(k); } catch (e3) {} }
+            }
+          }).catch(function () {});
+        }
+      } catch (e4) {}
+      try { if (!serverEntitled() && g.localStorage.getItem('korenart_unlock_v1') === '1') { g.localStorage.removeItem('korenart_unlock_v1'); } } catch (e5) {}
+      try { g.localStorage.setItem(K_VER, APP_VER); } catch (e6) {}
+    }
+    if (g.navigator && 'serviceWorker' in g.navigator && g.navigator.serviceWorker.addEventListener) {
+      g.navigator.serviceWorker.addEventListener('controllerchange', function () {
+        try {
+          var cl = g.document.body && g.document.body.classList;
+          if (cl && (cl.contains('playing') || cl.contains('detail-open'))) { try { g.sessionStorage.setItem('kp_sw_reload_pending', '1'); } catch (e7) {} return; }
+          var done = '';
+          try { done = g.sessionStorage.getItem('kp_sw_reloaded_ver') || ''; } catch (e8) {}
+          if (done === APP_VER) return;                    /* 같은 버전에서 이미 1회 새로고침 완료 → 무한 루프 0 */
+          var last = 0;
+          try { last = Number(g.sessionStorage.getItem('kp_sw_reloaded_at') || 0); } catch (e9) {}
+          if (last && (Date.now() - last) < 15000) return;
+          try { g.sessionStorage.setItem('kp_sw_reloaded_ver', APP_VER); g.sessionStorage.setItem('kp_sw_reloaded_at', String(Date.now())); } catch (e10) {}
+          g.location.reload();
+        } catch (e11) {}
+      });
+    }
+  } catch (e) {}
+})(window);

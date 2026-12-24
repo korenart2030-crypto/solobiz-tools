@@ -259,7 +259,8 @@
       if (!el) { el = d.createElement("div"); el.id = "kpin6-toast"; el.className = "kpin6-toast"; el.setAttribute("role", "status"); d.body.appendChild(el); }
       el.textContent = msg;
       el.classList.add("is-on");
-      setTimeout(function () { el.classList.remove("is-on"); }, 4200);
+      var __tt = function () { el.classList.remove("is-on"); }; __tt.__kpKeepAlive = true;  /* W151-KEEPALIVE */
+      setTimeout(__tt, 4200);
     } catch (e) {}
   }
 
@@ -329,9 +330,10 @@
       if (revealTimer) clearTimeout(revealTimer);
       if (!reveal) {
         var lenAt = buf.length;
-        revealTimer = setTimeout(function () { if (buf.length === lenAt && !reveal) paint(false); }, REVEAL_MS);
+        var __rv = function () { if (buf.length === lenAt && !reveal) paint(false); }; __rv.__kpKeepAlive = true;  /* W151-KEEPALIVE */
+        revealTimer = setTimeout(__rv, REVEAL_MS);
       }
-      if (buf.length === LEN) setTimeout(submit, reveal ? 60 : 260);
+      if (buf.length === LEN) { var __sm = function () { submit(); }; __sm.__kpKeepAlive = true; setTimeout(__sm, reveal ? 60 : 260); }  /* W151-KEEPALIVE — core.js 모달 일시정지 가드에 막혀 PIN 제출이 멈추던 것 */
     }
     function back() { if (busy) return; buf = buf.slice(0, -1); paint(false); }
     function clearAll() { if (busy) return; buf = ""; paint(false); }
@@ -346,6 +348,7 @@
         setMsg((baseMsg ? baseMsg + " " : "") + T("lock_countdown", lg).replace("{m}", m).replace("{s}", s), "lock");
       }
       tick();
+      try { tick.__kpKeepAlive = true; } catch (eKA) {}  /* W151-KEEPALIVE */
       lockTimer = setInterval(tick, 1000);
     }
 
@@ -495,7 +498,7 @@
         var ov = OV; if (ov) { var s = ov.querySelector(".kpin6-sub"); if (s) s.textContent = (data && data.message) || T("verify_ok", lg); }
         toast((data && data.message) || T("verify_ok", lg));
         try { var u = location.href.replace(/([?&])pin_verify=[^&]*&?/, "$1").replace(/[?&]$/, ""); history.replaceState(null, "", u); } catch (e) {}
-        setTimeout(function () { closeOv(); setTimeout(function () { openLogin({ lang: lg }); }, 200); }, 1200);
+        var __cv = function () { closeOv(); var __ol = function () { openLogin({ lang: lg }); }; __ol.__kpKeepAlive = true; setTimeout(__ol, 200); }; __cv.__kpKeepAlive = true; setTimeout(__cv, 1200);  /* W151-KEEPALIVE */
       }).catch(function (err) {
         var ov = OV; if (ov) { var s = ov.querySelector(".kpin6-sub"); if (s) s.textContent = (err && err.message) || T("net_err", lg); }
       });
@@ -522,8 +525,9 @@
     /* URL 파라미터가 있으면 로그인 모달보다 먼저 처리 */
     if (!handleUrlToken()) autoLogin();
   }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 300); });
-  else setTimeout(boot, 300);
+  var __bt = function () { boot(); }; __bt.__kpKeepAlive = true;  /* W151-KEEPALIVE */
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(__bt, 300); });
+  else setTimeout(__bt, 300);
 
   w.KorenartPin6 = {
     version: "2026-12-24-pin6-wire-v1",

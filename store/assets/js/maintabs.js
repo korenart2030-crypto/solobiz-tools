@@ -114,7 +114,9 @@
       var el = e.target && e.target.closest ? e.target.closest("[data-card-free-href]") : null;
       if (!el) return;
       e.preventDefault(); e.stopPropagation();
-      var href = el.getAttribute("data-card-free-href");
+      /* W151-73592 — '무료 보기'는 먼저 상세 페이지(PDP)로: 카드 링크(a[href]) 우선, 없을 때만 data-card-free-href */
+      var __cardA = el.closest ? el.closest("a[href]") : null;
+      var href = (__cardA && __cardA.getAttribute("href")) || el.getAttribute("data-card-free-href");
       if (href) window.location.href = href;
     }, true);
     document.addEventListener("keydown", function (e) {
@@ -122,7 +124,9 @@
       var el = e.target && e.target.closest ? e.target.closest("[data-card-free-href]") : null;
       if (!el) return;
       e.preventDefault(); e.stopPropagation();
-      var href = el.getAttribute("data-card-free-href");
+      /* W151-73592 — '무료 보기'는 먼저 상세 페이지(PDP)로: 카드 링크(a[href]) 우선, 없을 때만 data-card-free-href */
+      var __cardA = el.closest ? el.closest("a[href]") : null;
+      var href = (__cardA && __cardA.getAttribute("href")) || el.getAttribute("data-card-free-href");
       if (href) window.location.href = href;
     }, true);
   }

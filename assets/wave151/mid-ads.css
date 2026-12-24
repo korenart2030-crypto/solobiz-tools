@@ -1,0 +1,15 @@
+/* Wave 15.1 · #73581 — 리더 본문 중간 유효타 광고 슬롯 (mid-ads.css) · 2026-12-24 */
+.mz-mid-slot { display: block; max-width: 860px; margin: 14px auto 18px; padding: 8px 12px; box-sizing: border-box; }
+.mz-mid-slot[hidden] { display: none !important; }
+.mz-mid-slot ins.adsbygoogle { display: block; width: 100%; min-height: 90px; }
+.mz-mid-slot .mz-adfallback { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px; border: 1px solid #D9C79A; border-radius: 14px;
+  background: linear-gradient(135deg, #FFFBF0, #FFF4DC); color: #3A2700; }
+.mz-mid-slot .mz-adfallback[hidden] { display: none !important; }
+.mz-mid-slot .mz-adlabel { flex: 0 0 auto; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #8A6A2A; }
+.mz-mid-slot .mz-adfallback__a { flex: 1 1 auto; text-align: right; font-size: 14px; font-weight: 800; color: #8A3B0B;
+  text-decoration: none; line-height: 1.35; word-break: keep-all; }
+.mz-mid-slot .mz-adfallback__a:hover { text-decoration: underline; }
+body.dark .mz-mid-slot .mz-adfallback { background: #241E12; border-color: #5A4A2A; color: #F3E7CC; }
+body.dark .mz-mid-slot .mz-adfallback__a { color: #FFD08A; }
+@media print { .mz-mid-slot { display: none !important; } }

@@ -975,7 +975,7 @@
           refresh();
           try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
           try { if (data && data.token) { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'signup_done'); } } catch (eKbI) {}
-          try { if (data && data.token) setTimeout(function () { try { location.reload(); } catch (e) {} }, 700); } catch (e) {}
+          try { if (data && data.token) { var __hrGo = function () { try { location.reload(); } catch (e) {} }; __hrGo.__kpKeepAlive = true; setTimeout(__hrGo, 700); } } catch (e) {}  /* W151_73098 */
         }).catch(function (err) {
           if (btn) { btn.disabled = false; btn.textContent = m.btn; }
           if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.code === 'EMAIL_EXISTS') ? (t.sentSignup || m.err) : ((err && err.message) || m.err); /* KPB_HOTFIX_73098 */ }
@@ -1012,6 +1012,36 @@
     try { document.removeEventListener('keydown', authEsc, true); } catch (e) {}
   }
   function authEsc(ev) { if (ev.key === 'Escape') { try { ev.stopPropagation(); } catch (e) {} closeAuth(); } }
+
+  /* 2026-12-24 Wave 15.1 #73098 — 6자리 PIN 설정 안내를 앱 설정(무료 등록) 팝업에서도 자연 연결: pin6-wire 모듈 로더 */
+  var __pin6Wait = [], __pin6Loading = false;
+  function ensurePin6(cb) {
+    try {
+      if (window.KorenartPin6 && typeof window.KorenartPin6.openPad === 'function') { cb(); return; }
+      __pin6Wait.push(cb);
+      if (__pin6Loading) return;
+      __pin6Loading = true;
+      var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
+      var v = '?v=20261224w151';
+      if (!document.getElementById('kpin6-css')) {
+        var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
+        l.href = base + '/store/assets/js/pin6-wire.css' + v;
+        (document.head || document.documentElement).appendChild(l);
+      }
+      var done = function () { __pin6Loading = false; var q = __pin6Wait.slice(); __pin6Wait = []; for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} } };
+      var sc = document.getElementById('kpin6-js');
+      if (!sc) {
+        sc = document.createElement('script'); sc.id = 'kpin6-js'; sc.src = base + '/store/assets/js/pin6-wire.js' + v; sc.async = true;
+        sc.addEventListener('load', function () { setTimeout(done, 120); });
+        sc.addEventListener('error', function () { setTimeout(done, 60); });
+        document.head.appendChild(sc);
+      } else {
+        sc.addEventListener('load', function () { setTimeout(done, 120); });
+        setTimeout(done, 1800);
+      }
+    } catch (e) { try { cb(); } catch (e2) {} }
+  }
+  /* W151_73098 */
   function openAuth(view, opts) { /* KPB_WAVE11 */
     try {
       closeAuth();
@@ -1056,8 +1086,8 @@
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         var email = (inp.value || '').trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#B3261E'; msg.textContent = t.need; try { inp.focus(); } catch (e) {} return; }
-        msg.style.color = '#475569'; msg.textContent = t.busy;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = t.need;  /* W151_73098 */ try { inp.focus(); } catch (e) {} return; }
+        msg.style.color = '#475569'; msg.setAttribute('data-tone', 'info'); msg.textContent = t.busy;  /* W151_73098 */
         btn.disabled = true;
         var action = signup ? 'signup' : 'request_magic_link';
         var payload = { email: email, lang: LANG };
@@ -1066,19 +1096,41 @@
           btn.disabled = false;
           if (data && data.token) {
             saveSession(data.token, data.member, email);
-            msg.style.color = '#0E7A5F'; msg.textContent = t.sentSignup;
+            msg.style.color = '#0E7A5F'; msg.setAttribute('data-tone', 'ok'); msg.textContent = t.sentSignup;  /* W151_73098 */
             refresh();
             try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
             try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
             try { var b = document.getElementById('km-hero-form'); if (b) b.style.display = 'none'; } catch (e) {}
             try { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'signup_done'); } catch (eKbS) {}
-            setTimeout(function () { closeAuth(); try { location.reload(); } catch (e) {} }, 500);
+            /* 2026-12-24 Wave 15.1 #73098 — 성공: 초록 문구 → 6자리 PIN 설정 안내로 자연 연결 → 닫고 새로고침.
+               · data-tone="ok" 로 CSS !important 빨간색 덮어쓰기 방지
+               · core.js 모달 일시정지 가드(200ms↑)에 걸려 영원히 닫히지 않던 타이머 → __kpKeepAlive 로 가드 우회 */
+            var __kpinTok = data.token;
+            var __kpinGo = function () {
+              closeAuth();
+              var __openPad = function () {
+                try {
+                  if (window.KorenartPin6 && typeof window.KorenartPin6.openPad === 'function') {
+                    window.KorenartPin6.openPad({ mode: 'set', token: __kpinTok, lang: LANG, onDone: function () { try { location.reload(); } catch (e) {} } });
+                    return true;
+                  }
+                } catch (eP6) {}
+                return false;
+              };
+              if (__openPad()) return;
+              ensurePin6(function () {
+                if (__openPad()) return;
+                try { location.reload(); } catch (e) {}
+              });
+            };
+            __kpinGo.__kpKeepAlive = true;
+            setTimeout(__kpinGo, 500);
           } else if (!signup && data && data.registered === false) {
             /* 2026-12-24 Wave 11 #71486 — 미가입 이메일: 방금 입력한 이메일 그대로 [무료등록] 화면으로 자동 전환 */
             try { openAuth('signup', { email: email, bubbleKey: 'login_unregistered' }); } catch (eSw) {}
             return;
           } else {
-            msg.style.color = '#0E7A5F'; msg.textContent = signup ? ((data && data.message) || t.sentSignup) : t.sentLogin;
+            msg.style.color = '#0E7A5F'; msg.setAttribute('data-tone', 'ok'); msg.textContent = signup ? ((data && data.message) || t.sentSignup) : t.sentLogin;  /* W151_73098 */
             try { if (!signup && window.korenPet && korenPet.say) korenPet.say('login_sent'); } catch (eKbL) {}
             try { if (signup && window.korenPet && korenPet.say) korenPet.say('signup_done'); } catch (eKbD) {}
             try { var b2 = document.getElementById('km-hero-form'); if (signup && b2) b2.style.display = 'none'; } catch (e) {}
@@ -1086,7 +1138,7 @@
           }
         }).catch(function (err) {
           btn.disabled = false;
-          msg.style.color = '#B3261E';
+          msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err');  /* W151_73098 */
           var code = err && err.code;
           if (code === 'EMAIL_EXISTS') msg.textContent = signup ? t.sentSignup : t.sentLogin;
           else if (code === 'INVALID_EMAIL') msg.textContent = (missionT().emailErr || t.need);
@@ -1106,7 +1158,7 @@
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w15'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w151'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}
@@ -1239,7 +1291,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261223d1', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261224w151', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */

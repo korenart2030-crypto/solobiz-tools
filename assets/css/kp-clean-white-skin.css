@@ -322,6 +322,10 @@ html body:not(.dark) .mz-aff a.mz-aff__cta:visited { color: #10368B !important; 
   background: var(--kpw-cta) !important; color: #FFFFFF !important; border: 0 !important; border-radius: 12px !important;
 }
 #mpf-auth-ov #mpf-auth-msg { color: #B3261E !important; }
+/* W151-CSS-20261224 #73098 — 성공 문구는 초록(#0E7A5F)·처리 중 회색. 기존 !important 빨강이 인라인 색을 덮던 것 */
+#mpf-auth-ov #mpf-auth-msg[data-tone="ok"] { color: #0E7A5F !important; }
+#mpf-auth-ov #mpf-auth-msg[data-tone="info"] { color: #475569 !important; }
+#mpf-auth-ov #mpf-auth-msg[data-tone="err"] { color: #B3261E !important; }
 
 /* 7b. 열람권 모달 (#ktl-modal) */
 html body:not(.dark) .ktl-back { background: rgba(15, 23, 42, .58) !important; }
@@ -773,3 +777,28 @@ html body:not(.dark) .kpin6-x {
 html body:not(.dark) .kp-ftoast__cta { background: var(--kpw-cta) !important; }
 
 /* ==== WAVE15-POPUP-UNIFY-20261224 END ==== */
+
+
+/* ═══════════════════════ Wave 15.1 hotfix · W151-CSS-20261224 ═══════════════════════ */
+/* #73581 + #73568 — 리더 상단: 우상단 쌍둥이 캡슐(개집·0장: right 10px · 폭 42px) 열과 겹치지 않게
+   게임 놀이터 배너와 공유 줄의 오른쪽에 캡슐 폭만큼 여백을 확보 (실측 overlap 0px²) */
+@media (max-width: 900px) {
+  html body .kn-play-wrap[data-kn-play-wrap="1"], html body .kn-play-wrap { padding-right: 60px !important; }
+  html body .mz-share { padding-right: 54px !important; box-sizing: border-box !important; }
+  html body .mz-share .mz-share__btn { padding-left: 8px !important; padding-right: 8px !important; font-size: 12px !important; }
+}
+/* #73592 — 하단 남색 알약 바(.botbar)의 '📝 모의고사'(#cbt) 가 기본 파랑 링크색이라 안 보이던 것 → 흰 글씨(대비 16:1) */
+.botbar a, .botbar a:link, .botbar a:visited, .botbar a#cbt {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border-radius: 14px !important;
+  padding: 0 .7em !important;
+  height: 2.3em;
+  display: inline-flex;
+  align-items: center;
+  font-size: .76em;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.botbar a:hover, .botbar a:focus, .botbar a:active { background: rgba(255, 255, 255, .32) !important; color: #FFFFFF !important; }

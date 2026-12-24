@@ -926,21 +926,30 @@
     ko: { l1: "📩 이메일만 등록하면 지금 바로 1권 무료", l2: "🎁 공유 버튼으로 친구에게 전하면 +1장(하루 최대 2장) · 친구가 이메일 등록(가입 완료)하면 3권 더!", guest: "📩 이메일 등록하고 내 초대 링크 받기", login: "🔗 내 추천 링크 복사" },
     en: { l1: "📩 Sign up free with your email — get 1 book free right now", l2: "🎁 Share with the buttons → +1 free book each time (max 2 a day) · your friend completes email sign-up → 3 more!", guest: "📩 Sign up free & get my invite link", login: "🔗 Copy my invite link" },
     ja: { l1: "📩 メール登録だけで今すぐ1冊無料", l2: "🎁 シェアボタンで友だちに送るたびに＋1枚（1日最大2枚）・友だちがメール登録（登録完了）するとさらに＋3冊！", guest: "📩 メール登録して招待リンクを受け取る", login: "🔗 招待リンクをコピー" },
-    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本（每天最多 2 張）· 朋友完成信箱註冊再送 3 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結" }
-  };
+    zh: { l1: "📩 信箱免費註冊，立即免費看 1 本", l2: "🎁 用分享按鈕傳給朋友，每傳一次 +1 本（每天最多 2 張）· 朋友完成信箱註冊再送 3 本！", guest: "📩 信箱註冊並領取邀請連結", login: "🔗 複製推薦連結" },
+    de: { l1: "📩 Kostenlos mit E-Mail anmelden — sofort 1 Buch gratis", l2: "🎁 Mit den Teilen-Buttons an Freunde senden → +1 Gratis-Buch pro Mal (max. 2 pro Tag) · Freund meldet sich per E-Mail an → 3 weitere!", guest: "📩 Kostenlos anmelden & Einladungslink erhalten", login: "🔗 Meinen Empfehlungslink kopieren" },
+    fr: { l1: "📩 Inscrivez-vous gratuitement par e-mail — 1 livre offert tout de suite", l2: "🎁 Partagez avec les boutons → +1 Pass Livre à chaque fois (max. 2 par jour) · votre ami s’inscrit par e-mail → 3 de plus !", guest: "📩 S’inscrire gratuitement et recevoir mon lien d’invitation", login: "🔗 Copier mon lien de parrainage" },
+    es: { l1: "📩 Regístrate gratis con tu correo — 1 libro gratis al instante", l2: "🎁 Comparte con los botones → +1 Pase de Libro cada vez (máx. 2 al día) · tu amigo se registra con su correo → 3 más!", guest: "📩 Regístrate gratis y recibe mi enlace de invitación", login: "🔗 Copiar mi enlace de recomendación" }
+  };  /* W151-73581-BANNER 7개국 */
   function memberLoggedIn() {
     try { return !!(window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
   }
-  function pickleReceived() {
-    /* 2026-12-23 — 실제로 받은 적이 있을 때만 true (30일 만료·0장 상태·깨진 값에서 '받으셨습니다'가 뜨던 것 수정).
-       pickleBonusGet() 은 30일 TTL 과 {remaining} 형식을 검증한다. */
-    if (pickleClaimed()) return true;
+  /* W151-73581-BANNER 2026-12-24 Wave 15.1 — '무료 열람권 N장을 받으셨습니다' 는 실제 검증된 잔여가 있을 때만.
+     ① 로그인 상태 ② 서버/원장 검증 유효 잔액(remaining > 0, KPTicketLedger.total 또는 pickleBonus.remaining).
+     구버전 로컬 플래그(korenart_pickle_claimed_v1)만으로는 절대 '받으셨습니다' 를 띄우지 않는다. */
+  function pickleVerifiedRemaining() {
     try {
-      var b = pickleBonusGet();
-      if (!b) return false;
-      if (b.granted === true) return true;
-      return typeof b.remaining === "number" && b.remaining > 0;
-    } catch (e) { return false; }
+      if (!memberLoggedIn()) return 0;
+      var n = 0;
+      try { if (window.KPTicketLedger && typeof window.KPTicketLedger.total === "function") n = Number(window.KPTicketLedger.total()) || 0; } catch (eL) {}
+      if (!(n > 0)) { var b = pickleBonusGet(); if (b && typeof b.remaining === "number" && b.remaining > 0) n = b.remaining; }
+      if (!(n > 0)) return 0;
+      return Math.round(n);
+    } catch (e) { return 0; }
+  }
+  function pickleReceived() {
+    /* W151-73581-BANNER — 로그인 + 검증된 유효 잔액 > 0 일 때만 true */
+    return pickleVerifiedRemaining() > 0;
   }
   function inviteBtnAction(btn, src) {
     btn.addEventListener("click", function (e) {
@@ -954,15 +963,17 @@
       } catch (err) {}
     });
   }
-  function pickleInviteBoxFor() {
-    /* ko — 피클 5장을 이미 받은 방문자: 상단 피클 배너를 내리고 스토어 전용 추천 링크 친구 초대 배너로 전환 */
+  function pickleInviteBoxFor(remN) {
+    /* ko — 실제 보유 중일 때만: 상단 피클 배너를 내리고 '남은 N장' + 스토어 전용 추천 링크 친구 초대 배너로 전환 */
     var b = PICKLE_INVITE_TXT.ko;
     var logged = memberLoggedIn();
+    var n = Number(remN) || 0;
+    var l1txt = (n > 0) ? b.l1.replace("5장", String(n) + "장") : b.l1;   /* W151-73581-BANNER 실제 남은 장수 */
     var box = text("div", "mz-pickle mz-pickle--invite");
     box.setAttribute("data-mz-pickle", "1");
     box.setAttribute("data-mz-pickle-invite", "1");
     var ttl = text("span", "mz-pickle__t");
-    ttl.appendChild(text("span", "mz-pickle__l1", b.l1));
+    ttl.appendChild(text("span", "mz-pickle__l1", l1txt));
     ttl.appendChild(text("span", "mz-pickle__l2", INVITE_SUB_NOTE.ko));
     var abuseKo = text("span", "mz-pickle__l2", "⚠️ " + REF_ABUSE_NOTE.ko); try { abuseKo.style.whiteSpace = "pre-line"; } catch (eAK) {}
     ttl.appendChild(abuseKo);
@@ -1158,7 +1169,11 @@
     slot.removeAttribute("data-mz-hidden-done");
     var box;
     if (lang === "ko") {
-      box = pickleReceived() ? pickleInviteBoxFor() : pickleBoxFor(lang);
+      /* W151-73581-BANNER — 검증된 잔여 N장 > 0 일 때만 '받으셨습니다'. 아니면 구버전 플래그가 있어도 솔직한 이메일·초대 배너 */
+      var remN = pickleVerifiedRemaining();
+      if (remN > 0) box = pickleInviteBoxFor(remN);
+      else if (pickleClaimed() || pickleBonusGet() || memberLoggedIn()) box = emailInviteBoxFor("ko");
+      else box = pickleBoxFor(lang);
     } else {
       var hasOffer = offerPoolFor(lang).length > 0;
       if (hasOffer && !pickleReceived()) box = pickleBoxFor(lang);   /* 승인 제휴 풀 활성 시 동일 5장 보너스 배너(로테이션) */
@@ -2251,12 +2266,13 @@
   var PICKLE_BONUS_TTL_MS = 30 * 24 * 60 * 60 * 1000;   /* 2026-12-20 05:07 — 비로그인 피클 열람권 localStorage 30일 보존 */
   function pickleBonusGet() {
     try {
-      var raw = lsGet(PICKLE_BONUS_KEY);
+      /* W151-73581-BANNER — 상수(PICKLE_BONUS_KEY)는 이 아래에서 초기화되므로, 먼저 호출되는 첫 렌더에서도 키를 찾도록 리터럴 사용 */
+      var raw = lsGet("korenart_pickle_bonus_v1");
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (typeof o === "number") return { total: 5, remaining: o, granted: true, at: Date.now() };
       if (o && typeof o.remaining === "number") {
-        if (o.at && (Date.now() - Number(o.at)) > PICKLE_BONUS_TTL_MS) return null;   /* 30일 지나면 만료 */
+        if (o.at && (Date.now() - Number(o.at)) > (30 * 24 * 60 * 60 * 1000)) return null;   /* 30일 지나면 만료 */
         return o;
       }
     } catch (e) {}
@@ -2271,7 +2287,7 @@
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
     return b;
   }
-  function pickleClaimed() { return lsGet(PICKLE_CLAIMED_KEY) === "1"; }
+  function pickleClaimed() { return lsGet("korenart_pickle_claimed_v1") === "1"; }  /* W151-73581-BANNER 리터럴(초기화 순서 무관) */
   function pickleBonusUse(slug) {
     if (!memberLoggedIn()) { try { if (window.KorenartMember && KorenartMember.openSignup) KorenartMember.openSignup({ from: 'ticket_login_gate' }); } catch (eLG) {} return null; }  /* WAVE14-LOGIN-GATE */
     var cur = pickleBonusGet();
@@ -3893,6 +3909,8 @@
   function initFreeBookAds() {
     if (isAdFreeOrTrial()) return;
     if (C.page !== "read") return;
+    /* W151-73581 — 정적 중간 유효타 슬롯(data-mz-mid-slot, 4화면마다 · assets/wave151/mid-ads.js)이 있으면 그쪽이 담당 → 동적 토글 광고 중복 방지 */
+    if (document.querySelector('[data-mz-mid-slot]')) return;
     /* 2026-12-19 — 상시 무료 책(C.free)뿐 아니라 유료 책의 무료 미리보기 구간(잠금 전 30%/40%)에도 슬림 AdSense 광고 */
     var previewOnly = !C.free;
     if (previewOnly && !(GATE.active && !GATE.unlocked && GATE.limit > 0)) return;
@@ -4561,6 +4579,8 @@
       mountTopBtn();
       mountAds();
       mountPickleTop();
+      /* W151-73581-BANNER — 첫 렌더가 상수 초기화보다 먼저 돌 수 있어, 스크립트 평가가 끝난 뒤 한 번 더 슬롯을 맞춘다 */
+      setTimeout(function () { try { syncLangSlots(); } catch (eS1) {} }, 80);
       mountReaderFlag();
       watchLang();
       mountAff();
