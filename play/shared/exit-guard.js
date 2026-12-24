@@ -82,6 +82,66 @@
     lastFocus: null
   };
 
+  /* 2026-12-24 (#71153 P1) — 뒤로가기 종료 확인 '종료' 클릭 후에도 앱이 닫히지 않던 버그 수정.
+     · doExit(): 클릭 핸들러 안에서 동기 처리 — window.close() 실패 시 kp_exit_now(5초 유효)를 남기고
+       앱 세션 내 현재 가드 엔트리 인덱스(BASE_IDX + 1)만큼 동기 history.go(-totalBackSteps).
+     · 로드·pageshow·popstate 최상단에서 kp_exit_now 가 유효하면 가드 pushState 금지 + 즉시 history.back() 이탈.
+     · 앱 세션 안에서 현재 엔트리의 인덱스(첫 진입 화면 = 0)를 kp_cur_entry_idx_v1 로 추적한다. */
+  var K_EXIT_NOW = 'kp_exit_now';
+  var K_CUR_IDX = 'kp_cur_entry_idx_v1';
+  var EXIT_NOW_MAX_MS = 5000;
+  var BASE_IDX = 0;   /* 이 문서(엔트리)의 앱 세션 내 인덱스. 첫 진입 화면 = 0 */
+  function exitNowTs() {
+    try { var t = parseInt(sessionStorage.getItem(K_EXIT_NOW) || '0', 10); return isFinite(t) ? t : 0; } catch (e) { return 0; }
+  }
+  function isExitNow() {
+    var t = exitNowTs();
+    if (!t) return false;
+    if (Date.now() - t > EXIT_NOW_MAX_MS) { try { sessionStorage.removeItem(K_EXIT_NOW); } catch (e) {} return false; }
+    return true;
+  }
+  function clearExitNow() { try { sessionStorage.removeItem(K_EXIT_NOW); } catch (e) {} }
+  function readCurIdx() {
+    try { var v = parseInt(sessionStorage.getItem(K_CUR_IDX) || '', 10); return (isFinite(v) && v >= 0) ? v : 0; } catch (e) { return 0; }
+  }
+  function writeCurIdx(n) { try { sessionStorage.setItem(K_CUR_IDX, String(Math.max(0, n | 0))); } catch (e) {} }
+  function stampBaseIdx(n) {
+    try {
+      var st = history.state;
+      var o = (st && typeof st === 'object') ? Object.assign({}, st) : {};
+      if (o.kBaseIdx === n) return;
+      o.kBaseIdx = n;
+      history.replaceState(o, '', location.href);
+    } catch (e) {}
+  }
+  function stateIsGuard(st) { try { return !!(st && (st.gkExitGuard || st.pwaGuard)); } catch (e) { return false; } }
+
+  /* kp_exit_now 가 살아 있으면(= 방금 '종료' 확인을 누른 직후) 어떤 가드도 세우지 않고 즉시 앱 밖으로 이탈한다 */
+  function exitNowStep() {
+    S.exiting = true;
+    S.guard = false;
+    try { if (S.modalOpen) hideModal(); } catch (e) {}
+    try { history.back(); } catch (e) {}
+  }
+  if (isExitNow()) {
+    try {
+      window.__gameokExitGuard = {
+        active: true, exitingNow: true, standalone: standalone, appStore: appStore, lang: lang, text: T,
+        isGuardPushed: function () { return false; }, isActivated: function () { return false; }, depth: function () { return 0; },
+        hasGuardState: function () { return false; }, doc: function () { return ''; }, stackLen: function () { return 0; },
+        rearm: function () {}, onPageShow: function () {}, isModalOpen: function () { return false; },
+        isExiting: function () { return true; }, isExitNow: isExitNow, showModal: function () {}, hideModal: function () {},
+        cancel: function () {}, exit: function () {}, baseIdx: function () { return 0; }, curIdx: readCurIdx
+      };
+    } catch (e) {}
+    try { window.addEventListener('pagehide', function () { clearExitNow(); }); } catch (e) {}
+    if (!window.__gameokExitNowHandled) {
+      window.__gameokExitNowHandled = true;
+      try { history.back(); } catch (e) {}
+    }
+    return;
+  }
+
   /* ---------- 문서 스택(같은 앱 안에서 몇 번째 페이지인지) ----------
      뒤로가기가 '앱 종료'인지 '이전 인앱 페이지로 돌아가기'인지 구분한다.
      · sub-modal*.js 의 옛 가드와 같은 저장소 키(korenart_app_stack_v1 · korenart_left_doc_v1)를 쓴다.
@@ -106,6 +166,25 @@
     if (st0 && st0.gkDoc) DOC = st0.gkDoc;
     var nt = navType();
     var url0 = location.pathname + location.search;
+    /* 2026-12-24 (#71153) — 이 문서 엔트리의 앱 세션 내 인덱스(첫 진입 화면 = 0)를 먼저 확정한다 */
+    var prevIdx0 = readCurIdx();
+    var g0 = stateIsGuard(st0);
+    if (g0) {
+      if (typeof st0.kBaseIdx === 'number') BASE_IDX = st0.kBaseIdx;
+      else if (typeof st0.kIdx === 'number') BASE_IDX = Math.max(0, st0.kIdx - 1);
+      else if (nt === 'reload') BASE_IDX = Math.max(0, prevIdx0 - 1);
+      else BASE_IDX = 0;
+    } else if (nt === 'back_forward') {
+      BASE_IDX = (st0 && typeof st0.kBaseIdx === 'number') ? st0.kBaseIdx : 0;
+    } else if (nt === 'reload') {
+      BASE_IDX = (st0 && typeof st0.kBaseIdx === 'number') ? st0.kBaseIdx : prevIdx0;
+    } else {
+      var sameRef0 = false; try { sameRef0 = !!document.referrer && document.referrer.indexOf(location.origin) === 0; } catch (e) {}
+      var stkBefore0 = readStack();
+      BASE_IDX = (stkBefore0.length > 0 && sameRef0) ? (prevIdx0 + 1) : 0;
+    }
+    writeCurIdx(g0 ? BASE_IDX + 1 : BASE_IDX);
+    stampBaseIdx(BASE_IDX);
     if (nt === 'back_forward') {
       if (st0 && st0.gkDoc) { syncStackForDoc(); }
       else {
@@ -222,12 +301,14 @@
   /* history.pushState 가드 — 같은 문서에 가드 엔트리를 두 겹 이상 쌓지 않는다 (중복 엔트리 → 뒤로가기 깜빡임 원인) */
   function pushGuard(force) {
     if (S.exiting) return false;
+    if (isExitNow()) return false;
     if (S.guard && !force) return false;
-    if (stateHasGuard()) { S.guard = true; if (!S.depth) S.depth = 1; return false; }
+    if (stateHasGuard()) { S.guard = true; if (!S.depth) S.depth = 1; writeCurIdx(BASE_IDX + 1); return false; }
     try {
-      history.pushState({ gkExitGuard: 1, pwaGuard: 1, gkDoc: DOC, t: Date.now() }, '', location.href);
+      history.pushState({ gkExitGuard: 1, pwaGuard: 1, gkDoc: DOC, kBaseIdx: BASE_IDX, kIdx: BASE_IDX + 1, t: Date.now() }, '', location.href);
       S.guard = true;
       S.depth = (S.depth || 0) + 1;
+      writeCurIdx(BASE_IDX + 1);
       return true;
     } catch (e) { return false; }
   }
@@ -244,14 +325,15 @@
        이후에도 state가 사라졌거나 한 번 소비됐으면 즉시 다시 민다.
      — 다른 HTML 페이지(/tarot/·/fortune/ 등)에서 back으로 돌아온 뒤에도 pageshow에서 재무장한다. */
   function ensureGuardFromGesture() {
-    if (S.exiting) return;
+    if (S.exiting || isExitNow()) return;
     var has = stateHasGuard();
     if (!S.activated) {
       S.activated = true;
       S.guard = has;
       if (has) {
         /* 이미 가드 엔트리 위에 있다 — 새 엔트리를 또 쌓지 않고(깜빡임 원인) 지금 엔트리를 활성화된 가드로 교체만 한다 */
-        try { history.replaceState({ gkExitGuard: 1, pwaGuard: 1, gkDoc: DOC, t: Date.now() }, '', location.href); } catch (e) {}
+        try { history.replaceState({ gkExitGuard: 1, pwaGuard: 1, gkDoc: DOC, kBaseIdx: BASE_IDX, kIdx: BASE_IDX + 1, t: Date.now() }, '', location.href); } catch (e) {}
+        writeCurIdx(BASE_IDX + 1);
       } else {
         pushGuard(true);
       }
@@ -262,6 +344,7 @@
 
   /* pageshow(bfcache 복귀 e.persisted 포함) — 다른 페이지에서 back으로 돌아온 직후 가드 살아 있게 */
   function onPageShow() {
+    if (isExitNow()) { exitNowStep(); return; }
     if (S.exiting || S.modalOpen) return;
     try {
       if ((sessionStorage.getItem(K_LEFT) || '') === DOC) {
@@ -269,8 +352,8 @@
         syncStackForDoc();            /* 다른 페이지에서 이 문서로 돌아온 도착 — 종료 의사가 아니다 */
       }
     } catch (e) {}
-    if (!stateHasGuard()) { S.guard = false; pushGuard(true); }
-    else S.guard = true;
+    if (!stateHasGuard()) { S.guard = false; writeCurIdx(BASE_IDX); pushGuard(true); }
+    else { S.guard = true; writeCurIdx(BASE_IDX + 1); }
   }
 
   function onCancel() {
@@ -284,9 +367,12 @@
     doExit();
   }
 
-  /* [종료] 실제로 빠져나가기:
-     ① 설치 앱(TWA/standalone) → window.close() 로 앱 창 닫기
-     ② 일반 탭(또는 이전 문서가 있는 경우) → 가드 1개 + 현재 페이지 1개를 지나 history.go(-2) 로 앱 밖으로 이탈 */
+  /* [종료] 실제로 빠져나가기 — 2026-12-24 (#71153 P1)
+     이전: setTimeout(30) 뒤 history.go(-(depth+1)) → 가드 엔트리 1개 + 문서 1개만 세어,
+           여러 페이지를 거쳐 온 뒤에는 앱 밖이 아니라 직전 내부 페이지로 돌아가 앱이 닫히지 않았다.
+     이제: 클릭 핸들러 안에서 동기로 처리 — window.close() 시도 → 실패 시 kp_exit_now(5초) 설정 후
+           앱 세션 내 현재 가드 엔트리 인덱스(BASE_IDX + 1)만큼 동기 history.go(-totalBackSteps) 로
+           첫 진입 화면까지 되감는다. 그 화면의 popstate 가 플래그를 보고 가드 없이 history.back() 으로 앱 밖으로 이탈한다. */
   var exitSteps = 0;
   function scheduleExitStep() {
     if (exitSteps++ > 16) return;
@@ -294,16 +380,15 @@
   }
   function doExit() {
     S.exiting = true;
-    var steps = (S.depth || 0) + 1;   /* 쌓인 가드 엔트리 전부 + 원래 문서 엔트리까지 되감아 앱 밖으로 */
     S.guard = false;
-    S.depth = 0;
     var closed = false;
     try { window.close(); closed = !!window.closed; } catch (e) {}
-    if (closed) return;
-    exitSteps = 1;
-    setTimeout(function () {
-      try { history.go(-Math.max(1, steps)); } catch (e) { try { history.back(); } catch (e2) {} }
-    }, 30);
+    if (closed) { clearExitNow(); S.depth = 0; return; }
+    try { sessionStorage.setItem(K_EXIT_NOW, String(Date.now())); } catch (e) {}
+    var totalBackSteps = BASE_IDX + 1;
+    S.depth = 0;
+    try { history.go(-Math.max(1, totalBackSteps)); }
+    catch (e) { try { history.back(); } catch (e2) {} }
   }
 
   function isVisible(el) {
@@ -455,6 +540,7 @@
   }
 
   function onPopState() {
+    if (isExitNow()) { exitNowStep(); return; }      /* 2026-12-24 (#71153) — '종료' 확인 직후: 가드를 다시 세우지 않고 즉시 이탈 */
     if (S.exiting) { scheduleExitStep(); return; }   /* 종료 진행 중: 가드 엔트리가 남아 있으면 계속 되감는다(reload 후 depth 불일치 대비) */
     /* 다른 페이지에서 back 으로 이 문서에 돌아온 도착 순간 — 종료 의사가 아니다 */
     var leftFlag = '';
@@ -464,11 +550,13 @@
       syncStackForDoc();
       S.guard = stateHasGuard();
       S.depth = S.guard ? 1 : 0;
+      writeCurIdx(S.guard ? BASE_IDX + 1 : BASE_IDX);
       if (!stateHasGuard()) pushGuard(true);
       return;
     }
     S.guard = false;
     S.depth = 0;
+    writeCurIdx(BASE_IDX);
     /* 확인 모달이 열려 있을 때 뒤로가기 → 취소(앱에 머무름)
        · 모달이 막 뜬 직후 350ms 안의 연속 popstate 는 같은 뒤로가기 버튼의 중복 이벤트로 보고 무시한다 (깜박임 방지) */
     if (S.modalOpen) {
@@ -496,7 +584,10 @@
 
   try {
     window.addEventListener('pagehide', function () {
-      try { if (!S.exiting) sessionStorage.setItem(K_LEFT, DOC); } catch (e) {}
+      try {
+        if (S.exiting) clearExitNow();                 /* 앱 밖으로 빠져나가는 pagehide — 종료 플래그 자동 해제 */
+        else sessionStorage.setItem(K_LEFT, DOC);
+      } catch (e) {}
     });
   } catch (e) {}
   window.addEventListener('popstate', onPopState);
@@ -529,7 +620,12 @@
     showModal: showModal,
     hideModal: hideModal,
     cancel: onCancel,
-    exit: onConfirm
+    exit: onConfirm,
+    isExitNow: isExitNow,
+    exitNowTs: exitNowTs,
+    baseIdx: function () { return BASE_IDX; },
+    curIdx: readCurIdx,
+    exitNowStep: exitNowStep
   };
 
   pushGuard();

@@ -919,13 +919,13 @@
     es: { aria: 'Newsletter', label: 'Escribe tu correo — 1 Pase de Libro gratis al instante', ph: 'name@example.com', btn: 'Conseguir 1 libro gratis →', note: 'Al pulsar « Conseguir 1 libro gratis » se suma 1 Pase de Libro al instante · Política de privacidad · boletín semanal', ok: '✓ Registro completado — ¡1 Pase de Libro añadido!', emailErr: 'Introduce una dirección de correo válida.', err: 'Inténtalo de nuevo en un momento.' }
   };
   var AUTH = {
-    ko: { loginT: '로그인', loginS: '가입한 이메일로 로그인 링크를 보내 드려요.', signupT: '무료 등록', signupS: '이메일만 넣으면 무료 열람권 1장이 즉시 지급됩니다.', email: '이메일', loginB: '로그인 링크 받기', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 메일함을 확인해 주세요 — 로그인 링크를 보냈어요.', sentSignup: '✓ 등록 완료 — 무료 열람권을 확인하려면 메일함의 링크를 눌러 주세요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '가입하면 개인정보 처리방침과 주 1회 뉴스레터 수신에 동의하는 것으로 봅니다 (언제든 해지).' },
-    en: { loginT: 'Log in', loginS: 'We will email you a login link.', signupT: 'Free sign-up', signupS: 'Enter your email and get 1 free book credit instantly.', email: 'Email', loginB: 'Send login link', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ Check your inbox — we sent a login link.', sentSignup: '✓ Done — tap the link in your inbox to see your free credit.', busy: 'Working…', need: 'Please enter your email address.', cons: 'By signing up you agree to the Privacy Policy and the weekly newsletter (unsubscribe anytime).' },
-    ja: { loginT: 'ログイン', loginS: '登録したメールアドレスにログインリンクをお送りします。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与します。', email: 'メールアドレス', loginB: 'ログインリンクを受け取る', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ メールボックスをご確認ください — ログインリンクを送りました。', sentSignup: '✓ 登録完了 — メール内のリンクから無料閲覧券を確認してください。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: '登録するとプライバシーポリシーと週1回のニュースレター配信に同意したものとみなします（いつでも停止可）。' },
-    zh: { loginT: '登入', loginS: '我們會寄送登入連結到您註冊的電子郵件。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張。', email: '電子郵件', loginB: '取得登入連結', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 請查看信箱 — 已寄出登入連結。', sentSignup: '✓ 註冊完成 — 請點擊信箱中的連結查看免費閱覽券。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '註冊即表示同意隱私權政策與每週電子報（可隨時取消）。' },
-    de: { loginT: 'Anmelden', loginS: 'Wir senden Ihnen einen Anmeldelink per E-Mail.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten.', email: 'E-Mail', loginB: 'Anmeldelink senden', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Prüfen Sie Ihr Postfach — wir haben einen Anmeldelink gesendet.', sentSignup: '✓ Fertig — klicken Sie auf den Link in Ihrer E-Mail für Ihren Gratis-Pass.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Mit der Anmeldung stimmen Sie der Datenschutzerklärung und dem wöchentlichen Newsletter zu (jederzeit kündbar).' },
-    fr: { loginT: 'Connexion', loginS: 'Nous vous envoyons un lien de connexion par e-mail.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement.', email: 'E-mail', loginB: 'Recevoir le lien de connexion', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Vérifiez votre boîte de réception — lien de connexion envoyé.', sentSignup: '✓ Terminé — cliquez sur le lien dans votre e-mail pour voir votre Pass Livre.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'En vous inscrivant, vous acceptez la Politique de confidentialité et la lettre hebdomadaire (résiliable à tout moment).' },
-    es: { loginT: 'Entrar', loginS: 'Te enviamos un enlace de acceso por correo.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante.', email: 'Correo', loginB: 'Recibir enlace de acceso', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ Revisa tu correo — te enviamos un enlace de acceso.', sentSignup: '✓ Listo — pulsa el enlace de tu correo para ver tu Pase de Libro.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Al registrarte aceptas la Política de privacidad y el boletín semanal (puedes cancelar cuando quieras).' }
+    ko: { loginT: '로그인', loginS: '비밀번호가 없어요! 이 기기에서는 처음 한 번만 메일 링크를 누르면 이후엔 바로 로그인 유지됩니다. 새 폰·PC로 바꿀 때만 한 번 더 확인해 주세요.', signupT: '무료 등록', signupS: '이메일만 넣으면 무료 열람권 1장이 즉시 지급됩니다.', email: '이메일', loginB: '로그인 링크 받기', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 입력하신 메일함으로 로그인 링크를 보냈어요! (스팸함도 확인해 주세요)', sentSignup: '✓ 등록 완료 — 무료 열람권을 확인하려면 메일함의 링크를 눌러 주세요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '가입하면 개인정보 처리방침과 주 1회 뉴스레터 수신에 동의하는 것으로 봅니다 (언제든 해지).' },
+    en: { loginT: 'Log in', loginS: 'No password! On this device, just tap the email link once and you stay logged in. Only when you switch to a new phone or PC, please confirm once more.', signupT: 'Free sign-up', signupS: 'Enter your email and get 1 free book credit instantly.', email: 'Email', loginB: 'Send login link', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ We sent a login link to your inbox! (Please check spam too)', sentSignup: '✓ Done — tap the link in your inbox to see your free credit.', busy: 'Working…', need: 'Please enter your email address.', cons: 'By signing up you agree to the Privacy Policy and the weekly newsletter (unsubscribe anytime).' },
+    ja: { loginT: 'ログイン', loginS: 'パスワードはありません！この端末では、メールのリンクを一度押すだけで、あとはログインしたままになります。新しいスマホ・PCに変えるときだけ、もう一度確認してください。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与します。', email: 'メールアドレス', loginB: 'ログインリンクを受け取る', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ ご入力のメールアドレスにログインリンクを送りました！（迷惑メールフォルダもご確認ください）', sentSignup: '✓ 登録完了 — メール内のリンクから無料閲覧券を確認してください。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: '登録するとプライバシーポリシーと週1回のニュースレター配信に同意したものとみなします（いつでも停止可）。' },
+    zh: { loginT: '登入', loginS: '沒有密碼！在這台裝置上，只要點一次郵件連結，之後就會保持登入。只有換新手機或電腦時，請再確認一次。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張。', email: '電子郵件', loginB: '取得登入連結', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 已將登入連結寄到您的信箱！（請也檢查垃圾郵件匣）', sentSignup: '✓ 註冊完成 — 請點擊信箱中的連結查看免費閱覽券。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '註冊即表示同意隱私權政策與每週電子報（可隨時取消）。' },
+    de: { loginT: 'Anmelden', loginS: 'Kein Passwort! Auf diesem Gerät tippen Sie nur einmal auf den E-Mail-Link und bleiben danach angemeldet. Nur bei einem neuen Handy oder PC bestätigen Sie bitte noch einmal.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten.', email: 'E-Mail', loginB: 'Anmeldelink senden', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Wir haben einen Anmeldelink an Ihr Postfach gesendet! (Bitte auch im Spam prüfen)', sentSignup: '✓ Fertig — klicken Sie auf den Link in Ihrer E-Mail für Ihren Gratis-Pass.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Mit der Anmeldung stimmen Sie der Datenschutzerklärung und dem wöchentlichen Newsletter zu (jederzeit kündbar).' },
+    fr: { loginT: 'Connexion', loginS: 'Pas de mot de passe ! Sur cet appareil, touchez une seule fois le lien e-mail et vous restez connecté(e). Ce n’est que sur un nouveau téléphone ou PC qu’il faudra confirmer encore une fois.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement.', email: 'E-mail', loginB: 'Recevoir le lien de connexion', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Nous avons envoyé un lien de connexion à votre boîte mail ! (Vérifiez aussi les spams)', sentSignup: '✓ Terminé — cliquez sur le lien dans votre e-mail pour voir votre Pass Livre.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'En vous inscrivant, vous acceptez la Politique de confidentialité et la lettre hebdomadaire (résiliable à tout moment).' },
+    es: { loginT: 'Entrar', loginS: '¡Sin contraseña! En este dispositivo, toque una sola vez el enlace del correo y seguirá con la sesión iniciada. Solo al cambiar a un teléfono o PC nuevo, confirme una vez más.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante.', email: 'Correo', loginB: 'Recibir enlace de acceso', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ ¡Enviamos un enlace de acceso a su correo! (Revise también el spam)', sentSignup: '✓ Listo — pulsa el enlace de tu correo para ver tu Pase de Libro.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Al registrarte aceptas la Política de privacidad y el boletín semanal (puedes cancelar cuando quieras).' }
   };
   var AUTH_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
   function authT() { return AUTH[LANG] || AUTH.en; }
@@ -974,6 +974,7 @@
           try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
           refresh();
           try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
+          try { if (data && data.token) { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'signup_done'); } } catch (eKbI) {}
           try { if (data && data.token) setTimeout(function () { try { location.reload(); } catch (e) {} }, 700); } catch (e) {}
         }).catch(function (err) {
           if (btn) { btn.disabled = false; btn.textContent = m.btn; }
@@ -1011,11 +1012,14 @@
     try { document.removeEventListener('keydown', authEsc, true); } catch (e) {}
   }
   function authEsc(ev) { if (ev.key === 'Escape') { try { ev.stopPropagation(); } catch (e) {} closeAuth(); } }
-  function openAuth(view) {
+  function openAuth(view, opts) { /* KPB_WAVE11 */
     try {
       closeAuth();
       var t = authT();
       var signup = view === 'signup';
+      opts = opts || {};
+      var presetEmail = String(opts.email || '').trim();
+      var bubbleKey = opts.bubbleKey || 'login_guide';
       var ov = document.createElement('div');
       ov.id = 'mpf-auth-ov';
       ov.setAttribute('role', 'dialog');
@@ -1025,6 +1029,7 @@
       card.style.cssText = 'position:relative;width:100%;max-width:380px;max-height:86vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:20px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.32);font-family:inherit;color:#10368B;box-sizing:border-box;';
       card.innerHTML =
         '<button type="button" data-mpf-auth="close" aria-label="' + t.close + '" style="position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:999px;background:#EEF3FB;color:#10368B;font-size:20px;font-weight:700;line-height:1;cursor:pointer;">×</button>' +
+        '<div id="mpf-auth-bubble" data-kpb-host="auth" style="margin:0 0 12px;"></div>' +
         '<h2 style="margin:0 0 6px;font-size:20px;font-weight:800;color:#10368B;letter-spacing:-.01em;">' + (signup ? t.signupT : t.loginT) + '</h2>' +
         '<p style="margin:0 0 14px;font-size:14px;font-weight:500;line-height:1.45;color:#475569;">' + (signup ? t.signupS : t.loginS) + '</p>' +
         '<form id="mpf-auth-form" novalidate>' +
@@ -1044,6 +1049,9 @@
       var inp = card.querySelector('#mpf-auth-email');
       var msg = card.querySelector('#mpf-auth-msg');
       var btn = card.querySelector('#mpf-auth-submit');
+      if (presetEmail) { try { inp.value = presetEmail; } catch (ePe) {} }
+      try { if (window.korenPetBubble && korenPetBubble.inline) korenPetBubble.inline(card.querySelector('[data-kpb-host]'), bubbleKey); } catch (eKb1) {}
+      try { if (window.korenPet && korenPet.say) korenPet.say(bubbleKey); } catch (eKb2) {}
       setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
@@ -1063,9 +1071,16 @@
             try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
             try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
             try { var b = document.getElementById('km-hero-form'); if (b) b.style.display = 'none'; } catch (e) {}
+            try { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'signup_done'); } catch (eKbS) {}
             setTimeout(function () { closeAuth(); try { location.reload(); } catch (e) {} }, 500);
+          } else if (!signup && data && data.registered === false) {
+            /* 2026-12-24 Wave 11 #71486 — 미가입 이메일: 방금 입력한 이메일 그대로 [무료등록] 화면으로 자동 전환 */
+            try { openAuth('signup', { email: email, bubbleKey: 'login_unregistered' }); } catch (eSw) {}
+            return;
           } else {
-            msg.style.color = '#0E7A5F'; msg.textContent = (data && data.message) || (signup ? t.sentSignup : t.sentLogin);
+            msg.style.color = '#0E7A5F'; msg.textContent = signup ? ((data && data.message) || t.sentSignup) : t.sentLogin;
+            try { if (!signup && window.korenPet && korenPet.say) korenPet.say('login_sent'); } catch (eKbL) {}
+            try { if (signup && window.korenPet && korenPet.say) korenPet.say('signup_done'); } catch (eKbD) {}
             try { var b2 = document.getElementById('km-hero-form'); if (signup && b2) b2.style.display = 'none'; } catch (e) {}
             refresh();
           }
@@ -1075,12 +1090,27 @@
           var code = err && err.code;
           if (code === 'EMAIL_EXISTS') msg.textContent = signup ? t.sentSignup : t.sentLogin;
           else if (code === 'INVALID_EMAIL') msg.textContent = (missionT().emailErr || t.need);
+          else if (code === 'RATE_LIMITED' && err && err.message) msg.textContent = err.message;
           else msg.textContent = (missionT().err || t.need);
         });
       });
     } catch (e) {}
   }
 
+  /* 2026-12-24 Wave 11 #71518 — 전 이벤트 반려친구 말풍선 모듈 로더(공통 1모듈 · 1회) */
+  function ensurePetBubble() {
+    try {
+      var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
+      if (!document.getElementById('kpb-css')) {
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261224w11';
+        (document.head || document.documentElement).appendChild(l);
+      }
+      if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w11'; s.defer = true;
+        document.head.appendChild(s);
+      }
+    } catch (eKb) {}
+  }
   function doLogout() {
     try {
       var tk = lsGet('korenart_member_token_v1');
@@ -1099,6 +1129,7 @@
   function mount() {
     try {
       if (document.getElementById('mpf')) return;
+      try { ensurePetBubble(); } catch (eKb0) {}
       /* 구 헤더 흔적 정리 (혹시 먼저 마운트된 경우) */
       var oldTabs = document.querySelectorAll('nav.kptabs[data-kp-tabs], .ksm-bar');
       for (var i = 0; i < oldTabs.length; i++) {

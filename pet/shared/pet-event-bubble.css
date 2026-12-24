@@ -1,0 +1,229 @@
+/* ============================================================
+   pet-event-bubble.css — 반려친구 말풍선 가이드 (Wave 11 · 2026-12-24)
+   #FFFFFF 바탕 · 1.5px solid #CBD5E1 · border-radius 16px · 남색 그림자
+   #0F172A Pretendard Bold 14~15px · 원형 52~56px 아바타 · 비차단(pointer-events:none)
+   ============================================================ */
+
+.kpb-layer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 100600;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 12px calc(16px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.kpb-toast {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: min(94vw, 620px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) scale(.96);
+  transition: opacity .24s ease, transform .30s cubic-bezier(.2, 1.4, .4, 1);
+  will-change: opacity, transform;
+}
+.kpb-toast.is-on { opacity: 1; transform: translateY(0) scale(1); }
+.kpb-toast.is-out {
+  opacity: 0; transform: translateY(8px) scale(.98);
+  transition: opacity .32s ease, transform .32s ease;
+}
+.kpb-toast.is-out .kpb-bubble::after { opacity: 0; }
+
+.kpb-avatar {
+  flex: 0 0 auto;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid #CBD5E1;
+  background: #EEF3FB;
+  box-shadow: 0 6px 18px rgba(16, 54, 139, .20), 0 1px 3px rgba(15, 23, 42, .10);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.kpb-avatar__img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kpb-bubble {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 11px 14px;
+  box-shadow: 0 14px 34px rgba(16, 54, 139, .22), 0 2px 6px rgba(15, 23, 42, .08);
+  color: #0F172A;
+  pointer-events: none;
+}
+.kpb-bubble::after {
+  content: "";
+  position: absolute;
+  left: -7px; bottom: 16px;
+  width: 12px; height: 12px;
+  background: #FFFFFF;
+  border-left: 1.5px solid #CBD5E1;
+  border-bottom: 1.5px solid #CBD5E1;
+  transform: rotate(45deg);
+  border-radius: 0 0 0 4px;
+  box-sizing: border-box;
+}
+
+/* 대비 17.8:1 (#0F172A on #FFFFFF) · 어르신도 또렷이 읽히는 굵은 글씨 */
+.kpb-text {
+  display: block;
+  font-family: Pretendard, "Pretendard Variable", "Pretendard JP", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.42;
+  letter-spacing: -.01em;
+  color: #0F172A;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 로그인·미가입 전환 모달 상단 인라인 말풍선 */
+.kpb-inline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  pointer-events: none;
+}
+.kpb-inline .kpb-avatar {
+  width: 52px; height: 52px;
+  box-shadow: 0 4px 12px rgba(16, 54, 139, .16);
+}
+.kpb-inline .kpb-bubble {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px 11px;
+  box-shadow: 0 8px 22px rgba(16, 54, 139, .16), 0 1px 3px rgba(15, 23, 42, .06);
+}
+.kpb-inline .kpb-bubble::after { bottom: 14px; }
+.kpb-inline .kpb-text { font-size: 14px; line-height: 1.45; }
+.kpb-inline.is-pop { animation: kpbPop .34s cubic-bezier(.2, 1.4, .4, 1); }
+
+/* 2026-12-24 Wave 11 — 로그인/무료등록 모달: 닫기 × 가 인라인 말풍선 뒤로 가리지 않게
+   (z-index 6 + 말풍선은 × 버튼(상단 10~44px) 아래에서 시작) — × 클릭 영역 100% 확보 */
+#mpf-auth-ov [data-mpf-auth="close"] { z-index: 6 !important; }
+#mpf-auth-bubble:not(:empty) { margin-top: 28px !important; }
+
+@keyframes kpbPop {
+  0% { transform: scale(.94) translateY(4px); opacity: .35; }
+  100% { transform: none; opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .kpb-layer { padding-left: 10px; padding-right: 10px; }
+  .kpb-avatar { width: 52px; height: 52px; }
+  .kpb-bubble { padding: 10px 12px; }
+  .kpb-text { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpb-toast { transition: none !important; }
+  .kpb-inline.is-pop { animation: none !important; }
+}
+
+/* ══════════ #71743 — 첫 접속 재롱 → 상단 동그라미 비행 안착 (세션당 1회) ══════════ */
+.kpb-intro {
+  position: fixed; inset: 0; z-index: 100550;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 11vh 16px 0; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 26%, rgba(16, 54, 139, .10), rgba(15, 23, 42, .24) 72%);
+  animation: kpbIntroFade .24s ease-out;
+  cursor: pointer;
+}
+.kpb-intro.is-flying { background: transparent; pointer-events: none; transition: background .3s ease; }
+.kpb-intro.is-fading { opacity: 0; transition: opacity .26s ease; pointer-events: none; }
+.kpb-intro__stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 94vw; pointer-events: none; }
+.kpb-intro__x {
+  pointer-events: auto; position: absolute; top: -20px; right: -14px;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #475569;
+  font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(16, 54, 139, .16); z-index: 2;
+}
+.kpb-intro__petwrap {
+  position: relative; width: 136px; height: 136px;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 14px 22px rgba(16, 54, 139, .25));
+  animation: kpbIntroBounce .62s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+}
+.kpb-intro__pet {
+  width: 136px; height: 136px; object-fit: contain; display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #FFFFFF 55%, #EEF3FB 100%);
+  border: 2px solid #FFFFFF; box-shadow: 0 8px 22px rgba(16, 54, 139, .18);
+  animation: kpbIntroWiggle 1.9s ease-in-out infinite;
+}
+.kpb-intro__zzz {
+  position: absolute; top: -6px; right: -2px;
+  font-size: 16px; font-weight: 800; color: #10368B;
+  background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 999px; padding: 2px 8px;
+  box-shadow: 0 3px 10px rgba(16, 54, 139, .14);
+}
+.kpb-intro__bubble {
+  position: relative; max-width: min(92vw, 420px);
+  background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 16px 36px rgba(16, 54, 139, .22), 0 2px 6px rgba(15, 23, 42, .08);
+  transition: opacity .22s ease;
+}
+.kpb-intro__bubble::before {
+  content: ""; position: absolute; top: -7px; left: 50%;
+  width: 12px; height: 12px; margin-left: -6px;
+  background: #FFFFFF; border-left: 1.5px solid #CBD5E1; border-top: 1.5px solid #CBD5E1;
+  transform: rotate(45deg); border-radius: 3px 0 0 0; box-sizing: border-box;
+}
+.kpb-intro__text {
+  display: block;
+  font-family: Pretendard, "Pretendard Variable", "Pretendard JP", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700; font-size: 15px; line-height: 1.45; letter-spacing: -.01em;
+  color: #0F172A; word-break: keep-all; overflow-wrap: anywhere; text-align: center;
+}
+.kpb-intro.is-flying .kpb-intro__bubble,
+.kpb-intro.is-flying .kpb-intro__x { opacity: 0; }
+.kpb-intro.is-flying .kpb-intro__petwrap {
+  animation: none;
+  transform: translate(var(--kpb-dx, 0px), var(--kpb-dy, 0px)) scale(.28);
+  opacity: .9;
+}
+.kpb-intro.is-flying .kpb-intro__pet { animation: none; }
+@keyframes kpbIntroFade { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes kpbIntroBounce { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-12px) scale(1.03); } }
+@keyframes kpbIntroWiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* 도착 링 펄스 1회 */
+.kpb-ring {
+  position: fixed; z-index: 100560; border-radius: 50%;
+  border: 3px solid #EA580C; box-shadow: 0 0 0 4px rgba(234, 88, 12, .18);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.7);
+  animation: kpbRing .85s ease-out forwards;
+}
+@keyframes kpbRing {
+  0% { transform: translate(-50%, -50%) scale(.7); opacity: .95; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+/* prefers-reduced-motion: 비행 없이 조용히 페이드아웃 + 상단 카드 강조 */
+.kpe-wrap.kpb-intro-nudge .kpe-card { box-shadow: 0 0 0 3px rgba(234, 88, 12, .5), 0 8px 22px rgba(16, 54, 139, .20); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kpb-intro, .kpb-intro__petwrap, .kpb-intro__pet { animation: none !important; }
+  .kpb-intro__petwrap { transition: none !important; }
+  .kpb-ring { animation: none !important; opacity: 0; }
+}
+@media (max-width: 480px) {
+  .kpb-intro { padding-top: 9vh; }
+  .kpb-intro__petwrap, .kpb-intro__pet { width: 128px; height: 128px; }
+  .kpb-intro__text { font-size: 14.5px; }
+}

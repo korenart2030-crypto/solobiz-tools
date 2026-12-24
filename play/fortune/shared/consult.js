@@ -1,9 +1,9 @@
 /* ============================================================================
-   KORENART · AI 정밀 상담 페이지 (2026-12-24) — 7개국 단일언어 전용
+   KORENART · AI 정밀 인생 상담 페이지 (2026-12-24 · #71703) — 7개국 단일언어 전용
    ----------------------------------------------------------------------------
    · /play/fortune/{lang}/consult/  — 한 페이지에 한 언어만 (I18N = consult-i18n/{lang}.js)
    · 상단: 고신뢰 안내 표 카드 (가격 · 질문 횟수 · 음성 5분 · 72시간 · A4/PDF 소장 · 현지 전화 상담 대비)
-   · 채팅: 말풍선 + SSE 스트리밍 + Web Speech API 마이크(정확한 STT lang · 5분 자동 정지)
+   · 채팅: 말풍선 + SSE 스트리밍 + Web Speech API 대형 마이크(정확한 STT lang · 1탭 시작 · [■ 다 말했어요] 로만 종료 · 5분 안전 상한)
            + SVG 차트/요약표 + 🔊 핵심 요약 듣기(TTS) + A4 인쇄/PDF
    · 보관함: 이메일 로그인(기존 회원 토큰) → 내 상담 보관함 (72시간 후에도 평생 다시 보기)
    · 보안: 결제 확인은 서버(주문 번호 검증)만. 클라이언트만으로 해금되는 경로 없음.
@@ -49,6 +49,7 @@
     messages: [],
     busy: false,
     micOn: false,
+    autoTts: false,     /* [■ 다 말했어요] 로 보낸 경우 답변 완료 시 자동 TTS 읽기 */
     audioCache: {},
     currentAudio: null,
     currentTtsBtn: null,
@@ -97,6 +98,7 @@
     html += '<a class="c-back" href="../">' + esc(D.back) + '</a>';
     html += '<div class="c-hero__tags"><span class="c-badge">' + esc(D.promoBadge || D.heroTitle) + '</span></div>';
     html += '<h1 class="c-h1" id="c-title">' + esc(D.heroTitle) + '</h1>';
+    if (D.heroSubtitle) html += '<p class="c-sub" data-hero-subtitle="1">' + esc(D.heroSubtitle) + '</p>';
     html += '<p class="c-lead">' + esc(D.heroSub) + '</p>';
     html += '<p class="c-trust" data-trust-line="1">🔎 ' + esc(D.trustLine || '') + '</p>';
     html += '<p class="c-honest">🪪 ' + esc(D.honest) + '</p>';
@@ -142,7 +144,13 @@
     html += '<div class="c-msgs" id="cMsgs" aria-live="polite"></div>';
     html += '<div class="c-inputrow" id="cInputRow">';
     html += '<textarea id="cInput" class="c-input" rows="2" autocomplete="off" aria-label="' + esc(D.placeholder) + '"></textarea>';
-    html += '<div class="c-btns"><button type="button" class="c-mic" id="cMic" aria-label="' + esc(D.mic) + '">🎤</button><button type="button" class="c-send" id="cSend">' + esc(D.send) + '</button></div>';
+    html += '<div class="c-btns"><button type="button" class="c-send" id="cSend">' + esc(D.send) + '</button></div>';
+    html += '</div>';
+    /* 2026-12-24 (#71703·#71711·#71719) — 어르신용 대형 고대비 마이크 버튼(60px) + [■ 다 말했어요] + 반려친구 1회 코칭 말풍선 */
+    html += '<div class="c-voice" id="cVoiceBar">';
+    html += '<div class="c-coach" id="cMicCoach" hidden><span class="c-coach__pet" aria-hidden="true">🐾</span><div class="c-coach__b"><p class="c-coach__l1">' + esc(D.micCoach1 || '') + '</p><p class="c-coach__l2">' + esc(D.micCoach2 || '') + '</p></div><button type="button" class="c-coach__x" id="cMicCoachX" aria-label="' + esc(D.close || '') + '">✕</button></div>';
+    html += '<button type="button" class="c-mic" id="cMic" aria-label="' + esc(D.mic) + '" aria-pressed="false"><svg class="c-mic__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span class="c-mic__t" id="cMicTxt">' + esc(D.mic) + '</span></button>';
+    html += '<button type="button" class="c-mic-done" id="cMicDone" hidden>' + esc(D.micDone || '') + '</button>';
     html += '</div>';
     html += '<div class="c-inputmeta"><span class="c-mic-hint" id="cMicHint">' + esc(D.micHint) + '</span><span class="c-mic-stat" id="cMicStat" hidden></span></div>';
     html += '<p class="c-notice" id="cNotice" hidden role="status"></p>';
@@ -186,6 +194,8 @@
       if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); onSendClick(); }
     });
     $('#cMic').addEventListener('click', onMicClick);
+    var md = $('#cMicDone'); if (md) md.addEventListener('click', onMicDoneClick);
+    var mc = $('#cMicCoachX'); if (mc) mc.addEventListener('click', hideMicCoach);
   }
 
   /* ── 체크아웃 (서버 주문 검증만!) ─────────────────────────────────────── */
@@ -386,6 +396,7 @@
     card.hidden = false;
     var msgs = $('#cMsgs'); if (msgs) msgs.style.display = 'none';
     var row = $('#cInputRow'); if (row) row.style.display = 'none';
+    var vb = $('#cVoiceBar'); if (vb) vb.style.display = 'none';
     var im = doc.querySelector('.c-inputmeta'); if (im) im.style.display = 'none';
     setInputEnabled(false);
     try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
@@ -394,6 +405,7 @@
     var card = $('#cPreCard'); if (card) card.hidden = true;
     var msgs = $('#cMsgs'); if (msgs) msgs.style.display = '';
     var row = $('#cInputRow'); if (row) row.style.display = '';
+    var vb2 = $('#cVoiceBar'); if (vb2) vb2.style.display = '';
     var im = doc.querySelector('.c-inputmeta'); if (im) im.style.display = '';
   }
   function confirmPre() {
@@ -414,6 +426,7 @@
       .replace('{t}', tl || '').replace('{n}', nm).replace('{d}', dt).replace('{c}', cl || '').replace('{tm}', tm).replace('{p}', pl);
     markPreDone(sess.session_id);
     hidePreCard();
+    showMicCoachOnce();
     if ((Number(sess.remaining_q) || 0) > 0 && !state.busy) { sendMessage(msg); }
   }
   function wirePreCard() {
@@ -440,14 +453,15 @@
     }
     var needPre = (!expired) && ((Number(sess.remaining_q) || 0) > 0) && (state.messages.length === 0) && !preDone(sess.session_id);
     if (needPre) { showPreCard(sess); }
-    else { hidePreCard(); setInputEnabled(!expired && (Number(sess.remaining_q) || 0) > 0 && !state.busy); }
+    else { hidePreCard(); setInputEnabled(!expired && (Number(sess.remaining_q) || 0) > 0 && !state.busy); if (!expired && (Number(sess.remaining_q) || 0) > 0) showMicCoachOnce(); }
     try { if (chat) chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
   }
   function setInputEnabled(on) {
-    var inp = $('#cInput'), send = $('#cSend'), mic = $('#cMic');
+    var inp = $('#cInput'), send = $('#cSend'), mic = $('#cMic'), done = $('#cMicDone');
     if (inp) inp.disabled = !on;
     if (send) send.disabled = !on;
     if (mic) mic.disabled = !on;
+    if (done) done.disabled = !on;
   }
 
   /* ── 보내기 + SSE 스트리밍 ─────────────────────────────────────────────── */
@@ -458,10 +472,12 @@
     if (!text) { inp.focus(); return; }
     if ((Number(state.session.remaining_q) || 0) <= 0) return;
     inp.value = '';
+    state.autoTts = false;   /* 타자 입력 전송은 자동 TTS 없음 — 음성 [■ 다 말했어요] 전송만 자동 읽기 */
     sendMessage(text);
   }
 
   function sendMessage(text) {
+    var wantTts = !!state.autoTts; state.autoTts = false;   /* #71719 — 음성 질문이면 답변 완료 시 자동으로 🔊 TTS 읽기 */
     state.busy = true; setInputEnabled(false);
     var box = $('#cMsgs');
     var umsg = { id: 0, role: 'user', content: text };
@@ -542,6 +558,10 @@
         var newNode = tmp.firstChild;
         aNode.parentNode.replaceChild(newNode, aNode);
         bindMessageEvents(newNode.parentNode);
+        if (wantTts) { /* #71719 — [■ 다 말했어요] 로 보낸 질문은 답변이 나오는 즉시 친절한 음성(TTS)으로 읽어 준다 */
+          var tb = newNode.querySelector ? newNode.querySelector('.c-tts') : null;
+          if (tb) { try { onTtsClick(tb, tb.getAttribute('data-tts')); } catch (eT) { } }
+        }
         /* 보관함 저장 안내 바 — 로그인 안 했으면 답변 뒤에도 표시 */
         var sb = $('#cSaveBarAfter'); if (sb) { sb.remove(); }
         var box2 = $('#cMsgs');
@@ -617,62 +637,128 @@
     } catch (e) { btn.textContent = D.ttsBtn; }
   }
 
-  /* ── 마이크 (Web Speech API · STT lang 고정 · 5분 자동 정지) ───────────── */
-  var mic = { rec: null, timer: null, t0: 0, base: '' };
+  /* ── 마이크 (2026-12-24 · #71703·#71711·#71719 — 어르신용 대형 고대비 버튼) ─────────
+     · "꾹 누르지 말고 딱 한 번만 톡!" → 손 떼고 천천히 생각하며 말씀 (연속 듣기)
+     · continuous=true + 브라우저가 침묵으로 자동 종료(onend)해도 내부 재시작으로 이어 붙임 (3초 침묵 자동 종료 절대 금지)
+     · 본인이 [■ 다 말했어요] (또는 듣는 중 큰 마이크 버튼)을 누를 때만 종료 → 누르는 즉시 질문 전송 + AI 답변 자동 TTS 읽기
+     · 질문 1회당 안전 상한 = MIC_MAX_SEC(5분, 가격표 "질문 1회당 최대 5분"과 동일) — 상한에 닿으면 그때까지 말한 내용으로 전송 */
+  var mic = { rec: null, timer: null, t0: 0, base: '', active: false, finalText: '', interim: '', restartT: null };
+  var K_MIC_COACH = 'korenart_consult_mic_coach_v1';
+
+  function syncMicInput() {
+    var inp = $('#cInput');
+    if (inp) inp.value = (mic.base ? mic.base + ' ' : '') + (mic.finalText + mic.interim);
+  }
+  function micCoachSeen() { return ls(K_MIC_COACH) === '1'; }
+  function showMicCoachOnce() {
+    if (micCoachSeen()) return;
+    var c = $('#cMicCoach'); if (c) c.hidden = false;
+    try { lset(K_MIC_COACH, '1'); } catch (e) { }
+  }
+  function hideMicCoach() { var c = $('#cMicCoach'); if (c) c.hidden = true; }
+  function paintMic(on) {
+    state.micOn = !!on;
+    var btn = $('#cMic'), txt = $('#cMicTxt'), done = $('#cMicDone');
+    if (btn) { btn.classList.toggle('is-on', !!on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (txt) txt.textContent = on ? (D.listening || D.mic || '') : (D.mic || '');
+    if (done) done.hidden = !on;
+  }
   function onMicClick() {
-    if (state.micOn) { stopMic(); return; }
+    if (mic.active) { onMicDoneClick(); return; }   /* 듣는 중 큰 버튼을 다시 누르면 = [■ 다 말했어요] 와 동일하게 즉시 전송 */
+    startMic();
+  }
+  function onMicDoneClick() { finishVoice(true); }
+  function startMic() {
+    if (state.busy || !state.session) return;
+    if ((Number(state.session.remaining_q) || 0) <= 0) return;
     var SR = g.SpeechRecognition || g.webkitSpeechRecognition;
     if (!SR) { showMicStat(D.micUnsupported, true); return; }
+    var inp = $('#cInput');
+    mic.base = inp ? String(inp.value || '') : '';
+    mic.finalText = ''; mic.interim = '';
+    mic.t0 = Date.now(); mic.active = true;
+    hideMicCoach();
+    paintMic(true);
+    showMicStat(D.listeningFull || D.listening, false);
+    tickMic();
+    startRecog();
+    if (mic.timer) clearInterval(mic.timer);
+    mic.timer = setInterval(function () {
+      if (!mic.active) return;
+      tickMic();
+      if (Date.now() - mic.t0 >= MIC_MAX_SEC * 1000) finishVoice(true);   /* 안전 상한 — 그때까지 말한 내용으로 전송 */
+    }, 500);
+  }
+  function startRecog() {
+    if (!mic.active) return;
+    var SR = g.SpeechRecognition || g.webkitSpeechRecognition;
+    if (!SR) return;
     try {
       var rec = new SR();
       rec.lang = D.sttLang || ({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-TW', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' })[LANG] || 'en-US';
       rec.continuous = true;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
-      var inp = $('#cInput');
-      mic.base = inp ? String(inp.value || '') : '';
-      var finalText = '';
       rec.onresult = function (ev) {
+        if (!mic.active) return;
         var interim = '';
         for (var i = ev.resultIndex; i < ev.results.length; i++) {
           var r = ev.results[i];
-          if (r.isFinal) finalText += r[0].transcript;
+          if (r.isFinal) mic.finalText += r[0].transcript;
           else interim += r[0].transcript;
         }
-        if (inp) inp.value = (mic.base ? mic.base + ' ' : '') + (finalText + interim);
+        mic.interim = interim;
+        syncMicInput();
       };
       rec.onerror = function (ev) {
-        if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) showMicStat(D.micUnsupported, true);
+        var er = ev && ev.error;
+        if (er === 'not-allowed' || er === 'service-not-allowed') {
+          mic.active = false; stopMicEngine(); paintMic(false);
+          showMicStat(D.micUnsupported, true);
+        }
+        /* 'no-speech' · 'aborted' · 'network' 은 onend → 내부 재시작으로 이어 붙인다 */
       };
-      rec.onend = function () { finishMic(); };
-      mic.rec = rec; mic.t0 = Date.now(); state.micOn = true;
+      rec.onend = function () {
+        if (!mic.active || mic.rec !== rec) return;
+        mic.rec = null;
+        /* 브라우저가 침묵으로 자동 종료해도 사용자가 [■ 다 말했어요] 를 누르기 전에는 절대 끝내지 않는다 */
+        mic.restartT = setTimeout(function () { mic.restartT = null; if (mic.active) startRecog(); }, 120);
+      };
+      mic.rec = rec;
       rec.start();
-      var btn = $('#cMic'); if (btn) btn.classList.add('is-on');
-      $('#cMicStat').hidden = false;
-      tickMic();
-      mic.timer = setInterval(function () {
-        tickMic();
-        if (Date.now() - mic.t0 >= MIC_MAX_SEC * 1000) { stopMic(); }
-      }, 1000);
-    } catch (e) { showMicStat(D.micUnsupported, true); }
+    } catch (e) {
+      mic.active = false; paintMic(false);
+      showMicStat(D.micUnsupported, true);
+    }
+  }
+  function stopMicEngine() {
+    if (mic.restartT) { clearTimeout(mic.restartT); mic.restartT = null; }
+    if (mic.rec) { var r = mic.rec; mic.rec = null; try { r.onend = null; r.onresult = null; r.onerror = null; r.stop(); } catch (e) { } }
   }
   function tickMic() {
     var el = $('#cMicStat'); if (!el) return;
     var sec = Math.max(0, Math.floor((Date.now() - mic.t0) / 1000));
     var m = Math.floor(sec / 60), s = sec % 60;
-    el.textContent = '🎤 ' + D.listening + ' ' + m + ':' + (s < 10 ? '0' : '') + s + ' / 5:00 (' + D.timerLabel + ')';
+    var lim = Math.floor(MIC_MAX_SEC / 60);
+    el.textContent = '🎤 ' + (D.listeningFull || D.listening) + ' ' + m + ':' + (s < 10 ? '0' : '') + s + ' / ' + lim + ':00 (' + (D.timerLabel || '') + ')';
   }
-  function stopMic() {
-    if (mic.rec) { try { mic.rec.stop(); } catch (e) { } }
-    finishMic();
-  }
-  function finishMic() {
-    state.micOn = false;
+  function finishVoice(autoSend) {
+    if (!mic.active) return false;
+    mic.active = false;
     if (mic.timer) { clearInterval(mic.timer); mic.timer = null; }
-    mic.rec = null;
-    var btn = $('#cMic'); if (btn) btn.classList.remove('is-on');
-    var el = $('#cMicStat'); if (el) { el.hidden = true; el.textContent = ''; }
-    var inp = $('#cInput'); if (inp) try { inp.focus(); } catch (e) { }
+    var inp = $('#cInput');
+    var text = inp ? String(inp.value || '').trim() : '';
+    stopMicEngine();
+    paintMic(false);
+    var el = $('#cMicStat'); if (el) { el.hidden = true; el.textContent = ''; el.classList.remove('is-err'); }
+    if (!autoSend) return false;
+    if (!text) { showMicStat(D.micEmpty || D.errEmpty || '', true); return false; }
+    if (state.busy || !state.session) return false;
+    if ((Number(state.session.remaining_q) || 0) <= 0) return false;
+    inp.value = '';
+    state.autoTts = true;   /* 질문 전송 즉시 AI 분석 → 답변이 나오면 친절한 음성(TTS)으로 자동 읽기 (#71719) */
+    sendMessage(text);
+    return true;
   }
   function showMicStat(msg, isErr) {
     var el = $('#cMicStat'); if (!el) return;

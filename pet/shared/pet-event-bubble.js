@@ -1,0 +1,556 @@
+/* ============================================================
+   pet-event-bubble.js — 전 이벤트 반려친구 말풍선 가이드 (Wave 11 · 2026-12-24)
+   #71486 #71502 #71510 #71518 · 규칙 #31 (7개국 단일 현지어)
+   ------------------------------------------------------------
+   · API: window.korenPet.say(eventKey, customText, vars, opts)
+     eventKey = login_guide | login_sent | login_unregistered | login_done |
+                signup_done | subscribe_done | ticket_spend | ticket_add |
+                nyang_change | book_unlock | fortune_unlock | ai_consult_done |
+                game_win | pet_feed | pet_full
+   · 디자인: #FFFFFF 흰 바탕 · 1.5px solid #CBD5E1 · border-radius 16px ·
+             남색 그림자 · #0F172A Pretendard Bold 14~15px · 원형 52~56px 아바타
+             (입양: 본인 반려친구 head webp / 미입양: 기본 아기 강아지 head webp)
+   · 소리: knplay_sfx !== '0' 이고 현지 08:00~21:59 일 때만 짧은 멍!/야옹!
+           (기존 CC0 펫 효과음 재사용 · 22:00~07:59 자동 무음)
+   · 비차단: pointer-events:none · 2.4~3.2초 자동 페이드아웃 · 동시 이벤트 큐
+   · 방해 금지: body.playing(게임 플레이) · body.detail-open · 리더(/read/) 정독 중 0
+                (예외: 결과 화면의 game_win, 해제 완료 순간의 book_unlock)
+   · 로그인 모달(#mpf-auth-ov)이 열려 있으면 login_·signup_ 이벤트는
+     모달 안 인라인 말풍선([data-kpb-inline])으로 들어가 중복 말풍선이 없다.
+   ============================================================ */
+(function (global) {
+  'use strict';
+  if (global.korenPetBubble && global.korenPetBubble.version) return;
+
+  var VERSION = '2026-12-24-pb1';
+
+  /* i18n_bubbles_7lang.json 과 같은 내용(단독 실행용 인라인 사본) */
+  var I18N = {"version":"2026-12-24-pb1","note":"Wave 11 (#71486 #71502 #71510 #71518) 반려친구 말풍선 7개국 단일 현지어 — 규칙 #31. [[...]] 는 값({B},{A},{D},{N})이 있을 때만 넣는 선택 구절.","langs":["ko","en","ja","zh","de","fr","es"],"events":["login_guide","login_sent","login_unregistered","login_done","signup_done","subscribe_done","ticket_spend","ticket_add","nyang_change","book_unlock","fortune_unlock","ai_consult_done","game_win","pet_feed","pet_full"],"defaultDurationMs":2800,"durationMs":{"login_guide":3200,"login_sent":3000,"login_unregistered":3200,"login_done":3000,"signup_done":3000,"subscribe_done":3000,"ticket_spend":2800,"ticket_add":2800,"nyang_change":2400,"book_unlock":2800,"fortune_unlock":2800,"ai_consult_done":2800,"game_win":3000,"pet_feed":2600,"pet_full":3000},"soundWindow":{"fromHour":8,"toHour":22,"note":"현지 08:00~21:59 만 재생, 22:00~07:59 자동 무음"},"soundWords":{"ko":{"bark":"멍!","meow":"야옹!"},"en":{"bark":"Woof!","meow":"Meow!"},"ja":{"bark":"ワン!","meow":"ニャー!"},"zh":{"bark":"汪！","meow":"喵！"},"de":{"bark":"Wuff!","meow":"Miau!"},"fr":{"bark":"Ouaf !","meow":"Miaou !"},"es":{"bark":"¡Guau!","meow":"¡Miau!"}},"strings":{"ko":{"login_guide":"비밀번호 없어요! 처음 한 번만 메일 링크 누르시면 이 기기에선 제가 계속 기억해 둘게요!","login_sent":"메일함에 링크 보냈어요! 스팸함도 살짝 봐 주세요!","login_unregistered":"앗, 아직 첫 만남이네요! 바로 무료 등록해 드릴게요!","login_done":"다시 오신 걸 환영해요! 이제 바로 이어서 쓰시면 돼요!","signup_done":"무료 등록 완료! 열람권 1장을 받았어요. 마음에 드는 책을 바로 펼쳐 보세요!","subscribe_done":"구독 완료! 이제 광고 없이 마음껏 보시고 들으세요!","ticket_spend":"[[열람권 {B}장 → {A}장! ]]이제 끝까지 볼 수 있어요. 즐거운 독서 되세요!","ticket_add":"[[열람권 {B}장 → {A}장! ]]열람권이 들어왔어요. 마음에 드는 책에 써 보세요!","nyang_change":"[[게임머니 {B} → {A}! ]]냥이 들어왔어요. 신나게 놀아 보세요!","book_unlock":"책 전체가 열렸어요! 끝까지 편하게 읽어 보세요!","fortune_unlock":"풀이가 열렸어요! 오늘의 운을 찬찬히 살펴보세요!","ai_consult_done":"AI 정밀 상담이 끝났어요! 궁금한 점을 다시 확인해 보세요!","game_win":"해냈어요! 승리예요! 정말 멋져요!","pet_feed":"냠냠! 밥 잘 먹었어요! 이제 50% 충전 완료!","pet_full":"100% 완충! 오늘은 집에서 푹 쉬어요. 고마워요!"},"en":{"login_guide":"No password! Tap the email link just once and I'll remember you on this device!","login_sent":"I sent the link to your inbox! Please take a peek in spam too!","login_unregistered":"Oh, it's our first meeting! Let me sign you up free right now!","login_done":"Welcome back! You can pick up right where you left off!","signup_done":"Signed up! You got 1 free book pass. Open any book you like and start reading!","subscribe_done":"You're subscribed! Enjoy ad-free reading and listening!","ticket_spend":"[[Book pass {B} → {A}! ]]Now you can read the whole book. Happy reading!","ticket_add":"[[Book pass {B} → {A}! ]]A book pass arrived! Use it on a book you like!","nyang_change":"[[Game money {B} → {A}! ]]Coins arrived! Have fun playing!","book_unlock":"The whole book is unlocked! Read comfortably to the end!","fortune_unlock":"Your full reading is open! Take a look at today's fortune!","ai_consult_done":"Your AI consultation is done! Feel free to review the details!","game_win":"You did it! You won! That was amazing!","pet_feed":"Yum! You ate well! 50% energy restored!","pet_full":"100% full! Rest at home today. Thank you!"},"ja":{"login_guide":"パスワードはありません！メールのリンクを一度押すだけで、この端末では私がずっと覚えておきます！","login_sent":"メールボックスにリンクを送りました！迷惑メールフォルダも少し覗いてみてください！","login_unregistered":"あっ、はじめましてですね！今すぐ無料登録しますね！","login_done":"おかえりなさい！続きからすぐにご利用いただけますよ！","signup_done":"無料登録完了！閲覧券1枚をゲットしました。好きな本をすぐ開いてみてください！","subscribe_done":"登録完了！これで広告なしで読み放題・聞き放題です！","ticket_spend":"[[閲覧券 {B}枚 → {A}枚！ ]]これで最後まで読めます。楽しい読書を！","ticket_add":"[[閲覧券 {B}枚 → {A}枚！ ]]閲覧券が届きました。好きな本に使ってみてください！","nyang_change":"[[ゲームマネー {B} → {A}！ ]]コインが入りました。楽しく遊んでください！","book_unlock":"本の全文が開けました！最後までゆっくりお楽しみください！","fortune_unlock":"鑑定結果が開きました！今日の運勢をゆっくり見てみてください！","ai_consult_done":"AI精密鑑定が完了しました！気になる点をもう一度ご確認ください！","game_win":"やりましたね！勝利です！すばらしい！","pet_feed":"もぐもぐ！ごはんをしっかり食べました！50%回復です！","pet_full":"100%充電完了！今日はお家でゆっくり休んでくださいね。ありがとう！"},"zh":{"login_guide":"沒有密碼！只要點一次郵件連結，在這台裝置上我會一直記得您！","login_sent":"已把連結寄到您的信箱了！也請看一下垃圾郵件匣！","login_unregistered":"咦，我們是第一次見面呢！我馬上幫您免費註冊！","login_done":"歡迎回來！現在就可以從上次的地方繼續使用！","signup_done":"免費註冊完成！已獲得 1 張閱覽券。馬上打開您喜歡的書看看！","subscribe_done":"訂閱完成！現在可以無廣告盡情觀看和聆聽！","ticket_spend":"[[閱覽券 {B} 張 → {A} 張！ ]]現在可以讀到最後了。祝您閱讀愉快！","ticket_add":"[[閱覽券 {B} 張 → {A} 張！ ]]閱覽券已入帳。快用在喜歡的書上吧！","nyang_change":"[[遊戲金幣 {B} → {A}！ ]]金幣已入帳。盡情玩吧！","book_unlock":"整本書已解鎖！請舒舒服服地讀到最後！","fortune_unlock":"完整解讀已開啟！請慢慢看看今天的運勢！","ai_consult_done":"AI 精準諮詢已完成！可以再確認一下細節！","game_win":"太棒了！您贏了！真厲害！","pet_feed":"嚼嚼！吃飽了！已恢復 50%！","pet_full":"100% 充能完成！今天就在家好好休息吧。謝謝您！"},"de":{"login_guide":"Kein Passwort! Tippen Sie einmal auf den E-Mail-Link – und ich merke mir Sie auf diesem Gerät!","login_sent":"Ich habe den Link in Ihr Postfach geschickt! Schauen Sie auch kurz im Spam-Ordner nach!","login_unregistered":"Oh, unser erstes Treffen! Ich melde Sie sofort kostenlos an!","login_done":"Willkommen zurück! Sie können direkt dort weitermachen, wo Sie aufgehört haben!","signup_done":"Kostenlos angemeldet! 1 Gratis-Lesepass ist da. Öffnen Sie das Buch, das Ihnen gefällt!","subscribe_done":"Abo abgeschlossen! Jetzt genießen Sie Lesen und Hören ohne Werbung!","ticket_spend":"[[Lesepass {B} → {A}! ]]Jetzt können Sie das ganze Buch lesen. Viel Freude!","ticket_add":"[[Lesepass {B} → {A}! ]]Ein Lesepass ist angekommen! Lösen Sie ihn für ein Lieblingsbuch ein!","nyang_change":"[[Spielgeld {B} → {A}! ]]Münzen sind da! Viel Spaß beim Spielen!","book_unlock":"Das ganze Buch ist jetzt offen! Lesen Sie bequem bis zum Ende!","fortune_unlock":"Die vollständige Deutung ist offen! Schauen Sie sich Ihr heutiges Glück an!","ai_consult_done":"Ihre KI-Beratung ist fertig! Sehen Sie sich die Details in Ruhe an!","game_win":"Geschafft! Sie haben gewonnen! Wunderbar!","pet_feed":"Mhmm! Gut gefressen! 50 % aufgefüllt!","pet_full":"100 % voll! Ruh dich heute zu Hause aus. Danke!"},"fr":{"login_guide":"Pas de mot de passe ! Touchez une seule fois le lien e-mail et je me souviendrai de vous sur cet appareil !","login_sent":"J’ai envoyé le lien dans votre boîte mail ! Jetez aussi un coup d’œil aux spams !","login_unregistered":"Oh, c’est notre première rencontre ! Je vous inscris gratuitement tout de suite !","login_done":"Bon retour ! Vous pouvez reprendre exactement là où vous en étiez !","signup_done":"Inscription gratuite terminée ! 1 passe de lecture reçu. Ouvrez le livre qui vous plaît !","subscribe_done":"Abonnement confirmé ! Profitez de la lecture et de l’écoute sans publicité !","ticket_spend":"[[Passe {B} → {A} ! ]]Vous pouvez maintenant lire le livre en entier. Bonne lecture !","ticket_add":"[[Passe {B} → {A} ! ]]Un passe de lecture est arrivé ! Utilisez-le pour un livre qui vous plaît !","nyang_change":"[[Monnaie de jeu {B} → {A} ! ]]Des pièces sont arrivées ! Amusez-vous bien !","book_unlock":"Le livre entier est déverrouillé ! Lisez confortablement jusqu’à la fin !","fortune_unlock":"La lecture complète est ouverte ! Découvrez votre chance du jour en douceur !","ai_consult_done":"Votre consultation IA est terminée ! Relisez les détails à votre rythme !","game_win":"Bravo ! Vous avez gagné ! C’était formidable !","pet_feed":"Miam ! Bien mangé ! 50 % récupérés !","pet_full":"100 % ! Reposez-vous à la maison aujourd’hui. Merci !"},"es":{"login_guide":"¡Sin contraseña! Toque una sola vez el enlace del correo y en este dispositivo le recordaré siempre.","login_sent":"¡He enviado el enlace a su correo! ¡Mire también un poquito en spam!","login_unregistered":"¡Vaya, es nuestra primera vez! ¡Le registro gratis ahora mismo!","login_done":"¡Bienvenido de nuevo! Puede seguir justo donde lo dejó.","signup_done":"¡Registro gratuito completado! Recibió 1 pase de lectura. ¡Abra el libro que más le guste!","subscribe_done":"¡Suscripción lista! Ahora disfrute de lectura y audio sin anuncios.","ticket_spend":"[[Pase {B} → {A}! ]]Ahora puede leer el libro completo. ¡Feliz lectura!","ticket_add":"[[Pase {B} → {A}! ]]¡Llegó un pase de lectura! Úselo en un libro que le guste.","nyang_change":"[[Moneda de juego {B} → {A}! ]]¡Llegaron monedas! ¡Diviértase jugando!","book_unlock":"¡El libro completo ya está abierto! Lea con calma hasta el final.","fortune_unlock":"¡La lectura completa está abierta! Mire con calma su suerte de hoy.","ai_consult_done":"¡Su consulta con IA ha terminado! Revise los detalles cuando quiera.","game_win":"¡Lo logró! ¡Ganó! ¡Qué maravilla!","pet_feed":"¡Ñam! ¡Comió bien! ¡50 % recuperado!","pet_full":"¡100 % completo! Hoy descanse en casa. ¡Gracias!"}},"intro":{"note":"#71743 비로그인 첫 접속 재롱 → 상단 동그라미 비행 안착 · 세션당 1회 · 7개국 단일 현지어","ko":{"guest":"안녕하세요! 반가워요! 데려가서 키워 주세요 · 무료 로그인하면 기록이 안전하게 이어져요!","owner":"오셨어요, 주인님! 오늘도 반가워요!","close":"닫기"},"en":{"guest":"Hello! So glad to see you! Take me home and let's grow together · free sign-in keeps your progress safe!","owner":"Welcome back, master! So happy to see you today too!","close":"Close"},"ja":{"guest":"こんにちは！はじめてですね！おうちに連れて帰って育ててくださいね · 無料ログインすると記録が安全に引き継がれます！","owner":"おかえりなさい、ご主人様！今日も会えてうれしいです！","close":"閉じる"},"zh":{"guest":"您好！很高興見到您！帶我回家一起養我吧 · 免費登入就能安全保存紀錄！","owner":"主人，您回來了！今天也很高興見到您！","close":"關閉"},"de":{"guest":"Hallo! Schön, dich zu sehen! Nimm mich mit und zieh mich groß · mit kostenloser Anmeldung bleibt dein Fortschritt sicher!","owner":"Willkommen zurück, Meister! Schön, dich heute wiederzusehen!","close":"Schließen"},"fr":{"guest":"Bonjour ! Ravi de te voir ! Adopte-moi et prends soin de moi · une connexion gratuite garde ta progression en sécurité !","owner":"Te revoilà, maître ! Content de te voir aujourd'hui aussi !","close":"Fermer"},"es":{"guest":"¡Hola! ¡Qué alegría verte! ¡Llévame a casa y cuídame · con el inicio de sesión gratuito tu progreso queda a salvo!","owner":"¡Ha vuelto, amo! ¡Qué alegría verle hoy también!","close":"Cerrar"}}};
+
+  var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
+  var EVENTS = I18N.events.slice();
+  var DURATION = I18N.durationMs || {};
+  var DEFAULT_DURATION = I18N.defaultDurationMs || 2800;
+  var SOUND_FROM = (I18N.soundWindow && I18N.soundWindow.fromHour != null) ? I18N.soundWindow.fromHour : 8;
+  var SOUND_TO = (I18N.soundWindow && I18N.soundWindow.toHour != null) ? I18N.soundWindow.toHour : 22;
+
+  var scriptEl = global.document && global.document.currentScript;
+  if (!scriptEl) {
+    try {
+      var ss = global.document.getElementsByTagName('script');
+      for (var si = ss.length - 1; si >= 0; si--) {
+        if (/pet-event-bubble\.js(\?|$)/.test(ss[si].src || '')) { scriptEl = ss[si]; break; }
+      }
+    } catch (e0) {}
+  }
+
+  function normLang(v) {
+    v = String(v || '').toLowerCase().replace(/_/g, '-');
+    if (!v) return '';
+    if (/^(ko|kr)/.test(v)) return 'ko';
+    if (/^(ja|jp)/.test(v)) return 'ja';
+    if (/^(zh|tw|hk|mo|cn)/.test(v)) return 'zh';
+    if (/^en/.test(v)) return 'en';
+    if (/^de/.test(v)) return 'de';
+    if (/^fr/.test(v)) return 'fr';
+    if (/^es/.test(v)) return 'es';
+    return '';
+  }
+  /* master-frame·ticket-loop 과 같은 언어 우선순위: URL 경로 언어 → <html lang> → script data-lang → ?lang → 저장값 → ko */
+  function detectLang() {
+    try {
+      var forced = normLang(global.KOREN_PET_BUBBLE_LANG);
+      if (forced) return forced;
+      var p = String(location.pathname || '');
+      var m = p.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
+      if (m) return normLang(m[1]);
+      var h = normLang(document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang'));
+      if (h) return h;
+      var sl = scriptEl && scriptEl.getAttribute('data-lang');
+      if (normLang(sl)) return normLang(sl);
+      var q = normLang(new URLSearchParams(location.search).get('lang'));
+      if (q) return q;
+      var st = normLang(localStorage.getItem('knplay_lang_v1'));
+      if (st) return st;
+    } catch (e) {}
+    return 'ko';
+  }
+  var LANG = detectLang();
+
+  /* 자산 기준 경로: .../pet/shared/pet-event-bubble.js → .../pet/assets/ */
+  var ASSETS = String(global.KOREN_PET_BUBBLE_ASSETS || (scriptEl && scriptEl.getAttribute('data-assets')) || '');
+  if (!ASSETS) {
+    try { ASSETS = new URL('../assets/', scriptEl.src).href; } catch (e1) { ASSETS = '/pet/assets/'; }
+  }
+  if (ASSETS.charAt(ASSETS.length - 1) !== '/') ASSETS += '/';
+
+  /* ---------------- 로그(테스트·검증용) ---------------- */
+  var LOG = (global.__kpbLog = global.__kpbLog || []);
+  function pushLog(e) {
+    try { e.t = Date.now(); LOG.push(e); if (LOG.length > 300) LOG.shift(); } catch (e0) {}
+  }
+
+  /* ---------------- 문구 ---------------- */
+  function str(lang) { return I18N.strings[lang] || I18N.strings.ko; }
+  /* [[...]] = 값이 모두 있을 때만 남는 선택 구절 */
+  function formatTemplate(tpl, vars) {
+    if (!tpl) return '';
+    vars = vars || {};
+    return String(tpl).replace(/\[\[([\s\S]*?)\]\]/g, function (_m, inner) {
+      var missing = false;
+      inner.replace(/\{(\w+)\}/g, function (_x, k) { if (vars[k] == null || vars[k] === '') missing = true; return ''; });
+      if (missing) return '';
+      return inner.replace(/\{(\w+)\}/g, function (_x, k) { return String(vars[k]); });
+    }).replace(/\{(\w+)\}/g, function (_x, k) { return vars[k] == null ? '' : String(vars[k]); }).trim();
+  }
+  function text(eventKey, vars, lang) {
+    var S = str(lang || LANG);
+    return formatTemplate(S[eventKey] || '', vars || {});
+  }
+
+  /* ---------------- 반려친구 아바타 ---------------- */
+  var BREED_IMG = {
+    maltipoo: 'puppy', shiba: 'shiba', retriever: 'retriever', frenchie: 'frenchie',
+    british: 'kitten', russianblue: 'russianblue', calico: 'calico', ragdoll: 'ragdoll'
+  };
+  function petInfo() {
+    var s = null;
+    try { s = JSON.parse(global.localStorage.getItem('korenart_pet_state_v1') || 'null'); } catch (e) {}
+    if (s && s.kind && s.adoptedAt) {
+      var kind = s.kind === 'kitten' ? 'kitten' : 'puppy';
+      var img = BREED_IMG[s.breed] || kind;
+      var stg = s.highestStage;
+      var stage = (stg === 'kid' || stg === 'young' || stg === 'adult') ? stg : 'baby';
+      return {
+        adopted: true, kind: kind, stage: stage, name: String(s.name || ''),
+        url: ASSETS + 'pet/head_' + img + '_' + stage + '_happy.webp',
+        sound: kind === 'kitten' ? 'cat_meow_hello.mp3' : 'puppy_bark_happy.mp3'
+      };
+    }
+    return {
+      adopted: false, kind: 'puppy', stage: 'baby', name: '',
+      url: ASSETS + 'pet/head_puppy_baby_happy.webp',
+      sound: 'puppy_bark_happy.mp3'
+    };
+  }
+
+  /* ---------------- 방해 금지 판정 ---------------- */
+  function hasResultScreen() {
+    try { return !!document.querySelector('#go-winpop, #kp-cheer, .result--modal, .result--celebrate'); } catch (e) { return false; }
+  }
+  function isReaderPage() {
+    try { return /^\/read(\/|$)/.test(String(location.pathname || '')); } catch (e) { return false; }
+  }
+  function isBlocked(eventKey) {
+    var cl = null;
+    try { cl = document.body && document.body.classList; } catch (e) {}
+    if (isReaderPage() && eventKey !== 'book_unlock') return 'reader';
+    if (cl && (cl.contains('playing') || cl.contains('detail-open'))) {
+      if (eventKey === 'game_win' && hasResultScreen()) return '';
+      return 'game';
+    }
+    return '';
+  }
+
+  /* ---------------- 소리 (08:00~21:59 · knplay_sfx !== '0') ---------------- */
+  var lastSoundAt = 0;
+  var lastSound = null;
+  function currentHour() {
+    var h = global.__KPB_TEST_HOUR__;
+    if (typeof h === 'number' && h >= 0 && h <= 23) return h;
+    return new Date().getHours();
+  }
+  function soundBlockReason() {
+    try { if (global.localStorage.getItem('knplay_sfx') === '0') return 'muted'; } catch (e) {}
+    var h = currentHour();
+    if (!(h >= SOUND_FROM && h < SOUND_TO)) return 'night';
+    if (Date.now() - lastSoundAt < 900) return 'cooldown';
+    return '';
+  }
+  function playVoice() {
+    var p = petInfo();
+    var words = (I18N.soundWords && (I18N.soundWords[LANG] || I18N.soundWords.ko)) || { bark: 'Woof!', meow: 'Meow!' };
+    var utter = p.kind === 'kitten' ? (words.meow || 'Meow!') : (words.bark || 'Woof!');
+    var why = soundBlockReason();
+    if (why) {
+      lastSound = { type: 'sound', allowed: false, reason: why, file: p.sound, utter: utter, hour: currentHour() };
+      pushLog(lastSound);
+      return false;
+    }
+    lastSoundAt = Date.now();
+    var url = ASSETS + 'sound/' + p.sound;
+    lastSound = { type: 'sound', allowed: true, file: p.sound, url: url, utter: utter, hour: currentHour() };
+    pushLog(lastSound);
+    try {
+      var a = new Audio(url);
+      a.volume = 0.55;
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } catch (err) {}
+    return true;
+  }
+
+  /* ---------------- 모달 안 인라인 말풍선 ---------------- */
+  function buildInline(host, eventKey, customText, vars) {
+    if (!host) return null;
+    var p = petInfo();
+    var box = host.querySelector ? host.querySelector('.kpb-inline') : null;
+    if (!box) {
+      host.innerHTML = '';
+      box = document.createElement('div');
+      box.className = 'kpb-inline';
+      box.setAttribute('data-kpb-inline', '1');
+      var av = document.createElement('span');
+      av.className = 'kpb-avatar kpb-avatar--inline';
+      var im = document.createElement('img');
+      im.className = 'kpb-avatar__img';
+      im.alt = p.name || 'Pet';
+      im.decoding = 'async';
+      av.appendChild(im);
+      box.appendChild(av);
+      var bub = document.createElement('div');
+      bub.className = 'kpb-bubble';
+      var tx = document.createElement('span');
+      tx.className = 'kpb-text';
+      bub.appendChild(tx);
+      box.appendChild(bub);
+      host.appendChild(box);
+    }
+    var img = box.querySelector('.kpb-avatar__img');
+    if (img) {
+      if (img.getAttribute('src') !== p.url) img.setAttribute('src', p.url);
+      img.setAttribute('alt', p.name || 'Pet');
+    }
+    var t = (customText != null && customText !== '') ? String(customText) : text(eventKey, vars);
+    box.querySelector('.kpb-text').textContent = t;
+    box.setAttribute('data-kpb-event', eventKey || '');
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+    return box;
+  }
+  function inlineHost() {
+    try { return document.querySelector('#mpf-auth-ov [data-kpb-inline]'); } catch (e) { return null; }
+  }
+
+  /* ---------------- 하단 플로팅 말풍선 + 큐 ---------------- */
+  var queue = [];
+  var showing = null;
+  var layer = null;
+  var toastEl = null;
+  var hideTimer = 0;
+  var outTimer = 0;
+
+  function ensureLayer() {
+    if (layer && layer.parentNode) return layer;
+    if (!document.body) return null;
+    layer = document.createElement('div');
+    layer.className = 'kpb-layer';
+    layer.id = 'kpb-layer';
+    layer.setAttribute('data-kpb-layer', '1');
+    document.body.appendChild(layer);
+    return layer;
+  }
+  function hardClear(reason) {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; }
+    if (outTimer) { clearTimeout(outTimer); outTimer = 0; }
+    if (showing) pushLog({ type: 'force_hide', eventKey: showing.eventKey, reason: reason || '' });
+    if (toastEl && toastEl.parentNode) { try { toastEl.parentNode.removeChild(toastEl); } catch (e) {} }
+    toastEl = null;
+    showing = null;
+    if (queue.length) {
+      pushLog({ type: 'queue_clear', n: queue.length, reason: reason || '' });
+      queue.length = 0;
+    }
+  }
+  function drain() {
+    if (showing || !queue.length || !document.body) return;
+    var item = queue.shift();
+    var why = isBlocked(item.eventKey);
+    if (why) {
+      pushLog({ type: 'dropped', eventKey: item.eventKey, suppressed: why });
+      return drain();
+    }
+    showing = item;
+    ensureLayer();
+    var p = petInfo();
+    toastEl = document.createElement('div');
+    toastEl.className = 'kpb-toast';
+    toastEl.id = 'kpb-toast';
+    toastEl.setAttribute('data-kpb-toast', '1');
+    toastEl.setAttribute('data-kpb-event', item.eventKey);
+    toastEl.setAttribute('role', 'status');
+    toastEl.setAttribute('aria-live', 'polite');
+    toastEl.innerHTML =
+      '<span class="kpb-avatar"><img class="kpb-avatar__img" alt="" decoding="async"></span>' +
+      '<div class="kpb-bubble"><span class="kpb-text"></span></div>';
+    var img = toastEl.querySelector('.kpb-avatar__img');
+    img.setAttribute('src', p.url);
+    img.setAttribute('alt', p.name || 'Pet');
+    toastEl.querySelector('.kpb-text').textContent = item.text;
+    layer.innerHTML = '';
+    layer.appendChild(toastEl);
+    void toastEl.offsetWidth;
+    toastEl.classList.add('is-on');
+    playVoice();
+    pushLog({ type: 'show', eventKey: item.eventKey, text: item.text, lang: item.lang, duration: item.duration });
+    hideTimer = setTimeout(function () {
+      hideTimer = 0;
+      try { if (toastEl) { toastEl.classList.remove('is-on'); toastEl.classList.add('is-out'); } } catch (e) {}
+      pushLog({ type: 'hide', eventKey: item.eventKey });
+      outTimer = setTimeout(function () {
+        outTimer = 0;
+        try { if (toastEl && toastEl.parentNode) toastEl.parentNode.removeChild(toastEl); } catch (e2) {}
+        toastEl = null;
+        showing = null;
+        drain();
+      }, 340);
+    }, item.duration);
+  }
+
+  /* ---------------- say() ---------------- */
+  function say(eventKey, customText, vars, opts) {
+    opts = opts || {};
+    eventKey = String(eventKey || '');
+    vars = vars || {};
+    try {
+      var txt = (customText != null && customText !== '') ? String(customText) : text(eventKey, vars);
+      if (!txt) {
+        pushLog({ type: 'say', eventKey: eventKey, ok: false, reason: 'unknown_event' });
+        return false;
+      }
+      var inline = inlineHost();
+      if (inline && (opts.preferInline || /^login_/.test(eventKey) || /^signup_/.test(eventKey))) {
+        var host = inline.parentNode;
+        var box = buildInline(host, eventKey, txt, vars);
+        try { box.classList.remove('is-pop'); void box.offsetWidth; box.classList.add('is-pop'); } catch (e1) {}
+        playVoice();
+        pushLog({ type: 'inline', eventKey: eventKey, text: txt, lang: LANG, ok: true });
+        return true;
+      }
+      var why = isBlocked(eventKey);
+      if (why && !opts.force) {
+        pushLog({ type: 'say', eventKey: eventKey, ok: false, suppressed: why, text: txt });
+        return false;
+      }
+      queue.push({ eventKey: eventKey, text: txt, lang: LANG, duration: Math.max(2400, Math.min(3200, Number(opts.duration || DURATION[eventKey] || DEFAULT_DURATION))) });
+      if (queue.length > 6) queue.splice(0, queue.length - 6);
+      pushLog({ type: 'queued', eventKey: eventKey, text: txt, lang: LANG, q: queue.length });
+      drain();
+      return true;
+    } catch (e) {
+      pushLog({ type: 'say', eventKey: eventKey, ok: false, reason: 'error' });
+      return false;
+    }
+  }
+
+  /* ══════════ #71743 — 첫 접속 재롱 → 상단 동그라미 비행 안착 (세션당 1회 · 2026-12-24) ══════════ */
+  var INTRO_KEY = 'kp_pet_intro_done_v1';
+  var introEl = null;
+  var introFlyTimer = 0;
+  var introFinishTimer = 0;
+  var introActive = false;
+  var introAutoScheduled = false;
+
+  function introTexts() {
+    var o = I18N.intro || {};
+    return o[LANG] || o.ko || { guest: '', owner: '', close: 'Close' };
+  }
+  function isLoggedIn() {
+    try {
+      if (global.localStorage.getItem('korenart_member_token_v1') || global.localStorage.getItem('knplay_member_email_v1')) return true;
+      var m = JSON.parse(global.localStorage.getItem('korenart_member_v1') || 'null');
+      if (m && (m.email || m.member_id || m.id)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isReducedMotion() {
+    try { return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+  /* 상단 .kpe-wrap 동그라미 사진(인사 카드 얼굴·알약 얼굴·입양 위젯 얼굴)의 실제 좌표 */
+  function introTarget() {
+    var sels = ['.kpe-wrap .kpe-face', '.kpe-wrap .kpe-pill-face', '.kpe-wrap .kpw-img', '.kpe-wrap .kpw-face img', '.kpe-wrap img'];
+    for (var i = 0; i < sels.length; i++) {
+      var el = null;
+      try { el = document.querySelector(sels[i]); } catch (e) {}
+      if (!el) continue;
+      var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      if (r && r.width > 0 && r.height > 0) return { el: el, rect: r };
+    }
+    return null;
+  }
+  function finishIntro() {
+    if (introFlyTimer) { clearTimeout(introFlyTimer); introFlyTimer = 0; }
+    if (introFinishTimer) { clearTimeout(introFinishTimer); introFinishTimer = 0; }
+    if (introEl && introEl.parentNode) { try { introEl.parentNode.removeChild(introEl); } catch (e) {} }
+    introEl = null;
+    introActive = false;
+    pushLog({ type: 'intro_end' });
+  }
+  function flyOutIntro() {
+    if (!introEl || !introActive) return;
+    if (introFlyTimer) { clearTimeout(introFlyTimer); introFlyTimer = 0; }
+    var target = introTarget();
+    var rm = isReducedMotion();
+    pushLog({ type: 'intro_fly', reduced: rm, hasTarget: !!target });
+    if (!target || rm) {
+      try { introEl.classList.add('is-fading'); } catch (e) {}
+      if (rm && target && target.el) {
+        try {
+          var wrap = target.el.closest ? target.el.closest('.kpe-wrap') : null;
+          if (wrap) {
+            wrap.classList.add('kpb-intro-nudge');
+            setTimeout(function () { try { wrap.classList.remove('kpb-intro-nudge'); } catch (e2) {} }, 1400);
+          }
+        } catch (e1) {}
+      }
+      introFinishTimer = setTimeout(finishIntro, 280);
+      return;
+    }
+    var petw = introEl.querySelector('[data-kpb-intro-pet="1"]');
+    var r = petw.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var tx = target.rect.left + target.rect.width / 2, ty = target.rect.top + target.rect.height / 2;
+    var dx = Math.round((tx - cx) * 100) / 100, dy = Math.round((ty - cy) * 100) / 100;
+    petw.style.setProperty('--kpb-dx', dx + 'px');
+    petw.style.setProperty('--kpb-dy', dy + 'px');
+    try { introEl.classList.add('is-flying'); } catch (e3) {}
+    pushLog({ type: 'intro_fly_go', dx: dx, dy: dy, tx: Math.round(tx), ty: Math.round(ty) });
+    introFinishTimer = setTimeout(function () {
+      try {
+        var tr = target.el.getBoundingClientRect();
+        var ring = document.createElement('span');
+        ring.className = 'kpb-ring';
+        ring.id = 'kpb-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        ring.style.left = (tr.left + tr.width / 2) + 'px';
+        ring.style.top = (tr.top + tr.height / 2) + 'px';
+        ring.style.width = Math.max(tr.width, tr.height) + 'px';
+        ring.style.height = Math.max(tr.width, tr.height) + 'px';
+        document.body.appendChild(ring);
+        pushLog({ type: 'intro_ring' });
+        setTimeout(function () { try { if (ring.parentNode) ring.parentNode.removeChild(ring); } catch (eR) {} }, 900);
+      } catch (e4) {}
+      finishIntro();
+    }, 560);
+  }
+  /* opts: { force, flyAfterMs } — force 는 테스트/재생용, 기본은 세션당 1회 */
+  function playIntroFly(opts) {
+    opts = opts || {};
+    try {
+      if (introActive) return introEl;
+      if (!opts.force) {
+        try { if (sessionStorage.getItem(INTRO_KEY) === '1') return null; } catch (e0) {}
+      }
+      if (isReaderPage()) return null;
+      if (document.body && document.body.classList.contains('playing')) return null;
+      if (!document.body) return null;
+      try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e1) {}
+      var p = petInfo();
+      var owner = !!(p.adopted || isLoggedIn());
+      var T = introTexts();
+      var h = currentHour();
+      var night = !(h >= SOUND_FROM && h < SOUND_TO);
+      introEl = document.createElement('div');
+      introEl.className = 'kpb-intro';
+      introEl.id = 'kpb-intro';
+      introEl.setAttribute('data-kpb-intro', '1');
+      introEl.setAttribute('data-kpb-intro-mode', owner ? 'owner' : 'guest');
+      introEl.setAttribute('role', 'dialog');
+      introEl.setAttribute('aria-label', owner ? T.owner : T.guest);
+      introEl.innerHTML =
+        '<div class="kpb-intro__stage" data-kpb-intro-stage="1">' +
+          '<button type="button" class="kpb-intro__x" data-kpb-intro-x="1" aria-label="' + (T.close || 'Close') + '" title="' + (T.close || 'Close') + '">×</button>' +
+          '<div class="kpb-intro__petwrap" data-kpb-intro-pet="1">' +
+            '<img class="kpb-intro__pet" src="' + p.url + '" alt="' + String(p.name || 'Pet').replace(/"/g, '') + '" decoding="async">' +
+            (night && owner ? '<span class="kpb-intro__zzz" aria-hidden="true">Zzz</span>' : '') +
+          '</div>' +
+          '<div class="kpb-intro__bubble"><span class="kpb-intro__text"></span></div>' +
+        '</div>';
+      introEl.querySelector('.kpb-intro__text').textContent = owner ? T.owner : T.guest;
+      introEl.addEventListener('click', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        flyOutIntro();
+      });
+      document.body.appendChild(introEl);
+      introActive = true;
+      pushLog({ type: 'intro_show', mode: owner ? 'owner' : 'guest', night: night, text: owner ? T.owner : T.guest, lang: LANG, avatar: p.url });
+      /* 가벼운 인사 소리 1회 (소리 ON & 08:00~21:59 · 밤 자동 무음) */
+      playVoice();
+      introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : 2600);
+      return introEl;
+    } catch (e) { pushLog({ type: 'intro_show', error: true }); return null; }
+  }
+  function autoIntro() {
+    try {
+      if (sessionStorage.getItem(INTRO_KEY) === '1') return;
+      if (introActive || introEl) return;
+      if (isReaderPage()) return;
+      if (document.body && document.body.classList.contains('playing')) return;
+      playIntroFly();
+    } catch (e) {}
+  }
+  function scheduleAutoIntro() {
+    if (introAutoScheduled) return;
+    introAutoScheduled = true;
+    setTimeout(autoIntro, 350);
+  }
+
+  /* 게임 시작(body.playing) 등으로 막히면 표시 중 말풍선도 즉시 내린다 */
+  try {
+    if (document.body && global.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        if (showing) {
+          var why = isBlocked(showing.eventKey);
+          if (why) hardClear('class:' + why);
+        }
+        if (introActive && isBlocked('ticket_add')) finishIntro();
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  } catch (eMo) {}
+
+  /* 등록 완료 직후 새로고침되면 signup_done 을 한 번 보여 준다 */
+  function initPending() {
+    try {
+      var k = sessionStorage.getItem('korenart_pet_bubble_pending_v1');
+      if (!k) return;
+      sessionStorage.removeItem('korenart_pet_bubble_pending_v1');
+      setTimeout(function () { say(k); }, 450);
+    } catch (e) {}
+  }
+
+  var api = {
+    version: VERSION,
+    lang: LANG,
+    assets: ASSETS,
+    events: EVENTS,
+    say: say,
+    inline: function (host, eventKey, customText, vars) { return buildInline(host, eventKey, customText, vars); },
+    text: function (eventKey, vars) { return text(eventKey, vars); },
+    avatar: petInfo,
+    isBlocked: isBlocked,
+    log: function () { return LOG.slice(); },
+    lastSound: function () { return lastSound; },
+    clear: function () { hardClear('manual'); },
+    playIntroFly: playIntroFly,
+    introActive: function () { return introActive; },
+    _resetSoundCooldown: function () { lastSoundAt = 0; },
+    _setTestHour: function (h) { global.__KPB_TEST_HOUR__ = h; }
+  };
+  global.korenPetBubble = api;
+  function attach() {
+    try {
+      global.korenPet = global.korenPet || {};
+      global.korenPet.say = say;
+      global.korenPet.bubble = api;
+    } catch (e) {}
+  }
+  attach();
+  try { global.addEventListener('korenpet:state', attach); } catch (eAt) {}
+  setTimeout(attach, 400);
+  setTimeout(attach, 1200);
+  setTimeout(initPending, 0);
+  /* #71743 — 로딩 완료 직후 0.35s 뒤 세션당 1회 첫 접속 재롱 */
+  if (document.readyState === 'complete') scheduleAutoIntro();
+  else global.addEventListener('load', scheduleAutoIntro);
+})(window);

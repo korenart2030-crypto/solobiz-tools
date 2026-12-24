@@ -984,7 +984,7 @@
       }
     } catch (e) {}
   }
-  function kpRxVibrate() { try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(25); } catch (e) {} }
+  function kpRxVibrate() { try { if (typeof navigator === 'undefined' || !navigator.vibrate || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return; navigator.vibrate(25); } catch (e) {} }
   function kpPulseNyang() {
     try {
       var els = document.querySelectorAll('[data-nyang-amt],[data-nyang-bal],[data-nyang-chip],[data-nyang-bal-room]');
@@ -1023,8 +1023,10 @@
           .replace(/\{B\}/g, String(d.B == null ? (d.before == null ? '' : d.before) : d.B))
           .replace(/\{A\}/g, String(d.A == null ? (d.after == null ? '' : d.after) : d.A))
           .replace(/\{N\}/g, String(d.N == null ? '' : d.N));
-        kpRxToast(msg);
-        kpRxSound(kind);
+        /* KPB_WAVE11 · 2026-12-24 Wave 11 #71518 — KPReact → 반려친구 말풍선 1줄 어댑터 (중복 토스트 0 · 게임 중 0) */
+        var kpbEvt = ({ spend: 'ticket_spend', book: 'book_unlock', fortune: 'fortune_unlock', gain: 'ticket_add', welcome: 'signup_done', exToNyang: 'ticket_spend', exToTicket: 'ticket_add', nyangPlus: 'nyang_change', nyangMinus: 'nyang_change' })[kind] || 'ticket_add';
+        if (window.korenPet && typeof window.korenPet.say === 'function') { try { window.korenPet.say(kpbEvt, msg); } catch (eKpb) { kpRxToast(msg); kpRxSound(kind); } }
+        else { kpRxToast(msg); kpRxSound(kind); }
         kpRxVibrate();
         if (kind === 'nyangPlus' || kind === 'nyangMinus') kpPulseNyang(); else bumpBadges();
         return msg;
