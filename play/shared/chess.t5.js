@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-25 RB-P3-02 — AI 응수 setTimeout 가드: 세션 토큰 + 나가기(onCleanup) 시 전 타이머 해제 (유령 응수 0) */
+  var __kpSess = 0;
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 16단계: 600 Beginner ~ 2200 Grandmaster (초급 600~900 · 중급 1000~1500 · 고급 1600~1900 · 최고난도 2000~2200) */
@@ -309,6 +311,10 @@
     titleKey: 'g_chess',
     stages: STAGES,
     render: function (root, ctx) {
+      /* 2026-12-25 RB-P3-02 — 이 판의 세션 토큰. onCleanup 이 타이머 전부 해제 + 세션 무효화 */
+      var __sess = ++__kpSess, __alive = true, __tids = [];
+      function __t(fn, ms) { var id = setTimeout(function () { if (!__alive || __sess !== __kpSess) return; fn(); }, ms); __tids.push(id); return id; }
+      if (ctx.onCleanup) ctx.onCleanup(function () { __alive = false; for (var i = 0; i < __tids.length; i++) clearTimeout(__tids[i]); __tids.length = 0; });
       var D = ctx.duel || null;
       var st = STAGES[ctx.stage], lv = st.lv;
       if (window.KP.room && KP.room.bigFor && KP.room.bigFor('chess')) lv = 7;
@@ -451,7 +457,7 @@
         }
         if (D) { statusText(); return; }
         busy = true; statusText(); status.textContent = KP.t('aiThinking');
-        setTimeout(function () {
+        __t(function () {
           var ai = aiMove(pos, lv, rnd);
           busy = false;
           if (!ai) { endGame(false); return; }

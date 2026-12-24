@@ -113,3 +113,38 @@
   html body .vlt-tabs .vlt-tab__n { font-size: 10.5px !important; }
 }
 /* ==== end MOBILE-READABILITY-PLUS1-20261224 : vault ==== */
+
+/* ==== WAVE15.5 (#75459·#75497·#75514·#75525 · 7516) — 상태 배지·필터 칩·카드 ×·통일 확인 모달 ==== */
+.vlt-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.vlt-chip{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid #C7D2E5;background:#FFFFFF;color:#10368B;font:inherit;font-size:13.5px;font-weight:800;line-height:1.2;cursor:pointer}
+.vlt-chip b{font-weight:900;color:#10368B;background:#EEF3FB;border-radius:999px;padding:0 6px;font-size:12.5px}
+.vlt-chip[aria-selected="true"]{background:#10368B;border-color:#10368B;color:#FFFFFF}
+.vlt-chip[aria-selected="true"] b{background:#FFFFFF;color:#10368B}
+.vlt-chip:focus-visible{outline:3px solid #10368B;outline-offset:2px}
+.vlt-badge--ticket{color:#7C2D12;background:#FFF1E6;border-color:#F0A873}
+.vlt-badge--owned{color:#6B4A0B;background:#FBF0D3;border-color:#E2C785}
+.vlt-badge--wish{color:#10368B;background:#EEF3FB;border-color:rgba(16,54,139,.28)}
+.vlt-badge--kind{color:#334155;background:#F8FAFC;border-color:#CBD5E1}
+.vlt-x{flex:0 0 auto;margin-left:2px;width:36px;height:36px;border-radius:50%;border:1px solid #E2DCCE;background:#FFFFFF;color:#475569;font-size:20px;font-weight:800;line-height:1;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.vlt-x:hover{background:#F4EFE2;color:#0F172A}
+.vlt-x:focus-visible{outline:3px solid #10368B;outline-offset:2px}
+.vlt-modal{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,14,20,.62)}
+.vlt-modal[hidden]{display:none !important}
+.vlt-modal__card{width:100%;max-width:400px;background:#FFFFFF;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;text-align:center;box-sizing:border-box}
+.vlt-modal__hd{background:#10368B;color:#FFFFFF;padding:14px 16px;font-size:16.5px;font-weight:900;line-height:1.3}
+.vlt-modal__bd{padding:16px 16px 6px}
+.vlt-modal__bd p{margin:0;font-size:15px;line-height:1.6;font-weight:600;color:#1E293B;word-break:keep-all;overflow-wrap:anywhere}
+.vlt-modal__ft{display:flex;gap:8px;padding:14px 16px 16px}
+.vlt-mbtn{flex:1 1 0;min-height:46px;border-radius:12px;border:0;font:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.vlt-mbtn--ghost{background:#F1F5F9;color:#334155;border:1.5px solid #CBD5E1}
+.vlt-mbtn--ok{background:#C2410C;color:#FFFFFF}
+.vlt-mbtn:focus-visible{outline:3px solid #10368B;outline-offset:2px}
+/* 7516 — 상단 [개집/N장] 캡슐이 '내 보관함' 제목·부제를 덮지 않게 오른쪽 여백 확보 (390px) */
+.vlt-head{padding-right:58px}
+.vlt-topbar{padding-right:56px}
+@media (max-width:480px){
+  .vlt-head{padding-right:56px}
+  .vlt-item__foot{gap:6px}
+  .vlt-item__foot .vlt-btn{font-size:14px;padding:8px 12px}
+  .vlt-chip{font-size:13px;padding:6px 10px}
+}

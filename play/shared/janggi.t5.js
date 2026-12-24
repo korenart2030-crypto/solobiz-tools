@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-25 RB-P3-02 — AI 응수 setTimeout 가드: 세션 토큰 + 나가기(onCleanup) 시 전 타이머 해제 (유령 응수 0) */
+  var __kpSess = 0;
   var W = 9, H = 10;
   /* 초급 15급~12급 · 중급 10급~5급 · 고급 4급~1급 · 최고난도 초단·고단 */
   var STAGES = [
@@ -333,6 +335,10 @@
     titleKey: 'g_janggi',
     stages: STAGES,
     render: function (root, ctx) {
+      /* 2026-12-25 RB-P3-02 — 이 판의 세션 토큰. onCleanup 이 타이머 전부 해제 + 세션 무효화 */
+      var __sess = ++__kpSess, __alive = true, __tids = [];
+      function __t(fn, ms) { var id = setTimeout(function () { if (!__alive || __sess !== __kpSess) return; fn(); }, ms); __tids.push(id); return id; }
+      if (ctx.onCleanup) ctx.onCleanup(function () { __alive = false; for (var i = 0; i < __tids.length; i++) clearTimeout(__tids[i]); __tids.length = 0; });
       var D = ctx.duel || null;
       var st = STAGES[ctx.stage], lv = st.lv;
       if (window.KP.room && KP.room.bigFor && KP.room.bigFor('janggi')) lv = 8;
@@ -425,7 +431,7 @@
           var who = sideOf(piece) === 'a' ? 'mine' : 'opp';
           var tray = who === 'mine' ? trayMine : trayOpp;
           cell.classList.remove('is-capflash'); void cell.offsetWidth; cell.classList.add('is-capflash');
-          setTimeout(function () { try { cell.classList.remove('is-capflash'); } catch (e0) {} }, 520);
+          __t(function () { try { cell.classList.remove('is-capflash'); } catch (e0) {} }, 520);
           var r = cell.getBoundingClientRect(), tr = tray.getBoundingClientRect();
           var g = document.createElement('div');
           g.className = 'jgcapfly'; g.setAttribute('aria-hidden', 'true');
@@ -436,12 +442,12 @@
           g.style.setProperty('--tx', Math.round(tx) + 'px');
           g.style.setProperty('--ty', Math.round(ty) + 'px');
           document.body.appendChild(g);
-          setTimeout(function () {
+          __t(function () {
             if (g.parentNode) g.parentNode.removeChild(g);
             if (who === 'mine') capMine.push(piece); else capOpp.push(piece);
             paintTrays();
             var lastCap = (who === 'mine' ? trayMine : trayOpp).querySelectorAll('.jgcap');
-            var el = lastCap[lastCap.length - 1]; if (el) { el.classList.add('is-new'); setTimeout(function () { try { el.classList.remove('is-new'); } catch (e1) {} }, 420); }
+            var el = lastCap[lastCap.length - 1]; if (el) { el.classList.add('is-new'); __t(function () { try { el.classList.remove('is-new'); } catch (e1) {} }, 420); }
           }, 520);
         } catch (e) {}
       }
@@ -525,7 +531,7 @@
           var jb = root.querySelector('.jgboard') || document.querySelector('.jgboard');
           if (jb) {
             jb.classList.remove('is-jcheck'); void jb.offsetWidth; jb.classList.add('is-jcheck');
-            setTimeout(function () { try { jb.classList.remove('is-jcheck'); } catch (e) {} }, 1200);
+            __t(function () { try { jb.classList.remove('is-jcheck'); } catch (e) {} }, 1200);
           }
         } catch (e) {}
       }
@@ -554,7 +560,7 @@
         if (!opp.length || kingSq(bd, 'a') < 0) { winGame(); return; }
         if (notePos(!!capP)) return;   /* 반복 3회·120수 무진전 → 무승부 */
         turn = 'a'; busy = true; statusText();
-        setTimeout(function () {
+        __t(function () {
           var wasCheckA = inCheck(bd, 'a');   /* AI가 장군을 피하는 수인지 */
           var ai = aiMove(bd, lv, rnd);
           busy = false;

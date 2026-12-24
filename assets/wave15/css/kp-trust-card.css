@@ -227,3 +227,33 @@ html body:not(.dark) section.ac-feature.ac-feature--slim {
 html body:not(.dark) section.ac-feature.ac-feature--slim .ac-feature__badge {
   background: #1E4FBF !important; color: #FFFFFF !important; border-color: #1E4FBF !important;
 }
+
+
+/* ────────────────────────────────────────────────────────────────
+   Wave 15.4 · #75161(7504) · 육안 3건 — AI 상담 배너 CTA 한 줄 + 캡슐 열 여백
+   ──────────────────────────────────────────────────────────────── */
+html body .ac-feature:not(.ac-feature--slim) .ac-feature__btn {
+  white-space: nowrap !important;
+  font-size: clamp(14px, 4.2vw, 18px) !important;
+  padding: 14px 16px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  line-height: 1.2 !important;
+}
+@media (max-width: 600px) {
+  /* 우상단 [개집/0장] 캡슐 열(오른쪽 50px)을 배너 글자·버튼이 침범하지 않게 여백 확보 */
+  html body:has(#kphFloat) section.ac-feature,
+  html body:has(#kphFloat) section.ac-feature--bottom { padding-right: 54px !important; }
+  html body section.ac-feature.ac-feature--slim .ac-feature__in { column-gap: 6px !important; }
+  html body section.ac-feature.ac-feature--slim .ac-feature__btn {
+    white-space: nowrap !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+    font-size: 11.5px !important;
+    padding: 6px 10px !important;
+    min-height: 34px !important;
+  }
+}
+
+/* WAVE15.5 RC-N08 — fortune AI 슬림 배너 보조문 흰 글씨 (4.88:1) */
+html body .ac-feature .ac-feature__note { color: #FFFFFF !important; }

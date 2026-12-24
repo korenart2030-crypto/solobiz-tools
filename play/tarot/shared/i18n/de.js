@@ -128,7 +128,7 @@
     luckyColors: ['Gold', 'Karminrot', 'Smaragd', 'Nachtblau', 'Violett', 'Silbergrau', 'Koralle', 'Petrol', 'Bernstein', 'Rosé', 'Elfenbein', 'Indigo'],
     luckyHours: ['7–9 Uhr', '9–11 Uhr', '11–13 Uhr', '13–15 Uhr', '15–17 Uhr', '19–21 Uhr'],
     footer: {
-      disclaimer: 'Diese Lesung fasst traditionelle Tarotsymbolik und Traumdeutung nur zur Information und Unterhaltung für den heutigen Tag zusammen. Bei medizinischen, rechtlichen oder finanziellen Entscheidungen fragen Sie bitte Fachleute.'
+      disclaimer: 'Diese Lesung fasst traditionelle Tarotsymbolik und Traumdeutung zur Information und Unterhaltung für heute zusammen. Sie garantiert keine Zukunft – bei medizinischen, rechtlichen oder finanziellen Fragen wenden Sie sich bitte an Fachleute.'
     }
   };
 })(window);

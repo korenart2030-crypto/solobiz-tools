@@ -296,7 +296,7 @@ html body:not(.dark) .mz-aff a.mz-aff__cta:visited { color: #10368B !important; 
 #mpf-auth-ov > div {
   background: #FFFFFF !important; border-radius: 18px !important;
   box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; color: #0F172A !important;
-  overflow: hidden !important; padding: 0 0 18px !important;
+  overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 0 0 18px !important;
   display: flex !important; flex-direction: column !important;
 }
 #mpf-auth-ov > div > button[data-mpf-auth="close"] {
@@ -332,7 +332,7 @@ html body:not(.dark) .ktl-back { background: rgba(15, 23, 42, .58) !important; }
 html body:not(.dark) #ktl-modal .ktl-box, html body:not(.dark) .ktl-box {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
-  overflow: hidden !important; padding: 0 14px 14px !important;
+  overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 0 14px 14px !important;
 }
 html body:not(.dark) .ktl-h {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -360,7 +360,7 @@ html body:not(.dark) .ksm-overlay { background: rgba(15, 23, 42, .58) !important
 html body:not(.dark) .ksm-dialog {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .ksm-dialog__head {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -378,7 +378,7 @@ html body:not(.dark) .ksm-close, html body:not(.dark) .ksm-dialog__x {
 html body:not(.dark) .km-dialog, html body:not(.dark) .klg-m {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .km-dialog h2, html body:not(.dark) .km-dialog .km-title, html body:not(.dark) .klg-m h2 {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -397,7 +397,7 @@ html body:not(.dark) .pmodal__box, html body:not(.dark) .gowinpop {
   border-radius: 18px !important; box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important;
   border-color: #E2E8F0 !important;
 }
-html body:not(.dark) .roommodal { overflow: hidden !important; padding: 0 14px 14px !important; }
+html body:not(.dark) .roommodal { overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; padding: 0 14px 14px !important; }
 html body:not(.dark) .roommodal__h, html body:not(.dark) .hndmodal__title, html body:not(.dark) .mtgmodal__title, html body:not(.dark) .rulesheet__name, html body:not(.dark) .gowinpop__title {
   color: #FFFFFF !important;
   background: linear-gradient(135deg, #10368B, #1E40AF) !important;
@@ -600,7 +600,7 @@ html body:not(.dark) .mpf-ov { background: rgba(15, 23, 42, .58) !important; }
 html body:not(.dark) .mpf-dlg {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; padding: 0 14px 16px !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow: hidden !important; overflow-y: auto !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .mpf-dlg__title {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -639,7 +639,7 @@ html body:not(.dark) .mpf-c-ov { background: rgba(15, 23, 42, .58) !important; }
 html body:not(.dark) .mpf-c-box {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; padding: 0 14px 14px !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow: hidden !important; overflow-y: auto !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .mpf-c-title {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -662,7 +662,7 @@ html body:not(.dark) .mz-gate { background: rgba(15, 23, 42, .58) !important; }
 html body:not(.dark) .mz-gate__panel {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; border: 0 !important; padding: 0 16px 16px !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow: hidden !important; overflow-y: auto !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .mz-gate__head {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important;
@@ -697,7 +697,7 @@ html body:not(.dark) .mz-print-modal { background: rgba(15, 23, 42, .58) !import
 html body:not(.dark) .mz-print-modal__card {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; border: 0 !important; padding: 0 16px 16px !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow: hidden !important; overflow-y: auto !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .mz-print-modal__h {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -725,7 +725,7 @@ html body:not(.dark) .c-modal { background: rgba(15, 23, 42, .58) !important; }
 html body:not(.dark) .c-modal__box {
   background: #FFFFFF !important; color: #0F172A !important;
   border-radius: 18px !important; padding: 0 16px 16px !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow: hidden !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .c-modal__t {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -744,7 +744,7 @@ html body:not(.dark) .c-modal__hr { border-top-color: #E2E8F0 !important; }
 html body:not(.dark) .kpin6-ov { background: rgba(15, 23, 42, .58) !important; }
 html body:not(.dark) .kpin6-card {
   background: #FFFFFF !important; border-radius: 18px !important; padding: 0 18px 18px !important;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow: hidden !important; overflow-y: auto !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .22) !important; overflow-x: hidden !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch;
 }
 html body:not(.dark) .kpin6-title {
   background: linear-gradient(135deg, #10368B, #1E40AF) !important; color: #FFFFFF !important;
@@ -1129,3 +1129,69 @@ html body.dark .km-ref-abuse--box {
   opacity: 1 !important;
 }
 /* ═══════════════════════ WAVE15-2-BANNER-20261224 END ═══════════════════════ */
+
+
+/* ── Wave 15.4 (read de/fr/es · #75161) — de/fr/es 리더는 member.css 미로드 → 인쇄 버튼(mz-printbtn) 스타일 공통 보장 ── */
+html.mz-reader .topbar .grp button.mz-printbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 22px; padding: 0 .5em; border-radius: 6px; margin: 0;
+  font-size: .66em; font-weight: 800; line-height: 1; flex: none;
+  background: rgba(255,255,255,.13); border: none; color: #F7F2E4 !important;
+}
+html.mz-reader .topbar .grp button.mz-printbtn .mz-printbtn__i { font-size: .95em; }
+html.mz-reader .topbar .grp button.mz-printbtn:hover { background: rgba(255,255,255,.24); }
+
+
+/* ── Wave 15.4 (#75161 7504) — footer a 규칙(!important)이 덮어쓰던 .cm-promo__btn / .kcx-cm__btn 글씨를 흰색으로 복원 (대비 ≥ 4.5:1) ── */
+html body footer a.cm-promo__btn, html body a.cm-promo__btn,
+html body footer a.kcx-cm__btn, html body a.kcx-cm__btn,
+html body .cm-promo a.cm-promo__btn, html body .kcx-cm a.kcx-cm__btn { color: #FFFFFF !important; }
+html body footer a.cm-promo__btn:hover, html body a.cm-promo__btn:hover,
+html body footer a.kcx-cm__btn:hover, html body a.kcx-cm__btn:hover { color: #FFFFFF !important; }
+
+/* Wave 15.4 (#75357 · #75376) — 모달 세로 스크롤 복원: 6곳 overflow:hidden!important → overflow-x hidden / overflow-y auto */
+
+
+/* ════ Wave 15.4 — 리더 가로 넘침 차단 (#75319 7506) · 상단 배너 균형 (#75427 7512) · 공유 버튼 대비 (#75427/#7514) · 7508 모달 ════ */
+html, body { max-width: 100%; overflow-x: clip; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+html body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+html body svg, html body img, html body pre { max-width: 100%; height: auto; }
+html body pre { overflow-x: auto; }
+/* 57장 키트 ch05 .calcrow 가로 넘침 실측 수정 (#75319) */
+html body .calcrow { flex-wrap: wrap !important; }
+html body .calcrow .cl { min-width: 0 !important; flex: 1 1 auto !important; overflow-wrap: anywhere !important; }
+html body .calcrow .cv { white-space: normal !important; overflow-wrap: anywhere !important; min-width: 0 !important; max-width: 100% !important; }
+
+/* 개집 캡슐(padding-right 60px) 때문에 남색 놀이터 배너·공유줄·노란 띠가 왼쪽으로 쏠리던 것 → 좌우 대칭 정중앙 (#75427 · #75319) */
+@media (max-width: 900px) {
+  html body .kn-play-wrap[data-kn-play-wrap="1"], html body .kn-play-wrap {
+    padding-left: 8px !important; padding-right: 8px !important;
+    margin-left: auto !important; margin-right: auto !important;
+  }
+  html body .mz-share { padding-right: 0 !important; padding-left: 0 !important; justify-content: center !important; }
+  html body .pagetop { padding-right: 10px !important; }
+}
+@media (max-width: 600px) {
+  /* 캡슐이 떠 있는 페이지 맨 위 첫 배너는 캡슐 높이(117~195) 아래에서 시작 — 겹침 0px² */
+  html body:has(#kphFloat) .kn-play-wrap { margin-top: 92px !important; }
+  /* #7514 — 상단 노란 안내(.mz-trialnote · 게이트 메모 .mz-gate__note) 우측 글자가 캡슐에 가리지 않게 */
+  html body .mz-trialnote { padding-right: 54px !important; box-sizing: border-box !important; }
+  html body .mz-gate__note { padding-right: 54px !important; box-sizing: border-box !important; }
+}
+/* #75427 · #7514 — km-share-end(추천 공유 카드): classic-theme `html body .km-share-end *{color:#FFF!important}` 대비 붕괴 복원 */
+html body .km-share-end .km-vshare .km-share__btn--kakao { background: #FEE500 !important; color: #191919 !important; border-color: #E6CF00 !important; }
+html body .km-share-end .km-vshare .km-share__btn--sms { background: #EAF2FF !important; color: #0F172A !important; border-color: #9CB8E8 !important; }
+html body .km-share-end .km-vshare .km-share__btn--x { background: #141A24 !important; color: #FFFFFF !important; border-color: #141A24 !important; }
+html body .km-share-end .km-vshare .km-share__btn--wa { background: #25D366 !important; color: #04381A !important; border-color: #1DAA53 !important; }
+html body .km-share-end .km-vshare .km-share__btn--line { background: #06C755 !important; color: #04331A !important; border-color: #05A948 !important; }
+html body .km-share-end .km-vshare .km-share__btn--copy { background: #FFFFFF !important; color: #10368B !important; border-color: #10368B !important; }
+html body .km-share-end .km-vshare .km-share__btn:hover { filter: brightness(.95); }
+/* 안쪽 주황 세로선 중복 제거 — 바깥 카드 border-left 1줄만 (#75427 · #7512 · #7514) */
+html body .km-share-end .km-share-end__t, html body .km-share-end .km-ref-headline { border-left: 0 !important; padding-left: 0 !important; }
+
+/* 7508 — 「이 책, 어떻게 볼까요?」 모달: 표지 키우기·여백 축소 · 헤더 밑 가로선 제거 · 안내 줄바꿈 */
+html body .ksm-dialog .ksm-plan__artwrap { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; padding: 4px 0 8px !important; background: transparent !important; }
+html body .ksm-dialog .ksm-plan__artwrap .ksm-plan__art--cover { height: auto !important; width: auto !important; max-height: 250px !important; max-width: 68% !important; aspect-ratio: 2 / 3 !important; object-fit: contain !important; }
+html body .ksm-dialog__head, html body .ksm-dialog__title { border-bottom: 0 !important; box-shadow: none !important; }
+html body .ksm-dialog [data-ksm="single-login-hint"] { word-break: keep-all !important; overflow-wrap: normal !important; }

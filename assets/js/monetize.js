@@ -891,12 +891,12 @@
                   (+ PartnerStack 승인 후 monetize-config.js globalAI.partners[].url 이 채워지면 고단가 AI 제휴 링크 자동 표시, data-mz-global-ai) */
   var PICKLE_HINT_TXT = {
     ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 5권 열람권이 자동 지급됩니다 — 무료 로그인(이메일) 후 지급됩니다.",
-    en: "Open in a new tab, stay 20 seconds and come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-    ja: "新しいタブで開いて20秒たったらこのページに戻るだけで、無料閲覧券5枚が自動付与されます。 — 無料ログイン（メール）後に付与されます。",
-    zh: "在新分頁開啟並停留 20 秒後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-    de: "In neuem Tab öffnen, 20 Sekunden bleiben und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-    fr: "Ouvrez dans un nouvel onglet, restez 20 secondes puis revenez — 5 Pass Livre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-    es: "Ábrelo en una pestaña nueva, espera 20 segundos y vuelve — se añaden 5 pases de libro automáticamente. — se requiere inicio de sesión gratuito (correo)."
+    en: "Finish your free sign-up in a new tab and come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
+    ja: "新しいタブで無料会員登録を済ませてこのページに戻ると、無料閲覧券5枚が自動付与されます。 — 無料ログイン（メール）後に付与されます。",
+    zh: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
+    de: "In neuem Tab kostenlos registrieren und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
+    fr: "Terminez votre inscription gratuite dans un nouvel onglet puis revenez — 5 Pass Livre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
+    es: "Completa el registro gratuito en una pestaña nueva y vuelve — se añaden 5 pases de libro automáticamente. — se requiere inicio de sesión gratuito (correo)."
   };
   /* W152-BANNER-20261224 (#73855) — 리더·상세 배너 문구 전면 정리:
      제목(l1) · 부제(l2) · 버튼(guest/login) · 각주(REF_ABUSE_NOTE) 4단 구조, 이모지 0, 같은 규칙 문장 중복 0, 7개국 현지화.
@@ -912,13 +912,13 @@
   };
   /* W152-BANNER — 하단 각주(1줄): 본인 추천·중복 계정 제외 + 이 스토어 전용 초대 링크만 인정 (규칙 문장 반복 없음) */
   var REF_ABUSE_NOTE = {
-    ko: "본인 추천 및 같은 기기·IP 중복 계정은 제외돼요. 피클 링크가 아닌 이 스토어 전용 초대 링크만 인정돼요.",
-    en: "Self-referrals and duplicate accounts on the same device or IP are excluded. Only this store’s own invitation link counts.",
-    ja: "ご本人による紹介や同じ端末・IPでの重複アカウントは対象外です。このストア専用の招待リンクのみ有効です。",
-    zh: "本人推薦或同一裝置／IP 的重複帳號不予計入。僅限本商店專用的邀請連結。",
-    de: "Selbstempfehlungen und mehrere Konten auf demselben Gerät oder derselben IP sind ausgeschlossen. Nur der store-eigene Einladungslink zählt.",
-    fr: "Les auto-parrainages et les comptes multiples sur le même appareil ou la même IP sont exclus. Seul le lien d’invitation de cette boutique compte.",
-    es: "Las autorreferencias y las cuentas duplicadas en el mismo dispositivo o IP quedan excluidas. Solo cuenta el enlace de invitación de esta tienda."
+    ko: "정상 참여 건에 한해 지급돼요. 이 스토어의 초대 링크로 친구가 가입하면 지급돼요.",
+    en: "Rewards are granted for genuine referrals only. Only this store’s own invitation link counts.",
+    ja: "正常な招待のみが対象です。このストア専用の招待リンクのみ有効です。",
+    zh: "僅限正常邀請可獲得獎勵。僅限本商店專用的邀請連結。",
+    de: "Nur echte, gültige Empfehlungen werden vergütet. Nur der store-eigene Einladungslink zählt.",
+    fr: "Seules les invitations authentiques sont récompensées. Seul le lien d’invitation de cette boutique compte.",
+    es: "Solo se premian las invitaciones genuinas. Solo cuenta el enlace de invitación de esta tienda."
   };
   var PICKLE_INVITE_TXT = {
     ko: {
@@ -1989,7 +1989,7 @@
      5. 웹 바로보기 무료 미리보기 잠금(일반 30% · 웹툰 40%) + 상단 진행 바 + 결제 CTA
      ============================================================ */
   var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
-  var UNLOCK_KEY = "korenart_unlock_v1";
+  var UNLOCK_KEY = "korenart_buycode_v2";
   var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
   var GROBLE_URL = "https://www.groble.im/products/CF3bEY";   /* 한국어 무광고 월간 구독 — 그로블 (월 ₩2,900) */
   var POLAR_URL = "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH";   /* 해외(EN·JA·ZH) 무광고 월간 구독 — Polar (USD $2.99 / JPY ¥390 · Apple Pay·Google Pay·카드) */
@@ -2262,30 +2262,30 @@
   };
   /* 2026-12-20 — 잠금 창 5장 보너스 버튼 문구: ko=피클, en/ja/zh=GLOBAL_AI_OFFER 활성 시 해당 서비스 이름으로 자동 생성 */
   var GATE_OFFER_TPL = {
-    en: { btn: "✨ Open {N} (20 s) → 5 free book passes (any title) →",
-          wait: "The {N} page has opened! Stay 20 seconds and come back to this screen — 5 free book passes for any title will be added automatically (waiting…)",
+    en: { btn: "✨ Open {N} — free sign-up → 5 free book passes (any title) →",
+          wait: "The {N} page has opened! Finish your free sign-up and come back to this screen — 5 free book passes for any title will be added automatically (waiting…)",
           ok: "{N} visit confirmed! 5 free book passes (any title) added 🎉",
-          early: "Please stay on {N} for 20 seconds, then come back" },
-    ja: { btn: "✨ {N}を20秒チェック → 好きな本の無料閲覧券5枚 →",
-          wait: "{N}のページが開きました！20秒たったらこの画面に戻ると、好きな本の無料閲覧券5枚が自動で付与されます（待機中…）",
+          early: "Please finish your free sign-up with {N}, then come back" },
+    ja: { btn: "✨ {N} に無料会員登録 → 好きな本の無料閲覧券5枚 →",
+          wait: "{N} のページが開きました！無料会員登録を済ませてこの画面に戻ると、好きな本の無料閲覧券5枚が自動で付与されます（待機中…）",
           ok: "{N}の確認が完了！好きな本の無料閲覧券5枚が付与されました 🎉",
-          early: "{N}のページを20秒見てからもう一度戻ってきてください" },
-    zh: { btn: "✨ 看 {N} 20 秒 → 任選 5 本書的免費閱讀券 →",
-          wait: "{N} 頁面已開啟！停留 20 秒後回到此畫面，任選 5 本書的免費閱讀券將自動發放（等待中…）",
+          early: "{N} の無料会員登録を済ませてからもう一度戻ってきてください" },
+    zh: { btn: "✨ 免費註冊 {N} → 任選 5 本書的免費閱讀券 →",
+          wait: "{N} 頁面已開啟！完成免費註冊後回到此畫面，任選 5 本書的免費閱讀券將自動發放（等待中…）",
           ok: "已確認 {N}！已自動發放任選 5 本書的免費閱讀券 🎉",
-          early: "請在 {N} 停留 20 秒後再回到此頁" },
-    de: { btn: "✨ {N} 20 s ansehen → 5 Gratis-Buch-Pässe (beliebiger Titel) →",
-          wait: "Die {N}-Seite wurde geöffnet! 20 Sekunden bleiben und zu diesem Bildschirm zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben (warte…)",
+          early: "請先完成 {N} 的免費註冊，再回到此頁" },
+    de: { btn: "✨ {N} kostenlos registrieren → 5 Gratis-Buch-Pässe (beliebiger Titel) →",
+          wait: "Die {N}-Seite wurde geöffnet! Kostenlos registrieren und zu diesem Bildschirm zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben (warte…)",
           ok: "{N}-Besuch bestätigt! 5 Gratis-Buch-Pässe (beliebiger Titel) gutgeschrieben 🎉",
-          early: "Bitte bleib 20 Sekunden auf {N} und komm dann zurück" },
-    fr: { btn: "✨ Voir {N} 20 s → 5 Pass Livre gratuits (n'importe quel titre) →",
-          wait: "La page {N} est ouverte ! Restez 20 secondes puis revenez sur cet écran — 5 Pass Livre seront ajoutés automatiquement (attente…)",
+          early: "Bitte schließe die kostenlose Registrierung bei {N} ab und komm dann zurück" },
+    fr: { btn: "✨ Inscription gratuite à {N} → 5 Pass Livre gratuits (n'importe quel titre) →",
+          wait: "La page {N} est ouverte ! Terminez l’inscription gratuite puis revenez sur cet écran — 5 Pass Livre seront ajoutés automatiquement (attente…)",
           ok: "Visite de {N} confirmée ! 5 Pass Livre (n'importe quel titre) ajoutés 🎉",
-          early: "Restez 20 secondes sur {N} puis revenez" },
-    es: { btn: "✨ Ver {N} 20 s → 5 pases de libro gratis (cualquier título) →",
-          wait: "¡La página de {N} se ha abierto! Permanece 20 segundos y vuelve a esta pantalla — se añadirán automáticamente 5 pases de libro (esperando…)",
+          early: "Terminez l’inscription gratuite sur {N}, puis revenez" },
+    es: { btn: "✨ Registro gratis en {N} → 5 pases de libro gratis (cualquier título) →",
+          wait: "¡La página de {N} se ha abierto! Completa el registro gratuito y vuelve a esta pantalla — se añadirán automáticamente 5 pases de libro (esperando…)",
           ok: "¡Visita a {N} confirmada! 5 pases de libro (cualquier título) añadidos 🎉",
-          early: "Permanece 20 segundos en {N} y luego vuelve" }
+          early: "Completa el registro gratuito en {N} y luego vuelve" }
   };
   function gateOfferTxt(lang) {
     var cfg = offerCfg(lang);
@@ -2311,6 +2311,35 @@
     if (a.indexOf(slug) === -1) { a.push(slug); lsSet(PICKLE_UNLOCK_KEY, JSON.stringify(a)); }
   }
   var PICKLE_BONUS_TTL_MS = 30 * 24 * 60 * 60 * 1000;   /* 2026-12-20 05:07 — 비로그인 피클 열람권 localStorage 30일 보존 */
+  /* ::KP_REWARD_SERVER_V1:: 2026-12-25 W16 — 무료 열람권 서버 D1 원장 (pickle_bonus) 호출 헬퍼
+     · 서버(reward_ledger + members.free_credits)가 진실. 성공 시 로컬 피클 미러는 0 으로 넘겨 이중 합산을 막는다. */
+  var KP_RW_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
+  function kpRwToken() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+  function kpRwPost(path, payload) {
+    var tk = kpRwToken();
+    if (!tk) return Promise.resolve(null);
+    var body = Object.assign({ token: tk }, payload || {});
+    return fetch(KP_RW_API + path, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .catch(function () { return null; });
+  }
+  function kpRwApplyBalance(j) {
+    if (!j || typeof j.free_credits !== 'number') return false;
+    try {
+      if (window.KorenartMember && typeof window.KorenartMember.getState === 'function') {
+        var st = window.KorenartMember.getState();
+        if (st && st.member) { st.member.free_credits = j.free_credits; if (typeof window.KorenartMember.setSession === 'function') window.KorenartMember.setSession('', st.member); }
+      }
+    } catch (e1) {}
+    try { var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null'); if (m && typeof m === 'object') { m.free_credits = j.free_credits; localStorage.setItem('korenart_member_v1', JSON.stringify(m)); } } catch (e2) {}
+    try { document.dispatchEvent(new CustomEvent('km:member', { detail: {} })); } catch (e3) {}
+    return true;
+  }
+  function kpRwMarkPickleServer() {
+    try { lsSet(PICKLE_BONUS_KEY, JSON.stringify({ total: 5, remaining: 0, granted: true, at: Date.now(), server: true })); } catch (e) {}
+    try { lsSet(PICKLE_CLAIMED_KEY, '1'); } catch (e1) {}
+    try { var tk = JSON.parse(lsGet('knplay_tickets_v1') || 'null'); if (tk && typeof tk === 'object') { tk.count = 0; lsSet('knplay_tickets_v1', JSON.stringify(tk)); } } catch (e2) {}
+  }
   function pickleBonusGet() {
     try {
       /* W151-73581-BANNER — 상수(PICKLE_BONUS_KEY)는 이 아래에서 초기화되므로, 먼저 호출되는 첫 렌더에서도 키를 찾도록 리터럴 사용 */
@@ -2329,6 +2358,16 @@
     if (!memberLoggedIn()) { try { if (window.KorenartMember && KorenartMember.openSignup) KorenartMember.openSignup({ from: 'ticket_login_gate' }); } catch (eLG) {} return null; }  /* WAVE14-LOGIN-GATE */
     var cur = pickleBonusGet();
     if (cur) return cur;   /* 총 5권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
+    /* ::KP_REWARD_SERVER_V1:: 서버 D1 원장 우선 — pickle_bonus +5 (잠금창에서 1장 즉시 해제 → use_now=1 로 서버에서 -1 반영) */
+    if (kpRwToken()) {
+      kpRwPost('/reward/pickle_bonus', { source: 'pickle_bonus_gate', use_now: 1 }).then(function (j) {
+        if (j && j.ok) { kpRwApplyBalance(j); kpRwMarkPickleServer(); }
+        else if (j && j.error && j.error.code === 'AUTH_REQUIRED') { try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); } catch (eL) {} }
+        try { refreshMemberUI(); } catch (eR) {}
+      });
+      try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); } catch (eL2) {}
+      return pickleBonusGet() || { total: 5, remaining: 4, granted: true, at: Date.now() };
+    }
     try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); return pickleBonusGet() || { total: 5, remaining: 4, granted: true, at: Date.now() }; } } catch (eL) {}
     var b = { total: 5, remaining: 4, granted: true, at: Date.now() };
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
@@ -2386,6 +2425,16 @@
   function pickleBonusGrantFull() {
     var cur = pickleBonusGet();
     if (cur && cur.remaining > 0) return cur;
+    /* ::KP_REWARD_SERVER_V1:: 서버 D1 원장 우선 — pickle_bonus +5 전액 */
+    if (kpRwToken()) {
+      kpRwPost('/reward/pickle_bonus', { source: 'pickle_bonus_full', use_now: 0 }).then(function (j) {
+        if (j && j.ok) { kpRwApplyBalance(j); kpRwMarkPickleServer(); }
+        else if (j && j.error && j.error.code === 'AUTH_REQUIRED') { try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); } catch (eL) {} }
+        try { refreshMemberUI(); } catch (eR) {}
+      });
+      try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); } catch (eL2) {}
+      return pickleBonusGet() || { total: 5, remaining: 5, granted: true, at: Date.now() };
+    }
     try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); return pickleBonusGet() || { total: 5, remaining: 5, granted: true, at: Date.now() }; } } catch (eL) {}
     var b = { total: 5, remaining: 5, granted: true, at: Date.now() };
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
@@ -3007,7 +3056,7 @@
   }
 
   /* ---------- 회원 무료 열람권(쿠폰)으로 잠금 해제됨 — 전체 공개 + 광고 포함 리더 모드 ----------
-     · 관리자 구매 코드(korenart_unlock_v1 · UNLOCK_CODES)와는 완전히 별개다. 그 로직은 건드리지 않는다.
+     · 관리자 구매 코드(korenart_buycode_v2 · UNLOCK_CODES)와는 완전히 별개다. 그 로직은 건드리지 않는다.
      · ad_supported:true(무료 열람권·쿠폰으로 연 책)면 무료 책과 같은 "광고 포함 리더 모드"로 전환한다. */
   function enableAdSupportedMode() {
     if (C.free) return;
@@ -3568,7 +3617,7 @@
       var sc = document.getElementById("scroll");
       if (!sc) return;
       for (var wi = 0; wi < limit; wi++) {
-        if ((wi + 1) % WEBTOON_AD_EVERY !== 0) continue;   /* 10컷마다 */
+        if (wi !== 1 && (wi + 1) % WEBTOON_AD_EVERY !== 0) continue;   /* Wave 15.4 (#74649): 2번째 컷 뒤 첫 광고 + 10컷마다 */
         if (wi >= limit - 1) continue;                    /* 마지막 허용 컷 바로 뒤는 인라인 게이트 자리 */
         if (sc.querySelector('[data-mz-preview-ad][data-mz-ad-after="' + wi + '"]')) continue;
         var img = sc.querySelector('img[data-i="' + wi + '"]');
@@ -4923,13 +4972,13 @@
 
   /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
   var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", price: "₩2,900", s1: "① AI 무료 체험(20초) → +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", close: "계속 읽기 →" },
-    en: { title: "🎁 Read One Book Free Every Day", price: "$2.99", s1: "① Free AI trial (20 s) → +5 passes first · then email · share if needed", s2: "② Finish 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish)", s3: "③ Prefer no ads? $2.99 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", close: "Keep reading →" },
-    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", price: "¥390", s1: "① まずAI無料体験（20秒）→ +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・読み切った日のみ）", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", close: "続きを読む →" },
-    zh: { title: "🎁 每天免費讀 1 本的秘訣", price: "US$2.99", s1: "① 先免費體驗 AI（20 秒）→ +5 張 · 需要更多再填信箱・分享", s2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完當天）", s3: "③ 想無廣告輕鬆看 → 每月 US$2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", close: "繼續閱讀 →" },
-    de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es", price: "2,99 €", s1: "① Zuerst AI-Konto kostenlos (20 Sek.) → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen", s2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (8+ Sek. pro Bildschirm · max. 1 pro Tag · nur an Tagen mit 25)", s3: "③ Einfach ohne Werbung → 2,99 € im Monat", ready: "✅ Dein täglicher Gratis-Buch-Reward ist aktiv", pending: "Schließe die schnellen Missionen ab, um den 25-Bildschirm-Reward freizuschalten (max. 1 Pass pro Tag)!", close: "Weiterlesen →" },
-    fr: { title: "🎁 Lire 1 livre gratuit chaque jour", price: "2,99 €", s1: "① D’abord le compte AI gratuit (20 s) → 5 passes gratuits · plus besoin ? e-mail · inviter un ami", s2: "② Lire 25 écrans payants → +1 pass gratuit (8 s+ par écran · max. 1 par jour · les jours où 25 écrans sont lus)", s3: "③ Plus simple, sans pub → 2,99 € par mois", ready: "✅ Votre récompense quotidienne de lecture gratuite est active", pending: "Terminez les missions rapides pour débloquer la récompense des 25 écrans (max. 1 pass par jour) !", close: "Continuer la lecture →" },
-    es: { title: "🎁 Leer 1 libro gratis cada día", price: "2,99 €", s1: "① Primero registro AI gratis (20 s) → 5 pases gratis · ¿más? correo · invitar a un amigo", s2: "② Leer 25 pantallas de pago → +1 pase gratis (8 s+ por pantalla · máx. 1 al día · solo los días que leas 25)", s3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes", ready: "✅ Tu recompensa diaria de lectura gratis está activa", pending: "Completa las misiones rápidas para desbloquear la recompensa de 25 pantallas (máx. 1 pase al día).", close: "Seguir leyendo →" }
+    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", price: "₩2,900", s1: "① 무료 회원 가입 후 돌아오면 +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 정독 → 열람권 +1장 (하루 최대 1장 · 읽은 날만)", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", close: "계속 읽기 →" },
+    en: { title: "🎁 Read One Book Free Every Day", price: "$2.99", s1: "① Free sign-up, then come back → +5 passes first · then email · share if needed", s2: "② Finish 25 paid screens → +1 free book pass (max 1 a day · only on days you finish)", s3: "③ Prefer no ads? $2.99 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", close: "Keep reading →" },
+    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", price: "¥390", s1: "① 無料会員登録して戻ると +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1日最大1枚・読み切った日のみ）", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", close: "続きを読む →" },
+    zh: { title: "🎁 每天免費讀 1 本的秘訣", price: "US$2.99", s1: "① 免費註冊後回到本頁 → +5 張 · 需要更多再填信箱・分享", s2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每日最多 1 張 · 僅限讀完當天）", s3: "③ 想無廣告輕鬆看 → 每月 US$2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", close: "繼續閱讀 →" },
+    de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es", price: "2,99 €", s1: "① Zuerst kostenlos registrieren und zurückkehren → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen", s2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (max. 1 pro Tag · nur an Tagen mit 25)", s3: "③ Einfach ohne Werbung → 2,99 € im Monat", ready: "✅ Dein täglicher Gratis-Buch-Reward ist aktiv", pending: "Schließe die schnellen Missionen ab, um den 25-Bildschirm-Reward freizuschalten (max. 1 Pass pro Tag)!", close: "Weiterlesen →" },
+    fr: { title: "🎁 Lire 1 livre gratuit chaque jour", price: "2,99 €", s1: "① D’abord l’inscription gratuite, puis retour → 5 passes gratuits · plus besoin ? e-mail · inviter un ami", s2: "② Lire 25 écrans payants → +1 pass gratuit (max. 1 par jour · les jours où 25 écrans sont lus)", s3: "③ Plus simple, sans pub → 2,99 € par mois", ready: "✅ Votre récompense quotidienne de lecture gratuite est active", pending: "Terminez les missions rapides pour débloquer la récompense des 25 écrans (max. 1 pass par jour) !", close: "Continuer la lecture →" },
+    es: { title: "🎁 Leer 1 libro gratis cada día", price: "2,99 €", s1: "① Primero registro gratis y vuelve → 5 pases gratis · ¿más? correo · invitar a un amigo", s2: "② Leer 25 pantallas de pago → +1 pase gratis (máx. 1 al día · solo los días que leas 25)", s3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes", ready: "✅ Tu recompensa diaria de lectura gratis está activa", pending: "Completa las misiones rápidas para desbloquear la recompensa de 25 pantallas (máx. 1 pase al día).", close: "Seguir leyendo →" }
   };
   function rewardBreakSvg(priceLabel) {
     return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +

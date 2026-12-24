@@ -7,6 +7,7 @@
   var html = document.documentElement;
   var LANG = html.getAttribute('data-lang') || 'ko';
   var INTL = html.getAttribute('data-intl') || 'ko-KR';
+  var PET_PRICE = { ko: '₩2,900', en: '$2.99', ja: '¥390', zh: 'NT$89', de: '2,99 €', fr: '2,99 €', es: '2,99 €' };
 
   function $(id) { return document.getElementById(id); }
   var els = {};
@@ -544,7 +545,7 @@
     if (changeSel.mode === 'free' || state.subscribed) { doChange(breed, name); return; }
     els.changeFree.hidden = true;
     els.changePay.hidden = false;
-    els.payPrice.textContent = core.ONE_TIME_PRICE;
+    els.payPrice.textContent = PET_PRICE[LANG] || core.ONE_TIME_PRICE;
   }
   function doChange(breed, name) {
     var res = core.changeCompanion(breed, name, changeSel.mode || 'second');
@@ -601,14 +602,7 @@
       els.btnMute.setAttribute('aria-label', s.soundMuted ? t('nav.muteOff') : t('nav.muteOn'));
       els.muteIcon.textContent = s.soundMuted ? '🔇' : '🔊';
     });
-    els.btnLang.addEventListener('click', function () {
-      var open = els.langMenu.hidden;
-      els.langMenu.hidden = !open;
-      els.btnLang.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function (e) {
-      if (!els.langMenu.hidden && !e.target.closest('.kpa-langwrap')) { els.langMenu.hidden = true; els.btnLang.setAttribute('aria-expanded', 'false'); }
-    });
+    /* Wave 15.4 RB-P2-04 — 자체 언어 선택기 제거(전 사이트 상단 1버튼 원칙 #31) */
 
     /* welcome modal */
     els.welcomeClose.addEventListener('click', closeWelcome);

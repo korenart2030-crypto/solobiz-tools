@@ -440,8 +440,11 @@ body.gate-open{overflow:hidden}
 .rvbox__unit{font-size:15px; font-weight:700; color:var(--muted)}
 .rvform{display:flex; flex-direction:column; gap:7px; margin:4px 0 8px}
 .rvstars{display:flex; gap:2px}
-.rvstar{min-width:44px; min-height:44px; border:0; background:transparent; font-size:30px; line-height:1; color:var(--line); cursor:pointer; padding:0}
-.rvstar.is-on{color:#E0A526}
+.rvstar{min-width:44px; min-height:44px; border:0; background:transparent; font-size:30px; line-height:1; color:#5A6473; cursor:pointer; padding:0}
+.rvstar.is-on{color:#B45309}
+/* Wave 15.4 G14/XS01 — .rvstar 대비 1.36:1 → 라이트 #5A6473(#fff 6.4:1)·다크 #94A3B8 · 켜짐 #B45309 / 다크 #FBBF24 */
+html body.dark .rvstar{color:#94A3B8}
+html body.dark .rvstar.is-on{color:#FBBF24}
 .rvbox__text,.rvbox__nick{width:100%; min-height:46px; padding:9px 11px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; font-size:17.5px}
 .rvbox__text{resize:vertical; min-height:58px}
 .rvform__row{display:flex; gap:8px; align-items:stretch}
@@ -2629,8 +2632,15 @@ body.playing .ksm-bar{display:none!important}
   #gameview .gv-sheet{height:94dvh; max-height:94dvh; padding:6px 10px 8px; gap:4px;}
 }
 /* 게임뷰 안의 광고·제휴·리뷰·보관바는 한 화면을 넘기므로 숨긴다(허브 페이지에는 그대로) */
-#gameview #gv-ad-top, #gameview #gv-ad, #gameview #gv-playaff, #gameview #gv-aff,
 #gameview #gv-reviews, #gameview [data-keepbar], #gameview .gv-ad-topwrap{display:none!important;}
+/* Wave 15.4 G29 (#75242) — 게임뷰 대국 중: 제휴 엽서 카드(#gv-playaff)를 상단 42px 슬림 바로 — #gv-body(대국판·버튼)와 겹침 0px² 실측. 유료 구독자는 0개 */
+#gameview #gv-ad-top, #gameview #gv-ad, #gameview #gv-aff{display:none!important;}
+html body #gameview #gv-playaff[hidden]{display:none!important;}
+html body #gameview #gv-playaff{display:block!important;position:absolute!important;top:0!important;left:0!important;right:0!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;height:42px!important;overflow:hidden!important;z-index:6!important;}
+html body #gameview #gv-playaff .affbox{height:42px!important;margin:0!important;padding:4px 46px 4px 10px!important;border-radius:0 0 12px 12px!important;box-shadow:none!important;display:flex!important;align-items:center!important;background:#FFFBF0!important;}
+html body #gameview #gv-playaff .affbox small, html body #gameview #gv-playaff .affbox__tag{display:none!important;}
+html body #gameview #gv-playaff .affbox a{display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;overflow:hidden!important;}
+html.kn-adfree #gameview #gv-playaff, html.mz-adfree #gameview #gv-playaff{display:none!important;}
 
 /* 2) 한 줄 슬림 헤더(42px): 게임명 + 현재 급수 + 오른쪽 ✕ 닫기 버튼 1개 */
 #gameview .gv-top{position:static; flex:0 0 auto; display:flex; align-items:center; flex-wrap:nowrap;

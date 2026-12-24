@@ -128,7 +128,7 @@
     luckyColors: ['Oro', 'Carmesí', 'Esmeralda', 'Azul noche', 'Violeta', 'Gris plata', 'Coral', 'Verde azulado', 'Ámbar', 'Rosa', 'Marfil', 'Índigo'],
     luckyHours: ['7–9 h', '9–11 h', '11–13 h', '13–15 h', '15–17 h', '19–21 h'],
     footer: {
-      disclaimer: 'Esta lectura resume el simbolismo tradicional del tarot y la interpretación de sueños solo como referencia y entretenimiento para hoy. Para decisiones médicas, legales o financieras, consulta a un profesional.'
+      disclaimer: 'Esta lectura reúne simbolismo tradicional del tarot e interpretación de sueños como referencia y entretenimiento para hoy. No garantiza el futuro: para decisiones médicas, legales o financieras, consulta a un profesional cualificado.'
     }
   };
 })(window);

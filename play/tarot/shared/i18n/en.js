@@ -128,7 +128,7 @@
     luckyColors: ['Gold', 'Crimson', 'Emerald', 'Navy', 'Violet', 'Silver grey', 'Coral', 'Teal', 'Amber', 'Rose', 'Ivory', 'Indigo'],
     luckyHours: ['7–9 a.m.', '9–11 a.m.', '11 a.m.–1 p.m.', '1–3 p.m.', '3–5 p.m.', '7–9 p.m.'],
     footer: {
-      disclaimer: 'This reading summarizes traditional tarot symbolism and dream lore for reference and entertainment only. For medical, legal or financial decisions, consult a qualified professional.'
+      disclaimer: 'This reading weaves traditional tarot symbolism and dream lore for today’s reference and entertainment. It doesn’t predict or guarantee the future — for medical, legal or financial decisions, please consult a qualified professional.'
     }
   };
 })(window);

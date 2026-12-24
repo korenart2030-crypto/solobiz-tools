@@ -40,7 +40,7 @@ window.CONSULT_I18N = {
  "compareValue": "Consulta telefónica habitual (20 min): aprox. 18–24 € → 2,99 € (aprox. 83–87 % más barato)",
  "compareNote": "Referencia según precios medios públicos locales (varía según proveedor, profesional y duración)",
  "cheapLine": "¡Mucho más barato que una consulta humana de verdad!",
- "phoneLine": "También hay consulta telefónica en directo, pero puede costar bastante más.",
+ "phoneLine": "",
  "strengths": [
   "Fórmulas tradicionales de astrología, tarot y numerología",
   "Análisis cruzado de un gran conjunto de datos",
@@ -120,7 +120,7 @@ window.CONSULT_I18N = {
  "errExpired": "El periodo de conservación de 72 horas ha terminado. Inicia una consulta nueva.",
  "errUpstream": "El servicio de IA está algo ocupado ahora. Esta pregunta no se descontó; vuelve a enviarla en un momento.",
  "privacyLabel": "Política de privacidad",
- "disclaimer": "Las lecturas son orientativas; las grandes decisiones son tuyas.",
+ "disclaimer": "Guía de reflexión puntual escrita por IA, solo para introspección y entretenimiento: no predice ni garantiza el futuro ni sustituye asesoría médica, legal o financiera.",
  "promoBadge": "🔮 Guía IA de Vida · Recomendado",
  "promoTitles": {
   "love": "Amor — profundiza con la Guía IA de Vida",

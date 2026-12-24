@@ -175,3 +175,17 @@ html body:has(#kphFloat) .mpf-ubtn--ticket,
 html body:has(#kphFloat) .ktl-badge--inline,
 html body:has(#kphFloat) .ktl-badge { display: none !important; }
 /* WAVE14-PET-FLOAT-VERTICAL-20261224 END ==== */
+
+
+/* ==== WAVE15.4 #74622 — 게임 결과·승패 모달 / 구독 카드(.kp-spot) 위에서 캡슐 숨김 ====
+   · 결과 모달(.result.result--modal) 이 열리면 「냥 -2,000만 냥 / 잔고」 텍스트를 캡슐이 덮지 않는다 (겹침 0px²)
+   · .kp-spot 우상단 30% 할인 배지(.kp-spot__disc) 위에서도 숨김 — JS data-kphf-modal/avoid + :has 이중 안전장치 */
+html body #kphFloat[data-kphf-modal="1"],
+html body #kphFloat[data-kphf-avoid="1"],
+html body #kphFloat[data-kphf-modal="1"] .kphf-cap,
+html body #kphFloat[data-kphf-avoid="1"] .kphf-cap { display: none !important; }
+html body:has(.result.result--modal) #kphFloat.kphf,
+html body:has(.roommodal-back) #kphFloat.kphf,
+html body:has(.kp-spot-ov) #kphFloat.kphf,
+html body:has(.result.result--modal) #kphFloat .kphf-cap,
+html body:has(.roommodal-back) #kphFloat .kphf-cap { display: none !important; }

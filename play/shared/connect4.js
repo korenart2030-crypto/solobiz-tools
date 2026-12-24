@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-25 RB-P3-02 — AI 응수 setTimeout 가드: 세션 토큰 + 나가기(onCleanup) 시 전 타이머 해제 (유령 응수 0) */
+  var __kpSess = 0;
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var STAGES = [
@@ -119,6 +121,10 @@
     titleKey: 'g_connect4',
     stages: STAGES,
     render: function (root, ctx) {
+      /* 2026-12-25 RB-P3-02 — 이 판의 세션 토큰. onCleanup 이 타이머 전부 해제 + 세션 무효화 */
+      var __sess = ++__kpSess, __alive = true, __tids = [];
+      function __t(fn, ms) { var id = setTimeout(function () { if (!__alive || __sess !== __kpSess) return; fn(); }, ms); __tids.push(id); return id; }
+      if (ctx.onCleanup) ctx.onCleanup(function () { __alive = false; for (var i = 0; i < __tids.length; i++) clearTimeout(__tids[i]); __tids.length = 0; });
       var D = ctx.duel || null;
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('connect4'));
       var sIdx = big ? 15 : ctx.stage;
@@ -185,7 +191,7 @@
         if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
         if (winBoard(st.g, 1)) vc('me', 'oneaway', '', { ms: 1250 });
         turn = 2; busy = true; status.textContent = KP.t('aiThinking');
-        setTimeout(aiTurn, 260);
+        __t(aiTurn, 260);
       }
       function aiTurn() {
         if (over) return;

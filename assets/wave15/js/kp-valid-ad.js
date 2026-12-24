@@ -426,12 +426,13 @@
     var ctx = (KIND === 'fortune' || KIND === 'tarot') ? 'life' : 'life';
     var slots = document.querySelectorAll('.mz-adslot');
     for (var i = 0; i < slots.length; i++) {
-      if (slots[i].closest && slots[i].closest('.kp-adbox')) continue;
+      if (slots[i].closest && (slots[i].closest('.kp-adbox') || slots[i].closest('#gameview'))) continue;   /* G28 게임뷰 안 제휴 박스 금지 */
       watchSlot(slots[i], ctx, 'mz' + i);
     }
     var as = document.querySelectorAll('.ad-slot');
     for (var j = 0; j < as.length; j++) {
-      if (as[j].closest && as[j].closest('.kp-adbox')) continue;
+      /* G28 게임뷰(.kp-adbox 386×164 대국판 가림 98,905px²) — 게임뷰 안 .ad-slot 에는 폴백 박스를 절대 끼워 넣지 않는다. 결과 모달 아래 노출은 play.css 가 담당 */
+      if (as[j].closest && (as[j].closest('.kp-adbox') || as[j].closest('#gameview'))) continue;
       watchSlot(as[j], ctx, 'as' + j);
     }
   }

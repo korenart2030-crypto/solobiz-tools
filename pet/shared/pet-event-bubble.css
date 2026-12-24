@@ -134,8 +134,8 @@
 /* ══════════ #71743 — 첫 접속 재롱 → 상단 동그라미 비행 안착 (세션당 1회) ══════════ */
 .kpb-intro {
   position: fixed; inset: 0; z-index: 100550;
-  display: flex; align-items: flex-start; justify-content: center;
-  padding: 11vh 16px 0; box-sizing: border-box;
+  display: flex; align-items: flex-end; justify-content: center;   /* Wave 15.4 (play fr spot) — 하단 도킹 */
+  padding: 0 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
   background: radial-gradient(circle at 50% 26%, rgba(16, 54, 139, .10), rgba(15, 23, 42, .24) 72%);
   animation: kpbIntroFade .24s ease-out;
   cursor: pointer;

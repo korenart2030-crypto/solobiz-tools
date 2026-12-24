@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-25 RB-P3-02 — AI 응수 setTimeout 가드: 세션 토큰 + 나가기(onCleanup) 시 전 타이머 해제 (유령 응수 0) */
+  var __kpSess = 0;
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   var STAGES = [
@@ -118,6 +120,10 @@
     titleKey: 'g_othello',
     stages: STAGES,
     render: function (root, ctx) {
+      /* 2026-12-25 RB-P3-02 — 이 판의 세션 토큰. onCleanup 이 타이머 전부 해제 + 세션 무효화 */
+      var __sess = ++__kpSess, __alive = true, __tids = [];
+      function __t(fn, ms) { var id = setTimeout(function () { if (!__alive || __sess !== __kpSess) return; fn(); }, ms); __tids.push(id); return id; }
+      if (ctx.onCleanup) ctx.onCleanup(function () { __alive = false; for (var i = 0; i < __tids.length; i++) clearTimeout(__tids[i]); __tids.length = 0; });
       var D = ctx.duel || null;
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('othello'));
       var sIdx = big ? 15 : ctx.stage, cfg = STAGES[sIdx], b = cfg.b;
@@ -196,10 +202,10 @@
         if (!nm.length) {
           var om = legal(st, 3 - next);
           if (!om.length) { finish(); return; }
-          if (next === 2) { ctx.toast(KP.t('oth_pass')); vc('opp', 'pass', '', { ms: 1200 }); afterMove(1); setTimeout(paint, 30); return; }
-          ctx.toast(KP.t('oth_pass')); vc('me', 'pass', '', { ms: 1200 }); busy = true; paint(); setTimeout(function () { aiTurn(); }, 400); return;
+          if (next === 2) { ctx.toast(KP.t('oth_pass')); vc('opp', 'pass', '', { ms: 1200 }); afterMove(1); __t(paint, 30); return; }
+          ctx.toast(KP.t('oth_pass')); vc('me', 'pass', '', { ms: 1200 }); busy = true; paint(); __t(function () { aiTurn(); }, 400); return;
         }
-        if (next === 2) { busy = true; paint(); setTimeout(aiTurn, 320); }
+        if (next === 2) { busy = true; paint(); __t(aiTurn, 320); }
         else { busy = false; paint(); }
       }
       function aiTurn() {

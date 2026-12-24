@@ -36,7 +36,6 @@
         return !(c && c.free);
       }
     } catch (e) {}
-    try { if (lsGet('korenart_unlock_v1') === '1') return true; } catch (e) {}
     return false;
   }
   /* ::KP_INSTALL_REWARD_20261223:: 24h 광고 없음 체험 — 제휴 사주 카드 숨김 */

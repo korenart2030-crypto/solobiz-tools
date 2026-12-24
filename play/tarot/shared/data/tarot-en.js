@@ -62,7 +62,7 @@
       n: 'Strength', ku: 'Courage · Patience · Mastery', kr: 'Lost confidence · Impatience · Outbursts',
       u: 'You win today by soothing, not by force. Hold on gently and things end up on your side.',
       r: 'Confidence cracks and you give up easily — or you cannot hold your temper. Take a breath.',
-      tu: ['Do not rush; do one thing at a time. The one who lasts to the end wins.', 'Small savings pile up into real money. Holding out is wealth today.', 'Covering the other person’s weak spots deepens the bond.', 'Stamina and immunity rise today. Regular exercise pays off.', 'Difficult negotiations and complaints yield to persistence. Master your anger and win.'],
+      tu: ['Do not rush; do one thing at a time. The one who lasts to the end wins.', 'Small savings pile up into real savings. Holding out is wealth today.', 'Covering the other person’s weak spots deepens the bond.', 'Stamina and immunity rise today. Regular exercise pays off.', 'Difficult negotiations and complaints yield to persistence. Master your anger and win.'],
       tr: ['Energy drains and you tire easily and snap. Cut your tasks and rest today.', 'Spending big at once because it is hard makes it harder. Hold out one month.', 'Swallowed complaints will wound if they erupt. Talk it out, but not at night.', 'Immunity is low — avoid cold winds and overwork, sleep more.', 'Overambitious goals exhaust you. Extend the deadline.']
     },
     hermit: {

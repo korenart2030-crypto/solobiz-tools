@@ -62,7 +62,7 @@
       n: 'La Fuerza', ku: 'Coraje · Paciencia · Maestría', kr: 'Confianza perdida · Impaciencia · Arrebatos',
       u: 'Hoy ganas calmando, no forzando. Sostén con suavidad y las cosas terminan de tu lado.',
       r: 'La confianza se agrieta y abandonas fácil, o no controlas el genio. Respira.',
-      tu: ['No corras; una cosa a la vez. Quien aguanta hasta el final gana.', 'Los ahorros pequeños se juntan en dinero real. Aguantar es riqueza hoy.', 'Cubrir los puntos débiles del otro profundiza el vínculo.', 'La resistencia y la inmunidad suben hoy. El ejercicio regular da fruto.', 'Las negociaciones y quejas difíciles ceden ante la constancia. Domina tu enfado y ganas.'],
+      tu: ['No corras; una cosa a la vez. Quien aguanta hasta el final gana.', 'Los ahorros pequeños se juntan en dinero de verdad. Aguantar es riqueza hoy.', 'Cubrir los puntos débiles del otro profundiza el vínculo.', 'La resistencia y la inmunidad suben hoy. El ejercicio regular da fruto.', 'Las negociaciones y quejas difíciles ceden ante la constancia. Domina tu enfado y ganas.'],
       tr: ['La energía baja: te cansas rápido y saltas. Recorta las tareas y descansa hoy.', 'Gastar mucho de golpe porque está duro lo pone más duro. Aguanta un mes.', 'Las quejas tragadas hieren si estallan. Habla de ello, pero no de noche.', 'La inmunidad está baja: evita el frío y el exceso de trabajo; duerme más.', 'Las metas demasiado ambiciosas te agotan. Alarga el plazo.']
     },
     hermit: {

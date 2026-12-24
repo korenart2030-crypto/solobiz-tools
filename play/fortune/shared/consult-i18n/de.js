@@ -11,7 +11,7 @@ window.CONSULT_I18N = {
  "heroTitle": "🔮 KI-Lebensberatung",
  "heroSub": "Eine KI-Lebensberatung auf Basis traditioneller Astrologie-, Tarot- und Numerologie-Formeln und eines großen Deutungsdatensatzes. Sie wird nicht müde und hetzt nicht — sie deutet Geburtshoroskop, Häuser und Transite und die Themen Ihres Alltags Schritt für Schritt.",
  "honest": "Die Antwort kommt von einer KI, nicht von einem Menschen — gründlich berechnet mit traditionellen Formeln und Daten.",
- "engineLine": "Global geprüfte aktuelle KI-Engine (OpenAI API) + spezielles Analyse-System für Horoskop & Tarot — anders als ein allgemeiner Chat-Assistent: automatische Horoskop- und Transitberechnung, 72 Stunden fortlaufende Beratung und eine werbefreie A4-/PDF-Aufzeichnung für immer.",
+ "engineLine": "Weltweit erprobte aktuelle KI-Engine (OpenAI API) + spezielles Analyse-System für Horoskop & Tarot — anders als ein allgemeiner Chat-Assistent: automatische Horoskop- und Transitberechnung, 72 Stunden fortlaufende Beratung und eine werbefreie A4-/PDF-Aufzeichnung für immer.",
  "enginePowered": "powered by OpenAI API",
  "tableTitle": "Das erhalten Sie",
  "rows": [
@@ -40,7 +40,7 @@ window.CONSULT_I18N = {
  "compareValue": "Übliche Telefonberatung (20 Min.) ca. 40 € → 2,99 € (ca. 92 % günstiger)",
  "compareNote": "Referenzwert auf Basis öffentlich veröffentlichter Durchschnittspreise vor Ort (je nach Anbieter, Person und Dauer unterschiedlich)",
  "cheapLine": "Deutlich günstiger als eine echte menschliche Beratung!",
- "phoneLine": "Eine telefonische Beratung ist ebenfalls möglich, kann aber deutlich mehr kosten.",
+ "phoneLine": "",
  "strengths": [
   "Traditionelle Astrologie-, Tarot- und Numerologie-Quellen",
   "Quervergleich mit einem großen Datenbestand",
@@ -118,9 +118,9 @@ window.CONSULT_I18N = {
  "errLong": "Die Frage ist zu lang. Bitte kürzen Sie sie etwas und senden Sie sie noch einmal.",
  "errQuota": "Sie haben alle Fragen dieser Beratung verbraucht. Bitte starten Sie eine neue Beratung.",
  "errExpired": "Der 72-Stunden-Zeitraum ist abgelaufen. Bitte starten Sie eine neue Beratung.",
- "errUpstream": "Der AI-Dienst ist gerade ausgelastet. Diese Frage wurde nicht angerechnet — bitte senden Sie sie gleich noch einmal.",
+ "errUpstream": "Der KI-Dienst ist gerade ausgelastet. Diese Frage wurde nicht angerechnet — bitte senden Sie sie gleich noch einmal.",
  "privacyLabel": "Datenschutzerklärung",
- "disclaimer": "Deutungen sind Orientierung; große Entscheidungen treffen Sie selbst.",
+ "disclaimer": "Ein einmaliger KI-Bericht zur Selbstreflexion und Unterhaltung – ohne Vorhersage oder Garantie und kein Ersatz für medizinische, rechtliche oder finanzielle Beratung.",
  "promoBadge": "🔮 KI-Lebensberatung · Empfohlen",
  "promoTitles": {
   "love": "Liebe — tiefer mit der KI-Lebensberatung",

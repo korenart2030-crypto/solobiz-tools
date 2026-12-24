@@ -14,7 +14,7 @@
        korenart_member_v1                   마지막 member 캐시(JSON)
        korenart_ref_v1                      ?ref= 추천 코드(2시간)
        korenart_member_prefill_coupon_v1    ?coupon= 쿠폰 코드
-     **korenart_unlock_v1 (관리자 구매 코드 잠금)은 절대 건드리지 않는다.**
+     **korenart_buycode (구 관리자 구매 코드 키) (관리자 구매 코드 잠금)은 절대 건드리지 않는다.**
    · 매직 토큰·쿠폰 코드는 URL 파라미터로만 받고 처리 후 history.replaceState로 URL에서 지운다.
    ============================================================ */
 (function () {
@@ -271,10 +271,10 @@
       zh: "完成電子郵件註冊或登入後，就能立即複製專屬您的推薦連結！（邀請的您也免費 1 本・朋友也免費 1 本）"
     },
     keep_credits_hint: {
-      ko: "쿠키에만 담아 두면 기기를 바꾸거나 브라우저를 정리할 때 열람권이 사라질 수 있어요. 이메일 한 줄이면 내 열람권과 혜택을 평생 안전하게 보관하고, 어디서든 이어서 쓸 수 있습니다.",
-      en: "Saved only in this browser's cookies, your passes can disappear when you switch devices or tidy up your browser. Add one line of email and your passes and perks stay safe for good — ready to pick up again anywhere.",
-      ja: "クッキーだけでは、機種変更やブラウザの整理で閲覧券が消えてしまうことがあります。メールアドレスを1行入れておけば、閲覧券と特典を一生ものとして安全に保管でき、どの端末からでも続きを使えます。",
-      zh: "只存在瀏覽器 Cookie 裡，換手機或清理瀏覽器時，閱覽券可能就會不見。只要留一行 Email，就能把閱覽券和優惠永久妥善保存，到哪裡都能接著用。"
+      ko: "이 브라우저에만 저장해 두면 기기를 바꾸거나 브라우저를 정리할 때 열람권이 사라질 수 있어요. 이메일 한 줄이면 내 열람권과 혜택을 평생 안전하게 보관하고, 어디서든 이어서 쓸 수 있습니다.",
+      en: "Saved only in this browser, your passes can disappear when you switch devices or tidy up your browser. Add one line of email and your passes and perks stay safe for good — ready to pick up again anywhere.",
+      ja: "このブラウザだけに保存していると、機種変更やブラウザの整理で閲覧券が消えてしまうことがあります。メールアドレスを1行入れておけば、閲覧券と特典を一生ものとして安全に保管でき、どの端末からでも続きを使えます。",
+      zh: "只存在這個瀏覽器裡，換手機或清理瀏覽器時，閱覽券可能就會不見。只要留一行 Email，就能把閱覽券和優惠永久妥善保存，到哪裡都能接著用。"
     },
     keep_credits_btn: {
       ko: "이메일 한 줄로 평생 보관하고 +1장 받기",
@@ -472,7 +472,7 @@
   };
   /* 2026-12-23 UX 감사 ①-2 — de·fr·es 회원 페이지·모달·오류 문구 (X 표에 없는 언어는 이 표에서 채운다) */
   (function () {
-    var X7 = {"de": {"signup_now": "🎁 Jetzt 1 Buch gratis sichern", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "Meinen Einladungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "📩 E-Mail eintragen — sofort 1 Buch gratis", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "✅ Registrierung abgeschlossen! 1 Gratis-Buch-Pass ist sofort für Sie reserviert", "keep_credits_hint": "Nur im Browser-Cookie gespeichert, können Ihre Pässe beim Gerätewechsel oder Aufräumen des Browsers verloren gehen. Mit einer Zeile E-Mail bleiben Pässe und Vorteile dauerhaft sicher — auf jedem Gerät weiter nutzbar.", "keep_credits_btn": "Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "🎟️ Gratis-Buch-Pässe (beliebiger Titel): {N}", "gate_steps": "① E-Mail in 1 Sekunde registrieren → Einladungslink sofort verfügbar → ② Mit Kopieren · Messenger · SMS senden → ③ Freund erhält 1 Buch + Sie erhalten 1 Buch gratis!", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "🔗 Mein Einladungslink — meldet sich Ihr Freund über diesen Link an, erhält er 1 Buch + Sie erhalten 1 Buch!", "gate_sms": "SMS", "gate_share_label": "💌 Mein Einladungslink — mit einem Klick kopieren oder direkt teilen (Freund erhält 1 Buch + Sie erhalten 1 Buch!)", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Tippen Sie auf den Magic Link in der E-Mail, um Ihren Einladungslink und Ihre Gratis-Pässe sofort zu sehen.", "magic_login_ok": "✅ Sie sind angemeldet — Empfehlungscode, Gratis-Pässe und freigeschaltete Bücher wurden geladen.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "🎁 Recevoir 1 livre gratuit tout de suite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "Copier mon lien d’invitation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "📩 Saisissez votre e-mail — 1 livre gratuit tout de suite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "✅ Inscription terminée ! 1 crédit livre gratuit est à vous tout de suite", "keep_credits_hint": "Enregistrés uniquement dans le cookie du navigateur, vos crédits peuvent disparaître si vous changez d’appareil ou nettoyez votre navigateur. Avec une ligne d’e-mail, vos crédits et avantages restent en sécurité pour toujours — utilisables partout.", "keep_credits_btn": "Conserver pour toujours avec un e-mail (+1 crédit)", "nav_credit": "🎟️ Crédits livres gratuits (titre au choix) : {N}", "gate_steps": "① Inscription e-mail en 1 seconde → lien d’invitation émis immédiatement → ② Envoyez-le avec les boutons copier · messagerie · SMS → ③ Votre ami reçoit 1 livre + vous recevez 1 livre gratuit !", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "🔗 Mon lien d’invitation — si votre ami s’inscrit avec ce lien, il reçoit 1 livre + vous recevez 1 livre !", "gate_sms": "SMS", "gate_share_label": "💌 Mon lien d’invitation — copiez en un clic ou partagez (votre ami reçoit 1 livre + vous recevez 1 livre !)", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Touchez le lien magique dans l’e-mail pour voir tout de suite votre lien d’invitation et vos crédits gratuits.", "magic_login_ok": "✅ Vous êtes connecté — votre code de parrainage, vos crédits gratuits et vos livres débloqués sont chargés.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "🎁 Recibir 1 libro gratis ahora mismo", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "Copiar mi enlace de invitación", "open_book": "📖 Abrir el libro", "email_signup_instead": "📩 Escribe tu correo — 1 libro gratis al instante", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "✅ ¡Registro completado! 1 pase de libro gratis es tuyo ahora mismo", "keep_credits_hint": "Guardados solo en la cookie del navegador, tus pases pueden perderse si cambias de dispositivo o limpias el navegador. Con una línea de correo, tus pases y ventajas quedan a salvo para siempre, disponibles en cualquier lugar.", "keep_credits_btn": "Conservar para siempre con un correo (+1 pase)", "nav_credit": "🎟️ Pases de libro gratis (cualquier título): {N}", "gate_steps": "① Registro con correo en 1 segundo → enlace de invitación al instante → ② Envíalo con los botones copiar · mensajería · SMS → ③ ¡Tu amigo recibe 1 libro + tú recibes 1 libro gratis!", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "🔗 Mi enlace de invitación — si tu amigo se registra con este enlace, recibe 1 libro + tú recibes 1 libro", "gate_sms": "SMS", "gate_share_label": "💌 Mi enlace de invitación — copia con un clic o comparte (¡tu amigo recibe 1 libro + tú recibes 1 libro!)", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Pulsa el enlace mágico del correo para ver al instante tu enlace de invitación y tus pases gratis.", "magic_login_ok": "✅ Sesión iniciada — tu código de referido, tus pases gratis y tus libros desbloqueados ya están cargados.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
+    var X7 = {"de": {"signup_now": "🎁 Jetzt 1 Buch gratis sichern", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "Meinen Einladungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "📩 E-Mail eintragen — sofort 1 Buch gratis", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "✅ Registrierung abgeschlossen! 1 Gratis-Buch-Pass ist sofort für Sie reserviert", "keep_credits_hint": "Nur in diesem Browser gespeichert, können Ihre Pässe beim Gerätewechsel oder Aufräumen des Browsers verloren gehen. Mit einer Zeile E-Mail bleiben Pässe und Vorteile dauerhaft sicher — auf jedem Gerät weiter nutzbar.", "keep_credits_btn": "Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "🎟️ Gratis-Buch-Pässe (beliebiger Titel): {N}", "gate_steps": "① E-Mail in 1 Sekunde registrieren → Einladungslink sofort verfügbar → ② Mit Kopieren · Messenger · SMS senden → ③ Freund erhält 1 Buch + Sie erhalten 1 Buch gratis!", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "🔗 Mein Einladungslink — meldet sich Ihr Freund über diesen Link an, erhält er 1 Buch + Sie erhalten 1 Buch!", "gate_sms": "SMS", "gate_share_label": "💌 Mein Einladungslink — mit einem Klick kopieren oder direkt teilen (Freund erhält 1 Buch + Sie erhalten 1 Buch!)", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Tippen Sie auf den Magic Link in der E-Mail, um Ihren Einladungslink und Ihre Gratis-Pässe sofort zu sehen.", "magic_login_ok": "✅ Sie sind angemeldet — Empfehlungscode, Gratis-Pässe und freigeschaltete Bücher wurden geladen.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "🎁 Recevoir 1 livre gratuit tout de suite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "Copier mon lien d’invitation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "📩 Saisissez votre e-mail — 1 livre gratuit tout de suite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "✅ Inscription terminée ! 1 crédit livre gratuit est à vous tout de suite", "keep_credits_hint": "Enregistrés uniquement dans ce navigateur, vos crédits peuvent disparaître si vous changez d’appareil ou nettoyez votre navigateur. Avec une ligne d’e-mail, vos crédits et avantages restent en sécurité pour toujours — utilisables partout.", "keep_credits_btn": "Conserver pour toujours avec un e-mail (+1 crédit)", "nav_credit": "🎟️ Crédits livres gratuits (titre au choix) : {N}", "gate_steps": "① Inscription e-mail en 1 seconde → lien d’invitation émis immédiatement → ② Envoyez-le avec les boutons copier · messagerie · SMS → ③ Votre ami reçoit 1 livre + vous recevez 1 livre gratuit !", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "🔗 Mon lien d’invitation — si votre ami s’inscrit avec ce lien, il reçoit 1 livre + vous recevez 1 livre !", "gate_sms": "SMS", "gate_share_label": "💌 Mon lien d’invitation — copiez en un clic ou partagez (votre ami reçoit 1 livre + vous recevez 1 livre !)", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Touchez le lien magique dans l’e-mail pour voir tout de suite votre lien d’invitation et vos crédits gratuits.", "magic_login_ok": "✅ Vous êtes connecté — votre code de parrainage, vos crédits gratuits et vos livres débloqués sont chargés.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "🎁 Recibir 1 libro gratis ahora mismo", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "Copiar mi enlace de invitación", "open_book": "📖 Abrir el libro", "email_signup_instead": "📩 Escribe tu correo — 1 libro gratis al instante", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "✅ ¡Registro completado! 1 pase de libro gratis es tuyo ahora mismo", "keep_credits_hint": "Guardados solo en este navegador, tus pases pueden perderse si cambias de dispositivo o limpias el navegador. Con una línea de correo, tus pases y ventajas quedan a salvo para siempre, disponibles en cualquier lugar.", "keep_credits_btn": "Conservar para siempre con un correo (+1 pase)", "nav_credit": "🎟️ Pases de libro gratis (cualquier título): {N}", "gate_steps": "① Registro con correo en 1 segundo → enlace de invitación al instante → ② Envíalo con los botones copiar · mensajería · SMS → ③ ¡Tu amigo recibe 1 libro + tú recibes 1 libro gratis!", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "🔗 Mi enlace de invitación — si tu amigo se registra con este enlace, recibe 1 libro + tú recibes 1 libro", "gate_sms": "SMS", "gate_share_label": "💌 Mi enlace de invitación — copia con un clic o comparte (¡tu amigo recibe 1 libro + tú recibes 1 libro!)", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Pulsa el enlace mágico del correo para ver al instante tu enlace de invitación y tus pases gratis.", "magic_login_ok": "✅ Sesión iniciada — tu código de referido, tus pases gratis y tus libros desbloqueados ya están cargados.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
     Object.keys(X7).forEach(function (lg) {
       Object.keys(X7[lg]).forEach(function (k) { if (X[k]) X[k][lg] = X7[lg][k]; else X[k] = { ko: X7[lg][k] }; });
     });
@@ -725,6 +725,7 @@
   function setSession(token, member) {
     if (token) { state.token = token; lsSet(K.token, token); rememberTokenCookie(token); }
     if (member) { state.member = member; lsSet(K.member, JSON.stringify(member)); }
+    try { vaultSyncMember(member); } catch (eV) {}
     emitMember();
     /* KPB_PIN6 — 세션 저장 직후 */
     try { if (window.KorenartPin6 && typeof window.KorenartPin6.onSession === "function") window.KorenartPin6.onSession(token, member); } catch (eKP6) {}
@@ -877,6 +878,131 @@
 
   /* ------------------------------------------------ toast / copy / share */
   var toastTimer = null;
+  /* ══════════ WAVE15.5 (#75497) — 열람권 해금·단권 소장 즉시「내 보관함」자동 보관 + 2중 안내 ══════════
+     · 기기 즉시 localStorage kn_vault_items_v1_<lang> 에 unlock_method: 'ticket' | 'owned' 로 저장
+     · 로그인 상태면 D1 /api/vault/items 에도 best-effort 동기화
+     · 안내는 사이트 토스트(km-toast) + 반려친구(강아지) 말풍선(korenPetBubble.say) 둘 다 — 7개국 현지어
+     · 페이지 이동이 끼면 sessionStorage pending 으로 넘겨 다음 페이지에서 1회 표시 */
+  var VAULT_K = 'kn_vault_items_v1_';
+  var VAULT_HID = 'kn_vault_hidden_v1_';
+  var VAULT_PEND = 'kn_vault_notify_v1';
+  var VAULT_NOTICE = {
+    ko: '내 보관함에 자동 저장됐어요! 언제든 다시 열어 보실 수 있어요',
+    en: 'Saved to My Vault automatically! You can reopen it anytime',
+    ja: 'マイ保管庫に自動保存しました！いつでもまた開けます',
+    zh: '已自動存入我的保管庫！隨時都能再次打開',
+    de: 'Automatisch in Ihrem Tresor gespeichert! Jederzeit wieder abrufbar',
+    fr: 'Enregistré automatiquement dans Mon coffre ! Rouvrez-le quand vous voulez',
+    es: '¡Guardado automáticamente en Mi baúl! Puede volver a abrirlo cuando quiera'
+  };
+  function vaultKindOf(slug, title) {
+    return (/comic|webtoon|manhwa|manga/i.test(String(slug || '')) || /웹툰|webtoon|ウェブトゥーン|條漫|bande dessinée|webcómic|cómic/i.test(String(title || ''))) ? 'webtoon' : 'book';
+  }
+  function vaultReadLocal(lang) { try { var o = JSON.parse(localStorage.getItem(VAULT_K + lang) || '[]'); return Array.isArray(o) ? o : []; } catch (e) { return []; } }
+  function vaultWriteLocal(lang, arr) { try { localStorage.setItem(VAULT_K + lang, JSON.stringify(arr || [])); } catch (e) {} }
+  function vaultUnhide(lang, slug) {
+    try {
+      var h = JSON.parse(localStorage.getItem(VAULT_HID + lang) || '[]');
+      if (Array.isArray(h) && h.indexOf(slug) >= 0) { h = h.filter(function (x) { return x !== slug; }); localStorage.setItem(VAULT_HID + lang, JSON.stringify(h)); }
+    } catch (e) {}
+  }
+  function vaultMetaFromPage(slug) {
+    try {
+      var h1 = document.querySelector('.pdone__body h1, main h1, h1');
+      var title = h1 ? String(h1.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200) : '';
+      var img = document.querySelector('.pdone__media img, img.cv');
+      var cover = img ? (img.getAttribute('src') || '') : '';
+      if (cover && cover.charAt(0) === '/') cover = 'https://korenart.kr' + cover;
+      var pi = pathInfo();
+      var rslug = (pi.type === 'reader' && pi.slug) ? pi.slug : slug;
+      return { title: title, cover_url: cover, reader_url: 'https://korenart.kr/read/' + rslug + '/', store_url: '' };
+    } catch (e) { return null; }
+  }
+  function vaultAutoSave(slug, method, meta) {
+    try {
+      slug = String(slug || '').trim(); if (!slug) return null;
+      method = (method === 'owned') ? 'owned' : 'ticket';
+      var lang = (meta && meta.lang) ? String(meta.lang).toLowerCase().slice(0, 2) : '';
+      if (!lang || ['ko','en','ja','zh','de','fr','es'].indexOf(lang) < 0) lang = currentLang() || 'ko';
+      var arr = vaultReadLocal(lang);
+      var idx = -1;
+      for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].slug === slug) { idx = i; break; }
+      var title = (meta && meta.title) || (idx >= 0 ? arr[idx].title : '') || slug;
+      var item = {
+        id: idx >= 0 ? (Number(arr[idx].id) || 0) : 0,
+        kind: vaultKindOf(slug, title), slug: slug, lang: lang, title: title,
+        href: (meta && (meta.store_url || meta.href)) || (idx >= 0 ? arr[idx].href : '') || ('https://korenart.kr/store/p/' + lang + '/' + slug + '.html'),
+        read: (meta && meta.reader_url) || (idx >= 0 ? arr[idx].read : '') || ('https://korenart.kr/read/' + slug + '/'),
+        play: '', cover: (meta && meta.cover_url) || (idx >= 0 ? arr[idx].cover : '') || '',
+        ico: '', created_at: idx >= 0 ? (arr[idx].created_at || '') : new Date().toISOString(),
+        unlock_method: method
+      };
+      var fresh = false;
+      if (idx >= 0) {
+        var prev = arr[idx].unlock_method || 'wish';
+        fresh = (prev !== method);
+        arr[idx] = item;
+      } else {
+        arr.unshift(item); fresh = true;
+      }
+      vaultWriteLocal(lang, arr);
+      vaultUnhide(lang, slug);
+      var tok = ''; try { tok = lsGet(K.token) || ''; } catch (e0) {}
+      if (tok) {
+        try {
+          var vb = String(apiBase() || '').replace(/\/member\/?$/, '') + '/vault/items';
+          fetch(vb, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer ' + tok },
+            body: JSON.stringify({ token: tok, kind: item.kind, slug: slug, lang: lang, title: item.title, href: item.href, read: item.read, play: '', cover: item.cover, ico: '' }) })
+            .then(function (r) { return r.json().catch(function () { return null; }); })
+            .then(function (j) { if (j && j.ok && j.item && j.item.id) { var a2 = vaultReadLocal(lang); for (var x = 0; x < a2.length; x++) if (a2[x].slug === slug) { a2[x].id = j.item.id; vaultWriteLocal(lang, a2); break; } } })
+            .catch(function () {});
+        } catch (eF) {}
+      }
+      return { added: fresh, item: item };
+    } catch (e) { return null; }
+  }
+  function vaultQueueNotice() {
+    try { sessionStorage.setItem(VAULT_PEND, JSON.stringify({ at: Date.now(), lang: currentLang() || 'ko' })); } catch (e) {}
+  }
+  function vaultBubble(msg) {
+    try {
+      if (window.korenPetBubble && typeof window.korenPetBubble.say === 'function') { window.korenPetBubble.say('book_unlock', msg); return true; }
+      var s = document.getElementById('kpb-js');
+      if (!s) {
+        if (!document.getElementById('kpb-css')) { var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = '/pet/shared/pet-event-bubble.css?v=20261224w13'; (document.head || document.documentElement).appendChild(l); }
+        s = document.createElement('script'); s.id = 'kpb-js'; s.src = '/pet/shared/pet-event-bubble.js?v=20261225w5'; s.defer = true;
+        s.addEventListener('load', function () { try { if (window.korenPetBubble && typeof window.korenPetBubble.say === 'function') window.korenPetBubble.say('book_unlock', msg); } catch (e2) {} });
+        (document.head || document.documentElement).appendChild(s);
+      }
+    } catch (e) {}
+    return false;
+  }
+  function vaultFlushNotice() {
+    try {
+      var raw = sessionStorage.getItem(VAULT_PEND); if (!raw) return;
+      sessionStorage.removeItem(VAULT_PEND);
+      var o = JSON.parse(raw);
+      if (!o || !o.at || (Date.now() - Number(o.at)) > 30000) return;
+      var lang = o.lang || currentLang() || 'ko';
+      var msg = VAULT_NOTICE[lang] || VAULT_NOTICE.ko;
+      try { toast(msg, 4200); } catch (e1) {}
+      vaultBubble(msg);
+    } catch (e) {}
+  }
+  function vaultNotifyNow() { vaultQueueNotice(); try { setTimeout(vaultFlushNotice, 900); } catch (e) {} }
+  function vaultSyncMember(member) {
+    if (!member || typeof member !== 'object') return;
+    var details = {};
+    var ud = member.unlocked_details || [];
+    for (var i = 0; i < ud.length; i++) if (ud[i] && ud[i].slug) details[ud[i].slug] = ud[i];
+    var fresh = 0;
+    var own = member.owned_slugs || [];
+    for (var j = 0; j < own.length; j++) { var r1 = vaultAutoSave(own[j], 'owned', details[own[j]] || null); if (r1 && r1.added) fresh++; }
+    var unl = member.unlocked_slugs || [];
+    for (var k = 0; k < unl.length; k++) { var r2 = vaultAutoSave(unl[k], 'ticket', details[unl[k]] || null); if (r2 && r2.added) fresh++; }
+    if (fresh > 0) vaultNotifyNow();
+  }
+
   function toast(msg, ms) {
     if (!msg) return;
     var el = document.getElementById("km-toast");
@@ -994,13 +1120,13 @@
   /* 2026-12-23 P0-2 — 추천 어뷰징(본인 추천·같은 기기·네트워크 IP) 안내 7개국.
      차가운 거절 대신 친절하게 이유를 보여 준다: 공정한 운영을 위해 본인 추천 및 같은 기기·네트워크(IP)에서는 중복 보상이 제한됩니다 (1인 1회 지급). */
   var REF_ABUSE_NOTE = {
-    ko: "본인 추천 및 같은 기기·IP 중복 계정은 제외돼요. 피클 링크가 아닌 이 스토어 전용 초대 링크만 인정돼요.",
-    en: "Self-referrals and duplicate accounts on the same device or IP are excluded. Only this store’s own invitation link counts.",
-    ja: "ご本人による紹介や同じ端末・IPでの重複アカウントは対象外です。このストア専用の招待リンクのみ有効です。",
-    zh: "本人推薦或同一裝置／IP 的重複帳號不予計入。僅限本商店專用的邀請連結。",
-    de: "Selbstempfehlungen und mehrere Konten auf demselben Gerät oder derselben IP sind ausgeschlossen. Nur der store-eigene Einladungslink zählt.",
-    fr: "Les auto-parrainages et les comptes multiples sur le même appareil ou la même IP sont exclus. Seul le lien d’invitation de cette boutique compte.",
-    es: "Las autorreferencias y las cuentas duplicadas en el mismo dispositivo o IP quedan excluidas. Solo cuenta el enlace de invitación de esta tienda."
+    ko: "정상 참여 건에 한해 지급돼요. 이 스토어의 초대 링크로 친구가 가입하면 지급돼요.",
+    en: "Rewards are granted for genuine referrals only. Only this store’s own invitation link counts.",
+    ja: "正常な招待のみが対象です。このストア専用の招待リンクのみ有効です。",
+    zh: "僅限正常邀請可獲得獎勵。僅限本商店專用的邀請連結。",
+    de: "Nur echte, gültige Empfehlungen werden vergütet. Nur der store-eigene Einladungslink zählt.",
+    fr: "Seules les invitations authentiques sont récompensées. Seul le lien d’invitation de cette boutique compte.",
+    es: "Solo se premian las invitaciones genuinas. Solo cuenta el enlace de invitación de esta tienda."
   };
   var REF_ABUSE_REASONS = { self_referral: 1, same_ip: 1, same_device: 1, duplicate_ip: 1, duplicate_device: 1 };
   function refAbuseNote(lang) {
@@ -1216,41 +1342,41 @@
 
   /* 2026-12-21 — 열람권 획득 방법 순서 역전: ① 고단가 미션(피클 / 글로벌 AI 20초 체험 → 무료 열람권 +5장) 1순위 · ② 친구 초대(+1장) 보조 */
   var AIM_TXT = {
-    ko: { badge: "① 1순위 미션 · AD", title: "AI 무료 체험 20초 → 무료 열람권 5장 받기",
-          desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 5권이 열람권으로 바로 지급됩니다.",
-          btn: "🥒 피클 AI 무료 시작하고 무료 열람권 5장 받기 →",
-          done: "✅ AI 미션 완료 — 무료 열람권 5장이 지급됐어요!",
-          aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
-    en: { badge: "① Top partner mission · AD", title: "Free 20-second partner trial → 5 free book passes",
-          desc: "Open {partner} in a new tab, stay 20 seconds and come back to this page — 5 free book passes are added automatically.",
-          btn: "✨ Open {partner} (20 s) → 5 free book passes",
-          done: "✅ Mission complete — 5 free book passes added!",
-          aux: "② Need more? — Recommend to a friend (+1 pass)" },
-    ja: { badge: "① 最優先パートナーミッション・AD", title: "パートナーを20秒チェック → 無料閲覧券5枚",
-          desc: "新しいタブで {partner} を開き、20秒たったらこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。",
-          btn: "✨ {partner} を20秒チェック → 無料閲覧券5枚",
-          done: "✅ ミッション完了 — 無料閲覧券5枚が付与されました！",
-          aux: "② もっと必要なら — 友だちに紹介してみましょう（+1枚）" },
-    zh: { badge: "① 首要任務 · AD", title: "看合作夥伴 20 秒 → 送 5 張免費閱覽券",
-          desc: "在新分頁開啟 {partner} 並停留 20 秒後回到本頁，任選 5 本書的免費閱覽券會自動發放。",
-          btn: "✨ 看 {partner} 20 秒 → 5 張閱覽券",
-          done: "✅ 任務完成 — 已贈送 5 張免費閱覽券！",
-          aux: "② 還不夠？— 推薦給朋友（+1 張）" },
-    de: { badge: "① Top-Partnermission · Werbung", title: "20 Sekunden Partner ansehen → 5 Gratis-Buch-Pässe",
-          desc: "Öffnen Sie {partner} in einem neuen Tab, bleiben Sie 20 Sekunden und kehren Sie auf diese Seite zurück — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben.",
-          btn: "✨ {partner} 20 s ansehen → 5 Gratis-Buch-Pässe",
-          done: "✅ Mission abgeschlossen — 5 Gratis-Buch-Pässe gutgeschrieben!",
-          aux: "② Mehr nötig? — Empfehlen Sie uns an einen Freund weiter (+1 Pass)" },
-    fr: { badge: "① Mission partenaire prioritaire · Publicité", title: "20 secondes chez un partenaire → 5 crédits livres gratuits",
-          desc: "Ouvrez {partner} dans un nouvel onglet, restez 20 secondes puis revenez sur cette page — 5 crédits livres gratuits pour n’importe quel titre sont ajoutés automatiquement.",
-          btn: "✨ Voir {partner} (20 s) → 5 crédits livres gratuits",
-          done: "✅ Mission terminée — 5 crédits livres gratuits ajoutés !",
-          aux: "② Besoin de plus ? — Recommandez-nous à un ami (+1 crédit)" },
-    es: { badge: "① Misión de socio prioritaria · Anuncio", title: "20 segundos con un socio → 5 pases de libro gratis",
-          desc: "Abre {partner} en una pestaña nueva, quédate 20 segundos y vuelve a esta página — se añaden automáticamente 5 pases de libro gratis para cualquier título.",
-          btn: "✨ Ver {partner} (20 s) → 5 pases de libro gratis",
-          done: "✅ Misión completada — ¡5 pases de libro gratis añadidos!",
-          aux: "② ¿Necesitas más? — Recomiéndanos a un amigo (+1 pase)" }
+    ko: { badge: "① 1순위 미션 · AD", title: "무료 회원 가입 후 돌아오면 무료 열람권 5장 받기",
+    desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 5권이 열람권으로 바로 지급됩니다. (무료 로그인 후 지급)",
+    btn: "🥒 피클 AI 무료 시작하고 무료 열람권 5장 받기 →",
+    done: "✅ AI 미션 완료 — 무료 로그인(이메일) 확인 후 무료 열람권 5장이 지급됐어요!",
+    aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
+    en: { badge: "① Top partner mission · AD", title: "Free sign-up, then come back → 5 free book passes",
+    desc: "Open {partner} in a new tab, complete your free sign-up and come back to this page — 5 free book passes are added automatically. — free sign-in (email) required",
+    btn: "✨ Sign up free with {partner} → 5 free book passes",
+    done: "✅ Mission complete — 5 free book passes added after free sign-in (email)!",
+    aux: "② Need more? — Recommend to a friend (+1 pass)" },
+    ja: { badge: "① 最優先パートナーミッション・AD", title: "無料会員登録して戻ると無料閲覧券5枚",
+    desc: "新しいタブで {partner} の無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。（無料ログイン後に付与）",
+    btn: "✨ {partner} に無料会員登録 → 無料閲覧券5枚",
+    done: "✅ ミッション完了 — 無料ログイン（メール）後に無料閲覧券5枚が付与されました！",
+    aux: "② もっと必要なら — 友だちに紹介してみましょう（+1枚）" },
+    zh: { badge: "① 首要任務 · AD", title: "免費註冊合作夥伴後回到本頁 → 送 5 張免費閱覽券",
+    desc: "在新分頁開啟 {partner} 完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。（需免費登入後發放）",
+    btn: "✨ 免費註冊 {partner} → 5 張閱覽券",
+    done: "✅ 任務完成 — 免費登入（電子郵件）後已贈送 5 張免費閱覽券！",
+    aux: "② 還不夠？— 推薦給朋友（+1 張）" },
+    de: { badge: "① Top-Partnermission · Werbung", title: "Kostenlos registrieren und zurückkehren → 5 Gratis-Buch-Pässe",
+    desc: "Öffnen Sie {partner} in einem neuen Tab, registrieren Sie sich kostenlos und kehren Sie auf diese Seite zurück — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich",
+    btn: "✨ {partner} kostenlos registrieren → 5 Gratis-Buch-Pässe",
+    done: "✅ Mission abgeschlossen — 5 Gratis-Buch-Pässe nach kostenloser Anmeldung (E-Mail) gutgeschrieben!",
+    aux: "② Mehr nötig? — Empfehlen Sie uns an einen Freund weiter (+1 Pass)" },
+    fr: { badge: "① Mission partenaire prioritaire · Publicité", title: "Inscription gratuite puis retour → 5 crédits livres gratuits",
+    desc: "Ouvrez {partner} dans un nouvel onglet, terminez l’inscription gratuite puis revenez sur cette page — 5 crédits livres gratuits pour n’importe quel titre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise",
+    btn: "✨ Inscription gratuite à {partner} → 5 crédits livres gratuits",
+    done: "✅ Mission terminée — 5 crédits livres gratuits ajoutés après connexion gratuite (e-mail) !",
+    aux: "② Besoin de plus ? — Recommandez-nous à un ami (+1 crédit)" },
+    es: { badge: "① Misión de socio prioritaria · Anuncio", title: "Registro gratis y vuelve → 5 pases de libro gratis",
+    desc: "Abre {partner} en una pestaña nueva, completa el registro gratuito y vuelve a esta página — se añaden automáticamente 5 pases de libro gratis para cualquier título. — es necesario iniciar sesión gratis (correo)",
+    btn: "✨ Registro gratis en {partner} → 5 pases de libro gratis",
+    done: "✅ Misión completada — ¡5 pases de libro gratis añadidos tras iniciar sesión gratis (correo)!",
+    aux: "② ¿Necesitas más? — Recomiéndanos a un amigo (+1 pase)" }
   };
   function aiMissionCfg(lang) {
     lang = normLang(lang);
@@ -1392,6 +1518,18 @@
     try { cur = raw ? JSON.parse(raw) : null; } catch (e) {}
     if (cur && typeof cur.remaining === "number" && cur.remaining > 0) return false;
     try { if (lsGet("korenart_pickle_claimed_v1") === "1") return false; } catch (e) {}
+    /* ::KP_REWARD_SERVER_V1:: 서버 D1 원장 우선 — pickle_bonus +5 전액 */
+    if (kpRwTok()) {
+      var l0 = normLang(lang || currentLang());
+      kpRwPost("/reward/pickle_bonus", { source: "ai_mission_member", use_now: 0 }).then(function (j) {
+        if (j && j.ok) { kpRwSetBalance(j); kpRwMarkPickleServer(); }
+        try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e2) {}
+      });
+      try { toast((AIM_TXT[l0] || AIM_TXT.ko).done, 5200); } catch (eT) {}
+      try { renderMemberPage(); mountNav(); mountProductCta(); } catch (eR0) {}
+      return true;
+    }
     try {
       if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(5, { kind: "gain", source: "ai_mission" });
       else lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 5, remaining: 5, granted: true, at: Date.now() }));
@@ -2035,11 +2173,34 @@
       } catch (e) {}
     }
     try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") window.KorenartGate.unlockLocal(readerSlugFor(slug)); } catch (e) {}
+    try { var vWC = vaultAutoSave(slug, "ticket", vaultMetaFromPage(slug)); if (vWC && vWC.added) vaultNotifyNow(); } catch (eVW) {}
     return 0;
   }
   /*::MZ_READREWARD_MEMBER:: 2026-12-21 독서 완료 보상 — 유료 구간 60화면 정독 시 무료 열람권 +1장(하루 최대 1장) */
   var READ_REWARD_KEY = "korenart_read_reward_v1";
   var READ_REWARD_NEED = 25;   /* 2026-12-21 최종 확정 — 유료 본문 25화면 × 8초 이상 정독 → 하루 최대 1장 */
+  /* ::KP_REWARD_SERVER_V1:: 2026-12-25 W16 — 무료 열람권 서버 D1 원장 (pickle_bonus · read_reward) 호출 */
+  var KP_RW_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
+  function kpRwTok() { try { return state.token || localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+  function kpRwPost(path, payload) {
+    var tk = kpRwTok();
+    if (!tk) return Promise.resolve(null);
+    var body = Object.assign({ token: tk }, payload || {});
+    return fetch(KP_RW_API + path, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .catch(function () { return null; });
+  }
+  function kpRwSetBalance(j) {
+    if (!j || typeof j.free_credits !== 'number') return false;
+    if (state.member) { state.member.free_credits = j.free_credits; try { lsSet(K.member, JSON.stringify(state.member)); } catch (e) {} }
+    try { document.dispatchEvent(new CustomEvent('km:member', { detail: { member: state.member, token: state.token } })); } catch (e2) {}
+    return true;
+  }
+  function kpRwMarkPickleServer() {
+    try { lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 5, remaining: 0, granted: true, at: Date.now(), server: true })); } catch (e) {}
+    try { lsSet("korenart_pickle_claimed_v1", "1"); } catch (e1) {}
+    try { lsSet("knplay_tickets_v1", JSON.stringify({ count: 0, granted: {}, cleared: {}, daily: { d: "", n: 0 } })); } catch (e2) {}
+  }
   var READ_REWARD_TXT = {
     ko: "📚 독서 완료 보상! 유료 구간 25화면을 정독했어요 — 무료 열람권 +1장이 지급됐습니다",
     en: "📚 Reading reward! You finished 25 paid screens — 1 free book pass has been added",
@@ -2077,13 +2238,27 @@
     return { pages: {}, last: "" };
   }
   function rrSave(o) { try { lsSet(READ_REWARD_KEY, JSON.stringify(o)); } catch (e) {} }
-  function rrGrantCredit() {
-    try {
-      var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
-      o.n = Math.max(0, Number(o.n) || 0) + 1; o.used = 0; o.at = Date.now();
-      lsSet(WELCOME_KEY, JSON.stringify(o));
-    } catch (e) {}
-    try { mountNav(); mountProductCta(); renderGateCreditCta(); } catch (e) {}
+  function rrGrantCredit(slug) {
+    /* ::KP_REWARD_SERVER_V1:: read_reward 서버 D1 원장 우선 (책 슬러그별 1회 · 하루 1장) */
+    function localFallback() {
+      try {
+        var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
+        o.n = Math.max(0, Number(o.n) || 0) + 1; o.used = 0; o.at = Date.now();
+        lsSet(WELCOME_KEY, JSON.stringify(o));
+      } catch (e) {}
+      try { mountNav(); mountProductCta(); renderGateCreditCta(); } catch (e) {}
+    }
+    if (kpRwTok()) {
+      kpRwPost("/reward/read_reward", { slug: String(slug || state.readerSlug || ""), screens: READ_REWARD_NEED, source: "book_read_25" }).then(function (j) {
+        if (j && j.ok) {
+          kpRwSetBalance(j);
+          try { mountNav(); mountProductCta(); renderGateCreditCta(); } catch (e) {}
+          if (j.granted) { try { window.korenPet && window.korenPet.react('read_done'); } catch (e1) {} }
+        } else if (!j) { localFallback(); }   /* 서버 무응답 → 기존 로컬 지급 폴백 */
+      });
+      return;
+    }
+    localFallback();
   }
   function rewardScreenRead(d) {
     if (!d || !d.slug || !d.key) return;
@@ -2113,7 +2288,7 @@
         for (var i = READ_REWARD_NEED; i < keys.length; i++) np[keys[i]] = 1;
         o.pages[slug] = np;
         rrSave(o);
-        rrGrantCredit();
+        rrGrantCredit(slug);
         try{window.korenPet&&window.korenPet.react('read_done');}catch(e){} /*W9PET:read_done*/
         var l = currentLang();
         toast(READ_REWARD_TXT[l] || READ_REWARD_TXT.ko, 5600);
@@ -2153,60 +2328,52 @@
      ② 이미 잠금 해제된 책(done): '책 전체 바로 보기' → 바로 전체 열람
      ③ 열람권 0장 + 미해제: 원래의 '앞 20%(30%) 무료로 보기' 그대로 (원문 복원)
      중복되는 별도 상단 배너(#km-credit-cta-top)는 두지 않는다. */
-  var PDP_CTA_TXT = {
-    credit: {
-      ko: { t: "📖 열람권으로 책 전체 무료 보기", s: "보유 열람권 {N}장 · 클릭 즉시 전체 열람" },
-      en: { t: "📖 Read the whole book free with your pass", s: "{N} free pass(es) left · click to read it all now" },
-      ja: { t: "📖 閲覧券で本をまるごと無料で読む", s: "残り閲覧券{N}枚・クリックですぐ全文閲覧" },
-      zh: { t: "📖 用閱覽券免費閱讀整本書", s: "剩餘 {N} 張閱覽券・點擊立即解鎖全文" }
-    },
-    done: {
-      ko: { t: "📖 책 전체 바로 보기", s: "잠금 해제 완료 · 전체 열람 가능" },
-      en: { t: "📖 Read the full book now", s: "Unlocked · the whole book is available" },
-      ja: { t: "📖 本をまるごとすぐ読む", s: "ロック解除済み・全文閲覧できます" },
-      zh: { t: "📖 立即閱讀整本書", s: "已解鎖・可閱讀全文" }
-    }
+  /* ==== WAVE15.5 (#75514) — PDP 진입 통일: 30% 무료 미리 보기는 그대로 두고
+     옆에 [열람권 1장으로 바로 전권 열기] 버튼을 병행 (미리 보기 없이 자동 차감 0) ==== */
+  var PDP_TICKET_TXT = {
+    ko: { t: "🎟 열람권 1장으로 바로 전권 열기", s: "보유 열람권 {N}장 · 클릭 즉시 전체 열람" },
+    en: { t: "🎟 Open the whole book now with 1 pass", s: "{N} free pass(es) left · click to read it all" },
+    ja: { t: "🎟 閲覧券1枚ですぐ全文を開く", s: "残り閲覧券{N}枚・クリックですぐ全文閲覧" },
+    zh: { t: "🎟 用 1 張閱覽券立即開啟全書", s: "剩餘 {N} 張閱覽券・點擊立即解鎖全文" },
+    de: { t: "🎟 Mit 1 Pass das ganze Buch sofort öffnen", s: "Noch {N} Gratis-Pass · Klick öffnet das ganze Buch" },
+    fr: { t: "🎟 Ouvrir tout le livre avec 1 pass", s: "{N} pass(es) gratuit(s) restant(s) · un clic ouvre tout le livre" },
+    es: { t: "🎟 Abrir el libro completo con 1 pase", s: "Quedan {N} pases gratis · pulsa para leerlo entero" }
   };
   function patchPdpFreeCta(mode, n, slug, lang) {
     var a = document.querySelector(".pdp-hero__cta--free");
     if (!a) return;
-    var b = a.querySelector("b"), sm = a.querySelector("small");
-    if (!b || !sm) return;
-    if (a.getAttribute("data-km-orig-b") === null) {
-      a.setAttribute("data-km-orig-b", b.textContent);
-      a.setAttribute("data-km-orig-s", sm.textContent);
-      if (a.getAttribute("href")) a.setAttribute("data-km-orig-href", a.getAttribute("href"));
-    }
-    if (mode === "credit" || mode === "done") {
-      var table = PDP_CTA_TXT[mode] || PDP_CTA_TXT.credit;
-      var tx = table[lang] || table.ko;
-      b.textContent = tx.t;
-      sm.textContent = nfmt(tx.s, n);
-      a.setAttribute("data-km-cta-mode", mode);
-      if (mode === "credit") {
-        /* 클릭 → onClick 의 credit-cta → doCreditCta: 열람권 1장 차감·즉시 잠금 해제 후 /read/{slug}/ */
-        a.setAttribute("data-km-act", "credit-cta");
-        a.setAttribute("data-km-slug", slug);
-        a.setAttribute("data-km-pdp-credit", "1");
-        a.setAttribute("href", readerPathFor(slug));
-      } else {
-        a.removeAttribute("data-km-act");
-        a.removeAttribute("data-km-slug");
-        a.removeAttribute("data-km-pdp-credit");
-        if (a.getAttribute("data-km-orig-href")) a.setAttribute("href", a.getAttribute("data-km-orig-href"));
+    var tb = document.getElementById("km-ticket-cta");
+    if (mode === "credit") {
+      var tx = PDP_TICKET_TXT[lang] || PDP_TICKET_TXT.de || PDP_TICKET_TXT.ko;
+      if (!tb) {
+        tb = document.createElement("a");
+        tb.id = "km-ticket-cta";
+        tb.className = "pdp-hero__btn pdp-hero__cta km-ticket-cta";
+        tb.setAttribute("href", readerPathFor(slug));
+        tb.innerHTML = '<span class="pdp-hero__ic" aria-hidden="true">🎟</span><span class="pdp-hero__tx"><b></b><small></small></span><span class="pdp-hero__go" aria-hidden="true">→</span>';
+        if (a.parentNode) a.parentNode.insertBefore(tb, a.nextSibling);
       }
-    } else {
-      /* 열람권 0장 등 → 원래 '앞 20%/30% 무료로 보기' 원문·링크 그대로 복원 */
-      b.textContent = a.getAttribute("data-km-orig-b");
-      sm.textContent = a.getAttribute("data-km-orig-s");
-      a.removeAttribute("data-km-act");
-      a.removeAttribute("data-km-slug");
-      a.removeAttribute("data-km-pdp-credit");
-      a.removeAttribute("data-km-cta-mode");
+      tb.style.display = "";
+      var b = tb.querySelector("b"), sm = tb.querySelector("small");
+      if (b) b.textContent = tx.t;
+      if (sm) sm.textContent = nfmt(tx.s, n);
+      tb.setAttribute("data-km-act", "credit-cta");
+      tb.setAttribute("data-km-slug", slug);
+      tb.setAttribute("data-km-pdp-credit", "1");
+      tb.setAttribute("href", readerPathFor(slug));
+      return;
+    }
+    if (tb) tb.style.display = "none";
+    /* 원래 무료 미리 보기 버튼은 절대 덮어쓰지 않는다(구버전이 덮어쓴 경우만 원문 복원) */
+    if (a.getAttribute("data-km-orig-b") !== null) {
+      var ob = a.querySelector("b"), osm = a.querySelector("small");
+      if (ob) ob.textContent = a.getAttribute("data-km-orig-b");
+      if (osm) osm.textContent = a.getAttribute("data-km-orig-s");
+      a.removeAttribute("data-km-act"); a.removeAttribute("data-km-slug"); a.removeAttribute("data-km-pdp-credit"); a.removeAttribute("data-km-cta-mode");
       if (a.getAttribute("data-km-orig-href")) a.setAttribute("href", a.getAttribute("data-km-orig-href"));
     }
-    try { a.classList.toggle("is-km-credit-cta", mode === "credit"); } catch (e) {}
   }
+
   function mountProductCta() {
     var pi = pathInfo();
     if (pi.type !== "product") return;
@@ -2241,6 +2408,7 @@
       if (rC && rC.ok) {
         try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") { window.KorenartGate.unlockLocal(rslug); window.KorenartGate.unlockLocal(slug); } } catch (eU) {}
         try { refreshGates(); renderGateCreditCta(); mountProductCta(); } catch (eR0) {}
+        try { var vCC = vaultAutoSave(slug, "ticket", vaultMetaFromPage(slug)); if (vCC && vCC.added) vaultNotifyNow(); } catch (eVCC) {}
         if (pi.type === "reader") return;
         try { sessionStorage.setItem("kp_reaction_pending_v1", JSON.stringify({ kind: "book", D: 1, B: rC.before, A: rC.after })); } catch (ePR) {}
         location.href = readerPathFor(slug);
@@ -2728,38 +2896,38 @@
   /* 2026-12-21 최종 확정 — 상세 페이지 테두리 박스 1개: 「평생 매일 1권 무료로 보는 방법」 3줄 + 선행 미션 상태 + [공유하기] + 작은 GAMEOK 링크 */
   var UXM_TXT = {
     ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
-          l1: "① 먼저 AI 무료 가입(20초) → 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
-          l2: "② 유료 본문 25화면 정독 → 열람권 +1장 (화면당 8초 이상 · 하루 최대 1장 · 읽은 날만)",
+          l1: "① 먼저 무료 회원 가입 후 돌아오면 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
+          l2: "② 유료 본문 25화면 정독 → 열람권 +1장 (하루 최대 1장 · 읽은 날만)",
           l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독",
           share: "공유하기", play: "🎮 코렌아트 플레이 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
-          l1: "① First: free AI sign-up (20 s) → 5 free book passes · then email · share with a friend if you need more",
-          l2: "② Read 25 paid screens → +1 free book pass (8+ seconds per screen · max 1 a day · only on days you finish 25)",
+          l1: "① First: free sign-up, then come back → 5 free book passes · then email · share with a friend if you need more",
+          l2: "② Read 25 paid screens → +1 free book pass (max 1 a day · only on days you finish 25)",
           l3: "③ Prefer it simple, no ads → $2.99 a month",
           share: "Share", play: "🎮 KORENART PLAY free game playground", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
-          l1: "① まずAI無料登録（20秒）→ 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
-          l2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1画面8秒以上・1日最大1枚・25画面読み切った日のみ）",
+          l1: "① まず無料会員登録して戻ると 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
+          l2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1日最大1枚・25画面読み切った日のみ）",
           l3: "③ 広告なしですっきり読みたい方は月額 ¥390 プラン",
           share: "シェアする", play: "🎮 KORENART PLAY 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
-          l1: "① 先免費註冊 AI（20 秒）→ 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
-          l2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每畫面 8 秒以上 · 每日最多 1 張 · 僅限讀完 25 畫面的當天）",
-          l3: "③ 想更輕鬆無廣告 → 每月 US$2.99 訂閱",
+          l1: "① 先免費註冊後回到本頁 → 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
+          l2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每日最多 1 張 · 僅限讀完 25 畫面的當天）",
+          l3: "③ 想更輕鬆無廣告 → 每月 NT$89 訂閱",
           share: "分享", play: "🎮 KORENART PLAY 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" },
     de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es",
-          l1: "① Zuerst AI-Konto kostenlos (20 Sek.) → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen",
-          l2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (8+ Sek. pro Bildschirm · max. 1 pro Tag · nur an Tagen mit 25)",
+          l1: "① Zuerst kostenlos registrieren und zurückkehren → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen",
+          l2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (max. 1 pro Tag · nur an Tagen mit 25)",
           l3: "③ Einfach ohne Werbung → 2,99 € im Monat",
           share: "Teilen", play: "🎮 KORENART PLAY kostenloser Spielplatz", aria: "Täglich 1 Buch kostenlos lesen" },
     fr: { title: "🎁 Lire 1 livre gratuit chaque jour",
-          l1: "① D’abord le compte AI gratuit (20 s) → 5 passes gratuits · plus besoin ? e-mail · inviter un ami",
-          l2: "② Lire 25 écrans payants → +1 pass gratuit (8 s+ par écran · max. 1 par jour · les jours où 25 écrans sont lus)",
+          l1: "① D’abord l’inscription gratuite, puis retour → 5 passes gratuits · plus besoin ? e-mail · inviter un ami",
+          l2: "② Lire 25 écrans payants → +1 pass gratuit (max. 1 par jour · les jours où 25 écrans sont lus)",
           l3: "③ Plus simple, sans pub → 2,99 € par mois",
           share: "Partager", play: "🎮 KORENART PLAY espace de jeux gratuits", aria: "Lire 1 livre gratuit chaque jour" },
     es: { title: "🎁 Leer 1 libro gratis cada día",
-          l1: "① Primero registro AI gratis (20 s) → 5 pases gratis · ¿más? correo · invitar a un amigo",
-          l2: "② Leer 25 pantallas de pago → +1 pase gratis (8 s+ por pantalla · máx. 1 al día · solo los días que leas 25)",
+          l1: "① Primero registro gratis y vuelve → 5 pases gratis · ¿más? correo · invitar a un amigo",
+          l2: "② Leer 25 pantallas de pago → +1 pase gratis (máx. 1 al día · solo los días que leas 25)",
           l3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes",
           share: "Compartir", play: "🎮 KORENART PLAY zona de juegos gratis", aria: "Leer 1 libro gratis cada día" }
   };
@@ -3811,27 +3979,45 @@
     ko: { label: '열람권 0장 · 다음 할 일', s1: '① 이메일', s2: '② 미션', s3: '③ 친구 초대·공유',
           h1: '① 이메일 1초 등록 → 무료 열람권 1장', s1sub: '이메일을 넣으면 그 자리에서 무료 열람권 1장이 지급되고, 지금 보던 이 책을 바로 이어서 볼 수 있어요.',
           b1: '📩 이메일 등록하고 무료 열람권 받기 →', l1: '이미 등록하셨나요? 이메일로 로그인',
-          h2: '② 무료 미션 한 번만 → 원하는 책 열람권 +5장', s2sub: '아래 미션 버튼을 누르고 20초 머물다 돌아오면 열람권 5장이 지급돼요. 지금 보던 책을 바로 열 수 있어요.',
+          h2: '② 무료 미션 한 번만 → 원하는 책 열람권 +5장', s2sub: '아래 미션 버튼을 누르고 무료 회원 가입 후 돌아오면 열람권 5장이 지급돼요. 지금 보던 책을 바로 열 수 있어요.',
           h3: '③ 친구 초대 — 전하기 +1장(하루 최대 2장) · 친구 가입 시 +3장', s3sub: '링크 전하기는 하루 최대 2장(+1장/회). 초대받은 친구가 이메일 등록(가입 완료)하면 +3장을 더 드려요.',
           ret: '방금 보던 책', cont: '계속하기 →', contAria: '방금 보던 책 · 계속하기' },
     en: { label: '0 passes · next step', s1: '① Email', s2: '② Mission', s3: '③ Invite/share',
           h1: '① Enter your email — 1 free book pass in 1 second', s1sub: 'Your 1 free book pass is added on the spot and you can continue reading this book right away.',
           b1: '📩 Enter email & get 1 free pass →', l1: 'Already registered? Sign in with email',
-          h2: '② One free mission → 5 book passes', s2sub: 'Tap the mission button below, stay 20 seconds and come back — 5 passes are added. Open this book right away.',
+          h2: '② One free mission → 5 book passes', s2sub: 'Tap the mission button below, sign up free and come back — 5 passes are added. Open this book right away.',
           h3: '③ Invite friends — share +1 (max 2 a day) · +3 when a friend signs up', s3sub: 'Sharing your link gives +1 pass, up to 2 a day. When your invited friend completes email sign-up, you get +3 more.',
           ret: 'Just reading', cont: 'Continue →', contAria: 'Just reading · Continue' },
     ja: { label: '閲覧券0枚 · 次にすること', s1: '① メール', s2: '② ミッション', s3: '③ 友人招待・共有',
           h1: '① メール登録1秒 → 無料閲覧券1枚', s1sub: 'メールを入れるとその場で無料閲覧券1枚が付与され、今読んでいたこの本をすぐ続けて読めます。',
           b1: '📩 メール登録して無料閲覧券をもらう →', l1: '登録済みですか？メールでログイン',
-          h2: '② 無料ミッション1回 → 好きな本の閲覧券+5枚', s2sub: '下のミッションボタンを押して20秒ほどで戻ると、閲覧券5枚が付与されます。今読んでいた本をすぐ開けます。',
+          h2: '② 無料ミッション1回 → 好きな本の閲覧券+5枚', s2sub: '下のミッションボタンを押して無料会員登録を済ませて戻ると、閲覧券5枚が付与されます。今読んでいた本をすぐ開けます。',
           h3: '③ 友だち招待 — 共有 +1枚（1日最大2枚）· 友だち登録で +3枚', s3sub: 'リンク共有は1日最大2枚（1回+1枚）。招待された友だちがメール登録（登録完了）すると+3枚。',
           ret: 'さっき読んでいた本', cont: '続きを読む →', contAria: 'さっき読んでいた本 · 続きを読む' },
     zh: { label: '閱覽券 0 張 · 下一步', s1: '① 信箱', s2: '② 任務', s3: '③ 好友邀請·分享',
           h1: '① 填信箱 1 秒 → 免費閱覽券 1 張', s1sub: '填寫信箱後立刻贈送免費閱覽券 1 張，剛剛看的這本書可以馬上接著看。',
           b1: '📩 填信箱領免費閱覽券 →', l1: '已經註冊過？用信箱登入',
-          h2: '② 免費任務一次 → 想看書的閱覽券 +5 張', s2sub: '點下面的任務按鈕，停留 20 秒回來就送 5 張閱覽券，剛剛看的書可以馬上打開。',
+          h2: '② 免費任務一次 → 想看書的閱覽券 +5 張', s2sub: '點下面的任務按鈕，免費註冊後回來就送 5 張閱覽券，剛剛看的書可以馬上打開。',
           h3: '③ 好友邀請 — 分享 +1 張（每天最多 2 張）· 好友註冊 +3 張', s3sub: '分享連結每天最多 2 張（每次 +1 張）。受邀好友完成信箱註冊（註冊完成）再送 +3 張。',
-          ret: '剛剛看的書', cont: '繼續閱讀 →', contAria: '剛剛看的書 · 繼續閱讀' }
+          ret: '剛剛看的書', cont: '繼續閱讀 →', contAria: '剛剛看的書 · 繼續閱讀' },
+    de: { label: '0 Pässe · nächster Schritt', s1: '① E-Mail', s2: '② Mission', s3: '③ Freunde einladen·teilen',
+          h1: '① E-Mail in 1 Sekunde eintragen → 1 Gratis-Buch-Pass', s1sub: 'Nach Eingabe Ihrer E-Mail erhalten Sie sofort 1 Gratis-Buch-Pass und können dieses Buch direkt weiterlesen.',
+          b1: '📩 E-Mail eintragen & Gratis-Pass erhalten →', l1: 'Schon registriert? Mit E-Mail anmelden',
+          h2: '② Eine kostenlose Mission → 5 Buch-Pässe', s2sub: 'Kostenlos registrieren und auf diese Seite zurückkehren — 5 Pässe werden gutgeschrieben. Dieses Buch öffnet sich sofort.',
+          h3: '③ Freunde einladen — teilen +1 (max. 2 pro Tag) · +3 wenn ein Freund sich anmeldet', s3sub: 'Teilen bringt +1 Pass, bis zu 2 pro Tag. Wenn Ihr eingeladener Freund die E-Mail-Registrierung abschließt, erhalten Sie +3 weitere.',
+          ret: 'Gerade gelesen', cont: 'Weiterlesen →', contAria: 'Gerade gelesenes Buch · Weiterlesen' },
+    fr: { label: '0 pass · prochaine étape', s1: '① E-mail', s2: '② Mission', s3: '③ Amis·partage',
+          h1: '① E-mail en 1 seconde → 1 Pass Livre gratuit', s1sub: 'Votre e-mail saisi vous donne aussitôt 1 Pass Livre gratuit et vous continuez ce livre immédiatement.',
+          b1: '📩 Saisir mon e-mail et recevoir 1 pass gratuit →', l1: 'Déjà inscrit ? Se connecter par e-mail',
+          h2: '② Une mission gratuite → 5 Pass Livre', s2sub: 'Inscrivez-vous gratuitement puis revenez sur cette page — 5 pass sont ajoutés. Ce livre s’ouvre tout de suite.',
+          h3: '③ Inviter des amis — partage +1 (max. 2 par jour) · +3 quand un ami s’inscrit', s3sub: 'Partager votre lien donne +1 pass, max. 2 par jour. Quand votre ami invité termine son inscription par e-mail, vous recevez +3 de plus.',
+          ret: 'Lu à l’instant', cont: 'Continuer →', contAria: 'Livre en cours · Continuer' },
+    es: { label: '0 pases · siguiente paso', s1: '① Correo', s2: '② Misión', s3: '③ Amigos·compartir',
+          h1: '① Correo en 1 segundo → 1 pase de libro gratis', s1sub: 'Al poner tu correo recibes al instante 1 pase de libro gratis y sigues leyendo este libro ahora mismo.',
+          b1: '📩 Poner mi correo y recibir 1 pase gratis →', l1: '¿Ya te registraste? Entrar con correo',
+          h2: '② Una misión gratis → 5 pases de libro', s2sub: 'Regístrate gratis y vuelve a esta página — se añaden 5 pases. Este libro se abre al momento.',
+          h3: '③ Invitar amigos — compartir +1 (máx. 2 al día) · +3 cuando un amigo se registra', s3sub: 'Compartir tu enlace da +1 pase, hasta 2 al día. Cuando tu amigo invitado completa el registro por correo, recibes +3 más.',
+          ret: 'Lo que estabas leyendo', cont: 'Seguir leyendo →', contAria: 'Libro en curso · Seguir leyendo' }
   };
   function kmfCss() {
     if (document.getElementById('km-funnel-css')) return;
@@ -3976,12 +4162,13 @@
   (function () {
     try {
       var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
-      var v6 = "?v=20261225w1";
+      var v6 = "?v=20261225w5";
       if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
       if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js" + v6; s6.defer = true; document.head.appendChild(s6); }
     } catch (eKP6L) {}
   })();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+  try { setTimeout(vaultFlushNotice, 1400); } catch (eVA) {}
   try { initGateFunnel(); } catch (e) {}
 })();

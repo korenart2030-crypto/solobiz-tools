@@ -382,8 +382,29 @@
       }, 340);
     }, item.duration);
   }
+  /* Wave 15.4 (play fr spot) — 구독 카드(.kp-spot)가 화면에 보이면 자동 말풍선 금지 */
+  function spotInView() {
+    try {
+      var els = document.querySelectorAll(".kp-spot, .kp-spot-ov");
+      var vh = window.innerHeight || 800;
+      for (var i = 0; i < els.length; i++) {
+        var r = els[i].getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.top < vh && r.bottom > 0) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function hideShowingQuiet(reason) {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; }
+    if (outTimer) { clearTimeout(outTimer); outTimer = 0; }
+    if (toastEl && toastEl.parentNode) { try { toastEl.parentNode.removeChild(toastEl); } catch (e0) {} }
+    toastEl = null; showing = null;
+    pushLog({ type: "force_hide", reason: reason || "" });
+  }
   function drain() {
     if (showing || !queue.length || !document.body) return;
+    if (introActive) return;   /* 첫 방문 재롱(intro)과 동시 노출 금지 — 끝나면 finishIntro 가 다시 호출 */
+    if (spotInView()) { pushLog({ type: "dropped", eventKey: queue[0].eventKey, suppressed: "spot_in_view" }); queue.shift(); return drain(); }
     var item = queue.shift();
     var why = isBlocked(item.eventKey);
     if (why) {
@@ -528,6 +549,7 @@
     introEl = null;
     introActive = false;
     pushLog({ type: 'intro_end' });
+    try { drain(); } catch (eD) {}
   }
   function flyOutIntro() {
     if (!introEl || !introActive) return;
@@ -620,6 +642,7 @@
         try { ev.preventDefault(); } catch (e) {}
         flyOutIntro();
       });
+      if (showing) hideShowingQuiet('intro_start');   /* 동시 2개 금지 */
       document.body.appendChild(introEl);
       introActive = true;
       pushLog({ type: 'intro_show', mode: modeTxt, celebrate: !!opts.celebrate, night: night, text: msgText, lang: LANG, avatar: p.url, anim: animSrc || '', stage: p.stage || 'baby', breed: p.img || '' });

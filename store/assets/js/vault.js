@@ -185,7 +185,7 @@
       fortuneGo: 'Aller à la Divination →', view: 'Revoir', del: 'Supprimer', delConfirm: 'Supprimer cet élément de votre coffre ? Cette action est définitive.',
       kindEast: 'Saju · Quatre Piliers', kindWest: 'Astrologie occidentale', savedOnF: 'Enregistré',
       consultLead: 'Retrouvez à vie le dialogue, les graphiques et l’audio en cache de vos Consultations IA payées — la lecture reste disponible après 72 heures.',
-      consultEmptyTitle: 'Aucune consultation IA conservée', consultEmptyDesc: 'Dès que vous démarrez une Consultation IA de précision et vous connectez par e-mail, elle est conservée ici à vie.',
+      consultEmptyTitle: 'Aucune consultation IA conservée', consultEmptyDesc: 'Dès que vous démarrez un Conseil IA Vie & Avenir et vous connectez par e-mail, il est conservé ici à vie.',
       consultGo: 'Aller à la Consultation IA →', openConsult: 'Rouvrir le dialogue',
       topics: { love: 'Amour & relations', money: 'Argent & finances', career: 'Travail & carrière', general: 'Consultation générale' },
       metaQ: '{n} messages', metaTts: 'Audio disponible', metaExpired: 'Période de questions terminée · lisible', metaRemain: '{n} questions restantes',
@@ -212,14 +212,67 @@
       fortuneGo: 'Ir a Fortuna →', view: 'Ver de nuevo', del: 'Eliminar', delConfirm: '¿Eliminar este elemento de su baúl? No se puede deshacer.',
       kindEast: 'Saju · Cuatro Pilares', kindWest: 'Astrología occidental', savedOnF: 'Guardado',
       consultLead: 'Vuelva a ver de por vida el chat, los gráficos y el audio en caché de sus Guía IA de Vida — la lectura sigue disponible pasadas las 72 horas.',
-      consultEmptyTitle: 'Aún no hay consultas IA guardadas', consultEmptyDesc: 'Cuando inicie una Consulta IA de precisión e inicie sesión con correo, se guardará aquí para siempre.',
+      consultEmptyTitle: 'Aún no hay consultas IA guardadas', consultEmptyDesc: 'Cuando inicies una Guía IA de Vida e inicies sesión con tu correo, se guardará aquí para siempre.',
       consultGo: 'Ir a la Consulta IA →', openConsult: 'Reabrir chat',
       topics: { love: 'Amor y relaciones', money: 'Dinero y finanzas', career: 'Trabajo y carrera', general: 'Consulta general' },
       metaQ: '{n} mensajes', metaTts: 'Audio disponible', metaExpired: 'Periodo de preguntas terminado · todavía visible', metaRemain: '{n} preguntas restantes',
       loadFail: 'No se pudo cargar la lista. Inténtelo en un momento.', loading: 'Cargando…', count: '{n} elementos'
     }
   };
-  var D = T[LANG] || T.ko;
+  var D0 = T[LANG] || T.ko;
+  /* ==== WAVE15.5 (#75459·#75497·#75514·#75525) — 상태 배지 3종 · 필터 칩 4개 · 목록 숨김 ==== */
+  var T2 = {
+    ko: { fAll: '전체', fTicket: '열람권 열림', fOwned: '소장 완료', fWish: '찜한 책',
+          bdTicket: '🎟 열람권으로 열림', bdOwned: '💎 소장 완료', bdWish: '♡ 찜한 책',
+          goTicket: '전권 이어보기 →', goOwned: '광고 없이 바로 읽기 →', goWish: '미리보기 / 열기 →',
+          rmAria: '목록에서 빼기', modalCancel: '취소', modalRemove: '빼기', modalHide: '목록에서 빼기',
+          msgWish: '내 보관함 목록에서 빼시겠어요?',
+          msgKeep: '목록에서만 빼고, 열람권·소장 권한은 안전하게 유지됩니다! 나중에 해당 책을 다시 열면 추가 차감 없이 바로 보실 수 있어요.',
+          filterAria: '보관함 상태 필터' },
+    en: { fAll: 'All', fTicket: 'Opened with pass', fOwned: 'Owned', fWish: 'Wishlist',
+          bdTicket: '🎟 Opened with a pass', bdOwned: '💎 Owned', bdWish: '♡ Wishlist',
+          goTicket: 'Continue reading →', goOwned: 'Read now, ad-free →', goWish: 'Preview / Open →',
+          rmAria: 'Remove from list', modalCancel: 'Cancel', modalRemove: 'Remove', modalHide: 'Remove from list',
+          msgWish: 'Remove this item from your vault list?',
+          msgKeep: 'It is removed from the list only — your pass or purchase stays safe! Open the book again later and read it with no extra charge.',
+          filterAria: 'Vault status filter' },
+    ja: { fAll: 'すべて', fTicket: '閲覧券で開封', fOwned: '購入済み', fWish: 'お気に入り',
+          bdTicket: '🎟 閲覧券で開封', bdOwned: '💎 購入済み', bdWish: '♡ お気に入り',
+          goTicket: '全文を続けて読む →', goOwned: '広告なしですぐ読む →', goWish: 'プレビュー / 開く →',
+          rmAria: '一覧から外す', modalCancel: 'キャンセル', modalRemove: '外す', modalHide: '一覧から外す',
+          msgWish: '保管庫の一覧から外しますか？',
+          msgKeep: '一覧から外すだけで、閲覧券・購入の権利は安全に残ります！あとでその本をもう一度開けば、追加消費なしですぐ読めます。',
+          filterAria: '保管庫の状態フィルター' },
+    zh: { fAll: '全部', fTicket: '閱覽券開啟', fOwned: '已購買', fWish: '收藏清單',
+          bdTicket: '🎟 閱覽券開啟', bdOwned: '💎 已購買', bdWish: '♡ 收藏清單',
+          goTicket: '繼續閱讀全文 →', goOwned: '免廣告立即閱讀 →', goWish: '預覽 / 開啟 →',
+          rmAria: '從清單移除', modalCancel: '取消', modalRemove: '移除', modalHide: '從清單移除',
+          msgWish: '要從我的保管庫清單移除嗎？',
+          msgKeep: '只會從清單移除，閱覽券與購買權限會安全保留！之後再開啟這本書，不需再扣券即可直接閱讀。',
+          filterAria: '保管庫狀態篩選' },
+    de: { fAll: 'Alle', fTicket: 'Mit Pass geöffnet', fOwned: 'Gekauft', fWish: 'Merkliste',
+          bdTicket: '🎟 Mit Pass geöffnet', bdOwned: '💎 Gekauft', bdWish: '♡ Merkliste',
+          goTicket: 'Weiterlesen →', goOwned: 'Jetzt werbefrei lesen →', goWish: 'Vorschau / Öffnen →',
+          rmAria: 'Aus der Liste entfernen', modalCancel: 'Abbrechen', modalRemove: 'Entfernen', modalHide: 'Aus der Liste entfernen',
+          msgWish: 'Diesen Eintrag aus Ihrer Tresorliste entfernen?',
+          msgKeep: 'Nur aus der Liste entfernt – Ihr Pass- oder Kaufrecht bleibt sicher erhalten! Öffnen Sie das Buch später erneut, können Sie es ohne weitere Abbuchung lesen.',
+          filterAria: 'Tresor-Statusfilter' },
+    fr: { fAll: 'Tous', fTicket: 'Ouverts avec un pass', fOwned: 'Achetés', fWish: 'Favoris',
+          bdTicket: '🎟 Ouvert avec un pass', bdOwned: '💎 Acheté', bdWish: '♡ Favori',
+          goTicket: 'Continuer la lecture →', goOwned: 'Lire maintenant, sans pub →', goWish: 'Aperçu / Ouvrir →',
+          rmAria: 'Retirer de la liste', modalCancel: 'Annuler', modalRemove: 'Retirer', modalHide: 'Retirer de la liste',
+          msgWish: 'Retirer cet élément de la liste de votre coffre ?',
+          msgKeep: 'Retiré de la liste uniquement — votre pass ou votre achat reste conservé en toute sécurité ! Rouvrez le livre plus tard pour le lire sans nouveau débit.',
+          filterAria: 'Filtre de statut du coffre' },
+    es: { fAll: 'Todos', fTicket: 'Abiertos con pase', fOwned: 'Comprados', fWish: 'Favoritos',
+          bdTicket: '🎟 Abierto con pase', bdOwned: '💎 Comprado', bdWish: '♡ Favorito',
+          goTicket: 'Continuar leyendo →', goOwned: 'Leer ahora sin anuncios →', goWish: 'Vista previa / Abrir →',
+          rmAria: 'Quitar de la lista', modalCancel: 'Cancelar', modalRemove: 'Quitar', modalHide: 'Quitar de la lista',
+          msgWish: '¿Quitar este elemento de la lista de su baúl?',
+          msgKeep: 'Solo se quita de la lista: su pase o compra sigue a salvo. Si vuelve a abrir el libro más tarde, podrá leerlo sin cargo adicional.',
+          filterAria: 'Filtro de estado del baúl' }
+  };
+  var D = Object.assign({}, D0, T2[LANG] || T2.ko);
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function fmt(tpl, n) { return String(tpl || '').replace('{n}', String(n == null ? '' : n)); }
@@ -264,7 +317,8 @@
       play: String(it.play || '').slice(0, 300),
       cover: String(it.cover || '').slice(0, 300),
       ico: String(it.ico || (kind === 'game' ? '🎮' : '')).slice(0, 8),
-      created_at: String(it.created_at || '')
+      created_at: String(it.created_at || ''),
+      unlock_method: (it.unlock_method === 'owned' || it.unlock_method === 'ticket') ? it.unlock_method : 'wish'
     };
   }
   function itemKey(it) { return it.kind + ':' + it.lang + ':' + it.slug; }
@@ -289,6 +343,11 @@
     for (var i = 0; i < arr.length; i++) {
       if (itemKey(arr[i]) === itemKey(it)) {
         if (it.id) arr[i].id = it.id;
+        if (it.unlock_method === 'owned' || (it.unlock_method === 'ticket' && arr[i].unlock_method !== 'owned')) arr[i].unlock_method = it.unlock_method;
+        if (it.title && (!arr[i].title || arr[i].title === arr[i].slug)) arr[i].title = it.title;
+        if (it.cover && !arr[i].cover) arr[i].cover = it.cover;
+        if (it.read && !arr[i].read) arr[i].read = it.read;
+        if (it.href && !arr[i].href) arr[i].href = it.href;
         writeLocalLang(it.lang, arr);
         return;
       }
@@ -303,7 +362,83 @@
     writeLocalLang(it.lang, out);
   }
 
-  var state = { tab: 'books', items: [], vault: [], consult: [], email: '', loaded: false, lastToken: '', synced: false };
+  var state = { tab: 'books', items: [], vault: [], consult: [], email: '', loaded: false, lastToken: '', synced: false, filter: 'all' };
+  /* ==== WAVE15.5 — 보관함 서버 합집합(unlocked_slugs · owned_slugs) · hidden_slugs ==== */
+  var ORIGIN = 'https://korenart.kr';
+  var K_HIDDEN = 'kn_vault_hidden_v1_';
+  var K_MEMBER = 'korenart_member_v1';
+  function readHidden() { try { var o = JSON.parse(localStorage.getItem(K_HIDDEN + LANG) || '[]'); return Array.isArray(o) ? o.map(String) : []; } catch (e) { return []; } }
+  function writeHidden(a) { try { localStorage.setItem(K_HIDDEN + LANG, JSON.stringify(a || [])); } catch (e) {} }
+  function hideSlug(slug) { var a = readHidden(); if (a.indexOf(slug) < 0) { a.push(slug); writeHidden(a); } }
+  function isWebtoon(slug, title) {
+    return /comic|webtoon|manhwa|manga/i.test(String(slug || '') + ' ' + String(title || '')) ||
+      /웹툰|webtoon|ウェブトゥーン|條漫|bande dessinée|webcómic|cómic/i.test(String(title || ''));
+  }
+  function memberCache() { try { return JSON.parse(localStorage.getItem(K_MEMBER) || 'null'); } catch (e) { return null; } }
+  function apiPostMember(action, tok, extra) {
+    return fetch(API + '/member', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action: action, token: tok }, extra || {})) })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .catch(function () { return { status: 0, j: null }; });
+  }
+  function serverBookItems(m, bk) {
+    var out = [], seen = {};
+    function pick(slug, title, lang, read, href, cover, method) {
+      slug = String(slug || '').trim();
+      if (!slug || seen[slug]) return;
+      var l = String(lang || LANG).toLowerCase().slice(0, 2); if (LANGS.indexOf(l) < 0) l = LANG;
+      var isW = isWebtoon(slug, title);
+      out.push({ id: 0, kind: isW ? 'webtoon' : 'book', slug: slug, lang: l, title: title || slug,
+        href: href || (ORIGIN + '/store/p/' + l + '/' + slug + '.html'),
+        read: read || (ORIGIN + '/read/' + slug + '/'), play: '', cover: cover || '', ico: '',
+        created_at: '', unlock_method: method });
+      seen[slug] = true;
+    }
+    var mb = (bk && bk.books) || [];
+    for (var i = 0; i < mb.length; i++) pick(mb[i].slug, mb[i].title, mb[i].lang, mb[i].reader_url, mb[i].store_url, mb[i].cover_url, 'owned');
+    var os = (m && m.owned_slugs) || [];
+    for (var j = 0; j < os.length; j++) pick(os[j], '', '', '', '', '', 'owned');
+    var ud = (m && m.unlocked_details) || [];
+    for (var k = 0; k < ud.length; k++) pick(ud[k].slug, ud[k].title, ud[k].lang, ud[k].reader_url, ud[k].store_url, ud[k].cover_url, 'ticket');
+    var us = (m && m.unlocked_slugs) || [];
+    for (var q = 0; q < us.length; q++) pick(us[q], '', '', '', '', '', 'ticket');
+    return out;
+  }
+  function mergeServerItems(list) {
+    var local = readLocalAll();
+    var bySlug = {};
+    for (var i = 0; i < local.length; i++) bySlug[local[i].slug] = local[i];
+    for (var j = 0; j < list.length; j++) {
+      var s = list[j], l = bySlug[s.slug];
+      if (l) {
+        if (s.unlock_method === 'owned') l.unlock_method = 'owned';
+        else if (s.unlock_method === 'ticket' && l.unlock_method !== 'owned') l.unlock_method = 'ticket';
+        if (!l.title || l.title === l.slug) l.title = s.title;
+        if (!l.cover) l.cover = s.cover;
+        if (!l.read) l.read = s.read;
+        if (!l.href) l.href = s.href;
+        saveLocalItem(l);
+      } else {
+        saveLocalItem(s);
+        bySlug[s.slug] = s;
+      }
+    }
+  }
+  function syncMemberBooks(tok) {
+    if (!tok) return Promise.resolve();
+    return Promise.all([apiPostMember('me', tok), apiPostMember('my_books', tok, { lang: LANG })]).then(function (rs) {
+      var j0 = rs[0] && rs[0].j, j1 = rs[1] && rs[1].j;
+      var d0 = (j0 && j0.ok) ? (j0.data || j0) : null;
+      var d1 = (j1 && j1.ok) ? (j1.data || j1) : null;
+      var m = (d0 && d0.member) ? d0.member : null;
+      if (m) { try { localStorage.setItem(K_MEMBER, JSON.stringify(m)); } catch (e) {} }
+      var items = serverBookItems(m || memberCache(), d1);
+      mergeServerItems(items);
+      state.vault = readLocalAll();
+      paintVaultList('books'); paintVaultList('games'); paintVaultCounts();
+    }).catch(function () {});
+  }
+
 
   function app() { return doc.getElementById('vaultApp'); }
 
@@ -328,6 +463,7 @@
       '</div>' +
       '<section class="vlt-panel" data-vp="books" role="tabpanel">' +
         '<p class="vlt-panel__lead">' + esc(D.booksLead) + '</p>' +
+        '<div class="vlt-filters" id="vltFilter" role="tablist" aria-label="' + esc(D.filterAria) + '"></div>' +
         '<div id="vltBooksBody"></div>' +
         '<div id="vltBooksSync"></div>' +
       '</section>' +
@@ -377,9 +513,11 @@
     var syncId = kindGroup === 'books' ? '#vltBooksSync' : '#vltGamesSync';
     var box = app().querySelector(bodyId); if (!box) return;
     var sync = app().querySelector(syncId); if (sync) sync.innerHTML = syncNoteHtml();
+    var hidden = readHidden();
     var list = [];
     for (var i = 0; i < state.vault.length; i++) {
       var it = state.vault[i];
+      if (hidden.indexOf(it.slug) >= 0) continue;
       if (kindGroup === 'books' && (it.kind === 'book' || it.kind === 'webtoon')) list.push(it);
       if (kindGroup === 'games' && it.kind === 'game') list.push(it);
     }
@@ -387,6 +525,23 @@
       var ta = Date.parse(a.created_at) || 0, tb = Date.parse(b.created_at) || 0;
       return tb - ta;
     });
+    if (kindGroup === 'books') {
+      var counts = { all: list.length, ticket: 0, owned: 0, wish: 0 };
+      for (var q = 0; q < list.length; q++) { var mk = list[q].unlock_method === 'owned' ? 'owned' : (list[q].unlock_method === 'ticket' ? 'ticket' : 'wish'); counts[mk]++; }
+      var chips = app().querySelector('#vltFilter');
+      if (chips) {
+        var fl = [['all', D.fAll], ['ticket', D.fTicket], ['owned', D.fOwned], ['wish', D.fWish]];
+        var ch = '';
+        for (var f = 0; f < fl.length; f++) {
+          var on = (state.filter || 'all') === fl[f][0];
+          ch += '<button type="button" class="vlt-chip" role="tab" data-vfilter="' + fl[f][0] + '" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(fl[f][1]) + ' <b>' + counts[fl[f][0]] + '</b></button>';
+        }
+        chips.innerHTML = ch;
+      }
+      if (state.filter && state.filter !== 'all') {
+        list = list.filter(function (x) { var mm = x.unlock_method === 'owned' ? 'owned' : (x.unlock_method === 'ticket' ? 'ticket' : 'wish'); return mm === state.filter; });
+      }
+    }
     var cnt = app().querySelector('[data-vn="' + kindGroup + '"]');
     if (cnt) { cnt.hidden = !list.length; cnt.textContent = fmt(D.count, list.length); }
     if (!list.length) {
@@ -399,31 +554,36 @@
     var h = '<ul class="vlt-list">';
     list.forEach(function (it) {
       var key = itemKey(it);
+      var method = it.unlock_method === 'owned' ? 'owned' : (it.unlock_method === 'ticket' ? 'ticket' : 'wish');
       if (kindGroup === 'books') {
-        var badge = it.kind === 'webtoon' ? ('🎨 ' + D.kindWebtoon) : ('📖 ' + D.kindBook);
+        var bd = method === 'owned' ? D.bdOwned : (method === 'ticket' ? D.bdTicket : D.bdWish);
+        var kindBadge = it.kind === 'webtoon' ? ('🎨 ' + D.kindWebtoon) : ('📖 ' + D.kindBook);
         var thumb = it.cover ? '<span class="vlt-thumb"><img src="' + esc(it.cover) + '" alt="" loading="lazy" decoding="async"></span>' : '<span class="vlt-thumb vlt-thumb--ico" aria-hidden="true">' + (it.kind === 'webtoon' ? '🎨' : '📖') + '</span>';
-        h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '">' + thumb +
+        var go = method === 'owned' ? D.goOwned : (method === 'ticket' ? D.goTicket : D.goWish);
+        var primary = (method === 'wish') ? (safeUrl(it.href) || safeUrl(it.read)) : (safeUrl(it.read) || safeUrl(it.href));
+        h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '" data-vmethod="' + method + '">' + thumb +
           '<div class="vlt-item__main">' +
-            '<div class="vlt-item__top"><span class="vlt-badge">' + esc(badge) + '</span><span class="vlt-badge vlt-badge--gold">' + esc(String(it.lang).toUpperCase()) + '</span>' +
-            '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at)) + '</span></div>' +
+            '<div class="vlt-item__top"><span class="vlt-badge vlt-badge--' + method + '">' + esc(bd) + '</span><span class="vlt-badge vlt-badge--kind">' + esc(kindBadge) + '</span>' +
+            '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at)) + '</span>' +
+            '<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" aria-label="' + esc(D.rmAria) + '" title="' + esc(D.rmAria) + '">×</button></div>' +
             '<p class="vlt-item__label">' + esc(it.title || it.slug) + '</p>' +
             '<div class="vlt-item__foot">' +
-              (safeUrl(it.read) ? '<a class="vlt-btn" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
-              (safeUrl(it.href) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.href)) + '">' + esc(D.openDetail) + '</a>' : '') +
-              '<button type="button" class="vlt-btn vlt-btn--ghost" data-vlt-remove="' + esc(key) + '">' + esc(D.remove) + '</button>' +
+              (primary ? '<a class="vlt-btn" href="' + esc(primary) + '">' + esc(go) + '</a>' : '') +
+              (method === 'wish' && safeUrl(it.read) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
+              (method !== 'wish' && safeUrl(it.href) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.href)) + '">' + esc(D.openDetail) + '</a>' : '') +
             '</div>' +
           '</div></li>';
       } else {
         h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '">' +
           '<span class="vlt-thumb vlt-thumb--ico" aria-hidden="true">' + esc(it.ico || '🎮') + '</span>' +
           '<div class="vlt-item__main">' +
-            '<div class="vlt-item__top"><span class="vlt-badge">' + esc('🎮 ' + D.kindGame) + '</span><span class="vlt-badge vlt-badge--gold">' + esc(String(it.lang).toUpperCase()) + '</span>' +
-            '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at)) + '</span></div>' +
+            '<div class="vlt-item__top"><span class="vlt-badge">' + esc('🎮 ' + D.kindGame) + '</span>' +
+            '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at)) + '</span>' +
+            '<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" aria-label="' + esc(D.rmAria) + '" title="' + esc(D.rmAria) + '">×</button></div>' +
             '<p class="vlt-item__label">' + esc(it.title || it.slug) + '</p>' +
             '<div class="vlt-item__foot">' +
               (safeUrl(it.play) ? '<a class="vlt-btn" href="' + esc(safeUrl(it.play)) + '">' + esc(D.openPlay) + '</a>' : '') +
               (safeUrl(it.read) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
-              '<button type="button" class="vlt-btn vlt-btn--ghost" data-vlt-remove="' + esc(key) + '">' + esc(D.remove) + '</button>' +
             '</div>' +
           '</div></li>';
       }
@@ -435,17 +595,63 @@
     for (var i = 0; i < state.vault.length; i++) if (itemKey(state.vault[i]) === key) return state.vault[i];
     return null;
   }
+  /* ==== WAVE15.5 — 카드 × 정리 · 통일 확인 모달 (window.confirm 금지 · G30) ==== */
+  var modalEl = null, modalOk = null;
+  function ensureModal() {
+    if (modalEl) return modalEl;
+    modalEl = doc.createElement('div');
+    modalEl.className = 'vlt-modal';
+    modalEl.id = 'vltModal';
+    modalEl.hidden = true;
+    modalEl.innerHTML = '<div class="vlt-modal__card" role="dialog" aria-modal="true" aria-labelledby="vltModalT">' +
+      '<div class="vlt-modal__hd"><b id="vltModalT"></b></div>' +
+      '<div class="vlt-modal__bd"><p id="vltModalMsg"></p></div>' +
+      '<div class="vlt-modal__ft"><button type="button" class="vlt-mbtn vlt-mbtn--ghost" data-vm="cancel"></button>' +
+      '<button type="button" class="vlt-mbtn vlt-mbtn--ok" data-vm="ok"></button></div></div>';
+    doc.body.appendChild(modalEl);
+    modalEl.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t === modalEl) { closeModal(); return; }
+      var b = (t && t.closest) ? t.closest('[data-vm]') : null;
+      if (!b) return;
+      var ok = b.getAttribute('data-vm') === 'ok';
+      var fn = modalOk;
+      closeModal();
+      if (ok && fn) { try { fn(); } catch (e) {} }
+    });
+    return modalEl;
+  }
+  function openConfirm(msg, okLabel, onOk) {
+    var m = ensureModal();
+    m.querySelector('#vltModalT').textContent = D.rmAria;
+    m.querySelector('#vltModalMsg').textContent = msg || '';
+    var okb = m.querySelector('[data-vm="ok"]'); okb.textContent = okLabel || D.modalRemove;
+    m.querySelector('[data-vm="cancel"]').textContent = D.modalCancel;
+    modalOk = onOk;
+    m.hidden = false;
+    try { okb.focus(); } catch (e) {}
+  }
+  function closeModal() { if (modalEl) modalEl.hidden = true; modalOk = null; }
+
   function removeVaultItem(key) {
     var it = findVaultItem(key); if (!it) return;
-    var ok = true; try { ok = window.confirm(D.removeConfirm); } catch (e) {}
-    if (!ok) return;
-    removeLocalItem(it);
-    state.vault = readLocalAll();
-    paintVaultList(it.kind === 'game' ? 'games' : 'books');
-    var tok = token();
-    if (tok) {
-      delJson(API + '/vault/items', tok, { token: tok, id: it.id || 0, kind: it.kind, slug: it.slug, lang: it.lang }).then(function () {});
+    var method = it.unlock_method === 'owned' ? 'owned' : (it.unlock_method === 'ticket' ? 'ticket' : 'wish');
+    if (method === 'ticket' || method === 'owned') {
+      /* 권한(unlocked_slugs·owned_slugs)은 절대 삭제하지 않는다 — 목록에서만 숨김(hidden_slugs) */
+      openConfirm(D.msgKeep, D.modalHide, function () {
+        hideSlug(it.slug);
+        state.vault = readLocalAll();
+        paintVaultList('books'); paintVaultCounts();
+      });
+      return;
     }
+    openConfirm(D.msgWish, D.modalRemove, function () {
+      removeLocalItem(it);
+      state.vault = readLocalAll();
+      paintVaultList(it.kind === 'game' ? 'games' : 'books'); paintVaultCounts();
+      var tok = token();
+      if (tok) delJson(API + '/vault/items', tok, { token: tok, id: it.id || 0, kind: it.kind, slug: it.slug, lang: it.lang }).then(function () {});
+    });
   }
 
   function paintFortune() {
@@ -460,7 +666,7 @@
     state.items.forEach(function (it) {
       var kind = it.kind === 'west' ? D.kindWest : D.kindEast;
       h += '<li class="vlt-item" data-vid="' + esc(it.id) + '">' +
-        '<div class="vlt-item__top"><span class="vlt-badge">' + esc(kind) + '</span><span class="vlt-badge vlt-badge--gold">' + esc(String(it.lang || LANG).toUpperCase()) + '</span>' +
+        '<div class="vlt-item__top"><span class="vlt-badge">' + esc(kind) + '</span>' +
         '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at || it.updated_at)) + '</span></div>' +
         '<p class="vlt-item__label">' + esc(it.label || '\u2014') + '</p>' +
         '<div class="vlt-item__foot">' +
@@ -487,12 +693,12 @@
 
   function delFortune(id) {
     var tok = token(); if (!tok) return;
-    var ok = true; try { ok = window.confirm(D.delConfirm); } catch (e) {}
-    if (!ok) return;
-    fetch(API + '/vault/fortune', { method: 'DELETE', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ id: Number(id) }) })
-      .then(function (r) { return r.json().catch(function () { return null; }); })
-      .then(function () { return loadAll(); })
-      .catch(function () {});
+    openConfirm(D.delConfirm, D.del, function () {
+      fetch(API + '/vault/fortune', { method: 'DELETE', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ id: Number(id) }) })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function () { return loadAll(); })
+        .catch(function () {});
+    });
   }
 
   function paintConsult() {
@@ -508,7 +714,7 @@
       var topic = (D.topics && D.topics[it.topic]) || D.topics.general;
       var meta = fmt(D.metaQ, it.message_count || 0) + (it.tts_count ? ' · ' + D.metaTts : '') + ' · ' + (it.expired ? D.metaExpired : fmt(D.metaRemain, it.remaining_q || 0));
       h += '<li class="vlt-item" data-cid="' + esc(it.id) + '">' +
-        '<div class="vlt-item__top"><span class="vlt-badge">' + esc(topic) + '</span><span class="vlt-badge vlt-badge--gold">' + esc(String(it.lang || LANG).toUpperCase()) + '</span>' +
+        '<div class="vlt-item__top"><span class="vlt-badge">' + esc(topic) + '</span>' +
         '<span class="vlt-item__date">' + esc(fmtDate(it.created_at)) + '</span></div>' +
         '<p class="vlt-item__q">' + esc(it.question || '') + '</p>' +
         '<div class="vlt-item__foot"><span class="vlt-item__meta">' + esc(meta) + '</span>' +
@@ -592,7 +798,8 @@
     var p1 = getJson(API + '/vault/fortune?token=' + encodeURIComponent(tok), tok);
     var p2 = getJson(API + '/consult/my-sessions?token=' + encodeURIComponent(tok), tok);
     var p3 = syncVaultItems(tok);
-    return Promise.all([p1, p2, p3]).then(function (res) {
+    var p4 = syncMemberBooks(tok);
+    return Promise.all([p1, p2, p3, p4]).then(function (res) {
       var r1 = res[0], r2 = res[1];
       if ((r1.j && r1.j.ok) || (r2.j && r2.j.ok)) {
         state.loaded = true;
@@ -631,6 +838,8 @@
       var t = ev.target; if (!t || !t.closest) return;
       var tb = t.closest('.vlt-tab');
       if (tb) { state.tab = tb.getAttribute('data-vt') || 'books'; paintTab(); return; }
+      var cf = t.closest('[data-vfilter]');
+      if (cf) { state.filter = cf.getAttribute('data-vfilter') || 'all'; paintVaultList('books'); return; }
       var rm = t.closest('[data-vlt-remove]');
       if (rm) { removeVaultItem(rm.getAttribute('data-vlt-remove')); return; }
     });

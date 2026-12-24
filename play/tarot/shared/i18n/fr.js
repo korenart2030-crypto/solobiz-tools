@@ -128,7 +128,7 @@
     luckyColors: ['Or', 'Cramoisi', 'Émeraude', 'Bleu nuit', 'Violet', 'Gris argenté', 'Corail', 'Bleu canard', 'Ambre', 'Rose', 'Ivoire', 'Indigo'],
     luckyHours: ['7–9 h', '9–11 h', '11–13 h', '13–15 h', '15–17 h', '19–21 h'],
     footer: {
-      disclaimer: 'Cette lecture résume le symbolisme traditionnel du tarot et l’interprétation des rêves à titre de référence et de divertissement pour la journée. Pour toute décision médicale, juridique ou financière, consultez un professionnel.'
+      disclaimer: 'Cette lecture réunit symbolisme du tarot et interprétation des rêves pour votre référence et votre divertissement du jour. Elle ne garantit pas l’avenir — pour les décisions médicales, juridiques ou financières, consultez un professionnel qualifié.'
     }
   };
 })(window);

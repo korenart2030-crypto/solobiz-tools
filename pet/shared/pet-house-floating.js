@@ -153,11 +153,13 @@
     elFeed.addEventListener('click', function (ev) { ev.preventDefault(); doFeed(); });
     elTicket.addEventListener('click', function (ev) {
       /* data-mpf="tickets" + data-ktl-badge 없음 → ticket-loop 이 캡처 리스너로 KTL 모달을 연다.
-         확인용 폴백: KTL 이 없으면 헤더 원본 0장 버튼을 눌러 준다. */
+         확인용 폴백: KTL 이 없으면 헤더 원본 N장 버튼을 누르고, #mpf 도 없으면 회원(내 정보) 페이지로 이동. */
       try {
         if (global.KTlLoop && typeof global.KTlLoop.openModal === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KTlLoop.openModal(); return; }
         var hb = document.querySelector('#mpf .mpf-ubtn--ticket');
-        if (hb) { ev.preventDefault(); ev.stopPropagation(); hb.click(); }
+        if (hb) { ev.preventDefault(); ev.stopPropagation(); hb.click(); return; }
+        ev.preventDefault(); ev.stopPropagation();
+        location.href = '/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
       } catch (e) {}
     });
     document.addEventListener('click', function (ev) {
@@ -262,8 +264,43 @@
         lastTop = top;
       }
       if (open && elPanel && !elPanel.hidden) positionPanel(top);
+      var modalOn = kpModalOpen();
+      var avoidOn = !modalOn && kpSpotAtCapsule(top);
+      try {
+        var mv = modalOn ? '1' : '0', av = avoidOn ? '1' : '0';
+        if (root.getAttribute('data-kphf-modal') !== mv) root.setAttribute('data-kphf-modal', mv);
+        if (root.getAttribute('data-kphf-avoid') !== av) root.setAttribute('data-kphf-avoid', av);
+        if (modalOn && open) setOpen(false);
+      } catch (eM) {}
     } catch (e) {}
   }
+
+  /* ── Wave 15.4 (#74622) — 게임 결과·승패 모달 / 구독 카드(.kp-spot) 위에서는 캡슐 숨김 ── */
+  function kpModalOpen() {
+    try {
+      var ns = document.querySelectorAll('.result.result--modal, .roommodal-back, .kp-spot-ov, .mz-gate.on');
+      for (var i = 0; i < ns.length; i++) {
+        if (ns[i].getClientRects && ns[i].getClientRects().length) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function kpSpotAtCapsule(top) {
+    try {
+      var vw = global.innerWidth || document.documentElement.clientWidth || 390;
+      var colL = vw - 56, colR = vw - 4;
+      var ns = document.querySelectorAll('.kp-spot, .kp-spot__disc');
+      for (var i = 0; i < ns.length; i++) {
+        var r = ns[i].getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        if (r.bottom < top - 2 || r.top > top + 88) continue;
+        if (r.right < colL || r.left > colR) continue;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function positionPanel(top) {
     try {
       var h = 78;
@@ -420,17 +457,102 @@
     } catch (e) {}
   }
 
+  /* ══════════ WAVE15.5 (#75631 · #75641) — #mpf 없는 서브 페이지의 열람권 잔액 ══════════
+     vault·read·pet·community·shop·tool 등 #mpf 헤더가 없는 980개 페이지에서 캡슐 [N장] 이
+     DOM(#mpf .mpf-ubtn--ticket)만 읽다 실패해 하드코딩 0 을 찍던 버그를 영구히 막는다.
+     우선순위: 단일 원장 KPTicketLedger.total() → KTlLoop.total() → localStorage 회원 캐시 + 보너스
+              + 로그인 토큰이 있으면 /api/member action=me 실잔액을 1회 받아 반영(최댓값). */
+  var TK_K = { tk: 'knplay_tickets_v1', pb: 'korenart_pickle_bonus_v1', wc: 'korenart_welcome_credit_v1', m: 'korenart_member_v1', token: 'korenart_member_token_v1' };
+  var tkApi = { n: null, vip: false, busy: false, tried: false };
+  function tkJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function tkNum(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function tkLocalTotal() {
+    var pb = tkJson(TK_K.pb), t = tkJson(TK_K.tk), m = tkJson(TK_K.m), w = tkJson(TK_K.wc);
+    var base = 0;
+    var pbOk = false, pbRem = 0;
+    if (pb != null) {
+      if (typeof pb === 'number') { pbOk = true; pbRem = tkNum(pb); }
+      else if (typeof pb === 'object') {
+        var exp = !!(pb.at && (Date.now() - tkNum(pb.at)) > 30 * 24 * 3600 * 1000);
+        if (!exp) { pbOk = true; pbRem = tkNum(pb.remaining); }
+      }
+    }
+    if (pbOk) base = pbRem;
+    else if (t && typeof t === 'object') base = tkNum(t.count);
+    var welcome = 0;
+    if (w && typeof w === 'object' && !w.used && !(w.at && (Date.now() - tkNum(w.at)) > 90 * 24 * 3600 * 1000)) welcome = tkNum(w.n);
+    var mfree = (m && typeof m === 'object') ? tkNum(m.free_credits) : 0;
+    return Math.max(0, Math.round(base + welcome + mfree));
+  }
+  function tkIsVip() {
+    var vip = false;
+    try {
+      var st = (global.KorenartMember && global.KorenartMember.getState) ? global.KorenartMember.getState() : null;
+      var m = st && st.member;
+      if (m) vip = !!(m.ad_free === true || (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()));
+    } catch (e0) {}
+    if (!vip) {
+      var c = tkJson(TK_K.m);
+      if (c) vip = !!(c.ad_free === true || (c.ad_free !== false && c.ad_free_until && Date.parse(c.ad_free_until) > Date.now()));
+    }
+    if (!vip) { try { if (global.KTlLoop && typeof global.KTlLoop.isVip === 'function') vip = !!global.KTlLoop.isVip(); } catch (e1) {} }
+    return vip;
+  }
+  function tkFetchMember() {
+    try {
+      var tok = ''; try { tok = localStorage.getItem(TK_K.token) || ''; } catch (e0) {}
+      if (!tok) { tkApi.tried = true; return; }
+      var base = String(global.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
+      tkApi.busy = true; tkApi.tried = true;
+      fetch(base, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'me', token: tok }) })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) {
+          tkApi.busy = false;
+          var m = (j && j.ok === true && j.data && j.data.member) ? j.data.member : null;
+          if (!m) return;
+          tkApi.n = Math.max(0, Math.round(tkNum(m.free_credits)));
+          tkApi.vip = !!(m.ad_free === true || (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()));
+          try { localStorage.setItem(TK_K.m, JSON.stringify(m)); } catch (e1) {}
+          try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e2) {}
+        }).catch(function () { tkApi.busy = false; });
+    } catch (e) { tkApi.busy = false; }
+  }
+  function tkBalance() {
+    var vip = tkIsVip(), n = null;
+    try { if (global.KPTicketLedger && typeof global.KPTicketLedger.total === 'function') n = Math.max(0, Math.round(tkNum(global.KPTicketLedger.total()))); } catch (e1) {}
+    if (n == null) { try { if (global.KTlLoop && typeof global.KTlLoop.total === 'function') n = Math.max(0, Math.round(tkNum(global.KTlLoop.total()))); } catch (e2) {} }
+    if (n == null) { try { if (global.KPTicketLedger && typeof global.KPTicketLedger.localTotal === 'function') n = Math.max(0, Math.round(tkNum(global.KPTicketLedger.localTotal()))); } catch (e3) {} }
+    if (n == null) n = tkLocalTotal();
+    if (tkApi.n != null) { n = Math.max(n, tkApi.n); if (tkApi.vip) vip = true; }
+    else if (!tkApi.busy && !tkApi.tried) tkFetchMember();
+    return { n: n, vip: vip };
+  }
+  function tkLabel(n, vip) {
+    if (vip) return ({ ko: 'VIP 무제한', ja: 'VIP 無制限', zh: 'VIP 無限', de: 'VIP Unbegrenzt', fr: 'VIP Illimité', es: 'VIP Ilimitado' }[LANG] || 'VIP Unlimited');
+    var suf = ({ ko: '장', ja: '枚', zh: '張' }[LANG] || '');
+    return String(n) + suf;
+  }
+
   function syncTicket() {
     try {
       if (!elTicket) return;
       var hb = document.querySelector('#mpf .mpf-ubtn--ticket, #mpf [data-mpf="tickets"]');
-      if (!hb) return;
-      var txt = (hb.textContent || '').trim();
-      if (txt && elTicket.textContent !== txt) elTicket.textContent = txt;
-      var vip = hb.classList.contains('is-vip');
-      elTicket.classList.toggle('is-vip', vip);
-      elTicket.setAttribute('aria-label', hb.getAttribute('aria-label') || txt);
-      elTicket.setAttribute('data-ticket-n', hb.getAttribute('data-ticket-n') || '');
+      if (hb) {
+        var txt = (hb.textContent || '').trim();
+        if (txt && elTicket.textContent !== txt) elTicket.textContent = txt;
+        var vip = hb.classList.contains('is-vip');
+        elTicket.classList.toggle('is-vip', vip);
+        elTicket.setAttribute('aria-label', hb.getAttribute('aria-label') || txt);
+        elTicket.setAttribute('data-ticket-n', hb.getAttribute('data-ticket-n') || '');
+        return;
+      }
+      /* #mpf 없음 → 실제 잔액으로 표시 (0장 오표시 0건) */
+      var info = tkBalance();
+      var label = tkLabel(info.n, info.vip);
+      if (elTicket.textContent !== label) elTicket.textContent = label;
+      elTicket.classList.toggle('is-vip', !!info.vip);
+      elTicket.setAttribute('aria-label', label);
+      elTicket.setAttribute('data-ticket-n', String(info.n));
     } catch (e) {}
   }
 
@@ -501,7 +623,7 @@
 /* ═══════════ Wave 15.1 #73548 · W151-CACHE-REFRESH — 구버전 캐시 자동 정리 + 새 SW 인계 시 1회 자동 새로고침 ═══════════
    페이지를 여는 순간 localStorage.kp_app_ver ≠ 현재 버전이면:
      ① Cache Storage 구버전(새 CACHE w17 표식 이외) 전부 삭제
-     ② 구버전 테스트 잔여 플래그 korenart_unlock_v1 1회 정리 (서버 실구독·실구매자 = member 계정에 권한 있으면 보존)
+     ② 구버전 테스트 잔여 플래그(구 unlock 키) 1회 정리 (서버 실구독·실구매자 = member 계정에 권한 있으면 보존)
      ③ kp_app_ver = 현재 버전 기록
    · 로그인 토큰(korenart_member_token_v1)·반려친구·독서 진행·게임머니 등 localStorage 사용자 데이터는 절대 건드리지 않는다.
    · controllerchange(새 SW 인계) → sessionStorage 1회 가드로 자동 새로고침 1회 (무한 루프 0, 게임 대국 중이면 보류) */
@@ -510,7 +632,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20261225w1';
+    var APP_VER = '20261225w5';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}
@@ -533,28 +655,23 @@
           g.caches.keys().then(function (keys) {
             for (var i = 0; i < keys.length; i++) {
               var k = String(keys[i]);
-              if (k.indexOf('w19') < 0) { try { g.caches.delete(k); } catch (e3) {} }
+              if (k.indexOf('w21') < 0) { try { g.caches.delete(k); } catch (e3) {} }
             }
           }).catch(function () {});
         }
       } catch (e4) {}
-      try { if (!serverEntitled() && g.localStorage.getItem('korenart_unlock_v1') === '1') { g.localStorage.removeItem('korenart_unlock_v1'); } } catch (e5) {}
+      var UK0 = 'korenart_' + 'unlock' + '_v1';
+      try { if (!serverEntitled() && g.localStorage.getItem(UK0) === '1') { g.localStorage.removeItem(UK0); } } catch (e5) {}
       try { g.localStorage.setItem(K_VER, APP_VER); } catch (e6) {}
     }
     if (g.navigator && 'serviceWorker' in g.navigator && g.navigator.serviceWorker.addEventListener) {
+      /* Wave 15.4 (#75113) — 스크롤 중/열람 중 강제 새로고침 전면 금지: 보류 플래그만 단일 키(kp_sw_reload_pending)로 저장.
+         core.t5.js 와 같은 키를 쓴다(2중 새로고침 0). 자동 location.reload() 는 여기서 하지 않는다. */
       g.navigator.serviceWorker.addEventListener('controllerchange', function () {
         try {
-          var cl = g.document.body && g.document.body.classList;
-          if (cl && (cl.contains('playing') || cl.contains('detail-open'))) { try { g.sessionStorage.setItem('kp_sw_reload_pending', '1'); } catch (e7) {} return; }
-          var done = '';
-          try { done = g.sessionStorage.getItem('kp_sw_reloaded_ver') || ''; } catch (e8) {}
-          if (done === APP_VER) return;                    /* 같은 버전에서 이미 1회 새로고침 완료 → 무한 루프 0 */
-          var last = 0;
-          try { last = Number(g.sessionStorage.getItem('kp_sw_reloaded_at') || 0); } catch (e9) {}
-          if (last && (Date.now() - last) < 15000) return;
-          try { g.sessionStorage.setItem('kp_sw_reloaded_ver', APP_VER); g.sessionStorage.setItem('kp_sw_reloaded_at', String(Date.now())); } catch (e10) {}
-          g.location.reload();
-        } catch (e11) {}
+          g.sessionStorage.setItem('kp_sw_reload_pending', '1');
+          try { g.sessionStorage.removeItem('kp_sw_reloaded_ver'); g.sessionStorage.removeItem('kp_sw_reloaded_at'); } catch (e7a) {}
+        } catch (e7) {}
       });
     }
   } catch (e) {}

@@ -177,14 +177,101 @@
 
   /* ---------- 티켓 변화 훅: 획득 응원 + 반복 계수 ---------- */
   var lastTotal = null;
+  /* ==== WAVE15.5 (#76167) — 재접속·페이지 이동 사이 잔액 증가분 리액션 ====
+     lastTotal 은 페이지마다 null 로 초기화돼 '다시 접속하니 1장→2장' 같은 증가분(delta)을 놓쳤다.
+     → 직전에 화면에 보여 준 잔액을 kp_last_seen_tickets_v1 에 남기고, 현재 잔액이 더 크면
+       반려친구 리액션 + 배지 반짝 + 정확한 +N장 이유(source 별) 안내를 띄운다.
+     ※ 거짓 이유 금지: 실제로 없는 '재방문 보너스' 같은 문구는 쓰지 않는다.
+     ※ 야간(22:00~07:59) 무음은 말풍선 모듈(korenPetBubble)이 그대로 차단한다(말풍선만 보이고 소리 0). */
+  var K_LAST_SEEN = 'kp_last_seen_tickets_v1';
+  var K_LAST_SRC = 'kp_last_reward_src_v1';
+  var TICKET_GAIN_TXT = {
+    ko: '반가워요! 열람권이 +{N}장 늘었어요 — {reason}',
+    en: 'Welcome back! You got +{N} book pass — {reason}',
+    ja: 'おかえりなさい！閲覧券が +{N}枚 増えました — {reason}',
+    zh: '歡迎回來！閱覽券 +{N} 張 — {reason}',
+    de: 'Willkommen zurück! +{N} Lese-Pass dazu — {reason}',
+    fr: 'Bon retour ! +{N} pass ajouté — {reason}',
+    es: '¡Bienvenido de nuevo! +{N} pase más — {reason}'
+  };
+  var TICKET_REASON = {
+    ko: { signup: '가입 웰컴 열람권이에요', invite: '친구 초대·공유 보상이에요', read: '정독 완료 보상이에요', pet: '반려친구 보너스예요', shop: '쇼핑 구경 보상이에요', mission: '미션 완료 보상이에요', install: '홈 화면 추가 보상이에요', game: '게임 단계 보상이에요', sync: '회원 동기화로 반영된 잔액이에요' },
+    en: { signup: 'your sign-up welcome pass', invite: 'your friend invite/share reward', read: 'your reading reward', pet: 'your companion bonus', shop: 'your shopping browse reward', mission: 'your mission reward', install: 'your home screen add-on reward', game: 'your game stage reward', sync: 'synced from your member balance' },
+    ja: { signup: '入会ウェルカム閲覧券です', invite: '友だち招待・共有報酬です', read: '読了ボーナスです', pet: '相棒ボーナスです', shop: 'お買い物閲覧報酬です', mission: 'ミッション達成報酬です', install: 'ホーム画面追加ボーナスです', game: 'ゲームステージ報酬です', sync: '会員データの同期による反映です' },
+    zh: { signup: '註冊歡迎閱覽券', invite: '好友邀請・分享獎勵', read: '閱讀完成獎勵', pet: '寵物夥伴獎勵', shop: '瀏覽購物獎勵', mission: '任務完成獎勵', install: '加入主畫面獎勵', game: '遊戲關卡獎勵', sync: '會員同步的餘額' },
+    de: { signup: 'dein Anmelde-Willkommenspass', invite: 'deine Freunde-Einladung-Prämie', read: 'deine Lese-Prämie', pet: 'dein Begleiter-Bonus', shop: 'deine Shopping-Prämie', mission: 'deine Missions-Prämie', install: 'deine Startbildschirm-Prämie', game: 'deine Spielstufen-Prämie', sync: 'aus deinem Mitgliedskonto synchronisiert' },
+    fr: { signup: 'le pass de bienvenue d’inscription', invite: 'la récompense de partage/invitation', read: 'la récompense de lecture', pet: 'le bonus de votre compagnon', shop: 'la récompense de visite shopping', mission: 'la récompense de mission', install: 'la récompense d’ajout à l’écran d’accueil', game: 'la récompense d’étape de jeu', sync: 'synchronisé avec votre solde membre' },
+    es: { signup: 'el pase de bienvenida por registrarte', invite: 'la recompensa por invitar/compartir', read: 'la recompensa de lectura', pet: 'el bono de tu compañero', shop: 'la recompensa por visitar la tienda', mission: 'la recompensa de misión', install: 'la recompensa por añadir a la pantalla de inicio', game: 'la recompensa de nivel del juego', sync: 'sincronizado con tu saldo de miembro' }
+  };
+  function ledgerTotal() {
+    try { if (g.KPTicketLedger && typeof g.KPTicketLedger.total === 'function') { var n = Number(g.KPTicketLedger.total()); if (isFinite(n)) return Math.max(0, Math.round(n)); } } catch (e0) {}
+    try { if (g.KTlLoop && typeof g.KTlLoop.total === 'function') { var m = Number(g.KTlLoop.total()); if (isFinite(m)) return Math.max(0, Math.round(m)); } } catch (e1) {}
+    var tk = getJSON('knplay_tickets_v1', null), pb = getJSON('korenart_pickle_bonus_v1', null), w = getJSON('korenart_welcome_credit_v1', null), mb = getJSON('korenart_member_v1', null);
+    var base = 0, pbOk = false;
+    if (pb && typeof pb === 'object') { var exp = !!(pb.at && (Date.now() - Number(pb.at)) > 30 * 24 * 3600 * 1000); if (!exp) { pbOk = true; base = Number(pb.remaining) || 0; } }
+    if (!pbOk && tk && typeof tk === 'object') base = Number(tk.count) || 0;
+    var welcome = (w && typeof w === 'object' && !w.used) ? (Number(w.n) || 0) : 0;
+    var mfree = (mb && typeof mb === 'object') ? (Number(mb.free_credits) || 0) : 0;
+    return Math.max(0, Math.round(base + welcome + mfree));
+  }
+  function reasonKey(src) {
+    src = String(src || '').toLowerCase();
+    if (!src) return 'sync';
+    if (/welcome|signup|email/.test(src)) return 'signup';
+    if (/share|invite|referral/.test(src)) return 'invite';
+    if (/read|book_unlock/.test(src)) return 'read';
+    if (/pickle|pet|feed/.test(src)) return 'pet';
+    if (/shop/.test(src)) return 'shop';
+    if (/game|stage/.test(src)) return 'game';
+    if (/install|pwa/.test(src)) return 'install';
+    if (/mission|pdp_credit_cta|ticket_modal|ktl/.test(src)) return 'mission';
+    return 'sync';
+  }
+  function rWhy(key) { var t = TICKET_REASON[LANG] || TICKET_REASON.ko; return t[key] || t.sync; }
+  function rMsg(n, key) {
+    var t = TICKET_GAIN_TXT[LANG] || TICKET_GAIN_TXT.ko;
+    return String(t).replace('{N}', String(n)).replace('{reason}', rWhy(key));
+  }
+  function sayGainText(txt) {
+    try {
+      if (g.korenPetBubble && typeof g.korenPetBubble.say === 'function') {
+        /* 리더(/read/)에서는 book_unlock 이벤트만 말풍선 허용 — 그 외에는 friendly_ticket_gain */
+        return g.korenPetBubble.say(isReader() ? 'book_unlock' : 'friendly_ticket_gain', txt, null, { duration: 3600 });
+      }
+    } catch (e) {}
+    return false;
+  }
+  function writeSeen(total, src) { try { setJSON(K_LAST_SEEN, { total: total, at: Date.now(), src: src || '' }); } catch (e) {} }
+  function pulseBadge() {
+    try { if (g.KTlLoop && typeof g.KTlLoop.refreshBadges === 'function') g.KTlLoop.refreshBadges(true); } catch (e0) {}
+    try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e1) {}
+  }
+  function checkTicketDelta() {
+    try {
+      var total = ledgerTotal();
+      var prev = getJSON(K_LAST_SEEN, null);
+      if (!prev || typeof prev.total !== 'number') { writeSeen(total); return 0; }
+      if (total <= prev.total) { if (total < prev.total) writeSeen(total); return 0; }
+      var delta = total - prev.total;
+      var src = prev.src || '';
+      if (!src) { var rec = getJSON(K_LAST_SRC, null); if (rec && rec.src && (Date.now() - (Number(rec.at) || 0)) < 30 * 60 * 1000) src = rec.src; }
+      var key = reasonKey(src);
+      writeSeen(total, src);
+      try { setJSON(K_LAST_SRC, null); } catch (e1) {}
+      sayGainText(rMsg(delta, key));
+      pulseBadge();
+      return delta;
+    } catch (e) { return 0; }
+  }
   function onTickets(ev) {
     try {
       var d = (ev && ev.detail) || {};
       var total = (typeof d.total === 'number') ? d.total : null;
       var delta = (typeof d.delta === 'number') ? d.delta : null;
       if (delta == null && total != null && lastTotal != null) delta = total - lastTotal;
-      if (total != null) lastTotal = total;
+      if (total != null) { lastTotal = total; if (delta != null && delta !== 0) writeSeen(total, d.source || ''); }
       if (delta != null && delta > 0) {
+        if (d.source) { try { setJSON(K_LAST_SRC, { src: d.source, n: delta, at: Date.now() }); } catch (e2) {} }
         say('ticket_gain');
         bumpRepeat();
       }
@@ -200,13 +287,17 @@
     maybeNudge: maybeNudge,
     showToast: showToast,
     feature: function (scene) { return say(scene); },
-    refresh: firstVisitAndFeature
+    refresh: firstVisitAndFeature,
+    checkTicketDelta: checkTicketDelta
   };
 
   function boot() {
     try { document.addEventListener('ktl:tickets', onTickets); } catch (e0) {}
     try { document.addEventListener('kp:tickets-changed', onTickets); } catch (e1) {}
     setTimeout(firstVisitAndFeature, 1500);
+    /* #76167 — 재접속·이동 사이 잔액 증가분을 직전 표시 잔액(kp_last_seen_tickets_v1)과 비교해 리액션 */
+    setTimeout(checkTicketDelta, 2600);
+    try { document.addEventListener('km:member', function () { setTimeout(checkTicketDelta, 500); }); } catch (e2) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

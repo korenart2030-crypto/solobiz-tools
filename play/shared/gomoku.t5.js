@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-25 RB-P3-02 — AI 응수 setTimeout 가드: 세션 토큰 + 나가기(onCleanup) 시 전 타이머 해제 (유령 응수 0) */
+  var __kpSess = 0;
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 한 수 더 두면 바로 이기는 자리가 있는지(즉시 5목 위협) */
@@ -167,6 +169,10 @@
     titleKey: 'g_gomoku',
     stages: STAGES,
     render: function (root, ctx) {
+      /* 2026-12-25 RB-P3-02 — 이 판의 세션 토큰. onCleanup 이 타이머 전부 해제 + 세션 무효화 */
+      var __sess = ++__kpSess, __alive = true, __tids = [];
+      function __t(fn, ms) { var id = setTimeout(function () { if (!__alive || __sess !== __kpSess) return; fn(); }, ms); __tids.push(id); return id; }
+      if (ctx.onCleanup) ctx.onCleanup(function () { __alive = false; for (var i = 0; i < __tids.length; i++) clearTimeout(__tids[i]); __tids.length = 0; });
       var D = ctx.duel || null;
       var st = STAGES[ctx.stage], b = st.b, lv = st.lv;
       if (window.KP.room && KP.room.bigFor && KP.room.bigFor('gomoku')) lv = 8;   /* 🔥 고수 큰판 = 최고수 AI */
@@ -238,7 +244,7 @@
         KP.clear(cell);
         cell.appendChild(KP.h('span', { class: 'stone stone--' + (p === 1 ? 'b' : 'w') + ' is-drop' }));
         cell.classList.remove('is-placed'); void cell.offsetWidth; cell.classList.add('is-placed');
-        (function (cl) { setTimeout(function () { try { cl.classList.remove('is-placed'); } catch (e) {} }, 620); })(cell);
+        (function (cl) { __t(function () { try { cl.classList.remove('is-placed'); } catch (e) {} }, 620); })(cell);
         history.push([r, c]);
         markLast(r, c);
         if (!quiet && KP.sfx) KP.sfx.play('stone');
@@ -268,7 +274,7 @@
         if (history.length >= b * b) { finish(0, null); return; }
         if (hasImmediateWin(bd, b, 1)) vc('me', 'oneaway', '', { ms: 1300 });
         turn = 2; busy = true; updateStatus();
-        setTimeout(function () { aiTurn(); }, 240);
+        __t(function () { aiTurn(); }, 240);
       }
       function aiTurn() {
         if (over) return;

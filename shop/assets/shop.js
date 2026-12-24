@@ -59,9 +59,11 @@
     if (form && input && out) {
       form.addEventListener('submit', function (ev) {
         try { ev.preventDefault(); } catch (e) { return; }
+        /* WAVE15.5 (#75965) — 공식 link.coupang.com 숏링크 base 에는 쿼리를 붙이지 않는다(깨진 URL 방지) */
+        var base = form.getAttribute('data-search-base') || '';
+        if (/^https:\/\/link\.coupang\.com\//.test(base)) { out.href = base; try { out.click(); } catch (eGB) {} return; }
         var q = String(input.value || '').replace(/\s+/g, ' ').trim();
         if (!q) { try { input.focus(); } catch (e1) {} return; }
-        var base = form.getAttribute('data-search-base') || '';
         var tag = form.getAttribute('data-tag') || '';
         out.href = base + encodeURIComponent(q) + (tag ? ('&' + tag) : '');
         try { out.click(); } catch (e2) {}
@@ -123,7 +125,7 @@
       }
 
       /* d) books unlocked with free passes on this device */
-      if (lsGet('korenart_unlock_v1')) {
+      if (lsGet('korenart_buycode_v2')) {
         addScore(scores, 'book', 2);
         details.book = 1;
       }
@@ -328,18 +330,21 @@
   try { window.addEventListener('load', fit); window.addEventListener('resize', fit); } catch (e) {}
 })();
 
-/* 2026-12-24 v3 (#66736·#66745·#66765 · #67429/#67453) — 쇼핑 클릭 미션: 추천 상품 구경 → 열람권 +1장 (하루 최대 1장)
-   · 탭하는 순간 지급하지 않는다: 새 창으로 실제 이동(페이지 숨김) 후 최소 5초 이상 머물렀다 돌아왔을 때만 지급
-   · 새 창이 숨김을 일으키지 않는 환경은 최소 8초 체류 후 지급 (타이머 폴백) */
+/* ==== Wave 15.5 (#75664) — 쇼핑 클릭 열람권 가드 보강 ====
+   · 예전: 클릭 시각(p.t)만 저장 → 페이지가 계속 보여도 8초 후 지급 / 탭을 닫았다 다시 열면 즉시 지급(구멍)
+   · 이제: ① 클릭은 '구경 시작'만 기록  ② 실제로 이 창이 hidden/blur 된 시각(left)을 따로 기록
+            ③ 돌아와서 left 로부터 최소 5초 이상 실제로 머문 경우에만 지급
+            ④ hidden/blur 를 한 번도 겪지 않았거나, 다른 세션에서 남은 stale pending 은 지급 없이 폐기 */
 (function () {
   var K = 'knplay_shop_click_day_v1';
   var KPENDING = 'knplay_shop_click_pending_v1';
-  var MIN_AWAY_MS = 5000, MIN_FALLBACK_MS = 8000;
-  var sawHidden = false;
+  var MIN_AWAY_MS = 5000, STALE_MS = 30 * 60 * 1000;
+  var leftAt = 0, sawLeave = false;
   function today() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); } catch (e) { return ''; } }
   function usedToday() { try { return localStorage.getItem(K) === today(); } catch (e) { return true; } }
   function readPending() { try { var o = JSON.parse(localStorage.getItem(KPENDING) || 'null'); return (o && o.day === today()) ? o : null; } catch (e) { return null; } }
-  function writePending() { try { localStorage.setItem(KPENDING, JSON.stringify({ day: today(), t: Date.now() })); } catch (e) {} }
+  function writePending() { try { localStorage.setItem(KPENDING, JSON.stringify({ day: today(), t: Date.now(), left: 0 })); } catch (e) {} }
+  function setLeft(ts) { try { var o = readPending(); if (!o) return; o.left = ts; localStorage.setItem(KPENDING, JSON.stringify(o)); } catch (e) {} }
   function clearPending() { try { localStorage.removeItem(KPENDING); } catch (e) {} }
   function markDone() {
     try {
@@ -353,14 +358,19 @@
     try {
       if (usedToday()) { clearPending(); markDone(); return; }
       var p = readPending(); if (!p) return;
-      var away = Date.now() - p.t;
-      if (sawHidden ? (away >= MIN_AWAY_MS) : (away >= MIN_FALLBACK_MS)) {
-        try { localStorage.setItem(K, today()); } catch (e0) {}
-        clearPending();
-        if (window.KTlLoop && typeof window.KTlLoop.add === 'function') window.KTlLoop.add(1, 'shop_click');
-        markDone();
-      }
+      if (p.t && (Date.now() - p.t) > STALE_MS) { clearPending(); return; }
+      if (!p.left) return;                       /* 실제 이탈(hidden/blur) 관찰 전에는 절대 지급하지 않는다 */
+      if ((Date.now() - p.left) < MIN_AWAY_MS) return;
+      try { localStorage.setItem(K, today()); } catch (e0) {}
+      clearPending(); sawLeave = false; leftAt = 0;
+      if (window.KTlLoop && typeof window.KTlLoop.add === 'function') window.KTlLoop.add(1, 'shop_click');
+      markDone();
     } catch (e) {}
+  }
+  function leaveNow() {
+    if (leftAt) return;
+    leftAt = Date.now(); sawLeave = true;
+    setLeft(leftAt);
   }
   document.addEventListener('click', function (ev) {
     try {
@@ -369,12 +379,19 @@
       var href = a.getAttribute('href') || '';
       if (!/coupang\.com|link\.coupang|amazon\.|amzn\.to|shopee\.tw/.test(href)) return;
       if (usedToday()) { markDone(); return; }
-      if (!readPending()) writePending();     /* 지급은 하지 않고 '구경 시작'만 기록 */
+      if (!readPending()) { writePending(); leftAt = 0; sawLeave = false; }
     } catch (e) {}
   }, true);
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { if (readPending()) sawHidden = true; return; }
+    if (document.hidden) { leaveNow(); return; }
     tryGrant();
+  });
+  window.addEventListener('blur', function () { try { if (readPending()) leaveNow(); } catch (e) {} });
+  window.addEventListener('focus', function () { tryGrant(); });
+  window.addEventListener('pageshow', function (ev) {
+    /* 이전 세션에서 남은 pending(탭을 바로 닫고 다시 연 경우)은 이탈 관찰이 없으므로 폐기 */
+    if (ev && ev.persisted) return;
+    if (!sawLeave && readPending()) clearPending();
   });
   setInterval(function () { if (!document.hidden) tryGrant(); }, 1000);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (usedToday()) markDone(); });

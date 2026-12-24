@@ -9,7 +9,7 @@ window.CONSULT_I18N = {
  "back": "← Retour à votre thème natal",
  "badge": "Recommandé",
  "heroTitle": "🔮 Conseil IA Vie & Avenir",
- "heroSub": "Un Conseil IA Vie & Avenir fondé sur les formules traditionnelles d’astrologie, de Tarot de Marseille et de numérologie, appuyé sur un vaste ensemble de données. Sans fatigue ni précipitation : elle lit votre thème natal, vos maisons, vos transits et vos projets, pas à pas.",
+ "heroSub": "Un Conseil IA Vie & Avenir fondé sur les formules traditionnelles d’astrologie, de Tarot de Marseille et de numérologie, appuyé sur un vaste ensemble de données. Sans fatigue ni précipitation : il lit votre thème natal, vos maisons, vos transits et vos projets, pas à pas.",
  "honest": "Une IA répond, pas un humain — calculs rigoureux fondés sur des formules traditionnelles et des données.",
  "engineLine": "Moteur d’IA récent et éprouvé (OpenAI API) + système d’analyse dédié au thème natal et au tarot — contrairement à une IA de chat générale : calcul automatique du thème et des transits, 72 heures de consultation continue et un dossier A4/PDF sans publicité à conserver à vie.",
  "enginePowered": "powered by OpenAI API",
@@ -40,7 +40,7 @@ window.CONSULT_I18N = {
  "compareValue": "Consultation téléphonique habituelle (20 min) : env. 50–59 € → 2,99 € (env. 94 % moins cher)",
  "compareNote": "Référence basée sur les prix moyens publics locaux (variable selon le prestataire, la personne et la durée)",
  "cheapLine": "Bien moins cher qu’une vraie consultation humaine !",
- "phoneLine": "Une consultation par téléphone est aussi possible, mais peut coûter nettement plus cher.",
+ "phoneLine": "",
  "strengths": [
   "Sources traditionnelles : astrologie, Tarot de Marseille, numérologie",
   "Analyse croisée d’un vaste ensemble de données",
@@ -120,7 +120,7 @@ window.CONSULT_I18N = {
  "errExpired": "La période de conservation de 72 heures est terminée. Veuillez commencer une nouvelle consultation.",
  "errUpstream": "Le service IA est momentanément chargé. Cette question n’a pas été décomptée — veuillez la renvoyer dans un instant.",
  "privacyLabel": "Politique de confidentialité",
- "disclaimer": "Les lectures sont indicatives ; les grandes décisions vous appartiennent.",
+ "disclaimer": "Un rapport de réflexion ponctuel rédigé par IA, pour la lucidité et le divertissement — sans prédiction ni garantie, sans valeur médicale, juridique ou financière.",
  "promoBadge": "🔮 Conseil IA Vie & Avenir · Recommandé",
  "promoTitles": {
   "love": "Amour — aller plus loin avec le Conseil IA Vie & Avenir",

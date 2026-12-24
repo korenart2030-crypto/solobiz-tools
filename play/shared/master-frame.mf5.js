@@ -106,11 +106,11 @@
     es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
       tickets: '🎫 {N}', vip: '👑 VIP Ilimitado', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app …',
       tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología', '🛍 Tienda'], tabsAria: ['Libros & webtoons', 'Juegos', 'Astrología', 'Tienda'],
-      startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elija qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puede cambiarla cuando quiera.',
+      startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elige qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puedes cambiarla cuando quieras.',
       optStore: ['📚 Primero libros y webtoons', 'ebooks, guías de examen, webtoons, herramientas web'], optPlay: ['🎮 Primero juegos', '100 juegos gratis'], optFortune: ['🔮 Primero astrología', 'Carta natal, tarot, edad cerebral, ayudas'],
       openNow: 'Abrir ahora →', setThis: 'Usar esta', current: '✓ Configurado ahora',
-      saved: '✓ Guardado — la app se abrirá en esta pantalla la próxima vez.', note: 'Se aplica la próxima vez que abra la app desde la pantalla principal. La pantalla actual no cambia.',
-      install: '📲 Añadir a pantalla de inicio', installNote: 'Añádalo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
+      saved: '✓ Guardado — la app se abrirá en esta pantalla la próxima vez.', note: 'Se aplica la próxima vez que abras la app desde la pantalla principal. La pantalla actual no cambia.',
+      install: '📲 Añadir a pantalla de inicio', installNote: 'Añádelo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
       guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone Safari: Compartir → «Añadir a pantalla de inicio».', close: 'Cerrar', reinstallHint: '¿Borraste el icono? Instalar de nuevo aquí' }
   };
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
@@ -164,8 +164,8 @@
     en: { login: 'Log in', signup: 'Sign up', logout: 'Log out', myacct: 'Account', start: 'Start' },
     ja: { login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ', start: '起動' },
     zh: { login: '登入', signup: '免費註冊', logout: '登出', myacct: '帳戶', start: '啟動' },
-    de: { login: 'Login', signup: 'Anmelden', logout: 'Abmelden', myacct: 'Konto', start: 'Start' },
-    fr: { login: 'Entrer', signup: 'Inscrire', logout: 'Quitter', myacct: 'Compte', start: 'Démarrer' },
+    de: { login: 'Login', signup: 'Registrieren', logout: 'Abmelden', myacct: 'Konto', start: 'Start' },
+    fr: { login: 'Connexion', signup: 'Inscription', logout: 'Déconnexion', myacct: 'Compte', start: 'Démarrer' },
     es: { login: 'Entrar', signup: 'Registro', logout: 'Salir', myacct: 'Cuenta', start: 'Inicio' }
   };
   var TSX = TS[LANG] || TS.en;
@@ -1032,7 +1032,7 @@
       if (__pin6Loading) return;
       __pin6Loading = true;
       var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
-      var v = '?v=20261225w1';
+      var v = '?v=20261225w5';
       if (!document.getElementById('kpin6-css')) {
         var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
         l.href = base + '/store/assets/js/pin6-wire.css' + v;
@@ -1168,7 +1168,7 @@
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w1'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w5'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}
@@ -1203,7 +1203,7 @@
           if (tabs[i].scrollWidth > tabs[i].clientWidth + 1) { ok = false; break; }
           /* 2026-12-25 Wave 15.3 (육안검수) — fr 전용: 중앙정렬 텍스트가 좌우 테두리에 닿지 않도록 글씨 실폭 기준 여유 4px 이상 확보(390 실측 5px).
              다른 6개국은 위 scrollWidth 조건만 그대로라 계산 결과 변화 0. */
-          if (LANG === 'fr') {
+          if (LANG === 'fr' || LANG === 'en' || LANG === 'es' || LANG === 'de') {
             try {
               var rg = document.createRange(); rg.selectNodeContents(tabs[i]);
               if (rg.getBoundingClientRect().width > tabs[i].clientWidth - 4) { ok = false; break; }
@@ -1334,7 +1334,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261225w1', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261225w5', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */

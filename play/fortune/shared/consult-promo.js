@@ -31,6 +31,9 @@
     return null;
   }
 
+  /* Wave 15.4 (#74622 · #75161) — 슬림 배너 모바일 짧은 CTA 라벨 (한 줄 유지) */
+  var CTA_SHORT = {"ko": "상담 받으러 가기 →", "en": "Start a reading →", "ja": "相談へ進む →", "zh": "前往諮詢 →", "de": "Zur Beratung →", "fr": "Voir la consultation →", "es": "Ir a la consulta →"};
+
   function isVip() {
     try { if (g.KTlLoop && typeof g.KTlLoop.isVip === 'function' && g.KTlLoop.isVip()) return true; } catch (e0) { }
     try { if (g.KPAdTrial && typeof g.KPAdTrial.active === 'function' && g.KPAdTrial.active()) return true; } catch (eAdj) { }
@@ -154,7 +157,7 @@
       h += '<span class="ac-feature__badge">' + esc(w3Plain(badge)) + '</span>';
       h += '<h2 class="ac-feature__t">' + esc(w3Plain(title)) + '</h2>';
       h += '<p class="ac-feature__mini">' + esc(w3Plain(mini)) + '</p>';
-      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain((c && c.cta_link) || D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
+      h += '<a class="ac-feature__btn" href="consult/">' + esc(CTA_SHORT[LANG] || w3Plain((c && c.cta_link) || D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
       h += '</div>';
       el.innerHTML = h;
       hero.parentNode.insertBefore(el, hero.nextSibling);

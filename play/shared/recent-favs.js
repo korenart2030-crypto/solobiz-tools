@@ -74,12 +74,12 @@
 
   var TITLE = {
     ko: '☆ 내가 자주 찾는 것',
-    en: '☆ My Frequent Picks',
+    en: '☆ Recently Viewed',
     ja: '☆ よく見るもの',
     zh: '☆ 我常看的',
     de: '☆ Häufig besucht',
-    fr: '☆ Mes visites fréquentes',
-    es: '☆ Mis visitas frecuentes'
+    fr: '☆ Consultés récemment',
+    es: '☆ Visitados recientemente'
   };
   /* 2026-12-24 — 사주·운세 탭 고정 「🗂️ 내 보관함」 칩 (흰 배경 + 2px #10368B 테두리 + 굵은 #10368B 글씨) → 통합 2탭 /store/vault/ */
   var VAULT_LABEL = { ko: '내 보관함', en: 'My Library', ja: 'マイ保管庫', zh: '我的收藏庫', de: 'Meine Sammlung', fr: 'Ma bibliothèque', es: 'Mi biblioteca' };

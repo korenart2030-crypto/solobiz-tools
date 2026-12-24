@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KP = window.KP;
+  /* 2026-12-25 RB-P3-02 — AI 응수 setTimeout 가드: 세션 토큰 + 나가기(onCleanup) 시 전 타이머 해제 (유령 응수 0) */
+  var __kpSess = 0;
   /* 2026-12-22 Wave 2 — 피아 방향성 콜아웃(나=아래 · 상대/AI=위) */
   function vc(who, key, extra, opts) { try { if (KP.voice && KP.voice.game) return KP.voice.game(who, key, extra, opts); } catch (e) {} return false; }
   /* 16단계: 초급 15급~12급(5×5) → 중급 10급~5급 · 고급 4급~1급 · 최고난도 초단·고단(9×9) */
@@ -270,6 +272,10 @@
     titleKey: 'g_shogi',
     stages: STAGES,
     render: function (root, ctx) {
+      /* 2026-12-25 RB-P3-02 — 이 판의 세션 토큰. onCleanup 이 타이머 전부 해제 + 세션 무효화 */
+      var __sess = ++__kpSess, __alive = true, __tids = [];
+      function __t(fn, ms) { var id = setTimeout(function () { if (!__alive || __sess !== __kpSess) return; fn(); }, ms); __tids.push(id); return id; }
+      if (ctx.onCleanup) ctx.onCleanup(function () { __alive = false; for (var i = 0; i < __tids.length; i++) clearTimeout(__tids[i]); __tids.length = 0; });
       var D = ctx.duel || null;
       var st = STAGES[ctx.stage], w = st.w, h = st.h, lv = st.lv;
       /* 2026-12-23 F03 — 5×5 初級ミニ将棋 / 9×9 標準将棋 구분 라벨 */
@@ -396,7 +402,7 @@
       }
       function fly(mv) { try { if (mv && mv.from != null) KP.flyMove(board.cells[Math.floor(mv.to / w)][mv.to % w], Math.floor(mv.from / w), mv.from % w, Math.floor(mv.to / w), mv.to % w); } catch (e) {} }
       function dropFx(mv) {
-        try { if (mv && mv.drop) { var dc = board.cells[Math.floor(mv.to / w)][mv.to % w]; if (dc) { dc.classList.remove('is-drop'); void dc.offsetWidth; dc.classList.add('is-drop'); setTimeout(function () { dc.classList.remove('is-drop'); }, 420); } } } catch (e) {}
+        try { if (mv && mv.drop) { var dc = board.cells[Math.floor(mv.to / w)][mv.to % w]; if (dc) { dc.classList.remove('is-drop'); void dc.offsetWidth; dc.classList.add('is-drop'); __t(function () { dc.classList.remove('is-drop'); }, 420); } } } catch (e) {}
       }
       function capFx(to, capHtml) {
         try { if (capHtml && KP.fx && KP.fx.captureGhost) { var cc = board.cells[Math.floor(to / w)][to % w]; if (cc) KP.fx.captureGhost(cc, capHtml, 'shogi'); } } catch (e) {}
@@ -426,7 +432,7 @@
         var opLegal = legalMoves(state, w, h, -1);
         if (!opLegal.length) { winGame(); return; }
         busy = true; statusText();
-        setTimeout(function () {
+        __t(function () {
           var ai = aiMove(state, w, h, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }

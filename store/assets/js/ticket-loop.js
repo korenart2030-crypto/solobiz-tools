@@ -140,7 +140,9 @@
      제휴 카드(.mz-aff/.affslot/.affbox)·미션·이메일 등록·피클 배너는 유지한다(수익·유입 보존).
      유료 구독자(ad_free===true)는 기존 html.mz-adfree CSS 가 광고·제휴·미션까지 0% 숨긴다. */
   var KP_TRIAL_HIDE = [
-    '[data-mz-ad]', '.mz-ad', '.mz-adslot', '.mz-topstrip', '[data-mz-top]', '[data-mz-preview-ad]', '[data-mz-free-ad]', '.mz-freead', '.mz-midblock', '.mz-trialnote',
+    /* Wave 15.4 (#74649 · #75412) — 체험(kp-adfree-trial)은 AdSense 배너(.adsbygoogle 등)만 숨기고
+       제휴·소장·구독 폴백 카드(.mz-adslot / [data-mz-preview-ad] / [data-mz-free-ad] 안)는 유지한다 */
+    '[data-mz-ad]', '.mz-ad', '.mz-topstrip', '[data-mz-top]', '.mz-freead', '.mz-midblock', '.mz-trialnote',
     '.ad-slot', '.ad-box', '.adbox', '.adsbygoogle', '.adlbl', '.ad-label', '.ad-ph', '.ad-slot-inner', '[data-kp-ad]'
   ];
   function kpTrialCss() {
@@ -188,7 +190,7 @@
         g1: '① 오른쪽 위 ⋮ 메뉴 누르기', g2: '② 홈 화면에 추가 / 앱 설치 누르기', g3: '③ 추가 누르면 끝!',
         g1i: '① 아래 □↑(공유) 버튼 누르기', g2i: '② 홈 화면에 추가 누르기', g3i: '③ 추가 누르면 끝!',
         goChrome: '🌐 크롬으로 열어 바로 설치하기',
-        gDone: '✅ 추가했어요 — 보상 받기', notInstalled: '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열어 주시면 보상이 자동 지급돼요!', later: '나중에', close: '닫기',
+        gDone: '✅ 추가했어요 — 보상 받기', notInstalled: '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열고 무료 로그인(이메일)하면 보상이 자동 지급돼요!', later: '나중에', close: '닫기',
         okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 배너 광고 없음',
         rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
         rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
@@ -496,7 +498,7 @@
       var ok = el('button', 'kp-ircta__btn', T.gDone); ok.type = 'button'; ok.setAttribute('data-kp-irguide-done', '1');
       ok.addEventListener('click', function () {
         if (!isTrulyInstalled()) {
-          notiEl.textContent = T.notInstalled || '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열어 주시면 보상이 자동 지급돼요!';
+          notiEl.textContent = T.notInstalled || '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열고 무료 로그인(이메일)하면 보상이 자동 지급돼요!';
           notiEl.hidden = false;
           try { notiEl.classList.remove('is-pop'); void notiEl.offsetWidth; notiEl.classList.add('is-pop'); } catch (eN) {}
           try { if (window.KP && KP.track) KP.track('install_reward_not_installed_tap', { kind: kind || '' }); } catch (eT2) {}
@@ -741,7 +743,7 @@
       def: '무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓. (무광고는 단권 구매·구독 전용)',
       exchange: '🎫 1장 → 게임머니 교환', exchangeNote: '열람권 1장 = 게임머니 1,000 ({U})', exchangeOk: '🎫 열람권 1장 → 게임머니 +{U} 충전 완료!', exchangeNone: '교환할 열람권이 없어요. 아래 무료 받기로 1장 받으세요.',
       earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: '② 친구 초대 — 상시 (전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장)', step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
-      missionT: '🎁 무료 미션 20초 — +5장', missionS: '미션 한 번 하면 원하는 책 5권이 열람권으로 지급됩니다.', missionB: '🎁 미션 하러 가기',
+      missionT: '🎁 무료 미션 — 무료 회원 가입 후 +5장', missionS: '미션 한 번 하면 원하는 책 5권이 열람권으로 지급됩니다.', missionB: '🎁 미션 하러 가기',
       shareT: '💌 전하기 +1장 · 친구 가입 시 +3장', shareS: '링크 전하기는 하루 최대 2장(+1장/회) · 초대받은 친구가 이메일 등록(가입 완료)하면 +3장을 더 드려요.', shareB: '💌 내 초대 링크 복사',
       shareCap: '오늘 전하기 보상 2/2장 완료 — 내일 다시 받을 수 있어요', shareCopied: '💌 초대 링크를 복사했어요 — 친구에게 보내면 +1장!',
       subT: '👑 무광고 구독 — 광고 0 · 잠금 없이 전부', subS: '광고를 100% 없애고 모든 책·웹툰을 열람권 없이 끝까지 봅니다.', subB: '✨ 무광고 구독 보기',
@@ -755,7 +757,7 @@
       def: 'A free book pass keeps the ads and opens the book or webtoon all the way past the 20%·30% preview lock. (Ad-free is only for single purchases and subscriptions.)',
       exchange: '🎫 1 pass → exchange for game money', exchangeNote: '1 pass = 1,000 game money ({U})', exchangeOk: '🎫 1 pass → +{U} game money added!', exchangeNone: 'No pass to exchange. Get 1 free below.',
       earnTitle: 'Get more free', step1: '① Free missions — just once', step2: '② Invite friends — always (Share +1 pass · max 2 a day · +3 when a friend verifies email)', step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
-      missionT: '🎁 20-second free mission — +5 passes', missionS: 'One quick mission adds 5 passes for any books you want.', missionB: '🎁 Go to mission',
+      missionT: '🎁 Free mission — sign up free and return for +5 passes', missionS: 'One quick mission adds 5 passes for any books you want.', missionB: '🎁 Go to mission',
       shareT: '💌 Share +1 · +3 when a friend signs up', shareS: 'Sharing your link gives +1 pass, up to 2 a day. When your invited friend completes email sign-up, you get +3 more.', shareB: '💌 Copy my invite link',
       shareCap: "Today's share reward 2/2 done — you can get it again tomorrow", shareCopied: '💌 Invite link copied — send it to a friend for +1 pass!',
       subT: '👑 Ad-free subscription — 0 ads · everything open', subS: 'Removes 100% of ads and opens every book & webtoon to the end without passes.', subB: '✨ See ad-free plans',
@@ -769,7 +771,7 @@
       def: '無料閲覧券 = 広告はそのまま、本・ウェブトゥーンの20%・30%ロック以降を最後まで100%開くチケット。（広告なしは単冊購入・サブスク限定）',
       exchange: '🎫 1枚 → ゲームマネーに交換', exchangeNote: '閲覧券1枚 = ゲームマネー 1,000（{U}）', exchangeOk: '🎫 閲覧券1枚 → ゲームマネー +{U} チャージ完了！', exchangeNone: '交換できる閲覧券がありません。下の無料受取から1枚どうぞ。',
       earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: '② 友だち招待 — いつでも（共有 +1枚 · 1日最大2枚 · 友だちがメール認証登録で +3枚）', step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
-      missionT: '🎁 無料ミッション20秒 — +5枚', missionS: 'ミッション1回で好きな本5冊分の閲覧券が付与されます。', missionB: '🎁 ミッションへ',
+      missionT: '🎁 無料ミッション — 無料会員登録して戻ると +5枚', missionS: 'ミッション1回で好きな本5冊分の閲覧券が付与されます。', missionB: '🎁 ミッションへ',
       shareT: '💌 共有 +1枚 · 友だち登録で +3枚', shareS: 'リンク共有は1日最大2枚（1回+1枚）· 招待された友だちがメール登録（登録完了）すると+3枚。', shareB: '💌 招待リンクをコピー',
       shareCap: '本日の共有報酬 2/2枚 完了 — 明日また受け取れます', shareCopied: '💌 招待リンクをコピーしました — 友だちに送ると+1枚！',
       subT: '👑 広告なしサブスク — 広告0・全部オープン', subS: '広告を100%消して、すべての本・ウェブトゥーンを閲覧券なしで最後まで。', subB: '✨ 広告なしプランを見る',
@@ -783,7 +785,7 @@
       def: '免費閱覽券 = 廣告照常包含，可把書籍・條漫的 20%·30% 鎖定之後一路開到 100% 的票券。（無廣告僅限單冊購買・訂閱）',
       exchange: '🎫 1張 → 兌換遊戲金幣', exchangeNote: '閱覽券 1 張 = 遊戲金幣 1,000（{U}）', exchangeOk: '🎫 閱覽券 1 張 → 遊戲金幣 +{U} 已儲值！', exchangeNone: '沒有可兌換的閱覽券，請從下方免費領取 1 張。',
       earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: '② 邀請好友 — 隨時（分享 +1 張 · 每天最多 2 張 · 好友信箱驗證註冊 +3 張）', step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
-      missionT: '🎁 免費任務 20 秒 — +5 張', missionS: '完成一次任務，立刻贈送可看 5 本書的閱覽券。', missionB: '🎁 前往任務',
+      missionT: '🎁 免費任務 — 免費註冊後回來 +5 張', missionS: '完成一次任務，立刻贈送可看 5 本書的閱覽券。', missionB: '🎁 前往任務',
       shareT: '💌 分享 +1 張 · 好友註冊 +3 張', shareS: '分享連結每天最多 2 張（每次 +1 張）· 受邀好友完成信箱註冊（註冊完成）再送 +3 張。', shareB: '💌 複製我的邀請連結',
       shareCap: '今日分享獎勵 2/2 張已完成 — 明天可再領', shareCopied: '💌 已複製邀請連結 — 傳給好友 +1 張！',
       subT: '👑 無廣告訂閱 — 0 廣告・全部解鎖', subS: '移除 100% 廣告，所有書籍・條漫不用閱覽券就能看到最後。', subB: '✨ 查看無廣告方案',
@@ -797,7 +799,7 @@
       def: 'Ein Gratis-Lesepass behält die Werbung und öffnet Buch oder Webtoon über die 20 %·30 %-Sperre hinaus bis zum Ende. (Werbefrei gilt nur für Einzelkauf & Abo.)',
       exchange: '🎫 1 Pass → in Spielgeld tauschen', exchangeNote: '1 Pass = 1.000 Spielgeld ({U})', exchangeOk: '🎫 1 Pass → +{U} Spielgeld gutgeschrieben!', exchangeNone: 'Kein Pass zum Tauschen. Hol dir unten einen gratis.',
       earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: '② Freunde einladen — jederzeit (Teilen +1 Pass · max. 2 pro Tag · +3 wenn ein Freund die E-Mail bestätigt)', step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
-      missionT: '🎁 20-Sekunden-Gratismission — +5 Pässe', missionS: 'Eine kurze Mission bringt 5 Pässe für beliebige Bücher.', missionB: '🎁 Zur Mission',
+      missionT: '🎁 Gratis-Mission — kostenlos registrieren und zurückkehren: +5 Pässe', missionS: 'Eine kurze Mission bringt 5 Pässe für beliebige Bücher.', missionB: '🎁 Zur Mission',
       shareT: '💌 Teilen +1 · +3 bei Anmeldung eines Freundes', shareS: 'Link teilen bringt +1 Pass, max. 2 pro Tag. Meldet sich der eingeladene Freund mit E-Mail an, gibt es +3 dazu.', shareB: '💌 Einladungslink kopieren',
       shareCap: 'Heutige Teilen-Belohnung 2/2 erledigt — morgen wieder verfügbar', shareCopied: '💌 Einladungslink kopiert — an einen Freund senden für +1 Pass!',
       subT: '👑 Werbefreies Abo — 0 Werbung · alles offen', subS: 'Entfernt 100 % der Werbung und öffnet jedes Buch & Webtoon ohne Pässe bis zum Ende.', subB: '✨ Werbefreie Tarife ansehen',
@@ -811,7 +813,7 @@
       def: "Un passe de lecture gratuit garde la publicité et ouvre le livre ou le webtoon jusqu'au bout, au-delà du verrou de 20 %·30 %. (Sans pub : achat à l'unité ou abonnement uniquement.)",
       exchange: '🎫 1 passe → échanger contre de la monnaie de jeu', exchangeNote: '1 passe = 1 000 de monnaie de jeu ({U})', exchangeOk: '🎫 1 passe → +{U} de monnaie de jeu ajoutés !', exchangeNone: "Aucun passe à échanger. Prenez-en un gratuitement ci-dessous.",
       earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: '② Inviter des amis — toujours (Partager +1 passe · max. 2 par jour · +3 quand un ami valide son e-mail)', step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
-      missionT: '🎁 Mission gratuite de 20 s — +5 passes', missionS: 'Une mission rapide ajoute 5 passes pour les livres de votre choix.', missionB: '🎁 Aller à la mission',
+      missionT: '🎁 Mission gratuite — inscription gratuite puis retour : +5 passes', missionS: 'Une mission rapide ajoute 5 passes pour les livres de votre choix.', missionB: '🎁 Aller à la mission',
       shareT: '💌 Partager +1 · +3 quand un ami s’inscrit', shareS: 'Partager le lien donne +1 passe, max. 2 par jour. Quand l’ami invité complète son inscription par e-mail, vous gagnez +3 de plus.', shareB: '💌 Copier mon lien d’invitation',
       shareCap: 'Récompense de partage du jour 2/2 — de retour demain', shareCopied: '💌 Lien d’invitation copié — envoyez-le à un ami pour +1 passe !',
       subT: '👑 Abonnement sans pub — 0 pub · tout est ouvert', subS: 'Supprime 100 % de la publicité et ouvre chaque livre & webtoon sans passes.', subB: '✨ Voir les offres sans pub',
@@ -825,7 +827,7 @@
       def: 'Un pase de lectura gratis mantiene los anuncios y abre el libro o webtoon hasta el final, más allá del bloqueo de 20 %·30 %. (Sin anuncios es solo para compra individual y suscripción.)',
       exchange: '🎫 1 pase → cambiar por moneda de juego', exchangeNote: '1 pase = 1.000 de moneda de juego ({U})', exchangeOk: '🎫 1 pase → ¡+{U} de moneda de juego añadidos!', exchangeNone: 'No hay pase para cambiar. Consigue uno gratis abajo.',
       earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: '② Invitar amigos — siempre (Compartir +1 pase · máx. 2 al día · +3 cuando un amigo verifica su correo)', step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
-      missionT: '🎁 Misión gratis de 20 s — +5 pases', missionS: 'Una misión rápida añade 5 pases para los libros que quieras.', missionB: '🎁 Ir a la misión',
+      missionT: '🎁 Misión gratis — registro gratis y vuelta: +5 pases', missionS: 'Una misión rápida añade 5 pases para los libros que quieras.', missionB: '🎁 Ir a la misión',
       shareT: '💌 Compartir +1 · +3 cuando tu amigo se registra', shareS: 'Compartir tu enlace da +1 pase, máximo 2 al día. Cuando tu amigo invitado completa el registro por correo, ganas +3 más.', shareB: '💌 Copiar mi enlace de invitación',
       shareCap: 'Recompensa de hoy 2/2 lista — vuelve mañana', shareCopied: '💌 Enlace de invitación copiado: ¡envíaselo a un amigo y +1 pase!',
       subT: '👑 Suscripción sin anuncios — 0 anuncios · todo abierto', subS: 'Elimina el 100 % de los anuncios y abre cada libro y webtoon sin pases.', subB: '✨ Ver planes sin anuncios',

@@ -58,12 +58,12 @@
   /* ---------- 현지어 문구 ---------- */
   var TITLE = {
     ko: '☆ 내가 자주 찾는 것',
-    en: '☆ My Frequent Picks',
+    en: '☆ Recently Viewed',
     ja: '☆ よく見るもの',
     zh: '☆ 我常看的',
     de: '☆ Häufig besucht',
-    fr: '☆ Mes visites fréquentes',
-    es: '☆ Mis visitas frecuentes'
+    fr: '☆ Consultés récemment',
+    es: '☆ Visitados recientemente'
   };
 
   /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 늘 보여 주는 따뜻한 1줄 안내 */

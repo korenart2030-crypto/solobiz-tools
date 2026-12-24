@@ -2008,3 +2008,92 @@ html body .top3 .pcard__actions .card__btn .cb__s {
   html body .top3 .pcard__actions > .card__btn { padding-left: 2px !important; padding-right: 2px !important; }
 }
 /* ==== WAVE14-TOP3-ACTIONS-20261224 END ==== */
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WAVE15.5 · Round C (2026-12-25) — 대비·다크모드·가독성 보강
+   RC-N01 tarot hero chips · RC-N02/N03 리뷰 별 · RC-N04 리더 ‹ · RC-N05 EU fc-partner
+   RC-N06 EU adfree__btn · RC-N07 brain btn--start · RC-N08 ac-feature 보조문 · RC-N09 제휴 고지
+   RC-N10 1280 store card__cat · RC-N12~N16 390 다크모드 · RC-N17 <12px 가독성
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* RC-N01 — tarot hero 칩(크림 글씨 on 흰 hero 1.13:1 → 남색 글씨 on 연남색) */
+html body > header.hero .hero__chips > span:not([class]) {
+  background: #EEF3FB !important; border-color: #B8C7E0 !important; color: #10368B !important; font-weight: 700 !important;
+}
+/* RC-N02 — play 리뷰 별점 입력 별 (1.36:1) + 리뷰 평점 별 (2.19:1) */
+html body .rvstar { color: #8A5A00 !important; }
+html body .rvstar.is-on { color: #B45309 !important; }
+html body .rvitem__stars { color: #9A6700 !important; }
+/* RC-N03 — PDP 리뷰 별점 입력 별 (1.68:1) */
+html body .krv__star { color: #8A5A00 !important; }
+html body .krv__star.is-on { color: #B45309 !important; }
+/* RC-N04 — 리더 하단바 「‹ 이전 장」 비활성 상태 (2.10:1) — 흰 글씨 유지 + 배경으로 구분 */
+html body .botbar button:disabled { opacity: 1 !important; color: #C7D6F5 !important; background: rgba(255, 255, 255, .10) !important; }
+/* RC-N05 — EU 리더 AI 상담 슬림 박스(.ct-trust--slim) 노란 글씨 on 흰 배경 (1.27/1.44:1) */
+html body p.fc-partner.ct-trust--slim b, html body p.fc-partner.ct-trust--slim { color: #16202B !important; }
+html body p.fc-partner.ct-trust--slim a.fc-partner-link, html body p.fc-partner.ct-trust--slim .fc-partner-link { color: #C2410C !important; }
+/* RC-N06 — EU play 「광고 없는 구독」 금색 버튼 (2.00:1) → 진한 남색 글씨 on 금색 */
+html body a.btn--gold.adfree__btn, html body .adfree__btn.btn--gold { color: #1C1200 !important; }
+/* RC-N07 — brain 메인 CTA 3.37:1 → 더 진한 주황 그라데이션(흰 글씨 5.46:1) */
+html body .start-card .btn--start { background: linear-gradient(180deg, #C24A0D 0%, #9A3A08 100%) !important; color: #FFFFFF !important; }
+/* RC-N08 — fortune AI 슬림 배너 보조문 3.76/4.31:1 → 흰 글씨 (4.88:1) */
+html body .ac-feature .ac-feature__note, html body .ac-feature .ac-feature__d { color: #FFFFFF !important; }
+/* RC-N09 — 제휴·광고 고지문 10px/9.5px · 2.45/2.56:1 → 짙은 슬레이트 + 최소 12px */
+html body .kp-adbox__disc { color: #475569 !important; font-size: 12px !important; }
+html body .kp-affcard__tag { color: #475569 !important; font-size: 12px !important; }
+html body .kp-affcard__d, html body .kp-affcard__cta { font-size: 12px !important; }
+/* RC-N10 — 1280 PC 스토어 카드 카테고리 칩 (2.40:1) → 밝은 글씨 on 어두운 칩 */
+html body .card__cat { color: #F1F5F9 !important; }
+html body .card__cat { font-size: 12.6px !important; }
+/* RC-N17 — <12px 핵심 가독성 (어르신 기준 12px 바닥) */
+html body .sh-pick__badge, html body .kp-affcard__tag, html body .kp-affcard__d, html body .kp-affcard__cta,
+html body .kp-adbox__disc, html body .kptab, html body .rfs__t, html body .pdone__hlno,
+html body .kp-spot__fine, html body .ct-trust__foot, html body .ac-feature__mini, html body .mz-aff__badge { font-size: 12px !important; }
+html body .kp-spot__eyebrow, html body .kp-spot__note, html body .kp-spot__meta { font-size: 12px !important; }
+
+/* ── RC-N12~N16 — 390 다크모드: 흰 배경 위 밝은 글씨 → 진한 글씨 / 어두운 배경 위 어두운 글씨 → 밝은 글씨 ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .xcard__title, :root:not([data-theme="light"]) .xcard__sub,
+  :root:not([data-theme="light"]) .fortune-slim__txt, :root:not([data-theme="light"]) .fortune-slim__sub,
+  :root:not([data-theme="light"]) .recbar__title, :root:not([data-theme="light"]) .recbar__name, :root:not([data-theme="light"]) .recbar__desc,
+  :root:not([data-theme="light"]) .aistrip__label, :root:not([data-theme="light"]) .dailycard__title,
+  :root:not([data-theme="light"]) .sec__lead, :root:not([data-theme="light"]) .adfree__line,
+  :root:not([data-theme="light"]) .form__sub, :root:not([data-theme="light"]) .fhint,
+  :root:not([data-theme="light"]) .consent-note, :root:not([data-theme="light"]) .start-meta,
+  :root:not([data-theme="light"]) .landing-note, :root:not([data-theme="light"]) .dailycard__sub { color: #0F172A !important; }
+  :root:not([data-theme="light"]) .xcard__sub, :root:not([data-theme="light"]) .sec__lead, :root:not([data-theme="light"]) .recbar__desc,
+  :root:not([data-theme="light"]) .form__sub, :root:not([data-theme="light"]) .fhint, :root:not([data-theme="light"]) .consent-note,
+  :root:not([data-theme="light"]) .start-meta, :root:not([data-theme="light"]) .landing-note, :root:not([data-theme="light"]) .dailycard__sub,
+  :root:not([data-theme="light"]) .adfree__line { color: #334155 !important; }
+  :root:not([data-theme="light"]) .freemap__note { color: #0B6B57 !important; }
+  :root:not([data-theme="light"]) .rvbox__title, :root:not([data-theme="light"]) .rvitem__nick, :root:not([data-theme="light"]) .rvitem__text { color: #EFF5F1 !important; }
+  :root:not([data-theme="light"]) .rvstar { color: #E0B46A !important; }
+  :root:not([data-theme="light"]) .krv__star { color: #8A5A00 !important; }
+  :root:not([data-theme="light"]) .kp-spot__fine { color: #B6C2D4 !important; }
+  :root:not([data-theme="light"]) .cj-note { color: #A8B6AE !important; }
+  :root:not([data-theme="light"]) .toc-group { color: #D9A441 !important; }
+  :root:not([data-theme="light"]) .rp-link, :root:not([data-theme="light"]) .lic a { color: #9EC0F5 !important; }
+}
+:root[data-theme="dark"] .xcard__title, :root[data-theme="dark"] .xcard__sub,
+:root[data-theme="dark"] .fortune-slim__txt, :root[data-theme="dark"] .fortune-slim__sub,
+:root[data-theme="dark"] .recbar__title, :root[data-theme="dark"] .recbar__name, :root[data-theme="dark"] .recbar__desc,
+:root[data-theme="dark"] .aistrip__label, :root[data-theme="dark"] .dailycard__title,
+:root[data-theme="dark"] .sec__lead, :root[data-theme="dark"] .adfree__line,
+:root[data-theme="dark"] .form__sub, :root[data-theme="dark"] .fhint,
+:root[data-theme="dark"] .consent-note, :root[data-theme="dark"] .start-meta,
+:root[data-theme="dark"] .landing-note, :root[data-theme="dark"] .dailycard__sub { color: #0F172A !important; }
+:root[data-theme="dark"] .xcard__sub, :root[data-theme="dark"] .sec__lead, :root[data-theme="dark"] .recbar__desc,
+:root[data-theme="dark"] .form__sub, :root[data-theme="dark"] .fhint, :root[data-theme="dark"] .consent-note,
+:root[data-theme="dark"] .start-meta, :root[data-theme="dark"] .landing-note, :root[data-theme="dark"] .dailycard__sub,
+:root[data-theme="dark"] .adfree__line { color: #334155 !important; }
+:root[data-theme="dark"] .freemap__note { color: #0B6B57 !important; }
+:root[data-theme="dark"] .rvbox__title, :root[data-theme="dark"] .rvitem__nick, :root[data-theme="dark"] .rvitem__text { color: #EFF5F1 !important; }
+:root[data-theme="dark"] .rvstar { color: #E0B46A !important; }
+:root[data-theme="dark"] .kp-spot__fine { color: #B6C2D4 !important; }
+:root[data-theme="dark"] .cj-note { color: #A8B6AE !important; }
+:root[data-theme="dark"] .toc-group { color: #D9A441 !important; }
+/* Wave 15.5 — PDP 열람권 병행 버튼 */
+html body .pdp-hero__cta.km-ticket-cta { background: #C2410C !important; color: #FFFFFF !important; border-color: #C2410C !important; }
+html body .pdp-hero__cta.km-ticket-cta b, html body .pdp-hero__cta.km-ticket-cta small, html body .pdp-hero__cta.km-ticket-cta .pdp-hero__go { color: #FFFFFF !important; }
+/* Wave 15.5 — shop 골드박스 정직 안내 */
+html body .sh-goldbox-note { margin: 10px auto 0; max-width: 920px; padding: 9px 12px; border-radius: 12px; background: #EEF3FB; border: 1px solid #C7D2E5; color: #10368B; font-size: 13px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
