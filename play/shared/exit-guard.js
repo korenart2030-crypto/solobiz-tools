@@ -12,6 +12,9 @@
 (function () {
   'use strict';
   if (window.__gameokExitGuard) return;
+  /* WAVE14-EXITGUARD-OFF (#73023): 네이티브 앱 출시 전까지 PWA 종료 확인 가드·모달 완전 no-op (뒤로가기 100% 순정) */
+  try { window.__gameokExitGuard = { active: true, disabled: true, exitingNow: false, standalone: false, appStore: false, isGuardPushed: function () { return false; }, isActivated: function () { return false; }, depth: function () { return 0; }, hasGuardState: function () { return false; }, doc: function () { return ''; }, stackLen: function () { return 0; }, rearm: function () {}, onPageShow: function () {}, isModalOpen: function () { return false; }, isExiting: function () { return false; }, isExitNow: function () { return false; }, showModal: function () {}, hideModal: function () {}, cancel: function () {}, exit: function () {}, baseIdx: function () { return 0; }, curIdx: function () { return 0; }, exitNowStep: function () {} }; } catch (e) {}
+  return;
 
   var standalone = false;
   try { standalone = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); } catch (e) {}

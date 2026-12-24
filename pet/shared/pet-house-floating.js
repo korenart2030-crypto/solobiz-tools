@@ -171,7 +171,11 @@
     try { global.addEventListener('scroll', onScroll, { passive: true }); global.addEventListener('resize', onScroll); } catch (e1) {}
     try { global.addEventListener('korenpet:state', render); global.addEventListener('storage', render); document.addEventListener('km:member', render); } catch (e2) {}
     try { global.addEventListener('load', layout); } catch (e3) {}
-    setInterval(function () { if (document.visibilityState !== 'hidden') { render(); syncTicket(); } }, 1200);
+    setInterval(function () { if (document.visibilityState !== 'hidden') { render(); syncTicket(); layout(); } }, 1200);
+    /* #73300 — 메뉴·드롭다운 토글(클릭) 직후 재배치: 열린 메뉴 아래로 캡슐이 내려간다 */
+    try {
+      document.addEventListener('click', function () { setTimeout(layout, 60); setTimeout(layout, 320); }, true);
+    } catch (e4) {}
   }
 
   function onScroll() {
@@ -181,16 +185,77 @@
     if (global.requestAnimationFrame) global.requestAnimationFrame(go); else setTimeout(go, 60);
   }
 
-  /* 헤더(#mpf) 가 화면에 보이는 동안: 개집 원형만 헤더 바로 아래(top = header.bottom + 6px), 0장 복제 숨김
-     헤더가 스크롤로 올라가면: top:8px; right:10px 고정 + [개집][0장] 쌍둥이 노출 */
+  /* #73300 — 상단 헤더·우상단 메뉴 버튼 실측 bottom + 8px 아래에 캡슐 배치.
+     세로 순서: 상단 메뉴 → 8px → [개집+원형게이지] → 6px → [0장].
+     페이지의 실제 헤더(#mpf·.topbar·.mz-progress·.pagetop·.kpa-header·header 등)와
+     캡슐 열 안에 들어오는 우측 버튼·열린 드롭다운(언어 메뉴·목차 등)의 bottom 을 모두 훑어
+     가장 아래 경계 + 8px 를 쓴다. 모두 화면 밖으로 스크롤되면 top:8px (scroll 모드). */
   function layout() {
     try {
       if (!root) return;
-      var mpf = document.getElementById('mpf');
-      var mb = mpf ? mpf.getBoundingClientRect().bottom : 0;
-      var mode, top;
-      if (mb > 8) { mode = 'top'; top = Math.round(mb + 6); }
-      else { mode = 'scroll'; top = 8; }
+      var vw = global.innerWidth || document.documentElement.clientWidth || 390;
+      var vh = global.innerHeight || document.documentElement.clientHeight || 844;
+      var colL = vw - 10 - 42;      /* 캡슐 열: right:10 · 폭 40(개집)~42(0장) */
+      var colR = vw - 10;
+      var best = 0;
+      function isStickyOrFixed(el) {
+        var n = el;
+        for (var t = 0; t < 5 && n && n !== document.body && n !== document.documentElement; t++) {
+          try { var pp = global.getComputedStyle(n).position; if (pp === 'sticky' || pp === 'fixed' || pp === '-webkit-sticky') return true; } catch (e3) {}
+          n = n.parentElement;
+        }
+        return false;
+      }
+      function consider(el) {
+        if (!el || el === root || (root.contains && root.contains(el))) return;
+        var r = el.getBoundingClientRect();
+        if (!r || r.width < 1 || r.height < 1) return;
+        if (r.bottom <= 0 || r.top > vh * 0.6) return;
+        if (r.height > 220 || r.height > vh * 0.6) return;   /* 큰 히어로 배너는 헤더가 아니다 */
+        if (r.right < colL + 2 || r.left > colR - 2) return;   /* 캡슐 열과 가로로 겹치지 않으면 무관 */
+        try { if (typeof el.checkVisibility === 'function' && !el.checkVisibility()) return; } catch (e0v) {}   /* 닫힌 <details> 내부 등 비가시 요소 제외 */
+        var cs; try { cs = global.getComputedStyle(el); } catch (e1) { return; }
+        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || parseFloat(cs.opacity || '1') === 0) return;
+        if (r.bottom > best) best = r.bottom;
+      }
+      /* ① 상단 헤더·고정 바 */
+      var HSEL = ['#mpf', '.topbar', '.reader-hd', '.reader-hd__bar', '.kpa-header', '.kpa-hdr', '.km-nav', '.km-banner',
+                  '.mz-progress', '.pagetop', '.cm-top', '.sh-top', '.sh-hd', '.sitehead', '.site-header', '.top-nav', '.topnav',
+                  'header:not(.hero)'];
+      for (var i = 0; i < HSEL.length; i++) {
+        var ns = document.querySelectorAll(HSEL[i]);
+        for (var j = 0; j < ns.length; j++) consider(ns[j]);
+      }
+      /* ② 상단 200px 안에서 캡슐 열에 걸리는 우측 메뉴·버튼 */
+      var bs = document.querySelectorAll('#mpf button, #mpf a, .topbar button, .topbar a, .reader-hd button, .reader-hd a, .kpa-header button, .kpa-header a, .mz-progress button, .mz-progress a, .pagetop button, .pagetop a, .cm-top button, .cm-top a, .sh-top button, .sh-top a, #menu, .tbtn, [data-mpf="lang-more"], [data-mpf="langm-btn"], #maintabs .mtabs__toggle, .hubcats__toggle, .cm-lang summary');
+      for (var k = 0; k < bs.length; k++) {
+        var rr = bs[k].getBoundingClientRect();
+        if (rr && rr.bottom > 0 && rr.top < 200) consider(bs[k]);
+      }
+      /* ②-b 우상단 고정·스티키 메뉴 버튼 — 캡슐 열 상단 0~200px 지점에 실제로 걸리는 클릭 요소
+             (예: store/ko 분류 토글 .mtabs__toggle · 독자 상단 버튼 등) */
+      try {
+        if (document.elementsFromPoint) {
+          for (var yy = 2; yy <= 200; yy += 12) {
+            var stack = document.elementsFromPoint(colR - 16, yy) || [];
+            for (var q = 0; q < stack.length; q++) {
+              var se = stack[q];
+              if (!se || se === root || (root.contains && root.contains(se))) continue;
+              if (se.matches && se.matches('button, a, [role="button"], summary, select, details, label')) {
+                if (isStickyOrFixed(se)) consider(se);
+              } else if (se.matches && se.matches('header, .topbar, .mz-progress, .pagetop, .kpa-header, #mpf, .cm-top, .reader-hd, .km-nav, .sitehead, .topnav, #maintabs')) {
+                consider(se);
+              }
+            }
+          }
+        }
+      } catch (e2) {}
+      /* ③ 열려 있는 드롭다운·메뉴 패널 (언어 메뉴·목차 등) — 열리면 그 아래로 내려간다 */
+      var ms = document.querySelectorAll('.mpf-lang__menu:not([hidden]), #mpf-lang-menu:not([hidden]), .mpf-langm__menu:not([hidden]), #mpf-langm-menu:not([hidden]), #toc.open, .toc.open, [role="menu"]:not([hidden]), .dropdown.open, .is-open[role="menu"]');
+      for (var m = 0; m < ms.length; m++) consider(ms[m]);
+
+      var top = Math.round(best > 8 ? best + 8 : 8);
+      var mode = best > 8 ? 'top' : 'scroll';
       if (mode !== lastMode) { root.setAttribute('data-kphf-mode', mode); lastMode = mode; }
       if (top !== lastTop) {
         root.style.setProperty('--kphf-top', top + 'px');
@@ -200,7 +265,11 @@
     } catch (e) {}
   }
   function positionPanel(top) {
-    try { elPanel.style.top = Math.round((top || 8) + 38) + 'px'; } catch (e) {}
+    try {
+      var h = 78;
+      try { var c = root && root.querySelector('.kphf-cap'); if (c) { var cr = c.getBoundingClientRect(); if (cr.height > 0) h = cr.height; } } catch (e0) {}
+      elPanel.style.top = Math.round((top || 8) + h + 8) + 'px';
+    } catch (e) {}
   }
 
   function setOpen(v) {
@@ -414,7 +483,7 @@
   setTimeout(function () { try { if (global.korenPet) { global.korenPet.getHouseAnchorRect = getHouseAnchorRect; global.korenPet.getHouseAnchorEl = getHouseAnchorEl; } } catch (e) {} layout(); render(); }, 900);
 
   global.korenPetHouse = {
-    version: 'wave13-1',
+    version: 'wave14-1-73300',
     lang: LANG,
     open: function () { setOpen(true); },
     close: function () { setOpen(false); },

@@ -1482,8 +1482,8 @@
     var list = KP.data.aff || [];
     var slots = document.querySelectorAll('[data-mz-aff="auto"]');
     /* ZH(대만)은 제휴 0건 절대 규칙 · ad_free 구독자는 100% 숨김 */
-    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn() || trialAdFreeOn()) {
-      for (var z = 0; z < slots.length; z++) { if (!trialAdFreeOn() || adFreeOn()) KP.clear(slots[z]); slots[z].style.display = 'none'; }
+    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn()) {
+      for (var z = 0; z < slots.length; z++) { KP.clear(slots[z]); slots[z].style.display = 'none'; }
       return;
     }
     /* 2026-12-22: 보이는 슬롯끼리 같은 제휴 카드가 중복되지 않도록 — 카드가 모자라면 남는 슬롯은 숨김 */
@@ -1572,7 +1572,7 @@
   KP.startPlayAff = function () {
     stopPlayAff();
     var list = KP.data.aff || [];
-    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn() || trialAdFreeOn() || !playAffHost()) return;
+    if (APP_MODE || KP.lang === 'zh' || !list.length || adFreeOn() || !playAffHost()) return;
     paintPlayAff(false);
     playAffIv = setInterval(function () {
       if (document.hidden) return;

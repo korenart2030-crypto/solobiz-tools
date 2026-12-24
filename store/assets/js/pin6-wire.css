@@ -1,0 +1,35 @@
+/* pin6-wire.css — 6자리 간편 번호(PIN) 숫자판 모달 (2026-12-24 Wave 12)
+   어르신 친화: 고대비 흰 바탕 + 진한 남색 숫자 · 버튼 높이 ≥56px · 큰 글씨 */
+.kpin6-ov{position:fixed;inset:0;z-index:100001;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.kpin6-card{position:relative;width:100%;max-width:400px;max-height:92vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:22px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.32);color:#10368B;font-family:inherit;box-sizing:border-box}
+.kpin6-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:999px;background:#EEF3FB;color:#10368B;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+.kpin6-title{margin:0 0 6px;font-size:21px;font-weight:800;color:#10368B;letter-spacing:-.01em;padding-right:40px}
+.kpin6-sub{margin:0 0 12px;font-size:15px;font-weight:500;line-height:1.45;color:#475569;word-break:keep-all}
+.kpin6-lbl{display:block;margin:0 0 5px;font-size:14px;font-weight:700;color:#10368B}
+.kpin6-email{width:100%;box-sizing:border-box;min-height:50px;padding:10px 12px;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#1F2937;font:inherit;font-size:17px}
+.kpin6-dots{display:flex;justify-content:center;gap:8px;margin:14px 0 8px;min-height:56px}
+.kpin6-dot{display:inline-flex;align-items:center;justify-content:center;width:44px;height:52px;border-radius:12px;background:#F3F6FB;border:1.5px solid #C5D4EE;font-size:26px;font-weight:800;color:#10368B}
+.kpin6-dot.is-filled{background:#E8F0FF;border-color:#10368B}
+.kpin6-tools{display:flex;justify-content:flex-end;margin:0 0 4px}
+.kpin6-eye{min-height:44px;padding:8px 14px;border:1.5px solid #C5D4EE;border-radius:999px;background:#FFFFFF;color:#10368B;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.kpin6-msg{margin:4px 0 8px;min-height:20px;font-size:14.5px;font-weight:700;line-height:1.4;color:#B3261E;word-break:keep-all}
+.kpin6-msg[data-tone="ok"]{color:#0E7A5F}
+.kpin6-msg[data-tone="info"]{color:#475569}
+.kpin6-msg[data-tone="lock"]{color:#B3261E}
+.kpin6-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpin6-pad.is-busy{opacity:.6;pointer-events:none}
+.kpin6-key{min-height:58px;border:1.5px solid #C5D4EE;border-radius:14px;background:#FFFFFF;color:#10368B;font:inherit;font-size:26px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kpin6-key:active{background:#E8F0FF}
+.kpin6-key--fn{font-size:15px;font-weight:700;background:#F3F6FB}
+.kpin6-link{display:block;margin:12px auto 0;padding:8px 10px;border:0;background:none;color:#10368B;font:inherit;font-size:14.5px;font-weight:700;text-decoration:underline;cursor:pointer}
+.kpin6-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#64748B;text-align:center;word-break:keep-all}
+.kpin6-devs{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.kpin6-dev{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #DDE6F5;border-radius:12px;background:#F8FAFF}
+.kpin6-dev.is-cur{border-color:#10368B}
+.kpin6-dev__m b{display:block;font-size:15.5px;color:#10368B}
+.kpin6-dev__tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#10368B;color:#fff;font-size:11.5px;font-weight:700}
+.kpin6-dev__d{display:block;margin-top:3px;font-size:12.5px;color:#64748B}
+.kpin6-dev__x{min-height:40px;padding:6px 12px;border:1.5px solid #C5D4EE;border-radius:10px;background:#fff;color:#B3261E;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.kpin6-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:100002;max-width:92vw;padding:12px 16px;border-radius:12px;background:#10368B;color:#fff;font-size:15px;font-weight:700;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;word-break:keep-all}
+.kpin6-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:380px){.kpin6-dot{width:38px;height:48px;font-size:23px}.kpin6-key{min-height:54px;font-size:24px}}

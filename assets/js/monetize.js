@@ -77,7 +77,7 @@
   function pageLang() {
     var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
     if (l.indexOf("kr") === 0) return "ko";   /* 일부 도구 페이지가 <html lang="kr"> */
-    var m = l.match(/^(ko|en|ja|zh)/);
+    var m = l.match(/^(ko|en|ja|zh|de|fr|es)/);
     return m ? m[1] : "ko";
   }
   function legacySlug(p) {
@@ -97,13 +97,13 @@
 
     if (path.indexOf("/store/members") === 0) { c.page = "members"; return c; }
 
-    if ((m = path.match(/^\/store\/p\/(ko|en|ja|zh)\/([a-z0-9-]+?)(?:\.html)?$/))) {
+    if ((m = path.match(/^\/store\/p\/(ko|en|ja|zh|de|fr|es)\/([a-z0-9-]+?)(?:\.html)?$/))) {
       c.lang = m[1]; c.slug = m[2]; c.page = "product";
       c.adsAllowed = true; c.affAllowed = true;       /* 공개 상품 소개 페이지 */
       return c;
     }
     /* 언어별 목록 — 상단 광고 + 상단 추천 도구 바 */
-    if ((m = path.match(/^\/store\/(ko|en|ja|zh)\/(?:index\.html)?$/))) {
+    if ((m = path.match(/^\/store\/(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/))) {
       c.lang = m[1]; c.page = "list"; c.topic = "default";
       c.adsAllowed = true; c.affAllowed = true;
       return c;
@@ -845,7 +845,7 @@
     /* 작은 '광고' 라벨 — 광고임을 분명히 하고, 차분한 서브 톤 박스로 본 상품과 구분 */
     var lbl = document.createElement("span");
     lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
     lbl.textContent = lmap[C.lang] || "AD";
     node.appendChild(lbl);
     var ins = document.createElement("ins");
@@ -1218,7 +1218,7 @@
       if (pushedMid) return; pushedMid = true;
       var lbl = document.createElement("span");
       lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-      var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+      var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
       lbl.textContent = lmap[C.lang] || "AD";
       /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
       var inFreead = false;
@@ -1280,7 +1280,7 @@
     return box;
   }
   function isStoreCatalogPage() {
-    return C.page === "list" && /^\/store(?:\/(?:ko|en|ja|zh))?\/?(?:index\.html)?$/.test(path);
+    return C.page === "list" && /^\/store(?:\/(?:ko|en|ja|zh|de|fr|es))?\/?(?:index\.html)?$/.test(path);
   }
   /* 스토어 카탈로그 중간(카테고리 사이) — 상품 그리드 안에 노출광고 + 피클 블록을 꽂는다.
      루트 /store/ 는 app.js 가 탭·언어 전환마다 #grid 를 다시 그리므로 MutationObserver 로 다시 꽂는다. */
@@ -1409,7 +1409,7 @@
     [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); syncPicklePair(s); });
     [].forEach.call(document.querySelectorAll("[data-mz-notice-slot]"), function (s) { fillNoticeSlot(s, l); });
     /* ZH 로 바뀌면 피클 배너는 DOM 에서 완전히 빠지고(위 fillPickleSlot), 중간 광고 라벨 언어도 바꾼다 */
-    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
     [].forEach.call(document.querySelectorAll("[data-mz-mid-ad] .mz-ad__label"), function (el) { el.textContent = lmap[l] || "AD"; });
     if (C.lang !== l) {
       C.lang = l;
@@ -2137,7 +2137,7 @@
         for (var j = 0; j < arr.length; j++) {
           var o = arr[j] || {};
           var u = o.url || "";
-          var m = String(u).match(/\/store\/p\/(ko|en|ja|zh)\/([a-z0-9-]+)\.html/);
+          var m = String(u).match(/\/store\/p\/(ko|en|ja|zh|de|fr|es)\/([a-z0-9-]+)\.html/);
           if (m) { info.lang = m[1]; info.slug = m[2]; info.store = u; }
           if (o.price != null && !info.price) {
             var cur = o.priceCurrency || "";
@@ -2263,6 +2263,7 @@
     return null;
   }
   function pickleBonusGrant() {
+    if (!memberLoggedIn()) { try { if (window.KorenartMember && KorenartMember.openSignup) KorenartMember.openSignup({ from: 'ticket_login_gate' }); } catch (eLG) {} return null; }  /* WAVE14-LOGIN-GATE */
     var cur = pickleBonusGet();
     if (cur) return cur;   /* 총 5권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
     try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); return pickleBonusGet() || { total: 5, remaining: 4, granted: true, at: Date.now() }; } } catch (eL) {}
@@ -2272,6 +2273,7 @@
   }
   function pickleClaimed() { return lsGet(PICKLE_CLAIMED_KEY) === "1"; }
   function pickleBonusUse(slug) {
+    if (!memberLoggedIn()) { try { if (window.KorenartMember && KorenartMember.openSignup) KorenartMember.openSignup({ from: 'ticket_login_gate' }); } catch (eLG) {} return null; }  /* WAVE14-LOGIN-GATE */
     var cur = pickleBonusGet();
     if (!cur || cur.remaining < 1) return null;
     var spent = null;
@@ -3681,7 +3683,7 @@
     }
     var lbl = document.createElement("span");
     lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告" };
+    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
     lbl.textContent = lmap[C.lang] || "AD";
     /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
     var inFreead = false;

@@ -977,7 +977,7 @@
         var email = ((inp && inp.value) || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = m.emailErr; } try { inp.focus(); } catch (e) {} return; }
         if (btn) { btn.disabled = true; btn.textContent = t.busy; }
-        apiPost('signup', { email: email, lang: LANG, consent_newsletter: true, consent_privacy: true }).then(function (data) {
+        apiPost('signup', { email: email, lang: LANG, consent_newsletter: true, consent_privacy: true, interests: ['book'] }) /* KPB_HOTFIX_73098 */.then(function (data) {
           if (btn) { btn.disabled = false; btn.textContent = m.btn; }
           if (data && data.token) { saveSession(data.token, data.member, email); }
           if (msg) { msg.setAttribute('data-km-tone', 'ok'); msg.textContent = m.ok; }
@@ -988,7 +988,7 @@
           try { if (data && data.token) setTimeout(function () { try { location.reload(); } catch (e) {} }, 700); } catch (e) {}
         }).catch(function (err) {
           if (btn) { btn.disabled = false; btn.textContent = m.btn; }
-          if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.code === 'EMAIL_EXISTS') ? (t.sentSignup || m.err) : m.err; }
+          if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.code === 'EMAIL_EXISTS') ? (t.sentSignup || m.err) : ((err && err.message) || m.err); /* KPB_HOTFIX_73098 */ }
         });
       });
     } catch (e) {}
@@ -1071,7 +1071,7 @@
         btn.disabled = true;
         var action = signup ? 'signup' : 'request_magic_link';
         var payload = { email: email, lang: LANG };
-        if (signup) { payload.consent_newsletter = true; payload.consent_privacy = true; }
+        if (signup) { payload.consent_newsletter = true; payload.consent_privacy = true; payload.interests = ['book']; } /* KPB_HOTFIX_73098 */
         apiPost(action, payload).then(function (data) {
           btn.disabled = false;
           if (data && data.token) {
@@ -1101,7 +1101,7 @@
           if (code === 'EMAIL_EXISTS') msg.textContent = signup ? t.sentSignup : t.sentLogin;
           else if (code === 'INVALID_EMAIL') msg.textContent = (missionT().emailErr || t.need);
           else if (code === 'RATE_LIMITED' && err && err.message) msg.textContent = err.message;
-          else msg.textContent = (missionT().err || t.need);
+          else msg.textContent = (err && err.message) || missionT().err || t.need; /* KPB_HOTFIX_73098 */
         });
       });
     } catch (e) {}
@@ -1116,7 +1116,7 @@
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w13'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261224w15'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}

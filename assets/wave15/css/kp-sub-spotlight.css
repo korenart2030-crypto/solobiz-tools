@@ -1,0 +1,129 @@
+/* ============================================================
+   Wave 15 — 진한 테두리 '구독 혜택 한눈에' 1장 카드 (kp-sub-spotlight.css)
+   ------------------------------------------------------------
+   · 2px solid #10368B 테두리 · 화이트 카드 · 7개국 단일 현지어
+   · 혜택 문구는 sub-modal.ub2.js 의 실제 지급 혜택 문장을 그대로 사용 (100% 일치)
+   · 스토어(#passes 아래) · 게임(.adfree 아래) · 사주/타로(#ad-bottom 아래) ·
+     리더 잠금 팝업(#mz-gate 안) · 반려친구 패널(.kphf-panel 안 미니 버튼 → 오버레이)
+   ============================================================ */
+
+.kp-spot{
+  --kp-spot-line:#10368B;
+  --kp-spot-ink:#0F172A;
+  --kp-spot-sub:#475569;
+  --kp-spot-soft:#F8FAFC;
+  --kp-spot-soft2:#EEF3FB;
+  box-sizing:border-box;
+  width:100%;
+  max-width:760px;
+  margin:16px auto;
+  padding:16px 16px 14px;
+  background:#FFFFFF;
+  border:2px solid var(--kp-spot-line);
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(16,54,139,.10);
+  color:var(--kp-spot-ink);
+  line-height:1.42;
+  text-align:left;
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',system-ui,-apple-system,Roboto,'Hiragino Sans','Noto Sans JP','Microsoft YaHei','PingFang TC','Noto Sans TC',sans-serif;
+}
+.kp-spot *{box-sizing:border-box}
+.kp-spot__top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.kp-spot__badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:999px;
+  background:var(--kp-spot-line);color:#FFFFFF;
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+}
+.kp-spot__disc{
+  display:inline-flex;align-items:center;
+  padding:3px 9px;border-radius:999px;
+  background:#FFF4DD;border:1px solid #F0C36D;color:#7A3E05;
+  font-size:11px;font-weight:900;white-space:nowrap;
+}
+.kp-spot__title{margin:0 0 3px;font-size:19px;line-height:1.3;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.kp-spot__sub{margin:0 0 11px;font-size:12.5px;font-weight:600;color:var(--kp-spot-sub);word-break:keep-all}
+
+.kp-spot__plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.kp-spot__plan{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:9px 11px 10px;border-radius:12px;
+  border:1.5px solid #CBD5E1;background:var(--kp-spot-soft);
+  color:var(--kp-spot-ink);font:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.kp-spot__plan.is-on{border-color:var(--kp-spot-line);background:var(--kp-spot-soft2);box-shadow:inset 0 0 0 1px var(--kp-spot-line)}
+.kp-spot__plan:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+.kp-spot__pname{font-size:11.5px;font-weight:800;color:#334155;display:inline-flex;align-items:center;gap:5px}
+.kp-spot__pname em{font-style:normal;font-size:10px;font-weight:900;color:#B45309;background:#FFF4DD;border:1px solid #F0C36D;border-radius:999px;padding:1px 6px}
+.kp-spot__price{font-size:18px;font-weight:900;letter-spacing:-.02em;color:var(--kp-spot-line);line-height:1.2}
+.kp-spot__price small{font-size:11px;font-weight:800;color:#475569;margin-left:1px}
+.kp-spot__note{margin:0 0 8px;font-size:11.5px;font-weight:700;color:#475569;min-height:15px}
+
+.kp-spot__list{list-style:none;margin:0 0 12px;padding:0}
+.kp-spot__list li{
+  display:flex;gap:6px;align-items:flex-start;
+  padding:7px 0;border-bottom:1px dashed #DDE5F2;
+  font-size:13px;font-weight:700;line-height:1.45;color:#1E293B;word-break:keep-all;
+}
+.kp-spot__list li:last-child{border-bottom:0;padding-bottom:2px}
+.kp-spot__list li b{font-weight:900;color:#0F172A}
+
+.kp-spot__cta{
+  display:flex;align-items:center;justify-content:center;width:100%;
+  padding:13px 14px;border:0;border-radius:12px;
+  background:var(--kp-spot-line);color:#FFFFFF;
+  font:inherit;font-size:15.5px;font-weight:900;letter-spacing:-.01em;line-height:1.25;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.kp-spot__cta:hover{filter:brightness(1.06)}
+.kp-spot__cta:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+.kp-spot__fine{margin:7px 0 0;font-size:11px;font-weight:600;color:#64748B;text-align:center;word-break:keep-all}
+
+/* 오버레이 (반려친구 패널 미니 버튼 → 같은 카드 1장) */
+.kp-spot-ov{position:fixed;inset:0;z-index:2147482800;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(8,14,26,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.kp-spot-ov[hidden]{display:none!important}
+.kp-spot-ov__box{width:100%;max-width:460px;max-height:94vh;overflow:auto}
+.kp-spot-ov__box .kp-spot{margin:0;max-width:none}
+.kp-spot-ov__x{display:block;margin:8px auto 0;padding:9px 20px;border-radius:999px;border:0;background:#FFFFFF;color:#0F172A;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+
+/* 반려친구 플로팅 패널 안 미니 버튼 */
+.kp-spot-mini{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  margin:8px 0 0;padding:9px 10px;border-radius:10px;
+  border:2px solid #10368B;background:#FFFFFF;color:#10368B;
+  font:inherit;font-size:12.5px;font-weight:900;line-height:1.3;cursor:pointer;
+}
+.kp-spot-mini:hover{background:#EEF3FB}
+
+/* 잠금 팝업(#mz-gate) 안 — 패널 폭에 맞게 컴팩트 */
+.mz-gate__panel .kp-spot{max-width:none;margin:0 0 12px;padding:12px 12px 11px;border-radius:14px;box-shadow:none}
+.mz-gate__panel .kp-spot__title{font-size:16.5px}
+.mz-gate__panel .kp-spot__sub{display:none}
+.mz-gate__panel .kp-spot__list li{font-size:12px;padding:5px 0}
+.mz-gate__panel .kp-spot__price{font-size:16px}
+.mz-gate__panel .kp-spot__cta{padding:11px 12px;font-size:14px}
+.mz-gate__panel .kp-spot__fine{font-size:10.5px}
+
+/* 유료 구독자 — 카드 숨김 */
+html.mz-adfree .kp-spot,html.kpv15-paid .kp-spot{display:none!important}
+
+/* 다크 모드 */
+body.dark .kp-spot,[data-theme="dark"] .kp-spot{background:#0F172A;border-color:#5B84E8;color:#E2E8F0;--kp-spot-ink:#E2E8F0;--kp-spot-sub:#CBD5E1;--kp-spot-soft:#162033;--kp-spot-soft2:#1E2C47}
+body.dark .kp-spot__plan,[data-theme="dark"] .kp-spot__plan{background:#162033;border-color:#334155;color:#E2E8F0}
+body.dark .kp-spot__plan.is-on,[data-theme="dark"] .kp-spot__plan.is-on{background:#1E2C47;border-color:#7FAEF5}
+body.dark .kp-spot__pname,[data-theme="dark"] .kp-spot__pname{color:#CBD5E1}
+body.dark .kp-spot__price,[data-theme="dark"] .kp-spot__price{color:#93B4F5}
+body.dark .kp-spot__list li,[data-theme="dark"] .kp-spot__list li{color:#E2E8F0;border-bottom-color:#334155}
+
+@media (max-width:560px){
+  .kp-spot{margin:12px auto;padding:14px 13px 12px;border-radius:16px}
+  .kp-spot__title{font-size:17.5px}
+  .kp-spot__list li{font-size:12.5px;padding:6px 0}
+  .kp-spot__price{font-size:16.5px}
+  .kp-spot__cta{font-size:14.5px;padding:12px 12px}
+}
+@media print{.kp-spot,.kp-spot-ov{display:none!important}}
+
+/* W15-MICROFIX-20261224 — 리더 인라인 h3{border-left:4px gold} 등 전역 제목 규칙 차단 */
+.kp-spot .kp-spot__title{border-left:0!important;padding-left:0!important;margin-left:0!important;color:var(--kp-spot-ink)!important;background:none!important}

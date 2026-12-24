@@ -110,11 +110,11 @@
 
   /* unified-4tab-vault-patch-2026-12-24 — 사주·운세 탭 '내가 자주 찾는 것' 은 세부 기능만 기록·노출한다.
      상단 탭과 겹치는 포괄 라벨 「사주·운세」 는 절대 기록/표시하지 않는다 (#67152).
-     요약 보기 · 정밀 분석 보기 · AI 정밀 상담 · 오늘의 운세 · 타로 · 궁합 · 커뮤니티 (7개국 현지어 · Rule #35 korenart.kr 단일 오리진) */
+     요약 보기 · 정밀 분석 보기 · AI 정밀 인생 상담 · 오늘의 운세 · 타로 · 궁합 · 커뮤니티 (7개국 현지어 · Rule #35 korenart.kr 단일 오리진) */
   var FT = {
     summary: { ico: '📄', u: 'fortune', t: { ko: '요약 보기', en: 'Summary', ja: '要約を見る', zh: '查看摘要', de: 'Zusammenfassung', fr: 'Résumé', es: 'Resumen' } },
     detail: { ico: '🔍', u: 'fortune', t: { ko: '정밀 분석 보기', en: 'Detailed reading', ja: '詳細鑑定を見る', zh: '查看詳細解讀', de: 'Ausführliche Deutung', fr: 'Lecture détaillée', es: 'Lectura detallada' } },
-    consult: { ico: '🤖', u: 'consult', t: { ko: 'AI 정밀 상담', en: 'AI Consultation', ja: 'AI精密相談', zh: 'AI 精準諮詢', de: 'KI-Präzisionsberatung', fr: 'Consultation IA', es: 'Consulta IA' } },
+    consult: { ico: '🤖', u: 'consult', t: { ko: 'AI 정밀 인생 상담', en: 'AI Life Guide', ja: 'AI 精密 人生相談', zh: 'AI 精密人生諮詢', de: 'KI-Lebensberatung', fr: 'Conseil IA Vie', es: 'Guía IA de Vida' } },
     today: { ico: '🌞', u: 'today', t: { ko: '오늘의 운세', en: "Today's Fortune", ja: '今日の運勢', zh: '今日運勢', de: 'Tageshoroskop', fr: 'Horoscope du jour', es: 'Horóscopo de hoy' } },
     tarot: { ico: '🃏', u: 'tarot', t: { ko: '타로', en: 'Tarot', ja: 'タロット', zh: '塔羅', de: 'Tarot', fr: 'Tarot', es: 'Tarot' } },
     compat: { ico: '💞', u: 'partner', t: { ko: '궁합', en: 'Compatibility', ja: '相性', zh: '合盤', de: 'Kompatibilität', fr: 'Compatibilité', es: 'Compatibilidad' } },

@@ -41,7 +41,7 @@
   }
   /* ::KP_INSTALL_REWARD_20261223:: 24h 광고 없음 체험 — 제휴 사주 카드 숨김 */
   function adFreeTrialOn() { try { return !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; } }
-  function shouldHide() { return isAdFree() || isPaidReader() || adFreeTrialOn(); }
+  function shouldHide() { return isAdFree() || isPaidReader(); }
 
   function hide() {
     var n = document.querySelectorAll(SEL);

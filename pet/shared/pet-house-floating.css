@@ -151,3 +151,27 @@ html body #kphFloat.is-guest .kphf-chartbox { display: none !important; }
   html body #kphFloat.kphf, html body #kphFloat .kphf-panel, html body #kphFloat .kphf-bar, html body #kphFloat .kphf-ring__body, html body #kphFloat .kphf-ring__mind { transition: none !important; }
   html body #kphFloat .kphf-panel { transform: none; }
 }
+
+/* ==== WAVE14-PET-FLOAT-VERTICAL-20261224 BEGIN — 세로 1열 [개집+원형게이지] → 6px → [0장] 배지 1개 ====
+   · 가로 나란히 → 세로 1열 (flex-direction:column · align-items:center · gap:6px)
+   · 페이지 맨 위(top 모드)에서도 [0장] 표시 (중복 떠다니는 .ktl-badge--float 는 숨김)
+   · 게임 대국·상세(body.playing)에서도 숨김 해제 (z-index 9990) */
+html body #kphFloat.kphf .kphf-cap {
+  flex-direction: column !important; align-items: center !important; justify-content: flex-start !important;
+  gap: 6px !important; height: auto !important; width: auto !important;
+}
+html body #kphFloat .kphf-house { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+html body #kphFloat .kphf-ticket { display: inline-flex !important; }
+html body #kphFloat[data-kphf-mode="top"] .kphf-ticket { display: inline-flex !important; }
+html body.playing #kphFloat, html body.playing .kphf { display: block !important; }
+html body #kphFloat.kphf { z-index: 9990 !important; }
+html body #kphFloat .kphf-panel { top: calc(var(--kphf-top, 8px) + 86px) !important; }
+/* 중복 떠다니는 열람권 배지 — kphFloat [0장] 배지가 있으면 숨김 */
+html body:has(#kphFloat) .ktl-badge--float { display: none !important; }
+/* #72955 — 헤더 인라인·리더 인라인·플로팅 열람권 배지 전부 숨김: 가시 열람권 배지는 kphFloat [0장] 딱 1개만 (스크롤 위치 무관) */
+html body:has(#kphFloat) [data-ktl-badge]:not(.kphf-ticket),
+html body:has(#kphFloat) [data-ticket-count]:not(.kphf-ticket),
+html body:has(#kphFloat) .mpf-ubtn--ticket,
+html body:has(#kphFloat) .ktl-badge--inline,
+html body:has(#kphFloat) .ktl-badge { display: none !important; }
+/* WAVE14-PET-FLOAT-VERTICAL-20261224 END ==== */

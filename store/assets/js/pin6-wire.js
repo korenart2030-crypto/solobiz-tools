@@ -1,0 +1,551 @@
+/*!
+ * pin6-wire.js — KORENART 6자리 간편 번호(PIN) + 기기 자동 로그인 프론트 연결 모듈
+ * 2026-12-24 Wave 12 · Worker `korenart-reviews-api` 의 pin_* / device_* 액션과 연결한다.
+ *
+ *  · 화면: 화면 중앙 대형 3×4 숫자판(OS 키보드 미사용) · 큰 ● ● ● ● ● ● 표시
+ *  · 방금 누른 마지막 1자리만 0.7초 숫자로 보였다가 ● 로 전환 · [👁 숫자 보기 / 가리기] 토글
+ *  · 5회 연속 오류 → 서버가 준 lock_until 로 10분 카운트다운(로컬 시계로 우회 불가)
+ *  · 금지 번호는 123456 · 654321 딱 2개(서버 검증) — 생일·전화번호 등 모두 허용
+ *  · "기기 자동 로그인": pin_set / pin_login / device_login 성공 시 받은 device_token 을
+ *    localStorage['korenart_pin6_device_v1'] 에 저장 → 다음 방문 때 PIN 0번 자동 로그인
+ *  · ★ 기기 한도 숫자는 UI 어디에도 표시하지 않는다(서버 내부 규칙 전용).
+ *  · 문구는 7개국 단일 현지어(규칙 #31) — 페이지 언어를 따라간다.
+ *
+ *  연결 지점(적용 스크립트 apply_pin6_member_patch.py):
+ *    1) member.js 가 이 파일과 pin6-wire.css 를 동적으로 불러온다.
+ *    2) setSession / doLogout / 가입 성공 지점에 KorenartPin6.onSession / onLogout / promptSetPin 1줄씩.
+ *    3) 로그인(회원 찾기) 화면에 [6자리 간편 번호로 로그인] 버튼(data-kpin6="login") 1개.
+ */
+(function (w, d) {
+  "use strict";
+  var API = (w.KORENART_MEMBER_API_URL || "https://korenart-reviews-api.korenart2030.workers.dev/api/member");
+  var LS_DEVICE = "korenart_pin6_device_v1";
+  var LS_DEVICE_ID = "korenart_pin6_device_id_v1";
+  var LEN = 6;
+  var REVEAL_MS = 700;
+  var BANNED = ["123456", "654321"];
+
+  var I18N = {
+    ko: {
+      login_cta: "6자리 간편 번호로 로그인", login_title: "6자리 간편 번호로 로그인", login_sub: "이메일과 6자리 간편 번호만 넣으면 바로 로그인돼요.",
+      set_title: "6자리 간편 번호 정하기", set_sub: "은행 앱처럼 기억하기 쉬운 숫자 6자리만 정해 주세요! 이 폰에선 다음부터 자동으로 열려요!",
+      change_title: "6자리 간편 번호 바꾸기", change_cur: "지금 쓰는 6자리 번호를 입력해 주세요.", change_new: "새로 쓸 6자리 번호를 입력해 주세요.", change_confirm: "새 6자리 번호를 한 번 더 입력해 주세요.",
+      reset_title: "6자리 간편 번호 다시 정하기", reset_sub: "새로 쓸 6자리 번호를 정해 주세요.",
+      verify_title: "이메일 확인", verify_ok: "이메일 확인이 끝났어요. 다시 로그인해 주세요.",
+      email_label: "이메일 주소", email_ph: "you@example.com",
+      note_secure: "입력하신 번호는 원문 없이 암호화되어 안전하게 저장돼요.",
+      reveal: "👁 숫자 보기", hide: "🙈 숫자 가리기", del: "← 지우기", clear: "전체 지우기", close: "닫기",
+      forgot: "번호가 기억나지 않아요", forgot_sent: "입력하신 메일함으로 재설정 링크를 보냈어요! (스팸함도 확인해 주세요)",
+      lock_countdown: "{m}분 {s}초 후에 다시 시도할 수 있어요.", minutes: "분", seconds: "초",
+      devices_title: "내 기기", devices_sub: "본인 기기에서 안전하게 이어서 쓰실 수 있어요.", device_current: "이 기기", device_revoke: "해제", device_last: "마지막 사용",
+      pin_mismatch: "두 번 입력한 번호가 달라요. 다시 입력해 주세요.", need_email: "이메일 주소를 먼저 넣어 주세요.",
+      banned_hint: "123456·654321 은 쓸 수 없어요. 다른 6자리를 정해 주세요.", working: "확인 중…",
+      ok_set: "숫자 번호가 안전하게 저장됐어요! 이 폰에선 다음부턴 그냥 바로 자동 로그인돼요.",
+      net_err: "지금은 연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.", revoked: "해제했어요."
+    },
+    en: {
+      login_cta: "Sign in with 6-digit PIN", login_title: "Sign in with your 6-digit PIN", login_sub: "Just enter your email and your 6-digit PIN.",
+      set_title: "Set your 6-digit PIN", set_sub: "Choose 6 digits that are easy to remember, like a bank app! This phone will open automatically from now on!",
+      change_title: "Change your 6-digit PIN", change_cur: "Enter your current 6-digit PIN.", change_new: "Enter a new 6-digit PIN.", change_confirm: "Enter the new 6-digit PIN once more.",
+      reset_title: "Set a new 6-digit PIN", reset_sub: "Choose the new 6-digit PIN.",
+      verify_title: "Email confirmation", verify_ok: "Email confirmed. Please sign in again.",
+      email_label: "Email address", email_ph: "you@example.com",
+      note_secure: "Your PIN is stored encrypted — never in plain text.",
+      reveal: "👁 Show digits", hide: "🙈 Hide digits", del: "← Delete", clear: "Clear all", close: "Close",
+      forgot: "I forgot my PIN", forgot_sent: "We sent a reset link to your inbox! (Please check spam too)",
+      lock_countdown: "You can try again in {m} min {s} sec.", minutes: "min", seconds: "sec",
+      devices_title: "My devices", devices_sub: "Pick up safely on your own devices.", device_current: "This device", device_revoke: "Remove", device_last: "Last used",
+      pin_mismatch: "The two entries do not match. Please try again.", need_email: "Please enter your email address first.",
+      banned_hint: "123456 and 654321 cannot be used. Please choose another 6 digits.", working: "Checking…",
+      ok_set: "Your PIN is saved safely! This phone will sign in automatically from now on.",
+      net_err: "The connection is briefly unstable. Please try again shortly.", revoked: "Removed."
+    },
+    ja: {
+      login_cta: "6桁の暗証番号でログイン", login_title: "6桁の暗証番号でログイン", login_sub: "メールアドレスと6桁の暗証番号だけでログインできます。",
+      set_title: "6桁の暗証番号を決める", set_sub: "銀行アプリのように覚えやすい数字6桁だけ決めてください！この端末では次回から自動で開きます！",
+      change_title: "6桁の暗証番号を変更", change_cur: "現在の6桁の暗証番号を入力してください。", change_new: "新しい6桁の暗証番号を入力してください。", change_confirm: "新しい6桁の暗証番号をもう一度入力してください。",
+      reset_title: "6桁の暗証番号を再設定", reset_sub: "新しい6桁の暗証番号を決めてください。",
+      verify_title: "メールの確認", verify_ok: "メールの確認が完了しました。もう一度ログインしてください。",
+      email_label: "メールアドレス", email_ph: "you@example.com",
+      note_secure: "入力した番号は原文のまま保存されず、暗号化して安全に保存されます。",
+      reveal: "👁 数字を表示", hide: "🙈 数字を隠す", del: "← 1字消す", clear: "全部消す", close: "閉じる",
+      forgot: "番号を忘れた", forgot_sent: "ご入力のメールアドレスに再設定リンクを送りました！（迷惑メールフォルダもご確認ください）",
+      lock_countdown: "あと{m}分{s}秒で試せます。", minutes: "分", seconds: "秒",
+      devices_title: "マイ端末", devices_sub: "ご本人の端末で安全に続けて使えます。", device_current: "この端末", device_revoke: "解除", device_last: "最終使用",
+      pin_mismatch: "2回の入力が一致しません。もう一度入力してください。", need_email: "先にメールアドレスを入力してください。",
+      banned_hint: "123456・654321 は使えません。別の6桁を決めてください。", working: "確認中…",
+      ok_set: "暗証番号を安全に保存しました！この端末では次回から自動でログインします。",
+      net_err: "接続が一時的に不安定です。しばらくしてからもう一度お試しください。", revoked: "解除しました。"
+    },
+    zh: {
+      login_cta: "以6位數簡易密碼登入", login_title: "以6位數簡易密碼登入", login_sub: "只要輸入電子郵件與6位數簡易密碼即可登入。",
+      set_title: "設定6位數簡易密碼", set_sub: "像銀行App一樣，設定6個好記的數字！這支手機下次起會自動開啟！",
+      change_title: "變更6位數簡易密碼", change_cur: "請輸入目前的6位數密碼。", change_new: "請輸入新的6位數密碼。", change_confirm: "請再輸入一次新的6位數密碼。",
+      reset_title: "重新設定6位數簡易密碼", reset_sub: "請設定新的6位數密碼。",
+      verify_title: "電子郵件確認", verify_ok: "電子郵件確認完成，請重新登入。",
+      email_label: "電子郵件地址", email_ph: "you@example.com",
+      note_secure: "輸入的號碼不會以原文儲存，會加密安全保存。",
+      reveal: "👁 顯示數字", hide: "🙈 隱藏數字", del: "← 刪除一字", clear: "全部清除", close: "關閉",
+      forgot: "忘記密碼了", forgot_sent: "已寄出重設連結至您的信箱！（也請檢查垃圾郵件）",
+      lock_countdown: "{m}分{s}秒後可再試。", minutes: "分", seconds: "秒",
+      devices_title: "我的裝置", devices_sub: "在您本人的裝置上安全接續使用。", device_current: "此裝置", device_revoke: "解除", device_last: "最後使用",
+      pin_mismatch: "兩次輸入的號碼不同，請重新輸入。", need_email: "請先輸入電子郵件地址。",
+      banned_hint: "123456、654321 無法使用，請設定其他6位數字。", working: "確認中…",
+      ok_set: "數字密碼已安全儲存！這支手機下次起會自動登入。",
+      net_err: "目前連線暫時不穩，請稍後再試。", revoked: "已解除。"
+    },
+    de: {
+      login_cta: "Mit 6-stelliger PIN anmelden", login_title: "Mit 6-stelliger PIN anmelden", login_sub: "E-Mail und 6-stellige PIN genügen.",
+      set_title: "6-stellige PIN festlegen", set_sub: "Wählen Sie 6 gut merkbare Ziffern wie bei einer Bank-App! Dieses Gerät öffnet sich künftig automatisch!",
+      change_title: "6-stellige PIN ändern", change_cur: "Geben Sie Ihre aktuelle 6-stellige PIN ein.", change_new: "Geben Sie eine neue 6-stellige PIN ein.", change_confirm: "Geben Sie die neue 6-stellige PIN noch einmal ein.",
+      reset_title: "Neue 6-stellige PIN festlegen", reset_sub: "Wählen Sie die neue 6-stellige PIN.",
+      verify_title: "E-Mail-Bestätigung", verify_ok: "E-Mail bestätigt. Bitte melden Sie sich erneut an.",
+      email_label: "E-Mail-Adresse", email_ph: "you@example.com",
+      note_secure: "Ihre PIN wird verschlüsselt und nie im Klartext gespeichert.",
+      reveal: "👁 Ziffern zeigen", hide: "🙈 Ziffern verbergen", del: "← Löschen", clear: "Alles löschen", close: "Schließen",
+      forgot: "PIN vergessen", forgot_sent: "Wir haben einen Link zum Zurücksetzen an Ihr Postfach gesendet! (Bitte auch den Spam-Ordner prüfen)",
+      lock_countdown: "Erneut versuchen in {m} Min. {s} Sek.", minutes: "Min.", seconds: "Sek.",
+      devices_title: "Meine Geräte", devices_sub: "Sicher auf Ihren eigenen Geräten weiternutzen.", device_current: "Dieses Gerät", device_revoke: "Entfernen", device_last: "Zuletzt verwendet",
+      pin_mismatch: "Die Eingaben stimmen nicht überein. Bitte erneut eingeben.", need_email: "Bitte zuerst die E-Mail-Adresse eingeben.",
+      banned_hint: "123456 und 654321 sind nicht erlaubt. Bitte andere 6 Ziffern wählen.", working: "Prüfung…",
+      ok_set: "Ihre PIN wurde sicher gespeichert! Dieses Gerät meldet sich künftig automatisch an.",
+      net_err: "Die Verbindung ist kurzzeitig instabil. Bitte gleich noch einmal versuchen.", revoked: "Entfernt."
+    },
+    fr: {
+      login_cta: "Se connecter avec le code PIN à 6 chiffres", login_title: "Se connecter avec le code PIN à 6 chiffres", login_sub: "Votre e-mail et votre code PIN à 6 chiffres suffisent.",
+      set_title: "Définir le code PIN à 6 chiffres", set_sub: "Choisissez 6 chiffres faciles à retenir, comme une appli bancaire ! Cet appareil s’ouvrira automatiquement dès la prochaine fois !",
+      change_title: "Modifier le code PIN à 6 chiffres", change_cur: "Saisissez votre code PIN actuel.", change_new: "Saisissez un nouveau code PIN à 6 chiffres.", change_confirm: "Saisissez encore une fois le nouveau code PIN.",
+      reset_title: "Définir un nouveau code PIN", reset_sub: "Choisissez le nouveau code PIN à 6 chiffres.",
+      verify_title: "Confirmation par e-mail", verify_ok: "E-mail confirmé. Veuillez vous reconnecter.",
+      email_label: "Adresse e-mail", email_ph: "you@example.com",
+      note_secure: "Votre code est chiffré et jamais conservé en clair.",
+      reveal: "👁 Voir les chiffres", hide: "🙈 Masquer les chiffres", del: "← Effacer", clear: "Tout effacer", close: "Fermer",
+      forgot: "Code PIN oublié", forgot_sent: "Nous avons envoyé un lien de réinitialisation dans votre boîte de réception ! (Vérifiez aussi les spams)",
+      lock_countdown: "Nouvel essai possible dans {m} min {s} s.", minutes: "min", seconds: "s",
+      devices_title: "Mes appareils", devices_sub: "Reprenez en toute sécurité sur vos propres appareils.", device_current: "Cet appareil", device_revoke: "Retirer", device_last: "Dernière utilisation",
+      pin_mismatch: "Les deux saisies ne correspondent pas. Veuillez réessayer.", need_email: "Veuillez d’abord saisir votre adresse e-mail.",
+      banned_hint: "123456 et 654321 ne sont pas autorisés. Choisissez 6 autres chiffres.", working: "Vérification…",
+      ok_set: "Votre code PIN est enregistré en sécurité ! Cet appareil se connectera automatiquement dès maintenant.",
+      net_err: "La connexion est momentanément instable. Veuillez réessayer dans un instant.", revoked: "Retiré."
+    },
+    es: {
+      login_cta: "Iniciar sesión con PIN de 6 dígitos", login_title: "Iniciar sesión con PIN de 6 dígitos", login_sub: "Solo su correo y su PIN de 6 dígitos.",
+      set_title: "Defina su PIN de 6 dígitos", set_sub: "¡Elija 6 dígitos fáciles de recordar, como en una app bancaria! ¡Este teléfono se abrirá automáticamente desde la próxima vez!",
+      change_title: "Cambiar el PIN de 6 dígitos", change_cur: "Introduzca su PIN actual de 6 dígitos.", change_new: "Introduzca un nuevo PIN de 6 dígitos.", change_confirm: "Introduzca de nuevo el nuevo PIN de 6 dígitos.",
+      reset_title: "Definir un nuevo PIN de 6 dígitos", reset_sub: "Elija el nuevo PIN de 6 dígitos.",
+      verify_title: "Confirmación por correo", verify_ok: "Correo confirmado. Inicie sesión de nuevo.",
+      email_label: "Correo electrónico", email_ph: "you@example.com",
+      note_secure: "Su PIN se guarda cifrado y nunca en texto plano.",
+      reveal: "👁 Ver dígitos", hide: "🙈 Ocultar dígitos", del: "← Borrar", clear: "Borrar todo", close: "Cerrar",
+      forgot: "Olvidé mi PIN", forgot_sent: "¡Enviamos un enlace de restablecimiento a su bandeja de entrada! (Revise también el correo no deseado)",
+      lock_countdown: "Podrá intentarlo en {m} min {s} s.", minutes: "min", seconds: "s",
+      devices_title: "Mis dispositivos", devices_sub: "Continúe de forma segura en sus propios dispositivos.", device_current: "Este dispositivo", device_revoke: "Quitar", device_last: "Último uso",
+      pin_mismatch: "Las dos entradas no coinciden. Inténtelo de nuevo.", need_email: "Introduzca primero su correo electrónico.",
+      banned_hint: "No se pueden usar 123456 ni 654321. Elija otros 6 dígitos.", working: "Comprobando…",
+      ok_set: "¡Su PIN se guardó de forma segura! Este teléfono iniciará sesión automáticamente desde ahora.",
+      net_err: "La conexión está momentáneamente inestable. Inténtelo de nuevo en un momento.", revoked: "Quitado."
+    }
+  };
+
+  function normLang(v) {
+    var s = String(v || "").toLowerCase();
+    if (s === "kr" || s === "ko" || s.indexOf("ko") === 0) return "ko";
+    if (s.indexOf("en") === 0) return "en";
+    if (s.indexOf("ja") === 0 || s === "jp") return "ja";
+    if (s.indexOf("zh") === 0 || s === "cn" || s === "tw") return "zh";
+    if (s.indexOf("de") === 0) return "de";
+    if (s.indexOf("fr") === 0) return "fr";
+    if (s.indexOf("es") === 0) return "es";
+    return "";
+  }
+  function pageLang() {
+    try {
+      var m = location.pathname.match(/\/store\/(ko|en|ja|zh|de|fr|es)(\/|$)/);
+      if (m) return m[1];
+      var pl = location.pathname.match(/\/(ko|en|ja|zh|de|fr|es)\//);
+      if (pl) return pl[1];
+      var h = normLang(d.documentElement.getAttribute("lang") || "");
+      if (h) return h;
+      var q = normLang((location.search.match(/[?&]lang=([a-z-]+)/i) || [])[1] || "");
+      if (q) return q;
+    } catch (e) {}
+    return "ko";
+  }
+  function T(key, lg) {
+    var l = normLang(lg) || pageLang();
+    var t = I18N[l] || I18N.ko;
+    return t[key] !== undefined ? t[key] : (I18N.ko[key] || key);
+  }
+  function esc(s) {
+    return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /* ── API ── */
+  function api(action, payload) {
+    var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" })
+      .then(function (r) { return r.text(); })
+      .then(function (tx) {
+        var j = null; try { j = JSON.parse(tx); } catch (e) {}
+        if (j && j.ok === true) return j.data || {};
+        throw (j && j.error) || { code: "SERVER_ERROR", message: T("net_err") };
+      }, function () { throw { code: "NETWORK", message: T("net_err") }; });
+  }
+
+  /* ── 기기 토큰 저장(localStorage) ── */
+  function lsGet(k) { try { return w.localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function lsSet(k, v) { try { w.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { w.localStorage.removeItem(k); } catch (e) {} }
+  function getDeviceToken() { return lsGet(LS_DEVICE); }
+  function saveDevice(tok, id) { if (tok) lsSet(LS_DEVICE, tok); if (id) lsSet(LS_DEVICE_ID, id); }
+  function clearDevice() { lsDel(LS_DEVICE); lsDel(LS_DEVICE_ID); }
+
+  function memberApi() { return w.KorenartMember || null; }
+  function isLoggedIn() { var M = memberApi(); try { var st = M && M.getState ? M.getState() : null; return !!(st && st.loggedIn); } catch (e) { return false; } }
+
+  /* ── PIN 0번 자동 로그인 ── */
+  function autoLogin() {
+    if (!memberApi() || isLoggedIn()) return Promise.resolve(false);
+    var dt = getDeviceToken();
+    if (!dt) return Promise.resolve(false);
+    return api("device_login", { device_token: dt, lang: pageLang() }).then(function (data) {
+      if (data && data.token) {
+        if (data.device_id) saveDevice("", data.device_id);
+        try { memberApi().setSession(data.token, data.member); } catch (e) {}
+        return true;
+      }
+      return false;
+    }).catch(function (err) {
+      if (err && (err.code === "DEVICE_INVALID" || err.code === "ACCOUNT_DISABLED")) clearDevice();
+      return false;
+    });
+  }
+
+  function onSession(token, member) {
+    /* setSession 직후 — device_token 은 pin_set / pin_login / device_login 응답에서만 저장한다 */
+    if (!token) return;
+    try { w.dispatchEvent(new CustomEvent("kpin6:session", { detail: { token: token, member: member || null } })); } catch (e) {}
+  }
+  function onLogout(token) {
+    var dt = getDeviceToken();
+    if (token) { try { api("pin_logout", { token: token, scope: "device", device_token: dt, lang: pageLang() }).catch(function () {}); } catch (e) {} }
+    clearDevice();
+  }
+
+  /* ── 공통 UI: 오버레이 ── */
+  var OV = null, CLEANUP = null;
+  function closeOv() {
+    try { if (CLEANUP) CLEANUP(); } catch (e) {}
+    CLEANUP = null;
+    if (OV && OV.parentNode) OV.parentNode.removeChild(OV);
+    OV = null;
+  }
+  function makeOv(inner) {
+    closeOv();
+    var ov = d.createElement("div");
+    ov.id = "kpin6-ov";
+    ov.className = "kpin6-ov";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.innerHTML = '<div class="kpin6-card">' + inner + "</div>";
+    ov.addEventListener("click", function (ev) { if (ev.target === ov) closeOv(); });
+    d.body.appendChild(ov);
+    OV = ov;
+    return ov;
+  }
+  function toast(msg) {
+    try {
+      var el = d.getElementById("kpin6-toast");
+      if (!el) { el = d.createElement("div"); el.id = "kpin6-toast"; el.className = "kpin6-toast"; el.setAttribute("role", "status"); d.body.appendChild(el); }
+      el.textContent = msg;
+      el.classList.add("is-on");
+      setTimeout(function () { el.classList.remove("is-on"); }, 4200);
+    } catch (e) {}
+  }
+
+  /* ── 6자리 숫자판 모달 ──
+     opts: { mode: "login"|"set"|"change"|"reset", token, email, resetToken, verifyToken, lang, onDone } */
+  function openPad(opts) {
+    opts = opts || {};
+    var mode = opts.mode || "login";
+    var lg = normLang(opts.lang) || pageLang();
+    var buf = "", curPin = "", stage = 0, reveal = false, busy = false, lockedUntil = 0, lockTimer = null;
+    var title = T(mode === "set" ? "set_title" : mode === "change" ? "change_title" : mode === "reset" ? "reset_title" : "login_title", lg);
+    var sub = T(mode === "set" ? "set_sub" : mode === "reset" ? "reset_sub" : mode === "login" ? "login_sub" : "change_cur", lg);
+    var emailVal = opts.email || "";
+    var html =
+      '<button type="button" class="kpin6-x" data-k="close" aria-label="' + esc(T("close", lg)) + '">×</button>' +
+      '<h2 class="kpin6-title">' + esc(title) + "</h2>" +
+      '<p class="kpin6-sub" id="kpin6-sub">' + esc(sub) + "</p>" +
+      (mode === "login" ? '<label class="kpin6-lbl" for="kpin6-email">' + esc(T("email_label", lg)) + '</label>' +
+        '<input id="kpin6-email" class="kpin6-email" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(T("email_ph", lg)) + '" value="' + esc(emailVal) + '">' : "") +
+      '<div class="kpin6-dots" id="kpin6-dots" aria-live="polite">' + dotsHtml(0, "", lg) + "</div>" +
+      '<div class="kpin6-tools">' +
+        '<button type="button" class="kpin6-eye" data-k="eye" aria-pressed="false">' + esc(T("reveal", lg)) + "</button>" +
+      "</div>" +
+      '<p class="kpin6-msg" id="kpin6-msg" role="alert" aria-live="polite"></p>' +
+      '<div class="kpin6-pad" id="kpin6-pad">' +
+        "123456789".split("").map(function (n) { return '<button type="button" class="kpin6-key" data-k="d" data-v="' + n + '">' + n + "</button>"; }).join("") +
+        '<button type="button" class="kpin6-key kpin6-key--fn" data-k="del">' + esc(T("del", lg)) + "</button>" +
+        '<button type="button" class="kpin6-key" data-k="d" data-v="0">0</button>' +
+        '<button type="button" class="kpin6-key kpin6-key--fn" data-k="clr">' + esc(T("clear", lg)) + "</button>" +
+      "</div>" +
+      (mode === "login" ? '<button type="button" class="kpin6-link" data-k="forgot">' + esc(T("forgot", lg)) + "</button>" : "") +
+      '<p class="kpin6-note">' + esc(T("note_secure", lg)) + "</p>";
+
+    var ov = makeOv(html);
+    function $(sel) { return ov.querySelector(sel); }
+    var dotsEl = $("#kpin6-dots"), msgEl = $("#kpin6-msg"), subEl = $("#kpin6-sub"), eyeEl = $("#kpin6-eye") || ov.querySelector('[data-k="eye"]');
+    var padEl = $("#kpin6-pad");
+
+    function dotsHtml(n, shown, l) {
+      var out = "";
+      for (var i = 0; i < LEN; i++) {
+        if (i < n) out += '<span class="kpin6-dot is-filled">' + (i === n - 1 && shown ? esc(shown) : "●") + "</span>";
+        else out += '<span class="kpin6-dot"></span>';
+      }
+      return out;
+    }
+    var revealTimer = null;
+    function paint(showLast) {
+      var lastDigit = showLast ? (reveal || showLast === true ? buf.charAt(buf.length - 1) : "") : "";
+      if (reveal) {
+        var out = "";
+        for (var i = 0; i < LEN; i++) out += '<span class="kpin6-dot' + (i < buf.length ? " is-filled" : "") + '">' + (i < buf.length ? esc(buf.charAt(i)) : "") + "</span>";
+        dotsEl.innerHTML = out;
+      } else {
+        dotsEl.innerHTML = dotsHtml(buf.length, lastDigit, lg);
+      }
+    }
+    function setMsg(t, tone) { msgEl.textContent = t || ""; msgEl.setAttribute("data-tone", tone || "err"); }
+    function setBusy(b) { busy = b; padEl.classList.toggle("is-busy", !!b); }
+
+    function press(d) {
+      if (busy) return;
+      if (lockedUntil && Date.now() < lockedUntil) return;
+      if (buf.length >= LEN) return;
+      buf += d;
+      paint(true);
+      if (revealTimer) clearTimeout(revealTimer);
+      if (!reveal) {
+        var lenAt = buf.length;
+        revealTimer = setTimeout(function () { if (buf.length === lenAt && !reveal) paint(false); }, REVEAL_MS);
+      }
+      if (buf.length === LEN) setTimeout(submit, reveal ? 60 : 260);
+    }
+    function back() { if (busy) return; buf = buf.slice(0, -1); paint(false); }
+    function clearAll() { if (busy) return; buf = ""; paint(false); }
+
+    function startLock(until, baseMsg) {
+      lockedUntil = until || 0;
+      if (lockTimer) clearInterval(lockTimer);
+      function tick() {
+        var left = lockedUntil - Date.now();
+        if (left <= 0) { clearInterval(lockTimer); lockTimer = null; lockedUntil = 0; setMsg(""); return; }
+        var m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+        setMsg((baseMsg ? baseMsg + " " : "") + T("lock_countdown", lg).replace("{m}", m).replace("{s}", s), "lock");
+      }
+      tick();
+      lockTimer = setInterval(tick, 1000);
+    }
+
+    function submit() {
+      if (busy) return;
+      var pin = buf;
+      if (mode === "login") {
+        var em = ($("#kpin6-email") || {}).value || "";
+        em = String(em).trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setMsg(T("need_email", lg)); buf = ""; paint(false); return; }
+        setBusy(true); setMsg(T("working", lg), "info");
+        api("pin_login", { email: em, pin: pin, lang: lg }).then(function (data) {
+          setBusy(false);
+          saveDevice(data.device_token, data.device_id);
+          try { memberApi().setSession(data.token, data.member); } catch (e) {}
+          toast(data.message || T("ok_set", lg));
+          closeOv();
+          if (opts.onDone) opts.onDone(data);
+        }).catch(handleErr);
+        return;
+      }
+      if (mode === "set") {
+        setBusy(true); setMsg(T("working", lg), "info");
+        api("pin_set", { token: opts.token || (memberApi().getState().token), pin: pin, lang: lg }).then(function (data) {
+          setBusy(false);
+          saveDevice(data.device_token, data.device_id);
+          toast(data.message || T("ok_set", lg));
+          closeOv();
+          try { if (memberApi() && memberApi().refreshAll) memberApi().refreshAll(); } catch (e) {}
+          if (opts.onDone) opts.onDone(data);
+        }).catch(handleErr);
+        return;
+      }
+      if (mode === "change") {
+        if (stage === 0) { curPin = pin; buf = ""; stage = 1; subEl.textContent = T("change_new", lg); setMsg(""); paint(false); return; }
+        if (stage === 1) { curPin = curPin + "|" + pin; buf = ""; stage = 2; subEl.textContent = T("change_confirm", lg); setMsg(""); paint(false); return; }
+        var parts = curPin.split("|");
+        if (parts[1] !== pin) { buf = ""; stage = 1; curPin = parts[0]; subEl.textContent = T("change_new", lg); setMsg(T("pin_mismatch", lg)); paint(false); return; }
+        setBusy(true); setMsg(T("working", lg), "info");
+        api("pin_change", { token: opts.token || (memberApi().getState().token), current_pin: parts[0], new_pin: pin, lang: lg }).then(function (data) {
+          setBusy(false); toast(data.message || ""); closeOv();
+          if (opts.onDone) opts.onDone(data);
+        }).catch(function (err) {
+          if (err && (err.code === "PIN_WRONG" || err.code === "PIN_INVALID")) { stage = 0; curPin = ""; subEl.textContent = T("change_cur", lg); }
+          handleErr(err);
+        });
+        return;
+      }
+      if (mode === "reset") {
+        setBusy(true); setMsg(T("working", lg), "info");
+        api("pin_reset_confirm", { reset_token: opts.resetToken, new_pin: pin, lang: lg }).then(function (data) {
+          setBusy(false); toast(data.message || ""); closeOv();
+          if (opts.onDone) opts.onDone(data);
+          if (w.KorenartMember && w.KorenartMember.openFind) { try { w.KorenartMember.openFind({ lang: lg }); } catch (e) {} }
+        }).catch(handleErr);
+      }
+    }
+
+    function handleErr(err) {
+      setBusy(false);
+      err = err || {};
+      buf = ""; paint(false);
+      if (err.code === "PIN_LOCKED" && err.lock_until) { startLock(Number(err.lock_until), err.message || ""); return; }
+      if (err.code === "PIN_BANNED") { setMsg(err.message || T("banned_hint", lg)); return; }
+      if (err.code === "PIN_WRONG") { setMsg((err.message || "") + (err.attempts_left ? " (" + err.attempts_left + ")" : "")); return; }
+      setMsg(err.message || T("net_err", lg));
+    }
+
+    ov.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest("[data-k]") : null;
+      if (!t) return;
+      var k = t.getAttribute("data-k");
+      if (k === "close") { closeOv(); return; }
+      if (k === "d") { press(t.getAttribute("data-v")); return; }
+      if (k === "del") { back(); return; }
+      if (k === "clr") { clearAll(); return; }
+      if (k === "eye") {
+        reveal = !reveal;
+        eyeEl.setAttribute("aria-pressed", reveal ? "true" : "false");
+        eyeEl.textContent = T(reveal ? "hide" : "reveal", lg);
+        paint(false);
+        return;
+      }
+      if (k === "forgot") {
+        var em2 = String((($("#kpin6-email") || {}).value) || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em2)) { setMsg(T("need_email", lg)); return; }
+        api("pin_reset_request", { email: em2, lang: lg }).then(function (data) {
+          setMsg(data.message || T("forgot_sent", lg), "ok");
+        }).catch(function (err) { setMsg((err && err.message) || T("net_err", lg)); });
+      }
+    });
+    CLEANUP = function () { if (lockTimer) clearInterval(lockTimer); if (revealTimer) clearTimeout(revealTimer); };
+    paint(false);
+    try { var f = $("#kpin6-email") || null; if (f) setTimeout(function () { try { f.focus(); } catch (e) {} }, 60); } catch (e) {}
+  }
+
+  /* ── 모드별 진입점 ── */
+  function openLogin(ctx) { ctx = ctx || {}; openPad({ mode: "login", email: ctx.email || "", lang: ctx.lang }); }
+  function promptSetPin(token, lang) { openPad({ mode: "set", token: token, lang: lang }); }
+  function openChangePin(token, lang) { openPad({ mode: "change", token: token, lang: lang }); }
+  function openReset(resetToken, lang) { openPad({ mode: "reset", resetToken: resetToken, lang: lang }); }
+  function verifyConfirm(vtok, lang) {
+    return api("pin_verify_confirm", { verify_token: vtok, lang: lang || pageLang() }).then(function (data) {
+      toast((data && data.message) || T("verify_ok", lang));
+      return data;
+    }).catch(function (err) { toast((err && err.message) || T("net_err", lang)); throw err; });
+  }
+
+  /* ── 내 기기 목록(한도 숫자 없음) ── */
+  function openDevices(lang) {
+    var M = memberApi(); var st = M && M.getState ? M.getState() : {};
+    if (!st || !st.token) return openLogin({ lang: lang });
+    var lg = lang || pageLang();
+    api("device_list", { token: st.token, device_token: getDeviceToken(), lang: lg }).then(function (data) {
+      var devs = data.devices || [];
+      var rows = devs.map(function (x) {
+        var dstr = x.last_used_at ? new Date(x.last_used_at).toLocaleDateString() : "";
+        return '<div class="kpin6-dev' + (x.current ? " is-cur" : "") + '"><div class="kpin6-dev__m"><b>' + esc(x.label || "Device") + "</b>" +
+          (x.current ? ' <span class="kpin6-dev__tag">' + esc(T("device_current", lg)) + "</span>" : "") +
+          '<span class="kpin6-dev__d">' + esc(T("device_last", lg)) + " " + esc(dstr) + "</span></div>" +
+          (x.current ? "" : '<button type="button" class="kpin6-dev__x" data-rv="' + esc(x.device_id) + '">' + esc(T("device_revoke", lg)) + "</button>") + "</div>";
+      }).join("");
+      var ov = makeOv('<button type="button" class="kpin6-x" data-k="close" aria-label="' + esc(T("close", lg)) + '">×</button>' +
+        '<h2 class="kpin6-title">' + esc(T("devices_title", lg)) + '</h2><p class="kpin6-sub">' + esc(T("devices_sub", lg)) + "</p>" +
+        '<div class="kpin6-devs">' + (rows || "") + "</div>");
+      ov.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.getAttribute && ev.target.getAttribute("data-k") === "close") { closeOv(); return; }
+        var id = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-rv") : null;
+        if (!id) return;
+        api("device_revoke", { token: st.token, device_id: id, lang: lg }).then(function () { toast(T("revoked", lg)); openDevices(lg); }).catch(function (err) { toast((err && err.message) || T("net_err", lg)); });
+      });
+    }).catch(function (err) { toast((err && err.message) || T("net_err", lg)); });
+  }
+
+  /* ── URL 파라미터: ?pin_reset= / ?pin_verify= ── */
+  function handleUrlToken() {
+    var sp;
+    try { sp = new URLSearchParams(location.search); } catch (e) { return false; }
+    var rt = sp.get("pin_reset");
+    if (rt) { openReset(rt, pageLang()); return true; }
+    var vt = sp.get("pin_verify");
+    if (vt) {
+      var lg = pageLang();
+      makeOv('<button type="button" class="kpin6-x" data-k="close" aria-label="' + esc(T("close", lg)) + '">×</button>' +
+        '<h2 class="kpin6-title">' + esc(T("verify_title", lg)) + '</h2><p class="kpin6-sub">' + esc(T("working", lg)) + "</p>");
+      api("pin_verify_confirm", { verify_token: vt, lang: lg }).then(function (data) {
+        var ov = OV; if (ov) { var s = ov.querySelector(".kpin6-sub"); if (s) s.textContent = (data && data.message) || T("verify_ok", lg); }
+        toast((data && data.message) || T("verify_ok", lg));
+        try { var u = location.href.replace(/([?&])pin_verify=[^&]*&?/, "$1").replace(/[?&]$/, ""); history.replaceState(null, "", u); } catch (e) {}
+        setTimeout(function () { closeOv(); setTimeout(function () { openLogin({ lang: lg }); }, 200); }, 1200);
+      }).catch(function (err) {
+        var ov = OV; if (ov) { var s = ov.querySelector(".kpin6-sub"); if (s) s.textContent = (err && err.message) || T("net_err", lg); }
+      });
+      return true;
+    }
+    return false;
+  }
+
+  /* ── 전역 위임 클릭: [data-kpin6="login"] 등 ── */
+  function onDocClick(ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest("[data-kpin6]") : null;
+    if (!t) return;
+    var act = t.getAttribute("data-kpin6");
+    if (act === "login") { ev.preventDefault(); openLogin({}); }
+    else if (act === "change") { ev.preventDefault(); openChangePin(); }
+    else if (act === "devices") { ev.preventDefault(); openDevices(); }
+  }
+
+  var booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    try { d.addEventListener("click", onDocClick, true); } catch (e) {}
+    /* URL 파라미터가 있으면 로그인 모달보다 먼저 처리 */
+    if (!handleUrlToken()) autoLogin();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 300); });
+  else setTimeout(boot, 300);
+
+  w.KorenartPin6 = {
+    version: "2026-12-24-pin6-wire-v1",
+    api: api,
+    t: T,
+    lang: pageLang,
+    autoLogin: autoLogin,
+    onSession: onSession,
+    onLogout: onLogout,
+    getDeviceToken: getDeviceToken,
+    saveDevice: saveDevice,
+    clearDevice: clearDevice,
+    boot: boot,
+    openPad: openPad,
+    openLogin: openLogin,
+    promptSetPin: promptSetPin,
+    openChangePin: openChangePin,
+    openReset: openReset,
+    openDevices: openDevices,
+    verifyConfirm: verifyConfirm,
+    close: closeOv,
+    banned: BANNED,
+    deviceStorageKey: LS_DEVICE
+  };
+})(window, document);

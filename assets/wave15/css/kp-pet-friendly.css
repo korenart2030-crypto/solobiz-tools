@@ -1,0 +1,19 @@
+/* Wave 15 — 반려친구 친절 모드 CTA 토스트 (kp-pet-friendly.css) · 2026-12-24
+   · 반복 노출 3회째에 부드럽게 '구독 혜택 한눈에' 1장(kp-sub-spotlight)으로 연결하는 작은 토스트
+   · 대국·정독 중에는 JS 가 아예 띄우지 않음. 밤 22:00~07:59 소리는 0 (토스트는 유지) */
+.kp-ftoast{
+  position:fixed;left:12px;right:12px;bottom:14px;z-index:2147482700;
+  max-width:440px;margin:0 auto;box-sizing:border-box;
+  padding:12px 13px 11px;background:#FFFFFF;border:2px solid #10368B;border-radius:16px;
+  box-shadow:0 14px 36px rgba(16,54,139,.22);color:#0F172A;
+  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',system-ui,-apple-system,Roboto,'Hiragino Sans','Noto Sans JP','Microsoft YaHei','PingFang TC','Noto Sans TC',sans-serif;
+  line-height:1.4;
+}
+.kp-ftoast[hidden]{display:none!important}
+.kp-ftoast__t{margin:0 0 9px;font-size:13.5px;font-weight:800;line-height:1.45;word-break:keep-all}
+.kp-ftoast__row{display:flex;gap:7px}
+.kp-ftoast__cta{flex:1 1 auto;padding:10px 12px;border:0;border-radius:10px;background:#10368B;color:#FFFFFF;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+.kp-ftoast__later{flex:0 0 auto;padding:10px 12px;border:1.5px solid #CBD5E1;border-radius:10px;background:#F8FAFC;color:#334155;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+body.dark .kp-ftoast,[data-theme="dark"] .kp-ftoast{background:#0F172A;border-color:#5B84E8;color:#E2E8F0}
+body.dark .kp-ftoast__later,[data-theme="dark"] .kp-ftoast__later{background:#162033;border-color:#334155;color:#CBD5E1}
+@media print{.kp-ftoast{display:none!important}}

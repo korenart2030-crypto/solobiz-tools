@@ -627,6 +627,8 @@
     if (token) { state.token = token; lsSet(K.token, token); rememberTokenCookie(token); }
     if (member) { state.member = member; lsSet(K.member, JSON.stringify(member)); }
     emitMember();
+    /* KPB_PIN6 — 세션 저장 직후 */
+    try { if (window.KorenartPin6 && typeof window.KorenartPin6.onSession === "function") window.KorenartPin6.onSession(token, member); } catch (eKP6) {}
   }
   function clearSession() {
     state.token = ""; state.member = null; state.access = null;
@@ -1302,6 +1304,7 @@
       '<input id="km-find-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
       '<p class="km-err" id="km-find-err" role="alert"></p>' +
       '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-find-submit" data-km-act="find-submit">' + esc(ui.magic_button || "") + "</button>" +
+      '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-kpin6="login">' + esc(window.KorenartPin6 && window.KorenartPin6.t ? window.KorenartPin6.t("login_cta", lang) : "6자리 간편 번호로 로그인") + "</button>" +
       '<button type="button" class="km-link km-center" data-km-act="signup">' + esc(ui.no_account || "") + "</button>";
   }
 
@@ -1492,6 +1495,7 @@
     apiSignupWithRetry(payload).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = x("signup_now", modalLang()); }
       if (data && data.token) { setSession(data.token, data.member); grantWelcomeCredit(); mountNav(); }
+      try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
       savePicks(email, interests);
       state.modalCtx = { lang: normLang(selLang), slug: state.modalCtx.slug || "", bookTitle: state.modalCtx.bookTitle || "", email: email, signupData: data };
@@ -1562,6 +1566,7 @@
       if (btn) btn.disabled = false;
       form.removeAttribute("data-km-busy");
       if (data && data.token) { setSession(data.token, data.member); grantWelcomeCredit(); mountNav(); }
+      try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
       say(cx("signup_guide_title", lang), "ok");
       if (input) input.value = "";
@@ -2109,6 +2114,7 @@
     apiSignupWithRetry(payload).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = x("signup_now", lang); }
       if (data && data.token) { setSession(data.token, data.member); grantWelcomeCredit(); mountNav(); }
+      try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
       savePicks(email, picks);
       state.memberLang = normLang(selLang);
@@ -2256,6 +2262,8 @@
   function doLogout() {
     var token = state.token;
     if (token && hasApi()) { apiPost("logout", { token: token }).catch(function () {}); }
+    /* KPB_PIN6 — 로그아웃: 현재 기기 토큰 해제 */
+    try { if (window.KorenartPin6 && typeof window.KorenartPin6.onLogout === "function") window.KorenartPin6.onLogout(token); } catch (eKP6) {}
     clearSession();
     state.claimNotice = ""; state.claimErrorText = ""; state.magicError = "";
     if (pathInfo().type === "member") renderMemberPage();
@@ -3734,6 +3742,15 @@
       }
     });
   } catch (e) {}
+  /* KPB_PIN6 — 6자리 간편 번호(PIN)·기기 자동 로그인 모듈 로더 (2026-12-24 Wave 12) */
+  (function () {
+    try {
+      var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
+      var v6 = "?v=20261224pin6";
+      if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
+      if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js" + v6; s6.defer = true; document.head.appendChild(s6); }
+    } catch (eKP6L) {}
+  })();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
   try { initGateFunnel(); } catch (e) {}

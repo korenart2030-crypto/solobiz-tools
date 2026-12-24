@@ -35,8 +35,6 @@
         if (m.ad_free === false) return false;
         if (m.ad_free_until) { var tt = Date.parse(m.ad_free_until); if (isFinite(tt) && tt > Date.now()) return true; }
       }
-      if (g.KPAdTrial && typeof g.KPAdTrial.active === 'function' && g.KPAdTrial.active()) return true;
-      if (doc.documentElement && doc.documentElement.classList && doc.documentElement.classList.contains('kp-adfree-trial')) return true;
     } catch (e1) { }
     return false;
   }

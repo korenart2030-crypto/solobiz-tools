@@ -13,6 +13,9 @@
   'use strict';
   if (window.KTlLoop) return;
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
+  /* WAVE14-LOGIN-GATE (#72811): 열람권 적립·사용은 무료 이메일 로그인 회원만 (미리보기/게임/사주 무료는 비로그인 유지) */
+  function kpLoginOk() { try { if (window.KorenartMember && KorenartMember.getState && KorenartMember.getState().loggedIn) return true; } catch (e) {} var t = ''; try { t = localStorage.getItem('korenart_member_token_v1') || localStorage.getItem('knplay_member_email_v1') || localStorage.getItem('knplay_token_v1') || ''; } catch (e2) {} return !!t; }
+  function kpTicketLoginPrompt() { try { if (window.KorenartMember && typeof KorenartMember.openSignup === 'function') { KorenartMember.openSignup({ from: 'ticket_login_gate' }); return; } } catch (e) {} try { if (window.KorenartMember && typeof KorenartMember.openModal === 'function') { KorenartMember.openModal('signup', { from: 'ticket_login_gate' }); return; } } catch (e2) {} }
 
   function normLang(v) {
     v = String(v || '').toLowerCase().replace(/_/g, '-');
@@ -67,6 +70,7 @@
     function left() { var r = endAt() - now(); return r > 0 ? r : 0; }
     function active() { return endAt() > now(); }
     function apply() {
+      if (/^\/shop(\/|$)/.test(location.pathname)) { try { if (document.documentElement) document.documentElement.classList.remove(CLS); if (document.body) document.body.classList.remove(CLS); } catch (eS0) {} return false; }  /* WAVE14: /shop/ 은 24h 체험 광고 숨김 제외 (#72754) */
       var on = active();
       if (on) wasOn = true;
       try { if (document.documentElement) document.documentElement.classList.toggle(CLS, on); } catch (e) {}
@@ -132,17 +136,12 @@
     return { KEY: KEY, CLS: CLS, active: active, until: until, left: left, set: set, clear: clear, apply: apply, check: check };
   })();
 
-  /* 24시간 체험 동안 한 줄로 숨기는 대상 (Store · Readers · GAMEOK · Fortune · Tarot · Brain · Benefit · Talk 공통) */
+  /* 24시간 체험 동안 숨기는 대상 — Wave 15(2026-12-24): '배너 광고만 0'.
+     제휴 카드(.mz-aff/.affslot/.affbox)·미션·이메일 등록·피클 배너는 유지한다(수익·유입 보존).
+     유료 구독자(ad_free===true)는 기존 html.mz-adfree CSS 가 광고·제휴·미션까지 0% 숨긴다. */
   var KP_TRIAL_HIDE = [
     '[data-mz-ad]', '.mz-ad', '.mz-adslot', '.mz-topstrip', '[data-mz-top]', '[data-mz-preview-ad]', '[data-mz-free-ad]', '.mz-freead', '.mz-midblock', '.mz-trialnote',
-    '.ad-slot', '.ad-box', '.adbox', '.adsbygoogle', '.adlbl', '.ad-label', '.ad-ph', '.ad-slot-inner', '[data-kp-ad]',
-    '[data-mz-aff]', '.mz-aff', '.mz-affwrap', '[data-mz-affwrap]', '.mz-partner', '[data-mz-partner]',
-    '.affbox', '.affslot', '.playaff', '#gv-playaff', '.affiliate-card', '[data-affiliate]', '.partner-sec', '[data-partner]',
-    '[id^="sec-partner"]', '[id^="aff-card"]', '[id^="aff-cta"]', '.cj-card', '.counselor-cta', '#counselor-all', '#partner-counselor-slot', '.p-svc', 'a[href="#sec-partner"]',
-    '[data-fortune-card]', '.fc-wrap', '.fc-card',
-    '[data-mz-pickle]', '.mz-pickle', '.mz-pickle-slot', '[data-mz-pickle-aux]', '[data-mz-pickle-link]', '[data-mz-global-ai]', '.mz-gate__pickleaux', '.mz-gate__pickle',
-    '#km-hero-form', '[data-km-hero-form]', '.km-signup-hero', '#km-banner', '.km-banner', '[data-km-banner]', '#km-ai-mission', '#km-share-end', '.km-inline-share',
-    '#km-refwelcome', '.km-refwelcome', '#km-uxhub', '.km-uxhub', '#km-credit-banner', '.km-tagbox'
+    '.ad-slot', '.ad-box', '.adbox', '.adsbygoogle', '.adlbl', '.ad-label', '.ad-ph', '.ad-slot-inner', '[data-kp-ad]'
   ];
   function kpTrialCss() {
     if (document.getElementById('kp-trial-css')) return;
@@ -183,17 +182,17 @@
       ko: {
         ctaTitle: '📲 바탕화면에 추가하면 바로 드려요',
         ctaBtn: '📲 바탕화면에 추가하고 3가지 받기',
-        l1: '🎫 무료 열람권 +{N}장', l2: '🪙 게임머니 +{M}', l3: '🚫 24시간 광고 없음',
+        l1: '🎫 무료 열람권 +{N}장', l2: '🪙 게임머니 +{M}', l3: '🚫 24시간 배너 광고 없음',
         guideTitle: '📲 바탕화면에 추가하는 방법 (3단계)',
         g0: '먼저 Chrome 브라우저로 열어 주세요', g0a: '인앱 브라우저라면 ⋮ → 다른 브라우저로 열기', g0i: 'iPhone은 Safari로 열어 주세요',
         g1: '① 오른쪽 위 ⋮ 메뉴 누르기', g2: '② 홈 화면에 추가 / 앱 설치 누르기', g3: '③ 추가 누르면 끝!',
         g1i: '① 아래 □↑(공유) 버튼 누르기', g2i: '② 홈 화면에 추가 누르기', g3i: '③ 추가 누르면 끝!',
         goChrome: '🌐 크롬으로 열어 바로 설치하기',
         gDone: '✅ 추가했어요 — 보상 받기', notInstalled: '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열어 주시면 보상이 자동 지급돼요!', later: '나중에', close: '닫기',
-        okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 광고 없음',
+        okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 배너 광고 없음',
         rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
         rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
-        rwNote: '🚫 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. (유료 구독과는 별개예요)',
+        rwNote: '🚫 배너 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. 제휴 추천 카드는 계속 보여요. (유료 구독과는 별개예요)',
         multiNote: '다른 브라우저에서 설치·열어도 로그인만 하면 보상·열람권이 계정으로 합쳐집니다.',
         alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인',
         inappTitle: '이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요!',
@@ -203,17 +202,17 @@
       en: {
         ctaTitle: '📲 Add to your home screen — get all three right now',
         ctaBtn: '📲 Add to Home Screen & claim 3 rewards',
-        l1: '🎫 {N} free book passes', l2: '🪙 Game money +{M}', l3: '🚫 24h ad-free',
+        l1: '🎫 {N} free book passes', l2: '🪙 Game money +{M}', l3: '🚫 24h no banner ads',
         guideTitle: '📲 How to add to your home screen (3 steps)',
         g0: 'First, open this page in Chrome', g0a: 'In an in-app browser: ⋮ → Open in browser', g0i: 'On iPhone, open this page in Safari',
         g1: '① Tap the ⋮ menu (top right)', g2: '② Tap “Add to Home screen” / “Install app”', g3: '③ Tap “Add” — done!',
         g1i: '① Tap □↑ (Share) at the bottom', g2i: '② Tap “Add to Home Screen”', g3i: '③ Tap “Add” — done!',
         goChrome: '🌐 Open in Chrome to install now',
         gDone: '✅ I added it — claim reward', notInstalled: 'You are still in the regular browser! Open the app from the icon on your home screen and the reward is granted automatically!', later: 'Later', close: 'Close',
-        okToast: '🎁 Home screen reward unlocked! 🎫 +{N} free book passes · 🪙 +{M} · 🚫 24h ad-free',
+        okToast: '🎁 Home screen reward unlocked! 🎫 +{N} free book passes · 🪙 +{M} · 🚫 24h no banner ads',
         rwTitle: '🎁 Your home screen reward has arrived!',
         rwSub: 'All three benefits are active right now.',
-        rwNote: '🚫 The ad-free period ends automatically 24 hours from now (separate from a paid subscription).',
+        rwNote: '🚫 The no-banner-ad period ends automatically 24 hours from now. Affiliate picks stay visible. (Separate from a paid subscription.)',
         multiNote: 'Installed or opened in another browser? Just sign in and your rewards and passes merge into your account.',
         alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK',
         inappTitle: 'If you already installed it, open it from your Home screen icon!',
@@ -223,17 +222,17 @@
       ja: {
         ctaTitle: '📲 ホーム画面に追加すると3つをもらえます',
         ctaBtn: '📲 ホーム画面に追加して3つ受け取る',
-        l1: '🎫 無料閲覧券 +{N}枚', l2: '🪙 ゲームマネー +{M}', l3: '🚫 24時間広告なし',
+        l1: '🎫 無料閲覧券 +{N}枚', l2: '🪙 ゲームマネー +{M}', l3: '🚫 24時間 バナー広告なし',
         guideTitle: '📲 ホーム画面に追加する方法（3ステップ）',
         g0: 'まず Chrome ブラウザで開いてください', g0a: 'アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」', g0i: 'iPhone は Safari で開いてください',
         g1: '① 右上の ⋮ メニューを押す', g2: '②「ホーム画面に追加」／「アプリをインストール」を押す', g3: '③「追加」を押せば完了！',
         g1i: '① 画面下の □↑（共有）を押す', g2i: '②「ホーム画面に追加」を押す', g3i: '③「追加」を押せば完了！',
         goChrome: '🌐 Chromeで開いてすぐインストール',
         gDone: '✅ 追加しました — 報酬を受け取る', notInstalled: 'まだ通常のブラウザ画面です！ホーム画面に追加したアイコンからアプリを開くと報酬が自動で付与されます！', later: 'あとで', close: '閉じる',
-        okToast: '🎁 ホーム画面追加の特典が届きました！🎫 無料閲覧券 +{N}枚 · 🪙 +{M} · 🚫 24時間広告なし',
+        okToast: '🎁 ホーム画面追加の特典が届きました！🎫 無料閲覧券 +{N}枚 · 🪙 +{M} · 🚫 24時間 バナー広告なし',
         rwTitle: '🎁 ホーム画面追加の特典が届きました！',
         rwSub: '3つの特典が今すぐ適用されました。',
-        rwNote: '🚫 広告なしは今から24時間後に自動で終了します（有料サブスクとは別です）。',
+        rwNote: '🚫 バナー広告なしは今から24時間後に自動で終了します。提携おすすめカードは引き続き表示されます（有料サブスクとは別です）。',
         multiNote: '別のブラウザでインストール・開いても、ログインすれば特典・閲覧券はアカウントにまとめられます。',
         alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK',
         inappTitle: 'すでにインストール済みの方は、ホーム画面のアイコンから開いてください！',
@@ -243,17 +242,17 @@
       zh: {
         ctaTitle: '📲 加到主畫面，馬上送 3 項獎勵',
         ctaBtn: '📲 加到主畫面並領取 3 項獎勵',
-        l1: '🎫 免費閱覽券 +{N} 張', l2: '🪙 遊戲金幣 +{M}', l3: '🚫 24 小時無廣告',
+        l1: '🎫 免費閱覽券 +{N} 張', l2: '🪙 遊戲金幣 +{M}', l3: '🚫 24 小時無橫幅廣告',
         guideTitle: '📲 如何加到主畫面（3 步驟）',
         g0: '請先用 Chrome 瀏覽器開啟', g0a: '在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」', g0i: 'iPhone 請用 Safari 開啟',
         g1: '① 點右上角 ⋮ 選單', g2: '② 點「加到主畫面」／「安裝應用程式」', g3: '③ 點「新增」即完成！',
         g1i: '① 點下方 □↑（分享）', g2i: '② 點「加到主畫面」', g3i: '③ 點「新增」即完成！',
         goChrome: '🌐 用 Chrome 開啟立即安裝',
         gDone: '✅ 已加入 — 領取獎勵', notInstalled: '您還在一般瀏覽器畫面中！請從主畫面新增的圖示開啟 App，獎勵會自動發放！', later: '稍後', close: '關閉',
-        okToast: '🎁 主畫面獎勵已解鎖！🎫 免費閱覽券 +{N} 張 · 🪙 +{M} · 🚫 24 小時無廣告',
+        okToast: '🎁 主畫面獎勵已解鎖！🎫 免費閱覽券 +{N} 張 · 🪙 +{M} · 🚫 24 小時無橫幅廣告',
         rwTitle: '🎁 主畫面獎勵已送達！',
         rwSub: '三項好禮已立即生效。',
-        rwNote: '🚫 無廣告將在 24 小時後自動結束（與付費訂閱無關）。',
+        rwNote: '🚫 無橫幅廣告將在 24 小時後自動結束，聯盟推薦卡片仍會顯示（與付費訂閱無關）。',
         multiNote: '在其他瀏覽器安裝或開啟也一樣，只要登入，獎勵與閱覽券就會合併到您的帳號。',
         alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定',
         inappTitle: '如果您已經安裝過，請從主畫面的圖示開啟！',
@@ -263,17 +262,17 @@
       de: {
         ctaTitle: '📲 Zum Startbildschirm hinzufügen – sofort 3 Prämien',
         ctaBtn: '📲 Zum Startbildschirm hinzufügen & 3 Prämien holen',
-        l1: '🎫 {N} Gratis-Lesepässe', l2: '🪙 Spielgeld +{M}', l3: '🚫 24 Std. werbefrei',
+        l1: '🎫 {N} Gratis-Lesepässe', l2: '🪙 Spielgeld +{M}', l3: '🚫 24 Std. ohne Bannerwerbung',
         guideTitle: '📲 So fügst du zum Startbildschirm hinzu (3 Schritte)',
         g0: 'Bitte zuerst in Chrome öffnen', g0a: 'Im In-App-Browser: ⋮ → Im Browser öffnen', g0i: 'Auf dem iPhone in Safari öffnen',
         g1: '① Oben rechts ⋮ antippen', g2: '② „Zum Startbildschirm hinzufügen“ / „App installieren“ antippen', g3: '③ „Hinzufügen“ antippen – fertig!',
         g1i: '① Unten auf □↑ (Teilen) tippen', g2i: '② „Zum Startbildschirm hinzufügen“ tippen', g3i: '③ „Hinzufügen“ antippen – fertig!',
         goChrome: '🌐 In Chrome öffnen und sofort installieren',
         gDone: '✅ Hinzugefügt — Prämie holen', notInstalled: 'Sie sind noch im normalen Browser! Öffnen Sie die App über das Symbol auf dem Startbildschirm – die Prämie wird automatisch gutgeschrieben!', later: 'Später', close: 'Schließen',
-        okToast: '🎁 Startbildschirm-Prämie freigeschaltet! 🎫 +{N} Gratis-Lesepässe · 🪙 +{M} · 🚫 24 Std. werbefrei',
+        okToast: '🎁 Startbildschirm-Prämie freigeschaltet! 🎫 +{N} Gratis-Lesepässe · 🪙 +{M} · 🚫 24 Std. ohne Bannerwerbung',
         rwTitle: '🎁 Deine Startbildschirm-Prämie ist da!',
         rwSub: 'Alle drei Vorteile sind sofort aktiv.',
-        rwNote: '🚫 Werbefrei endet automatisch nach 24 Stunden (unabhängig vom Abo).',
+        rwNote: '🚫 Ohne Bannerwerbung endet automatisch nach 24 Stunden. Partner-Empfehlungen bleiben sichtbar (unabhängig vom Abo).',
         multiNote: 'Auch in einem anderen Browser installiert oder geöffnet? Einfach anmelden – Prämien und Pässe werden im Konto zusammengeführt.',
         alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK',
         inappTitle: 'Wenn Sie die App schon installiert haben, öffnen Sie sie über das Symbol auf dem Startbildschirm!',
@@ -283,17 +282,17 @@
       fr: {
         ctaTitle: '📲 Ajoutez à l’écran d’accueil — 3 récompenses tout de suite',
         ctaBtn: '📲 Ajouter à l’écran d’accueil et recevoir les 3',
-        l1: '🎫 {N} passes de lecture offerts', l2: '🪙 Monnaie de jeu +{M}', l3: '🚫 24 h sans pub',
+        l1: '🎫 {N} passes de lecture offerts', l2: '🪙 Monnaie de jeu +{M}', l3: '🚫 24 h sans bannière pub',
         guideTitle: '📲 Comment ajouter à l’écran d’accueil (3 étapes)',
         g0: 'Ouvrez d’abord cette page dans Chrome', g0a: 'Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur', g0i: 'Sur iPhone, ouvrez cette page dans Safari',
         g1: '① Touchez le menu ⋮ (en haut à droite)', g2: '② Touchez « Ajouter à l’écran d’accueil » / « Installer l’application »', g3: '③ Touchez « Ajouter » — terminé !',
         g1i: '① Touchez □↑ (Partager) en bas', g2i: '② Touchez « Sur l’écran d’accueil »', g3i: '③ Touchez « Ajouter » — terminé !',
         goChrome: '🌐 Ouvrir dans Chrome pour installer',
         gDone: '✅ C’est ajouté — réclamer', notInstalled: 'Vous êtes encore dans le navigateur normal ! Ouvrez l’application par l’icône de l’écran d’accueil : la récompense sera attribuée automatiquement !', later: 'Plus tard', close: 'Fermer',
-        okToast: '🎁 Récompense écran d’accueil débloquée ! 🎫 +{N} passes de lecture · 🪙 +{M} · 🚫 24 h sans pub',
+        okToast: '🎁 Récompense écran d’accueil débloquée ! 🎫 +{N} passes de lecture · 🪙 +{M} · 🚫 24 h sans bannière pub',
         rwTitle: '🎁 Votre récompense écran d’accueil est arrivée !',
         rwSub: 'Les trois avantages sont actifs tout de suite.',
-        rwNote: '🚫 La période sans pub se termine automatiquement après 24 h (indépendante de l’abonnement).',
+        rwNote: '🚫 La période sans bannière pub se termine automatiquement après 24 h. Les sélections partenaires restent visibles (indépendante de l’abonnement).',
         multiNote: 'Installée ou ouverte dans un autre navigateur ? Connectez-vous : récompenses et pass sont réunis dans votre compte.',
         alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK',
         inappTitle: 'Si vous l’avez déjà installée, ouvrez-la depuis l’icône de l’écran d’accueil !',
@@ -303,17 +302,17 @@
       es: {
         ctaTitle: '📲 Añádelo a tu pantalla de inicio y llévate las 3',
         ctaBtn: '📲 Añadir a pantalla de inicio y recibir las 3',
-        l1: '🎫 {N} pases de lectura gratis', l2: '🪙 Moneda de juego +{M}', l3: '🚫 24 h sin anuncios',
+        l1: '🎫 {N} pases de lectura gratis', l2: '🪙 Moneda de juego +{M}', l3: '🚫 24 h sin banner publicitario',
         guideTitle: '📲 Cómo añadir a la pantalla de inicio (3 pasos)',
         g0: 'Primero abra esta página en Chrome', g0a: 'En un navegador integrado: ⋮ → Abrir en el navegador', g0i: 'En iPhone, abra esta página en Safari',
         g1: '① Pulse el menú ⋮ (arriba a la derecha)', g2: '② Pulse «Añadir a pantalla de inicio» / «Instalar aplicación»', g3: '③ Pulse «Añadir» — ¡listo!',
         g1i: '① Pulse □↑ (Compartir) abajo', g2i: '② Pulse «Añadir a pantalla de inicio»', g3i: '③ Pulse «Añadir» — ¡listo!',
         goChrome: '🌐 Abrir en Chrome e instalar ya',
         gDone: '✅ Ya lo añadí — recibir premio', notInstalled: '¡Todavía está en el navegador normal! Abra la app desde el icono de la pantalla de inicio y la recompensa se otorgará automáticamente!', later: 'Más tarde', close: 'Cerrar',
-        okToast: '🎁 ¡Recompensa de pantalla de inicio desbloqueada! 🎫 +{N} pases de lectura · 🪙 +{M} · 🚫 24 h sin anuncios',
+        okToast: '🎁 ¡Recompensa de pantalla de inicio desbloqueada! 🎫 +{N} pases de lectura · 🪙 +{M} · 🚫 24 h sin banner publicitario',
         rwTitle: '🎁 ¡Tu recompensa de pantalla de inicio ha llegado!',
         rwSub: 'Las tres ventajas ya están activas.',
-        rwNote: '🚫 El periodo sin anuncios termina automáticamente en 24 h (independiente de la suscripción).',
+        rwNote: '🚫 El periodo sin anuncios de banner termina automáticamente en 24 h. Las selecciones de socios siguen visibles (independiente de la suscripción).',
         multiNote: '¿Instalada o abierta en otro navegador? Inicia sesión y tus premios y pases se unen a tu cuenta.',
         alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK',
         inappTitle: 'Si ya la ha instalado, ábrala desde el icono de la pantalla de inicio.',
@@ -1103,6 +1102,7 @@
     function add(n, opts) {
       opts = opts || {};
       n = Math.round(num_(n)); if (n <= 0) return { ok: true, before: total(), after: total(), delta: 0 };
+      if (!kpLoginOk()) { kpTicketLoginPrompt(); return { ok: false, before: total(), after: total(), delta: 0, reason: 'login_required' }; }  /* WAVE14-LOGIN-GATE */
       var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk);
       syncTo(b0 + n, pb, tk);
       var after = total();
@@ -1112,6 +1112,7 @@
     function spend(n, opts) {
       opts = opts || {};
       n = Math.round(num_(n)); if (n <= 0) return { ok: true, before: total(), after: total(), delta: 0 };
+      if (!kpLoginOk()) { kpTicketLoginPrompt(); return { ok: false, before: total(), after: total(), delta: 0, reason: 'login_required' }; }  /* WAVE14-LOGIN-GATE */
       var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk), wl = welcomeLeft(), mf = (opts.allowMember === false) ? 0 : memberFree();
       if (b0 + wl + mf < n) return { ok: false, before: before, after: before, delta: 0, reason: 'insufficient' };
       var left = n;
@@ -1138,6 +1139,7 @@
     function raiseTo(n, opts) {
       opts = opts || {};
       n = Math.round(num_(n)); if (n <= 0) return total();
+      if (!kpLoginOk()) { kpTicketLoginPrompt(); return total(); }  /* WAVE14-LOGIN-GATE */
       var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk);
       if (b0 >= n) return before;
       syncTo(n, pb, tk);
@@ -1670,6 +1672,7 @@
   }
   function spend(n, opts) {
     n = Math.round(num(n) || 0); if (n <= 0) return true;
+    if (!kpLoginOk()) { kpTicketLoginPrompt(); return false; }  /* WAVE14-LOGIN-GATE */
     if (isVip()) return true;
     if (window.KPTicketLedger && KPTicketLedger.spend) {
       var res = null;
@@ -1688,6 +1691,7 @@
   }
   function add(n, source) {
     n = Math.round(num(n) || 0); if (n <= 0) return total();
+    if (!kpLoginOk()) { kpTicketLoginPrompt(); return total(); }  /* WAVE14-LOGIN-GATE */
     /* 2026-12-24 #71118 — 구독자(VIP)도 획득 경로는 유지: 조용히 적립(연출·유도 0건) */
     var okLedger = false;
     try { if (window.KPTicketLedger && KPTicketLedger.add) { var rA = KPTicketLedger.add(n, { source: source || 'ktl', kind: 'gain', silent: isVip() }); okLedger = !!(rA && rA.ok); } } catch (eL) {}
@@ -1705,6 +1709,7 @@
   var ktlExchangeLock = 0;
   function exchangeTicket() {
     if (Date.now() - ktlExchangeLock < 800) return false;      /* 연타 방지 800ms */
+    if (!kpLoginOk()) { kpTicketLoginPrompt(); return false; }  /* WAVE14-LOGIN-GATE */
     if (total() < 1) return false;
     /* 2026-12-24 #71118 — 구독자도 모은 열람권을 게임머니로 바꿀 수 있다(원장에서 실제 차감) */
     ktlExchangeLock = Date.now();

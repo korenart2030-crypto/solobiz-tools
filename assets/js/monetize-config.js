@@ -101,7 +101,10 @@ window.MONETIZE = {
     ko: "이 포스팅은 제휴마케팅이 포함된 광고로 커미션을 지급 받습니다.",
     en: "This page contains affiliate marketing; we earn a commission from qualifying purchases.",
     ja: "このページはアフィリエイト広告を含み、適格な購入によりコミッションを受け取ります。",
-    zh: "本頁面包含聯盟行銷廣告，符合條件的購買將使我們獲得佣金。"
+    zh: "本頁面包含聯盟行銷廣告，符合條件的購買將使我們獲得佣金。",
+    de: "Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision.",
+    fr: "Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens.",
+    es: "Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos."
   },
 
   /* ---------- 4. 일본 현지 실무 툴 슬롯 ----------

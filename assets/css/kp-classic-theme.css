@@ -14,7 +14,7 @@
      no box-inside-box-inside-box nesting.
    ══════════════════════════════════════════════════════════════════════════ */
 
-html body { background: #FFFFFF !important; }
+html body:not(.dark) { background: #FFFFFF !important; }
 html { background: #FFFFFF !important; }
 
 
@@ -1958,3 +1958,53 @@ html body .kcx-pill{display:inline-flex;align-items:center;gap:4px;max-width:100
 html body .kcx-pill:hover{background:#EEF3FB}
 @media (max-width:420px){html body .kcx-cm{margin:12px 10px;padding:14px 12px}html body .kcx-cm__t{font-size:16.5px}}
 /* ==== KCX-COMMUNITY-CTA-20261224 END ==== */
+
+/* ==== WAVE14-TOP3-ACTIONS-20261224 BEGIN — 7개국 대표 3종 버튼 행 390px 좌우 잘림 0px (#70595 후속) ====
+   원인: @media(max-width:720px) 의 .top3 .pcard__actions{display:flex} 가 nowrap/flex-wrap:nowrap 상태 +
+         .cb__t/.cb__s{white-space:nowrap} → 긴 de/fr/es/en 문구가 카드 폭 밖으로 밀려 양옆이 잘림(390px).
+   해결: 공통 — 버튼·문구 줄바꿈 허용(min-width:0 · white-space:normal · overflow-wrap:anywhere).
+         모바일(≤720px) — 2버튼 균등 1fr(flex:1 1 0 · max-width:calc((100%-6px)/2)) + center → 좌우 잘림 0px,
+         한국어 2버튼 나란히 정중앙 유지. 데스크톱은 기존 grid(max-content) 정중앙 배치 유지. */
+html body .top3 .pcard__actions > .card__btn {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+  word-break: keep-all !important;
+  box-sizing: border-box !important;
+}
+html body .top3 .pcard__actions .card__btn .cb__t,
+html body .top3 .pcard__actions .card__btn .cb__s {
+  display: block !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: keep-all !important;
+  text-align: center !important;
+  line-height: 1.16 !important;
+}
+@media (max-width: 720px) {
+  html body .top3 .pcard__actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .top3 .pcard__actions > .card__btn {
+    flex: 1 1 0 !important;
+    max-width: calc((100% - 6px) / 2) !important;
+  }
+}
+/* 데스크톱: 2열 max-content 트랙 합이 컨테이너보다 0.1px 큰 경우에도 짧은 라벨(ja 無料で見る 등)이
+   줄바꿈되지 않도록 gap 6→5px + 좌우 패딩 6→2px (라벨 1줄 유지 · de/fr/es 장문은 자연 줄바꿈) */
+@media (min-width: 721px) {
+  html body .top3 .pcard__actions { gap: 5px !important; }
+  html body .top3 .pcard__actions > .card__btn { padding-left: 2px !important; padding-right: 2px !important; }
+}
+/* ==== WAVE14-TOP3-ACTIONS-20261224 END ==== */

@@ -156,7 +156,7 @@
     html += '<p class="c-notice" id="cNotice" hidden role="status"></p>';
     html += '</section>';
 
-    html += '<footer class="c-foot"><p>' + esc(D.disclaimer) + ' · <a href="../privacy.html#' + esc(LANG) + '">' + esc(D.privacyLabel) + '</a></p></footer>';
+    html += '<footer class="c-foot"><p>' + esc(D.disclaimer) + ' · <a href="../../privacy.html#' + esc(LANG) + '">' + esc(D.privacyLabel) + '</a></p></footer>';
     app.innerHTML = html;
 
     /* 체크아웃 모달 */
