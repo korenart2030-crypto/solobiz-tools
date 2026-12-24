@@ -186,10 +186,19 @@
     } catch (e) { }
   }
 
+  /* 부트: KPV15Trust(kp-trust-card.js · defer) 가 아직 없으면 그리지 않고 기다렸다가 다시 시도한다.
+     2026-12-25 라이브 실측 적발 — 첫 방문처럼 defer 스크립트가 600ms 보다 늦게 끝나면 슬림 배너가
+     부제 없는 빈 줄(h=60)로 먼저 그려지고, 뒤따른 호출은 data-consult-feature 가드에 막혀 영영 비어 있었다. */
   try {
-    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { mountMainFeature(); mountMainBottom(); });
-    else setTimeout(function () { mountMainFeature(); mountMainBottom(); }, 0);
-    setTimeout(function () { mountMainFeature(); mountMainBottom(); }, 600);
+    var _bootTries = 0;
+    var _tryBoot = function () {
+      if (copy()) { mountMainFeature(); mountMainBottom(); return; }
+      if (_bootTries++ < 100) { setTimeout(_tryBoot, 150); return; }   /* 최대 15초 대기 — 그래도 없으면 기존 폴백으로 그린다 */
+      mountMainFeature(); mountMainBottom();
+    };
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', _tryBoot);
+    else setTimeout(_tryBoot, 0);
+    setTimeout(_tryBoot, 600);
   } catch (e) { }
 
   g.ConsultPromo = { mount: mount, mountMainFeature: mountMainFeature, mountMainBottom: mountMainBottom, isVip: isVip, cardHtml: cardHtml, endCardHtml: endCardHtml, lang: LANG };
