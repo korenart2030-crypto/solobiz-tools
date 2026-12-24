@@ -248,6 +248,7 @@
     return 0;
   }
   function total() {
+    try { if (g.KPTicketLedger && typeof g.KPTicketLedger.total === 'function') return Math.max(0, Math.round(num(g.KPTicketLedger.total()))); } catch (eL) {}
     try { if (g.KTlLoop && typeof g.KTlLoop.total === 'function') return Math.max(0, Math.round(num(g.KTlLoop.total()))); } catch (e0) {}
     var tk = jget(K_TK) || {};
     var m = jget(K_MEMBER);
@@ -259,6 +260,16 @@
      Fallback covers member.free_credits / welcome credit which KTlLoop.total() counts
      but KTlLoop.spend() does not decrement (known Worker-side gap — see REPORT.md). */
   function spendTickets(n) {
+    try {
+      if (g.KPTicketLedger && typeof g.KPTicketLedger.spend === 'function') {
+        var rL = g.KPTicketLedger.spend(n, { kind: 'fortune', source: 'fortune_gate', allowMember: true });
+        if (rL && rL.ok) {
+          try { if (g.KTlLoop && g.KTlLoop.refreshBadges) g.KTlLoop.refreshBadges(true); } catch (e2) {}
+          return true;
+        }
+        return false;
+      }
+    } catch (eL) {}
     if (total() < n) return false;
     try {
       if (g.KTlLoop && typeof g.KTlLoop.spend === 'function') {
@@ -519,6 +530,9 @@
     if (!cur) return;
     var root = cur.root, box = root.querySelector('#fx-lock-box');
     if (isVip()) { paint(true, true, false); return; }
+    var ub0 = box ? box.querySelector('#fx-unlock-btn') : null;
+    if (ub0 && (ub0.getAttribute('data-kp-busy') === '1' || (ub0.disabled && ub0.getAttribute('data-fx-busy') === '1'))) return;
+    if (ub0) { try { ub0.setAttribute('data-kp-busy', '1'); ub0.setAttribute('data-fx-busy', '1'); ub0.disabled = true; setTimeout(function () { try { ub0.removeAttribute('data-kp-busy'); ub0.removeAttribute('data-fx-busy'); ub0.disabled = false; } catch (eB) {} }, 800); } catch (eB0) {} }
     var have = total();
     var need = box ? box.querySelector('#fx-need') : null;
     if (have < COST) {

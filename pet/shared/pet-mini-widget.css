@@ -13,6 +13,9 @@
 .kpw>*{pointer-events:auto}
 .kpw.kpw-hidden{display:block}
 
+/* Wave 10 — 인플로우 바(.kpw-inflow · pet-host.css)에서만 보이는 인사·링크 줄. 떠 있는 위젯에서는 숨김 */
+.kpw-inline{display:none}
+
 /* --- face --- */
 .kpw-face{
   position:relative;flex:0 0 auto;width:40px;height:40px;padding:0;margin:0;

@@ -404,9 +404,12 @@
       try {
         var o = JSON.parse(localStorage.getItem('knplay_nyang_v2') || 'null');
         if (!o || typeof o !== 'object') o = { bal: 0, init: false, v: 2 };
+        var beforeN = (o.init === true) ? Math.max(0, Math.round(Number(o.bal) || 0)) : 1000;
+        if (o.init !== true) o.bal = 1000;   /* 첫 방문 스타터 1,000만 냥 — KP.nyang.ensure 와 같은 규칙 */
         o.init = true; o.v = 2; o.at = Date.now();
         o.bal = Math.max(0, Math.round((Number(o.bal) || 0) + units));
         localStorage.setItem('knplay_nyang_v2', JSON.stringify(o));
+        try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: beforeN, after: o.bal, delta: o.bal - beforeN } })); } catch (eN) {}
       } catch (e1) {}
     }
 
@@ -853,6 +856,344 @@
   var DAILY_GAME_CAP = 2;
   var EXCHANGE_UNITS = 1000;               /* nyang.js PASS_UNITS 과 동일 (1,000 = 1,000만 냥 = 10M Coins …) */
 
+  /* ===== ::KP_TICKET_LEDGER_20261224:: 단일 열람권 원장 + 공통 리액션(토스트·소리·진동·배지 펄스) =====
+     · 진실(원장) = base. knplay_tickets_v1.count 와 korenart_pickle_bonus_v1.remaining 를 항상 같은 base 로 미러링.
+       → 책 전체 보기·사주 3장·게임 보상·공유·친구초대·반려친구 완충·교환·PWA 보상 어느 경로든 두 키가 함께 움직인다.
+     · 추가 버킷: korenart_welcome_credit_v1(가입 즉시 +1) · korenart_member_v1.free_credits(로그인 회원 서버 잔액)
+     · total = base + welcomeLeft + memberFree  (기존 Math.max(count, remaining) 합산 폐지 → "2장 썼는데 4장 그대로" 원인 제거)
+     · 마이그레이션: 두 미러가 다르면 korenart_pickle_bonus_v1.remaining 이 진실(지급·차감 모두 이 키를 거쳤다).
+       구버그 pickleBonusUse 는 이 키만 -1 했으므로 count > remaining 이면 count 를 remaining 에 맞춘다 → 거짓 증가 0.
+     · 가감 직후 kp:tickets-changed → 토스트 "전 → 후" + 효과음(음소거 존중) + 진동(25ms) + 배지 펄스. */
+  var KP_RX = {
+    ko: {
+      book: '열람권 {D}장이 차감됐어요 ({B}장 → {A}장). 전체 보기가 열렸습니다. 즐거운 시간 되세요!',
+      fortune: '열람권 {D}장이 차감됐어요 ({B}장 → {A}장). 풀이가 열렸습니다!',
+      spend: '열람권 {D}장을 사용했어요 ({B}장 → {A}장). 남은 열람권은 {A}장이에요.',
+      gain: '열람권 {D}장을 받았어요 ({B}장 → {A}장)! 지금 바로 이용해 보세요.',
+      welcome: '가입 축하 열람권 {D}장을 받았어요 ({B}장 → {A}장)! 지금 바로 이용해 보세요.',
+      exToNyang: '열람권 {D}장을 바꿨어요 ({B}장 → {A}장). 게임머니 +{N}이 들어왔습니다!',
+      exToTicket: '게임머니 {N}을 바꿨어요. 열람권 +{D}장 ({B}장 → {A}장)!',
+      nyangPlus: '게임머니 +{N}이 들어왔어요 ({B} → {A})!',
+      nyangMinus: '게임머니 -{N}이 빠져나갔어요 ({B} → {A}).'
+    },
+    en: {
+      book: '{D} book pass used ({B} → {A}). The full book is now open — enjoy your reading!',
+      fortune: '{D} passes used ({B} → {A}). Your full reading is now open!',
+      spend: '{D} pass used ({B} → {A}). You have {A} pass(es) left.',
+      gain: 'You received {D} free book pass(es) ({B} → {A})! Enjoy them right away.',
+      welcome: 'Welcome gift: {D} free book pass received ({B} → {A})! Enjoy it right away.',
+      exToNyang: 'Exchanged {D} pass ({B} → {A}). +{N} of game money has arrived!',
+      exToTicket: 'Exchanged {N} of game money. +{D} book pass(es) ({B} → {A})!',
+      nyangPlus: '+{N} of game money arrived ({B} → {A})!',
+      nyangMinus: '-{N} of game money spent ({B} → {A}).'
+    },
+    ja: {
+      book: '閲覧券{D}枚を使用しました（{B}枚 → {A}枚）。全文が開きました。どうぞお楽しみください！',
+      fortune: '閲覧券{D}枚を使用しました（{B}枚 → {A}枚）。鑑定結果が開きました！',
+      spend: '閲覧券{D}枚を使用しました（{B}枚 → {A}枚）。残りは{A}枚です。',
+      gain: '閲覧券{D}枚を受け取りました（{B}枚 → {A}枚）！さっそくご利用ください。',
+      welcome: '登録おめでとうございます！閲覧券{D}枚を受け取りました（{B}枚 → {A}枚）。',
+      exToNyang: '閲覧券{D}枚を交換しました（{B}枚 → {A}枚）。ゲームマネー +{N}が入りました！',
+      exToTicket: 'ゲームマネー{N}を交換しました。閲覧券 +{D}枚（{B}枚 → {A}枚）！',
+      nyangPlus: 'ゲームマネー +{N}が入りました（{B} → {A}）！',
+      nyangMinus: 'ゲームマネー -{N}が減りました（{B} → {A}）。'
+    },
+    zh: {
+      book: '已使用 {D} 張閱覽券（{B} 張 → {A} 張）。全書已解鎖，祝您閱讀愉快！',
+      fortune: '已使用 {D} 張閱覽券（{B} 張 → {A} 張）。完整解讀已開啟！',
+      spend: '已使用 {D} 張閱覽券（{B} 張 → {A} 張）。還剩 {A} 張。',
+      gain: '獲得 {D} 張免費閱覽券（{B} 張 → {A} 張）！馬上就能使用。',
+      welcome: '註冊完成！已獲得 {D} 張免費閱覽券（{B} 張 → {A} 張）。',
+      exToNyang: '已兌換 {D} 張閱覽券（{B} 張 → {A} 張）。遊戲金幣 +{N} 已入帳！',
+      exToTicket: '已兌換 {N} 遊戲金幣。閱覽券 +{D} 張（{B} 張 → {A} 張）！',
+      nyangPlus: '遊戲金幣 +{N} 已入帳（{B} → {A}）！',
+      nyangMinus: '遊戲金幣 -{N} 已扣除（{B} → {A}）。'
+    },
+    de: {
+      book: '{D} Lesepass eingelöst ({B} → {A}). Das ganze Buch ist jetzt offen – viel Freude beim Lesen!',
+      fortune: '{D} Lesepässe eingelöst ({B} → {A}). Die vollständige Deutung ist jetzt offen!',
+      spend: '{D} Lesepass eingelöst ({B} → {A}). Dir bleiben noch {A} Pässe.',
+      gain: 'Du hast {D} Gratis-Lesepass erhalten ({B} → {A})! Viel Spaß damit.',
+      welcome: 'Willkommen! {D} Gratis-Lesepass erhalten ({B} → {A})!',
+      exToNyang: '{D} Lesepass umgetauscht ({B} → {A}). +{N} Spielgeld ist dazugekommen!',
+      exToTicket: '{N} Spielgeld umgetauscht. +{D} Lesepass ({B} → {A})!',
+      nyangPlus: '+{N} Spielgeld erhalten ({B} → {A})!',
+      nyangMinus: '-{N} Spielgeld abgezogen ({B} → {A}).'
+    },
+    fr: {
+      book: '{D} passe utilisé ({B} → {A}). Le livre complet est ouvert, bonne lecture !',
+      fortune: '{D} passes utilisés ({B} → {A}). La lecture complète est ouverte !',
+      spend: '{D} passe utilisé ({B} → {A}). Il vous reste {A} passes.',
+      gain: 'Vous avez reçu {D} passe(s) de lecture offert(s) ({B} → {A}) ! Profitez-en tout de suite.',
+      welcome: 'Bienvenue ! {D} passe(s) de lecture offert(s) ({B} → {A}) !',
+      exToNyang: '{D} passe(s) échangé(s) ({B} → {A}). +{N} de monnaie de jeu ajoutés !',
+      exToTicket: '{N} de monnaie de jeu échangés. +{D} passe(s) ({B} → {A}) !',
+      nyangPlus: '+{N} de monnaie de jeu ajoutés ({B} → {A}) !',
+      nyangMinus: '-{N} de monnaie de jeu déduits ({B} → {A}).'
+    },
+    es: {
+      book: 'Se usó {D} pase ({B} → {A}). El libro completo ya está abierto, ¡disfruta tu lectura!',
+      fortune: 'Se usaron {D} pases ({B} → {A}). ¡La lectura completa ya está abierta!',
+      spend: 'Se usó {D} pase ({B} → {A}). Te quedan {A} pases.',
+      gain: '¡Recibiste {D} pase(s) de lectura gratis ({B} → {A})! Disfrútalos ahora mismo.',
+      welcome: '¡Bienvenido! Recibiste {D} pase(s) de lectura gratis ({B} → {A})!',
+      exToNyang: 'Cambiaste {D} pase(s) ({B} → {A}). ¡+{N} de moneda de juego añadidos!',
+      exToTicket: 'Cambiaste {N} de moneda de juego. ¡+{D} pase(s) ({B} → {A})!',
+      nyangPlus: '¡+{N} de moneda de juego añadidos ({B} → {A})!',
+      nyangMinus: '-{N} de moneda de juego descontados ({B} → {A}).'
+    }
+  };
+  function kpNyangText(v) {
+    v = Math.round(Number(v) || 0);
+    try {
+      if (LANG === 'ko') return v === 0 ? '0냥' : v.toLocaleString('en-US') + '만 냥';
+      if (LANG === 'en') return v === 0 ? '0 Coins' : String(Math.round(v / 100 * 100) / 100) + 'M Coins';
+      if (LANG === 'ja') return v === 0 ? '0両' : v.toLocaleString('en-US') + '万両';
+      if (LANG === 'zh') return v === 0 ? '0金幣' : v.toLocaleString('en-US') + '萬金幣';
+      var c = v * 10000;
+      if (LANG === 'de') return c >= 1000000 ? (Math.round(c / 10000) / 100).toLocaleString('de-DE') + ' Mio. Münzen' : c.toLocaleString('de-DE') + ' Münzen';
+      if (LANG === 'fr') return c >= 1000000 ? (Math.round(c / 10000) / 100).toLocaleString('fr-FR') + ' M Pièces' : c.toLocaleString('fr-FR') + ' Pièces';
+      if (LANG === 'es') return c >= 1000000 ? (Math.round(c / 10000) / 100).toLocaleString('es-ES') + ' M Monedas' : c.toLocaleString('es-ES') + ' Monedas';
+      return String(c);
+    } catch (e) { return String(v); }
+  }
+  function kpNyangUnitsNow() {
+    try { if (window.KP && KP.nyang && typeof KP.nyang.bal === 'function') return Math.max(0, Math.round(Number(KP.nyang.bal()) || 0)); } catch (e0) {}
+    try { var o = jget('knplay_nyang_v2'); return (o && typeof o === 'object') ? Math.max(0, Math.round(Number(o.bal) || 0)) : 0; } catch (e1) { return 0; }
+  }
+  var kpRxTimer = 0;
+  function kpRxSound(kind) {
+    try {
+      var on = true;
+      try { if (window.KP && KP.sfx && typeof KP.sfx.isEnabled === 'function') on = KP.sfx.isEnabled(); else on = (localStorage.getItem('knplay_sfx') !== '0'); } catch (e0) {}
+      if (!on) return;
+      try { if (window.KP && KP.sfx && typeof KP.sfx.play === 'function') { KP.sfx.play('chip'); return; } } catch (e1) {}
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ac = kpRxSound.ac || (kpRxSound.ac = new AC());
+      if (ac.state === 'suspended') { try { ac.resume(); } catch (e2) {} }
+      var t0 = ac.currentTime + 0.01;
+      var freqs = (kind === 'gain' || kind === 'welcome' || kind === 'nyangPlus' || kind === 'exToTicket') ? [784, 1175] : (kind === 'book' || kind === 'fortune') ? [659, 988, 1319] : [660, 880];
+      for (var i = 0; i < freqs.length; i++) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'triangle'; o.frequency.value = freqs[i];
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.065);
+        g.gain.exponentialRampToValueAtTime(0.075, t0 + i * 0.065 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.065 + 0.17);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0 + i * 0.065); o.stop(t0 + i * 0.065 + 0.19);
+      }
+    } catch (e) {}
+  }
+  function kpRxVibrate() { try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(25); } catch (e) {} }
+  function kpPulseNyang() {
+    try {
+      var els = document.querySelectorAll('[data-nyang-amt],[data-nyang-bal],[data-nyang-chip],[data-nyang-bal-room]');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        e.classList.remove('ktl-bump'); void e.offsetWidth; e.classList.add('ktl-bump');
+        (function (el) { setTimeout(function () { try { el.classList.remove('ktl-bump'); } catch (er) {} }, 1100); })(e);
+      }
+    } catch (e) {}
+  }
+  function kpRxToast(text) {
+    try {
+      try { ensureCss(); } catch (e0) {}
+      var el = document.getElementById('kp-react-toast');
+      if (!el) {
+        el = document.createElement('div'); el.id = 'kp-react-toast'; el.className = 'kp-react-toast';
+        el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); el.setAttribute('data-kp-react', '1');
+        document.body.appendChild(el);
+      }
+      el.textContent = text || '';
+      el.hidden = false;
+      try { el.classList.remove('kp-rx-pop'); void el.offsetWidth; el.classList.add('kp-rx-pop'); } catch (e1) {}
+      clearTimeout(kpRxTimer);
+      kpRxTimer = setTimeout(function () { try { el.hidden = true; } catch (e2) {} }, 2900);
+    } catch (e) {}
+  }
+  window.KPReact = {
+    show: function (kind, d) {
+      try {
+        d = d || {};
+        var T = KP_RX[LANG] || KP_RX.ko;
+        var tpl = T[kind] || T.spend || '';
+        if (!tpl) return '';
+        var msg = String(tpl)
+          .replace(/\{D\}/g, String(d.D == null ? (d.delta != null ? Math.abs(d.delta) : '') : d.D))
+          .replace(/\{B\}/g, String(d.B == null ? (d.before == null ? '' : d.before) : d.B))
+          .replace(/\{A\}/g, String(d.A == null ? (d.after == null ? '' : d.after) : d.A))
+          .replace(/\{N\}/g, String(d.N == null ? '' : d.N));
+        kpRxToast(msg);
+        kpRxSound(kind);
+        kpRxVibrate();
+        if (kind === 'nyangPlus' || kind === 'nyangMinus') kpPulseNyang(); else bumpBadges();
+        return msg;
+      } catch (e) { return ''; }
+    },
+    text: function (msg) { kpRxToast(msg); kpRxSound('info'); kpRxVibrate(); },
+    nyang: kpNyangText
+  };
+
+  window.KPTicketLedger = (function () {
+    var K_TK_ = 'knplay_tickets_v1', K_PB_ = 'korenart_pickle_bonus_v1', K_W_ = 'korenart_welcome_credit_v1', K_M_ = 'korenart_member_v1';
+    var TTL_PB = 30 * 24 * 60 * 60 * 1000, TTL_W = 90 * 24 * 60 * 60 * 1000;
+    function jg(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    function num_(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+    function safeN(v) { v = Math.round(num_(v)); return v < 0 ? 0 : v; }
+    function readPb() {
+      var o = jg(K_PB_);
+      if (o == null) return { exists: false, valid: false, remaining: 0, obj: null };
+      if (typeof o === 'number') return { exists: true, valid: true, remaining: safeN(o), obj: null };
+      if (typeof o !== 'object') return { exists: false, valid: false, remaining: 0, obj: null };
+      var expired = !!(o.at && (Date.now() - num_(o.at)) > TTL_PB);
+      return { exists: true, valid: !expired, remaining: expired ? 0 : safeN(o.remaining), obj: o, expired: expired };
+    }
+    function readTk() {
+      var o = jg(K_TK_);
+      if (!o || typeof o !== 'object') return { exists: false, count: 0, obj: null };
+      return { exists: true, count: safeN(o.count), obj: o };
+    }
+    function welcomeLeft() {
+      var o = jg(K_W_);
+      if (!o || typeof o !== 'object' || o.used) return 0;
+      if (o.at && (Date.now() - num_(o.at)) > TTL_W) return 0;
+      return safeN(o.n);
+    }
+    function memberFree() {
+      var m = jg(K_M_);
+      if (!m || typeof m !== 'object') return 0;
+      return safeN(m.free_credits);
+    }
+    function baseOf(pb, tk) {
+      if (pb.exists && pb.valid) return pb.remaining;
+      if (tk.exists) return tk.count;
+      return 0;
+    }
+    function syncTo(base, pb, tk) {
+      pb = pb || readPb(); tk = tk || readTk();
+      var now = Date.now();
+      if (!tk.exists || tk.count !== base) {
+        var t = (tk.obj && typeof tk.obj === 'object') ? tk.obj : {};
+        if (!t.granted || typeof t.granted !== 'object') t.granted = {};
+        if (!t.cleared || typeof t.cleared !== 'object') t.cleared = {};
+        if (!t.daily || typeof t.daily !== 'object') t.daily = { d: today(), n: 0 };
+        t.count = base; t.at = now;
+        try { localStorage.setItem(K_TK_, JSON.stringify(t)); } catch (e) {}
+      }
+      if (pb.exists || base > 0) {
+        var p = (pb.obj && typeof pb.obj === 'object') ? pb.obj : {};
+        if (typeof p.total !== 'number') p.total = base;
+        if (p.total < base) p.total = base;
+        p.remaining = base;
+        if (!p.granted) p.granted = true;
+        p.at = now;
+        try { localStorage.setItem(K_PB_, JSON.stringify(p)); } catch (e2) {}
+      }
+    }
+    function emit(detail) {
+      try { var d = detail || {}; d.total = total(); document.dispatchEvent(new CustomEvent('kp:tickets-changed', { detail: d })); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('ktl:tickets', { detail: detail || {} })); } catch (e2) {}
+      try { refreshBadges(!!(detail && detail.delta)); } catch (e3) {}
+    }
+    function base() { return baseOf(readPb(), readTk()); }
+    function localTotal() { return Math.max(0, Math.round(base() + welcomeLeft())); }
+    function total() { return Math.max(0, Math.round(base() + welcomeLeft() + memberFree())); }
+    function add(n, opts) {
+      opts = opts || {};
+      n = Math.round(num_(n)); if (n <= 0) return { ok: true, before: total(), after: total(), delta: 0 };
+      var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk);
+      syncTo(b0 + n, pb, tk);
+      var after = total();
+      emit({ delta: n, before: before, after: after, D: n, kind: opts.kind || 'gain', source: opts.source || '', slug: opts.slug || '', silent: !!opts.silent });
+      return { ok: true, before: before, after: after, delta: n, base: b0 + n };
+    }
+    function spend(n, opts) {
+      opts = opts || {};
+      n = Math.round(num_(n)); if (n <= 0) return { ok: true, before: total(), after: total(), delta: 0 };
+      var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk), wl = welcomeLeft(), mf = (opts.allowMember === false) ? 0 : memberFree();
+      if (b0 + wl + mf < n) return { ok: false, before: before, after: before, delta: 0, reason: 'insufficient' };
+      var left = n;
+      var dBase = Math.min(left, b0); left -= dBase;
+      var dW = Math.min(left, wl); left -= dW;
+      var dM = Math.min(left, mf); left -= dM;
+      if (left > 0) return { ok: false, before: before, after: before, delta: 0, reason: 'insufficient' };
+      if (dBase > 0 || b0 > 0) syncTo(b0 - dBase, pb, tk);
+      if (dW > 0) {
+        var w = jg(K_W_) || {}; w.n = Math.max(0, safeN(w.n) - dW);
+        if (w.n <= 0) { w.n = 0; w.used = 1; }
+        w.spent_at = Date.now(); if (opts.slug) w.slug = opts.slug;
+        try { localStorage.setItem(K_W_, JSON.stringify(w)); } catch (e) {}
+      }
+      if (dM > 0) {
+        var m = jg(K_M_);
+        if (m && typeof m === 'object') { m.free_credits = Math.max(0, safeN(m.free_credits) - dM); try { localStorage.setItem(K_M_, JSON.stringify(m)); } catch (e2) {} }
+      }
+      var after = total();
+      emit({ delta: -n, before: before, after: after, D: n, kind: opts.kind || 'spend', source: opts.source || '', slug: opts.slug || '', silent: !!opts.silent, fromWelcome: dW, fromMember: dM });
+      try { if (dM > 0) document.dispatchEvent(new CustomEvent('km:member', { detail: {} })); } catch (e3) {}
+      return { ok: true, before: before, after: after, delta: -n, base: b0 - dBase, fromWelcome: dW, fromMember: dM };
+    }
+    function raiseTo(n, opts) {
+      opts = opts || {};
+      n = Math.round(num_(n)); if (n <= 0) return total();
+      var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk);
+      if (b0 >= n) return before;
+      syncTo(n, pb, tk);
+      var after = total();
+      emit({ delta: after - before, before: before, after: after, D: after - before, kind: opts.kind || 'gain', source: opts.source || '', silent: !!opts.silent });
+      return after;
+    }
+    function repair() {
+      var pb = readPb(), tk = readTk(), b = baseOf(pb, tk);
+      var need = false;
+      if (!tk.exists && (pb.exists || b > 0)) need = true;
+      else if (tk.exists && tk.count !== b) need = true;
+      else if (pb.exists && (!pb.valid || pb.remaining !== b)) need = true;
+      else if (!pb.exists && b > 0) need = true;
+      if (!need) return false;
+      syncTo(b, pb, tk);
+      emit({ delta: 0, before: b, after: total(), D: 0, kind: 'repair', silent: true });
+      return true;
+    }
+    return { KEYS: { tk: K_TK_, pb: K_PB_, welcome: K_W_, member: K_M_ }, base: base, localTotal: localTotal, total: total,
+      add: add, spend: spend, raiseTo: raiseTo, repair: repair, readPb: readPb, readTk: readTk, welcomeLeft: welcomeLeft, memberFree: memberFree };
+  })();
+  try {
+    document.addEventListener('kp:tickets-changed', function (ev) {
+      var d = (ev && ev.detail) || {};
+      if (d.silent) return;
+      var kind = d.kind || (d.delta >= 0 ? 'gain' : 'spend');
+      window.KPReact.show(kind, d);
+    });
+    document.addEventListener('kp:nyang-changed', function (ev) {
+      var d = (ev && ev.detail) || {};
+      if (d.silent || !d.delta) return;
+      window.KPReact.show(d.delta >= 0 ? 'nyangPlus' : 'nyangMinus', {
+        delta: d.delta, D: Math.abs(d.delta),
+        B: kpNyangText(d.before), A: kpNyangText(d.after), N: kpNyangText(Math.abs(d.delta))
+      });
+    });
+  } catch (eRx) {}
+  function kpFlushPendingReaction() {
+    try {
+      var raw = null; try { raw = sessionStorage.getItem('kp_reaction_pending_v1'); } catch (e0) {}
+      if (!raw) return;
+      try { sessionStorage.removeItem('kp_reaction_pending_v1'); } catch (e1) {}
+      var d = JSON.parse(raw); if (!d || !d.kind) return;
+      setTimeout(function () { try { window.KPReact.show(d.kind, d); } catch (e2) {} }, 350);
+    } catch (e) {}
+  }
+  function kpGuardBtn(btn, fn, ms, after) {
+    if (!btn) { try { fn(); } catch (e0) {} return; }
+    if (btn.getAttribute('data-kp-busy') === '1') return;
+    try { btn.setAttribute('data-kp-busy', '1'); if ('disabled' in btn) btn.disabled = true; } catch (e1) {}
+    try { fn(); } catch (e2) {}
+    setTimeout(function () {
+      try { btn.removeAttribute('data-kp-busy'); if ('disabled' in btn) btn.disabled = false; } catch (e3) {}
+      try { if (typeof after === 'function') after(); } catch (e4) {}
+    }, ms || 800);
+  }
+
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function jget(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
   function jset(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
@@ -892,8 +1233,9 @@
     } catch (e) {}
     return 0;
   }
-  /* 상단 헤더·master-frame 과 같은 계산식 (가장 일관된 값) */
+  /* 상단 헤더·master-frame 과 같은 계산식 — 단일 원장(KPTicketLedger)이 유일한 값 */
   function total() {
+    try { if (window.KPTicketLedger && typeof KPTicketLedger.total === 'function') return Math.max(0, Math.round(num(KPTicketLedger.total()))); } catch (eL) {}
     var tk = loadTk();
     var m = member();
     var credits = m ? Math.max(0, num(m.free_credits)) : 0;
@@ -1096,8 +1438,8 @@
     try {
       if (guestNoteEl && guestNoteEl.parentNode) return guestNoteEl;
       var mpf = document.getElementById('mpf');
-      var host = mpf || document.querySelector('header') || document.body;
-      if (!host) return null;
+      var hdr = document.querySelector('header');
+      if (!mpf && !hdr && !document.body) return null;
       var el = document.createElement('div');
       el.className = 'ktl-guest-note'; el.id = 'ktl-guest-note'; el.setAttribute('data-ktl-guest-note', '1'); el.hidden = true;
       el.innerHTML = '<span class="ktl-guest-note__t" data-ktl-guest-note-t="1"></span><button type="button" class="ktl-guest-note__btn" data-ktl-guest-login="1"></button>';
@@ -1106,8 +1448,20 @@
         try { if (window.KP && KP.gate && KP.gate.openEmailKeep) { KP.gate.openEmailKeep(); return; } } catch (e1) {}
         try { location.href = 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/') + '?open=login'; } catch (e2) {}
       });
+      /* 2026-12-24 #71381/#71394 — <header> 안(가로 flex)에 절대 넣지 않는다. 헤더 '밖' 정상 블록 흐름(바로 아래)에 가로 바 */
       if (mpf && mpf.parentNode) mpf.parentNode.insertBefore(el, mpf.nextSibling);
-      else host.insertBefore(el, host.firstChild);
+      else if (hdr && hdr.parentNode) {
+        hdr.parentNode.insertBefore(el, hdr.nextSibling);
+        /* 리더 상단바처럼 position:fixed 헤더는 흐름에서 빠져 있어 안내 바가 그 밑에 가린다 → 헤더 높이만큼 띄운다 */
+        try {
+          var hp = (window.getComputedStyle ? getComputedStyle(hdr).position : 'static');
+          if (hp === 'fixed' || hp === 'absolute') {
+            var hh = Math.round(hdr.getBoundingClientRect().height || 0);
+            if (hh > 0) el.style.marginTop = hh + 'px';
+          }
+        } catch (eHP) {}
+      }
+      else document.body.insertBefore(el, document.body.firstChild);
       guestNoteEl = el;
       return el;
     } catch (e) { return null; }
@@ -1200,7 +1554,17 @@
       '@keyframes ktlPop{0%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}' +
       '@keyframes ktlFadeIn{0%{opacity:0}100%{opacity:1}}' +
       '@keyframes ktlWiggle{0%{transform:rotate(-6deg) scale(1)}100%{transform:rotate(6deg) scale(1.08)}}' +
-      '@media (prefers-reduced-motion: reduce){.ktl-badge.has-tickets::after,.ktl-bump,.ktl-pcard,.ktl-pc,.ktl-pcard__ico{animation:none!important}.ktl-pc{display:none}}';
+      '.kp-react-toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:100500;max-width:min(92vw,520px);padding:11px 16px;border-radius:14px;background:linear-gradient(180deg,#FFF7DF,#FFE7B4);border:2px solid #E2B64A;color:#4A2E05;font-weight:800;font-size:14px;line-height:1.45;box-shadow:0 12px 34px rgba(0,0,0,.28);text-align:center;word-break:keep-all;pointer-events:none}' +
+      '.kp-react-toast.kp-rx-pop{animation:kpRxPop .30s cubic-bezier(.2,1.5,.4,1)}' +
+      '@keyframes kpRxPop{0%{transform:translate(-50%,-14px) scale(.92);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}' +
+      '[data-kp-busy="1"]{opacity:.55}' +
+      '@media (prefers-reduced-motion: reduce){.kp-react-toast.kp-rx-pop{animation:none}.ktl-badge.has-tickets::after,.ktl-bump,.ktl-pcard,.ktl-pc,.ktl-pcard__ico{animation:none!important}.ktl-pc{display:none}}' +
+      /* 2026-12-24 #71381/#71394 — 비로그인 열람권 1장+ 1줄 안내: 헤더 밖 가로 바(세로 기둥 0 · 우측 노란 배지 화면 안) */
+      '.ktl-guest-note{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;width:100%;max-width:1120px;margin:0 auto;box-sizing:border-box;padding:8px 12px;background:#EEF3FB;border:1.5px solid #B7C8EE;border-radius:12px;text-align:left}' +
+      '.ktl-guest-note[hidden]{display:none!important}' +
+      '.ktl-guest-note__t{min-width:0;font-size:13.5px;font-weight:800;color:#10368B;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}' +
+      '.ktl-guest-note__btn{flex:0 0 auto;flex-shrink:0;white-space:nowrap;min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:#10368B;color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}' +
+      '@media (max-width:600px){.ktl-guest-note{margin:0 auto;padding:7px 10px}.ktl-guest-note__t{font-size:12.5px}}';
     var st = document.createElement('style');
     st.id = 'ktl-css'; st.textContent = css + KP_IR_CSS;
     (document.head || document.documentElement).appendChild(st);
@@ -1293,44 +1657,67 @@
     try {
       var o = jget(K_NAV);
       if (!o || typeof o !== 'object') o = { bal: 0, init: false, v: 2 };
+      var beforeN = (o.init === true) ? Math.max(0, Math.round(num(o.bal))) : 1000;
+      if (o.init !== true) o.bal = 1000;   /* 첫 방문 스타터 1,000만 냥 — KP.nyang.ensure 와 같은 규칙 */
       o.init = true; o.v = 2; o.at = Date.now();
       o.bal = Math.max(0, Math.round(num(o.bal) + units));
       jset(K_NAV, o);
+      try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: beforeN, after: o.bal, delta: o.bal - beforeN } })); } catch (eN) {}
       return true;
     } catch (e1) { return false; }
   }
-  function spend(n) {
+  function spend(n, opts) {
     n = Math.round(num(n) || 0); if (n <= 0) return true;
     if (isVip()) return true;
+    if (window.KPTicketLedger && KPTicketLedger.spend) {
+      var res = null;
+      try { res = KPTicketLedger.spend(n, opts || {}); } catch (eL) {}
+      if (res && res.ok) { try { refreshBadges(true); } catch (e1) {} return true; }
+      return false;
+    }
     var tk = loadTk(), sh = sharedRemaining();
     var cur = Math.max(num(tk.count), sh);
     if (cur < n) return false;
     tk.count = Math.max(0, num(tk.count) - n); saveTk(tk);
     setShared(Math.max(0, sh - n));
-    try { var m = member(); if (m && num(m.free_credits) > 0) { /* 회원 열람권이 남아 있지 않으면 무시 */ } } catch (e) {}
     refreshBadges(true);
     try { document.dispatchEvent(new CustomEvent('ktl:tickets', { detail: { total: total(), delta: -n } })); } catch (e2) {}
     return true;
   }
   function add(n, source) {
     n = Math.round(num(n) || 0); if (n <= 0) return total();
-    if (isVip()) return total();                    /* VIP 는 열람권 적립 없음 */
-    var tk = loadTk();
-    tk.count = num(tk.count) + n; saveTk(tk);
-    setShared(sharedRemaining() + n);
+    /* 2026-12-24 #71118 — 구독자(VIP)도 획득 경로는 유지: 조용히 적립(연출·유도 0건) */
+    var okLedger = false;
+    try { if (window.KPTicketLedger && KPTicketLedger.add) { var rA = KPTicketLedger.add(n, { source: source || 'ktl', kind: 'gain', silent: isVip() }); okLedger = !!(rA && rA.ok); } } catch (eL) {}
+    if (!okLedger) {
+      var tk = loadTk();
+      tk.count = num(tk.count) + n; saveTk(tk);
+      setShared(sharedRemaining() + n);
+      try { document.dispatchEvent(new CustomEvent('ktl:tickets', { detail: { total: total(), delta: n, source: source || '' } })); } catch (e) {}
+    }
     refreshBadges(true);
     parade(n, source);
-    try { document.dispatchEvent(new CustomEvent('ktl:tickets', { detail: { total: total(), delta: n, source: source || '' } })); } catch (e) {}
     try { if (window.KP && KP.track) KP.track('ticket_grant', { source: source || 'ktl', reward: n, total: total() }); } catch (e2) {}
     return total();
   }
+  var ktlExchangeLock = 0;
   function exchangeTicket() {
+    if (Date.now() - ktlExchangeLock < 800) return false;      /* 연타 방지 800ms */
     if (total() < 1) return false;
-    if (isVip()) return false;
-    if (!spend(1)) return false;
+    /* 2026-12-24 #71118 — 구독자도 모은 열람권을 게임머니로 바꿀 수 있다(원장에서 실제 차감) */
+    ktlExchangeLock = Date.now();
+    var beforeT = total(), beforeN = kpNyangUnitsNow(), okSp = false;
+    try {
+      if (window.KPTicketLedger && KPTicketLedger.spend) { var rS = KPTicketLedger.spend(1, { kind: 'exchange', silent: true, source: 'ticket_modal' }); okSp = !!(rS && rS.ok); }
+      else okSp = spend(1, { silent: true });
+    } catch (eS) { okSp = false; }
+    if (!okSp) return false;
     nyangAdd(EXCHANGE_UNITS);
+    var afterT = total(), afterN = kpNyangUnitsNow();
+    try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: beforeT, A: afterT, N: kpNyangText(EXCHANGE_UNITS) }); } catch (eR) {}
     try { if (window.KP && KP.toast) KP.toast(t('exchangeOk', { U: t('unit') })); } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent('ktl:exchange', { detail: { units: EXCHANGE_UNITS } })); } catch (e2) {}
+    try { document.dispatchEvent(new CustomEvent('ktl:exchange', { detail: { units: EXCHANGE_UNITS, before: beforeT, after: afterT, nyangBefore: beforeN, nyangAfter: afterN } })); } catch (e2) {}
+    try { refreshBadges(true); } catch (e3) {}
     return true;
   }
 
@@ -1431,8 +1818,9 @@
     var c = modalEl.querySelector('[data-ktl-count]'); if (c) c.textContent = t('modalCount', { N: n });
     var ex = modalEl.querySelector('[data-ktl-ex]');
     if (ex) {
-      if (vip) { ex.hidden = true; }
-      else { ex.disabled = n < 1; ex.setAttribute('data-has-ticket', n >= 1 ? '1' : '0'); }
+      ex.hidden = (n < 1 && vip);   /* #71118 구독자도 열람권이 있으면 조용히 교환 가능 */
+      ex.disabled = (n < 1);
+      ex.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
     }
     var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = n < 1 && !vip ? t('exchangeNone') : t('exchangeNote', { U: t('unit') });
     var sh = modalEl.querySelector('[data-ktl-share]');
@@ -1461,13 +1849,22 @@
 
     if (vip) {
       var vn = document.createElement('div'); vn.className = 'ktl-vipnote'; vn.setAttribute('data-ktl-vipnote', '1'); vn.textContent = t('vipNote'); box.appendChild(vn);
+      /* 2026-12-24 #71118 — 구독자도 모은 열람권을 조용히 게임머니로 바꿀 수 있다 */
+      var exv = document.createElement('button'); exv.type = 'button'; exv.className = 'ktl-ex'; exv.setAttribute('data-ktl-ex', '1');
+      exv.textContent = t('exchange'); exv.disabled = n < 1;
+      exv.addEventListener('click', function () { kpGuardBtn(exv, function () { if (exchangeTicket()) { refreshModal(); } }, 800, function () { try { refreshModal(); } catch (e3) {} }); });
+      box.appendChild(exv);
     } else {
       /* 🎫 1장 → 게임머니 교환 */
       var ex = document.createElement('button'); ex.type = 'button'; ex.className = 'ktl-ex'; ex.setAttribute('data-ktl-ex', '1');
       ex.textContent = t('exchange'); ex.disabled = n < 1;
       ex.addEventListener('click', function () {
-        if (exchangeTicket()) { refreshModal(); try { if (window.KP && KP.toast) KP.toast(t('exchangeOk', { U: t('unit') })); } catch (e) {} }
-        else { try { if (window.KP && KP.toast) KP.toast(t('exchangeNone')); } catch (e2) {} }
+        kpGuardBtn(ex, function () {
+          if (exchangeTicket()) { refreshModal(); }
+          else if (Date.now() - ktlExchangeLock > 800) {
+            try { if (window.KPReact && KPReact.text) KPReact.text(t('exchangeNone')); else if (window.KP && KP.toast) KP.toast(t('exchangeNone')); } catch (e2) {}
+          }
+        }, 800, function () { try { refreshModal(); } catch (e3) {} });
       });
       box.appendChild(ex);
       var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : t('exchangeNote', { U: t('unit') }); box.appendChild(exn);
@@ -1548,6 +1945,7 @@
       if (ev.key === K_TK || ev.key === K_SHARED || ev.key === K_MEMBER || ev.key === K_NAV || ev.key === K_WELCOME) { refreshBadges(false); refreshModal(); }
     });
     document.addEventListener('km:member', function () { try { if (window.KPInstallReward && window.KPInstallReward.eligible && !window.KPInstallReward.eligible() && window.KPInstallReward.dropCtas) window.KPInstallReward.dropCtas(); } catch (eD) {} refreshBadges(false); refreshModal(); });
+    document.addEventListener('kp:tickets-changed', function () { try { refreshBadges(false); refreshModal(); } catch (eTC) {} });
     document.addEventListener('click', function (e) {
       var tgt = e.target && e.target.closest ? e.target.closest('[data-mpf="tickets"]') : null;
       if (!tgt) return;
@@ -1563,6 +1961,8 @@
     if (booted) return;
     booted = true;
     try {
+      try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
+      try { kpFlushPendingReaction(); } catch (ePR) {}
       ensureCss();
       injectReadBadge();
       refreshBadges(false);

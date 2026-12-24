@@ -47,7 +47,28 @@
 
   var root, elFace, elImg, elZzz, elBubble, elHide, elShow,
       elGaugeWide, elGaugeMini, gVals, gBars, mTxtB, mTxtM, mBarB, mBarM, elPop, elPopImg, elPopText, elPopTitle,
-      elStampDots, elStampCounts;
+      elStampDots, elStampCounts, elInlineHi, elInlineGo, elInlineSave;
+
+  /* #71336 — 인플로우 바(입양 후) 안 '무료 로그인으로 저장' 조용한 링크 (로그인 회원에게는 절대 노출 0) */
+  function inlineLoginHref() {
+    var ok = true; try { ok = !/gameok\.net$/i.test(global.location.hostname || ''); } catch (e) {}
+    return (ok ? '' : 'https://korenart.kr') + '/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
+  }
+  function syncInlineLogin() {
+    try {
+      if (!elInlineSave) return;
+      var logged = false;
+      try { if (global.KorenartPetAdapter && typeof global.KorenartPetAdapter.isLoggedIn === 'function') logged = !!global.KorenartPetAdapter.isLoggedIn(); } catch (e0) {}
+      if (!logged) {
+        try {
+          var ls = global.localStorage;
+          if (ls.getItem('korenart_member_token_v1') || ls.getItem('knplay_member_email_v1')) logged = true;
+          else { var m = JSON.parse(ls.getItem('korenart_member_v1') || 'null'); if (m && (m.email || m.member_id || m.id)) logged = true; }
+        } catch (e1) {}
+      }
+      elInlineSave.hidden = logged;
+    } catch (e2) {}
+  }
 
   var hidden = false;
   try { hidden = global.localStorage.getItem(HIDE_KEY) === '1'; } catch (e) {}
@@ -73,6 +94,11 @@
         '<span class="kpw-house kpw-house-puppy">' + SVG_PUPPY + '</span>' +
         '<span class="kpw-house kpw-house-kitten">' + SVG_KITTEN + '</span>' +
       '</button>' +
+      '<div class="kpw-inline">' +
+        '<span class="kpw-hi"></span>' +
+        '<a class="kpw-go" href="' + ROOM + '"></a>' +
+        '<a class="kpw-save" href="#" hidden></a>' +
+      '</div>' +
       '<div class="kpw-side">' +
         '<div class="kpw-gauges">' +
           '<div class="kpw-g kpw-g-body"><span class="kpw-g-dot"></span><span class="kpw-g-name"></span><span class="kpw-g-track"><i></i></span><span class="kpw-g-val">0%</span></div>' +
@@ -84,7 +110,7 @@
           '<span class="kpw-mini-track"><i class="fb"></i><i class="fm"></i></span>' +
           '<span class="kpw-stamp kpw-stamp--mini"><span class="kpw-stamp-dots"><i></i><i></i><i></i><i></i><i></i></span><b class="kpw-stamp-count">0/5</b></span>' +
         '</div>' +
-        '<button class="kpw-hide" type="button">−</button>' +
+        '<button class="kpw-hide" type="button">×</button>' +
       '</div>' +
       '<button class="kpw-showtab" type="button">🐾</button>' +
       '<div class="kpw-bubble" role="status" aria-live="polite"></div>' +
@@ -101,6 +127,19 @@
     elShow = root.querySelector('.kpw-showtab');
     elGaugeWide = root.querySelector('.kpw-gauges');
     elGaugeMini = root.querySelector('.kpw-gauge-mini');
+    elInlineHi = root.querySelector('.kpw-hi');
+    elInlineGo = root.querySelector('.kpw-go');
+    elInlineSave = root.querySelector('.kpw-save');
+    if (elInlineHi) elInlineHi.textContent = t('host.welcome');
+    if (elInlineGo) { elInlineGo.textContent = t('host.visit'); elInlineGo.setAttribute('href', ROOM); }
+    if (elInlineSave) {
+      elInlineSave.textContent = t('host.saveLogin');
+      elInlineSave.setAttribute('href', inlineLoginHref());
+      elInlineSave.addEventListener('click', function (ev) {
+        var b = document.querySelector('#mpf [data-mpf="login"]');
+        if (b) { try { ev.preventDefault(); b.click(); } catch (e) {} }
+      });
+    }
     elPop = root.querySelector('.kpw-popcard');
     elPopImg = root.querySelector('.kpw-popimg');
     elPopText = root.querySelector('.kpw-poptext');
@@ -265,6 +304,7 @@
 
     setGaugeTargets(s.body, s.mind, true);
     applyStamps(s);
+    syncInlineLogin();
   }
 
   function applyStamps(s) {

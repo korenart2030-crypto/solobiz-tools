@@ -202,5 +202,14 @@ window.KP_I18N={
  "pet.bubbleFull": "今天充到100%了！在家好好休息～",
  "toast.ticket": "🎟️ 獲得免費閱覽券 1 張！",
  "w.ai_consult": "連 AI 精準諮詢也看了！真棒！",
- "pet.communityLink": "看看別人家的毛小孩・炫耀自家寶貝 →"
+ "pet.communityLink": "看看別人家的毛小孩・炫耀自家寶貝 →",
+ "host.guestHi": "嗨！要一起養隻毛小孩嗎？免費登入就能安心保存紀錄",
+ "host.guestHiIn": "嗨！要一起養隻毛小孩嗎？",
+ "host.adoptGo": "帶我回家 →",
+ "host.freeLogin": "免費登入",
+ "host.saveLogin": "免費登入就能保存",
+ "host.welcome": "您回來啦，主人！",
+ "host.visit": "去房間看看 →",
+ "host.close": "關閉",
+ "host.pill": "毛小孩"
 };

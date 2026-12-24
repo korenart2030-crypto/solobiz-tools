@@ -202,5 +202,14 @@ window.KP_I18N={
  "pet.bubbleFull": "100% full today! Resting cozily at home~",
  "toast.ticket": "🎟️ You earned 1 free reading ticket!",
  "w.ai_consult": "You even tried the AI deep reading! Amazing!",
- "pet.communityLink": "Meet other companions · share yours →"
+ "pet.communityLink": "Meet other companions · share yours →",
+ "host.guestHi": "Hi! Glad you're here — raise a buddy together! Free sign-in keeps your progress safe.",
+ "host.guestHiIn": "Hi! Glad you're here — raise a buddy together!",
+ "host.adoptGo": "Adopt me →",
+ "host.freeLogin": "Free sign-in",
+ "host.saveLogin": "Save with free sign-in",
+ "host.welcome": "Welcome back, master!",
+ "host.visit": "Visit →",
+ "host.close": "Close",
+ "host.pill": "Companion"
 };

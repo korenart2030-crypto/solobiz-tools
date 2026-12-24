@@ -88,13 +88,13 @@
 
     function ensure() {
       var o = load();
-      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); return { granted: true, bal: o.bal }; }
+      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter' } })); } catch (eEn) {} return { granted: true, bal: o.bal }; }
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
-    function setBal(n) { var o = load(); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire(); return o.bal; }
-    function add(n) { return setBal(bal() + Math.round(num(n))); }
-    function sub(n) { return setBal(bal() - Math.round(num(n))); }
+    function setBal(n, silent) { var o = load(); var prev = Math.max(0, Math.round(num(o.bal))); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire({ before: prev, after: o.bal, delta: o.bal - prev, silent: !!silent }); return o.bal; }
+    function add(n, silent) { return setBal(bal() + Math.round(num(n)), silent); }
+    function sub(n, silent) { return setBal(bal() - Math.round(num(n)), silent); }
 
     /* ---------- 2026-12-24 — 일일 출석 +300 · VIP 매일 자정 +5,000(최대 50,000) · VIP 나눠주기 +500 · 올인 즉시 +300 ---------- */
     var VIP_SHARE_DAILY = 2;   /* VIP '친구에게 나눠 주기' 하루 최대 2회 (+500만 냥 × 2 = 최대 +1,000만 냥/일) */
@@ -107,8 +107,9 @@
       /* 안티 루프홀: 첫 방문일(Day 1)에는 스타터 1,000만 냥만 — +300 출석 보너스는 Day 2부터 */
       if (o.starterDay === td) { o.lastDaily = td; save(o); return 0; }
       o.lastDaily = td;
+      var preD = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + DAILY_CHECKIN));
-      save(o); fire();
+      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD });
       try { KP.toast(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN) })); } catch (e) {}
       try { if (KP.track) KP.track('nyang_daily_checkin', { units: DAILY_CHECKIN, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return DAILY_CHECKIN;
@@ -123,9 +124,10 @@
       o.vipDay = td;
       if (room <= 0) { save(o); return 0; }
       var give = Math.min(VIP_REFILL, room);
+      var preV = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       o.vipAt = Date.now();
-      save(o); fire();
+      save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV });
       try { KP.toast(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
       try { if (KP.track) KP.track('vip_refill', { units: give, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return give;
@@ -138,8 +140,9 @@
       var room = VIP_CAP - num(o.bal);
       if (room <= 0) { try { KP.toast(KP.t('vipCapReached')); } catch (e0) {} return 0; }
       var give = Math.min(VIP_INSTANT, room);
+      var preI = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
-      save(o); fire();
+      save(o); fire({ before: preI, after: o.bal, delta: o.bal - preI });
       try { KP.toast(KP.t('vipInstantOk')); } catch (e2) {}
       try { if (KP.track) KP.track('vip_instant_topup', { units: give, bal: o.bal, lang: KP.lang }); } catch (e3) {}
       return give;
@@ -164,9 +167,10 @@
       var room = VIP_CAP - num(o.bal);
       if (room <= 0) { try { KP.toast(KP.t('vipCapReached')); } catch (e) {} return 0; }
       var give = Math.min(VIP_SHARE, room);
+      var preS = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       vs.n = (Number(vs.n) || 0) + 1; o.vipShare = vs;
-      save(o); fire();
+      save(o); fire({ before: preS, after: o.bal, delta: o.bal - preS });
       try { KP.toast(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
       try { if (KP.track) KP.track('vip_share_bonus', { units: give, bal: o.bal, left: VIP_SHARE_DAILY - vs.n, lang: KP.lang }); } catch (e3) {}
       return give;
@@ -187,11 +191,23 @@
       return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
     }
 
+    var _exchLock = 0;
     function exchangeTicket() {
-      if (!KP.tickets || !KP.tickets.spend) return false;
+      if (!KP.tickets) return false;
+      if (Date.now() - _exchLock < 800) return false; /* 연타 방지 800ms */
       if (tickets() < 1) return false;
-      if (!KP.tickets.spend(1)) return false;
-      add(PASS_UNITS);
+      _exchLock = Date.now();
+      var bT = tickets();
+      var spent = false;
+      try {
+        /* 2026-12-24 #71118 — 구독자도 원장에서 실제 1장 차감(예전 VIP spend=무차감 을 그대로 쓰면 무한 증식) */
+        if (window.KPTicketLedger && KPTicketLedger.spend) { var rSp = KPTicketLedger.spend(1, { kind: 'exchange', silent: true, source: 'nyang_exchange' }); spent = !!(rSp && rSp.ok); }
+        else spent = !!(KP.tickets.spend && KP.tickets.spend(1, { kind: 'exchange', silent: true, source: 'nyang_exchange' }));
+      } catch (eS) { spent = false; }
+      if (!spent) return false;
+      add(PASS_UNITS, true);
+      var aT = tickets();
+      try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: bT, A: aT, N: fmt(PASS_UNITS) }); } catch (eR) {}
       try { if (KP.track) KP.track('nyang_exchange', { units: PASS_UNITS, bal: bal(), lang: KP.lang }); } catch (e) {}
       try { if (KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
       return true;
@@ -204,19 +220,25 @@
       return Math.max(0, Math.round(num(s.n)));
     }
     function sellLeftToday() { return Math.max(0, SELL_DAILY_CAP - sellUsedToday()); }
+    var _sellLock = 0;
     function exchangeToTicket() {
       if (appMode()) return false;
       ensure();
       if (isVip()) return false;                      /* VIP 는 열람권 없이 무제한 — 적립 없음 */
+      if (Date.now() - _sellLock < 800) return false; /* 연타 방지 800ms */
       var o = load(), td = todayStr();
       if (num(o.bal) < SELL_UNITS) return false;
       var s = (o.sell && o.sell.d === td) ? o.sell : { d: td, n: 0 };
       if ((Number(s.n) || 0) >= SELL_DAILY_CAP) return false;
+      _sellLock = Date.now();
+      var bT = tickets(), bN = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) - SELL_UNITS));
       s.n = (Number(s.n) || 0) + 1; o.sell = s;
       save(o);
-      try { if (KP.tickets && KP.tickets.add) KP.tickets.add(1, 'nyang_sell'); } catch (e1) {}
-      fire();
+      try { if (KP.tickets && KP.tickets.add) KP.tickets.add(1, 'nyang_sell', { silent: true }); } catch (e1) {}
+      var aN = Math.max(0, Math.round(num(o.bal))), aT = tickets();
+      fire({ before: bN, after: aN, delta: aN - bN, silent: true });
+      try { if (window.KPReact && KPReact.show) KPReact.show('exToTicket', { D: 1, B: bT, A: aT, N: fmt(SELL_UNITS) }); } catch (eR) {}
       try { if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
       try { if (KP.track) KP.track('nyang_sell_ticket', { units: SELL_UNITS, tickets: tickets(), bal: o.bal, lang: KP.lang }); } catch (e3) {}
       return true;
@@ -233,7 +255,18 @@
         for (var k = 0; k < tks.length; k++) tks[k].textContent = String(tickets());
       } catch (e) {}
     }
-    function fire() { refresh(); for (var i = 0; i < listeners.length; i++) { try { listeners[i](); } catch (e) {} } }
+    var _lastBal = null;
+    function fire(meta) {
+      refresh();
+      for (var i = 0; i < listeners.length; i++) { try { listeners[i](); } catch (e) {} }
+      try {
+        var after = Math.max(0, Math.round(num(load().bal)));
+        var before = (meta && typeof meta.before === 'number') ? meta.before : (_lastBal == null ? after : _lastBal);
+        _lastBal = after;
+        var delta = after - before;
+        if (delta !== 0) document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: before, after: after, delta: delta, silent: !!(meta && meta.silent) } }));
+      } catch (eF) {}
+    }
     function onChange(fn) { listeners.push(fn); }
 
     /* ---------- 2026-12-22 — 열람권 0장 펀널('다음 할 일' 한 단계) + 하던 게임 복귀 카드 + 자동 충전 ---------- */
@@ -469,6 +502,8 @@
       }
       refreshRet();
       var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
+        if (exBtn.getAttribute('data-kp-busy') === '1') return;
+        try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
         if (exchangeTicket()) {
           KP.toast(KP.t('nyangExchangeOk'));
           var n2 = tickets();
@@ -504,6 +539,8 @@
       function sellBtnText() { return KP.t('nyangSell', { n: fmt(SELL_UNITS) }) + ' · ' + KP.t('nyangSellLeft', { n: sellLeftToday(), c: SELL_DAILY_CAP }); }
       var sellNoteEl = KP.h('p', { class: 'roommodal__sub', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', { n: fmt(SELL_UNITS), u: fmt(PASS_UNITS), c: SELL_DAILY_CAP }) });
       var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: function () {
+        if (sellBtn.getAttribute('data-kp-busy') === '1') return;
+        try { sellBtn.setAttribute('data-kp-busy', '1'); sellBtn.disabled = true; setTimeout(function () { try { sellBtn.removeAttribute('data-kp-busy'); sellBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
         if (exchangeToTicket()) {
           var n3 = tickets();
           KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));

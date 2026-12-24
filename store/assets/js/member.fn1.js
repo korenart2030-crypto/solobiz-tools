@@ -1376,7 +1376,10 @@
     try { cur = raw ? JSON.parse(raw) : null; } catch (e) {}
     if (cur && typeof cur.remaining === "number" && cur.remaining > 0) return false;
     try { if (lsGet("korenart_pickle_claimed_v1") === "1") return false; } catch (e) {}
-    try { lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 5, remaining: 5, granted: true, at: Date.now() })); } catch (e) { return false; }
+    try {
+      if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(5, { kind: "gain", source: "ai_mission" });
+      else lsSet("korenart_pickle_bonus_v1", JSON.stringify({ total: 5, remaining: 5, granted: true, at: Date.now() }));
+    } catch (e) { return false; }
     var l = normLang(lang || currentLang());
     try { toast((AIM_TXT[l] || AIM_TXT.ko).done, 5200); } catch (e) {}
     try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e) {}
@@ -1714,10 +1717,13 @@
      1권 이상이면 유료 책 상세 페이지·잠금 창 맨 위에 진한 주황 대형 버튼 [🎟️ 내 무료 열람권으로 바로 보기 (남은 N권)]
      클릭: 보너스 있으면 보너스부터 1권 차감·즉시 해제, 없으면 회원 크레딧 차감·즉시 해제 */
   var CREDIT_CTA = {
-    ko: "🎫 남은 열람권 {N}장으로 이 책 지금 열기",
-    en: "🎫 Open this book now with {N} free pass(es) left",
-    ja: "🎫 残り閲覧券{N}枚でこの本を今すぐ開く",
-    zh: "🎫 用剩餘 {N} 張閱讀券立即打開本書"
+    ko: "🎫 열람권 1장 쓰고 바로 전체 보기 ({N}장 → {M}장)",
+    en: "🎫 Use 1 pass and read the whole book now ({N} → {M})",
+    ja: "🎫 閲覧券1枚を使って今すぐ全文を読む（{N}枚 → {M}枚）",
+    zh: "🎫 用 1 張閱覽券立即看完整本（{N} 張 → {M} 張）",
+    de: "🎫 1 Pass nutzen und das ganze Buch sofort lesen ({N} → {M})",
+    fr: "🎫 Utiliser 1 passe et ouvrir tout le livre maintenant ({N} → {M})",
+    es: "🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})"
   };
   /* 2026-12-20 — 주황색 열람권 버튼 바로 아래 2단계 초대 안내 + 나라별 공유 버튼(4개국) */
   var CREDIT_SUB = {
@@ -1989,18 +1995,25 @@
   function grantWelcomeCredit() {
     var cur = welcomeCreditLeft();
     if (cur >= 1) return cur;
+    var b0 = 0; try { b0 = (window.KPTicketLedger && KPTicketLedger.total) ? Number(KPTicketLedger.total()) : totalFreeLeft(); } catch (eT0) {}
     try { lsSet(WELCOME_KEY, JSON.stringify({ n: 1, at: Date.now() })); } catch (e) {}
+    try { if (window.KPReact && KPReact.show) { var a1 = (window.KPTicketLedger && KPTicketLedger.total) ? Number(KPTicketLedger.total()) : totalFreeLeft(); KPReact.show("welcome", { D: 1, B: b0, A: a1 }); } } catch (eT1) {}
+    try { if (window.KTlLoop && KTlLoop.refreshBadges) KTlLoop.refreshBadges(true); } catch (eT2) {}
     return 1;
   }
   function useWelcomeCredit(slug) {
     if (welcomeCreditLeft() < 1) return null;
-    try {
-      var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
-      o.n = Math.max(0, (Number(o.n) || 0) - 1);
-      if (o.n <= 0) { o.used = 1; o.n = 0; }
-      o.slug = slug || ""; o.at = Date.now();
-      lsSet(WELCOME_KEY, JSON.stringify(o));
-    } catch (e) {}
+    var okL = false;
+    try { if (window.KPTicketLedger && KPTicketLedger.spend) { var rW = KPTicketLedger.spend(1, { kind: "book", source: "welcome_credit", slug: readerSlugFor(slug) || slug || "" }); okL = !!(rW && rW.ok); } } catch (eL) {}
+    if (!okL) {
+      try {
+        var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
+        o.n = Math.max(0, (Number(o.n) || 0) - 1);
+        if (o.n <= 0) { o.used = 1; o.n = 0; }
+        o.slug = slug || ""; o.at = Date.now();
+        lsSet(WELCOME_KEY, JSON.stringify(o));
+      } catch (e) {}
+    }
     try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") window.KorenartGate.unlockLocal(readerSlugFor(slug)); } catch (e) {}
     return 0;
   }
@@ -2092,7 +2105,10 @@
   try {
     document.addEventListener("korenart:readreward-screen", function (e) { try { rewardScreenRead(e.detail); } catch (er) {} });
   } catch (e) {}
-  function totalFreeLeft() { return pickleBonusLeft() + memberCreditCount() + welcomeCreditLeft(); }
+  function totalFreeLeft() {
+    try { if (window.KPTicketLedger && typeof KPTicketLedger.total === 'function') return Math.max(0, Math.round(Number(KPTicketLedger.total()) || 0)); } catch (eL) {}
+    return pickleBonusLeft() + memberCreditCount() + welcomeCreditLeft();
+  }
   function pickleUnlockedSlug(slug) {
     try { return !!(window.KorenartGate && window.KorenartGate.pickleUnlocked && window.KorenartGate.pickleUnlocked(slug)); } catch (e) { return false; }
   }
@@ -2105,7 +2121,7 @@
       var lang = normalizeGateLang(htmlLang());
       var slug = pathInfo().slug || state.readerSlug || "";
       b.hidden = false;
-      b.textContent = nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, n);
+      b.textContent = String(CREDIT_CTA[lang] || CREDIT_CTA.ko).replace(/\{N\}/g, String(n)).replace(/\{M\}/g, String(Math.max(0, n - 1)));
       b.setAttribute("data-km-slug", slug);
       b.setAttribute("data-km-left", String(n));
     } else {
@@ -2190,13 +2206,21 @@
     var slug = el.getAttribute("data-km-slug") || pi.slug || state.readerSlug || "";
     if (!slug) return;
     if (el.getAttribute("data-km-busy") === "1") return;
-    /* ① 피클 5권 보너스가 남아 있으면 보너스부터 1권 차감·즉시 해제 */
-    if (pickleBonusLeft() >= 1 && window.KorenartGate && typeof window.KorenartGate.usePickleBonus === "function") {
-      var left = null;
-      try { left = window.KorenartGate.usePickleBonus(readerSlugFor(slug)); } catch (e) {}
-      if (left !== null && left !== undefined) {
-        toast(nfmt(CREDIT_USED_PICKLE[lang] || CREDIT_USED_PICKLE.ko, left), 4200);
-        if (pi.type === "reader") { refreshGates(); renderGateCreditCta(); return; }
+    /* 2026-12-24 ::KP_TICKET_LEDGER_GUARD:: 연타 방지 — 800ms 재진입 금지 (전에는 busy 를 검사만 하고 설정하지 않았다) */
+    try { el.setAttribute("data-km-busy", "1"); } catch (eB) {}
+    setTimeout(function () { try { el.removeAttribute("data-km-busy"); } catch (eB2) {} }, 800);
+    var rslug = readerSlugFor(slug);
+    /* ① 로컬 열람권(원장 base + welcome)이 있으면 원장 1장 차감·즉시 해제(두 미러 함께 -1, 토스트는 원장이 표시) */
+    var localLeft = 0;
+    try { localLeft = (window.KPTicketLedger && KPTicketLedger.localTotal) ? Number(KPTicketLedger.localTotal()) || 0 : (pickleBonusLeft() + welcomeCreditLeft()); } catch (eL0) {}
+    if (localLeft >= 1) {
+      var rC = null;
+      try { if (window.KPTicketLedger && KPTicketLedger.spend) rC = KPTicketLedger.spend(1, { kind: "book", source: "pdp_credit_cta", slug: rslug, allowMember: false }); } catch (eL) {}
+      if (rC && rC.ok) {
+        try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") { window.KorenartGate.unlockLocal(rslug); window.KorenartGate.unlockLocal(slug); } } catch (eU) {}
+        try { refreshGates(); renderGateCreditCta(); mountProductCta(); } catch (eR0) {}
+        if (pi.type === "reader") return;
+        try { sessionStorage.setItem("kp_reaction_pending_v1", JSON.stringify({ kind: "book", D: 1, B: rC.before, A: rC.after })); } catch (ePR) {}
         location.href = readerPathFor(slug);
         return;
       }
@@ -2205,15 +2229,15 @@
     if (welcomeCreditLeft() >= 1) {
       useWelcomeCredit(slug);
       toast(CREDIT_USED_WELCOME[lang] || CREDIT_USED_WELCOME.ko, 4200);
-      if (pi.type === "reader") { refreshGates(); renderGateCreditCta(); return; }
+      if (pi.type === "reader") { refreshGates(); renderGateCreditCta(); mountProductCta(); return; }
       location.href = readerPathFor(slug);
       return;
     }
-    /* ③ 없으면 회원 무료 열람권 차감·즉시 해제 */
+    /* ③ 없으면 회원 무료 열람권 차감·즉시 해제 (서버 D1 차감) */
     if (memberCreditCount() >= 1) {
       claimBook(slug, { reader: pi.type === "reader" }).then(function () {
         /* 리더로 이동하지 못한 경우에도 버튼을 최신 상태(done 또는 0장 → 원문 복원)로 즉시 갱신 */
-        try { refreshGates(); mountProductCta(); } catch (e) {}
+        try { refreshGates(); renderGateCreditCta(); mountProductCta(); } catch (e) {}
       }, function () {});
       return;
     }
@@ -3513,14 +3537,15 @@
   function doClaimBook(el) {
     var slug = el.getAttribute("data-km-slug") || pathInfo().slug || state.readerSlug || "";
     if (!slug) return;
-    if (el.disabled && el.getAttribute("data-km-busy") === "1") return;
+    if (el.getAttribute("data-km-busy") === "1") return;
     el.setAttribute("data-km-busy", "1");
     el.disabled = true;
-    claimBook(slug, { reader: pathInfo().type === "reader" }).then(function () {
-      el.removeAttribute("data-km-busy"); el.disabled = false;
-    }, function () {
-      el.removeAttribute("data-km-busy"); el.disabled = false;
-    });
+    var t0 = Date.now();
+    function unlock() {
+      var wait = Math.max(0, 800 - (Date.now() - t0));
+      setTimeout(function () { try { el.removeAttribute("data-km-busy"); el.disabled = false; } catch (e) {} }, wait);
+    }
+    claimBook(slug, { reader: pathInfo().type === "reader" }).then(unlock, unlock);
   }
   /* 2026-12-22 — 로그인 상태면 korenart.kr 메인(스토어)의 '이메일만 넣으면 무료 열람권 1장 즉시 지급' 입력 박스 숨김, 로그아웃 시 다시 노출 */
   function applyHeroFormVisibility() {

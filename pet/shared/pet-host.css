@@ -1,39 +1,182 @@
-/* pet-host.css — Wave 9 내 반려친구 호스트 페이지(4대 탭 + AI 상담) 통합 스타일
- *  · #pet-entry : 본문 시작점의 작은 인플로 진입 칩 (겹침 0 — 인플로 배치)
- *  · .kpw.kpw-dk-* : 미니 위젯 도킹 방향(위/아래 × 왼쪽/오른쪽). pet-host.js 가
- *      실제 박스 겹침을 재어 '보이는 조작 요소와 겹침 0' 인 자리를 골라
- *      inline(top/right/bottom/left) + kpw-dk-{tl,tr,bl,br} 클래스를 붙인다.
- *      → 말풍선·팝 카드는 위젯이 붙은 모서리 쪽에 맞춰 위/아래로 열린다.
+/* pet-host.css — Wave 10 내 반려친구 호스트 페이지(4대 탭 + AI 상담 35페이지) 통합 스타일
+ *  #71276 / #71291 / #71307 / #71335 / #71336 / #71446
+ *  ① .kpe-wrap — 4탭 파란 바 바로 아래 '인플로우(position:relative)' 전용 슬림 행 (겹침 영구 0px)
+ *      · 미입양/비로그인 : 흰 바탕 + 얇은 블루 테두리(#DBEAFE) 인사 카드
+ *          아기 강아지 얼굴(실제 WebP) + 7개국 단일 현지어 인사 + [데려오기 →] + [무료 로그인](부드러운 보조 링크) + ×
+ *      · × 닫기 → 이 페이지를 보는 동안만 작은 '반려친구' 알약 칩으로 접힘(새로고침/재방문 시 다시 인사)
+ *  ② 입양 후 : #korenPetWidget(kpw-inflow) 이 .kpe-wrap 안에 인플로우로 놓인다.
+ *      · position:relative · max-width:1120px · 1줄 슬림 바 — 오셨어요, 주인님! + 체력·행복 게이지 + 0/5 스탬프 + 놀러 가기
+ *      · 비로그인일 때만 아주 조용한 '무료 로그인으로 저장' 링크 (로그인 회원에게는 절대 노출 0) · × 로 접기
+ *  ③ 스크롤/리사이즈 재도킹 없음 — pet-host.js 는 position/top/left 를 다시 계산하지 않는다 (#71446)
  *  · 색: 남색 #10368B · 오렌지 #EA580C · 흰색 (#41) · Pretendard
  */
 html body .kpe-wrap{
-  display:flex;justify-content:flex-end;align-items:center;
+  display:block;position:relative;
   max-width:1120px;margin:8px auto 0;padding:0 12px;box-sizing:border-box;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,'Segoe UI',sans-serif;
 }
 html body .kpe-wrap[hidden]{display:none}
-html body #pet-entry.kpe{
-  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;
-  border:1.5px solid #10368B;border-radius:999px;background:#FFFFFF;color:#10368B!important;
-  font-family:'Pretendard Variable',Pretendard,-apple-system,'Segoe UI',sans-serif;
-  font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;
-  text-decoration:none!important;white-space:nowrap;box-sizing:border-box;
-}
-html body #pet-entry.kpe:hover{background:#EEF3FB}
-html body #pet-entry.kpe:focus-visible{outline:3px solid #EA580C;outline-offset:2px}
 
-/* ---- 미니 위젯 도킹: 아래/위 × 왼쪽/오른쪽 ---- */
-html body .kpw.kpw-dk-mid{transform:translateY(-50%)}
-html body .kpw.kpw-dk-bl .kpw-bubble,
-html body .kpw.kpw-dk-br .kpw-bubble{top:auto;bottom:calc(100% + 6px)}
-html body .kpw.kpw-dk-tl .kpw-bubble,
-html body .kpw.kpw-dk-tr .kpw-bubble{top:calc(100% + 6px);bottom:auto}
-html body .kpw.kpw-dk-bl .kpw-bubble,
-html body .kpw.kpw-dk-tl .kpw-bubble{right:auto;left:0}
-html body .kpw.kpw-dk-br .kpw-bubble,
-html body .kpw.kpw-dk-tr .kpw-bubble{right:0;left:auto}
-html body .kpw.kpw-dk-bl .kpw-popcard,
-html body .kpw.kpw-dk-br .kpw-popcard{top:auto;bottom:calc(100% + 8px)}
-html body .kpw.kpw-dk-bl .kpw-popcard{right:auto;left:0;transform-origin:0 100%}
-html body .kpw.kpw-dk-br .kpw-popcard{right:0;left:auto;transform-origin:100% 100%}
-html body .kpw.kpw-dk-tl .kpw-popcard{right:auto;left:0;top:116px;transform-origin:0 0}
-html body .kpw.kpw-dk-tr .kpw-popcard{right:0;left:auto;top:116px;transform-origin:100% 0}
+/* ---------------- ① 미입양 인사 카드 ---------------- */
+html body .kpe-card{
+  display:grid;align-items:center;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"face hi acts x";
+  gap:4px 10px;
+  width:100%;box-sizing:border-box;
+  background:#FFFFFF;border:1px solid #DBEAFE;border-radius:16px;
+  padding:6px 10px 6px 8px;
+  box-shadow:0 1px 2px rgba(16,54,139,.05),0 4px 14px rgba(16,54,139,.06);
+}
+html body .kpe-card[hidden]{display:none!important}
+html body .kpe-face{
+  grid-area:face;flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+  object-fit:cover;object-position:50% 62%;background:#FFF8EE;border:2px solid #10368B;
+  box-sizing:border-box;display:block;
+}
+html body .kpe-hi{
+  grid-area:hi;margin:0;min-width:0;
+  font-size:13.5px;font-weight:800;line-height:1.4;color:#10368B;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+html body .kpe-acts{grid-area:acts;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+html body #pet-entry.kpe.kpe-go{
+  display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+  border:1.5px solid #EA580C;border-radius:999px;background:#EA580C;color:#FFFFFF !important;
+  font-family:inherit;font-size:13px;font-weight:900;line-height:1;letter-spacing:-.01em;
+  text-decoration:none !important;white-space:nowrap;box-sizing:border-box;
+  box-shadow:0 2px 6px rgba(234,88,12,.25);
+}
+html body #pet-entry.kpe.kpe-go:hover{filter:brightness(1.05)}
+html body #pet-entry.kpe.kpe-go:focus-visible{outline:3px solid #10368B;outline-offset:2px}
+html body .kpe-login{
+  display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 11px;
+  border:1px solid #DBEAFE;border-radius:999px;background:#F8FAFF;color:#10368B !important;
+  font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;
+  text-decoration:none !important;white-space:nowrap;box-sizing:border-box;
+}
+html body .kpe-login:hover{background:#EEF3FB;border-color:#B7C8EE}
+html body .kpe-login:focus-visible{outline:3px solid #EA580C;outline-offset:2px}
+html body .kpe-login[hidden]{display:none!important}
+html body .kpe-x{
+  grid-area:x;flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  border:1px solid #DBEAFE;background:#FFFFFF;color:#64748B;
+  font-size:16px;line-height:1;font-weight:800;cursor:pointer;padding:0;margin:0;
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+}
+html body .kpe-x:hover{background:#EEF3FB;color:#10368B}
+html body .kpe-x:focus-visible{outline:3px solid #EA580C;outline-offset:2px}
+
+/* 닫으면 작은 '반려친구' 알약 칩 */
+html body .kpe-pill{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px 0 6px;
+  border:1.5px solid #10368B;border-radius:999px;background:#FFFFFF;color:#10368B !important;
+  font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;
+  text-decoration:none !important;white-space:nowrap;box-sizing:border-box;
+}
+html body .kpe-pill:hover{background:#EEF3FB}
+html body .kpe-pill[hidden]{display:none!important}
+html body .kpe-pill-face{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 62%;display:block}
+
+/* 입양 후 — 인사 카드/알약 칩 숨김 */
+html body .kpe-wrap[data-kpe-state="pet"] .kpe-card,
+html body .kpe-wrap[data-kpe-state="pet"] .kpe-pill{display:none!important}
+
+/* ---------------- ② 입양 후 : 인플로우 미니 위젯 바 ---------------- */
+html body .kpe-wrap .kpw.kpw-inflow{
+  position:relative !important;top:auto !important;right:auto !important;bottom:auto !important;left:auto !important;
+  transform:none !important;z-index:auto !important;
+  display:grid;width:100%;max-width:1120px;box-sizing:border-box;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"face inline stat hide";
+  align-items:center;gap:4px 10px;
+  padding:6px 10px;
+  background:#FFFFFF;border:1px solid #DBEAFE;border-radius:16px;
+  box-shadow:0 1px 2px rgba(16,54,139,.05),0 4px 14px rgba(16,54,139,.06);
+  pointer-events:auto;opacity:1;
+}
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden{display:flex !important;justify-content:flex-end}
+html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-inline{display:none!important}
+
+html body .kpe-wrap .kpw.kpw-inflow .kpw-face{
+  grid-area:face;width:40px;height:40px;box-shadow:none;border-width:2px;
+}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-side{display:contents}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-inline{grid-area:inline;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-hi{
+  font-size:13.5px;font-weight:900;line-height:1.35;color:#10368B;letter-spacing:-.01em;white-space:nowrap;
+}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-go{
+  display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;
+  border:1.5px solid #10368B;background:#FFFFFF;color:#10368B !important;
+  font-family:inherit;font-size:12px;font-weight:900;line-height:1;text-decoration:none !important;white-space:nowrap;
+}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-go:hover{background:#EEF3FB}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-go:focus-visible{outline:3px solid #EA580C;outline-offset:2px}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-save{
+  display:inline-flex;align-items:center;height:24px;padding:0;border:0;background:none;
+  color:#10368B !important;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.2;
+  text-decoration:underline;text-underline-offset:2px;white-space:nowrap;cursor:pointer;
+}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-save:hover{color:#0C2A6E !important}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-save[hidden]{display:none!important}
+
+html body .kpe-wrap .kpw.kpw-inflow .kpw-gauges{grid-area:stat;display:none}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-gauge-mini{
+  grid-area:stat;display:flex;flex-direction:row;align-items:center;gap:8px;
+  background:#F8FAFF;border:1px solid #DBEAFE;border-radius:10px;padding:4px 8px;box-shadow:none;
+}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-mini-txt{flex:0 0 auto;font-size:11.5px}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-mini-track{flex:1 1 auto;min-width:40px}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-stamp{flex:0 0 auto;margin-top:0}
+
+html body .kpe-wrap .kpw.kpw-inflow .kpw-hide{
+  grid-area:hide;align-self:start;width:26px;height:26px;border:1px solid #DBEAFE;background:#FFFFFF;color:#64748B;
+  font-size:16px;font-weight:800;line-height:1;box-shadow:none;
+}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-hide:hover{background:#EEF3FB;color:#10368B}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-showtab{grid-area:inline;justify-self:end}
+
+/* 말풍선: 인플로우 바 아래 한 줄로 흐르게 (본문 위에 떠서 덮지 않음) */
+html body .kpe-wrap .kpw.kpw-inflow .kpw-bubble{display:none}
+html body .kpe-wrap .kpw.kpw-inflow .kpw-bubble.show{
+  display:block;position:static;grid-column:1 / -1;justify-self:start;
+  max-width:100%;width:auto;opacity:1;transform:none;pointer-events:none;
+  font-size:12px;padding:5px 10px;
+}
+/* 축하 팝 카드: 인플로우 바 위쪽에 고정(잠깐 1.5초) — 아래 본문을 덮지 않는다 */
+html body .kpe-wrap .kpw.kpw-inflow .kpw-popcard{top:4px;right:6px;transform-origin:100% 0}
+
+@media (min-width:640px){
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-gauges{display:flex}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-gauge-mini{display:none}
+}
+
+@media (max-width:639px){
+  html body .kpe-wrap .kpw.kpw-inflow{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:
+      "face hi hide"
+      "stat stat stat"
+      "save save go";
+    row-gap:5px;
+  }
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-inline{display:contents}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-hi{grid-area:hi;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-go{grid-area:go;justify-self:end;height:30px}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-save{grid-area:save;justify-self:start;justify-content:flex-start}
+  html body .kpe-wrap .kpw.kpw-inflow .kpw-gauge-mini{width:100%;box-sizing:border-box}
+  html body .kpe-wrap .kpw.kpw-inflow.kpw-hidden .kpw-showtab{grid-area:auto}
+}
+
+/* ---------------- 모바일 : 인사 카드 줄바꿈 ---------------- */
+@media (max-width:560px){
+  html body .kpe-card{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"face hi x" "acts acts acts";
+    row-gap:6px;padding:8px 10px 8px 8px;
+  }
+  html body .kpe-face{width:42px;height:42px}
+  html body .kpe-hi{font-size:12.5px;line-height:1.45}
+  html body .kpe-acts{justify-content:flex-end}
+}

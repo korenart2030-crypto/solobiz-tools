@@ -202,5 +202,14 @@ window.KP_I18N={
  "pet.bubbleFull": "¡Hoy al 100 %! Descanso en casita~",
  "toast.ticket": "¡🎟️ Ganaste 1 vale de lectura gratis!",
  "w.ai_consult": "¡Hasta probaste la consulta IA a fondo! ¡Genial!",
- "pet.communityLink": "Ver a otros peluditos · presumir del tuyo →"
+ "pet.communityLink": "Ver a otros peluditos · presumir del tuyo →",
+ "host.guestHi": "¡Hola! ¿Adoptamos un compañero? El inicio gratuito guarda tu progreso.",
+ "host.guestHiIn": "¡Hola! ¿Adoptamos un compañero?",
+ "host.adoptGo": "Adoptar →",
+ "host.freeLogin": "Inicio gratuito",
+ "host.saveLogin": "Guardar con inicio gratuito",
+ "host.welcome": "¡Bienvenido de vuelta, amo!",
+ "host.visit": "Visitar →",
+ "host.close": "Cerrar",
+ "host.pill": "Compañero"
 };

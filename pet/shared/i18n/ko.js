@@ -202,5 +202,14 @@ window.KP_I18N={
  "pet.bubbleFull": "오늘은 100% 완충! 집에서 푹 쉴게요~",
  "toast.ticket": "🎟️ 무료 열람권 1장을 받았어요!",
  "w.ai_consult": "AI 정밀 상담까지 봤어요! 정말 멋져요!",
- "pet.communityLink": "다른 집 반려친구 구경·자랑하기 →"
+ "pet.communityLink": "다른 집 반려친구 구경·자랑하기 →",
+ "host.guestHi": "안녕하세요! 반가워요! 데려가서 키워 주세요 · 무료 로그인하면 기록이 안전하게 이어져요",
+ "host.guestHiIn": "안녕하세요! 반가워요! 데려가서 키워 주세요",
+ "host.adoptGo": "데려오기 →",
+ "host.freeLogin": "무료 로그인",
+ "host.saveLogin": "무료 로그인으로 저장",
+ "host.welcome": "오셨어요, 주인님!",
+ "host.visit": "놀러 가기 →",
+ "host.close": "닫기",
+ "host.pill": "반려친구"
 };

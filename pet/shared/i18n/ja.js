@@ -202,5 +202,14 @@ window.KP_I18N={
  "pet.bubbleFull": "今日は100％充電完了！おうちでゆっくり休むね〜",
  "toast.ticket": "🎟️ 無料閲覧券を1枚ゲット！",
  "w.ai_consult": "AI精密カウンセリングも見たんだね！すごい！",
- "pet.communityLink": "ほかのうちの子を見る・じまんする →"
+ "pet.communityLink": "ほかのうちの子を見る・じまんする →",
+ "host.guestHi": "こんにちは！いっしょに暮らす？無料ログインでずっと記録が残ります",
+ "host.guestHiIn": "こんにちは！いっしょに暮らす？",
+ "host.adoptGo": "お迎えする →",
+ "host.freeLogin": "無料ログイン",
+ "host.saveLogin": "無料ログインで保存",
+ "host.welcome": "おかえりなさい、ご主人様！",
+ "host.visit": "あそびに行く →",
+ "host.close": "閉じる",
+ "host.pill": "相棒"
 };

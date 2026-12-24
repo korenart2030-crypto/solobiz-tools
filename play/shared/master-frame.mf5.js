@@ -840,6 +840,10 @@
     email = lsGet('knplay_member_email_v1');
     var logged = !!(token || email);
     try { if (window.KorenartMember && typeof window.KorenartMember.getState === 'function' && window.KorenartMember.getState().loggedIn) logged = true; } catch (e) {}
+    if (window.KPTicketLedger && typeof window.KPTicketLedger.total === 'function') {
+      var lc = 0; try { lc = num(window.KPTicketLedger.total()); } catch (eL) {}
+      return { logged: logged, credits: Math.max(0, Math.round(lc)) };
+    }
     var credits = 0;
     if (member) credits += Math.max(0, num(member.free_credits));
     try {

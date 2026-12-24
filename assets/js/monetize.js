@@ -578,6 +578,9 @@
     "  border-color:rgba(251,146,60,.7);color:#F6E7D0}",
     "body.dark .mz-gate-inline p,[data-theme=\"dark\"] .mz-gate-inline p{color:#E2C79E}",
     "@media (max-width:400px){.mz-gate__panel{padding:22px 15px 15px}.mz-gate__title{font-size:19px}.mz-gate__buy{font-size:16px}.mz-gate__invite-t{font-size:15px}}",
+    ".kp-gate-hub__chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}",
+    ".kp-gate-hub__chip{display:inline-flex;align-items:center;padding:8px 10px;border-radius:10px;border:1.5px solid #E2B64A;background:#FFF9EA;color:#5A3A0B;font-weight:800;font-size:12.5px;text-decoration:none;line-height:1.25}",
+    ".kp-gate-subline{margin:10px 0 2px;padding:8px 10px;border-radius:10px;background:#F5F3EE;color:#6B6558;font-size:12px;font-weight:700;line-height:1.4;text-align:center;word-break:keep-all}",
     /* ===== 통일 카드 양식 — 상단 2개(노출 광고 + 피클 무료 시작) / 하단 2개(현지 제휴 + 40% 파트너) =====
        같은 폭(970px)·같은 여백·같은 모서리(14px)·같은 글자 크기. 상단 2개와 하단 2개는 각각 한 장의 카드처럼 딱 붙인다.
        40% 파트너 박스는 같은 크기를 유지하면서 선명한 주황 테두리로 가장 눈에 띄게 한다. */
@@ -2262,6 +2265,7 @@
   function pickleBonusGrant() {
     var cur = pickleBonusGet();
     if (cur) return cur;   /* 총 5권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
+    try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); return pickleBonusGet() || { total: 5, remaining: 4, granted: true, at: Date.now() }; } } catch (eL) {}
     var b = { total: 5, remaining: 4, granted: true, at: Date.now() };
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
     return b;
@@ -2270,12 +2274,20 @@
   function pickleBonusUse(slug) {
     var cur = pickleBonusGet();
     if (!cur || cur.remaining < 1) return null;
-    cur.remaining = cur.remaining - 1;
-    cur.used_at = Date.now();
-    lsSet(PICKLE_BONUS_KEY, JSON.stringify(cur));
+    var spent = null;
+    try { if (window.KPTicketLedger && KPTicketLedger.spend) spent = KPTicketLedger.spend(1, { kind: 'book', source: 'book_unlock', slug: slug || C.slug }); } catch (eL) {}
+    if (!spent || !spent.ok) {
+      /* 폴백(원장 미로드 페이지): 두 미러(knplay_tickets_v1.count · korenart_pickle_bonus_v1.remaining)를 함께 -1 */
+      cur.remaining = cur.remaining - 1;
+      cur.used_at = Date.now();
+      lsSet(PICKLE_BONUS_KEY, JSON.stringify(cur));
+      try { var tk0 = JSON.parse(lsGet("knplay_tickets_v1") || "null"); if (!tk0 || typeof tk0 !== "object") tk0 = { count: 0, granted: {}, cleared: {} }; tk0.count = Math.max(0, Number(tk0.count || 0) - 1); lsSet("knplay_tickets_v1", JSON.stringify(tk0)); } catch (eT) {}
+    } else {
+      cur = pickleBonusGet() || { remaining: Number(spent.base) || 0 };
+    }
     pickleMarkUnlocked(slug || C.slug);
     /* 2026-12-20 04:12 — 5권을 전부 쓰면(0권) claimed=1 → 다음 책부터는 친구 초대(1+1)/결제하기 정상 사이클로 복귀 */
-    if (cur.remaining <= 0) lsSet(PICKLE_CLAIMED_KEY, "1");
+    if ((cur && cur.remaining <= 0) || (spent && spent.ok && Number(spent.base) <= 0)) lsSet(PICKLE_CLAIMED_KEY, "1");
     return cur;
   }
   function pickleUseBonusNow() {
@@ -2309,6 +2321,7 @@
   function pickleBonusGrantFull() {
     var cur = pickleBonusGet();
     if (cur && cur.remaining > 0) return cur;
+    try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); return pickleBonusGet() || { total: 5, remaining: 5, granted: true, at: Date.now() }; } } catch (eL) {}
     var b = { total: 5, remaining: 5, granted: true, at: Date.now() };
     lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
     return b;
@@ -2435,6 +2448,167 @@
     try { offerPick(l, true); } catch (e0) {}
     rerenderOffers(l);
   }, false);
+  /* ===== ::KP_GATE_SMART_20261224:: 잠금 팝업 스마트 전환 동선 (#71096·#71106·#71118) =====
+     · 1장+ 보유(단일 원장): 최상단 [열람권 1장 쓰고 바로 전체 보기 (N장 → N-1장)]
+     · 0장: 완료한 단계(이메일 등록·AI 미션·초대 한도)는 숨기고, 남은 획득 길(게임·2,000만 냥 교환·반려친구·쇼핑·설치)만
+     · 단권 구매·구독하기는 항상 노출(구매 블록 유지)
+     · 비구독자에게만 맨 아래 1줄 구독 추천(구독자는 0건) */
+  var KP_GATE_CREDIT_TXT = {
+    ko: '🎫 열람권 1장 쓰고 바로 전체 보기 ({N}장 → {M}장)',
+    en: '🎫 Use 1 pass and read the whole book now ({N} → {M})',
+    ja: '🎫 閲覧券1枚を使って今すぐ全文を読む（{N}枚 → {M}枚）',
+    zh: '🎫 用 1 張閱覽券立即看完整本（{N} 張 → {M} 張）',
+    de: '🎫 1 Pass nutzen und das ganze Buch sofort lesen ({N} → {M})',
+    fr: '🎫 Utiliser 1 passe et ouvrir tout le livre maintenant ({N} → {M})',
+    es: '🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})'
+  };
+  var KP_GATE_HUB_TXT = {
+    ko: { head: '열람권 0장 — 이렇게 무료로 모아 보세요', game: '🎮 무료 게임', nyang: '🪙 2,000만 냥 → 열람권 1장', pet: '🐾 반려친구 돌보기 (5회 완충 +1장)', shop: '🛒 쇼핑 혜택', install: '📲 바탕화면에 추가하기 (+3장)' },
+    en: { head: 'No passes left — collect more for free', game: '🎮 Free games', nyang: '🪙 20M Coins → 1 pass', pet: '🐾 Care for your companion (5 fills → +1 pass)', shop: '🛒 Shopping perks', install: '📲 Add to home screen (+3 passes)' },
+    ja: { head: '閲覧券0枚 — 無料で集める方法', game: '🎮 無料ゲーム', nyang: '🪙 2,000万両 → 閲覧券1枚', pet: '🐾 コンパニオンを育てる（5回で +1枚）', shop: '🛒 ショッピング特典', install: '📲 ホーム画面に追加（+3枚）' },
+    zh: { head: '沒有閱覽券了 — 這樣免費收集', game: '🎮 免費遊戲', nyang: '🪙 2,000萬金幣 → 閱覽券1張', pet: '🐾 照顧夥伴（5 次 +1 張）', shop: '🛒 購物優惠', install: '📲 加到主畫面（+3 張）' },
+    de: { head: 'Keine Pässe mehr – so sammelst du gratis', game: '🎮 Gratis-Spiele', nyang: '🪙 20 Mio. Münzen → 1 Pass', pet: '🐾 Begleiter pflegen (5× → +1 Pass)', shop: '🛒 Shopping-Vorteile', install: '📲 Zum Startbildschirm (+3 Pässe)' },
+    fr: { head: 'Plus de passes — voici comment en gagner gratuitement', game: '🎮 Jeux gratuits', nyang: '🪙 20 M pièces → 1 passe', pet: '🐾 Prendre soin du compagnon (5× → +1 passe)', shop: '🛒 Avantages boutique', install: '📲 Ajouter à l’écran d’accueil (+3 passes)' },
+    es: { head: 'Sin pases — así consigues más gratis', game: '🎮 Juegos gratis', nyang: '🪙 20 M monedas → 1 pase', pet: '🐾 Cuidar a tu compañero (5× → +1 pase)', shop: '🛒 Ventajas de tienda', install: '📲 Añadir a pantalla de inicio (+3 pases)' }
+  };
+  var KP_GATE_SUBLINE_TXT = {
+    ko: '매번 모으기 번거로우시다면? 월 ₩2,900 구독으로 광고 없이 바로 보기',
+    en: 'Tired of collecting passes every time? Subscribe for $2.99/mo and read right away, ad-free.',
+    ja: '毎回集めるのが面倒なら？月額¥390の購読で広告なしですぐ読めます。',
+    zh: '每次都要集券太麻煩？每月 NT$89 訂閱，免廣告立即閱讀。',
+    de: 'Keine Lust, jedes Mal Pässe zu sammeln? Für 2,99 €/Monat abonnieren und sofort werbefrei lesen.',
+    fr: 'Marre de collectionner les passes ? Abonnez-vous pour 2,99 €/mois et lisez tout de suite, sans pub.',
+    es: '¿Cansado de juntar pases cada vez? Suscríbete por 2,99 €/mes y lee al instante, sin anuncios.'
+  };
+  function kpGateSmartFunnel(g) {
+    if (!g) return;
+    var lg = shareLang();
+    var led = (window.KPTicketLedger && window.KPTicketLedger.total) ? Math.max(0, Math.round(Number(window.KPTicketLedger.total()) || 0)) : 0;
+    var unlocked = false; try { unlocked = !!(window.KorenartGate && window.KorenartGate.isUnlocked && window.KorenartGate.isUnlocked()); } catch (e0) {}
+    var info = productInfo();
+    /* ① 1장+ 보유 → 최상단 열람권 CTA */
+    var b = g.querySelector('#mz-gate-credit-cta');
+    if (b) {
+      if (led >= 1 && !unlocked) {
+        var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
+        b.hidden = false; b.style.display = '';
+        b.textContent = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
+        b.setAttribute('data-km-act', 'credit-cta');
+        b.setAttribute('data-km-slug', (info && info.slug) || C.slug || '');
+        b.setAttribute('data-km-left', String(led));
+      } else {
+        b.hidden = true; b.style.display = 'none';
+      }
+    }
+    /* ② 0장일 때: 완료한 단계 숨김 */
+    var logged = memberLoggedIn();
+    var mailOffer = g.querySelector('#mz-gate-offer-mail');
+    if (mailOffer && (logged || led >= 1)) mailOffer.style.display = 'none';
+    var gpk = g.querySelector('#mz-gate-pickle-aux');
+    if (gpk && (pickleClaimed() || (pickleBonusGet() && Number(pickleBonusGet().remaining) >= 1) || isAdFreeOrTrial())) gpk.style.display = 'none';
+    /* 친구 초대: 오늘 공유 한도 소진 + 이미 공유 완료 표시면 숨김(로그인 회원만 초대 링크 제공) */
+    var shareLeft = 99; try { if (window.KTlLoop && typeof KTlLoop.shareLeftToday === 'function') shareLeft = KTlLoop.shareLeftToday(); } catch (eS) {}
+    var friendOffer = g.querySelector('#mz-gate-offer-friend');
+    if (friendOffer && shareLeft <= 0 && logged) friendOffer.style.display = 'none';
+    /* ③ 상시 무료 획득 허브 (0장일 때만) */
+    var oldHub = g.querySelector('#kp-gate-hub'); if (oldHub && oldHub.parentNode) oldHub.parentNode.removeChild(oldHub);
+    if (led < 1 && !isAdFreeOrTrial() && !unlocked) {
+      var hub = KP_GATE_HUB_TXT[lg] || KP_GATE_HUB_TXT.ko;
+      var box = document.createElement('section');
+      box.id = 'kp-gate-hub'; box.className = 'mz-gate__block mz-gate__block--play';
+      box.setAttribute('data-kp-gate-hub', '1');
+      box.innerHTML = '<p class="mz-gate__bhead"></p><div class="kp-gate-hub__chips"></div>';
+      box.querySelector('.mz-gate__bhead').textContent = hub.head;
+      var chips = box.querySelector('.kp-gate-hub__chips');
+      var links = [
+        ['game', 'https://korenart.kr/play/' + uiLang7() + '/'],
+        ['nyang', 'https://korenart.kr/play/' + uiLang7() + '/?nyang=1'],
+        ['pet', 'https://korenart.kr/pet/' + uiLang7() + '/'],
+        ['shop', 'https://korenart.kr/shop/' + uiLang7() + '/']
+      ];
+      for (var i = 0; i < links.length; i++) {
+        var a = document.createElement('a'); a.className = 'kp-gate-hub__chip'; a.href = links[i][1]; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('data-kp-hub', links[i][0]); a.textContent = hub[links[i][0]];
+        chips.appendChild(a);
+      }
+      try { if (window.KPInstallReward && KPInstallReward.eligible && KPInstallReward.eligible()) { var ib = document.createElement('a'); ib.className = 'kp-gate-hub__chip'; ib.href = 'https://korenart.kr/store/' + uiLang7() + '/?install=1'; ib.target = '_blank'; ib.rel = 'noopener'; ib.setAttribute('data-kp-hub', 'install'); ib.textContent = hub.install; chips.appendChild(ib); } } catch (eI) {}
+      var paidBlock = g.querySelector('#mz-gate-paid');
+      if (paidBlock && paidBlock.parentNode) paidBlock.parentNode.insertBefore(box, paidBlock);
+      else g.querySelector('.mz-gate__panel').appendChild(box);
+    }
+    /* ④ 비구독자에게만 맨 아래 1줄 구독 추천 (#71106) — 구독자는 0건 */
+    var oldSub = g.querySelector('#kp-gate-subline'); if (oldSub && oldSub.parentNode) oldSub.parentNode.removeChild(oldSub);
+    if (!isAdFreeOrTrial() && !isUnlocked()) {
+      var p = document.createElement('p');
+      p.id = 'kp-gate-subline'; p.className = 'kp-gate-subline'; p.setAttribute('data-kp-gate-subline', '1');
+      p.textContent = KP_GATE_SUBLINE_TXT[lg] || KP_GATE_SUBLINE_TXT.ko;
+      var panel = g.querySelector('.mz-gate__panel'); if (panel) panel.appendChild(p);
+    }
+  }
+
+  /* ===== ::KP_INLINE_CREDIT_20261224:: 본문 잠금 영역(인라인 게이트) 열람권 CTA (#71356) =====
+     · div.mz-gate-inline 최상단 버튼 [열람권 1장 쓰고 바로 전체 보기 (N장 → M장)] (7개국 단일 현지어)
+     · 클릭 → data-km-act="credit-cta" 위임(member.fn1.js doCreditCta)
+         → 단일 원장 KPTicketLedger.spend(1,{kind:'book'}) + 800ms 연타 잠금 + KPReact 토스트 + 즉시 본문 해제
+     · kp:tickets-changed / ktl:tickets / km:member 리스너로 잔액 변동 즉시 숫자·표시 갱신 (0장이면 숨김)
+     · 내부 korenart.kr 링크는 같은 창(_blank 0) · 외부 결제(그로블·Polar·외부 서점)만 _blank 유지 */
+  function kpInlineLinkTarget(a) {
+    try {
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (!h || h.charAt(0) === '#') return;
+      var internal = (h.charAt(0) === '/') || /^https?:\/\/(www\.)?korenart\.kr(\/|$)/i.test(h);
+      if (internal) { a.removeAttribute('target'); a.setAttribute('rel', 'noopener'); }
+      else { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+    } catch (e) {}
+  }
+  function kpInlineCreditSync(root) {
+    try {
+      var boxes = root ? (root.classList && root.classList.contains('mz-gate-inline') ? [root] : root.querySelectorAll('.mz-gate-inline')) : document.querySelectorAll('.mz-gate-inline');
+      if (!boxes || !boxes.length) return;
+      var led = 0;
+      try { led = (window.KPTicketLedger && typeof window.KPTicketLedger.total === 'function') ? Math.max(0, Math.round(Number(window.KPTicketLedger.total()) || 0)) : 0; } catch (e0) { led = 0; }
+      var unlocked = false;
+      try { unlocked = !!(GATE.unlocked || (window.KorenartGate && window.KorenartGate.isUnlocked && window.KorenartGate.isUnlocked())); } catch (e1) {}
+      var lg = shareLang();
+      var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
+      var info = productInfo();
+      var slug = (info && info.slug) || C.slug || '';
+      for (var i = 0; i < boxes.length; i++) {
+        var b = boxes[i].querySelector('[data-kp-inline-credit]');
+        if (!b) continue;
+        if (led >= 1 && !unlocked) {
+          b.hidden = false; b.style.display = '';
+          var txt = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
+          if (b.textContent !== txt) b.textContent = txt;
+          b.setAttribute('data-km-act', 'credit-cta');
+          b.setAttribute('data-km-slug', slug);
+          b.setAttribute('data-km-left', String(led));
+        } else {
+          b.hidden = true; b.style.display = 'none';
+          b.removeAttribute('data-km-act');
+        }
+      }
+    } catch (e2) {}
+  }
+  try {
+    if (!document.getElementById('kp-inline-credit-css')) {
+      var stIC = document.createElement('style'); stIC.id = 'kp-inline-credit-css';
+      stIC.textContent = '.mz-gate-inline .mz-gate-inline__credit{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:15px 14px;border:2px solid #B93D06;border-radius:15px;background:linear-gradient(180deg,#FF7A14 0%,#E8500A 100%);color:#FFFDF7 !important;font:inherit;font-size:16px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;box-shadow:0 10px 26px -10px rgba(232,80,10,.55)}' +
+        '.mz-gate-inline .mz-gate-inline__credit:hover{filter:brightness(1.05)}' +
+        '.mz-gate-inline .mz-gate-inline__credit[hidden]{display:none!important}' +
+        '@media (max-width:400px){.mz-gate-inline .mz-gate-inline__credit{font-size:14.6px;padding:13px 12px}}';
+      (document.head || document.documentElement).appendChild(stIC);
+    }
+  } catch (eC) {}
+  try {
+    document.addEventListener('kp:tickets-changed', function () { kpInlineCreditSync(); });
+    document.addEventListener('ktl:tickets', function () { kpInlineCreditSync(); });
+    document.addEventListener('km:member', function () { kpInlineCreditSync(); });
+    setTimeout(function () { kpInlineCreditSync(); }, 0);
+    setTimeout(function () { kpInlineCreditSync(); }, 1200);
+  } catch (eL) {}
+
   function buildGateDom() {
     if (document.getElementById("mz-gate")) return;
     var g = document.createElement("div");
@@ -2599,6 +2773,12 @@
       buy.textContent = t.buy + (info.price ? " — " + info.price : "");
       buy.href = info.url;
       noteEl.textContent = t.note;
+    } else if (info.store) {
+      /* 2026-12-24 #71096 — 외부 결제 링크가 없는 책(예: adsp-kr)도 단권 구매 선택지를 숨기지 않는다: 자체 스토어 상세로 연결 */
+      buy.style.display = "";
+      buy.textContent = t.buy + (info.price ? " — " + info.price : "");
+      buy.href = info.store;
+      noteEl.textContent = t.note;
     } else {
       buy.style.display = "none";
       buy.removeAttribute("href");
@@ -2647,6 +2827,7 @@
         });
       } catch (e) {}
     }
+    try { kpGateSmartFunnel(g); } catch (eSF) {}
   }
 
   /* ::KP_INSTALL_REWARD_20261223:: 잠금 모달 = 열람권이 더 필요할 때 — 바탕화면 추가 3종 보상 CTA */
@@ -2920,6 +3101,8 @@
     var ivt = GATE_INVITE_TXT[ilang] || GATE_INVITE_TXT.ko;
     var ibuyOk = domesticBuyOk(ilang, info.url);
     box.innerHTML =
+      /* 2026-12-24 #71356 — 본문 잠금 영역(인라인 게이트) 최상단: 열람권 1장+ 보유 시 즉시 사용 버튼 */
+      '<button type="button" class="mz-gate-inline__credit" data-kp-inline-credit="1" hidden></button>' +
       '<div class="mz-gate-inline__blk mz-gate-inline__blk--free">' +
       '<span class="mz-gate__bhead"></span>' +
       '<div class="mz-gate-inline__ai" data-mz-gate-inline-ai="1"></div>' +
@@ -2927,9 +3110,9 @@
       '</div>' +
       '<div class="mz-gate-inline__blk mz-gate-inline__blk--paid">' +
       '<span class="mz-gate__bhead"></span>' +
-      '<a class="mz-gate__pass" target="_blank" rel="noopener"></a>' +
+      '<a class="mz-gate__pass" rel="noopener"></a>' +
       '<p class="mz-gate__soon"></p>' +
-      '<a class="mz-gate__buy" target="_blank" rel="noopener"></a>' +
+      '<a class="mz-gate__buy" rel="noopener"></a>' +
       '<p class="mz-gate-inline__msg"></p>' +
       '</div>' +
       '<div class="mz-gate-inline__blk mz-gate-inline__blk--play">' +
@@ -2954,6 +3137,10 @@
       a.textContent = t.buy + (info.price ? " — " + info.price : "");
       a.href = info.url;
       msg.textContent = t.title + " — " + t.sub;
+    } else if (info.store) {
+      a.textContent = t.buy + (info.price ? " — " + info.price : "");
+      a.href = info.store;
+      msg.textContent = t.title + " — " + t.sub;
     } else {
       a.style.display = "none"; a.removeAttribute("href");
       msg.textContent = itxt.pending || (t.title + " — " + t.sub);
@@ -2969,6 +3156,9 @@
       if (ipb && aihost) { ipb.className += " mz-pickle--inline"; aihost.appendChild(ipb); }
       else if (ipb) { ipb.className += " mz-pickle--inline"; box.appendChild(ipb); }
     }
+    /* 2026-12-24 #71356 — 인라인 게이트 최상단 열람권 CTA 동기화 + 내부 링크는 같은 창(외부 결제만 _blank) */
+    try { kpInlineLinkTarget(pa); kpInlineLinkTarget(a); } catch (eT) {}
+    try { kpInlineCreditSync(box); } catch (eIC) {}
     return box;
   }
 

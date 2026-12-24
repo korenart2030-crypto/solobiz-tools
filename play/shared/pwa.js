@@ -330,6 +330,7 @@
 
   /* ---------- 설치 즉시 보상 (게임: 전 게임 10판 프리패스 + 책 무료 열람권 2장 / 책: 열람권 3장) ---------- */
   function addBookTickets(n) {
+    try { if (window.KPTicketLedger && KPTicketLedger.add) { KPTicketLedger.add(n, { kind: 'gain', source: 'install_legacy' }); return; } } catch (eL) {}
     var o = jget(K_PICKLE) || { remaining: 0, at: Date.now() };
     if (typeof o === 'number') o = { remaining: o, at: Date.now() };
     var cur = (o && typeof o.remaining === 'number') ? o.remaining : 0;

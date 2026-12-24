@@ -95,11 +95,12 @@
   /* ---------------- 열람권 ---------------- */
   function sharedInfo() {
     var o = jget(K_SHARED);
-    if (o === null) return { remaining: 0, raw: null };
-    if (typeof o === 'number') return { remaining: Math.max(0, o), raw: o };
+    if (o === null) return { remaining: 0, raw: null, valid: false };
+    if (typeof o === 'number') return { remaining: Math.max(0, o), raw: o, valid: true };
     var cur = num(o && o.remaining);
-    if (o && o.at && (Date.now() - num(o.at)) > 30 * 24 * 60 * 60 * 1000) cur = 0;
-    return { remaining: Math.max(0, cur), raw: o };
+    var valid = !(o && o.at && (Date.now() - num(o.at)) > 30 * 24 * 60 * 60 * 1000);
+    if (!valid) cur = 0;
+    return { remaining: Math.max(0, cur), raw: o, valid: valid };
   }
   function tkLoad() {
     var o = jget(K_TK);
@@ -118,17 +119,19 @@
     return Math.max(0, Math.round(Math.max(num(tk.count), sharedInfo().remaining)));
   }
   /* 실제 API 가 없을 때(pet 방 페이지 등)만: KP.tickets.add 와 같은 두 키에 직접 반영 */
-  function directTicketAdd(n) {
+  function directTicketAdd(n, tag) {
+    try { if (global.KPTicketLedger && global.KPTicketLedger.add) { var rL = global.KPTicketLedger.add(n, { kind: 'gain', source: tag || TAG_TICKET }); if (rL && rL.ok) return ticketTotal(); } } catch (eL) {}
     var tk = tkLoad();
-    tk.count = num(tk.count) + n;
-    jset(K_TK, tk);
     var si = sharedInfo();
-    if (si.raw && typeof si.raw === 'object') {
-      var o = {}; for (var k in si.raw) if (Object.prototype.hasOwnProperty.call(si.raw, k)) o[k] = si.raw[k];
-      o.remaining = si.remaining + n; o.at = Date.now();
+    /* 단일 원장과 같은 규칙: 두 미러가 다르면 remaining 이 진실(구버그로 count 가 크면 count 를 낮춘다) */
+    var base = (si.raw !== null && si.valid) ? si.remaining : (jget(K_TK) ? num(tk.count) : 0);
+    var next = base + n;
+    tk.count = next;
+    jset(K_TK, tk);
+    if ((si.raw !== null && si.valid) || next > 0) {
+      var o = (si.raw && typeof si.raw === 'object') ? si.raw : {};
+      o.remaining = next; o.at = Date.now(); if (!o.granted) o.granted = true;
       jset(K_SHARED, o);
-    } else {
-      jset(K_SHARED, { remaining: si.remaining + n, at: Date.now() });
     }
     return ticketTotal();
   }
@@ -148,7 +151,7 @@
         return ticketTotal();
       }
     } catch (e2) {}
-    return directTicketAdd(n);
+    return directTicketAdd(n, tag);
   }
 
   /* ---------------- 게임머니(냥) ---------------- */
@@ -163,9 +166,11 @@
   function directNyangAdd(units) {
     var o = jget(K_NYANG);
     if (!o || typeof o !== 'object' || typeof o.bal !== 'number' || !isFinite(o.bal)) return null;
+    var before = Math.max(0, Math.round(o.bal));
     o.bal = Math.max(0, Math.round(o.bal + units));
     o.init = true; o.at = Date.now(); o.v = 2;
     jset(K_NYANG, o);
+    try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: before, after: o.bal, delta: o.bal - before, source: 'pet' } })); } catch (e0) {}
     return o.bal;
   }
   /* nyang: 냥 단위 금액 (예: 500000 = 50만 냥). 반환: { ok, via, units, bal } */

@@ -491,6 +491,7 @@
       try { localStorage.setItem(K_SHARED, JSON.stringify({ remaining: sharedRemaining() + n, at: Date.now() })); } catch (e) {}
     }
     function total() {
+      try { if (window.KPTicketLedger && typeof window.KPTicketLedger.total === 'function') return Math.max(0, Math.round(Number(window.KPTicketLedger.total()) || 0)); } catch (eL) {}
       try { if (window.KTlLoop && typeof window.KTlLoop.total === 'function') return window.KTlLoop.total(); } catch (eT) {}
       return Math.max(load().count || 0, sharedRemaining());
     }
@@ -558,7 +559,7 @@
     /* 단계 첫 클리어 보상 — 1회 한정 +1장, 하루 최대 2장 */
     function checkStage(gameId, stageIdx) {
       if (APP_MODE) return null;   /* 앱 모드: 책 열람권 보상·배너 없음 */
-      if (isVip()) return null;    /* VIP: 열람권 적립 없음 */
+      /* 2026-12-24 #71118 — 구독자(VIP)도 획득 경로는 유지(조용히 적립). 연출은 parade 가 VIP 를 스킵한다. */
       var meta = KP.stageMeta(gameId); if (!meta || !meta.stages) return null;
       var st = meta.stages[stageIdx]; if (!st) return null;
       var o = load(), arr = clearedArr(o, gameId);
@@ -570,14 +571,16 @@
       if (used < DAILY_CAP) {
         reward = STAGE_REWARD;
         o.daily = { d: todayKey(), n: used + 1 };
-        o.count = (o.count || 0) + reward;
         o.granted[key] = { t: Date.now(), r: reward, type: 'stage' };
-        addShared(reward);
       } else {
         capped = true;
         o.granted[key] = { t: Date.now(), r: 0, type: 'stage' };
       }
       save(o);
+      if (reward > 0) {
+        if (window.KPTicketLedger && KPTicketLedger.add) { try { KPTicketLedger.add(reward, { source: 'game_stage', kind: 'gain' }); } catch (eL) {} }
+        else { var o2 = load(); o2.count = (o2.count || 0) + reward; save(o2); addShared(reward); }
+      }
       refreshStageChips(gameId);
       if (reward > 0) {
         refreshHeader(true);
@@ -624,14 +627,14 @@
     }
     /* 이메일 등록(+1장) — 통합 회원 DB(korenart.kr Worker)와 같은 토큰·같은 열람권함 사용 */
     function grantEmailSignup(email) {
-      if (APP_MODE || isVip()) return null;
+      if (APP_MODE) return null;   /* 2026-12-24 #71118 구독자도 획득 경로 유지 */
       var em = String(email || '').trim().toLowerCase();
       var o = load(), key = 'email:' + (em || 'anon');
       if (o.granted[key]) return null;
       o.granted[key] = { t: Date.now(), r: 1, type: 'email' };
-      o.count = (o.count || 0) + 1;
       save(o);
-      addShared(1);
+      if (window.KPTicketLedger && KPTicketLedger.add) { try { KPTicketLedger.add(1, { source: 'email_signup', kind: 'gain' }); } catch (eL) {} }
+      else { var oE = load(); oE.count = (oE.count || 0) + 1; save(oE); addShared(1); }
       refreshHeader(true);
       try { if (window.KTlLoop && window.KTlLoop.parade) window.KTlLoop.parade(1, 'email'); } catch (eP) {}
       try {
@@ -661,17 +664,30 @@
     }
     /* 난이도 그룹 머리칩은 더 이상 '열람권 3장' 같은 옛 보상을 쓰지 않는다 — 단계별 칩(stageChipEl)만 사용 */
     function groupChip(gameId, g) { return null; }
-    function add(n, tag) {
+    function add(n, tag, opts) {
       n = Math.round(Number(n) || 0); if (n <= 0) return total();
       if (isVip()) return total();
-      var o = load(); o.count = (o.count || 0) + n; save(o); addShared(n); refreshHeader(true);
-      try { if (window.KTlLoop && window.KTlLoop.parade) window.KTlLoop.parade(n, tag || 'ticket'); } catch (eP) {}
+      var oL = (opts && typeof opts === 'object') ? opts : {};
+      var okL = false;
+      try { if (window.KPTicketLedger && KPTicketLedger.add) { var reqA = { source: tag || 'game', kind: oL.kind || 'gain', silent: !!oL.silent || isVip() }; var rL = KPTicketLedger.add(n, reqA); okL = !!(rL && rL.ok); } } catch (eL) {}
+      if (!okL) { var o = load(); o.count = (o.count || 0) + n; save(o); addShared(n); }
+      refreshHeader(true);
+      if (!(oL.silent)) { try { if (window.KTlLoop && window.KTlLoop.parade) window.KTlLoop.parade(n, tag || 'ticket'); } catch (eP) {} }
       try { if (KP.track) KP.track('ticket_grant', { source: tag || 'game', reward: n, total: total() }); } catch (e) {}
       return total();
     }
-    function spend(n) {
+    function spend(n, opts) {
       n = Math.round(Number(n) || 0); if (n <= 0) return true;
       if (isVip()) return true;
+      try {
+        if (window.KPTicketLedger && KPTicketLedger.spend) {
+          var reqS = { kind: 'spend', source: 'play' };
+          if (opts && typeof opts === 'object') { for (var kS in opts) if (Object.prototype.hasOwnProperty.call(opts, kS)) reqS[kS] = opts[kS]; }
+          var rS = KPTicketLedger.spend(n, reqS);
+          refreshHeader(true);
+          return !!(rS && rS.ok);
+        }
+      } catch (eL) {}
       var o = load(), cur = Math.max(0, o.count || 0), sh = sharedRemaining();
       if (Math.max(cur, sh) < n) return false;
       o.count = Math.max(0, cur - n); save(o);
