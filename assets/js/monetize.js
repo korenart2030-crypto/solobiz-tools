@@ -78,16 +78,7 @@
       var unit=box.querySelector('.kpi-unit');
       if(unit&&unit.__cancelAd)unit.__cancelAd();
       var panel=elem('div','kpi-house'),copy=elem('div','kpi-copy'),link=elem('a','kpi-link',t[4]);
-
-
-
-
-
-
-
-
-
-
+      link.href='/play/fortune/'+lang+'/consult/';
       if(bookGuide==='fortune'){
         var fortune={
           ko:['사주·운세','오늘의 운세와 사주 풀이를 살펴보세요.','사주·운세 보기'],

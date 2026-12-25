@@ -78,25 +78,7 @@
       var unit=box.querySelector('.kpi-unit');
       if(unit&&unit.__cancelAd)unit.__cancelAd();
       var panel=elem('div','kpi-house'),copy=elem('div','kpi-copy'),link=elem('a','kpi-link',t[4]);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+      link.href='/play/fortune/'+lang+'/consult/';
       copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',t[2]),elem('span','kpi-text',t[[3,5,6][n%3]]));
       panel.append(copy,link);
       box.dataset.kpMode='ai'; box.setAttribute('aria-label',t[2]); box.replaceChildren(panel);
