@@ -611,7 +611,7 @@
       ]);
     }
     function nyangExchBtn(gameId) {
-      return KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(gameId || ''); } }, KP.t('nyangExchangeShort'));
+      return KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchangeTitle'), onclick: function () { KP.nyang.openExchange(gameId || ''); } }, KP.t('nyangExchangeShort'));
     }
     function leaveAfterToggleBtn() {
       return KP.h('button', { class: 'btn btn--sm roombar__toggle' + (leaveAfter ? ' is-armed' : ''), type: 'button', 'data-leave-after': leaveAfter ? '1' : '0',
@@ -837,7 +837,7 @@
         KP.h('span', { class: 'roombar__label', text: '🤝 ' + KP.t('duelSeat', { me: KP.t('duelYou'), rival: KP.t('duelRival') }) }),
         KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
         KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }),
-        KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort')),
+        KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchangeTitle'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort')),
         KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(); } }, KP.t('duelHome'))
       ]);
       return cb;

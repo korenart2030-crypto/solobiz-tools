@@ -565,7 +565,7 @@
       box.appendChild(balEl);
       var tkLine = KP.h('div', { class: 'roommodal__tk', 'data-nyang-exchange-tk': '1', text: KP.t('nyangTicketCount', { n: tks }) });
       box.appendChild(tkLine);
-      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('nyangExchangeNote') }));
+
       /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA (티켓 0장이면 funnelCard 안에 포함 · tks>=1 일 때만 단독) */
       try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircC = KPInstallReward.cta('game'); if (ircC) box.appendChild(ircC); } } catch (eIRC) {}
       var row = KP.h('div', { class: 'roommodal__btns' });
@@ -635,11 +635,21 @@
       }
       box.appendChild(row);
       /* ---------- 2026-12-24 #67473 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
-      function sellBtnText() { return KP.t('nyangSell', { n: fmt(SELL_UNITS) }) + ' · ' + KP.t('nyangSellLeft', { n: sellLeftToday(), c: SELL_DAILY_CAP }); }
-      var sellNoteEl = KP.h('p', { class: 'roommodal__sub', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', { n: fmt(SELL_UNITS), u: fmt(PASS_UNITS), c: SELL_DAILY_CAP }) });
+      var availability = nyToken() ? '…' : KP.t('nyangGuestLimit');
+      function sellBtnText() { return KP.t('nyangSell') + '\n' + availability; }
+      function updateLimit(result) {
+        var known = result && result.ok && Number.isInteger(result.sell_daily_used);
+        if (known) syncSellCount(result);
+        availability = !nyToken() ? KP.t('nyangGuestLimit') : isVip() ? KP.t('nyangSellVip') :
+          known ? KP.t('nyangSellLeft',{n:sellLeftToday(),c:SELL_DAILY_CAP}) : KP.t('nyangUnknownLimit');
+        sellBtn.textContent = sellBtnText();
+        sellBtn.dataset.sellLeft = known ? String(sellLeftToday()) : '';
+        sellBtn.disabled = !!nyToken() && (!known || isVip() || !sellLeftToday());
+      }
+
       var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: async function () {
         if (sellBtn.getAttribute('data-kp-busy') === '1') return;
-        try { sellBtn.setAttribute('data-kp-busy', '1'); sellBtn.disabled = true; setTimeout(function () { try { sellBtn.removeAttribute('data-kp-busy'); sellBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
+        sellBtn.setAttribute('data-kp-busy','1'); sellBtn.disabled=true; try {
         if (await exchangeToTicket()) {
           var n3 = tickets();
           if (!(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_ticket'))) KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
@@ -650,7 +660,7 @@
           exBtn.setAttribute('data-has-ticket', n3 >= 1 ? '1' : '0');
           sellBtn.className = 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost');
           sellBtn.setAttribute('data-sell-left', String(sellLeftToday()));
-          sellBtn.textContent = sellBtnText();
+
           refreshRet(); refresh();
         } else {
           var why = isVip() ? 'nyangSellVip' : (sellLeftToday() <= 0 ? 'nyangSellLimit' : 'nyangSellShort');
@@ -658,9 +668,36 @@
           msgEl.textContent = '⚠️ ' + KP.t(why, { n: fmt(SELL_UNITS), c: SELL_DAILY_CAP });
           msgEl.className = 'roommodal__msg roommodal__err is-on';
         }
+        } finally {
+          sellBtn.removeAttribute('data-kp-busy');
+          if (sellState && sellState.token===nyToken() && sellState.day===todayStr()) updateLimit({ok:true,sell_daily_used:sellState.count});
+          else readLimit();
+        }
       } }, sellBtnText());
-      box.appendChild(sellNoteEl);
-      box.appendChild(sellBtn);
+      function readLimit(){
+        var seq = ++nySeq;
+        sellBtn.disabled = !!nyToken();
+        nyFetch('/nyang/status','GET').then(function(j){
+          if (!box.isConnected || sellBtn.hasAttribute('data-kp-busy')) return;
+          if(seq < nyAck && sellState && sellState.token===nyToken() && sellState.day===todayStr()) j={ok:true,sell_daily_used:sellState.count};
+          updateLimit(j);
+        });
+      }
+      box.style.background='#fff';
+      box.style.color='#152943';
+      box.setAttribute('aria-label',KP.t('nyangExchangeTitle'));
+      [exBtn,sellBtn].forEach(function(button,i){
+        button.style.cssText='display:block;width:100%;height:auto;min-height:54px;margin:10px 0;padding:12px 8px;white-space:pre-line;line-height:1.55;font-size:16px;font-weight:700;box-sizing:border-box;border:1px solid #24529a;border-radius:12px;box-shadow:none;'+(i?'background:#eff5ff;color:#123978':'background:#143c85;color:white');
+        button.style.setProperty('-webkit-text-fill-color','currentColor','important');
+        ['display','height','white-space','line-height','padding','background','color','border','font-size'].forEach(function(key){
+          button.style.setProperty(key,button.style.getPropertyValue(key),'important');
+        });
+      });
+      sellBtn.setAttribute('aria-live','polite');
+      sellBtn.dataset.sellLeft='';
+      tkLine.after(exBtn,sellBtn,msgEl);
+      readLimit();
+
       /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
       try { box.appendChild(funnelCard()); } catch (eF) {}
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeExchange }, KP.t('bigClose')));
