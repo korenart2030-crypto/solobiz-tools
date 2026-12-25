@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "zh-TW",
  "dateLocale": "zh-TW",
  "sttLang": "zh-TW",
- "metaTitle": "AI 精密人生諮詢 — 八字・塔羅・流年・生活煩惱綜合分析（NT$89・共 7 次）| KORENART PRESS",
- "metaDesc": "以八字・塔羅・流年與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。NT$89 可問 7 次，付款後 72 小時內隨時接著問，並可用無廣告的 A4 列印／PDF 永久保存。",
+ "metaTitle": "AI 精密人生諮詢 — 八字・塔羅・流年・生活煩惱綜合分析（NT$80・共 7 次）| KORENART PRESS",
+ "metaDesc": "以八字・塔羅・流年與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。NT$80 可問 7 次，付款後 72 小時內隨時接著問，並可用無廣告的 A4 列印／PDF 永久保存。",
  "brand": "KORENART PRESS",
  "back": "← 回到八字命盤",
  "badge": "推薦",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "價格",
-   "NT$89"
+   "NT$80"
   ],
   [
    "提問次數",
@@ -36,9 +36,9 @@ window.CONSULT_I18N = {
    "諮詢紀錄 A4 列印・PDF 永久保存（廣告・聯盟 0%）"
   ]
  ],
- "compareLabel": "與當地電話諮詢相比",
- "compareValue": "一般真人電話諮詢（30 分鐘）約 NT$750–800 → NT$89（省下約 88%）",
- "compareNote": "依當地公開平均價參考（依業者、老師、時間而異）",
+ "compareLabel": "單次付款",
+ "compareValue": "NT$80，一次諮詢共可提問 7 次",
+ "compareNote": "透過 Pocketsflow 付款後，您可在 72 小時內接續提問。",
  "cheapLine": "比真人諮詢便宜太多了！",
  "phoneLine": "",
  "strengths": [
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "不受時間壓迫、不因情緒起伏而動搖",
   "A4／PDF 終身保存紀錄"
  ],
- "ctaStart": "開始諮詢 — NT$89",
+ "ctaStart": "開始諮詢 — NT$80",
  "ctaResume": "繼續諮詢",
  "libraryTitle": "📚 我的諮詢收藏",
  "librarySub": "用 Email 登入後 — 已收到的諮詢（文字・圖表・語音）在手機或電腦都能永久重看",
@@ -64,13 +64,13 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ 已存到 Email 收藏",
  "loginDone": "已連結到你的 Email 收藏！",
  "checkoutTitle": "開始 AI 精密人生諮詢",
- "checkoutPriceLine": "NT$89 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時",
- "goPay": "付款並開始諮詢",
- "payPending": "付款連結正在準備中，很快就會在這裡開啟。",
+ "checkoutPriceLine": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時",
+ "goPay": "前往 Pocketsflow 支付 NT$80",
+ "checkoutFailed": "無法開啟付款頁面，請再試一次。",
  "orderLabel": "已經付款了嗎？— 訂單編號",
- "orderPh": "請輸入付款畫面上的訂單編號",
+ "orderPh": "Pocketsflow 訂單編號",
  "orderBtn": "用訂單編號開始諮詢",
- "orderHint": "只有確認付款的訂單編號才能使用，一筆訂單限諮詢一次。",
+ "orderHint": "每筆已確認付款的訂單可啟用一次諮詢，共可提問 7 次。若未自動開啟，請輸入收據上的訂單編號。",
  "close": "關閉",
  "remainingTpl": "剩餘提問 {n} / {max} 次",
  "expiresTpl": "對話保留至 {date}",
@@ -129,9 +129,9 @@ window.CONSULT_I18N = {
   "general": "用 AI 精密人生諮詢看得更深"
  },
  "promoCta": "查看 AI 精密人生諮詢 →",
- "promoMore": "NT$89 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 永久保存（廣告 0%）",
+ "promoMore": "NT$80 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 永久保存（廣告 0%）",
  "hubTitle": "有煩惱時 — 八字・塔羅・流年・生活煩惱綜合分析的 AI 精密人生諮詢",
- "hubDesc": "NT$89 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時 · A4 列印／PDF 永久保存（廣告 0%）",
+ "hubDesc": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時 · A4 列印／PDF 永久保存（廣告 0%）",
  "hubCta": "查看 AI 精密人生諮詢 →",
  "trustLine": "這不是單憑直覺或模糊的運勢。以東方命理（自動校正夏令時間的八字・五行・大運）× 西方分析（星盤・星座・塔羅）交叉比對，並以大量解讀資料系統整理出性格與運勢走向。",
  "preTitle": "開始前確認 — 不扣提問次數",

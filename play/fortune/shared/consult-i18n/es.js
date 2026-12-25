@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "es",
  "dateLocale": "es-ES",
  "sttLang": "es-ES",
- "metaTitle": "Guía IA de Vida — Astrología, tarot, decisiones y futuro (2,99 € · 7 preguntas) | KORENART PRESS",
- "metaDesc": "Una Guía IA de Vida basada en fórmulas tradicionales de astrología, tarot y numerología, apoyada en un gran conjunto de datos. 2,99 € por 7 preguntas, 72 horas para continuar tras el pago y un registro A4/PDF sin anuncios para siempre.",
+ "metaTitle": "Guía IA de Vida — Astrología, tarot, decisiones y futuro (2,10 € · 7 preguntas) | KORENART PRESS",
+ "metaDesc": "Una Guía IA de Vida basada en fórmulas tradicionales de astrología, tarot y numerología, apoyada en un gran conjunto de datos. 2,10 € por 7 preguntas, 72 horas para continuar tras el pago y un registro A4/PDF sin anuncios para siempre.",
  "brand": "KORENART PRESS",
  "back": "← Volver a tu carta natal",
  "badge": "Recomendado",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "Precio",
-   "2,99 €"
+   "2,10 €"
   ],
   [
    "Preguntas",
@@ -36,9 +36,9 @@ window.CONSULT_I18N = {
    "impresión A4 · PDF guardado para siempre (0 % anuncios · 0 % enlaces de afiliado)"
   ]
  ],
- "compareLabel": "Comparado con una consulta telefónica local",
- "compareValue": "Consulta telefónica habitual (20 min): aprox. 18–24 € → 2,99 € (aprox. 83–87 % más barato)",
- "compareNote": "Referencia según precios medios públicos locales (varía según proveedor, profesional y duración)",
+ "compareLabel": "Pago único",
+ "compareValue": "2,10 € por una consulta de 7 preguntas",
+ "compareNote": "Puedes hacer tus preguntas durante las 72 horas posteriores al pago en Pocketsflow.",
  "cheapLine": "¡Mucho más barato que una consulta humana de verdad!",
  "phoneLine": "",
  "strengths": [
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "Profundidad constante, sin prisas ni altibajos de ánimo",
   "Registro A4/PDF guardado para siempre"
  ],
- "ctaStart": "Empezar la consulta — 2,99 €",
+ "ctaStart": "Empezar la consulta — 2,10 €",
  "ctaResume": "Continuar tu consulta",
  "libraryTitle": "📚 Mis consultas guardadas",
  "librarySub": "Al iniciar sesión con tu email — revisa tus consultas (texto · gráficos · audio) en móvil o PC, para siempre",
@@ -64,13 +64,13 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Guardado en tu biblioteca de email",
  "loginDone": "¡Vinculado a tu biblioteca de email!",
  "checkoutTitle": "Empezar la Guía IA de Vida",
- "checkoutPriceLine": "2,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas",
- "goPay": "Pagar y empezar la consulta",
- "payPending": "El enlace de pago se está preparando — se abrirá aquí en un momento.",
+ "checkoutPriceLine": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas",
+ "goPay": "Pagar 2,10 € en Pocketsflow",
+ "checkoutFailed": "No se pudo abrir la página de pago. Vuelve a intentarlo.",
  "orderLabel": "¿Ya pagaste? — Número de pedido",
- "orderPh": "Escribe el número de pedido de tu comprobante",
+ "orderPh": "Número de pedido de Pocketsflow",
  "orderBtn": "Empezar con este número de pedido",
- "orderHint": "Solo funciona un número de pedido verificado y pagado. Un pedido = una consulta.",
+ "orderHint": "Cada pago confirmado da acceso a una consulta de 7 preguntas. Si no se abre automáticamente, introduce el número de pedido que figura en tu recibo de Pocketsflow.",
  "close": "Cerrar",
  "remainingTpl": "Te quedan {n} de {max} preguntas",
  "expiresTpl": "Conversación abierta hasta el {date}",
@@ -129,9 +129,9 @@ window.CONSULT_I18N = {
   "general": "Profundiza con la Guía IA de Vida"
  },
  "promoCta": "Ver la Guía IA de Vida →",
- "promoMore": "2,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · A4/PDF para siempre (0 % anuncios)",
+ "promoMore": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · A4/PDF para siempre (0 % anuncios)",
  "hubTitle": "¿Algo te preocupa? — Guía IA de Vida: astrología, tarot, decisiones y futuro",
- "hubDesc": "2,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · impresión A4/PDF para siempre (0 % anuncios)",
+ "hubDesc": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · impresión A4/PDF para siempre (0 % anuncios)",
  "hubCta": "Ver la Guía IA de Vida →",
  "trustLine": "No es una corazonada vaga ni un horóscopo genérico. Se cruzan la astrología oriental (Cuatro Pilares con corrección del horario de verano, cinco elementos, grandes ciclos) × el análisis occidental (carta natal, signo, tarot) y se organizan con un amplio conjunto de datos de interpretación.",
  "preTitle": "Antes de empezar — 0 preguntas descontadas",

@@ -40,6 +40,18 @@
     try { return new URLSearchParams(location.search).get(name) || ''; } catch (e) { return ''; }
   }
 
+  var returnOrder = (function () {
+    var order = (query('order_id') || query('checkout_id') || query('merchant_uid')).trim();
+    if (order) {
+      try {
+        var clean = new URL(location.href);
+        ['order_id', 'checkout_id', 'merchant_uid'].forEach(function (key) { clean.searchParams.delete(key); });
+        history.replaceState(history.state, '', clean.pathname + clean.search + clean.hash);
+      } catch (_) {}
+    }
+    return order;
+  })();
+
   var state = {
     topic: (function () {
       var t = String(query('topic') || '').toLowerCase();
@@ -73,7 +85,7 @@
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); });
   }
   function apiPost(path, payload) {
-    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), referrerPolicy: 'no-referrer', redirect: 'error' })
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, j: j }; }); });
   }
   function errMsgFrom(res) {
@@ -193,7 +205,7 @@
       '</section>' +
       '<p class="c-modal__or">' + esc(D.payOr) + '</p>' +
       '<button type="button" class="c-cta c-cta--block" id="cGoPay">' + esc(D.goPay) + '</button>' +
-      '<p class="c-pending" id="cPayPending" hidden>' + esc(D.payPending) + '</p>' +
+      '<p class="c-pending" id="cPayPending" role="alert" hidden></p>' +
       '<hr class="c-modal__hr">' +
       /* 비회원(접이식 보조) — 비회원으로 결제하신 경우에만 주문 번호 입력 */
       '<details class="c-guest" id="cGuestDetails" data-w156="guest-order">' +
@@ -233,7 +245,7 @@
     fetchPending();
     petSayAutoHint();
   }
-  function closeModal() { var m = $('#cCheckoutModal'); if (m) m.hidden = true; }
+  function closeModal() { stopPayment(); var m = $('#cCheckoutModal'); if (m) m.hidden = true; }
 
   function petSayAutoHint() {
     try {
@@ -279,7 +291,7 @@
   }
   function onAutoOpenClick() {
     if (!memberToken()) { openLogin(); return; }
-    if (state.autoBusy) return;
+    if (state.autoBusy || payment) return;
     state.autoBusy = true; showAutoErr('');
     var btn = $('#cAutoOpen'); if (btn) btn.disabled = true;
     apiPost('/api/consult/session', { token: memberToken(), lang: LANG, topic: state.topic }).then(function (res) {
@@ -290,13 +302,69 @@
     }).catch(function () { state.autoBusy = false; if (btn) btn.disabled = false; showAutoErr(D.errGeneric); });
   }
   function onGoPay() {
-    var url = (CFG.checkout && CFG.checkout[LANG]) || '';
-    var pend = $('#cPayPending');
-    if (url) { location.href = url; return; }
-    if (pend) pend.hidden = false;
+    var btn = $('#cGoPay'), err = $('#cPayPending');
+    if (!btn || btn.disabled || payment) return;
+    err.hidden = true;
+    function failed() {
+      err.textContent = D.checkoutFailed || D.errGeneric;
+      err.hidden = false;
+      err.scrollIntoView({block: 'nearest', behavior: 'instant'});
+    }
+    if (LANG === 'ko') {
+      var local = CFG.checkout && CFG.checkout.ko;
+      if (local) location.assign(local);
+      else failed();
+      return;
+    }
+    if (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1) {
+      failed();
+      return;
+    }
+    var request = { controller: new AbortController() };
+    payment = request;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    request.timer = setTimeout(function () {
+      if (payment !== request) return;
+      stopPayment();
+      failed();
+    }, 15000);
+    fetch(API + '/api/checkout/pocketsflow', {
+      method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({lang: LANG}),
+      signal: request.controller.signal
+    }).then(function (response) {
+      if (!response.ok) throw new Error();
+      return response.json();
+    }).then(function (payload) {
+      if (payment !== request) return;
+      if (!payload || payload.ok !== true || typeof payload.url !== 'string' ||
+          !/^https:\/\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*pocketsflow\.com(?:\/|$)/i.test(payload.url)) throw new Error();
+      var target = new URL(payload.url);
+      if (target.protocol !== 'https:' || target.username || target.password || target.port ||
+          !(target.hostname === 'pocketsflow.com' || target.hostname.endsWith('.pocketsflow.com'))) throw new Error();
+      clearTimeout(request.timer);
+      location.assign(target.href);
+    }).catch(function () {
+      if (payment !== request) return;
+      stopPayment();
+      failed();
+    });
   }
+  var payment = null;
+  function stopPayment() {
+    if (!payment) return;
+    var active = payment;
+    payment = null;
+    clearTimeout(active.timer);
+    active.controller.abort();
+    var btn = $('#cGoPay');
+    if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+  }
+  g.addEventListener('pagehide', stopPayment);
   function showOrderErr(msg) { var e = $('#cOrderErr'); if (!e) return; e.hidden = !msg; e.textContent = msg || ''; }
   function onOrderSubmit() {
+    if ($('#cOrderBtn').disabled || payment) return;
     var inp = $('#cOrderId');
     var oid = inp ? String(inp.value || '').trim() : '';
     if (!oid) { showOrderErr(errMsgFrom({ j: { error: { code: 'CONSULT_ORDER_REQUIRED' } } })); return; }
@@ -304,14 +372,28 @@
     redeemOrder(oid);
   }
   function redeemOrder(orderId) {
-    var btn = $('#cOrderBtn'); if (btn) btn.disabled = true;
+    var btn = $('#cOrderBtn'), pay = $('#cGoPay'), auto = $('#cAutoOpen');
+    if (btn.disabled) return;
+    function busy(flag) {
+      btn.disabled = pay.disabled = auto.disabled = flag;
+      $('#cGuestDetails').setAttribute('aria-busy', String(flag));
+    }
+    function failed(msg) {
+      showOrderErr(msg);
+      requestAnimationFrame(function () {
+        if (!$('#cCheckoutModal').hidden) $('#cOrderErr').scrollIntoView({block: 'nearest', behavior: 'instant'});
+      });
+    }
+    busy(true);
     apiPost('/api/consult/session', { lang: LANG, topic: state.topic, order_id: orderId }).then(function (res) {
-      if (btn) btn.disabled = false;
-      if (res.status !== 200 || !res.j || !res.j.ok) { showOrderErr(errMsgFrom(res)); return; }
+      busy(false);
+      if (res.status !== 200 || !res.j || !res.j.ok) { failed(errMsgFrom(res)); return; }
+      if (!res.j.session_id || !res.j.access_token) { failed(D.errGeneric); return; }
+      $('#cOrderId').value = '';
       saveSession(res.j);
       closeModal();
       enterChat(res.j, []);
-    }).catch(function () { if (btn) btn.disabled = false; showOrderErr(D.errGeneric); });
+    }).catch(function () { busy(false); failed(D.errGeneric); });
   }
   function onStartClick() {
     if (state.session) { enterChat(state.session, state.messages); return; }
@@ -1090,9 +1172,15 @@
     loadLibrary();
     loadSubCredits();
     watchLogin();
-    var oid = query('order_id') || query('checkout_id') || query('merchant_uid') || '';
-    if (oid || query('paid') === '1') { setTimeout(function () { petSayAutoHint(); if (memberToken()) fetchPending(); }, 700); }
-    if (oid) { redeemOrder(oid); return; }
+    if (returnOrder) {
+      openModal();
+      $('#cGuestDetails').open = true;
+      $('#cOrderId').value = returnOrder;
+      returnOrder = '';
+      onOrderSubmit();
+      return;
+    }
+    if (query('paid') === '1') { setTimeout(function () { petSayAutoHint(); if (memberToken()) fetchPending(); }, 700); }
     if (jget(K_SESSION)) { restoreSession(); }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);

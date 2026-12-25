@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "fr",
  "dateLocale": "fr-FR",
  "sttLang": "fr-FR",
- "metaTitle": "Conseil IA Vie & Avenir — Astrologie, tarot, projets et réflexions (2,99 € · 7 questions) | KORENART PRESS",
- "metaDesc": "Un Conseil IA Vie & Avenir fondé sur les formules traditionnelles d’astrologie, de tarot et de numérologie et sur de vastes données. 2,99 € pour 7 questions, 72 heures pour continuer après paiement, et un dossier A4/PDF sans publicité conservé à vie.",
+ "metaTitle": "Conseil IA Vie & Avenir — Astrologie, tarot, projets et réflexions (2,10 € · 7 questions) | KORENART PRESS",
+ "metaDesc": "Un Conseil IA Vie & Avenir fondé sur les formules traditionnelles d’astrologie, de tarot et de numérologie et sur de vastes données. 2,10 € pour 7 questions, 72 heures pour continuer après paiement, et un dossier A4/PDF sans publicité conservé à vie.",
  "brand": "KORENART PRESS",
  "back": "← Retour à votre thème natal",
  "badge": "Recommandé",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "Prix",
-   "2,99 €"
+   "2,10 €"
   ],
   [
    "Questions",
@@ -36,9 +36,9 @@ window.CONSULT_I18N = {
    "impression A4 · PDF conservé à vie (0 % pub · 0 % liens d’affiliation)"
   ]
  ],
- "compareLabel": "Par rapport à une consultation téléphonique locale",
- "compareValue": "Consultation téléphonique habituelle (20 min) : env. 50–59 € → 2,99 € (env. 94 % moins cher)",
- "compareNote": "Référence basée sur les prix moyens publics locaux (variable selon le prestataire, la personne et la durée)",
+ "compareLabel": "Paiement unique",
+ "compareValue": "2,10 € pour une consultation de 7 questions",
+ "compareNote": "Vous avez 72 heures après le paiement sur Pocketsflow pour poser vos questions.",
  "cheapLine": "Bien moins cher qu’une vraie consultation humaine !",
  "phoneLine": "",
  "strengths": [
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "Une profondeur constante, sans pression du temps ni sautes d’humeur",
   "Un dossier A4/PDF conservé à vie"
  ],
- "ctaStart": "Commencer la consultation — 2,99 €",
+ "ctaStart": "Commencer la consultation — 2,10 €",
  "ctaResume": "Poursuivre votre consultation",
  "libraryTitle": "📚 Ma bibliothèque de consultations",
  "librarySub": "Connecté par e-mail — retrouvez vos consultations (texte · graphiques · audio) sur téléphone et PC, à vie",
@@ -64,13 +64,13 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Enregistré dans votre bibliothèque e-mail",
  "loginDone": "Relié à votre bibliothèque e-mail !",
  "checkoutTitle": "Commencer le Conseil IA Vie & Avenir",
- "checkoutPriceLine": "2,99 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures",
- "goPay": "Payer et commencer",
- "payPending": "Le lien de paiement est en préparation — il s’ouvrira ici dans un instant.",
+ "checkoutPriceLine": "2,10 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures",
+ "goPay": "Payer 2,10 € sur Pocketsflow",
+ "checkoutFailed": "La page de paiement n’a pas pu s’ouvrir. Veuillez réessayer.",
  "orderLabel": "Déjà payé ? — Numéro de commande",
- "orderPh": "Saisissez le numéro de commande de votre reçu",
+ "orderPh": "Numéro de commande Pocketsflow",
  "orderBtn": "Commencer avec ce numéro",
- "orderHint": "Seul un numéro de commande vérifié et payé fonctionne. Une commande = une consultation.",
+ "orderHint": "Chaque paiement confirmé donne droit à une consultation de 7 questions. Si elle ne s’ouvre pas automatiquement, saisissez le numéro de commande figurant sur votre reçu Pocketsflow.",
  "close": "Fermer",
  "remainingTpl": "{n} question(s) sur {max} restante(s)",
  "expiresTpl": "Conversation ouverte jusqu’au {date}",
@@ -129,9 +129,9 @@ window.CONSULT_I18N = {
   "general": "Aller plus loin avec le Conseil IA Vie & Avenir"
  },
  "promoCta": "Voir le Conseil IA Vie & Avenir →",
- "promoMore": "2,99 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures · A4/PDF à vie (0 % pub)",
+ "promoMore": "2,10 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures · A4/PDF à vie (0 % pub)",
  "hubTitle": "Un souci en tête ? — Conseil IA Vie & Avenir : astrologie, tarot, projets et réflexions",
- "hubDesc": "2,99 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures · impression A4/PDF à vie (0 % pub)",
+ "hubDesc": "2,10 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures · impression A4/PDF à vie (0 % pub)",
  "hubCta": "Voir le Conseil IA Vie & Avenir →",
  "trustLine": "Ce n’est ni une intuition vague ni un horoscope général. L’astrologie orientale (Quatre Piliers avec correction de l’heure d’été, cinq éléments, grands cycles) × l’analyse occidentale (thème natal, signe, tarot) sont croisées et organisées méthodiquement à partir d’un vaste ensemble de données d’interprétation.",
  "preTitle": "Avant de commencer — 0 question décomptée",
