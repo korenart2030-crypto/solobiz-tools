@@ -54,7 +54,7 @@
     var big = null, leaveAfter = false, modal = null, allInEl = null;
     try { leaveAfter = ls(K_LEAVE) === '1'; } catch (e) {}
     function bigActive() { return !!big; }
-    function bigFor(id) { return !!big && big.gameId === id; }
+    function bigFor(id) { return !!big && !big.automatic && big.gameId === id; }
     function bigAllowed(id) { if (appMode()) return false; return !!(KP.games && KP.games[id]); /* 🔥 실전 큰판 — 모든 게임 공용 */ }
     function stakeCfg(id) { return STAKE[id] || { fixed: 150 }; }
     function fixedStake(id) { var c = stakeCfg(id); return c.fixed || (c.perPoint * 7); }
@@ -626,7 +626,7 @@
         if (!gameId) { host.hidden = true; return; }
         /* window.KP_NYANG_MODE = 'all' (B안): 일반 게임도 자동으로 실전 배팅(판돈 차감·승리 지급) 적용 */
         if (nyangMode() === 'all' && !big && !appMode() && KP.games[gameId]) {
-          big = { gameId: gameId, rounds: 0 };
+          big = { gameId: gameId, rounds: 0, automatic: true };
           var stAll = (KP.cur && KP.cur.id === gameId) ? KP.cur.stage : 0;
           if (KP.nyang.bal() < minStake(gameId, stAll)) {
             setTimeout(function () { if (big && big.gameId === gameId && KP.nyang.bal() < minStake(gameId, stAll)) openAllIn(gameId, stAll, 'all'); }, 250);
