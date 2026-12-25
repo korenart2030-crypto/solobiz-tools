@@ -1386,51 +1386,74 @@
 ;(function init(d){
 'use strict';
 if(!d.documentElement){d.addEventListener('DOMContentLoaded',function(){init(d);},{once:true});return;}
-var targets='[data-ksm="plan-monthly"] .ksm-plan__note,[data-ksm="plan-annual"] .ksm-plan__note,[data-ksm="plan-monthly"] .ksm-plan__feats>li,[data-ksm="plan-annual"] .ksm-plan__feats>li,.ksm-conv,.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.adfree__pill--sub,#adfree-sub>p,.kp-spot__list>li';
+var lang=(d.documentElement.lang||'ko').toLowerCase().split('-')[0];
+var catalog={
+ ko:['구독 혜택','구독 중','전 사이트 광고 제거','책·웹툰 무제한 웹 열람','전자책 매달 1권 소장(PDF·EPUB)','사주·타로 정밀 분석과 결과 보관','A4 인쇄·PDF 저장 무제한','AI 상담 매달 1세션(이월 불가)','매일 자정 최대 5,000만 냥 충전(보유 한도 5억 냥)','올인 즉시 300만 냥 충전','간식팩 별도 구매 시 10개 → 20개','연간 추가 혜택','소장용 전자책 1권 추가(연 13권)','AI 상담 3세션 추가(연 최대 15세션)','월간과 연간 혜택을 비교해 보세요.'],
+ en:['Plan benefits','Subscribed','No ads across the site','Unlimited online reading of books and webtoons','Keep one e-book each month (PDF or EPUB)','In-depth fortune and tarot readings with saved results','Unlimited A4 prints and PDF exports','One AI session a month, no rollover','Up to 50 million coins at midnight (500 million balance cap)','3 million coins when you run out','Korean store only: separately purchased treat packs double from 10 to 20','Annual extras','One extra e-book (13 a year)','Three extra AI sessions (up to 15 a year)','Compare monthly and annual plans.'],
+ ja:['購読特典','購読中','全ページ広告なし','電子書籍・ウェブトゥーンが読み放題','毎月電子書籍1冊を保存（PDF・EPUB）','四柱推命・タロットの詳しい鑑定と結果の保存','A4印刷・PDF保存は回数制限なし','AI相談は毎月1セッション（繰り越し不可）','毎日午前0時に最大5,000万両を補充（所持上限5億両）','残高がゼロになるとすぐに300万両を補充','韓国ストア限定・別売りのおやつが10個から20個に倍増','年間プランの追加特典','電子書籍をさらに1冊（年間13冊）','AI相談をさらに3回分（年間最大15回分）','月間プランと年間プランを比較できます。'],
+ zh:['訂閱權益','已訂閱','全站免廣告','電子書、網漫線上無限閱讀','每月可收藏 1 本電子書（PDF、EPUB）','八字、塔羅深度解析與結果保存','不限次數列印 A4 或儲存 PDF','每月 1 次 AI 諮詢，當月有效','每日午夜最多補充 5,000 萬金幣（持有上限 5 億）','餘額歸零時立即補充 300 萬金幣','限韓國商店：另購零食包由 10 份加倍為 20 份','年繳加碼','多收藏 1 本電子書（全年 13 本）','加贈 3 次 AI 諮詢（全年最多 15 次）','比較月繳與年繳方案。'],
+ de:['Abo-Vorteile','Abo aktiv','Auf der gesamten Website werbefrei','Bücher und Webtoons unbegrenzt online lesen','Jeden Monat ein E-Book behalten (PDF oder EPUB)','Ausführliche Horoskope und Tarotdeutungen mit Speicherfunktion','Unbegrenzt auf A4 drucken und als PDF speichern','Eine KI-Beratung pro Monat, nicht übertragbar auf den Folgemonat','Um Mitternacht bis zu 50 Mio. Münzen (Höchststand 500 Mio.)','Bei leerem Konto sofort 3 Mio. Münzen','Nur im koreanischen Shop: 20 statt 10 Leckerlis pro separat gekauftem Paket','Zusätzlich im Jahresabo','Ein weiteres E-Book (13 im Jahr)','Drei weitere KI-Beratungen (bis zu 15 im Jahr)','Monats- und Jahresabo im Vergleich.'],
+ fr:['Avantages de l’abonnement','Abonnement actif','Aucune publicité sur le site','Livres et webtoons en lecture illimitée en ligne','Un livre numérique à conserver chaque mois (PDF ou EPUB)','Horoscopes et tirages de tarot détaillés avec sauvegarde','Impressions A4 et exports PDF illimités','Une consultation IA par mois, sans report','Jusqu’à 50 millions de pièces à minuit (solde plafonné à 500 millions)','3 millions de pièces dès que le solde est nul','Boutique coréenne uniquement : 20 friandises au lieu de 10 par lot acheté séparément','Bonus de la formule annuelle','Un livre de plus (13 par an)','Trois consultations IA de plus (jusqu’à 15 par an)','Comparez les formules mensuelle et annuelle.'],
+ es:['Ventajas de la suscripción','Suscripción activa','Sin anuncios en todo el sitio','Lectura ilimitada de libros y webcómics en línea','Un libro digital al mes para conservar (PDF o EPUB)','Horóscopos y lecturas de tarot detallados con resultados guardados','Impresiones en A4 y descargas en PDF ilimitadas','Una consulta con IA al mes, no acumulable','Hasta 50 millones de monedas a medianoche (saldo máximo de 500 millones)','3 millones de monedas al quedarte sin saldo','Solo en la tienda coreana: 20 golosinas en vez de 10 por paquete comprado aparte','Extras del plan anual','Un libro más (13 al año)','Tres consultas adicionales con IA (hasta 15 al año)','Compara los planes mensual y anual.']
+};
+var t=catalog[lang]||catalog.en;
+var targets='.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.ksm-plan__feats,.kp-spot__list,[data-ksm="unsub-sub"],[data-ksm="plan-monthly"] .ksm-plan__note,.ksm-conv,.kps-upgrade';
 if(d.getElementById('kp-perks-style'))return;
 var css=d.createElement('style');
 css.id='kp-perks-style';
 css.textContent='body .ksm-plan .ksm-plan__feats>li[data-kp-perks]::before{display:none!important}body .ksm-plan .ksm-plan__feats>li[data-kp-perks]{display:block!important;padding-inline-start:0!important;list-style:none!important}body .kp-spot .kp-spot__list>li[data-kp-perks]{display:block!important;font-size:15px!important}body [data-kp-perks]{text-align:start!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.55!important}body .ksm-conv[data-kp-perks]{font-size:16px!important;font-weight:600!important}body .vipstrip.is-vip[data-kp-perks],body .adfree__pill--sub[data-kp-perks]{display:block!important}body [data-kp-perks]>.kp-perk{display:block!important;position:relative;text-wrap:pretty;padding-inline-start:1em;white-space:normal!important;line-height:inherit!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:.26em}body [data-kp-perks]>.kp-perk::before{content:"";position:absolute;inset-inline-start:.18em;top:.62em;width:.32em;height:.32em;border-radius:50%;background:currentColor}body [data-kp-perks]>.kp-perk-head{font-weight:850;padding-inline-start:0}body [data-kp-perks]>.kp-perk-head::before{display:none}';
 (d.head||d.documentElement).appendChild(css);
+css.textContent+='body ul[data-kp-perks] {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;padding-inline:0!important}body [data-kp-perks]>.kp-perk{list-style:none!important;font-size:clamp(14px,1.45vw,16px)!important;font-weight:550;line-height:1.43!important;margin:0!important;letter-spacing:normal;text-align:start;max-width:100%;box-sizing:border-box}body [data-kp-perks]>.kp-perk-head{font-weight:800!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:3px!important}body ul[data-kp-perks]>.kp-perk:not(.kp-perk-head):before{display:block!important;background:currentColor!important;content:""!important;width:5px!important;height:5px!important;left:3px!important;top:.6em!important}body .vipstrip:has([data-kp-perks]){flex-wrap:wrap;align-items:center;gap:8px}body .vipstrip__txt[data-kp-perks]{flex:1 1 260px;display:block;max-width:100%}body .vipstrip [data-vip-link]{margin-inline-start:auto}body .kp-benefit-info{margin:8px 0;color:#102a54;font-size:15px;background:#f4f7fc;border-radius:10px;padding:10px;text-align:start}body .kp-benefit-info summary{font-weight:800;cursor:pointer;padding:5px}body .kp-benefit-info[open] summary{margin-bottom:6px}body .adfree__pill--sub[data-kp-perks]{max-width:100%;height:auto;border-radius:12px}';
+targets+=',#adfree-sub>p,.adfree__pill--sub';
 function rows(el){
- if(el.childElementCount)return;
- var text=el.textContent.trim();
- if(!text)return;
- var parts=[],depth=0,from=0;
- text=text.replace(' with unlimited A4 print/PDF',' + Unlimited A4 print/PDF').replace(' mit A4-Druck/PDF unbegrenzt',' + A4-Druck/PDF unbegrenzt').replace(' avec impression A4/PDF illimitée',' + Impression A4/PDF illimitée').replace(' con impresión A4/PDF ilimitada',' + Impresión A4/PDF ilimitada').replace('있습니다. 매달 책','있습니다. · 매달 책').replace('소장할 수 있고 언제든 구독','소장할 수 있습니다. · 언제든 구독');
- for(var i=0;i<text.length;i++){
-  var c=text[i];
-  if(c==='('||c==='（')depth++;
-  if(c===')'||c==='）')depth=Math.max(0,depth-1);
-  if(depth||!(c==='＋'||((c==='·'||c==='+'||c==='—'||c==='–')&&/\s/.test(text[i+1]||'')&&/[\s）)]/.test(text[i-1]||''))))continue;
-  parts.push(text.slice(from,i).trim());from=i+1;
+ if(!el.isConnected)return;
+ var spot=el.matches('.kp-spot__list');
+ if(el.hasAttribute('data-kp-perks')&&el.firstElementChild&&el.firstElementChild.classList.contains('kp-perk'))return;
+ if(el.matches('.kps-upgrade')){
+   if(el.parentNode.querySelector('.kp-benefit-info'))return;
+   var info=d.createElement('details'),label=d.createElement('summary'),list=d.createElement('div');
+   info.className='kp-benefit-info';label.textContent=t[0];info.append(label,list);el.after(info);el=list;
  }
- if(!parts.length)return;
- parts.push(text.slice(from).trim());
+ var plan=el.closest('[data-ksm="plan-monthly"],[data-ksm="plan-annual"]');
+ if(el.matches('.ksm-plan__feats')&&!plan)return;
+ if(el.matches('.ksm-conv,[data-ksm="plan-monthly"] .ksm-plan__note')&&el.closest('.ksm-plan,.ksm-body')?.querySelector('.ksm-plan__feats')){el.hidden=true;el.style.display='none';return;}
+ if(el.matches('[data-ksm="unsub-sub"]')){if(el.textContent!==t[14])el.textContent=t[14];return;}
+ var group=el.matches('ul,ol');
+ if(!group&&el.childElementCount)return;
+ var month=plan&&plan.dataset.ksm==='plan-monthly'||el.matches('#adfree-sub>p')||spot&&el.closest('.kp-spot')?.querySelector('[data-kp-plan="monthly"][aria-selected="true"]');
+ var annual=plan&&plan.dataset.ksm==='plan-annual'||spot&&!month;
+ var text=el.textContent.trim().replace(/^(👑\s*)+/u,'');
+ var header=el.matches('.vipstrip__txt')?text.split(' — ')[0].trim():el.matches('.roommodal__vip,[data-vip-badge]')?t[1]:'';
+ if(el.matches('.roommodal__perks')&&!text.includes(' + ')&&!text.includes('＋'))return;
  var frag=d.createDocumentFragment();
- var head=el.matches('.kp-spot__list>li,.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.adfree__pill--sub')||/^(👑|📚|🔮|🤖|🎮|✨)/.test(parts[0]);
- parts.forEach(function(t,n){
-  if(!t)return;
-  var span=d.createElement('span');
-  span.className='kp-perk'+(n===0&&head?' kp-perk-head':'');
-  span.textContent=t;
-  frag.appendChild(span);
- });
- el.dataset.kpPerks='1';el.replaceChildren(frag);
+ function line(s,head){
+   var e=d.createElement(group?'li':'span');
+   e.className='kp-perk'+(head?' kp-perk-head':'');e.textContent=s;frag.appendChild(e);
+ }
+ if(header)line(header,true);
+ t.slice(2,11).forEach(function(s){line(s,false);});
+ if(!month){
+   line(t[11],true);
+   line(t[12],false);line(t[13],false);
+ }
+ el.dataset.kpPerks=month?'monthly':annual?'annual':'both';el.replaceChildren(frag);
 }
 function scan(root){
  if(root.matches&&root.matches(targets))rows(root);
- root.querySelectorAll(targets).forEach(rows);
+ if(root.childElementCount&&!root.matches?.('button,svg,span,img,canvas'))root.querySelectorAll(targets).forEach(rows);
 }
 scan(d);
 new MutationObserver(function(changes){
+ var pending=new Set();
  changes.forEach(function(m){
+  if(!m.addedNodes.length||!m.target.isConnected||m.target.hasAttribute&&m.target.hasAttribute('data-kp-perks')&&m.addedNodes[0].classList?.contains('kp-perk'))return;
+  if(m.target.classList&&m.target.classList.contains('kp-spot__list')){pending.add(m.target);return;}
   for(var i=0;i<m.addedNodes.length;i++){
    var node=m.addedNodes[i];
-   if(node.nodeType===1&&!node.classList.contains('kp-perk'))scan(node);
-   else if(node.nodeType===3&&m.target.matches&&m.target.matches(targets))rows(m.target);
+   if(node.nodeType===1&&!node.classList.contains('kp-perk')&&node.isConnected)pending.add(node);
+   else if(node.nodeType===3&&m.target.matches&&m.target.matches(targets))pending.add(m.target);
   }
  });
+ pending.forEach(scan);
 }).observe(d.documentElement,{childList:true,subtree:true});
 })(document);
-
