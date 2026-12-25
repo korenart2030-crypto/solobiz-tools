@@ -32,15 +32,31 @@
         })(r, c);
       }
       var trayBox = KP.h('div', { class: 'v6row', 'data-pn-tray': '1' });
-      var rotBtn = KP.v6.btn(KP.t('pn_rot'), 'btn--ghost', { 'data-pn-rot': '1' }, function () { oriIdx++; KP.v6.sfx('click'); paint(); });
-      var flipBtn = KP.v6.btn(KP.t('pn_flip'), 'btn--ghost', { 'data-pn-flip': '1' }, function () { oriIdx = oriIdx + 4; KP.v6.sfx('click'); paint(); });
+      var rotBtn = KP.v6.btn(KP.t('pn_rot'), 'btn--ghost', { 'data-pn-rot': '1' }, function () { if (over || !sel) return; oriIdx = oriIdx < 4 ? (oriIdx + 1) % 4 : 4 + (oriIdx + 3) % 4; KP.v6.sfx('click'); paint(); });
+      var flipBtn = KP.v6.btn(KP.t('pn_flip'), 'btn--ghost', { 'data-pn-flip': '1' }, function () { if (over || !sel) return; oriIdx = (oriIdx + 4) % 8; KP.v6.sfx('click'); paint(); });
       var holder = KP.h('div');
       root.appendChild(status); root.appendChild(chip); root.appendChild(msg); root.appendChild(grid); root.appendChild(trayBox);
       root.appendChild(KP.h('div', { class: 'v6row' }, [rotBtn, flipBtn, KP.v6.btn(KP.t('v6_hint'), 'btn--ghost', { 'data-kn-hint': '1' }, hint), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
 
-      function orientsOf(pid) { return D.orients[pid] || []; }
+      var orientations = {};
+      function orientsOf(pid) {
+        if (orientations[pid]) return orientations[pid];
+        var os = [D.orients[pid][0]];
+        function width(cells, axis) { return Math.max.apply(null, cells.map(function (p) { return p[axis]; })); }
+        function order(a, b) { return a[0] - b[0] || a[1] - b[1]; }
+        for (var i = 1; i < 4; i++) {
+          var prev = os[i - 1], bottom = width(prev, 0);
+          os.push(prev.map(function (p) { return [p[1], bottom - p[0]]; }).sort(order));
+        }
+        os.slice().forEach(function (ori) {
+          var right = width(ori, 1);
+          os.push(ori.map(function (p) { return [p[0], right - p[1]]; }).sort(order));
+        });
+        orientations[pid] = os;
+        return os;
+      }
       function curOri() { if (!sel) return null; var os = orientsOf(sel); return os[oriIdx % os.length]; }
       function mini(pid, k) {
         var os = orientsOf(pid), ori = os[k % os.length];
@@ -76,9 +92,12 @@
       }
       function place(r, c) {
         if (over) return;
+        var idx = r * w + c;
+        if (sel == null && board[idx]) {
+          takeBack(board[idx]); KP.v6.setMsg(msg, ''); KP.v6.sfx('click'); paint(); return;
+        }
         if (sel == null) { KP.v6.setMsg(msg, KP.t('v6_pick'), true); return; }
         var ori = curOri(); if (!ori) return;
-        var idx = r * w + c;
         if (board[idx]) { KP.v6.setMsg(msg, KP.t('pn_bad'), true); return; }
         // anchor: find orientation cell that can map to (r,c): try each
         var placed = null;
@@ -95,23 +114,32 @@
         placed.forEach(function (x) { board[x] = sel; });
         tray.splice(tray.indexOf(sel), 1);
         sel = null; oriIdx = 0; KP.v6.sfx('tile'); KP.v6.setMsg(msg, KP.t('v6_good')); paint();
-        if (!tray.length) {
-          over = true; status.textContent = KP.t('pn_win');
-          KP.v6.win(holder, ctx, { title: KP.t('pn_win'), subKey: 'pn_winSub', vars: { n: P.pieces.length }, speak: KP.t('pn_win') });
-        }
+        checkDone();
+      }
+      function takeBack(pid) {
+        if (!pid || tray.indexOf(pid) >= 0) return;
+        for (var i = 0; i < board.length; i++) if (board[i] === pid) board[i] = 0;
+        tray.push(pid);
+      }
+      function checkDone() {
+        if (over || tray.length || board.indexOf(0) >= 0) return;
+        if (!P.pieces.every(function (pid) {
+          return board.filter(function (x) { return x === pid; }).length === 5;
+        })) return;
+        over = true; paint(); status.textContent = KP.t('pn_win');
+        KP.v6.win(holder, ctx, { title: KP.t('pn_win'), subKey: 'pn_winSub', vars: { n: P.pieces.length }, speak: KP.t('pn_win') });
       }
       function hint() {
         if (over) return;
         for (var s = 0; s < P.sol.length; s++) {
           var sol = P.sol[s], pid = sol.id;
-          if (tray.indexOf(pid) < 0) continue;
-          for (var k = 0; k < sol.cells.length; k++) board[sol.cells[k][0] * w + sol.cells[k][1]] = pid;
+          var cellsToFill = sol.cells.map(function (p) { return p[0] * w + p[1]; });
+          if (cellsToFill.every(function (i) { return board[i] === pid; })) continue;
+          takeBack(pid);
+          cellsToFill.forEach(function (i) { takeBack(board[i]); });
+          cellsToFill.forEach(function (i) { board[i] = pid; });
           tray.splice(tray.indexOf(pid), 1); sel = null; oriIdx = 0;
-          KP.v6.sfx('gogo'); paint();
-          if (!tray.length) {
-            over = true; status.textContent = KP.t('pn_win');
-            KP.v6.win(holder, ctx, { title: KP.t('pn_win'), subKey: 'pn_winSub', vars: { n: P.pieces.length }, speak: KP.t('pn_win') });
-          }
+          KP.v6.setMsg(msg, ''); KP.v6.sfx('gogo'); paint(); checkDone();
           return;
         }
       }

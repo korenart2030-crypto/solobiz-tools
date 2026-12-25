@@ -72,12 +72,16 @@
         dealAnim = false;
         hitBtn.disabled = standBtn.disabled = phase !== 'player' || total(myCards) >= 21;
       }
+      function playerStatus(t) {
+        if (t > 21) return KP.t('bj_bust', { s: t });
+        return t === 21 ? KP.t('bj_me') + ' 21' : KP.t('bj_status', { s: t });
+      }
       function dealHand() {
         if (over) return;
         myCards = [draw(), draw()]; dealerCards = [draw(), draw()];
         phase = 'player'; dealAnim = true;
         KP.v6.setMsg(msg, '');
-        status.textContent = KP.t('bj_status', { s: total(myCards) });
+        status.textContent = playerStatus(total(myCards));
         paint();
         if (total(myCards) === 21) { vc('me', 'blackjack', '', { ms: 1350 }); later(function () { stand(); }, 450); }
       }
@@ -86,19 +90,19 @@
         if (KP.sfx) KP.sfx.play('chip');
         myCards.push(draw()); dealAnim = false; KP.v6.sfx('card');
         var t = total(myCards);
-        status.textContent = KP.t('bj_status', { s: t });
+        status.textContent = playerStatus(t);
         paint();
         if (t > 21) {
           phase = 'done';
-          KP.v6.setMsg(msg, KP.t('bj_bust', { s: t }), true);
+          paint(); KP.v6.setMsg(msg, KP.t('bj_dealer') + ' ' + total(dealerCards), true);
           vc('me', 'bust', ' ' + t, { ms: 1400 });
           later(function () { settle(false, 'bust'); }, 700);
-        } else if (t === 21) { vc('me', 'blackjack', '', { ms: 1200 }); later(function () { stand(); }, 400); }
+        } else if (t === 21) { later(function () { stand(); }, 400); }
       }
       function stand() {
         if (phase !== 'player' || over) return;
         if (KP.sfx) KP.sfx.play('chip');
-        phase = 'dealer'; dealAnim = false; paint();
+        phase = 'dealer'; dealAnim = false; status.textContent = KP.t('bj_me') + ' ' + total(myCards); paint();
         var lv = cfg.lv;
         // 딜러 AI: 단계가 낮으면 18/19에서 멈추는 실수를, 높으면 17에서 최적으로
         var standAt = lv <= 2 ? 19 : (lv <= 4 ? 18 : (lv <= 6 ? 17 : 17));

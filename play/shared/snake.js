@@ -96,15 +96,20 @@
         if (!over) status.textContent = KP.t('sn_status', { n: cfg.b, e: st.eaten, g: cfg.goal });
         KP.logic.snake.live = st;
       }
+      var queuedDir = null;
       function setDir(d) {
-        if (over) return;
-        st.nextDir = d;
+        if (over || queuedDir) return;
+        var prev = st.nextDir;
+        if (d === prev || (DIRS[d][0] === -DIRS[prev][0] && DIRS[d][1] === -DIRS[prev][1])) return;
+        if (prev !== st.dir) queuedDir = d;
+        else st.nextDir = d;
         KP.logic.snake.live = st;
       }
       function tick() {
         if (over || document.hidden) return;
         var prevEaten = st.eaten;
         step(st, cfg.goal);
+        if (queuedDir) { st.nextDir = queuedDir; queuedDir = null; }
         if (st.won) { win(); return; }
         if (st.dead) { lose(); return; }
         if (KP.sfx && st.eaten > prevEaten) KP.sfx.play('jump');
@@ -125,6 +130,10 @@
         holder.appendChild(ctx.loseStage({ title: title, sub: KP.t('sn_loseSub', { e: st.eaten, g: cfg.goal }) }));
       }
       function onKey(ev) {
+        if (over || ev.defaultPrevented || ev.isComposing || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+        var el = ev.target;
+        if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+        if (KP.anyModalOpen && KP.anyModalOpen()) return;
         if (!document.body.classList.contains('playing')) return;
         if (ev.key === 'ArrowUp') { ev.preventDefault(); setDir('up'); }
         else if (ev.key === 'ArrowDown') { ev.preventDefault(); setDir('down'); }

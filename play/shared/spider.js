@@ -126,6 +126,7 @@
             var c = pile[k];
             var isSel = sel && sel.col === col && k >= sel.idx;
             var el = cardEl(c, { 'data-sp-card': col + '-' + k, 'data-sp-col': String(col), 'data-sp-idx': String(k) }, isSel ? 'is-sel' : '');
+            if (!c.up) { el.disabled = true; el.tabIndex = -1; }
             if (k > 0) el.style.marginTop = '-72%';
             el.addEventListener('click', (function (cl, ix) { return function (ev) { ev.stopPropagation(); tapCard(cl, ix); }; })(col, k));
             colEl.appendChild(el);

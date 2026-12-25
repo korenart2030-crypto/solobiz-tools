@@ -53,21 +53,22 @@
       var grid = new Array(B.cells.length).fill(0), score = 0, moves = 0, over = false, won = false;
       function spawn(v) {
         var empty = []; for (var i = 0; i < grid.length; i++) if (!grid[i]) empty.push(i);
-        if (!empty.length) return;
+        if (!empty.length) return false;
         grid[empty[Math.floor(rnd() * empty.length)]] = v || (rnd() < 0.85 ? 2 : 4);
+        return true;
       }
       spawn(2); spawn(2);
       var status = KP.h('div', { class: 'statusbar v6status', 'data-h2-status': '1', text: KP.t('h2_prompt', { t: cfg.target }) });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-h2-chip': '1' });
       var msg = KP.v6.msg();
       var wrap = KP.h('div', { class: 'v6board', 'data-h2-board': '1' });
-      var W = 344, size = W / 5.6;
-      wrap.style.cssText = 'position:relative;width:' + W + 'px;height:' + Math.round(size * 5.2) + 'px;margin:0 auto;max-width:94vw';
+      var span = 5.18, rows = 4.56;
+      wrap.style.cssText = 'position:relative;width:min(100%,344px);aspect-ratio:' + span + '/' + rows + ';margin:4px auto;flex:none;box-sizing:border-box';
       var cells = [];
       B.cells.forEach(function (c, i) {
-        var x = (c.q + c.r * 0.5 + 2.5) * size, y = (c.r * 0.866 + 2 * 0.866 + 0.1) * size;
+        var x = (c.q + c.r * .5 + 2 + .12) / span, y = ((c.r + 2) * .866 + .09) / rows;
         var b = KP.h('div', { class: 'v6cell', 'data-h2-cell': String(i) });
-        b.style.cssText = 'position:absolute;left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;width:' + (size * 0.94).toFixed(1) + 'px;height:' + (size * 0.94).toFixed(1) + 'px;aspect-ratio:auto;cursor:default;border-radius:12px;font-size:' + (size * 0.36).toFixed(0) + 'px';
+        b.style.cssText = 'position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;width:' + (94 / span) + '%;height:' + (94 / rows) + '%;padding:0;min-width:0;min-height:0;aspect-ratio:auto;cursor:default;border-radius:10px;font-size:clamp(13px,4.3vw,19px)';
         wrap.appendChild(b); cells.push(b);
       });
       var btnRow = KP.h('div', { class: 'v6row', 'data-h2-pad': '1' });
@@ -80,14 +81,14 @@
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
 
-      var PALETTE = { 2: '#EEE4DA', 4: '#EDE0C8', 8: '#F2B179', 16: '#F59563', 32: '#F67C5F', 64: '#F65E3B', 128: '#EDCF72', 256: '#EDCC61', 512: '#EDC850', 1024: '#EDC53F', 2048: '#EDC22E' };
+      var PALETTE = { 2: '#EEE4DA', 4: '#EDE0C8', 8: '#F2B179', 16: '#F59563', 32: '#F67C5F', 64: '#b23918', 128: '#EDCF72', 256: '#EDCC61', 512: '#EDC850', 1024: '#EDC53F', 2048: '#EDC22E' };
       function paint() {
         chip.textContent = KP.t('h2_chip', { s: score });
         for (var i = 0; i < grid.length; i++) {
           var v = grid[i];
           cells[i].textContent = v ? String(v) : '';
           cells[i].style.background = v ? (PALETTE[v] || '#3C3A32') : '#DCEAE4';
-          cells[i].style.color = v && v >= 8 ? '#FFF9E9' : '#123329';
+          cells[i].style.color = v === 64 || v > 2048 ? '#fff' : '#152747';
         }
         KP.logic.hex2048.live = { grid: grid.slice(), score: score, moves: moves, over: over };
       }
@@ -99,7 +100,7 @@
         spawn();
         KP.v6.sfx('tile');
         if (grid.some(function (v) { return v >= cfg.target; })) {
-          over = true; status.textContent = KP.t('h2_win', { t: cfg.target });
+          over = true; paint(); status.textContent = KP.t('h2_win', { t: cfg.target });
           KP.v6.win(holder, ctx, { title: KP.t('h2_win', { t: cfg.target }), subKey: 'h2_winSub', vars: { s: score, m: moves }, speak: KP.t('h2_win', { t: cfg.target }) });
         } else if (!canMove(grid)) {
           over = true; status.textContent = KP.t('v6_loseTitle');
@@ -109,9 +110,19 @@
       }
       function hint() {
         if (over) return;
-        moves++;
-        spawn(cfg.target); KP.v6.sfx('gogo'); paint();
-        over = true; status.textContent = KP.t('h2_win', { t: cfg.target });
+        if (!spawn(cfg.target)) {
+          // No empty tile: indicate a valid merge. Never clear a board without its goal tile.
+          for (var d = 0; d < 6; d++) {
+            if (slide(grid.slice(), d)) {
+              var dir = btnRow.querySelector('[data-h2-dir="' + d + '"]');
+              KP.v6.setMsg(msg, KP.t('h2_prompt', { t: cfg.target }) + ' ' + dir.textContent);
+              break;
+            }
+          }
+          return;
+        }
+        moves++; KP.v6.sfx('gogo');
+        over = true; paint(); status.textContent = KP.t('h2_win', { t: cfg.target });
         KP.v6.win(holder, ctx, { title: KP.t('h2_win', { t: cfg.target }), subKey: 'h2_winSub', vars: { s: score, m: moves }, speak: KP.t('h2_win', { t: cfg.target }) });
       }
       paint();

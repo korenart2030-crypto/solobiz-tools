@@ -35,7 +35,7 @@
           target.appendChild(sp);
         });
         var correct = 0; for (var i = 0; i < Math.min(val.length, chars.length); i++) if (val[i] === chars[i]) correct++;
-        var pct = Math.round(correct / chars.length * 100);
+        var pct = Math.round(correct / Math.max(chars.length, val.length, 1) * 100);
         bar.firstChild.style.width = pct + '%';
         /* KORENART-GAMEPAUSE-20261224 — 모달이 열려 있던 시간은 타자 속도 계산에서 뺀다 */
         var modalShift = (window.KP && KP.modalPausedMs) ? (KP.modalPausedMs() - modalBase) : 0;
@@ -44,18 +44,20 @@
         KP.logic.typing.live = { len: val.length, pct: pct, over: over };
         return pct;
       }
-      input.addEventListener('input', function () {
+      function update(e) {
         if (over) return;
         if (!started) { started = Date.now(); try { if (window.KP && KP.modalPausedMs) modalBase = KP.modalPausedMs(); } catch (eMB) {} timerId = setInterval(function () { if (!over) paint(); }, 100); }
         var pct = paint();
-        if ((input.value || '') === text) {
+        if (!e.isComposing && (input.value || '') === text) {
           over = true; if (timerId) clearInterval(timerId);
           var modalShiftW = (window.KP && KP.modalPausedMs) ? (KP.modalPausedMs() - modalBase) : 0;
           var secs = Math.round((Date.now() - modalShiftW - started) / 100) / 10;
           status.textContent = KP.t('ty_win');
           KP.v6.win(holder, ctx, { title: KP.t('ty_win'), subKey: 'ty_winSub', vars: { p: pct, s: secs }, speak: KP.t('ty_win') });
         }
-      });
+      }
+      input.addEventListener('input', update);
+      input.addEventListener('compositionend', update);
       paint();
       setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
     }

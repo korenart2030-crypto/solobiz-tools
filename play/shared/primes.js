@@ -34,28 +34,28 @@
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
 
-      function countFound() { var c = 0; for (var k in found) if (found[k]) c++; return c; }
+      function countFound() { var c = 0; for (var k in found) if (found[k] === 1) c++; return c; }
       function paint() {
         chip.textContent = KP.t('prm_chip', { f: countFound(), t: total, l: lives });
         for (var i = 0; i < s * s; i++) {
-          cells[i].className = 'v6cell' + (found[i] ? ' is-done' : '') + (found[i] === 2 ? ' is-bad' : '');
+          cells[i].className = 'v6cell' + (found[i] === 1 ? ' is-done' : '') + (found[i] === 2 ? ' is-bad' : '');
           cells[i].textContent = found[i] === 2 ? '✗' : (found[i] ? '✓' : String(P.nums[i]));
         }
-        KP.logic.primes.live = { found: Object.keys(found).length, lives: lives, over: over };
+        KP.logic.primes.live = { found: countFound(), lives: lives, over: over };
       }
       function tap(idx) {
         if (over || found[idx]) return;
         if (P.prime[idx]) {
           found[idx] = 1; KP.v6.sfx('gogo');
           if (countFound() === total) {
-            over = true; status.textContent = KP.t('prm_win');
+            over = true; paint(); status.textContent = KP.t('prm_win');
             KP.v6.win(holder, ctx, { title: KP.t('prm_win'), subKey: 'prm_winSub', vars: { t: total }, speak: KP.t('prm_win') });
             return;
           }
         } else {
           found[idx] = 2; lives--; KP.v6.sfx('lose');
           if (lives <= 0) {
-            over = true; status.textContent = KP.t('prm_loseTitle');
+            over = true; paint(); status.textContent = KP.t('prm_loseTitle');
             KP.v6.lose(holder, ctx, { title: KP.t('prm_loseTitle'), subKey: 'prm_loseSub', vars: { f: countFound(), t: total } });
             return;
           }
@@ -67,7 +67,7 @@
         for (var i = 0; i < s * s; i++) if (P.prime[i] && !found[i]) { found[i] = 1; break; }
         KP.v6.sfx('gogo');
         if (countFound() === total) {
-          over = true; status.textContent = KP.t('prm_win');
+          over = true; paint(); status.textContent = KP.t('prm_win');
           KP.v6.win(holder, ctx, { title: KP.t('prm_win'), subKey: 'prm_winSub', vars: { t: total }, speak: KP.t('prm_win') });
           return;
         }

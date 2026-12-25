@@ -206,26 +206,23 @@
         if (winBoard(st.g, 2)) vc('opp', 'threat', '', { ms: 1350 });
       }
       if (D) {
-        (D.moves || []).forEach(function (it, i) {
-          var mv = it.m; if (mv) drop(st, mv.c, i % 2 === 0 ? 1 : 2);
-        });
-        applied = (D.moves || []).length;
-        D.watch(function (moves) {
-          if (over) return;
+        function replay(moves, sound) {
+          if (over || !__alive) return;
           while (applied < moves.length) {
-            var mv = moves[applied].m; applied++;
-            if (!mv) continue;
-            var p = applied % 2 === 0 ? 1 : 2;
-            drop(st, mv.c, p);
-            if (KP.sfx) KP.sfx.play('stone');
-            var w = winAt(st.g, p);
-            if (w) { markWin(w); turn = 3 - mySeat; duelFinish(p); return; }
+            var mv = moves[applied] && moves[applied].m;
+            if (!mv || !Number.isInteger(mv.c) || mv.c < 0 || mv.c >= C || !drop(st, mv.c, turn)) return;
+            applied++;
+            if (sound && KP.sfx) KP.sfx.play('stone');
+            var w = winAt(st.g, turn);
+            if (w) { markWin(w); duelFinish(turn); return; }
             if (boardFull(st.g)) { duelFinish(0); return; }
+            turn = 3 - turn;
           }
-          turn = (applied % 2 === 0) ? 1 : 2;
           paint();
-        });
-        turn = (applied % 2 === 0) ? 1 : 2;
+        }
+        applied = 0;
+        replay(D.moves || [], false);
+        if (!over) D.watch(function (moves) { replay(moves, true); });
       }
       paint();
     }

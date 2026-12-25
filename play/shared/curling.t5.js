@@ -20,7 +20,7 @@
     titleKey: 'g_curling', stages: STAGES,
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], lv = cfg.lv, rnd = KP.rng(((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) + ctx.stage * 233 + 79);
-      var end = 0, me = 0, ai = 0, lastDMe = 0, lastDAi = 0, over = false, locked = false;
+      var end = 0, me = 0, ai = 0, pending, over = false, locked = false;
       var wind = 0, ice = 0, aim = 0, pow = 0;
       var status = KP.h('div', { class: 'statusbar v6status', 'data-cl-status': '1', text: KP.t('cl_prompt') });
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-cl-chip': '1' });
@@ -37,11 +37,14 @@
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('cl_powLabel') })); root.appendChild(powRow);
       root.appendChild(KP.h('div', { class: 'v6row' }, [slideBtn, KP.v6.btn(KP.t('cl_hint'), 'btn--gold', { 'data-cl-hint': '1' }, hint), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
       root.appendChild(msg); root.appendChild(holder);
-      ctx.onCleanup(function () { over = true; });
+      ctx.onCleanup(function () { over = true; clearTimeout(pending); });
 
       function newEnd() {
+        if (over) return;
         wind = Math.floor(rnd() * 5) - 2; ice = Math.floor(rnd() * 5) - 2;
         aim = 0; pow = 0; locked = false;
+        var sheet = root.querySelector('.rt-curling-sheet');
+        if (sheet) sheet.classList.remove('cl-moving');
         KP.v6.setMsg(msg, '');
         KP.logic.curling.live = { end: end, me: me, ai: ai, wind: wind, ice: ice, aim: aim, pow: pow, over: over };
         paint();
@@ -52,21 +55,32 @@
         var ab = aimRow.children, pb = powRow.children, i;
         for (i = 0; i < 5; i++) { ab[i].className = 'btn ' + ((i - 2) === aim ? 'btn--primary' : 'btn--ghost'); pb[i].className = 'btn ' + ((i - 2) === pow ? 'btn--primary' : 'btn--ghost'); }
         slideBtn.disabled = locked || over;
+        root.querySelectorAll('[data-cl-aim],[data-cl-pow],[data-cl-hint]').forEach(function (b) {
+          b.disabled = locked || over;
+          if (!b.hasAttribute('data-cl-hint')) b.setAttribute('aria-pressed', b.classList.contains('btn--primary'));
+        });
       }
       function slide() {
         if (over || locked) return;
         locked = true;
         var dMe = dist(aim, pow, wind, ice), dAi = aiDist(lv, rnd);
-        lastDMe = dMe; lastDAi = dAi;
+        // Place both stones on opposite sides of the button, nearest first by distance.
+        var sheet = root.querySelector('.rt-curling-sheet');
+        if (sheet) {
+          sheet.style.setProperty('--me', (14 + dMe * 6) + 'px');
+          sheet.style.setProperty('--ai', -(14 + dAi * 6) + 'px');
+          sheet.classList.add('cl-moving');
+        }
+        
         var pts;
         if (dMe < dAi - 0.001) { me++; pts = KP.t('cl_near'); KP.v6.sfx('win'); }
         else if (dAi < dMe - 0.001) { ai++; pts = KP.t('cl_far'); KP.v6.sfx('lose'); }
         else pts = KP.t('v6_draw');
         KP.v6.sfx('tile');
-        KP.v6.setMsg(msg, KP.t('cl_result', { me: dMe.toFixed(1), ai: dAi.toFixed(1) }) + ' — ' + pts, dAi < dMe);
+        KP.v6.setMsg(msg, KP.t('cl_result', { me: '🔴 ' + dMe.toFixed(1), ai: '🟡 ' + dAi.toFixed(1) }) + ' — ' + pts, dAi < dMe - 0.001);
         end++; paint();
-        if (end >= cfg.ends) { setTimeout(finish, 750); return; }
-        setTimeout(newEnd, 800);
+        if (end >= cfg.ends) { pending = setTimeout(finish, 750); return; }
+        pending = setTimeout(newEnd, 800);
       }
       function hint() {
         if (over || locked) return;
@@ -76,10 +90,11 @@
         KP.v6.setMsg(msg, '💡 ' + KP.t('cl_aim') + ' ' + aim + ' · ' + KP.t('cl_pow') + ' ' + pow + ' → ' + KP.t('cl_slide'));
       }
       function finish() {
+        if (over) return;
         over = true;
-        if (me > ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_winSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) }, speak: KP.t('cl_win') }); }
-        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
-        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'cl_loseSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) } }); }
+        if (me > ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_chip', vars: { me: me, ai: ai, e: end, n: cfg.ends }, speak: KP.t('cl_win') }); }
+        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: chip.textContent })); }
+        else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'cl_chip', vars: { me: me, ai: ai, e: end, n: cfg.ends } }); }
         KP.logic.curling.live = { me: me, ai: ai, over: over };
       }
       newEnd();

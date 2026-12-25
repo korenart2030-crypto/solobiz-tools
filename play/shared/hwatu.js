@@ -114,7 +114,7 @@
     if (wBombs > 0) { mult *= Math.pow(2, wBombs); flags.push('bombmult'); }
     var score = Math.round((w.total + goAdd) * goMult * mult);
     if (reason === 'chongtong') { flags.push('chongtong'); if (score < 30) score = 30; }
-    return { winner: winner, reason: reason, score: score, base: w, lose: l, bonus: 0, mult: mult * goMult, flags: flags, wGo: wGo, lGo: lGo };
+    return { winner: winner, reason: reason, score: score, base: w, lose: l, bonus: 0, bombCount: wBombs, mult: mult * goMult, flags: flags, wGo: wGo, lGo: lGo };
   }
 
   function newRound(seed, stage) {
@@ -1518,7 +1518,7 @@
         var extras = [];
         if (res.wGo === 1) extras.push('고 1회 +1점');
         else if (res.wGo === 2) extras.push('고 2회 +2점');
-        else if (res.wGo >= 3) extras.push('고 ' + res.wGo + '회 ×' + Math.pow(2, res.wGo - 2));
+        else if (res.wGo >= 3) extras.push('고 ' + res.wGo + '회 +' + res.wGo + '점 · ×' + Math.pow(2, res.wGo - 2));
         if (res.lGo) extras.push((L('gobak') || '고박') + ' ×2');
         res.flags.forEach(function (f) {
           if (f === 'gwangbak') extras.push(L('gwangbak') + ' ×2');
@@ -1528,8 +1528,11 @@
           else if (f === 'hundeulHit') extras.push('흔들 잡기 ×2');
           else if (f === 'chongtong') extras.push('총통');
         });
-        if (res.flags.indexOf('bombmult') >= 0) extras.push('폭탄 ×2');
-        if (res.mult > 1) extras.push(L('mult') + ' ×' + res.mult);
+        if (res.flags.indexOf('bombmult') >= 0) extras.push('폭탄 ' + res.bombCount + '회 ×' + Math.pow(2, res.bombCount));
+        if (res.mult > 1) {
+          extras.push('(' + res.base.total + (res.wGo ? ' + ' + res.wGo : '') + ') × ' + res.mult);
+        }
+        if (res.reason === 'chongtong' && (res.base.total + res.wGo) * res.mult < 30) extras.push('최소 30점');
         bd.appendChild(KP.h('div', { class: 'mtg__bdrow mtg__bdrow--mult', text: extras.length ? extras.join(' · ') + ' → ' + Lf('totalScore', { n: res.score }) : Lf('totalScore', { n: res.score }) }));
         return bd;
       }
@@ -1566,7 +1569,7 @@
           else fxShow('광박!', 'is-gwangbak', FX_SUB['is-gwangbak']);
         }
         if (win) {
-          var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
+          var cleared = ctx.clearStage({ title: L('winTitle'), sub: res.reason === 'exhausted' ? '손패를 모두 냈어요 · 내 최종 ' + res.score + '점' : Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           cleared.setAttribute('data-mtg-result', 'win');
           cleared.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls = cleared.querySelector('.ctrls') || cleared.querySelector('.resultstats') || null;
@@ -1574,7 +1577,7 @@
           addGuideBtn(cleared);
           slot.appendChild(cleared);
         } else {
-          var box = ctx.loseStage({ title: L('loseTitle'), sub: Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: res.reason === 'exhausted' ? '손패를 모두 냈어요 · AI 최종 ' + res.score + '점' : res.reason === 'chongtong' ? 'AI 총통 · 최종 ' + res.score + '점' : Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           box.setAttribute('data-mtg-result', 'lose');
           box.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls2 = box.querySelector('.resultstats') || box.querySelector('.ctrls') || null;

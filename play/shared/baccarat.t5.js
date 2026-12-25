@@ -90,13 +90,13 @@
         if (over) return;
         pCards = [draw(), draw()]; bCards = [draw(), draw()];
         pick = null; phase = 'pick'; dealAnim = true;
-        KP.v6.setMsg(msg, KP.t('bc_status'));
+        status.textContent = KP.t('bc_status'); KP.v6.setMsg(msg, '');
         paint();
       }
       function choose(side) {
         if (phase !== 'pick' || over) return;
         if (KP.sfx) KP.sfx.play('chip');
-        pick = side; phase = 'deal'; dealAnim = true; paint();
+        pick = side; status.textContent = '✓ ' + KP.t('bc_' + side); phase = 'deal'; dealAnim = true; paint();
         KP.v6.sfx('card');
         var pt = total(pCards), bt = total(bCards);
         var natural = (pt >= 8 || bt >= 8);

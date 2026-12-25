@@ -128,6 +128,10 @@
       function paint() {
         chip.textContent = Lf('chip', { me: me, ai: ai, r: Math.min(cfg.rounds, round + 1), n: cfg.rounds });
         var rs = roundState;
+        if (!over) {
+          status.textContent = rs ? KP.t('g_seotda') : L('statusReceive');
+          if (round >= cfg.rounds && KP.lang === 'ko') status.textContent += ' · 연장 ' + (round - cfg.rounds + 1) + '판';
+        }
         var pot = rs ? rs.pot : 0;
         potEl.textContent = rs ? Lf('potLine', { n: pot }) : L('potEmpty');
         potEl.setAttribute('data-sdt-pot-val', String(pot));
@@ -278,7 +282,7 @@
         paint();
         if (round >= cfg.rounds && me !== ai) { finish(); return; }
         if (round >= cfg.rounds + 2) { finish(); return; }  /* 연장 최대 2판 */
-        setTimeout(function () { if (alive && !over && !roundState) setMsg(L('statusReceive')); }, 450);
+        
       }
       function finish() {
         if (over) return;

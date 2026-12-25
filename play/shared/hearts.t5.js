@@ -122,7 +122,9 @@
       var hintBtn = KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-ht-hint': '1' }, function () {
         if (over || busy) return;
         if (S.phase === 'pass') {
-          if (!S.passed.length) { pickAiPass(0).forEach(function (c) { S.passed.push(c); }); paint(); }
+          pickAiPass(0).forEach(function (c) {
+            if (S.passed.length < 3 && !S.passed.some(function (a) { return a.s === c.s && a.r === c.r; })) S.passed.push(c);
+          });
           if (S.passed.length === 3) doPass();
           return;
         }
@@ -152,6 +154,7 @@
         return el;
       }
       function paint() {
+        hintBtn.disabled = over || busy || (S.phase !== 'pass' && (S.turn !== 0 || !S.hands[0].length));
         chip.textContent = KP.t('ht_chip', { h: S.roundPts[0], s: S.scores[0], a: Math.max(S.scores[1], S.scores[2], S.scores[3]) });
         aiRow.innerHTML = '';
         for (var p = 1; p <= 3; p++) aiRow.appendChild(KP.h('div', { class: 'v6chip', text: 'P' + (p + 1) + ' · ' + S.scores[p] + ' · 🂠' + S.hands[p].length }));
@@ -163,7 +166,7 @@
         var hand = sortHand(S.hands[0]);
         hand.forEach(function (c, ix) {
           var isSel = S.phase === 'pass' && S.passed.some(function (x) { return x.s === c.s && x.r === c.r; });
-          var canClick = (S.phase === 'pass' && !busy) || (S.phase === 'play' && S.turn === 0 && !busy && legal.some(function (x) { return x.s === c.s && x.r === c.r; }));
+          var canClick = (S.phase === 'pass' && !busy && (isSel || S.passed.length < 3)) || (S.phase === 'play' && S.turn === 0 && !busy && legal.some(function (x) { return x.s === c.s && x.r === c.r; }));
           var el = cardEl(c, { ix: ix, sel: isSel, disabled: !canClick, onClick: function () { clickCard(c); } });
           /* 2026-12-23 — 골드 힌트: 지금 낼 수 있는 (합법) 손패를 따뜻한 골드 테두리로 강조 */
           if (canClick && S.phase === 'play') {
@@ -267,7 +270,7 @@
         S.trick.forEach(function (t) { if (t.c.s === S.led && t.c.r > best) { best = t.c.r; win = t.p; } });
         var gained = 0; S.trick.forEach(function (t) { gained += pts(t.c); });
         S.roundPts[win] += gained;
-        if (S.trick.some(function (t) { return pts(t.c) > 0; })) KP.v6.setMsg(msg, '+ ' + (win + 1) + 'P');
+        if (S.trick.some(function (t) { return pts(t.c) > 0; })) KP.v6.setMsg(msg, 'P' + (win + 1) + ' +' + gained);
         if (gained > 0) vc(win === 0 ? 'me' : 'opp', 'trick', '', { ms: 1350, sub: '+' + gained + ' ♥ · P' + (win + 1) });
         S.trick = []; S.led = -1; S.leader = win; S.turn = win; S.trickNo = (S.trickNo || 0) + 1;
         paint();
@@ -292,7 +295,7 @@
         later(newRound, 320);
       }
       function finish() {
-        over = true;
+        over = true; hintBtn.disabled = true;
         var mine = S.scores[0];
         var others = S.scores.slice(1);
         /* 최저점이 승리 — 최고점(꼴찌)만 탈락. 최저점 동점은 공동 승리, 전원 동점은 패 처리 */

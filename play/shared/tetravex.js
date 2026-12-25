@@ -7,7 +7,7 @@
   function allMatch(P, placement) {
     var n = P.n, tiles = P.tiles;
     for (var pos = 0; pos < n * n; pos++) {
-      if (placement[pos] == null) return false;
+      if (placement[pos] == null || placement.indexOf(placement[pos]) !== pos || !tiles[placement[pos]]) return false;
       var r = Math.floor(pos / n), c = pos % n, t = tiles[placement[pos]].t;
       if (r > 0 && tiles[placement[pos - n]].t[2] !== t[0]) return false;
       if (c > 0 && tiles[placement[pos - 1]].t[1] !== t[3]) return false;
@@ -58,7 +58,7 @@
         var b = KP.h('button', { type: 'button', class: 'v6cell', 'data-tx-tile': String(t.id) });
         b.style.cssText = 'width:66px;height:66px;aspect-ratio:auto;background:#FFF9E9;border-color:#C9951F';
         b.appendChild(tileFace(t.t, true));
-        b.addEventListener('click', function () { if (over) return; sel = (sel === t.id ? null : t.id); KP.v6.sfx('click'); paint(); });
+        b.addEventListener('click', function () { if (over || !inTray[t.id]) return; sel = (sel === t.id ? null : t.id); KP.v6.sfx('click'); paint(); });
         tray.appendChild(b); tBtns[t.id] = b;
       });
       root.appendChild(status); root.appendChild(chip); root.appendChild(msg); root.appendChild(board); root.appendChild(tray);
@@ -89,7 +89,7 @@
         placement[pos] = sel; inTray[sel] = 0; sel = null; KP.v6.sfx('tile'); paint();
         if (placement.every(function (x) { return x != null; })) {
           if (allMatch(P, placement)) {
-            over = true; status.textContent = KP.t('tx_win');
+            over = true; paint(); status.textContent = KP.t('tx_win');
             KP.v6.win(holder, ctx, { title: KP.t('tx_win'), subKey: 'tx_winSub', vars: { n: n * n }, speak: KP.t('tx_win') });
           } else {
             KP.v6.sfx('lose'); KP.v6.setMsg(msg, KP.t('tx_bad'), true);
@@ -101,11 +101,13 @@
         for (var pos = 0; pos < n * n; pos++) {
           var want = P.sol[pos];
           if (placement[pos] !== want) {
+            var old = placement.indexOf(want);
+            if (old >= 0) placement[old] = null;
             if (placement[pos] != null) inTray[placement[pos]] = 1;
             placement[pos] = want; inTray[want] = 0; sel = null;
             KP.v6.sfx('gogo'); paint();
             if (placement.every(function (x) { return x != null; }) && allMatch(P, placement)) {
-              over = true; status.textContent = KP.t('tx_win');
+              over = true; paint(); status.textContent = KP.t('tx_win');
               KP.v6.win(holder, ctx, { title: KP.t('tx_win'), subKey: 'tx_winSub', vars: { n: n * n }, speak: KP.t('tx_win') });
             }
             return;
