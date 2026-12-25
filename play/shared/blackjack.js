@@ -84,7 +84,7 @@
       function hit() {
         if (phase !== 'player' || over || total(myCards) >= 21) return;
         if (KP.sfx) KP.sfx.play('chip');
-        myCards.push(draw()); dealAnim = true; KP.v6.sfx('card');
+        myCards.push(draw()); dealAnim = false; KP.v6.sfx('card');
         var t = total(myCards);
         status.textContent = KP.t('bj_status', { s: t });
         paint();
@@ -98,7 +98,7 @@
       function stand() {
         if (phase !== 'player' || over) return;
         if (KP.sfx) KP.sfx.play('chip');
-        phase = 'dealer'; dealAnim = true; paint();
+        phase = 'dealer'; dealAnim = false; paint();
         var lv = cfg.lv;
         // 딜러 AI: 단계가 낮으면 18/19에서 멈추는 실수를, 높으면 17에서 최적으로
         var standAt = lv <= 2 ? 19 : (lv <= 4 ? 18 : (lv <= 6 ? 17 : 17));

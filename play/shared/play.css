@@ -4137,3 +4137,107 @@ html:has(body.playing){scroll-behavior:auto!important}
 @media(max-width:344px){
   #gv-body [data-cc-board]{max-width:none!important;zoom:.9}
 }
+
+#gameview #gv-body :is([data-yc-status],[data-yc-chip],.ycdicewrap,[data-yc-roll],[data-yc-table],[data-sdt-status],[data-sdt-chip],.sdt__table,[data-sdt-msg]){flex-shrink:0}
+#gameview #gv-body :is([data-yc-status],[data-sdt-status]){height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere;margin-bottom:5px}
+#gameview #gv-body [data-yc-chip]{background:#eef3fb;color:#18283b!important}
+#gameview #gv-body [data-yc-table] .ycrow:not(.is-pick){background:#f6f9fc;color:#18283b!important;opacity:1}
+#gameview #gv-body [data-yc-table] .ycrow--bonus{background:#fff3d2;border-color:#d8b85f}
+#gameview #gv-body [data-yc-table] .ycrow.is-used{background:#e4ebf2;border-color:#afbfcc}
+#gameview #gv-body [data-yc-table] .ycrow__me{color:#075e50!important}
+#gameview #gv-body [data-sdt-msg]{height:auto;line-height:1.4;margin:6px 0;padding:4px 8px;border-radius:8px;background:#fff6df;color:#422b15!important;text-shadow:none!important}
+#gameview #gv-body [data-sdt-msg]:empty{display:none}
+#gameview #gv-body [data-sdt-msg].is-bad{color:#8d2315!important}
+#gameview #gv-body .sdt__table{margin-block:10px 4px}
+@media(max-width:759px){
+  #gameview #gv-body .sdtcard{width:min(33vw,14dvh,132px)}
+  #gameview #gv-body .sdt__cards{min-height:min(49.5vw,21dvh,198px)}
+}
+#gameview #gv-body [data-kr-wall] > span{position:static;font-size:clamp(12px,3.5vw,15px);line-height:1.28;color:#fff!important;text-shadow:none}
+#gameview #gv-body [data-bb-next]{color:#173f37!important;background:#e8f3ee}
+#gameview #gv-body [data-bb-next]::after{content:"";display:inline-block;width:.92em;height:.92em;border-radius:50%;margin-left:.45em;vertical-align:-.05em;background:var(--bb-color);box-shadow:inset 0 0 0 1px #0005}
+#gameview #gv-body [data-bb-grid]{margin-inline:auto}
+#gameview #gv-body :is([data-bb-status],[data-bb-chip],[data-bb-next],[data-bb-grid],[data-bb-cols]){flex-shrink:0}
+@media(min-height:540px){
+  #gameview #gv-body [data-bb-cols]{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;padding:0 8px;width:min(94vw,320px,46dvh);max-width:100%;margin:6px auto;box-sizing:border-box}
+  #gameview #gv-body [data-bb-col]{width:100%;min-width:0!important}
+}
+#gameview[data-piece-speed="off"] :is(.nrtile,.hnmini){animation:none!important;transition:none!important}
+#gameview[data-piece-speed="slow"] .sdtcard.is-reveal{animation-duration:.67s}
+#gameview .nrtile[data-nr-tile]{min-width:44px}
+#gameview :is([data-hn-gold="match"],[data-hn-gold-target],[data-tmj-gold="tenpai"]){outline:3px solid #ffcf45!important;outline-offset:-2px;box-shadow:0 0 0 2px #85541e,0 0 6px #ffdf78!important}
+#gameview :is([data-hn-gold="dim"],[data-tmj-gold="play"]){outline:1.5px dashed #e2a02e!important;outline-offset:-1px;box-shadow:none!important}
+#gameview .nrmeld .nrtile:disabled{opacity:1;filter:none}
+#gameview :is(.nrtile[data-nr-tile],[data-ht-me] [data-ht-card],[data-pk-ix]).is-sel{outline:3px solid #094e4c!important;outline-offset:-3px;box-shadow:0 0 0 2px #ffdf61!important}
+#gameview :is(.nrtile[data-nr-tile],[data-ht-me] [data-ht-card],[data-pk-ix]):focus-visible{outline:3px solid #096fc1!important;outline-offset:-3px}
+#gameview .mtg__table .mtg__field{grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:13px 2px;padding:5px 2px 7px}
+#gameview .mtg__field .mtg-fan{display:grid;grid-template-areas:"pile";place-items:center;position:relative;width:100%;height:auto;min-height:0}
+#gameview .mtg__field .mtg-fan>.mtgcard,#gameview .mtg__field .mtgcard.mtgslot{inset:auto;position:relative;grid-area:pile;width:71%;height:auto;max-width:min(7.1dvh,80px);aspect-ratio:103.2/168.2;min-width:0;transform:translateX(var(--fan-shift,0%)) rotate(var(--fan-turn,0deg));opacity:1;transform-origin:center;animation:none!important}
+#gameview .mtg__field .mtgcard.mtgslot{grid-area:auto}
+#gameview .mtg__hand{container-type:inline-size;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px 2px;align-items:center;padding:3px 1px 6px}
+@media(min-width:760px){#gameview .mtg__hand{grid-template-columns:repeat(10,minmax(0,1fr))}}
+#gameview .mtg__hand .mtg-hand-fan{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}
+#gameview .mtg__hand .mtg-hand-fan>*{--size:min(15.7cqw,7dvh,78px);flex:0 0 auto;min-height:0;min-width:0;width:var(--size);height:auto;max-width:none;aspect-ratio:103.2/168.2;transform:rotate(var(--fan-turn,0deg));transform-origin:center;transition:none;touch-action:manipulation}
+#gameview .mtg__hand .mtg-hand-fan>*+*{margin-left:calc(-.18 * var(--size))}
+@media(min-width:760px){#gameview .mtg__hand .mtg-hand-fan>*{--size:min(8.85cqw,8.8dvh,82px)}}
+#gameview .mtg__hand .mtg-hand-fan>.mtgcard:not(:disabled):is(:hover,:active){transform:rotate(var(--fan-turn,0deg))}
+#gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self){animation:none!important;outline:2px solid #ffc82f;outline-offset:0;box-shadow:0 0 0 3px #814811,0 2px 6px #0005}
+#gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self).is-match-strong,#gameview .mtg__hand .mtgcard:focus-visible{outline:3px solid #ffdf61;box-shadow:0 0 0 5px #945a00,0 3px 9px #0006;z-index:4}
+#gameview .mtg-mark{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);padding:2px 4px;background:#172634;color:#fff;border-radius:5px;font:800 11px/1.15 system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #0006;z-index:2}
+#gameview .mtg .hw-match-self .mtg-mark,#gameview .mtg-fan:has(.hw-match-hint) .mtg-mark{background:#ffda64;color:#382102}
+#gameview .mtg .mtgcard img.hwsvg,#gameview .mtg .mtgmini img.hwsvg,.mtgmodal img.hwsvg,.mtgfly img.hwsvg{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px;user-select:none;pointer-events:none}
+#gameview .mtg .mtg__got .mtgzone{flex-direction:column;align-items:stretch;gap:1px;padding:2px 4px 3px}
+#gameview .mtg .mtg__got .mtgzone__cards{display:block;position:relative;overflow:visible;height:clamp(25px,4.3dvh,43px);min-height:0;max-height:none;width:100%}
+#gameview .mtg .mtg__got .mtgmini{position:absolute;top:0;width:auto;max-width:none;height:100%;aspect-ratio:103.2/168.2;left:min(calc(var(--step) * clamp(10px,1.6dvh,17px)),calc(var(--frac) * (100% - clamp(15.34px,2.6383dvh,26.39px))));transform:rotate(var(--angle));border-radius:2px;box-shadow:-1px 1px 2px #0006;background:#fff}
+.mtgmodal[data-mtg-choice-modal]{max-height:94dvh;overflow-y:auto;animation:none!important}
+.mtgmodal[data-mtg-choice-modal] .mtgmodal__cards{gap:16px;align-items:start;margin:15px 0 37px}
+.mtgmodal[data-mtg-choice-modal] button.mtgcard--choice{display:block;min-width:0;min-height:0;max-width:min(26vw,23dvh,119px);height:auto;aspect-ratio:103.2/168.2;border-radius:5px;box-shadow:0 2px 5px #0004;animation:none!important}
+.mtgmodal[data-mtg-choice-modal] button.mtgcard--choice:is(:hover,:focus-visible){outline:3px solid #efb22b;outline-offset:2px}
+.mtgmodal .mtg-choice-label{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+.mtg__flyhost .mtgfly,.mtg__flyhost .mtgfly.is-pi-steal,#gameview .mtg .mtg__table{animation:none!important}
+.mtg__flyhost .mtgfly__inner{transition:transform .21s ease-out}
+@media(prefers-reduced-motion:reduce){.mtg__flyhost .mtgfly__inner{transition:none}}
+
+.mtgmodal[data-mtg-choice-modal] .mtgcard--preview{margin:8px auto 0;width:min(13vw,10dvh,70px);height:auto;min-height:0;aspect-ratio:103.2/168.2}
+
+#gameview .mtg__got .mtgmini .hwsvg{border-radius:2px}
+#gameview .mtgbombcard img.hwsvg{object-fit:contain}
+
+#gameview .mtg[data-mtg] .mtg__hand{row-gap:15px!important;column-gap:2px!important}
+#gameview .mtg .mtg__stock.is-flip{animation:none!important}
+#gameview .mtg[data-mtg] .mtg__scorebar{display:flex;justify-content:center;align-items:center;line-height:1.18;white-space:pre-line;min-height:2.42em;flex-shrink:0;word-break:keep-all}
+#gameview .mtg .mtg__aihead{flex-wrap:nowrap;min-height:28px}
+#gameview .mtg .mtg__aihead .mtg__backs{flex-wrap:nowrap;min-width:0}
+#gameview .mtg .mtg__aihead .mtg__backs .mtgback{flex-shrink:1;min-width:0}
+#gameview .mtg .mtg__aihead b,#gameview .mtg .mtg__aiscore{white-space:nowrap}
+@media(max-width:375px){#gameview .mtg[data-mtg] .mtg__scorebar{font-size:12px;padding-inline:62px}}
+
+@media(max-width:759px) and (max-height:720px),(orientation:landscape) and (max-height:540px){
+ #gameview .mtg[data-mtg-over="0"] :is(.mtg__ctrl,.mtg__slot):empty{display:none}
+ #gameview .mtg[data-mtg-over="0"] .mtg__aihead{min-height:21px;font-size:12px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__aihead .mtgback{height:20px;width:13px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__scorebar{font-size:12px;line-height:1.12;min-height:2.28em}
+ #gameview .mtg[data-mtg-over="0"] .mtg__status{min-height:2.38em;font-size:12.5px;line-height:1.1;padding:1px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__table{padding:3px 4px 2px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__stock{min-height:24px;font-size:12px;padding-block:0}
+ #gameview .mtg[data-mtg-over="0"] .mtg__stock .mtgback--stack{width:14px;height:22px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__tabletop{margin:0}
+ #gameview .mtg[data-mtg-over="0"] .mtg__got .mtgzone{padding:1px 3px 2px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__got .mtgzone__lbl{font-size:12px;line-height:1.12}
+ #gameview .mtg[data-mtg-over="0"] .mtg__got .mtgzone__cards{height:25px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__got .mtgmini{left:min(calc(var(--step)*clamp(10px,1.6dvh,17px)),calc(var(--frac)*(100% - 15.34px)))}
+ #gameview .mtg[data-mtg-over="0"] .mtg__field{row-gap:10px}
+ #gameview .mtg[data-mtg-over="0"] .mtg__hand{row-gap:12px!important}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:600px){
+ #gameview .mtg[data-mtg-over="0"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"head score" "ai got" "field status" "field hand";align-items:center;gap:2px 9px;width:100%;max-width:none}
+ #gameview .mtg[data-mtg-over="0"] .mtg__scorebar{grid-area:score;padding:0;white-space:pre-line}
+ #gameview .mtg[data-mtg-over="0"] .mtg__aihead{grid-area:head}
+ #gameview .mtg[data-mtg-over="0"] .mtg__got--ai{grid-area:ai}
+ #gameview .mtg[data-mtg-over="0"] .mtg__got--me{grid-area:got}
+ #gameview .mtg[data-mtg-over="0"] .mtg__status{grid-area:status;min-width:0;word-break:keep-all}
+ #gameview .mtg[data-mtg-over="0"] .mtg__table{grid-area:field}
+ #gameview .mtg[data-mtg-over="0"] .mtg__hand{grid-area:hand;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gameview .mtg[data-mtg-over="0"] .mtg__hand .mtg-hand-fan>*{--size:min(15cqw,8.6dvh,48px)}
+ #gameview .mtg[data-mtg-over="0"] .mtg-mark{font-size:10px;padding:2px}
+}
