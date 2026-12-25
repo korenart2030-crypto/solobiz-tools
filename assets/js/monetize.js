@@ -21,7 +21,7 @@
         (w.KNAdFree&&w.KNAdFree.isAdFree())||
         (w.__kmReaderUnlocked===true&&w.__kmReaderAdSupported===false)||
         d.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content'));
-    }catch(e){return true;}
+    }catch(e){return false;}
   }
   function trial(){
     return !!(d.documentElement.classList.contains('kp-adfree-trial')||(w.KPAdTrial&&w.KPAdTrial.active()));
@@ -78,16 +78,16 @@
       var unit=box.querySelector('.kpi-unit');
       if(unit&&unit.__cancelAd)unit.__cancelAd();
       var panel=elem('div','kpi-house'),copy=elem('div','kpi-copy'),link=elem('a','kpi-link',t[4]);
-      link.href='/play/fortune/'+lang+'/consult/';
-      var crossLinks={
-        ko:['잠깐 쉬어 갈까요?','짧은 퍼즐 한 판으로 기분을 바꿔 보세요.','게임 고르기','오늘의 책','관심 있는 책을 골라 앞부분부터 읽어 보세요.','책 둘러보기'],
-        en:['Time for a break?','Take a moment to enjoy a quick puzzle.','Choose a game','Find a book','Explore a topic and read a few pages.','Browse books'],
-        ja:['ちょっと一息','短いパズルで気分転換しませんか。','ゲームを選ぶ','今日の一冊','気になる本の冒頭を試し読みできます。','本を探す'],
-        zh:['休息一下吧','玩個小遊戲，換換心情。','挑選遊戲','今日選書','挑一本感興趣的書，先試讀幾頁。','逛逛書店'],
-        de:['Lust auf eine Pause?','Ein kurzes Rätsel für zwischendurch.','Spiel auswählen','Neue Bücher entdecken','Lies ein paar Seiten zur Probe.','Bücher ansehen'],
-        fr:['Une petite pause ?','Détendez-vous avec un jeu rapide.','Choisir un jeu','Une idée de lecture','Parcourez les premières pages d’un livre.','Voir les livres'],
-        es:['¿Hacemos una pausa?','Despeja la mente con un juego corto.','Elegir un juego','Una nueva lectura','Prueba las primeras páginas de un libro.','Ver libros']
-      };
+
+
+
+
+
+
+
+
+
+
       if(bookGuide==='fortune'){
         var fortune={
           ko:['사주·운세','오늘의 운세와 사주 풀이를 살펴보세요.','사주·운세 보기'],
@@ -103,15 +103,15 @@
         panel.append(copy,link);
         box.dataset.kpMode='fortune';box.setAttribute('aria-label',fortune[0]);box.replaceChildren(panel);return;
       }
-      var pick=kind==='ad'&&/^(shop-category-0|store-popular)$/.test(key)?'play':
-        kind==='ad'&&/^shop-category-1$/.test(key)?'store':'';
-      if(pick){
-        var row=crossLinks[lang],pos=pick==='play'?0:3;
-        link.href='/'+pick+'/'+lang+'/';link.textContent=row[pos+2];
-        copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',row[pos]),elem('span','kpi-text',row[pos+1]));
-        panel.append(copy,link);
-        box.dataset.kpMode=pick;box.setAttribute('aria-label',row[pos]);box.replaceChildren(panel);return;
-      }
+
+
+
+
+
+
+
+
+
       copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',t[2]),elem('span','kpi-text',t[[3,5,6][n%3]]));
       panel.append(copy,link);
       box.dataset.kpMode='ai'; box.setAttribute('aria-label',t[2]); box.replaceChildren(panel);
@@ -1653,7 +1653,7 @@
     var esTag = ((M.amazon || {}).esTag || "").trim();
 
 
-
+    if (lang === "zh") return [];
     if (lang === "ko") {
       return (items && items.length) ? [{ label: KP_GOLDBOX_LABEL, url: KP_GOLDBOX_URL, paid: true, store: KP_GOLDBOX_LABEL, goldbox: true }] : [];
     }
@@ -1760,7 +1760,7 @@
     var links = buildLinks(topic);
     /* 도구·체험판 페이지: 추천 도구를 항상 4링크로 — 주제 링크가 모자라면 범용(default)으로 채운다.
        한국어=쿠팡(AF2713959)만, 그 외 언어=Amazon(solobiztools-20)만 (buildLinks가 언어별로 결정). */
-    if ((C.page === "tool" || C.page === "landing" || C.page === "guide" || C.page === "read") && links.length < 4) {
+    if (C.lang !== "zh" && (C.page === "tool" || C.page === "landing" || C.page === "guide" || C.page === "read") && links.length < 4) {
       var seenUrl = {};
       links.forEach(function (l) { seenUrl[l.url] = 1; });
       buildLinks("default").forEach(function (l) {
@@ -2243,20 +2243,20 @@
 
   /* ③ 무료 게임 놀이터 — ③ 블록 머리말·버튼 문구 (7개국 단일언어 · #31/#40) 2026-12-24 Wave 7: GAMEOK 명칭 제거 · 남색/흰색/오렌지 톤 */
   var GATE_BLOCK_TXT = {
-    ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기", play: "③ 무료 게임 놀이터",
-          playT: "🎮 무료 게임 놀이터 — 무료 게임·퍼즐", playS: "무료 이용 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
-    en: { free: "🎁 How to get free book passes — start with ① the partner mission", paid: "② Ad-free reading", play: "③ Free Game Playground",
-          playT: "🎮 Free Game Playground — free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
-    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション", paid: "② 広告なしで読む", play: "③ 無料ゲーム広場",
-          playT: "🎮 無料ゲーム広場 — 無料ゲーム・パズル", playS: "無料お試しで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
-    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務", paid: "② 無廣告閱讀", play: "③ 免費遊戲樂園",
-          playT: "🎮 免費遊戲樂園 — 免費遊戲·益智", playS: "免費體驗：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" },
-    de: { free: "🎁 So bekommst du Gratis-Lesepässe — zuerst ① die Partner-Mission", paid: "② Ohne Werbung lesen", play: "③ Kostenloser Spielplatz",
-          playT: "🎮 Kostenloser Spielplatz — kostenlose Spiele & Rätsel", playS: "Ohne Anmeldung: Gomoku · Sudoku · 1-Minuten-Quiz", playBtn: "Loslegen →" },
-    fr: { free: "🎁 Comment obtenir des passes de lecture gratuites — commencez par ① la mission partenaire", paid: "② Lecture sans publicité", play: "③ Espace de jeux gratuits",
-          playT: "🎮 Espace de jeux gratuits — jeux et puzzles gratuits", playS: "Sans inscription : gomoku · sudoku · quiz d’une minute", playBtn: "Ouvrir →" },
-    es: { free: "🎁 Cómo conseguir pases de lectura gratis — empieza por ① la misión de socio", paid: "② Leer sin anuncios", play: "③ Zona de juegos gratis",
-          playT: "🎮 Zona de juegos gratis — juegos y puzles gratis", playS: "Sin registro: gomoku · sudoku · test de 1 minuto", playBtn: "Abrir →" }
+    ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기" },
+
+    en: { free: "🎁 How to get free book passes — start with ① the partner mission", paid: "② Ad-free reading" },
+
+    ja: { free: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション", paid: "② 広告なしで読む" },
+
+    zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務", paid: "② 無廣告閱讀" },
+
+    de: { free: "🎁 So bekommst du Gratis-Lesepässe — zuerst ① die Partner-Mission", paid: "② Ohne Werbung lesen" },
+
+    fr: { free: "🎁 Comment obtenir des passes de lecture gratuites — commencez par ① la mission partenaire", paid: "② Lecture sans publicité" },
+
+    es: { free: "🎁 Cómo conseguir pases de lectura gratis — empieza por ① la misión de socio", paid: "② Leer sin anuncios" }
+
   };
 
   function isUnlocked() { return !!(GATE && GATE.paidReader && GATE.unlocked && readerAccount && readerSession() === readerAccount); }
@@ -2528,13 +2528,13 @@
     es: '🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})'
   };
   var KP_GATE_HUB_TXT = {
-    ko: { head: '열람권 0장 — 이렇게 무료로 모아 보세요', game: '🎮 무료 게임', nyang: '🪙 2,000만 냥 → 열람권 1장', pet: '🐾 반려친구 돌보기 (5회 완충 +1장)', shop: '🛒 쇼핑 혜택', install: '📲 바탕화면에 추가하기 (+3장)' },
-    en: { head: 'No passes left — collect more for free', game: '🎮 Free games', nyang: '🪙 20M Coins → 1 pass', pet: '🐾 Care for your companion (5 fills → +1 pass)', shop: '🛒 Shopping perks', install: '📲 Add to home screen (+3 passes)' },
-    ja: { head: '閲覧券0枚 — 無料で集める方法', game: '🎮 無料ゲーム', nyang: '🪙 2,000万両 → 閲覧券1枚', pet: '🐾 コンパニオンを育てる（5回で +1枚）', shop: '🛒 ショッピング特典', install: '📲 ホーム画面に追加（+3枚）' },
-    zh: { head: '沒有閱覽券了 — 這樣免費收集', game: '🎮 免費遊戲', nyang: '🪙 2,000萬金幣 → 閱覽券1張', pet: '🐾 照顧夥伴（5 次 +1 張）', shop: '🛒 購物優惠', install: '📲 加到主畫面（+3 張）' },
-    de: { head: 'Keine Pässe mehr – so sammelst du gratis', game: '🎮 Gratis-Spiele', nyang: '🪙 20 Mio. Münzen → 1 Pass', pet: '🐾 Begleiter pflegen (5× → +1 Pass)', shop: '🛒 Shopping-Vorteile', install: '📲 Zum Startbildschirm (+3 Pässe)' },
-    fr: { head: 'Plus de passes — voici comment en gagner gratuitement', game: '🎮 Jeux gratuits', nyang: '🪙 20 M pièces → 1 passe', pet: '🐾 Prendre soin du compagnon (5× → +1 passe)', shop: '🛒 Avantages boutique', install: '📲 Ajouter à l’écran d’accueil (+3 passes)' },
-    es: { head: 'Sin pases — así consigues más gratis', game: '🎮 Juegos gratis', nyang: '🪙 20 M monedas → 1 pase', pet: '🐾 Cuidar a tu compañero (5× → +1 pase)', shop: '🛒 Ventajas de tienda', install: '📲 Añadir a pantalla de inicio (+3 pases)' }
+    ko: { head: '열람권 0장 — 이렇게 무료로 모아 보세요', nyang: '🪙 2,000만 냥 → 열람권 1장', pet: '🐾 반려친구 돌보기 (5회 완충 +1장)', shop: '🛒 쇼핑 혜택', install: '📲 바탕화면에 추가하기 (+3장)' },
+    en: { head: 'No passes left — collect more for free', nyang: '🪙 20M Coins → 1 pass', pet: '🐾 Care for your companion (5 fills → +1 pass)', shop: '🛒 Shopping perks', install: '📲 Add to home screen (+3 passes)' },
+    ja: { head: '閲覧券0枚 — 無料で集める方法', nyang: '🪙 2,000万両 → 閲覧券1枚', pet: '🐾 コンパニオンを育てる（5回で +1枚）', shop: '🛒 ショッピング特典', install: '📲 ホーム画面に追加（+3枚）' },
+    zh: { head: '沒有閱覽券了 — 這樣免費收集', nyang: '🪙 2,000萬金幣 → 閱覽券1張', pet: '🐾 照顧夥伴（5 次 +1 張）', shop: '🛒 購物優惠', install: '📲 加到主畫面（+3 張）' },
+    de: { head: 'Keine Pässe mehr – so sammelst du gratis', nyang: '🪙 20 Mio. Münzen → 1 Pass', pet: '🐾 Begleiter pflegen (5× → +1 Pass)', shop: '🛒 Shopping-Vorteile', install: '📲 Zum Startbildschirm (+3 Pässe)' },
+    fr: { head: 'Plus de passes — voici comment en gagner gratuitement', nyang: '🪙 20 M pièces → 1 passe', pet: '🐾 Prendre soin du compagnon (5× → +1 passe)', shop: '🛒 Avantages boutique', install: '📲 Ajouter à l’écran d’accueil (+3 passes)' },
+    es: { head: 'Sin pases — así consigues más gratis', nyang: '🪙 20 M monedas → 1 pase', pet: '🐾 Cuidar a tu compañero (5× → +1 pase)', shop: '🛒 Ventajas de tienda', install: '📲 Añadir a pantalla de inicio (+3 pases)' }
   };
   var KP_GATE_SUBLINE_TXT = {
     ko: '매번 모으기 번거로우시다면? 월 ₩2,900 구독으로 광고 없이 바로 보기',
@@ -2586,7 +2586,7 @@
       box.querySelector('.mz-gate__bhead').textContent = hub.head;
       var chips = box.querySelector('.kp-gate-hub__chips');
       var links = [
-        ['game', 'https://korenart.kr/play/' + uiLang7() + '/'],
+
         ['nyang', 'https://korenart.kr/play/' + uiLang7() + '/?nyang=1'],
         ['pet', 'https://korenart.kr/pet/' + uiLang7() + '/'],
         ['shop', 'https://korenart.kr/shop/' + uiLang7() + '/']
@@ -2711,11 +2711,11 @@
       '<p class="mz-gate__note"></p>' +
       '<a class="mz-gate__store" rel="noopener"></a>' +
       '</section>' +
-      /* ③ 무료 게임 놀이터 */
-      '<section class="mz-gate__block mz-gate__block--play" id="mz-gate-play">' +
-      '<p class="mz-gate__bhead" id="mz-gate-play-head"></p>' +
-      '<a class="mz-gate__play" id="mz-gate-play-link" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
-      '</section>' +
+
+
+
+
+
       '<div class="mz-gate__unlock">' +
       '<label for="mz-gate-code"></label>' +
       '<div class="mz-gate__row"><input id="mz-gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
@@ -2845,15 +2845,15 @@
     if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
     else store.style.display = "none";
 
-    /* ③ 무료 게임 놀이터 */
-    put("#mz-gate-play-head", bt.play);
-    var play = g.querySelector("#mz-gate-play-link");
-    if (play) {
-      play.href = "https://korenart.kr/play/" + uiLang7() + "/";
-      var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
-      var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
-      var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
-    }
+
+
+
+
+
+
+
+
+
 
     g.querySelector(".mz-gate__x").setAttribute("aria-label", t.close);
     g.querySelector(".mz-gate__unlock>label").textContent = t.unlockLabel;
@@ -3226,15 +3226,15 @@
       '<p class="mz-gate__soon"></p>' +
       '<a class="mz-gate__buy" rel="noopener"></a>' +
       '<p class="mz-gate-inline__msg"></p>' +
-      '</div>' +
-      '<div class="mz-gate-inline__blk mz-gate-inline__blk--play">' +
-      '<span class="mz-gate__bhead"></span>' +
-      '<a class="mz-gate__play" href="https://korenart.kr/play/' + uiLang7() + '/" rel="noopener"><span class="mz-gate__play-tx"><span class="mz-gate__play-t"></span><small class="mz-gate__play-s"></small></span><span class="mz-gate__play-go"></span></a>' +
       '</div>';
+
+
+
+
     var bh = box.querySelectorAll(".mz-gate__bhead");
     if (bh[0]) bh[0].textContent = ivt.head || bt.free;
     if (bh[1]) bh[1].textContent = bt.paid;
-    if (bh[2]) bh[2].textContent = bt.play;
+
     var invBtn = box.querySelector("button.mz-gate-inline__invite");
     invBtn.textContent = ivt.inline || (ivt.mailT + " " + ivt.friendT);
     invBtn.addEventListener("click", function () { openGate(); });
@@ -3257,10 +3257,10 @@
       a.style.display = "none"; a.removeAttribute("href");
       msg.textContent = itxt.pending || (t.title + " — " + t.sub);
     }
-    var play = box.querySelector(".mz-gate__play");
-    var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
-    var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
-    var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
+
+
+
+
 
     if (!isAdFreeOrTrial() && offerCfg(ilang)) {
       var ipb = pickleBoxFor(ilang);
@@ -5005,28 +5005,28 @@
   } catch (e) {}
 })();
 
-(function (d) {
-  var copy = {
-    ko:['무료 게임 놀이터','맞고·바둑·장기·낱말 퍼즐을 즐겨 보세요'],
-    en:['Free games','Explore the game collection and choose a level.'],
-    ja:['無料ゲーム','好きなゲームと難易度を選んでください。'],
-    zh:['免費遊戲','挑選喜歡的遊戲和難度。'],
-    de:['Kostenlose Spiele','Wählen Sie ein Spiel und eine Schwierigkeitsstufe.'],
-    fr:['Jeux gratuits','Choisissez un jeu et un niveau de difficulté.'],
-    es:['Juegos gratuitos','Elige un juego y un nivel de dificultad.']
-  };
-  function refresh() {
-    var lang=(d.documentElement.lang||'').split('-')[0];
-    if(!Object.prototype.hasOwnProperty.call(copy,lang))return;
-    d.querySelectorAll('[data-kn-play-wrap]').forEach(function(wrap){
-      var title=wrap.querySelector('.kn-play-entry__title'),sub=wrap.querySelector('.kn-play-entry__sub');
-      if(title) title.textContent=copy[lang][0];
-      if(sub) sub.textContent=copy[lang][1];
-    });
-  }
-  if (d.readyState==='loading') d.addEventListener('DOMContentLoaded',refresh);
-  else refresh();
-})(document);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 (function(w,d){
   'use strict';
