@@ -735,6 +735,27 @@
     try { if (KIND === 'shop' || KIND === 'community' || KIND === 'fortune' || KIND === 'tarot' || KIND === 'play') initSlotFallback(); } catch (e3) {}
   }
 
+  // A non-interactive house message in its own row, outside the playing surface.
+  function gameBand(){
+    var bar=document.getElementById('gv-ad-top');
+    if(!bar||bar.children.length)return;
+    var copy={ko:'AI 인생 상담 · 사주·운세에서 만나보세요',en:'AI Life Guide · Explore Fortune',ja:'AI人生相談 · 占いでチェック',zh:'AI 人生諮詢 · 前往命理運勢',de:'KI-Lebensberatung · Im Horoskop entdecken',fr:'Conseils de vie par IA · Voir l’horoscope',es:'Orientación con IA · Ver horóscopo'};
+    function sync(){
+      var on=state()==='free' && !document.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content');
+      bar.style.setProperty('display',on?'block':'none','important');
+      if(!on){bar.textContent='';return;}
+      bar.dataset.kpBand='1';
+      bar.textContent=T.ad+' · '+copy[LANG];
+    }
+    var guard=document.createElement('style');guard.textContent='body:has(.result--modal) #gv-ad-top[data-kp-band]{visibility:hidden!important}';document.head.appendChild(guard);
+    bar.style.cssText='position:static!important;flex:0 0 24px!important;height:24px!important;min-height:0!important;line-height:24px!important;font-size:12px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#193b69;pointer-events:none';
+    sync();
+    document.addEventListener('kp:adfree',sync);
+    new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('km:member',sync);
+    g.addEventListener('storage',sync);g.addEventListener('pageshow',sync);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gameBand);else gameBand();
   g.KPV15 = {
     request: requestAd,
     partner: function(parent, index){
