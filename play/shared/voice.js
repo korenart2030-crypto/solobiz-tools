@@ -1,14 +1,3 @@
-/* GAMEOK — 🔊 찰진 리액션 음성 + 피아(나/상대) 위치 배지 2026-12-22
-   ------------------------------------------------------------------
-   · shared/voice/ko/*.mp3 — 짧고 약 올리는 실제 목소리 클립 (speech CLI 생성 · 정규화)
-   · KP.voice.say(name, opts)          : 클립만 재생 (음소거 토글 knplay_sfx 준수 · 실패 시 조용히 무시)
-   · KP.voice.callout(name, who, opts) : 위치 배지 + 음성
-        who = 'me'  → 화면 아래(플레이어 쪽) · 에메랄드/골드 테두리 · "나" 배지
-        who = 'opp' → 화면 위(상대/AI 쪽)   · 코랄/레드 테두리   · "상대" 배지
-        opts = { text, sub, ms, ko }
-   · 음성 클립은 한국어(ko)만 — 다른 언어 페이지에서는 배지 글자만 현지어로 표시.
-     (게임 용어 콜아웃은 opts.ko = true 로 한국어 페이지가 아니어도 클립 재생)
-   · 서비스워커 CORE 에 mp3 는 넣지 않는다 — 첫 재생 때 브라우저가 받아 캐시. 파일 없음·차단·무음원이어도 오류 0. */
 (function () {
   'use strict';
   var KP = window.KP = window.KP || {};
@@ -31,9 +20,15 @@
     do: '도!', gae: '개!', geol: '걸!', yut: '윷!', mo: '모!', japatta: '잡았다!',
     win: '승리!', lose: '패배', allin: '올인!'
   };
-  var DOT = { ko: 'voice/ko/', en: 'voice/ko/', ja: 'voice/ko/', zh: 'voice/ko/', de: 'voice/ko/', fr: 'voice/ko/', es: 'voice/ko/' };
-
-  var audioCache = {}, lastAudio = null, warmed = false;
+  var actionVoice = {"ko":" promote capture lost draw blackjack threat oneaway mustcap king trick hand yaku check mate bust flip ","en":" mate promote capture lost draw bust blackjack pass threat oneaway mustcap flip trick hand yaku check ","ja":" mate promote capture lost draw bust blackjack pass mustcap flip natural hand yaku check ","zh":" mate capture lost draw bust blackjack pass threat oneaway mustcap flip king trick hand yaku check ","de":" mate promote capture lost draw blackjack pass threat oneaway mustcap flip king trick hand yaku check ","fr":" mate promote capture lost draw blackjack pass threat oneaway mustcap flip king trick natural hand yaku check ","es":" mate promote capture draw bust blackjack pass threat oneaway mustcap flip king natural hand yaku check "};
+  var audioCache = {}, lastAudio = null, lastCue = '', lastTime = 0;
+  function hasReaction(lang, name) {
+    return /^[a-z]+$/.test(name) && (actionVoice[lang] || '').indexOf(' ' + name + ' ') >= 0;
+  }
+  function stop() {
+    if (lastAudio) { try { lastAudio.pause(); } catch (e) {} }
+    lastAudio = null;
+  }
   var badges = { me: null, opp: null }, badgeTimers = { me: 0, opp: 0 };
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -41,50 +36,34 @@
     try { if (KP.sfx && KP.sfx.isEnabled) return !!KP.sfx.isEnabled(); } catch (e) {}
     return lsGet('knplay_sfx') !== '0';
   }
-  function clipUrl(name) {
-    var d = DOT[(KP.lang || 'ko')] ? (KP.lang || 'ko') : 'ko';
-    if (d !== 'ko') d = 'ko';   /* 1차: 한국어 클립만 제공 */
-    if (BASE) return BASE + 'voice/' + d + '/' + name + '.mp3';
-    return (window.KP_VOICE_BASE || '../shared/') + 'voice/' + d + '/' + name + '.mp3';
-  }
   function audioFor(name) {
-    if (!CLIPS[name]) return null;
-    if (audioCache[name]) return audioCache[name];
-    try {
+    var lang = KP.lang || 'ko';
+    if (!/^(ko|en|ja|zh|de|fr|es)$/.test(lang)) return null;
+    if (!hasReaction(lang,name) && !(/^(win|lose|allin)$/.test(name) || (lang === 'ko' && Object.prototype.hasOwnProperty.call(CLIPS,name)))) return null;
+    var path = 'voice/' + lang + '/' + name + '.mp3';
+    if (!audioCache[path]) {
       var a = new Audio();
-      a.preload = 'auto';
-      a.src = clipUrl(name);
-      try { a.setAttribute('data-kp-voiceclip', name); } catch (e) {}
-      audioCache[name] = a;
-      return a;
-    } catch (e) { return null; }
+      a.preload = 'none';
+      a.src = (BASE || window.KP_VOICE_BASE || '../shared/') + path;
+      a.setAttribute('data-kp-voiceclip', name);
+      audioCache[path] = a;
+    }
+    return audioCache[path];
   }
-  function warm() {
-    if (warmed) return; warmed = true;
-    try { for (var k in CLIPS) { if (CLIPS.hasOwnProperty(k)) audioFor(k); } } catch (e) {}
-  }
-  try {
-    window.addEventListener('pointerdown', function () {
-      warm();
-      /* 첫 터치에서 짧게 '잠금 해제' — 이후 setTimeout 안에서도 클립이 재생되게 */
-      try {
-        var a = audioFor('do'); if (a) { var v = a.volume; a.volume = 0.01; var pr = a.play(); if (pr && pr.then) pr.then(function () { try { a.pause(); a.currentTime = 0; a.volume = 1; } catch (e) {} }).catch(function () { try { a.volume = 1; } catch (e2) {} }); else { a.volume = v; } }
-      } catch (e) {}
-    }, { passive: true, once: true });
-  } catch (e) {}
-
-  /* 음성 클립 재생 — 성공적으로 재생을 시도했으면 true. 음소거·미지원·실패 시 false (오류 없음) */
   function say(name, opts) {
     opts = opts || {};
-    if (!CLIPS[name]) return false;
+    var scene = hasReaction(KP.lang || 'ko',name);
+    if (!scene && !Object.prototype.hasOwnProperty.call(CLIPS,name)) return false;
+    var moment = Date.now();
+    if (lastCue === name && moment-lastTime < 800) return false;
+    if (scene && name !== 'draw' && (moment-lastTime < 1800 || (lastAudio && !lastAudio.paused && !lastAudio.ended))) return false;
     if (!isEnabled()) return false;
-    if ((KP.lang || 'ko') !== 'ko' && !opts.ko) return false;
     try {
       var a = audioFor(name); if (!a) return false;
       if (lastAudio && lastAudio !== a) { try { lastAudio.pause(); } catch (e0) {} }
-      lastAudio = a;
+      lastAudio = a; lastTime = moment; lastCue = name;
       try { a.currentTime = 0; } catch (e1) {}
-      a.volume = (opts.vol == null ? 0.96 : opts.vol);
+      a.volume = (opts.vol == null ? (scene ? 0.78 : 0.94) : opts.vol);
       var p = a.play();
       if (p && p.catch) p.catch(function () { /* 자동재생 차단·파일 없음 → 조용히 무시 */ });
       return true;
@@ -108,6 +87,7 @@
     opts = opts || {};
     try {
       if (typeof document === 'undefined' || !document.body) return null;
+      if (KP.lang && KP.lang !== 'ko' && !opts.text) return null;
       var side = (who === 'opp') ? 'opp' : 'me';
       clearBadge(side);
       var el = KP.h ? KP.h('div', {
@@ -190,6 +170,9 @@
     var base = opts.text != null ? opts.text : gtext(key);
     var txt = base + (extra == null ? '' : String(extra));
     var ms = opts.ms == null ? 1400 : opts.ms;
+    if (!opts.clip && hasReaction(KP.lang || 'ko',key)) {
+      try { return callout(key, who, {text:txt, sub:opts.sub, ms:ms}); } catch (ignore) {}
+    }
     if (opts.clip) {
       try { return callout(opts.clip, who, { text: txt, sub: opts.sub, ms: ms, ko: opts.ko }); } catch (e) {}
     }
@@ -197,5 +180,5 @@
     return false;
   }
 
-  KP.voice = { CLIPS: CLIPS, say: say, callout: callout, showBadge: showBadge, clear: clearAll, isEnabled: isEnabled, whoLabel: whoLabel, game: game, gtext: gtext, GAME_TXT: GAME_TXT };
+  KP.voice = { stop: stop, CLIPS: CLIPS, say: say, callout: callout, showBadge: showBadge, clear: clearAll, isEnabled: isEnabled, whoLabel: whoLabel, game: game, gtext: gtext, GAME_TXT: GAME_TXT };
 })();

@@ -243,6 +243,16 @@
 
       reorder(pills, pills ? [].slice.call(pills.querySelectorAll('.sh-pill')) : [], scores, true);
       reorder(blocks, blocks ? [].slice.call(blocks.querySelectorAll('.sh-catblock')) : [], scores, true);
+
+      if (blocks) {
+        var __w156cards = [].slice.call(blocks.querySelectorAll('[data-w156-card]'));
+        for (var __ci = 0; __ci < __w156cards.length; __ci++) {
+          var __wcard = __w156cards[__ci];
+          var __wg = (__wcard.getAttribute('data-w156-gap') || '').split('-')[0];
+          var __wcat = blocks.querySelector('.sh-catblock[data-cat="' + __wg + '"]');
+          if (__wcat) blocks.insertBefore(__wcard, __wcat.nextSibling);
+        }
+      }
       reorder(deals, pickNodes(deals), scores, false);
       reorder(best, pickNodes(best), scores, false);
       markTop(any ? scores : {});
@@ -330,11 +340,8 @@
   try { window.addEventListener('load', fit); window.addEventListener('resize', fit); } catch (e) {}
 })();
 
-/* ==== Wave 15.5 (#75664) — 쇼핑 클릭 열람권 가드 보강 ====
-   · 예전: 클릭 시각(p.t)만 저장 → 페이지가 계속 보여도 8초 후 지급 / 탭을 닫았다 다시 열면 즉시 지급(구멍)
-   · 이제: ① 클릭은 '구경 시작'만 기록  ② 실제로 이 창이 hidden/blur 된 시각(left)을 따로 기록
-            ③ 돌아와서 left 로부터 최소 5초 이상 실제로 머문 경우에만 지급
-            ④ hidden/blur 를 한 번도 겪지 않았거나, 다른 세션에서 남은 stale pending 은 지급 없이 폐기 */
+
+
 (function () {
   var K = 'knplay_shop_click_day_v1';
   var KPENDING = 'knplay_shop_click_pending_v1';

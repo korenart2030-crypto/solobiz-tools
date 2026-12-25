@@ -91,7 +91,7 @@
       else if (lv <= 4) val += Math.random() * 7;
       else if (lv <= 6) val += Math.random() * 3;
       else if (lv <= 7) val += Math.random() * 1.2;
-      else val += Math.random() * 0.8;   /* 2026-12-23 — 최고 난이도(lv8)도 확률 0으로 죽지 않는다 */
+      else val += Math.random() * 0.8;   
       /* 2026-12-23 — AI마다 라운드 성향(안전~적극?)을 살짝 달리해 매 판 수가 달라진다 */
       var mood = (st.aiMood || (st.aiMood = [Math.random(), Math.random(), Math.random(), Math.random()]));
       if (lv >= 5) val += (mood[p] - 0.5) * (2.2 / Math.max(1, lv - 3));
@@ -132,7 +132,13 @@
         }
       });
       root.appendChild(status); root.appendChild(chip); root.appendChild(wrap); root.appendChild(KP.h('div', { class: 'v6row' }, [hintBtn, KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })])); root.appendChild(holder);
-      ctx.onCleanup(function () { over = true; });
+      var pending = new Set();
+      function later(fn, delay) {
+        var wait = KP.pieceTime ? Math.max(delay, KP.pieceTime(delay)) : delay;
+        var timer = setTimeout(function () { pending.delete(timer); fn(); }, wait);
+        pending.add(timer);
+      }
+      ctx.onCleanup(function () { over = true; pending.forEach(function (t) { clearTimeout(t); }); pending.clear(); });
 
       var HT_SUIT_MAP = [3, 2, 0, 1]; /* ♣♦♠♥ → art(♠♥♦♣) */
       function cardEl(c, opts) {
@@ -214,7 +220,7 @@
         var starter = 0;
         for (var z = 0; z < 4; z++) if (S.hands[z].some(function (c) { return c.s === 0 && c.r === 2; })) starter = z;
         S.leader = starter; S.turn = starter; busy = false; paint();
-        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 160); }
+        if (S.turn !== 0) { busy = true; paint(); later(aiStep, 620); }
       }
       function doPass() {
         if (S.passed.length !== 3 || busy) return;
@@ -240,16 +246,16 @@
         if (c.s === 3) S.heartsBroken = true;
         KP.v6.sfx('card');
         paint();
-        if (S.trick.length === 4) { busy = true; paint(); setTimeout(resolveTrick, 200); return; }
+        if (S.trick.length === 4) { busy = true; paint(); later(resolveTrick, 680); return; }
         S.turn = (p + 1) % 4;
-        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 120); }
+        if (S.turn !== 0) { busy = true; paint(); later(aiStep, 600); }
         else { busy = false; paint(); }
       }
       function aiStep() {
         if (over) return;
         if (S.turn === 0) { busy = false; paint(); return; }
         var c = aiPlay(S, S.turn, lv);
-        if (!c) { S.turn = (S.turn + 1) % 4; setTimeout(aiStep, 250); return; }
+        if (!c) { S.turn = (S.turn + 1) % 4; later(aiStep, 650); return; }
         playCard(S.turn, c);
       }
       function resolveTrick() {
@@ -261,8 +267,8 @@
         if (gained > 0) vc(win === 0 ? 'me' : 'opp', 'trick', '', { ms: 1350, sub: '+' + gained + ' ♥ · P' + (win + 1) });
         S.trick = []; S.led = -1; S.leader = win; S.turn = win; S.trickNo = (S.trickNo || 0) + 1;
         paint();
-        if (S.hands[0].length === 0 && S.hands[1].length === 0) { setTimeout(endRound, 250); return; }
-        if (S.turn !== 0) { busy = true; paint(); setTimeout(aiStep, 120); }
+        if (S.hands[0].length === 0 && S.hands[1].length === 0) { later(endRound, 650); return; }
+        if (S.turn !== 0) { busy = true; paint(); later(aiStep, 600); }
         else { busy = false; paint(); }
       }
       function endRound() {
@@ -279,7 +285,7 @@
         paint();
         var maxScore = Math.max.apply(null, S.scores);
         if (maxScore >= goal) { finish(); return; }
-        setTimeout(newRound, 320);
+        later(newRound, 320);
       }
       function finish() {
         over = true;

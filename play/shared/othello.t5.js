@@ -106,7 +106,7 @@
     for (var i = 0; i < moves.length; i++) {
       var t = clone(st); apply(t, moves[i].r, moves[i].c, p);
       var v = search(t, p, cfg.d - 1, -Infinity, Infinity, 3 - p, cfg.cor);
-      /* 2026-12-23 — 최고 단계(err 0)도 근소한 수 사이에서 미세한 확률 분기를 남긴다 */
+      
       v = v *(1 + (rr() - 0.5) * 0.03);
       if (v > bestV) { bestV = v; best = moves[i]; }
     }
@@ -203,9 +203,9 @@
           var om = legal(st, 3 - next);
           if (!om.length) { finish(); return; }
           if (next === 2) { ctx.toast(KP.t('oth_pass')); vc('opp', 'pass', '', { ms: 1200 }); afterMove(1); __t(paint, 30); return; }
-          ctx.toast(KP.t('oth_pass')); vc('me', 'pass', '', { ms: 1200 }); busy = true; paint(); __t(function () { aiTurn(); }, 400); return;
+          ctx.toast(KP.t('oth_pass')); vc('me', 'pass', '', { ms: 1200 }); busy = true; paint(); __t(function () { aiTurn(); }, 700); return;
         }
-        if (next === 2) { busy = true; paint(); __t(aiTurn, 320); }
+        if (next === 2) { busy = true; paint(); __t(aiTurn, 700); }
         else { busy = false; paint(); }
       }
       function aiTurn() {

@@ -170,5 +170,20 @@ window.CONSULT_I18N = {
  "listeningFull": "Listening… tap again when you're done",
  "micCoach1": "Typing is a hassle? Tap this big microphone button and just speak comfortably!",
  "micCoach2": "Don't hold it — just tap once! Take your time; it won't cut you off. When you're done, tap [■ I'm done].",
- "micEmpty": "Nothing heard yet. Tap the big microphone button and speak again."
+ "micEmpty": "Nothing heard yet. Tap the big microphone button and speak again.",
+ "autoMemberTag": "Members · no order number needed",
+ "autoMemberHint": "When you’re signed in, your consultation opens right away by the email you paid with — no order number needed!",
+ "autoOpenBtnLogin": "Sign in and open automatically",
+ "autoOpenBtnReady": "Start my consultation",
+ "autoPaidReady": "Your paid consultation ({n}) is ready — one tap opens it.",
+ "autoNoOrder": "No paid consultation found for this email yet. Sign in with the same email you paid with.",
+ "autoNeedLogin": "Sign in and we’ll find your paid consultation by your email automatically.",
+ "guestSummary": "Only if you paid as a guest, enter your order number here.",
+ "guestLoginHint": "If you’re a member, just sign in and it opens without an order number.",
+ "payOr": "or pay and start right away",
+ "petAutoMsg": "Sign in and it opens right away — no order number needed!",
+ "errEmailNoOrder": "No paid consultation was found for this email. Please check it matches the email you paid with.",
+ "errOrderRefunded": "This order has been refunded. A new purchase opens right away.",
+ "errEmailMismatch": "This email differs from the one you paid with. Please sign in with the payment email.",
+ "errLoginRequired": "Your sign-in expired. Please sign in again."
 };

@@ -400,7 +400,7 @@
             return;
           }
           side = 'r'; statusText(); paint();
-        }, 220);
+        }, 700);
       }
       function undo() {
         if (D || busy || over || !snaps.length) return;

@@ -185,7 +185,7 @@
         if (sel >= 0 && i !== sel && S.b[i] === 0 && reachable(S.b, sel).indexOf(i) >= 0) {
           S.b[sel] = 0; S.b[i] = 1; sel = -1; moves++; KP.v6.sfx('piece'); paint();
           if (inCamp(S, 'me')) { finish(true); return; }
-          busy = true; paint(); setTimeout(aiFn, 90); return;
+          busy = true; paint(); setTimeout(aiFn, 680); return;
         }
         if (S.b[i] === 1) { sel = (sel === i ? -1 : i); KP.v6.sfx('click'); paint(); return; }
         sel = -1; paint();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>/* r01c SW registration cache-buster: CF edge caches /sw.js 4h; normalize register('.../sw.js') to ?v=20261223u1 */!function(){try{var c=navigator&&navigator.serviceWorker;if(!c||c.register.__swb)return;var r=c.register.bind(c);var w=function(u,o){try{if(/\/sw\.js(\?|$)/.test(String(u)))u=String(u).replace(/(\/sw\.js)(\?.*)?$/,'$1?v=20261225w5');}catch(e){}return r(u,o);};w.__swb=1;try{c.register=w;}catch(e){try{Object.defineProperty(c,'register',{value:w,configurable:true});}catch(e2){}}}catch(e){}}();</script>
+<script>/* r01c SW registration cache-buster: CF edge caches /sw.js 4h; normalize register('.../sw.js') to ?v=20261223u1 */!function(){try{var c=navigator&&navigator.serviceWorker;if(!c||c.register.__swb)return;var r=c.register.bind(c);var w=function(u,o){try{if(/\/sw\.js(\?|$)/.test(String(u)))u=String(u).replace(/(\/sw\.js)(\?.*)?$/,'$1?v=20261225w6');}catch(e){}return r(u,o);};w.__swb=1;try{c.register=w;}catch(e){try{Object.defineProperty(c,'register',{value:w,configurable:true});}catch(e2){}}}catch(e){}}();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -260,9 +260,9 @@ body.comic footer{border-top:1px solid #1b2534;color:#64748b}
 @media(max-width:640px){ .badge{display:none} select{max-width:150px;font-size:12px;padding:6px 8px} .topin{gap:6px;padding:8px 10px} #pager{top:86px;bottom:50px} }
 </style>
 <link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261223u4">
-<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261225w5">
-  <link rel="stylesheet" href="/assets/css/kp-clean-white-skin.css?v=20261225w5" data-kp-white-skin="1">
-<!--W15SPOT:BEGIN--><link rel="stylesheet" href="https://korenart.kr/assets/wave15/css/kp-sub-spotlight.css?v=20261225w5"><!--W15SPOT:END--></head>
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261225w6">
+  <link rel="stylesheet" href="/assets/css/kp-clean-white-skin.css?v=20261225w6" data-kp-white-skin="1">
+<!--W15SPOT:BEGIN--><link rel="stylesheet" href="https://korenart.kr/assets/wave15/css/kp-sub-spotlight.css?v=20261225w6"><!--W15SPOT:END--></head>
 <body class="comic">
 <header class="top">
   <div class="topin">
@@ -308,7 +308,10 @@ body.comic footer{border-top:1px solid #1b2534;color:#64748b}
     <div class="checklist" id="cme-chk" style="margin-top:8px"><label class="chk"><input type="checkbox"><span><b>고정비 통장·생활비 통장·저축 통장을 나눈다</b><small>1화 1컷 팁 — 고정비 3분할</small></span></label><label class="chk"><input type="checkbox"><span><b>카드 명세서에서 매달 같은 금액을 찾는다</b><small>2화 1컷 팁 — 구독 감사 3단계</small></span></label><label class="chk"><input type="checkbox"><span><b>30일 동안 안 쓴 구독은 오늘 해지한다</b><small>안 쓰는 구독은 ‘작은 월세’다</small></span></label><label class="chk"><input type="checkbox"><span><b>결제일 알림을 목록으로 만들어 둔다</b><small>2화 1컷 팁 — 구독 감사 3단계</small></span></label></div>
   </section>
   <div class="quick" style="background:#0b1220;border-color:#1b2534"><b>1~2화 웹툰 보기</b> — 위 도구 모음에서 ‘세로 웹툰 / 페이지’를 바꾸고, 오른쪽 위에서 화를 고를 수 있습니다. 1·2화는 14컷 전체가 열려 있습니다.</div>
-  <div id="scroll"></div>
+  <div id="scroll">
+    <section id="ep1" style="scroll-margin-top:90px"><div class="ephead"><div class="n">1화</div><h2></h2><p></p></div></section>
+    <section id="ep2" style="scroll-margin-top:90px"><div class="ephead"><div class="n">2화</div><h2></h2><p></p></div></section>
+  </div>
   <div id="pager"></div>
   <section class="buy" id="buy">
     <div class="bk">FULL COMIC · 1~10화 완결</div>
@@ -370,16 +373,18 @@ body.comic footer{border-top:1px solid #1b2534;color:#64748b}
     pager.appendChild(frag);
   }
   function buildScroll(){
-    var out = '', last = null;
     DATA.panels.forEach(function(p, i){
-      if (p.ep !== last){
-        last = p.ep;
-        out += '<div class="ephead" id="ep'+p.ep+'"><div class="n">'+p.ep+'화</div><h2>'+p.title+'</h2><p>'+p.hook+'</p></div>';
+      var episode = scroller.querySelector('#ep' + p.ep);
+      if (!i || DATA.panels[i-1].ep !== p.ep) {
+        episode.querySelector('h2').textContent = p.title;
+        episode.querySelector('p').textContent = p.hook || '';
       }
-      out += '<figure><img src="'+p.src+'" alt="'+p.alt+'" loading="'+(i<4?'eager':'lazy')+'" data-i="'+i+'"></figure>';
+      var figure = document.createElement('figure'), img = document.createElement('img');
+      img.loading = i < 4 ? 'eager' : 'lazy';
+      img.dataset.i = i; img.alt = p.alt || ''; img.src = p.src;
+      figure.appendChild(img); episode.appendChild(figure);
     });
-    if (DATA.cta) out += DATA.cta;
-    scroller.innerHTML = out;
+    if (DATA.cta) scroller.insertAdjacentHTML('beforeend', DATA.cta);
   }
   function setBar(v){ bar.style.width = Math.max(0, Math.min(100, v)) + '%'; }
   function label(){
@@ -492,19 +497,29 @@ body.comic footer{border-top:1px solid #1b2534;color:#64748b}
   function syncBottom(){ if(!bt) return; bt.style.display = body.classList.contains('page') ? 'flex' : 'none'; }
   document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(syncBottom, 0); }); });
   syncBottom();
+  function openEpisode(){
+    var match = /^#ep([12])$/.exec(window.location.hash);
+    if (!match) return;
+    var n = Number(match[1]);
+    if (body.classList.contains('page')) { mode('webtoon', true); syncBottom(); }
+    goto(DATA.panels.findIndex(function(p){ return p.ep === n; }));
+    document.getElementById('ep' + n).scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', openEpisode);
+  openEpisode();
 })();
 </script>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261225w5" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261225w5" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261225w6" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261225w6" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261224w11" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261225w5" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261225w5" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261224w11" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261225w6" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261225w6" defer></script>
 <script src="/assets/js/back-to-top.js?v=20261224bt2" defer></script>
 
 <!-- WAVE14-PET-HOUSE-20261224 -->
-<link rel="stylesheet" href="/pet/shared/pet-house-floating.css?v=20261225w5" data-kp-pet-house="css">
-<script src="/pet/shared/i18n/ko.js?v=20261225w5" defer></script>
+<link rel="stylesheet" href="/pet/shared/pet-house-floating.css?v=20261225w6" data-kp-pet-house="css">
+<script src="/pet/shared/i18n/ko.js?v=20261225w6" defer></script>
 <script src="/pet/shared/pet-live-adapter.js?v=20261224w10" defer></script>
 <script src="/pet/shared/pet-core.js?v=20261224w10" defer></script>
-<script src="/pet/shared/pet-house-floating.js?v=20261225w5" data-lang="ko" data-room="/pet/ko/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
+<script src="/pet/shared/pet-house-floating.js?v=20261225w6" data-lang="ko" data-room="/pet/ko/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
 <!-- /WAVE14-PET-HOUSE-20261224 -->
-<!--W15SPOT-B:BEGIN--><script src="https://korenart.kr/assets/wave15/js/kp-sub-spotlight.js?v=20261225w5" defer></script><!--W15SPOT-B:END--></body>
+<!--W15SPOT-B:BEGIN--><script src="https://korenart.kr/assets/wave15/js/kp-sub-spotlight.js?v=20261225w6" defer></script><!--W15SPOT-B:END--></body>
 </html>

@@ -232,3 +232,20 @@ body.c-page *{box-sizing:border-box;}
 .c-subcred__hint{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--c-muted);text-align:center;}
 .c-subcred__err{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--c-bad);text-align:center;}
 /* ==== end CONSULT-SUBCREDITS-20261224 ==== */
+
+
+.c-auto{margin:2px 0 4px;padding:12px 12px 10px;border:1.5px solid #B6C6E8;border-left:5px solid var(--c-navy);border-radius:14px;background:#F4F8FF;}
+.c-auto__tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.02em;color:#10368B;background:#E3ECFF;border-radius:999px;padding:2px 8px;margin:0 0 6px;}
+.c-auto__hint{margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.5;color:#14203A;word-break:keep-all;}
+.c-auto__state{margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.5;color:#3A4761;word-break:keep-all;}
+.c-auto.is-ready{background:#F0FBF3;border-color:#9FD3AE;border-left-color:#15803D;}
+.c-auto.is-ready .c-auto__tag{background:#DCF5E4;color:#14532D;}
+.c-auto__btn{margin:2px 0 0;}
+.c-modal__or{margin:10px 0 4px;text-align:center;font-size:12px;font-weight:800;color:#5B6675;}
+.c-guest{margin:0;padding:0;}
+.c-guest__sum{cursor:pointer;list-style:none;font-size:13px;font-weight:800;line-height:1.5;color:var(--c-ink2);padding:9px 0;word-break:keep-all;}
+.c-guest__sum::-webkit-details-marker{display:none;}
+.c-guest__sum::after{content:' ▾';font-size:11px;color:var(--c-muted);}
+.c-guest[open] .c-guest__sum::after{content:' ▴';}
+.c-guest__hint{margin:0 0 8px;font-size:12px;font-weight:700;color:#5B6675;line-height:1.5;word-break:keep-all;}
+

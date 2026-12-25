@@ -236,7 +236,7 @@
           /* AI 콜 */
           rs.aiCommitted += ANTE; rs.pot += ANTE;
           revealAndResolve();
-        }, 420);
+        }, 720);
       }
       function humanCall() {
         if (over || !roundState || roundState.phase !== 'bet') return;

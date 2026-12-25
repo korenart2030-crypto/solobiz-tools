@@ -189,3 +189,130 @@ html body:has(.roommodal-back) #kphFloat.kphf,
 html body:has(.kp-spot-ov) #kphFloat.kphf,
 html body:has(.result.result--modal) #kphFloat .kphf-cap,
 html body:has(.roommodal-back) #kphFloat .kphf-cap { display: none !important; }
+/* companion-motion-v2 */
+
+html body #kphFloat.kphf .kphf-house{width:52px!important;height:52px!important;flex:0 0 52px!important}
+html body #kphFloat.kphf .kphf-face{inset:4px}
+html body #kphFloat.kphf .kphf-ticket,html body #kphFloat.kphf .kphf-x{min-width:44px;min-height:44px;font-size:17px}
+html body #kphFloat.kphf .kphf-panel{top:calc(var(--kphf-top,8px) + 110px)!important;max-height:calc(100dvh - var(--kphf-top,8px) - 122px)}
+html body #kphFloat .kphf-guest{padding-right:42px}
+html body #kphFloat .kphf-head{padding-right:36px}
+html body #kphFloat .kphf-panel :is(button,a){min-height:44px}
+html body #kphFloat .kphf-panel :is(button,a,.kphf-name,.kphf-guest){font-size:17px;line-height:1.5}
+.kp-companion{width:100%;height:100%;display:grid;place-items:center;font-size:28px;line-height:1;pointer-events:none}
+.kpb-intro__petwrap .kp-companion{font-size:72px}
+html body #kphFloat .kp-wag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%;opacity:0;pointer-events:none}
+@keyframes kp-curious{0%,54%,98%,100%{opacity:0}61%,93%{opacity:1}}
+@keyframes kp-hello{0%,100%{transform:none}30%{transform:translateY(-3px) rotate(-9deg)}58%{transform:translateY(1px) rotate(6deg)}78%{transform:rotate(-4deg)}}
+@keyframes kp-listen{0%,84%,100%{transform:none}90%{transform:rotate(-6deg) translateY(-1px)}95%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.playing):not(.detail-open) #kphFloat .kp-wag.is-ready{animation:kp-curious 10s ease-in-out infinite}
+ body:not(.playing):not(.detail-open) #kphFloat .kphf-house[data-greet] .kp-wag.is-ready{animation:none;opacity:1}
+ body:not(.playing):not(.detail-open) #kphFloat .kphf-face{animation:kp-listen 8s ease-in-out infinite}
+ body #kphFloat.kphf .kphf-house[data-greet] .kphf-face{animation:kp-hello 1.1s ease-in-out}
+ body #kphFloat.kphf .kphf-house[data-greet=read] .kphf-face{animation:kp-listen 1.2s ease-in-out reverse}
+ body:is(.playing,.detail-open) #kphFloat .kp-companion *{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){html body #kphFloat,html body #kphFloat *{animation:none!important;transition:none!important}}
+@media(max-height:490px){html body #kphFloat.kphf .kphf-panel{top:6px!important;max-height:calc(100dvh - 12px)}}
+
+html body #kphFloat .kphf-img[src*="/pet/puppy_baby_"],html body #kphFloat .kphf-pimg[src*="/pet/puppy_baby_"],
+body .kpb-avatar__img[src*="/pet/puppy_baby_"],body .kpb-intro__pet:not(.kpb-intro__pet--anim)[src*="/pet/puppy_baby_"]{object-position:50% 44%}
+html body #kphFloat .kphf-img[src*="/pet/puppy_baby_"],body .kpb-avatar__img[src*="/pet/puppy_baby_"]{transform:scale(1.55)}
+
+html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf {
+  --kphf-top:4px!important;
+  top:4px!important;
+  right:6px!important;
+  transition:none!important;
+}
+html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-house {
+  width:44px!important;height:44px!important;flex-basis:44px!important;
+}
+html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket {
+  max-width:54px;padding-inline:3px;white-space:normal;overflow-wrap:anywhere;
+}
+html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket.is-vip {
+  font-size:13px;line-height:1.05;
+}
+html body.playing:has(#kphFloat) #gameview .gv-sheet {
+  overflow:hidden!important;
+}
+html body.playing:has(#kphFloat) #gameview :is(.gv-top,#gv-stagebar,#gv-roombar) {
+  margin-right:66px!important;width:auto!important;min-width:0;
+}
+html body.playing:has(#kphFloat) #gameview #gv-roombar {
+  min-height:44px;display:flex;align-items:center;
+}
+html body.playing:has(#kphFloat) #gameview #gv-roombar .roombar {
+  width:100%;min-width:0;box-sizing:border-box;
+}
+html body.playing:has(#kphFloat) #gameview #gv-body {
+  min-height:0;overflow-y:auto!important;overscroll-behavior:contain;
+}
+html body.detail-open:not(.playing):has(#kphFloat) #mpf {
+  position:sticky!important;top:0!important;z-index:90!important;
+  padding-right:66px!important;box-sizing:border-box;min-height:104px;
+}
+html:has(body.detail-open:not(.playing) #mpf) {scroll-padding-top:112px}
+@media(max-width:600px){
+  html body.detail-open:not(.playing) #mpf .mpf-brand{min-width:0!important;flex:1 1 auto!important;max-width:108px!important}
+  html body.detail-open:not(.playing) #mpf .mpf-kp{width:100%!important;min-width:0!important}
+  html body.detail-open:not(.playing) #mpf .mpf-brand img{width:100%!important;min-width:0!important;height:auto!important}
+  html body.detail-open:not(.playing) #mpf .mpf-right{flex-shrink:0!important}
+  html body.detail-open:not(.playing) #mpf .kptabs__track a{font-size:clamp(13px,4vw,16px)!important;padding-inline:1px!important}
+}
+
+/* Keep the preview notice, exam timer and companion controls in separate columns. */
+html body:has(> [data-live-banner] + .wrap .tale, > .app > #tabs button[data-tab="audio"], > [data-live-banner] + .app #modeLabel) #kphFloat.kphf {
+  --kphf-top: 6px !important;
+  top: 6px !important;
+}
+html body:has(#kphFloat) > [data-live-banner] {
+  z-index: 98 !important;
+  padding-right: 76px !important;
+  overflow-wrap: anywhere;
+}
+html body:has(> [data-live-banner] + .app #modeLabel):has(#kphFloat) > [data-live-banner] {
+  position: relative !important;
+}
+@media (max-width: 980px) {
+  html body:has(> .app > #tabs button[data-tab="audio"], > [data-live-banner] + .app #modeLabel):has(#kphFloat) > .app > header {
+    box-sizing: border-box;
+    min-height: 112px;
+    padding-right: 76px !important;
+    flex-wrap: wrap;
+  }
+  html body:has(> [data-live-banner] + .wrap .tale):has(#kphFloat) :is(.km-nav-bar, .ux-tlogo-bar) {
+    padding-right: 76px !important;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 1200px) {
+  html body:has(> main #typeGrid, > nav.tabs > .inner > button[data-tab="cost"]):has(#kphFloat) > .tabs {
+    box-sizing: border-box;
+    padding-right: 76px;
+    flex-wrap: wrap;
+  }
+  html body:has(#kphFloat) > nav.tabs > .inner:has(> button[data-tab="cost"]) {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+}
+@media (max-width: 480px) {
+  html body:has(> [data-live-banner]):has(#kphFloat) > .app:has(#modeLabel) > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  html body:has(> [data-live-banner]):has(#kphFloat) > .app:has(#modeLabel) > header > .ttl {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  html body:has(> [data-live-banner]):has(#kphFloat) > .app:has(#modeLabel) > header .ux-tlogo {
+    justify-self: start;
+  }
+  html body:has(> [data-live-banner]):has(#kphFloat) > .app:has(#modeLabel) > header .ux-tlogo__tx {
+    display: inline-flex;
+  }
+}

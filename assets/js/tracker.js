@@ -44,7 +44,7 @@
     } catch (e) { return "s" + randId(); }
   }
   function pageLang() {
-    var m = /^\/store\/(ko|en|ja|zh)\//.exec(path) || /^\/store\/p\/(ko|en|ja|zh)\//.exec(path);
+    var m = /^\/store\/(ko|en|ja|zh|de|fr|es)\//.exec(path) || /^\/store\/p\/(ko|en|ja|zh|de|fr|es)\//.exec(path);
     if (m) return m[1];
     var l = String(document.documentElement.getAttribute("lang") || "").toLowerCase();
     if (l.indexOf("kr") === 0 || l.indexOf("ko") === 0) return "ko";
@@ -63,7 +63,7 @@
   function slugFromPath(p) {
     var m = /^\/read\/([a-z0-9][a-z0-9-]{1,70})(?:\/|$)/.exec(p);
     if (m) return m[1];
-    m = /^\/store\/p\/(?:ko|en|ja|zh)\/([a-z0-9][a-z0-9-]{1,70})(?:\.html)?$/.exec(p);
+    m = /^\/store\/p\/(?:ko|en|ja|zh|de|fr|es)\/([a-z0-9][a-z0-9-]{1,70})(?:\.html)?$/.exec(p);
     if (m) return m[1];
     if (p.indexOf("/go/en/") === 0) return "go-en";
     if (p.indexOf("/go/zh/") === 0) return "go-zh";
@@ -414,7 +414,7 @@
       return { name: "pickle" };
     }
     // 2) 이메일 등록(1+1) / 회원 화면
-    if (el.hasAttribute("data-mz-gate-email") || el.closest("#mz-gate-email-go, .mz-gate__invite-btn--signup, .mz-gate__offer--mail") || /\/store\/member\/?(?:\?|#|$)/.test(path + abs) && /\/store\/member/.test(abs) || /\/store\/members\//.test(abs)) {
+    if (el.hasAttribute("data-mz-gate-email") || el.closest("#mz-gate-email-go, .mz-gate__invite-btn--signup, .mz-gate__offer--mail") || /\/store\/member(?:\/[a-z]{2})?\/?(?:\?|#|$)/.test(path + abs) && /\/store\/member/.test(abs) || /\/store\/members\//.test(abs)) {
       return { name: "email_signup" };
     }
     // 3) 열람권/코드 적용

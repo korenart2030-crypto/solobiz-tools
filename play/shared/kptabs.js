@@ -74,11 +74,10 @@
       var lb = TABS[lg] || TABS.ko;
       var ar = ARIA[lg] || ARIA.ko;
       var s4 = (lg === 'ko' || lg === 'en' || lg === 'ja' || lg === 'zh') ? lg : 'en';
-      /* 책·웹툰 스토어는 korenart.kr 전용(도메인 유지가 의도) — 게임·운세 탭은 현재 도메인 유지(gameok.net 이면 gameok.net 경로) */
-      var isGk = /(^|\.)gameok\.net$/i.test(location.hostname || '');
+
       var booksHref = 'https://korenart.kr/store/' + s4 + '/';
-      var gamesHref = location.origin + (isGk ? ('/' + lg + '/') : ('/play/' + lg + '/'));
-      var fortuneHref = location.origin + (isGk ? ('/fortune/' + s4 + '/') : ('/play/fortune/' + s4 + '/'));
+      var gamesHref = location.origin + '/play/' + lg + '/';
+      var fortuneHref = location.origin + '/play/fortune/' + s4 + '/';
       var active = /^\/shop(\/|$)/.test(String(location.pathname || '')) ? 'shop' : (isToolPath() ? 'fortune' : 'games');
 
       if (!document.getElementById('kptabs-css')) {

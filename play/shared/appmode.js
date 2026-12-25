@@ -56,9 +56,9 @@
   /* ---------- 3) 앱 모드 문구·제목 (현지어별) ---------- */
   var APPM_TXT = {
     ko: {
-      title: '무료 게임·퍼즐 놀이터 | 장기·바둑·오목·윷놀이·스도쿠·낱말 퍼즐 | 가입 없이 100% 무료',
-      desc: '어르신도 한눈에 보는 한국 장기, 바둑·오목, 윷놀이, 스도쿠·가로세로 낱말 퍼즐, 숫자야구, 퍼즐까지 가입 없이 100% 무료로 즐기는 놀이터. 매일 바뀌는 ‘오늘의 1문제’와 1분 진단 퀴즈도 있어요.',
-      heroSub: '한국 장기·바둑·오목·윷놀이, 스도쿠·가로세로 낱말 퍼즐, 숫자야구, 체스·쇼기까지 한곳에서. 회원가입도 결제도 없이 100% 무료로, 1단계부터 차근차근 즐겨 보세요.',
+      title: '무료 게임·퍼즐 놀이터 | 장기·바둑·오목·윷놀이·스도쿠·낱말 퍼즐 | 무료 이용',
+      desc: '어르신도 한눈에 보는 한국 장기, 바둑·오목, 윷놀이, 스도쿠·가로세로 낱말 퍼즐, 숫자야구, 퍼즐까지 무료로 즐기는 놀이터. 매일 바뀌는 ‘오늘의 1문제’와 1분 진단 퀴즈도 있어요.',
+      heroSub: '한국 장기·바둑·오목·윷놀이, 스도쿠·가로세로 낱말 퍼즐, 숫자야구, 체스·쇼기까지 한곳에서. 회원가입도 결제도 없이 무료로, 1단계부터 차근차근 즐겨 보세요.',
       chip2: '장기·바둑·오목·윷놀이',
       connect2Ico: '🧩',
       connect2Title: '사천성 (짝 맞추기)',
@@ -66,53 +66,53 @@
     },
     en: {
       title: 'Free Games & Puzzles Playground | Chess, Solitaire, Reversi, Sudoku, Crossword | 100% Free',
-      desc: 'Play 100% free with no sign-up: chess, checkers, Klondike Solitaire, reversi, connect 4, yacht dice, a 5-letter word puzzle and sudoku — plus a new Daily Challenge question every midnight and 1-minute mini quizzes. Easy stages from Stage 1, right in your phone browser.',
-      heroSub: 'Klondike Solitaire, Chess, Checkers, Yacht dice, Reversi, Connect 4, our 5-letter word puzzle, Crossword and Sudoku — plus a new Daily Challenge question every midnight and 1-minute mini quizzes. No sign-up, no payment, 100% free, gentle stages starting from Stage 1.',
+      desc: 'Play free with free trial: chess, checkers, Klondike Solitaire, reversi, connect 4, yacht dice, a 5-letter word puzzle and sudoku — plus a new Daily Challenge question every midnight and 1-minute mini quizzes. Easy stages from Stage 1, right in your phone browser.',
+      heroSub: 'Klondike Solitaire, Chess, Checkers, Yacht dice, Reversi, Connect 4, our 5-letter word puzzle, Crossword and Sudoku — plus a new Daily Challenge question every midnight and 1-minute mini quizzes. No sign-up, no payment, free, gentle stages starting from Stage 1.',
       chip2: 'Solitaire · Chess · Sudoku',
       connect2Ico: '🧩',
       connect2Title: 'Onet Connect (Tile Pairs)',
       connect2Desc: 'Link two matching tiles with at most two turns. 16 stages from 6×4 up to 10×8.'
     },
     ja: {
-      title: '無料ゲーム・パズル広場 | 将棋・囲碁・五目並べ・オセロ・数独・クロスワード | 登録なしで100%無料',
-      desc: '登録なしで100%無料、お年寄りもひと目でわかる大きな画面の広場。将棋・五目並べ・入門碁・オセロ・クロスワード・数独、そして毎日0時に変わる「今日の1問」デイリーチャレンジと1分ミニ診断。',
-      heroSub: '将棋・囲碁・五目並べ・オセロ・数独・クロスワードをはじめ、おなじみの遊びを人気順に。会員登録も支払いもなし、100%無料でステージ1から少しずつ楽しめます。',
+      title: '無料ゲーム・パズル広場 | 将棋・囲碁・五目並べ・オセロ・数独・クロスワード | 無料で体験',
+      desc: '無料で体験、お年寄りもひと目でわかる大きな画面の広場。将棋・五目並べ・入門碁・オセロ・クロスワード・数独、そして毎日0時に変わる「今日の1問」デイリーチャレンジと1分ミニ診断。',
+      heroSub: '将棋・囲碁・五目並べ・オセロ・数独・クロスワードをはじめ、おなじみの遊びを人気順に。会員登録も支払いもなし、無料でステージ1から少しずつ楽しめます。',
       chip2: '将棋・囲碁・五目並べ・オセロ',
       connect2Ico: '🧩',
       connect2Title: '二角取り（牌合わせ）',
       connect2Desc: '同じ牌を2回まで曲がる道でつないで消そう。6×4から10×8まで16ステージ。'
     },
     zh: {
-      title: '免費遊戲·益智樂園 | 象棋·圍棋·五子棋·數獨·接龍·成語填字 | 免註冊 100% 免費',
-      desc: '免註冊 100% 免費、大字牌面長輩一眼看懂的遊戲樂園：五子棋、象棋、成語填字、數獨、接龍，還有每天午夜換一題的「今日一題」每日挑戰與 1 分鐘免費測驗。',
-      heroSub: '象棋、圍棋、五子棋、數獨、接龍、成語填字，還有每天午夜換一題的「今日一題」與 1 分鐘免費測驗。免註冊、免付款、100% 免費，人氣遊戲從第 1 關慢慢玩。',
+      title: '免費遊戲·益智樂園 | 象棋·圍棋·五子棋·數獨·接龍·成語填字 | 免費體驗 免費',
+      desc: '免費體驗 免費、大字牌面長輩一眼看懂的遊戲樂園：五子棋、象棋、成語填字、數獨、接龍，還有每天午夜換一題的「今日一題」每日挑戰與 1 分鐘免費測驗。',
+      heroSub: '象棋、圍棋、五子棋、數獨、接龍、成語填字，還有每天午夜換一題的「今日一題」與 1 分鐘免費測驗。免費體驗、免付款、免費，人氣遊戲從第 1 關慢慢玩。',
       chip2: '象棋・圍棋・五子棋・接龍',
       connect2Ico: '🧩',
       connect2Title: '連連看（配對消除）',
       connect2Desc: '把兩張相同牌用不超過兩次轉彎的路線連起來消除。6×4 到 10×8 共 16 關。'
     },
     de: {
-      title: "Kostenlose Spiele & Rätsel | Schach, Solitär, Reversi, Sudoku, Kreuzworträtsel | 100 % gratis",
-      desc: "100 % kostenlos ohne Anmeldung spielen: Schach, Dame, Klondike-Solitär, Reversi, Vier gewinnt, Yacht-Würfelspiel, Sudoku und ein 5-Buchstaben-Worträtsel – dazu jeden Tag eine neue Frage des Tages. Leichte Stufen ab Stufe 1, direkt im Browser.",
-      heroSub: "Klondike-Solitär, Schach, Dame, Yacht-Würfelspiel, Reversi, Vier gewinnt, 5-Buchstaben-Worträtsel, Kreuzworträtsel und Sudoku – dazu jeden Tag eine neue Frage des Tages. Keine Anmeldung, keine Bezahlung, 100 % gratis, sanfte Stufen ab Stufe 1.",
+      title: "Kostenlose Spiele & Rätsel | Schach, Solitär, Reversi, Sudoku, Kreuzworträtsel | gratis",
+      desc: "kostenlos kostenlos testen spielen: Schach, Dame, Klondike-Solitär, Reversi, Vier gewinnt, Yacht-Würfelspiel, Sudoku und ein 5-Buchstaben-Worträtsel – dazu jeden Tag eine neue Frage des Tages. Leichte Stufen ab Stufe 1, direkt im Browser.",
+      heroSub: "Klondike-Solitär, Schach, Dame, Yacht-Würfelspiel, Reversi, Vier gewinnt, 5-Buchstaben-Worträtsel, Kreuzworträtsel und Sudoku – dazu jeden Tag eine neue Frage des Tages. Keine Anmeldung, keine Bezahlung, gratis, sanfte Stufen ab Stufe 1.",
       chip2: "Solitär · Schach · Sudoku",
       connect2Ico: "🧩",
       connect2Title: "Onet – Paare verbinden",
       connect2Desc: "Verbinde zwei gleiche Felder mit höchstens zwei Kurven. 16 Stufen von 6×4 bis 10×8."
     },
     fr: {
-      title: "Jeux et casse-tête gratuits | Échecs, Solitaire, Reversi, Sudoku, Mots croisés | 100 % gratuit",
-      desc: "Jouez 100 % gratuitement sans inscription : échecs, dames, Solitaire Klondike, Reversi, Puissance 4, Yacht aux dés, sudoku et un mot mystère de 5 lettres – plus une nouvelle question du jour chaque matin. Des niveaux faciles dès le niveau 1, dans votre navigateur.",
-      heroSub: "Solitaire Klondike, échecs, dames, Yacht aux dés, Reversi, Puissance 4, mot mystère de 5 lettres, mots croisés et sudoku – plus une nouvelle question du jour chaque matin. Sans inscription, sans paiement, 100 % gratuit, des niveaux doux dès le niveau 1.",
+      title: "Jeux et casse-tête gratuits | Échecs, Solitaire, Reversi, Sudoku, Mots croisés | gratuit",
+      desc: "Jouez gratuitement essai gratuit : échecs, dames, Solitaire Klondike, Reversi, Puissance 4, Yacht aux dés, sudoku et un mot mystère de 5 lettres – plus une nouvelle question du jour chaque matin. Des niveaux faciles dès le niveau 1, dans votre navigateur.",
+      heroSub: "Solitaire Klondike, échecs, dames, Yacht aux dés, Reversi, Puissance 4, mot mystère de 5 lettres, mots croisés et sudoku – plus une nouvelle question du jour chaque matin. Sans inscription, sans paiement, gratuit, des niveaux doux dès le niveau 1.",
       chip2: "Solitaire · Échecs · Sudoku",
       connect2Ico: "🧩",
       connect2Title: "Onet – associer les paires",
       connect2Desc: "Reliez deux tuiles identiques avec deux virages au plus. 16 niveaux de 6×4 à 10×8."
     },
     es: {
-      title: "Juegos y acertijos gratis | Ajedrez, Solitario, Reversi, Sudoku, Crucigrama | 100 % gratis",
-      desc: "Juega 100 % gratis sin registro: ajedrez, damas, Solitario Klondike, Reversi, Conecta 4, Yate con dados, sudoku y una palabra misteriosa de 5 letras – además de una nueva pregunta del día cada mañana. Niveles fáciles desde el nivel 1, en tu navegador.",
-      heroSub: "Solitario Klondike, ajedrez, damas, Yate con dados, Reversi, Conecta 4, palabra misteriosa de 5 letras, crucigrama y sudoku – además de una nueva pregunta del día cada mañana. Sin registro, sin pago, 100 % gratis, niveles suaves desde el nivel 1.",
+      title: "Juegos y acertijos gratis | Ajedrez, Solitario, Reversi, Sudoku, Crucigrama | gratis",
+      desc: "Juega gratis prueba gratis: ajedrez, damas, Solitario Klondike, Reversi, Conecta 4, Yate con dados, sudoku y una palabra misteriosa de 5 letras – además de una nueva pregunta del día cada mañana. Niveles fáciles desde el nivel 1, en tu navegador.",
+      heroSub: "Solitario Klondike, ajedrez, damas, Yate con dados, Reversi, Conecta 4, palabra misteriosa de 5 letras, crucigrama y sudoku – además de una nueva pregunta del día cada mañana. Sin registro, sin pago, gratis, niveles suaves desde el nivel 1.",
       chip2: "Solitario · Ajedrez · Sudoku",
       connect2Ico: "🧩",
       connect2Title: "Onet – unir parejas",
@@ -124,43 +124,43 @@
   window.GAMEOK_APPM_T = {
     ko: {
       appFreeRefill: '',
-      freeMapNote: '🎮 모든 게임 가입 없이 100% 무료 · 광고와 함께 무료로 즐겨요',
+      freeMapNote: '🎮 모든 게임 무료 이용 · 광고와 함께 무료로 즐겨요',
       nyangTrialNote: '',
       bigRule1: ''
     },
     en: {
       appFreeRefill: '',
-      freeMapNote: '🎮 All games 100% free, no sign-up · enjoy free with ads',
+      freeMapNote: '🎮 All games free trial · enjoy free with ads',
       nyangTrialNote: '',
       bigRule1: ''
     },
     ja: {
       appFreeRefill: '',
-      freeMapNote: '🎮 すべてのゲーム登録なしで100%無料・広告つきで無料で遊べます',
+      freeMapNote: '🎮 すべてのゲーム無料で体験・広告つきで無料で遊べます',
       nyangTrialNote: '',
       bigRule1: ''
     },
     zh: {
       appFreeRefill: '',
-      freeMapNote: '🎮 所有遊戲免註冊 100% 免費 · 看廣告免費玩',
+      freeMapNote: '🎮 所有遊戲免費體驗 免費 · 看廣告免費玩',
       nyangTrialNote: '',
       bigRule1: ''
     },
     de: {
       appFreeRefill: '',
-      freeMapNote: '🎮 Alle Spiele 100 % kostenlos ohne Anmeldung · gratis mit Werbung spielen',
+      freeMapNote: '🎮 Alle Spiele kostenlos kostenlos testen · gratis mit Werbung spielen',
       nyangTrialNote: '',
       bigRule1: ''
     },
     fr: {
       appFreeRefill: '',
-      freeMapNote: '🎮 Tous les jeux 100 % gratuits sans inscription · jouez gratuitement avec publicités',
+      freeMapNote: '🎮 Tous les jeux gratuits essai gratuit · jouez gratuitement avec publicités',
       nyangTrialNote: '',
       bigRule1: ''
     },
     es: {
       appFreeRefill: '',
-      freeMapNote: '🎮 Todos los juegos 100 % gratis sin registro · juega gratis con anuncios',
+      freeMapNote: '🎮 Todos los juegos gratis prueba gratis · juega gratis con anuncios',
       nyangTrialNote: '',
       bigRule1: ''
     }

@@ -233,15 +233,31 @@
   }
 
   /* ── 공통 UI: 오버레이 ── */
-  var OV = null, CLEANUP = null;
+  var OV = null, CLEANUP = null, returnTo = null;
+  function dismissPin(ev) {
+    if (!OV || ev.key !== "Escape" || ev.isComposing) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    closeOv();
+  }
   function closeOv() {
+    d.removeEventListener("keydown", dismissPin, true);
+    var previous = returnTo;
+    returnTo = null;
     try { if (CLEANUP) CLEANUP(); } catch (e) {}
     CLEANUP = null;
     if (OV && OV.parentNode) OV.parentNode.removeChild(OV);
     OV = null;
+    if (previous && previous.isConnected && !previous.disabled && previous.getClientRects().length) {
+      try { previous.focus({ preventScroll: true }); } catch (e) { previous.focus(); }
+    }
   }
   function makeOv(inner) {
     closeOv();
+    returnTo = d.activeElement;
+    if (returnTo && returnTo.closest && returnTo.closest("#mpf-auth-ov")) {
+      returnTo = d.querySelector("#mpf [data-mpf=login]");
+    }
     var ov = d.createElement("div");
     ov.id = "kpin6-ov";
     ov.className = "kpin6-ov";
@@ -251,6 +267,14 @@
     ov.addEventListener("click", function (ev) { if (ev.target === ov) closeOv(); });
     d.body.appendChild(ov);
     OV = ov;
+    var close = ov.querySelector(".kpin6-x");
+    if (close) {
+      ["width", "height", "min-width", "min-height"].forEach(function (property) {
+        close.style.setProperty(property, "44px", "important");
+      });
+      close.style.setProperty("box-sizing", "border-box", "important");
+    }
+    d.addEventListener("keydown", dismissPin, true);
     return ov;
   }
   function toast(msg) {

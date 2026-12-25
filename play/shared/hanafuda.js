@@ -111,8 +111,8 @@
       aiStyle: ((seed || 1) % 5)
     };
   }
-  /* AI 정직화 · 전략 다양화: st.pHand(상대 손패)는 절대 보지 않는다 — 자기 손패·장(場)·자기 획득패·남은 산더미만 본다.
-     난이도가 올라가도 확률 분기는 0으로 죽지 않는다(입문 0.52 → 최고 0.20). */
+  
+
   function aiChoosePlay(st) {
     var hand = st.aHand; if (!hand.length) return 0;
     var got = st.aGot || [];
@@ -177,7 +177,7 @@
       arr.push({ i: i, s: s });
     }
     arr.sort(function (a, b) { return b.s - a.s; });
-    /* 변칙 수: 어느 단계든 낮은 확률로 2순위 선택 */
+    
     var altP = 0.12 - 0.05 * (stg / 15);
     if (arr.length > 1 && st.rnd() < altP && (arr[0].s - arr[1].s) < 12) return arr[1].i;
     return arr[0].i;
@@ -206,7 +206,7 @@
     titleKey: 'g_hanafuda',
     stages: STAGES,
     render: function (root, ctx) {
-      if (ctx && ctx.duel) root.appendChild(KP.h('div', { class: 'statusbar', text: '1:1 対戦は準備中です — まずはAIとお楽しみください。' }));
+      if (ctx && ctx.duel) root.appendChild(KP.h('div', { class: 'statusbar', text: (UI.duelNotice || '1:1 対戦は準備中です — まずはAIとお楽しみください。') }));
       var big = !!(window.KP.room && KP.room.bigFor && KP.room.bigFor('hanafuda'));
       var stageNo = big ? 15 : (ctx.stage || 0);
       var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff) ^ (stageNo * 2654435761)) >>> 0) || 1;
@@ -265,7 +265,7 @@
 
       function gotZones(host, y, who) {
         KP.clear(host);
-        var zones = [['gwang', '光', y.groups.gwang], ['tane', '種', y.groups.tane], ['tanzaku', '短', y.groups.tanzaku], ['kasu', 'カス', y.groups.kasu]];
+        var zones = [['gwang', KP.lang === 'ko' ? UI.kindNames.gwang : '光', y.groups.gwang], ['tane', KP.lang === 'ko' ? UI.kindNames.tane : '種', y.groups.tane], ['tanzaku', KP.lang === 'ko' ? UI.kindNames.tanzaku : '短', y.groups.tanzaku], ['kasu', KP.lang === 'ko' ? UI.kindNames.kasu : 'カス', y.groups.kasu]];
         zones.forEach(function (z) {
           var box = KP.h('div', { class: 'hnzone hnzone--' + z[0], 'data-hn-zone': z[0] + '-' + who });
           box.appendChild(KP.h('span', { class: 'hnzone__lbl', text: z[1] + ' ' + z[2].length }));
@@ -284,7 +284,7 @@
       function paint() {
         if (!alive) return;
         var py = yakuOf(st.pGot), ay = yakuOf(st.aGot);
-        scoreBar.textContent = Lf('koikoiCount', { n: st.koikoiP + st.koikoiA, m: Math.min(8, Math.pow(2, st.koikoiP + st.koikoiA)) }) + ' · ' + Lf('myGotLabel', {}) + ': ' + py.total + '文 · AI: ' + ay.total + '文';
+        scoreBar.textContent = Lf('koikoiCount', { n: st.koikoiP + st.koikoiA, m: Math.min(8, Math.pow(2, st.koikoiP + st.koikoiA)) }) + ' · ' + Lf('myGotLabel', {}) + ': ' + py.total + (UI.pointUnit || '文') + ' · AI: ' + ay.total + (UI.pointUnit || '文');
         scoreBar.setAttribute('data-hn-my-score', String(py.total));
         scoreBar.setAttribute('data-hn-ai-score', String(ay.total));
         KP.clear(aiHead);
@@ -296,7 +296,7 @@
         gotZones(aiGot, ay, 'a');
         KP.clear(fieldHead);
         fieldHead.appendChild(KP.h('span', { text: '🎴 ' + Lf('fieldLabel', { n: st.field.length }) }));
-        fieldHead.appendChild(KP.h('span', { class: 'hnd__stock', 'data-hn-stock': String(st.stock.length), text: '山 ' + st.stock.length + '枚' }));
+        fieldHead.appendChild(KP.h('span', { class: 'hnd__stock', 'data-hn-stock': String(st.stock.length), text: (UI.deckLabel || '山') + ' ' + st.stock.length + UI.cardUnit }));
         KP.clear(fieldEl);
         /* 2026-12-23 — 골드 힌트: 내 차례에 손패와 같은 달의 장(場) 패와 짝 맞는 손패를 따뜻한 골드 테두리로 강조 */
         var _canPlayG = !st.over && phase === 'p_turn';
@@ -321,7 +321,7 @@
           b.addEventListener('click', function () { humanPlay(idx); });
           handEl.appendChild(b);
         });
-        if (!st.pHand.length) handEl.appendChild(KP.h('span', { class: 'hnd__empty', text: '手札をすべて出しました' }));
+        if (!st.pHand.length) handEl.appendChild(KP.h('span', { class: 'hnd__empty', text: (UI.emptyHand || '手札をすべて出しました') }));
         if (st.over) {
           var win = st.result && st.result.settle && st.result.settle.winner === 'p';
           status.textContent = st.result && st.result.draw ? L('drawTitle') : (win ? L('winTitle') : L('loseTitle'));
@@ -346,15 +346,15 @@
           row.appendChild(b);
         });
         box.appendChild(row);
-        box.appendChild(KP.h('span', { class: 'hndmodal__hint', text: '出した札: ' + cardName(card) }));
+        box.appendChild(KP.h('span', { class: 'hndmodal__hint', text: (UI.playedLabel || '出した札') + ': ' + cardName(card) }));
         modalHost.appendChild(box);
       }
 
       function openKoikoiModal(y) {
         KP.clear(modalHost);
         var box = KP.h('div', { class: 'hndmodal hndmodal--koi', 'data-hn-koikoi-modal': '1', role: 'dialog', 'aria-modal': 'true' });
-        box.appendChild(KP.h('b', { class: 'hndmodal__title', text: '🎉 役ができました！ ' + y.total + '文' }));
-        box.appendChild(KP.h('div', { class: 'hndmodal__sub', text: y.list.map(function (x) { return x.name + ' ' + x.pts + '文'; }).join('・') }));
+        box.appendChild(KP.h('b', { class: 'hndmodal__title', text: (UI.madeSet || '🎉 役ができました！') + ' ' + y.total + (UI.pointUnit || '文') }));
+        box.appendChild(KP.h('div', { class: 'hndmodal__sub', text: y.list.map(function (x) { return x.name + ' ' + x.pts + (UI.pointUnit || '文'); }).join('・') }));
         var row = KP.h('div', { class: 'hndmodal__btns' });
         var bK = KP.h('button', { class: 'btn btn--gold hndmodal__btn', type: 'button', 'data-hn-koikoi-btn': '1' }, L('btnKoikoi'));
         var bS = KP.h('button', { class: 'btn btn--primary hndmodal__btn', type: 'button', 'data-hn-shobu-btn': '1' }, L('btnShobu'));
@@ -400,13 +400,13 @@
         if (y.total > 0) {
           if (who === 'p') {
             phase = 'modal_koikoi'; paint(); openKoikoiModal(y);
-            vc('me', 'yaku', '', { ms: 1450, text: y.total + '文 · ' + y.list.map(function (x) { return x.name + ' ' + x.pts + '文'; }).join('・') });
+            vc('me', 'yaku', '', { ms: 1450, text: y.total + (UI.pointUnit || '文') + ' · ' + y.list.map(function (x) { return x.name + ' ' + x.pts + (UI.pointUnit || '文'); }).join('・') });
             return;
           } else {
             var left = st.aHand.length;
             var stg = st.stage || 0;
             var thr = stg < 4 ? 5 : (stg < 10 ? 6 : (stg < 14 ? 7 : 8));
-            /* 2026-12-23 — こいこい/勝負 判断にも 확률 분기: 문턱 근처면 때로는 こいこい로 판을 키운다(단계가 높아도 확률 0 아님) */
+            
             var pStop = y.total >= thr + 2 ? 0.94 : (y.total >= thr ? 0.70 : (y.total >= thr - 1 ? 0.30 : 0.10));
             if (st.koikoiA >= 1) pStop += 0.10;
             if (st.koikoiA >= 2) pStop += 0.16;
@@ -415,13 +415,13 @@
             var stop = (left <= 1) || (st.koikoiA >= 3) || (st.rnd() < pStop);
             if (stop) {
               setStatus(L('aiShobu'));
-              actShow('🛑', '勝負!', 'stop', 'opp');
+              actShow('🛑', UI.shobu + '!', 'stop', 'opp');
               finishRound({ draw: false, settle: settle(st, 'a', 'shobu') });
               return;
             }
             st.koikoiA++;
             setStatus(L('aiKoikoi'));
-            actShow('🌊', 'こいこい!', 'gogo', 'opp');
+            actShow('🌊', UI.koikoi + '!', 'gogo', 'opp');
           }
         }
         nextTurn(who);
@@ -430,7 +430,7 @@
       function nextTurn(prev) {
         if (st.over) return;
         if (!st.pHand.length && !st.aHand.length) { finishRound(finishExhausted()); return; }
-        if (prev === 'p') { phase = 'a_turn'; paint(); timer = setTimeout(aiTurn, 520); }
+        if (prev === 'p') { phase = 'a_turn'; paint(); timer = setTimeout(aiTurn, 760); }
         else { phase = 'p_turn'; paint(); }
       }
       function aiTurn() {
@@ -446,13 +446,13 @@
         st.koikoiP++;
         KP.clear(modalHost);
         setStatus(L('btnKoikoi'));
-        actShow('🌊', 'こいこい!', 'gogo', 'me');
+        actShow('🌊', UI.koikoi + '!', 'gogo', 'me');
         paint(); nextTurn('p');
       }
       function doShobu() {
         if (!alive || st.over || phase !== 'modal_koikoi') return;
         KP.clear(modalHost);
-        actShow('🛑', '勝負!', 'stop', 'me');
+        actShow('🛑', UI.shobu + '!', 'stop', 'me');
         finishRound({ draw: false, settle: settle(st, 'p', 'shobu') });
       }
       function finishExhausted() {
@@ -465,7 +465,7 @@
 
       function yakuListEl(res) {
         var box = KP.h('div', { class: 'hn__yakulist', 'data-hn-yakulist': '1' });
-        res.yaku.list.forEach(function (y) { box.appendChild(KP.h('span', { class: 'hn__yakuchip', text: y.name + ' ' + y.pts + '文' })); });
+        res.yaku.list.forEach(function (y) { box.appendChild(KP.h('span', { class: 'hn__yakuchip', text: y.name + ' ' + y.pts + (UI.pointUnit || '文') })); });
         box.appendChild(KP.h('div', { class: 'hn__yakusum', text: Lf('baseLine', { n: res.yaku.total }) + (res.mult > 1 ? ' · ' + Lf('multLine', { m: res.mult }) : '') + ' → ' + Lf('scoreTotal', { n: res.score }) }));
         return box;
       }

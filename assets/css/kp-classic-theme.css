@@ -1,3 +1,4 @@
+@import url("./kp-w156-surface.css?v=20261225w6");
 /* ══════════════════════════════════════════════════════════════════════════
    KORENART PRESS — Classic theme overlay (2026-12-23 rollback + rb2 + ui2 polish)
    Base: pre-design-v2 classic site, 100% same layout / position / sticky / JS.
@@ -2030,7 +2031,8 @@ html body .krv__star.is-on { color: #B45309 !important; }
 /* RC-N04 — 리더 하단바 「‹ 이전 장」 비활성 상태 (2.10:1) — 흰 글씨 유지 + 배경으로 구분 */
 html body .botbar button:disabled { opacity: 1 !important; color: #C7D6F5 !important; background: rgba(255, 255, 255, .10) !important; }
 /* RC-N05 — EU 리더 AI 상담 슬림 박스(.ct-trust--slim) 노란 글씨 on 흰 배경 (1.27/1.44:1) */
-html body p.fc-partner.ct-trust--slim b, html body p.fc-partner.ct-trust--slim { color: #16202B !important; }
+
+html body:not(.dark) p.fc-partner.ct-trust--slim b, html body:not(.dark) p.fc-partner.ct-trust--slim { color: #16202B !important; background: #FFFFFF !important; }
 html body p.fc-partner.ct-trust--slim a.fc-partner-link, html body p.fc-partner.ct-trust--slim .fc-partner-link { color: #C2410C !important; }
 /* RC-N06 — EU play 「광고 없는 구독」 금색 버튼 (2.00:1) → 진한 남색 글씨 on 금색 */
 html body a.btn--gold.adfree__btn, html body .adfree__btn.btn--gold { color: #1C1200 !important; }
@@ -2097,3 +2099,132 @@ html body .pdp-hero__cta.km-ticket-cta { background: #C2410C !important; color: 
 html body .pdp-hero__cta.km-ticket-cta b, html body .pdp-hero__cta.km-ticket-cta small, html body .pdp-hero__cta.km-ticket-cta .pdp-hero__go { color: #FFFFFF !important; }
 /* Wave 15.5 — shop 골드박스 정직 안내 */
 html body .sh-goldbox-note { margin: 10px auto 0; max-width: 920px; padding: 9px 12px; border-radius: 12px; background: #EEF3FB; border: 1px solid #C7D2E5; color: #10368B; font-size: 13px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+
+
+.stagetable__bal{margin:2px 0 0;font-size:13px;font-weight:800;color:#0F3B35}
+.stagetable__wl{font-weight:600}
+.stgroup__stake{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#EEF3FB;color:#10368B;font-size:12px;font-weight:800;white-space:nowrap}
+.stk-badge{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+.stk-badge.is-ok{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.stk-badge.is-short{background:#FEF2F2;color:#B91C1C;border:1px solid #FCA5A5}
+.gd-stakebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px auto 6px;max-width:780px;padding:8px 12px;border-radius:12px;background:#F8FAFC;border:1px solid #CBD5E1;font-size:13.5px;font-weight:800;color:#0F172A}
+.gd-stakebar[data-gd-stake-ok="0"]{background:#FEF2F2;border-color:#FCA5A5;color:#991B1B}
+.gd-stakebar__hint{flex-basis:100%;margin:0;font-weight:700;font-size:13px}
+.gd-rulebox{margin:12px auto 4px;max-width:780px;padding:12px 14px;border-radius:14px;background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #C2410C;color:#1F2937}
+.gd-rulebox__h{margin:0 0 6px;font-size:15px;font-weight:900;color:#7C2D12}
+.gd-rulebox__line{margin:4px 0;font-size:14px;line-height:1.5}
+.gd-rulebox__line b{color:#7C2D12}
+.gd-rulebox__stake{margin:6px 0 2px;font-size:14px;font-weight:900;color:#0F3B35}
+.gd-rulebox__note{margin:4px 0 0;font-size:12.5px;color:#475569}
+
+
+@media (min-width: 601px) {
+  html body #mpf .kptabs { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #mpf .kptabs__track { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #mpf .kptabs__track .kptab { flex: 1 1 0 !important; max-width: none !important; }
+}
+
+html.mpf-pending #mpf,html.mpf-on #mpf{box-sizing:border-box}
+html body #mpf .mpf-row1 .mpf-brand,html body #mpf .mpf-row1 :is(.mpf-ubtn,.mpf-langm__btn,.mpf-lang__a,.mpf-lang__more),html body #mpf #mpf-tabs .kptab,html body.sh .sh-qlink,html body.sh .sh-quick__chip,html body .kcx-pill,html body .ac-feature .ac-feature__btn,html body .ac-feature--bottom .ac-feature__btn{
+ min-height:44px!important;box-sizing:border-box}
+html body #mpf .mpf-row1 :is(.mpf-ubtn,.mpf-langm__btn,.mpf-lang__a,.mpf-lang__more){min-width:44px!important}
+html body #mpf .mpf-row1{height:auto!important;min-height:52px!important;max-height:none!important}
+html body .ac-feature .ac-feature__btn,html body .ac-feature--bottom .ac-feature__btn,html body .fc-card .fc-cta{font-size:16px!important;line-height:1.45!important;white-space:normal!important}
+html body #mpf :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+
+/* Common frame */
+@media(min-width:601px){
+ html body #mpf :is(.mpf-row1,#mpf-tabs.kptabs),html body :is(.footer__inner,.footer__base).wrap {
+  width:100%!important;max-width:1120px!important;margin-inline:auto!important;padding-inline:0!important;box-sizing:border-box!important
+ }
+ html body #mpf #mpf-tabs .kptabs__track{max-width:100%!important;width:100%!important;padding-inline:0!important;box-sizing:border-box!important}
+ html body #mpf #mpf-tabs .kptab{max-width:none!important;min-width:0!important;flex:1 1 0!important}
+}
+html:not([data-mpf-page="shop"]) body{--ui-line:#d2ddec;--ui-accent:#10368b;--ui-ink:#112441;--ui-muted:#465970;--ui-paper:#fff}
+html:not([data-mpf-page="shop"]) body:is(.dark,[data-theme="dark"]){--ui-line:#405369;--ui-accent:#a6c7ff;--ui-paper:#132238;--ui-muted:#ced8e8;--ui-ink:#f6f9ff}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__box,.rfs__box){
+ border:1px solid var(--ui-line)!important;border-radius:14px!important;box-shadow:none!important;background:var(--ui-paper)!important;
+ padding:12px 16px!important;display:flex!important;align-items:center!important;flex-wrap:wrap;gap:8px 16px!important;box-sizing:border-box!important
+}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__head,.rfs__head,.ms__empty,.rfs__empty,.kcx-pillwrap){
+ padding:0!important;margin:0!important;width:auto!important;flex:0 1 auto;min-width:0
+}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__title,.rfs__title){font-size:16px!important;font-weight:750!important;line-height:1.5;color:var(--ui-ink)!important}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__empty,.rfs__empty){font-size:15px!important;line-height:1.5!important;color:var(--ui-muted)!important;text-align:left!important}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__row--solo,.rfs__row--solo){
+ padding:0!important;margin:0 0 0 auto!important;width:auto!important;max-width:100%;display:flex!important;flex:0 1 auto!important;overflow:visible!important
+}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault,.kcx-pill){
+ box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center;flex-direction:row!important;
+ min-height:44px!important;width:auto!important;max-width:100%!important;height:auto!important;padding:8px 15px!important;margin:0!important;
+ background:var(--ui-paper)!important;box-shadow:none!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;
+ font-size:15px!important;font-weight:700!important;line-height:1.4!important;color:var(--ui-accent)!important;white-space:normal!important;text-align:center
+}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault,.kcx-pill):hover{box-shadow:inset 0 0 0 1px var(--ui-accent)!important}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault) :is(.ms__ico,.rfs__ico){display:none!important}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault) :is(.ms__t,.rfs__t){font:inherit!important;max-width:none!important}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__row:not(.ms__row--solo),.rfs__row:not(.rfs__row--solo)){flex-basis:100%;min-width:0;order:3}
+html body :is(#recent-favs,#my-shortcuts) :is(.ms__head,.rfs__head):first-child:not(:has(+ p)){margin-right:auto!important}
+@media(max-width:760px){
+ html body :is(#recent-favs,#my-shortcuts) :is(.ms__box,.rfs__box){padding:12px!important;gap:6px 8px!important}
+ html body :is(#recent-favs,#my-shortcuts) :is(.ms__head,.rfs__head,.ms__empty,.rfs__empty){flex-basis:100%;text-align:left!important}
+ html body :is(#recent-favs,#my-shortcuts) :is(.ms__row--solo,.rfs__row--solo,.kcx-pillwrap){flex:1 1 40%!important;margin:0!important}
+ html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault,.kcx-pill){width:100%!important;flex:1 1 auto!important;padding:8px 4px!important}
+}
+html body #hub :is(.vipstrip,.nyangbar,.vcstrip,.aistrip,#recbar,.recbar){
+ border-radius:14px!important;border:1px solid var(--ui-line)!important;background:var(--ui-paper)!important;box-shadow:none!important;color:var(--ui-ink)!important;padding:12px 16px!important;box-sizing:border-box!important;margin-block:12px!important
+}
+html body #hub .vipstrip{border-left:4px solid #ea580c!important;gap:16px!important;text-align:left!important;justify-content:space-between!important}
+html body #hub :is(.vipstrip__txt,.vcstrip__label,.aistrip__label){font-size:16px!important;line-height:1.55!important;color:var(--ui-ink)!important}
+html body #hub :is(.vcstrip,.aistrip,.vipstrip,.nyangbar) :is(button,a){min-height:44px!important;border-radius:10px!important;line-height:1.4!important;box-sizing:border-box!important;white-space:normal!important}
+html body #hub .nyangbar{justify-content:space-between!important;gap:8px!important;background:#f4f7fd!important}
+html body #hub .nyangbar .nyangchip{background:transparent!important;font-size:17px!important;color:#10368b!important}
+html body #hub .vipstrip .btn{flex-shrink:0}
+html:not([data-mpf-page="shop"]) body :is(#mpf-auth-ov,.km-modal,.gate,.kp-spot-ov,.mpf-overlay,.vlt-modal-back,.roommodal-back,[role="dialog"][aria-modal="true"][id$="-ov"]){
+ background-color:rgba(12,29,55,.54)!important;overscroll-behavior:contain
+}
+html:not([data-mpf-page="shop"]) body :is(#mpf-auth-ov>div:first-child,.km-modal__box,.km-dialog,.mpf-modal,.gate__box,.kp-spot-ov__panel,.kp-spot-ov__card,.roommodal,.vlt-modal,.mpf-card[role="dialog"]){
+ box-sizing:border-box!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;overscroll-behavior:contain;
+ background:var(--ui-paper)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important;border-radius:18px!important;
+ box-shadow:0 20px 64px rgba(16,37,69,.18)!important;scrollbar-gutter:auto
+}
+html body #mpf-auth-ov>div:first-child{max-width:440px!important;padding:24px!important}
+html body #mpf-auth-ov :is(h2,p,label){overflow-wrap:anywhere!important;text-align:left!important;line-height:1.55!important}
+html body #mpf-auth-ov h2{padding-right:34px!important;font-weight:800!important;color:var(--ui-ink)!important;font-size:22px!important}
+html body #mpf-auth-ov :is(p,label){font-size:16px!important}
+html body #mpf-auth-ov p:not([data-tone]):not([role="alert"]),html body #mpf-auth-ov label{color:var(--ui-muted)!important}
+html body #mpf-auth-ov :is(button,input[type=email]),html body :is(.gate__x,.kp-spot-ov__x,.km-modal__x,.km-btn,.kmf__btn,.kmf__cont,.km-uxhub__share){border-radius:11px!important;min-height:44px!important;min-width:44px!important;box-sizing:border-box!important}
+html body #mpf-auth-ov :is([data-mpf-auth="close"],#mpf-auth-forgot){z-index:2;color:var(--ui-accent)!important}
+html body #mpf-auth-ov [data-mpf-auth="close"]{background:var(--ui-paper)!important;top:8px!important;right:8px!important}
+html body #mpf-auth-ov #mpf-auth-submit,html body .gate__box button.btn--gold,html body .kmf .kmf__btn{background:#10368b!important;color:#fff!important;box-shadow:none!important;font-size:16px!important}
+html body :is(#mpf-auth-ov,.kmf,.gate__box,.km-dialog,.kp-spot-ov,#mpf,.kphf,#km-uxhub,#my-shortcuts,#recent-favs) :is(input,button,a,summary):focus-visible{outline:3px solid #2c66ba!important;outline-offset:2px!important}
+html body #km-uxhub.km-step{padding:16px!important;background:var(--ui-paper)!important;border:1px solid var(--ui-line)!important;border-left:4px solid #ea580c!important;box-shadow:none!important;border-radius:14px!important;display:flex!important;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--ui-ink)!important;text-align:left!important}
+html body #km-uxhub.km-step p{font-size:16px!important;line-height:1.6!important;margin:0!important;flex:1 1 240px;color:var(--ui-ink)!important}
+html body #km-uxhub.km-step :is(button,a){min-height:44px!important;box-sizing:border-box;background:#9a3412!important;color:white!important;display:inline-flex;align-items:center;justify-content:center;white-space:normal!important;font-weight:700!important;line-height:1.5!important;font-size:16px!important;text-decoration:none;padding:9px 16px;border:0;border-radius:11px;cursor:pointer}
+html body #km-uxhub.km-step .km-aimis{margin:0!important;background:transparent!important;border:0!important;padding:0!important;text-align:left!important;width:100%!important}
+html body #km-uxhub.km-step .km-aimis .km-aimis__more{background:transparent!important;color:var(--ui-accent)!important}
+html body #km-uxhub.km-step .km-aimis__title{font-size:18px!important;color:var(--ui-ink)!important}
+@media(max-width:520px){html body #km-uxhub.km-step :is(button,a){width:100%}html body #mpf-auth-ov>div:first-child{padding:18px!important}}
+@media (prefers-reduced-motion:no-preference){html body :is(#mpf-auth-ov,.kmf,.gate__box,.km-dialog,.kp-spot-ov,#mpf,#km-uxhub,#my-shortcuts,#recent-favs) :is(button,a){transition:background-color .16s,color .16s,box-shadow .16s}}
+
+
+
+html body #mpf-auth-ov #mpf-auth-title{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#10368b!important;padding:14px 52px 14px 16px!important;border-radius:12px!important}
+html body #mpf-auth-ov>div:first-child button[data-mpf-auth="close"]{top:25px!important;right:25px!important;color:#10368b!important;-webkit-text-fill-color:#10368b!important;background:#fff!important;border:1px solid #cdd8ef!important}
+html body #mpf-auth-ov #mpf-auth-form button#mpf-auth-submit{background:#10368b!important;color:white!important;-webkit-text-fill-color:white!important}
+
+html body #km-overlay .km-dialog{padding-top:68px!important;max-width:min(100%,500px);min-width:0;box-sizing:border-box}
+html body #km-overlay .km-dialog>.km-x[data-km-act="close"]{position:absolute!important;top:12px!important;right:14px!important;z-index:5!important;padding:0!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:#10368b!important;border:1px solid #10368b!important;border-radius:12px!important;box-shadow:none!important;text-shadow:none!important;font-size:26px!important;line-height:1!important}
+html body #km-overlay .km-dialog>.km-x[data-km-act="close"]:focus-visible{outline:3px solid #b64707!important;outline-offset:3px!important}
+html body #km-overlay #km-view:has(#km-su-email) :is(p,label,label span,.km-label,.km-hint,.km-note,.km-sub,.km-link,.km-check,.km-err,.km-chip,.km-chip-more,input:not([type=checkbox]),select,button,a,summary),
+html body #mpf-auth-ov:has(#mpf-consent) :is(p,label,label span,form input[type=email],form button,form a){font-size:17px!important;line-height:1.75!important;overflow-wrap:anywhere!important;white-space:normal!important}
+html body #km-overlay #km-view:has(#km-su-email) :is(button,summary,input:not([type=checkbox]),select,.km-check,.km-links a),
+html body #mpf-auth-ov:has(#mpf-consent) :is(form button,form .mpf-consent){box-sizing:border-box!important;min-width:44px!important;min-height:44px!important;max-width:100%!important;height:auto!important}
+html body #km-overlay #km-view:has(#km-su-email) .km-check input[type=checkbox]{width:20px!important;height:20px!important;flex:0 0 20px!important;margin-top:5px!important}
+html body #km-overlay #km-view:has(#km-su-email) .km-check span{min-width:0}
+html body #km-overlay #km-view:has(#km-su-email) :is(.km-chips,.km-links){display:flex;flex-wrap:wrap;gap:7px}
+html body #km-overlay #km-view:has(#km-su-email) .km-links button{padding:6px 8px}
+html body #km-overlay #km-view:has(#km-su-email) .km-optbox summary{padding-block:7px!important;cursor:pointer}
+html body #km-overlay #km-view:has(#km-su-email) :is(.km-tagbox,.km-both-box,.km-both-box b,.km-both-box span,.kpb-inline .kpb-text),
+html body #mpf-auth-ov:has(#mpf-consent) .kpb-inline .kpb-text{font-size:17px!important;line-height:1.75!important;overflow-wrap:anywhere!important;white-space:normal!important;word-break:normal!important}
+html body #km-overlay #km-view:has(#km-su-email) .kpb-bubble,html body #mpf-auth-ov:has(#mpf-consent) .kpb-bubble{min-width:0!important;box-sizing:border-box!important}

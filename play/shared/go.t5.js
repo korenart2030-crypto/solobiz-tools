@@ -499,7 +499,7 @@
         turn = 2; busy = true;
         if (checkAutoEnd()) return;        /* 내 돌로 상대 전멸·압도적 승세면 즉시 자동 계가 */
         updateStatus();
-        setTimeout(aiTurn, 220);
+        setTimeout(aiTurn, 700);
       }
       function humanPass() {
         if (over || busy) return;
@@ -515,7 +515,7 @@
         passes++; turn = 2; busy = true; updateStatus();
         if (passes >= 2) { endGame(true, 'pass'); return; }
         vc('me', 'pass', '', { ms: 1200 });
-        setTimeout(aiTurn, 180);
+        setTimeout(aiTurn, 700);
       }
       function aiTurn() {
         if (over) return;

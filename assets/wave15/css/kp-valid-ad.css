@@ -101,3 +101,17 @@ body.dark .kp-affcard__t,[data-theme="dark"] .kp-affcard__t{color:#E2E8F0}
 /* 스토어 #top3 아래 광고는 좌우 wrap 패딩과 맞춘다 */
 #top3 + .kp-adbox{margin-top:6px}
 .catshow .kp-adbox{max-width:none}
+
+
+html.kpv15-paid body :is(.kp-adbox,.kpa-adwrap,.mz-adslot,.kp-spot,.kp-w156-card,.affslot,.affbox,.fc-partner,[data-w156-card]){display:none!important}
+html.kpv15-paid body :is(#partner-offers,#cj-offers,.cj-box,section.adfree){display:none!important}
+html:not(.kpv15-paid):not(.kp-paid-content):not(.mz-adfree) body .mz-adslot[data-kp-ready]:not([data-kp-state]):not([hidden]){display:block!important}
+html.kpv15-paid body.sh .mz-adslot.sh-ad,html.kpv15-paid body .mz-adslot.cm-ad{display:none!important}
+html body .mz-adslot[data-kp-state="replaced-by-aff"]{display:none!important}
+html body .kp-adbox {clear:both;grid-column:1/-1;min-width:0;overflow-wrap:anywhere;margin-block:22px}
+html body .kp-adbox__ad {min-height:1px}
+html body .kp-adbox__disc,html body .kp-affcard__tag {font-size:12px;color:var(--kp-ad-ink2)}
+html body .kp-affcard {min-height:44px}
+html body .kp-adbox[data-kp-fallback="0"] .kp-adbox__disc{display:none}
+html body .kp-adbox[data-kp-fallback="1"] .kp-adbox__ad{display:none!important}
+html body .kp-adbox .kp-affcard:focus-visible{outline:3px solid currentColor;outline-offset:2px}

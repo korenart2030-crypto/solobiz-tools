@@ -170,5 +170,20 @@ window.CONSULT_I18N = {
  "listeningFull": "Écoute… appuyez de nouveau quand vous avez fini",
  "micCoach1": "Écrire est pénible ? Appuyez sur ce grand bouton micro et parlez simplement, à votre rythme !",
  "micCoach2": "N’appuyez pas longtemps — un seul petit tapotement ! Vous pouvez réfléchir tranquillement, ça ne coupe pas. Quand vous avez fini, appuyez sur [■ J’ai terminé].",
- "micEmpty": "Je n’ai encore rien entendu. Appuyez de nouveau sur le grand bouton micro et parlez."
+ "micEmpty": "Je n’ai encore rien entendu. Appuyez de nouveau sur le grand bouton micro et parlez.",
+ "autoMemberTag": "Membres · sans numéro de commande",
+ "autoMemberHint": "Une fois connecté, votre consultation s’ouvre directement avec l’e-mail utilisé pour le paiement — sans numéro de commande !",
+ "autoOpenBtnLogin": "Se connecter et ouvrir automatiquement",
+ "autoOpenBtnReady": "Commencer ma consultation",
+ "autoPaidReady": "Votre consultation payée ({n}) vous attend — un clic l’ouvre.",
+ "autoNoOrder": "Aucune consultation payée n’a encore été trouvée pour cet e-mail. Connectez-vous avec l’e-mail utilisé pour le paiement.",
+ "autoNeedLogin": "Connectez-vous : nous retrouvons automatiquement votre consultation payée grâce à votre e-mail.",
+ "guestSummary": "Seulement si vous avez payé en invité, saisissez ici votre numéro de commande.",
+ "guestLoginHint": "Si vous êtes membre, il suffit de vous connecter : elle s’ouvre sans numéro de commande.",
+ "payOr": "ou payez et commencez tout de suite",
+ "petAutoMsg": "Connectez-vous et ça s’ouvre tout de suite, sans numéro de commande !",
+ "errEmailNoOrder": "Aucune consultation payée n’a été trouvée pour cet e-mail. Vérifiez qu’il correspond à l’e-mail utilisé pour le paiement.",
+ "errOrderRefunded": "Cette commande a été remboursée. Un nouveau paiement vous permet de commencer tout de suite.",
+ "errEmailMismatch": "L’e-mail connecté est différent de l’e-mail de paiement. Connectez-vous avec l’e-mail de paiement.",
+ "errLoginRequired": "Votre connexion a expiré. Veuillez vous reconnecter."
 };

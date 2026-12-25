@@ -131,7 +131,7 @@
       order.sort(function (a, b) { return b.val - a.val; });
       for (var i = 0; i < order.length; i++) {
         var v = -searchBest(order[i].st, opp, depth - 1, -beta, -alpha).score;
-        /* 2026-12-23 — 고난도도 미세한 확률 변동을 남겨 매 판 다른 수가 나온다 */
+        
         v += (Math.random() - 0.5) * 1.6;   /* 골든 밸런스: 변동폭 확대 */
         if (v > bestVal) { bestVal = v; bestMv = order[i].mv; }
         if (bestVal > alpha) alpha = bestVal;
@@ -277,7 +277,7 @@
         if (S.phase === 'move' && notePos()) { drawGame(); return; }
         if (S.phase === 'move' && !hasMove(S, 2)) { finish(true); return; }
         S.turn = 2; busy = true; paint();
-        setTimeout(aiTurn, 480);
+        setTimeout(aiTurn, 700);
       }
       function aiTurn() {
         if (over) return;

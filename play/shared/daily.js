@@ -123,9 +123,7 @@
     var sb = KP.shareBar ? KP.shareBar({ link: link, text: shareText, ui: UI }) : null;
     if (sb) { res.appendChild(shareHead); res.appendChild(sb); }
     res.appendChild(KP.h('p', { class: 'daily__tomorrow', text: UI.tomorrow || '' }));
-    var back = KP.h('button', { class: 'btn btn--ghost daily__back', type: 'button', 'data-daily-back': '1' }, UI.backHub || '←');
-    back.addEventListener('click', function () { KP.showHub(); });
-    res.appendChild(back);
+
   }
 
   function openDaily() {

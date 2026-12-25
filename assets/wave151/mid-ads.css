@@ -13,3 +13,7 @@
 body.dark .mz-mid-slot .mz-adfallback { background: #241E12; border-color: #5A4A2A; color: #F3E7CC; }
 body.dark .mz-mid-slot .mz-adfallback__a { color: #FFD08A; }
 @media print { .mz-mid-slot { display: none !important; } }
+
+html body .mz-mid-slot:not([hidden]) {margin-block:24px;clear:both;}
+html body .mz-mid-slot .mz-adfallback__a {display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;}
+html body .mz-mid-slot .mz-adfallback[hidden],html.kp-paid-content body .mz-mid-slot {display:none!important;}

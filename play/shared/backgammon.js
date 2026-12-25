@@ -100,7 +100,7 @@
       var doneBtn = KP.v6.btn(KP.t('bkg_done'), 'btn--ghost', { 'data-bg-done': '1' }, function () { endPlayerTurn(); });
       var hintBtn = KP.v6.btn(KP.t('v6_hint'), 'btn--gold', { 'data-bkg-hint': '1' }, function () { hintMove(); });
       var holder = KP.h('div');
-      var raceNote = KP.h('p', { class: 'v5hint', 'data-bg-race-note': '1', text: '12칸 레이스 변형 — 히트·바·더블링 큐브 없이 먼저 5개 모두 홈인하면 승리' });
+      var raceNote = KP.h('p', { class: 'v5hint', 'data-bg-race-note': '1', text: ({ ko: "12칸 레이스 변형 — 히트·바·더블링 큐브 없이 먼저 5개 모두 홈인하면 승리", en: "12-point race. Bear off all 5 checkers first to win. No hitting, bar or doubling cube.", ja: "12マスのレース。先に5個の駒をすべてゴールさせれば勝ち。ヒット・バー・ダブリングキューブはありません。", zh: "12 格競速，先將 5 枚棋子全部移出棋盤者獲勝。無吃子、待入區或倍數骰。", de: "Rennen über 12 Felder. Wer zuerst alle 5 Steine ausspielt, gewinnt. Ohne Schlagen, Bar und Dopplerwürfel.", fr: "Course sur 12 cases. Sortez vos 5 pions avant votre adversaire. Sans frappe, barre ni dé doubleur.", es: "Carrera de 12 casillas. Gana quien saque primero sus 5 fichas. Sin capturas, barra ni dado de doblar." }[KP.lang || 'ko']) });
       var wrap = KP.h('div', { class: 'v6wrap' }, [raceNote, topRow, diceRow, botRow, moveRow, KP.h('div', { class: 'v6row' }, [rollBtn, doneBtn, hintBtn]), msg, holder]);
       root.appendChild(status); root.appendChild(chip); root.appendChild(wrap);
       ctx.onCleanup(function () { over = true; });
@@ -183,7 +183,7 @@
       function endPlayerTurn() {
         if (over || turn !== 'me') return;
         turn = 'ai'; left = []; busy = true; KP.v6.setMsg(msg, ''); paint();
-        setTimeout(aiTurnFn, 500);
+        setTimeout(aiTurnFn, 760);
       }
       function aiTurnFn() {
         if (over) return;

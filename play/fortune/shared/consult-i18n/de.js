@@ -170,5 +170,20 @@ window.CONSULT_I18N = {
  "listeningFull": "Hört zu … wenn Sie fertig sind, erneut drücken",
  "micCoach1": "Tippen ist mühsam? Drücken Sie diese große Mikrofontaste und sprechen Sie einfach in Ruhe!",
  "micCoach2": "Nicht gedrückt halten — nur einmal kurz tippen! Sie können in Ruhe nachdenken, es bricht nicht ab. Wenn Sie fertig sind, tippen Sie auf [■ Fertig gesprochen].",
- "micEmpty": "Noch nichts gehört. Bitte die große Mikrofontaste erneut tippen und sprechen."
+ "micEmpty": "Noch nichts gehört. Bitte die große Mikrofontaste erneut tippen und sprechen.",
+ "autoMemberTag": "Mitglieder · ohne Bestellnummer",
+ "autoMemberHint": "Wenn Sie angemeldet sind, öffnet sich Ihre Beratung sofort über die E-Mail-Adresse, mit der Sie bezahlt haben – ohne Bestellnummer!",
+ "autoOpenBtnLogin": "Anmelden und automatisch öffnen",
+ "autoOpenBtnReady": "Meine Beratung starten",
+ "autoPaidReady": "Ihre bezahlte Beratung ({n}) wartet – ein Klick öffnet sie.",
+ "autoNoOrder": "Für diese E-Mail-Adresse wurde noch keine bezahlte Beratung gefunden. Bitte melden Sie sich mit derselben E-Mail an, mit der Sie bezahlt haben.",
+ "autoNeedLogin": "Melden Sie sich an – wir finden Ihre bezahlte Beratung automatisch über Ihre E-Mail-Adresse.",
+ "guestSummary": "Nur wenn Sie als Gast bezahlt haben, geben Sie hier bitte Ihre Bestellnummer ein.",
+ "guestLoginHint": "Als Mitglied genügt die Anmeldung – die Beratung öffnet sich ohne Bestellnummer.",
+ "payOr": "oder bezahlen und sofort starten",
+ "petAutoMsg": "Anmelden und schon geht es ohne Bestellnummer los!",
+ "errEmailNoOrder": "Für diese E-Mail-Adresse wurde keine bezahlte Beratung gefunden. Bitte prüfen Sie, ob sie mit der Zahlungsadresse übereinstimmt.",
+ "errOrderRefunded": "Diese Bestellung wurde erstattet. Mit einer neuen Zahlung können Sie sofort starten.",
+ "errEmailMismatch": "Die angemeldete E-Mail-Adresse weicht von der Zahlungsadresse ab. Bitte melden Sie sich mit der Zahlungsadresse an.",
+ "errLoginRequired": "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an."
 };

@@ -449,7 +449,7 @@
           if (!hasKing(state.board, 1)) { loseGame(); return; }
           if (!legalMoves(state, w, h, 1).length) { loseGame(); return; }
           statusText();
-        }, 220);
+        }, 700);
       }
       function winGame() {
         over = true; busy = false; statusText(KP.t('shogiWin'));

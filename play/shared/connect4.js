@@ -107,7 +107,7 @@
       var v = minimax(g, cfg.d - 1, -Infinity, Infinity, 1, 2);
       g[r * C + col] = 0;
       v += (3 - Math.abs(col - 3)) * 0.5;
-      /* 2026-12-23 — 최고 단계(err 0)도 근소한 수 사이에서 미세한 확률 분기를 남긴다 */
+      
       v += (rr() - 0.5) * 0.15;
       if (v > bestV) { bestV = v; best = col; }
     }
@@ -191,7 +191,7 @@
         if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
         if (winBoard(st.g, 1)) vc('me', 'oneaway', '', { ms: 1250 });
         turn = 2; busy = true; status.textContent = KP.t('aiThinking');
-        __t(aiTurn, 260);
+        __t(aiTurn, 700);
       }
       function aiTurn() {
         if (over) return;

@@ -1,22 +1,10 @@
-/* ============================================================
-   Wave 15 — 유효타 광고·제휴 슬롯 엔진 (kp-valid-ad.js) · 2026-12-24
-   ------------------------------------------------------------
-   1) 스토어 목록: #top3 아래 1곳 + #catShowcase 분류 2블록마다 + (탭 선택 시) #catalogGrid 8번째 카드 뒤 1곳
-   2) 미채움 AdSense 폴백: shop/community(.mz-adslot) · fortune/tarot(.ad-slot) · play(.ad-slot)
-      → AdSense 가 unfilled/빈칸이면 같은 자리에 "현지 승인 제휴 카드"로 대체 (빈칸 0%)
-   3) 설치 보상 24h 체험: AdSense 배너만 숨기고 제휴 카드는 유지 (체험 ≠ 유료 구독)
-   4) 유료 구독자(ad_free===true 또는 ad_free_until>now): 0% — 아무것도 그리지 않음 (html.mz-adfree CSS 도 숨김)
-   · 승인 제휴만: ko=쿠팡(AF2713959)+링크프라이스, en/ja/zh=Amazon(tag)+Klook+CJ, de/fr/es=CJ 3종
-   · 7개국 단일 현지어. 랜덤 0%.
-   · 전부 try/catch — 실패해도 페이지 동작에 영향 0.
-   ============================================================ */
 (function (g) {
   'use strict';
   if (g.KPV15 && g.KPV15.version) return;
 
   var VERSION = '2026-12-24-w15';
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
-  var AFF = {"version":"2026-12-24-w15","langs":["ko","en","ja","zh","de","fr","es"],"ko":{"tag":"제휴 추천","cta":"자세히 보기 →","ctx":{"store":[{"t":"예스이십사","d":"도서·문화 쇼핑몰","cta":"예스24에서 보기","url":"http://app.ac/xjpvPUa03","prog":"linkprice"},{"t":"인터넷교보문고","d":"도서·문화 쇼핑몰","cta":"교보문고에서 보기","url":"http://app.ac/IqDHCF273","prog":"linkprice"},{"t":"12자리 계산기","d":"쿠팡 — 12자리 계산기","cta":"쿠팡에서 찾기","url":"https://www.coupang.com/np/search?q=12%EC%9E%90%EB%A6%AC%20%EA%B3%84%EC%82%B0%EA%B8%B0&lptag=AF2713959","prog":"coupang"}],"play":[{"t":"쿠팡 보드게임·퍼즐","d":"쿠팡 — 보드게임","cta":"쿠팡에서 찾기","url":"https://www.coupang.com/np/search?q=%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84&lptag=AF2713959","prog":"coupang"},{"t":"인터넷교보문고","d":"퍼즐·수험서·도서 쇼핑몰","cta":"교보문고에서 보기","url":"http://app.ac/IqDHCF273","prog":"linkprice"},{"t":"예스이십사","d":"도서·문화 쇼핑몰","cta":"예스24에서 보기","url":"http://app.ac/xjpvPUa03","prog":"linkprice"}],"life":[{"t":"아로마 디퓨저","d":"쿠팡 — 아로마 디퓨저","cta":"쿠팡에서 찾기","url":"https://www.coupang.com/np/search?q=%EC%95%84%EB%A1%9C%EB%A7%88%20%EB%94%94%ED%93%A8%EC%A0%80&lptag=AF2713959","prog":"coupang"},{"t":"만년필 노트","d":"쿠팡 — 만년필 노트","cta":"쿠팡에서 찾기","url":"https://www.coupang.com/np/search?q=%EB%A7%8C%EB%85%84%ED%95%84%20%EB%85%B8%ED%8A%B8&lptag=AF2713959","prog":"coupang"},{"t":"클룩","d":"항공·액티비티·호텔 예약","cta":"클룩에서 보기","url":"http://app.ac/YEwNIJS33","prog":"linkprice"}],"storeDisc":"쿠팡 파트너스·제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","playDisc":"쿠팡 파트너스·제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","lifeDisc":"쿠팡 파트너스·제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다."}},"en":{"tag":"PARTNER PICK","cta":"View details →","ctx":{"store":[{"t":"12-digit calculator","d":"Amazon — 12-digit calculator","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"Wireless mouse","d":"Amazon — Wireless mouse","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"Tours, activities and hotels","cta":"View on Klook","url":"http://app.ac/jAVzMb553","prog":"linkprice"}],"play":[{"t":"12-digit calculator","d":"Amazon — 12-digit calculator","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"Wireless mouse","d":"Amazon — Wireless mouse","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"Tours, activities and hotels","cta":"View on Klook","url":"http://app.ac/jAVzMb553","prog":"linkprice"}],"life":[{"t":"12-digit calculator","d":"Amazon — 12-digit calculator","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"NordVPN","d":"Fast, private browsing · 30-day money-back guarantee","cta":"View details →","url":"https://www.kqzyfj.com/click-101966186-13756265","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Pro graphic design for Windows, Mac & Web","cta":"View details →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"}],"storeDisc":"As an Amazon Associate and affiliate partner, we earn from qualifying purchases.","playDisc":"As an Amazon Associate and affiliate partner, we earn from qualifying purchases.","lifeDisc":"As an Amazon Associate and affiliate partner, we earn from qualifying purchases."}},"ja":{"tag":"提携おすすめ","cta":"詳しく見る →","ctx":{"store":[{"t":"電卓 12桁","d":"Amazon — 電卓 12桁","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E9%9B%BB%E5%8D%93%2012%E6%A1%81&tag=korenart-22","prog":"amazon"},{"t":"ワイヤレスマウス","d":"Amazon — ワイヤレスマウス","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9%20%E3%83%9E%E3%82%A6%E3%82%B9&tag=korenart-22","prog":"amazon"},{"t":"Klook","d":"アクティビティ・ホテル・ツアー予約","cta":"Klookで見る","url":"http://app.ac/hEwNPjS23","prog":"linkprice"}],"play":[{"t":"電卓 12桁","d":"Amazon — 電卓 12桁","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E9%9B%BB%E5%8D%93%2012%E6%A1%81&tag=korenart-22","prog":"amazon"},{"t":"ワイヤレスマウス","d":"Amazon — ワイヤレスマウス","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9%20%E3%83%9E%E3%82%A6%E3%82%B9&tag=korenart-22","prog":"amazon"},{"t":"Klook","d":"アクティビティ・ホテル・ツアー予約","cta":"Klookで見る","url":"http://app.ac/hEwNPjS23","prog":"linkprice"}],"life":[{"t":"電卓 12桁","d":"Amazon — 電卓 12桁","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E9%9B%BB%E5%8D%93%2012%E6%A1%81&tag=korenart-22","prog":"amazon"},{"t":"NordVPN","d":"高速・安全なVPN · 30日間返金保証","cta":"詳しく見る →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2633","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Windows・Mac・Web対応のグラフィックデザインソフト","cta":"詳しく見る →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"}],"storeDisc":"Amazonのアソシエイトおよびアフィリエイトプログラムの一員として、適格販売により収入を得ています。","playDisc":"Amazonのアソシエイトおよびアフィリエイトプログラムの一員として、適格販売により収入を得ています。","lifeDisc":"Amazonのアソシエイトおよびアフィリエイトプログラムの一員として、適格販売により収入を得ています。"}},"zh":{"tag":"聯盟推薦","cta":"查看詳情 →","ctx":{"store":[{"t":"12位計算器","d":"Amazon — 12位計算器","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"無線滑鼠","d":"Amazon — 無線滑鼠","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"當地行程·體驗·飯店預訂","cta":"在 Klook 查看","url":"http://app.ac/LEwNPbS73","prog":"linkprice"}],"play":[{"t":"12位計算器","d":"Amazon — 12位計算器","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"無線滑鼠","d":"Amazon — 無線滑鼠","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"當地行程·體驗·飯店預訂","cta":"在 Klook 查看","url":"http://app.ac/LEwNPbS73","prog":"linkprice"}],"life":[{"t":"12位計算器","d":"Amazon — 12位計算器","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"NordVPN","d":"高速安全的 VPN · 30 天退款保證","cta":"查看詳情 →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"支援 Windows、Mac 與 Web 的專業繪圖設計軟體","cta":"查看詳情 →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"}],"storeDisc":"作為 Amazon Associates 及聯盟行銷夥伴，我們會從符合條件的購買中獲得佣金。","playDisc":"作為 Amazon Associates 及聯盟行銷夥伴，我們會從符合條件的購買中獲得佣金。","lifeDisc":"作為 Amazon Associates 及聯盟行銷夥伴，我們會從符合條件的購買中獲得佣金。"}},"de":{"tag":"PARTNER-EMPFEHLUNG","cta":"Mehr erfahren →","ctx":{"store":[{"t":"NordVPN","d":"Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-13481868","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Professionelle Grafiksoftware für Windows, Mac & Web","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-17254474","prog":"cj"},{"t":"Rocket Languages","d":"Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse","cta":"Mehr erfahren →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"play":[{"t":"NordVPN","d":"Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-13481868","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Professionelle Grafiksoftware für Windows, Mac & Web","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-17254474","prog":"cj"},{"t":"Rocket Languages","d":"Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse","cta":"Mehr erfahren →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"life":[{"t":"NordVPN","d":"Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-13481868","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Professionelle Grafiksoftware für Windows, Mac & Web","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-17254474","prog":"cj"},{"t":"Rocket Languages","d":"Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse","cta":"Mehr erfahren →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"storeDisc":"Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision.","playDisc":"Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision.","lifeDisc":"Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision."}},"fr":{"tag":"SÉLECTION PARTENAIRE","cta":"En savoir plus →","ctx":{"store":[{"t":"NordVPN","d":"Navigation rapide et sécurisée · garantie 30 jours","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-12814529","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Logiciel de design professionnel pour Windows, Mac et Web","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coréen, japonais, espagnol et plus · cours de langues en ligne","cta":"En savoir plus →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"play":[{"t":"NordVPN","d":"Navigation rapide et sécurisée · garantie 30 jours","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-12814529","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Logiciel de design professionnel pour Windows, Mac et Web","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coréen, japonais, espagnol et plus · cours de langues en ligne","cta":"En savoir plus →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"life":[{"t":"NordVPN","d":"Navigation rapide et sécurisée · garantie 30 jours","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-12814529","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Logiciel de design professionnel pour Windows, Mac et Web","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coréen, japonais, espagnol et plus · cours de langues en ligne","cta":"En savoir plus →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"storeDisc":"Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens.","playDisc":"Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens.","lifeDisc":"Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens."}},"es":{"tag":"SELECCIÓN DE SOCIOS","cta":"Ver más →","ctx":{"store":[{"t":"NordVPN","d":"Navegación rápida y segura · garantía de 30 días","cta":"Ver más →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Software de diseño profesional para Windows, Mac y Web","cta":"Ver más →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coreano, japonés, español y más · cursos de idiomas en línea","cta":"Ver más →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"play":[{"t":"NordVPN","d":"Navegación rápida y segura · garantía de 30 días","cta":"Ver más →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Software de diseño profesional para Windows, Mac y Web","cta":"Ver más →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coreano, japonés, español y más · cursos de idiomas en línea","cta":"Ver más →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"life":[{"t":"NordVPN","d":"Navegación rápida y segura · garantía de 30 días","cta":"Ver más →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Software de diseño profesional para Windows, Mac y Web","cta":"Ver más →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coreano, japonés, español y más · cursos de idiomas en línea","cta":"Ver más →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"storeDisc":"Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos.","playDisc":"Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos.","lifeDisc":"Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos."}}};
+  var AFF = {"version":"2026-12-24-w15","langs":["ko","en","ja","zh","de","fr","es"],"ko":{"tag":"제휴 추천","cta":"자세히 보기 →","ctx":{"store":[{"t":"예스이십사","d":"도서·문화 쇼핑몰","cta":"예스24에서 보기","url":"https://app.ac/xjpvPUa03","prog":"linkprice"},{"t":"인터넷교보문고","d":"도서·문화 쇼핑몰","cta":"교보문고에서 보기","url":"https://app.ac/IqDHCF273","prog":"linkprice"},{"t":"쿠팡 오늘의 특가(골드박스)","d":"로켓배송·오늘의 특가 모음","cta":"오늘의 특가 보기","url":"https://link.coupang.com/a/jKxwapcFpc","prog":"coupang"}],"play":[{"t":"쿠팡 오늘의 특가(골드박스)","d":"로켓배송·오늘의 특가 모음","cta":"오늘의 특가 보기","url":"https://link.coupang.com/a/jKxwapcFpc","prog":"coupang"},{"t":"인터넷교보문고","d":"퍼즐·수험서·도서 쇼핑몰","cta":"교보문고에서 보기","url":"https://app.ac/IqDHCF273","prog":"linkprice"},{"t":"예스이십사","d":"도서·문화 쇼핑몰","cta":"예스24에서 보기","url":"https://app.ac/xjpvPUa03","prog":"linkprice"}],"life":[{"t":"쿠팡 오늘의 특가(골드박스)","d":"로켓배송·오늘의 특가 모음","cta":"오늘의 특가 보기","url":"https://link.coupang.com/a/jKxwapcFpc","prog":"coupang"},{"t":"생수 2L","d":"쿠팡 — 생수 2L 검색 결과","cta":"생수 2L 보기","url":"https://link.coupang.com/a/jKw9Sz52gS","prog":"coupang"},{"t":"클룩","d":"항공·액티비티·호텔 예약","cta":"클룩에서 보기","url":"https://app.ac/YEwNIJS33","prog":"linkprice"}],"storeDisc":"쿠팡 파트너스·제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","playDisc":"쿠팡 파트너스·제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다.","lifeDisc":"쿠팡 파트너스·제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다."}},"en":{"tag":"PARTNER PICK","cta":"View details →","ctx":{"store":[{"t":"12-digit calculator","d":"Amazon — 12-digit calculator","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"Wireless mouse","d":"Amazon — Wireless mouse","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"Tours, activities and hotels","cta":"View on Klook","url":"https://app.ac/jAVzMb553","prog":"linkprice"}],"play":[{"t":"12-digit calculator","d":"Amazon — 12-digit calculator","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"Wireless mouse","d":"Amazon — Wireless mouse","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"Tours, activities and hotels","cta":"View on Klook","url":"https://app.ac/jAVzMb553","prog":"linkprice"}],"life":[{"t":"12-digit calculator","d":"Amazon — 12-digit calculator","cta":"Browse on Amazon","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"NordVPN","d":"Fast, private browsing · 30-day money-back guarantee","cta":"View details →","url":"https://www.kqzyfj.com/click-101966186-13756265","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Pro graphic design for Windows, Mac & Web","cta":"View details →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"}],"storeDisc":"As an Amazon Associate and affiliate partner, we earn from qualifying purchases.","playDisc":"As an Amazon Associate and affiliate partner, we earn from qualifying purchases.","lifeDisc":"As an Amazon Associate and affiliate partner, we earn from qualifying purchases."}},"ja":{"tag":"提携おすすめ","cta":"詳しく見る →","ctx":{"store":[{"t":"電卓 12桁","d":"Amazon — 電卓 12桁","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E9%9B%BB%E5%8D%93%2012%E6%A1%81&tag=korenart-22","prog":"amazon"},{"t":"ワイヤレスマウス","d":"Amazon — ワイヤレスマウス","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9%20%E3%83%9E%E3%82%A6%E3%82%B9&tag=korenart-22","prog":"amazon"},{"t":"Klook","d":"アクティビティ・ホテル・ツアー予約","cta":"Klookで見る","url":"https://app.ac/hEwNPjS23","prog":"linkprice"}],"play":[{"t":"電卓 12桁","d":"Amazon — 電卓 12桁","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E9%9B%BB%E5%8D%93%2012%E6%A1%81&tag=korenart-22","prog":"amazon"},{"t":"ワイヤレスマウス","d":"Amazon — ワイヤレスマウス","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9%20%E3%83%9E%E3%82%A6%E3%82%B9&tag=korenart-22","prog":"amazon"},{"t":"Klook","d":"アクティビティ・ホテル・ツアー予約","cta":"Klookで見る","url":"https://app.ac/hEwNPjS23","prog":"linkprice"}],"life":[{"t":"電卓 12桁","d":"Amazon — 電卓 12桁","cta":"Amazonで探す","url":"https://www.amazon.co.jp/s?language=ja_JP&k=%E9%9B%BB%E5%8D%93%2012%E6%A1%81&tag=korenart-22","prog":"amazon"},{"t":"NordVPN","d":"高速・安全なVPN · 30日間返金保証","cta":"詳しく見る →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2633","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Windows・Mac・Web対応のグラフィックデザインソフト","cta":"詳しく見る →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"}],"storeDisc":"Amazonのアソシエイトおよびアフィリエイトプログラムの一員として、適格販売により収入を得ています。","playDisc":"Amazonのアソシエイトおよびアフィリエイトプログラムの一員として、適格販売により収入を得ています。","lifeDisc":"Amazonのアソシエイトおよびアフィリエイトプログラムの一員として、適格販売により収入を得ています。"}},"zh":{"tag":"聯盟推薦","cta":"查看詳情 →","ctx":{"store":[{"t":"12位計算器","d":"Amazon — 12位計算器","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"無線滑鼠","d":"Amazon — 無線滑鼠","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"當地行程·體驗·飯店預訂","cta":"在 Klook 查看","url":"https://app.ac/LEwNPbS73","prog":"linkprice"}],"play":[{"t":"12位計算器","d":"Amazon — 12位計算器","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"無線滑鼠","d":"Amazon — 無線滑鼠","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=wireless%20mouse&tag=solobiztools-20","prog":"amazon"},{"t":"Klook","d":"當地行程·體驗·飯店預訂","cta":"在 Klook 查看","url":"https://app.ac/LEwNPbS73","prog":"linkprice"}],"life":[{"t":"12位計算器","d":"Amazon — 12位計算器","cta":"在 Amazon 查看","url":"https://www.amazon.com/s?k=12%20digit%20calculator&tag=solobiztools-20","prog":"amazon"},{"t":"NordVPN","d":"高速安全的 VPN · 30 天退款保證","cta":"查看詳情 →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"支援 Windows、Mac 與 Web 的專業繪圖設計軟體","cta":"查看詳情 →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"}],"storeDisc":"作為 Amazon Associates 及聯盟行銷夥伴，我們會從符合條件的購買中獲得佣金。","playDisc":"作為 Amazon Associates 及聯盟行銷夥伴，我們會從符合條件的購買中獲得佣金。","lifeDisc":"作為 Amazon Associates 及聯盟行銷夥伴，我們會從符合條件的購買中獲得佣金。"}},"de":{"tag":"PARTNER-EMPFEHLUNG","cta":"Mehr erfahren →","ctx":{"store":[{"t":"NordVPN","d":"Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-13481868","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Professionelle Grafiksoftware für Windows, Mac & Web","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-17254474","prog":"cj"},{"t":"Rocket Languages","d":"Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse","cta":"Mehr erfahren →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"play":[{"t":"NordVPN","d":"Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-13481868","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Professionelle Grafiksoftware für Windows, Mac & Web","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-17254474","prog":"cj"},{"t":"Rocket Languages","d":"Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse","cta":"Mehr erfahren →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"life":[{"t":"NordVPN","d":"Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-13481868","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Professionelle Grafiksoftware für Windows, Mac & Web","cta":"Mehr erfahren →","url":"https://www.tkqlhce.com/click-101966186-17254474","prog":"cj"},{"t":"Rocket Languages","d":"Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse","cta":"Mehr erfahren →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"storeDisc":"Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision.","playDisc":"Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision.","lifeDisc":"Diese Seite enthält Affiliate-Links (Werbung). Bei einem Kauf über diese Links erhalten wir eine Provision."}},"fr":{"tag":"SÉLECTION PARTENAIRE","cta":"En savoir plus →","ctx":{"store":[{"t":"NordVPN","d":"Navigation rapide et sécurisée · garantie 30 jours","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-12814529","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Logiciel de design professionnel pour Windows, Mac et Web","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coréen, japonais, espagnol et plus · cours de langues en ligne","cta":"En savoir plus →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"play":[{"t":"NordVPN","d":"Navigation rapide et sécurisée · garantie 30 jours","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-12814529","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Logiciel de design professionnel pour Windows, Mac et Web","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coréen, japonais, espagnol et plus · cours de langues en ligne","cta":"En savoir plus →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"life":[{"t":"NordVPN","d":"Navigation rapide et sécurisée · garantie 30 jours","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-12814529","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Logiciel de design professionnel pour Windows, Mac et Web","cta":"En savoir plus →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coréen, japonais, espagnol et plus · cours de langues en ligne","cta":"En savoir plus →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"storeDisc":"Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens.","playDisc":"Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens.","lifeDisc":"Cette page contient des liens d'affiliation (publicité). Nous recevons une commission en cas d'achat via ces liens."}},"es":{"tag":"SELECCIÓN DE SOCIOS","cta":"Ver más →","ctx":{"store":[{"t":"NordVPN","d":"Navegación rápida y segura · garantía de 30 días","cta":"Ver más →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Software de diseño profesional para Windows, Mac y Web","cta":"Ver más →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coreano, japonés, español y más · cursos de idiomas en línea","cta":"Ver más →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"play":[{"t":"NordVPN","d":"Navegación rápida y segura · garantía de 30 días","cta":"Ver más →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Software de diseño profesional para Windows, Mac y Web","cta":"Ver más →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coreano, japonés, español y más · cursos de idiomas en línea","cta":"Ver más →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"life":[{"t":"NordVPN","d":"Navegación rápida y segura · garantía de 30 días","cta":"Ver más →","url":"https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349","prog":"cj"},{"t":"CorelDRAW Graphics Suite 2026","d":"Software de diseño profesional para Windows, Mac y Web","cta":"Ver más →","url":"https://www.tkqlhce.com/click-101966186-17254962","prog":"cj"},{"t":"Rocket Languages","d":"Coreano, japonés, español y más · cursos de idiomas en línea","cta":"Ver más →","url":"https://www.dpbolvw.net/click-101966186-15467038","prog":"cj"}],"storeDisc":"Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos.","playDisc":"Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos.","lifeDisc":"Esta página contiene enlaces de afiliado (publicidad). Recibimos una comisión si compras a través de ellos."}}};
   var CLIENT = 'ca-pub-5399070090279363';
   var SLOT = '2322607975';
   var FALLBACK_MS = 2400;   /* AdSense 미채움 판정 대기 */
@@ -47,6 +35,9 @@
 
   /* ---------- 상태: paid / trial / free ---------- */
   function isPaid() {
+    if (g.KPDisplay && g.KPDisplay.paid()) return true;
+    if (g.KNAdFree && g.KNAdFree.isAdFree()) return true;
+    if (g.GAMEOK_APP_MODE || g.KP_APP_MODE || g.KP_AD_FREE) return true;
     try {
       if (g.KorenartMember && typeof g.KorenartMember.isAdFree === 'function') {
         try { if (g.KorenartMember.isAdFree()) return true; } catch (e0) {}
@@ -121,16 +112,70 @@
     var t = 0;
     return function () { if (t) clearTimeout(t); t = setTimeout(fn, ms || 150); };
   }
-  function ensureAdsScript() {
-    try {
-      if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.setAttribute('data-kp-v15-ads', '1');
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CLIENT);
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-    } catch (e) {}
+  function requestAd(host, ad, skip, result) {
+    if (!host || !ad || host.__kpQueued) return;
+    host.__kpQueued = true;
+    var io, mo, timer, script;
+    var finished = false;
+    function stop() {
+      if (io) io.disconnect();
+      if (mo) mo.disconnect();
+      if (timer) clearTimeout(timer);
+      if (script) script.removeEventListener('error', failed);
+      document.removeEventListener('visibilitychange', start);
+    }
+    function finish(ok) {
+      if (finished) return;
+      finished = true;
+      stop();
+      if (!host.isConnected || skip()) return;
+      if (!ok) ad.remove();
+      result(ok);
+    }
+    function failed() { finish(false); }
+    function check() {
+      var status = ad.getAttribute('data-ad-status');
+      if (status === 'filled') finish(true);
+      else if (status === 'unfilled') failed();
+    }
+    function start() {
+      if (finished || script || !host.isConnected || document.hidden || skip()) return;
+      var rect = host.getBoundingClientRect();
+      if (!rect.width || rect.top > innerHeight || rect.bottom < 0 || getComputedStyle(host).visibility === 'hidden') return;
+      stop();
+      if (navigator.onLine === false) { failed(); return; }
+      var client = ad.getAttribute('data-ad-client');
+      if (!/^ca-pub-\d+$/.test(client) || !/^\d+$/.test(ad.getAttribute('data-ad-slot'))) { failed(); return; }
+      if (!ad.parentNode) host.insertBefore(ad, host.querySelector('.mz-adfallback'));
+      ad.classList.add('adsbygoogle');
+      if (!ad.offsetWidth) { failed(); return; }
+      script = document.querySelector('script[src*="/adsbygoogle.js"]');
+      if (!script) {
+        script = document.createElement('script');
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      }
+      script.addEventListener('error', failed);
+      if (!script.isConnected) document.head.appendChild(script);
+      if (window.MutationObserver) {
+        mo = new MutationObserver(check);
+        mo.observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] });
+      }
+      timer = setTimeout(function () {
+        check();
+        if (!finished && !ad.querySelector('iframe')) failed();
+      }, 6000);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); check(); } catch (e) { failed(); }
+    }
+    host.__cancelAd = function () { finished = true; stop(); };
+    document.addEventListener('visibilitychange', start);
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) start();
+      });
+      io.observe(host);
+    } else window.requestAnimationFrame(start);
   }
 
   /* ---------- 제휴 카드 ---------- */
@@ -138,7 +183,9 @@
     try {
       var c = L && L.ctx;
       var list = (c && c[ctx]) || (c && c.store) || [];
-      return list.slice(0, 3);
+      return list.filter(function (item) {
+        try {return new URL(item.url).protocol === 'https:';} catch (e) {return false;}
+      }).slice(0,3);
     } catch (e) { return []; }
   }
   function discFor(ctx) {
@@ -168,45 +215,17 @@
     if (d) d.textContent = discFor(ctx);
   }
 
-  /* ---------- AdSense 1개 + 폴백 ---------- */
   function mountAdsense(box) {
-    var ad = box.querySelector('.kp-adbox__ad');
-    if (!ad) return;
-    ensureAdsScript();
-    var ins = document.createElement('ins');
-    ins.className = 'adsbygoogle';
-    ins.style.display = 'block';
-    ins.setAttribute('data-ad-client', CLIENT);
-    ins.setAttribute('data-ad-slot', SLOT);
-    ins.setAttribute('data-ad-format', 'auto');
-    ins.setAttribute('data-full-width-responsive', 'true');
-    ad.appendChild(ins);
-    try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) {}
-
-    var settled = false;
-    function fallback() {
-      if (settled) return; settled = true;
-      box.setAttribute('data-kp-fallback', '1');
-    }
-    function filled() {
-      if (settled) return; settled = true;
-      box.setAttribute('data-kp-fallback', '0');
-    }
-    try {
-      if (g.MutationObserver) {
-        new MutationObserver(function () {
-          var st = ins.getAttribute('data-ad-status');
-          if (st === 'filled') filled();
-          else if (st === 'unfilled') fallback();
-        }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
-      }
-    } catch (eM) {}
-    setTimeout(function () {
-      if (settled) return;
-      var st = ins.getAttribute('data-ad-status');
-      if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) filled();
-      else fallback();
-    }, FALLBACK_MS);
+    var host = box.querySelector('.kp-adbox__ad');
+    var ad = document.createElement('ins');
+    ad.style.display = 'block';
+    ad.dataset.adClient = CLIENT;
+    ad.dataset.adSlot = SLOT;
+    ad.dataset.adFormat = 'auto';
+    ad.dataset.fullWidthResponsive = 'true';
+    (g.KPDisplay ? g.KPDisplay.request : requestAd)(host, ad, function () {return state() !== 'free';}, function (filled) {
+      box.dataset.kpFallback = filled ? '0' : '1';
+    });
   }
 
   /* ---------- 광고 박스 생성 ---------- */
@@ -242,48 +261,45 @@
   }
 
   /* ---------- 기존 AdSense 슬롯(shop/community/fortune/tarot/play) 미채움 → 제휴 폴백 ---------- */
-  function playHasVisibleAff() {
-    var a = document.querySelectorAll('.affbox');
-    for (var i = 0; i < a.length; i++) { if (visible(a[i])) return true; }
-    return false;
-  }
   function watchSlot(host, ctx, key) {
-    if (!host || host.__kpv15w) return;
-    host.__kpv15w = 1;
-    var affBoxId = 'aff-for-' + key;
-    function affOnly() {
-      if (state() === 'paid') return;
-      if (document.querySelector('[data-kp-adbox="' + affBoxId + '"]')) return;
-      if (KIND === 'play' && LANG === 'zh') return;   /* play 허브 ZH 제휴 0건 규칙 유지 (CJ 풀 사용 여부는 결정 필요) */
-      if (KIND === 'play' && playHasVisibleAff()) return;
-      /* fortune/tarot 의 ad-slot 은 #gameview 안이 아님. play 게임뷰 슬롯은 위에서 제외 */
-      var box = buildBox(affBoxId, ctx, { affOnly: true });
+    if (!host || host.__kpv15w || host.closest('#gameview') || state() === 'paid') return;
+    host.__kpv15w = true;
+    var id = 'aff-for-' + key;
+    var guide = host.querySelector('[data-kp-adfb]');
+    function fallback() {
+      if (state() === 'paid' || !host.isConnected || ancestorHidden(host)) return;
+      if (guide) { host.dataset.localGuide = '1'; return; }
+      if (KIND === 'play' && (LANG === 'zh' || document.querySelector('#hub .affbox'))) return;
+      if (document.querySelector('[data-kp-adbox="' + id + '"]')) return;
+      var box = buildBox(id, ctx, {affOnly:true});
       if (!box) return;
-      try { host.style.display = 'none'; } catch (e0) {}
-      host.setAttribute('data-kp-state', 'replaced-by-aff');
+      host.style.display = 'none';
+      host.dataset.kpState = 'replaced-by-aff';
       insertAfter(host, box);
     }
-    function check() {
-      if (document.querySelector('[data-kp-adbox="' + affBoxId + '"]')) return;
-      var ins = host.querySelector('ins.adsbygoogle');
-      var st = ins ? ins.getAttribute('data-ad-status') : '';
-      var filled = st === 'filled' || (ins && ins.querySelector && ins.querySelector('iframe'));
-      if (filled) return;
-      var ds = host.getAttribute('data-mz-state');
-      if (st === 'unfilled' || ds === 'collapsed') { affOnly(); return; }
-      /* 상위 컨테이너는 보이는데 광고 자리만 숨겨졌거나(shop/community kp-adslot-hide) 비어 있으면 폴백 */
-      if (!ancestorHidden(host) && (visible(host) || ins)) { affOnly(); return; }
+    var ad = host.querySelector('ins.adsbygoogle');
+    if (host.classList.contains('mz-adslot') && ad) {
+      ad.remove();
+      if (state() === 'trial') { fallback(); return; }
+      host.dataset.kpReady = '1';
+      (g.KPDisplay ? g.KPDisplay.request : requestAd)(host, ad, function () {return state() !== 'free';}, function (ok) {
+        if (!ok) fallback();
+      });
+      return;
     }
-    try {
-      if (g.MutationObserver) {
-        new MutationObserver(check).observe(host, {
-          childList: true, subtree: true, attributes: true,
-          attributeFilter: ['data-ad-status', 'data-mz-state', 'style', 'class']
-        });
+    function check() {
+      if (state() === 'paid' || !host.isConnected || host.closest('#gameview')) return;
+      var ins = host.querySelector('ins.adsbygoogle');
+      var status = ins && ins.getAttribute('data-ad-status');
+      var old = document.querySelector('[data-kp-adbox="' + id + '"]');
+      if (status === 'filled' || (ins && status !== 'unfilled')) {
+        if (old) { old.remove(); host.style.removeProperty('display'); delete host.dataset.kpState; }
+        return;
       }
-    } catch (eM) {}
-    setTimeout(check, FALLBACK_MS + 200);
-    setTimeout(check, 6000);
+      if (status === 'unfilled' || host.dataset.mzState === 'collapsed' || isTrial()) fallback();
+    }
+    new MutationObserver(check).observe(host, {childList:true, subtree:true, attributes:true, attributeFilter:['data-ad-status','data-mz-state']});
+    check();
   }
 
   /* ---------- 스토어 목록 ---------- */
@@ -344,6 +360,7 @@
 
     /* 3) 분류 탭 선택 시 #catalogGrid (보일 때만) 8번째 카드 뒤 1곳 */
     var decorateGrid = debounce(function () {
+      if (isPaid()) return;
       var grid = document.getElementById('catalogGrid');
       if (!grid) return;
       var prev = document.querySelector('[data-kp-adbox="grid"]');
@@ -423,7 +440,7 @@
   var KIND = kindOf(String(location.pathname || ''));
 
   function initSlotFallback() {
-    var ctx = (KIND === 'fortune' || KIND === 'tarot') ? 'life' : 'life';
+    var ctx = KIND === 'play' ? 'play' : 'life';
     var slots = document.querySelectorAll('.mz-adslot');
     for (var i = 0; i < slots.length; i++) {
       if (slots[i].closest && (slots[i].closest('.kp-adbox') || slots[i].closest('#gameview'))) continue;   /* G28 게임뷰 안 제휴 박스 금지 */
@@ -437,11 +454,20 @@
     }
   }
 
+  var initialized = false;
   function boot() {
-    try {
-      if (state() === 'paid') { document.documentElement.classList.add('kpv15-paid'); return; }
-      if (state() === 'trial') { document.documentElement.classList.add('kpv15-trial'); }
-    } catch (e0) {}
+    var paid = isPaid();
+    document.documentElement.classList.toggle('kpv15-paid',paid);
+    document.documentElement.classList.toggle('kpv15-trial',!paid && isTrial());
+    if (paid) {
+      document.querySelectorAll('.kp-adbox__ad,.mz-adslot').forEach(function (slot) {
+        if (slot.__cancelAd) slot.__cancelAd();
+      });
+      document.querySelectorAll('.kp-adbox,.kpa-adwrap,.kp-spot,.mz-adslot ins.adsbygoogle').forEach(function (el) {el.remove();});
+      return;
+    }
+    if (initialized) return;
+    initialized = true;
     try { if (KIND === 'store') initStore(); } catch (e1) {}
     try { if (KIND === 'fortune') initFortune(); } catch (e4) {}
     try { if (KIND === 'pet') initPet(); } catch (e2) {}
@@ -466,6 +492,17 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  try { g.addEventListener('load', function () { setTimeout(boot, 60); }); } catch (eL) {}
-  try { document.addEventListener('km:member', function () { if (state() === 'paid') { try { document.documentElement.classList.add('kpv15-paid'); } catch (e) {} } }); } catch (eM) {}
+  document.addEventListener('km:member', boot);
+  g.addEventListener('pageshow',boot);
+  g.addEventListener('storage',function (ev) { if (!ev.key || /member|adfree/.test(ev.key)) boot(); });
+  if (KIND === 'fortune' || KIND === 'tarot') {
+    var rescan = debounce(initSlotFallback, 80);
+    new MutationObserver(function (entries) {
+      if (entries.some(function (entry) {
+        return Array.from(entry.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.ad-slot') || n.querySelector('.ad-slot'));
+        });
+      })) rescan();
+    }).observe(document.body, { childList:true, subtree:true });
+  }
 })(window);

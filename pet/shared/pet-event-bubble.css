@@ -29,8 +29,9 @@
 }
 .kpb-toast.is-on { opacity: 1; transform: translateY(0) scale(1); }
 .kpb-toast.is-out {
-  opacity: 0; transform: translateY(8px) scale(.98);
-  transition: opacity .32s ease, transform .32s ease;
+
+  opacity: 0; transform: translateY(48px) scale(.9);
+  transition: transform .58s cubic-bezier(.4, 0, .8, .2), opacity .52s ease;
 }
 .kpb-toast.is-out .kpb-bubble::after { opacity: 0; }
 
@@ -288,3 +289,36 @@
   .kpb-intro__petwrap.is-anim .kpb-intro__pet,
   .kpb-intro__pet--anim { width: 100%; height: 100%; }
 }
+/* companion-motion-v2 */
+
+body:has(#toast:not([hidden])) .kpb-layer,body #kpb-layer{bottom:var(--kp-alert-space,148px)!important}
+body #kpb-intro{padding:0 16px calc(18px + env(safe-area-inset-bottom,0px) + var(--kp-alert-space,0px));background:none;pointer-events:none;cursor:default}
+body #kpb-intro .kpb-intro__x{width:44px;height:44px;top:0;right:0;display:grid;place-items:center;padding:0;color:#26354a}
+body #kpb-intro .kpb-intro__x:focus-visible{outline:3px solid #1359b6;outline-offset:3px}
+body #kpb-intro .kpb-intro__stage{width:min(100%,420px);max-width:100%;gap:8px}
+body #kpb-intro .kpb-intro__bubble{max-width:100%;box-sizing:border-box;transition:opacity .36s ease;overflow-wrap:anywhere}
+body #kpb-intro .kpb-intro__text,body .kpb-text{font-size:17px;line-height:1.55;color:#12213b}
+body #kpb-intro.is-flying .kpb-intro__x{pointer-events:none}
+body #kpb-intro.is-fading{transition:opacity .46s ease-out}
+.kpb-intro__petwrap>.kp-companion{border-radius:50%;box-shadow:0 5px 16px #26354a33}
+.kp-returning *{animation:none!important}
+@keyframes kp-arrive{0%{opacity:0;transform:translateY(30px) scale(.72)}45%{opacity:1;transform:translateY(-14px) scale(1.04)}75%{transform:translateY(2px) scale(.98)}100%{transform:none}}
+@keyframes kp-encourage{0%,100%{transform:none}45%{transform:translateY(2px) rotate(-10deg)}70%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body #kpb-intro:not(.is-flying) .kpb-intro__petwrap{animation:kp-arrive .68s ease-out both}
+ body .kpb-toast.is-on .kpb-avatar{animation:kp-arrive .68s ease-out}
+ body .kpb-toast[data-kpb-event=game_lose] .kpb-avatar{animation:kp-encourage 1.3s ease-out}
+ body .kpb-toast.is-on .kpb-avatar__img{animation:kp-hello 1.4s .7s ease-in-out}
+}
+@media(max-height:570px){
+ body #kpb-intro .kpb-intro__stage{flex-direction:row;align-items:center}
+ body #kpb-intro .kpb-intro__petwrap{flex:0 0 60px;width:60px;height:60px}
+ body #kpb-intro .kpb-intro__pet{width:100%;height:100%}
+ body #kpb-intro .kpb-intro__x{left:6px;right:auto;top:auto;bottom:calc(50% + 29px)}
+ body #kpb-intro .kpb-intro__bubble::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){body #kpb-intro *,body .kpb-toast *{animation:none!important;transition:none!important}}
+
+body:has(#mpf-auth-ov,#km-overlay:not([hidden]),.kphf-panel:not([hidden]):not([aria-hidden="true"]),dialog[open]) :is(#kpb-intro,#kpb-layer,.kp-returning){display:none!important}
+body #kpb-intro,body #kpb-intro .kpb-intro__stage,body #kpb-layer,body #kpb-layer .kpb-toast{pointer-events:none!important}
+body #kpb-intro:not(.is-flying) .kpb-intro__x{pointer-events:auto!important}

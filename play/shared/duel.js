@@ -93,6 +93,37 @@
       var base = Math.max(1, Math.round(fixedStake(id)));
       return Math.max(1, Math.round(base * diffMult(id, st)));
     }
+
+    function groupStakeInfo(gameId, groupIdx) {
+      var g = Math.max(0, Math.min(4, Number(groupIdx) || 0));
+      var c = stakeCfg(gameId);
+      var mult = DIFF_MULT[g] != null ? DIFF_MULT[g] : 1;
+      var base = Math.max(1, Math.round(fixedStake(gameId)));
+      var min = Math.max(1, Math.round(base * mult));
+      return { g: g, mult: mult, perPoint: !!c.perPoint, perPointUnit: c.perPoint ? Math.max(1, Math.round(c.perPoint * mult)) : 0, stake: min, minStake: min };
+    }
+    function firstStageOfGroup(gameId, g) {
+      try {
+        var m = (KP.stageMeta && KP.stageMeta(gameId)) || null;
+        if (m && m.stages) for (var i = 0; i < m.stages.length; i++) if ((Number(m.stages[i].g) || 0) === Number(g)) return i;
+      } catch (e0) {}
+      return 0;
+    }
+    function highestAffordable(gameId) {
+      if (appMode()) return null;
+      try {
+        var bal = KP.nyang.bal();
+        for (var g = 4; g >= 0; g--) {
+          var inf = groupStakeInfo(gameId, g);
+          if (bal >= inf.minStake) {
+            var m = (KP.stageMeta && KP.stageMeta(gameId)) || null;
+            var label = (m && m.groups && m.groups[g] && m.groups[g].label) || '';
+            return { g: g, stage: firstStageOfGroup(gameId, g), label: label, stake: inf.minStake, perPoint: inf.perPoint, perPointUnit: inf.perPointUnit };
+          }
+        }
+      } catch (e1) {}
+      return null;
+    }
     function saveReturn(gameId, stage, mode) {
       var o = { game: gameId || '', stage: stage || 0, mode: mode || 'big', at: Date.now() };
       jset(K_RETURN, o);
@@ -114,7 +145,7 @@
     /* 👑 ad_free === true 유료 구독자(VIP): 3시간마다 +500 자동 충전 (최대 2,000) — 열람권 적립·소모 없음 */
     function vipAutoRefill(gameId) {
       if (appMode()) {
-        /* 앱 모드: 게임머니는 100% 무료 — 최소 판돈 미만이면 1,000만 냥 무료 자동 충전 */
+        /* 앱 모드: 게임머니는 무료 — 최소 판돈 미만이면 1,000만 냥 무료 자동 충전 */
         var min0 = gameId ? minStake(gameId) : 1;
         if (KP.nyang.bal() >= min0) return false;
         KP.nyang.add(1000);
@@ -152,8 +183,18 @@
       if (appMode()) return;
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
       var box = KP.h('div', { class: 'roommodal roommodal--allin roommodal--vip', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1', 'data-vip-allin': '1' });
-      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('allInTitle') }));
+
+      var __vB = KP.nyang.bal(), __vM = gameId ? (minStake(gameId, stage) || 1) : 1, __vS = __vB > 0;
+      box.setAttribute('data-allin-kind', __vS ? 'short' : 'allin');
+      if (__vS) {
+        box.appendChild(KP.h('h2', { class: 'roommodal__h', 'data-allin-title': 'short', text: KP.t('shortStakeTitle') }));
+        var __vAff = highestAffordable(gameId);
+        if (__vAff) { var __vGo = KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-short-play-lower': '1', 'data-short-stage': String(__vAff.stage), onclick: function () { clearInterval(iv); closeAllIn(); KP.openGame(gameId, __vAff.stage); } }, KP.t('shortStakePlayLower', { label: __vAff.label, stake: KP.nyang.fmt(__vAff.stake) })); box.appendChild(__vGo); }
+      } else {
+        box.appendChild(KP.h('h2', { class: 'roommodal__h', 'data-allin-title': 'allin', text: KP.t('allInTitle') }));
+      }
       box.appendChild(KP.h('div', { class: 'roommodal__vip', 'data-vip-badge': '1', text: '👑 ' + KP.t('vipBadge') }));
+      if (__vS) box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-allin-sub': 'short', text: KP.t('shortStakeSub', { bal: KP.nyang.fmt(__vB), min: KP.nyang.fmt(__vM), diff: KP.nyang.fmt(Math.max(0, __vM - __vB)) }) }));
       box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
       var cd = KP.h('p', { class: 'roommodal__sub', 'data-vip-countdown': '1', text: KP.t('vipNextRefill', { t: fmtCountdown(KP.nyang.vipNextMs ? KP.nyang.vipNextMs() : 0) }) });
       box.appendChild(cd);
@@ -179,7 +220,7 @@
       box.appendChild(row);
       allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
       document.body.appendChild(allInEl);
-      try { if (KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      try { if (KP.nyang.bal() === 0 && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
       return box;
     }
     function closeModal() { if (modal && modal.parentNode) modal.parentNode.removeChild(modal); modal = null; }
@@ -268,6 +309,18 @@
     }
     function exitBig() { big = null; KP.exitGame(); }
     function clearBig() { big = null; }
+    function shortStakePerks() {
+      var copy = {
+        "ko": "잔액이 부족하면 열람권으로 충전한 뒤 이어갈 수 있어요. 구독하면 매일 자정에 최대 5,000만 냥을 더 받아요. 보유 한도는 5억 냥이에요.",
+        "en": "Use a book pass to top up and keep playing. Subscribers receive up to 50 million coins at midnight, with a balance limit of 500 million.",
+        "ja": "閲覧券で補充してゲームを続けられます。定期購読なら毎日午前0時に最大5,000万両が加算されます。保有上限は5億両です。",
+        "zh": "可用閱讀券補充金幣後繼續遊戲。訂閱後每天午夜最多補充 5,000 萬金幣，持有上限為 5 億。",
+        "de": "Mit einem Lesepass kannst du dein Guthaben aufladen und weiterspielen. Im Abo erhältst du um Mitternacht bis zu 50 Mio. Münzen. Das Guthaben ist auf 500 Mio. begrenzt.",
+        "fr": "Utilisez un pass de lecture pour recharger votre solde et poursuivre la partie. Avec l’abonnement, vous recevez jusqu’à 50 millions de pièces à minuit, dans la limite de 500 millions.",
+        "es": "Usa un pase de lectura para recargar y seguir jugando. Con la suscripción recibes hasta 50 millones de monedas a medianoche, con un saldo máximo de 500 millones."
+      };
+      return copy[KP.lang] || copy.en;
+    }
     function openAllIn(gameId, stage, mode) {
       closeAllIn();
       if (appMode()) return; /* 앱 모드: 충전·올인 모달 없음 */
@@ -289,10 +342,23 @@
       if (KP.nyang.isVip && KP.nyang.isVip() && KP.nyang.bal() < minStake(gameId)) { openVipAllIn(gameId, stage, mode); return; }
       var tks = KP.nyang.tickets();
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG2) {}
-      var box = KP.h('div', { class: 'roommodal roommodal--allin', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1' });
-      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('allInTitle') }));
-      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('allInSub') }));
-      box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
+
+      var __balA = KP.nyang.bal(), __minA = gameId ? (minStake(gameId, stage) || 1) : 1;
+      var __shortA = __balA > 0;
+      var box = KP.h('div', { class: 'roommodal roommodal--allin', role: 'dialog', 'aria-modal': 'true', 'data-allin-modal': '1', 'data-allin-kind': __shortA ? 'short' : 'allin' });
+      if (__shortA) {
+        box.appendChild(KP.h('h2', { class: 'roommodal__h', 'data-allin-title': 'short', text: KP.t('shortStakeTitle') }));
+        box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-allin-sub': 'short', text: KP.t('shortStakeSub', { bal: KP.nyang.fmt(__balA), min: KP.nyang.fmt(__minA), diff: KP.nyang.fmt(Math.max(0, __minA - __balA)) }) }));
+        var __affA = highestAffordable(gameId);
+        if (__affA) box.appendChild(KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-short-play-lower': '1', 'data-short-stage': String(__affA.stage), onclick: function () {
+          try { KP.track && KP.track('short_stake_play_lower', { game_id: gameId || '', stage: __affA.stage, g: __affA.g }); } catch (eS0) {}
+          closeAllIn(); KP.openGame(gameId, __affA.stage);
+        } }, KP.t('shortStakePlayLower', { label: __affA.label, stake: KP.nyang.fmt(__affA.stake) + (__affA.perPoint ? ' · ' + KP.t('shortStakePerPoint', { p: KP.nyang.fmt(__affA.perPointUnit) }) : '') })));
+      } else {
+        box.appendChild(KP.h('h2', { class: 'roommodal__h', 'data-allin-title': 'allin', text: KP.t('allInTitle') }));
+        box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-allin-sub': 'allin', text: KP.t('allInSub') }));
+      }
+      box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(__balA) }) }));
       /* 2026-12-22 — 열람권 0장이면 다음 할 일 한 단계 카드 먼저 */
       try { if (tks < 1 && KP.nyang.funnelCard) box.appendChild(KP.nyang.funnelCard()); } catch (eFC2) {}
       /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA — 티켓 0장이면 funnelCard 안에 이미 포함, tks>=1 일 때만 단독 */
@@ -328,14 +394,14 @@
         if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
         saveReturn(gameId, stage || 0, mode || 'big');
         location.href = KP.nyang.subUrl();
-      } }, KP.t('allInSubBtn'));
+      } }, __shortA ? KP.t('vipGo') : KP.t('allInSubBtn'));
       row.appendChild(goSub);
       box.appendChild(row);
-      box.appendChild(KP.h('p', { class: 'roommodal__perks', text: '👑 ' + KP.t('subPerks') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__perks', text: __shortA ? shortStakePerks() : '👑 ' + KP.t('subPerks') }));
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeAllIn(); exitBig(); } }, KP.t('bigExit')));
       allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
       document.body.appendChild(allInEl);
-      try { if (KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      try { if (KP.nyang.bal() === 0 && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
     }
     function closeResultBox(box) {
       try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); return; } } catch (e) {}
@@ -349,8 +415,9 @@
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
       var ctrls = box.querySelector('.ctrls');
       if (ctrls) { var olds = ctrls.querySelectorAll('button, a'); for (var i = 0; i < olds.length; i++) { var ob = olds[i]; if (ob.getAttribute('data-result-close')) continue; ob.hidden = true; try { ob.style.display = 'none'; } catch (eS) {} } }
-      var panel = KP.h('div', { class: 'allinbox allinbox--vip', 'data-allin-defeat-panel': '1', 'data-vip-defeat-panel': '1', role: 'alert' });
-      panel.appendChild(KP.h('b', { class: 'allinbox__tag', text: '🪙 ' + KP.t('calloutAllin') }));
+      var panel = KP.h('div', { class: 'allinbox allinbox--vip', 'data-allin-defeat-panel': '1', 'data-vip-defeat-panel': '1', 'data-allin-kind': (KP.nyang.bal() > 0 ? 'short' : 'allin'), role: 'alert' });
+      panel.appendChild(KP.h('b', { class: 'allinbox__tag', text: (KP.nyang.bal() > 0 ? ('💰 ' + KP.t('shortStakeTitle')) : ('🪙 ' + KP.t('calloutAllin'))) }));
+      if (KP.nyang.bal() > 0) panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('shortStakeSub', { bal: KP.nyang.fmt(KP.nyang.bal()), min: KP.nyang.fmt(gameId ? (minStake(gameId, stage) || 1) : 1), diff: KP.nyang.fmt(Math.max(0, (gameId ? (minStake(gameId, stage) || 1) : 1) - KP.nyang.bal())) }) }));
       panel.appendChild(KP.h('div', { class: 'roommodal__vip', 'data-vip-badge': '1', text: '👑 ' + KP.t('vipBadge') }));
       panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }));
       var cd = KP.h('p', { class: 'allinbox__sub', 'data-vip-countdown': '1', text: KP.t('vipNextRefill', { t: fmtCountdown(KP.nyang.vipNextMs ? KP.nyang.vipNextMs() : 0) }) });
@@ -396,10 +463,18 @@
           try { ob.setAttribute('data-allin-hidden', '1'); } catch (eS2) {}
         }
       }
-      var panel = KP.h('div', { class: 'allinbox', 'data-allin-defeat-panel': '1', role: 'alert' });
-      panel.appendChild(KP.h('b', { class: 'allinbox__tag', text: '🪙 ' + KP.t('calloutAllin') }));
-      panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('allInDefeatTitle') }));
-      panel.appendChild(KP.h('p', { class: 'allinbox__sub', text: KP.t('allInDefeatSub', { n: KP.nyang.fmt(bal) }) }));
+
+      var __dS = bal > 0, __dMin = gameId ? (minStake(gameId, stage) || 1) : 1;
+      var panel = KP.h('div', { class: 'allinbox', 'data-allin-defeat-panel': '1', 'data-allin-kind': __dS ? 'short' : 'allin', role: 'alert' });
+      panel.appendChild(KP.h('b', { class: 'allinbox__tag', text: __dS ? ('💰 ' + KP.t('shortStakeTitle')) : ('🪙 ' + KP.t('calloutAllin')) }));
+      if (__dS) {
+        panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('shortStakeSub', { bal: KP.nyang.fmt(bal), min: KP.nyang.fmt(__dMin), diff: KP.nyang.fmt(Math.max(0, __dMin - bal)) }) }));
+        var __dAff = highestAffordable(gameId);
+        if (__dAff) panel.appendChild(KP.h('button', { class: 'btn btn--primary allinbox__btn', type: 'button', 'data-short-play-lower': '1', 'data-short-stage': String(__dAff.stage), onclick: function () { closeResultBox(box); KP.openGame(gameId, __dAff.stage); } }, KP.t('shortStakePlayLower', { label: __dAff.label, stake: KP.nyang.fmt(__dAff.stake) })));
+      } else {
+        panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('allInDefeatTitle') }));
+        panel.appendChild(KP.h('p', { class: 'allinbox__sub', text: KP.t('allInDefeatSub', { n: KP.nyang.fmt(bal) }) }));
+      }
       panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(bal) }) }));
       /* 2026-12-22 — 패배·0냥 안내를 먼저 보여준 뒤, 바로 아래에 '다음 할 일' 한 단계 카드 (열람권 0장일 때) */
       try { if (tks < 1 && KP.nyang.funnelCard) panel.appendChild(KP.nyang.funnelCard()); } catch (eFC) {}
@@ -441,14 +516,14 @@
             try { KP.track && KP.track('allin_sub_click', { game_id: gameId || '' }); } catch (e1) {}
             if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
             saveReturn(gameId, stage || 0, mode || 'big'); location.href = KP.nyang.subUrl();
-          } }, KP.t('allInSubBtn'));
+          } }, __dS ? KP.t('vipGo') : KP.t('allInSubBtn'));
           btns.appendChild(subB2);
         } catch (eB2) {}
       }
       panel.appendChild(btns);
       if (ctrls) box.insertBefore(panel, ctrls); else box.appendChild(panel);
       /* 찰진 '올인' 외침 + 내 쪽(아래) 배지 */
-      try { if (KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      try { if (KP.nyang.bal() === 0 && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
       try { KP.track && KP.track('allin_defeat_shown', { game_id: gameId || '', bal: bal }); } catch (eT) {}
       return panel;
     }
@@ -497,7 +572,7 @@
       } else if (KP.duel && KP.duel.waitingNow && KP.duel.waitingNow() && KP.duel.waitingGame() === ctx.id) {
         setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.exitGame(); } }, 1500);
       } else {
-        /* 일반 1인 플레이: 결과를 확인한 뒤(약 1.8초) 자동으로 모달을 닫는다 */
+
         KP.toast(KP.t('duelLeftAfter'));
         setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(); } }, 1800);
       }
@@ -584,7 +659,7 @@
     KP.nyang.onChange(function () { renderBar(KP.cur && KP.cur.id); });
     return { bigActive: bigActive, bigFor: bigFor, bigAllowed: bigAllowed, bigList: bigList, openBigPicker: openBigPicker, renderHubVip: renderHubVip, vipStripEl: vipStripEl, bigState: function () { return big; }, startBig: startBig, exitBig: exitBig, clearBig: clearBig, openBigModal: openBigModal,
       settleBig: settleBig, openAllIn: openAllIn, fillBrokeBox: fillBrokeBox, openVipAllIn: openVipAllIn, vipAutoRefill: vipAutoRefill, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
-      setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake,
+      setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake, groupStakeInfo: groupStakeInfo, highestAffordable: highestAffordable, firstStageOfGroup: firstStageOfGroup,
       saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE, DIFF_MULT: DIFF_MULT, diffMult: diffMult, stakeOfStage: stakeOfStage, stakeBase: stakeOf };
   })();
 

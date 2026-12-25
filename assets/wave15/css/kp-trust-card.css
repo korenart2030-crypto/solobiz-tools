@@ -138,7 +138,8 @@ p.fc-partner.ct-trust--slim {
 /* ── fortune 허브 상단 ac-feature 슬림 (200px+ → ~100px) ── */
 html body section.ac-feature.ac-feature--slim {
   padding: 8px 12px !important;
-  margin: 10px 0 !important;
+  margin: 12px auto !important;
+  max-width: 1120px !important; width: calc(100% - 24px) !important; box-sizing: border-box !important;
 }
 html body section.ac-feature.ac-feature--slim .ac-feature__in {
   display: grid !important;

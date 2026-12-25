@@ -34,7 +34,7 @@
     if (!avail.length) return null;
     var scored = avail.map(function (c) { return { c: c, s: scoreCat(dice, c) }; });
     scored.sort(function (a, b) { return b.s - a.s; });
-    var err = [0.55, 0.42, 0.30, 0.20, 0.14, 0.08, 0.05, 0.03][Math.min(7, Math.max(0, lv))];   /* 2026-12-23 — 최고 단계도 확률 0 아님 */
+    var err = [0.55, 0.42, 0.30, 0.20, 0.14, 0.08, 0.05, 0.03][Math.min(7, Math.max(0, lv))];   
     if (rnd() < err) return scored[Math.floor(rnd() * scored.length)].c;
     return scored[0].c;
   }
@@ -173,7 +173,7 @@
           table.appendChild(row);
           if (c === 'sixes') {
             var bRow = KP.h('div', { class: 'ycrow ycrow--bonus' });
-            bRow.appendChild(KP.h('span', { class: 'ycrow__l', text: '🎁 상단 63+ 보너스 (+35)' }));
+            bRow.appendChild(KP.h('span', { class: 'ycrow__l', text: '🎁 ' + ({ ko: "상단", en: "Upper section", ja: "上段", zh: "上半部", de: "Oberer Block", fr: "Section supérieure", es: "Sección superior" }[KP.lang || "ko"]) + ' ≥ 63 (+35)' }));
             bRow.appendChild(KP.h('span', { class: 'ycrow__me', 'data-yc-bonus': 'me', text: String(upperSum(myScore)) + (upperBonus(myScore) ? ' ✓+35' : '') }));
             bRow.appendChild(KP.h('span', { class: 'ycrow__ai', 'data-yc-bonus': 'ai', text: String(upperSum(aiScore)) + (upperBonus(aiScore) ? ' ✓+35' : '') }));
             table.appendChild(bRow);
@@ -243,7 +243,7 @@
         var s = scoreCat(dice, cat);
         var b0 = upperBonus(myScore);
         used[cat] = 1; myScore[cat] = s; myTotal += s + (upperBonus(myScore) - b0);
-        if (upperBonus(myScore) > b0) { try { if (KP.act && KP.act.show) KP.act.show('🎁', '상단 보너스 +35!', { ms: 1100 }); } catch (e) {} }
+        if (upperBonus(myScore) > b0) { try { if (KP.act && KP.act.show) KP.act.show('🎁', ({ ko: "상단", en: "Upper section", ja: "上段", zh: "上半部", de: "Oberer Block", fr: "Section supérieure", es: "Sección superior" }[KP.lang || "ko"]) + ' +35!', { ms: 1100 }); } catch (e) {} }
         if (KP.sfx && KP.sfx.play) KP.sfx.play(s >= 20 ? 'gogo' : 'ok');
         if (s > 0 && KP.act && KP.act.show) KP.act.show('🎲', '+' + s, { ms: 800 });
         phase = 'ai'; paint();
@@ -257,7 +257,7 @@
           dice = [0, 0, 0, 0, 0]; keep = [false, false, false, false, false]; rollsLeft = 3; phase = 'roll';
           for (var z = 0; z < 5; z++) stopAnim(z);
           paint();
-        }, 420);
+        }, 760);
       }
       function finish() {
         over = true; phase = 'done'; paint();

@@ -274,7 +274,7 @@
         if (history.length >= b * b) { finish(0, null); return; }
         if (hasImmediateWin(bd, b, 1)) vc('me', 'oneaway', '', { ms: 1300 });
         turn = 2; busy = true; updateStatus();
-        __t(function () { aiTurn(); }, 240);
+        __t(function () { aiTurn(); }, 700);
       }
       function aiTurn() {
         if (over) return;

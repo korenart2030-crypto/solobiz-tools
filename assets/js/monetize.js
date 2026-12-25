@@ -54,14 +54,30 @@
   /* ::KP_INSTALL_REWARD_20261223:: 24h 광고 없음 체험(유료 ad_free 와 분리) — 광고·제휴·미션 렌더만 건너뛴다.
      잠금 해제(initGate 의 isAdFree 분기)·applyAdFreeMode(DOM 삭제)에는 절대 쓰지 않는다. */
   function adFreeTrialOn() { try { return !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; } }
-  function isAdFreeOrTrial() { return isAdFree() || adFreeTrialOn(); }
+  function isAdFreeOrTrial() { return paidDisplay() || adFreeTrialOn(); }
+  function paidDisplay() {
+    if (isAdFree() || (C && C.page === 'read' && isPaidReader())) return true;
+    try {
+      var m = JSON.parse(lsGet('korenart_member_v1') || 'null');
+      return !!(m && (m.ad_free === true || (m.ad_free !== false && Date.parse(m.ad_free_until) > Date.now())));
+    } catch (e) { return false; }
+  }
+  function syncDisplay() {
+    var paid = paidDisplay();
+    document.documentElement.classList.toggle('kp-paid-content', paid);
+    if (!paid) return;
+    document.querySelectorAll('[data-mz-ad],.mz-adslot,.mz-ad,.mz-freead__ad').forEach(function (host) {
+      if (host.__cancelAd) host.__cancelAd();
+    });
+    document.querySelectorAll('.mz-ad,.mz-midblock,.mz-pickle,.mz-pickle-slot,.mz-aff,.mz-partner,.mz-freead,.mz-readflag,.mz-endnote .mz-aff,[data-mz-free-ad]:not([data-mz-mid-slot]),ins.adsbygoogle,.kp-w156-card').forEach(rmNode);
+  }
   function rmNode(n) { try { if (n && n.parentNode) n.parentNode.removeChild(n); } catch (e) {} }
   var ADFREE_SEL = "[data-mz-ad],.mz-ad,ins.adsbygoogle,[data-mz-pickle],.mz-pickle,.mz-pickle-slot,[data-mz-pickle-aux],.mz-gate__pickleaux,[data-mz-global-ai],[data-mz-aff],.mz-aff,.mz-partner,.mz-midblock,.mz-freead,.mz-trialnote,.mz-gate-inline,[data-mz-preview-ad],[data-mz-free-ad]";
   function applyAdFreeMode() {
+    syncDisplay();
     if (!isAdFree()) return;
     document.documentElement.classList.add("mz-adfree");
     [].slice.call(document.querySelectorAll(ADFREE_SEL)).forEach(rmNode);
-    try { if (window.adsbygoogle && window.adsbygoogle.length) window.adsbygoogle = []; } catch (e) {}
     /* 잠금 게이트 100% 숨김 — 구독자는 모든 책을 잠금 없이, 광고 없이 본다 */
     if (C.page === "read" && GATE.active) {
       if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
@@ -220,7 +236,89 @@
   }
   var C = ctx();
 
-  /* ---------- 공통 유틸 ---------- */
+  function requestAd(host, ad, skip, result) {
+    if (!host || !ad || host.__kpQueued) return;
+    host.__kpQueued = true;
+    var io, mo, timer, script;
+    var finished = false;
+    function stop() {
+      if (io) io.disconnect();
+      if (mo) mo.disconnect();
+      if (timer) clearTimeout(timer);
+      if (script) script.removeEventListener('error', failed);
+      document.removeEventListener('visibilitychange', start);
+    }
+    function finish(ok) {
+      if (finished) return;
+      finished = true;
+      stop();
+      if (!host.isConnected || skip()) return;
+      if (!ok) ad.remove();
+      result(ok);
+    }
+    function failed() { finish(false); }
+    function check() {
+      var status = ad.getAttribute('data-ad-status');
+      if (status === 'filled') finish(true);
+      else if (status === 'unfilled') failed();
+    }
+    function start() {
+      if (finished || script || !host.isConnected || document.hidden || skip()) return;
+      var rect = host.getBoundingClientRect();
+      if (!rect.width || rect.top > innerHeight || rect.bottom < 0 || getComputedStyle(host).visibility === 'hidden') return;
+      stop();
+      if (navigator.onLine === false) { failed(); return; }
+      var client = ad.getAttribute('data-ad-client');
+      if (!/^ca-pub-\d+$/.test(client) || !/^\d+$/.test(ad.getAttribute('data-ad-slot'))) { failed(); return; }
+      if (!ad.parentNode) host.insertBefore(ad, host.querySelector('.mz-adfallback'));
+      ad.classList.add('adsbygoogle');
+      if (!ad.offsetWidth) { failed(); return; }
+      script = document.querySelector('script[src*="/adsbygoogle.js"]');
+      if (!script) {
+        script = document.createElement('script');
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      }
+      script.addEventListener('error', failed);
+      if (!script.isConnected) document.head.appendChild(script);
+      if (window.MutationObserver) {
+        mo = new MutationObserver(check);
+        mo.observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] });
+      }
+      timer = setTimeout(function () {
+        check();
+        if (!finished && !ad.querySelector('iframe')) failed();
+      }, 6000);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); check(); } catch (e) { failed(); }
+    }
+    host.__cancelAd = function () { finished = true; stop(); };
+    document.addEventListener('visibilitychange', start);
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) start();
+      });
+      io.observe(host);
+    } else window.requestAnimationFrame(start);
+  }
+  window.KPDisplay = {request: requestAd, paid: paidDisplay};
+  function displayUnit(host, client, slot, format) {
+    if (isAdFreeOrTrial() || host.__kpQueued) return;
+    var ins = document.createElement('ins');
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', client);
+    ins.setAttribute('data-ad-slot', slot);
+    ins.setAttribute('data-ad-format', format);
+    host.setAttribute('data-mz-state', 'pending');
+    requestAd(host, ins, isAdFreeOrTrial, function (filled) {
+      host.setAttribute('data-mz-state', filled ? 'filled' : 'collapsed');
+      if (!filled) {
+        host.style.display = 'none';
+        var block = host.closest('.mz-midblock');
+        if (block && !block.querySelector('.mz-pickle')) block.style.display = 'none';
+      }
+    });
+  }
   function loadScript(src, attrs) {
     var s = document.createElement("script");
     s.async = true; s.src = src;
@@ -282,6 +380,12 @@
 
   /* ---------- 1. 스타일 (한 번만 주입) ---------- */
   var CSS = [
+    "html.kp-paid-content body :is(.mz-adslot,.mz-ad,.mz-aff,.mz-affwrap,.mz-pickle,.mz-partner,.mz-midblock,.mz-readflag,.fc-partner,.kp-w156-card,.mz-freead,.kp-adbox,[data-reader-benefit]),html.kp-paid-content body .mz-endnote:empty{display:none!important}",
+    "html body .mz-adslot[data-mz-free-ad]:not([hidden]):has(ins.adsbygoogle:empty),html body .mz-freead__ad:has(ins.adsbygoogle:empty){display:block!important}",
+    "html body .mz-adslot[data-mz-free-ad][hidden]{display:none!important}",
+    "html body .mz-adslot[data-mz-free-ad]{clear:both;margin-block:24px;position:static}",
+    "html body .mz-ad.mz-ad--top,.mz-adslot{overflow-wrap:anywhere}",
+    "html body .mz-aff__note{font-size:12px;line-height:1.5}",
     ".mz-ad{max-width:900px;margin:26px auto;padding:0 16px;text-align:center;line-height:0}",
     ".mz-ad ins{display:block}",
     /* 상단 슬림 노출 배너 — 차분하고 약한 서브 톤(연한 배경·얇은 테두리)으로 본 상품·구매 버튼과 명확히 분리 */
@@ -695,20 +799,7 @@
     "body.dark .mz-gate__play-s,[data-theme='dark'] .mz-gate__play-s{color:#9DB4E8}",
     "body.dark .mz-gate__soon,[data-theme='dark'] .mz-gate__soon,body.dark .mz-gate__block--paid .mz-gate__note,[data-theme='dark'] .mz-gate__block--paid .mz-gate__note,body.dark .mz-gate-inline__msg,[data-theme='dark'] .mz-gate-inline__msg{color:#CFE0FF}",
     "body.dark .mz-gate__block--paid .mz-gate__store,[data-theme='dark'] .mz-gate__block--paid .mz-gate__store{color:#CFE0FF}",
-    /* 2026-12-21 25·50·75화면 독립 안내 카드 — 평생 무료로 보는 법 */
-    "#mz-rewardbreak{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:rgba(8,14,20,.84);opacity:0;transition:opacity .18s;-webkit-tap-highlight-color:transparent}",
-    "#mz-rewardbreak.on{opacity:1}",
-    "#mz-rewardbreak .mz-rb__card{width:100%;max-width:420px;max-height:94vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:16px 15px 13px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center}",
-    ".mz-rb__svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 4px}",
-    ".mz-rb__title{margin:2px 0 10px;font-size:20px;font-weight:900;line-height:1.28;color:#0E3B31;letter-spacing:-.01em;word-break:keep-all}",
-    ".mz-rb__list{list-style:none;margin:0 0 12px;padding:0;text-align:left}",
-    ".mz-rb__list li{font-size:14.6px;font-weight:800;line-height:1.45;color:#1F332D;padding:7px 11px;border-radius:11px;background:#F4FBF8;border:1px solid #D6EDE3;margin:0 0 6px;word-break:keep-all}",
-    ".mz-rb__close{display:block;width:100%;padding:13px 12px;border-radius:12px;border:0;background:#0E7C66;color:#FFFFFF;font:inherit;font-size:15.5px;font-weight:900;line-height:1.2;cursor:pointer}",
-    ".mz-rb__close:active{filter:brightness(.95)}",
-    ".mz-rb__status{margin:0 0 9px;padding:8px 10px;border-radius:11px;font-size:13.2px;font-weight:900;line-height:1.4;word-break:keep-all}",
-    ".mz-rb__status.is-ready{background:#E6F6EF;border:1.5px solid #0E7C66;color:#0B4A3E}",
-    ".mz-rb__status.is-wait{background:#FFF4DD;border:1.5px solid #D79A4E;color:#7A3E05}",
-    "@media (max-width:400px){#mz-rewardbreak .mz-rb__card{padding:13px 11px 11px}.mz-rb__title{font-size:18px}.mz-rb__list li{font-size:13.4px;padding:6px 9px}.mz-rb__close{font-size:14.5px;padding:12px 10px}}",
+
     /* 2026-12-23 — 목차(TOC) 무료·유료 경계 🔒 잠금 배지 (미구매·비구독 시 표시 → 해제 시 자동 제거) */
     "a.mz-toc-locked::after{content:\"🔒\";display:inline-block;flex:none;margin-left:.42em;line-height:1;font-size:.95em;font-style:normal;vertical-align:-.05em;text-decoration:none;white-space:nowrap}"
   ].join("");
@@ -824,7 +915,7 @@
   }
 
   function mountAds() {
-    if (isAdFreeOrTrial()) { if (isAdFree()) [].slice.call(document.querySelectorAll("[data-mz-ad],.mz-ad,ins.adsbygoogle")).forEach(rmNode); return; }
+    if (isAdFreeOrTrial() || document.querySelector('[data-mz-ad].mz-ad')) return;
     var node = placeAdSlot();
     if (!node) return;
     var cfg = M.adsense || {};
@@ -838,10 +929,6 @@
       node.parentNode && node.parentNode.removeChild(node);
       return;
     }
-    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-      loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-        encodeURIComponent(client), { crossorigin: "anonymous" });
-    }
     var slim = key === "top-slim";
     node.className = (node.className ? node.className + " " : "") + "mz-ad mz-ad--slim mz-ad--top";
     /* 작은 '광고' 라벨 — 광고임을 분명히 하고, 차분한 서브 톤 박스로 본 상품과 구분 */
@@ -850,45 +937,10 @@
     var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
     lbl.textContent = lmap[C.lang] || "AD";
     node.appendChild(lbl);
-    var ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    ins.setAttribute("data-ad-client", client);
-    ins.setAttribute("data-ad-slot", slot);
-    ins.setAttribute("data-ad-format", slim ? "horizontal" : "auto");
-    if (!slim) ins.setAttribute("data-full-width-responsive", "true");
-    node.appendChild(ins);
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-    /* 광고가 안 채워지면(unfilled) 곧바로 자리를 접는다 — 빈 공간이 남지 않게 */
-    (function (host, ad) {
-      var closed = false;
-      function collapse() {
-        if (closed) return; closed = true;
-        host.style.display = "none";
-        host.setAttribute("data-mz-state", "collapsed");
-      }
-      function check() {
-        var st = ad.getAttribute("data-ad-status");
-        if (st === "unfilled") collapse();
-        else if (st === "filled") host.setAttribute("data-mz-state", "filled");
-      }
-      if (window.MutationObserver) {
-        new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
-      }
-      setTimeout(function () {
-        check();
-        if (closed) return;
-        if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
-        else host.setAttribute("data-mz-state", "filled");
-      }, 4000);
-    })(node, ins);
+    displayUnit(node, client, slot, slim ? 'horizontal' : 'auto');
   }
 
-  /* ---------- 2b. 피클 초대 강조 배너 (2026-12-20 정책: 한국어 ko 전용) · 체험 안내 · 40% 파트너 ----------
-     2026-12-20 송중화 님 확정 — 피클 AI 초대장 페이지가 한국어로만 열려 외국인이 바로 이탈하므로,
-     · ko : 피클 AI 무료 3장 배너 → 5장 수령 후에는 '스토어 전용 추천 링크' 친구 초대 배너로 전환
-     · en/ja/zh : 피클 배너·피클 5장 보너스 UI 완전 제거 → [이메일 무료 1권 + 친구 초대(1+1)] 배너
-                  (+ PartnerStack 승인 후 monetize-config.js globalAI.partners[].url 이 채워지면 고단가 AI 제휴 링크 자동 표시, data-mz-global-ai) */
+
   var PICKLE_HINT_TXT = {
     ko: "새 창에서 무료 가입을 완료하고 돌아오시면 원하는 책 5권 열람권이 자동 지급됩니다 — 무료 로그인(이메일) 후 지급됩니다.",
     en: "Finish your free sign-up in a new tab and come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
@@ -1033,9 +1085,7 @@
     box.appendChild(noteEl);
     return box;
   }
-  /* 2026-12-20 — 5장 보너스 오퍼 설정: ko는 피클, en/ja/zh는 GLOBAL_AI_OFFER[lang]이 채워지면
-     한국어 피클과 완전히 같은 5장 보너스 배너·20초 체류 확인·보너스 저장 엔진을 그대로 쓴다.
-     (채워지기 전까지 en/ja/zh는 피클 배너 없이 이메일 무료 등록·친구 초대 배너만 표시) */
+
   var GLOBAL_AI_OFFER = (M.globalAI && M.globalAI.offer) || M.GLOBAL_AI_OFFER || {};
   /* ── 2026-12-22 해외 승인 제휴 로테이션 (CJ Affiliate: NordVPN 40% · Corel 5~10%) ──
      · 풀: MONETIZE.globalAI.pool[lang] (en/ja/zh/de/fr/es) — 페이지/방문마다 랜덤 1곳(단일 제휴 고정 금지)
@@ -1142,7 +1192,7 @@
     ttl.appendChild(text("span", "mz-pickle__l1", cfg.text));
     if (cfg.sub) ttl.appendChild(text("span", "mz-pickle__l2", cfg.sub));
     box.appendChild(ttl);
-    /* 2026-12-20 — 무료 가입 완료 후 복귀하면 5권 자동 지급 안내(체류 시간 문구 금지) */
+
     box.appendChild(text("span", "mz-pickle__hint", cfg.hint));
     var a = document.createElement("a");
     a.className = "mz-pickle__cta";
@@ -1231,61 +1281,10 @@
     if (!C.adsAllowed || !/^ca-pub-\d+$/.test(client) || !slot) {
       host.style.display = "none"; host.setAttribute("data-mz-state", "collapsed"); return;
     }
-    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-      loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client), { crossorigin: "anonymous" });
-    }
-    var pushedMid = false;
-    function pushMidAd() {
-      if (pushedMid) return; pushedMid = true;
-      var lbl = document.createElement("span");
-      lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-      var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
-      lbl.textContent = lmap[C.lang] || "AD";
-      /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
-      var inFreead = false;
-      try { inFreead = !!(host.closest && host.closest(".mz-freead")); } catch (e) {}
-      if (!inFreead) host.appendChild(lbl);
-      var ins = document.createElement("ins");
-      ins.className = "adsbygoogle";
-      ins.style.display = "block";
-      ins.setAttribute("data-ad-client", client);
-      ins.setAttribute("data-ad-slot", slot);
-      ins.setAttribute("data-ad-format", "horizontal");
-      host.appendChild(ins);
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-      (function (h, ad) {
-        var closed = false;
-        function collapse() { if (closed) return; closed = true; h.style.display = "none"; h.setAttribute("data-mz-state", "collapsed"); }
-        function check() { var st = ad.getAttribute("data-ad-status"); if (st === "unfilled") collapse(); else if (st === "filled") h.setAttribute("data-mz-state", "filled"); }
-        if (window.MutationObserver) {
-          new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
-        }
-        setTimeout(function () {
-          check();
-          if (closed) return;
-          if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
-          else h.setAttribute("data-mz-state", "filled");
-        }, 4000);
-      })(host, ins);
-    }
-    /* 2026-12-22 — 스토어 '전체' 탭은 #catalogGrid 가 hidden(쇼케이스로 대체)인데 여기에 push 하면
-       AdSense TagError(No slot size for availableWidth=0) — 화면에 실제로 보일 때까지 push 를 보류한다 */
-    function midAdVisible() { return host.offsetWidth > 0 && host.offsetParent !== null; }
-    function armMidAd() {
-      if (midAdVisible()) { pushMidAd(); return; }
-      host.setAttribute("data-mz-state", "waiting");
-      try {
-        if (window.IntersectionObserver) {
-          var io = new IntersectionObserver(function (es) {
-            for (var i = 0; i < es.length; i++) {
-              if (es[i].isIntersecting && host.offsetWidth > 0) { io.disconnect(); pushMidAd(); return; }
-            }
-          });
-          io.observe(host);
-        }
-      } catch (e) {}
-    }
-    setTimeout(armMidAd, 0);
+    if (isAdFreeOrTrial()) return;
+    var labels = {ko:'광고', en:'Advertisement', ja:'広告', zh:'廣告', de:'Anzeige', fr:'Publicité', es:'Anuncio'};
+    host.appendChild(text('span', 'mz-ad__label', labels[C.lang] || labels.en));
+    displayUnit(host, client, slot, 'horizontal');
   }
   /* 2026-12-22 — 중복 추천 링크 바 전수 제거: 광고 블록(.mz-adslot)·중간 블록(.mz-midblock)에
      '내 추천 링크 복사하기'(km-refslot)를 따로 꽂지 않는다. 페이지당 추천 카드는 member.fn1.js 의
@@ -1357,7 +1356,11 @@
   }
   function mountMidBlocks() {
     if (isAdFreeOrTrial()) return;
-    if (isStoreCatalogPage()) { mountCatalogMid(); mountPrePartner(); return; }
+    if (isStoreCatalogPage()) {
+      if (!document.querySelector('script[src*="kp-valid-ad.js"]')) mountCatalogMid();
+      mountPrePartner();
+      return;
+    }
     if (C.page === "product") { mountProductMid(); return; }
   }
   /* 유료 코드 해독(광고 없음 리더) — 미리보기 때 맨 위에 얹은 노출광고·피클 초대 배너를 거둔다 */
@@ -1426,6 +1429,7 @@
     }
   }
   function syncLangSlots() {
+    if (paidDisplay()) return;
     var l = pageLang();
     [].forEach.call(document.querySelectorAll("[data-mz-pickle-slot]"), function (s) { fillPickleSlot(s, l); syncPicklePair(s); });
     [].forEach.call(document.querySelectorAll("[data-mz-notice-slot]"), function (s) { fillNoticeSlot(s, l); });
@@ -1454,6 +1458,10 @@
     }
     return "business";
   }
+
+  var KP_GOLDBOX_URL = "https://link.coupang.com/a/jKxwapcFpc";
+  var KP_GOLDBOX_LABEL = "쿠팡 오늘의 특가(골드박스)";
+  function isGoldbox(u) { return u === KP_GOLDBOX_URL; }
   function buildLinks(topic) {
     var lang = C.lang;
     var items = ((M.tools || {})[lang] || {})[topic] || [];
@@ -1466,14 +1474,16 @@
     var frTag = ((M.amazon || {}).frTag || "").trim();
     var esTag = ((M.amazon || {}).esTag || "").trim();
 
+
+
+    if (lang === "ko") {
+      return (items && items.length) ? [{ label: KP_GOLDBOX_LABEL, url: KP_GOLDBOX_URL, paid: true, store: KP_GOLDBOX_LABEL, goldbox: true }] : [];
+    }
+
     items.forEach(function (it) {
       if (!it || !it.q) return;
       var url, paid = false, store, ukUrl = null;
-      if (lang === "ko") {
-        url = "https://www.coupang.com/np/search?q=" + encodeURIComponent(it.q);
-        if (/^AF[0-9A-Za-z]+$/.test(cAf)) { url += "&lptag=" + encodeURIComponent(cAf); paid = true; }
-        store = "쿠팡";
-      } else if (lang === "de" && deTag) {
+      if (lang === "de" && deTag) {
         url = "https://www.amazon.de/s?language=de_DE&k=" + encodeURIComponent(it.q) + "&tag=" + encodeURIComponent(deTag);
         paid = true; store = "Amazon.de";
       } else if (lang === "fr" && frTag) {
@@ -1514,90 +1524,23 @@
     });
     return out;
   }
-  /* ---------- 3b. 유료 구매자(paid=true) 맨 끝 추천 제휴 1개 뼈대 (2026-12-20 06:00) ----------
-     · mid ads 0 유지, 맨 마지막 .mz-endnote 에만 주제 연관 제휴 1개.
-     · highTicket[주제] 의 실제 http(s) URL 우선 → 없으면 그 주제의 실제 도구 제휴 1개(쿠팡/아마존).
-     · url 이 비었거나 http(s)가 아니면 절대 출력하지 않는다(깨진 가짜 URL 금지). */
+  function readerBenefit() {
+    var card=document.querySelector('[data-reader-benefit]');
+    if (!card) return;
+    card.hidden=true;
+    try {
+      if (isAdFree() || isPaidReader() || document.documentElement.matches('.mz-adfree,.kpv15-paid')) return;
+      card.hidden=false;
+    } catch (e) { card.hidden=true; }
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',readerBenefit);
+  else setTimeout(readerBenefit,0);
+  ['km:member','km:reader-unlocked'].forEach(function(type){ document.addEventListener(type,readerBenefit); });
+  window.addEventListener('storage',readerBenefit);
+  window.addEventListener('pageshow',readerBenefit);
   function isPaidReader() {
     if (typeof isUnlocked === "function" && isUnlocked()) return true;
     return window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false;
-  }
-  function paidEndPicks(topic) {
-    var HT = M.highTicket || {};
-    var lang = C.lang || "ko";
-    var list = [].concat(HT[topic] || [], HT["default"] || []);
-    var out = [];
-    for (var i = 0; i < list.length; i++) {
-      var r = list[i];
-      if (!r) continue;
-      if (r.lang && r.lang !== lang) continue;   /* 100% 현지 언어 절대 규칙 — 타국어 제휴 링크는 절대 노출하지 않는다 */
-      if (typeof r.url === "string" && /^https?:\/\/[^\s"'<>]+$/.test(r.url)) out.push(r);
-    }
-    return out;
-  }
-  function paidEndPick(topic) {
-    var picks = paidEndPicks(topic);
-    if (picks.length) return picks[0];
-    var tools = buildLinks(topic);
-    if (tools && tools.length) return { label: tools[0].label, url: tools[0].url, note: "", paid: tools[0].paid, store: tools[0].store };
-    var d = buildLinks("default");
-    if (d && d.length) return { label: d[0].label, url: d[0].url, note: "", paid: d[0].paid, store: d[0].store };
-    return null;
-  }
-  var PAID_END_TXT = {
-    ko: { head: "이 책을 끝까지 읽으셨습니다 — 마지막으로 어울리는 도구 하나", badge: "추천", note: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
-    en: { head: "You finished the book — one last tool worth knowing", badge: "PICK", note: "As an Amazon Associate we earn from qualifying purchases." },
-    ja: { head: "最後まで読了 — 最後におすすめの道具をひとつ", badge: "おすすめ", note: "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。" },
-    zh: { head: "全書讀完 — 最後推薦一個實用工具", badge: "推薦", note: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。" }
-  };
-  function paidEndCard() {
-    var lang = C.lang || pageLang() || "ko";
-    var topic = C.topic || (C.slug ? topicOf(C.slug) : "default");
-    var tx = PAID_END_TXT[lang] || PAID_END_TXT.ko;
-    var picks = paidEndPicks(topic);
-    if (picks.length) {
-      /* 2026-12-20 — 링크프라이스 제휴(클룩·마이리얼트립·숨고·교보문고·예스24): 현재 페이지 언어의 숏링크만 + 대가성 문구 */
-      var wrapP = text("div", "mz-aff mz-aff--end");
-      wrapP.setAttribute("data-mz-aff-end", "1");
-      wrapP.appendChild(text("p", "mz-aff__h", '<span class="mz-aff__badge">' + tx.badge + "</span> " + tx.head));
-      var rowP = text("span", "mz-aff__row");
-      picks.forEach(function (p) {
-        var ap = document.createElement("a");
-        ap.href = p.url; ap.target = "_blank"; ap.rel = "noopener sponsored";
-        ap.className = "mz-aff__cta";
-        ap.textContent = (p.label || "Tool") + " ↗";
-        if (p.store) ap.title = p.store;
-        rowP.appendChild(ap);
-      });
-      wrapP.appendChild(rowP);
-      var disc = (M.affiliateDisclosure && M.affiliateDisclosure[lang]) || tx.note;
-      wrapP.appendChild(text("span", "mz-aff__note", disc));
-      return wrapP;
-    }
-    var pick = paidEndPick(topic);
-    if (!pick) return null;
-    var wrap = text("div", "mz-aff mz-aff--end");
-    wrap.setAttribute("data-mz-aff-end", "1");
-    wrap.appendChild(text("p", "mz-aff__h", '<span class="mz-aff__badge">' + tx.badge + "</span> " + tx.head));
-    var row = text("span", "mz-aff__row");
-    var a = document.createElement("a");
-    a.href = pick.url; a.target = "_blank"; a.rel = pick.paid ? "noopener sponsored" : "noopener";
-    a.className = "mz-aff__cta";
-    a.textContent = (pick.label || "Tool") + " ↗";
-    if (pick.store) a.title = pick.store;
-    row.appendChild(a);
-    wrap.appendChild(row);
-    if (pick.note) wrap.appendChild(text("span", "mz-aff__note", pick.note));
-    else if (pick.paid) wrap.appendChild(text("span", "mz-aff__note", tx.note));
-    return wrap;
-  }
-  /* 유료 해제 직후 호출 — 리더 맨 끝 .mz-endnote 를 '주제 제휴 1개'만 남기고 다시 그린다 */
-  function refreshPaidEndnote() {
-    var end = document.querySelector(".mz-endnote");
-    if (!end) return;
-    while (end.firstChild) end.removeChild(end.firstChild);
-    var card = paidEndCard();
-    if (card) end.appendChild(card);
   }
   function appendMainEnd(node) {
     var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
@@ -1685,17 +1628,6 @@
 
     nodes.forEach(function (node) {
       var isTop = node.getAttribute("data-mz-aff") === "top";   /* (예전) 목록 상단 1줄 바 */
-      /* 2026-12-20 06:00 — 유료 구매자(paid=true)는 본문 중간 광고 0개 그대로 두고,
-         맨 마지막 끝(.mz-endnote)에 그 책 주제와 연관된 추천 제휴 1개만 깔끔하게 보여준다. */
-      if (C.page === "read" && !C.free && isPaidReader()) {
-        var cardP = paidEndCard();
-        if (!cardP) { if (node.parentNode) node.parentNode.removeChild(node); return; }
-        var endP = text("div", "mz-endnote");
-        endP.setAttribute("data-mz-endnote", "1");
-        endP.appendChild(cardP);
-        if (node.parentNode) node.parentNode.replaceChild(endP, node);
-        return;
-      }
       /* 목록 페이지에 예전 상단 자리가 남아 있으면 맨 아래로 내린다 — 상단에는 노출형만 */
       if (isTop && C.page === "list") {
         var lhost = document.querySelector("main") || document.querySelector(".wrap") || document.body;
@@ -1709,16 +1641,17 @@
         '<span class="mz-aff__badge">' + (badges[C.lang] || badges.ko) + "</span> " + head));
 
       var row = text("span", "mz-aff__row");
-      function addLink(label, url, paid, store) {
+      function addLink(label, url, paid, store, goldbox) {
         var a = document.createElement("a");
         a.href = url; a.target = "_blank"; a.rel = paid ? "noopener sponsored" : "noopener";
         a.className = "mz-aff__cta";
         a.textContent = label + " ↗";
         if (store) a.title = store;
+        if (goldbox || isGoldbox(url)) a.setAttribute("data-goldbox", "1");
         if (paid) payCount++;
         row.appendChild(a);
       }
-      links.forEach(function (l) { addLink(l.label, l.url, l.paid, l.store); });
+      links.forEach(function (l) { addLink(l.label, l.url, l.paid, l.store, l.goldbox); });
       /* 영어 페이지: 영국 독자용 보조 링크 1개 — amazon.co.uk + tag=korenart-21 */
       if (C.lang === "en") {
         var ukHref = null;
@@ -2136,19 +2069,19 @@
   /* ③ 무료 게임 놀이터 — ③ 블록 머리말·버튼 문구 (7개국 단일언어 · #31/#40) 2026-12-24 Wave 7: GAMEOK 명칭 제거 · 남색/흰색/오렌지 톤 */
   var GATE_BLOCK_TXT = {
     ko: { free: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!", paid: "② 광고·미션 없이 보기", play: "③ 무료 게임 놀이터",
-          playT: "🎮 무료 게임 놀이터 — 100% 무료 게임·퍼즐", playS: "가입 없이 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
+          playT: "🎮 무료 게임 놀이터 — 무료 게임·퍼즐", playS: "무료 이용 오목·스도쿠·1분 진단 퀴즈", playBtn: "놀이터 열기 →" },
     en: { free: "🎁 How to get free book passes — start with ① the partner mission", paid: "② Ad-free reading", play: "③ Free Game Playground",
-          playT: "🎮 Free Game Playground — 100% free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
+          playT: "🎮 Free Game Playground — free games & puzzles", playS: "No sign-up: gomoku · sudoku · 1-minute quizzes", playBtn: "Open →" },
     ja: { free: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション", paid: "② 広告なしで読む", play: "③ 無料ゲーム広場",
-          playT: "🎮 無料ゲーム広場 — 100% 無料ゲーム・パズル", playS: "登録なしで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
+          playT: "🎮 無料ゲーム広場 — 無料ゲーム・パズル", playS: "無料お試しで五目並べ・数独・1分診断クイズ", playBtn: "開く →" },
     zh: { free: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務", paid: "② 無廣告閱讀", play: "③ 免費遊戲樂園",
-          playT: "🎮 免費遊戲樂園 — 100% 免費遊戲·益智", playS: "免註冊：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" },
+          playT: "🎮 免費遊戲樂園 — 免費遊戲·益智", playS: "免費體驗：五子棋·數獨·1分鐘診斷測驗", playBtn: "開啟 →" },
     de: { free: "🎁 So bekommst du Gratis-Lesepässe — zuerst ① die Partner-Mission", paid: "② Ohne Werbung lesen", play: "③ Kostenloser Spielplatz",
-          playT: "🎮 Kostenloser Spielplatz — 100 % kostenlose Spiele & Rätsel", playS: "Ohne Anmeldung: Gomoku · Sudoku · 1-Minuten-Quiz", playBtn: "Loslegen →" },
+          playT: "🎮 Kostenloser Spielplatz — kostenlose Spiele & Rätsel", playS: "Ohne Anmeldung: Gomoku · Sudoku · 1-Minuten-Quiz", playBtn: "Loslegen →" },
     fr: { free: "🎁 Comment obtenir des passes de lecture gratuites — commencez par ① la mission partenaire", paid: "② Lecture sans publicité", play: "③ Espace de jeux gratuits",
-          playT: "🎮 Espace de jeux gratuits — jeux et puzzles 100 % gratuits", playS: "Sans inscription : gomoku · sudoku · quiz d’une minute", playBtn: "Ouvrir →" },
+          playT: "🎮 Espace de jeux gratuits — jeux et puzzles gratuits", playS: "Sans inscription : gomoku · sudoku · quiz d’une minute", playBtn: "Ouvrir →" },
     es: { free: "🎁 Cómo conseguir pases de lectura gratis — empieza por ① la misión de socio", paid: "② Leer sin anuncios", play: "③ Zona de juegos gratis",
-          playT: "🎮 Zona de juegos gratis — juegos y puzles 100 % gratis", playS: "Sin registro: gomoku · sudoku · test de 1 minuto", playBtn: "Abrir →" }
+          playT: "🎮 Zona de juegos gratis — juegos y puzles gratis", playS: "Sin registro: gomoku · sudoku · test de 1 minuto", playBtn: "Abrir →" }
   };
 
   function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
@@ -2223,10 +2156,7 @@
     return info;
   }
 
-  /* 2026-12-20 04:08 — 잠금 창 피클 보조 카드: 단순 링크가 아니라 '체류 시간 체크 기반 자동 잠금 해제' (KO·EN·JA 전용 · ZH 절대 제외)
-     · 버튼 클릭 → 새 탭으로 피클 초대 https://pickle.com/i/QB4RWFP2K5KR 열기 + "피클 초대 창이 열렸습니다! …" 대기 안내
-     · 2026-12-21 — document.visibilityState / window blur 로 나간 시각을 기록하고 focus / visibilitychange 복귀 시 경과 시간 ≥ 20초 → 새로고침 없이 즉시 "피클 시작 확인! …" + 잠금 모달 닫힘 + 이 책 전편 자동 해제(+ 남은 2장 저장)
-     · 20초 미만으로 바로 돌아오면 → "피클 가입을 진행하신 뒤 다시 돌아와 주세요" 안내 */
+
   var GATE_PICKLE_TXT = {
     ko: { btn: "🥒 피클 AI 무료 시작하고 원하는 책 무료 열람권 5장 받기 →",
           wait: "피클 초대 창이 열렸습니다! 가입을 진행한 뒤 이 화면으로 돌아오면 원하는 책 무료 열람권 5장이 지급됩니다 (잠시 대기 중…)",
@@ -2296,7 +2226,7 @@
     return { btn: t.btn.replace(/\{N\}/g, nm), wait: t.wait.replace(/\{N\}/g, nm), ok: t.ok.replace(/\{N\}/g, nm), early: t.early.replace(/\{N\}/g, nm) };
   }
   var GATE_PICKLE_URL = "https://pickle.com/i/QB4RWFP2K5KR";
-  var GATE_PICKLE_MIN_AWAY = 20000;
+  window.kpHandlesReadingRewards = true;
   var PICKLE_UNLOCK_KEY = "korenart_pickle_unlocked_v1";
   var PICKLE_BONUS_KEY = "korenart_pickle_bonus_v1";
   var PICKLE_CLAIMED_KEY = "korenart_pickle_claimed_v1";
@@ -2318,9 +2248,9 @@
   function kpRwPost(path, payload) {
     var tk = kpRwToken();
     if (!tk) return Promise.resolve(null);
-    var body = Object.assign({ token: tk }, payload || {});
-    return fetch(KP_RW_API + path, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return null; }); })
+    var body = Object.assign({}, payload || {});
+    return fetch(KP_RW_API + path, { method: 'POST', redirect: 'error', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) })
+      .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; })
       .catch(function () { return null; });
   }
   function kpRwApplyBalance(j) {
@@ -2328,7 +2258,7 @@
     try {
       if (window.KorenartMember && typeof window.KorenartMember.getState === 'function') {
         var st = window.KorenartMember.getState();
-        if (st && st.member) { st.member.free_credits = j.free_credits; if (typeof window.KorenartMember.setSession === 'function') window.KorenartMember.setSession('', st.member); }
+        if (st && st.member) { st.member.free_credits = j.free_credits;  }
       }
     } catch (e1) {}
     try { var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null'); if (m && typeof m === 'object') { m.free_credits = j.free_credits; localStorage.setItem('korenart_member_v1', JSON.stringify(m)); } } catch (e2) {}
@@ -2338,7 +2268,6 @@
   function kpRwMarkPickleServer() {
     try { lsSet(PICKLE_BONUS_KEY, JSON.stringify({ total: 5, remaining: 0, granted: true, at: Date.now(), server: true })); } catch (e) {}
     try { lsSet(PICKLE_CLAIMED_KEY, '1'); } catch (e1) {}
-    try { var tk = JSON.parse(lsGet('knplay_tickets_v1') || 'null'); if (tk && typeof tk === 'object') { tk.count = 0; lsSet('knplay_tickets_v1', JSON.stringify(tk)); } } catch (e2) {}
   }
   function pickleBonusGet() {
     try {
@@ -2353,25 +2282,6 @@
       }
     } catch (e) {}
     return null;
-  }
-  function pickleBonusGrant() {
-    if (!memberLoggedIn()) { try { if (window.KorenartMember && KorenartMember.openSignup) KorenartMember.openSignup({ from: 'ticket_login_gate' }); } catch (eLG) {} return null; }  /* WAVE14-LOGIN-GATE */
-    var cur = pickleBonusGet();
-    if (cur) return cur;   /* 총 5권 · 계정/기기당 1회 지급 — 이미 받은 적 있으면 다시 주지 않는다 */
-    /* ::KP_REWARD_SERVER_V1:: 서버 D1 원장 우선 — pickle_bonus +5 (잠금창에서 1장 즉시 해제 → use_now=1 로 서버에서 -1 반영) */
-    if (kpRwToken()) {
-      kpRwPost('/reward/pickle_bonus', { source: 'pickle_bonus_gate', use_now: 1 }).then(function (j) {
-        if (j && j.ok) { kpRwApplyBalance(j); kpRwMarkPickleServer(); }
-        else if (j && j.error && j.error.code === 'AUTH_REQUIRED') { try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); } catch (eL) {} }
-        try { refreshMemberUI(); } catch (eR) {}
-      });
-      try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); } catch (eL2) {}
-      return pickleBonusGet() || { total: 5, remaining: 4, granted: true, at: Date.now() };
-    }
-    try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(4, { kind: 'gain', source: 'pickle_bonus' }); return pickleBonusGet() || { total: 5, remaining: 4, granted: true, at: Date.now() }; } } catch (eL) {}
-    var b = { total: 5, remaining: 4, granted: true, at: Date.now() };
-    lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
-    return b;
   }
   function pickleClaimed() { return lsGet("korenart_pickle_claimed_v1") === "1"; }  /* W151-73581-BANNER 리터럴(초기화 순서 무관) */
   function pickleBonusUse(slug) {
@@ -2421,95 +2331,62 @@
     var cur = pickleBonusGet();
     return !(cur && cur.remaining > 0);
   }
-  /* 잠금 없는 페이지(계산기·목록·상세·무료 리더 등)에서 20초 체류 후 복귀 시 5장 전액 지급 */
-  function pickleBonusGrantFull() {
-    var cur = pickleBonusGet();
-    if (cur && cur.remaining > 0) return cur;
-    /* ::KP_REWARD_SERVER_V1:: 서버 D1 원장 우선 — pickle_bonus +5 전액 */
-    if (kpRwToken()) {
-      kpRwPost('/reward/pickle_bonus', { source: 'pickle_bonus_full', use_now: 0 }).then(function (j) {
-        if (j && j.ok) { kpRwApplyBalance(j); kpRwMarkPickleServer(); }
-        else if (j && j.error && j.error.code === 'AUTH_REQUIRED') { try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); } catch (eL) {} }
-        try { refreshMemberUI(); } catch (eR) {}
-      });
-      try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); } catch (eL2) {}
-      return pickleBonusGet() || { total: 5, remaining: 5, granted: true, at: Date.now() };
-    }
-    try { if (window.KPTicketLedger && KPTicketLedger.raiseTo) { KPTicketLedger.raiseTo(5, { kind: 'gain', source: 'pickle_bonus_full' }); return pickleBonusGet() || { total: 5, remaining: 5, granted: true, at: Date.now() }; } } catch (eL) {}
-    var b = { total: 5, remaining: 5, granted: true, at: Date.now() };
-    lsSet(PICKLE_BONUS_KEY, JSON.stringify(b));
-    return b;
-  }
-  /* 상단 바 🎟️ 원하는 책 무료 열람권 N장 배지 즉시 갱신 */
+
   function refreshMemberUI() {
     try {
       if (window.KorenartMember && typeof window.KorenartMember.refreshNav === "function") window.KorenartMember.refreshNav();
     } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("km:member")); } catch (e) {}
   }
+  var missionRequest = null;
+  function missionLogin() {
+    var hub = window.KORENART_MASTER_FRAME, member = window.KorenartMember;
+    if (hub && hub.openAuth) hub.openAuth('login');
+    else if (member && member.openSignup) member.openSignup();
+    else location.assign('/store/member/' + (shareLang() === 'ko' ? '' : shareLang() + '/'));
+  }
   function pickleAuxStart(isGate) {
     var pt = gateOfferTxt(shareLang());
-    if (!pt) return;
+    if (!pt || PICKLE_GATE.pending || missionRequest) return;
+    var session = kpRwToken();
+    if (!session) { missionLogin(); return; }
     PICKLE_GATE.pending = true;
     PICKLE_GATE.hiddenAt = 0;
     PICKLE_GATE.mode = isGate ? "gate" : "page";
+    missionRequest = {
+      session: session,
+      start: kpRwPost('/reward/mission_event', {action:'start',source:'ai_mission'})
+    };
     if (isGate) setPickleAuxMsg(pt.wait, "is-wait");
   }
-  /* 2026-12-21 — 20초 복귀 즉시 자동 오픈: 나간 시각은 visibilitychange(hidden)와 window blur 둘 다에서 기록하고
-     (별도 창·새 탭으로 열려 원래 창이 hidden 이 되지 않는 데스크톱 경우 포함), focus / visibilitychange(visible) 복귀 시 판정한다. */
   function pickleAuxLeave() {
-    if (!PICKLE_GATE.pending || PICKLE_GATE.hiddenAt) return;
-    PICKLE_GATE.hiddenAt = Date.now();
+    if (PICKLE_GATE.pending) PICKLE_GATE.hiddenAt = Date.now();
   }
   function pickleAuxReturn() {
-    if (!PICKLE_GATE.pending) return;
-    if (document.visibilityState === "hidden") return;
-    if (!PICKLE_GATE.hiddenAt) return;
-    var away = Date.now() - PICKLE_GATE.hiddenAt;
+    if (!PICKLE_GATE.pending || !PICKLE_GATE.hiddenAt || document.hidden || !missionRequest) return;
+    PICKLE_GATE.pending = false;
     PICKLE_GATE.hiddenAt = 0;
-    var gl = shareLang();
-    var pt = gateOfferTxt(gl);
-    var mode = PICKLE_GATE.mode;
-    if (!pt) { PICKLE_GATE.pending = false; return; }
-    if (away >= GATE_PICKLE_MIN_AWAY) {
-      PICKLE_GATE.pending = false;
-      /* 잠금 창·인라인 잠금 안내의 피클 버튼(mode=gate)이면: 지금 보던 이 책 즉시 해제(1권 사용) + 남은 2장 저장 */
-      var lockedReader = (mode === "gate" && C.page === "read" && C.slug && GATE.active && !GATE.unlocked && !C.free && !pickleSlugUnlocked(C.slug) && !isUnlocked());
-      if (lockedReader) {
-        if (!pickleCanGrant3()) {
-          /* 이미 다른 창에서 받았거나 남은 보너스가 있으면 그중 1장으로 지금 책을 즉시 해제 */
-          var curB = pickleBonusGet();
-          if (curB && curB.remaining > 0) {
-            var usedB = pickleBonusUse(C.slug);
-            if (usedB) {
-              var btx = (usedB.remaining > 0 ? (GATE_PICKLE_BONUS_OK[gl] || GATE_PICKLE_BONUS_OK.en) : (GATE_PICKLE_BONUS_ZERO[gl] || GATE_PICKLE_BONUS_OK[gl] || GATE_PICKLE_BONUS_OK.en)).replace("{n}", String(usedB.remaining));
-              try { toast(btx); } catch (e) {}
-              try { applyMemberUnlock(true); } catch (e) {}
-              try { refreshMemberUI(); } catch (e) {}
-              return;
-            }
-          }
-          if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
-          return;
-        }
-        try { toast(pt.ok); } catch (e) {}
-        pickleMarkUnlocked(C.slug);   /* 지금 보던 이 책 즉시 자동 해제 (1권 사용) */
-        pickleBonusGrant();           /* 남은 보너스 4권 저장 — 총 5권, 계정/기기당 1회 */
-        /* 즉시 잠금 모달을 닫고 전편 해제(광고 포함 리더 모드) — 새로고침 없이 그 자리에서 열린다 */
-        try { applyMemberUnlock(true); } catch (e) { try { unlockAndRefresh(); } catch (e2) {} }
-        try { refreshMemberUI(); } catch (e) {}
-      } else {
-        /* 잠금 없는 페이지(계산기·목록·상세·해제된 무료 리더 등): 원하는 책 무료 열람권 5장 즉시 지급 */
-        pickleBonusGrantFull();
-        try { toast(pt.ok); } catch (e) {}
-        if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
-        try { refreshMemberUI(); } catch (e) {}
-      }
-    } else {
-      /* 20초 미만 — 다시 시도할 수 있게 대기 상태를 풀고 부드럽게 안내 */
-      PICKLE_GATE.pending = false;
-      if (mode === "gate") setPickleAuxMsg(pt.early, "is-early");
+    var req = missionRequest, pt = gateOfferTxt(shareLang());
+    var inGate = PICKLE_GATE.mode === 'gate';
+    function notify(s,cls) {
+      if (inGate) setPickleAuxMsg(s,cls);
+      else toast(s);
     }
+    req.start.then(function(started) {
+      if (!started || !started.ok || req.session !== kpRwToken()) return null;
+      return kpRwPost('/reward/mission_event', {action:'return',source:'ai_mission'});
+    }).then(function (j) {
+      if (req.session !== kpRwToken()) return;
+      if (!j || !j.ok || j.granted !== true) {
+        if (pt) notify(pt.early,'is-early');
+        return;
+      }
+      kpRwApplyBalance(j);
+      kpRwMarkPickleServer();
+      refreshMemberUI();
+      if (pt) notify(pt.ok,'is-ok');
+    }).catch(function(){ if (pt) notify(pt.early,'is-early'); })
+      .finally(function(){if (missionRequest === req) missionRequest=null;});
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") pickleAuxLeave();
@@ -2518,11 +2395,11 @@
   window.addEventListener("focus", function () { try { pickleAuxReturn(); } catch (e) {} });
   window.addEventListener("blur", function () { try { pickleAuxLeave(); } catch (e) {} });
   window.addEventListener("pagehide", function () { try { pickleAuxLeave(); } catch (e) {} });
-  /* 2026-12-20 05:30 — 상단·중간·잠금창·하단 등 모든 피클 배너([data-mz-pickle-link]) 클릭 시
-     20초 체류 후 복귀 감지를 연결 (잠금창 버튼은 data-mz-pickle-start 로 자체 처리) */
+
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("[data-mz-pickle-link]") : null;
     if (!a) return;
+    if (!kpRwToken()) { e.preventDefault(); e.stopImmediatePropagation(); missionLogin(); return; }
     /* 2026-12-22 — 해외 승인 제휴 링크 클릭 시 그 제휴(id)를 '선택·완료'로 기록 → 다음 방문엔 다른 제휴 우선 노출 */
     if (a.getAttribute("data-mz-global-ai") === "1") {
       try {
@@ -2533,7 +2410,7 @@
     }
     if (a.getAttribute("data-mz-pickle-start") === "1") return;
     if (!pickleCanGrant3()) return;
-    /* 잠금 창·인라인 잠금 안내의 피클 버튼 → 현재 책 해제(1권)+4장 저장, 페이지 상단·중간 배너 → 5장 전액 지급 */
+
     var inGate = !!(a.closest && a.closest("#mz-gate, .mz-gate-inline"));
     pickleAuxStart(inGate);
   }, true);
@@ -2740,7 +2617,7 @@
       /* ① 무료 열람·보관 */
       '<section class="mz-gate__block mz-gate__block--free" id="mz-gate-invite" data-mz-gate-invite="1">' +
       '<p class="mz-gate__bhead" id="mz-gate-invite-head"></p>' +
-      /* 2026-12-21 순서 역전 — ① 고단가 미션(AI 무료 가입 20초 → +5장)을 맨 위 1순위로 크게 */
+
       '<div class="mz-gate__pickleaux" id="mz-gate-pickle-aux" data-mz-pickle-aux="1"></div>' +
       '<div class="mz-gate__offer mz-gate__offer--mail" id="mz-gate-offer-mail" data-mz-gate-offer="mail">' +
       '<p class="mz-gate__offer-t" id="mz-gate-mail-t"></p>' +
@@ -3048,7 +2925,8 @@
       /* 무료 미리보기 구간 광고는 유료 완독 시에만 제거 — 광고 없는 유료 리더 */
       [].slice.call(document.querySelectorAll("[data-mz-preview-ad]")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
       retractReaderTopAds();   /* 미리보기 맨 위 노출광고·피클 초대 배너도 거둔다 */
-      try { refreshPaidEndnote(); } catch (e) {}   /* 맨 끝 .mz-endnote 는 주제 제휴 1개만 */
+      syncDisplay();
+      document.dispatchEvent(new CustomEvent('km:reader-unlocked'));
     }
     if (GATE.observer) { try { GATE.observer.disconnect(); } catch (e) {} GATE.observer = null; }
     if (GATE.panelObserver) { try { GATE.panelObserver.disconnect(); } catch (e) {} GATE.panelObserver = null; }
@@ -3074,6 +2952,7 @@
   }
   function applyMemberUnlock(adSupported) {
     GATE.unlocked = true;
+    if (adSupported === false && !GATE.active) { syncDisplay(); document.dispatchEvent(new CustomEvent('km:reader-unlocked')); }
     if (GATE.active) unlockAndRefresh(adSupported !== true);
     else if (document.getElementById("mz-gate")) closeGate();
     if (adSupported === true) {
@@ -3263,7 +3142,7 @@
     var pt = play.querySelector(".mz-gate__play-t"); if (pt) pt.textContent = bt.playT;
     var ps = play.querySelector(".mz-gate__play-s"); if (ps) ps.textContent = bt.playS;
     var pg = play.querySelector(".mz-gate__play-go"); if (pg) pg.textContent = bt.playBtn;
-    /* 2026-12-21 순서 역전 — AI 미션(피클·글로벌 AI 20초 → +5장)을 무료 블록 맨 위 1순위로 */
+
     if (!isAdFreeOrTrial() && offerCfg(ilang)) {
       var ipb = pickleBoxFor(ilang);
       var aihost = box.querySelector('.mz-gate-inline__ai');
@@ -3617,7 +3496,7 @@
       var sc = document.getElementById("scroll");
       if (!sc) return;
       for (var wi = 0; wi < limit; wi++) {
-        if (wi !== 1 && (wi + 1) % WEBTOON_AD_EVERY !== 0) continue;   /* Wave 15.4 (#74649): 2번째 컷 뒤 첫 광고 + 10컷마다 */
+        if ((wi + 1) % WEBTOON_AD_EVERY !== 0) continue;
         if (wi >= limit - 1) continue;                    /* 마지막 허용 컷 바로 뒤는 인라인 게이트 자리 */
         if (sc.querySelector('[data-mz-preview-ad][data-mz-ad-after="' + wi + '"]')) continue;
         var img = sc.querySelector('img[data-i="' + wi + '"]');
@@ -3748,14 +3627,6 @@
   }
 
 
-  /* ============================================================
-     5b. 무료 책 모드 — 상단 표기(광고 없음 / 무료 · 광고 포함) + 간격 광고
-     - 유료 책 리더: "광고 없음" 표기(배너 광고 없음).
-     - 무료 책 리더(free-* · MONETIZE.freeBooks): 잠금 없이 전체 공개,
-       읽기/챕터 이동 간격(everyPages·everyChapter)마다 새 광고를 다시 불러 카운팅한다.
-     ============================================================ */
-  /* 2026-12-20 05:00 — 미리보기·무료 화면에 광고를 띄우면서 '광고 없음' 문구를 보여주던 것을 삭제.
-     이제 무료(광고 포함) 화면에만 정직한 '무료 · 광고 포함' 표기(있으면)만 남기고, 유료 구매 화면에는 아무 문구도 두지 않는다. */
   var READFLAG_TXT = {
     ko: { free: "🎁 무료 · 광고 포함 — 읽는 동안 광고가 함께 표시됩니다." },
     en: { free: "🎁 Free · Ad-supported — ads are shown while you read." },
@@ -3766,7 +3637,7 @@
     es: { free: "🎁 Gratis · con anuncios — mientras lees se muestran anuncios." }
   };
   function mountReaderFlag() {
-    if (C.page !== "read") return;
+    if (C.page !== "read" || isAdFreeOrTrial()) return;
     if (document.querySelector(".mz-readflag")) return;
     if (!C.free) return;   /* 유료/미리보기 화면의 '광고 없음' 문구는 표시하지 않는다 */
     var main = document.querySelector("main") || document.body;
@@ -3785,47 +3656,12 @@
     var client = (cfg.client || "").trim();
     var slots = cfg.slots || {};
     var slot = (slots["in-article"] || slots["top-slim"] || "").trim();
-    var seq = parseInt(host.getAttribute("data-mz-adseq") || "0", 10) + 1;
-    host.setAttribute("data-mz-adseq", String(seq));
-    host.style.display = "";
-    host.innerHTML = "";
+    if (isAdFreeOrTrial()) return;
     host.setAttribute("data-mz-state", "loading");
     if (!/^ca-pub-\d+$/.test(client) || !slot) {
       host.style.display = "none"; host.setAttribute("data-mz-state", "collapsed"); return;
     }
-    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-      loadScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client), { crossorigin: "anonymous" });
-    }
-    var lbl = document.createElement("span");
-    lbl.className = "mz-ad__label"; lbl.setAttribute("aria-hidden", "true");
-    var lmap = { ko: "광고", en: "ADVERTISEMENT", ja: "広告", zh: "廣告", de: "ANZEIGE", fr: "PUB", es: "ANUNCIO" };
-    lbl.textContent = lmap[C.lang] || "AD";
-    /* 2026-12-22 — .mz-freead 는 상단 ::before('광고 · AD') 라벨을 이미 표시 → 가운데 노란 '광고' 뱃지 중복 제거 */
-    var inFreead = false;
-    try { inFreead = !!(host.closest && host.closest(".mz-freead")); } catch (e) {}
-    if (!inFreead) host.appendChild(lbl);
-    var ins = document.createElement("ins");
-    ins.className = "adsbygoogle";
-    ins.style.display = "block";
-    ins.setAttribute("data-ad-client", client);
-    ins.setAttribute("data-ad-slot", slot);
-    ins.setAttribute("data-ad-format", "horizontal");
-    host.appendChild(ins);
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-    (function (h, ad) {
-      var closed = false;
-      function collapse() { if (closed) return; closed = true; h.style.display = "none"; h.setAttribute("data-mz-state", "collapsed"); }
-      function check() { var st = ad.getAttribute("data-ad-status"); if (st === "unfilled") collapse(); else if (st === "filled") h.setAttribute("data-mz-state", "filled"); }
-      if (window.MutationObserver) {
-        new MutationObserver(check).observe(ad, { attributes: true, attributeFilter: ["data-ad-status"] });
-      }
-      setTimeout(function () {
-        check();
-        if (closed) return;
-        if (ad.getAttribute("data-ad-status") !== "filled" && !ad.querySelector("iframe")) collapse();
-        else h.setAttribute("data-mz-state", "filled");
-      }, 4000);
-    })(host, ins);
+    displayUnit(host, client, slot, 'horizontal');
   }
 
   /* ---------- 5c. 무료 보기(30%/40% 미리보기 · 상시 무료) 3단 광고 ----------
@@ -3861,6 +3697,7 @@
       a.href = l.url; a.target = "_blank"; a.rel = l.paid ? "noopener sponsored" : "noopener";
       a.className = "mz-aff__cta"; a.textContent = l.label + " ↗";
       if (l.store) a.title = l.store;
+      if (l.goldbox || isGoldbox(l.url)) a.setAttribute("data-goldbox", "1");
       row.appendChild(a);
     });
     if (lang === "en") {
@@ -3879,7 +3716,7 @@
     return box;
   }
   function tripleAdUnit(host) {
-    if (!host) return;
+    if (!host || isAdFreeOrTrial() || host.querySelector('.mz-freead')) return;
     host.style.display = "";
     while (host.firstChild) host.removeChild(host.firstChild);
     /* 2026-12-22 — 호스트(.mz-adslot) 안에는 ① AdSense + ② 제휴 도구를 담은 광고 박스(.mz-freead.mz-freead--triple,
@@ -3902,107 +3739,28 @@
     }
   }
 
-  /* 2026-12-20 05:39 황금 비율 — 장 넘김(toggle) 리더 전용 광고 관리자.
-     section.page(.active) · section.sec(.on) 공용. 현재 화면 바로 아래에 슬림 AdSense+추천링크 블록 1개를 두고,
-     매 every(2)섹션마다 새 광고를 다시 불러 카운팅한다. 무료 해제 시 같은 host 를 재사용해 중복을 막고,
-     유료 구매(?unlock= 코드·결제 구매)면 host 를 제거해 광고 0개를 유지한다. */
-  var TOGGLE_AD = { host: null, units: [], kind: "", mo: null, lastIdx: -1, lastChap: null, turns: 0, every: 2, previewMode: null, onChange: null };
-  var TOGGLE_ACTIVE_CLASSES = ["active", "on", "cur"];
-  /* 2026-12-21 — 긴 화면(섹션)도 처음·중간·끝 일정 간격으로 광고 슬롯 (광고 면적 30% 이내)
-     · 아래쪽(섹션 바로 뒤) 기존 host 1곳 + 섹션이 2.4화면보다 길면 안쪽에 최대 2곳(처음~12% · 중간~55%) */
-  function clearInPageAds() {
-    [].slice.call(document.querySelectorAll('[data-mz-inpage-ad="1"]')).forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
-  }
-  function ensureInPageAds(a, lockedPreview) {
-    if (!a) return;
-    var have = a.querySelectorAll('[data-mz-inpage-ad="1"]');
-    if (have.length) {
-      if (!lockedPreview) [].slice.call(have).forEach(function (x) { x.removeAttribute("data-mz-preview-ad"); });
-      return;
-    }
-    var hgt = a.offsetHeight || 0;
-    if (hgt < window.innerHeight * 2.4) return;   /* 짧은 화면은 아래 1곳만 */
-    var adUnit = Math.min(280, Math.round(window.innerHeight * 0.30));
-    var allowed = Math.floor((hgt * 0.30) / adUnit);
-    var want = Math.min(2, Math.max(0, allowed - 1));   /* 아래 host 1곳 + 안쪽 0~2곳 */
-    if (want < 1) return;
-    var kids = [].slice.call(a.children).filter(function (c) {
-      return c.offsetHeight > 0 && !/^(SCRIPT|STYLE)$/.test(c.tagName) && !c.hasAttribute("data-mz-inpage-ad");
-    });
-    if (kids.length < 4) return;
-    var total = 0, i;
-    for (i = 0; i < kids.length; i++) total += kids[i].offsetHeight;
-    var fr = want >= 2 ? [0.12, 0.55] : [0.5];
-    fr.forEach(function (f, n) {
-      var target = total * f, acc = 0, pick = null;
-      for (var k = 0; k < kids.length; k++) { acc += kids[k].offsetHeight; if (acc >= target) { pick = kids[k]; break; } }
-      if (!pick || !pick.parentNode) return;
-      var hh = text("div", "mz-adslot");
-      hh.setAttribute("data-mz-free-ad", "1");
-      hh.setAttribute("data-mz-inpage-ad", "1");
-      if (lockedPreview) hh.setAttribute("data-mz-preview-ad", "1");
-      hh.setAttribute("data-mz-ad-reason", "inpage");
-      pick.parentNode.insertBefore(hh, pick.nextSibling);
-      (function (node, delay) { setTimeout(function () { if (node.parentNode) tripleAdUnit(node); }, delay); })(hh, 320 + n * 420);
-    });
-  }
-
   function ensureToggleAd(kind, units) {
-    TOGGLE_AD.kind = kind; TOGGLE_AD.units = units;
-    if (!TOGGLE_AD.host) {
-      var host = text("div", "mz-adslot");
-      host.setAttribute("data-mz-free-ad", "1");
-      host.setAttribute("data-mz-toggle-ad", "1");
-      TOGGLE_AD.host = host;
-      TOGGLE_AD.onChange = function () {
-        var h = TOGGLE_AD.host;
-        if (!h) return;
-        var us = TOGGLE_AD.units;
-        if (!us || !us.length) return;
-        var paidOff = (typeof isUnlocked === "function" && isUnlocked()) || (window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false);
-        if (paidOff) { if (h.parentNode) h.parentNode.removeChild(h); clearInPageAds(); return; }
-        var a = null, idx = -1;
-        for (var i = 0; i < us.length; i++) {
-          for (var c = 0; c < TOGGLE_ACTIVE_CLASSES.length; c++) {
-            if (us[i].classList.contains(TOGGLE_ACTIVE_CLASSES[c])) { a = us[i]; idx = i; break; }
-          }
-          if (a) break;
-        }
-        if (!a || idx < 0) return;
-        var lockedPreview = (!C.free && !GATE.unlocked);
-        if (TOGGLE_AD.previewMode !== lockedPreview) {
-          TOGGLE_AD.previewMode = lockedPreview;
-          TOGGLE_AD.lastIdx = -1; TOGGLE_AD.lastChap = null; TOGGLE_AD.turns = 0;
-          if (lockedPreview) h.setAttribute("data-mz-preview-ad", "1"); else h.removeAttribute("data-mz-preview-ad");
-        }
-        if (lockedPreview && GATE.limit > 0 && idx >= GATE.limit) { h.style.display = "none"; return; }
-        h.style.display = "";
-        var place = function () { if (a.parentNode) a.parentNode.insertBefore(h, a.nextSibling); };
-        try { ensureInPageAds(a, lockedPreview); } catch (e) {}
-        if (TOGGLE_AD.lastIdx < 0) {
-          TOGGLE_AD.lastIdx = idx; TOGGLE_AD.lastChap = a.getAttribute("data-toc");
-          place();
-          tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "start");
-          return;
-        }
-        if (idx === TOGGLE_AD.lastIdx) { place(); return; }
-        TOGGLE_AD.turns++;
-        var ch = a.getAttribute("data-toc");
-        var chapterChanged = ch !== TOGGLE_AD.lastChap;
-        TOGGLE_AD.lastIdx = idx; TOGGLE_AD.lastChap = ch;
-        place();
-        if (chapterChanged || TOGGLE_AD.turns >= TOGGLE_AD.every) {
-          TOGGLE_AD.turns = 0;
-          tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", chapterChanged ? "chapter" : "interval");
-        }
-      };
+    function update() {
+      var index = units.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.classList.contains('mz-off'); });
+      var current = units[index];
+      document.querySelectorAll('[data-mz-toggle-ad]').forEach(function (slot) {
+        slot.hidden = slot.previousElementSibling !== current || isAdFreeOrTrial();
+      });
+      if (!current || isAdFreeOrTrial() || (index + 1) % 4 || index === units.length - 1) return;
+      if (current.nextElementSibling && current.nextElementSibling.hasAttribute('data-mz-toggle-ad')) return;
+      var host = text('div', 'mz-adslot');
+      host.setAttribute('data-mz-free-ad', '1');
+      host.setAttribute('data-mz-toggle-ad', '1');
+      if (!C.free && !GATE.unlocked) host.setAttribute('data-mz-preview-ad', '1');
+      current.after(host);
+      tripleAdUnit(host);
     }
-    if (TOGGLE_AD.mo) { try { TOGGLE_AD.mo.disconnect(); } catch (e) {} }
-    var mo = new MutationObserver(TOGGLE_AD.onChange);
-    units.forEach(function (u) { mo.observe(u, { attributes: true, attributeFilter: ["class"] }); });
-    TOGGLE_AD.mo = mo;
-    TOGGLE_AD.every = 2;
-    try { TOGGLE_AD.onChange(); } catch (e) {}
+    if (!units[0].__kpAdObserver) {
+      var mo = new MutationObserver(update);
+      units.forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ['class'] }); });
+      units[0].__kpAdObserver = mo;
+    }
+    update();
   }
 
   function initFreeBookAds() {
@@ -4016,8 +3774,7 @@
     if (window.__CME__ && window.__CME__.panels) return;   /* 웹툰은 setupWebtoon/mountWebtoonRestAds 가 전담 */
     var limitPreview = previewOnly ? GATE.limit : 1e9;
     var cfg = M.freeBookAds || {};
-    var every = Math.max(1, parseInt(cfg.everyPages || 2, 10));   /* 2026-12-20 05:39 — 전자책 2섹션마다 */
-    if (every > 2) every = 2;
+    var every = Math.max(4, parseInt(cfg.everyPages || 4, 10));
     var main = document.querySelector("main") || document.body;
 
     /* 1) 장 넘김(toggle) 리더 — section.page(.active/.cur) / section.sec(.on/.cur) */
@@ -4032,54 +3789,26 @@
       return;
     }
 
-    /* 2) 스크롤형 리더: every 단위마다 광고 자리를 꽂고, 스크롤로 새 단위에 들어올 때마다
-          (every 단위마다) 가장 가까운 자리의 광고를 새로 다시 불러 카운팅한다. */
     var units = [].slice.call(document.querySelectorAll("main section.ch"));
     if (units.length < 3) units = [].slice.call(document.querySelectorAll("main > section, main .wrap > section"));
     if (units.length < 3) units = [].slice.call(document.querySelectorAll("main section"));
     units = units.filter(function (u, i, arr) { return arr.indexOf(u) === i && !(u.parentElement && u.parentElement.closest("section.sec, section.ch")); });
     if (units.length >= 3) {
-      /* 무료 해제 후 재호출 시 이전에 꽂은 스크롤 광고 자리는 제거하고 새 간격으로 다시 꽂는다 */
-      [].slice.call(document.querySelectorAll('[data-mz-free-ad][data-mz-scroll-ad="1"]')).forEach(function (old) { if (old.parentNode) old.parentNode.removeChild(old); });
-      var hosts = [];
-      var fhIdx = 0;
-      units.forEach(function (u, i) {
-        if (i > 0 && i % every === 0 && i < limitPreview) {
-          var h = text("div", "mz-adslot");
-          h.setAttribute("data-mz-free-ad", "1");
-          h.setAttribute("data-mz-scroll-ad", "1");
-          if (previewOnly) h.setAttribute("data-mz-preview-ad", "1");
-          if (u.parentNode) u.parentNode.insertBefore(h, u.nextSibling);
-          hosts.push(h);
-          var n = fhIdx++;
-          if (n === 0) {
-            h.setAttribute("data-mz-ad-reason", "interval");
-          } else {
-            /* 여러 자리를 한꺼번에 push하면 AdSense가 중복 요청 오류를 내므로 자리마다 살짝 시차를 둔다 */
-            (function (hh, delay) { setTimeout(function () { if (hh.parentNode) { tripleAdUnit(hh); hh.setAttribute("data-mz-ad-reason", "interval"); } }, delay); })(h, 260 * n);
-          }
-        }
+      units.forEach(function (unit, i) {
+        if ((i + 1) % every || i >= limitPreview - 1 || i === units.length - 1 || unit.closest('.mz-off')) return;
+        if (unit.nextElementSibling && unit.nextElementSibling.hasAttribute('data-mz-scroll-ad')) return;
+        var host = text('div', 'mz-adslot');
+        host.setAttribute('data-mz-free-ad','1');
+        host.setAttribute('data-mz-scroll-ad','1');
+        if (previewOnly) host.setAttribute('data-mz-preview-ad','1');
+        unit.after(host);
+        tripleAdUnit(host);
       });
-      if (previewOnly && !hosts.length) return;
-      /* 스크롤로 단위 경계를 지날 때마다 가장 가까운 광고 자리를 새로 카운팅 */
-      var seen = -1;
-      var onScroll = function () {
-        var mid = (window.scrollY || window.pageYOffset || 0) + window.innerHeight * 0.6;
-        var cur = -1;
-        for (var i = 0; i < units.length; i++) { if (units[i].offsetTop <= mid) cur = i; }
-        if (cur < 0 || cur === seen) return;
-        if (previewOnly && cur >= limitPreview) return;
-        seen = cur;
-        var h = hosts[(Math.floor(cur / every) - 1) >= 0 ? Math.min(hosts.length - 1, Math.floor(cur / every) - 1) : 0];
-        if (h && (cur % every === 0) && h.parentNode) { tripleAdUnit(h); h.setAttribute("data-mz-ad-reason", "chapter"); }
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
       return;
     }
 
     /* 3) 그 밖의 단일 화면 리더(도구형): 아래쪽에 광고 자리 1개 */
-    [].slice.call(document.querySelectorAll('[data-mz-free-ad][data-mz-single-ad="1"]')).forEach(function (old) { if (old.parentNode) old.parentNode.removeChild(old); });
+    if (document.querySelector('[data-mz-single-ad]')) return;
     var single = text("div", "mz-adslot");
     single.setAttribute("data-mz-free-ad", "1");
     single.setAttribute("data-mz-single-ad", "1");
@@ -4721,6 +4450,12 @@
       if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.topic || (C.slug ? topicOf(C.slug) : "") }));
       injectCss();
       mountTopBtn();
+      syncDisplay();
+      document.querySelectorAll('[data-mz-static-ad] .mz-freead__ad ins.adsbygoogle').forEach(function (ad) {
+        var parent = ad.parentElement;
+        ad.remove();
+        if (!isAdFreeOrTrial()) freeAdUnit(parent);
+      });
       mountAds();
       mountPickleTop();
       /* W151-73581-BANNER — 첫 렌더가 상수 초기화보다 먼저 돌 수 있어, 스크립트 평가가 끝난 뒤 한 번 더 슬롯을 맞춘다 */
@@ -4732,7 +4467,6 @@
       mountShare();
       initGate();
       try { initReadingReward(); } catch (e) {}
-      try { initRewardBreak(); } catch (e) {}
       initFreeBookAds();
       mountPrint();
       initGameokReaderHook();
@@ -4740,6 +4474,11 @@
       try { applyAdFreeMode(); } catch (e) {}
       /* 회원 로그인 상태가 바뀌면(km:member) 상단 피클·친구초대 배너·무광고 구독 모드도 즉시 갱신 */
       document.addEventListener("km:member", function () { try { applyAdFreeMode(); } catch (e) {} try { syncLangSlots(); } catch (e) {} });
+      document.addEventListener('km:reader-unlocked', syncDisplay);
+      window.addEventListener('storage', function (event) {
+        if (!event.key || /member|adfree/.test(event.key)) syncDisplay();
+      });
+      window.addEventListener('pageshow', syncDisplay);
       /* member.js(defer) 초기화가 끝난 load 시점에 로그인 상태로 상단 배너 버튼 문구를 한 번 더 맞춘다 */
       window.addEventListener("load", function () { try { syncLangSlots(); } catch (e) {} });
       MZ_READY = true;
@@ -4934,127 +4673,43 @@
     } catch (e) {}
   }
 
-  /*::MZ_READREWARD_20261221:: 2026-12-21 독서 완료 보상 — 열람권으로 잠금 해제한 책에서 화면당 8초 이상 체류한 고유 화면(1..100 중 25화면)을 집계해 member.js 에 알린다 */
+
   function initReadingReward() {
-    if (C.page !== "read" || C.free) return;
-    if (document.documentElement.getAttribute("data-mz-readreward") === "1") return;
-    var pages = [].slice.call(document.querySelectorAll("section.page"));
-    if (pages.length < 5) return;
-    document.documentElement.setAttribute("data-mz-readreward", "1");
-    var curIdx = -1, curStart = 0;
-    function activeIdx() {
-      for (var i = 0; i < pages.length; i++) if (pages[i].classList.contains("active")) return i;
-      return -1;
+    if (C.page !== 'read' || C.free || document.documentElement.dataset.mzReadreward) return;
+    var pages = Array.from(document.querySelectorAll('section.page'));
+    if (!pages.length) return;
+    document.documentElement.dataset.mzReadreward = '1';
+    var current = null;
+    function notify(phase, entry) {
+      if (entry.session !== kpRwToken()) return;
+      var ms = phase === 'start' ? 0 : Math.max(0,Math.floor(performance.now()-entry.at));
+      document.dispatchEvent(new CustomEvent('korenart:readreward-screen', {detail:{
+        phase:phase, slug:C.slug, index:entry.index, key:entry.key,
+        seconds:Math.floor(ms/1000), visibleMs:ms
+      }}));
     }
-    function mark(idx, dur) {
-      if (!GATE.unlocked || isAdFree()) return;   /* 열람권으로 잠금 해제한 책만 — 미해제 책 미리보기·무광고 구독자 제외 */
-      var sec = pages[idx];
-      if (!sec || !sec.getAttribute("data-n")) return;   /* 본문 화면(1..100)만, 표지·끝 섹션 제외 */
-      var detail = { slug: C.slug, index: idx, key: sec.id || ("i" + idx), seconds: Math.round(dur / 1000) };
-      try { document.dispatchEvent(new CustomEvent("korenart:readreward-screen", { detail: detail })); } catch (e) {}
+    function leave() {
+      var entry=current; current=null;
+      if (entry) notify('end',entry);
     }
-    function tick() {
-      var idx = activeIdx();
-      if (idx !== curIdx) {
-        var prev = curIdx, dur = curStart ? (Date.now() - curStart) : 0;
-        curIdx = idx; curStart = Date.now();
-        if (prev >= 0 && dur >= 8000) mark(prev, dur);
-      }
+    function sync() {
+      var session=kpRwToken();
+      var index = !document.hidden && session && GATE.unlocked && !isAdFree() ?
+        pages.findIndex(function(p){return p.matches('.active[data-n]:not(.mz-off)')}) : -1;
+      if (current && current.index===index && current.session===session) return;
+      leave();
+      if (index < 0) return;
+      current={index:index, key:pages[index].id || 'i'+index, session:session, at:performance.now()};
+      notify('start',current);
     }
-    tick();
-    try {
-      var mo = new MutationObserver(tick);
-      for (var i = 0; i < pages.length; i++) mo.observe(pages[i], { attributes: true, attributeFilter: ["class"] });
-    } catch (e) {}
-    setInterval(tick, 1500);
-    document.addEventListener("visibilitychange", tick);
+    var mo=new MutationObserver(sync);
+    pages.forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['class']})});
+    ['visibilitychange','km:member','km:reader-unlocked'].forEach(function(type){document.addEventListener(type,sync)});
+    window.addEventListener('pagehide',leave);
+    window.addEventListener('pageshow',sync);
+    sync();
   }
 
-  /*::MZ_REWARDBREAK_20261221:: 2026-12-21 약 25화면(25·50·75)마다 독립 안내 카드 — 🎁 평생 무료로 보는 법 (큰 글씨 + SVG 도식 1장, 4개국) */
-  var REWARDBREAK_TXT = {
-    ko: { title: "🎁 평생 매일 1권 무료로 보는 법", price: "₩2,900", s1: "① 무료 회원 가입 후 돌아오면 +5장 먼저 · 더 필요하면 이메일·공유", s2: "② 유료 본문 25화면 정독 → 열람권 +1장 (하루 최대 1장 · 읽은 날만)", s3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독", ready: "✅ 평생 매일 1권 무료 독서 보상 활성화됨", pending: "앞 미션을 마치면 25화면 정독 보상(하루 최대 1장)이 열려요!", close: "계속 읽기 →" },
-    en: { title: "🎁 Read One Book Free Every Day", price: "$2.99", s1: "① Free sign-up, then come back → +5 passes first · then email · share if needed", s2: "② Finish 25 paid screens → +1 free book pass (max 1 a day · only on days you finish)", s3: "③ Prefer no ads? $2.99 a month", ready: "✅ Your daily free-book reading reward is active", pending: "Finish the quick missions to unlock the 25-screen reading reward (max 1 pass a day)!", close: "Keep reading →" },
-    ja: { title: "🎁 毎日1冊ずっと無料で読む方法", price: "¥390", s1: "① 無料会員登録して戻ると +5枚 · 必要ならメール・シェア", s2: "② 有料本文25画面を読了 → 閲覧券 +1枚（1日最大1枚・読み切った日のみ）", s3: "③ 広告なしで読みたい方は月額 ¥390 プラン", ready: "✅ 毎日1冊無料の読了特典が有効です", pending: "前のミッションをクリアすると、25画面読了の特典（1日最大1枚）が開きます！", close: "続きを読む →" },
-    zh: { title: "🎁 每天免費讀 1 本的秘訣", price: "US$2.99", s1: "① 免費註冊後回到本頁 → +5 張 · 需要更多再填信箱・分享", s2: "② 讀完付費本文 25 畫面 → 閱覽券 +1 張（每日最多 1 張 · 僅限讀完當天）", s3: "③ 想無廣告輕鬆看 → 每月 US$2.99 訂閱", ready: "✅ 每天免費 1 本的閱讀獎勵已啟用", pending: "完成前置任務，立即開啟 25 畫面讀完獎勵（每日最多 1 張）！", close: "繼續閱讀 →" },
-    de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es", price: "2,99 €", s1: "① Zuerst kostenlos registrieren und zurückkehren → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen", s2: "② 25 gebührenpflichtige Bildschirme lesen → +1 Gratis-Lesepass (max. 1 pro Tag · nur an Tagen mit 25)", s3: "③ Einfach ohne Werbung → 2,99 € im Monat", ready: "✅ Dein täglicher Gratis-Buch-Reward ist aktiv", pending: "Schließe die schnellen Missionen ab, um den 25-Bildschirm-Reward freizuschalten (max. 1 Pass pro Tag)!", close: "Weiterlesen →" },
-    fr: { title: "🎁 Lire 1 livre gratuit chaque jour", price: "2,99 €", s1: "① D’abord l’inscription gratuite, puis retour → 5 passes gratuits · plus besoin ? e-mail · inviter un ami", s2: "② Lire 25 écrans payants → +1 pass gratuit (max. 1 par jour · les jours où 25 écrans sont lus)", s3: "③ Plus simple, sans pub → 2,99 € par mois", ready: "✅ Votre récompense quotidienne de lecture gratuite est active", pending: "Terminez les missions rapides pour débloquer la récompense des 25 écrans (max. 1 pass par jour) !", close: "Continuer la lecture →" },
-    es: { title: "🎁 Leer 1 libro gratis cada día", price: "2,99 €", s1: "① Primero registro gratis y vuelve → 5 pases gratis · ¿más? correo · invitar a un amigo", s2: "② Leer 25 pantallas de pago → +1 pase gratis (máx. 1 al día · solo los días que leas 25)", s3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes", ready: "✅ Tu recompensa diaria de lectura gratis está activa", pending: "Completa las misiones rápidas para desbloquear la recompensa de 25 pantallas (máx. 1 pase al día).", close: "Seguir leyendo →" }
-  };
-  function rewardBreakSvg(priceLabel) {
-    return '<svg class="mz-rb__svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
-      '<rect x="4" y="10" width="104" height="92" rx="16" fill="#F1FBF6" stroke="#9FD6C2" stroke-width="2"/>' +
-      '<circle cx="56" cy="42" r="20" fill="#0E7C66"/><text x="56" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">1</text>' +
-      '<text x="56" y="86" text-anchor="middle" font-size="17" font-weight="900" fill="#0E3B31">+3</text>' +
-      '<path d="M112 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="122,48 134,56 122,64" fill="#7A8B84"/>' +
-      '<rect x="128" y="10" width="104" height="92" rx="16" fill="#F5F8FF" stroke="#A9BFEF" stroke-width="2"/>' +
-      '<circle cx="180" cy="42" r="20" fill="#1D4ED8"/><text x="180" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">2</text>' +
-      '<text x="180" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#1E3A8A">+1 / 25</text>' +
-      '<path d="M236 56 h10" stroke="#7A8B84" stroke-width="4" stroke-linecap="round"/><polygon points="246,48 258,56 246,64" fill="#7A8B84"/>' +
-      '<rect x="252" y="10" width="104" height="92" rx="16" fill="#FFF9EC" stroke="#E7C27A" stroke-width="2"/>' +
-      '<circle cx="304" cy="42" r="20" fill="#B58420"/><text x="304" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">3</text>' +
-      '<text x="304" y="86" text-anchor="middle" font-size="14" font-weight="900" fill="#7A5310">' + (priceLabel || '') + '</text>' +
-      '</svg>';
-  }
-  function closeRewardBreak() {
-    var o = document.getElementById("mz-rewardbreak");
-    if (o && o.parentNode) o.parentNode.removeChild(o);
-  }
-  function showRewardBreak() {
-    if (isAdFree()) return;
-    if (document.getElementById("mz-rewardbreak")) return;
-    var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
-    var lang = /^(ko|kr)/.test(l) ? "ko" : /^ja/.test(l) ? "ja" : /^zh/.test(l) ? "zh" : /^de/.test(l) ? "de" : /^fr/.test(l) ? "fr" : /^es/.test(l) ? "es" : "en";
-    var t = REWARDBREAK_TXT[lang] || REWARDBREAK_TXT.ko;
-    var rdy = false;
-    try { rdy = !!(window.KorenartMember && typeof window.KorenartMember.readingRewardReady === "function" && window.KorenartMember.readingRewardReady()); } catch (e) {}
-    var o = document.createElement("div");
-    o.id = "mz-rewardbreak";
-    o.setAttribute("role", "dialog");
-    o.setAttribute("aria-modal", "true");
-    o.setAttribute("aria-label", t.title);
-    o.innerHTML = '<div class="mz-rb__card">' + rewardBreakSvg(t.price) +
-      '<h2 class="mz-rb__title">' + t.title + '</h2>' +
-      '<p class="mz-rb__status ' + (rdy ? "is-ready" : "is-wait") + '">' + (rdy ? t.ready : t.pending) + '</p>' +
-      '<ul class="mz-rb__list"><li>' + t.s1 + '</li><li>' + t.s2 + '</li><li>' + t.s3 + '</li></ul>' +
-      '<button type="button" class="mz-rb__close">' + t.close + '</button></div>';
-    o.addEventListener("click", function (e) { try { e.preventDefault(); } catch (er) {} closeRewardBreak(); });
-    document.body.appendChild(o);
-    setTimeout(function () { try { o.classList.add("on"); } catch (e2) {} }, 20);
-  }
-  function rewardBreakNum() {
-    var pg = document.querySelector("section.page.active");
-    if (!pg) return 0;
-    var dn = pg.getAttribute("data-n");
-    if (dn && !isNaN(parseInt(dn, 10))) return parseInt(dn, 10);
-    var p2 = pg.querySelector(".ptitle .p2");
-    if (p2) { var m = /\d+/.exec(p2.textContent || ""); if (m) return parseInt(m[0], 10); }
-    return 0;
-  }
-  function initRewardBreak() {
-    if (C.page !== "read") return;
-    if (document.documentElement.getAttribute("data-mz-read-free") === "1") return; /* W153: 새 자동 팝업 0 */
-    if (document.documentElement.getAttribute("data-mz-rewardbreak") === "1") return;
-    var pages = [].slice.call(document.querySelectorAll("section.page"));
-    if (pages.length < 5) return;
-    document.documentElement.setAttribute("data-mz-rewardbreak", "1");
-    var timer = 0;
-    function check() {
-      if (isAdFree()) { closeRewardBreak(); return; }
-      var n = rewardBreakNum();
-      if (n !== 25 && n !== 50 && n !== 75) return;
-      var key = "mz_rb_" + (C.slug || "") + "_" + n;
-      try { if (sessionStorage.getItem(key) === "1") return; sessionStorage.setItem(key, "1"); } catch (e) {}
-      showRewardBreak();
-    }
-    try {
-      var mo = new MutationObserver(function () { if (timer) clearTimeout(timer); timer = setTimeout(check, 70); });
-      for (var i = 0; i < pages.length; i++) mo.observe(pages[i], { attributes: true, attributeFilter: ["class"] });
-    } catch (e) {}
-    document.addEventListener("km:member", function () { try { if (isAdFree()) closeRewardBreak(); } catch (e) {} });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.getElementById("mz-rewardbreak")) { closeRewardBreak(); try { e.preventDefault(); } catch (er) {} }
-    }, true);
-  }
 
 })();
 
@@ -5071,3 +4726,26 @@
     }, true);
   } catch (e) {}
 })();
+
+(function (d) {
+  var copy = {
+    ko:['무료 게임 놀이터','맞고·바둑·장기·낱말 퍼즐을 즐겨 보세요'],
+    en:['Free games','Explore the game collection and choose a level.'],
+    ja:['無料ゲーム','好きなゲームと難易度を選んでください。'],
+    zh:['免費遊戲','挑選喜歡的遊戲和難度。'],
+    de:['Kostenlose Spiele','Wählen Sie ein Spiel und eine Schwierigkeitsstufe.'],
+    fr:['Jeux gratuits','Choisissez un jeu et un niveau de difficulté.'],
+    es:['Juegos gratuitos','Elige un juego y un nivel de dificultad.']
+  };
+  function refresh() {
+    var lang=(d.documentElement.lang||'').split('-')[0];
+    if(!Object.prototype.hasOwnProperty.call(copy,lang))return;
+    d.querySelectorAll('[data-kn-play-wrap]').forEach(function(wrap){
+      var title=wrap.querySelector('.kn-play-entry__title'),sub=wrap.querySelector('.kn-play-entry__sub');
+      if(title) title.textContent=copy[lang][0];
+      if(sub) sub.textContent=copy[lang][1];
+    });
+  }
+  if (d.readyState==='loading') d.addEventListener('DOMContentLoaded',refresh);
+  else refresh();
+})(document);

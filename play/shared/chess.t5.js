@@ -474,7 +474,7 @@
             return;
           }
           statusText();
-        }, 200);
+        }, 700);
       }
       function undo() {
         if (D || busy || over || !snaps.length) return;

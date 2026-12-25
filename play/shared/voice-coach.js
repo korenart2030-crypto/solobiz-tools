@@ -24,7 +24,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   var prefs = {
-    sound: lsGet(PREF_SOUND) !== '0',
+    sound: lsGet(PREF_SOUND) === '1',
     rate: (parseFloat(lsGet(PREF_RATE)) >= 0.98) ? RATE_NORMAL : RATE_SLOW
   };
   function doneSet() { try { var o = JSON.parse(lsGet(PREF_DONE) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
@@ -44,15 +44,14 @@
     try { vs = synth.getVoices() || []; } catch (e) {}
     if (!vs.length) return null;
     var ko = [], i;
-    for (i = 0; i < vs.length; i++) if (/^ko([-_]|$)/i.test(vs[i].lang || '')) ko.push(vs[i]);
+    for (i = 0; i < vs.length; i++) if (vs[i].localService === true && /^ko([-_]|$)/i.test(vs[i].lang || '')) ko.push(vs[i]);
     if (!ko.length) return null;
-    var prefer = /Google|Heami|SunHi|Yuna|Harmony|Kyuri|Korean/i;
-    for (i = 0; i < ko.length; i++) if (prefer.test(ko[i].name || '')) return ko[i];
+    for (var j = 0; j < ko.length; j++) if (ko[j].default) return ko[j];
     return ko[0];
   }
   if (synth) {
     koVoice = pickKoVoice();
-    try { synth.addEventListener('voiceschanged', function () { koVoice = pickKoVoice(); }); } catch (e) {}
+    try { synth.addEventListener('voiceschanged', function () { koVoice = pickKoVoice(); syncTools(); }); } catch (e) {}
   }
   function ttsSupported() { return !!(synth && typeof window.SpeechSynthesisUtterance === 'function'); }
   function ttsStop() { try { if (synth && synth.cancel) synth.cancel(); } catch (e) {} }
@@ -63,7 +62,8 @@
       var u = new window.SpeechSynthesisUtterance(String(text));
       u.lang = 'ko-KR';
       if (!koVoice) koVoice = pickKoVoice();
-      if (koVoice) u.voice = koVoice;
+      if (!koVoice) { syncTools(); return false; }
+      u.voice = koVoice;
       u.rate = prefs.rate;          /* 기본 0.85배 — 어르신 맞춤 천천히 */
       u.pitch = 1.0;
       u.volume = 1;
@@ -134,7 +134,7 @@
         '<div class="vc-head__top">' +
           '<span class="vc-title" id="vc-title">🎓 음성 코치 배움터 <small style="font-size:12.5px;font-weight:800;opacity:.85">한국 대표 3종</small></span>' +
           '<div class="vc-head__tools">' +
-            '<button class="vc-tool" type="button" data-vc="sound" aria-pressed="true">🔊 소리 켜짐</button>' +
+            '<button class="vc-tool" type="button" data-vc="sound" aria-pressed="false">🔇 기기 음성 끔</button>' +
             '<button class="vc-tool" type="button" data-vc="rate">🐢 느리게 0.85배</button>' +
             '<button class="vc-tool vc-close" type="button" data-vc="close" aria-label="배움터 닫기">✕</button>' +
           '</div>' +
@@ -150,7 +150,7 @@
         '</div>' +
       '</header>' +
       '<main class="vc-body">' +
-        '<p class="vc-ttsnote" data-vc="ttsnote" hidden>이 브라우저는 음성 읽기를 지원하지 않아요. 큰 글씨 자막으로 안내해 드릴게요.</p>' +
+        '<p class="vc-ttsnote" data-vc="ttsnote" hidden>기기에서 한국어 음성을 사용할 수 없어요. 큰 글씨 자막으로 안내해 드릴게요.</p>' +
         '<section class="vc-list" data-vc="list" aria-label="배울 차례 목록"></section>' +
         '<section class="vc-stage" data-vc="stage" hidden>' +
           '<h2 class="vc-lesson__title" data-vc="ltitle"></h2>' +
@@ -217,9 +217,13 @@
   }
 
   function syncTools() {
-    if (!ui.sound) return;
-    ui.sound.textContent = prefs.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
-    ui.sound.setAttribute('aria-pressed', prefs.sound ? 'true' : 'false');
+    if (!ui || !ui.sound) return;
+    var available = !!koVoice && ttsSupported();
+    if (ui.ttsnote) ui.ttsnote.hidden = available;
+    ui.sound.disabled = !available;
+    ui.rate.disabled = !available;
+    ui.sound.textContent = prefs.sound && available ? '🔊 기기 음성 켬' : '🔇 기기 음성 끔';
+    ui.sound.setAttribute('aria-pressed', prefs.sound && available ? 'true' : 'false');
     ui.rate.textContent = prefs.rate >= 0.98 ? '🗣 보통 1.0배' : '🐢 느리게 0.85배';
     ui.tabs.forEach ? null : null;
     for (var i = 0; i < ui.tabs.length; i++) {
@@ -772,7 +776,7 @@
     if (!document.body || document.querySelector('[data-vc-strip]')) return;
     var anchor = document.querySelector('[data-ai-strip]');
     if (!anchor || !anchor.parentNode) return;
-    var sec = h('section', { class: 'vcstrip', 'data-vc-strip': '1', 'aria-label': '🎓 음성 코치 배움터 — AI가 말로 가르쳐 드려요' });
+    var sec = h('section', { class: 'vcstrip', 'data-vc-strip': '1', 'aria-label': '🎓 음성 코치 배움터 — 자막과 기기 음성으로 배워요' });
     sec.appendChild(h('span', { class: 'vcstrip__label', text: '🎓 음성 코치 배움터 — 말로 듣고 따라 하며 배워요 (처음이면 여기서!)' }));
     var row = h('div', { class: 'vcstrip__row' });
     var items = [['hwatu', '🃏 고스톱 배움터'], ['janggi', '♟ 장기 배움터'], ['go', '⚫ 바둑 배움터']];

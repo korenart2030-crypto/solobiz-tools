@@ -170,5 +170,20 @@ window.CONSULT_I18N = {
  "listeningFull": "Escuchando… pulsa otra vez cuando termines",
  "micCoach1": "¿Escribir es incómodo? ¡Pulsa este botón grande del micrófono y habla con calma!",
  "micCoach2": "No lo mantengas pulsado: solo un toque. Puedes pensar con calma, no se corta. Cuando termines, pulsa [■ Ya terminé].",
- "micEmpty": "Aún no he oído nada. Pulsa otra vez el botón grande del micrófono y habla."
+ "micEmpty": "Aún no he oído nada. Pulsa otra vez el botón grande del micrófono y habla.",
+ "autoMemberTag": "Miembros · sin número de pedido",
+ "autoMemberHint": "Si inicias sesión, tu consulta se abre al instante con el correo con el que pagaste, ¡sin número de pedido!",
+ "autoOpenBtnLogin": "Iniciar sesión y abrir automáticamente",
+ "autoOpenBtnReady": "Empezar mi consulta",
+ "autoPaidReady": "Tu consulta pagada ({n}) está lista: un toque la abre.",
+ "autoNoOrder": "Todavía no aparece una consulta pagada con este correo. Inicia sesión con el mismo correo con el que pagaste.",
+ "autoNeedLogin": "Inicia sesión y buscaremos tu consulta pagada automáticamente por tu correo.",
+ "guestSummary": "Solo si pagaste como invitado, escribe aquí tu número de pedido.",
+ "guestLoginHint": "Si eres miembro, solo tienes que iniciar sesión: se abre sin número de pedido.",
+ "payOr": "o paga y empieza al instante",
+ "petAutoMsg": "¡Inicia sesión y se abre al instante, sin número de pedido!",
+ "errEmailNoOrder": "No se encontró ninguna consulta pagada con este correo. Comprueba que sea el mismo con el que pagaste.",
+ "errOrderRefunded": "Este pedido fue reembolsado. Con un nuevo pago empiezas al instante.",
+ "errEmailMismatch": "El correo con el que iniciaste sesión no coincide con el del pago. Inicia sesión con el correo de pago.",
+ "errLoginRequired": "Tu sesión expiró. Vuelve a iniciar sesión."
 };

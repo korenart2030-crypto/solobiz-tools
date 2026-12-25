@@ -113,7 +113,7 @@
         if (ammo <= 0) { finish(false); return; }
         // AI shot
         aiBusy = true;
-        setTimeout(function () { aiBusy = false; aiShoot(); }, 260);
+        setTimeout(function () { aiBusy = false; aiShoot(); }, 700);
       }
       function aiShoot() {
         if (over) return;
