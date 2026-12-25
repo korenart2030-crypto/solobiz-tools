@@ -223,7 +223,8 @@ body.dark .calcrow.total .cl,body.dark .calcrow.total .cv{color:#E7A659}
 .botbar #pos{font-family:'Inter','Segoe UI','Helvetica Neue',Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:.76em;min-width:5.6em;text-align:center;font-variant-numeric:tabular-nums}
 .botbar #toc2{border-radius:14px;width:auto;padding:0 .7em;font-size:.76em;font-weight:700;height:2.3em;white-space:nowrap;flex:0 0 auto}
 .botbar #store{white-space:nowrap;flex:0 0 auto}
-@media(max-width:430px){.botbar{gap:.34em;padding:.4em .5em;max-width:calc(100vw - 10px);box-sizing:border-box}.botbar #pos{min-width:4.4em;font-size:.7em}.botbar #toc2{padding:0 .5em;font-size:.7em}.botbar #store{padding:0 .5em;font-size:.7em}.botbar button{font-size:.9em}}
+/* P2-1~3 (2026-12-26): ≤430px 에서 #pos(페이지 번호)를 숨기고 CTA 가 남는 폭에 맞춰 줄어들게 함 — de 19px·fr 96px·es 67px 잘림 해소 */
+@media(max-width:430px){.botbar{gap:.34em;padding:.4em .5em;max-width:calc(100vw - 10px);box-sizing:border-box}.botbar #pos{display:none}.botbar #toc2{padding:0 .5em;font-size:.7em}.botbar #store{padding:0 .5em;font-size:.7em;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.botbar button{font-size:.9em}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:rgba(14,58,54,.95);color:#F7F2E4;
  padding:.5em .9em;border-radius:20px;font-family:'Inter','Segoe UI','Helvetica Neue',Arial,'Liberation Sans','DejaVu Sans',sans-serif;font-size:.78em;opacity:0;transition:opacity .2s;z-index:70;pointer-events:none}
 #toast.show{opacity:1}
@@ -507,7 +508,7 @@ Fait à [lieu], le [date] — Signatures : [ ] et [ ]</pre></div><div class="chk
   <button id="prev" aria-label="Écran précédent">‹</button>
   <span id="pos">1 / 12</span>
   <button id="next" aria-label="Écran suivant">›</button>
-  <a id="store" href="https://korenart.kr/store/p/fr/mariage-pacs-fr.html">🛒 Ouvrir l'édition complète</a>
+  <a id="store" href="https://korenart.kr/store/p/fr/mariage-pacs-fr.html">🛒 Édition complète</a>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 

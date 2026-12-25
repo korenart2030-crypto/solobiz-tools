@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<script>/* r01c SW registration cache-buster: CF edge caches /sw.js 4h; normalize register('.../sw.js') to ?v=20261223u1 */!function(){try{var c=navigator&&navigator.serviceWorker;if(!c||c.register.__swb)return;var r=c.register.bind(c);var w=function(u,o){try{if(/\/sw\.js(\?|$)/.test(String(u)))u=String(u).replace(/(\/sw\.js)(\?.*)?$/,'$1?v=20261225w5');}catch(e){}return r(u,o);};w.__swb=1;try{c.register=w;}catch(e){try{Object.defineProperty(c,'register',{value:w,configurable:true});}catch(e2){}}}catch(e){}}();</script>
+<meta name="google" content="notranslate">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日常生活省錢·折扣·稅費·貸款利息 綜合計算機 — KORENART PRESS</title>
+<meta name="description" content="原價·折扣率·點數實付價，年利率與本息平均攤還貸款利息，目標金額與每月定期定額複利，簡單稅後·手續費，以及賣家與創作者的平台手續費計算，一頁全算。免費離線工具，免安裝免註冊，手機和電腦都能開啟。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://korenart.kr/store/free/fee-calculator/tw/">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/free/fee-calculator/">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/store/free/fee-calculator/en/">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/store/free/fee-calculator/jp/">
+<link rel="alternate" hreflang="zh-Hans" href="https://korenart.kr/store/free/fee-calculator/cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/free/fee-calculator/tw/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日常生活省錢·折扣·稅費·貸款利息 綜合計算機 — KORENART PRESS">
+<meta property="og:description" content="原價·折扣率·點數實付價，年利率與本息平均攤還貸款利息，目標金額與每月定期定額複利，簡單稅後·手續費，以及賣家與創作者的平台手續費計算，一頁全算。免費離線工具，免安裝免註冊，手機和電腦都能開啟。">
+<meta property="og:url" content="https://korenart.kr/store/free/fee-calculator/tw/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "日常生活省錢·折扣·稅費·貸款利息 綜合計算機", "url": "https://korenart.kr/store/free/fee-calculator/tw/", "description": "原價·折扣率·點數實付價，年利率與本息平均攤還貸款利息，目標金額與每月定期定額複利，簡單稅後·手續費，以及賣家和創作者的平台手續費計算，一頁全算。免費離線工具，免安裝免註冊，手機和電腦都能開啟。", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (HTML, offline)", "inLanguage": "zh-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "publisher": {"@type": "Organization", "name": "KORENART PRESS", "url": "https://korenart.kr/"}}</script>
+<style>
+:root{
+ --ink:#14170F;--ink2:#33372C;--muted:#6F7367;--paper:#FAF7EE;--paper2:#F2EDDE;--card:#FFFDF7;
+ --line:#E3DBC6;--green:#10368B;--green2:#1B7A66;--soft:#E7EFEA;--gold:#A97A16;--goldsoft:#F1D9A2;
+ --bad:#A6301F;--badsoft:#F7E3DE;--radius:16px;--shadow:0 1px 2px rgba(20,23,15,.05),0 10px 30px rgba(20,23,15,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(18,87,74,.25)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFDF7 0%,#FAF7EE 100%)}
+.badge{display:inline-block;background:var(--soft);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px}
+.lede{color:var(--ink2);max-width:72ch;margin:0 0 16px;font-size:15.5px}
+/* P1-1 (2026-12-26): kp-classic-theme.css 가 html body > header.hero 배경을 #10368B !important 로 바꾸면서 .lede·.toolbar label 의 var(--ink2) #33372C 가 그대로 남아 대비 1.12:1 → #EAF0FF (9.57:1, WCAG AA) */
+header.hero .lede,header.hero .toolbar label{color:#EAF0FF !important}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 18px;padding:0}
+.chips li{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar label{font-size:13px;font-weight:700;color:var(--ink2)}
+select,input[type=number],input[type=text]{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+select{width:auto;min-width:140px;max-width:100%}
+button{font:inherit;font-weight:700;font-size:13.5px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:8px 13px;cursor:pointer}
+button:hover{border-color:var(--green);color:var(--green)}
+button.primary{background:var(--green);color:#F7F4E9;border-color:var(--green)}
+button.primary:hover{background:var(--green2);color:#fff}
+main{padding:22px 0 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0}
+.tab{font:inherit;font-weight:800;font-size:14px;line-height:1.3;border:1px solid var(--line);background:var(--paper2);color:var(--ink2);border-radius:999px;padding:10px 15px;cursor:pointer;text-align:left;white-space:normal;max-width:100%}
+.tab:hover{border-color:var(--green);color:var(--green)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#F7F4E9}
+.tab--seller{border-color:#D9C38C;background:#FBF3DF;color:#5F4A12}
+.tab--seller[aria-selected="true"]{background:#A97A16;border-color:#A97A16;color:#fff}
+.panel[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px}
+.card h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.card h3.subhead{font-size:15px;margin:18px 0 2px}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.fxbox{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fxbox summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
+.fxbox p{font-size:12.5px;color:var(--muted);margin:8px 0}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-top:18px}
+.kpi{background:var(--paper2);border-radius:12px;padding:13px 14px;min-width:0}
+.kpi small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.kpi b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi.hot{background:var(--green);color:#F7F4E9}
+.kpi.hot small{color:rgba(247,244,233,.75)}
+.hook{margin:16px 0 0;padding:12px 14px;background:var(--soft);border-left:4px solid var(--green);border-radius:0 10px 10px 0;font-size:14.5px;color:#0E4438}
+.hook b{font-variant-numeric:tabular-nums}
+.hook.vary{background:var(--badsoft);border-left-color:var(--bad);color:#5C1B11}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tw table{min-width:430px}
+.tw--wide table{min-width:600px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);font-weight:800}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--paper2)}
+tr.sel{background:var(--soft)!important}
+tr.sel td{font-weight:700}
+tr.best td{color:var(--green)}
+tr.best td:first-child::after{content:" ★";color:var(--gold)}
+td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.outs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));margin-top:16px}
+.out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0}
+.out small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.out b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.out.accent{background:var(--green);border-color:var(--green);color:#F7F4E9}
+.out.accent small{color:rgba(247,244,233,.78)}
+.alt{margin-top:14px;font-size:14px;background:var(--soft);border-radius:10px;padding:11px 14px;color:#0E4438}
+.subcard{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.subcard h3{font-size:16px;margin:0 0 8px}
+.checklist{margin:8px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink2)}
+.checklist li{margin-bottom:7px}
+.cross{background:var(--paper2)}
+.cross ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.cross li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.cross li a{border:0}
+footer{padding:22px 0 44px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:6px 0}
+.src{font-size:12px;line-height:1.55;color:var(--muted);margin:14px 0 0}
+.warn{color:var(--bad);font-weight:700}
+.cap{font-size:12.5px;color:var(--muted)}
+.bonus-sheet td input{border:0;border-bottom:1px dotted #C9C0A6;width:100%;font:inherit;font-size:13.4px;background:transparent;padding:2px 0}
+.bonus-sheet .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.bonus-sheet ol{margin:0;padding-left:18px;font-size:14px}
+.bonus-sheet li{margin-bottom:6px}
+@media (max-width:560px){
+ h1{font-size:26px}.card{padding:16px}.kpi b,.out b{font-size:18px}
+ .tab{font-size:13px;padding:9px 12px}
+ th,td{padding:7px 6px;font-size:13px}
+}
+@media print{
+ body{background:#fff;font-size:11pt}
+ .hero{background:#fff;border:0;padding:0 0 8pt}
+ .toolbar,.noprint,.tabs,button,.cross{display:none!important}
+ .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;padding:10pt;margin-bottom:8pt}
+ h1{font-size:18pt}h2{font-size:12.5pt}
+ .hook{background:#fff;border-left:3px solid #000}
+ .kpi,.out{background:#fff;border:1px solid #ccc}
+ .kpi.hot,.out.accent{background:#eee;color:#000}
+ table{font-size:9.5pt}
+}
+</style>
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=20261223u4">
+<meta name="keywords" content="科倫藝術出版社, KORENART PRESS, GAMEOK, 免費電子書, 免費備考教材, 條漫, 免費網頁遊戲, 免費命理, 免費運勢, 免費閱讀, 塔羅, 不動產經紀人, 多益, 臺灣, 麻將, 象棋, 圍棋, 五子棋, 數獨, 命理, 運勢, 備考, korenart.kr">
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/master-frame.css?v=20261224v4">
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261225w5">
+  <link rel="stylesheet" href="/assets/css/kp-clean-white-skin.css?v=20261225w5" data-kp-white-skin="1">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="badge">免費釋出 · 離線計算機</span>
+  <h1>日常生活省錢·折扣·稅費·貸款利息 綜合計算機</h1>
+  <p class="lede">折扣價到底是不是真的便宜？貸款要多付多少利息？每月存一點最後能變成多少？只要輸入幾個數字，答案馬上出來——① 折扣·優惠券·點數實付價 ② 本息平均攤還貸款利息 ③ 目標金額·每月定期定額複利 ④ 簡單稅後·手續費。另有一個分頁保留給賣家與創作者的平台手續費計算。免安裝、免註冊，斷網也能用。</p>
+  <ul class="chips"><li>離線可用</li><li>免安裝免註冊</li><li>手機電腦通用</li><li>A4 列印</li><li>4 個生活計算機 + 賣家工具</li></ul>
+  <div class="toolbar noprint">
+    <label for="cur">顯示幣別</label>
+    <select id="cur"></select>
+    <button id="btnPrint" class="primary" type="button">A4 列印</button>
+    <button id="btnSave" type="button">匯出</button>
+    <button id="btnLoad" type="button">匯入</button>
+    <button id="btnReset" type="button">重置</button>
+  </div>
+</div></header>
+<main class="wrap">
+<nav class="tabs noprint" role="tablist" aria-label="計算機類型">
+  <button type="button" class="tab" role="tab" id="tab-discount" data-tab="discount" aria-controls="panel-discount" aria-selected="true">① 折扣·點數實付價</button>
+  <button type="button" class="tab" role="tab" id="tab-loan" data-tab="loan" aria-controls="panel-loan" aria-selected="false" tabindex="-1">② 貸款利息</button>
+  <button type="button" class="tab" role="tab" id="tab-compound" data-tab="compound" aria-controls="panel-compound" aria-selected="false" tabindex="-1">③ 複利·目標金額</button>
+  <button type="button" class="tab" role="tab" id="tab-aftertax" data-tab="aftertax" aria-controls="panel-aftertax" aria-selected="false" tabindex="-1">④ 稅後·手續費</button>
+  <button type="button" class="tab tab--seller" role="tab" id="tab-seller" data-tab="seller" aria-controls="panel-seller" aria-selected="false" tabindex="-1">賣家/創作者平台手續費計算</button>
+</nav>
+<section class="panel" id="panel-discount" data-panel="discount" role="tabpanel" aria-labelledby="tab-discount">
+  <div class="card">
+    <h2>原價·折扣率·最終價·點數實付價</h2>
+    <p class="hint">輸入原價和折扣率試試。再加上優惠券、運費和點數，就能看到真正花出去的錢。</p>
+    <div class="grid">
+      <label class="field"><span>原價</span><input type="number" id="dPrice" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>折扣率 (%)</span><input type="number" id="dDisc" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>額外優惠券（金額）</span><input type="number" id="dCoupon" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>運費</span><input type="number" id="dShip" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>點數回饋率 (%)</span><input type="number" id="dPoints" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>最終付款價</small><b id="dK1">—</b></div>
+      <div class="kpi"><small>折扣·優惠券省下的錢</small><b id="dK2">—</b></div>
+      <div class="kpi"><small>點數</small><b id="dK3">—</b></div>
+      <div class="kpi"><small>實際花費</small><b id="dK4">—</b></div>
+      <div class="kpi"><small>實際折扣率</small><b id="dK5">—</b></div>
+    </div>
+    <p class="hook" id="dHook"></p>
+    <h3 class="subhead">付款明細</h3>
+    <div class="tw"><table><thead><tr><th>付款明細</th><th></th><th></th></tr></thead><tbody id="dBody"></tbody></table></div>
+    <p class="src">費率核對日期 2026-12-26 · 蝦皮購物 成交手續費 4%（數位商品分類，2026-12-11 新制，一般賣家）＋金流與系統處理費 2.5%（2026-01-01 起）, momo mo店+ 成交手續費 6%（圖書／影音類，非檔期；檔期日 6.5%）＋金流與系統處理費 2%（2027-01-04 起 2.5%）, Payhip 5%/2%/0%, Gumroad 10%＋$0.50＋卡 2.9%＋$0.30, BOOTH 5.6%＋45 日圓, Whop 2.7%＋$0.30, Creem 3.9%＋$0.40, Etsy 6.5%＋3%＋$0.25＋$0.20, itch.io 10%。費率會變動，定價前請到平台官方頁面核對。</p>
+  </div>
+  <div class="card">
+    <h2>馬上能用的例子</h2>
+    <ul class="checklist"><li>7 折再返 5% 點數，扣掉點數看真實折扣是多少</li><li>填入優惠券和運費前後，對比最終付款價</li><li>別只看原價，看實際花費再下單</li></ul>
+  </div>
+</section>
+<section class="panel" id="panel-loan" data-panel="loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
+  <div class="card">
+    <h2>年利率·本息平均攤還貸款利息</h2>
+    <p class="hint">輸入貸款本金、年利率和還款期限，即可算出每月還款額相同的本息平均攤還月供和利息總額。</p>
+    <div class="grid">
+      <label class="field"><span>貸款本金</span><input type="number" id="lP" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>年利率 (%)</span><input type="number" id="lRate" step="0.01" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>還款期限（月）</span><input type="number" id="lMonths" step="1" min="1" max="600" inputmode="numeric"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>每月還款額</small><b id="lK1">—</b></div>
+      <div class="kpi"><small>利息總額</small><b id="lK2">—</b></div>
+      <div class="kpi"><small>還款總額</small><b id="lK3">—</b></div>
+      <div class="kpi"><small>首月利息</small><b id="lK4">—</b></div>
+      <div class="kpi"><small>利息佔比</small><b id="lK5">—</b></div>
+    </div>
+    <p class="hook" id="lHook"></p>
+    <div class="tw"><table><thead><tr><th>年份</th><th>還款</th><th>利息</th><th>本金</th><th>剩餘本金</th></tr></thead><tbody id="lBody"></tbody></table></div>
+    <p class="src">按本息平均攤還（每月本金+利息總額相同）計算。實際貸款會因手續費、保險費、提前還款違約金和利率變動而不同，僅供參考。</p>
+  </div>
+</section>
+<section class="panel" id="panel-compound" data-panel="compound" role="tabpanel" aria-labelledby="tab-compound" hidden>
+  <div class="card">
+    <h2>目標金額·每月定期定額複利</h2>
+    <p class="hint">輸入每月定期定額額和假設年化報酬率，就能算出到期時的總額。反過來輸入目標金額，就能知道每月需要存多少。</p>
+    <div class="grid">
+      <label class="field"><span>每月定期定額額</span><input type="number" id="cMonthly" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>年化報酬率 (%)</span><input type="number" id="cRate" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>定期定額年限</span><input type="number" id="cYears" step="1" min="0" max="60" inputmode="numeric"></label>
+      <label class="field"><span>目標金額</span><input type="number" id="cTarget" step="any" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>定期定額後總額</small><b id="cK1">—</b></div>
+      <div class="kpi"><small>累計本金</small><b id="cK2">—</b></div>
+      <div class="kpi"><small>投資收益</small><b id="cK3">—</b></div>
+      <div class="kpi"><small>達到目標需</small><b id="cK4">—</b></div>
+      <div class="kpi"><small>達成目標所需月定期定額</small><b id="cK5">—</b></div>
+    </div>
+    <p class="hook" id="cHook"></p>
+    <div class="tw"><table><thead><tr><th>年份</th><th>累計投入</th><th>估值</th><th>收益</th></tr></thead><tbody id="cBody"></tbody></table></div>
+    <p class="src">按年化報酬率每月複利滾存的假設值，未計入稅費和通膨。收益並不保證。</p>
+  </div>
+</section>
+<section class="panel" id="panel-aftertax" data-panel="aftertax" role="tabpanel" aria-labelledby="tab-aftertax" hidden>
+  <div class="card">
+    <h2>簡單稅後·手續費</h2>
+    <p class="hint">輸入稅前金額、稅率和手續費率，就能看到實際到手多少。輸入想拿到的稅後金額，還能反算需要多少稅前金額。</p>
+    <div class="grid">
+      <label class="field"><span>稅前金額</span><input type="number" id="aGross" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>稅率 (%)</span><input type="number" id="aTax" step="0.001" min="0" max="100" inputmode="decimal"></label>
+      <label class="field"><span>手續費率 (%)</span><input type="number" id="aFee" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi hot"><small>稅後到手</small><b id="aK1">—</b></div>
+      <div class="kpi"><small>稅費</small><b id="aK2">—</b></div>
+      <div class="kpi"><small>手續費</small><b id="aK3">—</b></div>
+      <div class="kpi"><small>扣除合計</small><b id="aK4">—</b></div>
+      <div class="kpi"><small>實際扣除率</small><b id="aK5">—</b></div>
+    </div>
+    <p class="hook" id="aHook"></p>
+    <h3 class="subhead">計算明細</h3>
+    <div class="tw"><table><thead><tr><th>計算明細</th><th></th><th></th></tr></thead><tbody id="aBody"></tbody></table></div>
+    <div class="subcard">
+      <h3>反算——有想拿到的稅後金額時</h3>
+      <div class="grid">
+        <label class="field"><span>想拿到的稅後金額</span><input type="number" id="aWant" step="any" min="0" inputmode="decimal"></label>
+        <div class="out accent"><small>所需稅前金額</small><b id="aNeed">—</b></div>
+      </div>
+      <p class="hint" id="aNeedNote" style="margin:10px 0 0">以稅後金額為基準倒推所需稅前金額。</p>
+    </div>
+    <p class="src">單獨另算的稅（例如 10% 營業稅）請加進稅率裡。實際稅額因收入、扣除項和居住地而異，僅供參考。</p>
+  </div>
+</section>
+<section class="panel" id="panel-seller" data-panel="seller" role="tabpanel" aria-labelledby="tab-seller" hidden>
+  <p class="hint" style="margin:0 0 12px">這一欄是給賣家和創作者用的。普通買家、讀者只用 ①～④ 分頁就夠了。12 個平台預設、費率修改、按目標淨利反算、平台對比和月目標計算都完整保留。</p>
+  <div class="card">
+    <h2>① 現在的價格，實際留下多少</h2>
+    <p class="hint">填入售價和月銷量，手續費會按所選平台的費率自動計算。</p>
+    <div class="grid">
+      <label class="field"><span>售價</span><input type="number" id="sPrice" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>月銷量</span><input type="number" id="sMonthly" step="1" min="0" inputmode="numeric"></label>
+      <label class="field"><span>銷售平台</span><select id="pf"></select></label>
+      <label class="field"><span>稅金準備 (%)</span><input type="number" id="sTax" step="0.1" min="0" inputmode="decimal"></label>
+    </div>
+    <p class="hint" id="presetNote" style="margin:10px 0 0"></p>
+    <details class="fxbox noprint" id="manual">
+      <summary>自訂費率（平台費與固定費）</summary>
+      <div class="grid" style="margin-top:10px">
+        <label class="field"><span>平台手續費 (%)</span><input type="number" id="mpf" step="0.1"></label>
+        <label class="field"><span>平台手續費 — 固定</span><input type="number" id="mpfFix" step="0.01"></label>
+        <label class="field"><span>金流手續費 (%)</span><input type="number" id="mproc" step="0.1"></label>
+        <label class="field"><span>金流手續費 — 固定</span><input type="number" id="mprocFix" step="0.01"></label>
+        <label class="field"><span>手續費的營業稅 (%)</span><input type="number" id="mvat" step="0.1"></label>
+      </div>
+    </details>
+    <details class="fxbox noprint">
+      <summary>匯率（固定手續費換算）</summary>
+      <p>僅在把美元、日圓固定手續費換算為顯示幣別時使用。</p>
+      <div class="grid">
+        <label class="field"><span>1 USD = ? TWD</span><input type="number" id="fxUSD" step="1"></label>
+        <label class="field"><span>100 JPY = ? TWD</span><input type="number" id="fxJPY" step="1"></label>
+        <label class="field"><span>1 CNY = ? TWD</span><input type="number" id="fxCNY" step="1"></label>
+      </div>
+    </details>
+    <div class="kpis">
+      <div class="kpi hot"><small>每單實收</small><b id="sK1">—</b></div>
+      <div class="kpi"><small>每單手續費</small><b id="sK2">—</b></div>
+      <div class="kpi"><small>實際費率</small><b id="sK3">—</b></div>
+      <div class="kpi"><small>月實收</small><b id="sK4">—</b></div>
+      <div class="kpi"><small>年手續費</small><b id="sK5">—</b></div>
+    </div>
+    <p class="hook" id="sHook"></p>
+    <h3 class="subhead">手續費明細</h3>
+    <div class="tw"><table><thead><tr><th>手續費明細</th><th></th><th></th></tr></thead><tbody id="sBdBody"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>② 從目標淨利反算售價</h2>
+    <p class="hint">先確定想留下的金額，再加上手續費就是標價。</p>
+    <div class="grid">
+      <label class="field"><span>每單目標淨利</span><input type="number" id="sTarget" step="any" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="outs">
+      <div class="out"><small>所需售價（精確）</small><b id="sP1">—</b></div>
+      <div class="out accent"><small>建議標價</small><b id="sP2">—</b></div>
+      <div class="out"><small>與現價之差</small><b id="sP3">—</b></div>
+      <div class="out"><small>該價格的實收</small><b id="sP4">—</b></div>
+    </div>
+    <p class="alt"><b>不想漲價的話</b> — <span id="sAltLine"></span></p>
+  </div>
+
+  <div class="card">
+    <h2>③ 同一價格，各平台實收</h2>
+    <p class="hint">點選某一行即可切換計算。固定手續費按下方匯率換算。</p>
+    <div class="tw tw--wide">
+      <table><thead><tr><th>平台</th><th>實際費率</th><th>每單手續費</th><th>每單實收</th><th>月實收</th></tr></thead>
+      <tbody id="sCmpBody"></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>④ 月目標利潤所需的價格</h2>
+    <p class="hint">先定目標，再反算每單必須留下多少。</p>
+    <div class="grid">
+      <label class="field"><span>月目標利潤</span><input type="number" id="sGoal" step="any" min="0" inputmode="decimal"></label>
+      <label class="field"><span>月銷量</span><input type="number" id="sCount" step="1" min="1" inputmode="numeric"></label>
+    </div>
+    <div class="outs">
+      <div class="out"><small>每單所需淨利</small><b id="sM1">—</b></div>
+      <div class="out"><small>所需售價</small><b id="sM2">—</b></div>
+      <div class="out accent"><small>建議標價</small><b id="sM3">—</b></div>
+      <div class="out"><small>按現價的月利潤</small><b id="sM4">—</b></div>
+      <div class="out"><small>距目標差額</small><b id="sM5" class="warn">—</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⑤ 漲價之後多留多少</h2>
+    <p class="hint">不要一次跳漲，按 5% 一步步來。同樣銷量下月利潤如何變化，當場可見。</p>
+    <div class="tw"><table><thead><tr><th>價格變化</th><th>售價</th><th>每單實收</th><th>月利潤</th><th>距目標</th></tr></thead>
+    <tbody id="sMarginBody"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>⑥ 列印出來貼在眼前</h2>
+    <div class="tw"><table><thead><tr><th>定價結論</th><th></th></tr></thead><tbody id="sSumBody"></tbody></table></div>
+    <h3 class="subhead">這張表幫你避開的 5 個錯誤</h3>
+    <ul class="checklist"><li>低單價商品別忘了固定手續費：Gumroad 每筆 US$0.50、Etsy 每筆 US$0.25，單價越低實際費率越高，建議打包出售。</li><li>同一價格在不同平台入帳不同。搬移商品之前先用這張表算一遍。</li><li>先定目標淨利再反算價格，用優惠券也不會吃掉毛利。</li><li>確認平台是否按含稅價計費。蝦皮購物與 momo 另外收取金流與系統處理費（2.5%／2%）。</li><li>價格不要一次跳漲，每累積到一則新評價就上調 3%，每次都回到這裡複算。</li></ul>
+  </div>
+
+  <div class="card cross noprint">
+    <h2>下一步 — 把這些數字用到真實商品上</h2>
+    <ul>
+      <li><a href="https://korenart.kr/store/zh/#passes" rel="noopener">通行證·訂閱說明 — 信用卡（Payhip）</a></li>
+      <li><a href="https://korenart.kr/store/zh/" rel="noopener">瀏覽全部商店</a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform" rel="noopener">領取免費獎勵計算機·表格</a></li>
+      <li><a href="https://korenart.kr/store/samples/" rel="noopener">15 秒試聽</a></li>
+    </ul>
+    <p class="hint" style="margin:12px 0 0">新的免費工具和獎勵表會透過電子郵件寄送，不寄垃圾郵件。</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p class="src">費率核對日期 2026-12-17 · Littly 5%＋PG 2.9%＋營業稅, Kmong 16.4%＋3.3%＋營業稅, Payhip 5%/2%/0%, Gumroad 10%＋$0.50＋卡 2.9%＋$0.30, BOOTH 5.6%＋45 日圓, Whop 2.7%＋$0.30, Creem 3.9%＋$0.40, Etsy 6.5%＋3%＋$0.25＋$0.20, itch.io 10%。費率會變動，定價前請到平台官方頁面核對。</p>
+  <p>KORENART PRESS · KORENART · 個人與商業用途免費使用，轉發請註明出處。</p>
+  <p>你輸入的數字不會傳送到伺服器。所有計算和儲存都只發生在目前瀏覽器裡。</p>
+  <p><a href="https://korenart.kr/store/zh/free/">全部免費資源</a> · <a href="https://korenart.kr/store/zh/">商店</a></p>
+</div></footer>
+<input type="file" id="fileIn" accept="application/json" hidden>
+<script>window.__L={"code": "zh-tw", "htmlLang": "zh-TW", "out": "store/free/fee-calculator/tw/index.html", "canonical": "https://korenart.kr/store/free/fee-calculator/tw/", "title": "日常生活省錢·折扣·稅費·貸款利息 綜合計算機 — KORENART PRESS", "desc": "原價·折扣率·點數實付價，年利率與本息平均攤還貸款利息，目標金額與每月定期定額複利，簡單稅後·手續費，以及賣家與創作者的平台手續費計算，一頁全算。免費離線工具，免安裝免註冊，手機和電腦都能開啟。", "badge": "免費發布 · 離線計算機", "h1": "日常生活省錢·折扣·稅費·貸款利息 綜合計算機", "lede": "折扣價到底是不是真的便宜？貸款要多付多少利息？每月存一點最後能變成多少？只要輸入幾個數字，答案馬上出來——① 折扣·優惠券·點數實付價 ② 本息平均攤還貸款利息 ③ 目標金額·每月定期定額複利 ④ 簡單稅後·手續費。另有一個分頁保留給賣家與創作者的平台手續費計算。免安裝、免註冊，斷網也能用。", "chips": ["離線可用", "免安裝免註冊", "手機電腦通用", "A4 列印", "4 個生活計算機 + 賣家工具"], "currency": "顯示幣別", "print": "A4 列印", "save": "匯出", "load": "匯入", "reset": "重置", "tabsAria": "計算機類型", "tabDiscount": "① 折扣·點數實付價", "tabLoan": "② 貸款利息", "tabCompound": "③ 複利·目標金額", "tabAftertax": "④ 稅後·手續費", "tabSeller": "賣家/創作者平台手續費計算", "dTitle": "原價·折扣率·最終價·點數實付價", "dHint": "輸入原價和折扣率試試。再加上優惠券、運費和點數，就能看到真正花出去的錢。", "dPrice": "原價", "dDisc": "折扣率 (%)", "dCoupon": "額外優惠券（金額）", "dShip": "運費", "dPoints": "點數回饋率 (%)", "dK1": "最終付款價", "dK2": "折扣·優惠券省下的錢", "dK3": "點數", "dK4": "實際花費", "dK5": "實際折扣率", "dHook": "原價 {price} → 最終付款 {final}，扣掉 {points} 點數後實際花費 {eff}（省 {pct}）。", "dBreak": "付款明細", "rD1": "原價", "rD2": "折扣", "rD3": "額外優惠券", "rD4": "運費", "rD5": "最終付款價", "rD6": "點數（−）", "rD7": "實際花費", "dNote": "點數按不含運費的貨款計算。信用卡帳單現金回饋、零利率分期之類的優惠可以填進優惠券金額裡。", "tipsTitle": "馬上能用的例子", "dTips": ["7 折再返 5% 點數，扣掉點數看真實折扣是多少", "填入優惠券和運費前後，對比最終付款價", "別只看原價，看實際花費再下單"], "lTitle": "年利率·本息平均攤還貸款利息", "lHint": "輸入貸款本金、年利率和還款期限，即可算出每月還款額相同的本息平均攤還月供和利息總額。", "lP": "貸款本金", "lRate": "年利率 (%)", "lMonths": "還款期限（月）", "lK1": "每月還款額", "lK2": "利息總額", "lK3": "還款總額", "lK4": "首月利息", "lK5": "利息佔比", "lHook": "本金 {p}，年利率 {rate}，分 {m} 個月還清：每月 {pay}，利息總額 {interest}。", "lTableHead": ["年份", "還款", "利息", "本金", "剩餘本金"], "lYearFmt": "第 {y} 年", "lNote": "按本息平均攤還（每月還款金額相同）計算。實際貸款會因手續費、保險費、提前還款違約金和利率變動而不同，僅供參考。", "cTitle": "目標金額·每月定期定額複利", "cHint": "輸入每月定期定額額和假設年化報酬率，就能算出到期時的總額。反過來輸入目標金額，就能知道每月需要存多少。", "cMonthly": "每月定期定額額", "cRate": "年化報酬率 (%)", "cYears": "定期定額年限", "cTarget": "目標金額", "cK1": "定期定額後總額", "cK2": "累計本金", "cK3": "投資收益", "cK4": "達到目標需", "cK5": "達成目標所需月定期定額", "cHook": "每月定期定額 {m}，堅持 {y} 年，按年化 {rate} 假設可得 {fv}——比本金 {principal} 多出 {gain}。", "cTableHead": ["年份", "累計投入", "估值", "收益"], "cYearsMonths": "{y} 年 {m} 個月", "cNote": "按年化報酬率每月複利滾存的假設值，未計入稅費和通膨。收益並不保證。", "aTitle": "簡單稅後·手續費", "aHint": "輸入稅前金額、稅率和手續費率，就能看到實際到手多少。輸入想拿到的稅後金額，還能反算需要多少稅前金額。", "aGross": "稅前金額", "aTax": "稅率 (%)", "aFee": "手續費率 (%)", "aWant": "想拿到的稅後金額", "aK1": "稅後到手", "aK2": "稅費", "aK3": "手續費", "aK4": "扣除合計", "aK5": "實際扣除率", "aNeed": "所需稅前金額", "aHook": "稅前 {g}，扣掉稅率 {t} 和手續費率 {f} 後剩下 {net}。", "aBreak": "計算明細", "aR1": "稅前金額", "aR2": "稅費（−）", "aR3": "手續費（−）", "aR4": "稅後到手", "aWantTitle": "反算——有想拿到的稅後金額時", "aNeedNote": "以稅後金額為基準倒推所需稅前金額。", "aDenomError": "稅率加手續費率達到 100% 及以上，無法計算。", "aNote": "單獨另算的稅（例如 5% 營業稅）請加進稅率裡。實際稅額因收入、扣除項和居住地而異，僅供參考。", "sIntro": "這一欄是給賣家和創作者用的。一般買家、讀者只用 ①～④ 分頁就夠了。12 個平台預設、費率修改、按目標淨利反算、平台比較和月目標計算都完整保留。", "s1": "① 現在的價格，實際留下多少", "s1h": "填入售價和月銷量，手續費會按所選平台的費率自動計算。", "price": "售價", "monthly": "月銷量", "platform": "銷售平台", "taxPct": "稅金準備 (%)", "sK1": "每單實收", "sK2": "每單手續費", "sK3": "實際費率", "sK4": "月實收", "sK5": "年手續費", "sHook": "按此設定，一年手續費要 <b>{annual}</b>；每月 {n} 單時，每單到手 <b>{net}</b>。", "bd": "手續費明細", "r1": "標價", "r2": "平台手續費", "r3": "金流手續費", "r4": "手續費的營業稅", "r5": "稅金準備", "r6": "合計", "r7": "實收", "s2": "② 從目標淨利反算售價", "s2h": "先確定想留下的金額，再加上手續費就是標價。", "tn": "每單目標淨利", "sP1": "所需售價（精確）", "sP2": "建議標價", "sP3": "與現價之差", "sP4": "該價格的實收", "alt": "不想漲價的話", "altLine": "從 {cur} 換到 <b>{best}</b>，每單可多留 <b>{gain}</b>。", "altNone": "目前平台已是最優。", "s3": "③ 同一價格，各平台實收", "s3h": "點選某一行即可切換計算。固定手續費按下方匯率換算。", "c1": "平台", "c2": "實際費率", "c3": "每單手續費", "c4": "每單實收", "c5": "月實收", "s4": "④ 月目標利潤所需的價格", "s4h": "先定目標，再反算每單必須留下多少。", "mg": "月目標利潤", "cnt": "月銷量", "sM1": "每單所需淨利", "sM2": "所需售價", "sM3": "建議標價", "sM4": "按現價的月利潤", "sM5": "距目標差額", "s5": "⑤ 漲價之後多留多少", "s5h": "不要一次跳漲，按 5% 一步步來。同樣銷量下月利潤如何變化，當場可見。", "u1": "價格變化", "u2": "售價", "u3": "每單實收", "u4": "月利潤", "u5": "距目標", "uNow": "目前", "s6": "⑥ 列印出來貼在眼前", "printHead": "定價結論", "chkTitle": "這張表幫你避開的 5 個錯誤", "chk": ["低單價商品別忘了固定手續費：Gumroad 每筆 US$0.50、Etsy 每筆 US$0.25，單價越低實際費率越高，建議打包出售。", "同一價格在不同平台入帳不同。搬移商品之前先用這張表算一遍。", "先定目標淨利再反算價格，用優惠券也不會吃掉毛利。", "確認平台是否按含稅價計費。蝦皮購物與 momo 另外收取金流與系統處理費（2.5%／2%）。", "價格不要一次跳漲，每累積到一則新評價就上調 3%，每次都回到這裡複算。"], "manualTitle": "自訂費率（平台費與固定費）", "fixed": "固定", "fxTitle": "匯率（固定手續費換算）", "fxNote": "僅在把美元、日圓固定手續費換算為顯示幣別時使用。", "customName": "自訂費率", "customNote": "按你輸入的費率計算。", "cross": "下一步 — 把這些數字用到真實商品上", "cb": "三款全能組合包（₩9,900–₩14,900）", "cbUrl": "https://korenart.kr/store/zh/#bundles", "cs": "瀏覽全部商店", "csUrl": "https://korenart.kr/store/zh/", "cbonus": "領取免費獎勵計算機·表格", "cbonusUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeRO90LrFmnY9SZw2_wvRIcvYo2Mt2qN4J6lfN_PtVDDE9IRg/viewform", "csam": "15 秒試聽", "csamUrl": "https://korenart.kr/store/samples/", "bonusNote": "新的免費工具和獎勵表會透過電子郵件寄送，不寄垃圾郵件。", "src": "費率核對日期 2026-12-26 · 蝦皮購物 成交手續費 4%（數位商品分類，2026-12-11 新制，一般賣家）＋金流與系統處理費 2.5%（2026-01-01 起）, momo mo店+ 成交手續費 6%（圖書／影音類，非檔期；檔期日 6.5%）＋金流與系統處理費 2%（2027-01-04 起 2.5%）, Payhip 5%/2%/0%, Gumroad 10%＋$0.50＋卡 2.9%＋$0.30, BOOTH 5.6%＋45 日圓, Whop 2.7%＋$0.30, Creem 3.9%＋$0.40, Etsy 6.5%＋3%＋$0.25＋$0.20, itch.io 10%。費率會變動，定價前請到平台官方頁面核對。", "lic": "KORENART PRESS · KORENART · 個人與商業用途免費使用，轉發請註明出處。", "cap": "免費版 · 歡迎自由分享", "footerNote": "你輸入的數字不會傳送到伺服器。所有計算與儲存都只發生在目前的瀏覽器裡。", "footerLinks": [["全部免費資源", "https://korenart.kr/store/zh/free/"], ["商店", "https://korenart.kr/store/zh/"]], "jsonld_name": "日常生活省錢·折扣·稅費·貸款利息 綜合計算機", "CURDEF": "CNY", "DEF": {"dPrice": 699, "dDisc": 30, "dCoupon": 0, "dShip": 0, "dPoints": 5, "lP": 200000, "lRate": 3.5, "lMonths": 60, "cMonthly": 2000, "cRate": 3, "cYears": 10, "cTarget": 1000000, "aGross": 10000, "aTax": 10, "aFee": 0, "aWant": 10000, "sPrice": 99, "sMonthly": 120, "sTax": 0, "sTarget": 70, "sGoal": 60000, "sCount": 120}};window.__P=[{"key": "shopee_tw", "cur": "TWD", "pf": 4.0, "pfFix": 0, "proc": 2.5, "procFix": 0, "list": 0, "vat": 0, "name": "蝦皮購物（數位商品）", "note": "成交手續費 4%（數位商品分類，2026-12-11 新制，一般賣家；促銷檔期另加 4%）＋金流與系統處理費 2.5%（2026-01-01 起）。"}, {"key": "momo", "cur": "TWD", "pf": 6.0, "pfFix": 0, "proc": 2.0, "procFix": 0, "list": 0, "vat": 0, "name": "momo mo店+（圖書／影音）", "note": "成交手續費 6%（圖書／影音類，非檔期；檔期日 6.5%）＋金流與系統處理費 2%（2027-01-04 起 2.5%）。"}, {"key": "payhip_free", "cur": "USD", "pf": 5, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Payhip 免費版", "note": "Payhip 5%＋Stripe/PayPal 2.9%＋$0.30。"}, {"key": "payhip_plus", "cur": "USD", "pf": 2, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Payhip Plus", "note": "月費 $29＋2%＋付款 2.9%＋$0.30。"}, {"key": "gumroad", "cur": "USD", "pf": 10, "pfFix": 0.5, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Gumroad 標準", "note": "10%＋$0.50＋信用卡 2.9%＋$0.30＝12.9%＋$0.80。"}, {"key": "gumroad_discover", "cur": "USD", "pf": 30, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "Gumroad 發現頁", "note": "市集成交一律 30%（含付款手續費）。"}, {"key": "booth", "cur": "JPY", "pf": 5.6, "pfFix": 45, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "BOOTH", "note": "下載商品 5.6%＋45 日圓（無條件進位）。免費上架不收費。"}, {"key": "etsy", "cur": "USD", "pf": 6.5, "pfFix": 0, "proc": 3, "procFix": 0.25, "list": 0.2, "vat": 0, "name": "Etsy 數位商品", "note": "上架 $0.20＋6.5%＋付款 3%＋$0.25。"}, {"key": "whop", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.7, "procFix": 0.3, "list": 0, "vat": 0, "name": "Whop", "note": "自 2026 年 8 月起無平台費＋信用卡 2.7%＋$0.30。"}, {"key": "creem", "cur": "USD", "pf": 3.9, "pfFix": 0.4, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "Creem", "note": "3.9%＋$0.40（代繳稅務）。"}, {"key": "itchio", "cur": "USD", "pf": 10, "pfFix": 0, "proc": 0, "procFix": 0, "list": 0, "vat": 0, "name": "itch.io", "note": "預設分潤 10%（賣家可自行調整）。"}, {"key": "stripe", "cur": "USD", "pf": 0, "pfFix": 0, "proc": 2.9, "procFix": 0.3, "list": 0, "vat": 0, "name": "Stripe 直連", "note": "無平台費，僅信用卡付款 2.9%＋$0.30。"}];window.__CURDEF="TWD";window.__DEF={"dPrice": 899, "dDisc": 30, "dCoupon": 0, "dShip": 0, "dPoints": 5, "lP": 1000000, "lRate": 2.5, "lMonths": 240, "cMonthly": 5000, "cRate": 4, "cYears": 10, "cTarget": 1000000, "aGross": 50000, "aTax": 5, "aFee": 0, "aWant": 50000, "sPrice": 199, "sMonthly": 120, "sTax": 0, "sTarget": 150, "sGoal": 60000, "sCount": 120};</script>
+<script>
+(function(){
+'use strict';
+var L=window.__L, P=window.__P, CURDEF=window.__CURDEF, DEF=window.__DEF;
+var LOC={TWD:'zh-TW',USD:'en-US',JPY:'ja-JP',CNY:'zh-CN'};
+var SYM={TWD:'NT$',USD:'$',JPY:'\u00A5',CNY:'\u00A5'};
+var RATES={TWD:1,USD:31.5,JPY:0.205,CNY:4.35};
+var KEY='sbt-money-calc-v2-'+L.code;
+var TABS=['discount','loan','compound','aftertax','seller'];
+var MONEY_FIELDS=['dPrice','dCoupon','dShip','lP','cMonthly','cTarget','aGross','aWant','sPrice','sTarget','sGoal'];
+var NUM_FIELDS=['dPrice','dDisc','dCoupon','dShip','dPoints','lP','lRate','lMonths',
+  'cMonthly','cRate','cYears','cTarget','aGross','aTax','aFee','aWant',
+  'sPrice','sMonthly','sTax','sTarget','sGoal','sCount'];
+var MAN_FIELDS=['mpf','mpfFix','mproc','mprocFix','mvat'];
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function $(id){return document.getElementById(id);}
+function num(id){var el=$(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function setv(id,v){var el=$(id);if(el)el.value=v;}
+function clamp(v,a,b){v=+v;if(!isFinite(v))return a;return Math.max(a,Math.min(b,v));}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function pct(v,d){if(v===null||v===undefined||!isFinite(v))return '\u2014';return (+v).toFixed(d===undefined?1:d)+'%';}
+function rateStr(v){return (+v).toFixed(2).replace(/\.?0+$/,'');}
+function money(v,c){
+  if(v===null||v===undefined||!isFinite(v))return '\u2014';
+  c=c||state.cur;
+  var dec=(c==='USD')?2:0;
+  try{return new Intl.NumberFormat(LOC[c]||'en-US',{style:'currency',currency:c,minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);}
+  catch(e){return (SYM[c]||'')+v.toFixed(dec);}
+}
+function fill(t,o){return String(t).replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m;});}
+function fx(v,from,to){if(!from||!to||from===to)return v;return v*RATES[from]/RATES[to];}
+function preset(key){for(var i=0;i<P.length;i++){if(P[i].key===key)return P[i];}return P[0];}
+function SBnum(v){return (Math.round(v*100)/100).toLocaleString();}
+function rnd(v,c){if(!isFinite(v))return 0;return c==='USD'?Math.round(v*100)/100:Math.round(v);}
+
+var state=clone(DEF);
+state.cur=CURDEF; state.tab='discount'; state.platform=P[0].key;
+state.m={pf:P[0].pf,pfFix:0,proc:P[0].proc,procFix:0,vat:P[0].vat};
+
+/* ---------------- discount ---------------- */
+function renderDiscount(){
+  var price=Math.max(0,num('dPrice')), disc=clamp(num('dDisc'),0,100), coupon=Math.max(0,num('dCoupon')),
+      ship=Math.max(0,num('dShip')), ptsR=clamp(num('dPoints'),0,100);
+  var discAmt=price*disc/100;
+  var sub=Math.max(0,price-discAmt-coupon);
+  var finalP=sub+ship;
+  var pts=sub*ptsR/100;
+  var eff=finalP-pts;
+  var saved=price-eff;
+  var effRate=price>0?saved/price*100:0;
+  $('dK1').textContent=money(finalP);
+  $('dK2').textContent=money(discAmt+coupon);
+  $('dK3').textContent=money(pts);
+  $('dK4').textContent=money(eff);
+  $('dK5').textContent=pct(effRate);
+  $('dHook').innerHTML=fill(L.dHook,{price:money(price),final:money(finalP),points:money(pts),eff:money(eff),pct:pct(effRate)});
+  var rows=[
+    [L.rD1,money(price),''],
+    [L.rD2,'\u2212'+money(discAmt),pct(disc)],
+    [L.rD3,'\u2212'+money(coupon),''],
+    [L.rD4,'+'+money(ship),''],
+    [L.rD5,money(finalP),''],
+    [L.rD6,'\u2212'+money(pts),pct(ptsR)],
+    [L.rD7,money(eff),pct(price>0?eff/price*100:0)]
+  ];
+  $('dBody').innerHTML=rows.map(function(r,i){
+    var st=(i===4||i===6)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+st+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+}
+
+/* ---------------- loan ---------------- */
+function renderLoan(){
+  var P0=Math.max(0,num('lP')), rate=Math.max(0,num('lRate')), n=clamp(Math.round(num('lMonths')),1,600);
+  var r=rate/100/12;
+  var pow=Math.pow(1+r,n);
+  var pay=r>0?(P0*r*pow)/(pow-1):P0/n;
+  var total=pay*n, interest=total-P0;
+  $('lK1').textContent=money(pay);
+  $('lK2').textContent=money(interest);
+  $('lK3').textContent=money(total);
+  $('lK4').textContent=money(P0*r);
+  $('lK5').textContent=pct(total>0?interest/total*100:0);
+  $('lHook').innerHTML=fill(L.lHook,{p:money(P0),rate:rateStr(rate)+'%',m:String(n),pay:money(pay),interest:money(interest)});
+  var bal=P0, rows=[], yPay=0, yInt=0, yPrin=0;
+  for(var m=1;m<=n;m++){
+    var intM=bal*r;
+    var prin=pay-intM; if(prin>bal)prin=bal; if(prin<0)prin=0;
+    bal=Math.max(0,bal-prin);
+    yPay+=pay; yInt+=intM; yPrin+=prin;
+    if(m%12===0||m===n){
+      var y=Math.ceil(m/12);
+      rows.push('<tr><td>'+esc(fill(L.lYearFmt,{y:String(y)}))+'</td><td>'+money(yPay)+'</td><td>'+money(yInt)+'</td><td>'+money(yPrin)+'</td><td>'+money(bal)+'</td></tr>');
+      yPay=0;yInt=0;yPrin=0;
+    }
+  }
+  $('lBody').innerHTML=rows.join('');
+}
+
+/* ---------------- compound ---------------- */
+function fmtDur(months){
+  var y=Math.floor(months/12), m=Math.round(months-y*12);
+  if(m===12){y+=1;m=0;}
+  return fill(L.cYearsMonths,{y:String(y),m:String(m)});
+}
+function renderCompound(){
+  var M=Math.max(0,num('cMonthly')), rate=Math.max(0,num('cRate')), yrs=clamp(num('cYears'),0,60), target=Math.max(0,num('cTarget'));
+  var i=rate/100/12, n=Math.round(yrs*12);
+  var fv=i>0?M*(Math.pow(1+i,n)-1)/i:M*n;
+  var principal=M*n, gain=fv-principal;
+  $('cK1').textContent=money(fv);
+  $('cK2').textContent=money(principal);
+  $('cK3').textContent=money(gain);
+  var months=-1;
+  if(M>0&&target>0){
+    if(i>0){var z=1+target*i/M;if(z>0)months=Math.log(z)/Math.log(1+i);}
+    else{months=target/M;}
+  }
+  $('cK4').textContent=(months>=0&&isFinite(months))?fmtDur(months):'\u2014';
+  var needM=n>0?(i>0?target*i/(Math.pow(1+i,n)-1):target/n):NaN;
+  $('cK5').textContent=isFinite(needM)?money(needM):'\u2014';
+  $('cHook').innerHTML=fill(L.cHook,{m:money(M),y:String(yrs),rate:rateStr(rate)+'%',fv:money(fv),principal:money(principal),gain:money(gain)});
+  var rows=[], yy=Math.max(0,Math.round(yrs));
+  for(var k=1;k<=yy;k++){
+    var nn=k*12;
+    var fvk=i>0?M*(Math.pow(1+i,nn)-1)/i:M*nn;
+    var pk=M*nn;
+    rows.push('<tr><td>'+esc(fill(L.lYearFmt,{y:String(k)}))+'</td><td>'+money(pk)+'</td><td>'+money(fvk)+'</td><td>'+money(fvk-pk)+'</td></tr>');
+  }
+  $('cBody').innerHTML=rows.join('');
+}
+
+/* ---------------- aftertax ---------------- */
+function renderAftertax(){
+  var g=Math.max(0,num('aGross')), t=clamp(num('aTax'),0,100), f=clamp(num('aFee'),0,100);
+  var tax=g*t/100, fee=g*f/100, net=g-tax-fee;
+  $('aK1').textContent=money(net);
+  $('aK2').textContent=money(tax);
+  $('aK3').textContent=money(fee);
+  $('aK4').textContent=money(tax+fee);
+  $('aK5').textContent=pct(t+f);
+  $('aHook').innerHTML=fill(L.aHook,{g:money(g),t:pct(t,1),f:pct(f,1),net:money(net)});
+  var rows=[[L.aR1,money(g),''],[L.aR2,'\u2212'+money(tax),pct(t)],[L.aR3,'\u2212'+money(fee),pct(f)],[L.aR4,money(net),pct(g>0?net/g*100:0)]];
+  $('aBody').innerHTML=rows.map(function(r,i){
+    var st=(i===3)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+st+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+  var want=Math.max(0,num('aWant'));
+  var denom=1-(t+f)/100;
+  if(denom>0.0001){$('aNeed').textContent=money(want/denom);$('aNeedNote').textContent=L.aNeedNote;$('aNeedNote').className='hint';}
+  else{$('aNeed').textContent='\u2014';$('aNeedNote').textContent=L.aDenomError;$('aNeedNote').className='hint warn';}
+}
+
+/* ---------------- seller (legacy full tool) ---------------- */
+function cfg(){
+  var p=preset(state.platform);
+  var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),
+         list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
+  if(state.platform==='custom'){
+    o.pf=+state.m.pf||0;o.pfFix=+state.m.pfFix||0;o.proc=+state.m.proc||0;o.procFix=+state.m.procFix||0;o.vat=+state.m.vat||0;o.list=0;o.key='custom';
+  }
+  return o;
+}
+function fees(o,price){
+  var p=(+o.pf||0)/100,q=(+o.proc||0)/100;
+  var pctAll=p+q;
+  var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
+  var gross=price*pctAll+F;
+  var vat=gross*((+o.vat||0)/100);
+  var tax=price*((+state.sTax||0)/100);
+  var total=gross+vat+tax;
+  if(total>price&&price>0)total=price;
+  var net=price-total;
+  return {price:price,pf:price*p+(+o.pfFix||0),proc:price*q+(+o.procFix||0),list:(+o.list||0),vat:vat,tax:tax,total:total,net:net,
+          eff:price>0?total/price*100:0,pctAll:pctAll,fixed:F};
+}
+function priceForNet(o,target){
+  var v=(+o.vat||0)/100,t=(+state.sTax||0)/100;
+  var pctAll=(+o.pf||0)/100+(+o.proc||0)/100;
+  var F=(+o.pfFix||0)+(+o.procFix||0)+(+o.list||0);
+  var denom=1-pctAll*(1+v)-t;
+  if(denom<=0.0001)return NaN;
+  return (target+F*(1+v))/denom;
+}
+function friendly(v,c){
+  if(!isFinite(v)||v<=0)return 0;
+  c=c||state.cur;
+  if(c==='USD'){var x=Math.ceil(v*100)/100-0.01;if(x<0.99)x=0.99;return Math.round(x*100)/100;}
+  if(c==='KRW'){if(v<1000)return Math.ceil(v/100)*100;return Math.ceil(v/1000)*1000-100;}
+  if(c==='JPY'){return Math.ceil(v/100)*100;}
+  return Math.ceil(v);
+}
+function platformName(){return state.platform==='custom'?L.customName:preset(state.platform).name;}
+function renderTable(price){
+  var rows=P.map(function(p){
+    var o={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),list:fx(p.list,p.cur,state.cur),vat:p.vat,cur:state.cur,key:p.key};
+    var f=fees(o,price);
+    return {p:p,f:f};
+  });
+  var best=rows.slice().sort(function(a,b){return b.f.net-a.f.net;})[0];
+  var html=rows.map(function(r){
+    var cls=(r.p.key===state.platform?'sel ':'')+(best&&r.p.key===best.p.key?'best':'');
+    return '<tr class="'+cls+'" data-key="'+r.p.key+'"><td>'+esc(r.p.name)+'<small>'+esc(r.p.note||'')+'</small></td>'+
+      '<td>'+pct(r.f.eff)+'</td><td>'+money(r.f.total)+'</td><td><b>'+money(r.f.net)+'</b></td><td>'+money(r.f.net*state.sMonthly)+'</td></tr>';
+  }).join('');
+  $('sCmpBody').innerHTML=html;
+  var trs=$('sCmpBody').querySelectorAll('tr');
+  for(var i=0;i<trs.length;i++){
+    trs[i].addEventListener('click',function(){choosePlatform(this.getAttribute('data-key'));});
+  }
+  return best;
+}
+function choosePlatform(key){
+  if(key==='custom'){
+    state.platform='custom';$('pf').value='custom';$('presetNote').textContent=L.customNote;renderAll();return;
+  }
+  state.platform=key;
+  var p=preset(key);
+  state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+  $('pf').value=key;
+  $('presetNote').textContent=p.note||'';
+  setv('mpf',state.m.pf);setv('mpfFix',(+state.m.pfFix).toFixed(2));setv('mproc',state.m.proc);
+  setv('mprocFix',(+state.m.procFix).toFixed(2));setv('mvat',state.m.vat);
+  renderAll();
+}
+function renderSeller(){
+  var o=cfg(), price=Math.max(0,state.sPrice), f=fees(o,price);
+  $('sK1').textContent=money(f.net);
+  $('sK2').textContent=money(f.total);
+  $('sK3').textContent=pct(f.eff);
+  $('sK4').textContent=money(f.net*state.sMonthly);
+  $('sK5').textContent=money(f.total*state.sMonthly*12);
+  var annual=f.total*state.sMonthly*12;
+  $('sHook').innerHTML=fill(L.sHook,{annual:money(annual),n:SBnum(state.sMonthly),net:money(f.net)});
+  var bd=[[L.r1,money(price),''],[L.r2,'\u2212'+money(f.pf),pct(o.pf)],
+          [L.r3,'\u2212'+money(f.proc),pct(o.proc)+(o.procFix?' + '+money(o.procFix):'')],
+          [L.r4,'\u2212'+money(f.vat),pct(o.vat,0)],[L.r5,'\u2212'+money(f.tax),pct(state.sTax,0)],
+          [L.r6,'\u2212'+money(f.total),pct(f.eff)],[L.r7,money(f.net),pct(price>0?f.net/price*100:0)]];
+  $('sBdBody').innerHTML=bd.map(function(r,i){
+    var last=(i>=bd.length-2)?' style="border-top:2px solid var(--line);font-weight:700"':'';
+    return '<tr'+last+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  }).join('');
+  var need=priceForNet(o,state.sTarget), rec=friendly(need), fRec=fees(o,rec);
+  $('sP1').textContent=isFinite(need)?money(need):'\u2014';
+  $('sP2').textContent=isFinite(rec)?money(rec):'\u2014';
+  var diff=need-price;
+  $('sP3').textContent=(isFinite(diff)&&Math.abs(diff)>0.004)?(diff>0?'+'+money(diff):money(diff)):'\u2014';
+  $('sP4').textContent=money(fRec.net);
+  var best=renderTable(price);
+  if(best&&best.p.key!==state.platform){
+    var gain=best.f.net-f.net;
+    $('sAltLine').innerHTML=fill(L.altLine,{cur:esc(platformName()),best:esc(best.p.name),gain:money(gain)});
+  }else{
+    $('sAltLine').textContent=L.altNone;
+  }
+  var needPer=state.sCount>0?state.sGoal/state.sCount:0;
+  var need2=priceForNet(o,needPer);
+  $('sM1').textContent=money(needPer);
+  $('sM2').textContent=isFinite(need2)?money(need2):'\u2014';
+  $('sM3').textContent=isFinite(need2)?money(friendly(need2)):'\u2014';
+  var nowNet=f.net*state.sMonthly;
+  $('sM4').textContent=money(nowNet);
+  var gap=state.sGoal-nowNet;
+  $('sM5').textContent=(gap>0?money(gap):'\u2014');
+  var steps=[-10,0,5,10,15,20];
+  $('sMarginBody').innerHTML=steps.map(function(st){
+    var pp=state.sPrice*(1+st/100), ff=fees(o,pp), lab=(st>0?'+':'')+st+'%';
+    var mnet=ff.net*state.sMonthly;
+    return '<tr'+(st===0?' class="sel"':'')+'><td>'+(st===0?(L.uNow||lab):lab)+'</td><td>'+money(pp)+'</td><td>'+money(ff.net)+'</td><td>'+money(mnet)+'</td><td>'+(mnet>=state.sGoal?'\u2713':money(state.sGoal-mnet))+'</td></tr>';
+  }).join('');
+  $('sSumBody').innerHTML=
+    '<tr><td>'+L.c1+'</td><td>'+esc(platformName())+'</td></tr>'+
+    '<tr><td>'+L.price+'</td><td>'+money(price)+'</td></tr>'+
+    '<tr><td>'+L.r6+'</td><td>'+money(f.total)+' ('+pct(f.eff)+')</td></tr>'+
+    '<tr><td>'+L.r7+'</td><td><b>'+money(f.net)+'</b></td></tr>'+
+    '<tr><td>'+L.sP2+' ('+L.tn+' '+money(state.sTarget)+')</td><td><b>'+(isFinite(rec)?money(rec):'\u2014')+'</b></td></tr>'+
+    '<tr><td>'+L.sM3+' ('+L.mg+' '+money(state.sGoal)+')</td><td><b>'+(isFinite(need2)?money(friendly(need2)):'\u2014')+'</b></td></tr>';
+}
+
+function renderAll(){
+  renderDiscount();renderLoan();renderCompound();renderAftertax();renderSeller();save();
+}
+
+function syncInputs(){
+  $('cur').value=state.cur;
+  for(var i=0;i<NUM_FIELDS.length;i++){setv(NUM_FIELDS[i],state[NUM_FIELDS[i]]);}
+  setv('fxUSD',RATES.USD);setv('fxJPY',Math.round(RATES.JPY*1000)/10);setv('fxCNY',RATES.CNY);
+  $('pf').value=state.platform;
+  if(state.platform!=='custom'){
+    var p=preset(state.platform);
+    $('presetNote').textContent=p.note||'';
+    state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+  }else{
+    $('presetNote').textContent=L.customNote;
+  }
+  setv('mpf',state.m.pf);setv('mpfFix',(+state.m.pfFix).toFixed(2));setv('mproc',state.m.proc);
+  setv('mprocFix',(+state.m.procFix).toFixed(2));setv('mvat',state.m.vat);
+}
+
+function switchTab(name,skipHash){
+  if(TABS.indexOf(name)<0)name='discount';
+  state.tab=name;
+  var btns=document.querySelectorAll('.tab');
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute('data-tab')===name;
+    btns[i].setAttribute('aria-selected',on?'true':'false');
+    btns[i].tabIndex=on?0:-1;
+  }
+  var panels=document.querySelectorAll('.panel');
+  for(var j=0;j<panels.length;j++){panels[j].hidden=panels[j].getAttribute('data-panel')!==name;}
+  if(!skipHash){try{history.replaceState(null,'','#'+name);}catch(e){}}
+  save();
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function load(){
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(s&&typeof s==='object'){
+      for(var k in s){if(Object.prototype.hasOwnProperty.call(s,k))state[k]=s[k];}
+    }
+  }catch(e){}
+}
+
+function changeCur(next){
+  if(!next||next===state.cur)return;
+  var k=RATES[state.cur]/RATES[next];
+  for(var i=0;i<MONEY_FIELDS.length;i++){var id=MONEY_FIELDS[i];state[id]=rnd((+state[id]||0)*k,next);}
+  state.m.pfFix=rnd((+state.m.pfFix||0)*k,next);
+  state.m.procFix=rnd((+state.m.procFix||0)*k,next);
+  state.cur=next;
+  syncInputs();renderAll();
+}
+
+function bind(){
+  var btns=document.querySelectorAll('.tab');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){switchTab(this.getAttribute('data-tab'));});
+  }
+  $('cur').addEventListener('change',function(){changeCur(this.value);});
+  NUM_FIELDS.forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){state[this.id]=num(this.id);renderAll();});
+  });
+  $('pf').addEventListener('change',function(){choosePlatform(this.value);});
+  var mm={mpf:'pf',mpfFix:'pfFix',mproc:'proc',mprocFix:'procFix',mvat:'vat'};
+  MAN_FIELDS.forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      state.m[mm[this.id]]=num(this.id);
+      state.platform='custom';$('pf').value='custom';$('presetNote').textContent=L.customNote;
+      renderAll();
+    });
+  });
+  ['fxUSD','fxJPY','fxCNY'].forEach(function(id){
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      RATES.USD=num('fxUSD')||31.5;RATES.JPY=(num('fxJPY')||20.5)/100;RATES.CNY=num('fxCNY')||4.35;renderAll();
+    });
+  });
+  $('btnPrint').addEventListener('click',function(){window.print();});
+  $('btnReset').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY);}catch(e){}
+    var keepTab=state.tab;
+    state=clone(DEF);state.cur=CURDEF;state.tab=keepTab;state.platform=P[0].key;
+    var p=P[0];state.m={pf:p.pf,pfFix:fx(p.pfFix,p.cur,state.cur),proc:p.proc,procFix:fx(p.procFix,p.cur,state.cur),vat:p.vat};
+    syncInputs();renderAll();
+  });
+  $('btnSave').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='money-calc-backup.json';a.click();
+  });
+  $('btnLoad').addEventListener('click',function(){$('fileIn').click();});
+  $('fileIn').addEventListener('change',function(){
+    var f=this.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){
+      try{
+        var s=JSON.parse(r.result);
+        if(s&&typeof s==='object'){
+          for(var k in s){if(Object.prototype.hasOwnProperty.call(s,k))state[k]=s[k];}
+          if(TABS.indexOf(state.tab)<0)state.tab='discount';
+          if(!state.cur||!LOC[state.cur])state.cur=CURDEF;
+          if(!state.platform||(state.platform!=='custom'&&state.platform!==preset(state.platform).key))state.platform=P[0].key;
+          syncInputs();switchTab(state.tab,true);renderAll();
+        }
+      }catch(e){}
+    };
+    r.readAsText(f);
+  });
+}
+
+function boot(){
+  load();
+  if(!state.cur||!LOC[state.cur])state.cur=CURDEF;
+  if(!state.platform)state.platform=P[0].key;
+  if(state.platform!=='custom'&&preset(state.platform).key!==state.platform)state.platform=P[0].key;
+  if(TABS.indexOf(state.tab)<0)state.tab='discount';
+  if(!state.m||typeof state.m!=='object'){var p0=P[0];state.m={pf:p0.pf,pfFix:fx(p0.pfFix,p0.cur,state.cur),proc:p0.proc,procFix:fx(p0.procFix,p0.cur,state.cur),vat:p0.vat};}
+  $('cur').innerHTML=['TWD','USD','JPY','CNY'].map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+  $('pf').innerHTML=P.map(function(p){return '<option value="'+p.key+'">'+esc(p.name)+'</option>';}).join('')+'<option value="custom">'+esc(L.customName)+'</option>';
+  bind();
+  var h=(location.hash||'').replace('#','');
+  if(TABS.indexOf(h)>-1)state.tab=h;
+  switchTab(state.tab,true);
+  syncInputs();
+  renderAll();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261225w5" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=r26a1" defer></script>
+<script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261224w11" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261225w5" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=r26a1" defer></script>
+<script src="https://korenart.kr/store/assets/js/master-frame.mf5.js?v=20261225w5" defer></script>
+<script src="/assets/js/back-to-top.js?v=20261224bt2" defer></script>
+
+<!-- WAVE14-PET-HOUSE-20261224 -->
+<link rel="stylesheet" href="/pet/shared/pet-house-floating.css?v=20261225w5" data-kp-pet-house="css">
+<script src="/pet/shared/i18n/zh.js?v=20261225w5" defer></script>
+<script src="/pet/shared/pet-live-adapter.js?v=20261224w10" defer></script>
+<script src="/pet/shared/pet-core.js?v=20261224w10" defer></script>
+<script src="/pet/shared/pet-house-floating.js?v=20261225w5" data-lang="zh" data-room="/pet/zh/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
+<!-- /WAVE14-PET-HOUSE-20261224 -->
+</body>
+</html>
