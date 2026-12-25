@@ -1433,12 +1433,19 @@
   };
 
   var playBreaksReady = false, detailBreakKind = '';
+  function roundPartner(box,ctx){
+    // Result controls remain first. No advertising on the interactive board.
+    try{
+      if(skipGameAds()||!window.KPV15||!window.KPV15.partner)return;
+      window.KPV15.partner(box,Math.max(0,Number(ctx.stage)||0));
+    }catch(_){}
+  }
   function placePlayBreak(parent, before, slot, kind) {
     if (!parent) return;
     if (before) {
       if (before.previousElementSibling && before.previousElementSibling.matches('[data-play-break],.kp-inline,[data-kp-inline]')) return;
     } else if (parent.querySelector('[data-play-break],.kp-inline,[data-kp-inline]')) return;
-    if (parent.clientWidth < 300) kind = 'ai';
+    if (parent.clientWidth < 240) kind = 'ai';
     var box = window.KPInline.mount(parent, before, kind, 'play-' + slot);
     if (box) box.setAttribute('data-play-break', slot);
   }
@@ -1446,6 +1453,7 @@
     if (!playBreaksReady) return;
     try {
       if (skipGameAds()) {
+        document.querySelectorAll('[data-round-partner]').forEach(function(el){el.remove();});
         if (window.KPInline && window.KPInline.update) window.KPInline.update();
         document.querySelectorAll('[data-play-break]').forEach(function (box) { if (box.__cancelAd) box.__cancelAd(); box.remove(); });
         return;
@@ -1467,8 +1475,12 @@
       }
       var info = document.getElementById('gamedetail');
       if (info && !info.hidden && document.body.classList.contains('detail-open') && info.querySelector('.gd-stages')) {
-        if (!detailBreakKind) detailBreakKind = Math.random() < 0.25 ? 'ai' : 'ad';
-        placePlayBreak(info, null, 'after-detail', detailBreakKind);
+        var rules=info.querySelector('.gd-intro-toggle')||info.querySelector('.gd-stages');
+        if(rules && detail && !info.querySelector('[data-play-break]')){
+          placePlayBreak(rules.parentNode,rules,'rules-'+detail.id,'ad');
+          var unit=info.querySelector('[data-play-break]');
+          if(unit)unit.style.cssText='margin:26px auto 30px;min-height:104px;max-width:100%;width:100%;box-sizing:border-box';
+        }
       }
     } catch (ignore) {}
   }
@@ -2504,6 +2516,7 @@
         ].filter(Boolean)));
         var resultBox = KP.h('div', { class: 'result result--modal', 'data-result-kind': outcome }, kids);
         attachResultClose(resultBox);
+        roundPartner(resultBox,ctx);
         try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, outcome, info, resultBox); } catch (e1) {}
         try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, resultBox, outcome); } catch (e2) {}
         try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
@@ -2561,6 +2574,7 @@
     try { if (KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
     try { if (KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
     attachResultClose(box);
+    roundPartner(box,ctx);
     return box;
   };
 

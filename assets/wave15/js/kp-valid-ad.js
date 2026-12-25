@@ -328,6 +328,7 @@
     try {
       var c = L && L.ctx;
       var list = (c && c[ctx]) || (c && c.store) || [];
+      if(LANG==='zh')list=list.filter(function(item){return item.url&&!item.url.includes('amazon.com');});
       return list.filter(function (item) {
         try {return new URL(item.url).protocol === 'https:';} catch (e) {return false;}
       }).slice(0,3);
@@ -736,6 +737,19 @@
 
   g.KPV15 = {
     request: requestAd,
+    partner: function(parent, index){
+      if(state()!=='free'||!parent||!AFF[LANG]||parent.querySelector('[data-round-partner]'))return;
+      var options=pickAff('play').filter(function(x){return LANG!=='zh'||!x.url.includes('amazon.com');});
+      if(!options.length)return;
+      var item=options[index%options.length], box=el('aside','kp-round-partner');
+      box.setAttribute('data-round-partner','1');
+      box.style.cssText='box-sizing:border-box;clear:both;max-width:100%;margin:24px auto 8px;border-top:1px solid #ced8e5;padding:14px 6px 4px;text-align:center;overflow-wrap:anywhere;line-height:1.45';
+      var note=el('small','',LANG==='zh'?'聯盟行銷廣告 · 透過連結消費，我們可能獲得佣金。':discFor('play'));
+      note.style.cssText='display:block;font-size:13px;color:#49576a';
+      var a=el('a','',item.t+' →');a.href=item.url;a.target='_blank';a.rel='sponsored nofollow noopener noreferrer';
+      a.style.cssText='display:inline-block;padding:12px 6px;color:#17427c;text-decoration:underline;font-size:16px';
+      box.append(note,a);parent.appendChild(box);
+    },
     version: VERSION,
     lang: LANG,
     kind: KIND,
