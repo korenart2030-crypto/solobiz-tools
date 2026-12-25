@@ -6,12 +6,15 @@
   var AI_LV = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8];
   var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ k: BALLS[i], lv: AI_LV[i] });
   var W = 1.0, H = 0.5, R = 0.032;
-  function shotPath(cx, cy, ang, balls) {
+  function shotPath(cx, cy, ang, balls, power, path) {
+    var steps = power === 1 ? 60 : power === 2 ? 160 : 400;
     var dx = Math.cos(ang), dy = Math.sin(ang);
-    for (var step = 0; step < 400; step++) {
+    for (var step = 0; step < steps; step++) {
       cx += dx * 0.01; cy += dy * 0.01;
+      var bounce = cx < R || cx > W - R || cy < R || cy > H - R;
       if (cx < R) { cx = R; dx = -dx; } if (cx > W - R) { cx = W - R; dx = -dx; }
       if (cy < R) { cy = R; dy = -dy; } if (cy > H - R) { cy = H - R; dy = -dy; }
+      if (path && bounce) path.push([cx, cy]);
       for (var i = 0; i < balls.length; i++) {
         var b = balls[i]; if (b.dead) continue;
         var ddx = b.x - cx, ddy = b.y - cy;
@@ -47,8 +50,8 @@
       var svg = KP.h('div', { 'data-bil-table': '1' });
       svg.style.cssText = 'width:min(94vw,440px);aspect-ratio:2/1;background:#0E7C66;border-radius:16px;border:6px solid #5D4037;box-sizing:border-box;position:relative;overflow:hidden';
       var angRow = KP.h('div', { class: 'v6row', 'data-bil-angs': '1' });
-      angRow.appendChild(KP.v6.btn('↺ 15°', 'btn--ghost', { 'data-bil-ang': '-15' }, function () { ang = (ang + 15) % 360; KP.v6.sfx('click'); paint(); }));
-      angRow.appendChild(KP.v6.btn('↺ 5°', 'btn--ghost', { 'data-bil-ang': '-5' }, function () { ang = (ang + 5) % 360; KP.v6.sfx('click'); paint(); }));
+      angRow.appendChild(KP.v6.btn('↺ 15°', 'btn--ghost', { 'data-bil-ang': '-15' }, function () { ang = (ang + 360 - 15) % 360; KP.v6.sfx('click'); paint(); }));
+      angRow.appendChild(KP.v6.btn('↺ 5°', 'btn--ghost', { 'data-bil-ang': '-5' }, function () { ang = (ang + 360 - 5) % 360; KP.v6.sfx('click'); paint(); }));
       angRow.appendChild(KP.v6.btn('↻ 5°', 'btn--ghost', { 'data-bil-ang': '5' }, function () { ang = (ang + 5) % 360; KP.v6.sfx('click'); paint(); }));
       angRow.appendChild(KP.v6.btn('↻ 15°', 'btn--ghost', { 'data-bil-ang': '15' }, function () { ang = (ang + 15) % 360; KP.v6.sfx('click'); paint(); }));
       var powRow = KP.h('div', { class: 'v6row', 'data-bil-pows': '1' });
@@ -65,13 +68,13 @@
         chip.textContent = KP.t('bil_chip', { n: alive, s: shots });
         var esc = '';
         // cue ball at 0.25,0.25 + aim arrow
-        var cx = 25, cy = 25;
         esc += '<svg viewBox="0 0 100 50" style="position:absolute;inset:0;width:100%;height:100%">';
-        if (lastPath) esc += '<line x1="' + (lastPath.x0 * 100) + '" y1="' + (lastPath.y0 * 50) + '" x2="' + (lastPath.x1 * 100) + '" y2="' + (lastPath.y1 * 50) + '" stroke="#FFE29A" stroke-width="0.8" stroke-dasharray="2 1.5"/>';
-        var dx = Math.cos(ang * Math.PI / 180) * 0.16, dy = Math.sin(ang * Math.PI / 180) * 0.16;
+        if (lastPath) esc += '<polyline points="' + lastPath.map(function (pt) { return (pt[0] * 100) + ',' + (pt[1] * 100); }).join(' ') + '" fill="none" stroke="#FFE29A" stroke-width="0.8" stroke-dasharray="2 1.5"/>';
+        var len = 0.08 + power * 0.04;
+        var dx = Math.cos(ang * Math.PI / 180) * len, dy = Math.sin(ang * Math.PI / 180) * len;
         esc += '<line x1="25" y1="25" x2="' + (25 + dx * 100) + '" y2="' + (25 + dy * 100) + '" stroke="#FFF9E9" stroke-width="1.2" stroke-linecap="round"/>';
         esc += '<circle cx="25" cy="25" r="3.2" fill="#FFF9E9" stroke="#123329" stroke-width="0.4"/>';
-        balls.forEach(function (b) { if (!b.dead) esc += '<circle data-bil-ball cx="' + (b.x * 100) + '" cy="' + (b.y * 50) + '" r="3.2" fill="' + b.color + '" stroke="#FFF9E9" stroke-width="0.5"/>'; });
+        balls.forEach(function (b) { if (!b.dead) esc += '<circle data-bil-ball cx="' + (b.x * 100) + '" cy="' + (b.y * 100) + '" r="3.2" fill="' + b.color + '" stroke="#FFF9E9" stroke-width="0.5"/>'; });
         esc += '</svg>';
         svg.innerHTML = esc;
         var ab = angRow.children, pb = powRow.children;
@@ -90,9 +93,9 @@
       function shoot() {
         if (over || busy) return;
         shots++;
-        var res = shotPath(0.25, 0.25, ang * Math.PI / 180, balls);
-        // 파워가 셀수록 정확도 보정 없음(단순)
-        lastPath = { x0: 0.25, y0: 0.25, x1: res.x, y1: res.y };
+        lastPath = [[0.25, 0.25]];
+        var res = shotPath(0.25, 0.25, ang * Math.PI / 180, balls, power, lastPath);
+        lastPath.push([res.x, res.y]);
         if (res.hit >= 0) {
           balls[res.hit].dead = true; me++; KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('bil_pot'));
         } else { KP.v6.sfx('click'); KP.v6.setMsg(msg, KP.t('bil_miss'), true); }
@@ -115,7 +118,7 @@
         /* 가이드만 표시 — 공을 대신 포켓하거나 샷을 실행하지 않는다. 공을 맞히는 각도를 조준선에 보여 주고 파워만 추천 */
         var bestAng = null, bestD = 1e9;
         for (var deg = 0; deg < 360; deg += 3) {
-          var res = shotPath(0.25, 0.25, deg * Math.PI / 180, balls);
+          var res = shotPath(0.25, 0.25, deg * Math.PI / 180, balls, 3);
           if (res.hit >= 0) {
             var b = balls[res.hit];
             var d = Math.hypot(b.x - 0.25, b.y - 0.25);
