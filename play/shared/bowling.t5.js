@@ -41,7 +41,7 @@
       var rollBtn = KP.v6.btn(KP.t('bw_roll'), 'btn--primary', { 'data-bw-roll': '1' }, roll);
       var holder = KP.h('div');
       root.appendChild(status); root.appendChild(chip);
-      root.appendChild(KP.h('div', { class: 'v6note', 'data-bw-rule': '1', text: '간단 규칙 — 프레임별 쓰러뜨린 핀 합산 (스트라이크·스페어 보너스 투구 없음)' }));
+      root.appendChild(KP.h('div', { class: 'v6note', 'data-bw-rule': '1', text: ({ ko: "간단 규칙 — 프레임별 쓰러뜨린 핀 합산 (스트라이크·스페어 보너스 투구 없음)", en: "Add up the pins knocked down in each frame. No bonus throws for strikes or spares.", ja: "各フレームで倒したピンの合計で競います。ストライク・スペアのボーナス投球はありません。", zh: "各局擊倒的球瓶數相加，全倒或補中不加投。", de: "Alle umgeworfenen Pins zählen. Bei Strike und Spare gibt es keine Bonuswürfe.", fr: "Additionnez les quilles renversées à chaque manche. Aucun lancer bonus après un strike ou un spare.", es: "Suma los bolos derribados en cada ronda. No hay lanzamientos extra por pleno o semipleno." }[KP.lang || 'ko']) }));
       root.appendChild(pinsBox);
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('bw_aimLabel') })); root.appendChild(aimRow);
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('bw_spinLabel') })); root.appendChild(spinRow);

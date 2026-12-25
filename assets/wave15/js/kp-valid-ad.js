@@ -1,15 +1,3 @@
-/* ============================================================
-   Wave 15 — 유효타 광고·제휴 슬롯 엔진 (kp-valid-ad.js) · 2026-12-24
-   ------------------------------------------------------------
-   1) 스토어 목록: #top3 아래 1곳 + #catShowcase 분류 2블록마다 + (탭 선택 시) #catalogGrid 8번째 카드 뒤 1곳
-   2) 미채움 AdSense 폴백: shop/community(.mz-adslot) · fortune/tarot(.ad-slot) · play(.ad-slot)
-      → AdSense 가 unfilled/빈칸이면 같은 자리에 "현지 승인 제휴 카드"로 대체 (빈칸 0%)
-   3) 설치 보상 24h 체험: AdSense 배너만 숨기고 제휴 카드는 유지 (체험 ≠ 유료 구독)
-   4) 유료 구독자(ad_free===true 또는 ad_free_until>now): 0% — 아무것도 그리지 않음 (html.mz-adfree CSS 도 숨김)
-   · 승인 제휴만: ko=쿠팡(AF2713959)+링크프라이스, en/ja/zh=Amazon(tag)+Klook+CJ, de/fr/es=CJ 3종
-   · 7개국 단일 현지어. 랜덤 0%.
-   · 전부 try/catch — 실패해도 페이지 동작에 영향 0.
-   ============================================================ */
 (function (g) {
   'use strict';
   if (g.KPV15 && g.KPV15.version) return;
@@ -47,6 +35,9 @@
 
   /* ---------- 상태: paid / trial / free ---------- */
   function isPaid() {
+    if (g.KPDisplay && g.KPDisplay.paid()) return true;
+    if (g.KNAdFree && g.KNAdFree.isAdFree()) return true;
+    if (g.GAMEOK_APP_MODE || g.KP_APP_MODE || g.KP_AD_FREE) return true;
     try {
       if (g.KorenartMember && typeof g.KorenartMember.isAdFree === 'function') {
         try { if (g.KorenartMember.isAdFree()) return true; } catch (e0) {}
@@ -121,16 +112,70 @@
     var t = 0;
     return function () { if (t) clearTimeout(t); t = setTimeout(fn, ms || 150); };
   }
-  function ensureAdsScript() {
-    try {
-      if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.setAttribute('data-kp-v15-ads', '1');
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CLIENT);
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-    } catch (e) {}
+  function requestAd(host, ad, skip, result) {
+    if (!host || !ad || host.__kpQueued) return;
+    host.__kpQueued = true;
+    var io, mo, timer, script;
+    var finished = false;
+    function stop() {
+      if (io) io.disconnect();
+      if (mo) mo.disconnect();
+      if (timer) clearTimeout(timer);
+      if (script) script.removeEventListener('error', failed);
+      document.removeEventListener('visibilitychange', start);
+    }
+    function finish(ok) {
+      if (finished) return;
+      finished = true;
+      stop();
+      if (!host.isConnected || skip()) return;
+      if (!ok) ad.remove();
+      result(ok);
+    }
+    function failed() { finish(false); }
+    function check() {
+      var status = ad.getAttribute('data-ad-status');
+      if (status === 'filled') finish(true);
+      else if (status === 'unfilled') failed();
+    }
+    function start() {
+      if (finished || script || !host.isConnected || document.hidden || skip()) return;
+      var rect = host.getBoundingClientRect();
+      if (!rect.width || rect.top > innerHeight || rect.bottom < 0 || getComputedStyle(host).visibility === 'hidden') return;
+      stop();
+      if (navigator.onLine === false) { failed(); return; }
+      var client = ad.getAttribute('data-ad-client');
+      if (!/^ca-pub-\d+$/.test(client) || !/^\d+$/.test(ad.getAttribute('data-ad-slot'))) { failed(); return; }
+      if (!ad.parentNode) host.insertBefore(ad, host.querySelector('.mz-adfallback'));
+      ad.classList.add('adsbygoogle');
+      if (!ad.offsetWidth) { failed(); return; }
+      script = document.querySelector('script[src*="/adsbygoogle.js"]');
+      if (!script) {
+        script = document.createElement('script');
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      }
+      script.addEventListener('error', failed);
+      if (!script.isConnected) document.head.appendChild(script);
+      if (window.MutationObserver) {
+        mo = new MutationObserver(check);
+        mo.observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] });
+      }
+      timer = setTimeout(function () {
+        check();
+        if (!finished && !ad.querySelector('iframe')) failed();
+      }, 6000);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); check(); } catch (e) { failed(); }
+    }
+    host.__cancelAd = function () { finished = true; stop(); };
+    document.addEventListener('visibilitychange', start);
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) start();
+      });
+      io.observe(host);
+    } else window.requestAnimationFrame(start);
   }
 
   /* ---------- 제휴 카드 ---------- */
@@ -138,7 +183,9 @@
     try {
       var c = L && L.ctx;
       var list = (c && c[ctx]) || (c && c.store) || [];
-      return list.slice(0, 3);
+      return list.filter(function (item) {
+        try {return new URL(item.url).protocol === 'https:';} catch (e) {return false;}
+      }).slice(0,3);
     } catch (e) { return []; }
   }
   function discFor(ctx) {
@@ -168,45 +215,17 @@
     if (d) d.textContent = discFor(ctx);
   }
 
-  /* ---------- AdSense 1개 + 폴백 ---------- */
   function mountAdsense(box) {
-    var ad = box.querySelector('.kp-adbox__ad');
-    if (!ad) return;
-    ensureAdsScript();
-    var ins = document.createElement('ins');
-    ins.className = 'adsbygoogle';
-    ins.style.display = 'block';
-    ins.setAttribute('data-ad-client', CLIENT);
-    ins.setAttribute('data-ad-slot', SLOT);
-    ins.setAttribute('data-ad-format', 'auto');
-    ins.setAttribute('data-full-width-responsive', 'true');
-    ad.appendChild(ins);
-    try { (g.adsbygoogle = g.adsbygoogle || []).push({}); } catch (e) {}
-
-    var settled = false;
-    function fallback() {
-      if (settled) return; settled = true;
-      box.setAttribute('data-kp-fallback', '1');
-    }
-    function filled() {
-      if (settled) return; settled = true;
-      box.setAttribute('data-kp-fallback', '0');
-    }
-    try {
-      if (g.MutationObserver) {
-        new MutationObserver(function () {
-          var st = ins.getAttribute('data-ad-status');
-          if (st === 'filled') filled();
-          else if (st === 'unfilled') fallback();
-        }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
-      }
-    } catch (eM) {}
-    setTimeout(function () {
-      if (settled) return;
-      var st = ins.getAttribute('data-ad-status');
-      if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) filled();
-      else fallback();
-    }, FALLBACK_MS);
+    var host = box.querySelector('.kp-adbox__ad');
+    var ad = document.createElement('ins');
+    ad.style.display = 'block';
+    ad.dataset.adClient = CLIENT;
+    ad.dataset.adSlot = SLOT;
+    ad.dataset.adFormat = 'auto';
+    ad.dataset.fullWidthResponsive = 'true';
+    (g.KPDisplay ? g.KPDisplay.request : requestAd)(host, ad, function () {return state() !== 'free';}, function (filled) {
+      box.dataset.kpFallback = filled ? '0' : '1';
+    });
   }
 
   /* ---------- 광고 박스 생성 ---------- */
@@ -242,52 +261,45 @@
   }
 
   /* ---------- 기존 AdSense 슬롯(shop/community/fortune/tarot/play) 미채움 → 제휴 폴백 ---------- */
-  function playHasVisibleAff() {
-    var a = document.querySelectorAll('.affbox');
-    for (var i = 0; i < a.length; i++) { if (visible(a[i])) return true; }
-    return false;
-  }
   function watchSlot(host, ctx, key) {
-    if (!host || host.__kpv15w) return;
-    if (host.matches('.kp-w156-ad') && host.querySelector('[data-kp-adfb]')) {
-      host.setAttribute('data-local-guide', '1');
-      return;
-    }
-    host.__kpv15w = 1;
-    var affBoxId = 'aff-for-' + key;
-    function affOnly() {
-      if (state() === 'paid') return;
-      if (document.querySelector('[data-kp-adbox="' + affBoxId + '"]')) return;
-      if (KIND === 'play' && LANG === 'zh') return;   /* play 허브 ZH 제휴 0건 규칙 유지 (CJ 풀 사용 여부는 결정 필요) */
-      if (KIND === 'play' && playHasVisibleAff()) return;
-      /* fortune/tarot 의 ad-slot 은 #gameview 안이 아님. play 게임뷰 슬롯은 위에서 제외 */
-      var box = buildBox(affBoxId, ctx, { affOnly: true });
+    if (!host || host.__kpv15w || host.closest('#gameview') || state() === 'paid') return;
+    host.__kpv15w = true;
+    var id = 'aff-for-' + key;
+    var guide = host.querySelector('[data-kp-adfb]');
+    function fallback() {
+      if (state() === 'paid' || !host.isConnected || ancestorHidden(host)) return;
+      if (guide) { host.dataset.localGuide = '1'; return; }
+      if (KIND === 'play' && (LANG === 'zh' || document.querySelector('#hub .affbox'))) return;
+      if (document.querySelector('[data-kp-adbox="' + id + '"]')) return;
+      var box = buildBox(id, ctx, {affOnly:true});
       if (!box) return;
-      try { host.style.display = 'none'; } catch (e0) {}
-      host.setAttribute('data-kp-state', 'replaced-by-aff');
+      host.style.display = 'none';
+      host.dataset.kpState = 'replaced-by-aff';
       insertAfter(host, box);
     }
-    function check() {
-      if (document.querySelector('[data-kp-adbox="' + affBoxId + '"]')) return;
-      var ins = host.querySelector('ins.adsbygoogle');
-      var st = ins ? ins.getAttribute('data-ad-status') : '';
-      var filled = st === 'filled' || (ins && ins.querySelector && ins.querySelector('iframe'));
-      if (filled) return;
-      var ds = host.getAttribute('data-mz-state');
-      if (st === 'unfilled' || ds === 'collapsed') { affOnly(); return; }
-      /* 상위 컨테이너는 보이는데 광고 자리만 숨겨졌거나(shop/community kp-adslot-hide) 비어 있으면 폴백 */
-      if (!ancestorHidden(host) && (visible(host) || ins)) { affOnly(); return; }
+    var ad = host.querySelector('ins.adsbygoogle');
+    if (host.classList.contains('mz-adslot') && ad) {
+      ad.remove();
+      if (state() === 'trial') { fallback(); return; }
+      host.dataset.kpReady = '1';
+      (g.KPDisplay ? g.KPDisplay.request : requestAd)(host, ad, function () {return state() !== 'free';}, function (ok) {
+        if (!ok) fallback();
+      });
+      return;
     }
-    try {
-      if (g.MutationObserver) {
-        new MutationObserver(check).observe(host, {
-          childList: true, subtree: true, attributes: true,
-          attributeFilter: ['data-ad-status', 'data-mz-state', 'style', 'class']
-        });
+    function check() {
+      if (state() === 'paid' || !host.isConnected || host.closest('#gameview')) return;
+      var ins = host.querySelector('ins.adsbygoogle');
+      var status = ins && ins.getAttribute('data-ad-status');
+      var old = document.querySelector('[data-kp-adbox="' + id + '"]');
+      if (status === 'filled' || (ins && status !== 'unfilled')) {
+        if (old) { old.remove(); host.style.removeProperty('display'); delete host.dataset.kpState; }
+        return;
       }
-    } catch (eM) {}
-    setTimeout(check, FALLBACK_MS + 200);
-    setTimeout(check, 6000);
+      if (status === 'unfilled' || host.dataset.mzState === 'collapsed' || isTrial()) fallback();
+    }
+    new MutationObserver(check).observe(host, {childList:true, subtree:true, attributes:true, attributeFilter:['data-ad-status','data-mz-state']});
+    check();
   }
 
   /* ---------- 스토어 목록 ---------- */
@@ -348,6 +360,7 @@
 
     /* 3) 분류 탭 선택 시 #catalogGrid (보일 때만) 8번째 카드 뒤 1곳 */
     var decorateGrid = debounce(function () {
+      if (isPaid()) return;
       var grid = document.getElementById('catalogGrid');
       if (!grid) return;
       var prev = document.querySelector('[data-kp-adbox="grid"]');
@@ -427,7 +440,7 @@
   var KIND = kindOf(String(location.pathname || ''));
 
   function initSlotFallback() {
-    var ctx = (KIND === 'fortune' || KIND === 'tarot') ? 'life' : 'life';
+    var ctx = KIND === 'play' ? 'play' : 'life';
     var slots = document.querySelectorAll('.mz-adslot');
     for (var i = 0; i < slots.length; i++) {
       if (slots[i].closest && (slots[i].closest('.kp-adbox') || slots[i].closest('#gameview'))) continue;   /* G28 게임뷰 안 제휴 박스 금지 */
@@ -441,11 +454,20 @@
     }
   }
 
+  var initialized = false;
   function boot() {
-    try {
-      if (state() === 'paid') { document.documentElement.classList.add('kpv15-paid'); return; }
-      if (state() === 'trial') { document.documentElement.classList.add('kpv15-trial'); }
-    } catch (e0) {}
+    var paid = isPaid();
+    document.documentElement.classList.toggle('kpv15-paid',paid);
+    document.documentElement.classList.toggle('kpv15-trial',!paid && isTrial());
+    if (paid) {
+      document.querySelectorAll('.kp-adbox__ad,.mz-adslot').forEach(function (slot) {
+        if (slot.__cancelAd) slot.__cancelAd();
+      });
+      document.querySelectorAll('.kp-adbox,.kpa-adwrap,.kp-spot,.mz-adslot ins.adsbygoogle').forEach(function (el) {el.remove();});
+      return;
+    }
+    if (initialized) return;
+    initialized = true;
     try { if (KIND === 'store') initStore(); } catch (e1) {}
     try { if (KIND === 'fortune') initFortune(); } catch (e4) {}
     try { if (KIND === 'pet') initPet(); } catch (e2) {}
@@ -470,6 +492,17 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  try { g.addEventListener('load', function () { setTimeout(boot, 60); }); } catch (eL) {}
-  try { document.addEventListener('km:member', function () { if (state() === 'paid') { try { document.documentElement.classList.add('kpv15-paid'); } catch (e) {} } }); } catch (eM) {}
+  document.addEventListener('km:member', boot);
+  g.addEventListener('pageshow',boot);
+  g.addEventListener('storage',function (ev) { if (!ev.key || /member|adfree/.test(ev.key)) boot(); });
+  if (KIND === 'fortune' || KIND === 'tarot') {
+    var rescan = debounce(initSlotFallback, 80);
+    new MutationObserver(function (entries) {
+      if (entries.some(function (entry) {
+        return Array.from(entry.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.ad-slot') || n.querySelector('.ad-slot'));
+        });
+      })) rescan();
+    }).observe(document.body, { childList:true, subtree:true });
+  }
 })(window);

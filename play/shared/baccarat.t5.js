@@ -54,7 +54,13 @@
       table.appendChild(KP.h('div', { class: 'v6status', text: KP.t('bc_banker') })); table.appendChild(bRow);
       table.appendChild(btnRow); table.appendChild(msg);
       root.appendChild(status); root.appendChild(chip); root.appendChild(table); root.appendChild(holder);
-      ctx.onCleanup(function () { over = true; });
+      var pending = new Set();
+      function later(fn, delay) {
+        var wait = KP.pieceTime ? Math.max(delay, KP.pieceTime(delay)) : delay;
+        var timer = setTimeout(function () { pending.delete(timer); fn(); }, wait);
+        pending.add(timer);
+      }
+      ctx.onCleanup(function () { over = true; pending.forEach(function (t) { clearTimeout(t); }); pending.clear(); });
 
       var SUITS = ['♠', '♥', '♦', '♣'], RN = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
       function draw() { if (si >= shoe.length) { shoe = makeShoe(rnd); si = 0; } return shoe[si++]; }
@@ -112,8 +118,8 @@
         chip.textContent = KP.t('bc_chip', { me: me, ai: ai });
         round++;
         var needMore = round < cfg.rounds || (me === ai && round >= cfg.rounds);
-        if (!needMore) { setTimeout(finish, 850); return; }
-        setTimeout(nextRound, 950);
+        if (!needMore) { later(finish, 850); return; }
+        later(nextRound, 950);
       }
       function finish() {
         over = true;

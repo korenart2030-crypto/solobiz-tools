@@ -1,7 +1,3 @@
-/* GAMEOK — 정통 효과음 엔진 + 액션 배지 + 현지어 음성 (Web Audio 자체 합성 · 0원 · 외부 파일 0)
-   2026-12-21 · KP.sfx.play(name) / KP.sfx.speak(text) / KP.act.show(emoji, text, opts)
-   · 상단 🔊 음소거 토글(기본 ON, localStorage knplay_sfx), 첫 터치·키 입력에 AudioContext 자동 resume
-   · 미지원 브라우저에서도 무오류(try/catch) — 소리는 언제나 '보너스'로만 동작한다. */
 (function () {
   'use strict';
   var KP = window.KP = window.KP || {};
@@ -10,8 +6,6 @@
   try { enabled = localStorage.getItem(KEY) !== '0'; } catch (e) {}
   var ac = null, master = null;
 
-  /* ---------- 실제 사람 목소리 추임새 클립 (2026-12-21 · speech CLI 생성 mp3 · shared/sfx/*.mp3) ----------
-     · 브라우저 speechSynthesis 기계음보다 먼저 실제 목소리 mp3를 재생하고, 로드/재생 실패 시에만 기존 합성음으로 폴백. */
   var BASE = '';
   try { var _cs = document.currentScript; if (_cs && _cs.src) BASE = _cs.src.replace(/[^\/]*$/, ''); } catch (e) {}
   var VOICE_CLIPS = ['assa', 'jjak', 'jjok', 'ttadak', 'godori', 'cheongdan', 'hongdan', 'chodan', 'pansweep', 'poktan', 'ppeok', 'hundeul', 'won-go', 'tu-go', 'sseu-ri-go', 'po-go', 'stop', 'pibak', 'gwangbak', 'gobak', 'hanpan', 'sseuksseuk', 'ssaetda'];
@@ -36,7 +30,7 @@
     return (window.KP_CLIP_BASE || '../shared/sfx/') + file + '.mp3';
   }
   function playVoice(key, vol, fallbackText, fallbackLang) {
-    if (!enabled || !key) return false;
+    if (!enabled || !key || (KP.lang && KP.lang !== 'ko')) return false;
     if (VOICE_CLIPS.indexOf(key) < 0) return false;
     try {
       var a = voiceEls[key];
@@ -49,24 +43,10 @@
       a.volume = vol == null ? 0.95 : vol;
       try { a.currentTime = 0; } catch (e) {}
       var p = a.play();
-      if (p && p.catch) {
-        p.catch(function () { /* 자동재생 제한·파일 없음 → 기존 합성음으로 폴백 */
-          if (fallbackText && enabled) speakSynth(fallbackText, fallbackLang);
-        });
-      }
+      if (p && p.catch) p.catch(function () {});
       return true;
     } catch (e) { return false; }
   }
-  function warmVoices() {
-    for (var i = 0; i < VOICE_CLIPS.length; i++) {
-      var k = VOICE_CLIPS[i];
-      if (!voiceEls[k]) { try { var a = new Audio(); a.preload = 'auto'; a.src = clipUrl(k); voiceEls[k] = a; } catch (e) {} }
-    }
-  }
-  try {
-    window.addEventListener('pointerdown', function once() { window.removeEventListener('pointerdown', once); warmVoices(); warmSamples(); }, { passive: true, once: true });
-  } catch (e) {}
-
   function getCtx() {
     if (ac) return ac;
     try {
@@ -339,6 +319,7 @@
   /* clipUrl(file) 은 위 사람 목소리 클립 블록의 공용 함수(현재 스크립트 위치 기준 shared/sfx/)를 그대로 쓴다 */
   function speakClip(name) {
     if (!enabled) return false;
+    if (KP.lang && KP.lang !== 'ko') return false;
     var file = CLIPS[name] || name;
     if (!file) return false;
     try {
@@ -384,17 +365,15 @@
     var pool = [];
     for (var i = 0; i < 2; i++) {            /* 2보이스 풀: 빠른 연속 재생(카드 딜·칩 쌓기)도 겹쳐 재생 */
       try {
-        var a = new Audio(clipUrl(file));
-        a.preload = 'auto';
+        var a = new Audio();
+        a.preload = 'none';
+        a.src = clipUrl(file);
         a.setAttribute('data-kp-sample', file);
         pool.push(a);
       } catch (e) {}
     }
     samplePools[file] = pool;
     return pool;
-  }
-  function warmSamples() {
-    for (var k in SAMPLE_FILES) { if (SAMPLE_FILES.hasOwnProperty(k)) { try { samplePool(k); } catch (e) {} } }
   }
   /* 실제 샘플 재생 시도. 재생 요청 성공 시 true, 실패(reject)하면 onFail(합성 폴백) 호출. */
   function playSample(name, onFail) {
@@ -415,6 +394,7 @@
   }
   var lastPlay = { n: '', t: 0 };
   function playSynth(name) {
+    if (!enabled) return;
     try {
       var c = getCtx(); if (!c) return;
       resume();
@@ -428,54 +408,40 @@
     try {
       var now = Date.now();
       /* win/lose 중복만 180ms 가드. 같은 이름 연타(카드 딜·칩·돌 연속)는 2보이스 풀로 겹쳐 재생. */
-      if (now - lastPlay.t < 180 && (name === 'win' || name === 'lose')) return;
+      if (name === lastPlay.n && now - lastPlay.t < 180 && (name === 'win' || name === 'lose')) return;
       lastPlay = { n: name, t: now };
     } catch (e) {}
     if (playSample(name, function () { playSynth(name); })) return;   /* 실제 사물 녹음 우선 */
     playSynth(name);                                                   /* 파일 없음·미매핑 → 기존 합성음 */
   }
 
-  /* ---------- 현지어 음성 (speechSynthesis, 미지원·실패 시 조용히 무시) ---------- */
-  var VOICE_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-TW', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' };
-  function speakMelody(text) {
-    /* speechSynthesis 미지원·실패 시 폴백: 글자 수에 맞춘 짧은 멜로디 */
-    try {
-      var c = getCtx(); if (!c) return; resume();
-      var hash = 0; for (var i = 0; i < String(text).length; i++) hash = (hash * 31 + String(text).charCodeAt(i)) & 0xffff;
-      var scale = [523, 587, 659, 784, 880, 988, 1047];
-      for (var k = 0; k < 4; k++) tone(c, scale[(hash >> (k * 3)) % scale.length], 0.09, 'triangle', 0.2, k * 0.09);
-    } catch (e) {}
-  }
-  function speakSynth(text, lang) {
-    if (!enabled || !text) return;
-    try {
-      if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) { speakMelody(text); return; }
-      var syn = window.speechSynthesis;
-      try { syn.cancel(); } catch (e) {}
-      var u = new window.SpeechSynthesisUtterance(String(text));
-      var lg = lang || (window.KP && KP.lang) || 'ko';
-      u.lang = VOICE_LANG[lg] || lg;
-      u.rate = 1.05; u.pitch = 1.05; u.volume = 0.95;
-      syn.speak(u);
-    } catch (e) {}
-  }
-
   function speak(text, lang) {
-    if (!enabled || !text) return;
-    var lg = lang || (window.KP && KP.lang) || 'ko';
-    if (lg === 'ko') {
-      var key = voiceKeyOf(text);
-      if (key && playVoice(key, 0.95, text, lang)) return;
-    }
-    speakSynth(text, lang);
+    if (!enabled || !text || (lang || KP.lang || 'ko') !== 'ko') return false;
+    return playVoice(voiceKeyOf(text), 0.95);
   }
-
+  function stopClips() {
+    if (KP.voice && KP.voice.stop) KP.voice.stop();
+    function pause(a) { try { a.pause(); } catch (e) {} }
+    Object.keys(voiceEls).forEach(function (k) { pause(voiceEls[k]); });
+    Object.keys(clipCache).forEach(function (k) { pause(clipCache[k]); });
+    Object.keys(samplePools).forEach(function (k) { samplePools[k].forEach(pause); });
+  }
+  var scene = document.getElementById('gameview');
+  if (scene && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (scene.hidden) {
+        stopClips();
+        if (KP.voice && KP.voice.clear) KP.voice.clear();
+      }
+    }).observe(scene, { attributes: true, attributeFilter: ['hidden'] });
+  }
   function setEnabled(v) {
     enabled = !!v;
     try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
     var b = document.getElementById('sfxbtn');
     if (b) { b.textContent = enabled ? '🔊' : '🔇'; b.setAttribute('aria-pressed', enabled ? 'true' : 'false'); }
-    if (!enabled) { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {} }
+    if (master) master.gain.value = enabled ? 0.42 : 0;
+    if (!enabled) stopClips();
   }
 
   /* ---------- 액션 배지 팝업 (큰 손가락 제스처 + 숫자/배지) ---------- */
@@ -519,7 +485,7 @@
     }
     if (!window.__kpSfxResume) {
       window.__kpSfxResume = 1;
-      var on = function () { resume(); };
+      var on = function () { if (enabled) resume(); };
       try {
         document.addEventListener('pointerdown', on, { passive: true });
         document.addEventListener('touchstart', on, { passive: true });
@@ -531,6 +497,6 @@
   }
   try { bind(); document.addEventListener('DOMContentLoaded', bind); } catch (e) {}
 
-  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speakSynth, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind, sample: playSample, hasSample: function (n) { return !!sampleFileOf(n); } };
+  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speak, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind, sample: playSample, hasSample: function (n) { return !!sampleFileOf(n); } };
   KP.act = { show: actShow };
 })();

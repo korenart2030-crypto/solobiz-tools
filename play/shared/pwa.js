@@ -7,7 +7,7 @@
   var IS_GAMEOK_HOST = /(^|\.)gameok\.net$/i.test(location.hostname || '');
   var IS_KORENART_HOST = /(^|\.)korenart\.kr$/i.test(location.hostname || '');
   var K_CNT = 'knplay_rounds_v1', K_COOLDOWN = 'knplay_install_cooldown_v1', K_INSTALLED = 'knplay_installed_v1';
-  var K_REWARD = 'knplay_install_reward_v1', K_BOOKVIEW = 'knplay_bookviews_v1', K_BOOKOFFER = 'knplay_book_offer_v1';
+  var K_REWARD = 'knplay_install_reward_v1', K_BOOKVIEW = 'knplay_bookviews_v1';
   var K_PICKLE = 'korenart_pickle_bonus_v1';          /* korenart.kr 스토어와 공용: {remaining, at} (30일 보존) */
   var K_PASS = 'knplay_allgames_pass_v1';             /* KP.gate 와 공용: {left, at} — 전 게임 N판 프리패스 */
   var COOLDOWN_ROUNDS = 4;                            /* '나중에' 닫기 후 4판 동안 다시 띄우지 않음 */
@@ -134,7 +134,6 @@
     if (isAppContext()) { deferred = null; showTopInstallBtn(); return; }   /* 앱 안·앱에서 넘어온 경우 설치 유도 금지 */
     deferred = e;
     showTopInstallBtn();
-    if (wantInstall) doInstallPromo();
   });
   window.addEventListener('appinstalled', function () {
     deferred = null;
@@ -165,7 +164,7 @@
   function showTopInstallBtn() {
     var b = document.getElementById('pwa-install-btn');
     if (!b) return;
-    b.hidden = alreadyInstalled() || (!deferred && !wantInstall && !promoShown);
+    b.hidden = alreadyInstalled() || (!deferred && !/(?:[?&])install=1(?:&|$)/.test(location.search || ''));
   }
 
   function escXml(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -393,57 +392,12 @@
     if (!modal) { try { document.body.classList.remove('gate-open'); } catch (e) {} }
   }
 
-  /* ---------- ?install=1 (Chrome Intent 진입): 설치 배너/버튼 강조 + 자동으로 설치 안내 ---------- */
-  var wantInstall = false, promoShown = false;
-  function doInstallPromo() {
-    if (promoShown || alreadyInstalled()) return;
-    /* 2026-12-22 — korenart.kr(마스터 프레임이 있는 페이지)에서는 ?install=1 설치 모달을 마스터 프레임이 띄운다.
-       여기서는 설치 모달을 띄우거나 URL 쿼리를 지우지 않는다(스크립트 로드 순서와 무관하게 호스트로 판단). */
-    if (IS_KORENART_HOST || window.KORENART_MASTER_FRAME) { wantInstall = false; return; }
-    promoShown = true; wantInstall = false;
-    var b = document.getElementById('pwa-install-btn');
-    if (b) { b.hidden = false; b.classList.add('pwa-install-glow'); }
-    try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
-    if (!modal && !rewardModal) openModal(deferred ? 'prompt' : (isIos ? 'ios' : (androidBranch() ? 'android' : 'fallback')));
-  }
-  try { wantInstall = /(?:[?&])install=1(?:&|$)/.test(location.search || ''); } catch (e) {}
-  if (IS_KORENART_HOST) wantInstall = false;   /* korenart.kr 의 ?install=1 은 마스터 프레임 설치 모달이 담당 */
-  /* 2026-12-22 — korenart.kr(마스터 프레임이 있는 페이지)에서는 ?install=1 설치 모달을 마스터 프레임이 띄운다.
-     여기서는 같은 URL 의 install=1 을 가로채지 않는다 (URL 쿼리 유지 · 중복 모달 방지). */
-  if (wantInstall) {
-    setTimeout(function () {
-      if (window.KORENART_MASTER_FRAME) {
-        wantInstall = false;
-        try { var _hb2 = document.getElementById('pwa-install-btn'); if (_hb2) _hb2.hidden = true; } catch (e) {}
-      }
-    }, 0);
-  }
-  if (wantInstall && !alreadyInstalled()) {
-    var _ib = document.getElementById('pwa-install-btn');
-    if (_ib) { _ib.hidden = false; _ib.classList.add('pwa-install-glow'); }
-    setTimeout(function () { if (wantInstall) doInstallPromo(); }, 1600);   /* beforeinstallprompt 가 늦게 와도 1.6s 안에 잡힘 */
-  } else if (wantInstall) {
-    try { var _hb = document.getElementById('pwa-install-btn'); if (_hb) _hb.hidden = true; } catch (e) {}
-  }
-
-  /* ---------- 트리거 ---------- */
-  /* 게임 1판/스테이지/퀴즈 완료 직후 (core.js·quiz.js): 결과 화면에서만, 2판째부터 */
   function onRoundComplete() {
-    var n = rounds() + 1;
-    setLs(K_CNT, String(n));
-    if (alreadyInstalled()) return;
-    if (n < 2 || !eligible()) return;
-    setTimeout(function () { if (eligible() && !document.getElementById('kp-gate') && !rewardModal) openModal(); }, 800);
+    setLs(K_CNT, String(rounds() + 1));
   }
-  /* 책(korenart.kr 스토어·리더) 연동 훅: 화면 열람 1회마다 호출 → 6번째에 부드러운 배너 1회 제안 */
   function bookView() {
     var v = (parseInt(ls(K_BOOKVIEW) || '0', 10) || 0) + 1;
     setLs(K_BOOKVIEW, String(v));
-    if (alreadyInstalled() || modal || rewardModal) return;
-    if (v !== 6) return;                                  /* 5~6화면 열람 시점 1회 */
-    if (ls(K_BOOKOFFER) === '1') return;
-    setLs(K_BOOKOFFER, '1');
-    setTimeout(function () { if (!document.getElementById('kp-gate')) openModal('book'); }, 600);
   }
 
   KP.pwa = {

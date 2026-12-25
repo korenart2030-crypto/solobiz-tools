@@ -865,9 +865,32 @@
   function fmtTickets(n) { return String(T.tickets).replace('{N}', String(n)); }
 
   var utilEl = null;
+  function restoreControl(control) {
+    if (!control || control === document.body) return;
+    if (!control.isConnected && utilEl) {
+      var kind = control.getAttribute('data-mpf');
+      if (!kind) return;
+      control = Array.from(utilEl.querySelectorAll('[data-mpf]')).find(function (b) {
+        return b.getAttribute('data-mpf') === kind;
+      });
+    }
+    if (control && !control.disabled && control.getClientRects().length) {
+      try { control.focus({ preventScroll: true }); } catch (e) { control.focus(); }
+    }
+  }
   function renderUtil() {
     if (!utilEl) return;
     var st = memberState();
+    var tl = window.KTlLoop;
+    var tbt = tl ? tl.badgeText() : (tl && tl.isVip && tl.isVip() ? T.vip : fmtTickets(st.credits));
+    tbt = String(tbt == null ? '' : tbt).replace(/^(?:🎫|👑)\s*/u, '');
+    var oldBadge = utilEl.querySelector('[data-mpf=tickets]');
+    if (!st.logged && oldBadge && utilEl.querySelector('[data-mpf=signup]') && utilEl.querySelector('[data-mpf=login]')) {
+      if (oldBadge.textContent !== tbt) setLbl(oldBadge, tbt);
+      oldBadge.classList.toggle('is-vip', !!(tl && tl.isVip && tl.isVip()));
+      return;
+    }
+    var focusedControl = utilEl.contains(document.activeElement) ? document.activeElement : null;
     utilEl.innerHTML = '';
     function addBtn(cls, label, attrs, shortLabel) {
       var b = el('button', Object.assign({ type: 'button', class: 'mpf-ubtn ' + (cls || '') }, attrs || {}));
@@ -882,9 +905,6 @@
       return a;
     }
     /* 🎫 무료 열람권 N장 (또는 👑 VIP 무제한) — 로그인 여부와 관계없이 항상 표시 (body.playing 게임 플레이 중에만 CSS 로 숨김) */
-    var tl = window.KTlLoop;
-    var tbt = tl ? tl.badgeText() : (tl && tl.isVip && tl.isVip() ? T.vip : fmtTickets(st.credits));
-    tbt = String(tbt == null ? '' : tbt).replace(/^(?:🎫|👑)\s*/u, '');
     var badge = addBtn('mpf-ubtn--ticket' + ((tl && tl.isVip && tl.isVip()) ? ' is-vip' : ''), tbt, { 'data-mpf': 'tickets', 'data-ktl-badge': '1' });
     badge.addEventListener('click', function () { if (window.KTlLoop && KTlLoop.openModal) { try { KTlLoop.openModal(); } catch (e) {} } else { location.href = memberHome(); } });
     if (st.logged) {
@@ -900,12 +920,13 @@
     } else {
       /* 2026-12-23 u1 — 로그인·무료등록은 페이지 이동 없이 제자리 팝업(앱 설정과 동일)으로 연다 — 3대 서비스 공통 */
       var loginBtn = addBtn('', T.login, { 'data-mpf': 'login' }, TSX.login);
-      loginBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('login'); });
+      loginBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('login', { opener: ev.currentTarget }); });
       var signupBtn = addBtn('mpf-ubtn--signup', T.signup, { 'data-mpf': 'signup' }, TSX.signup);
-      signupBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('signup'); });
+      signupBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('signup', { opener: ev.currentTarget }); });
     }
     var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' }, TSX.start);
     sb.addEventListener('click', openStart);
+    restoreControl(focusedControl);
     if (INAPP) {
       /* 앱 안에서는 반대 도메인 링크도 history 를 쌓지 않고 교체 이동 */
       utilEl.querySelectorAll('a[href]').forEach(function (a) {
@@ -929,13 +950,13 @@
     es: { aria: 'Newsletter', label: 'Escribe tu correo — 1 Pase de Libro gratis al instante', ph: 'name@example.com', btn: 'Conseguir 1 libro gratis →', note: 'Al pulsar « Conseguir 1 libro gratis » se suma 1 Pase de Libro al instante · Política de privacidad · boletín semanal', ok: '✓ Registro completado — ¡1 Pase de Libro añadido!', emailErr: 'Introduce una dirección de correo válida.', err: 'Inténtalo de nuevo en un momento.' }
   };
   var AUTH = {
-    ko: { loginT: '로그인', loginS: '이메일을 넣고 [다음 · 6자리 번호 입력]을 누르면 6자리 간편 번호 숫자판이 열려요. 이 기기에서는 다음부터 자동으로 로그인됩니다.', signupT: '무료 등록', signupS: '이메일로 등록하고 6자리 간편 번호를 설정하세요. 등록 후 내 계정에서 열람권을 확인할 수 있어요.', email: '이메일', loginB: '다음 · 6자리 번호 입력', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 6자리 간편 번호를 입력해 주세요.', sentSignup: '✓ 등록 완료 — 이제 6자리 간편 번호를 정해 주세요.', emailExists: '이미 가입된 이메일이에요 — 6자리 간편 번호로 바로 로그인해 주세요!', forgotLink: '번호를 잊으셨나요? 이메일 인증코드로 재설정', forgotSent: '✓ 인증코드를 메일로 보냈어요 — 메일의 코드로 6자리 번호를 다시 정할 수 있어요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '가입하면 개인정보 처리방침과 주 1회 뉴스레터 수신에 동의하는 것으로 봅니다 (언제든 해지).' },
-    en: { loginT: 'Log in', loginS: 'Enter your email and tap [Next · 6-digit code] — the 6-digit quick PIN pad opens. On this device you’ll be signed in automatically next time.', signupT: 'Free sign-up', signupS: 'Enter your email to get 1 free book credit instantly, then set your 6-digit quick PIN.', email: 'Email', loginB: 'Next · enter 6-digit code', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ Please enter your 6-digit quick PIN.', sentSignup: '✓ Signed up — now set your 6-digit quick PIN.', emailExists: 'This email is already registered — log in right away with your 6-digit quick PIN!', forgotLink: 'Forgot your PIN? Reset it with an email verification code', forgotSent: '✓ We sent a verification code by email — use it to set a new 6-digit PIN.', busy: 'Working…', need: 'Please enter your email address.', cons: 'By signing up you agree to the Privacy Policy and the weekly newsletter (unsubscribe anytime).' },
-    ja: { loginT: 'ログイン', loginS: 'メールアドレスを入れて［次へ・6桁の暗証番号入力］を押すと、6桁の暗証番号パッドが開きます。この端末では次回から自動でログインされます。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与し、そのまま6桁の暗証番号を決めます。', email: 'メールアドレス', loginB: '次へ・6桁の暗証番号入力', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ 6桁の暗証番号を入力してください。', sentSignup: '✓ 登録完了 — 続けて6桁の暗証番号を決めてください。', emailExists: 'すでに登録済みのメールアドレスです — 6桁の暗証番号ですぐログインできます！', forgotLink: '暗証番号を忘れた方 — メール認証コードで再設定', forgotSent: '✓ 認証コードをメールで送りました — メールのコードで6桁の番号を決め直せます。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: '登録するとプライバシーポリシーと週1回のニュースレター配信に同意したものとみなします（いつでも停止可）。' },
-    zh: { loginT: '登入', loginS: '輸入電子郵件並按［下一步・輸入 6 位數簡易密碼］，就會打開 6 位數密碼鍵盤。在這台裝置下次起會自動登入。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張，並馬上設定 6 位數簡易密碼。', email: '電子郵件', loginB: '下一步・輸入 6 位數密碼', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 請輸入 6 位數簡易密碼。', sentSignup: '✓ 註冊完成 — 接著請設定 6 位數簡易密碼。', emailExists: '這個電子郵件已經註冊過了 — 請用 6 位數簡易密碼直接登入！', forgotLink: '忘記密碼了嗎？用電子郵件驗證碼重新設定', forgotSent: '✓ 驗證碼已寄到信箱 — 用信中的驗證碼即可重新設定 6 位數密碼。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '註冊即表示同意隱私權政策與每週電子報（可隨時取消）。' },
-    de: { loginT: 'Anmelden', loginS: 'E-Mail eingeben und auf [Weiter · 6-stellige PIN eingeben] tippen – das 6-stellige PIN-Tastenfeld öffnet sich. Auf diesem Gerät bleiben Sie ab dem nächsten Mal automatisch angemeldet.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten – danach legen Sie Ihre 6-stellige PIN fest.', email: 'E-Mail', loginB: 'Weiter · 6-stellige PIN eingeben', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Bitte geben Sie Ihre 6-stellige PIN ein.', sentSignup: '✓ Registriert — legen Sie jetzt Ihre 6-stellige PIN fest.', emailExists: 'Diese E-Mail ist bereits registriert – melden Sie sich sofort mit Ihrer 6-stelligen PIN an!', forgotLink: 'PIN vergessen? Mit einem E-Mail-Bestätigungscode zurücksetzen', forgotSent: '✓ Wir haben einen Bestätigungscode per E-Mail gesendet – damit legen Sie eine neue 6-stellige PIN fest.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Mit der Anmeldung stimmen Sie der Datenschutzerklärung und dem wöchentlichen Newsletter zu (jederzeit kündbar).' },
-    fr: { loginT: 'Connexion', loginS: 'Saisissez votre e-mail et touchez [Suivant · code à 6 chiffres] : le pavé du code PIN à 6 chiffres s’ouvre. Sur cet appareil, vous serez connecté(e) automatiquement la prochaine fois.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement, puis choisissez votre code PIN à 6 chiffres.', email: 'E-mail', loginB: 'Suivant · saisir le code à 6 chiffres', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Veuillez saisir votre code PIN à 6 chiffres.', sentSignup: '✓ Inscription terminée — choisissez maintenant votre code PIN à 6 chiffres.', emailExists: 'Cet e-mail est déjà inscrit — connectez-vous tout de suite avec votre code PIN à 6 chiffres !', forgotLink: 'Code PIN oublié ? Réinitialisez-le avec un code de vérification par e-mail', forgotSent: '✓ Nous avons envoyé un code de vérification par e-mail — utilisez-le pour choisir un nouveau code PIN à 6 chiffres.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'En vous inscrivant, vous acceptez la Politique de confidentialité et la lettre hebdomadaire (résiliable à tout moment).' },
-    es: { loginT: 'Entrar', loginS: 'Escribe tu correo y pulsa [Siguiente · código de 6 dígitos]: se abre el teclado del PIN de 6 dígitos. En este dispositivo entrarás automáticamente la próxima vez.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante; después eliges tu PIN de 6 dígitos.', email: 'Correo', loginB: 'Siguiente · escribir código de 6 dígitos', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ Escribe tu PIN de 6 dígitos.', sentSignup: '✓ Registro completado — ahora elige tu PIN de 6 dígitos.', emailExists: 'Este correo ya está registrado — ¡inicia sesión al instante con tu PIN de 6 dígitos!', forgotLink: '¿Olvidaste tu PIN? Restablécelo con un código de verificación por correo', forgotSent: '✓ Enviamos un código de verificación a tu correo: úsalo para elegir un nuevo PIN de 6 dígitos.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Al registrarte aceptas la Política de privacidad y el boletín semanal (puedes cancelar cuando quieras).' }
+    ko: { loginT: '로그인', loginS: '이메일을 넣고 [다음 · 6자리 번호 입력]을 누르면 6자리 간편 번호 숫자판이 열려요. 이 기기에서는 다음부터 자동으로 로그인됩니다.', signupT: '무료 등록', signupS: '이메일로 등록하고 6자리 간편 번호를 설정하세요. 등록 후 내 계정에서 열람권을 확인할 수 있어요.', email: '이메일', loginB: '다음 · 6자리 번호 입력', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 6자리 간편 번호를 입력해 주세요.', sentSignup: '✓ 등록 완료 — 이제 6자리 간편 번호를 정해 주세요.', emailExists: '이미 가입된 이메일이에요 — 6자리 간편 번호로 바로 로그인해 주세요!', forgotLink: '번호를 잊으셨나요? 이메일 인증코드로 재설정', forgotSent: '✓ 인증코드를 메일로 보냈어요 — 메일의 코드로 6자리 번호를 다시 정할 수 있어요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '개인정보 처리방침과 주 1회 뉴스레터 수신에 동의합니다. 뉴스레터는 언제든 해지할 수 있습니다.' },
+    en: { loginT: 'Log in', loginS: 'Enter your email and tap [Next · 6-digit code] — the 6-digit quick PIN pad opens. On this device you’ll be signed in automatically next time.', signupT: 'Free sign-up', signupS: 'Enter your email to get 1 free book credit instantly, then set your 6-digit quick PIN.', email: 'Email', loginB: 'Next · enter 6-digit code', signupB: 'Sign up free', close: 'Close', sentLogin: '✓ Please enter your 6-digit quick PIN.', sentSignup: '✓ Signed up — now set your 6-digit quick PIN.', emailExists: 'This email is already registered — log in right away with your 6-digit quick PIN!', forgotLink: 'Forgot your PIN? Reset it with an email verification code', forgotSent: '✓ We sent a verification code by email — use it to set a new 6-digit PIN.', busy: 'Working…', need: 'Please enter your email address.', cons: 'I agree to the privacy policy and the weekly newsletter. I can unsubscribe at any time.' },
+    ja: { loginT: 'ログイン', loginS: 'メールアドレスを入れて［次へ・6桁の暗証番号入力］を押すと、6桁の暗証番号パッドが開きます。この端末では次回から自動でログインされます。', signupT: '無料登録', signupS: 'メールアドレスだけで無料閲覧券1枚をすぐ付与し、そのまま6桁の暗証番号を決めます。', email: 'メールアドレス', loginB: '次へ・6桁の暗証番号入力', signupB: '無料登録する', close: '閉じる', sentLogin: '✓ 6桁の暗証番号を入力してください。', sentSignup: '✓ 登録完了 — 続けて6桁の暗証番号を決めてください。', emailExists: 'すでに登録済みのメールアドレスです — 6桁の暗証番号ですぐログインできます！', forgotLink: '暗証番号を忘れた方 — メール認証コードで再設定', forgotSent: '✓ 認証コードをメールで送りました — メールのコードで6桁の番号を決め直せます。', busy: '処理中…', need: 'メールアドレスを入力してください。', cons: 'プライバシーポリシーと週1回のメール配信に同意します。配信はいつでも停止できます。' },
+    zh: { loginT: '登入', loginS: '輸入電子郵件並按［下一步・輸入 6 位數簡易密碼］，就會打開 6 位數密碼鍵盤。在這台裝置下次起會自動登入。', signupT: '免費註冊', signupS: '只要填寫電子郵件，立即贈送免費閱覽券 1 張，並馬上設定 6 位數簡易密碼。', email: '電子郵件', loginB: '下一步・輸入 6 位數密碼', signupB: '免費註冊', close: '關閉', sentLogin: '✓ 請輸入 6 位數簡易密碼。', sentSignup: '✓ 註冊完成 — 接著請設定 6 位數簡易密碼。', emailExists: '這個電子郵件已經註冊過了 — 請用 6 位數簡易密碼直接登入！', forgotLink: '忘記密碼了嗎？用電子郵件驗證碼重新設定', forgotSent: '✓ 驗證碼已寄到信箱 — 用信中的驗證碼即可重新設定 6 位數密碼。', busy: '處理中…', need: '請輸入電子郵件地址。', cons: '我同意隱私權政策並訂閱每週電子報。我可以隨時取消訂閱。' },
+    de: { loginT: 'Anmelden', loginS: 'E-Mail eingeben und auf [Weiter · 6-stellige PIN eingeben] tippen – das 6-stellige PIN-Tastenfeld öffnet sich. Auf diesem Gerät bleiben Sie ab dem nächsten Mal automatisch angemeldet.', signupT: 'Kostenlos anmelden', signupS: 'E-Mail eingeben und sofort 1 Gratis-Buch-Pass erhalten – danach legen Sie Ihre 6-stellige PIN fest.', email: 'E-Mail', loginB: 'Weiter · 6-stellige PIN eingeben', signupB: 'Kostenlos anmelden', close: 'Schließen', sentLogin: '✓ Bitte geben Sie Ihre 6-stellige PIN ein.', sentSignup: '✓ Registriert — legen Sie jetzt Ihre 6-stellige PIN fest.', emailExists: 'Diese E-Mail ist bereits registriert – melden Sie sich sofort mit Ihrer 6-stelligen PIN an!', forgotLink: 'PIN vergessen? Mit einem E-Mail-Bestätigungscode zurücksetzen', forgotSent: '✓ Wir haben einen Bestätigungscode per E-Mail gesendet – damit legen Sie eine neue 6-stellige PIN fest.', busy: 'Wird verarbeitet…', need: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', cons: 'Ich stimme der Datenschutzerklärung und dem wöchentlichen Newsletter zu. Ich kann ihn jederzeit abbestellen.' },
+    fr: { loginT: 'Connexion', loginS: 'Saisissez votre e-mail et touchez [Suivant · code à 6 chiffres] : le pavé du code PIN à 6 chiffres s’ouvre. Sur cet appareil, vous serez connecté(e) automatiquement la prochaine fois.', signupT: 'Inscription gratuite', signupS: 'Entrez votre e-mail et recevez 1 Pass Livre immédiatement, puis choisissez votre code PIN à 6 chiffres.', email: 'E-mail', loginB: 'Suivant · saisir le code à 6 chiffres', signupB: 'S’inscrire gratuitement', close: 'Fermer', sentLogin: '✓ Veuillez saisir votre code PIN à 6 chiffres.', sentSignup: '✓ Inscription terminée — choisissez maintenant votre code PIN à 6 chiffres.', emailExists: 'Cet e-mail est déjà inscrit — connectez-vous tout de suite avec votre code PIN à 6 chiffres !', forgotLink: 'Code PIN oublié ? Réinitialisez-le avec un code de vérification par e-mail', forgotSent: '✓ Nous avons envoyé un code de vérification par e-mail — utilisez-le pour choisir un nouveau code PIN à 6 chiffres.', busy: 'Traitement…', need: 'Veuillez saisir votre adresse e-mail.', cons: 'J’accepte la politique de confidentialité et la lettre hebdomadaire. Je peux me désabonner à tout moment.' },
+    es: { loginT: 'Entrar', loginS: 'Escribe tu correo y pulsa [Siguiente · código de 6 dígitos]: se abre el teclado del PIN de 6 dígitos. En este dispositivo entrarás automáticamente la próxima vez.', signupT: 'Registro gratis', signupS: 'Escribe tu correo y recibe 1 Pase de Libro al instante; después eliges tu PIN de 6 dígitos.', email: 'Correo', loginB: 'Siguiente · escribir código de 6 dígitos', signupB: 'Registrarme gratis', close: 'Cerrar', sentLogin: '✓ Escribe tu PIN de 6 dígitos.', sentSignup: '✓ Registro completado — ahora elige tu PIN de 6 dígitos.', emailExists: 'Este correo ya está registrado — ¡inicia sesión al instante con tu PIN de 6 dígitos!', forgotLink: '¿Olvidaste tu PIN? Restablécelo con un código de verificación por correo', forgotSent: '✓ Enviamos un código de verificación a tu correo: úsalo para elegir un nuevo PIN de 6 dígitos.', busy: 'Procesando…', need: 'Escribe tu dirección de correo.', cons: 'Acepto la política de privacidad y el boletín semanal. Puedo cancelar la suscripción en cualquier momento.' }
   };
   var AUTH_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
   function authT() { return AUTH[LANG] || AUTH.en; }
@@ -977,30 +998,8 @@
         var email = ((inp && inp.value) || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = m.emailErr; } try { inp.focus(); } catch (e) {} return; }
         if (btn) { btn.disabled = true; btn.textContent = t.busy; }
-        apiPost('signup', { email: email, lang: LANG, consent_newsletter: true, consent_privacy: true, interests: ['book'] }) /* KPB_HOTFIX_73098 */.then(function (data) {
-          if (btn) { btn.disabled = false; btn.textContent = m.btn; }
-          if (data && data.token) { saveSession(data.token, data.member, email); }
-          if (msg) { msg.setAttribute('data-km-tone', 'ok'); msg.textContent = m.ok; }
-          try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
-          refresh();
-          try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
-          try { if (data && data.token) { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'signup_done'); } } catch (eKbI) {}
-          try { if (data && data.token) { var __hrGo = function () { try { location.reload(); } catch (e) {} }; __hrGo.__kpKeepAlive = true; setTimeout(__hrGo, 700); } } catch (e) {}  /* W151_73098 */
-        }).catch(function (err) {
-          if (btn) { btn.disabled = false; btn.textContent = m.btn; }
-          if (err && err.code === 'EMAIL_EXISTS') {
-
-            if (msg) { msg.setAttribute('data-km-tone', 'ok'); msg.textContent = t.emailExists || (t.sentLogin || m.err); }
-            try { if (window.korenPet && korenPet.say) korenPet.say('login_guide'); } catch (eKbE) {}
-            var __exGo = function () {
-              try {
-                if (window.KorenartPin6 && typeof window.KorenartPin6.openPad === 'function') { window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG }); return; }
-              } catch (eExP) {}
-              ensurePin6(function () { try { if (window.KorenartPin6 && window.KorenartPin6.openPad) window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG }); else openAuth('login', { email: email, bubbleKey: 'login_guide' }); } catch (eExP2) {} });
-            };
-            __exGo.__kpKeepAlive = true; setTimeout(__exGo, 650);
-          } else if (msg) { msg.setAttribute('data-km-tone', 'err'); msg.textContent = (err && err.message) || m.err; /* KPB_HOTFIX_73098 */ }
-        });
+        if (btn) { btn.disabled = false; btn.textContent = m.btn; }
+        openAuth('signup',{email:email});
       });
     } catch (e) {}
   }
@@ -1026,13 +1025,23 @@
   }
 
   /* 로그인 / 무료등록 — 앱 설정과 같은 제자리 팝업 */
-  var AUTH_OV = null;
+  var AUTH_OV = null, previousFocus = null;
   function closeAuth() {
     try { if (AUTH_OV && AUTH_OV.parentNode) AUTH_OV.parentNode.removeChild(AUTH_OV); } catch (e) {}
     AUTH_OV = null;
+    restoreControl(previousFocus);
+    previousFocus = null;
     try { document.removeEventListener('keydown', authEsc, true); } catch (e) {}
   }
-  function authEsc(ev) { if (ev.key === 'Escape') { try { ev.stopPropagation(); } catch (e) {} closeAuth(); } }
+  function authEsc(ev) {
+    if (ev.key === 'Tab' && AUTH_OV) {
+      var nodes = Array.from(AUTH_OV.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')).filter(function (el) {return el.getClientRects().length;});
+      var next = ev.shiftKey ? nodes[nodes.length - 1] : nodes[0];
+      if (next && ((!ev.shiftKey && document.activeElement === nodes[nodes.length - 1]) || (ev.shiftKey && document.activeElement === nodes[0]))) {
+        ev.preventDefault(); next.focus();
+      }
+    }
+    if (ev.key === 'Escape') { try { ev.stopPropagation(); } catch (e) {} closeAuth(); } }
 
   /* 2026-12-24 Wave 15.1 #73098 — 6자리 PIN 설정 안내를 앱 설정(무료 등록) 팝업에서도 자연 연결: pin6-wire 모듈 로더 */
   var __pin6Wait = [], __pin6Loading = false;
@@ -1072,21 +1081,23 @@
       var presetEmail = String(opts.email || '').trim();
       var bubbleKey = opts.bubbleKey || 'login_guide';
       var ov = document.createElement('div');
+      previousFocus = opts.opener || document.activeElement;
       ov.id = 'mpf-auth-ov';
+      ov.setAttribute('aria-labelledby','mpf-auth-title');
       ov.setAttribute('role', 'dialog');
       ov.setAttribute('aria-modal', 'true');
-      ov.style.cssText = 'position:fixed;inset:0;z-index:99995;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
       var card = document.createElement('div');
       card.style.cssText = 'position:relative;width:100%;max-width:380px;max-height:86vh;overflow:auto;background:#FFFFFF;border-radius:18px;padding:20px 18px 18px;box-shadow:0 18px 50px rgba(0,0,0,.32);font-family:inherit;color:#10368B;box-sizing:border-box;';
       card.innerHTML =
         '<button type="button" data-mpf-auth="close" aria-label="' + t.close + '" style="position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:999px;background:#EEF3FB;color:#10368B;font-size:20px;font-weight:700;line-height:1;cursor:pointer;">×</button>' +
         '<div id="mpf-auth-bubble" data-kpb-host="auth" style="margin:0 0 12px;"></div>' +
-        '<h2 style="margin:0 0 6px;font-size:20px;font-weight:800;color:#10368B;letter-spacing:-.01em;">' + (signup ? t.signupT : t.loginT) + '</h2>' +
+        '<h2 id="mpf-auth-title" style="margin:0 0 6px;font-size:20px;font-weight:800;color:#10368B;letter-spacing:-.01em;">' + (signup ? t.signupT : t.loginT) + '</h2>' +
         '<p style="margin:0 0 14px;font-size:14px;font-weight:500;line-height:1.45;color:#475569;">' + (signup ? t.signupS : t.loginS) + '</p>' +
         '<form id="mpf-auth-form" novalidate>' +
         '<label for="mpf-auth-email" style="display:block;margin:0 0 5px;font-size:13px;font-weight:600;color:#10368B;">' + t.email + '</label>' +
         '<input id="mpf-auth-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1.5px solid #C5D4EE;border-radius:12px;background:#F3F6FB;color:#1F2937;font:inherit;font-size:16px;">' +
-        (signup ? '<p style="margin:8px 0 0;font-size:11.5px;line-height:1.45;color:#64748B;font-weight:500;">' + t.cons + '</p>' : '') +
+        (signup ? '<label class="mpf-consent"><input type="checkbox" id="mpf-consent" required><span>' + t.cons + '</span></label>' : '') +
         '<p id="mpf-auth-msg" role="alert" aria-live="polite" style="margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.4;min-height:18px;color:#B3261E;"></p>' +
         '<button type="submit" id="mpf-auth-submit" style="margin-top:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:12px;background:#10368B;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer;">' + (signup ? t.signupB : t.loginB) + '</button>' +
         (!signup ? '<button type="button" id="mpf-auth-forgot" style="margin-top:8px;width:100%;min-height:36px;padding:6px 4px;border:0;border-radius:8px;background:transparent;color:#475569;font:inherit;font-size:12.5px;font-weight:600;line-height:1.45;text-decoration:underline;cursor:pointer;">' + t.forgotLink + '</button>' : '') +
@@ -1122,7 +1133,14 @@
         ev.preventDefault();
         var email = (inp.value || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = t.need;  /* W151_73098 */ try { inp.focus(); } catch (e) {} return; }
-        msg.style.color = '#475569'; msg.setAttribute('data-tone', 'info'); msg.textContent = t.busy;  /* W151_73098 */
+        if (btn.disabled) return;
+        var consent=card.querySelector('#mpf-consent');
+        if (signup && (!consent || !consent.checked)) {
+          msg.setAttribute('data-tone','err'); msg.style.color='#b3261e'; msg.textContent=t.cons;
+          if(consent) consent.focus();
+          return;
+        }
+        msg.style.color = '#475569'; msg.setAttribute('data-tone', 'info'); msg.textContent = t.busy;
         btn.disabled = true;
 
         if (!signup) {
@@ -1144,18 +1162,12 @@
               if (!__openPad()) { msg.style.color = '#B3261E'; msg.setAttribute('data-tone', 'err'); msg.textContent = missionT().err || t.need; }
             });
           };
-          apiPost('email_registered', { email: email, lang: LANG }).then(function (d) {
-            if (d && d.registered === false) {
-              /* 미가입 이메일 → 무료 등록 화면 자동 전환 (기존 흐름 유지) */
-              try { openAuth('signup', { email: email, bubbleKey: 'login_unregistered' }); return; } catch (eSw2) {}
-            }
-            goPin();
-          }).catch(function () { goPin(); });
+          goPin();
           return;
         }
         var action = 'signup';
         var payload = { email: email, lang: LANG };
-        if (signup) { payload.consent_newsletter = true; payload.consent_privacy = true; payload.interests = ['book']; } /* KPB_HOTFIX_73098 */
+        if (signup) { payload.consent_newsletter = consent.checked; payload.consent_privacy = consent.checked; payload.interests = ['book']; } /* KPB_HOTFIX_73098 */
         apiPost(action, payload).then(function (data) {
           btn.disabled = false;
           if (data && data.token) {
@@ -1445,3 +1457,45 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  if (root.dataset.mpfPage==='shop'||location.pathname.indexOf('/shop/')===0) return;
+  var groups='#mpf,#mpf-auth-ov,.mpf-modal,#my-shortcuts,#recent-favs,.hero,.vipstrip,.vcstrip,.aistrip,.nyangbar,.roommodal,.gate__box,#kp-vip-banner,.kp-spot,.kp-spot-ov,.km-modal,.km-dialog,.km-mcard,.kmf,.km-uxhub,.ac-feature,.kp-w156-card,.km-share-end,.sec__lead,.sectionhead,.kcx-pillwrap,.gv-top,.gv-body button,.gd-rulebox,.result,.km-banner,.kp-adbox,.km-hero-form,.mz-gate,.kphf-panel,.kpb-toast,.ac-hub,.km-credit-sub,.submodal,.km-hint,.km-note,.km-invite,.bookcard .cta,.hub-tools,.sec__title,.kpb-intro__text';
+  var ignore='script,style,pre,code,textarea,input,select,svg,canvas,[contenteditable],.kpb-avatar,.kp-companion,.gv-body [data-card],.gameboard,.gd-board,.kphf-face,[data-ad-status],ins';
+  var prefix=/^(\s*)(?:(?:[⭐🌟🎮🎲🧩📘📖📚📗📕📙📝🎁📩📧📨💌🔊🔉🔔📢📣📱📌💡💬🗂🎓🏆🔥🚀🎉🎊🪙🎫🎟👑💎💰🛒🌈🎯✨✉💳🔑🔓🔒📂🧠🐶🐱🏅🎤🔍✅🙌💪😺🥳👉📍🎙💸💝🌱🧡💞⚡🪄🔮🤝🗓💵🤖🎧🎵☆]\uFE0F?)\s*)+(?=[^\s])/u;
+  function clean(n) {
+    var parent=n.parentElement;
+    if(!parent||parent.closest(ignore))return;
+    var txt=n.nodeValue;
+    if(!txt||!prefix.test(txt))return;
+    var next=txt.replace(prefix,'$1');
+    if(next.trim().length>1&&parent.closest(groups)) n.nodeValue=next;
+  }
+  function scan(el){
+    if(!el || el.nodeType!==1 || el.matches(ignore))return;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    for(var t=w.nextNode();t;t=w.nextNode()) clean(t);
+  }
+  function attach(){
+    if(!document.body||root.dataset.copyReady)return;
+    root.dataset.copyReady='1';
+    document.querySelectorAll(groups).forEach(scan);
+    var observer=new MutationObserver(function(records) {
+      records.forEach(function(m) {
+        for(var i=0;i<m.addedNodes.length;i++){
+          var e=m.addedNodes[i];
+          if(e.nodeType===3){clean(e);continue}
+          if(e.nodeType!==1||e.matches(ignore))continue;
+          if(e.closest(groups))scan(e);
+          else if(e.childElementCount&&!e.closest('.gv-body,#hub-games-grid,.page'))e.querySelectorAll(groups).forEach(scan);
+        }
+      });
+    });
+    observer.observe(document.body,{subtree:true,childList:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attach,{once:true});
+  else attach();
+})();
+

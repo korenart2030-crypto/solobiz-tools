@@ -262,6 +262,7 @@
     if(content)n.textContent=content;return n;
   }
   function paid(){
+    if (w.KPDisplay && w.KPDisplay.paid()) return true;
     var api=w.KorenartMember;
     if(w.__kmReaderUnlocked&&w.__kmReaderAdSupported!==true)return true;
     try{
@@ -272,7 +273,10 @@
     }catch(e){return true}
   }
   var position=0;
-  var rotation=pages.map(function(page,i){return i===0||slots.has(i)?null:kinds[position++%kinds.length]});
+  var rotation=pages.map(function(page,i){
+    if (!i || i === pages.length-1 || i%2 === 0 || slots.has(i) || slots.has(i-1) || slots.has(i+1)) return null;
+    return kinds[position++%kinds.length];
+  });
   function update(){
     var i=pages.findIndex(function(p){return p.matches('.active,.cur,.on')});
     var next=i>=0&&rotation[i]&&!pages[i].classList.contains('mz-off')&&!paid()?i:-1;
@@ -284,7 +288,7 @@
     var card=node('aside','--'+kind),body=node('div','__body'),link=node('a','__cta',data[3]);
     card.dataset.w156Card=kind;card.dataset.w156AfterIdx=String(next);card.setAttribute('aria-label',data[0]);
     card.append(node('span','__label',data[0]),body);
-    link.href=data[4];if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored'}
+    link.href=data[4];if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored nofollow'}
     body.append(node('strong','__t',data[1]),node('p','__d',data[2]),link);
     pages[next].after(card);current=card;
   }

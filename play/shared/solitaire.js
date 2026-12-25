@@ -1,5 +1,5 @@
 /* GAMEOK — Klondike Solitaire (52장 · 1장/3장 뽑기 · 큰 카드 · Undo · Hint · 자체 SVG/텍스트 카드) 2026-12-21
-   · English only (KP.data.solitaire.ui). No external assets. */
+   · KP.data.solitaire.ui */
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
@@ -13,7 +13,13 @@
   var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   function isRed(c) { return c.s === 1 || c.s === 2; }
   function cardText(c) { return RANKS[c.r] + SUITS[c.s]; }
-  function cardName(c) { return RANKS[c.r] + ' of ' + SUIT_NAMES[c.s]; }
+  var korean = (KP.lang || window.KP_LANG || document.documentElement.lang).split('-')[0] === 'ko';
+  var suitsKo = ['스페이드', '하트', '다이아몬드', '클로버'];
+  var ranksKo = ['에이스', '2', '3', '4', '5', '6', '7', '8', '9', '10', '잭', '퀸', '킹'];
+  function cardName(c) {
+    if (korean) return suitsKo[c.s] + ' ' + ranksKo[c.r] + ' 카드';
+    return RANKS[c.r] + ' of ' + SUIT_NAMES[c.s];
+  }
 
   function makeDeal(seed, draw) {
     var deck = [];
@@ -277,7 +283,7 @@
       el.setAttribute('aria-label', cardName(c));
     } else {
       if (KP.art && KP.art.cardBack) el.innerHTML = KP.art.cardBack();
-      el.setAttribute('aria-label', 'Face-down card');
+      el.setAttribute('aria-label', korean ? '뒷면 카드' : 'Face-down card');
     }
     return el;
   }
@@ -344,7 +350,7 @@
         if (!st.waste.length) return;
         if (sel && sel.k === 'waste') {
           var w = st.waste[st.waste.length - 1];
-          if (canToFoundation(st, w)) { if (moveToFoundation(st, { k: 'waste' })) { sel = null; setStatus(L('movedFoundation', { card: cardName(w) })); if (!checkEnd()) paint(); return; } }
+          if (canToFoundation(st, w)) { if (moveToFoundation(st, { k: 'waste' })) { sel = null; setStatus(Lf('movedFoundation', { card: cardName(w) })); if (!checkEnd()) paint(); return; } }
           sel = null; paint(); return;
         }
         sel = { k: 'waste' }; paint();
@@ -357,7 +363,7 @@
           if (sel.k === 'tab' && sel.idx !== st.tab[sel.i].length - 1) { sel = null; paint(); return; }
           if (src && src.s === s && canToFoundation(st, src)) {
             var from = sel.k === 'waste' ? { k: 'waste' } : { k: 'tab', i: sel.i };
-            if (moveToFoundation(st, from)) { sel = null; setStatus(L('movedFoundation', { card: cardName(src) })); if (!checkEnd()) paint(); return; }
+            if (moveToFoundation(st, from)) { sel = null; setStatus(Lf('movedFoundation', { card: cardName(src) })); if (!checkEnd()) paint(); return; }
           }
           sel = null; setStatus(L('hintInvalid')); paint(); return;
         }
@@ -365,11 +371,11 @@
         for (var i = 0; i < 7; i++) {
           var p = st.tab[i]; if (!p.length) continue;
           var t = p[p.length - 1];
-          if (t.up && t.s === s && canToFoundation(st, t)) { if (moveToFoundation(st, { k: 'tab', i: i })) { setStatus(L('movedFoundation', { card: cardName(t) })); if (!checkEnd()) paint(); return; } }
+          if (t.up && t.s === s && canToFoundation(st, t)) { if (moveToFoundation(st, { k: 'tab', i: i })) { setStatus(Lf('movedFoundation', { card: cardName(t) })); if (!checkEnd()) paint(); return; } }
         }
         if (st.waste.length) {
           var w = st.waste[st.waste.length - 1];
-          if (w.s === s && canToFoundation(st, w)) { if (moveToFoundation(st, { k: 'waste' })) { setStatus(L('movedFoundation', { card: cardName(w) })); if (!checkEnd()) paint(); return; } }
+          if (w.s === s && canToFoundation(st, w)) { if (moveToFoundation(st, { k: 'waste' })) { setStatus(Lf('movedFoundation', { card: cardName(w) })); if (!checkEnd()) paint(); return; } }
         }
         /* 기초 더미 맨 위 카드를 집어(arrive) 테이블로 되돌릴 수 있게 선택 */
         if (st.found[s].length) { sel = { k: 'found', s: s }; paint(); }
@@ -396,7 +402,7 @@
           /* same pile clicked: try foundation if the top card is selected, else deselect */
           if (sel.idx === p.length - 1) {
             var t = p[p.length - 1];
-            if (canToFoundation(st, t) && moveToFoundation(st, { k: 'tab', i: pileIdx })) { sel = null; setStatus(L('movedFoundation', { card: cardName(t) })); if (!checkEnd()) paint(); return; }
+            if (canToFoundation(st, t) && moveToFoundation(st, { k: 'tab', i: pileIdx })) { sel = null; setStatus(Lf('movedFoundation', { card: cardName(t) })); if (!checkEnd()) paint(); return; }
           }
           if (validRunFrom(st, pileIdx, cardIdx)) { sel = { k: 'tab', i: pileIdx, idx: cardIdx }; paint(); }
           else { sel = null; paint(); }
@@ -404,14 +410,14 @@
         }
         /* move to clicked pile */
         if (sel.k === 'found') {
-          if (moveFoundToTab(sel.s, pileIdx)) { sel = null; setStatus(L('movedTableau', { card: cardName(st.tab[pileIdx][st.tab[pileIdx].length - 1]) })); if (!checkEnd()) paint(); return; }
+          if (moveFoundToTab(sel.s, pileIdx)) { sel = null; setStatus(Lf('movedTableau', { card: cardName(st.tab[pileIdx][st.tab[pileIdx].length - 1]) })); if (!checkEnd()) paint(); return; }
           sel = null; setStatus(L('hintInvalid')); paint(); return;
         }
         if (sel.k === 'waste') {
           var w = st.waste[st.waste.length - 1];
           if (w && canToTab(st, w, pileIdx)) {
             pushHist(st); st.waste.pop(); w.up = true; st.tab[pileIdx].push(w); st.moves++; sel = null;
-            setStatus(L('movedTableau', { card: cardName(w) }));
+            setStatus(Lf('movedTableau', { card: cardName(w) }));
             if (!checkEnd()) paint(); return;
           }
         } else if (sel.k === 'tab') {
@@ -437,7 +443,7 @@
           var w = st.waste[st.waste.length - 1];
           if (w && canToTab(st, w, pileIdx)) {
             pushHist(st); st.waste.pop(); w.up = true; st.tab[pileIdx].push(w); st.moves++; sel = null;
-            setStatus(L('movedTableau', { card: cardName(w) })); if (!checkEnd()) paint(); return;
+            setStatus(Lf('movedTableau', { card: cardName(w) })); if (!checkEnd()) paint(); return;
           }
         } else if (sel.k === 'tab') {
           if (moveRun(st, sel.i, sel.idx, pileIdx)) {

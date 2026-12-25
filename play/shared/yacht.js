@@ -173,7 +173,7 @@
           table.appendChild(row);
           if (c === 'sixes') {
             var bRow = KP.h('div', { class: 'ycrow ycrow--bonus' });
-            bRow.appendChild(KP.h('span', { class: 'ycrow__l', text: '🎁 상단 63+ 보너스 (+35)' }));
+            bRow.appendChild(KP.h('span', { class: 'ycrow__l', text: '🎁 ' + ({ ko: "상단", en: "Upper section", ja: "上段", zh: "上半部", de: "Oberer Block", fr: "Section supérieure", es: "Sección superior" }[KP.lang || "ko"]) + ' ≥ 63 (+35)' }));
             bRow.appendChild(KP.h('span', { class: 'ycrow__me', 'data-yc-bonus': 'me', text: String(upperSum(myScore)) + (upperBonus(myScore) ? ' ✓+35' : '') }));
             bRow.appendChild(KP.h('span', { class: 'ycrow__ai', 'data-yc-bonus': 'ai', text: String(upperSum(aiScore)) + (upperBonus(aiScore) ? ' ✓+35' : '') }));
             table.appendChild(bRow);
@@ -243,7 +243,7 @@
         var s = scoreCat(dice, cat);
         var b0 = upperBonus(myScore);
         used[cat] = 1; myScore[cat] = s; myTotal += s + (upperBonus(myScore) - b0);
-        if (upperBonus(myScore) > b0) { try { if (KP.act && KP.act.show) KP.act.show('🎁', '상단 보너스 +35!', { ms: 1100 }); } catch (e) {} }
+        if (upperBonus(myScore) > b0) { try { if (KP.act && KP.act.show) KP.act.show('🎁', ({ ko: "상단", en: "Upper section", ja: "上段", zh: "上半部", de: "Oberer Block", fr: "Section supérieure", es: "Sección superior" }[KP.lang || "ko"]) + ' +35!', { ms: 1100 }); } catch (e) {} }
         if (KP.sfx && KP.sfx.play) KP.sfx.play(s >= 20 ? 'gogo' : 'ok');
         if (s > 0 && KP.act && KP.act.show) KP.act.show('🎲', '+' + s, { ms: 800 });
         phase = 'ai'; paint();

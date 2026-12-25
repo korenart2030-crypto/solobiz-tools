@@ -1,8 +1,3 @@
-/* KORENART play 공용 — 무광고 판정·광고 즉시 거둠 (2026-12-24 #70116)
-   · 무광고 구독: korenart_member_v1.ad_free === true 또는 ad_free_until 이 미래
-   · 기존 키: korenart_adfree_v1 · knplay_adfree_v1 · korenart_user_v1.ad_free / adFree · window.KP_AD_FREE · KP.ads.isAdFree()
-   · 24시간 설치 보상 체험(KPAdTrial.active() · html.kp-adfree-trial) · 앱 모드(GAMEOK_APP_MODE)
-   · 무광고면 html.kn-adfree 를 붙이고 화면의 .ad-slot · ins.adsbygoogle 을 거두며, .ad-slot 을 품은 .adbox 는 숨긴다. */
 (function (g) {
   'use strict';
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -11,12 +6,13 @@
     var m = jget('korenart_member_v1');
     if (m) {
       if (m.ad_free === true) return true;
-      if (m.ad_free_until) { var t = Date.parse(m.ad_free_until); if (isFinite(t) && t > new Date().getTime()) return true; }
+      if (m.ad_free !== false && m.ad_free_until) { var t = Date.parse(m.ad_free_until); if (isFinite(t) && t > new Date().getTime()) return true; }
     }
     return false;
   }
   function isAdFree() {
     try {
+      if (g.KorenartMember && g.KorenartMember.isAdFree && g.KorenartMember.isAdFree()) return true;
       if (g.KP_AD_FREE === true) return true;
       if (ls('korenart_adfree_v1') === '1' || ls('knplay_adfree_v1') === '1') return true;
       if (memberAdFree()) return true;
@@ -28,9 +24,13 @@
     return false;
   }
   function sweep() {
-    if (!isAdFree()) return;
+    var paid = isAdFree();
+    g.document.documentElement.classList.toggle('kn-adfree',paid);
+    if (!paid) return;
     var d = g.document; if (!d) return;
-    try { d.documentElement.classList.add('kn-adfree'); } catch (e0) { }
+    d.querySelectorAll('.affbox,.kp-adbox,.kp-spot,.fc-partner').forEach(function (n) {n.remove();});
+    var live = d.getElementById('gv-playaff');
+    if (live) live.hidden = true;
     try {
       var hosts = d.querySelectorAll('.ad-slot');
       for (var i = 0; i < hosts.length; i++) {
@@ -47,8 +47,12 @@
   try {
     var d0 = g.document;
     if (d0) {
+      var style = d0.createElement('style');
+      style.textContent = 'html.kn-adfree body :is(.affbox,.kp-adbox,.kp-spot,.fc-partner,.affslot,.ad-slot,.adbox:has(.ad-slot),#gv-playaff){display:none!important}';
+      d0.head.appendChild(style);
       d0.addEventListener('km:member', sweep);
-      g.addEventListener('storage', function (ev) { if (ev && /adfree|member|ad_free/i.test(ev.key || '')) sweep(); });
+      g.addEventListener('pageshow',sweep);
+      g.addEventListener('storage', function (ev) { if (!ev.key || /adfree|member|ad_free/i.test(ev.key)) sweep(); });
       if (d0.readyState === 'loading') d0.addEventListener('DOMContentLoaded', sweep); else sweep();
     }
   } catch (e4) { }

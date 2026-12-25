@@ -3939,3 +3939,43 @@ html body .brand .logo{display:none!important;}
 body:has(#kp-allin-modal) :is(#toast,.kpb-layer,#kn-top,#kn-btt,#kpb-intro,#kphFloat){visibility:hidden!important;pointer-events:none!important}
 body:has(#kp-allin-modal) #kpb-intro{display:none!important}
 #kp-allin-modal .roommodal__sub{word-break:keep-all;line-height:1.5;text-wrap:balance}
+
+#gameview[data-piece-speed="slow"] .is-deal{animation-duration:.48s;animation-delay:calc(var(--d, 0ms) * 1.6)}
+#gameview[data-piece-speed="off"] :is(.is-deal,.hncard,.mtgcard,.sdtcard,.v6card,.tmjtile,.mjtile,.solcard){animation:none!important;transition:none!important}
+#gameview[data-piece-speed] .gv-top .gv-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+:root[data-theme="dark"] body #gamedetail :is(.gd-stages,.gd-guide){background:#17241f!important;color:#eff5f1!important}
+:root[data-theme="dark"] body #gamedetail :is(.gd-stages,.gd-guide) :is(.gd-h2,.stagetable__title,.stagetable__bal,.stagetable__wl){color:#eff5f1!important}
+:root[data-theme="dark"] body #gamedetail .stgroup:is([data-group="0"],[data-group="3"]) .stgroup__head b{color:#fff!important}
+:root[data-theme="dark"] body #gamedetail .stcell:is(.is-locked,.is-done):not(.is-on){background:#20362f!important}
+:root[data-theme="dark"] body #gamedetail .stcell.is-locked :is(.stcell__label,.stcell__sub,.stcell__stat){color:#d0e3d9!important}
+:root[data-theme="dark"] body #gamedetail .stcell.is-on{border-color:#70debb!important}
+:root[data-theme="dark"] body #gamedetail :is(.gd-enterbar,.gd-hero,.gd-gcard){background:#19362d!important;color:#eff5f1!important}
+:root[data-theme="dark"] body #gamedetail :is(.gd-picked b,.gd-hero__title,.gd-hero__desc,.gd-gcard b,.gd-gcard span){color:#eff5f1!important}
+:root[data-theme="dark"] body #gamedetail .gd-picked small{color:#ffe198!important}
+:root[data-theme="dark"] body #gameview .gv-top #gv-title,
+:root[data-theme="dark"] body #gameview .gv-body > .statusbar{background-color:#0f1714!important;color:#eff5f1!important}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) body #gamedetail :is(.gd-stages,.gd-guide){background:#17241f!important;color:#eff5f1!important}
+  :root:not([data-theme]) body #gamedetail :is(.gd-stages,.gd-guide) :is(.gd-h2,.stagetable__title,.stagetable__bal,.stagetable__wl){color:#eff5f1!important}
+  :root:not([data-theme]) body #gamedetail .stgroup:is([data-group="0"],[data-group="3"]) .stgroup__head b{color:#fff!important}
+  :root:not([data-theme]) body #gamedetail .stcell:is(.is-locked,.is-done):not(.is-on){background:#20362f!important}
+  :root:not([data-theme]) body #gamedetail .stcell.is-locked :is(.stcell__label,.stcell__sub,.stcell__stat){color:#d0e3d9!important}
+  :root:not([data-theme]) body #gamedetail .stcell.is-on{border-color:#70debb!important}
+  :root:not([data-theme]) body #gamedetail :is(.gd-enterbar,.gd-hero,.gd-gcard){background:#19362d!important;color:#eff5f1!important}
+  :root:not([data-theme]) body #gamedetail :is(.gd-picked b,.gd-hero__title,.gd-hero__desc,.gd-gcard b,.gd-gcard span){color:#eff5f1!important}
+  :root:not([data-theme]) body #gamedetail .gd-picked small{color:#ffe198!important}
+  :root:not([data-theme]) body #gameview .gv-top #gv-title,
+  :root:not([data-theme]) body #gameview .gv-body > .statusbar{background-color:#0f1714!important;color:#eff5f1!important}
+}
+
+/* 목록에서 뜬 지급 알림이 상세나 게임 조작부를 덮지 않도록 상태 안내만 유지합니다. */
+body:is(.detail-open,.playing) #toast[data-toast-tone="nyang"]{
+  width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none;
+}
+body:is(.detail-open,.playing) #toast[data-toast-tone="nyang"] .toast__x{display:none}
+
+:root[data-theme="dark"] body #gamedetail .stgroup[data-group="4"] .stgroup__head b{color:#fff!important}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) body #gamedetail .stgroup[data-group="4"] .stgroup__head b{color:#fff!important}
+}

@@ -637,8 +637,7 @@
       /* ---------- 차례 진행 (사람 눈에 보이는 단계별 연출) ---------- */
       /* 2026-12-21 고도화: 패 겹침(짝! 딱! 소리) → 약 430ms 정지 → 먹은 구역으로 쓱쓱 쓸어가기
          · 사람 턴과 AI 턴 모두 동일. 뒤집기 패는 휙 뒤집히며 날아간다. */
-      /* 2026-12-22 — 패가 어디서 와서 어디로 가는지 눈으로 따라갈 수 있게 비행·쓸기·겹침을 천천히(약 560~600ms) */
-      var PAIR_HOLD_MS = 560, FLY_MS = 580, SWEEP_MS = 580;
+      function pace(ms) { return KP.pieceTime ? KP.pieceTime(ms) : ms; }
       var flyHost = null;
       function getFlyHost() {
         if (!flyHost || !flyHost.parentNode) {
@@ -667,6 +666,7 @@
           '<div class="mtgfly__face mtgfly__face--back">' + ((KP.hwatuArt && KP.hwatuArt.backSvg) ? KP.hwatuArt.backSvg() : '') + '</div>' +
           '</div>';
         el.style.transform = 'translate(' + rect.left + 'px,' + rect.top + 'px)';
+        if (!pace(1)) el.hidden = true;
         getFlyHost().appendChild(el);
         return el;
       }
@@ -691,7 +691,7 @@
           { transform: 'translate(' + (mx - w / 2) + 'px,' + (my - h / 2) + 'px) scale(' + ((1 + s) / 2 + 0.08) + ') rotate(' + ((r0 + r1) / 2) + 'deg)', offset: 0.55 },
           { transform: 'translate(' + (tcx - w / 2) + 'px,' + (tcy - h / 2) + 'px) scale(' + s + ') rotate(' + r1 + 'deg)' }
         ];
-        if (!el.animate) { el.style.transform = 'translate(' + (tcx - w / 2) + 'px,' + (tcy - h / 2) + 'px) scale(' + s + ')'; return null; }
+        if (el.hidden || !el.animate) { el.style.transform = 'translate(' + (tcx - w / 2) + 'px,' + (tcy - h / 2) + 'px) scale(' + s + ')'; return null; }
         return el.animate(frames, { duration: dur, easing: opts.easing || 'cubic-bezier(.42,0,.25,1)', fill: 'forwards' });
       }
       function nextFieldSlotRect(card) {
@@ -765,9 +765,9 @@
           var el = makeFlyCard(card, false, fromRect);
           el.classList.add('is-pi-steal');
           el.style.zIndex = '99992';
-          animateFly(el, fromRect, toRect, 640, { arcY: -40, arcX: who === 'p' ? -20 : 20, r0: 0, r1: who === 'p' ? 10 : -10, easing: 'cubic-bezier(.42,0,.25,1)' });
+          animateFly(el, fromRect, toRect, pace(640), { arcY: -40, arcX: who === 'p' ? -20 : 20, r0: 0, r1: who === 'p' ? 10 : -10, easing: 'cubic-bezier(.42,0,.25,1)' });
           soundPlay('deal');
-          setTimeout(function () { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, 700);
+          setTimeout(function () { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }, pace(640) + 60);
         } catch (e) {}
       }
       function tableShake() { /* 2026-12-23 사용자 지적: 폭탄을 내도 판은 흔들리지 않는다 — 카드 액션으로만 보여준다 */ }
@@ -804,6 +804,8 @@
 
       /* 낸 패(또는 뒤집은 패) → 바닥 같은 달 패 위로 겹침(딱! 짝!) → 정지 → 먹은 구역으로 쓱쓱 */
       function animatePlayToMatch(who, card, fieldIdx, sourceRect, sourceEl, opts, done) {
+        var FLY_MS = pace(580);
+        var SWEEP_MS = pace(580), PAIR_HOLD_MS = pace(560);
         var fieldCard = st.field[fieldIdx];
         var targetEl = fieldEl.querySelector('[data-mtg-field-idx="' + fieldIdx + '"]');
         var targetRect = targetEl ? rectOf(targetEl) : nextFieldSlotRect(fieldCard);
@@ -865,6 +867,7 @@
 
       /* 짝 없이 바닥에 놓기 / 뒤집은 패가 새 자리로 */
       function animateDropToField(who, card, sourceRect, sourceEl, opts, done) {
+        var FLY_MS = pace(580);
         var isStock = !!(opts && opts.flip);
         var targetRect = nextFieldSlotRect(card);
         if (sourceEl) sourceEl.style.visibility = 'hidden';
@@ -884,6 +887,7 @@
 
       /* 뻑: 뒤집은 패가 방금 낸 같은 달 패 위에 겹쳐 잠김 */
       function animatePpeok(who, card, stockCard, sourceRect, done) {
+        var FLY_MS = pace(580);
         busyBeat(who);
         try {
           var pi = st.field.length - 1;
@@ -952,7 +956,7 @@
           var flyX = null;
           if (extraCard && srcRect) {
             flyX = makeFlyCard(extraCard, false, srcRect);
-            animateFly(flyX, srcRect, pileRect, 200, { r0: who === 'p' ? -10 : 10, r1: 3, arcY: -16 });
+            animateFly(flyX, srcRect, pileRect, pace(200), { r0: who === 'p' ? -10 : 10, r1: 3, arcY: -16 });
             soundPlay('deal');
           }
           setTimeout(safeFn(function () {
@@ -969,7 +973,7 @@
               var el = makeFlyCard(c, false, fromR);
               el.classList.add('is-sweeping');
               el.style.zIndex = '99992';
-              animateFly(el, fromR, zr, 300 + idx * 40, {
+              animateFly(el, fromR, zr, pace(300 + idx * 40), {
                 arcY: -24, arcX: who === 'p' ? -14 : 14,
                 r0: idx * 3 - 4, r1: who === 'p' ? 18 : -18,
                 easing: 'cubic-bezier(.45,.05,.25,1)'
@@ -982,8 +986,8 @@
               clearFly();
               if (!alive) return;
               try { done(); } catch (eD) { try { afterTurnResolved(who); } catch (eD2) {} }
-            }, 'ppeokTakeDone'), 420);
-          }, 'ppeokTakeGo'), (extraCard && srcRect) ? 210 : 10);
+            }, 'ppeokTakeDone'), pace(420) + 25);
+          }, 'ppeokTakeGo'), (extraCard && srcRect) ? pace(210) : 10);
         } catch (e) {
           try { clearFly(); } catch (eC) {}
           try { if (alive) done(); } catch (eD0) {}
@@ -992,6 +996,7 @@
 
       /* 쪽: 바닥에 짝 없이 내려놓은 손패와 뒤집은 패가 같은 달 → 두 장 모두 가져가고 상대 피 1장 */
       function animateJjok(who, card, stockCard, sourceRect, done) {
+        var FLY_MS = pace(580);
         var pi = st.field.length - 1;
         var targetEl = fieldEl.querySelector('[data-mtg-field-idx="' + pi + '"]');
         var targetRect = targetEl ? rectOf(targetEl) : nextFieldSlotRect(card);

@@ -318,3 +318,7 @@ body #kpb-intro.is-fading{transition:opacity .46s ease-out}
  body #kpb-intro .kpb-intro__bubble::before{display:none}
 }
 @media(prefers-reduced-motion:reduce){body #kpb-intro *,body .kpb-toast *{animation:none!important;transition:none!important}}
+
+body:has(#mpf-auth-ov,#km-overlay:not([hidden]),.kphf-panel:not([hidden]):not([aria-hidden="true"]),dialog[open]) :is(#kpb-intro,#kpb-layer,.kp-returning){display:none!important}
+body #kpb-intro,body #kpb-intro .kpb-intro__stage,body #kpb-layer,body #kpb-layer .kpb-toast{pointer-events:none!important}
+body #kpb-intro:not(.is-flying) .kpb-intro__x{pointer-events:auto!important}

@@ -245,7 +245,11 @@
   function isReaderPage() {
     try { return /^\/read(\/|$)/.test(String(location.pathname || '')); } catch (e) { return false; }
   }
+  function panelOpen() {
+    return !!document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.kphf-panel:not([hidden]):not([aria-hidden="true"]),dialog[open]');
+  }
   function isBlocked(eventKey) {
+    if (panelOpen()) return 'dialog';
     var cl = null;
     try { cl = document.body && document.body.classList; } catch (e) {}
     if (isReaderPage() && eventKey !== 'book_unlock') return 'reader';
@@ -269,7 +273,8 @@
     try { if (global.localStorage.getItem('knplay_sfx') === '0') return 'muted'; } catch (e) {}
     var h = currentHour();
     if (!(h >= SOUND_FROM && h < SOUND_TO)) return 'night';
-    if (Date.now() - lastSoundAt < 900) return 'cooldown';
+    if (document.hidden || !navigator.userActivation || !navigator.userActivation.hasBeenActive) return 'idle';
+    if (Date.now() - lastSoundAt < 12000) return 'cooldown';
     return '';
   }
   function playVoice() {
@@ -410,7 +415,7 @@
     dockFrame=global.requestAnimationFrame(positionGreetings);
   }
   function goHome(face,target,duration) {
-    if (!face || !target || !face.animate || isReducedMotion() || document.body.matches('.playing,.detail-open')) return false;
+    if (panelOpen() || !face || !target || !face.animate || isReducedMotion() || document.body.matches('.playing,.detail-open')) return false;
     var a=face.getBoundingClientRect(), b=target.el.getBoundingClientRect();
     if (!a.width || !a.height || b.width<1 || b.height<1 || b.top<0 || b.bottom>innerHeight) return false;
     var dx=b.left+b.width/2-a.left-a.width/2, dy=b.top+b.height/2-a.top-a.height/2;
@@ -506,7 +511,7 @@
     positionGreetings();
     void toastEl.offsetWidth;
     toastEl.classList.add('is-on');
-    playVoice();
+    if (!/^game_/.test(item.eventKey)) playVoice();
     pushLog({ type: 'show', eventKey: item.eventKey, text: item.text, lang: item.lang, duration: item.duration });
     scheduleHide(item);
   }
@@ -539,7 +544,9 @@
       /* Wave 12 #71779 — 1초 내 같은 이벤트(중복)는 큐 대신 최신 숫자로 갱신 */
       var nowTs = Date.now();
       var rec = lastByKey[eventKey];
-      if (rec && (nowTs - rec.ts) < GOLDEN_RATIO.dedupeWindowMs) {
+      var quiet = /^(pet_feed|pet_full|ai_consult_login_hint)$/.test(eventKey);
+      if (rec && rec.item && rec.item.text === txt && nowTs - rec.ts < (quiet ? 22000 : rec.item.duration)) return true;
+      if (rec && rec.item && (nowTs - rec.ts) < Math.max(GOLDEN_RATIO.dedupeWindowMs,rec.item.duration)) {
         var it = rec.item;
         if (it && (it === showing || queue.indexOf(it) >= 0)) {
           it.text = txt;
@@ -556,10 +563,14 @@
           return true;
         }
       }
-      var qItem = { eventKey: eventKey, text: txt, lang: LANG, duration: Math.max(2400, Math.min(8000, Number(opts.duration || DURATION[eventKey] || DEFAULT_DURATION))) };
+      var fixed = /^(game_win|game_lose|nyang_change|ticket_add|ticket_spend)$/.test(eventKey);
+      var base = DURATION[eventKey] || DEFAULT_DURATION;
+      var reading = Math.max(4200, Math.min(7200, 2000 + Array.from(txt).length * (/^(ko|zh|ja)$/.test(LANG) ? 115 : 62)));
+      if (quiet && (queue.length || showing && !showing.quiet)) return true;
+      var qItem = { eventKey: eventKey, text: txt, lang: LANG, quiet: quiet, duration: Math.max(2400, Math.min(8000, Number(opts.duration) || (fixed ? base : Math.max(base,reading)))) };
       queue.push(qItem);
       lastByKey[eventKey] = { ts: nowTs, item: qItem, count: 1 };
-      if (queue.length > 6) queue.splice(0, queue.length - 6);
+      if (queue.length > 2) queue.splice(0, queue.length - 2);
       pushLog({ type: 'queued', eventKey: eventKey, text: txt, lang: LANG, q: queue.length });
       drain();
       return true;
@@ -677,6 +688,7 @@
   function playIntroFly(opts) {
     opts = opts || {};
     try {
+      if (panelOpen()) return null;
       if (introActive) return introEl;
       if (opts.celebrate) {
         /* Wave 12 — 큰 판/연승 승리 축하(특별한 순간 · 세션 키 소비 0) */
@@ -724,7 +736,6 @@
       positionGreetings();
       pushLog({ type: 'intro_show', mode: modeTxt, celebrate: !!opts.celebrate, night: night, text: msgText, lang: LANG, avatar: p.url, anim: animSrc || '', stage: p.stage || 'baby', breed: p.img || '' });
       /* 가벼운 인사 소리 1회 (소리 ON & 08:00~21:59 · 밤 자동 무음) */
-      playVoice();
       introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : 4800));
       return introEl;
     } catch (e) { pushLog({ type: 'intro_show', error: true }); return null; }
@@ -794,7 +805,7 @@
     return false;
   }
   function playBigCelebrate(textStr) {
-    try { return playIntroFly({ celebrate: true, celebrateText: textStr, flyAfterMs: 2200 }); } catch (e) { return null; }
+    try { return playIntroFly({ celebrate: true, celebrateText: textStr, flyAfterMs: 4400 }); } catch (e) { return null; }
   }
   /* korenPet.onGameResult({ win, bigWin, isSubscriber }) — 확률·랜덤 0% 100% 결정론적 */
   function onGameResult(res) {
@@ -870,7 +881,7 @@
         if (introActive && isBlocked('ticket_add')) finishIntro();
         if (document.body.matches('.playing,.detail-open')) document.querySelectorAll('.kp-returning').forEach(function(el){el.remove();});
       });
-      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
     }
   } catch (eMo) {}
 

@@ -41,7 +41,13 @@
       table.appendChild(KP.h('div', { class: 'v6status', text: KP.t('bj_me') })); table.appendChild(myRow);
       table.appendChild(btnRow); table.appendChild(msg);
       root.appendChild(status); root.appendChild(chip); root.appendChild(table); root.appendChild(holder);
-      ctx.onCleanup(function () { over = true; });
+      var pending = new Set();
+      function later(fn, delay) {
+        var wait = KP.pieceTime ? Math.max(delay, KP.pieceTime(delay)) : delay;
+        var timer = setTimeout(function () { pending.delete(timer); fn(); }, wait);
+        pending.add(timer);
+      }
+      ctx.onCleanup(function () { over = true; pending.forEach(function (t) { clearTimeout(t); }); pending.clear(); });
 
       function draw() { if (si >= shoe.length) { shoe = makeShoe(rnd); si = 0; } return shoe[si++]; }
       function cardEl(c, hidden) {
@@ -73,7 +79,7 @@
         KP.v6.setMsg(msg, '');
         status.textContent = KP.t('bj_status', { s: total(myCards) });
         paint();
-        if (total(myCards) === 21) { vc('me', 'blackjack', '', { ms: 1350 }); setTimeout(function () { stand(); }, 450); }
+        if (total(myCards) === 21) { vc('me', 'blackjack', '', { ms: 1350 }); later(function () { stand(); }, 450); }
       }
       function hit() {
         if (phase !== 'player' || over) return;
@@ -86,8 +92,8 @@
           phase = 'done';
           KP.v6.setMsg(msg, KP.t('bj_bust', { s: t }), true);
           vc('me', 'bust', ' ' + t, { ms: 1400 });
-          setTimeout(function () { settle(false, 'bust'); }, 700);
-        } else if (t === 21) { vc('me', 'blackjack', '', { ms: 1200 }); setTimeout(function () { stand(); }, 400); }
+          later(function () { settle(false, 'bust'); }, 700);
+        } else if (t === 21) { vc('me', 'blackjack', '', { ms: 1200 }); later(function () { stand(); }, 400); }
       }
       function stand() {
         if (phase !== 'player' || over) return;
@@ -104,7 +110,7 @@
         if (dt > 21) vc('opp', 'bust', ' ' + dt, { ms: 1250 });
         var win = (dt > 21) || (pt > dt);
         var tieGame = pt === dt;
-        setTimeout(function () {
+        later(function () {
           if (win && !tieGame) { KP.v6.setMsg(msg, KP.t('bj_me') + ' ' + pt + ' : ' + dt + ' ' + KP.t('bj_dealer')); settle(true); }
           else if (tieGame) { KP.v6.setMsg(msg, KP.t('bj_drawSub')); settle(null); }
           else { KP.v6.setMsg(msg, KP.t('bj_dealer') + ' ' + dt + ' : ' + pt + ' ' + KP.t('bj_me'), true); settle(false); }
@@ -119,8 +125,8 @@
         chip.textContent = KP.t('bj_chip', { me: me, ai: ai });
         handNo++;
         var needMore = handNo < cfg.hands || (me === ai && handNo >= cfg.hands);
-        if (!needMore) { setTimeout(finish, 800); return; }
-        setTimeout(dealHand, 900);
+        if (!needMore) { later(finish, 800); return; }
+        later(dealHand, 900);
       }
       function finish() {
         over = true;

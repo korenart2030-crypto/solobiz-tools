@@ -132,7 +132,13 @@
       table.appendChild(KP.h('div', { class: 'v6status', text: KP.t('pk_aiHand') })); table.appendChild(aiRow);
       table.appendChild(btnRow); table.appendChild(msg);
       root.appendChild(status); root.appendChild(chip); root.appendChild(table); root.appendChild(holder);
-      ctx.onCleanup(function () { over = true; });
+      var pending = new Set();
+      function later(fn, delay) {
+        var wait = KP.pieceTime ? Math.max(delay, KP.pieceTime(delay)) : delay;
+        var timer = setTimeout(function () { pending.delete(timer); fn(); }, wait);
+        pending.add(timer);
+      }
+      ctx.onCleanup(function () { over = true; pending.forEach(function (t) { clearTimeout(t); }); pending.clear(); });
 
       function drawCard() { if (di >= deck.length) deck = KP.shuffle(makeDeck(rnd), rnd), di = 0; return deck[di++]; }
       function cardEl(c, back, ix) {
@@ -190,8 +196,8 @@
         chip.textContent = KP.t('pk_chip', { me: me, ai: ai });
         round++;
         var needMore = round < cfg.rounds || (me === ai && round >= cfg.rounds);
-        if (!needMore) { setTimeout(finish, 800); return; }
-        setTimeout(dealRound, 900);
+        if (!needMore) { later(finish, 800); return; }
+        later(dealRound, 900);
       }
       function doDraw() {
         if (phase !== 'pick' || over) return;
@@ -203,7 +209,7 @@
         drop.forEach(function (i) { aiHand[i] = drawCard(); });
         KP.v6.sfx('card');
         paint();
-        setTimeout(function () { finishRound(evalHand(myHand), evalHand(aiHand)); }, 500);
+        later(function () { finishRound(evalHand(myHand), evalHand(aiHand)); }, 500);
       }
       function doStand() {
         if (phase !== 'pick' || over) return;
@@ -215,7 +221,7 @@
           drop.forEach(function (i) { aiHand[i] = drawCard(); });
         }
         paint();
-        setTimeout(function () { finishRound(evalHand(myHand), evalHand(aiHand)); }, 500);
+        later(function () { finishRound(evalHand(myHand), evalHand(aiHand)); }, 500);
       }
       function finish() {
         over = true;

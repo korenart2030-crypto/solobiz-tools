@@ -1162,7 +1162,7 @@
     });
   }
 
-  var overlay = null, viewEl = null;
+  var overlay = null, viewEl = null, modalOpener = null;
   function ensureOverlay() {
     if (overlay) return;
     overlay = document.createElement("div");
@@ -1175,8 +1175,9 @@
     overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.modalOpen) closeModal(); });
   }
-  function openModal(viewName, ctx) {
+  function openModal(viewName, ctx, opener) {
     ensureOverlay();
+    if (!state.modalOpen) modalOpener = opener || document.activeElement;
     state.modalOpen = true;
     state.modalView = viewName;
     state.modalCtx = ctx || {};
@@ -1195,6 +1196,11 @@
     state.modalCtx = {};
     overlay.hidden = true;
     overlay.setAttribute("aria-hidden", "true");
+    var target = modalOpener;
+    modalOpener = null;
+    if (target && target !== document.body && target.isConnected && target.getClientRects().length) {
+      try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    }
   }
   function renderModal() {
     if (!viewEl) return;
@@ -2791,24 +2797,33 @@
     var body = document.querySelector(".pdone__body");
     if (!body) return;
     var lang = currentLang();
-    var t = UXM_TXT[lang] || UXM_TXT.ko;
-    var mt = MISSION_TXT[lang] || MISSION_TXT.ko;
-    var sec = document.createElement("section");
-    sec.id = "km-uxhub"; sec.className = "km-uxhub km-uxhub--simple";
-    sec.setAttribute("aria-label", t.aria);
-    var logged = isLoggedIn() && state.member && state.member.referral_link;
-
-    var shareBtn = document.getElementById("km-share-end") ? "" : (logged
-      ? '<button type="button" class="km-uxhub__share" data-km-act="shset" data-km-kind="share" data-km-lang="' + esc(lang) + '" data-km-url="' + esc(state.member.referral_link) + '" data-km-text="' + esc(state.member.referral_share_text || String(UI(lang).share_text || "").replace("{link}", state.member.referral_link)) + '">' + esc(t.share) + '</button>'
-      : '<button type="button" class="km-uxhub__share" data-km-act="copy-need-login" data-km-lang="' + esc(lang) + '">' + esc(t.share) + '</button>');
-    var ready = readingRewardReady();
-    var status = '<p class="km-uxhub__status ' + (ready ? 'is-ready' : 'is-wait') + '">' + esc(ready ? mt.ready : mt.pending) + '</p>' +
-      (missionEmailDone() ? missionChecklistHtml(lang) : '');
-    sec.innerHTML =
-      '<p class="km-uxhub__title">' + esc(t.title) + '</p>' + status +
-      '<ul class="km-uxhub__list"><li>' + esc(t.l1) + '</li><li>' + esc(t.l2) + '</li><li>' + esc(t.l3) + '</li></ul>' +
-      '<div class="km-uxhub__row">' + shareBtn +
-      '<a class="km-uxhub__play" href="https://korenart.kr/play/' + esc(lang) + '/" rel="noopener">' + esc(t.play) + ' →</a></div>';
+    var m = state.member || {}, reader = readerSlugFor(pi.slug);
+    if (isAdFree() || isLocalUnlocked(reader) || isLocalUnlocked(pi.slug) ||
+        [m.owned_slugs, m.unlocked_slugs].some(function (items) {
+          return Array.isArray(items) && (items.indexOf(pi.slug) >= 0 || items.indexOf(reader) >= 0);
+        })) return;
+    var words = {
+      ko:['읽던 책과 보유 열람권을 내 계정에서 확인하세요.','이메일로 무료 등록','이 책이 떠오르는 친구에게 초대 링크를 보내 보세요.','친구 초대'],
+      en:['Keep your books and reading passes in one account.','Sign up free by email','Know someone who would enjoy this book?','Invite a friend'],
+      ja:['読んでいる本と閲覧チケットをまとめて管理できます。','メールで無料登録','この本を好きそうな方に招待リンクを送れます。','友達を招待'],
+      zh:['登入帳戶，隨時查看閱讀中的書籍和閱讀券。','用電子郵件免費註冊','把邀請連結傳給可能喜歡這本書的朋友。','邀請朋友'],
+      de:['Ihre Bücher und Lesepässe an einem Ort.','Kostenlos per E-Mail anmelden','Kennen Sie jemanden, dem dieses Buch gefallen würde?','Freunde einladen'],
+      fr:['Retrouvez vos livres et vos pass de lecture dans votre compte.','Inscription gratuite par e-mail','Ce livre plairait à un proche ?','Inviter un proche'],
+      es:['Consulta tus libros y pases de lectura en tu cuenta.','Registro gratuito por correo','¿Conoces a alguien a quien le gustaría este libro?','Invitar a un amigo']
+    }[lang];
+    if (!words) return;
+    var sec = document.createElement('section');
+    sec.id='km-uxhub'; sec.className='km-uxhub km-step';
+    if (!missionEmailDone()) {
+      sec.dataset.step='email';
+      sec.innerHTML='<p>'+esc(words[0])+'</p><button type="button" data-km-act="signup" data-km-lang="'+esc(lang)+'" data-km-slug="'+esc(pi.slug)+'">'+esc(words[1])+'</button>';
+    } else if (!missionAiDone() && aiMissionCfg(lang) && !document.getElementById('km-ai-mission')) {
+      sec.dataset.step='ai';
+      sec.innerHTML=aiMissionCardHtml(lang);
+    } else if (m.referral_link && !missionShareDone() && !document.getElementById('km-share-end')) {
+      sec.dataset.step='invite';
+      sec.innerHTML='<p>'+esc(words[2])+'</p><button type="button" data-km-act="shset" data-km-kind="share" data-km-lang="'+esc(lang)+'" data-km-url="'+esc(m.referral_link)+'" data-km-text="'+esc(m.referral_share_text || '')+'">'+esc(words[3])+'</button>';
+    } else return;
     var anchorEl = body.querySelector(".pd__buynote");
     if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
     else {
@@ -3257,9 +3272,6 @@
         "</details>" +
         '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>" +
         "</form></section>";
-      h += aiMissionCardHtml(lang);
-      h += '<section class="km-mcard">' + aimAuxLabelHtml(lang) + '<div class="km-both-box"><b>' + esc(cx("both_title", lang)) + "</b><span>" + esc(cx("both_body", lang)) + "</span></div>" +
-        '<p class="km-hint km-signup-hint">' + esc(cx("signup_step2", lang).replace(/^②\s*/, "") + " → " + cx("signup_step3", lang).replace(/^③\s*/, "")) + "</p></section>";
       h += '<section class="km-mcard km-loginrow" id="km-mp-loginrow"><span class="km-loginrow__t">' + esc(x("have_member_short", lang)) + '</span>' +
         '<button type="button" class="km-btn km-btn--ghost km-btn--sm" id="km-mp-login-btn" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
         '<p class="km-loginrow__note">' + esc(ui.magic_subtitle || "") + "</p></section>";
@@ -3275,7 +3287,7 @@
     var mtext = m.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
     h += '<div class="km-mrow"><h1>' + esc(ui.member_title || "") + '</h1><button type="button" class="km-btn km-btn--ghost km-btn--sm" data-km-act="logout">' + esc(ui.nav_logout || "") + "</button></div>";
     h += '<p class="km-lede">' + esc(m.email || "") + "</p>";
-    h += aiMissionCardHtml(lang);
+    if (!isAdFree() && !missionAiDone()) h += aiMissionCardHtml(lang);
     h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
       '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
     if (bonusCredits >= 1) {
@@ -3477,7 +3489,7 @@
       if (state.modalOpen && (state.modalView === "privacy" || state.modalView === "terms")) state.modalBack = "signup";
       var c = ctxFromEl(el);
       c.ref = getRef();
-      openModal("signup", c);
+      openModal("signup", c, el);
       return;
     }
     if (act === "find") {
@@ -3537,6 +3549,7 @@
     }
     if (act === "privacy" || act === "terms") {
       e.preventDefault();
+      if (!state.modalOpen) modalOpener = el;
       state.modalBack = state.modalOpen ? (state.modalView || "signup") : "";
       state.modalView = act;
       state.modalOpen = true;
@@ -3986,10 +3999,8 @@
   try {
     document.addEventListener("km:member", function () {
       var el = document.getElementById("km-uxhub");
-      if (el && el.parentNode) {
-        el.parentNode.removeChild(el);
-        try { mountProductHub(); } catch (e) {}
-      }
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+      try { mountProductHub(); } catch (e) {}
     });
   } catch (e) {}
 
