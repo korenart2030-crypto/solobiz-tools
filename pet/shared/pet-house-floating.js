@@ -2,13 +2,13 @@
   'use strict';
   if(w.KPSnackCard)return;
   const copy={
-    ko:['간식팩','출시 예정','일반 회원','구독 회원','2배!','같은 ₩2,900','간식 {n}개','열람권 {n}장','3억 냥','6억 냥','구독하고 2배 받기','구독 혜택 적용 중(20개)','월 구독과 별도인 1회 구매예요.','결제할 때 구독 중이면 간식이 2배예요.','한국 출시 예정 · 지금은 구매할 수 없어요.','자세히 보기'],
-    en:['Treat pack','Coming soon','Standard','Subscriber','2×','Same ₩2,900','{n} treats','{n} reading passes','300M coins','600M coins','Subscribe for twice the treats','Subscriber rate · 20 treats','One-time purchase, separate from your subscription.','Double the treats with an active subscription at checkout.','Korean launch planned. Purchases are not available here.','Details'],
-    ja:['おやつパック','近日登場','一般会員','定期会員','2倍！','同じ ₩2,900','おやつ{n}個','閲覧券{n}枚','3億ニャン','6億ニャン','定期購読でおやつを2倍に','定期会員特典適用中（20個）','月額料金とは別の買い切り商品です。','購入時に定期購読中ならおやつが2倍です。','韓国で発売予定です。現在は購入できません。','詳細を見る'],
-    zh:['點心包','即將推出','一般會員','訂閱會員','雙倍！','同價 ₩2,900','{n} 份點心','{n} 張閱讀券','3 億遊戲幣','6 億遊戲幣','訂閱享雙倍點心','已享訂閱優惠（20 份）','單次購買，費用不含在月費內。','結帳時訂閱仍有效，即享雙倍點心。','預計於韓國推出，目前尚未開放購買。','查看詳情'],
-    de:['Leckerli-Paket','Demnächst','Standard','Mit Abo','2×','Auch ₩2,900','{n} Leckerlis','{n} Lesepässe','300 Mio. Münzen','600 Mio. Münzen','Mit Abo doppelt so viel erhalten','Abo-Vorteil aktiv · 20 Stück','Einmalkauf zusätzlich zum Monatsabo.','Mit aktivem Abo beim Kauf gibt es die doppelte Menge.','Für Korea geplant. Hier noch nicht erhältlich.','Details ansehen'],
-    fr:['Lot de friandises','À venir','Sans abo','Avec abo','× 2','Aussi ₩2,900','{n} friandises','{n} pass de lecture','300 M de pièces','600 M de pièces','S’abonner pour en avoir le double','Avantage actif · 20 friandises','Achat unique en plus de l’abonnement mensuel.','Deux fois plus de friandises si l’abonnement est actif au paiement.','Sortie prévue en Corée. Achat indisponible ici.','Voir les détails'],
-    es:['Paquete de premios','Próximamente','Sin plan','Con plan','¡Doble!','Igual ₩2,900','{n} premios','{n} pases de lectura','300 M de monedas','600 M de monedas','Suscribirme para recibir el doble','Beneficio activo · 20 premios','Compra única aparte de la suscripción mensual.','El doble de premios si la suscripción está activa al pagar.','Lanzamiento previsto en Corea. Compra aún no disponible aquí.','Ver detalles']
+    ko:['간식팩','간식 안내','일반 회원','구독 회원','2배!','같은 ₩2,900','간식 {n}개','열람권 {n}장','3억 냥','6억 냥','구독하고 2배 받기','구독 혜택 적용 중(20개)','월 구독과 별도인 1회 구매예요.','결제할 때 구독 중이면 간식이 2배예요.','반려친구 방에서 이메일 로그인 후 구매할 수 있어요.','자세히 보기'],
+    en:['Treat pack','Coming soon','Standard','Subscriber','2×','Same ₩2,900','{n} treats','{n} reading passes','300M coins','600M coins','Subscribe for twice the treats','Subscriber rate · 20 treats','One-time purchase, separate from your subscription.','Double the treats with an active subscription at checkout.','Available only through the Korean store.','Details'],
+    ja:['おやつパック','近日登場','一般会員','定期会員','2倍！','同じ ₩2,900','おやつ{n}個','閲覧券{n}枚','3億ニャン','6億ニャン','定期購読でおやつを2倍に','定期会員特典適用中（20個）','月額料金とは別の買い切り商品です。','購入時に定期購読中ならおやつが2倍です。','現在は韓国向けストア限定です。','詳細を見る'],
+    zh:['點心包','即將推出','一般會員','訂閱會員','雙倍！','同價 ₩2,900','{n} 份點心','{n} 張閱讀券','3 億遊戲幣','6 億遊戲幣','訂閱享雙倍點心','已享訂閱優惠（20 份）','單次購買，費用不含在月費內。','結帳時訂閱仍有效，即享雙倍點心。','目前僅限韓國商店購買。','查看詳情'],
+    de:['Leckerli-Paket','Demnächst','Standard','Mit Abo','2×','Auch ₩2,900','{n} Leckerlis','{n} Lesepässe','300 Mio. Münzen','600 Mio. Münzen','Mit Abo doppelt so viel erhalten','Abo-Vorteil aktiv · 20 Stück','Einmalkauf zusätzlich zum Monatsabo.','Mit aktivem Abo beim Kauf gibt es die doppelte Menge.','Zurzeit nur im koreanischen Shop erhältlich.','Details ansehen'],
+    fr:['Lot de friandises','À venir','Sans abo','Avec abo','× 2','Aussi ₩2,900','{n} friandises','{n} pass de lecture','300 M de pièces','600 M de pièces','S’abonner pour en avoir le double','Avantage actif · 20 friandises','Achat unique en plus de l’abonnement mensuel.','Deux fois plus de friandises si l’abonnement est actif au paiement.','Disponible uniquement dans la boutique coréenne.','Voir les détails'],
+    es:['Paquete de premios','Próximamente','Sin plan','Con plan','¡Doble!','Igual ₩2,900','{n} premios','{n} pases de lectura','300 M de monedas','600 M de monedas','Suscribirme para recibir el doble','Beneficio activo · 20 premios','Compra única aparte de la suscripción mensual.','El doble de premios si la suscripción está activa al pagar.','Solo a la venta en la tienda de Corea.','Ver detalles']
   };
   function create(tag,text,cls){
     const e=d.createElement(tag);
@@ -390,6 +390,15 @@
     },{passive:true,once:false});
   }
 
+  function loadSnackPanel(){
+    if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
+       global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
+    var tag=document.createElement('script');
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=20261226r11';
+    tag.onerror=function(){tag.remove();};
+    document.head.appendChild(tag);
+  }
+  if(/^\/pet\//.test(location.pathname))loadSnackPanel();
   function updateOffer(){
     if(!elPanel||!global.KPSnackCard||global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store')return;
     var subscribed=false;
@@ -401,7 +410,7 @@
       if(sub&&typeof sub.open==='function')sub.open();
       else location.assign('/store/'+LANG+'/#adfree-sub');
     }
-    var create=function(){return global.KPSnackCard(LANG,{vip:subscribed,onSubscribe:subscribe});};
+    var create=function(){return global.KPSnackCard(LANG,{vip:subscribed,available:LANG==='ko',onSubscribe:subscribe});};
     function replace(host){
       var prev=host.querySelector('.kps-offer[data-pet-offer]');
       if(prev&&prev.dataset.plan===(subscribed?'vip':'standard'))return;
@@ -601,7 +610,7 @@
     if (open) {
       positionPanel(parseInt(root.style.getPropertyValue('--kphf-top') || '8', 10) || 8);
       elPanel.hidden = false;
-      elPanel.setAttribute('aria-label',fb('room'));updateOffer();
+      elPanel.setAttribute('aria-label',fb('room'));updateOffer();loadSnackPanel();
       render();
       try { elPanel.classList.remove('is-in'); void elPanel.offsetWidth; elPanel.classList.add('is-in'); } catch (e) {}
     } else {
@@ -1292,7 +1301,7 @@
     anchors.forEach(function(slot,node){
       var box=d.createElement('div');
       box.dataset.kpPack=slot.stamp;
-      var card=w.KPSnackCard(slot.lang,{vip:vip,onSubscribe:function(){offer(node,slot.lang);}});
+      var card=w.KPSnackCard(slot.lang,{vip:vip,available:slot.lang==='ko',onSubscribe:function(){offer(node,slot.lang);}});
       if(!card)return;
       box.appendChild(card);
       node.after(box);

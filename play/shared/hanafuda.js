@@ -249,6 +249,7 @@
       function miniEl(c) {
         var el = document.createElement('span');
         el.className = 'hnmini hnmini--' + groupOf(c);
+        el.setAttribute('data-hn-catch', String(c.id));
         el.innerHTML = cardSvg(c);
         el.title = cardName(c);
         return el;

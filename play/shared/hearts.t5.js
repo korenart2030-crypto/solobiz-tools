@@ -166,7 +166,11 @@
           var canClick = (S.phase === 'pass' && !busy) || (S.phase === 'play' && S.turn === 0 && !busy && legal.some(function (x) { return x.s === c.s && x.r === c.r; }));
           var el = cardEl(c, { ix: ix, sel: isSel, disabled: !canClick, onClick: function () { clickCard(c); } });
           /* 2026-12-23 — 골드 힌트: 지금 낼 수 있는 (합법) 손패를 따뜻한 골드 테두리로 강조 */
-          if (canClick && S.phase === 'play') el.classList.add(legal.length < hand.length ? 'kp-gold-legal' : 'kp-gold-legal kp-gold-legal--dim');
+          if (canClick && S.phase === 'play') {
+            el.classList.add('kp-gold-legal');
+            if (legal.length === hand.length) el.classList.add('kp-gold-legal--dim');
+          }
+          if (S.phase === 'pass') el.setAttribute('aria-pressed', String(isSel));
           if (dealAnim) { el.classList.add('is-deal'); el.style.setProperty('--d', (dealSeq++ * 32) + 'ms'); }
           meRow.appendChild(el);
         });
@@ -296,12 +300,12 @@
         var win = (minS < maxS) && (mine === minS);
         if (win) {
           status.textContent = KP.t('ht_win');
-          KP.v6.win(holder, ctx, { title: KP.t('ht_win'), subKey: 'ht_winSub', vars: { me: mine, ai: Math.max.apply(null, others) }, speak: KP.t('ht_win') });
-          vc('me', 'win', '', { ms: 1500, sub: KP.t('ht_chip', { h: 0, s: mine, a: Math.max.apply(null, others) }) });
+          KP.v6.win(holder, ctx, { title: KP.t('ht_win'), subKey: 'ht_winSub', vars: { me: mine, ai: Math.min.apply(null, others) }, speak: KP.t('ht_win') });
+          vc('me', 'win', '', { ms: 1500, sub: KP.t('ht_winSub', {me:mine,ai:Math.min.apply(null, others)}) });
         } else {
           status.textContent = KP.t('v6_loseTitle');
-          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'ht_loseSub', vars: { me: mine, ai: Math.max.apply(null, others) } });
-          vc('opp', 'lose', '', { ms: 1500, sub: mine + ' : ' + Math.max.apply(null, others) });
+          KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'ht_loseSub', vars: { me: mine, ai: Math.min.apply(null, others) } });
+          vc('opp', 'lose', '', { ms: 1500, sub: KP.t('ht_loseSub', {me:mine,ai:Math.min.apply(null, others)}) });
         }
         KP.logic.hearts.live = { scores: S.scores.slice(), win: win };
       }

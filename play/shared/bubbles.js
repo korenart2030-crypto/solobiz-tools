@@ -7,7 +7,7 @@
   var SHOTS = [30, 30, 30, 30, 34, 34, 34, 34, 38, 38, 38, 38, 42, 42, 42, 42];
   var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ rows: ROWS[i], shots: SHOTS[i], colors: i < 4 ? 3 : (i < 8 ? 4 : 5) });
   var HEX = ['#C0392B', '#2471A3', '#1E8449', '#D4AC0D', '#7D3C98'];
-  var CH = ['bub_red', 'bub_blue', 'bub_green', 'bub_yellow', 'bub_purple'];
+  var CH = ['bb_red', 'bb_blue', 'bb_green', 'bb_yellow', 'bb_purple'];
   function sameCluster(g, r, c, color) {
     if (r < 0 || c < 0 || r >= H || c >= W || g[r * W + c] !== color) return [];
     var seen = {}, st = [[r, c]], out = []; seen[r * W + c] = 1;
@@ -57,8 +57,8 @@
         var left = 0;
         for (var i = 0; i < W * H; i++) { var v = grid[i]; cells[i].style.background = v >= 0 ? HEX[v] : 'transparent'; if (v >= 0) left++; }
         chip.textContent = KP.t('bb_chip', { n: left });
-        nextChip.textContent = KP.t('bb_next') + ' ' + KP.t(CH[curColor]) + ' ●';
-        nextChip.style.color = HEX[curColor];
+        nextChip.textContent = KP.t('bb_next') + ' ' + KP.t(CH[curColor]);
+        nextChip.style.setProperty('--bb-color', HEX[curColor]);
         KP.logic.bubbles.live = { shots: shots, score: score, left: left, color: curColor, over: over };
         return left;
       }

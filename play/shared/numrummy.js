@@ -79,13 +79,18 @@
         KP.clear(meldHost);
         melds.forEach(function (m, mi) {
           var box = KP.h('div', { class: 'nrmeld', 'data-nr-meld': String(mi) });
-          m.forEach(function (t) { box.appendChild(tileEl(t, false)); });
+          m.forEach(function (t) {
+            var played = tileEl(t, false);
+            played.disabled = true;
+            box.appendChild(played);
+          });
           meldHost.appendChild(box);
         });
         KP.clear(rackHost);
         rack.forEach(function (t) {
           var b = tileEl(t, !!sel[t.id]);
           b.setAttribute('data-nr-tile', String(t.id));
+          b.setAttribute('aria-pressed', String(!!sel[t.id]));
           b.addEventListener('click', function () { toggle(t.id); });
           rackHost.appendChild(b);
         });
@@ -93,6 +98,7 @@
       }
       function tileEl(t, isSel) {
         var el = KP.h('button', { type: 'button', class: 'nrtile' + (isSel ? ' is-sel' : ''), 'aria-label': KP.t('nr_tileAria', { n: t.n, c: KP.t('nr_c' + t.c) }) });
+        el.setAttribute('data-nr-id', String(t.id));
         el.style.background = COLORS[t.c % 4];
         el.textContent = String(t.n);
         return el;

@@ -1,0 +1,405 @@
+(function (w, d) {
+  'use strict';
+  if (w.KPPetSnacks || w.GAMEOK_APP_MODE || d.documentElement.getAttribute('data-app-mode')==='store') return;
+  const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
+  const tk = 'korenart_member_token_v1';
+  const copy = {
+    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","로그인 후 1회 결제예요. 월 구독과 별개입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 무료 열람권 1장과 게임머니 3,000만 냥을 함께 받아요. 열람권은 임시 열람용이며 책 소장이나 PDF 다운로드는 포함하지 않아요.","남은 간식 {n}개","간식 1개 주기","보상 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","무료 열람권 1장과 게임머니 3,000만 냥을 받았어요!","게임머니 보유 한도에 걸렸어요. 잔액에 여유가 생기면 두 보상을 함께 받을 수 있어요.","처리 상태를 확인해 주세요.","지금은 구매할 수 없어요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.","이메일 인증을 마친 뒤 다시 로그인해 주세요."],
+    en: ["Pet treats","","Use treats you already own here. Purchases are unavailable in this language.","Give one treat. The gauge fills within 5 minutes and you get one free reading pass and 30 million Nyang in game money together. The pass grants temporary access only. It does not include book ownership or a PDF download.","{n} treats left","Give one treat","Claim both rewards","Your rewards are being prepared.","","Sign in","Check again","Close","You received a free reading pass and 30 million Nyang!","Your game balance is too high. You can still claim both rewards when you have room.","Check the current status before trying again.","","Treat given!","Sign in to use your treats.","Verify your email, then sign in again."],
+    ja: ["ペットのおやつ","","お持ちのおやつを使えます。この言語では購入できません。","おやつを1個あげると5分以内にゲージが満タンになり、無料閲覧券1枚とゲームマネー3,000万ニャンを一緒に受け取れます。閲覧券は一時的な閲覧用です。書籍の所有権やPDFのダウンロードは含まれません。","おやつは残り{n}個","おやつを1個あげる","両方の特典を受け取る","特典を準備中です。","","ログイン","再確認","閉じる","無料閲覧券1枚と3,000万ニャンを受け取りました！","ゲームマネーの所持上限に達します。残高に余裕ができたら両方の特典を受け取れます。","処理状況をもう一度確認してください。","","おやつをあげました！","ログインしてお持ちのおやつを使えます。","メールアドレスの認証後、もう一度ログインしてください。"],
+    zh: ["寵物點心","","可使用已有的點心。此語言版本暫不提供購買。","餵 1 份點心後，進度條會在 5 分鐘內填滿，屆時可同時獲得免費閱讀券 1 張和遊戲幣 3,000 萬兩。閱讀券僅供限時閱讀，不含永久收藏或下載 PDF。","剩餘 {n} 份點心","餵 1 份點心","領取兩項獎勵","正在準備獎勵。","","登入","重新確認","關閉","已收到免費閱讀券 1 張和遊戲幣 3,000 萬兩！","遊戲幣將超過上限。餘額有足夠空間後，仍可一起領取兩項獎勵。","請重新確認處理狀態。","","已餵食點心！","登入後即可使用已有的點心。","請先驗證電子郵件，再重新登入。"],
+    de: ["Leckerlis","","Vorhandene Leckerlis kannst du hier verwenden. Ein Kauf ist in dieser Sprachversion nicht möglich.","Gib ein Leckerli. Der Balken füllt sich innerhalb von 5 Minuten. Du erhältst einen kostenlosen Lesepass und 30 Millionen Nyang Spielgeld zusammen. Der Pass gilt nur vorübergehend und umfasst weder ein eigenes Buch noch einen PDF-Download.","Verbleibende Leckerlis: {n}","Ein Leckerli geben","Beides abholen","Die Belohnungen werden vorbereitet.","","Anmelden","Erneut prüfen","Schließen","Ein kostenloser Lesepass und 30 Millionen Nyang wurden gutgeschrieben!","Das Guthaben würde das Limit überschreiten. Sobald wieder Platz ist, kannst du beides abholen.","Bitte prüfe den aktuellen Stand.","","Leckerli gegeben!","Melde dich an, um deine Leckerlis zu verwenden.","Bestätige deine E-Mail-Adresse und melde dich erneut an."],
+    fr: ["Friandises","","Utilisez vos friandises déjà achetées. L’achat est indisponible dans cette langue.","Donnez une friandise. La jauge se remplit en 5 minutes maximum et vous recevez un pass de lecture gratuit et 30 millions de nyangs de monnaie de jeu. Le pass donne un accès temporaire, sans acquisition du livre ni téléchargement PDF.","Friandises restantes : {n}","Donner une friandise","Récupérer les deux récompenses","Préparation des récompenses en cours.","","Se connecter","Vérifier à nouveau","Fermer","Vous avez reçu un pass de lecture gratuit et 30 millions de nyangs !","Le plafond de monnaie de jeu serait dépassé. Vos deux récompenses restent disponibles dès que votre solde le permet.","Vérifiez le résultat de votre demande.","","Friandise donnée !","Connectez-vous pour utiliser vos friandises.","Confirmez votre adresse e-mail puis reconnectez-vous."],
+    es: ["Premios para mascotas","","Puedes usar las golosinas que ya tienes. La compra no está disponible en este idioma.","Da una golosina. La barra se llena en un máximo de 5 minutos y recibes un pase de lectura gratis y 30 millones de nyang en moneda del juego. El pase permite leer temporalmente, sin adquirir el libro ni descargar el PDF.","Golosinas disponibles: {n}","Dar una golosina","Recibir ambas recompensas","Estamos preparando tus recompensas.","","Iniciar sesión","Volver a comprobar","Cerrar","¡Has recibido un pase de lectura gratis y 30 millones de nyang!","Superarías el límite de saldo del juego. Podrás recibir ambas recompensas cuando tengas espacio.","Comprueba el estado de la operación.","","¡Le has dado una golosina!","Inicia sesión para usar tus golosinas.","Verifica tu correo electrónico y vuelve a iniciar sesión."]
+  };
+  const locale = (d.documentElement.lang || '').toLowerCase().split('-')[0];
+  const lang = Object.prototype.hasOwnProperty.call(copy,locale) ? locale : 'ko';
+  const domestic = locale === 'ko' || locale === 'kr';
+  const t = copy[lang];
+  let state = null, owner = '', generation = 0, active = false, busy = false;
+  let dialog, body, opener, note = '', panel, loaded = false;
+  function token() { try { return w.localStorage.getItem(tk) || ''; } catch (_) { return ''; } }
+  function amount(x) { return Number.isSafeInteger(x) && x >= 0; }
+  function key(x) { return typeof x === 'string' && x.trim().length > 0; }
+  function checkout(s) {
+    try {
+      const u = new URL(s);
+      return u.href==='https://www.groble.im/products/Ws6YvT' ? u.href : '';
+    } catch (_) { return ''; }
+  }
+  function node(tag, text, name) {
+    const e = d.createElement(tag);
+    if (name) e.className = name;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function button(text, action, kind) {
+    const b = node('button', text, kind);
+    b.type = 'button';
+    b.dataset.snackAction = action;
+    b.addEventListener('click', () => act(action, b));
+    return b;
+  }
+  function style() {
+    const css = node('style');
+    css.id = 'kp-snacks-style';
+    css.textContent = [
+      'html body #kphFloat .kphf-panel .kp-snacks-open,html body .kp-snacks-open{display:block;box-sizing:border-box;margin:10px auto 0;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid #a45b27;border-radius:14px;color:#63340e;background:#fff5de;font-family:inherit;font-weight:bold;font-size:16px;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}',
+      'body #kp-snacks{box-sizing:border-box;width:min(94vw,420px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:2px solid #203b57;border-radius:20px;padding:18px;background:white;color:#18344e;box-shadow:0 20px 80px #0b243955;font:inherit;font-size:16px;line-height:1.55;margin:auto;text-align:left;color-scheme:light}',
+      '#kp-snacks::backdrop{background:#081c36a6}',
+      '#kp-snacks .kp-snacks-meter{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:#eceff3;border-radius:20px;height:32px;margin:12px 0;border:1px solid #9aafbc}',
+      '#kp-snacks [hidden]{display:none!important}',
+      '#kp-snacks .kp-snacks-meter span{position:absolute;inset:0 auto 0 0;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(100deg,#fbb249,#fbd273,#a5e7cb);transition:transform .85s ease;overflow:hidden}',
+      '#kp-snacks .kp-snacks-meter span:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff99,transparent 70%);animation:kp-snack-light 2.1s ease-in-out infinite}',
+      '#kp-snacks .kp-snacks-meter b{z-index:1;color:#162f47;font-size:15px;font-variant-numeric:tabular-nums}',
+      '.kp-snack-receipt{box-sizing:border-box;width:min(90vw,360px);border:2px solid #214662;border-radius:24px;margin:auto;background:#fff;color:#18344e;font:inherit;text-align:center;padding:22px;line-height:1.55;overflow-wrap:anywhere}',
+      '.kp-snack-receipt img{width:112px;height:112px;object-fit:cover;border-radius:50%;animation:kp-snack-hop .55s ease 3}',
+      '.kp-snack-receipt button{padding:8px 24px;min-height:44px;color:#fff;background:#193e58;border-radius:12px;font:inherit;cursor:pointer}',
+      '@keyframes kp-snack-hop{50%{transform:translateY(-6px) rotate(4deg)}}@keyframes kp-snack-light{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}',
+      '@media(prefers-reduced-motion:reduce){#kp-snacks .kp-snacks-meter span{transition:none}#kp-snacks .kp-snacks-meter span:after,.kp-snack-receipt img{animation:none}}',
+      '#kp-snacks h2{margin:0;font-size:21px;font-weight:800;line-height:1.4;color:#17334e}',
+      '#kp-snacks header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;color:#17334e;padding:0;position:static}',
+      '#kp-snacks p{font-size:16px;color:#314960;line-height:1.55;margin:10px 0}',
+      '#kp-snacks .kp-snacks-summary{background:#fff5df;border-radius:14px;padding:12px;margin-top:12px}',
+      '#kp-snacks .kp-snacks-summary p{margin:4px 0 0;font-size:15px;color:#6a4121}',
+      '#kp-snacks button,#kp-snacks a{border:1.5px solid #33536d;border-radius:12px;display:block;box-sizing:border-box;width:100%;min-height:46px;padding:9px 12px;margin:8px 0 0;background:#fff;color:#17334e;text-align:center;cursor:pointer;font:inherit;font-weight:700;white-space:normal;text-decoration:none;overflow-wrap:anywhere}',
+      '#kp-snacks .primary{background:#163b5a;color:white}#kp-snacks a{color:#663e0a;background:#ffedc3;border-color:#a96820}',
+      '#kp-snacks button:disabled{opacity:.6;cursor:default}#kp-snacks header button{flex:0 0 46px;margin:0;font-size:20px;padding:5px}',
+      '#kp-snacks :focus-visible,.kp-snacks-open:focus-visible{outline:3px solid #157091;outline-offset:2px}',
+      '#kp-snacks [role=status]{color:#82410d;font-weight:700}#kp-snacks .pet-ok{display:block;margin:12px auto;width:110px;aspect-ratio:1;object-fit:cover;border-radius:50%}'
+    ].join('\n');
+    d.head.append(css);
+  }
+  const attempted = new Set();
+  const shown = new Set();
+  let meter, fill, number, notice, timer = 0, mounted = false, retryOnly = false;
+  function signed() {
+    return !!owner && owner === token() && state && amount(state.remaining) &&
+      typeof state.pending === 'boolean' && typeof state.ready === 'boolean';
+  }
+  function ensureDialog() {
+    if (dialog) return;
+    dialog = node('dialog');
+    dialog.id = 'kp-snacks';
+    dialog.lang = lang;
+    dialog.setAttribute('aria-labelledby', 'kp-snacks-title');
+    const header = node('header'), title = node('h2', t[0]);
+    title.id = 'kp-snacks-title';
+    const close = button('×', 'close');
+    close.setAttribute('aria-label', t[11]);
+    header.append(title, close);
+    const summary = node('div', '', 'kp-snacks-summary');
+    if (domestic) summary.append(node('strong', t[1]));
+    summary.append(node('p',t[2]));
+    meter = node('div', '', 'kp-snacks-meter');
+    meter.setAttribute('role', 'progressbar');
+    meter.setAttribute('aria-label', t[7]);
+    meter.setAttribute('aria-valuemin', '0');
+    meter.setAttribute('aria-valuemax', '100');
+    fill = node('span');
+    number = node('b');
+    meter.append(fill, number);
+    notice = node('p');
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('aria-live', 'polite');
+    body = node('div');
+    dialog.append(header, summary, node('p', t[3]), meter, notice, body);
+    dialog.addEventListener('close', () => {
+      clearTimeout(timer);
+      if (opener && opener.isConnected && !dialog.open) opener.focus({preventScroll:true});
+    });
+    d.body.append(dialog);
+  }
+  function place() {
+    const room = d.getElementById('mealTimer');
+    if (panel && !panel.querySelector('.kp-snacks-open') && active) {
+      const entry = button(domestic ? '간식 사기 · 간식 주기' : t[0], 'open', 'kp-snacks-open');
+      panel.insertBefore(entry, panel.querySelector(':scope > .kps-offer'));
+    }
+    if (room && !room.parentElement.querySelector('.kp-snacks-open') && active) {
+      room.after(button(domestic ? '간식 사기 · 간식 주기' : t[0], 'open', 'kp-snacks-open'));
+    }
+    if (!active) {
+      d.querySelectorAll('.kp-snacks-open').forEach(e => e.remove());
+      if (dialog && dialog.open) dialog.close();
+    }
+  }
+  function render() {
+    place();
+    if (!dialog || !dialog.open || !active) return;
+    const last = d.activeElement && d.activeElement.dataset.snackAction;
+    const member = signed(), waiting = member && (state.pending || state.ready);
+    const pct = !waiting ? 0 : state.ready ? 100 : amount(state.progress) ? Math.min(100, state.progress) : 0;
+    const price=dialog.querySelector('.kp-snacks-summary');
+    if (typeof w.KPSnackCard==='function') {
+      const plan=member && state.pack_units===20;
+      const existing=price.querySelector('.kps-offer');
+      if (!existing || existing.dataset.plan!==(plan?'vip':'standard')) {
+        price.replaceChildren(w.KPSnackCard(lang,{vip:plan,available:domestic,onSubscribe:function(){
+          dialog.close();
+          if(w.KORENART_SUB_MODAL && w.KORENART_SUB_MODAL.open)w.KORENART_SUB_MODAL.open();
+          else location.assign('/store/'+lang+'/#adfree-sub');
+        }}));
+      }
+    }
+    meter.hidden = !waiting;
+    meter.setAttribute('aria-valuenow', String(pct));
+    fill.style.transform = 'scaleX(' + (pct / 100) + ')';
+    number.textContent = pct + '%';
+    if (waiting && dialog.open && d.activeElement?.dataset.snackAction==='feed') meter.scrollIntoView({block:'nearest'});
+    if (member) dialog.setAttribute('data-left',String(state.remaining));
+    else dialog.removeAttribute('data-left');
+    const message = note || (waiting ? t[7] : member ? '' : t[17]);
+    if (message !== notice.textContent) notice.textContent = message;
+    notice.hidden = !message;
+    body.replaceChildren();
+    if (!member) {
+      body.append(button(t[9], 'login', 'primary'));
+    } else {
+      body.append(node('strong', t[4].replace('{n}', String(state.remaining))));
+      if (!waiting) {
+        const feed = button(t[5], 'feed', 'primary');
+        feed.disabled = retryOnly || busy || !state.remaining || !key(state.feed_id);
+        body.append(feed);
+      } else if (state.ready && key(state.grant_id) && attempted.has(state.grant_id) && !busy) {
+        body.append(button(t[6], 'claim', 'primary'));
+      }
+      if(domestic){body.append(node('p','로그인한 계정과 같은 이메일로 결제해 주세요. 표시한 총 보상은 전부 사용했을 때 기준입니다. 결제할 때의 구독 상태에 따라 수량이 정해져요. 해지해도 남은 간식은 유지되고 다음 구매부터 10개예요. 구매 후 7일 이내 모두 미사용 시 전액 환불을 요청할 수 있어요.'));}
+      const url = domestic && [10,20].includes(state.pack_units) ? checkout(state.checkout) : '';
+      if (url && !busy && !retryOnly) {
+        const link = node('a', (state.pack_units===20?'VIP 간식 20개':'일반 간식 10개')+' 구매 · 2,900원');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.referrerPolicy = 'no-referrer';
+        link.addEventListener('click', function (e) {
+          if (busy || !signed() || !active || url !== checkout(state.checkout)) {
+            e.preventDefault();
+            refresh();
+          }
+        });
+        body.append(link);
+      } else if (domestic && !url) {
+        const buy = button(t[15], 'purchase');
+        buy.disabled = true;
+        body.append(buy);
+      }
+    }
+    const check = button(t[10], 'refresh');
+    check.disabled = busy;
+    body.append(check);
+    if (last) {
+      const focus = Array.from(body.querySelectorAll('button')).find(b => b.dataset.snackAction === last && !b.disabled);
+      if (focus) focus.focus({preventScroll:true});
+    }
+  }
+  function balances(s) {
+    try {
+      if (w.KPTicketLedger && w.KPTicketLedger.refresh) Promise.resolve(w.KPTicketLedger.refresh()).catch(() => {});
+      w.localStorage.setItem('kp_pass_refresh', String(Date.now()));
+    } catch (_) {}
+    try {
+      const cash = w.KP && w.KP.nyang;
+      if (cash && cash.afterExchange) cash.afterExchange(cash.bal(), s.balance_man, s);
+      else d.dispatchEvent(new CustomEvent('kp:nyang-changed', {detail:{after:s.balance_man,silent:true,noSync:true}}));
+    } catch (_) {}
+  }
+  function celebrate() {
+    const bubble = w.korenPetBubble;
+    if (dialog && dialog.open) dialog.close();
+    try {
+      if (bubble && (!w.KPLife || w.KPLife.state!=='sleep') && !bubble.introActive() && bubble.playIntroFly({force:true,receipt:"ticket_add",eventText:t[12],flyAfterMs:4400})) return;
+    } catch (_) {}
+    const receipt = node('dialog', '', 'kp-snack-receipt');
+    const face = d.querySelector('#kphFloat .kphf-pimg, #kphFloat .kphf-img, #petBox img');
+    if (w.KPLife && ['sleep','yield'].includes(w.KPLife.state)) { receipt.dataset.quiet='1'; } else if (face && face.src) {
+      const pet = node('img');
+      pet.src = face.src;
+      pet.alt = '';
+      receipt.append(pet);
+    } else receipt.append(node('b', '🐶 🎉'));
+    const msg = node('p', t[12]);
+    msg.setAttribute('role','status');
+    const close = node('button', t[11]);
+    close.type = 'button';
+    close.onclick = () => receipt.close();
+    receipt.append(msg,close);
+    receipt.addEventListener('close', () => receipt.remove(), {once:true});
+    d.body.append(receipt);
+    receipt.showModal();
+    setTimeout(() => { if (receipt.open) receipt.close(); }, 4600);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!active || !signed() || !dialog || !dialog.open || d.hidden || busy) return;
+    if (state.ready) {
+      if (key(state.grant_id) && !attempted.has(state.grant_id) && !retryOnly) {
+        timer = setTimeout(() => {
+          if (dialog.open && !d.hidden && !busy && signed() && state.ready && !attempted.has(state.grant_id)) act('claim');
+        }, w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 950);
+      }
+    } else if (state.pending) timer = setTimeout(() => {
+      if (dialog.open && !d.hidden && signed() && !busy) refresh();
+    }, 6000);
+  }
+  async function run(payload) {
+    const now = token();
+    if (now !== owner) {
+      generation++;
+      state = null;
+      active = false;
+      owner = now;
+      attempted.clear();
+      shown.clear();
+      busy = false;
+      note = '';
+      retryOnly = false;
+      place();
+      payload = null;
+    }
+    if (busy) return;
+    clearTimeout(timer);
+    const version = ++generation;
+    const ctrl = new AbortController();
+    const expire = setTimeout(() => ctrl.abort(), 12000);
+    const opts = {method:payload?'POST':'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{}};
+    if (now) opts.headers.Authorization = 'Bearer ' + now;
+    if (payload) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(payload);
+    }
+    busy = true;
+    if (payload) { note = ''; render(); }
+    let receipt = false;
+    try {
+      const response = await fetch(api, opts);
+      const result = await response.json();
+      if (version !== generation || now !== token()) return;
+      const error = result && result.error && (result.error.code || result.error);
+      if (error === 'balance_cap') {
+        note = t[13];
+        return;
+      }
+      if ((response.status === 401 || response.status === 403) && now) {
+        state = null;
+        active = false;
+        note = error === 'verify_email' ? t[18] : t[17];
+        const pub = await fetch(api, {cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
+        const info = await pub.json();
+        if (version === generation && now === token()) active = pub.ok && info.ok === true && info.enabled === true;
+        return;
+      }
+      if (response.status === 503 && error === 'disabled') {
+        state = null;
+        active = false;
+        return;
+      }
+      if (!response.ok || !result || result.ok !== true) throw Error();
+      const s = result.data || result;
+      if (s.enabled !== true) {
+        state = null;
+        active = false;
+        return;
+      }
+      const settled = state && state.pending && !s.pending && !s.granted;
+      state = s;
+      w.dispatchEvent(new CustomEvent('kplife:snack',{detail:{pending:!!s.pending,granted:!!s.granted}}));
+      if((settled || s.duplicate) && signed() && amount(s.balance_man) && amount(s.free_credits))balances(s);
+      active = true;
+      note = '';
+      retryOnly = false;
+      if (payload && payload.action === 'feed') {
+        if (s.pending || s.ready) note = t[16] + ' ' + t[7];
+      }
+      if (payload && payload.action === 'claim' && s.granted === true &&
+          !s.duplicate && signed() && amount(s.balance_man) && amount(s.free_credits) && !shown.has(payload.grant_id)) {
+        shown.add(payload.grant_id);
+        balances(s);
+        receipt = true;
+      }
+    } catch (_) {
+      if (version === generation) { note = t[14]; retryOnly = true; }
+    } finally {
+      clearTimeout(expire);
+      if (version === generation) {
+        busy = false;
+        loaded = true;
+        if (token() !== owner) refresh();
+        else {
+          render();
+          if (receipt) celebrate();
+          schedule();
+        }
+      }
+    }
+  }
+  function refresh() { return run(null); }
+  function act(action, sender) {
+    if (action === 'close') { dialog.close(); return; }
+    if (!active || token() !== owner) { refresh(); return; }
+    if (action === 'open') {
+      opener = sender;
+      if (panel && !panel.hidden) {
+        opener = d.querySelector('#kphFloat .kphf-house') || sender;
+        const x = panel.querySelector('.kphf-x');
+        if (x) x.click();
+      }
+      ensureDialog();
+      if (!dialog.open) dialog.showModal();
+      render();
+      refresh();
+      return;
+    }
+    if (action === 'login') {
+      dialog.close();
+      const frame = w.KORENART_MASTER_FRAME;
+      if (frame && frame.openAuth) frame.openAuth('login');
+      else if (w.KPTicketLedger && w.KPTicketLedger.login) w.KPTicketLedger.login();
+      else location.assign('/store/member/' + (lang === 'ko' ? '' : lang + '/'));
+      return;
+    }
+    if (busy) return;
+    if (action === 'refresh') { refresh(); return; }
+    if (!signed() || !dialog.open) return;
+    if (action === 'feed' && !retryOnly && !state.pending && !state.ready && state.remaining && key(state.feed_id)) {
+      run({action:'feed',feed_id:state.feed_id});
+    } else if (action === 'claim' && state.ready && key(state.grant_id) && !shown.has(state.grant_id)) {
+      attempted.add(state.grant_id);
+      run({action:'claim',grant_id:state.grant_id});
+    }
+  }
+  function watch() {
+    const found = d.querySelector('#kphFloat .kphf-panel');
+    if (found && panel !== found) {
+      panel = found;
+      new MutationObserver(() => { if (!panel.hidden) refresh(); }).observe(panel,{attributes:true,attributeFilter:['hidden']});
+      if (!panel.hidden) refresh();
+    }
+    if (d.getElementById('mealTimer') && !loaded) refresh();
+    place();
+  }
+  function boot() {
+    if (mounted) return;
+    mounted = true;
+    style();
+    watch();
+    if (!panel) {
+      const observer = new MutationObserver(() => {
+        const host = d.getElementById('kphFloat');
+        if (host) { watch(); if (panel) observer.disconnect(); }
+      });
+      observer.observe(d.body,{childList:true});
+    }
+    const visible = () => !!(dialog && dialog.open || panel && !panel.hidden || d.getElementById('mealTimer'));
+    function change() { if (visible() || owner !== token()) refresh(); }
+    d.addEventListener('km:member',change);
+    w.addEventListener('storage',e => { if (!e.key || e.key === tk) change(); });
+    d.addEventListener('visibilitychange',() => { if (d.hidden) clearTimeout(timer); else change(); });
+    w.addEventListener('pageshow',e => { if (e.persisted) change(); });
+    w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
+    w.addEventListener('online',change);
+  }
+  w.KPPetSnacks = Object.freeze({refresh});
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',boot,{once:true});
+  else boot();
+})(window, document);

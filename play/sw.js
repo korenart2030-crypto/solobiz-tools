@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v16-20261226r10';
+const CACHE = 'gameok-pwa-v17-20261226r11';
 const CORE = [
   './',
   './index.html',
