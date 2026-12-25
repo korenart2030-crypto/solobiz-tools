@@ -23,8 +23,6 @@
 @media(max-width:820px){#hub .hunt summary,#hub .hunt .guide{display:flex;flex-direction:column;align-items:stretch;gap:10px}#hub .hunt .quota{align-self:flex-start}#hub .hunt :is(button,a){flex:auto}#hub .hunt .prize{font-size:17px}}
 #hub .hunt[hidden],#hub .hunt [hidden]{display:none!important}
 #hub .hunt .contact [role=status]{display:block;width:100%;font-size:15px;color:#164987}
-body:has(#hub .hunt[open][data-reading]) #kphFloat .kphf-cap,
-body:has(#hub .hunt[open][data-reading]) #kphFloat .kphf-cap *{visibility:hidden!important;pointer-events:none!important}
-body:has(#hub .hunt[open][data-reading]) #kpb-intro{opacity:0!important;pointer-events:none!important}
-body:has(#hub .hunt[open][data-reading]) #kpb-intro *{pointer-events:none!important}
-body:has(#hub .hunt[open][data-reading]) #kphFloat .kphf-cap{display:none!important;opacity:0!important}
+body:has(#hub .hunt[open]:not([data-hunt-away])) #kphFloat .kphf-cap{display:none!important}
+body:has(#hub .hunt[open]:not([data-hunt-away])) #kpb-intro{opacity:0!important;pointer-events:none!important}
+body:has(#hub .hunt[open]:not([data-hunt-away])) #kpb-intro *{pointer-events:none!important}

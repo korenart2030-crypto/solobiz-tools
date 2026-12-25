@@ -39,8 +39,19 @@
     sync();
   }
 
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => card.toggleAttribute('data-reading', entry.isIntersecting)).observe(card);
+  function avoidOverlap() {
+    const box = card.getBoundingClientRect();
+    card.toggleAttribute('data-hunt-away', box.bottom < 0 || box.top > innerHeight);
   }
+  card.addEventListener('toggle', () => {
+    if (card.open) {
+      avoidOverlap();
+      window.addEventListener('scroll', avoidOverlap, {passive:true});
+      window.addEventListener('resize', avoidOverlap);
+    } else {
+      window.removeEventListener('scroll', avoidOverlap);
+      window.removeEventListener('resize', avoidOverlap);
+      card.removeAttribute('data-hunt-away');
+    }
+  });
 })();
