@@ -84,7 +84,7 @@ const CORE = [
   './shared/textures/paper_grid.webp',
   '/play/shared/hwatuart.js?v=ka20-60da1269ed6795cd',
   '/play/shared/hwatuart_real.js?v=ka20-7cbb16d5f6ab55c2',
-  '/play/shared/games-a7ee73cc349be166.js?v=ka20-a7ee73cc349be166',
+  '/play/shared/games-a7ee73cc349be166.js?v=ka27-hwatu1',
   '/play/shared/games-34cc9e20ca81bed2.js?v=ka20-34cc9e20ca81bed2',
   '/play/shared/games-afd9a675334d328e.js?v=ka20-afd9a675334d328e',
   '/play/shared/reviews.mf3.js?v=ka20-c792a90e76024f6e',

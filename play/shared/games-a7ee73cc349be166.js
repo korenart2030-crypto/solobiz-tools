@@ -291,6 +291,7 @@
     /* 반환: 'stop' = 스톱 · 'go' = 고 · 'wait' = 아직 고 불가(점수 상승 대기) */
     var last = (arguments.length > 5 && arguments[5] != null) ? arguments[5] : 0;
     if (score < last + 1) return 'wait';       /* 정통 고 규칙: 직전 고 점수 +1 이상이어야 다음 고 가능 */
+    if (remain <= 0) return 'stop';
     var p = aiGoChance(score, goA, remain, stageNo);
     return (rand01 < p) ? 'go' : 'stop';
   }
@@ -514,7 +515,7 @@
       function paint() {
         if (!alive) return;
         var p = scoreOf(st.pGot), a = scoreOf(st.aGot);
-        scoreBar.textContent = '나 ' + p.total + '점 · AI ' + a.total + '점\n' + st.target + '점부터 고/스톱' + (st.goBy.length ? ' · ' + st.goBy.length + '고' : '');
+        scoreBar.textContent = '나 ' + p.total + '점 · AI ' + a.total + '점\n' + st.target + '점부터 고/스톱' + (st.goBy.length ? ' · ' + '나 ' + st.goP + '고 · AI ' + st.goA + '고' : '');
         scoreBar.setAttribute('data-mtg-my-score', String(p.total));
         scoreBar.setAttribute('data-mtg-ai-score', String(a.total));
         /* AI (손패는 항상 뒷면) */
@@ -677,19 +678,21 @@
       function openGoStopModal(pScore) {
         KP.clear(modalHost);
         var box = KP.h('div', { class: 'mtgmodal mtgmodal--go', 'data-mtg-gostop-modal': '1', role: 'dialog', 'aria-modal': 'true' });
+        box.style.cssText='max-height:90dvh;overflow:auto;overscroll-behavior:contain';
         box.appendChild(KP.h('b', { class: 'mtgmodal__title', text: '🎉 ' + Lf('goModalTitle', { n: pScore.total }) }));
-        box.appendChild(KP.h('div', { class: 'mtgmodal__sub', text: '고(계속): 1고는 +1점, 2고는 +2점, 3고부터 (점수+고)×2, 4고 ×4, 5고 ×8로 올라가요. 스톱하면 지금 점수로 이겨요.' }));
+        box.appendChild(KP.h('div', {class:'mtgmodal__sub',text:st.pHand.length ? '고를 선택하면 지금보다 1점 이상 더 얻어야 다시 선택할 수 있어요. 스톱하면 지금 점수로 이겨요.' : '마지막 패예요. 스톱으로 승리를 확정하세요.'}));
         box.appendChild(KP.h('div', { class: 'mtgmodal__break', text: breakdownText(pScore) }));
         var row = KP.h('div', { class: 'mtgmodal__btns' });
         var nextGo = st.goBy.filter(function (x) { return x === 'p'; }).length + 1;
         var nextMult = nextGo <= 2 ? (pScore.total + nextGo) + '점' : '×' + Math.pow(2, nextGo - 2) + ' (' + ((pScore.total + nextGo) * Math.pow(2, nextGo - 2)) + '점)';
-        var bGo = KP.h('button', { class: 'btn btn--gold mtgmodal__btn', type: 'button', 'data-mtg-go-btn': '1' }, L('btnGo') + ' (' + nextMult + ')');
+        var bGo = KP.h('button', { class: 'btn btn--gold mtgmodal__btn', type: 'button', 'data-mtg-go-btn': '1' }, (GO_SPEAK[nextGo] || nextGo + '고') + ' · 계속' + ' (' + nextMult + ')');
         var bStop = KP.h('button', { class: 'btn btn--primary mtgmodal__btn', type: 'button', 'data-mtg-stop-btn': '1' }, L('btnStop'));
         bGo.addEventListener('click', function () { doGo(); });
         bStop.addEventListener('click', function () { doStop(); });
-        row.appendChild(bGo); row.appendChild(bStop);
+        if (st.pHand.length) row.appendChild(bGo); row.appendChild(bStop);
         box.appendChild(row);
         modalHost.appendChild(box);
+        (st.pHand.length ? bGo : bStop).focus({preventScroll:true});
       }
 
       /* ---------- 차례 진행 (사람 눈에 보이는 단계별 연출) ---------- */
@@ -1347,8 +1350,11 @@
         return { godori: s.godori > 0, hong: s.hong > 0, cheong: s.cheong > 0, cho: s.cho > 0, four: four };
       }
 
+      function announce(fn) {
+        try { fn(); } catch (err) { st.log.push('cue: ' + err.message); }
+      }
       function afterTurnResolved(who) {
-        if (!alive || st.over) return;
+        if (!alive || st.over || phase !== 'busy') return;
         busyBeat(who);
         var sc = scoreOf(gotOf(st, who));
         st.lastGo = st.lastGo || { p: 0, a: 0 };
@@ -1358,10 +1364,10 @@
             if (sc.total >= st.lastGo.p + 1) {
               busyDone();
               phase = 'modal_gostop';
-              paint();
-              voiceSay('assa', 0.95);
-              fxShow('아싸! ' + sc.total + '점', 'is-go');
               openGoStopModal(sc);
+              announce(function () { paint(); voiceSay('assa', 0.95); });
+
+
               return;
             }
           } else {
@@ -1369,17 +1375,22 @@
             if (dec === 'stop') {
               busyDone();
               st.log.push(L('aiStop'));
+          announce(function () {
               if (KP.voice && KP.voice.callout) KP.voice.callout('stop', 'opp', { text: '스톱!', ms: 1450, ko: true });
               else actShow('🛑', '스톱!', 'stop');
+          });
               finishRound({ draw: false, settle: settle(st, 'a', 'stop') });
               return;
             }
             if (dec === 'go') {
               st.goBy.push('a'); st.goA++;
               st.lastGo.a = sc.total;
+              st.goCount = st.goBy.length;
               st.log.push(L('aiGo'));
               var nGo = st.goBy.filter(function (x) { return x === 'a'; }).length;
+          announce(function () {
               goBanner(nGo, 'a');
+          });
             }
           }
         }
@@ -1463,31 +1474,36 @@
       }
 
       function doGo() {
-        if (!alive || st.over || phase !== 'modal_gostop') return;
+        if (!st.pHand.length || !alive || st.over || phase !== 'modal_gostop') return;
         st.goBy.push('p'); st.goP++;
         st.goCount = st.goBy.length;
         st.lastGo = st.lastGo || { p: 0, a: 0 };
         st.lastGo.p = scoreOf(st.pGot).total;
         KP.clear(modalHost);
         logLine(L('youGo') || '고! — 한 판 더 갑니다');
+          announce(function () {
         goBanner(st.goBy.filter(function (x) { return x === 'p'; }).length, 'p');
+          });
         paint();
         nextTurn('p');
       }
       function doStop() {
         if (!alive || st.over || phase !== 'modal_gostop') return;
         KP.clear(modalHost);
+          announce(function () {
         if (KP.voice && KP.voice.callout) KP.voice.callout('stop', 'me', { text: '스톱!', ms: 1450, ko: true });
         else actShow('🛑', '스톱!', 'stop');
+          });
         finishRound({ draw: false, settle: settle(st, 'p', 'stop') });
       }
 
       function finishExhausted() {
-        var p = scoreOf(st.pGot), a = scoreOf(st.aGot);
-        if (p.total === 0 && a.total === 0) return { draw: true };
-        if (p.total === a.total) return { draw: true };
-        var w = p.total > a.total ? 'p' : 'a';
-        return { draw: false, settle: settle(st, w, 'exhausted') };
+        // No stop or special win before exhaustion: no winner, even if the totals differ.
+        return { draw: true };
+
+
+
+
       }
 
       function breakdownText(s) {
@@ -1547,7 +1563,7 @@
         paint();
         KP.clear(slot);
         if (res0.draw) {
-          var dbox = ctx.draw({ title: L('drawTitle'), sub: L('drawSub') });
+          var dbox = ctx.draw({ title:'나가리 · 무승부', sub:'마지막 패까지 스톱이 없어 승패 없이 끝났어요.' });
           dbox.setAttribute('data-mtg-result', 'draw');
           addGuideBtn(dbox);
           slot.appendChild(dbox);
@@ -1571,7 +1587,7 @@
           else fxShow('광박!', 'is-gwangbak', FX_SUB['is-gwangbak']);
         }
         if (win) {
-          var cleared = ctx.clearStage({ title: L('winTitle'), sub: res.reason === 'exhausted' ? '손패를 모두 냈어요 · 내 최종 ' + res.score + '점' : Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
+          var cleared = ctx.clearStage({ title: L('winTitle'), sub: Lf('winSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           cleared.setAttribute('data-mtg-result', 'win');
           cleared.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls = cleared.querySelector('.ctrls') || cleared.querySelector('.resultstats') || null;
@@ -1579,7 +1595,7 @@
           addGuideBtn(cleared);
           slot.appendChild(cleared);
         } else {
-          var box = ctx.loseStage({ title: L('loseTitle'), sub: res.reason === 'exhausted' ? '손패를 모두 냈어요 · AI 최종 ' + res.score + '점' : res.reason === 'chongtong' ? 'AI 총통 · 최종 ' + res.score + '점' : Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: res.reason === 'chongtong' ? 'AI 총통 · 최종 ' + res.score + '점' : Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           box.setAttribute('data-mtg-result', 'lose');
           box.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls2 = box.querySelector('.resultstats') || box.querySelector('.ctrls') || null;
