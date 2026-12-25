@@ -2385,6 +2385,13 @@
 
   KP.renderGame = function () {
     var c = KP.cur; if (!c || !c.def) return;
+    // The new board must not inherit result overlays from the previous round.
+    document.querySelectorAll('#kp-cheer,#kp-celebrate').forEach(function (el) { el.remove(); });
+    if (KP.voice && KP.voice.clear) KP.voice.clear();
+    if (window.korenPetBubble && window.korenPetBubble.clear &&
+        document.querySelector('[data-kpb-event="game_win"],[data-kpb-event="game_lose"]')) {
+      window.korenPetBubble.clear();
+    }
 
     try { KP._curGameEnded = false; document.body.removeAttribute('data-kp-game-ended'); } catch (eEnd0) {}
     if (c.cleanup) { try { c.cleanup(); } catch (e) {} c.cleanup = null; }
