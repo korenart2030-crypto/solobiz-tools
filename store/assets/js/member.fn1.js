@@ -966,14 +966,14 @@
         var l = document.createElement('link');
         l.id = 'kpb-css';
         l.rel = 'stylesheet';
-        l.href = '/pet/shared/pet-event-bubble.css?v=20261225w9';
+        l.href = '/pet/shared/pet-event-bubble.css?v=20261226r13';
         head.appendChild(l);
       }
       var s = document.getElementById('kpb-js');
       if (!s) {
         s = document.createElement('script');
         s.id = 'kpb-js';
-        s.src = '/pet/shared/pet-event-bubble.js?v=20261225w9';
+        s.src = '/pet/shared/pet-event-bubble.js?v=20261226r13';
       }
       timer = setTimeout(notify, 3500);
       s.addEventListener('load', notify, { once: true });

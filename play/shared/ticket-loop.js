@@ -62,7 +62,9 @@
     item.append(img,copy);
     var until=0,timer=0,container=null,disposed=false;
     function finish(){
+      if(disposed)return;
       disposed=true;
+      if(visible(img)&&w.korenPetBubble&&w.korenPetBubble.returnHome)w.korenPetBubble.returnHome(img);
       clearInterval(timer);
       item.remove();
       d.documentElement.classList.remove('kp-ticket-ack');
@@ -93,6 +95,7 @@
     Promise.resolve().then(attach);
     return true;
   };
+  w.KPTicketPet.dismiss=function(){if(active)active();};
 })(window,document);
 /* ============================================================
    KORENART PRESS · GAMEOK — 🎫 무료 열람권 Ticket Loop (7개국) 2026-12-23
@@ -590,7 +593,9 @@
       rwEl = null; rwFocus = null;
       document.removeEventListener('keydown', rewardKey, true);
       var restore = old.contains(document.activeElement);
-      old.remove();
+      var pet = old.querySelector('.kpb-avatar');
+    if (pet && window.korenPetBubble && window.korenPetBubble.returnHome) window.korenPetBubble.returnHome(pet);
+    old.remove();
       if (restore && prior && prior.isConnected) {
         try { prior.focus({preventScroll:true}); } catch (_) {}
       }
@@ -1219,6 +1224,7 @@
     ktlExchangeLock = 0;
     exchangeShown = '';
     sharePending = false;
+    if (window.KPTicketPet && window.KPTicketPet.dismiss) window.KPTicketPet.dismiss();
     document.querySelectorAll('#kp-ticket-pet,#kp-ticket-flash,[data-ticket-grant]').forEach(function (el) { el.remove(); });
     document.documentElement.classList.remove('kp-ticket-ack');
     if (window.korenPetBubble && window.korenPetBubble.clear) window.korenPetBubble.clear();

@@ -222,12 +222,19 @@
     msg.setAttribute('role','status');
     const close = node('button', t[11]);
     close.type = 'button';
-    close.onclick = () => receipt.close();
+    function dismiss() {
+      if (!receipt.open) return;
+      const photo = receipt.querySelector('img');
+      if (photo && bubble && bubble.returnHome) bubble.returnHome(photo);
+      receipt.close();
+    }
+    close.onclick = dismiss;
+    receipt.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
     receipt.append(msg,close);
     receipt.addEventListener('close', () => receipt.remove(), {once:true});
     d.body.append(receipt);
     receipt.showModal();
-    setTimeout(() => { if (receipt.open) receipt.close(); }, 4600);
+    setTimeout(dismiss, 4600);
   }
   function schedule() {
     clearTimeout(timer);
