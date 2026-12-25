@@ -1,121 +1,145 @@
-/* korenart.kr 통합 PWA Service Worker (2026-12-23 v2)
-   · scope '/' — /play/ 는 자체 /play/sw.js(scope /play/)가 담당하므로 건드리지 않는다.
-   · 2026-12-23 P0: HTML·CSS·JS·JSON·매니페스트 전부 네트워크 우선(실패 시 캐시).
-     실사용 폰 PWA 가 옛 디자인(PDP·sticky 안 됨·버튼 옛것)을 계속 보이던 원인 —
-     ① 정적 자산 캐시 우선(같은 URL ?v= 토큰의 옛 응답이 영원히 남음)
-     ② fetch(req) 가 브라우저 HTTP 캐시(max-age 4h)의 구버전 CSS/JS 를 다시 물어옴
-     → 네트워크 우선 + cache:'no-cache'(ETag 재검증) 로 바꾸고 CACHE 판을 v2 로 올려
-       기존 korenart-* 캐시를 activate 에서 즉시 삭제한다.
-   · 이미지·폰트·오디오 등 정적 미디어만 stale-while-revalidate(빠른 표시 + 백그라운드 갱신).
-   · /play/ 의 gameok-pwa-* 캐시는 같은 오리진이지만 다른 스코프라 절대 건드리지 않는다. */
-var CACHE = 'korenart-pwa-v12-20261225r5';
-var CORE = [
-  '/manifest.ko.json', '/manifest.en.json', '/manifest.ja.json', '/manifest.zh.json',
-  '/manifest.de.json', '/manifest.fr.json', '/manifest.es.json',
+const GAME = false;
+const PREFIX = 'korenart-pwa-';
+const CACHE = 'korenart-pwa-v13-20261225r6';
+const CORE = [
+  '/manifest.ko.json',
+  '/manifest.en.json',
+  '/manifest.ja.json',
+  '/manifest.zh.json',
+  '/manifest.de.json',
+  '/manifest.fr.json',
+  '/manifest.es.json',
   '/assets/favicon.svg?v=20261223d1',
-  '/assets/css/kp-classic-theme.css?v=20261225w6',
-  '/store/assets/css/site.fix2.css?v=20261223u1',
+  '/assets/css/kp-classic-theme.css?v=20261225w8',
+  '/store/assets/css/site.fix2.css?v=20261223u2',
   '/store/assets/css/catnav.css?v=20261224w11',
   '/store/assets/css/main-ui.css?v=20261223u3',
-  '/store/assets/css/master-frame.css?v=20261224v4',
-  '/store/assets/css/member.css?v=20261223u3',
-  '/store/assets/css/sub-modal.css?v=20261223t4',
+  '/store/assets/css/master-frame.css?v=20261225r2',
+  '/store/assets/css/member.css?v=20261223u4',
+  '/store/assets/css/sub-modal.css?v=20261224v3',
   '/store/assets/js/catnav.js?v=20261225w6',
   '/store/assets/js/master-frame.mf5.js?v=20261225w7',
   '/store/assets/js/ticket-loop.js?v=20261225w7',
   '/store/assets/js/sub-modal.ub1.js?v=20261225w7',
   '/__app-start-sync.html',
-  '/assets/data/checkout-links.json',
-  '/assets/data/single-products.json'
+  '/store/assets/css/fortune-card.css?v=20261223n1',
+  '/pet/shared/pet-mini-widget.css?v=20261224w12',
+  '/pet/shared/pet-host.css?v=20261224w12',
+  '/assets/css/kp-clean-white-skin.css?v=20261225w6',
+  '/store/assets/js/my-shortcuts.js?v=20261225w8',
+  '/store/assets/js/email-gate.js?v=20261224w9',
+  '/assets/js/monetize-config.js?v=20261225w6',
+  '/assets/js/monetize.js?v=20261225w7',
+  '/store/assets/js/member-config.js?v=20261223u1',
+  '/store/assets/js/member-data.js?v=20261224w11',
+  '/store/assets/js/member.fn1.js?v=20261225w7',
+  '/assets/js/back-to-top.js?v=20261224bt2',
+  '/assets/js/community-pill.js?v=20261225w8',
+  '/pet/shared/pet-live-adapter.js?v=20261225w7',
+  '/pet/shared/pet-core.js?v=20261225w7',
+  '/pet/shared/pet-mini-widget.js?v=20261224w10',
+  '/pet/shared/pet-host.js?v=20261224w10',
+  '/pet/shared/pet-house-floating.css?v=20261225w7',
+  '/pet/shared/pet-house-floating.js?v=20261225w7',
+  '/store/ko/index.html',
+  '/store/en/index.html',
+  '/store/ja/index.html',
+  '/store/zh/index.html',
+  '/store/de/index.html',
+  '/store/fr/index.html',
+  '/store/es/index.html'
 ];
 
-self.addEventListener('install', function (e) {
-  e.waitUntil(
-    caches.open(CACHE).then(function (c) {
-      return Promise.all(CORE.map(function (u) {
-        return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
-      }));
-    }).then(function () { return self.skipWaiting(); }).catch(function () { return self.skipWaiting(); })
-  );
-});
+const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
+const EXCLUDED = /\/(?:api|admin|auth|account|session|orders?|checkout|payments?|pay|billing|webhooks?|purchases?|receipts?|refunds?|single-products)(?:[./_-]|$)/i;
 
-self.addEventListener('activate', function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k).catch(function () {}); }));
-    }).then(function () { return self.clients.claim(); })
-  );
-});
-
-self.addEventListener('message', function (e) {
-  var d = e.data;
-  try {
-    if (d === 'skipWaiting' || d === 'SKIP_WAITING' || (d && d.type === 'SKIP_WAITING')) self.skipWaiting();
-    if (d === 'CLEAR_CACHES' || (d && d.type === 'CLEAR_CACHES')) {
-      e.waitUntil(caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-      }));
-    }
-  } catch (err) {}
-});
-
-function isHtml(req) {
-  try {
-    if (req.mode === 'navigate') return true;
-    var a = req.headers.get('accept') || '';
-    return a.indexOf('text/html') !== -1;
-  } catch (e) { return false; }
-}
-
-/* HTML·CSS·JS·JSON·매니페스트 — 네트워크 우선. 항상 서버(엣지)에 재검증해 최신본을 받는다. */
-var NET_FIRST_RE = /\.(?:css|js|json|webmanifest)$/i;
-
-function netFetch(req) {
-  /* navigate 요청은 Request+init 복제가 불가능하므로 URL 로 새 요청을 만든다 */
-  try {
-    if (req.mode === 'navigate') return fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
-    return fetch(req, { cache: 'no-cache' });
-  } catch (e) { return fetch(req); }
-}
-
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (!req || req.method !== 'GET') return;
-  var url;
-  try { url = new URL(req.url); } catch (err) { return; }
+function classify(request) {
+  if (!request || request.method !== 'GET' || request.cache === 'no-store' ||
+      request.cache === 'only-if-cached' || request.headers.has('range') ||
+      request.headers.has('authorization') || request.headers.has('x-member-token') ||
+      request.headers.has('x-consult-token')) return;
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (/^\/play(\/|$)/.test(url.pathname)) return;   /* /play/ 는 자체 SW 담당 */
-  if (req.headers && req.headers.get('range')) return;   /* 오디오·동영상 부분 요청은 브라우저에 맡긴다 */
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch (_) { return; }
+  if (EXCLUDED.test(path) || /[%\\]/.test(path)) return;
+  const asset = STATIC.test(path);
+  const page = !asset && (request.mode === 'navigate' || /\.html?$/i.test(path) ||
+      (request.headers.get('accept') || '').includes('text/html'));
+  if (!asset && !(page && /(?:\/|\.html?)$/i.test(path))) return;
+  if (page && /^\/play(?:\/|$)/.test(path) !== GAME) return;
+  for (const [key, value] of url.searchParams) {
+    if (!/^(?:v|ver|version)$/.test(key) || !/^[\w.-]{1,64}$/.test(value)) return { transient: true };
+  }
+  return { page, path };
+}
 
-  if (isHtml(req) || NET_FIRST_RE.test(url.pathname)) {
-    e.respondWith(
-      netFetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy).catch(function () {}); }); }
-        return res;
-      }).catch(function () {
-        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-          if (hit) return hit;
-          if (isHtml(req)) {
-            return caches.match('/store/ko/', { ignoreSearch: true }).then(function (h) {
-              return h || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-            });
-          }
-          return Response.error();
-        });
-      })
-    );
+function purgeOld() {
+  return caches.keys().then(keys => Promise.all(keys.filter(key =>
+    key !== CACHE && key.startsWith(PREFIX) && /^v\d+(?:-|$)/.test(key.slice(PREFIX.length))
+  ).map(key => caches.delete(key).catch(() => false))));
+}
+
+function publicResponse(response, info) {
+  if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected ||
+      /(?:no-store|private)/i.test(response.headers.get('cache-control') || '') ||
+      /(?:\*|authorization|cookie|x-member-token|x-consult-token)/i.test(response.headers.get('vary') || '')) return false;
+  const mime = response.headers.get('content-type') || '';
+  return info.page ? /text\/html/i.test(mime) : !/text\/html/i.test(mime);
+}
+
+async function remember(request, response, info) {
+  try {
+    if (!publicResponse(response, info)) return;
+    const copy = response.clone();
+    const cache = await caches.open(CACHE);
+    await cache.put(request, copy);
+  } catch (_) {}
+}
+
+async function fallback(request, info, failure) {
+  try {
+    const cache = await caches.open(CACHE);
+    let hit = await cache.match(request);
+    if (!hit && info.page && info.path.endsWith('/')) hit = await cache.match(info.path + 'index.html');
+    if (!hit && !info.page) hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+  } catch (_) {}
+  return failure || (info.page ? new Response('Offline', { status: 503,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+  }) : Response.error());
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil(Promise.all(CORE.map(async path => {
+    try {
+      const request = new Request(new URL(path, self.location.href), { cache: 'reload', headers: { Accept: /\/$|\.html$/.test(path) ? 'text/html' : '*/*' } });
+      const info = classify(request);
+      if (info && !info.transient) await remember(request, await fetch(request), info);
+    } catch (_) {}
+  })).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(purgeOld().catch(() => {}).then(() => self.clients.claim()));
+});
+
+self.addEventListener('message', event => {
+  const type = event.data && (event.data.type || event.data);
+  if (type === 'skipWaiting' || type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+  if (type === 'CLEAR_CACHES') event.waitUntil(purgeOld());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const info = classify(request);
+  if (!info) return;
+  if (info.transient) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
-
-  /* 이미지·폰트·오디오 등: 캐시 먼저(빠른 표시) + 뒤에서 네트워크 갱신 */
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy).catch(function () {}); }); }
-        return res;
-      }).catch(function () { return hit || Response.error(); });
-      if (hit) { try { e.waitUntil(net.catch(function () {})); } catch (err) {} return hit; }
-      return net;
-    })
-  );
+  const network = Promise.resolve().then(() => fetch(request, { cache: 'no-cache' }));
+  event.waitUntil(network.then(response => remember(request, response, info)).catch(() => {}));
+  event.respondWith(network.then(response => response.status >= 500 ?
+    fallback(request, info, response) : response, () => fallback(request, info)));
 });

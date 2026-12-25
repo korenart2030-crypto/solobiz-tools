@@ -94,11 +94,11 @@
     box.appendChild(fallback);
   }
   function wagWhenAwake(face) {
-    var hour=new Date().getHours();
+    var now=new Date(), hour=now.getHours()+now.getMinutes()/60;
     var holder=elImg.parentElement;
     var photo=holder.querySelector('.kp-wag');
     var media=face.match(/(?:head_)?([a-z]+_(?:kid|baby|young|adult))_happy[.]webp$/);
-    if(!media || hour<8 || hour>=22 || document.hidden ||
+    if(!media || hour<7.5 || hour>=22 || document.hidden ||
        document.body.matches('.playing,.detail-open') ||
        global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if(photo) photo.remove();
@@ -137,7 +137,7 @@
     setTimeout(function(){elHouse.removeAttribute('data-greet');},1250);
   }
   document.addEventListener('click',function(ev) {
-    if (!ev.target.closest) return;
+    if (!ev.target.closest || ev.target.closest('#kpb-intro')) return;
     var path=location.pathname;
     if (ev.target.closest('.kphf-house,.kphf-feed')) greet('touch');
     else if (/^\/read\//.test(path) && ev.target.closest('button,a[href^="#p"],[data-page]')) greet('read');
@@ -167,6 +167,12 @@
     root.innerHTML =
       '<div class="kphf-cap">' +
         '<button type="button" class="kphf-house" aria-haspopup="dialog" aria-expanded="false">' +
+          '<svg class="kphf-home" viewBox="0 0 52 52" aria-hidden="true" focusable="false">' +
+          '<path d="M4 19 26 4l22 15v27a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#fff1d6" stroke="#173d7c" stroke-width="1.7"/>' +
+          '<path d="M3 19 26 3l23 16" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' +
+          '<path d="M3 19 26 3l23 16" fill="none" stroke="#153d87" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+          '<circle cx="26" cy="31" r="18" fill="#36496b"/>' +
+          '</svg>' +
           '<svg class="kphf-ring" viewBox="0 0 36 36" aria-hidden="true">' +
             '<circle class="kphf-ring__bg" cx="18" cy="18" r="16.2"></circle>' +
             '<circle class="kphf-ring__body" cx="18" cy="18" r="16.2" pathLength="100"></circle>' +
@@ -454,7 +460,7 @@
       try { hungry = hasPet && core.isHungry(s, core.nowOf(s)); } catch (e2) {}
       var emo = hungry ? 'hungry' : 'happy';
       var face = ASSETS + 'head_' + (hasPet ? imgPrefix(s) : 'puppy') + '_' + stg + '_' + (hasPet ? emo : 'happy') + '.webp';
-      if (!hasPet) face=face.replace('head_puppy_baby_','puppy_baby_');
+      if (stg === 'baby') face = face.replace('/head_', '/');
       if (elImg.getAttribute('src') !== face) elImg.setAttribute('src', face);
       elImg.alt = hasPet ? t('pet.alt', fb('noPet')).replace('{name}', s.name || '') : fb('noPet');
       if (elPImg.getAttribute('src') !== face) elPImg.setAttribute('src', face);
@@ -631,6 +637,20 @@
   function boot() {
     if (built) return;
     build();
+    // The community pages have a house but no shared navigation loader.
+    if (/^\/community\//.test(location.pathname) && !global.korenPetBubble && !document.getElementById('kpb-js')) {
+      if (!document.getElementById('kpb-css')) {
+        var css = document.createElement('link');
+        css.id = 'kpb-css';
+        css.rel = 'stylesheet';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20261225w9';
+        document.head.appendChild(css);
+      }
+      var js = document.createElement('script');
+      js.id = 'kpb-js';
+      js.src = '/pet/shared/pet-event-bubble.js?v=20261225w9';
+      document.head.appendChild(js);
+    }
     /* pet-core 가 이미 window.korenPet 을 만들었으므로 그 객체에 getHouseAnchorRect 를 얹는다 */
     try {
       if (!global.korenPet) global.korenPet = {};
@@ -691,16 +711,6 @@
       } catch (e) { return false; }
     }
     if (prev !== APP_VER) {
-      try {
-        if (g.caches && g.caches.keys) {
-          g.caches.keys().then(function (keys) {
-            for (var i = 0; i < keys.length; i++) {
-              var k = String(keys[i]);
-              if (k.indexOf('w21') < 0) { try { g.caches.delete(k); } catch (e3) {} }
-            }
-          }).catch(function () {});
-        }
-      } catch (e4) {}
       var UK0 = 'korenart_' + 'unlock' + '_v1';
       try { if (!serverEntitled() && g.localStorage.getItem(UK0) === '1') { g.localStorage.removeItem(UK0); } } catch (e5) {}
       try { g.localStorage.setItem(K_VER, APP_VER); } catch (e6) {}
@@ -717,3 +727,52 @@
     }
   } catch (e) {}
 })(window);
+
+(function () {
+  'use strict';
+  // Returning to an already open tab must not interrupt a game, form or reading session.
+  if (window.top !== window || !/^\/(?:store|play(?:\/fortune)?|shop|pet|community)\/(?:ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/.test(location.pathname)) return;
+  var changed = false, checking = false, last = 0, input = false;
+  var opened = Date.now();
+  function active() {
+    if (input || document.hidden || window.scrollY > 32 || location.search || location.hash || document.fullscreenElement) return true;
+    if (document.body.matches('.playing,.detail-open,.game-open,.modal-open') ||
+        document.querySelector('dialog[open],#mpf-auth-ov,#kpb-intro,.playing,video:not([paused]),[contenteditable=true]:focus')) return true;
+    if (document.activeElement && /INPUT|TEXTAREA|SELECT|IFRAME/.test(document.activeElement.tagName)) return true;
+    var layers = document.querySelectorAll('[role=dialog],.mpf-modal,.kphf-panel,.roommodal,.gate,.km-overlay');
+    for (var i=0;i<layers.length;i++) if (layers[i].getClientRects().length && getComputedStyle(layers[i]).visibility !== 'hidden') return true;
+    return false;
+  }
+  function apply() {
+    if (!changed || active() || navigator.onLine === false) return;
+    try {
+      var key = 'kp_last_refresh_v1';
+      if (Date.now() - Number(sessionStorage.getItem(key) || 0) < 120000) return;
+      sessionStorage.setItem(key,String(Date.now()));
+    } catch (_) { return; }
+    changed = false;
+    location.reload();
+  }
+  function check() {
+    if (document.hidden || checking || navigator.onLine === false || !window.fetch) return;
+    if (changed) { apply(); return; }
+    var now = Date.now();
+    if (now-last < 30000) return;
+    last = now;
+    checking = true;
+    fetch('/sw.js', {method:'HEAD', cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function (r) {
+      if (!r.ok || r.redirected) return;
+      var stamp = Date.parse(r.headers.get('Last-Modified')), server = Date.parse(r.headers.get('Date'));
+      if (isFinite(stamp) && isFinite(server) && server >= stamp && now-opened > server-stamp+60000) {
+        changed = true;
+        apply();
+      }
+    }).catch(function () {}).then(function () { checking=false; });
+  }
+  document.addEventListener('input',function (e) { if (e.isTrusted) input = true; },true);
+  document.addEventListener('visibilitychange',function () { if (!document.hidden) check(); });
+  window.addEventListener('online',check);
+  window.addEventListener('pageshow',function (e) { if (e.persisted) check(); });
+  window.addEventListener('focus',function () { if (Date.now()-opened>60000) check(); });
+  window.setInterval(function () { if (!document.hidden && !active()) check(); },300000);
+})();

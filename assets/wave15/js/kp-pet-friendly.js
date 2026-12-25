@@ -255,13 +255,17 @@
       return delta;
     } catch (e) { return 0; }
   }
+  var seenTicketEvent;
   function onTickets(ev) {
     try {
       var d = (ev && ev.detail) || {};
+      if (seenTicketEvent === d) return;
+      seenTicketEvent = d;
       var total = (typeof d.total === 'number') ? d.total : null;
       var delta = (typeof d.delta === 'number') ? d.delta : null;
       if (delta == null && total != null && lastTotal != null) delta = total - lastTotal;
       if (total != null) { lastTotal = total; if (delta != null && delta !== 0) writeSeen(total, d.source || ''); }
+      if (d.silent && /^(sync|shop|exchange)$/.test(d.kind)) return;
       if (delta != null && delta > 0) {
         if (d.source) { try { setJSON(K_LAST_SRC, { src: d.source, n: delta, at: Date.now() }); } catch (e2) {} }
         say('ticket_gain');

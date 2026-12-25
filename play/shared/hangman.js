@@ -36,7 +36,7 @@
       root.appendChild(KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); }));
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
-      var pool = poolFor(ctx.stage, ctx.stage);
+      var pool = KP.v6.shuffle(poolFor(ctx.stage, ctx.stage));
 
       function paint() {
         chip.textContent = KP.t('hm_chip', { l: chances });
@@ -51,7 +51,7 @@
         pool.forEach(function (c) {
           var b = KP.v6.btn(c, used[c] === 'ok' ? 'btn--green' : (used[c] === 'bad' ? 'v6btn btn--ghost' : 'btn--ghost'), { 'data-hm-letter': c }, function () { guess(c); });
           if (used[c] === 'bad') b.disabled = true;
-          if (used[c] === 'ok') b.disabled = true;
+          if (over || used[c] === 'ok') b.disabled = true;
           poolRow.appendChild(b);
         });
         KP.logic.hangman.live = { chances: chances, revealed: revealed.slice(), over: over };
@@ -62,14 +62,14 @@
           used[c] = 'ok'; chars.forEach(function (x, i) { if (x === c) revealed[i] = true; }); KP.v6.sfx('gogo');
           KP.v6.setMsg(msg, KP.t('v6_good'));
           if (revealed.every(function (x) { return x; })) {
-            over = true; status.textContent = KP.t('hm_win');
+            over = true; paint(); status.textContent = KP.t('hm_win');
             KP.v6.win(holder, ctx, { title: KP.t('hm_win'), subKey: 'hm_winSub', vars: { l: chances, w: word }, speak: KP.t('hm_win') });
             return;
           }
         } else {
           used[c] = 'bad'; chances--; KP.v6.sfx('click'); KP.v6.setMsg(msg, KP.t('hm_wrong') + ' (' + chances + ')', true);
           if (chances <= 0) {
-            over = true; status.textContent = KP.t('hm_loseTitle');
+            over = true; paint(); status.textContent = KP.t('hm_loseTitle');
             KP.v6.lose(holder, ctx, { title: KP.t('hm_loseTitle'), subKey: 'hm_loseSub', vars: { w: word } });
             return;
           }

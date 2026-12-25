@@ -1,6 +1,6 @@
 /* GAMEOK 5탄(pack2) — 두더지 잡기 아케이드 (3×3 → 4×4 · 45초 타임어택 15단계) 2026-12-21
    2026-12-23 폴리시: ① 더 판진 판 길이 45초 · 단계별 목표 18→28→40+ · 마지막 10초 피버 스피드업 · 황금 두더지 +3 · 폭탄 피하기
-                     ② 타격감: 망치 충격파 · 멍든 두더지 프레임 · +10/콤보 팝 · 살짝 흔들림 · 진동(25ms) · 히트/미스 사운드 · 아이쿠 말풍선(7개국) */
+                     ② 타격감: 망치 충격파 · 멍든 두더지 프레임 · 점수/콤보 팝 · 살짝 흔들림 · 진동(25ms) · 히트/미스 사운드 · 아이쿠 말풍선(7개국) */
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
@@ -50,7 +50,7 @@
     render: function (root, ctx) {
       var cfg = STAGES[ctx.stage], n = cfg.s * cfg.s;
       var hits = 0, over = false, timers = [], spawnT = 0, live = {}, combo = 0, lastHitAt = 0;
-      var startAt = Date.now(), endAt = startAt + cfg.sec * 1000, feverShown = false;
+      var feverShown = false;
       var status = KP.h('div', { class: 'statusbar', 'data-wk-status': '1', 'aria-live': 'polite' });
       var scoreChip = KP.h('div', { class: 'v5chip', 'data-wk-hits': '1' });
       var grid = KP.h('div', { class: 'wkboard', 'data-wk-board': '1' });
@@ -80,7 +80,7 @@
       barHost.appendChild(timer.el);
       ctx.onCleanup(function () { over = true; stopAll(); try { timer.stop(); } catch (e) {} });
 
-      function isFever() { return !over && (endAt - Date.now()) <= 10000; }
+      function isFever() { return !over && timer.remaining() <= 10; }
       function stopAll() {
         if (spawnT) { clearTimeout(spawnT); spawnT = 0; }
         timers.forEach(function (t) { clearTimeout(t); }); timers = [];
@@ -117,16 +117,17 @@
           var gold = roll < 0.16;
           var bomb = !gold && roll >= 0.84;
           live[idx] = { gold: gold, bomb: bomb };
+          cells[idx].classList.remove('is-dizzy');
           cells[idx].classList.add('is-up');
           cells[idx].classList.toggle('is-star', gold);
           cells[idx].classList.toggle('is-bomb', bomb);
           cells[idx].textContent = bomb ? '💣' : (gold ? '🌟' : '🐹');
-          timers.push(setTimeout((function (ii) {
+          timers.push(setTimeout((function (ii, target) {
             return function () {
-              if (over || !live[ii]) return;
+              if (over || live[ii] !== target) return;
               clearCell(ii);
             };
-          })(idx), Math.round(cfg.up * (fv ? 0.82 : 1) * (bomb ? 0.8 : 1))));
+          })(idx, live[idx]), Math.round(cfg.up * (fv ? 0.82 : 1) * (bomb ? 0.8 : 1))));
         }
       }
       function scheduleSpawn() {
@@ -182,7 +183,8 @@
         var now = Date.now();
         if (now - lastHitAt < 1600) combo++; else combo = 1;
         lastHitAt = now;
-        hits += wasGold ? 3 : 1;
+        var points = wasGold ? 3 : 1;
+        hits += points;
         /* 사운드: 단단한 타격음 + 살짝 흔들림 + 진동 */
         try { if (KP.sfx) KP.sfx.play('slap'); } catch (eS) {}
         shake();
@@ -190,7 +192,7 @@
         fxAt(ix, 'wk-mallet', '🔨');
         var say = langArr(SAY);
         fxAt(ix, 'wk-say', wasGold ? lx().gold : say[Math.floor(Math.random() * say.length)]);
-        fxAt(ix + ':pop', 'wk-pop', (wasGold ? '+30' : '+10'));
+        fxAt(ix + ':pop', 'wk-pop', '+' + points);
         fxAt(ix + ':pop2', 'wk-pop', combo >= 2 ? lx().combo.split('{n}').join(String(combo)) : '', 'wk-pop--combo');
         if (hits >= cfg.t) { win(); return; }
         paint();
@@ -198,7 +200,7 @@
       }
       function win() {
         if (over) return;
-        over = true; timer.stop(); stopAll();
+        over = true; timer.stop(); stopAll(); paint();
         status.textContent = KP.t('wk_win');
         if (KP.act && KP.act.show) KP.act.show('🎉', KP.t('wk_win'), { sfx: 'win', speak: KP.t('wk_winSpeak'), ms: 1100 });
         holder.appendChild(ctx.clearStage({ title: KP.t('wk_win'), sub: KP.t('wk_winSub', { h: hits, t: cfg.t }), stars: '★★★' }));

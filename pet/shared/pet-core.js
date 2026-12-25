@@ -11,7 +11,7 @@
       else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
     };
     var soundScript = document.createElement('script');
-    soundScript.src = '/pet/shared/pet-sound.js?v=20261225w6';
+    soundScript.src = '/pet/shared/pet-sound.js?v=20261225w9';
     (document.head || document.documentElement).appendChild(soundScript);
   }
 
@@ -100,10 +100,11 @@
     if (s && s.simNight) d.setHours(23, 30, 0, 0);
     return d;
   }
-  /* #70163 quiet night mode: 22:00–07:59 local -> auto-mute + quiet Zzz */
+  /* Quiet hours follow the local clock. */
   function isNight(now) {
-    var h = (now || new Date()).getHours();
-    return h >= 22 || h < 8;
+    var time = now || new Date();
+    var minutes = time.getHours() * 60 + time.getMinutes();
+    return minutes >= 22 * 60 || minutes < 7 * 60 + 30;
   }
   /* #70176 push window: 19:00–20:59 local only; 21:00–07:59 never */
   function inPushWindow(now) {

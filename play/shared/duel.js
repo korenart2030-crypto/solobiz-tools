@@ -220,7 +220,7 @@
       box.appendChild(row);
       allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
       document.body.appendChild(allInEl);
-      try { if (KP.nyang.bal() === 0 && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      try { if (KP.nyang.bal() === 0 && !(window.korenPetBubble && window.korenPetBubble.inline) && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
       return box;
     }
     function closeModal() { if (modal && modal.parentNode) modal.parentNode.removeChild(modal); modal = null; }
@@ -255,7 +255,7 @@
       var exBtn = KP.h('button', { class: 'btn btn--book', type: 'button', 'data-nyang-exchange': '1', onclick: async function () {
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (await KP.nyang.exchangeTicket()) { if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
+        if (await KP.nyang.exchangeTicket()) { if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
         else if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
       } }, KP.t('nyangExchange'));
       row.appendChild(startBtn); if (!appMode()) row.appendChild(exBtn);
@@ -367,7 +367,7 @@
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: async function () {
         if (await KP.nyang.exchangeTicket()) {
-          if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
+          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
           if (KP.nyang.bal() < __minA) openAllIn(gameId,stage,mode);
           else if (!KP.cur || KP.cur.id !== gameId) KP.openGame(gameId,stage);
           else if (KP._curGameEnded) KP.renderGame();
@@ -404,7 +404,7 @@
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeAllIn(); exitBig(); } }, KP.t('bigExit')));
       allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
       document.body.appendChild(allInEl);
-      try { if (KP.nyang.bal() === 0 && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
+      try { if (KP.nyang.bal() === 0 && !(window.korenPetBubble && window.korenPetBubble.inline) && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
     }
     function closeResultBox(box) {
       try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); return; } } catch (e) {}
@@ -488,7 +488,7 @@
       var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
       tBtn.addEventListener('click', async function () {
         if (await KP.nyang.exchangeTicket()) {
-          if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk'));
+          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk'));
           KP.nyang.refresh();
           try { if (KP.flashTickets) KP.flashTickets(); } catch (e1) {}
           closeResultBox(box);

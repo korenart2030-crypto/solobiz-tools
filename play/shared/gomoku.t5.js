@@ -322,26 +322,25 @@
       }
       /* 1:1 친선 대결: 기존 수 재생 + 상대 수 수신 */
       if (D) {
-        (D.moves || []).forEach(function (it, i) {
-          var mv = it.m || [0, 0], p = i % 2 === 0 ? 1 : 2;
-          if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p, i < D.moves.length - 1);
-        });
-        applied = D.moves.length;
-        turn = (applied % 2 === 0) ? 1 : 2;
-        D.watch(function (moves) {
-          if (over) return;
+        function replay(moves, quiet) {
+          if (over || !Array.isArray(moves)) return;
           while (applied < moves.length) {
-            var mv = moves[applied].m || [0, 0], p = applied % 2 === 0 ? 1 : 2;
-            if (bd[mv[0] * b + mv[1]] === 0) place(mv[0], mv[1], p);
-            applied++;
-            if (hasImmediateWin(bd, b, p)) vc(p === mySeat ? 'me' : 'opp', p === mySeat ? 'oneaway' : 'threat', '', { ms: 1300 });
+            var entry = moves[applied], mv = entry && entry.m, p = applied % 2 + 1;
+            if (!Array.isArray(mv) || mv.length !== 2 || !Number.isInteger(mv[0]) || !Number.isInteger(mv[1]) ||
+                !inB(b, mv[0], mv[1]) || bd[mv[0] * b + mv[1]] !== 0 ||
+                (entry.by && entry.by !== (p === 1 ? 'host' : 'guest'))) return;
+            place(mv[0], mv[1], p, quiet);
+            applied++; turn = 3 - p;
             var line = winLine(bd, b, mv[0], mv[1], p);
             if (line) { line.forEach(function (q) { board.cells[q[0]][q[1]].classList.add('is-win'); }); duelFinish(p); return; }
             if (history.length >= b * b) { duelFinish(0); return; }
+            if (!quiet && hasImmediateWin(bd, b, p)) vc(p === mySeat ? 'me' : 'opp', p === mySeat ? 'oneaway' : 'threat', '', { ms: 1300 });
           }
-          turn = (applied % 2 === 0) ? 1 : 2;
           updateStatus();
-        });
+        }
+        replay(D.moves || [], true);
+        if (over) return;
+        D.watch(function (moves) { replay(moves, false); });
       }
       updateStatus();
     }

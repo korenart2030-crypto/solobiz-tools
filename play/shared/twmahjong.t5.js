@@ -53,8 +53,15 @@
     return isWinCounts(c, 5 - (melds ? melds.length : 0));
   }
   function canWinWithTile(hand, melds, t) {
-    if (t >= 34) return false;
-    var c = countsOf(hand); c[t]++;
+    if (t < 0 || t >= 34) return false;
+    var c = countsOf(hand), held = c[t];
+    // A fifth copy cannot complete a hand, including tiles used in a meld.
+    for (var i = 0; melds && i < melds.length; i++) {
+      var tiles = melds[i].tiles || [];
+      for (var j = 0; j < tiles.length; j++) if (tiles[j] === t) held++;
+    }
+    if (held >= 4) return false;
+    c[t]++;
     return isWinCounts(c, 5 - (melds ? melds.length : 0));
   }
   function chiOptions(hand, t) {

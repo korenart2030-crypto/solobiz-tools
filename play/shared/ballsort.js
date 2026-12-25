@@ -69,9 +69,9 @@
           var btn = KP.h('button', { class: 'bstube' + (i === sel ? ' is-sel' : ''), type: 'button', 'data-bs-tube': String(i), 'aria-label': KP.t('bs_tubeAria', { n: i + 1, c: t.length }) });
           var inner = KP.h('div', { class: 'bstube__in' });
           for (var b = 0; b < cap; b++) {
-            var li = b - (cap - t.length);
-            var ball = KP.h('span', { class: 'bsball' + (li >= 0 ? '' : ' bsball--empty') });
-            if (li >= 0) ball.style.background = PALETTE[t[li] % PALETTE.length];
+            var li = cap - 1 - b;
+            var ball = KP.h('span', { class: 'bsball' + (li < t.length ? '' : ' bsball--empty') });
+            if (li < t.length) ball.style.background = PALETTE[t[li] % PALETTE.length];
             inner.appendChild(ball);
           }
           btn.appendChild(inner);

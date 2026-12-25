@@ -549,3 +549,16 @@ html body main#shMain .sh-hero__inner > .sh-hero__kicker { margin-top: 20px !imp
   html body.sh footer.sh-foot .sh-foot__pending { font-size: 13px !important; }
 }
 /* ==== end MOBILE-READABILITY-PLUS1-20261224 : shop ==== */
+
+.sh-guide {display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,510px);margin-top:6px;flex-wrap:wrap}
+.sh-guide select,.sh-preview{min-height:44px;max-width:100%;box-sizing:border-box;border-radius:12px;padding:8px 12px;background:var(--panel,#fff);color:var(--ink,#162e4c);border:1px solid var(--line,#b7c8df);font:600 14px/1.4 system-ui,sans-serif}
+.sh-guide select{min-width:0;flex:1 1 130px;text-overflow:ellipsis}
+.sh-preview{cursor:pointer;overflow-wrap:anywhere}
+.sh-guide .sh-preview{background:#163d84;border-color:#163d84;color:white}
+.sh-pick.has-guide :is(.sh-pick__body,.sh-pick__foot,.sh-pick__cta){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.sh-pick.has-guide .sh-pick__cta{text-align:center;line-height:1.4}
+.sh-pick.has-guide {display:flex;flex-direction:column;gap:6px}
+.sh-pick.has-guide .sh-pick__a{height:auto;flex:1 1 auto}
+.sh-catblock>.sh-preview {display:block;margin:0 auto 12px;width:100%}
+.sh-preview:is(:hover,:focus-visible){border-color:#3f6abb;box-shadow:0 0 0 2px #5382c82e}
+.sh-preview:focus-visible,.sh-guide select:focus-visible{outline:3px solid #477bc5;outline-offset:2px}

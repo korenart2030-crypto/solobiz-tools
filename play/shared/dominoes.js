@@ -28,12 +28,20 @@
       }
       var holder = KP.h('div');
       root.appendChild(status); root.appendChild(chip); root.appendChild(msg); root.appendChild(grid);
-      root.appendChild(KP.h('div', { class: 'v6row' }, [KP.v6.btn(KP.t('v6_hint'), 'btn--ghost', { 'data-kn-hint': '1' }, hint), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
+      var undo = KP.v6.btn(KP.t('undo'), 'btn--ghost', { 'data-dm-undo': '1' }, function () { removePair(pairs.length - 1); });
+      root.appendChild(KP.h('div', { class: 'v6row' }, [undo, KP.v6.btn(KP.t('v6_hint'), 'btn--ghost', { 'data-kn-hint': '1' }, hint), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
       root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
 
       function adj(a, b) { var ra = Math.floor(a / w), ca = a % w, rb = Math.floor(b / w), cb = b % w; return Math.abs(ra - rb) + Math.abs(ca - cb) === 1; }
+      function removePair(id) {
+        if (over || id < 0) return;
+        pairs.splice(id, 1); sel = -1; cover.fill(-1);
+        pairs.forEach(function (pair, i) { cover[pair[0]] = 2 * i; cover[pair[1]] = 2 * i + 1; });
+        KP.v6.setMsg(msg, ''); paint();
+      }
       function paint() {
+        undo.disabled = over || !pairs.length;
         chip.textContent = KP.t('dm_chip', { p: pairs.length, n: total, t: target });
         for (var i = 0; i < w * h; i++) {
           cells[i].className = 'v6cell' + (cover[i] >= 0 ? (cover[i] % 2 ? ' is-done' : ' is-hit') : '') + (i === sel ? ' is-sel' : '');
@@ -42,14 +50,14 @@
       }
       function tap(idx) {
         if (over) return;
-        if (cover[idx] >= 0) { KP.v6.sfx('click'); return; }
+        if (cover[idx] >= 0) { removePair(Math.floor(cover[idx] / 2)); KP.v6.sfx('click'); return; }
         if (sel < 0) { sel = idx; KP.v6.sfx('click'); paint(); return; }
         if (sel === idx) { sel = -1; paint(); return; }
         if (adj(sel, idx) && P.grid[sel] + P.grid[idx] === target) {
           var id = pairs.length; cover[sel] = id * 2; cover[idx] = id * 2 + 1; pairs.push([sel, idx]);
           sel = -1; KP.v6.sfx('tile'); KP.v6.setMsg(msg, KP.t('v6_good')); paint();
           if (pairs.length === total) {
-            over = true; status.textContent = KP.t('dm_win');
+            over = true; paint(); status.textContent = KP.t('dm_win');
             KP.v6.win(holder, ctx, { title: KP.t('dm_win'), subKey: 'dm_winSub', vars: { n: total }, speak: KP.t('dm_win') });
           }
           return;
@@ -61,11 +69,13 @@
         if (over) return;
         for (var k = 0; k < P.sol.length; k++) {
           var a = P.sol[k][0], b = P.sol[k][1];
-          if (cover[a] < 0 && cover[b] < 0) {
+          if (cover[a] < 0 || cover[b] < 0) {
+            if (cover[a] >= 0) removePair(Math.floor(cover[a] / 2));
+            if (cover[b] >= 0) removePair(Math.floor(cover[b] / 2));
             var id = pairs.length; cover[a] = id * 2; cover[b] = id * 2 + 1; pairs.push([a, b]); sel = -1;
             KP.v6.sfx('gogo'); paint();
             if (pairs.length === total) {
-              over = true; status.textContent = KP.t('dm_win');
+              over = true; paint(); status.textContent = KP.t('dm_win');
               KP.v6.win(holder, ctx, { title: KP.t('dm_win'), subKey: 'dm_winSub', vars: { n: total }, speak: KP.t('dm_win') });
             }
             return;

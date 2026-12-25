@@ -13,10 +13,11 @@
   }
   function blocked() {
     if (d.hidden) return 'hidden';
-    var s = state(), h = new Date().getHours();
-    if (s.simNight || h >= 22 || h < 8) return 'night';
+    var s = state(), now = new Date(), minutes = now.getHours() * 60 + now.getMinutes();
+    if (s.simNight || minutes >= 22 * 60 || minutes < 7 * 60 + 30) return 'night';
     if (s.soundMuted) return 'muted';
     try { if (localStorage.getItem('knplay_sfx') === '0') return 'muted'; } catch (_) {}
+    try { if (w.KP && w.KP.sfx && w.KP.sfx.isEnabled() === false) return 'muted'; } catch (_) {}
     return '';
   }
   function stop() {
@@ -35,11 +36,23 @@
       return;
     }
     var kind = state().kind === 'kitten' ? 'kitten' : 'puppy';
-    var tone = /^(hungry|game_lose|fortune_care)$/.test(cue) ? 'hungry' :
+    var tone = /^(hungry|game_lose|fortune_care|allin)$/.test(cue) ? 'hungry' :
       /^(thanks|pet_feed|pet_full)$/.test(cue) ? 'thanks' : 'hello';
     var file = files[kind][tone], now = Date.now();
+    var spoken = {welcome:'hello',ticket_add:'ticket',friendly_ticket_gain:'ticket',nyang_change:'nyang'}[cue] || cue;
+    if (!/^(hello|guide_(login|signup|subscribe|ticket)|shop_reward|allin|logout|to_(ticket|nyang)|ticket|nyang|(login|signup|subscribe)_done)$/.test(spoken) || cue === 'hello') spoken = '';
+    var lang = w.korenPetBubble && w.korenPetBubble.lang;
+    if (!/^(ko|en|ja|zh|de|fr|es)$/.test(lang)) spoken = '';
+    var game = cue === 'game_win' || cue === 'game_lose';
+    var notice = game ? d.querySelector('[data-kpb-event="' + cue + '"],.kpb-intro.is-celebrate') : null;
+    if (spoken) {
+      notice = d.querySelector('[data-kpb-event="' + cue + '"]') || d.getElementById('kpb-intro');
+    }
+    var channel = file + ':' + spoken;
     // A single action may be announced by the widget and by its toast.
-    if (loading === file || (last && last.file === file && now - last.at < 390)) {
+    if (loading === channel ||
+        (pending && pending.cue === cue && pending.file === file && pending.notice === notice && now < pending.expires) ||
+        (last && last.channel === channel && (now - last.at < 390 || (notice && notice === last.notice)))) {
       if (cb) cb(false, 'duplicate');
       return;
     }
@@ -50,7 +63,7 @@
       var why = blocked();
       if (why) { stop(); if (cb) cb(false, why); return; }
       loading = null;
-      last = { file: file, at: Date.now() };
+      last = { channel: channel, at: Date.now(), notice: notice };
       if (cb) cb(true, '', file);
     }
     function failed(err) {
@@ -59,16 +72,30 @@
       var denied = err && err.name === 'NotAllowedError';
       if (denied && !retry && !blocked()) {
         // Retain only the most recent sound until a real interaction.
-        pending = { cue: cue, cb: cb, expires: now + 12000 };
+        pending = { cue: cue, cb: cb, file: file, notice: notice, expires: now + 12000 };
       }
       if (cb) cb(false, denied ? 'activation' : 'unavailable');
     }
     try {
       a = new Audio('/pet/assets/sound/' + file + '.mp3');
       active = a;
-      loading = file;
+      loading = channel;
       a.volume = tone === 'hungry' ? .64 : .78;
-      a.onended = function () { if (active === a) stop(); };
+      a.onended = function () {
+        if (active !== a) return;
+        if (!spoken || blocked() || (notice && (!notice.isConnected || notice.closest('[hidden],[aria-hidden="true"],.is-flying')))) { stop(); return; }
+        // Reuse the activated media element for speech after the animal call.
+        a.onplaying = null;
+        a.onended = function () { if (active === a) stop(); };
+        a.onerror = a.onended;
+        a.src = '/pet/assets/voice/' + lang + '/' + spoken + '.mp3';
+        a.volume = .87;
+        try {
+          var voice = a.play();
+          if (voice && voice.catch) voice.catch(a.onended);
+        } catch (_) { stop(); }
+      };
+      a.petNotice = notice;
       var end = new Date();
       end.setHours(22, 0, 0, 0);
       cutoff = setTimeout(stop, Math.max(0, end.getTime() - Date.now()));
@@ -80,15 +107,20 @@
   function resume(e) {
     if (!pending || !e.isTrusted || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
-    if (e.target.closest && e.target.closest('#btnMute,[data-sfx],.kpb-intro__x,input,textarea,[contenteditable]')) {
+    if (e.target.closest && e.target.closest('#btnMute,#sfxbtn,[data-sfx],[data-sfx-bound],.kpb-intro__x,input,textarea,[contenteditable]')) {
       pending = null;
       return;
     }
     var next = pending;
     pending = null;
-    if (Date.now() <= next.expires && !d.body.matches('.playing,.detail-open')) play(next.cue, next.cb, true);
+    if (Date.now() > next.expires) return;
+    // A result can appear while the board still has the playing class.
+    if (next.notice) {
+      if (!next.notice.isConnected || next.notice.hidden || next.notice.classList.contains('is-out')) return;
+    } else if (d.body && d.body.matches('.playing,.detail-open')) return;
+    play(next.cue, next.cb, true);
   }
-  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(function (name) {
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (name) {
     d.addEventListener(name, resume, { capture: true, passive: true });
   });
   function recheck() { if (blocked()) stop(); }
@@ -101,7 +133,10 @@
     var cue = e.detail && e.detail.event;
     if (/^(fortune_good|fortune_care|shop_wish|read_start|read_done)$/.test(cue)) play(cue);
   });
-  w.KorenPetSound = { play: play, stop: stop, blocked: blocked, reset: function () { last = null; } };
+  function cancel(el) {
+    if (active && active.petNotice === el || pending && pending.notice === el) stop();
+  }
+  w.KorenPetSound = { play: play, cancel: cancel, stop: stop, blocked: blocked, reset: function () { last = null; } };
   var waiting = w.kpPendingVoice;
   delete w.kpPendingVoice;
   if (waiting && Date.now() - waiting.at < 5000) play(waiting.cue, waiting.cb);

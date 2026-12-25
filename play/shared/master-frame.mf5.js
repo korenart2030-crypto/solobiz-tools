@@ -403,7 +403,10 @@
   function langHref(t) {
     var main = MAIN4.indexOf(t) >= 0;
     var base = '';
-    if (IS_GAMEOK) {
+    var consult = path.match(/^\/(?:play\/)?fortune\/([a-z]{2})\/consult(?:\/(?:index\.html)?)?$/);
+    if ((IS_GAMEOK || IS_PLAY) && consult && LANGS.indexOf(consult[1]) >= 0) {
+      base = (IS_GAMEOK ? KA : '') + '/play/fortune/' + t + '/consult/';
+    } else if (IS_GAMEOK) {
       /* Rule #35 — gameok.net 언어 전환도 korenart.kr/play 로 */
       var p = path.replace(/^\/play(?=\/)/, '');
       var m = p.match(/^\/(fortune|tarot|brain|benefit)(\/|$)/);
@@ -890,7 +893,13 @@
         var lo = addBtn('', T.logout, { 'data-mpf': 'logout' }, TSX.logout);
         lo.addEventListener('click', function () { doLogout(); });
       } else {
-        addBtn('', T.logout, { 'data-km-act': 'logout', 'data-mpf': 'logout' }, TSX.logout);
+        var delegatedLogout = addBtn('', T.logout, { 'data-km-act': 'logout', 'data-mpf': 'logout' }, TSX.logout);
+        delegatedLogout.addEventListener('click', function (ev) {
+          if (window.KorenartMember) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          doLogout();
+        });
       }
     } else {
       /* 2026-12-23 u1 — 로그인·무료등록은 페이지 이동 없이 제자리 팝업(앱 설정과 동일)으로 연다 — 3대 서비스 공통 */
@@ -1205,11 +1214,11 @@
     try {
       var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
       if (!document.getElementById('kpb-css')) {
-        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261225w6';
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261225w9';
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w6'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w9'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}
@@ -1220,7 +1229,7 @@
       if (tk) {
         fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member?action=logout', {
           method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'logout', token: tk }) }).catch(function () {});
+          keepalive: true, body: JSON.stringify({ action: 'logout', token: tk }) }).catch(function () {});
       }
     } catch (e) {}
     try { localStorage.removeItem('korenart_member_token_v1'); localStorage.removeItem('korenart_member_v1'); localStorage.removeItem('knplay_member_email_v1'); localStorage.removeItem('knplay_token_v1'); } catch (e) {}
@@ -1230,6 +1239,7 @@
       else document.dispatchEvent(new CustomEvent('km:member'));
     } catch (e) {}
     refresh();
+    try { sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'logout'); } catch (_) {}
     try { location.reload(); } catch (e) {}
   }
   function refresh() { try { renderUtil(); } catch (e) {} }

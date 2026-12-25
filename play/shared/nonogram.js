@@ -100,7 +100,9 @@
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite', text: KP.t('ng_status', { n: n }) });
       var modeBtn = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-ng-mode': '1', onclick: function () { mark = !mark; modeBtn.textContent = mark ? KP.t('ng_mark') : KP.t('ng_fill'); modeBtn.classList.toggle('is-on', mark); } }, KP.t('ng_fill'));
       var gridEl = KP.h('div', { class: 'nggrid' });
-      gridEl.style.gridTemplateColumns = 'max-content repeat(' + n + ', 1fr)';
+      gridEl.style.width = 'min(100%, ' + (n * 46 + 64) + 'px)';
+      gridEl.style.boxSizing = 'border-box';
+      gridEl.style.gridTemplateColumns = 'max-content repeat(' + n + ', minmax(0, 1fr))';
       gridEl.appendChild(KP.h('div', { class: 'ngcorner' }));
       for (var c0 = 0; c0 < n; c0++) {
         gridEl.appendChild(KP.h('div', { class: 'ngclue ngclue--col' }, cl.cols[c0].map(function (v) { return KP.h('b', { text: String(v) }); })));
@@ -112,6 +114,8 @@
         gridEl.appendChild(rc);
         for (var c = 0; c < n; c++) {
           var b = KP.h('button', { class: 'ngcell', type: 'button', 'data-idx': String(r * n + c) });
+          b.style.width = '100%'; b.style.height = 'auto'; b.style.aspectRatio = '1';
+          b.setAttribute('aria-label', (r + 1) + ' × ' + (c + 1));
           b.addEventListener('click', (function (ii) { return function () { onCell(ii); }; })(r * n + c));
           gridEl.appendChild(b); cells.push(b);
         }

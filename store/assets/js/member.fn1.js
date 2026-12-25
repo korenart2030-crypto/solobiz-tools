@@ -966,14 +966,14 @@
         var l = document.createElement('link');
         l.id = 'kpb-css';
         l.rel = 'stylesheet';
-        l.href = '/pet/shared/pet-event-bubble.css?v=20261225w6';
+        l.href = '/pet/shared/pet-event-bubble.css?v=20261225w9';
         head.appendChild(l);
       }
       var s = document.getElementById('kpb-js');
       if (!s) {
         s = document.createElement('script');
         s.id = 'kpb-js';
-        s.src = '/pet/shared/pet-event-bubble.js?v=20261225w6';
+        s.src = '/pet/shared/pet-event-bubble.js?v=20261225w9';
       }
       timer = setTimeout(notify, 3500);
       s.addEventListener('load', notify, { once: true });
@@ -2436,10 +2436,16 @@
 
   function doLogout() {
     var token = state.token;
-    if (token && hasApi()) { apiPost("logout", { token: token }).catch(function () {}); }
+    if (token && hasApi()) {
+      apiPost("logout", { token: token }).then(function () {
+        if (state.token || readToken() || accountEpoch!==signedOutEpoch) return;
+        if (window.korenPetBubble && window.korenPetBubble.say) window.korenPetBubble.say('logout');
+      }).catch(function () {});
+    }
 
     try { if (window.KorenartPin6 && typeof window.KorenartPin6.onLogout === "function") window.KorenartPin6.onLogout(token); } catch (eKP6) {}
     clearSession();
+    var signedOutEpoch=accountEpoch;
     state.claimNotice = ""; state.claimErrorText = ""; state.magicError = "";
     if (pathInfo().type === "member") renderMemberPage();
   }

@@ -88,7 +88,7 @@
 
     function ensure() {
       var o = load();
-      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter' } })); } catch (eEn) {} try { announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 2300); } catch (eT0) {} return { granted: true, bal: o.bal }; }
+      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter', silent: true } })); } catch (eEn) {} try { announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 2300); } catch (eT0) {} return { granted: true, bal: o.bal }; }
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
@@ -152,14 +152,20 @@
 
     function announceGrant(msg, delayMs) {
       if (!msg) return;
-      try { KP.toast(msg, { ms: 4800, tone: 'nyang' }); } catch (e) {}
-      var sayIt = function () {
-        try {
-          var say = (window.korenPetBubble && window.korenPetBubble.say) || (window.korenPet && window.korenPet.say);
-          if (typeof say === 'function') say('nyang_change', msg, null, { duration: 4800 });
-        } catch (e2) {}
-      };
-      if (delayMs) { var fn = function () { sayIt(); }; fn.__kpKeepAlive = true; setTimeout(fn, delayMs); } else sayIt();
+      var owner=nyToken(),expiry=Date.now()+14000;
+      function presentGrant() {
+        if (nyToken()!==owner || Date.now()>expiry || document.body.matches('.playing,.detail-open')) return;
+        var pet=window.korenPetBubble || window.korenPet;
+        if (document.hidden || document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.ksm-overlay:not([hidden]),#ktl-modal,.roommodal-back,.result.result--modal:not([hidden]),[role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"])') ||
+            pet && pet.introActive && pet.introActive()) {
+          setTimeout(presentGrant,550);
+          return;
+        }
+        try { if (pet && pet.say && pet.say('nyang_change',msg,null,{duration:4800})===true) return; } catch (_) {}
+        try { KP.toast(msg,{ms:4800,tone:'nyang'}); } catch (_) {}
+      }
+      presentGrant.__kpKeepAlive=true;
+      if (delayMs) setTimeout(presentGrant,delayMs); else presentGrant();
     }
     function dailyCheckin() {
       if (appMode()) return 0;
@@ -172,7 +178,7 @@
       o.lastDaily = td;
       var preD = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + DAILY_CHECKIN));
-      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD });
+      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD, silent: true });
       try { announceGrant(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN), b: fmt(o.bal) })); } catch (e) {}
       try { if (KP.track) KP.track('nyang_daily_checkin', { units: DAILY_CHECKIN, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return DAILY_CHECKIN;
@@ -195,7 +201,7 @@
           if (j.granted) {
             o2.vipDay = td; o2.vipAt = Date.now(); save(o2);
             nyApplyServerBalance(j);
-            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), noSync: true }); } catch (eF) {}
+            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), silent: true, noSync: true }); } catch (eF) {}
             try { announceGrant(KP.t('vipRefill', { n: fmt(num(j.amount_man)), b: fmt(num(j.balance_man)), c: fmt(num(j.cap_man || VIP_CAP)) })); } catch (e) {}
             try { if (KP.track) KP.track('vip_refill', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e2) {}
             return;
@@ -214,7 +220,7 @@
       var preV = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       o.vipAt = Date.now();
-      save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV });
+      save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV, silent: true });
       try { announceGrant(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
       try { if (KP.track) KP.track('vip_refill', { units: give, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return give;
@@ -232,9 +238,8 @@
           if (!j) return;                                        /* 서버 무응답 → 아무것도 지급하지 않음(다음 클릭 재시도) */
           if (j.ok && j.granted) {
             nyApplyServerBalance(j);
-            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), noSync: true }); } catch (eF) {}
-            try { KP.toast(KP.t('vipInstantOk')); } catch (e2) {}
-            try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: 0, A: num(j.balance_man), N: fmt(num(j.amount_man)) }); } catch (eR) {}
+            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), silent: true, noSync: true }); } catch (eF) {}
+            try { announceGrant(KP.t('vipInstantOk')); } catch (e2) {}
             try { if (KP.track) KP.track('vip_instant_topup', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e3) {}
             return;
           }
@@ -250,8 +255,8 @@
       var give = Math.min(VIP_INSTANT, room);
       var preI = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
-      save(o); fire({ before: preI, after: o.bal, delta: o.bal - preI });
-      try { KP.toast(KP.t('vipInstantOk')); } catch (e2) {}
+      save(o); fire({ before: preI, after: o.bal, delta: o.bal - preI, silent: true });
+      try { announceGrant(KP.t('vipInstantOk')); } catch (e2) {}
       try { if (KP.track) KP.track('vip_instant_topup', { units: give, bal: o.bal, lang: KP.lang }); } catch (e3) {}
       return give;
     }
@@ -278,8 +283,8 @@
       var preS = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       vs.n = (Number(vs.n) || 0) + 1; o.vipShare = vs;
-      save(o); fire({ before: preS, after: o.bal, delta: o.bal - preS });
-      try { KP.toast(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
+      save(o); fire({ before: preS, after: o.bal, delta: o.bal - preS, silent: true });
+      try { announceGrant(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
       try { if (KP.track) KP.track('vip_share_bonus', { units: give, bal: o.bal, left: VIP_SHARE_DAILY - vs.n, lang: KP.lang }); } catch (e3) {}
       return give;
     }
@@ -596,7 +601,7 @@
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
         if (await exchangeTicket()) {
-          if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk'));
+          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk'));
           var n2 = tickets();
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
           tkLine.textContent = KP.t('nyangTicketCount', { n: n2 });
@@ -633,7 +638,7 @@
         try { sellBtn.setAttribute('data-kp-busy', '1'); sellBtn.disabled = true; setTimeout(function () { try { sellBtn.removeAttribute('data-kp-busy'); sellBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
         if (await exchangeToTicket()) {
           var n3 = tickets();
-          KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
+          if (!(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_ticket'))) KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
           tkLine.textContent = KP.t('nyangTicketCount', { n: n3 });
           msgEl.textContent = ''; msgEl.className = 'roommodal__msg roommodal__err';

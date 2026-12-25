@@ -21,7 +21,7 @@
     stages: STAGES,
     render: function (root, ctx) {
       var sd = data()[ctx.stage] || { words: [{ w: 'ABC', h: '' }] };
-      var wi = 0, over = false, answer = [], used = {}, cur = null, scrambled = [], clearT = 0;
+      var wi = 0, over = false, locked = false, answer = [], used = {}, cur = null, scrambled = [], clearT = 0;
       var rnd = KP.rng(77000 + ctx.stage * 131 + 3);
       var status = KP.h('div', { class: 'statusbar', 'data-ws-status': '1', 'aria-live': 'polite' });
       var chip = KP.h('div', { class: 'v5chip', 'data-ws-chip': '1' });
@@ -37,7 +37,7 @@
       ctx.onCleanup(function () { over = true; clearTimeout(clearT); });
 
       function startWord() {
-        cur = sd.words[wi];
+        locked = false; cur = sd.words[wi];
         answer = []; used = {};
         scrambled = scramble(cur.w, rnd);
         paint();
@@ -61,19 +61,20 @@
         KP.logic.wordscramble.live = { word: cur.w, scrambled: scrambled, answer: answer.map(function (i) { return scrambled[i]; }).join(''), wi: wi, over: over };
       }
       function tapLetter(i) {
-        if (over || used[i]) return;
+        if (over || locked || used[i]) return;
         used[i] = 1; answer.push(i);
         if (KP.sfx) KP.sfx.play('click');
         paint();
         if (answer.length === cur.w.length) checkAnswer();
       }
       function backspace() {
-        if (over || !answer.length) return;
+        if (over || locked || !answer.length) return;
         var i = answer.pop(); delete used[i];
         if (KP.sfx) KP.sfx.play('flip');
         paint();
       }
       function checkAnswer() {
+        locked = true;
         var got = answer.map(function (i) { return scrambled[i]; }).join('');
         if (got === cur.w) {
           if (KP.sfx) KP.sfx.play('gogo');
@@ -85,7 +86,7 @@
           if (KP.sfx) KP.sfx.play('bad');
           status.textContent = KP.t('ws_wrong');
           slots.classList.remove('is-shake'); void slots.offsetWidth; slots.classList.add('is-shake');
-          clearT = setTimeout(function () { if (over) return; answer = []; used = {}; paint(); }, 550);
+          clearT = setTimeout(function () { if (over) return; locked = false; answer = []; used = {}; paint(); }, 550);
         }
       }
       function win() {

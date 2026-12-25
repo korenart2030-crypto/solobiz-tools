@@ -3,12 +3,12 @@
   if (w.KPInline) return;
   var words={
     ko:['광고','추천','AI 정밀 인생 상담','선택이 어려울 때, 어떤 기준부터 세워야 할까요?','상담 알아보기','마음에 걸리는 말, 어떻게 꺼내면 좋을까요?','다음 한 걸음, 어디서부터 시작할까요?'],
-    en:['Advertisement','Recommended','AI Life Guide','What matters most when you’re choosing between two paths?','Explore the guide','How could you start a difficult conversation?','What would be a good first step?'],
-    ja:['広告','おすすめ','AI 精密 人生相談','迷ったとき、何を基準に選びますか？','相談の流れを見る','伝えにくいこと、どう切り出しますか？','最初の一歩はどこから？'],
-    zh:['廣告','推薦','AI 精密人生諮詢','面對兩難的選擇，該先想清楚什麼？','了解諮詢方式','心裡的話，該怎麼開口？','下一步，從哪裡開始好？'],
+    en:['Advertisement','Recommended','Personalized AI guidance','What matters most when you’re choosing between two paths?','See how it works','How could you start a difficult conversation?','What would be a good first step?'],
+    ja:['広告','おすすめ','AIで悩み相談','迷ったとき、何を基準に選びますか？','相談の流れを見る','伝えにくいこと、どう切り出しますか？','最初の一歩はどこから？'],
+    zh:['廣告','推薦','和 AI 聊聊心事','面對兩難的選擇，該先想清楚什麼？','了解諮詢方式','心裡的話，該怎麼開口？','下一步，從哪裡開始好？'],
     de:['Anzeige','Empfehlung','KI-Lebensberatung','Was zählt für dich, wenn du vor einer Entscheidung stehst?','Mehr erfahren','Wie sprichst du ein schwieriges Thema an?','Was wäre ein guter erster Schritt?'],
-    fr:['Publicité','À découvrir','Conseil IA Vie & Avenir','Face à deux options, quels critères privilégier ?','Découvrir le service','Comment aborder un sujet délicat ?','Par où commencer pour avancer ?'],
-    es:['Publicidad','Recomendación','Guía IA de Vida','¿Qué pesa más cuando tienes que elegir entre dos caminos?','Conocer la guía','¿Cómo empezar una conversación difícil?','¿Cuál podría ser tu primer paso?']
+    fr:['Publicité','À découvrir','Conseils personnalisés avec l’IA','Face à deux options, quels critères privilégier ?','Découvrir le service','Comment aborder un sujet délicat ?','Par où commencer pour avancer ?'],
+    es:['Publicidad','Recomendación','Orientación personal con IA','¿Qué pesa más cuando tienes que elegir entre dos caminos?','Ver cómo funciona','¿Cómo empezar una conversación difícil?','¿Cuál podría ser tu primer paso?']
   };
   var path=location.pathname, loc=path.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
   var lang=(loc?loc[1]:d.documentElement.lang||'ko').slice(0,2).toLowerCase();
@@ -198,7 +198,9 @@
   function adFreeTrialOn() { try { return !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; } }
   function isAdFreeOrTrial() { return paidDisplay() || adFreeTrialOn(); }
   function paidDisplay() {
-    if (C && C.page === 'read') return isPaidReader();
+    if (window.KP_AD_FREE || window.KP_APP_MODE || window.GAMEOK_APP_MODE) return true;
+    // Suppress placements while ownership is being confirmed. Only the server unlocks the reader.
+    if (C && C.page === 'read' && isPaidReader()) return true;
     if (isAdFree()) return true;
     try {
       var m = JSON.parse(lsGet('korenart_member_v1') || 'null');
@@ -397,7 +399,14 @@
   function requestAd(host, ad, skip, result) {
     if (!host || !ad || host.__kpQueued) return;
     host.__kpQueued = true;
-    var io, mo, timer, script;
+    var io, mo, timer, script, frame;
+    // Prepare only the next reading area. No polling or refresh on scroll.
+    var connection = navigator.connection;
+    var slow = connection && (connection.saveData || /2g/.test(connection.effectiveType || ''));
+    var ahead = Math.min(slow ? 190 : 850, Math.ceil(window.innerHeight * (slow ? .22 : .82)));
+    function scheduleCheck() {
+      if (!frame) frame = window.requestAnimationFrame(function () { frame = 0; start(); });
+    }
     var finished = false;
     function stop() {
       if (io) io.disconnect();
@@ -405,6 +414,11 @@
       if (timer) clearTimeout(timer);
       if (script) script.removeEventListener('error', failed);
       document.removeEventListener('visibilitychange', start);
+      if (frame) window.cancelAnimationFrame(frame);
+      if (!io) {
+        window.removeEventListener('scroll', scheduleCheck, true);
+        window.removeEventListener('resize', scheduleCheck);
+      }
     }
     function finish(ok) {
       if (finished) return;
@@ -423,7 +437,7 @@
     function start() {
       if (finished || script || !host.isConnected || document.hidden || skip()) return;
       var rect = host.getBoundingClientRect();
-      if (!rect.width || rect.top > innerHeight || rect.bottom < 0 || getComputedStyle(host).visibility === 'hidden') return;
+      if (!rect.width || rect.top > innerHeight + ahead + 1 || rect.bottom < -1 || getComputedStyle(host).visibility === 'hidden') return;
       stop();
       if (navigator.onLine === false) { failed(); return; }
       var client = ad.getAttribute('data-ad-client');
@@ -455,9 +469,13 @@
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(function (entries) {
         if (entries.some(function (entry) { return entry.isIntersecting; })) start();
-      });
+      }, {rootMargin: '0px 0px ' + ahead + 'px 0px'});
       io.observe(host);
-    } else window.requestAnimationFrame(start);
+    } else {
+      window.addEventListener('scroll', scheduleCheck, {passive:true, capture:true});
+      window.addEventListener('resize', scheduleCheck, {passive:true});
+      scheduleCheck();
+    }
   }
   window.KPDisplay = {request: requestAd, paid: paidDisplay};
   function displayUnit(host, client, slot, format) {
@@ -655,14 +673,17 @@
     ".mz-adslot{max-width:780px;width:100%;margin:8px auto 10px;box-sizing:border-box;text-align:center;line-height:1.4}",
     ".mz-adslot>.mz-freead{max-width:none;width:100%;margin:0}",
     ".mz-freead{width:100%;padding:6px 10px 7px;box-sizing:border-box;text-align:center;line-height:1.4;background:#fff7ed;border:2px solid #ea580c;border-radius:12px;box-shadow:0 8px 20px -18px rgba(194,65,12,.55)}",
-    ".mz-freead::before{content:\"광고 · AD\";display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#ea580c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:10px;font-weight:900;letter-spacing:.06em;line-height:1.5}",
-    "html[lang^='en'] .mz-freead::before{content:\"ADVERTISEMENT · SPONSORED\"}",
-    "html[lang^='ja'] .mz-freead::before{content:\"広告・おすすめ\"}",
-    "html[lang^='zh'] .mz-freead::before{content:\"廣告・推薦\"}",
+    ".mz-freead::before{content:\"광고\";display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#ea580c;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;font-size:10px;font-weight:900;letter-spacing:.06em;line-height:1.5}",
+    "html[lang^='en'] .mz-freead::before{content:\"Advertisement\"}",
+    "html[lang^='ja'] .mz-freead::before{content:\"広告\"}",
+    "html[lang^='zh'] .mz-freead::before{content:\"廣告\"}",
+    "html[lang^='de'] .mz-freead::before{content:\"Anzeige\"}",
+    "html[lang^='fr'] .mz-freead::before{content:\"Publicité\"}",
+    "html[lang^='es'] .mz-freead::before{content:\"Publicidad\"}",
     "body.dark .mz-freead,[data-theme='dark'] .mz-freead{background:#271c12;border-color:#d97706}",
     "body.dark .mz-freead::before,[data-theme='dark'] .mz-freead::before{background:#f59e0b;color:#1a1207}",
     ".mz-freead ins{display:block}",
-    /* 2026-12-22 — .mz-freead 안 중복 가운데 노란 '광고' 뱃지 제거(상단 ::before '광고 · AD' 라벨 1개만 유지) */
+    /* 2026-12-22 — .mz-freead 안 중복 가운데 노란 '광고' 뱃지 제거(상단 ::before '광고' 라벨 1개만 유지) */
     ".mz-freead .mz-ad__label{display:none !important}",
     /* 무료 보기 3단 광고 — 노출형 AdSense → 피클 무료 시작(ZH 제외) → 나라별 제휴 추천 */
     ".mz-freead--triple{text-align:left;line-height:1.4;padding:6px 10px 7px}",
@@ -3894,7 +3915,8 @@
       add(part);
     }
     if (!options.length) return false;
-    var desired = product ? 2 : height >= 8500 ? 3 : height >= 3050 ? 2 : 1;
+    var desired = product ? 2 : height >= 8500 ?
+      Math.min(8, Math.max(3, Math.floor(height / Math.max(2400, innerHeight * 3.25)))) : height >= 3050 ? 2 : 1;
     function choose(n) {
       var cuts=[],last=-Infinity;
       for(var i=1;i<=n;i++) {
@@ -3915,7 +3937,7 @@
     var inserted=false;
     var guide=index%2===0 || (outsideCard && outsideCard.dataset.w156Card==='consult') ? 'fortune' : 'ai';
     cuts.forEach(function (part, i) {
-      var own=i===1 || (cuts.length===1 && index>1 && !outsideCard && index%4===2);
+      var own=i%3===1 || (cuts.length===1 && index>1 && !outsideCard && index%4===2);
       var mode=own || cuts.length===1 ? guide : guide==='ai'?'fortune':'ai';
       if (bookMid(part.parentNode,part,id+'-'+i,own?'ai':'ad',mode)) inserted=true;
     });
@@ -5020,6 +5042,27 @@
   }
   function go(){
     if(w.KPInline.hidden())return;
+    var guides=/^\/store\/guides\/(?:(?:en|ja|zh|de|fr|es)\/)?(?:index\.html)?$/.test(p);
+    if(guides || /^\/store\/(?:(?:ko|en|ja|zh|de|fr|es)\/)?free\/(?:index\.html)?$/.test(p)){
+      var grid=d.querySelector(guides ? '.hubgrid' : '#all-grid,main.wrap > section.grid,main section.grid');
+      if(!grid || grid.querySelector('.kp-inline'))return;
+      var cards=Array.from(grid.querySelectorAll(guides ? ':scope > .hubcard' : ':scope > article.card')).filter(function(card){return card.offsetHeight;});
+      var rows=cards.filter(function(card,i){
+        return !i || Math.abs(card.offsetTop-cards[i-1].offsetTop)>5;
+      });
+      if(rows.length<3)return;
+      var height=grid.offsetHeight;
+      var step=Math.max(1750,Math.min(2650,w.innerHeight*2.8));
+      var count=Math.min(9,Math.floor(rows.length/3),Math.max(1,Math.floor(height/step)));
+      var last=0;
+      for(var j=1;j<=count;j++){
+        var cut=Math.round(rows.length*j/(count+1));
+        if(rows.length===3)cut=1; else if(cut-last<2 || cut>=rows.length-1)continue;
+        before(rows[cut],(guides?'catalog-guides-':'catalog-free-')+j,j%3===2?'ai':'ad');
+        last=cut;
+      }
+      return;
+    }
     if(/^\/community\//.test(p)){before(d.getElementById('talent'),'community-feed');return;}
     if(/^\/play\/talk\//.test(p)){before(d.querySelector('#talk-recs'),'talk-break');return;}
     if(/^\/play\/benefit\//.test(p)){before(d.querySelector('#coverage'),'benefit-break');return;}

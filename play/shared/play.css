@@ -4094,3 +4094,34 @@ body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__burst{d
 body.playing #gameview .result--celebrate > h3::before{
   content:"🏆";display:inline-block;margin-inline-end:.4em;font-size:.9em;
 }
+
+/* The result and the companion already announce the outcome. Keep the controls clear. */
+body.playing:has(#gameview .result--modal) :is(.kp-callout,#kp-cheer,#kp-react-toast) {
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+html body :is(#hub,#gamedetail){--kp-ad-space:clamp(56px,7vw,84px)}
+html body #hub :is(#hub-ad-top,#hub-ad),
+html body #hub-games-grid>[data-play-break],
+html body #gamedetail>[data-play-break]{
+  box-sizing:border-box;margin-block:var(--kp-ad-space)!important;clear:both;grid-column:1/-1;
+  scroll-margin-block:calc(var(--kp-ad-space) + 64px);
+}
+html body #hub :is(#hub-ad-top,#hub-ad){
+  max-width:min(100%,760px);margin-inline:auto;text-align:center;
+}
+html body #hub :is(#hub-ad-top,#hub-ad)[data-mz-state="pending"]{min-height:104px}
+html body #hub :is(#hub-ad-top,#hub-ad) .adlbl,
+html body :is(#hub,#gamedetail) [data-play-break] .kpi-label{
+  display:block;font-size:13px;line-height:1.5;letter-spacing:.04em;
+  margin:0 0 8px;text-align:center;color:var(--muted,#48576c);
+}
+html body #gamedetail:has(>[data-play-break]) .gd-enterbar{
+  position:sticky;bottom:0;left:auto;right:auto;width:100%;box-sizing:border-box;
+}
+@media(max-width:1079px){
+  html body:has(#kphFloat) #hub :is(#hub-ad-top,#hub-ad){
+    max-width:min(760px,calc(100vw - 128px));
+  }
+}

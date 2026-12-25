@@ -31,7 +31,7 @@
     }
     return cells;
   }
-  function bfs(cells, n, start) {
+  function bfs(cells, n, start, blocked) {
     var dist = new Array(n * n); for (var i = 0; i < n * n; i++) dist[i] = -1;
     var q = [start]; dist[start] = 0;
     for (var qi = 0; qi < q.length; qi++) {
@@ -40,7 +40,7 @@
         if (cells[idx][dk]) continue;
         var rr = r + DIRS[dk][0], cc = c + DIRS[dk][1], ni = rr * n + cc;
         if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
-        if (dist[ni] < 0) { dist[ni] = dist[idx] + 1; q.push(ni); }
+        if (ni !== blocked && dist[ni] < 0) { dist[ni] = dist[idx] + 1; q.push(ni); }
       }
     }
     return dist;
@@ -50,6 +50,8 @@
     var dist = bfs(cells, n, 0), cands = [];
     for (var i = 1; i < n * n - 1; i++) if (dist[i] >= 3) cands.push(i);
     KP.shuffle(cands, rnd);
+    var beforeUnlock = bfs(cells, n, 0, n * n - 1);
+    cands = cands.filter(function (cell) { return beforeUnlock[cell] >= 0; });
     return cands.slice(0, Math.min(k, cands.length));
   }
   function canMove(cells, n, pos, dir) {

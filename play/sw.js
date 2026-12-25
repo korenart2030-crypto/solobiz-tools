@@ -1,89 +1,273 @@
-/* GAMEOK v7 Service Worker — 7개국 놀이터 오프라인 캐시 (2026-12-23 v2)
-   · v2: 캐시 이름(v2-20261223sw1)을 새로 올려 기존 gameok-* 캐시를 activate 에서 즉시 삭제.
-   · HTML·CSS·JS 전부 네트워크 우선 + cache:'no-cache'(ETag 재검증) — 오프라인일 때만 캐시로 대신한다.
-   · 같은 오리진의 korenart-pwa-* 캐시(korenart.kr/play/ 에서는 루트 SW 와 같은 오리진)는 건드리지 않는다. */
-var CACHE = 'gameok-pwa-v12-20261225r5';
-var CORE = [
-  './', './index.html', './ko/index.html', './en/index.html', './ja/index.html', './zh/index.html', './de/index.html', './fr/index.html', './es/index.html', './brain/index.html', './brain/ko/index.html', './brain/en/index.html', './brain/ja/index.html', './brain/zh/index.html', './brain/de/index.html', './brain/fr/index.html', './brain/es/index.html', './benefit/index.html', './benefit/ko/index.html', './benefit/en/index.html', './benefit/ja/index.html', './benefit/zh/index.html', './benefit/de/index.html', './benefit/fr/index.html', './benefit/es/index.html', './tarot/index.html', './tarot/ko/index.html', './tarot/en/index.html', './tarot/ja/index.html', './tarot/zh/index.html', './tarot/de/index.html', './tarot/fr/index.html', './tarot/es/index.html', './tarot/privacy.html', './tarot/shared/tarot.css', './tarot/shared/sub-modal.css', './tarot/shared/meta.js', './tarot/shared/cards.js', './tarot/shared/config.js', './tarot/shared/partners.js', './tarot/shared/app.js', './tarot/shared/sub-modal.ub2.js', './de/manifest.webmanifest', './fr/manifest.webmanifest', './es/manifest.webmanifest', './privacy.html', './account-deletion.html',
-  './shared/adfree.js?v=20261225w6', './shared/ticket-loop.js?v=20261225w7', './shared/play.css', './shared/master-frame.css', './shared/master-frame.mf5.js?v=20261225w7', './__app-start-sync.html', './shared/lang.js', './shared/appmode.js', './shared/exit-guard.js', './shared/core.t5.js', './shared/art.js', './shared/art_real.js', './shared/sfx.js', './shared/voice.js?v=20261223u1', './shared/share.js', './shared/daily.js', './shared/sub-modal.css?v=20261223t4', './shared/sub-modal.ub2.js?v=20261225w6', './shared/kptabs.js',
-  './shared/real_textures.css', './shared/real_boards.js',
-  './shared/textures/wood_go.webp', './shared/textures/wood_chess_light.webp', './shared/textures/wood_chess_dark.webp', './shared/textures/felt_green.webp', './shared/textures/wood_table.webp', './shared/textures/paper_grid.webp',
-  './shared/hwatuart.js', './shared/hwatuart_real.js', './shared/hwatu.js', './shared/hanafuda.js', './shared/solitaire.js', './shared/twmahjong.t5.js',
-  './shared/gomoku.t5.js', './shared/go.t5.js', './shared/janggi.t5.js', './shared/chess.t5.js',
-  './shared/checkers.js', './shared/shogi.t5.js', './shared/xiangqi.t5.js', './shared/mahjong.js',
-  './shared/crossword.js', './shared/sudoku.js', './shared/wordle.js', './shared/quiz.js',
-  './shared/reviews.mf3.js', './shared/pwa.js', './shared/nyang.js', './shared/duel.js', './shared/yutnori.t5.js', './shared/v6util.js',
-  './shared/yacht.js', './shared/g2048.js', './shared/minesweeper.js', './shared/bulls.js',
-  './shared/sfx/assa.mp3', './shared/sfx/cheongdan.mp3', './shared/sfx/chodan.mp3', './shared/sfx/gobak.mp3', './shared/sfx/godori.mp3', './shared/sfx/gwangbak.mp3', './shared/sfx/hanpan.mp3', './shared/sfx/hongdan.mp3', './shared/sfx/hundeul.mp3', './shared/sfx/janggi-check.mp3', './shared/sfx/janggi-mungun.mp3', './shared/sfx/janggi-ouitongsu.mp3', './shared/sfx/jjak.mp3', './shared/sfx/jjok.mp3', './shared/sfx/pansweep.mp3', './shared/sfx/pibak.mp3', './shared/sfx/po-go.mp3', './shared/sfx/poktan.mp3', './shared/sfx/ppeok.mp3', './shared/sfx/ssaetda.mp3', './shared/sfx/sseu-ri-go.mp3', './shared/sfx/sseuksseuk.mp3', './shared/sfx/stop.mp3', './shared/sfx/ttadak.mp3', './shared/sfx/tu-go.mp3', './shared/sfx/won-go.mp3', './shared/sfx/yut-back.mp3', './shared/sfx/yut-bonus.mp3', './shared/sfx/yut-catch.mp3', './shared/sfx/yut-do.mp3', './shared/sfx/yut-finish.mp3', './shared/sfx/yut-gae.mp3', './shared/sfx/yut-geol.mp3', './shared/sfx/yut-mo.mp3', './shared/sfx/yut-up.mp3', './shared/sfx/yut-yut.mp3',
-  './shared/sfx/go_place.mp3', './shared/sfx/janggi_move.mp3', './shared/sfx/janggi_capture.mp3', './shared/sfx/yut_throw.mp3', './shared/sfx/yut_move.mp3', './shared/sfx/dice_roll.mp3', './shared/sfx/dice_shake.mp3', './shared/sfx/dice_land.mp3', './shared/sfx/card_shuffle.mp3', './shared/sfx/card_flip.mp3', './shared/sfx/chip_bet.mp3', './shared/sfx/tile_snap.mp3', './shared/sfx/tile_shuffle.mp3', './shared/sfx/chess_move.mp3', './shared/sfx/win_fanfare.mp3', './shared/sfx/wood_click.mp3', './shared/sfx/paper_click.mp3', './shared/sfx/wrong_buzz.mp3', './shared/sfx/lose_sting.mp3',
-  './shared/icons/icon.svg', './shared/icons/icon-192.png', './shared/icons/icon-512.png',
-  './shared/icons/icon-maskable-512.png', './shared/icons/apple-touch-icon.png'
+const GAME = true;
+const PREFIX = 'gameok-pwa-';
+const CACHE = 'gameok-pwa-v13-20261225r6';
+const CORE = [
+  './',
+  './index.html',
+  './ko/index.html',
+  './en/index.html',
+  './ja/index.html',
+  './zh/index.html',
+  './de/index.html',
+  './fr/index.html',
+  './es/index.html',
+  './brain/index.html',
+  './brain/ko/index.html',
+  './brain/en/index.html',
+  './brain/ja/index.html',
+  './brain/zh/index.html',
+  './brain/de/index.html',
+  './brain/fr/index.html',
+  './brain/es/index.html',
+  './benefit/index.html',
+  './benefit/ko/index.html',
+  './benefit/en/index.html',
+  './benefit/ja/index.html',
+  './benefit/zh/index.html',
+  './benefit/de/index.html',
+  './benefit/fr/index.html',
+  './benefit/es/index.html',
+  './tarot/index.html',
+  './tarot/ko/index.html',
+  './tarot/en/index.html',
+  './tarot/ja/index.html',
+  './tarot/zh/index.html',
+  './tarot/de/index.html',
+  './tarot/fr/index.html',
+  './tarot/es/index.html',
+  './tarot/privacy.html',
+  './tarot/shared/tarot.css',
+  './tarot/shared/sub-modal.css',
+  './tarot/shared/meta.js',
+  './tarot/shared/cards.js',
+  './tarot/shared/config.js',
+  './tarot/shared/partners.js',
+  './tarot/shared/app.js',
+  './tarot/shared/sub-modal.ub2.js',
+  './de/manifest.webmanifest',
+  './fr/manifest.webmanifest',
+  './es/manifest.webmanifest',
+  './privacy.html',
+  './account-deletion.html',
+  '/play/shared/adfree.js?v=20261225w6',
+  '/play/shared/ticket-loop.js?v=20261225w7',
+  '/play/shared/play.css?v=20261225w7',
+  '/play/shared/master-frame.css?v=20261225r2',
+  '/play/shared/master-frame.mf5.js?v=20261225w7',
+  './__app-start-sync.html',
+  '/play/shared/lang.js?v=20261223u8',
+  '/play/shared/appmode.js?v=20261223u1',
+  '/play/shared/exit-guard.js?v=20261225w6',
+  '/play/shared/core.t5.js?v=20261225w7',
+  '/play/shared/art.js?v=20261223u1',
+  '/play/shared/art_real.js?v=20261223u1',
+  '/play/shared/sfx.js?v=20261223u1',
+  '/play/shared/voice.js?v=20261223u1',
+  '/play/shared/share.js?v=20261223u1',
+  '/play/shared/daily.js?v=20261223u1',
+  '/play/shared/sub-modal.css?v=20261224v3',
+  '/play/shared/sub-modal.ub2.js?v=20261225w6',
+  './shared/kptabs.js',
+  '/play/shared/real_textures.css?v=20261223u1',
+  '/play/shared/real_boards.js?v=20261223u1',
+  './shared/textures/wood_go.webp',
+  './shared/textures/wood_chess_light.webp',
+  './shared/textures/wood_chess_dark.webp',
+  './shared/textures/felt_green.webp',
+  './shared/textures/wood_table.webp',
+  './shared/textures/paper_grid.webp',
+  '/play/shared/hwatuart.js?v=20261223u1',
+  '/play/shared/hwatuart_real.js?v=20261223u1',
+  '/play/shared/hwatu.js?v=20261225w7',
+  '/play/shared/hanafuda.js?v=20261225w7',
+  '/play/shared/solitaire.js?v=20261223u1',
+  '/play/shared/twmahjong.t5.js?v=20261225w7',
+  '/play/shared/gomoku.t5.js?v=20261225w7',
+  '/play/shared/go.t5.js?v=20261225w7',
+  '/play/shared/janggi.t5.js?v=20261225w7',
+  '/play/shared/chess.t5.js?v=20261225w7',
+  '/play/shared/checkers.js?v=20261225w7',
+  '/play/shared/shogi.t5.js?v=20261225w7',
+  '/play/shared/xiangqi.t5.js?v=20261225w7',
+  '/play/shared/mahjong.js?v=20261223u1',
+  '/play/shared/crossword.js?v=20261223u1',
+  '/play/shared/sudoku.js?v=20261223u1',
+  '/play/shared/wordle.js?v=20261223u1',
+  '/play/shared/quiz.js?v=20261223u1',
+  '/play/shared/reviews.mf3.js?v=20261224rv1',
+  '/play/shared/pwa.js?v=20261225w7',
+  '/play/shared/nyang.js?v=20261225w7',
+  '/play/shared/duel.js?v=20261225w7',
+  '/play/shared/yutnori.t5.js?v=20261225w6',
+  '/play/shared/v6util.js?v=20261223u1',
+  '/play/shared/yacht.js?v=20261225w7',
+  '/play/shared/g2048.js?v=20261223u1',
+  '/play/shared/minesweeper.js?v=20261223ux1',
+  '/play/shared/bulls.js?v=20261223u1',
+  './shared/sfx/assa.mp3',
+  './shared/sfx/cheongdan.mp3',
+  './shared/sfx/chodan.mp3',
+  './shared/sfx/gobak.mp3',
+  './shared/sfx/godori.mp3',
+  './shared/sfx/gwangbak.mp3',
+  './shared/sfx/hanpan.mp3',
+  './shared/sfx/hongdan.mp3',
+  './shared/sfx/hundeul.mp3',
+  './shared/sfx/janggi-check.mp3',
+  './shared/sfx/janggi-mungun.mp3',
+  './shared/sfx/janggi-ouitongsu.mp3',
+  './shared/sfx/jjak.mp3',
+  './shared/sfx/jjok.mp3',
+  './shared/sfx/pansweep.mp3',
+  './shared/sfx/pibak.mp3',
+  './shared/sfx/po-go.mp3',
+  './shared/sfx/poktan.mp3',
+  './shared/sfx/ppeok.mp3',
+  './shared/sfx/ssaetda.mp3',
+  './shared/sfx/sseu-ri-go.mp3',
+  './shared/sfx/sseuksseuk.mp3',
+  './shared/sfx/stop.mp3',
+  './shared/sfx/ttadak.mp3',
+  './shared/sfx/tu-go.mp3',
+  './shared/sfx/won-go.mp3',
+  './shared/sfx/yut-back.mp3',
+  './shared/sfx/yut-bonus.mp3',
+  './shared/sfx/yut-catch.mp3',
+  './shared/sfx/yut-do.mp3',
+  './shared/sfx/yut-finish.mp3',
+  './shared/sfx/yut-gae.mp3',
+  './shared/sfx/yut-geol.mp3',
+  './shared/sfx/yut-mo.mp3',
+  './shared/sfx/yut-up.mp3',
+  './shared/sfx/yut-yut.mp3',
+  './shared/sfx/go_place.mp3',
+  './shared/sfx/janggi_move.mp3',
+  './shared/sfx/janggi_capture.mp3',
+  './shared/sfx/yut_throw.mp3',
+  './shared/sfx/yut_move.mp3',
+  './shared/sfx/dice_roll.mp3',
+  './shared/sfx/dice_shake.mp3',
+  './shared/sfx/dice_land.mp3',
+  './shared/sfx/card_shuffle.mp3',
+  './shared/sfx/card_flip.mp3',
+  './shared/sfx/chip_bet.mp3',
+  './shared/sfx/tile_snap.mp3',
+  './shared/sfx/tile_shuffle.mp3',
+  './shared/sfx/chess_move.mp3',
+  './shared/sfx/win_fanfare.mp3',
+  './shared/sfx/wood_click.mp3',
+  './shared/sfx/paper_click.mp3',
+  './shared/sfx/wrong_buzz.mp3',
+  './shared/sfx/lose_sting.mp3',
+  './shared/icons/icon.svg',
+  './shared/icons/icon-192.png',
+  './shared/icons/icon-512.png',
+  './shared/icons/icon-maskable-512.png',
+  './shared/icons/apple-touch-icon.png',
+  '/assets/css/kp-classic-theme.css?v=20261225w8',
+  '/pet/shared/pet-mini-widget.css?v=20261224w12',
+  '/pet/shared/pet-host.css?v=20261224w12',
+  '/assets/css/kp-clean-white-skin.css?v=20261225w6',
+  '/assets/js/back-to-top.js?v=20261224bt2',
+  '/assets/js/community-pill.js?v=20261225w8',
+  '/pet/shared/pet-live-adapter.js?v=20261225w7',
+  '/pet/shared/pet-core.js?v=20261225w7',
+  '/pet/shared/pet-mini-widget.js?v=20261224w10',
+  '/pet/shared/pet-host.js?v=20261224w10',
+  '/pet/shared/pet-house-floating.css?v=20261225w7',
+  '/pet/shared/pet-house-floating.js?v=20261225w7'
 ];
 
-self.addEventListener('install', function (e) {
-  /* 새 서비스 워커는 곧바로 대기 상태를 건너뛰고 활성화한다(구버전 캐시 고착 방지) */
-  e.waitUntil(
-    caches.open(CACHE).then(function (c) {
-      return Promise.all(CORE.map(function (u) {
-        return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
-      }));
-    }).then(function () { return self.skipWaiting(); }).catch(function () { return self.skipWaiting(); })
-  );
-});
+const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
+const EXCLUDED = /\/(?:api|admin|auth|account|session|orders?|checkout|payments?|pay|billing|webhooks?|purchases?|receipts?|refunds?|single-products)(?:[./_-]|$)/i;
 
-self.addEventListener('activate', function (e) {
-  /* 현재 버전(CACHE)만 남기고 구버전 gameok-* 캐시를 즉시 삭제하고 클라이언트를 장악한다.
-     (korenart.kr/play/ 처럼 같은 오리진에 루트 PWA 캐시(korenart-*)가 있으면 그건 남긴다) */
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k).catch(function () {}); }));
-    }).then(function () { return self.clients.claim(); })
-  );
-});
-
-self.addEventListener('message', function (e) {
-  try {
-    if (e.data === 'SKIP_WAITING' || (e.data && e.data.type === 'SKIP_WAITING')) self.skipWaiting();
-    if (e.data === 'CLEAR_CACHES' || (e.data && e.data.type === 'CLEAR_CACHES')) {
-      e.waitUntil(caches.keys().then(function (keys) { return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }));
-    }
-  } catch (err) {}
-});
-
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET') return;
-  var url;
-  try { url = new URL(req.url); } catch (err) { return; }
+function classify(request) {
+  if (!request || request.method !== 'GET' || request.cache === 'no-store' ||
+      request.cache === 'only-if-cached' || request.headers.has('range') ||
+      request.headers.has('authorization') || request.headers.has('x-member-token') ||
+      request.headers.has('x-consult-token')) return;
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  var scopePath = new URL('./', self.location.href).pathname;
-  if (url.pathname.indexOf(scopePath) !== 0) return;
-  function netFetch() {
-    /* navigate 요청은 Request+init 복제가 불가능하므로 URL 로 새 요청(ETag 재검증) */
-    try {
-      if (req.mode === 'navigate') return fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
-      return fetch(req, { cache: 'no-cache' });
-    } catch (e) { return fetch(req); }
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch (_) { return; }
+  if (EXCLUDED.test(path) || /[%\\]/.test(path)) return;
+  const asset = STATIC.test(path);
+  const page = !asset && (request.mode === 'navigate' || /\.html?$/i.test(path) ||
+      (request.headers.get('accept') || '').includes('text/html'));
+  if (!asset && !(page && /(?:\/|\.html?)$/i.test(path))) return;
+  if (page && /^\/play(?:\/|$)/.test(path) !== GAME) return;
+  for (const [key, value] of url.searchParams) {
+    if (!/^(?:v|ver|version)$/.test(key) || !/^[\w.-]{1,64}$/.test(value)) return { transient: true };
   }
-  if (req.mode === 'navigate') {
-    /* 페이지(HTML): 네트워크 우선 → 최신 언어 선택기·리다이렉트 스크립트 보장, 오프라인 시 캐시 */
-    e.respondWith(
-      netFetch().then(function (res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy).catch(function () {}); }); }
-        return res;
-      }).catch(function () {
-        return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match('./index.html'); });
-      })
-    );
+  return { page, path };
+}
+
+function purgeOld() {
+  return caches.keys().then(keys => Promise.all(keys.filter(key =>
+    key !== CACHE && key.startsWith(PREFIX) && /^v\d+(?:-|$)/.test(key.slice(PREFIX.length))
+  ).map(key => caches.delete(key).catch(() => false))));
+}
+
+function publicResponse(response, info) {
+  if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected ||
+      /(?:no-store|private)/i.test(response.headers.get('cache-control') || '') ||
+      /(?:\*|authorization|cookie|x-member-token|x-consult-token)/i.test(response.headers.get('vary') || '')) return false;
+  const mime = response.headers.get('content-type') || '';
+  return info.page ? /text\/html/i.test(mime) : !/text\/html/i.test(mime);
+}
+
+async function remember(request, response, info) {
+  try {
+    if (!publicResponse(response, info)) return;
+    const copy = response.clone();
+    const cache = await caches.open(CACHE);
+    await cache.put(request, copy);
+  } catch (_) {}
+}
+
+async function fallback(request, info, failure) {
+  try {
+    const cache = await caches.open(CACHE);
+    let hit = await cache.match(request);
+    if (!hit && info.page && info.path.endsWith('/')) hit = await cache.match(info.path + 'index.html');
+    if (!hit && !info.page) hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+  } catch (_) {}
+  return failure || (info.page ? new Response('Offline', { status: 503,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+  }) : Response.error());
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil(Promise.all(CORE.map(async path => {
+    try {
+      const request = new Request(new URL(path, self.location.href), { cache: 'reload', headers: { Accept: /\/$|\.html$/.test(path) ? 'text/html' : '*/*' } });
+      const info = classify(request);
+      if (info && !info.transient) await remember(request, await fetch(request), info);
+    } catch (_) {}
+  })).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(purgeOld().catch(() => {}).then(() => self.clients.claim()));
+});
+
+self.addEventListener('message', event => {
+  const type = event.data && (event.data.type || event.data);
+  if (type === 'skipWaiting' || type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+  if (type === 'CLEAR_CACHES') event.waitUntil(purgeOld());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const info = classify(request);
+  if (!info) return;
+  if (info.transient) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
-  /* 정적 자산(JS/CSS/이미지): 네트워크 우선 + 성공 시 캐시 갱신 → 구버전 자산 잔존 방지 */
-  e.respondWith(
-    netFetch().then(function (res) {
-      if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy).catch(function () {}); }); }
-      return res;
-    }).catch(function () {
-      return caches.match(req).then(function (hit) { return hit || caches.match(req, { ignoreSearch: true }); });
-    })
-  );
+  const network = Promise.resolve().then(() => fetch(request, { cache: 'no-cache' }));
+  event.waitUntil(network.then(response => remember(request, response, info)).catch(() => {}));
+  event.respondWith(network.then(response => response.status >= 500 ?
+    fallback(request, info, response) : response, () => fallback(request, info)));
 });

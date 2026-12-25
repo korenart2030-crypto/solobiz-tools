@@ -37,7 +37,8 @@
       '#kp-ticket-pet{position:static;display:flex;flex:0 0 auto;grid-column:1/-1;align-items:center;gap:10px;box-sizing:border-box;width:100%;max-width:560px;min-width:0;margin:8px auto;padding:10px 12px;border:1px solid #71b8a3;border-radius:16px;background:#effcf6;color:#134735;font:500 16px/1.5 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;scroll-margin-block:20vh 10vh}',
       '#kp-ticket-pet img{display:block;flex:none;width:clamp(38px,12vw,58px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}',
       '#kp-ticket-pet strong,#kp-ticket-pet span{display:block;color:inherit;font-size:inherit;line-height:inherit}',
-      '#kp-ticket-pet div{min-width:0;flex:1}',
+      '#kp-ticket-pet div{position:relative;min-width:0;flex:1;border-radius:12px;background:white;padding:7px 10px}',
+      '#kp-ticket-pet img+div::before{content:"";position:absolute;left:-5px;top:50%;width:11px;height:11px;background:white;transform:rotate(45deg)}',
       'html.kp-ticket-ack .kpb-toast,html.kp-ticket-ack .kpb-intro,html.kp-ticket-ack .kphf-panel,html.kp-ticket-ack #toast[data-toast-tone="nyang"],html.kp-ticket-ack #kp-react-toast{display:none!important}'
     ].join('');
     d.head.appendChild(style);
@@ -1124,6 +1125,10 @@
   function changeSession() {
     var key = accountToken();
     if (account === key) return false;
+    if (account || !key) {
+      shopMarker = '';
+      try { sessionStorage.removeItem('kp_shop_tab'); sessionStorage.removeItem('shop.visit.pending'); } catch (_) {}
+    }
     account = key;
     generation++;
     readSeq++;
@@ -1133,6 +1138,7 @@
     exchangeProblem = '';
     pendingExchange = null;
     ktlExchangeLock = 0;
+    exchangeShown = '';
     sharePending = false;
     document.querySelectorAll('#kp-ticket-pet,#kp-ticket-flash,[data-ticket-grant]').forEach(function (el) { el.remove(); });
     document.documentElement.classList.remove('kp-ticket-ack');
@@ -1167,6 +1173,9 @@
         return null;
       }
       if (!r.ok || !j || j.ok !== true) {
+        if (path === 'reward/ticket' && payload && payload.source === 'shop' && r.status === 409 && j) {
+          return {ok:false,reason:code,retry_after_ms:Number(j.retry_after_ms)||0};
+        }
         if (path === 'nyang/exchange' && r.status >= 400 && r.status < 500) pendingExchange = null;
         return null;
       }
@@ -1222,6 +1231,85 @@
       return reply;
     } finally { if (mutation === id) mutation = null; }
   }
+  var shopMessages = {"ko":"축하드려요! 무료 열람권 한 장 받으셨어요!","en":"Congratulations! You got a free reading pass!","ja":"おめでとう！無料の閲覧券を一枚獲得！","zh":"恭喜你，獲得一張免費閱讀券！","de":"Glückwunsch! Du hast einen Gratis-Lesepass!","fr":"Bravo ! Tu as gagné un pass de lecture gratuit !","es":"¡Felicidades! ¡Ganaste un pase de lectura gratis!"};
+  // This random tab reference is never an authentication credential.
+  var shopMarker = '';
+  function shopSession() {
+    changeSession();
+    if (!hasSession()) return '';
+    if (!shopMarker) {
+      try { shopMarker = sessionStorage.getItem('kp_shop_tab') || ''; } catch (_) {}
+      if (!/^[0-9a-f]{32}$/.test(shopMarker)) {
+        shopMarker = clientId();
+        try { sessionStorage.setItem('kp_shop_tab',shopMarker); } catch (_) {}
+      }
+    }
+    return shopMarker;
+  }
+  function shopToday() {
+    return new Date(Date.now()+32400000).toISOString().slice(0,10);
+  }
+  function shopUsed() {
+    return hasSession() && gameStatus && gameStatus.shop_daily_used===1 &&
+      (!gameStatus.day_key || gameStatus.day_key===shopToday()) ? 1 : 0;
+  }
+  function shopRollover() {
+    if (location.pathname.indexOf('/shop/')!==0) return;
+    var at=86400000-((Date.now()+32400000)%86400000)+150;
+    setTimeout(function rollover() {
+      if (!document.hidden && hasSession()) {
+        if (mutation) { setTimeout(rollover,1000); return; }
+        reloadBalance();
+      }
+      shopRollover();
+    },at);
+  }
+  shopRollover();
+  async function shopVisit(phase, attempt) {
+    changeSession();
+    if (!hasSession()) return {ok:false,error:'LOGIN_REQUIRED'};
+    if (phase !== 'start' && (phase !== 'claim' || !/^[a-f0-9]{32}$/.test(String(attempt)))) {
+      return {ok:false,error:'INVALID_ATTEMPT'};
+    }
+    var data = {source:'shop',phase:phase}, seq = generation;
+    if (phase === 'claim') data.attempt = attempt;
+    if (mutation) return {ok:false,error:'BUSY'};
+    var id = {};
+    mutation = id;
+    invalidate();
+    try {
+      var result = await request('reward/ticket', data);
+      if (!validSession(seq)) return {ok:false,error:'LOGIN_REQUIRED'};
+      if (!result || result.ok !== true || !validBalance(result.free_credits)) {
+        return {ok:false,error:result && result.reason || 'UNAVAILABLE',retry_after_ms:result && result.retry_after_ms};
+      }
+      var grant = phase === 'claim' && result.granted === true && result.credits === 1 && result.duplicate !== true;
+      var already = result.already === true && result.shop_daily_used === 1;
+      var started = phase === 'start' && result.started === true && /^[a-f0-9]{32}$/.test(result.attempt);
+      if (!grant && !already && !started) return {ok:false,error:'UNCONFIRMED'};
+      if (started) return {ok:true,attempt:result.attempt};
+      var before = total();
+      invalidate();
+      confirmed = true;
+      balance = result.free_credits;
+      if (gameStatus) {
+        if (result.day_key) gameStatus.day_key = result.day_key;
+        gameStatus.shop_daily_used = 1;
+        gameStatus.free_credits = balance;
+      }
+      publish(before,'shop',true);
+      if (grant) {
+        changed();
+        var label = shopMessages[LANG] || shopMessages.en;
+        if (!(window.korenPetBubble && window.korenPetBubble.say('shop_reward',label,null,{duration:4700}))) kpRxToast(label);
+      }
+      if (!gameStatus || (result.day_key && result.day_key!==shopToday())) reloadBalance();
+      return {ok:true,granted:grant?1:0,already:already,balance:balance};
+    } finally {
+      if (mutation === id) mutation = null;
+    }
+  }
+
   function stageStart(game, stage) {
     changeSession();
     if (!hasSession()) return null;
@@ -1276,7 +1364,8 @@
     });
     document.addEventListener('kp:nyang-changed', function (ev) {
       var d = (ev && ev.detail) || {};
-      if (d.silent || !d.delta) return;
+      if (d.silent || !d.delta || document.body.matches('.playing,.detail-open') ||
+          document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.result.result--modal:not([hidden]),.roommodal-back,#ktl-modal,.ksm-overlay:not([hidden])')) return;
       window.KPReact.show(d.delta >= 0 ? 'nyangPlus' : 'nyangMinus', {
         delta: d.delta, D: Math.abs(d.delta),
         B: kpNyangText(d.before), A: kpNyangText(d.after), N: kpNyangText(Math.abs(d.delta))
@@ -1671,6 +1760,13 @@
     }
     n.hidden=false;n.setAttribute('role','alert');n.textContent=exchangeError();
   }
+  var exchangeShown = '';
+  function exchangeReceipt(direction) {
+    var pet=window.korenPetBubble;
+    if (!pet || typeof pet.receipt!=='function') return false;
+    var text=direction==='to_ticket' ? '−'+kpNyangText(2000)+' → +1' : '−1 → +'+kpNyangText(EXCHANGE_UNITS);
+    try { return pet.receipt(direction,text)===true; } catch (_) { return false; }
+  }
   async function exchangeTicket(reverse) {
     changeSession();
     if (!hasSession()) {
@@ -1691,8 +1787,10 @@
     if (!pendingExchange || pendingExchange.direction !== direction) pendingExchange = {client_id:clientId(),direction:direction};
     var body = pendingExchange;
     var result = await mutate('nyang/exchange',body,function (x) {
-      return x.exchanged === true && validBalance(x.balance_man);
-    }, reverse ? 'gain' : 'exchange');
+      return x.exchanged === true && validBalance(x.balance_man) &&
+        (x.direction===undefined || x.direction===direction) &&
+        (x.credit_man===undefined || x.credit_man===(reverse?-2000:EXCHANGE_UNITS));
+    }, 'exchange');
     if (!validSession(version)) return false;
     if (!result) { exchangeProblem = exchangeWords[1]; feedbackFailure(); return false; }
     pendingExchange = null;
@@ -1707,18 +1805,22 @@
       document.dispatchEvent(new CustomEvent('kp:nyang-changed',{detail:{before:oldBalance,after:newBalance,delta:newBalance-oldBalance,silent:true,noSync:true}}));
     }
     if (result.duplicate) return false;
+    exchangeShown = exchangeReceipt(direction) ? direction : '';
+    if (exchangeShown) kpRxSound('gain');
     if (reverse) return true;
     document.querySelectorAll('[data-kp-ex-error]').forEach(function(el){el.remove();});
     if(modalEl)modalEl.setAttribute('data-kp-used','1');
     document.dispatchEvent(new CustomEvent('ktl:exchange',{detail:{units:EXCHANGE_UNITS,before:before,after:after,nyangBefore:oldBalance,nyangAfter:newBalance}}));
     refreshBadges(true);refreshModal();
-    try{window.KPTicketPet({before:before,after:after,credit:kpNyangText(EXCHANGE_UNITS),balance:kpNyangText(newBalance)});}catch(e){kpRxToast(exchangeWords[3]);}
-    if (window.kpPetVoice) window.kpPetVoice('ticket_spend');
-    else kpRxSound('gain');
+    if (!exchangeShown) {
+      try{window.KPTicketPet({before:before,after:after,credit:kpNyangText(EXCHANGE_UNITS),balance:kpNyangText(newBalance)});}catch(e){kpRxToast(exchangeWords[3]);}
+      if (window.kpPetVoice) window.kpPetVoice('ticket_spend');
+      else kpRxSound('gain');
+    }
     kpRxVibrate();
     return true;
   }
-  window.KPGameExchange={run:function(){return exchangeTicket(false);},sell:function(){return exchangeTicket(true);},error:exchangeError};
+  window.KPGameExchange={shown:function(direction){return exchangeShown===direction;},run:function(){return exchangeTicket(false);},sell:function(){return exchangeTicket(true);},error:exchangeError};
 
   function inviteLink() {
     try {
@@ -1959,6 +2061,7 @@
   else setTimeout(boot, 0);
 
   window.KTlLoop = {
+    shopSession:shopSession,shopVisit:shopVisit,shopUsed:shopUsed,
     lang: LANG, t: t, TX: TX,
     total: total, badgeText: badgeText, refreshBadges: refreshBadges, bumpBadges: bumpBadges,
     add: add, spend: spend, exchangeTicket: exchangeTicket,

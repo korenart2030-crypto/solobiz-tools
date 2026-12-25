@@ -94,18 +94,18 @@ font-size:11.5px;padding:8px 14px;text-align:center}
     <div class="chips" id="chips"></div>
   </div>
   <div class="card small">
-    <b>這些題目怎麼運作。</b> Every answer in this board was proved by a rules engine before
-    publication: the capture reader, the life-and-death solver and the ko check each returned the
-    same move the book prints. When you play a different move the board says so at once — count the
-    liberties, or look for the vital point, and try again.
+    <b>練習題說明</b> 本書出版前，已用圍棋規則程式逐題驗算。
+    無論是提子、死活還是劫爭，程式算出的著手都與書中的解答一致。
+    如果你下在別處，棋盤會立即提示。
+    不妨再數一數氣，找出要點後再試一次。
   </div>
  </section>
 
  <section id="view-cnt" style="display:none">
   <div class="card">
     <div class="hd"><b>計分練習</b><span>一盤下完的 9 路棋</span></div>
-    <p class="prompt">Tap the stones that are dead, then check. The score below updates as you mark
-    them — first the territory count used in Japan, Korea and most clubs, then the Chinese area count.</p>
+    <p class="prompt">點選你判斷為死子的棋子，再按「檢查我的標記」。每次標記後，下方的分數都會立即更新。
+    上方採用日本、韓國及許多棋社使用的比目法，下方採用中國的數子法。</p>
     <div class="boardwrap" id="cboard"></div>
     <div class="row">
       <button class="b p" id="checkcnt">檢查我的標記</button>
@@ -123,8 +123,8 @@ font-size:11.5px;padding:8px 14px;text-align:center}
     <div class="legend"><span><span class="dot" style="background:#171717"></span>黑地</span>
       <span><span class="dot" style="background:#FBFAF6;border:1px solid #5A5A5A"></span>白地</span>
       <span>單官：<b id="neutral">0</b></span></div>
-    <p class="small">The two systems agree most of the time but not always: with the standard komi of
-    each rule set, this position comes out differently. That is why you agree the rules before the game.</p>
+    <p class="small">兩種計分法通常會得出相同的勝負結果，但也有例外。
+    這盤棋若分別採用兩套規則的標準貼目，勝負就會不同。因此，對局前請先約定好規則。</p>
   </div>
  </section>
 </main>
@@ -165,7 +165,7 @@ function play(g, x, y, color) { g[idx(x, y)] = color; let cap = [];
 function drawBoard(host, g, opts) {
   opts = opts || {};
   const S = 360, m = 26, cell = (S - 2 * m) / (N - 1);
-  const svg = el("svg", { viewBox: `0 0 ${S} ${S}`, class: "board", role: "img", "aria-label": "Go board" });
+  const svg = el("svg", { viewBox: `0 0 ${S} ${S}`, class: "board", role: "img", "aria-label": "圍棋棋盤" });
   svg.appendChild(el("rect", { x: 0, y: 0, width: S, height: S, rx: 10, fill: "#E9CD96" }));
   for (let i = 0; i < N; i++) {
     svg.appendChild(el("line", { x1: m, y1: m + i * cell, x2: S - m, y2: m + i * cell, stroke: "#6B4E22", "stroke-width": 1.4 }));
@@ -288,13 +288,13 @@ function renderCount() {
      <tr><td>黑</td><td>${tb}</td><td>${capB}</td><td>—</td><td class="big">${tBlack}</td></tr>
      <tr><td>白</td><td>${tw}</td><td>${capW}</td><td>6½</td><td class="big">${tWhite}</td></tr>`;
   document.getElementById("tres").textContent = tBlack === tWhite ? "和棋（只有整數貼目才可能）。"
-    : (tBlack > tWhite ? `Black wins by ${(tBlack - tWhite).toFixed(1)}` : `White wins by ${(tWhite - tBlack).toFixed(1)}`);
+    : (tBlack > tWhite ? `黑勝 ${(tBlack - tWhite).toFixed(1)} 目` : `白勝 ${(tWhite - tBlack).toFixed(1)} 目`);
   document.getElementById("carter").innerHTML =
     `<tr><th></th><th>棋子</th><th>地</th><th>合計（子）</th></tr>
      <tr><td>黑</td><td>${stBlack}</td><td>${tb}</td><td class="big">${aBlack}</td></tr>
      <tr><td>白</td><td>${stWhite}</td><td>${tw}</td><td class="big">${aWhite} (${stWhite + tw} + 7½)</td></tr>`;
-  document.getElementById("ares").textContent = aBlack > aWhite ? `Black wins by ${(aBlack - aWhite).toFixed(1)} points`
-    : `White wins by ${(aWhite - aBlack).toFixed(1)} points`;
+  document.getElementById("ares").textContent = aBlack > aWhite ? `黑勝 ${(aBlack - aWhite).toFixed(1)} 目`
+    : `白勝 ${(aWhite - aBlack).toFixed(1)} 目`;
   document.getElementById("neutral").textContent = neut;
 }
 function territory(dead) {
