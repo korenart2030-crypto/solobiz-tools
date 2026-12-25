@@ -637,3 +637,11 @@ body #kpb-intro[data-kpb-visit="quiet"] :is(.kpb-intro__petwrap,.kpb-intro__pet,
 }
 body #kpb-intro[data-kpb-visit="quiet"] .kpb-intro__hearts {display:none}
 body #kpb-intro[data-kpb-visit].is-flying {background:none}
+
+html body .kp-returning,html body .kpb-home-edge{position:fixed!important;display:block;pointer-events:none!important;z-index:2147482499;box-sizing:border-box;border-radius:50%;object-fit:cover;transform-origin:center;animation:none!important;transition:none!important}
+html body .kpb-home-edge{width:34px;height:34px;display:grid;place-items:center;background:#fff9eb;box-shadow:0 1px 5px #33415533;font-size:24px}
+html body .kpb-home-edge svg{width:100%;height:100%}
+html body #kpb-intro.is-flying .kpb-intro__petwrap{animation:none!important;transition:none!important;transform-origin:center}
+@media(prefers-reduced-motion:reduce){html body :is(.kp-returning,.kpb-home-edge){display:none!important}}
+
+html body:has(#kpb-intro,#kpb-toast.is-on,.kp-returning) #kphFloat .kphf-face{opacity:0!important}

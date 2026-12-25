@@ -394,7 +394,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=20261226r11';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=20261226r13';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -828,12 +828,12 @@
         var css = document.createElement('link');
         css.id = 'kpb-css';
         css.rel = 'stylesheet';
-        css.href = '/pet/shared/pet-event-bubble.css?v=20261226r10';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20261226r13';
         document.head.appendChild(css);
       }
       var js = document.createElement('script');
       js.id = 'kpb-js';
-      js.src = '/pet/shared/pet-event-bubble.js?v=20261226r10';
+      js.src = '/pet/shared/pet-event-bubble.js?v=20261226r13';
       document.head.appendChild(js);
     }
     /* pet-core 가 이미 window.korenPet 을 만들었으므로 그 객체에 getHouseAnchorRect 를 얹는다 */

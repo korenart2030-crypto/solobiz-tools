@@ -1,7 +1,7 @@
 /* ============================================================
    KORENART PRESS · GAMEOK — 통합 마스터 프레임 (공용 헤더 3줄) 2026-12-22
    Row1 로고(KP + KORENART PRESS) + 작은 언어 선택(한국어·English·日本語·中文 + 🌐 기타 ▾)
-   Row2 3탭 [📚 책·웹툰] | [🎮 게임] | [🔮 사주·운세] — 뚜렷한 배경+테두리 트랙, 활성=코랄레드
+   Row2 3탭 [📚 책·웹툰] | [🎮 게임] | [🔮 사주·운세] — 뚜렷한 배경+테두리 트랙, 활성=남색
    Row3 1줄 유틸 바 — 로그인 · 무료 등록 · 📱 시작 화면 (로그인 시 🎫 열람권 N장 · 내 구독/계정 · 로그아웃 · 📱 시작 화면)
    korenart.kr · gameok.net · /play/ 1픽셀 쌍둥이 공용 CSS (동일 바이트 배포)
    ============================================================ */
@@ -33,8 +33,8 @@
 .kptabs__track{display:flex;align-items:stretch;justify-content:center;gap:5px;width:100%;max-width:1120px;box-sizing:border-box;padding:4px;border:2px solid #0F3B35;border-radius:999px;background:#EEF3FB;box-shadow:inset 0 2px 4px rgba(15,59,53,.14),0 2px 0 rgba(15,59,53,.12)}
 .kptab{flex:1 1 auto;min-width:0;max-width:230px;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 8px;border-radius:999px;border:1.5px solid #B7AB8E;background:#FFFFFF;color:#14342B !important;font-size:clamp(13.2px,3.9vw,16.5px);font-weight:900;letter-spacing:-.02em;text-decoration:none !important;white-space:nowrap;width:auto;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
 .kptab:hover{background:#F7F2E4;border-color:#8E8366}
-.kptab--on,.kptab--on:hover{background:#e11d48;border-color:#B3123A;color:#FFFFFF !important;box-shadow:0 4px 12px -4px rgba(225,29,72,.8),inset 0 -2px 0 rgba(0,0,0,.18);font-weight:900}
-.kptab:focus-visible{outline:3px solid #FDA4AF;outline-offset:2px}
+.kptab--on,.kptab--on:hover{background:#10368B;border-color:#10368B;color:#FFFFFF !important;box-shadow:0 2px 6px rgba(16,54,139,.18);font-weight:900}
+.kptab:focus-visible{outline:3px solid #6286C2;outline-offset:2px}
 
 /* ---------- Row 3: 1줄 유틸 바 ---------- */
 .mpf-util{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap;width:100%;padding:5px 8px;background:#FFFDF7;border-bottom:1px solid #E2DAC7;overflow:hidden}

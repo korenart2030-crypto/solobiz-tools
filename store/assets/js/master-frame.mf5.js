@@ -2,7 +2,7 @@
    KORENART PRESS · GAMEOK — 통합 마스터 프레임 (공용 헤더) 2026-12-22
    korenart.kr · gameok.net · korenart.kr/play/ 1픽셀 쌍둥이 헤더
      Row1  KP 배지 + KORENART PRESS  |  한국어 · English · 日本語 · 中文 · 🌐 기타 ▾ (Deutsch·Français·Español)
-     Row2  [ 📚 책·웹툰 ] [ 🎮 게임 ] [ 🔮 사주·운세 ]  (머무는 탭만 코랄레드 #e11d48 + 흰 굵은 글씨)
+     Row2  [ 📚 책·웹툰 ] [ 🎮 게임 ] [ 🔮 사주·운세 ]  (머무는 탭만 남색 #10368B + 흰 굵은 글씨)
      Row3  비로그인: 로그인 · 무료 등록 · 📱 시작 화면  /  로그인: 🎫 열람권 N장 · 내 구독/계정 · 로그아웃 · 📱 시작 화면
    · 📱 시작 화면 팝업: 📚 책·웹툰 먼저 열기 / 🎮 게임 먼저 열기 / 🔮 사주·운세 먼저 열기 + 📲 바탕화면에 바로가기 추가
      (standalone 앱이면 '바탕화면에 바로가기 추가' 자동 숨김)
@@ -1211,11 +1211,11 @@
     try {
       var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
       if (!document.getElementById('kpb-css')) {
-        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261225w9';
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261226r13';
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261225w9'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261226r13'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}

@@ -148,7 +148,7 @@ html { background: #FFFFFF !important; }
 #mpf .kptab--on,
 #mpf .kptab[aria-current="page"],
 #mpf .kptab.kptab--on {
-  background: #FFFFFF !important; color: #10368B !important; border-color: #FFFFFF !important;
+  background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .18) !important;
 }
 
@@ -2559,3 +2559,9 @@ html body #my-shortcuts .kcx-shortcuts .ms__row .ms__thumb img{width:100%;height
 @media(min-width:375px) and (max-width:1240px){
  html body:lang(ko):has(#kphFloat) :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__title,.rfs__title){flex-basis:auto}
 }
+
+/* Match the initial navigation colors even before page-specific enhancements. */
+#mpf, #mpf .mpf-row1, #mpf .kptabs { background: #fff !important; }
+#mpf .kptab:not(.kptab--on):not([aria-current="page"]) { color: #334155 !important; background: #fff !important; border-color: #cbd5e1 !important; }
+#mpf .kptab:not(.kptab--on):not([aria-current="page"]):hover { background: #f1f5f9 !important; }
+#mpf .mpf-brand, #mpf .mpf-ubtn:not(.mpf-ubtn--signup):not(.mpf-ubtn--ticket) { color: #10368b !important; }

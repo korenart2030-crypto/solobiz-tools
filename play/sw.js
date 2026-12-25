@@ -1,7 +1,10 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v18-20261226r12';
+const CACHE = 'gameok-pwa-v19-20261226r13';
 const CORE = [
+  '/pet/shared/pet-event-bubble.css?v=20261226r13',
+  '/pet/shared/pet-event-bubble.js?v=20261226r13',
+  '/pet/shared/pet-snacks.js?v=20261226r13',
   './',
   './index.html',
   './ko/index.html',
@@ -50,10 +53,10 @@ const CORE = [
   './privacy.html',
   './account-deletion.html',
   '/play/shared/adfree.js?v=20261225w6',
-  '/play/shared/ticket-loop.js?v=20261225w7',
+  '/play/shared/ticket-loop.js?v=20261226r13',
   '/play/shared/play.css?v=20261225w7',
-  '/play/shared/master-frame.css?v=20261225r2',
-  '/play/shared/master-frame.mf5.js?v=20261225w7',
+  '/play/shared/master-frame.css?v=20261226r13',
+  '/play/shared/master-frame.mf5.js?v=20261226r13',
   './__app-start-sync.html',
   '/play/shared/lang.js?v=20261223u8',
   '/play/shared/appmode.js?v=20261223u1',
@@ -164,7 +167,7 @@ const CORE = [
   './shared/icons/icon-512.png',
   './shared/icons/icon-maskable-512.png',
   './shared/icons/apple-touch-icon.png',
-  '/assets/css/kp-classic-theme.css?v=20261225w8',
+  '/assets/css/kp-classic-theme.css?v=20261226r13',
   '/pet/shared/pet-mini-widget.css?v=20261224w12',
   '/pet/shared/pet-host.css?v=20261224w12',
   '/assets/css/kp-clean-white-skin.css?v=20261225w6',
@@ -175,7 +178,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=20261224w10',
   '/pet/shared/pet-host.js?v=20261224w10',
   '/pet/shared/pet-house-floating.css?v=20261225w7',
-  '/pet/shared/pet-house-floating.js?v=20261225w7'
+  '/pet/shared/pet-house-floating.js?v=20261226r13'
 ];
 
 const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
