@@ -45,7 +45,7 @@
     "consult":[
       "AI GUIDE",
       "AI Life Guide — ask deeper",
-      "Astrology, tarot, dreams and worries analysed by AI across 7 questions ($2.99) — keep the A4/PDF forever.",
+      "Astrology, tarot, dreams and worries analysed by AI across 7 questions ($2.20) — keep the A4/PDF forever.",
       "Open AI Life Guide →",
       "https://korenart.kr/play/fortune/en/consult/",
       false
@@ -80,7 +80,7 @@
     "consult":[
       "AI 相談",
       "AI 精密 人生相談 — もっと深く",
-      "四柱推命・タロット・夢・悩みをAIが7回の質問（¥390）で総合分析。A4/PDFで永久保存できます。",
+      "四柱推命・タロット・夢・悩みをAIが7回の質問（¥360）で総合分析。A4/PDFで永久保存できます。",
       "AI 精密 人生相談を見る →",
       "https://korenart.kr/play/fortune/ja/consult/",
       false
@@ -115,19 +115,13 @@
     "consult":[
       "AI 諮詢",
       "AI 精密人生諮詢 — 問得更深",
-      "由 AI 以 7 次提問（NT$89）綜合分析八字、塔羅、夢境與煩惱，並以 A4/PDF 永久保存。",
+      "由 AI 以 7 次提問（NT$80）綜合分析八字、塔羅、夢境與煩惱，並以 A4/PDF 永久保存。",
       "查看 AI 精密人生諮詢 →",
       "https://korenart.kr/play/fortune/zh/consult/",
       false
     ],
     "affiliate":[
-      "聯盟",
-      "Amazon 閱讀選品",
-      "在 Amazon 逛逛書籍與生活選品。作為 Amazon 聯盟夥伴，符合條件的購買我們可獲佣金。",
-      "查看聯盟推薦 →",
-      "https://www.amazon.com/s?k=books&tag=solobiztools-20",
-      true
-    ],
+      "聯盟行銷","Klook 旅遊體驗","透過連結預訂，我們可能獲得佣金。","探索旅遊行程 →","https://app.ac/LEwNPbS73",true],
     "mission":[
       "免費福利",
       "免費閱覽券",
@@ -150,7 +144,7 @@
     "consult":[
       "KI-BERATUNG",
       "KI-Lebensberatung — tiefer fragen",
-      "Astrologie, Tarot, Träume und Sorgen – von KI in 7 Fragen (2,99 €) analysiert, A4/PDF für immer als Datei.",
+      "Astrologie, Tarot, Träume und Sorgen – von KI in 7 Fragen (2,10 €) analysiert, A4/PDF für immer als Datei.",
       "KI-Lebensberatung ansehen →",
       "https://korenart.kr/play/fortune/de/consult/",
       false
@@ -185,7 +179,7 @@
     "consult":[
       "CONSEIL IA",
       "Conseil IA Vie & Avenir — aller plus loin",
-      "Astrologie, tarot, rêves et soucis analysés par IA en 7 questions (2,99 €) — A4/PDF conservé à vie.",
+      "Astrologie, tarot, rêves et soucis analysés par IA en 7 questions (2,10 €) — A4/PDF conservé à vie.",
       "Voir le Conseil IA →",
       "https://korenart.kr/play/fortune/fr/consult/",
       false
@@ -220,7 +214,7 @@
     "consult":[
       "GUÍA IA",
       "Guía IA de Vida — pregunta más a fondo",
-      "Astrología, tarot, sueños y preocupaciones analizados por IA en 7 preguntas (2,99 €) — A4/PDF para siempre.",
+      "Astrología, tarot, sueños y preocupaciones analizados por IA en 7 preguntas (2,10 €) — A4/PDF para siempre.",
       "Ver la Guía IA de Vida →",
       "https://korenart.kr/play/fortune/es/consult/",
       false
@@ -264,36 +258,27 @@
   function paid(){
     if (w.KPDisplay && w.KPDisplay.paid()) return true;
     var api=w.KorenartMember;
-    if(w.__kmReaderUnlocked&&w.__kmReaderAdSupported!==true)return true;
+    if(w.__kmReaderUnlocked&&w.__kmReaderAdSupported===false)return true;
     try{
       if(api&&api.isAdFree&&api.isAdFree())return true;
       var m=api&&api.getState&&api.getState().member;
       if(!m)m=JSON.parse(w.localStorage.getItem('korenart_member_v1')||'null');
       return !!(m&&(m.ad_free===true||(m.ad_free!==false&&Date.parse(m.ad_free_until)>Date.now())));
-    }catch(e){return true}
+    }catch(e){return false}
   }
-  var position=0;
-  var rotation=pages.map(function(page,i){
-    if (!i || i === pages.length-1 || i%2 === 0 || slots.has(i) || slots.has(i-1) || slots.has(i+1)) return null;
-    return kinds[position++%kinds.length];
-  });
-  function update(){
-    var i=pages.findIndex(function(p){return p.matches('.active,.cur,.on')});
-    var next=i>=0&&rotation[i]&&!pages[i].classList.contains('mz-off')&&!paid()?i:-1;
-    if(next===idx&&(!current||current.isConnected))return;
-    if(current)current.remove();current=null;idx=next;
-    if(next<0)return;
-    var kind=rotation[next], data=copy[kind];
-    if(!data)return;
-    var card=node('aside','--'+kind),body=node('div','__body'),link=node('a','__cta',data[3]);
-    card.dataset.w156Card=kind;card.dataset.w156AfterIdx=String(next);card.setAttribute('aria-label',data[0]);
-    card.append(node('span','__label',data[0]),body);
-    link.href=data[4];if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored nofollow'}
-    body.append(node('strong','__t',data[1]),node('p','__d',data[2]),link);
-    pages[next].after(card);current=card;
-  }
-  var observer=new MutationObserver(update);
-  pages.forEach(function(p){observer.observe(p,{attributes:true,attributeFilter:['class']})});
-  ['km:member','kp:tickets-changed','km:reader-unlocked'].forEach(function(type){d.addEventListener(type,update)});
-  w.addEventListener('storage',update);w.addEventListener('pageshow',update);update();
+  var coupang=['제휴','쿠팡 오늘의 특가','쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.','쿠팡에서 보기 →',"https://link.coupang.com/a/jKxwapcFpc",true];
+  w.KPReaderFallback=function(slot,i){
+    var fb=slot.querySelector('.mz-adfallback');
+    if(!fb || fb.hidden || paid() || fb.dataset.card || !pages[i])return;
+    var n=Number(pages[i].dataset.n)||i;
+    var data=n%12===8?copy.sub:n%12===0?copy.mission:n===1?copy.consult:n%4===2?copy.affiliate:lang==='ko'&&n%8===4?coupang:copy.consult;
+    var link=node('a','__cta',data[3]);
+    link.href=data[4];
+    if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored nofollow'}
+    fb.dataset.card='1';
+    fb.classList.add('kp-w156-card');
+    fb.style.cssText='width:100%!important;margin:0!important;padding:0!important;border:none!important';
+    fb.replaceChildren(node('span','__label',copy.ad+' · '+data[0]),node('strong','__t',data[1]),node('p','__d',data[2]),link);
+  };
+  d.querySelectorAll('[data-mz-mid-slot]:not([hidden])').forEach(function(slot){w.KPReaderFallback(slot,Number(slot.dataset.mzAfterIdx))});
 })(window,document);

@@ -7,7 +7,18 @@
   w.__kpV151MidAds = 1;
   var ads = new Map();
   var occupied = new Set();
+  // Keep one template per reader; mount only on a visible content page.
+  var template = slots[0].cloneNode(true);
   slots.forEach(function (slot) {
+    var page = pages[Number(slot.dataset.mzAfterIdx)];
+    if (!page || !eligible(page)) { slot.remove(); return; }
+    register(slot);
+  });
+  function eligible(page) {
+    var n = Number(page.dataset.n) || pages.indexOf(page);
+    return page.id !== 'cover' && (n === 1 || (n > 0 && n % 2 === 0));
+  }
+  function register(slot) {
     var ad = slot.querySelector('ins.adsbygoogle');
     if (ad) ad.remove();
     slot.hidden = true;
@@ -16,7 +27,7 @@
     occupied.add(i);
     if (slot.previousElementSibling !== pages[i]) pages[i].after(slot);
     ads.set(i, { slot:slot, ad:ad, fallback:slot.querySelector('.mz-adfallback') });
-  });
+  }
   function paid() {
     if (w.KPDisplay && w.KPDisplay.paid()) return true;
     if (w.__kmReaderUnlocked && w.__kmReaderAdSupported === false) return true;
@@ -25,7 +36,7 @@
       if (api && api.isAdFree && api.isAdFree()) return true;
       var m = JSON.parse(w.localStorage.getItem('korenart_member_v1') || 'null');
       return !!(m && (m.ad_free === true || (m.ad_free !== false && Date.parse(m.ad_free_until) > Date.now())));
-    } catch (e) { return true; }
+    } catch (e) { return false; }
   }
   function trial() {
     return d.documentElement.classList.contains('kp-adfree-trial') || !!(w.KPAdTrial && w.KPAdTrial.active());
@@ -33,10 +44,17 @@
   function update() {
     var off = paid();
     var current = pages.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.classList.contains('mz-off'); });
+    var page = pages[current];
+    if (!off && page && eligible(page) && !ads.has(current)) {
+      var next = template.cloneNode(true);
+      next.dataset.mzAfterIdx = String(current);
+      register(next);
+    }
     ads.forEach(function (item, i) {
       var slot = item.slot;
       slot.hidden = off || current !== i;
       if (off) {
+        item.ready = false;
         if (slot.__cancelAd) slot.__cancelAd();
         if (item.ad && item.ad.isConnected) item.ad.remove();
         return;
@@ -57,7 +75,10 @@
         if (label) label.hidden = !filled;
         slot.dataset.mzState = filled ? 'filled' : 'fallback';
       }
+      slot.style.setProperty('scroll-margin-bottom','100px');
+      slot.style.setProperty('margin-bottom','108px','important');
       show(false);
+      if (w.KPReaderFallback) w.KPReaderFallback(slot, i);
       if (trial() || !item.ad || !w.KPDisplay) return;
       w.KPDisplay.request(slot, item.ad, function () { return paid() || trial(); }, show);
     });

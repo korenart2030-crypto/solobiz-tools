@@ -21,7 +21,7 @@
         (w.KNAdFree&&w.KNAdFree.isAdFree())||
         (w.__kmReaderUnlocked===true&&w.__kmReaderAdSupported===false)||
         d.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content'));
-    }catch(e){return true;}
+    }catch(e){return false;}
   }
   function trial(){
     return !!(d.documentElement.classList.contains('kp-adfree-trial')||(w.KPAdTrial&&w.KPAdTrial.active()));
@@ -220,7 +220,7 @@
         if (owns(m) || owns(state && state.member)) return true;
       }
       return !!(m && (m.ad_free === true || (m.ad_free !== false && Date.parse(m.ad_free_until) > Date.now())));
-    } catch (e) { return !!(C && (C.page === 'read' || C.page === 'product')); }
+    } catch (e) { return false; }
   }
   function syncDisplay() {
     var paid = paidDisplay();
@@ -3982,6 +3982,7 @@
         return;
       }
       if (pages.length) {
+        if (window.__kpV151MidAds) return;
         var i = pages.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.matches('.mz-off,[hidden]'); });
         if (i < 0 || (!C.free && i >= GATE.limit)) return;
         var page = pages[i];
