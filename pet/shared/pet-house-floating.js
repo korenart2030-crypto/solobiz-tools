@@ -126,7 +126,11 @@
       return document.hidden || /^\/read\//.test(location.pathname) ||
         document.body.matches('.playing,.detail-open,.reading,.reader-open,.kp-modal-open') ||
         !!(el && (el.isContentEditable || el.matches('input:not([type=button]):not([type=submit]),textarea,select'))) ||
-        !!document.querySelector('dialog[open]:not(#kp-snacks),#kp-irreward,#kp-irguide,#gameview:not([hidden]).active,.roommodal-back,[aria-modal=true]:not([hidden],[aria-hidden=true],#kp-snacks)');
+        Array.prototype.some.call(document.querySelectorAll('dialog[open]:not(#kp-snacks),#kp-irreward,#kp-irguide,#gameview:not([hidden]).active,.roommodal-back,[aria-modal=true]:not(#kp-snacks)'),function (el) {
+          if (el.closest('[hidden],[aria-hidden="true"],dialog:not([open])')) return false;
+          var bounds = el.getBoundingClientRect();
+          return bounds.width > 0 && bounds.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+        });
     }
     function resolve(){
       if(night())return 'sleep';
@@ -146,7 +150,11 @@
         if(state==='sleep' && global.KorenPetSound)global.KorenPetSound.stop();
       }
       root.toggleAttribute('data-life-yield',avoid);
-      if(avoid||state==='sleep'){clearFX();if(document.getElementById('kpb-intro'))global.dispatchEvent(new Event('kplife:rest'));}
+      if (avoid || state === 'sleep') {
+        clearFX();
+        var activeIntro = document.getElementById('kpb-intro');
+        if (activeIntro && (avoid || !activeIntro.hasAttribute('data-kpb-visit'))) global.dispatchEvent(new Event('kplife:rest'));
+      }
       if(!fetchBtn)return;
       var remain=Math.max(0,Math.ceil((ballUntil-Date.now())/1000));
       var label=state==='sleep'?lifeText[15]+' · Zzz':lifeText[4]+(remain?' ('+remain+')':'');
@@ -256,7 +264,7 @@
       });
       visit();tick();
     }
-    return {clock:tick,remember:remember,mount:mount,tick:tick,canPlay:canPlay,pet:function(){return play(false);},drag:function(on){dragging=!!on;tick();},greeting:function(){return lifeText[greeting];},get state(){return resolve();}};
+    return {clock:tick,yielding:yieldNow,remember:remember,mount:mount,tick:tick,canPlay:canPlay,pet:function(){return play(false);},drag:function(on){dragging=!!on;tick();},greeting:function(){return lifeText[greeting];},get state(){return resolve();}};
   })();
   global.KPLife=life;
 
@@ -292,8 +300,6 @@
   var built = false;
   var stateCache = null;
   var rafPending = false;
-  var lastTop = -1;
-  var lastMode = '';
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -545,96 +551,25 @@
     if (global.requestAnimationFrame) global.requestAnimationFrame(go); else setTimeout(go, 60);
   }
 
-  /* #73300 — 상단 헤더·우상단 메뉴 버튼 실측 bottom + 8px 아래에 캡슐 배치.
-     세로 순서: 상단 메뉴 → 8px → [개집+원형게이지] → 6px → [0장].
-     페이지의 실제 헤더(#mpf·.topbar·.mz-progress·.pagetop·.kpa-header·header 등)와
-     캡슐 열 안에 들어오는 우측 버튼·열린 드롭다운(언어 메뉴·목차 등)의 bottom 을 모두 훑어
-     가장 아래 경계 + 8px 를 쓴다. 모두 화면 밖으로 스크롤되면 top:8px (scroll 모드). */
+  var dockWidth = 0, dockTop = 0;
   function layout() {
     try {
       if (!root) return;
-      var vw = global.innerWidth || document.documentElement.clientWidth || 390;
-      var vh = global.innerHeight || document.documentElement.clientHeight || 844;
-      var colL = vw - 10 - 54;      /* 캡슐 열: right:10 · 폭 40(개집)~42(0장) */
-      var colR = vw - 10;
-      var best = 0;
-      function isStickyOrFixed(el) {
-        var n = el;
-        for (var t = 0; t < 5 && n && n !== document.body && n !== document.documentElement; t++) {
-          try { var pp = global.getComputedStyle(n).position; if (pp === 'sticky' || pp === 'fixed' || pp === '-webkit-sticky') return true; } catch (e3) {}
-          n = n.parentElement;
-        }
-        return false;
+      var width = document.documentElement.clientWidth || global.innerWidth;
+      if (!dockTop || dockWidth !== width) {
+        var head = document.querySelector('#mpf,.reader-hd,.topbar,.kpa-header,.kpa-hdr,.sh-top,.cm-top,.site-header');
+        var height = head ? head.offsetHeight : 0;
+        dockWidth = width;
+        dockTop = Math.round(Math.min(170, Math.max(8, (height || 108) + 8)));
+        root.style.setProperty('--kphf-top', dockTop + 'px');
+        root.setAttribute('data-kphf-mode', 'top');
       }
-      function consider(el) {
-        if (!el || el === root || (root.contains && root.contains(el))) return;
-        var r = el.getBoundingClientRect();
-        if (!r || r.width < 1 || r.height < 1) return;
-        if (r.bottom <= 0 || r.top > vh * 0.6) return;
-        if (r.height > 220 || r.height > vh * 0.6) return;   /* 큰 히어로 배너는 헤더가 아니다 */
-        if (r.right < colL + 2 || r.left > colR - 2) return;   /* 캡슐 열과 가로로 겹치지 않으면 무관 */
-        try { if (typeof el.checkVisibility === 'function' && !el.checkVisibility()) return; } catch (e0v) {}   /* 닫힌 <details> 내부 등 비가시 요소 제외 */
-        var cs; try { cs = global.getComputedStyle(el); } catch (e1) { return; }
-        if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none' || parseFloat(cs.opacity || '1') === 0) return;
-        if (r.bottom > best) best = r.bottom;
-      }
-      /* ① 상단 헤더·고정 바 */
-      var HSEL = ['#mpf', '.topbar', '.reader-hd', '.reader-hd__bar', '.kpa-header', '.kpa-hdr', '.km-nav', '.km-banner',
-                  '.mz-progress', '.pagetop', '.cm-top', '.sh-top', '.sh-hd', '.sitehead', '.site-header', '.top-nav', '.topnav', '.crumbs', '.breadcrumb', '.pd-crumbs', '.pd__crumbs',
-                  'header:not(.hero)'];
-      for (var i = 0; i < HSEL.length; i++) {
-        var ns = document.querySelectorAll(HSEL[i]);
-        for (var j = 0; j < ns.length; j++) consider(ns[j]);
-      }
-      /* ② 상단 200px 안에서 캡슐 열에 걸리는 우측 메뉴·버튼 */
-      var bs = document.querySelectorAll('#mpf button, #mpf a, .topbar button, .topbar a, .reader-hd button, .reader-hd a, .kpa-header button, .kpa-header a, .mz-progress button, .mz-progress a, .pagetop button, .pagetop a, .cm-top button, .cm-top a, .sh-top button, .sh-top a, #menu, .tbtn, [data-mpf="lang-more"], [data-mpf="langm-btn"], #maintabs .mtabs__toggle, .hubcats__toggle, .cm-lang summary');
-      for (var k = 0; k < bs.length; k++) {
-        var rr = bs[k].getBoundingClientRect();
-        if (rr && rr.bottom > 0 && rr.top < 200) consider(bs[k]);
-      }
-      /* ②-b 우상단 고정·스티키 메뉴 버튼 — 캡슐 열 상단 0~200px 지점에 실제로 걸리는 클릭 요소
-             (예: store/ko 분류 토글 .mtabs__toggle · 독자 상단 버튼 등) */
-      try {
-        if (document.elementsFromPoint) {
-          for (var yy = 2; yy <= 200; yy += 12) {
-            var stack = document.elementsFromPoint(colR - 16, yy) || [];
-            for (var q = 0; q < stack.length; q++) {
-              var se = stack[q];
-              if (!se || se === root || (root.contains && root.contains(se))) continue;
-              if (se.matches && se.matches('button, a, [role="button"], summary, select, details, label')) {
-                if (isStickyOrFixed(se)) consider(se);
-              } else if (se.matches && se.matches('header, .topbar, .mz-progress, .pagetop, .kpa-header, #mpf, .cm-top, .reader-hd, .km-nav, .sitehead, .topnav, #maintabs')) {
-                consider(se);
-              }
-            }
-          }
-        }
-      } catch (e2) {}
-      /* ③ 열려 있는 드롭다운·메뉴 패널 (언어 메뉴·목차 등) — 열리면 그 아래로 내려간다 */
-      var ms = document.querySelectorAll('.mpf-lang__menu:not([hidden]), #mpf-lang-menu:not([hidden]), .mpf-langm__menu:not([hidden]), #mpf-langm-menu:not([hidden]), #toc.open, .toc.open, [role="menu"]:not([hidden]), .dropdown.open, .is-open[role="menu"]');
-      for (var m = 0; m < ms.length; m++) consider(ms[m]);
-
-      var top = Math.round(best > 8 ? best + 8 : 8);
-      if (vw <= 1024 && document.body.classList.contains('c-page')) {
-        var hero = document.querySelector('#consultApp .c-hero');
-        if (hero) {
-          var anchor = Math.round(hero.getBoundingClientRect().top + global.scrollY + 4) + 'px';
-          if (root.style.getPropertyValue('--kphf-consult-top') !== anchor) root.style.setProperty('--kphf-consult-top', anchor);
-        }
-      }
-      var mode = best > 8 ? 'top' : 'scroll';
-      if (mode !== lastMode) { root.setAttribute('data-kphf-mode', mode); lastMode = mode; }
-      if (top !== lastTop) {
-        root.style.setProperty('--kphf-top', top + 'px');
-        lastTop = top;
-      }
+      var top = dockTop;
       if (open && elPanel && !elPanel.hidden) positionPanel(top);
       var modalOn = kpModalOpen();
-      var avoidOn = !modalOn && kpSpotAtCapsule(top);
       try {
-        var mv = modalOn ? '1' : '0', av = avoidOn ? '1' : '0';
+        var mv = modalOn ? '1' : '0';
         if (root.getAttribute('data-kphf-modal') !== mv) root.setAttribute('data-kphf-modal', mv);
-        if (root.getAttribute('data-kphf-avoid') !== av) root.setAttribute('data-kphf-avoid', av);
         if (modalOn && open) setOpen(false);
       } catch (eM) {}
     } catch (e) {}
@@ -650,25 +585,6 @@
     } catch (e) {}
     return false;
   }
-  function kpSpotAtCapsule(top) {
-    try {
-      var vw = global.innerWidth || document.documentElement.clientWidth || 390;
-      var colL = vw - 76, colR = vw - 4;
-      var ns = document.querySelectorAll('.kp-spot, .kp-spot__disc, [data-kp-book-mid], .mz-freead, ins.adsbygoogle');
-      if (vw <= 1024 && document.body.classList.contains('c-page') && document.querySelector('.c-hero')) {
-        top = root.getBoundingClientRect().top;
-      }
-      for (var i = 0; i < ns.length; i++) {
-        var r = ns[i].getBoundingClientRect();
-        if (r.width < 1 || r.height < 1) continue;
-        if (r.bottom < top - 2 || r.top > top + 106) continue;
-        if (r.right < colL || r.left > colR) continue;
-        return true;
-      }
-    } catch (e) {}
-    return false;
-  }
-
   function positionPanel(top) {
     try {
       var h = 102;
@@ -897,18 +813,18 @@
   function boot() {
     if (built) return;
     build();
-    // The community pages have a house but no shared navigation loader.
-    if (/^\/community\//.test(location.pathname) && !global.korenPetBubble && !document.getElementById('kpb-js')) {
+    // These pages do not use the shared navigation loader.
+    if (/^\/(community|pet)\//.test(location.pathname) && !global.korenPetBubble && !document.getElementById('kpb-js')) {
       if (!document.getElementById('kpb-css')) {
         var css = document.createElement('link');
         css.id = 'kpb-css';
         css.rel = 'stylesheet';
-        css.href = '/pet/shared/pet-event-bubble.css?v=20261226r8';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20261226r10';
         document.head.appendChild(css);
       }
       var js = document.createElement('script');
       js.id = 'kpb-js';
-      js.src = '/pet/shared/pet-event-bubble.js?v=20261226r8';
+      js.src = '/pet/shared/pet-event-bubble.js?v=20261226r10';
       document.head.appendChild(js);
     }
     /* pet-core 가 이미 window.korenPet 을 만들었으므로 그 객체에 getHouseAnchorRect 를 얹는다 */
@@ -1087,13 +1003,16 @@
   }
   function obstacles(root,v) {
     var area=[];
+    if (d.querySelector('.mz-top,#kn-top,#toTop,#kn-btt')) {
+      area.push({l:v.r-66,r:v.r+9,t:v.b-72,b:v.b+9});
+    }
     d.querySelectorAll(blocked).forEach(function(n){
-      if(root.contains(n))return;
+      if(root.contains(n)||n.closest('#kpb-intro,#kpb-layer'))return;
       var r=n.getBoundingClientRect();
       if(!r.width||!r.height||r.bottom<0||r.top>v.b+24||r.left>v.r+24||r.right<0)return;
       var style=w.getComputedStyle(n);
       if(style.visibility==='hidden'||style.display==='none'||style.opacity==='0'&&style.pointerEvents==='none')return;
-      var gap=n.matches(adverts)?24:6;
+      var gap=n.matches(adverts)?24:5;
       area.push({l:r.left-gap,r:r.right+gap,t:r.top-gap,b:r.bottom+gap});
     });
     return area;
@@ -1102,48 +1021,50 @@
     return !area.some(function(o){return x+r.width>o.l&&x<o.r&&y+r.height>o.t&&y<o.b;});
   }
   function reset(root) {
-    if(observer)observer.disconnect();
-    clearTimeout(checkTimer);checkTimer=0;dock=null;
     if(!root)return;
     delete root.dataset.lfDock;delete root.dataset.lfHide;
     ['x','y','px','pw','pt','pb','ph','origin'].forEach(function(k){root.style.removeProperty('--lf-'+k);});
   }
   function inspect() {
     checkTimer=0;
-    if(active)return;
-    var root=dock||d.getElementById('kphFloat');
+    if(active||d.hidden)return;
+    var root=d.getElementById('kphFloat');
     if(!root)return;
-    var sleeping=root.dataset.life==='sleep'&&!root.hasAttribute('data-life-yield')&&!d.hidden;
-    if(!root.isConnected||(!sleeping&&!allowed())){if(dock)reset(root);return;}
+    if(root!==dock)watch(root);
     var cap=root.querySelector('.kphf-cap');
     if(!cap)return;
-    var v=frame(root),r=cap.getBoundingClientRect();
-    if(root.dataset.open==='1'){if(root.dataset.lfDock&&r.width)panel(root,v,r);return;}
+    var v=frame(root),r=cap.getBoundingClientRect(),side=root.dataset.lfDock;
     if(!r.width||!r.height)return;
-    if(w.scrollY<=1&&!dock)return;
-    var area=obstacles(root,v);
-    if(r.left>=v.l-1&&r.right<=v.r+1&&r.top>=v.t-1&&r.bottom<=v.b+1&&safe(r.left,r.top,r,area)){
-      if(root.hasAttribute('data-lf-hide'))reset(root);
-      return;
+    if(side==='left'||side==='right'){
+      var x=side==='left'?v.l:v.r-r.width;
+      var y=clamp(r.top,v.t,v.b-r.height);
+      if(Math.abs(x-r.left)>1||Math.abs(y-r.top)>1){
+        place(root,x,y,side);
+        r=cap.getBoundingClientRect();
+      }
+      panel(root,v,r);
     }
-    reset(root);
-    if(w.scrollY>1)land(root,true,area);
+    if(root.dataset.open==='1')return;
+    if(root.hasAttribute('data-life-yield'))return;
+    var outside=r.left<v.l-1||r.right>v.r+1||r.top<v.t-1||r.bottom>v.b+1;
+    root.toggleAttribute('data-lf-hide',outside||!safe(r.left,r.top,r,obstacles(root,v)));
   }
   function queueCheck(){
-    if(!checkTimer&&(dock||w.scrollY>1))checkTimer=setTimeout(inspect,48);
+    if(!checkTimer&&!d.hidden)checkTimer=w.requestAnimationFrame(inspect);
   }
   function watch(root) {
+    if(dock===root)return;
     dock=root;
     if(!w.MutationObserver)return;
     if(!observer)observer=new MutationObserver(function(list){
       if(dock&&list.some(function(m){return !dock.contains(m.target)||m.target===dock;}))queueCheck();
     });
-    observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-expanded','open','data-open','data-kphf-modal','data-kphf-avoid','data-life','class']});
+    observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-expanded','open','data-open','data-kphf-modal','data-life','data-life-yield','class']});
   }
-  function land(root,auto,measured) {
+  function land(root) {
     var r=root.querySelector('.kphf-cap').getBoundingClientRect(),v=frame(root);
     if(!r.width||!r.height||v.r-v.l<r.width||v.b-v.t<r.height){reset(root);return;}
-    var area=measured||obstacles(root,v), best=null;
+    var area=obstacles(root,v), best=null;
     [v.l,v.r-r.width].forEach(function(left,i){
       var x=Math.round(left);
       [v.t,v.b-r.height].forEach(function(top,j){
@@ -1151,7 +1072,7 @@
         for(var dist=0;dist<=range;dist+=6){
           var y=Math.round(top+dir*dist);
           if(!safe(x,y,r,area))continue;
-          var rank=Math.hypot(x-r.left,y-r.top)+dist*.32;
+          var rank=Math.hypot(x-r.left,y-r.top)+dist*.32+(i===(r.left+r.width/2>(v.l+v.r)/2?1:0)?0:v.b);
           if(!best||rank<best.rank)best={x:x,y:y,rank:rank,side:i?'right':'left'};
           break;
         }
@@ -1159,12 +1080,12 @@
     });
     if(!best){
       reset(root);
-      if(w.scrollY>1){root.dataset.lfHide='1';watch(root);}
+      queueCheck();
       return;
     }
     place(root,best.x,best.y,best.side);
     panel(root,v,root.querySelector('.kphf-cap').getBoundingClientRect());
-    watch(root);if(!auto)queueCheck();
+    watch(root);queueCheck();
   }
   function point(e){return {x:e.clientX,y:e.clientY};}
   function trace(p){return {start:p,edge:p,axis:'',sign:0,turns:0,time:Date.now()};}
@@ -1185,7 +1106,9 @@
     if(!a||a!==active)return;
     active=null;clearTimeout(a.hold);
     if(a.dragging){
-      if(cancel||!allowed())reset(a.root);else land(a.root);
+      if(cancel||!allowed()){
+        if(a.origin)place(a.root,a.box.left,a.box.top,a.origin);else reset(a.root);
+      }else land(a.root);
       w.KPLife.drag(false);
     }
     if(a.moved||a.stroked||cancel)suppress(a);
@@ -1243,23 +1166,25 @@
   ['dragstart','contextmenu'].forEach(function(name){
     d.addEventListener(name,function(e){if(active&&active.el.contains(e.target))e.preventDefault();},true);
   });
-  function cancel(){hover=null;complete(active,true);if(dock)reset(dock);}
+  function cancel(){hover=null;complete(active,true);queueCheck();}
   w.addEventListener('blur',function(){complete(active,true);});
   w.addEventListener('pagehide',cancel);
   d.addEventListener('visibilitychange',function(){if(d.hidden)cancel();});
   w.addEventListener('resize',cancel,{passive:true});
-  var settled=0;
   function onScroll(e){
     if(e&&e.target!==d&&e.target!==w&&e.target.closest&&e.target.closest('#kphFloat'))return;
-    if(w.scrollY<=1&&dock&&!active&&dock.dataset.open!=='1'){reset(dock);return;}
     queueCheck();
-    clearTimeout(settled);
-    if(w.scrollY>1)settled=setTimeout(inspect,235);
   }
+  w.addEventListener('kplife:tick',queueCheck);
+  w.addEventListener('pageshow',queueCheck);
+  d.addEventListener('visibilitychange',queueCheck);
+  d.addEventListener('DOMContentLoaded',queueCheck,{once:true});
+  queueCheck();
   w.addEventListener('scroll',onScroll,{capture:true,passive:true});
   w.addEventListener('load',queueCheck);
   w.addEventListener('resize',queueCheck,{passive:true});
   d.addEventListener('click',queueCheck,true);
+  d.addEventListener('transitionend',queueCheck,true);
   if(w.visualViewport){
     w.visualViewport.addEventListener('resize',cancel,{passive:true});
     w.visualViewport.addEventListener('scroll',queueCheck,{passive:true});
