@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="en" href="https://korenart.kr/store/free/fee-calculator/en/">
 <link rel="alternate" hreflang="ja" href="https://korenart.kr/store/free/fee-calculator/jp/">
 <link rel="alternate" hreflang="zh-Hans" href="https://korenart.kr/store/free/fee-calculator/cn/">
+<link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/free/fee-calculator/tw/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="생활 절약·할인·세금·대출 이자 통합 계산기 — KORENART PRESS">
 <meta property="og:description" content="정가·할인율·적립금 실구매가, 연이율 원리금균등 대출 이자, 목표액·월 적립 복리, 간단 세후·수수료, 그리고 셀러·창작자용 판매처 수수료까지 한 페이지에서 계산하는 무료 오프라인 도구. 설치 없이 휴대폰과 PC에서 열립니다.">
@@ -37,6 +38,8 @@ a{color:var(--green);text-decoration:none;border-bottom:1px solid rgba(18,87,74,
 .badge{display:inline-block;background:var(--soft);color:var(--green);font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px}
 h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.02em;margin:14px 0 12px}
 .lede{color:var(--ink2);max-width:72ch;margin:0 0 16px;font-size:15.5px}
+/* P1-1 (2026-12-26): kp-classic-theme.css 가 html body > header.hero 배경을 #10368B !important 로 바꾸면서 .lede·.toolbar label 의 var(--ink2) #33372C 가 그대로 남아 대비 1.12:1 → #EAF0FF (9.57:1, WCAG AA) */
+header.hero .lede,header.hero .toolbar label{color:#EAF0FF !important}
 .chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 18px;padding:0}
 .chips li{border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink2);font-weight:600}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}

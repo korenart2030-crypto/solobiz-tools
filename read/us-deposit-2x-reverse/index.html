@@ -133,7 +133,27 @@ footer .disc{display:block;max-width:680px;margin:8px auto 0;color:#5b6b80;font-
 <link rel="manifest" href="/manifest.en.json?v=20261223d1">
 <link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=20261225w6">
   <link rel="stylesheet" href="/assets/css/kp-clean-white-skin.css?v=20261225w6" data-kp-white-skin="1">
-<!--W15SPOT:BEGIN--><link rel="stylesheet" href="https://korenart.kr/assets/wave15/css/kp-sub-spotlight.css?v=20261225w6"><!--W15SPOT:END--></head>
+<!--W15SPOT:BEGIN--><link rel="stylesheet" href="https://korenart.kr/assets/wave15/css/kp-sub-spotlight.css?v=20261225w6"><!--W15SPOT:END--><!-- P2-13 (2026-12-26): 웹툰 3종 — 첫 화면에 1화 코마가 보이도록 상단 92px 공백 제거 + 무료게임·보관함·공유·운세카드를 스토리 뒤로 보내는 CSS 전용 조정안 (≤640px) -->
+<style id="p2-13-webtoon-first-panel">
+@media (max-width:640px){
+  body{display:flex;flex-direction:column}
+  body>*{order:50}
+  body>header.top{order:0}
+  body>.mz-progress{order:1}
+  body>main{order:2;display:flex;flex-direction:column}
+  body>.kn-play-wrap{order:3;margin-top:20px!important}
+  body>.vs-wrap{order:4}
+  body>footer{order:5}
+  body>main>*{order:50}
+  body>main>#scroll{order:1;display:flex;flex-direction:column}
+  body>main>.mz-share{order:2}
+  body>main>.mz-pickle-slot>*{order:60}
+  body>main>#scroll>.fc-wrap{order:999}
+  body>main>#scroll>#ep1{padding-top:14px;padding-bottom:12px}
+  body>main>#scroll .ephead h2{color:#F8FAFC!important}
+}
+</style>
+</head>
 <body>
 <header class="top">
   <div class="topin">
