@@ -412,22 +412,131 @@
   function closeWelcome() { els.welcomeModal.hidden = true; welcomeOpen = false; }
 
   /* ------------- notify ------------- */
+  /* Device preference is separate from the browser's site-wide permission. */
+  var reminderKey = 'korenpet_dinner_opt_v1', sentKey = 'korenpet_dinner_day_v1';
+  var asking = false, delivery = false, reminderError = '', nextAttempt = 0;
+  var reminders = {
+    ko:['저녁 알림 안 보내기','저녁 알림을 켰어요.','저녁 알림을 껐어요.','반려친구 방이 열려 있을 때만 현지 시각 저녁 7시부터 9시 전까지, 아직 밥을 주지 않았다면 하루 한 번 알려 드려요.','이 기기에서만 적용돼요. 방을 닫으면 알림이 오지 않아요.','저녁 먹을 시간이에요. 밥을 주세요!','알림 설정을 저장하지 못했어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.','알림을 표시하지 못했어요. 기기의 알림 설정을 확인해 주세요.'],
+    en:['Turn off evening reminders','Evening reminders are on.','Evening reminders are off.','While the pet room is open, you’ll get one reminder between 7 and 9 pm local time if your pet still needs dinner.','This setting is for this device only. Closing the room stops reminders.','It’s dinner time! Can you feed me?','Couldn’t save your preference. Check your browser’s site data settings.','Couldn’t show the reminder. Check your device’s notification settings.'],
+    ja:['夕食の通知をオフにする','夕食の通知をオンにしました。','夕食の通知をオフにしました。','ペットの部屋を開いている間、まだごはんをあげていない場合は、現地時間の19時から21時前までに1日1回お知らせします。','設定はこの端末にのみ適用されます。部屋を閉じると通知は届きません。','ごはんの時間だよ！ごはんをくれる？','設定を保存できませんでした。ブラウザのサイトデータの設定をご確認ください。','通知を表示できませんでした。端末の通知設定をご確認ください。'],
+    zh:['關閉晚餐提醒','已開啟晚餐提醒。','已關閉晚餐提醒。','開著寵物房間時，如果還沒餵晚餐，會在當地時間晚上 7 點到 9 點前提醒你，每天一次。','設定只適用於這部裝置。關閉房間後就不會收到提醒。','晚餐時間到囉！可以餵我吃飯嗎？','無法儲存設定，請檢查瀏覽器的網站資料設定。','無法顯示提醒，請檢查裝置的通知設定。'],
+    de:['Abenderinnerung ausschalten','Die Abenderinnerung ist an.','Die Abenderinnerung ist aus.','Solange das Haustierzimmer geöffnet ist, erinnern wir dich zwischen 19 und 21 Uhr Ortszeit einmal täglich, falls dein Tier noch kein Futter bekommen hat.','Gilt nur für dieses Gerät. Wenn du das Zimmer schließt, erhältst du keine Erinnerung.','Zeit fürs Abendessen! Fütterst du mich?','Einstellung nicht gespeichert. Prüfe die Website-Daten im Browser.','Die Erinnerung konnte nicht angezeigt werden. Prüfe die Benachrichtigungseinstellungen deines Geräts.'],
+    fr:['Désactiver le rappel du soir','Le rappel du soir est activé.','Le rappel du soir est désactivé.','Si la pièce de votre animal est ouverte et que vous ne lui avez pas encore donné à manger, vous recevrez un seul rappel entre 19 h et 21 h, heure locale.','Ce réglage vaut uniquement pour cet appareil. Fermer la pièce interrompt les rappels.','C’est l’heure du dîner ! Tu me donnes à manger ?','Réglage non enregistré. Vérifiez les paramètres des données de site du navigateur.','Impossible d’afficher le rappel. Vérifiez les réglages de notification de votre appareil.'],
+    es:['Desactivar el aviso de la cena','El aviso de la cena está activado.','El aviso de la cena está desactivado.','Si la habitación de tu mascota está abierta y aún no le has dado de cenar, recibirás un solo aviso entre las 19:00 y las 21:00, hora local.','Solo se aplica a este dispositivo. Al cerrar la habitación, dejarás de recibir avisos.','¡Es hora de cenar! ¿Me das de comer?','No se ha guardado el ajuste. Revisa los datos de sitios en tu navegador.','No se ha podido mostrar el aviso. Revisa los ajustes de notificaciones de tu dispositivo.']
+  };
+  var msg = reminders[LANG] || reminders.en;
+  function permission() {
+    return window.Notification && typeof Notification.requestPermission === 'function' ? Notification.permission : 'unsupported';
+  }
+  function reminderOn() {
+    if (permission() !== 'granted') return false;
+    try {
+      var value = localStorage.getItem(reminderKey);
+      if (value !== null) return value === 'on';
+      var old = core.load();
+      return !!(old && old.notifyAsked === true);
+    } catch (_) { return false; }
+  }
   function updateNotifyStatus() {
-    var el = els.notifyStatus; if (!el) return;
-    var st = 'default';
-    if (!('Notification' in window)) st = 'unsupported';
-    else st = Notification.permission; // granted | denied | default
-    el.dataset.state = st;
-    el.textContent = st === 'granted' ? t('notify.statusGranted') : st === 'denied' ? t('notify.statusDenied') : st === 'unsupported' ? t('notify.statusUnsupported') : t('notify.statusDefault');
+    var el = els.notifyStatus, btn = els.btnNotify;
+    if (!el || !btn) return;
+    var st = permission(), on = reminderOn();
+    var label = on ? msg[0] : t('notify.btn');
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.disabled = asking || st === 'unsupported' || st === 'denied';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-busy', String(asking));
+    el.dataset.state = on ? 'on' : st === 'granted' ? 'off' : st;
+    var status = st === 'denied' ? t('notify.statusDenied') : st === 'unsupported' ? t('notify.statusUnsupported') :
+      reminderError || (on ? msg[1] : st === 'default' ? t('notify.statusDefault') : msg[2]);
+    if (el.textContent !== status) el.textContent = status;
+  }
+  function setReminder(active) {
+    try {
+      localStorage.setItem(reminderKey, active ? 'on' : 'off');
+      reminderError = ''; nextAttempt = 0;
+    } catch (_) { reminderError = msg[6]; }
+    updateNotifyStatus();
+    if (active && !reminderError) checkDinner();
   }
   function onNotifyAsk() {
-    var s = core.load();
-    if (!('Notification' in window)) { updateNotifyStatus(); return; }
+    if (asking) return;
+    var st = permission();
+    if (st === 'granted') { setReminder(!reminderOn()); return; }
+    if (st !== 'default') { updateNotifyStatus(); return; }
+    asking = true; reminderError = ''; updateNotifyStatus();
+    var done = false;
+    function finish(result) {
+      if (done) return;
+      done = true; asking = false;
+      if (result === 'granted' && permission() === 'granted') setReminder(true);
+      else updateNotifyStatus();
+    }
     try {
-      if (s) { s.notifyAsked = true; core.save(s); }
-      var p = Notification.requestPermission(function () { updateNotifyStatus(); });
-      if (p && p.then) p.then(function () { updateNotifyStatus(); });
-    } catch (e) { updateNotifyStatus(); }
+      var p = Notification.requestPermission(finish);
+      if (p && p.then) p.then(finish, function () { finish('default'); });
+    } catch (_) { finish('default'); }
+  }
+  function dinnerDue(day) {
+    var now = new Date();
+    if (!core.inPushWindow(now) || day !== core.todayKey(now) || !reminderOn()) return false;
+    var s = core.load();
+    return !!(s && s.kind && core.isHungry(s, now) && localStorage.getItem(sentKey) !== day);
+  }
+  async function deliverDinner() {
+    var now = new Date(), day = core.todayKey(now);
+    if (!dinnerDue(day)) return;
+    var reg = null;
+    if ('serviceWorker' in navigator) {
+      try {
+        reg = await navigator.serviceWorker.getRegistration();
+        if (!reg && dinnerDue(day)) {
+          reg = await navigator.serviceWorker.register('/sw.js', {scope:'/', updateViaCache:'none'});
+          if (!reg.active) return;
+        }
+      } catch (_) { reg = null; }
+    }
+    if (!dinnerDue(day)) return;
+    var options = { body:msg[5], tag:'korenpet-dinner-' + day, renotify:false, silent:true, lang:LANG };
+    var title = t('notify.h2');
+    localStorage.setItem(sentKey, day);
+    try {
+      if (reg && reg.active && reg.showNotification) await reg.showNotification(title, options);
+      else new Notification(title, options);
+      reminderError = '';
+    } catch (err) {
+      if (localStorage.getItem(sentKey) === day) localStorage.removeItem(sentKey);
+      throw err;
+    }
+  }
+  function checkDinner() {
+    if (delivery || !core.inPushWindow(new Date()) || Date.now() < nextAttempt || !reminderOn()) return;
+    delivery = true; nextAttempt = Date.now() + 60000;
+    var task = navigator.locks && navigator.locks.request ?
+      navigator.locks.request('korenpet-dinner', deliverDinner) : deliverDinner();
+    task.catch(function () { if (reminderOn()) reminderError = msg[7]; }).finally(function () {
+      delivery = false; updateNotifyStatus();
+    });
+  }
+  function initReminder() {
+    var card = document.getElementById('notifyCard');
+    if (!card) return;
+    els.btnNotify.setAttribute('aria-describedby','notifyStatus');
+    els.notifyStatus.setAttribute('role','status');
+    els.notifyStatus.setAttribute('aria-live','polite');
+    [['notify.desc',3],['notify.protoNote',4]].forEach(function (pair) {
+      var node = card.querySelector('[data-i18n="' + pair[0] + '"]');
+      if (node) node.textContent = msg[pair[1]];
+    });
+    var android = card.querySelector('[data-i18n="notify.androidPcBody"]');
+    if (android && android.parentElement) android.parentElement.hidden = true;
+    function refresh() { updateNotifyStatus(); checkDinner(); }
+    window.addEventListener('storage', function (e) {
+      if (e.key === reminderKey || e.key === null) { reminderError = ''; nextAttempt = 0; refresh(); }
+    });
+    window.addEventListener('pageshow',refresh);
+    document.addEventListener('visibilitychange',function () { if (!document.hidden) refresh(); });
+    refresh();
   }
 
   /* ------------- email settings ------------- */
@@ -687,6 +796,7 @@
       }
     }
     boot();
+    initReminder();
 
     /* 1s tick */
     setInterval(function () {
@@ -694,6 +804,8 @@
       if (!els.welcomeModal.hidden) { /* keep behind modal */ }
       renderRoom();
     }, 1000);
+
+    setInterval(checkDinner, 30000);
 
     /* active time: +5s every 5s while visible */
     setInterval(function () {

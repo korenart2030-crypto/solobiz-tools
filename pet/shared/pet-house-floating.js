@@ -32,6 +32,39 @@
   }
   var LANG = detectLang();
 
+  // Tapping the greeting must never activate a link or button behind it.
+  document.addEventListener('click', function (event) {
+    var intro = document.getElementById('kpb-intro');
+    if (!intro || !intro.contains(event.target) || !event.target.closest ||
+        !event.target.closest('.kpb-intro__petwrap,.kpb-intro__bubble')) return;
+    var close = intro.querySelector('.kpb-intro__x');
+    if (!close) return;
+    event.preventDefault();
+    event.stopPropagation();
+    close.click();
+  }, true);
+
+  // Community pages do not load the store or game header.
+  if (/^\/community\/(ko|en|zh|ja|de|es|fr)\/(?:index\.html)?$/.test(location.pathname)) {
+    function loadGreeting() {
+      if (global.korenPetBubble || document.querySelector('#kpb-js,script[src*="/pet-event-bubble.js"]')) return;
+      var sheet = document.createElement('link');
+      sheet.rel = 'stylesheet'; sheet.id = 'kpb-css';
+      sheet.href = '/pet/shared/pet-event-bubble.css?v=20261225p1';
+      sheet.onload = function () {
+        if (global.korenPetBubble || document.getElementById('kpb-js')) return;
+        var intro = document.createElement('script');
+        intro.id = 'kpb-js';
+        intro.src = '/pet/shared/pet-event-bubble.js?v=20261225w6';
+        document.head.appendChild(intro);
+      };
+      document.head.appendChild(sheet);
+    }
+    if (document.readyState === 'complete') loadGreeting();
+    else global.addEventListener('load', loadGreeting, {once:true});
+  }
+
+
   /* 폴백 문구(7개국). 가능한 한 KP_I18N 의 기존 키(stage.*, wd.gauge.*, pet.feedBtn, host.adoptGo, host.close…)를 먼저 쓴다. */
   var FB = {
     ko: { health: '건강', happy: '행복', stamp: '스탬프', room: '반려친구 방', feed: '밥 주기', fed: '오늘 밥 주기 완료', week: '최근 7일', guestTitle: '아직 반려친구가 없어요', guestMsg: '데려가서 함께 키워 주세요!', visit: '데려오기 →', open: '반려친구 상태 보기', close: '닫기', noPet: '반려친구', cal: '칼로리' },
