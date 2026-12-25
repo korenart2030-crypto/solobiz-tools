@@ -358,6 +358,10 @@
       function onFoundation(s) {
         if (over) return;
         clearHint();
+        if (sel && sel.k === 'found') {
+          var same = sel.s === s;
+          sel = null; setStatus(same ? '' : L('hintInvalid')); paint(); return;
+        }
         if (sel) {
           var src = sel.k === 'waste' ? st.waste[st.waste.length - 1] : st.tab[sel.i][st.tab[sel.i].length - 1];
           if (sel.k === 'tab' && sel.idx !== st.tab[sel.i].length - 1) { sel = null; paint(); return; }
@@ -404,7 +408,7 @@
             var t = p[p.length - 1];
             if (canToFoundation(st, t) && moveToFoundation(st, { k: 'tab', i: pileIdx })) { sel = null; setStatus(Lf('movedFoundation', { card: cardName(t) })); if (!checkEnd()) paint(); return; }
           }
-          if (validRunFrom(st, pileIdx, cardIdx)) { sel = { k: 'tab', i: pileIdx, idx: cardIdx }; paint(); }
+          if (sel.idx !== cardIdx && validRunFrom(st, pileIdx, cardIdx)) { sel = { k: 'tab', i: pileIdx, idx: cardIdx }; paint(); }
           else { sel = null; paint(); }
           return;
         }
@@ -549,7 +553,7 @@
           if (hint && hint.type === 'foundation' && hint.to.s === s) f.setAttribute('data-hint', '1');
           if (!st.found[s].length) f.classList.add('is-empty');
           if (sel && sel.k === 'found' && sel.s === s) f.classList.add('is-srcpile');
-          if (st.found[s].length) { var fc = st.found[s][st.found[s].length - 1]; f.appendChild(cardEl(fc, { 'data-sol-found-card': '1' }, 'span')); if (sel && sel.k === 'found' && sel.s === s) f.firstChild.classList && f.firstChild.classList.add('is-sel'); }
+          if (st.found[s].length) { var fc = st.found[s][st.found[s].length - 1]; f.appendChild(cardEl(fc, { 'data-sol-found-card': '1' }, 'span')); if (sel && sel.k === 'found' && sel.s === s) { f.classList.add('is-sel'); f.setAttribute('aria-pressed', 'true'); f.querySelector('[data-sol-found-card]').classList.add('is-sel'); } }
           else f.appendChild(KP.h('span', { class: 'solpile__suit solpile__suit--big', text: SUITS[s] }));
           f.addEventListener('click', (function (ss) { return function () { onFoundation(ss); }; })(s));
           topRow.appendChild(f);

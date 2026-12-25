@@ -161,13 +161,18 @@
         if (!over) status.textContent = D ? (turn === mySeat ? KP.t('duelMyTurn') : KP.t('duelOppTurn')) : (busy ? KP.t('aiThinking') : KP.t('oth_status', { b: b, lv: lvName }));
       }
       function duelNextTurn() {
-        if (over) return;
-        var m1 = legal(st, 1).length, m2 = legal(st, 2).length;
-        if (!m1 && !m2) { duelEnd(); return; }
-        var cand = 3 - mySeat;
-        if (!legal(st, cand).length) { cand = mySeat; ctx.toast(KP.t('oth_pass')); }
-        if (!legal(st, cand).length) { duelEnd(); return; }
-        turn = cand; paint();
+        if (over || !__alive) return;
+        busy = false;
+        if (!legal(st, turn).length) {
+          if (!legal(st, 3 - turn).length) { duelEnd(); return; }
+          if (turn === mySeat) {
+            turn = 3 - turn;
+            applied++;
+            D.send({ pass: 1 });
+            ctx.toast(KP.t('oth_pass'));
+          }
+        }
+        paint();
       }
       function duelEnd() {
         var cn = count(st);
@@ -185,8 +190,9 @@
           var nfD = flips(st, r, c, mySeat).length;
           apply(st, r, c, mySeat); moved++; if (KP.sfx) KP.sfx.play('stone');
           vc('me', 'flip', nfD > 1 ? ' ×' + nfD : '', { ms: 1200 });
-          turn = 3 - mySeat; busy = true; paint();
-          D.send({ r: r, c: c }); applied++;
+          turn = 3 - mySeat; applied++;
+          D.send({ r: r, c: c });
+          duelNextTurn();
           return;
         }
         var nf1 = flips(st, r, c, 1).length;
@@ -238,24 +244,32 @@
         }
       }
       if (D) {
-        (D.moves || []).forEach(function (it, i) {
-          var mv = it.m; if (!mv) return;
-          apply(st, mv.r, mv.c, i % 2 === 0 ? 1 : 2);
-        });
-        applied = (D.moves || []).length;
-        D.watch(function (moves) {
-          if (over) return;
+        function replay(moves, sound) {
+          if (over || !__alive) return;
           while (applied < moves.length) {
-            var mv = moves[applied].m; applied++;
-            if (!mv) continue;
-            var sdW = applied % 2 === 0 ? 1 : 2;
-            var nfW = flips(st, mv.r, mv.c, sdW).length;
-            if (apply(st, mv.r, mv.c, sdW)) { moved++; if (KP.sfx) KP.sfx.play('stone'); if (nfW > 1) vc(sdW === mySeat ? 'me' : 'opp', 'flip', ' ×' + nfW, { ms: 1200 }); }
+            var mv = moves[applied] && moves[applied].m;
+            if (!mv) return;
+            if (mv.pass === 1) {
+              if (legal(st, turn).length || !legal(st, 3 - turn).length) return;
+              if (sound) ctx.toast(KP.t('oth_pass'));
+            } else {
+              if (!Number.isInteger(mv.r) || !Number.isInteger(mv.c)) return;
+              var n = flips(st, mv.r, mv.c, turn).length;
+              if (!n || !apply(st, mv.r, mv.c, turn)) return;
+              moved++;
+              if (sound) {
+                if (KP.sfx) KP.sfx.play('stone');
+                vc(turn === mySeat ? 'me' : 'opp', 'flip', ' ×' + n, { ms: 1200 });
+              }
+            }
+            applied++;
+            turn = 3 - turn;
           }
           duelNextTurn();
-        });
-        var m1 = legal(st, 1).length, m2 = legal(st, 2).length;
-        if (!m1 && !m2) { duelEnd(); } else { turn = (applied % 2 === 0) ? 1 : 2; if (!legal(st, turn).length) { turn = 3 - turn; } }
+        }
+        applied = 0;
+        replay(D.moves || [], false);
+        if (!over) D.watch(function (moves) { replay(moves, true); });
       }
       paint();
     }

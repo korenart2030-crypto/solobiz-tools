@@ -31,7 +31,14 @@
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-bw-chip': '1' });
       var msg = KP.v6.msg();
       var pinsBox = KP.h('div', { 'data-bw-pins': '1' });
-      pinsBox.style.cssText = 'font-size:24px;letter-spacing:4px;min-height:34px;text-align:center';
+      pinsBox.setAttribute('aria-hidden', 'true');
+      pinsBox.textContent = '● '.repeat(10);
+      var pinOrder = [9,7,8,5,4,6,1,2,0,3], drop, impact;
+      function setThrowing(on) {
+        var lane = root.querySelector('.rt-bowl-lane');
+        if (lane) lane.classList.toggle('bw-rolling', on);
+      }
+      status.setAttribute('aria-live', 'polite');
       var aimRow = KP.h('div', { class: 'v6row', 'data-bw-aims': '1' });
       var spinRow = KP.h('div', { class: 'v6row', 'data-bw-spins': '1' });
       var powRow = KP.h('div', { class: 'v6row', 'data-bw-pows': '1' });
@@ -48,30 +55,54 @@
       root.appendChild(KP.h('div', { class: 'v6note', text: KP.t('bw_powLabel') })); root.appendChild(powRow);
       root.appendChild(KP.h('div', { class: 'v6row' }, [rollBtn, KP.v6.btn(KP.t('bw_hint'), 'btn--gold', { 'data-bw-hint': '1' }, hint), KP.v6.btn(KP.t('v6_again'), 'btn--ghost', { 'data-kn-restart': '1' }, function () { ctx.restart(); })]));
       root.appendChild(msg); root.appendChild(holder);
-      ctx.onCleanup(function () { over = true; });
+      ctx.onCleanup(function () { over = true; clearTimeout(drop); clearTimeout(impact); });
 
       function paint() {
-        chip.textContent = KP.t('bw_chip', { f: Math.min(frame + 1, cfg.frames), n: cfg.frames, s: me });
-        pinsBox.textContent = '🎳 ' + '📍'.repeat(0) + ' ' + pinsStr();
+        chip.textContent = KP.t('bw_chip', { f: Math.min(frame + (locked ? 0 : 1), cfg.frames), n: cfg.frames, s: me });
+        root.querySelectorAll('[data-bw-aim],[data-bw-spin],[data-bw-power],[data-bw-roll],[data-bw-hint]').forEach(function (b) {
+          b.disabled = locked || over;
+        });
+        pinsBox.style.setProperty('--aim', (aim - 1) * 28 - 42 + 'px');
+        var lane = root.querySelector('.rt-bowl-lane');
+        if (lane) {
+          lane.style.setProperty('--aim', pinsBox.style.getPropertyValue('--aim'));
+          lane.style.setProperty('--spin', (spin - 1) * 16 - 42 + 'px');
+        }
         var ab = aimRow.children, sb = spinRow.children, pb = powRow.children, i;
         for (i = 0; i < 3; i++) { ab[i].className = 'btn ' + (i === aim ? 'btn--primary' : 'btn--ghost'); sb[i].className = 'btn ' + (i === spin ? 'btn--primary' : 'btn--ghost'); }
         for (i = 0; i < 2; i++) pb[i].className = 'btn ' + (i === power ? 'btn--primary' : 'btn--ghost');
+        [aimRow, spinRow, powRow].forEach(function (row) {
+          Array.prototype.forEach.call(row.children, function (b) { b.setAttribute('aria-pressed', b.classList.contains('btn--primary')); });
+        });
         KP.logic.bowling.live = { frame: frame, me: me, ai: ai, over: over };
       }
-      function pinsStr() { return '⚪⚪⚪⚪  ⚪⚪⚪  ⚪⚪  ⚪'; }
       function roll() {
         if (over || locked) return;
-        locked = true; KP.v6.sfx('tile');
+        locked = true; KP.v6.setMsg(msg, ''); KP.v6.sfx('click');
         var got = pinsFor(aim, spin, power, lv, rnd);
         /* AI 실력 상향: 최고난이도(lv8)는 9~10핀(AI 최대 10핀), 저난이도는 5~10핀 */
         var aiGot = 5 + Math.floor(lv * 0.5) + Math.floor(rnd() * (lv >= 8 ? 2 : 3)); if (aiGot > 10) aiGot = 10;
-        me += got; ai += aiGot; frame++;
-        KP.v6.setMsg(msg, KP.t('bw_result', { me: got, ai: aiGot }));
+        frame++;
+        var pins = root.querySelectorAll('.bw-pin');
+        pins.forEach(function (p) { p.classList.remove('bw-down'); });
+        setThrowing(true);
         paint();
-        if (frame >= cfg.frames) {
-          setTimeout(finish, 700); return;
-        }
-        locked = false;
+        impact = setTimeout(function () {
+          if (over) return;
+          me += got; ai += aiGot;
+          pinsBox.textContent = '● '.repeat(10 - got) + '· '.repeat(got);
+          for (var j = 0; j < got && j < pins.length; j++) pins[pinOrder[j]].classList.add('bw-down');
+          KP.v6.sfx('tile');
+          status.textContent = KP.t('bw_result', { me: got, ai: aiGot });
+          paint();
+        }, 330);
+        drop = setTimeout(function () {
+          if (over) return;
+          setThrowing(false);
+          if (frame >= cfg.frames) { finish(); return; }
+          locked = false;
+          paint();
+        }, 720);
       }
       function hint() {
         if (over || locked) return;
@@ -80,7 +111,8 @@
         KP.v6.setMsg(msg, '💡 ' + KP.t('bw_center') + ' · ' + KP.t('bw_spinS') + ' · ' + KP.t('bw_full') + ' → ' + KP.t('bw_roll'));
       }
       function finish() {
-        over = true;
+        if (over) return;
+        over = true; paint();
         if (me > ai) { status.textContent = KP.t('bw_win'); KP.v6.win(holder, ctx, { title: KP.t('bw_win'), subKey: 'bw_winSub', vars: { s: me, ai: ai }, speak: KP.t('bw_win') }); }
         else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bw_loseSub', vars: { s: me, ai: ai } }); }

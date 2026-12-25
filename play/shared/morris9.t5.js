@@ -71,8 +71,7 @@
     var n = { b: s.b.slice(), placed: s.placed.slice(), on: s.on.slice(), turn: s.turn, phase: s.phase, sel: -1, remove: 0 };
     if (mv.from < 0) { n.b[mv.to] = p; n.placed[p - 1]++; n.on[p - 1]++; }
     else { n.b[mv.from] = 0; n.b[mv.to] = p; }
-    var before = millsOf(s.b, p).length, after = millsOf(n.b, p).length;
-    var formed = after > before;
+    var formed = inMill(n.b, p, mv.to);
     if (n.phase === 'place' && n.placed[0] === 9 && n.placed[1] === 9) { n.phase = 'move'; }
     return { st: n, formed: formed };
   }
@@ -185,6 +184,7 @@
         var r = Math.floor(i / 7), c = i % 7, pi = -1;
         for (var k = 0; k < 24; k++) if (POS[k][0] === r && POS[k][1] === c) { pi = k; break; }
         var cell = KP.h('button', { class: 'v6cell' + (pi < 0 ? ' is-off' : ''), type: 'button', 'data-mr-pt': pi >= 0 ? String(pi) : '', 'aria-label': pi >= 0 ? (pi + 1) + '' : '' });
+        if (pi < 0) { cell.disabled = true; cell.tabIndex = -1; cell.setAttribute('aria-hidden', 'true'); }
         if (pi >= 0) cell.addEventListener('click', (function (idx) { return function () { click(idx); }; })(pi));
         grid.appendChild(cell); cells.push(cell);
       }
@@ -212,14 +212,21 @@
         chip.textContent = KP.t('mr_chip', { me: S.on[0], ai: S.on[1], p: S.placed[0] });
         var ptxt = S.remove ? KP.t('mr_formed') : KP.t('mr_status', { phase: phaseName() });
         status.textContent = busy ? KP.t('v6_aiTurn') : ptxt;
+        var actions = !busy && !over && !S.remove ? legalMoves(S, 1) : [];
         for (var i = 0; i < 49; i++) {
           var pi = -1; var rr = Math.floor(i / 7), cc = i % 7;
           for (var k = 0; k < 24; k++) if (POS[k][0] === rr && POS[k][1] === cc) { pi = k; break; }
-          if (pi < 0) continue;
+          if (pi < 0) { cells[i].disabled = true; continue; }
           var v = S.b[pi];
           var isHint = (pi === hintRm) || (hintMv && (hintMv.to === pi || hintMv.from === pi));
           cells[i].textContent = v === 1 ? '⚫' : (v === 2 ? '⚪' : (isHint ? '★' : ''));
-          cells[i].className = 'v6cell' + (v === 1 ? ' is-dark' : '') + (S.sel === pi ? ' is-sel' : '') + (isHint ? ' is-hint' : '');
+          var canSelect = actions.some(function (m) { return m.from === pi; });
+          var canLand = S.remove ? !busy && !over && canRemove(S.b, 1, pi) :
+            actions.some(function (m) { return m.from === S.sel && m.to === pi; });
+          cells[i].disabled = !(canSelect || canLand || pi === S.sel);
+          cells[i].className = 'v6cell' + (v === 1 ? ' is-dark' : '') + (S.sel === pi ? ' is-sel' : '') +
+            (canLand ? (S.phase === 'place' && !S.remove ? ' is-move' : ' is-hit') : '') +
+            (canSelect ? ' is-pickable' : '') + (isHint ? ' is-hint' : '');
         }
       }
       function finish(win, reason) {
@@ -228,14 +235,11 @@
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'mr_loseSub' }); }
         KP.logic.morris9.live = { win: !!win };
       }
-      function checkEnd() {
+      function checkEnd(next) {
         if (S.phase !== 'move') return false;
         if (KP.logic.morris9.countOn(S.b, 1) < 3) { finish(false); return true; }
         if (KP.logic.morris9.countOn(S.b, 2) < 3) { finish(true); return true; }
-        var meHas = hasMove(S, 1), aiHas = hasMove(S, 2);
-        if (!meHas && !aiHas) { finish(true); return true; }
-        if (!meHas) { finish(false); return true; }
-        if (!aiHas) { finish(true); return true; }
+        if (!hasMove(S, next)) { finish(next === 2); return true; }
         return false;
       }
       function click(pi) {
@@ -273,10 +277,10 @@
       }
       function afterMeAction() {
         if (S.remove) return;
-        if (checkEnd()) return;
+        S.turn = 2;
+        if (checkEnd(S.turn)) return;
         if (S.phase === 'move' && notePos()) { drawGame(); return; }
-        if (S.phase === 'move' && !hasMove(S, 2)) { finish(true); return; }
-        S.turn = 2; busy = true; paint();
+        busy = true; paint();
         setTimeout(aiTurn, 700);
       }
       function aiTurn() {
@@ -290,10 +294,10 @@
           if (rm >= 0) { S.b[rm] = 0; S.on[0]--; KP.v6.setMsg(msg, KP.t('mr_aiRemoved'), true); }
         }
         paint();
-        if (checkEnd()) return;
+        S.turn = 1;
+        if (checkEnd(S.turn)) return;
         if (S.phase === 'move' && notePos()) { drawGame(); return; }
-        if (S.phase === 'move' && !hasMove(S, 1)) { finish(false); return; }
-        S.turn = 1; busy = false; paint();
+        busy = false; paint();
       }
       paint();
     }

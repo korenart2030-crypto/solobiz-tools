@@ -161,23 +161,24 @@
       s += '<path d="M' + ax + ' ' + ay + ' l5 9 l-10 0 z" fill="rgba(105,70,30,.55)"/>';
     }
     // 핀 10개 (정삼각형 배치)
-    var rows = [[0], [-9, 9], [-18, 0, 18], [-27, -9, 9, 27]];
+    var rows = [[-27, -9, 9, 27], [-18, 0, 18], [-9, 9], [0]];
     var py = 30;
     for (var r = 0; r < rows.length; r++) {
       for (var q = 0; q < rows[r].length; q++) {
         var px = 110 + rows[r][q] * 0.95, yy = py + r * 7.5 - (r === 3 ? 2 : 0);
-        var sc = 1 - r * 0.05;
+        var sc = .85 + r * .05;
+        s += '<g class="bw-pin">';
         s += '<ellipse cx="' + px + '" cy="' + (yy + 8) + '" rx="7" ry="2.6" fill="rgba(0,0,0,.35)"/>';
         s += '<path d="M' + (px - 2.6 * sc) + ' ' + (yy + 8) + ' C' + (px - 7 * sc) + ' ' + (yy + 2) + ', ' + (px - 4.4 * sc) + ' ' + (yy - 2) + ', ' + (px - 3.4 * sc) + ' ' + (yy - 5) + ' C' + (px - 6 * sc) + ' ' + (yy - 8) + ', ' + (px + 6 * sc) + ' ' + (yy - 8) + ', ' + (px + 3.4 * sc) + ' ' + (yy - 5) + ' C' + (px + 4.4 * sc) + ' ' + (yy - 2) + ', ' + (px + 7 * sc) + ' ' + (yy + 2) + ', ' + (px + 2.6 * sc) + ' ' + (yy + 8) + ' Z" fill="url(#pin)" stroke="#8F8776" stroke-width=".7"/>';
         s += '<path d="M' + (px - 3.2 * sc) + ' ' + (yy - 3.2) + ' Q' + px + ' ' + (yy - 2.2) + ' ' + (px + 3.2 * sc) + ' ' + (yy - 3.2) + '" stroke="#C8281E" stroke-width="1.5" fill="none"/>';
-        s += '<path d="M' + (px - 2.8 * sc) + ' ' + (yy - 5.4) + ' Q' + px + ' ' + (yy - 4.6) + ' ' + (px + 2.8 * sc) + ' ' + (yy - 5.4) + '" stroke="#C8281E" stroke-width="1.2" fill="none"/>';
+        s += '<path d="M' + (px - 2.8 * sc) + ' ' + (yy - 5.4) + ' Q' + px + ' ' + (yy - 4.6) + ' ' + (px + 2.8 * sc) + ' ' + (yy - 5.4) + '" stroke="#C8281E" stroke-width="1.2" fill="none"/></g>';
       }
     }
     // 볼링공 (앞쪽 아래)
-    s += '<circle cx="150" cy="128" r="11" fill="url(#pin)" opacity="0"/>';
+    s += '<g class="bw-ball"><circle cx="150" cy="128" r="11" fill="url(#pin)" opacity="0"/>';
     s += '<circle cx="152" cy="126" r="12" fill="#1F3B63"/>';
     s += '<circle cx="148" cy="121" r="3.8" fill="rgba(255,255,255,.28)"/>';
-    s += '<circle cx="147" cy="122" r="1.3" fill="#0B1A2E"/><circle cx="152" cy="119.5" r="1.3" fill="#0B1A2E"/><circle cx="153.5" cy="124" r="1.3" fill="#0B1A2E"/>';
+    s += '<circle cx="147" cy="122" r="1.3" fill="#0B1A2E"/><circle cx="152" cy="119.5" r="1.3" fill="#0B1A2E"/><circle cx="153.5" cy="124" r="1.3" fill="#0B1A2E"/></g>';
     s += '</svg>';
     return s;
   }
@@ -211,8 +212,8 @@
         '<circle cx="' + (x - 1.6) + '" cy="' + (y - 1.6) + '" r="2.2" fill="rgba(255,255,255,.4)"/>' +
         '<path d="M' + (x - 9) + ' ' + (y - 3.4) + ' A9.6 9.6 0 0 1 ' + (x - 1.6) + ' ' + (y - 9.4) + '" stroke="rgba(255,255,255,.65)" stroke-width="1.6" fill="none"/>';
     }
-    s += stone(hx - 6, hy + 4, '#D6281E', '#8E1A12');
-    s += stone(hx + 12, hy - 9, '#F2C230', '#A47E10');
+    s += '<g class="cl-stone cl-me">' + stone(hx, hy, '#D6281E', '#8E1A12') + '</g>';
+    s += '<g class="cl-stone cl-ai">' + stone(hx, hy, '#F2C230', '#A47E10') + '</g>';
     // 해크 (출발점)
     s += '<path d="M22 76 h12 v18 h-12 z" fill="#5C6B73" stroke="#2E3439" stroke-width="1.4"/>';
     s += '</svg>';
@@ -406,6 +407,7 @@
     var pins = root.querySelector('[data-bw-pins]');
     if (!pins || !pins.parentNode) return;
     var lane = el('div', 'rt-bowl-lane', bowlingLaneSVG());
+    lane.querySelector('svg').setAttribute('aria-label', KP.t('g_bowling'));
     pins.parentNode.insertBefore(lane, pins.nextSibling);
   }
 
@@ -415,6 +417,7 @@
     var cond = root.querySelector('[data-cl-cond]');
     if (!cond || !cond.parentNode) return;
     var sheet = el('div', 'rt-curling-sheet', curlingSheetSVG());
+    sheet.querySelector('svg').setAttribute('aria-label', KP.t('g_curling'));
     cond.parentNode.insertBefore(sheet, cond.nextSibling);
   }
 

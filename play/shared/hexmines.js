@@ -37,13 +37,13 @@
       var chip = KP.h('div', { class: 'v5chip v6chip', 'data-hmx-chip': '1' });
       var msg = KP.v6.msg();
       var wrap = KP.h('div', { class: 'v6board', 'data-hmx-board': '1' });
-      var W = 344, size = W / (2 * R + 2.2);
-      wrap.style.cssText = 'position:relative;width:' + W + 'px;height:' + Math.round(size * (1.732 * R + 2.2)) + 'px;margin:0 auto;max-width:96vw';
+      var span = 2 * R + 1.18, rows = 1.732 * R + 1.12;
+      wrap.style.cssText = 'position:relative;width:min(100%,344px);aspect-ratio:' + span + '/' + rows + ';margin:4px auto;flex:none;box-sizing:border-box';
       var cells = [];
       B.cells.forEach(function (c, i) {
-        var x = (c.q + c.r * 0.5 + R + 0.1) * size, y = (c.r * 0.866 + R * 0.866 + 0.1) * size;
+        var x = (c.q + c.r * .5 + R + .12) / span, y = ((c.r + R) * .866 + .09) / rows;
         var b = KP.h('button', { type: 'button', class: 'v6cell', 'data-hmx-cell': String(i) });
-        b.style.cssText = 'position:absolute;left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;width:' + (size * 0.92).toFixed(1) + 'px;height:' + (size * 0.92).toFixed(1) + 'px;aspect-ratio:auto;border-radius:50%;font-size:' + (size * 0.42).toFixed(0) + 'px';
+        b.style.cssText = 'position:absolute;left:' + (x * 100) + '%;top:' + (y * 100) + '%;width:' + (94 / span) + '%;height:' + (94 / rows) + '%;padding:0;min-width:0;min-height:0;aspect-ratio:auto;border-radius:50%;font-size:clamp(12px,3.8vw,16px)';
         b.addEventListener('click', function () { tap(i); });
         wrap.appendChild(b); cells.push(b);
       });

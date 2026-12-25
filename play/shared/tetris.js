@@ -156,6 +156,10 @@
         holder.appendChild(ctx.loseStage({ title: KP.t('tt_loseTitle'), sub: KP.t('tt_loseSub', { l: clearedLines, t: cfg.lines }) }));
       }
       function onKey(ev) {
+        if (over || ev.defaultPrevented || ev.isComposing || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+        var el = ev.target;
+        if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+        if (KP.anyModalOpen && KP.anyModalOpen()) return;
         if (document.body.classList.contains('playing') === false) return;
         if (ev.key === 'ArrowLeft') { ev.preventDefault(); move(-1); }
         else if (ev.key === 'ArrowRight') { ev.preventDefault(); move(1); }

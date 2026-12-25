@@ -67,7 +67,7 @@
       var best = moves[0], bv = -1e9;
       for (var k = 0; k < moves.length; k++) {
         var t = clone(st); var r = sow(t, side, moves[k]);
-        var v = evalState(t) + (r.extra ? 5 : 0) + r.cap * 3;
+        var v = (side === 'me' ? 1 : -1) * evalState(t) + (r.extra ? 5 : 0) + r.cap * 3;
         if (v > bv) { bv = v; best = moves[k]; }
       }
       return { pit: best, val: bv };
@@ -121,7 +121,8 @@
         var b = KP.h('button', { class: 'v6cell' + (side === 'me' && i === hintPit ? ' is-hint' : ''), type: 'button', 'data-mc-pit': side + i, 'aria-label': side + ' ' + i },
           [KP.h('b', { text: String(v) }), KP.h('small', { text: side === 'me' ? '▲' : '▼' })]);
         b.style.width = '48px'; b.style.height = '48px'; b.style.aspectRatio = 'auto'; b.style.fontSize = '18px';
-        if (side === 'me') b.addEventListener('click', function () { playerMove(i); });
+        b.disabled = side !== 'me' || !v || busy || over_ || st.turn !== 'me';
+        if (!b.disabled) b.addEventListener('click', function () { playerMove(i); });
         return b;
       }
       function paint() {
@@ -132,6 +133,7 @@
         // AI pits displayed reversed so the board mirrors
         for (var i = P - 1; i >= 0; i--) aiRow.appendChild(pitBtn('ai', i));
         for (var j = 0; j < P; j++) meRow.appendChild(pitBtn('me', j));
+        hintBtn.disabled = busy || over_;
         status.textContent = busy ? KP.t('v6_aiTurn') : KP.t('mc_status');
       }
       function playerMove(i) {
@@ -175,7 +177,12 @@
       }
       function finish() {
         over_ = true;
-        if (st.sm >= st.sa) {
+        busy = false;
+        hintBtn.disabled = true;
+        if (st.sm === st.sa) {
+          status.textContent = KP.t('drawTitle');
+          holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('mc_drawSub', { me: st.sm, ai: st.sa }) }));
+        } else if (st.sm > st.sa) {
           status.textContent = KP.t('mc_win');
           KP.v6.win(holder, ctx, { title: KP.t('mc_win'), subKey: 'mc_winSub', vars: { me: st.sm, ai: st.sa }, speak: KP.t('mc_win') });
         } else {

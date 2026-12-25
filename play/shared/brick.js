@@ -182,17 +182,24 @@
       }
       function onMove(e) { if (e.clientX != null) setPaddleClientX(e.clientX); }
       function onKey(e) {
+        if (over || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+        var el = e.target;
+        if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+        if (KP.anyModalOpen && KP.anyModalOpen()) return;
+        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && !(el && el.closest && el.closest('button,a'))) {
+          e.preventDefault(); launch(); return;
+        }
         if (e.key === 'ArrowLeft') { st.paddle.x = Math.max(0, st.paddle.x - 22); e.preventDefault(); }
         if (e.key === 'ArrowRight') { st.paddle.x = Math.min(W - st.paddle.w, st.paddle.x + 22); e.preventDefault(); }
         if (st.ball.attached) { st.ball.x = st.paddle.x + st.paddle.w / 2; }
       }
-      function launch(e) {
-        if (st.ball.attached && !over) { st.ball.attached = false; if (e && e.clientX != null) setPaddleClientX(e.clientX); }
+      function launch() {
+        if (!over && st.ball.attached) st.ball.attached = false;
       }
       canvas.addEventListener('pointermove', onMove);
-      canvas.addEventListener('pointerdown', function (e) { launch(e); setPaddleClientX(e.clientX); });
+      canvas.addEventListener('pointerdown', function (e) { if (over) return; setPaddleClientX(e.clientX); launch(); });
       canvas.addEventListener('touchmove', function (e) { if (e.touches && e.touches[0]) { setPaddleClientX(e.touches[0].clientX); e.preventDefault(); } }, { passive: false });
-      canvas.addEventListener('touchend', function () { launch(); });
+      if (!window.PointerEvent) canvas.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) setPaddleClientX(e.touches[0].clientX); launch(); });
       document.addEventListener('keydown', onKey);
       /* 테스트용: 자동 패들로 시뮬레이션 가속 */
       KP.logic.brick.liveTick = function (dt) {

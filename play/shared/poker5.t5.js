@@ -151,7 +151,12 @@
         var el = KP.h('button', { class: 'v6card v6card--art' + (red ? ' v6card--red' : '') + (ix != null && sel[ix] ? ' is-sel' : ''), type: 'button', 'data-pk-card': String(c.r), 'data-pk-ix': ix != null ? String(ix) : '', 'aria-label': RNAMES[c.r] + SUITS[c.s] });
         if (KP.art && KP.art.playingCard) el.innerHTML = KP.art.playingCard(c.r === 14 ? 0 : c.r - 1, c.s);
         else el.innerHTML = '<b>' + RNAMES[c.r] + '</b><small>' + SUITS[c.s] + '</small>';
-        if (ix != null) el.addEventListener('click', function () { toggle(ix); });
+        var choosing = ix != null && phase === 'pick' && !over;
+        el.disabled = !choosing || (!sel[ix] && Object.keys(sel).length >= 3);
+        if (choosing) {
+          el.setAttribute('aria-pressed', String(!!sel[ix]));
+          el.addEventListener('click', function () { toggle(ix); });
+        }
         return el;
       }
       function paint() {
@@ -163,18 +168,19 @@
         myHand.forEach(function (c, i) {
           var cel = cardEl(c, false, i);
           /* 2026-12-23 — 골드 힌트: 지금 바꿀 카드로 고를 수 있는 내 패(합법 선택)에 따뜻한 골드 테두리 */
-          if (phase === 'pick' && !over) { cel.classList.add('kp-gold-legal', 'kp-gold-legal--dim'); cel.setAttribute('data-pk-gold', '1'); }
+          if (!cel.disabled && !sel[i]) { cel.classList.add('kp-gold-legal', 'kp-gold-legal--dim'); cel.setAttribute('data-pk-gold', '1'); }
           myRow.appendChild(mark(cel));
         });
         aiHand.forEach(function (c) { aiRow.appendChild(mark(cardEl(c, phase === 'pick'))); });
         if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
         dealAnim = false;
         drawBtn.disabled = phase !== 'pick'; standBtn.disabled = phase !== 'pick';
+        if (phase === 'show') status.textContent = evalHand(myHand).name + ' : ' + evalHand(aiHand).name;
       }
       function toggle(i) {
         if (phase !== 'pick' || over) return;
         if (sel[i]) delete sel[i]; else {
-          if (Object.keys(sel).length >= 3) { KP.v6.setMsg(msg, '0~3장', true); return; }
+          if (Object.keys(sel).length >= 3) { KP.v6.setMsg(msg, KP.t('pk_status'), true); return; }
           sel[i] = true;
         }
         KP.v6.sfx('card'); paint();
@@ -186,7 +192,8 @@
         myHand = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
         aiHand = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
         sel = {}; phase = 'pick'; dealAnim = true;
-        KP.v6.setMsg(msg, KP.t('pk_status'));
+        status.textContent = KP.t('pk_status');
+        KP.v6.setMsg(msg, '');
         paint();
       }
       function finishRound(myE, aiE) {
@@ -203,8 +210,8 @@
       function doDraw() {
         if (phase !== 'pick' || over) return;
         if (KP.sfx) KP.sfx.play('chip');
-        phase = 'show'; paint();
         var idxs = Object.keys(sel).map(Number);
+        sel = {}; phase = 'show';
         idxs.forEach(function (i) { myHand[i] = drawCard(); });
         var drop = aiKeepIdx(aiHand, cfg.lv, Math.random);
         drop.forEach(function (i) { aiHand[i] = drawCard(); });
@@ -215,7 +222,7 @@
       function doStand() {
         if (phase !== 'pick' || over) return;
         if (KP.sfx) KP.sfx.play('chip');
-        phase = 'show'; paint();
+        sel = {}; phase = 'show';
         // 상대는 그대로 두거나 약한 경우 교환
         if (cfg.lv >= 4 && Math.random() < 0.5) {
           var drop = aiKeepIdx(aiHand, cfg.lv, Math.random);

@@ -151,10 +151,8 @@
       function posKey() { return bd.join(',') + '|' + side; }
       posCount[posKey()] = 1;
       function kingCount(b) { var n = 0; for (var i = 0; i < 64; i++) if (Math.abs(b[i]) === 2) n++; return n; }
-      function notePos(mv) {
-        var promoted = false;
-        for (var i = 0; i < 64; i++) { if (Math.abs(mv.board[i]) === 2 && Math.abs(bd[i]) !== 2) promoted = true; }
-        quiet = (mv.caps.length || promoted) ? 0 : quiet + 1;
+      function notePos(mv, wasKing) {
+        quiet = (mv.caps.length || !wasKing) ? 0 : quiet + 1;
         var k = posKey(); posCount[k] = (posCount[k] || 0) + 1;
         if (quiet >= 80) { drawGame('40수 무진전 · 40-move rule'); return true; }
         if (posCount[k] >= 3) { drawGame('3회 반복 · threefold repetition'); return true; }
@@ -254,7 +252,8 @@
       function play(mv) {
         if (KP.sfx) KP.sfx.play('piece');
         var caps0 = (mv.caps || []).map(function (ci) { return { sq: ci, sign: Math.sign(bd[ci] || 0) }; });
-        var k0 = kingCount(bd);
+        var k0 = kingCount(bd), wasKing = Math.abs(bd[mv.from]) === 2;
+        side = -side;
         bd = mv.board; lastMv = mv; sel = -1; myMoves = [];
         paint(); fly(mv);
         if (caps0.length) vc('me', 'capture', caps0.length > 1 ? ' ×' + caps0.length : '', { clip: 'japatta', ko: true, ms: 1300 });
@@ -265,23 +264,23 @@
             trays.fly(cel, '<span class="checker ' + (cc.sign > 0 ? 'checker--r' : 'checker--b') + '"></span>', cc.sign < 0 ? 'mine' : 'opp', 'chk');
           } catch (ec) {}
         });
-        if (notePos(mv)) { if (D) D.send({ from: mv.from, to: mv.to }), applied++; return; }
         if (D) {
-          var oth = -mySide;
-          if (!genMoves(bd, oth).length) { duelFinish(mySide); return; }
-          side = oth; statusText();
-          D.send({ from: mv.from, to: mv.to }); applied++;
+          applied++;
+          D.send({ from: mv.from, to: mv.to });
+          if (!genMoves(bd, side).length) { duelFinish(mySide); return; }
+          if (!notePos(mv, wasKing)) statusText();
           return;
         }
-        var opp = genMoves(bd, -1);
-        if (!opp.length) { winGame(); return; }
-        side = -1; busy = true; statusText();
+        if (!genMoves(bd, side).length) { winGame(); return; }
+        if (notePos(mv, wasKing)) return;
+        busy = true; statusText();
         __t(function () {
           var ai = aiMove(bd, lv, rnd);
           busy = false;
           if (!ai) { winGame(); return; }
           var capsA = (ai.caps || []).map(function (ci) { return { sq: ci, sign: Math.sign(bd[ci] || 0) }; });
-          var k1 = kingCount(bd);
+          var k1 = kingCount(bd), aiWasKing = Math.abs(bd[ai.from]) === 2;
+          side = 1;
           bd = ai.board; lastMv = ai; paint(); fly(ai);
           if (capsA.length) vc('opp', 'lost', capsA.length > 1 ? ' ×' + capsA.length : '', { clip: 'japatta', ko: true, ms: 1300 });
           if (kingCount(bd) > k1) vc('opp', 'king', '', { ms: 1300 });
@@ -291,10 +290,9 @@
               trays.fly(cel, '<span class="checker ' + (cc.sign > 0 ? 'checker--r' : 'checker--b') + '"></span>', cc.sign < 0 ? 'mine' : 'opp', 'chk');
             } catch (ec) {}
           });
-          if (notePos(ai)) return;
-          var mine = genMoves(bd, 1);
-          if (!mine.length) { loseGame(); return; }
-          side = 1; statusText(); paint();
+          if (!genMoves(bd, side).length) { loseGame(); return; }
+          if (notePos(ai, aiWasKing)) return;
+          statusText(); paint();
         }, 700);
       }
       function winGame() {
@@ -313,30 +311,34 @@
           for (var i = 0; i < ms.length; i++) if (ms[i].from === m.from && ms[i].to === m.to) return ms[i];
           return null;
         };
-        (D.moves || []).forEach(function (it, i) {
-          var m = it.m; if (!m) return;
-          var sd = i % 2 === 0 ? 1 : -1, mv = findMove(bd, sd, m);
-          if (mv) bd = mv.board;
-        });
-        applied = (D.moves || []).length;
-        side = (applied % 2 === 0) ? 1 : -1;
-        D.watch(function (moves) {
-          if (over) return;
+        function replay(moves) {
+          if (over || !__alive) return;
+          var remote = null;
           while (applied < moves.length) {
-            var m = moves[applied].m; applied++;
-            if (!m) continue;
-            var sd = applied % 2 === 1 ? 1 : -1, mv = findMove(bd, sd, m);
-            if (mv) { var kcD = kingCount(bd); bd = mv.board; lastMv = mv; if (KP.sfx) KP.sfx.play('piece'); if (mv.caps && mv.caps.length) vc(sd === mySide ? 'me' : 'opp', sd === mySide ? 'capture' : 'lost', mv.caps.length > 1 ? ' ×' + mv.caps.length : '', { clip: 'japatta', ko: true, ms: 1300 }); if (kingCount(bd) > kcD) vc(sd === mySide ? 'me' : 'opp', 'king', '', { ms: 1300 }); }
-            paint(); fly(mv);
-            var oth = -sd;
-            if (!genMoves(bd, oth).length) { sel = -1; myMoves = []; duelFinish(sd); return; }
+            var m = moves[applied] && moves[applied].m;
+            var mv = m && findMove(bd, side, m);
+            if (!mv) return;
+            var who = side, wasKing = Math.abs(bd[mv.from]) === 2;
+            applied++;
+            bd = mv.board; lastMv = mv; remote = mv;
+            side = -who;
+            sel = -1; myMoves = [];
+            if (!genMoves(bd, side).length) { paint(); duelFinish(who); return; }
+            if (notePos(mv, wasKing)) { paint(); return; }
           }
-          sel = -1; myMoves = [];
-          side = (applied % 2 === 0) ? 1 : -1;
           paint(); statusText();
+          return remote;
+        }
+        applied = 0;
+        replay(D.moves || []);
+        if (!over) D.watch(function (moves) {
+          var before = kingCount(bd), mv = replay(moves);
+          if (!mv || over) return;
+          if (KP.sfx) KP.sfx.play('piece');
+          if (mv.caps.length) vc('opp', 'lost', mv.caps.length > 1 ? ' ×' + mv.caps.length : '', { clip: 'japatta', ko: true, ms: 1300 });
+          if (kingCount(bd) > before) vc('opp', 'king', '', { ms: 1300 });
+          fly(mv);
         });
-        sel = -1; myMoves = [];
-        paint(); statusText();
       }
     }
   });

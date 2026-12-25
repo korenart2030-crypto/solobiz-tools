@@ -53,7 +53,7 @@
       var p = st.tab[from.col];
       if (to.k === 'found') {
         if (from.idx !== p.length - 1) return false;
-        c = p[p.length - 1]; if (!canToFound(st, c)) return false;
+        c = p[p.length - 1]; if ((to.s != null && to.s !== c.s) || !canToFound(st, c)) return false;
         p.pop(); st.found[c.s].push(c); st.moves++; return true;
       }
       if (to.k === 'free') {
@@ -75,7 +75,7 @@
     if (from.k === 'free') {
       c = st.free[from.i]; if (!c) return false;
       if (to.k === 'found') {
-        if (!canToFound(st, c)) return false;
+        if ((to.s != null && to.s !== c.s) || !canToFound(st, c)) return false;
         st.free[from.i] = null; st.found[c.s].push(c); st.moves++; return true;
       }
       if (to.k === 'tab') {
@@ -303,6 +303,12 @@
       }
       function tapFound(s) {
         if (over) return;
+        if (sel && sel.k === 'found') {
+          var same = sel.s === s;
+          sel = null; paint();
+          if (!same) status.textContent = KP.t('fc_bad');
+          return;
+        }
         if (sel) { tryMove({ k: 'found', s: s }); return; }
         if (st.found[s] && st.found[s].length) { sel = { k: 'found', s: s }; if (KP.sfx) KP.sfx.play('click'); paint(); }
       }
