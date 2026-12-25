@@ -1402,7 +1402,18 @@
       host.setAttribute('data-mz-state','collapsed');
       KP.clear(host);
     }
+    function adFallback() {
+      mounted.disconnect();
+      if (skipGameAds() || !host.isConnected || document.body.matches('.playing,.detail-open')) { retire(); return; }
+      KP.clear(host);
+      host.removeAttribute('role');
+      host.removeAttribute('aria-label');
+      try { if (window.KPV15 && window.KPV15.partner) window.KPV15.partner(host,0); } catch (_) {}
+      if (!host.firstElementChild && window.KPInline) window.KPInline.mount(host,null,'ai','hub-fallback-'+host.id);
+      host.setAttribute('data-mz-state',host.firstElementChild?'fallback':'collapsed');
+    }
     if (skipGameAds()) { retire(); return; }
+    if (host.querySelector('[data-round-partner],[data-kp-inline]')) return;
     var provider=window.KPV15 || window.KPDisplay;
     if (!provider || !provider.request || !playBreaksReady || host.__kpQueued ||
         host.querySelector('ins.adsbygoogle') || host.closest('[hidden]') ||
@@ -1426,10 +1437,10 @@
     mounted.observe(host,{childList:true});
     try {
       provider.request(host,ins,skipGameAds,function (ok) {
-        if (!ok) { retire(); return; }
+        if (!ok) { adFallback(); return; }
         host.setAttribute('data-mz-state','filled');
       });
-    } catch (_) { mounted.disconnect(); retire(); }
+    } catch (_) { mounted.disconnect(); adFallback(); }
   };
 
   var playBreaksReady = false, detailBreakKind = '';

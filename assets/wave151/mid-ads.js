@@ -25,7 +25,7 @@
       if (api && api.isAdFree && api.isAdFree()) return true;
       var m = JSON.parse(w.localStorage.getItem('korenart_member_v1') || 'null');
       return !!(m && (m.ad_free === true || (m.ad_free !== false && Date.parse(m.ad_free_until) > Date.now())));
-    } catch (e) { return true; }
+    } catch (e) { return false; }
   }
   function trial() {
     return d.documentElement.classList.contains('kp-adfree-trial') || !!(w.KPAdTrial && w.KPAdTrial.active());

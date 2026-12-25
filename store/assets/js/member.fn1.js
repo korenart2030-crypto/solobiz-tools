@@ -2741,37 +2741,37 @@
           l1: "① 먼저 무료 회원 가입 후 돌아오면 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
           l2: "② 보상 대상 도서를 읽고 열람권을 받아 보세요.",
           l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독",
-          share: "공유하기", play: "🎮 코렌아트 플레이 무료 게임 놀이터", aria: "평생 매일 1권 무료로 보는 방법" },
+          share: "공유하기", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
           l1: "① First: free sign-up, then come back → 5 free book passes · then email · share with a friend if you need more",
           l2: "② Read eligible books to earn a reading pass.",
           l3: "③ Prefer it simple, no ads → $2.99 a month",
-          share: "Share", play: "🎮 KORENART PLAY free game playground", aria: "How to read one book free every day" },
+          share: "Share", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
           l1: "① まず無料会員登録して戻ると 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
           l2: "② 対象の本を読んで閲覧券を受け取りましょう。",
           l3: "③ 広告なしですっきり読みたい方は月額 ¥390 プラン",
-          share: "シェアする", play: "🎮 KORENART PLAY 無料ゲームひろば", aria: "毎日1冊ずっと無料で読む方法" },
+          share: "シェアする", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
           l1: "① 先免費註冊後回到本頁 → 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
           l2: "② 閱讀指定書籍即可獲得閱覽券。",
           l3: "③ 想更輕鬆無廣告 → 每月 NT$89 訂閱",
-          share: "分享", play: "🎮 KORENART PLAY 免費遊戲樂園", aria: "每天免費讀 1 本的秘訣" },
+          share: "分享", aria: "每天免費讀 1 本的秘訣" },
     de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es",
           l1: "① Zuerst kostenlos registrieren und zurückkehren → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen",
           l2: "② Lesen Sie teilnehmende Bücher, um einen Lesepass zu erhalten.",
           l3: "③ Einfach ohne Werbung → 2,99 € im Monat",
-          share: "Teilen", play: "🎮 KORENART PLAY kostenloser Spielplatz", aria: "Täglich 1 Buch kostenlos lesen" },
+          share: "Teilen", aria: "Täglich 1 Buch kostenlos lesen" },
     fr: { title: "🎁 Lire 1 livre gratuit chaque jour",
           l1: "① D’abord l’inscription gratuite, puis retour → 5 passes gratuits · plus besoin ? e-mail · inviter un ami",
           l2: "② Lisez des livres éligibles pour recevoir un pass de lecture.",
           l3: "③ Plus simple, sans pub → 2,99 € par mois",
-          share: "Partager", play: "🎮 KORENART PLAY espace de jeux gratuits", aria: "Lire 1 livre gratuit chaque jour" },
+          share: "Partager", aria: "Lire 1 livre gratuit chaque jour" },
     es: { title: "🎁 Leer 1 libro gratis cada día",
           l1: "① Primero registro gratis y vuelve → 5 pases gratis · ¿más? correo · invitar a un amigo",
           l2: "② Lee libros que participen en la promoción para conseguir un pase de lectura.",
           l3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes",
-          share: "Compartir", play: "🎮 KORENART PLAY zona de juegos gratis", aria: "Leer 1 libro gratis cada día" }
+          share: "Compartir", aria: "Leer 1 libro gratis cada día" }
   };
   function mountProductHub() {
     var pi = pathInfo();
@@ -3778,7 +3778,7 @@
     '#mz-gate[data-km-funnel="on"] #mz-gate-invite-head,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-member,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-friend-aux{display:none!important}' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-pickle-aux,' +
+
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail,' +
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-friend{display:none!important}' +
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail,' +

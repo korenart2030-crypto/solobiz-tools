@@ -21,7 +21,7 @@
         (w.KNAdFree&&w.KNAdFree.isAdFree())||
         (w.__kmReaderUnlocked===true&&w.__kmReaderAdSupported===false)||
         d.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content'));
-    }catch(e){return true;}
+    }catch(e){return false;}
   }
   function trial(){
     return !!(d.documentElement.classList.contains('kp-adfree-trial')||(w.KPAdTrial&&w.KPAdTrial.active()));
@@ -78,25 +78,25 @@
       var unit=box.querySelector('.kpi-unit');
       if(unit&&unit.__cancelAd)unit.__cancelAd();
       var panel=elem('div','kpi-house'),copy=elem('div','kpi-copy'),link=elem('a','kpi-link',t[4]);
-      link.href='/play/fortune/'+lang+'/consult/';
-      var crossLinks={
-        ko:['잠깐 쉬어 갈까요?','짧은 퍼즐 한 판으로 기분을 바꿔 보세요.','게임 고르기','오늘의 책','관심 있는 책을 골라 앞부분부터 읽어 보세요.','책 둘러보기'],
-        en:['Time for a break?','Take a moment to enjoy a quick puzzle.','Choose a game','Find a book','Explore a topic and read a few pages.','Browse books'],
-        ja:['ちょっと一息','短いパズルで気分転換しませんか。','ゲームを選ぶ','今日の一冊','気になる本の冒頭を試し読みできます。','本を探す'],
-        zh:['休息一下吧','玩個小遊戲，換換心情。','挑選遊戲','今日選書','挑一本感興趣的書，先試讀幾頁。','逛逛書店'],
-        de:['Lust auf eine Pause?','Ein kurzes Rätsel für zwischendurch.','Spiel auswählen','Neue Bücher entdecken','Lies ein paar Seiten zur Probe.','Bücher ansehen'],
-        fr:['Une petite pause ?','Détendez-vous avec un jeu rapide.','Choisir un jeu','Une idée de lecture','Parcourez les premières pages d’un livre.','Voir les livres'],
-        es:['¿Hacemos una pausa?','Despeja la mente con un juego corto.','Elegir un juego','Una nueva lectura','Prueba las primeras páginas de un libro.','Ver libros']
-      };
-      var pick=kind==='ad'&&(/^(shop-category-0|store-popular)$/.test(key)||(/^book-read-/.test(key)&&n%3===1))?'play':
-        kind==='ad'&&(/^(?:shop-category-1|consult-intro)$/.test(key)||(/^book-read-/.test(key)&&n%3===2))?'store':'';
-      if(pick){
-        var row=crossLinks[lang],pos=pick==='play'?0:3;
-        link.href='/'+pick+'/'+lang+'/';link.textContent=row[pos+2];
-        copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',row[pos]),elem('span','kpi-text',row[pos+1]));
-        panel.append(copy,link);
-        box.dataset.kpMode=pick;box.setAttribute('aria-label',row[pos]);box.replaceChildren(panel);return;
-      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',t[2]),elem('span','kpi-text',t[[3,5,6][n%3]]));
       panel.append(copy,link);
       box.dataset.kpMode='ai'; box.setAttribute('aria-label',t[2]); box.replaceChildren(panel);
