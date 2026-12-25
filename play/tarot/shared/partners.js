@@ -40,10 +40,10 @@
       cta: 'Open the AI Life Guide →',
       services: [
         { icon: '💬', title: 'Up to 5 min voice per question', desc: 'Ask directly and keep the context for follow-up answers.', badge: '7 questions' },
-        { icon: '🧭', title: 'Traditional astrology × tarot', desc: 'Checks the birth chart, elements and tarot together.', badge: '$2.99' },
+        { icon: '🧭', title: 'Traditional astrology × tarot', desc: 'Checks the birth chart, elements and tarot together.', badge: '$2.20' },
         { icon: '📄', title: 'Kept 72 hours · A4 print/PDF', desc: 'Answers stay 72 hours and are saved as A4 print/PDF for life.', badge: '' }
       ],
-      priceNote: '$2.99 · 7 questions · up to 5 min voice per question · kept 72 hours · A4/PDF kept for life (0% ads)',
+      priceNote: '$2.20 · 7 questions · up to 5 min voice per question · kept 72 hours · A4/PDF kept for life (0% ads)',
       disclosure: 'AI Life Guide is KORENART’s own service (no affiliate fees). Answered by AI, not a human counsellor — stated honestly.'
     },
     ja: {
@@ -59,10 +59,10 @@
       cta: 'AI 精密 人生相談を見る →',
       services: [
         { icon: '💬', title: '1回の質問で音声最大5分', desc: '気になることを直接聞き、文脈を引き継いで答えを受け取れます。', badge: '全7回' },
-        { icon: '🧭', title: '四柱推命 × タロット交差検証', desc: '命式・五行・大運とタロット・出生図をあわせて読み解きます。', badge: '¥390' },
+        { icon: '🧭', title: '四柱推命 × タロット交差検証', desc: '命式・五行・大運とタロット・出生図をあわせて読み解きます。', badge: '¥360' },
         { icon: '📄', title: '72時間保持 · A4 印刷/PDF', desc: '相談内容は72時間保持され、A4 印刷・PDF で永久保存します。', badge: '' }
       ],
-      priceNote: '¥390 · 全7回 · 音声1回最大5分 · 72時間 · A4/PDF 永久保存（広告 0%）',
+      priceNote: '¥360 · 全7回 · 音声1回最大5分 · 72時間 · A4/PDF 永久保存（広告 0%）',
       disclosure: 'KORENART 直営の AI 鑑定です（提携・広告手数料なし）。AI が答えるもので、人では ないことを正直にお伝えします。'
     },
     zh: {
@@ -78,10 +78,10 @@
       cta: '查看 AI 精密人生諮詢 →',
       services: [
         { icon: '💬', title: '每次提問語音最多 5 分鐘', desc: '直接提問，延續脈絡獲取回答。', badge: '共 7 次' },
-        { icon: '🧭', title: '八字 × 塔羅交叉驗證', desc: '合看命盤・五行・大運與塔羅・出生圖。', badge: 'NT$89' },
+        { icon: '🧭', title: '八字 × 塔羅交叉驗證', desc: '合看命盤・五行・大運與塔羅・出生圖。', badge: 'NT$80' },
         { icon: '📄', title: '保留 72 小時 · A4 列印／PDF', desc: '諮詢內容保留 72 小時，並以 A4 列印／PDF 永久保存。', badge: '' }
       ],
-      priceNote: 'NT$89 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 永久保存（廣告 0%）',
+      priceNote: 'NT$80 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 永久保存（廣告 0%）',
       disclosure: '本服務為 KORENART 直營的 AI 諮詢（無合作・廣告佣金）。由 AI 回答，並非真人，我們誠實說明。'
     },
     de: {
@@ -97,10 +97,10 @@
       cta: 'Zur KI-Lebensberatung →',
       services: [
         { icon: '💬', title: 'Bis 5 Min. Sprache pro Frage', desc: 'Fragen Sie direkt und führen Sie den Kontext weiter.', badge: '7 Fragen' },
-        { icon: '🧭', title: 'Astrologie × Tarot', desc: 'Horoskop, Elemente, Transite und Tarot zusammen prüfen.', badge: '2,99 €' },
+        { icon: '🧭', title: 'Astrologie × Tarot', desc: 'Horoskop, Elemente, Transite und Tarot zusammen prüfen.', badge: '2,10 €' },
         { icon: '📄', title: '72 Std. · A4-Druck/PDF', desc: 'Antworten bleiben 72 Stunden und als A4/PDF lebenslang gespeichert.', badge: '' }
       ],
-      priceNote: '2,99 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden · A4/PDF lebenslang (0 % Werbung)',
+      priceNote: '2,10 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden · A4/PDF lebenslang (0 % Werbung)',
       disclosure: 'Die KI-Lebensberatung ist ein eigener Dienst von KORENART (keine Partner- oder Werbeprovision). Antworten kommen von einer KI, nicht von einem Menschen — ehrlich gesagt.'
     },
     fr: {
@@ -116,10 +116,10 @@
       cta: 'Voir le Conseil IA Vie & Avenir →',
       services: [
         { icon: '💬', title: 'Jusqu’à 5 min de voix par question', desc: 'Posez votre question et gardez le contexte pour la suite.', badge: '7 questions' },
-        { icon: '🧭', title: 'Astrologie × tarot', desc: 'Thème natal, éléments, transits et tarot croisés.', badge: '2,99 €' },
+        { icon: '🧭', title: 'Astrologie × tarot', desc: 'Thème natal, éléments, transits et tarot croisés.', badge: '2,10 €' },
         { icon: '📄', title: 'Conservé 72 h · A4/PDF', desc: 'Réponses conservées 72 heures et enregistrées en A4/PDF à vie.', badge: '' }
       ],
-      priceNote: '2,99 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures · A4/PDF à vie (0 % pub)',
+      priceNote: '2,10 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures · A4/PDF à vie (0 % pub)',
       disclosure: 'Le Conseil IA Vie & Avenir est un service de KORENART (sans commission d’affiliation ni publicité). Les réponses viennent d’une IA, pas d’un humain — dit honnêtement.'
     },
     es: {
@@ -135,10 +135,10 @@
       cta: 'Ver la Guía IA de Vida →',
       services: [
         { icon: '💬', title: 'Hasta 5 min de voz por pregunta', desc: 'Pregunta directamente y mantén el contexto para seguir.', badge: '7 preguntas' },
-        { icon: '🧭', title: 'Astrología × tarot', desc: 'Carta natal, elementos, tránsitos y tarot cruzados.', badge: '2,99 €' },
+        { icon: '🧭', title: 'Astrología × tarot', desc: 'Carta natal, elementos, tránsitos y tarot cruzados.', badge: '2,10 €' },
         { icon: '📄', title: '72 horas · A4/PDF', desc: 'Las respuestas se guardan 72 horas y en A4/PDF para siempre.', badge: '' }
       ],
-      priceNote: '2,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · A4/PDF para siempre (0 % anuncios)',
+      priceNote: '2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · A4/PDF para siempre (0 % anuncios)',
       disclosure: 'La Guía IA de Vida es un servicio propio de KORENART (sin comisión de afiliación ni publicidad). Responde una IA, no una persona — dicho con honestidad.'
     }
   };

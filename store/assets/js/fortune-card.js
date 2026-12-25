@@ -70,7 +70,7 @@
       '<p class="fc-desc">Enter your birth date (time optional) for a free Western astrology reading: Sun, Moon and Rising signs, your full birth chart, element balance, Life Path number, today\'s horoscope, 2026, 2027 and a lifetime reading across 8 life areas.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="en">' +
       '<b>Go deeper with <a class="fc-partner-link" href="https://korenart.kr/play/fortune/en/consult/" rel="noopener">AI Life Guide ↗</a></b> — Traditional astrology & tarot formulas × a large body of interpretive data — answered by AI, not a person ' +
-      '<span class="ct-trust__cmp">Local phone reading (20 min) ≈ $60 → $2.99 (approx. 95% less) <small>Based on local published average prices for reference only (varies by provider, reader and time)</small></span> ' +
+      '<span class="ct-trust__cmp">Local phone reading (20 min) ≈ $60 → $2.20 (approx. 96% less) <small>Based on local published average prices for reference only (varies by provider, reader and time)</small></span> ' +
       '· <span class="ct-trust__foot">Answered by AI, not a human counsellor — calculated thoroughly with traditional formulas and data.</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/en/" rel="noopener">🔮 Open my free birth chart →</a></div>',
@@ -80,7 +80,7 @@
       '<p class="fc-desc">生年月日（出生時刻は任意）だけで、本格的な四柱推命の命式と西洋の星座・出生図を無料鑑定。今日の運勢・2026年運・2027年運・一生運を、財運・仕事・恋愛・健康など8分野でやさしく。</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="ja">' +
       '<b>もっと深い解釈は <a class="fc-partner-link" href="https://korenart.kr/play/fortune/ja/consult/" rel="noopener">AI 精密 人生相談 ↗</a></b> — 四柱推命・タロットの公式 × 豊富な鑑定データを交差分析 — 人ではなく AI がお答えします ' +
-      '<span class="ct-trust__cmp">電話占い（20分）約 ¥6,000 → ¥390（約93%お得） <small>現地の公開平均価格による参考値です（業者・占い師・時間により異なります）</small></span> ' +
+      '<span class="ct-trust__cmp">電話占い（20分）約 ¥6,000 → ¥360（約94%お得） <small>現地の公開平均価格による参考値です（業者・占い師・時間により異なります）</small></span> ' +
       '· <span class="ct-trust__foot">人ではなく AI がお答えします — 伝統的な公式とデータで漏れなく計算します。</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/ja/" rel="noopener">🔮 無料の鑑定書を先に見る →</a></div>',
@@ -90,7 +90,7 @@
       '<p class="fc-desc">只要輸入出生年月日（時辰可不填），就能免費排出正統八字命盤並結合西洋星座：五行平衡、今日運勢、2026、2027 流年與一生大運，財運、事業、感情、健康等 8 大領域一次看懂。</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="zh">' +
       '<b>更深入的解讀，交給 <a class="fc-partner-link" href="https://korenart.kr/play/fortune/zh/consult/" rel="noopener">AI 精密人生諮詢 ↗</a></b> — 正統八字・塔羅公式 × 大量解讀資料交叉比對 — 由 AI 解答，不是真人 ' +
-      '<span class="ct-trust__cmp">當地電話諮詢（30 分鐘）約 NT$750–800 → NT$89（省約 88%） <small>依當地公開平均價參考（依業者、老師、時間而異）</small></span> ' +
+      '<span class="ct-trust__cmp">當地電話諮詢（30 分鐘）約 NT$750–800 → NT$80（約89–90%） <small>依當地公開平均價參考（依業者、老師、時間而異）</small></span> ' +
       '· <span class="ct-trust__foot">由 AI 為你解答，不是真人命理師 — 以正統公式與資料逐項推算。</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/zh/" rel="noopener">🔮 先看免費命盤報告 →</a></div>',
@@ -100,7 +100,7 @@
       '<p class="fc-desc">Geburtsdatum (Uhrzeit optional) eingeben und kostenlos lesen: Sonne, Mond, Aszendent, ganzes Geburtshoroskop, Elemente, Lebenszahl, Tageshoroskop, 2026, 2027 und Lebenslesung in 8 Bereichen.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="de">' +
       '<b>Tiefer eintauchen mit der <a class="fc-partner-link" href="https://korenart.kr/play/fortune/de/consult/" rel="noopener">KI-Lebensberatung ↗</a></b> — Traditionelle Astrologie- & Tarot-Formeln × großer Deutungsdatensatz — beantwortet von einer KI, nicht von einem Menschen ' +
-      '<span class="ct-trust__cmp">Telefonberatung (20 Min.) ca. 40 € → 2,99 € (ca. 92 % günstiger) <small>Referenzwert auf Basis öffentlich veröffentlichter Durchschnittspreise vor Ort (je nach Anbieter, Person und Dauer unterschiedlich)</small></span> ' +
+      '<span class="ct-trust__cmp">Telefonberatung (20 Min.) ca. 40 € → 2,10 € (ca. 95 % günstiger) <small>Referenzwert auf Basis öffentlich veröffentlichter Durchschnittspreise vor Ort (je nach Anbieter, Person und Dauer unterschiedlich)</small></span> ' +
       '· <span class="ct-trust__foot">Die Antwort kommt von einer KI, nicht von einem Menschen — gründlich berechnet mit traditionellen Formeln und Daten.</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/de/" rel="noopener">🔮 Kostenlose Lesung öffnen →</a></div>',
@@ -110,7 +110,7 @@
       '<p class="fc-desc">Entrez votre date de naissance (heure facultative) pour une lecture gratuite : Soleil, Lune, Ascendant, thème natal complet, équilibre des éléments, chemin de vie, horoscope du jour, 2026, 2027 et lecture de vie en 8 domaines.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="fr">' +
       '<b>Aller plus loin avec le <a class="fc-partner-link" href="https://korenart.kr/play/fortune/fr/consult/" rel="noopener">Conseil IA Vie & Avenir ↗</a></b> — Formules traditionnelles d’astrologie et de tarot × un vaste ensemble de données — une IA répond, pas un humain ' +
-      '<span class="ct-trust__cmp">Consultation téléphonique (20 min) env. 50–59 € → 2,99 € (env. 94 % moins cher) <small>Référence basée sur les prix moyens publics locaux (variable selon le prestataire, la personne et la durée)</small></span> ' +
+      '<span class="ct-trust__cmp">Consultation téléphonique (20 min) env. 50–59 € → 2,10 € (env. 96 % moins cher) <small>Référence basée sur les prix moyens publics locaux (variable selon le prestataire, la personne et la durée)</small></span> ' +
       '· <span class="ct-trust__foot">Une IA répond, pas un humain — calculs rigoureux fondés sur des formules traditionnelles et des données.</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/fr/" rel="noopener">🔮 Ouvrir ma lecture gratuite →</a></div>',
@@ -120,7 +120,7 @@
       '<p class="fc-desc">Escribe tu fecha de nacimiento (hora opcional) y lee gratis: Sol, Luna, Ascendente, carta natal completa, equilibrio de elementos, camino de vida, horóscopo de hoy, 2026, 2027 y lectura de vida en 8 áreas.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="es">' +
       '<b>Profundiza con la <a class="fc-partner-link" href="https://korenart.kr/play/fortune/es/consult/" rel="noopener">Guía IA de Vida ↗</a></b> — Fórmulas tradicionales de astrología y tarot × un gran conjunto de datos — responde una IA, no una persona ' +
-      '<span class="ct-trust__cmp">Consulta telefónica (20 min) aprox. 18–24 € → 2,99 € (aprox. 83–87 % más barato) <small>Referencia según precios medios públicos locales (varía según proveedor, profesional y duración)</small></span> ' +
+      '<span class="ct-trust__cmp">Consulta telefónica (20 min) aprox. 18–24 € → 2,10 € (aprox. 88–91 % más barato) <small>Referencia según precios medios públicos locales (varía según proveedor, profesional y duración)</small></span> ' +
       '· <span class="ct-trust__foot">Responde una IA, no una persona — cálculo completo con fórmulas tradicionales y datos.</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/es/" rel="noopener">🔮 Ver mi lectura gratis →</a></div>'
