@@ -926,17 +926,35 @@
     try { sessionStorage.setItem(VAULT_PEND, JSON.stringify({ at: Date.now(), lang: currentLang() || 'ko' })); } catch (e) {}
   }
   function vaultBubble(msg) {
+    var done = false, timer;
+    function notify() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { if (window.korenPetBubble && window.korenPetBubble.say('book_unlock', msg)) return; } catch (_) {}
+      try { toast(msg, 4200); } catch (_) {}
+    }
+    if (window.korenPetBubble) return notify();
     try {
-      if (window.korenPetBubble && typeof window.korenPetBubble.say === 'function') { window.korenPetBubble.say('book_unlock', msg); return true; }
+      var head = document.head || document.documentElement;
+      if (!document.getElementById('kpb-css')) {
+        var l = document.createElement('link');
+        l.id = 'kpb-css';
+        l.rel = 'stylesheet';
+        l.href = '/pet/shared/pet-event-bubble.css?v=20261225w6';
+        head.appendChild(l);
+      }
       var s = document.getElementById('kpb-js');
       if (!s) {
-        if (!document.getElementById('kpb-css')) { var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = '/pet/shared/pet-event-bubble.css?v=20261225w6'; (document.head || document.documentElement).appendChild(l); }
-        s = document.createElement('script'); s.id = 'kpb-js'; s.src = '/pet/shared/pet-event-bubble.js?v=20261225w6'; s.defer = true;
-        s.addEventListener('load', function () { try { if (window.korenPetBubble && typeof window.korenPetBubble.say === 'function') window.korenPetBubble.say('book_unlock', msg); } catch (e2) {} });
-        (document.head || document.documentElement).appendChild(s);
+        s = document.createElement('script');
+        s.id = 'kpb-js';
+        s.src = '/pet/shared/pet-event-bubble.js?v=20261225w6';
       }
-    } catch (e) {}
-    return false;
+      timer = setTimeout(notify, 3500);
+      s.addEventListener('load', notify, { once: true });
+      s.addEventListener('error', notify, { once: true });
+      if (!s.parentNode) head.appendChild(s);
+    } catch (_) { notify(); }
   }
   function vaultFlushNotice() {
     try {
@@ -946,7 +964,6 @@
       if (!o || !o.at || (Date.now() - Number(o.at)) > 30000) return;
       var lang = o.lang || currentLang() || 'ko';
       var msg = VAULT_NOTICE[lang] || VAULT_NOTICE.ko;
-      try { toast(msg, 4200); } catch (e1) {}
       vaultBubble(msg);
     } catch (e) {}
   }

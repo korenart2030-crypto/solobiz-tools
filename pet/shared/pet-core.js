@@ -5,6 +5,16 @@
 (function (global) {
   'use strict';
 
+  if (!global.kpPetVoice) {
+    global.kpPetVoice = function (cue, cb) {
+      if (global.KorenPetSound) global.KorenPetSound.play(cue, cb);
+      else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
+    };
+    var soundScript = document.createElement('script');
+    soundScript.src = '/pet/shared/pet-sound.js?v=20261225w6';
+    (document.head || document.documentElement).appendChild(soundScript);
+  }
+
   var LS_KEY = 'korenart_pet_state_v1';
   var VERSION = 1;
 

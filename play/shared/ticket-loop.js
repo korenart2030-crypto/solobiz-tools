@@ -1907,7 +1907,9 @@
     emit('ktl:exchange',{units:EXCHANGE_UNITS,before:before,after:after,nyangBefore:oldBalance,nyangAfter:newBalance});
     try{refreshBadges(true);refreshModal();if(window.KP&&KP.tickets)KP.tickets.refreshHeader(true);}catch(e){}
     try{window.KPTicketPet({before:before,after:after,credit:kpNyangText(EXCHANGE_UNITS),balance:kpNyangText(newBalance)});}catch(e){kpRxToast(exchangeWords[3]);}
-    kpRxSound('gain');kpRxVibrate();
+    if (window.kpPetVoice) window.kpPetVoice('ticket_spend');
+    else kpRxSound('gain');
+    kpRxVibrate();
     return true;
   }
   window.KPGameExchange={run:exchangeTicket,error:exchangeError};

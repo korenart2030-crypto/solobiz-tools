@@ -336,3 +336,13 @@ html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket.k
     overflow-wrap:anywhere;
   }
 }
+
+/* Keep the consultation introduction and its shortcut together while reading. */
+@media(max-width:1024px){
+  html body.c-page:has(.c-hero) #kphFloat.kphf{
+    position:absolute!important;top:var(--kphf-consult-top,116px);transition:none;
+  }
+  html body.c-page:has(#kphFloat) .c-hero::before{
+    content:"";float:right;width:74px;height:126px;pointer-events:none;
+  }
+}

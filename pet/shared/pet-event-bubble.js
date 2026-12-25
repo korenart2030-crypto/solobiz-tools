@@ -31,7 +31,16 @@
   'use strict';
   if (global.korenPetBubble && global.korenPetBubble.version) return;
 
-  var VERSION = '2026-12-24-w13';
+  if (!global.kpPetVoice) {
+    global.kpPetVoice = function (cue, cb) {
+      if (global.KorenPetSound) global.KorenPetSound.play(cue, cb);
+      else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
+    };
+    var soundScript = document.createElement('script');
+    soundScript.src = '/pet/shared/pet-sound.js?v=20261225w6';
+    (document.head || document.documentElement).appendChild(soundScript);
+  }
+  var VERSION = '2026-12-25-w6';
 
   /* i18n_bubbles_7lang.json 과 같은 내용(단독 실행용 인라인 사본) */
   var I18N = {"version":"2026-12-24-pb2","langs":["ko","en","ja","zh","de","fr","es"],"events":["login_guide","login_sent","login_unregistered","login_done","signup_done","subscribe_done","ticket_spend","ticket_add","nyang_change","book_unlock","fortune_unlock","ai_consult_done","ai_consult_login_hint","game_win","game_lose","pet_feed","pet_full"],"defaultDurationMs":4200,"durationMs":{"login_guide":3200,"login_sent":3000,"login_unregistered":3200,"login_done":4800,"signup_done":4800,"subscribe_done":3000,"ticket_spend":4800,"ticket_add":4800,"nyang_change":4800,"book_unlock":2800,"fortune_unlock":2800,"ai_consult_done":2800,"ai_consult_login_hint":3200,"game_win":5200,"pet_feed":2600,"pet_full":3000,"game_lose":5200},"soundWindow":{"fromHour":8,"toHour":22,"note":"현지 08:00~21:59 만 재생, 22:00~07:59 자동 무음"},"soundWords":{"ko":{"bark":"멍!","meow":"야옹!"},"en":{"bark":"Woof!","meow":"Meow!"},"ja":{"bark":"ワン!","meow":"ニャー!"},"zh":{"bark":"汪！","meow":"喵！"},"de":{"bark":"Wuff!","meow":"Miau!"},"fr":{"bark":"Ouaf !","meow":"Miaou !"},"es":{"bark":"¡Guau!","meow":"¡Miau!"}},"strings":{"ko":{"login_guide":"비밀번호 없어요! 6자리 간편 번호로 바로 로그인 — 이 기기에선 다음부터 자동으로 로그인돼요!","login_sent":"6자리 간편 번호 숫자판이 열렸어요! 6자리만 누르면 바로 로그인돼요!","login_unregistered":"앗, 아직 첫 만남이네요! 바로 무료 등록해 드릴게요!","login_done":"다시 오신 걸 환영해요! 이제 바로 이어서 쓰시면 돼요!","signup_done":"무료 등록 완료! 열람권 1장을 받았어요. 마음에 드는 책을 바로 펼쳐 보세요!","subscribe_done":"구독 완료! 이제 광고 없이 마음껏 보시고 들으세요!","ticket_spend":"[[열람권 {B}장 → {A}장! ]]이제 끝까지 볼 수 있어요. 즐거운 독서 되세요!","ticket_add":"[[열람권 {B}장 → {A}장! ]]열람권이 들어왔어요. 마음에 드는 책에 써 보세요!","nyang_change":"[[게임머니 {B} → {A}! ]]냥이 들어왔어요. 신나게 놀아 보세요!","book_unlock":"책 전체가 열렸어요! 끝까지 편하게 읽어 보세요!","fortune_unlock":"풀이가 열렸어요! 오늘의 운을 찬찬히 살펴보세요!","ai_consult_done":"AI 정밀 인생 상담이 끝났어요! 궁금한 점을 다시 확인해 보세요!","ai_consult_login_hint":"로그인하시면 주문 번호 없이 바로 열려요!","game_win":"해냈어요! 승리예요! 정말 멋져요!","game_lose":"앗, 아까워요… 저랑 한 판 더 하고 기분 풀어요!","pet_feed":"냠냠! 밥 잘 먹었어요! 이제 50% 충전 완료!","pet_full":"100% 완충! 오늘은 집에서 푹 쉬어요. 고마워요!"},"en":{"login_guide":"No password! Sign in with your 6-digit PIN — on this device you’ll be signed in automatically from next time!","login_sent":"The 6-digit quick PIN pad is open! Just tap your 6 digits to log in!","login_unregistered":"Oh, it's our first meeting! Let me sign you up free right now!","login_done":"Welcome back! You can pick up right where you left off!","signup_done":"Signed up! You got 1 free book pass. Open any book you like and start reading!","subscribe_done":"You're subscribed! Enjoy ad-free reading and listening!","ticket_spend":"[[Book pass {B} → {A}! ]]Now you can read the whole book. Happy reading!","ticket_add":"[[Book pass {B} → {A}! ]]A book pass arrived! Use it on a book you like!","nyang_change":"[[Game money {B} → {A}! ]]Coins arrived! Have fun playing!","book_unlock":"The whole book is unlocked! Read comfortably to the end!","fortune_unlock":"Your full reading is open! Take a look at today's fortune!","ai_consult_done":"Your AI consultation is done! Feel free to review the details!","ai_consult_login_hint":"Sign in and it opens right away — no order number needed!","game_win":"You did it! You won! That was amazing!","game_lose":"Ooh, close one! Ready for a quick rematch?","pet_feed":"Yum! You ate well! 50% energy restored!","pet_full":"100% full! Rest at home today. Thank you!"},"ja":{"login_guide":"パスワードはありません！6桁の暗証番号ですぐログイン — この端末では次回から自動でログインされます！","login_sent":"6桁の暗証番号パッドが開きました！6桁を押すだけですぐログインできます！","login_unregistered":"あっ、はじめましてですね！今すぐ無料登録しますね！","login_done":"おかえりなさい！続きからすぐにご利用いただけますよ！","signup_done":"無料登録完了！閲覧券1枚をゲットしました。好きな本をすぐ開いてみてください！","subscribe_done":"登録完了！これで広告なしで読み放題・聞き放題です！","ticket_spend":"[[閲覧券 {B}枚 → {A}枚！ ]]これで最後まで読めます。楽しい読書を！","ticket_add":"[[閲覧券 {B}枚 → {A}枚！ ]]閲覧券が届きました。好きな本に使ってみてください！","nyang_change":"[[ゲームマネー {B} → {A}！ ]]コインが入りました。楽しく遊んでください！","book_unlock":"本の全文が開けました！最後までゆっくりお楽しみください！","fortune_unlock":"鑑定結果が開きました！今日の運勢をゆっくり見てみてください！","ai_consult_done":"AI 精密 人生相談が完了しました！気になる点をもう一度ご確認ください！","ai_consult_login_hint":"ログインすれば注文番号なしですぐ開きますよ！","game_win":"やりましたね！勝利です！すばらしい！","game_lose":"おしかったね… またいっしょにリベンジしよ！","pet_feed":"もぐもぐ！ごはんをしっかり食べました！50%回復です！","pet_full":"100%充電完了！今日はお家でゆっくり休んでくださいね。ありがとう！"},"zh":{"login_guide":"沒有密碼！用 6 位數簡易密碼就能登入 — 這台裝置下次起會自動登入！","login_sent":"6 位數簡易密碼鍵盤已打開！按 6 位數字就能馬上登入！","login_unregistered":"咦，我們是第一次見面呢！我馬上幫您免費註冊！","login_done":"歡迎回來！現在就可以從上次的地方繼續使用！","signup_done":"免費註冊完成！已獲得 1 張閱覽券。馬上打開您喜歡的書看看！","subscribe_done":"訂閱完成！現在可以無廣告盡情觀看和聆聽！","ticket_spend":"[[閱覽券 {B} 張 → {A} 張！ ]]現在可以讀到最後了。祝您閱讀愉快！","ticket_add":"[[閱覽券 {B} 張 → {A} 張！ ]]閱覽券已入帳。快用在喜歡的書上吧！","nyang_change":"[[遊戲金幣 {B} → {A}！ ]]金幣已入帳。盡情玩吧！","book_unlock":"整本書已解鎖！請舒舒服服地讀到最後！","fortune_unlock":"完整解讀已開啟！請慢慢看看今天的運勢！","ai_consult_done":"AI 精密人生諮詢已完成！可以再確認一下細節！","ai_consult_login_hint":"登入後就不用訂單編號，馬上就能開啟喔！","game_win":"太棒了！您贏了！真厲害！","game_lose":"差一點點！再來一局一起把心情充飽吧～","pet_feed":"嚼嚼！吃飽了！已恢復 50%！","pet_full":"100% 充能完成！今天就在家好好休息吧。謝謝您！"},"de":{"login_guide":"Kein Passwort! Melden Sie sich mit Ihrer 6-stelligen PIN an – auf diesem Gerät bleiben Sie ab dem nächsten Mal automatisch angemeldet!","login_sent":"Das 6-stellige PIN-Tastenfeld ist offen! Einfach 6 Ziffern tippen und schon sind Sie angemeldet!","login_unregistered":"Oh, unser erstes Treffen! Ich melde Sie sofort kostenlos an!","login_done":"Willkommen zurück! Sie können direkt dort weitermachen, wo Sie aufgehört haben!","signup_done":"Kostenlos angemeldet! 1 Gratis-Lesepass ist da. Öffnen Sie das Buch, das Ihnen gefällt!","subscribe_done":"Abo abgeschlossen! Jetzt genießen Sie Lesen und Hören ohne Werbung!","ticket_spend":"[[Lesepass {B} → {A}! ]]Jetzt können Sie das ganze Buch lesen. Viel Freude!","ticket_add":"[[Lesepass {B} → {A}! ]]Ein Lesepass ist angekommen! Lösen Sie ihn für ein Lieblingsbuch ein!","nyang_change":"[[Spielgeld {B} → {A}! ]]Münzen sind da! Viel Spaß beim Spielen!","book_unlock":"Das ganze Buch ist jetzt offen! Lesen Sie bequem bis zum Ende!","fortune_unlock":"Die vollständige Deutung ist offen! Schauen Sie sich Ihr heutiges Glück an!","ai_consult_done":"Ihre KI-Beratung ist fertig! Sehen Sie sich die Details in Ruhe an!","ai_consult_login_hint":"Anmelden und schon geht es ohne Bestellnummer los!","game_win":"Geschafft! Sie haben gewonnen! Wunderbar!","game_lose":"Knapp daneben. Beim nächsten Versuch klappt’s.","pet_feed":"Mhmm! Gut gefressen! 50 % aufgefüllt!","pet_full":"100 % voll! Ruh dich heute zu Hause aus. Danke!"},"fr":{"login_guide":"Pas de mot de passe ! Connectez-vous avec votre code PIN à 6 chiffres — sur cet appareil, la connexion sera automatique dès la prochaine fois !","login_sent":"Le pavé du code PIN à 6 chiffres est ouvert ! Tapez vos 6 chiffres pour vous connecter !","login_unregistered":"Oh, c’est notre première rencontre ! Je vous inscris gratuitement tout de suite !","login_done":"Bon retour ! Vous pouvez reprendre exactement là où vous en étiez !","signup_done":"Inscription gratuite terminée ! 1 passe de lecture reçu. Ouvrez le livre qui vous plaît !","subscribe_done":"Abonnement confirmé ! Profitez de la lecture et de l’écoute sans publicité !","ticket_spend":"[[Passe {B} → {A} ! ]]Vous pouvez maintenant lire le livre en entier. Bonne lecture !","ticket_add":"[[Passe {B} → {A} ! ]]Un passe de lecture est arrivé ! Utilisez-le pour un livre qui vous plaît !","nyang_change":"[[Monnaie de jeu {B} → {A} ! ]]Des pièces sont arrivées ! Amusez-vous bien !","book_unlock":"Le livre entier est déverrouillé ! Lisez confortablement jusqu’à la fin !","fortune_unlock":"La lecture complète est ouverte ! Découvrez votre chance du jour en douceur !","ai_consult_done":"Votre consultation IA est terminée ! Relisez les détails à votre rythme !","ai_consult_login_hint":"Connectez-vous et ça s’ouvre tout de suite, sans numéro de commande !","game_win":"Bravo ! Vous avez gagné ! C’était formidable !","game_lose":"Presque ! On réessaie ensemble ?","pet_feed":"Miam ! Bien mangé ! 50 % récupérés !","pet_full":"100 % ! Reposez-vous à la maison aujourd’hui. Merci !"},"es":{"login_guide":"¡Sin contraseña! Inicia sesión con tu PIN de 6 dígitos — en este dispositivo entrarás automáticamente la próxima vez.","login_sent":"¡Ya está abierto el teclado del PIN de 6 dígitos! ¡Pulsa tus 6 dígitos para entrar!","login_unregistered":"¡Vaya, es nuestra primera vez! ¡Le registro gratis ahora mismo!","login_done":"¡Bienvenido de nuevo! Puede seguir justo donde lo dejó.","signup_done":"¡Registro gratuito completado! Recibió 1 pase de lectura. ¡Abra el libro que más le guste!","subscribe_done":"¡Suscripción lista! Ahora disfrute de lectura y audio sin anuncios.","ticket_spend":"[[Pase {B} → {A}! ]]Ahora puede leer el libro completo. ¡Feliz lectura!","ticket_add":"[[Pase {B} → {A}! ]]¡Llegó un pase de lectura! Úselo en un libro que le guste.","nyang_change":"[[Moneda de juego {B} → {A}! ]]¡Llegaron monedas! ¡Diviértase jugando!","book_unlock":"¡El libro completo ya está abierto! Lea con calma hasta el final.","fortune_unlock":"¡La lectura completa está abierta! Mire con calma su suerte de hoy.","ai_consult_done":"¡Su consulta con IA ha terminado! Revise los detalles cuando quiera.","ai_consult_login_hint":"¡Inicia sesión y se abre al instante, sin número de pedido!","game_win":"¡Lo logró! ¡Ganó! ¡Qué maravilla!","game_lose":"¡Estuviste muy cerca! ¿Probamos otra partida?","pet_feed":"¡Ñam! ¡Comió bien! ¡50 % recuperado!","pet_full":"¡100 % completo! Hoy descanse en casa. ¡Gracias!"}},"intro":{"ko":{"guest":"안녕하세요! 반가워요! 데려가서 키워 주세요 · 무료 로그인하면 기록이 안전하게 이어져요!","owner":"오셨어요, 주인님! 오늘도 반가워요!","close":"닫기"},"en":{"guest":"Hello! So glad to see you! Take me home and let's grow together · free sign-in keeps your progress safe!","owner":"Welcome back, master! So happy to see you today too!","close":"Close"},"ja":{"guest":"こんにちは！はじめてですね！おうちに連れて帰って育ててくださいね · 無料ログインすると記録が安全に引き継がれます！","owner":"おかえりなさい、ご主人様！今日も会えてうれしいです！","close":"閉じる"},"zh":{"guest":"您好！很高興見到您！帶我回家一起養我吧 · 免費登入就能安全保存紀錄！","owner":"主人，您回來了！今天也很高興見到您！","close":"關閉"},"de":{"guest":"Hallo! Schön, dich zu sehen! Nimm mich mit und zieh mich groß · mit kostenloser Anmeldung bleibt dein Fortschritt sicher!","owner":"Willkommen zurück, Meister! Schön, dich heute wiederzusehen!","close":"Schließen"},"fr":{"guest":"Bonjour ! Ravi de te voir ! Adopte-moi et prends soin de moi · une connexion gratuite garde ta progression en sécurité !","owner":"Te revoilà, maître ! Content de te voir aujourd'hui aussi !","close":"Fermer"},"es":{"guest":"¡Hola! ¡Qué alegría verte! ¡Llévame a casa y cuídame · con el inicio de sesión gratuito tu progreso queda a salvo!","owner":"¡Ha vuelto, amo! ¡Qué alegría verle hoy también!","close":"Cerrar"}},"deterministic":true,"rules":{"game_win":{"face":"happy","mind":"+8","body":"+3","sound":true},"game_lose":{"face":"hungry","mind":"-2","body":"0","mindFloor":15,"vipProtected":true,"sound":true},"game_bigwin":{"celebration":"big_fly_to_avatar","face":"happy","mind":"+8","body":"+3"}}};
@@ -262,42 +271,32 @@
   }
 
   /* ---------------- 소리 (08:00~21:59 · knplay_sfx !== '0') ---------------- */
-  var lastSoundAt = 0;
   var lastSound = null;
   function currentHour() {
     var h = global.__KPB_TEST_HOUR__;
     if (typeof h === 'number' && h >= 0 && h <= 23) return h;
     return new Date().getHours();
   }
-  function soundBlockReason() {
-    try { if (global.localStorage.getItem('knplay_sfx') === '0') return 'muted'; } catch (e) {}
-    var h = currentHour();
-    if (!(h >= SOUND_FROM && h < SOUND_TO)) return 'night';
-    if (document.hidden || !navigator.userActivation || !navigator.userActivation.hasBeenActive) return 'idle';
-    if (Date.now() - lastSoundAt < 12000) return 'cooldown';
-    return '';
-  }
-  function playVoice() {
+  function playVoice(cue) {
     var p = petInfo();
-    var words = (I18N.soundWords && (I18N.soundWords[LANG] || I18N.soundWords.ko)) || { bark: 'Woof!', meow: 'Meow!' };
-    var utter = p.kind === 'kitten' ? (words.meow || 'Meow!') : (words.bark || 'Woof!');
-    var why = soundBlockReason();
-    if (why) {
-      lastSound = { type: 'sound', allowed: false, reason: why, file: p.sound, utter: utter, hour: currentHour() };
-      pushLog(lastSound);
-      return false;
+    var words = (I18N.soundWords && (I18N.soundWords[LANG] || I18N.soundWords.ko)) || {};
+    var event = { type: 'sound', allowed: false, reason: 'pending', file: p.sound, hour: currentHour(),
+      utter: p.kind === 'kitten' ? (words.meow || 'Meow!') : (words.bark || 'Woof!') };
+    lastSound = event;
+    if (event.hour < SOUND_FROM || event.hour >= SOUND_TO) {
+      event.reason = 'night';
+      pushLog(event);
+      return;
     }
-    lastSoundAt = Date.now();
-    var url = ASSETS + 'sound/' + p.sound;
-    lastSound = { type: 'sound', allowed: true, file: p.sound, url: url, utter: utter, hour: currentHour() };
-    pushLog(lastSound);
-    try {
-      var a = new Audio(url);
-      a.volume = 0.55;
-      var pr = a.play();
-      if (pr && pr.catch) pr.catch(function () {});
-    } catch (err) {}
-    return true;
+    global.kpPetVoice(cue, function (ok, why, file) {
+      event.allowed = ok;
+      event.reason = why;
+      if (ok) {
+        event.file = file + '.mp3';
+        event.url = ASSETS + 'sound/' + event.file;
+      }
+      pushLog(Object.assign({}, event));
+    });
   }
 
   /* ---------------- 모달 안 인라인 말풍선 ---------------- */
@@ -375,44 +374,30 @@
   }
 /* companion-motion-v2 */
 
-  // Measure the live top edge, not a guessed toast height. Watch only while a greeting is present.
-  var dockFrame=0;
-  var watchGift=null,measureGift=null,oldGift=null;
-  function trackGift() {
-    var el=document.getElementById('toast');
-    if (el===oldGift) return;
-    if (watchGift) watchGift.disconnect();
-    if (measureGift) measureGift.disconnect();
-    oldGift=el;
-    if (!el) return;
-    if (global.MutationObserver) {
-      watchGift=new MutationObserver(function(){if(introEl || toastEl)positionGreetings();});
-      watchGift.observe(el,{attributes:true,attributeFilter:['style','class','hidden'],childList:true,subtree:true,characterData:true});
-    }
-    if (global.ResizeObserver) {
-      measureGift=new ResizeObserver(function(){if(introEl || toastEl)positionGreetings();});
-      measureGift.observe(el);
-    }
-  }
+  // Track the header and the floating ticket control only while an overlay is on screen.
+  var dockFrame = 0;
   function positionGreetings() {
     if (dockFrame) global.cancelAnimationFrame(dockFrame);
-    dockFrame=0;
-    if (!introEl && !toastEl) return;
-    trackGift();
-    var vh=global.innerHeight, offset=0;
-    ['toast','km-toast','kp-react-toast'].forEach(function(id){
-      var box=document.getElementById(id);
-      if (!box || box.hidden) return;
-      var r=box.getBoundingClientRect(), css=getComputedStyle(box);
-      if (!r.width || !r.height || r.top<vh*.35 || r.top>=vh || css.visibility==='hidden' || +css.opacity===0) return;
-      offset=Math.max(offset,Math.ceil(vh-r.top+4));
-    });
-    [introEl,toastEl && layer].forEach(function(el){
-      if (!el) return;
-      var y=offset+'px';
-      if (el.style.getPropertyValue('--kp-alert-space')!==y) el.style.setProperty('--kp-alert-space',y);
-    });
-    dockFrame=global.requestAnimationFrame(positionGreetings);
+    dockFrame = 0;
+    var el = introEl || (toastEl && layer);
+    if (!el) return;
+    var head = document.getElementById('mpf'), cap = document.querySelector('#kphFloat .kphf-cap');
+    var y = head ? Math.max(0, Math.min(head.getBoundingClientRect().bottom, global.innerHeight * .22)) : 0;
+    if (isReaderPage()) {
+      document.querySelectorAll('.reader-hd,.pagetop,.topbar,.mz-progress').forEach(function (bar) {
+        var box = bar.getBoundingClientRect();
+        if (box.height > 0 && box.bottom <= global.innerHeight * .35) y = Math.max(y, box.bottom);
+      });
+    }
+    var edge = cap && cap.offsetHeight ? global.innerWidth - cap.getBoundingClientRect().left : 0;
+    var side = global.innerWidth < 740 ? Math.min(global.innerWidth * .29, Math.ceil(edge) + 10) : 12;
+    function set(name, n) {
+      var value = Math.round(n) + 'px';
+      if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+    }
+    set('--kp-greet-top', y + 12);
+    set('--kp-greet-side', Math.max(12, side));
+    dockFrame = global.requestAnimationFrame(positionGreetings);
   }
   function goHome(face,target,duration) {
     if (panelOpen() || !face || !target || !face.animate || isReducedMotion() || document.body.matches('.playing,.detail-open')) return false;
@@ -511,7 +496,7 @@
     positionGreetings();
     void toastEl.offsetWidth;
     toastEl.classList.add('is-on');
-    if (!/^game_/.test(item.eventKey)) playVoice();
+    playVoice(item.eventKey);
     pushLog({ type: 'show', eventKey: item.eventKey, text: item.text, lang: item.lang, duration: item.duration });
     scheduleHide(item);
   }
@@ -532,7 +517,7 @@
         var host = inline.parentNode;
         var box = buildInline(host, eventKey, txt, vars);
         try { box.classList.remove('is-pop'); void box.offsetWidth; box.classList.add('is-pop'); } catch (e1) {}
-        playVoice();
+        playVoice(eventKey);
         pushLog({ type: 'inline', eventKey: eventKey, text: txt, lang: LANG, ok: true });
         return true;
       }
@@ -568,6 +553,7 @@
       var reading = Math.max(4200, Math.min(7200, 2000 + Array.from(txt).length * (/^(ko|zh|ja)$/.test(LANG) ? 115 : 62)));
       if (quiet && (queue.length || showing && !showing.quiet)) return true;
       var qItem = { eventKey: eventKey, text: txt, lang: LANG, quiet: quiet, duration: Math.max(2400, Math.min(8000, Number(opts.duration) || (fixed ? base : Math.max(base,reading)))) };
+      if (eventKey === 'friendly_first_visit') qItem.duration = Math.max(qItem.duration, reading);
       queue.push(qItem);
       lastByKey[eventKey] = { ts: nowTs, item: qItem, count: 1 };
       if (queue.length > 2) queue.splice(0, queue.length - 2);
@@ -736,6 +722,7 @@
       positionGreetings();
       pushLog({ type: 'intro_show', mode: modeTxt, celebrate: !!opts.celebrate, night: night, text: msgText, lang: LANG, avatar: p.url, anim: animSrc || '', stage: p.stage || 'baby', breed: p.img || '' });
       /* 가벼운 인사 소리 1회 (소리 ON & 08:00~21:59 · 밤 자동 무음) */
+      if (!night && !panelOpen()) playVoice(opts.celebrate ? 'game_win' : 'hello');
       introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : 4800));
       return introEl;
     } catch (e) { pushLog({ type: 'intro_show', error: true }); return null; }
@@ -925,7 +912,7 @@
     animUrlFor: animUrlFor,
     animMap: ANIM_MAP,
     introActive: function () { return introActive; },
-    _resetSoundCooldown: function () { lastSoundAt = 0; },
+    _resetSoundCooldown: function () { if (global.KorenPetSound) global.KorenPetSound.reset(); },
     _setTestHour: function (h) { global.__KPB_TEST_HOUR__ = h; }
   };
   global.korenPetBubble = api;

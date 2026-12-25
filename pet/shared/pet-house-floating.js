@@ -125,13 +125,14 @@
   document.querySelectorAll('.kpb-avatar__img,.kpb-intro__pet').forEach(function(img){
     if (img.complete && img.src && !img.naturalWidth) substitutePortrait(img);
   });
-  // A silent nod stays inside the corner capsule. No new reader overlays or reward requests.
+  // Match the sound to the visible reaction without adding another overlay.
   var lastGreeting=0;
   function greet(kind) {
     if (!elHouse || document.hidden || Date.now()-lastGreeting<4500 ||
         document.body.matches('.playing,.detail-open') || !elHouse.getClientRects().length) return;
-    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     lastGreeting=Date.now();
+    if (kind !== 'touch' && global.kpPetVoice) global.kpPetVoice(kind);
+    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     elHouse.setAttribute('data-greet',kind);
     setTimeout(function(){elHouse.removeAttribute('data-greet');},1250);
   }
@@ -237,6 +238,7 @@
 
     elHouse.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
+      if (!open && global.kpPetVoice) global.kpPetVoice('hello');
       setOpen(!open);
     });
     elX.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); setOpen(false); });
@@ -347,6 +349,13 @@
       for (var m = 0; m < ms.length; m++) consider(ms[m]);
 
       var top = Math.round(best > 8 ? best + 8 : 8);
+      if (vw <= 1024 && document.body.classList.contains('c-page')) {
+        var hero = document.querySelector('#consultApp .c-hero');
+        if (hero) {
+          var anchor = Math.round(hero.getBoundingClientRect().top + global.scrollY + 4) + 'px';
+          if (root.style.getPropertyValue('--kphf-consult-top') !== anchor) root.style.setProperty('--kphf-consult-top', anchor);
+        }
+      }
       var mode = best > 8 ? 'top' : 'scroll';
       if (mode !== lastMode) { root.setAttribute('data-kphf-mode', mode); lastMode = mode; }
       if (top !== lastTop) {
@@ -378,8 +387,11 @@
   function kpSpotAtCapsule(top) {
     try {
       var vw = global.innerWidth || document.documentElement.clientWidth || 390;
-      var colL = vw - 56, colR = vw - 4;
-      var ns = document.querySelectorAll('.kp-spot, .kp-spot__disc');
+      var colL = vw - 76, colR = vw - 4;
+      var ns = document.querySelectorAll('.kp-spot, .kp-spot__disc, [data-kp-book-mid], .mz-freead, ins.adsbygoogle');
+      if (vw <= 1024 && document.body.classList.contains('c-page') && document.querySelector('.c-hero')) {
+        top = root.getBoundingClientRect().top;
+      }
       for (var i = 0; i < ns.length; i++) {
         var r = ns[i].getBoundingClientRect();
         if (r.width < 1 || r.height < 1) continue;
@@ -655,6 +667,7 @@
       if (!s || !s.kind) return;
       var res = core.feed(s);
       if (res && res.ok) {
+        if (global.kpPetVoice) global.kpPetVoice('thanks');
         try { if (global.korenPetBubble && typeof global.korenPetBubble.say === 'function') global.korenPetBubble.say((res.full && res.full.full) ? 'pet_full' : 'pet_feed'); } catch (e1) {}
         try {
           global.dispatchEvent(new CustomEvent('korenpet:react', { detail: { event: 'pet_feed', result: res, ms: 1500 } }));
