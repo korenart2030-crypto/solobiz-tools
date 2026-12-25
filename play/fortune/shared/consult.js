@@ -1151,7 +1151,12 @@
     }
     function check() {
       if(memberToken() || state.session || jget(K_SESSION) || g.KPInline.hidden() ||
-        doc.querySelector('#cChat:not([hidden]),#cCheckoutModal:not([hidden]),.c-lib-item'))remove();
+        doc.querySelector('#cChat:not([hidden]),.c-lib-item')) {
+        remove();
+        return;
+      }
+      // Keep the pending slot connected until the provider finishes loading.
+      node.toggleAttribute('inert', !!doc.querySelector('#cCheckoutModal:not([hidden])'));
     }
     var observer=new MutationObserver(check);
     ['cCheckoutModal','cChat','cLibraryBody'].forEach(function(id){
