@@ -1,10 +1,10 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v20-20261226g14';
+const CACHE = 'gameok-pwa-v21-20261226s16';
 const CORE = [
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
-  '/pet/shared/pet-event-bubble.js?v=20261226r13',
-  '/pet/shared/pet-snacks.js?v=20261226r13',
+  '/pet/shared/pet-event-bubble.js?v=20261226s16',
+  '/pet/shared/pet-snacks.js?v=20261226s16',
   './',
   './index.html',
   './ko/index.html',
@@ -56,7 +56,7 @@ const CORE = [
   '/play/shared/ticket-loop.js?v=20261226r13',
   '/play/shared/play.css?v=20261226g14',
   '/play/shared/master-frame.css?v=20261226r13',
-  '/play/shared/master-frame.mf5.js?v=20261226r13',
+  '/play/shared/master-frame.mf5.js?v=20261226s16',
   './__app-start-sync.html',
   '/play/shared/lang.js?v=20261223u8',
   '/play/shared/appmode.js?v=20261223u1',
@@ -178,7 +178,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=20261224w10',
   '/pet/shared/pet-host.js?v=20261224w10',
   '/pet/shared/pet-house-floating.css?v=20261225w7',
-  '/pet/shared/pet-house-floating.js?v=20261226r13'
+  '/pet/shared/pet-house-floating.js?v=20261226s16'
 ];
 
 const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;

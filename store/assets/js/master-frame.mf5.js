@@ -1132,7 +1132,16 @@
             var __openPad = function () {
               try {
                 if (window.KorenartPin6 && typeof window.KorenartPin6.openPad === 'function') {
-                  window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG });
+                  window.KorenartPin6.openPad({ mode: 'login', email: email, lang: LANG, onDone: function (data) {
+                    if (!data || !data.token) return;
+                    if (lsGet('korenart_member_token_v1') !== data.token) {
+                      saveSession(data.token, data.member, email);
+                      refresh();
+                      if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh();
+                      document.dispatchEvent(new CustomEvent('km:member'));
+                    }
+                    document.dispatchEvent(new CustomEvent('kp:pin-login-complete'));
+                  } });
                   closeAuth();
                   return true;
                 }
@@ -1215,7 +1224,7 @@
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
-        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261226r13'; s.defer = true;
+        var s = document.createElement('script'); s.id = 'kpb-js'; s.src = base + 'pet-event-bubble.js?v=20261226s16'; s.defer = true;
         document.head.appendChild(s);
       }
     } catch (eKb) {}

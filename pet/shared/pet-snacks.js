@@ -18,6 +18,94 @@
   const t = copy[lang];
   let state = null, owner = '', generation = 0, active = false, busy = false;
   let dialog, body, opener, note = '', panel, loaded = false;
+  let choice=10, resume=false, restoreTimer=0;
+  const backKey='kp_snack_return_v1';
+  function remember(flag) {
+    resume=flag;
+    try {
+      if(flag)w.sessionStorage.setItem(backKey,JSON.stringify({pack:choice,until:Date.now()+600000}));
+      else w.sessionStorage.removeItem(backKey);
+    }catch(_){}
+  }
+  function saved() {
+    try {
+      const r=JSON.parse(w.sessionStorage.getItem(backKey)||'null');
+      if(r && r.until>Date.now() && (r.pack===10 || r.pack===20))return r.pack;
+    } catch(_){}
+    return 0;
+  }
+  function login(pack,signup,email) {
+    choice=pack===20?20:10;
+    remember(true);
+    if(dialog && dialog.open)dialog.close();
+    const frame=w.KORENART_MASTER_FRAME;
+    if(!frame || !frame.openAuth){
+      if(!/^\/store\/ko\/?$/.test(location.pathname)){
+        location.assign('/store/ko/#snack-login');return;
+      }
+      if(w.KorenartMember){signup?w.KorenartMember.openSignup():w.KorenartMember.openFind();return;}
+      location.assign('/store/member/?open='+(signup?'signup':'find'));return;
+    }
+    frame.openAuth(signup?'signup':'login',{opener:opener,email:email||''});
+    const ov=d.getElementById('mpf-auth-ov');
+    if(!ov)return;
+    const title=ov.querySelector('#mpf-auth-title'), submit=ov.querySelector('#mpf-auth-submit');
+    const line=signup?'이메일을 등록하고 인증하면 간식을 살 수 있어요.':choice===20?'먼저 로그인해 주세요. 구독 회원은 같은 가격에 간식 20개를 받아요.':'먼저 로그인해 주세요. 간식 10개를 살 수 있어요.';
+    ov.dataset.snackGuide=line;
+    if(title)title.textContent=signup?'무료 이메일 등록':'간식 구매 · 이메일 로그인';
+    const cue=ov.querySelector('.kpb-text');
+    if(cue)cue.textContent=line;
+    else if(w.korenPetBubble && w.korenPetBubble.inline){
+      const host=ov.querySelector('[data-kpb-host]');
+      if(host)w.korenPetBubble.inline(host,'login_guide',line);
+    }
+    if(submit && !signup)submit.textContent='이메일 로그인 · 다음은 6자리 PIN';
+    const form=ov.querySelector('#mpf-auth-form');
+    if(!form)return;
+    const hint=node('p',signup?'이미 등록한 이메일이 있으신가요?':'처음이시면 이메일을 등록해 주세요.');
+    hint.style.cssText='margin:12px 0 6px;color:#334155;font-size:16px;line-height:1.45;word-break:keep-all';
+    const alt=node('button',signup?'로그인으로 돌아가기':'이메일 등록하기');
+    alt.type='button';alt.dataset.snackAction=signup?'login':'signup';
+    alt.style.cssText='display:block;width:100%;min-height:48px;padding:8px;font-size:17px;font-weight:800;border:1.5px solid #10368b;background:white;color:#10368b;border-radius:12px';
+    alt.onclick=()=>login(choice,!signup,ov.querySelector('#mpf-auth-email')?.value||'');
+    form.append(hint,alt);
+    const explain=title&&title.nextElementSibling;
+    if(!signup && explain && explain.tagName==='P')explain.textContent='이메일을 입력한 뒤 6자리 PIN으로 로그인해 주세요.';
+  }
+  function closePanel(sender) {
+    opener=sender && sender.isConnected?sender:d.querySelector('#kphFloat .kphf-house');
+    if(panel&&!panel.hidden) {
+      opener=d.querySelector('#kphFloat .kphf-house')||opener;
+      const x=panel.querySelector('.kphf-x');if(x)x.click();
+    }
+  }
+  function show() {
+    ensureDialog();
+    if(!dialog.open)dialog.showModal();
+    render();dialog.scrollTop=0;
+  }
+  function start(pack,sender) {
+    if(!domestic)return;
+    closePanel(sender);
+    choice=pack===20?20:10;
+    if(!token()){login(choice);return;}
+    if(!signed() || !active || owner!==token()){
+      remember(true);
+      if(!busy)refresh();
+      return;
+    }
+    remember(false);show();refresh();
+  }
+  function resumeIfReady(){
+    if(!resume||!domestic||busy)return;
+    if(!saved()){remember(false);return;}
+    if(!token())return;
+    if(d.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),#kpin6-ov,.kpin6-overlay,[data-kpin6-ov]'))return;
+    if(signed()&&active){remember(false);show();return;}
+    if(active&&!retryOnly && note===t[17]){login(choice);return;}
+    if(active&&note===t[18]){remember(false);show();return;}
+    if(retryOnly||!active){remember(false);ensureDialog();if(!dialog.open)dialog.showModal();render();}
+  }
   function token() { try { return w.localStorage.getItem(tk) || ''; } catch (_) { return ''; } }
   function amount(x) { return Number.isSafeInteger(x) && x >= 0; }
   function key(x) { return typeof x === 'string' && x.trim().length > 0; }
@@ -68,6 +156,15 @@
       '#kp-snacks :focus-visible,.kp-snacks-open:focus-visible{outline:3px solid #157091;outline-offset:2px}',
       '#kp-snacks [role=status]{color:#82410d;font-weight:700}#kp-snacks .pet-ok{display:block;margin:12px auto;width:110px;aspect-ratio:1;object-fit:cover;border-radius:50%}'
     ].join('\n');
+    css.textContent+=
+      'html body #kp-snacks .kp-snacks-summary [data-sale] .kps-heading,html body #kp-snacks .kp-snacks-summary [data-sale] .kps-note,html body #kp-snacks .kp-snacks-summary .kps-current{display:none!important}'+
+      'html body #kp-snacks .kps-options{margin:0!important}html body #kp-snacks .kps-offer[data-sale] .kps-tier[data-pack]{padding:8px 4px;gap:3px}'+
+      'html body #kp-snacks .kps-tier button.kps-buy{min-height:44px;margin:0}html body #kp-snacks .kp-checkout{padding-block:6px}'+
+      'html body #kp-snacks .kp-snacks-summary{margin:8px 0;padding:0;background:transparent}'+
+      'html body #kp-snacks .kp-snacks-summary .kps-offer{margin:0;padding:9px}'+
+      'html body #kp-snacks .kp-checkout{display:grid;gap:6px;text-align:center;word-break:keep-all;color:#10368b;font-size:17px;line-height:1.35}'+
+      'html body #kp-snacks .kp-checkout p{margin:0;text-align:left;font-size:15px}'+
+      'html body #kp-snacks .kp-checkout [data-snack-action=checkout]{background:#10368b!important;color:#fff!important;border-color:#10368b!important;font-size:18px;min-height:52px}';
     d.head.append(css);
   }
   const attempted = new Set();
@@ -103,7 +200,8 @@
     notice.setAttribute('role', 'status');
     notice.setAttribute('aria-live', 'polite');
     body = node('div');
-    dialog.append(header, summary, node('p', t[3]), meter, notice, body);
+    const cart=node('section','','kp-checkout');
+    dialog.append(header, summary, cart, meter, notice, body, node('p', domestic?'열람권은 임시 열람용이에요. 소장과 PDF 다운로드는 포함되지 않아요.':t[3]));
     dialog.addEventListener('close', () => {
       clearTimeout(timer);
       if (opener && opener.isConnected && !dialog.open) opener.focus({preventScroll:true});
@@ -121,25 +219,72 @@
     }
     if (!active) {
       d.querySelectorAll('.kp-snacks-open').forEach(e => e.remove());
-      if (dialog && dialog.open) dialog.close();
+      if (dialog && dialog.open) {
+        dialog.querySelector('.kp-checkout').replaceChildren();
+        dialog.removeAttribute('data-left');
+      }
     }
   }
   function render() {
     place();
-    if (!dialog || !dialog.open || !active) return;
+    if (!dialog || !dialog.open) return;
+    const cart=dialog.querySelector('.kp-checkout');
+    cart.replaceChildren();
+    if(!active){
+      body.replaceChildren();
+      dialog.querySelector('.kp-snacks-summary').replaceChildren();
+      meter.hidden=true;notice.hidden=false;notice.textContent=retryOnly?t[14]:t[15];
+      body.append(button(t[10], 'refresh'));return;
+    }
     const last = d.activeElement && d.activeElement.dataset.snackAction;
     const member = signed(), waiting = member && (state.pending || state.ready);
     const pct = !waiting ? 0 : state.ready ? 100 : amount(state.progress) ? Math.min(100, state.progress) : 0;
     const price=dialog.querySelector('.kp-snacks-summary');
     if (typeof w.KPSnackCard==='function') {
-      const plan=member && state.pack_units===20;
+      const plan=!!(member && state.pack_units===20);
+      if(plan)choice=20;
       const existing=price.querySelector('.kps-offer');
-      if (!existing || existing.dataset.plan!==(plan?'vip':'standard')) {
-        price.replaceChildren(w.KPSnackCard(lang,{vip:plan,available:domestic,onSubscribe:function(){
-          dialog.close();
-          if(w.KORENART_SUB_MODAL && w.KORENART_SUB_MODAL.open)w.KORENART_SUB_MODAL.open();
-          else location.assign('/store/'+lang+'/#adfree-sub');
-        }}));
+      if (!existing || existing.dataset.plan!==(plan?'vip':'standard') || existing.dataset.choice!==String(choice)) {
+        const card=w.KPSnackCard(lang,{vip:plan,available:domestic,selected:choice,onChoose:function(n){
+          choice=plan?20:n;
+          render();
+          const selected=price.querySelector('[data-pack="'+choice+'"] button');
+          if(selected)selected.focus({preventScroll:true});
+        },onSubscribe:subscribe});
+        card.dataset.choice=String(choice);
+        price.replaceChildren(card);
+      }
+    }
+    if(domestic){
+      const units=member&&state.pack_units;
+      const url=member && [10,20].includes(units) && checkout(state.checkout);
+      const upgrade=!!url && !retryOnly && choice===20 && units===10;
+      const guide='먼저 구독에 가입해 주세요. 간식은 구독료와 별도로 결제해요.';
+      if(!upgrade)cart.append(node('p','간식 1개당 5분 이내에 열람권 1장과 3,000만 냥을 받아요. 구독료와 별도인 1회 결제예요.'));
+      if(!member||upgrade)cart.append(node('strong',member?guide:'간식 구매는 이메일 로그인 후 가능해요.'));
+      else if(units===20)cart.append(node('strong','구독 혜택 적용 중 · 20개'));
+      if(!member){
+        cart.append(button('이메일 로그인하고 구매하기','login','primary'));
+      } else if(upgrade) {
+        const b=button('먼저 구독하고 2배 받기','checkout','primary');
+        b.disabled=busy||retryOnly;cart.append(b);
+      } else if(url&&!busy&&!retryOnly){
+        const link=node('a',(units===20?'구독 회원 · 간식 20개':'일반 회원 · 간식 10개')+' 구매하기 · 2,900원');
+        link.dataset.snackAction='checkout';link.href=url;link.target='_blank';
+        link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';
+        link.addEventListener('click',e=>{
+          if(busy||retryOnly||!signed()||!active||state.pack_units!==units||url!==checkout(state.checkout)||!link.isConnected){
+            e.preventDefault();if(!token())login(choice);else refresh();
+          }
+        });
+        cart.append(link);
+      } else {
+        const b=button(busy?'회원 혜택 확인 중…':'구매 가능 여부 다시 확인','refresh');
+        b.disabled=busy;cart.append(b);
+      }
+      if(member&&!upgrade){
+        cart.append(node('p','로그인한 이메일과 같은 주소로 결제해 주세요. 결제 시 구독 상태로 수량이 정해져요.'));
+        cart.append(node('p','구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요.'));
       }
     }
     meter.hidden = !waiting;
@@ -154,7 +299,7 @@
     notice.hidden = !message;
     body.replaceChildren();
     if (!member) {
-      body.append(button(t[9], 'login', 'primary'));
+      if(!domestic)body.append(button(t[9], 'login', 'primary'));
     } else {
       body.append(node('strong', t[4].replace('{n}', String(state.remaining))));
       if (!waiting) {
@@ -164,26 +309,7 @@
       } else if (state.ready && key(state.grant_id) && attempted.has(state.grant_id) && !busy) {
         body.append(button(t[6], 'claim', 'primary'));
       }
-      if(domestic){body.append(node('p','로그인한 계정과 같은 이메일로 결제해 주세요. 표시한 총 보상은 전부 사용했을 때 기준입니다. 결제할 때의 구독 상태에 따라 수량이 정해져요. 해지해도 남은 간식은 유지되고 다음 구매부터 10개예요. 구매 후 7일 이내 모두 미사용 시 전액 환불을 요청할 수 있어요.'));}
-      const url = domestic && [10,20].includes(state.pack_units) ? checkout(state.checkout) : '';
-      if (url && !busy && !retryOnly) {
-        const link = node('a', (state.pack_units===20?'VIP 간식 20개':'일반 간식 10개')+' 구매 · 2,900원');
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.referrerPolicy = 'no-referrer';
-        link.addEventListener('click', function (e) {
-          if (busy || !signed() || !active || url !== checkout(state.checkout)) {
-            e.preventDefault();
-            refresh();
-          }
-        });
-        body.append(link);
-      } else if (domestic && !url) {
-        const buy = button(t[15], 'purchase');
-        buy.disabled = true;
-        body.append(buy);
-      }
+      if(domestic)body.append(node('p','총 보상은 간식을 모두 사용했을 때 기준이에요. 구독을 해지해도 받은 간식은 남고 다음 구매부터는 10개예요.'));
     }
     const check = button(t[10], 'refresh');
     check.disabled = busy;
@@ -256,6 +382,7 @@
       state = null;
       active = false;
       owner = now;
+      if(dialog && dialog.open)dialog.close();
       attempted.clear();
       shown.clear();
       busy = false;
@@ -334,7 +461,9 @@
         if (token() !== owner) refresh();
         else {
           render();
-          if (receipt) celebrate();
+          d.dispatchEvent(new CustomEvent('kp:snack-plan'));
+        if (receipt) celebrate();
+        else resumeIfReady();
           schedule();
         }
       }
@@ -343,8 +472,11 @@
   function refresh() { return run(null); }
   function act(action, sender) {
     if (action === 'close') { dialog.close(); return; }
+    if (action === 'refresh') {refresh();return;}
     if (!active || token() !== owner) { refresh(); return; }
+    if (action==='checkout' && !busy && !retryOnly && signed() && checkout(state.checkout) && choice===20 && state.pack_units===10) {subscribe();return;}
     if (action === 'open') {
+      choice=signed()&&state.pack_units===20?20:10;
       opener = sender;
       if (panel && !panel.hidden) {
         opener = d.querySelector('#kphFloat .kphf-house') || sender;
@@ -357,6 +489,7 @@
       refresh();
       return;
     }
+    if (action === 'login' && domestic) {login(choice);return;}
     if (action === 'login') {
       dialog.close();
       const frame = w.KORENART_MASTER_FRAME;
@@ -366,7 +499,7 @@
       return;
     }
     if (busy) return;
-    if (action === 'refresh') { refresh(); return; }
+
     if (!signed() || !dialog.open) return;
     if (action === 'feed' && !retryOnly && !state.pending && !state.ready && state.remaining && key(state.feed_id)) {
       run({action:'feed',feed_id:state.feed_id});
@@ -374,6 +507,11 @@
       attempted.add(state.grant_id);
       run({action:'claim',grant_id:state.grant_id});
     }
+  }
+  function subscribe() {
+    if(dialog&&dialog.open)dialog.close();
+    if(w.KORENART_SUB_MODAL && w.KORENART_SUB_MODAL.open) w.KORENART_SUB_MODAL.open();
+    else location.assign('/store/'+lang+'/#adfree-sub');
   }
   function watch() {
     const found = d.querySelector('#kphFloat .kphf-panel');
@@ -389,7 +527,12 @@
     if (mounted) return;
     mounted = true;
     style();
+    if(domestic && saved()){choice=saved();resume=true;}
     watch();
+    if(domestic&&location.hash==='#snack-login'){
+      try{history.replaceState(history.state,'',location.pathname+location.search);}catch(_){}
+      if(token()){remember(true);refresh();}else login(choice);
+    } else if(resume && token())refresh();
     if (!panel) {
       const observer = new MutationObserver(() => {
         const host = d.getElementById('kphFloat');
@@ -400,13 +543,24 @@
     const visible = () => !!(dialog && dialog.open || panel && !panel.hidden || d.getElementById('mealTimer'));
     function change() { if (visible() || owner !== token()) refresh(); }
     d.addEventListener('km:member',change);
+    d.addEventListener('kp:pin-login-complete',()=>{if(resume)refresh();});
+    d.addEventListener('click',e=>{
+      if(!resume || !e.target.closest)return;
+      if(e.target.closest('[data-mpf-auth="close"],#kpin6-ov [data-kpin6-close]')||e.target.id==='mpf-auth-ov')remember(false);
+    },true);
+    d.addEventListener('keydown',e=>{
+      if(resume && e.key==='Escape' && d.querySelector('#mpf-auth-ov,#kpin6-ov'))remember(false);
+    },true);
+    if(domestic)new MutationObserver(()=>{
+      if(resume && !busy && token()){clearTimeout(restoreTimer);restoreTimer=setTimeout(resumeIfReady,80);}
+    }).observe(d.body,{childList:true});
     w.addEventListener('storage',e => { if (!e.key || e.key === tk) change(); });
     d.addEventListener('visibilitychange',() => { if (d.hidden) clearTimeout(timer); else change(); });
     w.addEventListener('pageshow',e => { if (e.persisted) change(); });
     w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
     w.addEventListener('online',change);
   }
-  w.KPPetSnacks = Object.freeze({refresh});
+  w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0});
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
 })(window, document);

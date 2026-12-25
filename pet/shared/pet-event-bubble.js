@@ -1227,7 +1227,7 @@
         host.setAttribute('data-kpb-dialog',cues[mode]);
         anchor.parentNode.insertBefore(host,anchor.nextSibling);
       }
-      var line=(lines[LANG]||lines.en)[mode];
+      var line=auth && root.dataset.snackGuide || (lines[LANG]||lines.en)[mode];
       if (box) box.querySelector('.kpb-text').textContent=line;
       else box=buildInline(host,auth?'login_guide':cues[mode],line);
       if (!box) return;
