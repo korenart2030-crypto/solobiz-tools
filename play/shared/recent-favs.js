@@ -17,7 +17,7 @@
   if (window.__KN_RECENT_FAVS__) return;
   window.__KN_RECENT_FAVS__ = true;
 
-  var MAX = 3;   /* unified-4tab-vault-patch — 고정 「🗂️ 내 보관함」 칩과 함께 한 줄 4칸 */
+  var MAX = 3; // Content cards only. Navigation stays in the heading.
   var MIN_VISITS = 2;
   var MAX_ITEMS = 80;
   var MOUNT_ID = 'recent-favs';
@@ -511,7 +511,7 @@
       /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도(게임·운세 모두) 박스를 늘 보여 주고, 비면 따뜻한 1줄 안내 */
 
       var box = document.createElement('div');
-      box.className = 'rfs__box';
+      box.className = 'rfs__box kcx-shortcuts';
       var head = document.createElement('div');
       head.className = 'rfs__head';
       var b = document.createElement('b');
@@ -519,9 +519,12 @@
       b.textContent = TITLE[LANG] || TITLE.en;
       head.appendChild(b);
       box.appendChild(head);
+      var actions = document.createElement('div');
+      actions.className = 'kcx-pillwrap';
+      head.appendChild(actions);
 
       var row = document.createElement('div');
-      row.className = 'rfs__row' + (list.length ? '' : ' rfs__row--solo');
+      row.className = 'rfs__row';
 
       list.forEach(function (info) {
         var chip;
@@ -565,14 +568,14 @@
         var vic = document.createElement('span'); vic.className = 'rfs__ico'; vic.setAttribute('aria-hidden', 'true'); vic.textContent = '🗂️';
         var vtt = document.createElement('span'); vtt.className = 'rfs__t'; vtt.textContent = VAULT_LABEL[LANG] || VAULT_LABEL.en;
         vc.appendChild(vic); vc.appendChild(vtt);
-        row.appendChild(vc);
+        actions.appendChild(vc);
       }
       if (!list.length) {
         var em = document.createElement('p');
         em.className = 'rfs__empty';
         em.setAttribute('data-rfs-empty', '1');
         em.textContent = ((EMPTY[MODE] || EMPTY.game)[LANG]) || EMPTY.game.en;
-        box.appendChild(em);
+        head.insertBefore(em, actions);
       }
       if (row.childNodes.length) box.appendChild(row);
 

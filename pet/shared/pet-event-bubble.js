@@ -395,6 +395,19 @@
       var value = Math.round(n) + 'px';
       if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
     }
+    // Leave the library and shortcut cards visible during a first visit.
+    if (introEl && !introEl.classList.contains('is-celebrate')) {
+      var shortcuts = document.querySelector('#my-shortcuts .kcx-shortcuts, #recent-favs .kcx-shortcuts');
+      var stage = shortcuts && introEl.querySelector('.kpb-intro__stage');
+      if (stage) {
+        var bounds = shortcuts.getBoundingClientRect();
+        var limit = global.innerHeight - stage.offsetHeight - 24;
+        if (bounds.height && bounds.top < y + 24 && bounds.bottom > y) {
+          y = Math.max(y, Math.min(bounds.bottom, limit));
+          if (!cap || y >= cap.getBoundingClientRect().bottom) side = 12;
+        }
+      }
+    }
     set('--kp-greet-top', y + 12);
     set('--kp-greet-side', Math.max(12, side));
     dockFrame = global.requestAnimationFrame(positionGreetings);

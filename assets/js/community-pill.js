@@ -2,7 +2,7 @@
  * 2026-12-24 kcx community-activation patch (#70381) — staged; applied by community_patch/apply.py.
  * - Reads the page language from the URL path (/store|play|shop/.. /{lang}/..) or <html data-lang|lang>.
  * - Finds the 「내 보관함」 chip rendered by my-shortcuts.js (book tab) / recent-favs.js (game·fortune tabs)
- *   — [data-ms-vault] / [data-rfs-vault] — and appends a small right-aligned pill right under that row.
+ *   — [data-ms-vault] / [data-rfs-vault] — and groups the two navigation links beside the heading.
  * - shop page has no vault chip: the pill goes into the shop top bar (.sh-grp) instead.
  * - No target="_blank" (same window), no numeric reward copy, single language only.
  * - Keeps watching with a MutationObserver because the vault chip is rendered asynchronously.
@@ -58,7 +58,12 @@
   function place() {
     try {
       if (document.querySelector('[data-kcx-pill]')) return true;
-      /* 1) book / game / fortune tabs — right under the vault chip row (vault row is nowrap 4-slot; no squeeze) */
+      // Share the shortcut header with the library link. Older versions have only a row.
+      var actions = document.querySelector('.kcx-shortcuts .kcx-pillwrap');
+      if (actions) {
+        actions.appendChild(makePill());
+        return true;
+      }
       var v = document.querySelector('[data-ms-vault], [data-rfs-vault]');
       if (v && v.parentNode && v.parentNode.parentNode) {
         var row = v.parentNode;

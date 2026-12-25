@@ -18,7 +18,7 @@
   var KEY = '';
   var LEGACY_KEY = '';
   var SESS_KEY = 'kn_my_shortcuts_sess_v2';
-  var MAX = 3;            /* 1줄 최대 바로가기 수 (unified-4tab-vault-patch-2026-12-24 — 고정 🗂️ 내 보관함 칩과 함께 4칸) */
+  var MAX = 3; // Content cards only. Navigation stays in the heading.
   var MIN_VISITS = 2;     /* 2회 이상 방문(재방문)한 분에게만 */
   var MAX_ITEMS = 80;     /* 기억해 두는 항목 상한 */
   var MAX_TITLE = 120;
@@ -520,7 +520,7 @@
       var list = buildList();
       /* 2026-12-24 v3 (#66878) — 즐겨찾기가 없어도 박스를 늘 보여 주고, 비면 따뜻한 1줄 안내를 둔다 */
       var box = document.createElement('div');
-      box.className = 'ms__box';
+      box.className = 'ms__box kcx-shortcuts';
       var head = document.createElement('div');
       head.className = 'ms__head';
       var b = document.createElement('b');
@@ -528,20 +528,23 @@
       b.textContent = TITLE[LANG] || TITLE.en;
       head.appendChild(b);
       box.appendChild(head);
+      var actions = document.createElement('div');
+      actions.className = 'kcx-pillwrap';
+      head.appendChild(actions);
 
       if (!list.length) {
         var em = document.createElement('p');
         em.className = 'ms__empty';
         em.setAttribute('data-ms-empty', '1');
         em.textContent = EMPTY[LANG] || EMPTY.en;
-        box.appendChild(em);
+        head.insertBefore(em, actions);
       }
       /* unified-4tab-vault-patch — 내가 본 책·웹툰(최대 3) + 맨 끝 고정 「🗂️ 내 보관함」 칩 */
       var row = document.createElement('div');
-      row.className = 'ms__row' + (list.length ? '' : ' ms__row--solo');
+      row.className = 'ms__row';
       for (var i = 0; i < list.length; i++) row.appendChild(makeChip(list[i]));
-      row.appendChild(makeVaultChip());
-      box.appendChild(row);
+      actions.appendChild(makeVaultChip());
+      if (list.length) box.appendChild(row);
 
       while (host.firstChild) host.removeChild(host.firstChild);
       host.appendChild(box);
