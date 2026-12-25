@@ -172,7 +172,7 @@
       function drawGame() {
         over = true; busy = false;
         status.textContent = KP.t('drawTitle');
-        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
+        holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
         KP.logic.morris9.live = { win: false, draw: true };
       }
       var status = KP.h('div', { class: 'statusbar v6status', 'data-mr-status': '1' });

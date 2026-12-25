@@ -401,20 +401,10 @@
       msg.className = 'cm-msg';
       jsonPost(API + '/post', payload).then(function (j) {
         msg.className = 'cm-msg is-ok';
-        msg.textContent = (j.message || TX.postedOk || '') + (j.credit_granted ? (TX.creditOk || '') : '');
+      var credited = j.credit_granted && payload.token && payload.token === localStorage.getItem('korenart_member_token_v1');
+      msg.textContent = (j.message || TX.postedOk || '') + (credited ? (TX.creditOk || '') : '');
         try { titleEl.value = ''; bodyEl.value = ''; } catch (e) {}
-        if (j.credit_granted) {
-          try {
-            var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
-            if (m && typeof m === 'object') {
-              if (typeof j.free_credits === 'number') m.free_credits = j.free_credits;
-              else m.free_credits = (Number(m.free_credits) || 0) + 1;
-              localStorage.setItem('korenart_member_v1', JSON.stringify(m));
-              document.dispatchEvent(new CustomEvent('km:member', { detail: { member: m } }));
-            }
-          } catch (e) {}
-          try { if (window.KTlLoop && window.KTlLoop.refreshBadges) window.KTlLoop.refreshBadges(true); } catch (e) {}
-        }
+      if (credited && window.KPTicketLedger) window.KPTicketLedger.refresh();
         setTab(cat, true);
         loadFeed();
       }).catch(function (e) {

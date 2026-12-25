@@ -146,7 +146,7 @@
     if (typeof s.gains.patMind !== 'number') s.gains.patMind = 0;
     if (typeof s.stampCount !== 'number') s.stampCount = 0;
     if (typeof s.stampTotal !== 'number') s.stampTotal = 0;
-    if (typeof s.freeTickets !== 'number') s.freeTickets = 0;
+    s.freeTickets = 0;
     if (typeof s.fullCount !== 'number') s.fullCount = 0;
     if (typeof s.condDay !== 'string') s.condDay = '';
     if (typeof s.fullDoneDay !== 'string') s.fullDoneDay = '';
@@ -346,24 +346,18 @@
     s.fullDoneDay = fk;
     s.fullCount = (s.fullCount || 0) + 1;
     var res = awardGameMoneyToState(s, FULL_BONUS);
-    var prev = s.stampCount || 0;
-    var next = (prev >= STAMP_GOAL) ? 1 : (prev + 1);
-    s.stampCount = next;
-    s.stampTotal = (s.stampTotal || 0) + 1;
-    var ticket = 0;
-    if (next === STAMP_GOAL) {
-      ticket = TICKET_REWARD;
-      s.freeTickets = (s.freeTickets || 0) + ticket;
-      grantTicketToState(s, ticket);
-    }
+    var ledger = global.KPTicketLedger;
+    var status = ledger && ledger.gameStatus();
+    var prev = status ? Number(status.pet_stamps) || 0 : 0;
+    s.stampCount = prev;
+    s.freeTickets = 0;
+    if (ledger && ledger.authenticated()) ledger.petStamp().then(function (reply) {
+      if (!reply || !ledger.authenticated()) return;
+      s.stampCount = reply.stamps;
+      if (reply.granted && !reply.duplicate) toast(ticketToast());
+    });
     return { full: true, already: false, fullBonus: FULL_BONUS, viaWallet: res.viaWallet,
-      stampBefore: prev, stamp: next, ticket: ticket, freeTickets: s.freeTickets || 0 };
-  }
-  function grantTicketToState(s, n) {
-    // Free reading ticket bridge stub: hosts may provide window.KorenartTickets.add(n)
-    var w = global.KorenartTickets;
-    if (w && typeof w.add === 'function') { try { w.add(n); } catch (e) {} }
-    return s.freeTickets || 0;
+      stampBefore: prev, stamp: prev, ticket: 0, freeTickets: ledger ? ledger.total() : 0 };
   }
 
   function feed(s, now) {

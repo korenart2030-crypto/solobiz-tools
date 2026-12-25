@@ -252,10 +252,10 @@
       box.appendChild(vipStripEl());
       var row = KP.h('div', { class: 'roommodal__btns' });
       var startBtn = KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-big-start': '1', onclick: function () { closeModal(); startBig(gameId); } }, KP.t('bigStart'));
-      var exBtn = KP.h('button', { class: 'btn btn--book', type: 'button', 'data-nyang-exchange': '1', onclick: function () {
+      var exBtn = KP.h('button', { class: 'btn btn--book', type: 'button', 'data-nyang-exchange': '1', onclick: async function () {
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (KP.nyang.exchangeTicket()) { if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
+        if (await KP.nyang.exchangeTicket()) { if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
         else if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
       } }, KP.t('nyangExchange'));
       row.appendChild(startBtn); if (!appMode()) row.appendChild(exBtn);
@@ -365,8 +365,8 @@
       try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircA = KPInstallReward.cta('game'); if (ircA) box.appendChild(ircA); } } catch (eIRA) {}
       var row = KP.h('div', { class: 'roommodal__btns' });
       /* ① 열람권 1장 → 1,000만 냥 충전 */
-      row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
-        if (KP.nyang.exchangeTicket()) {
+      row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: async function () {
+        if (await KP.nyang.exchangeTicket()) {
           if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
           if (KP.nyang.bal() < __minA) openAllIn(gameId,stage,mode);
           else if (!KP.cur || KP.cur.id !== gameId) KP.openGame(gameId,stage);
@@ -486,8 +486,8 @@
       var btns = KP.h('div', { class: 'allinbox__btns' });
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
-      tBtn.addEventListener('click', function () {
-        if (KP.nyang.exchangeTicket()) {
+      tBtn.addEventListener('click', async function () {
+        if (await KP.nyang.exchangeTicket()) {
           if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk'));
           KP.nyang.refresh();
           try { if (KP.flashTickets) KP.flashTickets(); } catch (e1) {}
@@ -547,14 +547,14 @@
       } else delta = 0;
       big.rounds++;
       var line = KP.h('div', { class: 'nyangline', 'data-nyang-delta': String(delta) }, [
-        KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(Math.abs(delta)) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(Math.abs(delta)) }) : '') }),
+        KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(Math.abs(delta)) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(Math.abs(delta)) }) : KP.t('drawTitle')) }),
         KP.h('span', { text: ' · ' + KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) })
       ]);
       if (info && info.nyang && info.nyang.mult > 1) line.appendChild(KP.h('span', { class: 'nyang-mult', text: ' ' + KP.t('nyangMult', { m: info.nyang.mult }) }));
       if (box) { var ctr = box.querySelector('.ctrls'); if (ctr) { box.insertBefore(line, ctr); box.insertBefore(vipStripEl(), ctr); } else box.appendChild(line); }
       KP.nyang.refresh();
       /* 잔고 소진(올인)·다음 판 부족: 별도 모달로 바로 튕기지 않고 결과 화면 안에서 패배+올인 연출을 먼저 보여준다 */
-      if (KP.nyang.bal() < minStake(ctx.id, stage0)) {
+      if (outcome !== 'draw' && KP.nyang.bal() < minStake(ctx.id, stage0)) {
         if (box) fillBrokeBox(box, ctx.id, stage0, 'big');
         else setTimeout(function () { openAllIn(ctx.id, stage0, 'big'); }, 500);
       }
@@ -765,9 +765,7 @@
         if (d.host_invite_reward && d.host_invite_reward > 0 && room.seat === 1) {
           var n = Number(d.host_invite_reward) || 0;
           if (n > 0) {
-            if (KP.tickets && KP.tickets.add) KP.tickets.add(n, 'duel_invite');
-            KP.toast(KP.t('duelInviteReward'));
-            if (KP.act && KP.act.show) KP.act.show('🎁', KP.t('duelInviteReward'), { sfx: 'gogo', speak: KP.t('duelInviteReward'), ms: 1500 });
+            if (window.KPTicketLedger) window.KPTicketLedger.refresh();
             apiPost('/ack', { code: r, token: t, kind: 'invite' }).catch(function () {});
           }
         }
@@ -850,27 +848,30 @@
       ]);
     }
     function finishDuel(result, info) {
-      if (!room) return Promise.resolve(null);
+      if (!room || room.finishing) return Promise.resolve(null);
+      var finishing = room;
+      finishing.finishing = true;
       var r = room.code, t = room.token, seat = room.seat, gameId = room.gameId, stage = KP.cur ? KP.cur.stage : 0;
       stopPoll();
       /* 마지막 수 POST가 끝난 뒤에 결과 POST (최종 수가 상대에게 전달되도록 순서 보장) */
       return Promise.resolve().then(function () { return moveChain; }).then(function () {
         return apiPost('/result', { code: r, token: t, result: result, uid: uid() });
       }).then(function (d) {
-        var stake = (KP.room.stakeOfStage ? KP.room.stakeOfStage(gameId, info, KP.cur ? KP.cur.stage : 0) : KP.room.stakeOf(gameId, info));
+        if (room !== finishing) return null;
+        if (d.your_result === 'win' || d.your_result === 'loss' || d.your_result === 'draw') result = d.your_result;
+        var stake = (KP.room.stakeOfStage ? KP.room.stakeOfStage(gameId, info, stage) : KP.room.stakeOf(gameId, info));
         var delta = 0;
         if (result === 'win') { delta = stake; KP.nyang.add(stake); }
         else if (result === 'loss') { delta = -Math.min(KP.nyang.bal(), stake); KP.nyang.sub(Math.abs(delta)); }
         var reward = Number(d.reward) || 0;
-        if (reward > 0 && KP.tickets && KP.tickets.add) KP.tickets.add(reward, 'duel_win');
+        if (reward > 0 && window.KPTicketLedger) window.KPTicketLedger.refresh();
         var daily = d.daily || { used: 0, cap: 2 };
         var box = KP.h('div', { class: 'result duelresult', 'data-duel-result': result, role: 'status' });
         box.appendChild(KP.h('h3', { text: result === 'win' ? KP.t('duelYouWin') : (result === 'draw' ? KP.t('duelDraw') : KP.t('duelYouLose')) }));
-        if (result === 'win') box.appendChild(KP.h('p', { text: reward > 0 ? KP.t('duelWinReward') : KP.t('duelWinCapped') }));
-        else box.appendChild(KP.h('p', { text: KP.t('duelLoseNoLoss') }));
+        if (result === 'loss') box.appendChild(KP.h('p', { text: KP.t('duelLoseNoLoss') }));
         box.appendChild(KP.h('p', { class: 'duelresult__daily', text: KP.t('duelDaily', { u: daily.used }) }));
         box.appendChild(KP.h('div', { class: 'nyangline', 'data-nyang-delta': String(delta) }, [
-          KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(delta) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(-delta) }) : '') }),
+          KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(delta) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(-delta) }) : KP.t('drawTitle')) }),
           KP.h('span', { text: ' · ' + KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) })
         ]));
         box.appendChild(KP.room.vipStripEl());
@@ -882,13 +883,13 @@
           var holder = document.getElementById('gv-body');
           if (holder) holder.appendChild(box);
         }
-        if (KP.nyang.bal() < KP.room.minStake(gameId, stage)) { try { KP.room.fillBrokeBox(box, gameId, stage, 'duel'); } catch (eB) {} }
+        if (result !== 'draw' && KP.nyang.bal() < KP.room.minStake(gameId, stage)) { try { KP.room.fillBrokeBox(box, gameId, stage, 'duel'); } catch (eB) {} }
         KP.nyang.refresh();
         room = null; handler = null; enteredShown = false;
         KP.room.afterRoundCheck({ id: gameId, stage: stage });
         try { KP.track && KP.track('duel_result', { game_id: gameId, result: result, reward: reward }); } catch (e) {}
         return d;
-      }).catch(function () { room = null; return null; });
+      }).catch(function () { if (room === finishing) room = null; return null; });
     }
     function waitingResult(c, box, outcome) {
       /* 대기 중 AI 한 판 종료 → 2초 카운트 후 같은 스테이지 다음 AI 판 자동 시작 (친구 입장 시 즉시 1:1 전환) */

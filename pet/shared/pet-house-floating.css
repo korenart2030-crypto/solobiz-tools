@@ -326,13 +326,14 @@ html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket.k
   max-width:54px;padding-inline:2px;font-size:13px;
 }
 @media (max-width:760px){
-  html body:has(#kphFloat) #recent-favs .rfs__box:has([data-kcx-pill]){
+  html body:has(#kphFloat) #recent-favs .rfs__box:has([data-kcx-pill]),
+  html body:has(#kphFloat) #my-shortcuts .ms__box:has([data-kcx-pill]){
     padding-right:68px!important;
   }
-  html body:has(#kphFloat) #recent-favs .kcx-pillwrap{
+  html body:has(#kphFloat) :is(#recent-favs,#my-shortcuts) .kcx-pillwrap{
     min-width:0;
   }
-  html body:has(#kphFloat) #recent-favs .kcx-pill{
+  html body:has(#kphFloat) :is(#recent-favs,#my-shortcuts) .kcx-pill{
     overflow-wrap:anywhere;
   }
 }

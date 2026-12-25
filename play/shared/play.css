@@ -2329,6 +2329,7 @@ main#hub{max-width:960px}
 .hubsearch{
   grid-area:search; display:flex; align-items:center; gap:6px; background:var(--r4-panel);
   border:1px solid var(--r4-line2); border-radius:8px; padding:3px 9px; box-shadow:none; min-height:40px;
+  min-width:0; width:100%; box-sizing:border-box;
 }
 .hubsearch__ico{font-size:17px; line-height:1; filter:grayscale(1); opacity:.7}
 .hubsearch__in{flex:1 1 auto; min-width:0; border:0; outline:0; font-size:17px; font-weight:600; background:transparent; color:var(--r4-ink); font-family:inherit; padding:5px 2px}
@@ -4069,3 +4070,27 @@ html body main#hub #hub-games-grid h4.hcat__subtitle:first-child{margin-top:5px!
 }
 
 html:lang(ko) body main#hub #hub-games-grid :is(.fortune-slim__txt,.gcard__title){word-break:keep-all!important;overflow-wrap:anywhere;text-wrap:pretty}
+
+/* Keep the result heading and close control clear of the companion greeting. */
+body.playing #kpb-layer:has([data-kpb-event^="game_"]){
+  padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 0;
+}
+body.playing #kpb-layer .kpb-toast[data-kpb-event^="game_"]{
+  flex-direction:row;gap:10px;align-items:center;
+}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-avatar{height:42px;width:42px}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-bubble{padding:6px 10px}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-text{font-size:16px;line-height:1.3}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-bubble::after{
+  top:auto;left:-7px;bottom:calc(50% - 7px);transform:rotate(45deg);
+}
+body.playing #gameview .result.result--modal{
+  top:calc(env(safe-area-inset-top,0px) + 84px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 100px);
+}
+/* The medal belongs in the score card, leaving the score and action buttons readable. */
+body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__badge,
+body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__burst{display:none}
+body.playing #gameview .result--celebrate > h3::before{
+  content:"🏆";display:inline-block;margin-inline-end:.4em;font-size:.9em;
+}

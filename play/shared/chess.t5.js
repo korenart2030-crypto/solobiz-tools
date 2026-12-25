@@ -139,7 +139,8 @@
           var cc = c + dc; if (cc < 0 || cc > 7) continue;
           var tsq = r1 * 8 + cc, tp = bd[tsq];
           if (tp && colorOf(tp) !== color) addPawn(moves, sq, tsq, p, r1 === lastRow);
-          else if (!tp && pos.ep === tsq) moves.push({ from: sq, to: tsq, piece: p, ep: true });
+          else if (!tp && pos.ep === tsq && r === (color === 'w' ? 3 : 4) &&
+            bd[r * 8 + cc] === (color === 'w' ? 'p' : 'P')) moves.push({ from: sq, to: tsq, piece: p, ep: true });
         }
       } else if (t === 'N') {
         for (var i = 0; i < 8; i++) {
@@ -292,7 +293,12 @@
   function sqName(sq) { return 'abcdefgh'[sq & 7] + (8 - (sq >> 3)); }
 
   /* 무승부 규칙 도우미: 반복 국면 키 · 기물 부족 */
-  function positionKey(pos) { return pos.board.join('') + '|' + pos.turn + '|' + pos.castle + '|' + pos.ep; }
+  function positionKey(pos, moves) {
+    // Keep empty squares and castling rights. A pinned pawn cannot capture en passant.
+    var ep = -1;
+    if (pos.ep >= 0 && (moves || legalMoves(pos)).some(function (m) { return m.ep; })) ep = pos.ep;
+    return pos.board.join(',') + '|' + pos.turn + '|' + (pos.castle || '') + '|' + ep;
+  }
   function insufficientMaterial(bd) {
     var pieces = [];
     for (var i = 0; i < 64; i++) { var p = bd[i]; if (!p) continue; var t = p.toLowerCase(); if (t === 'k') continue; pieces.push({ t: t, sq: i }); }
@@ -324,7 +330,7 @@
       var pos = initialPos();
       var over = false, busy = false, sel = -1, legal = [], lastMv = null;
       var snaps = [];
-      var posCount = {}, halfMove = 0; posCount[positionKey(pos)] = 1;
+      var posCount = {}, halfMove = 0, historyKeys = []; posCount[positionKey(pos)] = 1;
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.board({ cols: 8, rows: 8, cls: 'board--chess', onCell: onCell });
@@ -356,8 +362,15 @@
       }
       /* 매 수 뒤 무승부 판정: 50수 · 3회 반복 · 기물 부족 */
       function notePosition(mv, cap) {
+        var replies = legalMoves(pos);
+        if (!replies.length) {
+          if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
+          else endDraw(KP.t('chessStalemate'));
+          return true;
+        }
         halfMove = (cap || /^[Pp]$/.test(mv.piece || '')) ? 0 : halfMove + 1;
-        var k = positionKey(pos); posCount[k] = (posCount[k] || 0) + 1;
+        var k = positionKey(pos, replies); posCount[k] = (posCount[k] || 0) + 1;
+        if (!D) historyKeys.push(k);
         if (insufficientMaterial(pos.board)) { endDraw(drawMsg('mat')); return true; }
         if (halfMove >= 100) { endDraw(drawMsg('m50')); return true; }
         if (posCount[k] >= 3) { endDraw(drawMsg('rep')); return true; }
@@ -440,21 +453,15 @@
       }
       function play(mv) {
         KP.clear(promoBox);
-        snaps.push({ pos: pos, lastMv: lastMv });
+        if (!D) snaps.push({ pos: pos, lastMv: lastMv, halfMove: halfMove, count: historyKeys.length });
         var cap = capInfo(mv, pos.board);
         pos = applyMove(pos, mv);
         lastMv = mv; sel = -1; legal = [];
         afterMoveFx(mv, cap);
         if (cap) vc('me', 'capture', '', { clip: 'japatta', ko: true, ms: 1300 });
-        if (notePosition(mv, cap)) return;
-        if (inCheck(pos.board, pos.turn) && legalMoves(pos).length) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
         if (D) { D.send({ from: mv.from, to: mv.to, promo: mv.promo || '' }); applied++; }
-        var moves = legalMoves(pos);
-        if (!moves.length) {
-          if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
-          else endDraw(KP.t('chessStalemate'));
-          return;
-        }
+        if (notePosition(mv, cap)) return;
+        if (inCheck(pos.board, pos.turn)) vc('me', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
         if (D) { statusText(); return; }
         busy = true; statusText(); status.textContent = KP.t('aiThinking');
         __t(function () {
@@ -466,13 +473,7 @@
           afterMoveFx(ai, capAi);
           if (capAi) vc('opp', 'lost', '', { clip: 'japatta', ko: true, ms: 1300 });
           if (notePosition(ai, capAi)) return;
-          if (inCheck(pos.board, pos.turn) && legalMoves(pos).length) vc('opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
-          var mv2 = legalMoves(pos);
-          if (!mv2.length) {
-            if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b');
-            else endDraw(KP.t('chessStalemate'));
-            return;
-          }
+          if (inCheck(pos.board, pos.turn)) vc('opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
           statusText();
         }, 700);
       }
@@ -481,7 +482,11 @@
         KP.clear(promoBox);
         var s = snaps.pop();
         pos = s.pos; lastMv = s.lastMv; sel = -1; legal = [];
-        posCount = {}; posCount[positionKey(pos)] = 1; halfMove = 0;
+        while (historyKeys.length > s.count) {
+          var key = historyKeys.pop();
+          if (--posCount[key] === 0) delete posCount[key];
+        }
+        halfMove = s.halfMove;
         paint(); statusText();
       }
       function endGame(whiteWon) {
@@ -504,21 +509,29 @@
         over = true; busy = false;
         if (D) { statusText(KP.t('duelDraw')); paint(); D.finish('draw', {}); return; }
         statusText(KP.t('drawTitle'));
-        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: msg }));
+        holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: msg }));
+      }
+      function recordedMove(m) {
+        return legalMoves(pos).find(function (x) {
+          return x.from === m.from && x.to === m.to && (!x.promo || x.promo === (m.promo || 'Q'));
+        });
       }
       if (D) {
         (D.moves || []).forEach(function (it) {
-          var m = it.m; if (!m) return;
-          var mv = legalMoves(pos).filter(function (x) { return x.from === m.from && x.to === m.to; })[0];
-          if (mv) { pos = applyMove(pos, mv); lastMv = mv; }
+          var m = it.m; if (!m || over) return;
+          var mv = recordedMove(m); if (!mv) return;
+          var captured = mv.ep || !!pos.board[mv.to];
+          pos = applyMove(pos, mv); lastMv = mv;
+          notePosition(mv, captured);
         });
+        if (over) return;
         applied = (D.moves || []).length;
         D.watch(function (moves) {
           if (over) return;
           while (applied < moves.length) {
             var m = moves[applied].m; applied++;
             if (!m) continue;
-            var mv = legalMoves(pos).filter(function (x) { return x.from === m.from && x.to === m.to; })[0];
+            var mv = recordedMove(m);
             if (!mv) continue;
             var capD = capInfo(mv, pos.board);
             pos = applyMove(pos, mv); lastMv = mv;
@@ -527,10 +540,9 @@
             if (capD && KP.fx && KP.fx.captureGhost) { var dc = board.cells[capD.sq >> 3][capD.sq & 7]; if (dc) KP.fx.captureGhost(dc, capD.html, 'chess'); }
             if (capD && trays) { var dc2 = board.cells[capD.sq >> 3][capD.sq & 7]; try { trays.fly(dc2, capD.html, colorOf(mv.piece) === mySide ? 'mine' : 'opp', 'chess'); } catch (eC2) {} }
             if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'chessMove');
-            var nm = legalMoves(pos);
             paint();
-            if (nm.length && inCheck(pos.board, pos.turn)) vc(myMv ? 'me' : 'opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
-            if (!nm.length) { if (inCheck(pos.board, pos.turn)) endGame(pos.turn === 'b'); else endDraw(KP.t('chessStalemate')); return; }
+            if (notePosition(mv, capD)) return;
+            if (inCheck(pos.board, pos.turn)) vc(myMv ? 'me' : 'opp', 'check', '', { clip: 'janggun', ko: true, text: KP.t('chessCheck'), ms: 1450 });
           }
           sel = -1; legal = []; paint(); statusText();
         });

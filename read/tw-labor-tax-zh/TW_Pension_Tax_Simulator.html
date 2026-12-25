@@ -10,7 +10,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>退休金與稅務試算器｜2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件</title>
+<title>退休金與稅務試算器｜2027 台灣勞保·勞退·退休金與綜合所得稅節稅實戰套件</title>
 <style>
 :root{--paper:#FDFBF6;--ink:#17211D;--ink2:#37443D;--muted:#6B6659;--rule:#D8D0BF;--forest:#10322B;--forest2:#1D5B4C;--gold:#B4813A;--gold2:#F6EDDD;--soft:#F3EEE2;--red:#A6321F;--green:#2C6B5E;--panel:#FFFFFF}
 *{box-sizing:border-box}
@@ -85,10 +85,10 @@ footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;font-si
 <body>
 <header>
  <div class="wrap">
-  <div class="kick">KORENART PRESS · 2027 台灣勞保・勞退・退休金與綜合所得稅節稅實戰套件</div>
+  <div class="kick">KORENART PRESS · 2027 台灣勞保·勞退·退休金與綜合所得稅節稅實戰套件</div>
   <h1>退休金與稅務試算器</h1>
-  <p class="sub">TW_Pension_Tax_Simulator.html — 勞保老年年金 vs 一次領損益平衡（SVG）・勞退 6% 自提節稅與複利・綜所稅 5 段累進與標準 vs 列舉判定（SVG）</p>
-  <div class="badges"><span class="badge">PC・平板・手機自適應（Responsive）</span><span class="badge">∞ 永久保存（終身存取）</span><span class="badge">離線可用・資料只存在你的裝置</span><span class="badge">原價 US$19.99 → <span class="price">特價 US$4.99</span>（75% OFF）</span></div>
+  <p class="sub">TW_Pension_Tax_Simulator.html — 勞保老年年金 vs 一次領損益平衡（SVG）·勞退 6% 自提節稅與複利·綜所稅 5 段累進與標準 vs 列舉判定（SVG）</p>
+  <div class="badges"><span class="badge">PC·平板·手機自適應（Responsive）</span><span class="badge">∞ 永久保存（終身存取）</span><span class="badge">離線可用·資料只存在你的裝置</span><span class="badge">原價 US$19.99 → <span class="price">特價 US$4.99</span>（75% OFF）</span></div>
  </div>
 </header>
 <main><div data-mz-ad="top-slim"></div>
@@ -187,7 +187,7 @@ footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;font-si
 <div class="layout">
  <div>
   <section class="card">
-   <h2>③ 綜合所得稅（115・116 年度）：輸入資料</h2>
+   <h2>③ 綜合所得稅（115·116 年度）：輸入資料</h2>
    <div class="row">
     <div class="field"><label>薪資所得總額（元）</label><input type="number" id="t_salaryIncome" min="0" step="10000" value="900000"></div>
     <div class="field"><label>其他所得（利息、股利、租金等，元）</label><input type="number" id="t_otherIncome" min="0" step="10000" value="0"></div>
@@ -483,10 +483,10 @@ function savingTable(){const sals=[30300,45800,60800,80200,150000], rates=[5,12,
  function renderPension(){
    var r=calcPension(readPension());
    $('kMonthly').textContent=r.eligible?('NT$ '+fmt(r.monthly)):'不可月領';
-   $('sMonthly').textContent=r.eligible?((r.baseStyle==='B'?'B 式':'A 式')+'・'+Math.round(r.factor*100)+'%・年領 '+fmt(r.annual)):('年資 '+r.years+' 年（需滿 15 年）');
+   $('sMonthly').textContent=r.eligible?((r.baseStyle==='B'?'B 式':'A 式')+'·'+Math.round(r.factor*100)+'%·年領 '+fmt(r.annual)):('年資 '+r.years+' 年（需滿 15 年）');
    $('kLump').textContent='NT$ '+fmt(r.lumpAmount);
    $('sLump').textContent=r.lumpMonths+' 個月×'+fmt(r.avgSalary)+'（老年一次金 '+fmt(r.oneTimeBasic)+'）';
-   if(r.beAge>=0){$('kBe').textContent=r.beAge.toFixed(1)+' 歲';$('sBe').textContent='第 '+r.beYears.toFixed(2)+' 年追平'+(r.discount>0?('・折現 '+r.discount*100+'%：'+(r.beDiscAge>=0?r.beDiscAge.toFixed(1)+' 歲':'永不追平')):'');}
+   if(r.beAge>=0){$('kBe').textContent=r.beAge.toFixed(1)+' 歲';$('sBe').textContent='第 '+r.beYears.toFixed(2)+' 年追平'+(r.discount>0?('·折現 '+r.discount*100+'%：'+(r.beDiscAge>=0?r.beDiscAge.toFixed(1)+' 歲':'永不追平')):'');}
    else {$('kBe').textContent='—';$('sBe').textContent='年資未滿 15 年';}
    $('kDiff').textContent=fmt(r.lifeAge)+' 歲：'+(r.diffLife>=0?'+':'')+fmt(r.diffLife)+' 元';
    $('sDiff').textContent='累計月領 '+fmt(r.cumLife)+' − 一次領 '+fmt(r.lumpAmount);
@@ -532,11 +532,11 @@ function savingTable(){const sals=[30300,45800,60800,80200,150000], rates=[5,12,
  function renderLabor(){
    var r=calcLabor(readLabor());
    $('kSelfM').textContent='NT$ '+fmt(r.selfMonthly);
-   $('sSelfM').textContent='年自提 '+fmt(r.annualSelf)+' 元・雇主 '+fmt(r.employerMonthly)+' 元';
+   $('sSelfM').textContent='年自提 '+fmt(r.annualSelf)+' 元·雇主 '+fmt(r.employerMonthly)+' 元';
    $('kSaving').textContent='NT$ '+fmt(r.annualSaving);
-   $('sSaving').textContent='稅率 '+r.bracket+'%・'+r.years+' 年累計 '+fmt(r.cumSaving)+' 元（名目）';
+   $('sSaving').textContent='稅率 '+r.bracket+'%·'+r.years+' 年累計 '+fmt(r.cumSaving)+' 元（名目）';
    $('kFvTotal').textContent='NT$ '+fmt(r.fvTotal);
-   $('sFvTotal').textContent=r.years+' 年・報酬 '+Math.round(r.ret*100)+'%・自提部分 '+fmt(r.selfFV);
+   $('sFvTotal').textContent=r.years+' 年·報酬 '+Math.round(r.ret*100)+'%·自提部分 '+fmt(r.selfFV);
    $('kPensionM').textContent='NT$ '+fmt(r.monthlyPension);
    $('sPensionM').textContent='（只有雇主：'+fmt(r.monthlyPensionEmployerOnly)+'）';
    var vd=$('laborVerdict');
@@ -578,7 +578,7 @@ function savingTable(){const sals=[30300,45800,60800,80200,150000], rates=[5,12,
    $('kTax').textContent='NT$ '+fmt(r.chooseTax);
    $('sTax').textContent='標準 '+fmt(r.taxStd)+' ／ 列舉 '+fmt(r.taxItem);
    $('kNet').textContent='NT$ '+fmt(r.chooseNet);
-   $('sNet').textContent='總額 '+fmt(r.gross)+'・基本生活費差額 '+fmt(r.chooseBasic);
+   $('sNet').textContent='總額 '+fmt(r.gross)+'·基本生活費差額 '+fmt(r.chooseBasic);
    $('kRate').textContent=r.marginal+'% ／ '+(r.effective*100).toFixed(2)+'%';
    $('sRate').textContent='邊際稅率／有效稅率';
    var adv=$('taxAdvice');
@@ -635,16 +635,16 @@ function savingTable(){const sals=[30300,45800,60800,80200,150000], rates=[5,12,
  loadAll(); renderAll();
 })();
 </script>
-<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261225w6" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261225w6" defer></script>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=20261225w6" defer></script><script src="https://korenart.kr/assets/js/monetize.js?v=20261225w7" defer></script>
 <script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
-<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261224w11" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261225w6" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261225w6" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=20261224w11" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=20261225w7" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=20261225w7" defer></script>
 <script src="/assets/js/back-to-top.js?v=20261224bt2" defer></script>
 
 <!-- WAVE14-PET-HOUSE-20261224 -->
-<link rel="stylesheet" href="/pet/shared/pet-house-floating.css?v=20261225w6" data-kp-pet-house="css">
+<link rel="stylesheet" href="/pet/shared/pet-house-floating.css?v=20261225w7" data-kp-pet-house="css">
 <script src="/pet/shared/i18n/zh.js?v=20261225w6" defer></script>
-<script src="/pet/shared/pet-live-adapter.js?v=20261224w10" defer></script>
-<script src="/pet/shared/pet-core.js?v=20261224w10" defer></script>
-<script src="/pet/shared/pet-house-floating.js?v=20261225w6" data-lang="zh" data-room="/pet/zh/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
+<script src="/pet/shared/pet-live-adapter.js?v=20261225w7" defer></script>
+<script src="/pet/shared/pet-core.js?v=20261225w7" defer></script>
+<script src="/pet/shared/pet-house-floating.js?v=20261225w7" data-lang="zh" data-room="/pet/zh/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
 <!-- /WAVE14-PET-HOUSE-20261224 -->
 <!--W15SPOT-B:BEGIN--><script src="https://korenart.kr/assets/wave15/js/kp-sub-spotlight.js?v=20261225w6" defer></script><!--W15SPOT-B:END--></body></html>

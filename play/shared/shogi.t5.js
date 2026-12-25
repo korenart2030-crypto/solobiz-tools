@@ -288,7 +288,7 @@
       var over = false, busy = false, sel = -1, selDrop = 0, legal = [], lastFrom = -1, lastTo = -1;
       var posCount = {}; posCount[stateKey(state)] = 1;
       function bumpRep() { var k = stateKey(state); posCount[k] = (posCount[k] || 0) + 1; return posCount[k] >= 4; } /* 千日手(4회 동일 국면) → 무승부 */
-      function drawGame() { over = true; busy = false; status.textContent = KP.t('v6_draw'); holder.appendChild(ctx.loseStage({ title: KP.t('v6_draw'), sub: KP.t('shogiWinSub', { w: wLabel, lv: stName }) })); }
+      function drawGame() { over = true; busy = false; status.textContent = KP.t('v6_draw'); holder.appendChild(ctx.draw({ title: KP.t('v6_draw') })); }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var handRow = KP.h('div', { class: 'selrow', id: 'shogi-hand' });

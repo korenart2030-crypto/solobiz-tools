@@ -8,7 +8,6 @@
   var IS_KORENART_HOST = /(^|\.)korenart\.kr$/i.test(location.hostname || '');
   var K_CNT = 'knplay_rounds_v1', K_COOLDOWN = 'knplay_install_cooldown_v1', K_INSTALLED = 'knplay_installed_v1';
   var K_REWARD = 'knplay_install_reward_v1', K_BOOKVIEW = 'knplay_bookviews_v1';
-  var K_PICKLE = 'korenart_pickle_bonus_v1';          /* korenart.kr 스토어와 공용: {remaining, at} (30일 보존) */
   var K_PASS = 'knplay_allgames_pass_v1';             /* KP.gate 와 공용: {left, at} — 전 게임 N판 프리패스 */
   var COOLDOWN_ROUNDS = 4;                            /* '나중에' 닫기 후 4판 동안 다시 띄우지 않음 */
   var deferred = null, modal = null, rewardModal = null, shownThisSession = false;
@@ -124,7 +123,7 @@
   try {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        try { navigator.serviceWorker.register('../sw.js?v=20261225w6', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e1) {} }).catch(function () {}); } catch (e) {}
+        try { navigator.serviceWorker.register('../sw.js?v=20261225w7', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e1) {} }).catch(function () {}); } catch (e) {}
       });
     }
   } catch (e) {}
@@ -328,43 +327,10 @@
   }
 
   /* ---------- 설치 즉시 보상 (게임: 전 게임 10판 프리패스 + 책 무료 열람권 2장 / 책: 열람권 3장) ---------- */
-  function addBookTickets(n) {
-    try { if (window.KPTicketLedger && KPTicketLedger.add) { KPTicketLedger.add(n, { kind: 'gain', source: 'install_legacy' }); return; } } catch (eL) {}
-    var o = jget(K_PICKLE) || { remaining: 0, at: Date.now() };
-    if (typeof o === 'number') o = { remaining: o, at: Date.now() };
-    var cur = (o && typeof o.remaining === 'number') ? o.remaining : 0;
-    if (o && o.at && (Date.now() - Number(o.at)) > 30 * 24 * 60 * 60 * 1000) cur = 0;   /* 만료된 옛 보너스는 0부터 */
-    jset(K_PICKLE, { remaining: Math.max(0, cur) + n, at: Date.now() });
-  }
   /* ::KP_INSTALL_REWARD_20261223:: 1회 보상 3종(열람권 +3 · 게임머니 3,000단위 · 24h 광고 없음) — 단일 구현은 ticket-loop.js 의 window.KPInstallReward */
   function grantInstallReward(source) {
     if (window.KPInstallReward && window.KPInstallReward.grant) { try { return window.KPInstallReward.grant(source || 'game'); } catch (eIR) {} }
     return false;
-  }
-  function grantInstallRewardLegacy(source) {
-    var had = jget(K_REWARD);
-    if (had && had.claimed) { showRewardCard(had, true); return; }
-    var src = source || 'game';
-    var rec = { claimed: true, at: Date.now(), pass: 10, tickets: (src === 'book' ? 3 : 2), source: src };   /* 책 설치 보상 = 열람권 3장 */
-    rec.pass = (src === 'book') ? 0 : 10;
-    jset(K_REWARD, rec);
-    /* 프리패스: KP.gate 와 공용 */
-    if (rec.pass > 0) {
-      var p = jget(K_PASS) || { left: 0, at: Date.now() };
-      jset(K_PASS, { left: Math.max(0, Number(p.left) || 0) + rec.pass, at: Date.now() });
-    }
-    /* 책 무료 열람권: korenart.kr 스토어 공용 키(korenart_pickle_bonus_v1)에 가산 */
-    addBookTickets(rec.tickets);
-    /* 회원 토큰 있으면 서버 DB에도 기록 */
-    try {
-      var tk = (KP.gate && KP.gate.token) ? KP.gate.token() : '';
-      if (tk) fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'play_unlock', token: tk, method: 'app_install', game_id: '', lang: KP.lang }) }).catch(function () {});
-    } catch (e) {}
-    KP.track('install_reward_granted', { pass: rec.pass, tickets: rec.tickets, source: rec.source });
-    KP.toast(KP.t('installRewardToast'));
-    try { if (KP.refreshKeepBar) KP.refreshKeepBar(); } catch (e) {}
-    showRewardCard(rec, false);
   }
   function showRewardCard(rec, already) {
     if (rewardModal && rewardModal.parentNode) rewardModal.parentNode.removeChild(rewardModal);

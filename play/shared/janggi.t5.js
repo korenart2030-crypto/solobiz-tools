@@ -348,10 +348,11 @@
       var bd = initBoard(), turn = 'p', over = false, busy = false, sel = -1, myMoves = [], lastFrom = -1, lastTo = -1;
       /* 무승부: 같은 국면 3회 반복(repetition) 또는 120수 연속 캡처 없음 */
       var posCount = {}, quietMoves = 0;
-      posCount[bd.join('') + '|' + turn] = 1;
+      function posKey() { return bd.join(',') + '|' + turn; }
+      posCount[posKey()] = 1;
       function notePos(captured) {
         quietMoves = captured ? 0 : quietMoves + 1;
-        var k = bd.join('') + '|' + turn;
+        var k = posKey();
         posCount[k] = (posCount[k] || 0) + 1;
         if (posCount[k] >= 3 || quietMoves >= 120) { drawGame(); return true; }
         return false;
@@ -366,8 +367,9 @@
       }
       function drawGame() {
         over = true; busy = false;
+        if (D) { statusText(KP.t('duelDraw')); paint(); D.finish('draw', {}); return; }
         statusText(KP.t('drawTitle'));
-        var dbox = ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') });
+        var dbox = ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') });
         addGuideBtn(dbox);
         holder.appendChild(dbox);
       }
@@ -537,21 +539,21 @@
       }
       function fly(ms) { try { if (ms && ms.from != null) KP.flyMove(pts[Math.floor(ms.to / W)][ms.to % W], Math.floor(ms.from / W), ms.from % W, Math.floor(ms.to / W), ms.to % W); } catch (e) {} }
       function play(mv) {
-        var wasCheckMe = inCheck(bd, 'p');   /* 이번 수 전에 내가 장군을 받고 있었는지 */
+        var wasCheckMe = inCheck(bd, turn);   /* 이번 수 전에 내가 장군을 받고 있었는지 */
         var capP = bd[mv.to] || '', capPhtml = '';
         if (capP) { var cc0 = pts[Math.floor(mv.to / W)][mv.to % W]; capPhtml = cc0 ? cc0.innerHTML : ''; }
         bd = applyMove(bd, mv); lastFrom = mv.from; lastTo = mv.to; sel = -1; myMoves = [];
+        turn = other(turn);
         if (KP.sfx) KP.sfx.play(capP ? 'capture' : 'piece');
         paint(); fly(mv);
         if (capP) capFx(mv.to, capPhtml, capP);
         if (D) {
-          var o = other(mySide);
-          if (inCheck(bd, o)) jvoice('jcheck', '☝️', '장군!', 'me');
-          else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!', 'me');
-          var oppM = legalMoves(bd, o);
-          if (!oppM.length || kingSq(bd, o) < 0) { jvoice('jouitongsu', '👑', '외통수!', 'me'); duelFinish(mySide); return; }
-          turn = o; statusText();
           D.send({ from: mv.from, to: mv.to }); applied++;
+          if (inCheck(bd, turn)) jvoice('jcheck', '☝️', '장군!', 'me');
+          else if (wasCheckMe) jvoice('jmungun', '🛡️', '멍군!', 'me');
+          if (kingSq(bd, turn) < 0 || !legalMoves(bd, turn).length) { jvoice('jouitongsu', '👑', '외통수!', 'me'); duelFinish(mySide); return; }
+          if (notePos(!!capP)) return;
+          statusText();
           return;
         }
         if (inCheck(bd, 'a')) jvoice('jcheck', '☝️', '장군!', 'me');
@@ -559,7 +561,7 @@
         var opp = legalMoves(bd, 'a');
         if (!opp.length || kingSq(bd, 'a') < 0) { winGame(); return; }
         if (notePos(!!capP)) return;   /* 반복 3회·120수 무진전 → 무승부 */
-        turn = 'a'; busy = true; statusText();
+        busy = true; statusText();
         __t(function () {
           var wasCheckA = inCheck(bd, 'a');   /* AI가 장군을 피하는 수인지 */
           var ai = aiMove(bd, lv, rnd);
@@ -568,6 +570,7 @@
           var capA = bd[ai.to] || '', capAhtml = '';
           if (capA) { var cca = pts[Math.floor(ai.to / W)][ai.to % W]; capAhtml = cca ? cca.innerHTML : ''; }
           bd = applyMove(bd, ai); lastFrom = ai.from; lastTo = ai.to;
+          turn = 'p';
           if (KP.sfx) KP.sfx.play(capA ? 'capture' : 'piece');
           paint(); fly(ai);
           if (capA) capFx(ai.to, capAhtml, capA);
@@ -576,7 +579,7 @@
           var mine = legalMoves(bd, 'p');
           if (!mine.length || kingSq(bd, 'p') < 0) { loseGame(); return; }
           if (notePos(!!capA)) return;   /* 반복 3회·120수 무진전 → 무승부 */
-          turn = 'p'; statusText(); paint();
+          statusText();
         }, 700);
       }
       function winGame() {
@@ -593,35 +596,36 @@
         addGuideBtn(lbox);
         holder.appendChild(lbox);
       }
+      function replayMove(mv, animate) {
+        if (!mv || !legalMoves(bd, turn).some(function (m) { return m.from === mv.from && m.to === mv.to; })) return;
+        var mover = turn, cap = bd[mv.to], cell = pts[Math.floor(mv.to / W)][mv.to % W];
+        var capHtml = cap && cell ? cell.innerHTML : '';
+        bd = applyMove(bd, mv); lastFrom = mv.from; lastTo = mv.to;
+        turn = other(mover); sel = -1; myMoves = [];
+        if (animate) {
+          if (KP.sfx) KP.sfx.play(cap ? 'capture' : 'piece');
+          fly(mv);
+          if (cap) capFx(mv.to, capHtml, cap);
+          if (inCheck(bd, turn)) jvoice('jcheck', '☝️', '장군!', mover === mySide ? 'me' : 'opp');
+          paint();
+        } else if (cap) {
+          (mover === mySide ? capMine : capOpp).push(cap);
+        }
+        if (kingSq(bd, turn) < 0 || !legalMoves(bd, turn).length) { paint(); duelFinish(mover); return; }
+        notePos(!!cap);
+      }
       if (D) {
-        (D.moves || []).forEach(function (it) {
-          var mv = it.m; if (!mv) return;
-          var cp0 = bd[mv.to]; if (cp0) { if (sideOf(cp0) === 'a') capMine.push(cp0); else capOpp.push(cp0); }
-          bd = applyMove(bd, { from: mv.from, to: mv.to }); lastFrom = mv.from; lastTo = mv.to;
-        });
+        (D.moves || []).forEach(function (it) { if (!over) replayMove(it.m, false); });
+        if (over) return;
         applied = (D.moves || []).length;
         D.watch(function (moves) {
           if (over) return;
           while (applied < moves.length) {
-            var mv = moves[applied].m; applied++;
-            if (!mv) continue;
-            var capD = bd[mv.to] || '', capDhtml = '';
-            if (capD) { var ccd = pts[Math.floor(mv.to / W)][mv.to % W]; capDhtml = ccd ? ccd.innerHTML : ''; }
-            bd = applyMove(bd, { from: mv.from, to: mv.to }); lastFrom = mv.from; lastTo = mv.to;
-            if (KP.sfx) KP.sfx.play(capD ? 'capture' : 'piece');
-            fly(mv);
-            if (capD) capFx(mv.to, capDhtml, capD);
-            var pSide = applied % 2 === 0 ? 'p' : 'a';
-            if (inCheck(bd, other(pSide))) jvoice('jcheck', '☝️', '장군!', pSide === mySide ? 'me' : 'opp');
-            var nm = legalMoves(bd, other(pSide));
-            paint();
-            if (!nm.length || kingSq(bd, other(pSide)) < 0) { sel = -1; myMoves = []; duelFinish(pSide); return; }
+            replayMove(moves[applied++].m, true);
+            if (over) return;
           }
-          sel = -1; myMoves = [];
-          turn = (applied % 2 === 0) ? 'p' : 'a';
           paint(); statusText();
         });
-        turn = (applied % 2 === 0) ? 'p' : 'a';
         paint(); statusText();
       }
     }

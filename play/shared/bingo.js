@@ -167,7 +167,7 @@
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('bg_loseSub', { c: calls }) }));
         } else {
           status.textContent = KP.t('drawTitle');
-          holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('bg_loseSub', { c: calls }) }));
+          holder.appendChild(ctx.draw({ title: KP.t('drawTitle') }));
         }
       }
       paint();
