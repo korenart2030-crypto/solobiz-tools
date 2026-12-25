@@ -3573,6 +3573,11 @@
       var lang = currentLang();
       if (!slug) { reject({ code: "BAD_REQUEST" }); return; }
 
+      if (!isLoggedIn()) {
+        openModal("signup", { slug: slug, bookTitle: bookTitleOf(slug, lang), lang: lang, ref: getRef() });
+        reject({ code: "NOT_LOGGED_IN" });
+        return;
+      }
       if (welcomeCreditLeft() >= 1) {
         useWelcomeCredit(slug);
         var wl = currentLang();
@@ -3582,11 +3587,6 @@
         else if (opts.inline) refreshGates();
         else location.href = readerPathFor(slug);
         resolve({ local: true, unlocked_slug: slug });
-        return;
-      }
-      if (!isLoggedIn()) {
-        openModal("signup", { slug: slug, bookTitle: bookTitleOf(slug, lang), lang: lang, ref: getRef() });
-        reject({ code: "NOT_LOGGED_IN" });
         return;
       }
       if (!hasApi()) { toast(x("service_pending", lang)); reject({ code: "NO_API" }); return; }

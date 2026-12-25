@@ -255,8 +255,8 @@
       var exBtn = KP.h('button', { class: 'btn btn--book', type: 'button', 'data-nyang-exchange': '1', onclick: function () {
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (KP.nyang.exchangeTicket()) { KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
-        else KP.toast(KP.t('nyangNoTicket'));
+        if (KP.nyang.exchangeTicket()) { if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
+        else if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
       } }, KP.t('nyangExchange'));
       row.appendChild(startBtn); if (!appMode()) row.appendChild(exBtn);
       box.appendChild(row);
@@ -367,10 +367,13 @@
       /* ① 열람권 1장 → 1,000만 냥 충전 */
       row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
         if (KP.nyang.exchangeTicket()) {
-          KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
-          if (big && big.gameId === gameId) { KP.renderGame(); }
+          if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
+          if (KP.nyang.bal() < __minA) openAllIn(gameId,stage,mode);
+          else if (!KP.cur || KP.cur.id !== gameId) KP.openGame(gameId,stage);
+          else if (KP._curGameEnded) KP.renderGame();
+          else renderBar(gameId);
           KP.nyang.refresh();
-        } else KP.toast(KP.t('nyangNoTicket'));
+        } else if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
       } }, KP.t('allInTicket')));
       /* ② 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
       var goBooks = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book'), type: 'button', 'data-allin-books': '1', onclick: function () {
@@ -485,13 +488,13 @@
       var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
       tBtn.addEventListener('click', function () {
         if (KP.nyang.exchangeTicket()) {
-          KP.toast(KP.t('nyangExchangeOk'));
+          if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk'));
           KP.nyang.refresh();
           try { if (KP.flashTickets) KP.flashTickets(); } catch (e1) {}
           closeResultBox(box);
           try { if (big && big.gameId === gameId) KP.renderGame(); } catch (e2) {}
         } else {
-          KP.toast(KP.t('nyangNoTicket'));
+          if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
           try { panel.setAttribute('data-allin-nope', '1'); } catch (e3) {}
         }
       });

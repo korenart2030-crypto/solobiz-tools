@@ -1531,11 +1531,49 @@
     }, 9000);
   };
 
+  var playBreaksReady = false, detailBreakKind = '';
+  function placePlayBreak(parent, before, slot, kind) {
+    if (!parent || parent.querySelector('[data-play-break],.kp-inline,[data-kp-inline]')) return;
+    if (parent.clientWidth < 300) kind = 'ai';
+    var box = window.KPInline.mount(parent, before, kind, 'play-' + slot);
+    if (box) box.setAttribute('data-play-break', slot);
+  }
+  function syncPlayBreaks() {
+    if (!playBreaksReady) return;
+    try {
+      if (APP_MODE || adFreeOn() || trialAdFreeOn() || (window.KPDisplay && window.KPDisplay.paid && window.KPDisplay.paid())) {
+        if (window.KPInline && window.KPInline.update) window.KPInline.update();
+        document.querySelectorAll('[data-play-break]').forEach(function (box) { box.remove(); });
+        return;
+      }
+      if (!window.KPInline || typeof window.KPInline.mount !== 'function' || document.body.classList.contains('playing')) return;
+      var hub = document.getElementById('hub');
+      if (hub && !hub.hidden && hub.getAttribute('data-hub-view') === 'summary') {
+        var grid = document.getElementById('hub-games-grid');
+        var groups = grid && grid.querySelectorAll('section.hcat:not([hidden])');
+        if (groups && groups.length >= 4) placePlayBreak(grid, groups[Math.floor(groups.length / 2)], 'categories', 'ad');
+      }
+      var info = document.getElementById('gamedetail');
+      if (info && !info.hidden && document.body.classList.contains('detail-open') && info.querySelector('.gd-stages')) {
+        if (!detailBreakKind) detailBreakKind = Math.random() < 0.25 ? 'ai' : 'ad';
+        placePlayBreak(info, null, 'after-detail', detailBreakKind);
+      }
+    } catch (ignore) {}
+  }
+  function enablePlayBreaks() {
+    playBreaksReady = true;
+    syncPlayBreaks();
+  }
+  if (document.readyState === 'complete') enablePlayBreaks();
+  else document.addEventListener('DOMContentLoaded', enablePlayBreaks, {once:true});
+  window.addEventListener('load', enablePlayBreaks, {once:true});
   function refreshGameAds() {
+    syncPlayBreaks();
     if (!APP_MODE && !adFreeOn() && !trialAdFreeOn()) return;
     ['hub-ad','hub-ad-top','gv-ad','gv-ad-top'].forEach(function (id) { KP.renderAd(document.getElementById(id)); });
   }
   document.addEventListener('km:member', refreshGameAds);
+  document.addEventListener('kp:adfree', refreshGameAds);
   window.addEventListener('storage', refreshGameAds);
   window.addEventListener('pageshow', refreshGameAds);
   /* ---------- 제휴 카드(data-mz-aff="auto") 순환 ---------- */
@@ -1705,6 +1743,7 @@
     var de = document.getElementById('gamedetail'); if (de) de.hidden = true;
     gvEl().hidden = true;
     hubEl().hidden = false;
+    syncPlayBreaks();
     try { if (window.KP.room && KP.room.renderHubVip) KP.room.renderHubVip(); } catch (e) {}
     try { window.scrollTo(0, 0); } catch (e) {}
     KP.renderAff();
@@ -1923,6 +1962,7 @@
       body.appendChild(gdRevHost);
       if (KP.reviews && typeof KP.reviews.set === 'function') KP.reviews.set(revSlug0);
     } catch (eRV2) {}
+    syncPlayBreaks();
   }
   KP.openDetail = function (id, stageOpt) {
     if (appBlockedId(id)) return;
@@ -3048,11 +3088,14 @@
   /* 🔮 사주·운세 슬림 체험 배너 문구 (4개국 현지어) */
   var FORTUNE_PROMO = {
     ko: '사주·운세 — 무료 사주팔자·2027 신수 보기',
-    en: 'Tarot & Psychic — free Four Pillars birth chart & 2027 fortune',
+    en: 'Free Four Pillars chart and 2027 outlook',
     ja: '占い・開運 — 無料の四柱推命・2027年運',
-    zh: '命理・占卜 — 免費八字命盤・2027 流年運勢'
+    zh: '命理・占卜 — 免費八字命盤・2027 流年運勢',
+    de: 'BaZi – kostenlose Geburtsanalyse und Ausblick auf 2027',
+    fr: 'Les quatre piliers de votre naissance et les tendances 2027 en accès libre',
+    es: 'Los cuatro pilares de tu nacimiento y las tendencias de 2027 gratis'
   };
-  var FORTUNE_PROMO_GO = { ko: '보기 →', en: 'Open →', ja: '見る →', zh: '去看看 →' };
+  var FORTUNE_PROMO_GO = { ko: '보기 →', en: 'Open →', ja: '見る →', zh: '去看看 →', de: 'Ansehen →', fr: 'Découvrir →', es: 'Ver →' };
   var hubInited = false;
   var HUB_L10N = {
     ko: { countAll: '전체 {n}종', countCat: '{c} · {n}종', countSearch: '검색 결과 {n}종', more: '이 분류 모두 보기 →', moreAria: '{c} 모두 보기', countN: '{n}종' },
@@ -3265,10 +3308,34 @@
       sectionList.forEach(function (S) { sortGrid(S.grid); });
       if (qGrid) sortGrid(qGrid);
     }
+    function groupCardGames(grid) {
+      var names = {
+        ko:['화투·하나후다','카드·숫자','마작','주사위'],
+        en:['Flower cards','Card and number games','Mahjong','Dice'],
+        ja:['花札','カード・数字','麻雀','サイコロ'],
+        zh:['花札','紙牌與數字','麻將','骰子'],
+        de:['Blumenkarten','Karten- und Zahlenspiele','Mahjong','Würfelspiele'],
+        fr:['Cartes à fleurs','Cartes et nombres','Mah-jong','Jeux de dés'],
+        es:['Cartas de flores','Cartas y números','Mahjong','Dados']
+      };
+      var labels = names[KP.lang] || names.en, bins = [[],[],[],[]];
+      grid.querySelectorAll('.gcard[data-game]').forEach(function (card) {
+        var id = card.getAttribute('data-game');
+        var group = /^(hwatu|hanafuda|seotda)$/.test(id) ? 0 : /^(twmahjong|mahjong)$/.test(id) ? 2 : id === 'yacht' ? 3 : 1;
+        bins[group].push(card);
+      });
+      if (bins.filter(function (bin) { return bin.length; }).length < 2) return;
+      bins.forEach(function (bin, i) {
+        if (!bin.length) return;
+        grid.appendChild(KP.h('h4', { class:'hcat__subtitle', text:labels[i] }));
+        bin.forEach(function (card) { grid.appendChild(card); });
+      });
+    }
     function apply() {
       var q = state.q.trim().toLowerCase();
       var searching = !!q;
       var isAll = state.cat === 'all';
+      if (sections.card) sections.card.grid.querySelectorAll('.hcat__subtitle').forEach(function (el) { el.remove(); });
       sortAll();
       var shownGames = 0;
       sectionList.forEach(function (S) {
@@ -3310,9 +3377,11 @@
       }
       if (quizSec) quizSec.hidden = qVisible === 0;
       var view = searching ? 'search' : (isAll ? 'summary' : 'category');
+      if (!searching && state.cat === 'card' && sections.card) groupCardGames(sections.card.grid);
       tools.setAttribute('data-hub-view', view);
       tools.setAttribute('data-hub-cat-active', state.cat);
       if (hubEl) { hubEl.setAttribute('data-hub-view', view); hubEl.setAttribute('data-hub-cat-active', state.cat); }
+      if (view === 'summary') syncPlayBreaks();
       if (countEl) {
         var txt;
         if (searching) txt = L.countSearch.split('{n}').join(String(shownGames));

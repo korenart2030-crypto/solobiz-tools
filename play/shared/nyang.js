@@ -141,7 +141,7 @@
         if (!j || !j.ok || typeof j.balance_man !== 'number') return;
         var cur = Math.max(0, Math.round(num(load().bal)));
         if (cur === j.balance_man) return;
-        if (j.wallet_created && cur > j.balance_man) { nyServerSync(cur - j.balance_man, { source: 'local_migrate' }); return; }
+        if (j.wallet_created && !load().deviceExchange && cur > j.balance_man) { nyServerSync(cur - j.balance_man, { source: 'local_migrate' }); return; }
         nyApplyServerBalance(j);
       });
     }
@@ -298,29 +298,13 @@
       return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
     }
 
-    var _exchLock = 0;
     function exchangeTicket() {
-      if (!KP.tickets) return false;
-      if (Date.now() - _exchLock < 800) return false;
-      if (tickets() < 1) return false;
-      _exchLock = Date.now();
-      var bT = tickets();
-      var spent = false;
-      try {
-        /* 2026-12-24 #71118 — 구독자도 원장에서 실제 1장 차감(예전 VIP spend=무차감 을 그대로 쓰면 무한 증식) */
-        if (window.KPTicketLedger && KPTicketLedger.spend) { var rSp = KPTicketLedger.spend(1, { kind: 'exchange', silent: true, source: 'nyang_exchange' }); spent = !!(rSp && rSp.ok); }
-        else spent = !!(KP.tickets.spend && KP.tickets.spend(1, { kind: 'exchange', silent: true, source: 'nyang_exchange' }));
-      } catch (eS) { spent = false; }
-      if (!spent) return false;
-      add(PASS_UNITS, true);
-      var aT = tickets();
-      try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: bT, A: aT, N: fmt(PASS_UNITS) }); } catch (eR) {}
-      try { if (KP.track) KP.track('nyang_exchange', { units: PASS_UNITS, bal: bal(), lang: KP.lang }); } catch (e) {}
-      try { if (KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
-      return true;
+      return !!(window.KPGameExchange && window.KPGameExchange.run());
+    }
+    function afterExchange(before,after,account) {
+      fire({before:before,after:after,delta:after-before,silent:true,noSync:!account});
     }
 
-    /* ---------- KORENART-GAME-ECON-20261224 · 2026-12-24 #67473 확정 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
     function sellUsedToday() {
       var o = load(), s = o.sell;
       if (!s || s.d !== todayStr()) return 0;
@@ -339,11 +323,13 @@
       if ((Number(s.n) || 0) >= SELL_DAILY_CAP) return false;
       _sellLock = Date.now();
       var bT = tickets(), bN = Math.max(0, Math.round(num(o.bal)));
+      if (!nyToken()) { if (KP.gate && KP.gate.openEmailSignup) KP.gate.openEmailSignup(); return false; }
       o.bal = Math.max(0, Math.round(num(o.bal) - SELL_UNITS));
       s.n = (Number(s.n) || 0) + 1; o.sell = s;
       save(o);
       try { if (KP.tickets && KP.tickets.add) KP.tickets.add(1, 'nyang_sell', { silent: true }); } catch (e1) {}
       var aN = Math.max(0, Math.round(num(o.bal))), aT = tickets();
+      if (aT !== bT + 1) { o.bal = bN; o.sell.n = Math.max(0, o.sell.n - 1); save(o); refresh(); return false; }
       fire({ before: bN, after: aN, delta: aN - bN, silent: true });
       try { if (window.KPReact && KPReact.show) KPReact.show('exToTicket', { D: 1, B: bT, A: aT, N: fmt(SELL_UNITS) }); } catch (eR) {}
       try { if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
@@ -617,7 +603,7 @@
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
         if (exchangeTicket()) {
-          KP.toast(KP.t('nyangExchangeOk'));
+          if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk'));
           var n2 = tickets();
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
           tkLine.textContent = KP.t('nyangTicketCount', { n: n2 });
@@ -628,8 +614,7 @@
           refresh();
         } else {
           /* 열람권이 없을 때: 토스트(최상위 z-index) + 모달 안 경고 박스를 동시에 표시 */
-          KP.toast(KP.t('nyangNoTicket'));
-          msgEl.textContent = '⚠️ ' + KP.t('nyangNoTicket');
+          msgEl.textContent = window.KPGameExchange ? window.KPGameExchange.error() : KP.t('nyangNoTicket');
           msgEl.className = 'roommodal__msg roommodal__err is-on';
           try { msgEl.classList.remove('is-nope'); void msgEl.offsetWidth; msgEl.classList.add('is-nope'); } catch (eS) {}
           try { exBtn.setAttribute('data-nope', '1'); exBtn.setAttribute('aria-describedby', 'kp-nyx-msg'); } catch (eA) {}
@@ -686,7 +671,7 @@
     return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, VIP_REFILL: VIP_REFILL, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, VIP_INSTANT: VIP_INSTANT, VIP_SHARE: VIP_SHARE, VIP_SHARE_DAILY: VIP_SHARE_DAILY, mode: mode,
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
       load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
-      tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket,
+      tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket, afterExchange: afterExchange,
       SELL_UNITS: SELL_UNITS, SELL_DAILY_CAP: SELL_DAILY_CAP, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
       funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,

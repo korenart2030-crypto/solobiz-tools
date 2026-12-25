@@ -1,3 +1,131 @@
+(function(w,d){
+  'use strict';
+  if (w.KPInline) return;
+  var words={
+    ko:['광고','추천','AI 정밀 인생 상담','선택이 어려울 때, 어떤 기준부터 세워야 할까요?','상담 알아보기','마음에 걸리는 말, 어떻게 꺼내면 좋을까요?','다음 한 걸음, 어디서부터 시작할까요?'],
+    en:['Advertisement','Recommended','AI Life Guide','What matters most when you’re choosing between two paths?','Explore the guide','How could you start a difficult conversation?','What would be a good first step?'],
+    ja:['広告','おすすめ','AI 精密 人生相談','迷ったとき、何を基準に選びますか？','相談の流れを見る','伝えにくいこと、どう切り出しますか？','最初の一歩はどこから？'],
+    zh:['廣告','推薦','AI 精密人生諮詢','面對兩難的選擇，該先想清楚什麼？','了解諮詢方式','心裡的話，該怎麼開口？','下一步，從哪裡開始好？'],
+    de:['Anzeige','Empfehlung','KI-Lebensberatung','Was zählt für dich, wenn du vor einer Entscheidung stehst?','Mehr erfahren','Wie sprichst du ein schwieriges Thema an?','Was wäre ein guter erster Schritt?'],
+    fr:['Publicité','À découvrir','Conseil IA Vie & Avenir','Face à deux options, quels critères privilégier ?','Découvrir le service','Comment aborder un sujet délicat ?','Par où commencer pour avancer ?'],
+    es:['Publicidad','Recomendación','Guía IA de Vida','¿Qué pesa más cuando tienes que elegir entre dos caminos?','Conocer la guía','¿Cómo empezar una conversación difícil?','¿Cuál podría ser tu primer paso?']
+  };
+  var path=location.pathname, loc=path.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
+  var lang=(loc?loc[1]:d.documentElement.lang||'ko').slice(0,2).toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(words,lang)) lang='en';
+  var t=words[lang], seq=0, requested=new Set(), placed=new Map();
+  function hidden(){
+    try {
+      return !!(w.KP_APP_MODE||w.GAMEOK_APP_MODE||w.KP_AD_FREE||
+        (w.KPDisplay&&w.KPDisplay.paid())||(w.KPV15&&w.KPV15.isPaid())||
+        (w.KNAdFree&&w.KNAdFree.isAdFree())||
+        (w.__kmReaderUnlocked===true&&w.__kmReaderAdSupported===false)||
+        d.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content'));
+    }catch(e){return true;}
+  }
+  function trial(){
+    return !!(d.documentElement.classList.contains('kp-adfree-trial')||(w.KPAdTrial&&w.KPAdTrial.active()));
+  }
+  function elem(tag,cls,text){
+    var n=d.createElement(tag); n.className=cls;
+    if(text)n.textContent=text;
+    return n;
+  }
+  function styling(){
+    if(d.getElementById('kp-inline-layout'))return;
+    var s=d.createElement('style');s.id='kp-inline-layout';
+    s.textContent=[
+      'body .kp-inline{position:relative;display:block;box-sizing:border-box;grid-column:1/-1;flex:0 0 100%;align-self:center;justify-self:center;clear:both;width:100%;max-width:920px;min-width:0;margin:26px auto;padding:0;text-align:center;line-height:1.45;letter-spacing:normal;isolation:isolate;color:#334155;font:inherit;float:none}',
+      'body .kp-inline .kpi-label{display:block;margin:0 auto 7px;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.04em;text-align:center;color:#475569}',
+      'body .kp-inline .kpi-unit{width:100%;box-sizing:border-box;min-height:64px;margin:auto;padding:0;text-align:center}',
+      'body .kp-inline .kpi-house{display:flex;justify-content:center;align-items:center;gap:12px 24px;padding:15px 18px;background:#fff7ed;color:#63290f;border:1px solid #fed7aa;border-inline-start:4px solid #c2410c;border-radius:14px;box-sizing:border-box;flex-wrap:wrap;max-width:820px;margin:auto;text-align:center;font:inherit;white-space:normal;overflow-wrap:anywhere;word-break:normal}',
+      'body .kp-inline .kpi-tag{display:inline-block;vertical-align:middle;background:#ffedd5;color:#9a3412;border-radius:20px;padding:4px 9px;margin:3px 7px 3px 0;font:700 12px/1.3 system-ui,sans-serif}',
+      'body .kp-inline .kpi-title{display:inline;color:inherit;font:700 16px/1.55 system-ui,sans-serif;vertical-align:middle}',
+      'body .kp-inline .kpi-text{display:block;color:inherit;font:400 15px/1.55 system-ui,sans-serif;margin:4px auto 0;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere;text-align:center}',
+      'body .kp-inline a.kpi-link{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;min-height:44px;min-width:0;padding:9px 18px;border:0;background:#c2410c;color:white;border-radius:10px;text-decoration:none;font:700 15px/1.45 system-ui,sans-serif;margin:0;cursor:pointer;text-align:center}',
+      'body .kp-inline a.kpi-link:hover{background:#9a3412}body .kp-inline a.kpi-link:focus-visible{outline:3px solid #1d4ed8;outline-offset:4px}',
+      '@media(max-width:600px){body .kp-inline{margin:20px auto}body .kp-inline .kpi-house{padding:12px;gap:10px}}',
+      '@media(prefers-color-scheme:dark){body .kp-inline .kpi-house{background:#16202b;color:#fff7ed;border-color:#fb923c}body .kp-inline .kpi-label{color:#8591a4}}',
+      'html:is(.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content) .kp-inline,body .kp-inline[hidden]{display:none!important}',
+      '@media print{body .kp-inline{display:none!important}}'
+    ].join('\n');d.head.appendChild(s);
+  }
+  function retire(box){
+    var host=box.querySelector('.kpi-unit');
+    if(host&&host.__cancelAd)host.__cancelAd();
+    if(placed.get(box.dataset.kpInline)===box)placed.delete(box.dataset.kpInline);
+    box.remove();
+  }
+  function update(){
+    var paid=hidden();
+    placed.forEach(function(box){
+      if(paid||!box.isConnected)retire(box);
+      else if(trial()&&box.querySelector('.kpi-unit'))box.__kpHouse();
+    });
+  }
+  function mount(parent,before,kind,key){
+    if(!parent||!key||hidden()||(before&&before.parentNode!==parent))return null;
+    var old=placed.get(key);
+    if(old&&old.isConnected)return old;
+    if(old)retire(old);
+    styling();
+    var box=elem('aside','kp-inline'), n=seq++;
+    box.dataset.kpInline=key;
+    placed.set(key,box);
+    parent.insertBefore(box,before||null);
+    function house(){
+      if(hidden())return retire(box);
+      var unit=box.querySelector('.kpi-unit');
+      if(unit&&unit.__cancelAd)unit.__cancelAd();
+      var panel=elem('div','kpi-house'),copy=elem('div','kpi-copy'),link=elem('a','kpi-link',t[4]);
+      link.href='/play/fortune/'+lang+'/consult/';
+      var crossLinks={
+        ko:['잠깐 쉬어 갈까요?','짧은 퍼즐 한 판으로 기분을 바꿔 보세요.','게임 고르기','오늘의 책','관심 있는 책을 골라 앞부분부터 읽어 보세요.','책 둘러보기'],
+        en:['Time for a break?','Take a moment to enjoy a quick puzzle.','Choose a game','Find a book','Explore a topic and read a few pages.','Browse books'],
+        ja:['ちょっと一息','短いパズルで気分転換しませんか。','ゲームを選ぶ','今日の一冊','気になる本の冒頭を試し読みできます。','本を探す'],
+        zh:['休息一下吧','玩個小遊戲，換換心情。','挑選遊戲','今日選書','挑一本感興趣的書，先試讀幾頁。','逛逛書店'],
+        de:['Lust auf eine Pause?','Ein kurzes Rätsel für zwischendurch.','Spiel auswählen','Neue Bücher entdecken','Lies ein paar Seiten zur Probe.','Bücher ansehen'],
+        fr:['Une petite pause ?','Détendez-vous avec un jeu rapide.','Choisir un jeu','Une idée de lecture','Parcourez les premières pages d’un livre.','Voir les livres'],
+        es:['¿Hacemos una pausa?','Despeja la mente con un juego corto.','Elegir un juego','Una nueva lectura','Prueba las primeras páginas de un libro.','Ver libros']
+      };
+      var pick=kind==='ad'&&(/^(shop-category-0|store-popular)$/.test(key)||(/^book-read-/.test(key)&&n%3===1))?'play':
+        kind==='ad'&&(/^shop-category-1$/.test(key)||(/^book-read-/.test(key)&&n%3===2))?'store':'';
+      if(pick){
+        var row=crossLinks[lang],pos=pick==='play'?0:3;
+        link.href='/'+pick+'/'+lang+'/';link.textContent=row[pos+2];
+        copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',row[pos]),elem('span','kpi-text',row[pos+1]));
+        panel.append(copy,link);
+        box.dataset.kpMode=pick;box.setAttribute('aria-label',row[pos]);box.replaceChildren(panel);return;
+      }
+      copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',t[2]),elem('span','kpi-text',t[[3,5,6][n%3]]));
+      panel.append(copy,link);
+      box.dataset.kpMode='ai'; box.setAttribute('aria-label',t[2]); box.replaceChildren(panel);
+    }
+    box.__kpHouse=house;
+    box.__cancelAd=function(){var h=box.querySelector('.kpi-unit');if(h&&h.__cancelAd)h.__cancelAd();};
+    var provider=w.KPDisplay||w.KPV15, config=(w.MONETIZE||{}).adsense||{};
+    if(kind!=='ad'||trial()||requested.has(key)||!provider||!provider.request){house();return box;}
+    var host=elem('div','kpi-unit'),ad=d.createElement('ins');
+    box.dataset.kpMode='pending'; box.setAttribute('aria-label',t[0]);
+    box.append(elem('span','kpi-label',t[0]),host);
+    ad.style.display='block';
+    ad.dataset.adClient=config.client||'ca-pub-5399070090279363';
+    ad.dataset.adSlot=(config.slots||{})['in-article']||'2322607975';
+    ad.dataset.adFormat='horizontal';ad.dataset.fullWidthResponsive='false';
+    provider.request(host,ad,function(){return hidden()||trial();},function(ok){
+      if(!ok)house(); else box.dataset.kpMode='filled';
+    });
+    if(w.MutationObserver){
+      var obs=new MutationObserver(function(){if(ad.parentNode){requested.add(key);obs.disconnect();}});
+      obs.observe(host,{childList:true});
+    }
+    return box;
+  }
+  w.KPInline={mount:mount,update:update,hidden:hidden};
+  ['km:member','km:reader-unlocked','kp:tickets-changed','kp:adfree'].forEach(function(name){d.addEventListener(name,update);});
+  w.addEventListener('pageshow',update);w.addEventListener('storage',update);
+  new MutationObserver(update).observe(d.documentElement,{attributes:true,attributeFilter:['class']});
+})(window,document);
 /* ============================================================
    korenart.kr 수익화 렌더러 (monetize.js)
    ------------------------------------------------------------
@@ -23,8 +151,6 @@
             → 이메일 등록 회원은 잠금 창 안에서 내 초대 링크 원클릭 복사·공유(카톡·LINE·WhatsApp·X), 미등록자는 위 등록 버튼 안내
        · 상품 상세 페이지(정적 HTML .mz-prev-cta) 📖 미리보기 30% 무료 바로 읽기 버튼(웹툰 40%)
        → 이후 잠금 모달 + 바로 구매(단건) + 구독 패스 안내
-       · 해제: URL ?unlock=KORENART2027 / ?unlock=ALLACCESS-83-2027 / ?vip=1
-       · 또는 모달 아래 "이미 구매하셨나요?" 입력창에 같은 코드 입력 → localStorage 저장
    설정은 assets/js/monetize-config.js 한 곳에서만 바꿉니다.
    결제 링크 매핑은 assets/data/checkout-links.json.
    ============================================================ */
@@ -65,6 +191,7 @@
   function syncDisplay() {
     var paid = paidDisplay();
     document.documentElement.classList.toggle('kp-paid-content', paid);
+    if (paid || adFreeTrialOn()) clearBookMids();
     if (!paid) return;
     document.querySelectorAll('[data-mz-ad],.mz-adslot,.mz-ad,.mz-freead__ad').forEach(function (host) {
       if (host.__cancelAd) host.__cancelAd();
@@ -75,6 +202,7 @@
   var ADFREE_SEL = "[data-mz-ad],.mz-ad,ins.adsbygoogle,[data-mz-pickle],.mz-pickle,.mz-pickle-slot,[data-mz-pickle-aux],.mz-gate__pickleaux,[data-mz-global-ai],[data-mz-aff],.mz-aff,.mz-partner,.mz-midblock,.mz-freead,.mz-trialnote,.mz-gate-inline,[data-mz-preview-ad],[data-mz-free-ad]";
   function applyAdFreeMode() {
     syncDisplay();
+    if (C.page === "read" && !memberLoggedIn()) return;
     if (!isAdFree()) return;
     document.documentElement.classList.add("mz-adfree");
     [].slice.call(document.querySelectorAll(ADFREE_SEL)).forEach(rmNode);
@@ -235,6 +363,8 @@
     return c;
   }
   var C = ctx();
+  var freeReader = C.page === "read" && C.free;
+  if (freeReader && !memberLoggedIn()) C.free = false;
 
   function requestAd(host, ad, skip, result) {
     if (!host || !ad || host.__kpQueued) return;
@@ -583,7 +713,6 @@
     ".mz-gate-inline a.mz-gate__buy{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;",
     "  border-radius:12px;background:linear-gradient(180deg,#FF7A1A,#E0480B);color:#fff !important;font-weight:900;",
     "  font-size:15px;text-decoration:none !important;box-shadow:0 4px 14px rgba(224,72,11,.35)}",
-    /* 2026-12-20 04:00 — 잠금 화면의 '이미 구매하셨나요? 구매 코드 입력'은 화면에서 제거 (URL ?unlock= 해제 경로는 그대로) */
     ".mz-gate-inline button.mz-gate__unlocklink{display:none!important;margin-top:10px;background:none;border:none;",
     "  color:#8A5A2B;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit}",
     ".mz-gate{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;",
@@ -1342,6 +1471,7 @@
   }
   /* 상품 상세 — 본문 중간(목차/상세 표 앞)에 노출광고 + 피클 초대 배너 */
   function mountProductMid() {
+    if (bookMidAPI()) { bindBookMids(); return; }
     if (document.querySelector('[data-mz-midblock="product"]')) return;
     var body = document.querySelector(".pdone__body");
     if (!body) return;
@@ -1921,7 +2051,6 @@
   /* ============================================================
      5. 웹 바로보기 무료 미리보기 잠금(일반 30% · 웹툰 40%) + 상단 진행 바 + 결제 CTA
      ============================================================ */
-  var UNLOCK_CODES = ["KORENART2027", "ALLACCESS-83-2027"];
   var UNLOCK_KEY = "korenart_buycode_v2";
   var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
   var GROBLE_URL = "https://www.groble.im/products/CF3bEY";   /* 한국어 무광고 월간 구독 — 그로블 (월 ₩2,900) */
@@ -2084,8 +2213,7 @@
           playT: "🎮 Zona de juegos gratis — juegos y puzles gratis", playS: "Sin registro: gomoku · sudoku · test de 1 minuto", playBtn: "Abrir →" }
   };
 
-  function isUnlocked() { return lsGet(UNLOCK_KEY) === "1"; }
-  function saveUnlock() { lsSet(UNLOCK_KEY, "1"); }
+  function isUnlocked() { return memberLoggedIn() && lsGet(UNLOCK_KEY) === "1"; }
   function normalizeLang(l) {
     l = String(l || "").toLowerCase();
     if (l.indexOf("ko") === 0 || l === "kr") return "ko";
@@ -2234,7 +2362,7 @@
   function pickleUnlockedList() {
     try { var a = JSON.parse(lsGet(PICKLE_UNLOCK_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
-  function pickleSlugUnlocked(slug) { return !!slug && pickleUnlockedList().indexOf(slug) >= 0; }
+  function pickleSlugUnlocked(slug) { return memberLoggedIn() && !!slug && pickleUnlockedList().indexOf(slug) >= 0; }
   function pickleMarkUnlocked(slug) {
     if (!slug) return;
     var a = pickleUnlockedList();
@@ -2804,7 +2932,6 @@
     inp.placeholder = t.placeholder;
     g.querySelector(".mz-gate__ok").textContent = t.confirm;
     g.querySelector(".mz-gate__err").textContent = "";
-    /* 잠금 팝업에서 구매 코드 입력칸은 숨김(일반 방문자 단순화). ?unlock= 코드 해제 경로는 그대로. */
     var gub = g.querySelector(".mz-gate__unlock");
     if (gub) { gub.style.display = "none"; gub.setAttribute("aria-hidden", "true"); }
     /* 회원 영역(열람권 1클릭 열기·기존 회원 찾기) */
@@ -2834,8 +2961,69 @@
       host.insertBefore(block, host.firstChild);
     } catch (e) {}
   }
+  function loadReaderMember() {
+    if (window.KorenartMember || document.querySelector('script[src*="/member.fn1.js"]')) return;
+    var source = document.currentScript || document.querySelector('script[src*="/monetize.js"]');
+    var revision = source && source.src.indexOf('?') >= 0 ? source.src.slice(source.src.indexOf('?')) : '';
+    if (!document.querySelector('link[href*="/member.css"]')) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/store/assets/css/member.css' + revision;
+      document.head.appendChild(css);
+    }
+    ['member-config.js','member-data.js','member.fn1.js'].forEach(function (file) {
+      if (document.querySelector('script[src*="/' + file + '"]')) return;
+      var script = document.createElement('script');
+      script.async = false;
+      script.src = '/store/assets/js/' + file + revision;
+      if (file === 'member.fn1.js') script.onload = syncReaderAccess;
+      document.head.appendChild(script);
+    });
+  }
+  function readerSignIn() {
+    if (GATE.modalOpen) closeGate();
+    var api = window.KorenartMember;
+    if (api && api.openFind) {
+      if (!document.querySelector('#km-overlay:not(.hidden):not([hidden])')) api.openFind({lang:C.lang});
+    } else location.assign('/store/member/?lang=' + encodeURIComponent(C.lang));
+  }
+  function readerLabel() {
+    return ({
+      ko:'로그인하고 무료로 전체 읽기',en:'Sign in to read the full book for free',
+      ja:'ログインして無料で全編を読む',zh:'登入後免費閱讀全書',
+      de:'Anmelden und kostenlos weiterlesen',fr:'Se connecter pour tout lire gratuitement',
+      es:'Inicia sesión para leer gratis el libro entero'
+    })[C.lang] || 'Sign in to read the full book for free';
+  }
+  var readerAccount = '';
+  function syncReaderAccess() {
+    if (C.page !== 'read') return;
+    var st = window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState();
+    var account = st && st.loggedIn && st.member ? String(st.member.email || st.member.id || st.token) : '';
+    if (GATE.unlocked && readerAccount && account !== readerAccount) {
+      if (!GATE.reloading) {
+        GATE.reloading = true;
+        document.documentElement.style.visibility = 'hidden';
+        location.reload();
+      }
+      return;
+    }
+    readerAccount = account;
+    if (!account || !GATE.active || GATE.unlocked) return;
+    var owned = st.member.owned_slugs || [], redeemed = st.member.unlocked_slugs || [];
+    if (freeReader && document.querySelector("#km-overlay:not([hidden]) #km-find-pin") && window.KorenartMember.close) window.KorenartMember.close();
+    if (isAdFree() || isUnlocked() || owned.indexOf(C.slug) !== -1) {
+      window.__kmReaderUnlocked = true;
+      window.__kmReaderAdSupported = false;
+      applyMemberUnlock(false);
+    } else if (freeReader || pickleSlugUnlocked(C.slug) || redeemed.indexOf(C.slug) !== -1) {
+      applyMemberUnlock(true);
+      document.dispatchEvent(new CustomEvent('km:reader-unlocked'));
+    }
+  }
   function openGate() {
     if (GATE.unlocked) return;
+    if (freeReader && !memberLoggedIn()) { readerSignIn(); return; }
     try { kpIrGateCta(); } catch (eIG) {}
     buildGateDom();
     fillGateDom();
@@ -2860,23 +3048,6 @@
     });
     g.querySelector(".mz-gate__x").addEventListener("click", function () {
       closeGate(); GATE.afterClose && GATE.afterClose();
-    });
-    function tryCode() {
-      var inp = g.querySelector("#mz-gate-code");
-      var err = g.querySelector(".mz-gate__err");
-      var v = String(inp.value || "").trim().toUpperCase();
-      if (UNLOCK_CODES.indexOf(v) >= 0) {
-        saveUnlock();
-        unlockAndRefresh(true);
-        toast(gateTexts().ok);
-      } else {
-        err.textContent = gateTexts().err;
-      }
-    }
-    g.querySelector(".mz-gate__ok").addEventListener("click", tryCode);
-    g.querySelector("#mz-gate-code").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); tryCode(); }
-      e.stopPropagation();
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && GATE.modalOpen) { closeGate(); GATE.afterClose && GATE.afterClose(); }
@@ -2906,6 +3077,11 @@
       if (!img) continue;
       var fig = img.closest("figure") || img;
       if (!fig.parentNode) continue;
+      if (bookMidAPI()) {
+        var panelAd = bookMid(fig.parentNode, fig.nextElementSibling, 'panel-' + i);
+        if (panelAd) panelAd.setAttribute('data-mz-ad-after', String(i));
+        continue;
+      }
       var h = text("div", "mz-adslot");
       h.setAttribute("data-mz-free-ad", "1");
       h.setAttribute("data-mz-rest-ad", String(i));
@@ -2916,6 +3092,7 @@
     }
   }
   function unlockAndRefresh(paid) {
+    if (!memberLoggedIn()) return;
     GATE.unlocked = true;
     closeGate();
     [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
@@ -2934,7 +3111,6 @@
   }
 
   /* ---------- 회원 무료 열람권(쿠폰)으로 잠금 해제됨 — 전체 공개 + 광고 포함 리더 모드 ----------
-     · 관리자 구매 코드(korenart_buycode_v2 · UNLOCK_CODES)와는 완전히 별개다. 그 로직은 건드리지 않는다.
      · ad_supported:true(무료 열람권·쿠폰으로 연 책)면 무료 책과 같은 "광고 포함 리더 모드"로 전환한다. */
   function enableAdSupportedMode() {
     if (C.free) return;
@@ -2951,6 +3127,7 @@
     try { if (window.__CME__ && window.__CME__.panels && GATE.limit && !document.querySelector('[data-mz-preview-ad]')) { /* setupWebtoon 이 이미 넣은 경우 */ } } catch (e) {}
   }
   function applyMemberUnlock(adSupported) {
+    if (!memberLoggedIn()) return;
     GATE.unlocked = true;
     if (adSupported === false && !GATE.active) { syncDisplay(); document.dispatchEvent(new CustomEvent('km:reader-unlocked')); }
     if (GATE.active) unlockAndRefresh(adSupported !== true);
@@ -2977,6 +3154,7 @@
     },
     /* 2026-12-21 — 첫 이메일 등록 즉시 열람권(+1장)으로 연 책을 이 브라우저에 기억한다 */
     unlockLocal: function (slug) {
+      if (!memberLoggedIn()) { readerSignIn(); return; }
       try {
         pickleMarkUnlocked(slug || C.slug);
         if (C.page === "read") applyMemberUnlock(true);
@@ -3018,9 +3196,10 @@
     bar.innerHTML = '<div class="mz-progress__msg"><span class="mz-progress__pre"></span><button type="button" class="mz-progress__open"></button></div>' +
       '<div class="mz-progress__track"><span class="mz-progress__fill"></span><span class="mz-progress__lock"></span></div>' +
       '<div class="mz-progress__now"></div>';
-    bar.querySelector(".mz-progress__pre").textContent = fill(tx.pre);
-    bar.querySelector(".mz-progress__open").textContent = tx.open;
+    bar.querySelector(".mz-progress__pre").textContent = freeReader ? "" : fill(tx.pre);
+    bar.querySelector(".mz-progress__open").textContent = freeReader ? readerLabel() : tx.open;
     bar.querySelector(".mz-progress__open").addEventListener("click", function (ev) {
+      if (freeReader) { ev.preventDefault(); openGate(); return; }
       /* 2026-12-23 — 상단 '앞 40% 무료 · 나머지 60%는 광고 없이 열기 →' → 통일 3단 구매·구독 팝업(sub-modal) 먼저 */
       try {
         if (ev) { ev.preventDefault(); ev.stopPropagation(); }
@@ -3085,6 +3264,14 @@
   }
 
   function makeInlineGate() {
+    if (freeReader && !memberLoggedIn()) {
+      var panel = text("div", "mz-gate-inline");
+      var sign = text("button", "mz-gate-inline__invite", readerLabel());
+      sign.type = "button";
+      sign.addEventListener("click", openGate);
+      panel.appendChild(sign);
+      return panel;
+    }
     var t = gateTexts();
     var info = productInfo();
     var box = text("div", "mz-gate-inline");
@@ -3185,7 +3372,7 @@
   /* ───────── 2026-12-23 — 목차(TOC) 무료·유료 경계 🔒 잠금 표시 ─────────
      · 무료 미리보기(일반 30% · 100화면+ 전문서 20% · 웹툰 40%) 밖의 잠긴 화면을 가리키는
        목차 항목에만 🔒 배지를 붙인다. (미구매·비구독 상태에서만)
-     · 구매 코드(?unlock=·?vip=1)·회원 열람권·피클 열람권·무광고 구독으로 해제되면
+     · 회원 열람권·피클 열람권·무광고 구독으로 해제되면
        clearTocLocks() 가 즉시 전부 지운다. */
   var TOC_LOCK_TXT = {
     ko: "잠금 — 무료 미리보기 이후",
@@ -3503,6 +3690,11 @@
         if (!img) continue;
         var fig = img.closest("figure") || img;
         if (!fig.parentNode) continue;
+        if (bookMidAPI()) {
+          var panelAd = bookMid(fig.parentNode, fig.nextElementSibling, 'panel-' + wi);
+          if (panelAd) panelAd.setAttribute('data-mz-ad-after', String(wi));
+          continue;
+        }
         var h = text("div", "mz-adslot");
         h.setAttribute("data-mz-free-ad", "1");
         h.setAttribute("data-mz-preview-ad", "1");
@@ -3739,6 +3931,144 @@
     }
   }
 
+  /* Keep promotions inside the visible reading flow. Never put them in a chapter list,
+     a table, an answer or the purchase controls. Only leaf content changes on a turn. */
+  function bookMidAPI() {
+    return window.KPInline && typeof window.KPInline.mount === 'function';
+  }
+  function bookMidOff() {
+    return !C.adsAllowed || isAdFreeOrTrial() ||
+      document.documentElement.matches('.kp-adfree-trial,.kp-paid-content,.mz-adfree') ||
+      (C.page === 'read' && !C.free && GATE.unlocked);
+  }
+  function clearBookMids() {
+    document.querySelectorAll('[data-kp-book-mid]').forEach(function (node) {
+      if (node.__cancelAd) node.__cancelAd();
+      rmNode(node);
+    });
+  }
+  function bookMid(parent, before, id) {
+    if (!bookMidAPI() || bookMidOff() || !parent || !parent.isConnected ||
+        parent.closest('.mz-off,[hidden],[aria-hidden="true"],form,.mz-gate,.mz-gate-inline') ||
+        (before && (before.parentNode !== parent || before.matches('.mz-off,[hidden],.mz-gate-inline')))) return;
+    if (parent.querySelector('[data-kp-book-mid="' + id + '"]')) return;
+    var node = window.KPInline.mount(parent, before, 'ad', 'book-' + C.page + '-' + C.slug + '-' + id);
+    if (!node) return;
+    node.setAttribute('data-kp-book-mid', id);
+    if (C.page === 'read' && !C.free) node.setAttribute('data-mz-preview-ad', '1');
+    return node;
+  }
+  function bookParts(host) {
+    return Array.from(host.children).filter(function (el) {
+      return el.matches('p,div,article,section,figure,blockquote,ul,ol,table,pre,h2,h3,h4') &&
+        !el.matches('[hidden],[aria-hidden="true"],.mz-off,.coverp,.coverfigs,.pagefoot,.ptitle,.seclabel,.chhead,.hero,.fc-wrap,.kp-w156-card,[data-reader-benefit],[data-kp-book-mid],[data-mz-ad],[data-mz-aff],.mz-gate-inline,[class^="mz-"],[class^="km-"],[class^="kp-"],.buybox,.tocpage,.backlink,.pd__buynote,.pd__price') &&
+        el.getClientRects().length && el.getBoundingClientRect().height > 0;
+    });
+  }
+  function bookFlow(parts, id, max, shortOK) {
+    if (parts.length < 2 || bookMidOff()) return;
+    var start = parts[0].getBoundingClientRect().top;
+    var height = parts[parts.length - 1].getBoundingClientRect().bottom - start;
+    if (!shortOK && height < 640) return;
+    var count = Math.min(max, 1 + Math.floor(Math.max(0, height - 1500) / 2800));
+    var cuts = [], last = -Infinity;
+    for (var n = 1; n <= count; n++) {
+      var target = height * n / (count + 1), best = null, near = Infinity;
+      for (var j = 1; j < parts.length; j++) {
+        var part = parts[j], prev = parts[j - 1];
+        if (prev.matches('h2,h3,h4,.tp-sec') || part.parentNode !== prev.parentNode) continue;
+        var y = part.getBoundingClientRect().top - start;
+        var edge = shortOK ? 20 : 175;
+        if (y < edge || height - y < edge || y - last < 1900) continue;
+        var delta = Math.abs(target - y);
+        if (delta < near) { best = part; near = delta; }
+      }
+      if (best) { cuts.push(best); last = best.getBoundingClientRect().top - start; }
+    }
+    var inserted = false;
+    cuts.forEach(function (part, i) {
+      if (bookMid(part.parentNode, part, id + '-' + i)) inserted = true;
+    });
+    return inserted;
+  }
+  function bindBookMids() {
+    if (document.__kpBookMids) { document.__kpBookMids(); return; }
+    var reader = C.page === 'read';
+    var units = reader ? detectUnits() : null;
+    var pages = units && units.kind === 'toggle' ? units.units : [];
+    var pending = false;
+    function draw() {
+      pending = false;
+      if (bookMidOff()) { clearBookMids(); return; }
+      if (reader && !C.free && (!GATE.active || !GATE.limit || GATE.unlocked)) return;
+      if (C.page === 'product') {
+        var body = document.querySelector('.pdone__body');
+        if (!body || body.querySelector('[data-kp-book-mid],[data-mz-midblock="product"]')) return;
+        var sections = Array.from(body.children).filter(function (e) {
+          return e.matches('.section') && e.getClientRects().length;
+        });
+        if (sections.length >= 2) bookFlow(sections, 'product', 1, true);
+        else if (sections.length) bookFlow(bookParts(sections[0]), 'product', 1);
+        return;
+      }
+      if (pages.length) {
+        var i = pages.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.matches('.mz-off,[hidden]'); });
+        if (i < 0 || (!C.free && i >= GATE.limit)) return;
+        var page = pages[i];
+        if (page.id === 'cover' || !page.getClientRects().length || page.querySelector('[data-kp-book-mid]')) return;
+        var legacy = document.querySelector('[data-mz-mid-slot][data-mz-after-idx="' + i + '"]');
+        if (!legacy && (page.getBoundingClientRect().height < 1700 && i !== 1 && (i + 1) % 4)) return;
+        if (document.querySelector('[data-w156-after-idx="' + i + '"]')) return;
+        var parts = bookParts(page);
+        var toc = page.querySelector('.tocpage');
+        var scene = page.querySelector('.story > img.scn + button.playall');
+        var placed = false;
+        // Keep complete chapter lists together. Never split the audio controls.
+        if (toc && toc.offsetHeight > page.offsetHeight * 0.5 && toc.querySelectorAll('.tp-sec').length >= 3) {
+          placed = bookFlow(bookParts(toc), 'contents-' + i, 1);
+        }
+        if (!placed && scene && legacy && scene.offsetHeight) {
+          placed = bookMid(scene.parentNode, scene, 'scene-' + i);
+        }
+        if (!placed) {
+          if (parts.length < 2 && parts[0] && parts[0].matches('div,article,section')) parts = bookParts(parts[0]);
+          placed = bookFlow(parts, 'page-' + i, 1);
+        }
+        if (placed && legacy) {
+          if (legacy.__cancelAd) legacy.__cancelAd();
+          rmNode(legacy);
+        }
+        return;
+      }
+      if (document.querySelector('[data-kp-book-mid]')) return;
+      var host = document.querySelector('main') || document.querySelector('.wrap');
+      if (!host) return;
+      var parts = bookParts(host);
+      if (units && units.kind === 'scroll') {
+        parts = units.units.slice(0, C.free ? units.units.length : GATE.limit).filter(function (u) {
+          return !u.closest('.mz-off,[hidden]') && u.getClientRects().length;
+        });
+      }
+      if (parts.length === 1 && parts[0].matches('article,section,div')) parts = bookParts(parts[0]);
+      bookFlow(parts, 'flow', 3);
+    }
+    function schedule() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { try { draw(); } catch (e) { pending = false; } });
+    }
+    document.__kpBookMids = schedule;
+    if (pages.length && window.MutationObserver) {
+      var turns = new MutationObserver(schedule);
+      pages.forEach(function (p) { turns.observe(p, { attributes:true, attributeFilter:['class','hidden'] }); });
+    }
+    ['km:member','km:reader-unlocked','korenart:reader-turn','kp:tickets-changed'].forEach(function (name) {
+      document.addEventListener(name, schedule);
+    });
+    ['load','pageshow','storage'].forEach(function (name) { window.addEventListener(name, schedule); });
+    schedule();
+  }
+
   function ensureToggleAd(kind, units) {
     function update() {
       var index = units.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.classList.contains('mz-off'); });
@@ -3764,6 +4094,12 @@
   }
 
   function initFreeBookAds() {
+    if (bookMidAPI() && C.adsAllowed && !(window.__CME__ && window.__CME__.panels) &&
+        (C.page === 'read' || (C.page === 'tool' && (/^\/read\/[^/]+\/trial\.html$/.test(path) ||
+          /^\/store\/trial\/ebook-[a-z]{2}\/(?:index\.html)?$/.test(path))))) {
+      bindBookMids();
+      return;
+    }
     if (isAdFreeOrTrial()) return;
     if (C.page !== "read") return;
     /* W151-73581 — 정적 중간 유효타 슬롯(data-mz-mid-slot, 4화면마다 · assets/wave151/mid-ads.js)이 있으면 그쪽이 담당 → 동적 토글 광고 중복 방지 */
@@ -3825,59 +4161,18 @@
 
   function initGate() {
     if (C.page !== "read") return;
-    /* 무광고 구독자: 잠금 게이트를 세우지 않는다 — 모든 책을 광고 없이 잠금 없이 전체 열람 */
-    if (isAdFree()) {
-      GATE.active = true; GATE.unlocked = true;
-      C.adsAllowed = false;
-      if (!C.free) { try { retractReaderTopAds(); } catch (e) {} }
-      loadCheckout();
-      return;
-    }
-    if (C.free || /^free-/.test(C.slug)) return;   /* 무료 책은 잠그지 않는다 — 전체 공개 */
-    /* 회원 열람권(쿠폰)으로 이미 열린 책이면 게이트를 세우지 않는다 — 전체 공개 + 광고 포함 리더 모드 */
-    if (window.__kmReaderUnlocked === true) {
-      GATE.active = true; GATE.unlocked = true;
-      if (window.__kmReaderAdSupported !== false) { C.free = true; C.adsAllowed = true; }
-      bindGateDom(); loadCheckout();
-      return;
-    }
-    /* URL 파라미터 해제: ?unlock=KORENART2027 / ALLACCESS-83-2027 / ?vip=1 */
-    var q = qs.get("unlock");
-    var vip = qs.get("vip");
-    if ((q && UNLOCK_CODES.indexOf(String(q).trim().toUpperCase()) >= 0) || vip === "1") {
-      saveUnlock();
-    }
+    loadReaderMember();
     GATE.active = true;
     GATE.initY = window.scrollY || 0;
-    if (C.page === "read" && (isUnlocked() || pickleSlugUnlocked(C.slug))) {
-      if (isUnlocked()) {
-        /* ?unlock=KORENART2027 · ?vip=1 — 유료 구매 해제 리더만 전 구간 광고 0% (상단 광고·피클 거둠) */
-        if (!C.free) retractReaderTopAds();
-        GATE.unlocked = true; bindGateDom(); loadCheckout(); return;
-      }
-      /* 2026-12-20 05:00 — 피클 무료 열람권으로 연 책은 '광고 포함' 모드: 앞 미리보기·뒷부분 모두 상·중·하 광고 유지 */
-      C.free = true; C.adsAllowed = true;
-      bindGateDom(); loadCheckout();
-      try {
-        var U0 = detectUnits();
-        if (U0) {
-          if (U0.kind === "toggle") setupToggle(U0);
-          else if (U0.kind === "scroll") setupScroll(U0);
-          else if (U0.kind === "flat") setupFlat(U0);
-          else if (U0.kind === "webtoon") setupWebtoon();
-        }
-      } catch (e) {}
-      GATE.unlocked = true;
-      clearTocLocks();   /* 2026-12-23 — 피클 열람권으로 이미 열린 책은 목차 🔒 없음 */
-      [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
-      [].slice.call(document.querySelectorAll(".mz-gate-inline")).forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
-      try { mountWebtoonRestAds(); } catch (e) {}
-      return;
+    if (memberLoggedIn()) {
+      if (window.__kmReaderUnlocked === true) applyMemberUnlock(window.__kmReaderAdSupported !== false);
+      syncReaderAccess();
+      if (GATE.unlocked) return;
     }
-
-    bindGateDom();
-    loadCheckout(function () { fillGateDom(); if (GATE.modalOpen) fillGateDom(); });
-
+    if (!freeReader) {
+      bindGateDom();
+      loadCheckout(function () { fillGateDom(); });
+    }
     var U = detectUnits();
     if (!U) return;
     if (U.kind === "toggle") setupToggle(U);
@@ -4442,11 +4737,6 @@
   /* ---------- 실행 ---------- */
   ready(function () {
     try {
-      /* ?unlock=KORENART2027 · ?vip=1 — mountAds 전에 먼저 해독을 저장해, 유료 해독 리더에 상단 광고를 잠깐이라도 만들지 않는다 */
-      if (C.page === "read" && !isUnlocked()) {
-        var q0 = qs.get("unlock"), vip0 = qs.get("vip");
-        if ((q0 && UNLOCK_CODES.indexOf(String(q0).trim().toUpperCase()) >= 0) || vip0 === "1") saveUnlock();
-      }
       if (DBG) document.documentElement.setAttribute("data-mz", JSON.stringify({ page: C.page, lang: C.lang, slug: C.slug, ads: C.adsAllowed, aff: C.affAllowed, topic: C.topic || (C.slug ? topicOf(C.slug) : "") }));
       injectCss();
       mountTopBtn();
@@ -4473,17 +4763,27 @@
       try { initFigureZoom(); initSvgTextFix(); } catch (e) {}
       try { applyAdFreeMode(); } catch (e) {}
       /* 회원 로그인 상태가 바뀌면(km:member) 상단 피클·친구초대 배너·무광고 구독 모드도 즉시 갱신 */
-      document.addEventListener("km:member", function () { try { applyAdFreeMode(); } catch (e) {} try { syncLangSlots(); } catch (e) {} });
+      document.addEventListener("km:member", function () { try { syncReaderAccess(); } catch (e) {} try { applyAdFreeMode(); } catch (e) {} try { syncLangSlots(); } catch (e) {} });
       document.addEventListener('km:reader-unlocked', syncDisplay);
       window.addEventListener('storage', function (event) {
         if (!event.key || /member|adfree/.test(event.key)) syncDisplay();
       });
       window.addEventListener('pageshow', syncDisplay);
+      if (C.page === "read") {
+        window.addEventListener('load', syncReaderAccess);
+        window.addEventListener('pageshow', syncReaderAccess);
+        window.addEventListener('storage', function (event) {
+          if ((!event.key || event.key === "korenart_member_token_v1") && GATE.unlocked && !GATE.reloading) {
+            GATE.reloading = true;
+            location.reload();
+          }
+        });
+      }
       /* member.js(defer) 초기화가 끝난 load 시점에 로그인 상태로 상단 배너 버튼 문구를 한 번 더 맞춘다 */
       window.addEventListener("load", function () { try { syncLangSlots(); } catch (e) {} });
       MZ_READY = true;
       /* 회원 열람권 해제가 초기화보다 먼저 도착한 경우(광고 포함 모드 플래그만 세워 둔 상태) 후처리 */
-      if (window.__kmReaderUnlocked === true && GATE.active) {
+      if (memberLoggedIn() && window.__kmReaderUnlocked === true && GATE.active) {
         GATE.unlocked = true;
         if (window.__kmReaderAdSupported !== false && C.page === "read" && !C.free) enableAdSupportedMode();
       }
@@ -4749,3 +5049,84 @@
   if (d.readyState==='loading') d.addEventListener('DOMContentLoaded',refresh);
   else refresh();
 })(document);
+
+(function(w,d){
+  'use strict';
+  if(!w.KPInline||w.KPInline.extra)return;
+  w.KPInline.extra=true;
+  var p=location.pathname;
+  function before(n,key,kind){
+    if(n&&n.parentNode&&!n.closest('form,dialog,[hidden],[aria-hidden="true"],.mz-off,#gameview,.mz-gate-inline'))
+      return w.KPInline.mount(n.parentNode,n,kind||'ad',key);
+  }
+  function divide(parts,id,limit){
+    var blocks=Array.from(parts).filter(function(n){
+      return n.getClientRects().length&&n.offsetWidth>=235&&
+        !n.matches('.kp-inline,[class^="kp-"],[class^="mz-"],.topbar,.hero,.buybox,footer,nav,header,.modal')&&
+        !n.closest('form,dialog,aside,[hidden],.mz-off,table,[role="dialog"]');
+    });
+    if(blocks.length<2)return;
+    var top=blocks[0].getBoundingClientRect().top,last=blocks[blocks.length-1];
+    var bottom=last.getBoundingClientRect().bottom;
+    if(bottom-top<690)return;
+    var gap=Math.max(1650,Math.min(2700,w.innerHeight*3)),target=top+Math.min(gap,(bottom-top)/2);
+    var n=0;
+    while(n<limit&&target<bottom-185){
+      var best=null,delta=Infinity;
+      blocks.slice(1).forEach(function(block){
+        var y=block.getBoundingClientRect().top;
+        if(y<top+225||y>bottom-175||block.previousElementSibling&&block.previousElementSibling.matches('h1,h2,h3,h4'))return;
+        if(n&&y<target-gap*0.25)return;
+        if(Math.abs(y-target)<delta){best=block;delta=Math.abs(y-target);}
+      });
+      if(!best||!before(best,id+'-'+n,n%3===1?'ai':'ad'))break;
+      target=best.getBoundingClientRect().top+gap; n++;
+    }
+  }
+  function go(){
+    if(w.KPInline.hidden())return;
+    if(/^\/community\//.test(p)){before(d.getElementById('talent'),'community-feed');return;}
+    if(/^\/play\/talk\//.test(p)){before(d.querySelector('#talk-recs'),'talk-break');return;}
+    if(/^\/play\/benefit\//.test(p)){before(d.querySelector('#coverage'),'benefit-break');return;}
+    if(/^\/play\/brain\//.test(p)){
+      var report=d.querySelector('#report');
+      if(report)new MutationObserver(function(){before(d.getElementById('sec-rx'),'brain-results');}).observe(report,{childList:true});
+      return;
+    }
+    if(/^\/play\/(?:tarot|fortune)\//.test(p)){
+      d.querySelectorAll('#report,#tarot-report,#dream-report').forEach(function(report){
+        function draw(){
+          if(report.hidden||report.offsetHeight<2900||report.querySelector('.kp-inline'))return;
+          var rows=Array.from(report.children).filter(function(n){return n.matches('section,.card,.rep-sec')&&n.offsetHeight>80;});
+          var pos=report.getBoundingClientRect().top+report.offsetHeight*.68;
+          var cut=rows.find(function(n){
+            var y=n.getBoundingClientRect().top;
+            return y>pos&&y<report.getBoundingClientRect().bottom-310&&
+              !Array.from(report.querySelectorAll('.ad-slot,.kp-adbox,.fc-partner,[class*="consult"]')).some(function(x){
+                return x.offsetHeight&&Math.abs(x.getBoundingClientRect().top-y)<850;
+              });
+          });
+          if(cut)before(cut,'report-'+report.id,'ai');
+        }
+        new MutationObserver(function(){w.requestAnimationFrame(draw);}).observe(report,{childList:true,attributes:true,attributeFilter:['hidden']});
+        draw();
+      });
+      return;
+    }
+    if(/^\/(?:shop|play|pet|community|store\/(?:p|member|vault|ko|en|ja|zh|de|fr|es))\//.test(p))return;
+    if(/^\/read\/[^/]+\/(?:index\.html|trial\.html)?$|^\/store\/trial\/ebook-|\/(?:reader|리더|リーダー)\.html$/i.test(decodeURI(p)))return;
+    if(d.querySelector('.kp-inline,.mz-gate-inline,.mz-off,.mz-midblock,[data-kp-book-mid],.page.active'))return;
+    var heads=d.querySelectorAll('article > h2[id],.gbody > h2[id]');
+    if(heads.length>=3){divide(heads,'guide',4);return;}
+    var candidates=['body > section.band','main > section','main > article','article > section','main > .card','.wrap > section','.container > section','.wrap > .card','body > section','main > div.panel','main > .box','main > .block'];
+    for(var i=0;i<candidates.length;i++){
+      var parts=d.querySelectorAll(candidates[i]);
+      if(parts.length>=2){
+        divide(parts,'sections',3);
+        if(d.querySelector('.kp-inline'))return;
+      }
+    }
+  }
+  function ready(){w.requestAnimationFrame(function(){w.requestAnimationFrame(go);});}
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
+})(window,document);

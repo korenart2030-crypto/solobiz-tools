@@ -3979,3 +3979,90 @@ body:is(.detail-open,.playing) #toast[data-toast-tone="nyang"] .toast__x{display
 @media (prefers-color-scheme:dark){
   :root:not([data-theme]) body #gamedetail .stgroup[data-group="4"] .stgroup__head b{color:#fff!important}
 }
+
+/* 분류의 경계는 여백과 제목으로 구분합니다. */
+html body main#hub .sec:has(> #hub-games-grid),
+html body main#hub #hub-games-grid,
+html body main#hub #hub-games-grid > .hcat,
+html body main#hub #hub-games-grid .hcat__grid,
+html body main#hub #hub-tools{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:#fff!important;outline:0!important;
+}
+html body main#hub .sec:has(> #hub-games-grid){padding:0!important;overflow:visible!important}
+html body main#hub #hub-tools{position:relative!important;top:auto!important;padding:10px 0!important}
+html body main#hub #hub-games-grid > .hcat{
+  padding:0!important;margin:0 0 clamp(40px,4.4vw,64px)!important;scroll-margin-top:124px;
+}
+html body main#hub #hub-games-grid .hcat__head{
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  align-items:center!important;flex-wrap:wrap!important;padding:0!important;gap:8px!important;margin:0 0 13px!important;
+}
+html body main#hub #hub-games-grid .hcat__titlewrap{align-items:center;gap:8px;min-width:0}
+html body main#hub #hub-games-grid .hcat__title{
+  font-size:clamp(19px,2vw,24px)!important;line-height:1.35!important;letter-spacing:-.025em!important;color:#112d63!important;
+}
+html body main#hub #hub-games-grid .hcat__title::before{
+  content:"";width:5px;height:1em;border-radius:5px;transform:none;background:#1c4fb9!important;
+}
+html body main#hub #hub-games-grid .hcat__count{
+  background:#eef4ff!important;color:#21477e!important;font-weight:700;font-size:14px!important;
+  padding:3px 9px;border-radius:20px;
+}
+html body main#hub #hub-games-grid .hcat__more{
+  min-height:42px!important;max-width:100%!important;white-space:normal!important;padding:6px 12px!important;
+  font-size:15px!important;line-height:1.35!important;margin-left:auto!important;
+}
+html body main#hub #hub-games-grid { --game-gap:16px; }
+@media (min-width:760px) {html body main#hub #hub-games-grid{--game-gap:24px}}
+@media (max-width:359px) {html body main#hub #hub-games-grid{--game-gap:14px}}
+html body main#hub #hub-games-grid .hcat__grid,
+html body main#hub #hub-games-grid .hcat > .fortune-slim {
+  box-sizing:border-box!important;width:calc(100% - 2 * var(--game-gap))!important;
+  max-width:none!important;margin:0 var(--game-gap)!important;
+}
+html body main#hub #hub-games-grid .hcat__grid {
+  gap:var(--game-gap)!important;padding:0!important;
+}
+html body main#hub #hub-games-grid .hcat > .fortune-slim {
+  margin-bottom:var(--game-gap)!important;padding:10px 14px!important;gap:10px!important;
+}
+html body main#hub #hub-games-grid .hcat > .fortune-slim .fortune-slim__ico{display:none!important}
+html body main#hub #hub-games-grid .hcat > .fortune-slim .fortune-slim__go{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html body main#hub #hub-games-grid .hcat__head {margin-inline:var(--game-gap)!important;width:auto!important}
+html body main#hub #hub-games-grid .gcard{box-shadow:none!important}
+html body main#hub #hub-games-grid .gcard:hover{border-color:#2457af!important}
+html:is(.kn-adfree,.kpv15-paid,.kp-paid-content) body main#hub #hub-games-grid .fortune-slim{display:none!important}
+html body main#hub .sec:has(> #hub-games-grid) > #sec-games{
+  border:0!important;background:#fff!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important;
+}
+html body main#hub .sec:has(> #hub-games-grid) > #sec-games,
+html body main#hub .sec:has(> #hub-games-grid) > #sec-games > :not(.dot){color:#112d63!important}
+
+/* 본문 사이 안내는 목록 전체 보기와 게임 설명에서만 표시합니다. */
+#hub:not([data-hub-view="summary"]) [data-play-break],
+body.playing [data-play-break]{display:none!important}
+#hub-games-grid > [data-play-break],#gamedetail > [data-play-break]{
+  clear:both;margin:52px auto!important;max-width:min(100%,920px)!important;
+}
+#gamedetail > [data-play-break]{margin-top:60px!important}
+@media(max-width:1079px){
+  #hub-games-grid > [data-play-break],#gamedetail > [data-play-break]{
+    max-width:min(920px,calc(100vw - 128px))!important;margin-inline:auto!important;
+  }
+}
+html body main#hub #hub-games-grid h4.hcat__subtitle{
+  grid-column:1/-1;margin:20px 0 0!important;padding:0!important;border:0!important;
+  font-size:clamp(18px,1.6vw,21px)!important;line-height:1.4;font-weight:850;color:#15305d!important;
+  box-shadow:none!important;background:transparent!important;
+}
+html body main#hub #hub-games-grid h4.hcat__subtitle:first-child{margin-top:5px!important}
+@media(max-width:759px){
+  html body:has(#kphFloat) main#hub #hub-games-grid .hcat__head{padding-right:54px!important}
+  html body:has(#kphFloat) main#hub #hub-tools .hubmeta{padding-right:54px!important}
+  body.detail-open #gamedetail:has(> [data-play-break]) .gd-enterbar{
+    position:sticky;left:auto;right:auto;width:100%;box-sizing:border-box;
+  }
+}
+
+html:lang(ko) body main#hub #hub-games-grid :is(.fortune-slim__txt,.gcard__title){word-break:keep-all!important;overflow-wrap:anywhere;text-wrap:pretty}

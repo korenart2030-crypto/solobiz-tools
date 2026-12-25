@@ -58,3 +58,14 @@
   } catch (e4) { }
   g.KNAdFree = { isAdFree: isAdFree, memberAdFree: memberAdFree, sweep: sweep };
 })(window);
+
+(function(d){
+  if(!/^\/play\/(?:brain|talk|benefit)\/(?:ko|en|ja|zh|de|fr|es)\//.test(location.pathname))return;
+  function load(){
+    if(window.KPInline||window.KNAdFree.isAdFree())return;
+    var script=d.createElement('script');
+    script.src='/assets/wave15/js/kp-valid-ad.js?v=20261225inline5';
+    d.head.appendChild(script);
+  }
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',load);else load();
+})(document);

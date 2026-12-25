@@ -1,3 +1,98 @@
+(function(w,d){
+  'use strict';
+  if(w.KPTicketPet)return;
+  var labels={
+    ko:['열람권 1장을 썼어요!','충전','잔고'],
+    en:['1 reading pass used','Added','Balance'],
+    ja:['閲覧券を1枚使用','チャージ','残高'],
+    zh:['已使用 1 張閱讀券','已儲值','餘額'],
+    de:['1 Lesepass verwendet','Aufgeladen','Guthaben'],
+    fr:['1 pass de lecture utilisé','Crédit','Solde'],
+    es:['1 pase de lectura usado','Recarga','Saldo']
+  };
+  var active=null;
+  function visible(n){return !!(n&&n.isConnected&&n.getClientRects().length&&!n.closest('[hidden]'));}
+  function target(){
+    var modal=d.querySelector('[data-nyang-exchange-modal],#ktl-modal .ktl-box');
+    if(visible(modal)){
+      var trigger=modal.querySelector('[data-nyang-exchange],[data-ktl-ex]');
+      if(trigger)return [trigger.parentNode,trigger.nextElementSibling];
+      return [modal,modal.lastElementChild];
+    }
+    var game=d.getElementById('gameview');
+    if(visible(game))return [game,d.getElementById('gv-stagebar')||game.firstElementChild];
+    var hub=d.getElementById('hub');
+    if(visible(hub)){
+      var hit=d.elementFromPoint(Math.floor(w.innerWidth/2),Math.floor(w.innerHeight*.4));
+      while(hit&&hit.parentNode!==hub)hit=hit.parentElement;
+      return [hub,hit||hub.firstElementChild];
+    }
+    return null;
+  }
+  function decorate(){
+    if(d.getElementById('kp-ticket-pet-style'))return;
+    var style=d.createElement('style');
+    style.id='kp-ticket-pet-style';
+    style.textContent=[
+      '#kp-ticket-pet{position:static;display:flex;flex:0 0 auto;grid-column:1/-1;align-items:center;gap:10px;box-sizing:border-box;width:100%;max-width:560px;min-width:0;margin:8px auto;padding:10px 12px;border:1px solid #71b8a3;border-radius:16px;background:#effcf6;color:#134735;font:500 16px/1.5 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;scroll-margin-block:20vh 10vh}',
+      '#kp-ticket-pet img{display:block;flex:none;width:clamp(38px,12vw,58px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}',
+      '#kp-ticket-pet strong,#kp-ticket-pet span{display:block;color:inherit;font-size:inherit;line-height:inherit}',
+      '#kp-ticket-pet div{min-width:0;flex:1}',
+      'html.kp-ticket-ack .kpb-toast,html.kp-ticket-ack .kpb-intro,html.kp-ticket-ack .kphf-panel,html.kp-ticket-ack #toast[data-toast-tone="nyang"],html.kp-ticket-ack #kp-react-toast{display:none!important}'
+    ].join('');
+    d.head.appendChild(style);
+  }
+  w.KPTicketPet=function(info){
+    if(!info||!d.body||Number(info.before)-Number(info.after)!==1||info.credit==null||info.balance==null)return false;
+    if(active)active();
+    decorate();
+    var lang=String((w.KP||{}).lang||d.documentElement.lang||'ko').toLowerCase().split('-')[0];
+    var t=labels[lang]||labels.en;
+    var item=d.createElement('div'),img=d.createElement('img'),copy=d.createElement('div');
+    item.id='kp-ticket-pet';
+    item.setAttribute('role','status');
+    item.setAttribute('aria-live','polite');
+    item.setAttribute('aria-atomic','true');
+    var src='/pet/assets/pet/head_puppy_baby_excited.webp';
+    try{src=w.korenPetBubble.avatar('excited').url||src;}catch(e){}
+    img.alt='';
+    img.onerror=function(){img.remove();};
+    img.src=src;
+    item.append(img,copy);
+    var until=0,timer=0,container=null,disposed=false;
+    function finish(){
+      disposed=true;
+      clearInterval(timer);
+      item.remove();
+      d.documentElement.classList.remove('kp-ticket-ack');
+      active=null;
+    }
+    function attach(){
+      if(disposed)return;
+      if(until&&Date.now()>=until)return finish();
+      if(visible(item)&&container===item.parentElement)return;
+      var location=target();
+      if(!location){if(!until)finish();return;}
+      container=location[0];
+      var next=location[1];
+      container.insertBefore(item,next&&next.parentElement===container?next:null);
+      d.documentElement.classList.add('kp-ticket-ack');
+      if(!until){
+        until=Date.now()+6800;
+        [t[0]+' ('+info.before+' → '+info.after+')',t[1]+' +'+String(info.credit).replace(/^\+/,'') ,t[2]+' '+info.balance].forEach(function(line,i){
+          var el=d.createElement(i?'span':'strong');
+          el.textContent=line;copy.appendChild(el);
+        });
+      }
+      var rect=item.getBoundingClientRect();
+      if(rect.top<0||rect.bottom>w.innerHeight||item.closest('[role="dialog"]'))item.scrollIntoView({behavior:'instant',block:'nearest'});
+    }
+    active=finish;
+    timer=setInterval(attach,250);
+    Promise.resolve().then(attach);
+    return true;
+  };
+})(window,document);
 /* ============================================================
    KORENART PRESS · GAMEOK — 🎫 무료 열람권 Ticket Loop (7개국) 2026-12-23
    ------------------------------------------------------------
@@ -1068,7 +1163,12 @@
       return safeN(m.free_credits);
     }
     function baseOf(pb, tk) {
-      if (pb.exists && pb.valid) return pb.remaining;
+      if (pb.exists && pb.valid) {
+        var savedAt = tk.obj && num_(tk.obj.at);
+        var mirrorAt = pb.obj && Math.max(num_(pb.obj.at),num_(pb.obj.used_at));
+        if (tk.exists && savedAt && mirrorAt && savedAt > mirrorAt) return tk.count;
+        return pb.remaining;
+      }
       if (tk.exists) return tk.count;
       return 0;
     }
@@ -1104,7 +1204,7 @@
     function add(n, opts) {
       opts = opts || {};
       n = Math.round(num_(n)); if (n <= 0) return { ok: true, before: total(), after: total(), delta: 0 };
-      if (!kpLoginOk()) { kpTicketLoginPrompt(); return { ok: false, before: total(), after: total(), delta: 0, reason: 'login_required' }; }  /* WAVE14-LOGIN-GATE */
+      if (!kpLoginOk() && !deviceReward(opts.source,n)) { kpTicketLoginPrompt(); return { ok: false, before: total(), after: total(), delta: 0, reason: 'login_required' }; }
       var before = total(), pb = readPb(), tk = readTk(), b0 = baseOf(pb, tk);
       syncTo(b0 + n, pb, tk);
       var after = total();
@@ -1511,7 +1611,7 @@
   /* ---------- 스타일 ---------- */
   function ensureCss() {
     if (document.getElementById('ktl-css')) return;
-    var css = '' +
+    var css = 'html:has(#ktl-modal) :is(.kpb-toast,.kpb-intro,.kphf-panel), html.kp-ticket-ack #ktl-modal .ktl-exnote{display:none!important}' +
       '.ktl-badge{font-family:inherit;font-weight:900;font-size:13px;line-height:1;border-radius:999px;border:1.5px solid #E2B64A;background:linear-gradient(180deg,#FFF7DF,#FBE7B0);color:#5A3A0B;padding:7px 10px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 4px rgba(180,130,30,.25);position:relative;overflow:hidden}' +
       '.ktl-badge.is-vip{border-color:#7C3AED;background:linear-gradient(180deg,#F5EEFF,#E6D8FF);color:#3B1E7A}' +
       '.ktl-badge.has-tickets::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:ktlShimmer 2.8s ease-in-out infinite;pointer-events:none}' +
@@ -1691,9 +1791,13 @@
     try { document.dispatchEvent(new CustomEvent('ktl:tickets', { detail: { total: total(), delta: -n } })); } catch (e2) {}
     return true;
   }
+  function deviceReward(source,n) {
+    return ((source==='game_stage'||source==='share')&&n===1)||
+      (source==='install'&&n===3);
+  }
   function add(n, source) {
     n = Math.round(num(n) || 0); if (n <= 0) return total();
-    if (!kpLoginOk()) { kpTicketLoginPrompt(); return total(); }  /* WAVE14-LOGIN-GATE */
+    if (!kpLoginOk() && !deviceReward(source,n)) { kpTicketLoginPrompt(); return total(); }
     /* 2026-12-24 #71118 — 구독자(VIP)도 획득 경로는 유지: 조용히 적립(연출·유도 0건) */
     var okLedger = false;
     try { if (window.KPTicketLedger && KPTicketLedger.add) { var rA = KPTicketLedger.add(n, { source: source || 'ktl', kind: 'gain', silent: isVip() }); okLedger = !!(rA && rA.ok); } } catch (eL) {}
@@ -1708,29 +1812,106 @@
     try { if (window.KP && KP.track) KP.track('ticket_grant', { source: source || 'ktl', reward: n, total: total() }); } catch (e2) {}
     return total();
   }
-  var ktlExchangeLock = 0;
+  var ktlExchangeLock = 0, exchangeProblem = '';
+  var exchangeWords = {
+    ko:['이 열람권은 로그인한 뒤 사용할 수 있어요.','저장하지 못했어요. 잔고와 열람권을 확인하고 다시 시도해 주세요.','열람권 1장으로 1,000만 냥 충전','열람권 1장을 사용했어요.'],
+    en:['Sign in to use this account pass.','Unable to save. Check your balance and passes, then try again.','Use 1 pass for 10M Coins','You used 1 pass.'],
+    ja:['この閲覧券はログイン後に使えます。','保存できませんでした。残高と閲覧券を確認してから再度お試しください。','閲覧券1枚で1,000万両をチャージ','閲覧券を1枚使いました。'],
+    zh:['請登入後再使用帳戶中的閱讀券。','無法儲存。請確認餘額與閱讀券後再試。','用 1 張閱讀券兌換 1,000 萬金幣','已使用 1 張閱讀券。'],
+    de:['Melde dich an, um diesen Lesepass zu nutzen.','Speichern fehlgeschlagen. Prüfe dein Guthaben und deine Lesepässe.','1 Lesepass für 10 Mio. Münzen','Du hast 1 Lesepass verwendet.'],
+    fr:['Connectez-vous pour utiliser ce pass.','Échec de l’enregistrement. Vérifiez votre solde et vos pass.','1 pass contre 10 M de pièces','Vous avez utilisé 1 pass.'],
+    es:['Inicia sesión para usar este pase.','No se pudo guardar. Revisa tu saldo y tus pases.','Cambia 1 pase por 10 millones de monedas','Has usado 1 pase.']
+  }[LANG] || [];
+  function exchangeError(){
+    return exchangeProblem||t('exchangeNone');
+  }
+  function feedbackFailure(){
+    var button=document.activeElement;
+    var root=button&&button.closest('.roommodal,.allinbox,.ktl-box');
+    if(!root)root=document.querySelector('.roommodal--allin,.allinbox,.ktl-box,.roommodal');
+    if(!root)return;
+    var n=root.querySelector('[data-ktl-exnote],[data-kp-ex-error],[data-nyang-exchange-msg]');
+    if(!n){
+      n=document.createElement('p');n.setAttribute('data-kp-ex-error','');
+      n.style.cssText='color:#9a3412;background:#fff7ed;padding:10px;margin:8px 0;border-radius:10px;line-height:1.55;font-size:15px';
+      if(button&&root.contains(button))button.after(n);else root.appendChild(n);
+    }
+    n.hidden=false;n.setAttribute('role','alert');n.textContent=exchangeError();
+  }
   function exchangeTicket() {
-    if (Date.now() - ktlExchangeLock < 800) return false;      /* 연타 방지 800ms */
-    if (!kpLoginOk()) { kpTicketLoginPrompt(); return false; }  /* WAVE14-LOGIN-GATE */
-    if (total() < 1) return false;
-    /* 2026-12-24 #71118 — 구독자도 모은 열람권을 게임머니로 바꿀 수 있다(원장에서 실제 차감) */
-    ktlExchangeLock = Date.now();
-    var beforeT = total(), beforeN = kpNyangUnitsNow(), okSp = false;
-    try {
-      if (window.KPTicketLedger && KPTicketLedger.spend) { var rS = KPTicketLedger.spend(1, { kind: 'exchange', silent: true, source: 'ticket_modal' }); okSp = !!(rS && rS.ok); }
-      else okSp = spend(1, { silent: true });
-    } catch (eS) { okSp = false; }
-    if (!okSp) return false;
-    nyangAdd(EXCHANGE_UNITS);
-    var afterT = total(), afterN = kpNyangUnitsNow();
-    try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: beforeT, A: afterT, N: kpNyangText(EXCHANGE_UNITS) }); } catch (eR) {}
-    try { if (window.KP && KP.toast) KP.toast(t('exchangeOk', { U: t('unit') })); } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent('ktl:exchange', { detail: { units: EXCHANGE_UNITS, before: beforeT, after: afterT, nyangBefore: beforeN, nyangAfter: afterN } })); } catch (e2) {}
-    try { refreshBadges(true); } catch (e3) {}
+    if (Date.now()-ktlExchangeLock<900) return false;
+    exchangeProblem='';
+    var ledger=window.KPTicketLedger, before=total(), local=ledger&&ledger.localTotal();
+    if(!ledger||before<1){feedbackFailure();return false;}
+    if(!local&&!ls('korenart_member_token_v1')&&!ls('knplay_token_v1')){
+      exchangeProblem=exchangeWords[0];feedbackFailure();return false;
+    }
+    ktlExchangeLock=Date.now();
+    var wallet=window.KP&&window.KP.nyang;
+    if(wallet&&wallet.ensure)wallet.ensure();
+    var account=!!ls('korenart_member_token_v1'), replaced=[],after,oldBalance,newBalance;
+    function write(key,obj){
+      var raw=JSON.stringify(obj),prior=localStorage.getItem(key);
+      localStorage.setItem(key,raw);
+      replaced.push([key,prior,raw]);
+      if(localStorage.getItem(key)!==raw)throw Error('write');
+    }
+    try{
+      var now=Date.now(),keys=ledger.KEYS;
+      var money=jget(K_NAV);
+      if(!money||typeof money!=='object'){
+        var legacy=jget('knplay_nyang_v1');
+        var initial=legacy&&legacy.init&&num(legacy.bal)!==500?Math.max(0,num(legacy.bal)):1000;
+        money={init:true,v:2,mig:2,bal:initial,starterDay:today()};
+      }
+      oldBalance=Math.max(0,Math.round(num(money.bal)));
+      newBalance=oldBalance+EXCHANGE_UNITS;
+      if(ledger.base()>0){
+        var tk=ledger.readTk().obj||{},pb=ledger.readPb().obj||{},remaining=ledger.base()-1;
+        tk.count=remaining;tk.at=now;
+        if(!tk.granted)tk.granted={};if(!tk.cleared)tk.cleared={};
+        if(!tk.daily)tk.daily={d:today(),n:0};
+        pb.remaining=remaining;pb.at=now;pb.total=Math.max(remaining+1,num(pb.total));pb.granted=true;
+        write(keys.tk,tk);write(keys.pb,pb);
+      }else if(ledger.welcomeLeft()>0){
+        var gift=jget(keys.welcome);
+        gift.n=ledger.welcomeLeft()-1;gift.used=gift.n===0?1:0;gift.spent_at=now;
+        write(keys.welcome,gift);
+      }else{
+        if(!account||!kpLoginOk())throw Error('session');
+        var member=jget(keys.member);
+        if(!member||ledger.memberFree()<1)throw Error('balance');
+        member.free_credits=ledger.memberFree()-1;
+        write(keys.member,member);
+      }
+      money.bal=newBalance;money.at=now;money.init=true;money.v=2;money.mig=2;
+      if(!account)money.deviceExchange=true;
+      write(K_NAV,money);
+      after=total();
+      if(after!==before-1||kpNyangUnitsNow()!==newBalance)throw Error('mismatch');
+    }catch(e){
+      replaced.reverse().forEach(function(x){
+        try{if(localStorage.getItem(x[0])===x[2]){
+          if(x[1]===null)localStorage.removeItem(x[0]);else localStorage.setItem(x[0],x[1]);
+        }}catch(ignore){}
+      });
+      exchangeProblem=exchangeWords[1];feedbackFailure();return false;
+    }
+    document.querySelectorAll('[data-kp-ex-error]').forEach(function(el){el.remove();});
+    if(modalEl)modalEl.setAttribute('data-kp-used','1');
+    var detail={delta:-1,before:before,after:after,total:after,D:1,kind:'exchange',silent:true};
+    function emit(name,data){document.dispatchEvent(new CustomEvent(name,{detail:data}));}
+    emit('kp:tickets-changed',detail);emit('ktl:tickets',detail);
+    if(wallet&&wallet.afterExchange)wallet.afterExchange(oldBalance,newBalance,account);
+    else emit('kp:nyang-changed',{before:oldBalance,after:newBalance,delta:EXCHANGE_UNITS,silent:true});
+    emit('ktl:exchange',{units:EXCHANGE_UNITS,before:before,after:after,nyangBefore:oldBalance,nyangAfter:newBalance});
+    try{refreshBadges(true);refreshModal();if(window.KP&&KP.tickets)KP.tickets.refreshHeader(true);}catch(e){}
+    try{window.KPTicketPet({before:before,after:after,credit:kpNyangText(EXCHANGE_UNITS),balance:kpNyangText(newBalance)});}catch(e){kpRxToast(exchangeWords[3]);}
+    kpRxSound('gain');kpRxVibrate();
     return true;
   }
+  window.KPGameExchange={run:exchangeTicket,error:exchangeError};
 
-  /* ---------- 초대 링크 / 공유 +1 (하루 최대 2장) ---------- */
   function inviteLink() {
     try {
       var m = member();
@@ -1831,7 +2012,7 @@
       ex.disabled = (n < 1);
       ex.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
     }
-    var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = n < 1 && !vip ? t('exchangeNone') : t('exchangeNote', { U: t('unit') });
+    var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = exchangeProblem || (n < 1 && !vip ? (modalEl.hasAttribute('data-kp-used') ? exchangeWords[3] : t('exchangeNone')) : exchangeWords[2]);
     var sh = modalEl.querySelector('[data-ktl-share]');
     if (sh) {
       var left = shareLeftToday();
@@ -1844,6 +2025,7 @@
     refreshBadges(false);
   }
   function openModal() {
+    exchangeProblem='';
     ensureCss();
     closeModal();
     var vip = isVip(), logged = isLoggedIn(), mission = missionDone(), n = total();
@@ -1860,23 +2042,20 @@
       var vn = document.createElement('div'); vn.className = 'ktl-vipnote'; vn.setAttribute('data-ktl-vipnote', '1'); vn.textContent = t('vipNote'); box.appendChild(vn);
       /* 2026-12-24 #71118 — 구독자도 모은 열람권을 조용히 게임머니로 바꿀 수 있다 */
       var exv = document.createElement('button'); exv.type = 'button'; exv.className = 'ktl-ex'; exv.setAttribute('data-ktl-ex', '1');
-      exv.textContent = t('exchange'); exv.disabled = n < 1;
+      exv.textContent = exchangeWords[2]||t('exchange'); exv.disabled = n < 1;
       exv.addEventListener('click', function () { kpGuardBtn(exv, function () { if (exchangeTicket()) { refreshModal(); } }, 800, function () { try { refreshModal(); } catch (e3) {} }); });
       box.appendChild(exv);
     } else {
       /* 🎫 1장 → 게임머니 교환 */
       var ex = document.createElement('button'); ex.type = 'button'; ex.className = 'ktl-ex'; ex.setAttribute('data-ktl-ex', '1');
-      ex.textContent = t('exchange'); ex.disabled = n < 1;
+      ex.textContent = exchangeWords[2]||t('exchange'); ex.disabled = n < 1;
       ex.addEventListener('click', function () {
         kpGuardBtn(ex, function () {
           if (exchangeTicket()) { refreshModal(); }
-          else if (Date.now() - ktlExchangeLock > 800) {
-            try { if (window.KPReact && KPReact.text) KPReact.text(t('exchangeNone')); else if (window.KP && KP.toast) KP.toast(t('exchangeNone')); } catch (e2) {}
-          }
         }, 800, function () { try { refreshModal(); } catch (e3) {} });
       });
       box.appendChild(ex);
-      var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : t('exchangeNote', { U: t('unit') }); box.appendChild(exn);
+      var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : exchangeWords[2]; box.appendChild(exn);
     }
 
     /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
