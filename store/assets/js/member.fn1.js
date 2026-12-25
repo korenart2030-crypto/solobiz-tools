@@ -781,12 +781,6 @@
 
   function apiSignupWithRetry(payload) {
     function once() { return apiPost("signup", payload); }
-    function resend() {
-      var p2 = { email: payload.email, lang: payload.lang };
-      return apiPost("resend_magic_link", p2).catch(function () {
-        return apiPost("request_magic_link", p2).catch(function () { return { sent: true }; });
-      });
-    }
     return once().catch(function (e) {
       var code = e && e.code;
       if (code !== "TIMEOUT" && code !== "NETWORK") throw e;
@@ -1545,14 +1539,11 @@
 
   function viewFind(ctx, lang) {
     var ui = UI(lang);
-    return '<h2 class="km-title" id="km-title">' + esc(ui.magic_title || "") + "</h2>" +
-      '<p class="km-sub">' + esc(ui.magic_subtitle || "") + "</p>" +
+    return '<h2 class="km-title" id="km-title">' + esc(pinTitle(lang)) + "</h2>" +
       '<label class="km-label" for="km-find-email">' + esc(ui.magic_email_label || "") + "</label>" +
       '<input id="km-find-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
       '<p class="km-err" id="km-find-err" role="alert"></p>' +
-      '<button type="button" class="km-btn km-btn--green km-btn--block km-find-pin" id="km-find-pin" data-kpin6="login">' + esc(window.KorenartPin6 && window.KorenartPin6.t ? window.KorenartPin6.t("login_cta", lang) : "6자리 간편 번호로 로그인") + "</button>" +
-      '<p class="km-note km-find-note" style="margin:6px 0 8px;font-size:12px;line-height:1.45;color:#64748B">' + esc(ui.magic_pin_note || "") + "</p>" +
-      '<button type="button" class="km-btn km-btn--ghost km-btn--block" id="km-find-submit" data-km-act="find-submit">' + esc(ui.magic_button || "") + "</button>" +
+      '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-find-submit" data-km-act="find-submit">' + esc(pinTitle(lang)) + "</button>" +
       '<button type="button" class="km-link km-center" data-km-act="signup">' + esc(ui.no_account || "") + "</button>";
   }
 
@@ -1761,7 +1752,7 @@
           var b = document.createElement("button");
           b.type = "button"; b.id = "km-su-find"; b.className = "km-link km-center";
           b.setAttribute("data-km-act", "find"); b.setAttribute("data-km-email", email);
-          b.textContent = UI(lang).magic_cta || "";
+          b.textContent = pinTitle(lang);
           box.parentNode.insertBefore(b, box.nextSibling);
         }
       }
@@ -2323,6 +2314,7 @@
     });
   }
 
+  function pinTitle(lang) { return ({ko:'6자리 PIN으로 로그인',en:'Sign in with a 6-digit PIN',ja:'6桁の暗証番号でログイン',zh:'使用 6 位數密碼登入',de:'Mit 6-stelliger PIN anmelden',fr:'Connexion avec un code à 6 chiffres',es:'Iniciar sesión con un PIN de 6 dígitos'})[normLang(lang)]; }
   function doFindSubmit(inline) {
     var lang = modalLang();
     var emailInput = inline ? $("#km-mp-find-email") : $("#km-find-email");
@@ -2332,34 +2324,8 @@
     err("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err(x("need_email", lang)); return; }
     if (!hasApi()) { err(x("service_pending", lang)); return; }
-    var btn = inline ? $("#km-mp-find-submit") : $("#km-find-submit");
-    if (btn) { btn.disabled = true; btn.textContent = UI(lang).magic_working || "…"; }
-    apiPost("request_magic_link", { email: email, lang: normLang(lang) }).then(function (data) {
-
-      if (data && data.registered === false) {
-        try { if (window.korenPet && typeof korenPet.say === "function") korenPet.say("login_unregistered"); } catch (eKbU) {}
-        if (inline) {
-          var box0 = document.getElementById("km-mp-find-done");
-          if (box0) box0.innerHTML = '<p class="km-ok">' + esc(data.message || "") + '</p><button type="button" class="km-btn km-btn--green km-btn--block" data-km-act="signup" data-km-email="' + esc(email) + '">' + esc(x("signup_now", lang)) + "</button>";
-          if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
-        }
-        openModal("signup", { lang: lang, email: email, bubbleKey: "login_unregistered" });
-        return;
-      }
-      if (inline) {
-        var box = document.getElementById("km-mp-find-done");
-        if (box) box.innerHTML = '<p class="km-ok">' + esc((data && data.message) || UI(lang).magic_sent || "") + "</p>";
-        if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
-        try { if (window.korenPet && typeof korenPet.say === "function") korenPet.say("login_sent"); } catch (eKbS2) {}
-      } else {
-        state.modalCtx = { lang: lang, message: (data && data.message) || UI(lang).magic_sent || "", bubbleKey: "login_sent" };
-        state.modalView = "findSent";
-        renderModal();
-      }
-    }).catch(function (e) {
-      if (btn) { btn.disabled = false; btn.textContent = UI(lang).magic_button || ""; }
-      err(errText(e, lang));
-    });
+    if (!inline) closeModal();
+    if (window.KorenartPin6 && window.KorenartPin6.openPad) window.KorenartPin6.openPad({mode:'login',email:email,lang:lang}); else if (window.KORENART_MASTER_FRAME) window.KORENART_MASTER_FRAME.openAuth('login',{email:email});
   }
 
   function doCouponApply(inline) {
@@ -3107,12 +3073,11 @@
   function viewFindInline(lang) {
     var ui = UI(lang);
     return '<div class="km-findbox__body">' +
-      '<h2 class="km-title" style="font-size:18px">' + esc(ui.magic_title || "") + "</h2>" +
-      '<p class="km-sub">' + esc(ui.magic_subtitle || "") + "</p>" +
+      '<h2 class="km-title" style="font-size:18px">' + esc(pinTitle(lang)) + "</h2>" +
       '<label class="km-label" for="km-mp-find-email">' + esc(ui.magic_email_label || "") + "</label>" +
       '<input id="km-mp-find-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '">' +
       '<p class="km-err" id="km-mp-find-err" role="alert"></p>' +
-      '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-mp-find-submit" data-km-act="find-submit-inline">' + esc(ui.magic_button || "") + "</button>" +
+      '<button type="button" class="km-btn km-btn--green km-btn--block" id="km-mp-find-submit" data-km-act="find-submit-inline">' + esc(pinTitle(lang)) + "</button>" +
       '<div id="km-mp-find-done"></div>' +
       "</div>";
   }
@@ -3253,7 +3218,7 @@
         "</form></section>";
       h += '<section class="km-mcard km-loginrow" id="km-mp-loginrow"><span class="km-loginrow__t">' + esc(x("have_member_short", lang)) + '</span>' +
         '<button type="button" class="km-btn km-btn--ghost km-btn--sm" id="km-mp-login-btn" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
-        '<p class="km-loginrow__note">' + esc(ui.magic_subtitle || "") + "</p></section>";
+        '<p class="km-loginrow__note">' + esc(pinTitle(lang)) + "</p></section>";
       root.innerHTML = h;
       return;
     }
