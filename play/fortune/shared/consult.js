@@ -100,7 +100,6 @@
       CONSULT_NO_PAID_ORDER: D.errEmailNoOrder, CONSULT_ORDER_REFUNDED: D.errOrderRefunded,
       CONSULT_EMAIL_MISMATCH: D.errEmailMismatch, CONSULT_LOGIN_REQUIRED: D.errLoginRequired,
       CONSULT_ACCOUNT_DISABLED: D.errLoginRequired,
-      EMAIL_VERIFICATION_REQUIRED: ({ko:'이메일 인증을 마친 후 다시 시도해 주세요.', en:'Verify your email and try again.', ja:'メール認証を済ませてから再度お試しください。', zh:'請先驗證電子郵件，再試一次。', de:'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.', fr:'Veuillez d’abord confirmer votre adresse e-mail.', es:'Confirma primero tu correo electrónico.'})[LANG] || D.errLoginRequired
     };
     return (code && map[code]) || (res && res.j && res.j.error && res.j.error.message) || D.errGeneric;
   }
@@ -285,7 +284,6 @@
       state.pendingBusy = false;
       state.pending = (res.status === 200 && res.j && res.j.ok) ? res.j : null;
       renderAutoEntry();
-      if (res.status === 403 && res.j && res.j.error && res.j.error.code === 'EMAIL_VERIFICATION_REQUIRED') showAutoErr(errMsgFrom(res));
       if (cb) cb(state.pending);
     }).catch(function () { state.pendingBusy = false; state.pending = null; renderAutoEntry(); if (cb) cb(null); });
   }

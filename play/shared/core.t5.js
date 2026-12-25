@@ -1022,7 +1022,7 @@
         if (refc && refc !== 'friend') sbody.referred_by = refc;
         apiPost('signup', sbody)
           .then(function (data) {
-            if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); }
+            if (data && data.token) { s(K_TOKEN, data.token); s('knplay_token_v1', data.token); if(window.KorenartMember?.setSession) window.KorenartMember.setSession(data.token,data.member); if(window.KorenartPin6?.promptSetPin) window.KorenartPin6.promptSetPin(data.token,KP.lang); }
             s(K_EMAIL, em);
             try { if (g(K_REF)) localStorage.removeItem(K_REF); } catch (e0) {}
             var gid = pending ? pending.id : '';
@@ -1038,11 +1038,7 @@
             btn.disabled = false; btn.textContent = KP.t('gateEmailBtn');
             msg.className = 'gate__msg gate__msg--err';
             if (e && e.code === 'EMAIL_EXISTS') {
-              msg.textContent = KP.t('gateEmailExists') + ' ';
-              var rs = KP.h('button', { class: 'gate__resend', type: 'button', onclick: function () {
-                apiPost('resend_magic_link', { email: em, lang: KP.lang }).then(function () { msg.textContent = KP.t('gateResent'); }).catch(function () { msg.textContent = KP.t('gateEmailErr'); });
-              } }, KP.t('gateResend'));
-              msg.appendChild(rs);
+              msg.textContent = ''; if(window.KorenartPin6?.openPad) window.KorenartPin6.openPad({mode:'login',email:em,lang:KP.lang,onDone:function(data){if(data?.token){s(K_TOKEN,data.token);s('knplay_token_v1',data.token);s(K_EMAIL,em);onOk();}}}); else if(window.KORENART_MASTER_FRAME)window.KORENART_MASTER_FRAME.openAuth('login',{email:em}); else msg.textContent=KP.t('gateEmailErr');
             } else {
               msg.textContent = KP.t('gateEmailErr');
             }
