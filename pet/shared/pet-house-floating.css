@@ -423,3 +423,51 @@ html body #kp-ticket-pet img {width:clamp(46px,14vw,64px)}
 html body .kpb-inline.kpb-dialog-guide .kpb-avatar {overflow:hidden;border-radius:50%;width:48px;height:48px;flex-basis:48px}
 html body #kpb-intro .kpb-intro__petwrap:not(.is-anim) {border-radius:50%;box-shadow:0 0 0 3px white,0 6px 24px #12295320}
 html body #kpb-intro .kpb-intro__petwrap:not(.is-anim)>.kpb-intro__pet {border:none;box-shadow:none}
+
+html body #kphFloat.kphf .kphf-face{inset:22% 11.54% 1.08%}
+#kphFloat[data-life=sleep] .kphf-house::after{
+  content:"Zzz";position:absolute;top:1px;left:-7px;font:800 12px/1.2 system-ui;
+  padding:2px 4px;border-radius:10px;background:#f4f8ff;color:#143970;box-shadow:0 1px 5px #21396135
+}
+#kphFloat[data-life-yield] .kphf-cap{visibility:hidden;pointer-events:none}
+html body #kphFloat.kphf:is([data-life=sleep],[data-life=drag],[data-life-yield]) .kphf-face{animation:none}
+html body #kphFloat.kphf:is([data-life=sleep],[data-life-yield]) :is(.kp-wag,.kp-life-run,.kp-yawn){display:none}
+html body #kphFloat .kp-life{padding:10px 0 0;margin-top:10px;border-top:1px solid #d8e3f3;font-size:16px;line-height:1.5;color:#143461}
+html body #kphFloat .kp-life-throw,#kphFloat .kp-life summary{
+  box-sizing:border-box;min-height:44px;width:100%;text-align:center;border-radius:14px;
+  background:#eff5ff;color:#143c82;font-size:16px;font-weight:750;cursor:pointer;
+  padding:10px;border:1px solid #c7d8f1;overflow-wrap:anywhere
+}
+html body #kphFloat .kp-life-throw:disabled{background:#f4f5f7;color:#566478;cursor:default}
+#kphFloat .kp-life details{margin:8px 0 0}
+#kphFloat .kp-life summary{background:white}
+#kphFloat .kp-life ol{padding:0 3px;list-style:none;margin:8px 0 0}
+#kphFloat .kp-life li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid #dde6f3;padding:9px 0}
+#kphFloat .kp-life time{color:#405b74;font-size:14px;flex:none}
+#kphFloat .kp-life-say{display:block;text-align:center;font-weight:650;color:#842e01}
+#kphFloat .kp-life-run{display:none}
+#kphFloat .kp-life[data-fx=ball] .kp-life-run{display:block;position:relative;height:82px;overflow:hidden;border-radius:14px;margin-bottom:6px;background:linear-gradient(#f2f8ff 74%,#d6ecd7 74%)}
+#kphFloat .kp-life-run i{position:absolute;width:20px;height:20px;border-radius:50%;left:9%;bottom:9px;background:radial-gradient(circle at 30% 23%,#ffefb0,#f89b1f 30%,#ce4f10 80%);box-shadow:0 2px 4px #47260244}
+#kphFloat .kp-life-wag{display:block;position:absolute;left:5%;bottom:4px;height:65px;width:59px;object-fit:cover;object-position:center 40%;border:2px solid white;border-radius:50%;box-shadow:0 3px 9px #102d531c}
+#kphFloat .kp-life-wag:not([src]){display:none}
+#kphFloat .kphf-house[data-life-pat]::before{content:"♥";position:absolute;top:3px;left:-3px;font:bold 22px/1 sans-serif;color:#de3561;z-index:2;text-shadow:0 1px 5px white}
+@media(prefers-reduced-motion:no-preference){
+  #kphFloat .kp-life[data-fx=ball] .kp-life-run i{animation:kpLifeFetch 2.6s ease-in-out both}
+  #kphFloat .kp-life[data-fx=ball] .kp-life-wag{animation:kpLifeRun 2.6s ease-in-out both}
+  html body #kphFloat.kphf .kphf-house[data-life-pat] .kphf-face{animation:kpLifePat .38s ease-in-out 4}
+  #kphFloat .kphf-house[data-life-pat]::before{animation:kpLifeHeart 1.4s ease-out forwards}
+}
+@keyframes kpLifePat{25%{transform:rotate(-9deg) scale(1.07)}75%{transform:rotate(8deg)}}
+@keyframes kpLifeHeart{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.2)}100%{transform:translate(-4px,-12px);opacity:0}}
+@keyframes kpLifeFetch{
+  0%{left:10%}16%{left:47%;transform:translateY(-42px)}28%{left:74%;transform:none}
+  36%{left:81%;transform:translateY(-14px)}42%,57%{left:83%;transform:none}
+  62%{left:72%;transform:translateY(-18px)}94%,100%{left:16%;transform:translateY(-14px)}
+}
+@keyframes kpLifeRun{
+  0%,16%{left:5%}52%{left:calc(82% - 46px);transform:rotate(7deg)}
+  57%{left:calc(82% - 46px);transform:scaleX(-1)}
+  94%,100%{left:4%;transform:scaleX(-1)}
+}
+
+html body #kphFloat .kp-life :focus-visible,.kphl-log :focus-visible{outline:3px solid #10368b;outline-offset:2px}.kphl-log{margin-block:12px;padding:12px;border:1px solid #ccd7e4;background:white;color:#183662;font-size:16px;border-radius:14px}.kphl-log summary{line-height:44px;cursor:pointer;font-weight:700}.kphl-log ol{padding:0;list-style:none}.kphl-log time{margin-inline-end:10px;color:#364e73}.kphl-log li{margin-block:8px}.kphl-log button,#kphFloat .kp-life details button{display:block;padding:6px 12px;margin:8px auto;background:white;color:#183662;border:1px solid #8096b6;border-radius:14px;cursor:pointer;min-height:44px;font-size:16px}#kphFloat[data-kphl-hidden] *{animation-play-state:paused!important}

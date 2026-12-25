@@ -104,7 +104,7 @@
   function isNight(now) {
     var time = now || new Date();
     var minutes = time.getHours() * 60 + time.getMinutes();
-    return minutes >= 22 * 60 || minutes < 7 * 60 + 30;
+    return minutes >= 21 * 60 || minutes < 8 * 60;
   }
   /* #70176 push window: 19:00–20:59 local only; 21:00–07:59 never */
   function inPushWindow(now) {
