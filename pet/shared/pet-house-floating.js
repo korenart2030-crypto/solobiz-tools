@@ -38,29 +38,70 @@
     '.kps-offer .kps-current{background:#e0f6ec;color:#075338;cursor:default}'+
     '.kps-offer .kps-upgrade:focus-visible{outline:3px solid #10368b;outline-offset:3px}'+
     '@container (max-width:270px){.kps-offer .kps-tier div{font-size:15px}.kps-offer .kps-tier .kps-amount{font-size:18px}.kps-offer .kps-options{gap:4px}}';
+    css.textContent+=
+    '.kps-offer[data-sale] .kps-tier[data-pack]{grid-template-rows:auto auto auto 1fr auto auto;background:#f7faff;color:#17365d;border:2px solid #c5d3e6;cursor:pointer;align-content:stretch;gap:5px;padding:10px 6px;word-break:keep-all}'+
+    '.kps-offer[data-sale] .kps-tier[data-pack] .kps-amount{color:#123e88}'+
+    '.kps-offer[data-sale] .kps-tier.is-current[data-pack]{background:#eaf2ff;border-color:#123e88;box-shadow:inset 0 0 0 1px #123e88}'+
+    'html body .kps-offer[data-sale] .kps-tier button.kps-buy{box-sizing:border-box;display:block;width:100%;height:auto;min-height:50px;padding:8px 3px;margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.35;border:1px solid #123e88;border-radius:10px;background:#fff!important;color:#123e88!important;cursor:pointer;white-space:normal;word-break:keep-all;box-shadow:none}'+
+    'html body .kps-offer[data-sale] .kps-tier.is-current button.kps-buy{background:#10368b!important;color:white!important}'+
+    '.kps-offer [data-pack]:focus-within{outline:3px solid #d88612;outline-offset:2px}'+
+    '.kps-offer[data-sale] .kps-price{white-space:normal;font-variant-numeric:tabular-nums}'+
+    '.kps-offer[data-sale] .kps-kind{align-content:center;min-height:2.85em}.kps-offer[data-sale] .kps-note{word-break:keep-all}';
     (d.head||d.documentElement).append(css);
   }
   w.KPSnackCard=function(locale,options){
     const o=options||{},lang=String(locale||'').toLowerCase().split('-')[0],t=copy[lang]||copy.en;
     styles();
     const live=lang==='ko'&&o.available===true;
+    const sale=live&&!w.GAMEOK_APP_MODE&&d.documentElement.getAttribute('data-app-mode')!=='store';
+    const selected=(o.vip||o.selected===20)?20:10;
     const section=create('section','','kps-offer');
     section.lang=lang==='zh'?'zh-Hant':lang;section.dataset.plan=o.vip?'vip':'standard';
+    if(sale)section.dataset.sale='1';
     const h=create('div',t[0],'kps-heading');
     if(!live)h.append(create('span',t[1],'kps-flag'));
     const row=create('div','','kps-options');
     for(const n of [10,20]){
       const plus=n===20,tile=create('div','','kps-tier');
       tile.dataset.pack=String(n);
-      if(plus===!!o.vip)tile.classList.add('is-current');
+      if(n===selected)tile.classList.add('is-current');
       const title=create('div',t[plus?3:2],'kps-kind');
       if(plus)title.append(create('span',t[4]));
       tile.append(title,create('div',plus?t[5]:'₩2,900','kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'),create('div',t[7].replace('{n}',n),'kps-credits'),create('div',t[plus?9:8]));
+      if(sale){
+        const text=o.onChoose?(n===selected?'선택됨':'선택하기'):(plus?'구독 회원으로 구매':'일반 회원으로 구매');
+        const b=create('button',text,'kps-buy');
+        b.type='button';b.setAttribute('aria-pressed',String(n===selected));
+        b.setAttribute('aria-label',(plus?'구독 회원 20개':'일반 회원 10개')+' · 2,900원 · '+text);
+        tile.append(b);
+        tile.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          if(o.onChoose){ o.onChoose(n);return; }
+          if(b.disabled)return;
+          if(b.closest('.ksm-dialog')&&w.KORENART_SUB_MODAL)w.KORENART_SUB_MODAL.close();
+          if(b.closest('#ktl-modal')&&w.KTlLoop)w.KTlLoop.closeModal();
+          if(b.closest('.kp-spot-ov')&&w.KPV15Spotlight)w.KPV15Spotlight.close();
+          function start(){
+            b.disabled=false;
+            if(w.KPPetSnacks&&w.KPPetSnacks.open){w.KPPetSnacks.open(n,b);return;}
+            b.textContent='다시 불러오기';
+          }
+          if(w.KPPetSnacks&&w.KPPetSnacks.open){start();return;}
+          b.disabled=true;
+          w.dispatchEvent(new CustomEvent('kp:load-snacks'));
+          const js=d.getElementById('kp-snack-script');
+          if(!js){start();return;}
+          js.addEventListener('load',start,{once:true});
+          js.addEventListener('error',start,{once:true});
+        });
+      }
       row.append(tile);
     }
     section.append(h,row,create('div',t[12],'kps-note'),create('div',live?t[13]:t[14],'kps-note'));
     if(o.vip)section.append(create('div',t[11],'kps-current'));
-    else if(typeof o.onSubscribe==='function'){
+    else if(sale){
+      section.append(create('div','20개는 구독 가입 후 구매할 수 있어요.','kps-note'));
+    } else if(typeof o.onSubscribe==='function'){
       const btn=create('button',t[10],'kps-upgrade');
       btn.type='button';btn.addEventListener('click',function(e){e.stopPropagation();o.onSubscribe(e);});section.append(btn);
     }
@@ -394,11 +435,15 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=20261226r13';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=20261226s16';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
+  global.addEventListener('kp:load-snacks',loadSnackPanel);
   if(/^\/pet\//.test(location.pathname))loadSnackPanel();
+  try{
+    if(sessionStorage.getItem('kp_snack_return_v1') || location.hash==='#snack-login')loadSnackPanel();
+  }catch(_){}
   function updateOffer(){
     if(!elPanel||!global.KPSnackCard||global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store')return;
     var subscribed=false;
@@ -542,6 +587,7 @@
     life.mount();
     updateOffer();
     document.addEventListener("km:member",updateOffer);
+    document.addEventListener("kp:snack-plan",updateOffer);
     document.addEventListener("kp:tickets-changed",updateOffer);
     try { global.addEventListener('scroll', onScroll, { passive: true }); global.addEventListener('resize', onScroll); } catch (e1) {}
     try { global.addEventListener('korenpet:state', render); global.addEventListener('storage', render); document.addEventListener('km:member', render); } catch (e2) {}
@@ -833,7 +879,7 @@
       }
       var js = document.createElement('script');
       js.id = 'kpb-js';
-      js.src = '/pet/shared/pet-event-bubble.js?v=20261226r13';
+      js.src = '/pet/shared/pet-event-bubble.js?v=20261226s16';
       document.head.appendChild(js);
     }
     /* pet-core 가 이미 window.korenPet 을 만들었으므로 그 객체에 getHouseAnchorRect 를 얹는다 */
@@ -1221,6 +1267,10 @@
     return m?m[1].toLowerCase():'en';
   }
   function vipNow(){
+    if(w.KPPetSnacks && w.KPPetSnacks.units){
+      const n=w.KPPetSnacks.units();
+      if(n===10||n===20)return n===20;
+    }
     try{
       var ledger=w.KTlLoop;
       if(ledger&&typeof ledger.isLoggedIn==='function'&&!ledger.isLoggedIn())return false;
@@ -1326,9 +1376,61 @@
     });
     obs.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-view']});
     obs.observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
-    ['km:member','kp:tickets-changed','ksm:open','ksm:close'].forEach(function(name){d.addEventListener(name,request);});
+    ['kp:snack-plan','km:member','kp:tickets-changed','ksm:open','ksm:close'].forEach(function(name){d.addEventListener(name,request);});
     w.addEventListener('pageshow',request);
   }
   if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
 })(window,document);
+
+
+;(function init(d){
+'use strict';
+if(!d.documentElement){d.addEventListener('DOMContentLoaded',function(){init(d);},{once:true});return;}
+var targets='[data-ksm="plan-monthly"] .ksm-plan__note,[data-ksm="plan-annual"] .ksm-plan__note,[data-ksm="plan-monthly"] .ksm-plan__feats>li,[data-ksm="plan-annual"] .ksm-plan__feats>li,.ksm-conv,.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.adfree__pill--sub,#adfree-sub>p,.kp-spot__list>li';
+if(d.getElementById('kp-perks-style'))return;
+var css=d.createElement('style');
+css.id='kp-perks-style';
+css.textContent='body .ksm-plan .ksm-plan__feats>li[data-kp-perks]::before{display:none!important}body .ksm-plan .ksm-plan__feats>li[data-kp-perks]{display:block!important;padding-inline-start:0!important;list-style:none!important}body .kp-spot .kp-spot__list>li[data-kp-perks]{display:block!important;font-size:15px!important}body [data-kp-perks]{text-align:start!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.55!important}body .ksm-conv[data-kp-perks]{font-size:16px!important;font-weight:600!important}body .vipstrip.is-vip[data-kp-perks],body .adfree__pill--sub[data-kp-perks]{display:block!important}body [data-kp-perks]>.kp-perk{display:block!important;position:relative;text-wrap:pretty;padding-inline-start:1em;white-space:normal!important;line-height:inherit!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:.26em}body [data-kp-perks]>.kp-perk::before{content:"";position:absolute;inset-inline-start:.18em;top:.62em;width:.32em;height:.32em;border-radius:50%;background:currentColor}body [data-kp-perks]>.kp-perk-head{font-weight:850;padding-inline-start:0}body [data-kp-perks]>.kp-perk-head::before{display:none}';
+(d.head||d.documentElement).appendChild(css);
+function rows(el){
+ if(el.childElementCount)return;
+ var text=el.textContent.trim();
+ if(!text)return;
+ var parts=[],depth=0,from=0;
+ text=text.replace(' with unlimited A4 print/PDF',' + Unlimited A4 print/PDF').replace(' mit A4-Druck/PDF unbegrenzt',' + A4-Druck/PDF unbegrenzt').replace(' avec impression A4/PDF illimitée',' + Impression A4/PDF illimitée').replace(' con impresión A4/PDF ilimitada',' + Impresión A4/PDF ilimitada').replace('있습니다. 매달 책','있습니다. · 매달 책').replace('소장할 수 있고 언제든 구독','소장할 수 있습니다. · 언제든 구독');
+ for(var i=0;i<text.length;i++){
+  var c=text[i];
+  if(c==='('||c==='（')depth++;
+  if(c===')'||c==='）')depth=Math.max(0,depth-1);
+  if(depth||!(c==='＋'||((c==='·'||c==='+'||c==='—'||c==='–')&&/\s/.test(text[i+1]||'')&&/[\s）)]/.test(text[i-1]||''))))continue;
+  parts.push(text.slice(from,i).trim());from=i+1;
+ }
+ if(!parts.length)return;
+ parts.push(text.slice(from).trim());
+ var frag=d.createDocumentFragment();
+ var head=el.matches('.kp-spot__list>li,.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.adfree__pill--sub')||/^(👑|📚|🔮|🤖|🎮|✨)/.test(parts[0]);
+ parts.forEach(function(t,n){
+  if(!t)return;
+  var span=d.createElement('span');
+  span.className='kp-perk'+(n===0&&head?' kp-perk-head':'');
+  span.textContent=t;
+  frag.appendChild(span);
+ });
+ el.dataset.kpPerks='1';el.replaceChildren(frag);
+}
+function scan(root){
+ if(root.matches&&root.matches(targets))rows(root);
+ root.querySelectorAll(targets).forEach(rows);
+}
+scan(d);
+new MutationObserver(function(changes){
+ changes.forEach(function(m){
+  for(var i=0;i<m.addedNodes.length;i++){
+   var node=m.addedNodes[i];
+   if(node.nodeType===1&&!node.classList.contains('kp-perk'))scan(node);
+   else if(node.nodeType===3&&m.target.matches&&m.target.matches(targets))rows(m.target);
+  }
+ });
+}).observe(d.documentElement,{childList:true,subtree:true});
+})(document);
 

@@ -1,10 +1,10 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v20-20261226g14';
+const CACHE = 'korenart-pwa-v21-20261226s16';
 const CORE = [
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
-  '/pet/shared/pet-event-bubble.js?v=20261226r13',
-  '/pet/shared/pet-snacks.js?v=20261226r13',
+  '/pet/shared/pet-event-bubble.js?v=20261226s16',
+  '/pet/shared/pet-snacks.js?v=20261226s16',
   '/manifest.ko.json',
   '/manifest.en.json',
   '/manifest.ja.json',
@@ -21,7 +21,7 @@ const CORE = [
   '/store/assets/css/member.css?v=20261223u4',
   '/store/assets/css/sub-modal.css?v=20261224v3',
   '/store/assets/js/catnav.js?v=20261225w6',
-  '/store/assets/js/master-frame.mf5.js?v=20261226r13',
+  '/store/assets/js/master-frame.mf5.js?v=20261226s16',
   '/store/assets/js/ticket-loop.js?v=20261226r13',
   '/store/assets/js/sub-modal.ub1.js?v=20261225w7',
   '/__app-start-sync.html',
@@ -43,7 +43,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=20261224w10',
   '/pet/shared/pet-host.js?v=20261224w10',
   '/pet/shared/pet-house-floating.css?v=20261225w7',
-  '/pet/shared/pet-house-floating.js?v=20261226r13',
+  '/pet/shared/pet-house-floating.js?v=20261226s16',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
