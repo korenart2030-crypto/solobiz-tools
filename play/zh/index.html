@@ -105,6 +105,9 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
 <link rel="preload" as="script" href="../shared/art.js?v=ka20-dd11432836409681">
 <link rel="preload" as="script" href="../shared/sfx.js?v=ka20-051593d004c76fa8">
 <link rel="preload" as="script" href="../shared/voice.js?v=ka20-d929778288c7f69a">
+<link rel="stylesheet" href="/play/shared/game-report.css">
+<script defer src="/play/shared/report-seats.js"></script>
+<script defer src="/play/shared/game-report.js"></script>
 </head>
 <body>
 <div id="mpf" data-mpf="root" data-mpf-page="hub" data-mpf-lang="zh" data-static="1"><div class="mpf-row1" data-mpf="row1"><a class="mpf-brand mpf-brand--logo" href="/store/zh/?lang=zh" aria-label="KORENART"><span class="mpf-kp" aria-hidden="true"><img class="mpf-kp__img mpf-kp__img--zh" src="https://korenart.kr/assets/brand/korenart-wordmark-zh.svg?v=20261223u1" alt="KORENART" width="934" height="189" decoding="async" fetchpriority="high"></span><span class="mpf-brandtx">KORENART</span></a><div class="mpf-right" data-mpf="right"><div class="mpf-lang" data-mpf="lang" role="navigation" aria-label="語言"><a class="mpf-lang__a" href="/play/ko/?lang=ko" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="mpf-lang__a" href="/play/en/?lang=en" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="mpf-lang__a" href="/play/ja/?lang=ja" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="mpf-lang__a is-on" href="/play/zh/?lang=zh" hreflang="zh" lang="zh" data-mpf-lang-btn="zh" aria-current="true">中文</a><span style="position:relative;display:inline-flex"><button type="button" class="mpf-lang__more" data-mpf="lang-more" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-lang-menu" disabled="" tabindex="-1">其他 ▾</button><span class="mpf-lang__menu" id="mpf-lang-menu" role="menu" hidden="hidden"><a class="" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de">Deutsch</a><a class="" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></span></div><div class="mpf-langm" data-mpf="langm"><button type="button" class="mpf-langm__btn" data-mpf="langm-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-langm-menu" aria-label="語言" disabled="" tabindex="-1">中文 ▾</button><span class="mpf-langm__menu" id="mpf-langm-menu" role="menu" hidden="hidden"><a class="" href="/play/ko/?lang=ko" role="menuitem" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="" href="/play/en/?lang=en" role="menuitem" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="" href="/play/ja/?lang=ja" role="menuitem" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="is-on" href="/play/zh/?lang=zh" role="menuitem" hreflang="zh" lang="zh" data-mpf-lang-btn="zh" aria-current="true">中文</a><a class="" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de">Deutsch</a><a class="" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></div><div class="mpf-util" data-mpf="util"><button type="button" class="mpf-ubtn " data-mpf="login" disabled="" tabindex="-1">登入</button><button type="button" class="mpf-ubtn mpf-ubtn--signup" data-mpf="signup" disabled="" tabindex="-1">免費註冊</button><button type="button" class="mpf-ubtn mpf-ubtn--start" data-mpf="start" aria-label="啟動畫面設定" disabled="" tabindex="-1"><span class="mpf-lbl-f">啟動畫面設定</span><span class="mpf-lbl-s">啟動</span></button></div></div></div><nav class="kptabs" id="mpf-tabs" data-kp-tabs="1" data-mpf="tabs" aria-label="KORENART"><div class="kptabs__track"><a class="kptab" data-kptab="books" href="/store/zh/?lang=zh" aria-label="書籍·條漫">書籍·條漫</a><a class="kptab kptab--on" data-kptab="games" href="/play/zh/?lang=zh" aria-label="遊戲" aria-current="page">遊戲</a><a class="kptab" data-kptab="fortune" href="/play/fortune/zh/?lang=zh" aria-label="命理·運勢">命理·運勢</a><a class="kptab" data-kptab="shop" href="/shop/zh/" aria-label="購物">購物</a></div></nav></div>
@@ -133,6 +136,27 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
   <div data-keepbar hidden></div>
   <div id="recbar" class="recbar" data-recbar="1"></div>
   <div id="favbar" class="favbar" data-favbar="1" hidden></div>
+  <details class="hunt" lang="zh-Hant" data-closed="本區已截止受理。">
+    <summary>
+      <strong><span aria-hidden="true">🎮</span> 幫我們找出遊戲問題</strong>
+      <span class="quota"><span>剩餘名額 </span><b>—</b></span>
+      <span class="prize">本區前 10 名確認回報者，享 10 年免廣告＋全站書籍與遊戲免費閱讀</span>
+      <span class="lead">小問題也歡迎回報，謝謝您的幫忙！</span>
+      <span class="steps">回報問題只要 3 步驟</span>
+    </summary>
+    <div class="guide">
+      <div>
+        <ol><li>寫下遊戲名稱，方便的話也附上網頁網址。</li><li>用一兩句話說明當時的操作和遇到的問題。</li><li>註明您使用手機或電腦，若有螢幕截圖也請一併附上，寄到下方的電子信箱。</li></ol>
+        <!--email_off--><div class="contact">
+          <span class="address">report@korenart.kr</span>
+          <button type="button" data-done="已複製信箱地址" data-manual="請選取信箱地址後複製。">複製信箱地址</button>
+          <a href="mailto:report@korenart.kr">撰寫郵件</a>
+          <span role="status"></span>
+        </div><!--/email_off-->
+      </div>
+      <div><strong>入選條件與獎勵</strong><p>受理至 2027 年 1 月 31 日。每區依回報先後順序取前 10 名符合條件者，七個地區共 70 名。各區額滿即提前截止。</p><p>我們會實際重現並確認遊戲異常、無法繼續進行、規則錯誤或畫面嚴重跑版等問題。同一問題僅採計第一位回報者。個人喜好、功能建議及已知問題不列入。</p><p>確認後會以電子郵件回覆，並將獎勵加到入選者的帳號。您可享 10 年免廣告，免費閱讀 korenart.kr 全站書籍並暢玩所有遊戲。不含付費 AI 深度諮詢次數，獎勵不得折現、退款或轉讓。</p><p>電子信箱僅用於確認回報內容及發放獎勵。</p></div>
+    </div>
+  </details>
   <section class="sec" aria-labelledby="sec-games">
     <h2 id="sec-games"><span class="dot" aria-hidden="true"></span>遊戲·益智樂園</h2>
     <p class="sec__lead">先看每個分類的熱門代表遊戲，按「查看此分類全部 →」就會展開該分類的所有遊戲。第 1 關超簡單，贏了下一關只會再難一點點。</p>
@@ -1027,7 +1051,7 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
     <div class="sf-links"><a href="https://korenart.kr/store/zh/">網路商店</a><a href="https://korenart.kr/terms.html#zh">使用條款</a><a href="https://korenart.kr/privacy.html#zh">隱私權政策</a></div>
     <div class="sf-adfree">免費＝含廣告 · ✨ 無廣告訂閱（每月 NT$89）＝廣告 100% 移除＋全內容自由使用</div>
     <div class="sf-legal">免費 · 遊戲金幣僅為虛擬點數，沒有現金儲值或兌換。</div>
-    <div>© 2026 korenart2030@gmail.com</div>
+    <div>© 2026 KORENART</div>
     <div class="sf-credit">卡牌圖案：花牌（韓國）© Marcus Richert·Spenĉjo（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>，已加白色底層）／花札（日本）© Louie Mantia・すけじょ（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>）／撲克牌 © AustinGabriel64·Trocche100（<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>）／麻將牌 © Shizhao·Unicode Mahjong Tiles（PD）／西洋棋 © Cburnett（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）— <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></div>
   </div>
 </footer>

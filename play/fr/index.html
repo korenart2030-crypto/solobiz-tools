@@ -105,6 +105,9 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
 <link rel="preload" as="script" href="../shared/art.js?v=ka20-dd11432836409681">
 <link rel="preload" as="script" href="../shared/sfx.js?v=ka20-051593d004c76fa8">
 <link rel="preload" as="script" href="../shared/voice.js?v=ka20-d929778288c7f69a">
+<link rel="stylesheet" href="/play/shared/game-report.css">
+<script defer src="/play/shared/report-seats.js"></script>
+<script defer src="/play/shared/game-report.js"></script>
 </head>
 <body>
 <div id="mpf" data-mpf="root" data-mpf-page="hub" data-mpf-lang="fr" data-static="1"><div class="mpf-row1" data-mpf="row1"><a class="mpf-brand mpf-brand--logo" href="/store/fr/?lang=fr" aria-label="KORENART"><span class="mpf-kp" aria-hidden="true"><img class="mpf-kp__img mpf-kp__img--global" src="https://korenart.kr/assets/brand/korenart-wordmark-global.svg?v=20261223u1" alt="KORENART" width="934" height="104" decoding="async" fetchpriority="high"></span><span class="mpf-brandtx">KORENART</span></a><div class="mpf-right" data-mpf="right"><div class="mpf-lang" data-mpf="lang" role="navigation" aria-label="Langue"><a class="mpf-lang__a" href="/play/ko/?lang=ko" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="mpf-lang__a" href="/play/en/?lang=en" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="mpf-lang__a" href="/play/ja/?lang=ja" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="mpf-lang__a" href="/play/zh/?lang=zh" hreflang="zh" lang="zh" data-mpf-lang-btn="zh">中文</a><span style="position:relative;display:inline-flex"><button type="button" class="mpf-lang__more" data-mpf="lang-more" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-lang-menu" disabled="" tabindex="-1">Français ▾</button><span class="mpf-lang__menu" id="mpf-lang-menu" role="menu" hidden="hidden"><a class="" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de">Deutsch</a><a class="is-on" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr" aria-current="true">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></span></div><div class="mpf-langm" data-mpf="langm"><button type="button" class="mpf-langm__btn" data-mpf="langm-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-langm-menu" aria-label="Langue" disabled="" tabindex="-1">Français ▾</button><span class="mpf-langm__menu" id="mpf-langm-menu" role="menu" hidden="hidden"><a class="" href="/play/ko/?lang=ko" role="menuitem" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="" href="/play/en/?lang=en" role="menuitem" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="" href="/play/ja/?lang=ja" role="menuitem" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="" href="/play/zh/?lang=zh" role="menuitem" hreflang="zh" lang="zh" data-mpf-lang-btn="zh">中文</a><a class="" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de">Deutsch</a><a class="is-on" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr" aria-current="true">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></div><div class="mpf-util" data-mpf="util"><button type="button" class="mpf-ubtn " data-mpf="login" disabled="" tabindex="-1">Connexion</button><button type="button" class="mpf-ubtn mpf-ubtn--signup" data-mpf="signup" aria-label="Inscription gratuite" disabled="" tabindex="-1"><span class="mpf-lbl-f">Inscription gratuite</span><span class="mpf-lbl-s">Inscription</span></button><button type="button" class="mpf-ubtn mpf-ubtn--start" data-mpf="start" aria-label="Écran de démarrage" disabled="" tabindex="-1"><span class="mpf-lbl-f">Écran de démarrage</span><span class="mpf-lbl-s">Démarrer</span></button></div></div></div><nav class="kptabs" id="mpf-tabs" data-kp-tabs="1" data-mpf="tabs" aria-label="KORENART"><div class="kptabs__track"><a class="kptab" data-kptab="books" href="/store/fr/?lang=fr" aria-label="Livres &amp; webtoons">Livres·Webtoons</a><a class="kptab kptab--on" data-kptab="games" href="/play/fr/?lang=fr" aria-label="Jeux" aria-current="page">Jeux</a><a class="kptab" data-kptab="fortune" href="/play/fortune/fr/?lang=fr" aria-label="Thème astral">Thème astral</a><a class="kptab" data-kptab="shop" href="/shop/fr/" aria-label="Boutique">Boutique</a></div></nav></div>
@@ -131,6 +134,27 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
   <div data-keepbar hidden></div>
   <div id="recbar" class="recbar" data-recbar="1"></div>
   <div id="favbar" class="favbar" data-favbar="1" hidden></div>
+  <details class="hunt" lang="fr" data-closed="Les inscriptions sont closes.">
+    <summary>
+      <strong><span aria-hidden="true">🎮</span> Aidez-nous à tester nos jeux</strong>
+      <span class="quota"><span>Places restantes </span><b>—</b></span>
+      <span class="prize">10 ans sans publicité et accès complet aux livres et aux jeux pour les 10 premières personnes dont le signalement est confirmé</span>
+      <span class="lead">Même un petit souci mérite votre signalement.</span>
+      <span class="steps">Signaler un problème en 3 étapes</span>
+    </summary>
+    <div class="guide">
+      <div>
+        <ol><li>Indiquez le nom du jeu et, si possible, l’adresse de la page.</li><li>Décrivez en une ou deux phrases ce que vous faisiez et ce qui s’est passé.</li><li>Précisez si vous jouiez sur téléphone ou sur ordinateur. Joignez si possible une capture d’écran et envoyez le tout à l’adresse ci-dessous.</li></ol>
+        <!--email_off--><div class="contact">
+          <span class="address">report@korenart.kr</span>
+          <button type="button" data-done="Adresse copiée" data-manual="Sélectionnez et copiez l’adresse.">Copier l’adresse</button>
+          <a href="mailto:report@korenart.kr">Envoyer un courriel</a>
+          <span role="status"></span>
+        </div><!--/email_off-->
+      </div>
+      <div><strong>Conditions et récompense</strong><p>Jusqu’au 31 janvier 2027, nous retenons les 10 premières personnes par pays dont le signalement est recevable, soit 70 personnes dans 7 pays. Les inscriptions ferment dès que les 10 places du pays sont attribuées.</p><p>Nous devons pouvoir reproduire le bug, le blocage du jeu, l’erreur de règle ou le grave défaut d’affichage. Seule la première personne à signaler un même problème est retenue. Les préférences personnelles, les demandes de fonctionnalités et les bugs connus sont exclus.</p><p>Après vérification, nous vous répondrons par courriel. Les comptes retenus bénéficieront gratuitement de tous les livres et jeux de korenart.kr sans publicité pendant 10 ans. Les consultations payantes par IA sont exclues. Cet avantage est incessible et ne peut faire l’objet d’un remboursement en espèces.</p><p>Votre adresse sert uniquement à vérifier votre signalement et à attribuer la récompense.</p></div>
+    </div>
+  </details>
   <section class="sec" aria-labelledby="sec-games">
     <h2 id="sec-games"><span class="dot" aria-hidden="true"></span>Jeux et casse-tête</h2>
     <p class="sec__lead">Le niveau 1 est très facile. Si vous gagnez, la manche suivante monte juste un petit peu.</p>
@@ -995,7 +1019,7 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
     <div class="sf-links"><a href="https://korenart.kr/terms.html#fr">Conditions</a><a href="../privacy.html#fr">Confidentialité</a></div>
     <div class="sf-adfree">Gratuit avec pub · ✨ Abonnement sans pub (2,99 €/mois) retire 100 % des pubs + tout le contenu</div>
     <div class="sf-legal">gratuit · la monnaie de jeu n’est qu’un point virtuel : aucun rechargement ni retrait d’argent.</div>
-    <div>© 2026 korenart2030@gmail.com</div>
+    <div>© 2026 KORENART</div>
     <div class="sf-credit">Illustrations de cartes réelles : cartes à jouer © AustinGabriel64 · Trocche100 (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) / pièces d’échecs © Cburnett (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>) – via <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></div>
   </div>
 </footer>
