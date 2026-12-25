@@ -629,50 +629,90 @@
       banner: banner, groupChip: groupChip, storeUrl: storeUrl, grantEmailSignup: grantEmailSignup, flash: flash, refreshHeader: refreshHeader, pwaInstalled: pwaInstalled, add: add, spend: spend, isVip: isVip };
   })();
 
-  /* ---------- 전 게임·전 단계 실시간 도전/성공/실패 카운터 (Worker + D1: /api/play/stat · /api/play/stats) ---------- */
+  // Local records belong only to this signed-out browser. Never copy them to an account.
   KP.stats = (function () {
     var API = window.KORENART_PLAY_STATS_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/play';
-    var cache = {}, loaded = false, loading = null;
-    function fmtPct(p) { var n = Math.round((Number(p) || 0) * 10) / 10; return (n % 1 === 0) ? String(n) : String(n); }
-    function empty() { return { attempts: 0, wins: 0, losses: 0, win_rate: 0 }; }
-    function get(g, s0) { var r = cache[g] && cache[g][String(s0 + 1)]; return r || empty(); }
-    function put(g, s1, v) {
-      cache[g] = cache[g] || {};
-      cache[g][String(s1)] = { attempts: +v.attempts || 0, wins: +v.wins || 0, losses: +v.losses || 0,
-        win_rate: +v.win_rate || (v.attempts ? Math.round(v.wins / v.attempts * 1000) / 10 : 0) };
+    var key = 'kp_guest_stage_stats_v1', cache = Object.create(null), owner, epoch=0, pending, status;
+    function token(){try{return localStorage.getItem('korenart_member_token_v1')||''}catch(_){return ''}}
+    function totals(w,l){
+      var a=w+l;
+      return {attempts:a,wins:w,losses:l,win_rate:a?Math.round(1000*w/a)/10:0};
     }
-    function load(force) {
-      if (loaded && !force) return Promise.resolve(cache);
-      if (loading && !force) return loading;
-      loading = fetch(API + '/stats', { method: 'GET', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j || !j.ok || !j.data || !j.data.stats) return cache;
-        cache = {};
-        var st = j.data.stats;
-        for (var g in st) { if (!Object.prototype.hasOwnProperty.call(st, g)) continue; for (var k in st[g]) put(g, k, st[g][k]); }
-        loaded = true; loading = null; refreshUI(); return cache;
-      }).catch(function () { loading = null; return cache; });
-      return loading;
+    function valid(r){return r&&Number.isSafeInteger(r.wins)&&Number.isSafeInteger(r.losses)&&r.wins>=0&&r.losses>=0}
+    function local(){
+      try {var v=JSON.parse(localStorage.getItem(key)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))cache=v;}catch(_){}
     }
-    function record(g, s0, result) {
-      if (result !== 'win' && result !== 'loss') return get(g, s0);
-      var s1 = s0 + 1, r = get(g, s0);
-      var cur = { attempts: r.attempts + 1, wins: r.wins + (result === 'win' ? 1 : 0), losses: r.losses + (result === 'loss' ? 1 : 0) };
-      cur.win_rate = cur.attempts ? Math.round(cur.wins / cur.attempts * 1000) / 10 : 0;
-      put(g, s1, cur); refreshUI();
-      try {
-        fetch(API + '/stat', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ game_id: g, stage: s1, result: result }), keepalive: true })
-          .then(function (x) { return x.json(); }).then(function (j) {
-            if (j && j.ok && j.data) { put(j.data.game_id || g, j.data.stage || s1, j.data); refreshUI(); }
-          }).catch(function () {});
-      } catch (e) {}
-      if (KP.track) KP.track('stage_result', { game_id: g, stage: s1, result: result });
-      return cur;
+    function sync(){
+      var next=token();
+      if(owner===next)return false;
+      owner=next;epoch++;pending=null;cache=Object.create(null);status=owner?'statLoading':'';
+      if(!owner)local();
+      return true;
     }
+    function put(g,n,v){
+      if(!valid(v)||!/^\w[\w-]+$/.test(g)||!Number.isInteger(n)||n<1)return;
+      var k=g+':'+n;
+      if(!cache[k]||cache[k].attempts<=v.wins+v.losses)cache[k]=totals(v.wins,v.losses);
+    }
+    function get(g,s){
+      if(sync()&&owner)load();
+      var v=cache[g+':'+(s+1)];
+      return valid(v)?totals(v.wins,v.losses):totals(0,0);
+    }
+    function request(path,body){
+      var init={cache:'no-store',headers:{Authorization:'Bearer '+owner}};
+      if(body){init.method='POST';init.keepalive=true;init.headers['Content-Type']='application/json';init.body=JSON.stringify(body)}
+      return fetch(API+path,init).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(j){
+        if(!j.ok||j.scope!=='member'||!Array.isArray(j.rows))throw Error();
+        return j.rows;
+      });
+    }
+    function load(force){
+      sync();
+      if(!owner){local();refreshUI();return Promise.resolve(cache)}
+      if(pending)return pending;
+      var version=epoch;
+      pending=request('/me').then(function(rows){
+        if(version!==epoch||owner!==token())return;
+        rows.forEach(function(v){put(v.game_id,v.stage,v)});
+        status='';
+      }).catch(function(){if(version===epoch)status='statUnavailable'}).finally(function(){
+        if(version===epoch){pending=null;refreshUI()}
+      });
+      return pending;
+    }
+    function record(g,s,result){
+      if(result!=='win'&&result!=='loss')return get(g,s);
+      var v=get(g,s),n=s+1,body={game_id:g,stage:n,result:result},version=epoch;
+      if(owner){
+        body.event_id=crypto.randomUUID();
+        status='statLoading';
+        request('/stat',body).then(function(rows){
+          if(version!==epoch||owner!==token())return;
+          var row=rows[0];if(!valid(row)||row.game_id!==g||row.stage!==n)throw Error();
+          put(g,n,row);status='';refreshUI();
+        }).catch(function(){if(version===epoch){status='statUnavailable';refreshUI()}});
+      }else{
+        local();v=get(g,s);
+        put(g,n,totals(v.wins+(result==='win'?1:0),v.losses+(result==='loss'?1:0)));
+        try{localStorage.setItem(key,JSON.stringify(cache))}catch(_){}
+        fetch(API+'/stat',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+      }
+      refreshUI();
+      if(KP.track)KP.track('stage_result',body);
+      return get(g,s);
+    }
+    function changed(){if(sync()){refreshUI();if(owner)load()}}
+    document.addEventListener('km:member',changed);
+    window.addEventListener('km:member',changed);
+    window.addEventListener('pageshow',changed);
+    window.addEventListener('storage',function(e){changed();if(!owner&&(!e.key||e.key===key)){cache=Object.create(null);local();refreshUI()}});
+    function fmtPct(p){return String(p)}
+
     function vars(r) { return { a: r.attempts, w: r.wins, l: r.losses, p: fmtPct(r.win_rate) }; }
-    function text(g, s0) { var r = get(g, s0); if (!r.attempts) return KP.t('statNone'); return KP.t('statLine', vars(r)); }
-    function shortText(g, s0) { var r = get(g, s0); return KP.t('statShort', { a: r.attempts, w: r.wins }); }
-    function resultText(g, s0) { return KP.t('statResultLine', vars(get(g, s0))); }
+    function text(g, s0) { var r = get(g, s0); if(status)return KP.t(status); if (!r.attempts) return KP.t('statNone'); return KP.t('statLine', vars(r)); }
+    function shortText(g, s0) { var r = get(g, s0); if(status)return KP.t(status); return KP.t('statShort', { a: r.attempts, w: r.wins }); }
+    function resultText(g, s0) { var v=get(g,s0); return status ? KP.t(status) : KP.t('statResultLine',vars(v)); }
     function setEl(el) {
       var g = el.getAttribute('data-kp-stat'), s0 = parseInt(el.getAttribute('data-kp-stat-stage') || '1', 10) - 1;
       var mode = el.getAttribute('data-kp-stat-mode') || 'line';
