@@ -18,12 +18,12 @@ html body.playing .kphf { display: none !important; }
 /* ── 1. 캡슐 (fixed · 스크롤 따라다님) ── */
 html body #kphFloat.kphf {
   position: fixed !important;
-  top: var(--kphf-top, 8px);
-  right: 10px;
+  top:max(var(--kphf-top,116px),env(safe-area-inset-top,0px));
+  right:calc(10px + env(safe-area-inset-right,0px));
   z-index: 9990;
   font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
   pointer-events: none;
-  transition: top .16s ease;
+  transition:none;
 }
 html body #kphFloat .kphf-cap {
   display: flex; align-items: center; justify-content: flex-end; gap: 4px;
@@ -340,9 +340,6 @@ html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket.k
 
 /* Keep the consultation introduction and its shortcut together while reading. */
 @media(max-width:1024px){
-  html body.c-page:has(.c-hero) #kphFloat.kphf{
-    position:absolute!important;top:var(--kphf-consult-top,116px);transition:none;
-  }
   html body.c-page:has(#kphFloat) .c-hero::before{
     content:"";float:right;width:74px;height:126px;pointer-events:none;
   }

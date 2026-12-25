@@ -1,15 +1,21 @@
 /* GAMEOK v7 — 한국 전통 윷놀이 (29칸 판 · 4개 말 · 업기·잡기·지름길 · 도/개/걸/윷/모/백도)
-   2026-12-21 polish — 멍석(돗자리) 판 + 나무 윷가락 4개 3D 공중 회전·착지·튀김 모션 + 사람 목소리 추임새(mp3) + 멍석 타격음
+   상단 네 가락만 던지고 착지시킨다. 말판에는 이동할 말과 도착 지점만 그린다.
    · 문구는 KP.data.yutnori.ui (한국어). 순수 게임. */
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
   var D = KP.data.yutnori || { ui: {} };
   var UI = D.ui || {};
+  var locale = (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang || 'ko').toLowerCase().split('-')[0];
+  var boardCopy = {
+    en: {startLbl:'Start', finishLbl:'Finish', lblMe:'🔵 My pieces', lblAi:'🔴 AI pieces'},
+    ja: {startLbl:'出発', finishLbl:'上がり', lblMe:'🔵 自分の駒', lblAi:'🔴 AIの駒'},
+    zh: {startLbl:'起點', finishLbl:'終點', lblMe:'🔵 我的棋子', lblAi:'🔴 電腦棋子'}
+  }[locale] || {};
   function L(k) { return UI[k] != null ? UI[k] : k; }
   function Lf(k, vars) { var s = L(k); if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]); return s; }
   /* 2026-12-22 EU전격3: 하드코딩 라벨 → KP.data.yutnori.ui 사전 폴백(없으면 기존 한국어 그대로) */
-  function LX(k, fb) { return UI[k] != null ? UI[k] : fb; }
+  function LX(k, fb) { return UI[k] != null ? UI[k] : (boardCopy[k] || fb); }
   function whoMe() { return LX('whoMe', '🙋 나'); }
 
   /* ---------- 29칸 판 좌표 (viewBox 360x360) ---------- */
@@ -115,7 +121,6 @@
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
   /* 2026-12-22 — 찰진 음성(voice/ko) 키 + 피아 위치 배지(나=아래·상대=위) */
   var CALL_BY_KIND = { do: 'do', gae: 'gae', geol: 'geol', yut: 'yut', mo: 'mo' };
-  var BADGE_BY_KIND = { do: LX('badge_do', '도!'), gae: LX('badge_gae', '개!'), geol: LX('badge_geol', '걸!'), yut: LX('badge_yut', '윷이요!'), mo: LX('badge_mo', '모야!'), back: LX('badge_back', '백도!') };
   function rollThrow(rnd) {
     var r = Math.floor((rnd ? rnd() : Math.random()) * 16);
     var acc = 0;
@@ -301,9 +306,9 @@
     render: function (root, ctx) {
       var lv = Math.min(8, 1 + Math.floor((ctx.stage || 0) / 2));
       var gm = newGame();
-      var alive = true, timer = null, bonusTimer = null, lastMoved = null;
+      var alive = true, timer = null, bonusTimer = null, landTimer = null, lastMoved = null;
       try { document.getElementById('gameview').classList.add('gv--yut'); } catch (e) {}
-      ctx.onCleanup(function () { alive = false; clearTimeout(timer); clearTimeout(bonusTimer); try { clearTimeout(flyClearTimer); KP.clear(flightLayer); } catch (eCF0) {} try { document.getElementById('gameview').classList.remove('gv--yut'); } catch (e) {} });
+      ctx.onCleanup(function () { alive = false; clearTimeout(timer); clearTimeout(bonusTimer); clearTimeout(landTimer); try { document.getElementById('gameview').classList.remove('gv--yut'); } catch (e) {} });
 
       var status = KP.h('div', { class: 'statusbar yut__status', 'aria-live': 'polite', 'data-yut-status': '1' });
       var throwRow = KP.h('div', { class: 'yut__throwrow' });
@@ -315,9 +320,7 @@
       var boardSvg = KP.h('div', { class: 'yutboard' });
       var destLayer = KP.h('div', { class: 'yutdests', 'data-yut-dests': '1', 'aria-hidden': 'true' });
       var pieceLayer = KP.h('div', { class: 'yutpieces' });
-      var flightLayer = KP.h('div', { class: 'yutflight', 'data-yut-flight': '1', 'aria-hidden': 'true' });
-      var flyClearTimer = 0; /* 2026-12-24 #72186 — 비행 윷가락 잔류(5번째 윷) 0: 완료 콜백 + 안전 타이머 1400ms + onCleanup 정리 */
-      boardWrap.appendChild(boardSvg); boardWrap.appendChild(destLayer); boardWrap.appendChild(pieceLayer); boardWrap.appendChild(flightLayer);
+      boardWrap.appendChild(boardSvg); boardWrap.appendChild(destLayer); boardWrap.appendChild(pieceLayer);
       var slot = KP.h('div', { class: 'yut__slot', 'data-yut-slot': '1' });
       var legend = KP.h('div', { class: 'yut__legend' });
       root.appendChild(status); root.appendChild(throwRow); root.appendChild(resultChip); root.appendChild(boardWrap); root.appendChild(legend); root.appendChild(slot);
@@ -361,10 +364,10 @@
             '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (big ? '#9A2612' : '#7A521E') + '"/>' +
             '<circle cx="' + (p[0] - r * 0.3) + '" cy="' + (p[1] - r * 0.3) + '" r="' + (r * 0.36) + '" fill="#FFF3CE" opacity=".65"/>';
         }).join('') + '</g>';
-        /* 출발·도착 표식 — 로직상 도착(FINISH)은 19 다음(좌하단 출발점 쪽)이므로 도착 라벨도 좌하단에 둔다 */
-        svg += '<g font-weight="900" font-size="14">' +
-          '<rect x="8" y="322" width="46" height="24" rx="12" fill="#144C9E"/><text x="31" y="339" text-anchor="middle" fill="#FFF6DD">' + LX('startLbl', '출발') + '</text>' +
-          '<rect x="8" y="292" width="46" height="24" rx="12" fill="#A8261A"/><text x="31" y="309" text-anchor="middle" fill="#FFF6DD">' + LX('finishLbl', '도착') + '</text></g>';
+        /* The two start stacks share a node but need separate visual positions. */
+        svg += '<g font-weight="800" font-size="12" text-anchor="middle" fill="#fff">' +
+          '<rect x="15" y="338" width="118" height="17" rx="8" fill="#4d321b"/>' +
+          '<text x="74" y="350">' + LX('startLbl', '출발') + ' · ' + LX('finishLbl', '도착') + '</text></g>';
         svg += '<rect x="11" y="11" width="338" height="338" rx="14" fill="url(#yutVig)"/>';
         svg += '</svg>';
         boardSvg.innerHTML = svg;
@@ -372,7 +375,7 @@
       /* 2026-12-24 #72186 — 깨진 태그(여는 내 말 span·닫는 AI 말 span 누락) 교정: 「🔴 AI 말내 말을 눌러 이동」 붙음 0 */
       legend.innerHTML = '<span class="yut__lbl yut__lbl--me">' + LX('lblMe', '🔵 내 말') + '</span>' + '<span class="yut__lbl yut__lbl--ai">' + LX('lblAi', '🔴 AI 말') + '</span>' + '<span class="yut__lbl">' + L('legendHint') + '</span>' + '<span class="yut__lbl yut__lbl--cham" data-yut-cham-rule="1">' + LX('chamRule', '') + '</span>';
 
-      function xyFor(node) { if (node === CHAM) return [74, 294]; return NODES[node] || [180, 180]; }
+      function xyFor(node) { if (node === CHAM) return [56, 290]; return NODES[node] || [180, 180]; }
       function paint() {
         if (!alive) return;
         KP.clear(pieceLayer);
@@ -404,7 +407,7 @@
             if (seen[p.pos]) return;
             seen[p.pos] = 1;
             var grp = piecesAt(gm[who], p.pos);
-            var xy = xyFor(p.pos);
+            var xy = p.pos === START ? [who === 'me' ? 22 : 58, 319] : xyFor(p.pos);
             var isMine = who === 'me';
             var canMove = isMine && gm.turn === 'me' && gm.phase === 'pick' && gm.cur != null && !(gm.cur < 0 && p.pos === 0);
             var el = document.createElement(canMove ? 'button' : 'span');
@@ -442,47 +445,10 @@
         var pat = stickPattern(kind || 'do');
         pat.forEach(function (face, i) {
           var el = document.createElement('span');
-          el.className = 'yutstick yutstick--' + face + (face === 'f' ? ' is-up' : ' is-down') + (rolling ? ' is-rolling' : '') + (i === 0 ? ' is-marked-stick' : '') + (face === 'f' && i === 0 ? ' is-backstick' : '');
-          el.style.setProperty('--d', (i * 0.09) + 's');
+          el.className = 'yutstick yutstick--' + face + (face === 'f' ? ' is-up' : ' is-down') + (rolling ? ' is-rolling' : '') + (i === 0 ? ' is-marked-stick' : '') + (!rolling && kind === 'back' && i === 0 ? ' is-backstick' : '');
+          el.style.setProperty('--d', (i * 36) + 'ms');
           el.innerHTML = stickFaceSvg(face, i === 0);
           sticks.appendChild(el);
-        });
-      }
-
-      /* ---------- 멍석 위 3D 윷가락 비행 ---------- */
-      var SPOTS = [[22, 34, -5], [41, 34, 3], [60, 34, -2], [79, 34, 4]];
-      var flyEndCount = 0;
-      function rnd(a, b) { return a + Math.random() * (b - a); }
-      function clearFlight() { if (flyClearTimer) { clearTimeout(flyClearTimer); flyClearTimer = 0; } try { KP.clear(flightLayer); } catch (eCF) {} }
-      function prefersReducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (ePR) { return false; } }
-      function flySticks(kind) {
-        clearFlight();
-        /* 2026-12-24 #72186 — prefers-reduced-motion 이면 비행 레이어를 아예 쓰지 않는다 */
-        if (prefersReducedMotion()) return;
-        var pat = stickPattern(kind || 'do');
-        var W = boardWrap.clientWidth || 360, H = boardWrap.clientHeight || 360;
-        /* 던질 때마다 다른 위치·각도·회전·튀김 높이 — 매번 같은 그림이 나오지 않는다 */
-        var baseAng = rnd(-28, 28);
-        flyEndCount = 0;
-        pat.forEach(function (face, i) {
-          var jx = rnd(-3, 3), jy = 0;
-          var sp = [SPOTS[i][0] + jx, SPOTS[i][1] + jy, Math.round(baseAng * .35 + rnd(-14, 14))];
-          var el = document.createElement('div');
-          el.className = 'yutfly yutfly--' + (face === 'f' ? 'f' : 'b') + (i === 0 ? ' is-marked-stick' : '') + (face === 'f' ? ' is-up' : ' is-down');
-          el.style.setProperty('--dx', ((sp[0] - 50) / 100 * W).toFixed(1) + 'px');
-          el.style.setProperty('--dy', ((sp[1] - 88) / 100 * H).toFixed(1) + 'px');
-          el.style.setProperty('--arc', (W * rnd(0.26, 0.5)).toFixed(0) + 'px');
-          /* 착지 면: 배(f)는 360의 배수, 등(b)은 180 + 360의 배수로 끝나야 정확히 그 면이 위로 온다 */
-          var turns = Math.floor(rnd(2, 5));
-          el.style.setProperty('--spin', String((face === 'f' ? 360 * turns : 180 + 360 * turns)));
-          el.style.setProperty('--rz', sp[2] + 'deg');
-          el.style.setProperty('--delay', Math.round(rnd(0, 110)) + 'ms');
-          el.style.setProperty('--wob', (rnd(-10, 10)).toFixed(1) + 'px');
-          el.innerHTML = '<div class="yutfly__flip"><div class="yutfly__face yutfly__face--front">' + stickFaceSvg('f', i === 0) + '</div>' +
-            '<div class="yutfly__face yutfly__face--back">' + stickFaceSvg('b', i === 0) + '</div></div>';
-
-          try { el.addEventListener('animationend', function () { flyEndCount++; if (flyEndCount >= pat.length) clearFlight(); }); } catch (eAe) {}
-          flightLayer.appendChild(el);
         });
       }
 
@@ -493,42 +459,42 @@
       }
 
       function startThrow(who) {
-        if (!alive) return;
+        if (!alive || gm.phase === 'anim' || gm.phase === 'over' || gm.turn !== who) return;
         gm.phase = 'anim';
         throwBtn.disabled = true;
         var kind = rollThrow(gm.rnd);
+        resultChip.classList.remove('is-pop');
+        resultChip.removeAttribute('data-yut-voice');
+        resultChip.setAttribute('data-yut-kind','pending');
+        resultChip.textContent = '';
+        clearTimeout(landTimer);
+        clearTimeout(bonusTimer);
         renderSticks(kind, true);
-        flySticks(kind);
-        /* 2026-12-24 #72186 — 안전 타이머 1400ms: 완료 콜백이 어떤 이유로든 못 비워도 판 하단 잔류 0 */
-        if (flyClearTimer) clearTimeout(flyClearTimer);
-        flyClearTimer = setTimeout(clearFlight, 1300);
         if (KP.sfx && KP.sfx.play) { KP.sfx.play('yutThrow'); KP.sfx.play('yut'); }
-        timer = setTimeout(function () { if (alive && KP.sfx && KP.sfx.play) KP.sfx.play('yutLand'); }, 560);
+        landTimer = setTimeout(function () { if (alive && KP.sfx && KP.sfx.play) KP.sfx.play('yutLand'); }, 560);
         setStatus(Lf(who === 'me' ? 'throwingYou' : 'throwingAi', {}));
         paint();
         timer = setTimeout(function () {
           if (!alive) return;
-          /* 2026-12-24 #72186 — 착지한 윷가락을 0.5초 보여 준 뒤 비행 레이어를 깔끔히 비운다(잔류 0) */
-
-          clearFlight();
           renderSticks(kind, false);
           gm.cur = THROW_STEPS[kind];
           /* 2026-12-23 fix: 판 위에 내 말이 없으면 백도는 도(1칸 전진)로 처리 */
           if (kind === 'back' && !gm[who].some(function (p) { return p.pos > 0 && p.pos !== FINISH; })) gm.cur = 1;
-          var stepTxt = (kind === 'back') ? LX('stepBack', '뒤로 1칸') : Lf('stepN', { n: THROW_STEPS[kind] });
-          var stampTxt = THROW_LABEL[kind] + ' (' + stepTxt + ((kind === 'yut' || kind === 'mo') ? ' · ' + LX('stampBonus', '한 번 더!') : '') + ')';
+          var asDo = kind === 'back' && gm.cur > 0;
+          var shown = asDo ? THROW_LABEL.back + ' → ' + THROW_LABEL.do : THROW_LABEL[kind];
+          var oneStep = {en:'1 space', de:'1 Feld', fr:'1 case', es:'1 casilla'}[locale];
+          var stepTxt = gm.cur < 0 ? LX('stepBack', '뒤로 1칸') : (gm.cur === 1 && oneStep || Lf('stepN', { n: gm.cur }));
+          var stampTxt = shown + ' (' + stepTxt + ((kind === 'yut' || kind === 'mo') ? ' · ' + LX('stampBonus', '한 번 더!') : '') + ')';
           resultChip.setAttribute('data-yut-kind', kind);
           resultChip.textContent = stampTxt;
           resultChip.classList.remove('is-pop'); void resultChip.offsetWidth; resultChip.classList.add('is-pop');
           if (KP.sfx && KP.sfx.play) KP.sfx.play(kind === 'yut' || kind === 'mo' ? 'ok' : 'click');
-          say(VOICE_BY_KIND[kind] || 'ydo');
-          if (CALL_BY_KIND[kind] && KP.voice && KP.voice.callout) {
-            KP.voice.callout(CALL_BY_KIND[kind], who === 'me' ? 'me' : 'opp', { text: BADGE_BY_KIND[kind], sub: (kind === 'yut' || kind === 'mo') ? L('bonusMsg') : '', ms: 1400, ko: true });
-            try { resultChip.setAttribute('data-yut-voice', CALL_BY_KIND[kind]); } catch (e3) {}
-          } else if (kind === 'yut' || kind === 'mo') {
-            KP.act && KP.act.show(kind === 'mo' ? '🌕' : '🥢', BADGE_BY_KIND[kind], { ms: 950, sub: L('bonusMsg') });
+          // Keep the animation, label and narration together, without a second popup over the board.
+          var cue = CALL_BY_KIND[kind];
+          if (cue && KP.voice && KP.voice.say && KP.voice.say(cue, {ko:true})) {
+            resultChip.setAttribute('data-yut-voice', cue);
           } else {
-            KP.act && KP.act.show(kind === 'back' ? '↩️' : '🥢', BADGE_BY_KIND[kind], { ms: 850 });
+            say(VOICE_BY_KIND[kind] || 'ydo');
           }
           if (kind === 'yut' || kind === 'mo') {
             bonusTimer = setTimeout(function () { if (alive) say('ybonus'); }, 560);
@@ -543,7 +509,7 @@
               return;
             }
             gm.phase = 'pick';
-            setStatus(Lf('pickMsg', { r: THROW_LABEL[kind] }));
+            setStatus(Lf('pickMsg', { r: shown }));
             paint();
           } else {
             var idx = aiPick(gm, gm.cur, lv, gm.rnd);
@@ -552,7 +518,7 @@
               gm.phase = 'ready'; gm.cur = null; gm.turn = 'me'; throwBtn.disabled = false; paint();
               return;
             }
-            setStatus(Lf('aiPickMsg', { r: THROW_LABEL[kind] }));
+            setStatus(Lf('aiPickMsg', { r: shown }));
             paint();
             timer = setTimeout(function () { if (alive) doMove('ai', idx); }, 700);
           }
@@ -591,12 +557,11 @@
         if (res.capture) {
           msg = Lf('captureMsg', { who: who === 'me' ? whoMe() : '🤖 AI', n: res.capture });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('capture');
-          if (KP.voice && KP.voice.callout) {
-            KP.voice.callout('japatta', who === 'me' ? 'me' : 'opp', { text: LX('calCapture', '잡았다!'), ms: 1450, ko: true });
+          if (KP.voice && KP.voice.say && KP.voice.say('japatta', {ko:true})) {
             try { resultChip.setAttribute('data-yut-voice', 'japatta'); } catch (e4) {}
           } else {
             say('ycatch');
-            KP.act && KP.act.show('💥', LX('calCapture', '잡았다!'), { ms: 1200, sub: who === 'me' ? '🙋' : '🤖' });
+
           }
         } else if (res.finished) {
           msg = Lf('finishMsg', { who: who === 'me' ? whoMe() : '🤖 AI', n: res.finished });
@@ -605,12 +570,12 @@
           msg = Lf('moveMsg', { who: who === 'me' ? whoMe() : '🤖 AI' });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
           say('yup');
-          KP.act && KP.act.show('🤝', LX('calCarry', '업어!'), { ms: 1000 });
+          msg += ' · ' + LX('calCarry', '업어!');
         } else if (res.pos === CHAM) {
 
           msg = (who === 'me' ? whoMe() : '🤖 AI') + ' · ' + LX('chamLbl', '참먹이') + '! ' + LX('chamMsg', '다음 이동이면 골인!');
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
-          try { KP.act && KP.act.show('★', LX('chamLbl', '참먹이'), { ms: 1100, sub: LX('chamMsg', '') }); } catch (eCm) {}
+
         } else {
           msg = Lf('moveMsg', { who: who === 'me' ? whoMe() : '🤖 AI' });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
@@ -668,8 +633,7 @@
           setTimeout(function () { try { ban.classList.add('is-out'); } catch (e3) {} }, 1500);
           setTimeout(function () { try { ban.parentNode && ban.parentNode.removeChild(ban); } catch (e4) {} }, 2100);
         } catch (eB) {}
-        try { KP.act && KP.act.show('🎉', LX('calFinish', '났다! (완주)'), { ms: 1500, sub: (who === 'me' ? whoMe() : '🤖 AI') }); } catch (eA) {}
-        try { if (KP.voice && KP.voice.callout) KP.voice.callout('yfinish', who === 'me' ? 'me' : 'opp', { text: LX('calFinish', '났다! (완주)'), ms: 1400, ko: true }); } catch (eV) {}
+        try { if (KP.voice && KP.voice.say) KP.voice.say('yfinish',{ko:true}); } catch (eV) {}
       }
       function aiThrow() {
         if (!alive || gm.phase === 'over') return;

@@ -1498,7 +1498,7 @@ body.playing .kn-top{display:none!important}
 .yut__sticks{display:flex;gap:4px;align-items:center;min-height:34px;padding:2px 6px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
 .yutstick{display:inline-block;width:46px;height:20px;transition:transform .12s}
 .yutstick svg{display:block;width:100%;height:100%}
-.yutstick.is-rolling{animation:stickToss .5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.yutstick.is-rolling{animation:stickToss .85s linear var(--d,0ms) both;transform-origin:center}
 .yutstick.is-marked svg rect{stroke:#C42B20;stroke-width:3}
 .yut__throw{min-height:46px;padding:6px 14px;font-size:17px}
 .yut__result{text-align:center;font-size:15px;font-weight:900;min-height:20px}
@@ -1549,7 +1549,17 @@ body.playing .kn-top{display:none!important}
 @keyframes hwDeal{0%{transform:translateY(-10px) scale(.9);opacity:.3}100%{transform:translateY(0) scale(1);opacity:1}}
 @keyframes cardFlip{0%{transform:rotateY(90deg) scale(.9)}55%{transform:rotateY(-12deg) scale(1.04)}100%{transform:rotateY(0) scale(1)}}
 @keyframes modalPop{0%{transform:scale(.82);opacity:.4}100%{transform:scale(1);opacity:1}}
-@keyframes stickToss{0%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-30px) rotate(240deg) scale(1.12)}70%{transform:translateY(4px) rotate(430deg) scale(1)}100%{transform:translateY(-8px) rotate(500deg)}}
+@keyframes stickToss{
+  0%,100%{transform:translateY(0)}
+  12%{transform:translateY(-10px) scaleY(.48) rotate(-4deg)}
+  25%{transform:translateY(-16px) scaleY(1) rotate(3deg)}
+  36%{transform:translateY(-18px) scaleY(.5) rotate(5deg)}
+  48%{transform:translateY(-12px) scaleY(.98) rotate(-2deg)}
+  56%{transform:translateY(-8px) scaleY(.52) rotate(-3deg)}
+  65%{transform:translateY(0) scaleY(.92)}
+  78%{transform:translateY(-4px) scaleY(1)}
+  91%{transform:translateY(0) scaleY(.94)}
+}
 @keyframes pieceLand{0%{transform:translate(-50%,-50%) scale(1.55)}60%{transform:translate(-50%,-50%) scale(.9)}100%{transform:translate(-50%,-50%) scale(1)}}
 @keyframes piecePulse{0%,100%{box-shadow:0 2px 5px rgba(0,0,0,.45),0 0 0 0 rgba(246,201,58,.0)}50%{box-shadow:0 2px 5px rgba(0,0,0,.45),0 0 0 5px rgba(246,201,58,.45)}}
 @keyframes jgDrop{0%{transform:translate(-50%,-80%) scale(1.2);opacity:.4}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
@@ -1833,7 +1843,7 @@ body.detail-open main#hub { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .is-fly { animation: none !important; } }
 
 @keyframes cardDeal {
-  0% { transform: translate(46px, -34px) rotate(14deg) scale(.82); opacity: 0; }
+  0% { transform: translate(0, -12%) rotate(-3deg) scale(.82); opacity: 0; }
   65% { opacity: 1; }
   100% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
 }
@@ -2012,29 +2022,11 @@ body.detail-open main#hub { display: none !important; }
 }
 @keyframes capRing{0%{transform:translate(-50%,-50%) scale(.5);opacity:.95}100%{transform:translate(-50%,-50%) scale(4.6);opacity:0}}
 
-/* ---------- 2) 윷놀이: 멍석 판 위 3D 윷가락 비행 ---------- */
+/* 윷놀이 — 네 가락이 자기 칸 안에서만 회전한다. */
 .yutstick{width:52px;height:22px}
 .yutstick .yutstick-svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1.5px 1px rgba(60,40,10,.45))}
-.yut__result.is-pop{animation:yutResultPop .5s cubic-bezier(.2,1.5,.4,1)}
-@keyframes yutResultPop{0%{transform:scale(.6);opacity:.2}55%{transform:scale(1.16)}100%{transform:scale(1);opacity:1}}
-.yutflight{position:absolute;inset:0;pointer-events:none;z-index:3;perspective:520px;overflow:visible}
-.yutfly{position:absolute;left:50%;top:88%;width:31%;aspect-ratio:120/34;transform-style:preserve-3d;will-change:transform;
-  animation:yutFly 1.06s cubic-bezier(.24,.6,.36,1) both;animation-delay:var(--delay,0ms)}
-.yutfly.is-marked{filter:none}
-.yutfly__flip{position:absolute;inset:0;transform-style:preserve-3d}
-.yutfly__face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:block}
-.yutfly__face svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 3px rgba(50,30,5,.45))}
-.yutfly__face--back{transform:rotateX(180deg)}
-@keyframes yutFly{
-  0%{transform:translate(-50%,-50%) translate(0,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(.72);opacity:0}
-  10%{opacity:1}
-  42%{transform:translate(-50%,-50%) translate(calc(var(--dx) * .5), calc(var(--dy) * .28 - var(--arc))) rotateX(calc(var(--spin) * .5)) rotateY(150deg) rotateZ(calc(var(--rz) - 90deg)) scale(1.14)}
-  60%{transform:translate(-50%,-50%) translate(calc(var(--dx) * .97), calc(var(--dy) * .94)) rotateX(calc(var(--spin) * .84)) rotateY(300deg) rotateZ(var(--rz)) scale(1)}
-  70%{transform:translate(-50%,-50%) translate(calc(var(--dx) * 1.03), calc(var(--dy) - var(--arc) * .26)) rotateX(calc(var(--spin) * .92)) rotateY(360deg) rotateZ(calc(var(--rz) - 8deg)) scale(1.03)}
-  82%{transform:translate(-50%,-50%) translate(var(--dx), var(--dy)) rotateX(calc(var(--spin) * .98)) rotateY(360deg) rotateZ(var(--rz)) scale(1)}
-  90%{transform:translate(-50%,-50%) translate(calc(var(--dx) * .99), calc(var(--dy) - var(--arc) * .08)) rotateX(var(--spin)) rotateY(360deg) rotateZ(calc(var(--rz) - 4deg)) scale(1)}
-  100%{transform:translate(-50%,-50%) translate(var(--dx), var(--dy)) rotateX(var(--spin)) rotateY(360deg) rotateZ(var(--rz)) scale(1)}
-}
+.yut__result.is-pop{animation:yutResultPop .42s ease-out}
+@keyframes yutResultPop{0%{transform:scale(.6);opacity:.2}65%{transform:scale(1);opacity:1}85%{transform:scale(.97)}100%{transform:scale(1);opacity:1}}
 .yutpiece.is-stack{box-shadow:0 0 0 2px #FFE29A, 0 2px 5px rgba(0,0,0,.5)}
 
 /* ---------- 3) 야추·백개먼: 상아빛 3D 입체 주사위 + 가죽 컵 ---------- */
@@ -2154,7 +2146,7 @@ body.detail-open main#hub { display: none !important; }
 .result--celebrate{animation:resultIn .42s cubic-bezier(.2,1.35,.4,1)}
 @keyframes resultIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){
-  .cap-ghost,.cap-ring,.yutfly,.yut__result.is-pop,.celebrate__badge,.confetti,.celebrate__spark,.confettiFall,.yccup.is-shake,.ycdie.is-bounce,
+  .cap-ghost,.cap-ring,.yut__result.is-pop,.celebrate__badge,.confetti,.celebrate__spark,.confettiFall,.yccup.is-shake,.ycdie.is-bounce,
   .sudcell.is-pop,.sudcell.is-wrong,.sudgrid.is-solved .sudcell,.cwcell.is-pop,.cwcell.is-wave,.cwgrid.is-solved .cwcell,
   .msgrid .mscell.is-revealed,.msgrid.is-shake,.msgrid .mscell.is-explode,.msgrid.is-solved .mscell.is-open,
   .blnum,.bldisp__cell.is-pop,.bldisp.is-pop,.blwrap.is-shake,.g2cell.is-new,.g2cell.is-merged,.g2pop,.g2grid.is-win .g2cell,.result--celebrate{animation:none !important}
@@ -4124,4 +4116,24 @@ html body #gamedetail:has(>[data-play-break]) .gd-enterbar{
   html body:has(#kphFloat) #hub :is(#hub-ad-top,#hub-ad){
     max-width:min(760px,calc(100vw - 128px));
   }
+}
+
+#gameview.gv--yut .yut__throwrow{max-width:440px;box-sizing:border-box;margin-inline:auto;gap:8px}
+#gameview.gv--yut .yut__sticks{min-width:0;flex:1 1 0;box-sizing:border-box;max-width:248px}
+#gameview.gv--yut .yutstick{flex:1 1 0;min-width:0;max-width:56px}
+#gameview.gv--yut .yut__throw{min-height:44px;max-width:42%;padding-inline:10px}
+#gameview.gv--yut .yut__result{min-height:1.35em;line-height:1.35;font-size:clamp(19px,5.2vw,24px)}
+#gameview.gv--yut .yutstick.is-up:not(.is-rolling){transform:translateY(-1px)}
+
+#gameview.gv--yut .yutpiece:is([data-yut-piece$=":0"],[data-yut-cham]){width:min(7.5%,28px);height:auto;aspect-ratio:1;min-width:0;min-height:0;padding:0;box-sizing:border-box}
+#gameview.gv--yut .yutpiece.is-selectable::before{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+
+#gameview.gv--yut .yutpiece.is-last{animation:yutLandGlow .36s ease-out}
+@keyframes yutLandGlow{from{filter:brightness(1.48)}to{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){#gameview.gv--yut .yutpiece.is-last{animation:none}}
+
+html:has(body.playing){scroll-behavior:auto!important}
+#gv-body [data-cc-board]{min-height:380px;flex-shrink:0}
+@media(max-width:344px){
+  #gv-body [data-cc-board]{max-width:none!important;zoom:.9}
 }
