@@ -4088,3 +4088,9 @@ body.playing #gameview .result.result--modal{
   top:calc(env(safe-area-inset-top,0px) + 84px);
   max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 100px);
 }
+/* The medal belongs in the score card, leaving the score and action buttons readable. */
+body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__badge,
+body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__burst{display:none}
+body.playing #gameview .result--celebrate > h3::before{
+  content:"🏆";display:inline-block;margin-inline-end:.4em;font-size:.9em;
+}
