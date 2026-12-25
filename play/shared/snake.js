@@ -22,6 +22,19 @@
     if (!free.length) return;
     st.food = free[Math.floor(rnd() * free.length)];
   }
+  function collisionTitle(cause) {
+    var language = String(KP.lang || document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    var titles = {
+      ko: ['벽에 부딪혔어요', '자기 몸에 부딪혔어요'],
+      en: ['You hit the wall', 'You ran into your own body'],
+      ja: ['壁にぶつかりました', '自分の体にぶつかりました'],
+      zh: ['撞到牆了', '撞到自己的身體了'],
+      de: ['Du bist gegen die Wand gestoßen', 'Du bist mit deinem eigenen Körper zusammengestoßen'],
+      fr: ['Vous avez heurté le mur', 'Vous avez heurté votre propre corps'],
+      es: ['Has chocado contra la pared', 'Has chocado con tu propio cuerpo']
+    };
+    return '💥 ' + (titles[language] || titles.en)[cause === 'wall' ? 0 : 1];
+  }
   function step(st, goal) {
     if (st.dead || st.won) return st;
     var d = DIRS[st.nextDir] || DIRS.right;
@@ -31,8 +44,8 @@
       else st.dir = st.nextDir;
     }
     var head = { x: st.snake[0].x + d[0], y: st.snake[0].y + d[1] };
-    if (head.x < 0 || head.y < 0 || head.x >= st.b || head.y >= st.b) { st.dead = true; return st; }
-    for (var i = 0; i < st.snake.length - 1; i++) if (st.snake[i].x === head.x && st.snake[i].y === head.y) { st.dead = true; return st; }
+    if (head.x < 0 || head.y < 0 || head.x >= st.b || head.y >= st.b) { st.dead = true; st.collision = 'wall'; return st; }
+    for (var i = 0; i < st.snake.length - 1; i++) if (st.snake[i].x === head.x && st.snake[i].y === head.y) { st.dead = true; st.collision = 'body'; return st; }
     st.snake.unshift(head);
     if (head.x === st.food.x && head.y === st.food.y) {
       st.eaten++;
@@ -107,8 +120,9 @@
       function lose() {
         if (over) return;
         over = true; clearInterval(iv); paint();
-        status.textContent = KP.t('sn_loseTitle');
-        holder.appendChild(ctx.loseStage({ title: KP.t('sn_loseTitle'), sub: KP.t('sn_loseSub', { e: st.eaten, g: cfg.goal }) }));
+        var title = collisionTitle(st.collision);
+        status.textContent = title;
+        holder.appendChild(ctx.loseStage({ title: title, sub: KP.t('sn_loseSub', { e: st.eaten, g: cfg.goal }) }));
       }
       function onKey(ev) {
         if (!document.body.classList.contains('playing')) return;

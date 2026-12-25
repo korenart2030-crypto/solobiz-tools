@@ -17,7 +17,6 @@
   var bubbleOverride = null;     // {text, cls, until}
   var excitedLocalUntil = 0;
   var asleep = false;
-  var hungrySoundPlayed = false;
   var soundLog = [];
   var prevBody = null, prevMind = null;
   var changeSel = { mode: null, kind: 'puppy', breed: null };
@@ -29,7 +28,7 @@
     var rec = { name: name, played: false, at: Date.now() };
     soundLog.push(rec);
     if (soundLog.length > 60) soundLog.shift();
-    var cue = /hungry/.test(name) ? 'hungry' : /purr/.test(name) ? 'thanks' : 'hello';
+    var cue = /purr/.test(name) ? 'thanks' : 'hello';
     if (!window.kpPetVoice) return;
     window.kpPetVoice(cue, function (ok, reason, file) {
       rec.played = ok;
@@ -123,7 +122,7 @@
     var idle = nowMs - lastInteraction;
     document.body.dataset.night = night ? '1' : '0';
     asleep = night ? true : ((stage.key === 'baby') && idle >= core.SLEEP_IDLE_MS && !joyFeed && !joyGreet);
-    var emotion = (joyFeed || joyGreet) ? 'excited' : (hungry ? 'hungry' : 'happy');
+    var emotion = (joyFeed || joyGreet) ? 'excited' : 'happy';
     if (asleep) emotion = 'happy';
 
     /* pet image + animation */
@@ -131,7 +130,7 @@
     if (els.petImg.getAttribute('src') !== src) els.petImg.setAttribute('src', src);
     els.petImg.setAttribute('alt', t('pet.alt').replace('{name}', s.name));
     els.petBox.classList.remove('anim-happy', 'anim-hungry', 'anim-excited', 'anim-sleep');
-    els.petBox.classList.add(joyFeed || joyGreet ? 'anim-excited' : asleep ? 'anim-sleep' : hungry ? 'anim-hungry' : 'anim-happy');
+    els.petBox.classList.add(joyFeed || joyGreet ? 'anim-excited' : asleep ? 'anim-sleep' : 'anim-happy');
     els.zzz.hidden = !asleep;
 
     /* stage badge + desc */
@@ -150,12 +149,12 @@
     else if (bubbleOverride && bubbleOverride.until > nowMs) { bTxt = bubbleOverride.text; bCls = bubbleOverride.cls || ''; }
     else if (night) { bTxt = t('night.bubble'); bCls = 'sleep'; }
     else if (asleep) { bTxt = t('pet.bubbleSleep'); bCls = 'sleep'; }
-    else if (hungry) { bTxt = t('pet.bubbleHungry'); bCls = 'hungry'; }
+    else if (hungry) { bTxt = t('pet.bubbleGreet'); }
     else if (core.isFull(s)) { bTxt = t('pet.bubbleFull'); bCls = 'thanks'; }
     else { bTxt = t('pet.bubbleFedIdle'); }
     if (els.bubble.textContent !== bTxt) els.bubble.textContent = bTxt;
     els.bubble.className = 'kpa-bubble' + (bCls ? ' ' + bCls : '');
-    els.bubble.dataset.state = joyFeed ? 'thanks' : (hungry && !asleep) ? 'hungry' : asleep ? 'sleep' : fedToday ? 'fed' : 'idle';
+    els.bubble.dataset.state = joyFeed ? 'thanks' : asleep ? 'sleep' : fedToday ? 'fed' : 'idle';
 
     /* affinity */
     els.affVal.textContent = aff;
@@ -338,7 +337,6 @@
     excitedLocalUntil = 0;
     playSound(state.kind === 'kitten' ? core.SOUND_CUE.kitten.thanks : core.SOUND_CUE.puppy.thanks);
     sparkle();
-    hungrySoundPlayed = true;
     announceFull(res);
     refreshRender();
   }
@@ -361,18 +359,11 @@
   function patAction() {
     var s = core.load(); if (!s || !s.kind) return;
     var nowD = core.nowOf(s);
-    var hungry = core.isHungry(s, nowD);
     var res = core.pat(s, nowD);
     state = core.load();
     lastInteraction = Date.now();
-    if (hungry) {
-      hungrySoundPlayed = true;
-      playSound(s.kind === 'kitten' ? core.SOUND_CUE.kitten.hungry : core.SOUND_CUE.puppy.hungry);
-      bubbleOverride = { text: t('pet.bubbleHungry'), cls: 'hungry', until: Date.now() + 1800 };
-    } else {
-      playSound(s.kind === 'kitten' ? core.SOUND_CUE.kitten.pat : core.SOUND_CUE.puppy.pat);
-      bubbleOverride = { text: t('pet.bubblePat'), cls: '', until: Date.now() + 1800 };
-    }
+    playSound(s.kind === 'kitten' ? core.SOUND_CUE.kitten.pat : core.SOUND_CUE.puppy.pat);
+    bubbleOverride = { text: t('pet.bubblePat'), cls: '', until: Date.now() + 1800 };
     sparkle();
     announceFull(res);
     refreshRender();
@@ -391,9 +382,6 @@
     var nowD = core.nowOf(s);
     var stage = core.currentStage(s, nowD);
     var hungry = core.isHungry(s, nowD);
-    var low = core.isLowCond(s);
-    var bad = hungry || low;
-    var bad = hungry || low;
     var night = core.isNight(nowD);
     if (night) {
       els.welcomeImg.src = '../assets/' + core.petImg(s, stage.key, 'happy');
@@ -401,9 +389,9 @@
       els.welcomeMsg.textContent = t('night.greet');
       els.welcomeFeed.hidden = true;
     } else {
-      els.welcomeImg.src = '../assets/' + core.petImg(s, stage.key, bad ? 'hungry' : 'excited');
+      els.welcomeImg.src = '../assets/' + core.petImg(s, stage.key, 'excited');
       els.welcomeTitle.textContent = t('welcome.title');
-      els.welcomeMsg.textContent = hungry ? t('welcome.hungry') : (low ? t('welcome.lowCond') : t('welcome.good'));
+      els.welcomeMsg.textContent = t('pet.bubbleGreet');
       els.welcomeFeed.hidden = !hungry;
     }
     els.welcomeImg.alt = t('pet.alt').replace('{name}', s.name);
@@ -750,20 +738,12 @@
       });
     });
 
-    /* global gesture: wake on touch, first hungry whimper, active time */
-    document.addEventListener('pointerdown', function (e) {
+    /* Wake on interaction during the day. */
+    document.addEventListener('pointerdown', function () {
       lastInteraction = Date.now();
       var s = state;
       var nightNow = !!(s && s.kind && core.isNight(core.nowOf(s)));
       if (asleep && !nightNow) { asleep = false; bubbleOverride = { text: t('pet.bubbleGreet'), cls: '', until: Date.now() + 2200 }; }
-      if (s && s.kind) {
-        var hungry = core.isHungry(s, core.nowOf(s));
-        var feedBtn = e.target && e.target.closest && e.target.closest('#btnFeed,#welcomeFeed,#mFeed,#btnMute,#btnPat,#mPat');
-        if (hungry && !hungrySoundPlayed && !feedBtn) {
-          hungrySoundPlayed = true;
-          playSound(s.kind === 'kitten' ? core.SOUND_CUE.kitten.hungry : core.SOUND_CUE.puppy.hungry);
-        }
-      }
     }, true);
     document.addEventListener('keydown', function () {
       lastInteraction = Date.now();
@@ -802,14 +782,23 @@
     boot();
     initReminder();
 
-    /* 1s tick */
-    setInterval(function () {
-      if (!state || !state.kind) return;
-      if (!els.welcomeModal.hidden) { /* keep behind modal */ }
-      renderRoom();
-    }, 1000);
+    var lastLifeTick = 0, lastDinnerCheck = Date.now();
+    function checkDinnerOnTick(now) {
+      if (now >= lastDinnerCheck && now - lastDinnerCheck < 30000) return;
+      lastDinnerCheck = now;
+      checkDinner();
+    }
+    window.addEventListener('kplife:tick', function () {
+      lastLifeTick = Date.now();
+      checkDinnerOnTick(lastLifeTick);
+    });
 
-    setInterval(checkDinner, 30000);
+    /* The room clock also covers pages without a running house clock. */
+    setInterval(function () {
+      var now = Date.now();
+      if (!lastLifeTick || now < lastLifeTick || now - lastLifeTick > 3600) checkDinnerOnTick(now);
+      if (state && state.kind) renderRoom();
+    }, 1000);
 
     /* active time: +5s every 5s while visible */
     setInterval(function () {

@@ -13,8 +13,9 @@
   }
   function blocked() {
     if (d.hidden) return 'hidden';
+    if(w.KPLife && w.KPLife.state==='sleep')return 'night';
     var s = state(), now = new Date(), minutes = now.getHours() * 60 + now.getMinutes();
-    if (s.simNight || minutes >= 22 * 60 || minutes < 7 * 60 + 30) return 'night';
+    if (minutes>=1260 || minutes<480 || s.simNight || minutes >= 22 * 60 || minutes < 7 * 60 + 30) return 'night';
     if (s.soundMuted) return 'muted';
     try { if (localStorage.getItem('knplay_sfx') === '0') return 'muted'; } catch (_) {}
     try { if (w.KP && w.KP.sfx && w.KP.sfx.isEnabled() === false) return 'muted'; } catch (_) {}

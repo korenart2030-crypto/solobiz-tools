@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v13-20261225r6';
+const CACHE = 'korenart-pwa-v14-20261226r8';
 const CORE = [
   '/manifest.ko.json',
   '/manifest.en.json',
