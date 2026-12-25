@@ -289,6 +289,103 @@
   .kpb-intro__petwrap.is-anim .kpb-intro__pet,
   .kpb-intro__pet--anim { width: 100%; height: 100%; }
 }
+/* Centre the pet itself. The speech bubble is outside the pet's layout box. */
+html body #kpb-intro.kpb-intro {
+  --greet-size:min(52vw, 31vh, 264px);
+  --greet-size:min(52vw, 31dvh, 264px);
+  inset:0;
+  bottom:0!important;
+  padding:0 12px;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(ellipse closest-side, #f9fbffef, #f9fbffb0 52%, transparent 100%);
+}
+html body #kpb-intro .kpb-intro__stage {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:min(100%,440px);
+  gap:0;
+}
+html body #kpb-intro .kpb-intro__petwrap {
+  flex:none;
+  width:var(--greet-size);
+  height:var(--greet-size);
+  max-width:calc(100% - 94px);
+  transform-origin:center;
+}
+html body #kpb-intro .kpb-intro__petwrap.is-anim {
+  height:min(76vw,35vh,340px);
+  height:min(76vw,35dvh,340px);
+  width:auto;
+  aspect-ratio:9/16;
+}
+html body #kpb-intro .kpb-intro__pet {
+  width:100%;
+  height:100%;
+  box-sizing:border-box;
+  border:3px solid white;
+  box-shadow:0 6px 22px #12295324;
+}
+html body #kpb-intro .kpb-intro__bubble {
+  position:absolute;
+  bottom:calc(100% + 16px);
+  width:max-content;
+  max-width:100%;
+  padding:12px 16px;
+  border-radius:20px;
+  text-align:center;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+html body #kpb-intro .kpb-intro__bubble::before {
+  display:block;
+  top:auto;
+  bottom:-7px;
+  transform:rotate(225deg);
+  background:inherit;
+}
+html body #kpb-intro .kpb-intro__text {font-size:clamp(16px,4.6vw,20px);line-height:1.42}
+html body #kpb-intro .kpb-intro__x {top:0;right:0;bottom:auto;left:auto}
+html body #kpb-intro.is-flying {background:none}
+html body #kpb-intro.is-flying .kpb-intro__petwrap {animation:none}
+html body #kpb-layer .kpb-toast, html body .kpb-inline {
+  align-items:center;
+  flex-direction:row;
+}
+html body #kpb-layer .kpb-bubble, html body .kpb-inline .kpb-bubble {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+html body #kpb-layer .kpb-bubble::after, html body .kpb-inline .kpb-bubble::after {
+  top:calc(50% - 3px);
+  bottom:auto;
+  left:-7px;
+  transform:rotate(45deg);
+}
+html body:not(.playing) #kpb-layer.kpb-layer {
+  top:0;
+  bottom:0!important;
+  align-items:center;
+  padding:0 12px;
+}
+@media (max-height:590px) {
+  html body #kpb-intro .kpb-intro__bubble {padding:8px 12px;bottom:calc(100% + 11px)}
+  html body #kpb-intro .kpb-intro__text {font-size:15px;line-height:1.35}
+}
+@media (max-height:420px) {
+  html body #kpb-intro .kpb-intro__bubble {padding:5px 10px}
+  html body #kpb-intro .kpb-intro__text {font-size:14px;line-height:1.3}
+}
+
+html body #kpb-intro:not(.is-flying,.is-fading) :is(.kpb-intro__petwrap,.kpb-intro__bubble) {
+  pointer-events:auto;
+  touch-action:manipulation;
+  cursor:pointer;
+}
+html body #kpb-intro:lang(ko) .kpb-intro__text {word-break:keep-all}
+
 /* companion-motion-v2 */
 
 body:has(#toast:not([hidden])) .kpb-layer,body #kpb-layer{bottom:var(--kp-alert-space,148px)!important}
