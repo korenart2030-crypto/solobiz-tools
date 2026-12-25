@@ -408,7 +408,7 @@ footer .disc{display:block;max-width:680px;margin:8px auto 0;color:#5b6b80;font-
     if (lockbadge) lockbadge.textContent = '全篇開放 · 15 話完結';
     closeModal();
     if (save) ls(KEY, '1');
-    if (!silent) toast('🎉 邀請確認完成！第 15 話完結已為你打開。');
+    
     updateCounter();
   }
 
@@ -420,10 +420,10 @@ footer .disc{display:block;max-width:680px;margin:8px auto 0;color:#5b6b80;font-
   }
   function closeModal(){ modalOpen = false; if (modal) modal.classList.remove('on'); }
   function tryCode(v, errEl){
-    v = String(v || '').trim().toUpperCase();
-    if (v.length >= 4) { unlock(true); return true; }   /* 示範：任何 4 碼以上邀請碼都通過。實際由會員後端確認 */
-    if (errEl) errEl.textContent = '請確認邀請碼。（示範：INVITE1）';
-    return false;
+    window.KInvite?.remember(v);closeModal();
+    if(window.KORENART_MASTER_FRAME)window.KORENART_MASTER_FRAME.openAuth('signup');
+    else location.assign('/store/zh/');
+    return true;
   }
   if (!live && modal) {
     document.getElementById('mz-x').addEventListener('click', closeModal);
@@ -562,12 +562,7 @@ footer .disc{display:block;max-width:680px;margin:8px auto 0;color:#5b6b80;font-
       lockbadge.textContent = '前 40% 免費試閱';
     }
   } else {
-    var urlUnlock = qp('unlock') === '1' || qp('invite') === '1' || (qp('code') || '').length >= 4;
-    if (urlUnlock || ls(KEY) === '1') {
-      unlock(false, true);
-    } else {
-      applyLockState();
-    }
+    applyLockState();
   }
   if (sel) sel.value = '1';
   updateCounter();

@@ -1,5 +1,4 @@
 /* GAMEOK — 원클릭 친구 공유 바 (스토어 shareSetHtml 과 같은 나라별 메신저 세트 · 같은 동작 방식) 2026-12-21
-   · 스토어의 '공유 +1권' 보상 키(korenart_share_reward_v1)·API(share_reward)는 건드리지 않는다(충돌 0).
    · 보이는 버튼: 🔗 링크 복사 · 📱 공유하기(navigator.share, 없으면 복사) · 💬 문자(SMS) · 나라별 메신저 · X */
 (function () {
   'use strict';

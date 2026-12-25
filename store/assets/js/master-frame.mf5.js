@@ -1091,6 +1091,14 @@
       card.querySelector('[data-mpf-auth="close"]').addEventListener('click', closeAuth);
       var form = card.querySelector('#mpf-auth-form');
       var inp = card.querySelector('#mpf-auth-email');
+      var referral;
+      if(signup && window.KInvite){
+        referral=document.createElement('input');
+        referral.type='text';referral.maxLength=32;referral.autocomplete='off';
+        referral.value=KInvite.incoming();referral.placeholder=KInvite.text[11];
+        referral.setAttribute('aria-label',referral.placeholder);referral.style.cssText=inp.style.cssText;
+        inp.after(referral);
+      }
       var msg = card.querySelector('#mpf-auth-msg');
       var btn = card.querySelector('#mpf-auth-submit');
       var fg = card.querySelector('#mpf-auth-forgot');
@@ -1158,6 +1166,7 @@
         var action = 'signup';
         var payload = { email: email, lang: LANG };
         if (signup) { payload.consent_newsletter = consent.checked; payload.consent_privacy = consent.checked; payload.interests = ['book']; } /* KPB_HOTFIX_73098 */
+        if(signup && referral && referral.value.trim())payload.referred_by=referral.value.trim().toUpperCase();
         apiPost(action, payload).then(function (data) {
           btn.disabled = false;
           if (data && data.token) {

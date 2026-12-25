@@ -1141,24 +1141,16 @@
      제목(l1) · 부제(l2) · 버튼(guest/login) · 각주(REF_ABUSE_NOTE) 4단 구조, 이모지 0, 같은 규칙 문장 중복 0, 7개국 현지화.
      INVITE_SUB_NOTE 는 구버전 호환용(이제 배너에서는 l2 를 그대로 쓴다). */
   var INVITE_SUB_NOTE = {
-    ko: "초대 링크를 보낼 때마다 +1장(하루 최대 2장), 친구가 가입하면 +3장을 더 드려요.",
-    en: "Get +1 free book each time you share your invite link (up to 2 a day), and +3 more when a friend signs up.",
-    ja: "招待リンクを送るたびに＋1枚（1日最大2枚）、友だちが登録すると＋3枚をプレゼント。",
-    zh: "每分享一次邀請連結 +1 張（每天最多 2 張），朋友完成註冊再送 +3 張。",
-    de: "Für jeden geteilten Einladungslink +1 Gratis-Buch (max. 2 pro Tag), und +3 weitere, wenn ein Freund sich anmeldet.",
-    fr: "+1 Pass Livre à chaque partage de votre lien d’invitation (max. 2 par jour), et +3 de plus quand un ami s’inscrit.",
-    es: "+1 pase de libro por cada vez que compartas tu enlace de invitación (máx. 2 al día), y +3 más cuando un amigo se registra."
+    ko: "초대한 친구가 이메일로 무료 가입하면 1명당 열람권 3장! 인원 제한 없음",
+    en: "Earn 3 reading passes per friend who signs up free by email. No limit!",
+    ja: "招待した友だちがメールで無料登録すると、1人につき閲覧券3枚！人数制限なし",
+    zh: "好友透過邀請以電子郵件免費註冊，每人送你 3 張閱覽券！人數不限",
+    de: "Für jeden Freund, der sich per E-Mail kostenlos anmeldet, bekommst du 3 Lesepässe. Ohne Limit!",
+    fr: "Gagnez 3 pass de lecture par ami qui s’inscrit gratuitement par e-mail. Sans limite !",
+    es: "Recibe 3 pases de lectura por cada amigo que se registre gratis por correo. ¡Sin límite!"
   };
   /* W152-BANNER — 하단 각주(1줄): 본인 추천·중복 계정 제외 + 이 스토어 전용 초대 링크만 인정 (규칙 문장 반복 없음) */
-  var REF_ABUSE_NOTE = {
-    ko: "정상 참여 건에 한해 지급돼요. 이 스토어의 초대 링크로 친구가 가입하면 지급돼요.",
-    en: "Rewards are granted for genuine referrals only. Only this store’s own invitation link counts.",
-    ja: "正常な招待のみが対象です。このストア専用の招待リンクのみ有効です。",
-    zh: "僅限正常邀請可獲得獎勵。僅限本商店專用的邀請連結。",
-    de: "Nur echte, gültige Empfehlungen werden vergütet. Nur der store-eigene Einladungslink zählt.",
-    fr: "Seules les invitations authentiques sont récompensées. Seul le lien d’invitation de cette boutique compte.",
-    es: "Solo se premian las invitaciones genuinas. Solo cuenta el enlace de invitación de esta tienda."
-  };
+
   var PICKLE_INVITE_TXT = {
     ko: {
       l1: "무료 열람권 5장 보유 중",
@@ -1167,13 +1159,13 @@
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "이메일만 등록하면 1권 무료", l2: "초대 링크를 보낼 때마다 +1장(하루 최대 2장), 친구가 가입하면 +3장을 더 드려요.", guest: "이메일 등록하고 초대 링크 받기", login: "내 초대 링크 복사하기" },
-    en: { l1: "Sign up with your email — 1 book free", l2: "Get +1 free book each time you share your invite link (up to 2 a day), and +3 more when a friend signs up.", guest: "Sign up & get my invite link", login: "Copy my invite link" },
-    ja: { l1: "メール登録だけで1冊無料", l2: "招待リンクを送るたびに＋1枚（1日最大2枚）、友だちが登録すると＋3枚をプレゼント。", guest: "メール登録して招待リンクを受け取る", login: "招待リンクをコピー" },
-    zh: { l1: "信箱註冊，免費看 1 本", l2: "每分享一次邀請連結 +1 張（每天最多 2 張），朋友完成註冊再送 +3 張。", guest: "信箱註冊並領取邀請連結", login: "複製我的邀請連結" },
-    de: { l1: "Mit E-Mail anmelden — 1 Buch gratis", l2: "Für jeden geteilten Einladungslink +1 Gratis-Buch (max. 2 pro Tag), und +3 weitere, wenn ein Freund sich anmeldet.", guest: "Kostenlos anmelden & Einladungslink erhalten", login: "Meinen Einladungslink kopieren" },
-    fr: { l1: "Inscrivez-vous par e-mail — 1 livre offert", l2: "+1 Pass Livre à chaque partage de votre lien d’invitation (max. 2 par jour), et +3 de plus quand un ami s’inscrit.", guest: "S’inscrire et recevoir mon lien d’invitation", login: "Copier mon lien d’invitation" },
-    es: { l1: "Regístrate con tu correo — 1 libro gratis", l2: "+1 pase de libro por cada vez que compartas tu enlace de invitación (máx. 2 al día), y +3 más cuando un amigo se registra.", guest: "Regístrate y recibe mi enlace de invitación", login: "Copiar mi enlace de invitación" }
+    ko: { l1: "이메일만 등록하면 1권 무료", l2: "초대한 친구가 이메일로 무료 가입하면 1명당 열람권 3장! 인원 제한 없음", guest: "이메일 등록하고 초대 링크 받기", login: "내 초대 링크 복사하기" },
+    en: { l1: "Sign up with your email — 1 book free", l2: "Earn 3 reading passes per friend who signs up free by email. No limit!", guest: "Sign up & get my invite link", login: "Copy my invite link" },
+    ja: { l1: "メール登録だけで1冊無料", l2: "招待した友だちがメールで無料登録すると、1人につき閲覧券3枚！人数制限なし", guest: "メール登録して招待リンクを受け取る", login: "招待リンクをコピー" },
+    zh: { l1: "信箱註冊，免費看 1 本", l2: "好友透過邀請以電子郵件免費註冊，每人送你 3 張閱覽券！人數不限", guest: "信箱註冊並領取邀請連結", login: "複製我的邀請連結" },
+    de: { l1: "Mit E-Mail anmelden — 1 Buch gratis", l2: "Für jeden Freund, der sich per E-Mail kostenlos anmeldet, bekommst du 3 Lesepässe. Ohne Limit!", guest: "Kostenlos anmelden & Einladungslink erhalten", login: "Meinen Einladungslink kopieren" },
+    fr: { l1: "Inscrivez-vous par e-mail — 1 livre offert", l2: "Gagnez 3 pass de lecture par ami qui s’inscrit gratuitement par e-mail. Sans limite !", guest: "S’inscrire et recevoir mon lien d’invitation", login: "Copier mon lien d’invitation" },
+    es: { l1: "Regístrate con tu correo — 1 libro gratis", l2: "Recibe 3 pases de lectura por cada amigo que se registre gratis por correo. ¡Sin límite!", guest: "Regístrate y recibe mi enlace de invitación", login: "Copiar mi enlace de invitación" }
   };  /* W152-BANNER 7개국 */
   function pickleVerifiedRemaining() {
     try {
@@ -1188,13 +1180,7 @@
   function inviteBtnAction(btn, src) {
     btn.addEventListener("click", function (e) {
       if (e && e.preventDefault) e.preventDefault();
-      try {
-        if (memberLoggedIn() && window.KorenartMember && typeof window.KorenartMember.copyReferralLink === "function") {
-          window.KorenartMember.copyReferralLink();
-        } else if (window.KorenartMember && typeof window.KorenartMember.openSignup === "function") {
-          window.KorenartMember.openSignup({ from: src || "invite" });
-        }
-      } catch (err) {}
+      window.KInvite?.open('site');
     });
   }
   function pickleInviteBoxFor(remN) {
@@ -1217,10 +1203,7 @@
     btn.textContent = logged ? b.login : b.guest;
     inviteBtnAction(btn, "pickle-invite");
     box.appendChild(btn);
-    /* W152-BANNER — 하단 각주 1줄 (배경 없는 얇은 구분선 아래) */
-    var noteKo = text("span", "mz-pickle__note", REF_ABUSE_NOTE.ko);
-    noteKo.setAttribute("data-mz-ref-abuse", "1");
-    box.appendChild(noteKo);
+
     return box;
   }
   function emailInviteBoxFor(lang) {
@@ -1256,10 +1239,7 @@
         box.appendChild(wrap);
       }
     } catch (e) {}
-    /* W152-BANNER — 하단 각주 1줄 (중복 문구 없음 · 배경 없는 얇은 구분선 아래) */
-    var noteEl = text("span", "mz-invitebar__note", REF_ABUSE_NOTE[lang] || REF_ABUSE_NOTE.en);
-    noteEl.setAttribute("data-mz-ref-abuse", "1");
-    box.appendChild(noteEl);
+
     return box;
   }
 
@@ -1465,7 +1445,7 @@
   }
   /* 2026-12-22 — 중복 추천 링크 바 전수 제거: 광고 블록(.mz-adslot)·중간 블록(.mz-midblock)에
      '내 추천 링크 복사하기'(km-refslot)를 따로 꽂지 않는다. 페이지당 추천 카드는 member.fn1.js 의
-     단일 독립 카드(#km-share-end, +1장·+10장 혜택 헤드라인 포함) 하나만 둔다(광고 박스와 완전 분리). */
+     단일 독립 카드(#km-share-end, 가입 혜택 헤드라인 포함) 하나만 둔다(광고 박스와 완전 분리). */
   /* 2026-12-20 05:39 황금 비율 — 중간 본문에는 슬림 AdSense(광고 박스)만.
      피클 파란 배너는 페이지 상단 1개(+ 잠금 창 안내)로 일원화. */
   function makeMidBlock(kind) {
@@ -2010,91 +1990,7 @@
     }
     return null;
   }
-  function mountShare() {
-    var mode = shareMode();
-    if (!mode) return;
-    if (document.querySelector(".mz-share")) return;
-    var lang = shareLang();
-    var isPage = mode === "page";
-    var defs = (isPage ? SHARE_DEFS[lang] : TOOL_SHARE_DEFS[lang]) || (isPage ? SHARE_DEFS.ko : TOOL_SHARE_DEFS.ko);
-    var url = canonicalUrl();
-    var title = shareTitle();
-    var textLine = isPage ? (title + " · KORENART PRESS")
-                          : ((TOOL_SHARE_PREFIX[lang] || TOOL_SHARE_PREFIX.ko) + title + " · KORENART PRESS");
-    var bar = document.createElement("div");
-    bar.className = "mz-share" + (isPage ? "" : " mz-share--tool");
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", isPage
-      ? (lang === "ko" ? "공유" : lang === "ja" ? "シェア" : lang === "zh" ? "分享" : lang === "de" ? "Teilen" : lang === "fr" ? "Partager" : lang === "es" ? "Compartir" : "Share")
-      : (lang === "ko" ? "내 결과·이 도구 공유하기" : lang === "ja" ? "結果・ツールをシェア" : lang === "zh" ? "分享結果或工具" : lang === "de" ? "Ergebnis oder Tool teilen" : lang === "fr" ? "Partager le résultat ou l’outil" : lang === "es" ? "Compartir resultado o herramienta" : "Share your result or this tool"));
-    if (!isPage) {
-      var lead = document.createElement("span");
-      lead.className = "mz-share__lead";
-      lead.textContent = TOOL_SHARE_LEAD[lang] || TOOL_SHARE_LEAD.ko;
-      bar.appendChild(lead);
-    }
-
-    defs.forEach(function (d) {
-      var kind = d[0], label = d[1];
-      var el;
-      if (kind === "share" || kind === "copy" || kind === "kakao") {
-        el = document.createElement("button");
-        el.type = "button";
-        el.addEventListener("click", function () {
-          var tt = isPage ? SHARE_TOAST : TOOL_TOAST;
-          if (kind === "copy") {
-            /* 2026-12-20 05:30 — 비로그인: 주소 복사 대신 이메일 등록/로그인 모달 */
-            if (!memberLoggedIn()) { memberOpenSignupForCopy(); return; }
-            copyText(url, function () { toast((tt[lang] || tt.ko).copy); });
-          }
-          else doNativeShare(title, textLine, url, lang, tt);
-        });
-      } else {
-        el = document.createElement("a");
-        el.href = shareHref(kind, textLine, url, title);
-        el.target = "_blank";
-        el.rel = "noopener nofollow";
-      }
-      el.className = "mz-share__btn mz-share__btn--" + kind;
-      el.textContent = label;
-      if (kind === "x") el.setAttribute("aria-label", "X (Twitter)");
-      if (kind === "kakao") el.setAttribute("aria-label", "카카오톡으로 공유 (공유 시트 또는 문구·링크 복사)");
-      bar.appendChild(el);
-    });
-
-    if (C.page === "product") {
-      var bb = document.querySelector(".buybox") || document.querySelector(".pdp-hero");
-      if (bb && bb.parentNode) bb.parentNode.insertBefore(bar, bb.nextSibling);
-      else (document.querySelector(".wrap") || document.body).insertBefore(bar, (document.querySelector(".wrap") || document.body).firstChild);
-    } else if (C.page === "read") {
-      var host = document.querySelector("main") || document.querySelector(".wrap") || document.querySelector(".container") || document.body;
-      var fsec = host.querySelector("section, article");
-      if (fsec && fsec.parentNode === host) host.insertBefore(bar, fsec);
-      else host.insertBefore(bar, host.firstChild);
-    } else if (mode === "tool") {
-      /* 도구·체험판: 결과 상자 바로 아래가 가장 자연스럽다. 없으면 하단 추천 도구 위. */
-      var anchor = findToolShareAnchor();
-      if (anchor && anchor.parentNode) {
-        anchor.parentNode.insertBefore(bar, anchor.nextSibling);
-      } else {
-        var aff = document.querySelector('[data-mz-aff="auto"]');
-        if (aff && aff.parentNode) aff.parentNode.insertBefore(bar, aff);
-        else {
-          var hostT = document.querySelector("main") || document.querySelector(".wrap") || document.body;
-          hostT.appendChild(bar);
-        }
-      }
-    } else {
-      /* /store/free/ 무료 목록 — 히어로 아래에 한 줄 */
-      var hero = document.querySelector("header.hero") || document.querySelector(".hero");
-      if (hero && hero.parentNode) hero.parentNode.insertBefore(bar, hero.nextSibling);
-      else {
-        var hostF = document.querySelector("main") || document.querySelector(".wrap") || document.body;
-        hostF.insertBefore(bar, hostF.firstChild);
-      }
-    }
-  }
-
+  function mountShare(){}
   /* ============================================================
      5. 웹 바로보기 무료 미리보기 잠금(일반 30% · 웹툰 40%) + 상단 진행 바 + 결제 CTA
      ============================================================ */
@@ -2185,25 +2081,25 @@
   var GATE_INVITE_TXT = {
     ko: {
       head: "🎁 무료 열람권 받는 방법 — ① AI 미션 먼저!",
-      aux: "더 필요하면 — 친구에게 추천해 보세요 (+1장)",
+      aux: "초대한 친구가 이메일로 무료 가입하면 1명당 열람권 3장! 인원 제한 없음",
       mailT: "📩 이메일만 등록하면 지금 이 책 1권 무료",
       mailS: "끝까지 보는 무료 링크를 바로 보내 드리고, 받은 열람권은 이메일로 평생 보관합니다.",
       mailBtn: "📩 이메일 등록하고 이 책 무료로 보기 →",
-      friendT: "🎁 친구에게 전하면 바로 +1장 (하루 최대 2장)",
-      friendS: "친구가 이메일 등록(가입 완료)하면 3권 더 · 카톡·문자·X 버튼으로 전하기만 하면 됩니다.",
+      friendT: "초대한 친구가 이메일로 무료 가입하면 1명당 열람권 3장! 인원 제한 없음",
+      friendS: "초대한 친구가 이메일로 무료 가입하면 1명당 열람권 3장! 인원 제한 없음",
       guest: "↑ 이메일을 등록하면 내 초대 링크가 여기에 바로 나타납니다.",
-      inline: "📩 이메일 등록 → 이 책 1권 무료 · 🎁 친구에게 전하면 +1장(하루 최대 2장), 친구 등록 시 +3권"
+      inline: "초대한 친구가 이메일로 무료 가입하면 1명당 열람권 3장! 인원 제한 없음"
     },
     en: {
       head: "🎁 How to get free book passes — start with ① the partner mission",
-      aux: "Need more? — Recommend to a friend (+1 pass)",
+      aux: "Earn 3 reading passes per friend who signs up free by email. No limit!",
       mailT: "📩 Enter your email — this book is free right now",
       mailS: "We send a free link to finish the book, and your passes stay safe in your account for good.",
       mailBtn: "📩 Enter email & read this book free →",
-      friendT: "🎁 Share with a friend → +1 free book each time (max 2 a day)",
-      friendS: "Your friend completes email sign-up → 3 more · just send via WhatsApp · SMS · X.",
+      friendT: "Earn 3 reading passes per friend who signs up free by email. No limit!",
+      friendS: "Earn 3 reading passes per friend who signs up free by email. No limit!",
       guest: "↑ Sign up with your email and your invite link appears right here.",
-      inline: "📩 Enter email → this book free · 🎁 Share → +1 each time (max 2 a day), +3 when a friend signs up"
+      inline: "Earn 3 reading passes per friend who signs up free by email. No limit!"
     },
     ja: {
       head: "🎁 無料閲覧券の受け取り方 — まず① パートナーミッション",
@@ -2211,19 +2107,19 @@
       mailT: "📩 メールを登録するだけで、この本が今すぐ1冊無料",
       mailS: "最後まで読める無料リンクをすぐ送信。受け取った閲覧券はメールでずっと保管できます。",
       mailBtn: "📩 メール登録してこの本を無料で読む →",
-      friendT: "🎁 友だちに送るたびに＋1枚（1日最大2枚）",
-      friendS: "友だちがメール登録（登録完了）するとさらに＋3冊 · LINE・SMS・X で送るだけ。",
+      friendT: "招待した友だちがメールで無料登録すると、1人につき閲覧券3枚！人数制限なし",
+      friendS: "招待した友だちがメールで無料登録すると、1人につき閲覧券3枚！人数制限なし",
       guest: "↑ メール登録すると、あなたの招待リンクがここにすぐ表示されます。",
       inline: "📩 メール登録 → この本1冊無料 · 🎁 友だちに送るたび＋1枚（1日最大2枚）、友だち登録でさらに＋3冊"
     },
     zh: {
       head: "🎁 獲得免費閱覽券的方法 — 先完成 ① 合作夥伴任務",
-      aux: "還不夠嗎？— 推薦給朋友（+1 張）",
+      aux: "好友透過邀請以電子郵件免費註冊，每人送你 3 張閱覽券！人數不限",
       mailT: "📩 只要填寫電子郵件，這本書現在就免費 1 本",
       mailS: "我們會立即寄送讀到最後的免費連結，領到的閱讀券也會永久保存在您的帳號。",
       mailBtn: "📩 填寫電子郵件，免費讀這本書 →",
-      friendT: "🎁 傳給朋友，每傳一次 +1 張（每天最多 2 張）",
-      friendS: "朋友完成電子郵件註冊再送 3 本 · 用 LINE·簡訊·X 按鈕傳送即可。",
+      friendT: "好友透過邀請以電子郵件免費註冊，每人送你 3 張閱覽券！人數不限",
+      friendS: "好友透過邀請以電子郵件免費註冊，每人送你 3 張閱覽券！人數不限",
       guest: "↑ 完成電子郵件註冊後，您的邀請連結會立即顯示在這裡。",
       inline: "📩 填寫信箱 → 這本書免費 1 本 · 🎁 每傳一次 +1 張（每天最多 2 張），朋友註冊再送 3 本"
     }
@@ -2571,10 +2467,7 @@
     if (mailOffer && (logged || led >= 1)) mailOffer.style.display = 'none';
     var gpk = g.querySelector('#mz-gate-pickle-aux');
     if (gpk && (pickleClaimed() || isAdFreeOrTrial())) gpk.style.display = 'none';
-    /* 친구 초대: 오늘 공유 한도 소진 + 이미 공유 완료 표시면 숨김(로그인 회원만 초대 링크 제공) */
-    var shareLeft = 99; try { if (window.KTlLoop && typeof KTlLoop.shareLeftToday === 'function') shareLeft = KTlLoop.shareLeftToday(); } catch (eS) {}
-    var friendOffer = g.querySelector('#mz-gate-offer-friend');
-    if (friendOffer && shareLeft <= 0 && logged) friendOffer.style.display = 'none';
+
     /* ③ 상시 무료 획득 허브 (0장일 때만) */
     var oldHub = g.querySelector('#kp-gate-hub'); if (oldHub && oldHub.parentNode) oldHub.parentNode.removeChild(oldHub);
     if (led < 1 && !isAdFreeOrTrial() && !unlocked) {
@@ -2692,7 +2585,7 @@
       '<p class="mz-gate__offer-s" id="mz-gate-mail-s"></p>' +
       '<a class="mz-gate__invite-btn mz-gate__invite-btn--signup mz-gate__email-go" id="mz-gate-email-go" data-mz-gate-email="1" href="#"></a>' +
       '</div>' +
-      /* ② 친구 초대(+1장)는 아래쪽 보조 수단 */
+      /* ② 친구 초대는 아래쪽 보조 수단 */
       '<p class="mz-gate__auxlabel" id="mz-gate-friend-aux"></p>' +
       '<div class="mz-gate__offer mz-gate__offer--friend" id="mz-gate-offer-friend" data-mz-gate-offer="friend">' +
       '<p class="mz-gate__offer-t" id="mz-gate-friend-t"></p>' +

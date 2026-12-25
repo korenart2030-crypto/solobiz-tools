@@ -35,7 +35,7 @@
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
       guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Close] during play to go straight back to the game list — no need to tap the top category tabs.',
-      guideLock: "Starter, Beginner and Intermediate are free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick partner mission (sign up free with a partner and come back, +5 passes / share with a friend, +1 pass) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
+      guideLock: "Starter, Beginner and Intermediate are free. The first Advanced stage is also free — one email registration opens the rest of this game's Advanced levels (+1 Book Pass). One quick partner mission (sign up free with a partner and come back, +5 passes) unlocks Advanced & Expert levels of every game forever. Subscribers get everything instantly with no mission!",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
@@ -702,7 +702,7 @@
     var K_TOKEN = 'korenart_member_token_v1', K_EMAIL = 'knplay_member_email_v1', K_REF = 'korenart_ref_code_v1';
     var K_GAMES = 'knplay_unlocked_games_v1', K_AI = 'knplay_ai_unlocked_v1', K_MISSION = 'knplay_mission_pending_v2';
     var K_PASS = 'knplay_allgames_pass_v1';   /* 설치 보상: 전 게임 10판 프리패스 {left, at} */
-    var K_REFS = 'knplay_ref_shared_v1', K_AIDONE = 'knplay_ai_done_v1';
+    var K_AIDONE='knplay_ai_done_v1';
     var K_BREF = 'knplay_bonus_ref_v1';
     var API = (window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
     var activeMission = null;
@@ -711,16 +711,16 @@
       gateAdvTitle: '🔓 Unlock Advanced levels — pick one of 3 options', gateAdvSub: 'Starter, Beginner, Intermediate and the first Advanced stage are free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One mission unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
       gateAdvRegTitle: '✓ Already registered — Advanced levels of this game are open', gateAdvRegSub: 'No need to enter your email again. ② Finish the quick partner mission first (sign up free with a partner and come back, +5 passes) to unlock Advanced & Expert levels of every game forever; ③ a subscription opens everything instantly.',
       gatePlayBtn: '▶ Play this level',
-      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Email registration is done. ② Sign up free with a partner and come back (+5 passes) to unlock Advanced & Expert levels of every game forever. If you need more, share with a friend (+1 pass) as a backup. ③ A subscription opens everything instantly with no mission.',
+      gateMissionTitle: '🔓 Unlock Master levels — pick ② mission or ③ subscription', gateMissionSub: 'Earn 3 reading passes per friend who signs up free by email. No limit!',
       gateMissionNewTitle: '🔓 Unlock Master levels — pick one of 3 options', gateMissionNewSub: 'Starter, Beginner, Intermediate and the first Advanced stage are free. ① Email registration opens the rest of this game’s Advanced levels right away. ② One quick partner mission (sign up free with a partner and come back, +5 passes first) unlocks Advanced & Expert levels of every game forever. ③ A paid subscription opens everything instantly with no mission.',
       gateOpt1Title: '① Email registration (first time only) — current game’s remaining Advanced levels + 1 free Book Pass', gateOpt1Desc: 'Register your email once and the rest of this game’s Advanced levels open right away. You also get 1 free Book Pass for ebooks. Already registered? No need to enter it again.',
-      gateOpt2Title: '② Quick mission — Advanced & Expert levels of ALL games forever + Book Passes (free sign-up +5 first · friend share +1 backup)', gateOpt2Desc: 'Start with the partner mission — sign up free with a partner and come back (+5 passes). Only if you need more, share with a friend (+1 pass) as a backup. With email registration (+1) that is up to 5 Book Passes in total!', gateRefAuxLabel: 'Only if you need more — friend share (+1 pass) as backup',
+      gateOpt2Title: 'Earn 3 reading passes per friend who signs up free by email. No limit!', gateOpt2Desc: 'Earn 3 reading passes per friend who signs up free by email. No limit!', gateRefAuxLabel: 'Earn 3 reading passes per friend who signs up free by email. No limit!',
       gateOpt3Title: '③ Monthly/yearly ad-free subscription — everything unlocked instantly, no mission', gateOpt3Desc: 'A subscription with no ads opens every level of every game immediately — $2.99/month ($24.99/yr).',
-      gateRefBtn: '💬 Share with a friend (+1 pass)', gateAi2Btn: '✨ Sign up free with {partner} → 5 free book passes', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
+      gateRefBtn: 'Share this site', gateAi2Btn: '✨ Sign up free with {partner} → 5 free book passes', gateSubBtn: '✨ Subscribe — unlock everything now →', gateSubFreeNote: 'A subscription also removes 100% of the ads.',
       gateStage2Missing: 'Finish ① email registration first and everything unlocks right away!', gateAlready: '✓ Email registration complete — no need to enter it again',
-      gateM2Done: '✓ Friend share complete', gateM2Or: 'or', gateM3Done: '✓ Partner mission confirmed',
+      gateM2Done: 'Share this site', gateM2Or: 'or', gateM3Done: '✓ Partner mission confirmed',
       gateMissionDone: '🎉 Advanced & Expert levels of every game are unlocked forever! +{n} Book Passes added!',
-      gateAiFast: 'Your free sign-up isn’t confirmed yet. Finish signing up and come back to this screen — it unlocks automatically.', gateM2ShareText: '🎮 free games & puzzles'
+      gateAiFast: 'Your free sign-up isn’t confirmed yet. Finish signing up and come back to this screen — it unlocks automatically.', gateM2ShareText: 'Earn 3 reading passes per friend who signs up free by email. No limit!'
     };
     function t(k, v) { var x = KP.t(k, v); if (x === k && FB[k]) { x = FB[k]; if (v) for (var q in v) x = x.split('{' + q + '}').join(v[q]); } return x; }
     function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -734,7 +734,7 @@
     function isGameUnlocked(id) { return isAi() || gameEmailUnlocked(id); }
     function passLeft() { try { var o = JSON.parse(g(K_PASS) || '{}'); return Math.max(0, Number(o.left) || 0); } catch (e) { return 0; } }
     function usePass() { var n = passLeft(); if (n <= 0) return 0; n--; s(K_PASS, JSON.stringify({ left: n, at: Date.now() })); return n; }
-    function refShared() { return g(K_REFS) === '1'; }
+    function refShared(){return !!window.KorenartMember?.getState?.()?.member?.referral_count}
     function aiDone() { return g(K_AIDONE) === '1'; }
     function stage2Done() { return refShared(); }
     function adFree() { try { return (typeof adFreeOn === 'function') && adFreeOn(); } catch (e) { return false; } }
@@ -814,7 +814,7 @@
         var first = modal.querySelector('[data-gate-opt="email"]');
         if (first) { first.classList.toggle('is-done', isRegistered()); first.hidden = isRegistered(); try { first.style.display = isRegistered() ? 'none' : ''; } catch (eD) {} }
         var rb = modal.querySelector('[data-gate-ref]');
-        if (rb) { rb.disabled = refShared(); rb.textContent = refShared() ? t('gateM2Done') : t('gateRefBtn'); }
+        if(rb){rb.disabled=false;rb.textContent=t('gateRefBtn')}
         var ab = modal.querySelector('[data-gate-ai]');
         if (ab) { ab.textContent = offerBtnText(curOffer); }
         if (msg2 && aiDone() && isRegistered() && !isAi()) msg2.textContent = t('gateM3Done');
@@ -825,48 +825,7 @@
         finish(true);
       }
     }
-    var refSharing = false;
-    function shareRefDone() {
-      refSharing = false;
-      s(K_REFS, '1');
-      KP.track('ref_share', { from: 'gate' });
-      if (!isRegistered() && msg2) msg2.textContent = t('gateStage2Missing');
-      refreshMission();
-    }
-    
-
-    function shareRef() {
-      if (refSharing || g(K_REFS) === '1') return;
-      var url = location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=friend';
-      var text = t('gateM2ShareText');
-      var payload = text + ' ' + url;
-      try {
-        if (navigator.share) {
-          refSharing = true;
-          try {
-            navigator.share({ title: 'GAMEOK', text: text, url: url }).then(function () {
-              shareRefDone();
-            }).catch(function () { refSharing = false; });
-            return;
-          } catch (eS) { refSharing = false; }
-        }
-        if (KP.copyText) {
-          refSharing = true;
-          KP.copyText(payload, function () { KP.toast(t('gateM2Done')); });
-          setTimeout(function () {
-            try {
-              if (navigator.clipboard && navigator.clipboard.readText) {
-                navigator.clipboard.readText().then(function (txt) {
-                  var v = String(txt || '').trim();
-                  if (v === payload || v.indexOf(url) >= 0) shareRefDone(); else refSharing = false;
-                }).catch(function () { shareRefDone(); });
-              } else shareRefDone();
-            } catch (eC) { shareRefDone(); }
-          }, 5000);
-          return;
-        }
-      } catch (e) { refSharing = false; }
-    }
+    function shareRef(){window.KInvite?.open('site')}
     var missionLogin = { ko: '로그인한 뒤 미션을 시작해 주세요.', en: 'Sign in to start the mission.', ja: 'ログインしてからミッションを始めてください。', zh: '請先登入再開始任務。', de: 'Melde dich an, um die Mission zu starten.', fr: 'Connectez-vous pour commencer la mission.', es: 'Inicia sesión para empezar la misión.' };
     var missionRetry = { ko: '잠시 후 다시 시도해 주세요.', en: 'Please try again later.', ja: 'しばらくしてからもう一度お試しください。', zh: '請稍後再試。', de: 'Bitte versuche es später erneut.', fr: 'Veuillez réessayer plus tard.', es: 'Vuelve a intentarlo más tarde.' };
     function missionNotice(dict) {
@@ -978,7 +937,7 @@
         input.removeAttribute('aria-invalid');
         btn.disabled = true; btn.textContent = KP.t('gateSending');
         var sbody = { email: em, lang: KP.lang, interests: ['living'], consent_newsletter: true, consent_privacy: true };
-        var refc = g(K_REF);
+        var refc = window.KInvite?.incoming() || g(K_REF);
         if (refc && refc !== 'friend') sbody.referred_by = refc;
         apiPost('signup', sbody)
           .then(function (data) {
@@ -993,6 +952,7 @@
             KP.track('gate_unlock', { method: 'email', game_id: gid });
             KP.toast(KP.t('gateEmailOk'));
             onOk();
+            if(data && data.token)window.KorenartPin6?.promptSetPin(data.token,KP.lang);
           })
           .catch(function (e) {
             btn.disabled = false; btn.textContent = KP.t('gateEmailBtn');
@@ -1000,7 +960,7 @@
             if (e && e.code === 'EMAIL_EXISTS') {
               msg.textContent = KP.t('gateEmailExists') + ' ';
               var rs = KP.h('button', { class: 'gate__resend', type: 'button', onclick: function () {
-                apiPost('resend_magic_link', { email: em, lang: KP.lang }).then(function () { msg.textContent = KP.t('gateResent'); }).catch(function () { msg.textContent = KP.t('gateEmailErr'); });
+                window.KORENART_MASTER_FRAME?.openAuth('login',{email:em});
               } }, KP.t('gateResend'));
               msg.appendChild(rs);
             } else {
@@ -1123,7 +1083,7 @@
 
 
       msg2 = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' }, aiDone() ? t('gateM3Done') : '');
-      var refBtn = KP.h('button', { class: 'btn btn--ghost gate__refbtn gate__refbtn--aux', type: 'button', 'data-gate-ref': '1', onclick: shareRef }, refShared() ? t('gateM2Done') : t('gateRefBtn'));
+      var refBtn = KP.h('button', { class: 'btn btn--ghost gate__refbtn gate__refbtn--aux', type: 'button', 'data-gate-ref': '1', onclick: shareRef }, t('gateRefBtn'));
       aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn gate__aibtn--main', href: curOffer ? curOffer.url : gate.url, target: '_blank', rel: curOffer ? 'sponsored noopener noreferrer' : 'sponsored noopener', 'data-kn-gate-ai': '1', 'data-gate-ai': '1' }, offerBtnText(curOffer));
       if (curOffer) { aiBtn.setAttribute('data-kp-offer-id', curOffer.id || ''); }
       aiBtn.addEventListener('click', function (e) {

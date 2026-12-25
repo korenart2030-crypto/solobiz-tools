@@ -198,3 +198,6 @@
     unitNyang: UNIT_NYANG
   };
 })(window);
+
+;(function(d){if(window.KInvite||d.getElementById('ki-lib')||location.pathname.startsWith('/admin'))return;
+var s=d.createElement('script');s.id='ki-lib';s.src='/assets/js/invite.js?v=ki1';d.head.append(s)})(document);

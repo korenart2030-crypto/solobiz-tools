@@ -289,7 +289,7 @@
       invalid: '이메일 주소 형식을 확인해 주세요.',
       close: '닫기',
       successTitle: '다운로드가 시작되었습니다',
-      successBody: '다운로드가 시작되었습니다! 메일함으로 <b>무료 책 1권 인증 링크</b>와 추천 코드도 보내드렸어요 — 메일함을 확인해 주세요.',
+      successBody: '다운로드가 시작되었습니다!',
       /* 2026-12-20 06:18~06:19 — 이메일 미입력·비로그인 다운로드에는 '보냈습니다/메일함' 안내 금지(모순 0건) */
       successBodyGuest: '다운로드가 시작되었습니다! 지금 이메일을 등록하거나 로그인하시면 파일 링크를 이메일로도 보내드리고, 원하는 유료 책 1권 무료 열람권도 바로 받으실 수 있어요.',
       successBodyMember: '다운로드가 시작되었습니다. 회원 이메일로도 보내드렸습니다.',
@@ -315,7 +315,7 @@
       invalid: 'Please check your email address.',
       close: 'Close',
       successTitle: 'Your download has started',
-      successBody: 'Your download has started! We also emailed you a <b>1 free book verification link</b> and your referral code — please check your inbox.',
+      successBody: 'Your download has started!',
       successBodyGuest: "Your download has started! Register or sign in with your email — we'll also send you the file link by email and you'll get a free pass to any one paid book right away.",
       successBodyMember: 'Your download has started. We also sent it to your member email.',
       signupBtn: '📩 Sign up free · Log in',
@@ -340,7 +340,7 @@
       invalid: 'メールアドレスの形式をご確認ください。',
       close: '閉じる',
       successTitle: 'ダウンロードが始まりました',
-      successBody: 'ダウンロードが始まりました！受信箱に<b>無料の本1冊の認証リンク</b>と紹介コードも送りました — ご確認ください。',
+      successBody: 'ダウンロードが始まりました！',
       successBodyGuest: 'ダウンロードが始まりました！いまメールを登録・ログインすると、ファイルのリンクもメールでお送りし、お好きな有料書籍1冊の無料閲覧券もすぐに差し上げます。',
       successBodyMember: 'ダウンロードが始まりました。会員メールでもお送りしました。',
       signupBtn: '📩 メール無料登録・ログイン',
@@ -365,7 +365,7 @@
       invalid: '請檢查郵箱地址格式。',
       close: '關閉',
       successTitle: '已開始下載',
-      successBody: '下載已開始！我們也寄了<b>免費書籍 1 本的驗證連結</b>與推薦代碼到您的信箱，請查收。',
+      successBody: '下載已開始！',
       successBodyGuest: '下載已開始！現在註冊或登入信箱，我們會把檔案連結也寄到您的信箱，並立即送您任選 1 本付費書的免費閱覽券。',
       successBodyMember: '下載已開始，我們也寄到您的會員信箱了。',
       signupBtn: '📩 免費註冊信箱 · 登入',
@@ -715,8 +715,7 @@
     } catch (e) {}
     return '';
   }
-  /* Worker signup → 환영 메일(무료 책 1권 인증 링크·추천 코드) + 즉시 로그인.
-     이미 가입된 이메일이면 매직 링크(request_magic_link)만 다시 보낸다. */
+
   function registerLeadViaWorker(email, lang, info) {
     var payload = {
       email: email, lang: lang,
@@ -730,15 +729,15 @@
       if (data && data.token) {
         try {
           if (window.KorenartMember && typeof window.KorenartMember.setSession === 'function') window.KorenartMember.setSession(data.token, data.member);
-          if (window.KorenartMember && typeof window.KorenartMember.refreshAll === 'function') window.KorenartMember.refreshAll();
+          window.KorenartPin6?.promptSetPin(data.token,lang);
         } catch (e) {}
       }
       return { ok: true, created: true };
     }).catch(function (err) {
       if (err && err.code === 'EMAIL_EXISTS') {
-        return workerPost('request_magic_link', { email: email, lang: lang })
-          .then(function () { return { ok: true, created: false, existing: true }; })
-          .catch(function () { return { ok: false, code: 'EMAIL_EXISTS' }; });
+        if(window.KorenartPin6)window.KorenartPin6.openPad({mode:'login',email:email,lang:lang});
+        else window.KORENART_MASTER_FRAME?.openAuth('login',{email:email});
+        return {ok:false,code:'EMAIL_EXISTS'};
       }
       return { ok: false, code: (err && err.code) || 'ERROR' };
     });

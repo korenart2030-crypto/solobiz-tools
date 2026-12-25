@@ -446,16 +446,9 @@
       var lastSig = '', timer = null, built = false;
       function tt(k, fb) { try { if (window.KTlLoop && KTlLoop.t) { var v = KTlLoop.t(k); if (v && v !== k) return v; } } catch (e) {} return fb || ''; }
       function stripNum(s) { s = String(s || ''); var c = s.charCodeAt(0); return (c >= 0x2460 && c <= 0x2468) ? s.slice(1).trim() : s; }
-      function shareLeft() { try { if (window.KTlLoop && KTlLoop.shareLeftToday) return KTlLoop.shareLeftToday(); } catch (e) {} return 2; }
-      function sigOf(st) { return st.step + '|' + tickets() + '|' + shareLeft() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm') + '|' + ((window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) ? 'I' : 'i'); }
-      function doShareClick() {
-        markNeedCharge();
-        try {
-          if (window.KTlLoop && KTlLoop.share) KTlLoop.share();
-          else { var link = inviteLink(); KP.copyText(KP.t('tkFunnelShareText') + ' ' + link, function () { KP.toast(KP.t('tkFunnelCopyDone')); }); }
-        } catch (e) {}
-        try { build(); } catch (e2) {}
-      }
+
+      function sigOf(st) { return st.step + '|' + tickets() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm') + '|' + ((window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) ? 'I' : 'i'); }
+      function doShareClick(){window.KInvite?.open('site')}
       function build() {
         var st = funnelState(), tks = tickets();
         lastSig = sigOf(st);
@@ -491,13 +484,13 @@
         }
         /* ①-3 PWA 바탕화면 추가 3종 보상 CTA — 미완료일 때만 (수령 즉시 사라짐) */
         try { if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) { var ircN = window.KPInstallReward.cta('game'); if (ircN) host.appendChild(ircN); } } catch (eIrN) {}
-        /* ② 친구 초대 — 상시 · 한도 명시: 전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장 */
+
         host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '2', text: tt('step2', '②') }));
-        host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: tt('shareT', KP.t('tkFunnelShareTitle')) }));
-        host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: tt('shareS', KP.t('tkFunnelShareSub')) }));
-        var left = shareLeft();
+
+
+
         var cbtn = KP.h('button', { class: 'btn ' + ((st.loggedIn && st.missionDone) ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', type: 'button', 'data-nyang-funnel-copy': '1', disabled: left <= 0 ? true : null,
-          text: left <= 0 ? tt('shareCap', KP.t('tkFunnelShareTitle')) : KP.t('tkFunnelCopy') });
+          text:KP.t('tkFunnelCopy') });
         cbtn.addEventListener('click', doShareClick);
         host.appendChild(cbtn);
         /* ③ 광고 없음 구독 — 어디서든 똑같은 통합 sub-modal 팝업 */
