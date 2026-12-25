@@ -150,10 +150,14 @@
     /* ---------- 2026-12-24 — 일일 출석 +300 · VIP 매일 자정 +5,000(최대 50,000) · VIP 나눠주기 +500 · 올인 즉시 +300 ---------- */
     var VIP_SHARE_DAILY = 2;   /* VIP '친구에게 나눠 주기' 하루 최대 2회 (+500만 냥 × 2 = 최대 +1,000만 냥/일) */
 
+    var grantNotice = 0;
+    document.addEventListener('kp:install-receipt', function () { grantNotice++; });
     function announceGrant(msg, delayMs) {
+      var notice = grantNotice;
       if (!msg) return;
       var owner=nyToken(),expiry=Date.now()+14000;
       function presentGrant() {
+        if (notice !== grantNotice || document.getElementById('kp-irreward')) return;
         if (nyToken()!==owner || Date.now()>expiry || document.body.matches('.playing,.detail-open')) return;
         var pet=window.korenPetBubble || window.korenPet;
         if (document.hidden || document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.ksm-overlay:not([hidden]),#ktl-modal,.roommodal-back,.result.result--modal:not([hidden]),[role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"])') ||

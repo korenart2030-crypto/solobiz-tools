@@ -584,19 +584,23 @@ body :is(.roommodal,.ktl-box):has(#kp-ticket-pet)>[data-kpb-dialog]{display:none
   body .kpb-dialog-guide :is(.kpb-avatar__img,.kpb-guide-house){animation:none!important}
 }
 
-/* The small portrait stays inside its existing round frame. */
-html body #kphFloat.kphf .kphf-face .kp-yawn {
-  display:block; position:absolute; inset:0; width:100%; height:100%;
-  max-width:none; pointer-events:none; user-select:none; border-radius:inherit;
+/* Allow the yawn to leave the doorway without changing the button's hit area. */
+@keyframes kpYawnOut {
+  0%,100% {transform:var(--kp-start);opacity:0}
+  8%,92% {opacity:1}
+  18%,78% {transform:none}
 }
-html body #kphFloat.kphf .kphf-face:has(.kp-yawn),
-html body #kphFloat.kphf .kphf-face:has(.kp-yawn) .kp-wag {
-  animation-play-state:paused;
+html body #kphFloat.kphf .kphf-house .kp-yawn {
+  position:absolute;display:block;max-width:none;z-index:4;
+  border-radius:50%;background:#fff8ef;pointer-events:none;user-select:none;
+  box-shadow:0 0 0 2px white,0 5px 16px #14264b44;
+  animation:kpYawnOut 2.94s ease-in-out both;
 }
+html body #kphFloat.kphf .kphf-house:has(.kp-yawn) .kp-wag {visibility:hidden}
 html body #kphFloat.kphf .kphf-house:is([data-greet],[data-pet-away],[aria-expanded="true"]) .kp-yawn,
-html body:is(.playing,.detail-open) #kphFloat.kphf .kphf-face .kp-yawn {display:none}
+html body:is(.playing,.detail-open) #kphFloat.kphf .kp-yawn {display:none}
 @media (prefers-reduced-motion:reduce) {
-  html body #kphFloat.kphf .kphf-face .kp-yawn {display:none}
+  html body #kphFloat.kphf .kphf-house .kp-yawn {display:none}
 }
 
 html body #kpb-intro:not(.is-celebrate) .kpb-intro__stage {position:relative;gap:0}

@@ -501,19 +501,41 @@
     try { window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e0) {} promptEv = e; }); } catch (e) {}
     try { window.addEventListener('appinstalled', function () { promptEv = null; grant('install'); }); } catch (e1) {}
 
-    function nyangAdd(units) {
-      try { if (window.KP && KP.nyang && KP.nyang.add && KP.nyang.ensure) { KP.nyang.ensure(); KP.nyang.add(units); try { KP.nyang.refresh(); } catch (e) {} return; } } catch (e0) {}
-      try {
-        var o = JSON.parse(localStorage.getItem('knplay_nyang_v2') || 'null');
-        if (!o || typeof o !== 'object') o = { bal: 0, init: false, v: 2 };
-        var beforeN = (o.init === true) ? Math.max(0, Math.round(Number(o.bal) || 0)) : 1000;
-        if (o.init !== true) o.bal = 1000;   /* 첫 방문 스타터 1,000만 냥 — KP.nyang.ensure 와 같은 규칙 */
-        o.init = true; o.v = 2; o.at = Date.now();
-        o.bal = Math.max(0, Math.round((Number(o.bal) || 0) + units));
-        localStorage.setItem('knplay_nyang_v2', JSON.stringify(o));
-        try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: beforeN, after: o.bal, delta: o.bal - beforeN } })); } catch (eN) {}
-      } catch (e1) {}
+    function syncInstallMoney(version) {
+      var payload = {delta:NYANG, client_id:'install-reward-v1'};
+      function post() {
+        if (!validSession(version)) return Promise.resolve(null);
+        return request('nyang/sync',payload);
+      }
+      return post().then(function (r) {
+        if (!r && validSession(version)) return post();
+        return r;
+      }).then(function (r) {
+        if (!validSession(version) || !r || !validBalance(r.balance_man) ||
+            !validBalance(r.applied_delta) || r.applied_delta > NYANG ||
+            !(r.applied === true || r.already === true || (r.applied_delta === 0 && r.capped === true))) return null;
+        var old = kpNyangUnitsNow(), amount = r.balance_man;
+        var wallet = window.KP && window.KP.nyang;
+        if (wallet && typeof wallet.afterExchange === 'function') {
+          wallet.afterExchange(old,amount,r);
+        } else {
+          var money = jget(K_NAV) || {};
+          Object.assign(money,{init:true,bal:amount,at:Date.now(),v:2,mig:2});
+          jset(K_NAV,money);
+          document.dispatchEvent(new CustomEvent('kp:nyang-changed',{detail:{before:old,after:amount,delta:amount-old,silent:true,noSync:true}}));
+        }
+        return r.applied_delta;
+      }).catch(function () { return null; });
     }
+    var installStatus = {
+      ko:['설치해 주셔서 고마워요!','게임머니 입금 확인 중…','게임머니 지급 한도에 도달했어요.','게임머니 입금을 확인하지 못했어요. 잔고를 확인해 주세요.'],
+      en:['Thanks for installing!','Checking your game coins…','Game coin limit reached.','Could not confirm the deposit. Check your coin balance.'],
+      ja:['インストールありがとうございます！','ゲームマネーの入金を確認中…','ゲームマネーの付与上限に達しました。','入金を確認できませんでした。残高をご確認ください。'],
+      zh:['感謝安裝！','正在確認遊戲金幣入帳…','已達遊戲金幣發放上限。','未能確認入帳，請查看金幣餘額。'],
+      de:['Danke für die Installation!','Gutschrift wird geprüft…','Das Limit für Spielgeld ist erreicht.','Gutschrift nicht bestätigt. Bitte prüfe dein Guthaben.'],
+      fr:['Merci pour votre installation !','Vérification du crédit de pièces…','Plafond de pièces atteint.','Crédit non confirmé. Vérifiez votre solde de pièces.'],
+      es:['¡Gracias por instalar la aplicación!','Comprobando el abono de monedas…','Has alcanzado el límite de monedas.','No se pudo confirmar el abono. Revisa tu saldo de monedas.']
+    }[LANG];
 
     function androidInApp() {
       try { var ua = navigator.userAgent || ''; return /android/i.test(ua) && /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua); } catch (e) { return false; }
@@ -560,7 +582,32 @@
 
     var guideEl = null, rwEl = null;
     function closeGuide() { if (guideEl && guideEl.parentNode) guideEl.parentNode.removeChild(guideEl); guideEl = null; }
-    function closeReward() { if (rwEl && rwEl.parentNode) rwEl.parentNode.removeChild(rwEl); rwEl = null; }
+    var rwTimer = 0, rwFocus = null;
+    function closeReward() {
+      if (rwTimer) { clearTimeout(rwTimer); rwTimer = 0; }
+      if (!rwEl) return;
+      var old = rwEl, prior = rwFocus;
+      rwEl = null; rwFocus = null;
+      document.removeEventListener('keydown', rewardKey, true);
+      var restore = old.contains(document.activeElement);
+      old.remove();
+      if (restore && prior && prior.isConnected) {
+        try { prior.focus({preventScroll:true}); } catch (_) {}
+      }
+    }
+    function rewardKey(ev) {
+      if (ev.key === 'Escape') {
+        ev.preventDefault(); ev.stopPropagation(); closeReward();
+      } else if (ev.key === 'Tab' && rwEl) {
+        var buttons = rwEl.querySelectorAll('button');
+        ev.preventDefault();
+        buttons[document.activeElement === buttons[0] ? buttons.length - 1 : 0].focus();
+      }
+    }
+    window.addEventListener('pagehide', closeReward);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) closeReward();
+    });
 
     function openGuide(kind) {
       closeGuide();
@@ -617,7 +664,7 @@
       try { if (window.KP && KP.track) KP.track('install_reward_guide_open', { kind: kind || '' }); } catch (e) {}
     }
 
-    function showReward(already) {
+    function showReward(already,credit) {
       closeReward(); closeGuide();
       var T = L();
       var back = el('div', 'kp-irguide-back'); back.id = 'kp-irreward';
@@ -625,13 +672,29 @@
       var box = el('div', 'kp-irrw');
       var x = el('button', 'kp-irguide__x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.close);
       x.addEventListener('click', closeReward); box.appendChild(x);
-      box.appendChild(el('h3', 'kp-irrw__h', already ? T.alreadyTitle : T.rwTitle));
+      var title = el('h3', 'kp-irrw__h', already ? T.alreadyTitle : T.rwTitle);
+      title.id = 'kp-irrw-title';
+      back.setAttribute('aria-labelledby',title.id);
+      box.appendChild(title);
       if (already) {
         box.appendChild(el('p', 'kp-irrw__sub', T.alreadySub));
       } else {
-        box.appendChild(el('p', 'kp-irrw__sub', T.rwSub));
+        var hello = el('div','kp-irrw__sub',credit ? installStatus[0] : T.rwSub);
+        box.appendChild(hello);
+        try {
+          if (window.korenPetBubble) window.korenPetBubble.inline(hello,'ticket_add',credit ? installStatus[0] : T.rwSub);
+        } catch (_) { hello.textContent = credit ? installStatus[0] : T.rwSub; }
         var ul = el('ul', 'kp-irrw__l');
-        [T.l1, T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-irrw__i', fill(s))); });
+        [T.l1, credit ? installStatus[1] : T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-irrw__i', fill(s))); });
+        if (credit) {
+          var line = ul.children[1];
+          line.setAttribute('aria-live','polite');
+          credit.then(function (n) {
+            if (rwEl !== back) return;
+            line.textContent = n === null ? installStatus[3] : n === 0 ? installStatus[2] : T.l2.replace('{M}',kpNyangText(n));
+            if (n === NYANG) (hello.querySelector('.kpb-text') || hello).textContent = T.rwSub;
+          });
+        }
         box.appendChild(ul);
         box.appendChild(el('p', 'kp-irrw__note', T.rwNote));
         box.appendChild(el('p', 'kp-irrw__hint', T.multiNote || ''));
@@ -641,6 +704,17 @@
       back.appendChild(box);
       document.body.appendChild(back);
       rwEl = back;
+      rwFocus = document.activeElement;
+      back.addEventListener('click', function (ev) {
+        if (ev.target === back || ev.target.closest('.kpb-avatar')) closeReward();
+      });
+      document.addEventListener('keydown', rewardKey, true);
+      // Keep this one clock running while the game pauses behind a dialog.
+      function dismiss() { if (rwEl === back) closeReward(); }
+      dismiss.__kpKeepAlive = true;
+      rwTimer = setTimeout(dismiss, already ? 3800 : 7600);
+      try { ok.focus({preventScroll:true}); } catch (_) {}
+      try { document.dispatchEvent(new CustomEvent('kp:install-receipt')); } catch (_) {}
     }
 
     function dropCtas() {
@@ -687,28 +761,29 @@
           if (serverUntil && serverUntil > now) { try { KPAdTrial.set(serverUntil, 'pwa_install'); } catch (e2) {} }
           try { refreshBadges(false); } catch (e3) {}
           dropCtas();
-          showReward(true);
+          // A restored installation is not a new award. Leave the page unobstructed.
+          closeGuide();
+          try { document.dispatchEvent(new CustomEvent('kp:install-receipt')); } catch (_) {}
           return false;
         }
         var until = (serverUntil && serverUntil > now) ? serverUntil : (now + DAY);
         claimedFor = generation;
       reloadBalance(); changed();
-        try { nyangAdd(NYANG); } catch (e5) {}
+        var credit = syncInstallMoney(version);
         try { KPAdTrial.set(until, 'pwa_install'); } catch (e6) {}
         try { if (window.KP && KP.track) KP.track('install_reward_granted', { tickets: TICKETS, nyang: NYANG, adfree_until: until, source: src }); } catch (e7) {}
-        try { if (window.KP && KP.toast) KP.toast(fill(L().okToast)); } catch (e8) {}
         try { refreshBadges(true); } catch (e9) {}
         try { if (window.KP && KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e10) {}
         try { if (window.KP && KP.refreshKeepBar) KP.refreshKeepBar(); } catch (e11) {}
         dropCtas();
-        showReward(false);
+        showReward(false,credit);
         return true;
       }
     var owner = accountToken();
     if (!owner) { granting = false; return false; }
     var version = generation;
     request('member',{action:'install_reward', device:device(),lang:LANG}).then(function (r) {
-      if (!r || owner !== accountToken() || !validSession(version) || r.install_rewarded !== true || (!r.already && !r.granted)) { granting = false; return; }
+      if (!r || owner !== accountToken() || !validSession(version) || r.install_rewarded !== true || (!r.already && r.granted !== true)) { granting = false; return; }
       finish(!!r.already, Date.parse(r.trial_adfree_until || '') || 0);
     });
     return true;
@@ -762,6 +837,10 @@
     '.kp-irguide__t{font-size:14.5px;font-weight:800;line-height:1.45;color:#3B1A06;word-break:keep-all}' +
     '.kp-irguide__alt{display:block;margin:4px 0 8px;font-size:13.5px;font-weight:900;color:#C2410C;text-decoration:underline}' +
     '.kp-irguide__later{display:block;width:100%;margin-top:8px;min-height:40px;border:1.5px solid #E7C9B0;border-radius:10px;background:#fff;color:#7C5A3C;font-weight:900;font-size:13.5px;cursor:pointer}' +
+    '#kp-irreward .kp-irrw{box-sizing:border-box;max-height:88dvh}#kp-irreward .kp-irguide__x{width:44px;height:44px;z-index:1}' +
+    '#kp-irreward .kp-irrw__h{margin-right:40px;min-height:36px}#kp-irreward .kpb-inline{display:flex;align-items:center;flex-direction:row;gap:10px;margin:0}' +
+    '#kp-irreward .kpb-avatar{pointer-events:auto;width:54px;height:54px;flex:none;cursor:pointer}#kp-irreward .kpb-bubble{min-width:0;overflow-wrap:anywhere}' +
+    '#kp-irreward .kpb-text{font-size:15px;line-height:1.4}#kp-irreward .kp-ircta__btn{min-height:44px}' +
     '.kp-irrw__sub{margin:0 0 10px;font-size:13.5px;font-weight:700;line-height:1.5;color:#5B3A22;text-align:left}' +
     '.kp-irrw__l{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}' +
     '.kp-irrw__i{background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px;font-size:15px;font-weight:900;color:#7C2D12}' +
@@ -1158,6 +1237,7 @@
     }
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 12000);
     opt.signal = ctrl.signal;
+    if (path === 'nyang/sync') opt.keepalive = true;
     return fetch(apiRoot + path, opt).then(async function (r) {
       var j = await r.json().catch(function () { return null; });
       if (!validSession(version)) return null;
