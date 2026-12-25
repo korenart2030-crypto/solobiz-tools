@@ -645,3 +645,8 @@ html body #kpb-intro.is-flying .kpb-intro__petwrap{animation:none!important;tran
 @media(prefers-reduced-motion:reduce){html body :is(.kp-returning,.kpb-home-edge){display:none!important}}
 
 html body:has(#kpb-intro,#kpb-toast.is-on,.kp-returning) #kphFloat .kphf-face{opacity:0!important}
+
+/* A checkout can open while the welcome animation is already in flight. */
+html body:has(#cCheckoutModal:not([hidden])) :is(#kpb-intro,#kpb-toast,.kp-returning,.kpb-home-edge,#kphFloat .kphf-cap){
+  display:none!important;
+}

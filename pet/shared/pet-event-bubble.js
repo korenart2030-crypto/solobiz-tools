@@ -259,7 +259,7 @@
   }
   function panelOpen() {
     if (document.querySelector('#kp-irreward,#kp-irguide')) return true;
-    return Array.prototype.some.call(document.querySelectorAll('#mpf-auth-ov,#km-overlay,.kphf-panel,dialog[open]'), function (el) {
+    return Array.prototype.some.call(document.querySelectorAll('#mpf-auth-ov,#km-overlay,.kphf-panel,dialog[open],#cCheckoutModal'), function (el) {
       if (el.closest('[hidden],[aria-hidden="true"]')) return false;
       var r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
