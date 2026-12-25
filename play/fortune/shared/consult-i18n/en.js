@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "en",
  "dateLocale": "en-US",
  "sttLang": "en-US",
- "metaTitle": "AI Life Guide — Astrology, tarot, career & life insights ($2.99 · 7 questions) | KORENART PRESS",
- "metaDesc": "An AI Life Guide built on astrology, tarot and numerology formulas — astrology, tarot, career and life insights in one reading. $2.99 for 7 questions, keep the conversation going for 72 hours after payment, and keep an ad-free A4 print/PDF for life.",
+ "metaTitle": "AI Life Guide — Astrology, tarot, career & life insights ($2.20 · 7 questions) | KORENART PRESS",
+ "metaDesc": "An AI Life Guide built on astrology, tarot and numerology formulas — astrology, tarot, career and life insights in one reading. $2.20 for 7 questions, keep the conversation going for 72 hours after payment, and keep an ad-free A4 print/PDF for life.",
  "brand": "KORENART PRESS",
  "back": "← Back to your free birth chart",
  "badge": "Recommended",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "Price",
-   "$2.99"
+   "$2.20"
   ],
   [
    "Questions",
@@ -36,9 +36,9 @@ window.CONSULT_I18N = {
    "A4 print · PDF kept for life (0% ads · 0% affiliate links)"
   ]
  ],
- "compareLabel": "Compared with a local phone reading",
- "compareValue": "Typical 20-min live phone reading ≈ $60 → $2.99 (approx. 95% less)",
- "compareNote": "Based on local published average prices for reference only (varies by provider, reader and time)",
+ "compareLabel": "One-time payment",
+ "compareValue": "$2.20 for one consultation with 7 questions",
+ "compareNote": "Pay through Pocketsflow. You can ask follow-up questions within 72 hours of payment.",
  "cheapLine": "Overwhelmingly cheaper than a real human reading!",
  "phoneLine": "",
  "strengths": [
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "Consistent depth — no time pressure, no mood swings",
   "A4/PDF record kept for life"
  ],
- "ctaStart": "Start the consultation — $2.99",
+ "ctaStart": "Start the consultation — $2.20",
  "ctaResume": "Continue your consultation",
  "libraryTitle": "📚 My Consultation Library",
  "librarySub": "Signed in by email — revisit your readings (text · charts · audio) on any phone or PC, for life",
@@ -64,13 +64,13 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Saved to your email library",
  "loginDone": "Linked to your email library!",
  "checkoutTitle": "Start your AI Life Guide",
- "checkoutPriceLine": "$2.99 · 7 questions · up to 5 min voice per question · 72 hours",
- "goPay": "Pay & start the consultation",
- "payPending": "The checkout link is being prepared — it will open right here shortly.",
+ "checkoutPriceLine": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours",
+ "goPay": "Pay $2.20 on Pocketsflow",
+ "checkoutFailed": "We couldn’t open checkout. Please try again.",
  "orderLabel": "Already paid? — Order number",
- "orderPh": "Enter the order number from your receipt",
+ "orderPh": "Pocketsflow order number",
  "orderBtn": "Start with this order number",
- "orderHint": "Only a verified, paid order number works. One order = one consultation.",
+ "orderHint": "A confirmed Pocketsflow order starts one consultation with 7 questions. If your session doesn’t open automatically, enter the order number from your receipt.",
  "close": "Close",
  "remainingTpl": "{n} of {max} questions left",
  "expiresTpl": "Conversation open until {date}",
@@ -129,9 +129,9 @@ window.CONSULT_I18N = {
   "general": "Go deeper with the AI Life Guide"
  },
  "promoCta": "Open the AI Life Guide →",
- "promoMore": "$2.99 · 7 questions · up to 5 min voice per question · 72 hours · A4/PDF kept for life (0% ads)",
+ "promoMore": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4/PDF kept for life (0% ads)",
  "hubTitle": "Something on your mind? — AI Life Guide: astrology, tarot, career & life insights",
- "hubDesc": "$2.99 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF kept for life (0% ads)",
+ "hubDesc": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF kept for life (0% ads)",
  "hubCta": "See the AI Life Guide →",
  "trustLine": "This is not a vague hunch or a generic horoscope. Eastern astrology (Four Pillars with daylight-saving correction, five elements, major cycles) × Western analysis (birth chart, sun sign, tarot) are cross-analyzed and systematically organized with a large body of interpretive data.",
  "preTitle": "Before we start — 0 questions used",

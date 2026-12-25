@@ -249,3 +249,25 @@ body.c-page *{box-sizing:border-box;}
 .c-guest[open] .c-guest__sum::after{content:' ▴';}
 .c-guest__hint{margin:0 0 8px;font-size:12px;font-weight:700;color:#5B6675;line-height:1.5;word-break:keep-all;}
 
+
+#cCheckoutModal .c-modal__box {
+  max-height:100%;
+  overscroll-behavior:contain;
+  overflow-y:auto;
+}
+#cGuestDetails .c-order-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+}
+#cGuestDetails .c-order-in,
+#cGuestDetails .c-order-btn {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  box-sizing:border-box;
+  font-size:16px;
+}
+#cGuestDetails .c-order-btn {padding:9px 12px;white-space:normal}
+#cGuestDetails .c-order-hint {font-size:13px;overflow-wrap:anywhere}
+#cOrderErr {scroll-margin-block:10px}
