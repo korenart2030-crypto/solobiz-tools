@@ -121,24 +121,20 @@
   var VOICE_BY_KIND = { do: 'ydo', gae: 'ygae', geol: 'ygeol', yut: 'yyut', mo: 'ymo', back: 'yback' };
   /* 2026-12-22 — 찰진 음성(voice/ko) 키 + 피아 위치 배지(나=아래·상대=위) */
   var CALL_BY_KIND = { do: 'do', gae: 'gae', geol: 'geol', yut: 'yut', mo: 'mo' };
-  function rollThrow(rnd) {
+  // One draw selects both the result and its four faces. Bit 0 is the marked stick.
+  var FACE_MASKS = [2,4,8, 1, 3,5,6,9,10,12, 7,11,13,14, 15,0];
+  function drawThrow(rnd) {
     var r = Math.floor((rnd ? rnd() : Math.random()) * 16);
     var acc = 0;
-    for (var i = 0; i < THROW_PROB.length; i++) { acc += THROW_PROB[i][1]; if (r < acc) return THROW_PROB[i][0]; }
-    return 'do';
+    for (var i = 0; i < THROW_PROB.length; i++) {
+      acc += THROW_PROB[i][1];
+      if (r < acc) return {kind: THROW_PROB[i][0], mask: FACE_MASKS[r]};
+    }
+    return {kind: 'do', mask: 2};
   }
-  function stickPattern(kind) {
-    /* 4개 윷가락(0번 = 빨간 × 표시 가락): f=배(평평), b=등(둥근)
-       · 도 = 표시 없는 가락 1개만 배(3/16)
-       · 빽도 = 표시 가락(0번)만 배(1/16)
-       · 개·걸 = 배가 2개·3개 · 윷 = 모두 배 · 모 = 모두 등 */
-    if (kind === 'back') return ['f', 'b', 'b', 'b'];
-    if (kind === 'do') return ['b', 'f', 'b', 'b'];
-    if (kind === 'gae') return ['f', 'f', 'b', 'b'];
-    if (kind === 'geol') return ['f', 'f', 'f', 'b'];
-    if (kind === 'yut') return ['f', 'f', 'f', 'f'];
-    if (kind === 'mo') return ['b', 'b', 'b', 'b'];
-    return ['b', 'f', 'b', 'b'];
+  function rollThrow(rnd) { return drawThrow(rnd).kind; }
+  function stickPattern(mask) {
+    return [1,2,4,8].map(function (bit) { return mask & bit ? 'f' : 'b'; });
   }
 
   function newGame() {
@@ -294,7 +290,6 @@
         '<path d="M24 17 H96" stroke="#C99A5E" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>' +
         '<ellipse cx="60" cy="17" rx="6.8" ry="5" fill="#120901" opacity=".9"/>' +
         '<ellipse cx="58.5" cy="15.6" rx="2" ry="1.3" fill="#D9AB6C" opacity=".45"/>';
-      if (marked) svg += '<g class="yutstick-mark"><path d="M50 9.5 L70 24.5 M70 9.5 L50 24.5" stroke="#FF3B2E" stroke-width="5" stroke-linecap="round" fill="none"/></g>';
     }
     svg += '</svg>';
     return svg;
@@ -322,8 +317,22 @@
       var pieceLayer = KP.h('div', { class: 'yutpieces' });
       boardWrap.appendChild(boardSvg); boardWrap.appendChild(destLayer); boardWrap.appendChild(pieceLayer);
       var slot = KP.h('div', { class: 'yut__slot', 'data-yut-slot': '1' });
-      var legend = KP.h('div', { class: 'yut__legend' });
-      root.appendChild(status); root.appendChild(throwRow); root.appendChild(resultChip); root.appendChild(boardWrap); root.appendChild(legend); root.appendChild(slot);
+      var bays = {};
+      function waiting(who, label) {
+        var row = KP.h('div', {class:'yut-wait yut-wait--'+who});
+        row.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin:4px auto;max-width:100%;font-weight:800;font-size:15px;line-height:1.25;color:'+(who==='ai'?'#98251b':'#124987');
+        var name = KP.h('span', {text:label.replace(/^[🔴🔵]\s*/u,'')+' · '+LX('startLbl','출발')});
+        var bay = bays[who] = KP.h('span',{class:'yut-wait-bay'});
+        bay.style.cssText='position:relative;display:block;flex:none;width:48px;height:50px';
+        row.appendChild(name); row.appendChild(bay);
+        return row;
+      }
+      var upper = waiting('ai',LX('lblAi','AI 말')), lower = waiting('me',LX('lblMe','내 말'));
+      root.appendChild(status); root.appendChild(throwRow); root.appendChild(resultChip);
+      upper.style.gridArea = '1 / 1';
+      boardWrap.style.setProperty('grid-area','2 / 1 / span 4','important');
+      lower.style.gridArea = '6 / 1';
+      root.appendChild(upper); root.appendChild(boardWrap); root.appendChild(lower); root.appendChild(slot);
 
       /* ---------- 멍석(돗자리) 판 SVG ---------- */
       (function drawBoard() {
@@ -361,10 +370,10 @@
           var big = p === NODES[28];
           var r = big ? 8.5 : 5;
           return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r + 1.6) + '" fill="#5A3A12" opacity=".55"/>' +
-            '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (big ? '#9A2612' : '#7A521E') + '"/>' +
+            '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + (big ? '#603910' : '#7A521E') + '"/>' +
             '<circle cx="' + (p[0] - r * 0.3) + '" cy="' + (p[1] - r * 0.3) + '" r="' + (r * 0.36) + '" fill="#FFF3CE" opacity=".65"/>';
         }).join('') + '</g>';
-        /* The two start stacks share a node but need separate visual positions. */
+        /* Mark the route entry. Waiting stacks stay outside the board. */
         svg += '<g font-weight="800" font-size="12" text-anchor="middle" fill="#fff">' +
           '<rect x="15" y="338" width="118" height="17" rx="8" fill="#4d321b"/>' +
           '<text x="74" y="350">' + LX('startLbl', '출발') + ' · ' + LX('finishLbl', '도착') + '</text></g>';
@@ -372,13 +381,14 @@
         svg += '</svg>';
         boardSvg.innerHTML = svg;
       })();
-      /* 2026-12-24 #72186 — 깨진 태그(여는 내 말 span·닫는 AI 말 span 누락) 교정: 「🔴 AI 말내 말을 눌러 이동」 붙음 0 */
-      legend.innerHTML = '<span class="yut__lbl yut__lbl--me">' + LX('lblMe', '🔵 내 말') + '</span>' + '<span class="yut__lbl yut__lbl--ai">' + LX('lblAi', '🔴 AI 말') + '</span>' + '<span class="yut__lbl">' + L('legendHint') + '</span>' + '<span class="yut__lbl yut__lbl--cham" data-yut-cham-rule="1">' + LX('chamRule', '') + '</span>';
-
       function xyFor(node) { if (node === CHAM) return [56, 290]; return NODES[node] || [180, 180]; }
       function paint() {
         if (!alive) return;
         KP.clear(pieceLayer);
+        ['me','ai'].forEach(function (who) {
+          KP.clear(bays[who]); bays[who].textContent='0';
+          bays[who].style.lineHeight='50px';
+        });
         /* 2026-12-23 — 골드 힌트: 이번 윷 결과로 내 말이 도착할 칸을 골드 발광 점으로 미리 보여 준다 */
         try {
           KP.clear(destLayer);
@@ -407,7 +417,7 @@
             if (seen[p.pos]) return;
             seen[p.pos] = 1;
             var grp = piecesAt(gm[who], p.pos);
-            var xy = p.pos === START ? [who === 'me' ? 22 : 58, 319] : xyFor(p.pos);
+            var xy = p.pos === START ? [180, 180] : xyFor(p.pos);
             var isMine = who === 'me';
             var canMove = isMine && gm.turn === 'me' && gm.phase === 'pick' && gm.cur != null && !(gm.cur < 0 && p.pos === 0);
             var el = document.createElement(canMove ? 'button' : 'span');
@@ -423,7 +433,14 @@
               el.setAttribute('aria-label', p.pos === CHAM ? LX('chamLbl', '참먹이') + ' — ' + LX('chamMsg', '') : Lf('moveAria', { n: p.pos }));
               el.addEventListener('click', function () { humanMove(p.pos); });
             }
-            pieceLayer.appendChild(el);
+            if (p.pos === START) {
+              var bay = bays[who];
+              KP.clear(bay);
+              el.textContent = String(grp.length);
+              el.style.cssText='position:absolute;left:50%;top:50%;width:44px;height:44px;line-height:1;padding:0;margin:0;box-sizing:border-box;font-size:18px';
+              if (canMove) el.setAttribute('aria-label',LX('lblMe','내 말')+' · '+LX('startLbl','출발')+' ('+grp.length+')');
+              bay.appendChild(el);
+            } else pieceLayer.appendChild(el);
           });
         });
         var mMe = gm.me.filter(function (p) { return p.pos === FINISH; }).length;
@@ -438,14 +455,14 @@
         throwBtn.disabled = !(gm.turn === 'me' && gm.phase === 'ready');
       }
       var countBar = KP.h('div', { class: 'yut__chip', id: 'yut-count' });
-      root.insertBefore(countBar, boardWrap);
+      root.insertBefore(countBar, upper);
 
-      function renderSticks(kind, rolling) {
+      function renderSticks(kind, rolling, mask) {
         KP.clear(sticks);
-        var pat = stickPattern(kind || 'do');
+        var pat = stickPattern(mask);
         pat.forEach(function (face, i) {
           var el = document.createElement('span');
-          el.className = 'yutstick yutstick--' + face + (face === 'f' ? ' is-up' : ' is-down') + (rolling ? ' is-rolling' : '') + (i === 0 ? ' is-marked-stick' : '') + (!rolling && kind === 'back' && i === 0 ? ' is-backstick' : '');
+          el.className = 'yutstick yutstick--' + face + (face === 'f' ? ' is-up' : ' is-down') + (rolling ? ' is-rolling' : '') + (i === 0 && face === 'f' ? ' is-marked-stick' : '') + (!rolling && kind === 'back' && i === 0 ? ' is-backstick' : '');
           el.style.setProperty('--d', (i * 36) + 'ms');
           el.innerHTML = stickFaceSvg(face, i === 0);
           sticks.appendChild(el);
@@ -462,21 +479,21 @@
         if (!alive || gm.phase === 'anim' || gm.phase === 'over' || gm.turn !== who) return;
         gm.phase = 'anim';
         throwBtn.disabled = true;
-        var kind = rollThrow(gm.rnd);
+        var toss = drawThrow(gm.rnd), kind = toss.kind;
         resultChip.classList.remove('is-pop');
         resultChip.removeAttribute('data-yut-voice');
         resultChip.setAttribute('data-yut-kind','pending');
         resultChip.textContent = '';
         clearTimeout(landTimer);
         clearTimeout(bonusTimer);
-        renderSticks(kind, true);
+        renderSticks(kind, true, toss.mask);
         if (KP.sfx && KP.sfx.play) { KP.sfx.play('yutThrow'); KP.sfx.play('yut'); }
         landTimer = setTimeout(function () { if (alive && KP.sfx && KP.sfx.play) KP.sfx.play('yutLand'); }, 560);
         setStatus(Lf(who === 'me' ? 'throwingYou' : 'throwingAi', {}));
         paint();
         timer = setTimeout(function () {
           if (!alive) return;
-          renderSticks(kind, false);
+          renderSticks(kind, false, toss.mask);
           gm.cur = THROW_STEPS[kind];
           /* 2026-12-23 fix: 판 위에 내 말이 없으면 백도는 도(1칸 전진)로 처리 */
           if (kind === 'back' && !gm[who].some(function (p) { return p.pos > 0 && p.pos !== FINISH; })) gm.cur = 1;
@@ -673,7 +690,7 @@
       throwBtn.disabled = false;
       resultChip.textContent = L('startMsg');
       setStatus(L('myTurnMsg'));
-      renderSticks('do', false);
+      renderSticks('do', false, 2);
       paint();
       try { KP.track('yutnori_start', { stage: ctx.stage + 1 }); } catch (e) {}
     }

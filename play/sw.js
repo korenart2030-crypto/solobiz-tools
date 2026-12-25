@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v21-20261226s16';
+const CACHE = 'gameok-pwa-v22-20261226y17';
 const CORE = [
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
@@ -101,7 +101,7 @@ const CORE = [
   '/play/shared/pwa.js?v=20261225w7',
   '/play/shared/nyang.js?v=20261225w7',
   '/play/shared/duel.js?v=20261225w7',
-  '/play/shared/yutnori.t5.js?v=20261225w6',
+  '/play/shared/yutnori.t5.js?v=20261226y17',
   '/play/shared/v6util.js?v=20261223u1',
   '/play/shared/yacht.js?v=20261225w7',
   '/play/shared/g2048.js?v=20261223u1',
