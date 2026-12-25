@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v23-20261226p18';
+const CACHE = 'gameok-pwa-v24-20261226b19';
 const CORE = [
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
@@ -178,7 +178,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=20261224w10',
   '/pet/shared/pet-host.js?v=20261224w10',
   '/pet/shared/pet-house-floating.css?v=20261225w7',
-  '/pet/shared/pet-house-floating.js?v=20261226s16'
+  '/pet/shared/pet-house-floating.js?v=20261226b19'
 ];
 
 const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
