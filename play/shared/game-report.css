@@ -27,3 +27,4 @@ body:has(#hub .hunt[open][data-reading]) #kphFloat .kphf-cap,
 body:has(#hub .hunt[open][data-reading]) #kphFloat .kphf-cap *{visibility:hidden!important;pointer-events:none!important}
 body:has(#hub .hunt[open][data-reading]) #kpb-intro{opacity:0!important;pointer-events:none!important}
 body:has(#hub .hunt[open][data-reading]) #kpb-intro *{pointer-events:none!important}
+body:has(#hub .hunt[open][data-reading]) #kphFloat .kphf-cap{display:none!important;opacity:0!important}
