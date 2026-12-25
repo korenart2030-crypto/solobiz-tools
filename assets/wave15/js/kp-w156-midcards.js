@@ -264,7 +264,7 @@
   function paid(){
     if (w.KPDisplay && w.KPDisplay.paid()) return true;
     var api=w.KorenartMember;
-    if(w.__kmReaderUnlocked&&w.__kmReaderAdSupported!==true)return true;
+    if(w.__kmReaderUnlocked&&w.__kmReaderAdSupported===false)return true;
     try{
       if(api&&api.isAdFree&&api.isAdFree())return true;
       var m=api&&api.getState&&api.getState().member;
@@ -272,28 +272,18 @@
       return !!(m&&(m.ad_free===true||(m.ad_free!==false&&Date.parse(m.ad_free_until)>Date.now())));
     }catch(e){return false}
   }
-  var position=0;
-  var rotation=pages.map(function(page,i){
-    if (!i || i === pages.length-1 || i%2 === 0 || slots.has(i) || slots.has(i-1) || slots.has(i+1)) return null;
-    return kinds[position++%kinds.length];
-  });
-  function update(){
-    var i=pages.findIndex(function(p){return p.matches('.active,.cur,.on')});
-    var next=i>=0&&rotation[i]&&!pages[i].classList.contains('mz-off')&&!paid()?i:-1;
-    if(next===idx&&(!current||current.isConnected))return;
-    if(current)current.remove();current=null;idx=next;
-    if(next<0)return;
-    var kind=rotation[next], data=copy[kind];
-    if(!data)return;
-    var card=node('aside','--'+kind),body=node('div','__body'),link=node('a','__cta',data[3]);
-    card.dataset.w156Card=kind;card.dataset.w156AfterIdx=String(next);card.setAttribute('aria-label',data[0]);
-    card.append(node('span','__label',data[0]),body);
-    link.href=data[4];if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored nofollow'}
-    body.append(node('strong','__t',data[1]),node('p','__d',data[2]),link);
-    pages[next].after(card);current=card;
-  }
-  var observer=new MutationObserver(update);
-  pages.forEach(function(p){observer.observe(p,{attributes:true,attributeFilter:['class']})});
-  ['km:member','kp:tickets-changed','km:reader-unlocked'].forEach(function(type){d.addEventListener(type,update)});
-  w.addEventListener('storage',update);w.addEventListener('pageshow',update);update();
+  w.KPReaderFallback=function(slot,i){
+    var fb=slot.querySelector('.mz-adfallback');
+    if(!fb || fb.hidden || paid() || fb.dataset.card || !pages[i])return;
+    var n=Number(pages[i].dataset.n)||i;
+    var data=n%12===8?copy.sub:n%12===0?copy.mission:n===1?copy.consult:n%4===2?copy.affiliate:copy.consult;
+    var link=node('a','__cta',data[3]);
+    link.href=data[4];
+    if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored nofollow'}
+    fb.dataset.card='1';
+    fb.classList.add('kp-w156-card');
+    fb.style.cssText='width:100%!important;margin:0!important;padding:0!important;border:none!important';
+    fb.replaceChildren(node('span','__label',copy.ad+' · '+data[0]),node('strong','__t',data[1]),node('p','__d',data[2]),link);
+  };
+  d.querySelectorAll('[data-mz-mid-slot]:not([hidden])').forEach(function(slot){w.KPReaderFallback(slot,Number(slot.dataset.mzAfterIdx))});
 })(window,document);
