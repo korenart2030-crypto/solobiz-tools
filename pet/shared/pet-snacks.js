@@ -4,91 +4,92 @@
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
   const tk = 'korenart_member_token_v1';
   const copy = {
-    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","로그인 후 1회 결제예요. 월 구독과 별개입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 무료 열람권 1장과 게임머니 3,000만 냥을 함께 받아요. 열람권은 임시 열람용이며 책 소장이나 PDF 다운로드는 포함하지 않아요.","남은 간식 {n}개","간식 1개 주기","보상 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","무료 열람권 1장과 게임머니 3,000만 냥을 받았어요!","게임머니 보유 한도에 걸렸어요. 잔액에 여유가 생기면 두 보상을 함께 받을 수 있어요.","처리 상태를 확인해 주세요.","지금은 구매할 수 없어요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.","구매 확인 메일 받기"],
-    en: ["Pet treats","","Use treats you already own here. Purchases are unavailable in this language.","Give one treat. The gauge fills within 5 minutes and you get one free reading pass and 30 million Nyang in game money together. The pass grants temporary access only. It does not include book ownership or a PDF download.","{n} treats left","Give one treat","Claim both rewards","Your rewards are being prepared.","","Sign in","Check again","Close","You received a free reading pass and 30 million Nyang!","Your game balance is too high. You can still claim both rewards when you have room.","Check the current status before trying again.","","Treat given!","Sign in to use your treats.","Verify your email, then sign in again."],
-    ja: ["ペットのおやつ","","お持ちのおやつを使えます。この言語では購入できません。","おやつを1個あげると5分以内にゲージが満タンになり、無料閲覧券1枚とゲームマネー3,000万ニャンを一緒に受け取れます。閲覧券は一時的な閲覧用です。書籍の所有権やPDFのダウンロードは含まれません。","おやつは残り{n}個","おやつを1個あげる","両方の特典を受け取る","特典を準備中です。","","ログイン","再確認","閉じる","無料閲覧券1枚と3,000万ニャンを受け取りました！","ゲームマネーの所持上限に達します。残高に余裕ができたら両方の特典を受け取れます。","処理状況をもう一度確認してください。","","おやつをあげました！","ログインしてお持ちのおやつを使えます。","メールアドレスの認証後、もう一度ログインしてください。"],
-    zh: ["寵物點心","","可使用已有的點心。此語言版本暫不提供購買。","餵 1 份點心後，進度條會在 5 分鐘內填滿，屆時可同時獲得免費閱讀券 1 張和遊戲幣 3,000 萬兩。閱讀券僅供限時閱讀，不含永久收藏或下載 PDF。","剩餘 {n} 份點心","餵 1 份點心","領取兩項獎勵","正在準備獎勵。","","登入","重新確認","關閉","已收到免費閱讀券 1 張和遊戲幣 3,000 萬兩！","遊戲幣將超過上限。餘額有足夠空間後，仍可一起領取兩項獎勵。","請重新確認處理狀態。","","已餵食點心！","登入後即可使用已有的點心。","請先驗證電子郵件，再重新登入。"],
-    de: ["Leckerlis","","Vorhandene Leckerlis kannst du hier verwenden. Ein Kauf ist in dieser Sprachversion nicht möglich.","Gib ein Leckerli. Der Balken füllt sich innerhalb von 5 Minuten. Du erhältst einen kostenlosen Lesepass und 30 Millionen Nyang Spielgeld zusammen. Der Pass gilt nur vorübergehend und umfasst weder ein eigenes Buch noch einen PDF-Download.","Verbleibende Leckerlis: {n}","Ein Leckerli geben","Beides abholen","Die Belohnungen werden vorbereitet.","","Anmelden","Erneut prüfen","Schließen","Ein kostenloser Lesepass und 30 Millionen Nyang wurden gutgeschrieben!","Das Guthaben würde das Limit überschreiten. Sobald wieder Platz ist, kannst du beides abholen.","Bitte prüfe den aktuellen Stand.","","Leckerli gegeben!","Melde dich an, um deine Leckerlis zu verwenden.","Bestätige deine E-Mail-Adresse und melde dich erneut an."],
-    fr: ["Friandises","","Utilisez vos friandises déjà achetées. L’achat est indisponible dans cette langue.","Donnez une friandise. La jauge se remplit en 5 minutes maximum et vous recevez un pass de lecture gratuit et 30 millions de nyangs de monnaie de jeu. Le pass donne un accès temporaire, sans acquisition du livre ni téléchargement PDF.","Friandises restantes : {n}","Donner une friandise","Récupérer les deux récompenses","Préparation des récompenses en cours.","","Se connecter","Vérifier à nouveau","Fermer","Vous avez reçu un pass de lecture gratuit et 30 millions de nyangs !","Le plafond de monnaie de jeu serait dépassé. Vos deux récompenses restent disponibles dès que votre solde le permet.","Vérifiez le résultat de votre demande.","","Friandise donnée !","Connectez-vous pour utiliser vos friandises.","Confirmez votre adresse e-mail puis reconnectez-vous."],
-    es: ["Premios para mascotas","","Puedes usar las golosinas que ya tienes. La compra no está disponible en este idioma.","Da una golosina. La barra se llena en un máximo de 5 minutos y recibes un pase de lectura gratis y 30 millones de nyang en moneda del juego. El pase permite leer temporalmente, sin adquirir el libro ni descargar el PDF.","Golosinas disponibles: {n}","Dar una golosina","Recibir ambas recompensas","Estamos preparando tus recompensas.","","Iniciar sesión","Volver a comprobar","Cerrar","¡Has recibido un pase de lectura gratis y 30 millones de nyang!","Superarías el límite de saldo del juego. Podrás recibir ambas recompensas cuando tengas espacio.","Comprueba el estado de la operación.","","¡Le has dado una golosina!","Inicia sesión para usar tus golosinas.","Verifica tu correo electrónico y vuelve a iniciar sesión."]
+    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","구독과 별도인 1회 결제입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 무료 열람권 1장과 게임머니 3,000만 냥을 함께 받아요. 열람권은 임시 열람용이며 책 소장이나 PDF 다운로드는 포함하지 않아요.","남은 간식 {n}개","간식 1개 주기","보상 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","무료 열람권 1장과 게임머니 3,000만 냥을 받았어요!","게임머니 보유 한도에 걸렸어요. 잔액에 여유가 생기면 두 보상을 함께 받을 수 있어요.","처리 상태를 확인해 주세요.","처리 상태를 확인해 주세요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.",""],
+    en: ["Pet treats","","One-time purchase, separate from your subscription.","Give one treat. The gauge fills within 5 minutes and you get one free reading pass and 30 million Nyang in game money together. The pass grants temporary access only. It does not include book ownership or a PDF download.","{n} treats left","Give one treat","Claim both rewards","Your rewards are being prepared.","","Sign in","Check again","Close","You received a free reading pass and 30 million Nyang!","Your game balance is too high. You can still claim both rewards when you have room.","Check the current status before trying again.","Check the current status before trying again.","Treat given!","Sign in to use your treats.",""],
+    ja: ["ペットのおやつ","","定期購読とは別の一回払いです。","おやつを1個あげると5分以内にゲージが満タンになり、無料閲覧券1枚とゲームマネー3,000万ニャンを一緒に受け取れます。閲覧券は一時的な閲覧用です。書籍の所有権やPDFのダウンロードは含まれません。","おやつは残り{n}個","おやつを1個あげる","両方の特典を受け取る","特典を準備中です。","","ログイン","再確認","閉じる","無料閲覧券1枚と3,000万ニャンを受け取りました！","ゲームマネーの所持上限に達します。残高に余裕ができたら両方の特典を受け取れます。","処理状況をもう一度確認してください。","処理状況をもう一度確認してください。","おやつをあげました！","ログインしてお持ちのおやつを使えます。",""],
+    zh: ["寵物點心","","單次付款，訂閱費另計。","餵 1 份點心後，進度條會在 5 分鐘內填滿，屆時可同時獲得免費閱讀券 1 張和遊戲幣 3,000 萬兩。閱讀券僅供限時閱讀，不含永久收藏或下載 PDF。","剩餘 {n} 份點心","餵 1 份點心","領取兩項獎勵","正在準備獎勵。","","登入","重新確認","關閉","已收到免費閱讀券 1 張和遊戲幣 3,000 萬兩！","遊戲幣將超過上限。餘額有足夠空間後，仍可一起領取兩項獎勵。","請重新確認處理狀態。","請重新確認處理狀態。","已餵食點心！","登入後即可使用已有的點心。",""],
+    de: ["Leckerlis","","Einmalzahlung, unabhängig vom Abo.","Gib ein Leckerli. Der Balken füllt sich innerhalb von 5 Minuten. Du erhältst einen kostenlosen Lesepass und 30 Millionen Nyang Spielgeld zusammen. Der Pass gilt nur vorübergehend und umfasst weder ein eigenes Buch noch einen PDF-Download.","Verbleibende Leckerlis: {n}","Ein Leckerli geben","Beides abholen","Die Belohnungen werden vorbereitet.","","Anmelden","Erneut prüfen","Schließen","Ein kostenloser Lesepass und 30 Millionen Nyang wurden gutgeschrieben!","Das Guthaben würde das Limit überschreiten. Sobald wieder Platz ist, kannst du beides abholen.","Bitte prüfe den aktuellen Stand.","Bitte prüfe den aktuellen Stand.","Leckerli gegeben!","Melde dich an, um deine Leckerlis zu verwenden.",""],
+    fr: ["Friandises","","Achat unique, en plus de l’abonnement.","Donnez une friandise. La jauge se remplit en 5 minutes maximum et vous recevez un pass de lecture gratuit et 30 millions de nyangs de monnaie de jeu. Le pass donne un accès temporaire, sans acquisition du livre ni téléchargement PDF.","Friandises restantes : {n}","Donner une friandise","Récupérer les deux récompenses","Préparation des récompenses en cours.","","Se connecter","Vérifier à nouveau","Fermer","Vous avez reçu un pass de lecture gratuit et 30 millions de nyangs !","Le plafond de monnaie de jeu serait dépassé. Vos deux récompenses restent disponibles dès que votre solde le permet.","Vérifiez le résultat de votre demande.","Vérifiez le résultat de votre demande.","Friandise donnée !","Connectez-vous pour utiliser vos friandises.",""],
+    es: ["Premios para mascotas","","Pago único aparte de la suscripción.","Da una golosina. La barra se llena en un máximo de 5 minutos y recibes un pase de lectura gratis y 30 millones de nyang en moneda del juego. El pase permite leer temporalmente, sin adquirir el libro ni descargar el PDF.","Golosinas disponibles: {n}","Dar una golosina","Recibir ambas recompensas","Estamos preparando tus recompensas.","","Iniciar sesión","Volver a comprobar","Cerrar","¡Has recibido un pase de lectura gratis y 30 millones de nyang!","Superarías el límite de saldo del juego. Podrás recibir ambas recompensas cuando tengas espacio.","Comprueba el estado de la operación.","Comprueba el estado de la operación.","¡Le has dado una golosina!","Inicia sesión para usar tus golosinas.",""],
   };
   const locale = (d.documentElement.lang || '').toLowerCase().split('-')[0];
   const lang = Object.prototype.hasOwnProperty.call(copy,locale) ? locale : 'ko';
   const domestic = locale === 'ko' || locale === 'kr';
   const t = copy[lang];
+  const ui={"ko":["₩2,900","선택됨","선택하기","구매하기","구독하고 2배 받기","결제 이메일은 로그인 주소와 같아야 합니다. 결제 시점의 구독 여부가 적용됩니다.","이메일 로그인 후 구매할 수 있어요.","구독과 별도인 1회 결제입니다.","구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요."],"en":["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."],"ja":["¥360","選択中","選択する","購入する","定期購読でおやつが2倍","ログインと同じメールアドレスでお支払いください。決済時の購読状況で個数が決まります。","購入にはログインが必要です。","定期購読とは別の一回払いです。","お支払い前に返金条件をご確認ください。"],"zh":["NT$80","已選取","選擇","購買","訂閱享雙倍點心","請使用登入時的電子信箱付款。數量依付款時的訂閱狀態決定。","請先登入再購買。","單次付款，訂閱費另計。","付款前請先確認退款條件。"],"de":["2,10 €","Ausgewählt","Auswählen","Kaufen","Mit Abo doppelt so viele Leckerlis","Bezahle mit deiner Anmeldeadresse. Dein Abo zum Zahlungszeitpunkt bestimmt die Menge.","Melde dich zum Kauf an.","Einmalzahlung, unabhängig vom Abo.","Prüfe vor dem Kauf die Erstattungsbedingungen."],"fr":["2,10 €","Sélectionné","Choisir","Acheter","S’abonner pour doubler les friandises","Utilisez votre adresse de connexion. La quantité dépend de votre abonnement au moment du paiement.","Connectez-vous pour acheter.","Achat unique, en plus de l’abonnement.","Vérifiez les conditions de remboursement avant de payer."],"es":["2,10 €","Seleccionado","Elegir","Comprar","Suscríbete para recibir el doble","Paga con el correo de tu cuenta. La cantidad depende de tu suscripción al pagar.","Inicia sesión para comprar.","Pago único aparte de la suscripción.","Consulta las condiciones de reembolso antes de pagar."]}[lang], destination={"en":"https://buy.polar.sh/polar_cl_iB2kgCYVO4QtqQWQaeJFzXq6hXXInKm5sIiqs2BCPA5?locale=en","ja":"https://buy.polar.sh/polar_cl_mTBOmsZYqIXbMpWzylmP4OQQ4rORgHaHcEmoJ1CEN8C?locale=ja","zh":"https://buy.polar.sh/polar_cl_UAmM7qZKCR7p6sNS996thDu8iNQMpuF6kktDT3L0Fds?locale=zh-TW","de":"https://buy.polar.sh/polar_cl_w31zrYuQM4KeRcEZb5ZAS6rr1xH0Xj7Li2lO10gWLf8?locale=de","fr":"https://buy.polar.sh/polar_cl_5546FbwNrEj3B4g5w9wO1QnuBPVBNZYGDBCmF1AZvHm?locale=fr","es":"https://buy.polar.sh/polar_cl_IPVSr1CXsJdNAjvnW1bKawvYLyLoxwt2ByRCT0JcDNj?locale=es","ko":"https://www.groble.im/products/Ws6YvT"}[lang];
   let state = null, owner = '', generation = 0, active = false, busy = false;
   let dialog, body, opener, note = '', panel, loaded = false;
   let choice=10, resume=false, restoreTimer=0;
   let resumeUntil=0, waitingForPin=false;
   const backKey='kp_snack_return_v1';
   const help = {
-    ko:['로그인되어 있어요. 첫 구매는 아래 버튼을 누르고 받은 메일에서 링크를 열면 돼요.','구매 확인 메일 받기','메일함에서 로그인 링크를 열고 이 창으로 돌아오세요. 스팸함도 확인해 주세요.','로그인 세션이 만료됐어요. 다시 로그인해 주세요.','회원 정보를 확인하지 못했어요. 잠시 후 다시 확인해 주세요.','인증 메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요.','이미 요청했어요. 먼저 받은 메일과 스팸함을 확인해 주세요.','인증 메일 요청 중…','다른 브라우저에서 인증했다면 다시 로그인'],
-    en:['You’re signed in. Confirm your email once to use treats.','Send verification email','Open the link in your email, then return here.','Your session expired. Please sign in again.','We couldn’t check your account. Please try again shortly.','We couldn’t send the email. Try again later.','Check your inbox and spam folder for the earlier email.','Sending email…','Verified in another browser? Sign in again'],
-    ja:['ログイン済みです。おやつを使うには、一度メールアドレスを確認してください。','確認メールを送る','メールのリンクを開いて認証し、この画面に戻ってください。','ログインの有効期限が切れました。もう一度ログインしてください。','会員情報を確認できませんでした。しばらくしてからお試しください。','メールを送信できませんでした。しばらくしてからお試しください。','先ほどのメールを受信トレイや迷惑メールフォルダでご確認ください。','送信中…','別のブラウザで認証した場合は再ログイン'],
-    zh:['您已登入。首次使用點心前，請先驗證電子郵件地址。','寄送驗證信','請開啟信中的連結完成驗證，然後回到這個畫面。','登入已逾時，請重新登入。','無法確認會員資料，請稍後再試。','無法寄出驗證信，請稍後再試。','請在收件匣或垃圾郵件匣中查看先前的驗證信。','正在寄送…','若用其他瀏覽器驗證，請重新登入'],
-    de:['Du bist angemeldet. Bitte bestätige einmal deine E-Mail-Adresse, um Leckerlis zu verwenden.','Bestätigungslink anfordern','Öffne den Link in der E-Mail und kehre dann hierher zurück.','Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.','Dein Konto konnte nicht geprüft werden. Bitte versuche es später erneut.','Die E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.','Bitte sieh im Posteingang und im Spamordner nach der letzten E-Mail.','E-Mail wird gesendet…','In einem anderen Browser bestätigt? Erneut anmelden'],
-    fr:['Vous êtes connecté. Confirmez votre adresse e-mail une fois pour utiliser les friandises.','Recevoir le lien de confirmation','Ouvrez le lien dans votre e-mail, puis revenez ici.','Votre session a expiré. Reconnectez-vous.','Impossible de vérifier votre compte. Réessayez dans un instant.','Envoi impossible. Réessayez plus tard.','Vérifiez votre boîte de réception et vos courriers indésirables.','Envoi en cours…','Confirmation dans un autre navigateur ? Se reconnecter'],
-    es:['Ya has iniciado sesión. Confirma tu correo una vez para usar las golosinas.','Recibir correo de verificación','Abre el enlace del correo y vuelve aquí.','Tu sesión ha caducado. Vuelve a iniciar sesión.','No se pudo comprobar tu cuenta. Inténtalo de nuevo en unos instantes.','No se pudo enviar el correo. Inténtalo más tarde.','Busca el correo anterior en la bandeja de entrada y en el correo no deseado.','Enviando…','¿Lo has verificado en otro navegador? Vuelve a iniciar sesión']
+    ko:["","","","로그인 세션이 만료됐어요. 다시 로그인해 주세요.","회원 정보를 확인하지 못했어요. 잠시 후 다시 확인해 주세요."],
+    en:["","","","Your session expired. Please sign in again.","We couldn’t check your account. Please try again shortly."],
+    ja:["","","","ログインの有効期限が切れました。もう一度ログインしてください。","会員情報を確認できませんでした。しばらくしてからお試しください。"],
+    zh:["","","","登入已逾時，請重新登入。","無法確認會員資料，請稍後再試。"],
+    de:["","","","Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.","Dein Konto konnte nicht geprüft werden. Bitte versuche es später erneut."],
+    fr:["","","","Votre session a expiré. Reconnectez-vous.","Impossible de vérifier votre compte. Réessayez dans un instant."],
+    es:["","","","Tu sesión ha caducado. Vuelve a iniciar sesión.","No se pudo comprobar tu cuenta. Inténtalo de nuevo en unos instantes."],
   }[lang];
-  let access='', mail='', sending=false, mailEpoch=0, sentUntil=0;
-  async function retryConfirmed(){
-    const original=token(), deviceKey='korenart_pin6_device_v1';
-    if(!original||owner!==original||busy||sending)return;
-    const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),9000);
-    const epoch=++mailEpoch;
-    sending=true;render();
-    try{
-      const device=w.localStorage.getItem(deviceKey);
-      if(!device)return;
-      const post=async fields=>{
-        const r=await fetch(new URL('/api/member',api).href,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal,
-          headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...fields,lang})});
-        const j=await r.json();
-        if(!r.ok||!j.ok)throw Error();
-        return j.data;
-      };
-      const me=await post({action:'me',token:original});
-      if(!me?.member?.email || token()!==original || !dialog?.open)return;
-      const next=await post({action:'device_login',device_token:device});
-      if(token()!==original || !dialog?.open || epoch!==mailEpoch || device!==w.localStorage.getItem(deviceKey) ||
-        !next?.token || next.member?.email!==me.member.email || next.member?.member_id!==me.member.member_id)return;
-      if(w.KorenartMember?.setSession)w.KorenartMember.setSession(next.token,next.member);
-      else {
-        w.localStorage.setItem(tk,next.token);
-        w.localStorage.setItem('korenart_member_v1',JSON.stringify(next.member));
-        d.dispatchEvent(new CustomEvent('km:member'));
-      }
-    }catch(_){}finally{
-      clearTimeout(stop);
-      if(epoch===mailEpoch){sending=false;refresh();}
-    }
-  }
-  async function verifyAddress(){
-    const session=token();
-    if(!session || session!==owner || sending || busy || access!=='verify' || Date.now()<sentUntil)return;
-    const epoch=++mailEpoch;
-    const valid=()=>epoch===mailEpoch && token()===session && owner===session && access==='verify';
-    const ctrl=new AbortController(), stop=setTimeout(()=>ctrl.abort(),12000);
-    async function memberCall(fields){
-      const r=await fetch(new URL('/api/member',api).href,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,lang})});
-      const j=await r.json();
-      if(!r.ok || j.ok!==true)throw Error();
-      return j.data||j;
-    }
-    sending=true;mail=help[7];render();
-    try{
-      const me=await memberCall({action:'me',token:session});
-      if(!valid())return;
-      if(!me.member?.email)throw Error();
-      const result=await memberCall({action:'request_magic_link',email:me.member.email});
-      if(!valid())return;
-      if(!result.throttled && !result.email_sent)throw Error();
-      sentUntil=Date.now()+60000;
-      mail=result.throttled?help[6]:help[2];
-      setTimeout(()=>{if(valid()&&dialog?.open)render();},60100);
-    }catch(_){if(valid())mail=help[5];}
-    finally{clearTimeout(stop);if(epoch===mailEpoch){sending=false;render();}}
-  }
+  let access='';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function remember(flag) {
     if(!flag)waitingForPin=false;
     resume=flag;resumeUntil=flag?Date.now()+600000:0;
@@ -157,7 +158,7 @@
     render();dialog.scrollTop=0;
   }
   function start(pack,sender) {
-    if(!domestic)return;
+
     closePanel(sender);
     choice=pack===20?20:10;
     if(!token()){login(choice);return;}
@@ -182,7 +183,7 @@
   function checkout(s) {
     try {
       const u = new URL(s);
-      return u.href==='https://www.groble.im/products/Ws6YvT' ? u.href : '';
+      return u.href===destination ? u.href : '';
     } catch (_) { return ''; }
   }
   function node(tag, text, name) {
@@ -272,7 +273,7 @@
     notice.setAttribute('aria-live', 'polite');
     body = node('div');
     const cart=node('section','','kp-checkout');
-    dialog.append(header, summary, cart, meter, notice, body, node('p', domestic?'열람권은 임시 열람용이에요. 소장과 PDF 다운로드는 포함되지 않아요.':t[3]));
+    dialog.append(header, summary, cart, meter, notice, body, node('p', t[3]));
     dialog.addEventListener('close', () => {
       clearTimeout(timer);
       if (opener && opener.isConnected && !dialog.open) opener.focus({preventScroll:true});
@@ -306,14 +307,14 @@
       body.replaceChildren();
       dialog.querySelector('.kp-snacks-summary').replaceChildren();
       meter.hidden=true;notice.hidden=false;
-      notice.textContent=access==='verify'?(mail||help[0]):access==='expired'?help[3]:help[4];
-      if(access==='verify'){
-        const send=button(help[1],'verify','primary');
-        send.disabled=sending||busy||Date.now()<sentUntil;
-        body.append(send);
+      notice.textContent=access==='expired'?help[3]:help[4];
+      if(access==='expired')body.append(button(t[9],'login','primary'));body.append(button(t[10],'refresh'));
 
-      }else if(access==='expired')body.append(button(t[9],'login','primary'));
-      const retry=button(access==='verify'&&sentUntil&&domestic?'메일 링크를 열었어요 · 구매 계속하기':t[10],'refresh');retry.disabled=busy||sending;body.append(retry);
+
+
+
+
+
       return;
     }
     if(!active){
@@ -331,7 +332,7 @@
       if(plan)choice=20;
       const existing=price.querySelector('.kps-offer');
       if (!existing || existing.dataset.plan!==(plan?'vip':'standard') || existing.dataset.choice!==String(choice)) {
-        const card=w.KPSnackCard(lang,{vip:plan,available:domestic,selected:choice,onChoose:function(n){
+        const card=w.KPSnackCard(lang,{vip:plan,available:true,selected:choice,onChoose:function(n){
           choice=plan?20:n;
           render();
           const selected=price.querySelector('[data-pack="'+choice+'"] button');
@@ -341,21 +342,21 @@
         price.replaceChildren(card);
       }
     }
-    if(domestic){
+    {
       const units=member&&state.pack_units;
       const url=member && [10,20].includes(units) && checkout(state.checkout);
       const upgrade=!!url && !retryOnly && choice===20 && units===10;
-      const guide='먼저 구독에 가입해 주세요. 간식은 구독료와 별도로 결제해요.';
-      if(!upgrade)cart.append(node('p','간식 1개당 5분 이내에 열람권 1장과 3,000만 냥을 받아요. 구독료와 별도인 1회 결제예요.'));
-      if(!member||upgrade)cart.append(node('strong',member?guide:'간식 구매는 이메일 로그인 후 가능해요.'));
-      else if(units===20)cart.append(node('strong','구독 혜택 적용 중 · 20개'));
+      if(upgrade)cart.append(node('strong',ui[4]));else if(!member)cart.append(node('strong',ui[6]));
+
+
+
       if(!member){
-        cart.append(button('이메일 로그인하고 구매하기','login','primary'));
+        cart.append(button(t[9],'login','primary'));
       } else if(upgrade) {
-        const b=button('먼저 구독하고 2배 받기','checkout','primary');
+        const b=button(ui[4],'checkout','primary');
         b.disabled=busy||retryOnly;cart.append(b);
       } else if(url&&!busy&&!retryOnly){
-        const link=node('a',(units===20?'구독 회원 · 간식 20개':'일반 회원 · 간식 10개')+' 구매하기 · 2,900원');
+        const link=node('a',ui[3]+' · '+price.querySelector('[data-pack=\"'+units+'\"] .kps-amount')?.textContent+' · '+ui[0]);
         link.dataset.snackAction='checkout';link.href=url;link.target='_blank';
         link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';
         link.addEventListener('click',e=>{
@@ -365,12 +366,12 @@
         });
         cart.append(link);
       } else {
-        const b=button(busy?'회원 혜택 확인 중…':'구매 가능 여부 다시 확인','refresh');
+        const b=button(t[10],'refresh');
         b.disabled=busy;cart.append(b);
       }
       if(member&&!upgrade){
-        cart.append(node('p','로그인한 이메일과 같은 주소로 결제해 주세요. 결제 시 구독 상태로 수량이 정해져요.'));
-        cart.append(node('p','구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요.'));
+        cart.append(node('p',ui[5]));
+        cart.append(node('p',ui[8]));
       }
     }
     meter.hidden = !waiting;
@@ -385,7 +386,7 @@
     notice.hidden = !message;
     body.replaceChildren();
     if (!member) {
-      if(!domestic)body.append(button(t[9], 'login', 'primary'));
+
     } else {
       body.append(node('strong', t[4].replace('{n}', String(state.remaining))));
       if (!waiting) {
@@ -469,7 +470,7 @@
       active = false;
       const hadDialog=!!dialog?.open;
       owner=now;
-      loaded=false;access='';mail='';sentUntil=0;sending=false;mailEpoch++;
+      loaded=false;access='';
       if(hadDialog){dialog.close();if(now)remember(true);}
       if(!now&&hadDialog)remember(false);
       attempted.clear();
@@ -495,7 +496,7 @@
     if (payload) { note = ''; render(); }
     let receipt = false;
     try {
-      const response = await fetch(api, opts);
+      const response = await fetch(api+'?lang='+lang, opts);
       const result = await response.json();
       if (version !== generation || now !== token()) return;
       const error = result && result.error && (result.error.code || result.error);
@@ -505,7 +506,7 @@
       }
       if ((response.status===401||response.status===403)&&now){
         state=null;active=true;note='';retryOnly=false;
-        access=error==='verify_email'?'verify':response.status===401?'expired':'retry';
+        access=response.status===401?'expired':'retry';
         return;
       }
       access='';
@@ -524,7 +525,7 @@
       if(now&&(!amount(s.remaining)||typeof s.pending!=='boolean'||typeof s.ready!=='boolean')){
         state=null;active=true;access='retry';retryOnly=true;return;
       }
-      mail='';sentUntil=0;
+
       const settled = state && state.pending && !s.pending && !s.granted;
       state = s;
       w.dispatchEvent(new CustomEvent('kplife:snack',{detail:{pending:!!s.pending,granted:!!s.granted}}));
@@ -562,8 +563,8 @@
   function refresh() { return run(null); }
   function act(action, sender) {
     if (action === 'close') { dialog.close(); return; }
-    if (action === 'verify') {verifyAddress();return;}
-    if (action === 'refresh') {if(access==='verify'&&sentUntil)retryConfirmed();else refresh();return;}
+
+    if(action==='refresh'){refresh();return;}
     if (!active || token() !== owner) { refresh(); return; }
     if (action==='checkout' && !busy && !retryOnly && signed() && checkout(state.checkout) && choice===20 && state.pack_units===10) {subscribe();return;}
     if (action === 'open') {
@@ -650,7 +651,7 @@
     w.addEventListener('storage',e => { if (!e.key || e.key === tk) change(); });
     d.addEventListener('visibilitychange',() => { if (d.hidden) clearTimeout(timer); else change(); });
     w.addEventListener('pageshow',e => { if (e.persisted) change(); });
-    w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending && !sending) refresh(); });
+    w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
     w.addEventListener('online',change);
   }
   w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0});
