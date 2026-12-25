@@ -4,7 +4,7 @@
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
   const tk = 'korenart_member_token_v1';
   const copy = {
-    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","로그인 후 1회 결제예요. 월 구독과 별개입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 무료 열람권 1장과 게임머니 3,000만 냥을 함께 받아요. 열람권은 임시 열람용이며 책 소장이나 PDF 다운로드는 포함하지 않아요.","남은 간식 {n}개","간식 1개 주기","보상 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","무료 열람권 1장과 게임머니 3,000만 냥을 받았어요!","게임머니 보유 한도에 걸렸어요. 잔액에 여유가 생기면 두 보상을 함께 받을 수 있어요.","처리 상태를 확인해 주세요.","지금은 구매할 수 없어요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.","이메일 인증을 마친 뒤 다시 로그인해 주세요."],
+    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","로그인 후 1회 결제예요. 월 구독과 별개입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 무료 열람권 1장과 게임머니 3,000만 냥을 함께 받아요. 열람권은 임시 열람용이며 책 소장이나 PDF 다운로드는 포함하지 않아요.","남은 간식 {n}개","간식 1개 주기","보상 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","무료 열람권 1장과 게임머니 3,000만 냥을 받았어요!","게임머니 보유 한도에 걸렸어요. 잔액에 여유가 생기면 두 보상을 함께 받을 수 있어요.","처리 상태를 확인해 주세요.","지금은 구매할 수 없어요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.","구매 확인 메일 받기"],
     en: ["Pet treats","","Use treats you already own here. Purchases are unavailable in this language.","Give one treat. The gauge fills within 5 minutes and you get one free reading pass and 30 million Nyang in game money together. The pass grants temporary access only. It does not include book ownership or a PDF download.","{n} treats left","Give one treat","Claim both rewards","Your rewards are being prepared.","","Sign in","Check again","Close","You received a free reading pass and 30 million Nyang!","Your game balance is too high. You can still claim both rewards when you have room.","Check the current status before trying again.","","Treat given!","Sign in to use your treats.","Verify your email, then sign in again."],
     ja: ["ペットのおやつ","","お持ちのおやつを使えます。この言語では購入できません。","おやつを1個あげると5分以内にゲージが満タンになり、無料閲覧券1枚とゲームマネー3,000万ニャンを一緒に受け取れます。閲覧券は一時的な閲覧用です。書籍の所有権やPDFのダウンロードは含まれません。","おやつは残り{n}個","おやつを1個あげる","両方の特典を受け取る","特典を準備中です。","","ログイン","再確認","閉じる","無料閲覧券1枚と3,000万ニャンを受け取りました！","ゲームマネーの所持上限に達します。残高に余裕ができたら両方の特典を受け取れます。","処理状況をもう一度確認してください。","","おやつをあげました！","ログインしてお持ちのおやつを使えます。","メールアドレスの認証後、もう一度ログインしてください。"],
     zh: ["寵物點心","","可使用已有的點心。此語言版本暫不提供購買。","餵 1 份點心後，進度條會在 5 分鐘內填滿，屆時可同時獲得免費閱讀券 1 張和遊戲幣 3,000 萬兩。閱讀券僅供限時閱讀，不含永久收藏或下載 PDF。","剩餘 {n} 份點心","餵 1 份點心","領取兩項獎勵","正在準備獎勵。","","登入","重新確認","關閉","已收到免費閱讀券 1 張和遊戲幣 3,000 萬兩！","遊戲幣將超過上限。餘額有足夠空間後，仍可一起領取兩項獎勵。","請重新確認處理狀態。","","已餵食點心！","登入後即可使用已有的點心。","請先驗證電子郵件，再重新登入。"],
@@ -19,9 +19,79 @@
   let state = null, owner = '', generation = 0, active = false, busy = false;
   let dialog, body, opener, note = '', panel, loaded = false;
   let choice=10, resume=false, restoreTimer=0;
+  let resumeUntil=0, waitingForPin=false;
   const backKey='kp_snack_return_v1';
+  const help = {
+    ko:['로그인되어 있어요. 첫 구매는 아래 버튼을 누르고 받은 메일에서 링크를 열면 돼요.','구매 확인 메일 받기','메일함에서 로그인 링크를 열고 이 창으로 돌아오세요. 스팸함도 확인해 주세요.','로그인 세션이 만료됐어요. 다시 로그인해 주세요.','회원 정보를 확인하지 못했어요. 잠시 후 다시 확인해 주세요.','인증 메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요.','이미 요청했어요. 먼저 받은 메일과 스팸함을 확인해 주세요.','인증 메일 요청 중…','다른 브라우저에서 인증했다면 다시 로그인'],
+    en:['You’re signed in. Confirm your email once to use treats.','Send verification email','Open the link in your email, then return here.','Your session expired. Please sign in again.','We couldn’t check your account. Please try again shortly.','We couldn’t send the email. Try again later.','Check your inbox and spam folder for the earlier email.','Sending email…','Verified in another browser? Sign in again'],
+    ja:['ログイン済みです。おやつを使うには、一度メールアドレスを確認してください。','確認メールを送る','メールのリンクを開いて認証し、この画面に戻ってください。','ログインの有効期限が切れました。もう一度ログインしてください。','会員情報を確認できませんでした。しばらくしてからお試しください。','メールを送信できませんでした。しばらくしてからお試しください。','先ほどのメールを受信トレイや迷惑メールフォルダでご確認ください。','送信中…','別のブラウザで認証した場合は再ログイン'],
+    zh:['您已登入。首次使用點心前，請先驗證電子郵件地址。','寄送驗證信','請開啟信中的連結完成驗證，然後回到這個畫面。','登入已逾時，請重新登入。','無法確認會員資料，請稍後再試。','無法寄出驗證信，請稍後再試。','請在收件匣或垃圾郵件匣中查看先前的驗證信。','正在寄送…','若用其他瀏覽器驗證，請重新登入'],
+    de:['Du bist angemeldet. Bitte bestätige einmal deine E-Mail-Adresse, um Leckerlis zu verwenden.','Bestätigungslink anfordern','Öffne den Link in der E-Mail und kehre dann hierher zurück.','Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.','Dein Konto konnte nicht geprüft werden. Bitte versuche es später erneut.','Die E-Mail konnte nicht gesendet werden. Bitte versuche es später erneut.','Bitte sieh im Posteingang und im Spamordner nach der letzten E-Mail.','E-Mail wird gesendet…','In einem anderen Browser bestätigt? Erneut anmelden'],
+    fr:['Vous êtes connecté. Confirmez votre adresse e-mail une fois pour utiliser les friandises.','Recevoir le lien de confirmation','Ouvrez le lien dans votre e-mail, puis revenez ici.','Votre session a expiré. Reconnectez-vous.','Impossible de vérifier votre compte. Réessayez dans un instant.','Envoi impossible. Réessayez plus tard.','Vérifiez votre boîte de réception et vos courriers indésirables.','Envoi en cours…','Confirmation dans un autre navigateur ? Se reconnecter'],
+    es:['Ya has iniciado sesión. Confirma tu correo una vez para usar las golosinas.','Recibir correo de verificación','Abre el enlace del correo y vuelve aquí.','Tu sesión ha caducado. Vuelve a iniciar sesión.','No se pudo comprobar tu cuenta. Inténtalo de nuevo en unos instantes.','No se pudo enviar el correo. Inténtalo más tarde.','Busca el correo anterior en la bandeja de entrada y en el correo no deseado.','Enviando…','¿Lo has verificado en otro navegador? Vuelve a iniciar sesión']
+  }[lang];
+  let access='', mail='', sending=false, mailEpoch=0, sentUntil=0;
+  async function retryConfirmed(){
+    const original=token(), deviceKey='korenart_pin6_device_v1';
+    if(!original||owner!==original||busy||sending)return;
+    const ctrl=new AbortController(),stop=setTimeout(()=>ctrl.abort(),9000);
+    const epoch=++mailEpoch;
+    sending=true;render();
+    try{
+      const device=w.localStorage.getItem(deviceKey);
+      if(!device)return;
+      const post=async fields=>{
+        const r=await fetch(new URL('/api/member',api).href,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal,
+          headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...fields,lang})});
+        const j=await r.json();
+        if(!r.ok||!j.ok)throw Error();
+        return j.data;
+      };
+      const me=await post({action:'me',token:original});
+      if(!me?.member?.email || token()!==original || !dialog?.open)return;
+      const next=await post({action:'device_login',device_token:device});
+      if(token()!==original || !dialog?.open || epoch!==mailEpoch || device!==w.localStorage.getItem(deviceKey) ||
+        !next?.token || next.member?.email!==me.member.email || next.member?.member_id!==me.member.member_id)return;
+      if(w.KorenartMember?.setSession)w.KorenartMember.setSession(next.token,next.member);
+      else {
+        w.localStorage.setItem(tk,next.token);
+        w.localStorage.setItem('korenart_member_v1',JSON.stringify(next.member));
+        d.dispatchEvent(new CustomEvent('km:member'));
+      }
+    }catch(_){}finally{
+      clearTimeout(stop);
+      if(epoch===mailEpoch){sending=false;refresh();}
+    }
+  }
+  async function verifyAddress(){
+    const session=token();
+    if(!session || session!==owner || sending || busy || access!=='verify' || Date.now()<sentUntil)return;
+    const epoch=++mailEpoch;
+    const valid=()=>epoch===mailEpoch && token()===session && owner===session && access==='verify';
+    const ctrl=new AbortController(), stop=setTimeout(()=>ctrl.abort(),12000);
+    async function memberCall(fields){
+      const r=await fetch(new URL('/api/member',api).href,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,lang})});
+      const j=await r.json();
+      if(!r.ok || j.ok!==true)throw Error();
+      return j.data||j;
+    }
+    sending=true;mail=help[7];render();
+    try{
+      const me=await memberCall({action:'me',token:session});
+      if(!valid())return;
+      if(!me.member?.email)throw Error();
+      const result=await memberCall({action:'request_magic_link',email:me.member.email});
+      if(!valid())return;
+      if(!result.throttled && !result.email_sent)throw Error();
+      sentUntil=Date.now()+60000;
+      mail=result.throttled?help[6]:help[2];
+      setTimeout(()=>{if(valid()&&dialog?.open)render();},60100);
+    }catch(_){if(valid())mail=help[5];}
+    finally{clearTimeout(stop);if(epoch===mailEpoch){sending=false;render();}}
+  }
   function remember(flag) {
-    resume=flag;
+    if(!flag)waitingForPin=false;
+    resume=flag;resumeUntil=flag?Date.now()+600000:0;
     try {
       if(flag)w.sessionStorage.setItem(backKey,JSON.stringify({pack:choice,until:Date.now()+600000}));
       else w.sessionStorage.removeItem(backKey);
@@ -32,7 +102,7 @@
       const r=JSON.parse(w.sessionStorage.getItem(backKey)||'null');
       if(r && r.until>Date.now() && (r.pack===10 || r.pack===20))return r.pack;
     } catch(_){}
-    return 0;
+    return resumeUntil>Date.now()?choice:0;
   }
   function login(pack,signup,email) {
     choice=pack===20?20:10;
@@ -40,17 +110,19 @@
     if(dialog && dialog.open)dialog.close();
     const frame=w.KORENART_MASTER_FRAME;
     if(!frame || !frame.openAuth){
-      if(!/^\/store\/ko\/?$/.test(location.pathname)){
-        location.assign('/store/ko/#snack-login');return;
+      if(location.pathname.replace(/\/$/,'')!=='/store/'+lang){
+        location.assign('/store/'+lang+'/#snack-login');return;
       }
       if(w.KorenartMember){signup?w.KorenartMember.openSignup():w.KorenartMember.openFind();return;}
       location.assign('/store/member/?open='+(signup?'signup':'find'));return;
     }
+    waitingForPin=!!signup;
     frame.openAuth(signup?'signup':'login',{opener:opener,email:email||''});
+    if(!domestic)return;
     const ov=d.getElementById('mpf-auth-ov');
     if(!ov)return;
     const title=ov.querySelector('#mpf-auth-title'), submit=ov.querySelector('#mpf-auth-submit');
-    const line=signup?'이메일을 등록하고 인증하면 간식을 살 수 있어요.':choice===20?'먼저 로그인해 주세요. 구독 회원은 같은 가격에 간식 20개를 받아요.':'먼저 로그인해 주세요. 간식 10개를 살 수 있어요.';
+    const line=signup?'이메일을 등록하고 이 기기에서 사용할 숫자 6자리를 정해 주세요.':choice===20?'먼저 로그인해 주세요. 구독 회원은 같은 가격에 간식 20개를 받아요.':'먼저 로그인해 주세요. 간식 10개를 살 수 있어요.';
     ov.dataset.snackGuide=line;
     if(title)title.textContent=signup?'무료 이메일 등록':'간식 구매 · 이메일 로그인';
     const cue=ov.querySelector('.kpb-text');
@@ -97,14 +169,12 @@
     remember(false);show();refresh();
   }
   function resumeIfReady(){
-    if(!resume||!domestic||busy)return;
+    if(!resume||busy||waitingForPin)return;
     if(!saved()){remember(false);return;}
     if(!token())return;
-    if(d.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),#kpin6-ov,.kpin6-overlay,[data-kpin6-ov]'))return;
-    if(signed()&&active){remember(false);show();return;}
-    if(active&&!retryOnly && note===t[17]){login(choice);return;}
-    if(active&&note===t[18]){remember(false);show();return;}
-    if(retryOnly||!active){remember(false);ensureDialog();if(!dialog.open)dialog.showModal();render();}
+    if(Array.from(d.querySelectorAll('#mpf-auth-ov,#km-overlay:not([hidden]),#kpin6-ov,.kpin6-overlay,[data-kpin6-ov]')).some(e=>!e.hidden&&e.getClientRects().length))return;
+    if(owner!==token()||!loaded){refresh();return;}
+    remember(false);show();
   }
   function token() { try { return w.localStorage.getItem(tk) || ''; } catch (_) { return ''; } }
   function amount(x) { return Number.isSafeInteger(x) && x >= 0; }
@@ -165,6 +235,7 @@
       'html body #kp-snacks .kp-checkout{display:grid;gap:6px;text-align:center;word-break:keep-all;color:#10368b;font-size:17px;line-height:1.35}'+
       'html body #kp-snacks .kp-checkout p{margin:0;text-align:left;font-size:15px}'+
       'html body #kp-snacks .kp-checkout [data-snack-action=checkout]{background:#10368b!important;color:#fff!important;border-color:#10368b!important;font-size:18px;min-height:52px}';
+    css.textContent+='html body #kp-snacks{overflow-wrap:anywhere;max-width:calc(100vw - 16px);padding:clamp(10px,4vw,18px)}html body #kp-snacks button,html body #kp-snacks a{white-space:normal!important;max-width:100%;min-width:0;min-height:44px;overflow-wrap:anywhere;height:auto;box-sizing:border-box}html body #kp-snacks header{position:sticky;top:0;z-index:3;background:#fff}html body #kp-snacks header h2{min-width:0}';
     d.head.append(css);
   }
   const attempted = new Set();
@@ -230,6 +301,21 @@
     if (!dialog || !dialog.open) return;
     const cart=dialog.querySelector('.kp-checkout');
     cart.replaceChildren();
+    if(token() && !signed() && !access && (busy||!loaded||owner!==token())){body.replaceChildren();dialog.querySelector('.kp-snacks-summary').replaceChildren();meter.hidden=true;notice.hidden=false;notice.textContent='…';return;}
+    if(access && !signed()){
+      body.replaceChildren();
+      dialog.querySelector('.kp-snacks-summary').replaceChildren();
+      meter.hidden=true;notice.hidden=false;
+      notice.textContent=access==='verify'?(mail||help[0]):access==='expired'?help[3]:help[4];
+      if(access==='verify'){
+        const send=button(help[1],'verify','primary');
+        send.disabled=sending||busy||Date.now()<sentUntil;
+        body.append(send);
+
+      }else if(access==='expired')body.append(button(t[9],'login','primary'));
+      const retry=button(access==='verify'&&sentUntil&&domestic?'메일 링크를 열었어요 · 구매 계속하기':t[10],'refresh');retry.disabled=busy||sending;body.append(retry);
+      return;
+    }
     if(!active){
       body.replaceChildren();
       dialog.querySelector('.kp-snacks-summary').replaceChildren();
@@ -381,8 +467,11 @@
       generation++;
       state = null;
       active = false;
-      owner = now;
-      if(dialog && dialog.open)dialog.close();
+      const hadDialog=!!dialog?.open;
+      owner=now;
+      loaded=false;access='';mail='';sentUntil=0;sending=false;mailEpoch++;
+      if(hadDialog){dialog.close();if(now)remember(true);}
+      if(!now&&hadDialog)remember(false);
       attempted.clear();
       shown.clear();
       busy = false;
@@ -414,15 +503,12 @@
         note = t[13];
         return;
       }
-      if ((response.status === 401 || response.status === 403) && now) {
-        state = null;
-        active = false;
-        note = error === 'verify_email' ? t[18] : t[17];
-        const pub = await fetch(api, {cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
-        const info = await pub.json();
-        if (version === generation && now === token()) active = pub.ok && info.ok === true && info.enabled === true;
+      if ((response.status===401||response.status===403)&&now){
+        state=null;active=true;note='';retryOnly=false;
+        access=error==='verify_email'?'verify':response.status===401?'expired':'retry';
         return;
       }
+      access='';
       if (response.status === 503 && error === 'disabled') {
         state = null;
         active = false;
@@ -435,6 +521,10 @@
         active = false;
         return;
       }
+      if(now&&(!amount(s.remaining)||typeof s.pending!=='boolean'||typeof s.ready!=='boolean')){
+        state=null;active=true;access='retry';retryOnly=true;return;
+      }
+      mail='';sentUntil=0;
       const settled = state && state.pending && !s.pending && !s.granted;
       state = s;
       w.dispatchEvent(new CustomEvent('kplife:snack',{detail:{pending:!!s.pending,granted:!!s.granted}}));
@@ -452,7 +542,7 @@
         receipt = true;
       }
     } catch (_) {
-      if (version === generation) { note = t[14]; retryOnly = true; }
+      if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';} }
     } finally {
       clearTimeout(expire);
       if (version === generation) {
@@ -472,7 +562,8 @@
   function refresh() { return run(null); }
   function act(action, sender) {
     if (action === 'close') { dialog.close(); return; }
-    if (action === 'refresh') {refresh();return;}
+    if (action === 'verify') {verifyAddress();return;}
+    if (action === 'refresh') {if(access==='verify'&&sentUntil)retryConfirmed();else refresh();return;}
     if (!active || token() !== owner) { refresh(); return; }
     if (action==='checkout' && !busy && !retryOnly && signed() && checkout(state.checkout) && choice===20 && state.pack_units===10) {subscribe();return;}
     if (action === 'open') {
@@ -489,13 +580,14 @@
       refresh();
       return;
     }
+    if(action==='login'&&token()&&access!=='expired'){refresh();return;}
     if (action === 'login' && domestic) {login(choice);return;}
     if (action === 'login') {
-      dialog.close();
+      remember(true);dialog.close();
       const frame = w.KORENART_MASTER_FRAME;
       if (frame && frame.openAuth) frame.openAuth('login');
       else if (w.KPTicketLedger && w.KPTicketLedger.login) w.KPTicketLedger.login();
-      else location.assign('/store/member/' + (lang === 'ko' ? '' : lang + '/'));
+      else location.assign('/store/'+lang+'/#snack-login');
       return;
     }
     if (busy) return;
@@ -527,9 +619,9 @@
     if (mounted) return;
     mounted = true;
     style();
-    if(domestic && saved()){choice=saved();resume=true;}
+    if(saved()){choice=saved();resume=true;}
     watch();
-    if(domestic&&location.hash==='#snack-login'){
+    if(location.hash==='#snack-login'){
       try{history.replaceState(history.state,'',location.pathname+location.search);}catch(_){}
       if(token()){remember(true);refresh();}else login(choice);
     } else if(resume && token())refresh();
@@ -543,21 +635,22 @@
     const visible = () => !!(dialog && dialog.open || panel && !panel.hidden || d.getElementById('mealTimer'));
     function change() { if (visible() || owner !== token()) refresh(); }
     d.addEventListener('km:member',change);
+    w.addEventListener('kpin6:session',()=>{if(resume||visible())refresh();});
     d.addEventListener('kp:pin-login-complete',()=>{if(resume)refresh();});
     d.addEventListener('click',e=>{
       if(!resume || !e.target.closest)return;
-      if(e.target.closest('[data-mpf-auth="close"],#kpin6-ov [data-kpin6-close]')||e.target.id==='mpf-auth-ov')remember(false);
+      if(e.target.closest('[data-mpf-auth="close"],#kpin6-ov [data-kpin6-close],#kpin6-ov [data-k=close]')||e.target.id==='mpf-auth-ov')remember(false);
     },true);
     d.addEventListener('keydown',e=>{
       if(resume && e.key==='Escape' && d.querySelector('#mpf-auth-ov,#kpin6-ov'))remember(false);
     },true);
-    if(domestic)new MutationObserver(()=>{
+    new MutationObserver(()=>{
       if(resume && !busy && token()){clearTimeout(restoreTimer);restoreTimer=setTimeout(resumeIfReady,80);}
     }).observe(d.body,{childList:true});
     w.addEventListener('storage',e => { if (!e.key || e.key === tk) change(); });
     d.addEventListener('visibilitychange',() => { if (d.hidden) clearTimeout(timer); else change(); });
     w.addEventListener('pageshow',e => { if (e.persisted) change(); });
-    w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
+    w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending && !sending) refresh(); });
     w.addEventListener('online',change);
   }
   w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0});

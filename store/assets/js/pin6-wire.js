@@ -208,7 +208,9 @@
     if (!memberApi() || isLoggedIn()) return Promise.resolve(false);
     var dt = getDeviceToken();
     if (!dt) return Promise.resolve(false);
+    var attempt=loginAttempt, previous=lsGet("korenart_member_token_v1");
     return api("device_login", { device_token: dt, lang: pageLang() }).then(function (data) {
+      if(attempt!==loginAttempt || dt!==getDeviceToken() || previous!==lsGet("korenart_member_token_v1") || isLoggedIn())return false;
       if (data && data.token) {
         if (data.device_id) saveDevice("", data.device_id);
         try { memberApi().setSession(data.token, data.member); } catch (e) {}
@@ -216,7 +218,7 @@
       }
       return false;
     }).catch(function (err) {
-      if (err && (err.code === "DEVICE_INVALID" || err.code === "ACCOUNT_DISABLED")) clearDevice();
+      if (dt===getDeviceToken() && err && (err.code === "DEVICE_INVALID" || err.code === "ACCOUNT_DISABLED")) clearDevice();
       return false;
     });
   }
@@ -290,7 +292,29 @@
 
   /* ── 6자리 숫자판 모달 ──
      opts: { mode: "login"|"set"|"change"|"reset", token, email, resetToken, verifyToken, lang, onDone } */
+
+  var loginAttempt = 0;
   function openPad(opts) {
+    opts=opts||{};
+    var seq=++loginAttempt, email=String(opts.email||'').trim().toLowerCase();
+    var dt=getDeviceToken(), session=lsGet("korenart_member_token_v1");
+    if(opts.mode!=="login" || !dt || !email || !email.includes("@"))return showPinPad(opts);
+    var ctrl=new AbortController();
+    var end=setTimeout(function(){ctrl.abort();},9000);
+    function current(){return seq===loginAttempt && dt===getDeviceToken() && lsGet("korenart_member_token_v1")===session;}
+    fetch(API,{method:"POST",cache:"no-store",credentials:"omit",redirect:"error",signal:ctrl.signal,
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"device_login",device_token:dt,lang:normLang(opts.lang)||pageLang()})
+    }).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(j){
+      if(!current())return;
+      var data=j.ok===true&&j.data;
+      if(!data||!data.token||!data.member||String(data.member.email||"").trim().toLowerCase()!==email)return showPinPad(opts);
+      if(!opts.onDone && !memberApi())return showPinPad(opts);
+      if(memberApi())memberApi().setSession(data.token,data.member);
+      if(opts.onDone)opts.onDone(data);
+    }).catch(function(){if(current())showPinPad(opts);}).finally(function(){clearTimeout(end);});
+  }
+  function showPinPad(opts) {
     opts = opts || {};
     var mode = opts.mode || "login";
     var lg = normLang(opts.lang) || pageLang();
