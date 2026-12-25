@@ -1518,6 +1518,20 @@
      · mid ads 0 유지, 맨 마지막 .mz-endnote 에만 주제 연관 제휴 1개.
      · highTicket[주제] 의 실제 http(s) URL 우선 → 없으면 그 주제의 실제 도구 제휴 1개(쿠팡/아마존).
      · url 이 비었거나 http(s)가 아니면 절대 출력하지 않는다(깨진 가짜 URL 금지). */
+  function readerBenefit() {
+    var card=document.querySelector('[data-reader-benefit]');
+    if (!card) return;
+    card.hidden=true;
+    try {
+      if (isAdFree() || isPaidReader() || document.documentElement.matches('.mz-adfree,.kpv15-paid')) return;
+      card.hidden=false;
+    } catch (e) { card.hidden=true; }
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',readerBenefit);
+  else setTimeout(readerBenefit,0);
+  ['km:member','km:reader-unlocked'].forEach(function(type){ document.addEventListener(type,readerBenefit); });
+  window.addEventListener('storage',readerBenefit);
+  window.addEventListener('pageshow',readerBenefit);
   function isPaidReader() {
     if (typeof isUnlocked === "function" && isUnlocked()) return true;
     return window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false;

@@ -361,7 +361,7 @@
     coupon_working: { ko: "확인 중…", en: "Checking…", ja: "確認中…", zh: "確認中…" },
     open_book: { ko: "📖 책 열기", en: "📖 Open the book", ja: "📖 本を開く", zh: "📖 開啟書籍" },
     email_signup_instead: {
-      ko: "📩 이메일만 넣으면 바로 1권 무료",
+      ko: "📩 이메일로 무료 등록하고 열람권 확인",
       en: "📩 Enter your email — 1 free book instantly",
       ja: "📩 メールを入れるだけ、すぐ1冊無料",
       zh: "📩 只要填信箱，馬上免費 1 本"
@@ -473,7 +473,7 @@
     ref_welcome_note: { ko: "이메일을 넣으면 무료 열람권 1장이 그 자리에서 바로 지급되고, 초대해 준 친구도 1권 무료로 열립니다.", en: "Enter your email and your 1 free book credit is added on the spot — the friend who invited you also gets a book free.", ja: "メールアドレスを入れると無料閲覧券1枚がその場ですぐ付与され、招待した友だちも1冊無料で読めます。", zh: "填入信箱，免費閱覽券 1 張立即當場贈送，邀請您的朋友也能免費讀 1 本。" },
     both_title: { ko: "🎁 공유 버튼으로 친구에게 전하면 바로 책 1권 무료(하루 최대 2장)! 친구가 이메일 등록(가입 완료)하면 친구도 1권 무료 + 나도 3권 더!", en: "🎁 Share with a friend using the buttons → 1 free book right away (max 2 a day)! When your friend completes email sign-up, your friend gets 1 free book + you get 3 more!", ja: "🎁 シェアボタンで友だちに送るとすぐ1冊無料（1日最大2枚）！友だちがメール登録（登録完了）すると友だちも1冊無料＋あなたにはさらに3冊！", zh: "🎁 用分享按鈕傳給朋友立刻多 1 本書（每天最多 2 張）！朋友完成信箱註冊（註冊完成）後，朋友免費 1 本＋您再獲得 3 本！" },
     both_body: {
-      ko: "이메일만 넣으면 무료 열람권 1장이 바로 지급됩니다 — 메일함을 갈 필요 없이 그 자리에서 원하는 책 1권을 한 번에 열어 보세요. 친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있고(하루 최대 2장!), 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!",
+      ko: "무료 등록 후 보유 열람권을 확인하고 읽을 책을 선택하세요. 친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있고(하루 최대 2장!), 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!",
       en: "Just enter your email — 1 free book credit is added instantly, and you can open any book right there without visiting your inbox. Just send your link to a friend on WhatsApp · LINE — 1 more free book each time (up to 2 a day)! When your friend opens it and completes email sign-up, you get 3 more free books!",
       ja: "メールアドレスを入れるだけで、無料閲覧券1枚がすぐ付与 — 受信箱を見に行かずともその場で好きな本1冊を開けます。友だちに LINE・カカオトークで送るだけでも1冊ふえます（1日最大2枚）！友だちがリンクを開いてメール登録（登録完了）してくれたら、さらに3冊プレゼント！",
       zh: "只要填信箱，免費閱覽券 1 張立即贈送 — 不必去收件匣，當場任選 1 本書直接打開。把連結傳給朋友（LINE、WhatsApp 都可以）就能多 1 本（每天最多 2 張）！朋友點開並完成信箱註冊（註冊完成），再送您 3 本書！"
@@ -2225,6 +2225,13 @@
     }
   }
 
+  function coveredKoreanProduct(pi) {
+    if (pi.type !== "product" || pi.lang !== "ko" || !isLoggedIn()) return false;
+    var m = state.member, reader = readerSlugFor(pi.slug);
+    return isAdFree() || [m.owned_slugs, m.unlocked_slugs].some(function (list) {
+      return Array.isArray(list) && (list.indexOf(pi.slug) >= 0 || list.indexOf(reader) >= 0);
+    });
+  }
   function mountProductCta() {
     var pi = pathInfo();
     if (pi.type !== "product") return;
@@ -2235,12 +2242,13 @@
 
     var owned = !!(isLoggedIn() && state.member && (state.member.owned_slugs || []).indexOf(pi.slug) >= 0);
     var done = owned || (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug);
-    var mode = fl.openReader ? "open" : done ? "done" : ((n >= 1 && fl.redeemable) ? "credit" : "");
+    var mode = fl.openReader ? "open" : (done || coveredKoreanProduct(pi)) ? "done" : ((n >= 1 && fl.redeemable) ? "credit" : "");
     patchPdpFreeCta(mode, n, pi.slug, currentLang());
   }
   function doCreditCta(el) {
     var lang = currentLang();
     var pi = pathInfo();
+    if (coveredKoreanProduct(pi)) { location.href = readerPathFor(pi.slug); return; }
     var slug = el.getAttribute("data-km-slug") || pi.slug || state.readerSlug || "";
     if (!slug) return;
 
@@ -2840,6 +2848,10 @@
 
     if (!isLoggedIn() && document.querySelector("[data-pdp-hero]")) { box.style.display = "none"; box.innerHTML = ""; return; }
     box.style.display = "";
+    if (coveredKoreanProduct(pi)) {
+      box.innerHTML = '<div class="km-pd__btns"><a class="km-btn km-btn--green" href="' + esc(readerPathFor(pi.slug)) + '">열람권을 쓰지 않고 바로 읽기</a></div>';
+      return;
+    }
     if ((isLoggedIn() && state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug)) {
       var m0 = state.member || {};
       box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
@@ -3199,7 +3211,7 @@
 
     try {
       var MT = {"ko": "코렌아트 프레스 (KORENART PRESS) — 무료 열람권 받는 방법 · 이메일 +1장 · 미션 +5장 · 전하기 +1장 · 친구 가입 +3장", "en": "Free Email Sign-Up — 1 free book pass instantly · share +1 · friend sign-up +3 — KORENART PRESS", "ja": "メールで無料登録 — 無料閲覧券1枚を即時付与・シェア+1枚・友だち登録+3枚 — KORENART PRESS", "zh": "電子郵件免費註冊 — 免費閱覽券 1 張立即贈送・分享 +1 張・朋友註冊 +3 張 — KORENART PRESS", "de": "Kostenlos per E-Mail registrieren — sofort 1 Gratis-Buch-Pass · Teilen +1 · Freund registriert +3 — KORENART PRESS", "fr": "Inscription e-mail gratuite — 1 crédit livre gratuit immédiat · partager +1 · ami inscrit +3 — KORENART PRESS", "es": "Registro gratis por correo — 1 pase de libro gratis al instante · compartir +1 · amigo registrado +3 — KORENART PRESS"};
-      var MD = {"ko": "이메일만 넣으면 무료 열람권 1장이 즉시 지급됩니다 · 친구에게 전하기 +1장(하루 최대 2장) · 친구가 이메일 등록하면 +3장. 무료 전자책·수험서·웹툰·무료 웹게임 — 무료 미리 보기.", "en": "Enter your email and 1 free book pass is added instantly · share a link with a friend +1 (max 2 a day) · friend signs up by email +3. Read free e-books, exam prep, webtoons and web games — free previews available.", "ja": "メールを入れるだけで無料閲覧券1枚を即時付与 · 友だちにシェアで +1枚（1日最大2枚）· 友だちがメール登録で +3枚。無料の電子書籍・資格教材・ウェブトゥーン・無料ゲームは無料お試しで読めます。", "zh": "填寫信箱立即贈送免費閱覽券 1 張 · 分享連結給朋友 +1 張（每天最多 2 張）· 朋友完成信箱註冊 +3 張。免費電子書・考試教材・條漫・免費網頁遊戲，免費體驗即可閱讀。", "de": "E-Mail eintragen und sofort wird 1 Gratis-Buch-Pass gutgeschrieben · Link mit Freunden teilen +1 (max. 2 pro Tag) · Freund registriert sich per E-Mail +3. Kostenlose E-Books, Prüfungsvorbereitung, Webtoons und Webspiele — Lesen kostenlos testen.", "fr": "Saisissez votre e-mail et 1 crédit livre gratuit est ajouté immédiatement · partagez votre lien avec un ami +1 (max. 2 par jour) · votre ami s’inscrit par e-mail +3. E-books, préparation d’examens, webtoons et jeux web gratuits — lecture essai gratuit.", "es": "Escribe tu correo y recibes al instante 1 pase de libro gratis · comparte tu enlace con un amigo +1 (máx. 2 al día) · tu amigo se registra por correo +3. Ebooks, preparación de exámenes, webtoons y juegos web gratis — lectura prueba gratis."};
+      var MD = {"ko": "신규 가입 후 내 계정에서 열람권을 확인하세요 · 친구에게 전하기 +1장(하루 최대 2장) · 친구가 이메일 등록하면 +3장. 무료 전자책·수험서·웹툰·무료 웹게임 — 무료 미리 보기.", "en": "Enter your email and 1 free book pass is added instantly · share a link with a friend +1 (max 2 a day) · friend signs up by email +3. Read free e-books, exam prep, webtoons and web games — free previews available.", "ja": "メールを入れるだけで無料閲覧券1枚を即時付与 · 友だちにシェアで +1枚（1日最大2枚）· 友だちがメール登録で +3枚。無料の電子書籍・資格教材・ウェブトゥーン・無料ゲームは無料お試しで読めます。", "zh": "填寫信箱立即贈送免費閱覽券 1 張 · 分享連結給朋友 +1 張（每天最多 2 張）· 朋友完成信箱註冊 +3 張。免費電子書・考試教材・條漫・免費網頁遊戲，免費體驗即可閱讀。", "de": "E-Mail eintragen und sofort wird 1 Gratis-Buch-Pass gutgeschrieben · Link mit Freunden teilen +1 (max. 2 pro Tag) · Freund registriert sich per E-Mail +3. Kostenlose E-Books, Prüfungsvorbereitung, Webtoons und Webspiele — Lesen kostenlos testen.", "fr": "Saisissez votre e-mail et 1 crédit livre gratuit est ajouté immédiatement · partagez votre lien avec un ami +1 (max. 2 par jour) · votre ami s’inscrit par e-mail +3. E-books, préparation d’examens, webtoons et jeux web gratuits — lecture essai gratuit.", "es": "Escribe tu correo y recibes al instante 1 pase de libro gratis · comparte tu enlace con un amigo +1 (máx. 2 al día) · tu amigo se registra por correo +3. Ebooks, preparación de exámenes, webtoons y juegos web gratis — lectura prueba gratis."};
       var mt = MT[lang] || MT.en, md = MD[lang] || MD.en;
       document.title = mt;
       var setm = function (sel, v) { var e = document.querySelector(sel); if (e) e.setAttribute("content", v); };
@@ -3539,6 +3551,11 @@
 
   function claimBook(slug, opts) {
     opts = opts || {};
+    var product = pathInfo();
+    if (slug === product.slug && coveredKoreanProduct(product)) {
+      location.href = readerPathFor(slug);
+      return Promise.resolve({ unlocked_slug: slug });
+    }
     return new Promise(function (resolve, reject) {
       var lang = currentLang();
       if (!slug) { reject({ code: "BAD_REQUEST" }); return; }

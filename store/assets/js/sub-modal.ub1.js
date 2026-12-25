@@ -1266,7 +1266,7 @@
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
           navigator.serviceWorker.register('/sw.js?v=20261225w6', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
-            try { reg.update(); } catch (e) {}
+            try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {}
           }).catch(function () {});
         }
       }
