@@ -90,12 +90,6 @@
   }
   function todayKey() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1 < 10 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate(); }
 
-  function shareDayInfo() {
-    try { var o = JSON.parse(lsGet("ktl_share_day_v1") || "null"); if (!o || typeof o !== "object") o = { d: todayKey(), n: 0 }; if (o.d !== todayKey()) o = { d: todayKey(), n: 0 }; return o; } catch (e) { return { d: todayKey(), n: 0 }; }
-  }
-  function shareCapLeft() { return Math.max(0, 2 - (Number(shareDayInfo().n) || 0)); }
-  function markShareUsedLocal() { var o = shareDayInfo(); o.n = Math.min(2, (Number(o.n) || 0) + 1); lsSet("ktl_share_day_v1", JSON.stringify(o)); }
-
   var LEGACY_INTERESTS = ["money", "estate", "exam", "ai", "living", "game", "fortune", "benefit", "shopping", "community"];
   function toServerInterests(keys) {
     var map = (typeof D !== "undefined" && D.interest_map) || {};
@@ -473,12 +467,12 @@
     ref_welcome_note: { ko: "이메일을 넣으면 무료 열람권 1장이 그 자리에서 바로 지급되고, 초대해 준 친구도 1권 무료로 열립니다.", en: "Enter your email and your 1 free book credit is added on the spot — the friend who invited you also gets a book free.", ja: "メールアドレスを入れると無料閲覧券1枚がその場ですぐ付与され、招待した友だちも1冊無料で読めます。", zh: "填入信箱，免費閱覽券 1 張立即當場贈送，邀請您的朋友也能免費讀 1 本。" },
     both_title: { ko: "🎁 공유 버튼으로 친구에게 전하면 바로 책 1권 무료(하루 최대 2장)! 친구가 이메일 등록(가입 완료)하면 친구도 1권 무료 + 나도 3권 더!", en: "🎁 Share with a friend using the buttons → 1 free book right away (max 2 a day)! When your friend completes email sign-up, your friend gets 1 free book + you get 3 more!", ja: "🎁 シェアボタンで友だちに送るとすぐ1冊無料（1日最大2枚）！友だちがメール登録（登録完了）すると友だちも1冊無料＋あなたにはさらに3冊！", zh: "🎁 用分享按鈕傳給朋友立刻多 1 本書（每天最多 2 張）！朋友完成信箱註冊（註冊完成）後，朋友免費 1 本＋您再獲得 3 本！" },
     both_body: {
-      ko: "무료 등록 후 보유 열람권을 확인하고 읽을 책을 선택하세요. 친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있고(하루 최대 2장!), 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!",
+      ko: "무료 등록 후 보유 열람권을 확인하고 읽을 책을 선택하세요. 친구에게 카카오톡·문자(SMS)·X로 전하기만 해도 책 1권을 무료로 더 보실 수 있고(하루 최대 2장!), 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!",
       en: "Just enter your email — 1 free book credit is added instantly, and you can open any book right there without visiting your inbox. Just send your link to a friend on WhatsApp · LINE — 1 more free book each time (up to 2 a day)! When your friend opens it and completes email sign-up, you get 3 more free books!",
       ja: "メールアドレスを入れるだけで、無料閲覧券1枚がすぐ付与 — 受信箱を見に行かずともその場で好きな本1冊を開けます。友だちに LINE・カカオトークで送るだけでも1冊ふえます（1日最大2枚）！友だちがリンクを開いてメール登録（登録完了）してくれたら、さらに3冊プレゼント！",
       zh: "只要填信箱，免費閱覽券 1 張立即贈送 — 不必去收件匣，當場任選 1 本書直接打開。把連結傳給朋友（LINE、WhatsApp 都可以）就能多 1 本（每天最多 2 張）！朋友點開並完成信箱註冊（註冊完成），再送您 3 本書！"
     },
-    viral_share_title: { ko: "친구에게 카톡·라인으로 전하기만 해도 책 1권을 무료로 더 보실 수 있어요 (하루 최대 2장)! 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!", en: "Just send your link to a friend on WhatsApp · LINE — 1 more free book each time (up to 2 a day)! When your friend opens it and completes email sign-up, 3 more free books!", ja: "友だちに LINE・カカオトークで送るだけで無料で読める本が1冊ふえます（1日最大2枚）！友だちがリンクを開いてメール登録（登録完了）してくれたら、さらに3冊！", zh: "只要把連結傳給朋友（LINE、WhatsApp 都可以），就多免費看 1 本書（每天最多 2 張）！朋友點開並完成信箱註冊（註冊完成），再送您 3 本書！" },
+    viral_share_title: { ko: "친구에게 카카오톡·문자(SMS)·X로 전하기만 해도 책 1권을 무료로 더 보실 수 있어요 (하루 최대 2장)! 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!", en: "Just send your link to a friend on WhatsApp · LINE — 1 more free book each time (up to 2 a day)! When your friend opens it and completes email sign-up, 3 more free books!", ja: "友だちに LINE・カカオトークで送るだけで無料で読める本が1冊ふえます（1日最大2枚）！友だちがリンクを開いてメール登録（登録完了）してくれたら、さらに3冊！", zh: "只要把連結傳給朋友（LINE、WhatsApp 都可以），就多免費看 1 本書（每天最多 2 張）！朋友點開並完成信箱註冊（註冊完成），再送您 3 本書！" },
     viral_kakao: { ko: "카카오톡", en: "KakaoTalk", ja: "カカオトーク", zh: "KakaoTalk" },
     viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
     viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
@@ -1057,7 +1051,7 @@
   function nativeShareOrCopy(text, url, lang) {
     var ui = UI(lang);
     if (navigator.share) {
-      try { navigator.share({ title: ui.signup_title || "KORENART PRESS", text: text, url: url }).catch(function () {}); return true; } catch (e) {}
+      try { return navigator.share({ title: ui.signup_title || "KORENART PRESS", text: text, url: url }); } catch (e) {}
     }
     copyText(text && text.indexOf(url) >= 0 ? text : ((text || "") + " " + url), function () { toast(ui.copied || "copied"); });
     return false;
@@ -1337,7 +1331,7 @@
   var AIM_TXT = {
     ko: { badge: "① 1순위 미션 · AD", title: "무료 회원 가입 후 돌아오면 무료 열람권 5장 받기",
     desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 5권이 열람권으로 바로 지급됩니다. (무료 로그인 후 지급)",
-    btn: "🥒 피클 AI 무료 시작하고 무료 열람권 5장 받기 →",
+    btn: "🥒 무료 회원 가입하고 무료 열람권 5장 받기 →",
     done: "✅ AI 미션 완료 — 무료 로그인(이메일) 확인 후 무료 열람권 5장이 지급됐어요!",
     aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
     en: { badge: "① Top partner mission · AD", title: "Free sign-up, then come back → 5 free book passes",
@@ -1854,7 +1848,7 @@
   var CREDIT_SUB = {
     ko: { gT: "📣 이메일 등록하면 무료 열람권 1장! 친구에게 전하면 1장 더(하루 최대 2장) · 초대받은 친구가 이메일 등록(가입 완료)하면 3장 더!",
           gB: "이메일 등록(무료)",
-          lT: "📣 친구에게 카톡·라인으로 전하기만 해도 무료 열람권 1장을 더 받으실 수 있어요(하루 최대 2장)! 초대받은 친구가 이메일 등록(가입 완료)하면 3장 더 드립니다!",
+          lT: "📣 친구에게 카카오톡·문자(SMS)·X로 전하기만 해도 무료 열람권 1장을 더 받으실 수 있어요(하루 최대 2장)! 초대받은 친구가 이메일 등록(가입 완료)하면 3장 더 드립니다!",
           done: "✅ 공유할 때마다 +1장(하루 최대 2장) — 친구가 가입하면 3장 더!",
           note: "※ 이 스토어 전용 추천 링크로 전해야 지급됩니다" },
     en: { gT: "📣 Sign up with email → 1 free book! Send it to a friend → 1 more (max 2 a day) · your friend completes email sign-up → 3 more!",
@@ -1937,30 +1931,29 @@
     m = m || state.member || {};
     lsSet(K.share, String(m.member_id || m.email || "1"));
   }
-  function shareRewardAvailable() {
-
-    return !!(isLoggedIn() && state.member) && shareCapLeft() > 0;
-  }
   var SHARE_CAP_TXT = {
-    ko: "오늘 전하기 보상 2/2장을 모두 받았어요 — 내일 다시 받을 수 있어요",
+    de: "Du hast heute beide Belohnungen fürs Teilen erhalten. Morgen geht es weiter.",
+    fr: "Vous avez reçu les deux récompenses de partage du jour. À demain !",
+    es: "Ya recibiste las dos recompensas de hoy por compartir. Mañana podrás volver a recibirlas.",
+    ko: "오늘은 공유 보상을 하루 최대 2회까지 받았어요. 내일 다시 받을 수 있어요.",
     en: "Today's share reward 2/2 complete — you can get it again tomorrow",
     ja: "本日のシェア報酬 2/2枚完了 — 明日また受け取れます",
     zh: "今日分享獎勵 2/2 張已完成 — 明天可再領取"
   };
   var shareRewardBusy = false;
   function grantShareReward(lang) {
-    if (!shareRewardAvailable()) return;
+    if (!isLoggedIn() || !state.member) return;
     if (!hasApi() || !state.token) return;
     if (shareRewardBusy) return;
     var l = normLang(lang || currentLang());
-    if (shareCapLeft() <= 0) { try { toast(SHARE_CAP_TXT[l] || SHARE_CAP_TXT.ko, 3200); } catch (eSC) {} return; }
+
     shareRewardBusy = true;
     apiPost("share_reward", { token: state.token, lang: l }).then(function (data) {
       shareRewardBusy = false;
       if (data && data.member) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
       if (data && (data.already || data.granted)) markShareRewardLocal(data.member || state.member);
       if (data && data.granted) {
-        markShareUsedLocal();
+
         toast(nfmt(SHARE_REWARD_TXT[l] || SHARE_REWARD_TXT.ko, memberCreditCount()), 4500);
         try { if (window.KTlLoop && KTlLoop.parade) KTlLoop.parade(1, 'share'); if (window.KTlLoop && KTlLoop.refreshBadges) KTlLoop.refreshBadges(true); } catch (ePP) {}
       }
@@ -1969,6 +1962,10 @@
     }).catch(function (err) {
       shareRewardBusy = false;
       if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); return; }
+      if (err && err.code === "SHARE_DAILY_CAP") {
+        toast(SHARE_CAP_TXT[l] || SHARE_CAP_TXT.en, 4400);
+        return;
+      }
       if (err && err.code === "SHARE_TOO_SOON") {
         cancelShareRewardServer(l);
         toast(SHARE_SHORT_TXT[l] || SHARE_SHORT_TXT.en, 3200);
@@ -1982,22 +1979,40 @@
     ja: "友だちに紹介リンクを送ると、閲覧券1枚が付与されます",
     zh: "把推薦連結傳給朋友後，就會贈送 1 張閱覽券"
   };
-  function armShareReward(lang, kind) {
+  function armShareReward(lang, kind, task) {
+    if(task)task.catch(function(){});
     if (!isLoggedIn() || !state.member) return;
     var l = normLang(lang || currentLang());
-    sharePending = { at: Date.now(), lang: l, kind: kind || "" };
-
-    try { if (hasApi() && state.token) apiPost("share_start", { token: state.token, lang: l }).catch(function () {}); } catch (e) {}
+    if(!hasApi()||!state.token||shareRewardBusy)return;
+    var p=sharePending={lang:l,token:state.token,native:!!task};
+    if(task){
+      function done(cancelled){
+        if(sharePending!==p)return;
+        p.native=false;p.cancelled=cancelled;
+        settleShareReward();
+      }
+      task.then(function(){done(false);},function(){done(true);});
+    }
+    p.start=apiPost("share_start",{token:p.token,lang:l}).catch(function(){return null;});
   }
   function cancelShareRewardServer(lang) {
     try { if (isLoggedIn() && state.token && hasApi()) apiPost("share_cancel", { token: state.token, lang: normLang(lang || currentLang()) }).catch(function () {}); } catch (e) {}
   }
   function settleShareReward() {
-    if (!sharePending) return;
+    if (!sharePending || sharePending.native) return;
     try { if (document.visibilityState === "hidden") return; } catch (e) {}
     var p = sharePending;
     sharePending = null;
-    try { grantShareReward(p.lang); } catch (e) {}
+    p.start.then(function(data){
+      if(p.token!==state.token || sharePending || !isLoggedIn())return;
+      if(data && (data.share_daily_left===0 || (data.share_daily_cap>0 && data.share_daily_used>=data.share_daily_cap))){
+        toast(SHARE_CAP_TXT[p.lang] || SHARE_CAP_TXT.en,4400);
+        cancelShareRewardServer(p.lang);
+        return;
+      }
+      if(p.cancelled){cancelShareRewardServer(p.lang);return;}
+      if(data && data.started)grantShareReward(p.lang);
+    });
   }
   var CREDIT_USED_PICKLE = {
     ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
@@ -2557,7 +2572,7 @@
       badge: "🎉 친구 초대 링크로 오셨어요 · 무료",
       title: "지금 가입하면 무료 — 무료 열람권 총 6장!",
       s1t: "① 피클 AI 무료 가입 → 무료 열람권 <b>5장</b> 받기",
-      s1b: "🥒 피클 AI 무료 가입하고 5장 받기 →",
+      s1b: "🥒 무료 회원 가입하고 무료 열람권 5장 받기 →",
       s1n: "새 창에서 피클 AI 무료 가입을 마치고 이 화면으로 돌아오면 5장이 자동으로 들어와요.",
       s2t: "② 이메일 1초 등록 → <b>+1장 더</b> (총 6장!)",
       btn: "🎁 이메일 넣고 바로 +1장 받기 →",
@@ -3489,7 +3504,7 @@
     if (act === "share") {
       e.preventDefault();
       var shl = modalLang();
-      if (shareMember(shl)) armShareReward(shl, "share");
+      var result=shareMember(shl); if(result)armShareReward(shl,"share",result);
       return;
     }
     if (act === "shset") {
@@ -3501,7 +3516,7 @@
       if (sk === "copy") { if (!isLoggedIn() || !su) { openModal("signup", { lang: currentLang(), from: "copy-link" }); return; } copyText(su, function () { toast(UI(sl).copied || "copied"); }); return; }
       if (sk === "share" || sk === "kakao") {
 
-        if (isLoggedIn() && su && nativeShareOrCopy(st, su, sl)) armShareReward(sl, sk);
+        if (isLoggedIn() && su) { var task=nativeShareOrCopy(st,su,sl); if(task)armShareReward(sl,sk,task); }
         return;
       }
       return;
