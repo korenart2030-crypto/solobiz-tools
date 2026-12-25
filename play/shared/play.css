@@ -3256,7 +3256,10 @@ html{touch-action:manipulation;}
   border-radius:999px; background:linear-gradient(90deg,#FFE29A,#FFC94F); color:#3A2700; border:1px solid #E0A526;
   flex:0 0 auto;
 }
-#gameview #gv-roombar .roombar__exch{white-space:nowrap; flex:0 0 auto;}
+#gameview #gv-roombar .roombar .btn.roombar__exch{
+  min-height:44px!important;height:auto!important;max-height:none!important;line-height:1.3!important;
+  white-space:normal;flex:0 1 auto;max-width:100%;padding:6px 10px;box-sizing:border-box;
+}
 @media (min-width:760px){
   #gameview #gv-roombar .roombar__bal, #gameview #gv-roombar .roombar__bal.nyangchip{min-height:32px; padding:0 10px; font-size:15px;}
 }

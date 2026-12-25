@@ -42,7 +42,7 @@
       'body .kp-inline .kpi-tag{display:inline-block;vertical-align:middle;background:#ffedd5;color:#9a3412;border-radius:20px;padding:4px 9px;margin:3px 7px 3px 0;font:700 12px/1.3 system-ui,sans-serif}',
       'body .kp-inline .kpi-title{display:inline;color:inherit;font:700 16px/1.55 system-ui,sans-serif;vertical-align:middle}',
       'body .kp-inline .kpi-text{display:block;color:inherit;font:400 15px/1.55 system-ui,sans-serif;margin:4px auto 0;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere;text-align:center}',
-      'body .kp-inline a.kpi-link{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;min-height:44px;min-width:0;padding:9px 18px;border:0;background:#c2410c;color:white;border-radius:10px;text-decoration:none;font:700 15px/1.45 system-ui,sans-serif;margin:0;cursor:pointer;text-align:center}',
+      'body .kp-inline a.kpi-link,#consultApp .kp-inline a.kpi-link{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;min-height:44px;min-width:0;padding:9px 18px;border:0;background:#c2410c;color:#fff!important;border-radius:10px;text-decoration:none!important;font:700 15px/1.45 system-ui,sans-serif;margin:0;cursor:pointer;text-align:center}',
       'body .kp-inline a.kpi-link:hover{background:#9a3412}body .kp-inline a.kpi-link:focus-visible{outline:3px solid #1d4ed8;outline-offset:4px}',
       '@media(max-width:600px){body .kp-inline{margin:20px auto}body .kp-inline .kpi-house{padding:12px;gap:10px}}',
       '@media(prefers-color-scheme:dark){body .kp-inline .kpi-house{background:#16202b;color:#fff7ed;border-color:#fb923c}body .kp-inline .kpi-label{color:#8591a4}}',
@@ -89,7 +89,7 @@
         es:['¿Hacemos una pausa?','Despeja la mente con un juego corto.','Elegir un juego','Una nueva lectura','Prueba las primeras páginas de un libro.','Ver libros']
       };
       var pick=kind==='ad'&&(/^(shop-category-0|store-popular)$/.test(key)||(/^book-read-/.test(key)&&n%3===1))?'play':
-        kind==='ad'&&(/^shop-category-1$/.test(key)||(/^book-read-/.test(key)&&n%3===2))?'store':'';
+        kind==='ad'&&(/^(?:shop-category-1|consult-intro)$/.test(key)||(/^book-read-/.test(key)&&n%3===2))?'store':'';
       if(pick){
         var row=crossLinks[lang],pos=pick==='play'?0:3;
         link.href='/'+pick+'/'+lang+'/';link.textContent=row[pos+2];
@@ -105,12 +105,13 @@
     box.__cancelAd=function(){var h=box.querySelector('.kpi-unit');if(h&&h.__cancelAd)h.__cancelAd();};
     var provider=w.KPDisplay||w.KPV15, config=(w.MONETIZE||{}).adsense||{};
     if(kind!=='ad'||trial()||requested.has(key)||!provider||!provider.request){house();return box;}
-    var host=elem('div','kpi-unit'),ad=d.createElement('ins');
+    var template=key==='consult-intro'&&d.getElementById('consultAdUnit');
+    var host=elem('div','kpi-unit'),ad=template?template.content.firstElementChild.cloneNode(false):d.createElement('ins');
     box.dataset.kpMode='pending'; box.setAttribute('aria-label',t[0]);
     box.append(elem('span','kpi-label',t[0]),host);
     ad.style.display='block';
-    ad.dataset.adClient=config.client||'ca-pub-5399070090279363';
-    ad.dataset.adSlot=(config.slots||{})['in-article']||'2322607975';
+    ad.dataset.adClient=ad.dataset.adClient||config.client||'ca-pub-5399070090279363';
+    ad.dataset.adSlot=ad.dataset.adSlot||(config.slots||{})['in-article']||'2322607975';
     ad.dataset.adFormat='horizontal';ad.dataset.fullWidthResponsive='false';
     provider.request(host,ad,function(){return hidden()||trial();},function(ok){
       if(!ok)house(); else box.dataset.kpMode='filled';
@@ -712,7 +713,7 @@
     if (initialized) return;
     initialized = true;
     try { if (KIND === 'store') initStore(); else if (KIND === 'shop') initCatalogLayout(); } catch (e1) {}
-    try { if (KIND === 'fortune') initFortune(); } catch (e4) {}
+    try { if (KIND === 'fortune' && !document.getElementById('consultApp')) initFortune(); } catch (e4) {}
     try { if (KIND === 'pet') initPet(); } catch (e2) {}
     try { if (KIND === 'shop' || KIND === 'community' || KIND === 'fortune' || KIND === 'tarot' || KIND === 'play') initSlotFallback(); } catch (e3) {}
   }

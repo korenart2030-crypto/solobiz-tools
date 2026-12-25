@@ -316,3 +316,23 @@ html body:has(> [data-live-banner] + .app #modeLabel):has(#kphFloat) > [data-liv
     display: inline-flex;
   }
 }
+
+html body #kphFloat.kphf .kphf-ticket:is(.kphf-word,.is-vip){
+  box-sizing:border-box;flex:none;min-height:44px;height:auto;max-width:62px;
+  padding:5px 4px;white-space:normal;overflow-wrap:anywhere;
+  font-size:14px;line-height:1.16;text-align:center;
+}
+html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket.kphf-word{
+  max-width:54px;padding-inline:2px;font-size:13px;
+}
+@media (max-width:760px){
+  html body:has(#kphFloat) #recent-favs .rfs__box:has([data-kcx-pill]){
+    padding-right:68px!important;
+  }
+  html body:has(#kphFloat) #recent-favs .kcx-pillwrap{
+    min-width:0;
+  }
+  html body:has(#kphFloat) #recent-favs .kcx-pill{
+    overflow-wrap:anywhere;
+  }
+}

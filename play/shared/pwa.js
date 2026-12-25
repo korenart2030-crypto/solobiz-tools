@@ -124,7 +124,7 @@
   try {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        try { navigator.serviceWorker.register('../sw.js?v=20261225w5', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e1) {} }).catch(function () {}); } catch (e) {}
+        try { navigator.serviceWorker.register('../sw.js?v=20261225w6', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e1) {} }).catch(function () {}); } catch (e) {}
       });
     }
   } catch (e) {}

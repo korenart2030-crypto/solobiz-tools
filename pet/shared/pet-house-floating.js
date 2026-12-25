@@ -174,7 +174,7 @@
           '</svg>' +
           '<span class="kphf-face"><img class="kphf-img" alt="" decoding="async"></span>' +
         '</button>' +
-        '<button type="button" class="kphf-ticket" data-mpf="tickets" data-ticket-count="1" aria-label="0">0</button>' +
+        '<button type="button" class="kphf-ticket" data-mpf="tickets" aria-label="0">0</button>' +
       '</div>' +
       '<div class="kphf-panel" role="dialog" aria-modal="false" hidden>' +
         '<button type="button" class="kphf-x" aria-label="Close">×</button>' +
@@ -200,6 +200,10 @@
     elHouse = root.querySelector('.kphf-house');
     elImg = root.querySelector('.kphf-img');
     elTicket = root.querySelector('.kphf-ticket');
+    syncTicket();
+    document.addEventListener('kp:tickets-changed', syncTicket);
+    document.addEventListener('ktl:tickets', syncTicket);
+    document.addEventListener('km:member', syncTicket);
     elPanel = root.querySelector('.kphf-panel');
     elX = root.querySelector('.kphf-x');
     elPImg = root.querySelector('.kphf-pimg');
@@ -619,26 +623,24 @@
   }
   function tkLabel(n, vip) {
     if (vip) return ({ ko: 'VIP 무제한', ja: 'VIP 無制限', zh: 'VIP 無限', de: 'VIP Unbegrenzt', fr: 'VIP Illimité', es: 'VIP Ilimitado' }[LANG] || 'VIP Unlimited');
-    var suf = ({ ko: '장', ja: '枚', zh: '張' }[LANG] || '');
-    return String(n) + suf;
+    var unit = { ko: '장', ja: '枚', zh: '張', en: n === 1 ? ' pass' : ' passes',
+      de: n === 1 ? ' Pass' : ' Pässe', fr: ' pass', es: n === 1 ? ' pase' : ' pases' };
+    return String(n) + (unit[LANG] || unit.en);
   }
 
   function syncTicket() {
     try {
       if (!elTicket) return;
       var hb = document.querySelector('#mpf .mpf-ubtn--ticket, #mpf [data-mpf="tickets"]');
+      var info;
       if (hb) {
-        var txt = (hb.textContent || '').trim();
-        if (txt && elTicket.textContent !== txt) elTicket.textContent = txt;
-        var vip = hb.classList.contains('is-vip');
-        elTicket.classList.toggle('is-vip', vip);
-        elTicket.setAttribute('aria-label', hb.getAttribute('aria-label') || txt);
-        elTicket.setAttribute('data-ticket-n', hb.getAttribute('data-ticket-n') || '');
-        return;
-      }
-      /* #mpf 없음 → 실제 잔액으로 표시 (0장 오표시 0건) */
-      var info = tkBalance();
+        var value = hb.getAttribute('data-ticket-n') || (hb.textContent.match(/[0-9]+/) || ['0'])[0];
+        var ledger = global.KPTicketLedger;
+        var n = ledger && typeof ledger.total === 'function' ? ledger.total() : value;
+        info = { n: Math.max(0, Math.round(tkNum(n))), vip: hb.classList.contains('is-vip') };
+      } else info = tkBalance();
       var label = tkLabel(info.n, info.vip);
+      elTicket.classList.toggle("kphf-word", /^(en|de|fr|es)$/.test(LANG));
       if (elTicket.textContent !== label) elTicket.textContent = label;
       elTicket.classList.toggle('is-vip', !!info.vip);
       elTicket.setAttribute('aria-label', label);
