@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v22-20261226y17';
+const CACHE = 'korenart-pwa-v23-20261226p18';
 const CORE = [
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
@@ -113,14 +113,29 @@ async function fallback(request, info, failure) {
   }) : Response.error());
 }
 
+// Only public, explicitly versioned assets share the fast path. HTML and data stay live.
+function revisioned(request, info) {
+  return !info.page && /\.(?:css|m?js|woff2?|svg|avif|webp|png|jpe?g|mp3)$/i.test(info.path) &&
+    /^\?v=[a-zA-Z0-9_.-]{4,64}$/.test(new URL(request.url).search);
+}
+async function warm() {
+  const paths = Array.from(new Set(CORE.map(path => new URL(path, self.location.href).href)));
+  async function next() {
+    while (paths.length) {
+      const url = paths.shift();
+      try {
+        const request = new Request(url, {priority:'low',headers:{Accept:/\/$|\.html$/.test(url)?'text/html':'*/*'}});
+        const info = classify(request);
+        if (!info || info.transient) continue;
+        const response = await fetch(request,{cache:revisioned(request,info)?'default':'no-cache'});
+        await remember(request,response,info);
+      } catch (_) {}
+    }
+  }
+  await Promise.all(Array.from({length:4},next));
+}
 self.addEventListener('install', event => {
-  event.waitUntil(Promise.all(CORE.map(async path => {
-    try {
-      const request = new Request(new URL(path, self.location.href), { cache: 'reload', headers: { Accept: /\/$|\.html$/.test(path) ? 'text/html' : '*/*' } });
-      const info = classify(request);
-      if (info && !info.transient) await remember(request, await fetch(request), info);
-    } catch (_) {}
-  })).then(() => self.skipWaiting()));
+  event.waitUntil(warm().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -141,8 +156,23 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
-  const network = Promise.resolve().then(() => fetch(request, { cache: 'no-cache' }));
-  event.waitUntil(network.then(response => remember(request, response, info)).catch(() => {}));
-  event.respondWith(network.then(response => response.status >= 500 ?
-    fallback(request, info, response) : response, () => fallback(request, info)));
+  // Match the complete URL within this deployment. Never reuse a different revision online.
+  const fast = revisioned(request,info) && request.cache !== 'reload' && request.cache !== 'no-cache';
+  let write;
+  const result = (async () => {
+    if (fast) {
+      try {
+        const hit = await caches.match(request, {cacheName:CACHE});
+        if (hit && publicResponse(hit,info)) return hit;
+      } catch (_) {}
+    }
+    try {
+      const response = await fetch(request, {cache:fast?'default':'no-cache'});
+      if (response.status >= 500) return fallback(request,info,response);
+      write = remember(request,response,info);
+      return response;
+    } catch (_) { return fallback(request,info); }
+  })();
+  event.waitUntil(result.then(() => write).catch(() => {}));
+  event.respondWith(result);
 });

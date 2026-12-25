@@ -2365,7 +2365,18 @@
       (document.head || document.documentElement).appendChild(st);
     } catch (e) {}
   }
+  // A second tap on the winning tile must not activate the newly inserted offer.
+  var offerGuard = new WeakMap();
+  document.addEventListener('click', function (event) {
+    if (!event.detail || !event.target.closest || !event.target.closest('[data-vip-link]')) return;
+    var box = event.target.closest('.result--modal');
+    if (box && performance.now() < offerGuard.get(box)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
   function attachResultClose(box) {
+    if (box) offerGuard.set(box, performance.now() + 420);
 
     try { KP._curGameEnded = true; document.body.setAttribute('data-kp-game-ended', '1'); } catch (eEnd) {}
     if (!box || box.__kpResClose) return box;
@@ -3439,9 +3450,7 @@
           try { if (window.KP && KP.track) KP.track('sw_controllerchange_deferred', { reason: why || 'pending_only' }); } catch (e) {}
         });
       } catch (e) {}
-      try {
-        navigator.serviceWorker.ready.then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
-      } catch (e) {}
+  
       /* 다음 새로 열기: 새 SW가 이미 이 페이지를 제어하므로 이전 보류 플래그만 정리한다 */
       try { setTimeout(function () { try { if (!isPlaying()) clearPending(); } catch (e) {} }, 0); } catch (e) {}
     } catch (e) {}
