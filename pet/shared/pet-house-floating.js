@@ -52,7 +52,7 @@
   w.KPSnackCard=function(locale,options){
     const o=options||{},lang=String(locale||'').toLowerCase().split('-')[0],t=copy[lang]||copy.en;
     styles();
-    const live=lang==='ko'&&o.available===true;
+    const ui={"ko":["₩2,900","선택됨","선택하기","구매하기","구독하고 2배 받기","결제 이메일은 로그인 주소와 같아야 합니다. 결제 시점의 구독 여부가 적용됩니다.","이메일 로그인 후 구매할 수 있어요.","구독과 별도인 1회 결제입니다.","구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요."],"en":["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."],"ja":["¥360","選択中","選択する","購入する","定期購読でおやつが2倍","ログインと同じメールアドレスでお支払いください。決済時の購読状況で個数が決まります。","購入にはログインが必要です。","定期購読とは別の一回払いです。","お支払い前に返金条件をご確認ください。"],"zh":["NT$80","已選取","選擇","購買","訂閱享雙倍點心","請使用登入時的電子信箱付款。數量依付款時的訂閱狀態決定。","請先登入再購買。","單次付款，訂閱費另計。","付款前請先確認退款條件。"],"de":["2,10 €","Ausgewählt","Auswählen","Kaufen","Mit Abo doppelt so viele Leckerlis","Bezahle mit deiner Anmeldeadresse. Dein Abo zum Zahlungszeitpunkt bestimmt die Menge.","Melde dich zum Kauf an.","Einmalzahlung, unabhängig vom Abo.","Prüfe vor dem Kauf die Erstattungsbedingungen."],"fr":["2,10 €","Sélectionné","Choisir","Acheter","S’abonner pour doubler les friandises","Utilisez votre adresse de connexion. La quantité dépend de votre abonnement au moment du paiement.","Connectez-vous pour acheter.","Achat unique, en plus de l’abonnement.","Vérifiez les conditions de remboursement avant de payer."],"es":["2,10 €","Seleccionado","Elegir","Comprar","Suscríbete para recibir el doble","Paga con el correo de tu cuenta. La cantidad depende de tu suscripción al pagar.","Inicia sesión para comprar.","Pago único aparte de la suscripción.","Consulta las condiciones de reembolso antes de pagar."]}[lang]||["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."];const live=o.available===true;
     const sale=live&&!w.GAMEOK_APP_MODE&&d.documentElement.getAttribute('data-app-mode')!=='store';
     const selected=(o.vip||o.selected===20)?20:10;
     const section=create('section','','kps-offer');
@@ -67,12 +67,12 @@
       if(n===selected)tile.classList.add('is-current');
       const title=create('div',t[plus?3:2],'kps-kind');
       if(plus)title.append(create('span',t[4]));
-      tile.append(title,create('div',plus?t[5]:'₩2,900','kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'),create('div',t[7].replace('{n}',n),'kps-credits'),create('div',t[plus?9:8]));
+      tile.append(title,create('div',ui[0],'kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'),create('div',t[7].replace('{n}',n),'kps-credits'),create('div',t[plus?9:8]));
       if(sale){
-        const text=o.onChoose?(n===selected?'선택됨':'선택하기'):(plus?'구독 회원으로 구매':'일반 회원으로 구매');
+        const text=o.onChoose?(n===selected?ui[1]:ui[2]):ui[3];
         const b=create('button',text,'kps-buy');
         b.type='button';b.setAttribute('aria-pressed',String(n===selected));
-        b.setAttribute('aria-label',(plus?'구독 회원 20개':'일반 회원 10개')+' · 2,900원 · '+text);
+        b.setAttribute('aria-label',t[plus?3:2]+' · '+t[6].replace('{n}',n)+' · '+ui[0]+' · '+text);
         tile.append(b);
         tile.addEventListener('click',function(e){
           e.preventDefault();e.stopPropagation();
@@ -84,7 +84,7 @@
           function start(){
             b.disabled=false;
             if(w.KPPetSnacks&&w.KPPetSnacks.open){w.KPPetSnacks.open(n,b);return;}
-            b.textContent='다시 불러오기';
+            b.textContent=t[15];
           }
           if(w.KPPetSnacks&&w.KPPetSnacks.open){start();return;}
           b.disabled=true;
@@ -100,7 +100,7 @@
     section.append(h,row,create('div',t[12],'kps-note'),create('div',live?t[13]:t[14],'kps-note'));
     if(o.vip)section.append(create('div',t[11],'kps-current'));
     else if(sale){
-      section.append(create('div','20개는 구독 가입 후 구매할 수 있어요.','kps-note'));
+      section.append(create('div',ui[5],'kps-note'));
     } else if(typeof o.onSubscribe==='function'){
       const btn=create('button',t[10],'kps-upgrade');
       btn.type='button';btn.addEventListener('click',function(e){e.stopPropagation();o.onSubscribe(e);});section.append(btn);
@@ -435,7 +435,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=20261226s16';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=r26c1';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -455,7 +455,7 @@
       if(sub&&typeof sub.open==='function')sub.open();
       else location.assign('/store/'+LANG+'/#adfree-sub');
     }
-    var create=function(){return global.KPSnackCard(LANG,{vip:subscribed,available:LANG==='ko',onSubscribe:subscribe});};
+    var create=function(){return global.KPSnackCard(LANG,{vip:subscribed,available:true,onSubscribe:subscribe});};
     function replace(host){
       var prev=host.querySelector('.kps-offer[data-pet-offer]');
       if(prev&&prev.dataset.plan===(subscribed?'vip':'standard'))return;
@@ -879,7 +879,7 @@
       }
       var js = document.createElement('script');
       js.id = 'kpb-js';
-      js.src = '/pet/shared/pet-event-bubble.js?v=20261226s16';
+      js.src = '/pet/shared/pet-event-bubble.js?v=r26c1';
       document.head.appendChild(js);
     }
     /* pet-core 가 이미 window.korenPet 을 만들었으므로 그 객체에 getHouseAnchorRect 를 얹는다 */
@@ -1351,7 +1351,7 @@
     anchors.forEach(function(slot,node){
       var box=d.createElement('div');
       box.dataset.kpPack=slot.stamp;
-      var card=w.KPSnackCard(slot.lang,{vip:vip,available:slot.lang==='ko',onSubscribe:function(){offer(node,slot.lang);}});
+      var card=w.KPSnackCard(slot.lang,{vip:vip,available:true,onSubscribe:function(){offer(node,slot.lang);}});
       if(!card)return;
       box.appendChild(card);
       node.after(box);
