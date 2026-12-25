@@ -1,19 +1,4 @@
-/* ============================================================================
-   KORENART · GAMEOK — Fortune 3-ticket gate + clean A4 print / PDF (2026-12-23)
-   7 languages: ko · en · ja · zh · de · fr · es   (100% native copy)
-   ----------------------------------------------------------------------------
-   Spec: work/roadmap/fortune-3ticket-gate-print-spec-2026-12-23.md
-   · Free hook      : summary / natal chart board / elements / zodiac (no login, no ticket)
-   · 3 tickets      : full detailed reading + clean A4 print / PDF button
-   · Subscribers VIP: unlimited, zero ticket deduction
-   · Same birth data (date|hour|gender|calendar|type hash in localStorage) stays
-     unlocked after paying once → reloading / printing never double-charges.
-   · Transparent pre-action notice in TWO places (form submit area + right above
-     the unlock button); truthful rule: eBook PDF/EPUB downloads = single-book lifetime · monthly 1 book · annual 13 books (12+1 bonus) on payment.
-   · @media print: 0% ads / 0% affiliate / 0% missions / 0% nav/buttons for
-     both 3-ticket unlockers and subscribers; white paper, #10368B navy rules,
-     A4 margins, ONE source line at the very bottom (KORENART · korenart.kr).
-   ============================================================================ */
+/* Fortune summaries, detailed readings and printing. */
 (function (g) {
   'use strict';
   var doc = document;
@@ -21,14 +6,7 @@
   if (LANG === 'zh') LANG = 'zh';
   if (['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'].indexOf(LANG) < 0) LANG = 'ko';
 
-  var COST = 3;                              /* TICKET_COST = 3 */
-  var K_UNLOCK = 'fx_unlock_v1';             /* { keys: { "<hash>": ts } } */
-  var K_TK = 'knplay_tickets_v1';            /* same keys as ticket-loop.js / core.js */
-  var K_SHARED = 'korenart_pickle_bonus_v1';
-  var K_MEMBER = 'korenart_member_v1';
-  var K_WELCOME = 'korenart_welcome_credit_v1';
-
-  /* ---------- 7-country copy (native, no Korean/English leak) ---------- */
+  var COST = 3;
   var G = {
     ko: {
       preLead: '📄 요약은 무료입니다. 상세 풀이 전체 + 광고·제휴·홍보 없는 깔끔한 A4 인쇄/PDF 저장 = 열람권 3장',
@@ -164,36 +142,48 @@
   };
   function _cta() { return CTA[LANG] || CTA.ko; }
 
-  /* ── 2026-12-24 — 통합 보관함(내 사주·타로) 영구 저장 · 다시 열기 ── */
+  var messages = {
+    ko: ['로그인 후 상세 풀이 보기', '확인하지 못했습니다. 다시 시도해 주세요.', '출생 정보와 함께 내 보관함에 저장'],
+    en: ['Sign in to view the full reading', 'Could not confirm. Please try again.', 'Save this reading and birth details to My Vault'],
+    ja: ['ログインして詳細鑑定を見る', '確認できませんでした。もう一度お試しください。', '出生情報とともにマイ保管庫に保存'],
+    zh: ['登入後查看詳細解讀', '無法確認，請再試一次。', '將解讀與出生資料一起存入我的保管庫'],
+    de: ['Anmelden und vollständige Deutung ansehen', 'Bestätigung fehlgeschlagen. Bitte erneut versuchen.', 'Deutung und Geburtsdaten im Tresor speichern'],
+    fr: ['Se connecter pour lire l’analyse complète', 'Vérification impossible. Veuillez réessayer.', 'Enregistrer la lecture et les données de naissance dans mon coffre'],
+    es: ['Inicia sesión para ver la lectura completa', 'No se pudo confirmar. Vuelve a intentarlo.', 'Guardar la lectura y los datos de nacimiento en mi bóveda']
+  }[LANG];
   var K_MTOKEN = 'korenart_member_token_v1';
-  var K_REPLAY = 'fx_replay_v1';
   var API_BASE = String((g.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api')).replace(/\/+$/, '');
   function memberToken() { try { return localStorage.getItem(K_MTOKEN) || ''; } catch (e) { return ''; } }
-  function replayItem() { try { var o = JSON.parse(localStorage.getItem(K_REPLAY) || 'null'); return (o && o.key) ? o : null; } catch (e) { return null; } }
-  function isReplayKey(k) { var it = replayItem(); return !!(it && it.key === k); }
   function vaultUrl() { return 'https://korenart.kr/store/vault/' + (LANG === 'ko' ? '' : LANG + '/'); }
-  function saveVault(silent) {
-    if (!cur || !cur.rpt || !cur.rpt.input) return;
-    var mt = memberToken();
-    if (!mt) return;
-    if (cur.savedFor === cur.key) return;
-    cur.savedFor = cur.key;
-    var label = '';
-    try { var bl = doc.getElementById('birth-line'); if (bl) label = String(bl.textContent || '').trim(); } catch (e) {}
-    if (!label) label = String(cur.rpt.birthLine || '').trim();
-    var payload = { kind: cur.type, lang: LANG, key: cur.key, label: String(label || '').slice(0, 150), input: cur.rpt.input };
-    fetch(API_BASE + '/vault/fortune', {
-      method: 'POST', cache: 'no-store',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + mt },
-      body: JSON.stringify(payload)
-    }).then(function (r) { return r.json().catch(function () { return null; }); })
-      .then(function (j) {
-        if (j && j.ok) {
-          try { doc.documentElement.setAttribute('data-fx-vault', 'saved'); } catch (e0) {}
-          try { var n = doc.querySelector('[data-fx-vault-note]'); if (n) n.textContent = _cta().saved; } catch (e1) {}
-        } else { cur.savedFor = ''; }
-      })
-      .catch(function () { cur.savedFor = ''; });
+  async function saveVault() {
+    var entry = cur;
+    if (!authorized() || entry.saving || entry.saved) return;
+    var turn = entry.turn;
+    var button = entry.root.querySelector('[data-fx-save]');
+    var note = entry.root.querySelector('[data-fx-vault-note]');
+    var birth = entry.root.querySelector('#birth-line');
+    var label = String((birth && birth.textContent) || entry.rpt.birthLine || '').trim();
+    entry.saving = true;
+    button.disabled = true;
+    try {
+      var response = await fetch(API_BASE + '/vault/fortune', {
+        method: 'POST', cache: 'no-store', redirect: 'error',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + entry.owner },
+        body: JSON.stringify({kind:entry.type,lang:LANG,key:entry.key,label:label.slice(0,150),input:entry.rpt.input})
+      });
+      var reply = await response.json();
+      if (!current(entry, turn)) return;
+      if (!response.ok || !reply || !reply.ok) throw new Error();
+      entry.saved = true;
+      doc.documentElement.setAttribute('data-fx-vault', 'saved');
+      button.classList.add('fx-hidden');
+      entry.root.querySelector('[data-fx-vault-link]').classList.remove('fx-hidden');
+      note.textContent = _cta().saved;
+    } catch (_) {
+      if (current(entry, turn)) note.textContent = messages[1];
+    } finally {
+      if (current(entry, turn)) { entry.saving = false; button.disabled = false; }
+    }
   }
 
   var DATE_LOCALE = { ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-TW', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES' }[LANG] || 'en-US';
@@ -201,115 +191,25 @@
   /* ---------- tiny helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function pad2(n) { n = parseInt(n, 10) || 0; return (n < 10 ? '0' : '') + n; }
-  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function fmt(tpl, vars) {
     return String(tpl == null ? '' : tpl).replace(/\{(\w+)\}/g, function (m, k) { return (vars && vars[k] !== undefined && vars[k] !== null) ? String(vars[k]) : m; });
   }
-  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-  function jget(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
-  function jset(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
   function nowStr() {
     try { return new Intl.DateTimeFormat(DATE_LOCALE, { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date()); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
   }
   function mkEl(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 
-  /* ---------- VIP / ticket balance (same storage pattern as ticket-loop.js) ---------- */
-  function isVip() {
-    try { if (g.KTlLoop && typeof g.KTlLoop.isVip === 'function' && g.KTlLoop.isVip()) return true; } catch (e0) {}
-    try {
-      if (ls('korenart_adfree_v1') === '1' || ls('knplay_adfree_v1') === '1') return true;
-      if (g.KP_AD_FREE === true) return true;
-      var u = jget('korenart_user_v1'); if (u && (u.ad_free === true || u.adFree === true)) return true;
-      var m = jget(K_MEMBER);
-      if (m) {
-        if (m.ad_free === true) return true;
-        if (m.ad_free === false) return false;
-        if (m.ad_free_until) { var tt = Date.parse(m.ad_free_until); if (isFinite(tt) && tt > Date.now()) return true; }
-      }
-    } catch (e1) {}
-    return false;
-  }
-  function sharedRemaining() {
-    try {
-      var o = jget(K_SHARED);
-      if (o == null) return 0;
-      if (typeof o === 'number') return Math.max(0, o);
-      var cur = num(o.remaining) || 0;
-      if (o.at && (Date.now() - num(o.at)) > 30 * 24 * 3600 * 1000) cur = 0;
-      return Math.max(0, cur);
-    } catch (e) { return 0; }
-  }
-  function welcomeLeft() {
-    try {
-      var wc = jget(K_WELCOME);
-      if (wc && !wc.used && !(wc.at && (Date.now() - num(wc.at)) > 90 * 24 * 3600 * 1000)) return Math.max(0, num(wc.n));
-    } catch (e) {}
-    return 0;
-  }
   function total() {
-    try { if (g.KPTicketLedger && typeof g.KPTicketLedger.total === 'function') return Math.max(0, Math.round(num(g.KPTicketLedger.total()))); } catch (eL) {}
-    try { if (g.KTlLoop && typeof g.KTlLoop.total === 'function') return Math.max(0, Math.round(num(g.KTlLoop.total()))); } catch (e0) {}
-    var tk = jget(K_TK) || {};
-    var m = jget(K_MEMBER);
-    var credits = (m ? Math.max(0, num(m.free_credits)) : 0) + sharedRemaining() + welcomeLeft();
-    credits = Math.max(credits, num(tk.count), sharedRemaining());
-    return Math.max(0, Math.round(credits));
+    var ledger = g.KPTicketLedger;
+    return memberToken() && ledger && ledger.total ? ledger.total() : 0;
   }
-  /* Deduct n tickets using the existing KTlLoop.spend (same path as exchangeTicket).
-     Fallback covers member.free_credits / welcome credit which KTlLoop.total() counts
-     but KTlLoop.spend() does not decrement (known Worker-side gap — see REPORT.md). */
-  function spendTickets(n) {
-    try {
-      if (g.KPTicketLedger && typeof g.KPTicketLedger.spend === 'function') {
-        var rL = g.KPTicketLedger.spend(n, { kind: 'fortune', source: 'fortune_gate', allowMember: true });
-        if (rL && rL.ok) {
-          try { if (g.KTlLoop && g.KTlLoop.refreshBadges) g.KTlLoop.refreshBadges(true); } catch (e2) {}
-          return true;
-        }
-        return false;
-      }
-    } catch (eL) {}
-    if (total() < n) return false;
-    try {
-      if (g.KTlLoop && typeof g.KTlLoop.spend === 'function') {
-        if (g.KTlLoop.spend(n)) return true;
-      }
-    } catch (e0) {}
-    try {
-      var tk = jget(K_TK);
-      if (!tk || typeof tk !== 'object') tk = { count: 0, granted: {}, cleared: {} };
-      var tkc = Math.max(0, num(tk.count));
-      var sh = sharedRemaining();
-      var m = jget(K_MEMBER);
-      var mc = m ? Math.max(0, num(m.free_credits)) : 0;
-      var wc = jget(K_WELCOME);
-      var wl = welcomeLeft();
-      if (Math.max(mc + sh + wl, tkc, sh) < n) return false;
-      var left = n, d;
-      d = Math.min(left, tkc); tkc -= d; left -= d;
-      d = Math.min(left, mc); mc -= d; left -= d;
-      d = Math.min(left, sh); sh -= d; left -= d;
-      d = Math.min(left, wl); wl -= d; left -= d;
-      if (left > 0) return false;
-      tk.count = tkc; jset(K_TK, tk);
-      jset(K_SHARED, { remaining: sh, at: Date.now() });
-      if (m) { m.free_credits = mc; jset(K_MEMBER, m); }
-      if (wc && wc.used !== true && wl < welcomeLeft()) { wc.used = true; jset(K_WELCOME, wc); }
-      try { if (g.KTlLoop && g.KTlLoop.refreshBadges) g.KTlLoop.refreshBadges(true); } catch (e2) {}
-      try { doc.dispatchEvent(new CustomEvent('ktl:tickets', { detail: { total: total(), delta: -n } })); } catch (e3) {}
-      return true;
-    } catch (e4) { return false; }
+  async function fingerprint(key) {
+    var data = new TextEncoder().encode(key);
+    var bytes = new Uint8Array(await g.crypto.subtle.digest('SHA-256', data));
+    return Array.from(bytes, function (n) { return n.toString(16).padStart(2, '0'); }).join('');
   }
 
-  /* ---------- same-person / same-reading unlock memory ---------- */
-  function loadStore() {
-    var o = jget(K_UNLOCK);
-    if (!o || typeof o !== 'object' || !o.keys || typeof o.keys !== 'object') o = { keys: {} };
-    return o;
-  }
-  function isKeyUnlocked(k) { var o = loadStore(); return !!(o.keys && o.keys[k]); }
-  function rememberKey(k) { var o = loadStore(); o.keys[k] = Date.now(); jset(K_UNLOCK, o); }
   function readingKey(type, inp) {
     var gEl = doc.querySelector('input[name="gender"]:checked');
     var gender = (inp && inp.gender) || (gEl ? gEl.value : 'male');
@@ -454,11 +354,13 @@
     bar.innerHTML =
       '<span class="fx-unlocked-badge" data-fx-unlocked-badge="1"></span>' +
       '<button type="button" class="fx-print-btn" id="fx-print-btn" data-fx="print">' + esc(T.printBtn) + '</button>' +
-      (memberToken() ? '<a class="fx-vault-link" href="' + esc(vaultUrl()) + '" data-fx-vault-link="1">' + esc(_cta().vaultLink) + '</a>' : '') +
-      '<small class="fx-print-note">' + esc(T.convLine + ' ' + T.truthLine) + ' <span data-fx-vault-note="1"></span></small>';
+      '<button type="button" class="fx-vault-link" data-fx-save="1">' + esc(messages[2]) + '</button>' +
+      '<a class="fx-vault-link fx-hidden" href="' + esc(vaultUrl()) + '" data-fx-vault-link="1">' + esc(_cta().vaultLink) + '</a>' +
+      '<small class="fx-print-note">' + esc(T.convLine + ' ' + T.truthLine) + ' <span data-fx-vault-note="1" role="status"></span></small>';
     var head = root.querySelector('#fx-print-head');
     if (head && head.parentNode === root) insertAfter(head, bar);
     else root.insertBefore(bar, root.firstChild);
+    bar.querySelector('[data-fx-save]').addEventListener('click', saveVault);
     var pb = bar.querySelector('#fx-print-btn');
     if (pb) pb.addEventListener('click', doPrint);
   }
@@ -466,7 +368,7 @@
   /* ---------- state machine ---------- */
   var cur = null; /* { root, type, rpt, key } */
 
-  function paint(open, vip, paid) {
+  function paint(open, vip) {
     if (!cur) return;
     var root = cur.root, type = cur.type;
     var lockedEls = gateEls(root, type);
@@ -492,7 +394,7 @@
         var tt = box.querySelector('[data-fx-today-text]');
         if (tt) tt.textContent = (type === 'west') ? westToday(cur.rpt) : eastToday(cur.rpt);
         var ub = box.querySelector('#fx-unlock-btn');
-        if (ub) ub.textContent = vip ? _cta().btnVip : _cta().btn;
+        if (ub) ub.textContent = cur.owner ? _cta().btn : messages[0];
         var need = box.querySelector('#fx-need');
         if (need) need.hidden = true;
       }
@@ -500,58 +402,110 @@
     try { doc.documentElement.setAttribute('data-fx-state', open ? (vip ? 'vip' : 'paid') : 'locked'); } catch (e2) {}
   }
 
-  function repaint() {
-    if (!cur) return;
-    var vip = isVip();
-    var paid = isKeyUnlocked(cur.key) || isReplayKey(cur.key);
-    paint(vip || paid, vip, paid);
+  function current(entry, turn) {
+    return !!entry && cur === entry && entry.turn === turn && entry.owner === memberToken() &&
+      entry.root.isConnected && entry.root.contains(entry.box);
   }
-
+  function authorized() {
+    return !!(cur && cur.owner && cur.open && current(cur, cur.turn));
+  }
+  function setBusy(entry, value) {
+    entry.busy = value;
+    var button = entry.box.querySelector('#fx-unlock-btn');
+    button.disabled = value;
+    if (value) button.setAttribute('aria-busy','true');
+    else button.removeAttribute('aria-busy');
+  }
+  function message(entry, text) {
+    var note = entry.box.querySelector('#fx-need');
+    note.textContent = text;
+    note.hidden = !text;
+  }
+  function repaint() {
+    if (!cur || !cur.root.contains(cur.box)) return;
+    var token = memberToken();
+    if (token === cur.owner) return;
+    cur.turn++;
+    cur.owner = token;
+    cur.open = cur.vip = cur.saved = cur.saving = false;
+    cur.root.querySelector('[data-fx-vault-note]').textContent = '';
+    cur.root.querySelector('[data-fx-vault-link]').classList.add('fx-hidden');
+    var button = cur.root.querySelector('[data-fx-save]');
+    button.classList.remove('fx-hidden');
+    button.disabled = false;
+    doc.documentElement.removeAttribute('data-fx-vault');
+    setBusy(cur, false);
+    paint(false, false);
+    if (token) verify(cur, false);
+  }
   function apply() {
     var root = doc.getElementById('report');
     if (!root) return;
-    if (root.querySelector('#fx-lock-box') || root.querySelector('#fx-print-bar')) return; /* already prepared for this render */
+    if (root.querySelector('#fx-lock-box') || root.querySelector('#fx-print-bar')) return;
     var type = detectType(root);
     if (!type) return;
     var rpt = (type === 'west') ? g.__westernReport : g.__fortuneReport;
     if (!rpt || !rpt.input) return;
-    var key = readingKey(type, rpt.input);
-    cur = { root: root, type: type, rpt: rpt, key: key };
-    if (isReplayKey(key)) { try { rememberKey(key); } catch (eR) {} }
+    cur = { root:root, type:type, rpt:rpt, key:readingKey(type,rpt.input), turn:0, owner:null };
     buildPrintParts(root, type, rpt);
     buildLockBox(root, type);
     buildPrintBar(root);
+    cur.box = root.querySelector('#fx-lock-box');
     repaint();
-    /* 2026-12-24 — 열려 있는 상태(3장 해금 기억 · 보관함에서 다시 열기 · 구독자)면 회원 이메일 보관함에 영구 저장 */
-    try { if (isVip() || isKeyUnlocked(key) || isReplayKey(key)) saveVault(true); } catch (eV) {}
   }
 
+  async function verify(entry, requested) {
+    if (!entry.owner || entry.busy || entry.open) return;
+    var turn = entry.turn;
+    setBusy(entry, true);
+    message(entry, '');
+    try {
+      var ledger = g.KPTicketLedger;
+      if (!ledger || typeof ledger.fortune !== 'function') throw new Error();
+      var id = await fingerprint(entry.key);
+      if (!current(entry, turn)) return;
+      var result = await ledger.fortune(id, true);
+      if (!current(entry, turn)) return;
+      if (!result || result.ok !== true || typeof result.unlocked !== 'boolean') throw new Error();
+      if (!result.unlocked && requested) {
+        var have = result.free_credits;
+        if (!Number.isSafeInteger(have) || have < 0) throw new Error();
+        if (have < COST) {
+          message(entry, fmt(T.needMore, { n:COST-have, have:have }));
+          if (g.KTlLoop && g.KTlLoop.openModal) g.KTlLoop.openModal();
+          return;
+        }
+        result = await ledger.fortune(id, false);
+        if (!current(entry, turn)) return;
+        if (!result || result.ok !== true || result.unlocked !== true) throw new Error();
+      }
+      if (!result.unlocked) return;
+      entry.open = true;
+      entry.vip = result.vip === true;
+      paint(true, entry.vip);
+      if (requested) doc.dispatchEvent(new CustomEvent('fx:unlock', {
+        detail:{cost:entry.vip || result.duplicate ? 0 : COST}
+      }));
+    } catch (_) {
+      if (current(entry, turn)) message(entry, messages[1]);
+    } finally {
+      if (current(entry, turn)) setBusy(entry, false);
+    }
+  }
   function onClickUnlock() {
     if (!cur) return;
-    var root = cur.root, box = root.querySelector('#fx-lock-box');
-    if (isVip()) { paint(true, true, false); return; }
-    var ub0 = box ? box.querySelector('#fx-unlock-btn') : null;
-    if (ub0 && (ub0.getAttribute('data-kp-busy') === '1' || (ub0.disabled && ub0.getAttribute('data-fx-busy') === '1'))) return;
-    if (ub0) { try { ub0.setAttribute('data-kp-busy', '1'); ub0.setAttribute('data-fx-busy', '1'); ub0.disabled = true; setTimeout(function () { try { ub0.removeAttribute('data-kp-busy'); ub0.removeAttribute('data-fx-busy'); ub0.disabled = false; } catch (eB) {} }, 800); } catch (eB0) {} }
-    var have = total();
-    var need = box ? box.querySelector('#fx-need') : null;
-    if (have < COST) {
-      if (need) { need.hidden = false; need.textContent = fmt(T.needMore, { n: COST - have, have: have }); }
-      try { if (g.KTlLoop && g.KTlLoop.openModal) g.KTlLoop.openModal(); } catch (e0) {}
+    if (cur.owner !== memberToken()) { repaint(); return; }
+    if (!cur.owner) {
+      if (g.KPTicketLedger && g.KPTicketLedger.login) g.KPTicketLedger.login();
+      else if (g.KORENART_MASTER_FRAME && g.KORENART_MASTER_FRAME.openAuth) g.KORENART_MASTER_FRAME.openAuth('login');
+      else message(cur, messages[1]);
       return;
     }
-    if (!spendTickets(COST)) {
-      if (need) { need.hidden = false; need.textContent = fmt(T.needMore, { n: COST - have, have: have }); }
-      return;
-    }
-    rememberKey(cur.key);
-    paint(true, false, true);
-    try { saveVault(true); } catch (eV) {}
-    try { if (g.KTlLoop && g.KTlLoop.refreshBadges) g.KTlLoop.refreshBadges(true); } catch (e1) {}
-    try { doc.dispatchEvent(new CustomEvent('fx:unlock', { detail: { key: cur.key, cost: COST } })); } catch (e2) {}
+    verify(cur, true);
   }
 
   function prepPrint() {
+    if (!authorized()) { repaint(); return; }
     try {
       var root = doc.getElementById('report');
       if (!root) return;
@@ -561,7 +515,7 @@
       if (pb) pb.classList.add('fx-printing');
     } catch (e) {}
   }
-  function doPrint() { prepPrint(); try { window.print(); } catch (e) {} }
+  function doPrint() { if (!authorized()) { repaint(); return; } prepPrint(); try { window.print(); } catch (e) {} }
 
   /* ---------- boot ---------- */
   var booted = false;
@@ -578,25 +532,22 @@
     }
     apply();
     try { window.addEventListener('beforeprint', prepPrint); } catch (e2) {}
-    try {
-      window.addEventListener('storage', function (ev) {
-        if (!ev || !ev.key) return;
-        if (ev.key === K_MEMBER || ev.key === K_TK || ev.key === K_SHARED || ev.key === K_WELCOME || ev.key === 'korenart_adfree_v1' || ev.key === 'knplay_adfree_v1') repaint();
-      });
-    } catch (e3) {}
-    try { doc.addEventListener('km:member', repaint); } catch (e4) {}
-    try { doc.addEventListener('ktl:tickets', function () { if (cur && !cur.root.querySelector('#fx-lock-box.fx-hidden')) repaint(); }); } catch (e5) {}
+    window.addEventListener('storage', function (ev) {
+      if (!ev.key || ev.key === K_MTOKEN) repaint();
+    });
+    window.addEventListener('pageshow', repaint);
+    doc.addEventListener('visibilitychange', repaint);
+    doc.addEventListener('km:member', repaint);
+    doc.addEventListener('ktl:tickets', repaint);
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
   else setTimeout(boot, 0);
 
   g.FortuneGate = {
-    lang: LANG, COST: COST, T: T, KEY: K_UNLOCK,
-    total: total, spendTickets: spendTickets, isVip: isVip,
-    readingKey: readingKey, isKeyUnlocked: isKeyUnlocked, rememberKey: rememberKey,
-    apply: apply, repaint: repaint, prepPrint: prepPrint,
-    state: function () { return cur ? { key: cur.key, type: cur.type, state: doc.documentElement.getAttribute('data-fx-state') } : null; },
-    setCur: function (o) { cur = o; }
+    lang: LANG, COST: COST, T: T, total: total,
+    isVip: function () { return authorized() && cur.vip; },
+    readingKey: readingKey, apply: apply, repaint: repaint, prepPrint: prepPrint,
+    state: function () { return cur ? { type: cur.type, state: doc.documentElement.getAttribute('data-fx-state') } : null; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -126,7 +126,7 @@
       function drawCard() { if (di >= deck.length - 4) { deck = makeDeck(rnd); di = 0; } return deck[di++]; }
       function setMsg(txt, bad) { msg.textContent = txt || ''; msg.className = 'v6msg sdt__msg' + (bad ? ' is-bad' : ''); }
       function paint() {
-        chip.textContent = Lf('chip', { me: me, ai: ai, r: Math.min(cfg.rounds, round + (roundState ? 0 : 1)), n: cfg.rounds });
+        chip.textContent = Lf('chip', { me: me, ai: ai, r: Math.min(cfg.rounds, round + 1), n: cfg.rounds });
         var rs = roundState;
         var pot = rs ? rs.pot : 0;
         potEl.textContent = rs ? Lf('potLine', { n: pot }) : L('potEmpty');
@@ -168,13 +168,6 @@
         }
       }
 
-      function nextRound() {
-        if (over) return;
-        roundState = null;
-        if (round >= cfg.rounds && me !== ai) { finish(); return; }
-        setMsg(L('statusReceive'));
-        paint();
-      }
       function deal() {
         if (over || roundState) return;
         KP.v6.sfx('card');
@@ -206,7 +199,7 @@
         setMsg(L('aiThinking'));
         paint();
         setTimeout(function () {
-          if (!alive || !roundState) return;
+          if (!alive || roundState !== rs || rs.phase !== 'ai_wait') return;
           var lv = cfg.lv; /* 1..8 */
           var r = rs.aiHand.r;
           var strength = r >= 300 ? 0.95 : (r >= 90 ? 0.8 : (r >= 45 ? 0.55 : (r >= 33 ? 0.38 : 0.15)));
@@ -222,7 +215,7 @@
             /* 카드 공개 없이 바로 종료 */
             roundState = rs;
             paint();
-            setTimeout(function () { if (alive) endRound('p'); }, 700);
+            setTimeout(function () { if (alive && roundState === rs) endRound('p'); }, 700);
             return;
           }
           if (strength > 0.68 && rnd() < 0.35 + lv * 0.04) {
@@ -241,10 +234,13 @@
       function humanCall() {
         if (over || !roundState || roundState.phase !== 'bet') return;
         var rs = roundState;
-        rs.meCommitted += ANTE; rs.pot += ANTE;
+        rs.phase = 'calling';
+        rs.meCommitted += ANTE;
+        rs.aiCommitted += ANTE;
+        rs.pot = rs.meCommitted + rs.aiCommitted;
         setMsg(L('aiCallMsg'));
         paint();
-        setTimeout(function () { if (alive) revealAndResolve(); }, 420);
+        setTimeout(function () { if (alive && roundState === rs && rs.phase === 'calling') revealAndResolve(); }, 420);
       }
       function humanCallRaise() {
         if (over || !roundState || roundState.phase !== 'raised') return;
@@ -253,7 +249,7 @@
         revealAndResolve();
       }
       function revealAndResolve() {
-        if (over || !roundState) return;
+        if (over || !roundState || roundState.phase === 'reveal') return;
         var rs = roundState;
         rs.phase = 'reveal';
         KP.v6.sfx('card');
@@ -265,10 +261,10 @@
         else if (cmp < 0) { winner = 'a'; ai += wager; me -= wager; setMsg(Lf('loseRoundMsg', { my: handName(rs.meHand), ai: handName(rs.aiHand), loss: wager }), true); KP.v6.sfx('lose'); }
         else { setMsg(Lf('drawRoundMsg', { my: handName(rs.meHand), ai: handName(rs.aiHand) }), false); winner = null; }
         paint();
-        setTimeout(function () { if (alive) endRound(winner); }, 1300);
+        setTimeout(function () { if (alive && roundState === rs) endRound(winner); }, 1300);
       }
       function endRound(winner) {
-        if (over) return;
+        if (over || !roundState) return;
         round++;
         if (winner && roundState) {
           /* 2026-12-22 — 피아 위치 배지 콜아웃(나=아래·상대=위) + 찰진 음성(한국어 페이지) */
@@ -282,7 +278,7 @@
         paint();
         if (round >= cfg.rounds && me !== ai) { finish(); return; }
         if (round >= cfg.rounds + 2) { finish(); return; }  /* 연장 최대 2판 */
-        setTimeout(function () { if (alive) nextRound(); }, 450);
+        setTimeout(function () { if (alive && !over && !roundState) setMsg(L('statusReceive')); }, 450);
       }
       function finish() {
         if (over) return;

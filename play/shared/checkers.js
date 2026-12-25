@@ -164,7 +164,7 @@
         over = true; busy = false;
         if (D) { statusText(KP.t('duelDraw')); D.finish('draw', {}); return; }
         status.textContent = KP.t('drawTitle');
-        holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: msg || KP.t('drawTitle') }));
+        holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: msg || KP.t('drawTitle') }));
       }
       var status = KP.h('div', { class: 'statusbar', 'aria-live': 'polite' });
       var holder = KP.h('div');

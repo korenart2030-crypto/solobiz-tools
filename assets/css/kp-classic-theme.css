@@ -2142,35 +2142,189 @@ html body #mpf :is(a,button):focus-visible{outline:3px solid currentColor;outlin
 }
 html:not([data-mpf-page="shop"]) body{--ui-line:#d2ddec;--ui-accent:#10368b;--ui-ink:#112441;--ui-muted:#465970;--ui-paper:#fff}
 html:not([data-mpf-page="shop"]) body:is(.dark,[data-theme="dark"]){--ui-line:#405369;--ui-accent:#a6c7ff;--ui-paper:#132238;--ui-muted:#ced8e8;--ui-ink:#f6f9ff}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__box,.rfs__box){
- border:1px solid var(--ui-line)!important;border-radius:14px!important;box-shadow:none!important;background:var(--ui-paper)!important;
- padding:12px 16px!important;display:flex!important;align-items:center!important;flex-wrap:wrap;gap:8px 16px!important;box-sizing:border-box!important
+/* Separate shortcut navigation from the recently viewed cards. */
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts {
+  --shortcut-gap:12px;
+  --shortcut-edge:16px;
+  --shortcut-rail:0px;
+  display:block!important;
+  padding:10px var(--shortcut-edge) var(--shortcut-gap)!important;
+  color:var(--ui-ink);
+  background:var(--ui-paper)!important;
+  border:1px solid var(--ui-line)!important;
+  border-radius:14px;
+  box-shadow:none;
 }
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__head,.rfs__head,.ms__empty,.rfs__empty,.kcx-pillwrap){
- padding:0!important;margin:0!important;width:auto!important;flex:0 1 auto;min-width:0
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__head,.rfs__head) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:0;
+  gap:6px 14px;
+  padding:0 var(--shortcut-rail) 0 0;
 }
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__title,.rfs__title){font-size:16px!important;font-weight:750!important;line-height:1.5;color:var(--ui-ink)!important}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__empty,.rfs__empty){font-size:15px!important;line-height:1.5!important;color:var(--ui-muted)!important;text-align:left!important}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__row--solo,.rfs__row--solo){
- padding:0!important;margin:0 0 0 auto!important;width:auto!important;max-width:100%;display:flex!important;flex:0 1 auto!important;overflow:visible!important
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__title,.rfs__title) {
+  color:var(--ui-ink)!important;
+  font-size:16px!important;
+  font-weight:750;
+  line-height:1.35;
+  white-space:normal;
+  overflow-wrap:anywhere;
 }
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault,.kcx-pill){
- box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center;flex-direction:row!important;
- min-height:44px!important;width:auto!important;max-width:100%!important;height:auto!important;padding:8px 15px!important;margin:0!important;
- background:var(--ui-paper)!important;box-shadow:none!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;
- font-size:15px!important;font-weight:700!important;line-height:1.4!important;color:var(--ui-accent)!important;white-space:normal!important;text-align:center
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__empty,.rfs__empty) {
+  padding:0;
+  color:var(--ui-muted)!important;
+  font-size:14px!important;
+  text-align:start;
+  margin:0;
 }
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault,.kcx-pill):hover{box-shadow:inset 0 0 0 1px var(--ui-accent)!important}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault) :is(.ms__ico,.rfs__ico){display:none!important}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault) :is(.ms__t,.rfs__t){font:inherit!important;max-width:none!important}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__row:not(.ms__row--solo),.rfs__row:not(.rfs__row--solo)){flex-basis:100%;min-width:0;order:3}
-html body :is(#recent-favs,#my-shortcuts) :is(.ms__head,.rfs__head):first-child:not(:has(+ p)){margin-right:auto!important}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts .kcx-pillwrap {
+  display:flex;
+  align-items:stretch;
+  justify-content:start;
+  gap:6px;
+  margin:0 0 0 auto;
+  min-width:0;
+  max-width:100%;
+}
+:is(#my-shortcuts,#recent-favs) .kcx-pillwrap :is([data-ms-vault],[data-rfs-vault],.kcx-pill) {
+  flex:0 1 auto!important;
+  display:inline-flex!important;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  min-height:44px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:5px 10px!important;
+  margin:0!important;
+  border:1px solid var(--ui-line)!important;
+  font:inherit;
+  font-size:14px!important;
+  line-height:1.3!important;
+  font-weight:700!important;
+  background:var(--ui-paper)!important;
+  box-shadow:none;
+  color:var(--ui-accent)!important;
+  white-space:normal!important;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+:is(#my-shortcuts,#recent-favs) .kcx-pillwrap :is(.ms__ico,.rfs__ico){display:none}
+:is(#my-shortcuts,#recent-favs) .kcx-pillwrap :is(.ms__t,.rfs__t) {
+  color:inherit!important;
+  font:inherit!important;
+  display:block;
+  text-align:center;
+  overflow:visible;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) {
+  margin-top:9px;
+  padding-top:var(--shortcut-gap);
+  border-top:1px solid var(--ui-line);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--shortcut-gap);
+}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) > * {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  min-width:0;
+  max-width:none!important;
+  min-height:72px;
+  gap:12px;
+  padding:10px 14px;
+  color:var(--ui-ink)!important;
+  border:1px solid var(--ui-line);
+  background:var(--ui-paper);
+  background:color-mix(in srgb,var(--ui-accent) 4%,var(--ui-paper));
+  border-radius:12px;
+  text-align:start;
+}
+#my-shortcuts .ms__row .ms__thumb {
+  width:48px;
+  height:76px;
+  overflow:visible;
+  background:transparent;
+}
+#my-shortcuts .ms__row .ms__thumb img {
+  object-fit:contain;
+  border-radius:4px;
+  box-shadow:0 2px 5px rgb(17 36 65 / 15%);
+}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) :is(.ms__t,.rfs__t) {
+  min-width:0;
+  text-align:inherit;
+  font-size:16px!important;
+  font-weight:700;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  -webkit-line-clamp:3;
+}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) :is(.ms__ico,.rfs__ico) {
+  font-size:26px;
+  color:var(--ui-accent);
+}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__chip,.rfs__chip,.kcx-pill):hover {
+  border-color:var(--ui-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--ui-accent);
+}
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts a:focus-visible,
+:is(#my-shortcuts,#recent-favs) .kcx-shortcuts button:focus-visible {
+  outline:3px solid var(--ui-accent);
+  outline-offset:2px;
+}
+@media(max-width:1240px) {
+  html body:has(#kphFloat) :is(#my-shortcuts,#recent-favs) :is(.ms__box,.rfs__box).kcx-shortcuts:has(.kcx-pillwrap) {
+    --shortcut-rail:54px;
+    padding-right:var(--shortcut-edge)!important;
+  }
+  body:has(#kphFloat) #recent-favs .kcx-shortcuts .rfs__head,
+  body:has(#kphFloat[data-kphf-mode="top"]) #my-shortcuts .kcx-shortcuts .ms__head {
+    min-height:92px;
+    align-content:center;
+  }
+  body:has(#kphFloat) #recent-favs .kcx-shortcuts .rfs__title,
+  body:has(#kphFloat[data-kphf-mode="top"]) #my-shortcuts .kcx-shortcuts .ms__title{flex-basis:100%}
+  body:has(#kphFloat) #recent-favs .kcx-pillwrap,
+  body:has(#kphFloat[data-kphf-mode="top"]) #my-shortcuts .kcx-pillwrap{margin-left:0}
+}
 @media(max-width:760px){
- html body :is(#recent-favs,#my-shortcuts) :is(.ms__box,.rfs__box){padding:12px!important;gap:6px 8px!important}
- html body :is(#recent-favs,#my-shortcuts) :is(.ms__head,.rfs__head,.ms__empty,.rfs__empty){flex-basis:100%;text-align:left!important}
- html body :is(#recent-favs,#my-shortcuts) :is(.ms__row--solo,.rfs__row--solo,.kcx-pillwrap){flex:1 1 40%!important;margin:0!important}
- html body :is(#recent-favs,#my-shortcuts) :is(.ms__chip--vault,.rfs__chip--vault,.kcx-pill){width:100%!important;flex:1 1 auto!important;padding:8px 4px!important}
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts{--shortcut-edge:10px;--shortcut-gap:8px}
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__head,.rfs__head){gap:6px 8px}
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts .kcx-pillwrap{margin-left:0}
+  :is(#my-shortcuts,#recent-favs) .kcx-pillwrap :is([data-ms-vault],[data-rfs-vault],.kcx-pill){padding-inline:7px!important}
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row):not(:has(> :nth-child(3))) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) > *:only-child {grid-column:1/-1}
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) > :not(:only-child) {
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:8px;
+    text-align:center;
+    padding:10px 6px;
+  }
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) :is(.ms__t,.rfs__t) {
+    font-size:clamp(14px,3.9vw,16px)!important;
+    line-height:1.35;
+  }
+  #my-shortcuts .ms__row .ms__thumb{width:clamp(48px,14vw,58px);height:auto;aspect-ratio:5/8}
+  #my-shortcuts .ms__row .ms__thumb img{height:100%;width:100%}
+  #recent-favs .rfs__row .rfs__chip:not(:only-child){justify-content:center;min-height:88px}
 }
+@media(max-width:359px) {
+  :is(#my-shortcuts,#recent-favs) .kcx-shortcuts{--shortcut-edge:8px;--shortcut-gap:6px}
+  :is(#my-shortcuts,#recent-favs) .kcx-pillwrap :is([data-ms-vault],[data-rfs-vault],.kcx-pill){font-size:13px!important;padding-inline:5px!important}
+}
+
 html body #hub :is(.vipstrip,.nyangbar,.vcstrip,.aistrip,#recbar,.recbar){
  border-radius:14px!important;border:1px solid var(--ui-line)!important;background:var(--ui-paper)!important;box-shadow:none!important;color:var(--ui-ink)!important;padding:12px 16px!important;box-sizing:border-box!important;margin-block:12px!important
 }
@@ -2228,3 +2382,180 @@ html body #km-overlay #km-view:has(#km-su-email) .km-optbox summary{padding-bloc
 html body #km-overlay #km-view:has(#km-su-email) :is(.km-tagbox,.km-both-box,.km-both-box b,.km-both-box span,.kpb-inline .kpb-text),
 html body #mpf-auth-ov:has(#mpf-consent) .kpb-inline .kpb-text{font-size:17px!important;line-height:1.75!important;overflow-wrap:anywhere!important;white-space:normal!important;word-break:normal!important}
 html body #km-overlay #km-view:has(#km-su-email) .kpb-bubble,html body #mpf-auth-ov:has(#mpf-consent) .kpb-bubble{min-width:0!important;box-sizing:border-box!important}
+
+/* Shared panels, scrollable within the visible viewport. */
+html body :is(#mpf-auth-ov,#km-overlay,#kpin6-ov,#ktl-modal,#kp-nyang-exchange,#kp-allin-modal,.ksm-overlay[data-ksm="overlay"]){
+  --panel-blue:#10368b;
+  --panel-out:max(10px,min(2.5vw,18px));
+  --panel-pad:clamp(12px,3.7vw,18px);
+  --panel-top:max(var(--panel-out),env(safe-area-inset-top,0px));
+  --panel-bottom:max(var(--panel-out),env(safe-area-inset-bottom,0px));
+  box-sizing:border-box!important;
+  padding:var(--panel-top) max(var(--panel-out),env(safe-area-inset-right,0px)) var(--panel-bottom) max(var(--panel-out),env(safe-area-inset-left,0px))!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:rgba(14,30,56,.58)!important;
+  overscroll-behavior:contain;
+}
+html:root body:not([hidden]) :is(#mpf-auth-ov>div:first-child,#km-overlay>.km-dialog,#kpin6-ov>.kpin6-card,#ktl-modal>.ktl-box,#kp-nyang-exchange>.roommodal,#kp-allin-modal>.roommodal,.ksm-overlay[data-ksm="overlay"]>.ksm-dialog){
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:var(--panel-width,480px)!important;
+  min-height:0!important;
+  max-height:calc(100vh - var(--panel-top) - var(--panel-bottom))!important;
+  max-height:calc(100dvh - var(--panel-top) - var(--panel-bottom))!important;
+  padding:var(--panel-pad)!important;
+  margin:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scroll-padding-block:12px;
+  -webkit-overflow-scrolling:touch;
+  overflow-wrap:anywhere;
+  background:#fff!important;
+  color:#12213b!important;
+  border:2px solid var(--panel-blue)!important;
+  border-radius:20px!important;
+  box-shadow:0 18px 60px rgba(8,31,74,.26)!important;
+  color-scheme:light;
+}
+#km-overlay{--panel-width:520px}
+html body #kp-nyang-exchange.roommodal-back{z-index:9992!important}
+html body:has(#kp-nyang-exchange,#kp-allin-modal,#ktl-modal,.ksm-overlay.ksm-open,#kpin6-ov,#km-overlay:not([hidden]),#mpf-auth-ov) :is(#kpb-intro:not([data-pet-event^="to_"]),#toast[data-toast-tone="nyang"]){
+  visibility:hidden!important;pointer-events:none!important
+}
+#kpin6-ov{--panel-width:410px}
+.ksm-overlay[data-ksm="overlay"]{--panel-width:600px}
+#mpf-auth-ov>div:first-child{display:flex!important;flex-direction:column!important}
+#mpf-auth-ov>div:first-child>*,#km-overlay #km-view>*{flex-shrink:0!important;min-width:0}
+#km-overlay #km-view:has(>.km-title){display:flex;flex-direction:column}
+html body #km-overlay #km-view>.km-title{order:-1}
+html body #mpf-auth-ov>div:first-child>#mpf-auth-title{order:1!important}
+html body #mpf-auth-ov>div:first-child>#mpf-auth-bubble{order:2!important;margin:0 0 12px!important;padding:0!important}
+html body #mpf-auth-ov>div:first-child>p{order:3!important;margin:0 0 12px!important;padding:0!important}
+html body #mpf-auth-ov>div:first-child>#mpf-auth-form{order:4!important;padding:0!important}
+html body #mpf-auth-ov #mpf-auth-form p{padding-inline:0!important}
+html body :is(#mpf-auth-ov>div:first-child>#mpf-auth-title,#km-overlay #km-view>.km-title,#kpin6-ov .kpin6-title,#ktl-modal .ktl-h,#kp-nyang-exchange .roommodal__h,#kp-allin-modal .roommodal__h,.ksm-overlay .ksm-dialog__head){
+  display:flex!important;align-items:center!important;
+  box-sizing:border-box!important;
+  margin:0 0 14px!important;
+  padding:10px 62px 10px 15px!important;
+  min-height:60px!important;
+  min-width:0!important;
+  width:100%!important;
+  border:0!important;
+  border-radius:12px!important;
+  color:white!important;-webkit-text-fill-color:white!important;
+  background:var(--panel-blue)!important;
+  font-size:clamp(19px,4.3vw,22px)!important;
+  font-weight:800!important;line-height:1.35!important;
+  text-align:left!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  text-wrap:pretty;
+}
+html body #kp-allin-modal .roommodal--allin .roommodal__h{justify-content:center!important;text-align:center!important;padding-inline:12px!important}
+html body .ksm-overlay .ksm-dialog .ksm-dialog__head{position:relative!important}
+html body .ksm-overlay .ksm-dialog #ksm-title{margin:0!important;padding:0!important;background:none!important;min-width:0;color:white!important;-webkit-text-fill-color:white!important;font:inherit!important;text-align:left!important;overflow-wrap:anywhere!important}
+html body :is(#mpf-auth-ov>div:first-child>button[data-mpf-auth="close"],#km-overlay>.km-dialog>.km-x[data-km-act="close"],#kpin6-ov .kpin6-x,#ktl-modal .ktl-x,#kp-nyang-exchange .roommodal__x,.ksm-overlay .ksm-dialog__head .ksm-close){
+  box-sizing:border-box!important;
+  position:absolute!important;
+  top:calc(var(--panel-pad) + 8px)!important;
+  right:calc(var(--panel-pad) + 8px)!important;
+  bottom:auto!important;left:auto!important;
+  z-index:7!important;
+  display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  margin:0!important;padding:0!important;transform:none!important;
+  background:#fff!important;
+  color:var(--panel-blue)!important;-webkit-text-fill-color:var(--panel-blue)!important;
+  border:1px solid #ccd7ee!important;border-radius:10px!important;
+  box-shadow:none!important;
+  font-size:23px!important;font-weight:700!important;line-height:1!important;
+  cursor:pointer;
+}
+html body .ksm-overlay[data-ksm="overlay"] .ksm-dialog__head .ksm-close{--panel-pad:0px}
+html body :is(#mpf-auth-ov,#km-overlay,#kpin6-ov,#ktl-modal,#kp-nyang-exchange,#kp-allin-modal,.ksm-overlay[data-ksm="overlay"]) :is(.km-btn,.ksm-btn,.ktl-btn,.ktl-ex,.roommodal .btn,#mpf-auth-submit,#mpf-auth-forgot,.kpin6-link,.kpin6-eye){
+  box-sizing:border-box!important;
+  min-height:44px!important;max-width:100%!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  line-height:1.4!important;
+  border-radius:11px!important;
+  padding:10px 14px!important;
+  font-weight:750!important;
+}
+html body :is(#mpf-auth-ov #mpf-auth-submit,#km-overlay .km-btn:not(.km-btn--ghost),#ktl-modal .ktl-btn,#ktl-modal .ktl-ex:not(:disabled),#kp-nyang-exchange .btn--primary,#kp-allin-modal .btn--primary,.ksm-overlay .ksm-btn:not(.ksm-btn--ghost):not(.ksm-btn--danger)){
+  background:var(--panel-blue)!important;
+  border-color:var(--panel-blue)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;
+}
+html body :is(#km-overlay .km-btn--ghost,#kp-nyang-exchange .btn--ghost,#kp-allin-modal .btn--ghost,.ksm-overlay .ksm-btn--ghost,#mpf-auth-ov #mpf-auth-forgot){
+  color:var(--panel-blue)!important;-webkit-text-fill-color:var(--panel-blue)!important;
+  background:white!important;
+  border:1.5px solid #afc3e5!important;
+  box-shadow:none!important
+}
+html body :is(#mpf-auth-ov,#kpin6-ov,#km-overlay,.ksm-overlay[data-ksm="overlay"]) :is(input[type="email"],.km-input,.km-select){
+  min-height:46px!important;max-width:100%!important;
+  box-sizing:border-box!important;border:1.5px solid #93aaca!important;
+  border-radius:11px!important;padding:10px 12px!important;
+  background:white!important;color:#12213b!important;
+  -webkit-text-fill-color:#12213b!important;
+  font-size:16px;line-height:1.45;
+}
+html body :is(#mpf-auth-ov,#km-overlay,#kpin6-ov,#ktl-modal,#kp-nyang-exchange,#kp-allin-modal,.ksm-overlay[data-ksm="overlay"]) :is(button,a,input,select,summary):focus-visible{
+  outline:3px solid #c2410c!important;outline-offset:2px!important;
+}
+html body #ktl-modal .ktl-box .ktl-row{border-color:#cdd9ec!important;box-shadow:none!important}
+html body #ktl-modal .ktl-box :is(.ktl-row small,.ktl-def,.ktl-exnote){font-size:15px!important;line-height:1.5!important}
+html body #ktl-modal .ktl-box .ktl-ex:disabled{
+  opacity:1!important;background:#e8eef7!important;color:#475569!important;
+  border:1px solid #bdcde2!important;box-shadow:none!important;cursor:not-allowed;
+}
+html body :is(#kp-nyang-exchange,#kp-allin-modal) .roommodal .btn.btn--gold{
+  background:#ffdc8c!important;color:#412700!important;-webkit-text-fill-color:#412700!important;
+  border:1px solid #bd831d!important;box-shadow:none!important
+}
+html body #kpin6-ov .kpin6-pad{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+html body #kpin6-ov .kpin6-key--fn{min-width:0;overflow-wrap:anywhere;white-space:normal;padding:4px;font-size:15px}
+html body #kpin6-ov .kpin6-dots{min-width:0;gap:clamp(4px,1.5vw,8px)}
+html body #kpin6-ov .kpin6-dot{min-width:0;max-width:calc((100% - 40px)/6)}
+html body #km-overlay .km-dialog .km-links{flex-wrap:wrap}
+html body #km-overlay .km-dialog :is(.km-chips,.km-links) button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body :is(#kp-nyang-exchange,#kp-allin-modal) .roommodal__btns{gap:10px}
+html body :is(#kp-nyang-exchange,#kp-allin-modal) .roommodal__close{width:100%;margin-top:10px}
+html body .ksm-overlay .ksm-dialog :is(.ksm-body,.ksm-plan,.ksm-foot){min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:520px){
+  html body .ksm-overlay .ksm-dialog .ksm-plans{grid-template-columns:minmax(0,1fr)!important}
+  html body #km-overlay .km-dialog #km-view .km-check span{overflow-wrap:anywhere!important}
+}
+
+/* Three distinct recent items with compact, independent navigation. */
+html body :is(#my-shortcuts,#recent-favs) .kcx-shortcuts .kcx-pillwrap{
+ margin-inline-start:auto!important;justify-content:flex-end;align-items:stretch;gap:7px
+}
+html body :is(#my-shortcuts,#recent-favs) .kcx-pillwrap :is([data-ms-vault],[data-rfs-vault]){
+ order:2;flex:0 1 auto!important;min-height:44px!important;max-width:155px!important;
+ color:var(--ui-accent)!important;background:color-mix(in srgb,var(--ui-accent) 6%,var(--ui-paper))!important
+}
+html body :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row){
+ padding-inline:0!important;margin-inline:0!important;width:100%!important;box-sizing:border-box;gap:clamp(7px,2vw,14px)
+}
+html body #my-shortcuts .kcx-shortcuts .ms__row .ms__thumb{width:62px;height:auto;aspect-ratio:5/8;flex-shrink:0}
+html body #my-shortcuts .kcx-shortcuts .ms__row .ms__thumb img{width:100%;height:100%;display:block}
+@media(max-width:640px) {
+ html body #my-shortcuts .kcx-shortcuts .ms__row .ms__thumb{width:clamp(50px,16.5vw,76px)}
+ html body :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__head,.rfs__head){justify-content:space-between}
+ html body :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__row,.rfs__row) > :not(:only-child) {padding:11px 5px 10px;gap:9px}
+}
+@media(max-width:480px){
+ html body:has(#kphFloat:not([data-kphf-mode="top"])) #my-shortcuts .ms__box.kcx-shortcuts:has(.kcx-pillwrap){--shortcut-rail:0px}
+}
+
+@media(min-width:375px) and (max-width:1240px){
+ html body:lang(ko):has(#kphFloat) :is(#my-shortcuts,#recent-favs) .kcx-shortcuts :is(.ms__title,.rfs__title){flex-basis:auto}
+}

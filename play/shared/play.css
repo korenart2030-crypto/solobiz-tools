@@ -2329,6 +2329,7 @@ main#hub{max-width:960px}
 .hubsearch{
   grid-area:search; display:flex; align-items:center; gap:6px; background:var(--r4-panel);
   border:1px solid var(--r4-line2); border-radius:8px; padding:3px 9px; box-shadow:none; min-height:40px;
+  min-width:0; width:100%; box-sizing:border-box;
 }
 .hubsearch__ico{font-size:17px; line-height:1; filter:grayscale(1); opacity:.7}
 .hubsearch__in{flex:1 1 auto; min-width:0; border:0; outline:0; font-size:17px; font-weight:600; background:transparent; color:var(--r4-ink); font-family:inherit; padding:5px 2px}
@@ -3256,7 +3257,10 @@ html{touch-action:manipulation;}
   border-radius:999px; background:linear-gradient(90deg,#FFE29A,#FFC94F); color:#3A2700; border:1px solid #E0A526;
   flex:0 0 auto;
 }
-#gameview #gv-roombar .roombar__exch{white-space:nowrap; flex:0 0 auto;}
+#gameview #gv-roombar .roombar .btn.roombar__exch{
+  min-height:44px!important;height:auto!important;max-height:none!important;line-height:1.3!important;
+  white-space:normal;flex:0 1 auto;max-width:100%;padding:6px 10px;box-sizing:border-box;
+}
 @media (min-width:760px){
   #gameview #gv-roombar .roombar__bal, #gameview #gv-roombar .roombar__bal.nyangchip{min-height:32px; padding:0 10px; font-size:15px;}
 }
@@ -3978,4 +3982,146 @@ body:is(.detail-open,.playing) #toast[data-toast-tone="nyang"] .toast__x{display
 :root[data-theme="dark"] body #gamedetail .stgroup[data-group="4"] .stgroup__head b{color:#fff!important}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme]) body #gamedetail .stgroup[data-group="4"] .stgroup__head b{color:#fff!important}
+}
+
+/* 분류의 경계는 여백과 제목으로 구분합니다. */
+html body main#hub .sec:has(> #hub-games-grid),
+html body main#hub #hub-games-grid,
+html body main#hub #hub-games-grid > .hcat,
+html body main#hub #hub-games-grid .hcat__grid,
+html body main#hub #hub-tools{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:#fff!important;outline:0!important;
+}
+html body main#hub .sec:has(> #hub-games-grid){padding:0!important;overflow:visible!important}
+html body main#hub #hub-tools{position:relative!important;top:auto!important;padding:10px 0!important}
+html body main#hub #hub-games-grid > .hcat{
+  padding:0!important;margin:0 0 clamp(40px,4.4vw,64px)!important;scroll-margin-top:124px;
+}
+html body main#hub #hub-games-grid .hcat__head{
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  align-items:center!important;flex-wrap:wrap!important;padding:0!important;gap:8px!important;margin:0 0 13px!important;
+}
+html body main#hub #hub-games-grid .hcat__titlewrap{align-items:center;gap:8px;min-width:0}
+html body main#hub #hub-games-grid .hcat__title{
+  font-size:clamp(19px,2vw,24px)!important;line-height:1.35!important;letter-spacing:-.025em!important;color:#112d63!important;
+}
+html body main#hub #hub-games-grid .hcat__title::before{
+  content:"";width:5px;height:1em;border-radius:5px;transform:none;background:#1c4fb9!important;
+}
+html body main#hub #hub-games-grid .hcat__count{
+  background:#eef4ff!important;color:#21477e!important;font-weight:700;font-size:14px!important;
+  padding:3px 9px;border-radius:20px;
+}
+html body main#hub #hub-games-grid .hcat__more{
+  min-height:42px!important;max-width:100%!important;white-space:normal!important;padding:6px 12px!important;
+  font-size:15px!important;line-height:1.35!important;margin-left:auto!important;
+}
+html body main#hub #hub-games-grid { --game-gap:16px; }
+@media (min-width:760px) {html body main#hub #hub-games-grid{--game-gap:24px}}
+@media (max-width:359px) {html body main#hub #hub-games-grid{--game-gap:14px}}
+html body main#hub #hub-games-grid .hcat__grid,
+html body main#hub #hub-games-grid .hcat > .fortune-slim {
+  box-sizing:border-box!important;width:calc(100% - 2 * var(--game-gap))!important;
+  max-width:none!important;margin:0 var(--game-gap)!important;
+}
+html body main#hub #hub-games-grid .hcat__grid {
+  gap:var(--game-gap)!important;padding:0!important;
+}
+html body main#hub #hub-games-grid .hcat > .fortune-slim {
+  margin-bottom:var(--game-gap)!important;padding:10px 14px!important;gap:10px!important;
+}
+html body main#hub #hub-games-grid .hcat > .fortune-slim .fortune-slim__ico{display:none!important}
+html body main#hub #hub-games-grid .hcat > .fortune-slim .fortune-slim__go{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html body main#hub #hub-games-grid .hcat__head {margin-inline:var(--game-gap)!important;width:auto!important}
+html body main#hub #hub-games-grid .gcard{box-shadow:none!important}
+html body main#hub #hub-games-grid .gcard:hover{border-color:#2457af!important}
+html:is(.kn-adfree,.kpv15-paid,.kp-paid-content) body main#hub #hub-games-grid .fortune-slim{display:none!important}
+html body main#hub .sec:has(> #hub-games-grid) > #sec-games{
+  border:0!important;background:#fff!important;box-shadow:none!important;border-radius:0!important;padding-inline:0!important;
+}
+html body main#hub .sec:has(> #hub-games-grid) > #sec-games,
+html body main#hub .sec:has(> #hub-games-grid) > #sec-games > :not(.dot){color:#112d63!important}
+
+/* 본문 사이 안내는 목록 전체 보기와 게임 설명에서만 표시합니다. */
+#hub:not([data-hub-view="summary"]) [data-play-break],
+body.playing [data-play-break]{display:none!important}
+#hub-games-grid > [data-play-break],#gamedetail > [data-play-break]{
+  clear:both;margin:52px auto!important;max-width:min(100%,920px)!important;
+}
+#gamedetail > [data-play-break]{margin-top:60px!important}
+@media(max-width:1079px){
+  #hub-games-grid > [data-play-break],#gamedetail > [data-play-break]{
+    max-width:min(920px,calc(100vw - 128px))!important;margin-inline:auto!important;
+  }
+}
+html body main#hub #hub-games-grid h4.hcat__subtitle{
+  grid-column:1/-1;margin:20px 0 0!important;padding:0!important;border:0!important;
+  font-size:clamp(18px,1.6vw,21px)!important;line-height:1.4;font-weight:850;color:#15305d!important;
+  box-shadow:none!important;background:transparent!important;
+}
+html body main#hub #hub-games-grid h4.hcat__subtitle:first-child{margin-top:5px!important}
+@media(max-width:759px){
+  html body:has(#kphFloat) main#hub #hub-games-grid .hcat__head{padding-right:54px!important}
+  html body:has(#kphFloat) main#hub #hub-tools .hubmeta{padding-right:54px!important}
+  body.detail-open #gamedetail:has(> [data-play-break]) .gd-enterbar{
+    position:sticky;left:auto;right:auto;width:100%;box-sizing:border-box;
+  }
+}
+
+html:lang(ko) body main#hub #hub-games-grid :is(.fortune-slim__txt,.gcard__title){word-break:keep-all!important;overflow-wrap:anywhere;text-wrap:pretty}
+
+/* Keep the result heading and close control clear of the companion greeting. */
+body.playing #kpb-layer:has([data-kpb-event^="game_"]){
+  padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 0;
+}
+body.playing #kpb-layer .kpb-toast[data-kpb-event^="game_"]{
+  flex-direction:row;gap:10px;align-items:center;
+}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-avatar{height:42px;width:42px}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-bubble{padding:6px 10px}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-text{font-size:16px;line-height:1.3}
+body.playing #kpb-layer [data-kpb-event^="game_"] .kpb-bubble::after{
+  top:auto;left:-7px;bottom:calc(50% - 7px);transform:rotate(45deg);
+}
+body.playing #gameview .result.result--modal{
+  top:calc(env(safe-area-inset-top,0px) + 84px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 100px);
+}
+/* The medal belongs in the score card, leaving the score and action buttons readable. */
+body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__badge,
+body.playing:has(#gameview .result--celebrate) #kp-celebrate .celebrate__burst{display:none}
+body.playing #gameview .result--celebrate > h3::before{
+  content:"🏆";display:inline-block;margin-inline-end:.4em;font-size:.9em;
+}
+
+/* The result and the companion already announce the outcome. Keep the controls clear. */
+body.playing:has(#gameview .result--modal) :is(.kp-callout,#kp-cheer,#kp-react-toast) {
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+html body :is(#hub,#gamedetail){--kp-ad-space:clamp(56px,7vw,84px)}
+html body #hub :is(#hub-ad-top,#hub-ad),
+html body #hub-games-grid>[data-play-break],
+html body #gamedetail>[data-play-break]{
+  box-sizing:border-box;margin-block:var(--kp-ad-space)!important;clear:both;grid-column:1/-1;
+  scroll-margin-block:calc(var(--kp-ad-space) + 64px);
+}
+html body #hub :is(#hub-ad-top,#hub-ad){
+  max-width:min(100%,760px);margin-inline:auto;text-align:center;
+}
+html body #hub :is(#hub-ad-top,#hub-ad)[data-mz-state="pending"]{min-height:104px}
+html body #hub :is(#hub-ad-top,#hub-ad) .adlbl,
+html body :is(#hub,#gamedetail) [data-play-break] .kpi-label{
+  display:block;font-size:13px;line-height:1.5;letter-spacing:.04em;
+  margin:0 0 8px;text-align:center;color:var(--muted,#48576c);
+}
+html body #gamedetail:has(>[data-play-break]) .gd-enterbar{
+  position:sticky;bottom:0;left:auto;right:auto;width:100%;box-sizing:border-box;
+}
+@media(max-width:1079px){
+  html body:has(#kphFloat) #hub :is(#hub-ad-top,#hub-ad){
+    max-width:min(760px,calc(100vw - 128px));
+  }
 }

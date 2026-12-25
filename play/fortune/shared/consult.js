@@ -1054,9 +1054,39 @@
   /* == CONSULT-SUBCREDITS-20261224 end == */
 
   /* ── 부팅 ──────────────────────────────────────────────────────────────── */
+  function introAd() {
+    var card=doc.getElementById('cCard');
+    if (!card || !g.KPInline || !doc.getElementById('consultAdUnit') ||
+        memberToken() || state.session || jget(K_SESSION) || location.search || location.hash ||
+        g.KPInline.hidden() || (g.KPV15 && g.KPV15.state() !== 'free')) return;
+    var node=g.KPInline.mount(card.parentNode,card,'ad','consult-intro');
+    if(!node)return;
+    node.style.width='calc(100% - 32px)';
+    function remove() {
+      if(node.__cancelAd)node.__cancelAd();
+      node.remove();
+      observer.disconnect();
+      doc.removeEventListener('km:member',check);
+      g.removeEventListener('storage',check);
+    }
+    function check() {
+      if(memberToken() || state.session || jget(K_SESSION) || g.KPInline.hidden() ||
+        doc.querySelector('#cChat:not([hidden]),#cCheckoutModal:not([hidden]),.c-lib-item'))remove();
+    }
+    var observer=new MutationObserver(check);
+    ['cCheckoutModal','cChat','cLibraryBody'].forEach(function(id){
+      var el=doc.getElementById(id);
+      if(el)observer.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']});
+    });
+    doc.addEventListener('km:member',check);
+    g.addEventListener('storage',check);
+    check();
+  }
+
   function boot() {
     if (!D || !D.heroTitle) return;
     mountShell();
+    introAd();
     loadLibrary();
     loadSubCredits();
     watchLogin();

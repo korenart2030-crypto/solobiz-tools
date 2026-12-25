@@ -32,39 +32,6 @@
   }
   var LANG = detectLang();
 
-  // Tapping the greeting must never activate a link or button behind it.
-  document.addEventListener('click', function (event) {
-    var intro = document.getElementById('kpb-intro');
-    if (!intro || !intro.contains(event.target) || !event.target.closest ||
-        !event.target.closest('.kpb-intro__petwrap,.kpb-intro__bubble')) return;
-    var close = intro.querySelector('.kpb-intro__x');
-    if (!close) return;
-    event.preventDefault();
-    event.stopPropagation();
-    close.click();
-  }, true);
-
-  // Community pages do not load the store or game header.
-  if (/^\/community\/(ko|en|zh|ja|de|es|fr)\/(?:index\.html)?$/.test(location.pathname)) {
-    function loadGreeting() {
-      if (global.korenPetBubble || document.querySelector('#kpb-js,script[src*="/pet-event-bubble.js"]')) return;
-      var sheet = document.createElement('link');
-      sheet.rel = 'stylesheet'; sheet.id = 'kpb-css';
-      sheet.href = '/pet/shared/pet-event-bubble.css?v=20261225p1';
-      sheet.onload = function () {
-        if (global.korenPetBubble || document.getElementById('kpb-js')) return;
-        var intro = document.createElement('script');
-        intro.id = 'kpb-js';
-        intro.src = '/pet/shared/pet-event-bubble.js?v=20261225w6';
-        document.head.appendChild(intro);
-      };
-      document.head.appendChild(sheet);
-    }
-    if (document.readyState === 'complete') loadGreeting();
-    else global.addEventListener('load', loadGreeting, {once:true});
-  }
-
-
   /* 폴백 문구(7개국). 가능한 한 KP_I18N 의 기존 키(stage.*, wd.gauge.*, pet.feedBtn, host.adoptGo, host.close…)를 먼저 쓴다. */
   var FB = {
     ko: { health: '건강', happy: '행복', stamp: '스탬프', room: '반려친구 방', feed: '밥 주기', fed: '오늘 밥 주기 완료', week: '최근 7일', guestTitle: '아직 반려친구가 없어요', guestMsg: '데려가서 함께 키워 주세요!', visit: '데려오기 →', open: '반려친구 상태 보기', close: '닫기', noPet: '반려친구', cal: '칼로리' },
@@ -127,11 +94,11 @@
     box.appendChild(fallback);
   }
   function wagWhenAwake(face) {
-    var hour=new Date().getHours();
+    var now=new Date(), hour=now.getHours()+now.getMinutes()/60;
     var holder=elImg.parentElement;
     var photo=holder.querySelector('.kp-wag');
     var media=face.match(/(?:head_)?([a-z]+_(?:kid|baby|young|adult))_happy[.]webp$/);
-    if(!media || hour<8 || hour>=22 || document.hidden ||
+    if(!media || hour<7.5 || hour>=22 || document.hidden ||
        document.body.matches('.playing,.detail-open') ||
        global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if(photo) photo.remove();
@@ -158,18 +125,19 @@
   document.querySelectorAll('.kpb-avatar__img,.kpb-intro__pet').forEach(function(img){
     if (img.complete && img.src && !img.naturalWidth) substitutePortrait(img);
   });
-  // A silent nod stays inside the corner capsule. No new reader overlays or reward requests.
+  // Match the sound to the visible reaction without adding another overlay.
   var lastGreeting=0;
   function greet(kind) {
     if (!elHouse || document.hidden || Date.now()-lastGreeting<4500 ||
         document.body.matches('.playing,.detail-open') || !elHouse.getClientRects().length) return;
-    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     lastGreeting=Date.now();
+    if (kind !== 'touch' && global.kpPetVoice) global.kpPetVoice(kind);
+    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     elHouse.setAttribute('data-greet',kind);
     setTimeout(function(){elHouse.removeAttribute('data-greet');},1250);
   }
   document.addEventListener('click',function(ev) {
-    if (!ev.target.closest) return;
+    if (!ev.target.closest || ev.target.closest('#kpb-intro')) return;
     var path=location.pathname;
     if (ev.target.closest('.kphf-house,.kphf-feed')) greet('touch');
     else if (/^\/read\//.test(path) && ev.target.closest('button,a[href^="#p"],[data-page]')) greet('read');
@@ -199,6 +167,12 @@
     root.innerHTML =
       '<div class="kphf-cap">' +
         '<button type="button" class="kphf-house" aria-haspopup="dialog" aria-expanded="false">' +
+          '<svg class="kphf-home" viewBox="0 0 52 52" aria-hidden="true" focusable="false">' +
+          '<path d="M4 19 26 4l22 15v27a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="#fff1d6" stroke="#173d7c" stroke-width="1.7"/>' +
+          '<path d="M3 19 26 3l23 16" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' +
+          '<path d="M3 19 26 3l23 16" fill="none" stroke="#153d87" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+          '<circle cx="26" cy="31" r="18" fill="#36496b"/>' +
+          '</svg>' +
           '<svg class="kphf-ring" viewBox="0 0 36 36" aria-hidden="true">' +
             '<circle class="kphf-ring__bg" cx="18" cy="18" r="16.2"></circle>' +
             '<circle class="kphf-ring__body" cx="18" cy="18" r="16.2" pathLength="100"></circle>' +
@@ -207,7 +181,7 @@
           '</svg>' +
           '<span class="kphf-face"><img class="kphf-img" alt="" decoding="async"></span>' +
         '</button>' +
-        '<button type="button" class="kphf-ticket" data-mpf="tickets" data-ticket-count="1" aria-label="0">0</button>' +
+        '<button type="button" class="kphf-ticket" data-mpf="tickets" aria-label="0">0</button>' +
       '</div>' +
       '<div class="kphf-panel" role="dialog" aria-modal="false" hidden>' +
         '<button type="button" class="kphf-x" aria-label="Close">×</button>' +
@@ -233,6 +207,10 @@
     elHouse = root.querySelector('.kphf-house');
     elImg = root.querySelector('.kphf-img');
     elTicket = root.querySelector('.kphf-ticket');
+    syncTicket();
+    document.addEventListener('kp:tickets-changed', syncTicket);
+    document.addEventListener('ktl:tickets', syncTicket);
+    document.addEventListener('km:member', syncTicket);
     elPanel = root.querySelector('.kphf-panel');
     elX = root.querySelector('.kphf-x');
     elPImg = root.querySelector('.kphf-pimg');
@@ -266,6 +244,7 @@
 
     elHouse.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
+      if (!open && global.kpPetVoice) global.kpPetVoice('hello');
       setOpen(!open);
     });
     elX.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); setOpen(false); });
@@ -376,6 +355,13 @@
       for (var m = 0; m < ms.length; m++) consider(ms[m]);
 
       var top = Math.round(best > 8 ? best + 8 : 8);
+      if (vw <= 1024 && document.body.classList.contains('c-page')) {
+        var hero = document.querySelector('#consultApp .c-hero');
+        if (hero) {
+          var anchor = Math.round(hero.getBoundingClientRect().top + global.scrollY + 4) + 'px';
+          if (root.style.getPropertyValue('--kphf-consult-top') !== anchor) root.style.setProperty('--kphf-consult-top', anchor);
+        }
+      }
       var mode = best > 8 ? 'top' : 'scroll';
       if (mode !== lastMode) { root.setAttribute('data-kphf-mode', mode); lastMode = mode; }
       if (top !== lastTop) {
@@ -407,8 +393,11 @@
   function kpSpotAtCapsule(top) {
     try {
       var vw = global.innerWidth || document.documentElement.clientWidth || 390;
-      var colL = vw - 56, colR = vw - 4;
-      var ns = document.querySelectorAll('.kp-spot, .kp-spot__disc');
+      var colL = vw - 76, colR = vw - 4;
+      var ns = document.querySelectorAll('.kp-spot, .kp-spot__disc, [data-kp-book-mid], .mz-freead, ins.adsbygoogle');
+      if (vw <= 1024 && document.body.classList.contains('c-page') && document.querySelector('.c-hero')) {
+        top = root.getBoundingClientRect().top;
+      }
       for (var i = 0; i < ns.length; i++) {
         var r = ns[i].getBoundingClientRect();
         if (r.width < 1 || r.height < 1) continue;
@@ -471,7 +460,7 @@
       try { hungry = hasPet && core.isHungry(s, core.nowOf(s)); } catch (e2) {}
       var emo = hungry ? 'hungry' : 'happy';
       var face = ASSETS + 'head_' + (hasPet ? imgPrefix(s) : 'puppy') + '_' + stg + '_' + (hasPet ? emo : 'happy') + '.webp';
-      if (!hasPet) face=face.replace('head_puppy_baby_','puppy_baby_');
+      if (stg === 'baby') face = face.replace('/head_', '/');
       if (elImg.getAttribute('src') !== face) elImg.setAttribute('src', face);
       elImg.alt = hasPet ? t('pet.alt', fb('noPet')).replace('{name}', s.name || '') : fb('noPet');
       if (elPImg.getAttribute('src') !== face) elPImg.setAttribute('src', face);
@@ -580,98 +569,32 @@
     } catch (e) {}
   }
 
-  /* ══════════ WAVE15.5 (#75631 · #75641) — #mpf 없는 서브 페이지의 열람권 잔액 ══════════
-     vault·read·pet·community·shop·tool 등 #mpf 헤더가 없는 980개 페이지에서 캡슐 [N장] 이
-     DOM(#mpf .mpf-ubtn--ticket)만 읽다 실패해 하드코딩 0 을 찍던 버그를 영구히 막는다.
-     우선순위: 단일 원장 KPTicketLedger.total() → KTlLoop.total() → localStorage 회원 캐시 + 보너스
-              + 로그인 토큰이 있으면 /api/member action=me 실잔액을 1회 받아 반영(최댓값). */
-  var TK_K = { tk: 'knplay_tickets_v1', pb: 'korenart_pickle_bonus_v1', wc: 'korenart_welcome_credit_v1', m: 'korenart_member_v1', token: 'korenart_member_token_v1' };
-  var tkApi = { n: null, vip: false, busy: false, tried: false };
-  function tkJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-  function tkNum(v) { var n = Number(v); return isFinite(n) ? n : 0; }
-  function tkLocalTotal() {
-    var pb = tkJson(TK_K.pb), t = tkJson(TK_K.tk), m = tkJson(TK_K.m), w = tkJson(TK_K.wc);
-    var base = 0;
-    var pbOk = false, pbRem = 0;
-    if (pb != null) {
-      if (typeof pb === 'number') { pbOk = true; pbRem = tkNum(pb); }
-      else if (typeof pb === 'object') {
-        var exp = !!(pb.at && (Date.now() - tkNum(pb.at)) > 30 * 24 * 3600 * 1000);
-        if (!exp) { pbOk = true; pbRem = tkNum(pb.remaining); }
-      }
-    }
-    if (pbOk) base = pbRem;
-    else if (t && typeof t === 'object') base = tkNum(t.count);
-    var welcome = 0;
-    if (w && typeof w === 'object' && !w.used && !(w.at && (Date.now() - tkNum(w.at)) > 90 * 24 * 3600 * 1000)) welcome = tkNum(w.n);
-    var mfree = (m && typeof m === 'object') ? tkNum(m.free_credits) : 0;
-    return Math.max(0, Math.round(base + welcome + mfree));
-  }
-  function tkIsVip() {
-    var vip = false;
-    try {
-      var st = (global.KorenartMember && global.KorenartMember.getState) ? global.KorenartMember.getState() : null;
-      var m = st && st.member;
-      if (m) vip = !!(m.ad_free === true || (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()));
-    } catch (e0) {}
-    if (!vip) {
-      var c = tkJson(TK_K.m);
-      if (c) vip = !!(c.ad_free === true || (c.ad_free !== false && c.ad_free_until && Date.parse(c.ad_free_until) > Date.now()));
-    }
-    if (!vip) { try { if (global.KTlLoop && typeof global.KTlLoop.isVip === 'function') vip = !!global.KTlLoop.isVip(); } catch (e1) {} }
-    return vip;
-  }
-  function tkFetchMember() {
-    try {
-      var tok = ''; try { tok = localStorage.getItem(TK_K.token) || ''; } catch (e0) {}
-      if (!tok) { tkApi.tried = true; return; }
-      var base = String(global.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
-      tkApi.busy = true; tkApi.tried = true;
-      fetch(base, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'me', token: tok }) })
-        .then(function (r) { return r.json().catch(function () { return null; }); })
-        .then(function (j) {
-          tkApi.busy = false;
-          var m = (j && j.ok === true && j.data && j.data.member) ? j.data.member : null;
-          if (!m) return;
-          tkApi.n = Math.max(0, Math.round(tkNum(m.free_credits)));
-          tkApi.vip = !!(m.ad_free === true || (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()));
-          try { localStorage.setItem(TK_K.m, JSON.stringify(m)); } catch (e1) {}
-          try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e2) {}
-        }).catch(function () { tkApi.busy = false; });
-    } catch (e) { tkApi.busy = false; }
-  }
   function tkBalance() {
-    var vip = tkIsVip(), n = null;
-    try { if (global.KPTicketLedger && typeof global.KPTicketLedger.total === 'function') n = Math.max(0, Math.round(tkNum(global.KPTicketLedger.total()))); } catch (e1) {}
-    if (n == null) { try { if (global.KTlLoop && typeof global.KTlLoop.total === 'function') n = Math.max(0, Math.round(tkNum(global.KTlLoop.total()))); } catch (e2) {} }
-    if (n == null) { try { if (global.KPTicketLedger && typeof global.KPTicketLedger.localTotal === 'function') n = Math.max(0, Math.round(tkNum(global.KPTicketLedger.localTotal()))); } catch (e3) {} }
-    if (n == null) n = tkLocalTotal();
-    if (tkApi.n != null) { n = Math.max(n, tkApi.n); if (tkApi.vip) vip = true; }
-    else if (!tkApi.busy && !tkApi.tried) tkFetchMember();
-    return { n: n, vip: vip };
+    var ledger = global.KPTicketLedger;
+    return {n: ledger ? ledger.total() : 0, vip: !!(ledger && ledger.authenticated() && global.KTlLoop && global.KTlLoop.isVip && global.KTlLoop.isVip())};
   }
+  function ensureLedger() {
+    if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/play/shared/ticket-loop.js?v=20261225w7';
+    s.onload = syncTicket;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLedger);
+  else setTimeout(ensureLedger, 0);
   function tkLabel(n, vip) {
     if (vip) return ({ ko: 'VIP 무제한', ja: 'VIP 無制限', zh: 'VIP 無限', de: 'VIP Unbegrenzt', fr: 'VIP Illimité', es: 'VIP Ilimitado' }[LANG] || 'VIP Unlimited');
-    var suf = ({ ko: '장', ja: '枚', zh: '張' }[LANG] || '');
-    return String(n) + suf;
+    var unit = { ko: '장', ja: '枚', zh: '張', en: n === 1 ? ' pass' : ' passes',
+      de: n === 1 ? ' Pass' : ' Pässe', fr: ' pass', es: n === 1 ? ' pase' : ' pases' };
+    return String(n) + (unit[LANG] || unit.en);
   }
 
   function syncTicket() {
     try {
       if (!elTicket) return;
-      var hb = document.querySelector('#mpf .mpf-ubtn--ticket, #mpf [data-mpf="tickets"]');
-      if (hb) {
-        var txt = (hb.textContent || '').trim();
-        if (txt && elTicket.textContent !== txt) elTicket.textContent = txt;
-        var vip = hb.classList.contains('is-vip');
-        elTicket.classList.toggle('is-vip', vip);
-        elTicket.setAttribute('aria-label', hb.getAttribute('aria-label') || txt);
-        elTicket.setAttribute('data-ticket-n', hb.getAttribute('data-ticket-n') || '');
-        return;
-      }
-      /* #mpf 없음 → 실제 잔액으로 표시 (0장 오표시 0건) */
       var info = tkBalance();
       var label = tkLabel(info.n, info.vip);
+      elTicket.classList.toggle("kphf-word", /^(en|de|fr|es)$/.test(LANG));
       if (elTicket.textContent !== label) elTicket.textContent = label;
       elTicket.classList.toggle('is-vip', !!info.vip);
       elTicket.setAttribute('aria-label', label);
@@ -686,6 +609,7 @@
       if (!s || !s.kind) return;
       var res = core.feed(s);
       if (res && res.ok) {
+        if (global.kpPetVoice) global.kpPetVoice('thanks');
         try { if (global.korenPetBubble && typeof global.korenPetBubble.say === 'function') global.korenPetBubble.say((res.full && res.full.full) ? 'pet_full' : 'pet_feed'); } catch (e1) {}
         try {
           global.dispatchEvent(new CustomEvent('korenpet:react', { detail: { event: 'pet_feed', result: res, ms: 1500 } }));
@@ -713,6 +637,20 @@
   function boot() {
     if (built) return;
     build();
+    // The community pages have a house but no shared navigation loader.
+    if (/^\/community\//.test(location.pathname) && !global.korenPetBubble && !document.getElementById('kpb-js')) {
+      if (!document.getElementById('kpb-css')) {
+        var css = document.createElement('link');
+        css.id = 'kpb-css';
+        css.rel = 'stylesheet';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20261225w9';
+        document.head.appendChild(css);
+      }
+      var js = document.createElement('script');
+      js.id = 'kpb-js';
+      js.src = '/pet/shared/pet-event-bubble.js?v=20261225w9';
+      document.head.appendChild(js);
+    }
     /* pet-core 가 이미 window.korenPet 을 만들었으므로 그 객체에 getHouseAnchorRect 를 얹는다 */
     try {
       if (!global.korenPet) global.korenPet = {};
@@ -773,16 +711,6 @@
       } catch (e) { return false; }
     }
     if (prev !== APP_VER) {
-      try {
-        if (g.caches && g.caches.keys) {
-          g.caches.keys().then(function (keys) {
-            for (var i = 0; i < keys.length; i++) {
-              var k = String(keys[i]);
-              if (k.indexOf('w21') < 0) { try { g.caches.delete(k); } catch (e3) {} }
-            }
-          }).catch(function () {});
-        }
-      } catch (e4) {}
       var UK0 = 'korenart_' + 'unlock' + '_v1';
       try { if (!serverEntitled() && g.localStorage.getItem(UK0) === '1') { g.localStorage.removeItem(UK0); } } catch (e5) {}
       try { g.localStorage.setItem(K_VER, APP_VER); } catch (e6) {}
@@ -799,3 +727,52 @@
     }
   } catch (e) {}
 })(window);
+
+(function () {
+  'use strict';
+  // Returning to an already open tab must not interrupt a game, form or reading session.
+  if (window.top !== window || !/^\/(?:store|play(?:\/fortune)?|shop|pet|community)\/(?:ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/.test(location.pathname)) return;
+  var changed = false, checking = false, last = 0, input = false;
+  var opened = Date.now();
+  function active() {
+    if (input || document.hidden || window.scrollY > 32 || location.search || location.hash || document.fullscreenElement) return true;
+    if (document.body.matches('.playing,.detail-open,.game-open,.modal-open') ||
+        document.querySelector('dialog[open],#mpf-auth-ov,#kpb-intro,.playing,video:not([paused]),[contenteditable=true]:focus')) return true;
+    if (document.activeElement && /INPUT|TEXTAREA|SELECT|IFRAME/.test(document.activeElement.tagName)) return true;
+    var layers = document.querySelectorAll('[role=dialog],.mpf-modal,.kphf-panel,.roommodal,.gate,.km-overlay');
+    for (var i=0;i<layers.length;i++) if (layers[i].getClientRects().length && getComputedStyle(layers[i]).visibility !== 'hidden') return true;
+    return false;
+  }
+  function apply() {
+    if (!changed || active() || navigator.onLine === false) return;
+    try {
+      var key = 'kp_last_refresh_v1';
+      if (Date.now() - Number(sessionStorage.getItem(key) || 0) < 120000) return;
+      sessionStorage.setItem(key,String(Date.now()));
+    } catch (_) { return; }
+    changed = false;
+    location.reload();
+  }
+  function check() {
+    if (document.hidden || checking || navigator.onLine === false || !window.fetch) return;
+    if (changed) { apply(); return; }
+    var now = Date.now();
+    if (now-last < 30000) return;
+    last = now;
+    checking = true;
+    fetch('/sw.js', {method:'HEAD', cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function (r) {
+      if (!r.ok || r.redirected) return;
+      var stamp = Date.parse(r.headers.get('Last-Modified')), server = Date.parse(r.headers.get('Date'));
+      if (isFinite(stamp) && isFinite(server) && server >= stamp && now-opened > server-stamp+60000) {
+        changed = true;
+        apply();
+      }
+    }).catch(function () {}).then(function () { checking=false; });
+  }
+  document.addEventListener('input',function (e) { if (e.isTrusted) input = true; },true);
+  document.addEventListener('visibilitychange',function () { if (!document.hidden) check(); });
+  window.addEventListener('online',check);
+  window.addEventListener('pageshow',function (e) { if (e.persisted) check(); });
+  window.addEventListener('focus',function () { if (Date.now()-opened>60000) check(); });
+  window.setInterval(function () { if (!document.hidden && !active()) check(); },300000);
+})();

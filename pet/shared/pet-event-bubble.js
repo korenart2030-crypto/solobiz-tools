@@ -10,8 +10,8 @@
    · 디자인: #FFFFFF 흰 바탕 · 1.5px solid #CBD5E1 · border-radius 16px ·
              남색 그림자 · #0F172A Pretendard Bold 14~15px · 원형 52~56px 아바타
              (입양: 본인 반려친구 head webp / 미입양: 기본 아기 강아지 head webp)
-   · 소리: knplay_sfx !== '0' 이고 현지 08:00~21:59 일 때만 짧은 멍!/야옹!
-           (기존 CC0 펫 효과음 재사용 · 22:00~07:59 자동 무음)
+   · 소리: knplay_sfx !== '0' 이고 현지 07:30~21:59 일 때만 짧은 멍!/야옹!
+           (기존 CC0 펫 효과음 재사용 · 22:00~07:29 자동 무음)
    · 비차단: pointer-events:none · 2.4~3.2초 자동 페이드아웃 · 동시 이벤트 큐
    · 방해 금지: body.playing(게임 플레이) · body.detail-open · 리더(/read/) 정독 중 0
                 (예외: 결과 화면의 game_win, 해제 완료 순간의 book_unlock)
@@ -31,19 +31,31 @@
   'use strict';
   if (global.korenPetBubble && global.korenPetBubble.version) return;
 
-  var VERSION = '2026-12-24-w13';
+  if (!global.kpPetVoice) {
+    global.kpPetVoice = function (cue, cb) {
+      if (global.KorenPetSound) global.KorenPetSound.play(cue, cb);
+      else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
+    };
+    var soundScript = document.createElement('script');
+    soundScript.src = '/pet/shared/pet-sound.js?v=20261225w9';
+    (document.head || document.documentElement).appendChild(soundScript);
+  }
+  var VERSION = '2026-12-25-w9';
 
   /* i18n_bubbles_7lang.json 과 같은 내용(단독 실행용 인라인 사본) */
-  var I18N = {"version":"2026-12-24-pb2","langs":["ko","en","ja","zh","de","fr","es"],"events":["login_guide","login_sent","login_unregistered","login_done","signup_done","subscribe_done","ticket_spend","ticket_add","nyang_change","book_unlock","fortune_unlock","ai_consult_done","ai_consult_login_hint","game_win","game_lose","pet_feed","pet_full"],"defaultDurationMs":4200,"durationMs":{"login_guide":3200,"login_sent":3000,"login_unregistered":3200,"login_done":4800,"signup_done":4800,"subscribe_done":3000,"ticket_spend":4800,"ticket_add":4800,"nyang_change":4800,"book_unlock":2800,"fortune_unlock":2800,"ai_consult_done":2800,"ai_consult_login_hint":3200,"game_win":5200,"pet_feed":2600,"pet_full":3000,"game_lose":5200},"soundWindow":{"fromHour":8,"toHour":22,"note":"현지 08:00~21:59 만 재생, 22:00~07:59 자동 무음"},"soundWords":{"ko":{"bark":"멍!","meow":"야옹!"},"en":{"bark":"Woof!","meow":"Meow!"},"ja":{"bark":"ワン!","meow":"ニャー!"},"zh":{"bark":"汪！","meow":"喵！"},"de":{"bark":"Wuff!","meow":"Miau!"},"fr":{"bark":"Ouaf !","meow":"Miaou !"},"es":{"bark":"¡Guau!","meow":"¡Miau!"}},"strings":{"ko":{"login_guide":"비밀번호 없어요! 6자리 간편 번호로 바로 로그인 — 이 기기에선 다음부터 자동으로 로그인돼요!","login_sent":"6자리 간편 번호 숫자판이 열렸어요! 6자리만 누르면 바로 로그인돼요!","login_unregistered":"앗, 아직 첫 만남이네요! 바로 무료 등록해 드릴게요!","login_done":"다시 오신 걸 환영해요! 이제 바로 이어서 쓰시면 돼요!","signup_done":"무료 등록 완료! 열람권 1장을 받았어요. 마음에 드는 책을 바로 펼쳐 보세요!","subscribe_done":"구독 완료! 이제 광고 없이 마음껏 보시고 들으세요!","ticket_spend":"[[열람권 {B}장 → {A}장! ]]이제 끝까지 볼 수 있어요. 즐거운 독서 되세요!","ticket_add":"[[열람권 {B}장 → {A}장! ]]열람권이 들어왔어요. 마음에 드는 책에 써 보세요!","nyang_change":"[[게임머니 {B} → {A}! ]]냥이 들어왔어요. 신나게 놀아 보세요!","book_unlock":"책 전체가 열렸어요! 끝까지 편하게 읽어 보세요!","fortune_unlock":"풀이가 열렸어요! 오늘의 운을 찬찬히 살펴보세요!","ai_consult_done":"AI 정밀 인생 상담이 끝났어요! 궁금한 점을 다시 확인해 보세요!","ai_consult_login_hint":"로그인하시면 주문 번호 없이 바로 열려요!","game_win":"해냈어요! 승리예요! 정말 멋져요!","game_lose":"앗, 아까워요… 저랑 한 판 더 하고 기분 풀어요!","pet_feed":"냠냠! 밥 잘 먹었어요! 이제 50% 충전 완료!","pet_full":"100% 완충! 오늘은 집에서 푹 쉬어요. 고마워요!"},"en":{"login_guide":"No password! Sign in with your 6-digit PIN — on this device you’ll be signed in automatically from next time!","login_sent":"The 6-digit quick PIN pad is open! Just tap your 6 digits to log in!","login_unregistered":"Oh, it's our first meeting! Let me sign you up free right now!","login_done":"Welcome back! You can pick up right where you left off!","signup_done":"Signed up! You got 1 free book pass. Open any book you like and start reading!","subscribe_done":"You're subscribed! Enjoy ad-free reading and listening!","ticket_spend":"[[Book pass {B} → {A}! ]]Now you can read the whole book. Happy reading!","ticket_add":"[[Book pass {B} → {A}! ]]A book pass arrived! Use it on a book you like!","nyang_change":"[[Game money {B} → {A}! ]]Coins arrived! Have fun playing!","book_unlock":"The whole book is unlocked! Read comfortably to the end!","fortune_unlock":"Your full reading is open! Take a look at today's fortune!","ai_consult_done":"Your AI consultation is done! Feel free to review the details!","ai_consult_login_hint":"Sign in and it opens right away — no order number needed!","game_win":"You did it! You won! That was amazing!","game_lose":"Ooh, close one! Ready for a quick rematch?","pet_feed":"Yum! You ate well! 50% energy restored!","pet_full":"100% full! Rest at home today. Thank you!"},"ja":{"login_guide":"パスワードはありません！6桁の暗証番号ですぐログイン — この端末では次回から自動でログインされます！","login_sent":"6桁の暗証番号パッドが開きました！6桁を押すだけですぐログインできます！","login_unregistered":"あっ、はじめましてですね！今すぐ無料登録しますね！","login_done":"おかえりなさい！続きからすぐにご利用いただけますよ！","signup_done":"無料登録完了！閲覧券1枚をゲットしました。好きな本をすぐ開いてみてください！","subscribe_done":"登録完了！これで広告なしで読み放題・聞き放題です！","ticket_spend":"[[閲覧券 {B}枚 → {A}枚！ ]]これで最後まで読めます。楽しい読書を！","ticket_add":"[[閲覧券 {B}枚 → {A}枚！ ]]閲覧券が届きました。好きな本に使ってみてください！","nyang_change":"[[ゲームマネー {B} → {A}！ ]]コインが入りました。楽しく遊んでください！","book_unlock":"本の全文が開けました！最後までゆっくりお楽しみください！","fortune_unlock":"鑑定結果が開きました！今日の運勢をゆっくり見てみてください！","ai_consult_done":"AI 精密 人生相談が完了しました！気になる点をもう一度ご確認ください！","ai_consult_login_hint":"ログインすれば注文番号なしですぐ開きますよ！","game_win":"やりましたね！勝利です！すばらしい！","game_lose":"おしかったね… またいっしょにリベンジしよ！","pet_feed":"もぐもぐ！ごはんをしっかり食べました！50%回復です！","pet_full":"100%充電完了！今日はお家でゆっくり休んでくださいね。ありがとう！"},"zh":{"login_guide":"沒有密碼！用 6 位數簡易密碼就能登入 — 這台裝置下次起會自動登入！","login_sent":"6 位數簡易密碼鍵盤已打開！按 6 位數字就能馬上登入！","login_unregistered":"咦，我們是第一次見面呢！我馬上幫您免費註冊！","login_done":"歡迎回來！現在就可以從上次的地方繼續使用！","signup_done":"免費註冊完成！已獲得 1 張閱覽券。馬上打開您喜歡的書看看！","subscribe_done":"訂閱完成！現在可以無廣告盡情觀看和聆聽！","ticket_spend":"[[閱覽券 {B} 張 → {A} 張！ ]]現在可以讀到最後了。祝您閱讀愉快！","ticket_add":"[[閱覽券 {B} 張 → {A} 張！ ]]閱覽券已入帳。快用在喜歡的書上吧！","nyang_change":"[[遊戲金幣 {B} → {A}！ ]]金幣已入帳。盡情玩吧！","book_unlock":"整本書已解鎖！請舒舒服服地讀到最後！","fortune_unlock":"完整解讀已開啟！請慢慢看看今天的運勢！","ai_consult_done":"AI 精密人生諮詢已完成！可以再確認一下細節！","ai_consult_login_hint":"登入後就不用訂單編號，馬上就能開啟喔！","game_win":"太棒了！您贏了！真厲害！","game_lose":"差一點點！再來一局一起把心情充飽吧～","pet_feed":"嚼嚼！吃飽了！已恢復 50%！","pet_full":"100% 充能完成！今天就在家好好休息吧。謝謝您！"},"de":{"login_guide":"Kein Passwort! Melden Sie sich mit Ihrer 6-stelligen PIN an – auf diesem Gerät bleiben Sie ab dem nächsten Mal automatisch angemeldet!","login_sent":"Das 6-stellige PIN-Tastenfeld ist offen! Einfach 6 Ziffern tippen und schon sind Sie angemeldet!","login_unregistered":"Oh, unser erstes Treffen! Ich melde Sie sofort kostenlos an!","login_done":"Willkommen zurück! Sie können direkt dort weitermachen, wo Sie aufgehört haben!","signup_done":"Kostenlos angemeldet! 1 Gratis-Lesepass ist da. Öffnen Sie das Buch, das Ihnen gefällt!","subscribe_done":"Abo abgeschlossen! Jetzt genießen Sie Lesen und Hören ohne Werbung!","ticket_spend":"[[Lesepass {B} → {A}! ]]Jetzt können Sie das ganze Buch lesen. Viel Freude!","ticket_add":"[[Lesepass {B} → {A}! ]]Ein Lesepass ist angekommen! Lösen Sie ihn für ein Lieblingsbuch ein!","nyang_change":"[[Spielgeld {B} → {A}! ]]Münzen sind da! Viel Spaß beim Spielen!","book_unlock":"Das ganze Buch ist jetzt offen! Lesen Sie bequem bis zum Ende!","fortune_unlock":"Die vollständige Deutung ist offen! Schauen Sie sich Ihr heutiges Glück an!","ai_consult_done":"Ihre KI-Beratung ist fertig! Sehen Sie sich die Details in Ruhe an!","ai_consult_login_hint":"Anmelden und schon geht es ohne Bestellnummer los!","game_win":"Geschafft! Sie haben gewonnen! Wunderbar!","game_lose":"Knapp daneben. Beim nächsten Versuch klappt’s.","pet_feed":"Mhmm! Gut gefressen! 50 % aufgefüllt!","pet_full":"100 % voll! Ruh dich heute zu Hause aus. Danke!"},"fr":{"login_guide":"Pas de mot de passe ! Connectez-vous avec votre code PIN à 6 chiffres — sur cet appareil, la connexion sera automatique dès la prochaine fois !","login_sent":"Le pavé du code PIN à 6 chiffres est ouvert ! Tapez vos 6 chiffres pour vous connecter !","login_unregistered":"Oh, c’est notre première rencontre ! Je vous inscris gratuitement tout de suite !","login_done":"Bon retour ! Vous pouvez reprendre exactement là où vous en étiez !","signup_done":"Inscription gratuite terminée ! 1 passe de lecture reçu. Ouvrez le livre qui vous plaît !","subscribe_done":"Abonnement confirmé ! Profitez de la lecture et de l’écoute sans publicité !","ticket_spend":"[[Passe {B} → {A} ! ]]Vous pouvez maintenant lire le livre en entier. Bonne lecture !","ticket_add":"[[Passe {B} → {A} ! ]]Un passe de lecture est arrivé ! Utilisez-le pour un livre qui vous plaît !","nyang_change":"[[Monnaie de jeu {B} → {A} ! ]]Des pièces sont arrivées ! Amusez-vous bien !","book_unlock":"Le livre entier est déverrouillé ! Lisez confortablement jusqu’à la fin !","fortune_unlock":"La lecture complète est ouverte ! Découvrez votre chance du jour en douceur !","ai_consult_done":"Votre consultation IA est terminée ! Relisez les détails à votre rythme !","ai_consult_login_hint":"Connectez-vous et ça s’ouvre tout de suite, sans numéro de commande !","game_win":"Bravo ! Vous avez gagné ! C’était formidable !","game_lose":"Presque ! On réessaie ensemble ?","pet_feed":"Miam ! Bien mangé ! 50 % récupérés !","pet_full":"100 % ! Reposez-vous à la maison aujourd’hui. Merci !"},"es":{"login_guide":"¡Sin contraseña! Inicia sesión con tu PIN de 6 dígitos — en este dispositivo entrarás automáticamente la próxima vez.","login_sent":"¡Ya está abierto el teclado del PIN de 6 dígitos! ¡Pulsa tus 6 dígitos para entrar!","login_unregistered":"¡Vaya, es nuestra primera vez! ¡Le registro gratis ahora mismo!","login_done":"¡Bienvenido de nuevo! Puede seguir justo donde lo dejó.","signup_done":"¡Registro gratuito completado! Recibió 1 pase de lectura. ¡Abra el libro que más le guste!","subscribe_done":"¡Suscripción lista! Ahora disfrute de lectura y audio sin anuncios.","ticket_spend":"[[Pase {B} → {A}! ]]Ahora puede leer el libro completo. ¡Feliz lectura!","ticket_add":"[[Pase {B} → {A}! ]]¡Llegó un pase de lectura! Úselo en un libro que le guste.","nyang_change":"[[Moneda de juego {B} → {A}! ]]¡Llegaron monedas! ¡Diviértase jugando!","book_unlock":"¡El libro completo ya está abierto! Lea con calma hasta el final.","fortune_unlock":"¡La lectura completa está abierta! Mire con calma su suerte de hoy.","ai_consult_done":"¡Su consulta con IA ha terminado! Revise los detalles cuando quiera.","ai_consult_login_hint":"¡Inicia sesión y se abre al instante, sin número de pedido!","game_win":"¡Lo logró! ¡Ganó! ¡Qué maravilla!","game_lose":"¡Estuviste muy cerca! ¿Probamos otra partida?","pet_feed":"¡Ñam! ¡Comió bien! ¡50 % recuperado!","pet_full":"¡100 % completo! Hoy descanse en casa. ¡Gracias!"}},"intro":{"ko":{"guest":"안녕하세요! 반가워요! 데려가서 키워 주세요 · 무료 로그인하면 기록이 안전하게 이어져요!","owner":"오셨어요, 주인님! 오늘도 반가워요!","close":"닫기"},"en":{"guest":"Hello! So glad to see you! Take me home and let's grow together · free sign-in keeps your progress safe!","owner":"Welcome back, master! So happy to see you today too!","close":"Close"},"ja":{"guest":"こんにちは！はじめてですね！おうちに連れて帰って育ててくださいね · 無料ログインすると記録が安全に引き継がれます！","owner":"おかえりなさい、ご主人様！今日も会えてうれしいです！","close":"閉じる"},"zh":{"guest":"您好！很高興見到您！帶我回家一起養我吧 · 免費登入就能安全保存紀錄！","owner":"主人，您回來了！今天也很高興見到您！","close":"關閉"},"de":{"guest":"Hallo! Schön, dich zu sehen! Nimm mich mit und zieh mich groß · mit kostenloser Anmeldung bleibt dein Fortschritt sicher!","owner":"Willkommen zurück, Meister! Schön, dich heute wiederzusehen!","close":"Schließen"},"fr":{"guest":"Bonjour ! Ravi de te voir ! Adopte-moi et prends soin de moi · une connexion gratuite garde ta progression en sécurité !","owner":"Te revoilà, maître ! Content de te voir aujourd'hui aussi !","close":"Fermer"},"es":{"guest":"¡Hola! ¡Qué alegría verte! ¡Llévame a casa y cuídame · con el inicio de sesión gratuito tu progreso queda a salvo!","owner":"¡Ha vuelto, amo! ¡Qué alegría verle hoy también!","close":"Cerrar"}},"deterministic":true,"rules":{"game_win":{"face":"happy","mind":"+8","body":"+3","sound":true},"game_lose":{"face":"hungry","mind":"-2","body":"0","mindFloor":15,"vipProtected":true,"sound":true},"game_bigwin":{"celebration":"big_fly_to_avatar","face":"happy","mind":"+8","body":"+3"}}};
+  var I18N = {"version":"2026-12-24-pb2","langs":["ko","en","ja","zh","de","fr","es"],"events":["login_guide","login_sent","login_unregistered","login_done","signup_done","subscribe_done","ticket_spend","ticket_add","nyang_change","book_unlock","fortune_unlock","ai_consult_done","ai_consult_login_hint","game_win","game_lose","pet_feed","pet_full","logout","to_nyang","to_ticket","shop_reward","nyang","ticket"],"defaultDurationMs":4200,"durationMs":{"login_guide":3200,"login_sent":3000,"login_unregistered":3200,"login_done":4800,"signup_done":4800,"subscribe_done":3000,"ticket_spend":4800,"ticket_add":4800,"nyang_change":4800,"book_unlock":2800,"fortune_unlock":2800,"ai_consult_done":2800,"ai_consult_login_hint":3200,"game_win":5200,"pet_feed":2600,"pet_full":3000,"game_lose":5200},"soundWindow":{"fromHour":7,"toHour":22,"note":"현지 07:30~21:59 재생","fromMinute":30},"soundWords":{"ko":{"bark":"멍!","meow":"야옹!"},"en":{"bark":"Woof!","meow":"Meow!"},"ja":{"bark":"ワン!","meow":"ニャー!"},"zh":{"bark":"汪！","meow":"喵！"},"de":{"bark":"Wuff!","meow":"Miau!"},"fr":{"bark":"Ouaf !","meow":"Miaou !"},"es":{"bark":"¡Guau!","meow":"¡Miau!"}},"strings":{"ko":{"login_guide":"비밀번호 없어요! 6자리 간편 번호로 바로 로그인 — 이 기기에선 다음부터 자동으로 로그인돼요!","login_sent":"6자리 간편 번호 숫자판이 열렸어요! 6자리만 누르면 바로 로그인돼요!","login_unregistered":"앗, 아직 첫 만남이네요! 바로 무료 등록해 드릴게요!","login_done":"다시 오신 걸 환영해요! 이제 바로 이어서 쓰시면 돼요!","signup_done":"무료 등록 완료! 열람권 1장을 받았어요. 마음에 드는 책을 바로 펼쳐 보세요!","subscribe_done":"구독 완료! 이제 광고 없이 마음껏 보시고 들으세요!","ticket_spend":"[[열람권 {B}장 → {A}장! ]]이제 끝까지 볼 수 있어요. 즐거운 독서 되세요!","ticket_add":"[[열람권 {B}장 → {A}장! ]]열람권이 들어왔어요. 마음에 드는 책에 써 보세요!","nyang_change":"[[게임머니 {B} → {A}! ]]냥이 들어왔어요. 신나게 놀아 보세요!","book_unlock":"책 전체가 열렸어요! 끝까지 편하게 읽어 보세요!","fortune_unlock":"풀이가 열렸어요! 오늘의 운을 찬찬히 살펴보세요!","ai_consult_done":"AI 정밀 인생 상담이 끝났어요! 궁금한 점을 다시 확인해 보세요!","ai_consult_login_hint":"로그인하시면 주문 번호 없이 바로 열려요!","game_win":"해냈어요! 승리예요! 정말 멋져요!","game_lose":"앗, 아까워요… 저랑 한 판 더 하고 기분 풀어요!","pet_feed":"냠냠! 밥 잘 먹었어요! 이제 50% 충전 완료!","pet_full":"100% 완충! 오늘은 집에서 푹 쉬어요. 고마워요!","logout":"로그아웃했어요. 또 만나요!","to_nyang":"열람권을 게임머니로 바꿨어요!","to_ticket":"게임머니를 열람권으로 바꿨어요!","shop_reward":"축하드려요! 무료 열람권 한 장 받으셨어요!","nyang":"축하해요! 게임머니가 들어왔어요!","ticket":"축하해요! 열람권을 받으셨어요!"},"en":{"login_guide":"No password! Sign in with your 6-digit PIN — on this device you’ll be signed in automatically from next time!","login_sent":"The 6-digit quick PIN pad is open! Just tap your 6 digits to log in!","login_unregistered":"Oh, it's our first meeting! Let me sign you up free right now!","login_done":"Welcome back! You can pick up right where you left off!","signup_done":"Signed up! You got 1 free book pass. Open any book you like and start reading!","subscribe_done":"You're subscribed! Enjoy ad-free reading and listening!","ticket_spend":"[[Book pass {B} → {A}! ]]Now you can read the whole book. Happy reading!","ticket_add":"[[Book pass {B} → {A}! ]]A book pass arrived! Use it on a book you like!","nyang_change":"[[Game money {B} → {A}! ]]Coins arrived! Have fun playing!","book_unlock":"The whole book is unlocked! Read comfortably to the end!","fortune_unlock":"Your full reading is open! Take a look at today's fortune!","ai_consult_done":"Your AI consultation is done! Feel free to review the details!","ai_consult_login_hint":"Sign in and it opens right away — no order number needed!","game_win":"You did it! You won! That was amazing!","game_lose":"Ooh, close one! Ready for a quick rematch?","pet_feed":"Yum! You ate well! 50% energy restored!","pet_full":"100% full! Rest at home today. Thank you!","logout":"You've signed out. See you soon!","to_nyang":"Your reading pass is now game money!","to_ticket":"Your game money is now a reading pass!","shop_reward":"Congratulations! You got a free reading pass!","nyang":"Great news! You got game money!","ticket":"Congratulations! You got a reading pass!"},"ja":{"login_guide":"パスワードはありません！6桁の暗証番号ですぐログイン — この端末では次回から自動でログインされます！","login_sent":"6桁の暗証番号パッドが開きました！6桁を押すだけですぐログインできます！","login_unregistered":"あっ、はじめましてですね！今すぐ無料登録しますね！","login_done":"おかえりなさい！続きからすぐにご利用いただけますよ！","signup_done":"無料登録完了！閲覧券1枚をゲットしました。好きな本をすぐ開いてみてください！","subscribe_done":"登録完了！これで広告なしで読み放題・聞き放題です！","ticket_spend":"[[閲覧券 {B}枚 → {A}枚！ ]]これで最後まで読めます。楽しい読書を！","ticket_add":"[[閲覧券 {B}枚 → {A}枚！ ]]閲覧券が届きました。好きな本に使ってみてください！","nyang_change":"[[ゲームマネー {B} → {A}！ ]]コインが入りました。楽しく遊んでください！","book_unlock":"本の全文が開けました！最後までゆっくりお楽しみください！","fortune_unlock":"鑑定結果が開きました！今日の運勢をゆっくり見てみてください！","ai_consult_done":"AI 精密 人生相談が完了しました！気になる点をもう一度ご確認ください！","ai_consult_login_hint":"ログインすれば注文番号なしですぐ開きますよ！","game_win":"やりましたね！勝利です！すばらしい！","game_lose":"おしかったね… またいっしょにリベンジしよ！","pet_feed":"もぐもぐ！ごはんをしっかり食べました！50%回復です！","pet_full":"100%充電完了！今日はお家でゆっくり休んでくださいね。ありがとう！","logout":"ログアウトしたよ。またね！","to_nyang":"閲覧券をゲームマネーに交換したよ！","to_ticket":"ゲームマネーを閲覧券に交換したよ！","shop_reward":"おめでとう！無料の閲覧券を一枚獲得！","nyang":"やったね！ゲームマネーが増えたよ！","ticket":"おめでとう！閲覧券を獲得したよ！"},"zh":{"login_guide":"沒有密碼！用 6 位數簡易密碼就能登入 — 這台裝置下次起會自動登入！","login_sent":"6 位數簡易密碼鍵盤已打開！按 6 位數字就能馬上登入！","login_unregistered":"咦，我們是第一次見面呢！我馬上幫您免費註冊！","login_done":"歡迎回來！現在就可以從上次的地方繼續使用！","signup_done":"免費註冊完成！已獲得 1 張閱覽券。馬上打開您喜歡的書看看！","subscribe_done":"訂閱完成！現在可以無廣告盡情觀看和聆聽！","ticket_spend":"[[閱覽券 {B} 張 → {A} 張！ ]]現在可以讀到最後了。祝您閱讀愉快！","ticket_add":"[[閱覽券 {B} 張 → {A} 張！ ]]閱覽券已入帳。快用在喜歡的書上吧！","nyang_change":"[[遊戲金幣 {B} → {A}！ ]]金幣已入帳。盡情玩吧！","book_unlock":"整本書已解鎖！請舒舒服服地讀到最後！","fortune_unlock":"完整解讀已開啟！請慢慢看看今天的運勢！","ai_consult_done":"AI 精密人生諮詢已完成！可以再確認一下細節！","ai_consult_login_hint":"登入後就不用訂單編號，馬上就能開啟喔！","game_win":"太棒了！您贏了！真厲害！","game_lose":"差一點點！再來一局一起把心情充飽吧～","pet_feed":"嚼嚼！吃飽了！已恢復 50%！","pet_full":"100% 充能完成！今天就在家好好休息吧。謝謝您！","logout":"已經登出了，下次見！","to_nyang":"閱讀券已經換成遊戲幣囉！","to_ticket":"遊戲幣已經換成閱讀券囉！","shop_reward":"恭喜你，獲得一張免費閱讀券！","nyang":"太棒了！收到遊戲幣囉！","ticket":"恭喜你，拿到閱讀券囉！"},"de":{"login_guide":"Kein Passwort! Melden Sie sich mit Ihrer 6-stelligen PIN an – auf diesem Gerät bleiben Sie ab dem nächsten Mal automatisch angemeldet!","login_sent":"Das 6-stellige PIN-Tastenfeld ist offen! Einfach 6 Ziffern tippen und schon sind Sie angemeldet!","login_unregistered":"Oh, unser erstes Treffen! Ich melde Sie sofort kostenlos an!","login_done":"Willkommen zurück! Sie können direkt dort weitermachen, wo Sie aufgehört haben!","signup_done":"Kostenlos angemeldet! 1 Gratis-Lesepass ist da. Öffnen Sie das Buch, das Ihnen gefällt!","subscribe_done":"Abo abgeschlossen! Jetzt genießen Sie Lesen und Hören ohne Werbung!","ticket_spend":"[[Lesepass {B} → {A}! ]]Jetzt können Sie das ganze Buch lesen. Viel Freude!","ticket_add":"[[Lesepass {B} → {A}! ]]Ein Lesepass ist angekommen! Lösen Sie ihn für ein Lieblingsbuch ein!","nyang_change":"[[Spielgeld {B} → {A}! ]]Münzen sind da! Viel Spaß beim Spielen!","book_unlock":"Das ganze Buch ist jetzt offen! Lesen Sie bequem bis zum Ende!","fortune_unlock":"Die vollständige Deutung ist offen! Schauen Sie sich Ihr heutiges Glück an!","ai_consult_done":"Ihre KI-Beratung ist fertig! Sehen Sie sich die Details in Ruhe an!","ai_consult_login_hint":"Anmelden und schon geht es ohne Bestellnummer los!","game_win":"Geschafft! Sie haben gewonnen! Wunderbar!","game_lose":"Knapp daneben. Beim nächsten Versuch klappt’s.","pet_feed":"Mhmm! Gut gefressen! 50 % aufgefüllt!","pet_full":"100 % voll! Ruh dich heute zu Hause aus. Danke!","logout":"Du bist abgemeldet. Bis bald!","to_nyang":"Dein Lesepass wurde zu Spielgeld!","to_ticket":"Dein Spielgeld wurde zum Lesepass!","shop_reward":"Glückwunsch! Du hast einen Gratis-Lesepass!","nyang":"Super! Du hast Spielgeld bekommen!","ticket":"Glückwunsch zu deinem Lesepass!"},"fr":{"login_guide":"Pas de mot de passe ! Connectez-vous avec votre code PIN à 6 chiffres — sur cet appareil, la connexion sera automatique dès la prochaine fois !","login_sent":"Le pavé du code PIN à 6 chiffres est ouvert ! Tapez vos 6 chiffres pour vous connecter !","login_unregistered":"Oh, c’est notre première rencontre ! Je vous inscris gratuitement tout de suite !","login_done":"Bon retour ! Vous pouvez reprendre exactement là où vous en étiez !","signup_done":"Inscription gratuite terminée ! 1 passe de lecture reçu. Ouvrez le livre qui vous plaît !","subscribe_done":"Abonnement confirmé ! Profitez de la lecture et de l’écoute sans publicité !","ticket_spend":"[[Passe {B} → {A} ! ]]Vous pouvez maintenant lire le livre en entier. Bonne lecture !","ticket_add":"[[Passe {B} → {A} ! ]]Un passe de lecture est arrivé ! Utilisez-le pour un livre qui vous plaît !","nyang_change":"[[Monnaie de jeu {B} → {A} ! ]]Des pièces sont arrivées ! Amusez-vous bien !","book_unlock":"Le livre entier est déverrouillé ! Lisez confortablement jusqu’à la fin !","fortune_unlock":"La lecture complète est ouverte ! Découvrez votre chance du jour en douceur !","ai_consult_done":"Votre consultation IA est terminée ! Relisez les détails à votre rythme !","ai_consult_login_hint":"Connectez-vous et ça s’ouvre tout de suite, sans numéro de commande !","game_win":"Bravo ! Vous avez gagné ! C’était formidable !","game_lose":"Presque ! On réessaie ensemble ?","pet_feed":"Miam ! Bien mangé ! 50 % récupérés !","pet_full":"100 % ! Reposez-vous à la maison aujourd’hui. Merci !","logout":"Tu es déconnecté. À bientôt !","to_nyang":"Ton pass a été converti en monnaie de jeu !","to_ticket":"Tu as échangé tes pièces contre un pass !","shop_reward":"Bravo ! Tu as gagné un pass de lecture gratuit !","nyang":"Super ! Tu as gagné des pièces !","ticket":"Bravo ! Tu as gagné un pass de lecture !"},"es":{"login_guide":"¡Sin contraseña! Inicia sesión con tu PIN de 6 dígitos — en este dispositivo entrarás automáticamente la próxima vez.","login_sent":"¡Ya está abierto el teclado del PIN de 6 dígitos! ¡Pulsa tus 6 dígitos para entrar!","login_unregistered":"¡Vaya, es nuestra primera vez! ¡Le registro gratis ahora mismo!","login_done":"¡Bienvenido de nuevo! Puede seguir justo donde lo dejó.","signup_done":"¡Registro gratuito completado! Recibió 1 pase de lectura. ¡Abra el libro que más le guste!","subscribe_done":"¡Suscripción lista! Ahora disfrute de lectura y audio sin anuncios.","ticket_spend":"[[Pase {B} → {A}! ]]Ahora puede leer el libro completo. ¡Feliz lectura!","ticket_add":"[[Pase {B} → {A}! ]]¡Llegó un pase de lectura! Úselo en un libro que le guste.","nyang_change":"[[Moneda de juego {B} → {A}! ]]¡Llegaron monedas! ¡Diviértase jugando!","book_unlock":"¡El libro completo ya está abierto! Lea con calma hasta el final.","fortune_unlock":"¡La lectura completa está abierta! Mire con calma su suerte de hoy.","ai_consult_done":"¡Su consulta con IA ha terminado! Revise los detalles cuando quiera.","ai_consult_login_hint":"¡Inicia sesión y se abre al instante, sin número de pedido!","game_win":"¡Lo logró! ¡Ganó! ¡Qué maravilla!","game_lose":"¡Estuviste muy cerca! ¿Probamos otra partida?","pet_feed":"¡Ñam! ¡Comió bien! ¡50 % recuperado!","pet_full":"¡100 % completo! Hoy descanse en casa. ¡Gracias!","logout":"Cerraste sesión. ¡Hasta pronto!","to_nyang":"¡Cambiaste tu pase por monedas de juego!","to_ticket":"¡Cambiaste tus monedas por un pase!","shop_reward":"¡Felicidades! ¡Ganaste un pase de lectura gratis!","nyang":"¡Genial! ¡Recibiste monedas de juego!","ticket":"¡Felicidades! ¡Ganaste un pase de lectura!"}},"intro":{"ko":{"guest":"주인님, 오셨어요? 반가워요!","owner":"주인님, 오셨어요? 반가워요!","close":"닫기"},"en":{"guest":"You're here! So glad to see you!","owner":"You're here! So glad to see you!","close":"Close"},"ja":{"guest":"おかえりなさい！会いたかったよ！","owner":"おかえりなさい！会いたかったよ！","close":"閉じる"},"zh":{"guest":"主人，你回來啦！好想你喔！","owner":"主人，你回來啦！好想你喔！","close":"關閉"},"de":{"guest":"Da bist du ja! Schön, dich zu sehen!","owner":"Da bist du ja! Schön, dich zu sehen!","close":"Schließen"},"fr":{"guest":"Te revoilà ! Tu m’as manqué !","owner":"Te revoilà ! Tu m’as manqué !","close":"Fermer"},"es":{"guest":"¡Has vuelto! ¡Te extrañé!","owner":"¡Has vuelto! ¡Te extrañé!","close":"Cerrar"}},"deterministic":true,"rules":{"game_win":{"face":"happy","mind":"+8","body":"+3","sound":true},"game_lose":{"face":"hungry","mind":"-2","body":"0","mindFloor":15,"vipProtected":true,"sound":true},"game_bigwin":{"celebration":"big_fly_to_avatar","face":"happy","mind":"+8","body":"+3"}}};
 
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
   var EVENTS = I18N.events.slice();
   var DURATION = I18N.durationMs || {};
   var DEFAULT_DURATION = I18N.defaultDurationMs || 4200;
-  var SOUND_FROM = (I18N.soundWindow && I18N.soundWindow.fromHour != null) ? I18N.soundWindow.fromHour : 8;
-  var SOUND_TO = (I18N.soundWindow && I18N.soundWindow.toHour != null) ? I18N.soundWindow.toHour : 22;
+  function quietTime() {
+    var now = new Date();
+    var minutes = typeof global.__KPB_TEST_HOUR__ === 'number' ? currentHour()*60 : now.getHours()*60 + now.getMinutes();
+    var period = I18N.soundWindow;
+    return minutes < period.fromHour*60 + period.fromMinute || minutes >= period.toHour*60;
+  }
 
-  /* ══════════ Wave 12 (#71779 · #71772) — 확률·랜덤 0% 100% 결정론적 매핑 ══════════ */
   var DETERMINISTIC = true;
   /* eventKey → 고정 규칙(얼굴·길이·소리·표시 위치). 같은 장면 = 언제나 같은 반응. 랜덤 선택 0. */
   var EVENT_RULES = {
@@ -71,7 +83,7 @@
     miniBubble: ['login_guide', 'login_sent', 'login_unregistered', 'login_done', 'signup_done', 'subscribe_done',
                  'ticket_spend', 'ticket_add', 'nyang_change', 'book_unlock', 'fortune_unlock', 'ai_consult_done', 'ai_consult_login_hint',
                  'game_win', 'game_lose', 'pet_feed', 'pet_full'],
-    silentZero: ['game_playing', 'reading_reader', 'night_22_08_sound_off'],
+    silentZero: ['game_playing', 'reading_reader', 'night_22_0730_sound_off'],
     dedupeWindowMs: 1000,   /* 1초 내 중복 이벤트는 큐가 아니라 최신 숫자로 갱신 */
     loseMindMin: 15,        /* 절대 아프거나 죽지 않음 — 최저 15% 하한 */
     winMindGain: 8,
@@ -171,7 +183,7 @@
       var stage = (stg === 'kid' || stg === 'young' || stg === 'adult') ? stg : 'baby';
       return {
         adopted: true, kind: kind, stage: stage, img: img, name: String(s.name || ''),
-        url: ASSETS + 'pet/head_' + img + '_' + stage + '_' + emo + '.webp',
+        url: ASSETS + (stage === 'baby' ? 'pet/' : 'pet/head_') + img + '_' + stage + '_' + emo + '.webp',
         sound: kind === 'kitten' ? 'cat_meow_hello.mp3' : 'puppy_bark_happy.mp3'
       };
     }
@@ -249,6 +261,7 @@
     return !!document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.kphf-panel:not([hidden]):not([aria-hidden="true"]),dialog[open]');
   }
   function isBlocked(eventKey) {
+    if (/^to_(ticket|nyang)$/.test(eventKey)) return '';
     if (panelOpen()) return 'dialog';
     var cl = null;
     try { cl = document.body && document.body.classList; } catch (e) {}
@@ -261,43 +274,33 @@
     return '';
   }
 
-  /* ---------------- 소리 (08:00~21:59 · knplay_sfx !== '0') ---------------- */
-  var lastSoundAt = 0;
+  /* ---------------- 소리 (07:30~21:59 · knplay_sfx !== '0') ---------------- */
   var lastSound = null;
   function currentHour() {
     var h = global.__KPB_TEST_HOUR__;
     if (typeof h === 'number' && h >= 0 && h <= 23) return h;
     return new Date().getHours();
   }
-  function soundBlockReason() {
-    try { if (global.localStorage.getItem('knplay_sfx') === '0') return 'muted'; } catch (e) {}
-    var h = currentHour();
-    if (!(h >= SOUND_FROM && h < SOUND_TO)) return 'night';
-    if (document.hidden || !navigator.userActivation || !navigator.userActivation.hasBeenActive) return 'idle';
-    if (Date.now() - lastSoundAt < 12000) return 'cooldown';
-    return '';
-  }
-  function playVoice() {
+  function playVoice(cue) {
     var p = petInfo();
-    var words = (I18N.soundWords && (I18N.soundWords[LANG] || I18N.soundWords.ko)) || { bark: 'Woof!', meow: 'Meow!' };
-    var utter = p.kind === 'kitten' ? (words.meow || 'Meow!') : (words.bark || 'Woof!');
-    var why = soundBlockReason();
-    if (why) {
-      lastSound = { type: 'sound', allowed: false, reason: why, file: p.sound, utter: utter, hour: currentHour() };
-      pushLog(lastSound);
-      return false;
+    var words = (I18N.soundWords && (I18N.soundWords[LANG] || I18N.soundWords.ko)) || {};
+    var event = { type: 'sound', allowed: false, reason: 'pending', file: p.sound, hour: currentHour(),
+      utter: p.kind === 'kitten' ? (words.meow || 'Meow!') : (words.bark || 'Woof!') };
+    lastSound = event;
+    if (quietTime()) {
+      event.reason = 'night';
+      pushLog(event);
+      return;
     }
-    lastSoundAt = Date.now();
-    var url = ASSETS + 'sound/' + p.sound;
-    lastSound = { type: 'sound', allowed: true, file: p.sound, url: url, utter: utter, hour: currentHour() };
-    pushLog(lastSound);
-    try {
-      var a = new Audio(url);
-      a.volume = 0.55;
-      var pr = a.play();
-      if (pr && pr.catch) pr.catch(function () {});
-    } catch (err) {}
-    return true;
+    global.kpPetVoice(cue, function (ok, why, file) {
+      event.allowed = ok;
+      event.reason = why;
+      if (ok) {
+        event.file = file + '.mp3';
+        event.url = ASSETS + 'sound/' + event.file;
+      }
+      pushLog(Object.assign({}, event));
+    });
   }
 
   /* ---------------- 모달 안 인라인 말풍선 ---------------- */
@@ -375,44 +378,31 @@
   }
 /* companion-motion-v2 */
 
-  // Measure the live top edge, not a guessed toast height. Watch only while a greeting is present.
-  var dockFrame=0;
-  var watchGift=null,measureGift=null,oldGift=null;
-  function trackGift() {
-    var el=document.getElementById('toast');
-    if (el===oldGift) return;
-    if (watchGift) watchGift.disconnect();
-    if (measureGift) measureGift.disconnect();
-    oldGift=el;
-    if (!el) return;
-    if (global.MutationObserver) {
-      watchGift=new MutationObserver(function(){if(introEl || toastEl)positionGreetings();});
-      watchGift.observe(el,{attributes:true,attributeFilter:['style','class','hidden'],childList:true,subtree:true,characterData:true});
-    }
-    if (global.ResizeObserver) {
-      measureGift=new ResizeObserver(function(){if(introEl || toastEl)positionGreetings();});
-      measureGift.observe(el);
-    }
-  }
+  // Track the header and the floating ticket control only while an overlay is on screen.
+  var dockFrame = 0;
   function positionGreetings() {
     if (dockFrame) global.cancelAnimationFrame(dockFrame);
-    dockFrame=0;
-    if (!introEl && !toastEl) return;
-    trackGift();
-    var vh=global.innerHeight, offset=0;
-    ['toast','km-toast','kp-react-toast'].forEach(function(id){
-      var box=document.getElementById(id);
-      if (!box || box.hidden) return;
-      var r=box.getBoundingClientRect(), css=getComputedStyle(box);
-      if (!r.width || !r.height || r.top<vh*.35 || r.top>=vh || css.visibility==='hidden' || +css.opacity===0) return;
-      offset=Math.max(offset,Math.ceil(vh-r.top+4));
-    });
-    [introEl,toastEl && layer].forEach(function(el){
-      if (!el) return;
-      var y=offset+'px';
-      if (el.style.getPropertyValue('--kp-alert-space')!==y) el.style.setProperty('--kp-alert-space',y);
-    });
-    dockFrame=global.requestAnimationFrame(positionGreetings);
+    dockFrame = 0;
+    var el = introEl || (toastEl && layer);
+    if (!el) return;
+    var head = document.getElementById('mpf'), cap = document.querySelector('#kphFloat .kphf-cap');
+    var y = head ? Math.max(0, Math.min(head.getBoundingClientRect().bottom, global.innerHeight * .22)) : 0;
+    if (isReaderPage()) {
+      document.querySelectorAll('.reader-hd,.pagetop,.topbar,.mz-progress').forEach(function (bar) {
+        var box = bar.getBoundingClientRect();
+        if (box.height > 0 && box.bottom <= global.innerHeight * .35) y = Math.max(y, box.bottom);
+      });
+    }
+    var edge = cap && cap.offsetHeight ? global.innerWidth - cap.getBoundingClientRect().left : 0;
+    var side = global.innerWidth < 740 ? Math.min(global.innerWidth * .29, Math.ceil(edge) + 10) : 12;
+    function set(name, n) {
+      var value = Math.round(n) + 'px';
+      if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+    }
+    if (introEl && !introEl.classList.contains('is-celebrate')) return;
+    set('--kp-greet-top', y + 12);
+    set('--kp-greet-side', Math.max(12, side));
+    dockFrame = global.requestAnimationFrame(positionGreetings);
   }
   function goHome(face,target,duration) {
     if (panelOpen() || !face || !target || !face.animate || isReducedMotion() || document.body.matches('.playing,.detail-open')) return false;
@@ -481,13 +471,17 @@
   function drain() {
     if (showing || !queue.length || !document.body) return;
     if (introActive) return;   /* 첫 방문 재롱(intro)과 동시 노출 금지 — 끝나면 finishIntro 가 다시 호출 */
-    if (spotInView()) { pushLog({ type: "dropped", eventKey: queue[0].eventKey, suppressed: "spot_in_view" }); queue.shift(); return drain(); }
+    if (spotInView() && /^friendly_feature_/.test(queue[0].eventKey)) { pushLog({ type: "dropped", eventKey: queue[0].eventKey, suppressed: "spot_in_view" }); queue.shift(); return drain(); }
     var item = queue.shift();
     var why = isBlocked(item.eventKey);
     if (why) {
       pushLog({ type: 'dropped', eventKey: item.eventKey, suppressed: why });
       return drain();
     }
+    var central = /^(shop_reward|logout|ticket|nyang|login_done|signup_done|subscribe_done|ticket_add|ticket_spend|nyang_change|book_unlock|fortune_unlock|ai_consult_done|pet_full|friendly_ticket_gain)$/.test(item.eventKey);
+    if (central && !document.body.matches('.playing,.detail-open') && playIntroFly({
+      force:true, receipt:item.eventKey, eventText:item.text, flyAfterMs:item.duration
+    })) return;
     showing = item;
     ensureLayer();
 
@@ -511,7 +505,7 @@
     positionGreetings();
     void toastEl.offsetWidth;
     toastEl.classList.add('is-on');
-    if (!/^game_/.test(item.eventKey)) playVoice();
+    playVoice(item.eventKey);
     pushLog({ type: 'show', eventKey: item.eventKey, text: item.text, lang: item.lang, duration: item.duration });
     scheduleHide(item);
   }
@@ -520,6 +514,10 @@
   function say(eventKey, customText, vars, opts) {
     opts = opts || {};
     eventKey = String(eventKey || '');
+    // The first full-size greeting already welcomes this visitor.
+    if (eventKey === 'friendly_first_visit' && (introActive || introAutoScheduled)) return false;
+    if (eventKey === 'shop_reward' && introEl && !introEl.dataset.petEvent) finishIntro();
+    if (introActive && /^friendly_feature_/.test(eventKey)) return false;
     vars = vars || {};
     try {
       var txt = (customText != null && customText !== '') ? String(customText) : text(eventKey, vars);
@@ -532,7 +530,7 @@
         var host = inline.parentNode;
         var box = buildInline(host, eventKey, txt, vars);
         try { box.classList.remove('is-pop'); void box.offsetWidth; box.classList.add('is-pop'); } catch (e1) {}
-        playVoice();
+        if (eventKey !== 'login_guide') playVoice(eventKey);
         pushLog({ type: 'inline', eventKey: eventKey, text: txt, lang: LANG, ok: true });
         return true;
       }
@@ -568,6 +566,7 @@
       var reading = Math.max(4200, Math.min(7200, 2000 + Array.from(txt).length * (/^(ko|zh|ja)$/.test(LANG) ? 115 : 62)));
       if (quiet && (queue.length || showing && !showing.quiet)) return true;
       var qItem = { eventKey: eventKey, text: txt, lang: LANG, quiet: quiet, duration: Math.max(2400, Math.min(8000, Number(opts.duration) || (fixed ? base : Math.max(base,reading)))) };
+      if (eventKey === 'friendly_first_visit') qItem.duration = Math.max(qItem.duration, reading);
       queue.push(qItem);
       lastByKey[eventKey] = { ts: nowTs, item: qItem, count: 1 };
       if (queue.length > 2) queue.splice(0, queue.length - 2);
@@ -627,9 +626,62 @@
     }
     return null;
   }
+  var awayFrom = null;
+  function restoreHouse() {
+    if (awayFrom) awayFrom.removeAttribute('data-pet-away');
+    awayFrom = null;
+  }
+  // Both directions use the live doorway coordinates, including after a scroll.
+  function travel(target, arriving, done) {
+    var origin = introEl, pet = origin.querySelector('.kpb-intro__petwrap');
+    var stage = origin.querySelector('.kpb-intro__stage');
+    var house = target.el;
+    var door = house.querySelector('.kphf-face') || house;
+    var start = performance.now(), duration = arriving ? 740 : 880;
+    if (arriving) {
+      origin.classList.add('is-entering');
+      origin.setAttribute('data-from-house','1');
+      awayFrom = house;
+      house.setAttribute('data-pet-away','1');
+    } else {
+      origin.classList.add('is-flying');
+    }
+    function move(now) {
+      if (origin !== introEl) return;
+      var dst = door.getBoundingClientRect(), src = stage.getBoundingClientRect();
+      if (!dst.height || !src.height || dst.top >= global.innerHeight || dst.bottom <= 0) {
+        restoreHouse();
+        if (!arriving) { finishIntro(); return; }
+        origin.classList.remove('is-entering');
+        pet.style.removeProperty('transform');
+        done();
+        return;
+      }
+      var u = Math.min(1, Math.max(0, (now-start)/duration));
+      var t = u*u*(3-2*u);
+      if (arriving) t = 1-t;
+      var arc = 4*t*(1-t), w = pet.offsetWidth, h = pet.offsetHeight;
+      var x = dst.left + dst.width/2 - src.left - pet.offsetLeft - w/2;
+      var y = dst.top + dst.height/2 - src.top - pet.offsetTop - h/2;
+      var scale = Math.min(.85, Math.min(dst.width,dst.height)/Math.max(w,h));
+      var lift = Math.min(64, Math.abs(y)*.19) * (arriving ? -1 : 1);
+      pet.style.transform = 'translate3d(' + (x*t - Math.sign(x)*arc*30) + 'px,' + (y*t - lift*arc) +
+        'px,0) rotate(' + ((arriving ? 8 : -9)*arc) + 'deg) scale(' + (1 - (1-scale)*t) + ')';
+      if (u < 1) { global.requestAnimationFrame(move); return; }
+      if (arriving) {
+        pet.style.removeProperty('transform');
+        origin.classList.remove('is-entering');
+      }
+      done(dst);
+    }
+    move(start);
+  }
+
   function finishIntro() {
+    restoreHouse();
     if (introFlyTimer) { clearTimeout(introFlyTimer); introFlyTimer = 0; }
     if (introFinishTimer) { clearTimeout(introFinishTimer); introFinishTimer = 0; }
+    if (introEl && global.KorenPetSound && global.KorenPetSound.cancel) global.KorenPetSound.cancel(introEl);
     if (introEl && introEl.parentNode) { try { introEl.parentNode.removeChild(introEl); } catch (e) {} }
     introEl = null;
     introActive = false;
@@ -639,6 +691,7 @@
   function flyOutIntro() {
     if (!introEl || !introActive || introEl.matches('.is-flying,.is-fading')) return;
     if (introFlyTimer) { clearTimeout(introFlyTimer); introFlyTimer = 0; }
+    if (introEl.classList.contains('is-entering')) { finishIntro(); return; }
     var target = introTarget();
     var rm = isReducedMotion();
     pushLog({ type: 'intro_fly', reduced: rm, hasTarget: !!target });
@@ -656,56 +709,44 @@
       introFinishTimer = setTimeout(finishIntro, rm ? 180 : 480);
       return;
     }
-    var petw = introEl.querySelector('[data-kpb-intro-pet="1"]');
-    var r = petw.getBoundingClientRect();
-    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    var tx = target.rect.left + target.rect.width / 2, ty = target.rect.top + target.rect.height / 2;
-    var dx = Math.round((tx - cx) * 100) / 100, dy = Math.round((ty - cy) * 100) / 100;
-    petw.style.setProperty('--kpb-dx', dx + 'px');
-    petw.style.setProperty('--kpb-dy', dy + 'px');
-    goHome(petw,target,810);
-    try { introEl.classList.add('is-flying'); } catch (e3) {}
-    pushLog({ type: 'intro_fly_go', dx: dx, dy: dy, tx: Math.round(tx), ty: Math.round(ty) });
-    introFinishTimer = setTimeout(function () {
-      try {
-        var tr = target.el.getBoundingClientRect();
-        var ring = document.createElement('span');
-        ring.className = 'kpb-ring';
-        ring.id = 'kpb-ring';
-        ring.setAttribute('aria-hidden', 'true');
-        ring.style.left = (tr.left + tr.width / 2) + 'px';
-        ring.style.top = (tr.top + tr.height / 2) + 'px';
-        ring.style.width = Math.max(tr.width, tr.height) + 'px';
-        ring.style.height = Math.max(tr.width, tr.height) + 'px';
-        document.body.appendChild(ring);
-        pushLog({ type: 'intro_ring' });
-        setTimeout(function () { try { if (ring.parentNode) ring.parentNode.removeChild(ring); } catch (eR) {} }, 900);
-      } catch (e4) {}
+    var pos = target.el.getBoundingClientRect();
+    pushLog({type:'intro_fly_go',tx:pos.left+pos.width/2,ty:pos.top+pos.height/2});
+    travel(target,false,function (dst) {
+      var ring = document.createElement('span');
+      ring.className = 'kpb-ring';
+      ring.id = 'kpb-ring';
+      ring.setAttribute('aria-hidden', 'true');
+      ring.style.left = (dst.left + dst.width / 2) + 'px';
+      ring.style.top = (dst.top + dst.height / 2) + 'px';
+      ring.style.width = ring.style.height = Math.max(dst.width,dst.height) + 'px';
+      document.body.appendChild(ring);
+      pushLog({ type: 'intro_ring' });
+      setTimeout(function () { ring.remove(); }, 900);
       finishIntro();
-    }, 820);
+    });
   }
   /* opts: { force, flyAfterMs } — force 는 테스트/재생용, 기본은 세션당 1회 */
   function playIntroFly(opts) {
     opts = opts || {};
     try {
-      if (panelOpen()) return null;
+      var exchange = /^to_(ticket|nyang)$/.test(opts.receipt);
+      if (!exchange && panelOpen()) return null;
       if (introActive) return introEl;
       if (opts.celebrate) {
         /* Wave 12 — 큰 판/연승 승리 축하(특별한 순간 · 세션 키 소비 0) */
       } else if (!opts.force) {
         try { if (sessionStorage.getItem(INTRO_KEY) === '1') return null; } catch (e0) {}
       }
-      if (isReaderPage()) return null;
-      if (document.body && document.body.classList.contains('playing')) return null;
+      if (isReaderPage() && opts.receipt !== 'book_unlock') return null;
+      if (!exchange && document.body && document.body.classList.contains('playing')) return null;
       if (!document.body) return null;
-      try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e1) {}
+      if (!opts.receipt) try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e1) {}
       var p = petInfo(opts.celebrate ? 'happy' : 'happy');
       var owner = !!(p.adopted || isLoggedIn());
       var T = introTexts();
-      var msgText = opts.celebrate ? String(opts.celebrateText || T.owner || '') : (owner ? T.owner : T.guest);
-      var modeTxt = opts.celebrate ? 'celebrate' : (owner ? 'owner' : 'guest');
-      var h = currentHour();
-      var night = !(h >= SOUND_FROM && h < SOUND_TO);
+      var msgText = opts.eventText || (opts.celebrate ? String(opts.celebrateText || T.owner || '') : (owner ? T.owner : T.guest));
+      var modeTxt = opts.receipt ? 'event' : opts.celebrate ? 'celebrate' : (owner ? 'owner' : 'guest');
+      var night = quietTime();
       introEl = document.createElement('div');
       introEl.className = opts.celebrate ? 'kpb-intro is-celebrate' : 'kpb-intro';
       introEl.id = 'kpb-intro';
@@ -719,14 +760,24 @@
         '<div class="kpb-intro__stage" data-kpb-intro-stage="1">' +
           '<button type="button" class="kpb-intro__x" data-kpb-intro-x="1" aria-label="' + (T.close || 'Close') + '" title="' + (T.close || 'Close') + '">×</button>' +
           '<div class="kpb-intro__petwrap' + (animSrc ? ' is-anim' : '') + '" data-kpb-intro-pet="1">' +
-            '<img class="kpb-intro__pet' + (animSrc ? ' kpb-intro__pet--anim' : '') + '" src="' + (animSrc || p.url) + '" alt="' + String(p.name || 'Pet').replace(/"/g, '') + '" decoding="async"' + (animSrc ? ' loading="lazy" data-kpb-anim="1"' : '') + '>' +
+            '<img class="kpb-intro__pet' + (animSrc ? ' kpb-intro__pet--anim' : '') + '" src="' + (animSrc || p.url) + '" alt="' + String(p.name || 'Pet').replace(/"/g, '') + '" decoding="async"' + (animSrc ? ' fetchpriority="high" data-kpb-anim="1"' : '') + '>' +
             (night && owner ? '<span class="kpb-intro__zzz" aria-hidden="true">Zzz</span>' : '') +
             '<span class="kpb-intro__hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i></span>' +
           '</div>' +
           '<div class="kpb-intro__bubble"><span class="kpb-intro__text"></span></div>' +
         '</div>';
+      if (opts.receipt) {
+        introEl.dataset.petEvent = opts.receipt;
+        var badge = document.createElement('span');
+        badge.className = 'kpb-intro__badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = opts.receipt === 'shop_reward' ? '+1' : exchange ? '⇄' : '✓';
+        introEl.querySelector('.kpb-intro__bubble').prepend(badge);
+      }
       introEl.querySelector('.kpb-intro__text').textContent = msgText;
-      introEl.querySelector('.kpb-intro__x').addEventListener('click', function (ev) {
+      introEl.querySelector('.kpb-intro__stage').addEventListener('click', function (ev) {
+        if (!ev.target.closest('.kpb-intro__x,.kpb-intro__petwrap,.kpb-intro__bubble')) return;
+        ev.stopPropagation();
         try { ev.preventDefault(); } catch (e) {}
         flyOutIntro();
       });
@@ -735,8 +786,20 @@
       introActive = true;
       positionGreetings();
       pushLog({ type: 'intro_show', mode: modeTxt, celebrate: !!opts.celebrate, night: night, text: msgText, lang: LANG, avatar: p.url, anim: animSrc || '', stage: p.stage || 'baby', breed: p.img || '' });
-      /* 가벼운 인사 소리 1회 (소리 ON & 08:00~21:59 · 밤 자동 무음) */
-      introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : 4800));
+      /* 가벼운 인사 소리 1회 (소리 ON & 07:30~21:59 · 밤 자동 무음) */
+      var current = introEl;
+      function greet() {
+        if (introEl !== current) return;
+        pushLog({ type:'intro_centre', mode:modeTxt });
+        if (!quietTime() && (exchange || !panelOpen())) playVoice(opts.receipt || (opts.celebrate ? 'game_win' : 'welcome'));
+        introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : 3900));
+      }
+      var home = !opts.celebrate && !isReducedMotion() && introTarget();
+      if (home && home.rect.top < global.innerHeight && home.rect.bottom > 0) {
+        travel(home,true,greet);
+      } else {
+        greet();
+      }
       return introEl;
     } catch (e) { pushLog({ type: 'intro_show', error: true }); return null; }
   }
@@ -752,7 +815,7 @@
   function scheduleAutoIntro() {
     if (introAutoScheduled) return;
     introAutoScheduled = true;
-    setTimeout(autoIntro, 350);
+    setTimeout(autoIntro, 240);
   }
 
   /* ══════════ Wave 12 — 게임 결과 훅 (승리 +8/+3 · 패배 -2% 최저 15% 하한 · 구독자 VIP 0%) ══════════ */
@@ -878,7 +941,7 @@
           var why = isBlocked(showing.eventKey);
           if (why) hardClear('class:' + why);
         }
-        if (introActive && isBlocked('ticket_add')) finishIntro();
+        if (introActive && isBlocked(introEl.dataset.petEvent || 'ticket_add')) finishIntro();
         if (document.body.matches('.playing,.detail-open')) document.querySelectorAll('.kp-returning').forEach(function(el){el.remove();});
       });
       mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ['class'] });
@@ -890,6 +953,7 @@
     try {
       var k = sessionStorage.getItem('korenart_pet_bubble_pending_v1');
       if (!k) return;
+      if (k === 'logout') sessionStorage.setItem(INTRO_KEY,'1');
       sessionStorage.removeItem('korenart_pet_bubble_pending_v1');
       setTimeout(function () { say(k); }, 450);
     } catch (e) {}
@@ -920,12 +984,18 @@
     isBlocked: isBlocked,
     log: function () { return LOG.slice(); },
     lastSound: function () { return lastSound; },
-    clear: function () { hardClear('manual'); },
+    clear: function () { hardClear('manual'); if (introEl && introEl.dataset.petEvent) finishIntro(); },
+    receipt: function (key, amount) {
+      if (!/^to_(ticket|nyang)$/.test(key) || !document.body) return false;
+      hardClear('exchange');
+      if (introActive) finishIntro();
+      return !!playIntroFly({force:true,receipt:key,eventText:text(key)+'\n'+amount,flyAfterMs:4400});
+    },
     playIntroFly: playIntroFly,
     animUrlFor: animUrlFor,
     animMap: ANIM_MAP,
     introActive: function () { return introActive; },
-    _resetSoundCooldown: function () { lastSoundAt = 0; },
+    _resetSoundCooldown: function () { if (global.KorenPetSound) global.KorenPetSound.reset(); },
     _setTestHour: function (h) { global.__KPB_TEST_HOUR__ = h; }
   };
   global.korenPetBubble = api;
@@ -945,6 +1015,313 @@
   setTimeout(attach, 1200);
   setTimeout(initPending, 0);
   /* #71743 — 로딩 완료 직후 0.35s 뒤 세션당 1회 첫 접속 재롱 */
-  if (document.readyState === 'complete') scheduleAutoIntro();
-  else global.addEventListener('load', scheduleAutoIntro);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleAutoIntro, { once:true });
+  else scheduleAutoIntro();
+  (function () {
+    if (!global.MutationObserver) return;
+    var selector='#mpf-auth-ov,#km-view,.ksm-dialog,#kp-allin-modal .roommodal,#ktl-modal .ktl-box,.roommodal--exchange';
+    var lines={
+      ko:['가입한 이메일을 입력해 주세요.','이메일을 입력하고 동의 항목을 확인해 주세요.','구독 혜택과 이용 조건을 살펴보세요.','교환 전에 잔액과 필요한 열람권을 확인해요.','아쉬워요! 게임머니를 다 썼어요. 잠깐 쉬어 갈까요?'],
+      en:['Enter the email you signed up with.','Enter your email and review the consent options.','Check the subscription benefits and terms.','Check your balance and the passes needed before exchanging.','Oh no, you’re out of game coins. Time for a break?'],
+      ja:['登録したメールアドレスを入力してください。','メールアドレスを入力し、同意事項を確認してください。','定期購読の特典と利用条件をご確認ください。','交換前に残高と必要な閲覧券の枚数を確認しましょう。','残念！ゲームマネーがなくなりました。ひと休みしませんか？'],
+      zh:['請輸入註冊時使用的電子郵件地址。','請輸入電子郵件地址，並確認同意事項。','先看看訂閱權益與使用條款吧。','兌換前請確認餘額與所需的閱讀券張數。','好可惜！遊戲幣用完了，要不要休息一下？'],
+      de:['Gib deine E-Mail-Adresse für dieses Konto ein.','Gib deine E-Mail-Adresse ein und prüfe die Einwilligung.','Sieh dir die Vorteile und Bedingungen des Abos an.','Prüfe vor dem Tausch dein Guthaben und die benötigten Lesepässe.','Schade, deine Spielmünzen sind aufgebraucht. Lust auf eine Pause?'],
+      fr:['Saisissez l’adresse e-mail de votre compte.','Saisissez votre e-mail et vérifiez les options de consentement.','Consultez les avantages et les conditions de l’abonnement.','Vérifiez votre solde et les pass requis avant l’échange.','Dommage, vous avez épuisé vos pièces de jeu. On fait une pause ?'],
+      es:['Introduce el correo con el que te registraste.','Introduce tu correo y revisa las opciones de consentimiento.','Consulta las ventajas y condiciones de la suscripción.','Comprueba el saldo y los pases necesarios antes del canje.','¡Qué pena! Te quedaste sin monedas de juego. ¿Hacemos una pausa?']
+    };
+    var cues=['guide_login','guide_signup','guide_subscribe','guide_ticket','allin'];
+    var shown=new WeakMap(), lastCue='', lastAt=0;
+    function inspect(root) {
+      if (!root.isConnected || root.closest('[hidden],[aria-hidden="true"]')) { shown.delete(root); return; }
+      var mode,host,anchor,box,auth=root.id==='mpf-auth-ov'||root.id==='km-view';
+      if (auth) {
+        if (!root.querySelector('#mpf-auth-email,#km-find-email,#km-su-email')) { shown.delete(root); return; }
+        mode=root.querySelector('#mpf-consent,#km-su-priv') ? 1 : 0;
+        host=root.querySelector('[data-kpb-host]');
+        anchor=root.querySelector('#mpf-auth-title,.km-title,h2');
+      } else if (root.classList.contains('ksm-dialog')) {
+        if (!/^(unsub|buy|manage)$/.test(root.getAttribute('data-view')||'')) {
+          var prev=root.querySelector('[data-kpb-dialog]');
+          if (prev) prev.remove();
+          shown.delete(root); return;
+        }
+        mode=2; anchor=root.querySelector('.ksm-dialog__head');
+      } else {
+        if (root.hasAttribute('data-allin-modal')) {
+          if (root.getAttribute('data-allin-kind')!=='allin') return;
+          mode=4;
+        } else mode=3;
+        anchor=root.querySelector('.roommodal__h,.ktl-h');
+      }
+      box=root.querySelector('.kpb-inline');
+      if (box && (!auth || !/^login_guide$|^guide_/.test(box.getAttribute('data-kpb-event')||''))) return;
+      if (box && box.classList.contains('kpb-dialog-guide') && shown.get(root)===mode) return;
+      if (!host && !box) {
+        if (!anchor) return;
+        host=document.createElement('div');
+        host.setAttribute('data-kpb-dialog',cues[mode]);
+        anchor.parentNode.insertBefore(host,anchor.nextSibling);
+      }
+      var line=(lines[LANG]||lines.en)[mode];
+      if (box) box.querySelector('.kpb-text').textContent=line;
+      else box=buildInline(host,auth?'login_guide':cues[mode],line);
+      if (!box) return;
+      box.classList.add('kpb-dialog-guide');
+      if (mode===4) box.classList.add('kpb-dialog-guide--allin');
+      var av=box.querySelector('.kpb-avatar'),img=box.querySelector('.kpb-avatar__img');
+      if (img) {
+        img.alt='';
+        if (mode===4) img.src=petInfo('hungry').url;
+      }
+      if (av && !av.querySelector('.kpb-guide-house')) {
+        var home=document.querySelector('#kphFloat .kphf-home');
+        if (home) {
+          var icon=home.cloneNode(true);
+          icon.setAttribute('class','kpb-guide-house');
+          av.insertBefore(icon,av.firstChild);
+        }
+      }
+      if (shown.get(root)===mode) return;
+      shown.set(root,mode);
+      var cue=cues[mode],now=Date.now();
+      if (cue===lastCue && now-lastAt<900) return;
+      lastAt=now;lastCue=cue;
+      playVoice(cue);
+    }
+    function scan(el) {
+      if (el.matches(selector)) inspect(el);
+      else el.querySelectorAll(selector).forEach(inspect);
+    }
+    function watch() {
+      new MutationObserver(function (records) {
+        records.forEach(function (r) {
+          if (r.type==='attributes') {
+            if (r.target.matches('#km-overlay,.ksm-overlay,.ksm-dialog')) scan(r.target);
+          } else if (r.target.id==='km-view') inspect(r.target);
+          else r.addedNodes.forEach(function (n) {
+            if (n.nodeType!==1 || !n.isConnected || n.matches('[data-kpb-dialog],.kpb-inline,.kpb-guide-house')) return;
+            if (r.target===document.body || n.id==='km-overlay' || n.id==='mpf-auth-ov' || n.matches(selector)) scan(n);
+          });
+        });
+      }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-view']});
+      scan(document.body);
+    }
+    if (document.body) watch();
+    else document.addEventListener('DOMContentLoaded',watch,{once:true});
+  })();
+
 })(window);
+
+;(function () {
+  'use strict';
+  if (!window.requestAnimationFrame || !window.matchMedia) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var frame, timer, active, played = false;
+  // Left eye, right eye, lip centre and eyelid radius in the cropped house portrait.
+  // Each age has separate relaxed and hungry expressions.
+  var points = {
+    puppy:[
+      [54,79,92,86,68,110,6],[54,78,92,85,68,109,6],
+      [48,86,97,97,65,130,8.7],[48,86,97,97,65,130,8.7],
+      [50,72,89,79,65,113,6.6],[50,81,89,87,65,122,6.6],
+      [49,60,86,65,62,100,6],[49,64,85,69,62,104,6]],
+    shiba:[
+      [58,53,95,58,72,86,6],[58,53,95,59,72,87,6],
+      [54,95,94,100,68,133,6.4],[54,96,94,101,68,134,6.4],
+      [54,80,85,84,66,112,5.2],[54,81,85,85,66,114,5.2],
+      [54,75,85,79,66,108,5.2],[54,76,85,80,66,109,5.2]],
+    retriever:[
+      [55,47,96,51,73,83,5.7],[55,52,95,56,72,89,5.7],
+      [55,81,90,85,69,119,5.1],[54,86,89,90,68,124,5.1],
+      [52,38,87,43,65,75,5.2],[52,42,86,47,64,82,5.2],
+      [51,65,83,68,64,105,4.8],[51,68,83,71,64,109,4.8]],
+    frenchie:[
+      [49,62,108,70,75,96,8],[47,62,105,70,73,96,8],
+      [45,105,106,113,70,143,8],[45,106,106,114,70,144,8],
+      [46,90,98,97,68,124,7],[46,91,98,98,68,126,7],
+      [46,97,105,105,72,135,8],[44,98,102,106,68,136,8]],
+    kitten:[
+      [59,54,98,63,74,82,9],[59,55,98,63,74,82,9],
+      [53,95,100,104,71,132,10.7],[53,95,100,104,71,132,10.7],
+      [47,79,88,86,64,109,9.4],[47,86,88,94,64,118,9.4],
+      [53,79,96,87,70,109,9.4],[53,80,96,88,70,110,9.4]],
+    russianblue:[
+      [55,49,93,54,71,77,8],[55,58,93,64,71,87,8],
+      [52,102,91,108,68,132,8.3],[52,106,91,112,68,136,8.3],
+      [44,92,79,97,59,119,7.2],[44,94,79,99,59,121,7.2],
+      [49,90,83,94,63,115,7.1],[49,89,83,93,63,114,7.1]],
+    calico:[
+      [60,59,103,63,80,85,9.2],[60,64,103,68,80,91,9.2],
+      [58,112,100,116,77,142,9],[58,116,100,121,77,146,9],
+      [61,94,96,97,77,118,7.7],[61,94,96,97,77,118,7.7],
+      [57,100,92,103,72,124,7.4],[57,107,92,110,72,131,7.4]],
+    ragdoll:[
+      [60,56,102,57,82,83,9.6],[60,56,102,57,82,83,9.6],
+      [57,111,101,111,79,142,9.5],[57,114,101,114,79,144,9.5],
+      [60,97,99,98,79,125,8.3],[60,97,99,98,79,125,8.3],
+      [61,99,97,99,79,127,7.5],[61,100,97,100,79,128,7.5]]
+  };
+  function canvas(n) {
+    var el = document.createElement('canvas');
+    el.width = el.height = n;
+    return el;
+  }
+  function lidTexture(base,x,y,r) {
+    var el = canvas(64), c = el.getContext('2d');
+    // Keep the coat and any dark facial markings continuous across the eyelids.
+    c.drawImage(base,x-r*1.8,y-r*2.8,r*3.6,r*1.6,0,0,64,34);
+    c.drawImage(base,x-r*1.8,y+r*1.2,r*3.6,r*1.6,0,34,64,30);
+    var mask = c.createRadialGradient(32,32,20,32,32,32);
+    mask.addColorStop(0,'black'); mask.addColorStop(1,'transparent');
+    c.globalCompositeOperation = 'destination-in'; c.fillStyle = mask; c.fillRect(0,0,64,64);
+    return el;
+  }
+  function portrait(img) {
+    var match = /\/(head_)?([a-z]+)_(baby|kid|young|adult)_(happy|hungry)\.webp$/.exec(img.src.split('?')[0]);
+    if (!match || !points[match[2]] || (!!match[1] === (match[3] === 'baby'))) return null;
+    var age = ['baby','kid','young','adult'].indexOf(match[3]);
+    var p = points[match[2]][2*age + (match[4] === 'hungry' ? 1 : 0)];
+    var base = canvas(162), ctx = base.getContext('2d');
+    var zoom = age ? 1 : 1.42, h = 162*img.naturalHeight/img.naturalWidth;
+    ctx.drawImage(img,81*(1-zoom),81*(1-zoom)+(162-h)*.38*zoom,162*zoom,h*zoom);
+    var layer = canvas(162);
+    layer.className = 'kp-yawn'; layer.setAttribute('aria-hidden','true');
+    var data = {img:img,src:img.src,base:base,layer:layer,p:p,
+      left:lidTexture(base,p[0],p[1],p[6]),right:lidTexture(base,p[2],p[3],p[6]),
+      angle:Math.atan2(p[3]-p[1],p[2]-p[0]),
+      cat:/^(kitten|calico|ragdoll|russianblue)$/.test(match[2])};
+    return data;
+  }
+  function eyelid(c,coat,x,y,r,angle,t) {
+    if (t<=0) return;
+    c.save(); c.translate(x,y); c.rotate(angle);
+    var gap = (1-t)*r*1.25, y0 = -.22*r;
+    c.save(); c.beginPath(); c.rect(-2*r,-2*r,4*r,4*r);
+    c.moveTo(-1.25*r,y0);
+    c.bezierCurveTo(-r,y0+r*.57-gap*1.5,r,y0+r*.57-gap*1.5,1.25*r,y0);
+    c.bezierCurveTo(r,y0+r*.57+gap*1.5,-r,y0+r*.57+gap*1.5,-1.25*r,y0);
+    c.clip('evenodd'); c.drawImage(coat,-r*1.82,-r*1.82,r*3.64,r*3.64); c.restore();
+    c.globalAlpha=t; c.beginPath(); c.moveTo(-r*1.13,y0);
+    c.quadraticCurveTo(0,y0+r*.84-gap*2.2,r*1.13,y0);
+    c.strokeStyle='rgba(55,30,18,.25)'; c.lineWidth=r*.56; c.stroke();
+    c.strokeStyle='#332019'; c.lineWidth=r*.21; c.stroke(); c.restore();
+  }
+  function mouth(c,w,h,t) {
+    c.save();
+    c.beginPath(); c.moveTo(-w,.21*h);
+    c.bezierCurveTo(-w*.98,-h*.03,-w*.37,h*.04,0,-h*.105);
+    c.bezierCurveTo(w*.37,h*.04,w*.98,-h*.03,w,.21*h);
+    c.bezierCurveTo(w,h*.56,w*.61,h,0,h);
+    c.bezierCurveTo(-w*.61,h,-w,h*.56,-w,.21*h);
+    c.closePath();
+    c.shadowColor='rgba(78,38,26,.58)';c.shadowBlur=2.5;c.shadowOffsetY=1;
+    c.strokeStyle='#583830'; c.lineWidth=w*.31; c.stroke();
+    c.shadowColor='transparent';c.strokeStyle='#201619'; c.lineWidth=w*.16; c.stroke(); c.clip();
+    var depth=c.createRadialGradient(0,h*.31,0,0,h*.35,h*.65);
+    depth.addColorStop(0,'#0c080b'); depth.addColorStop(.47,'#2b141b'); depth.addColorStop(1,'#8b4847');
+    c.fillStyle=depth; c.fillRect(-w,-h,w*2,h*2.2);
+    c.globalAlpha=t*t;
+    var pink=c.createLinearGradient(0,h*.49,0,h);
+    pink.addColorStop(0,'#6c303e');pink.addColorStop(.64,'#c87378');pink.addColorStop(1,'#995355');
+    c.fillStyle=pink; c.beginPath(); c.moveTo(-.82*w,h);
+    c.bezierCurveTo(-.83*w,h*.73,-.48*w,h*.49,0,h*.64);
+    c.bezierCurveTo(.46*w,h*.5,.83*w,h*.73,.82*w,h); c.fill();
+    c.fillStyle='#8e454a'; c.beginPath(); c.moveTo(-.09*w,h*.62);
+    c.quadraticCurveTo(0,h*.56,.08*w,h*.62);c.lineTo(0,h*.84);c.fill();
+    c.fillStyle='rgba(247,221,191,.83)';
+    for(var side=-1;side<=1;side+=2){
+      c.save();c.scale(side,1);c.beginPath();c.moveTo(w*.66,h*.045);
+      c.quadraticCurveTo(w*.66,h*.19,w*.79,h*.26);
+      c.lineTo(w*.88,h*.06);c.closePath();c.fill();c.restore();
+    }
+    c.restore();
+  }
+  function drawFrame(img,closed,open,nod) {
+    var a=active||portrait(img);
+    if (!a) return;
+    var c=a.layer.getContext('2d'),p=a.p,dist=p[2]-p[0],w=dist*(a.cat ? .253 : .318);
+    var reach=Math.min(dist*(a.cat ? .67 : .59),170-p[5]);
+    var h=reach*open;
+    var lift=Math.max(5,p[5]+reach-150)*open-(nod||0)*3;
+    c.clearRect(0,0,162,162);
+    c.save();c.translate(0,-lift);
+    if(lift>0){
+      c.save(); c.translate(0,322); c.scale(1,-1);
+      c.drawImage(a.base,0,155,162,7,0,161-lift,162,lift+1); c.restore();
+    }
+    c.drawImage(a.base,0,0);
+    eyelid(c,a.left,p[0],p[1],p[6],a.angle,closed);
+    eyelid(c,a.right,p[2],p[3],p[6],a.angle,closed);
+    if (open>.01) {
+      c.save(); c.translate(p[4],p[5]); c.rotate(a.angle);
+      mouth(c,w*(1.14-.14*open),h,Math.min(1,open*1.9));
+      c.restore();
+    }
+    c.restore();
+    if (!a.layer.isConnected) img.parentNode.appendChild(a.layer);
+  }
+  function blocked(img) {
+    if (document.hidden || reduced.matches || !img || !img.isConnected || !img.naturalWidth ||
+        !document.body || document.body.matches('.playing,.detail-open,.kp-modal-open') ||
+        img.closest('[hidden],[aria-hidden="true"],[data-pet-away],[data-greet],[aria-expanded="true"]')) return true;
+    var box = img.parentElement.getBoundingClientRect();
+    if (box.width<12 || box.bottom<0 || box.right<0 || box.top>innerHeight || box.left>innerWidth) return true;
+    var house=img.closest('.kphf-house');
+    if (!house || !house.contains(document.elementFromPoint(box.left+box.width/2,box.top+box.height/2))) return true;
+    return Array.prototype.some.call(document.querySelectorAll(
+      '#kpb-intro,.kp-returning,.kpb-toast,.kphf-panel,dialog[open],[role="dialog"],[aria-modal="true"],.ktl-modal,.pmodal,.roommodal-back,.ksm-overlay,.result--modal,.mpf-auth-ov,#km-overlay'
+    ),function(el){return !el.closest('[hidden],[aria-hidden="true"]') && el.getClientRects().length && getComputedStyle(el).visibility!=='hidden';});
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    if (active) { active.layer.remove(); active=null; }
+  }
+  function curve(t,lo,hi) {
+    var u=Math.max(0,Math.min(1,(t-lo)/(hi-lo)));
+    return u*u*(3-2*u);
+  }
+  function tick(time) {
+    var a=active;
+    if (!a) return;
+    var t=time-a.start;
+    if (t>2940 || a.src!==a.img.src || document.hidden || reduced.matches) {stop();return;}
+    if (time-a.last>=32) {
+      if (blocked(a.img)) {stop();return;}
+      a.last=time;
+      var shut=curve(t,110,610)-curve(t,2220,2760);
+      var open=curve(t,410,1360)-curve(t,1550,2170);
+      var nod=curve(t,1800,2260)-curve(t,2260,2920);
+      drawFrame(a.img,shut,open,nod);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (document.hidden || reduced.matches) return;
+    timer=setTimeout(run,(played?100+134*Math.random():40+39*Math.random())*1000);
+  }
+  function run(tries) {
+    var img=document.querySelector('#kphFloat .kphf-house .kphf-face img.kphf-img');
+    if (blocked(img)) {schedule();return;}
+    var wag=img.parentNode.querySelector('.kp-wag.is-ready');
+    if (wag && Number(getComputedStyle(wag).opacity)>.05) {
+      if ((tries||0)<6) timer=setTimeout(function(){run((tries||0)+1);},950);
+      else schedule();
+      return;
+    }
+    active=portrait(img);
+    if (active) {
+      played=true;active.start=performance.now();active.last=0;
+      frame=requestAnimationFrame(tick);
+    }
+    schedule();
+  }
+  function reset() {stop();schedule();}
+  document.addEventListener('visibilitychange',reset);
+  window.addEventListener('pagehide',function(){clearTimeout(timer);stop();});
+  window.addEventListener('pageshow',function(e){if(e.persisted)reset();});
+  document.addEventListener('pointerdown',stop,{capture:true,passive:true});
+  if (reduced.addEventListener) reduced.addEventListener('change',reset);
+  else if (reduced.addListener) reduced.addListener(reset);
+  schedule();
+})();

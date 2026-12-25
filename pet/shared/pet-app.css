@@ -110,12 +110,12 @@ label.kpa-fieldlabel,.kpa-adopt label{display:block;font-weight:800;font-size:14
 .kpa-vip i::after{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#fff;border-radius:50%}
 
 .kpa-stagewrap{display:flex;flex-direction:column;align-items:center;margin-top:6px}
-.kpa-bubble{
+.kpa-bubble,#welcomeModal #welcomeMsg{
   position:relative;max-width:min(100%,420px);margin:0 auto 10px;padding:10px 16px;border-radius:18px;
   background:#fff;border:2px solid var(--kp-navy);color:var(--kp-ink);font-weight:800;font-size:16.5px;line-height:1.45;text-align:center;
   box-shadow:0 4px 12px rgba(16,54,139,.12)
 }
-.kpa-bubble::after{
+.kpa-bubble::after,#welcomeModal #welcomeMsg::after{
   content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--kp-navy);border-bottom:2px solid var(--kp-navy);
   transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:4px
 }
@@ -258,6 +258,11 @@ label.kpa-fieldlabel,.kpa-adopt label{display:block;font-weight:800;font-size:14
 .kpa-modal-msg{margin:0 0 14px;font-size:16px;font-weight:800;line-height:1.55;color:var(--kp-ink)}
 .kpa-modal-btns{display:flex;flex-direction:column;gap:8px}
 .kpa-modal-btns .kpa-btn{width:100%}
+#welcomeModal .kpa-modal-box{display:flex;flex-direction:column;max-height:calc(100dvh - 28px)}
+#welcomeModal .kpa-modal-box>*{flex:none}
+#welcomeTitle{margin-inline:32px}
+#welcomeImg{order:1;width:min(100%,240px,32dvh)}
+#welcomeModal .kpa-modal-btns{order:2}
 .kpa-storyopts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .kpa-storyopt{
   display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--kp-line);background:#fff;

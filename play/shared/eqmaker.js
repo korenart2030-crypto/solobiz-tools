@@ -5,16 +5,20 @@
   var STAGES = []; for (var i = 0; i < 16; i++) STAGES.push({ n: i });
   function puz() { return (KP.data && KP.data.v6puz && KP.data.v6puz.eqmaker) || []; }
   function evalOps(nums, ops) {
-    // standard precedence: * / first, then + -
-    var vals = nums.slice(), ops2 = ops.slice();
-    for (var i = 0; i < ops2.length;) {
-      if (ops2[i] === '*') { vals.splice(i, 2, vals[i] * vals[i + 1]); ops2.splice(i, 1); }
-      else if (ops2[i] === '/') { if (vals[i + 1] === 0 || vals[i] % vals[i + 1] !== 0) return { val: NaN }; vals.splice(i, 2, vals[i] / vals[i + 1]); ops2.splice(i, 1); }
-      else i++;
+    // Keep fractions exact across products and quotients.
+    var sumN = 0, sumD = 1, n = nums[0], d = 1;
+    for (var i = 0; i < ops.length; i++) {
+      var op = ops[i], v = nums[i + 1];
+      if (op === '*') n *= v;
+      else if (op === '/') {
+        if (v === 0) return { val: NaN };
+        d *= v;
+      } else if (op === '+' || op === '-') {
+        sumN = sumN * d + n * sumD; sumD *= d;
+        n = op === '+' ? v : -v; d = 1;
+      } else return { val: NaN };
     }
-    var res = vals[0];
-    for (var k = 0; k < ops2.length; k++) res = ops2[k] === '+' ? res + vals[k + 1] : res - vals[k + 1];
-    return { val: res };
+    return { val: (sumN * d + n * sumD) / (sumD * d) };
   }
   var SYM = { '+': '+', '-': '−', '*': '×', '/': '÷' };
   var ORDER = ['+', '-', '*', '/'];
@@ -25,7 +29,7 @@
     titleKey: 'g_eqmaker', stages: STAGES,
     render: function (root, ctx) {
       var P = puz()[ctx.stage]; if (!P) { root.appendChild(KP.h('p', { class: 'statusbar', text: '—' })); return; }
-      var qNo = 0, over = false, ops = [], nums = [];
+      var qNo = 0, over = false, locked = false, ops = [], nums = [];
       var status = KP.h('div', { class: 'statusbar v6status', 'data-eq-status': '1' });
       var msg = KP.v6.msg();
       var row = KP.h('div', { class: 'v6row', 'data-eq-row': '1' });
@@ -35,6 +39,7 @@
       root.appendChild(msg); root.appendChild(holder);
       ctx.onCleanup(function () { over = true; });
       function load() {
+        locked = false; checkBtn.disabled = false;
         var pz = P.puzzles[qNo];
         nums = pz.nums.slice(); ops = new Array(nums.length - 1).fill('+');
         status.textContent = KP.t('eq_prompt', { t: pz.target });
@@ -48,7 +53,7 @@
           if (i < nums.length - 1) {
             (function (ix) {
               var b = KP.v6.btn(SYM[ops[ix]], 'btn--gold', { 'data-eq-slot': String(ix) }, function () {
-                if (over) return; ops[ix] = ORDER[(ORDER.indexOf(ops[ix]) + 1) % 4]; KP.v6.sfx('click'); paint();
+                if (over || locked) return; ops[ix] = ORDER[(ORDER.indexOf(ops[ix]) + 1) % 4]; KP.v6.sfx('click'); paint();
               });
               b.style.minWidth = '44px'; b.style.fontSize = '19px';
               row.appendChild(b);
@@ -58,12 +63,13 @@
         KP.logic.eqmaker.live = { nums: nums.slice(), ops: ops.slice(), qNo: qNo, solved: over };
       }
       function checkEq() {
-        if (over) return;
+        if (over || locked) return;
         var pz = P.puzzles[qNo];
         var r = evalOps(nums, ops);
         if (r.val === pz.target) {
+          locked = true; checkBtn.disabled = true;
           KP.v6.sfx('win'); KP.v6.setMsg(msg, KP.t('v6_good'));
-          if (qNo + 1 < P.puzzles.length) { qNo++; setTimeout(function () { if (!over) load(); }, 650); }
+          if (qNo + 1 < P.puzzles.length) { setTimeout(function () { if (!over) { qNo++; load(); } }, 650); }
           else { over = true; KP.v6.win(holder, ctx, { title: KP.t('eq_win'), subKey: 'eq_winSub', vars: { t: pz.target }, speak: KP.t('eq_win') }); }
         } else { KP.v6.sfx('click'); KP.v6.setMsg(msg, KP.t('eq_bad', { t: pz.target }), true); }
       }

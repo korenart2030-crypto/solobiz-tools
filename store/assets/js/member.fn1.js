@@ -171,6 +171,10 @@
     return info;
   }
 
+  function confirmedRedeem(data, slug) {
+    if (!data || data.redeemed !== true || data.slug !== slug || !data.unlocked_slug) return false;
+    return data.unlocked_slug === slug || (Array.isArray(data.unlocked_slugs) && data.unlocked_slugs.indexOf(data.unlocked_slug) >= 0);
+  }
   function readerSlugFor(slug) {
     if (!slug) return "";
     var pi = pathInfo();
@@ -187,11 +191,7 @@
     return slug;
   }
   function readerPathFor(slug) { return "/read/" + readerSlugFor(slug) + "/"; }
-  function isLocalUnlocked(slug) {
-    if (pickleUnlockedSlug(slug)) return true;
-    var rs = readerSlugFor(slug);
-    return rs !== slug && pickleUnlockedSlug(rs);
-  }
+  function isLocalUnlocked() { return false; }
   function currentLang() {
     var i = pathInfo();
     if (i.pLang) return i.pLang;
@@ -679,11 +679,32 @@
     myBooksLoading: false,
     myBooksTried: false
   };
-  function isLoggedIn() { return !!(state.token && state.member); }
+  var accountEpoch = 0;
+  function isLoggedIn() { return !!(state.token && state.member && state.token === readToken()); }
+  function resetAccess() {
+    accountEpoch++;
+    state.access = null;
+    state.myBooks = null;
+    window.__kmReaderAccess = null;
+    window.__kmReaderUnlocked = false;
+    window.__kmReaderAdSupported = true;
+    try { sessionStorage.removeItem('kp_reaction_pending_v1'); } catch (e) {}
+  }
+  window.addEventListener('storage', function (event) {
+    if (event.key !== K.token && event.key !== null) return;
+    if (readToken() === state.token) return;
+    resetAccess();
+    state.token = readToken();
+    state.member = null;
+    emitMember();
+    if (state.token && hasApi()) apiPost('me', { token: state.token }).then(function (data) {
+      if (data && data.member) setSession(state.token, data.member);
+    }).catch(function () {});
+  });
 
   function isAdFree() {
     var m = state.member;
-    if (!m) return false;
+    if (!isLoggedIn()) return false;
     if (m.ad_free === true) return true;
     if (m.ad_free === false) return false;
     var t = m.ad_free_until ? Date.parse(m.ad_free_until) : 0;
@@ -695,16 +716,16 @@
     try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
   }
   function setSession(token, member) {
+    if (token && state.token !== token) { resetAccess(); state.member = null; }
     if (token) { state.token = token; lsSet(K.token, token); rememberTokenCookie(token); }
     if (member) { state.member = member; lsSet(K.member, JSON.stringify(member)); }
     try { vaultSyncMember(member); } catch (eV) {}
     emitMember();
 
     try { if (window.KorenartPin6 && typeof window.KorenartPin6.onSession === "function") window.KorenartPin6.onSession(token, member); } catch (eKP6) {}
-
-    try { var __ps = sessionStorage.getItem("kp_ticket_pending_unlock_v1") || ""; if (__ps) { sessionStorage.removeItem("kp_ticket_pending_unlock_v1"); var __pu = function () { try { var __b = document.querySelector('[data-km-act="credit-cta"]'); if (__b) doCreditCta(__b); } catch (eP) {} }; __pu.__kpKeepAlive = true; setTimeout(__pu, 450); } } catch (ePU) {}
   }
   function clearSession() {
+    resetAccess();
     state.token = ""; state.member = null; state.access = null;
     state.myBooks = null; state.myBooksLoading = false; state.myBooksTried = false;
     lsDel(K.token); lsDel(K.member); lsDel(K.ref); lsDel(K.coupon); lsDel(K.picks);
@@ -733,6 +754,8 @@
   function apiPost(action, payload) {
     return new Promise(function (resolve, reject) {
       if (!hasApi()) { reject({ code: "NO_API" }); return; }
+      var epoch = accountEpoch, issuedFor = payload && payload.token;
+      function stale() { return issuedFor && action !== 'logout' && (epoch !== accountEpoch || issuedFor !== state.token || issuedFor !== readToken()); }
       var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
       var ctrl = null, timer = null;
       try { if (window.AbortController) ctrl = new AbortController(); } catch (e) {}
@@ -746,12 +769,14 @@
         });
       }).then(function (j) {
         if (timer) clearTimeout(timer);
-        if (!j || typeof j !== "object") { reject({ code: "SERVER_ERROR" }); return; }
+      if (stale()) { reject({ code: 'SESSION_CHANGED' }); return; }
+      if (!j || typeof j !== "object") { reject({ code: "SERVER_ERROR" }); return; }
         if (j.ok === true) resolve(j.data || {});
         else reject(j.error || { code: "SERVER_ERROR" });
       }).catch(function (err) {
         if (timer) clearTimeout(timer);
-        var ename = err && err.name;
+      if (stale()) { reject({ code: 'SESSION_CHANGED' }); return; }
+      var ename = err && err.name;
         var emsg = String((err && err.message) || "");
         if (ename === "AbortError" || ename === "TimeoutError" || /aborted|abort/i.test(emsg)) { reject({ code: "TIMEOUT" }); return; }
         if (err && typeof err.code === "string" && err.code) reject(err);
@@ -926,17 +951,35 @@
     try { sessionStorage.setItem(VAULT_PEND, JSON.stringify({ at: Date.now(), lang: currentLang() || 'ko' })); } catch (e) {}
   }
   function vaultBubble(msg) {
+    var done = false, timer;
+    function notify() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { if (window.korenPetBubble && window.korenPetBubble.say('book_unlock', msg)) return; } catch (_) {}
+      try { toast(msg, 4200); } catch (_) {}
+    }
+    if (window.korenPetBubble) return notify();
     try {
-      if (window.korenPetBubble && typeof window.korenPetBubble.say === 'function') { window.korenPetBubble.say('book_unlock', msg); return true; }
+      var head = document.head || document.documentElement;
+      if (!document.getElementById('kpb-css')) {
+        var l = document.createElement('link');
+        l.id = 'kpb-css';
+        l.rel = 'stylesheet';
+        l.href = '/pet/shared/pet-event-bubble.css?v=20261225w9';
+        head.appendChild(l);
+      }
       var s = document.getElementById('kpb-js');
       if (!s) {
-        if (!document.getElementById('kpb-css')) { var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = '/pet/shared/pet-event-bubble.css?v=20261225w6'; (document.head || document.documentElement).appendChild(l); }
-        s = document.createElement('script'); s.id = 'kpb-js'; s.src = '/pet/shared/pet-event-bubble.js?v=20261225w6'; s.defer = true;
-        s.addEventListener('load', function () { try { if (window.korenPetBubble && typeof window.korenPetBubble.say === 'function') window.korenPetBubble.say('book_unlock', msg); } catch (e2) {} });
-        (document.head || document.documentElement).appendChild(s);
+        s = document.createElement('script');
+        s.id = 'kpb-js';
+        s.src = '/pet/shared/pet-event-bubble.js?v=20261225w9';
       }
-    } catch (e) {}
-    return false;
+      timer = setTimeout(notify, 3500);
+      s.addEventListener('load', notify, { once: true });
+      s.addEventListener('error', notify, { once: true });
+      if (!s.parentNode) head.appendChild(s);
+    } catch (_) { notify(); }
   }
   function vaultFlushNotice() {
     try {
@@ -946,7 +989,6 @@
       if (!o || !o.at || (Date.now() - Number(o.at)) > 30000) return;
       var lang = o.lang || currentLang() || 'ko';
       var msg = VAULT_NOTICE[lang] || VAULT_NOTICE.ko;
-      try { toast(msg, 4200); } catch (e1) {}
       vaultBubble(msg);
     } catch (e) {}
   }
@@ -1669,6 +1711,7 @@
   }
   function isFreeReaderSlug(slug) {
     if (/^free-/.test(slug)) return true;
+    if (document.documentElement.getAttribute('data-mz-read-free') === '1' && pathInfo().slug === slug) return true;
     var langs = ["ko", "en", "ja", "zh"];
     for (var i = 0; i < langs.length; i++) if ((D.books.free[langs[i]] || []).indexOf(slug) >= 0) return true;
     try {
@@ -1705,7 +1748,7 @@
     if (ref) payload.referred_by = ref;
     apiSignupWithRetry(payload).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = x("signup_now", modalLang()); }
-      if (data && data.token) { setSession(data.token, data.member); grantWelcomeCredit(); mountNav(); }
+      if (data && data.token) { setSession(data.token, data.member); mountNav(); }
       try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
       savePicks(email, interests);
@@ -1773,7 +1816,7 @@
       busy = false;
       if (btn) btn.disabled = false;
       form.removeAttribute("data-km-busy");
-      if (data && data.token) { setSession(data.token, data.member); grantWelcomeCredit(); mountNav(); }
+      if (data && data.token) { setSession(data.token, data.member); mountNav(); }
       try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
       say(cx("signup_guide_title", lang), "ok");
@@ -2009,21 +2052,7 @@
       if (ok && kpRwTok()) return aiMissionGrantOnReturn(o.lang || currentLang());
     }).catch(function () {});
   }
-  function pickleBonusLeft() {
-
-    if (!pickleEngineLang()) return 0;
-    try {
-      var raw = lsGet("korenart_pickle_bonus_v1");
-      if (!raw) return 0;
-      var o = JSON.parse(raw);
-      if (typeof o === "number") return Math.max(0, o);
-      if (o && typeof o.remaining === "number") {
-        if (o.at && (Date.now() - Number(o.at)) > 30 * 24 * 60 * 60 * 1000) return 0;
-        return Math.max(0, o.remaining);
-      }
-    } catch (e) {}
-    return 0;
-  }
+  function pickleBonusLeft() { return 0; }
 
   function copyReferralLink() {
     var lang = currentLang();
@@ -2033,54 +2062,10 @@
 
     return true;
   }
-  function memberCreditCount() { return (isLoggedIn() && state.member) ? Math.max(0, Number(state.member.free_credits) || 0) : 0; }
-
-  var WELCOME_KEY = "korenart_welcome_credit_v1";
-  var CREDIT_USED_WELCOME = {
-    ko: "🎉 열람권 1장을 사용했어요 — 이 책을 열었습니다",
-    en: "🎉 1 free pass used — this book is now open",
-    ja: "🎉 閲覧券1枚を使用しました — この本を開きました",
-    zh: "🎉 已使用 1 張閱覽券 — 已開啟本書"
-  };
-  function welcomeCreditLeft() {
-    try {
-      var raw = lsGet(WELCOME_KEY);
-      if (!raw) return 0;
-      var o = JSON.parse(raw);
-      if (!o || o.used) return 0;
-      if (o.at && (Date.now() - Number(o.at)) > 90 * 24 * 60 * 60 * 1000) return 0;
-      return Math.max(0, Number(o.n) || 0);
-    } catch (e) { return 0; }
-  }
-  function grantWelcomeCredit() {
-    var cur = welcomeCreditLeft();
-    if (cur >= 1) return cur;
-    var b0 = 0; try { b0 = (window.KPTicketLedger && KPTicketLedger.total) ? Number(KPTicketLedger.total()) : totalFreeLeft(); } catch (eT0) {}
-    try { lsSet(WELCOME_KEY, JSON.stringify({ n: 1, at: Date.now() })); } catch (e) {}
-    try { if (window.KPReact && KPReact.show) { var a1 = (window.KPTicketLedger && KPTicketLedger.total) ? Number(KPTicketLedger.total()) : totalFreeLeft(); KPReact.show("welcome", { D: 1, B: b0, A: a1 }); } } catch (eT1) {}
-    try { if (window.KTlLoop && KTlLoop.refreshBadges) KTlLoop.refreshBadges(true); } catch (eT2) {}
-    return 1;
-  }
-  function useWelcomeCredit(slug) {
-    if (welcomeCreditLeft() < 1) return null;
-    var okL = false;
-    try { if (window.KPTicketLedger && KPTicketLedger.spend) { var rW = KPTicketLedger.spend(1, { kind: "book", source: "welcome_credit", slug: readerSlugFor(slug) || slug || "" }); okL = !!(rW && rW.ok); } } catch (eL) {}
-    if (!okL) {
-      try {
-        var o = JSON.parse(lsGet(WELCOME_KEY) || "null") || { n: 0 };
-        o.n = Math.max(0, (Number(o.n) || 0) - 1);
-        if (o.n <= 0) { o.used = 1; o.n = 0; }
-        o.slug = slug || ""; o.at = Date.now();
-        lsSet(WELCOME_KEY, JSON.stringify(o));
-      } catch (e) {}
-    }
-    try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") window.KorenartGate.unlockLocal(readerSlugFor(slug)); } catch (e) {}
-    try { var vWC = vaultAutoSave(slug, "ticket", vaultMetaFromPage(slug)); if (vWC && vWC.added) vaultNotifyNow(); } catch (eVW) {}
-    return 0;
-  }
+  function memberCreditCount() { return totalFreeLeft(); }
 
   var KP_RW_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
-  function kpRwTok() { try { return state.token || localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+  function kpRwTok() { return isLoggedIn() ? state.token : ''; }
   function kpRwPost(path, payload) {
     var tk = kpRwTok();
     if (!tk) return Promise.resolve(null);
@@ -2112,7 +2097,10 @@
     zh: { ready: "閱讀獎勵已啟用。", pending: "完成任務即可啟用閱讀獎勵。", pendingToast: "完成任務即可啟用閱讀獎勵。", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
   };
   function missionEmailDone() { return !!(isLoggedIn() && state.member); }
-  function missionAiDone() { try { return lsGet("korenart_pickle_claimed_v1") === "1" || !!lsGet("korenart_pickle_bonus_v1"); } catch (e) { return false; } }
+  function missionAiDone() {
+    var current = window.KPTicketLedger && window.KPTicketLedger.gameStatus();
+    return !!(current && current.pickle_bonus && current.pickle_bonus.granted);
+  }
   function missionShareDone() {
     try { if (shareRewardDoneLocal()) return true; } catch (e) {}
     var m = state.member || {};
@@ -2152,8 +2140,7 @@
     document.addEventListener("korenart:readreward-screen", function (e) { try { rewardScreenRead(e.detail); } catch (er) {} });
   } catch (e) {}
   function totalFreeLeft() {
-    try { if (window.KPTicketLedger && typeof KPTicketLedger.total === 'function') return Math.max(0, Math.round(Number(KPTicketLedger.total()) || 0)); } catch (eL) {}
-    return pickleBonusLeft() + memberCreditCount() + welcomeCreditLeft();
+    return isLoggedIn() && window.KPTicketLedger ? window.KPTicketLedger.total() : 0;
   }
   function pickleUnlockedSlug(slug) {
     try { return !!(window.KorenartGate && window.KorenartGate.pickleUnlocked && window.KorenartGate.pickleUnlocked(slug)); } catch (e) { return false; }
@@ -2258,37 +2245,11 @@
     var slug = el.getAttribute("data-km-slug") || pi.slug || state.readerSlug || "";
     if (!slug) return;
 
-    if (!isLoggedIn()) { try { sessionStorage.setItem("kp_ticket_pending_unlock_v1", slug); } catch (ePS) {} try { openModal("signup", { lang: currentLang(), from: "ticket_login_gate" }); } catch (eLG) {} return; }
+    if (!isLoggedIn()) { openModal("signup", { lang: currentLang(), from: "ticket_login_gate" }); return; }
     if (el.getAttribute("data-km-busy") === "1") return;
 
     try { el.setAttribute("data-km-busy", "1"); } catch (eB) {}
     setTimeout(function () { try { el.removeAttribute("data-km-busy"); } catch (eB2) {} }, 800);
-    var rslug = readerSlugFor(slug);
-
-    var localLeft = 0;
-    try { localLeft = (window.KPTicketLedger && KPTicketLedger.localTotal) ? Number(KPTicketLedger.localTotal()) || 0 : (pickleBonusLeft() + welcomeCreditLeft()); } catch (eL0) {}
-    if (localLeft >= 1) {
-      var rC = null;
-      try { if (window.KPTicketLedger && KPTicketLedger.spend) rC = KPTicketLedger.spend(1, { kind: "book", source: "pdp_credit_cta", slug: rslug, allowMember: false }); } catch (eL) {}
-      if (rC && rC.ok) {
-        try { if (window.KorenartGate && typeof window.KorenartGate.unlockLocal === "function") { window.KorenartGate.unlockLocal(rslug); window.KorenartGate.unlockLocal(slug); } } catch (eU) {}
-        try { refreshGates(); renderGateCreditCta(); mountProductCta(); } catch (eR0) {}
-        try { var vCC = vaultAutoSave(slug, "ticket", vaultMetaFromPage(slug)); if (vCC && vCC.added) vaultNotifyNow(); } catch (eVCC) {}
-        if (pi.type === "reader") return;
-        try { sessionStorage.setItem("kp_reaction_pending_v1", JSON.stringify({ kind: "book", D: 1, B: rC.before, A: rC.after })); } catch (ePR) {}
-        location.href = readerPathFor(slug);
-        return;
-      }
-    }
-
-    if (welcomeCreditLeft() >= 1) {
-      useWelcomeCredit(slug);
-      toast(CREDIT_USED_WELCOME[lang] || CREDIT_USED_WELCOME.ko, 4200);
-      if (pi.type === "reader") { refreshGates(); renderGateCreditCta(); mountProductCta(); return; }
-      location.href = readerPathFor(slug);
-      return;
-    }
-
     if (memberCreditCount() >= 1) {
       claimBook(slug, { reader: pi.type === "reader" }).then(function () {
 
@@ -2326,7 +2287,7 @@
     if (ref) payload.referred_by = ref;
     apiSignupWithRetry(payload).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = x("signup_now", lang); }
-      if (data && data.token) { setSession(data.token, data.member); grantWelcomeCredit(); mountNav(); }
+      if (data && data.token) { setSession(data.token, data.member); mountNav(); }
       try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
       savePicks(email, picks);
@@ -2402,15 +2363,15 @@
       return;
     }
     if (!slug) { err(x("coupon_need_book", lang)); return; }
+    if (!isLoggedIn()) { openModal("signup", { lang: lang }); return; }
     if (!hasApi()) { err(x("service_pending", lang)); return; }
     var btn = inline ? $("[data-km-act='mp-coupon-apply']") : $("#km-coupon-apply");
     if (btn) { btn.disabled = true; btn.textContent = x("coupon_working", lang); }
-    apiPost("redeem_coupon", { coupon_code: code, slug: slug, lang: normLang(lang) }).then(function (data) {
+    apiPost("redeem_coupon", { token: state.token, coupon_code: code, slug: slug, lang: normLang(lang) }).then(function (data) {
       if (btn) { btn.disabled = false; btn.textContent = x("coupon_apply", lang); }
-      if (!data || data.unlocked_slug !== slug) { err(errText({ code: "SERVER_ERROR" }, lang)); return; }
+      if (!confirmedRedeem(data, slug)) { err(errText({ code: "SERVER_ERROR" }, lang)); return; }
       lsDel(K.coupon);
       if (state.token && data.member) setSession(state.token, data.member);
-      else if (data.member && !state.token) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
       if (inline) {
         renderMemberPage();
         var done = document.getElementById("km-mp-coupon-done");
@@ -2451,6 +2412,7 @@
     el.disabled = true;
     apiPost("redeem", { token: state.token, slug: slug }).then(function (data) {
       el.disabled = false;
+      if (!confirmedRedeem(data, slug)) throw {code:'SERVER_ERROR'};
       if (data && data.member) setSession(state.token, data.member);
       var ctx = state.modalCtx || {};
       var pi = pathInfo();
@@ -2474,10 +2436,16 @@
 
   function doLogout() {
     var token = state.token;
-    if (token && hasApi()) { apiPost("logout", { token: token }).catch(function () {}); }
+    if (token && hasApi()) {
+      apiPost("logout", { token: token }).then(function () {
+        if (state.token || readToken() || accountEpoch!==signedOutEpoch) return;
+        if (window.korenPetBubble && window.korenPetBubble.say) window.korenPetBubble.say('logout');
+      }).catch(function () {});
+    }
 
     try { if (window.KorenartPin6 && typeof window.KorenartPin6.onLogout === "function") window.KorenartPin6.onLogout(token); } catch (eKP6) {}
     clearSession();
+    var signedOutEpoch=accountEpoch;
     state.claimNotice = ""; state.claimErrorText = ""; state.magicError = "";
     if (pathInfo().type === "member") renderMemberPage();
   }
@@ -2877,7 +2845,7 @@
     }
     var h = "";
     if (isLoggedIn()) {
-      var credits = Number(state.member.free_credits) || 0;
+      var credits = totalFreeLeft();
       var mlink = state.member.referral_link || "";
       var mtext = state.member.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
       if (credits >= 1) {
@@ -2914,7 +2882,7 @@
     var h = '<div class="km-gate">';
     if (isLoggedIn()) {
       var unlocked = (state.member.unlocked_slugs || []).indexOf(slug) >= 0 || (state.access && state.access.unlocked === true && state.readerSlug === slug);
-      var credits = Number(state.member.free_credits) || 0;
+      var credits = totalFreeLeft();
       if (unlocked) {
         h += '<button type="button" class="km-btn km-btn--green" data-km-act="gate-reader" data-km-slug="' + esc(slug) + '">✅ ' + esc(ui.reader_unlocked || ui.unlocked_badge || "") + "</button>";
       } else if (credits >= 1) {
@@ -2989,7 +2957,7 @@
       if (box.getAttribute("data-km-deco") === "1") return;
       box.setAttribute("data-km-deco", "1");
       if (isLoggedIn() && state.member) {
-        var credits = Number(state.member.free_credits) || 0;
+      var credits = totalFreeLeft();
         if (credits >= 1 && slug) {
           var btn = document.createElement("button");
           btn.type = "button";
@@ -3093,7 +3061,9 @@
     if (!hasApi()) { decorateInlineGates(); return; }
     var params = { slug: pi.slug };
     if (state.token) params.token = state.token;
+    var requestEpoch = accountEpoch;
     apiJsonp("access", params).then(function (data) {
+      if (requestEpoch !== accountEpoch || (params.token || '') !== readToken()) return;
       state.access = data;
       window.__kmReaderAccess = data;
       if (data && data.unlocked === true) {
@@ -3108,12 +3078,6 @@
         try { mountReaderShare(pi); fillReferralBlocks(); } catch (e) {}
       } else if (data && (data.reason === "invalid_token" || data.reason === "token_expired")) {
         clearSession();
-        refreshGates();
-      }
-      if (data && typeof data.credits === "number" && state.member) {
-        state.member.free_credits = data.credits;
-        lsSet(K.member, JSON.stringify(state.member));
-        mountNav();
         refreshGates();
       }
     }).catch(function () {});
@@ -3280,8 +3244,6 @@
     }
     var m = state.member;
 
-    var serverCredits = Number(m.free_credits) || 0;
-    var bonusCredits = pickleBonusLeft() + welcomeCreditLeft();
     var credits = totalFreeLeft();
     var mlink = m.referral_link || "";
     var mtext = m.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
@@ -3290,9 +3252,6 @@
     if (!isAdFree() && !missionAiDone()) h += aiMissionCardHtml(lang);
     h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
       '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
-    if (bonusCredits >= 1) {
-      h += '<p class="km-note km-credit-breakdown">' + esc(String(cx("credit_breakdown", lang)).replace("{T}", String(credits)).replace("{S}", String(serverCredits)).replace("{B}", String(bonusCredits))) + "</p>";
-    }
     if (credits >= 1) {
       h += '<p class="km-credit-banner">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>" +
         '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
@@ -3409,7 +3368,7 @@
       apiPost("claim", { claim: claimTok, lang: normLang(state.memberLang || currentLang()) }).then(function (data) {
         if (data && data.token) setSession(data.token, data.member);
         if (data && data.member && data.member.lang) state.memberLang = normLang(data.member.lang);
-        var n = Number((state.member || {}).free_credits) || 0;
+      var n = totalFreeLeft();
         state.claimNotice = nfmt(data && data.already_claimed ? cx("claim_already_toast", state.memberLang) : cx("claim_success_toast", state.memberLang), n);
         state.magicError = "";
         state.claimErrorText = "";
@@ -3573,17 +3532,6 @@
       var lang = currentLang();
       if (!slug) { reject({ code: "BAD_REQUEST" }); return; }
 
-      if (welcomeCreditLeft() >= 1) {
-        useWelcomeCredit(slug);
-        var wl = currentLang();
-        toast(CREDIT_USED_WELCOME[wl] || CREDIT_USED_WELCOME.ko, 4800);
-        var piw = pathInfo();
-        if (piw.type === "reader" || opts.reader) readerApplied({ unlocked_slug: slug, title: bookTitleOf(slug, wl), ad_supported: true });
-        else if (opts.inline) refreshGates();
-        else location.href = readerPathFor(slug);
-        resolve({ local: true, unlocked_slug: slug });
-        return;
-      }
       if (!isLoggedIn()) {
         openModal("signup", { slug: slug, bookTitle: bookTitleOf(slug, lang), lang: lang, ref: getRef() });
         reject({ code: "NOT_LOGGED_IN" });
@@ -3591,7 +3539,9 @@
       }
       if (!hasApi()) { toast(x("service_pending", lang)); reject({ code: "NO_API" }); return; }
       apiPost("claim_book", { token: state.token, slug: slug, lang: lang }).then(function (data) {
+        if (!confirmedRedeem(data, slug)) throw {code:'SERVER_ERROR'};
         if (data && data.member) setSession(state.token, data.member);
+        else if (window.KPTicketLedger) window.KPTicketLedger.refresh();
         var pi = pathInfo();
         var ui = UI(lang);
         var msg = "🎉 " + (data && data.title ? String(data.title).slice(0, 42) + " — " : "") + (ui.reader_unlocked || "");
@@ -3686,7 +3636,7 @@
     apiPost("claim", { claim: tok, lang: normLang(lang) }).then(function (data) {
       if (data && data.token) setSession(data.token, data.member);
       var l2 = currentLang();
-      var n = Number((state.member || {}).free_credits) || 0;
+      var n = totalFreeLeft();
       var msg = nfmt((data && data.already_claimed) ? cx("claim_already_toast", l2) : cx("claim_success_toast", l2), n);
       toast(msg, 6500);
       refreshAll();
@@ -3739,6 +3689,18 @@
       if (f) { e.preventDefault(); doHeroSignup(f); }
     });
 
+    document.addEventListener('kp:tickets-changed', function () {
+      mountNav();
+      if (pi.type === 'member') {
+        var stat = document.querySelector('.km-credit-card .km-mstat b');
+        if (stat && stat.textContent !== String(totalFreeLeft())) renderMemberPage();
+        return;
+      }
+      renderProductBox();
+      mountProductCta();
+      refreshGates();
+      refreshInlineGates();
+    });
     if (pi.type === "member") {
       document.addEventListener("km:member", function () { try { mountNav(); } catch (e) {} state.myBooksTried = false; });
       bootMemberPage();

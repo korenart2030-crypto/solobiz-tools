@@ -202,7 +202,7 @@
       function check() {
         var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
         var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); vc('opp', 'lose', '', { ms: 1500 }); return; }
-        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); vc('me', 'draw', '', { ms: 1400 }); return; }
+        if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); vc('me', 'draw', '', { ms: 1400 }); return; }
         if (winBoard(st.g, 2)) vc('opp', 'threat', '', { ms: 1350 });
       }
       if (D) {

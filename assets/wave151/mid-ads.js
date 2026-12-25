@@ -46,6 +46,15 @@
       var fb = item.fallback;
       function show(filled) {
         if (fb) fb.hidden = filled;
+        var label = slot.querySelector(':scope > .mz-adlabel');
+        if (filled && !label) {
+          label = d.createElement('span');
+          label.className = 'mz-adlabel';
+          var lang = (d.documentElement.lang || 'ko').slice(0,2).toLowerCase();
+          label.textContent = ({ko:'광고',en:'Advertisement',ja:'広告',zh:'廣告',de:'Anzeige',fr:'Publicité',es:'Publicidad'})[lang] || 'Advertisement';
+          slot.prepend(label);
+        }
+        if (label) label.hidden = !filled;
         slot.dataset.mzState = filled ? 'filled' : 'fallback';
       }
       show(false);

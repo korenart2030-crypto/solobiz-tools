@@ -82,7 +82,7 @@
       function finish() {
         over = true;
         if (me > ai) { status.textContent = KP.t('bw_win'); KP.v6.win(holder, ctx, { title: KP.t('bw_win'), subKey: 'bw_winSub', vars: { s: me, ai: ai }, speak: KP.t('bw_win') }); }
-        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
+        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bw_loseSub', vars: { s: me, ai: ai } }); }
       }
       paint();

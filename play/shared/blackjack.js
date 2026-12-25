@@ -70,7 +70,7 @@
         dealerCards.forEach(function (c, i) { dlRow.appendChild(mark(cardEl(c, phase === 'player' && i === 1))); });
         if (dealAnim && KP.v6 && KP.v6.sfx) KP.v6.sfx('card');
         dealAnim = false;
-        hitBtn.disabled = phase !== 'player'; standBtn.disabled = phase !== 'player';
+        hitBtn.disabled = standBtn.disabled = phase !== 'player' || total(myCards) >= 21;
       }
       function dealHand() {
         if (over) return;
@@ -82,7 +82,7 @@
         if (total(myCards) === 21) { vc('me', 'blackjack', '', { ms: 1350 }); later(function () { stand(); }, 450); }
       }
       function hit() {
-        if (phase !== 'player' || over) return;
+        if (phase !== 'player' || over || total(myCards) >= 21) return;
         if (KP.sfx) KP.sfx.play('chip');
         myCards.push(draw()); dealAnim = true; KP.v6.sfx('card');
         var t = total(myCards);

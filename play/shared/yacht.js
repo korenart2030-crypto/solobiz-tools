@@ -267,7 +267,7 @@
           holder.appendChild(ctx.clearStage({ title: KP.t('yc_win'), sub: KP.t('yc_winSub', { me: myTotal, ai: aiTotal }), stars: '★★★' }));
         } else if (myTotal === aiTotal) {
           status.textContent = KP.t('drawTitle');
-          holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('yc_drawSub', { me: myTotal, ai: aiTotal }) }));
+          holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('yc_drawSub', { me: myTotal, ai: aiTotal }) }));
         } else {
           status.textContent = KP.t('loseTitle');
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('yc_loseSub', { me: myTotal, ai: aiTotal }) }));

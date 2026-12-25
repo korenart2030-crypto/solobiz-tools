@@ -316,3 +316,73 @@ html body:has(> [data-live-banner] + .app #modeLabel):has(#kphFloat) > [data-liv
     display: inline-flex;
   }
 }
+
+html body #kphFloat.kphf .kphf-ticket:is(.kphf-word,.is-vip){
+  box-sizing:border-box;flex:none;min-height:44px;height:auto;max-width:62px;
+  padding:5px 4px;white-space:normal;overflow-wrap:anywhere;
+  font-size:14px;line-height:1.16;text-align:center;
+}
+html body:is(.detail-open,.playing):has(#gameview) #kphFloat.kphf .kphf-ticket.kphf-word{
+  max-width:54px;padding-inline:2px;font-size:13px;
+}
+@media (max-width:760px){
+  html body:has(#kphFloat) #recent-favs .rfs__box:has([data-kcx-pill]),
+  html body:has(#kphFloat) #my-shortcuts .ms__box:has([data-kcx-pill]){
+    padding-right:68px!important;
+  }
+  html body:has(#kphFloat) :is(#recent-favs,#my-shortcuts) .kcx-pillwrap{
+    min-width:0;
+  }
+  html body:has(#kphFloat) :is(#recent-favs,#my-shortcuts) .kcx-pill{
+    overflow-wrap:anywhere;
+  }
+}
+
+/* Keep the consultation introduction and its shortcut together while reading. */
+@media(max-width:1024px){
+  html body.c-page:has(.c-hero) #kphFloat.kphf{
+    position:absolute!important;top:var(--kphf-consult-top,116px);transition:none;
+  }
+  html body.c-page:has(#kphFloat) .c-hero::before{
+    content:"";float:right;width:74px;height:126px;pointer-events:none;
+  }
+}
+
+html body #kphFloat :is(.kphf-img,.kphf-pimg)[src*="_baby_"]:not([src*="/head_"]) {
+  object-position:50% 38%;transform:scale(1.42)
+}
+html body #kphFloat :is(.kphf-img,.kphf-pimg)[src*="/puppy_baby_"] {
+  object-position:50% 50%;transform:scale(1.52)
+}
+/* Keep the existing hit area and progress rings around the doorway. */
+html body #kphFloat.kphf .kphf-house {
+  background:transparent;
+  box-shadow:none;
+  border-radius:12px;
+  isolation:isolate;
+}
+html body #kphFloat.kphf .kphf-home {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 2px #122a5726);
+}
+html body #kphFloat.kphf .kphf-ring {
+  width:78%;
+  height:78%;
+  inset:21% 11% 1%;
+}
+html body #kphFloat.kphf .kphf-face {
+  inset:28% 17% 6%;
+  transition:opacity .15s;
+}
+html body #kphFloat.kphf .kphf-house[data-pet-away] .kphf-face {
+  opacity:0;
+  animation:none;
+}
+html body #kphFloat.kphf .kphf-house[data-pet-away] .kphf-ring {opacity:.32}
+@media(prefers-reduced-motion:reduce) {
+  html body #kphFloat.kphf .kphf-face {transition:none}
+}

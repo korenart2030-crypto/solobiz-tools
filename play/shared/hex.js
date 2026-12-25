@@ -156,7 +156,7 @@
           holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('hx_loseSub', { n: n }) }));
         } else {
           status.textContent = KP.t('drawTitle');
-          holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('hx_drawSub') }));
+          holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('hx_drawSub') }));
         }
       }
       paint();

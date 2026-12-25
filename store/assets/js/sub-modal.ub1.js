@@ -157,7 +157,7 @@
   }
   function readerUrl(slug) { return '/read/' + encodeURIComponent(readerSlugOf(slug)) + '/'; }
   function libraryUrl() { var _l = startLang4(S.lang || 'en'); return S.cfg.memberUrl + (_l === 'ko' ? '' : encodeURIComponent(_l) + '/'); }
-  function isLoggedIn() { return !!(S.token && S.member); }
+  function isLoggedIn() { return !!(S.token && S.token === lsGet(LS_TOKEN) && S.member); }
 
   /* PDP 상세의 '구매하기 (광고 없음)' 버튼(.pdp-hero__cta--sub)을 소장 책이면
      '✅ 소장 완료 · 광고 없이 웹에서 바로 읽기' 로 자동 전환한다. */
@@ -211,7 +211,10 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); });
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (body.token && (body.token !== S.token || body.token !== lsGet(LS_TOKEN))) throw new Error('Session changed');
+      return res;
+    });
   }
 
   function applyMember(m) {
@@ -998,14 +1001,14 @@
     document.addEventListener('km:member', function () {
       try {
         var st = (window.KorenartMember && typeof window.KorenartMember.getState === 'function') ? window.KorenartMember.getState() : null;
-        if (st) {
+    if (st && st.token && st.token === lsGet(LS_TOKEN)) {
           S.token = st.token || '';
           if (st.member) S.member = st.member;
           else if (!st.token) S.member = null;
           else S.member = readCachedMember();
         } else {
           S.token = lsGet(LS_TOKEN) || '';
-          S.member = readCachedMember();
+      S.member = S.token ? readCachedMember() : null;
         }
         updateBar();
         applyOwnedPdpCta();

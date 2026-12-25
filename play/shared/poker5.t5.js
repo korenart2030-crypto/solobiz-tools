@@ -181,7 +181,8 @@
       }
       function dealRound() {
         if (over) return;
-        if (deck.length < 12) { deck = KP.shuffle(makeDeck(rnd), rnd); di = 0; }
+        // Reserve both hands and up to three replacements per player before dealing.
+        if (deck.length - di < 16) { deck = KP.shuffle(makeDeck(rnd), rnd); di = 0; }
         myHand = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
         aiHand = [drawCard(), drawCard(), drawCard(), drawCard(), drawCard()];
         sel = {}; phase = 'pick'; dealAnim = true;

@@ -229,7 +229,7 @@
           vc('me', 'win', '', { ms: 1500, sub: cn.b + ' : ' + cn.w });
         } else if (cn.b === cn.w) {
           status.textContent = KP.t('oth_drawTitle');
-          holder.appendChild(ctx.loseStage({ title: KP.t('oth_drawTitle'), sub: KP.t('oth_drawSub', { b: cn.b, w: cn.w }) }));
+          holder.appendChild(ctx.draw({ title: KP.t('oth_drawTitle'), sub: KP.t('oth_drawSub', { b: cn.b, w: cn.w }) }));
           vc('me', 'draw', '', { ms: 1400, sub: cn.b + ' : ' + cn.w });
         } else {
           status.textContent = KP.t('loseTitle');

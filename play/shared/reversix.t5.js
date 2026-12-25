@@ -149,7 +149,7 @@
           vc('me', 'win', '', { ms: 1500, sub: KP.t('rx_chip', { b: sb, w: sw }) });
         } else if (sb === sw) {
           status.textContent = KP.t('drawTitle');
-          holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
+          holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') }));
           vc('me', 'draw', '', { ms: 1400, sub: KP.t('rx_chip', { b: sb, w: sw }) });
         } else {
           status.textContent = KP.t('v6_loseTitle');

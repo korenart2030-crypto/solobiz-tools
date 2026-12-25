@@ -53,8 +53,15 @@
     return isWinCounts(c, 5 - (melds ? melds.length : 0));
   }
   function canWinWithTile(hand, melds, t) {
-    if (t >= 34) return false;
-    var c = countsOf(hand); c[t]++;
+    if (t < 0 || t >= 34) return false;
+    var c = countsOf(hand), held = c[t];
+    // A fifth copy cannot complete a hand, including tiles used in a meld.
+    for (var i = 0; melds && i < melds.length; i++) {
+      var tiles = melds[i].tiles || [];
+      for (var j = 0; j < tiles.length; j++) if (tiles[j] === t) held++;
+    }
+    if (held >= 4) return false;
+    c[t]++;
     return isWinCounts(c, 5 - (melds ? melds.length : 0));
   }
   function chiOptions(hand, t) {
@@ -524,7 +531,7 @@
         KP.clear(slot);
         var win = res.kind === 'win' && res.settle.winner === 0;
         if (res.kind === 'draw') {
-          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          var dbox = ctx.draw({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-tmj-result', 'draw');
           slot.appendChild(dbox);
           vc('me', 'draw', '', { ms: 1400, text: L('drawTitle') });

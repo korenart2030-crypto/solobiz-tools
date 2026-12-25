@@ -88,7 +88,7 @@
 
     function ensure() {
       var o = load();
-      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter' } })); } catch (eEn) {} try { announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 2300); } catch (eT0) {} return { granted: true, bal: o.bal }; }
+      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter', silent: true } })); } catch (eEn) {} try { announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 2300); } catch (eT0) {} return { granted: true, bal: o.bal }; }
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
@@ -109,6 +109,7 @@
       if ((method || 'GET') === 'POST') { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(Object.assign({ token: tk }, payload || {})); }
       return fetch(KP_NY_API + path, opt)
         .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) { return tk === nyToken() ? j : null; })
         .catch(function () { return null; });
     }
     /* 서버 잔고(balance_man)를 로컬 bal 에 반영 — nyApplying 로 sync 재전송을 막는다(무한 왕복 방지) */
@@ -137,11 +138,11 @@
     /* 부팅 동기화 — 서버 잔고가 진실. 이 기기에만 있던 큰 잔고는 첫 호출(wallet_created)일 때만 1회 서버로 올린다. */
     function nyServerBoot() {
       if (appMode() || !nyToken()) return;
+      var seq = ++nySeq;
       nyFetch('/nyang/status', 'GET').then(function (j) {
-        if (!j || !j.ok || typeof j.balance_man !== 'number') return;
-        var cur = Math.max(0, Math.round(num(load().bal)));
-        if (cur === j.balance_man) return;
-        if (j.wallet_created && cur > j.balance_man) { nyServerSync(cur - j.balance_man, { source: 'local_migrate' }); return; }
+        if (seq < nyAck || !j || !j.ok || typeof j.balance_man !== 'number') return;
+        nyAck = seq;
+        syncSellCount(j);
         nyApplyServerBalance(j);
       });
     }
@@ -151,14 +152,20 @@
 
     function announceGrant(msg, delayMs) {
       if (!msg) return;
-      try { KP.toast(msg, { ms: 4800, tone: 'nyang' }); } catch (e) {}
-      var sayIt = function () {
-        try {
-          var say = (window.korenPetBubble && window.korenPetBubble.say) || (window.korenPet && window.korenPet.say);
-          if (typeof say === 'function') say('nyang_change', msg, null, { duration: 4800 });
-        } catch (e2) {}
-      };
-      if (delayMs) { var fn = function () { sayIt(); }; fn.__kpKeepAlive = true; setTimeout(fn, delayMs); } else sayIt();
+      var owner=nyToken(),expiry=Date.now()+14000;
+      function presentGrant() {
+        if (nyToken()!==owner || Date.now()>expiry || document.body.matches('.playing,.detail-open')) return;
+        var pet=window.korenPetBubble || window.korenPet;
+        if (document.hidden || document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.ksm-overlay:not([hidden]),#ktl-modal,.roommodal-back,.result.result--modal:not([hidden]),[role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"])') ||
+            pet && pet.introActive && pet.introActive()) {
+          setTimeout(presentGrant,550);
+          return;
+        }
+        try { if (pet && pet.say && pet.say('nyang_change',msg,null,{duration:4800})===true) return; } catch (_) {}
+        try { KP.toast(msg,{ms:4800,tone:'nyang'}); } catch (_) {}
+      }
+      presentGrant.__kpKeepAlive=true;
+      if (delayMs) setTimeout(presentGrant,delayMs); else presentGrant();
     }
     function dailyCheckin() {
       if (appMode()) return 0;
@@ -171,7 +178,7 @@
       o.lastDaily = td;
       var preD = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + DAILY_CHECKIN));
-      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD });
+      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD, silent: true });
       try { announceGrant(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN), b: fmt(o.bal) })); } catch (e) {}
       try { if (KP.track) KP.track('nyang_daily_checkin', { units: DAILY_CHECKIN, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return DAILY_CHECKIN;
@@ -194,7 +201,7 @@
           if (j.granted) {
             o2.vipDay = td; o2.vipAt = Date.now(); save(o2);
             nyApplyServerBalance(j);
-            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), noSync: true }); } catch (eF) {}
+            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), silent: true, noSync: true }); } catch (eF) {}
             try { announceGrant(KP.t('vipRefill', { n: fmt(num(j.amount_man)), b: fmt(num(j.balance_man)), c: fmt(num(j.cap_man || VIP_CAP)) })); } catch (e) {}
             try { if (KP.track) KP.track('vip_refill', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e2) {}
             return;
@@ -213,7 +220,7 @@
       var preV = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       o.vipAt = Date.now();
-      save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV });
+      save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV, silent: true });
       try { announceGrant(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
       try { if (KP.track) KP.track('vip_refill', { units: give, bal: o.bal, lang: KP.lang }); } catch (e2) {}
       return give;
@@ -231,9 +238,8 @@
           if (!j) return;                                        /* 서버 무응답 → 아무것도 지급하지 않음(다음 클릭 재시도) */
           if (j.ok && j.granted) {
             nyApplyServerBalance(j);
-            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), noSync: true }); } catch (eF) {}
-            try { KP.toast(KP.t('vipInstantOk')); } catch (e2) {}
-            try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: 0, A: num(j.balance_man), N: fmt(num(j.amount_man)) }); } catch (eR) {}
+            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), silent: true, noSync: true }); } catch (eF) {}
+            try { announceGrant(KP.t('vipInstantOk')); } catch (e2) {}
             try { if (KP.track) KP.track('vip_instant_topup', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e3) {}
             return;
           }
@@ -249,8 +255,8 @@
       var give = Math.min(VIP_INSTANT, room);
       var preI = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
-      save(o); fire({ before: preI, after: o.bal, delta: o.bal - preI });
-      try { KP.toast(KP.t('vipInstantOk')); } catch (e2) {}
+      save(o); fire({ before: preI, after: o.bal, delta: o.bal - preI, silent: true });
+      try { announceGrant(KP.t('vipInstantOk')); } catch (e2) {}
       try { if (KP.track) KP.track('vip_instant_topup', { units: give, bal: o.bal, lang: KP.lang }); } catch (e3) {}
       return give;
     }
@@ -277,8 +283,8 @@
       var preS = Math.max(0, Math.round(num(o.bal)));
       o.bal = Math.max(0, Math.round(num(o.bal) + give));
       vs.n = (Number(vs.n) || 0) + 1; o.vipShare = vs;
-      save(o); fire({ before: preS, after: o.bal, delta: o.bal - preS });
-      try { KP.toast(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
+      save(o); fire({ before: preS, after: o.bal, delta: o.bal - preS, silent: true });
+      try { announceGrant(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
       try { if (KP.track) KP.track('vip_share_bonus', { units: give, bal: o.bal, left: VIP_SHARE_DAILY - vs.n, lang: KP.lang }); } catch (e3) {}
       return give;
     }
@@ -298,58 +304,36 @@
       return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
     }
 
-    var _exchLock = 0;
     function exchangeTicket() {
-      if (!KP.tickets) return false;
-      if (Date.now() - _exchLock < 800) return false;
-      if (tickets() < 1) return false;
-      _exchLock = Date.now();
-      var bT = tickets();
-      var spent = false;
-      try {
-        /* 2026-12-24 #71118 — 구독자도 원장에서 실제 1장 차감(예전 VIP spend=무차감 을 그대로 쓰면 무한 증식) */
-        if (window.KPTicketLedger && KPTicketLedger.spend) { var rSp = KPTicketLedger.spend(1, { kind: 'exchange', silent: true, source: 'nyang_exchange' }); spent = !!(rSp && rSp.ok); }
-        else spent = !!(KP.tickets.spend && KP.tickets.spend(1, { kind: 'exchange', silent: true, source: 'nyang_exchange' }));
-      } catch (eS) { spent = false; }
-      if (!spent) return false;
-      add(PASS_UNITS, true);
-      var aT = tickets();
-      try { if (window.KPReact && KPReact.show) KPReact.show('exToNyang', { D: 1, B: bT, A: aT, N: fmt(PASS_UNITS) }); } catch (eR) {}
-      try { if (KP.track) KP.track('nyang_exchange', { units: PASS_UNITS, bal: bal(), lang: KP.lang }); } catch (e) {}
-      try { if (KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
-      return true;
+      return window.KPGameExchange ? window.KPGameExchange.run() : Promise.resolve(false);
     }
-
-    /* ---------- KORENART-GAME-ECON-20261224 · 2026-12-24 #67473 확정 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
+    var sellState;
+    function syncSellCount(j) {
+      sellState = {token: nyToken(), day: todayStr(), count: Math.max(0, Math.round(num(j.sell_daily_used)))};
+    }
+    function afterExchange(before, after, result) {
+      nyAck = ++nySeq;
+      syncSellCount(result);
+      nyApplyServerBalance(result);
+      refresh();
+    }
     function sellUsedToday() {
-      var o = load(), s = o.sell;
-      if (!s || s.d !== todayStr()) return 0;
-      return Math.max(0, Math.round(num(s.n)));
+      return sellState && sellState.token === nyToken() && sellState.day === todayStr() ? sellState.count : 0;
     }
     function sellLeftToday() { return Math.max(0, SELL_DAILY_CAP - sellUsedToday()); }
-    var _sellLock = 0;
     function exchangeToTicket() {
-      if (appMode()) return false;
-      ensure();
-      if (isVip()) return false;                      /* VIP 는 열람권 없이 무제한 — 적립 없음 */
-      if (Date.now() - _sellLock < 800) return false;
-      var o = load(), td = todayStr();
-      if (num(o.bal) < SELL_UNITS) return false;
-      var s = (o.sell && o.sell.d === td) ? o.sell : { d: td, n: 0 };
-      if ((Number(s.n) || 0) >= SELL_DAILY_CAP) return false;
-      _sellLock = Date.now();
-      var bT = tickets(), bN = Math.max(0, Math.round(num(o.bal)));
-      o.bal = Math.max(0, Math.round(num(o.bal) - SELL_UNITS));
-      s.n = (Number(s.n) || 0) + 1; o.sell = s;
-      save(o);
-      try { if (KP.tickets && KP.tickets.add) KP.tickets.add(1, 'nyang_sell', { silent: true }); } catch (e1) {}
-      var aN = Math.max(0, Math.round(num(o.bal))), aT = tickets();
-      fire({ before: bN, after: aN, delta: aN - bN, silent: true });
-      try { if (window.KPReact && KPReact.show) KPReact.show('exToTicket', { D: 1, B: bT, A: aT, N: fmt(SELL_UNITS) }); } catch (eR) {}
-      try { if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
-      try { if (KP.track) KP.track('nyang_sell_ticket', { units: SELL_UNITS, tickets: tickets(), bal: o.bal, lang: KP.lang }); } catch (e3) {}
-      return true;
+      if (appMode() || !window.KPGameExchange || isVip()) return Promise.resolve(false);
+      return window.KPGameExchange.sell();
     }
+    document.addEventListener('kp:tickets-changed', function () {
+      var n = tickets();
+      document.querySelectorAll('[data-nyang-exchange-tk]').forEach(function (el) {
+        el.textContent = KP.t('nyangTicketCount', { n:n });
+      });
+      document.querySelectorAll('[data-nyang-exchange],[data-allin-ticket]').forEach(function (el) {
+        el.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
+      });
+    });
 
     function refresh() {
       try {
@@ -613,11 +597,11 @@
         retBtn.setAttribute('data-ready', ok ? '1' : '0');
       }
       refreshRet();
-      var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
+      var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: async function () {
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (exchangeTicket()) {
-          KP.toast(KP.t('nyangExchangeOk'));
+        if (await exchangeTicket()) {
+          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk'));
           var n2 = tickets();
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
           tkLine.textContent = KP.t('nyangTicketCount', { n: n2 });
@@ -628,8 +612,7 @@
           refresh();
         } else {
           /* 열람권이 없을 때: 토스트(최상위 z-index) + 모달 안 경고 박스를 동시에 표시 */
-          KP.toast(KP.t('nyangNoTicket'));
-          msgEl.textContent = '⚠️ ' + KP.t('nyangNoTicket');
+          msgEl.textContent = window.KPGameExchange ? window.KPGameExchange.error() : KP.t('nyangNoTicket');
           msgEl.className = 'roommodal__msg roommodal__err is-on';
           try { msgEl.classList.remove('is-nope'); void msgEl.offsetWidth; msgEl.classList.add('is-nope'); } catch (eS) {}
           try { exBtn.setAttribute('data-nope', '1'); exBtn.setAttribute('aria-describedby', 'kp-nyx-msg'); } catch (eA) {}
@@ -650,12 +633,12 @@
       /* ---------- 2026-12-24 #67473 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
       function sellBtnText() { return KP.t('nyangSell', { n: fmt(SELL_UNITS) }) + ' · ' + KP.t('nyangSellLeft', { n: sellLeftToday(), c: SELL_DAILY_CAP }); }
       var sellNoteEl = KP.h('p', { class: 'roommodal__sub', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', { n: fmt(SELL_UNITS), u: fmt(PASS_UNITS), c: SELL_DAILY_CAP }) });
-      var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: function () {
+      var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: async function () {
         if (sellBtn.getAttribute('data-kp-busy') === '1') return;
         try { sellBtn.setAttribute('data-kp-busy', '1'); sellBtn.disabled = true; setTimeout(function () { try { sellBtn.removeAttribute('data-kp-busy'); sellBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (exchangeToTicket()) {
+        if (await exchangeToTicket()) {
           var n3 = tickets();
-          KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
+          if (!(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_ticket'))) KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
           tkLine.textContent = KP.t('nyangTicketCount', { n: n3 });
           msgEl.textContent = ''; msgEl.className = 'roommodal__msg roommodal__err';
@@ -686,7 +669,7 @@
     return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, VIP_REFILL: VIP_REFILL, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, VIP_INSTANT: VIP_INSTANT, VIP_SHARE: VIP_SHARE, VIP_SHARE_DAILY: VIP_SHARE_DAILY, mode: mode,
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
       load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
-      tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket,
+      tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket, afterExchange: afterExchange,
       SELL_UNITS: SELL_UNITS, SELL_DAILY_CAP: SELL_DAILY_CAP, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
       funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,

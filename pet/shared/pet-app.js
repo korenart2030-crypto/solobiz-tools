@@ -26,17 +26,18 @@
 
   /* ------------- sound ------------- */
   function playSound(name) {
-    var s = state || core.load();
-    if (s && s.soundMuted) { soundLog.push({ name: name, played: false, muted: true, at: Date.now() }); return; }
-    if (core.isNight(core.nowOf(s || {}))) { soundLog.push({ name: name, played: false, muted: true, night: true, at: Date.now() }); return; }
-    soundLog.push({ name: name, played: true, at: Date.now() });
-    document.body.dataset.lastSound = name;
-    try {
-      var a = new Audio('../assets/sound/' + core.SOUND_FILES[name]);
-      a.volume = 0.9;
-      var p = a.play();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) {}
+    var rec = { name: name, played: false, at: Date.now() };
+    soundLog.push(rec);
+    if (soundLog.length > 60) soundLog.shift();
+    var cue = /hungry/.test(name) ? 'hungry' : /purr/.test(name) ? 'thanks' : 'hello';
+    if (!window.kpPetVoice) return;
+    window.kpPetVoice(cue, function (ok, reason, file) {
+      rec.played = ok;
+      rec.reason = reason;
+      rec.muted = reason === 'night' || reason === 'muted';
+      rec.night = reason === 'night';
+      if (ok) document.body.dataset.lastSound = file;
+    });
   }
 
   /* ------------- visuals helpers ------------- */
@@ -408,6 +409,7 @@
     els.welcomeImg.alt = t('pet.alt').replace('{name}', s.name);
     els.welcomeModal.hidden = false;
     welcomeOpen = true;
+    if (!night) playSound(core.SOUND_CUE[s.kind].hello);
   }
   function closeWelcome() { els.welcomeModal.hidden = true; welcomeOpen = false; }
 
@@ -707,6 +709,8 @@
     els.btnMute.addEventListener('click', function () {
       var s = core.load(); if (!s) return;
       s.soundMuted = !s.soundMuted; core.save(s); state = s;
+      if (s.soundMuted && window.KorenPetSound) window.KorenPetSound.stop();
+      if (!s.soundMuted && s.kind) playSound(core.SOUND_CUE[s.kind].hello);
       els.btnMute.setAttribute('aria-pressed', s.soundMuted ? 'true' : 'false');
       els.btnMute.setAttribute('aria-label', s.soundMuted ? t('nav.muteOff') : t('nav.muteOn'));
       els.muteIcon.textContent = s.soundMuted ? '🔇' : '🔊';
@@ -754,7 +758,7 @@
       if (asleep && !nightNow) { asleep = false; bubbleOverride = { text: t('pet.bubbleGreet'), cls: '', until: Date.now() + 2200 }; }
       if (s && s.kind) {
         var hungry = core.isHungry(s, core.nowOf(s));
-        var feedBtn = e.target && e.target.closest && e.target.closest('#btnFeed,#welcomeFeed,#mFeed');
+        var feedBtn = e.target && e.target.closest && e.target.closest('#btnFeed,#welcomeFeed,#mFeed,#btnMute,#btnPat,#mPat');
         if (hungry && !hungrySoundPlayed && !feedBtn) {
           hungrySoundPlayed = true;
           playSound(s.kind === 'kitten' ? core.SOUND_CUE.kitten.hungry : core.SOUND_CUE.puppy.hungry);

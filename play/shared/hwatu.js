@@ -1460,7 +1460,7 @@
         paint();
         KP.clear(slot);
         if (res0.draw) {
-          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          var dbox = ctx.draw({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-mtg-result', 'draw');
           addGuideBtn(dbox);
           slot.appendChild(dbox);

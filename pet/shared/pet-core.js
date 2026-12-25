@@ -5,6 +5,16 @@
 (function (global) {
   'use strict';
 
+  if (!global.kpPetVoice) {
+    global.kpPetVoice = function (cue, cb) {
+      if (global.KorenPetSound) global.KorenPetSound.play(cue, cb);
+      else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
+    };
+    var soundScript = document.createElement('script');
+    soundScript.src = '/pet/shared/pet-sound.js?v=20261225w9';
+    (document.head || document.documentElement).appendChild(soundScript);
+  }
+
   var LS_KEY = 'korenart_pet_state_v1';
   var VERSION = 1;
 
@@ -90,10 +100,11 @@
     if (s && s.simNight) d.setHours(23, 30, 0, 0);
     return d;
   }
-  /* #70163 quiet night mode: 22:00–07:59 local -> auto-mute + quiet Zzz */
+  /* Quiet hours follow the local clock. */
   function isNight(now) {
-    var h = (now || new Date()).getHours();
-    return h >= 22 || h < 8;
+    var time = now || new Date();
+    var minutes = time.getHours() * 60 + time.getMinutes();
+    return minutes >= 22 * 60 || minutes < 7 * 60 + 30;
   }
   /* #70176 push window: 19:00–20:59 local only; 21:00–07:59 never */
   function inPushWindow(now) {
@@ -136,7 +147,7 @@
     if (typeof s.gains.patMind !== 'number') s.gains.patMind = 0;
     if (typeof s.stampCount !== 'number') s.stampCount = 0;
     if (typeof s.stampTotal !== 'number') s.stampTotal = 0;
-    if (typeof s.freeTickets !== 'number') s.freeTickets = 0;
+    s.freeTickets = 0;
     if (typeof s.fullCount !== 'number') s.fullCount = 0;
     if (typeof s.condDay !== 'string') s.condDay = '';
     if (typeof s.fullDoneDay !== 'string') s.fullDoneDay = '';
@@ -336,24 +347,18 @@
     s.fullDoneDay = fk;
     s.fullCount = (s.fullCount || 0) + 1;
     var res = awardGameMoneyToState(s, FULL_BONUS);
-    var prev = s.stampCount || 0;
-    var next = (prev >= STAMP_GOAL) ? 1 : (prev + 1);
-    s.stampCount = next;
-    s.stampTotal = (s.stampTotal || 0) + 1;
-    var ticket = 0;
-    if (next === STAMP_GOAL) {
-      ticket = TICKET_REWARD;
-      s.freeTickets = (s.freeTickets || 0) + ticket;
-      grantTicketToState(s, ticket);
-    }
+    var ledger = global.KPTicketLedger;
+    var status = ledger && ledger.gameStatus();
+    var prev = status ? Number(status.pet_stamps) || 0 : 0;
+    s.stampCount = prev;
+    s.freeTickets = 0;
+    if (ledger && ledger.authenticated()) ledger.petStamp().then(function (reply) {
+      if (!reply || !ledger.authenticated()) return;
+      s.stampCount = reply.stamps;
+      if (reply.granted && !reply.duplicate) toast(ticketToast());
+    });
     return { full: true, already: false, fullBonus: FULL_BONUS, viaWallet: res.viaWallet,
-      stampBefore: prev, stamp: next, ticket: ticket, freeTickets: s.freeTickets || 0 };
-  }
-  function grantTicketToState(s, n) {
-    // Free reading ticket bridge stub: hosts may provide window.KorenartTickets.add(n)
-    var w = global.KorenartTickets;
-    if (w && typeof w.add === 'function') { try { w.add(n); } catch (e) {} }
-    return s.freeTickets || 0;
+      stampBefore: prev, stamp: prev, ticket: 0, freeTickets: ledger ? ledger.total() : 0 };
   }
 
   function feed(s, now) {

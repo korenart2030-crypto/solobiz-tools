@@ -130,7 +130,7 @@
       function finish(win) {
         over = true;
         if (win > 0) { status.textContent = KP.t('bil_win'); KP.v6.win(holder, ctx, { title: KP.t('bil_win'), subKey: 'bil_winSub', vars: { s: shots }, speak: KP.t('bil_win') }); }
-        else if (win === 0) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
+        else if (win === 0) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'bil_loseSub', vars: { n: remaining() } }); }
         try { KP.logic.billiards.live = { me: me, ai: ai, k: k, shots: shots, alive: remaining(), over: over }; } catch (e) {}
       }

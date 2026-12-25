@@ -39,7 +39,8 @@
         if (KP.act) KP.act.show('⏰', KP.t('timeUpTitle'), { sfx: 'timeup', speak: KP.t('timeUpTitle') });
         holder.appendChild(ctx.loseStage({ title: KP.t('timeUpTitle'), sub: KP.t('mem_timeSub', { p: leftPairs() }) }));
       } });
-      ctx.onCleanup(function () { rt.stop(); });
+      var flipTimer = 0;
+      ctx.onCleanup(function () { over = lock = true; clearTimeout(flipTimer); rt.stop(); });
       var gridEl = KP.h('div', { class: 'memgrid memgrid--' + cols });
       gridEl.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
       gridEl.style.maxWidth = (cols * 74) + 'px';
@@ -82,18 +83,21 @@
             holder.appendChild(ctx.clearStage({ title: KP.t('mem_win'), sub: KP.t('mem_winSub', { t: Math.max(0, turns), m: cfg.t - Math.max(0, turns) }), stars: '★★★' }));
             return;
           }
-          if (turns <= 0) { over = true; rt.stop(); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('mem_loseSub', { k: pairs - leftPairs() }) })); }
-        } else {
+        }
+        if (turns <= 0) {
+          over = lock = true;
+          rt.stop();
+          status.textContent = KP.t('loseTitle');
+          holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('mem_loseSub', { k: pairs - leftPairs() }) }));
+          return;
+        }
+        if (flipped.length) {
           lock = true;
           try { rt.pause(); } catch (eP0) {} /* 2026-12-23: 짝 불일치 620ms 잠금 동안 제한시간 정지 */
-          setTimeout(function () {
-            try { rt.resume(); } catch (eR0) {}
+          flipTimer = setTimeout(function () {
+            if (over) return;
             flipped = []; lock = false; paint();
-            if (turns <= 0 && leftPairs() > 0) {
-              over = true; try { rt.stop(); } catch (eS0) {}
-              status.textContent = KP.t('loseTitle');
-              holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('mem_loseSub', { k: pairs - leftPairs() }) }));
-            }
+            try { rt.resume(); } catch (eR0) {}
           }, 620);
         }
       }

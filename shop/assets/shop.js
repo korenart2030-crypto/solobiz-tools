@@ -340,69 +340,226 @@
   try { window.addEventListener('load', fit); window.addEventListener('resize', fit); } catch (e) {}
 })();
 
-
-
 (function () {
-  var K = 'knplay_shop_click_day_v1';
-  var KPENDING = 'knplay_shop_click_pending_v1';
-  var MIN_AWAY_MS = 5000, STALE_MS = 30 * 60 * 1000;
-  var leftAt = 0, sawLeave = false;
-  function today() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); } catch (e) { return ''; } }
-  function usedToday() { try { return localStorage.getItem(K) === today(); } catch (e) { return true; } }
-  function readPending() { try { var o = JSON.parse(localStorage.getItem(KPENDING) || 'null'); return (o && o.day === today()) ? o : null; } catch (e) { return null; } }
-  function writePending() { try { localStorage.setItem(KPENDING, JSON.stringify({ day: today(), t: Date.now(), left: 0 })); } catch (e) {} }
-  function setLeft(ts) { try { var o = readPending(); if (!o) return; o.left = ts; localStorage.setItem(KPENDING, JSON.stringify(o)); } catch (e) {} }
-  function clearPending() { try { localStorage.removeItem(KPENDING); } catch (e) {} }
-  function markDone() {
-    try {
-      var el = document.getElementById('shMission'); if (!el) return;
-      el.classList.add('is-done');
-      var s = el.querySelector('.sh-mission__s');
-      if (s && s.getAttribute('data-done')) s.textContent = s.getAttribute('data-done');
-    } catch (e) {}
+  'use strict';
+  var key = 'shop.visit.pending', current, popup, watcher, retry;
+  var original, lastSession, initialized = false;
+  function session() {
+    try { return window.KTlLoop.shopSession() || ''; } catch (_) { return ''; }
   }
-  function tryGrant() {
-    try {
-      if (usedToday()) { clearPending(); markDone(); return; }
-      var p = readPending(); if (!p) return;
-      if (p.t && (Date.now() - p.t) > STALE_MS) { clearPending(); return; }
-      if (!p.left) return;                       /* 실제 이탈(hidden/blur) 관찰 전에는 절대 지급하지 않는다 */
-      if ((Date.now() - p.left) < MIN_AWAY_MS) return;
-      try { localStorage.setItem(K, today()); } catch (e0) {}
-      clearPending(); sawLeave = false; leftAt = 0;
-      if (window.KTlLoop && typeof window.KTlLoop.add === 'function') window.KTlLoop.add(1, 'shop_click');
-      markDone();
-    } catch (e) {}
+  function used() {
+    try { return Number(window.KTlLoop.shopUsed()) === 1; } catch (_) { return false; }
   }
-  function leaveNow() {
-    if (leftAt) return;
-    leftAt = Date.now(); sawLeave = true;
-    setLeft(leftAt);
+  function show(state) {
+    var el = document.getElementById('shMission');
+    var line = el && el.querySelector('.sh-mission__s');
+    if (!line) return;
+    if (original == null) original = line.textContent;
+    var value = line.getAttribute('data-' + state) || original;
+    if (line.textContent !== value) line.textContent = value;
+    el.classList.toggle('is-done', state === 'done');
   }
-  document.addEventListener('click', function (ev) {
+  function save() {
     try {
-      var t = ev.target; if (!t || !t.closest) return;
-      var a = t.closest('a[target="_blank"]'); if (!a) return;
-      var href = a.getAttribute('href') || '';
-      if (!/coupang\.com|link\.coupang|amazon\.|amzn\.to|shopee\.tw/.test(href)) return;
-      if (usedToday()) { markDone(); return; }
-      if (!readPending()) { writePending(); leftAt = 0; sawLeave = false; }
-    } catch (e) {}
-  }, true);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { leaveNow(); return; }
-    tryGrant();
-  });
-  window.addEventListener('blur', function () { try { if (readPending()) leaveNow(); } catch (e) {} });
-  window.addEventListener('focus', function () { tryGrant(); });
-  window.addEventListener('pageshow', function (ev) {
-    /* 이전 세션에서 남은 pending(탭을 바로 닫고 다시 연 경우)은 이탈 관찰이 없으므로 폐기 */
-    if (ev && ev.persisted) return;
-    if (!sawLeave && readPending()) clearPending();
-  });
-  setInterval(function () { if (!document.hidden) tryGrant(); }, 1000);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (usedToday()) markDone(); });
-  else if (usedToday()) markDone();
+      if (current && current.attempt) sessionStorage.setItem(key, JSON.stringify(current));
+      else sessionStorage.removeItem(key);
+    } catch (_) {}
+  }
+  function finish(state) {
+    clearTimeout(retry); clearInterval(watcher);
+    current = popup = null;
+    save(); show(state);
+  }
+  function valid(v) {
+    if (!v || v !== current) return false;
+    if (v.session !== session() || Date.now() - v.opened > 1800000) {
+      finish('idle'); return false;
+    }
+    return true;
+  }
+  function request(v, phase) {
+    if (!valid(v)) return;
+    var call;
+    try { call = window.KTlLoop.shopVisit(phase, v.attempt); }
+    catch (_) { finish('error'); return; }
+    Promise.resolve(call).then(function (r) {
+      if (!valid(v)) return;
+      if (r && r.ok && (r.already === true || (phase === 'claim' && r.granted === 1))) {
+        finish('done'); return;
+      }
+      if (r && r.ok && phase === 'start' && typeof r.attempt === 'string' && r.attempt) {
+        v.attempt = r.attempt; save();
+        if (v.back) request(v, 'claim');
+        return;
+      }
+      if (phase === 'claim' && r && r.error === 'TOO_EARLY' && v.retries < 2) {
+        v.retries++; save();
+        retry = setTimeout(function () { request(v, phase); }, Math.max(100, Number(r.retry_after_ms) || 300));
+        return;
+      }
+      finish(r && r.error === 'LOGIN_REQUIRED' ? 'login' : 'error');
+    }, function () { if (valid(v)) finish('error'); });
+  }
+  function leave() {
+    if (!current || current.left || current.back) return;
+    current.left = Date.now(); save();
+  }
+  function returned() {
+    var v = current;
+    if (!v || v.back || !v.left || document.hidden || !valid(v)) return;
+    if (Date.now() - v.left < 3000) { finish('idle'); return; }
+    v.back = Date.now(); clearInterval(watcher); popup = null; save();
+    if (v.attempt) request(v, 'claim');
+  }
+  function watch() {
+    clearInterval(watcher);
+    watcher = setInterval(function () {
+      var v = current;
+      if (!valid(v) || v.back) return;
+      if (!v.left && Date.now() - v.opened > 8000) { finish('idle'); return; }
+      if (popup && popup.closed && !document.hidden && document.hasFocus()) {
+        if (v.left) returned(); else finish('idle');
+      }
+    }, 300);
+  }
+  function refresh() {
+    var id = session();
+    if (current && current.session !== id) finish('idle');
+    if (id && used()) finish('done');
+    else if (lastSession !== id || document.querySelector('#shMission.is-done')) show('idle');
+    lastSession = id;
+  }
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    guideChoices();
+    var saved;
+    try { saved = JSON.parse(sessionStorage.getItem(key)); } catch (_) {}
+    refresh();
+    if (current || !saved || !saved.attempt || !saved.left || !saved.session ||
+        saved.session !== session() || used() || Date.now() - saved.opened > 1800000) { save(); return; }
+    current = saved;
+    if (saved.back) request(saved, 'claim');
+    else if (!document.hidden && document.hasFocus()) returned();
+    else watch();
+  }
+  // The reading pass belongs to this local guide. Outbound links never trigger the reward.
+  var copy = {"ko":{"title":"구매 전 확인할 점","select":"카테고리나 상품 선택","preview":"미리보기","close":"닫고 돌아가기","check":"비교할 때","line":"이메일로 로그인하고 아래에서 상품이나 분류를 골라 이 사이트 미리보기를 3초 이상 본 뒤 돌아오세요. 외부몰 방문이나 구매 없이 열람권 1장을 드려요.","login":"먼저 이메일로 로그인해 주세요. 외부몰을 방문하거나 구매할 필요는 없어요.","tips":{"beauty":"용량이 다르면 10mL당 가격을 비교해 보세요. 전성분과 개봉 후 사용 기간도 확인하세요.","books":"제목이 같아도 개정판과 구판은 내용이 다를 수 있어요. ISBN과 발행일을 대조하고 부록이 포함되는지 확인하세요.","daily":"묶음 수보다 한 팩에 몇 개가 들었는지 먼저 확인하세요. 총수량으로 가격을 나누면 개당 비용을 비교하기 쉬워요.","fresh":"포장 무게를 뺀 내용량을 기준으로 100g당 가격을 비교하세요. 냉장·냉동 여부와 받는 날까지의 보관 조건도 확인하세요.","kitchen":"놓을 공간의 가로·세로·높이를 먼저 재세요. 손잡이를 포함한 크기와 뚜껑을 열 때 필요한 공간도 살펴보세요.","pets":"반려동물의 몸무게와 가슴둘레를 재고 제품별 사이즈표를 확인하세요. 같은 M 사이즈라도 브랜드마다 기준이 달라요.","tech":"기기의 정확한 모델명과 연결 단자 규격을 확인하세요. 단자 모양이 같아도 충전 전력이나 전송 속도는 다를 수 있어요.","all":"옵션별 규격과 기본 구성품을 나란히 비교하세요. 배송비를 더한 총액과 반품 비용도 확인하세요."}},"en":{"title":"What to check before buying","select":"Choose a category or product","preview":"Preview","close":"Close and return","check":"How to compare","line":"Sign in with your email and choose a product or category below. View the preview on this site for at least 3 seconds, then return to get 1 reading pass. No store visit or purchase is needed.","login":"Sign in with your email first. You don’t need to visit another store or buy anything.","tips":{"beauty":"Compare prices per fluid ounce or per 10 mL using the same unit for both products. Check the ingredient list and how long the product lasts after opening.","books":"Match the ISBN and edition to the book you need. Check whether the price includes any workbooks or online access codes.","daily":"Multiply the packs in a bundle by the items in each pack. Divide the price by that total to compare costs per item.","fresh":"Compare prices by net weight using the same unit, such as a pound. Check whether the food arrives chilled or frozen and how it should be stored.","kitchen":"Measure the available width, depth and height. Allow extra room for handles and for the lid or door to open fully.","pets":"Check your pet’s weight and chest measurement against the size chart for that item. A medium in one brand may fit differently in another.","tech":"Match the exact device model and connector type. Ports that look alike can support different charging speeds and data transfer rates.","all":"Check the dimensions and what comes in the box for each option. Compare the total price including shipping and check who pays for returns."}},"ja":{"title":"購入前のチェックポイント","select":"カテゴリーまたは商品を選ぶ","preview":"プレビュー","close":"閉じて戻る","check":"比較のコツ","line":"メールアドレスでログインし、下から商品かカテゴリーを選んでください。このサイト内のプレビューを3秒以上見てから戻ると、閲覧チケットが1枚もらえます。外部の通販サイトへのアクセスも購入も不要です。","login":"まずメールアドレスでログインしてください。外部の通販サイトへのアクセスも購入も不要です。","tips":{"beauty":"容量が違うときは、10mLあたりの価格で比べましょう。全成分表示と開封後の使用期限も確認してください。","books":"同じ書名でも改訂版と旧版では内容が異なる場合があります。ISBNと発行日を照らし合わせ、付録の有無も確認しましょう。","daily":"まとめ買いでは、1袋の入数に袋の数を掛けて総数を出します。価格を総数で割ると、1個あたりの値段を比べられます。","fresh":"包装を除いた内容量から100gあたりの値段を比べましょう。冷蔵品か冷凍品かを確かめ、届いた後の保存方法も確認してください。","kitchen":"置き場所の幅、奥行き、高さを測りましょう。取っ手を含めた外寸と、ふたや扉を開けるスペースも確認してください。","pets":"ペットの体重と胴回りを測り、商品ごとのサイズ表に照らし合わせましょう。同じMサイズでもメーカーによって寸法が異なります。","tech":"使っている機器の型番と端子の規格を確認しましょう。端子の形が同じでも、充電時の電力やデータ転送速度が異なる場合があります。","all":"選択肢ごとにサイズと付属品を比べましょう。送料込みの合計金額と、返品時の送料負担も確認してください。"}},"zh":{"title":"購買前先確認","select":"選擇分類或商品","preview":"預覽","close":"關閉並返回","check":"比較小技巧","line":"請用電子郵件登入，在下方選擇商品或分類。在本站預覽至少 3 秒後返回，即可獲得 1 張閱讀券。無須前往外部商城，也不用購買。","login":"請先用電子郵件登入。無須前往外部商城，也不用購買。","tips":{"beauty":"容量不同時，可以換算成每 10 毫升的價格來比較。也別忘了查看全成分標示和開封後的使用期限。","books":"同名書籍的新版和舊版可能有不同內容。請核對 ISBN、版次和出版日期，並確認是否附贈練習本或數位教材。","daily":"先用每包的數量乘以包數，算出整組的總數量。再用總價除以總數量，就能比較每件的單價。","fresh":"用不含包裝的淨重換算每 100 公克的價格。再確認商品是冷藏還是冷凍配送，以及收到後的保存方式。","kitchen":"先量好擺放位置的寬度、深度和高度。記得把把手算進去，也要預留開蓋或開門的空間。","pets":"先量好毛孩的體重和胸圍，再對照商品的尺寸表。不同品牌即使都標示 M 號，實際尺寸也可能不同。","tech":"先核對裝置的完整型號和連接埠規格。即使接頭外觀相同，支援的充電功率和資料傳輸速度也可能不同。","all":"先比較各選項的規格和隨附配件。再確認含運總價，以及退貨時由誰負擔運費。"}},"de":{"title":"Vor dem Kauf prüfen","select":"Kategorie oder Produkt auswählen","preview":"Vorschau","close":"Schließen und zurück","check":"Tipps zum Vergleichen","line":"Melde dich mit deiner E-Mail-Adresse an und wähle unten ein Produkt oder eine Kategorie. Sieh dir hier die Vorschau mindestens 3 Sekunden an und kehre dann zurück. Dafür erhältst du einen Lesepass. Du musst keinen externen Shop besuchen und nichts kaufen.","login":"Melde dich zuerst mit deiner E-Mail-Adresse an. Du musst keinen externen Shop besuchen und nichts kaufen.","tips":{"beauty":"Vergleiche bei verschiedenen Füllmengen den Preis pro 100 ml. Achte auch auf die Inhaltsstoffe und die Haltbarkeit nach dem Öffnen.","books":"Prüfe anhand von ISBN und Auflage, ob es die gewünschte Ausgabe ist. Sieh nach, ob ein Arbeitsheft oder ein Zugangscode im Preis enthalten ist.","daily":"Multipliziere die Stückzahl je Packung mit der Anzahl der Packungen. Teile den Gesamtpreis durch die Gesamtstückzahl, um die Stückpreise zu vergleichen.","fresh":"Vergleiche den Kilopreis anhand des Nettogewichts. Prüfe, ob die Ware gekühlt oder tiefgefroren geliefert wird und wie du sie lagern sollst.","kitchen":"Miss Breite, Tiefe und Höhe des Stellplatzes aus. Plane auch Platz für Griffe und zum Öffnen von Deckeln oder Türen ein.","pets":"Vergleiche Gewicht und Brustumfang deines Tiers mit der Größentabelle des jeweiligen Produkts. Größe M kann je nach Marke unterschiedlich ausfallen.","tech":"Prüfe die genaue Modellnummer deines Geräts und den Anschlussstandard. Gleich aussehende Anschlüsse können sich bei Ladeleistung und Datenübertragung unterscheiden.","all":"Vergleiche Maße und Lieferumfang der einzelnen Varianten. Prüfe den Gesamtpreis inklusive Versand und die Kosten einer Rücksendung."}},"fr":{"title":"À vérifier avant l’achat","select":"Choisir une catégorie ou un produit","preview":"Aperçu","close":"Fermer et revenir","check":"Conseils pour comparer","line":"Connectez-vous avec votre adresse e-mail et choisissez un produit ou une catégorie ci-dessous. Consultez l’aperçu sur ce site pendant au moins 3 secondes, puis revenez pour recevoir un pass de lecture. Aucune visite sur un site marchand ni aucun achat ne sont nécessaires.","login":"Connectez-vous d’abord avec votre adresse e-mail. Vous n’avez pas besoin de visiter un site marchand ni d’acheter quoi que ce soit.","tips":{"beauty":"Pour comparer des flacons de tailles différentes, regardez le prix pour 100 ml. Vérifiez aussi la liste des ingrédients et la durée de conservation après ouverture.","books":"Vérifiez l’ISBN et la date de publication pour retrouver la bonne édition. Regardez si le cahier d’exercices ou le code d’accès en ligne est compris dans le prix.","daily":"Multipliez le nombre d’articles par paquet par le nombre de paquets du lot. Divisez le prix du lot par ce total pour comparer les prix à l’unité.","fresh":"Comparez les prix au kilo à partir du poids net. Vérifiez si les produits sont livrés frais ou surgelés et comment les conserver à réception.","kitchen":"Mesurez la largeur, la profondeur et la hauteur de l’espace disponible. Prévoyez de la place pour les poignées et pour ouvrir le couvercle ou la porte.","pets":"Comparez le poids et le tour de poitrine de votre animal au guide des tailles du produit. Les dimensions d’une taille M peuvent varier selon la marque.","tech":"Vérifiez la référence exacte de votre appareil et le type de connecteur. Des prises identiques en apparence peuvent offrir des puissances de charge et des débits différents.","all":"Comparez les dimensions et les accessoires fournis pour chaque modèle. Vérifiez le prix total avec la livraison et les frais de retour éventuels."}},"es":{"title":"Qué revisar antes de comprar","select":"Elegir una categoría o un producto","preview":"Vista previa","close":"Cerrar y volver","check":"Consejos para comparar","line":"Inicia sesión con tu correo y elige un producto o una categoría abajo. Consulta la vista previa en este sitio durante al menos 3 segundos y vuelve para recibir un pase de lectura. No hace falta visitar otra tienda ni comprar nada.","login":"Primero inicia sesión con tu correo electrónico. No hace falta visitar otra tienda ni comprar nada.","tips":{"beauty":"Si los envases tienen distinta capacidad, compara el precio por cada 100 ml. Revisa los ingredientes y cuánto tiempo se conserva el producto una vez abierto.","books":"Comprueba el ISBN y la fecha de publicación para elegir la edición que buscas. Revisa si el precio incluye el cuaderno de ejercicios o el código de acceso en línea.","daily":"Multiplica las unidades de cada paquete por el número de paquetes del lote. Divide el precio total entre esa cantidad para comparar el coste por unidad.","fresh":"Compara el precio por kilo a partir del peso neto. Comprueba si los alimentos llegan refrigerados o congelados y cómo debes conservarlos al recibirlos.","kitchen":"Mide el ancho, el fondo y la altura del espacio disponible. Deja sitio para las asas y para abrir del todo la tapa o la puerta.","pets":"Compara el peso y el contorno del pecho de tu mascota con la tabla de tallas del producto. Las medidas de una talla M pueden variar según la marca.","tech":"Comprueba el modelo exacto del dispositivo y el tipo de conector. Aunque dos puertos parezcan iguales, la potencia de carga y la velocidad de transferencia pueden variar.","all":"Compara las medidas y los accesorios incluidos en cada opción. Revisa el importe total con los gastos de envío y quién paga la devolución."}}};
+  var words = copy[(document.documentElement.lang || 'ko').slice(0,2)] || copy.en;
+  function make(doc, tag, txt) {
+    var el = doc.createElement(tag);
+    if (txt) el.textContent = txt;
+    return el;
+  }
+  function drawGuide(win, item) {
+    win.opener = null;
+    var doc = win.document;
+    doc.documentElement.lang = document.documentElement.lang;
+    doc.title = item.title + ' · KORENART';
+    var view = make(doc, 'meta');
+    view.name = 'viewport'; view.content = 'width=device-width,initial-scale=1';
+    doc.head.append(view,make(doc,'style',
+      '*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#11284e;font:16px/1.65 system-ui,sans-serif;padding:clamp(12px,4vw,30px)}'+
+      'main{max-width:510px;margin:auto;border:1px solid #d6dfed;border-radius:22px;background:white;padding:clamp(16px,5vw,28px);box-shadow:0 8px 32px #18385d0a}'+
+      'header{font-weight:800;letter-spacing:.05em;color:#153983;font-size:15px}canvas{display:block;width:100%;height:clamp(118px,25vh,235px);border-radius:13px;object-fit:cover;margin:14px 0}'+
+      'h1{font-size:clamp(21px,5vw,26px);line-height:1.32;overflow-wrap:anywhere}h2{font-size:17px;margin:0 0 5px;color:#994208}section{padding:16px;background:#fff6e7;border-radius:16px;word-break:keep-all;overflow-wrap:anywhere}'+
+      'p{margin:0}footer{font-size:14px;margin-top:14px;color:#455776}button{display:block;width:100%;min-height:48px;margin-top:18px;border:0;border-radius:12px;background:#123f8a;color:white;font:700 16px/1.4 system-ui;padding:12px;cursor:pointer}'));
+    var main = make(doc,'main'), info = make(doc,'section');
+    main.append(make(doc,'header','KORENART'),make(doc,'h1',item.title));
+    if (item.image) {
+      var source = item.image;
+      var picture = make(doc,'canvas');
+      picture.setAttribute('aria-hidden','true');
+      function showPhoto() {
+        if (win.closed || !source.naturalWidth || !source.naturalHeight) return;
+        picture.width = source.naturalWidth;
+        picture.height = source.naturalHeight;
+        var ctx = picture.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(source,0,0);
+        main.insertBefore(picture, info.parentNode ? info : null);
+      }
+      if (source.complete) showPhoto();
+      else {
+        source.loading = 'eager';
+        source.addEventListener('load',showPhoto,{once:true});
+      }
+    }
+    info.append(make(doc,'h2',words.title),make(doc,'p',words.tips[item.cat] || words.tips.all));
+    main.appendChild(info);
+    if (item.cat !== 'all') main.appendChild(make(doc,'footer',words.tips.all));
+    var close = make(doc,'button',words.close);
+    close.type = 'button'; close.onclick = function () { win.close(); };
+    main.appendChild(close);
+    doc.body.replaceChildren(main);
+  }
+  function preview(item) {
+    refresh();
+    var id = session(), win, v;
+    if (current && popup && !popup.closed) { popup.focus(); return; }
+    var eligible = id && !used() && !current && typeof window.KTlLoop.shopVisit === 'function';
+    if (eligible) v = current = {session:id, opened:Date.now(), left:0, back:0, retries:0};
+    try {
+      win = window.open('about:blank', '_blank');
+      if (!win || win.closed) { if (v) finish('idle'); return; }
+      drawGuide(win,item);
+    } catch (_) {
+      if (win) win.close();
+      if (v) finish('idle');
+      return;
+    }
+    if (!id) show('login');
+    if (!v) return;
+    popup = win;
+    show('idle'); watch(); request(v, 'start');
+  }
+  function guideChoices() {
+    var d = document, panel = d.getElementById('shMission');
+    if (!panel || panel.querySelector('.sh-guide')) return;
+    var items = [], control = make(d,'div'), select = make(d,'select');
+    control.className = 'sh-guide';
+    select.setAttribute('aria-label', words.select);
+    function trigger(item) {
+      var button = make(d,'button',words.preview);
+      button.type = 'button'; button.className = 'sh-preview';
+      if (item) button.setAttribute('aria-label',words.preview+' · '+item.title);
+      button.addEventListener('click',function (ev) {
+        if (ev.isTrusted) preview(item || items[select.selectedIndex]);
+      });
+      return button;
+    }
+    d.querySelectorAll('.sh-catblock,.sh-pick').forEach(function (box) {
+      var label = box.querySelector('.sh-catblock__head h3,.sh-pick__title');
+      if (!label) return;
+      var title = label.cloneNode(true);
+      title.querySelectorAll('[aria-hidden],.sh-pick__for').forEach(function (n) { n.remove(); });
+      var img = box.querySelector('.sh-catblock__img,.sh-pick__img');
+      var src = img && new URL(img.src);
+      var item = {title:title.textContent.trim(),cat:box.dataset.cat || 'all',
+        image:src && src.origin===location.origin && src.pathname.indexOf('/shop/assets/img/')===0 ? img : null};
+      if (!item.title) return;
+      items.push(item);
+      select.appendChild(make(d,'option',item.title));
+      var link = trigger(item);
+      if (box.matches('.sh-pick')) { box.classList.add('has-guide'); box.appendChild(link); }
+      else {
+        var desc=box.querySelector('.sh-catblock__blurb');
+        if (desc) desc.after(link);
+      }
+    });
+    if (!items.length) return;
+    control.append(select,trigger(null)); panel.appendChild(control);
+  }
+
+  document.addEventListener('visibilitychange', function () { if (document.hidden) leave(); else returned(); });
+  window.addEventListener('blur', leave);
+  window.addEventListener('focus', function () { refresh(); returned(); });
+  window.addEventListener('pageshow', function () { refresh(); if (document.hasFocus()) returned(); });
+  document.addEventListener('km:member', refresh);
+  document.addEventListener('kp:tickets-changed', refresh);
+  window.addEventListener('storage', refresh);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 
 /* ==== unified-4tab-vault-patch-2026-12-24 : 쇼핑 '내가 자주 찾는 것' + ☆/⭐ 찜 우선 정렬 ====
