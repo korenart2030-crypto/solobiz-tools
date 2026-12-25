@@ -117,6 +117,9 @@
       box.dataset.kpMode='ai'; box.setAttribute('aria-label',t[2]); box.replaceChildren(panel);
     }
     box.__kpHouse=house;
+    if(kind==='partner' && w.KPDisplay && w.KPDisplay.partner && !trial()){
+      if(w.KPDisplay.partner(box,n)){box.dataset.kpMode='partner';return box;}
+    }
     box.__cancelAd=function(){var h=box.querySelector('.kpi-unit');if(h&&h.__cancelAd)h.__cancelAd();};
     var provider=w.KPDisplay||w.KPV15, config=(w.MONETIZE||{}).adsense||{};
     if(kind!=='ad'||trial()||requested.has(key)||!provider||!provider.request){house();return box;}
@@ -3008,14 +3011,14 @@
     var limit = C.free && GATE.unlocked ? panels.length : GATE.limit;
     for (var i = 4; i < limit - 1; i += 5) {
       var guide = (i + 1) % WEBTOON_AD_EVERY !== 0;
-      if (guide && i % 20 !== 4) continue;
+      // The existing fortune card retains every twentieth panel.
       var img = list.querySelector('img[data-i="' + i + '"]');
       var next = list.querySelector('img[data-i="' + (i+1) + '"]');
       if (!img || !next || img.closest('.mz-off,[hidden]') || next.closest('.mz-off,[hidden]')) continue;
       var fig = img.closest('figure') || img;
       if (fig.querySelector('[data-fortune-card]') || ((i+1)%20===0 && window.KorenartFortuneCard) ||
           list.querySelector('[data-mz-ad-after="' + i + '"]')) continue;
-      var node = bookMid(fig.parentNode,fig.nextElementSibling,'panel-' + i, guide ? 'ai' : 'ad', guide ? 'ai' : 'fortune');
+      var node = bookMid(fig.parentNode,fig.nextElementSibling,'panel-' + i, guide ? 'partner' : 'ad', guide ? 'ai' : 'fortune');
       if (node) node.setAttribute('data-mz-ad-after',String(i));
     }
   }
@@ -3872,6 +3875,21 @@
       rmNode(node);
     });
   }
+  window.KPDisplay.partner=function(box,index){
+    if(bookMidOff()||!C.affAllowed)return false;
+    var links=C.lang==='zh' ? [{url:'https://app.ac/LEwNPbS73',label:'Klook 旅遊體驗',paid:true}] :
+      buildLinks(C.topic||topicOf(C.slug||'')).concat(buildLinks('default'));
+    if(C.lang==='ko')links=[{label:KP_GOLDBOX_LABEL,url:KP_GOLDBOX_URL,paid:true}];
+    links=links.filter(function(x){return x.paid&&x.label&&/^https:\/\//.test(x.url);});
+    var link=links[index%links.length], disclosure=(M.affiliateDisclosure||{})[C.lang];
+    if(!link||!disclosure)return false;
+    var item=text('div','kpi-house'), a=text('a','kpi-link'); a.textContent=link.label+' →';
+    a.href=link.url;a.target='_blank';a.rel='sponsored nofollow noopener noreferrer';
+    a.style.cssText='max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box';
+    var note=text('small','kpi-copy'); note.textContent=disclosure;
+    note.style.cssText='font-size:14px;line-height:1.5;overflow-wrap:anywhere';
+    item.append(note,a);box.appendChild(item);return true;
+  };
   function bookMid(parent, before, id, kind, guide) {
     if (!bookMidAPI() || bookMidOff() || !parent || !parent.isConnected ||
         parent.closest('.mz-off,[hidden],[aria-hidden="true"],form,figure,table,.mz-gate,.mz-gate-inline') ||
@@ -3899,12 +3917,12 @@
     var start = parts[0].getBoundingClientRect().top;
     var height = parts[parts.length - 1].getBoundingClientRect().bottom - start;
     if (!product && height < 620) return false;
-    var gap = product ? 700 : 1400;
+    var gap = product ? 700 : Math.max(820,Math.min(1600,Math.round(innerHeight*1.4)));
     var edge = product ? 28 : height < 1200 ? 160 : 350;
     var options = [];
     function add(part) {
       var top = part.getBoundingClientRect().top - start;
-      if (top >= edge && height - top >= (outsideCard ? Math.max(edge,800) : edge)) options.push({part:part, top:top});
+      if (top >= edge && height - top >= (outsideCard ? Math.max(edge,620) : edge)) options.push({part:part, top:top});
     }
     for (var j=1;j<parts.length;j++) {
       var part=parts[j], prev=parts[j-1];
@@ -3915,8 +3933,7 @@
       add(part);
     }
     if (!options.length) return false;
-    var desired = product ? 2 : height >= 8500 ?
-      Math.min(8, Math.max(3, Math.floor(height / Math.max(2400, innerHeight * 3.25)))) : height >= 3050 ? 2 : 1;
+    var desired = product ? 2 : Math.min(16,Math.max(1,Math.floor(height/gap)));
     function choose(n) {
       var cuts=[],last=-Infinity;
       for(var i=1;i<=n;i++) {
@@ -3939,7 +3956,8 @@
     cuts.forEach(function (part, i) {
       var own=i%3===1 || (cuts.length===1 && index>1 && !outsideCard && index%4===2);
       var mode=own || cuts.length===1 ? guide : guide==='ai'?'fortune':'ai';
-      if (bookMid(part.parentNode,part,id+'-'+i,own?'ai':'ad',mode)) inserted=true;
+      var type=product?(own?'ai':'ad'):((index+i)%2?'ad':'partner');
+      if (bookMid(part.parentNode,part,id+'-'+i,type,mode)) inserted=true;
     });
     return inserted;
   }
@@ -3972,8 +3990,8 @@
         if (legacy && legacy.querySelector('ins[data-ad-status],ins iframe')) return;
         var outer = document.querySelector('[data-w156-after-idx="' + i + '"]');
         var height = page.getBoundingClientRect().height;
-        if (outer && height < 2400) return;
-        if (!legacy && i!==1 && height<1650 && (i+1)%3) return;
+        if (outer && height < 1250) return;
+        if (!legacy && height<1000 && i%2===0) return;
         var inner = page.querySelector(':scope > div.sec, :scope > div.chapter, :scope > div.doc');
         var parts = bookParts(inner && inner.clientHeight > height * 0.6 ? inner : page);
         var toc = page.querySelector('.tocpage');
@@ -3992,6 +4010,9 @@
           if (parts.length < 2 && parts[0] && parts[0].matches('div,article,section') &&
               !parts[0].matches('.story,.calc,.chk,.keycard,.quiz,.tw,.fig,.qa,.qblock,.qcard,.question,.answer,.aud')) parts = bookParts(parts[0]);
           placed = bookFlow(parts, 'page-' + i, i, outer);
+        }
+        if (!placed && !legacy && !outer && i>0 && i%2===1 && height>=420 && !page.matches('.coverp,.cover') && !page.querySelector('form,[contenteditable=true]')) {
+          placed=bookMid(page,page.querySelector(':scope > .pagefoot'),'end-'+i,i%4===1?'ad':'partner','ai');
         }
         if (placed && legacy) {
           if (legacy.__cancelAd) legacy.__cancelAd();
