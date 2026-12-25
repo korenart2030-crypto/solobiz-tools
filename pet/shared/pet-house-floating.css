@@ -386,3 +386,40 @@ html body #kphFloat.kphf .kphf-house[data-pet-away] .kphf-ring {opacity:.32}
 @media(prefers-reduced-motion:reduce) {
   html body #kphFloat.kphf .kphf-face {transition:none}
 }
+
+/* Frame the eyes and muzzle inside round portraits. */
+html body #kphFloat.kphf .kphf-face {inset:23% 13% 3%}
+html body #kphFloat.kphf .kphf-pface {width:50px;height:50px}
+html body :is(#kphFloat .kphf-img,#kphFloat .kphf-pimg,.kpb-avatar .kpb-avatar__img,#kp-ticket-pet img,.kpw-face .kpw-img,.kpe-face,.kpe-pill-face,#kpb-intro .kpb-intro__petwrap:not(.is-anim)>.kpb-intro__pet) {
+
+  object-position:50% 28%;
+  transform:none;translate:0 var(--face-y,-12%);scale:var(--face-zoom,1.34);
+  transform-origin:50% 50%;
+}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"]):where([src*="head_"])[src*="_young_"] {--face-zoom:1.47;--face-y:-12%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"]):where([src*="head_"])[src*="_adult_"] {--face-zoom:1.53;--face-y:-8%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="head_puppy_"] {--face-zoom:1.33;--face-y:-14%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="head_retriever_young_"] {--face-zoom:1.71;--face-y:31%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="head_retriever_adult_"] {--face-zoom:1.69;--face-y:5%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="head_calico_"] {--face-y:-18%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="_baby_"]:not(:where([src*="/head_"])) {
+  object-position:50% 38%;--face-zoom:1.91;--face-y:16%;
+}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/puppy_baby_"] {object-position:50% 50%;--face-zoom:2.16;--face-y:-18%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/retriever_baby_"] {--face-zoom:1.91;--face-y:16%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/shiba_baby_"] {--face-y:14%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/frenchie_baby_"] {--face-zoom:1.75;--face-y:10%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/russianblue_baby_"] {--face-y:17%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/calico_baby_"] {--face-y:13%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"])[src*="/ragdoll_baby_"] {--face-y:15%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"]):is([src*="head_puppy_young_"],[src*="head_puppy_adult_"]) {--face-zoom:1.43;--face-y:2%}
+html body img:is(#kp-ticket-pet img,[src*="/pet/assets/pet/"]):is([src*="head_shiba_young_"],[src*="head_shiba_adult_"]) {--face-y:-4%}
+
+html body :is(#kp-ticket-pet img,.kpe-face,.kpe-pill-face,#kpb-intro .kpb-intro__petwrap:not(.is-anim)>.kpb-intro__pet) {
+  clip-path:circle(calc(49.8% / var(--face-zoom,1.34)) at 50% calc(50% - var(--face-y,-12%) / var(--face-zoom,1.34)));
+  object-fit:cover;
+}
+html body #kp-ticket-pet img {width:clamp(46px,14vw,64px)}
+html body .kpb-inline.kpb-dialog-guide .kpb-avatar {overflow:hidden;border-radius:50%;width:48px;height:48px;flex-basis:48px}
+html body #kpb-intro .kpb-intro__petwrap:not(.is-anim) {border-radius:50%;box-shadow:0 0 0 3px white,0 6px 24px #12295320}
+html body #kpb-intro .kpb-intro__petwrap:not(.is-anim)>.kpb-intro__pet {border:none;box-shadow:none}
