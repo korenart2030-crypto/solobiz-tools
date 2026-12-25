@@ -63,7 +63,7 @@
       else if(trial()&&box.querySelector('.kpi-unit'))box.__kpHouse();
     });
   }
-  function mount(parent,before,kind,key){
+  function mount(parent,before,kind,key,bookGuide){
     if(!parent||!key||hidden()||(before&&before.parentNode!==parent))return null;
     var old=placed.get(key);
     if(old&&old.isConnected)return old;
@@ -88,8 +88,23 @@
         fr:['Une petite pause ?','Détendez-vous avec un jeu rapide.','Choisir un jeu','Une idée de lecture','Parcourez les premières pages d’un livre.','Voir les livres'],
         es:['¿Hacemos una pausa?','Despeja la mente con un juego corto.','Elegir un juego','Una nueva lectura','Prueba las primeras páginas de un libro.','Ver libros']
       };
-      var pick=kind==='ad'&&(/^(shop-category-0|store-popular)$/.test(key)||(/^book-read-/.test(key)&&n%3===1))?'play':
-        kind==='ad'&&(/^shop-category-1$/.test(key)||(/^book-read-/.test(key)&&n%3===2))?'store':'';
+      if(bookGuide==='fortune'){
+        var fortune={
+          ko:['사주·운세','오늘의 운세와 사주 풀이를 살펴보세요.','사주·운세 보기'],
+          en:['Today’s fortune','Explore your daily fortune and a Four Pillars reading.','Explore readings'],
+          ja:['四柱推命・今日の運勢','今日の運勢や生年月日から見る四柱推命をお楽しみください。','運勢を見る'],
+          zh:['八字與今日運勢','看看今天的運勢，或從出生日期了解八字。','查看運勢'],
+          de:['Tageshoroskop','Entdecke dein Tageshoroskop und die Vier Säulen deines Geburtsdatums.','Horoskop ansehen'],
+          fr:['Horoscope du jour','Découvrez votre horoscope et les quatre piliers de votre naissance.','Voir mon horoscope'],
+          es:['Horóscopo de hoy','Consulta tu horóscopo diario y los cuatro pilares de tu nacimiento.','Ver mi horóscopo']
+        }[lang];
+        copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',fortune[0]),elem('span','kpi-text',fortune[1]));
+        link.href='/play/fortune/'+lang+'/';link.textContent=fortune[2];
+        panel.append(copy,link);
+        box.dataset.kpMode='fortune';box.setAttribute('aria-label',fortune[0]);box.replaceChildren(panel);return;
+      }
+      var pick=kind==='ad'&&/^(shop-category-0|store-popular)$/.test(key)?'play':
+        kind==='ad'&&/^shop-category-1$/.test(key)?'store':'';
       if(pick){
         var row=crossLinks[lang],pos=pick==='play'?0:3;
         link.href='/'+pick+'/'+lang+'/';link.textContent=row[pos+2];
@@ -185,8 +200,20 @@
     if (isAdFree() || (C && C.page === 'read' && isPaidReader())) return true;
     try {
       var m = JSON.parse(lsGet('korenart_member_v1') || 'null');
+      if (C && (C.page === 'read' || C.page === 'product' || C.page === 'tool') && C.slug) {
+        var state = window.KorenartMember && window.KorenartMember.getState && window.KorenartMember.getState();
+        var owns = function (user) {
+          if (!user || !Array.isArray(user.owned_slugs) || !user.owned_slugs.length) return false;
+          if (user.owned_slugs.indexOf(C.slug) >= 0) return true;
+          if (C.page !== 'product') return false;
+          var preview = document.querySelector('.pdp-hero a[href*="/read/"],a.mz-prev-cta[href*="/read/"]');
+          var target = preview && preview.pathname.match(/^\/read\/([a-z0-9-]+)\//);
+          return !!(target && user.owned_slugs.indexOf(target[1]) >= 0);
+        };
+        if (owns(m) || owns(state && state.member)) return true;
+      }
       return !!(m && (m.ad_free === true || (m.ad_free !== false && Date.parse(m.ad_free_until) > Date.now())));
-    } catch (e) { return false; }
+    } catch (e) { return !!(C && (C.page === 'read' || C.page === 'product')); }
   }
   function syncDisplay() {
     var paid = paidDisplay();
@@ -510,7 +537,13 @@
 
   /* ---------- 1. 스타일 (한 번만 주입) ---------- */
   var CSS = [
-    "html.kp-paid-content body :is(.mz-adslot,.mz-ad,.mz-aff,.mz-affwrap,.mz-pickle,.mz-partner,.mz-midblock,.mz-readflag,.fc-partner,.kp-w156-card,.mz-freead,.kp-adbox,[data-reader-benefit]),html.kp-paid-content body .mz-endnote:empty{display:none!important}",
+    "html.kp-paid-content body :is(.mz-adslot,.mz-ad,.mz-aff,.mz-affwrap,.mz-pickle,.mz-partner,.mz-midblock,.mz-readflag,.fc-partner,.kp-w156-card,.mz-freead,.kp-adbox,[data-reader-benefit],[data-fortune-card],[data-kp-book-mid]),html.kp-paid-content body .mz-endnote:empty{display:none!important}",
+    "html body aside.kp-inline[data-kp-book-mid]{display:block;position:relative;float:none;align-self:center;margin:32px auto;max-width:min(100%,740px);width:100%;padding:0;flex:0 0 auto;text-align:center;box-sizing:border-box;white-space:normal}",
+    "html body [data-kp-book-mid] :is(.kpi-copy,.kpi-unit,.kpi-house,.kpi-text,.kpi-title){min-width:0;max-width:100%;text-align:center;box-sizing:border-box;overflow-wrap:anywhere}",
+    "html body [data-kp-book-mid] .kpi-unit{min-height:90px;margin-inline:auto} html body [data-kp-book-mid] .kpi-house{padding:14px;gap:12px 22px} html body [data-kp-book-mid] .kpi-link{max-width:100%;white-space:normal;overflow-wrap:anywhere}",
+    "html body section.page aside[data-kp-book-mid^='scene-']{margin-top:58px;margin-bottom:48px}",
+    "@media(max-width:600px){html body aside.kp-inline[data-kp-book-mid]{margin:26px auto}html body [data-kp-book-mid] .kpi-unit{min-height:78px}html body [data-kp-book-mid] .kpi-house{padding:13px 10px;gap:10px}}",
+    "html body :is(.mz-off,[hidden],[aria-hidden=true]) [data-kp-book-mid],html body [data-kp-book-mid][hidden]{display:none!important}",
     "html body .mz-adslot[data-mz-free-ad]:not([hidden]):has(ins.adsbygoogle:empty),html body .mz-freead__ad:has(ins.adsbygoogle:empty){display:block!important}",
     "html body .mz-adslot[data-mz-free-ad][hidden]{display:none!important}",
     "html body .mz-adslot[data-mz-free-ad]{clear:both;margin-block:24px;position:static}",
@@ -1670,6 +1703,7 @@
   window.addEventListener('pageshow',readerBenefit);
   function isPaidReader() {
     if (typeof isUnlocked === "function" && isUnlocked()) return true;
+    if (GATE && GATE.paidReader) return true;
     return window.__kmReaderUnlocked === true && window.__kmReaderAdSupported === false;
   }
   function appendMainEnd(node) {
@@ -3061,7 +3095,26 @@
   /* 2026-12-20 05:39 황금 비율 — 웹툰은 10컷마다(60컷이면 상단+중간 5곳+하단) 슬림 AdSense+제휴+추천링크.
      미리보기(setupWebtoon)와 무료 해제 후 뒷구간(mountWebtoonRestAds)이 같은 간격을 쓴다. */
   var WEBTOON_AD_EVERY = 10;
+  // Keep an entire panel between notices and avoid duplicating an existing reading guide.
+  function bookPanelMids() {
+    var list = document.getElementById('scroll'), panels = window.__CME__ && window.__CME__.panels;
+    if (!list || !panels || !bookMidAPI() || bookMidOff()) return;
+    var limit = C.free && GATE.unlocked ? panels.length : GATE.limit;
+    for (var i = 4; i < limit - 1; i += 5) {
+      var guide = (i + 1) % WEBTOON_AD_EVERY !== 0;
+      if (guide && i % 20 !== 4) continue;
+      var img = list.querySelector('img[data-i="' + i + '"]');
+      var next = list.querySelector('img[data-i="' + (i+1) + '"]');
+      if (!img || !next || img.closest('.mz-off,[hidden]') || next.closest('.mz-off,[hidden]')) continue;
+      var fig = img.closest('figure') || img;
+      if (fig.querySelector('[data-fortune-card]') || ((i+1)%20===0 && window.KorenartFortuneCard) ||
+          list.querySelector('[data-mz-ad-after="' + i + '"]')) continue;
+      var node = bookMid(fig.parentNode,fig.nextElementSibling,'panel-' + i, guide ? 'ai' : 'ad', guide ? 'ai' : 'fortune');
+      if (node) node.setAttribute('data-mz-ad-after',String(i));
+    }
+  }
   function mountWebtoonRestAds() {
+    if (bookMidAPI()) { bookPanelMids(); return; }
     var DATA = window.__CME__;
     if (!DATA || !DATA.panels) return;
     var panels = DATA.panels, sc = document.getElementById("scroll");
@@ -3077,11 +3130,6 @@
       if (!img) continue;
       var fig = img.closest("figure") || img;
       if (!fig.parentNode) continue;
-      if (bookMidAPI()) {
-        var panelAd = bookMid(fig.parentNode, fig.nextElementSibling, 'panel-' + i);
-        if (panelAd) panelAd.setAttribute('data-mz-ad-after', String(i));
-        continue;
-      }
       var h = text("div", "mz-adslot");
       h.setAttribute("data-mz-free-ad", "1");
       h.setAttribute("data-mz-rest-ad", String(i));
@@ -3128,6 +3176,7 @@
   }
   function applyMemberUnlock(adSupported) {
     if (!memberLoggedIn()) return;
+    if (adSupported === false) GATE.paidReader = true;
     GATE.unlocked = true;
     if (adSupported === false && !GATE.active) { syncDisplay(); document.dispatchEvent(new CustomEvent('km:reader-unlocked')); }
     if (GATE.active) unlockAndRefresh(adSupported !== true);
@@ -3680,6 +3729,7 @@
 
     /* 무료 미리보기 슬림 광고 — 10컷마다(60컷이면 상단+중간 5곳+하단) AdSense + 제휴 + 추천링크 */
     (function () {
+      if (bookMidAPI()) { bookPanelMids(); return; }
       var sc = document.getElementById("scroll");
       if (!sc) return;
       for (var wi = 0; wi < limit; wi++) {
@@ -3690,11 +3740,6 @@
         if (!img) continue;
         var fig = img.closest("figure") || img;
         if (!fig.parentNode) continue;
-        if (bookMidAPI()) {
-          var panelAd = bookMid(fig.parentNode, fig.nextElementSibling, 'panel-' + wi);
-          if (panelAd) panelAd.setAttribute('data-mz-ad-after', String(wi));
-          continue;
-        }
         var h = text("div", "mz-adslot");
         h.setAttribute("data-mz-free-ad", "1");
         h.setAttribute("data-mz-preview-ad", "1");
@@ -3947,14 +3992,15 @@
       rmNode(node);
     });
   }
-  function bookMid(parent, before, id) {
+  function bookMid(parent, before, id, kind, guide) {
     if (!bookMidAPI() || bookMidOff() || !parent || !parent.isConnected ||
-        parent.closest('.mz-off,[hidden],[aria-hidden="true"],form,.mz-gate,.mz-gate-inline') ||
+        parent.closest('.mz-off,[hidden],[aria-hidden="true"],form,figure,table,.mz-gate,.mz-gate-inline') ||
         (before && (before.parentNode !== parent || before.matches('.mz-off,[hidden],.mz-gate-inline')))) return;
     if (parent.querySelector('[data-kp-book-mid="' + id + '"]')) return;
-    var node = window.KPInline.mount(parent, before, 'ad', 'book-' + C.page + '-' + C.slug + '-' + id);
+    var node = window.KPInline.mount(parent, before, kind || 'ad', 'book-' + C.page + '-' + C.slug + '-' + id, guide || 'ai');
     if (!node) return;
     node.setAttribute('data-kp-book-mid', id);
+    node.setAttribute('data-kp-book-kind', kind || 'ad');
     if (C.page === 'read' && !C.free) node.setAttribute('data-mz-preview-ad', '1');
     return node;
   }
@@ -3965,29 +4011,54 @@
         el.getClientRects().length && el.getBoundingClientRect().height > 0;
     });
   }
-  function bookFlow(parts, id, max, shortOK) {
-    if (parts.length < 2 || bookMidOff()) return;
+
+  // Pick boundaries between complete blocks. Tables, exercises, media and controls stay intact.
+  function bookFlow(parts, id, index, outsideCard) {
+    if (parts.length < 2 || bookMidOff()) return false;
+    var product = id === 'product';
     var start = parts[0].getBoundingClientRect().top;
     var height = parts[parts.length - 1].getBoundingClientRect().bottom - start;
-    if (!shortOK && height < 640) return;
-    var count = Math.min(max, 1 + Math.floor(Math.max(0, height - 1500) / 2800));
-    var cuts = [], last = -Infinity;
-    for (var n = 1; n <= count; n++) {
-      var target = height * n / (count + 1), best = null, near = Infinity;
-      for (var j = 1; j < parts.length; j++) {
-        var part = parts[j], prev = parts[j - 1];
-        if (prev.matches('h2,h3,h4,.tp-sec') || part.parentNode !== prev.parentNode) continue;
-        var y = part.getBoundingClientRect().top - start;
-        var edge = shortOK ? 20 : 175;
-        if (y < edge || height - y < edge || y - last < 1900) continue;
-        var delta = Math.abs(target - y);
-        if (delta < near) { best = part; near = delta; }
-      }
-      if (best) { cuts.push(best); last = best.getBoundingClientRect().top - start; }
+    if (!product && height < 620) return false;
+    var gap = product ? 700 : 1400;
+    var edge = product ? 28 : height < 1200 ? 160 : 350;
+    var options = [];
+    function add(part) {
+      var top = part.getBoundingClientRect().top - start;
+      if (top >= edge && height - top >= (outsideCard ? Math.max(edge,800) : edge)) options.push({part:part, top:top});
     }
-    var inserted = false;
+    for (var j=1;j<parts.length;j++) {
+      var part=parts[j], prev=parts[j-1];
+      if (prev.matches('h2,h3,h4,.tp-sec,.chnum,.part-no') || part.parentNode!==prev.parentNode) continue;
+      if (prev.matches('.qblock,.qcard,.quiz,.qch,.qtext,.qans,.qex,.exam,.question,.answer,.aud') ||
+          part.matches('.qblock,.qcard,.quiz,.qch,.qtext,.qans,.qex,.exam,.question,.answer,.aud')) continue;
+      if (part.previousElementSibling && part.previousElementSibling.matches('[data-fortune-card],[data-kp-book-mid],.kp-w156-card,.mz-gate-inline')) continue;
+      add(part);
+    }
+    if (!options.length) return false;
+    var desired = product ? 2 : height >= 8500 ? 3 : height >= 3050 ? 2 : 1;
+    function choose(n) {
+      var cuts=[],last=-Infinity;
+      for(var i=1;i<=n;i++) {
+        var target=height*i/(n+1),best=null,near=Infinity;
+        for(var k=0;k<options.length;k++) {
+          var choice=options[k];
+          if (choice.top-last<gap || choice.top+gap*(n-i)>options[options.length-1].top) continue;
+          var delta=Math.abs(target-choice.top);
+          if (delta<near) {best=choice;near=delta;}
+        }
+        if (!best) return [];
+        cuts.push(best.part); last=best.top;
+      }
+      return cuts;
+    }
+    var cuts=[];
+    while(desired>0&&!cuts.length)cuts=choose(desired--);
+    var inserted=false;
+    var guide=index%2===0 || (outsideCard && outsideCard.dataset.w156Card==='consult') ? 'fortune' : 'ai';
     cuts.forEach(function (part, i) {
-      if (bookMid(part.parentNode, part, id + '-' + i)) inserted = true;
+      var own=i===1 || (cuts.length===1 && index>1 && !outsideCard && index%4===2);
+      var mode=own || cuts.length===1 ? guide : guide==='ai'?'fortune':'ai';
+      if (bookMid(part.parentNode,part,id+'-'+i,own?'ai':'ad',mode)) inserted=true;
     });
     return inserted;
   }
@@ -4005,9 +4076,9 @@
         var body = document.querySelector('.pdone__body');
         if (!body || body.querySelector('[data-kp-book-mid],[data-mz-midblock="product"]')) return;
         var sections = Array.from(body.children).filter(function (e) {
-          return e.matches('.section') && e.getClientRects().length;
+          return e.matches('.section') && !e.matches('[hidden],[aria-hidden=true]') && e.getClientRects().length;
         });
-        if (sections.length >= 2) bookFlow(sections, 'product', 1, true);
+        if (sections.length >= 2) bookFlow(sections, 'product', 1);
         else if (sections.length) bookFlow(bookParts(sections[0]), 'product', 1);
         return;
       }
@@ -4017,22 +4088,29 @@
         var page = pages[i];
         if (page.id === 'cover' || !page.getClientRects().length || page.querySelector('[data-kp-book-mid]')) return;
         var legacy = document.querySelector('[data-mz-mid-slot][data-mz-after-idx="' + i + '"]');
-        if (!legacy && (page.getBoundingClientRect().height < 1700 && i !== 1 && (i + 1) % 4)) return;
-        if (document.querySelector('[data-w156-after-idx="' + i + '"]')) return;
-        var parts = bookParts(page);
+        if (legacy && legacy.querySelector('ins[data-ad-status],ins iframe')) return;
+        var outer = document.querySelector('[data-w156-after-idx="' + i + '"]');
+        var height = page.getBoundingClientRect().height;
+        if (outer && height < 2400) return;
+        if (!legacy && i!==1 && height<1650 && (i+1)%3) return;
+        var inner = page.querySelector(':scope > div.sec, :scope > div.chapter, :scope > div.doc');
+        var parts = bookParts(inner && inner.clientHeight > height * 0.6 ? inner : page);
         var toc = page.querySelector('.tocpage');
         var scene = page.querySelector('.story > img.scn + button.playall');
         var placed = false;
-        // Keep complete chapter lists together. Never split the audio controls.
+        // A contents page can span many screens. Keep each list and its heading together.
         if (toc && toc.offsetHeight > page.offsetHeight * 0.5 && toc.querySelectorAll('.tp-sec').length >= 3) {
-          placed = bookFlow(bookParts(toc), 'contents-' + i, 1);
+          placed = bookFlow(bookParts(toc), 'contents-' + i, i, outer);
         }
         if (!placed && scene && legacy && scene.offsetHeight) {
-          placed = bookMid(scene.parentNode, scene, 'scene-' + i);
+          // Never interrupt the illustration or its audio controls with an ad.
+          var story = scene.parentNode;
+          placed = bookMid(story.parentNode, story.nextElementSibling, 'scene-' + i, 'ai', i%3===1?'ai':'fortune');
         }
         if (!placed) {
-          if (parts.length < 2 && parts[0] && parts[0].matches('div,article,section')) parts = bookParts(parts[0]);
-          placed = bookFlow(parts, 'page-' + i, 1);
+          if (parts.length < 2 && parts[0] && parts[0].matches('div,article,section') &&
+              !parts[0].matches('.story,.calc,.chk,.keycard,.quiz,.tw,.fig,.qa,.qblock,.qcard,.question,.answer,.aud')) parts = bookParts(parts[0]);
+          placed = bookFlow(parts, 'page-' + i, i, outer);
         }
         if (placed && legacy) {
           if (legacy.__cancelAd) legacy.__cancelAd();
@@ -4040,17 +4118,19 @@
         }
         return;
       }
-      if (document.querySelector('[data-kp-book-mid]')) return;
       var host = document.querySelector('main') || document.querySelector('.wrap');
-      if (!host) return;
-      var parts = bookParts(host);
+      if (!host || !host.getClientRects().length) return;
+      var parts = bookParts(host), id='flow';
       if (units && units.kind === 'scroll') {
-        parts = units.units.slice(0, C.free ? units.units.length : GATE.limit).filter(function (u) {
-          return !u.closest('.mz-off,[hidden]') && u.getClientRects().length;
+        var extend = C.free && GATE.limit && host.querySelector('[data-kp-book-mid^="flow-"]');
+        if (extend) id='continued';
+        parts = units.units.slice(extend ? GATE.limit : 0, C.free ? units.units.length : GATE.limit).filter(function (u) {
+          return !u.closest('.mz-off,[hidden],[aria-hidden=true]') && u.getClientRects().length;
         });
       }
+      if (host.querySelector('[data-kp-book-mid^="' + id + '-"]')) return;
       if (parts.length === 1 && parts[0].matches('article,section,div')) parts = bookParts(parts[0]);
-      bookFlow(parts, 'flow', 3);
+      bookFlow(parts, id, 1);
     }
     function schedule() {
       if (pending) return;
@@ -4062,7 +4142,7 @@
       var turns = new MutationObserver(schedule);
       pages.forEach(function (p) { turns.observe(p, { attributes:true, attributeFilter:['class','hidden'] }); });
     }
-    ['km:member','km:reader-unlocked','korenart:reader-turn','kp:tickets-changed'].forEach(function (name) {
+    ['km:member','km:reader-unlocked','korenart:reader-turn','kp:tickets-changed','kp:adfree'].forEach(function (name) {
       document.addEventListener(name, schedule);
     });
     ['load','pageshow','storage'].forEach(function (name) { window.addEventListener(name, schedule); });
@@ -4094,6 +4174,10 @@
   }
 
   function initFreeBookAds() {
+    if (C.page === 'read' && bookMidAPI() && window.__CME__ && window.__CME__.panels) {
+      bookPanelMids();
+      return;
+    }
     if (bookMidAPI() && C.adsAllowed && !(window.__CME__ && window.__CME__.panels) &&
         (C.page === 'read' || (C.page === 'tool' && (/^\/read\/[^/]+\/trial\.html$/.test(path) ||
           /^\/store\/trial\/ebook-[a-z]{2}\/(?:index\.html)?$/.test(path))))) {
