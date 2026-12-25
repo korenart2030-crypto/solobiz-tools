@@ -109,6 +109,7 @@
       if ((method || 'GET') === 'POST') { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(Object.assign({ token: tk }, payload || {})); }
       return fetch(KP_NY_API + path, opt)
         .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (j) { return tk === nyToken() ? j : null; })
         .catch(function () { return null; });
     }
     /* 서버 잔고(balance_man)를 로컬 bal 에 반영 — nyApplying 로 sync 재전송을 막는다(무한 왕복 방지) */
@@ -137,11 +138,11 @@
     /* 부팅 동기화 — 서버 잔고가 진실. 이 기기에만 있던 큰 잔고는 첫 호출(wallet_created)일 때만 1회 서버로 올린다. */
     function nyServerBoot() {
       if (appMode() || !nyToken()) return;
+      var seq = ++nySeq;
       nyFetch('/nyang/status', 'GET').then(function (j) {
-        if (!j || !j.ok || typeof j.balance_man !== 'number') return;
-        var cur = Math.max(0, Math.round(num(load().bal)));
-        if (cur === j.balance_man) return;
-        if (j.wallet_created && !load().deviceExchange && cur > j.balance_man) { nyServerSync(cur - j.balance_man, { source: 'local_migrate' }); return; }
+        if (seq < nyAck || !j || !j.ok || typeof j.balance_man !== 'number') return;
+        nyAck = seq;
+        syncSellCount(j);
         nyApplyServerBalance(j);
       });
     }
@@ -299,43 +300,35 @@
     }
 
     function exchangeTicket() {
-      return !!(window.KPGameExchange && window.KPGameExchange.run());
+      return window.KPGameExchange ? window.KPGameExchange.run() : Promise.resolve(false);
     }
-    function afterExchange(before,after,account) {
-      fire({before:before,after:after,delta:after-before,silent:true,noSync:!account});
+    var sellState;
+    function syncSellCount(j) {
+      sellState = {token: nyToken(), day: todayStr(), count: Math.max(0, Math.round(num(j.sell_daily_used)))};
     }
-
+    function afterExchange(before, after, result) {
+      nyAck = ++nySeq;
+      syncSellCount(result);
+      nyApplyServerBalance(result);
+      refresh();
+    }
     function sellUsedToday() {
-      var o = load(), s = o.sell;
-      if (!s || s.d !== todayStr()) return 0;
-      return Math.max(0, Math.round(num(s.n)));
+      return sellState && sellState.token === nyToken() && sellState.day === todayStr() ? sellState.count : 0;
     }
     function sellLeftToday() { return Math.max(0, SELL_DAILY_CAP - sellUsedToday()); }
-    var _sellLock = 0;
     function exchangeToTicket() {
-      if (appMode()) return false;
-      ensure();
-      if (isVip()) return false;                      /* VIP 는 열람권 없이 무제한 — 적립 없음 */
-      if (Date.now() - _sellLock < 800) return false;
-      var o = load(), td = todayStr();
-      if (num(o.bal) < SELL_UNITS) return false;
-      var s = (o.sell && o.sell.d === td) ? o.sell : { d: td, n: 0 };
-      if ((Number(s.n) || 0) >= SELL_DAILY_CAP) return false;
-      _sellLock = Date.now();
-      var bT = tickets(), bN = Math.max(0, Math.round(num(o.bal)));
-      if (!nyToken()) { if (KP.gate && KP.gate.openEmailSignup) KP.gate.openEmailSignup(); return false; }
-      o.bal = Math.max(0, Math.round(num(o.bal) - SELL_UNITS));
-      s.n = (Number(s.n) || 0) + 1; o.sell = s;
-      save(o);
-      try { if (KP.tickets && KP.tickets.add) KP.tickets.add(1, 'nyang_sell', { silent: true }); } catch (e1) {}
-      var aN = Math.max(0, Math.round(num(o.bal))), aT = tickets();
-      if (aT !== bT + 1) { o.bal = bN; o.sell.n = Math.max(0, o.sell.n - 1); save(o); refresh(); return false; }
-      fire({ before: bN, after: aN, delta: aN - bN, silent: true });
-      try { if (window.KPReact && KPReact.show) KPReact.show('exToTicket', { D: 1, B: bT, A: aT, N: fmt(SELL_UNITS) }); } catch (eR) {}
-      try { if (KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e2) {}
-      try { if (KP.track) KP.track('nyang_sell_ticket', { units: SELL_UNITS, tickets: tickets(), bal: o.bal, lang: KP.lang }); } catch (e3) {}
-      return true;
+      if (appMode() || !window.KPGameExchange || isVip()) return Promise.resolve(false);
+      return window.KPGameExchange.sell();
     }
+    document.addEventListener('kp:tickets-changed', function () {
+      var n = tickets();
+      document.querySelectorAll('[data-nyang-exchange-tk]').forEach(function (el) {
+        el.textContent = KP.t('nyangTicketCount', { n:n });
+      });
+      document.querySelectorAll('[data-nyang-exchange],[data-allin-ticket]').forEach(function (el) {
+        el.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
+      });
+    });
 
     function refresh() {
       try {
@@ -599,10 +592,10 @@
         retBtn.setAttribute('data-ready', ok ? '1' : '0');
       }
       refreshRet();
-      var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: function () {
+      var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: async function () {
         if (exBtn.getAttribute('data-kp-busy') === '1') return;
         try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (exchangeTicket()) {
+        if (await exchangeTicket()) {
           if (!window.KPTicketPet) KP.toast(KP.t('nyangExchangeOk'));
           var n2 = tickets();
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
@@ -635,10 +628,10 @@
       /* ---------- 2026-12-24 #67473 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
       function sellBtnText() { return KP.t('nyangSell', { n: fmt(SELL_UNITS) }) + ' · ' + KP.t('nyangSellLeft', { n: sellLeftToday(), c: SELL_DAILY_CAP }); }
       var sellNoteEl = KP.h('p', { class: 'roommodal__sub', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', { n: fmt(SELL_UNITS), u: fmt(PASS_UNITS), c: SELL_DAILY_CAP }) });
-      var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: function () {
+      var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: async function () {
         if (sellBtn.getAttribute('data-kp-busy') === '1') return;
         try { sellBtn.setAttribute('data-kp-busy', '1'); sellBtn.disabled = true; setTimeout(function () { try { sellBtn.removeAttribute('data-kp-busy'); sellBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (exchangeToTicket()) {
+        if (await exchangeToTicket()) {
           var n3 = tickets();
           KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
           balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });

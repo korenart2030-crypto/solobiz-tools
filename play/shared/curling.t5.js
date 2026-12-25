@@ -78,7 +78,7 @@
       function finish() {
         over = true;
         if (me > ai) { status.textContent = KP.t('cl_win'); KP.v6.win(holder, ctx, { title: KP.t('cl_win'), subKey: 'cl_winSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) }, speak: KP.t('cl_win') }); }
-        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
+        else if (me === ai) { status.textContent = KP.t('drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') })); }
         else { status.textContent = KP.t('v6_loseTitle'); KP.v6.lose(holder, ctx, { title: KP.t('v6_loseTitle'), subKey: 'cl_loseSub', vars: { me: lastDMe.toFixed(1), ai: lastDAi.toFixed(1) } }); }
         KP.logic.curling.live = { me: me, ai: ai, over: over };
       }

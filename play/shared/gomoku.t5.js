@@ -316,7 +316,7 @@
           vc('me', 'win', '', { ms: 1500 });
         } else {
           updateStatus(winner === 2 ? KP.t('loseTitle') : '');
-          holder.appendChild(ctx.loseStage({ title: winner === 2 ? KP.t('loseTitle') : KP.t('drawTitle'), sub: KP.t('gomokuLoseSub') }));
+          holder.appendChild(winner === 2 ? ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('gomokuLoseSub') }) : ctx.draw({ title: KP.t('drawTitle') }));
           vc(winner === 2 ? 'opp' : 'me', winner === 2 ? 'lose' : 'draw', '', { ms: 1500 });
         }
       }

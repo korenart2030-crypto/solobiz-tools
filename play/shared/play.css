@@ -2329,6 +2329,7 @@ main#hub{max-width:960px}
 .hubsearch{
   grid-area:search; display:flex; align-items:center; gap:6px; background:var(--r4-panel);
   border:1px solid var(--r4-line2); border-radius:8px; padding:3px 9px; box-shadow:none; min-height:40px;
+  min-width:0; width:100%; box-sizing:border-box;
 }
 .hubsearch__ico{font-size:17px; line-height:1; filter:grayscale(1); opacity:.7}
 .hubsearch__in{flex:1 1 auto; min-width:0; border:0; outline:0; font-size:17px; font-weight:600; background:transparent; color:var(--r4-ink); font-family:inherit; padding:5px 2px}

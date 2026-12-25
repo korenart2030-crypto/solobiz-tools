@@ -475,7 +475,7 @@
         st.over = true; phase = 'over'; clearTimeout(timer); st.result = res0 || {};
         KP.clear(modalHost); paint(); KP.clear(slot);
         if (res0.draw) {
-          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          var dbox = ctx.draw({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-hn-result', 'draw');
           slot.appendChild(dbox);
           vc('me', 'draw', '', { ms: 1400, text: L('drawTitle') });

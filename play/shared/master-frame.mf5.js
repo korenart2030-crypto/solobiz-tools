@@ -834,33 +834,8 @@
   /* ---------- 로그인 상태 / 열람권 ---------- */
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function memberState() {
-    var token = '', member = null, email = '';
-    token = lsGet('korenart_member_token_v1');
-    try { var raw = lsGet('korenart_member_v1'); if (raw) member = JSON.parse(raw); } catch (e) {}
-    email = lsGet('knplay_member_email_v1');
-    var logged = !!(token || email);
-    try { if (window.KorenartMember && typeof window.KorenartMember.getState === 'function' && window.KorenartMember.getState().loggedIn) logged = true; } catch (e) {}
-    if (window.KPTicketLedger && typeof window.KPTicketLedger.total === 'function') {
-      var lc = 0; try { lc = num(window.KPTicketLedger.total()); } catch (eL) {}
-      return { logged: logged, credits: Math.max(0, Math.round(lc)) };
-    }
-    var credits = 0;
-    if (member) credits += Math.max(0, num(member.free_credits));
-    try {
-      var pb = JSON.parse(lsGet('korenart_pickle_bonus_v1') || 'null');
-      if (pb) {
-        var rem = (typeof pb === 'number') ? pb : num(pb.remaining);
-        if (pb.at && (Date.now() - num(pb.at)) > 30 * 24 * 3600 * 1000) rem = 0;
-        credits += Math.max(0, rem);
-      }
-    } catch (e) {}
-    try {
-      var wc = JSON.parse(lsGet('korenart_welcome_credit_v1') || 'null');
-      if (wc && !wc.used && !(wc.at && (Date.now() - num(wc.at)) > 90 * 24 * 3600 * 1000)) credits += Math.max(0, num(wc.n));
-    } catch (e) {}
-    try { if (window.KP && window.KP.tickets && typeof window.KP.tickets.total === 'function') credits = Math.max(credits, num(window.KP.tickets.total())); } catch (e) {}
-    try { var tk = JSON.parse(lsGet('knplay_tickets_v1') || 'null'); if (tk && tk.count) credits = Math.max(credits, num(tk.count)); } catch (e) {}
-    return { logged: logged, credits: credits };
+    var logged = !!lsGet('korenart_member_token_v1');
+    return { logged: logged, credits: logged && window.KPTicketLedger ? window.KPTicketLedger.total() : 0 };
   }
   function fmtTickets(n) { return String(T.tickets).replace('{N}', String(n)); }
 
@@ -1250,6 +1225,11 @@
     } catch (e) {}
     try { localStorage.removeItem('korenart_member_token_v1'); localStorage.removeItem('korenart_member_v1'); localStorage.removeItem('knplay_member_email_v1'); localStorage.removeItem('knplay_token_v1'); } catch (e) {}
     try { try { document.cookie = 'korenart_member_token_v1=; Path=/; Max-Age=0; SameSite=Lax'; } catch (e0) {} } catch (e) {}
+    try {
+      if (window.KorenartMember && window.KorenartMember.clearSession) window.KorenartMember.clearSession();
+      else document.dispatchEvent(new CustomEvent('km:member'));
+    } catch (e) {}
+    refresh();
     try { location.reload(); } catch (e) {}
   }
   function refresh() { try { renderUtil(); } catch (e) {} }
@@ -1403,8 +1383,9 @@
       try { injectMission(); } catch (e) {}
 
       /* 로그인 상태·열람권 갱신 */
-      document.addEventListener('km:member', function () { refresh(); });
-      window.addEventListener('storage', function (ev) { if (ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1' || ev.key === 'korenart_pickle_bonus_v1' || ev.key === 'knplay_tickets_v1' || ev.key === 'ktl_share_day_v1') refresh(); });
+      document.addEventListener('km:member', refresh);
+      document.addEventListener('kp:tickets-changed', refresh);
+      window.addEventListener('storage', function (ev) { if (!ev.key || ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1') refresh(); });
       window.addEventListener('pageshow', function () { try { syncActiveTabs(); } catch (e) {} refresh(); });
       window.addEventListener('popstate', function () { try { syncActiveTabs(); } catch (e) {} });
       setInterval(refresh, 2500);
@@ -1413,7 +1394,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261225w6', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20261225w7', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */

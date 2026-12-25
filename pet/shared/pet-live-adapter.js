@@ -1,40 +1,9 @@
-/* pet-live-adapter.js — Wave 9 내 반려친구 ↔ korenart.kr 실서비스 어댑터 (2026-12-24)
- * ---------------------------------------------------------------------------
- * pet-core.js 의 stub 두 곳을 실제 사이트 전역 객체·localStorage 에 연결한다.
- *   · window.KorenartTickets.add(n)          ← 5회 완충 무료 열람권 1장 (pet-core grantTicketToState)
- *   · window.KorenartGameWallet.add(nyang)   ← 밥 +50만 냥 / 완충 +200만 냥 (pet-core awardGameMoneyToState)
- * 사이트에는 같은 이름의 전역 객체가 없다(실측: grep KorenartTickets/KorenartGameWallet = 0건) →
- * 이 파일이 브리지 객체를 '정의'하고, 아래의 실제 저장소에 반영한다.
- *
- * 실측한 실제 구조 (sites/store-repo, 2026-12-24):
- *   [열람권]
- *     · play/shared/core.js  KP.tickets : KEY 'knplay_tickets_v1' {count, granted, cleared, daily{d,n}}
- *                                          + 공용함 'korenart_pickle_bonus_v1' {remaining, at} (30일 만료)
- *                                          KP.tickets.add(n, tag)
- *     · store/play ticket-loop.js  KTlLoop.add(n, source) — 같은 두 키에 기록(total/badge/parade)
- *     · VIP(무광고 구독)는 적립하지 않는다 (isVip() → true).
- *   [게임머니(냥)]
- *     · play/shared/nyang.js  KP.nyang.add(units) — KEY 'knplay_nyang_v2' {bal, init, at, v:2, ...}
- *     · 내부 단위 1 = 1만 냥(10,000).  밥 50만 냥 = 50 units, 완충 200만 냥 = 200 units.
- *   [회원 / 구독]
- *     · 'korenart_member_v1' (JSON: email, free_credits, ad_free, ad_free_until, interests …)
- *     · 'korenart_member_token_v1' · 'knplay_member_email_v1'
- *     · VIP 판정식은 ticket-loop.js isVip() 와 동일하게 맞춘다.
- *
- * 안전 원칙:
- *   · 기존 지갑/열람권을 절대 깨뜨리지 않는다 — 실제 API가 있으면 그 API로만 쓴다.
- *   · 게임머니 지갑 키가 아직 없는 첫 방문자는 pending 키('korenart_pet_gm_pending_v1', 냥 단위)에
- *     모아 두었다가, 지갑(KP.nyang 또는 knplay_nyang_v2)이 생기는 순간 자동 합산(flush)한다.
- *   · 모든 동작은 try/catch. 로드 실패해도 페이지 동작에 영향 0.
- *   · 중복 로드 시 1회만 초기화(window.KorenartPetAdapter.version 확인).
- */
+/* Pet wallet bridge. Pass totals come from the authenticated account. */
 (function (global) {
   'use strict';
   if (global.KorenartPetAdapter && global.KorenartPetAdapter.version) return;
 
   var VERSION = 'wave9-1';
-  var K_TK = 'knplay_tickets_v1';
-  var K_SHARED = 'korenart_pickle_bonus_v1';
   var K_NYANG = 'knplay_nyang_v2';
   var K_MEMBER = 'korenart_member_v1';
   var K_TOKEN = 'korenart_member_token_v1';
@@ -92,67 +61,10 @@
     return false;
   }
 
-  /* ---------------- 열람권 ---------------- */
-  function sharedInfo() {
-    var o = jget(K_SHARED);
-    if (o === null) return { remaining: 0, raw: null, valid: false };
-    if (typeof o === 'number') return { remaining: Math.max(0, o), raw: o, valid: true };
-    var cur = num(o && o.remaining);
-    var valid = !(o && o.at && (Date.now() - num(o.at)) > 30 * 24 * 60 * 60 * 1000);
-    if (!valid) cur = 0;
-    return { remaining: Math.max(0, cur), raw: o, valid: valid };
-  }
-  function tkLoad() {
-    var o = jget(K_TK);
-    if (!o || typeof o !== 'object') o = { count: 0, granted: {}, cleared: {} };
-    if (!o.granted) o.granted = {};
-    if (!o.cleared) o.cleared = {};
-    if (typeof o.count !== 'number' || !isFinite(o.count) || o.count < 0) o.count = 0;
-    if (!o.daily || typeof o.daily !== 'object') o.daily = { d: todayKey(), n: 0 };
-    if (o.daily.d !== todayKey()) o.daily = { d: todayKey(), n: 0 };
-    return o;
-  }
   function ticketTotal() {
-    try { if (global.KTlLoop && typeof global.KTlLoop.total === 'function') return Math.max(0, Math.round(num(global.KTlLoop.total()))); } catch (e) {}
-    try { if (global.KP && global.KP.tickets && typeof global.KP.tickets.total === 'function') return Math.max(0, Math.round(num(global.KP.tickets.total()))); } catch (e1) {}
-    var tk = tkLoad();
-    return Math.max(0, Math.round(Math.max(num(tk.count), sharedInfo().remaining)));
+    return global.KPTicketLedger ? global.KPTicketLedger.total() : 0;
   }
-  /* 실제 API 가 없을 때(pet 방 페이지 등)만: KP.tickets.add 와 같은 두 키에 직접 반영 */
-  function directTicketAdd(n, tag) {
-    try { if (global.KPTicketLedger && global.KPTicketLedger.add) { var rL = global.KPTicketLedger.add(n, { kind: 'gain', source: tag || TAG_TICKET }); if (rL && rL.ok) return ticketTotal(); } } catch (eL) {}
-    var tk = tkLoad();
-    var si = sharedInfo();
-    /* 단일 원장과 같은 규칙: 두 미러가 다르면 remaining 이 진실(구버그로 count 가 크면 count 를 낮춘다) */
-    var base = (si.raw !== null && si.valid) ? si.remaining : (jget(K_TK) ? num(tk.count) : 0);
-    var next = base + n;
-    tk.count = next;
-    jset(K_TK, tk);
-    if ((si.raw !== null && si.valid) || next > 0) {
-      var o = (si.raw && typeof si.raw === 'object') ? si.raw : {};
-      o.remaining = next; o.at = Date.now(); if (!o.granted) o.granted = true;
-      jset(K_SHARED, o);
-    }
-    return ticketTotal();
-  }
-  function addTicket(n, tag) {
-    n = Math.round(num(n) || 0);
-    if (n <= 0) return ticketTotal();
-    try { if (isVip()) return ticketTotal(); } catch (e0) {}   /* VIP = 무제한(적립 없음) — 실 API 와 동일 */
-    try {
-      if (global.KTlLoop && typeof global.KTlLoop.add === 'function') {
-        global.KTlLoop.add(n, tag || TAG_TICKET);
-        return ticketTotal();
-      }
-    } catch (e1) {}
-    try {
-      if (global.KP && global.KP.tickets && typeof global.KP.tickets.add === 'function') {
-        global.KP.tickets.add(n, tag || TAG_TICKET);
-        return ticketTotal();
-      }
-    } catch (e2) {}
-    return directTicketAdd(n, tag);
-  }
+  function addTicket() { return ticketTotal(); }
 
   /* ---------------- 게임머니(냥) ---------------- */
   function pendingNyang() { return Math.max(0, Math.round(num(ls(K_GM_PENDING)))); }
@@ -262,7 +174,7 @@
   /* ---------------- 부팅/동기화 이벤트 ---------------- */
   function tick() { try { flushPending(); } catch (e) {} try { syncPetState(); } catch (e1) {} }
   try { tick(); } catch (e0) {}
-  try { global.addEventListener('storage', function (ev) { if (ev && (ev.key === K_MEMBER || ev.key === K_TOKEN || ev.key === K_NYANG || ev.key === K_TK || ev.key === K_SHARED || ev.key === K_EMAIL || ev.key === K_GM_PENDING)) tick(); }); } catch (e1) {}
+  try { global.addEventListener('storage', function (ev) { if (ev && (ev.key === K_MEMBER || ev.key === K_TOKEN || ev.key === K_NYANG || ev.key === K_EMAIL || ev.key === K_GM_PENDING)) tick(); }); } catch (e1) {}
   try { global.addEventListener('korenpet:state', function () { try { flushPending(); } catch (e) {} }); } catch (e2) {}
   try { document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); }); } catch (e3) {}
   try { global.addEventListener('pageshow', tick); } catch (e4) {}
@@ -282,7 +194,7 @@
     memberEmail: memberEmail,
     isFortuneUser: isFortuneUser,
     syncPetState: syncPetState,
-    keys: { tickets: K_TK, shared: K_SHARED, nyang: K_NYANG, member: K_MEMBER, token: K_TOKEN, email: K_EMAIL, gmPending: K_GM_PENDING },
+    keys: { nyang: K_NYANG, member: K_MEMBER, token: K_TOKEN, email: K_EMAIL, gmPending: K_GM_PENDING },
     unitNyang: UNIT_NYANG
   };
 })(window);

@@ -563,76 +563,19 @@
     } catch (e) {}
   }
 
-  /* ══════════ WAVE15.5 (#75631 · #75641) — #mpf 없는 서브 페이지의 열람권 잔액 ══════════
-     vault·read·pet·community·shop·tool 등 #mpf 헤더가 없는 980개 페이지에서 캡슐 [N장] 이
-     DOM(#mpf .mpf-ubtn--ticket)만 읽다 실패해 하드코딩 0 을 찍던 버그를 영구히 막는다.
-     우선순위: 단일 원장 KPTicketLedger.total() → KTlLoop.total() → localStorage 회원 캐시 + 보너스
-              + 로그인 토큰이 있으면 /api/member action=me 실잔액을 1회 받아 반영(최댓값). */
-  var TK_K = { tk: 'knplay_tickets_v1', pb: 'korenart_pickle_bonus_v1', wc: 'korenart_welcome_credit_v1', m: 'korenart_member_v1', token: 'korenart_member_token_v1' };
-  var tkApi = { n: null, vip: false, busy: false, tried: false };
-  function tkJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-  function tkNum(v) { var n = Number(v); return isFinite(n) ? n : 0; }
-  function tkLocalTotal() {
-    var pb = tkJson(TK_K.pb), t = tkJson(TK_K.tk), m = tkJson(TK_K.m), w = tkJson(TK_K.wc);
-    var base = 0;
-    var pbOk = false, pbRem = 0;
-    if (pb != null) {
-      if (typeof pb === 'number') { pbOk = true; pbRem = tkNum(pb); }
-      else if (typeof pb === 'object') {
-        var exp = !!(pb.at && (Date.now() - tkNum(pb.at)) > 30 * 24 * 3600 * 1000);
-        if (!exp) { pbOk = true; pbRem = tkNum(pb.remaining); }
-      }
-    }
-    if (pbOk) base = pbRem;
-    else if (t && typeof t === 'object') base = tkNum(t.count);
-    var welcome = 0;
-    if (w && typeof w === 'object' && !w.used && !(w.at && (Date.now() - tkNum(w.at)) > 90 * 24 * 3600 * 1000)) welcome = tkNum(w.n);
-    var mfree = (m && typeof m === 'object') ? tkNum(m.free_credits) : 0;
-    return Math.max(0, Math.round(base + welcome + mfree));
-  }
-  function tkIsVip() {
-    var vip = false;
-    try {
-      var st = (global.KorenartMember && global.KorenartMember.getState) ? global.KorenartMember.getState() : null;
-      var m = st && st.member;
-      if (m) vip = !!(m.ad_free === true || (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()));
-    } catch (e0) {}
-    if (!vip) {
-      var c = tkJson(TK_K.m);
-      if (c) vip = !!(c.ad_free === true || (c.ad_free !== false && c.ad_free_until && Date.parse(c.ad_free_until) > Date.now()));
-    }
-    if (!vip) { try { if (global.KTlLoop && typeof global.KTlLoop.isVip === 'function') vip = !!global.KTlLoop.isVip(); } catch (e1) {} }
-    return vip;
-  }
-  function tkFetchMember() {
-    try {
-      var tok = ''; try { tok = localStorage.getItem(TK_K.token) || ''; } catch (e0) {}
-      if (!tok) { tkApi.tried = true; return; }
-      var base = String(global.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
-      tkApi.busy = true; tkApi.tried = true;
-      fetch(base, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'me', token: tok }) })
-        .then(function (r) { return r.json().catch(function () { return null; }); })
-        .then(function (j) {
-          tkApi.busy = false;
-          var m = (j && j.ok === true && j.data && j.data.member) ? j.data.member : null;
-          if (!m) return;
-          tkApi.n = Math.max(0, Math.round(tkNum(m.free_credits)));
-          tkApi.vip = !!(m.ad_free === true || (m.ad_free !== false && m.ad_free_until && Date.parse(m.ad_free_until) > Date.now()));
-          try { localStorage.setItem(TK_K.m, JSON.stringify(m)); } catch (e1) {}
-          try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e2) {}
-        }).catch(function () { tkApi.busy = false; });
-    } catch (e) { tkApi.busy = false; }
-  }
   function tkBalance() {
-    var vip = tkIsVip(), n = null;
-    try { if (global.KPTicketLedger && typeof global.KPTicketLedger.total === 'function') n = Math.max(0, Math.round(tkNum(global.KPTicketLedger.total()))); } catch (e1) {}
-    if (n == null) { try { if (global.KTlLoop && typeof global.KTlLoop.total === 'function') n = Math.max(0, Math.round(tkNum(global.KTlLoop.total()))); } catch (e2) {} }
-    if (n == null) { try { if (global.KPTicketLedger && typeof global.KPTicketLedger.localTotal === 'function') n = Math.max(0, Math.round(tkNum(global.KPTicketLedger.localTotal()))); } catch (e3) {} }
-    if (n == null) n = tkLocalTotal();
-    if (tkApi.n != null) { n = Math.max(n, tkApi.n); if (tkApi.vip) vip = true; }
-    else if (!tkApi.busy && !tkApi.tried) tkFetchMember();
-    return { n: n, vip: vip };
+    var ledger = global.KPTicketLedger;
+    return {n: ledger ? ledger.total() : 0, vip: !!(ledger && ledger.authenticated() && global.KTlLoop && global.KTlLoop.isVip && global.KTlLoop.isVip())};
   }
+  function ensureLedger() {
+    if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/play/shared/ticket-loop.js?v=20261225w7';
+    s.onload = syncTicket;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLedger);
+  else setTimeout(ensureLedger, 0);
   function tkLabel(n, vip) {
     if (vip) return ({ ko: 'VIP 무제한', ja: 'VIP 無制限', zh: 'VIP 無限', de: 'VIP Unbegrenzt', fr: 'VIP Illimité', es: 'VIP Ilimitado' }[LANG] || 'VIP Unlimited');
     var unit = { ko: '장', ja: '枚', zh: '張', en: n === 1 ? ' pass' : ' passes',
@@ -643,14 +586,7 @@
   function syncTicket() {
     try {
       if (!elTicket) return;
-      var hb = document.querySelector('#mpf .mpf-ubtn--ticket, #mpf [data-mpf="tickets"]');
-      var info;
-      if (hb) {
-        var value = hb.getAttribute('data-ticket-n') || (hb.textContent.match(/[0-9]+/) || ['0'])[0];
-        var ledger = global.KPTicketLedger;
-        var n = ledger && typeof ledger.total === 'function' ? ledger.total() : value;
-        info = { n: Math.max(0, Math.round(tkNum(n))), vip: hb.classList.contains('is-vip') };
-      } else info = tkBalance();
+      var info = tkBalance();
       var label = tkLabel(info.n, info.vip);
       elTicket.classList.toggle("kphf-word", /^(en|de|fr|es)$/.test(LANG));
       if (elTicket.textContent !== label) elTicket.textContent = label;

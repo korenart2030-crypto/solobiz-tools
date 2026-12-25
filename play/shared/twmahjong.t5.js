@@ -524,7 +524,7 @@
         KP.clear(slot);
         var win = res.kind === 'win' && res.settle.winner === 0;
         if (res.kind === 'draw') {
-          var dbox = ctx.loseStage({ title: L('drawTitle'), sub: L('drawSub') });
+          var dbox = ctx.draw({ title: L('drawTitle'), sub: L('drawSub') });
           dbox.setAttribute('data-tmj-result', 'draw');
           slot.appendChild(dbox);
           vc('me', 'draw', '', { ms: 1400, text: L('drawTitle') });

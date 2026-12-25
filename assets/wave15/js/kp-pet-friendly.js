@@ -204,15 +204,7 @@
     es: { signup: 'el pase de bienvenida por registrarte', invite: 'la recompensa por invitar/compartir', read: 'la recompensa de lectura', pet: 'el bono de tu compañero', shop: 'la recompensa por visitar la tienda', mission: 'la recompensa de misión', install: 'la recompensa por añadir a la pantalla de inicio', game: 'la recompensa de nivel del juego', sync: 'sincronizado con tu saldo de miembro' }
   };
   function ledgerTotal() {
-    try { if (g.KPTicketLedger && typeof g.KPTicketLedger.total === 'function') { var n = Number(g.KPTicketLedger.total()); if (isFinite(n)) return Math.max(0, Math.round(n)); } } catch (e0) {}
-    try { if (g.KTlLoop && typeof g.KTlLoop.total === 'function') { var m = Number(g.KTlLoop.total()); if (isFinite(m)) return Math.max(0, Math.round(m)); } } catch (e1) {}
-    var tk = getJSON('knplay_tickets_v1', null), pb = getJSON('korenart_pickle_bonus_v1', null), w = getJSON('korenart_welcome_credit_v1', null), mb = getJSON('korenart_member_v1', null);
-    var base = 0, pbOk = false;
-    if (pb && typeof pb === 'object') { var exp = !!(pb.at && (Date.now() - Number(pb.at)) > 30 * 24 * 3600 * 1000); if (!exp) { pbOk = true; base = Number(pb.remaining) || 0; } }
-    if (!pbOk && tk && typeof tk === 'object') base = Number(tk.count) || 0;
-    var welcome = (w && typeof w === 'object' && !w.used) ? (Number(w.n) || 0) : 0;
-    var mfree = (mb && typeof mb === 'object') ? (Number(mb.free_credits) || 0) : 0;
-    return Math.max(0, Math.round(base + welcome + mfree));
+    return g.KPTicketLedger ? g.KPTicketLedger.total() : 0;
   }
   function reasonKey(src) {
     src = String(src || '').toLowerCase();
