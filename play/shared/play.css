@@ -4350,3 +4350,7 @@ html body main#hub #hub-games-grid.hubgroups > [data-play-break] {
 }
 html body main#hub #hub-games-grid.hubgroups > [data-play-break] .kpi-house {border-radius:14px!important}
 html body main#hub #hub-games-grid.hubgroups > [data-play-break] .kpi-link {min-height:44px;box-sizing:border-box}
+
+/* Keep active cells inside the board during the pop and bomb animations. */
+#gameview #gv-body [data-wk-board]{box-sizing:border-box;padding:6px;grid-auto-rows:minmax(0,1fr)}
+#gameview #gv-body [data-wk-board]>[data-wk-cell]{min-width:0;min-height:0;height:100%;box-sizing:border-box;overflow:hidden}
