@@ -1555,7 +1555,7 @@
   }
 
   function couponBooks(lang, curSlug) {
-    var lists = [(D.books.redeem && D.books.redeem[lang]) || [], (D.books.redeem && D.books.redeem.ko) || []];
+    var lists = [(D.books.redeem && D.books.redeem[lang]) || []];
     var seen = {}, out = [];
     if (curSlug) {
       var t0 = bookTitleOf(curSlug, lang) || bookTitleOf(curSlug, "ko") || curSlug;
@@ -1575,23 +1575,88 @@
       return '<option value="' + esc(b.s) + '">' + esc(b.t) + "</option>";
     }).join("");
   }
+  function setupCouponShelf(sel, lang, initial) {
+    if (!sel || !sel.options.length || !window.HTMLDialogElement || !window.fetch) return;
+    var words = {
+      ko:['표지 보고 책 선택하기','제목으로 검색','상세 보기','이 책 선택','목록으로','닫기','검색 결과가 없습니다.','선택한 책 변경','책 소개','상품 상세 페이지'],
+      en:['Choose a book by cover','Search by title','Details','Select this book','Back to list','Close','No matching books.','Change book','About this book','Product page'],
+      ja:['表紙から本を選ぶ','タイトルで検索','詳細を見る','この本を選ぶ','一覧に戻る','閉じる','該当する本がありません。','本を変更','本の紹介','商品詳細ページ'],
+      zh:['看封面選書','搜尋書名','查看詳情','選擇這本書','返回書單','關閉','找不到符合的書籍。','重新選書','書籍介紹','商品詳情頁'],
+      de:['Buch auswählen','Titel suchen','Details','Dieses Buch wählen','Zur Liste','Schließen','Keine Treffer.','Buch ändern','Über das Buch','Produktseite'],
+      fr:['Choisir un livre','Rechercher un titre','Détails','Choisir ce livre','Retour à la liste','Fermer','Aucun résultat.','Changer de livre','Présentation','Fiche du livre'],
+      es:['Elegir un libro','Buscar por título','Detalles','Elegir este libro','Volver a la lista','Cerrar','Sin resultados.','Cambiar libro','Sobre el libro','Ficha del libro']
+    }[lang];
+    if (!words) return;
+    var books=Array.from(sel.options,function(o){return {id:o.value,title:o.text};});
+    var button=document.createElement('button'), data={}, loaded=false;
+    button.type='button';button.className='km-btn km-btn--ghost km-btn--block';button.id=sel.id+'-open';
+    button.style.cssText='height:auto;white-space:normal;overflow-wrap:anywhere;gap:12px;padding:12px;text-align:left';
+    button.setAttribute('aria-haspopup','dialog');
+    sel.after(button);sel.style.setProperty('display','none','important');
+    var label=document.querySelector('label[for="'+sel.id+'"]');
+    if(label) label.htmlFor=button.id;
+    sel.value=initial||'';
+    function cover(id) {
+      var src=(data[id]||[])[0];
+      return src ? '<img loading="lazy" width="60" height="88" style="object-fit:contain;flex:none" alt="" src="'+esc(src)+'">' : '';
+    }
+    function showChoice(){
+      button.innerHTML=sel.value ? cover(sel.value)+'<span>'+esc(sel.selectedOptions[0].text)+'<br><strong>'+words[7]+'</strong></span>' : words[0];
+    }
+    showChoice();
+    button.onclick=function(){
+      var dlg=document.createElement('dialog'), before=document.body.style.overflow;
+      dlg.className='kbooks';dlg.setAttribute('aria-label',words[0]);
+      dlg.innerHTML='<style>'+
+      '.kbooks{width:min(920px,96vw);height:min(840px,92dvh);max-width:96vw;max-height:94vh;border:0;padding:0;background:white;color:#15274a;border-radius:18px;box-shadow:0 18px 70px #00174340;overflow:hidden;font:16px/1.55 system-ui,sans-serif}'+
+      '.kbooks[open]{display:flex;flex-direction:column}.kbooks::backdrop{background:#08183199}.kbooks *{box-sizing:border-box}.kbooks [hidden]{display:none!important}'+
+      '.kbooks .kb-head,.kbooks .kb-actions{display:flex;align-items:center;gap:8px;justify-content:space-between}.kbooks .kb-head{padding:12px 16px;font-size:18px}.kbooks input,.kbooks button{font:inherit;color:#123783;background:#fff;border:1px solid #bdcce3;min-height:44px;padding:7px 13px;border-radius:11px;cursor:pointer}.kbooks input{margin:0 16px 10px;width:calc(100% - 32px);cursor:text}.kbooks .kb-choose{background:#103989;color:white;border-color:#103989;font-weight:700}'+
+      '.kbooks .kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,252px),1fr));gap:14px;padding:14px;align-content:start;background:#f3f6fb}.kbooks .kb-grid,.kbooks .kb-info{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}.kbooks article{border:1px solid #dae3f2;border-radius:14px;display:flex;flex-direction:column;gap:10px;padding:14px;background:white;overflow-wrap:anywhere}.kbooks .kb-grid img{width:100%;height:175px}.kbooks .kb-grid p,.kbooks .kb-grid strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0}.kbooks .kb-grid p{color:#495976;font-size:15px}.kbooks .kb-actions{margin-top:auto;flex-wrap:wrap}.kbooks .kb-actions button{flex:auto}.kbooks .kb-info img{width:100%;height:205px}.kbooks .kb-info iframe{width:100%;height:52vh;border:1px solid #dae3f2}.kbooks .kb-info .kb-actions{position:sticky;bottom:0;background:white;padding:8px 0}'+
+      '</style><div class="kb-head"><b>'+words[0]+'</b><button type="button">'+words[5]+'</button></div><input type="search" autofocus aria-label="'+words[1]+'" placeholder="'+words[1]+'"><div class="kb-grid"></div><div class="kb-info" hidden></div>';
+      document.body.appendChild(dlg);
+      var grid=dlg.querySelector('.kb-grid'),info=dlg.querySelector('.kb-info'),search=dlg.querySelector('input'),last;
+      function close(){dlg.close();}
+      function escapeKey(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(info.hidden) close();else back();}}
+      function back(){info.hidden=true;info.innerHTML='';grid.hidden=search.hidden=false;last.focus({preventScroll:true});}
+      dlg.onclose=function(){window.removeEventListener('keydown',escapeKey,true);document.body.style.overflow=before;dlg.remove();button.focus({preventScroll:true});};
+      dlg.querySelector('.kb-head button').onclick=close;
+      dlg.addEventListener('error',function(e){if(e.target.tagName==='IMG')e.target.hidden=true;},true);
+      function card(b,detail){
+        var d=data[b.id]||[],el=document.createElement('article');
+        el.innerHTML=cover(b.id)+'<strong>'+esc(b.title)+'</strong><p>'+esc(d[1]||'')+'</p>'+
+          (detail && d[2] && d[2].length?'<ul>'+d[2].map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>':'')+
+          (detail && d[3]?'<details><summary style="cursor:pointer;padding:12px;color:#103989">'+words[9]+'</summary></details>':'')+
+          '<div class="kb-actions"><button type="button">'+words[detail?4:2]+'</button><button class="kb-choose" type="button">'+words[3]+'</button></div>';
+        var more=el.querySelector('details');
+        if(more)more.ontoggle=function(){
+          if(!more.open||more.querySelector('iframe'))return;
+          var frame=document.createElement('iframe');frame.title=words[9];frame.setAttribute('sandbox','allow-same-origin');frame.src=d[3];more.appendChild(frame);
+        };
+        el.querySelector('button').onclick=detail?back:function(){
+          last=this;grid.hidden=search.hidden=true;info.hidden=false;info.replaceChildren(card(b,true));info.scrollTop=0;info.querySelector('button').focus({preventScroll:true});
+        };
+        el.querySelector('.kb-choose').onclick=function(){
+          if(!sel.isConnected)return close();
+          sel.value=b.id;sel.dispatchEvent(new Event('change',{bubbles:true}));showChoice();close();
+        };
+        return el;
+      }
+      function draw(){
+        if(!dlg.open)return;
+        var q=search.value.trim().toLowerCase(),list=books.filter(function(b){return (b.title+' '+b.id).toLowerCase().includes(q);});
+        grid.replaceChildren.apply(grid,list.map(function(b){return card(b,false);}));
+        if(!list.length)grid.textContent=words[6];grid.scrollTop=0;
+      }
+      search.oninput=draw;window.addEventListener('keydown',escapeKey,true);document.body.style.overflow='hidden';dlg.showModal();
+      if(loaded)draw();else{
+        grid.textContent='…';
+        fetch('/store/assets/data/coupon-'+lang+'.json',{credentials:'omit',signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(6000):undefined})
+          .then(function(r){return r.json();}).then(function(rows){data=rows;loaded=true;}).catch(function(){}).then(draw);
+      }
+    };
+  }
   function bindCouponModal() {
-    var search = document.getElementById("km-coupon-search");
-    var sel = document.getElementById("km-coupon-book");
-    if (!search || !sel) return;
-    search.addEventListener("input", function () {
-      var q = String(search.value || "").trim().toLowerCase();
-      var list = state.couponBooks || [];
-      var curVal = sel.value;
-      var filtered = !q ? list : list.filter(function (b) {
-        return String(b.t || "").toLowerCase().indexOf(q) !== -1 || String(b.s || "").toLowerCase().indexOf(q) !== -1;
-      });
-      sel.innerHTML = couponOptionsHtml(filtered);
-      var still = filtered.some(function (b) { return b.s === curVal; });
-      if (still) sel.value = curVal;
-      var errBox = document.getElementById("km-coupon-err");
-      if (errBox && filtered.length) errBox.textContent = "";
-    });
+    setupCouponShelf(document.getElementById('km-coupon-book'),modalLang(),state.modalCtx.slug);
   }
   function viewCoupon(ctx, lang) {
     var ui = UI(lang);
@@ -1605,8 +1670,7 @@
     var list = couponBooks(lang, cur);
     state.couponBooks = list;
     var opts = couponOptionsHtml(list);
-    var searchHtml = cur ? "" :
-      '<input id="km-coupon-search" class="km-input km-coupon-search" type="search" autocomplete="off" placeholder="' + esc(x("coupon_search_ph", lang)) + '" aria-label="' + esc(x("coupon_search_ph", lang)) + '">';
+    var searchHtml = "";
     return '<h2 class="km-title" id="km-title">' + esc(x("coupon_title", lang)) + "</h2>" +
       '<p class="km-sub">' + esc(x("coupon_modal_sub", lang)) + " " + esc(balanceInfo[lang]) + "</p>" +
       '<label class="km-label" for="km-coupon-code">' + esc(x("coupon_label", lang)) + "</label>" +
@@ -3066,7 +3130,7 @@
   }
 
   function bookSelectHtml(blang, lang, id) {
-    var list = (D.books.redeem[blang] || D.books.redeem[lang] || []).slice();
+    var list = (D.books.redeem[lang] || []).slice();
     list.sort(function (a, b) { return String(a.t).localeCompare(String(b.t)); });
     var opts = list.map(function (b) { return '<option value="' + esc(b.s) + '">' + esc(b.t) + "</option>"; }).join("");
     return '<select id="' + id + '" class="km-select">' + opts + "</select>";
@@ -3265,7 +3329,7 @@
     h += '<section class="km-mcard"><h2>' + esc(x("newsletter_title", lang)) + "</h2>" +
       '<label class="km-check"><input type="checkbox" id="km-mp-news"' + (m.consent_newsletter ? " checked" : "") + "><span>" + esc((T(lang).consent_newsletter || {}).label || "") + "</span></label></section>";
 
-    h += '<details class="km-legacy" id="km-legacy-coupon"><summary>' + esc(cx("legacy_coupon_summary", lang)) + "</summary>" +
+    if ((D.books.redeem[lang]||[]).length) h += '<details class="km-legacy" id="km-legacy-coupon"><summary>' + esc(cx("legacy_coupon_summary", lang)) + "</summary>" +
       '<label class="km-label" for="km-mp-code">' + esc(x("coupon_label", lang)) + "</label>" +
       '<input id="km-mp-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(lsGet(K.coupon) || "") + '">' +
       '<label class="km-label" for="km-mp-book">' + esc(x("coupon_pick", lang)) + "</label>" +
@@ -3276,6 +3340,7 @@
 
     h += '<section class="km-mcard"><div class="km-links"><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + '</button><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + "</button></div></section>";
     root.innerHTML = h;
+    setupCouponShelf(document.getElementById("km-mp-book"),lang);
     var nw = document.getElementById("km-mp-news");
     if (nw) nw.addEventListener("change", onNewsletterToggle);
   }
