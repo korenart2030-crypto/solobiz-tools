@@ -685,8 +685,8 @@
     if (CHECKOUT_CACHE) return Promise.resolve(CHECKOUT_CACHE);
     if (CHECKOUT_PROMISE) return CHECKOUT_PROMISE;
     try {
-      /* 2026-12-22 — 단권 결제 단일 창구: ko=그로블 · 해외 6개국=Polar (single-products.json 만 사용 · 리틀리/BOOTH/Payhip 제거) */
-      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261223u1', { credentials: 'same-origin' })
+      /* Use only the checkout destinations registered in single-products.json. */
+      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261226d2', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j) CHECKOUT_CACHE = j; return j; })
         .catch(function () { return null; });
