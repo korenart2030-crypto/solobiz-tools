@@ -718,7 +718,7 @@
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
     "  font-size:12.5px;line-height:1.4;box-sizing:border-box}",
     ".mz-share *{box-sizing:border-box}",
-    ".mz-share__btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;",
+    ".mz-share__btn{scroll-margin-block:110px;touch-action:manipulation;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;",
     "  border:1px solid rgba(128,120,105,.42);border-radius:999px;background:rgba(128,120,105,.08);color:inherit;",
     "  font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.35;text-decoration:none;",
     "  cursor:pointer;white-space:nowrap;max-width:100%;transition:background .12s,color .12s,border-color .12s}",
