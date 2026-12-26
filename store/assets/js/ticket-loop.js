@@ -903,7 +903,7 @@
       def: '무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓. (무광고는 단권 구매·구독 전용)',
       exchange: '🎫 1장 → 게임머니 교환', exchangeNote: '열람권 1장 = 게임머니 1,000 ({U})', exchangeOk: '🎫 열람권 1장 → 게임머니 +{U} 충전 완료!', exchangeNone: '교환할 열람권이 없어요. 아래 무료 받기로 1장 받으세요.',
       earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: "친구 초대", step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
-      missionT:"피클",missionS:"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.",missionB:"미션 시작",shareT:"친구 초대",shareS:"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.",shareB:"친구 초대",shareCopied:"초대 링크를 복사했어요",
+      missionT:"피클",missionS:"무료 회원가입을 하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요. 계정당 한 번 받을 수 있어요.",missionB:"미션 시작",shareT:"친구 초대",shareS:"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",shareB:"친구 초대",shareCopied:"초대 링크를 복사했어요",
 
 
       subT: '👑 무광고 구독 — 광고 0 · 잠금 없이 전부', subS: '광고를 100% 없애고 모든 책·웹툰을 열람권 없이 끝까지 봅니다.', subB: '✨ 무광고 구독 보기',
@@ -917,7 +917,7 @@
       def: 'A free book pass keeps the ads and opens the book or webtoon all the way past the 20%·30% preview lock. (Ad-free is only for single purchases and subscriptions.)',
       exchange: '🎫 1 pass → exchange for game money', exchangeNote: '1 pass = 1,000 game money ({U})', exchangeOk: '🎫 1 pass → +{U} game money added!', exchangeNone: 'No pass to exchange. Get 1 free below.',
       earnTitle: 'Get more free', step1: '① Free missions — just once', step2: "Invite friends", step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
-      missionT:"Pickle AI",missionS:"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)",missionB:"Start mission",shareT:"Invite friends",shareS:"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.",shareB:"Invite friends",shareCopied:"Invite link copied",
+      missionT:"Pickle AI",missionS:"Sign up for free to get 5 book passes and unlock all game levels for 7 days. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)",missionB:"Start mission",shareT:"Invite friends",shareS:"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",shareB:"Invite friends",shareCopied:"Invite link copied",
 
 
       subT: '👑 Ad-free subscription — 0 ads · everything open', subS: 'Removes 100% of ads and opens every book & webtoon to the end without passes.', subB: '✨ See ad-free plans',
@@ -931,7 +931,7 @@
       def: '無料閲覧券 = 広告はそのまま、本・ウェブトゥーンの20%・30%ロック以降を最後まで100%開くチケット。（広告なしは単冊購入・サブスク限定）',
       exchange: '🎫 1枚 → ゲームマネーに交換', exchangeNote: '閲覧券1枚 = ゲームマネー 1,000（{U}）', exchangeOk: '🎫 閲覧券1枚 → ゲームマネー +{U} チャージ完了！', exchangeNone: '交換できる閲覧券がありません。下の無料受取から1枚どうぞ。',
       earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: "友だちを招待", step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
-      missionT:"ピクル AI",missionS:"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。",missionB:"ミッションを始める",shareT:"友だちを招待",shareS:"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。",shareB:"友だちを招待",shareCopied:"招待リンクをコピーしました",
+      missionT:"ピクル AI",missionS:"無料会員登録で閲覧券5枚をプレゼント。全ゲームのすべての難易度が7日間遊べます。各アカウント1回限りです。",missionB:"ミッションを始める",shareT:"友だちを招待",shareS:"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",shareB:"友だちを招待",shareCopied:"招待リンクをコピーしました",
 
 
       subT: '👑 広告なしサブスク — 広告0・全部オープン', subS: '広告を100%消して、すべての本・ウェブトゥーンを閲覧券なしで最後まで。', subB: '✨ 広告なしプランを見る',
@@ -945,7 +945,7 @@
       def: '免費閱覽券 = 廣告照常包含，可把書籍・條漫的 20%·30% 鎖定之後一路開到 100% 的票券。（無廣告僅限單冊購買・訂閱）',
       exchange: '🎫 1張 → 兌換遊戲金幣', exchangeNote: '閱覽券 1 張 = 遊戲金幣 1,000（{U}）', exchangeOk: '🎫 閱覽券 1 張 → 遊戲金幣 +{U} 已儲值！', exchangeNone: '沒有可兌換的閱覽券，請從下方免費領取 1 張。',
       earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: "邀請朋友", step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
-      missionT:"解鎖進階與最高難度",missionS:"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",missionB:"開始任務",shareT:"邀請朋友",shareS:"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。",shareB:"邀請朋友",shareCopied:"已複製邀請連結",
+      missionT:"解鎖所有遊戲的全部難度",missionS:"免費註冊會員即可獲得 5 張閱覽券，並解鎖所有遊戲的全部難度 7 天。每個帳號限領一次。",missionB:"開始任務",shareT:"邀請朋友",shareS:"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",shareB:"邀請朋友",shareCopied:"已複製邀請連結",
 
 
       subT: '👑 無廣告訂閱 — 0 廣告・全部解鎖', subS: '移除 100% 廣告，所有書籍・條漫不用閱覽券就能看到最後。', subB: '✨ 查看無廣告方案',
@@ -959,7 +959,7 @@
       def: 'Ein Gratis-Lesepass behält die Werbung und öffnet Buch oder Webtoon über die 20 %·30 %-Sperre hinaus bis zum Ende. (Werbefrei gilt nur für Einzelkauf & Abo.)',
       exchange: '🎫 1 Pass → in Spielgeld tauschen', exchangeNote: '1 Pass = 1.000 Spielgeld ({U})', exchangeOk: '🎫 1 Pass → +{U} Spielgeld gutgeschrieben!', exchangeNone: 'Kein Pass zum Tauschen. Hol dir unten einen gratis.',
       earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: "Freunde einladen", step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
-      missionT:"Die beiden höchsten Spielstufen freischalten",missionS:"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",missionB:"Aufgabe starten",shareT:"Freunde einladen",shareS:"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.",shareB:"Freunde einladen",shareCopied:"Einladungslink kopiert",
+      missionT:"Alle Spielstufen freischalten",missionS:"Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe. Alle Schwierigkeitsstufen aller Spiele sind 7 Tage lang freigeschaltet. Einmal pro Konto.",missionB:"Aufgabe starten",shareT:"Freunde einladen",shareS:"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",shareB:"Freunde einladen",shareCopied:"Einladungslink kopiert",
 
 
       subT: '👑 Werbefreies Abo — 0 Werbung · alles offen', subS: 'Entfernt 100 % der Werbung und öffnet jedes Buch & Webtoon ohne Pässe bis zum Ende.', subB: '✨ Werbefreie Tarife ansehen',
@@ -973,7 +973,7 @@
       def: "Un passe de lecture gratuit garde la publicité et ouvre le livre ou le webtoon jusqu'au bout, au-delà du verrou de 20 %·30 %. (Sans pub : achat à l'unité ou abonnement uniquement.)",
       exchange: '🎫 1 passe → échanger contre de la monnaie de jeu', exchangeNote: '1 passe = 1 000 de monnaie de jeu ({U})', exchangeOk: '🎫 1 passe → +{U} de monnaie de jeu ajoutés !', exchangeNone: "Aucun passe à échanger. Prenez-en un gratuitement ci-dessous.",
       earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: "Inviter des amis", step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
-      missionT:"Débloquer les deux niveaux les plus difficiles",missionS:"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",missionB:"Lancer la mission",shareT:"Inviter des amis",shareS:"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.",shareB:"Inviter des amis",shareCopied:"Lien d’invitation copié",
+      missionT:"Débloquer tous les niveaux de jeu",missionS:"Inscrivez-vous gratuitement pour recevoir 5 pass de lecture et débloquer tous les niveaux de tous les jeux pendant 7 jours. Une seule fois par compte.",missionB:"Lancer la mission",shareT:"Inviter des amis",shareS:"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",shareB:"Inviter des amis",shareCopied:"Lien d’invitation copié",
 
 
       subT: '👑 Abonnement sans pub — 0 pub · tout est ouvert', subS: 'Supprime 100 % de la publicité et ouvre chaque livre & webtoon sans passes.', subB: '✨ Voir les offres sans pub',
@@ -987,7 +987,7 @@
       def: 'Un pase de lectura gratis mantiene los anuncios y abre el libro o webtoon hasta el final, más allá del bloqueo de 20 %·30 %. (Sin anuncios es solo para compra individual y suscripción.)',
       exchange: '🎫 1 pase → cambiar por moneda de juego', exchangeNote: '1 pase = 1.000 de moneda de juego ({U})', exchangeOk: '🎫 1 pase → ¡+{U} de moneda de juego añadidos!', exchangeNone: 'No hay pase para cambiar. Consigue uno gratis abajo.',
       earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: "Invita a tus amigos", step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
-      missionT:"Desbloquea los dos niveles más difíciles",missionS:"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",missionB:"Empezar misión",shareT:"Invita a tus amigos",shareS:"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.",shareB:"Invita a tus amigos",shareCopied:"Enlace de invitación copiado",
+      missionT:"Desbloquea todos los niveles de juego",missionS:"Regístrate gratis para recibir 5 pases de lectura y desbloquear todos los niveles de todos los juegos durante 7 días. Una vez por cuenta.",missionB:"Empezar misión",shareT:"Invita a tus amigos",shareS:"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",shareB:"Invita a tus amigos",shareCopied:"Enlace de invitación copiado",
 
 
       subT: '👑 Suscripción sin anuncios — 0 anuncios · todo abierto', subS: 'Elimina el 100 % de los anuncios y abre cada libro y webtoon sin pases.', subB: '✨ Ver planes sin anuncios',
@@ -1994,7 +1994,7 @@
       ex.disabled = (n < 1);
       ex.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
     }
-    var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = exchangeProblem || (n < 1 && !vip ? (modalEl.hasAttribute('data-kp-used') ? exchangeWords[3] : t('exchangeNone')) : exchangeWords[2]);
+    var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = exchangeProblem || (n < 1 && !vip ? (modalEl.hasAttribute('data-kp-used') ? exchangeWords[3] : t('exchangeNone')) : '');
     var sh = modalEl.querySelector('[data-ktl-share]');
     if (sh) {
       sh.disabled=false;sh.textContent=t('shareB');
@@ -2038,7 +2038,7 @@
         }, 800, function () { try { refreshModal(); } catch (e3) {} });
       });
       box.appendChild(ex);
-      var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : exchangeWords[2]; box.appendChild(exn);
+      var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : ''; box.appendChild(exn);
     }
 
     /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
@@ -2070,7 +2070,7 @@
       box.appendChild(step1);
 
       var shRow = document.createElement('div'); shRow.className = 'ktl-row ktl-step'; shRow.setAttribute('data-kp-step', '2');
-      var s2h = document.createElement('div'); s2h.className = 'ktl-sect'; s2h.textContent = t('step2'); shRow.appendChild(s2h);
+      var s2h = document.createElement('div'); s2h.className = 'ktl-sect'; s2h.textContent = t('step2'); if (t('step2') !== t('shareT')) shRow.appendChild(s2h);
       var sb = document.createElement('b'); sb.textContent = t('shareT'); shRow.appendChild(sb);
       var ss = document.createElement('small'); ss.textContent = t('shareS'); shRow.appendChild(ss);
       var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.className = 'ktl-btn ktl-btn--gold'; shBtn.setAttribute('data-ktl-share', '1');

@@ -25,7 +25,7 @@
       guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
       guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 1,000만 냥 = 열람권 1장.',
       guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 닫기]를 누르면 위의 대분류 탭을 누르지 않고 바로 게임 목록으로 돌아갈 수 있어요.',
-      guideLock: "로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요. 친구 초대 내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요. 공유·방문만으로는 지급되지 않아요. 구독 중에는 두 난이도 모두 무제한이에요.",
+      guideLock: "무료 회원가입을 하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요. 계정당 한 번 받을 수 있어요. 친구 초대 내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요. 공유·방문만으로는 지급되지 않아요. 구독 중에는 모든 게임의 잠금이 해제돼요.",
       curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
     },
     en: {
@@ -35,7 +35,7 @@
       guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
       guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. 10M Coins = 1 Book Pass.',
       guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Close] during play to go straight back to the game list — no need to tap the top category tabs.',
-      guideLock: "Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan) Invite friends Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends. Sharing or visiting alone earns nothing. Subscribers always have access to both levels.",
+      guideLock: "Sign up for free to get 5 book passes and unlock all game levels for 7 days. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan) Invite friends For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like. Sharing or visiting alone earns nothing. All game levels stay unlocked while you subscribe.",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
@@ -45,7 +45,7 @@
       guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
       guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。1,000万両＝読書チケット1枚。',
       guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[← 戻る]や[✕ 閉じる]を押すと、上の大分類タブを押さずにすぐゲーム一覧へ戻れます。',
-      guideLock: "ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。 友だちを招待 紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。 共有やアクセスだけでは特典は付きません。定期購読中はどちらの難易度も無制限です。",
+      guideLock: "無料会員登録で閲覧券5枚をプレゼント。全ゲームのすべての難易度が7日間遊べます。各アカウント1回限りです。 友だちを招待 紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。 共有やアクセスだけでは特典は付きません。定期購読中は全ゲームの全難易度を遊べます。",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
     zh: {
@@ -55,7 +55,7 @@
       guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「金幣」遊戲幣和高手對決的專用房。',
       guideBigTitle: '🔥 高手大局', guideBig: '用「金幣」遊戲幣和高手對決的專用房。1,000 萬金幣 = 圖書券 1 張。',
       guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[← 返回]或[✕ 關閉]，不必按上方大分類，就能直接回到遊戲列表。',
-      guideLock: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。 邀請朋友 每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。 只分享或瀏覽不會獲得獎勵。訂閱期間可無限暢玩這兩種難度。",
+      guideLock: "免費註冊會員即可獲得 5 張閱覽券，並解鎖所有遊戲的全部難度 7 天。每個帳號限領一次。 邀請朋友 每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。 只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
     },
     de: {
@@ -65,7 +65,7 @@
       guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Münzen-Spielgeld.',
       guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Münzen-Spielgeld. 10 Mio. Münzen = 1 Buch-Pass.',
       guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Schließen] während des Spiels kommst du ohne Umweg über die oberen Tabs direkt zur Spieleliste zurück.',
-      guideLock: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele. Freunde einladen Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen. Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind beide Stufen unbegrenzt verfügbar.",
+      guideLock: "Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe. Alle Schwierigkeitsstufen aller Spiele sind 7 Tage lang freigeschaltet. Einmal pro Konto. Freunde einladen Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen. Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet.",
       curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
     },
     fr: {
@@ -75,7 +75,7 @@
       guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
       guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 10 M de pièces = 1 Pass Livre.',
       guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Fermer] vous ramène directement à la liste des jeux, sans passer par les onglets du haut.',
-      guideLock: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux. Inviter des amis Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages. Un simple partage ou une visite ne suffit pas. Avec un abonnement, ces deux niveaux sont accessibles sans limite.",
+      guideLock: "Inscrivez-vous gratuitement pour recevoir 5 pass de lecture et débloquer tous les niveaux de tous les jeux pendant 7 jours. Une seule fois par compte. Inviter des amis Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez. Un simple partage ou une visite ne suffit pas. Avec un abonnement, tous les niveaux sont débloqués.",
       curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
     },
     es: {
@@ -85,7 +85,7 @@
       guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
       guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 10 millones de monedas = 1 Pase de Libro.',
       guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Cerrar] te devuelve directamente a la lista de juegos, sin tocar las pestañas de arriba.',
-      guideLock: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos. Invita a tus amigos Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados. Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso ilimitado a ambos niveles.",
+      guideLock: "Regístrate gratis para recibir 5 pases de lectura y desbloquear todos los niveles de todos los juegos durante 7 días. Una vez por cuenta. Invita a tus amigos Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras. Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso a todos los niveles de juego.",
       curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
   };
