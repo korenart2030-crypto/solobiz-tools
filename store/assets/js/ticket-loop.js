@@ -103,7 +103,7 @@
    · 무료 열람권의 뜻 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 여는 티켓.
      (무광고 = 단권 구매 · 월/연 구독(VIP) 전용)
    · 상단 헤더 🎫 N장 상시 배지 (body.playing 게임 플레이 중에만 숨김) · VIP 는 👑 VIP 무제한
-   · 획득: 이메일 +1 · 미션 +5 · 링크 전하기 +1 (하루 최대 2장) · 친구가 이메일 등록(가입 완료) +3 · 게임 단계 첫 클리어 +1 (하루 최대 2장)
+
    · 탭 → 열람권 현황 / 무료 받기(완료 항목 숨김 순차 펀널) / 🎫 1장 → 게임머니 교환 모달
    · 획득 순간: 7개국 문화 맞춤 축하 퍼레이드 + 차임 + 배지 바운스 (VIP 는 생략, ~2.5초 자동 닫힘 / 1탭 닫기)
    · 전체 동선: 획득 → 배지 증가 → 게임머니 → 올인 → [🎫 1장 → 게임 머니 교환] → 재도전
@@ -902,10 +902,10 @@
       modalTitle: '🎫 무료 열람권', modalCount: '지금 {N}장 보유',
       def: '무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓. (무광고는 단권 구매·구독 전용)',
       exchange: '🎫 1장 → 게임머니 교환', exchangeNote: '열람권 1장 = 게임머니 1,000 ({U})', exchangeOk: '🎫 열람권 1장 → 게임머니 +{U} 충전 완료!', exchangeNone: '교환할 열람권이 없어요. 아래 무료 받기로 1장 받으세요.',
-      earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: '② 친구 초대 — 상시 (전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장)', step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
-      missionT: '🎁 무료 미션 — 무료 회원 가입 후 +5장', missionS: '미션 한 번 하면 원하는 책 5권이 열람권으로 지급됩니다.', missionB: '🎁 미션 하러 가기',
-      shareT: '💌 전하기 +1장 · 친구 가입 시 +3장', shareS: '링크 전하기는 하루 최대 2장(+1장/회) · 초대받은 친구가 이메일 등록(가입 완료)하면 +3장을 더 드려요.', shareB: '💌 내 초대 링크 복사',
-      shareCap: '오늘 전하기 보상 2/2장 완료 — 내일 다시 받을 수 있어요', shareCopied: '💌 초대 링크를 복사했어요 — 친구에게 보내면 +1장!',
+      earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: "친구 초대", step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
+      missionT:"피클",missionS:"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.",missionB:"미션 시작",shareT:"친구 초대",shareS:"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.",shareB:"친구 초대",shareCopied:"초대 링크를 복사했어요",
+
+
       subT: '👑 무광고 구독 — 광고 0 · 잠금 없이 전부', subS: '광고를 100% 없애고 모든 책·웹툰을 열람권 없이 끝까지 봅니다.', subB: '✨ 무광고 구독 보기',
       vipNote: '👑 VIP 무제한 — 열람권 적립·사용 없이 모든 책을 광고 없이 끝까지 봅니다.', quietShare: '💌 친구에게 나눠 주기',
       close: '닫기', paradeTitle: '짠! 🎫 무료 열람권 +{N}장 획득!', paradeSub: '무료 열람권 +{N}장을 획득하셨습니다!', paradeVip: '',
@@ -916,10 +916,10 @@
       modalTitle: '🎫 Free Book Pass', modalCount: 'You have {N} now',
       def: 'A free book pass keeps the ads and opens the book or webtoon all the way past the 20%·30% preview lock. (Ad-free is only for single purchases and subscriptions.)',
       exchange: '🎫 1 pass → exchange for game money', exchangeNote: '1 pass = 1,000 game money ({U})', exchangeOk: '🎫 1 pass → +{U} game money added!', exchangeNone: 'No pass to exchange. Get 1 free below.',
-      earnTitle: 'Get more free', step1: '① Free missions — just once', step2: '② Invite friends — always (Share +1 pass · max 2 a day · +3 when a friend verifies email)', step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
-      missionT: '🎁 Free mission — sign up free and return for +5 passes', missionS: 'One quick mission adds 5 passes for any books you want.', missionB: '🎁 Go to mission',
-      shareT: '💌 Share +1 · +3 when a friend signs up', shareS: 'Sharing your link gives +1 pass, up to 2 a day. When your invited friend completes email sign-up, you get +3 more.', shareB: '💌 Copy my invite link',
-      shareCap: "Today's share reward 2/2 done — you can get it again tomorrow", shareCopied: '💌 Invite link copied — send it to a friend for +1 pass!',
+      earnTitle: 'Get more free', step1: '① Free missions — just once', step2: "Invite friends", step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
+      missionT:"Pickle AI",missionS:"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)",missionB:"Start mission",shareT:"Invite friends",shareS:"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.",shareB:"Invite friends",shareCopied:"Invite link copied",
+
+
       subT: '👑 Ad-free subscription — 0 ads · everything open', subS: 'Removes 100% of ads and opens every book & webtoon to the end without passes.', subB: '✨ See ad-free plans',
       vipNote: '👑 VIP Unlimited — read every book to the end, ad-free, with no passes.', quietShare: '💌 Share with a friend',
       close: 'Close', paradeTitle: 'Ta-da! 🎫 +{N} Free Book Pass!', paradeSub: 'You received {N} free book pass(es)!',
@@ -930,10 +930,10 @@
       modalTitle: '🎫 無料閲覧券', modalCount: '現在 {N}枚',
       def: '無料閲覧券 = 広告はそのまま、本・ウェブトゥーンの20%・30%ロック以降を最後まで100%開くチケット。（広告なしは単冊購入・サブスク限定）',
       exchange: '🎫 1枚 → ゲームマネーに交換', exchangeNote: '閲覧券1枚 = ゲームマネー 1,000（{U}）', exchangeOk: '🎫 閲覧券1枚 → ゲームマネー +{U} チャージ完了！', exchangeNone: '交換できる閲覧券がありません。下の無料受取から1枚どうぞ。',
-      earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: '② 友だち招待 — いつでも（共有 +1枚 · 1日最大2枚 · 友だちがメール認証登録で +3枚）', step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
-      missionT: '🎁 無料ミッション — 無料会員登録して戻ると +5枚', missionS: 'ミッション1回で好きな本5冊分の閲覧券が付与されます。', missionB: '🎁 ミッションへ',
-      shareT: '💌 共有 +1枚 · 友だち登録で +3枚', shareS: 'リンク共有は1日最大2枚（1回+1枚）· 招待された友だちがメール登録（登録完了）すると+3枚。', shareB: '💌 招待リンクをコピー',
-      shareCap: '本日の共有報酬 2/2枚 完了 — 明日また受け取れます', shareCopied: '💌 招待リンクをコピーしました — 友だちに送ると+1枚！',
+      earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: "友だちを招待", step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
+      missionT:"ピクル AI",missionS:"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。",missionB:"ミッションを始める",shareT:"友だちを招待",shareS:"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。",shareB:"友だちを招待",shareCopied:"招待リンクをコピーしました",
+
+
       subT: '👑 広告なしサブスク — 広告0・全部オープン', subS: '広告を100%消して、すべての本・ウェブトゥーンを閲覧券なしで最後まで。', subB: '✨ 広告なしプランを見る',
       vipNote: '👑 VIP 無制限 — 閲覧券なしで、すべての本を広告なしで最後まで読めます。', quietShare: '💌 友だちにシェア',
       close: '閉じる', paradeTitle: 'じゃーん！🎫 無料閲覧券 +{N}枚ゲット！', paradeSub: '無料閲覧券 +{N}枚を獲得しました！',
@@ -944,10 +944,10 @@
       modalTitle: '🎫 免費閱覽券', modalCount: '目前 {N} 張',
       def: '免費閱覽券 = 廣告照常包含，可把書籍・條漫的 20%·30% 鎖定之後一路開到 100% 的票券。（無廣告僅限單冊購買・訂閱）',
       exchange: '🎫 1張 → 兌換遊戲金幣', exchangeNote: '閱覽券 1 張 = 遊戲金幣 1,000（{U}）', exchangeOk: '🎫 閱覽券 1 張 → 遊戲金幣 +{U} 已儲值！', exchangeNone: '沒有可兌換的閱覽券，請從下方免費領取 1 張。',
-      earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: '② 邀請好友 — 隨時（分享 +1 張 · 每天最多 2 張 · 好友信箱驗證註冊 +3 張）', step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
-      missionT: '🎁 免費任務 — 免費註冊後回來 +5 張', missionS: '完成一次任務，立刻贈送可看 5 本書的閱覽券。', missionB: '🎁 前往任務',
-      shareT: '💌 分享 +1 張 · 好友註冊 +3 張', shareS: '分享連結每天最多 2 張（每次 +1 張）· 受邀好友完成信箱註冊（註冊完成）再送 +3 張。', shareB: '💌 複製我的邀請連結',
-      shareCap: '今日分享獎勵 2/2 張已完成 — 明天可再領', shareCopied: '💌 已複製邀請連結 — 傳給好友 +1 張！',
+      earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: "邀請朋友", step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
+      missionT:"解鎖進階與最高難度",missionS:"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",missionB:"開始任務",shareT:"邀請朋友",shareS:"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。",shareB:"邀請朋友",shareCopied:"已複製邀請連結",
+
+
       subT: '👑 無廣告訂閱 — 0 廣告・全部解鎖', subS: '移除 100% 廣告，所有書籍・條漫不用閱覽券就能看到最後。', subB: '✨ 查看無廣告方案',
       vipNote: '👑 VIP 無限 — 不需閱覽券，所有書籍無廣告看到最後。', quietShare: '💌 分享給好友',
       close: '關閉', paradeTitle: '鏘！🎫 免費閱覽券 +{N} 張到手！', paradeSub: '獲得免費閱覽券 +{N} 張！',
@@ -958,10 +958,10 @@
       modalTitle: '🎫 Gratis-Lesepass', modalCount: 'Jetzt {N}',
       def: 'Ein Gratis-Lesepass behält die Werbung und öffnet Buch oder Webtoon über die 20 %·30 %-Sperre hinaus bis zum Ende. (Werbefrei gilt nur für Einzelkauf & Abo.)',
       exchange: '🎫 1 Pass → in Spielgeld tauschen', exchangeNote: '1 Pass = 1.000 Spielgeld ({U})', exchangeOk: '🎫 1 Pass → +{U} Spielgeld gutgeschrieben!', exchangeNone: 'Kein Pass zum Tauschen. Hol dir unten einen gratis.',
-      earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: '② Freunde einladen — jederzeit (Teilen +1 Pass · max. 2 pro Tag · +3 wenn ein Freund die E-Mail bestätigt)', step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
-      missionT: '🎁 Gratis-Mission — kostenlos registrieren und zurückkehren: +5 Pässe', missionS: 'Eine kurze Mission bringt 5 Pässe für beliebige Bücher.', missionB: '🎁 Zur Mission',
-      shareT: '💌 Teilen +1 · +3 bei Anmeldung eines Freundes', shareS: 'Link teilen bringt +1 Pass, max. 2 pro Tag. Meldet sich der eingeladene Freund mit E-Mail an, gibt es +3 dazu.', shareB: '💌 Einladungslink kopieren',
-      shareCap: 'Heutige Teilen-Belohnung 2/2 erledigt — morgen wieder verfügbar', shareCopied: '💌 Einladungslink kopiert — an einen Freund senden für +1 Pass!',
+      earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: "Freunde einladen", step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
+      missionT:"Die beiden höchsten Spielstufen freischalten",missionS:"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",missionB:"Aufgabe starten",shareT:"Freunde einladen",shareS:"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.",shareB:"Freunde einladen",shareCopied:"Einladungslink kopiert",
+
+
       subT: '👑 Werbefreies Abo — 0 Werbung · alles offen', subS: 'Entfernt 100 % der Werbung und öffnet jedes Buch & Webtoon ohne Pässe bis zum Ende.', subB: '✨ Werbefreie Tarife ansehen',
       vipNote: '👑 VIP Unbegrenzt — jedes Buch bis zum Ende lesen, werbefrei, ohne Pässe.', quietShare: '💌 Mit einem Freund teilen',
       close: 'Schließen', paradeTitle: 'Ta-da! 🎫 +{N} Gratis-Lesepass!', paradeSub: 'Du hast {N} Gratis-Lesepass erhalten!',
@@ -972,10 +972,10 @@
       modalTitle: '🎫 Passe de lecture offert', modalCount: 'Vous en avez {N}',
       def: "Un passe de lecture gratuit garde la publicité et ouvre le livre ou le webtoon jusqu'au bout, au-delà du verrou de 20 %·30 %. (Sans pub : achat à l'unité ou abonnement uniquement.)",
       exchange: '🎫 1 passe → échanger contre de la monnaie de jeu', exchangeNote: '1 passe = 1 000 de monnaie de jeu ({U})', exchangeOk: '🎫 1 passe → +{U} de monnaie de jeu ajoutés !', exchangeNone: "Aucun passe à échanger. Prenez-en un gratuitement ci-dessous.",
-      earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: '② Inviter des amis — toujours (Partager +1 passe · max. 2 par jour · +3 quand un ami valide son e-mail)', step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
-      missionT: '🎁 Mission gratuite — inscription gratuite puis retour : +5 passes', missionS: 'Une mission rapide ajoute 5 passes pour les livres de votre choix.', missionB: '🎁 Aller à la mission',
-      shareT: '💌 Partager +1 · +3 quand un ami s’inscrit', shareS: 'Partager le lien donne +1 passe, max. 2 par jour. Quand l’ami invité complète son inscription par e-mail, vous gagnez +3 de plus.', shareB: '💌 Copier mon lien d’invitation',
-      shareCap: 'Récompense de partage du jour 2/2 — de retour demain', shareCopied: '💌 Lien d’invitation copié — envoyez-le à un ami pour +1 passe !',
+      earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: "Inviter des amis", step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
+      missionT:"Débloquer les deux niveaux les plus difficiles",missionS:"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",missionB:"Lancer la mission",shareT:"Inviter des amis",shareS:"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.",shareB:"Inviter des amis",shareCopied:"Lien d’invitation copié",
+
+
       subT: '👑 Abonnement sans pub — 0 pub · tout est ouvert', subS: 'Supprime 100 % de la publicité et ouvre chaque livre & webtoon sans passes.', subB: '✨ Voir les offres sans pub',
       vipNote: '👑 VIP Illimité — lisez chaque livre jusqu’au bout, sans pub, sans passe.', quietShare: '💌 Partager avec un ami',
       close: 'Fermer', paradeTitle: 'Ta-dam ! 🎫 +{N} passe de lecture offert !', paradeSub: 'Vous avez reçu {N} passe(s) de lecture gratuit !',
@@ -986,10 +986,10 @@
       modalTitle: '🎫 Pase de lectura gratis', modalCount: 'Tienes {N} ahora',
       def: 'Un pase de lectura gratis mantiene los anuncios y abre el libro o webtoon hasta el final, más allá del bloqueo de 20 %·30 %. (Sin anuncios es solo para compra individual y suscripción.)',
       exchange: '🎫 1 pase → cambiar por moneda de juego', exchangeNote: '1 pase = 1.000 de moneda de juego ({U})', exchangeOk: '🎫 1 pase → ¡+{U} de moneda de juego añadidos!', exchangeNone: 'No hay pase para cambiar. Consigue uno gratis abajo.',
-      earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: '② Invitar amigos — siempre (Compartir +1 pase · máx. 2 al día · +3 cuando un amigo verifica su correo)', step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
-      missionT: '🎁 Misión gratis — registro gratis y vuelta: +5 pases', missionS: 'Una misión rápida añade 5 pases para los libros que quieras.', missionB: '🎁 Ir a la misión',
-      shareT: '💌 Compartir +1 · +3 cuando tu amigo se registra', shareS: 'Compartir tu enlace da +1 pase, máximo 2 al día. Cuando tu amigo invitado completa el registro por correo, ganas +3 más.', shareB: '💌 Copiar mi enlace de invitación',
-      shareCap: 'Recompensa de hoy 2/2 lista — vuelve mañana', shareCopied: '💌 Enlace de invitación copiado: ¡envíaselo a un amigo y +1 pase!',
+      earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: "Invita a tus amigos", step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
+      missionT:"Desbloquea los dos niveles más difíciles",missionS:"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",missionB:"Empezar misión",shareT:"Invita a tus amigos",shareS:"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.",shareB:"Invita a tus amigos",shareCopied:"Enlace de invitación copiado",
+
+
       subT: '👑 Suscripción sin anuncios — 0 anuncios · todo abierto', subS: 'Elimina el 100 % de los anuncios y abre cada libro y webtoon sin pases.', subB: '✨ Ver planes sin anuncios',
       vipNote: '👑 VIP Ilimitado — lee cada libro hasta el final, sin anuncios y sin pases.', quietShare: '💌 Compartir con un amigo',
       close: 'Cerrar', paradeTitle: '¡Tachán! 🎫 ¡+{N} pase de lectura gratis!', paradeSub: '¡Has recibido {N} pase(s) de lectura gratis!',
@@ -1007,8 +1007,8 @@
   var K_MEMBER = 'korenart_member_v1';
   var K_NAV = 'knplay_nyang_v2';
   var K_SELF_REF = 'korenart_my_ref_v1';
-  var DAILY_SHARE_CAP = 2;
-  var SHARE_REWARD = 1;
+  var DAILY_SHARE_CAP = 0, SHARE_REWARD=0;
+
   var INVITE_REWARD = 3;
   var DAILY_GAME_CAP = 2;
   var EXCHANGE_UNITS = 1000;               /* nyang.js PASS_UNITS 과 동일 (1,000 = 1,000만 냥 = 10M Coins …) */
@@ -1494,15 +1494,15 @@
   function isVip() { return !!(hasSession() && confirmed && gameStatus && gameStatus.vip === true); }
   function missionDone() {
     try {
-      if (ls('knplay_ai_done_v1') === '1' || ls('knplay_ai_unlocked_v1') === '1') return true;
-      var m = member();
-      if (m && (m.play_all === true || m.play_all === 1 || m.play_all === '1' || m.ai_done === true || m.ai_done === 1)) return true;
+      if(hasSession()&&gameStatus&&gameStatus.pickle_bonus)return !!gameStatus.pickle_bonus.granted;
+
+
       if (window.KP && KP.gate && (KP.gate.aiDone && KP.gate.aiDone())) return true;
     } catch (e) {}
     return false;
   }
   function shareUsedToday() { return hasSession() && gameStatus ? Math.max(0, num(gameStatus.share_daily_used)) : 0; }
-  function shareLeftToday() { return Math.max(0, DAILY_SHARE_CAP - shareUsedToday()); }
+  function shareLeftToday(){return Infinity}
 
 
   function myRefCodes() {
@@ -1911,12 +1911,12 @@
   function inviteLink() {
     try {
       var m = member();
-      if (m && m.referral_link) return m.referral_link;
-      var r = ls('knplay_myref_v1') || ls(K_SELF_REF);
-      if (r) return location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=' + encodeURIComponent(r);
-      if (window.KP && KP.duel && KP.duel.myRef) return location.origin + location.pathname.replace(/index\.html$/, '') + '?ref=' + encodeURIComponent(KP.duel.myRef());
-    } catch (e) {}
-    return location.origin + '/?ref=friend';
+      if(m&&m.referral_code)return 'https://korenart.kr/play/'+LANG+'/?ref='+encodeURIComponent(m.referral_code); }catch(_){} return 'https://korenart.kr/play/'+LANG+'/';
+
+
+
+
+
   }
   function copyText(txt) {
     try {
@@ -1934,28 +1934,28 @@
   var sharePending = false;
   async function shareAction() {
     changeSession();
-    if (!hasSession()) { kpTicketLoginPrompt(); return false; }
+
     if (sharePending) return false;
     var url = inviteLink();
-    if (isVip()) { copyText(url); return false; }
-    var version = generation, begun = Date.now();
+    var version=generation;
+
     sharePending = true;
     try {
-      var start = request('member',{action:'share_start',lang:LANG});
+
       var shared = false;
       try {
         if (navigator.share) { await navigator.share({title:'KORENART',url:url}); shared = true; }
         else if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); shared = true; }
       } catch (_) {}
-      var data = await start;
-      if (!validSession(version) || !data || !data.started) return false;
-      if (!shared) { await request('member',{action:'share_cancel',lang:LANG}); return false; }
-      if (window.KP && KP.toast) KP.toast(t('shareCopied'));
-      await new Promise(function (done) { setTimeout(done, Math.max(0, 5600 - (Date.now()-begun))); });
-      if (!validSession(version)) return false;
-      var reply = await mutate('member',{action:'share_reward',lang:LANG},function (r) { return !!r.member; },'gain');
-      if (reply && reply.granted && validSession(version)) { reloadBalance(); parade(1,'share'); return true; }
-      return false;
+      if(shared&&window.KP&&KP.toast)KP.toast(t('shareCopied'));else if(!shared&&!navigator.share)copyText(url);return shared;
+
+
+
+
+
+
+
+
     } finally { if (validSession(version)) { sharePending = false; refreshModal(); } }
   }
   function doShare(btn) { return shareAction(); }
@@ -1997,13 +1997,13 @@
     var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = exchangeProblem || (n < 1 && !vip ? (modalEl.hasAttribute('data-kp-used') ? exchangeWords[3] : t('exchangeNone')) : exchangeWords[2]);
     var sh = modalEl.querySelector('[data-ktl-share]');
     if (sh) {
-      var left = shareLeftToday();
-      sh.disabled = left <= 0;
-      sh.textContent = left <= 0 ? t('shareCap') : (vip ? t('quietShare') : t('shareB'));
+      sh.disabled=false;sh.textContent=t('shareB');
+
+
       if (vip) { sh.className = 'ktl-btn ktl-btn--ghost'; sh.disabled = false; }
     }
-    var cap = modalEl.querySelector('[data-ktl-sharecap]');
-    if (cap) cap.textContent = shareLeftToday() <= 0 ? t('shareCap') : '';
+
+
     refreshBadges(false);
   }
   function openModal() {
@@ -2043,7 +2043,7 @@
 
     /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
        ① 미완료 1회성 미션만 (이메일 등록 · AI 미션 · 바탕화면 추가 3종 보상) — 완료 즉시 자동 숨김
-       ② 친구 초대 (상시 · 전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장)
+
        ③ 광고 없음 구독 (어디서든 똑같은 통합 sub-modal 팝업) */
     if (!vip) {
       var step1 = document.createElement('div'); step1.className = 'ktl-step'; step1.setAttribute('data-kp-step', '1');
@@ -2059,7 +2059,7 @@
         }, { 'data-ktl-email': '1', 'data-kp-m': 'email' }));
       }
       if (!mission) {
-        step1.appendChild(row(t('missionT'), t('missionS'), t('missionB'), null, { 'data-ktl-mission': '1', 'data-kp-m': 'ai' }, missionHref()));
+      step1.appendChild(row(t('missionT'), t('missionS'), t('missionB'), function(){if(!hasSession()){kpTicketLoginPrompt();return} if(window.KP&&KP.gate){closeModal();KP.gate.open('',0);return}var a=document.querySelector('[data-km-ai-link],a[data-mz-pickle-link]');if(a)a.click();else location.href=missionHref();}, {'data-ktl-mission':'1','data-kp-m':'ai'}));
       }
       try {
         if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) {
@@ -2074,13 +2074,13 @@
       var sb = document.createElement('b'); sb.textContent = t('shareT'); shRow.appendChild(sb);
       var ss = document.createElement('small'); ss.textContent = t('shareS'); shRow.appendChild(ss);
       var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.className = 'ktl-btn ktl-btn--gold'; shBtn.setAttribute('data-ktl-share', '1');
-      shBtn.textContent = shareLeftToday() <= 0 ? t('shareCap') : t('shareB');
-      shBtn.disabled = shareLeftToday() <= 0;
+      shBtn.textContent=t('shareB');
+
       shBtn.addEventListener('click', function () {
         doShare(shBtn); try { if (window.KorenartMember && KorenartMember.fillReferralBlocks) KorenartMember.fillReferralBlocks(); } catch (e1) {}
       });
       shRow.appendChild(shBtn);
-      var cap = document.createElement('div'); cap.className = 'ktl-cap'; cap.setAttribute('data-ktl-sharecap', '1'); cap.textContent = shareLeftToday() <= 0 ? t('shareCap') : ''; shRow.appendChild(cap);
+
       box.appendChild(shRow);
 
       var s3h = document.createElement('div'); s3h.className = 'ktl-sect'; s3h.setAttribute('data-kp-step', '3'); s3h.textContent = t('step3'); box.appendChild(s3h);

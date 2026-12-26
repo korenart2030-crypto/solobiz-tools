@@ -960,7 +960,7 @@
         if (emailInput) {
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = KP.t('duelJoinBadEmail'); return; }
           p = fetch(MEMBER_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'signup', email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true }) })
+            body: JSON.stringify({ action: 'signup', referred_by:window.KPInviteCode?window.KPInviteCode():'', email: em, lang: KP.lang, interests: ['hobby', 'book'], consent_newsletter: true, consent_privacy: true }) })
             .then(function (r) { return r.json(); }).then(function (j) {
               if (j && j.ok && j.data && j.data.token) { try { localStorage.setItem('korenart_member_token_v1', j.data.token); localStorage.setItem('knplay_token_v1', j.data.token); localStorage.setItem('knplay_member_email_v1', em); } catch (e) {} }
               try { if (KP.gate && KP.gate.unlockGame) KP.gate.unlockGame(g || 'gomoku'); } catch (e) {}
