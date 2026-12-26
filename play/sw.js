@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v27-20261226reader25';
+const CACHE = 'gameok-pwa-v28-20261226r15';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -55,16 +55,16 @@ const CORE = [
   './es/manifest.webmanifest',
   './privacy.html',
   './account-deletion.html',
-  '/play/shared/adfree.js?v=ka20-94f8a67cd6ceaa30',
-  '/play/shared/ticket-loop.js?v=ka20-c40d3eef6e11184d',
+  '/play/shared/adfree.js?v=ka20-cdc6227fd77ee3a2',
+  '/play/shared/ticket-loop.js?v=ka20-aec0f3ba9ad49f81',
   '/play/shared/play.css?v=ka27-wk2',
   '/play/shared/master-frame.css?v=ka20-7d192969940b936f',
-  '/play/shared/master-frame.mf5.js?v=ka20-8f632d552aa1c4f4',
+  '/play/shared/master-frame.mf5.js?v=ka20-45f8af1b76981b92',
   './__app-start-sync.html',
   '/play/shared/lang.js?v=ka20-1bb819d785f0ebf0',
   '/play/shared/appmode.js?v=ka20-eedb37cc96001bae',
   '/play/shared/exit-guard.js?v=ka20-fe3ec1ce5d99c34a',
-  '/play/shared/core.t5.js?v=ka20-3bf0754cc6eafb50',
+  '/play/shared/core.t5.js?v=ka20-28f76e782d302e34',
   '/play/shared/art.js?v=ka20-dd11432836409681',
   '/play/shared/art_real.js?v=ka20-6cb21911c7b56182',
   '/play/shared/sfx.js?v=ka20-051593d004c76fa8',
@@ -72,7 +72,7 @@ const CORE = [
   '/play/shared/share.js?v=ka20-52d9dc81487a616d',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-56e2f25c0bcbf409',
-  '/play/shared/sub-modal.ub2.js?v=ka20-ccf76385101192a3',
+  '/play/shared/sub-modal.ub2.js?v=ka20-5f66a77b4e4f90bd',
   './shared/kptabs.js',
   '/play/shared/real_textures.css?v=ka20-8bdd53c38ed590ff',
   '/play/shared/real_boards.js?v=ka20-034cdffb3af4fb93',
@@ -89,8 +89,8 @@ const CORE = [
   '/play/shared/games-afd9a675334d328e.js?v=ka20-afd9a675334d328e',
   '/play/shared/reviews.mf3.js?v=ka20-c792a90e76024f6e',
   '/play/shared/pwa.js?v=ka20-d8d6e9b5c2ed5758',
-  '/play/shared/nyang.js?v=ka20-1057c729749f349f',
-  '/play/shared/duel.js?v=ka20-7d63cc94d38604e0',
+  '/play/shared/nyang.js?v=ka20-aa47812887fce8d5',
+  '/play/shared/duel.js?v=ka20-c0f941ff5963bf0b',
   '/play/shared/games-af71837c1d61f346.js?v=ka20-af71837c1d61f346',
   '/play/shared/games-8f94d28b0416a532.js?v=ka20-8f94d28b0416a532',
   './shared/sfx/assa.mp3',

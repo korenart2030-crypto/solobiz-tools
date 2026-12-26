@@ -13,7 +13,7 @@ window.STORE = {
    "stat_langs": "언어",
    "stat_stores": "판매처",
    "bundle_title": "묶음팩 5종 — 주제별 3종 + 전집 2종",
-   "bundle_lede": "Payhip에서 USD로 결제하고, 파일은 결제 즉시 내려받아 평생 소장합니다. 원화는 환산 기준입니다.",
+   "bundle_lede": "Payhip에서 USD로 결제하고, 파일은 결제 즉시 내려받아 1회 결제 · 추가 결제 없음합니다. 원화는 환산 기준입니다.",
    "bundle_buy": "묶음팩 구매",
    "bundle_currency": "USD · Payhip",
    "search_ph": "상품명·키워드 검색 (예: 혈당, 동화, 계산기, negotiation)",
@@ -661,8 +661,8 @@ window.STORE = {
   }
  },
  "offer": {
-  "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-  "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+  "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+  "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
   "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
   "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
  },
@@ -734,9 +734,9 @@ window.STORE = {
     "cn": "睡眠記錄·卡路里斷食·腸道重置·運動/營養"
    },
    "save": {
-    "kr": "4종 한 번에 · 평생 소장",
+    "kr": "4종 한 번에 · 1회 결제 · 추가 결제 없음",
     "en": "Four titles, one payment",
-    "jp": "4種を一度に・永久保存",
+    "jp": "4種を一度に・まとめて保存",
     "cn": "四件一次擁有"
    }
   },
@@ -798,8 +798,8 @@ window.STORE = {
     "cn": "21 套實務工具全集"
    },
    "sub": {
-    "kr": "스마트폰·PC로 바로 쓰는 도구 84종 · 구독 없음 · 평생 소장",
-    "en": "84 tools that open on your phone and PC · no subscription · yours for life",
+    "kr": "스마트폰·PC로 바로 쓰는 도구 84종 · 구독 없음 · 1회 결제 · 추가 결제 없음",
+    "en": "84 tools that open on your phone and PC · no subscription · yours to keep",
     "jp": "スマホ・PCですぐ使えるツール84種・サブスクなし・永久保持",
     "cn": "84 件手機·電腦即開即用工具 · 無訂閱 · 永久儲存"
    },
@@ -969,8 +969,8 @@ window.STORE = {
     "cn": "想用數字決定價格與毛利的小型商家・個人賣家、需要反映 3.3% 預扣稅與平台手續費的自由職業者、想用損益平衡與 ROI 判斷投資和價格的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -1205,8 +1205,8 @@ window.STORE = {
     "cn": "自由工作者、一人公司與小型製作公司，同時管理 5~15 家客戶，想把報價、範圍、時間與請款集中管理，並減少追加要求與未計費時數的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -1444,8 +1444,8 @@ window.STORE = {
     "cn": "不知道薪水花去哪裡的上班族、想整理忘記的訂閱的人、要規劃債務清償與緊急預備金的人、第一次想把儲蓄率做到 20% 的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -1684,8 +1684,8 @@ window.STORE = {
     "cn": "以 90 天為週期訂目標的上班族・學生・一人公司、想把習慣持續下去的人、想用數字檢查專注時間與每週時間表的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -1910,8 +1910,8 @@ window.STORE = {
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -2150,8 +2150,8 @@ window.STORE = {
     "cn": "想比較買賣、全租、月租哪個划算的自住客、要規劃首次取得費用與房貸還款的人、想用收益率・資本化率・DSCR 檢核租賃投資案的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -2389,8 +2389,8 @@ window.STORE = {
     "cn": "經營或想開始 YouTube、電子報、部落格、社群的人，需要報價表與媒體資料包的個人創作者，想把內容行事曆與收入結構用數字固定下來的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -2629,8 +2629,8 @@ window.STORE = {
     "cn": "經常用 AI 寫文章・郵件・企劃書的人、想把提示詞當資產累積而不是每次重寫的人、想用 32 種商務郵件與評分表固定品質的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -2868,8 +2868,8 @@ window.STORE = {
     "cn": "想用數字決定減脂或增肌目標熱量的人、想把蛋白質與營養素分配到每一餐的人、想用 1RM 與週訓練量記錄訓練的人、想用每週速度解讀體重趨勢的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -3105,8 +3105,8 @@ window.STORE = {
     "cn": "準備出國旅遊的人、想和家人朋友整理多人旅費與分帳的人、想把逐日行程、打包清單與預約確認號集中在同一處的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -3325,8 +3325,8 @@ window.STORE = {
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -3563,8 +3563,8 @@ window.STORE = {
     "cn": "帶領團隊會議、專案會議或實體會議的主管與營運人員，想把議程、決策記錄、任務追蹤與會議成本集中在同一處的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -3801,8 +3801,8 @@ window.STORE = {
     "cn": "準備婚禮的新人與家人、自己籌辦週歲・紀念日・活動・研討會的人、想把預算、賓客、時間表與供應商比較集中管理的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -4039,8 +4039,8 @@ window.STORE = {
     "cn": "即將裝修、改造或搬家的人、想把各房間預算與施工商比較集中管理的人、想用數字檢查搬家日程與傢俱擺放的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -4279,8 +4279,8 @@ window.STORE = {
     "cn": "獨自或少人數經營團隊的老闆、第一次雇用員工的店家與事業場、兼任人事的實務工作者。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -4519,8 +4519,8 @@ window.STORE = {
     "cn": "經營或想開始電子報、部落格、YouTube 的人，SEO 內容企劃者，行銷人員，個人創作者。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -4760,8 +4760,8 @@ window.STORE = {
     "cn": "自製或外包 YouTube・Podcast・企業影片的人，想把報價、分鏡清單、集數檢查表與贊助收益集中在同一處的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -4997,8 +4997,8 @@ window.STORE = {
     "cn": "自己開辦演講・教練・一日課程・小型講座的講師與教練，想把學費、損益平衡、課程表、結業與回購營收集中在同一處的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -5234,8 +5234,8 @@ window.STORE = {
     "cn": "自由工作者與小型事業主、店面與辦公室承租人、即將簽委託合約的人、正在整理欠款的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -5455,8 +5455,8 @@ window.STORE = {
     "cn": "一個人幹活的人——自由職業者、一人公司、小店老闆。需要在 Excel 開啟之前就拿到數字的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -5692,8 +5692,8 @@ window.STORE = {
     "cn": "準備第一間店或網路銷售的創業者、新開小型事業的人、想把初期成本與營運資金・續航用數字固定下來的人、想做每日目標營收與簡易帳簿的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -5931,8 +5931,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -6167,8 +6167,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -6404,8 +6404,8 @@ window.STORE = {
     "cn": "想出書、賣電子書或數位產品，卻不知道從哪裡開始的人。想用數字和順序，把一次製作反覆賺錢的結構——問題發掘、詳情頁、價格階梯、自動化、擴張——整理清楚的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -6639,8 +6639,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -6876,8 +6876,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -7114,8 +7114,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -7352,8 +7352,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -7587,8 +7587,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -7826,8 +7826,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -8061,8 +8061,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -8300,8 +8300,8 @@ window.STORE = {
     "cn": "總因為一句話吃虧的人。想在情緒上頭之前就把話說準備好的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -8545,8 +8545,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -8791,8 +8791,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -9037,8 +9037,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -9282,8 +9282,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -9524,8 +9524,8 @@ window.STORE = {
     "cn": "看食譜只停在「適量」「少許」的人。想知道醬油、辣椒醬比例為什麼這樣配的人。想把高湯、調味、發酵、小菜的基本功用數字整理起來的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -9766,8 +9766,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -10004,8 +10004,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -10249,8 +10249,8 @@ window.STORE = {
     "cn": "拿到體檢數字卻不知道從哪改的人。把飲食當成“忍耐”的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -10501,8 +10501,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -10751,8 +10751,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -11001,8 +11001,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -11244,8 +11244,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -11487,8 +11487,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -11730,8 +11730,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -11973,8 +11973,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -12216,8 +12216,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -12459,8 +12459,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -12702,8 +12702,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -12944,8 +12944,8 @@ window.STORE = {
     "cn": "睡前總要“再讀一遍”的孩子，和想把第二語言當遊戲聽的父母。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -13191,8 +13191,8 @@ window.STORE = {
     "cn": "旅行·出差前句子說不出口的人，想在通勤時間用耳朵學會話的人，想一次整理四語基礎會話的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -13441,8 +13441,8 @@ window.STORE = {
     "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -13673,8 +13673,8 @@ window.STORE = {
     "cn": "整天坐著工作的上班族、頸肩腰痛反覆發作的人、想在就醫之前先改變生活裝置的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -13906,8 +13906,8 @@ window.STORE = {
     "cn": "家中有10~15歲孩子的家長、想用每天20分鐘的裝置取代每晚嘮叨的家庭。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -14139,8 +14139,8 @@ window.STORE = {
     "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -14371,8 +14371,8 @@ window.STORE = {
     "cn": "希望讀完之後真的會變的人。要的是流程，不是摘要。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -14607,8 +14607,8 @@ window.STORE = {
     "cn": "便秘、腹脹、餐後睏倦反覆出現的人，為腸躁所苦的人，想在吃藥或檢查前先從生活改起的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -14858,8 +14858,8 @@ window.STORE = {
     "cn": "一個人做生意的實體店、網路賣家、自由工作者、講師與 B2B 實務工作者，需要的是順序而不是裝備的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -15095,8 +15095,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -15336,8 +15336,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -15586,8 +15586,8 @@ window.STORE = {
     "cn": "只用一支手機拍咖啡、食物、人物、商品照片與短片並上傳的人，想知道拍前 10 秒與修圖順序的人，只想用免費 App 完成照片的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -15848,8 +15848,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -16090,8 +16090,8 @@ window.STORE = {
     "cn": "慢性疲勞與倦怠反覆發作的上班族、輪班·育兒·加班打亂節律的人，以及想分辨哪些疲勞該就醫、哪些不必的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -16333,8 +16333,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -16576,8 +16576,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -16819,8 +16819,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -17060,8 +17060,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -17304,8 +17304,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -17550,8 +17550,8 @@ window.STORE = {
     "cn": "想用 Instagram·Threads 為小事業找到第一批客戶的人、停在 0 的人、持續發文數字卻不動的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -17807,8 +17807,8 @@ window.STORE = {
     "cn": "想用 AI 開始副業的上班族、看不懂體檢報告的人、想把工資拆開打理的職場新人、獨自照顧父母就醫的子女。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -18053,8 +18053,8 @@ window.STORE = {
     "cn": "小店主、準備面試或談薪的職場人、養寵物的家庭、想砍掉訂閱的人，以及想把搬家、二手交易、醫療險理賠算清楚的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -18298,8 +18298,8 @@ window.STORE = {
     "cn": "拿到轉職 Offer 想用總薪酬比較的人、想把面試回答用分數檢視的人、想把通勤或遠距條件放進談判的人、第一次談年薪想先定好目標與底線的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -18544,8 +18544,8 @@ window.STORE = {
     "cn": "養狗養貓的家庭、照顧高齡寵物的飼主、第一次養寵物的人、想整理醫療費與飼料費的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -18791,8 +18791,8 @@ window.STORE = {
     "cn": "信用卡明細上累積了忘記的訂閱的人、想知道固定支出占收入比例的人、想把水電費省下 10% 的人、想為退訂排出先後順序的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -19038,8 +19038,8 @@ window.STORE = {
     "cn": "專注常被打斷的上班族、學生與自由工作者；用番茄鐘三天就放棄的人；想把每日專注時間與干擾損失用數字看清的人；想用每週回顧調整下週計畫的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -19285,8 +19285,8 @@ window.STORE = {
     "cn": "想把基礎代謝與目標熱量用數字掌握的人、想試 16:8 間歇性斷食的人、想先定好水與蛋白質目標的人、想確認減重速度是否安全的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -19532,8 +19532,8 @@ window.STORE = {
     "cn": "在床時間遠比睡眠時間長的人、想確認下午咖啡是否影響睡眠的人、想把早晨狀態用分數留下來找模式的人、想為了守住起床時間而計算就寢時刻的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -19780,8 +19780,8 @@ window.STORE = {
     "cn": "想把英語·日語·中文單詞一次整理的人，想用每天 10 個詞穩定累積的人，需要考試詞彙（TOEIC·JLPT·HSK）起點的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -20044,8 +20044,8 @@ window.STORE = {
     "cn": "長期做二手與轉售的人、賣完總覺得「剩得比想像少」的人、想在議價前知道最低售價的人、想比較組合包・免運・各平台實收的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -20292,8 +20292,8 @@ window.STORE = {
     "cn": "即將搬家的1~4人家庭、搬到套房或住商小宅的人、第一次獨居的人、正在比較搬家報價的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -20539,8 +20539,8 @@ window.STORE = {
     "cn": "已開始或準備副業的上班族、自由工作者、有外包收入的人、準備5月綜合所得稅申報的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -20782,8 +20782,8 @@ window.STORE = {
     "cn": "想把醫療費要回來的上班族與家庭、想檢視或轉換醫療險的保戶、替父母申請理賠的家人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -21024,8 +21024,8 @@ window.STORE = {
     "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -21267,8 +21267,8 @@ window.STORE = {
     "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -21510,8 +21510,8 @@ window.STORE = {
     "cn": "覺得錢在某處漏掉卻說不清漏在哪裡的人，想在工作中用 AI 卻不知道讓它做什麼的人，想改變下午的塌陷和凌晨醒來的人。"
    },
    "offer": {
-    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
-    "en": "Instant download after payment. No installation, no account, and the files are yours for life, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
+    "kr": "결제 즉시 내려받습니다. 설치도 회원가입도 없고, 받은 파일은 저장할 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 파일 특성상 다운로드 후에는 환불이 어렵고, 파일이 열리지 않거나 잘못된 경우 다시 보내 드립니다.",
+    "en": "Instant download after payment. No installation, no account, and the files are yours to keep, on phone, tablet and PC. As with any digital file, refunds are not possible after download — if a file is broken or wrong, it is replaced.",
     "jp": "決済後すぐにダウンロードできます。インストールも会員登録も不要、受け取ったファイルは永久に保持できます。スマホ・タブレット・PCで開けます。デジタルファイルの性質上、ダウンロード後の返金はできませんが、ファイルが開けない・内容が違う場合は再送します。",
     "cn": "付款後立即下載。無需安裝、免費體驗，檔案永久儲存，手機、平板、電腦都能開啟。數字檔案下載後無法退款；若檔案損壞或內容有誤，我們會重新傳送。"
    },
@@ -22734,10 +22734,10 @@ window.STORE = {
     "cn": "準備 2027 年 9 級公務員考試、想系統整理行政學理論並以實戰題與 OX 題檢驗的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -22945,10 +22945,10 @@ window.STORE = {
     "cn": "準備 2027 修能·內申數學 I·II、想系統整理 6 大單元的高中生，以及想以實戰 100 題與核心公式 60 選總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -23152,10 +23152,10 @@ window.STORE = {
     "cn": "準備 2027 大數據分析技師 筆試·實技、想把 4 科目與 Python 3 類型一次整理起來的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -23360,10 +23360,10 @@ window.STORE = {
     "cn": "以 2027 Digital SAT Math 800 為目標，想系統整理 Algebra·Advanced Math·PSDA·Geometry 的學生。"
    },
    "offer": {
-    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
-    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -23572,10 +23572,10 @@ window.STORE = {
     "cn": "以 2027 Digital SAT Reading & Writing 800 為目標，想系統整理 Craft & Structure·Information & Ideas·Conventions·Expression of Ideas 的學生。"
    },
    "offer": {
-    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
-    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
-    "jp": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
-    "cn": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help."
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "jp": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "cn": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help."
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -23784,10 +23784,10 @@ window.STORE = {
     "cn": "準備 AWS SAA-C03 考試、想系統整理四大領域的考生。"
    },
    "offer": {
-    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
-    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -24419,10 +24419,10 @@ window.STORE = {
     "cn": "準備 2027 學測國文（國綜·國寫）、想把古文十五·國學常識·閱讀素養·國寫一次整理起來的高中生與重考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -24627,10 +24627,10 @@ window.STORE = {
     "cn": "準備 2027 學測英文、想把單字·文法·閱讀·翻譯·寫作一次整理起來的高中生與重考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -24840,10 +24840,10 @@ window.STORE = {
     "cn": "準備 2027 學測數學（數A·數B）、想把 108 課綱五大主線一次整理起來的高中生與重考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -25048,10 +25048,10 @@ window.STORE = {
     "cn": "準備 2027 不動產經紀人考試、想把民法·土地法與稅法·經紀法規·不動產估價一次整理起來的考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -25256,10 +25256,10 @@ window.STORE = {
     "cn": "準備 2027 年公認仲介士 2次、想把 3 科目整理於一冊並以判例 60 選與實戰 100 題總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -25468,7 +25468,7 @@ window.STORE = {
     "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -25678,10 +25678,10 @@ window.STORE = {
     "cn": "準備 2027 年韓國療養保護士 CBT 考試、想把三科整理於一冊並以實技核心動作60選與實戰CBT 100題總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -25886,10 +25886,10 @@ window.STORE = {
     "cn": "準備 2027 年（第39回）介護福祉士國家考試、想系統整理4領域13科目並以實戰模擬100問與核心背誦·實務60選總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -26095,10 +26095,10 @@ window.STORE = {
     "cn": "準備 US CNA（認證護理助理）考試、想以一冊整理筆試知識與 25 項臨床技能，並以 100 題實戰模擬考總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -26308,10 +26308,10 @@ window.STORE = {
     "cn": "準備 2027 照顧服務員（17800）單一級技術士檢定，想以一冊整理學科知識與術科 7 大項目，並以 100 題實戰模擬考總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -26519,10 +26519,10 @@ window.STORE = {
     "cn": "準備 CompTIA Security+（SY0-701）考試、想以一冊整理五個領域，並以 15 題 PBQ 與 100 題實戰模擬考總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -26738,10 +26738,10 @@ window.STORE = {
     "cn": "準備基本情報技術者考試（FE）、想以一冊整理 科目A·科目B，並以 100 題實戰模擬與核心背誦·實務60選總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -26946,10 +26946,10 @@ window.STORE = {
     "cn": "準備 2027 年韓國資訊處理技師筆試·實技考試、想把筆試5科整理於一冊並以實技12類型·60選·實戰模擬100題總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -27155,10 +27155,10 @@ window.STORE = {
     "cn": "準備 2027 年韓國電氣技師筆試·實技考試、想把筆試5科整理於一冊並以實技12類型·60選·實戰模擬100題總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -27367,10 +27367,10 @@ window.STORE = {
     "cn": "準備 2026 年改版 PMP 考試、想以一冊整理三大領域·26 項任務與 EVM，並以 60 則練習與 100 題實戰模擬考總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -27583,10 +27583,10 @@ window.STORE = {
     "cn": "以新制多益 TOEIC 900 金色證書為目標，想以一冊整理 Part 1~7 題型，並以商務 60 選與 100 題實戰模擬考總複習的臺灣考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -27793,10 +27793,10 @@ window.STORE = {
     "cn": "以新形式 TOEIC L&R 900 分為目標，想以一冊整理 Part 1~7 題型，並以商務 60 選與 100 題實戰模擬總複習的日本考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -28002,10 +28002,10 @@ window.STORE = {
     "cn": "以 2027 TOEIC L&R 900+ 為目標，想以一冊整理 Part 1~7 題型，並以商務 60 選與 100 題實戰模擬總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -28212,10 +28212,10 @@ window.STORE = {
     "cn": "準備 2026 NCLEX-RN、想以一冊整理考試範圍與 NGN 臨床判斷，並以 100 題實戰與 100 則解析總複習的護理師考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -28632,10 +28632,10 @@ window.STORE = {
     "cn": "準備 2027 護理師國考、想以一冊整理 5 大考科與臨床情境判讀，並以 100 題實戰與 100 題詳解總複習的臺灣護理師考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -28842,10 +28842,10 @@ window.STORE = {
     "cn": "準備 2027 年（第116回）日本 看護師國家考試、想以一冊整理出題基準 11 科目與狀況設定問題判讀，並以 100 題實戰與 100 題詳解總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -29053,10 +29053,10 @@ window.STORE = {
     "cn": "準備 2027 年（第 67 屆）韓國護理師國家考試、想以一冊整理 8 科目理論與臨床統合案例，並以 100 題實戰與 100 題詳解總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -29264,10 +29264,10 @@ window.STORE = {
     "cn": "準備 2027 年（第 25 屆）韓國社會福利士 1 級國家考試、想以一冊整理 8 領域理論與高難度案例，並以 100 題實戰與 100 題詳解總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -29473,10 +29473,10 @@ window.STORE = {
     "cn": "準備 2027 美國房地產執照考試、想以一冊整理 10 大領域理論與計算題，並以 100 題實戰與 100 則解析總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -29891,10 +29891,10 @@ window.STORE = {
     "cn": "準備 2027 記帳士國考、想以一冊整理四大專業科目理論與申報計算，並以 100 題實戰與 100 題詳解總複習的臺灣考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -30108,10 +30108,10 @@ window.STORE = {
     "cn": "準備 2027 年韓國 電腦活用能力 1 級筆試·實技，想以一冊整理 3 科目理論與 Excel·Access 實技，並以考前核心 60 選與實戰模擬 100 題總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -30325,10 +30325,10 @@ window.STORE = {
     "cn": "準備 2027 年美國 CPA Exam FAR、想以一冊整理 US GAAP·ASC 全領域與 TBS 12 案例，並以核心 60 選與實戰 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -30548,10 +30548,10 @@ window.STORE = {
     "cn": "準備 2027 年韓國史能力檢定考試（심화）1~3 級，想以一冊整理自史前到現代史，並以考前核心 60 選與實戰模擬 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -30774,10 +30774,10 @@ window.STORE = {
     "cn": "準備 2027 年台灣高普考與地方特考一般行政，想以一冊整理行政法、行政學、政治學與公共政策，並以實戰 100 題與詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -30997,10 +30997,10 @@ window.STORE = {
     "cn": "準備 2027 年 CompTIA A+ V15 Core 1（220-1201）· Core 2（220-1202）、想以一冊整理全領域與 12 個 PBQ 案例，並以核心 60 選與實戰 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -31219,10 +31219,10 @@ window.STORE = {
     "cn": "準備 2027 年職業諮詢士2級筆試與實技，想以一冊整理5科，並以實技主觀式12大類型與考前核心60選、實戰模擬100題·詳解100總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -31444,7 +31444,7 @@ window.STORE = {
     "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -31661,10 +31661,10 @@ window.STORE = {
     "cn": "準備 2027 年住宅管理士（補）1次與2次，想以一冊整理5科，並以2次主觀式·計算12大類型與考前核心60選、實戰模擬100題·詳解100總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -31888,10 +31888,10 @@ window.STORE = {
     "cn": "準備 2027 年 CFA Level I，想以一冊整理 10 大主題與 12 個 Item-Set 案例，並以核心 60 選與實戰 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -32121,10 +32121,10 @@ window.STORE = {
     "cn": "準備 2027 年領隊·導遊人員評量測驗（華語導遊·華語領隊·外語導遊·外語領隊），想以一冊整理觀光法規、民法旅遊、領隊實務與導遊實務，並以實戰 100 題與詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -32346,7 +32346,7 @@ window.STORE = {
     "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -32570,10 +32570,10 @@ window.STORE = {
     "cn": "準備 2027 年新日檢 JLPT N1，想以一冊整理文字語彙、文法、讀解與聽解，並以 N1 核心文型 120 選、直前核心 60 選與實戰模擬 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -32801,10 +32801,10 @@ window.STORE = {
     "cn": "同時準備 2027 年電算會計1級與電算稅務2級，想以一冊整理財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務，並以考前核心60選、實戰模擬100題·詳解100總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -33031,10 +33031,10 @@ window.STORE = {
     "cn": "準備 2027 年 CompTIA Network+ N10-009（V9），想以一冊整理 5 大領域、19 個埠與協定、子網路·VLSM·IPv6、路由·交換·無線·安全·疑難排解與 12 個 PBQ 案例，並以核心 60 選、實戰 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -33267,7 +33267,7 @@ window.STORE = {
     "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -33494,10 +33494,10 @@ window.STORE = {
     "cn": "準備 2027 信託業業務人員（信託業務專業測驗），想把 信託法·信託業法·信託稅制 與 特定金錢信託·有價證券信託·不動產信託·保管銀行·金融資產證券化 等實務科目一次整理起來的考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -33726,10 +33726,10 @@ window.STORE = {
     "cn": "準備 2027 年 SQLD（SQL 開發者），想把資料建模·SQL 基本·SQL 活用·管理語法與高分 12 大陷阱模式、考前核心 60 選·實戰模擬 100 題一次整理起來的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -33956,10 +33956,10 @@ window.STORE = {
     "cn": "準備 2027 年 Microsoft Azure Administrator (AZ-104)，想以一冊整理 Entra ID·Azure RBAC·原則與鎖定、儲存體備援·SAS·Blob 保護、VM·VMSS·ARM·Bicep·App Service·容器、VNet·NSG·負載平衡·VPN·ExpressRoute、監控·備份·Site Recovery，並以核心 60 選、實戰 100 題·詳解 100 總複習的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -34198,10 +34198,10 @@ window.STORE = {
     "cn": "準備 2027 年 ADSP（資料分析準專家），想把資料的理解·資料分析規劃·資料分析與高分 12 大計算與陷阱模式、考前核心 60 選·實戰模擬 100 題一次整理起來的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -34414,7 +34414,7 @@ window.STORE = {
     "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -34641,10 +34641,10 @@ window.STORE = {
     "cn": "準備 2027 不動產經紀營業員專業訓練暨測驗，想把不動產經紀業管理條例·民法·土地法·平均地權條例 2.0·實價登錄 2.0·不動產稅制一次整理起來的考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -34876,10 +34876,10 @@ window.STORE = {
     "cn": "準備 2027 韓國駕照筆試（1種·2種普通），想把道路交通法用語·駕照制度·信號·標誌·通行方法·停車·停靠·速度·酒駕·記點以示意圖表與考前核心 60 選·實戰模擬 100 題一次整理起來的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
-    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 평생 소장합니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
+    "kr": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "en": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "jp": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다.",
+    "cn": "결제 후 웹 리더로 바로 열람합니다. 설치도 회원가입도 없고, 한 번 결제하면 계속 볼 수 있습니다. 휴대폰·태블릿·PC 어디서든 열립니다. 디지털 상품 특성상 열람 후에는 환불이 어렵고, 화면이 열리지 않거나 잘못된 경우 다시 안내해 드립니다."
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -35084,10 +35084,10 @@ window.STORE = {
     "cn": "準備 AWS Certified Cloud Practitioner（CLF-C02）考試、想系統整理四大領域的考生。"
    },
    "offer": {
-    "kr": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
-    "en": "Opens in the web reader right after payment. No installation, no account, and yours for life on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "kr": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
+    "en": "Opens in the web reader right after payment. No installation, no account, and yours to keep on phone, tablet and PC. As with any digital product, refunds are not possible after viewing — if a screen will not open or the content is wrong, we will help.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -35292,10 +35292,10 @@ window.STORE = {
     "cn": "準備 FINRA SIE 考試、想系統整理四大章節的考生。"
    },
    "offer": {
-    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 평생 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
+    "kr": "결제 후 웹 리더로 바로 읽을 수 있습니다. 설치도 회원가입도 없이 한 번의 결제로 보관하며 스마트폰·태블릿·PC에서 열 수 있습니다. 디지털 상품 특성상 열람 후 환불은 어렵지만, 화면이 열리지 않거나 내용이 다른 경우 안내해 드립니다.",
     "en": "Read instantly in the web reader after payment. No install or sign-up; keep it forever after a single payment on phone, tablet or PC. Digital goods are non-refundable after viewing, but we will help if a screen does not open or content differs.",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -35515,7 +35515,7 @@ window.STORE = {
     "kr": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "en": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
     "jp": "決済後すぐにウェブリーダーで読めます。インストールも会員登録も不要、一度の決済で永久に保持できます。スマホ・タブレット・PCで開けます。デジタル商品の性質上、閲覧後の返金はできませんが、画面が開けない・内容が違う場合はご案内します。",
-    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付款終身保存，手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
+    "cn": "付款後可立即在網頁閱讀器閱讀。無需安裝或註冊，一次付費・隨時下載（無訂閱），手機·平板·電腦皆可開啟。數位商品特性上，瀏覽後恕不退款，但若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",
@@ -35733,10 +35733,10 @@ window.STORE = {
     "cn": "準備 2027 人身保險業務員資格測驗，想把保險法規·保險實務一次整理起來的考生。"
    },
    "offer": {
-    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
-    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款永久保存，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
+    "kr": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "en": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "jp": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。",
+    "cn": "付款後立即以網頁閱讀器開啟。無需安裝、免費體驗，一次付款，手機、平板、電腦都能開啟。數位商品瀏覽後無法退款；若畫面無法開啟或內容有誤，我們會協助處理。"
    },
    "editionNote": {
     "kr": "이 상품의 판매 언어: {langs}. 표시된 언어로는 아직 판매하지 않습니다.",

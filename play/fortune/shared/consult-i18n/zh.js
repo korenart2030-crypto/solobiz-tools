@@ -4,14 +4,14 @@ window.CONSULT_I18N = {
  "dateLocale": "zh-TW",
  "sttLang": "zh-TW",
  "metaTitle": "AI 精密人生諮詢 — 八字・塔羅・流年・生活煩惱綜合分析（NT$80・共 7 次）| KORENART PRESS",
- "metaDesc": "以八字・塔羅・流年與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。NT$80 可問 7 次，付款後 72 小時內隨時接著問，並可用無廣告的 A4 列印／PDF 永久保存。",
+ "metaDesc": "以八字・塔羅・流年與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。NT$80 可問 7 次，付款後 72 小時內隨時接著問，並可用無廣告的 A4 列印／PDF 保存。",
  "brand": "KORENART PRESS",
  "back": "← 回到八字命盤",
  "badge": "推薦",
  "heroTitle": "🔮 AI 精密人生諮詢",
  "heroSub": "以正統八字、紫微斗數、塔羅與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。不因心情起伏或時間倉促而馬虎，從命盤、大運、流年到生活中的煩惱一步一步仔細分析。",
  "honest": "由 AI 為你解答，不是真人命理師 — 以正統公式與資料逐項推算。",
- "engineLine": "經全球驗證的最新 AI 引擎（OpenAI API）＋ 八字・紫微斗數專用分析系統 — 與一般聊天 AI 不同，自動排出命盤與大運、72 小時連續諮詢、無廣告的 A4／PDF 永久保存，一次到位。",
+ "engineLine": "經全球驗證的最新 AI 引擎（OpenAI API）＋ 八字・紫微斗數專用分析系統 — 與一般聊天 AI 不同，自動排出命盤與大運、72 小時連續諮詢、無廣告的 A4／PDF 保存，一次到位。",
  "enginePowered": "powered by OpenAI API",
  "tableTitle": "AI 精密人生諮詢方案",
  "rows": [
@@ -33,7 +33,7 @@ window.CONSULT_I18N = {
   ],
   [
    "保存",
-   "諮詢紀錄 A4 列印・PDF 永久保存（廣告・聯盟 0%）"
+   "諮詢紀錄 A4 列印・PDF 保存（廣告・聯盟 0%）"
   ]
  ],
  "compareLabel": "單次付款",
@@ -46,7 +46,7 @@ window.CONSULT_I18N = {
   "大量資料交叉分析",
   "條理分明的結構化解讀",
   "不受時間壓迫、不因情緒起伏而動搖",
-  "A4／PDF 終身保存紀錄"
+  "A4／PDF 保存紀錄"
  ],
  "ctaStart": "開始諮詢 — NT$80",
  "ctaResume": "繼續諮詢",
@@ -58,7 +58,7 @@ window.CONSULT_I18N = {
  "libraryView": "再看一次",
  "libraryCountTpl": "{n} 筆・對話 {m} 則",
  "libraryTtsBadge": "🔊 含語音",
- "libraryKeepNote": "新提問限付款後 72 小時內 ・ 已收到的諮詢（文字・圖表・語音）用 Email 登入即可永久保存！",
+ "libraryKeepNote": "新提問限付款後 72 小時內 ・ 已收到的諮詢（文字・圖表・語音）用 Email 登入即可保存！",
  "saveBar": "💾 把這次諮詢（文字・圖表・語音）安全存到我的 Email，手機或電腦都能隨時重看",
  "saveBarBtn": "安全存到我的 Email",
  "savedBadge": "✓ 已存到 Email 收藏",
@@ -95,7 +95,7 @@ window.CONSULT_I18N = {
  "newSession": "開始新的諮詢",
  "printTitle": "AI 精密人生諮詢紀錄",
  "printSource": "來源 · KORENART · korenart.kr",
- "printKeepNote": "已收到的諮詢（文字・圖表・語音）在用 Email 登入後，會永久保存在「我的諮詢收藏」。",
+ "printKeepNote": "已收到的諮詢（文字・圖表・語音）在用 Email 登入後，會保存在「我的諮詢收藏」。",
  "spentAll": "已用完 7 次提問，請開始新的諮詢。",
  "expiredMsg": "對話保留期間（72 小時）已過。已收到的諮詢仍可查看；新的提問請開始新的諮詢。",
  "resumeHint": "你的付費諮詢正在這裡繼續。",
@@ -129,9 +129,9 @@ window.CONSULT_I18N = {
   "general": "用 AI 精密人生諮詢看得更深"
  },
  "promoCta": "查看 AI 精密人生諮詢 →",
- "promoMore": "NT$80 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 永久保存（廣告 0%）",
+ "promoMore": "NT$80 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 保存（廣告 0%）",
  "hubTitle": "有煩惱時 — 八字・塔羅・流年・生活煩惱綜合分析的 AI 精密人生諮詢",
- "hubDesc": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時 · A4 列印／PDF 永久保存（廣告 0%）",
+ "hubDesc": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時 · A4 列印／PDF 保存（廣告 0%）",
  "hubCta": "查看 AI 精密人生諮詢 →",
  "trustLine": "這不是單憑直覺或模糊的運勢。以東方命理（自動校正夏令時間的八字・五行・大運）× 西方分析（星盤・星座・塔羅）交叉比對，並以大量解讀資料系統整理出性格與運勢走向。",
  "preTitle": "開始前確認 — 不扣提問次數",
@@ -162,7 +162,7 @@ window.CONSULT_I18N = {
  "subCredCtaTpl": "🎁 用訂閱內含諮詢免費開始（尚餘 {n} 次）",
  "subCredNone": "本月內含的 AI 諮詢已全部使用 — 下個月將再贈送 1 次。",
  "subCredAnnualNote": "月訂閱：每月 1 次 · 年訂閱：迎賓 3 次＋每月 1 次＝每年 15 次",
- "subCredModalHint": "訂閱內含諮詢不需額外付費即可開始（72 小時 · A4/PDF 永久保存）。",
+ "subCredModalHint": "訂閱內含諮詢不需額外付費即可開始（72 小時 · A4/PDF 保存）。",
  "errSubRequired": "此禮遇僅限訂閱會員 — 僅在訂閱有效期內可使用內含諮詢。",
  "errNoCredit": "本月內含的 AI 諮詢已全部使用 — 下個月將再贈送 1 次。",
  "heroSubtitle": "八字・塔羅・流年・生活煩惱綜合分析",
