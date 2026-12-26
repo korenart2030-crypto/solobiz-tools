@@ -2231,6 +2231,7 @@
   function pickleUnlockedSlug(slug) {
     try { return !!(window.KorenartGate && window.KorenartGate.pickleUnlocked && window.KorenartGate.pickleUnlocked(slug)); } catch (e) { return false; }
   }
+  var KP_GATE_EARN_TXT = {"ko":"🎫 무료 열람권 받고 바로 전체 보기","en":"🎫 Get a free pass and read it all","ja":"🎫 無料閲覧券を受け取って全文読む","zh":"🎫 領取免費閱覽券，立即讀全書","de":"🎫 Gratis-Lesepass holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
   function renderGateCreditCta() {
     var b = document.getElementById("mz-gate-credit-cta");
     if (!b) return;
@@ -2243,7 +2244,15 @@
       b.hidden = false;
       b.textContent = String(CREDIT_CTA[lang] || CREDIT_CTA.ko).replace(/\{N\}/g, String(n)).replace(/\{M\}/g, String(Math.max(0, n - 1)));
       b.setAttribute("data-km-slug", slug);
+      delete b.dataset.kmEarn;
+      b.style.display='';
       b.setAttribute("data-km-left", String(n));
+    } else if (locked) {
+      disarmCreditCta(b);
+      b.hidden=false; b.style.display='';
+      b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
+      delete b.dataset.kmLeft;
+      b.textContent=KP_GATE_EARN_TXT[currentLang()]||KP_GATE_EARN_TXT.ko;
     } else {
       b.hidden = true;
     }
@@ -2382,6 +2391,13 @@
     if(e.target.closest && e.target.closest('.mz-gate__x,.km-x,#km-overlay .km-close')) disarmCreditCta(null);
   },true);
   function doCreditCta(el) {
+    if (el.dataset.kmEarn==='1') {
+      var gate=document.getElementById('mz-gate');
+      if (!gate || !gate.contains(el)) { if(window.KorenartGate) KorenartGate.open(); return; }
+      var target=gate.querySelector('#kp-gate-zero')||gate.querySelector('#mz-gate-pickle-aux');
+      if(target) target.scrollIntoView({block:'start',behavior:'smooth'});
+      return;
+    }
     var lang = currentLang();
     var pi = pathInfo();
     if (bookSpendPending) return;
@@ -3398,6 +3414,7 @@
         '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
     } else {
       h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
+      h += '<a class="km-btn" data-km-earn-link="1" href="/store/'+esc(lang)+'/">'+esc(KP_GATE_EARN_TXT[lang]||KP_GATE_EARN_TXT.ko)+'</a>';
     }
     h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p></section>";
 

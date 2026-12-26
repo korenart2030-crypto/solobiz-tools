@@ -2564,6 +2564,7 @@
      · 0장: 완료한 단계(이메일 등록·AI 미션·초대 한도)는 숨기고, 남은 획득 길(게임·2,000만 냥 교환·반려친구·쇼핑·설치)만
      · 단권 구매·구독하기는 항상 노출(구매 블록 유지)
      · 비구독자에게만 맨 아래 1줄 구독 추천(구독자는 0건) */
+  var KP_GATE_EARN_TXT = window.KP_GATE_EARN_TXT = {"ko":"🎫 무료 열람권 받고 바로 전체 보기","en":"🎫 Get a free pass and read it all","ja":"🎫 無料閲覧券を受け取って全文読む","zh":"🎫 領取免費閱覽券，立即讀全書","de":"🎫 Gratis-Lesepass holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
   var KP_GATE_CREDIT_TXT = {
     ko: '🎫 열람권 1장 쓰고 바로 전체 보기 ({N}장 → {M}장)',
     en: '🎫 Use 1 pass and read the whole book now ({N} → {M})',
@@ -2600,7 +2601,13 @@
     /* ① 1장+ 보유 → 최상단 열람권 CTA */
     var b = g.querySelector('#mz-gate-credit-cta');
     if (b && b.dataset.kmArmed !== '1') {
-      if (led >= 1 && !unlocked) {
+      if (!unlocked && led < 1) {
+        b.hidden=false; b.style.display='';
+        b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
+        delete b.dataset.kmLeft;
+        if (b.textContent !== KP_GATE_EARN_TXT[lg]) b.textContent=KP_GATE_EARN_TXT[lg]||KP_GATE_EARN_TXT.ko;
+      } else if (!unlocked) {
+        delete b.dataset.kmEarn;
         var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
         b.hidden = false; b.style.display = '';
         b.textContent = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
@@ -2682,7 +2689,13 @@
       for (var i = 0; i < boxes.length; i++) {
         var b = boxes[i].querySelector('[data-kp-inline-credit]');
         if (!b || b.dataset.kmArmed === '1') continue;
-        if (led >= 1 && !unlocked) {
+        if (!unlocked && led < 1) {
+          b.hidden=false; b.style.display='';
+          b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
+          delete b.dataset.kmLeft;
+          if (b.textContent !== KP_GATE_EARN_TXT[lg]) b.textContent=KP_GATE_EARN_TXT[lg]||KP_GATE_EARN_TXT.ko;
+        } else if (!unlocked) {
+          delete b.dataset.kmEarn;
           b.hidden = false; b.style.display = '';
           var txt = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
           if (b.textContent !== txt) b.textContent = txt;
