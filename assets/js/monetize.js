@@ -142,7 +142,7 @@
   w.KPInline={mount:mount,update:update,hidden:hidden};
   function hubActions(){
     var section=location.pathname.split('/').slice(1,-2).join('/');
-    if(!['store','pet','play/tarot'].includes(section)||d.getElementById('kp-hub-actions'))return;
+    if(!['store','pet','play/tarot','play/brain'].includes(section)||d.getElementById('kp-hub-actions'))return;
     var host=d.querySelector('main');if(!host)return;
     var row=elem('div','kp-hub-actions');row.id='kp-hub-actions';
     row.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:calc(100% - 32px);max-width:1120px;margin:14px auto;box-sizing:border-box';
