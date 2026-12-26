@@ -292,7 +292,6 @@
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
       c.slug = m[1]; c.page = "read"; c.free = isFreeSlug(m[1]);
       /* W153 W152-05: de/fr/es 리더 안전 부착 — 게이트/잠금 없이 제휴·광고만 (속성 1개로 제어) */
-      if (document.documentElement.getAttribute("data-mz-read-free") === "1") c.free = true;
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
       c.lang = pageLang();
@@ -1202,13 +1201,13 @@
 
 
   var REF_ABUSE_NOTE = {
-    ko: "정상 참여 건에 한해 지급돼요. 이 스토어의 초대 링크로 친구가 가입하면 지급돼요.",
-    en: "Rewards are granted for genuine referrals only. Only this store’s own invitation link counts.",
-    ja: "正常な招待のみが対象です。このストア専用の招待リンクのみ有効です。",
-    zh: "僅限正常邀請可獲得獎勵。僅限本商店專用的邀請連結。",
-    de: "Nur echte, gültige Empfehlungen werden vergütet. Nur der store-eigene Einladungslink zählt.",
-    fr: "Seules les invitations authentiques sont récompensées. Seul le lien d’invitation de cette boutique compte.",
-    es: "Solo se premian las invitaciones genuinas. Solo cuenta el enlace de invitación de esta tienda."
+    "ko": "친구가 내 링크로 무료 가입을 마치면 열람권 3장이 바로 들어와요.",
+    "en": "When a friend finishes free sign-up through your link, 3 book passes arrive right away.",
+    "ja": "友だちがあなたのリンクから無料登録を完了すると、閲覧券3枚がすぐに入ります。",
+    "zh": "朋友透過你的連結完成免費註冊後，3 張閱覽券會立刻入帳。",
+    "de": "Sobald ein Freund sich über Ihren Link kostenlos anmeldet, erhalten Sie sofort 3 Lesepässe.",
+    "fr": "Dès qu’un ami termine son inscription gratuite via votre lien, vous recevez aussitôt 3 pass de lecture.",
+    "es": "En cuanto un amigo completa su registro gratis con tu enlace, recibes al instante 3 pases de lectura."
   };
   var PICKLE_INVITE_TXT = {
     ko: {
@@ -2161,69 +2160,117 @@
   var MZ_READY = false;   /* monetize 초기화 완료 여부 (회원 열람권 해제가 먼저 도착할 수 있다) */
 
   var GATE_TXT = {
-    ko: {
-      badge: "🔒 무료 미리보기 {p}% · 광고 포함",
-      title: "무료 미리보기가 끝났어요!",
-      sub: "전체 본문·도표·체크리스트·도구 웹 바로보기 1회 결제 · 추가 결제 없음",
-      buy: "이 책만 구매하기",
-      note: "💎 책 구매 시 광고 없음 · 1회 결제 · 추가 결제 없음 (결제 이메일에서도 언제든 다시 열기)",
-      pass: "💎 광고·미션 없이 깔끔하게 보기 — 월 ₩2,900 구독하기",
-      passSoon: "",
-      store: "상품 상세 보기",
-      unlockLabel: "이미 구매하셨나요?",
-      placeholder: "구매 코드 입력 (예: KORENART2027)",
-      confirm: "확인",
-      err: "코드를 확인해 주세요.",
-      close: "닫기",
-      ok: "잠금이 해제되었어요 — 전체 내용을 볼 수 있습니다."
+    "ko": {
+      "badge": "🔒 무료 미리보기 {p}% · 광고 포함",
+      "title": "무료 미리보기가 끝났어요!",
+      "sub": "전체 본문·도표·체크리스트·도구 웹 바로보기 1회 결제 · 추가 결제 없음",
+      "buy": "이 책만 구매하기",
+      "note": "💎 책 구매 시 광고 없음 · 1회 결제 · 추가 결제 없음 (결제 이메일에서도 언제든 다시 열기)",
+      "pass": "💎 광고·미션 없이 깔끔하게 보기 — 월 ₩2,900 구독하기",
+      "passSoon": "",
+      "store": "상품 상세 보기",
+      "unlockLabel": "이미 구매하셨나요?",
+      "placeholder": "구매 코드 입력 (예: KORENART2027)",
+      "confirm": "확인",
+      "err": "코드를 확인해 주세요.",
+      "close": "닫기",
+      "ok": "잠금이 해제되었어요 — 전체 내용을 볼 수 있습니다."
     },
-    en: {
-      badge: "🔒 Free preview {p}% · Ads included",
-      title: "You've reached the end of the free preview!",
-      sub: "The full book, charts, checklists and tools in the web reader — yours to keep",
-      buy: "Buy this book",
-      note: "💎 Ad-free when you buy · Full book, charts, checklists and tools in the web reader — keep (reopen anytime from your receipt email)",
-      pass: "💎 Ad-free monthly — $2.99/mo · Apple Pay · Google Pay",
-      passSoon: "",
-      store: "View product page",
-      unlockLabel: "Already purchased?",
-      placeholder: "Enter your code (e.g. KORENART2027)",
-      confirm: "Unlock",
-      err: "Please check your code.",
-      close: "Close",
-      ok: "Unlocked — the full content is now available."
+    "en": {
+      "badge": "🔒 Free preview {p}% · Ads included",
+      "title": "You've reached the end of the free preview!",
+      "sub": "The full book, charts, checklists and tools in the web reader — yours to keep",
+      "buy": "Buy this book",
+      "note": "💎 Ad-free when you buy · Full book, charts, checklists and tools in the web reader — keep (reopen anytime from your receipt email)",
+      "pass": "💎 Ad-free monthly — $2.99/mo · Apple Pay · Google Pay",
+      "passSoon": "",
+      "store": "View product page",
+      "unlockLabel": "Already purchased?",
+      "placeholder": "Enter your code (e.g. KORENART2027)",
+      "confirm": "Unlock",
+      "err": "Please check your code.",
+      "close": "Close",
+      "ok": "Unlocked — the full content is now available."
     },
-    ja: {
-      badge: "🔒 無料プレビュー {p}% · 広告あり",
-      title: "無料プレビューはここまでです！",
-      sub: "本編・図解・チェックリスト・ツールをWeb上で読めます",
-      buy: "この本を購入",
-      note: "💎 購入すると広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからも再閲覧可）",
-      pass: "💎 広告なしの月額サブスク（¥390/月）— Apple Pay・Google Pay",
-      passSoon: "",
-      store: "商品ページを見る",
-      unlockLabel: "すでに購入済みですか？",
-      placeholder: "購入コードを入力（例: KORENART2027）",
-      confirm: "確認",
-      err: "コードをご確認ください。",
-      close: "閉じる",
-      ok: "ロックを解除しました — 全文を閲覧できます。"
+    "ja": {
+      "badge": "🔒 無料プレビュー {p}% · 広告あり",
+      "title": "無料プレビューはここまでです！",
+      "sub": "本編・図解・チェックリスト・ツールをWeb上で読めます",
+      "buy": "この本を購入",
+      "note": "💎 購入すると広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからも再閲覧可）",
+      "pass": "💎 広告なしの月額サブスク（¥390/月）— Apple Pay・Google Pay",
+      "passSoon": "",
+      "store": "商品ページを見る",
+      "unlockLabel": "すでに購入済みですか？",
+      "placeholder": "購入コードを入力（例: KORENART2027）",
+      "confirm": "確認",
+      "err": "コードをご確認ください。",
+      "close": "閉じる",
+      "ok": "ロックを解除しました — 全文を閲覧できます。"
     },
-    zh: {
-      badge: "🔒 免費試閱 {p}% · 含廣告",
-      title: "免費試閱到此結束！",
-      sub: "完整正文・圖表・檢查表・工具 網頁直接讀",
-      buy: "購買這本書",
-      note: "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀（可隨時從確認信再開啟）",
-      pass: "💎 無廣告月費訂閱（US$2.99/月）— Apple Pay・Google Pay",
-      passSoon: "",
-      store: "查看商品頁面",
-      unlockLabel: "已經購買過了？",
-      placeholder: "輸入購買代碼（例如 KORENART2027）",
-      confirm: "確認",
-      err: "請確認代碼。",
-      close: "關閉",
-      ok: "已解鎖 — 可以閱讀完整內容了。"
+    "zh": {
+      "badge": "🔒 免費試閱 {p}% · 含廣告",
+      "title": "免費試閱到此結束！",
+      "sub": "完整正文・圖表・檢查表・工具 網頁直接讀",
+      "buy": "購買這本書",
+      "note": "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀（可隨時從確認信再開啟）",
+      "pass": "💎 無廣告月費訂閱（US$2.99/月）— Apple Pay・Google Pay",
+      "passSoon": "",
+      "store": "查看商品頁面",
+      "unlockLabel": "已經購買過了？",
+      "placeholder": "輸入購買代碼（例如 KORENART2027）",
+      "confirm": "確認",
+      "err": "請確認代碼。",
+      "close": "關閉",
+      "ok": "已解鎖 — 可以閱讀完整內容了。"
+    },
+    "de": {
+      "badge": "🔒 Kostenlose Leseprobe {p}% · mit Werbung",
+      "title": "Die kostenlose Leseprobe endet hier!",
+      "sub": "Ganzer Text, Grafiken, Checklisten und Tools direkt im Web lesen – einmalige Zahlung, keine weiteren Kosten",
+      "buy": "Dieses Buch kaufen",
+      "note": "💎 Werbefrei beim Kauf · einmalige Zahlung · keine Folgekosten (jederzeit über die Kauf-E-Mail erneut öffnen)",
+      "pass": "💎 Werbefrei lesen – 2,99 €/Monat abonnieren",
+      "passSoon": "",
+      "store": "Produktseite ansehen",
+      "unlockLabel": "Schon gekauft?",
+      "placeholder": "Kaufcode eingeben (z. B. KORENART2027)",
+      "confirm": "Entsperren",
+      "err": "Bitte prüfen Sie Ihren Code.",
+      "close": "Schließen",
+      "ok": "Freigeschaltet – Sie können jetzt den gesamten Inhalt lesen."
+    },
+    "fr": {
+      "badge": "🔒 Aperçu gratuit {p}% · avec publicité",
+      "title": "L’aperçu gratuit s’arrête ici !",
+      "sub": "Tout le livre, les graphiques, les listes et les outils à lire directement sur le web – paiement unique, sans frais supplémentaires",
+      "buy": "Acheter ce livre",
+      "note": "💎 Sans publicité à l’achat · paiement unique · sans frais supplémentaires (à rouvrir à tout moment depuis l’e-mail d’achat)",
+      "pass": "💎 Lire sans pub – s’abonner à 2,99 €/mois",
+      "passSoon": "",
+      "store": "Voir la page du produit",
+      "unlockLabel": "Déjà acheté ?",
+      "placeholder": "Saisissez votre code d’achat (ex. : KORENART2027)",
+      "confirm": "Débloquer",
+      "err": "Veuillez vérifier votre code.",
+      "close": "Fermer",
+      "ok": "Débloqué – vous pouvez maintenant lire tout le contenu."
+    },
+    "es": {
+      "badge": "🔒 Vista previa gratis {p}% · con anuncios",
+      "title": "¡Aquí termina la vista previa gratuita!",
+      "sub": "Todo el texto, gráficos, listas y herramientas para leer directo en la web – pago único, sin cargos adicionales",
+      "buy": "Comprar este libro",
+      "note": "💎 Sin anuncios al comprar · pago único · sin cargos adicionales (vuelve a abrirlo cuando quieras desde el correo de compra)",
+      "pass": "💎 Leer sin anuncios – suscribirse por 2,99 €/mes",
+      "passSoon": "",
+      "store": "Ver la página del producto",
+      "unlockLabel": "¿Ya lo compraste?",
+      "placeholder": "Escribe tu código de compra (p. ej.: KORENART2027)",
+      "confirm": "Desbloquear",
+      "err": "Revisa tu código, por favor.",
+      "close": "Cerrar",
+      "ok": "Desbloqueado – ya puedes leer todo el contenido."
     }
   };
 
@@ -2277,14 +2324,34 @@
 
   /* ② 광고 없이 보기 — 단건 구매가 아직 없을 때의 준비 중 안내 */
   var GATE_PAY_TXT = {
-    ko: { sep: "② 광고·미션 없이 보기",
-          pending: "⏳ 단독 구매는 심사 준비 중 — 위 이메일 등록으로 지금 무료로 먼저 읽어 보세요" },
-    en: { sep: "② Ad-free reading",
-          pending: "⏳ Single-book checkout is opening soon — read it free with the email above" },
-    ja: { sep: "② 広告なしで読む",
-          pending: "⏳ BOOTH での販売を準備中 — 上のメール登録ですぐ1冊無料" },
-    zh: { sep: "② 無廣告閱讀",
-          pending: "⏳ 全球信用卡結帳（Payhip）準備中 — 填信箱立即免費 1 本" }
+    "ko": {
+      "sep": "② 광고·미션 없이 보기",
+      "pending": "상품 상세에서 구매 방법을 확인하세요"
+    },
+    "en": {
+      "sep": "② Ad-free reading",
+      "pending": "See the product page for purchase options"
+    },
+    "ja": {
+      "sep": "② 広告なしで読む",
+      "pending": "商品ページで購入方法をご確認ください"
+    },
+    "zh": {
+      "sep": "② 無廣告閱讀",
+      "pending": "請至商品頁查看購買方式"
+    },
+    "de": {
+      "sep": "② Ohne Werbung lesen",
+      "pending": "Kaufmöglichkeiten auf der Produktseite"
+    },
+    "fr": {
+      "sep": "② Lecture sans publicité",
+      "pending": "Voir les options d’achat sur la page du produit"
+    },
+    "es": {
+      "sep": "② Leer sin anuncios",
+      "pending": "Consulta las opciones de compra en la página del producto"
+    }
   };
 
   /* ③ 무료 게임 놀이터 — ③ 블록 머리말·버튼 문구 (7개국 단일언어 · #31/#40) 2026-12-24 Wave 7: GAMEOK 명칭 제거 · 남색/흰색/오렌지 톤 */
@@ -2312,6 +2379,9 @@
     if (l.indexOf("en") === 0) return "en";
     if (l.indexOf("ja") === 0) return "ja";
     if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("de") === 0) return "de";
+    if (l.indexOf("fr") === 0) return "fr";
+    if (l.indexOf("es") === 0) return "es";
     return "ko";
   }
 
@@ -2366,7 +2436,7 @@
     }
     if (CHECKOUT && CHECKOUT.links && CHECKOUT.links[info.slug]) {
       var lk = CHECKOUT.links[info.slug];
-      info.url = lk[info.lang] || lk.ko || null;
+      info.url = lk[info.lang] || null;
     }
     if (!info.store) {
       var base = (CHECKOUT && CHECKOUT.mains) ? CHECKOUT.mains : {};
@@ -2577,13 +2647,55 @@
     es: '🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})'
   };
   var KP_GATE_HUB_TXT = {
-    ko: { head: '열람권 0장 — 이렇게 무료로 모아 보세요', nyang: '🪙 2,000만 냥 → 열람권 1장', pet: '🐾 반려친구 돌보기 (5회 완충 +1장)', shop: '🛒 쇼핑 혜택', install: '📲 바탕화면에 추가하기 (+3장)' },
-    en: { head: 'No passes left — collect more for free', nyang: '🪙 20M Coins → 1 pass', pet: '🐾 Care for your companion (5 fills → +1 pass)', shop: '🛒 Shopping perks', install: '📲 Add to home screen (+3 passes)' },
-    ja: { head: '閲覧券0枚 — 無料で集める方法', nyang: '🪙 2,000万両 → 閲覧券1枚', pet: '🐾 コンパニオンを育てる（5回で +1枚）', shop: '🛒 ショッピング特典', install: '📲 ホーム画面に追加（+3枚）' },
-    zh: { head: '沒有閱覽券了 — 這樣免費收集', nyang: '🪙 2,000萬金幣 → 閱覽券1張', pet: '🐾 照顧夥伴（5 次 +1 張）', shop: '🛒 購物優惠', install: '📲 加到主畫面（+3 張）' },
-    de: { head: 'Keine Pässe mehr – so sammelst du gratis', nyang: '🪙 20 Mio. Münzen → 1 Pass', pet: '🐾 Begleiter pflegen (5× → +1 Pass)', shop: '🛒 Shopping-Vorteile', install: '📲 Zum Startbildschirm (+3 Pässe)' },
-    fr: { head: 'Plus de passes — voici comment en gagner gratuitement', nyang: '🪙 20 M pièces → 1 passe', pet: '🐾 Prendre soin du compagnon (5× → +1 passe)', shop: '🛒 Avantages boutique', install: '📲 Ajouter à l’écran d’accueil (+3 passes)' },
-    es: { head: 'Sin pases — así consigues más gratis', nyang: '🪙 20 M monedas → 1 pase', pet: '🐾 Cuidar a tu compañero (5× → +1 pase)', shop: '🛒 Ventajas de tienda', install: '📲 Añadir a pantalla de inicio (+3 pases)' }
+    "ko": {
+      "head": "열람권 0장 — 이렇게 무료로 모아 보세요",
+      "nyang": "🪙 2,000만 냥 → 열람권 1장",
+      "pet": "🐾 반려친구 5번 돌보면 +1장",
+      "shop": "🛒 쇼핑 혜택",
+      "install": "📲 바탕화면에 추가하기 (+3장)"
+    },
+    "en": {
+      "head": "No passes left — collect more for free",
+      "nyang": "🪙 20M Coins → 1 pass",
+      "pet": "🐾 Care for your pet 5 times → +1 pass",
+      "shop": "🛒 Shopping perks",
+      "install": "📲 Add to home screen (+3 passes)"
+    },
+    "ja": {
+      "head": "閲覧券0枚 — 無料で集める方法",
+      "nyang": "🪙 2,000万両 → 閲覧券1枚",
+      "pet": "🐾 ペットのお世話5回で+1枚",
+      "shop": "🛒 ショッピング特典",
+      "install": "📲 ホーム画面に追加（+3枚）"
+    },
+    "zh": {
+      "head": "沒有閱覽券了 — 這樣免費收集",
+      "nyang": "🪙 2,000萬金幣 → 閱覽券1張",
+      "pet": "🐾 照顧寵物 5 次 → +1 張",
+      "shop": "🛒 購物優惠",
+      "install": "📲 加到主畫面（+3 張）"
+    },
+    "de": {
+      "head": "Keine Pässe mehr – so sammeln Sie gratis",
+      "nyang": "🪙 20 Mio. Münzen → 1 Pass",
+      "pet": "🐾 5× um Ihren Begleiter kümmern → +1 Pass",
+      "shop": "🛒 Shopping-Vorteile",
+      "install": "📲 Zum Startbildschirm (+3 Pässe)"
+    },
+    "fr": {
+      "head": "Plus de passes — voici comment en gagner gratuitement",
+      "nyang": "🪙 20 M pièces → 1 passe",
+      "pet": "🐾 5 soins à votre compagnon → +1 pass",
+      "shop": "🛒 Avantages boutique",
+      "install": "📲 Ajouter à l’écran d’accueil (+3 passes)"
+    },
+    "es": {
+      "head": "Sin pases — así consigues más gratis",
+      "nyang": "🪙 20 M monedas → 1 pase",
+      "pet": "🐾 Cuida a tu compañero 5 veces → +1 pase",
+      "shop": "🛒 Ventajas de tienda",
+      "install": "📲 Añadir a pantalla de inicio (+3 pases)"
+    }
   };
   var KP_GATE_SUBLINE_TXT = {
     ko: '매번 모으기 번거로우시다면? 월 ₩2,900 구독으로 광고 없이 바로 보기',
@@ -2788,6 +2900,7 @@
 
   /* 국가별 국내 결제 전용 — 잠금 창 구매 버튼은 해당 언어의 국내 결제처만 허용 */
   function domesticBuyOk(lang, url) {
+    if (/^(de|fr|es)$/.test(lang)) return false;
     url = String(url || "");
     if (!url) return false;
     if (lang === "ko") return /litt\.ly|upaper\.kr|marpple|kmong|yunu/i.test(url);
@@ -2842,10 +2955,9 @@
     var lang = shareLang();
     var bt = GATE_BLOCK_TXT[uiLang7()] || GATE_BLOCK_TXT.ko;
     kpZeroHeader(g,lang);
-    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
-    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
+    g.querySelector(".mz-gate__badge").style.display="none";
     g.querySelector(".mz-gate__title").textContent = t.title;
-    g.querySelector(".mz-gate__sub").textContent = t.sub;
+    g.querySelector(".mz-gate__sub").textContent = /^(de|fr|es)$/.test(lang) ? t.pass : t.sub;
     var put = function (sel, val) { var el = g.querySelector(sel); if (el) el.textContent = val || ""; };
     var show = function (el, on) { if (el) el.style.display = on ? "" : "none"; };
 
@@ -2924,7 +3036,8 @@
       buy.style.display = "";
       buy.textContent = t.buy + (info.price ? " — " + info.price : "");
       buy.href = info.store;
-      noteEl.textContent = t.note;
+      if (/^(de|fr|es)$/.test(lang)) buy.textContent=t.store;
+      noteEl.textContent = /^(de|fr|es)$/.test(lang) ? payTxt.pending : t.note;
     } else {
       buy.style.display = "none";
       buy.removeAttribute("href");
@@ -2935,8 +3048,7 @@
     if (passEl) {
       passEl.className = "mz-gate__pass";
       passEl.style.display = "";
-      if (lang === "ko" || lang === "en" || lang === "ja" || lang === "zh") { passEl.href = adFreeUrl(lang); passEl.target = "_blank"; passEl.textContent = t.pass; }
-      else { passEl.removeAttribute("href"); passEl.removeAttribute("target"); passEl.textContent = t.pass; passEl.className = "mz-gate__pass mz-gate__pass--soon"; }
+      passEl.href=adFreeUrl(lang); passEl.textContent=t.pass;
     }
     if (soonEl) { soonEl.textContent = t.passSoon || ""; show(soonEl, !!soonEl.textContent); }
     var store = g.querySelector(".mz-gate__store");
@@ -3212,10 +3324,41 @@
 
   /* ---------- 5a. 무료 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
   var PROGRESS_TXT = {
-    ko: { pre: "📖 앞 {P}% 무료 · 나머지 {R}%는 ", open: "광고 없이 열기 →", now: "지금 {C}/{N}장 · 전체의 {Q}%" },
-    en: { pre: "📖 {P}% free · Read the rest {R}% ", open: "ad-free →", now: "Now page {C}/{N} · {Q}% of the book" },
-    ja: { pre: "📖 先頭{P}%無料 · 残り{R}%は", open: "広告なしで読む →", now: "現在 {C}/{N}章 · 全体の {Q}%" },
-    zh: { pre: "📖 前{P}%免費 · 其餘{R}%", open: "無廣告閱讀 →", now: "目前 {C}/{N}章 · 全書的 {Q}%" }
+    "ko": {
+      "pre": "📖 앞 {P}% 무료 · 나머지 {R}%는 ",
+      "open": "광고 없이 열기 →",
+      "now": "지금 {C}/{N}장 · 전체의 {Q}%"
+    },
+    "en": {
+      "pre": "📖 {P}% free · Read the rest {R}% ",
+      "open": "ad-free →",
+      "now": "Now page {C}/{N} · {Q}% of the book"
+    },
+    "ja": {
+      "pre": "📖 先頭{P}%無料 · 残り{R}%は",
+      "open": "広告なしで読む →",
+      "now": "現在 {C}/{N}章 · 全体の {Q}%"
+    },
+    "zh": {
+      "pre": "📖 前{P}%免費 · 其餘{R}%",
+      "open": "無廣告閱讀 →",
+      "now": "目前 {C}/{N}章 · 全書的 {Q}%"
+    },
+    "de": {
+      "pre": "📖 Die ersten {P}% gratis · die restlichen {R}% ",
+      "open": "ohne Werbung lesen →",
+      "now": "Jetzt Seite {C}/{N} · {Q}% des Buches"
+    },
+    "fr": {
+      "pre": "📖 Les {P}% premiers gratuits · les {R}% restants ",
+      "open": "lire sans pub →",
+      "now": "Page {C}/{N} · {Q}% du livre"
+    },
+    "es": {
+      "pre": "📖 El {P}% inicial es gratis · el {R}% restante ",
+      "open": "leer sin anuncios →",
+      "now": "Página {C}/{N} · {Q}% del libro"
+    }
   };
   function mountProgress(total, limit, getCur) {
     if (C.page !== "read" || C.free || isAdFreeOrTrial()) return;
@@ -3338,8 +3481,7 @@
     invBtn.addEventListener("click", function () { openGate(); });
     var pa = box.querySelector("a.mz-gate__pass");
     var sn = box.querySelector(".mz-gate__soon");
-    if (ilang === "ko" || ilang === "en" || ilang === "ja" || ilang === "zh") { pa.href = adFreeUrl(ilang); pa.textContent = t.pass; }
-    else { pa.style.display = "none"; pa.removeAttribute("href"); pa.textContent = t.pass; sn.textContent = t.pass; }
+    pa.href=adFreeUrl(ilang); pa.textContent=t.pass;
     if (!sn.textContent) sn.style.display = "none";
     var a = box.querySelector("a.mz-gate__buy");
     var msg = box.querySelector(".mz-gate-inline__msg");
@@ -3889,10 +4031,41 @@
     return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; });
   }
   var TRIPLE_TXT = {
-    ko: { aff: "이 자료와 함께 쓰면 좋은 도구", badge: "추천", note: "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." },
-    en: { aff: "Tools that go with this", badge: "PICK", note: "As an Amazon Associate we earn from qualifying purchases. (Amazon.com · Amazon.co.uk)" },
-    ja: { aff: "この資料と一緒に使う道具", badge: "おすすめ", note: "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。" },
-    zh: { aff: "配套實用工具", badge: "推薦", note: "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。" }
+    "ko": {
+      "aff": "이 자료와 함께 쓰면 좋은 도구",
+      "badge": "추천",
+      "note": "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    },
+    "en": {
+      "aff": "Tools that go with this",
+      "badge": "PICK",
+      "note": "As an Amazon Associate we earn from qualifying purchases. (Amazon.com · Amazon.co.uk)"
+    },
+    "ja": {
+      "aff": "この資料と一緒に使う道具",
+      "badge": "おすすめ",
+      "note": "※ Amazonのアソシエイトとして、KORENART PRESSは適格販売により収入を得ています。"
+    },
+    "zh": {
+      "aff": "配套實用工具",
+      "badge": "推薦",
+      "note": "作為 Amazon Associates 成員，我們會從符合條件的購買中獲得佣金。"
+    },
+    "de": {
+      "aff": "Tools, die dazu passen",
+      "badge": "TIPP",
+      "note": "Als Amazon-Partner verdienen wir an qualifizierten Verkäufen."
+    },
+    "fr": {
+      "aff": "Des outils qui vont avec",
+      "badge": "CHOIX",
+      "note": "En tant que Partenaire Amazon, nous percevons une commission sur les achats remplissant les conditions requises."
+    },
+    "es": {
+      "aff": "Herramientas que van bien con esto",
+      "badge": "RECOMENDADO",
+      "note": "Como Afiliados de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables."
+    }
   };
   function affMiniFor() {
     var lang = C.lang || "ko";
@@ -4880,16 +5053,22 @@
   });
   /*::MZ_FIGZOOM_20261221:: 2026-12-21 공용 리더 — 도표 클릭 전체화면 확대 토글 + 작은 SVG 글씨 최소 크기 보정 */
   var FIGZOOM_TXT = {
-    ko: "다시 누르면 원래대로 돌아갑니다",
-    en: "Tap anywhere to return",
-    ja: "もう一度タップで元に戻ります",
-    zh: "再次點擊即可返回"
+    "ko": "다시 누르면 원래대로 돌아갑니다",
+    "en": "Tap anywhere to return",
+    "ja": "もう一度タップで元に戻ります",
+    "zh": "再次點擊即可返回",
+    "de": "Erneut tippen, um zurückzukehren",
+    "fr": "Appuyez à nouveau pour revenir",
+    "es": "Pulsa de nuevo para volver"
   };
   function figzoomLang() {
-    var l = (document.documentElement.getAttribute("lang") || "ko").toLowerCase();
+    var l = (document.documentElement.getAttribute('lang') || "ko").toLowerCase();
     if (/^(ko|kr)/.test(l)) return "ko";
     if (/^ja/.test(l)) return "ja";
     if (/^zh/.test(l)) return "zh";
+    if (/^de/.test(l)) return "de";
+    if (/^fr/.test(l)) return "fr";
+    if (/^es/.test(l)) return "es";
     return "en";
   }
   var FIGZOOM = { el: null };

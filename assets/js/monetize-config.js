@@ -635,10 +635,41 @@ window.MONETIZE = {
      · KO = 그로블(앱카드·간편결제·₩2,900/월) · EN·JA·ZH = Polar(Apple Pay·Google Pay·카드 · 각 언어 단일 통화) · DE·FR·ES = Polar(2,99 €/월).
      · url 을 비우면 monetize.js 기본값(Polar)으로 동작합니다. */
   adFree: {
-    ko: { url: "https://www.groble.im/products/CF3bEY", price: "월 ₩2,900", note: "그로블 · 앱카드·간편결제" },
-    en: { url: "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH", price: "$2.99/mo", note: "Polar · Apple Pay · Google Pay · card" },
-    ja: { url: "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH", price: "¥390/月", note: "Polar · Apple Pay・Google Pay・カード" },
-    zh: { url: "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH", price: "US$2.99/月", note: "Polar · Apple Pay・Google Pay・信用卡" }
+    "ko": {
+      "url": "https://www.groble.im/products/CF3bEY",
+      "price": "월 ₩2,900",
+      "note": "그로블 · 앱카드·간편결제"
+    },
+    "en": {
+      "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
+      "price": "$2.99/mo",
+      "note": "Polar · Apple Pay · Google Pay · card"
+    },
+    "ja": {
+      "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
+      "price": "¥390/月",
+      "note": "Polar · Apple Pay・Google Pay・カード"
+    },
+    "zh": {
+      "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
+      "price": "US$2.99/月",
+      "note": "Polar · Apple Pay・Google Pay・信用卡"
+    },
+    "de": {
+      "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
+      "price": "2,99 €/Monat",
+      "note": "Polar · Apple Pay · Google Pay · Karte"
+    },
+    "fr": {
+      "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
+      "price": "2,99 €/mois",
+      "note": "Polar · Apple Pay · Google Pay · carte"
+    },
+    "es": {
+      "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
+      "price": "2,99 €/mes",
+      "note": "Polar · Apple Pay · Google Pay · tarjeta"
+    }
   },
 
   /* ---------- 8. 40% 파트너 모집 링크 — 하단 제휴 광고 아래 / 리더 맨 마지막 부록 ---------- */
@@ -667,9 +698,12 @@ window.MONETIZE = {
 
   /* ---------- 9. 무료 체험판 안내 문구 — "정식 본책은 독서 중 방해되는 배너 광고가 없습니다" ---------- */
   trialNotice: {
-    ko: "정식 본책은 독서 중 방해되는 배너 광고가 없습니다. 추천 도구 안내는 맨 마지막 부록 한 곳에만 있습니다.",
-    en: "The full book has no distracting banner ads while you read — recommended tools appear only once, in the final appendix.",
-    ja: "正規版の本編は読書中に邪魔なバナー広告がありません。おすすめツールのご案内は最後の付録に一度だけです。",
-    zh: "正版全書在閱讀過程中沒有干擾閱讀的橫幅廣告 — 推薦工具僅在最後的附錄中提示一次。"
+    "ko": "정식 본책은 독서 중 방해되는 배너 광고가 없습니다. 추천 도구 안내는 맨 마지막 부록 한 곳에만 있습니다.",
+    "en": "The full book has no distracting banner ads while you read — recommended tools appear only once, in the final appendix.",
+    "ja": "正規版の本編は読書中に邪魔なバナー広告がありません。おすすめツールのご案内は最後の付録に一度だけです。",
+    "zh": "正版全書在閱讀過程中沒有干擾閱讀的橫幅廣告 — 推薦工具僅在最後的附錄中提示一次。",
+    "de": "Die Vollversion hat beim Lesen keine störenden Banneranzeigen – Tool-Empfehlungen erscheinen nur einmal im letzten Anhang.",
+    "fr": "Le livre complet ne comporte aucune bannière publicitaire gênante pendant la lecture — les outils recommandés n’apparaissent qu’une fois, dans la dernière annexe.",
+    "es": "El libro completo no tiene anuncios de banner que molesten durante la lectura: las herramientas recomendadas aparecen una sola vez, en el apéndice final."
   }
 };
