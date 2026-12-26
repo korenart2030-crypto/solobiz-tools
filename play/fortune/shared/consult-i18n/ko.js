@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ 내 이메일 보관함에 저장됨",
  "loginDone": "이메일 보관함에 연결했어요!",
  "checkoutTitle": "AI 정밀 인생 상담 시작하기",
+ "taxNote": "표시 금액은 부가세 별도입니다. 결제 시 청구 국가에 따라 세금이 추가될 수 있습니다.",
  "checkoutPriceLine": "₩2,900 · 총 5회 · 질문 1회당 음성 최대 5분 · 72시간 유지",
  "goPay": "결제하고 상담 시작하기",
  "payPending": "결제 연결을 준비 중이에요. 곧 이 화면에서 결제가 열립니다.",

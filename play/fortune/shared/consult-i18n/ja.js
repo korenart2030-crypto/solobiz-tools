@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ メール保管庫に保存しました",
  "loginDone": "メール保管庫に連携しました！",
  "checkoutTitle": "AI 精密 人生相談をはじめる",
+ "taxNote": "表示価格は税抜きです。お支払い時に請求先の国に応じて税が加算されます。",
  "checkoutPriceLine": "¥360 · 全7回 · 質問1回につき音声最大5分 · 72時間",
  "goPay": "Pocketsflowで¥360を支払う",
  "checkoutFailed": "決済ページを開けませんでした。もう一度お試しください。",
