@@ -13,7 +13,7 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
-  function appMode() { try { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); } catch (e) { return false; } }
+  function appMode() { try { return !!(KP.appMode || window.KP_APP_MODE === true); } catch (e) { return false; } }
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function jget(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
   function jset(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }

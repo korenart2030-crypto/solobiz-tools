@@ -1,5 +1,5 @@
-/* GAMEOK app=store 모드 (Google Play TWA 앱 전용) — 2026-12-21 r6
-   · ?app=store 로 진입하면 sessionStorage/localStorage(gameok_app_mode=store)에 유지되어
+/* KORENART PLAY app=store 모드 (Google Play TWA 앱 전용) — 2026-12-21 r6
+   · ?app=store 로 진입하면 sessionStorage/localStorage(kp_app_mode=store)에 유지되어
      다른 언어·하위 경로로 이동해도 앱 모드가 계속 유지된다.
    · 앱 모드(r6) 정책 — Google Play 전체이용가(GRAC 포함 전 세계) 정식 출시용:
        1) 모의 도박·카지노·사행성으로 분류될 수 있는 게임(화투·맞고·고스톱·섯다·포커·블랙잭·바카라·마작·하나후다)을
@@ -10,22 +10,28 @@
    · 일반 웹 접속(app=store 없음)에서는 아무것도 바뀌지 않는다. */
 (function () {
   'use strict';
-  var KEY = 'gameok_app_mode';
+  var KEY = 'kp_app_mode';
   var q = null;
   try { q = new URLSearchParams(location.search); } catch (e) {}
   var appParam = q ? (q.get('app') || '') : '';
-  if (appParam === 'store') {
-    try { sessionStorage.setItem(KEY, 'store'); } catch (e) {}
-    try { localStorage.setItem(KEY, 'store'); } catch (e) {}
-  } else if (appParam === 'web' || appParam === '0') {
-    try { sessionStorage.removeItem(KEY); } catch (e) {}
-    try { localStorage.removeItem(KEY); } catch (e) {}
+  // Preserve app restrictions when storage is read-only. Never discard an unverified copy.
+  function storeMode(storageName) {
+    var storage, legacy = 'gameok' + '_app_mode', previous = false;
+    try {
+      storage = window[storageName];
+      previous = storage.getItem(legacy) === 'store';
+      if (previous || appParam === 'store') {
+        if (storage.getItem(KEY) !== 'store') storage.setItem(KEY, 'store');
+        if (previous && storage.getItem(KEY) === 'store') storage.removeItem(legacy);
+      }
+      if (appParam === 'web' || appParam === '0') storage.removeItem(KEY);
+      return storage.getItem(KEY) === 'store' || previous;
+    } catch (_) { return previous; }
   }
-  var stored = '';
-  try { stored = sessionStorage.getItem(KEY) || ''; } catch (e) {}
-  if (stored !== 'store') { try { stored = localStorage.getItem(KEY) || ''; } catch (e) {} }
-  var active = (appParam === 'store') || (stored === 'store');
-  window.GAMEOK_APP_MODE = active;
+  var sessionStore = storeMode('sessionStorage');
+  var localStore = storeMode('localStorage');
+  var active = appParam === 'store' || (appParam !== 'web' && appParam !== '0' && (sessionStore || localStore));
+  window.KP_APP_MODE = active;
   if (!active) return;
 
   try { document.documentElement.setAttribute('data-app-mode', 'store'); } catch (e) {}

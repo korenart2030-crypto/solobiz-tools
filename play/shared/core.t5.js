@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var KP = window.KP = {};
-  /* Google Play TWA 앱 모드(?app=store) — appmode.js 가 window.GAMEOK_APP_MODE 를 세운다 */
+  /* Google Play TWA 앱 모드(?app=store) — appmode.js 가 window.KP_APP_MODE 를 세운다 */
   var APP_MODE = false;
-  try { APP_MODE = !!(window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store'); } catch (e) {}
+  try { APP_MODE = !!(window.KP_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store'); } catch (e) {}
   KP.appMode = APP_MODE;
   /* 앱 모드 금지 게임(화투·섯다·포커·블랙잭·바카라·마작·하나후다) — appmode.js 의 차단 목록 */
   function appBlockedId(id) {
@@ -797,9 +797,9 @@
 
 
     function adFree() { try { return (typeof adFreeOn === 'function') && adFreeOn(); } catch (e) { return false; } }
-    function appMode() { try { return window.GAMEOK_APP_MODE === true; } catch (e) { return false; } }
+    function appMode() { try { return window.KP_APP_MODE === true; } catch (e) { return false; } }
     function subUrl() {
-      try { if (window.GAMEOK_APP_MODE === true) return ''; if (typeof window.KORENART_SUBSCRIBE_URL === 'string' && window.KORENART_SUBSCRIBE_URL) return window.KORENART_SUBSCRIBE_URL; } catch (e) {}
+      try { if (window.KP_APP_MODE === true) return ''; if (typeof window.KORENART_SUBSCRIBE_URL === 'string' && window.KORENART_SUBSCRIBE_URL) return window.KORENART_SUBSCRIBE_URL; } catch (e) {}
       return SUB_DEFAULT;
     }
 

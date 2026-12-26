@@ -19,7 +19,7 @@
       var u = jget('korenart_user_v1');
       if (u && (u.ad_free === true || u.adFree === true)) return true;
       if (g.KP && g.KP.ads && typeof g.KP.ads.isAdFree === 'function' && g.KP.ads.isAdFree()) return true;
-      if (g.GAMEOK_APP_MODE === true || g.KP_APP_MODE === true) return true;
+      if (g.KP_APP_MODE === true) return true;
     } catch (e) { }
     return false;
   }

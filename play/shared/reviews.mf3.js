@@ -10,7 +10,7 @@
   var API = (window.KORENART_REVIEWS_API_BASE || 'https://korenart-reviews-api.korenart2030.workers.dev/api').replace(/\/+$/, '');
   var LIMIT = 3;
   /* 앱 모드(?app=store) 현지화: 현재 언어(KP.lang)로 쓰인 리뷰만 보여 준다 (타국어 혼용 0%) */
-  function appMode() { try { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); } catch (e) { return false; } }
+  function appMode() { try { return !!(KP.appMode || window.KP_APP_MODE === true); } catch (e) { return false; } }
   /* 2026-12-23 — 리뷰 언어 필터를 일반 웹에도 강제: 현재 페이지 언어(KP.lang)로 쓰인 리뷰만 표시.
      ko/en/ja/zh/de/fr/es 7개국 정확 일치(별칭 kr→ko · jp→ja · cn/tw/zh-*→zh). 타국어 리뷰 표시 0% */
   function normReviewLang(v) {

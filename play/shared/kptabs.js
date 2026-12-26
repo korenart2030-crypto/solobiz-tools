@@ -5,11 +5,11 @@
    · 게임 허브 · 바이럴 도구 4종 · 타로 · 두뇌 나이 · 지원금 페이지 모두 최상단에 자동 삽입.
    · de/fr/es: korenart.kr/store/ 에 서유럽 스토어가 아직 없어 책·웹툰은 /store/en/ 로 연결(hreflang="en"),
      사주·운세(/fortune/)도 4개국만 있어 /fortune/en/ 로 연결. 게임 탭은 항상 해당 현지어 /{lang}/.
-   · 앱 모드(GAMEOK_APP_MODE · Google Play TWA)에서는 삽입하지 않는다. */
+   · 앱 모드(KP_APP_MODE · Google Play TWA)에서는 삽입하지 않는다. */
 (function () {
   'use strict';
   if (window.KP_TABS_MOUNTED) return;
-  if (window.GAMEOK_APP_MODE === true) return;
+  if (window.KP_APP_MODE === true) return;
   try { if (document.documentElement.getAttribute('data-app-mode') === 'store') return; } catch (e) {}
 
   var TABS = {

@@ -24,7 +24,7 @@
   } catch (e0) {}
   if (window.KORENART_MASTER_FRAME) return;
   try {
-    if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.GAMEOK_APP_MODE === true) return;
+    if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.KP_APP_MODE === true) return;
   } catch (e) {}
   var path = String(location.pathname || '/');
   if (/^\/read(\/|$)/.test(path)) return;
@@ -259,7 +259,7 @@
   }
   function inStandaloneOrAppMode() {
     try {
-      if (STANDALONE || INAPP || window.GAMEOK_APP_MODE === true) return true;
+      if (STANDALONE || INAPP || window.KP_APP_MODE === true) return true;
       if (/(?:[?&])(?:app=1|fromapp=1|appmode=1)(?:&|$)/.test(location.search || '')) return true;
       if (/(?:^|#|&)app=1(?:&|$)/.test(location.hash || '')) return true;
     } catch (e) {}
@@ -693,7 +693,7 @@
     var ib = MODAL.ov.querySelector('[data-mpf="install"]');
     var note = MODAL.ov.querySelector('[data-mpf="install-note"]');
     var rl = MODAL.ov.querySelector('[data-mpf="reinstall"]');
-    var hardHide = STANDALONE || INAPP || window.GAMEOK_APP_MODE === true;   /* standalone 앱 모드: 버튼·보조 링크 모두 숨김 */
+    var hardHide = STANDALONE || INAPP || window.KP_APP_MODE === true;   /* standalone 앱 모드: 버튼·보조 링크 모두 숨김 */
     var installed = !hardHide && isInstalledFlag();
     var hide = hardHide || installed;
     if (ib) ib.hidden = !!hide;
