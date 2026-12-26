@@ -904,6 +904,23 @@
     if (visitWatch) visitWatch.disconnect();
     try { sessionStorage.setItem(INTRO_KEY,'1'); } catch (_) {}
   }
+
+  // A welcome should never compete with a task already in progress.
+  var startedTask = false;
+  function yieldWelcome(ev) {
+    if (location.pathname.split('/')[1]==='play' && /^(ko|en|ja|zh|de|fr|es)$/.test(location.pathname.split('/')[2])) return;
+    var el = ev.target;
+    if (!el || !el.closest || startedTask && !visitPending && !introEl) return;
+    if (el.closest && el.closest('#kpb-intro,#kphFloat,.kpb-intro__stage')) return;
+    if (ev.type === 'focusin' && !el.matches('input,textarea,select,[contenteditable=true]')) return;
+    if (ev.type === 'pointerdown' && !el.closest('a,button,input,textarea,select,summary,label,audio,[role=button],[role=tab]')) return;
+    startedTask = true;
+    if (visitPending) visitSeen();
+    if (introEl && introEl.hasAttribute('data-kpb-visit')) flyOutIntro();
+  }
+  ['focusin','pointerdown','wheel','touchmove'].forEach(function(type){
+    document.addEventListener(type,yieldWelcome,{capture:true,passive:true});
+  });
   function retryVisit() {
     if (!visitPending || visitTimer || introActive || document.hidden) return;
     visitTimer = setTimeout(autoIntro, 240);
@@ -950,7 +967,7 @@
       var ref = document.referrer && new URL(document.referrer);
       if (ref && ref.origin === location.origin && ref.pathname !== '/' && ref.pathname !== '/index.html') internal = true;
     } catch (_) {}
-    if (done && internal) return;
+    if (startedTask || (done && internal)) return;
     requestVisit();
   }
   global.addEventListener('kplife:tick', retryVisit);
