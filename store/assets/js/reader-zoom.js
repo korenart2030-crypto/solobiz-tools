@@ -220,6 +220,7 @@
       window.addEventListener('touchmove', function () { userScrolled = true; }, { passive: true });
       window.addEventListener('mousedown', function () { userScrolled = true; });
       window.addEventListener('keydown', function () { userScrolled = true; });
+      window.addEventListener('scroll', function () { if ((window.scrollY || 0) > 1) userScrolled = true; }, { passive: true });
       function topIfFresh() { if (userScrolled || location.hash) return; try { window.scrollTo(0, 0); } catch (e) {} }
       topIfFresh();
       window.addEventListener('load', topIfFresh);
