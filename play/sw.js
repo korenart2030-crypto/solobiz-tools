@@ -1,13 +1,14 @@
 const GAME = true;
-const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v43-20261226prices';
+const PREFIX = 'korenart-play-pwa-';
+const CACHE = 'korenart-play-pwa-v44-20261227';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
-
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
-  '/pet/shared/pet-event-bubble.js?v=ka20-836ba3e42eabb413',
-  '/pet/shared/pet-snacks.js?v=ka20-ffd315fb01f316e6',
+  '/pet/shared/pet-event-bubble.js?v=20261226s16',
+  '/pet/shared/pet-event-bubble.js?v=r26c1',
+  '/pet/shared/pet-event-bubble.js?v=20261226r13',
+  '/pet/shared/pet-snacks.js?v=r26c1',
   './',
   './index.html',
   './ko/index.html',
@@ -42,21 +43,18 @@ const CORE = [
   './tarot/fr/index.html',
   './tarot/es/index.html',
   './tarot/privacy.html',
-  './tarot/shared/tarot.css',
-  './tarot/shared/sub-modal.css',
-  './tarot/shared/meta.js',
-  './tarot/shared/cards.js',
-  './tarot/shared/config.js',
-  './tarot/shared/partners.js',
-  './tarot/shared/app.js',
-  './tarot/shared/sub-modal.ub2.js',
-  './de/manifest.webmanifest',
-  './fr/manifest.webmanifest',
-  './es/manifest.webmanifest',
+  './tarot/shared/tarot.css?v=20261224fa1',
+  './tarot/shared/sub-modal.css?v=20261224v3',
+  './tarot/shared/meta.js?v=20261223u1',
+  './tarot/shared/cards.js?v=20261223u1',
+  './tarot/shared/config.js?v=20261223u1',
+  './tarot/shared/partners.js?v=20261224w7',
+  './tarot/shared/app.js?v=20261224fa1',
+  './tarot/shared/sub-modal.ub2.js?v=ka20-1db35bc0bf36d22d',
   './privacy.html',
   './account-deletion.html',
   '/play/shared/adfree.js?v=ka20-cdc6227fd77ee3a2',
-  '/play/shared/ticket-loop.js?v=ka20-7cf1ea4c5165b7d6',
+  '/play/shared/ticket-loop.js?v=ka20-fc9dfdd6e16af560',
   '/play/shared/play.css?v=ka27-wk2',
   '/play/shared/master-frame.css?v=ka20-7d192969940b936f',
   '/play/shared/master-frame.mf5.js?v=ka20-5c551d05048337c7',
@@ -64,12 +62,12 @@ const CORE = [
   '/play/shared/lang.js?v=ka20-1bb819d785f0ebf0',
   '/play/shared/appmode.js?v=ka20-eedb37cc96001bae',
   '/play/shared/exit-guard.js?v=ka20-fe3ec1ce5d99c34a',
-  '/play/shared/core.t5.js?v=ka20-ef16328d2f1719bb',
+  '/play/shared/core.t5.js?v=r14missions',
   '/play/shared/art.js?v=ka20-dd11432836409681',
   '/play/shared/art_real.js?v=ka20-6cb21911c7b56182',
   '/play/shared/sfx.js?v=ka20-051593d004c76fa8',
   '/play/shared/voice.js?v=ka20-d929778288c7f69a',
-  '/play/shared/share.js?v=ka20-52d9dc81487a616d',
+  '/play/shared/share.js?v=ka20-c2a5bf2fa8a0045f',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-56e2f25c0bcbf409',
   '/play/shared/sub-modal.ub2.js?v=ka20-fe138e03c5bfa818',
@@ -89,8 +87,8 @@ const CORE = [
   '/play/shared/games-afd9a675334d328e.js?v=ka20-afd9a675334d328e',
   '/play/shared/reviews.mf3.js?v=ka20-c792a90e76024f6e',
   '/play/shared/pwa.js?v=ka20-d8d6e9b5c2ed5758',
-  '/play/shared/nyang.js?v=ka20-aa47812887fce8d5',
-  '/play/shared/duel.js?v=ka20-c0f941ff5963bf0b',
+  '/play/shared/nyang.js?v=r14missions',
+  '/play/shared/duel.js?v=r14missions',
   '/play/shared/games-af71837c1d61f346.js?v=ka20-af71837c1d61f346',
   '/play/shared/games-8f94d28b0416a532.js?v=ka20-8f94d28b0416a532',
   './shared/sfx/assa.mp3',
@@ -153,7 +151,7 @@ const CORE = [
   './shared/icons/icon-512.png',
   './shared/icons/icon-maskable-512.png',
   './shared/icons/apple-touch-icon.png',
-  '/assets/css/kp-classic-theme.css?v=ka20-f1dcaef07073cca7',
+  '/assets/css/kp-classic-theme.css?v=ka20-9e7f018964f6a664',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
   '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
@@ -164,7 +162,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-b6163593663d6b88',
-  '/pet/shared/pet-house-floating.js?v=20261226b19'
+  '/pet/shared/pet-house-floating.js?v=ka20-9d2d47f3f3100e6b'
 ];
 
 const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
@@ -185,7 +183,9 @@ function classify(request) {
       (request.headers.get('accept') || '').includes('text/html'));
   if (!asset && !(page && /(?:\/|\.html?)$/i.test(path))) return;
   if (page && /^\/play(?:\/|$)/.test(path) !== GAME) return;
+  const launch = {app:/^(?:1|store)$/,fromapp:/^1$/,appmode:/^1$/,lang:/^(?:ko|en|ja|zh|de|fr|es)$/,start:/^(?:store|fortune|game)$/};
   for (const [key, value] of url.searchParams) {
+    if (page && Object.prototype.hasOwnProperty.call(launch,key) && launch[key].test(value) && url.searchParams.getAll(key).length === 1) continue;
     if (!/^(?:v|ver|version)$/.test(key) || !/^[\w.-]{1,64}$/.test(value)) return { transient: true };
   }
   return { page, path };
@@ -193,7 +193,7 @@ function classify(request) {
 
 function purgeOld() {
   return caches.keys().then(keys => Promise.all(keys.filter(key =>
-    key !== CACHE && key.startsWith(PREFIX) && /^v\d+(?:-|$)/.test(key.slice(PREFIX.length))
+    key.startsWith('gameok-pwa-') || key !== CACHE && key.startsWith(PREFIX) && /^v\d+(?:-|$)/.test(key.slice(PREFIX.length))
   ).map(key => caches.delete(key).catch(() => false))));
 }
 
@@ -210,7 +210,7 @@ async function remember(request, response, info) {
     if (!publicResponse(response, info)) return;
     const copy = response.clone();
     const cache = await caches.open(CACHE);
-    await cache.put(request, copy);
+    await cache.put(info.page ? new URL(request.url).pathname : request, copy);
   } catch (_) {}
 }
 
@@ -218,8 +218,8 @@ async function fallback(request, info, failure) {
   try {
     const cache = await caches.open(CACHE);
     let hit = await cache.match(request);
+    if (!hit && info.page) hit = await cache.match(new URL(request.url).pathname);
     if (!hit && info.page && info.path.endsWith('/')) hit = await cache.match(info.path + 'index.html');
-    if (!hit && !info.page) hit = await cache.match(request, { ignoreSearch: true });
     if (hit) return hit;
   } catch (_) {}
   return failure || (info.page ? new Response('Offline', { status: 503,
@@ -235,29 +235,66 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
-  "/sw.js":"ka20-9fc8cdf751894075",
-  "/assets/wave15/js/kp-valid-ad.js":"ka20-85ad9f23fe959823",
-  "/play/shared/adfree.js": "20261225w6",
-  "/play/shared/ticket-loop.js": "20261225w7",
-  "/play/shared/master-frame.mf5.js": "20261225w7",
-  "/play/shared/exit-guard.js": "20261225w6",
+  "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
+  "/play/shared/games-2d21acc04bac4f50.js": "ka20-2d21acc04bac4f50",
+  "/play/shared/games-3f9054ce5ea56725.js": "ka20-3f9054ce5ea56725",
+  "/play/tarot/shared/tarot.css": "20261224fa1",
+  "/play/tarot/shared/sub-modal.css": "20261224v3",
+  "/play/tarot/shared/meta.js": "20261223u1",
+  "/play/tarot/shared/cards.js": "20261223u1",
+  "/play/tarot/shared/config.js": "20261223u1",
+  "/play/tarot/shared/partners.js": "20261224w7",
+  "/play/tarot/shared/app.js": "20261224fa1",
+  "/play/tarot/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/shared/adfree.js": "ka20-cdc6227fd77ee3a2",
+  "/play/shared/ticket-loop.js": "ka20-fc9dfdd6e16af560",
+  "/play/shared/play.css": "ka27-wk2",
+  "/play/shared/master-frame.css": "ka20-7d192969940b936f",
+  "/play/shared/master-frame.mf5.js": "ka20-5c551d05048337c7",
+  "/play/shared/lang.js": "ka20-1bb819d785f0ebf0",
+  "/play/shared/appmode.js": "ka20-eedb37cc96001bae",
+  "/play/shared/exit-guard.js": "ka20-fe3ec1ce5d99c34a",
   "/play/shared/core.t5.js": "r14missions",
+  "/play/shared/art.js": "ka20-dd11432836409681",
+  "/play/shared/art_real.js": "ka20-6cb21911c7b56182",
+  "/play/shared/sfx.js": "ka20-051593d004c76fa8",
+  "/play/shared/voice.js": "ka20-d929778288c7f69a",
+  "/play/shared/share.js": "ka20-c2a5bf2fa8a0045f",
+  "/play/shared/daily.js": "ka20-ca4a2b3ba8e7f102",
+  "/play/shared/sub-modal.css": "ka20-56e2f25c0bcbf409",
   "/play/shared/sub-modal.ub2.js": "ka20-fe138e03c5bfa818",
+  "/play/shared/real_textures.css": "ka20-8bdd53c38ed590ff",
+  "/play/shared/real_boards.js": "ka20-034cdffb3af4fb93",
+  "/play/shared/hwatuart.js": "ka20-60da1269ed6795cd",
+  "/play/shared/hwatuart_real.js": "ka20-7cbb16d5f6ab55c2",
+  "/play/shared/games-a7ee73cc349be166.js": "ka27-hwatu2",
+  "/play/shared/games-34cc9e20ca81bed2.js": "ka20-34cc9e20ca81bed2",
+  "/play/shared/games-afd9a675334d328e.js": "ka20-afd9a675334d328e",
+  "/play/shared/reviews.mf3.js": "ka20-c792a90e76024f6e",
+  "/play/shared/pwa.js": "ka20-d8d6e9b5c2ed5758",
   "/play/shared/nyang.js": "r14missions",
   "/play/shared/duel.js": "r14missions",
-  "/assets/css/kp-classic-theme.css": "20261225w6",
-  "/assets/css/kp-clean-white-skin.css": "20261225w6",
-  "/assets/js/back-to-top.js": "20261224bt2",
-  "/pet/shared/pet-live-adapter.js": "20261225w7",
-  "/pet/shared/pet-core.js": "20261225w7",
-  "/pet/shared/pet-house-floating.css": "20261225w7",
+  "/play/shared/games-af71837c1d61f346.js": "ka20-af71837c1d61f346",
+  "/play/shared/games-8f94d28b0416a532.js": "ka20-8f94d28b0416a532",
+  "/assets/css/kp-classic-theme.css": "ka20-9e7f018964f6a664",
+  "/pet/shared/pet-mini-widget.css": "ka20-460f4dc00fc74f36",
+  "/pet/shared/pet-host.css": "ka20-d8a60eb50522a0af",
+  "/assets/css/kp-clean-white-skin.css": "ka20-086165417cb5d084",
+  "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
+  "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
+  "/pet/shared/pet-live-adapter.js": "ka20-83aaeb85588ac565",
+  "/pet/shared/pet-core.js": "ka20-2217d261fc7a875d",
+  "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
+  "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
+  "/pet/shared/pet-house-floating.css": "ka20-b6163593663d6b88",
+  "/pet/shared/pet-house-floating.js": "ka20-9d2d47f3f3100e6b",
+  "/assets/wave15/js/kp-valid-ad.js": "r26a2",
   "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
   "/store/assets/js/sub-modal.ub1.js": "ka20-800240e461468063",
   "/play/benefit/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
   "/play/brain/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
   "/play/fortune/shared/sub-modal.ub2.js": "ka20-eea5fa858fb39028",
   "/play/talk/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
-  "/play/tarot/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
   "/assets/wave15/js/kp-sub-spotlight.js": "ka20-b368d6dba2867714",
   "/assets/js/monetize-config.js": "ka20-df347b4f5d3a0032",
   "/assets/js/monetize.js": "ka20-f332b47280eca759",
@@ -271,7 +308,6 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult.js": "ka20-53a9b20d0b445b29",
   "/store/assets/js/app.js": "ka20-301d0d57b80139ac",
   "/store/assets/js/member.fn1.js": "ka20-1d4651f196a4d4e0",
-  "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
   "/pet/shared/i18n/ja.js": "ka20-85035ac92244a58b",
@@ -279,7 +315,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/i18n/de.js": "ka20-509d594b0d0e95ce",
   "/pet/shared/i18n/fr.js": "ka20-e1b513814c8932ea",
   "/pet/shared/i18n/es.js": "ka20-55ef429902cd7957",
-  "/assets/wave151/mid-ads.js": "ka20-8e2e672192c73f5a"
+  "/assets/wave151/mid-ads.js": "r26a1"
 };
 async function matchesCore(response, info, digest) {
   if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
@@ -315,7 +351,7 @@ async function warm() {
           if (await matchesCore(fresh, info, digest)) await remember(target, fresh, info);
           continue;
         }
-        const response = await fetch(request,{cache:revisioned(request,info)?'default':'no-cache'});
+        const response = await fetch(request,{cache:'no-cache'});
         await remember(request,response,info);
       } catch (_) {}
     }
@@ -367,7 +403,7 @@ self.addEventListener('fetch', event => {
       } catch (_) {}
     }
     try {
-      const legacy = /(?:pet-event-bubble|pet-snacks|sub-modal[.]ub[12]|consult|member[.]fn1|master-frame[.]mf5|core[.]t5)[.]js$/.test(info.path) || false;
+      const legacy = (!!rev && !rev.startsWith('ka20-')) || /(?:pet-event-bubble|pet-snacks|sub-modal[.]ub[12]|consult|member[.]fn1|master-frame[.]mf5|core[.]t5)[.]js$/.test(info.path) || false;
       const response = await fetch(request, {cache:fast && !legacy?'default':'no-cache'});
       if (response.status >= 500) return fallback(request,info,response);
       write = remember(request,response,info);
