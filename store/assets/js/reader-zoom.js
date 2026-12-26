@@ -232,5 +232,20 @@
 })();
 
 /* unified-4tab-vault-patch-2026-12-24 — 웹 리더 에서 [♡ 보관함에 담기] 토글(vault-save.js) 로드 */
-(function(){try{if(!/^\/read\/[a-z0-9_-]+\/(?:index\.html)?$/i.test(String(location.pathname||'')))return;if(window.__KN_VAULT_SAVE__||document.getElementById('kn-vault-save-js'))return;var s=document.createElement('script');s.id='kn-vault-save-js';s.src='/store/assets/js/vault-save.js?v=20261224uf1';s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+(function () {
+  if (!/^\/read\/[a-z0-9_-]+\/(?:index\.html)?$/i.test(location.pathname)) return;
+  if (window.__KN_VAULT_SAVE__ || document.getElementById('kn-vault-save-js')) return;
+  var main = document.querySelector('main');
+  var slot = document.createElement('div');
+  slot.setAttribute('aria-hidden', 'true');
+  slot.style.cssText = 'height:62px;margin:10px auto';
+  if (matchMedia('(max-width:480px)').matches) slot.style.height = '60px';
+  if (main && !document.querySelector('[data-vs-wrap]')) main.parentNode.insertBefore(slot, main);
+  var script = document.createElement('script');
+  script.id = 'kn-vault-save-js';
+  script.src = '/store/assets/js/vault-save.js?v=20261224uf1';
+  function release() { slot.remove(); }
+  script.onload = script.onerror = release;
+  (document.head || document.documentElement).appendChild(script);
+})();
 /* == unified-4tab-vault-patch end == */

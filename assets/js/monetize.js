@@ -388,6 +388,19 @@
     return c;
   }
   var C = ctx();
+  if (C.page === 'read') {
+    // Run after the other deferred reader controls, without waiting for media.
+    var revealReader = function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.documentElement.classList.add('kp-reader-ready');
+          document.dispatchEvent(new Event('kp:reader-ready'));
+        });
+      });
+    };
+    if (document.readyState === 'complete') revealReader();
+    else document.addEventListener('DOMContentLoaded', revealReader, {once:true});
+  }
   var freeReader = C.page === "read" && C.free;
 
   function requestAd(host, ad, skip, result) {
@@ -408,6 +421,7 @@
       if (timer) clearTimeout(timer);
       if (script) script.removeEventListener('error', failed);
       document.removeEventListener('visibilitychange', start);
+      document.removeEventListener('kp:reader-ready', scheduleCheck);
       if (frame) window.cancelAnimationFrame(frame);
       if (!io) {
         window.removeEventListener('scroll', scheduleCheck, true);
@@ -460,6 +474,9 @@
     }
     host.__cancelAd = function () { finished = true; stop(); };
     document.addEventListener('visibilitychange', start);
+    if (C.page === 'read' && !document.documentElement.classList.contains('kp-reader-ready')) {
+      document.addEventListener('kp:reader-ready', scheduleCheck, {once:true});
+    }
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(function (entries) {
         if (entries.some(function (entry) { return entry.isIntersecting; })) start();

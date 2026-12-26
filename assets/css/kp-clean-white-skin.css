@@ -1221,3 +1221,28 @@ html body .km-hero-form .kmhf__msg[data-km-tone="info"]{background:#FFFFFF !impo
 body.dark .km-hero-form .kmhf__msg:not(:empty){background:#16202B !important;}
 body.dark .km-hero-form .kmhf__msg[data-km-tone="ok"]{background:#16202B !important; color:#86EFAC !important;}
 body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !important; color:#FCA5A5 !important;}
+
+/* Reader controls are assembled by deferred scripts. Keep the title and product link usable
+   while the first page is being composed. Release immediately on readiness, or on failure. */
+@media screen and (scripting: enabled) {
+  @keyframes kp-reader-prepare {
+    from { visibility: hidden }
+    to { visibility: visible }
+  }
+  @keyframes kp-reader-lines {
+    from { display: block }
+    to { display: none }
+  }
+  html:not(.kp-reader-ready) body:has(> .pagetop ~ .topbar ~ main > section.page) > :is(main, .kn-play-wrap, .vs-bar, .mz-progress, .topbar, .botbar) {
+    animation: kp-reader-prepare 1.5s steps(1,end) both;
+  }
+  html:not(.kp-reader-ready) body:has(> .pagetop ~ .topbar ~ main > section.page)::before {
+    content: ""; position: fixed; top: 32vh; left: 12%; width: 76%; height: 116px;
+    pointer-events: none; border-radius: 6px;
+    background: repeating-linear-gradient(#8797b226 0 10px, transparent 10px 26px);
+    animation: kp-reader-lines 1.5s steps(1,end) both;
+  }
+}
+@media screen and (max-width:600px) {
+  html body:has(> .pagetop ~ .topbar ~ main > section.page) > .kn-play-wrap { margin-top:92px !important }
+}
