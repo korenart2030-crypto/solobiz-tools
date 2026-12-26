@@ -16,7 +16,7 @@
   var t=words[lang], seq=0, requested=new Set(), placed=new Map();
   function hidden(){
     try {
-      return !!(w.KP_APP_MODE||w.GAMEOK_APP_MODE||w.KP_AD_FREE||
+      return !!(w.KP_APP_MODE||w.KP_AD_FREE||
         (w.KPDisplay&&w.KPDisplay.paid())||(w.KPV15&&w.KPV15.isPaid())||
         (w.KNAdFree&&w.KNAdFree.isAdFree())||
         (w.__kmReaderUnlocked===true&&w.__kmReaderAdSupported===false)||
@@ -192,7 +192,7 @@
   function adFreeTrialOn() { try { return !!(window.KPAdTrial && window.KPAdTrial.active()); } catch (e) { return false; } }
   function isAdFreeOrTrial() { return paidDisplay() || adFreeTrialOn(); }
   function paidDisplay() {
-    if (window.KP_AD_FREE || window.KP_APP_MODE || window.GAMEOK_APP_MODE) return true;
+    if (window.KP_AD_FREE || window.KP_APP_MODE) return true;
     // Suppress placements while ownership is being confirmed. Only the server unlocks the reader.
     if (C && C.page === 'read' && isPaidReader()) return true;
     if (isAdFree()) return true;
@@ -616,6 +616,8 @@
     ".mz-ad ins{display:block}",
     "body .mz-ad.mz-ad--top[data-mz-ad=top-slim]{--mzh:126px;min-height:var(--mzh);padding:5px 0}",
     "@media(max-width:520px){body .mz-ad.mz-ad--top[data-mz-ad=top-slim]{--mzh:134px}}",
+    // Keep the outer reader slot independent of iframe sizing; never constrain a filled creative.
+    "body .mz-ad[data-mz-reader-slim='1']:is([data-mz-state=pending],[data-mz-state=house]){box-sizing:border-box;min-height:192px!important;min-block-size:192px!important}",
     "body .mz-ad[data-mz-ad=top-slim] .kp-inline{margin:0 auto;width:100%;max-width:100%;padding:0}",
     "body .mz-ad[data-mz-ad=top-slim] .kp-inline .kpi-house{min-height:calc(var(--mzh) - 12px);padding:5px;gap:5px 12px;flex-wrap:nowrap}",
     "body .mz-ad[data-mz-ad=top-slim] .kpi-copy{min-width:0;overflow-wrap:anywhere}",
@@ -1167,7 +1169,10 @@
     }
     var slim = key === "top-slim";
     // Reserve the reader frame, label, border and line box together, including during fallback.
-    if (slim && C.page === "read") node.style.setProperty('--mzh', '192px');
+    if (slim && C.page === "read") {
+      node.setAttribute('data-mz-reader-slim', '1');
+      node.style.setProperty('--mzh', '192px');
+    }
     node.className = (node.className ? node.className + " " : "") + "mz-ad mz-ad--slim mz-ad--top";
     /* 작은 '광고' 라벨 — 광고임을 분명히 하고, 차분한 서브 톤 박스로 본 상품과 구분 */
     var lbl = document.createElement("span");

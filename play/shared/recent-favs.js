@@ -52,7 +52,7 @@
   var IS_GAMEOK = /(^|\.)gameok\.net$/.test(HOST);
   function isInApp() {
     try {
-      if (window.GAMEOK_APP_MODE === true) return true;
+      if (window.KP_APP_MODE === true) return true;
       if (document.documentElement.getAttribute('data-app-mode') === 'store') return true;
       if (/(?:[?&])(?:app=1|fromapp=1|appmode=1|app=store)(?:&|$)/.test(location.search || '')) return true;
       if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;

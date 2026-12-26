@@ -16,7 +16,7 @@
   var t=words[lang], seq=0, requested=new Set(), placed=new Map();
   function hidden(){
     try {
-      return !!(w.KP_APP_MODE||w.GAMEOK_APP_MODE||w.KP_AD_FREE||
+      return !!(w.KP_APP_MODE||w.KP_AD_FREE||
         (w.KPDisplay&&w.KPDisplay.paid())||(w.KPV15&&w.KPV15.isPaid())||
         (w.KNAdFree&&w.KNAdFree.isAdFree())||
         (w.__kmReaderUnlocked===true&&w.__kmReaderAdSupported===false)||
@@ -148,7 +148,7 @@
   function isPaid() {
     if (g.KPDisplay && g.KPDisplay.paid()) return true;
     if (g.KNAdFree && g.KNAdFree.isAdFree()) return true;
-    if (g.GAMEOK_APP_MODE || g.KP_APP_MODE || g.KP_AD_FREE) return true;
+    if (g.KP_APP_MODE || g.KP_AD_FREE) return true;
     try {
       if (g.KorenartMember && typeof g.KorenartMember.isAdFree === 'function') {
         try { if (g.KorenartMember.isAdFree()) return true; } catch (e0) {}

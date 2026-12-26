@@ -1285,11 +1285,11 @@
     var inApp = standalone || fromAppUrl();
     if (fromAppUrl()) { try { sessionStorage.setItem(K_FROMAPP, '1'); } catch (e) {} }
     try { if (sessionStorage.getItem(K_FROMAPP) === '1') inApp = true; } catch (e) {}
-    try { if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.GAMEOK_APP_MODE === true) inApp = true; } catch (e) {}
+    try { if (document.documentElement.getAttribute('data-app-mode') === 'store' || window.KP_APP_MODE === true) inApp = true; } catch (e) {}
     /* 뒤로가기 종료 가드는 '진짜 설치 앱(standalone 등)' 또는 명시적 앱 모드에서만 동작한다.
        일반 브라우저 탭(?app=1 링크 · 세션 플래그)에서는 절대 히스토리를 건드리지 않는다. */
     var appModeAttr = false;
-    try { appModeAttr = (document.documentElement.getAttribute('data-app-mode') === 'store') || window.GAMEOK_APP_MODE === true; } catch (e) {}
+    try { appModeAttr = (document.documentElement.getAttribute('data-app-mode') === 'store') || window.KP_APP_MODE === true; } catch (e) {}
     var guardActive = standalone || appModeAttr;
 
     /* 앱 안에서 /play/·gameok.net 으로 넘어갈 때 ?app=1 자동 부착 → 그쪽 설치 배너 100% 숨김 */

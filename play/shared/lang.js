@@ -103,7 +103,7 @@
     var base = isRoot ? u.pathname.replace(/[^\/]*$/, '') : u.pathname.replace(/\/(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/, '/');
     u.pathname = base + code + '/';
     if (keepLangParam) u.searchParams.set('lang', code); else u.searchParams.delete('lang');
-    try { if (window.GAMEOK_APP_MODE === true) u.searchParams.set('app', 'store'); } catch (e) {}
+    try { if (window.KP_APP_MODE === true) u.searchParams.set('app', 'store'); } catch (e) {}
     return u.pathname + u.search + u.hash;
   }
   function setManual(code) {

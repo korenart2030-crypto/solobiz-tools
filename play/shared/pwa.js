@@ -88,7 +88,7 @@
     if (mqStandalone()) return true;
     /* 앱에서 넘어온 표시는 이번 세션(탭)에만 유지 — 앱을 삭제한 뒤 일반 브라우저로 다시 오면 설치 안내가 다시 뜨도록 영구 저장하지 않는다 */
     if (fromAppUrl()) { try { sessionStorage.setItem(K_FROMAPP, '1'); } catch (e) {} return true; }
-    try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
+    try { if (window.KP_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
     try { if (sessionStorage.getItem(K_FROMAPP) === '1') return true; } catch (e) {}
     return false;
   }
@@ -149,7 +149,7 @@
      홈 화면에서 앱을 삭제하고 일반 브라우저로 다시 들어오면 설치 배너/모달이 다시 뜬다. */
   function alreadyInstalled() {
     if (isAppContext()) return true;
-    try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
+    try { if (window.KP_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
     return false;
   }
   function rounds() { return parseInt(ls(K_CNT) || '0', 10) || 0; }

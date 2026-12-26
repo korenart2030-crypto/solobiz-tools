@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
-  function appMode() { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); }
+  function appMode() { return !!(KP.appMode || window.KP_APP_MODE === true); }
   function appBlocked(id) { try { return !!(appMode() && window.GameokApp && window.GameokApp.isBlocked && window.GameokApp.isBlocked(String(id || ''))); } catch (e) { return false; } }
   function nyangMode() { try { return (KP.nyang && KP.nyang.mode) ? KP.nyang.mode() : 'big'; } catch (e) { return 'big'; } }
   var API = window.KORENART_DUEL_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/duel';
