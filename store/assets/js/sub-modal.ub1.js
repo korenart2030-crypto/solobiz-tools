@@ -433,9 +433,71 @@
     else if (S.view === 'gift') renderGift(title, body, foot);
   }
 
+  function paymentPopup() {
+    var width = Math.min(540, screen.availWidth), height = Math.min(780, screen.availHeight);
+    var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+    var child;
+    try {
+      child = window.open('about:blank', '_blank', 'popup=yes,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
+      if (child) child.opener = null;
+      return child;
+    } catch (_) { if (child) child.close(); return null; }
+  }
+  var payWatch = null;
+  function watchPayment(slug) {
+    if (!isLoggedIn()) return;
+    payWatch = {token:S.token, slug:slug, until:Date.now()+1800000, timer:0};
+  }
+  function syncPayment() {
+    var job = payWatch;
+    if (!job || document.hidden) return;
+    clearTimeout(job.timer);
+    var tries = 0;
+    function check() {
+      if (job !== payWatch || document.hidden || job.token !== lsGet(LS_TOKEN) || Date.now()>job.until) return;
+      refresh(false).then(function(ok) {
+        if(job !== payWatch || job.token !== lsGet(LS_TOKEN)) return;
+        if(ok && (job.slug ? isOwnedSlug(job.slug) : isSubscribed(S.member))) {
+          payWatch = null;
+          if (S.modalEl && S.modalEl.parentNode) closeModal();
+          document.dispatchEvent(new CustomEvent('km:member',{detail:{member:S.member,token:S.token}}));
+          return;
+        }
+        if(++tries<4)job.timer=setTimeout(check,2500*tries);
+      });
+    }
+    check();
+  }
+  window.addEventListener('focus',syncPayment);
+  window.addEventListener('pageshow',syncPayment);
+  document.addEventListener('visibilitychange',syncPayment);
+  function payExternal(url,slug) {
+    if (!/^https:\/\//i.test(url)) return false;
+    var win = paymentPopup();
+    if (!win) return false;
+    watchPayment(slug);
+    win.location.replace(url);
+    return true;
+  }
+  function blockedBuy(url,slug) {
+    var button = S.modalEl && S.modalEl.querySelector('[data-ksm="single-buy"]');
+    if (!button || !/^https:\/\//i.test(url)) return;
+    var link = linkBtn(url,S.t.buy_single_cta,true);
+    link.dataset.singleSlug = slug;
+    button.replaceWith(link);
+    link.focus();
+  }
   function linkBtn(href, label, primary) {
     var a = el('a', { class: 'ksm-btn ' + (primary ? 'ksm-btn--primary' : 'ksm-btn--ghost'), href: href, target: '_blank', rel: 'noopener', 'data-ksm-link': primary ? 'primary' : 'secondary' });
     a.textContent = label;
+    if (/^https:\/\//i.test(href) && new URL(href).origin !== location.origin) {
+      a.addEventListener('click',function(e){
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (payExternal(a.href,a.dataset.singleSlug || '')) e.preventDefault();
+        else watchPayment(a.dataset.singleSlug || '');
+      });
+    }
     return a;
   }
   function actionBtn(label, primary, onClick, attr) {
@@ -644,9 +706,7 @@
       }
       return;
     }
-    var w = null;
-    try { w = window.open(b.url, '_blank'); if (w) { try { w.opener = null; } catch (e) {} } } catch (e) { w = null; }
-    if (!w) { try { location.href = b.url; } catch (e) {} }
+    if (!payExternal(b.url,b.slug)) blockedBuy(b.url,b.slug);
   }
 
   function continuePendingBuy() {
@@ -657,7 +717,7 @@
     S.pendingBuy = null;
     if (isOwnedSlug(pend.slug)) { try { applyOwnedPdpCta(); } catch (e) {} return; }
     var url = pend.product ? singleCheckoutUrl(pend.product, pend.lang, pend.slug) : pend.url;
-    if (url) { try { location.href = url; } catch (e) {} }
+    if (url && !payExternal(url,pend.slug)) openBuy({slug:pend.slug,lang:pend.lang,url:url});
   }
 
   function openBuy(opts) {
@@ -1110,6 +1170,12 @@
     if (t.closest('.ksm-overlay, .ksm-dialog, [data-ksm]')) return;
     // The snack dialog validates its own one-time Groble / Polar checkout.
     if (t.closest('#kp-snacks .kp-checkout a[data-snack-action="checkout"]')) return;
+    var vendor = t.closest('a[href]');
+    if (vendor && /^https:\/\/(?:[a-z0-9-]+\.)*(?:pocketsflow\.com|gumroad\.com|whop\.com|creem\.io)\//i.test(vendor.href)) {
+      vendor.target = '_blank';
+      vendor.relList.add('noopener');
+      return;
+    }
     var a = t.closest(KSM_SUB_SEL);
     if (!a) return;
     ev.preventDefault();

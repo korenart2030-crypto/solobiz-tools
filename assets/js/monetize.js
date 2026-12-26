@@ -5188,3 +5188,33 @@
   function ready(){w.requestAnimationFrame(function(){w.requestAnimationFrame(go);});}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
 })(window,document);
+
+// Reading and exam audio belongs to the currently visible page.
+(function () {
+  if (!location.pathname.startsWith('/read/')) return;
+  var current = null, observer = new MutationObserver(function () {
+    if (current && (!current.isConnected || current.closest('[hidden],.hide,[aria-hidden="true"]'))) stop();
+  });
+  function stop() {
+    observer.disconnect();
+    var player = current;
+    current = null;
+    if (player) player.pause();
+  }
+  document.addEventListener('play', function (e) {
+    if (e.target.tagName !== 'AUDIO') return;
+    if (current !== e.target) stop();
+    current = e.target;
+    if (document.hidden) { stop(); return; }
+    for (var el = current; el; el = el.parentElement) {
+      observer.observe(el, { childList:true, attributes:true, attributeFilter:['class','hidden','aria-hidden'] });
+    }
+  }, true);
+  document.addEventListener('pause', function (e) {
+    if (current === e.target && current.paused) stop();
+  }, true);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('hashchange', stop);
+  window.addEventListener('popstate', stop);
+})();

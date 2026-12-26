@@ -293,6 +293,17 @@
   /* ── 6자리 숫자판 모달 ──
      opts: { mode: "login"|"set"|"change"|"reset", token, email, resetToken, verifyToken, lang, onDone } */
 
+  function finishLogin(data, opts) {
+    if (!data || !data.token || lsGet('korenart_member_token_v1') !== data.token) return;
+    var frame = w.KORENART_MASTER_FRAME, member = memberApi();
+    if (d.getElementById('mpf-auth-ov') && frame && frame.closeAuth) frame.closeAuth();
+    if (d.querySelector('#km-overlay:not([hidden])') && member && member.close) member.close();
+    if (frame && frame.refresh) frame.refresh();
+    var match = location.pathname.match(/^\/store\/member\/(?:(en|ja|zh|de|fr|es|ko)\/)?(?:index\.html)?$/);
+    if (!match || location.hash || location.search || d.querySelector('dialog[open],.ksm-open,#cCheckoutModal:not([hidden])')) return;
+    try { if (sessionStorage.getItem('kp_snack_return_v1')) return; } catch (_) {}
+    location.replace('/store/vault/'+(match[1] && match[1]!=='ko'?match[1]+'/':''));
+  }
   var loginAttempt = 0;
   function openPad(opts) {
     opts=opts||{};
@@ -312,6 +323,7 @@
       if(!opts.onDone && !memberApi())return showPinPad(opts);
       if(memberApi())memberApi().setSession(data.token,data.member);
       if(opts.onDone)opts.onDone(data);
+      finishLogin(data,opts);
     }).catch(function(){if(current())showPinPad(opts);}).finally(function(){clearTimeout(end);});
   }
   function showPinPad(opts) {
@@ -415,6 +427,7 @@
           toast(data.message || T("ok_set", lg));
           closeOv();
           if (opts.onDone) opts.onDone(data);
+          finishLogin(data,opts);
         }).catch(handleErr);
         return;
       }

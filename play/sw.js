@@ -1,13 +1,13 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v37-20261226petmail1';
+const CACHE = 'gameok-pwa-v38-20261226return1';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
 
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
-  '/pet/shared/pet-snacks.js?v=20261226s17',
+  '/pet/shared/pet-snacks.js?v=20261226s18',
   './',
   './index.html',
   './ko/index.html',
@@ -72,7 +72,7 @@ const CORE = [
   '/play/shared/share.js?v=ka20-52d9dc81487a616d',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-56e2f25c0bcbf409',
-  '/play/shared/sub-modal.ub2.js?v=ka20-db6d7541cb906724',
+  '/play/shared/sub-modal.ub2.js?v=ka20-ae6ed4ab403b7615',
   './shared/kptabs.js',
   '/play/shared/real_textures.css?v=ka20-8bdd53c38ed590ff',
   '/play/shared/real_boards.js?v=ka20-034cdffb3af4fb93',
@@ -156,7 +156,7 @@ const CORE = [
   '/assets/css/kp-classic-theme.css?v=ka20-f1dcaef07073cca7',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
-  '/assets/css/kp-clean-white-skin.css?v=ka20-cf94caa8e50b0d2f',
+  '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
