@@ -1,7 +1,8 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v29-20261226cls1';
+const CACHE = 'korenart-pwa-v30-20261226reader1';
 const CORE = [
+  '/store/assets/js/reader-zoom.js?v=ka20-40401de38b4f6b11',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
   '/pet/shared/pet-snacks.js?v=20261226s16',
@@ -28,11 +29,11 @@ const CORE = [
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
-  '/assets/css/kp-clean-white-skin.css?v=ka20-3ad6d9139f6c3fdb',
+  '/assets/css/kp-clean-white-skin.css?v=ka20-a33de7322d7a2c72',
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-0cf47c0218f8177e',
   '/assets/js/monetize-config.js?v=ka20-74092d63310a003c',
-  '/assets/js/monetize.js?v=ka20-741b88a9a95948fb',
+  '/assets/js/monetize.js?v=ka20-40e396d0aa71e7f7',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-932cab891a905bd7',
   '/store/assets/js/member.fn1.js?v=ka20-ca566398cfb5e3e7',
@@ -168,7 +169,8 @@ self.addEventListener('fetch', event => {
     }
     try {
       // Old page references reuse these URLs across releases. Revalidate on first miss only.
-      const legacy = /\.js\?v=r26a1$|\/assets\/js\/monetize\.js\?v=r26a2$/.test(request.url);
+      const legacy = ((info.path === '/assets/css/kp-clean-white-skin.css' || info.path === '/store/assets/js/reader-zoom.js') && !request.url.includes('?v=ka20-')) ||
+        /\.js\?v=r26a1$|\/assets\/js\/monetize\.js\?v=r26a2$/.test(request.url);
       const response = await fetch(request, {cache:fast && !legacy?'default':'no-cache'});
       if (response.status >= 500) return fallback(request,info,response);
       write = remember(request,response,info);
