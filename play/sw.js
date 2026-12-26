@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v31-20261226perf1';
+const CACHE = 'gameok-pwa-v32-20261226reader2';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -156,7 +156,7 @@ const CORE = [
   '/assets/css/kp-classic-theme.css?v=ka20-f1dcaef07073cca7',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
-  '/assets/css/kp-clean-white-skin.css?v=ka20-a33de7322d7a2c72',
+  '/assets/css/kp-clean-white-skin.css?v=ka20-e27ae2ccdc7d580e',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
