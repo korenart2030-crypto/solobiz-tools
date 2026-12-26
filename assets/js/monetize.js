@@ -2794,11 +2794,11 @@
         ['shop', 'https://korenart.kr/shop/' + uiLang7() + '/']
       ];
       for (var i = 0; i < links.length; i++) {
-        var a = document.createElement('a'); a.className = 'kp-gate-hub__chip'; a.href = links[i][1]; a.target = '_blank'; a.rel = 'noopener';
+        var a = document.createElement('a'); a.className = 'kp-gate-hub__chip'; a.href = links[i][1]; a.rel = 'noopener';
         a.setAttribute('data-kp-hub', links[i][0]); a.textContent = hub[links[i][0]];
         chips.appendChild(a);
       }
-      try { if (window.KPInstallReward && KPInstallReward.eligible && KPInstallReward.eligible()) { var ib = document.createElement('a'); ib.className = 'kp-gate-hub__chip'; ib.href = 'https://korenart.kr/store/' + uiLang7() + '/?install=1'; ib.target = '_blank'; ib.rel = 'noopener'; ib.setAttribute('data-kp-hub', 'install'); ib.textContent = hub.install; chips.appendChild(ib); } } catch (eI) {}
+      try { if (window.KPInstallReward && KPInstallReward.eligible && KPInstallReward.eligible()) { var ib = document.createElement('a'); ib.className = 'kp-gate-hub__chip'; ib.href = 'https://korenart.kr/store/' + uiLang7() + '/?install=1'; ib.rel = 'noopener'; ib.setAttribute('data-kp-hub', 'install'); ib.textContent = hub.install; chips.appendChild(ib); } } catch (eI) {}
       var paidBlock = g.querySelector('#mz-gate-paid');
       if (paidBlock && paidBlock.parentNode) paidBlock.parentNode.insertBefore(box, paidBlock);
       else g.querySelector('.mz-gate__panel').appendChild(box);

@@ -711,7 +711,7 @@
       '<div class="spider-grid">';
     for (var pos = 0; pos < show; pos++) {
       var it = items[(rot + pos) % n];
-      h += '<a class="sp-card" href="' + esc(spiderHref(it)) + '" target="_blank" rel="noopener" data-rank="' + (pos + 1) + '" data-key="' + esc(it.key) + '">' +
+      h += '<a class="sp-card" href="' + esc(spiderHref(it)) + '"' + (new URL(spiderHref(it)||'/',location.href).origin===location.origin?'':' target="_blank"') + ' rel="noopener" data-rank="' + (pos + 1) + '" data-key="' + esc(it.key) + '">' +
         '<span class="sp-rank">' + esc((sp.ranks && sp.ranks[pos]) || String(pos + 1)) + '</span>' +
         '<span class="sp-name"><span aria-hidden="true">' + it.icon + '</span> ' + esc(it.title) + '</span>' +
         '<span class="sp-desc">' + esc(it.desc) + '</span>' +
@@ -953,7 +953,7 @@
       '<h2 class="cj-title">' + esc(cj.title || '') + '</h2>' +
       '<p class="cj-sub">' + esc(cj.sub || '') + '</p><div class="cj-grid">';
     cj.items.forEach(function (it) {
-      h += '<a class="cj-card" href="' + esc(urlOf(it)) + '" target="_blank" rel="sponsored nofollow noopener" data-cj-id="' + esc(it.id || '') + '">' +
+      h += '<a class="cj-card" href="' + esc(urlOf(it)) + '"' + (new URL(urlOf(it)||'/',location.href).origin===location.origin?'':' target="_blank"') + ' rel="sponsored nofollow noopener" data-cj-id="' + esc(it.id || '') + '">' +
         '<span class="cj-ico" aria-hidden="true">' + esc(it.icon || '✨') + '</span>' +
         '<span class="cj-body"><b class="cj-name">' + esc(it.title || '') + '</b>' +
         '<span class="cj-desc">' + esc(it.desc || '') + '</span>' +

@@ -355,7 +355,7 @@
     if (it.key === 'gameokEU') subBtn = '<button type="button" class="spider-card__sub" data-open-sub="1">' + esc(R.subscribeBtn) + '</button>';
     var rel = it.sponsored ? 'sponsored nofollow noopener' : 'noopener';
     var cta = (it.anchor ? '<a class="spider-card__cta" href="#' + esc(it.anchor) + '" data-anchor-link="' + esc(it.anchor) + '">' + esc(it.cta) + '</a>'
-      : '<a class="spider-card__cta" href="' + esc(it.url) + '" target="_blank" rel="' + rel + '">' + esc(it.cta) + '</a>');
+      : '<a class="spider-card__cta" href="' + esc(it.url) + '"' + (new URL(it.url||'/',location.href).origin===location.origin?'':' target="_blank"') + ' rel="' + rel + '">' + esc(it.cta) + '</a>');
     return '<article class="spider-card" data-rank="' + it.rank + '" data-key="' + esc(it.key) + '">' +
       '<div class="spider-card__top"><span class="ad-label">' + esc(R.adLabel) + '</span><span class="spider-card__rank">' + esc(R.rankLabels[it.rank - 1]) + '</span></div>' +
       '<h4 class="spider-card__title"><span class="spider-card__ico" aria-hidden="true">' + it.icon + '</span> ' + esc(it.title) + '</h4>' +
