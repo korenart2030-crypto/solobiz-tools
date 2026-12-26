@@ -140,7 +140,20 @@
     if (Object.prototype.toString.call(list) !== '[object Array]') return false;
     return list.indexOf(String(slug)) >= 0;
   }
-  function readerUrl(slug) { return '/read/' + encodeURIComponent(String(slug || '')) + '/'; }
+  function readerSlugOf(slug) {
+    try {
+      var sels = ['.pdp-hero__cta--free', '.pdp-hero__btn--preview'];
+      for (var i = 0; i < sels.length; i++) {
+        var a = document.querySelector(sels[i]);
+        if (!a) continue;
+        var h = a.getAttribute('data-km-orig-href') || a.getAttribute('href') || '';
+        var m = String(h).match(/\/read\/([a-z0-9-]+)\/?/);
+        if (m) return m[1];
+      }
+    } catch (e) {}
+    return String(slug || '');
+  }
+  function readerUrl(slug) { return '/read/' + encodeURIComponent(readerSlugOf(slug)) + '/'; }
   function libraryUrl() { var _l = startLang4(S.lang || 'en'); return S.cfg.memberUrl + (_l === 'ko' ? '' : encodeURIComponent(_l) + '/'); }
   function isLoggedIn() { return !!(S.token && S.member); }
 
