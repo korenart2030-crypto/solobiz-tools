@@ -3725,7 +3725,19 @@
 
     try {
       if (window.MutationObserver && document.body) {
-        var mo = new MutationObserver(function () { decorateInlineGates(); });
+        // Ignore text updates and unrelated insertions on long reader pages.
+        var mo = new MutationObserver(function (records) {
+          for (var i = 0; i < records.length; i++) {
+            var nodes = records[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var n = nodes[j];
+              if (n.nodeType === 1 && (n.classList.contains('mz-gate-inline') || n.querySelector('.mz-gate-inline'))) {
+                decorateInlineGates();
+                return;
+              }
+            }
+          }
+        });
         mo.observe(document.body, { childList: true, subtree: true });
       }
     } catch (e) {}
@@ -3903,7 +3915,13 @@
         if (x) { try { x.click(); } catch (e1) {} }
         try { window.scrollTo(0, 0); } catch (e2) {}
       }, true);
-      setInterval(applyGateFunnel, 700);
+      var gateTimer;
+      function watchGate() {
+        clearInterval(gateTimer);
+        if (!document.hidden) gateTimer = setInterval(applyGateFunnel, 700);
+      }
+      document.addEventListener('visibilitychange', watchGate);
+      watchGate();
       applyGateFunnel();
     } catch (e) {}
   }

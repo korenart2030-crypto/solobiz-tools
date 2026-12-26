@@ -1142,6 +1142,8 @@
       return;
     }
     var slim = key === "top-slim";
+    // Reserve the reader frame, label, border and line box together, including during fallback.
+    if (slim && C.page === "read") node.style.setProperty('--mzh', '192px');
     node.className = (node.className ? node.className + " " : "") + "mz-ad mz-ad--slim mz-ad--top";
     /* 작은 '광고' 라벨 — 광고임을 분명히 하고, 차분한 서브 톤 박스로 본 상품과 구분 */
     var lbl = document.createElement("span");
@@ -4655,6 +4657,9 @@
     if (!host) return;
     var lang = shareLang();
     var a = document.createElement("a");
+    // The store logo already links to this language's home on newer readers.
+    var logo = host.querySelector('a.ux-tlogo[href]');
+    if (logo && logo.href === location.origin + "/store/" + lang + "/") return;
     a.className = "mz-homebtn";
     a.setAttribute("data-mz-homebtn", "1");
     a.href = "/store/" + lang + "/";
@@ -4706,7 +4711,7 @@
     try { if (lsGet("knplay_installed_v1") === "1") installed = true; } catch (e) {}
     if (installed) return;
 
-    var views = 0, lastKey = "";
+    var views = 0, lastKey = "", lastPage = null, lastIndex = -1;
     function posKey() {
       try {
         if (window.__reader && window.__reader.state && typeof window.__reader.state.idx === "number") {
@@ -4714,8 +4719,11 @@
         }
         var act = document.querySelector(".page.active");
         if (act) {
-          var all = document.querySelectorAll(".page");
-          for (var i = 0; i < all.length; i++) if (all[i] === act) return "p" + i;
+          var all = document.getElementsByClassName("page");
+          if (act === lastPage && all[lastIndex] === act) return "p" + lastIndex;
+          lastPage = act;
+          lastIndex = Array.prototype.indexOf.call(all, act);
+          if (lastIndex >= 0) return "p" + lastIndex;
         }
         if (document.querySelector("#scroll figure, .ephead")) {
           var y = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -4738,7 +4746,13 @@
       } catch (e) {}
     }
     setTimeout(function () { try { turn(posKey() || "start"); } catch (e) {} }, 300);
-    setInterval(function () { try { turn(posKey()); } catch (e) {} }, 600);
+    var turnTimer;
+    function watchTurns() {
+      clearInterval(turnTimer);
+      if (!document.hidden) turnTimer = setInterval(function () { try { turn(posKey()); } catch (e) {} }, 600);
+    }
+    document.addEventListener('visibilitychange', watchTurns);
+    watchTurns();
   }
 
   /* ---------- 실행 ---------- */
