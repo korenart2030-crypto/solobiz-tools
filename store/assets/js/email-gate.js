@@ -677,7 +677,17 @@
     var t = S[lang] || S.ko;
     refs.badge.textContent = t.badge;
     refs.title.textContent = t.title;
-    var nm = info.koName || info.label || info.file;
+    /* 2026-12-26 addendum-2 — de·fr·es(및 비한국어)에서 info.koName(한국어 상품명)이 {name}에 노출되지 않게.
+       zipInfo() 의 info.heading(현재 페이지 현지어 제목) → 한글이 섞였거나 비면 언어별 안전 라벨 → 파일명. */
+    var KP_GATE_NAME_FALLBACK = { en: 'Free material', ja: '無料資料', zh: '免費資料', de: 'Kostenloses Material', fr: 'Document gratuit', es: 'Material gratuito' };
+    var nm;
+    if (lang === 'ko') {
+      nm = info.koName || info.label || info.file;
+    } else {
+      var hd = String(info.heading || '').replace(/\s+/g, ' ').split(' — ')[0].split(' | ')[0].trim();
+      if (/[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/.test(hd)) hd = '';
+      nm = hd || KP_GATE_NAME_FALLBACK[lang] || info.file;
+    }
     // t.sub is our own template (safe <b> tags); only the product name is escaped.
     refs.sub.innerHTML = t.sub.replace('{name}', esc(nm));
     refs.label.textContent = t.label;
