@@ -2599,7 +2599,7 @@
     var info = productInfo();
     /* ① 1장+ 보유 → 최상단 열람권 CTA */
     var b = g.querySelector('#mz-gate-credit-cta');
-    if (b) {
+    if (b && b.dataset.kmArmed !== '1') {
       if (led >= 1 && !unlocked) {
         var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
         b.hidden = false; b.style.display = '';
@@ -2681,7 +2681,7 @@
       var slug = (info && info.slug) || C.slug || '';
       for (var i = 0; i < boxes.length; i++) {
         var b = boxes[i].querySelector('[data-kp-inline-credit]');
-        if (!b) continue;
+        if (!b || b.dataset.kmArmed === '1') continue;
         if (led >= 1 && !unlocked) {
           b.hidden = false; b.style.display = '';
           var txt = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
