@@ -1222,7 +1222,8 @@ body.dark .km-hero-form .kmhf__msg:not(:empty){background:#16202B !important;}
 body.dark .km-hero-form .kmhf__msg[data-km-tone="ok"]{background:#16202B !important; color:#86EFAC !important;}
 body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !important; color:#FCA5A5 !important;}
 
-/* Reader controls are assembled by deferred scripts. Keep the title and product link usable
+/* Scope by the canonical reader URL and reader structure, independent of the optional title strip.
+   Reader controls are assembled by deferred scripts. Keep the title and product link usable
    while the first page is being composed. Release immediately on readiness, or on failure. */
 @media screen and (scripting: enabled) {
   @keyframes kp-reader-prepare {
@@ -1233,10 +1234,10 @@ body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !impor
     from { display: block }
     to { display: none }
   }
-  html:not(.kp-reader-ready) body:has(> .pagetop ~ .topbar ~ main > section.page) > :is(main, .kn-play-wrap, .vs-bar, .mz-progress, .topbar, .botbar) {
+  html:not(.kp-reader-ready):has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"][href$="/"]) body:has(> .topbar, > main#main, > header.top, > main > #scroll, > .rtop) > :is(main, .rtop, .rtop ~ .wrap, .mz-ad, .mz-readflag, .kn-play-wrap, .vs-bar, .mz-progress, .topbar, header, .botbar) {
     animation: kp-reader-prepare 1.5s steps(1,end) both;
   }
-  html:not(.kp-reader-ready) body:has(> .pagetop ~ .topbar ~ main > section.page)::before {
+  html:not(.kp-reader-ready):has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"][href$="/"]) body:has(> .topbar, > main#main, > header.top, > main > #scroll, > .rtop)::before {
     content: ""; position: fixed; top: 32vh; left: 12%; width: 76%; height: 116px;
     pointer-events: none; border-radius: 6px;
     background: repeating-linear-gradient(#8797b226 0 10px, transparent 10px 26px);
@@ -1244,5 +1245,26 @@ body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !impor
   }
 }
 @media screen and (max-width:600px) {
-  html body:has(> .pagetop ~ .topbar ~ main > section.page) > .kn-play-wrap { margin-top:92px !important }
+  html:has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"][href$="/"]) body:has(> .topbar, > main#main, > header.top, > main > #scroll, > .rtop) > .kn-play-wrap { margin-top:92px !important }
+}
+
+/* Legacy kit reader mounts the vault as the first child of body, outside main. */
+@media screen and (scripting: enabled) {
+  html:has(> head > link[rel="canonical"][href="https://korenart.kr/read/free-money-leak-kit/"]) body {
+    display: flow-root;
+    --kp-vault-space: 82px;
+  }
+  @media (max-width:480px) {
+    html:has(> head > link[rel="canonical"][href="https://korenart.kr/read/free-money-leak-kit/"]) body { --kp-vault-space: 80px }
+  }
+  @keyframes kp-kit-space {
+    from { padding-top: var(--kp-vault-space) }
+    to { padding-top: 0 }
+  }
+  html:has(> head > link[rel="canonical"][href="https://korenart.kr/read/free-money-leak-kit/"]) body:has(> .rtop):not(:has(> .vs-bar)) {
+    animation: kp-kit-space 1.5s steps(1,end);
+  }
+  html:has(> head > link[rel="canonical"][href="https://korenart.kr/read/free-money-leak-kit/"]) body:has(> .mz-ad) {
+    --kp-vault-space: 72px;
+  }
 }
