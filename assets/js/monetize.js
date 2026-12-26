@@ -1460,7 +1460,7 @@
     slot.style.display = "";
     slot.removeAttribute("data-mz-hidden-done");
     var box;
-    box=(!pickleClaimed() && offerCfg(lang))?pickleBoxFor(lang):emailInviteBoxFor(lang);
+    box=(!pickleClaimed() && offerCfg(lang))?(pickleBoxFor(lang)||emailInviteBoxFor(lang)):emailInviteBoxFor(lang);
 
 
 
