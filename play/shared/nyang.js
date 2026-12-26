@@ -88,7 +88,7 @@
 
     function ensure() {
       var o = load();
-      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter', silent: true } })); } catch (eEn) {} try { announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 2300); } catch (eT0) {} return { granted: true, bal: o.bal }; }
+      if (!o.init) { o.init = true; o.bal = STARTER; o.starterDay = todayStr(); save(o); refresh(); try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: 0, after: o.bal, delta: o.bal, source: 'starter', silent: true } })); } catch (eEn) {} try { window.kpStarterNotice=true; announceGrant(KP.t('nyangStarter', { n: fmt(STARTER), b: fmt(o.bal) }), 400, true); } catch (eT0) {} return { granted: true, bal: o.bal }; }
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
@@ -152,7 +152,7 @@
 
     var grantNotice = 0;
     document.addEventListener('kp:install-receipt', function () { grantNotice++; });
-    function announceGrant(msg, delayMs) {
+    function announceGrant(msg, delayMs, starter) {
       var notice = grantNotice;
       if (!msg) return;
       var owner=nyToken(),expiry=Date.now()+14000;
@@ -165,7 +165,7 @@
           setTimeout(presentGrant,550);
           return;
         }
-        try { if (pet && pet.say && pet.say('nyang_change',msg,null,{duration:4800})===true) return; } catch (_) {}
+        try { if (pet && pet.say && pet.say('nyang_change',msg,null,{duration:4800, starter:!!starter})===true) return; } catch (_) {}
         try { KP.toast(msg,{ms:4800,tone:'nyang'}); } catch (_) {}
       }
       presentGrant.__kpKeepAlive=true;

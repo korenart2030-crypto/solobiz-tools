@@ -523,7 +523,7 @@
     }
     var central = /^(shop_reward|logout|ticket|nyang|login_done|signup_done|subscribe_done|ticket_add|ticket_spend|nyang_change|book_unlock|fortune_unlock|ai_consult_done|pet_full|friendly_ticket_gain)$/.test(item.eventKey);
     if (central && !document.body.matches('.playing,.detail-open') && playIntroFly({
-      force:true, receipt:item.eventKey, eventText:item.text, flyAfterMs:item.duration
+      force:true, receipt:item.eventKey, eventText:item.text, flyAfterMs:item.starter ? 1250 : item.duration
     })) return;
     showing = item;
     ensureLayer();
@@ -609,7 +609,7 @@
       var base = DURATION[eventKey] || DEFAULT_DURATION;
       var reading = Math.max(4200, Math.min(7200, 2000 + Array.from(txt).length * (/^(ko|zh|ja)$/.test(LANG) ? 115 : 62)));
       if (quiet && (queue.length || showing && !showing.quiet)) return true;
-      var qItem = { eventKey: eventKey, text: txt, lang: LANG, quiet: quiet, duration: Math.max(2400, Math.min(8000, Number(opts.duration) || (fixed ? base : Math.max(base,reading)))) };
+      var qItem = { starter:!!opts.starter, eventKey: eventKey, text: txt, lang: LANG, quiet: quiet, duration: Math.max(2400, Math.min(8000, Number(opts.duration) || (fixed ? base : Math.max(base,reading)))) };
       if (eventKey === 'friendly_first_visit') qItem.duration = Math.max(qItem.duration, reading);
       queue.push(qItem);
       lastByKey[eventKey] = { ts: nowTs, item: qItem, count: 1 };
@@ -878,7 +878,7 @@
         }
         pushLog({ type:'intro_centre', mode:modeTxt });
         try { if (!night && !quietTime() && (exchange || !panelOpen())) playVoice(opts.receipt || (opts.celebrate ? 'game_win' : 'welcome')); } catch (_) {}
-        introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : 3900));
+        introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : (visit ? 1250 : 3900)));
       }
       var home = !opts.celebrate && !isReducedMotion() && introTarget();
       if (!night && home && home.rect.top < global.innerHeight && home.rect.bottom > 0) {
@@ -927,6 +927,7 @@
   }
   function autoIntro() {
     visitTimer = 0;
+    if (global.kpStarterNotice) { global.kpStarterNotice=false; visitSeen(); return; }
     if (!visitPending || introActive || showing || queue.length || visitBlocked()) return;
     var life = global.KPLife;
     if (life && ['react','drag','snack'].includes(life.state)) return;

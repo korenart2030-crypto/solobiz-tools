@@ -311,7 +311,7 @@ html body .card .card__btn .cb__t,
 html body .pcard__actions .card__btn .cb__t {
   font-size: 14.5px !important; font-weight: 500 !important; line-height: 1.15 !important;
 }
-html body .card__btn .cb__s { font-size: 11px !important; line-height: 1.15 !important; font-weight: 400 !important; }
+html body .card__btn .cb__s { font-size:12px !important; line-height: 1.15 !important; font-weight: 400 !important; }
 html body .card__btn, html body .pcard__actions .card__btn {
   display: flex !important; flex-direction: column !important;
   align-items: center !important; justify-content: center !important;
@@ -551,7 +551,7 @@ html body .mz-aff .mz-aff__cta {
   font-size: 13px !important; padding: 4px 8px !important; border-radius: 8px !important;
 }
 html body .mz-aff a.mz-aff__cta:visited { color: #1E293B !important; }
-html body .mz-aff .mz-aff__note { color: #CBD5E1 !important; font-weight: 400 !important; font-size: 11px !important; }
+html body .mz-aff .mz-aff__note { color: #CBD5E1 !important; font-weight: 400 !important; font-size:12px !important; }
 html body .affbox * { color: #FFFFFF !important; }
 html body .affbox .affbox__tag { color: #FFFFFF !important; font-weight: 500 !important; font-size: 13.5px !important; }
 html body .affbox a em { color: #FFFFFF !important; font-style: normal !important; font-weight: 500 !important; }
@@ -925,7 +925,7 @@ html body .mz-pickle-slot { background: transparent !important; }
   #mpf .mpf-brand--logo .mpf-kp__img--zh { height: 15px !important; }
   #mpf .mpf-util { gap: 2px !important; }
   #mpf .mpf-ubtn { font-size: 12px !important; padding: 0 5px !important; height: 28px !important; min-height: 28px !important; }
-  #mpf .mpf-langm__btn { font-size: 11px !important; padding: 0 4px !important; height: 28px !important; }
+  #mpf .mpf-langm__btn { font-size:12px !important; padding: 0 4px !important; height: 28px !important; }
   #mpf .kptab { font-size: 13px !important; min-height: 40px !important; }
 }
 
@@ -1389,7 +1389,7 @@ html body .cm-brand__app{width:36px !important;height:36px !important;object-fit
 @media (max-width:720px){
   html body .cm-brand__txt{display:flex !important}
   html body .cm-brand__txt strong{font-size:14px !important}
-  html body .cm-brand__txt small{font-size:10.5px !important}
+  html body .cm-brand__txt small{font-size:12px !important}
   html body .cm-brand__mark,html body .cm-brand__app{width:30px !important;height:30px !important}
   html body .cm-topl{padding:5px 4px !important}
 }
@@ -1913,12 +1913,12 @@ html body .ac-feature__btn:hover { background: #0C2A6E !important; }
   html body .krv__kicker { font-size: 12.5px !important; }
   html body .krv__avg span { font-size: 14px !important; color: #475569 !important; }
   html body .mz-aff .mz-aff__cta, html body .mz-aff a.mz-aff__cta { font-size: 14px !important; }
-  html body .mz-aff .mz-aff__badge { font-size: 11.5px !important; }
+  html body .mz-aff .mz-aff__badge { font-size:12px !important; }
   html body .mz-aff .mz-aff__note { font-size: 12px !important; }
   html body .mz-share__btn { font-size: 13.5px !important; }
   html body .mz-progress__pre, html body .mz-progress__open { font-size: 12.8px !important; }
   html body .kn-play-entry__go { font-size: 12.6px !important; }
-  html body .kn-play-entry__sub { font-size: 11.8px !important; }
+  html body .kn-play-entry__sub { font-size:12px !important; }
 
   /* ── 4) 게임(GAMEOK)·사주·운세: 추천 바·섹션 설명·카드 메타 ── */
   html body .recbar__sub, html body .recbar__meta { font-size: 14px !important; color: #334155 !important; }
@@ -2567,3 +2567,7 @@ html body #my-shortcuts .kcx-shortcuts .ms__row .ms__thumb img{width:100%;height
 #mpf .mpf-brand, #mpf .mpf-ubtn:not(.mpf-ubtn--signup):not(.mpf-ubtn--ticket) { color: #10368b !important; }
 
 html body .mz-aff a.mz-aff__cta,html body .mz-aff .mz-aff__cta{width:auto!important;max-width:100%!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;flex-basis:auto!important}
+
+body :is(.tcard__fav,#wzBackTop,#cAutoOpen,.c-guest button){min-height:44px!important;min-width:44px}
+body :is(a.c-back,.c-foot a,a.pd-link,a.ai-link,a[data-link][rel="noopener"]){box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding-block:8px}
+body .mz-progress button.mz-progress__open{display:inline-block!important;min-height:44px!important;font-size:14px!important}
