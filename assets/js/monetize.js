@@ -2377,7 +2377,7 @@
   }
 
 
-  function gateOfferTxt(lang){var cfg=offerCfg(lang);if(!cfg)return null;var t={"ko":{"btn":"미션 시작","wait":"무료 회원가입을 하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요. 계정당 한 번 받을 수 있어요.","early":"무료 회원가입을 하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요. 계정당 한 번 받을 수 있어요.","ok":"보상을 받았어요"},"en":{"btn":"Start mission","wait":"Sign up for free to get 5 book passes and unlock all game levels for 7 days. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","early":"Sign up for free to get 5 book passes and unlock all game levels for 7 days. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","ok":"Reward received"},"ja":{"btn":"ミッションを始める","wait":"無料会員登録で閲覧券5枚をプレゼント。全ゲームのすべての難易度が7日間遊べます。各アカウント1回限りです。","early":"無料会員登録で閲覧券5枚をプレゼント。全ゲームのすべての難易度が7日間遊べます。各アカウント1回限りです。","ok":"特典を受け取りました"},"zh":{"btn":"開始任務","wait":"免費註冊會員即可獲得 5 張閱覽券，並解鎖所有遊戲的全部難度 7 天。每個帳號限領一次。","early":"免費註冊會員即可獲得 5 張閱覽券，並解鎖所有遊戲的全部難度 7 天。每個帳號限領一次。","ok":"已領取獎勵"},"de":{"btn":"Aufgabe starten","wait":"Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe. Alle Schwierigkeitsstufen aller Spiele sind 7 Tage lang freigeschaltet. Einmal pro Konto.","early":"Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe. Alle Schwierigkeitsstufen aller Spiele sind 7 Tage lang freigeschaltet. Einmal pro Konto.","ok":"Belohnung erhalten"},"fr":{"btn":"Lancer la mission","wait":"Inscrivez-vous gratuitement pour recevoir 5 pass de lecture et débloquer tous les niveaux de tous les jeux pendant 7 jours. Une seule fois par compte.","early":"Inscrivez-vous gratuitement pour recevoir 5 pass de lecture et débloquer tous les niveaux de tous les jeux pendant 7 jours. Une seule fois par compte.","ok":"Récompense reçue"},"es":{"btn":"Empezar misión","wait":"Regístrate gratis para recibir 5 pases de lectura y desbloquear todos los niveles de todos los juegos durante 7 días. Una vez por cuenta.","early":"Regístrate gratis para recibir 5 pases de lectura y desbloquear todos los niveles de todos los juegos durante 7 días. Una vez por cuenta.","ok":"Premio recibido"}}[lang];t.btn=cfg.partner+" · "+t.btn;return t;}
+  function gateOfferTxt(lang){var cfg=offerCfg(lang);if(!cfg)return null;var t={"ko":{"btn":"미션 시작","wait":"무료 회원가입을 하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요. 계정당 한 번 받을 수 있어요.","early":"무료 회원가입을 하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요. 계정당 한 번 받을 수 있어요.","ok":"보상을 받았어요"},"en":{"btn":"Start mission","wait":"Sign up for free to get 5 book passes and unlock all game levels for 7 days. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","early":"Sign up for free to get 5 book passes and unlock all game levels for 7 days. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","ok":"Reward received"},"ja":{"btn":"ミッションを始める","wait":"無料会員登録で閲覧券5枚をプレゼント。全ゲームのすべての難易度が7日間遊べます。各アカウント1回限りです。","early":"無料会員登録で閲覧券5枚をプレゼント。全ゲームのすべての難易度が7日間遊べます。各アカウント1回限りです。","ok":"特典を受け取りました"},"zh":{"btn":"開始任務","wait":"免費註冊會員即可獲得 5 張閱覽券，並解鎖所有遊戲的全部難度 7 天。每個帳號限領一次。","early":"免費註冊會員即可獲得 5 張閱覽券，並解鎖所有遊戲的全部難度 7 天。每個帳號限領一次。","ok":"已領取獎勵"},"de":{"btn":"Aufgabe starten","wait":"Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe. Alle Schwierigkeitsstufen aller Spiele sind 7 Tage lang freigeschaltet. Einmal pro Konto.","early":"Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe. Alle Schwierigkeitsstufen aller Spiele sind 7 Tage lang freigeschaltet. Einmal pro Konto.","ok":"Belohnung erhalten"},"fr":{"btn":"Lancer la mission","wait":"Inscrivez-vous gratuitement pour recevoir 5 pass de lecture et débloquer tous les niveaux de tous les jeux pendant 7 jours. Une seule fois par compte.","early":"Inscrivez-vous gratuitement pour recevoir 5 pass de lecture et débloquer tous les niveaux de tous les jeux pendant 7 jours. Une seule fois par compte.","ok":"Récompense reçue"},"es":{"btn":"Empezar misión","wait":"Regístrate gratis para recibir 5 pases de lectura y desbloquear todos los niveles de todos los juegos durante 7 días. Una vez por cuenta.","early":"Regístrate gratis para recibir 5 pases de lectura y desbloquear todos los niveles de todos los juegos durante 7 días. Una vez por cuenta.","ok":"Premio recibido"}}[lang];t.btn=cfg.partner+" · "+t.btn;t.early=KP_EARLY_RETURN_TXT[lang];return t;}
 
 
 
@@ -2564,6 +2564,9 @@
      · 0장: 완료한 단계(이메일 등록·AI 미션·초대 한도)는 숨기고, 남은 획득 길(게임·2,000만 냥 교환·반려친구·쇼핑·설치)만
      · 단권 구매·구독하기는 항상 노출(구매 블록 유지)
      · 비구독자에게만 맨 아래 1줄 구독 추천(구독자는 0건) */
+  var KP_GATE_EARN_TXT = window.KP_GATE_EARN_TXT = {"ko":"🎫 무료 열람권 받고 바로 전체 보기","en":"🎫 Get a free pass and read it all","ja":"🎫 無料閲覧券を受け取って全文読む","zh":"🎫 領取免費閱覽券，立即讀全書","de":"🎫 Gratis-Lesepass holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
+  var KP_GATE_ZERO_HEADER = window.KP_GATE_ZERO_HEADER = {"ko":{"title":"열람권이 아직 없어요 — 무료로 받아 바로 보세요","sub":"편한 방법 하나를 고르시면 돼요.","c1":{"t":"① 무료 AI 가입","d":"무료로 가입하시면 열람권 5장과 모든 게임의 잠금 해제 혜택 7일을 드려요.","b":"무료 가입하고 5장 받기"},"c2":{"t":"② 친구 초대 — 인원 제한 없음","d":"내 링크로 친구가 무료 가입을 마칠 때마다 열람권 3장을 드려요.","b":"내 초대 링크 복사하기"},"c3":{"t":"③ 광고 없이 보기","d":"월 구독으로 모든 책·웹툰을 광고 없이 보거나, 이 책만 단권으로 구매하세요.","b":"구독·단권 보기"}},"en":{"title":"No passes yet — get one free and read right away","sub":"Pick whichever way is easiest for you.","c1":{"t":"① Free AI sign-up","d":"Sign up free and get 5 book passes plus 7 days of unlocked game levels.","b":"Sign up free · get 5 passes"},"c2":{"t":"② Invite friends — no limit","d":"For each friend who finishes free sign-up through your link, you get 3 book passes.","b":"Copy my invite link"},"c3":{"t":"③ Read ad-free","d":"Subscribe monthly to read every book and webtoon ad-free, or buy just this book.","b":"See plans & buy this book"}},"ja":{"title":"閲覧券がまだありません — 無料で受け取ってすぐ読みましょう","sub":"いちばん簡単な方法を1つ選んでください。","c1":{"t":"① 無料AI登録","d":"無料で登録すると、閲覧券5枚と全ゲームのロック解除7日分がもらえます。","b":"無料登録して5枚もらう"},"c2":{"t":"② 友だちを招待 — 人数制限なし","d":"紹介リンクから友だちが無料登録を完了するたびに、閲覧券が3枚もらえます。","b":"招待リンクをコピー"},"c3":{"t":"③ 広告なしで読む","d":"月額サブスクで全書籍・ウェブトゥーンを広告なしで読むか、この本だけ単冊で購入できます。","b":"サブスク・単冊を見る"}},"zh":{"title":"還沒有閱覽券 — 免費領取後立即閱讀","sub":"挑一個最方便的方式就好。","c1":{"t":"① 免費 AI 註冊","d":"免費註冊即可獲得 5 張閱覽券，以及所有遊戲解鎖 7 天。","b":"免費註冊領 5 張"},"c2":{"t":"② 邀請朋友 — 人數不限","d":"每有一位朋友透過你的連結完成免費註冊，你就能獲得 3 張閱覽券。","b":"複製我的邀請連結"},"c3":{"t":"③ 免廣告閱讀","d":"用月訂閱免廣告閱讀所有書籍與條漫，或只買這本書。","b":"看訂閱與單本購買"}},"de":{"title":"Noch keine Lesepässe – holen Sie sich gratis einen und lesen Sie sofort weiter","sub":"Wählen Sie einfach den Weg, der Ihnen am bequemsten ist.","c1":{"t":"① Kostenlose KI-Anmeldung","d":"Registrieren Sie sich kostenlos und erhalten Sie 5 Lesepässe sowie 7 Tage freigeschaltete Spielstufen.","b":"Kostenlos anmelden · 5 Pässe erhalten"},"c2":{"t":"② Freunde einladen – ohne Begrenzung","d":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe.","b":"Meinen Einladungslink kopieren"},"c3":{"t":"③ Werbefrei lesen","d":"Mit dem Monatsabo lesen Sie alle Bücher und Webtoons werbefrei – oder kaufen Sie nur dieses Buch.","b":"Tarife & Einzelkauf ansehen"}},"fr":{"title":"Pas encore de pass — prenez-en un gratuitement et lisez tout de suite","sub":"Choisissez simplement la façon la plus pratique pour vous.","c1":{"t":"① Inscription IA gratuite","d":"Inscrivez-vous gratuitement : vous recevez 5 pass de lecture et 7 jours de niveaux de jeu débloqués.","b":"S’inscrire gratuitement · 5 pass"},"c2":{"t":"② Inviter des amis — sans limite","d":"Chaque ami qui termine son inscription gratuite via votre lien vous rapporte 3 pass de lecture.","b":"Copier mon lien d’invitation"},"c3":{"t":"③ Lire sans publicité","d":"Avec l’abonnement mensuel, lisez tous les livres et webtoons sans pub — ou achetez seulement ce livre.","b":"Voir les offres et l’achat du livre"}},"es":{"title":"Aún no tienes pases — consigue uno gratis y lee al instante","sub":"Elige la opción que te resulte más fácil.","c1":{"t":"① Registro gratis con IA","d":"Regístrate gratis y recibe 5 pases de lectura y 7 días de niveles de juego desbloqueados.","b":"Registrarme y recibir 5 pases"},"c2":{"t":"② Invita a tus amigos — sin límite","d":"Por cada amigo que complete su registro gratis con tu enlace, recibes 3 pases de lectura.","b":"Copiar mi enlace de invitación"},"c3":{"t":"③ Leer sin anuncios","d":"Con la suscripción mensual lees todos los libros y webtoons sin anuncios, o compra solo este libro.","b":"Ver planes y comprar este libro"}}};
+  var KP_EARLY_RETURN_TXT = window.KP_EARLY_RETURN_TXT = {"ko":"가입이 완료되면 자동으로 열람권이 들어와요! 아직 안 끝나셨다면 이어서 해 주세요.","en":"Once your sign-up is complete, your passes arrive automatically! If you haven’t finished yet, please continue where you left off.","ja":"ご登録が完了すると、閲覧券が自動で届きます！まだの場合は、続きからお進みください。","zh":"註冊完成後，閱覽券會自動入帳！如果還沒完成，請繼續完成即可。","de":"Sobald Ihre Anmeldung abgeschlossen ist, kommen Ihre Lesepässe automatisch! Falls Sie noch nicht fertig sind, machen Sie dort einfach weiter.","fr":"Dès que votre inscription est terminée, vos pass arrivent automatiquement ! Si ce n’est pas encore fait, reprenez là où vous en étiez.","es":"Cuando completes tu registro, los pases llegan automáticamente. Si aún no has terminado, continúa donde lo dejaste."};
   var KP_GATE_CREDIT_TXT = {
     ko: '🎫 열람권 1장 쓰고 바로 전체 보기 ({N}장 → {M}장)',
     en: '🎫 Use 1 pass and read the whole book now ({N} → {M})',
@@ -2599,13 +2602,19 @@
     var info = productInfo();
     /* ① 1장+ 보유 → 최상단 열람권 CTA */
     var b = g.querySelector('#mz-gate-credit-cta');
-    if (b) {
-      if (led >= 1 && !unlocked) {
+    if (b && b.dataset.kmArmed !== '1') {
+      if (!unlocked && led < 1) {
+        b.hidden=false; b.style.display='';
+        b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
+        delete b.dataset.kmLeft;
+        if (b.textContent !== KP_GATE_EARN_TXT[lg]) b.textContent=KP_GATE_EARN_TXT[lg]||KP_GATE_EARN_TXT.ko;
+      } else if (!unlocked) {
+        delete b.dataset.kmEarn;
         var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
         b.hidden = false; b.style.display = '';
         b.textContent = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
         b.setAttribute('data-km-act', 'credit-cta');
-        b.setAttribute('data-km-slug', (info && info.slug) || C.slug || '');
+        b.setAttribute('data-km-slug', (C.page==='read' && C.slug) || (info && info.slug) || C.slug || '');
         b.setAttribute('data-km-left', String(led));
       } else {
         b.hidden = true; b.style.display = 'none';
@@ -2617,10 +2626,8 @@
     if (mailOffer && (logged || led >= 1)) mailOffer.style.display = 'none';
     var gpk = g.querySelector('#mz-gate-pickle-aux');
     if (gpk && (pickleClaimed() || isAdFreeOrTrial())) gpk.style.display = 'none';
-    /* 친구 초대: 오늘 공유 한도 소진 + 이미 공유 완료 표시면 숨김(로그인 회원만 초대 링크 제공) */
-    var shareLeft = 99; try { if (window.KTlLoop && typeof KTlLoop.shareLeftToday === 'function') shareLeft = KTlLoop.shareLeftToday(); } catch (eS) {}
     var friendOffer = g.querySelector('#mz-gate-offer-friend');
-    if (friendOffer && shareLeft <= 0 && logged) friendOffer.style.display = 'none';
+    if (friendOffer && logged) friendOffer.style.display = '';
     /* ③ 상시 무료 획득 허브 (0장일 때만) */
     var oldHub = g.querySelector('#kp-gate-hub'); if (oldHub && oldHub.parentNode) oldHub.parentNode.removeChild(oldHub);
     if (led < 1 && !isAdFreeOrTrial() && !unlocked) {
@@ -2678,11 +2685,17 @@
       var lg = shareLang();
       var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
       var info = productInfo();
-      var slug = (info && info.slug) || C.slug || '';
+      var slug = (C.page==='read' && C.slug) || (info && info.slug) || C.slug || '';
       for (var i = 0; i < boxes.length; i++) {
         var b = boxes[i].querySelector('[data-kp-inline-credit]');
-        if (!b) continue;
-        if (led >= 1 && !unlocked) {
+        if (!b || b.dataset.kmArmed === '1') continue;
+        if (!unlocked && led < 1) {
+          b.hidden=false; b.style.display='';
+          b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
+          delete b.dataset.kmLeft;
+          if (b.textContent !== KP_GATE_EARN_TXT[lg]) b.textContent=KP_GATE_EARN_TXT[lg]||KP_GATE_EARN_TXT.ko;
+        } else if (!unlocked) {
+          delete b.dataset.kmEarn;
           b.hidden = false; b.style.display = '';
           var txt = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
           if (b.textContent !== txt) b.textContent = txt;
@@ -2703,6 +2716,7 @@
         '.mz-gate-inline .mz-gate-inline__credit:hover{filter:brightness(1.05)}' +
         '.mz-gate-inline .mz-gate-inline__credit[hidden]{display:none!important}' +
         '@media (max-width:400px){.mz-gate-inline .mz-gate-inline__credit{font-size:14.6px;padding:13px 12px}}';
+      stIC.textContent+='#kp-gate-zero .kp-zero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#kp-gate-zero .kp-zero__card{display:flex;flex-direction:column;gap:8px;padding:12px;background:#fff;color:#14305a;min-height:44px;border:1px solid #b6c9e2;border-radius:14px;cursor:pointer;font:inherit;font-size:14px;overflow-wrap:anywhere}#kp-gate-zero em{margin-top:auto;align-self:stretch;background:#123788;color:white;padding:10px;border-radius:10px;font-style:normal}#kp-gate-zero .kp-zero__t{font-size:18px}.kmf__btn[data-kmf-go]{min-height:44px;margin:4px}@media(max-width:600px){#kp-gate-zero .kp-zero__cards{grid-template-columns:1fr}}';
       (document.head || document.documentElement).appendChild(stIC);
     }
   } catch (eC) {}
@@ -2783,6 +2797,43 @@
   }
   function gateTexts() { return GATE_TXT[shareLang()] || GATE_TXT.ko; }
 
+  function kpZeroHeader(g,lang){
+  /* 0장 헤더 + 3갈래 카드 — KP_GATE_ZERO_HEADER */
+  var zh0 = g.querySelector('#kp-gate-zero'); if (zh0 && zh0.parentNode) zh0.parentNode.removeChild(zh0);
+  var led0 = (window.KPTicketLedger && KPTicketLedger.total) ? KPTicketLedger.total() : 0;
+  if (led0 < 1 && !isAdFreeOrTrial() && !GATE.unlocked) {
+    var z = KP_GATE_ZERO_HEADER[lang] || KP_GATE_ZERO_HEADER.ko;
+    var box0 = document.createElement('section');
+    box0.id = 'kp-gate-zero'; box0.className = 'mz-gate__block kp-zero'; box0.setAttribute('data-kp-gate-zero', '1');
+    box0.innerHTML = '<h3 class="kp-zero__t"></h3><p class="kp-zero__s"></p>' +
+      '<div class="kp-zero__cards">' +
+      '<button type="button" class="kp-zero__card is-free" data-kp-zero="c1"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      '<button type="button" class="kp-zero__card is-invite" data-kp-zero="c2"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      '<button type="button" class="kp-zero__card is-paid" data-kp-zero="c3"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      '</div>';
+    box0.querySelector('.kp-zero__t').textContent = z.title;
+    box0.querySelector('.kp-zero__s').textContent = z.sub;
+    ['c1', 'c2', 'c3'].forEach(function (k) {
+      var c = box0.querySelector('[data-kp-zero="' + k + '"]');
+      c.querySelector('.kp-zero__ct').textContent = z[k].t;
+      c.querySelector('.kp-zero__cd').textContent = z[k].d;
+      c.querySelector('.kp-zero__cb').textContent = z[k].b;
+    });
+    box0.addEventListener('click', function (ev) {
+      var c = ev.target.closest && ev.target.closest('[data-kp-zero]'); if (!c) return;
+      var k = c.getAttribute('data-kp-zero');
+      if (k === 'c1') { /* ① 무료 AI 가입: 기존 #mz-gate-pickle-aux 로 스크롤(파트너 표기는 offerCfg 그대로) */
+        var gpk = g.querySelector('#mz-gate-pickle-aux'); if (gpk) { gpk.style.display = ''; gpk.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      } else if (k === 'c2') { /* ② 친구 초대: #mz-gate-offer-friend 보이게 하고 스크롤 */
+        var gf = g.querySelector('#mz-gate-offer-friend'); if (gf) { gf.style.display = ''; gf.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      } else if (k === 'c3') { /* ③ 구독·단권: 기존 플랜 모달 */
+        try { if (window.KORENART_SUB_MODAL && KORENART_SUB_MODAL.openBuy) KORENART_SUB_MODAL.openBuy({ lang: lang }); else if (window.KORENART_SUB_MODAL && KORENART_SUB_MODAL.open) KORENART_SUB_MODAL.open(); } catch (eS) {}
+      }
+    });
+    var head0 = g.querySelector('.mz-gate__head');
+    if (head0 && head0.parentNode) head0.parentNode.insertBefore(box0, head0);
+  }
+  }
   function fillGateDom() {
     var g = document.getElementById("mz-gate");
     if (!g) return;
@@ -2790,6 +2841,7 @@
     var info = productInfo();
     var lang = shareLang();
     var bt = GATE_BLOCK_TXT[uiLang7()] || GATE_BLOCK_TXT.ko;
+    kpZeroHeader(g,lang);
     var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
     g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
     g.querySelector(".mz-gate__title").textContent = t.title;

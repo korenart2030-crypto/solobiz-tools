@@ -1160,12 +1160,14 @@
       kpRxTimer = setTimeout(function () { try { el.hidden = true; } catch (e2) {} }, 2900);
     } catch (e) {}
   }
+  var KP_ARM_TXT = window.KP_ARM_TXT = {"ko":{"btn":"🎫 한 번 더 누르세요 — 열람권 1장으로 열기 ({N}장 → {M}장)","bubble":"무료 열람권 1장을 준비했어요! 한 번 더 누르시면 바로 열려요!"},"en":{"btn":"🎫 Tap once more to open it with 1 pass ({N} → {M})","bubble":"Your 1 free book pass is ready! Tap once more and it opens right away!"},"ja":{"btn":"🎫 もう一度押すと閲覧券1枚で開きます（{N}枚 → {M}枚）","bubble":"無料閲覧券を1枚ご用意しました！もう一度押すとすぐ開きます！"},"zh":{"btn":"🎫 再按一次，用 1 張閱覽券開啟（{N} 張 → {M} 張）","bubble":"免費閱覽券 1 張已準備好！再按一次就能立即開啟！"},"de":{"btn":"🎫 Noch einmal tippen – mit 1 Lesepass öffnen ({N} → {M})","bubble":"1 kostenloser Lesepass ist bereit! Noch einmal tippen, dann öffnet es sich sofort!"},"fr":{"btn":"🎫 Appuyez encore une fois pour ouvrir avec 1 pass ({N} → {M})","bubble":"1 pass de lecture gratuit est prêt ! Appuyez encore une fois et il s’ouvre tout de suite !"},"es":{"btn":"🎫 Pulsa una vez más para abrir con 1 pase ({N} → {M})","bubble":"¡Tu pase de lectura gratis está listo! ¡Pulsa una vez más y se abre al instante!"}};
+  var KP_DONE_TXT = window.KP_DONE_TXT = {"ko":{"toast":"🎉 열람권 1장으로 이 책 전체가 열렸어요! 남은 열람권은 {N}장이에요.","bubble":"무료 열람권 1장을 사용했어요. 이제 책 전체를 읽을 수 있어요!"},"en":{"toast":"🎉 1 pass opened this whole book! You have {N} passes left.","bubble":"You used 1 free pass. The whole book is now open!"},"ja":{"toast":"🎉 閲覧券1枚でこの本の全文が開きました！残りの閲覧券は{N}枚です。","bubble":"無料閲覧券を1枚使いました。最後までお読みいただけます！"},"zh":{"toast":"🎉 用 1 張閱覽券讀完整本書了！還剩 {N} 張閱覽券。","bubble":"已使用 1 張免費閱覽券，現在可以閱讀全書了！"},"de":{"toast":"🎉 Mit 1 Lesepass ist dieses ganze Buch jetzt offen! Ihnen bleiben noch {N} Lesepässe.","bubble":"Sie haben einen kostenlosen Lesepass eingelöst. Das ganze Buch ist jetzt freigeschaltet!"},"fr":{"toast":"🎉 1 pass a ouvert tout ce livre ! Il vous reste {N} pass de lecture.","bubble":"Vous avez utilisé un pass gratuit. Vous pouvez maintenant lire le livre en entier !"},"es":{"toast":"🎉 ¡1 pase abrió este libro completo! Te quedan {N} pases de lectura.","bubble":"Has usado un pase gratuito. ¡Ya puedes leer el libro entero!"}};
   window.KPReact = {
     show: function (kind, d) {
       try {
         d = d || {};
         var T = KP_RX[LANG] || KP_RX.ko;
-        var tpl = T[kind] || T.spend || '';
+        var tpl = T[kind] || '';
         if (!tpl) return '';
         var msg = String(tpl)
           .replace(/\{D\}/g, String(d.D == null ? (d.delta != null ? Math.abs(d.delta) : '') : d.D))
@@ -1182,6 +1184,7 @@
       } catch (e) { return ''; }
     },
     text: function (msg) { kpRxToast(msg); kpRxSound('info'); kpRxVibrate(); },
+    cue: function (kind) { kpRxSound(kind || "book"); kpRxVibrate(); },
     nyang: kpNyangText
   };
 
@@ -1312,7 +1315,7 @@
       var before = total();
       confirmed = true;
       balance = n;
-      publish(before, kind, true);
+      publish(before, kind, false);
       changed();
       return reply;
     } finally { if (mutation === id) mutation = null; }
@@ -1458,15 +1461,6 @@
       });
     });
   } catch (eRx) {}
-  function kpFlushPendingReaction() {
-    try {
-      var raw = null; try { raw = sessionStorage.getItem('kp_reaction_pending_v1'); } catch (e0) {}
-      if (!raw) return;
-      try { sessionStorage.removeItem('kp_reaction_pending_v1'); } catch (e1) {}
-      var d = JSON.parse(raw); if (!d || !d.kind) return;
-      setTimeout(function () { try { window.KPReact.show(d.kind, d); } catch (e2) {} }, 350);
-    } catch (e) {}
-  }
   function kpGuardBtn(btn, fn, ms, after) {
     if (!btn) { try { fn(); } catch (e0) {} return; }
     if (btn.getAttribute('data-kp-busy') === '1') return;
@@ -1678,6 +1672,7 @@
       '@keyframes ktlBump{0%{transform:scale(1)}35%{transform:scale(1.22)}70%{transform:scale(.96)}100%{transform:scale(1)}}' +
       'body.playing [data-ktl-badge],body.playing .ktl-badge{display:none!important}' +
       /* ticket modal */
+      '#ktl-modal{background:rgba(12,24,40,.55)!important}#ktl-modal .ktl-box{background:#FFFDF7!important;border-radius:18px!important}#ktl-modal .ktl-x{display:grid!important;place-items:center;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;}#ktl-modal .ktl-h{color:#112e59!important;padding-right:48px;overflow-wrap:anywhere}' +
       '.ktl-back{position:fixed;inset:0;z-index:100200;background:rgba(10,16,14,.55);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}' +
       '.ktl-box{width:100%;max-width:420px;max-height:88vh;overflow:auto;background:#FFFDF6;border-radius:18px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);position:relative;font-family:inherit;color:#1B1A16}' +
       '.ktl-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1.5px solid #D9C99B;background:#fff;font-size:17px;font-weight:900;cursor:pointer;line-height:1}' +
@@ -2133,7 +2128,6 @@
     booted = true;
     try {
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
-      try { kpFlushPendingReaction(); } catch (ePR) {}
       ensureCss();
       injectReadBadge();
       refreshBadges(false);

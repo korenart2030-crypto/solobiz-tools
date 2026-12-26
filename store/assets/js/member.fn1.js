@@ -682,7 +682,6 @@
     window.__kmReaderAccess = null;
     window.__kmReaderUnlocked = false;
     window.__kmReaderAdSupported = true;
-    try { sessionStorage.removeItem('kp_reaction_pending_v1'); } catch (e) {}
   }
   window.addEventListener('storage', function (event) {
     if (event.key !== K.token && event.key !== null) return;
@@ -1044,12 +1043,6 @@
     return nativeShareOrCopy(text, m.referral_link, lang);
   }
 
-  var SHARE_LOCAL = {
-    ko: [["kakao", "💬 카카오톡"], ["band", "네이버 밴드"], ["x", "X"]],
-    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"]],
-    ja: [["line", "LINE"], ["x", "X"]],
-    zh: [["line", "LINE"], ["fb", "Facebook"], ["threads", "Threads"]]
-  };
 
   function nativeShareOrCopy(text, url, lang) {
     var ui = UI(lang);
@@ -1060,33 +1053,6 @@
     return false;
   }
 
-  function shareSetHtml(lang, link, text) {
-    if (!link) return "";
-    var enc = encodeURIComponent;
-    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
-    function a(kind, label, href) {
-      return '<a class="km-share__btn km-share__btn--' + kind + '" href="' + esc(href) + '" target="_blank" rel="noopener nofollow">' + esc(label) + "</a>";
-    }
-    function b(kind, label) {
-      return '<button type="button" class="km-share__btn km-share__btn--' + kind + '" data-km-act="shset" data-km-kind="' + kind + '" data-km-url="' + esc(link) + '" data-km-text="' + esc(full) + '" data-km-lang="' + esc(lang) + '">' + esc(label) + "</button>";
-    }
-    var h = '<div class="km-share" data-km-share-set="1">';
-    h += b("copy", x("share_copy", lang));
-    h += b("share", x("share_web", lang));
-    h += a("sms", x("share_sms", lang), "sms:?body=" + enc(full));
-    (SHARE_LOCAL[lang] || SHARE_LOCAL.ko).forEach(function (s) {
-      var kind = s[0], label = s[1];
-      if (kind === "kakao") { h += b("kakao", label); return; }
-      if (kind === "x") { h += a("x", label, "https://twitter.com/intent/tweet?text=" + enc(full) + "&url=" + enc(link)); return; }
-      if (kind === "band") { h += a("band", label, "https://band.us/plugin/share?body=" + enc(full) + "&route=" + enc(link)); return; }
-      if (kind === "fb") { h += a("fb", label, "https://www.facebook.com/sharer/sharer.php?u=" + enc(link)); return; }
-      if (kind === "wa") { h += a("wa", label, "https://wa.me/?text=" + enc(full)); return; }
-      if (kind === "line") { h += a("line", label, "https://line.me/R/share?text=" + enc(full)); return; }
-      if (kind === "threads") { h += a("threads", label, "https://www.threads.net/intent/post?text=" + enc(full)); return; }
-    });
-    h += "</div>";
-    return h;
-  }
 
   function viralShareHtml(lang, link, text, opts) {
     if (!link) return "";
@@ -2085,12 +2051,6 @@
 
 
 
-  var CREDIT_USED_PICKLE = {
-    ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
-    en: "🎁 Free book pass used — the book is unlocked ({N} left)",
-    ja: "🎁 無料閲覧券を使用 — 本が開きました（残り{N}枚）",
-    zh: "🎁 已使用免費閱覽券 — 書已開啟（剩餘 {N} 張）"
-  };
 
   function pickleEngineLang() {
     var l = currentLang();
@@ -2231,18 +2191,28 @@
   function pickleUnlockedSlug(slug) {
     try { return !!(window.KorenartGate && window.KorenartGate.pickleUnlocked && window.KorenartGate.pickleUnlocked(slug)); } catch (e) { return false; }
   }
+  var KP_GATE_EARN_TXT = {"ko":"🎫 무료 열람권 받고 바로 전체 보기","en":"🎫 Get a free pass and read it all","ja":"🎫 無料閲覧券を受け取って全文読む","zh":"🎫 領取免費閱覽券，立即讀全書","de":"🎫 Gratis-Lesepass holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
   function renderGateCreditCta() {
     var b = document.getElementById("mz-gate-credit-cta");
     if (!b) return;
     var n = totalFreeLeft();
     var locked = !(window.KorenartGate && window.KorenartGate.isUnlocked && window.KorenartGate.isUnlocked());
     if (n >= 1 && locked) {
+      if (b.getAttribute("data-km-armed") === "1") return;
       var lang = normalizeGateLang(htmlLang());
       var slug = pathInfo().slug || state.readerSlug || "";
       b.hidden = false;
       b.textContent = String(CREDIT_CTA[lang] || CREDIT_CTA.ko).replace(/\{N\}/g, String(n)).replace(/\{M\}/g, String(Math.max(0, n - 1)));
       b.setAttribute("data-km-slug", slug);
+      delete b.dataset.kmEarn;
+      b.style.display='';
       b.setAttribute("data-km-left", String(n));
+    } else if (locked) {
+      disarmCreditCta(b);
+      b.hidden=false; b.style.display='';
+      b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
+      delete b.dataset.kmLeft;
+      b.textContent=KP_GATE_EARN_TXT[currentLang()]||KP_GATE_EARN_TXT.ko;
     } else {
       b.hidden = true;
     }
@@ -2287,7 +2257,7 @@
       var stopped=false, timer;
       function cancel(){clearTimeout(timer);stopped=true;resolve(data);}
       window.addEventListener('pagehide',cancel,{once:true});
-      vaultBubble(ticketFlowCopy[lang][2],function(node){
+      vaultBubble((window.KP_DONE_TXT && window.KP_DONE_TXT[lang].bubble) || ticketFlowCopy[lang][2],function(node){
         if(stopped)return;
         var until=Date.now()+5300;
         function finish(){
@@ -2305,6 +2275,7 @@
     var a = document.querySelector(".pdp-hero__cta--free");
     if (!a) return;
     var tb = document.getElementById("km-ticket-cta");
+    if (tb && tb.dataset.kmArmed==="1") return;
     if (mode === "credit" || mode === "open" || mode === "earn") {
       var tx = mode === "open" ? OPEN_READER_TXT[lang] : (PDP_TICKET_TXT[lang] || PDP_TICKET_TXT.en);
       if (mode === "earn") tx={t:ticketFlowCopy[lang][0],s:ticketFlowCopy[lang][1]};
@@ -2364,7 +2335,29 @@
     var mode = fl.openReader ? "open" : (done || coveredProduct(pi)) ? "done" : (fl.redeemable ? (n >= 1 ? "credit" : "earn") : "");
     patchPdpFreeCta(mode, n, pi.slug, currentLang());
   }
+  function disarmCreditCta(el, except) {
+    if (!el) {
+      document.querySelectorAll('[data-km-armed="1"]').forEach(function(n){if (n!==except) disarmCreditCta(n);});
+      return;
+    }
+    clearTimeout(el.__kmArmT);
+    el.removeAttribute('data-km-armed'); el.classList.remove('is-armed');
+    if (el.__kmOriginal) {el.replaceChildren.apply(el,el.__kmOriginal);el.__kmOriginal=null;}
+  }
+  ['kp:tickets-changed','km:member','visibilitychange'].forEach(function(ev){
+    document.addEventListener(ev,function(){disarmCreditCta(null);},true);
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('.mz-gate__x,.km-x,#km-overlay .km-close')) disarmCreditCta(null);
+  },true);
   function doCreditCta(el) {
+    if (el.dataset.kmEarn==='1') {
+      var gate=document.getElementById('mz-gate');
+      if (!gate || !gate.contains(el)) { if(window.KorenartGate) KorenartGate.open(); return; }
+      var target=gate.querySelector('#kp-gate-zero')||gate.querySelector('#mz-gate-pickle-aux');
+      if(target) target.scrollIntoView({block:'start',behavior:'smooth'});
+      return;
+    }
     var lang = currentLang();
     var pi = pathInfo();
     if (bookSpendPending) return;
@@ -2377,6 +2370,26 @@
     if (!isLoggedIn()) { openModal("signup", { lang: currentLang(), from: "ticket_login_gate" }); return; }
     if (el.getAttribute("data-km-busy") === "1") return;
 
+    /* ── 2단계 확인: 1차 클릭 = 무장(차감 0) ── */
+    if (!window.KP_ARM_TXT || memberCreditCount() < 1) return;
+    if ( el.getAttribute("data-km-armed") !== "1") {
+      var arm = KP_ARM_TXT[lang] || KP_ARM_TXT.ko;
+      var cur = memberCreditCount(), aft = Math.max(0, cur - 1);
+      el.setAttribute("data-km-armed", "1");
+      el.classList.add("is-armed");
+      disarmCreditCta(null,el);
+      el.__kmOriginal = Array.from(el.childNodes);
+      el.textContent = String(arm.btn).replace(/\{N\}/g, String(cur)).replace(/\{M\}/g, String(aft));
+      try { if (window.KPReact && KPReact.cue) KPReact.cue("book"); } catch (e1) {}
+      try { vaultBubble(String(arm.bubble)); } catch (e2) {}
+      clearTimeout(el.__kmArmT);
+      el.__kmArmT = setTimeout(function () { disarmCreditCta(el); }, 6000);
+      return;
+    }
+    if (el.getAttribute("data-km-armed") === "1") {   /* 2차 클릭 → 차감 진행 */
+      disarmCreditCta(el);
+      clearTimeout(el.__kmArmT);
+    }
     try { el.setAttribute("data-km-busy", "1"); } catch (eB) {}
     setTimeout(function () { try { el.removeAttribute("data-km-busy"); } catch (eB2) {} }, 800);
     if (memberCreditCount() >= 1) {
@@ -3144,7 +3157,8 @@
     }
     var msg = (data && (data.unlocked_slug || data.title || data.slug)) ? (data.title ? "🎉 " + data.title : x("coupon_success", lang)) : (ui.reader_unlocked || "");
     if (ad && ui.credit_reader_ad_note) msg += " " + ui.credit_reader_ad_note;
-    toast(msg, 6000);
+    if (data && data.redeemed && window.KP_DONE_TXT) vaultBubble(window.KP_DONE_TXT[lang].bubble);
+    else toast(msg, 6000);
     refreshGates();
     refreshInlineGates();
     mountReaderShare(pathInfo());
@@ -3360,6 +3374,7 @@
         '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
     } else {
       h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
+      h += '<a class="km-btn" data-km-earn-link="1" href="/store/'+esc(lang)+'/">'+esc(KP_GATE_EARN_TXT[lang]||KP_GATE_EARN_TXT.ko)+'</a>';
     }
     h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p></section>";
 
@@ -3654,12 +3669,18 @@
         else if (window.KPTicketLedger) window.KPTicketLedger.refresh();
         var pi = pathInfo();
         var ui = UI(lang);
+        var doneCopy = window.KP_DONE_TXT && window.KP_DONE_TXT[lang];
+        if (doneCopy) {
+          var leftNow = Number.isInteger(data.credits_after) ? data.credits_after : data.member && data.member.free_credits;
+          if (Number.isInteger(leftNow)) toast(nfmt(doneCopy.toast, leftNow),5200);
+          if (window.KPReact && KPReact.cue) KPReact.cue("book");
+        }
         if (pi.type==='product' && !opts.inline && !opts.reader) {
           bookReceipt(data,slug,lang).then(resolve,reject);
           return;
         }
         var msg = "🎉 " + (data && data.title ? String(data.title).slice(0, 42) + " — " : "") + (ui.reader_unlocked || "");
-        toast(msg, 5200);
+        if (!doneCopy) toast(msg, 5200);
         if (pi.type === "reader" || opts.reader) {
           readerApplied(data);
         } else if (opts.inline) {
@@ -3889,15 +3910,13 @@
     }
   }
 
-  var KMF_CSS = '' +
+  var KMF_CSS = '#km-overlay{background:rgba(12,24,40,.55)!important}#km-overlay .km-dialog{background:#FFFDF7!important;border-radius:18px!important}#km-overlay .km-x{display:grid!important;place-items:center;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;}#km-overlay .km-title{color:#112e59!important;padding-right:48px;overflow-wrap:anywhere}' + '@media(max-width:480px){#mz-gate #mz-gate-credit-cta.mz-gate__creditcta{margin-top:44px!important;padding-right:48px!important;width:calc(100% - 76px)!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}#mz-gate .mz-gate__x{width:44px!important;height:44px!important;background:#123788!important;color:white!important}}' + '.mz-gate__creditcta.is-armed,.mz-gate-inline__credit.is-armed,.km-ticket-cta.is-armed{background:linear-gradient(180deg,#0E7A5F 0%,#0B5C48 100%)!important;color:#FFFDF7!important;animation:kpArmPulse .9s ease-in-out 2;}@keyframes kpArmPulse{50%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(14,122,95,.28)}}' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-invite-head,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-member,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-friend-aux{display:none!important}' +
 
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail,' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-friend{display:none!important}' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail,' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-friend{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail{display:none!important}' +
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-offer-mail,' +
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-pickle-aux{display:none!important}' +
     '.kmf{border:1.5px solid #D9A94A;background:linear-gradient(180deg,#FFF9EC,#FFFDF6);border-radius:14px;padding:12px 12px 10px;margin:0 0 10px;box-sizing:border-box}' +
@@ -3966,6 +3985,17 @@
     var s = document.createElement('style'); s.id = 'km-funnel-css'; s.textContent = KMF_CSS;
     (document.head || document.documentElement).appendChild(s);
   }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest && e.target.closest('[data-kmf-go]');
+    if(!btn)return;
+    var card=document.querySelector('#kp-gate-zero [data-kp-zero="'+btn.dataset.kmfGo+'"]');
+    if(card) card.click();
+    else if(btn.dataset.kmfGo==='c3' && window.KORENART_SUB_MODAL) KORENART_SUB_MODAL.openBuy({lang:currentLang()});
+    else {
+      var target=document.getElementById(btn.dataset.kmfGo==='c2'?'mz-gate-offer-friend':'mz-gate-pickle-aux');
+      if(target)target.scrollIntoView({block:'start'});
+    }
+  });
   function kmfState() {
     var slug = state.readerSlug || (pathInfo() && pathInfo().slug) || '';
     var logged = isLoggedIn() || !!(state.member && (state.member.email || state.member.member_id || state.member.id));
@@ -4023,8 +4053,12 @@
         body = '<b class="kmf__h">' + kmfEsc(T.h1) + '</b><p class="kmf__sub">' + kmfEsc(T.s1sub) + '</p>' +
                '<button type="button" class="kmf__btn" data-km-act="signup" data-km-lang="' + kmfEsc(st.lang) + '" data-km-slug="' + kmfEsc(st.slug) + '">' + kmfEsc(T.b1) + '</button>' +
                '<button type="button" class="kmf__link" data-km-act="find">' + kmfEsc(T.l1) + '</button>';
-      } else if (st.step === 2) {
-        body = '<b class="kmf__h">' + kmfEsc(T.h2) + '</b><p class="kmf__sub">' + kmfEsc(T.s2sub) + '</p>';
+      } else if (st.step === 2 && window.KP_GATE_ZERO_HEADER) {
+        var z2 = KP_GATE_ZERO_HEADER[st.lang] || KP_GATE_ZERO_HEADER.ko;
+        body = '<b class="kmf__h">' + kmfEsc(T.h2) + '</b><p class="kmf__sub">' + kmfEsc(T.s2sub) + '</p>' +
+               '<button type="button" class="kmf__btn" data-kmf-go="c1">' + kmfEsc(z2.c1.b) + '</button>' +
+               '<button type="button" class="kmf__btn" data-kmf-go="c2">' + kmfEsc(z2.c2.b) + '</button>' +
+               '<button type="button" class="kmf__btn" data-kmf-go="c3">' + kmfEsc(z2.c3.b) + '</button>';
       } else {
         body = '<b class="kmf__h">' + kmfEsc(T.h3) + '</b><p class="kmf__sub">' + kmfEsc(T.s3sub) + '</p>';
       }
