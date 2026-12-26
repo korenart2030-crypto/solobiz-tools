@@ -681,7 +681,7 @@
     if (CHECKOUT_PROMISE) return CHECKOUT_PROMISE;
     try {
       /* Use only the checkout destinations registered in single-products.json. */
-      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261226d2', { credentials: 'same-origin' })
+      CHECKOUT_PROMISE = fetch('/assets/data/single-products.json?v=20261226e9', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { if (j) CHECKOUT_CACHE = j; return j; })
         .catch(function () { return null; });

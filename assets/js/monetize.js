@@ -40,6 +40,7 @@
     if(d.getElementById('kp-inline-layout'))return;
     var s=d.createElement('style');s.id='kp-inline-layout';
     s.textContent=[
+      'body .kp-inline[data-kp-mode="pending"]{opacity:0!important;pointer-events:none!important}',
       'body .kp-inline{position:relative;display:block;box-sizing:border-box;grid-column:1/-1;flex:0 0 100%;align-self:center;justify-self:center;clear:both;width:100%;max-width:920px;min-width:0;margin:26px auto;padding:0;text-align:center;line-height:1.45;letter-spacing:normal;isolation:isolate;color:#334155;font:inherit;float:none}',
       'body .kp-inline .kpi-label{display:block;margin:0 auto 7px;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.04em;text-align:center;color:#475569}',
       'body .kp-inline .kpi-unit{width:100%;box-sizing:border-box;min-height:64px;margin:auto;padding:0;text-align:center}',
