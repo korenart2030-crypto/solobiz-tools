@@ -116,7 +116,7 @@
   w.KPInline={mount:mount,update:update,hidden:hidden};
   function hubActions(){
     var section=location.pathname.split('/').slice(1,-2).join('/');
-    if(!['store'].includes(section)||d.getElementById('kp-hub-actions'))return;
+    if(!['store','pet','play/tarot'].includes(section)||d.getElementById('kp-hub-actions'))return;
     var host=d.querySelector('main');if(!host)return;
     var row=elem('div','kp-hub-actions');row.id='kp-hub-actions';
     row.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:calc(100% - 32px);max-width:1120px;margin:14px auto;box-sizing:border-box';
@@ -130,12 +130,15 @@
       var style=d.createElement('link');style.rel='stylesheet';style.href='/store/assets/css/sub-modal.css';d.head.appendChild(style);
       var script=d.createElement('script');script.src='/store/assets/js/sub-modal.ub1.js';d.head.appendChild(script);
     }
-    button(labels[0],function(){
+    if(section==='pet')button(labels[1],function(){if(w.KPPetSnacks)w.KPPetSnacks.open(10);});
+    if(section!=='play/brain')button(labels[0],function(){
       if(w.KORENART_SUB_MODAL)return w.KORENART_SUB_MODAL.open();
       if(w.KPV15Spotlight)return w.KPV15Spotlight.open();
       location.assign('/store/'+lang+'/#adfree-sub');
     });
     if(section==='store')host.prepend(row);
+    else {host.appendChild(row);if(!hidden())mount(row,null,'ai','hub-'+section);}
+    if(section==='play/brain' && hidden())row.remove();
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',hubActions,{once:true});else hubActions();
 
