@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dis-le — Voix en texte et mémo · Parlez, puis envoyez</title>
+<meta name="description" content="Dis-le — parlez et envoyez par WhatsApp ou SMS. Sans inscription, voix et texte effacés après traitement (seule une copie du résultat reste environ 24 à 25 heures au plus ; suppression automatique chaque heure).">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://korenart.kr/voicenotes/fr/">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/voicenotes/ko/">
+<link rel="alternate" hreflang="en" href="https://korenart.kr/voicenotes/en/">
+<link rel="alternate" hreflang="ja" href="https://korenart.kr/voicenotes/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/voicenotes/zh-tw/">
+<link rel="alternate" hreflang="de" href="https://korenart.kr/voicenotes/de/">
+<link rel="alternate" hreflang="fr" href="https://korenart.kr/voicenotes/fr/">
+<link rel="alternate" hreflang="es" href="https://korenart.kr/voicenotes/es/">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/voicenotes/en/">
+<meta name="theme-color" content="#10368B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KORENART">
+<meta property="og:title" content="Dis-le — Voix en texte et mémo · Parlez, puis envoyez">
+<meta property="og:description" content="Dis-le — parlez et envoyez par WhatsApp ou SMS. Sans inscription, voix et texte effacés après traitement (seule une copie du résultat reste environ 24 à 25 heures au plus ; suppression automatique chaque heure).">
+<meta property="og:url" content="https://korenart.kr/voicenotes/fr/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://korenart.kr/voicenotes/icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310368B'/%3E%3Cpath d='M21 15v34M21 33l19-18M22 33l18 16' stroke='%23fff' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#10368B;
+  --navy-2:#0B2A6B;
+  --orange:#EA580C;
+  --ink:#0F172A;
+  --text:#475569;
+  --body:#1E293B;
+  --line:#D8E1F0;
+  --line-2:#E2E8F0;
+  --soft:#EEF3FB;
+  --soft-2:#F3F4F6;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#FFFFFF;color:var(--body);font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;font-size:18px;line-height:1.75;letter-spacing:-.01em;overflow-wrap:anywhere;text-rendering:optimizeLegibility;word-break:normal}
+img,svg{display:block;max-width:100%}
+a{color:var(--navy);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;color:var(--navy);font-weight:800;padding:10px 14px;border:2px solid var(--navy);border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+/* header */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-in{display:flex;align-items:center;gap:6px;min-height:56px}
+.brand{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-weight:900;font-size:17px;letter-spacing:.09em;text-decoration:none;line-height:1;flex:none}
+.topnav{margin-left:auto;display:none;align-items:center;gap:1px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--body);font-size:15px;font-weight:700;text-decoration:none;border-radius:8px;white-space:nowrap}
+.topnav a:hover{color:var(--navy);text-decoration:underline}
+.toplink{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--navy);font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;line-height:1.2}
+@media (min-width:920px){
+  .topnav{display:flex}
+  .toplink{margin-left:4px}
+}
+/* hero */
+.hero{padding:30px 0 4px}
+.appname{margin:0 0 8px;color:var(--navy);font-size:17px;font-weight:800;line-height:1.45}
+.hero h1{margin:0 0 12px;color:var(--ink);font-size:clamp(31px,8.4vw,56px);line-height:1.18;letter-spacing:-.035em;font-weight:900}
+.lead{margin:0 0 18px;max-width:780px;color:var(--body);font-size:clamp(18px,4.5vw,21px);line-height:1.68;font-weight:500}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.storebtn{display:inline-flex;align-items:center;gap:11px;min-height:60px;padding:8px 18px 8px 14px;border:1.5px solid var(--navy);border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;line-height:1.25;max-width:100%}
+.storebtn .sico{width:24px;height:24px;flex:none}
+.stext{display:flex;flex-direction:column;text-align:left;min-width:0}
+.sname{font-size:12.5px;font-weight:700;letter-spacing:.02em;opacity:.92}
+.store-sub{font-size:16.5px;font-weight:800}
+.storebtn.is-soon{border:1.5px dashed #B6C2D6;background:var(--soft-2);color:var(--ink);cursor:default}
+.storebtn.is-soon .sico{color:#64748B}
+.storebtn.is-soon .sname{color:var(--text)}
+.soonnote{margin:6px 0 14px;color:var(--text);font-size:15px;line-height:1.6}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:16.5px;font-weight:700;line-height:1.45}
+.trust svg{width:19px;height:19px;flex:none;color:var(--navy)}
+/* shared sections */
+.sec{padding:34px 0 8px}
+.sec + .sec{border-top:1px solid var(--line);margin-top:26px}
+.sh2{margin:0 0 8px;color:var(--ink);font-size:clamp(23px,6vw,31px);line-height:1.3;letter-spacing:-.025em;font-weight:900}
+.ssub{margin:0 0 18px;color:var(--text);font-size:18px;line-height:1.68;max-width:780px}
+/* at a glance: 3-button app mock */
+.glancegrid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+@media (min-width:880px){.glancegrid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:32px}}
+.appmock{background:#fff;border:2px solid var(--navy);border-radius:22px;padding:14px;max-width:520px;width:100%;margin-inline:auto}
+.mock-result{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.mock-text{margin:0;color:var(--ink);font-size:clamp(19px,5vw,21px);font-weight:800;line-height:1.5;letter-spacing:-.01em}
+.mock-read{align-self:flex-end;display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border:1.5px solid var(--navy);border-radius:999px;color:var(--navy);font-size:14px;font-weight:800;line-height:1.2;background:#fff}
+.mock-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;align-items:stretch}
+.mock-speak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:152px;padding:10px 8px;border-radius:16px;background:var(--navy);color:#fff;font-size:clamp(20px,5.4vw,22px);font-weight:900;line-height:1.25;text-align:center}
+.mock-speak svg{width:34px;height:34px}
+.mock-right{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-width:0}
+.mock-chat,.mock-sms{display:flex;align-items:center;justify-content:center;gap:7px;min-height:72px;padding:8px 6px;border-radius:14px;font-size:clamp(19px,5vw,20px);font-weight:900;line-height:1.22;text-align:center}
+.mock-chat{background:var(--orange);color:#fff}
+.mock-sms{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.mock-chat svg,.mock-sms svg{width:20px;height:20px;flex:none}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.sno{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--navy);color:#fff;font-size:16px;font-weight:900;line-height:1;margin-top:2px}
+.steps h3{margin:0 0 3px;color:var(--ink);font-size:18.5px;font-weight:900;line-height:1.4}
+.steps p{margin:0;color:var(--body);font-size:17px;line-height:1.66}
+/* features */
+.fgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:640px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+.fic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--navy);margin-bottom:10px}
+.fic svg{width:24px;height:24px}
+.fcard h3{margin:0 0 4px;color:var(--ink);font-size:18px;font-weight:900;line-height:1.4}
+.fcard p{margin:0;color:var(--body);font-size:17px;line-height:1.64}
+.fineline{margin:14px 0 0;color:var(--text);font-size:14.5px;line-height:1.6}
+/* pricing */
+.pgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media (min-width:780px){.pgrid{grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column}
+.pcard-sub{border:2px solid var(--navy);background:var(--soft)}
+.plabel{display:inline-flex;align-self:flex-start;margin:0 0 6px;padding:3px 12px;border-radius:999px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;line-height:1.5}
+.pcard:not(.pcard-sub) .plabel{background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+.pprice{margin:2px 0 12px;color:var(--ink);font-size:clamp(26px,7vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.pcard-sub .pprice{color:var(--navy)}
+.plist{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.plist li{position:relative;padding-left:27px;color:var(--body);font-size:17px;line-height:1.6}
+.plist li svg{position:absolute;left:0;top:.34em;width:18px;height:18px;color:var(--navy)}
+.pclarify{margin:14px 0 0;padding:11px 13px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:10px;color:var(--ink);font-size:17px;font-weight:800;line-height:1.55}
+.pclarify.psecond{margin-top:8px;border-left-color:var(--navy)}
+.pnote{margin:14px 0 0;color:var(--text);font-size:14.5px;line-height:1.65}
+/* privacy promise */
+.promise{margin-top:16px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius);padding:18px 18px 16px}
+.promise h2{margin:0 0 10px;color:var(--navy);font-size:clamp(21px,5.4vw,25px);font-weight:900;line-height:1.35;letter-spacing:-.02em}
+.promise ul{margin:0 0 14px;padding:0;list-style:none}
+.promise li{position:relative;margin:0 0 9px;padding-left:22px;color:var(--ink);font-size:17px;font-weight:700;line-height:1.62}
+.promise li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.pcontact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;font-weight:800;text-decoration:none;line-height:1.3}
+.btn:hover{background:var(--navy-2)}
+.pmail{color:var(--ink);font-size:15.5px;font-weight:700;line-height:1.5}
+/* FAQ */
+.faqlist{margin-top:14px;display:grid;gap:10px}
+.faqlist details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:0 16px}
+.faqlist summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 0;color:var(--ink);font-size:17.5px;font-weight:800;line-height:1.45;cursor:pointer;list-style:none}
+.faqlist summary::-webkit-details-marker{display:none}
+.faqlist summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--navy);font-size:20px;font-weight:900;line-height:1}
+.faqlist details[open] summary::after{content:"\2212"}
+.faqlist details p{margin:0 0 14px;color:var(--body);font-size:17px;line-height:1.68}
+/* footer */
+.foot{margin-top:34px;padding:20px 0 40px;border-top:2px solid var(--navy);color:var(--text);font-size:15px;line-height:1.7}
+.foot p{margin:0 0 4px}
+.foot .bn{color:var(--navy);font-weight:900;letter-spacing:.08em}
+.foot a{font-weight:800}
+.foot .up{margin-top:14px}
+.foot .up a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--navy);font-weight:800;font-size:14.5px}
+@media print{
+  .top,.skip,.foot .up{display:none!important}
+  body{font-size:11pt}
+  .appmock,.pcard,.promise{border:1px solid #999}
+  .sec{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/store/fr/">KORENART</a>
+    <nav class="topnav" aria-label="Liens de section">
+      <a href="#glance">En bref</a>
+      <a href="#features">Fonctions</a>
+      <a href="#price">Tarif</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="toplink" href="/voicenotes/privacy/fr/">Confidentialité</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="appname">Dis-le — Voix en texte et mémo</p>
+      <h1>Parlez, puis envoyez.</h1>
+      <p class="lead">Trois grands boutons pour WhatsApp et SMS. Appuyez sur [Parler], parlez : vos mots s&#x27;affichent en texte.</p>
+      <div class="stores">
+        <a class="storebtn is-soon" data-store="play" data-url="[PLAY_URL]" data-label="Télécharger" aria-disabled="true" tabindex="-1">
+          <svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 20 12 5 21.5Z" fill="currentColor"/></svg>
+          <span class="stext"><span class="sname">Google Play</span><span class="store-sub">Bientôt disponible</span></span>
+        </a>
+        <a class="storebtn is-soon" data-store="ios" data-url="[APPSTORE_URL]" data-label="Télécharger" aria-disabled="true" tabindex="-1">
+          <svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M17 1c0 3-2 5-5 5 0-2.7 2.3-5 5-5ZM12 7c2 0 5-3 8 1-4 3-3 7 1 8-1 3-3 6-5 6-1 0-2-1-4-1s-3 1-4 1c-3 0-6-7-6-10 0-4 3-6 6-6 2 0 3 1 4 1Z"/></svg>
+          <span class="stext"><span class="sname">App Store</span><span class="store-sub">Bientôt disponible</span></span>
+        </a>
+      </div>
+      <p class="soonnote">L&#x27;appli est en préparation. Dès sa sortie, ces boutons ouvriront la boutique.</p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Sans inscription</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Non conservés sur nos serveurs (seule une copie du résultat reste au maximum environ 24 à 25 heures ; suppression automatique chaque heure)</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Envoi par WhatsApp ou SMS</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="glance" class="sec" aria-labelledby="glance-h">
+    <div class="wrap">
+      <h2 id="glance-h" class="sh2">Un écran, trois grands boutons</h2>
+      <p class="ssub">Appuyez sur [Parler] et parlez : vos mots deviennent du texte. Un bouton à droite ouvre WhatsApp ou les SMS.</p>
+      <div class="glancegrid">
+        <div class="appmock" role="img" aria-label="Exemple d&#x27;écran de l&#x27;appli : votre texte en haut, le grand bouton [Parler] à gauche, les boutons [Envoyer sur WhatsApp] et [Envoyer un SMS] à droite.">
+          <div class="mock-result">
+            <p class="mock-text">J&#x27;ai rendez-vous chez le médecin demain à neuf heures.</p>
+            <span class="mock-read">Lire à voix haute</span>
+          </div>
+          <div class="mock-btns">
+            <div class="mock-speak"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg><span>Parler</span></div>
+            <div class="mock-right">
+              <div class="mock-chat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Envoyer sur WhatsApp</span></div>
+              <div class="mock-sms"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Envoyer un SMS</span></div>
+            </div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="sno" aria-hidden="true">1</span><div><h3>Parler</h3><p>Appuyez sur [Parler] et parlez. Quand vous avez fini, appuyez sur [J&#x27;ai fini].</p></div></li>
+          <li><span class="sno" aria-hidden="true">2</span><div><h3>Vérifier et corriger</h3><p>Relisez le texte. Appuyez une fois pour corriger un mot, ou sur [Lire à voix haute] pour écouter.</p></div></li>
+          <li><span class="sno" aria-hidden="true">3</span><div><h3>Envoyer</h3><p>Appuyez sur [Envoyer sur WhatsApp] ou [Envoyer un SMS] : ça s&#x27;ouvre tout de suite. Choisissez le destinataire et envoyez dans votre propre appli.</p></div></li>
+        </ol>
+        <p class="fineline">Si vous vous êtes trompé ou voulez ajouter quelque chose, appuyez de nouveau sur [Parler] et continuez. On corrige tout et on réunit en un seul message.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="sec" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 id="features-h" class="sh2">Ce que fait l&#x27;appli</h2>
+      <div class="fgrid">
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h10M4 20h7"/><path d="M15 11h4a2.5 2.5 0 0 1 0 5h-6"/><path d="M15.5 13.5L13 16l2.5 2.5"/></svg></span>
+          <h3>Retour à la ligne et paragraphes automatiques</h3>
+          <p>Une nouvelle ligne à chaque phrase, un nouveau paragraphe à chaque sujet</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
+          <h3>Correction automatique des lapsus</h3>
+          <p>« à 2 heures, non, à 3 heures » : seule la dernière version reste</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg></span>
+          <h3>Dictée IA intelligente</h3>
+          <p>L&#x27;IA comprend mieux ce que vous dites et l&#x27;écrit</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>
+          <h3>Retouche IA de la phrase</h3>
+          <p>Orthographe et ton naturels (Poli / Amical)</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
+          <h3>Dictée simple</h3>
+          <p>Utilise la reconnaissance vocale intégrée à votre téléphone</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.6 7.6 0 0 1 0 11"/></svg></span>
+          <h3>Lire à voix haute</h3>
+          <p>Entend vos mots avec la voix du téléphone (gratuit)</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 10h8M8 14h5M16.5 13v3"/></svg></span>
+          <h3>Correction facile</h3>
+          <p>Appuyez une fois sur le texte pour le corriger</p>
+        </article>
+        <article class="fcard">
+          <span class="fic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M9.2 15L12 8l2.8 7M10.3 13h3.4"/></svg></span>
+          <h3>Gros caractères, grands boutons</h3>
+          <p>Suit la taille de texte de votre téléphone</p>
+        </article>
+      </div>
+      <p class="fineline">La voix de guidage et la voix de lecture sont des voix créées par IA.</p>
+    </div>
+  </section>
+
+  <section id="price" class="sec" aria-labelledby="price-h">
+    <div class="wrap">
+      <h2 id="price-h" class="sh2">Tarif</h2>
+      <div class="pgrid">
+        <article class="pcard">
+          <p class="plabel">Gratuit</p>
+          <p class="pprice">0 €</p>
+          <ul class="plist">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>10 dictées IA par mois (jusqu&#x27;à 15 s chacune)</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ensuite, la dictée simple et la retouche restent disponibles</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Regarder une pub quand vous le souhaitez donne 3 dictées IA de plus (jusqu&#x27;à 10 s)</li>
+          </ul>
+        </article>
+        <article class="pcard pcard-sub">
+          <p class="plabel">Abonnement</p>
+          <p class="pprice">0,99 € par mois</p>
+          <ul class="plist">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Sans publicité</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>80 minutes de dictée IA par mois (jusqu&#x27;à 60 s d&#x27;affilée)</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>10 à 15 s à chaque fois : environ 320 à 480 messages !</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Après 80 minutes, continuez avec la dictée simple</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Besoin de plus ? +80 minutes pour 0,99 € (reportées tant que vous ne les avez pas utilisées)</li>
+          </ul>
+          <p class="pclarify">Ce n&#x27;est pas le temps pendant lequel l&#x27;appli reste ouverte : seule la durée pendant laquelle vous parlez compte. Les pauses ne sont pas comptées !</p>
+          <p class="pclarify psecond">Les 80 minutes du mois ne sont pas reportées au mois suivant si vous ne les utilisez pas. Les +80 minutes ajoutées sont reportées jusqu&#x27;à ce que vous les ayez utilisées !</p>
+        </article>
+      </div>
+      <p class="pnote">L&#x27;abonnement mensuel se renouvelle automatiquement chaque mois jusqu&#x27;à résiliation. Le prix s&#x27;affiche dans l&#x27;écran d&#x27;abonnement de l&#x27;appli.</p>
+    </div>
+  </section>
+
+  <section id="privacy" class="sec" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="promise">
+        <h2 id="privacy-h">La voix et le texte ne sont pas conservés sur nos serveurs (seule une copie brève du résultat pour une même demande reste au maximum environ 24 à 25 heures ; suppression automatique chaque heure)</h2>
+        <ul>
+          <li>Aucune inscription. Nous ne demandons ni nom, ni numéro de téléphone, ni adresse e-mail.</li>
+          <li>La voix et le texte ne sont pas conservés sur nos serveurs : effacés juste après le traitement. Seule une copie brève du résultat, pour éviter le double traitement d&#x27;une même demande, est gardée au maximum environ 24 à 25 heures (suppression automatique chaque heure). Avec l&#x27;abonnement, les messages envoyés sont enregistrés automatiquement par date, uniquement sur votre téléphone (pas avec l&#x27;offre gratuite).</li>
+          <li>L&#x27;appli ne recueille pas vos contacts, vos messages, votre position ni vos photos/fichiers.</li>
+          <li>Pour effacer vos données, écrivez-nous à l&#x27;adresse ci-dessous.</li>
+        </ul>
+        <p class="pcontact"><a class="btn" href="/voicenotes/privacy/fr/">Lire la politique de confidentialité</a><span class="pmail">Contact <a href="mailto:report@korenart.kr">report@korenart.kr</a></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h" class="sh2">Questions fréquentes</h2>
+      <div class="faqlist">
+        <details><summary>Vers quelles applis envoyer ?</summary><p>Vers WhatsApp et les SMS. [Envoyer sur WhatsApp] ouvre WhatsApp, [Envoyer un SMS] ouvre votre appli Messages. Choisissez le destinataire et envoyez dans votre propre appli.</p></details>
+        <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. 10 dictées IA par mois sont gratuites. Ensuite, la dictée simple et la retouche restent disponibles.</p></details>
+        <details><summary>Que devient ce que je dis ?</summary><p>La voix est changée en texte, puis effacée tout de suite : rien n&#x27;est conservé sur nos serveurs. Pour qu&#x27;une même demande ne soit traitée qu&#x27;une fois, une copie brève du résultat est conservée environ 24 à 25 heures au plus (suppression automatique chaque heure ; 10 minutes pour une demande répétée). Avec l&#x27;abonnement, les messages envoyés sont enregistrés par date sur votre téléphone ; avec l&#x27;offre gratuite, rien n&#x27;est enregistré.</p></details>
+        <details><summary>Comment arrêter l&#x27;abonnement ?</summary><p>Pour arrêter : Play Store → Paiements et abonnements, ou App Store → Abonnements.</p></details>
+        <details><summary>Comment sont comptées les 80 minutes ?</summary><p>Ce n&#x27;est pas le temps d&#x27;ouverture de l&#x27;appli : seule la durée pendant laquelle vous parlez compte. À 10–15 secondes par message, cela fait environ 320 à 480 messages. Les pauses entre les messages ne comptent pas.</p></details>
+        <details><summary>Les minutes non utilisées sont-elles reportées au mois suivant ?</summary><p>Les 80 minutes du mois ne sont pas reportées : elles valent pour le mois en cours. Les +80 minutes ajoutées sont reportées jusqu&#x27;à ce que vous les ayez utilisées.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><span class="bn">KORENART</span> · Dis-le — Voix en texte et mémo</p>
+    <p><a href="/voicenotes/privacy/fr/">Confidentialité</a> · <a href="mailto:report@korenart.kr">report@korenart.kr</a></p>
+    <p class="up"><a href="#main">↑ Haut de page</a></p>
+  </div>
+</footer>
+<script>
+/* Store buttons: while data-url is a [placeholder], the button stays disabled.
+   Replace it with a real URL and the link turns on, swapping the label. No external requests. */
+(function(){
+  try{
+    var els=document.querySelectorAll('a.storebtn[data-url]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i], u=el.getAttribute('data-url')||'';
+      if(!u||u.charAt(0)==='[') continue;
+      el.setAttribute('href',u);
+      el.removeAttribute('aria-disabled');
+      el.removeAttribute('tabindex');
+      el.className=el.className.replace(/\bis-soon\b/,'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');
+      var sub=el.querySelector('.store-sub'), label=el.getAttribute('data-label')||'';
+      if(sub&&label) sub.textContent=label;
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

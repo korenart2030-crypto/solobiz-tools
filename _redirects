@@ -1,0 +1,61 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# korenart.kr — 「말로 쓰는 앱」 Voicenotes 7개국 랜딩·개인정보 배포용 _redirects
+#   · Cloudflare Pages 정적 규칙 (splat 0 · Functions 미사용 · 전부 301)
+#   · 이 파일은 NEW — main d65fa330 시점 repo 루트에 _redirects 파일이 없었다.
+#   · 형식: <source> <destination> <status>
+#   · 규칙 순서 무관(정확 일치만 사용). 대소문자 구분.
+#   · 상세 근거·충돌 검증: 번들 VALIDATION_REPORT.md · README.md
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── 1. 옛 4개국 랜딩 → 새 7개국 랜딩 (ko·zh) ────────────────────────────────
+/voicenotes                           /voicenotes/ko/           301
+/voicenotes/                          /voicenotes/ko/           301
+/voicenotes/index.html                /voicenotes/ko/           301
+/voicenotes/ko                        /voicenotes/ko/           301
+/voicenotes/zh                        /voicenotes/zh-tw/        301
+/voicenotes/zh/                       /voicenotes/zh-tw/        301
+/voicenotes/zh/index.html             /voicenotes/zh-tw/        301
+
+# ── 2. 옛 개인정보(구 정책 200 노출 차단) → 새 7개국 정책 ────────────────────
+/voicenotes/privacy.html              /voicenotes/privacy/ko/   301
+/voicenotes/privacy                   /voicenotes/privacy/ko/   301
+/voicenotes/privacy/                  /voicenotes/privacy/ko/   301
+/voicenotes/en/privacy.html           /voicenotes/privacy/en/   301
+/voicenotes/ja/privacy.html           /voicenotes/privacy/ja/   301
+/voicenotes/zh/privacy.html           /voicenotes/privacy/zh-tw/ 301
+
+# ── 3. 대문자 zh-TW 경로 → 소문자 슬러그 (앱 privacyUrl('zh-TW') 보완) ───────
+/voicenotes/privacy/zh-TW/            /voicenotes/privacy/zh-tw/ 301
+/voicenotes/privacy/zh-TW             /voicenotes/privacy/zh-tw/ 301
+/voicenotes/zh-TW/                    /voicenotes/zh-tw/        301
+/voicenotes/zh-TW                     /voicenotes/zh-tw/        301
+
+# ── 4. 옛 고객지원(옛 기능 안내) → 새 랜딩(FAQ·문의 포함) ────────────────────
+/voicenotes/support.html              /voicenotes/ko/           301
+/voicenotes/support                   /voicenotes/ko/           301
+/voicenotes/en/support.html           /voicenotes/en/           301
+/voicenotes/en/support                /voicenotes/en/           301
+/voicenotes/ja/support.html           /voicenotes/ja/           301
+/voicenotes/ja/support                /voicenotes/ja/           301
+/voicenotes/zh/support.html           /voicenotes/zh-tw/        301
+/voicenotes/zh/support                /voicenotes/zh-tw/        301
+
+# ── 5. 옛 privacy.html 의 clean-URL 쌍(.html 없이) → 새 정책 ─────────────────
+/voicenotes/en/privacy                /voicenotes/privacy/en/   301
+/voicenotes/ja/privacy                /voicenotes/privacy/ja/   301
+/voicenotes/zh/privacy                /voicenotes/privacy/zh-tw/ 301
+
+# ── 6. (추가) 슬래시 없는 새 페이지 주소 → 슬래시 주소 (대칭 보정) ──────────
+/voicenotes/en                        /voicenotes/en/           301
+/voicenotes/ja                        /voicenotes/ja/           301
+/voicenotes/zh-tw                     /voicenotes/zh-tw/        301
+/voicenotes/de                        /voicenotes/de/           301
+/voicenotes/fr                        /voicenotes/fr/           301
+/voicenotes/es                        /voicenotes/es/           301
+/voicenotes/privacy/ko                /voicenotes/privacy/ko/   301
+/voicenotes/privacy/en                /voicenotes/privacy/en/   301
+/voicenotes/privacy/ja                /voicenotes/privacy/ja/   301
+/voicenotes/privacy/zh-tw             /voicenotes/privacy/zh-tw/ 301
+/voicenotes/privacy/de                /voicenotes/privacy/de/   301
+/voicenotes/privacy/fr                /voicenotes/privacy/fr/   301
+/voicenotes/privacy/es                /voicenotes/privacy/es/   301
