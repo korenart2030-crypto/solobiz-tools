@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Saved to your email library",
  "loginDone": "Linked to your email library!",
  "checkoutTitle": "Start your AI Life Guide",
+ "taxNote": "Prices exclude tax. Tax is calculated at checkout based on your billing country.",
  "checkoutPriceLine": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours",
  "goPay": "Pay $2.20 on Pocketsflow",
  "checkoutFailed": "We couldn’t open checkout. Please try again.",

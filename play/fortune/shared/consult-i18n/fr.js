@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Enregistré dans votre bibliothèque e-mail",
  "loginDone": "Relié à votre bibliothèque e-mail !",
  "checkoutTitle": "Commencer le Conseil IA Vie & Avenir",
+ "taxNote": "Les prix s'entendent hors taxes. La taxe est calculée au paiement selon votre pays de facturation.",
  "checkoutPriceLine": "2,10 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures",
  "goPay": "Payer 2,10 € sur Pocketsflow",
  "checkoutFailed": "La page de paiement n’a pas pu s’ouvrir. Veuillez réessayer.",

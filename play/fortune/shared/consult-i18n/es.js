@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Guardado en tu biblioteca de email",
  "loginDone": "¡Vinculado a tu biblioteca de email!",
  "checkoutTitle": "Empezar la Guía IA de Vida",
+ "taxNote": "Los precios no incluyen impuestos. El impuesto se calcula al pagar según su país de facturación.",
  "checkoutPriceLine": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas",
  "goPay": "Pagar 2,10 € en Pocketsflow",
  "checkoutFailed": "No se pudo abrir la página de pago. Vuelve a intentarlo.",

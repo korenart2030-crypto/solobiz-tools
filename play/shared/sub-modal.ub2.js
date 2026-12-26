@@ -668,6 +668,7 @@
           if (pr == null) continue;
           var n = Number(pr);
           if (cur === 'KRW') return '₩' + (isFinite(n) ? n.toLocaleString('ko-KR') : pr);
+          if (cur === 'TWD') return 'NT$' + String(pr).replace(/\.00$/, '');
           if (cur === 'USD') return 'US$' + String(pr).replace(/\.00$/, '');
           if (cur === 'JPY') return '¥' + (isFinite(n) ? n.toLocaleString('ja-JP') : pr);
         }
