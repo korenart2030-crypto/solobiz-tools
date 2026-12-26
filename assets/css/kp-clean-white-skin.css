@@ -1268,3 +1268,17 @@ body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !impor
     --kp-vault-space: 72px;
   }
 }
+
+/* Reserve the webtoon vault before deferred reader-zoom can create its slot.
+   Mirror the bar's own block and margins until either placeholder or button mounts. */
+@media screen and (scripting: enabled) {
+  html:has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"]) body:not(:has(> .kp-vault-slot, > .vs-bar)) > header.top ~ main:has(> #scroll)::before {
+    content: "";
+    display: block;
+    height: 62px;
+    margin: 10px auto;
+  }
+  @media (max-width:480px) {
+    html:has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"]) body:not(:has(> .kp-vault-slot, > .vs-bar)) > header.top ~ main:has(> #scroll)::before { height: 60px }
+  }
+}
