@@ -479,6 +479,7 @@
     ins.setAttribute('data-ad-client', client);
     ins.setAttribute('data-ad-slot', slot);
     ins.setAttribute('data-ad-format', format);
+    ins.setAttribute('data-full-width-responsive', 'false');
     host.setAttribute('data-mz-state', 'pending');
     requestAd(host, ins, isAdFreeOrTrial, function (filled) {
       host.setAttribute('data-mz-state', filled ? 'filled' : 'collapsed');
