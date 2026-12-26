@@ -2715,6 +2715,7 @@
         '.mz-gate-inline .mz-gate-inline__credit:hover{filter:brightness(1.05)}' +
         '.mz-gate-inline .mz-gate-inline__credit[hidden]{display:none!important}' +
         '@media (max-width:400px){.mz-gate-inline .mz-gate-inline__credit{font-size:14.6px;padding:13px 12px}}';
+      stIC.textContent+='#kp-gate-zero .kp-zero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#kp-gate-zero .kp-zero__card{display:flex;flex-direction:column;gap:8px;padding:12px;background:#fff;color:#14305a;min-height:44px;border:1px solid #b6c9e2;border-radius:14px;cursor:pointer;font:inherit;font-size:14px;overflow-wrap:anywhere}#kp-gate-zero em{margin-top:auto;align-self:stretch;background:#123788;color:white;padding:10px;border-radius:10px;font-style:normal}#kp-gate-zero .kp-zero__t{font-size:18px}.kmf__btn[data-kmf-go]{min-height:44px;margin:4px}@media(max-width:600px){#kp-gate-zero .kp-zero__cards{grid-template-columns:1fr}}';
       (document.head || document.documentElement).appendChild(stIC);
     }
   } catch (eC) {}
@@ -2795,6 +2796,43 @@
   }
   function gateTexts() { return GATE_TXT[shareLang()] || GATE_TXT.ko; }
 
+  function kpZeroHeader(g,lang){
+  /* 0장 헤더 + 3갈래 카드 — KP_GATE_ZERO_HEADER */
+  var zh0 = g.querySelector('#kp-gate-zero'); if (zh0 && zh0.parentNode) zh0.parentNode.removeChild(zh0);
+  var led0 = (window.KPTicketLedger && KPTicketLedger.total) ? KPTicketLedger.total() : 0;
+  if (led0 < 1 && !isAdFreeOrTrial() && !GATE.unlocked) {
+    var z = KP_GATE_ZERO_HEADER[lang] || KP_GATE_ZERO_HEADER.ko;
+    var box0 = document.createElement('section');
+    box0.id = 'kp-gate-zero'; box0.className = 'mz-gate__block kp-zero'; box0.setAttribute('data-kp-gate-zero', '1');
+    box0.innerHTML = '<h3 class="kp-zero__t"></h3><p class="kp-zero__s"></p>' +
+      '<div class="kp-zero__cards">' +
+      '<button type="button" class="kp-zero__card is-free" data-kp-zero="c1"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      '<button type="button" class="kp-zero__card is-invite" data-kp-zero="c2"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      '<button type="button" class="kp-zero__card is-paid" data-kp-zero="c3"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      '</div>';
+    box0.querySelector('.kp-zero__t').textContent = z.title;
+    box0.querySelector('.kp-zero__s').textContent = z.sub;
+    ['c1', 'c2', 'c3'].forEach(function (k) {
+      var c = box0.querySelector('[data-kp-zero="' + k + '"]');
+      c.querySelector('.kp-zero__ct').textContent = z[k].t;
+      c.querySelector('.kp-zero__cd').textContent = z[k].d;
+      c.querySelector('.kp-zero__cb').textContent = z[k].b;
+    });
+    box0.addEventListener('click', function (ev) {
+      var c = ev.target.closest && ev.target.closest('[data-kp-zero]'); if (!c) return;
+      var k = c.getAttribute('data-kp-zero');
+      if (k === 'c1') { /* ① 무료 AI 가입: 기존 #mz-gate-pickle-aux 로 스크롤(파트너 표기는 offerCfg 그대로) */
+        var gpk = g.querySelector('#mz-gate-pickle-aux'); if (gpk) { gpk.style.display = ''; gpk.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      } else if (k === 'c2') { /* ② 친구 초대: #mz-gate-offer-friend 보이게 하고 스크롤 */
+        var gf = g.querySelector('#mz-gate-offer-friend'); if (gf) { gf.style.display = ''; gf.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      } else if (k === 'c3') { /* ③ 구독·단권: 기존 플랜 모달 */
+        try { if (window.KORENART_SUB_MODAL && KORENART_SUB_MODAL.openBuy) KORENART_SUB_MODAL.openBuy({ lang: lang }); else if (window.KORENART_SUB_MODAL && KORENART_SUB_MODAL.open) KORENART_SUB_MODAL.open(); } catch (eS) {}
+      }
+    });
+    var head0 = g.querySelector('.mz-gate__head');
+    if (head0 && head0.parentNode) head0.parentNode.insertBefore(box0, head0);
+  }
+  }
   function fillGateDom() {
     var g = document.getElementById("mz-gate");
     if (!g) return;
@@ -2802,6 +2840,7 @@
     var info = productInfo();
     var lang = shareLang();
     var bt = GATE_BLOCK_TXT[uiLang7()] || GATE_BLOCK_TXT.ko;
+    kpZeroHeader(g,lang);
     var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
     g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
     g.querySelector(".mz-gate__title").textContent = t.title;
