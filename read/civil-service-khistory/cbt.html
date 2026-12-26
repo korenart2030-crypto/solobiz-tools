@@ -121,7 +121,20 @@ audio{width:100%;margin-top:7px}
   <link rel="stylesheet" href="/assets/css/kp-clean-white-skin.css?v=20261225w6" data-kp-white-skin="1">
 <!--W15SPOT:BEGIN--><link rel="stylesheet" href="https://korenart.kr/assets/wave15/css/kp-sub-spotlight.css?v=20261225w6"><!--W15SPOT:END--></head>
 <body>
-<div class="app">
+<div class="app"><style>
+.exam-links {display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:6px;padding:8px;background:white}
+.exam-links a {display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;box-sizing:border-box;border:1px solid #cad6ea;border-radius:10px;color:#10368b;background:white;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none}
+.exam-links a:first-child {background:#10368b;color:white;border-color:#10368b}
+.exam-links a:is(:hover,:focus-visible){outline:2px solid #10368b;outline-offset:1px}
+@media(max-width:560px){.exam-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.exam-links a:first-child{grid-column:1/-1}.exam-links a{font-size:14px;letter-spacing:-.03em}}
+</style>
+<nav class="exam-links" aria-label="사이트 바로가기">
+  <a href="./">← 책으로 돌아가기</a>
+  <a href="/store/ko/">책·웹툰</a>
+  <a href="/play/ko/">게임</a>
+  <a href="/play/fortune/ko/">사주·운세</a>
+  <a href="/shop/ko/">쇼핑</a>
+</nav>
   <header>
     <div class="ttl">9급 한국사 실전 모의고사 100문항<small id="modeLabel">1회차 · 20문항 · 20분 · 100점</small></div>
     <div class="timer" id="timer">--:--</div>
@@ -207,10 +220,21 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 function maxOf(list){ return list.reduce((a,n)=>a+qByNo(n).p,0); }
 function gradeOf(pct){ if(pct>=80) return "1급 상당"; if(pct>=70) return "2급 상당"; if(pct>=60) return "3급 상당"; return "3급 미달"; }
 
+document.querySelector(".exam-links").addEventListener("click",event=>{
+  const link=event.target.closest("a");
+  if(!link)return;
+  if(view.mode==="exam" && !view.submitted){
+    if(!confirm("답안은 유지되며 시험 시간은 계속 흐릅니다. 이 페이지에서 이동할까요?")){event.preventDefault();return;}
+  }
+  link.removeAttribute("target");
+  document.querySelectorAll("audio").forEach(player=>player.pause());
+});
 function setTab(name){
+  document.querySelectorAll("audio").forEach(player=>player.pause());
+  if(name==="exam" && !view.mode && !document.getElementById("examBody").textContent.trim()) name="home";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
   ["home","exam","practice","wrong","audio"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hide", t!==name));
-  document.getElementById("bottomNav").classList.add("hide");
+  document.getElementById("bottomNav").classList.toggle("hide", !(name==="exam" && view.mode==="exam" && !view.submitted && view.list.length));
   if(name==="home"){ renderHome(); }
   if(name==="wrong") renderWrongList();
   if(name==="practice") renderPracticeList();
@@ -532,6 +556,24 @@ document.getElementById("btnNext").onclick = ()=>{
 };
 
 load(); renderHome();
+function leaveExam() {
+  if (view.mode!=="exam" || view.submitted || !state.inProgress) return;
+  save();
+  try { history.replaceState(Object.assign({},history.state,{examReturn:{
+    list:view.list,idx:view.idx,set:view.set,limit:view.limit,until:Date.now()+state.remaining*1000
+  }}),""); } catch (_) {}
+}
+window.addEventListener("pagehide",leaveExam);
+window.addEventListener("pageshow",()=>{
+  const saved=history.state && history.state.examReturn;
+  if (!saved || !state.inProgress || !Array.isArray(saved.list) || !saved.list.every(qByNo)) return;
+  history.replaceState(Object.assign({},history.state,{examReturn:null}),"");
+  const remaining=Math.min(state.remaining,Math.ceil((saved.until-Date.now())/1000));
+  startSession(saved.list.map(qByNo),"exam",saved.limit,saved.set);
+  state.remaining=Math.max(0,remaining); view.idx=saved.idx; save(); updateTimer(); renderQuestion();
+  if(!state.remaining)submitExam(true);
+});
+
 if(FREE){ document.getElementById("resumeBtn").classList.add("hide"); }
 </script>
 <footer>© 2026 KORENART · 2027 9급 공무원 한국사 실전 모의고사<br>

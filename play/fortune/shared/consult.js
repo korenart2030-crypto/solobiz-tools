@@ -282,6 +282,7 @@
     renderAutoEntry();
     apiGet('/api/consult/pending?lang=' + encodeURIComponent(LANG), mt).then(function (res) {
       state.pendingBusy = false;
+      if (mt !== memberToken()) return;
       state.pending = (res.status === 200 && res.j && res.j.ok) ? res.j : null;
       renderAutoEntry();
       if (cb) cb(state.pending);
@@ -299,9 +300,67 @@
       if (res.status === 404 || res.status === 409 || res.status === 403) fetchPending();
     }).catch(function () { state.autoBusy = false; if (btn) btn.disabled = false; showAutoErr(D.errGeneric); });
   }
+  // Reserve the new tab in the click handler, before the checkout API request.
+  var checkoutWindow = null, pendingOwner = '', pendingUntil = 0, returnTimer = 0;
+  function checkReturn() {
+    clearTimeout(returnTimer);
+    if (!pendingUntil || doc.hidden || !pendingOwner || pendingOwner !== memberToken()) return;
+    var tries = 0;
+    function check() {
+      if (doc.hidden || Date.now() > pendingUntil || pendingOwner !== memberToken() || state.session) return;
+      fetchPending(function (p) {
+        if (p && p.auto_available) { pendingUntil = 0; return; }
+        if (++tries < 4) returnTimer = setTimeout(check, 2500 * tries);
+      });
+    }
+    check();
+  }
+  g.addEventListener('focus', checkReturn);
+  doc.addEventListener('visibilitychange', checkReturn);
+  g.addEventListener('pageshow', checkReturn);
+  function paymentPopup() {
+    var width = Math.min(540, screen.availWidth), height = Math.min(780, screen.availHeight);
+    var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+    var child;
+    try {
+      child = window.open('about:blank', '_blank', 'popup=yes,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
+      if (child) child.opener = null;
+      return child;
+    } catch (_) { if (child) child.close(); return null; }
+  }
+  function newCheckout() {
+    var child = null;
+    try {
+      child = paymentPopup();
+      if (!child) return null;
+      child.opener = null;
+      child.document.title = D.checkoutTitle;
+      child.document.body.textContent = D.checkoutTitle + '…';
+      return child;
+    } catch (_) { if (child) child.close(); return null; }
+  }
+  function handoff(child,url) {
+    if (child.closed) return false;
+    pendingOwner = memberToken();
+    pendingUntil = Date.now() + 1800000;
+    checkoutWindow = child;
+    child.location.replace(url);
+    return true;
+  }
+  // Only restore a session after the server has accepted the returning order.
+  g.addEventListener('storage', function(e) {
+    if (e.key !== K_SESSION || !e.newValue || !checkoutWindow || Date.now() > pendingUntil ||
+        pendingOwner !== memberToken() || state.session) return;
+    var s = jget(K_SESSION);
+    if (!s || s.lang !== LANG || !s.session_id || !s.access_token) return;
+    pendingUntil = 0;
+    restoreSession();
+  });
   function onGoPay() {
     var btn = $('#cGoPay'), err = $('#cPayPending');
     if (!btn || btn.disabled || payment) return;
+    stopConsultAudio();
     err.hidden = true;
     function failed() {
       err.textContent = D.checkoutFailed || D.errGeneric;
@@ -310,15 +369,17 @@
     }
     if (LANG === 'ko') {
       var local = CFG.checkout && CFG.checkout.ko;
-      if (local) location.assign(local);
-      else failed();
+      var tab = local && newCheckout();
+      if (!tab || !handoff(tab,local)) failed();
       return;
     }
     if (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1) {
       failed();
       return;
     }
-    var request = { controller: new AbortController() };
+    var child = newCheckout();
+    if (!child) { failed(); return; }
+    var request = { controller: new AbortController(), tab: child };
     payment = request;
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
@@ -342,7 +403,9 @@
       if (target.protocol !== 'https:' || target.username || target.password || target.port ||
           !(target.hostname === 'pocketsflow.com' || target.hostname.endsWith('.pocketsflow.com'))) throw new Error();
       clearTimeout(request.timer);
-      location.assign(target.href);
+      if (!handoff(child,target.href)) throw Error();
+      request.tab = null;
+      stopPayment();
     }).catch(function () {
       if (payment !== request) return;
       stopPayment();
@@ -356,6 +419,7 @@
     payment = null;
     clearTimeout(active.timer);
     active.controller.abort();
+    if (active.tab && !active.tab.closed) active.tab.close();
     var btn = $('#cGoPay');
     if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
   }
@@ -414,6 +478,14 @@
       var sess = { session_id: s.id, access_token: saved.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
       state.session = sess;
       state.messages = res.j.messages || [];
+      if (checkoutWindow && pendingOwner === memberToken()) {
+        closeModal();
+        try {
+          if (checkoutWindow.location.origin === location.origin &&
+              checkoutWindow.location.pathname === location.pathname) checkoutWindow.close();
+        } catch (_) {}
+        checkoutWindow = null;
+      }
       enterChat(sess, state.messages);
     }).catch(function () {});
   }
@@ -795,7 +867,15 @@
         showChatNotice(D.ttsError);
       });
   }
+  function stopConsultAudio() {
+    if (state.currentAudio) state.currentAudio.pause();
+    if (state.currentTtsBtn) state.currentTtsBtn.textContent = D.ttsBtn;
+    state.currentAudio = state.currentTtsBtn = null;
+  }
+  g.addEventListener('pagehide',stopConsultAudio);
+  doc.addEventListener('visibilitychange',function(){ if(doc.hidden)stopConsultAudio(); });
   function playAudio(btn, url) {
+    if (doc.hidden || !btn.isConnected) {btn.textContent=D.ttsBtn;return;}
     try {
       var a = new Audio(url);
       state.currentAudio = a; state.currentTtsBtn = btn;

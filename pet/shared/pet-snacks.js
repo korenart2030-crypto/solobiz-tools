@@ -180,6 +180,17 @@
   function token() { try { return w.localStorage.getItem(tk) || ''; } catch (_) { return ''; } }
   function amount(x) { return Number.isSafeInteger(x) && x >= 0; }
   function key(x) { return typeof x === 'string' && x.trim().length > 0; }
+  function paymentPopup() {
+    var width = Math.min(540, screen.availWidth), height = Math.min(780, screen.availHeight);
+    var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+    var child;
+    try {
+      child = window.open('about:blank', '_blank', 'popup=yes,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
+      if (child) child.opener = null;
+      return child;
+    } catch (_) { if (child) child.close(); return null; }
+  }
   function checkout(s) {
     try {
       const u = new URL(s);
@@ -364,8 +375,11 @@
             e.preventDefault();if(!token())login(choice);else refresh();
             return;
           }
-          // Keep native link navigation and close only after an accepted click.
-          setTimeout(()=>{if(!e.defaultPrevented && dialog.open && link.isConnected)dialog.close();},0);
+          if(e.defaultPrevented)return;
+          snackReturn = {owner:token(),remaining:state.remaining,until:Date.now()+1800000};
+          const child = paymentPopup();
+          if(child){e.preventDefault();child.location.replace(url);}
+          if(dialog.open)dialog.close();
         });
         cart.append(link);
       } else {
@@ -604,6 +618,22 @@
       run({action:'claim',grant_id:state.grant_id});
     }
   }
+  let snackReturn = null;
+  async function syncSnacks() {
+    const job=snackReturn;
+    if(!job || d.hidden || job.running)return;
+    job.running=true;
+    try {
+      for(const delay of [0,2000,5000,9000]){
+        if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+        if(job!==snackReturn||d.hidden||token()!==job.owner||Date.now()>job.until)return;
+        if(!busy)await refresh();
+        if(signed()&&token()===job.owner&&state.remaining>job.remaining){snackReturn=null;return;}
+      }
+    }finally{job.running=false;}
+  }
+  w.addEventListener('focus',syncSnacks);
+  d.addEventListener('visibilitychange',syncSnacks);
   function subscribe() {
     if(dialog&&dialog.open)dialog.close();
     if(w.KORENART_SUB_MODAL && w.KORENART_SUB_MODAL.open) w.KORENART_SUB_MODAL.open();

@@ -1,11 +1,11 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v37-20261226petmail1';
+const CACHE = 'korenart-pwa-v38-20261226return1';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-51987b0ebc0fae67',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
-  '/pet/shared/pet-snacks.js?v=20261226s17',
+  '/pet/shared/pet-snacks.js?v=20261226s18',
   '/manifest.ko.json',
   '/manifest.en.json',
   '/manifest.ja.json',
@@ -24,16 +24,16 @@ const CORE = [
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-7fd1598d2b39568c',
   '/store/assets/js/ticket-loop.js?v=ka20-aec0f3ba9ad49f81',
-  '/store/assets/js/sub-modal.ub1.js?v=ka20-c61a3630e6a95031',
+  '/store/assets/js/sub-modal.ub1.js?v=ka20-4f17b2297b911350',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
-  '/assets/css/kp-clean-white-skin.css?v=ka20-cf94caa8e50b0d2f',
+  '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-0cf47c0218f8177e',
   '/assets/js/monetize-config.js?v=ka20-74092d63310a003c',
-  '/assets/js/monetize.js?v=ka20-b7e31400fd5b1bd4',
+  '/assets/js/monetize.js?v=ka20-772d09bed7d9ed38',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-932cab891a905bd7',
   '/store/assets/js/member.fn1.js?v=ka20-924d5e5c57db25fd',

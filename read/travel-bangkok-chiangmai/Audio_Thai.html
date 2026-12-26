@@ -169,6 +169,12 @@ const DATA={"phrases": [{"id": "p01", "cat": "식당", "ko": "두 명입니다."
     if(!p||!p.audio) return;
     if(cur){cur.pause();cur.currentTime=0;}
     cur=new Audio(p.audio);
+    if (!window.stopThaiLesson) {
+      window.stopThaiLesson=function(){if(cur)cur.pause();};
+      window.addEventListener('pagehide',window.stopThaiLesson);
+      window.addEventListener('hashchange',window.stopThaiLesson);
+      document.addEventListener('visibilitychange',function(){if(document.hidden)window.stopThaiLesson();});
+    }
     cur.playbackRate=rate;
     cur.onended=()=>{
       const el=document.getElementById('c-'+id); if(el) el.classList.remove('playing');
