@@ -1458,15 +1458,6 @@
       });
     });
   } catch (eRx) {}
-  function kpFlushPendingReaction() {
-    try {
-      var raw = null; try { raw = sessionStorage.getItem('kp_reaction_pending_v1'); } catch (e0) {}
-      if (!raw) return;
-      try { sessionStorage.removeItem('kp_reaction_pending_v1'); } catch (e1) {}
-      var d = JSON.parse(raw); if (!d || !d.kind) return;
-      setTimeout(function () { try { window.KPReact.show(d.kind, d); } catch (e2) {} }, 350);
-    } catch (e) {}
-  }
   function kpGuardBtn(btn, fn, ms, after) {
     if (!btn) { try { fn(); } catch (e0) {} return; }
     if (btn.getAttribute('data-kp-busy') === '1') return;
@@ -2133,7 +2124,6 @@
     booted = true;
     try {
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
-      try { kpFlushPendingReaction(); } catch (ePR) {}
       ensureCss();
       injectReadBadge();
       refreshBadges(false);

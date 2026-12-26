@@ -682,7 +682,6 @@
     window.__kmReaderAccess = null;
     window.__kmReaderUnlocked = false;
     window.__kmReaderAdSupported = true;
-    try { sessionStorage.removeItem('kp_reaction_pending_v1'); } catch (e) {}
   }
   window.addEventListener('storage', function (event) {
     if (event.key !== K.token && event.key !== null) return;
@@ -1044,12 +1043,6 @@
     return nativeShareOrCopy(text, m.referral_link, lang);
   }
 
-  var SHARE_LOCAL = {
-    ko: [["kakao", "💬 카카오톡"], ["band", "네이버 밴드"], ["x", "X"]],
-    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"]],
-    ja: [["line", "LINE"], ["x", "X"]],
-    zh: [["line", "LINE"], ["fb", "Facebook"], ["threads", "Threads"]]
-  };
 
   function nativeShareOrCopy(text, url, lang) {
     var ui = UI(lang);
@@ -1060,33 +1053,6 @@
     return false;
   }
 
-  function shareSetHtml(lang, link, text) {
-    if (!link) return "";
-    var enc = encodeURIComponent;
-    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
-    function a(kind, label, href) {
-      return '<a class="km-share__btn km-share__btn--' + kind + '" href="' + esc(href) + '" target="_blank" rel="noopener nofollow">' + esc(label) + "</a>";
-    }
-    function b(kind, label) {
-      return '<button type="button" class="km-share__btn km-share__btn--' + kind + '" data-km-act="shset" data-km-kind="' + kind + '" data-km-url="' + esc(link) + '" data-km-text="' + esc(full) + '" data-km-lang="' + esc(lang) + '">' + esc(label) + "</button>";
-    }
-    var h = '<div class="km-share" data-km-share-set="1">';
-    h += b("copy", x("share_copy", lang));
-    h += b("share", x("share_web", lang));
-    h += a("sms", x("share_sms", lang), "sms:?body=" + enc(full));
-    (SHARE_LOCAL[lang] || SHARE_LOCAL.ko).forEach(function (s) {
-      var kind = s[0], label = s[1];
-      if (kind === "kakao") { h += b("kakao", label); return; }
-      if (kind === "x") { h += a("x", label, "https://twitter.com/intent/tweet?text=" + enc(full) + "&url=" + enc(link)); return; }
-      if (kind === "band") { h += a("band", label, "https://band.us/plugin/share?body=" + enc(full) + "&route=" + enc(link)); return; }
-      if (kind === "fb") { h += a("fb", label, "https://www.facebook.com/sharer/sharer.php?u=" + enc(link)); return; }
-      if (kind === "wa") { h += a("wa", label, "https://wa.me/?text=" + enc(full)); return; }
-      if (kind === "line") { h += a("line", label, "https://line.me/R/share?text=" + enc(full)); return; }
-      if (kind === "threads") { h += a("threads", label, "https://www.threads.net/intent/post?text=" + enc(full)); return; }
-    });
-    h += "</div>";
-    return h;
-  }
 
   function viralShareHtml(lang, link, text, opts) {
     if (!link) return "";
@@ -2085,12 +2051,6 @@
 
 
 
-  var CREDIT_USED_PICKLE = {
-    ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
-    en: "🎁 Free book pass used — the book is unlocked ({N} left)",
-    ja: "🎁 無料閲覧券を使用 — 本が開きました（残り{N}枚）",
-    zh: "🎁 已使用免費閱覽券 — 書已開啟（剩餘 {N} 張）"
-  };
 
   function pickleEngineLang() {
     var l = currentLang();
