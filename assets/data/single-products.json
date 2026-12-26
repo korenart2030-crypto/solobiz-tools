@@ -2062,10 +2062,10 @@
         "price": 2900
       },
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/JdYlk",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/bd2ce292f5",
         "currency": "usd",
-        "price": 4.99
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2083,10 +2083,10 @@
         "price": 2900
       },
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/yqVX0",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/f7dc42933d",
         "currency": "usd",
-        "price": 3.49
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2146,10 +2146,10 @@
         "price": 2900
       },
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/YhpEP",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/be8c089529",
         "currency": "usd",
-        "price": 3.99
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2167,10 +2167,10 @@
         "price": 2900
       },
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/ygKvu",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/0f62741dd9",
         "currency": "usd",
-        "price": 3.99
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2209,10 +2209,10 @@
         "price": 2900
       },
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/0sujL",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/8c52366387",
         "currency": "usd",
-        "price": 3.49
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2272,10 +2272,10 @@
         "price": 2900
       },
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/95RU4",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/9482e18814",
         "currency": "usd",
-        "price": 3.99
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2970,10 +2970,10 @@
     },
     "diet-fasting-kit": {
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/Mt4pI",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/1bee9df045",
         "currency": "usd",
-        "price": 3.49
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
@@ -2984,10 +2984,10 @@
     },
     "sleep-condition-kit": {
       "en": {
-        "provider": "payhip",
-        "url": "https://payhip.com/b/a763q",
+        "provider": "ko-fi",
+        "url": "https://ko-fi.com/s/77922404a2",
         "currency": "usd",
-        "price": 3.49
+        "price": 2.99
       },
       "ja": {
         "provider": "booth",
