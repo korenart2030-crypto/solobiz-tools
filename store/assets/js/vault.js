@@ -558,7 +558,10 @@
       if (kindGroup === 'books') {
         var bd = method === 'owned' ? D.bdOwned : (method === 'ticket' ? D.bdTicket : D.bdWish);
         var kindBadge = it.kind === 'webtoon' ? ('🎨 ' + D.kindWebtoon) : ('📖 ' + D.kindBook);
-        var thumb = it.cover ? '<span class="vlt-thumb"><img src="' + esc(it.cover) + '" alt="" loading="lazy" decoding="async"></span>' : '<span class="vlt-thumb vlt-thumb--ico" aria-hidden="true">' + (it.kind === 'webtoon' ? '🎨' : '📖') + '</span>';
+        // Older saved items can retain a retired cover URL. Keep the stored item intact.
+        var civilKorean = it.slug === 'cert-civil-korean' || /\/(?:read\/cert-civil-korean\/|store\/p\/ko\/cert-civil-korean\.html)(?:[?#]|$)/.test(it.read || '') || /\/store\/p\/ko\/cert-civil-korean\.html(?:[?#]|$)/.test(it.href || '');
+        var cover = civilKorean ? '/store/assets/covers/cert-civil-korean-kr-400x640-v2.webp?v=20261224w9' : it.cover;
+        var thumb = cover ? '<span class="vlt-thumb"><img' + (civilKorean ? ' data-vlt-retry' : '') + ' src="' + esc(cover) + '" alt="" loading="lazy" decoding="async"></span>' : '<span class="vlt-thumb vlt-thumb--ico" aria-hidden="true">' + (it.kind === 'webtoon' ? '🎨' : '📖') + '</span>';
         var go = method === 'owned' ? D.goOwned : (method === 'ticket' ? D.goTicket : D.goWish);
         var primary = (method === 'wish') ? (safeUrl(it.href) || safeUrl(it.read)) : (safeUrl(it.read) || safeUrl(it.href));
         h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '" data-vmethod="' + method + '">' + thumb +
@@ -589,6 +592,22 @@
       }
     });
     h += '</ul>';
+    if (kindGroup === 'books' && !box.__coverRecovery) {
+      box.__coverRecovery = true;
+      box.addEventListener('error', function (event) {
+        var img = event.target;
+        if (!img.matches || !img.matches('.vlt-thumb > img')) return;
+        if (img.hasAttribute('data-vlt-retry')) {
+          img.removeAttribute('data-vlt-retry');
+          img.src = '/store/assets/covers/cert-civil-korean-kr-v2.webp?v=20261224w9';
+          return;
+        }
+        var holder = img.parentNode;
+        holder.classList.add('vlt-thumb--ico');
+        holder.setAttribute('aria-hidden', 'true');
+        holder.textContent = '📖';
+      }, true);
+    }
     box.innerHTML = h;
   }
   function findVaultItem(key) {
