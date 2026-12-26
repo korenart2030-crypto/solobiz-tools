@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v28-20261226r15';
+const CACHE = 'korenart-pwa-v29-20261226cls1';
 const CORE = [
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
@@ -32,7 +32,7 @@ const CORE = [
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-0cf47c0218f8177e',
   '/assets/js/monetize-config.js?v=ka20-74092d63310a003c',
-  '/assets/js/monetize.js?v=r26a2',
+  '/assets/js/monetize.js?v=ka20-741b88a9a95948fb',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-932cab891a905bd7',
   '/store/assets/js/member.fn1.js?v=ka20-ca566398cfb5e3e7',
@@ -167,7 +167,9 @@ self.addEventListener('fetch', event => {
       } catch (_) {}
     }
     try {
-      const response = await fetch(request, {cache:fast?'default':'no-cache'});
+      // Old page references reuse these URLs across releases. Revalidate on first miss only.
+      const legacy = /\.js\?v=r26a1$|\/assets\/js\/monetize\.js\?v=r26a2$/.test(request.url);
+      const response = await fetch(request, {cache:fast && !legacy?'default':'no-cache'});
       if (response.status >= 500) return fallback(request,info,response);
       write = remember(request,response,info);
       return response;

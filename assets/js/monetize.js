@@ -454,7 +454,7 @@
       }
       timer = setTimeout(function () {
         check();
-        if (!finished && !ad.querySelector('iframe')) failed();
+        if (!finished && (host.dataset.mzAd === 'top-slim' || !ad.querySelector('iframe'))) failed();
       }, 6000);
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); check(); } catch (e) { failed(); }
     }
@@ -482,6 +482,14 @@
     ins.setAttribute('data-full-width-responsive', 'false');
     host.setAttribute('data-mz-state', 'pending');
     requestAd(host, ins, isAdFreeOrTrial, function (filled) {
+      if (!filled && host.dataset.mzAd === 'top-slim') {
+        host.replaceChildren();
+        var card = window.KPInline && window.KPInline.mount(host, null, 'house', 'mz-top-slim', 'ai');
+        if (card) {
+          host.setAttribute('data-mz-state', 'house');
+          return;
+        }
+      }
       host.setAttribute('data-mz-state', filled ? 'filled' : 'collapsed');
       if (!filled) {
         host.style.display = 'none';
@@ -565,6 +573,14 @@
     "html body .mz-aff__note{font-size:12px;line-height:1.5}",
     ".mz-ad{max-width:900px;margin:26px auto;padding:0 16px;text-align:center;line-height:0}",
     ".mz-ad ins{display:block}",
+    "body .mz-ad.mz-ad--top[data-mz-ad=top-slim]{--mzh:126px;min-height:var(--mzh);padding:5px 0}",
+    "@media(max-width:520px){body .mz-ad.mz-ad--top[data-mz-ad=top-slim]{--mzh:134px}}",
+    "body .mz-ad[data-mz-ad=top-slim] .kp-inline{margin:0 auto;width:100%;max-width:100%;padding:0}",
+    "body .mz-ad[data-mz-ad=top-slim] .kp-inline .kpi-house{min-height:calc(var(--mzh) - 12px);padding:5px;gap:5px 12px;flex-wrap:nowrap}",
+    "body .mz-ad[data-mz-ad=top-slim] .kpi-copy{min-width:0;overflow-wrap:anywhere}",
+    "body .mz-ad[data-mz-ad=top-slim] .kpi-title{font-size:15px;line-height:1.25}",
+    "body .mz-ad[data-mz-ad=top-slim] .kpi-text{display:none}",
+    "body .mz-ad[data-mz-ad=top-slim] a.kpi-link{flex:none;max-width:44%;padding:6px 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}",
     /* 상단 슬림 노출 배너 — 차분하고 약한 서브 톤(연한 배경·얇은 테두리)으로 본 상품·구매 버튼과 명확히 분리 */
     ".mz-ad--slim{max-width:970px;margin:10px auto 14px;padding:7px 10px;box-sizing:border-box;text-align:center;line-height:0;background:#F8F6F1;border:1px solid #EAE5D9;border-radius:10px}",
     ".mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
