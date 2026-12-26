@@ -2614,7 +2614,7 @@
         b.hidden = false; b.style.display = '';
         b.textContent = tpl.replace('{N}', String(led)).replace('{M}', String(Math.max(0, led - 1)));
         b.setAttribute('data-km-act', 'credit-cta');
-        b.setAttribute('data-km-slug', (info && info.slug) || C.slug || '');
+        b.setAttribute('data-km-slug', (C.page==='read' && C.slug) || (info && info.slug) || C.slug || '');
         b.setAttribute('data-km-left', String(led));
       } else {
         b.hidden = true; b.style.display = 'none';
@@ -2685,7 +2685,7 @@
       var lg = shareLang();
       var tpl = KP_GATE_CREDIT_TXT[lg] || KP_GATE_CREDIT_TXT.ko;
       var info = productInfo();
-      var slug = (info && info.slug) || C.slug || '';
+      var slug = (C.page==='read' && C.slug) || (info && info.slug) || C.slug || '';
       for (var i = 0; i < boxes.length; i++) {
         var b = boxes[i].querySelector('[data-kp-inline-credit]');
         if (!b || b.dataset.kmArmed === '1') continue;
