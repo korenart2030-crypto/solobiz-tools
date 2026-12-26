@@ -3240,7 +3240,7 @@ window.STORE = {
    "price": {
     "kr": "₩3,900",
     "en": "$3.99",
-    "cn": "$3.99",
+    "cn": "NT$100",
     "jp": "¥400"
    },
    "buy": {
@@ -9912,7 +9912,7 @@ window.STORE = {
    "price": {
     "kr": "₩4,900",
     "en": "$4.99",
-    "cn": "$4.99",
+    "cn": "NT$130",
     "jp": "¥500"
    },
    "buy": {
@@ -10157,7 +10157,7 @@ window.STORE = {
    "price": {
     "kr": "₩4,900",
     "en": "$4.99",
-    "cn": "$4.99",
+    "cn": "NT$130",
     "jp": "¥500"
    },
    "buy": {
@@ -12127,7 +12127,7 @@ window.STORE = {
     "kr": "₩2,900~",
     "en": "$2.99",
     "jp": "¥500",
-    "cn": "$2.99"
+    "cn": "NT$80"
    },
    "price_note": {
     "kr": "런칭 특가 — ₩2,900",
@@ -12370,7 +12370,7 @@ window.STORE = {
     "kr": "₩2,900~",
     "en": "$2.99",
     "jp": "¥500",
-    "cn": "$2.99"
+    "cn": "NT$80"
    },
    "price_note": {
     "kr": "런칭 특가 — ₩2,900",
@@ -18205,7 +18205,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$4.49",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -18451,7 +18451,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$3.99",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -18945,7 +18945,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$3.49",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -19192,7 +19192,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$3.49",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -19439,7 +19439,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$3.49",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -19951,7 +19951,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$3.49",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -20199,7 +20199,7 @@ window.STORE = {
    },
    "price": {
     "kr": "₩2,900",
-    "en": "$2.99",
+    "en": "$3.99",
     "jp": "¥300",
     "cn": "NT$89"
    },
@@ -20690,7 +20690,7 @@ window.STORE = {
     "kr": "₩4,400",
     "en": "$4.49",
     "jp": "¥450",
-    "cn": "$4.49"
+    "cn": "NT$110"
    },
    "buy": {
     "kr": {
@@ -22878,10 +22878,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -22998,10 +22998,10 @@ window.STORE = {
     "cn": "2027 修能·內申 數學 I·II 完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩4,900. KORENART PRESS.",
-    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩4,900. KORENART PRESS.",
-    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩4,900. KORENART PRESS.",
-    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩4,900. KORENART PRESS."
+    "kr": "수능·내신 수학 I·수학 II 100화면 정식 교재 · 약 434쪽 (100화면) · 도표·도해 327개 · 저장형 체크리스트 78박스(510항목) · 실전 기출 변형 100문항 · 핵심 공식·정리 60선 · 부록 A~G · ₩3,900. KORENART PRESS.",
+    "en": "Approx. 434 pages (100 screens) · 327 SVG figures · 78 saved checklists (510 items) · 76 formula cards · 100 practice questions · 60 key formulas · Appendices A–G · ₩3,900. KORENART PRESS.",
+    "jp": "約 434 ページ (100 画面) · 図解 327 点 · 保存チェックリスト 78 ボックス（510 項目） · 実戦 100 問 · 核心公式 60 選 · 付録 A〜G · ₩3,900. KORENART PRESS.",
+    "cn": "約 434 頁 (100 畫面) · 圖表·圖解 327 張 · 儲存型檢核表 78 盒（510 項） · 實戰 100 題 · 核心公式 60 選 · 附錄 A~G · ₩3,900. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/math-csat-kr-ko-card-v4.webp?v=20261224w9",
@@ -23085,10 +23085,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -23204,10 +23204,10 @@ window.STORE = {
     "cn": "2027 大數據分析技師 筆試·實技 完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 464쪽 (100화면) · 제1과목 빅데이터 분석 기획 · 빅데이터 탐색 · 빅데이터 모델링 · 빅데이터 결과 해석 · 실기 파이썬 3유형 · 도표·도해 318개 · 저장형 체크리스트 99박스(604항목) · 실전 기출 변형 100문항 · 핵심 공식·알고리즘·코드 60선 · 부록 A~G · ₩4,900.",
-    "en": "Approx. 464 pages (100 screens) · 318 SVG figures · 99 saved checklists (604 items) · 100 practice questions · 60 key formulas, algorithms & code · Appendices A–G · ₩4,900.",
-    "jp": "約 464 ページ (100 画面) · 図解 318 点 · 保存チェックリスト 99 ボックス（604 項目） · 実戦 100 問 · 核心公式・アルゴリズム・コード 60 選 · 付録 A〜G · ₩4,900.",
-    "cn": "約 464 頁 (100 畫面) · 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G · ₩4,900."
+    "kr": "약 464쪽 (100화면) · 제1과목 빅데이터 분석 기획 · 빅데이터 탐색 · 빅데이터 모델링 · 빅데이터 결과 해석 · 실기 파이썬 3유형 · 도표·도해 318개 · 저장형 체크리스트 99박스(604항목) · 실전 기출 변형 100문항 · 핵심 공식·알고리즘·코드 60선 · 부록 A~G · ₩3,900.",
+    "en": "Approx. 464 pages (100 screens) · 318 SVG figures · 99 saved checklists (604 items) · 100 practice questions · 60 key formulas, algorithms & code · Appendices A–G · ₩3,900.",
+    "jp": "約 464 ページ (100 画面) · 図解 318 点 · 保存チェックリスト 99 ボックス（604 項目） · 実戦 100 問 · 核心公式・アルゴリズム・コード 60 選 · 付録 A〜G · ₩3,900.",
+    "cn": "約 464 頁 (100 畫面) · 圖表·圖解 318 張 · 儲存型檢核表 99 盒（604 項） · 實戰 100 題 · 核心公式·演算法·程式碼 60 選 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/bigdata-analyst-kr-ko-card-v4.webp?v=20261224w9",
@@ -24345,10 +24345,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -24472,10 +24472,10 @@ window.STORE = {
     "cn": "2027 學測國文（國綜·國寫）15級分滿分完全攻略正統教材 | 100 畫面 · 圖表 357 張 · 全真模擬 100 題"
    },
    "seoDesc": {
-    "kr": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 400 pages (100 screens) · 357 charts & diagrams · 99 saved checklists (656 items) · 60 core classical texts, rhetoric & vocabulary · 100 mock questions · Appendices A–G · US$4.99.",
-    "jp": "約 400 ページ (100 画面) · 図表 357 点 · 保存チェックリスト 99 ボックス（656 項目） · 核心古文・修辞・語彙 60 選 · 全真模擬 100 題 · 付録 A〜G · US$4.99.",
-    "cn": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
+    "kr": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · NT$130.",
+    "en": "Approx. 400 pages (100 screens) · 357 charts & diagrams · 99 saved checklists (656 items) · 60 core classical texts, rhetoric & vocabulary · 100 mock questions · Appendices A–G · NT$130.",
+    "jp": "約 400 ページ (100 画面) · 図表 357 点 · 保存チェックリスト 99 ボックス（656 項目） · 核心古文・修辞・語彙 60 選 · 全真模擬 100 題 · 付録 A〜G · NT$130.",
+    "cn": "約 400 頁 (100 畫面) · 圖表·圖解 357 張 · 儲存型檢核表 99 盒(656 項) · 核心古文·修辭·詞語 60 選 · 全真模擬實戰 100 題 · 附錄 A~G · NT$130. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gsat-chinese-zh-zh-card-v4.webp?v=20261224w9",
@@ -24559,10 +24559,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -24679,10 +24679,10 @@ window.STORE = {
     "cn": "2027 台灣學測英文·單字文法·閱讀與寫作滿級分正統教材 | 100 畫面 · 圖表 308 張 · 實戰 100 題"
    },
    "seoDesc": {
-    "kr": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 390 pages (100 screens) · 308 charts & diagrams · 89 saved checklists (742 items) · 100 mock questions · 60 core patterns · Appendices A–G · US$4.99.",
-    "jp": "約 390 ページ (100 画面) · 図表 308 点 · 保存チェックリスト 89 ボックス（742 項目） · 全真模擬実戦 100 題 · 核心句型 60 選 · 付録 A〜G · US$4.99.",
-    "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
+    "kr": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · NT$130.",
+    "en": "Approx. 390 pages (100 screens) · 308 charts & diagrams · 89 saved checklists (742 items) · 100 mock questions · 60 core patterns · Appendices A–G · NT$130.",
+    "jp": "約 390 ページ (100 画面) · 図表 308 点 · 保存チェックリスト 89 ボックス（742 項目） · 全真模擬実戦 100 題 · 核心句型 60 選 · 付録 A〜G · NT$130.",
+    "cn": "約 390 頁 (100 畫面) · 圖表·圖解 308 張 · 儲存型檢核表 89 盒(742 項) · 全真模擬實戰 100 題 · 核心句型與高頻規則 60 選 · 附錄 A~G · NT$130. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gsat-english-zh-zh-card-v3.webp?v=20261224w9",
@@ -24766,10 +24766,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -24893,10 +24893,10 @@ window.STORE = {
     "cn": "2027 學測數學（數A·數B）15級分滿分完全攻略正統教材＆實戰模擬100題 | 100 畫面 · 圖表 314 張 · 實戰 100 題"
    },
    "seoDesc": {
-    "kr": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 352 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (604 items) · 60 core formulas & tips · 100 mock questions · Appendices A–G · US$4.99.",
-    "jp": "約 352 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（604 項目） · 核心公式・解法のコツ 60 選 · 実戦模擬 100 題 · 付録 A〜G · US$4.99.",
-    "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · US$4.99. KORENART PRESS."
+    "kr": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · NT$130.",
+    "en": "Approx. 352 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (604 items) · 60 core formulas & tips · 100 mock questions · Appendices A–G · NT$130.",
+    "jp": "約 352 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（604 項目） · 核心公式・解法のコツ 60 選 · 実戦模擬 100 題 · 付録 A〜G · NT$130.",
+    "cn": "約 352 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(604 項) · 核心公式·解題技巧 60 選 · 實戰模擬 100 題 · 附錄 A~G · NT$130. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/gsat-math-zh-zh-card-v4.webp?v=20261224w9",
@@ -24980,10 +24980,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -25100,10 +25100,10 @@ window.STORE = {
     "cn": "2027 台灣不動產經紀人·民法·土地法規與實務滿分正統教材＆歷屆試題100選 | 100 畫面 · 圖表 314 張 · 實戰 100 題"
    },
    "seoDesc": {
-    "kr": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 404 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (677 items) · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G · US$4.99.",
-    "jp": "約 404 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（677 項目） · 実戦模擬 100 題 · 核心法条・税率計算 60 選 · 付録 A〜G · US$4.99.",
-    "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · US$4.99. KORENART PRESS."
+    "kr": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · NT$130.",
+    "en": "Approx. 404 pages (100 screens) · 314 charts & diagrams · 99 saved checklists (677 items) · 100 mock questions · 60 key statutes & tax calculations · Appendices A–G · NT$130.",
+    "jp": "約 404 ページ (100 画面) · 図表 314 点 · 保存チェックリスト 99 ボックス（677 項目） · 実戦模擬 100 題 · 核心法条・税率計算 60 選 · 付録 A〜G · NT$130.",
+    "cn": "約 404 頁 (100 畫面) · 圖表·圖解 314 張 · 儲存型檢核表 99 盒(677 項) · 實戰模擬 100 題 · 核心法條·稅率計算 60 選 · 附錄 A~G · NT$130. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/tw-realtor-zh-zh-card-v3.webp?v=20261224w9",
@@ -25187,10 +25187,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -25308,10 +25308,10 @@ window.STORE = {
     "cn": "2027 韓國公認仲介士 2次 一冊完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 454쪽 (100화면) · 공인중개사법령 및 중개실무 · 부동산공법 · 부동산공시법령 및 관련 세법 · 고난도·빈출 판례 60선 · 실전 100제·해설 100 · 도표·도해 370개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 454 pages (100 screens) · 370 SVG figures · 99 saved checklists (604 items) · 60 cases · 100 practice questions with solutions · Appendices A–G · ₩4,900.",
-    "jp": "約 454 ページ (100 画面) · 図解 370 点 · 保存チェックリスト 99 ボックス（604 項目） · 判例 60 選 · 実戦 100 題 · 付録 A〜G · ₩4,900.",
-    "cn": "約 454 頁 (100 畫面) · 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 判例 60 選 · 實戰 100 題 · 附錄 A~G · ₩4,900."
+    "kr": "약 454쪽 (100화면) · 공인중개사법령 및 중개실무 · 부동산공법 · 부동산공시법령 및 관련 세법 · 고난도·빈출 판례 60선 · 실전 100제·해설 100 · 도표·도해 370개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 454 pages (100 screens) · 370 SVG figures · 99 saved checklists (604 items) · 60 cases · 100 practice questions with solutions · Appendices A–G · ₩3,900.",
+    "jp": "約 454 ページ (100 画面) · 図解 370 点 · 保存チェックリスト 99 ボックス（604 項目） · 判例 60 選 · 実戦 100 題 · 付録 A〜G · ₩3,900.",
+    "cn": "約 454 頁 (100 畫面) · 圖表·圖解 370 張 · 儲存型檢核表 99 盒（604 項） · 判例 60 選 · 實戰 100 題 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/cert-realestate2-kr-ko-card-v4.webp?v=20261224w9",
@@ -25608,10 +25608,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -25730,10 +25730,10 @@ window.STORE = {
     "cn": "2027 韓國療養保護士 一冊完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 546쪽 (100화면) · 요양보호 개론 · 의학·간호학적 기초지식 · 요양보호 각론 · 실기 핵심 동작 60선 · 실전 CBT 100제·해설 100 · 도표·도해 436개 · 저장형 체크리스트 99박스(603항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 546 pages (100 screens) · 436 SVG figures · 99 saved checklists (603 items) · 60 practical skills · 100 CBT questions with solutions · Appendices A–G · ₩4,900.",
-    "jp": "約 546 ページ (100 画面) · 図解 436 点 · 保存チェックリスト 99 ボックス（603 項目） · 実技核心動作 60 選 · 実戦 CBT 100 題 · 付録 A〜G · ₩4,900.",
-    "cn": "約 546 頁 (100 畫面) · 圖表·圖解 436 張 · 儲存型檢核表 99 盒（603 項） · 實技核心動作 60 選 · 實戰 CBT 100 題 · 附錄 A~G · ₩4,900."
+    "kr": "약 546쪽 (100화면) · 요양보호 개론 · 의학·간호학적 기초지식 · 요양보호 각론 · 실기 핵심 동작 60선 · 실전 CBT 100제·해설 100 · 도표·도해 436개 · 저장형 체크리스트 99박스(603항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 546 pages (100 screens) · 436 SVG figures · 99 saved checklists (603 items) · 60 practical skills · 100 CBT questions with solutions · Appendices A–G · ₩3,900.",
+    "jp": "約 546 ページ (100 画面) · 図解 436 点 · 保存チェックリスト 99 ボックス（603 項目） · 実技核心動作 60 選 · 実戦 CBT 100 題 · 付録 A〜G · ₩3,900.",
+    "cn": "約 546 頁 (100 畫面) · 圖表·圖解 436 張 · 儲存型檢核表 99 盒（603 項） · 實技核心動作 60 選 · 實戰 CBT 100 題 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/care-worker-kr-ko-card-v4.webp?v=20261224w9",
@@ -26238,10 +26238,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$100",
+    "en": "NT$100",
+    "jp": "NT$100",
+    "cn": "NT$100"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -26360,10 +26360,10 @@ window.STORE = {
     "cn": "2027 照顧服務員單一級技術士 學術科完全攻略：正統教材＆實戰模擬100題"
    },
    "seoDesc": {
-    "kr": "약 376쪽 (100화면) · 도표 306개 · 저장 체크리스트 99박스(604항목) · 술과 7대 항목 · 실전 100문항·해설 100 · 부록 A~G · US$4.99.",
-    "en": "Approx. 376 pages (100 screens) · 306 SVG figures · 99 saved checklists (604 items) · 7 practical skills step by step · 100 practice questions with 100 explanations · Appendices A–G · US$4.99.",
-    "jp": "約 376 ページ (100 画面) · 図解306点 · 保存チェックリスト99ボックス(604項目) · 実技7大項目 · 実戦100問·解説100 · 付録A〜G · US$4.99.",
-    "cn": "約 376 頁 (100 畫面) · 圖解 306 張 · 儲存型檢核表 99 盒（604 項） · 術科 7 大項目 · 實戰 100 題＋解析 100 · 附錄 A~G · US$4.99."
+    "kr": "약 376쪽 (100화면) · 도표 306개 · 저장 체크리스트 99박스(604항목) · 술과 7대 항목 · 실전 100문항·해설 100 · 부록 A~G · NT$100.",
+    "en": "Approx. 376 pages (100 screens) · 306 SVG figures · 99 saved checklists (604 items) · 7 practical skills step by step · 100 practice questions with 100 explanations · Appendices A–G · NT$100.",
+    "jp": "約 376 ページ (100 画面) · 図解306点 · 保存チェックリスト99ボックス(604項目) · 実技7大項目 · 実戦100問·解説100 · 付録A〜G · NT$100.",
+    "cn": "約 376 頁 (100 畫面) · 圖解 306 張 · 儲存型檢核表 99 盒（604 項） · 術科 7 大項目 · 實戰 100 題＋解析 100 · 附錄 A~G · NT$100."
    },
    "cover": {
     "kr": "assets/covers/care-worker-zh-zh-card-v4.webp?v=20261224w9",
@@ -26877,10 +26877,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -26998,10 +26998,10 @@ window.STORE = {
     "cn": "2027 韓國資訊處理技師 一冊完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 536쪽 (100화면) · 필기 5과목(소프트웨어 설계·소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축 관리) · 실기 핵심 12유형 · 실전·약술형 핵심 60선 · 실전 모의고사 100제·해설 100 · 도표·도해 307개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 536 pages (100 screens) · 307 SVG figures · 99 saved checklists (604 items) · 12 practical types · 60 short-answer drills · 100 mock questions with explanations · Appendices A–G · ₩4,900.",
-    "jp": "約 536 ページ (100 画面) · 図解 307 点 · 保存チェックリスト 99 ボックス（604 項目） · 実技核心 12 類型 · 実戦・略述型 60 選 · 実戦模擬 100 問 · 付録 A〜G · ₩4,900.",
-    "cn": "約 536 頁 (100 畫面) · 圖表·圖解 307 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 實戰·略述型 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
+    "kr": "약 536쪽 (100화면) · 필기 5과목(소프트웨어 설계·소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축 관리) · 실기 핵심 12유형 · 실전·약술형 핵심 60선 · 실전 모의고사 100제·해설 100 · 도표·도해 307개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 536 pages (100 screens) · 307 SVG figures · 99 saved checklists (604 items) · 12 practical types · 60 short-answer drills · 100 mock questions with explanations · Appendices A–G · ₩3,900.",
+    "jp": "約 536 ページ (100 画面) · 図解 307 点 · 保存チェックリスト 99 ボックス（604 項目） · 実技核心 12 類型 · 実戦・略述型 60 選 · 実戦模擬 100 問 · 付録 A〜G · ₩3,900.",
+    "cn": "約 536 頁 (100 畫面) · 圖表·圖解 307 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 實戰·略述型 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/cert-info-proc-kr-ko-card-v4.webp?v=20261224w9",
@@ -27085,10 +27085,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -27207,10 +27207,10 @@ window.STORE = {
     "cn": "2027 韓國電氣技師 一冊完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 488쪽 (100화면) · 필기 5과목(전기자기학·전력공학·전기기기·회로이론 및 제어공학·전기설비기술기준) · 실기 핵심 12유형 · 핵심 공식·KEC 암기 60선 · 실전 모의고사 100제·해설 100 · 도표·도해 345개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 488 pages (100 screens) · 345 SVG figures · 99 saved checklists (604 items) · 12 practical types · 60 formula & KEC drills · 100 mock questions with explanations · Appendices A–G · ₩4,900.",
-    "jp": "約 488 ページ (100 画面) · 図解 345 点 · 保存チェックリスト 99 ボックス（604 項目） · 実技核心 12 類型 · 公式・KEC 暗記 60 選 · 実戦模擬 100 問 · 付録 A〜G · ₩4,900.",
-    "cn": "約 488 頁 (100 畫面) · 圖表·圖解 345 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 公式·KEC 記憶 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩4,900."
+    "kr": "약 488쪽 (100화면) · 필기 5과목(전기자기학·전력공학·전기기기·회로이론 및 제어공학·전기설비기술기준) · 실기 핵심 12유형 · 핵심 공식·KEC 암기 60선 · 실전 모의고사 100제·해설 100 · 도표·도해 345개 · 저장형 체크리스트 99박스(604항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 488 pages (100 screens) · 345 SVG figures · 99 saved checklists (604 items) · 12 practical types · 60 formula & KEC drills · 100 mock questions with explanations · Appendices A–G · ₩3,900.",
+    "jp": "約 488 ページ (100 画面) · 図解 345 点 · 保存チェックリスト 99 ボックス（604 項目） · 実技核心 12 類型 · 公式・KEC 暗記 60 選 · 実戦模擬 100 問 · 付録 A〜G · ₩3,900.",
+    "cn": "約 488 頁 (100 畫面) · 圖表·圖解 345 張 · 儲存型檢核表 99 盒（604 項） · 實技核心 12 類型 · 公式·KEC 記憶 60 選 · 實戰模擬 100 題 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/cert-elec-kr-ko-card-v4.webp?v=20261224w9",
@@ -27510,10 +27510,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$100",
+    "en": "NT$100",
+    "jp": "NT$100",
+    "cn": "NT$100"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -27635,10 +27635,10 @@ window.STORE = {
     "cn": "新制多益 TOEIC 900 金色證書 聽力·閱讀完全攻略正統教材＆實戰模擬100題 | 100 畫面 · 圖解 302 張 · 商務 60 選 · 實戰 100 題"
    },
    "seoDesc": {
-    "kr": "약 384쪽 (100 畫面) · Part 1~7 題型全解 · 商務核心句型 60選 · 實戰模擬 100題＋100題詳解 · 圖解 302張 · 儲存型檢核表 99盒(516項) · 附錄 A~G · US$4.99.",
-    "en": "Approx. 384 pages (100 screens) · Parts 1–7 · 60 business patterns · 100 practice questions with 100 explanations · 302 SVG figures · 99 saved checklists (516 items) · Appendices A–G · US$4.99.",
-    "jp": "約 384 ページ (100 画面) · Part 1〜7 · 頻出ビジネス表現 60 選 · 実戦 100 題·解説 100 · 図解 302 点 · 保存チェックリスト 99 ボックス(516 項目) · 付録 A〜G · US$4.99.",
-    "cn": "約 384 頁 (100 畫面) · Part 1~7 題型全解 · 高頻商務核心句型 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 302 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · US$4.99."
+    "kr": "약 384쪽 (100 畫面) · Part 1~7 題型全解 · 商務核心句型 60選 · 實戰模擬 100題＋100題詳解 · 圖解 302張 · 儲存型檢核表 99盒(516項) · 附錄 A~G · NT$100.",
+    "en": "Approx. 384 pages (100 screens) · Parts 1–7 · 60 business patterns · 100 practice questions with 100 explanations · 302 SVG figures · 99 saved checklists (516 items) · Appendices A–G · NT$100.",
+    "jp": "約 384 ページ (100 画面) · Part 1〜7 · 頻出ビジネス表現 60 選 · 実戦 100 題·解説 100 · 図解 302 点 · 保存チェックリスト 99 ボックス(516 項目) · 付録 A〜G · NT$100.",
+    "cn": "約 384 頁 (100 畫面) · Part 1~7 題型全解 · 高頻商務核心句型 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 302 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · NT$100."
    },
    "cover": {
     "kr": "assets/covers/toeic-900-zh-zh-card-v4.webp?v=20261224w9",
@@ -27932,10 +27932,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -28054,10 +28054,10 @@ window.STORE = {
     "cn": "2027 TOEIC L&R 900+ 一冊完全征服 正統教材＆實戰模擬 100 題（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 416쪽 (100화면) · Part 1~7 유형 전해 · 고빈출 비즈니스 핵심 표현·콜로케이션 60선 · 실전 모의고사 100문항＋해설 100 · 도표 305개 · 저장형 체크리스트 99박스(516항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 416 pages (100 screens) · Parts 1–7 · 60 business expressions and collocations · 100 practice questions with 100 explanations · 305 SVG figures · 99 saved checklists (516 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 416 ページ (100 画面) · Part 1〜7 完全攻略 · 頻出ビジネス核心表現・コロケーション 60 選 · 実戦模擬 100 問·解説 100 · 図解 305 点 · 保存チェックリスト 99 ボックス（516 項目） · 付録 A〜G · ₩4,900.",
-    "cn": "約 416 頁 (100 畫面) · Part 1~7 完全攻略 · 高頻商務核心表現與搭配詞 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 305 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · ₩4,900."
+    "kr": "약 416쪽 (100화면) · Part 1~7 유형 전해 · 고빈출 비즈니스 핵심 표현·콜로케이션 60선 · 실전 모의고사 100문항＋해설 100 · 도표 305개 · 저장형 체크리스트 99박스(516항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 416 pages (100 screens) · Parts 1–7 · 60 business expressions and collocations · 100 practice questions with 100 explanations · 305 SVG figures · 99 saved checklists (516 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 416 ページ (100 画面) · Part 1〜7 完全攻略 · 頻出ビジネス核心表現・コロケーション 60 選 · 実戦模擬 100 問·解説 100 · 図解 305 点 · 保存チェックリスト 99 ボックス（516 項目） · 付録 A〜G · ₩3,900.",
+    "cn": "約 416 頁 (100 畫面) · Part 1~7 完全攻略 · 高頻商務核心表現與搭配詞 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 305 張 · 儲存型檢核表 99 盒（516 項） · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/toeic-900-kr-ko-card-v4.webp?v=20261224w9",
@@ -28560,10 +28560,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$100",
+    "en": "NT$100",
+    "jp": "NT$100",
+    "cn": "NT$100"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -28684,10 +28684,10 @@ window.STORE = {
     "cn": "2027 護理師國考 完全攻略 正統教材（內外科・產兒・基護・藥理・實戰 100 題）| 100 畫面 · 圖解 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 360쪽 (100 畫面) · 5 대과목 · 高分임상 상황 판독 12 유형 · 考前核心 60選 · 實戰模擬 100題＋100題해설 · 圖解 304張 · 儲存형 체크리스트 99盒(532항목) · 부록 A~G · US$4.99.",
-    "en": "Approx. 360 pages (100 screens) · 5 subjects · 12 clinical scenario question types · 60 must-knows · 100 practice questions with 100 explanations · 304 SVG figures · 99 saved checklists (532 items) · Appendices A–G · US$4.99.",
-    "jp": "約 360 ページ (100 画面) · 5 大科目 · 臨床シナリオ判読 12 題型 · 試験前核心 60 選 · 実戦模擬 100 題·解説 100 · 図解 304 点 · 保存チェックリスト 99 ボックス(532 項目) · 付録 A〜G · US$4.99.",
-    "cn": "約 360 頁 (100 畫面) · 5 大考科 · 高分臨床情境判讀 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 304 張 · 儲存型檢核表 99 盒（532 項） · 附錄 A~G · US$4.99."
+    "kr": "약 360쪽 (100 畫面) · 5 대과목 · 高分임상 상황 판독 12 유형 · 考前核心 60選 · 實戰模擬 100題＋100題해설 · 圖解 304張 · 儲存형 체크리스트 99盒(532항목) · 부록 A~G · NT$100.",
+    "en": "Approx. 360 pages (100 screens) · 5 subjects · 12 clinical scenario question types · 60 must-knows · 100 practice questions with 100 explanations · 304 SVG figures · 99 saved checklists (532 items) · Appendices A–G · NT$100.",
+    "jp": "約 360 ページ (100 画面) · 5 大科目 · 臨床シナリオ判読 12 題型 · 試験前核心 60 選 · 実戦模擬 100 題·解説 100 · 図解 304 点 · 保存チェックリスト 99 ボックス(532 項目) · 付録 A〜G · NT$100.",
+    "cn": "約 360 頁 (100 畫面) · 5 大考科 · 高分臨床情境判讀 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖解 304 張 · 儲存型檢核表 99 盒（532 項） · 附錄 A~G · NT$100."
    },
    "cover": {
     "kr": "assets/covers/nursing-rn-zh-zh-card-v4.webp?v=20261224w9",
@@ -28981,10 +28981,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -29105,10 +29105,10 @@ window.STORE = {
     "cn": "2027 韓國護理師國家考試 完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 420쪽 (100화면) · 8과목 295문항 · 임상 통합 사례 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 317개 · 표 115개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 420 pages (100 screens) · 8 subjects, 295 questions · 12 integrated clinical cases · 60 must-knows · 100 practice questions with 100 explanations · 317 figures · 115 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 420 ページ (100 画面) · 8科目295問 · 臨床統合事例12類型 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解317点 · 表115個 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
-    "cn": "約 420 頁 (100 畫面) · 8 科目 295 題 · 臨床統合案例 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 317 張 · 表 115 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
+    "kr": "약 420쪽 (100화면) · 8과목 295문항 · 임상 통합 사례 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 317개 · 표 115개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 420 pages (100 screens) · 8 subjects, 295 questions · 12 integrated clinical cases · 60 must-knows · 100 practice questions with 100 explanations · 317 figures · 115 tables · 99 saved checklists (506 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 420 ページ (100 画面) · 8科目295問 · 臨床統合事例12類型 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解317点 · 表115個 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩3,900.",
+    "cn": "約 420 頁 (100 畫面) · 8 科目 295 題 · 臨床統合案例 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 317 張 · 表 115 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/nursing-rn-kr-ko-card-v4.webp?v=20261224w9",
@@ -29192,10 +29192,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -29316,10 +29316,10 @@ window.STORE = {
     "cn": "2027 韓國社會福利士1級 完全征服 正規教材（韓文版）"
    },
    "seoDesc": {
-    "kr": "약 328쪽 (100화면) · 3교시 8영역 200문항 · 고난도 사례형 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 328 pages (100 screens) · 3 sessions, 8 subjects, 200 questions · 12 high-difficulty case types · 60 must-knows · 100 practice questions with 100 explanations · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 328 ページ (100 画面) · 3時限8領域200問 · 高難度事例型12類型 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解303点 · 表72個 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
-    "cn": "約 328 頁 (100 畫面) · 3 節次 8 領域 200 題 · 高難度案例型 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩4,900."
+    "kr": "약 328쪽 (100화면) · 3교시 8영역 200문항 · 고난도 사례형 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 328 pages (100 screens) · 3 sessions, 8 subjects, 200 questions · 12 high-difficulty case types · 60 must-knows · 100 practice questions with 100 explanations · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 328 ページ (100 画面) · 3時限8領域200問 · 高難度事例型12類型 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解303点 · 表72個 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩3,900.",
+    "cn": "約 328 頁 (100 畫面) · 3 節次 8 領域 200 題 · 高難度案例型 12 類型 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/social-worker-kr-ko-card-v4.webp?v=20261224w9",
@@ -29821,10 +29821,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -29943,10 +29943,10 @@ window.STORE = {
     "cn": "2027 記帳士 國家考試 完全攻略 正統教材（會計學概要·稅務相關法規·租稅申報實務·記帳相關法規·實戰100題）| 100 畫面 · 圖表 303 張 · 核心條文數字 60 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 352쪽 (100 畫面) · 4대 전문과목 · 申報계산 綜合實戰 12 유형 · 考前核心條文數字 60選 · 實戰模擬 100題＋100題해설 · 圖表 303張 · 儲存형 체크리스트 99盒(506항목) · 附錄 A~G · US$4.99.",
-    "en": "Approx. 352 pages (100 screens) · 4 professional subjects · 12 filing & calculation question types · 60 core provisions · 100 practice questions with 100 explanations · 303 figures · 99 saved checklists (506 items) · Appendices A–G · US$4.99.",
-    "jp": "約 352 ページ (100 画面) · 4 大専門科目 · 申報計算 綜合実戦 12 題型 · 試験前核心条文数字 60 選 · 実戦模擬 100 題·解説 100 · 図表 303 点 · 保存チェックリスト 99 ボックス(506 項目) · 付録 A〜G · US$4.99.",
-    "cn": "約 352 頁 (100 畫面) · 四大專業科目 · 申報計算綜合實戰 12 題型 · 考前核心條文數字 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖表 303 張 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · US$4.99."
+    "kr": "약 352쪽 (100 畫面) · 4대 전문과목 · 申報계산 綜合實戰 12 유형 · 考前核心條文數字 60選 · 實戰模擬 100題＋100題해설 · 圖表 303張 · 儲存형 체크리스트 99盒(506항목) · 附錄 A~G · NT$130.",
+    "en": "Approx. 352 pages (100 screens) · 4 professional subjects · 12 filing & calculation question types · 60 core provisions · 100 practice questions with 100 explanations · 303 figures · 99 saved checklists (506 items) · Appendices A–G · NT$130.",
+    "jp": "約 352 ページ (100 画面) · 4 大専門科目 · 申報計算 綜合実戦 12 題型 · 試験前核心条文数字 60 選 · 実戦模擬 100 題·解説 100 · 図表 303 点 · 保存チェックリスト 99 ボックス(506 項目) · 付録 A〜G · NT$130.",
+    "cn": "約 352 頁 (100 畫面) · 四大專業科目 · 申報計算綜合實戰 12 題型 · 考前核心條文數字 60 選 · 實戰模擬 100 題＋100 題詳解 · 圖表 303 張 · 儲存型檢核表 99 盒（506 項） · 附錄 A~G · NT$130."
    },
    "cover": {
     "kr": "assets/covers/bookkeeper-zh-zh-card-v4.webp?v=20261224w9",
@@ -30030,10 +30030,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -30160,10 +30160,10 @@ window.STORE = {
     "cn": "2027 韓國 電腦活用能力1級 筆試・實技 完全攻略 正統教材（韓文版）| 100 畫面 · 圖解 303 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 430쪽 (100화면) · 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) · 실기 엑셀·액세스 작업형 12유형 · Windows 11·Microsoft Office 2021·AI 기초 활용·AI 윤리 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 430 pages (100 screens) · 3 written subjects · 12 practical Excel & Access task types · Windows 11 & Office 2021 · AI basics & ethics · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 430 ページ (100 画面) · 筆記 3 科目 · 実技 エクセル・アクセス 12 類型 · Windows 11・Office 2021・AI 基礎活用・AI 倫理 · 直前核心 60 選 · 実戦模擬 100 問·詳細解説 100 · 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 付録 A〜G · ₩4,900.",
-    "cn": "約 430 頁 (100 畫面) · 筆試 3 科目 · 實技 Excel·Access 12 題型 · Windows 11·Office 2021·AI 基礎活用·AI 倫理 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
+    "kr": "약 430쪽 (100화면) · 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) · 실기 엑셀·액세스 작업형 12유형 · Windows 11·Microsoft Office 2021·AI 기초 활용·AI 윤리 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 430 pages (100 screens) · 3 written subjects · 12 practical Excel & Access task types · Windows 11 & Office 2021 · AI basics & ethics · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 430 ページ (100 画面) · 筆記 3 科目 · 実技 エクセル・アクセス 12 類型 · Windows 11・Office 2021・AI 基礎活用・AI 倫理 · 直前核心 60 選 · 実戦模擬 100 問·詳細解説 100 · 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 付録 A〜G · ₩3,900.",
+    "cn": "約 430 頁 (100 畫面) · 筆試 3 科目 · 實技 Excel·Access 12 題型 · Windows 11·Office 2021·AI 基礎活用·AI 倫理 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/cert-comskill-kr-ko-card-v4.webp?v=20261224w9",
@@ -30468,10 +30468,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -30600,10 +30600,10 @@ window.STORE = {
     "cn": "2027 韓國史能力檢定考試（심화）完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 303 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 370쪽 (100화면) · 2027 한국사능력검정시험(심화) · 50문항·80분·5지 택1형·100점 만점(1~3점 차등) · 1급 80점·2급 70점·3급 60점 · 2027년 9급 공무원 한국사 3급 이상 대체 · 선사·고조선·삼국·남북국·고려·조선·개항기·일제강점기·현대사 · 문화유산·유네스코·지역사·사료 판독 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 370 pages (100 screens) · 2027 Korea History Proficiency Test (Advanced) · 50 questions in 80 minutes · Grade 1 80+, Grade 2 70+, Grade 3 60+ · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 370 ページ (100 画面) · 2027 韓国史能力検定試験（심화）· 50問・80分 · 1級 80点・2級 70点・3級 60点 · 直前核心 60 選 · 実戦模擬 100 問·詳細解説 100 · 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 付録 A〜G · ₩4,900.",
-    "cn": "約 370 頁 (100 畫面) · 2027 韓國史能力檢定考試（심화）· 50 題・80 分 · 1 級 80 分・2 級 70 分・3 級 60 分 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩4,900."
+    "kr": "약 370쪽 (100화면) · 2027 한국사능력검정시험(심화) · 50문항·80분·5지 택1형·100점 만점(1~3점 차등) · 1급 80점·2급 70점·3급 60점 · 2027년 9급 공무원 한국사 3급 이상 대체 · 선사·고조선·삼국·남북국·고려·조선·개항기·일제강점기·현대사 · 문화유산·유네스코·지역사·사료 판독 12유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 370 pages (100 screens) · 2027 Korea History Proficiency Test (Advanced) · 50 questions in 80 minutes · Grade 1 80+, Grade 2 70+, Grade 3 60+ · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 370 ページ (100 画面) · 2027 韓国史能力検定試験（심화）· 50問・80分 · 1級 80点・2級 70点・3級 60点 · 直前核心 60 選 · 実戦模擬 100 問·詳細解説 100 · 図解 303 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 付録 A〜G · ₩3,900.",
+    "cn": "約 370 頁 (100 畫面) · 2027 韓國史能力檢定考試（심화）· 50 題・80 分 · 1 級 80 分・2 級 70 分・3 級 60 分 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖解 303 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/cert-khistory-kr-ko-card-v4.webp?v=20261224w9",
@@ -30687,10 +30687,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -30826,10 +30826,10 @@ window.STORE = {
     "cn": "2027 台灣高普考·地方特考 一般行政 完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 382쪽 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 4대 전문과목(行政法·行政學·政治學·公共政策與治理) · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型 체크리스트 99 盒(516 項) · 附錄 A~G · US$4.99.",
-    "en": "Approx. 382 pages (100 screens) · 2027 Taiwan General Administration · four subjects · 12 essay question types · 60 must-know provisions and theories · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (516 items) · Appendices A–G · US$4.99.",
-    "jp": "約 382 ページ (100 画面) · 2027 台湾 高普考・地方特考 一般行政 · 4専門科目 · 申論題 12 類型 · 直前核心条文・理論 60 選 · 実戦模擬 100 題·詳細解説 100 · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 付録 A〜G · US$4.99.",
-    "cn": "約 382 頁 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 四大科目 · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
+    "kr": "약 382쪽 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 4대 전문과목(行政法·行政學·政治學·公共政策與治理) · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型 체크리스트 99 盒(516 項) · 附錄 A~G · NT$130.",
+    "en": "Approx. 382 pages (100 screens) · 2027 Taiwan General Administration · four subjects · 12 essay question types · 60 must-know provisions and theories · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (516 items) · Appendices A–G · NT$130.",
+    "jp": "約 382 ページ (100 画面) · 2027 台湾 高普考・地方特考 一般行政 · 4専門科目 · 申論題 12 類型 · 直前核心条文・理論 60 選 · 実戦模擬 100 題·詳細解説 100 · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 付録 A〜G · NT$130.",
+    "cn": "約 382 頁 (100 畫面) · 2027 台灣高普考·地方特考 一般行政 · 四大科目 · 申論題解題與實例 12 題型 · 考前核心條文與理論 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · NT$130."
    },
    "cover": {
     "kr": "assets/covers/tw-civil-admin-zh-zh-card-v4.webp?v=20261224w9",
@@ -31140,10 +31140,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -31271,10 +31271,10 @@ window.STORE = {
     "cn": "2027 職業諮詢士2級 筆試·實技 完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 304 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 346쪽 (100화면) · 2027 직업상담사 2급 · 필기 5과목 100문항·150분(과락 40점＋평균 60점) · 실기 필답형 150분·60점 이상 · 직업상담학·직업심리학·직업정보론·노동시장론·노동관계법규 · 실기 주관식 서술형 12대 핵심 유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 346 pages (100 screens) · 2027 Job Counselor Level 2 · 5 written subjects, 100 questions in 150 minutes · 150-minute practical essay exam · 12 practical essay types · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 346 ページ (100 画面) · 2027 職業相談士2級 · 筆記5科目100問·150分 · 実技筆記式150分·60点以上 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
-    "cn": "約 346 頁 (100 畫面) · 2027 職業諮詢士2級 · 筆試5科100題·150分 · 實技筆答式150分·60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
+    "kr": "약 346쪽 (100화면) · 2027 직업상담사 2급 · 필기 5과목 100문항·150분(과락 40점＋평균 60점) · 실기 필답형 150분·60점 이상 · 직업상담학·직업심리학·직업정보론·노동시장론·노동관계법규 · 실기 주관식 서술형 12대 핵심 유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 346 pages (100 screens) · 2027 Job Counselor Level 2 · 5 written subjects, 100 questions in 150 minutes · 150-minute practical essay exam · 12 practical essay types · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 346 ページ (100 画面) · 2027 職業相談士2級 · 筆記5科目100問·150分 · 実技筆記式150分·60点以上 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩3,900.",
+    "cn": "約 346 頁 (100 畫面) · 2027 職業諮詢士2級 · 筆試5科100題·150分 · 實技筆答式150分·60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/cert-job-counselor-kr-ko-card-v4.webp?v=20261224w9",
@@ -31580,10 +31580,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -31713,10 +31713,10 @@ window.STORE = {
     "cn": "2027 住宅管理士（補）1次·2次 完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 304 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 392쪽 (100화면) · 2027 주택관리사(보) · 1차 120문항·150분(5지선택형·문항당 2.5점) · 2차 80문항(과목당 객관식 24＋주관식 단답형 16)·100분 · 모든 과목 40점 이상＋평균 60점 이상 · 민법·회계원리·공동주택시설개론·주택관리관계법규·공동주택관리실무 · 2차 주관식·계산 12대 핵심 유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩4,900.",
-    "en": "Approx. 392 pages (100 screens) · 2027 Housing Manager (Associate) · 1st: 120 questions in 150 minutes · 2nd: 80 questions in 100 minutes (24 multiple-choice + 16 short-answer per subject) · 40+ per subject and 60+ average · Civil Law·Accounting·Apartment Facilities·Housing Law·Management Practice · 12 written types · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩4,900.",
-    "jp": "約 392 ページ (100 画面) · 2027 住宅管理人（補）· 1次 120問·150分 · 2次 80問·100分 · 全科目40点以上＋平均60点以上 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩4,900.",
-    "cn": "約 392 頁 (100 畫面) · 2027 住宅管理士（補）· 1次 120題·150分 · 2次 80題·100分 · 全科目40分以上＋平均60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩4,900."
+    "kr": "약 392쪽 (100화면) · 2027 주택관리사(보) · 1차 120문항·150분(5지선택형·문항당 2.5점) · 2차 80문항(과목당 객관식 24＋주관식 단답형 16)·100분 · 모든 과목 40점 이상＋평균 60점 이상 · 민법·회계원리·공동주택시설개론·주택관리관계법규·공동주택관리실무 · 2차 주관식·계산 12대 핵심 유형 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 부록 A~G · ₩3,900.",
+    "en": "Approx. 392 pages (100 screens) · 2027 Housing Manager (Associate) · 1st: 120 questions in 150 minutes · 2nd: 80 questions in 100 minutes (24 multiple-choice + 16 short-answer per subject) · 40+ per subject and 60+ average · Civil Law·Accounting·Apartment Facilities·Housing Law·Management Practice · 12 written types · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · Appendices A–G · ₩3,900.",
+    "jp": "約 392 ページ (100 画面) · 2027 住宅管理人（補）· 1次 120問·150分 · 2次 80問·100分 · 全科目40点以上＋平均60点以上 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 付録A〜G · ₩3,900.",
+    "cn": "約 392 頁 (100 畫面) · 2027 住宅管理士（補）· 1次 120題·150分 · 2次 80題·100分 · 全科目40分以上＋平均60分以上 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 附錄A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/housing-manager-kr-ko-card-v4.webp?v=20261224w9",
@@ -32031,10 +32031,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -32173,10 +32173,10 @@ window.STORE = {
     "cn": "2027 台灣領隊·導遊人員 國家考試 完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 416쪽 (100 畫面) · 2027 대만 領隊·導遊 評量測驗 · 華語 3과목·외국어 4과목 · 전문과목 50題·60분 · 외국어 80題·80분 · 각 과목 평균 60점 합격 · 1과목 0점 불합격 · 發展觀光條例·民法旅遊專節與定型化契約·領隊實務·導遊實務 · 帶團實務情境 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒(516 項) · 附錄 A~G · US$4.99.",
-    "en": "Approx. 416 pages (100 screens) · 2027 Taiwan Tour Manager & Tour Guide exam · Chinese Tour Guide and Tour Manager 3 subjects · foreign language added for foreign-language tracks · 50 questions in 60 minutes per professional subject · 80 questions in 80 minutes for the foreign language · 60 average to pass · zero in any subject fails · Travel Act · Civil Code travel section and standard contracts · Tour Manager Practice · Tour Guide Practice · 12 practical case types · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (516 items) · Appendices A–G · US$4.99.",
-    "jp": "約 416 ページ (100 画面) · 2027 台湾 領隊・導遊人員 評量測驗 · 華語 3科目·外国語 4科目 · 専門科目 50問·60分 · 外国語 80問·80分 · 各科目平均60点合格 · 1科目0点不合格 · 發展觀光條例 · 民法旅遊専節 · 領隊実務 · 導遊実務 · 帶團實務情境 12 類型 · 直前核心 60 選 · 実戦模擬 100 題·詳細解説 100 · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 付録 A〜G · US$4.99.",
-    "cn": "約 416 頁 (100 畫面) · 2027 台灣領隊·導遊人員 國家考試 · 華語導遊·華語領隊 3 科 · 外語類科加考外國語 1 科 · 專業科目 50 題·60 分鐘 · 外國語 80 題·80 分鐘 · 各科平均 60 分及格 · 一科 0 分不予及格 · 發展觀光條例 · 民法旅遊專節與定型化契約 · 領隊實務 · 導遊實務 · 帶團實務情境 12 題型 · 考前核心條文與數字 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · US$4.99."
+    "kr": "약 416쪽 (100 畫面) · 2027 대만 領隊·導遊 評量測驗 · 華語 3과목·외국어 4과목 · 전문과목 50題·60분 · 외국어 80題·80분 · 각 과목 평균 60점 합격 · 1과목 0점 불합격 · 發展觀光條例·民法旅遊專節與定型化契約·領隊實務·導遊實務 · 帶團實務情境 12 題型 · 考前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒(516 項) · 附錄 A~G · NT$130.",
+    "en": "Approx. 416 pages (100 screens) · 2027 Taiwan Tour Manager & Tour Guide exam · Chinese Tour Guide and Tour Manager 3 subjects · foreign language added for foreign-language tracks · 50 questions in 60 minutes per professional subject · 80 questions in 80 minutes for the foreign language · 60 average to pass · zero in any subject fails · Travel Act · Civil Code travel section and standard contracts · Tour Manager Practice · Tour Guide Practice · 12 practical case types · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (516 items) · Appendices A–G · NT$130.",
+    "jp": "約 416 ページ (100 画面) · 2027 台湾 領隊・導遊人員 評量測驗 · 華語 3科目·外国語 4科目 · 専門科目 50問·60分 · 外国語 80問·80分 · 各科目平均60点合格 · 1科目0点不合格 · 發展觀光條例 · 民法旅遊専節 · 領隊実務 · 導遊実務 · 帶團實務情境 12 類型 · 直前核心 60 選 · 実戦模擬 100 題·詳細解説 100 · 図表 303 枚 · 表 72 個 · 保存チェックリスト 99 箱(516 項目) · 付録 A〜G · NT$130.",
+    "cn": "約 416 頁 (100 畫面) · 2027 台灣領隊·導遊人員 國家考試 · 華語導遊·華語領隊 3 科 · 外語類科加考外國語 1 科 · 專業科目 50 題·60 分鐘 · 外國語 80 題·80 分鐘 · 各科平均 60 分及格 · 一科 0 分不予及格 · 發展觀光條例 · 民法旅遊專節與定型化契約 · 領隊實務 · 導遊實務 · 帶團實務情境 12 題型 · 考前核心條文與數字 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（516 項）· 附錄 A~G · NT$130."
    },
    "cover": {
     "kr": "assets/covers/tour-guide-zh-zh-card-v4.webp?v=20261224w9",
@@ -32482,10 +32482,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "Launch price, limited period — final amount shown at checkout",
@@ -32626,10 +32626,10 @@ window.STORE = {
     "cn": "2027 新日檢 JLPT N1 100 畫面完全攻略（文字語彙·文法·讀解·聽解實戰）| 圖表 303 張 · 核心文型 120 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 324쪽 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識·독해 110분＋청해 55분 · 4지선다 약 96문항 · 3개 득점 구분 각 60점·총점 180점 중 합격 100점·각 구분 19점 이상 · 문자·어휘·문법·독해·청해 · N1 핵심 문형 120선 · 직전 핵심 60선 · 실전 모의 100문항＋해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99박스(517항목) · 부록 A~G · US$4.99.",
-    "en": "Approx. 324 pages (100 screens) · 2027 JLPT N1 · Language Knowledge and Reading 110 minutes + Listening 55 minutes · four choices, about 96 questions · three sections of 60 each, pass 100 of 180 with every section at least 19 · 120 core grammar patterns · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (517 items) · Appendices A–G · US$4.99.",
-    "jp": "約 324 ページ (100 画面) · 2027 新日檢 JLPT N1 · 言語知識・読解 110分＋聴解 55分 · 四択 約96問 · 3得点区分各60点・総点180点中合格100点・各区分19点以上 · 文字語彙・文法・読解・聴解 · N1 核心文型120選 · 直前核心60選 · 実戦模擬100題＋詳細解説100 · 図表303枚 · 表72個 · 保存チェックリスト99箱(517項目) · 附録 A〜G · US$4.99.",
-    "cn": "約 324 頁 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識（文字·語彙·文法）·讀解 110 分鐘＋聽解 55 分鐘 · 四選一 約 96 題 · 三區分各 60 分·總分 180 分中合格 100 分·各區分 19 分以上 · 文字·語彙·文法·讀解·聽解 · N1 核心文型 120 選 · 直前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 附錄 A~G · US$4.99."
+    "kr": "약 324쪽 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識·독해 110분＋청해 55분 · 4지선다 약 96문항 · 3개 득점 구분 각 60점·총점 180점 중 합격 100점·각 구분 19점 이상 · 문자·어휘·문법·독해·청해 · N1 핵심 문형 120선 · 직전 핵심 60선 · 실전 모의 100문항＋해설 100 · 도표 303개 · 표 72개 · 저장형 체크리스트 99박스(517항목) · 부록 A~G · NT$130.",
+    "en": "Approx. 324 pages (100 screens) · 2027 JLPT N1 · Language Knowledge and Reading 110 minutes + Listening 55 minutes · four choices, about 96 questions · three sections of 60 each, pass 100 of 180 with every section at least 19 · 120 core grammar patterns · 60 must-knows · 100 practice questions with 100 rationales · 303 figures · 72 tables · 99 saved checklists (517 items) · Appendices A–G · NT$130.",
+    "jp": "約 324 ページ (100 画面) · 2027 新日檢 JLPT N1 · 言語知識・読解 110分＋聴解 55分 · 四択 約96問 · 3得点区分各60点・総点180点中合格100点・各区分19点以上 · 文字語彙・文法・読解・聴解 · N1 核心文型120選 · 直前核心60選 · 実戦模擬100題＋詳細解説100 · 図表303枚 · 表72個 · 保存チェックリスト99箱(517項目) · 附録 A〜G · NT$130.",
+    "cn": "約 324 頁 (100 畫面) · 2027 新日檢 JLPT N1 · 言語知識（文字·語彙·文法）·讀解 110 分鐘＋聽解 55 分鐘 · 四選一 約 96 題 · 三區分各 60 分·總分 180 分中合格 100 分·各區分 19 分以上 · 文字·語彙·文法·讀解·聽解 · N1 核心文型 120 選 · 直前核心 60 選 · 實戰模擬 100 題＋詳解 100 · 圖表 303 張 · 表 72 個 · 儲存型檢核表 99 盒（517 項）· 附錄 A~G · NT$130."
    },
    "cover": {
     "kr": "assets/covers/jlpt-n1-zh-zh-card-v4.webp?v=20261224w9",
@@ -32713,10 +32713,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -32853,10 +32853,10 @@ window.STORE = {
     "cn": "2027 電算會計1級·電算稅務2級 完全攻略 100 畫面 正統教材（韓文版）| 100 畫面 · 圖解 304 張 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 336쪽 (100화면) · 2027 전산회계 1급·전산세무 2급 · 한국세무사회 국가공인 · 전산회계 1급 60분·전산세무 2급 90분 · 이론 30점(4지선다 15문항)+실무 70점(케이랩) · 100점 만점 70점 이상 합격·과락 없음 · 재무회계·원가회계·부가가치세·소득세(원천징수·연말정산)·케이랩 실기 12대 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 부록 A~G · ₩4,900.",
-    "en": "Approx. 336 pages (100 screens) · 2027 Computer Accounting Level 1 & Computer Tax Level 2 · Korea Association of Tax Administrators · L1 60 min, L2 90 min · theory 30 + practice 70 (KcLep) · pass 70/100 · financial accounting·cost accounting·VAT·income tax·KcLep practice · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · Appendices A–G · ₩4,900.",
-    "jp": "約 336 ページ (100 画面) · 2027 電算会計1級・電算税務2級 · 韓国税務士会 国家公認 · 1級 60分・2級 90分 · 理論30点＋実務70点(KcLep) · 70点以上合格 · 財務会計・原価会計・付加価値税・所得税・KcLep実務 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード73枚 · 比較カード32枚 · 要点カード100枚 · 付録A〜G · ₩4,900.",
-    "cn": "約 336 頁 (100 畫面) · 2027 電算會計1級·電算稅務2級 · 韓國稅務士會 國家公認 · 1級60分鐘·2級90分鐘 · 理論30分＋實務70分(KcLep) · 70分以上合格 · 財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 附錄A~G · ₩4,900."
+    "kr": "약 336쪽 (100화면) · 2027 전산회계 1급·전산세무 2급 · 한국세무사회 국가공인 · 전산회계 1급 60분·전산세무 2급 90분 · 이론 30점(4지선다 15문항)+실무 70점(케이랩) · 100점 만점 70점 이상 합격·과락 없음 · 재무회계·원가회계·부가가치세·소득세(원천징수·연말정산)·케이랩 실기 12대 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 핵심 카드 100장 · 부록 A~G · ₩3,900.",
+    "en": "Approx. 336 pages (100 screens) · 2027 Computer Accounting Level 1 & Computer Tax Level 2 · Korea Association of Tax Administrators · L1 60 min, L2 90 min · theory 30 + practice 70 (KcLep) · pass 70/100 · financial accounting·cost accounting·VAT·income tax·KcLep practice · 60 must-knows · 100 practice questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · Appendices A–G · ₩3,900.",
+    "jp": "約 336 ページ (100 画面) · 2027 電算会計1級・電算税務2級 · 韓国税務士会 国家公認 · 1級 60分・2級 90分 · 理論30点＋実務70点(KcLep) · 70点以上合格 · 財務会計・原価会計・付加価値税・所得税・KcLep実務 · 直前核心60選 · 実戦模擬100問·詳細解説100 · 図解304点 · 表72点 · 保存チェックリスト99個(506項目) · 計算カード73枚 · 比較カード32枚 · 要点カード100枚 · 付録A〜G · ₩3,900.",
+    "cn": "約 336 頁 (100 畫面) · 2027 電算會計1級·電算稅務2級 · 韓國稅務士會 國家公認 · 1級60分鐘·2級90分鐘 · 理論30分＋實務70分(KcLep) · 70分以上合格 · 財務會計·成本會計·加值型營業稅·所得稅·KcLep 實務 · 考前核心60選 · 實戰模擬100題＋詳解100 · 圖解304張 · 表72個 · 儲存型檢核表99個(506項) · 計算卡73張 · 比較卡32張 · 核心卡100張 · 附錄A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/tax-acct-kr-ko-card-v4.webp?v=20261224w9",
@@ -33407,10 +33407,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -33546,10 +33546,10 @@ window.STORE = {
     "cn": "2027 信託業業務人員 信託業務專業測驗 100 畫面完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 考前高頻 60 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "約 470 頁 (100 畫面) · 2027 台灣 信託業業務人員 · 台灣金融研訓院受託辦理 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘（四選一）· 二科總分 140 分・任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 470 pages (100 screens) · Taiwan Trust Business Personnel · Trust Regulations 50 questions / 60 minutes + Trust Practice 80 questions / 90 minutes · total 140 to pass, no subject below 60 · Trust Act · Trust Enterprise Act · trust taxation · specific money trusts · structured products · KYC · collective management · common trust funds · securities trusts · custodian banks · employee welfare trusts · real estate trusts and REITs/REATs · securitization · charitable and elder-care trusts · 60 must-knows · 100 mock questions + 100 rationales · 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · Appendices A–G · US$4.99.",
-    "jp": "約 470 ページ (100 画面) · 台湾・信託業務人員 · 信託法規 50 題/60 分＋信託実務 80 題/90 分 · 二科合計 140 点・各科目 60 点以上 · 信託法・信託業法・信託税制 · 特定金銭信託・仕組商品・KYC・集合管理運用・共同信託基金・有価証券信託・保管銀行・従業員福利信託・不動産信託と REITs/REATs・金融資産証券化・公益安養信託 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解析 100 · 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 付録 A〜G · US$4.99.",
-    "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · US$4.99. KORENART PRESS."
+    "kr": "約 470 頁 (100 畫面) · 2027 台灣 信託業業務人員 · 台灣金融研訓院受託辦理 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘（四選一）· 二科總分 140 分・任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · NT$130.",
+    "en": "Approx. 470 pages (100 screens) · Taiwan Trust Business Personnel · Trust Regulations 50 questions / 60 minutes + Trust Practice 80 questions / 90 minutes · total 140 to pass, no subject below 60 · Trust Act · Trust Enterprise Act · trust taxation · specific money trusts · structured products · KYC · collective management · common trust funds · securities trusts · custodian banks · employee welfare trusts · real estate trusts and REITs/REATs · securitization · charitable and elder-care trusts · 60 must-knows · 100 mock questions + 100 rationales · 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · Appendices A–G · NT$130.",
+    "jp": "約 470 ページ (100 画面) · 台湾・信託業務人員 · 信託法規 50 題/60 分＋信託実務 80 題/90 分 · 二科合計 140 点・各科目 60 点以上 · 信託法・信託業法・信託税制 · 特定金銭信託・仕組商品・KYC・集合管理運用・共同信託基金・有価証券信託・保管銀行・従業員福利信託・不動産信託と REITs/REATs・金融資産証券化・公益安養信託 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解析 100 · 図表 303 点 · 表 69 点 · 保存チェックリスト 99 箱（516 項目）· 計算カード 54 枚 · 比較カード 35 枚 · 付録 A〜G · NT$130.",
+    "cn": "約 470 頁 (100 畫面) · 信託業業務人員 信託業務專業測驗 · 信託法規 50 題/60 分鐘＋信託實務 80 題/90 分鐘 · 二科總分 140 分、任何一科不得低於 60 分 · 信託法·信託業法·信託稅制 · 特定金錢信託·結構型商品·KYC·集合管理運用·共同信託基金·有價證券信託·保管銀行·員工福利信託·不動產信託與 REITs/REATs·金融資產證券化·公益安養信託 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 69 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 54 張 · 比較卡 35 張 · 附錄 A~G · NT$130. KORENART PRESS."
    },
    "cover": {
     "kr": "assets/covers/tw-trust-zh-zh-card-v4.webp?v=20261224w9",
@@ -33637,10 +33637,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -33778,10 +33778,10 @@ window.STORE = {
     "cn": "2027 SQLD（SQL 開發者）100 畫面 完全征服 正規教材（韓文版）| 圖表 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 414쪽 (100화면) · 2027 SQLD(SQL 개발자) · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터 모델링의 이해 10문항 20점＋제2과목 SQL 기본 및 활용 40문항 80점 · 총점 60점 이상·과목별 40% 이상 · 데이터 모델링(엔터티·속성·관계·식별자·ERD·NULL·정규화·반정규화·트랜잭션) · SQL 기본(SELECT·WHERE·함수·GROUP BY·HAVING·ORDER BY·조인·DML·TCL·DDL·DCL) · SQL 활용(서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server) · 고득점 12대 함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 부록 A~G · ₩4,900.",
-    "en": "Approx. 414 pages (100 screens) · SQLD (SQL Developer) · Korea Data Agency (Kdata) · written test 50 multiple-choice questions in 90 minutes · Subject 1 Data Modeling 10 questions (20 points) + Subject 2 SQL Basics & Utilization 40 questions (80 points) · total 60+ and at least 40% in each subject · data modeling · SQL basics · SQL utilization · window functions · hierarchical queries · 12 trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · Appendices A–G · ₩4,900.",
-    "jp": "約 414 ページ (100 画面) · SQLD（SQL 開発者）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 10 問 20 点＋第2科目 40 問 80 点 · 合計 60 点以上·科目別 40% 以上 · データモデリング·SQL 基本·SQL 活用·ウィンドウ関数·階層クエリ · 高得点 12 大罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 73 枚 · 比較カード 32 枚 · 付録 A〜G · ₩4,900.",
-    "cn": "約 414 頁 (100 畫面) · SQLD（SQL 開發者）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 40 題 80 分 · 總分 60 分以上·各科 40% 以上 · 資料建模·SQL 基本·SQL 活用·視窗函數·階層查詢 · 高分 12 大陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 附錄 A~G · ₩4,900."
+    "kr": "약 414쪽 (100화면) · 2027 SQLD(SQL 개발자) · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터 모델링의 이해 10문항 20점＋제2과목 SQL 기본 및 활용 40문항 80점 · 총점 60점 이상·과목별 40% 이상 · 데이터 모델링(엔터티·속성·관계·식별자·ERD·NULL·정규화·반정규화·트랜잭션) · SQL 기본(SELECT·WHERE·함수·GROUP BY·HAVING·ORDER BY·조인·DML·TCL·DDL·DCL) · SQL 활용(서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server) · 고득점 12대 함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 72개 · 저장형 체크리스트 99개(506항목) · 계산 카드 73개 · 비교 카드 32개 · 부록 A~G · ₩3,900.",
+    "en": "Approx. 414 pages (100 screens) · SQLD (SQL Developer) · Korea Data Agency (Kdata) · written test 50 multiple-choice questions in 90 minutes · Subject 1 Data Modeling 10 questions (20 points) + Subject 2 SQL Basics & Utilization 40 questions (80 points) · total 60+ and at least 40% in each subject · data modeling · SQL basics · SQL utilization · window functions · hierarchical queries · 12 trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · Appendices A–G · ₩3,900.",
+    "jp": "約 414 ページ (100 画面) · SQLD（SQL 開発者）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 10 問 20 点＋第2科目 40 問 80 点 · 合計 60 点以上·科目別 40% 以上 · データモデリング·SQL 基本·SQL 活用·ウィンドウ関数·階層クエリ · 高得点 12 大罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 72 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 73 枚 · 比較カード 32 枚 · 付録 A〜G · ₩3,900.",
+    "cn": "約 414 頁 (100 畫面) · SQLD（SQL 開發者）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 40 題 80 分 · 總分 60 分以上·各科 40% 以上 · 資料建模·SQL 基本·SQL 活用·視窗函數·階層查詢 · 高分 12 大陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 72 個 · 儲存型檢核表 99 個(506 項) · 計算卡 73 張 · 比較卡 32 張 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/sqld-kr-ko-card-v4.webp?v=20261224w9",
@@ -34103,10 +34103,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -34250,10 +34250,10 @@ window.STORE = {
     "cn": "2027 ADSP（資料分析準專家）100 畫面 完全征服 正規教材（韓文版）| 圖表 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 374쪽 (100화면) · 2027 ADSP(데이터분석 준전문가) · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 국가공인 민간자격(공인자격 제2022-05호) · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터의 이해 10문항 20점＋제2과목 데이터 분석 기획 10문항 20점＋제3과목 데이터 분석 30문항 60점 · 총점 60점 이상·과목별 40% 이상 · 데이터의 이해·데이터 분석 기획·데이터 분석 · 통계 분석·정형 데이터 마이닝 · 고득점 12대 계산·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 76개 · 비교 카드 40개 · 부록 A~G · ₩4,900.",
-    "en": "Approx. 374 pages (100 screens) · ADSP (Advanced Data Analytics Semi-Professional) · Korea Data Agency (Kdata) · written test 50 multiple-choice questions in 90 minutes · Subject 1 Data Understanding 10 questions (20 points) + Subject 2 Data Analytics Planning 10 questions (20 points) + Subject 3 Data Analytics 30 questions (60 points) · total 60+ and at least 40% in each subject · data understanding · analytics planning · data analytics · statistics · data mining · 12 calculation & trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · Appendices A–G · ₩4,900.",
-    "jp": "約 374 ページ (100 画面) · ADSP（データ分析準専門家）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 10 問 20 点＋第2科目 10 問 20 点＋第3科目 30 問 60 点 · 合計 60 点以上·科目別 40% 以上 · データの理解·データ分析企画·データ分析·統計分析·データマイニング · 高得点 12 大計算·罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 76 枚 · 比較カード 40 枚 · 付録 A〜G · ₩4,900.",
-    "cn": "約 374 頁 (100 畫面) · ADSP（資料分析準專家）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 10 題 20 分＋第3科目 30 題 60 分 · 總分 60 分以上·各科 40% 以上 · 資料的理解·資料分析規劃·資料分析·統計分析·資料探勘 · 高分 12 大計算與陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 附錄 A~G · ₩4,900."
+    "kr": "약 374쪽 (100화면) · 2027 ADSP(데이터분석 준전문가) · 한국데이터산업진흥원(Kdata) 데이터자격검정 · 국가공인 민간자격(공인자격 제2022-05호) · 필기 50문항 90분·4지선다·문항당 2점 · 제1과목 데이터의 이해 10문항 20점＋제2과목 데이터 분석 기획 10문항 20점＋제3과목 데이터 분석 30문항 60점 · 총점 60점 이상·과목별 40% 이상 · 데이터의 이해·데이터 분석 기획·데이터 분석 · 통계 분석·정형 데이터 마이닝 · 고득점 12대 계산·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 76개 · 비교 카드 40개 · 부록 A~G · ₩3,900.",
+    "en": "Approx. 374 pages (100 screens) · ADSP (Advanced Data Analytics Semi-Professional) · Korea Data Agency (Kdata) · written test 50 multiple-choice questions in 90 minutes · Subject 1 Data Understanding 10 questions (20 points) + Subject 2 Data Analytics Planning 10 questions (20 points) + Subject 3 Data Analytics 30 questions (60 points) · total 60+ and at least 40% in each subject · data understanding · analytics planning · data analytics · statistics · data mining · 12 calculation & trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · Appendices A–G · ₩3,900.",
+    "jp": "約 374 ページ (100 画面) · ADSP（データ分析準専門家）· 韓国データ産業振興院(Kdata) データ資格 · 筆記 50 問 90 分・四択・1 問 2 点 · 第1科目 10 問 20 点＋第2科目 10 問 20 点＋第3科目 30 問 60 点 · 合計 60 点以上·科目別 40% 以上 · データの理解·データ分析企画·データ分析·統計分析·データマイニング · 高得点 12 大計算·罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 76 枚 · 比較カード 40 枚 · 付録 A〜G · ₩3,900.",
+    "cn": "約 374 頁 (100 畫面) · ADSP（資料分析準專家）· 韓國數據產業振興院(Kdata) 數據資格 · 筆試 50 題 90 分鐘·四選一·每題 2 分 · 第1科目 10 題 20 分＋第2科目 10 題 20 分＋第3科目 30 題 60 分 · 總分 60 分以上·各科 40% 以上 · 資料的理解·資料分析規劃·資料分析·統計分析·資料探勘 · 高分 12 大計算與陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 76 張 · 比較卡 40 張 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/adsp-kr-ko-card-v4.webp?v=20261224w9",
@@ -34554,10 +34554,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -34693,10 +34693,10 @@ window.STORE = {
     "cn": "2027 不動產經紀營業員 100 畫面完全攻略 正統教材 | 100 畫面 · 圖表 305 張 · 實戰案例 12 大陷阱 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "約 394 頁 (100 畫面) · 2027 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例·民法·土地法·公寓大廈管理條例·消費者保護法·公平交易法 · 平均地權條例 2.0·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅·房屋稅 2.0·地價稅·贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 394 pages (100 screens) · Taiwan Real Estate Brokerage Salesperson · Ministry of the Interior 30-hour training + 100 four-choice questions in 120 minutes, 60 to pass, 10 from each of ten subjects · certificate valid 4 years, 20-hour renewal · Real Estate Brokerage Act · Civil Code · Land Act · Condominium Act · Consumer Protection Act · Fair Trade Act · Equalization of Land Rights Act 2.0 · real-price registration 2.0 · house-and-land tax 2.0 · land value increment tax · deed tax · house tax 2.0 · land tax · gift and inheritance tax · 12 practical traps · 60 must-knows · 100 mock questions with 100 rationales · 305 figures · 70 tables · 99 saved checklists (541 items) · 69 calculation cards · 35 comparison cards · Appendices A–G · US$4.99.",
-    "jp": "約 394 ページ (100 画面) · 台湾・不動産経紀営業員 · 内政部 専門訓練 30 時間＋試験 100 題四択（120 分・60 点合格・10 科目各 10 題）· 証明 4 年・更新 20 時間 · 不動産経紀業管理条例・民法・土地法・集合住宅管理条例・消費者保護法・公正取引法 · 平均地権条例 2.0・実価登録 2.0・房地合一税 2.0・土地増値税・契税・房屋税 2.0・地価税・贈与税と遺産税 · 実戦事例 12 大罠 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解説 100 · 図表 305 点 · 表 70 点 · 保存チェックリスト 99 個(541 項目) · 計算カード 69 枚 · 比較カード 35 枚 · 付録 A〜G · US$4.99.",
-    "cn": "約 394 頁 (100 畫面) · 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例 · 民法 · 土地法 · 公寓大廈管理條例 · 消費者保護法 · 公平交易法 · 平均地權條例 2.0 · 實價登錄 2.0 · 房地合一稅 2.0 · 土地增值稅 · 契稅 · 房屋稅 2.0 · 地價稅 · 贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · US$4.99."
+    "kr": "約 394 頁 (100 畫面) · 2027 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例·民法·土地法·公寓大廈管理條例·消費者保護法·公平交易法 · 平均地權條例 2.0·實價登錄 2.0·房地合一稅 2.0·土地增值稅·契稅·房屋稅 2.0·地價稅·贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · NT$130.",
+    "en": "Approx. 394 pages (100 screens) · Taiwan Real Estate Brokerage Salesperson · Ministry of the Interior 30-hour training + 100 four-choice questions in 120 minutes, 60 to pass, 10 from each of ten subjects · certificate valid 4 years, 20-hour renewal · Real Estate Brokerage Act · Civil Code · Land Act · Condominium Act · Consumer Protection Act · Fair Trade Act · Equalization of Land Rights Act 2.0 · real-price registration 2.0 · house-and-land tax 2.0 · land value increment tax · deed tax · house tax 2.0 · land tax · gift and inheritance tax · 12 practical traps · 60 must-knows · 100 mock questions with 100 rationales · 305 figures · 70 tables · 99 saved checklists (541 items) · 69 calculation cards · 35 comparison cards · Appendices A–G · NT$130.",
+    "jp": "約 394 ページ (100 画面) · 台湾・不動産経紀営業員 · 内政部 専門訓練 30 時間＋試験 100 題四択（120 分・60 点合格・10 科目各 10 題）· 証明 4 年・更新 20 時間 · 不動産経紀業管理条例・民法・土地法・集合住宅管理条例・消費者保護法・公正取引法 · 平均地権条例 2.0・実価登録 2.0・房地合一税 2.0・土地増値税・契税・房屋税 2.0・地価税・贈与税と遺産税 · 実戦事例 12 大罠 · 考前高頻 60 選 · 実戦模擬 100 題＋詳細解説 100 · 図表 305 点 · 表 70 点 · 保存チェックリスト 99 個(541 項目) · 計算カード 69 枚 · 比較カード 35 枚 · 付録 A〜G · NT$130.",
+    "cn": "約 394 頁 (100 畫面) · 台灣 不動產經紀營業員 · 內政部 專業訓練 30 小時＋測驗 100 題四選一（120 分鐘·60 分合格·十科各抽 10 題）· 證明 4 年·換證 20 小時 · 不動產經紀業管理條例 · 民法 · 土地法 · 公寓大廈管理條例 · 消費者保護法 · 公平交易法 · 平均地權條例 2.0 · 實價登錄 2.0 · 房地合一稅 2.0 · 土地增值稅 · 契稅 · 房屋稅 2.0 · 地價稅 · 贈與稅與遺產稅 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 305 張 · 表 70 個 · 儲存型檢核表 99 盒（541 項）· 計算卡 69 張 · 比較卡 35 張 · 附錄 A~G · NT$130."
    },
    "cover": {
     "kr": "assets/covers/tw-re-agent-zh-zh-card-v4.webp?v=20261224w9",
@@ -34784,10 +34784,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "₩4,900",
-    "en": "₩4,900",
-    "jp": "₩4,900",
-    "cn": "₩4,900"
+    "kr": "₩3,900",
+    "en": "₩3,900",
+    "jp": "₩3,900",
+    "cn": "₩3,900"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -34928,10 +34928,10 @@ window.STORE = {
     "cn": "2027 韓國駕照筆試（1種·2種普通）100 畫面 完全征服 正規教材 | 圖表 304 張 · 考前核心 60 選 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "약 384쪽 (100화면) · 2027 운전면허 필기시험(1종·2종 보통) · 도로교통공단 안전운전 통합민원 학과시험 · 40문항 40분·4지선다·문항당 2.5점 · 1종 보통 70점(28문항)／2종 보통 60점(24문항) 이상 · 응시료 10,000원 · 2026년 3월 9일 개편 문제은행 · 제1편 도로교통법 용어·면허 제도·교통신호·안전표지 · 제2편 통행 방법·교차로·앞지르기·정차·주차 · 제3편 속도·고속도로·악천후·친환경·첨단안전 · 제4편 음주운전·사고처리·벌점·행정처분 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 84개 · 비교 카드 44개 · 부록 A~G · ₩4,900.",
-    "en": "Approx. 384 pages (100 screens) · 2027 Korean driver’s licence written exam · Korea Transportation Safety Authority · 40 four-choice questions in 40 minutes, 2.5 points each · Class 1 Regular 70 (28 questions) / Class 2 Regular 60 (24 questions) to pass · fee 10,000 KRW · question bank revised 9 March 2026 · Part 1 Road Traffic Act terms, licence system, signals and signs · Part 2 traffic rules, intersections, overtaking, stopping and parking · Part 3 speed, expressways, bad weather, eco and advanced safety · Part 4 drunk driving, accident handling, penalty points and administrative actions · 12 confusion & trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 74 tables · 99 saved checklists (506 items) · 84 calculation cards · 44 comparison cards · Appendices A–G · ₩4,900.",
-    "jp": "約 384 ページ (100 画面) · 2027 韓国・運転免許筆記試験（1種・2種普通）· 韓国道路交通公団 学科試験 · 40 問 40 分・四択・1 問 2.5 点 · 1 種普通 70 点(28 問)／2 種普通 60 点(24 問) 以上 · 受験料 10,000 ウォン · 2026 年 3 月 9 日改編問題バンク · 第1編 道路交通法用語・免許制度・交通信号・安全標識 · 第2編 通行方法・交差点・追い越し・停車・駐車 · 第3編 速度・高速道路・悪天候・環境・先端安全 · 第4編 飲酒運転・事故処理・累積点数・行政処分 · 高得点 12 大混同・罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 84 枚 · 比較カード 44 枚 · 付録 A〜G · ₩4,900.",
-    "cn": "約 384 頁 (100 畫面) · 2027 韓國駕照筆試（1種·2種普通）· 韓國道路交通公團 學科考試 · 40 題 40 分鐘·四選一·每題 2.5 分 · 1種普通 70 分(28 題)／2種普通 60 分(24 題) 以上 · 報名費 10,000 韓元 · 2026 年 3 月 9 日改編題庫 · 第1篇 道路交通法用語·駕照制度·交通信號·安全標誌 · 第2篇 通行方法·交叉路口·超車·停車·停靠 · 第3篇 速度·高速公路·惡劣天氣·環保·先進安全 · 第4篇 酒駕·事故處理·記點·行政處分 · 高分 12 大混淆陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 附錄 A~G · ₩4,900."
+    "kr": "약 384쪽 (100화면) · 2027 운전면허 필기시험(1종·2종 보통) · 도로교통공단 안전운전 통합민원 학과시험 · 40문항 40분·4지선다·문항당 2.5점 · 1종 보통 70점(28문항)／2종 보통 60점(24문항) 이상 · 응시료 10,000원 · 2026년 3월 9일 개편 문제은행 · 제1편 도로교통법 용어·면허 제도·교통신호·안전표지 · 제2편 통행 방법·교차로·앞지르기·정차·주차 · 제3편 속도·고속도로·악천후·친환경·첨단안전 · 제4편 음주운전·사고처리·벌점·행정처분 · 고득점 12대 혼동·함정 패턴 · 직전 핵심 60선 · 실전 모의 100문항＋상세 해설 100 · 도표 304개 · 표 74개 · 저장형 체크리스트 99개(506항목) · 계산 카드 84개 · 비교 카드 44개 · 부록 A~G · ₩3,900.",
+    "en": "Approx. 384 pages (100 screens) · 2027 Korean driver’s licence written exam · Korea Transportation Safety Authority · 40 four-choice questions in 40 minutes, 2.5 points each · Class 1 Regular 70 (28 questions) / Class 2 Regular 60 (24 questions) to pass · fee 10,000 KRW · question bank revised 9 March 2026 · Part 1 Road Traffic Act terms, licence system, signals and signs · Part 2 traffic rules, intersections, overtaking, stopping and parking · Part 3 speed, expressways, bad weather, eco and advanced safety · Part 4 drunk driving, accident handling, penalty points and administrative actions · 12 confusion & trap patterns · 60 must-knows · 100 mock questions with 100 rationales · 304 figures · 74 tables · 99 saved checklists (506 items) · 84 calculation cards · 44 comparison cards · Appendices A–G · ₩3,900.",
+    "jp": "約 384 ページ (100 画面) · 2027 韓国・運転免許筆記試験（1種・2種普通）· 韓国道路交通公団 学科試験 · 40 問 40 分・四択・1 問 2.5 点 · 1 種普通 70 点(28 問)／2 種普通 60 点(24 問) 以上 · 受験料 10,000 ウォン · 2026 年 3 月 9 日改編問題バンク · 第1編 道路交通法用語・免許制度・交通信号・安全標識 · 第2編 通行方法・交差点・追い越し・停車・駐車 · 第3編 速度・高速道路・悪天候・環境・先端安全 · 第4編 飲酒運転・事故処理・累積点数・行政処分 · 高得点 12 大混同・罠パターン · 直前核心 60 選 · 実戦模擬 100 問＋詳細解説 100 · 図表 304 点 · 表 74 点 · 保存チェックリスト 99 個(506 項目) · 計算カード 84 枚 · 比較カード 44 枚 · 付録 A〜G · ₩3,900.",
+    "cn": "約 384 頁 (100 畫面) · 2027 韓國駕照筆試（1種·2種普通）· 韓國道路交通公團 學科考試 · 40 題 40 分鐘·四選一·每題 2.5 分 · 1種普通 70 分(28 題)／2種普通 60 分(24 題) 以上 · 報名費 10,000 韓元 · 2026 年 3 月 9 日改編題庫 · 第1篇 道路交通法用語·駕照制度·交通信號·安全標誌 · 第2篇 通行方法·交叉路口·超車·停車·停靠 · 第3篇 速度·高速公路·惡劣天氣·環保·先進安全 · 第4篇 酒駕·事故處理·記點·行政處分 · 高分 12 大混淆陷阱模式 · 考前核心 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 304 張 · 表 74 個 · 儲存型檢核表 99 個(506 項) · 計算卡 84 張 · 比較卡 44 張 · 附錄 A~G · ₩3,900."
    },
    "cover": {
     "kr": "assets/covers/driver-license-kr-ko-card-v4.webp?v=20261224w9",
@@ -35651,10 +35651,10 @@ window.STORE = {
     ]
    },
    "price": {
-    "kr": "US$4.99",
-    "en": "US$4.99",
-    "jp": "US$4.99",
-    "cn": "US$4.99"
+    "kr": "NT$130",
+    "en": "NT$130",
+    "jp": "NT$130",
+    "cn": "NT$130"
    },
    "price_note": {
     "kr": "發售特價·限時 — 最終金額以結帳頁面為準",
@@ -35785,10 +35785,10 @@ window.STORE = {
     "cn": "2027 人身保險業務員（壽險證照）100 畫面完全攻略 正統教材 | 100 畫面 · 圖表 303 張 · 實戰案例 12 大陷阱 · 實戰模擬 100 題"
    },
    "seoDesc": {
-    "kr": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法·業務員管理規則·洗錢防制法·個資法·金保法 · 壽險·年金·健康·傷害·稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · US$4.99.",
-    "en": "Approx. 420 pages (100 screens) · Taiwan Life Insurance Salesperson · 保險法規 100 questions in 80 minutes + 保險實務 50 questions in 60 minutes · total 140+ with each subject ≥60 · Insurance Act · salesperson rules · AML Act · privacy Act · FSC Act · life, annuity, health, accident insurance · tax · 12 practical traps · 60 must-knows · 100 mock questions with 100 rationales · 303 figures · 70 tables · 99 saved checklists (516 items) · 85 calculation cards · Appendices A–G · US$4.99.",
-    "jp": "約 420 ページ (100 画面) · 台湾・人身保険業務員 · 保険法規 100 題（80 分）＋保険実務 50 題（60 分）· 合計 140 点以上かつ各科目 60 点以上 · 保険法・業務員管理規則・マネーロンダリング防止法・個人情報保護法・金融消費者保護法 · 図表 303 点 · 表 70 点 · 保存チェックリスト 99 個（516 項目）· 計算カード 85 枚 · 比較カード 35 枚 · 付録 A~G · US$4.99.",
-    "cn": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法 · 業務員管理規則 · 洗錢防制法 · 個資法 · 金融消費者保護法 · 壽險 · 年金 · 健康 · 傷害 · 稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · US$4.99."
+    "kr": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法·業務員管理規則·洗錢防制法·個資法·金保法 · 壽險·年金·健康·傷害·稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · NT$130.",
+    "en": "Approx. 420 pages (100 screens) · Taiwan Life Insurance Salesperson · 保險法規 100 questions in 80 minutes + 保險實務 50 questions in 60 minutes · total 140+ with each subject ≥60 · Insurance Act · salesperson rules · AML Act · privacy Act · FSC Act · life, annuity, health, accident insurance · tax · 12 practical traps · 60 must-knows · 100 mock questions with 100 rationales · 303 figures · 70 tables · 99 saved checklists (516 items) · 85 calculation cards · Appendices A–G · NT$130.",
+    "jp": "約 420 ページ (100 画面) · 台湾・人身保険業務員 · 保険法規 100 題（80 分）＋保険実務 50 題（60 分）· 合計 140 点以上かつ各科目 60 点以上 · 保険法・業務員管理規則・マネーロンダリング防止法・個人情報保護法・金融消費者保護法 · 図表 303 点 · 表 70 点 · 保存チェックリスト 99 個（516 項目）· 計算カード 85 枚 · 比較カード 35 枚 · 付録 A~G · NT$130.",
+    "cn": "約 420 頁 (100 畫面) · 台灣 人身保險業務員 · 壽險公會主辦 · 保險法規 100 題（80 分鐘）＋保險實務 50 題（60 分鐘）· 合計 140 分以上且各科 ≥60 分 · 保險法 · 業務員管理規則 · 洗錢防制法 · 個資法 · 金融消費者保護法 · 壽險 · 年金 · 健康 · 傷害 · 稅務 · 實戰案例 12 大陷阱 · 考前高頻 60 選 · 實戰模擬 100 題＋詳細解析 100 · 圖表 303 張 · 表 70 個 · 儲存型檢核表 99 盒（516 項）· 計算卡 85 張 · 附錄 A~G · NT$130."
    },
    "cover": {
     "kr": "assets/covers/tw-life-ins-zh-zh-card-v4.webp?v=20261224w9",
