@@ -1160,12 +1160,14 @@
       kpRxTimer = setTimeout(function () { try { el.hidden = true; } catch (e2) {} }, 2900);
     } catch (e) {}
   }
+  var KP_ARM_TXT = window.KP_ARM_TXT = {"ko":{"btn":"🎫 한 번 더 누르세요 — 열람권 1장으로 열기 ({N}장 → {M}장)","bubble":"무료 열람권 1장을 준비했어요! 한 번 더 누르시면 바로 열려요!"},"en":{"btn":"🎫 Tap once more to open it with 1 pass ({N} → {M})","bubble":"Your 1 free book pass is ready! Tap once more and it opens right away!"},"ja":{"btn":"🎫 もう一度押すと閲覧券1枚で開きます（{N}枚 → {M}枚）","bubble":"無料閲覧券を1枚ご用意しました！もう一度押すとすぐ開きます！"},"zh":{"btn":"🎫 再按一次，用 1 張閱覽券開啟（{N} 張 → {M} 張）","bubble":"免費閱覽券 1 張已準備好！再按一次就能立即開啟！"},"de":{"btn":"🎫 Noch einmal tippen – mit 1 Lesepass öffnen ({N} → {M})","bubble":"1 kostenloser Lesepass ist bereit! Noch einmal tippen, dann öffnet es sich sofort!"},"fr":{"btn":"🎫 Appuyez encore une fois pour ouvrir avec 1 pass ({N} → {M})","bubble":"1 pass de lecture gratuit est prêt ! Appuyez encore une fois et il s’ouvre tout de suite !"},"es":{"btn":"🎫 Pulsa una vez más para abrir con 1 pase ({N} → {M})","bubble":"¡Tu pase de lectura gratis está listo! ¡Pulsa una vez más y se abre al instante!"}};
+  var KP_DONE_TXT = window.KP_DONE_TXT = {"ko":{"toast":"🎉 열람권 1장으로 이 책 전체가 열렸어요! 남은 열람권은 {N}장이에요.","bubble":"무료 열람권 1장을 사용했어요. 이제 책 전체를 읽을 수 있어요!"},"en":{"toast":"🎉 1 pass opened this whole book! You have {N} passes left.","bubble":"You used 1 free pass. The whole book is now open!"},"ja":{"toast":"🎉 閲覧券1枚でこの本の全文が開きました！残りの閲覧券は{N}枚です。","bubble":"無料閲覧券を1枚使いました。最後までお読みいただけます！"},"zh":{"toast":"🎉 用 1 張閱覽券讀完整本書了！還剩 {N} 張閱覽券。","bubble":"已使用 1 張免費閱覽券，現在可以閱讀全書了！"},"de":{"toast":"🎉 Mit 1 Lesepass ist dieses ganze Buch jetzt offen! Ihnen bleiben noch {N} Lesepässe.","bubble":"Sie haben einen kostenlosen Lesepass eingelöst. Das ganze Buch ist jetzt freigeschaltet!"},"fr":{"toast":"🎉 1 pass a ouvert tout ce livre ! Il vous reste {N} pass de lecture.","bubble":"Vous avez utilisé un pass gratuit. Vous pouvez maintenant lire le livre en entier !"},"es":{"toast":"🎉 ¡1 pase abrió este libro completo! Te quedan {N} pases de lectura.","bubble":"Has usado un pase gratuito. ¡Ya puedes leer el libro entero!"}};
   window.KPReact = {
     show: function (kind, d) {
       try {
         d = d || {};
         var T = KP_RX[LANG] || KP_RX.ko;
-        var tpl = T[kind] || T.spend || '';
+        var tpl = T[kind] || '';
         if (!tpl) return '';
         var msg = String(tpl)
           .replace(/\{D\}/g, String(d.D == null ? (d.delta != null ? Math.abs(d.delta) : '') : d.D))
@@ -1182,6 +1184,7 @@
       } catch (e) { return ''; }
     },
     text: function (msg) { kpRxToast(msg); kpRxSound('info'); kpRxVibrate(); },
+    cue: function (kind) { kpRxSound(kind || "book"); kpRxVibrate(); },
     nyang: kpNyangText
   };
 
@@ -1312,7 +1315,7 @@
       var before = total();
       confirmed = true;
       balance = n;
-      publish(before, kind, true);
+      publish(before, kind, false);
       changed();
       return reply;
     } finally { if (mutation === id) mutation = null; }

@@ -2287,7 +2287,7 @@
       var stopped=false, timer;
       function cancel(){clearTimeout(timer);stopped=true;resolve(data);}
       window.addEventListener('pagehide',cancel,{once:true});
-      vaultBubble(ticketFlowCopy[lang][2],function(node){
+      vaultBubble((window.KP_DONE_TXT && window.KP_DONE_TXT[lang].bubble) || ticketFlowCopy[lang][2],function(node){
         if(stopped)return;
         var until=Date.now()+5300;
         function finish(){
@@ -3144,7 +3144,8 @@
     }
     var msg = (data && (data.unlocked_slug || data.title || data.slug)) ? (data.title ? "🎉 " + data.title : x("coupon_success", lang)) : (ui.reader_unlocked || "");
     if (ad && ui.credit_reader_ad_note) msg += " " + ui.credit_reader_ad_note;
-    toast(msg, 6000);
+    if (data && data.redeemed && window.KP_DONE_TXT) vaultBubble(window.KP_DONE_TXT[lang].bubble);
+    else toast(msg, 6000);
     refreshGates();
     refreshInlineGates();
     mountReaderShare(pathInfo());
@@ -3654,12 +3655,18 @@
         else if (window.KPTicketLedger) window.KPTicketLedger.refresh();
         var pi = pathInfo();
         var ui = UI(lang);
+        var doneCopy = window.KP_DONE_TXT && window.KP_DONE_TXT[lang];
+        if (doneCopy) {
+          var leftNow = Number.isInteger(data.credits_after) ? data.credits_after : data.member && data.member.free_credits;
+          if (Number.isInteger(leftNow)) toast(nfmt(doneCopy.toast, leftNow),5200);
+          if (window.KPReact && KPReact.cue) KPReact.cue("book");
+        }
         if (pi.type==='product' && !opts.inline && !opts.reader) {
           bookReceipt(data,slug,lang).then(resolve,reject);
           return;
         }
         var msg = "🎉 " + (data && data.title ? String(data.title).slice(0, 42) + " — " : "") + (ui.reader_unlocked || "");
-        toast(msg, 5200);
+        if (!doneCopy) toast(msg, 5200);
         if (pi.type === "reader" || opts.reader) {
           readerApplied(data);
         } else if (opts.inline) {
