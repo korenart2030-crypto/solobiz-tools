@@ -803,7 +803,7 @@
     opts = opts || {};
     var visit = opts.visit === true && !opts.celebrate && !opts.receipt;
     var life = global.KPLife, sleeping = quietTime() || !!(life && life.state === 'sleep');
-    if ((!visit && sleeping) || (life && life.state === 'yield') || (visit && visitBlocked())) return null;
+    if ((!visit && sleeping && opts.receipt !== "book_unlock") || (life && life.state === 'yield') || (visit && visitBlocked())) return null;
     try {
       var exchange = /^to_(ticket|nyang)$/.test(opts.receipt);
       if (document.hidden || document.querySelector('#kp-irreward,#kp-irguide')) return null;
@@ -1152,6 +1152,11 @@
     lastSound: function () { return lastSound; },
     clear: function () { hardClear('manual'); if (introEl && introEl.dataset.petEvent) finishIntro(); },
     receipt: function (key, amount) {
+      if (key === 'book_unlock' && document.body) {
+        hardClear('book');
+        if (introActive) finishIntro();
+        return !!playIntroFly({force:true,receipt:key,eventText:amount,flyAfterMs:2550});
+      }
       if (!/^to_(ticket|nyang)$/.test(key) || !document.body) return false;
       hardClear('exchange');
       if (introActive) finishIntro();

@@ -938,12 +938,21 @@
   function vaultQueueNotice() {
     try { sessionStorage.setItem(VAULT_PEND, JSON.stringify({ at: Date.now(), lang: currentLang() || 'ko' })); } catch (e) {}
   }
-  function vaultBubble(msg) {
+  function vaultBubble(msg, receipt) {
     var done = false, timer;
     function notify() {
       if (done) return;
       done = true;
       clearTimeout(timer);
+      if (receipt) {
+        var node;
+        try {
+          var pet=window.korenPetBubble;
+          if(pet){if(pet.receipt('book_unlock',msg)) node=document.querySelector('[data-pet-event="book_unlock"]');}
+        } catch (_) {}
+        if(!node)toast(msg,2400);
+        receipt(node);return;
+      }
       try { if (window.korenPetBubble && window.korenPetBubble.say('book_unlock', msg)) return; } catch (_) {}
       try { toast(msg, 4200); } catch (_) {}
     }
@@ -2247,12 +2256,52 @@
     fr: { t: "🎟 Ouvrir tout le livre avec 1 pass", s: "{N} pass(es) gratuit(s) restant(s) · un clic ouvre tout le livre" },
     es: { t: "🎟 Abrir el libro completo con 1 pase", s: "Quedan {N} pases gratis · pulsa para leerlo entero" }
   };
+  var bookSpendPending = false;
+  var ticketFlowCopy = {
+    ko:['무료 열람권 받기','무료 회원가입 미션 · 친구 초대','무료 열람권 1장을 사용했어요. 이제 책 전체를 읽을 수 있어요!'],
+    en:['Get free book passes','Free sign-up offers and friend invites','You used 1 free pass. The whole book is now open!'],
+    ja:['無料閲覧券をもらう','無料会員登録ミッション・友だち紹介','無料閲覧券を1枚使いました。最後までお読みいただけます！'],
+    zh:['領取免費閱覽券','免費註冊任務、邀請好友','已使用 1 張免費閱覽券，現在可以閱讀全書了！'],
+    de:['Kostenlose Lesepässe erhalten','Kostenlos registrieren oder Freunde einladen','Sie haben einen kostenlosen Lesepass eingelöst. Das ganze Buch ist jetzt freigeschaltet!'],
+    fr:['Obtenir des pass de lecture gratuits','Inscription gratuite ou invitation d’amis','Vous avez utilisé un pass gratuit. Vous pouvez maintenant lire le livre en entier !'],
+    es:['Conseguir pases de lectura gratis','Registro gratuito o invitación a amigos','Has usado un pase gratuito. ¡Ya puedes leer el libro entero!']
+  };
+  function earnBookPass(lang) {
+    if (!isLoggedIn()) { openModal('find',{lang:lang,from:'ticket_login_gate'}); return; }
+    if (window.KTlLoop && typeof window.KTlLoop.openModal === 'function') window.KTlLoop.openModal();
+    else toast(x('service_pending',lang));
+  }
+  function bookReceipt(data,slug,lang) {
+    var target=readerPathFor(slug), token=state.token, start=location.href;
+    try {
+      var url=new URL(data.reader_url||target,location.origin);
+      if(url.origin===location.origin && /^\/read\//.test(url.pathname)) target=url.pathname+url.search+url.hash;
+    } catch (_) {}
+    return new Promise(function(resolve){
+      var stopped=false, timer;
+      function cancel(){clearTimeout(timer);stopped=true;resolve(data);}
+      window.addEventListener('pagehide',cancel,{once:true});
+      vaultBubble(ticketFlowCopy[lang][2],function(node){
+        if(stopped)return;
+        var until=Date.now()+5300;
+        function finish(){
+          if(stopped)return;
+          if(node && node.isConnected && Date.now()<until){timer=setTimeout(finish,100);return;}
+          window.removeEventListener('pagehide',cancel);
+          if(token===state.token && token===readToken() && location.href===start) location.assign(target);
+          resolve(data);
+        }
+        timer=setTimeout(finish,2450);
+      });
+    });
+  }
   function patchPdpFreeCta(mode, n, slug, lang) {
     var a = document.querySelector(".pdp-hero__cta--free");
     if (!a) return;
     var tb = document.getElementById("km-ticket-cta");
-    if (mode === "credit" || mode === "open") {
+    if (mode === "credit" || mode === "open" || mode === "earn") {
       var tx = mode === "open" ? OPEN_READER_TXT[lang] : (PDP_TICKET_TXT[lang] || PDP_TICKET_TXT.en);
+      if (mode === "earn") tx={t:ticketFlowCopy[lang][0],s:ticketFlowCopy[lang][1]};
       if (!tb) {
         tb = document.createElement("a");
         tb.id = "km-ticket-cta";
@@ -2289,8 +2338,8 @@
     }
   }
 
-  function coveredKoreanProduct(pi) {
-    if (pi.type !== "product" || pi.lang !== "ko" || !isLoggedIn()) return false;
+  function coveredProduct(pi) {
+    if (pi.type !== "product" || !isLoggedIn()) return false;
     var m = state.member, reader = readerSlugFor(pi.slug);
     return isAdFree() || [m.owned_slugs, m.unlocked_slugs].some(function (list) {
       return Array.isArray(list) && (list.indexOf(pi.slug) >= 0 || list.indexOf(reader) >= 0);
@@ -2306,16 +2355,19 @@
 
     var owned = !!(isLoggedIn() && state.member && (state.member.owned_slugs || []).indexOf(pi.slug) >= 0);
     var done = owned || (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug);
-    var mode = fl.openReader ? "open" : (done || coveredKoreanProduct(pi)) ? "done" : ((n >= 1 && fl.redeemable) ? "credit" : "");
+    var mode = fl.openReader ? "open" : (done || coveredProduct(pi)) ? "done" : (fl.redeemable ? (n >= 1 ? "credit" : "earn") : "");
     patchPdpFreeCta(mode, n, pi.slug, currentLang());
   }
   function doCreditCta(el) {
     var lang = currentLang();
     var pi = pathInfo();
-    if (coveredKoreanProduct(pi)) { location.href = readerPathFor(pi.slug); return; }
+    if (bookSpendPending) return;
+    if (coveredProduct(pi)) { location.href = readerPathFor(pi.slug); return; }
     var slug = el.getAttribute("data-km-slug") || pi.slug || state.readerSlug || "";
     if (!slug) return;
-
+    if (pi.type==="product" && el.id==="km-ticket-cta" && (!isLoggedIn() || memberCreditCount()<1)) {
+      earnBookPass(lang);return;
+    }
     if (!isLoggedIn()) { openModal("signup", { lang: currentLang(), from: "ticket_login_gate" }); return; }
     if (el.getAttribute("data-km-busy") === "1") return;
 
@@ -2877,7 +2929,7 @@
 
     if (!isLoggedIn() && document.querySelector("[data-pdp-hero]")) { box.style.display = "none"; box.innerHTML = ""; return; }
     box.style.display = "";
-    if (coveredKoreanProduct(pi)) {
+    if (coveredProduct(pi)) {
       box.innerHTML = '<div class="km-pd__btns"><a class="km-btn km-btn--green" href="' + esc(readerPathFor(pi.slug)) + '">열람권을 쓰지 않고 바로 읽기</a></div>';
       return;
     }
@@ -3567,10 +3619,16 @@
     if (act === "mp-save-interests") { e.preventDefault(); memberSaveInterests(); return; }
   }
 
-  function claimBook(slug, opts) {
+  function claimBook(slug,opts) {
+    if (pathInfo().type!=='product') return submitBookClaim(slug,opts);
+    if (bookSpendPending) return Promise.resolve(null);
+    bookSpendPending=true;
+    return submitBookClaim(slug,opts).finally(function(){bookSpendPending=false;});
+  }
+  function submitBookClaim(slug, opts) {
     opts = opts || {};
     var product = pathInfo();
-    if (slug === product.slug && coveredKoreanProduct(product)) {
+    if (slug === product.slug && coveredProduct(product)) {
       location.href = readerPathFor(slug);
       return Promise.resolve({ unlocked_slug: slug });
     }
@@ -3590,6 +3648,10 @@
         else if (window.KPTicketLedger) window.KPTicketLedger.refresh();
         var pi = pathInfo();
         var ui = UI(lang);
+        if (pi.type==='product' && !opts.inline && !opts.reader) {
+          bookReceipt(data,slug,lang).then(resolve,reject);
+          return;
+        }
         var msg = "🎉 " + (data && data.title ? String(data.title).slice(0, 42) + " — " : "") + (ui.reader_unlocked || "");
         toast(msg, 5200);
         if (pi.type === "reader" || opts.reader) {
@@ -3602,6 +3664,10 @@
         }
         resolve(data);
       }).catch(function (err) {
+        if (err && err.code === 'NO_CREDITS' && product.type==='product') {
+          if(window.KPTicketLedger)window.KPTicketLedger.refresh();
+          earnBookPass(lang);reject(err);return;
+        }
         if (err && err.code === "ALREADY_UNLOCKED") {
           var url = readerPathFor(slug);
           if (pathInfo().type === "reader") readerApplied({ unlocked_slug: slug, title: bookTitleOf(slug, lang), ad_supported: true });

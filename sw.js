@@ -1,11 +1,11 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v40-20261226mission1';
+const CACHE = 'korenart-pwa-v41-20261226ticket1';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-51987b0ebc0fae67',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
-  '/pet/shared/pet-event-bubble.js?v=20261226s16',
-  '/pet/shared/pet-snacks.js?v=20261226s18',
+  '/pet/shared/pet-event-bubble.js?v=ka20-836ba3e42eabb413',
+  '/pet/shared/pet-snacks.js?v=ka20-ffd315fb01f316e6',
   '/manifest.ko.json',
   '/manifest.en.json',
   '/manifest.ja.json',
@@ -22,9 +22,9 @@ const CORE = [
   '/store/assets/css/member.css?v=ka20-cda68594836191c0',
   '/store/assets/css/sub-modal.css?v=ka20-5c3e41019a109b40',
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
-  '/store/assets/js/master-frame.mf5.js?v=ka20-7fd1598d2b39568c',
+  '/store/assets/js/master-frame.mf5.js?v=ka20-22d3bdf63231e65e',
   '/store/assets/js/ticket-loop.js?v=ka20-7cf1ea4c5165b7d6',
-  '/store/assets/js/sub-modal.ub1.js?v=ka20-4f17b2297b911350',
+  '/store/assets/js/sub-modal.ub1.js?v=ka20-ecf94ec17dcac325',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
@@ -36,7 +36,7 @@ const CORE = [
   '/assets/js/monetize.js?v=ka20-82979a63d7aa74ea',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-a6f5d135ad8ee5c8',
-  '/store/assets/js/member.fn1.js?v=ka20-2633719333fbd73d',
+  '/store/assets/js/member.fn1.js?v=ka20-bb4071e20eac44d7',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -221,7 +221,7 @@ self.addEventListener('fetch', event => {
     }
     try {
       // Old page references reuse these URLs across releases. Revalidate on first miss only.
-      const legacy = ((info.path === '/assets/css/kp-clean-white-skin.css' || info.path === '/store/assets/js/reader-zoom.js') && !request.url.includes('?v=ka20-')) ||
+      const legacy = /(?:pet-event-bubble|pet-snacks|sub-modal[.]ub[12]|consult|member[.]fn1|master-frame[.]mf5|core[.]t5)[.]js$/.test(info.path) || ((info.path === '/assets/css/kp-clean-white-skin.css' || info.path === '/store/assets/js/reader-zoom.js') && !request.url.includes('?v=ka20-')) ||
         /\.js\?v=r26a1$|\/assets\/js\/monetize\.js\?v=r26a2$/.test(request.url);
       const response = await fetch(request, {cache:fast && !legacy?'default':'no-cache'});
       if (response.status >= 500) return fallback(request,info,response);
