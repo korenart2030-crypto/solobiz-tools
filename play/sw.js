@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v44-20261227';
+const CACHE = 'korenart-play-pwa-v45-20261227prices';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -50,7 +50,7 @@ const CORE = [
   './tarot/shared/config.js?v=20261223u1',
   './tarot/shared/partners.js?v=20261224w7',
   './tarot/shared/app.js?v=20261224fa1',
-  './tarot/shared/sub-modal.ub2.js?v=ka20-1db35bc0bf36d22d',
+  './tarot/shared/sub-modal.ub2.js?v=ka20-8b46f74685b34069',
   './privacy.html',
   './account-deletion.html',
   '/play/shared/adfree.js?v=ka20-cdc6227fd77ee3a2',
@@ -70,7 +70,7 @@ const CORE = [
   '/play/shared/share.js?v=ka20-c2a5bf2fa8a0045f',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-56e2f25c0bcbf409',
-  '/play/shared/sub-modal.ub2.js?v=ka20-fe138e03c5bfa818',
+  '/play/shared/sub-modal.ub2.js?v=ka20-53be29834f326e77',
   './shared/kptabs.js',
   '/play/shared/real_textures.css?v=ka20-8bdd53c38ed590ff',
   '/play/shared/real_boards.js?v=ka20-034cdffb3af4fb93',
@@ -235,7 +235,7 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
-  "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
+  "/assets/wave15/js/kp-w156-midcards.js": "ka20-61d91897f824249f",
   "/play/shared/games-2d21acc04bac4f50.js": "ka20-2d21acc04bac4f50",
   "/play/shared/games-3f9054ce5ea56725.js": "ka20-3f9054ce5ea56725",
   "/play/tarot/shared/tarot.css": "20261224fa1",
@@ -245,7 +245,7 @@ const PAGE_REVISIONS = {
   "/play/tarot/shared/config.js": "20261223u1",
   "/play/tarot/shared/partners.js": "20261224w7",
   "/play/tarot/shared/app.js": "20261224fa1",
-  "/play/tarot/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/tarot/shared/sub-modal.ub2.js": "ka20-8b46f74685b34069",
   "/play/shared/adfree.js": "ka20-cdc6227fd77ee3a2",
   "/play/shared/ticket-loop.js": "ka20-fc9dfdd6e16af560",
   "/play/shared/play.css": "ka27-wk2",
@@ -262,7 +262,7 @@ const PAGE_REVISIONS = {
   "/play/shared/share.js": "ka20-c2a5bf2fa8a0045f",
   "/play/shared/daily.js": "ka20-ca4a2b3ba8e7f102",
   "/play/shared/sub-modal.css": "ka20-56e2f25c0bcbf409",
-  "/play/shared/sub-modal.ub2.js": "ka20-fe138e03c5bfa818",
+  "/play/shared/sub-modal.ub2.js": "ka20-53be29834f326e77",
   "/play/shared/real_textures.css": "ka20-8bdd53c38ed590ff",
   "/play/shared/real_boards.js": "ka20-034cdffb3af4fb93",
   "/play/shared/hwatuart.js": "ka20-60da1269ed6795cd",
@@ -290,17 +290,17 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-house-floating.js": "ka20-9d2d47f3f3100e6b",
   "/assets/wave15/js/kp-valid-ad.js": "r26a2",
   "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
-  "/store/assets/js/sub-modal.ub1.js": "ka20-800240e461468063",
-  "/play/benefit/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
-  "/play/brain/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
-  "/play/fortune/shared/sub-modal.ub2.js": "ka20-eea5fa858fb39028",
-  "/play/talk/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
-  "/assets/wave15/js/kp-sub-spotlight.js": "ka20-b368d6dba2867714",
+  "/store/assets/js/sub-modal.ub1.js": "ka20-16609228f9f7504d",
+  "/play/benefit/shared/sub-modal.ub2.js": "ka20-8b46f74685b34069",
+  "/play/brain/shared/sub-modal.ub2.js": "ka20-8b46f74685b34069",
+  "/play/fortune/shared/sub-modal.ub2.js": "ka20-f39d73076c9e1066",
+  "/play/talk/shared/sub-modal.ub2.js": "ka20-8b46f74685b34069",
+  "/assets/wave15/js/kp-sub-spotlight.js": "ka20-b6c455a540055b51",
   "/assets/js/monetize-config.js": "ka20-df347b4f5d3a0032",
   "/assets/js/monetize.js": "ka20-f332b47280eca759",
   "/play/fortune/shared/consult-i18n/ko.js": "ka20-1e601dca3bed2895",
   "/play/fortune/shared/consult-i18n/en.js": "ka20-ed86bbafb99356ac",
-  "/play/fortune/shared/consult-i18n/ja.js": "ka20-205f78a47fc932cd",
+  "/play/fortune/shared/consult-i18n/ja.js": "ka20-56067d56d9ef4e84",
   "/play/fortune/shared/consult-i18n/zh.js": "ka20-96dc49e04c96314e",
   "/play/fortune/shared/consult-i18n/de.js": "ka20-a4835f3201f3a693",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-a25112a69ea04836",

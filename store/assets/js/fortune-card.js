@@ -80,7 +80,7 @@
       '<p class="fc-desc">生年月日（出生時刻は任意）だけで、本格的な四柱推命の命式と西洋の星座・出生図を無料鑑定。今日の運勢・2026年運・2027年運・一生運を、財運・仕事・恋愛・健康など8分野でやさしく。</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="ja">' +
       '<b>もっと深い解釈は <a class="fc-partner-link" href="https://korenart.kr/play/fortune/ja/consult/" rel="noopener">AI 精密 人生相談 ↗</a></b> — 四柱推命・タロットの公式 × 豊富な鑑定データを交差分析 — 人ではなく AI がお答えします ' +
-      '<span class="ct-trust__cmp">電話占い（20分）約 ¥6,000 → ¥360（約94%お得） <small>現地の公開平均価格による参考値です（業者・占い師・時間により異なります）</small></span> ' +
+      '<span class="ct-trust__cmp">電話占い（20分）約 ¥6,000 → ¥361（約94%お得） <small>現地の公開平均価格による参考値です（業者・占い師・時間により異なります）</small></span> ' +
       '· <span class="ct-trust__foot">人ではなく AI がお答えします — 伝統的な公式とデータで漏れなく計算します。</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/ja/" rel="noopener">🔮 無料の鑑定書を先に見る →</a></div>',
