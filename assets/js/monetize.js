@@ -14,6 +14,11 @@
   var lang=(loc?loc[1]:d.documentElement.lang||'ko').slice(0,2).toLowerCase();
   if (!Object.prototype.hasOwnProperty.call(words,lang)) lang='en';
   var t=words[lang], seq=0, requested=new Set(), placed=new Map();
+  // Keep lazy hosts measurable until an actual unit is attached.
+  var emptyRules=elem('style');
+  emptyRules.textContent='html body :is(.mz-adslot.sh-ad,.mz-adslot.cm-ad,.mz-midblock,.kp-adbox[data-kp-fallback="0"],[data-mz-ad][data-mz-state="pending"]):not(:has(ins,iframe,a[href]:not(.kp-affcard),button,img)){height:0!important;min-height:0!important;max-height:0!important;padding:0!important;border:none!important;margin-block:0!important;overflow:hidden!important}';
+  if(location.pathname.indexOf('/read/')===0)emptyRules.textContent=emptyRules.textContent.replace('[data-mz-ad][data-mz-state="pending"]','[data-mz-ad]:not([data-mz-ad="top-slim"])[data-mz-state="pending"]');
+  d.head.appendChild(emptyRules);
   function hidden(){
     try {
       return !!(w.KP_APP_MODE||w.GAMEOK_APP_MODE||w.KP_AD_FREE||
@@ -121,7 +126,11 @@
     ad.dataset.adClient=config.client||'ca-pub-5399070090279363';
     ad.dataset.adSlot=(config.slots||{})['in-article']||'2322607975';
     ad.dataset.adFormat='horizontal';ad.dataset.fullWidthResponsive='false';
+    var expiry=setTimeout(function(){
+      if(box.isConnected && box.dataset.kpMode==='pending' && ad.dataset.adStatus!=='filled')house();
+    },6000);
     provider.request(host,ad,function(){return hidden()||trial();},function(ok){
+      clearTimeout(expiry);if(!host.isConnected)return;
       if(!ok)house(); else box.dataset.kpMode='filled';
     });
     if(w.MutationObserver){

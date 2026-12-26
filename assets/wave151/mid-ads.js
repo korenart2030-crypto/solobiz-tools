@@ -52,7 +52,7 @@
     }
     ads.forEach(function (item, i) {
       var slot = item.slot;
-      slot.hidden = off || current !== i;
+      slot.hidden = off || current !== i || (slot.dataset.mzState==='fallback'&&!slot.querySelector('a[href],button,iframe'));
       if (off) {
         item.ready = false;
         if (slot.__cancelAd) slot.__cancelAd();
@@ -75,6 +75,7 @@
         }
         if (label) label.hidden = !filled;
         slot.dataset.mzState = filled ? 'filled' : 'fallback';
+        if(!filled && !slot.querySelector('a[href],button,iframe'))slot.hidden=true;
       }
       slot.style.setProperty('scroll-margin-bottom','100px');
       slot.style.setProperty('margin-bottom','108px','important');
