@@ -1,11 +1,11 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v35-20261226comic2';
+const CACHE = 'korenart-pwa-v36-20261226snack1';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-51987b0ebc0fae67',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=20261226s16',
-  '/pet/shared/pet-snacks.js?v=20261226s16',
+  '/pet/shared/pet-snacks.js?v=20261226s17',
   '/manifest.ko.json',
   '/manifest.en.json',
   '/manifest.ja.json',
@@ -24,7 +24,7 @@ const CORE = [
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-7fd1598d2b39568c',
   '/store/assets/js/ticket-loop.js?v=ka20-aec0f3ba9ad49f81',
-  '/store/assets/js/sub-modal.ub1.js?v=ka20-09c6a9bf03245fbf',
+  '/store/assets/js/sub-modal.ub1.js?v=ka20-c61a3630e6a95031',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',

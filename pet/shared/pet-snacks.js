@@ -362,7 +362,10 @@
         link.addEventListener('click',e=>{
           if(busy||retryOnly||!signed()||!active||state.pack_units!==units||url!==checkout(state.checkout)||!link.isConnected){
             e.preventDefault();if(!token())login(choice);else refresh();
+            return;
           }
+          // Keep native link navigation and close only after an accepted click.
+          setTimeout(()=>{if(!e.defaultPrevented && dialog.open && link.isConnected)dialog.close();},0);
         });
         cart.append(link);
       } else {

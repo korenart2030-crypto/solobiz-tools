@@ -1090,6 +1090,8 @@
     var t = ev.target;
     if (!t || !t.closest) return;
     if (t.closest('.ksm-overlay, .ksm-dialog, [data-ksm]')) return;
+    // The snack dialog validates its own one-time Groble / Polar checkout.
+    if (t.closest('#kp-snacks .kp-checkout a[data-snack-action="checkout"]')) return;
     var a = t.closest(KSM_SUB_SEL);
     if (!a) return;
     ev.preventDefault();
