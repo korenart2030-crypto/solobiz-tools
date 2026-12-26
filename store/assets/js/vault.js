@@ -30,7 +30,7 @@
 
   var T = {
     ko: {
-      h1: '📚 내 보관함', lead: '내 책·웹툰, 내 게임, 사주·타로 정밀 분석, AI 정밀 인생 상담을 한곳에서 평생 다시 보세요 — 추가 비용 0원.',
+      h1: '📚 내 보관함', lead: "내 책과 웹툰, 게임 기록, 사주·타로 결과와 AI 상담을 한곳에서 확인하세요.",
       tabBooks: '내 책·웹툰', tabGames: '내 게임', tabFortune: '내 사주·타로', tabConsult: '내 AI 상담',
       booksLead: '♡ 보관함에 담은 책·웹툰을 여기서 바로 이어 보고, 구매·소장 정보를 다시 확인할 수 있어요.',
       booksEmptyTitle: '아직 담은 책·웹툰이 없어요', booksEmptyDesc: '책·웹툰 상세나 리더에서 [♡ 보관함에 담기]를 누르면 이곳에 바로 보관됩니다.',
@@ -57,7 +57,7 @@
       loadFail: '목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', loading: '불러오는 중…', count: '{n}건'
     },
     en: {
-      h1: '📚 My Vault', lead: 'Revisit your books & webtoons, games, Saju · Tarot readings and AI Consultations in one place for life — at zero extra cost.',
+      h1: '📚 My Vault', lead: "Find your books, webtoons, game records, readings and AI consultations in one place.",
       tabBooks: 'My Books & Webtoons', tabGames: 'My Games', tabFortune: 'My Saju · Tarot', tabConsult: 'My AI Consultations',
       booksLead: 'Continue your saved books & webtoons right here, and check purchase details again.',
       booksEmptyTitle: 'No saved books or webtoons yet', booksEmptyDesc: 'Tap [♡ Save to Vault] on a book page or in the reader and it will appear here right away.',
@@ -84,7 +84,7 @@
       loadFail: 'Could not load the list. Please try again shortly.', loading: 'Loading…', count: '{n} items'
     },
     ja: {
-      h1: '📚 マイ保管庫', lead: '保存した本・ウェブトゥーン、ゲーム、四柱・タロットの詳細鑑定、AI 精密 人生相談を一か所で、追加費用0円で一生見返せます。',
+      h1: '📚 マイ保管庫', lead: "本やウェブトゥーン、ゲームの記録、四柱推命・タロットの鑑定結果、AI相談の履歴をまとめて確認できます。",
       tabBooks: '本・ウェブトゥーン', tabGames: 'マイゲーム', tabFortune: '四柱・タロット', tabConsult: 'AI 相談',
       booksLead: '保管庫に保存した本・ウェブトゥーンをここから続きを読めます。購入情報ももう一度確認できます。',
       booksEmptyTitle: 'まだ保存した本・ウェブトゥーンはありません', booksEmptyDesc: '本の詳細やリーダーで［♡ 保管庫に保存］を押すと、ここにすぐ保存されます。',
@@ -111,7 +111,7 @@
       loadFail: '一覧を読み込めませんでした。しばらくしてから再度お試しください。', loading: '読み込み中…', count: '{n}件'
     },
     zh: {
-      h1: '📚 我的保管庫', lead: '將收藏的書籍・條漫、遊戲、命理・塔羅詳細解讀與 AI 精密人生諮詢集中在一處，終身免費重看。',
+      h1: '📚 我的保管庫', lead: "在這裡查看書籍、網漫、遊戲紀錄、八字與塔羅解析，以及 AI 諮詢紀錄。",
       tabBooks: '書籍・條漫', tabGames: '我的遊戲', tabFortune: '命理・塔羅', tabConsult: '我的 AI 諮詢',
       booksLead: '從這裡繼續閱讀已收藏的書籍・條漫，也能再次查看購買與收藏資訊。',
       booksEmptyTitle: '尚未收藏書籍・條漫', booksEmptyDesc: '在書籍詳細頁或閱讀器按下［♡ 收藏到保管庫］，就會立即出現在這裡。',
@@ -138,7 +138,7 @@
       loadFail: '無法載入清單，請稍後再試。', loading: '載入中…', count: '{n} 筆'
     },
     de: {
-      h1: '📚 Mein Tresor', lead: 'Ihre Bücher & Webtoons, Spiele, Saju・Tarot-Deutungen und KI-Lebensberatung an einem Ort – lebenslang ohne Zusatzkosten.',
+      h1: '📚 Mein Tresor', lead: "Hier finden Sie Ihre Bücher, Webtoons, Spielstände, Horoskope, Tarotdeutungen und KI-Beratungen.",
       tabBooks: 'Meine Bücher & Webtoons', tabGames: 'Meine Spiele', tabFortune: 'Saju · Tarot', tabConsult: 'Meine KI-Beratungen',
       booksLead: 'Lesen Sie Ihre gespeicherten Bücher & Webtoons hier weiter und sehen Sie sich die Kaufangaben erneut an.',
       booksEmptyTitle: 'Noch keine Bücher oder Webtoons gespeichert', booksEmptyDesc: 'Tippen Sie auf einer Buchseite oder im Reader auf [♡ In den Tresor], dann erscheint es sofort hier.',
@@ -165,7 +165,7 @@
       loadFail: 'Die Liste konnte nicht geladen werden. Bitte gleich noch einmal versuchen.', loading: 'Wird geladen…', count: '{n} Einträge'
     },
     fr: {
-      h1: '📚 Mon coffre', lead: 'Retrouvez au même endroit vos livres & webtoons, jeux, lectures Saju・Tarot et Consultations IA — à vie, sans frais supplémentaires.',
+      h1: '📚 Mon coffre', lead: "Retrouvez vos livres, webtoons, parties, lectures astrologiques, tirages de tarot et consultations IA.",
       tabBooks: 'Mes livres & webtoons', tabGames: 'Mes jeux', tabFortune: 'Saju · Tarot', tabConsult: 'Mes consultations IA',
       booksLead: 'Reprenez ici vos livres & webtoons enregistrés et revoyez les informations d’achat.',
       booksEmptyTitle: 'Aucun livre ou webtoon enregistré', booksEmptyDesc: 'Touchez [♡ Enregistrer dans le coffre] sur une page livre ou dans le lecteur : il apparaîtra aussitôt ici.',
@@ -192,7 +192,7 @@
       loadFail: 'Impossible de charger la liste. Réessayez dans un instant.', loading: 'Chargement…', count: '{n} éléments'
     },
     es: {
-      h1: '📚 Mi baúl', lead: 'Vuelva a ver en un solo lugar sus libros y webtoons, juegos, lecturas Saju・Tarot y Consultas IA — de por vida y sin coste adicional.',
+      h1: '📚 Mi baúl', lead: "Consulta tus libros, webcómics, partidas, lecturas de astrología y tarot y consultas de IA en un solo lugar.",
       tabBooks: 'Mis libros y webtoons', tabGames: 'Mis juegos', tabFortune: 'Saju · Tarot', tabConsult: 'Mis consultas IA',
       booksLead: 'Continúe aquí sus libros y webtoons guardados y revise de nuevo los datos de compra.',
       booksEmptyTitle: 'Aún no hay libros ni webtoons guardados', booksEmptyDesc: 'Pulse [♡ Guardar en el baúl] en la página de un libro o en el lector y aparecerá aquí al instante.',
@@ -480,7 +480,7 @@
         '<p class="vlt-panel__lead">' + esc(D.consultLead) + '</p>' +
         '<div id="vltConsultBody"></div>' +
       '</section>' +
-      '<p class="vlt-foot">KORENART PRESS · korenart2030@gmail.com</p>';
+      '<p class="vlt-foot">KORENART PRESS</p>';
   }
 
   function loginHtml() {
