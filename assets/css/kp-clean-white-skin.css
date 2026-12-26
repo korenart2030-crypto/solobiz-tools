@@ -1234,7 +1234,7 @@ body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !impor
     from { display: block }
     to { display: none }
   }
-  html:not(.kp-reader-ready):has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"][href$="/"]) body:has(> .topbar, > main#main, > header.top, > main > #scroll, > .rtop) > :is(main, .rtop, .rtop ~ .wrap, .kp-vault-slot, .mz-ad, .mz-ad--top, .mz-pickle, .mz-pickle-slot, .mz-pickle-top, .mz-readflag, .mz-share, .mz-gate-inline, #cover, section.page, [data-fortune-card], .kn-play-wrap, .vs-bar, .mz-progress, .topbar, header, .botbar) {
+  html:not(.kp-reader-ready):has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"][href$="/"]) body:has(> .topbar, > main#main, > header.top, > main > #scroll, > .rtop) > :is(main, .rtop, .rtop ~ .wrap, .kp-vault-slot, .mz-ad, .mz-ad--top, .mz-pickle, .mz-pickle-slot, .mz-pickle-top, .mz-readflag, .mz-share, .mz-gate-inline, #cover, section.page, header.top ~ footer, [data-fortune-card], .kn-play-wrap, .vs-bar, .mz-progress, .topbar, header, .botbar) {
     animation: kp-reader-prepare 1.5s steps(1,end) both;
   }
   html:not(.kp-reader-ready):has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"][href$="/"]) body:has(> .topbar, > main#main, > header.top, > main > #scroll, > .rtop)::before {
