@@ -180,16 +180,21 @@
   function token() { try { return w.localStorage.getItem(tk) || ''; } catch (_) { return ''; } }
   function amount(x) { return Number.isSafeInteger(x) && x >= 0; }
   function key(x) { return typeof x === 'string' && x.trim().length > 0; }
-  function paymentPopup() {
-    var width = Math.min(540, screen.availWidth), height = Math.min(780, screen.availHeight);
-    var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
-    var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
-    var child;
-    try {
-      child = window.open('about:blank', '_blank', 'popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
-      if (child) child.opener = null;
-      return child;
-    } catch (_) { if (child) child.close(); return null; }
+  function kpCheckout(container,url,label){
+    var dest=new URL(url,location.href);
+    if(dest.protocol!=='https:'||dest.username||dest.password||dest.port)return false;
+    var frame=document.createElement('iframe');
+    if(!/^(?:buy[.]polar[.]sh|polar[.]sh|(?:[a-z0-9-]+[.])*pocketsflow[.]com)$/i.test(dest.hostname)){
+      var message=document.createElement('p');message.className='ksm-note';message.setAttribute('role','status');
+      message.textContent=dest.hostname.endsWith('groble.im')?'그로블 결제 페이지로 이동합니다':label+' · '+dest.hostname;
+      container.replaceChildren(message);message.scrollIntoView({block:'nearest'});
+      setTimeout(function(){if(message.isConnected&&!message.closest('[hidden],dialog:not([open])'))location.assign(dest.href);},650);
+      return true;
+    }
+    frame.setAttribute('allow','payment');frame.title=label||dest.hostname;
+    frame.style.cssText='display:block;border:0;width:100%;height:min(68dvh,660px);background:white';frame.src=dest.href;
+    frame.className='kp-payment-frame';container.replaceChildren(frame);
+    frame.scrollIntoView({block:'nearest'});return frame;
   }
   function checkout(s) {
     try {
@@ -287,6 +292,7 @@
     const cart=node('section','','kp-checkout');
     dialog.append(header, summary, cart, meter, notice, body, node('p', t[3]));
     dialog.addEventListener('close', () => {
+      dialog.querySelectorAll('.kp-payment-frame').forEach(frame=>frame.remove());syncSnacks();
       clearTimeout(timer);
       if (opener && opener.isConnected && !dialog.open) opener.focus({preventScroll:true});
     });
@@ -313,6 +319,7 @@
     place();
     if (!dialog || !dialog.open) return;
     const cart=dialog.querySelector('.kp-checkout');
+    if(cart.querySelector('.kp-payment-frame')&&signed()&&snackReturn&&token()===snackReturn.owner&&state.remaining<=snackReturn.remaining)return;
     cart.replaceChildren();
     if(token() && !signed() && !access && (busy||!loaded||owner!==token())){body.replaceChildren();dialog.querySelector('.kp-snacks-summary').replaceChildren();meter.hidden=true;notice.hidden=false;notice.textContent='…';return;}
     if(access && !signed()){
@@ -369,7 +376,7 @@
         b.disabled=busy||retryOnly;cart.append(b);
       } else if(url&&!busy&&!retryOnly){
         const link=node('a',ui[3]+' · '+price.querySelector('[data-pack=\"'+units+'\"] .kps-amount')?.textContent+' · '+ui[0]);
-        link.dataset.snackAction='checkout';link.href=url;link.target='_blank';
+        link.dataset.snackAction='checkout';link.href=url;
         link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';
         link.addEventListener('click',e=>{
           if(busy||retryOnly||!signed()||!active||state.pack_units!==units||url!==checkout(state.checkout)||!link.isConnected){
@@ -378,9 +385,9 @@
           }
           if(e.defaultPrevented)return;
           snackReturn = {owner:token(),remaining:state.remaining,until:Date.now()+1800000};
-          const child = paymentPopup();
-          if(child){e.preventDefault();child.location.replace(url);}
-          if(dialog.open)dialog.close();
+          e.preventDefault();
+          const frame=kpCheckout(cart,url,ui[3]);
+          if(frame && frame!==true)frame.addEventListener('load',syncSnacks);
         });
         cart.append(link);
       } else {

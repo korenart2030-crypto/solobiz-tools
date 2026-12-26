@@ -394,6 +394,10 @@
 
   function closeModal() {
     if (!S.modalEl) return;
+    if(S.modalEl.dataset.checkout){
+      delete S.modalEl.dataset.checkout;
+      S.modalEl.querySelector('[data-ksm="body"]').replaceChildren();syncPayment();
+    }
     S.modalEl.hidden = true;
     S.modalEl.classList.remove('ksm-open');
     if (S.modalEl.parentNode) S.modalEl.parentNode.removeChild(S.modalEl);
@@ -410,6 +414,7 @@
   }
 
   function render() {
+    if(S.modalEl && S.modalEl.dataset.checkout && isLoggedIn())return;
     if (!S.modalEl) return;
     var title = $('.ksm-dialog__title', S.modalEl);
     var body = $('[data-ksm="body"]', S.modalEl);
@@ -428,16 +433,21 @@
     else if (S.view === 'gift') renderGift(title, body, foot);
   }
 
-  function paymentPopup() {
-    var width = Math.min(540, screen.availWidth), height = Math.min(780, screen.availHeight);
-    var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
-    var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
-    var child;
-    try {
-      child = window.open('about:blank', '_blank', 'popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
-      if (child) child.opener = null;
-      return child;
-    } catch (_) { if (child) child.close(); return null; }
+  function kpCheckout(container,url,label){
+    var dest=new URL(url,location.href);
+    if(dest.protocol!=='https:'||dest.username||dest.password||dest.port)return false;
+    var frame=document.createElement('iframe');
+    if(!/^(?:buy[.]polar[.]sh|polar[.]sh|(?:[a-z0-9-]+[.])*pocketsflow[.]com)$/i.test(dest.hostname)){
+      var message=document.createElement('p');message.className='ksm-note';message.setAttribute('role','status');
+      message.textContent=dest.hostname.endsWith('groble.im')?'그로블 결제 페이지로 이동합니다':label+' · '+dest.hostname;
+      container.replaceChildren(message);message.scrollIntoView({block:'nearest'});
+      setTimeout(function(){if(message.isConnected&&!message.closest('[hidden],dialog:not([open])'))location.assign(dest.href);},650);
+      return true;
+    }
+    frame.setAttribute('allow','payment');frame.title=label||dest.hostname;
+    frame.style.cssText='display:block;border:0;width:100%;height:min(68dvh,660px);background:white';frame.src=dest.href;
+    frame.className='kp-payment-frame';container.replaceChildren(frame);
+    frame.scrollIntoView({block:'nearest'});return frame;
   }
   var payWatch = null;
   function watchPayment(slug) {
@@ -469,10 +479,15 @@
   document.addEventListener('visibilitychange',syncPayment);
   function payExternal(url,slug) {
     if (!/^https:\/\//i.test(url)) return false;
-    var win = paymentPopup();
-    if (!win) return false;
+    if (!S.modalEl || !S.modalEl.isConnected)openModal();
+    var body=S.modalEl.querySelector('[data-ksm="body"]');
+    if (!body)return false;
+    var frame=kpCheckout(body,url,slug?S.t.buy_single_cta:S.t.monthly_cta);
+    if(!frame)return false;
+    S.modalEl.dataset.checkout='1';
+    clear(S.modalEl.querySelector('[data-ksm="foot"]'));
     watchPayment(slug);
-    win.location.replace(url);
+    if(frame!==true)frame.addEventListener('load',syncPayment);
     return true;
   }
   function blockedBuy(url,slug) {
@@ -484,11 +499,19 @@
     link.focus();
   }
   function linkBtn(href, label, primary) {
-    var a = el('a', { class: 'ksm-btn ' + (primary ? 'ksm-btn--primary' : 'ksm-btn--ghost'), href: href, target: '_blank', rel: 'noopener', 'data-ksm-link': primary ? 'primary' : 'secondary' });
+    var a = el('a', { class: 'ksm-btn ' + (primary ? 'ksm-btn--primary' : 'ksm-btn--ghost'), href: href, rel: 'noopener', 'data-ksm-link': primary ? 'primary' : 'secondary' });
     a.textContent = label;
     if (/^https:\/\//i.test(href) && new URL(href).origin !== location.origin) {
       a.addEventListener('click',function(e){
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if ((href===monthlyUrl()||href===annualUrl())&&!isLoggedIn()) {
+          e.preventDefault();S.pendingBuy={subscription:true,annual:href===annualUrl(),at:Date.now(),lang:S.lang};
+          closeModal();
+          var km=window.KorenartMember;
+          if(km&&km.openSignup)km.openSignup({from:'buy-sub',lang:S.lang});
+          else location.assign(S.cfg.memberUrl+'?lang='+encodeURIComponent(S.lang)+'&open=signup');
+          return;
+        }
         if (payExternal(a.href,a.dataset.singleSlug || '')) e.preventDefault();
         else watchPayment(a.dataset.singleSlug || '');
       });
@@ -710,6 +733,7 @@
     if (Date.now() - (pend.at || 0) > 15 * 60 * 1000) { S.pendingBuy = null; return; }
     if (!S.token || !S.member) return;
     S.pendingBuy = null;
+    if(pend.subscription){if(!isSubscribed(S.member))payExternal(pend.annual?annualUrl():monthlyUrl(),'');return;}
     if (isOwnedSlug(pend.slug)) { try { applyOwnedPdpCta(); } catch (e) {} return; }
     var url = pend.product ? singleCheckoutUrl(pend.product, pend.lang, pend.slug) : pend.url;
     if (url && !payExternal(url,pend.slug)) openBuy({slug:pend.slug,lang:pend.lang,url:url});

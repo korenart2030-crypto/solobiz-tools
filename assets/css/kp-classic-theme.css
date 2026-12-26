@@ -2565,3 +2565,5 @@ html body #my-shortcuts .kcx-shortcuts .ms__row .ms__thumb img{width:100%;height
 #mpf .kptab:not(.kptab--on):not([aria-current="page"]) { color: #334155 !important; background: #fff !important; border-color: #cbd5e1 !important; }
 #mpf .kptab:not(.kptab--on):not([aria-current="page"]):hover { background: #f1f5f9 !important; }
 #mpf .mpf-brand, #mpf .mpf-ubtn:not(.mpf-ubtn--signup):not(.mpf-ubtn--ticket) { color: #10368b !important; }
+
+html body .mz-aff a.mz-aff__cta,html body .mz-aff .mz-aff__cta{width:auto!important;max-width:100%!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;flex-basis:auto!important}
