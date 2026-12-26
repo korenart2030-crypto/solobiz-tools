@@ -39,6 +39,7 @@
     }
   },
   "products": {
+    "small-team-hr-kit": {"ko": {"provider":"groble","product_id":"AuS36y","url":"https://www.groble.im/products/AuS36y","currency":"krw","price":4900}},
     "adsp-kr": {
       "ko": {
         "provider": "groble",
@@ -1073,6 +1074,7 @@
       }
     },
     "food-world": {
+      "ko":{"provider":"groble","product_id":"pcGX39","url":"https://www.groble.im/products/pcGX39","currency":"krw","price":4900},
       "zh": {
         "provider": "polar",
         "product_id": "f0d534d4-5bca-41ec-bb8d-010146990408",
