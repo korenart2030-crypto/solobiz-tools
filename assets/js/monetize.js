@@ -1201,13 +1201,13 @@
 
 
   var REF_ABUSE_NOTE = {
-    ko: "정상 참여 건에 한해 지급돼요. 이 스토어의 초대 링크로 친구가 가입하면 지급돼요.",
-    en: "Rewards are granted for genuine referrals only. Only this store’s own invitation link counts.",
-    ja: "正常な招待のみが対象です。このストア専用の招待リンクのみ有効です。",
-    zh: "僅限正常邀請可獲得獎勵。僅限本商店專用的邀請連結。",
-    de: "Nur echte, gültige Empfehlungen werden vergütet. Nur der store-eigene Einladungslink zählt.",
-    fr: "Seules les invitations authentiques sont récompensées. Seul le lien d’invitation de cette boutique compte.",
-    es: "Solo se premian las invitaciones genuinas. Solo cuenta el enlace de invitación de esta tienda."
+    "ko": "친구가 내 링크로 무료 가입을 마치면 열람권 3장이 바로 들어와요.",
+    "en": "When a friend finishes free sign-up through your link, 3 book passes arrive right away.",
+    "ja": "友だちがあなたのリンクから無料登録を完了すると、閲覧券3枚がすぐに入ります。",
+    "zh": "朋友透過你的連結完成免費註冊後，3 張閱覽券會立刻入帳。",
+    "de": "Sobald ein Freund sich über Ihren Link kostenlos anmeldet, erhalten Sie sofort 3 Lesepässe.",
+    "fr": "Dès qu’un ami termine son inscription gratuite via votre lien, vous recevez aussitôt 3 pass de lecture.",
+    "es": "En cuanto un amigo completa su registro gratis con tu enlace, recibes al instante 3 pases de lectura."
   };
   var PICKLE_INVITE_TXT = {
     ko: {
@@ -2647,13 +2647,55 @@
     es: '🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})'
   };
   var KP_GATE_HUB_TXT = {
-    ko: { head: '열람권 0장 — 이렇게 무료로 모아 보세요', nyang: '🪙 2,000만 냥 → 열람권 1장', pet: '🐾 반려친구 돌보기 (5회 완충 +1장)', shop: '🛒 쇼핑 혜택', install: '📲 바탕화면에 추가하기 (+3장)' },
-    en: { head: 'No passes left — collect more for free', nyang: '🪙 20M Coins → 1 pass', pet: '🐾 Care for your companion (5 fills → +1 pass)', shop: '🛒 Shopping perks', install: '📲 Add to home screen (+3 passes)' },
-    ja: { head: '閲覧券0枚 — 無料で集める方法', nyang: '🪙 2,000万両 → 閲覧券1枚', pet: '🐾 コンパニオンを育てる（5回で +1枚）', shop: '🛒 ショッピング特典', install: '📲 ホーム画面に追加（+3枚）' },
-    zh: { head: '沒有閱覽券了 — 這樣免費收集', nyang: '🪙 2,000萬金幣 → 閱覽券1張', pet: '🐾 照顧夥伴（5 次 +1 張）', shop: '🛒 購物優惠', install: '📲 加到主畫面（+3 張）' },
-    de: { head: 'Keine Pässe mehr – so sammelst du gratis', nyang: '🪙 20 Mio. Münzen → 1 Pass', pet: '🐾 Begleiter pflegen (5× → +1 Pass)', shop: '🛒 Shopping-Vorteile', install: '📲 Zum Startbildschirm (+3 Pässe)' },
-    fr: { head: 'Plus de passes — voici comment en gagner gratuitement', nyang: '🪙 20 M pièces → 1 passe', pet: '🐾 Prendre soin du compagnon (5× → +1 passe)', shop: '🛒 Avantages boutique', install: '📲 Ajouter à l’écran d’accueil (+3 passes)' },
-    es: { head: 'Sin pases — así consigues más gratis', nyang: '🪙 20 M monedas → 1 pase', pet: '🐾 Cuidar a tu compañero (5× → +1 pase)', shop: '🛒 Ventajas de tienda', install: '📲 Añadir a pantalla de inicio (+3 pases)' }
+    "ko": {
+      "head": "열람권 0장 — 이렇게 무료로 모아 보세요",
+      "nyang": "🪙 2,000만 냥 → 열람권 1장",
+      "pet": "🐾 반려친구 5번 돌보면 +1장",
+      "shop": "🛒 쇼핑 혜택",
+      "install": "📲 바탕화면에 추가하기 (+3장)"
+    },
+    "en": {
+      "head": "No passes left — collect more for free",
+      "nyang": "🪙 20M Coins → 1 pass",
+      "pet": "🐾 Care for your pet 5 times → +1 pass",
+      "shop": "🛒 Shopping perks",
+      "install": "📲 Add to home screen (+3 passes)"
+    },
+    "ja": {
+      "head": "閲覧券0枚 — 無料で集める方法",
+      "nyang": "🪙 2,000万両 → 閲覧券1枚",
+      "pet": "🐾 ペットのお世話5回で+1枚",
+      "shop": "🛒 ショッピング特典",
+      "install": "📲 ホーム画面に追加（+3枚）"
+    },
+    "zh": {
+      "head": "沒有閱覽券了 — 這樣免費收集",
+      "nyang": "🪙 2,000萬金幣 → 閱覽券1張",
+      "pet": "🐾 照顧寵物 5 次 → +1 張",
+      "shop": "🛒 購物優惠",
+      "install": "📲 加到主畫面（+3 張）"
+    },
+    "de": {
+      "head": "Keine Pässe mehr – so sammeln Sie gratis",
+      "nyang": "🪙 20 Mio. Münzen → 1 Pass",
+      "pet": "🐾 5× um Ihren Begleiter kümmern → +1 Pass",
+      "shop": "🛒 Shopping-Vorteile",
+      "install": "📲 Zum Startbildschirm (+3 Pässe)"
+    },
+    "fr": {
+      "head": "Plus de passes — voici comment en gagner gratuitement",
+      "nyang": "🪙 20 M pièces → 1 passe",
+      "pet": "🐾 5 soins à votre compagnon → +1 pass",
+      "shop": "🛒 Avantages boutique",
+      "install": "📲 Ajouter à l’écran d’accueil (+3 passes)"
+    },
+    "es": {
+      "head": "Sin pases — así consigues más gratis",
+      "nyang": "🪙 20 M monedas → 1 pase",
+      "pet": "🐾 Cuida a tu compañero 5 veces → +1 pase",
+      "shop": "🛒 Ventajas de tienda",
+      "install": "📲 Añadir a pantalla de inicio (+3 pases)"
+    }
   };
   var KP_GATE_SUBLINE_TXT = {
     ko: '매번 모으기 번거로우시다면? 월 ₩2,900 구독으로 광고 없이 바로 보기',
@@ -2913,10 +2955,9 @@
     var lang = shareLang();
     var bt = GATE_BLOCK_TXT[uiLang7()] || GATE_BLOCK_TXT.ko;
     kpZeroHeader(g,lang);
-    var pct = (GATE.total > 0) ? Math.round((GATE.limit / GATE.total) * 100) : 30;
-    g.querySelector(".mz-gate__badge").textContent = String(t.badge).replace("{p}", String(pct || 30));
+    g.querySelector(".mz-gate__badge").style.display="none";
     g.querySelector(".mz-gate__title").textContent = t.title;
-    g.querySelector(".mz-gate__sub").textContent = t.sub;
+    g.querySelector(".mz-gate__sub").textContent = /^(de|fr|es)$/.test(lang) ? t.pass : t.sub;
     var put = function (sel, val) { var el = g.querySelector(sel); if (el) el.textContent = val || ""; };
     var show = function (el, on) { if (el) el.style.display = on ? "" : "none"; };
 
@@ -2995,7 +3036,8 @@
       buy.style.display = "";
       buy.textContent = t.buy + (info.price ? " — " + info.price : "");
       buy.href = info.store;
-      noteEl.textContent = t.note;
+      if (/^(de|fr|es)$/.test(lang)) buy.textContent=t.store;
+      noteEl.textContent = /^(de|fr|es)$/.test(lang) ? payTxt.pending : t.note;
     } else {
       buy.style.display = "none";
       buy.removeAttribute("href");

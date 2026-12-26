@@ -1110,13 +1110,13 @@
   };
 
   var REF_ABUSE_NOTE = {
-    ko: "정상 참여 건에 한해 지급돼요. 이 스토어의 초대 링크로 친구가 가입하면 지급돼요.",
-    en: "Rewards are granted for genuine referrals only. Only this store’s own invitation link counts.",
-    ja: "正常な招待のみが対象です。このストア専用の招待リンクのみ有効です。",
-    zh: "僅限正常邀請可獲得獎勵。僅限本商店專用的邀請連結。",
-    de: "Nur echte, gültige Empfehlungen werden vergütet. Nur der store-eigene Einladungslink zählt.",
-    fr: "Seules les invitations authentiques sont récompensées. Seul le lien d’invitation de cette boutique compte.",
-    es: "Solo se premian las invitaciones genuinas. Solo cuenta el enlace de invitación de esta tienda."
+    "ko": "친구가 내 링크로 무료 가입을 마치면 열람권 3장이 바로 들어와요.",
+    "en": "When a friend finishes free sign-up through your link, 3 book passes arrive right away.",
+    "ja": "友だちがあなたのリンクから無料登録を完了すると、閲覧券3枚がすぐに入ります。",
+    "zh": "朋友透過你的連結完成免費註冊後，3 張閱覽券會立刻入帳。",
+    "de": "Sobald ein Freund sich über Ihren Link kostenlos anmeldet, erhalten Sie sofort 3 Lesepässe.",
+    "fr": "Dès qu’un ami termine son inscription gratuite via votre lien, vous recevez aussitôt 3 pass de lecture.",
+    "es": "En cuanto un amigo completa su registro gratis con tu enlace, recibes al instante 3 pases de lectura."
   };
   var REF_ABUSE_REASONS = { self_referral: 1, same_ip: 1, same_device: 1, duplicate_ip: 1, duplicate_device: 1 };
   function refAbuseNote(lang) {
