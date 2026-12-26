@@ -3950,7 +3950,7 @@
     }
   }
 
-  var KMF_CSS = '.mz-gate__creditcta.is-armed,.mz-gate-inline__credit.is-armed,.km-ticket-cta.is-armed{background:linear-gradient(180deg,#0E7A5F 0%,#0B5C48 100%)!important;color:#FFFDF7!important;animation:kpArmPulse .9s ease-in-out 2;}@keyframes kpArmPulse{50%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(14,122,95,.28)}}' +
+  var KMF_CSS = '@media(max-width:480px){#mz-gate #mz-gate-credit-cta.mz-gate__creditcta{margin-top:44px!important;padding-right:48px!important;width:calc(100% - 76px)!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}#mz-gate .mz-gate__x{width:44px!important;height:44px!important;background:#123788!important;color:white!important}}' + '.mz-gate__creditcta.is-armed,.mz-gate-inline__credit.is-armed,.km-ticket-cta.is-armed{background:linear-gradient(180deg,#0E7A5F 0%,#0B5C48 100%)!important;color:#FFFDF7!important;animation:kpArmPulse .9s ease-in-out 2;}@keyframes kpArmPulse{50%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(14,122,95,.28)}}' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-invite-head,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-member,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-friend-aux{display:none!important}' +
