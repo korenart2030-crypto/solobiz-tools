@@ -1,13 +1,13 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v40-20261226mission1';
+const CACHE = 'gameok-pwa-v41-20261226ticket1';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
 
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
-  '/pet/shared/pet-event-bubble.js?v=20261226s16',
-  '/pet/shared/pet-snacks.js?v=20261226s18',
+  '/pet/shared/pet-event-bubble.js?v=ka20-836ba3e42eabb413',
+  '/pet/shared/pet-snacks.js?v=ka20-ffd315fb01f316e6',
   './',
   './index.html',
   './ko/index.html',
@@ -59,12 +59,12 @@ const CORE = [
   '/play/shared/ticket-loop.js?v=ka20-7cf1ea4c5165b7d6',
   '/play/shared/play.css?v=ka27-wk2',
   '/play/shared/master-frame.css?v=ka20-7d192969940b936f',
-  '/play/shared/master-frame.mf5.js?v=ka20-45f8af1b76981b92',
+  '/play/shared/master-frame.mf5.js?v=ka20-5c551d05048337c7',
   './__app-start-sync.html',
   '/play/shared/lang.js?v=ka20-1bb819d785f0ebf0',
   '/play/shared/appmode.js?v=ka20-eedb37cc96001bae',
   '/play/shared/exit-guard.js?v=ka20-fe3ec1ce5d99c34a',
-  '/play/shared/core.t5.js?v=ka20-124a0c8a2e0ebcf9',
+  '/play/shared/core.t5.js?v=ka20-ef16328d2f1719bb',
   '/play/shared/art.js?v=ka20-dd11432836409681',
   '/play/shared/art_real.js?v=ka20-6cb21911c7b56182',
   '/play/shared/sfx.js?v=ka20-051593d004c76fa8',
@@ -72,7 +72,7 @@ const CORE = [
   '/play/shared/share.js?v=ka20-52d9dc81487a616d',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-56e2f25c0bcbf409',
-  '/play/shared/sub-modal.ub2.js?v=ka20-ae6ed4ab403b7615',
+  '/play/shared/sub-modal.ub2.js?v=ka20-771652a642be0bbe',
   './shared/kptabs.js',
   '/play/shared/real_textures.css?v=ka20-8bdd53c38ed590ff',
   '/play/shared/real_boards.js?v=ka20-034cdffb3af4fb93',
@@ -324,7 +324,8 @@ self.addEventListener('fetch', event => {
       } catch (_) {}
     }
     try {
-      const response = await fetch(request, {cache:fast?'default':'no-cache'});
+      const legacy = /(?:pet-event-bubble|pet-snacks|sub-modal[.]ub[12]|consult|member[.]fn1|master-frame[.]mf5|core[.]t5)[.]js$/.test(info.path) || false;
+      const response = await fetch(request, {cache:fast && !legacy?'default':'no-cache'});
       if (response.status >= 500) return fallback(request,info,response);
       write = remember(request,response,info);
       return response;

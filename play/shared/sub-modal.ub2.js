@@ -421,7 +421,7 @@
     var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
     var child;
     try {
-      child = window.open('about:blank', '_blank', 'popup=yes,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
+      child = window.open('about:blank', '_blank', 'popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
       if (child) child.opener = null;
       return child;
     } catch (_) { if (child) child.close(); return null; }

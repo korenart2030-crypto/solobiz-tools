@@ -333,12 +333,22 @@
       if (a.getAttribute && a.getAttribute('data-kp-ext-opened') === '1') return;
       try { a.setAttribute('data-kp-ext-opened', '1'); } catch (e1) {}
       kpExtOpening = 1;
-      try { window.open(ext, '_blank', 'noopener,noreferrer'); } catch (e0) {}
+      try { window.open(ext, '_blank', location.pathname.indexOf('/shop/') === 0 ? 'noopener,noreferrer' : 'noopener,noreferrer,popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width=560,height=760'); } catch (e0) {}
       setTimeout(function () { kpExtOpening = 0; }, 150);
       setTimeout(function () { try { a.removeAttribute('data-kp-ext-opened'); } catch (e2) {} }, 800);
     } catch (e) {}
   }
   try { document.addEventListener('click', onGlobalDocClick, true); } catch (e) {}
+  // Handle only unclaimed, user-activated external links after the payment and mission handlers.
+  window.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || location.pathname.indexOf('/shop/')===0) return;
+    var a=ev.target.closest && ev.target.closest('a[target="_blank"][href]');
+    if(!a || a.hasAttribute('download') || a.closest('[data-shop], .adsbygoogle, [data-mz-ad]') || a.relList.contains('sponsored')) return;
+    var url=isExternalHttpHref(a);
+    if(!url)return;
+    ev.preventDefault();
+    window.open(url,'_blank','noopener,noreferrer,popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width=560,height=760');
+  });
   try {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hardenBlankLinks(); });
     else hardenBlankLinks();

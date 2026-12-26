@@ -1190,7 +1190,7 @@
           if (!(e && e.defaultPrevented)) {
             try {
               if (e && e.preventDefault) e.preventDefault();
-              window.open(curOffer.url, '_blank', 'noopener,noreferrer');
+              window.open(curOffer.url, '_blank', 'noopener,noreferrer,popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width=560,height=760');
             } catch (e1) {}
           }
         }
