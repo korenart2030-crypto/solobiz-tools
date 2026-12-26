@@ -1282,3 +1282,14 @@ body.dark .km-hero-form .kmhf__msg[data-km-tone="err"]{background:#16202B !impor
     html:has(> head > link[rel="canonical"][href^="https://korenart.kr/read/"]) body:not(:has(> .kp-vault-slot, > .vs-bar)) > header.top ~ main:has(> #scroll)::before { height: 60px }
   }
 }
+
+/* Keep the legacy preview out of first paint while the webtoon reader
+   replaces it. Restore it if it survives initialization. */
+@media screen and (scripting: enabled) {
+  html.mz-kind-webtoon:not(.kp-reader-ready) body > header.top > #pv.pv { display: none }
+}
+/* First-panel mobile readers order the vault below the story. */
+@media screen and (max-width:640px) {
+  html:has(> head > style#p2-13-webtoon-first-panel) body > header.top ~ main:has(> #scroll)::before { content: none !important }
+  html:has(> head > style#p2-13-webtoon-first-panel) body > .kp-vault-slot { order: 4 }
+}
