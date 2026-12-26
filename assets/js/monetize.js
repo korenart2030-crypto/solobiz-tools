@@ -292,7 +292,6 @@
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
       c.slug = m[1]; c.page = "read"; c.free = isFreeSlug(m[1]);
       /* W153 W152-05: de/fr/es 리더 안전 부착 — 게이트/잠금 없이 제휴·광고만 (속성 1개로 제어) */
-      if (document.documentElement.getAttribute("data-mz-read-free") === "1") c.free = true;
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
       c.lang = pageLang();
@@ -2312,6 +2311,9 @@
     if (l.indexOf("en") === 0) return "en";
     if (l.indexOf("ja") === 0) return "ja";
     if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("de") === 0) return "de";
+    if (l.indexOf("fr") === 0) return "fr";
+    if (l.indexOf("es") === 0) return "es";
     return "ko";
   }
 
@@ -2366,7 +2368,7 @@
     }
     if (CHECKOUT && CHECKOUT.links && CHECKOUT.links[info.slug]) {
       var lk = CHECKOUT.links[info.slug];
-      info.url = lk[info.lang] || lk.ko || null;
+      info.url = lk[info.lang] || null;
     }
     if (!info.store) {
       var base = (CHECKOUT && CHECKOUT.mains) ? CHECKOUT.mains : {};
@@ -2788,6 +2790,7 @@
 
   /* 국가별 국내 결제 전용 — 잠금 창 구매 버튼은 해당 언어의 국내 결제처만 허용 */
   function domesticBuyOk(lang, url) {
+    if (/^(de|fr|es)$/.test(lang)) return false;
     url = String(url || "");
     if (!url) return false;
     if (lang === "ko") return /litt\.ly|upaper\.kr|marpple|kmong|yunu/i.test(url);
@@ -2935,8 +2938,7 @@
     if (passEl) {
       passEl.className = "mz-gate__pass";
       passEl.style.display = "";
-      if (lang === "ko" || lang === "en" || lang === "ja" || lang === "zh") { passEl.href = adFreeUrl(lang); passEl.target = "_blank"; passEl.textContent = t.pass; }
-      else { passEl.removeAttribute("href"); passEl.removeAttribute("target"); passEl.textContent = t.pass; passEl.className = "mz-gate__pass mz-gate__pass--soon"; }
+      passEl.href=adFreeUrl(lang); passEl.textContent=t.pass;
     }
     if (soonEl) { soonEl.textContent = t.passSoon || ""; show(soonEl, !!soonEl.textContent); }
     var store = g.querySelector(".mz-gate__store");
@@ -3338,8 +3340,7 @@
     invBtn.addEventListener("click", function () { openGate(); });
     var pa = box.querySelector("a.mz-gate__pass");
     var sn = box.querySelector(".mz-gate__soon");
-    if (ilang === "ko" || ilang === "en" || ilang === "ja" || ilang === "zh") { pa.href = adFreeUrl(ilang); pa.textContent = t.pass; }
-    else { pa.style.display = "none"; pa.removeAttribute("href"); pa.textContent = t.pass; sn.textContent = t.pass; }
+    pa.href=adFreeUrl(ilang); pa.textContent=t.pass;
     if (!sn.textContent) sn.style.display = "none";
     var a = box.querySelector("a.mz-gate__buy");
     var msg = box.querySelector(".mz-gate-inline__msg");
