@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v39-20261226shelf1';
+const CACHE = 'korenart-pwa-v40-20261226mission1';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-51987b0ebc0fae67',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -23,7 +23,7 @@ const CORE = [
   '/store/assets/css/sub-modal.css?v=ka20-5c3e41019a109b40',
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-7fd1598d2b39568c',
-  '/store/assets/js/ticket-loop.js?v=ka20-aec0f3ba9ad49f81',
+  '/store/assets/js/ticket-loop.js?v=ka20-7cf1ea4c5165b7d6',
   '/store/assets/js/sub-modal.ub1.js?v=ka20-4f17b2297b911350',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
@@ -31,12 +31,12 @@ const CORE = [
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
   '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
-  '/store/assets/js/email-gate.js?v=ka20-0cf47c0218f8177e',
-  '/assets/js/monetize-config.js?v=ka20-74092d63310a003c',
-  '/assets/js/monetize.js?v=ka20-772d09bed7d9ed38',
+  '/store/assets/js/email-gate.js?v=ka20-af820a70b82bec96',
+  '/assets/js/monetize-config.js?v=ka20-5d4e9f7b29aa36bd',
+  '/assets/js/monetize.js?v=ka20-82979a63d7aa74ea',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
-  '/store/assets/js/member-data.js?v=ka20-932cab891a905bd7',
-  '/store/assets/js/member.fn1.js?v=ka20-5806985efadb91cf',
+  '/store/assets/js/member-data.js?v=ka20-a6f5d135ad8ee5c8',
+  '/store/assets/js/member.fn1.js?v=ka20-2633719333fbd73d',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -44,7 +44,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-b6163593663d6b88',
-  '/pet/shared/pet-house-floating.js?v=ka20-71744e8a70f3bd6a',
+  '/pet/shared/pet-house-floating.js?v=ka20-9d2d47f3f3100e6b',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
