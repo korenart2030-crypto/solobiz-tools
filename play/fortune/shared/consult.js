@@ -244,7 +244,7 @@
     fetchPending();
     petSayAutoHint();
   }
-  function closeModal() { stopPayment(); var m = $('#cCheckoutModal'); if (m) m.hidden = true; }
+  function closeModal() { stopPayment();var host=$('#cCheckoutModal .kp-checkout-host');if(host)host.remove();checkoutWindow=null; var m = $('#cCheckoutModal'); if (m) m.hidden = true; }
 
   function petSayAutoHint() {
     try {
@@ -300,7 +300,7 @@
       if (res.status === 404 || res.status === 409 || res.status === 403) fetchPending();
     }).catch(function () { state.autoBusy = false; if (btn) btn.disabled = false; showAutoErr(D.errGeneric); });
   }
-  // Reserve the new tab in the click handler, before the checkout API request.
+
   var checkoutWindow = null, pendingOwner = '', pendingUntil = 0, returnTimer = 0;
   function checkReturn() {
     clearTimeout(returnTimer);
@@ -318,35 +318,33 @@
   g.addEventListener('focus', checkReturn);
   doc.addEventListener('visibilitychange', checkReturn);
   g.addEventListener('pageshow', checkReturn);
-  function paymentPopup() {
-    var width = Math.min(540, screen.availWidth), height = Math.min(780, screen.availHeight);
-    var left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
-    var top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
-    var child;
-    try {
-      child = window.open('about:blank', '_blank', 'popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
-      if (child) child.opener = null;
-      return child;
-    } catch (_) { if (child) child.close(); return null; }
+  function kpCheckout(container,url,label){
+    var dest=new URL(url,location.href);
+    if(dest.protocol!=='https:'||dest.username||dest.password||dest.port)return false;
+    var frame=document.createElement('iframe');
+    if(!/^(?:buy[.]polar[.]sh|polar[.]sh|(?:[a-z0-9-]+[.])*pocketsflow[.]com)$/i.test(dest.hostname)){
+      var message=document.createElement('p');message.className='ksm-note';message.setAttribute('role','status');
+      message.textContent=dest.hostname.endsWith('groble.im')?'그로블 결제 페이지로 이동합니다':label+' · '+dest.hostname;
+      container.replaceChildren(message);message.scrollIntoView({block:'nearest'});
+      setTimeout(function(){if(message.isConnected&&!message.closest('[hidden],dialog:not([open])'))location.assign(dest.href);},650);
+      return true;
+    }
+    frame.setAttribute('allow','payment');frame.title=label||dest.hostname;
+    frame.style.cssText='display:block;border:0;width:100%;height:min(68dvh,660px);background:white';frame.src=dest.href;
+    frame.className='kp-payment-frame';container.replaceChildren(frame);
+    frame.scrollIntoView({block:'nearest'});return frame;
   }
-  function newCheckout() {
-    var child = null;
-    try {
-      child = paymentPopup();
-      if (!child) return null;
-      child.opener = null;
-      child.document.title = D.checkoutTitle;
-      child.document.body.textContent = D.checkoutTitle + '…';
-      return child;
-    } catch (_) { if (child) child.close(); return null; }
-  }
-  function handoff(child,url) {
-    if (child.closed) return false;
-    pendingOwner = memberToken();
-    pendingUntil = Date.now() + 1800000;
-    checkoutWindow = child;
-    child.location.replace(url);
-    return true;
+  function handoff(url) {
+    var modal=$('#cCheckoutModal');
+    if (!modal || modal.hidden)return false;
+    var host=modal.querySelector('.kp-checkout-host');
+    if(!host){host=document.createElement('div');host.className='kp-checkout-host';$('#cGoPay').after(host);}
+    pendingOwner=memberToken();pendingUntil=Date.now()+1800000;
+    checkoutWindow=kpCheckout(host,url,D.checkoutTitle);
+    if(checkoutWindow&&checkoutWindow!==true)checkoutWindow.addEventListener('load',function(){
+      if(checkoutWindow===this && pendingOwner===memberToken() && !modal.hidden)fetchPending();
+    });
+    return !!checkoutWindow;
   }
   // Only restore a session after the server has accepted the returning order.
   g.addEventListener('storage', function(e) {
@@ -369,17 +367,14 @@
     }
     if (LANG === 'ko') {
       var local = CFG.checkout && CFG.checkout.ko;
-      var tab = local && newCheckout();
-      if (!tab || !handoff(tab,local)) failed();
+      if (!local || !handoff(local)) failed();
       return;
     }
     if (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1) {
       failed();
       return;
     }
-    var child = newCheckout();
-    if (!child) { failed(); return; }
-    var request = { controller: new AbortController(), tab: child };
+    var request = { controller: new AbortController() };
     payment = request;
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
@@ -403,8 +398,8 @@
       if (target.protocol !== 'https:' || target.username || target.password || target.port ||
           !(target.hostname === 'pocketsflow.com' || target.hostname.endsWith('.pocketsflow.com'))) throw new Error();
       clearTimeout(request.timer);
-      if (!handoff(child,target.href)) throw Error();
-      request.tab = null;
+      if (!handoff(target.href)) throw Error();
+
       stopPayment();
     }).catch(function () {
       if (payment !== request) return;
@@ -419,7 +414,7 @@
     payment = null;
     clearTimeout(active.timer);
     active.controller.abort();
-    if (active.tab && !active.tab.closed) active.tab.close();
+
     var btn = $('#cGoPay');
     if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
   }
@@ -480,10 +475,6 @@
       state.messages = res.j.messages || [];
       if (checkoutWindow && pendingOwner === memberToken()) {
         closeModal();
-        try {
-          if (checkoutWindow.location.origin === location.origin &&
-              checkoutWindow.location.pathname === location.pathname) checkoutWindow.close();
-        } catch (_) {}
         checkoutWindow = null;
       }
       enterChat(sess, state.messages);
