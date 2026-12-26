@@ -203,6 +203,7 @@
 
     /* nudge card */
     var nd = core.nudgeForDisplay(s, nowD);
+    if (newsSession && nd && nd.kind === "email") nd = null;
     if (nd) {
       if (!nd.repeatSameDay) { core.markNudgeShown(s, nd.kind, nowD); state = core.load(); s = state; }
       if (els.nudgeCard.hidden || els.nudgeCard.dataset.kind !== nd.kind) {
@@ -218,15 +219,7 @@
       }
     }
 
-    /* email settings block */
-    if (s.registered && s.email) {
-      els.emailRegistered.hidden = false;
-      els.emailRegistered.textContent = t('email.alreadyFmt', { email: s.email });
-      els.emailForm.hidden = true;
-    } else {
-      els.emailRegistered.hidden = true;
-      els.emailForm.hidden = false;
-    }
+    renderNews();
 
     /* notification status */
     updateNotifyStatus();
@@ -304,6 +297,7 @@
       box.appendChild(field);
       var send = document.createElement('button'); send.type = 'button'; send.id = 'nudgeEmailSend'; send.className = 'kpa-btn kpa-btn-primary'; send.textContent = t('nudge.emailBtn');
       send.addEventListener('click', function () {
+        if (currentToken()) { bindNews(false); return; }
         var em = (inp.value || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { err.textContent = t('email.invalidMsg'); err.hidden = false; return; }
         if (!cb.checked) { err.textContent = t('email.needConsentMsg'); err.hidden = false; return; }
@@ -530,12 +524,97 @@
   }
 
   /* ------------- email settings ------------- */
+  // A login is never consent. Resolve the current session rather than a cached
+  // address left behind by a previous account on a shared browser.
+  var guestSaved = false, newsSession = null, newsMember = null, newsRequest = 0, newsFailed = false;
+  var newsCopy = {
+    ko:['로그인 이메일','이 기기에 동의 설정을 저장했어요.','이메일을 확인하지 못했어요. 다시 시도해 주세요.','다시 시도'],
+    en:['Signed-in email','Preference saved on this device.','We couldn’t load your email. Please try again.','Try again'],
+    ja:['ログイン中のメールアドレス','この端末に設定を保存しました。','メールアドレスを取得できませんでした。もう一度お試しください。','再試行'],
+    zh:['登入帳號的電子信箱','已將設定儲存在這部裝置上。','無法取得電子信箱，請再試一次。','重試'],
+    de:['E-Mail-Adresse Ihres Kontos','Einstellung auf diesem Gerät gespeichert.','Ihre E-Mail-Adresse konnte nicht geladen werden.','Erneut versuchen'],
+    fr:['Adresse e-mail du compte','Préférence enregistrée sur cet appareil.','Impossible de récupérer votre adresse e-mail.','Réessayer'],
+    es:['Correo de tu cuenta','Preferencia guardada en este dispositivo.','No se pudo obtener tu correo.','Reintentar']
+  }[LANG];
+  function currentToken() {
+    try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (_) { return ''; }
+  }
+  function newsKey() { return 'kp_pet_news_v1:' + newsMember.member_id; }
+  function renderNews() {
+    var signed = !!newsSession;
+    if (!signed && guestSaved) {
+      els.emailRegistered.textContent = t('email.savedMsg');
+      els.emailRegistered.hidden = false; els.emailForm.hidden = true; return;
+    }
+    els.emailForm.hidden = false;
+    els.setEmailInput.hidden = signed;
+    els.setEmailInput.disabled = signed;
+    els.setEmailInput.style.display = signed ? 'none' : '';
+    els.btnEmailSave.hidden = signed && !newsFailed;
+    els.btnEmailSave.style.display = els.btnEmailSave.hidden ? 'none' : '';
+    els.btnEmailSave.textContent = newsFailed ? newsCopy[3] : t('email.saveBtn');
+    els.emailRegistered.hidden = !signed;
+    els.setEmailConsent.disabled = signed && !newsMember;
+    els.emailRegistered.textContent = newsFailed ? newsCopy[2] : signed ? newsCopy[0] + ' · ' +
+      (newsMember ? newsMember.email.replace(/^(.).*@/, '$1•••@') : '…') : '';
+    if (newsMember) {
+      try { els.setEmailConsent.checked = localStorage.getItem(newsKey()) === '1'; } catch (_) {}
+    }
+    if (signed && els.nudgeCard.dataset.kind === 'email') {
+      els.nudgeCard.hidden = true;
+      els.nudgeCard.replaceChildren();
+      els.nudgeCard.dataset.kind = '';
+    }
+  }
+  function bindNews(retry) {
+    var token = currentToken();
+    if (!retry && token === newsSession) return;
+    var id = ++newsRequest;
+    guestSaved = false; newsSession = token; newsMember = null; newsFailed = false;
+    els.setEmailInput.value = ''; els.setEmailConsent.checked = false;
+    els.emailMsg.hidden = true; els.emailMsg.textContent = '';
+    renderNews();
+    if (!token) return;
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+    fetch('https://korenart-reviews-api.korenart2030.workers.dev/api/member', {
+      method:'POST', credentials:'omit', redirect:'error', cache:'no-store', signal:ctrl.signal,
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'me', token:token, lang:LANG})
+    }).then(function (r) { if (!r.ok) throw Error(); return r.json(); }).then(function (j) {
+      if (id !== newsRequest || token !== currentToken()) return;
+      var m = j.ok && j.data && j.data.member;
+      if (!m || !m.member_id || typeof m.email !== 'string' || !m.email.includes('@')) throw Error();
+      newsMember = {member_id:m.member_id, email:m.email};
+      renderNews();
+    }).catch(function () {
+      if (id === newsRequest && token === currentToken()) { newsFailed = true; renderNews(); }
+    }).finally(function () { clearTimeout(timer); });
+  }
+  function changeNews() {
+    if (currentToken() !== newsSession) { bindNews(); return; }
+    if (!newsMember) return;
+    var msg = els.emailMsg, checked = els.setEmailConsent.checked;
+    try {
+      if (checked) {
+        if (!core.registerEmail(newsMember.email).ok) throw Error();
+        localStorage.setItem(newsKey(), '1');
+      } else localStorage.removeItem(newsKey());
+      msg.className = 'kpa-msg ok'; msg.textContent = newsCopy[1];
+    } catch (_) {
+      els.setEmailConsent.checked = !checked;
+      msg.className = 'kpa-msg bad'; msg.textContent = newsCopy[2];
+    }
+    msg.hidden = false;
+  }
   function onEmailSave() {
+    if (currentToken() || newsSession) { bindNews(true); return; }
     var em = (els.setEmailInput.value || '').trim();
     var msg = els.emailMsg;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.className = 'kpa-msg bad'; msg.textContent = t('email.invalidMsg'); msg.hidden = false; return; }
     if (!els.setEmailConsent.checked) { msg.className = 'kpa-msg bad'; msg.textContent = t('email.needConsentMsg'); msg.hidden = false; return; }
     core.registerEmail(em);
+    guestSaved = true;
     msg.className = 'kpa-msg ok'; msg.textContent = t('email.savedMsg'); msg.hidden = false;
     refreshRender();
   }
@@ -692,6 +771,16 @@
     els.mPat.addEventListener('click', patAction);
     els.btnNotify.addEventListener('click', onNotifyAsk);
     els.btnEmailSave.addEventListener('click', onEmailSave);
+    els.setEmailConsent.addEventListener('change', changeNews);
+    function checkNews() { bindNews(false); }
+    window.addEventListener('storage', function (e) {
+      if (!e.key || e.key === 'korenart_member_token_v1') checkNews();
+      else if (newsMember && e.key === newsKey()) renderNews();
+    });
+    document.addEventListener('km:member', checkNews);
+    window.addEventListener('kpin6:session', checkNews);
+    window.addEventListener('pageshow', checkNews);
+    checkNews();
 
     /* header: mute + language */
     els.btnMute.addEventListener('click', function () {
