@@ -767,7 +767,7 @@
     function s(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function token() { return g(K_TOKEN); }
     function email() { return g(K_EMAIL); }
-    var accessKey='',grantedUntil=0,deadline=0,missionUsed=false,refCode='',expiryTimer;
+    var accessLabel='',accessKey='',grantedUntil=0,deadline=0,missionUsed=false,refCode='',expiryTimer;
     function applyAccess(tk,j) {
       if(!tk || tk!==token() || !Number(j.server_ms))return;
       if(accessKey!==tk){ missionUsed=false;refCode=''; }
@@ -775,7 +775,7 @@
       refCode=j.referral_code||refCode;
       if(j.pickle_bonus)missionUsed=!!j.pickle_bonus.granted;
       var left=Math.max(0,Math.max(Number(j.game_until_ms)||0,Number(j.vip_until_ms)||0)-j.server_ms);
-      grantedUntil=performance.now()+left;deadline=Date.now()+left;
+      accessLabel=Number(j.vip_until_ms)>j.server_ms?'':' · '+new Date(Number(j.game_until_ms)||0).toLocaleString(KP.lang==='zh'?'zh-TW':KP.lang,{dateStyle:'medium',timeStyle:'short'});grantedUntil=performance.now()+left;deadline=Date.now()+left;
       clearTimeout(expiryTimer);
       function update(){
         if(isAi()) expiryTimer=setTimeout(update,Math.min(2147483646,Math.max(1,grantedUntil-performance.now()+1)));
@@ -1027,7 +1027,7 @@
       var form = KP.h('form', { class: 'gate__form', novalidate: 'novalidate' }, [input, btn]);
       var opt = KP.h('div', { class: 'gate__opt gate__opt--mail' }, [
         KP.h('small', { class: 'gate__keep', text: KP.t('gateKeepHint') }),
-        form, KP.h('small', { class: 'gate__note', text: KP.t('gateEmailNote') }), msg
+        form, msg
       ]);
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
@@ -1415,7 +1415,7 @@
       KP.track('offer_click', { partner: (offer && offer.partner) || '', id: m.offerId, from: 'funnel' });
       return true;
     }
-    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: syncMe, unlockAll: syncMe, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
+    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, expiryLabel:function(){return accessLabel}, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: syncMe, unlockAll: syncMe, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
   })();
 
   /* ---------- 광고 (AdSense, 타이머 새로고침 없음 · 사용자 동작으로 뷰 전환할 때만 새 슬롯) ---------- */
@@ -4134,7 +4134,7 @@
     var host = document.getElementById('unlockbar');
     if (!host || !KP.gate) return;
     KP.clear(host);
-    if (KP.gate.isAi()) { host.appendChild(KP.h('div', { class: 'unlockbar unlockbar--all', text: KP.t('unlockedAllBadge') })); host.hidden = false; }
+    if (KP.gate.isAi()) { host.appendChild(KP.h('div', { class: 'unlockbar unlockbar--all', text: KP.t('unlockedAllBadge')+KP.gate.expiryLabel() })); host.hidden = false; }
     else host.hidden=true;
 
   }
