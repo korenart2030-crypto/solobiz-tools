@@ -3955,10 +3955,8 @@
     '#mz-gate[data-km-funnel="on"] #mz-gate-member,' +
     '#mz-gate[data-km-funnel="on"] #mz-gate-friend-aux{display:none!important}' +
 
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail,' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-friend{display:none!important}' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail,' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-friend{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail{display:none!important}' +
+    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail{display:none!important}' +
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-offer-mail,' +
     '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-pickle-aux{display:none!important}' +
     '.kmf{border:1.5px solid #D9A94A;background:linear-gradient(180deg,#FFF9EC,#FFFDF6);border-radius:14px;padding:12px 12px 10px;margin:0 0 10px;box-sizing:border-box}' +
@@ -4027,6 +4025,17 @@
     var s = document.createElement('style'); s.id = 'km-funnel-css'; s.textContent = KMF_CSS;
     (document.head || document.documentElement).appendChild(s);
   }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest && e.target.closest('[data-kmf-go]');
+    if(!btn)return;
+    var card=document.querySelector('#kp-gate-zero [data-kp-zero="'+btn.dataset.kmfGo+'"]');
+    if(card) card.click();
+    else if(btn.dataset.kmfGo==='c3' && window.KORENART_SUB_MODAL) KORENART_SUB_MODAL.openBuy({lang:currentLang()});
+    else {
+      var target=document.getElementById(btn.dataset.kmfGo==='c2'?'mz-gate-offer-friend':'mz-gate-pickle-aux');
+      if(target)target.scrollIntoView({block:'start'});
+    }
+  });
   function kmfState() {
     var slug = state.readerSlug || (pathInfo() && pathInfo().slug) || '';
     var logged = isLoggedIn() || !!(state.member && (state.member.email || state.member.member_id || state.member.id));
@@ -4084,8 +4093,12 @@
         body = '<b class="kmf__h">' + kmfEsc(T.h1) + '</b><p class="kmf__sub">' + kmfEsc(T.s1sub) + '</p>' +
                '<button type="button" class="kmf__btn" data-km-act="signup" data-km-lang="' + kmfEsc(st.lang) + '" data-km-slug="' + kmfEsc(st.slug) + '">' + kmfEsc(T.b1) + '</button>' +
                '<button type="button" class="kmf__link" data-km-act="find">' + kmfEsc(T.l1) + '</button>';
-      } else if (st.step === 2) {
-        body = '<b class="kmf__h">' + kmfEsc(T.h2) + '</b><p class="kmf__sub">' + kmfEsc(T.s2sub) + '</p>';
+      } else if (st.step === 2 && window.KP_GATE_ZERO_HEADER) {
+        var z2 = KP_GATE_ZERO_HEADER[st.lang] || KP_GATE_ZERO_HEADER.ko;
+        body = '<b class="kmf__h">' + kmfEsc(T.h2) + '</b><p class="kmf__sub">' + kmfEsc(T.s2sub) + '</p>' +
+               '<button type="button" class="kmf__btn" data-kmf-go="c1">' + kmfEsc(z2.c1.b) + '</button>' +
+               '<button type="button" class="kmf__btn" data-kmf-go="c2">' + kmfEsc(z2.c2.b) + '</button>' +
+               '<button type="button" class="kmf__btn" data-kmf-go="c3">' + kmfEsc(z2.c3.b) + '</button>';
       } else {
         body = '<b class="kmf__h">' + kmfEsc(T.h3) + '</b><p class="kmf__sub">' + kmfEsc(T.s3sub) + '</p>';
       }
