@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v28-20261226r15';
+const CACHE = 'gameok-pwa-v31-20261226perf1';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -156,7 +156,7 @@ const CORE = [
   '/assets/css/kp-classic-theme.css?v=ka20-f1dcaef07073cca7',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
-  '/assets/css/kp-clean-white-skin.css?v=ka20-3ad6d9139f6c3fdb',
+  '/assets/css/kp-clean-white-skin.css?v=ka20-a33de7322d7a2c72',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -232,6 +232,30 @@ function revisioned(request, info) {
   return !info.page && /\.(?:css|m?js|woff2?|svg|avif|webp|png|jpe?g|mp3)$/i.test(info.path) &&
     /^\?v=[a-zA-Z0-9_.-]{4,64}$/.test(new URL(request.url).search);
 }
+// Precache under the URL actually used by this release. Only reuse public
+// same-origin responses when their bytes still match the CORE fingerprint.
+const PAGE_REVISIONS = {
+  "/play/shared/adfree.js": "20261225w6",
+  "/play/shared/ticket-loop.js": "20261225w7",
+  "/play/shared/master-frame.mf5.js": "20261225w7",
+  "/play/shared/exit-guard.js": "20261225w6",
+  "/play/shared/core.t5.js": "r14missions",
+  "/play/shared/sub-modal.ub2.js": "r26a1",
+  "/play/shared/nyang.js": "r14missions",
+  "/play/shared/duel.js": "r14missions",
+  "/assets/css/kp-classic-theme.css": "20261225w6",
+  "/assets/css/kp-clean-white-skin.css": "20261225w6",
+  "/assets/js/back-to-top.js": "20261224bt2",
+  "/pet/shared/pet-live-adapter.js": "20261225w7",
+  "/pet/shared/pet-core.js": "20261225w7",
+  "/pet/shared/pet-house-floating.css": "20261225w7"
+};
+async function matchesCore(response, info, digest) {
+  if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
+  const data = await response.clone().arrayBuffer();
+  const hash = await self.crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash, 0, 8), b => b.toString(16).padStart(2, '0')).join('') === digest;
+}
 async function warm() {
   const paths = Array.from(new Set(CORE.map(path => new URL(path, self.location.href).href)));
   async function next() {
@@ -241,6 +265,25 @@ async function warm() {
         const request = new Request(url, {priority:'low',headers:{Accept:/\/$|\.html$/.test(url)?'text/html':'*/*'}});
         const info = classify(request);
         if (!info || info.transient) continue;
+        const key = new URL(url).searchParams.get('v') || '';
+        if (/^ka20-[a-f0-9]{16}$/.test(key) && /[.](css|js)$/.test(info.path)) {
+          const version = PAGE_REVISIONS[info.path];
+          const target = version ? new Request(new URL(info.path + '?v=' + version, url)) : request;
+          const digest = key.slice(5);
+          let reused = false;
+          for (const source of target === request ? [request] : [target, request]) {
+            const old = await caches.match(source);
+            if (await matchesCore(old, info, digest)) {
+              await remember(target, old, info);
+              reused = true;
+              break;
+            }
+          }
+          if (reused) continue;
+          const fresh = await fetch(request, {cache:'default'});
+          if (await matchesCore(fresh, info, digest)) await remember(target, fresh, info);
+          continue;
+        }
         const response = await fetch(request,{cache:revisioned(request,info)?'default':'no-cache'});
         await remember(request,response,info);
       } catch (_) {}

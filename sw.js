@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v30-20261226reader1';
+const CACHE = 'korenart-pwa-v31-20261226perf1';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-40401de38b4f6b11',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -33,10 +33,10 @@ const CORE = [
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-0cf47c0218f8177e',
   '/assets/js/monetize-config.js?v=ka20-74092d63310a003c',
-  '/assets/js/monetize.js?v=ka20-40e396d0aa71e7f7',
+  '/assets/js/monetize.js?v=ka20-e1406208af958622',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-932cab891a905bd7',
-  '/store/assets/js/member.fn1.js?v=ka20-ca566398cfb5e3e7',
+  '/store/assets/js/member.fn1.js?v=ka20-924d5e5c57db25fd',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -119,6 +119,39 @@ function revisioned(request, info) {
   return !info.page && /\.(?:css|m?js|woff2?|svg|avif|webp|png|jpe?g|mp3)$/i.test(info.path) &&
     /^\?v=[a-zA-Z0-9_.-]{4,64}$/.test(new URL(request.url).search);
 }
+// Precache under the URL actually used by this release. Only reuse public
+// same-origin responses when their bytes still match the CORE fingerprint.
+const PAGE_REVISIONS = {
+  "/store/assets/js/reader-zoom.js": "20261224rz2",
+  "/assets/css/kp-classic-theme.css": "20261225w6",
+  "/store/assets/css/site.fix2.css": "20261223u2",
+  "/store/assets/css/main-ui.css": "20261223u3",
+  "/store/assets/css/master-frame.css": "20261224v4",
+  "/store/assets/css/member.css": "20261223u4",
+  "/store/assets/css/sub-modal.css": "20261224v3",
+  "/store/assets/js/master-frame.mf5.js": "20261225w7",
+  "/store/assets/js/ticket-loop.js": "20261225w7",
+  "/store/assets/js/sub-modal.ub1.js": "r26a1",
+  "/store/assets/css/fortune-card.css": "20261223n1",
+  "/assets/css/kp-clean-white-skin.css": "20261225w6",
+  "/store/assets/js/email-gate.js": "20261224w9",
+  "/assets/js/monetize-config.js": "20261225w6",
+  "/assets/js/monetize.js": "r26a2",
+  "/store/assets/js/member-config.js": "20261223u1",
+  "/store/assets/js/member-data.js": "20261224w11",
+  "/store/assets/js/member.fn1.js": "r26a2",
+  "/assets/js/back-to-top.js": "20261224bt2",
+  "/pet/shared/pet-live-adapter.js": "20261225w7",
+  "/pet/shared/pet-core.js": "20261225w7",
+  "/pet/shared/pet-house-floating.css": "20261225w7",
+  "/pet/shared/pet-house-floating.js": "20261225w7"
+};
+async function matchesCore(response, info, digest) {
+  if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
+  const data = await response.clone().arrayBuffer();
+  const hash = await self.crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash, 0, 8), b => b.toString(16).padStart(2, '0')).join('') === digest;
+}
 async function warm() {
   const paths = Array.from(new Set(CORE.map(path => new URL(path, self.location.href).href)));
   async function next() {
@@ -128,6 +161,25 @@ async function warm() {
         const request = new Request(url, {priority:'low',headers:{Accept:/\/$|\.html$/.test(url)?'text/html':'*/*'}});
         const info = classify(request);
         if (!info || info.transient) continue;
+        const key = new URL(url).searchParams.get('v') || '';
+        if (/^ka20-[a-f0-9]{16}$/.test(key) && /[.](css|js)$/.test(info.path)) {
+          const version = PAGE_REVISIONS[info.path];
+          const target = version ? new Request(new URL(info.path + '?v=' + version, url)) : request;
+          const digest = key.slice(5);
+          let reused = false;
+          for (const source of target === request ? [request] : [target, request]) {
+            const old = await caches.match(source);
+            if (await matchesCore(old, info, digest)) {
+              await remember(target, old, info);
+              reused = true;
+              break;
+            }
+          }
+          if (reused) continue;
+          const fresh = await fetch(request, {cache:'default'});
+          if (await matchesCore(fresh, info, digest)) await remember(target, fresh, info);
+          continue;
+        }
         const response = await fetch(request,{cache:revisioned(request,info)?'default':'no-cache'});
         await remember(request,response,info);
       } catch (_) {}
