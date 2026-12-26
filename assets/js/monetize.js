@@ -140,6 +140,31 @@
     return box;
   }
   w.KPInline={mount:mount,update:update,hidden:hidden};
+  function hubActions(){
+    var section=location.pathname.split('/').slice(1,-2).join('/');
+    if(!['store'].includes(section)||d.getElementById('kp-hub-actions'))return;
+    var host=d.querySelector('main');if(!host)return;
+    var row=elem('div','kp-hub-actions');row.id='kp-hub-actions';
+    row.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:calc(100% - 32px);max-width:1120px;margin:14px auto;box-sizing:border-box';
+    var labels={ko:['광고 없이 전체 구독','반려친구 간식팩'],en:['Subscribe for ad-free access','Pet snack pack'],ja:['広告なしで定期購読','ペットのおやつパック'],zh:['訂閱享全站免廣告','寵物點心包'],de:['Werbefrei abonnieren','Leckerli-Paket'],fr:['S’abonner sans publicité','Pack de friandises'],es:['Suscríbete sin anuncios','Paquete de golosinas']}[lang];
+    function button(label,action){
+      var b=elem('button','kp-hub-action',label);
+      b.type='button';b.style.cssText='min-height:44px;border:1px solid #143573;border-radius:12px;background:#123887;color:white;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer';
+      b.addEventListener('click',action);row.appendChild(b);
+    }
+    if(section==='pet'&&!d.querySelector('script[src*="sub-modal.ub"]')){
+      var style=d.createElement('link');style.rel='stylesheet';style.href='/store/assets/css/sub-modal.css';d.head.appendChild(style);
+      var script=d.createElement('script');script.src='/store/assets/js/sub-modal.ub1.js';d.head.appendChild(script);
+    }
+    button(labels[0],function(){
+      if(w.KORENART_SUB_MODAL)return w.KORENART_SUB_MODAL.open();
+      if(w.KPV15Spotlight)return w.KPV15Spotlight.open();
+      location.assign('/store/'+lang+'/#adfree-sub');
+    });
+    if(section==='store')host.prepend(row);
+  }
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',hubActions,{once:true});else hubActions();
+
   ['km:member','km:reader-unlocked','kp:tickets-changed','kp:adfree'].forEach(function(name){d.addEventListener(name,update);});
   w.addEventListener('pageshow',update);w.addEventListener('storage',update);
   new MutationObserver(update).observe(d.documentElement,{attributes:true,attributeFilter:['class']});
