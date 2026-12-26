@@ -2182,7 +2182,7 @@
      ============================================================ */
   var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
   var GROBLE_URL = "https://www.groble.im/products/CF3bEY";   /* 한국어 무광고 월간 구독 — 그로블 (월 ₩2,900) */
-  var POLAR_URL = "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH";   /* 해외(EN·JA·ZH) 무광고 월간 구독 — Polar (USD $2.99 / JPY ¥390 · Apple Pay·Google Pay·카드) */
+  var POLAR_URL = "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH";   /* 해외(EN·JA·ZH) 무광고 월간 구독 — Polar (USD $2.20 / JPY ¥360 · Apple Pay·Google Pay·카드) */
   /* 무광고 구독 URL — monetize-config.js 의 adFree[lang].url 우선, 없으면 위 기본값 */
   function adFreeUrl(lang) {
     if (lang === "ko") return GROBLE_URL;
@@ -2219,7 +2219,7 @@
       "sub": "The full book, charts, checklists and tools in the web reader — yours to keep",
       "buy": "Buy this book",
       "note": "💎 Ad-free when you buy · Full book, charts, checklists and tools in the web reader — keep (reopen anytime from your receipt email)",
-      "pass": "💎 Ad-free monthly — $2.99/mo · Apple Pay · Google Pay",
+      "pass": "💎 Ad-free monthly — $2.20/mo · Apple Pay · Google Pay",
       "passSoon": "",
       "store": "View product page",
       "unlockLabel": "Already purchased?",
@@ -2235,7 +2235,7 @@
       "sub": "本編・図解・チェックリスト・ツールをWeb上で読めます",
       "buy": "この本を購入",
       "note": "💎 購入すると広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからも再閲覧可）",
-      "pass": "💎 広告なしの月額サブスク（¥390/月）— Apple Pay・Google Pay",
+      "pass": "💎 広告なしの月額サブスク（¥360/月）— Apple Pay・Google Pay",
       "passSoon": "",
       "store": "商品ページを見る",
       "unlockLabel": "すでに購入済みですか？",
@@ -2251,7 +2251,7 @@
       "sub": "完整正文・圖表・檢查表・工具 網頁直接讀",
       "buy": "購買這本書",
       "note": "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀（可隨時從確認信再開啟）",
-      "pass": "💎 無廣告月費訂閱（US$2.99/月）— Apple Pay・Google Pay",
+      "pass": "💎 無廣告月費訂閱（NT$80/月）— Apple Pay・Google Pay",
       "passSoon": "",
       "store": "查看商品頁面",
       "unlockLabel": "已經購買過了？",
@@ -2267,7 +2267,7 @@
       "sub": "Ganzer Text, Grafiken, Checklisten und Tools direkt im Web lesen – einmalige Zahlung, keine weiteren Kosten",
       "buy": "Dieses Buch kaufen",
       "note": "💎 Werbefrei beim Kauf · einmalige Zahlung · keine Folgekosten (jederzeit über die Kauf-E-Mail erneut öffnen)",
-      "pass": "💎 Werbefrei lesen – 2,99 €/Monat abonnieren",
+      "pass": "💎 Werbefrei lesen – 2,10 €/Monat abonnieren",
       "passSoon": "",
       "store": "Produktseite ansehen",
       "unlockLabel": "Schon gekauft?",
@@ -2283,7 +2283,7 @@
       "sub": "Tout le livre, les graphiques, les listes et les outils à lire directement sur le web – paiement unique, sans frais supplémentaires",
       "buy": "Acheter ce livre",
       "note": "💎 Sans publicité à l’achat · paiement unique · sans frais supplémentaires (à rouvrir à tout moment depuis l’e-mail d’achat)",
-      "pass": "💎 Lire sans pub – s’abonner à 2,99 €/mois",
+      "pass": "💎 Lire sans pub – s’abonner à 2,10 €/mois",
       "passSoon": "",
       "store": "Voir la page du produit",
       "unlockLabel": "Déjà acheté ?",
@@ -2299,7 +2299,7 @@
       "sub": "Todo el texto, gráficos, listas y herramientas para leer directo en la web – pago único, sin cargos adicionales",
       "buy": "Comprar este libro",
       "note": "💎 Sin anuncios al comprar · pago único · sin cargos adicionales (vuelve a abrirlo cuando quieras desde el correo de compra)",
-      "pass": "💎 Leer sin anuncios – suscribirse por 2,99 €/mes",
+      "pass": "💎 Leer sin anuncios – suscribirse por 2,10 €/mes",
       "passSoon": "",
       "store": "Ver la página del producto",
       "unlockLabel": "¿Ya lo compraste?",
@@ -2736,12 +2736,12 @@
   };
   var KP_GATE_SUBLINE_TXT = {
     ko: '매번 모으기 번거로우시다면? 월 ₩2,900 구독으로 광고 없이 바로 보기',
-    en: 'Tired of collecting passes every time? Subscribe for $2.99/mo and read right away, ad-free.',
-    ja: '毎回集めるのが面倒なら？月額¥390の購読で広告なしですぐ読めます。',
-    zh: '每次都要集券太麻煩？每月 NT$89 訂閱，免廣告立即閱讀。',
-    de: 'Keine Lust, jedes Mal Pässe zu sammeln? Für 2,99 €/Monat abonnieren und sofort werbefrei lesen.',
-    fr: 'Marre de collectionner les passes ? Abonnez-vous pour 2,99 €/mois et lisez tout de suite, sans pub.',
-    es: '¿Cansado de juntar pases cada vez? Suscríbete por 2,99 €/mes y lee al instante, sin anuncios.'
+    en: 'Tired of collecting passes every time? Subscribe for $2.20/mo and read right away, ad-free.',
+    ja: '毎回集めるのが面倒なら？月額¥360の購読で広告なしですぐ読めます。',
+    zh: '每次都要集券太麻煩？每月 NT$80 訂閱，免廣告立即閱讀。',
+    de: 'Keine Lust, jedes Mal Pässe zu sammeln? Für 2,10 €/Monat abonnieren und sofort werbefrei lesen.',
+    fr: 'Marre de collectionner les passes ? Abonnez-vous pour 2,10 €/mois et lisez tout de suite, sans pub.',
+    es: '¿Cansado de juntar pases cada vez? Suscríbete por 2,10 €/mes y lee al instante, sin anuncios.'
   };
   function kpGateSmartFunnel(g) {
     if (!g) return;

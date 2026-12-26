@@ -632,7 +632,7 @@ window.MONETIZE = {
 
   /* ---------- 7c. 무광고 월간 구독 (2026-12-21) — 4개국 현지어·현지 통화 ----------
      · 잠금 창·인라인 게이트의 ② 광고 없이 보기 구독 버튼과 가격 표기가 이 값 하나를 씁니다(각 언어 단일 통화).
-     · KO = 그로블(앱카드·간편결제·₩2,900/월) · EN·JA·ZH = Polar(Apple Pay·Google Pay·카드 · 각 언어 단일 통화) · DE·FR·ES = Polar(2,99 €/월).
+     · KO = 그로블(앱카드·간편결제·₩2,900/월) · EN·JA·ZH = Polar(Apple Pay·Google Pay·카드 · 각 언어 단일 통화) · DE·FR·ES = Polar(2,10 €/월).
      · url 을 비우면 monetize.js 기본값(Polar)으로 동작합니다. */
   adFree: {
     "ko": {
@@ -642,32 +642,32 @@ window.MONETIZE = {
     },
     "en": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
-      "price": "$2.99/mo",
+      "price": "$2.20/mo",
       "note": "Polar · Apple Pay · Google Pay · card"
     },
     "ja": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
-      "price": "¥390/月",
+      "price": "¥360/月",
       "note": "Polar · Apple Pay・Google Pay・カード"
     },
     "zh": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
-      "price": "US$2.99/月",
+      "price": "NT$80/月",
       "note": "Polar · Apple Pay・Google Pay・信用卡"
     },
     "de": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
-      "price": "2,99 €/Monat",
+      "price": "2,10 €/Monat",
       "note": "Polar · Apple Pay · Google Pay · Karte"
     },
     "fr": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
-      "price": "2,99 €/mois",
+      "price": "2,10 €/mois",
       "note": "Polar · Apple Pay · Google Pay · carte"
     },
     "es": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",
-      "price": "2,99 €/mes",
+      "price": "2,10 €/mes",
       "note": "Polar · Apple Pay · Google Pay · tarjeta"
     }
   },
