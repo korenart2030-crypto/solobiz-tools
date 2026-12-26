@@ -498,7 +498,8 @@
       if (picks && visible(picks)) {
         var edge = picks.nextElementSibling;
         if (edge && edge === items['store-popular']) edge = edge.nextElementSibling;
-        place(picks.parentElement, edge, 'ad', 'store-popular');
+        if (!document.querySelector('#ai-consult-hub, [data-mz-ad=top-slim]')) place(picks.parentElement, edge, 'ad', 'store-popular');
+        else forget('store-popular');
       }
       var list = document.getElementById('catShowcase');
       if (list && !list.hidden && visible(list)) {
