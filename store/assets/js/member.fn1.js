@@ -1563,7 +1563,13 @@
       '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="close">' + esc(x("close", lang)) + "</button>";
   }
 
+  // Match the product pages that offer the web reader only in Korean.
+  var koreanReaderOnly = new Set(["etf-dividend-start","fairy-bremen-musicians","fairy-cinderella","fairy-emperors-new-clothes","fairy-hansel-gretel","fairy-jack-and-the-beanstalk","fairy-puss-in-boots","fairy-red-riding-hood","fairy-snow-white","fairy-three-little-pigs","fairy-thumbelina","fairy-ugly-duckling","food-korean","lang-daily-conversations","money-leaks","multi-lang-flashcard","side-income-tracker","small-team-hr-kit","tax-prep-kit"]);
+  function couponEligibleHere(lang,slug) {
+    return !/^(en|ja|zh)$/.test(lang) || !koreanReaderOnly.has(slug);
+  }
   function couponBooks(lang, curSlug) {
+    if (!couponEligibleHere(lang,curSlug)) curSlug = '';
     var lists = [(D.books.redeem && D.books.redeem[lang]) || []];
     var seen = {}, out = [];
     if (curSlug) {
@@ -1573,7 +1579,7 @@
     lists.forEach(function (list) {
       for (var i = 0; i < list.length; i++) {
         var b = list[i];
-        if (!b || !b.s || seen[b.s]) continue;
+        if (!b || !b.s || seen[b.s] || !couponEligibleHere(lang,b.s)) continue;
         seen[b.s] = 1; out.push({ s: b.s, t: b.t || b.s });
       }
     });
@@ -2460,7 +2466,7 @@
       if (codeInput) { codeInput.setAttribute("aria-invalid", "true"); codeInput.focus(); }
       return;
     }
-    if (!slug) { err(x("coupon_need_book", lang)); return; }
+    if (!slug || !couponEligibleHere(lang,slug)) { err(x("coupon_need_book", lang)); return; }
     if (!isLoggedIn()) { openModal("signup", { lang: lang }); return; }
     if (!hasApi()) { err(x("service_pending", lang)); return; }
     var btn = inline ? $("[data-km-act='mp-coupon-apply']") : $("#km-coupon-apply");
@@ -3182,7 +3188,7 @@
   }
 
   function bookSelectHtml(blang, lang, id) {
-    var list = (D.books.redeem[lang] || []).slice();
+    var list = couponBooks(lang, "");
     list.sort(function (a, b) { return String(a.t).localeCompare(String(b.t)); });
     var opts = list.map(function (b) { return '<option value="' + esc(b.s) + '">' + esc(b.t) + "</option>"; }).join("");
     return '<select id="' + id + '" class="km-select">' + opts + "</select>";
