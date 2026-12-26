@@ -426,27 +426,27 @@
       try { if (KP.gate && KP.gate.ticketFunnel) return KP.gate.ticketFunnel(); } catch (e) {}
       var logged = false, mission = false;
       try { if (KP.gate && KP.gate.isRegistered && KP.gate.isRegistered()) logged = true; } catch (e1) {}
-      try {
-        var mc = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null');
-        if (mc && (mc.email || mc.member_id || mc.id)) logged = true;
-        if (mc && (mc.play_all === true || mc.play_all === 1 || mc.play_all === '1' || mc.ai_done === true || mc.ai_done === 1)) mission = true;
-      } catch (e2) {}
-      try { if (KP.gate && KP.gate.isAi && KP.gate.isAi()) mission = true; if (KP.gate && KP.gate.aiDone && KP.gate.aiDone()) mission = true; } catch (e3) {}
-      try { if (ls('knplay_ai_done_v1') === '1' || ls('knplay_ai_unlocked_v1') === '1') mission = true; } catch (e4) {}
+      mission=!!(logged&&KP.gate.aiDone&&KP.gate.aiDone());
+
+
+
+
+
+
       return { loggedIn: logged, missionDone: mission, step: !logged ? 1 : (!mission ? 2 : 3), offer: null };
     }
     function inviteLink() {
-      var ref = 'friend';
-      try { if (KP.duel && KP.duel.myRef) ref = KP.duel.myRef() || 'friend'; } catch (e) {}
-      var base = location.origin + location.pathname.replace(/index\.html$/, '');
-      return base + '?ref=' + encodeURIComponent(ref);
+      var m={};try{m=JSON.parse(localStorage.getItem('korenart_member_v1')||'{}')||{}}catch(_){}return 'https://korenart.kr/play/'+KP.lang+'/'+(KP.gate.isRegistered()&&m.referral_code?'?ref='+encodeURIComponent(m.referral_code):'');
+
+
+
     }
     function funnelCard() {
       var host = KP.h('div', { class: 'nyfunnel', 'data-nyang-funnel': '1', role: 'region' });
       var lastSig = '', timer = null, built = false;
       function tt(k, fb) { try { if (window.KTlLoop && KTlLoop.t) { var v = KTlLoop.t(k); if (v && v !== k) return v; } } catch (e) {} return fb || ''; }
       function stripNum(s) { s = String(s || ''); var c = s.charCodeAt(0); return (c >= 0x2460 && c <= 0x2468) ? s.slice(1).trim() : s; }
-      function shareLeft() { try { if (window.KTlLoop && KTlLoop.shareLeftToday) return KTlLoop.shareLeftToday(); } catch (e) {} return 2; }
+      function shareLeft(){return Infinity;}
       function sigOf(st) { return st.step + '|' + tickets() + '|' + shareLeft() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm') + '|' + ((window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) ? 'I' : 'i'); }
       function doShareClick() {
         markNeedCharge();
@@ -491,7 +491,7 @@
         }
         /* ①-3 PWA 바탕화면 추가 3종 보상 CTA — 미완료일 때만 (수령 즉시 사라짐) */
         try { if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) { var ircN = window.KPInstallReward.cta('game'); if (ircN) host.appendChild(ircN); } } catch (eIrN) {}
-        /* ② 친구 초대 — 상시 · 한도 명시: 전하기 +1장 · 하루 최대 2장 · 친구 이메일 인증 가입 +3장 */
+
         host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '2', text: tt('step2', '②') }));
         host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: tt('shareT', KP.t('tkFunnelShareTitle')) }));
         host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: tt('shareS', KP.t('tkFunnelShareSub')) }));

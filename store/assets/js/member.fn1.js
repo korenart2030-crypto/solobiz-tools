@@ -235,10 +235,10 @@
       zh: "複製我的邀請連結"
     },
     copy_login_notice: {
-      ko: "이메일을 등록하거나 로그인하시면 나만의 추천 링크를 바로 복사할 수 있어요! (초대한 나도 1권 · 친구도 1권 무료)",
-      en: "Sign up or log in with your email to copy your own referral link right away! (You get 1 free book · your friend gets 1 free book)",
-      ja: "メールで登録またはログインすると、ご自分専用の紹介リンクをすぐにコピーできます！（招待したあなたも1冊・友だちも1冊無料）",
-      zh: "完成電子郵件註冊或登入後，就能立即複製專屬您的推薦連結！（邀請的您也免費 1 本・朋友也免費 1 本）"
+"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."
+
+
+
     },
     keep_credits_hint: {
       ko: "이 브라우저에만 저장해 두면 기기를 바꾸거나 브라우저를 정리할 때 열람권이 사라질 수 있어요. 이메일 한 줄이면 내 열람권과 혜택을 평생 안전하게 보관하고, 어디서든 이어서 쓸 수 있습니다.",
@@ -277,10 +277,10 @@
       zh: "已是免費會員？"
     },
     gate_steps: {
-      ko: "① 이메일 1초 등록 시 내 초대 링크 즉시 발급 → ② 링크 복사·메신저·문자(SMS) 버튼으로 전달 → ③ 친구도 1권 + 나도 1권 무료!",
-      en: "① Sign up with your email in 1 second → your invite link is issued instantly → ② Send it with the copy · messenger · SMS buttons → ③ Your friend gets 1 book + you get 1 book free!",
-      ja: "① メールを1秒登録すると招待リンクがすぐ発行 → ② コピー・メッセンジャー・SMSボタンで送る → ③ 友だちも1冊＋あなたも1冊無料！",
-      zh: "① 填寫電子郵件 1 秒註冊，我的邀請連結立即發放 → ② 用複製・通訊軟體・簡訊按鈕傳送 → ③ 朋友免費 1 本＋我也免費 1 本！"
+"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."
+
+
+
     },
     gate_code_label: {
       ko: "🔗 내 초대 링크 — 친구에게 이 링크를 보내세요",
@@ -289,10 +289,10 @@
       zh: "🔗 我的邀請連結 — 把這個連結傳給朋友"
     },
     gate_link_label: {
-      ko: "🔗 내 초대 링크 — 친구가 이 링크로 등록하면 친구도 1권 + 나도 1권!",
-      en: "🔗 My invite link — when your friend signs up with this link, they get 1 book + you get 1 book!",
-      ja: "🔗 あなたの招待リンク — 友だちがこのリンクから登録すると友だちも1冊＋あなたも1冊！",
-      zh: "🔗 我的邀請連結 — 朋友用這個連結註冊，朋友 1 本＋我也 1 本！"
+"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."
+
+
+
     },
     gate_sms: { ko: "문자(SMS)", en: "Text (SMS)", ja: "文字(SMS)", zh: "簡訊(SMS)" },
     coupon_cta: {
@@ -400,10 +400,10 @@
     share_web: { ko: "📱 공유하기", en: "📱 Share", ja: "📱 共有", zh: "📱 分享" },
     share_sms: { ko: "💬 문자 보내기", en: "💬 Text (SMS)", ja: "💬 SMSで送る", zh: "💬 傳送簡訊" },
     gate_share_label: {
-      ko: "💌 내 초대 링크 — 원클릭 복사하거나 바로 공유하세요 (친구도 1권 + 나도 1권!)",
-      en: "💌 My invite link — one-click copy or share (friend gets 1 book + you get 1 book!)",
-      ja: "💌 あなたの招待リンク — ワンクリックでコピー・共有（友だちも1冊＋あなたも1冊！）",
-      zh: "💌 您的邀請連結 — 一鍵複製或分享（朋友 1 本＋您 1 本！）"
+"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."
+
+
+
     },
     save: { ko: "저장", en: "Save", ja: "保存", zh: "儲存" },
     newsletter_title: { ko: "주간 뉴스레터 수신", en: "Weekly newsletter", ja: "週刊ニュースレターの受信", zh: "每週電子報訂閱" },
@@ -464,15 +464,15 @@
     claim_book_btn: { ko: "🎁 내 무료 열람권({N}장)으로 이 책 바로 무료 열기", en: "🎁 Open this book free with my credit ({N})", ja: "🎁 私の無料閲覧券（{N}枚）でこの本を今すぐ無料で開く", zh: "🎁 用我的免費閱覽券（{N} 張）立即免費開啟這本書" },
     ref_welcome_title: { ko: "🎉 친구 초대 링크로 오셨어요 · 무료 — 무료 열람권 바로 +1장!", en: "🎉 You're here by a friend's invite · free — 1 free book pass, right now!", ja: "🎉 友だちの招待リンクから来られました · 無料 — 無料閲覧券をすぐ+1枚！", zh: "🎉 您由朋友的邀請連結而來 · 免費 — 免費閱覽券立刻 +1 張！" },
     ref_welcome_btn: { ko: "🎁 이메일 넣고 바로 +1장 받기 →", en: "🎁 Enter your email and get +1 pass now →", ja: "🎁 メールを入れてすぐ +1枚もらう →", zh: "🎁 填信箱立刻拿 +1 張 →" },
-    ref_welcome_note: { ko: "이메일을 넣으면 무료 열람권 1장이 그 자리에서 바로 지급되고, 초대해 준 친구도 1권 무료로 열립니다.", en: "Enter your email and your 1 free book credit is added on the spot — the friend who invited you also gets a book free.", ja: "メールアドレスを入れると無料閲覧券1枚がその場ですぐ付与され、招待した友だちも1冊無料で読めます。", zh: "填入信箱，免費閱覽券 1 張立即當場贈送，邀請您的朋友也能免費讀 1 本。" },
-    both_title: { ko: "🎁 공유 버튼으로 친구에게 전하면 바로 책 1권 무료(하루 최대 2장)! 친구가 이메일 등록(가입 완료)하면 친구도 1권 무료 + 나도 3권 더!", en: "🎁 Share with a friend using the buttons → 1 free book right away (max 2 a day)! When your friend completes email sign-up, your friend gets 1 free book + you get 3 more!", ja: "🎁 シェアボタンで友だちに送るとすぐ1冊無料（1日最大2枚）！友だちがメール登録（登録完了）すると友だちも1冊無料＋あなたにはさらに3冊！", zh: "🎁 用分享按鈕傳給朋友立刻多 1 本書（每天最多 2 張）！朋友完成信箱註冊（註冊完成）後，朋友免費 1 本＋您再獲得 3 本！" },
+    ref_welcome_note: {"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."},
+    both_title: {"ko":"친구 초대","en":"Invite friends","ja":"友だちを招待","zh":"邀請朋友","de":"Freunde einladen","fr":"Inviter des amis","es":"Invita a tus amigos"},
     both_body: {
-      ko: "무료 등록 후 보유 열람권을 확인하고 읽을 책을 선택하세요. 친구에게 카카오톡·문자(SMS)·X로 전하기만 해도 책 1권을 무료로 더 보실 수 있고(하루 최대 2장!), 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!",
-      en: "Just enter your email — 1 free book credit is added instantly, and you can open any book right there without visiting your inbox. Just send your link to a friend on WhatsApp · LINE — 1 more free book each time (up to 2 a day)! When your friend opens it and completes email sign-up, you get 3 more free books!",
-      ja: "メールアドレスを入れるだけで、無料閲覧券1枚がすぐ付与 — 受信箱を見に行かずともその場で好きな本1冊を開けます。友だちに LINE・カカオトークで送るだけでも1冊ふえます（1日最大2枚）！友だちがリンクを開いてメール登録（登録完了）してくれたら、さらに3冊プレゼント！",
-      zh: "只要填信箱，免費閱覽券 1 張立即贈送 — 不必去收件匣，當場任選 1 本書直接打開。把連結傳給朋友（LINE、WhatsApp 都可以）就能多 1 本（每天最多 2 張）！朋友點開並完成信箱註冊（註冊完成），再送您 3 本書！"
+"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."
+
+
+
     },
-    viral_share_title: { ko: "친구에게 카카오톡·문자(SMS)·X로 전하기만 해도 책 1권을 무료로 더 보실 수 있어요 (하루 최대 2장)! 친구가 들어와 이메일 등록(가입 완료)까지 하면 3권을 더 드립니다!", en: "Just send your link to a friend on WhatsApp · LINE — 1 more free book each time (up to 2 a day)! When your friend opens it and completes email sign-up, 3 more free books!", ja: "友だちに LINE・カカオトークで送るだけで無料で読める本が1冊ふえます（1日最大2枚）！友だちがリンクを開いてメール登録（登録完了）してくれたら、さらに3冊！", zh: "只要把連結傳給朋友（LINE、WhatsApp 都可以），就多免費看 1 本書（每天最多 2 張）！朋友點開並完成信箱註冊（註冊完成），再送您 3 本書！" },
+    viral_share_title: {"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."},
     viral_kakao: { ko: "카카오톡", en: "KakaoTalk", ja: "カカオトーク", zh: "KakaoTalk" },
     viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
     viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
@@ -484,8 +484,8 @@
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
     credit_breakdown: { ko: "보유 열람권 합계 {T}장 = 회원 열람권 {S}장 + 보너스 {B}장", en: "Total free credits: {T} = member credits {S} + bonus {B}", ja: "無料閲覧券 合計 {T}枚 = 会員閲覧券 {S}枚 + ボーナス {B}枚", zh: "免費閱覽券合計 {T} 張 = 會員閱覽券 {S} 張 + 獎勵 {B} 張" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
-    free_reader_share_title: { ko: "친구에게 전하기만 해도 +1장(하루 최대 2장) · 친구 가입 시 +3장!", en: "Share with a friend for +1 free book (max 2 a day) · +3 more when they sign up!", ja: "友だちに送るだけで+1枚（1日最大2枚）· 友だち登録でさらに+3枚！", zh: "傳給朋友就多+1本（每天最多 2 張）· 朋友完成註冊再送+3本！" },
-    no_credits_hint2: { ko: "아직 무료 열람권이 없어요. 이메일을 등록하면 바로 1장, 공유 버튼으로 친구에게 전하면 바로 1장(하루 최대 2장), 친구가 이메일 등록(가입 완료)하면 3장 더!", en: "No free credits yet. Sign up with email to get 1 instantly, or share your invite link → 1 free book right away (max 2 a day), and 3 more when your friend completes email sign-up!", ja: "無料閲覧券はまだありません。メール登録ですぐ1枚、シェアボタンで友だちに送るとすぐ1枚（1日最大2枚）、友だちがメール登録（登録完了）するとさらに3枚！", zh: "還沒有免費閱覽券。信箱註冊立刻 +1 張，或用分享按鈕傳給朋友立刻 +1 張（每天最多 2 張），朋友完成信箱註冊再 +3 張！" }
+    free_reader_share_title: {"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."},
+    no_credits_hint2: {"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."},
   };
   function cx(key, lang) {
     lang = normLang(lang || currentLang());
@@ -511,7 +511,7 @@
       TOKEN_EXPIRED: "세션이 만료되었습니다. 이메일로 내 초대 링크·무료 열람권을 다시 받아 주세요.",
       ACCOUNT_DISABLED: "이용할 수 없는 계정입니다.", NOT_FOUND: "도서를 찾을 수 없습니다.",
       NOT_REDEEMABLE: "이 책은 무료 열람권 대상이 아닙니다. 무료 책은 그냥 보시면 됩니다.",
-      ALREADY_UNLOCKED: "이미 무료 열람권으로 열어 둔 책입니다.", NO_CREDITS: "무료 열람권이 없습니다. 친구 1명을 초대하면 1장이 생깁니다.",
+      ALREADY_UNLOCKED: "이미 무료 열람권으로 열어 둔 책입니다.", NO_CREDITS: "내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.",
       INVALID_CODE: "추천 코드를 찾을 수 없습니다.",
       INVALID_MAGIC: "매직 링크가 만료되었거나 이미 사용되었습니다. 이메일로 다시 받아 주세요.",
       INVALID_CLAIM: "인증 링크가 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.",
@@ -530,7 +530,7 @@
       TOKEN_EXPIRED: "Your session has expired. Request a magic link by email to continue.",
       ACCOUNT_DISABLED: "This account is not available.", NOT_FOUND: "Book not found.",
       NOT_REDEEMABLE: "This book is not eligible for a free credit. Free books can be read without one.",
-      ALREADY_UNLOCKED: "This book is already unlocked with a credit.", NO_CREDITS: "You have no free credits. Invite one friend to get one.",
+      ALREADY_UNLOCKED: "This book is already unlocked with a credit.", NO_CREDITS: "Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.",
       INVALID_CODE: "Referral code not found.",
       INVALID_MAGIC: "This magic link has expired or was already used. Please request a new one by email.",
       INVALID_CLAIM: "This verification link is invalid. Please request a new link by email.",
@@ -549,7 +549,7 @@
       TOKEN_EXPIRED: "セッションの有効期限が切れました。メールでマジックリンクを再送してください。",
       ACCOUNT_DISABLED: "このアカウントは利用できません。", NOT_FOUND: "本が見つかりません。",
       NOT_REDEEMABLE: "この本は無料閲覧券の対象外です。無料の本はそのままお読みいただけます。",
-      ALREADY_UNLOCKED: "すでに閲覧券で開いた本です。", NO_CREDITS: "無料閲覧券がありません。友だち1名を紹介すると1枚もらえます。",
+      ALREADY_UNLOCKED: "すでに閲覧券で開いた本です。", NO_CREDITS: "紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。",
       INVALID_CODE: "紹介コードが見つかりません。",
       INVALID_MAGIC: "マジックリンクの有効期限が切れているか、すでに使用されています。メールで再度受け取ってください。",
       INVALID_CLAIM: "認証リンクが正しくありません。メールで新しいリンクを受け取ってください。",
@@ -568,7 +568,7 @@
       TOKEN_EXPIRED: "工作階段已逾時，請以電子郵件重新取得魔術連結。",
       ACCOUNT_DISABLED: "此帳號無法使用。", NOT_FOUND: "找不到書籍。",
       NOT_REDEEMABLE: "此書不適用免費閱覽券。免費書可直接閱讀。",
-      ALREADY_UNLOCKED: "此書已以免費閱覽券開啟。", NO_CREDITS: "目前沒有免費閱覽券。推薦 1 位朋友即可獲得 1 張。",
+      ALREADY_UNLOCKED: "此書已以免費閱覽券開啟。", NO_CREDITS: "每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。",
       INVALID_CODE: "找不到推薦代碼。",
       INVALID_MAGIC: "魔術連結已過期或已使用過，請重新以電子郵件申請。",
       INVALID_CLAIM: "驗證連結不正確，請重新以電子郵件取得新連結。",
@@ -587,7 +587,7 @@
       TOKEN_EXPIRED: "Ihre Sitzung ist abgelaufen. Bitte fordern Sie per E-Mail einen Magic Link an.",
       ACCOUNT_DISABLED: "Dieses Konto ist nicht verfügbar.", NOT_FOUND: "Buch nicht gefunden.",
       NOT_REDEEMABLE: "Dieses Buch ist nicht für einen Gratis-Pass geeignet. Gratis-Bücher können ohne Pass gelesen werden.",
-      ALREADY_UNLOCKED: "Dieses Buch ist bereits mit einem Pass freigeschaltet.", NO_CREDITS: "Sie haben keine Gratis-Pässe. Laden Sie einen Freund ein, um einen zu erhalten.",
+      ALREADY_UNLOCKED: "Dieses Buch ist bereits mit einem Pass freigeschaltet.", NO_CREDITS: "Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.",
       INVALID_CODE: "Empfehlungscode nicht gefunden.",
       INVALID_MAGIC: "Dieser Magic Link ist abgelaufen oder wurde bereits verwendet. Bitte fordern Sie per E-Mail einen neuen an.",
       INVALID_CLAIM: "Dieser Bestätigungslink ist ungültig. Bitte fordern Sie per E-Mail einen neuen Link an.",
@@ -606,7 +606,7 @@
       TOKEN_EXPIRED: "Votre session a expiré. Demandez un lien magique par e-mail pour continuer.",
       ACCOUNT_DISABLED: "Ce compte n’est pas disponible.", NOT_FOUND: "Livre introuvable.",
       NOT_REDEEMABLE: "Ce livre n’est pas éligible à un crédit gratuit. Les livres gratuits se lisent sans crédit.",
-      ALREADY_UNLOCKED: "Ce livre est déjà débloqué avec un crédit.", NO_CREDITS: "Vous n’avez pas de crédit gratuit. Invitez un ami pour en obtenir un.",
+      ALREADY_UNLOCKED: "Ce livre est déjà débloqué avec un crédit.", NO_CREDITS: "Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.",
       INVALID_CODE: "Code de parrainage introuvable.",
       INVALID_MAGIC: "Ce lien magique a expiré ou a déjà été utilisé. Veuillez en demander un nouveau par e-mail.",
       INVALID_CLAIM: "Ce lien de vérification est invalide. Veuillez demander un nouveau lien par e-mail.",
@@ -625,7 +625,7 @@
       TOKEN_EXPIRED: "Tu sesión ha caducado. Solicita un enlace mágico por correo para continuar.",
       ACCOUNT_DISABLED: "Esta cuenta no está disponible.", NOT_FOUND: "Libro no encontrado.",
       NOT_REDEEMABLE: "Este libro no es válido para un pase gratis. Los libros gratis se leen sin pase.",
-      ALREADY_UNLOCKED: "Este libro ya está desbloqueado con un pase.", NO_CREDITS: "No tienes pases gratis. Invita a un amigo para conseguir uno.",
+      ALREADY_UNLOCKED: "Este libro ya está desbloqueado con un pase.", NO_CREDITS: "Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.",
       INVALID_CODE: "Código de referido no encontrado.",
       INVALID_MAGIC: "Este enlace mágico ha caducado o ya se usó. Solicita uno nuevo por correo.",
       INVALID_CLAIM: "Este enlace de verificación no es válido. Solicita un enlace nuevo por correo.",
@@ -1092,13 +1092,13 @@
   };
 
   var REF_HEADLINE = {
-    ko: "친구에게 전하기만 해도 +1장(하루 최대 2장) · 친구가 가입하면 +3장!",
-    en: "Share with a friend for +1 free book (max 2 a day) · +3 more when they sign up!",
-    ja: "友だちに送るだけで+1枚（1日最大2枚）· 友だちが登録するとさらに+3枚！",
-    zh: "傳給朋友就多+1張（每天最多 2 張）· 朋友完成註冊再送+3張！",
-    de: "Mit einem Freund teilen: +1 Gratis-Buch (max. 2 pro Tag) · +3 mehr, wenn er sich anmeldet!",
-    fr: "Partagez avec un ami : +1 livre gratuit (max. 2 par jour) · +3 de plus quand il s’inscrit !",
-    es: "Comparte con un amigo: +1 libro gratis (máx. 2 al día) · ¡+3 más cuando se registre!"
+"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."
+
+
+
+
+
+
   };
 
   var REF_ABUSE_NOTE = {
@@ -1322,50 +1322,50 @@
       '<button type="button" class="km-btn km-btn--ghost km-btn--block km-signup-login" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>";
   }
 
-  var AIM_TXT = {
-    ko: { badge: "① 1순위 미션 · AD", title: "무료 회원 가입 후 돌아오면 무료 열람권 5장 받기",
-    desc: "피클 AI 무료 시작 후 이 화면으로 돌아오면 원하는 책 5권이 열람권으로 바로 지급됩니다. (무료 로그인 후 지급)",
-    btn: "🥒 무료 회원 가입하고 무료 열람권 5장 받기 →",
-    done: "✅ AI 미션 완료 — 무료 로그인(이메일) 확인 후 무료 열람권 5장이 지급됐어요!",
-    aux: "② 더 필요하면 — 친구에게 추천해 보세요 (+1장)" },
-    en: { badge: "① Top partner mission · AD", title: "Free sign-up, then come back → 5 free book passes",
-    desc: "Open {partner} in a new tab, complete your free sign-up and come back to this page — 5 free book passes are added automatically. — free sign-in (email) required",
-    btn: "✨ Sign up free with {partner} → 5 free book passes",
-    done: "✅ Mission complete — 5 free book passes added after free sign-in (email)!",
-    aux: "② Need more? — Recommend to a friend (+1 pass)" },
-    ja: { badge: "① 最優先パートナーミッション・AD", title: "無料会員登録して戻ると無料閲覧券5枚",
-    desc: "新しいタブで {partner} の無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。（無料ログイン後に付与）",
-    btn: "✨ {partner} に無料会員登録 → 無料閲覧券5枚",
-    done: "✅ ミッション完了 — 無料ログイン（メール）後に無料閲覧券5枚が付与されました！",
-    aux: "② もっと必要なら — 友だちに紹介してみましょう（+1枚）" },
-    zh: { badge: "① 首要任務 · AD", title: "免費註冊合作夥伴後回到本頁 → 送 5 張免費閱覽券",
-    desc: "在新分頁開啟 {partner} 完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。（需免費登入後發放）",
-    btn: "✨ 免費註冊 {partner} → 5 張閱覽券",
-    done: "✅ 任務完成 — 免費登入（電子郵件）後已贈送 5 張免費閱覽券！",
-    aux: "② 還不夠？— 推薦給朋友（+1 張）" },
-    de: { badge: "① Top-Partnermission · Werbung", title: "Kostenlos registrieren und zurückkehren → 5 Gratis-Buch-Pässe",
-    desc: "Öffnen Sie {partner} in einem neuen Tab, registrieren Sie sich kostenlos und kehren Sie auf diese Seite zurück — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich",
-    btn: "✨ {partner} kostenlos registrieren → 5 Gratis-Buch-Pässe",
-    done: "✅ Mission abgeschlossen — 5 Gratis-Buch-Pässe nach kostenloser Anmeldung (E-Mail) gutgeschrieben!",
-    aux: "② Mehr nötig? — Empfehlen Sie uns an einen Freund weiter (+1 Pass)" },
-    fr: { badge: "① Mission partenaire prioritaire · Publicité", title: "Inscription gratuite puis retour → 5 crédits livres gratuits",
-    desc: "Ouvrez {partner} dans un nouvel onglet, terminez l’inscription gratuite puis revenez sur cette page — 5 crédits livres gratuits pour n’importe quel titre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise",
-    btn: "✨ Inscription gratuite à {partner} → 5 crédits livres gratuits",
-    done: "✅ Mission terminée — 5 crédits livres gratuits ajoutés après connexion gratuite (e-mail) !",
-    aux: "② Besoin de plus ? — Recommandez-nous à un ami (+1 crédit)" },
-    es: { badge: "① Misión de socio prioritaria · Anuncio", title: "Registro gratis y vuelve → 5 pases de libro gratis",
-    desc: "Abre {partner} en una pestaña nueva, completa el registro gratuito y vuelve a esta página — se añaden automáticamente 5 pases de libro gratis para cualquier título. — es necesario iniciar sesión gratis (correo)",
-    btn: "✨ Registro gratis en {partner} → 5 pases de libro gratis",
-    done: "✅ Misión completada — ¡5 pases de libro gratis añadidos tras iniciar sesión gratis (correo)!",
-    aux: "② ¿Necesitas más? — Recomiéndanos a un amigo (+1 pase)" }
-  };
+  var AIM_TXT={"ko":{"badge":"고급·최고 난이도 열기","title":"피클","desc":"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.","btn":"미션 시작","done":"보상을 받았어요","aux":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요."},"en":{"badge":"Unlock Advanced and Expert","title":"Pickle AI","desc":"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","btn":"Start mission","done":"Reward received","aux":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends."},"ja":{"badge":"上級・最上級を遊ぶ","title":"ピクル AI","desc":"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。","btn":"ミッションを始める","done":"特典を受け取りました","aux":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。"},"zh":{"badge":"解鎖進階與最高難度","title":"{partner}","desc":"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。","btn":"開始任務","done":"已領取獎勵","aux":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。"},"de":{"badge":"Die beiden höchsten Spielstufen freischalten","title":"{partner}","desc":"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.","btn":"Aufgabe starten","done":"Belohnung erhalten","aux":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen."},"fr":{"badge":"Débloquer les deux niveaux les plus difficiles","title":"{partner}","desc":"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.","btn":"Lancer la mission","done":"Récompense reçue","aux":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages."},"es":{"badge":"Desbloquea los dos niveles más difíciles","title":"{partner}","desc":"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.","btn":"Empezar misión","done":"Premio recibido","aux":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function aiMissionCfg(lang) {
     lang = normLang(lang);
-    if (lang === "ko") {
-      var purl = "https://pickle.com/i/QB4RWFP2K5KR";
-      try { purl = (window.MONETIZE && window.MONETIZE.pickle && window.MONETIZE.pickle.url) || purl; } catch (e) {}
-      return { url: purl, partner: "피클" };
-    }
+    if (/^(ko|en|ja)$/.test(lang))return {"ko":{"partner":"피클","url":"https://pickle.com/i/QB4RWFP2K5KR"},"en":{"partner":"Pickle AI","url":"https://pickle.com/i/QB4RWFP2K5KR"},"ja":{"partner":"ピクル AI","url":"https://pickle.com/i/QB4RWFP2K5KR"},"zh":{"partner":"合作夥伴","url":"https://pickle.com/i/QB4RWFP2K5KR"},"de":{"partner":"Partner","url":"https://pickle.com/i/QB4RWFP2K5KR"},"fr":{"partner":"Partenaire","url":"https://pickle.com/i/QB4RWFP2K5KR"},"es":{"partner":"Colaborador","url":"https://pickle.com/i/QB4RWFP2K5KR"}}[lang];
+
+
+
+
     var g = globalAiOffer(lang);
     if (g && g.url) return { url: g.url, partner: g.partner || g.name || "Partner", offer: g };
     return null;
@@ -1373,18 +1373,18 @@
   function aiMissionCardHtml(lang) {
     lang = normLang(lang);
     var cfg = aiMissionCfg(lang);
-    if (!cfg) return "";
+    if(!cfg || (location.pathname.startsWith('/read/')&&!cfg.offer))return '';
     var t = AIM_TXT[lang] || AIM_TXT[fallbackLang(lang)] || AIM_TXT.ko;
     var done = missionAiDone();
     var of = cfg.offer || null;
-    var title = (of && of.mTitle) ? String(of.mTitle).replace("{partner}", cfg.partner) : String(t.title).replace("{partner}", cfg.partner);
-    var desc = (of && of.mDesc) ? String(of.mDesc).replace("{partner}", cfg.partner) : String(t.desc).replace("{partner}", cfg.partner);
-    var btn = (of && of.mBtn) ? String(of.mBtn).replace("{partner}", cfg.partner) : String(t.btn).replace("{partner}", cfg.partner);
+    var title=cfg.partner,desc=t.desc,btn=t.btn;
+
+
     var pool = offerPoolFor(lang);
     var rot = (lang !== "ko" && pool.length > 1)
       ? '<button type="button" class="km-aimis__more" data-km-act="offer-rotate" data-km-offer-lang="' + esc(lang) + '" data-km-offer-rotate="1">' + esc(OFFER_MORE_TXT[lang] || OFFER_MORE_TXT.en) + '</button>'
       : '';
-    var linkAttrs = (lang === "ko")
+    var linkAttrs = (!of)
       ? 'data-mz-pickle-link="1" data-km-ai-link="1"'
       : 'data-mz-pickle-link="1" data-mz-global-ai="1" data-km-offer-id="' + esc((of && of.id) || cfg.partner) + '" data-km-ai-link="1"';
     return '<section class="km-mcard km-aimis' + (done ? " is-done" : "") + '" id="km-ai-mission" data-km-ai-mission="1" data-km-offer-id="' + esc((of && of.id) || cfg.partner) + '">' +
@@ -1423,7 +1423,7 @@
   function offerMarkDone(id) { if (!id) return; try { var o = offerDoneMap(); o[id] = Date.now(); lsSet(OFFER_DONE_KEY, JSON.stringify(o)); } catch (e) {} }
   function offerIsDone(id, map) { var t = Number((map || offerDoneMap())[id] || 0); return !!(t && (Date.now() - t) < OFFER_DONE_TTL); }
   function offerPoolFor(lang) {
-    var key = offerBaseLang(lang);
+    if (/^(ko|en|ja)$/.test(lang))return [];    var key = offerBaseLang(lang);
     try {
       var g = window.MONETIZE && window.MONETIZE.globalAI;
       if (!g) return [];
@@ -1836,34 +1836,34 @@
     es: "🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})"
   };
 
-  var CREDIT_SUB = {
-    ko: { gT: "📣 이메일 등록하면 무료 열람권 1장! 친구에게 전하면 1장 더(하루 최대 2장) · 초대받은 친구가 이메일 등록(가입 완료)하면 3장 더!",
-          gB: "이메일 등록(무료)",
-          lT: "📣 친구에게 카카오톡·문자(SMS)·X로 전하기만 해도 무료 열람권 1장을 더 받으실 수 있어요(하루 최대 2장)! 초대받은 친구가 이메일 등록(가입 완료)하면 3장 더 드립니다!",
-          done: "✅ 공유할 때마다 +1장(하루 최대 2장) — 친구가 가입하면 3장 더!",
-          note: "※ 이 스토어 전용 추천 링크로 전해야 지급됩니다" },
-    en: { gT: "📣 Sign up with email → 1 free book! Send it to a friend → 1 more (max 2 a day) · your friend completes email sign-up → 3 more!",
-          gB: "Sign up free",
-          lT: "📣 Just send your link to a friend on WhatsApp · LINE → 1 more free book (up to 2 a day). When your friend completes email sign-up, you get 3 more free books!",
-          done: "✅ +1 free book per share (max 2 a day) — 3 more when your friend signs up by email!",
-          note: "※ Only this store's own referral link  counts" },
-    ja: { gT: "📣 メール登録で無料閲覧券1枚！友だちに送ると1枚ふえ（1日最大2枚）・友だちがメール登録（登録完了）するとさらに3枚！",
-          gB: "メール登録（無料）",
-          lT: "📣 友だちに LINE・カカオトークで送るだけで無料閲覧券が1枚ふえます（1日最大2枚）！友だちがメール登録（登録完了）してくれたら、さらに3枚！",
-          done: "✅ シェアするたびに＋1枚（1日最大2枚）— 友だちが登録すると＋3枚！",
-          note: "※ このストア専用の紹介リンクからの招待が対象です" },
-    zh: { gT: "📣 填信箱註冊送免費閱覽券 1 張！傳給朋友多送 1 張（每天最多 2 張）· 朋友完成信箱註冊再送 3 張！",
-          gB: "免費信箱註冊",
-          lT: "📣 只要把連結傳給朋友（LINE、WhatsApp 都可以），就能多免費看 1 本（每天最多 2 張）。朋友點開並完成信箱註冊（註冊完成），再送您 3 本！",
-          done: "✅ 每分享一次 +1 張（每天最多 2 張）— 朋友完成註冊再 +3 張！",
-          note: "※ 僅限使用本商店專屬推薦連結邀請才計入" }
-  };
-  var SHARE_REWARD_TXT = {
-    ko: "🎉 공유 완료! 무료 열람권 +1장이 더 쌓였어요 (남은 {N}장)",
-    en: "🎉 Shared! +1 free book has been added (now {N})",
-    ja: "🎉 シェア完了！無料閲覧券が＋1枚ふえました（残り{N}枚）",
-    zh: "🎉 分享完成！免費閱覽券再 +1 張（目前 {N} 張）"
-  };
+  var CREDIT_SUB={"ko":{"gT":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","gB":"무료 이메일 로그인","lT":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","done":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","note":"공유·방문만으로는 지급되지 않아요. 구독 중에는 두 난이도 모두 무제한이에요."},"en":{"gT":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","gB":"Sign in free with email","lT":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","done":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","note":"Sharing or visiting alone earns nothing. Subscribers always have access to both levels."},"ja":{"gT":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","gB":"メールで無料ログイン","lT":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","done":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","note":"共有やアクセスだけでは特典は付きません。定期購読中はどちらの難易度も無制限です。"},"zh":{"gT":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","gB":"使用電子郵件免費登入","lT":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","done":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","note":"只分享或瀏覽不會獲得獎勵。訂閱期間可無限暢玩這兩種難度。"},"de":{"gT":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","gB":"Kostenlos per E-Mail anmelden","lT":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","done":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","note":"Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind beide Stufen unbegrenzt verfügbar."},"fr":{"gT":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","gB":"Connexion gratuite par e-mail","lT":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","done":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","note":"Un simple partage ou une visite ne suffit pas. Avec un abonnement, ces deux niveaux sont accessibles sans limite."},"es":{"gT":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.","gB":"Inicia sesión gratis con tu correo","lT":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.","done":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.","note":"Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso ilimitado a ambos niveles."}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   function creditShareRowHtml(lang, link, text) {
     if (!link) return "";
@@ -1910,101 +1910,101 @@
       '<span class="km-credit-sub__note">' + esc(S.note) + "</span></div>";
   }
 
-  function shareRewardDoneLocal() {
-    var m = state.member || {};
-    var id = String(m.member_id || m.email || "");
-    var v = lsGet(K.share) || "";
-    if (!v) return false;
-    if (v === "1") return true;
-    return !!id && v === id;
-  }
-  function markShareRewardLocal(m) {
-    m = m || state.member || {};
-    lsSet(K.share, String(m.member_id || m.email || "1"));
-  }
-  var SHARE_CAP_TXT = {
-    de: "Du hast heute beide Belohnungen fürs Teilen erhalten. Morgen geht es weiter.",
-    fr: "Vous avez reçu les deux récompenses de partage du jour. À demain !",
-    es: "Ya recibiste las dos recompensas de hoy por compartir. Mañana podrás volver a recibirlas.",
-    ko: "오늘은 공유 보상을 하루 최대 2회까지 받았어요. 내일 다시 받을 수 있어요.",
-    en: "Today's share reward 2/2 complete — you can get it again tomorrow",
-    ja: "本日のシェア報酬 2/2枚完了 — 明日また受け取れます",
-    zh: "今日分享獎勵 2/2 張已完成 — 明天可再領取"
-  };
-  var shareRewardBusy = false;
-  function grantShareReward(lang) {
-    if (!isLoggedIn() || !state.member) return;
-    if (!hasApi() || !state.token) return;
-    if (shareRewardBusy) return;
-    var l = normLang(lang || currentLang());
+  function shareRewardDoneLocal(){return Number((state.member||{}).referral_count)>0} function armShareReward(lang,kind,task){if(task)Promise.resolve(task).catch(function(){})} function settleShareReward(){}
 
-    shareRewardBusy = true;
-    apiPost("share_reward", { token: state.token, lang: l }).then(function (data) {
-      shareRewardBusy = false;
-      if (data && data.member) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
-      if (data && (data.already || data.granted)) markShareRewardLocal(data.member || state.member);
-      if (data && data.granted) {
 
-        toast(nfmt(SHARE_REWARD_TXT[l] || SHARE_REWARD_TXT.ko, memberCreditCount()), 4500);
-        try { if (window.KTlLoop && KTlLoop.parade) KTlLoop.parade(1, 'share'); if (window.KTlLoop && KTlLoop.refreshBadges) KTlLoop.refreshBadges(true); } catch (ePP) {}
-      }
-      try { document.dispatchEvent(new CustomEvent("km:member", { detail: { member: state.member, token: state.token } })); } catch (e) {}
-      try { refreshGates(); mountProductCta(); renderGateCreditCta(); mountReaderShare(pathInfo()); fillReferralBlocks(); } catch (e) {}
-    }).catch(function (err) {
-      shareRewardBusy = false;
-      if (err && (err.code === "INVALID_TOKEN" || err.code === "TOKEN_EXPIRED")) { clearSession(); return; }
-      if (err && err.code === "SHARE_DAILY_CAP") {
-        toast(SHARE_CAP_TXT[l] || SHARE_CAP_TXT.en, 4400);
-        return;
-      }
-      if (err && err.code === "SHARE_TOO_SOON") {
-        cancelShareRewardServer(l);
-        toast(SHARE_SHORT_TXT[l] || SHARE_SHORT_TXT.en, 3200);
-      }
-    });
-  }
-  var sharePending = null;
-  var SHARE_SHORT_TXT = {
-    ko: "친구에게 추천 링크를 보낸 뒤 열람권 1장이 지급됩니다",
-    en: "Send your referral link to a friend, and 1 free book pass will be granted",
-    ja: "友だちに紹介リンクを送ると、閲覧券1枚が付与されます",
-    zh: "把推薦連結傳給朋友後，就會贈送 1 張閱覽券"
-  };
-  function armShareReward(lang, kind, task) {
-    if(task)task.catch(function(){});
-    if (!isLoggedIn() || !state.member) return;
-    var l = normLang(lang || currentLang());
-    if(!hasApi()||!state.token||shareRewardBusy)return;
-    var p=sharePending={lang:l,token:state.token,native:!!task};
-    if(task){
-      function done(cancelled){
-        if(sharePending!==p)return;
-        p.native=false;p.cancelled=cancelled;
-        settleShareReward();
-      }
-      task.then(function(){done(false);},function(){done(true);});
-    }
-    p.start=apiPost("share_start",{token:p.token,lang:l}).catch(function(){return null;});
-  }
-  function cancelShareRewardServer(lang) {
-    try { if (isLoggedIn() && state.token && hasApi()) apiPost("share_cancel", { token: state.token, lang: normLang(lang || currentLang()) }).catch(function () {}); } catch (e) {}
-  }
-  function settleShareReward() {
-    if (!sharePending || sharePending.native) return;
-    try { if (document.visibilityState === "hidden") return; } catch (e) {}
-    var p = sharePending;
-    sharePending = null;
-    p.start.then(function(data){
-      if(p.token!==state.token || sharePending || !isLoggedIn())return;
-      if(data && (data.share_daily_left===0 || (data.share_daily_cap>0 && data.share_daily_used>=data.share_daily_cap))){
-        toast(SHARE_CAP_TXT[p.lang] || SHARE_CAP_TXT.en,4400);
-        cancelShareRewardServer(p.lang);
-        return;
-      }
-      if(p.cancelled){cancelShareRewardServer(p.lang);return;}
-      if(data && data.started)grantShareReward(p.lang);
-    });
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var CREDIT_USED_PICKLE = {
     ko: "🎁 무료 열람권 사용 — 책이 열렸습니다 (남은 {N}장)",
     en: "🎁 Free book pass used — the book is unlocked ({N} left)",
@@ -2014,7 +2014,7 @@
 
   function pickleEngineLang() {
     var l = currentLang();
-    if (l === "ko") return "ko";
+    if (/^(ko|en|ja)$/.test(l))return l;
     try {
       if (offerPoolFor(l).length) return l;
     } catch (e) {}
@@ -2108,7 +2108,7 @@
     return !!(current && current.pickle_bonus && current.pickle_bonus.granted);
   }
   function missionShareDone() {
-    try { if (shareRewardDoneLocal()) return true; } catch (e) {}
+
     var m = state.member || {};
     return Number(m.referral_count) >= 1;
   }
@@ -2533,57 +2533,57 @@
     row.querySelector(".km-banner__in").setAttribute("data-lang", lang);
   }
 
-  var REFW = {
-    ko: {
-      badge: "🎉 친구 초대 링크로 오셨어요 · 무료",
-      title: "지금 가입하면 무료 — 무료 열람권 총 6장!",
-      s1t: "① 피클 AI 무료 가입 → 무료 열람권 <b>5장</b> 받기",
-      s1b: "🥒 무료 회원 가입하고 무료 열람권 5장 받기 →",
-      s1n: "새 창에서 피클 AI 무료 가입을 마치고 이 화면으로 돌아오면 5장이 자동으로 들어와요.",
-      s2t: "② 이메일 1초 등록 → <b>+1장 더</b> (총 6장!)",
-      btn: "🎁 이메일 넣고 바로 +1장 받기 →",
-      note: "이메일을 넣으면 무료 열람권 1장이 그 자리에서 바로 지급되고, 초대해 준 친구도 1권 무료로 열립니다."
-    },
-    en: {
-      badge: "🎉 You're here by a friend's invite · free",
-      title: "Sign up free — get your free book pass!",
-      s1t: "① Free email sign-up in 1 second → <b>1 free book pass</b>",
-      btn: "🎁 Enter your email and get +1 pass now →",
-      s2t: "② Share with a friend → <b>+1 more</b> (your friend gets 1 free book too!)",
-      s1tG: "① Join {partner} free → get <b>5 free passes</b>",
-      s1bG: "🎁 Start {partner} free and get 5 passes →",
-      s1nG: "Finish your free sign-up with {partner} in the new tab and come back — 5 passes are added automatically.",
-      s2tG: "② Free email sign-up in 1 second → <b>+1 more</b> (6 total!)",
-      btnG: "🎁 Sign up in 1 second and get +1 more →",
-      note: "Enter your email and your 1 free book credit is added on the spot — the friend who invited you also gets a book free."
-    },
-    ja: {
-      badge: "🎉 友だちの招待リンクから来られました · 無料",
-      title: "今すぐ登録で 無料 — 無料閲覧券をプレゼント！",
-      s1t: "① メールで1秒無料登録 → <b>無料閲覧券1枚</b>",
-      btn: "🎁 メールを入れてすぐ +1枚もらう →",
-      s2t: "② 友だちにシェア → <b>もう＋1枚</b>（友だちも1冊無料！）",
-      s1tG: "① {partner} を無料で始める → <b>無料閲覧券5枚</b>",
-      s1bG: "🎁 {partner} を無料で始めて5枚もらう →",
-      s1nG: "新しいタブで {partner} の無料登録を済ませてこの画面に戻ると、5枚が自動で付与されます。",
-      s2tG: "② メールで1秒無料登録 → <b>もう＋1枚</b>（合計6枚！）",
-      btnG: "🎁 メールを入れてすぐ +1枚もらう →",
-      note: "メールアドレスを入れると無料閲覧券1枚がその場ですぐ付与され、招待した友だちも1冊無料で読めます。"
-    },
-    zh: {
-      badge: "🎉 您由朋友的邀請連結而來 · 免費",
-      title: "現在註冊 免費 — 免費閱覽券馬上送！",
-      s1t: "① 信箱 1 秒免費註冊 → <b>免費閱覽券 1 張</b>",
-      btn: "🎁 填信箱立刻拿 +1 張 →",
-      s2t: "② 分享給朋友 → <b>再 +1 張</b>（朋友也免費 1 本！）",
-      s1tG: "① 免費加入 {partner} → <b>免費閱覽券 5 張</b>",
-      s1bG: "🎁 免費開始 {partner} 拿 5 張 →",
-      s1nG: "在新分頁完成 {partner} 免費註冊後回到本頁，5 張會自動發放。",
-      s2tG: "② 信箱 1 秒免費註冊 → <b>再 +1 張</b>（共 6 張！）",
-      btnG: "🎁 填信箱立刻拿 +1 張 →",
-      note: "填入信箱，免費閱覽券 1 張立即當場贈送，邀請您的朋友也能免費讀 1 本。"
-    }
-  };
+  var REFW={"ko":{"badge":"친구 초대","title":"무료 이메일 로그인","s1t":"고급·최고 난이도 열기","s1b":"피클 · 미션 시작","s1n":"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.","s2t":"무료 이메일 로그인","btn":"무료 이메일 로그인","s1tG":"고급·최고 난이도 열기","s1bG":"{partner} · 미션 시작","s1nG":"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.","s2tG":"무료 이메일 로그인","btnG":"무료 이메일 로그인","note":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요."},"en":{"badge":"Invite friends","title":"Sign in free with email","s1t":"Unlock Advanced and Expert","s1b":"Pickle AI · Start mission","s1n":"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","s2t":"Sign in free with email","btn":"Sign in free with email","s1tG":"Unlock Advanced and Expert","s1bG":"{partner} · Start mission","s1nG":"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","s2tG":"Sign in free with email","btnG":"Sign in free with email","note":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends."},"ja":{"badge":"友だちを招待","title":"メールで無料ログイン","s1t":"上級・最上級を遊ぶ","s1b":"ピクル AI · ミッションを始める","s1n":"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。","s2t":"メールで無料ログイン","btn":"メールで無料ログイン","s1tG":"上級・最上級を遊ぶ","s1bG":"{partner} · ミッションを始める","s1nG":"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。","s2tG":"メールで無料ログイン","btnG":"メールで無料ログイン","note":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。"},"zh":{"badge":"邀請朋友","title":"使用電子郵件免費登入","s1t":"解鎖進階與最高難度","s1b":"合作夥伴 · 開始任務","s1n":"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。","s2t":"使用電子郵件免費登入","btn":"使用電子郵件免費登入","s1tG":"解鎖進階與最高難度","s1bG":"{partner} · 開始任務","s1nG":"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。","s2tG":"使用電子郵件免費登入","btnG":"使用電子郵件免費登入","note":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。"},"de":{"badge":"Freunde einladen","title":"Kostenlos per E-Mail anmelden","s1t":"Die beiden höchsten Spielstufen freischalten","s1b":"Partner · Aufgabe starten","s1n":"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.","s2t":"Kostenlos per E-Mail anmelden","btn":"Kostenlos per E-Mail anmelden","s1tG":"Die beiden höchsten Spielstufen freischalten","s1bG":"{partner} · Aufgabe starten","s1nG":"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.","s2tG":"Kostenlos per E-Mail anmelden","btnG":"Kostenlos per E-Mail anmelden","note":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen."},"fr":{"badge":"Inviter des amis","title":"Connexion gratuite par e-mail","s1t":"Débloquer les deux niveaux les plus difficiles","s1b":"Partenaire · Lancer la mission","s1n":"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.","s2t":"Connexion gratuite par e-mail","btn":"Connexion gratuite par e-mail","s1tG":"Débloquer les deux niveaux les plus difficiles","s1bG":"{partner} · Lancer la mission","s1nG":"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.","s2tG":"Connexion gratuite par e-mail","btnG":"Connexion gratuite par e-mail","note":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages."},"es":{"badge":"Invita a tus amigos","title":"Inicia sesión gratis con tu correo","s1t":"Desbloquea los dos niveles más difíciles","s1b":"Colaborador · Empezar misión","s1n":"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.","s2t":"Inicia sesión gratis con tu correo","btn":"Inicia sesión gratis con tu correo","s1tG":"Desbloquea los dos niveles más difíciles","s1bG":"{partner} · Empezar misión","s1nG":"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.","s2tG":"Inicia sesión gratis con tu correo","btnG":"Inicia sesión gratis con tu correo","note":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."}};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function globalAiOffer(lang) {
 
     try {
@@ -2609,7 +2609,7 @@
     lang = normLang(lang);
     var R = REFW[lang] || REFW.en;
     var steps = "";
-    if (lang === "ko") {
+    if (/^(ko|en|ja)$/.test(lang)) {
       var purl = "https://pickle.com/i/QB4RWFP2K5KR";
       try { purl = (window.MONETIZE && window.MONETIZE.pickle && window.MONETIZE.pickle.url) || purl; } catch (e) {}
       steps += '<div class="km-refwelcome__step km-refwelcome__step--ai">' +
@@ -2631,7 +2631,7 @@
       } else {
         steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
           '<p class="km-refwelcome__st">' + R.s1t + "</p>" + refWelcomeFormHtml(lang, R.btn) + "</div>";
-        steps += '<div class="km-refwelcome__step km-refwelcome__step--share"><p class="km-refwelcome__st">' + R.s2t + "</p></div>";
+        steps += '<div class="km-refwelcome__step km-refwelcome__step--share"><p class="km-refwelcome__st">' + R.note + "</p></div>";
       }
     }
     return '<div class="km-refwelcome__in">' +
@@ -2704,37 +2704,37 @@
 
   var UXM_TXT = {
     ko: { title: "🎁 평생 매일 1권 무료로 보는 방법",
-          l1: "① 먼저 무료 회원 가입 후 돌아오면 무료 열람권 5장 · 더 필요하면 이메일·친구 초대",
+          l1: "로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요. 내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.",
           l2: "② 보상 대상 도서를 읽고 열람권을 받아 보세요.",
           l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독",
           share: "공유하기", aria: "평생 매일 1권 무료로 보는 방법" },
     en: { title: "🎁 How to Read One Book Free Every Day",
-          l1: "① First: free sign-up, then come back → 5 free book passes · then email · share with a friend if you need more",
+          l1: "Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan) Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.",
           l2: "② Read eligible books to earn a reading pass.",
           l3: "③ Prefer it simple, no ads → $2.99 a month",
           share: "Share", aria: "How to read one book free every day" },
     ja: { title: "🎁 毎日1冊ずっと無料で読む方法",
-          l1: "① まず無料会員登録して戻ると 無料閲覧券5枚 · もっと必要ならメール・友だち招待",
+          l1: "ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。 紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。",
           l2: "② 対象の本を読んで閲覧券を受け取りましょう。",
           l3: "③ 広告なしですっきり読みたい方は月額 ¥390 プラン",
           share: "シェアする", aria: "毎日1冊ずっと無料で読む方法" },
     zh: { title: "🎁 每天免費讀 1 本的秘訣",
-          l1: "① 先免費註冊後回到本頁 → 免費閱覽券 5 張 · 還需要再填信箱・邀請好友",
+          l1: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。 每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。",
           l2: "② 閱讀指定書籍即可獲得閱覽券。",
           l3: "③ 想更輕鬆無廣告 → 每月 NT$89 訂閱",
           share: "分享", aria: "每天免費讀 1 本的秘訣" },
     de: { title: "🎁 Täglich 1 Buch kostenlos lesen – so geht es",
-          l1: "① Zuerst kostenlos registrieren und zurückkehren → 5 Gratis-Lesepässe · mehr brauchen? E-Mail · Freunde einladen",
+          l1: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele. Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.",
           l2: "② Lesen Sie teilnehmende Bücher, um einen Lesepass zu erhalten.",
           l3: "③ Einfach ohne Werbung → 2,99 € im Monat",
           share: "Teilen", aria: "Täglich 1 Buch kostenlos lesen" },
     fr: { title: "🎁 Lire 1 livre gratuit chaque jour",
-          l1: "① D’abord l’inscription gratuite, puis retour → 5 passes gratuits · plus besoin ? e-mail · inviter un ami",
+          l1: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux. Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.",
           l2: "② Lisez des livres éligibles pour recevoir un pass de lecture.",
           l3: "③ Plus simple, sans pub → 2,99 € par mois",
           share: "Partager", aria: "Lire 1 livre gratuit chaque jour" },
     es: { title: "🎁 Leer 1 libro gratis cada día",
-          l1: "① Primero registro gratis y vuelve → 5 pases gratis · ¿más? correo · invitar a un amigo",
+          l1: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos. Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.",
           l2: "② Lee libros que participen en la promoción para conseguir un pase de lectura.",
           l3: "③ Sin complicaciones y sin anuncios → 2,99 € al mes",
           share: "Compartir", aria: "Leer 1 libro gratis cada día" }
@@ -3169,8 +3169,8 @@
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
 
     try {
-      var MT = {"ko": "코렌아트 프레스 (KORENART PRESS) — 무료 열람권 받는 방법 · 이메일 +1장 · 미션 +5장 · 전하기 +1장 · 친구 가입 +3장", "en": "Free Email Sign-Up — 1 free book pass instantly · share +1 · friend sign-up +3 — KORENART PRESS", "ja": "メールで無料登録 — 無料閲覧券1枚を即時付与・シェア+1枚・友だち登録+3枚 — KORENART PRESS", "zh": "電子郵件免費註冊 — 免費閱覽券 1 張立即贈送・分享 +1 張・朋友註冊 +3 張 — KORENART PRESS", "de": "Kostenlos per E-Mail registrieren — sofort 1 Gratis-Buch-Pass · Teilen +1 · Freund registriert +3 — KORENART PRESS", "fr": "Inscription e-mail gratuite — 1 crédit livre gratuit immédiat · partager +1 · ami inscrit +3 — KORENART PRESS", "es": "Registro gratis por correo — 1 pase de libro gratis al instante · compartir +1 · amigo registrado +3 — KORENART PRESS"};
-      var MD = {"ko": "신규 가입 후 내 계정에서 열람권을 확인하세요 · 친구에게 전하기 +1장(하루 최대 2장) · 친구가 이메일 등록하면 +3장. 무료 전자책·수험서·웹툰·무료 웹게임 — 무료 미리 보기.", "en": "Enter your email and 1 free book pass is added instantly · share a link with a friend +1 (max 2 a day) · friend signs up by email +3. Read free e-books, exam prep, webtoons and web games — free previews available.", "ja": "メールを入れるだけで無料閲覧券1枚を即時付与 · 友だちにシェアで +1枚（1日最大2枚）· 友だちがメール登録で +3枚。無料の電子書籍・資格教材・ウェブトゥーン・無料ゲームは無料お試しで読めます。", "zh": "填寫信箱立即贈送免費閱覽券 1 張 · 分享連結給朋友 +1 張（每天最多 2 張）· 朋友完成信箱註冊 +3 張。免費電子書・考試教材・條漫・免費網頁遊戲，免費體驗即可閱讀。", "de": "E-Mail eintragen und sofort wird 1 Gratis-Buch-Pass gutgeschrieben · Link mit Freunden teilen +1 (max. 2 pro Tag) · Freund registriert sich per E-Mail +3. Kostenlose E-Books, Prüfungsvorbereitung, Webtoons und Webspiele — Lesen kostenlos testen.", "fr": "Saisissez votre e-mail et 1 crédit livre gratuit est ajouté immédiatement · partagez votre lien avec un ami +1 (max. 2 par jour) · votre ami s’inscrit par e-mail +3. E-books, préparation d’examens, webtoons et jeux web gratuits — lecture essai gratuit.", "es": "Escribe tu correo y recibes al instante 1 pase de libro gratis · comparte tu enlace con un amigo +1 (máx. 2 al día) · tu amigo se registra por correo +3. Ebooks, preparación de exámenes, webtoons y juegos web gratis — lectura prueba gratis."};
+  var MT = {"ko":"무료 이메일 로그인","en":"Sign in free with email","ja":"メールで無料ログイン","zh":"使用電子郵件免費登入","de":"Kostenlos per E-Mail anmelden","fr":"Connexion gratuite par e-mail","es":"Inicia sesión gratis con tu correo"};  var MD = {"ko":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.","en":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.","ja":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。","zh":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。","de":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.","fr":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.","es":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."};
+
       var mt = MT[lang] || MT.en, md = MD[lang] || MD.en;
       document.title = mt;
       var setm = function (sel, v) { var e = document.querySelector(sel); if (e) e.setAttribute("content", v); };
@@ -3771,44 +3771,44 @@
     ko: { label: '열람권 0장 · 다음 할 일', s1: '① 이메일', s2: '② 미션', s3: '③ 친구 초대·공유',
           h1: '① 이메일 1초 등록 → 무료 열람권 1장', s1sub: '이메일을 넣으면 그 자리에서 무료 열람권 1장이 지급되고, 지금 보던 이 책을 바로 이어서 볼 수 있어요.',
           b1: '📩 이메일 등록하고 무료 열람권 받기 →', l1: '이미 등록하셨나요? 이메일로 로그인',
-          h2: '② 무료 미션 한 번만 → 원하는 책 열람권 +5장', s2sub: '아래 미션 버튼을 누르고 무료 회원 가입 후 돌아오면 열람권 5장이 지급돼요. 지금 보던 책을 바로 열 수 있어요.',
-          h3: '③ 친구 초대 — 전하기 +1장(하루 최대 2장) · 친구 가입 시 +3장', s3sub: '링크 전하기는 하루 최대 2장(+1장/회). 초대받은 친구가 이메일 등록(가입 완료)하면 +3장을 더 드려요.',
+      h2:"미션 시작",s2sub:"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.",h3:"친구 초대",s3sub:"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.",
+
           ret: '방금 보던 책', cont: '계속하기 →', contAria: '방금 보던 책 · 계속하기' },
     en: { label: '0 passes · next step', s1: '① Email', s2: '② Mission', s3: '③ Invite/share',
           h1: '① Enter your email — 1 free book pass in 1 second', s1sub: 'Your 1 free book pass is added on the spot and you can continue reading this book right away.',
           b1: '📩 Enter email & get 1 free pass →', l1: 'Already registered? Sign in with email',
-          h2: '② One free mission → 5 book passes', s2sub: 'Tap the mission button below, sign up free and come back — 5 passes are added. Open this book right away.',
-          h3: '③ Invite friends — share +1 (max 2 a day) · +3 when a friend signs up', s3sub: 'Sharing your link gives +1 pass, up to 2 a day. When your invited friend completes email sign-up, you get +3 more.',
+      h2:"Start mission",s2sub:"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)",h3:"Invite friends",s3sub:"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.",
+
           ret: 'Just reading', cont: 'Continue →', contAria: 'Just reading · Continue' },
     ja: { label: '閲覧券0枚 · 次にすること', s1: '① メール', s2: '② ミッション', s3: '③ 友人招待・共有',
           h1: '① メール登録1秒 → 無料閲覧券1枚', s1sub: 'メールを入れるとその場で無料閲覧券1枚が付与され、今読んでいたこの本をすぐ続けて読めます。',
           b1: '📩 メール登録して無料閲覧券をもらう →', l1: '登録済みですか？メールでログイン',
-          h2: '② 無料ミッション1回 → 好きな本の閲覧券+5枚', s2sub: '下のミッションボタンを押して無料会員登録を済ませて戻ると、閲覧券5枚が付与されます。今読んでいた本をすぐ開けます。',
-          h3: '③ 友だち招待 — 共有 +1枚（1日最大2枚）· 友だち登録で +3枚', s3sub: 'リンク共有は1日最大2枚（1回+1枚）。招待された友だちがメール登録（登録完了）すると+3枚。',
+      h2:"ミッションを始める",s2sub:"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。",h3:"友だちを招待",s3sub:"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。",
+
           ret: 'さっき読んでいた本', cont: '続きを読む →', contAria: 'さっき読んでいた本 · 続きを読む' },
     zh: { label: '閱覽券 0 張 · 下一步', s1: '① 信箱', s2: '② 任務', s3: '③ 好友邀請·分享',
           h1: '① 填信箱 1 秒 → 免費閱覽券 1 張', s1sub: '填寫信箱後立刻贈送免費閱覽券 1 張，剛剛看的這本書可以馬上接著看。',
           b1: '📩 填信箱領免費閱覽券 →', l1: '已經註冊過？用信箱登入',
-          h2: '② 免費任務一次 → 想看書的閱覽券 +5 張', s2sub: '點下面的任務按鈕，免費註冊後回來就送 5 張閱覽券，剛剛看的書可以馬上打開。',
-          h3: '③ 好友邀請 — 分享 +1 張（每天最多 2 張）· 好友註冊 +3 張', s3sub: '分享連結每天最多 2 張（每次 +1 張）。受邀好友完成信箱註冊（註冊完成）再送 +3 張。',
+      h2:"開始任務",s2sub:"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",h3:"邀請朋友",s3sub:"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。",
+
           ret: '剛剛看的書', cont: '繼續閱讀 →', contAria: '剛剛看的書 · 繼續閱讀' },
     de: { label: '0 Pässe · nächster Schritt', s1: '① E-Mail', s2: '② Mission', s3: '③ Freunde einladen·teilen',
           h1: '① E-Mail in 1 Sekunde eintragen → 1 Gratis-Buch-Pass', s1sub: 'Nach Eingabe Ihrer E-Mail erhalten Sie sofort 1 Gratis-Buch-Pass und können dieses Buch direkt weiterlesen.',
           b1: '📩 E-Mail eintragen & Gratis-Pass erhalten →', l1: 'Schon registriert? Mit E-Mail anmelden',
-          h2: '② Eine kostenlose Mission → 5 Buch-Pässe', s2sub: 'Kostenlos registrieren und auf diese Seite zurückkehren — 5 Pässe werden gutgeschrieben. Dieses Buch öffnet sich sofort.',
-          h3: '③ Freunde einladen — teilen +1 (max. 2 pro Tag) · +3 wenn ein Freund sich anmeldet', s3sub: 'Teilen bringt +1 Pass, bis zu 2 pro Tag. Wenn Ihr eingeladener Freund die E-Mail-Registrierung abschließt, erhalten Sie +3 weitere.',
+      h2:"Aufgabe starten",s2sub:"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",h3:"Freunde einladen",s3sub:"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen.",
+
           ret: 'Gerade gelesen', cont: 'Weiterlesen →', contAria: 'Gerade gelesenes Buch · Weiterlesen' },
     fr: { label: '0 pass · prochaine étape', s1: '① E-mail', s2: '② Mission', s3: '③ Amis·partage',
           h1: '① E-mail en 1 seconde → 1 Pass Livre gratuit', s1sub: 'Votre e-mail saisi vous donne aussitôt 1 Pass Livre gratuit et vous continuez ce livre immédiatement.',
           b1: '📩 Saisir mon e-mail et recevoir 1 pass gratuit →', l1: 'Déjà inscrit ? Se connecter par e-mail',
-          h2: '② Une mission gratuite → 5 Pass Livre', s2sub: 'Inscrivez-vous gratuitement puis revenez sur cette page — 5 pass sont ajoutés. Ce livre s’ouvre tout de suite.',
-          h3: '③ Inviter des amis — partage +1 (max. 2 par jour) · +3 quand un ami s’inscrit', s3sub: 'Partager votre lien donne +1 pass, max. 2 par jour. Quand votre ami invité termine son inscription par e-mail, vous recevez +3 de plus.',
+      h2:"Lancer la mission",s2sub:"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",h3:"Inviter des amis",s3sub:"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages.",
+
           ret: 'Lu à l’instant', cont: 'Continuer →', contAria: 'Livre en cours · Continuer' },
     es: { label: '0 pases · siguiente paso', s1: '① Correo', s2: '② Misión', s3: '③ Amigos·compartir',
           h1: '① Correo en 1 segundo → 1 pase de libro gratis', s1sub: 'Al poner tu correo recibes al instante 1 pase de libro gratis y sigues leyendo este libro ahora mismo.',
           b1: '📩 Poner mi correo y recibir 1 pase gratis →', l1: '¿Ya te registraste? Entrar con correo',
-          h2: '② Una misión gratis → 5 pases de libro', s2sub: 'Regístrate gratis y vuelve a esta página — se añaden 5 pases. Este libro se abre al momento.',
-          h3: '③ Invitar amigos — compartir +1 (máx. 2 al día) · +3 cuando un amigo se registra', s3sub: 'Compartir tu enlace da +1 pase, hasta 2 al día. Cuando tu amigo invitado completa el registro por correo, recibes +3 más.',
+      h2:"Empezar misión",s2sub:"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",h3:"Invita a tus amigos",s3sub:"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados.",
+
           ret: 'Lo que estabas leyendo', cont: 'Seguir leyendo →', contAria: 'Libro en curso · Seguir leyendo' }
   };
   function kmfCss() {
@@ -3821,7 +3821,7 @@
     var logged = isLoggedIn() || !!(state.member && (state.member.email || state.member.member_id || state.member.id));
     var mission = false;
     try { mission = missionAiDone() || pickleBonusLeft() >= 1; } catch (e1) {}
-    try { if (state.member && (state.member.play_all === true || state.member.play_all === 1 || state.member.play_all === '1' || state.member.ai_done === true || state.member.ai_done === 1)) mission = true; } catch (e2) {}
+
     var hasPass = false;
     try { hasPass = totalFreeLeft() >= 1 || window.__kmReaderUnlocked === true || isLocalUnlocked(slug); } catch (e3) {}
     try { if (typeof isAdFree === 'function' && isAdFree()) hasPass = true; } catch (e4) {}

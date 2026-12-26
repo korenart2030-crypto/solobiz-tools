@@ -280,7 +280,7 @@
     ko: {
       badge: '무료 · 0원',
       title: '이메일만 한 번 적어 주세요',
-      sub: '<b>{name}</b> — 이메일만 넣으면 <b>다운로드가 바로 시작</b>되고, 무료 쿠폰 1장도 바로 보내 드려요 · 친구 1명 초대할 때마다 1권 더!',
+      sub: "<b>{name}</b> · 내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요.",
       label: '이메일 주소',
       placeholder: 'name@example.com',
       consent: '이메일을 제출하시면 무료 자료 안내 메일과 3일·7일 후속 활용 팁·할인 안내를 받는 것에 동의하게 됩니다. 원치 않으시면 언제든 메일에 "수신거부"라고 회신해 주세요.',
@@ -306,7 +306,7 @@
     en: {
       badge: 'FREE · $0',
       title: 'One quick step before your download',
-      sub: '<b>{name}</b> — enter your email and <b>your download starts right away</b>. You also get 1 free book coupon instantly · 1 more for every friend you invite!',
+      sub: "<b>{name}</b> · Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends.",
       label: 'Email address',
       placeholder: 'you@example.com',
       consent: 'By submitting you agree to receive the download email and a 3-day and 7-day follow-up with usage tips and bundle offers. Reply "unsubscribe" anytime to opt out.',
@@ -331,7 +331,7 @@
     ja: {
       badge: '無料 · 0円',
       title: 'ダウンロードの前に、メールアドレスをひとつだけ',
-      sub: '<b>{name}</b> — メールアドレスを入れると<b>すぐにダウンロードが始まり</b>、無料クーポン1枚もすぐ届きます · 友だち1人招待ごとに1冊ずつ追加！',
+      sub: "<b>{name}</b> · 紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。",
       label: 'メールアドレス',
       placeholder: 'name@example.com',
       consent: '送信すると、無料資料のご案内メールと3日後・7日後の活用のヒント・セール案内が届きます。不要な場合はいつでも「配信停止」と返信してください。',
@@ -356,7 +356,7 @@
     zh: {
       badge: '免費 · 0 元',
       title: '下載前，只需填寫一個郵箱',
-      sub: '<b>{name}</b> — 填好信箱後<b>立即開始下載</b>，還馬上送您免費優惠券 1 張 · 每邀請 1 位朋友再多 1 本！',
+      sub: "<b>{name}</b> · 每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。",
       label: '郵箱地址',
       placeholder: 'name@example.com',
       consent: '提交即表示同意接收免費資料說明郵件，以及 3 天後、7 天後的使用技巧和優惠資訊。如不想收到，隨時回覆“退訂”即可。',

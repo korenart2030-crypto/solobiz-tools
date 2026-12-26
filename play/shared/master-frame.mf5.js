@@ -1,3 +1,4 @@
+(function(){var key='korenart_ref_v1',code=(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase();if(!/^[A-Z0-9-]{4,20}$/.test(code)||code==='FRIEND')code='';try{if(code)localStorage.setItem(key,JSON.stringify({code:code,at:Date.now()}))}catch(_){}window.KPInviteCode=function(){try{var o=JSON.parse(localStorage.getItem(key)||'null');return o&&Date.now()-o.at<7200000&&/^[A-Z0-9-]{4,20}$/.test(o.code)&&o.code!=='FRIEND'?o.code:''}catch(_){return code}}})();
 /* ============================================================
    KORENART PRESS · GAMEOK — 통합 마스터 프레임 (공용 헤더) 2026-12-22
    korenart.kr · gameok.net · korenart.kr/play/ 1픽셀 쌍둥이 헤더
@@ -1160,10 +1161,10 @@
         }
         var action = 'signup';
         var payload = { email: email, lang: LANG };
-        if (signup) { payload.consent_newsletter = consent.checked; payload.consent_privacy = consent.checked; payload.interests = ['book']; } /* KPB_HOTFIX_73098 */
+        if (signup) { payload.consent_newsletter = consent.checked; payload.consent_privacy = consent.checked; payload.interests = ['book']; var refCode=window.KPInviteCode();if(refCode)payload.referred_by=refCode; } /* KPB_HOTFIX_73098 */
         apiPost(action, payload).then(function (data) {
           btn.disabled = false;
-          if (data && data.token) {
+          if (data && data.token) { try{if(action==="signup"){localStorage.removeItem("korenart_ref_v1");localStorage.removeItem("korenart_ref_code_v1")}}catch(_){}
             saveSession(data.token, data.member, email);
             msg.style.color = '#0E7A5F'; msg.setAttribute('data-tone', 'ok'); msg.textContent = t.sentSignup;  /* W151_73098 */
             refresh();

@@ -477,149 +477,149 @@ window.MONETIZE = {
   globalAI: {
     pid: { korenart: "101966186" },
     pool: {
-      en: [
-        { id: "nordvpn", partner: "NordVPN", url: "https://www.kqzyfj.com/click-{PID}-13756265",
-          text: "NordVPN — 40% off VPN deal", sub: "Fast, private browsing · 30-day money-back guarantee",
-          cta: "NordVPN — partner offer → 5 free book passes",
-          hint: "Free sign-up in a new tab, then come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-          mTitle: "Free sign-up with {partner}, then come back → 5 free book passes",
-          mDesc: "Open {partner} in a new tab, complete your free sign-up, then come back to this page — 5 free book passes for any title are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-          mBtn: "✨ Open {partner} → 5 free book passes" },
-        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
-          text: "CorelDRAW Graphics Suite 2026", sub: "Pro graphic design for Windows, Mac & Web",
-          cta: "CorelDRAW — partner offer → 5 free book passes",
-          hint: "Free sign-up in a new tab, then come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-          mTitle: "Free sign-up with {partner}, then come back → 5 free book passes",
-          mDesc: "Open {partner} in a new tab, complete your free sign-up, then come back to this page — 5 free book passes for any title are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-          mBtn: "✨ Open {partner} → 5 free book passes" },
-        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
-          text: "Rocket Languages — 20% off award-winning language courses", sub: "Learn Korean, Japanese, Spanish & more · online courses",
-          cta: "Rocket Languages — partner offer → 5 free book passes",
-          hint: "Free sign-up in a new tab, then come back — 5 free book passes are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-          mTitle: "Free sign-up with {partner}, then come back → 5 free book passes",
-          mDesc: "Open {partner} in a new tab, complete your free sign-up, then come back to this page — 5 free book passes for any title are added automatically. — free sign-in (email) required; the sign-up window opens if you are not signed in.",
-          mBtn: "✨ Open {partner} → 5 free book passes" }
-      ],
-      ja: [
-        { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2633",
-          text: "NordVPN — 40% OFF VPN キャンペーン", sub: "高速・安全なVPN · 30日間返金保証",
-          cta: "NordVPN の提携サービスを確認 → 無料閲覧券5枚",
-          hint: "新しいタブで無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動付与されます。 — 無料ログイン（メール）後に付与されます。",
-          mTitle: "{partner} に無料会員登録して戻ると無料閲覧券5枚",
-          mDesc: "新しいタブで {partner} の無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。 — 無料ログイン（メール）後に付与されます。",
-          mBtn: "✨ {partner} に無料会員登録 → 無料閲覧券5枚" },
-        { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
-          text: "CorelDRAW Graphics Suite 2026", sub: "Windows・Mac・Web対応のグラフィックデザインソフト",
-          cta: "CorelDRAW の提携サービスを確認 → 無料閲覧券5枚",
-          hint: "新しいタブで無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動付与されます。 — 無料ログイン（メール）後に付与されます。",
-          mTitle: "{partner} に無料会員登録して戻ると無料閲覧券5枚",
-          mDesc: "新しいタブで {partner} の無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。 — 無料ログイン（メール）後に付与されます。",
-          mBtn: "✨ {partner} に無料会員登録 → 無料閲覧券5枚" },
-        { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
-          text: "Rocket Languages — 受賞歴のある語学コースが20%オフ", sub: "韓国語・日本語・スペイン語など · オンライン語学講座",
-          cta: "Rocket Languages の提携サービスを確認 → 無料閲覧券5枚",
-          hint: "新しいタブで無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動付与されます。 — 無料ログイン（メール）後に付与されます。",
-          mTitle: "{partner} に無料会員登録して戻ると無料閲覧券5枚",
-          mDesc: "新しいタブで {partner} の無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動で付与されます。 — 無料ログイン（メール）後に付与されます。",
-          mBtn: "✨ {partner} に無料会員登録 → 無料閲覧券5枚" }
-      ],
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       zh: [
         { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664",
           text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證",
-          cta: "查看 NordVPN 合作服務 → 免費閱覽券 5 張",
-          hint: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-          mTitle: "免費註冊 {partner} 後回到本頁 → 免費閱覽券 5 張",
-          mDesc: "在新分頁開啟 {partner} 完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-          mBtn: "✨ 免費註冊 {partner} → 免費閱覽券 5 張" },
+          cta: "開始任務",
+          hint: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",
+          mTitle: "開始任務",
+          mDesc: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",
+          mBtn: "開始任務" },
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "支援 Windows、Mac 與 Web 的專業繪圖設計軟體",
-          cta: "查看 CorelDRAW 合作服務 → 免費閱覽券 5 張",
-          hint: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-          mTitle: "免費註冊 {partner} 後回到本頁 → 免費閱覽券 5 張",
-          mDesc: "在新分頁開啟 {partner} 完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-          mBtn: "✨ 免費註冊 {partner} → 免費閱覽券 5 張" },
+          cta: "開始任務",
+          hint: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",
+          mTitle: "開始任務",
+          mDesc: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",
+          mBtn: "開始任務" },
         { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
           text: "Rocket Languages — 獲獎線上語言課程 20% 優惠", sub: "韓語、日語、西班牙語等 · 線上語言課程",
-          cta: "查看 Rocket Languages 合作服務 → 免費閱覽券 5 張",
-          hint: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-          mTitle: "免費註冊 {partner} 後回到本頁 → 免費閱覽券 5 張",
-          mDesc: "在新分頁開啟 {partner} 完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。 — 需先免費登入（信箱）後發放。",
-          mBtn: "✨ 免費註冊 {partner} → 免費閱覽券 5 張" }
+          cta: "開始任務",
+          hint: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",
+          mTitle: "開始任務",
+          mDesc: "登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。",
+          mBtn: "開始任務" }
       ],
       de: [
         { id: "nordvpn", partner: "NordVPN", url: "https://www.tkqlhce.com/click-{PID}-13481868",
           text: "NordVPN — 40 % VPN-Angebot", sub: "Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie",
-          cta: "NordVPN – Partnerangebot ansehen → 5 Gratis-Buch-Pässe",
-          hint: "In neuem Tab kostenlos registrieren und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-          mTitle: "{partner} kostenlos registrieren und zurückkehren → 5 Gratis-Buch-Pässe",
-          mDesc: "{partner} in neuem Tab öffnen, kostenlos registrieren und zu dieser Seite zurückkehren — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-          mBtn: "✨ {partner} ansehen → 5 Gratis-Buch-Pässe" },
+          cta: "Aufgabe starten",
+          hint: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",
+          mTitle: "Aufgabe starten",
+          mDesc: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",
+          mBtn: "Aufgabe starten" },
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254474",
           text: "CorelDRAW Graphics Suite 2026", sub: "Professionelle Grafiksoftware für Windows, Mac & Web",
-          cta: "CorelDRAW – Partnerangebot ansehen → 5 Gratis-Buch-Pässe",
-          hint: "In neuem Tab kostenlos registrieren und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-          mTitle: "{partner} kostenlos registrieren und zurückkehren → 5 Gratis-Buch-Pässe",
-          mDesc: "{partner} in neuem Tab öffnen, kostenlos registrieren und zu dieser Seite zurückkehren — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-          mBtn: "✨ {partner} ansehen → 5 Gratis-Buch-Pässe" },
+          cta: "Aufgabe starten",
+          hint: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",
+          mTitle: "Aufgabe starten",
+          mDesc: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",
+          mBtn: "Aufgabe starten" },
         { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
           text: "Rocket Languages — 20 % Rabatt auf preisgekrönte Sprachkurse", sub: "Koreanisch, Japanisch, Spanisch & mehr · Online-Sprachkurse",
-          cta: "Rocket Languages – Partnerangebot ansehen → 5 Gratis-Buch-Pässe",
-          hint: "In neuem Tab kostenlos registrieren und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-          mTitle: "{partner} kostenlos registrieren und zurückkehren → 5 Gratis-Buch-Pässe",
-          mDesc: "{partner} in neuem Tab öffnen, kostenlos registrieren und zu dieser Seite zurückkehren — 5 Gratis-Buch-Pässe für beliebige Titel werden automatisch gutgeschrieben. — kostenlose Anmeldung (E-Mail) erforderlich.",
-          mBtn: "✨ {partner} ansehen → 5 Gratis-Buch-Pässe" }
+          cta: "Aufgabe starten",
+          hint: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",
+          mTitle: "Aufgabe starten",
+          mDesc: "Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.",
+          mBtn: "Aufgabe starten" }
       ],
       fr: [
         { id: "nordvpn", partner: "NordVPN", url: "https://www.tkqlhce.com/click-{PID}-12814529",
           text: "NordVPN — 40 % de réduction VPN", sub: "Navigation rapide et sécurisée · garantie 30 jours",
-          cta: "Voir l’offre partenaire NordVPN → 5 Pass Livre gratuits",
-          hint: "Terminez votre inscription gratuite dans un nouvel onglet puis revenez — 5 Pass Livre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-          mTitle: "Inscription gratuite à {partner}, puis retour → 5 Pass Livre gratuits",
-          mDesc: "Ouvrez {partner} dans un nouvel onglet, terminez l'inscription gratuite puis revenez sur cette page — 5 Pass Livre pour n'importe quel titre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-          mBtn: "✨ Voir {partner} → 5 Pass Livre gratuits" },
+          cta: "Lancer la mission",
+          hint: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",
+          mTitle: "Lancer la mission",
+          mDesc: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",
+          mBtn: "Lancer la mission" },
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "Logiciel de design professionnel pour Windows, Mac et Web",
-          cta: "Voir l’offre partenaire CorelDRAW → 5 Pass Livre gratuits",
-          hint: "Terminez votre inscription gratuite dans un nouvel onglet puis revenez — 5 Pass Livre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-          mTitle: "Inscription gratuite à {partner}, puis retour → 5 Pass Livre gratuits",
-          mDesc: "Ouvrez {partner} dans un nouvel onglet, terminez l'inscription gratuite puis revenez sur cette page — 5 Pass Livre pour n'importe quel titre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-          mBtn: "✨ Voir {partner} → 5 Pass Livre gratuits" },
+          cta: "Lancer la mission",
+          hint: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",
+          mTitle: "Lancer la mission",
+          mDesc: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",
+          mBtn: "Lancer la mission" },
         { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
           text: "Rocket Languages — 20 % de réduction sur les cours primés", sub: "Coréen, japonais, espagnol et plus · cours de langues en ligne",
-          cta: "Voir l’offre partenaire Rocket Languages → 5 Pass Livre gratuits",
-          hint: "Terminez votre inscription gratuite dans un nouvel onglet puis revenez — 5 Pass Livre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-          mTitle: "Inscription gratuite à {partner}, puis retour → 5 Pass Livre gratuits",
-          mDesc: "Ouvrez {partner} dans un nouvel onglet, terminez l'inscription gratuite puis revenez sur cette page — 5 Pass Livre pour n'importe quel titre sont ajoutés automatiquement. — connexion gratuite (e-mail) requise.",
-          mBtn: "✨ Voir {partner} → 5 Pass Livre gratuits" }
+          cta: "Lancer la mission",
+          hint: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",
+          mTitle: "Lancer la mission",
+          mDesc: "Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.",
+          mBtn: "Lancer la mission" }
       ],
       es: [
         { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349",
           text: "NordVPN — 40 % de descuento en VPN", sub: "Navegación rápida y segura · garantía de 30 días",
-          cta: "Ver la oferta de socio NordVPN → 5 pases de libro gratis",
-          hint: "Completa el registro gratuito en una pestaña nueva y vuelve — se añaden 5 pases de libro automáticamente. — se requiere inicio de sesión gratuito (correo).",
-          mTitle: "Registro gratis en {partner} y vuelve → 5 pases de libro gratis",
-          mDesc: "Abre {partner} en una pestaña nueva, completa el registro gratuito y vuelve a esta página — se añaden automáticamente 5 pases de libro para cualquier título. — se requiere inicio de sesión gratuito (correo).",
-          mBtn: "✨ Ver {partner} → 5 pases de libro gratis" },
+          cta: "Empezar misión",
+          hint: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",
+          mTitle: "Empezar misión",
+          mDesc: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",
+          mBtn: "Empezar misión" },
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "Software de diseño profesional para Windows, Mac y Web",
-          cta: "Ver la oferta de socio CorelDRAW → 5 pases de libro gratis",
-          hint: "Completa el registro gratuito en una pestaña nueva y vuelve — se añaden 5 pases de libro automáticamente. — se requiere inicio de sesión gratuito (correo).",
-          mTitle: "Registro gratis en {partner} y vuelve → 5 pases de libro gratis",
-          mDesc: "Abre {partner} en una pestaña nueva, completa el registro gratuito y vuelve a esta página — se añaden automáticamente 5 pases de libro para cualquier título. — se requiere inicio de sesión gratuito (correo).",
-          mBtn: "✨ Ver {partner} → 5 pases de libro gratis" },
+          cta: "Empezar misión",
+          hint: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",
+          mTitle: "Empezar misión",
+          mDesc: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",
+          mBtn: "Empezar misión" },
         { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
           text: "Rocket Languages — 20 % de descuento en cursos premiados", sub: "Coreano, japonés, español y más · cursos de idiomas en línea",
-          cta: "Ver la oferta de socio Rocket Languages → 5 pases de libro gratis",
-          hint: "Completa el registro gratuito en una pestaña nueva y vuelve — se añaden 5 pases de libro automáticamente. — se requiere inicio de sesión gratuito (correo).",
-          mTitle: "Registro gratis en {partner} y vuelve → 5 pases de libro gratis",
-          mDesc: "Abre {partner} en una pestaña nueva, completa el registro gratuito y vuelve a esta página — se añaden automáticamente 5 pases de libro para cualquier título. — se requiere inicio de sesión gratuito (correo).",
-          mBtn: "✨ Ver {partner} → 5 pases de libro gratis" }
+          cta: "Empezar misión",
+          hint: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",
+          mTitle: "Empezar misión",
+          mDesc: "Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.",
+          mBtn: "Empezar misión" }
       ]
     },
     offer: {
       /* 폴백(구버전 스크립트 호환) — 풀 첫 항목과 동일 */
-      en: { partner: "NordVPN", url: "https://www.kqzyfj.com/click-101966186-13756265", text: "NordVPN — 40% off VPN deal", sub: "Fast, private browsing · 30-day money-back guarantee", cta: "NordVPN — partner offer → 5 free book passes", hint: "Free sign-up in a new tab, then come back — 5 free book passes are added automatically." },
-      ja: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2633", text: "NordVPN — 40% OFF VPN キャンペーン", sub: "高速・安全なVPN · 30日間返金保証", cta: "NordVPN の提携サービスを確認 → 無料閲覧券5枚", hint: "新しいタブで無料会員登録を済ませてこのページに戻ると、好きな本5冊の無料閲覧券が自動付与されます。" },
+
+
       zh: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664", text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證", cta: "查看 NordVPN 合作服務 → 免費閱覽券 5 張", hint: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。" },
       de: { partner: "NordVPN", url: "https://www.tkqlhce.com/click-101966186-13481868", text: "NordVPN — 40 % VPN-Angebot", sub: "Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie", cta: "NordVPN – Partnerangebot ansehen → 5 Gratis-Buch-Pässe", hint: "In neuem Tab kostenlos registrieren und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben." },
       fr: { partner: "NordVPN", url: "https://www.tkqlhce.com/click-101966186-12814529", text: "NordVPN — 40 % de réduction VPN", sub: "Navigation rapide et sécurisée · garantie 30 jours", cta: "Voir l’offre partenaire NordVPN → 5 Pass Livre gratuits", hint: "Terminez votre inscription gratuite dans un nouvel onglet puis revenez — 5 Pass Livre sont ajoutés automatiquement." },
