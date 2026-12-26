@@ -509,7 +509,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 .top3--top{margin-top:6px}
 
 /* ---------------- 2026-12-19 유료/무료 버튼 분리 ----------------
-   무료(체험·미리보기·무료판) = 선명한 에메랄드 초록, 맨 위·먼저 / 유료 구매 = 딥 네이비, "1회 결제 · 평생 소장 · 광고 없음" */
+   무료(체험·미리보기·무료판) = 선명한 에메랄드 초록, 맨 위·먼저 / 유료 구매 = 딥 네이비, "1회 결제 · 광고 없음" */
 .buylink--main{background:linear-gradient(180deg,#1D4E89 0%,#10335E 100%);color:#FFFDF6;border-color:#0C2A4E;box-shadow:0 6px 18px -8px rgba(12,42,78,.85)}
 .buylink--main:hover{border-color:#081F3A;filter:brightness(1.06)}
 .buylink--free{background:linear-gradient(180deg,#10B981 0%,#059669 100%);color:#FFFFFF;border:2px solid #047857;box-shadow:0 8px 22px -10px rgba(5,150,105,.9);padding:15px 16px}

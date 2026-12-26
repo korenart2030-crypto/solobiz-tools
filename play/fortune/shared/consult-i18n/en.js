@@ -4,14 +4,14 @@ window.CONSULT_I18N = {
  "dateLocale": "en-US",
  "sttLang": "en-US",
  "metaTitle": "AI Life Guide — Astrology, tarot, career & life insights ($2.20 · 7 questions) | KORENART PRESS",
- "metaDesc": "An AI Life Guide built on astrology, tarot and numerology formulas — astrology, tarot, career and life insights in one reading. $2.20 for 7 questions, keep the conversation going for 72 hours after payment, and keep an ad-free A4 print/PDF for life.",
+ "metaDesc": "An AI Life Guide built on astrology, tarot and numerology formulas — astrology, tarot, career and life insights in one reading. $2.20 for 7 questions, keep the conversation going for 72 hours after payment, and keep an ad-free A4 print/PDF.",
  "brand": "KORENART PRESS",
  "back": "← Back to your free birth chart",
  "badge": "Recommended",
  "heroTitle": "🔮 AI Life Guide",
  "heroSub": "An AI Life Guide grounded in traditional astrology, tarot and numerology formulas and a large body of interpretive data. It does not get tired or rush you — it reads your birth chart, houses and transits, and what is on your mind, systematically from start to finish.",
  "honest": "Answered by AI, not a human counselor — calculated thoroughly with traditional formulas and data.",
- "engineLine": "A globally vetted, up-to-date AI engine (OpenAI API) + a dedicated traditional birth-chart and tarot analysis system — unlike a generic chat AI, it calculates your chart and transits, keeps consulting for 72 hours, and gives you a clean, ad-free A4/PDF record to keep for life.",
+ "engineLine": "A globally vetted, up-to-date AI engine (OpenAI API) + a dedicated traditional birth-chart and tarot analysis system — unlike a generic chat AI, it calculates your chart and transits, keeps consulting for 72 hours, and gives you a clean, ad-free A4/PDF record to keep.",
  "enginePowered": "powered by OpenAI API",
  "tableTitle": "What you get",
  "rows": [
@@ -33,7 +33,7 @@ window.CONSULT_I18N = {
   ],
   [
    "Keep it",
-   "A4 print · PDF kept for life (0% ads · 0% affiliate links)"
+   "A4 print · PDF saved (0% ads · 0% affiliate links)"
   ]
  ],
  "compareLabel": "One-time payment",
@@ -46,7 +46,7 @@ window.CONSULT_I18N = {
   "Cross-analysis over a large body of data",
   "Structured, step-by-step reading",
   "Consistent depth — no time pressure, no mood swings",
-  "A4/PDF record kept for life"
+  "A4/PDF record saved"
  ],
  "ctaStart": "Start the consultation — $2.20",
  "ctaResume": "Continue your consultation",
@@ -58,7 +58,7 @@ window.CONSULT_I18N = {
  "libraryView": "Open again",
  "libraryCountTpl": "{n} items · {m} messages",
  "libraryTtsBadge": "🔊 with audio",
- "libraryKeepNote": "New questions: up to 72 hours after payment · Received readings (text · charts · audio): kept for life with email sign-in!",
+ "libraryKeepNote": "New questions: up to 72 hours after payment · Received readings (text · charts · audio): saved with email sign-in!",
  "saveBar": "💾 Save this reading (text · charts · audio) safely to your email and open it again on any phone or PC",
  "saveBarBtn": "Save safely to my email",
  "savedBadge": "✓ Saved to your email library",
@@ -95,7 +95,7 @@ window.CONSULT_I18N = {
  "newSession": "Start a new consultation",
  "printTitle": "AI Life Guide — Record",
  "printSource": "Source · KORENART · korenart.kr",
- "printKeepNote": "Received readings (text · charts · audio) stay in your library for life when signed in by email.",
+ "printKeepNote": "Received readings (text · charts · audio) stay in your library when signed in by email.",
  "spentAll": "You have used all 7 questions. Please start a new consultation.",
  "expiredMsg": "The 72-hour conversation window has ended. Your saved reading is still viewable — start a new consultation for new questions.",
  "resumeHint": "Your paid consultation continues here.",
@@ -129,9 +129,9 @@ window.CONSULT_I18N = {
   "general": "Go deeper with the AI Life Guide"
  },
  "promoCta": "Open the AI Life Guide →",
- "promoMore": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4/PDF kept for life (0% ads)",
+ "promoMore": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4/PDF saved (0% ads)",
  "hubTitle": "Something on your mind? — AI Life Guide: astrology, tarot, career & life insights",
- "hubDesc": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF kept for life (0% ads)",
+ "hubDesc": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF saved (0% ads)",
  "hubCta": "See the AI Life Guide →",
  "trustLine": "This is not a vague hunch or a generic horoscope. Eastern astrology (Four Pillars with daylight-saving correction, five elements, major cycles) × Western analysis (birth chart, sun sign, tarot) are cross-analyzed and systematically organized with a large body of interpretive data.",
  "preTitle": "Before we start — 0 questions used",

@@ -11,7 +11,7 @@
     ko: {
       preLead: '📄 요약은 무료입니다. 상세 풀이 전체 + 광고·제휴·홍보 없는 깔끔한 A4 인쇄/PDF 저장 = 열람권 3장',
       convLine: '👑 구독자는 광고·제휴·홍보 없는 무제한 열람 + A4 사주 결과지 인쇄/PDF 무제한.',
-      truthLine: '전자책 파일(PDF·EPUB) 다운로드: 단권 구매 = 그 책 평생 소장 · 월 구독 = 매달 1권 · 연 구독 = 구독 즉시 보너스 1권 + 매달 1권(연 총 13권) 소장 다운로드.',
+      truthLine: '전자책 파일(PDF·EPUB) 다운로드: 단권 구매 = 그 책 월 구독 = 매달 1권 · 연 구독 = 구독 즉시 보너스 1권 + 매달 1권(연 총 13권) 소장 다운로드.',
       lockTag: '상세 풀이 · 열람권 3장',
       lockTitle: '상세 풀이 전체 + A4 인쇄/PDF 저장',
       todayLabel: '오늘의 핵심 한 줄 (무료)',
@@ -28,7 +28,7 @@
     en: {
       preLead: '📄 The summary is free. Full detailed reading + clean A4 print / PDF save with zero ads, zero affiliate links and zero promos = 3 tickets',
       convLine: '👑 Subscribers get unlimited ad-free, affiliate-free and promo-free access, including A4 Fortune Print/PDF.',
-      truthLine: 'eBook file (PDF/EPUB) downloads: single book = yours forever · monthly = 1 book per month · annual = 1 bonus book instantly on subscribing + 1 every month (13 a year).',
+      truthLine: 'eBook file (PDF/EPUB) downloads: single book = no subscription · monthly = 1 book per month · annual = 1 bonus book instantly on subscribing + 1 every month (13 a year).',
       lockTag: 'Detailed reading · 3 tickets',
       lockTitle: 'Full detailed reading + A4 Print / PDF save',
       todayLabel: 'Today at a glance (free)',
@@ -45,7 +45,7 @@
     ja: {
       preLead: '📄 要約は無料です。詳細鑑定の全文 + 広告・提携・宣伝なしのきれいな A4 印刷／PDF 保存 = 閲覧券 3枚',
       convLine: '👑 購読者は広告・提携・宣伝なしの無制限閲覧 + A4 鑑定結果の印刷／PDF が無制限。',
-      truthLine: '電子書籍ファイル（PDF・EPUB）のダウンロード：単冊購入＝その本を永久保存・月額プラン＝毎月1冊・年額プラン＝購読ですぐボーナス1冊＋毎月1冊（年間合計13冊）保存ダウンロード。',
+      truthLine: '電子書籍ファイル（PDF・EPUB）のダウンロード：単冊購入＝その本を保存・月額プラン＝毎月1冊・年額プラン＝購読ですぐボーナス1冊＋毎月1冊（年間合計13冊）保存ダウンロード。',
       lockTag: '詳細鑑定 · 閲覧券 3枚',
       lockTitle: '詳細鑑定の全文 + A4 印刷／PDF 保存',
       todayLabel: '今日のひとこと（無料）',
@@ -62,7 +62,7 @@
     zh: {
       preLead: '📄 摘要免費。完整詳細解讀 + 無廣告・無聯盟・無宣傳的乾淨 A4 列印／PDF 儲存 = 閱覽券 3 張',
       convLine: '👑 訂閱者可享無廣告、無聯盟、無宣傳的無限閱覽 + A4 命盤結果列印／PDF 無限使用。',
-      truthLine: '電子書檔案（PDF・EPUB）下載：單冊購買＝該書永久保存・月繳方案＝每月 1 本・年繳方案＝訂閱即送贈品 1 本＋每月 1 本（全年共 13 本）下載保存。',
+      truthLine: '電子書檔案（PDF・EPUB）下載：單冊購買＝該書保存・月繳方案＝每月 1 本・年繳方案＝訂閱即送贈品 1 本＋每月 1 本（全年共 13 本）下載保存。',
       lockTag: '詳細解讀 · 閱覽券 3 張',
       lockTitle: '完整詳細解讀 + A4 列印／PDF 儲存',
       todayLabel: '今日重點一句（免費）',
@@ -79,7 +79,7 @@
     de: {
       preLead: '📄 Die Zusammenfassung ist gratis. Vollständige ausführliche Deutung + sauberer A4-Druck / PDF-Speichern ohne Werbung, ohne Partnerlinks und ohne Aktionen = 3 Pässe',
       convLine: '👑 Abonnenten erhalten unbegrenzt werbe-, partner- und aktionsfreien Zugang inklusive A4-Horoskop-Druck/PDF.',
-      truthLine: 'E-Book-Datei (PDF/EPUB)-Downloads: Einzelkauf = für immer · Monatsabo = 1 Buch pro Monat · Jahresabo = 1 Bonus-Buch sofort beim Abschluss + 1 Buch pro Monat (13 pro Jahr).',
+      truthLine: 'E-Book-Datei (PDF/EPUB)-Downloads: Einzelkauf = kein Abo · Monatsabo = 1 Buch pro Monat · Jahresabo = 1 Bonus-Buch sofort beim Abschluss + 1 Buch pro Monat (13 pro Jahr).',
       lockTag: 'Ausführliche Deutung · 3 Pässe',
       lockTitle: 'Vollständige ausführliche Deutung + A4-Druck/PDF',
       todayLabel: 'Heute auf einen Blick (gratis)',
@@ -96,7 +96,7 @@
     fr: {
       preLead: '📄 Le résumé est gratuit. Lecture détaillée complète + impression A4 / enregistrement PDF propre, sans publicité, sans liens d’affiliation et sans promotion = 3 passes',
       convLine: '👑 Les abonnés bénéficient d’un accès illimité sans publicité, sans affiliation et sans promotion, y compris l’impression A4 du thème / PDF.',
-      truthLine: 'Téléchargement des fichiers e-book (PDF/EPUB) : achat à l’unité = à vie · mensuel = 1 livre par mois · annuel = 1 livre bonus dès l’abonnement + 1 par mois (13 par an).',
+      truthLine: 'Téléchargement des fichiers e-book (PDF/EPUB) : achat à l’unité = sans abonnement · mensuel = 1 livre par mois · annuel = 1 livre bonus dès l’abonnement + 1 par mois (13 par an).',
       lockTag: 'Lecture détaillée · 3 passes',
       lockTitle: 'Lecture détaillée complète + impression A4 / PDF',
       todayLabel: 'L’essentiel du jour (gratuit)',
@@ -113,7 +113,7 @@
     es: {
       preLead: '📄 El resumen es gratis. Lectura detallada completa + impresión A4 / guardar en PDF limpio, sin anuncios, sin enlaces de afiliado y sin promociones = 3 pases',
       convLine: '👑 Los suscriptores tienen acceso ilimitado sin anuncios, sin afiliación y sin promociones, incluida la impresión A4 de la carta / PDF.',
-      truthLine: 'Descarga de archivos de e-book (PDF/EPUB): compra individual = para siempre · mensual = 1 libro al mes · anual = 1 libro de regalo al suscribirse + 1 al mes (13 al año).',
+      truthLine: 'Descarga de archivos de e-book (PDF/EPUB): compra individual = sin suscripción · mensual = 1 libro al mes · anual = 1 libro de regalo al suscribirse + 1 al mes (13 al año).',
       lockTag: 'Lectura detallada · 3 pases',
       lockTitle: 'Lectura detallada completa + impresión A4 / PDF',
       todayLabel: 'Lo esencial de hoy (gratis)',
@@ -132,13 +132,13 @@
 
   /* ── 2026-12-24 — 요약본 맨 끝 CTA 1개 (7개국 현지어 · 단일언어) ── */
   var CTA = {
-    ko: { tag: '정밀 분석 · 열람권 3장', title: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장', btn: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장', btnVip: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장 — 구독자 무제한', sub: '열람권 3장 · 구독자는 광고·제휴·홍보 없는 무제한', vaultLink: '📚 내 보관함에 영구 보관 →', saved: '내 보관함에 저장됨' },
-    en: { tag: 'Detailed analysis · 3 tickets', title: 'View the full detailed analysis + A4 Print / PDF save', btn: 'View full detailed analysis + A4 Print/PDF', btnVip: 'View full detailed analysis + A4 Print/PDF — Subscriber Unlimited', sub: '3 tickets · Subscribers: unlimited with no ads, affiliate links or promos', vaultLink: '📚 Saved forever in My Vault →', saved: 'Saved in My Vault' },
-    ja: { tag: '詳細鑑定 · 閲覧券 3枚', title: '詳細鑑定の全文を見る + A4 印刷／PDF 保存', btn: '詳細鑑定の全文を見る + A4 印刷／PDF', btnVip: '詳細鑑定の全文を見る + A4 印刷／PDF — 購読者は無制限', sub: '閲覧券 3枚 · 購読者は広告・提携・宣伝なしの無制限', vaultLink: '📚 マイ保管庫に永久保存 →', saved: 'マイ保管庫に保存済み' },
-    zh: { tag: '詳細解讀 · 閱覽券 3 張', title: '查看完整詳細解讀 + A4 列印／PDF 儲存', btn: '查看完整詳細解讀 + A4 列印／PDF', btnVip: '查看完整詳細解讀 + A4 列印／PDF — 訂閱者無限', sub: '閱覽券 3 張 · 訂閱者可享無廣告、無聯盟、無宣傳的無限閱覽', vaultLink: '📚 永久保存在我的保管庫 →', saved: '已保存至我的保管庫' },
+    ko: { tag: '정밀 분석 · 열람권 3장', title: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장', btn: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장', btnVip: '정밀 분석 전체 보기 + A4 인쇄/PDF 저장 — 구독자 무제한', sub: '열람권 3장 · 구독자는 광고·제휴·홍보 없는 무제한', vaultLink: '📚 내 보관함에 보관 →', saved: '내 보관함에 저장됨' },
+    en: { tag: 'Detailed analysis · 3 tickets', title: 'View the full detailed analysis + A4 Print / PDF save', btn: 'View full detailed analysis + A4 Print/PDF', btnVip: 'View full detailed analysis + A4 Print/PDF — Subscriber Unlimited', sub: '3 tickets · Subscribers: unlimited with no ads, affiliate links or promos', vaultLink: '📚 Saved in My Vault →', saved: 'Saved in My Vault' },
+    ja: { tag: '詳細鑑定 · 閲覧券 3枚', title: '詳細鑑定の全文を見る + A4 印刷／PDF 保存', btn: '詳細鑑定の全文を見る + A4 印刷／PDF', btnVip: '詳細鑑定の全文を見る + A4 印刷／PDF — 購読者は無制限', sub: '閲覧券 3枚 · 購読者は広告・提携・宣伝なしの無制限', vaultLink: '📚 マイ保管庫に保存 →', saved: 'マイ保管庫に保存済み' },
+    zh: { tag: '詳細解讀 · 閱覽券 3 張', title: '查看完整詳細解讀 + A4 列印／PDF 儲存', btn: '查看完整詳細解讀 + A4 列印／PDF', btnVip: '查看完整詳細解讀 + A4 列印／PDF — 訂閱者無限', sub: '閱覽券 3 張 · 訂閱者可享無廣告、無聯盟、無宣傳的無限閱覽', vaultLink: '📚 保存在我的保管庫 →', saved: '已保存至我的保管庫' },
     de: { tag: 'Ausführliche Deutung · 3 Pässe', title: 'Vollständige ausführliche Deutung ansehen + A4-Druck/PDF speichern', btn: 'Vollständige Deutung ansehen + A4-Druck/PDF', btnVip: 'Vollständige Deutung ansehen + A4-Druck/PDF — Abonnenten unbegrenzt', sub: '3 Pässe · Abonnenten: unbegrenzt ohne Werbung, Partnerlinks oder Aktionen', vaultLink: '📚 Dauerhaft in „Mein Tresor“ gespeichert →', saved: 'In „Mein Tresor“ gespeichert' },
-    fr: { tag: 'Lecture détaillée · 3 passes', title: 'Voir la lecture détaillée complète + impression A4 / PDF', btn: 'Voir la lecture complète + A4 / PDF', btnVip: 'Voir la lecture complète + A4 / PDF — abonnés illimité', sub: '3 passes · Abonnés : illimité sans publicité, affiliation ni promotion', vaultLink: '📚 Conservé à vie dans « Mon coffre » →', saved: 'Enregistré dans « Mon coffre »' },
-    es: { tag: 'Lectura detallada · 3 pases', title: 'Ver la lectura detallada completa + impresión A4 / PDF', btn: 'Ver la lectura completa + A4 / PDF', btnVip: 'Ver la lectura completa + A4 / PDF — suscriptores ilimitado', sub: '3 pases · Suscriptores: ilimitado sin anuncios, afiliación ni promociones', vaultLink: '📚 Guardado para siempre en «Mi baúl» →', saved: 'Guardado en «Mi baúl»' }
+    fr: { tag: 'Lecture détaillée · 3 passes', title: 'Voir la lecture détaillée complète + impression A4 / PDF', btn: 'Voir la lecture complète + A4 / PDF', btnVip: 'Voir la lecture complète + A4 / PDF — abonnés illimité', sub: '3 passes · Abonnés : illimité sans publicité, affiliation ni promotion', vaultLink: '📚 Conservé dans « Mon coffre » →', saved: 'Enregistré dans « Mon coffre »' },
+    es: { tag: 'Lectura detallada · 3 pases', title: 'Ver la lectura detallada completa + impresión A4 / PDF', btn: 'Ver la lectura completa + A4 / PDF', btnVip: 'Ver la lectura completa + A4 / PDF — suscriptores ilimitado', sub: '3 pases · Suscriptores: ilimitado sin anuncios, afiliación ni promociones', vaultLink: '📚 Guardado en «Mi baúl» →', saved: 'Guardado en «Mi baúl»' }
   };
   function _cta() { return CTA[LANG] || CTA.ko; }
 

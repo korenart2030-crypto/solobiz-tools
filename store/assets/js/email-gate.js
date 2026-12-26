@@ -245,15 +245,15 @@
       zh: 'PDF 電子書＋EPUB＋網頁閱讀器·相同內容的無廣告完整版'
     },
     kit: {
-      ko: '오프라인 HTML 계산기 + PDF 안내서 · 폰·PC 겸용 · 평생 소장',
-      en: 'Offline HTML calculators + PDF guide · phone & PC · yours for life',
-      ja: 'オフラインHTML計算ツール＋PDFガイド・スマホ/PC対応・永久保存',
+      ko: '오프라인 HTML 계산기 + PDF 안내서 · 폰·PC 겸용 · 1회 결제 · 추가 결제 없음',
+      en: 'Offline HTML calculators + PDF guide · phone & PC · yours to keep',
+      ja: 'オフラインHTML計算ツール＋PDFガイド・スマホ/PC対応',
       zh: '離線 HTML 計算器＋PDF 指南·手機/電腦通用·永久儲存'
     },
     prompt: {
-      ko: '오프라인 HTML 도구 + PDF 프롬프트 시트 · 폰·PC 겸용 · 평생 소장',
-      en: 'Offline HTML tool + PDF prompt sheets · phone & PC · yours for life',
-      ja: 'オフラインHTMLツール＋PDFプロンプト集・スマホ/PC対応・永久保存',
+      ko: '오프라인 HTML 도구 + PDF 프롬프트 시트 · 폰·PC 겸용 · 1회 결제 · 추가 결제 없음',
+      en: 'Offline HTML tool + PDF prompt sheets · phone & PC · yours to keep',
+      ja: 'オフラインHTMLツール＋PDFプロンプト集・スマホ/PC対応',
       zh: '離線 HTML 工具＋PDF 提示詞表·手機/電腦通用·永久儲存'
     },
     tale: {
@@ -263,15 +263,15 @@
       zh: '音訊(MP3)＋可列印繪本 PDF·可延伸至 11 篇全集'
     },
     health: {
-      ko: 'PDF 전자책 + 7일 기록지 · 폰·PC 겸용 · 평생 소장',
-      en: 'PDF e-book + 7-day tracker · phone & PC · yours for life',
-      ja: 'PDF電子書籍＋7日記録シート・スマホ/PC対応・永久保存',
+      ko: 'PDF 전자책 + 7일 기록지 · 폰·PC 겸용 · 1회 결제 · 추가 결제 없음',
+      en: 'PDF e-book + 7-day tracker · phone & PC · yours to keep',
+      ja: 'PDF電子書籍＋7日記録シート・スマホ/PC対応',
       zh: 'PDF 電子書＋7 天記錄表·手機/電腦通用·永久儲存'
     },
     cert: {
-      ko: '핵심총정리 PDF + 실전 모의고사 세트 · 폰·PC 겸용 · 평생 소장',
-      en: 'Study guide PDF + practice test set · phone & PC · yours for life',
-      ja: 'テキストPDF＋オフライン模擬試験・スマホ/PC対応・永久保存',
+      ko: '핵심총정리 PDF + 실전 모의고사 세트 · 폰·PC 겸용 · 1회 결제 · 추가 결제 없음',
+      en: 'Study guide PDF + practice test set · phone & PC · yours to keep',
+      ja: 'テキストPDF＋オフライン模擬試験・スマホ/PC対応',
       zh: '核心講義 PDF＋離線模擬考·手機/電腦通用·永久儲存'
     }
   };
@@ -297,7 +297,7 @@
       remember: '다음부터는 이 브라우저에서 이메일 입력 없이 다른 무료 자료도 바로 받을 수 있습니다.',
       ok: '확인',
       upKicker: '이 무료판의 본품 — 지금이 가장 쌉니다',
-      upInc: 'PDF + 실전 모의고사 + 모바일·PC 겸용 · 결제 즉시 다운로드 · 평생 소장',
+      upInc: 'PDF + 실전 모의고사 + 모바일·PC 겸용 · 결제 즉시 다운로드 · 1회 결제 · 추가 결제 없음',
       upCta: '본품 전체 세트 보기 →',
       upBuy: '바로 구매 →',
       upOff: '{pct}% 할인',
@@ -322,7 +322,7 @@
       remember: 'Next time this browser downloads other free files without asking again.',
       ok: 'OK',
       upKicker: 'The full set behind this free sample — lowest price now',
-      upInc: 'PDF + practice test + phone & PC · instant download · yours for life',
+      upInc: 'PDF + practice test + phone & PC · instant download · yours to keep',
       upCta: 'See the full set →',
       upBuy: 'Buy now →',
       upOff: '{pct}% off',
@@ -347,7 +347,7 @@
       remember: '次回からはこのブラウザで、メール入力なしで他の無料資料もすぐ受け取れます。',
       ok: 'OK',
       upKicker: 'この無料版の本編 — いまが一番安い',
-      upInc: 'PDF＋オフライン模擬試験＋スマホ・PC対応・購入後すぐダウンロード・永久保存',
+      upInc: 'PDF＋オフライン模擬試験＋スマホ・PC対応・購入後すぐダウンロード',
       upCta: '本編のフルセットを見る →',
       upBuy: '今すぐ購入 →',
       upOff: '{pct}%オフ',

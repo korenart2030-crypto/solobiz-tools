@@ -100,7 +100,7 @@
         burnoutReset: { icon: '🔋', title: '만성 피로·번아웃 21일 리셋', desc: '쉬어도 안 풀리는 피로와 번아웃을 21일 루틴으로 되돌리는 방법.', cta: '책 보러 가기 →', slug: 'burnout-reset-21' },
         affiliate: {
           icon: '💬', title: 'AI 정밀 인생 상담 — 정통 명리·타로 교차 검증', tag: '자체 추천 서비스',
-          desc: '궁금한 점을 직접 질문하고 답을 받아 보세요. 정통 명리와 타로를 교차 검증하는 KORENART 자체 AI 정밀 인생 상담입니다. ₩2,900 · 총 5회 · 72시간 유지 · A4 인쇄/PDF 평생 소장.',
+          desc: '궁금한 점을 직접 질문하고 답을 받아 보세요. 정통 명리와 타로를 교차 검증하는 KORENART 자체 AI 정밀 인생 상담입니다. ₩2,900 · 총 5회 · 72시간 유지 · A4 인쇄/PDF 저장.',
           note: 'KORENART가 직접 운영하는 자체 AI 정밀 인생 상담입니다(제휴·광고 수수료 없음). 사람 상담사가 아닌 AI가 정밀하게 풀이합니다.',
           url: 'https://korenart.kr/play/fortune/ko/consult/', cta: 'AI 정밀 인생 상담 보기 →'
         }
