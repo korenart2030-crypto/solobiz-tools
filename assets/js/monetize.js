@@ -718,7 +718,7 @@
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;",
     "  font-size:12.5px;line-height:1.4;box-sizing:border-box}",
     ".mz-share *{box-sizing:border-box}",
-    ".mz-share__btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;",
+    ".mz-share__btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 11px;",
     "  border:1px solid rgba(128,120,105,.42);border-radius:999px;background:rgba(128,120,105,.08);color:inherit;",
     "  font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1.35;text-decoration:none;",
     "  cursor:pointer;white-space:nowrap;max-width:100%;transition:background .12s,color .12s,border-color .12s}",
@@ -1870,26 +1870,17 @@
   /* ============================================================
      4. 국민 앱 공유 바 (나라별)
      ============================================================ */
-  var SHARE_DEFS = {
-    ko: [["share", "📱 카톡/공유"], ["x", "X"], ["band", "네이버 밴드"], ["copy", "🔗 책 주소 복사"]],
-    en: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["reddit", "Reddit"], ["share", "📱 Share"], ["copy", "🔗 Copy book link"]],
-    ja: [["line", "LINE"], ["x", "X"], ["share", "📱 共有"], ["copy", "🔗 本のURLをコピー"]],
-    zh: [["line", "LINE"], ["wa", "WhatsApp"], ["fb", "Facebook"], ["share", "📱 分享"], ["copy", "🔗 複製書籍連結"]],
-    /* W152-01 (#31 단일언어) — de/fr/es 상품상세 108종에 한국어 공유 바가 뜨던 것 */
-    de: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["share", "📱 Teilen"], ["copy", "🔗 Buch-Link kopieren"]],
-    fr: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["share", "📱 Partager"], ["copy", "🔗 Copier le lien du livre"]],
-    es: [["wa", "WhatsApp"], ["x", "X"], ["fb", "Facebook"], ["share", "📱 Compartir"], ["copy", "🔗 Copiar enlace del libro"]]
-  };
-  /* 무료 도구·체험판·무료 목록용 — '내 결과·이 도구 공유하기' (카카오톡·X·링크 복사) */
-  var TOOL_SHARE_DEFS = {
-    ko: [["kakao", "💬 카카오톡"], ["x", "X"], ["copy", "🔗 링크 복사"]],
-    en: [["share", "📱 Share"], ["x", "X"], ["copy", "🔗 Copy Link"]],
-    ja: [["line", "LINE"], ["x", "X"], ["copy", "🔗 URLコピー"]],
-    zh: [["line", "LINE"], ["x", "X"], ["copy", "🔗 複製連結"]],
-    de: [["share", "📱 Teilen"], ["x", "X"], ["copy", "🔗 Link kopieren"]],
-    fr: [["share", "📱 Partager"], ["x", "X"], ["copy", "🔗 Copier le lien"]],
-    es: [["share", "📱 Compartir"], ["x", "X"], ["copy", "🔗 Copiar enlace"]]
-  };
+
+  function shareChoices(lang,book){
+    var channel=lang==='ko'?['kakao','카카오톡']:lang==='ja'||lang==='zh'?['line','LINE']:['wa','WhatsApp'];
+    var labels={
+      ko:['문자','책 주소 복사','링크 복사'],en:['SMS','Copy book link','Copy link'],
+      ja:['SMS','本のリンクをコピー','リンクをコピー'],zh:['簡訊','複製書籍連結','複製連結'],
+      de:['SMS','Buchlink kopieren','Link kopieren'],fr:['SMS','Copier le lien du livre','Copier le lien'],
+      es:['SMS','Copiar enlace del libro','Copiar enlace']
+    }[lang];
+    return [channel,['x','X'],['sms',labels[0]],['copy',labels[book?1:2]]];
+  }
   var TOOL_SHARE_LEAD = {
     ko: "💡 내 결과·이 도구가 도움이 됐다면 공유하기",
     en: "💡 Share your result or this tool",
@@ -1910,19 +1901,19 @@
   };
   /* 2026-12-20 04:50 — 일반 공유 바를 '추천(초대) 링크'로 오해하지 않게 '책 주소 복사' 문구로 명확히 */
   var SHARE_TOAST = {
-    ko: { copy: "책 주소를 복사했어요", share: "책 주소를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
+    ko: { copy: "책 주소를 복사했어요", share: "책 주소를 복사했어요 — 카카오톡에 붙여넣으세요" },
     en: { copy: "Book link copied", share: "Book link copied — paste it into a chat" },
     ja: { copy: "本のURLをコピーしました", share: "本のURLをコピーしました — LINEに貼り付けてください" },
-    zh: { copy: "已複製書籍連結", share: "已複製書籍連結 — 貼到 LINE・WhatsApp 即可" },
+    zh: { copy: "已複製書籍連結", share: "已複製書籍連結 — 貼到 LINE 即可" },
     de: { copy: "Buch-Link kopiert", share: "Buch-Link kopiert — in einen Chat einfügen" },
     fr: { copy: "Lien du livre copié", share: "Lien du livre copié — collez-le dans un chat" },
     es: { copy: "Enlace del libro copiado", share: "Enlace del libro copiado — pégalo en un chat" }
   };
   var TOOL_TOAST = {
-    ko: { copy: "링크를 복사했어요", share: "링크를 복사했어요 — 카카오톡·밴드에 붙여넣으세요" },
+    ko: { copy: "링크를 복사했어요", share: "링크를 복사했어요 — 카카오톡에 붙여넣으세요" },
     en: { copy: "Link copied", share: "Link copied — paste it into a chat" },
     ja: { copy: "URLをコピーしました", share: "URLをコピーしました — LINEに貼り付けてください" },
-    zh: { copy: "已複製連結", share: "已複製連結 — 貼到 LINE・WhatsApp 即可" },
+    zh: { copy: "已複製連結", share: "已複製連結 — 貼到 LINE 即可" },
     de: { copy: "Link kopiert", share: "Link kopiert — in einen Chat einfügen" },
     fr: { copy: "Lien copié", share: "Lien copié — collez-le dans un chat" },
     es: { copy: "Enlace copiado", share: "Enlace copiado — pégalo en un chat" }
@@ -1952,7 +1943,7 @@
   function shareHref(kind, textLine, url, title) {
     switch (kind) {
       case "x": return "https://twitter.com/intent/tweet?text=" + enc(textLine) + "&url=" + enc(url);
-      case "band": return "https://band.us/plugin/share?body=" + enc(textLine + " " + url) + "&route=" + enc(url);
+      case "sms": return "sms:?body="+enc(textLine+" "+url);
       case "fb": return "https://www.facebook.com/sharer/sharer.php?u=" + enc(url);
       case "reddit": return "https://www.reddit.com/submit?url=" + enc(url) + "&title=" + enc(title);
       case "wa": return "https://wa.me/?text=" + enc(textLine + " " + url);
@@ -1973,18 +1964,20 @@
       toast((tt[lang] || tt.ko).share);
     });
   }
-  /* 2026-12-20 05:30 — 비로그인 상태의 '링크 복사'는 엉뚱한 주소를 복사하지 않고 이메일 등록/로그인 모달로 유도 */
   function memberLoggedIn() {
     try { return !!(window.KorenartMember && typeof window.KorenartMember.getState === "function" && window.KorenartMember.getState().loggedIn); } catch (e) { return false; }
   }
-  function memberOpenSignupForCopy() {
-    try {
-      var km = window.KorenartMember;
-      if (!km) return false;
-      if (typeof km.openModal === "function") { km.openModal("signup", { from: "copy-link" }); return true; }
-      if (typeof km.openSignup === "function") { km.openSignup({ from: "copy-link" }); return true; }
-    } catch (e) {}
-    return false;
+
+  function publicShareUrl(){
+    var url=new URL(canonicalUrl(),location.href);
+    var base='https://korenart.kr'+(url.hostname==='korenart.kr'?url.pathname:location.pathname);
+    try{
+      var state=window.KorenartMember?.getState?.();
+      var m=state?(state.loggedIn?state.member:null):(kpRwToken()?JSON.parse(lsGet('korenart_member_v1')||'null'):null);
+      var ref=String(m?.referral_code||'').trim().toUpperCase();
+      if(/^[A-Z0-9-]{4,20}$/.test(ref)&&ref!=='FRIEND')return base+'?ref='+encodeURIComponent(ref);
+    }catch(_){}
+    return base;
   }
   function shareMode() {
     if (C.page === "product" || C.page === "read") return "page";
@@ -2003,12 +1996,12 @@
   }
   function mountShare() {
     var mode = shareMode();
+    try{var incoming=(new URLSearchParams(location.search).get("ref")||"").trim().toUpperCase();if(mode && /^[A-Z0-9-]{4,20}$/.test(incoming)&&incoming!=="FRIEND"&&!kpRwToken())localStorage.setItem("korenart_ref_v1",JSON.stringify({code:incoming,at:Date.now()}));}catch(_){}
     if (!mode) return;
     if (document.querySelector(".mz-share")) return;
     var lang = shareLang();
-    var isPage = mode === "page";
-    var defs = (isPage ? SHARE_DEFS[lang] : TOOL_SHARE_DEFS[lang]) || (isPage ? SHARE_DEFS.ko : TOOL_SHARE_DEFS.ko);
-    var url = canonicalUrl();
+    var isPage = mode === "page" || /^\/read\/[^/]+\/trial\.html$/.test(location.pathname);
+    var defs = shareChoices(lang,isPage);
     var title = shareTitle();
     var textLine = isPage ? (title + " · KORENART PRESS")
                           : ((TOOL_SHARE_PREFIX[lang] || TOOL_SHARE_PREFIX.ko) + title + " · KORENART PRESS");
@@ -2033,16 +2026,18 @@
         el.type = "button";
         el.addEventListener("click", function () {
           var tt = isPage ? SHARE_TOAST : TOOL_TOAST;
+          var url=publicShareUrl();
           if (kind === "copy") {
-            /* 2026-12-20 05:30 — 비로그인: 주소 복사 대신 이메일 등록/로그인 모달 */
-            if (!memberLoggedIn()) { memberOpenSignupForCopy(); return; }
+
             copyText(url, function () { toast((tt[lang] || tt.ko).copy); });
           }
           else doNativeShare(title, textLine, url, lang, tt);
         });
       } else {
         el = document.createElement("a");
-        el.href = shareHref(kind, textLine, url, title);
+        function updateLink(){el.href=shareHref(kind,textLine,publicShareUrl(),title);}
+        updateLink();
+        ["focus","pointerdown","click","contextmenu"].forEach(function(ev){el.addEventListener(ev,updateLink);});
         el.target = "_blank";
         el.rel = "noopener nofollow";
       }
