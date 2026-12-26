@@ -531,7 +531,7 @@
     /* 7) 제휴 파트너 섹션 — 결과 맨 하단 (승인된 파트너가 있을 때만) */
     if (r.affiliate) html += renderPartner(r.affiliate);
 
-    html += '<div class="report-foot"><button type="button" class="btn btn--ghost" id="btn-again">' + esc(T.ui.runAgain) + '</button></div>';
+    html += '<div class="report-foot"><button type="button" class="btn btn--ghost" id="btn-again">' + esc(uiGet('runAgain')) + '</button></div>';
 
     root.innerHTML = html;
     state.counselorOffset = 0;
