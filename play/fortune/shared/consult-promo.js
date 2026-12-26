@@ -62,7 +62,7 @@
       '<p class="ct-trust__line">' + esc(D.trustLine || '') + '</p>' +
       '<span class="ct-trust__cmp">' + esc(D.compareValue || '') + ' <small>' + esc(D.compareNote || '') + '</small></span>' +
       '<span class="ct-trust__foot">' + esc(D.honest || '') + '</span>' +
-      '<a class="ct-trust__cta" href="consult/?topic=' + esc(topic) + '">' + esc(D.promoCta || '') + '</a>' +
+      '<a class="ct-trust__cta" target="_blank" rel="noopener" href="consult/?topic=' + esc(topic) + '">' + esc(D.promoCta || '') + '</a>' +
       '</aside>';
   }
 
@@ -84,7 +84,7 @@
       '<p class="ct-trust__line">' + esc(D.trustLine || '') + '</p>' +
       '<span class="ct-trust__cmp">' + esc(D.compareValue || '') + ' <small>' + esc(D.compareNote || '') + '</small></span>' +
       '<span class="ct-trust__foot">' + esc(D.honest || '') + '</span>' +
-      '<a class="ct-trust__cta" href="consult/?topic=' + esc(topic) + '">' + esc(D.promoCta || '') + '</a>' +
+      '<a class="ct-trust__cta" target="_blank" rel="noopener" href="consult/?topic=' + esc(topic) + '">' + esc(D.promoCta || '') + '</a>' +
       '</aside>';
   }
 
