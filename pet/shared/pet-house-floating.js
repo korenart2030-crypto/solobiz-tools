@@ -1432,6 +1432,7 @@ function rows(el){
  }
  if(header)line(header,true);
  t.slice(2,11).forEach(function(s){line(s,false);});
+ line(({"ko":"구독 중 모든 게임 고급·최고 난이도 무제한","en":"Unlimited access to Advanced and Expert levels in all games while subscribed","ja":"購読中は全ゲームの上級・最上級が遊び放題","zh":"訂閱期間，所有遊戲的高級與最高難度皆可無限暢玩","de":"Während des Abos unbegrenzt auf den beiden höchsten Schwierigkeitsstufen aller Spiele spielen","fr":"Accès illimité aux deux niveaux les plus difficiles de tous les jeux pendant l’abonnement","es":"Acceso ilimitado a los dos niveles más difíciles de todos los juegos mientras dure la suscripción"})[lang]||"Unlimited access to Advanced and Expert levels in all games while subscribed",false);
  if(!month){
    line(t[11],true);
    line(t[12],false);line(t[13],false);

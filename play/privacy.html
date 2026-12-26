@@ -254,5 +254,32 @@ a{color:#0B5A45}
 <script src="/pet/shared/pet-core.js?v=20261225w7" defer></script>
 <script src="/pet/shared/pet-house-floating.js?v=20261225w7" data-lang="ko" data-room="/pet/ko/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
 <!-- /WAVE14-PET-HOUSE-20261224 -->
+
+<script>
+(function(){
+ var sections=Array.from(document.querySelectorAll('section[id]')).filter(s=>/^(ko|en|ja|zh|de|fr|es)$/.test(s.id));
+ if(sections.length!==7)return;
+ var choices=sections.map(s=>s.id);
+ var labels={ko:['언어 선택','게임 앱 개인정보 처리방침'],en:['Language','Game app privacy policy'],ja:['言語を選択','ゲームアプリのプライバシーポリシー'],zh:['選擇語言','遊戲應用程式隱私權政策'],de:['Sprache wählen','Datenschutz für die Spiele-App'],fr:['Choisir la langue','Confidentialité de l’application de jeux'],es:['Elegir idioma','Privacidad de la aplicación de juegos']};
+ function show(){
+  var lang=location.hash.slice(1),match=document.referrer.match(/^https:\/\/korenart\.kr\/[^?#]*?\/(ko|en|ja|zh|de|fr|es)(?:\/|$)/);
+  if(!choices.includes(lang))lang=match?match[1]:navigator.language.slice(0,2);
+  if(!choices.includes(lang))lang='ko';
+  var active=document.getElementById(lang),title=active.querySelector('h2').textContent;
+  document.documentElement.lang=lang==='zh'?'zh-Hant':lang;document.title=title+' · KORENART';
+  document.querySelector('h1').textContent=title;
+  sections.forEach(e=>{e.hidden=e!==active;e.style.display=e.hidden?'none':''});
+  var nav=document.querySelector('nav');nav.setAttribute('aria-label',labels[lang][0]);
+  nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+lang)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('header .sub').forEach(e=>{var a=e.querySelector('a');if(a){a.href='/play/privacy.html#'+lang;a.textContent=labels[lang][1];e.replaceChildren(a)}else{if(!e.dataset.source)e.dataset.source=e.textContent;var date=e.dataset.source.match(/20\d\d-\d\d-\d\d/);e.textContent=lang==='ko'?e.dataset.source:'KORENART · korenart.kr'+(date?' · '+date[0]:'')}});
+  var wording={"ko":["이메일로 무료 가입","등록 후 6자리 PIN을 설정하세요.","로그인 후 내 계정에서 열람권 잔액을 확인하세요.","계정 및 데이터 삭제","개인정보 처리방침"],"en":["Free email sign-up","Set a 6-digit PIN after signing up.","Sign in to check your pass balance in your account.","Delete account and data","Privacy policy"],"ja":["メールで無料登録","登録後、6桁の暗証番号を設定してください。","ログイン後、マイアカウントで閲覧券の残数を確認できます。","アカウントとデータの削除","プライバシーポリシー"],"zh":["使用電子信箱免費註冊","註冊後請設定 6 位數密碼。","登入後即可在「我的帳號」查看剩餘閱覽券。","刪除帳號與資料","隱私權政策"],"de":["Kostenlos per E-Mail registrieren","Legen Sie nach der Registrierung eine sechsstellige PIN fest.","Nach der Anmeldung sehen Sie Ihre Lesepässe in Ihrem Konto.","Konto und Daten löschen","Datenschutzerklärung"],"fr":["Inscription gratuite par e-mail","Créez un code à 6 chiffres après votre inscription.","Connectez-vous pour consulter votre solde de pass dans votre compte.","Supprimer le compte et les données","Politique de confidentialité"],"es":["Registro gratuito por correo","Crea un PIN de 6 dígitos al registrarte.","Inicia sesión para consultar tus pases disponibles en tu cuenta.","Eliminar la cuenta y los datos","Política de privacidad"]}[lang];
+  document.querySelectorAll('p.meta').forEach(e=>{var a=e.querySelector('a');if(!a)return;a.hash=lang;a.textContent=wording[a.pathname.includes('account-deletion')?3:4];e.replaceChildren('© 2026 KORENART · ',a)});
+  active.querySelectorAll('a[href]').forEach(a=>{if(a.origin===location.origin&&/(privacy|terms|account-deletion)\.html$/.test(a.pathname))a.hash=lang});
+  if(Intl.DisplayNames)nav.querySelectorAll('a').forEach(a=>{var code=a.hash.slice(1);if(choices.includes(code))a.textContent=new Intl.DisplayNames([document.documentElement.lang],{type:'language'}).of(code==='zh'?'zh-Hant':code)});
+  var back=document.querySelector('body>p>a[href^="./"]');if(back&&location.pathname.includes('/tarot/')){back.href='./'+lang+'/';back.textContent='← '+({ko:'타로',en:'Tarot',ja:'タロット',zh:'塔羅牌',de:'Tarot',fr:'Tarot',es:'Tarot'})[lang]}
+ }
+ show();window.addEventListener('hashchange',show);
+})();
+</script>
 </body>
 </html>

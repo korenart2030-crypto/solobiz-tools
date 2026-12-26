@@ -1309,19 +1309,20 @@
       '<label class="km-check" id="km-su-priv-wrap"><input type="checkbox" id="km-su-priv"><span>' + esc((T(lang).consent_privacy || {}).label || "") + "</span></label>" +
       '<div class="km-links"><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + '</button><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></div>" +
       '<p class="km-err" id="km-su-err" role="alert"></p>' +
-      '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-su-submit" data-km-act="signup-submit">' + esc(x("signup_now", lang)) + "</button>" +
+      '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-su-submit" data-km-act="signup-submit">' + esc(registrationLabel[lang]) + "</button>" +
       '<details class="km-optbox"><summary>' + esc(x("opt_summary", lang)) + "</summary>" +
       '<label class="km-label" for="km-su-lang">' + esc(ui.lang_label || "") + "</label>" +
       '<select id="km-su-lang" class="km-select">' + opts + "</select>" +
       "</details>" +
-      '<p class="km-sub km-sub--small">' + esc(ui.signup_subtitle || "") + "</p>" +
+      '<p class="km-sub km-sub--small">' + esc(registrationSteps[lang]) + "</p>" +
       '<div class="km-both-box"><b>' + esc(cx("both_title", lang)) + "</b><span>" + esc(cx("both_body", lang)) + "</span></div>" +
       '<div class="km-tagbox" data-km-banner>' + esc(bannerFor(lang)) + "</div>" +
       '<p class="km-hint km-signup-hint">' + esc(cx("signup_step2", lang).replace(/^②\s*/, "") + " → " + cx("signup_step3", lang).replace(/^③\s*/, "")) + "</p>" +
-      '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>" +
+      '<p class="km-note">' + esc(balanceInfo[lang]) + "</p>" +
       '<button type="button" class="km-btn km-btn--ghost km-btn--block km-signup-login" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>";
   }
 
+  var balanceInfo={"ko":"로그인 후 내 계정에서 열람권 잔액을 확인하세요.","en":"Sign in to check your pass balance in your account.","ja":"ログイン後、マイアカウントで閲覧券の残数を確認できます。","zh":"登入後即可在「我的帳號」查看剩餘閱覽券。","de":"Nach der Anmeldung sehen Sie Ihre Lesepässe in Ihrem Konto.","fr":"Connectez-vous pour consulter votre solde de pass dans votre compte.","es":"Inicia sesión para consultar tus pases disponibles en tu cuenta."},registrationLabel={"ko":"무료 가입 계속하기","en":"Continue with free sign-up","ja":"無料登録を続ける","zh":"繼續免費註冊","de":"Kostenlos weiter zur Anmeldung","fr":"Poursuivre mon inscription gratuite","es":"Continuar con el registro gratuito"},registrationSteps={"ko":"이메일과 관심 분야를 입력하고 필수 항목에 동의한 뒤 6자리 PIN을 설정하세요. 이미 가입했다면 아래에서 로그인하세요.","en":"Enter your email, choose your interests and review the required consents. Next, set a 6-digit PIN. Already a member? Sign in below.","ja":"メールアドレスと興味のある分野を入力し、必須項目に同意のうえ、6桁の暗証番号を設定してください。登録済みの方は下からログインできます。","zh":"請填寫電子信箱、選擇感興趣的主題並確認必填的同意事項，接著設定 6 位數密碼。已經註冊了嗎？請在下方登入。","de":"Geben Sie Ihre E-Mail-Adresse an, wählen Sie Ihre Interessen und prüfen Sie die erforderlichen Einwilligungen. Legen Sie anschließend eine sechsstellige PIN fest. Bereits registriert? Melden Sie sich unten an.","fr":"Indiquez votre adresse e-mail, choisissez vos centres d’intérêt et vérifiez les consentements requis. Créez ensuite un code à 6 chiffres. Déjà inscrit ? Connectez-vous ci-dessous.","es":"Introduce tu correo, elige tus intereses y revisa los consentimientos obligatorios. Después, crea un PIN de 6 dígitos. Si ya tienes cuenta, inicia sesión abajo."};
   var AIM_TXT={"ko":{"badge":"고급·최고 난이도 열기","title":"피클","desc":"로그인 후 새 창에서 20초 이상 머물다 돌아오세요. 계정당 한 번, 열람권 5장과 모든 게임 고급·최고 난이도 7일 체험을 드려요.","btn":"미션 시작","done":"보상을 받았어요","aux":"내 링크로 무료 이메일 가입을 마친 친구 1명마다 열람권 3장과 모든 게임 고급·최고 난이도 24시간이 누적돼요. 인원 제한은 없어요."},"en":{"badge":"Unlock Advanced and Expert","title":"Pickle AI","desc":"Sign in, stay in the new tab for at least 20 seconds, then return. Get 5 book passes and 7 days of Advanced and Expert play in every game, once per account. Available in supported regions (US, Singapore, Hong Kong, Japan)","btn":"Start mission","done":"Reward received","aux":"Each friend who signs up for free by email through your link adds 3 book passes and 24 more hours of Advanced and Expert play in every game. No limit on friends."},"ja":{"badge":"上級・最上級を遊ぶ","title":"ピクル AI","desc":"ログイン後、新しいタブで20秒以上待ってからお戻りください。各アカウントにつき1回、閲覧券5枚と全ゲームの上級・最上級を7日間楽しめる特典がもらえます。","btn":"ミッションを始める","done":"特典を受け取りました","aux":"紹介リンクから友だちがメールで無料登録するたびに、閲覧券3枚と全ゲームの上級・最上級を遊べる時間が24時間ずつ加算されます。人数制限はありません。"},"zh":{"badge":"解鎖進階與最高難度","title":"{partner}","desc":"登入後，請在新分頁停留至少 20 秒再回來。每個帳號限領一次，可獲得 5 張閱覽券，並試玩所有遊戲的進階與最高難度 7 天。","btn":"開始任務","done":"已領取獎勵","aux":"每有一位朋友透過您的連結以電子郵件完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的進階與最高難度也會累加 24 小時，不限人數。"},"de":{"badge":"Die beiden höchsten Spielstufen freischalten","title":"{partner}","desc":"Melden Sie sich an und kehren Sie nach mindestens 20 Sekunden im neuen Tab zurück. Einmal pro Konto erhalten Sie 5 Lesepässe und 7 Tage Zugang zu den beiden höchsten Stufen aller Spiele.","btn":"Aufgabe starten","done":"Belohnung erhalten","aux":"Für jede kostenlose E-Mail-Anmeldung über Ihren Link erhalten Sie 3 Lesepässe und 24 weitere Stunden auf den beiden höchsten Stufen aller Spiele. Sie können beliebig viele Freunde einladen."},"fr":{"badge":"Débloquer les deux niveaux les plus difficiles","title":"{partner}","desc":"Connectez-vous, restez au moins 20 secondes dans le nouvel onglet et revenez. Une fois par compte, obtenez 5 pass de lecture et 7 jours d’accès aux deux niveaux les plus difficiles de tous les jeux.","btn":"Lancer la mission","done":"Récompense reçue","aux":"Chaque inscription gratuite par e-mail via votre lien vous rapporte 3 pass de lecture et 24 h de plus aux deux niveaux les plus difficiles de tous les jeux. Sans limite de parrainages."},"es":{"badge":"Desbloquea los dos niveles más difíciles","title":"{partner}","desc":"Inicia sesión, espera al menos 20 segundos en la nueva pestaña y vuelve. Una vez por cuenta, recibe 5 pases de lectura y 7 días de acceso a los dos niveles más difíciles de todos los juegos.","btn":"Empezar misión","done":"Premio recibido","aux":"Por cada amigo que se registre gratis por correo desde tu enlace, recibes 3 pases de lectura y 24 horas más en los dos niveles más difíciles de todos los juegos. Sin límite de invitados."}};
 
 
@@ -1523,7 +1524,7 @@
     }
     var html = '<div class="km-done-big" role="status" id="km-done-big">' + esc(x("done_big", lang)) + "</div>" + abuseHtml +
       '<h2 class="km-title" id="km-title">' + esc(cx("signup_guide_title", lang)) + "</h2>" +
-      '<div class="km-coupon-alert km-sent-alert" role="status">📩 <b>' + esc(email) + '</b> — ' + esc(ui.coupon_email_notice || "") + "</div>" +
+      '<div class="km-coupon-alert km-sent-alert" role="status">📩 <b>' + esc(email) + '</b> — ' + esc(balanceInfo[lang]) + "</div>" +
       '<ol class="km-steps" id="km-signup-steps">' +
         '<li class="km-step"><span class="km-step__n" aria-hidden="true">1</span><span class="km-step__t">' + esc(cx("signup_step1", lang)) + "</span></li>" +
         '<li class="km-step"><span class="km-step__n" aria-hidden="true">2</span><span class="km-step__t">' + esc(cx("signup_step2", lang)) + "</span></li>" +
@@ -1607,7 +1608,7 @@
     var searchHtml = cur ? "" :
       '<input id="km-coupon-search" class="km-input km-coupon-search" type="search" autocomplete="off" placeholder="' + esc(x("coupon_search_ph", lang)) + '" aria-label="' + esc(x("coupon_search_ph", lang)) + '">';
     return '<h2 class="km-title" id="km-title">' + esc(x("coupon_title", lang)) + "</h2>" +
-      '<p class="km-sub">' + esc(x("coupon_modal_sub", lang)) + " " + esc(ui.coupon_email_notice || "") + "</p>" +
+      '<p class="km-sub">' + esc(x("coupon_modal_sub", lang)) + " " + esc(balanceInfo[lang]) + "</p>" +
       '<label class="km-label" for="km-coupon-code">' + esc(x("coupon_label", lang)) + "</label>" +
       '<input id="km-coupon-code" class="km-input km-input--code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KRN-XXXX-XXXX" value="' + esc(prefill) + '">' +
       '<label class="km-label" for="km-coupon-book">' + esc(x("coupon_book", lang)) + (cur ? " · " + esc(x("coupon_current_book", lang)) : "") + "</label>" +
@@ -1617,7 +1618,7 @@
       '<button type="button" class="km-btn km-btn--gold km-btn--block" id="km-coupon-apply" data-km-act="coupon-apply">' + esc(x("coupon_apply", lang)) + "</button>" +
       '<div class="km-divider"></div>' +
       '<button type="button" class="km-btn km-btn--ghost km-btn--block" data-km-act="signup">' + esc(T(lang).signup_cta || ui.signup_cta || "") + " — " + esc(ui.referral_tagline || "") + "</button>" +
-      '<p class="km-note">' + esc(x("email_signup_instead", lang)) + " · " + esc(ui.coupon_email_notice || "") + "</p>";
+      '<p class="km-note">' + esc(x("email_signup_instead", lang)) + " · " + esc(balanceInfo[lang]) + "</p>";
   }
 
   function viewCouponDone(ctx, lang) {
@@ -1732,7 +1733,7 @@
     var payload = { email: email, lang: selLang, interests: toServerInterests(interests), consent_newsletter: true, consent_privacy: true };
     if (ref) payload.referred_by = ref;
     apiSignupWithRetry(payload).then(function (data) {
-      if (btn) { btn.disabled = false; btn.textContent = x("signup_now", modalLang()); }
+      if (btn) { btn.disabled = false; btn.textContent = registrationLabel[modalLang()]; }
       if (data && data.token) { setSession(data.token, data.member); mountNav(); }
       try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
@@ -1743,7 +1744,7 @@
       renderModal();
       prepareModalFocus();
     }).catch(function (e) {
-      if (btn) { btn.disabled = false; btn.textContent = x("signup_now", modalLang()); }
+      if (btn) { btn.disabled = false; btn.textContent = registrationLabel[modalLang()]; }
       if (e && (e.code === "TIMEOUT" || e.code === "NETWORK")) { showSignupRetry(errEl, lang, function () { doSignupSubmit(); }); return; }
       err(errText(e, lang));
       if (e && e.code === "EMAIL_EXISTS") {
@@ -2292,7 +2293,7 @@
     var payload = { email: email, lang: selLang, interests: toServerInterests(picks), consent_newsletter: true, consent_privacy: true };
     if (ref) payload.referred_by = ref;
     apiSignupWithRetry(payload).then(function (data) {
-      if (btn) { btn.disabled = false; btn.textContent = x("signup_now", lang); }
+      if (btn) { btn.disabled = false; btn.textContent = registrationLabel[lang]; }
       if (data && data.token) { setSession(data.token, data.member); mountNav(); }
       try { if (window.KorenartPin6 && typeof window.KorenartPin6.promptSetPin === "function") window.KorenartPin6.promptSetPin(data.token); } catch (eKP6) {}
       lsDel(K.ref);
@@ -2301,7 +2302,7 @@
       openModal("done", { lang: normLang(selLang), slug: "", bookTitle: "", email: email, signupData: data || {} });
       renderMemberPage();
     }).catch(function (e) {
-      if (btn) { btn.disabled = false; btn.textContent = x("signup_now", lang); }
+      if (btn) { btn.disabled = false; btn.textContent = registrationLabel[lang]; }
       if (e && (e.code === "TIMEOUT" || e.code === "NETWORK")) { showSignupRetry(errEl, lang, function () { doMemberPageSignup(); }); return; }
       err(errText(e, lang));
       if (e && e.code === "INVALID_EMAIL") { var em2 = $("#km-mp-email"); if (em2) em2.setAttribute("aria-invalid", "true"); }
@@ -2851,7 +2852,7 @@
 
       if (!document.getElementById("km-share-end")) { h += refHeadlineHtml(lang); h += guestInviteShareHtml(lang); }
     }
-    h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>";
+    h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p>";
     box.innerHTML = h;
   }
 
@@ -2880,7 +2881,7 @@
 
       h += '<button type="button" class="km-link" data-km-act="find">' + esc(ui.reader_find || "") + "</button>";
     }
-    h += '<p class="km-gate__note">' + esc(ui.coupon_email_notice || "") + "</p></div>";
+    h += '<p class="km-gate__note">' + esc(balanceInfo[lang]) + "</p></div>";
     el.innerHTML = h;
 
     var invShare = document.getElementById("mz-gate-invite-share");
@@ -3209,12 +3210,12 @@
         '<label class="km-check" id="km-mp-priv-wrap"><input type="checkbox" id="km-mp-priv-signup"><span>' + esc((T(lang).consent_privacy || {}).label || "") + "</span></label>" +
         '<div class="km-links"><button type="button" data-km-act="terms">' + esc(x("referral_terms_link", lang)) + '</button><button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></div>" +
         '<p class="km-err" id="km-mp-signup-err" role="alert"></p>' +
-        '<button type="button" class="km-btn km-btn--gold km-btn--block km-signup-hero__cta" id="km-mp-signup-submit" data-km-act="mp-signup-submit">' + esc(x("signup_now", lang)) + "</button>" +
+        '<button type="button" class="km-btn km-btn--gold km-btn--block km-signup-hero__cta" id="km-mp-signup-submit" data-km-act="mp-signup-submit">' + esc(registrationLabel[lang]) + "</button>" +
         '<details class="km-optbox"><summary>' + esc(x("opt_summary", lang)) + "</summary>" +
         '<label class="km-label" for="km-mp-lang">' + esc(ui.lang_label || "") + "</label>" +
         '<select id="km-mp-lang" class="km-select">' + opts2 + "</select>" +
         "</details>" +
-        '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p>" +
+        '<p class="km-note">' + esc(registrationSteps[lang]) + "</p>" +
         "</form></section>";
       h += '<section class="km-mcard km-loginrow" id="km-mp-loginrow"><span class="km-loginrow__t">' + esc(x("have_member_short", lang)) + '</span>' +
         '<button type="button" class="km-btn km-btn--ghost km-btn--sm" id="km-mp-login-btn" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>" +
@@ -3238,7 +3239,7 @@
     } else {
       h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
     }
-    h += '<p class="km-note">' + esc(ui.coupon_email_notice || "") + "</p></section>";
+    h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p></section>";
 
     if (isLoggedIn() && hasApi()) myBooksLoad(false);
     h += myBooksSectionHtml(m, lang);
