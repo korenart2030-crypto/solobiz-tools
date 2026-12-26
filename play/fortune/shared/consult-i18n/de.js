@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ In Ihrer E-Mail-Ablage gespeichert",
  "loginDone": "Mit Ihrer E-Mail-Ablage verbunden!",
  "checkoutTitle": "KI-Lebensberatung starten",
+ "taxNote": "Die Preise verstehen sich zzgl. Steuern. Je nach Rechnungsland kann die Steuer an der Kasse gesondert berechnet werden; der endgültige Gesamtbetrag wird vor dem Klick auf die Zahlungsschaltfläche angezeigt.",
  "checkoutPriceLine": "2,10 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden",
  "goPay": "2,10 € über Pocketsflow bezahlen",
  "checkoutFailed": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",

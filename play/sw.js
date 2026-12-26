@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'gameok-pwa-';
-const CACHE = 'gameok-pwa-v42-20261226localbooks1';
+const CACHE = 'gameok-pwa-v43-20261226prices';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -72,7 +72,7 @@ const CORE = [
   '/play/shared/share.js?v=ka20-52d9dc81487a616d',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-56e2f25c0bcbf409',
-  '/play/shared/sub-modal.ub2.js?v=ka20-771652a642be0bbe',
+  '/play/shared/sub-modal.ub2.js?v=ka20-fe138e03c5bfa818',
   './shared/kptabs.js',
   '/play/shared/real_textures.css?v=ka20-8bdd53c38ed590ff',
   '/play/shared/real_boards.js?v=ka20-034cdffb3af4fb93',
@@ -235,12 +235,14 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
+  "/sw.js":"ka20-9fc8cdf751894075",
+  "/assets/wave15/js/kp-valid-ad.js":"ka20-85ad9f23fe959823",
   "/play/shared/adfree.js": "20261225w6",
   "/play/shared/ticket-loop.js": "20261225w7",
   "/play/shared/master-frame.mf5.js": "20261225w7",
   "/play/shared/exit-guard.js": "20261225w6",
   "/play/shared/core.t5.js": "r14missions",
-  "/play/shared/sub-modal.ub2.js": "r26a1",
+  "/play/shared/sub-modal.ub2.js": "ka20-fe138e03c5bfa818",
   "/play/shared/nyang.js": "r14missions",
   "/play/shared/duel.js": "r14missions",
   "/assets/css/kp-classic-theme.css": "20261225w6",
@@ -248,7 +250,36 @@ const PAGE_REVISIONS = {
   "/assets/js/back-to-top.js": "20261224bt2",
   "/pet/shared/pet-live-adapter.js": "20261225w7",
   "/pet/shared/pet-core.js": "20261225w7",
-  "/pet/shared/pet-house-floating.css": "20261225w7"
+  "/pet/shared/pet-house-floating.css": "20261225w7",
+  "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
+  "/store/assets/js/sub-modal.ub1.js": "ka20-800240e461468063",
+  "/play/benefit/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/brain/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/fortune/shared/sub-modal.ub2.js": "ka20-eea5fa858fb39028",
+  "/play/talk/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/tarot/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/assets/wave15/js/kp-sub-spotlight.js": "ka20-b368d6dba2867714",
+  "/assets/js/monetize-config.js": "ka20-df347b4f5d3a0032",
+  "/assets/js/monetize.js": "ka20-f332b47280eca759",
+  "/play/fortune/shared/consult-i18n/ko.js": "ka20-1e601dca3bed2895",
+  "/play/fortune/shared/consult-i18n/en.js": "ka20-ed86bbafb99356ac",
+  "/play/fortune/shared/consult-i18n/ja.js": "ka20-205f78a47fc932cd",
+  "/play/fortune/shared/consult-i18n/zh.js": "ka20-96dc49e04c96314e",
+  "/play/fortune/shared/consult-i18n/de.js": "ka20-a4835f3201f3a693",
+  "/play/fortune/shared/consult-i18n/fr.js": "ka20-a25112a69ea04836",
+  "/play/fortune/shared/consult-i18n/es.js": "ka20-d8473facbaf3a138",
+  "/play/fortune/shared/consult.js": "ka20-53a9b20d0b445b29",
+  "/store/assets/js/app.js": "ka20-301d0d57b80139ac",
+  "/store/assets/js/member.fn1.js": "ka20-1d4651f196a4d4e0",
+  "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
+  "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
+  "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
+  "/pet/shared/i18n/ja.js": "ka20-85035ac92244a58b",
+  "/pet/shared/i18n/zh.js": "ka20-45ece6730ec285ff",
+  "/pet/shared/i18n/de.js": "ka20-509d594b0d0e95ce",
+  "/pet/shared/i18n/fr.js": "ka20-e1b513814c8932ea",
+  "/pet/shared/i18n/es.js": "ka20-55ef429902cd7957",
+  "/assets/wave151/mid-ads.js": "ka20-8e2e672192c73f5a"
 };
 async function matchesCore(response, info, digest) {
   if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
@@ -306,7 +337,7 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('fetch', event => {
-  const request = event.request;
+  let request = event.request;
   const info = classify(request);
   if (!info) return;
   if (info.transient) {
@@ -314,6 +345,18 @@ self.addEventListener('fetch', event => {
     return;
   }
   // Match the complete URL within this deployment. Never reuse a different revision online.
+  // Only static scripts. Old documents must request this release's exact script URL.
+  const rev = PAGE_REVISIONS[info.path];
+  if (!info.page && /\.js$/.test(info.path) && /^ka20-[a-f0-9]{16}$/.test(rev || '')) {
+    const url = new URL(request.url);
+    if (!url.search || /^\?v=[\w.-]+$/.test(url.search)) {
+      const key = '?v=' + rev;
+      if (url.search !== key) {
+        url.search = key;
+        request = new Request(url.href, request);
+      }
+    }
+  }
   const fast = revisioned(request,info) && request.cache !== 'reload' && request.cache !== 'no-cache';
   let write;
   const result = (async () => {

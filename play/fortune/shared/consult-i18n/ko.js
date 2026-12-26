@@ -38,7 +38,7 @@ window.CONSULT_I18N = {
  ],
  "compareLabel": "현지 전화 상담 대비",
  "compareValue": "통상 1:1 전문가 전화 상담(15분 기준) 약 33,000원 → ₩2,900 (약 91% 저렴)",
- "compareNote": "현지 공개 평균가 기준 참고 (업체·상담사·시간에 따라 상이)",
+ "compareNote": "2026년 현지 공개 평균가 기준 참고 (업체·상담사·시간에 따라 상이)",
  "cheapLine": "실제 사람 상담보다 압도적으로 저렴해요!",
  "phoneLine": "",
  "strengths": [
@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ 내 이메일 보관함에 저장됨",
  "loginDone": "이메일 보관함에 연결했어요!",
  "checkoutTitle": "AI 정밀 인생 상담 시작하기",
+ "taxNote": "표시 금액은 부가세 별도입니다. 결제 시 청구 국가에 따라 세금이 추가될 수 있습니다.",
  "checkoutPriceLine": "₩2,900 · 총 5회 · 질문 1회당 음성 최대 5분 · 72시간 유지",
  "goPay": "결제하고 상담 시작하기",
  "payPending": "결제 연결을 준비 중이에요. 곧 이 화면에서 결제가 열립니다.",

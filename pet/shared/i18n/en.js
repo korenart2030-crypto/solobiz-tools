@@ -187,7 +187,7 @@ window.KP_I18N={
  "change.subBenefit": "Subscriber perk: free with your adoption ticket!",
  "change.payTitle": "Adopt a new friend",
  "change.payNote": "One-time payment — your companion stays with you for life · adopted right after secure checkout.",
- "change.payBtn": "Pay $2.99 and adopt",
+ "change.payBtn": "Pay $2.20 and adopt",
  "change.payDone": "Welcome to your new friend!",
  "change.confirmBtn": "This friend, please",
  "change.chooseTitle": "Choose your new friend",

@@ -64,6 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ 已存到 Email 收藏",
  "loginDone": "已連結到你的 Email 收藏！",
  "checkoutTitle": "開始 AI 精密人生諮詢",
+ "taxNote": "標示價格不含稅，結帳時將依帳單國家計算稅額。",
  "checkoutPriceLine": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時",
  "goPay": "前往 Pocketsflow 支付 NT$80",
  "checkoutFailed": "無法開啟付款頁面，請再試一次。",

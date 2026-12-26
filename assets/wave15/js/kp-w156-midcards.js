@@ -69,7 +69,7 @@
     "sub":[
       "SUBSCRIPTION",
       "Go ad-free, everything included",
-      "$2.99/mo or $24.99/yr — every book ad-free, plus AI Life Guide sessions included.",
+      "$2.20/mo or $18.30/yr — every book ad-free, plus AI Life Guide sessions included.",
       "See subscription →",
       "https://korenart.kr/store/member/en/",
       false
@@ -104,7 +104,7 @@
     "sub":[
       "サブスク",
       "広告なしで全部使い放題",
-      "月額¥390・年額¥3,290 — すべての書籍が広告なし＋AI 精密 人生相談付き。",
+      "月額¥360・年額¥2,950 — すべての書籍が広告なし＋AI 精密 人生相談付き。",
       "サブスクを見る →",
       "https://korenart.kr/store/member/ja/",
       false
@@ -139,7 +139,7 @@
     "sub":[
       "訂閱",
       "無廣告，全部看",
-      "月繳 NT$89 · 年繳 NT$749 — 全部書籍免廣告，含 AI 精密人生諮詢。",
+      "月繳 NT$80 · 年繳 NT$610 — 全部書籍免廣告，含 AI 精密人生諮詢。",
       "查看訂閱權益 →",
       "https://korenart.kr/store/member/zh/",
       false
@@ -174,7 +174,7 @@
     "sub":[
       "ABO",
       "Werbefrei – alles inklusive",
-      "2,99 €/Monat oder 24,99 €/Jahr – alle Bücher werbefrei plus KI-Lebensberatung.",
+      "2,10 €/Monat oder 17,10 €/Jahr – alle Bücher werbefrei plus KI-Lebensberatung.",
       "Abo-Vorteile ansehen →",
       "https://korenart.kr/store/member/de/",
       false
@@ -209,7 +209,7 @@
     "sub":[
       "ABONNEMENT",
       "Sans pub, tout est inclus",
-      "2,99 €/mois ou 24,99 €/an — tous les livres sans pub + conseils IA.",
+      "2,10 €/mois ou 17,10 €/an — tous les livres sans pub + conseils IA.",
       "Voir l’abonnement →",
       "https://korenart.kr/store/member/fr/",
       false
@@ -244,7 +244,7 @@
     "sub":[
       "SUSCRIPCIÓN",
       "Sin anuncios, todo incluido",
-      "2,99 €/mes o 24,99 €/año — todos los libros sin anuncios + consultas con IA.",
+      "2,10 €/mes o 17,10 €/año — todos los libros sin anuncios + consultas con IA.",
       "Ver suscripción →",
       "https://korenart.kr/store/member/es/",
       false

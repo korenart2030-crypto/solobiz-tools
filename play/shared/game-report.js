@@ -3,13 +3,12 @@
   if (!card) return;
   const hub = card.parentElement;
   const game = document.getElementById('gameview');
-  const count = window.gameReportSeats?.[card.lang.split('-')[0]];
   const status = card.querySelector('[role=status]');
   const email = card.querySelector('.address').textContent;
   const contact = card.querySelector('.contact');
   function refresh() {
-    const closed = count === 0 || new Date() >= new Date(2027, 1, 1);
-    card.querySelector('.quota b').textContent = closed ? card.dataset.closed : Number.isInteger(count) && count > 0 && count <= 10 ? count + '/10' : '—';
+    const closed = new Date() >= new Date(2027, 1, 1);
+    if (closed) card.querySelector('.quota b').textContent = card.dataset.closed;
     card.querySelector('.quota span').hidden = closed;
     contact.hidden = closed;
   }

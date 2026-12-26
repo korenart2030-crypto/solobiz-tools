@@ -134,7 +134,7 @@
     html += '<ul class="c-strengths">' + strengths + '</ul>';
     html += '<p class="c-engine">' + esc(D.engineLine) + ' <small class="c-engine__p">' + esc(D.enginePowered || 'powered by OpenAI API') + '</small></p>';
     html += '<div class="c-subcred" id="cSubCred" hidden data-subcred="1"></div>';
-    html += '<div class="c-cta-wrap"><button type="button" class="c-cta" id="cStartBtn">' + esc(D.ctaStart) + '</button></div>';
+    html += '<div class="c-cta-wrap"><button type="button" class="c-cta" id="cStartBtn">' + esc(D.ctaStart) + '</button>' + (D.taxNote ? '<p class="c-taxnote" data-taxnote="1">' + esc(D.taxNote) + '</p>' : '') + '</div>';
     html += '</section>';
 
     /* 내 상담 보관함 */
@@ -194,6 +194,8 @@
       '<h2 class="c-modal__t">' + esc(D.checkoutTitle) + '</h2>' +
       '<div id="cSubCredModal" data-subcred-modal="1" hidden></div>' +
       '<p class="c-modal__price">' + esc(D.checkoutPriceLine) + '</p>' +
+      (D.taxNote ? '<p class="c-taxnote" data-taxnote="1">' + esc(D.taxNote) + '</p>' : '') +
+      '<a href="/terms.html#' + LANG + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">' + esc(({"ko":"이용약관","en":"Terms of Service","ja":"利用規約","zh":"服務條款","de":"Nutzungsbedingungen","fr":"Conditions d'utilisation","es":"Condiciones de uso"})[LANG]) + '</a>' +
 
       '<section class="c-auto" id="cAutoBox" data-w156="member-auto" aria-label="' + esc(D.autoMemberTag) + '">' +
       '<span class="c-auto__tag">' + esc(D.autoMemberTag) + '</span>' +

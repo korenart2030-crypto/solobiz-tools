@@ -187,7 +187,7 @@ window.KP_I18N={
  "change.subBenefit": "Abo-Vorteil: mit deinem Adoptionsgutschein gratis!",
  "change.payTitle": "Neuen Freund aufnehmen",
  "change.payNote": "Einmalzahlung — dein Begleiter bleibt dir für immer · sofort freigeschaltet nach sicherer Zahlung.",
- "change.payBtn": "2,99 € zahlen und aufnehmen",
+ "change.payBtn": "2,10 € zahlen und aufnehmen",
  "change.payDone": "Willkommen, neuer Freund!",
  "change.confirmBtn": "Diesen Freund nehmen",
  "change.chooseTitle": "Neuen Freund wählen",

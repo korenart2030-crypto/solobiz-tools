@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v42-20261226localbooks1';
+const CACHE = 'korenart-pwa-v43-20261226prices';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-51987b0ebc0fae67',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -24,7 +24,7 @@ const CORE = [
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-22d3bdf63231e65e',
   '/store/assets/js/ticket-loop.js?v=ka20-7cf1ea4c5165b7d6',
-  '/store/assets/js/sub-modal.ub1.js?v=ka20-ecf94ec17dcac325',
+  '/store/assets/js/sub-modal.ub1.js?v=ka20-800240e461468063',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
@@ -32,11 +32,11 @@ const CORE = [
   '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-af820a70b82bec96',
-  '/assets/js/monetize-config.js?v=ka20-5d4e9f7b29aa36bd',
-  '/assets/js/monetize.js?v=ka20-82979a63d7aa74ea',
+  '/assets/js/monetize-config.js?v=ka20-df347b4f5d3a0032',
+  '/assets/js/monetize.js?v=ka20-f332b47280eca759',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-a6f5d135ad8ee5c8',
-  '/store/assets/js/member.fn1.js?v=ka20-8833c055adfd6324',
+  '/store/assets/js/member.fn1.js?v=ka20-1d4651f196a4d4e0',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -122,6 +122,7 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
+  "/assets/wave15/js/kp-valid-ad.js":"ka20-85ad9f23fe959823",
   "/store/assets/js/reader-zoom.js": "20261224rz2",
   "/assets/css/kp-classic-theme.css": "20261225w6",
   "/store/assets/css/site.fix2.css": "20261223u2",
@@ -131,20 +132,46 @@ const PAGE_REVISIONS = {
   "/store/assets/css/sub-modal.css": "20261224v3",
   "/store/assets/js/master-frame.mf5.js": "20261225w7",
   "/store/assets/js/ticket-loop.js": "20261225w7",
-  "/store/assets/js/sub-modal.ub1.js": "r26a1",
+  "/store/assets/js/sub-modal.ub1.js": "ka20-800240e461468063",
   "/store/assets/css/fortune-card.css": "20261223n1",
   "/assets/css/kp-clean-white-skin.css": "20261225w6",
   "/store/assets/js/email-gate.js": "20261224w9",
-  "/assets/js/monetize-config.js": "20261225w6",
-  "/assets/js/monetize.js": "r26a2",
+  "/assets/js/monetize-config.js": "ka20-df347b4f5d3a0032",
+  "/assets/js/monetize.js": "ka20-f332b47280eca759",
   "/store/assets/js/member-config.js": "20261223u1",
   "/store/assets/js/member-data.js": "20261224w11",
-  "/store/assets/js/member.fn1.js": "r26a2",
+  "/store/assets/js/member.fn1.js": "ka20-1d4651f196a4d4e0",
   "/assets/js/back-to-top.js": "20261224bt2",
   "/pet/shared/pet-live-adapter.js": "20261225w7",
   "/pet/shared/pet-core.js": "20261225w7",
   "/pet/shared/pet-house-floating.css": "20261225w7",
-  "/pet/shared/pet-house-floating.js": "20261225w7"
+  "/pet/shared/pet-house-floating.js": "20261225w7",
+  "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
+  "/play/shared/sub-modal.ub2.js": "ka20-fe138e03c5bfa818",
+  "/play/benefit/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/brain/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/fortune/shared/sub-modal.ub2.js": "ka20-eea5fa858fb39028",
+  "/play/talk/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/play/tarot/shared/sub-modal.ub2.js": "ka20-1db35bc0bf36d22d",
+  "/assets/wave15/js/kp-sub-spotlight.js": "ka20-b368d6dba2867714",
+  "/play/fortune/shared/consult-i18n/ko.js": "ka20-1e601dca3bed2895",
+  "/play/fortune/shared/consult-i18n/en.js": "ka20-ed86bbafb99356ac",
+  "/play/fortune/shared/consult-i18n/ja.js": "ka20-205f78a47fc932cd",
+  "/play/fortune/shared/consult-i18n/zh.js": "ka20-96dc49e04c96314e",
+  "/play/fortune/shared/consult-i18n/de.js": "ka20-a4835f3201f3a693",
+  "/play/fortune/shared/consult-i18n/fr.js": "ka20-a25112a69ea04836",
+  "/play/fortune/shared/consult-i18n/es.js": "ka20-d8473facbaf3a138",
+  "/play/fortune/shared/consult.js": "ka20-53a9b20d0b445b29",
+  "/store/assets/js/app.js": "ka20-301d0d57b80139ac",
+  "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
+  "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
+  "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
+  "/pet/shared/i18n/ja.js": "ka20-85035ac92244a58b",
+  "/pet/shared/i18n/zh.js": "ka20-45ece6730ec285ff",
+  "/pet/shared/i18n/de.js": "ka20-509d594b0d0e95ce",
+  "/pet/shared/i18n/fr.js": "ka20-e1b513814c8932ea",
+  "/pet/shared/i18n/es.js": "ka20-55ef429902cd7957",
+  "/assets/wave151/mid-ads.js": "ka20-8e2e672192c73f5a"
 };
 async function matchesCore(response, info, digest) {
   if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
@@ -202,7 +229,7 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('fetch', event => {
-  const request = event.request;
+  let request = event.request;
   const info = classify(request);
   if (!info) return;
   if (info.transient) {
@@ -210,6 +237,18 @@ self.addEventListener('fetch', event => {
     return;
   }
   // Match the complete URL within this deployment. Never reuse a different revision online.
+  // Only static scripts. Old documents must request this release's exact script URL.
+  const rev = PAGE_REVISIONS[info.path];
+  if (!info.page && /\.js$/.test(info.path) && /^ka20-[a-f0-9]{16}$/.test(rev || '')) {
+    const url = new URL(request.url);
+    if (!url.search || /^\?v=[\w.-]+$/.test(url.search)) {
+      const key = '?v=' + rev;
+      if (url.search !== key) {
+        url.search = key;
+        request = new Request(url.href, request);
+      }
+    }
+  }
   const fast = revisioned(request,info) && request.cache !== 'reload' && request.cache !== 'no-cache';
   let write;
   const result = (async () => {

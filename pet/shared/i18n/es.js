@@ -187,7 +187,7 @@ window.KP_I18N={
  "change.subBenefit": "Ventaja de suscriptor: ¡gratis con tu bono de adopción!",
  "change.payTitle": "Adoptar un nuevo compañero",
  "change.payNote": "Pago único — tu compañero se queda contigo para siempre · se adopta en cuanto se completa el pago seguro.",
- "change.payBtn": "Pagar 2,99 € y adoptar",
+ "change.payBtn": "Pagar 2,10 € y adoptar",
  "change.payDone": "¡Bienvenido tu nuevo compañero!",
  "change.confirmBtn": "Este compañero, por favor",
  "change.chooseTitle": "Elige a tu nuevo compañero",
