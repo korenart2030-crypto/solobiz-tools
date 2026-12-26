@@ -38,7 +38,7 @@ window.CONSULT_I18N = {
  ],
  "compareLabel": "현지 전화 상담 대비",
  "compareValue": "통상 1:1 전문가 전화 상담(15분 기준) 약 33,000원 → ₩2,900 (약 91% 저렴)",
- "compareNote": "현지 공개 평균가 기준 참고 (업체·상담사·시간에 따라 상이)",
+ "compareNote": "2026년 현지 공개 평균가 기준 참고 (업체·상담사·시간에 따라 상이)",
  "cheapLine": "실제 사람 상담보다 압도적으로 저렴해요!",
  "phoneLine": "",
  "strengths": [
