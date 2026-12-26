@@ -187,7 +187,7 @@ window.KP_I18N={
  "change.subBenefit": "訂閱者福利：用認養券免費！",
  "change.payTitle": "迎接新朋友",
  "change.payNote": "一次付費即可終身飼養毛小孩 · 安全付款後立即帶回家。",
- "change.payBtn": "支付 NT$89 並帶回家",
+ "change.payBtn": "支付 NT$80 並帶回家",
  "change.payDone": "歡迎新朋友！",
  "change.confirmBtn": "就選牠了",
  "change.chooseTitle": "選擇要迎接的新朋友",

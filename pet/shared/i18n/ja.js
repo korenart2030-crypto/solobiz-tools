@@ -187,7 +187,7 @@ window.KP_I18N={
  "change.subBenefit": "購読者特典：お迎え券で無料！",
  "change.payTitle": "新しいうちの子をお迎え",
  "change.payNote": "1回のお支払いで、相棒をずっといっしょに育てられます · 安全なお支払い後すぐにお迎えできます。",
- "change.payBtn": "¥390で決済してお迎えする",
+ "change.payBtn": "¥360で決済してお迎えする",
  "change.payDone": "新しいうちの子をお迎えしました！",
  "change.confirmBtn": "この子にします",
  "change.chooseTitle": "新しくお迎えする子を選ぶ",

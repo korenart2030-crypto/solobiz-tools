@@ -187,7 +187,7 @@ window.KP_I18N={
  "change.subBenefit": "Avantage abonné : gratuit avec votre bon d'adoption !",
  "change.payTitle": "Adopter un nouveau compagnon",
  "change.payNote": "Paiement unique — ton compagnon reste avec toi pour toujours · adopté dès que le paiement sécurisé est validé.",
- "change.payBtn": "Payer 2,99 € et adopter",
+ "change.payBtn": "Payer 2,10 € et adopter",
  "change.payDone": "Bienvenue à votre nouveau compagnon !",
  "change.confirmBtn": "Ce compagnon, s'il vous plaît",
  "change.chooseTitle": "Choisir votre nouveau compagnon",

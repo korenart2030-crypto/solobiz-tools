@@ -7,7 +7,7 @@
   var html = document.documentElement;
   var LANG = html.getAttribute('data-lang') || 'ko';
   var INTL = html.getAttribute('data-intl') || 'ko-KR';
-  var PET_PRICE = { ko: '₩2,900', en: '$2.99', ja: '¥390', zh: 'NT$89', de: '2,99 €', fr: '2,99 €', es: '2,99 €' };
+  var PET_PRICE = { ko: '₩2,900', en: '$2.20', ja: '¥360', zh: 'NT$80', de: '2,10 €', fr: '2,10 €', es: '2,10 €' };
 
   function $(id) { return document.getElementById(id); }
   var els = {};
