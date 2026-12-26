@@ -389,15 +389,39 @@
   }
   var C = ctx();
   if (C.page === 'read') {
-    // Run after the other deferred reader controls, without waiting for media.
-    var revealReader = function () {
+    // Let deferred controls and the dynamically loaded account / vault settle together.
+    function revealReader() {
+      var done = false, timer = setTimeout(show, 1500);
+      function show() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        document.documentElement.classList.add('kp-reader-ready');
+        document.dispatchEvent(new Event('kp:reader-ready'));
+      }
+      function settled(node, ready) {
+        if (!node || ready) return Promise.resolve();
+        return new Promise(function (resolve) {
+          node.addEventListener('load', resolve, {once:true});
+          node.addEventListener('error', resolve, {once:true});
+        });
+      }
+      // The first frame after the last DOMContentLoaded handler sees member scripts added by initGate.
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          document.documentElement.classList.add('kp-reader-ready');
-          document.dispatchEvent(new Event('kp:reader-ready'));
+        if (done) return;
+        var style = document.querySelector('link[href*="/member.css"]');
+        Promise.all([
+          settled(document.querySelector('script[src*="/member.fn1.js"]'), window.KorenartMember),
+          settled(style, style && style.sheet),
+          window.kpReaderVaultReady,
+          settled(document.querySelector('script[src*="/fortune-card.js"]'), window.KorenartFortuneCard)
+        ]).then(function () {
+          if (done) return;
+          if (window.KorenartFortuneCard) window.KorenartFortuneCard.evaluate();
+          requestAnimationFrame(function () { requestAnimationFrame(show); });
         });
       });
-    };
+    }
     if (document.readyState === 'complete') revealReader();
     else document.addEventListener('DOMContentLoaded', revealReader, {once:true});
   }
@@ -3142,7 +3166,7 @@
     zh: { pre: "📖 前{P}%免費 · 其餘{R}%", open: "無廣告閱讀 →", now: "目前 {C}/{N}章 · 全書的 {Q}%" }
   };
   function mountProgress(total, limit, getCur) {
-    if (C.page !== "read" || C.free) return;
+    if (C.page !== "read" || C.free || isAdFreeOrTrial()) return;
     if (!total || total < 2 || !limit) return;
     if (document.querySelector("[data-mz-progress]")) return;
     var lang = shareLang();

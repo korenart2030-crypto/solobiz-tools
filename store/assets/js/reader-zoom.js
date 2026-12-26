@@ -220,7 +220,8 @@
       window.addEventListener('touchmove', function () { userScrolled = true; }, { passive: true });
       window.addEventListener('mousedown', function () { userScrolled = true; });
       window.addEventListener('keydown', function () { userScrolled = true; });
-      window.addEventListener('scroll', function () { if ((window.scrollY || 0) > 1) userScrolled = true; }, { passive: true });
+      // Browser anchoring and scripted scrolling are not user input.
+      document.addEventListener('kp:reader-ready', topIfFresh, { once:true });
       function topIfFresh() { if (userScrolled || location.hash) return; try { window.scrollTo(0, 0); } catch (e) {} }
       topIfFresh();
       window.addEventListener('load', topIfFresh);
@@ -237,6 +238,7 @@
   if (window.__KN_VAULT_SAVE__ || document.getElementById('kn-vault-save-js')) return;
   var main = document.querySelector('main');
   var slot = document.createElement('div');
+  slot.className = 'kp-vault-slot';
   slot.setAttribute('aria-hidden', 'true');
   slot.style.cssText = 'height:62px;margin:10px auto';
   if (matchMedia('(max-width:480px)').matches) slot.style.height = '60px';
@@ -244,8 +246,12 @@
   var script = document.createElement('script');
   script.id = 'kn-vault-save-js';
   script.src = '/store/assets/js/vault-save.js?v=20261224uf1';
-  function release() { slot.remove(); }
-  script.onload = script.onerror = release;
+  window.kpReaderVaultReady = new Promise(function (resolve) {
+    script.onload = script.onerror = function () {
+      slot.remove();
+      resolve();
+    };
+  });
   (document.head || document.documentElement).appendChild(script);
 })();
 /* == unified-4tab-vault-patch end == */
