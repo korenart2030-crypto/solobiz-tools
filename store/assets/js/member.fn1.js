@@ -2252,9 +2252,18 @@
   }
 
   var OPEN_READER_TXT = {
-    de: {"t": "Das ganze Buch kostenlos lesen", "s": "Kein Lesepass nötig · Verfügbar: {N}"},
-    fr: {"t": "Lire le livre en entier gratuitement", "s": "Aucun pass utilisé · Solde : {N}"},
-    es: {"t": "Leer el libro completo gratis", "s": "No se usa ningún pase · Saldo: {N}"}
+    "de": {
+      "t": "Das ganze Buch kostenlos lesen",
+      "s": "Kein Lesepass nötig · ohne Anmeldung"
+    },
+    "fr": {
+      "t": "Lire le livre en entier gratuitement",
+      "s": "Aucun pass requis · sans inscription"
+    },
+    "es": {
+      "t": "Leer el libro completo gratis",
+      "s": "No necesitas pase · sin registro"
+    }
   };
   var PDP_TICKET_TXT = {
     ko: { t: "🎟 열람권 1장으로 바로 전권 열기", s: "보유 열람권 {N}장 · 클릭 즉시 전체 열람" },
