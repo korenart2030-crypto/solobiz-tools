@@ -216,7 +216,7 @@
     css.textContent = [
       'html body #kphFloat .kphf-panel .kp-snacks-open,html body .kp-snacks-open{display:block;box-sizing:border-box;margin:10px auto 0;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid #a45b27;border-radius:14px;color:#63340e;background:#fff5de;font-family:inherit;font-weight:bold;font-size:16px;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}',
       'body #kp-snacks{box-sizing:border-box;width:min(94vw,420px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:2px solid #203b57;border-radius:20px;padding:18px;background:white;color:#18344e;box-shadow:0 20px 80px #0b243955;font:inherit;font-size:16px;line-height:1.55;margin:auto;text-align:left;color-scheme:light}',
-      '#kp-snacks::backdrop{background:#081c36a6}',
+      '#kp-snacks::backdrop{background:rgba(12,24,40,.55)!important}html body #kp-snacks{background:#FFFDF7!important;border-radius:18px!important}html body #kp-snacks header{background:transparent}html body #kp-snacks header button{display:grid!important;place-items:center;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;flex-basis:44px}html body #kp-snacks header h2{color:#112e59}',
       '#kp-snacks .kp-snacks-meter{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:#eceff3;border-radius:20px;height:32px;margin:12px 0;border:1px solid #9aafbc}',
       '#kp-snacks [hidden]{display:none!important}',
       '#kp-snacks .kp-snacks-meter span{position:absolute;inset:0 auto 0 0;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(100deg,#fbb249,#fbd273,#a5e7cb);transition:transform .85s ease;overflow:hidden}',
@@ -260,6 +260,7 @@
   function ensureDialog() {
     if (dialog) return;
     dialog = node('dialog');
+    dialog.setAttribute('role','dialog'); dialog.setAttribute('aria-modal','true');
     dialog.id = 'kp-snacks';
     dialog.lang = lang;
     dialog.setAttribute('aria-labelledby', 'kp-snacks-title');
