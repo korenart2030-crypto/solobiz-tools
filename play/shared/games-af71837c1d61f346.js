@@ -38,7 +38,7 @@
   NODES[24] = [273.33, 86.67]; NODES[25] = [226.67, 133.33];
   NODES[26] = [133.33, 226.67]; NODES[27] = [86.67, 273.33];
   NODES[28] = [180, 180];
-  var START = 0, CENTER = 28, FINISH = 99, CHAM = 98;
+  var START = 0, CENTER = 28, FINISH = 99;
   /* 진행 규칙: from → next
      nextNode(n, entry, isStartStep)
      · isStartStep === true : 이전 이동에서 이 칸에 '정확히 멈춘 말'이 새 이동의 첫 칸(i===0)으로 출발한다.
@@ -85,7 +85,6 @@
     var cur = pos, e = entry || null;
     if (cur === FINISH) return { pos: FINISH, entry: null };
 
-    if (cur === CHAM) return count > 0 ? { pos: FINISH, entry: null } : { pos: 19, entry: null };
     if (count > 0) {
       for (var i = 0; i < count; i++) {
         /* 중심 28에 멈춰 새 이동을 시작하면(첫 칸) 자동으로 도착 쪽(26)으로 꺾는다 */
@@ -109,7 +108,7 @@
     if (cur === 26) return { pos: 28, entry: 'b' };
     if (cur === 27) return { pos: 26, entry: 'b' };
     if (cur === 28) return { pos: e === 'a' ? 21 : (e === 'b' ? 25 : 19), entry: e };
-    if (cur === 1) return { pos: CHAM, entry: null };
+    if (cur === 1) return { pos: FINISH, entry: null };
     if (cur > 0 && cur < 20) return { pos: cur - 1, entry: null };
     return { pos: cur, entry: e };
   }
@@ -178,7 +177,6 @@
   /* AI 평가: 위치 가치(도착 임박·중앙/모서리 지름길·골인 근접) */
   function posScore(pos, entry) {
     if (pos === FINISH) return 100;
-    if (pos === CHAM) return 90;
     if (pos === 0) return 0;
     if (pos === 19) return 46;
     if (pos === 18) return 34;
@@ -262,7 +260,7 @@
   function sideFinished(gm, who) { return gm[who].every(function (p) { return p.pos === FINISH; }); }
 
   KP.logic = KP.logic || {};
-  KP.logic.yutnori = { rollThrow: rollThrow, advance: advance, newGame: newGame, movableNodes: movableNodes, applyMove: applyMove, aiPick: aiPick, sideFinished: sideFinished, NODES: NODES, CHAM: CHAM, FINISH: FINISH };
+  KP.logic.yutnori = { rollThrow: rollThrow, advance: advance, newGame: newGame, movableNodes: movableNodes, applyMove: applyMove, aiPick: aiPick, sideFinished: sideFinished, NODES: NODES, FINISH: FINISH };
 
   var STAGE_COUNT = 16;
   var STAGES = []; for (var s = 0; s < STAGE_COUNT; s++) STAGES.push({ n: s });
@@ -383,7 +381,7 @@
         svg += '</svg>';
         boardSvg.innerHTML = svg;
       })();
-      function xyFor(node) { if (node === CHAM) return [56, 290]; return NODES[node] || [180, 180]; }
+      function xyFor(node) { return NODES[node] || [180, 180]; }
       function paint() {
         if (!alive) return;
         KP.clear(pieceLayer);
@@ -426,13 +424,12 @@
             el.className = 'yutpiece yutpiece--' + who + (canMove ? ' is-selectable' : '') + (lastMoved && lastMoved.who === who && lastMoved.pos === p.pos ? ' is-last' : '') + (grp.length > 1 ? ' is-stack' : '');
             el.style.left = (xy[0] / 360 * 100) + '%';
             el.style.top = (xy[1] / 360 * 100) + '%';
-            el.textContent = grp.length > 1 ? String(grp.length) : (p.pos === CHAM ? '★' : '●');
+            el.textContent = grp.length > 1 ? String(grp.length) : '●';
             el.setAttribute('data-yut-piece', who + ':' + p.pos);
-            if (p.pos === CHAM) { el.classList.add('yutpiece--cham'); el.setAttribute('data-yut-cham', who); el.title = LX('chamLbl', '참먹이'); }
             if (canMove) {
               el.type = 'button';
               el.setAttribute('data-yut-move', String(p.pos));
-              el.setAttribute('aria-label', p.pos === CHAM ? LX('chamLbl', '참먹이') + ' — ' + LX('chamMsg', '') : Lf('moveAria', { n: p.pos }));
+              el.setAttribute('aria-label', Lf('moveAria', { n: p.pos }));
               el.addEventListener('click', function () { humanMove(p.pos); });
             }
             if (p.pos === START) {
@@ -590,11 +587,6 @@
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
           say('yup');
           msg += ' · ' + LX('calCarry', '업어!');
-        } else if (res.pos === CHAM) {
-
-          msg = (who === 'me' ? whoMe() : '🤖 AI') + ' · ' + LX('chamLbl', '참먹이') + '! ' + LX('chamMsg', '다음 이동이면 골인!');
-          if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');
-
         } else {
           msg = Lf('moveMsg', { who: who === 'me' ? whoMe() : '🤖 AI' });
           if (KP.sfx && KP.sfx.play) KP.sfx.play('yutMove');

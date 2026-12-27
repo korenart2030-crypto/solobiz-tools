@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v54-20261228growth';
+const CACHE = 'korenart-pwa-v55-20261228yut';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -168,7 +168,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-c792ee1375f86514",
   "/pet/shared/pet-house-floating.js": "ka20-506e205dbd4eea81",
-  "/assets/wave15/js/kp-valid-ad.js": "ka20-a8b85ea107600177",
+  "/assets/wave15/js/kp-valid-ad.js": "ka20-238dfea4435b32a1",
   "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
   "/play/shared/sub-modal.ub2.js": "ka20-df825ba96c46002e",
   "/play/benefit/shared/sub-modal.ub2.js": "ka20-68962ffbdf2506e3",
