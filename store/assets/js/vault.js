@@ -366,6 +366,15 @@
   try { LANGS.forEach(function(l){localStorage.removeItem(K_MEMBER+'_'+l);}); } catch (_) {}
   function readHidden() { try { var o = JSON.parse(localStorage.getItem(K_HIDDEN + LANG) || '[]'); return Array.isArray(o) ? o.map(String) : []; } catch (e) { return []; } }
   function writeHidden(a) { try { localStorage.setItem(K_HIDDEN + LANG, JSON.stringify(a || [])); } catch (e) {} }
+  var dismissed=Object.create(null), passAccount='';
+  function dismissedKey(slug){return 'kp-pass-dismiss-'+LANG+'-'+passAccount+'-'+slug;}
+  function skipVaultRow(it,hidden){
+    if(it.unlock_method==='owned')return false;
+    if(hidden.indexOf(it.slug)>=0)return true;
+    if(it.unlock_method!=='ticket'||passToken!==token()||!tickets[it.slug])return false;
+    if(dismissed[it.slug]===tickets[it.slug])return true;
+    try{return !!passAccount && Number(localStorage.getItem(dismissedKey(it.slug)))===tickets[it.slug];}catch(_){return false;}
+  }
   function hideSlug(slug) { var a = readHidden(); if (a.indexOf(slug) < 0) { a.push(slug); writeHidden(a); } }
   function isWebtoon(slug, title) {
     return /comic|webtoon|manhwa|manga/i.test(String(slug || '') + ' ' + String(title || '')) ||
@@ -429,6 +438,16 @@
       }
     }
   }
+  (function(){var st=document.createElement('style');st.textContent="  .vlt-badge--expired{background:#FEE2E2!important;color:#B3261E!important;border:1px solid #FCA5A5!important;font-weight:800!important}\n  .vlt-pass-dates .is-expired,.vlt-pass-exp.is-expired{color:#B3261E!important;font-weight:800!important}\n  .vlt-pass-hint.is-expired{color:#B3261E!important}\n  #vltBooksBody .vlt-x{min-width:44px!important;min-height:44px!important;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;line-height:1;touch-action:manipulation}\n  #vltBooksBody .vlt-item--expired .vlt-item__label a{color:#0F172A;text-decoration:underline;text-underline-offset:2px}";document.head.appendChild(st);})();
+  var PASS_EXPIRED_TXT = {
+    ko: { badge: '⏰ 만료됨', hint: '만료됨', reopen: '열람권으로 다시 열기', confirmTitle: '만료된 열람권 정리', confirmMsg: '이 만료된 열람권 카드를 보관함에서 숨길까요? 책은 그대로 남아 있고, 열람권으로 다시 열 수 있어요.', confirmOk: '숨기기', confirmCancel: '취소' },
+    en: { badge: '⏰ Expired', hint: 'Expired', reopen: 'Reopen with another pass', confirmTitle: 'Tidy up expired pass', confirmMsg: 'Hide this expired pass card from My Library? The book stays, and you can reopen it with a pass anytime.', confirmOk: 'Hide', confirmCancel: 'Cancel' },
+    ja: { badge: '⏰ 期限切れ', hint: '期限切れ', reopen: '閲覧券でもう一度開く', confirmTitle: '期限切れの閲覧券を整理', confirmMsg: 'この期限切れの閲覧券カードをマイ保管庫から隠しますか？書籍はそのまま残り、閲覧券でいつでも再度開けます。', confirmOk: '隠す', confirmCancel: 'キャンセル' },
+    zh: { badge: '⏰ 已到期', hint: '已到期', reopen: '用閱覽券再次開啟', confirmTitle: '整理已到期的閱覽券', confirmMsg: '要從「我的收藏庫」隱藏這張已到期的閱覽券卡片嗎？書仍保留，隨時可用閱覽券再次開啟。', confirmOk: '隱藏', confirmCancel: '取消' },
+    de: { badge: '⏰ Abgelaufen', hint: 'Abgelaufen', reopen: 'Mit neuem Lesepass erneut öffnen', confirmTitle: 'Abgelaufene Lesepässe aufräumen', confirmMsg: 'Diese abgelaufene Lesepass-Karte aus „Meine Bibliothek“ ausblenden? Das Buch bleibt erhalten und lässt sich jederzeit mit einem Lesepass erneut öffnen.', confirmOk: 'Ausblenden', confirmCancel: 'Abbrechen' },
+    fr: { badge: '⏰ Expiré', hint: 'Expiré', reopen: 'Rouvrir avec un autre pass', confirmTitle: 'Ranger les pass expirés', confirmMsg: 'Masquer cette carte de pass expiré de « Ma bibliothèque » ? Le livre reste disponible et se rouvre à tout moment avec un pass.', confirmOk: 'Masquer', confirmCancel: 'Annuler' },
+    es: { badge: '⏰ Caducado', hint: 'Caducado', reopen: 'Reabrir con otro pase', confirmTitle: 'Ordenar pases caducados', confirmMsg: '¿Ocultar esta tarjeta de pase caducado de «Mi biblioteca»? El libro se conserva y puedes reabrirlo en cualquier momento con un pase.', confirmOk: 'Ocultar', confirmCancel: 'Cancelar' }
+  }[LANG];
 var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람권 다시 쓰기","구독"],"en":["Read again free for 30 days","Expired","Use another pass","Subscribe"],"ja":["30日間無料で再読できます","期限切れ","閲覧券をもう一度使う","購読する"],"zh":["30 天內可免費重讀","已到期","再次使用閱覽券","訂閱"],"de":["30 Tage kostenlos erneut lesen","Abgelaufen","Weiteren Lesepass nutzen","Abonnieren"],"fr":["Relisez gratuitement pendant 30 jours","Expiré","Utiliser un autre pass","S’abonner"],"es":["Vuelve a leer gratis durante 30 días","Caducado","Usar otro pase","Suscribirme"]}[LANG], tickets=Object.create(null), passClock=0,passToken='';
   function syncMemberBooks(tok) {
     if (!tok) return Promise.resolve();
@@ -441,6 +460,8 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
       if (m) { try { localStorage.setItem(K_MEMBER, JSON.stringify(m)); } catch (e) {} }
       var items = serverBookItems(m, d1);
       tickets=Object.create(null);starts=Object.create(null);passToken=tok;
+      passAccount=m && m.member_id || '';
+      dismissed=Object.create(null);
       if(m && m.member_id && !m.ad_free && d1 && !d1.ad_free && !Array.isArray(d1.passes)){
         passClock=0;
         items.forEach(function(row){
@@ -456,6 +477,10 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
         d1.passes.forEach(function(p){
           if(p.lang!==LANG || !isFinite(Date.parse(p.expires_at)))return;
           tickets[p.slug]=Date.parse(p.expires_at);
+          if (p.hidden_at && tickets[p.slug]<=Date.now()+passClock) {
+            dismissed[p.slug]=tickets[p.slug];
+            return;
+          }
           starts[p.slug]=Date.parse(p.unlocked_at)||tickets[p.slug]-30*86400000;
           if(!items.some(function(el){return el.slug===p.slug;})){
             var row=normItem({slug:p.slug,lang:LANG,title:p.title||p.slug,kind:'book',cover:p.cover_url,read:p.reader_url,href:p.store_url||'/store/p/'+LANG+'/'+encodeURIComponent(p.slug)+'.html',unlock_method:'ticket'});
@@ -547,7 +572,7 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
     var list = [];
     for (var i = 0; i < state.vault.length; i++) {
       var it = state.vault[i];
-      if (hidden.indexOf(it.slug) >= 0) continue;
+      if (skipVaultRow(it,hidden)) continue;
       if (kindGroup === 'books' && (it.kind === 'book' || it.kind === 'webtoon')) list.push(it);
       if (kindGroup === 'games' && it.kind === 'game') list.push(it);
     }
@@ -600,17 +625,20 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
         if(until){
           var days=Math.ceil((until-Date.now()-passClock)/86400000);
           expired=days<=0;
-          passHint='<strong style="display:block;margin:6px 0;color:'+(days<=7?'#a13500':'#10368b')+'">'+esc(expired?passLabels[1]:passLabels[0]+' · D-'+days)+'</strong>';
+          passHint='<strong class="vlt-pass-hint'+(expired?' is-expired':'')+'" style="display:block;margin:6px 0;color:'+(expired?'#B3261E':(days<=7?'#a13500':'#10368b'))+'">'+esc(expired?PASS_EXPIRED_TXT.hint:passLabels[0]+' · D-'+days)+'</strong>';
           var dates=passDates[LANG], fmt=new Intl.DateTimeFormat(LANG==='zh'?'zh-TW':LANG,{year:'numeric',month:'short',day:'numeric'});
-          passHint+='<div class="vlt-pass-dates">'+esc(dates[0]+' '+fmt.format(starts[it.slug]))+'<br>'+esc(dates[1]+' '+fmt.format(until))+'</div>';
-          if(expired){primary=safeUrl(it.href);go=passLabels[2];bd=passLabels[1];}
+          passHint+='<div class="vlt-pass-dates">'+esc(dates[0]+' '+fmt.format(starts[it.slug]))+'<br><span class="vlt-pass-exp'+(expired?' is-expired':'')+'">'+esc(dates[1]+' '+fmt.format(until))+'</span></div>';
+          if(expired){primary=safeUrl(it.href)||safeUrl(it.read);go=PASS_EXPIRED_TXT.reopen;bd=PASS_EXPIRED_TXT.badge;}
         }
-        h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '" data-vmethod="' + method + '">' + thumb +
+        var badgeCls = expired ? 'expired' : method;
+        var labelHtml = (expired && (safeUrl(it.href)||safeUrl(it.read))) ? ('<a href="'+esc(safeUrl(it.href)||safeUrl(it.read))+'" data-vlt-reopen="1">'+esc(it.title || it.slug)+'</a>') : esc(it.title || it.slug);
+        var xBtn = (method === 'owned') ? '' : ('<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" data-vlt-rmkind="'+(expired?'expired':method)+'" aria-label="' + esc(expired ? PASS_EXPIRED_TXT.confirmTitle : D.rmAria) + '" title="' + esc(expired ? PASS_EXPIRED_TXT.confirmTitle : D.rmAria) + '">×</button>');
+        h += '<li class="vlt-item vlt-item--media' + (expired ? ' vlt-item--expired' : '') + '" data-vkey="' + esc(key) + '" data-vmethod="' + method + '">' + thumb +
           '<div class="vlt-item__main">' +
-            '<div class="vlt-item__top"><span class="vlt-badge vlt-badge--' + method + '">' + esc(bd) + '</span><span class="vlt-badge vlt-badge--kind">' + esc(kindBadge) + '</span>' +
+            '<div class="vlt-item__top"><span class="vlt-badge vlt-badge--' + badgeCls + '">' + esc(bd) + '</span><span class="vlt-badge vlt-badge--kind">' + esc(kindBadge) + '</span>' +
             '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at)) + '</span>' +
-            '<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" aria-label="' + esc(D.rmAria) + '" title="' + esc(D.rmAria) + '">×</button></div>' +
-            '<p class="vlt-item__label">' + esc(it.title || it.slug) + '</p>' +
+            xBtn + '</div>' +
+            '<p class="vlt-item__label">' + labelHtml + '</p>' +
             '<div class="vlt-item__foot">' +
               passHint + (primary ? '<a class="vlt-btn" href="' + esc(primary) + '">' + esc(go) + '</a>' : '') +
               (method === 'wish' && safeUrl(it.read) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
@@ -681,9 +709,9 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
     });
     return modalEl;
   }
-  function openConfirm(msg, okLabel, onOk) {
+  function openConfirm(msg, okLabel, onOk, title) {
     var m = ensureModal();
-    m.querySelector('#vltModalT').textContent = D.rmAria;
+    m.querySelector('#vltModalT').textContent = title || D.rmAria;
     m.querySelector('#vltModalMsg').textContent = msg || '';
     var okb = m.querySelector('[data-vm="ok"]'); okb.textContent = okLabel || D.modalRemove;
     m.querySelector('[data-vm="cancel"]').textContent = D.modalCancel;
@@ -696,6 +724,23 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
   function removeVaultItem(key) {
     var it = findVaultItem(key); if (!it) return;
     var method = it.unlock_method === 'owned' ? 'owned' : (it.unlock_method === 'ticket' ? 'ticket' : 'wish');
+      var passOwner=token();
+      var __expiredPass = (method === 'ticket' && passToken === token() && tickets[it.slug] && tickets[it.slug] <= Date.now() + passClock);
+      if (method === 'owned') return;   /* 영구 소장은 X 미노출 — 방어 */
+      if (__expiredPass) {
+        openConfirm(PASS_EXPIRED_TXT.confirmMsg, PASS_EXPIRED_TXT.confirmOk, function () {
+          var tok=token(), expiry=tickets[it.slug];
+          if(!tok || passOwner!==tok || !expiry || expiry>Date.now()+passClock)return;
+          function done(){
+            if(token()!==tok || tickets[it.slug]!==expiry)return;
+            dismissed[it.slug]=expiry;
+            try{if(passAccount)localStorage.setItem(dismissedKey(it.slug),String(expiry));}catch(_){}
+            state.vault=readLocalAll();paintVaultList('books');paintVaultCounts();
+          }
+          apiPostMember('pass_dismiss',tok,{slug:it.slug,lang:LANG}).then(done,done);
+        }, PASS_EXPIRED_TXT.confirmTitle);
+        return;
+      }
     if (method === 'ticket' || method === 'owned') {
       /* 권한(unlocked_slugs·owned_slugs)은 절대 삭제하지 않는다 — 목록에서만 숨김(hidden_slugs) */
       openConfirm(D.msgKeep, D.modalHide, function () {
@@ -801,8 +846,9 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
   }
 
   function paintVaultCounts() {
-    var b = 0, g = 0;
+    var b = 0, g = 0, hidden=readHidden();
     for (var i = 0; i < state.vault.length; i++) {
+      if(skipVaultRow(state.vault[i],hidden))continue;
       if (state.vault[i].kind === 'game') g++; else b++;
     }
     var cb = app().querySelector('[data-vn="books"]');

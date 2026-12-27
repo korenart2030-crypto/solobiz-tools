@@ -1304,6 +1304,13 @@
   }
 
   function viewSignup(ctx, lang) {
+    var NLGIFT_SIGNUP = { ko: '주 1회(7일마다) 무료 소식 + 들어오실 때마다 무료 열람권 1장 매번 지급!',
+      en: 'Free weekly news (every 7 days) + a free book pass every time you come in!',
+      ja: '週1回（7日ごと）のお得な情報 ＋ ご訪問のたびに無料閲覧券1枚を毎回プレゼント！',
+      zh: '每 7 天一次免費好康 ＋ 每次回來都送免費閱覽券 1 張！',
+      de: 'Kostenlose Neuigkeiten 1× pro Woche (alle 7 Tage) + jedes Mal, wenn Sie vorbeischauen, ein kostenloser Lesepass!',
+      fr: 'Des nouvelles gratuites 1 fois par semaine (tous les 7 jours) + un pass de lecture gratuit à chaque visite !',
+      es: 'Novedades gratis 1 vez por semana (cada 7 días) + ¡un pase de lectura gratuito cada vez que entres!' };
     var ui = UI(lang);
     var notice = (ctx && ctx.from === "copy-link")
       ? '<p class="km-copylogin-notice" role="status" data-km-copy-notice="1" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410;font-size:13.5px;font-weight:800;line-height:1.5">' + esc(x("copy_login_notice", lang)) + '</p>'
@@ -1317,7 +1324,8 @@
     var __TLG = {"ko": ["열람권 사용 전 무료 로그인", "지금 갖고 계신 열람권으로 책을 열어 내 보관함에 안전하게 저장하려면 먼저 무료 로그인(6자리 간편번호 · 비밀번호 없음)해 주세요. 로그인하시면 바로 전권이 열립니다!"], "en": ["Free login before using your book pass", "To open the book with the pass you already have and save it safely to My Library, please log in free first (6-digit quick PIN — no password). You can open the whole book right after logging in!"], "ja": ["閲覧券を使う前に無料ログイン", "今お持ちの閲覧券で本を開き、マイ保管庫に安全に保存するには、先に無料ログイン（6桁の暗証番号・パスワード不要）してください。ログイン後すぐに全文が開きます！"], "zh": ["使用閱覽券前請先免費登入", "想用您手上的閱覽券開書並安全存到我的收藏庫，請先免費登入（6 位數簡易密碼・免密碼）。登入後就能馬上開啟全書！"], "de": ["Kostenlos anmelden, bevor Sie Ihren Lesepass nutzen", "Um das Buch mit Ihrem vorhandenen Lesepass zu öffnen und sicher in „Meine Sammlung“ zu speichern, melden Sie sich bitte zuerst kostenlos an (6-stellige PIN – kein Passwort). Danach ist das ganze Buch sofort offen!"], "fr": ["Connexion gratuite avant d’utiliser votre passe", "Pour ouvrir le livre avec le passe que vous avez déjà et l’enregistrer en sécurité dans Ma bibliothèque, connectez-vous d’abord gratuitement (code PIN à 6 chiffres — sans mot de passe). Le livre s’ouvre aussitôt après la connexion !"], "es": ["Inicia sesión gratis antes de usar tu pase", "Para abrir el libro con el pase que ya tienes y guardarlo en Mi biblioteca, primero inicia sesión gratis (PIN de 6 dígitos, sin contraseña). ¡El libro completo se abre al instante!"]};
     var __tlgT = __TLG[lang] || __TLG.ko;
     var __tlgBox = __tlg ? '<div class="km-tlg" data-km-tlg="1" role="status" style="margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF7ED;color:#0F172A;font-size:13.5px;font-weight:700;line-height:1.55"><b style="display:block;font-size:15px;color:#9A3412;margin-bottom:4px">' + esc(__tlgT[0]) + '</b><span>' + esc(__tlgT[1]) + '</span></div>' : '';
-    return __tlgBox + notice + '<h2 class="km-title" id="km-title">' + esc(__tlg ? __tlgT[0] : (ui.signup_title || "")) + "</h2>" +
+    var __nlgBox = '<p class="km-nlgift-note" data-km-nlgift="1" role="note" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #F59E0B;background:#FFFBEB;color:#7C2D12;font-size:13.5px;font-weight:800;line-height:1.5;text-align:center">🎁 ' + esc(NLGIFT_SIGNUP[lang] || NLGIFT_SIGNUP.ko) + '</p>';
+    return __nlgBox + __tlgBox + notice + '<h2 class="km-title" id="km-title">' + esc(__tlg ? __tlgT[0] : (ui.signup_title || "")) + "</h2>" +
       '<label class="km-label" for="km-su-email">' + esc(ui.email_label || "") + "</label>" +
       '<input id="km-su-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
       '<div class="km-label">' + esc(ui.interests_label || "") + "</div>" +
@@ -4246,7 +4254,7 @@
       var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
       var v6 = "?v=20261227pin51";
       if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
-      if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js" + v6; s6.defer = true; document.head.appendChild(s6); }
+      if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js?v=ka20-4d0ffded981a4c19"; s6.defer = true; document.head.appendChild(s6); }
     } catch (eKP6L) {}
   })();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
