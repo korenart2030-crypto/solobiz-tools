@@ -625,7 +625,7 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람
         if(until){
           var days=Math.ceil((until-Date.now()-passClock)/86400000);
           expired=days<=0;
-          passHint='<strong class="vlt-pass-hint'+(expired?' is-expired':'')+'" style="display:block;margin:6px 0;color:'+(expired?'#B3261E':(days<=7?'#a13500':'#10368b'))+'">'+esc(expired?PASS_EXPIRED_TXT.hint:passLabels[0]+' · D-'+days)+'</strong>';
+          passHint=expired?'':'<strong class="vlt-pass-hint'+(expired?' is-expired':'')+'" style="display:block;margin:6px 0;color:'+(expired?'#B3261E':(days<=7?'#a13500':'#10368b'))+'">'+esc(passLabels[0]+' · D-'+days)+'</strong>';
           var dates=passDates[LANG], fmt=new Intl.DateTimeFormat(LANG==='zh'?'zh-TW':LANG,{year:'numeric',month:'short',day:'numeric'});
           passHint+='<div class="vlt-pass-dates">'+esc(dates[0]+' '+fmt.format(starts[it.slug]))+'<br><span class="vlt-pass-exp'+(expired?' is-expired':'')+'">'+esc(dates[1]+' '+fmt.format(until))+'</span></div>';
           if(expired){primary=safeUrl(it.href)||safeUrl(it.read);go=PASS_EXPIRED_TXT.reopen;bd=PASS_EXPIRED_TXT.badge;}

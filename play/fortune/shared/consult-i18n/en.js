@@ -121,7 +121,7 @@ window.CONSULT_I18N = {
  "errExpired": "The 72-hour conversation window has ended. Please start a new consultation.",
  "errUpstream": "The AI service is a bit busy right now. This question was not counted — please send it again in a moment.",
  "privacyLabel": "Privacy Policy",
- "disclaimer": "A one-time AI-written reflection guide for insight and entertainment only — it does not predict or guarantee the future and is not medical, legal or financial advice. You decide. No human advisor is involved.",
+ "disclaimer": "A one-time AI-written reflection guide for entertainment, insight and self-reflection only — it does not predict or guarantee the future, is not medical, legal or investment advice, and no human advisor is involved. You decide.",
  "promoBadge": "🔮 AI Life Guide · Recommended",
  "promoTitles": {
   "love": "Love — go deeper with the AI Life Guide",
