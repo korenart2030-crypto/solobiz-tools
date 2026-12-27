@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v47-20261227vault';
+const CACHE = 'korenart-pwa-v48-20261227dock';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=20261224rz2',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -46,7 +46,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-b6163593663d6b88',
-  '/pet/shared/pet-house-floating.js?v=ka20-9d2d47f3f3100e6b',
+  '/pet/shared/pet-house-floating.js?v=ka20-bf86f782df194c02',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
@@ -157,7 +157,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-b6163593663d6b88",
-  "/pet/shared/pet-house-floating.js": "ka20-9d2d47f3f3100e6b",
+  "/pet/shared/pet-house-floating.js": "ka20-bf86f782df194c02",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-85ad9f23fe959823",
   "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
   "/play/shared/sub-modal.ub2.js": "ka20-53be29834f326e77",
