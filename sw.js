@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v46-20261227covers';
+const CACHE = 'korenart-pwa-v47-20261227vault';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=20261224rz2',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -25,7 +25,7 @@ const CORE = [
   '/store/assets/css/sub-modal.css?v=ka20-5c3e41019a109b40',
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-22d3bdf63231e65e',
-  '/store/assets/js/ticket-loop.js?v=ka20-2fa7c34f3718c71e',
+  '/store/assets/js/ticket-loop.js?v=ka20-3dbcc0b159f1307a',
   '/store/assets/js/sub-modal.ub1.js?v=ka20-16609228f9f7504d',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
@@ -137,7 +137,7 @@ const PAGE_REVISIONS = {
   "/store/assets/css/sub-modal.css": "ka20-5c3e41019a109b40",
   "/store/assets/js/catnav.js": "ka20-25bac8a6c8e1a931",
   "/store/assets/js/master-frame.mf5.js": "ka20-22d3bdf63231e65e",
-  "/store/assets/js/ticket-loop.js": "ka20-2fa7c34f3718c71e",
+  "/store/assets/js/ticket-loop.js": "ka20-3dbcc0b159f1307a",
   "/store/assets/js/sub-modal.ub1.js": "ka20-16609228f9f7504d",
   "/store/assets/css/fortune-card.css": "ka20-156a19074f62955a",
   "/pet/shared/pet-mini-widget.css": "ka20-460f4dc00fc74f36",
@@ -174,7 +174,7 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/de.js": "ka20-a4835f3201f3a693",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-a25112a69ea04836",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-d8473facbaf3a138",
-  "/play/fortune/shared/consult.js": "ka20-53a9b20d0b445b29",
+  "/play/fortune/shared/consult.js": "ka20-3f4c53643ad08f22",
   "/store/assets/js/app.js": "ka20-301d0d57b80139ac",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
