@@ -7,7 +7,7 @@
  *  · 5회 연속 오류 → 서버가 준 lock_until 로 10분 카운트다운(로컬 시계로 우회 불가)
  *  · 금지 번호는 123456 · 654321 딱 2개(서버 검증) — 생일·전화번호 등 모두 허용
  *  · "기기 자동 로그인": pin_set / pin_login / device_login 성공 시 받은 device_token 을
- *    localStorage['korenart_pin6_device_v1'] 에 저장 → 다음 방문 때 PIN 0번 자동 로그인
+ *    localStorage['korenart_pin6_device_v1'] 에 저장 → 다음 로그인 시 이메일과 서버 응답 대조
  *  · ★ 기기 한도 숫자는 UI 어디에도 표시하지 않는다(서버 내부 규칙 전용).
  *  · 문구는 7개국 단일 현지어(규칙 #31) — 페이지 언어를 따라간다.
  *
@@ -197,30 +197,16 @@
   function lsSet(k, v) { try { w.localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { w.localStorage.removeItem(k); } catch (e) {} }
   function getDeviceToken() { return lsGet(LS_DEVICE); }
-  function saveDevice(tok, id) { if (tok) lsSet(LS_DEVICE, tok); if (id) lsSet(LS_DEVICE_ID, id); }
-  function clearDevice() { lsDel(LS_DEVICE); lsDel(LS_DEVICE_ID); }
+  function saveDevice(tok, id) { if (tok) { lsDel(LS_DEVICE+"_email"); lsSet(LS_DEVICE, tok); } if (id) lsSet(LS_DEVICE_ID, id); }
+  function clearDevice() { lsDel(LS_DEVICE); lsDel(LS_DEVICE_ID); lsDel(LS_DEVICE+"_email"); }
 
   function memberApi() { return w.KorenartMember || null; }
   function isLoggedIn() { var M = memberApi(); try { var st = M && M.getState ? M.getState() : null; return !!(st && st.loggedIn); } catch (e) { return false; } }
 
   /* ── PIN 0번 자동 로그인 ── */
   function autoLogin() {
-    if (!memberApi() || isLoggedIn()) return Promise.resolve(false);
-    var dt = getDeviceToken();
-    if (!dt) return Promise.resolve(false);
-    var attempt=loginAttempt, previous=lsGet("korenart_member_token_v1");
-    return api("device_login", { device_token: dt, lang: pageLang() }).then(function (data) {
-      if(attempt!==loginAttempt || dt!==getDeviceToken() || previous!==lsGet("korenart_member_token_v1") || isLoggedIn())return false;
-      if (data && data.token) {
-        if (data.device_id) saveDevice("", data.device_id);
-        try { memberApi().setSession(data.token, data.member); } catch (e) {}
-        return true;
-      }
-      return false;
-    }).catch(function (err) {
-      if (dt===getDeviceToken() && err && (err.code === "DEVICE_INVALID" || err.code === "ACCOUNT_DISABLED")) clearDevice();
-      return false;
-    });
+    // Only refresh a current session. A signed-out visitor must enter the email first.
+    return Promise.resolve(isLoggedIn());
   }
 
   function onSession(token, member) {
@@ -228,10 +214,10 @@
     if (!token) return;
     try { w.dispatchEvent(new CustomEvent("kpin6:session", { detail: { token: token, member: member || null } })); } catch (e) {}
   }
-  function onLogout(token) {
-    var dt = getDeviceToken();
-    if (token) { try { api("pin_logout", { token: token, scope: "device", device_token: dt, lang: pageLang() }).catch(function () {}); } catch (e) {} }
-    clearDevice();
+  function onLogout() {
+    // member.fn1 revokes the session. Only explicit device removal revokes trust.
+    ++loginAttempt;
+    closeOv();
   }
 
   /* ── 공통 UI: 오버레이 ── */
@@ -250,7 +236,7 @@
     CLEANUP = null;
     if (OV && OV.parentNode) OV.parentNode.removeChild(OV);
     OV = null;
-    if (previous && previous.isConnected && !previous.disabled && previous.getClientRects().length) {
+    if (previous && !previous.matches("input,textarea") && previous.isConnected && !previous.disabled && previous.getClientRects().length) {
       try { previous.focus({ preventScroll: true }); } catch (e) { previous.focus(); }
     }
   }
@@ -308,19 +294,34 @@
   function openPad(opts) {
     opts=opts||{};
     var seq=++loginAttempt, email=String(opts.email||'').trim().toLowerCase();
+    if(opts.mode==="login" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      var lg=normLang(opts.lang)||pageLang();
+      var next={ko:"계속",en:"Continue",ja:"次へ",zh:"繼續",de:"Weiter",fr:"Continuer",es:"Continuar"};
+      var entry=makeOv('<button type="button" class="kpin6-x" aria-label="'+esc(T("close",lg))+'">×</button><form><label class="kpin6-title" for="kp-login-email">'+esc(T("email_label",lg))+'</label><input required type="email" autocomplete="email" class="kpin6-email" id="kp-login-email"><button class="kpin6-eye">'+next[lg]+'</button></form>');
+      entry.querySelector("button").onclick=closeOv;
+      entry.querySelector("form").onsubmit=function(e){
+        e.preventDefault();
+        var field=entry.querySelector("input");
+        opts.email=field.value.trim();
+        field.blur();closeOv();openPad(opts);
+      };
+      return;
+    }
+    if(d.activeElement && d.activeElement.matches("input,textarea"))d.activeElement.blur();
     var dt=getDeviceToken(), session=lsGet("korenart_member_token_v1");
-    if(opts.mode!=="login" || !dt || !email || !email.includes("@"))return showPinPad(opts);
+    if(opts.mode!=="login" || (lsGet(LS_DEVICE+"_email") && lsGet(LS_DEVICE+"_email")!==email) || !dt || !email || !email.includes("@"))return showPinPad(opts);
     var ctrl=new AbortController();
     var end=setTimeout(function(){ctrl.abort();},9000);
     function current(){return seq===loginAttempt && dt===getDeviceToken() && lsGet("korenart_member_token_v1")===session;}
     fetch(API,{method:"POST",cache:"no-store",credentials:"omit",redirect:"error",signal:ctrl.signal,
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"device_login",device_token:dt,lang:normLang(opts.lang)||pageLang()})
+      body:JSON.stringify({action:"device_login",email:email,device_token:dt,lang:normLang(opts.lang)||pageLang()})
     }).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(j){
       if(!current())return;
       var data=j.ok===true&&j.data;
       if(!data||!data.token||!data.member||String(data.member.email||"").trim().toLowerCase()!==email)return showPinPad(opts);
       if(!opts.onDone && !memberApi())return showPinPad(opts);
+      lsSet(LS_DEVICE+"_email",email);
       if(memberApi())memberApi().setSession(data.token,data.member);
       if(opts.onDone)opts.onDone(data);
       finishLogin(data,opts);
@@ -339,7 +340,7 @@
       '<h2 class="kpin6-title">' + esc(title) + "</h2>" +
       '<p class="kpin6-sub" id="kpin6-sub">' + esc(sub) + "</p>" +
       (mode === "login" ? '<label class="kpin6-lbl" for="kpin6-email">' + esc(T("email_label", lg)) + '</label>' +
-        '<input id="kpin6-email" class="kpin6-email" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(T("email_ph", lg)) + '" value="' + esc(emailVal) + '">' : "") +
+        '<input readonly id="kpin6-email" class="kpin6-email" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(T("email_ph", lg)) + '" value="' + esc(emailVal) + '">' : "") +
       '<div class="kpin6-dots" id="kpin6-dots" aria-live="polite">' + dotsHtml(0, "", lg) + "</div>" +
       '<div class="kpin6-tools">' +
         '<button type="button" class="kpin6-eye" data-k="eye" aria-pressed="false">' + esc(T("reveal", lg)) + "</button>" +
@@ -355,6 +356,8 @@
       '<p class="kpin6-note">' + esc(T("note_secure", lg)) + "</p>";
 
     var ov = makeOv(html);
+    ov.classList.add("kp-pad-open");
+    ov.dataset.mode=mode;
     function $(sel) { return ov.querySelector(sel); }
     var dotsEl = $("#kpin6-dots"), msgEl = $("#kpin6-msg"), subEl = $("#kpin6-sub"), eyeEl = $("#kpin6-eye") || ov.querySelector('[data-k="eye"]');
     var padEl = $("#kpin6-pad");
@@ -393,7 +396,7 @@
         var __rv = function () { if (buf.length === lenAt && !reveal) paint(false); }; __rv.__kpKeepAlive = true;  /* W151-KEEPALIVE */
         revealTimer = setTimeout(__rv, REVEAL_MS);
       }
-      if (buf.length === LEN) { var __sm = function () { submit(); }; __sm.__kpKeepAlive = true; setTimeout(__sm, reveal ? 60 : 260); }  /* W151-KEEPALIVE — core.js 모달 일시정지 가드에 막혀 PIN 제출이 멈추던 것 */
+      if (buf.length === LEN) { var __sm = function () { if(OV===ov && buf.length===LEN)submit(); }; __sm.__kpKeepAlive = true; setTimeout(__sm, reveal ? 60 : 260); }  /* W151-KEEPALIVE — core.js 모달 일시정지 가드에 막혀 PIN 제출이 멈추던 것 */
     }
     function back() { if (busy) return; buf = buf.slice(0, -1); paint(false); }
     function clearAll() { if (busy) return; buf = ""; paint(false); }
@@ -420,9 +423,12 @@
         em = String(em).trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setMsg(T("need_email", lg)); buf = ""; paint(false); return; }
         setBusy(true); setMsg(T("working", lg), "info");
+        var pending=loginAttempt;
         api("pin_login", { email: em, pin: pin, lang: lg }).then(function (data) {
+          if(OV!==ov || pending!==loginAttempt)return;
           setBusy(false);
           saveDevice(data.device_token, data.device_id);
+          if(data.device_token)lsSet(LS_DEVICE+"_email",em.toLowerCase());
           try { memberApi().setSession(data.token, data.member); } catch (e) {}
           toast(data.message || T("ok_set", lg));
           closeOv();
@@ -503,7 +509,7 @@
     });
     CLEANUP = function () { if (lockTimer) clearInterval(lockTimer); if (revealTimer) clearTimeout(revealTimer); };
     paint(false);
-    try { var f = $("#kpin6-email") || null; if (f) setTimeout(function () { try { f.focus(); } catch (e) {} }, 60); } catch (e) {}
+
   }
 
   /* ── 모드별 진입점 ── */
@@ -584,7 +590,7 @@
     booted = true;
     try { d.addEventListener("click", onDocClick, true); } catch (e) {}
     /* URL 파라미터가 있으면 로그인 모달보다 먼저 처리 */
-    if (!handleUrlToken()) autoLogin();
+    handleUrlToken();
   }
   var __bt = function () { boot(); }; __bt.__kpKeepAlive = true;  /* W151-KEEPALIVE */
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(__bt, 300); });

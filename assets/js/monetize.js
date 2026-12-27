@@ -156,7 +156,7 @@
       });
       if(off||/\/(?:checkout|payment)(?:\/|$)/.test(path))return;
       d.querySelectorAll(panels).forEach(function(p){
-        if(p.closest('[hidden],[aria-hidden="true"],'+pay)||p.querySelector(pay+',iframe,form[action*="pay"],[data-kp-promo],'+panels.replace('dialog[open],',''))||
+        if(p.closest('#kpin6-ov,[hidden],[aria-hidden="true"],'+pay)||p.querySelector(pay+',iframe,form[action*="pay"],[data-kp-promo],'+panels.replace('dialog[open],',''))||
           p.matches('#gameview,.gameview,.mtgmodal,.mtgmodal--go,.gv-modal')||
           (p.closest('#gameview')&&!p.matches('.result--modal'))||!p.getClientRects().length||p.clientWidth<230)return;
         var h=p.querySelector('h1,h2,h3,h4,[role=heading],.km-title,.kphf-title,.mpf-tit,.mz-gate__title');
@@ -3258,14 +3258,25 @@
       if (m.ad_free === true) return grant(false,true);
       if (Array.isArray(m.owned_slugs) && m.owned_slugs.indexOf(C.slug) !== -1) return grant(false,false);
       if (freeReader) return;
-      if (Array.isArray(m.unlocked_slugs) && m.unlocked_slugs.indexOf(C.slug) !== -1) return grant(true,false);
-      if (!(m.owned_slugs && m.owned_slugs.length) && !(m.unlocked_slugs && m.unlocked_slugs.length)) return;
-      return kpRwPost('/member', {action:'access',slug:C.slug,token:token,lang:C.lang}).then(function (res) {
-        var data = res && res.ok && res.data;
-        if (!data || data.slug !== C.slug || data.unlocked !== true) return;
-        if (data.reason === 'owned' && data.owned === true) grant(false,false);
-        else if (data.reason === 'credit' && data.ad_supported === true) grant(true,false);
-      });
+      function confirm(slug) {
+        return kpRwPost('/member',{action:'access',slug:slug,token:token,lang:C.lang}).then(function(res){
+          if(!current())return;
+          var data=res && res.ok && res.data;
+          if(!data || data.slug!==slug || (data.lang && data.lang!==C.lang))return;
+          if(data.unlocked===true){
+            if(data.reason==='owned' && data.owned===true)grant(false,false);
+            else if(data.reason==='credit' && data.ad_supported===true && (!data.expires_at || Date.parse(data.expires_at)>Date.now()))grant(true,false);
+            return;
+          }
+          if(slug!==C.slug || (data.reason!=='locked' && data.reason!=='not_found'))return;
+          var detail=(m.unlocked_details||[]).find(function(b){
+            if(!b || b.lang!==C.lang || !b.reader_url || !b.slug || b.slug===slug)return false;
+            try{var u=new URL(b.reader_url,location.origin);return u.origin===location.origin && u.pathname.replace(/(?:index\.html)?$/,'')==='/read/'+slug+'/';}catch(_){return false;}
+          });
+          if(detail)return confirm(detail.slug);
+        });
+      }
+      return confirm(C.slug);
     }).catch(function () {}).finally(function () { if (run === readerSeq) readerCheck = null; });
     return readerCheck;
   }

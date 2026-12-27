@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v50-20261227prk';
+const CACHE = 'korenart-play-pwa-v51-20261227reader';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -67,7 +67,7 @@ const CORE = [
   '/play/shared/art_real.js?v=ka20-6cb21911c7b56182',
   '/play/shared/sfx.js?v=ka20-051593d004c76fa8',
   '/play/shared/voice.js?v=ka20-d929778288c7f69a',
-  '/play/shared/share.js?v=ka20-c2a5bf2fa8a0045f',
+  '/play/shared/share.js?v=ka20-ef89d9b30cc4a100',
   '/play/shared/daily.js?v=ka20-ca4a2b3ba8e7f102',
   '/play/shared/sub-modal.css?v=ka20-866ac39ec4ed46e7',
   '/play/shared/sub-modal.ub2.js?v=ka20-df825ba96c46002e',
@@ -151,7 +151,7 @@ const CORE = [
   './shared/icons/icon-512.png',
   './shared/icons/icon-maskable-512.png',
   './shared/icons/apple-touch-icon.png',
-  '/assets/css/kp-classic-theme.css?v=ka20-430a27a3962d5295',
+  '/assets/css/kp-classic-theme.css?v=ka20-6cc3bdbd45cd4bb6',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
   '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
@@ -235,7 +235,11 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
-  "/store/assets/js/vault.js": "ka20-e756b13ed458f4fb",
+  "/store/assets/js/reader-zoom.js": "ka20-7a9830b59c6f2a06",
+  "/store/assets/js/pin6-wire.js": "ka20-9894135b872938c8",
+  "/store/assets/js/pin6-wire.css": "ka20-9b0dbc16eab3c9cc",
+  "/play/fortune/shared/consult-promo.js": "ka20-10999b62dd36ffd5",
+  "/store/assets/js/vault.js": "ka20-488fb5f6db7c8733",
   "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
   "/play/shared/games-2d21acc04bac4f50.js": "ka20-2d21acc04bac4f50",
   "/play/shared/games-3f9054ce5ea56725.js": "ka20-3f9054ce5ea56725",
@@ -260,7 +264,7 @@ const PAGE_REVISIONS = {
   "/play/shared/art_real.js": "ka20-6cb21911c7b56182",
   "/play/shared/sfx.js": "ka20-051593d004c76fa8",
   "/play/shared/voice.js": "ka20-d929778288c7f69a",
-  "/play/shared/share.js": "ka20-c2a5bf2fa8a0045f",
+  "/play/shared/share.js": "ka20-ef89d9b30cc4a100",
   "/play/shared/daily.js": "ka20-ca4a2b3ba8e7f102",
   "/play/shared/sub-modal.css": "ka20-866ac39ec4ed46e7",
   "/play/shared/sub-modal.ub2.js": "ka20-df825ba96c46002e",
@@ -277,7 +281,7 @@ const PAGE_REVISIONS = {
   "/play/shared/duel.js": "r14missions",
   "/play/shared/games-af71837c1d61f346.js": "ka20-af71837c1d61f346",
   "/play/shared/games-8f94d28b0416a532.js": "ka20-8f94d28b0416a532",
-  "/assets/css/kp-classic-theme.css": "ka20-430a27a3962d5295",
+  "/assets/css/kp-classic-theme.css": "ka20-6cc3bdbd45cd4bb6",
   "/pet/shared/pet-mini-widget.css": "ka20-460f4dc00fc74f36",
   "/pet/shared/pet-host.css": "ka20-d8a60eb50522a0af",
   "/assets/css/kp-clean-white-skin.css": "ka20-086165417cb5d084",
@@ -298,7 +302,7 @@ const PAGE_REVISIONS = {
   "/play/talk/shared/sub-modal.ub2.js": "ka20-68962ffbdf2506e3",
   "/assets/wave15/js/kp-sub-spotlight.js": "ka20-b368d6dba2867714",
   "/assets/js/monetize-config.js": "ka20-df347b4f5d3a0032",
-  "/assets/js/monetize.js": "ka20-f31c2d14bc2eae89",
+  "/assets/js/monetize.js": "ka20-1c95c0212d2edd43",
   "/play/fortune/shared/consult-i18n/ko.js": "ka20-1e601dca3bed2895",
   "/play/fortune/shared/consult-i18n/en.js": "ka20-bd4d45b158a8d32a",
   "/play/fortune/shared/consult-i18n/ja.js": "ka20-205f78a47fc932cd",
@@ -306,9 +310,9 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/de.js": "ka20-b5948cb8c83bccfa",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-7495bf8926110069",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-3ab4e174cd09d48b",
-  "/play/fortune/shared/consult.js": "ka20-3f4c53643ad08f22",
+  "/play/fortune/shared/consult.js": "ka20-85e482f7bc700f5f",
   "/store/assets/js/app.js": "ka20-57e6fb7dbb6e6590",
-  "/store/assets/js/member.fn1.js": "ka20-d143ba7ad1735f15",
+  "/store/assets/js/member.fn1.js": "ka20-76c65730502526d6",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
   "/pet/shared/i18n/ja.js": "ka20-85035ac92244a58b",

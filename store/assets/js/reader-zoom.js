@@ -165,16 +165,46 @@
     try { overlay.setAttribute('data-krz-kind', kind); } catch (e2) {}
     setScale(1);
     try { scrollEl.scrollTop = 0; scrollEl.scrollLeft = 0; } catch (e3) {}
-    overlay.focus && overlay.focus();
+    syncZoom();
+    overlay.focus && overlay.focus({preventScroll:true});
   }
 
+  // Use one entry for the reader's own figures and the shared table viewer.
+  var zoomEntry=null, activeZoom=null;
+  function syncZoom(){
+    var shown=overlay&&!overlay.hidden ? overlay : doc.querySelector('.figzoom.on,figure.fig.zoomed');
+    if(shown && !activeZoom){
+      activeZoom=shown;
+      var marker='krz-'+Date.now();
+      try{
+        history.pushState(Object.assign({},history.state,{kpZoom:marker}),'',location.href);
+        zoomEntry=marker;
+      }catch(_){}
+    }else if(!shown && activeZoom){
+      activeZoom=null;
+      var own=zoomEntry && history.state && history.state.kpZoom===zoomEntry;
+      zoomEntry=null;
+      if(own) history.back();
+    }
+  }
+  window.addEventListener('popstate',function(ev){
+    if(!activeZoom || !zoomEntry || (ev.state&&ev.state.kpZoom===zoomEntry))return;
+    var current=activeZoom;
+    activeZoom=zoomEntry=null;
+    if(current===overlay)close();
+    else if(current.matches('.figzoom.on,figure.fig.zoomed'))current.click();
+  });
+  doc.addEventListener('click',function(e){
+    if(activeZoom || (e.target.closest && e.target.closest('figure.fig,.figzoom')))setTimeout(syncZoom,0);
+  },true);
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape' && activeZoom)setTimeout(syncZoom,0);},true);
   function close() {
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
     try { stage.innerHTML = ''; stage.style.zoom = ''; stage.style.transform = ''; } catch (e) {}
     doc.body.classList.remove('krz-open');
     doc.documentElement.classList.remove('krz-open');
-    state.el = null; state.kind = '';
+    state.el = null; state.kind = ''; syncZoom();
   }
 
   /* 탭 → 확대 모달 (캡처 단계 · 리더 자체 클릭 핸들러보다 먼저) */
@@ -255,3 +285,63 @@
   (document.head || document.documentElement).appendChild(script);
 })();
 /* == unified-4tab-vault-patch end == */
+
+(function(){
+  var game=false;
+  function install(){
+    var host=document.querySelector(game?'#gv-title':'.topbar .brand,.topbar');
+    if(!host||document.getElementById('kp-recommend'))return;
+  var labels={ko:['이 책 친구에게 추천하기','이 게임 친구에게 추천하기','추천 링크를 복사했어요.'],en:['Recommend this book','Recommend this game','Link copied.'],ja:['この本を友だちに紹介','このゲームを友だちに紹介','リンクをコピーしました。'],zh:['推薦這本書給朋友','推薦這款遊戲給朋友','已複製連結。'],de:['Buch weiterempfehlen','Spiel weiterempfehlen','Link kopiert.'],fr:['Recommander ce livre','Recommander ce jeu','Lien copié.'],es:['Recomendar este libro','Recomendar este juego','Enlace copiado.']};
+  var lang=document.documentElement.lang.slice(0,2), words=labels[lang]||labels.en;
+  var button=document.createElement('button');
+  button.type='button';button.id='kp-recommend';
+  button.title=words[game?1:0];button.setAttribute('aria-label',button.title);
+  button.style.cssText='display:inline-grid;place-items:center;flex:0 0 40px;width:40px;min-width:40px;height:42px;padding:0;border:1px solid #afc3e4;border-radius:11px;background:white;color:#10368b';
+  button.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M8 11l8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></svg>';
+  button.onclick=async function(e){
+    e.preventDefault();e.stopPropagation();
+    var url=new URL(location.pathname,'https://korenart.kr');
+    var title=document.title;
+    if(game){
+      var id=window.KP.cur&&KP.cur.id;
+      if(!id||!KP.games[id])return;
+      url.searchParams.set('game',id);
+      title=document.getElementById('gv-title').textContent;
+    }
+    try{
+      var m=JSON.parse(localStorage.getItem('korenart_member_v1')||'null');
+      if(localStorage.getItem('korenart_member_token_v1') && m && /^[a-z0-9_-]{3,80}$/i.test(m.referral_code||''))url.searchParams.set('ref',m.referral_code);
+    }catch(_){}
+    if(navigator.share)try{await navigator.share({title:title,text:title,url:url.href});return;}catch(err){if(err.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(url.href);var t=document.createElement('div');t.setAttribute('role','status');t.textContent=words[2];t.style.cssText='position:fixed;top:16%;left:50%;transform:translateX(-50%);background:#10368b;color:white;padding:12px;border-radius:10px;z-index:2147483647;pointer-events:none';document.body.appendChild(t);setTimeout(function(){t.remove()},1800);}catch(_){window.prompt(button.title,url.href);}
+  };
+    host.style.minWidth='0';
+    if(game || host.classList.contains('brand'))host.after(button);else host.appendChild(button);
+    if(game){
+      var id=new URLSearchParams(location.search).get('game');
+      if(id && /^[a-z0-9_-]+$/i.test(id)){
+        var launch=function(){if(window.KP && KP.games && Object.prototype.hasOwnProperty.call(KP.games,id) && KP.openDetail)KP.openDetail(id);};
+        if(document.readyState==='complete') launch();else window.addEventListener('load',launch,{once:true});
+      }
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+})();
+
+(function(){
+ var exams={"baking-craftsman":"cbt.html","cert-accounting":"Accounting_100Q_CBT.html","cert-boki-jp":"Boki_100Q_CBT.html","cert-civil-korean":"cbt.html","cert-civil9-english":"CBT_100.html","cert-driver":"Driver_100Q_CBT.html","cert-eip":"EIP_CBT_100.html","cert-electrical":"Electrical_100Q_CBT.html","cert-it-passport-jp":"2027_ITPassport_CBT_Trial_12.html","cert-khistory-1st":"KHistory_CBT_100.html","cert-realtor-all":"Realtor_CBT_100.html","cert-safety-kr":"Safety_100Q_CBT.html","civil-service-adminlaw":"cbt.html","civil-service-khistory":"cbt.html","computer-skills-lv1":"cbt.html","computer-skills-lv2":"cbt.html","confectionery-craftsman":"cbt.html","electrical-engineer":"cbt.html","electrician-craftsman":"cbt.html","engineer-info-processing":"cbt.html","fire-elec":"cbt.html","forklift-craftsman":"cbt.html","hazmat-craftsman":"cbt.html","hazmat-ind-eng":"cbt.html","industrial-safety":"cbt.html","khistory":"cbt.html","korean-cooking-craftsman":"cbt.html","ncs-core":"cbt.html","realtor-1st":"cbt.html","social-worker-lv1":"cbt.html","sqld":"cbt.html","toeic-850-free":"cbt.html","toeic-850":"cbt.html"};
+ function actions(){
+   var bar=document.querySelector('.botbar');if(!bar)return;
+   var slug=location.pathname.split('/')[2],exam=exams[slug],lng=document.documentElement.lang.slice(0,2);
+   var full=window.KorenartGate && KorenartGate.isUnlocked();
+   if(full)bar.querySelectorAll('a,button').forEach(function(a){
+     if(/전권\s*열기|전체\s*열기/.test(a.textContent)&&a.id!=='store')a.hidden=true;
+   });
+   if(!exam||bar.querySelector('#cbt,a[href*="cbt" i]'))return;
+   var a=document.createElement('a');a.id='cbt';a.href='/read/'+slug+'/'+exam;
+   a.textContent=({ko:'시험',ja:'模試',zh:'模擬考',en:'Test',de:'Test',fr:'Test',es:'Prueba'})[lng]||'Test';
+   bar.appendChild(a);
+ }
+ document.addEventListener('km:reader-unlocked',actions);
+ window.addEventListener('load',actions);actions();
+})();

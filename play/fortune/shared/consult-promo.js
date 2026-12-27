@@ -108,17 +108,7 @@
     Array.prototype.slice.call(root.querySelectorAll('[data-consult-card="1"],[data-ct-trust]')).forEach(function (n) { n.remove(); });
     var vip = isVip();
     var endTopic = (opts && opts.topic) || 'general';
-    if (!vip) {
-      var anchor = findAnchor(root, MID[0].sels);
-      if (anchor) {
-        var wrap = doc.createElement('div');
-        wrap.innerHTML = cardHtml(endTopic);
-        var card = wrap.firstChild;
-        if (card) { card.setAttribute('data-consult-card', '1'); insertAfter(anchor, card); }
-      }
-    }
-    /* 맨 끝 카드 — 무료·구독자 모두 1장 */
-    var endAnchor = root.querySelector('#sec-method') || root.querySelector('#reviews') || root.querySelector('#sec-related');
+    var endAnchor = root.querySelector('#sec-chart,#sec-head') || root.firstElementChild;
     var ew = doc.createElement('div');
     ew.innerHTML = endCardHtml(endTopic);
     var endCard = ew.firstChild;
@@ -128,7 +118,7 @@
       else root.appendChild(endCard);
     }
     var total = root.querySelectorAll('[data-consult-card="1"]').length;
-    try { root.setAttribute('data-consult-promo', vip ? 'vip-end-only' : ('max2:' + total)); } catch (e) { }
+    try { root.setAttribute('data-consult-promo', 'single:' + total); } catch (e) { }
   }
 
   function w3Plain(s) {
@@ -160,34 +150,12 @@
       h += '<a class="ac-feature__btn" href="consult/">' + esc(CTA_SHORT[LANG] || w3Plain((c && c.cta_link) || D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
       h += '</div>';
       el.innerHTML = h;
-      hero.parentNode.insertBefore(el, hero.nextSibling);
+      if(!isVip())hero.parentNode.insertBefore(el, hero);
     } catch (e) { }
   }
 
   /* 메인 맨 아래 대표 카드 — 신뢰 문구는 KPV15Trust 기준 */
-  function mountMainBottom() {
-    try {
-      var path = String(location.pathname || '');
-      if (!/\/fortune\/[a-z]{2}\/?(index\.html)?$/.test(path)) return;
-      if (doc.querySelector('[data-consult-feature="bottom"]')) return;
-      var main = doc.querySelector('main') || doc.body;
-      if (!main) return;
-      var c = copy();
-      var el = doc.createElement('section');
-      el.className = 'ac-feature ac-feature--bottom';
-      el.setAttribute('data-consult-feature', 'bottom');
-      el.setAttribute('aria-label', (c && c.hero_title) || D.heroTitle || 'AI');
-      var h = '<div class="ac-feature__in">';
-      h += '<span class="ac-feature__badge">' + esc(w3Plain((c && c.promo_badge) || D.promoBadge || D.badge || '')) + '</span>';
-      h += '<h2 class="ac-feature__t">' + esc(w3Plain((c && c.hero_title) || D.heroTitle || '')) + '</h2>';
-      h += '<p class="ac-feature__d">' + esc(w3Plain(D.hubDesc || D.promoMore || '')) + '</p>';
-      if (c && c.trust_line_mini) h += '<p class="ac-feature__note">' + esc(w3Plain(c.trust_line_mini)) + '</p>';
-      h += '<a class="ac-feature__btn" href="consult/">' + esc(w3Plain((c && c.cta_link) || D.hubCta || D.promoCta || D.ctaStart || '')) + '</a>';
-      h += '</div>';
-      el.innerHTML = h;
-      main.appendChild(el);
-    } catch (e) { }
-  }
+  function mountMainBottom() { mountMainFeature(); }
 
   /* 부트: KPV15Trust(kp-trust-card.js · defer) 가 아직 없으면 그리지 않고 기다렸다가 다시 시도한다.
      2026-12-25 라이브 실측 적발 — 첫 방문처럼 defer 스크립트가 600ms 보다 늦게 끝나면 슬림 배너가
@@ -195,9 +163,9 @@
   try {
     var _bootTries = 0;
     var _tryBoot = function () {
-      if (copy()) { mountMainFeature(); mountMainBottom(); return; }
+      if (copy()) { mountMainFeature(); return; }
       if (_bootTries++ < 100) { setTimeout(_tryBoot, 150); return; }   /* 최대 15초 대기 — 그래도 없으면 기존 폴백으로 그린다 */
-      mountMainFeature(); mountMainBottom();
+      mountMainFeature();
     };
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', _tryBoot);
     else setTimeout(_tryBoot, 0);

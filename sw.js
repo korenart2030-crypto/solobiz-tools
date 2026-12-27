@@ -1,8 +1,8 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v50-20261227prk';
+const CACHE = 'korenart-pwa-v51-20261227reader';
 const CORE = [
-  '/store/assets/js/reader-zoom.js?v=20261224rz2',
+  '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
   '/pet/shared/pet-event-bubble.js?v=ka20-b32f4e01d81ba22a',
   '/pet/shared/pet-event-bubble.js?v=ka20-b32f4e01d81ba22a',
@@ -16,7 +16,7 @@ const CORE = [
   '/manifest.fr.json?v=20261223d1',
   '/manifest.es.json?v=20261223d1',
   '/assets/favicon.svg?v=20261223d1',
-  '/assets/css/kp-classic-theme.css?v=ka20-430a27a3962d5295',
+  '/assets/css/kp-classic-theme.css?v=ka20-6cc3bdbd45cd4bb6',
   '/store/assets/css/site.fix2.css?v=ka20-ff31170bcef3d4e0',
   '/store/assets/css/catnav.css?v=ka20-1755290ac71e608d',
   '/store/assets/css/main-ui.css?v=ka20-554b840f7e059ab6',
@@ -35,10 +35,10 @@ const CORE = [
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-fa214e51e8f27961',
   '/assets/js/monetize-config.js?v=ka20-df347b4f5d3a0032',
-  '/assets/js/monetize.js?v=ka20-f31c2d14bc2eae89',
+  '/assets/js/monetize.js?v=ka20-1c95c0212d2edd43',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-7f4714d88aef35d3',
-  '/store/assets/js/member.fn1.js?v=ka20-d143ba7ad1735f15',
+  '/store/assets/js/member.fn1.js?v=ka20-76c65730502526d6',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -131,10 +131,14 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
-  "/store/assets/js/vault.js": "ka20-e756b13ed458f4fb",
+  "/store/assets/js/pin6-wire.js": "ka20-9894135b872938c8",
+  "/store/assets/js/pin6-wire.css": "ka20-9b0dbc16eab3c9cc",
+  "/play/fortune/shared/consult-promo.js": "ka20-10999b62dd36ffd5",
+  "/play/shared/share.js": "ka20-ef89d9b30cc4a100",
+  "/store/assets/js/vault.js": "ka20-488fb5f6db7c8733",
   "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
-  "/store/assets/js/reader-zoom.js": "20261224rz2",
-  "/assets/css/kp-classic-theme.css": "ka20-430a27a3962d5295",
+  "/store/assets/js/reader-zoom.js": "ka20-7a9830b59c6f2a06",
+  "/assets/css/kp-classic-theme.css": "ka20-6cc3bdbd45cd4bb6",
   "/store/assets/css/site.fix2.css": "ka20-ff31170bcef3d4e0",
   "/store/assets/css/catnav.css": "ka20-1755290ac71e608d",
   "/store/assets/css/main-ui.css": "ka20-554b840f7e059ab6",
@@ -152,10 +156,10 @@ const PAGE_REVISIONS = {
   "/store/assets/js/my-shortcuts.js": "ka20-8eb05744b0ef5a45",
   "/store/assets/js/email-gate.js": "ka20-fa214e51e8f27961",
   "/assets/js/monetize-config.js": "ka20-df347b4f5d3a0032",
-  "/assets/js/monetize.js": "ka20-f31c2d14bc2eae89",
+  "/assets/js/monetize.js": "ka20-1c95c0212d2edd43",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
   "/store/assets/js/member-data.js": "ka20-7f4714d88aef35d3",
-  "/store/assets/js/member.fn1.js": "ka20-d143ba7ad1735f15",
+  "/store/assets/js/member.fn1.js": "ka20-76c65730502526d6",
   "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
   "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
   "/pet/shared/pet-live-adapter.js": "ka20-83aaeb85588ac565",
@@ -180,7 +184,7 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/de.js": "ka20-b5948cb8c83bccfa",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-7495bf8926110069",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-3ab4e174cd09d48b",
-  "/play/fortune/shared/consult.js": "ka20-3f4c53643ad08f22",
+  "/play/fortune/shared/consult.js": "ka20-85e482f7bc700f5f",
   "/store/assets/js/app.js": "ka20-57e6fb7dbb6e6590",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",

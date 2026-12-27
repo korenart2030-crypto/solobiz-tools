@@ -257,15 +257,25 @@
     } catch (e) {}
   }
   function showAutoErr(msg) { var e = $('#cAutoErr'); if (!e) return; e.hidden = !msg; e.textContent = msg || ''; }
+  function activeItem(list) {
+    return (Array.isArray(list)?list:[]).find(function(it){
+      return sameConsultLanguage(it) && it.id && it.access_token && !it.test && !it.expired && it.status==='active' && Number(it.remaining_q)>0;
+    });
+  }
   function renderAutoEntry() {
     var box = $('#cAutoBox'), btn = $('#cAutoOpen'), st = $('#cAutoState');
     if (!box || !btn) return;
     var logged = !!memberToken();
     var p = state.pending;
+    var active=logged && state.listOwner===memberToken() && activeItem(state._libList);
     box.classList.toggle('is-ready', !!(logged && p && p.auto_available));
     if (!logged) {
       if (st) st.textContent = D.autoNeedLogin || '';
       btn.textContent = D.autoOpenBtnLogin || '';
+    } else if (active) {
+      if(st)st.textContent=(D.remainingTpl||'').replace('{n}',String(active.remaining_q)).replace('{max}',String(active.max_q));
+      btn.textContent=D.ctaResume||D.autoOpenBtnReady;
+      showAutoErr('');
     } else if (p && p.auto_available) {
       if (st) st.textContent = (D.autoPaidReady || '').replace('{n}', String(p.paid_orders || 1));
       btn.textContent = D.autoOpenBtnReady || '';
@@ -295,12 +305,27 @@
     if (state.autoBusy || payment) return;
     state.autoBusy = true; showAutoErr('');
     var btn = $('#cAutoOpen'); if (btn) btn.disabled = true;
-    apiPost('/api/consult/session', { token: memberToken(), lang: LANG, topic: state.topic }).then(function (res) {
-      state.autoBusy = false; if (btn) btn.disabled = false;
-      if (res.status === 200 && res.j && res.j.ok) { saveSession(res.j); closeModal(); enterChat(res.j, []); return; }
-      showAutoErr(errMsgFrom(res));
-      if (res.status === 404 || res.status === 409 || res.status === 403) fetchPending();
-    }).catch(function () { state.autoBusy = false; if (btn) btn.disabled = false; showAutoErr(D.errGeneric); });
+    var owner=memberToken();
+    apiGet('/api/consult/my-sessions?lang='+encodeURIComponent(LANG),owner).then(function(res){
+      if(owner!==memberToken())return;
+      if(res.status!==200||!res.j||!res.j.ok)throw Error();
+      var item=activeItem(res.j.sessions);
+      if(item)return openLibrarySession(item,true);
+      return apiGet('/api/consult/pending?lang='+encodeURIComponent(LANG),owner).then(function(r){
+        if(owner!==memberToken())return;
+        if(r.status!==200||!r.j||!r.j.ok)throw Error();
+        state.pending=r.j;renderAutoEntry();
+        if(!r.j.auto_available)return;
+        return apiPost('/api/consult/session',{token:owner,lang:LANG,topic:state.topic}).then(function(result){
+          if(owner!==memberToken())return;
+          if(result.status===200&&result.j&&result.j.ok&&sameConsultLanguage(result.j)){
+            saveSession(result.j);closeModal();enterChat(result.j,[]);return;
+          }
+          showAutoErr(errMsgFrom(result));
+        });
+      });
+    }).catch(function(){if(owner===memberToken())showAutoErr(D.errGeneric);})
+      .finally(function(){state.autoBusy=false;if(btn)btn.disabled=false;});
   }
 
   var checkoutWindow = null, pendingOwner = '', pendingUntil = 0, returnTimer = 0;
@@ -483,7 +508,8 @@
       if (!sameConsultLanguage(res.j.session) || String(res.j.session.id) !== String(saved.session_id)) { clearSaved(); openModal(); return; }
       var s = res.j.session;
       var sess = { session_id: s.id, access_token: saved.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
-      state.session = sess;
+      if(!state.session||state.session.session_id!==sess.session_id){nextPerson=null;clearPerson();$('#cPreTarget').value='me';}
+    state.session = sess;
       state.messages = res.j.messages || [];
       if (checkoutWindow && pendingOwner === memberToken()) {
         closeModal();
@@ -667,12 +693,39 @@
     var plEl = $('#cPrePlace'); var pl = String((plEl && plEl.value) || '').trim() || (D.preTimeUnknownTxt || '');
     var msg = String(D.preMsgTpl || '{t} {n} {d} {c} {tm} {p}')
       .replace('{t}', tl || '').replace('{n}', nm).replace('{d}', dt).replace('{c}', cl || '').replace('{tm}', tm).replace('{p}', pl);
-    markPreDone(sess.session_id);
-    hidePreCard();
-    showMicCoachOnce();
-    if ((Number(sess.remaining_q) || 0) > 0 && !state.busy) { sendMessage(msg); }
+    if(state.busy || !(sess.remaining_q>0))return;
+    nextPerson={sid:sess.session_id,info:msg};
+    clearPerson();hidePreCard();setInputEnabled(true);
+    $('#cPersonBar').hidden=false;
+    $('#cPersonBar').querySelectorAll('[data-person]').forEach(function(el){
+      el.setAttribute('aria-pressed',String(el.dataset.person===tv));el.style.background=el.dataset.person===tv?'#dcecff':'white';
+    });
+    $('#cInput').focus();
+  }
+  var nextPerson=null;
+  function clearPerson(){
+    ['Name','Date','Place','Time'].forEach(function(key){var el=$('#cPre'+key);if(el){el.value='';el.disabled=false;}});
+    if($('#cPreTimeUnk'))$('#cPreTimeUnk').checked=false;
+    if($('#cPreCal'))$('#cPreCal').selectedIndex=0;
+    if($('#cPreErr'))$('#cPreErr').hidden=true;
   }
   function wirePreCard() {
+    var card=$('#cPreCard'),target=$('#cPreTarget');
+    if(!card||!target)return;
+    var controls=doc.createElement('div');controls.id='cPersonBar';controls.hidden=true;
+    var words=({ko:['다음 질문에 적용','취소','대상을 바꾸면 새 정보가 다음 질문과 함께 전송됩니다. 이전 대화는 그대로 남습니다.'],en:['Use for next question','Cancel','New details are sent with your next question. Earlier messages stay in this chat.'],ja:['次の質問に適用','キャンセル','新しい情報は次の質問と一緒に送信されます。以前の会話は残ります。'],zh:['套用至下一個問題','取消','新資料會隨下一個問題送出，先前的對話會保留。'],de:['Für die nächste Frage übernehmen','Abbrechen','Die neuen Angaben werden mit Ihrer nächsten Frage gesendet. Der bisherige Verlauf bleibt erhalten.'],fr:['Utiliser pour la prochaine question','Annuler','Les nouvelles informations seront envoyées avec votre prochaine question. Les échanges précédents restent visibles.'],es:['Aplicar a la próxima pregunta','Cancelar','Los nuevos datos se enviarán con tu próxima pregunta. Los mensajes anteriores seguirán visibles.']})[LANG];
+    var note=doc.createElement('p');note.textContent=words[2];controls.appendChild(note);
+    Array.from(target.options).forEach(function(opt){
+      var button=doc.createElement('button');button.type='button';button.textContent=opt.text;button.dataset.person=opt.value;
+      button.style.cssText='min-height:44px;padding:6px 12px;margin:3px;border:1px solid #10368b;border-radius:12px;color:#10368b;background:white';
+      button.onclick=function(){if(state.busy||!state.session||state.session.remaining_q<=0)return;clearPerson();target.value=opt.value;controls.hidden=true;cancel.hidden=false;showPreCard(state.session);};
+      controls.appendChild(button);
+    });
+    card.before(controls);
+    var cancel=doc.createElement('button');cancel.type='button';cancel.textContent=words[1];cancel.className='c-pre__edit';cancel.id='cCancelPerson';
+    cancel.onclick=function(){clearPerson();hidePreCard();controls.hidden=false;setInputEnabled(true);};
+    card.appendChild(cancel);target.addEventListener('change',clearPerson);
+    $('#cPreConfirm').textContent=words[0];
     var b = $('#cPreConfirm'); if (b) b.addEventListener('click', confirmPre);
     var e = $('#cPreEdit'); if (e) e.addEventListener('click', function () { var n = $('#cPreName'); if (n) { try { n.focus(); } catch (x) { } } });
     var u = $('#cPreTimeUnk'); if (u) u.addEventListener('change', function () { var t = $('#cPreTime'); if (t) t.disabled = !!u.checked; });
@@ -695,6 +748,8 @@
       else notice.hidden = true;
     }
     var needPre = (!expired) && ((Number(sess.remaining_q) || 0) > 0) && (state.messages.length === 0) && !preDone(sess.session_id);
+    $('#cPersonBar').hidden=!!(needPre||expired||!(sess.remaining_q>0));
+    $('#cCancelPerson').hidden=!!needPre;
     if (needPre) { showPreCard(sess); }
     else { hidePreCard(); setInputEnabled(!expired && (Number(sess.remaining_q) || 0) > 0 && !state.busy); if (!expired && (Number(sess.remaining_q) || 0) > 0) showMicCoachOnce(); }
     try { if (chat) chat.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
@@ -720,6 +775,10 @@
   }
 
   function sendMessage(text) {
+    if(nextPerson&&state.session&&nextPerson.sid===state.session.session_id){
+      text=nextPerson.info+'\n'+text;
+      nextPerson=null;
+    }
     var wantTts = !!state.autoTts; state.autoTts = false;   /* #71719 — 음성 질문이면 답변 완료 시 자동으로 🔊 TTS 읽기 */
     state.busy = true; setInputEnabled(false);
     var box = $('#cMsgs');
@@ -1083,24 +1142,29 @@
       });
     });
   }
-  function openLibrarySession(item) {
+  function openLibrarySession(item,resuming) {
     if (!sameConsultLanguage(item)) return;
-    apiGet('/api/consult/session/' + encodeURIComponent(item.id), item.access_token).then(function (res) {
+    var owner=memberToken();
+    return apiGet('/api/consult/session/' + encodeURIComponent(item.id), item.access_token).then(function (res) {
+      if(!owner || owner!==memberToken())return;
+      if(resuming && (res.status!==200||!res.j||!res.j.ok||!sameConsultLanguage(res.j.session)||String(res.j.session.id)!==String(item.id)||res.j.session.expired||res.j.session.status!=='active'||!(res.j.session.remaining_q>0)))throw Error();
       if (res.status !== 200 || !res.j || !res.j.ok) return;
       var s = res.j.session;
       if (!sameConsultLanguage(s) || String(s.id) !== String(item.id)) return;
       var sess = { session_id: s.id, access_token: item.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
       saveSession({ session_id: sess.session_id, access_token: sess.access_token, lang: sess.lang, topic: sess.topic });
+      if(resuming){showAutoErr('');closeModal();}
       enterChat(sess, res.j.messages || []);
-    }).catch(function () { });
+    }).catch(function () { if(resuming && owner===memberToken())showAutoErr(D.errGeneric); });
   }
   function loadLibrary() {
     var mt = memberToken();
     if (!mt) { renderLibraryLogin(); return; }
     state.lastMemberToken = mt;
-    apiGet('/api/consult/my-sessions', mt).then(function (res) {
+    apiGet('/api/consult/my-sessions?lang='+encodeURIComponent(LANG), mt).then(function (res) {
+      if(mt!==memberToken())return;
       if (res.status !== 200 || !res.j || !res.j.ok) { renderLibraryLogin(); return; }
-      renderLibraryList(res.j.sessions || []);
+      state.listOwner=mt;renderLibraryList(res.j.sessions || []);renderAutoEntry();
     }).catch(function () { renderLibraryLogin(); });
   }
   function bindCurrentSession() {
