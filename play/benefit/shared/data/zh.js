@@ -158,7 +158,7 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/zh/quick-save-099-zh.html'
     },
     {
-      title: 'GAMEOK 免費遊戲與益智',
+      title: 'KORENART PLAY 免費遊戲與益智',
       desc: '數獨、記憶力、心算等腦力遊戲，免註冊 100% 免費。',
       url: 'https://korenart.kr/play/zh/'
     },

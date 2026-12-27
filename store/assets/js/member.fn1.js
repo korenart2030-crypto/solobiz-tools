@@ -1502,6 +1502,7 @@
   function aiMissionGrantOnReturn(lang) {
     var l = normLang(lang || currentLang());
     return kpRwPost("/reward/mission_event", {action:"return", source:"ai_mission"}).then(function (j) {
+      if (j && j.ok === true && j.code === 'EARLY') { try { toast(KP_EARLY_RETURN_TXT[currentLang()] || KP_EARLY_RETURN_TXT.ko, 4200); } catch (e) {} return; }
       if (!j || !j.ok || (!j.granted && !j.already)) return;
       kpRwMarkPickleServer();
       kpRwSetBalance(j);

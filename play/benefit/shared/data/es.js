@@ -158,7 +158,7 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/es/ayuda-familia-es.html'
     },
     {
-      title: 'GAMEOK juegos y pasatiempos gratis',
+      title: 'KORENART PLAY juegos y pasatiempos gratis',
       desc: 'Sudoku, memoria y cálculo mental para entrenar la mente — 100 % gratis y sin registro.',
       url: 'https://korenart.kr/play/es/'
     },
