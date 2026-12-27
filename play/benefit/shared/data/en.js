@@ -137,7 +137,7 @@ window.BENEFIT_DATA = {
       { id: 'finance', icon: '🏦', label: 'I pay into a retirement plan, insurance or student loans' },
       { id: 'family_event', icon: '💍', label: 'Recent marriage, birth or change in caring for parents' },
       { id: 'care', icon: '🤝', label: 'Someone in my family has a disability or needs care' },
-      { id: 'local', icon: '📢', label: 'I miss local program announcements to this day' }
+      { id: 'local', icon: '📢', label: 'I still miss local program announcements' }
     ]
   },
 
@@ -158,13 +158,13 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/en/quick-save-099.html'
     },
     {
-      title: 'GAMEOK free games & puzzles',
+      title: 'KORENART PLAY free games & puzzles',
       desc: 'Sudoku, memory and math games for a sharper brain — 100% free, no sign-up.',
       url: 'https://korenart.kr/play/en/'
     },
     {
-      title: 'Free Four Pillars chart & daily horoscope',
-      desc: 'Enter your birth date and time for a free Saju chart — today, 2026, 2027 and lifetime readings, no sign-up.',
+      title: 'Free birth chart & daily horoscope',
+      desc: 'Enter your birth date and time for a personalized birth chart — today, 2026, 2027 and lifetime readings, no sign-up.',
       url: 'https://korenart.kr/play/fortune/en/'
     }
   ],

@@ -158,7 +158,7 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/fr/caf-aides-famille-fr.html'
     },
     {
-      title: 'GAMEOK jeux et casse-tête gratuits',
+      title: 'KORENART PLAY jeux et casse-tête gratuits',
       desc: 'Sudoku, mémoire et calcul mental — 100 % gratuit, sans inscription.',
       url: 'https://korenart.kr/play/fr/'
     },

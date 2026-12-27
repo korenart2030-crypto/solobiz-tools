@@ -158,7 +158,7 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/ko/money-leaks.html'
     },
     {
-      title: 'GAMEOK 무료 게임·퍼즐',
+      title: 'KORENART PLAY 무료 게임·퍼즐',
       desc: '스도쿠·기억력·암산 등 두뇌 훈련 게임을 가입 없이 100% 무료로 즐기세요.',
       url: 'https://korenart.kr/play/ko/'
     },

@@ -158,7 +158,7 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/de/steuer-check-de.html'
     },
     {
-      title: 'GAMEOK kostenlose Spiele & Rätsel',
+      title: 'KORENART PLAY kostenlose Spiele & Rätsel',
       desc: 'Sudoku, Gedächtnis- und Rechentraining — 100 % kostenlos, ohne Anmeldung.',
       url: 'https://korenart.kr/play/de/'
     },

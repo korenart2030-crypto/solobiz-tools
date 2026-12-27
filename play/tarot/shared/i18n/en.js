@@ -82,7 +82,7 @@
       adLabel: 'FREE RECOMMENDED', affiliateLabel: 'PARTNER SERVICE', subscribeBtn: '✨ Go ad-free',
       rankLabels: ['#1 · Best match', '#2 · Similar pick', '#3 · Fresh curiosity'],
       pool: {
-        fortune: { icon: '🔮', title: 'Your free Four Pillars chart', desc: 'Enter your birth date for today’s luck, 2026–2027 and lifetime readings plus your birth chart — free.', cta: 'See my chart →' },
+        fortune: { icon: '🔮', title: 'Your free birth chart', desc: 'Enter your birth date for today’s luck, 2026–2027 and lifetime readings plus your birth chart — free.', cta: 'See my chart →' },
         gameok: { icon: '🎮', title: '1-minute brain & mind refresh — free games', desc: 'Put the thinking down for a moment and relax with sudoku, chess or card games. Free.', cta: 'Play free games →' },
         calmBoundary: { icon: '🃏', title: 'Calm Boundaries — 25 scripts for difficult people', desc: 'Everyday psychology scripts to handle rude customers, hard requests and emotional drain.', cta: 'Read the book →', slug: 'calm-boundary' },
         familyTalk: { icon: '💬', title: '24 Ways to Talk Without a Family Fight', desc: '24 ways to say the same thing without it turning into an argument at home.', cta: 'Read the book →', slug: 'family-talk-24' },

@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v45-20261227prices';
+const CACHE = 'korenart-pwa-v46-20261227covers';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=20261224rz2',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -38,7 +38,7 @@ const CORE = [
   '/assets/js/monetize.js?v=ka20-f332b47280eca759',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-a95bbdf146cf009a',
-  '/store/assets/js/member.fn1.js?v=ka20-1d4651f196a4d4e0',
+  '/store/assets/js/member.fn1.js?v=ka20-25793ff47f1118f3',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -149,7 +149,7 @@ const PAGE_REVISIONS = {
   "/assets/js/monetize.js": "ka20-f332b47280eca759",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
   "/store/assets/js/member-data.js": "ka20-a95bbdf146cf009a",
-  "/store/assets/js/member.fn1.js": "ka20-1d4651f196a4d4e0",
+  "/store/assets/js/member.fn1.js": "ka20-25793ff47f1118f3",
   "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
   "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
   "/pet/shared/pet-live-adapter.js": "ka20-83aaeb85588ac565",
@@ -158,7 +158,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-b6163593663d6b88",
   "/pet/shared/pet-house-floating.js": "ka20-9d2d47f3f3100e6b",
-  "/assets/wave15/js/kp-valid-ad.js": "r26a2",
+  "/assets/wave15/js/kp-valid-ad.js": "ka20-85ad9f23fe959823",
   "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
   "/play/shared/sub-modal.ub2.js": "ka20-53be29834f326e77",
   "/play/benefit/shared/sub-modal.ub2.js": "ka20-8b46f74685b34069",
@@ -183,7 +183,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/i18n/de.js": "ka20-509d594b0d0e95ce",
   "/pet/shared/i18n/fr.js": "ka20-e1b513814c8932ea",
   "/pet/shared/i18n/es.js": "ka20-55ef429902cd7957",
-  "/assets/wave151/mid-ads.js": "r26a1"
+  "/assets/wave151/mid-ads.js": "ka20-6dff02fce421d5cf"
 };
 async function matchesCore(response, info, digest) {
   if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;

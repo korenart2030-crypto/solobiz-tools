@@ -158,7 +158,7 @@ window.BENEFIT_DATA = {
       url: 'https://korenart.kr/store/p/ja/quick-save-200-jp.html'
     },
     {
-      title: 'GAMEOK 無料ゲーム・パズル',
+      title: 'KORENART PLAY 無料ゲーム・パズル',
       desc: '数独・記憶力・暗算など、脳トレゲームを登録なしで100%無料。',
       url: 'https://korenart.kr/play/ja/'
     },
