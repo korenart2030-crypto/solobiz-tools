@@ -523,6 +523,13 @@
         "url": "https://solobiztools.booth.pm/items/9401974",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "51117cfe-5203-4f94-8d85-a46a8c603ee3",
+        "url": "https://buy.polar.sh/polar_cl_iobXVaCJTP0MYKR92KKtU0r10AAOFtO2jWVdr0ezIaC",
+        "currency": "twd",
+        "price": 130
       }
     },
     "everyday-defense": {
@@ -544,6 +551,13 @@
         "url": "https://solobiztools.booth.pm/items/9401405",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "6d20a4af-a1bb-4178-b904-0240dfcb7701",
+        "url": "https://buy.polar.sh/polar_cl_0wSGEKHhvsKJNSJtzGcAcwKA6H9zOhJo2TT7I3Va27b",
+        "currency": "twd",
+        "price": 130
       }
     },
     "health-diabetes": {
@@ -565,6 +579,13 @@
         "url": "https://solobiztools.booth.pm/items/9403029",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "c0861596-190e-4b4f-90fe-b27e0f7a3e0c",
+        "url": "https://buy.polar.sh/polar_cl_eiMAMn9vKv1wsZhXTy256pAbWF9OOU0O0Nw083PXPF8",
+        "currency": "twd",
+        "price": 130
       }
     },
     "neck-back-reset": {
@@ -586,6 +607,13 @@
         "url": "https://solobiztools.booth.pm/items/9404718",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "ab5dd20e-77b0-4c01-814b-6b736cf78664",
+        "url": "https://buy.polar.sh/polar_cl_7TrsjR56Kyj3EdM9pecDPIhBMaaZuGnBYnk9002TgJa",
+        "currency": "twd",
+        "price": 130
       }
     },
     "deep-sleep-routine": {
@@ -607,6 +635,13 @@
         "url": "https://solobiztools.booth.pm/items/9404917",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "8d9093ea-8697-4088-9172-6efec3ae23ab",
+        "url": "https://buy.polar.sh/polar_cl_bfTrbOiujMjwUqoqVZNstvQZzNc1TkeSSWjoG3UdEjQ",
+        "currency": "twd",
+        "price": 130
       }
     },
     "food-korean": {
@@ -628,6 +663,13 @@
         "url": "https://solobiztools.booth.pm/items/9403131",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "48215b6f-a51b-41c1-b748-95237639dd02",
+        "url": "https://buy.polar.sh/polar_cl_W8YJOAlIxC4UCswOQUDMLMTFQihDm8aUhXPXw2lMguG",
+        "currency": "twd",
+        "price": 130
       }
     },
     "toeic-850": {
@@ -760,6 +802,13 @@
         "url": "https://payhip.com/b/esGnb",
         "currency": "usd",
         "price": 3.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "23c49868-17f0-4952-a1aa-0c502066925f",
+        "url": "https://buy.polar.sh/polar_cl_7xsGhrXO450K1LiDzy9uAS4HyC8alEGqKVshW2RVRvn",
+        "currency": "twd",
+        "price": 100
       }
     },
     "ai-writing-income": {
@@ -775,6 +824,20 @@
         "url": "https://korenart.gumroad.com/l/ai-writing-income",
         "currency": "usd",
         "price": 4.99
+      },
+      "ja": {
+        "provider": "polar",
+        "product_id": "cfba5d3f-3060-423a-a8c6-114778065ba3",
+        "url": "https://buy.polar.sh/polar_cl_kVmMaFbzag7KisgnHvL5ZHbCbMHE17PRcwhUz1vJLLK",
+        "currency": "jpy",
+        "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "71a25b53-aeaa-4d1d-a55c-549d60041532",
+        "url": "https://buy.polar.sh/polar_cl_XYwqJXEhJSuSs8bYcKiPNbQJgYAsmolOREKTJ0vaMrO",
+        "currency": "twd",
+        "price": 130
       }
     },
     "calm-boundary": {
@@ -796,6 +859,13 @@
         "url": "https://solobiztools.booth.pm/items/9401448",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "1263cc5f-469b-4da4-b28e-c33e0bd10daa",
+        "url": "https://buy.polar.sh/polar_cl_e6hLOqhwAqyh7FBssixHrPqW8bR6kQIa7bUZk4PjAVV",
+        "currency": "twd",
+        "price": 130
       }
     },
     "career-40-reset": {
@@ -817,6 +887,13 @@
         "url": "https://solobiztools.booth.pm/items/9404902",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "83174048-91b3-4d43-a03c-fcc87c1bd02a",
+        "url": "https://buy.polar.sh/polar_cl_fuGQ7oRncxx29uK6xQ50UGmyMTe7mrgfAxJDn0LcmsH",
+        "currency": "twd",
+        "price": 130
       }
     },
     "digital-asset-playbook": {
@@ -838,6 +915,13 @@
         "url": "https://solobiztools.booth.pm/items/9401428",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "58962190-06e1-4557-939b-6806d4f7b60e",
+        "url": "https://buy.polar.sh/polar_cl_q23CRJvrFeIDOu4aHXYGVg2UDmhjwXzqkdYUo4J2S6B",
+        "currency": "twd",
+        "price": 130
       }
     },
     "ecom-profit-kit": {
@@ -859,6 +943,13 @@
         "url": "https://solobiztools.booth.pm/items/9408935",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "df6d231c-9f35-4d9f-8f0b-fefc16b7dbbb",
+        "url": "https://buy.polar.sh/polar_cl_vhGygs6hQ9APe7cuTQI1RBzJMZdMtEn9N4AdW0mDjlo",
+        "currency": "twd",
+        "price": 130
       }
     },
     "first-year-numbers": {
@@ -880,6 +971,13 @@
         "url": "https://solobiztools.booth.pm/items/9401353",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "cf886ec2-330b-44e9-9376-e03c292af562",
+        "url": "https://buy.polar.sh/polar_cl_3No9P2LLR36hDq05C1bPqGG5dGEDB3ogMOxHr3cOgLv",
+        "currency": "twd",
+        "price": 130
       }
     },
     "health-aging": {
@@ -901,6 +999,13 @@
         "url": "https://solobiztools.booth.pm/items/9403090",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "57eb9455-b6d8-4ecf-8fc3-5e2a50c08cda",
+        "url": "https://buy.polar.sh/polar_cl_ot66gcwooHLwWO8ANSOS2NBixHhcEgrKWbCUM4G284n",
+        "currency": "twd",
+        "price": 130
       }
     },
     "gut-health-reset": {
@@ -922,6 +1027,13 @@
         "url": "https://solobiztools.booth.pm/items/9404995",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "41ebf9e9-40c3-4071-bec2-2875205f64cc",
+        "url": "https://buy.polar.sh/polar_cl_OLhoouIMoSqeejs37K6mXXwyUiFNlIWkh5Ojh1Fj1yM",
+        "currency": "twd",
+        "price": 130
       }
     },
     "food-chinese": {
@@ -943,6 +1055,13 @@
         "url": "https://solobiztools.booth.pm/items/9403167",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "6453c698-938f-447f-ac49-539a49b252ea",
+        "url": "https://buy.polar.sh/polar_cl_DClogGi0FlIUlEdCgOMVM5zO6c0RW5sA2a0Xo0rtoBT",
+        "currency": "twd",
+        "price": 130
       }
     },
     "study-habit-kids": {
@@ -964,6 +1083,13 @@
         "url": "https://solobiztools.booth.pm/items/9404748",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "a1dc4cc8-f2d8-427c-beb6-3b16854c3969",
+        "url": "https://buy.polar.sh/polar_cl_k65j9cvMHBQUkMMSL5myk9I3yJtPJiF3Xyekb1S7T3p",
+        "currency": "twd",
+        "price": 130
       }
     },
     "subscription-cut-kit": {
@@ -985,6 +1111,13 @@
         "url": "https://solobiztools.booth.pm/items/9409394",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "0d3348da-1313-45c9-bfdf-1ddbdb791850",
+        "url": "https://buy.polar.sh/polar_cl_JSJ9zt8VfjUBwE8aX5cZc5OejTSDoL8rzDj8C0Sl52T",
+        "currency": "twd",
+        "price": 80
       }
     },
     "phone-photo-reels": {
@@ -1006,6 +1139,13 @@
         "url": "https://solobiztools.booth.pm/items/9409468",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "6533b0e1-03e7-4499-b6fa-1b58dae8f705",
+        "url": "https://buy.polar.sh/polar_cl_MRCv9P8cC8RDowIsJ4jBXQa2nWXxZYx2BsGTe3QtbIZ",
+        "currency": "twd",
+        "price": 80
       }
     },
     "us-credit-mortgage": {
@@ -1135,6 +1275,13 @@
         "url": "https://solobiztools.booth.pm/items/9409633",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "1ee866b0-cdde-41ad-a491-009fa32e4e08",
+        "url": "https://buy.polar.sh/polar_cl_xM1kBf2QHYxL5NCf8jV06cReJvxyd7BO3SKMn0ZFF0E",
+        "currency": "twd",
+        "price": 80
       }
     },
     "home-baking-25": {
@@ -1156,6 +1303,13 @@
         "url": "https://solobiztools.booth.pm/items/9409696",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "5f203a11-b8e6-4608-8a58-de77c72f8134",
+        "url": "https://buy.polar.sh/polar_cl_emEjYaNsIqjBIxAm9M1V0cpsLqixkSuHjEGGe4co4zW",
+        "currency": "twd",
+        "price": 80
       }
     },
     "sheet-automation-30": {
@@ -1177,6 +1331,13 @@
         "url": "https://solobiztools.booth.pm/items/9409446",
         "currency": "jpy",
         "price": 350
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "c5bcefa2-cf09-400a-bb7a-25ec70db88e0",
+        "url": "https://buy.polar.sh/polar_cl_SbciUBCD5vbePDAFg8Yx2YrdaR2lu0V5Slaxj3VrZOV",
+        "currency": "twd",
+        "price": 90
       }
     },
     "blood-test-decoder": {
@@ -1198,6 +1359,13 @@
         "url": "https://solobiztools.booth.pm/items/9409489",
         "currency": "jpy",
         "price": 400
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "143ad228-ca20-4580-81ef-35a0b6502d8b",
+        "url": "https://buy.polar.sh/polar_cl_2eJ3E2q4ET6j0QBC8eI3ooa0wnJpBoZmsGqVB1pQ6fG",
+        "currency": "twd",
+        "price": 100
       }
     },
     "burnout-reset-21": {
@@ -1219,6 +1387,13 @@
         "url": "https://solobiztools.booth.pm/items/9409584",
         "currency": "jpy",
         "price": 350
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "103006f8-8d68-4f39-b01c-29b4f13294d2",
+        "url": "https://buy.polar.sh/polar_cl_9vfyXM0iCbqRl1JBsU3xGbPf24WC7GgfPkEfi4U2d6i",
+        "currency": "twd",
+        "price": 90
       }
     },
     "family-talk-24": {
@@ -1240,6 +1415,13 @@
         "url": "https://solobiztools.booth.pm/items/9409739",
         "currency": "jpy",
         "price": 400
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "b53b63b8-c903-423e-9168-72a966f63a8a",
+        "url": "https://buy.polar.sh/polar_cl_NGAljR3Y7hujF6aBAure0Op6g5QLdov7Wznl42Ubx8a",
+        "currency": "twd",
+        "price": 100
       }
     },
     "salary-split-plan": {
@@ -1261,6 +1443,13 @@
         "url": "https://solobiztools.booth.pm/items/9409797",
         "currency": "jpy",
         "price": 400
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "715ea06f-7a06-4840-ad09-6fe0a96d849d",
+        "url": "https://buy.polar.sh/polar_cl_KC9lom76N6ePJK3gAxBJ3I31NuxP4VJyqTDFH1iKVbv",
+        "currency": "twd",
+        "price": 100
       }
     },
     "sns-first-10k": {
@@ -1282,6 +1471,13 @@
         "url": "https://solobiztools.booth.pm/items/9409914",
         "currency": "jpy",
         "price": 450
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "56d8741d-c2d0-419f-be90-c9b53d753cc5",
+        "url": "https://buy.polar.sh/polar_cl_HAfCvaJbvleaBzw0DZ4zZVKmVnGPFUFoieQmR0GH2Uv",
+        "currency": "twd",
+        "price": 110
       }
     },
     "eldercare-guide": {
@@ -1303,6 +1499,13 @@
         "url": "https://solobiztools.booth.pm/items/9409962",
         "currency": "jpy",
         "price": 450
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "7bc54f2f-3571-4bb8-9e23-6eb00e1e8e2b",
+        "url": "https://buy.polar.sh/polar_cl_dDY9jbwWtvjd4N8bz5efAhL0d8cwRYbGQxxLU48wQFS",
+        "currency": "twd",
+        "price": 110
       }
     },
     "kids-vocab-hanja": {
@@ -1599,6 +1802,13 @@
         "url": "https://solobiztools.booth.pm/items/9405010",
         "currency": "jpy",
         "price": 400
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "0964b0cc-88ff-4485-8daa-a6e518a124a8",
+        "url": "https://buy.polar.sh/polar_cl_MBdnwRFeFdxvYwQuOpYU2eHMJKUHVSzAxRbBH2ggfIq",
+        "currency": "twd",
+        "price": 100
       }
     },
     "two-hour-focus": {
@@ -1614,6 +1824,13 @@
         "url": "https://solobiztools.booth.pm/items/9401386",
         "currency": "jpy",
         "price": 400
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "0d334753-c917-48c1-8750-0e2233e96141",
+        "url": "https://buy.polar.sh/polar_cl_fhlGb5hWuRUIUxvNraDYssg84Ik2dvoEsPeWj2b7XQM",
+        "currency": "twd",
+        "price": 100
       }
     },
     "zero-ad-regulars": {
@@ -1629,6 +1846,13 @@
         "url": "https://solobiztools.booth.pm/items/9401372",
         "currency": "jpy",
         "price": 400
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "366811cc-6364-4a33-af0f-8b29432cbabb",
+        "url": "https://buy.polar.sh/polar_cl_AFvFzLd3a1o0oZXlhjsey3mLcoDDt7BBP773A3WCO9c",
+        "currency": "twd",
+        "price": 100
       }
     },
     "cafe-cost-kit": {
@@ -1644,6 +1868,13 @@
         "url": "https://payhip.com/b/L7sDE",
         "currency": "usd",
         "price": 3.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "5f487bc9-8d41-4b09-be0a-7bb25c36e09d",
+        "url": "https://buy.polar.sh/polar_cl_LcFaoTjvMQVGjyljYzyJgD1brILWfTzTmq9gx172u1E",
+        "currency": "twd",
+        "price": 100
       }
     },
     "lang-daily-conversations": {
@@ -1659,6 +1890,13 @@
         "url": "https://payhip.com/b/nuw3s",
         "currency": "usd",
         "price": 2.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "6c20e183-f42a-4b19-b092-1ebe74bddb4a",
+        "url": "https://buy.polar.sh/polar_cl_aox05OXX0ENPIn8vSwN9qR9Zdd2S5g4TUDXvv0f3JwW",
+        "currency": "twd",
+        "price": 80
       }
     },
     "one-line-biz": {
@@ -1674,6 +1912,13 @@
         "url": "https://payhip.com/b/0CWmy",
         "currency": "usd",
         "price": 3.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "7a273ccc-5e54-4d2d-9eb2-f215eba23418",
+        "url": "https://buy.polar.sh/polar_cl_6zy9dIIeLBMOgZOQIuo7NmfvFvkhWd20ucTHD2OcgdV",
+        "currency": "twd",
+        "price": 100
       }
     },
     "quiet-closer": {
@@ -1689,6 +1934,13 @@
         "url": "https://payhip.com/b/d9mXo",
         "currency": "usd",
         "price": 3.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "552134d8-6a86-428b-8de5-e2ee7423175c",
+        "url": "https://buy.polar.sh/polar_cl_ux7PEAogm8s5AohTZjtp9VIT7eGmIuSc8lz803wxIDI",
+        "currency": "twd",
+        "price": 100
       }
     },
     "study-exam-kit": {
@@ -1861,6 +2113,13 @@
         "url": "https://solobiztools.booth.pm/items/9408785",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "1d5060dc-a7de-4dca-adb2-e1319ad344ba",
+        "url": "https://buy.polar.sh/polar_cl_IWILAbUmJj7XR9ZnuCsMVg4HmoW8Tp0Q9a5o443QzLE",
+        "currency": "twd",
+        "price": 80
       }
     },
     "contract-check-kit": {
@@ -1883,6 +2142,13 @@
         "url": "https://solobiztools.booth.pm/items/9409281",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "3a673911-6467-4574-9b99-41ea931d3c35",
+        "url": "https://buy.polar.sh/polar_cl_4IYIvdnx5UBsgHspfsQQSn5NVoeGboKOJhm282HGqf7",
+        "currency": "twd",
+        "price": 80
       }
     },
     "prompt-workbench-kit": {
@@ -1905,6 +2171,13 @@
         "url": "https://solobiztools.booth.pm/items/9409022",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "01b7f559-1899-43c0-815f-6b704dd4a168",
+        "url": "https://buy.polar.sh/polar_cl_SYj5zDEH9q6bF46SfPCnwVwdhg0Y8ADRu3i373XyXYC",
+        "currency": "twd",
+        "price": 80
       }
     },
     "job-interview-kit": {
@@ -1927,6 +2200,13 @@
         "url": "https://solobiztools.booth.pm/items/9409352",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "aee56f3b-e226-4bd5-8d0e-51448bf528f1",
+        "url": "https://buy.polar.sh/polar_cl_S6iEcrjSQnba9R4fnKC5ybbJNjzxCBQtNivqj0S3KYc",
+        "currency": "twd",
+        "price": 80
       }
     },
     "client-ops-kit": {
@@ -1949,6 +2229,13 @@
         "url": "https://korenart.gumroad.com/l/client-ops-kit",
         "currency": "usd",
         "price": 2.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "c054dbef-91df-41e3-99ff-8e27caeb616e",
+        "url": "https://buy.polar.sh/polar_cl_llEoObRebPSzVgFZQA88p7F05tv8JiiSthAae2sPiYN",
+        "currency": "twd",
+        "price": 80
       }
     },
     "content-seo-kit": {
@@ -1971,6 +2258,13 @@
         "url": "https://korenart.gumroad.com/l/content-seo-kit",
         "currency": "usd",
         "price": 2.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "3feca438-4c45-4032-848e-2b00b8ee3da8",
+        "url": "https://buy.polar.sh/polar_cl_QmCpUU3u3le7geL9odBwpepS9FfJe2zySTiA413u7Th",
+        "currency": "twd",
+        "price": 80
       }
     },
     "creator-kit": {
@@ -1993,6 +2287,13 @@
         "url": "https://korenart.gumroad.com/l/creator-monetization-kit",
         "currency": "usd",
         "price": 2.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "4c4a2598-532c-436c-9dc9-adac9c8d0ad5",
+        "url": "https://buy.polar.sh/polar_cl_ChD8tPDTkvI3u2baiyIJec7yE6EeNht3JWIAi401grB",
+        "currency": "twd",
+        "price": 80
       }
     },
     "meeting-notes-kit": {
@@ -2015,6 +2316,13 @@
         "url": "https://korenart.gumroad.com/l/meeting-notes-kit",
         "currency": "usd",
         "price": 2.99
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "09a79a5d-915c-45f5-9445-dd245c3aea52",
+        "url": "https://buy.polar.sh/polar_cl_PoES1k6P9ZIO7sLGMmhYjWquH3ZNa2Aqh7hG21V1okP",
+        "currency": "twd",
+        "price": 80
       }
     },
     "tw-deposit-defense": {
@@ -2072,6 +2380,13 @@
         "url": "https://solobiztools.booth.pm/items/9409258",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "969ef5bc-0832-4174-a1f4-d134001039d2",
+        "url": "https://buy.polar.sh/polar_cl_LTuoBk1TxnHNAfWdO9JBCWPlVLbdJn4TheWYP3hiSEC",
+        "currency": "twd",
+        "price": 80
       }
     },
     "focus-pomodoro-kit": {
@@ -2093,6 +2408,13 @@
         "url": "https://solobiztools.booth.pm/items/9410024",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "ea3548d7-6d94-4576-be13-50115b16b443",
+        "url": "https://buy.polar.sh/polar_cl_QeYnbp00S6OaGdMwRJqGT3prJCRXRKAu9ToNQ0sKsSn",
+        "currency": "twd",
+        "price": 80
       }
     },
     "goal-sprint-kit": {
@@ -2114,6 +2436,13 @@
         "url": "https://solobiztools.booth.pm/items/9408915",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "4da4cfe6-73a8-4924-93f9-370e7224f246",
+        "url": "https://buy.polar.sh/polar_cl_juQmaiO4Jbv95hkdOIVVyGWXXgStnSN4CX0gr3EFuVh",
+        "currency": "twd",
+        "price": 80
       }
     },
     "home-reno-kit": {
@@ -2135,6 +2464,13 @@
         "url": "https://solobiztools.booth.pm/items/9409195",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "78cef220-519a-400b-866b-72423ad80b79",
+        "url": "https://buy.polar.sh/polar_cl_AFbCXlqMBIXzrQldtTIB7kEcTtl5sBuNufRNm3ghifh",
+        "currency": "twd",
+        "price": 80
       }
     },
     "moving-house-kit": {
@@ -2156,6 +2492,13 @@
         "url": "https://solobiztools.booth.pm/items/9410215",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "39f1050c-93ec-4b4d-ad6e-3367fc4531f5",
+        "url": "https://buy.polar.sh/polar_cl_3bWGRS4kaN3BncTbIXCUx6T91McPHAY0vN8U02pyGbm",
+        "currency": "twd",
+        "price": 80
       }
     },
     "pet-care-kit": {
@@ -2177,6 +2520,13 @@
         "url": "https://solobiztools.booth.pm/items/9409377",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "beb96ea5-df44-42fb-bd82-49265b402a11",
+        "url": "https://buy.polar.sh/polar_cl_btowAe5wzs8ACqeY3g0ihV9TTBi4K3DQ9kF8Q2mdBfm",
+        "currency": "twd",
+        "price": 80
       }
     },
     "realestate-kit": {
@@ -2198,6 +2548,13 @@
         "url": "https://solobiztools.booth.pm/items/9408967",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "bf1722ba-4093-4648-860f-bc007ff2f1a2",
+        "url": "https://buy.polar.sh/polar_cl_3yon1VkCm2Ywg6xIM5Em2WzNBrtrTSmdGLULJ338mzK",
+        "currency": "twd",
+        "price": 80
       }
     },
     "resale-margin-kit": {
@@ -2219,6 +2576,13 @@
         "url": "https://solobiztools.booth.pm/items/9410186",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "8a8ebc96-585a-4d45-8b49-0332094e1e50",
+        "url": "https://buy.polar.sh/polar_cl_gfSgdnO9wCWy4nQQv3oLXGFe4ffJjujjF4BzF0ttpbg",
+        "currency": "twd",
+        "price": 80
       }
     },
     "startup-kit": {
@@ -2240,6 +2604,13 @@
         "url": "https://solobiztools.booth.pm/items/9409108",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "7ba021e1-bb2e-4a64-87b0-316a3ae0740b",
+        "url": "https://buy.polar.sh/polar_cl_YV9mpzP0BLK0gxfPDuuEjoTD2XQ9WRV6sF5Vd1FMZza",
+        "currency": "twd",
+        "price": 80
       }
     },
     "travel-kit": {
@@ -2261,6 +2632,13 @@
         "url": "https://solobiztools.booth.pm/items/9409081",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "d7ddbcb7-8d60-4936-a136-e66eb55d50c3",
+        "url": "https://buy.polar.sh/polar_cl_cJPPdnlRpLmfrjYibNa4HIvGXPxjClff3THXx2CVbSO",
+        "currency": "twd",
+        "price": 80
       }
     },
     "video-prod-kit": {
@@ -2282,6 +2660,13 @@
         "url": "https://solobiztools.booth.pm/items/9409243",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "601560ba-8f5f-4df4-94af-34b795a00f4d",
+        "url": "https://buy.polar.sh/polar_cl_nholMwTsMRETI4gNIiF0ibac3T0h06b0Atorg2LDThI",
+        "currency": "twd",
+        "price": 80
       }
     },
     "wedding-event-kit": {
@@ -2303,6 +2688,13 @@
         "url": "https://solobiztools.booth.pm/items/9409169",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "719a47a3-d83e-4dac-bd07-b2c793c97655",
+        "url": "https://buy.polar.sh/polar_cl_aDpSr62NSWTQNgQK8aG1rZapjSTlqjnaiItVV0iuKWG",
+        "currency": "twd",
+        "price": 80
       }
     },
     "us-deposit-2x-reverse": {
@@ -2828,6 +3220,13 @@
         "url": "https://solobiztools.booth.pm/items/9401614",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "eb948465-9a92-40a8-b6e5-7992cbb47405",
+        "url": "https://buy.polar.sh/polar_cl_eCXgOn9O4dwoNnnPTnZndHb4UHaGUvlCCbVVu1qQMMJ",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-red-riding-hood": {
@@ -2842,6 +3241,13 @@
         "url": "https://solobiztools.booth.pm/items/9401643",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "9150e171-9966-4156-8578-529b40a4e431",
+        "url": "https://buy.polar.sh/polar_cl_i4qwiciXUs16BXGvhqND0aWIUWREk90ukez5m2QBcsQ",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-hansel-gretel": {
@@ -2856,6 +3262,13 @@
         "url": "https://solobiztools.booth.pm/items/9401684",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "bf3843b7-cb65-428e-9b18-44e55b0e247a",
+        "url": "https://buy.polar.sh/polar_cl_ecpWvZ6Gg8MmkE3pQeemNgLCYNaPQ94hKGFox0zdepC",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-ugly-duckling": {
@@ -2870,6 +3283,13 @@
         "url": "https://solobiztools.booth.pm/items/9402028",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "271400ea-2954-4f7d-84c6-e4dfb97be2e6",
+        "url": "https://buy.polar.sh/polar_cl_LErwz8oHoVV15pEarhrmOhEbEDwvnV7R7McqU2OwmNB",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-puss-in-boots": {
@@ -2884,6 +3304,13 @@
         "url": "https://solobiztools.booth.pm/items/9402187",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "e463d9a1-a769-412a-a9c3-78b217fc8066",
+        "url": "https://buy.polar.sh/polar_cl_EZWcbjTwft91SrrX1Yn2SywaNWnURgYLiE4dE1l6mCE",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-bremen-musicians": {
@@ -2898,6 +3325,13 @@
         "url": "https://solobiztools.booth.pm/items/9402220",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "47ba2632-d050-4c5f-b847-0981f4289335",
+        "url": "https://buy.polar.sh/polar_cl_vS13Y6Fiar0a1nxWmBOkJqBb5Gkjexwjosdbs2uSK2o",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-emperors-new-clothes": {
@@ -2912,6 +3346,13 @@
         "url": "https://solobiztools.booth.pm/items/9402267",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "e826adff-bfc8-4a4e-8fbf-76d6ebe81706",
+        "url": "https://buy.polar.sh/polar_cl_VguGRxfMRU4cvj7nJfaTsgnDBsH3Rprv1MIJP3u9t6a",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-jack-and-the-beanstalk": {
@@ -2926,6 +3367,13 @@
         "url": "https://solobiztools.booth.pm/items/9402793",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "524f7c27-ec2b-45b5-892b-ba949129d2a0",
+        "url": "https://buy.polar.sh/polar_cl_SbaWjHMrgBz9Rrz0TgKHlIzRQTC7yepdmpu2f3qfr8Z",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fairy-thumbelina": {
@@ -2940,6 +3388,13 @@
         "url": "https://solobiztools.booth.pm/items/9402879",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "0fde60bd-ce38-4d79-a936-e6c5e0b1cea8",
+        "url": "https://buy.polar.sh/polar_cl_12LoWHQ1QFhlL22EgJspMpEPHchQLrEa6WB6y4csKD3",
+        "currency": "twd",
+        "price": 80
       }
     },
     "finance-kit": {
@@ -2954,6 +3409,13 @@
         "url": "https://solobiztools.booth.pm/items/9408897",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "92334d9f-581e-4bb2-9de0-17db4b5108c1",
+        "url": "https://buy.polar.sh/polar_cl_4jlWtrhN4aXeYJPBpogWMYdAHhCVKDJLEOned0GdrIl",
+        "currency": "twd",
+        "price": 80
       }
     },
     "fitness-kit": {
@@ -2968,6 +3430,13 @@
         "url": "https://solobiztools.booth.pm/items/9409058",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "b4510082-59db-4299-b183-5d363d4619f9",
+        "url": "https://buy.polar.sh/polar_cl_yQeCCrg0A1lFGIb8S4UourGLwVkXQY1JMN8rQ0IXUvt",
+        "currency": "twd",
+        "price": 80
       }
     },
     "diet-fasting-kit": {
@@ -2982,6 +3451,13 @@
         "url": "https://solobiztools.booth.pm/items/9410068",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "69c7d4c7-a616-4429-8439-541c9a16e2bf",
+        "url": "https://buy.polar.sh/polar_cl_zhG5Zg3m0BQdOX7zqXNUV8JJwXUAJPnDtREv731fWUf",
+        "currency": "twd",
+        "price": 80
       }
     },
     "sleep-condition-kit": {
@@ -2996,6 +3472,13 @@
         "url": "https://solobiztools.booth.pm/items/9410107",
         "currency": "jpy",
         "price": 300
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "f60f36b0-e9fa-4f0b-80f8-d4df52480f3f",
+        "url": "https://buy.polar.sh/polar_cl_xlzV6Sk4lDygJDdHOC377h8OXv5XEz0S84dCl3ym40B",
+        "currency": "twd",
+        "price": 80
       }
     },
     "stock-chart-starter": {
@@ -3004,6 +3487,20 @@
         "url": "https://payhip.com/b/7qTpK",
         "currency": "usd",
         "price": 4.99
+      },
+      "ja": {
+        "provider": "polar",
+        "product_id": "c32de804-453d-4d22-9e8b-5cfee348dc1f",
+        "url": "https://buy.polar.sh/polar_cl_V1cqesPh04KLcqiUKaEtB73woe9VxLbEjWmF22jx722",
+        "currency": "jpy",
+        "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "25208ad2-53e2-46cd-bbe5-f59246a8e25c",
+        "url": "https://buy.polar.sh/polar_cl_VlkjEUPj5BpE2GbCpv7eHOyA46qiAJhWkLHoj2GfOKn",
+        "currency": "twd",
+        "price": 130
       }
     },
     "us-foreclosure-taxlien": {
@@ -3034,6 +3531,13 @@
         "url": "https://solobiztools.booth.pm/items/9403046",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "a4f26401-da39-466d-b38e-0c4f80f32a02",
+        "url": "https://buy.polar.sh/polar_cl_zreTT5WJEa97xRzCTkYi1fdMCugwISkEdvvNP1GbY9a",
+        "currency": "twd",
+        "price": 130
       }
     },
     "health-hyperlipidemia": {
@@ -3048,6 +3552,13 @@
         "url": "https://solobiztools.booth.pm/items/9403066",
         "currency": "jpy",
         "price": 500
+      },
+      "zh": {
+        "provider": "polar",
+        "product_id": "2928cd07-1758-43d0-a6ab-56f8501e7e27",
+        "url": "https://buy.polar.sh/polar_cl_fk28mcs5vbYz3hX9eLr9E9I0I48WiqUKl40nc16yFIH",
+        "currency": "twd",
+        "price": 130
       }
     },
     "cert-aws-clf-c02": {
@@ -3299,6 +3810,1050 @@
         "url": "https://payhip.com/b/Jx0uV",
         "currency": "usd",
         "price": 4.99
+      }
+    },
+    "ai-praxis-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "3b9f02eb-e593-4dd6-ab16-f16bd5fa90df",
+        "url": "https://buy.polar.sh/polar_cl_uJjLEOw3i9dmUNsii6qgvEyDxj7xZgJ0kvPFD3PkxYK",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "arbeitsrecht-kuendigung-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "f4f11ac2-4776-4903-b414-31c28b376e96",
+        "url": "https://buy.polar.sh/polar_cl_vI8CJy2NtLi6LQDxxzrvC1hFdEsUiUJ73FN8f0eK4F4",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "ausbildung-berufsschule-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "8816627e-4943-4d4c-a4c7-25acc4a5eeb7",
+        "url": "https://buy.polar.sh/polar_cl_NmBzkBk7dfWr7wjRmVa4VkLHgr9qIM3WvbmKF1aRpTw",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "auto-gebrauchtwagen-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "48519b2e-45eb-4c55-b89e-4e6c68132d36",
+        "url": "https://buy.polar.sh/polar_cl_6kW5QARFhuQQi9HPo4GX8JOXLPuw3784I5kD40fa3jq",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "auto-unfall-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "f00b8b37-ba44-461a-8a47-0000eef153ea",
+        "url": "https://buy.polar.sh/polar_cl_kAnd0yEVh0Etv7yvToyfqNAybkujo3enk8h190tVzqB",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "bafoeg-studium-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "81f912cb-ffaa-468a-8da6-6ac1dc3f7c62",
+        "url": "https://buy.polar.sh/polar_cl_HgPrrl0ffh21Rq2703xwoFQlFfUFODQUVmnhi4QwVcU",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "bewerbung-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "1dfaeb9f-60bc-4388-98c0-30932a134001",
+        "url": "https://buy.polar.sh/polar_cl_NkFyOYLTEssvmftPXjNojjrap3DQzBxzMKBV73CdKWo",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "buergergeld-wohngeld-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "8a1ea6eb-fb64-4191-92a2-6375ed49b291",
+        "url": "https://buy.polar.sh/polar_cl_3YQlhc7xPPOlr04Tn0bpUsLlK8oyIflWn574j4UixkT",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "einbuergerung-staatsangehoerigkeit-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "3eac3c1e-b9a2-4564-b465-9e6580d42723",
+        "url": "https://buy.polar.sh/polar_cl_XgFN8FZrKbax3eFYX8IQkGWJVAPlD9oeqawfE3V3dC9",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "elternzeit-kindergeld-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "6c8338c1-f8ac-4e3a-8d78-cb475acdc015",
+        "url": "https://buy.polar.sh/polar_cl_yyNUdlXSQpQ2Fl2EwOw8xyLZSYu81e9bHnExc2SrGi1",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "erbe-schenkung-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "f3718694-59b6-4157-8159-9e83125ca8c6",
+        "url": "https://buy.polar.sh/polar_cl_rSnBLNhsT3MtgH5jdKjyWKjIMlW6cpL1HhbO00neDc6",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "erben-schenken-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "44f00adc-91f0-4a5d-896c-3428159c82a8",
+        "url": "https://buy.polar.sh/polar_cl_RFkQPnClT0XCOhP1fy251z2IEbDZFuj8MnnDh0WE6At",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "fahrrad-ebike-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "3f220092-a1d2-430c-8500-2392a1d89241",
+        "url": "https://buy.polar.sh/polar_cl_e3bOPCzR8h0YW7BeQcoNOBqli3VwBmqYZCVqj0PJEhL",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "flug-pauschalreise-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "520ed262-9b51-44a9-a9f8-5adfa62501f6",
+        "url": "https://buy.polar.sh/polar_cl_qqzK04YbyUv2cjbV1t0XoL2VWz4I0oU4TM4lu0VVCGu",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "fuehrerschein-umtausch-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "4f362215-8750-4beb-8982-6d8296b83dc5",
+        "url": "https://buy.polar.sh/polar_cl_RgbLbqZCEWuQJ4HWJhOO2dJV0NmDh7IiMvs0r4LCSvm",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "grundsteuer-reform-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "6945c55d-40fd-4a4e-abc2-8ab6721a5257",
+        "url": "https://buy.polar.sh/polar_cl_in3XcI9I6KbryUAIDOAXIudsbTWrqoW59mkFi0DOPzQ",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "handwerk-bauvertrag-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "a86714b8-8c92-4a1e-945b-f0a35d9a111b",
+        "url": "https://buy.polar.sh/polar_cl_4XdTu5TRGlJsCIl7kOjKllucs2nbEvrH6GHFQ2QVtBz",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "heizung-waermepumpe-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "11e5f6c6-bd9e-49b1-8363-1f80ebd0663b",
+        "url": "https://buy.polar.sh/polar_cl_oQAiduwN6SEsl6Qqv0pfiDfWbrwT4V1K9t8553WeKvm",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "hund-katze-kosten-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "592e08ab-a6c9-4929-bd84-03603fff9685",
+        "url": "https://buy.polar.sh/polar_cl_HGSjFNXl5VkHFUsgyzg71hMYenjTVLlqEgxtP3sgl3o",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "krankenkasse-wechsel-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "5c0fe818-b700-4706-919a-f048386f1179",
+        "url": "https://buy.polar.sh/polar_cl_Nb3pGKzVBsstnWuHWOUxFCiBjIy2nYGvYTPQo43johR",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "kredit-baufinanzierung-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "3c42f8cf-54ee-4996-857a-5744e1e088bf",
+        "url": "https://buy.polar.sh/polar_cl_sYgAkzSG0pYXUF9EZaqUqF5mMM9gg4XWBZpHa0C30um",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "mieter-kaution-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "c755c612-6cd6-43e3-9f30-960cfb08bba0",
+        "url": "https://buy.polar.sh/polar_cl_0uzuNHzVwuHDt49ZuHAViDUX9SqGQceNKGN8W277mDc",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "pflege-eltern-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "13c51d43-d511-4053-9257-8ef4bb96cf26",
+        "url": "https://buy.polar.sh/polar_cl_37zHbCfpTmNCaruCwG3y3UErinbCZBt9yV8eE2A46SI",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "rente-vorsorge-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "aa1f3171-ab88-4da0-8f8d-2a1b699dce15",
+        "url": "https://buy.polar.sh/polar_cl_fLsWCs9VTomseB3B4MbubRah4Q0jQMPu2NXL831iExj",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "scheidung-unterhalt-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "78025c9e-5099-4ecb-8669-472a4e3017b9",
+        "url": "https://buy.polar.sh/polar_cl_fpLAQiJqvTOnSpwyBKeDtfTRkeT0XdbBPiYuC3AlTXY",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "schulden-privatinsolvenz-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "a9a9a996-e04d-460d-8593-8990e0f96f57",
+        "url": "https://buy.polar.sh/polar_cl_xi1Oce5Vh4RSpHpHUlvMOZtngdiFitA5n0GNY1RCl8i",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "schwerbehinderung-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "32f0c92f-9323-4eb7-926c-af76e5c55617",
+        "url": "https://buy.polar.sh/polar_cl_2Ra4oXbIcNkXB0TybeGn5hlu4vM2IfCzNb98P1KVguT",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "selbststaendig-kleinunternehmer-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "432b7b1c-5d6b-4246-85e8-718b49795dc0",
+        "url": "https://buy.polar.sh/polar_cl_lIHFSt3t60ZGOpRrhUjIdLcDelTYT1vbHBx2e0g9QaS",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "solar-balkonkraftwerk-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "a2856b21-263b-477e-9340-60bf871c332b",
+        "url": "https://buy.polar.sh/polar_cl_ebmW4LzC5zlUrKdkjKJj6JPvfieElmUPIhUDD3Av7KN",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "sterbefall-bestattung-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "52f3d4fe-bb42-4ca5-81fe-060b8f8ce077",
+        "url": "https://buy.polar.sh/polar_cl_yZYcFWN2zafN2zPgFzer2PySfAGdTmB5ZB0aS0CDSnE",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "steuer-check-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "4f843e5c-04ba-44e8-9903-f3d78adcfe5d",
+        "url": "https://buy.polar.sh/polar_cl_1qFiB4x2vXd14NeQ9fES6290QeAoVEIHcYSEi369M3v",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "verbraucherrecht-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "3c975eb2-14a6-448c-b46f-ef02456f2811",
+        "url": "https://buy.polar.sh/polar_cl_yd0aRWPAtKLo21U3rQwueCfQVguDeQ7x8GOqf1DQfUi",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "vereinsrecht-ehrenamt-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "6ca6d7c2-efb6-46a7-9ca4-9362ec10f72b",
+        "url": "https://buy.polar.sh/polar_cl_K1sWMCbLOI6QYp6YNTFggttgBF4XKh3syI2yl2ktE32",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "versicherungen-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "7ae59448-e4bd-4598-aefa-0574f24369fb",
+        "url": "https://buy.polar.sh/polar_cl_60fcu7o1AiTvadL21bWBiOT5sMKpl6P91Ph2Q0KidUE",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "wohneigentum-weg-de": {
+      "de": {
+        "provider": "polar",
+        "product_id": "5b7a50d3-87ce-4441-a3cf-97bf1f749c64",
+        "url": "https://buy.polar.sh/polar_cl_qFhPZZBzy4R6K1GyC5EpQCAfDJWN61FORJi8t2QE8nX",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "aidants-apa-ehpad-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "1fdf8733-a79e-4fd5-bf60-867db42c777c",
+        "url": "https://buy.polar.sh/polar_cl_hUcqINjVPomyLwQHZPH5a4JQ1lS79BJGBWtEf4GAfB1",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "association-1901-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "aa430b35-7af4-45c4-b704-a3a4fa9e70e8",
+        "url": "https://buy.polar.sh/polar_cl_0ZTC9tBRI3VaR7t4ZuCo8nlksKpGcunM4XcOD1kSPds",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "auto-occasion-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "48db9feb-0499-4f54-a256-0ad78077e4a3",
+        "url": "https://buy.polar.sh/polar_cl_qvGxCh2nc6njaEntdihogHtdv7fVCugisrqNk0TpoJa",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "caf-aides-famille-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "8d517a27-44b4-4f03-9ad4-b8b30b373282",
+        "url": "https://buy.polar.sh/polar_cl_8GNmrIHisGpzQVQbv2oTAitOuCdrphdnO8M4g3EnTT0",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "chien-chat-budget-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "9b4db4b1-1b83-4ad6-92ed-3bda90aa41aa",
+        "url": "https://buy.polar.sh/polar_cl_r9Z1g7dwXIrKca5L5Yh1Ce5IQULx8jk5P2bSw0jm51V",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "copropriete-syndic-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "e95a3df2-e623-4c43-8e63-243c5b826d9f",
+        "url": "https://buy.polar.sh/polar_cl_D4TKuyFRZQP2EThn2KXahpNkQP0v9z9APQCuJ16E9rr",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "cpf-formation-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "5f0bf41a-edbe-4951-895c-6209727921b7",
+        "url": "https://buy.polar.sh/polar_cl_GMddCDqjaNGgheAXQ4zMzj2rxGSnpMyJ1U6ak0Em3jr",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "creation-micro-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "3124c34b-4195-4d0f-ab18-7b7b79209f32",
+        "url": "https://buy.polar.sh/polar_cl_6dmBYV1t1V7Ibfe5wQ3hXUFJ5SyovsGcJq1GC4f9BzO",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "credit-immo-ptz-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "2f9c8e94-6891-4d3d-9130-d78e57faf482",
+        "url": "https://buy.polar.sh/polar_cl_3Zff5zzk476W1r8aZPsPFLh2jfvWZ9JkD4pCs3WroDE",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "credit-immobilier-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "6c1d3798-bf3b-400a-b64e-37b22bb743cc",
+        "url": "https://buy.polar.sh/polar_cl_1JrBbm2SfpbQDEOogSvsUsVFlfiZXXcUTXOmU2LQOAs",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "divorce-pension-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "8e18f8c2-f4cf-4721-808e-b794fb3e3c98",
+        "url": "https://buy.polar.sh/polar_cl_8z7jYNQB1K2qqc75FOA1RGx9ylNUmJXoiYv1y3hCB0O",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "droit-locataire-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "7019d686-7a4e-4d64-9a88-19aaae1e2443",
+        "url": "https://buy.polar.sh/polar_cl_suNDmuH9aG8d2YSH4mSsjtcxNALQC0Ae45Diw4dp9ZS",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "droits-consommateur-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "afc71b6e-a1f9-4591-93e0-e8ed7ae72a3c",
+        "url": "https://buy.polar.sh/polar_cl_X9WZtbqzwIBr8FtLiSuNKBXhKCucZqmn912414WQ9U5",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "droits-salarie-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "0ee30bc9-0c84-4e11-8328-f7fa515b8722",
+        "url": "https://buy.polar.sh/polar_cl_9FP9AVynt1tNELnIDHBjhF6Zs69JiU51NjyKg35hlsQ",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "electricite-gaz-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "28598448-cd75-41ad-afa9-38e69e29ec5a",
+        "url": "https://buy.polar.sh/polar_cl_Rbj3WeR1k4UcC3xvOj8taKUV7iaBa79PKcHUJ0v6u0j",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "epargne-livret-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "a06d9ed9-b607-4790-a2d4-bdc2ad4d27a0",
+        "url": "https://buy.polar.sh/polar_cl_jHRHNEHUgZYnoJza4fb3u6P9Wn7cPrBrg7avE45roCd",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "etudes-bourses-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "fcb3175e-3062-43e2-8d67-bbb6a1182496",
+        "url": "https://buy.polar.sh/polar_cl_xAMR7XoHpboH6FMtU9L7L5gME8yXkuRmJP02r1E3Jtx",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "handicap-droits-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "fb2e00e4-dbd2-4cc5-98f6-7077fc804f9d",
+        "url": "https://buy.polar.sh/polar_cl_OXLLvn8Za9oFQLhcEnyd9dmd5t03A9KuzocE00iVojE",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "ia-pratique-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "1123b403-adb8-4098-adf4-93bc43f02a92",
+        "url": "https://buy.polar.sh/polar_cl_ClgtfRXOaY7BYZ3oC74kSIi3KkL6KRJbV3XYC0zddwr",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "impot-revenus-declaration-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "22bc041a-8728-424c-84a7-4434c53d4305",
+        "url": "https://buy.polar.sh/polar_cl_hFYAf5ItH6zMhAh9bYr78EgxYsd0rwznJlugq017pM4",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "impots-auto-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "6c1a5e61-a8c9-4e6e-b82e-c387c227968e",
+        "url": "https://buy.polar.sh/polar_cl_3yJroeuRlcmn54boCyUsx3E55tP552HLxzmS82Uu2rb",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "location-meublee-lmnp-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "075bdc26-b6ef-4510-99d5-330e9509ac06",
+        "url": "https://buy.polar.sh/polar_cl_j0pjFr7RofVPX5ZXEESjWoLLIuIZPGF82N7dZ2epUYo",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "majeur-protege-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "07415121-7586-427d-91c0-9c44d743bd5c",
+        "url": "https://buy.polar.sh/polar_cl_6mwPjOJtaRjTqEKBVfhw69bQ6JJ974aBLqgwH14G6Vo",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "mariage-pacs-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "2c9b03a2-23f0-44e0-a9b9-079fcabfdfcb",
+        "url": "https://buy.polar.sh/polar_cl_xIUhNBQOnZrGMgAT8lvzOyGL9OlmnYrl7W5VW1QpguT",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "panneaux-solaires-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "0da1b339-0525-443b-837f-e146090477a6",
+        "url": "https://buy.polar.sh/polar_cl_f5viVt9vd5ZhXUkduD3CsVpTZtSEizahLUWGI0pq8Xv",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "permis-conduire-points-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "5afb2d9c-f266-4037-96f5-210481cea903",
+        "url": "https://buy.polar.sh/polar_cl_mevKZgSHJ2NKMWrfqjRgWY4Nfcg61F32OcD8n2xTCYW",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "plus-values-immobilieres-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "0d5200d7-efa7-4f4e-83c7-590980a17920",
+        "url": "https://buy.polar.sh/polar_cl_AECQeK9IGEl4vJSGZ7FGKwW0DYrlEX2u5XMIh2yb4In",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "renovation-energetique-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "92252243-4788-4109-8a91-e0061a11b6d2",
+        "url": "https://buy.polar.sh/polar_cl_YCfcX8oa2XshdauHb8F6RFsx9NqNpjgtpHxTV0fWoyQ",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "retraite-trimestres-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "25594bb4-83b5-46d0-acc6-70a639fc2e13",
+        "url": "https://buy.polar.sh/polar_cl_0LC9Mbs85KlTmjg9aGJ8pqAnvqlpLenaVn8Zm0m3ySX",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "rupture-chomage-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "9fd12e0d-4b14-440a-a83f-054518fc1fd3",
+        "url": "https://buy.polar.sh/polar_cl_8YO01752HXHs6Qcc20Al4auOyqbWaSiWAafPJ0KcjZE",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "sante-mutuelle-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "5277a920-9190-4b99-a516-42a7653f053b",
+        "url": "https://buy.polar.sh/polar_cl_UlqJcKCQrIyon7JxY6b6At7BBIxzW9tug6Xjn3vFsr6",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "succession-donation-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "09270c0a-05ac-40ee-a9df-40a36d493f14",
+        "url": "https://buy.polar.sh/polar_cl_8Y8L1dOAzk17Q8on9wDICjGmeL0f5qeWmuIeb0dxvvw",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "taxe-fonciere-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "8c9e346d-1444-4e57-855d-932de5c184be",
+        "url": "https://buy.polar.sh/polar_cl_UXp061Ywi97mH9CeVNlOFR4lcJtZt9yg4HA3T0aUJn5",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "titre-sejour-nationalite-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "bc1b651a-cc1e-4d4e-bb90-6855a442a042",
+        "url": "https://buy.polar.sh/polar_cl_mGYxwiSH7fd2hocMicQoXvnqgwdqhVyKSnhBK2Q8OEV",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "velo-electrique-aides-fr": {
+      "fr": {
+        "provider": "polar",
+        "product_id": "3da44573-4f22-4119-ad13-2bcb0f21b2fa",
+        "url": "https://buy.polar.sh/polar_cl_Iap6MfBPUHGTRC6vS6ooZEfr0NeZoaHHyYyHs31Yj7J",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "ahorro-inversion-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "7e5edc0c-4296-40c0-9b49-6bbc92f5ae59",
+        "url": "https://buy.polar.sh/polar_cl_IocETmN7jq1ESo8MirdMsuQEbjXa2E5413LyG2e3bbT",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "alquiler-turistico-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "63cba59c-f309-4c1b-b3a4-e701f9474651",
+        "url": "https://buy.polar.sh/polar_cl_cLrpJnObjaQLavCx3MZUPnDhMbXQ6nPQj6uhq0GxBXp",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "alquiler-vivienda-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "2ccd421d-06b6-4945-89ab-4cbbb86fbff7",
+        "url": "https://buy.polar.sh/polar_cl_35gRqDD9jmgdbwEHxrCv0WpOStucGtxs4fufU3Yeh82",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "autonomo-renta-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "a5b91a31-b1d5-4739-b7f6-a4416bfb18ae",
+        "url": "https://buy.polar.sh/polar_cl_RSpPbTGzoqpTIAIlJbJu1JMmPndgxNJ78QnGR1pJ4T3",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "ayuda-familia-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "b9dd6576-54f4-455e-8232-cec39df2b814",
+        "url": "https://buy.polar.sh/polar_cl_itWCdVhYWTvhvuAEjqeUAFYvXxWfq7KExSzEJ1d0C8b",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "baja-medica-incapacidad-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "2dae5359-b111-413c-a015-0e63a8c33aa8",
+        "url": "https://buy.polar.sh/polar_cl_8ApQuRsObtkJbJz5Y3gRfEkeE7svyntbFWWhI16uRuS",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "bici-electrica-movilidad-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "4396fb45-524c-469c-a7e7-89880145ec18",
+        "url": "https://buy.polar.sh/polar_cl_vz8F9M6LbVWrQcBfpzZ1IBMRcPGUQXZsi4OMA0vZvwS",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "carnet-puntos-multas-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "fc422eb6-009b-46c7-a1f2-8a462d1f15b6",
+        "url": "https://buy.polar.sh/polar_cl_6xdKJ1V8on0eEjH1zp2emM7XLO96mAcVSfn8s15as7P",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "coche-segunda-mano-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "00535834-4466-468f-a0fb-1ee03ff629e5",
+        "url": "https://buy.polar.sh/polar_cl_eDOcIAvweyWRwlTL089PYhNCEoHrWjsaoYDfd1UrkXc",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "comunidad-propietarios-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "04a4b6da-2ad4-42c6-a7b0-912381071a57",
+        "url": "https://buy.polar.sh/polar_cl_MW3nuP8Rc6n1aS7CQvBMZ2OA4IfKqNCsHmskU0GW4vH",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "crear-sl-autonomo-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "a2b62cd5-1400-49df-a2f2-f48700cff3fd",
+        "url": "https://buy.polar.sh/polar_cl_4EPcrD65UV0kxtjiRN6cpsstD41Mf3mgdyBuV3I8e3P",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "criptomonedas-hacienda-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "5132971b-9cab-4f17-9c3e-63bd7c0325dc",
+        "url": "https://buy.polar.sh/polar_cl_iyQSpbbl1heYyjtgMijZ0GXqXpBZAMZ0oCuqd0XiF6B",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "dependencia-mayores-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "db59e763-fa83-48be-a7eb-3a87677c0bd2",
+        "url": "https://buy.polar.sh/polar_cl_ew2jNcNk8qBsz6kQSTQ29lWx42bBZfjbv9JzE2yuSQt",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "derechos-consumidor-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "478ac3b1-a681-485f-b4d7-8e4a7528833a",
+        "url": "https://buy.polar.sh/polar_cl_ib3xDyrjXZhvItEAycbmaQXRcwbbr6xBTNoBU4D0LpN",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "derechos-trabajador-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "d1e350de-a9d8-4c95-9257-896ccf67d3e8",
+        "url": "https://buy.polar.sh/polar_cl_RlNDYBcnHqG1qFTsFZRwk0y2TozGqwIfsnkIa2g6QPI",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "despido-paro-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "c69dff2f-dd9d-4253-a35f-8b50d14a38e8",
+        "url": "https://buy.polar.sh/polar_cl_VZgFI4Fmy2AM6DjKWedCdoUhe565EQHRUMwfY3EGF73",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "discapacidad-derechos-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "d38f4314-c8ce-4191-a727-beb714a1c490",
+        "url": "https://buy.polar.sh/polar_cl_u0adLi9rtADrYaBuHX2alHSEwBN0hQSYfbZig10yJ3Y",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "divorcio-pension-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "c6d06822-64aa-4210-9c0d-b29f82aa299e",
+        "url": "https://buy.polar.sh/polar_cl_DExFL6pAYliEDMn2mKx4vW7oYsvLlvDGTfNbG04wfeg",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "empleada-hogar-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "b61ed991-507b-47ab-b766-c8731ae230d8",
+        "url": "https://buy.polar.sh/polar_cl_5lzi8SXnXS0FYxKaulMpSFawinHzjN2bBFBbO4U58XH",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "extranjeria-nacionalidad-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "287e694e-e3eb-4ccd-aca9-7851be10d691",
+        "url": "https://buy.polar.sh/polar_cl_jfGjIeCFBXs2wyheHeVvIWXH7AVvv3o8v6d2t1sYLlM",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "herencia-donacion-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "40c4a4ba-43b2-4c11-a936-c9b4e776b9a4",
+        "url": "https://buy.polar.sh/polar_cl_mt0KxxBoERae9xjarZKWQ2mHgUy7h5KxwRyI708oyzv",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "herencias-donaciones-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "789c21fb-f0ee-4832-bf1c-ac70ff959968",
+        "url": "https://buy.polar.sh/polar_cl_BqZpePLO4tIcpqnOdFoMEDNIUDMC5HANacZCk1xPjv6",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "hipoteca-compra-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "2ff39293-7dbe-4f26-ad9d-2843488ef8d4",
+        "url": "https://buy.polar.sh/polar_cl_RguPntSC9vqY87DQlQ21cUHpGlgFIfFVAxmWK4da3FF",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "hipoteca-vivienda-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "27321290-5ed6-4fb8-a5b2-6f51ca98cabe",
+        "url": "https://buy.polar.sh/polar_cl_lWRuEJcO7MpQqeIJmL5ZrTAxhURote41JntTa3KNcq1",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "ia-practica-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "84d3b822-866d-47f6-81e8-cd128fcb2e16",
+        "url": "https://buy.polar.sh/polar_cl_6czdmp0mrItBNMnENQs1HPMC7DAszcdqP13z816vMjS",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "jubilacion-pension-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "79039cd2-2243-4ab3-a055-49763aadd14b",
+        "url": "https://buy.polar.sh/polar_cl_R6da3eWbVS24VDX8vzeF4gdwAGG6dnoE15Emi0S9N5z",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "matrimonio-pareja-hecho-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "6aaf015e-1f4f-468f-8a3f-45e4fe7f2192",
+        "url": "https://buy.polar.sh/polar_cl_vQOU5DNJ4YS0XKYgYV7dypgw7XlP14LmBDEoE41GCvl",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "perro-gato-ley-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "1eda83a0-e8f1-41b2-b2f1-5995ad599a6f",
+        "url": "https://buy.polar.sh/polar_cl_oe1pFtSLaSdCGfUTx1X7VKztDqe64KRJqOXBH080xBn",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "placas-solares-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "86ccc1f1-2d3f-4614-b24a-1a4580fd9c5a",
+        "url": "https://buy.polar.sh/polar_cl_vY4HA1UGczZwJVeehYBlUvvxToufOkVIA0o631ojkjL",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "reclamaciones-vuelos-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "fca7837a-a10c-42f3-a07f-2ce99bd3e0f0",
+        "url": "https://buy.polar.sh/polar_cl_s7A8uvPVqhz6l4Wyu0HrEG8TMJjfDz0ZlSDE74T4cm2",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "rehabilitacion-energetica-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "8e81691f-4dfb-416b-a031-57c865ed3078",
+        "url": "https://buy.polar.sh/polar_cl_1o9YoENgqOxY0Cewqb63JnP2NaE9gI1Z2vfFB39xIwk",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "renta-irpf-declaracion-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "39569f24-cc91-4070-a62f-cbf2cf5b719b",
+        "url": "https://buy.polar.sh/polar_cl_HKh9eSrNLCjrIZxu7R8WhwLcaqng18elwfWo03QSijq",
+        "currency": "eur",
+        "price": 4.99
+      }
+    },
+    "segunda-oportunidad-deudas-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "b9316678-f466-4d13-b945-8d428e4c0dce",
+        "url": "https://buy.polar.sh/polar_cl_NkNlirO1QVv5ajajnoj5949QyNZVTbMnU2zcF2p8jWX",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "seguro-hogar-coche-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "03f6b39a-06d1-43b7-a772-f3b2799056c6",
+        "url": "https://buy.polar.sh/polar_cl_LPi06DHJr6rQZ2m32LGmO4eHww3ssdrLQadID10vKAg",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "selectividad-ebau-es": {
+      "es": {
+        "provider": "polar",
+        "product_id": "7b922228-82ba-449a-bbde-2f77adcd69fb",
+        "url": "https://buy.polar.sh/polar_cl_zhcxjZfum6kPWP4BQZaTXSXfYMepJVMNjOOKd22rio7",
+        "currency": "eur",
+        "price": 2.99
+      }
+    },
+    "go-en": {
+      "en": {
+        "provider": "polar",
+        "product_id": "253a4805-b401-40c7-9a3f-34d68da9b620",
+        "url": "https://buy.polar.sh/polar_cl_G1RRzx0ZUsUUadJNaZ3RXWBaZ746ElxuHUQ431i0lrz",
+        "currency": "usd",
+        "price": 4.99
+      }
+    },
+    "medical-bill-audit": {
+      "en": {
+        "provider": "polar",
+        "product_id": "37972445-b6a4-4417-9cf4-e2c3d96c91bf",
+        "url": "https://buy.polar.sh/polar_cl_mygnSTYrAoHTB9ofEAGAHicw806qSouN5v1ui0M5yih",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "poker-holdem-en": {
+      "en": {
+        "provider": "polar",
+        "product_id": "bd3f5983-3049-42fe-bec0-1afa60e964e1",
+        "url": "https://buy.polar.sh/polar_cl_aKBLcEA6sfVdn3177fakNKVVlfVoLANWKtEym0WPTDX",
+        "currency": "usd",
+        "price": 4.99
+      }
+    },
+    "unpaid-invoice-72h": {
+      "en": {
+        "provider": "polar",
+        "product_id": "11cd91dd-4420-4764-9285-5b3d332f604a",
+        "url": "https://buy.polar.sh/polar_cl_qSXsT6rjCNL2ZIx5w8l66LHWRbAsqHZCIeZhC1oRPNH",
+        "currency": "usd",
+        "price": 2.99
+      }
+    },
+    "go-igo-jp": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "7aa6d611-ddc9-4a30-9f6e-11af02e72a5a",
+        "url": "https://buy.polar.sh/polar_cl_baBI96xHHzj9bxoov6PdMvlpON7QfsnNImbsI0SYF0D",
+        "currency": "jpy",
+        "price": 500
+      }
+    },
+    "jp-isekai-apothecary-frontier": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "ae9f5404-001f-4c95-a2b1-123d69c02ea2",
+        "url": "https://buy.polar.sh/polar_cl_xy1n3ksPukk32nT7hkHyZYiiOXjqK3orvTDHx3Q3JqL",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-unfair-dismissal-reverse": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "c0be3374-09c9-4e7c-9f2d-474838218c07",
+        "url": "https://buy.polar.sh/polar_cl_v2NEquU7XUngVJdi36o3BeEcdOc1R6fAuhqBq20nzsj",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "jp-unpaid-72h": {
+      "ja": {
+        "provider": "polar",
+        "product_id": "461fda8e-8777-4efb-b983-5ed55d8fa5c8",
+        "url": "https://buy.polar.sh/polar_cl_Oc2jSJMPi7vtnw0lZZEO5aKcTAZtO0T8mEUmO38JmfY",
+        "currency": "jpy",
+        "price": 300
+      }
+    },
+    "go-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "2d786b74-5a5c-4954-8d6c-b569fbc3aa13",
+        "url": "https://buy.polar.sh/polar_cl_LcTnAblPFS0SfLySLoWj93nlwLP0Sao4b5WIb1eGVAs",
+        "currency": "twd",
+        "price": 130
+      }
+    },
+    "tw-golden-eye-auction-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "92ccfb7c-cae7-4f5e-8814-e44be5a413d8",
+        "url": "https://buy.polar.sh/polar_cl_2OaT7WwMdBomTRvFGiyQhdXbOZ7lPSKbIV0hQ1jWDi9",
+        "currency": "twd",
+        "price": 80
+      }
+    },
+    "tw-miracle-healer-zh": {
+      "zh": {
+        "provider": "polar",
+        "product_id": "e71164a4-42bb-42d3-8dbf-7545c9793e67",
+        "url": "https://buy.polar.sh/polar_cl_EPb8R1fuB3GVj2ZaQI44bMK04BVF1ZBfOVJGh4aYRU5",
+        "currency": "twd",
+        "price": 80
       }
     }
   }

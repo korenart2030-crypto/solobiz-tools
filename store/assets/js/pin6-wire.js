@@ -327,6 +327,23 @@
       finishLogin(data,opts);
     }).catch(function(){if(current())showPinPad(opts);}).finally(function(){clearTimeout(end);});
   }
+  (function(){var st=document.createElement('style');st.textContent="      .kpin6-remember{min-height:44px;padding:4px 2px;box-sizing:border-box}\n      .kpin6-remember input{appearance:auto;-webkit-appearance:checkbox;width:20px!important;height:20px!important}\n      .kpin6-pad-open .kpin6-pad,.kpin6-pad-open .kpin6-msg{user-select:none}";document.head.appendChild(st);})();
+  var REMEMBER_TXT = {
+    ko: { label: '내 기기로 기억하기', note: '공용 PC에서는 체크를 풀어 주세요.', forget: '이 기기 기억 해제', forgotten: '이 기기 기억을 해제했어요.' },
+    en: { label: 'Remember this device', note: 'On a shared computer, uncheck this.', forget: 'Forget this device', forgotten: 'This device is no longer remembered.' },
+    ja: { label: 'この端末を記憶する', note: '共用のPCではチェックを外してください。', forget: 'この端末の記憶を解除', forgotten: 'この端末の記憶を解除しました。' },
+    zh: { label: '記住這台裝置', note: '公用電腦請取消勾選。', forget: '解除記住這台裝置', forgotten: '已解除記住這台裝置。' },
+    de: { label: 'Dieses Gerät merken', note: 'Auf gemeinsam genutzten Computern bitte abwählen.', forget: 'Dieses Gerät nicht mehr merken', forgotten: 'Dieses Gerät wird nicht mehr gemerkt.' },
+    fr: { label: 'Mémoriser cet appareil', note: 'Sur un ordinateur partagé, décochez cette case.', forget: 'Oublier cet appareil', forgotten: 'Cet appareil n’est plus mémorisé.' },
+    es: { label: 'Recordar este dispositivo', note: 'En un ordenador compartido, desmarca esta casilla.', forget: 'Olvidar este dispositivo', forgotten: 'Este dispositivo ya no se recuerda.' }
+  };
+  function forgetThisDevice() {
+    var dt = getDeviceToken(), em = lsGet(LS_DEVICE + "_email"), lg = pageLang();
+    var p = dt ? api("trusted_revoke", { device_token: dt, email: em, lang: lg }).catch(function () { return null; }) : Promise.resolve(null);
+    lsDel(LS_DEVICE); lsDel(LS_DEVICE + "_email"); lsDel(LS_DEVICE_ID);
+    try { toast((REMEMBER_TXT[lg] || REMEMBER_TXT.ko).forgotten); } catch (e) {}
+    return p;
+  }
   function showPinPad(opts) {
     opts = opts || {};
     var mode = opts.mode || "login";
@@ -341,6 +358,8 @@
       '<p class="kpin6-sub" id="kpin6-sub">' + esc(sub) + "</p>" +
       (mode === "login" ? '<label class="kpin6-lbl" for="kpin6-email">' + esc(T("email_label", lg)) + '</label>' +
         '<input readonly id="kpin6-email" class="kpin6-email" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(T("email_ph", lg)) + '" value="' + esc(emailVal) + '">' : "") +
+      (mode === "login" ? '<label class="kpin6-remember" style="display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:13.5px;font-weight:700;color:#10368B;cursor:pointer"><input type="checkbox" id="kpin6-remember" data-k="remember" checked style="width:20px;height:20px;margin:0;accent-color:#1D4ED8"><span>' + esc(REMEMBER_TXT[lg].label) + '</span></label>' +
+        '<p class="kpin6-remember-note" style="margin:2px 2px 8px;font-size:12px;line-height:1.45;color:#64748B">' + esc(REMEMBER_TXT[lg].note) + '</p>' : "") +
       '<div class="kpin6-dots" id="kpin6-dots" aria-live="polite">' + dotsHtml(0, "", lg) + "</div>" +
       '<div class="kpin6-tools">' +
         '<button type="button" class="kpin6-eye" data-k="eye" aria-pressed="false">' + esc(T("reveal", lg)) + "</button>" +
@@ -352,6 +371,7 @@
         '<button type="button" class="kpin6-key" data-k="d" data-v="0">0</button>' +
         '<button type="button" class="kpin6-key kpin6-key--fn" data-k="clr">' + esc(T("clear", lg)) + "</button>" +
       "</div>" +
+      (mode === "login" && getDeviceToken() ? '<button type="button" class="kpin6-link" data-k="forgetdevice" style="min-height:44px">' + esc((REMEMBER_TXT[lg] || REMEMBER_TXT.ko).forget) + '</button>' : "") +
       (mode === "login" ? '<button type="button" class="kpin6-link" data-k="forgot">' + esc(T("forgot", lg)) + "</button>" : "") +
       '<p class="kpin6-note">' + esc(T("note_secure", lg)) + "</p>";
 
@@ -424,11 +444,13 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setMsg(T("need_email", lg)); buf = ""; paint(false); return; }
         setBusy(true); setMsg(T("working", lg), "info");
         var pending=loginAttempt;
-        api("pin_login", { email: em, pin: pin, lang: lg }).then(function (data) {
+        var __remEl = ov.querySelector('#kpin6-remember');
+    var __remember = __remEl ? !!__remEl.checked : true;   /* 기본 ON */
+    api("pin_login", { email: em, pin: pin, lang: lg, remember_device: __remember }).then(function (data) {
           if(OV!==ov || pending!==loginAttempt)return;
           setBusy(false);
-          saveDevice(data.device_token, data.device_id);
-          if(data.device_token)lsSet(LS_DEVICE+"_email",em.toLowerCase());
+      if (__remember) { saveDevice(data.device_token, data.device_id); if(data.device_token)lsSet(LS_DEVICE+"_email",em.toLowerCase()); }
+      else { lsDel(LS_DEVICE); lsDel(LS_DEVICE+"_email"); lsDel(LS_DEVICE_ID); }
           try { memberApi().setSession(data.token, data.member); } catch (e) {}
           toast(data.message || T("ok_set", lg));
           closeOv();
@@ -499,6 +521,7 @@
         paint(false);
         return;
       }
+      if(k==="forgetdevice"){forgetThisDevice();closeOv();return;}
       if (k === "forgot") {
         var em2 = String((($("#kpin6-email") || {}).value) || "").trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em2)) { setMsg(T("need_email", lg)); return; }
@@ -597,6 +620,7 @@
   else setTimeout(__bt, 300);
 
   w.KorenartPin6 = {
+    forgetThisDevice: forgetThisDevice,
     version: "2026-12-24-pin6-wire-v1",
     api: api,
     t: T,
