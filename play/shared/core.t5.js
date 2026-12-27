@@ -1677,6 +1677,7 @@
     KP.cur = null;
     detail = null;
     document.body.classList.remove('playing');
+    if(wasDetail && history.state && history.state.kpgd) history.back();
     document.body.classList.remove('detail-open');
     var de = document.getElementById('gamedetail'); if (de) de.hidden = true;
     gvEl().hidden = true;
@@ -1693,6 +1694,13 @@
     try { if (KP.__kpSwFlushReload) KP.__kpSwFlushReload(wasDetail ? 'detail-close' : 'hub'); } catch (e) {}
   };
   /* 2026-12-24 Wave 9 #70777 — 게임 상세(급수·모드 선택) 화면 닫기 → 허브 복귀 전용. 상세를 완전히 벗어날 때만 보류된 SW 업데이트를 반영한다 */
+  function pushDetail() {
+    try { if (!(history.state && history.state.kpgd)) history.pushState({kpgd:1}, '', location.href); } catch(e) {}
+  }
+  window.addEventListener('popstate', function () {
+    if (document.body.classList.contains('detail-open') && !document.body.classList.contains('playing')) KP.showHub();
+    else if (rulesHost) closeRulesSheet();
+  });
   KP.closeDetail = function () { KP.showHub(); };
   function enterGameView() {
     document.body.classList.add('playing');
@@ -1920,6 +1928,7 @@
     if (st < 0 || st >= total) st = 0;
     if (KP.gate && KP.gate.isStageLocked(id, st)) st = 0;
     detail = { id: id, stage: st };
+    pushDetail();
     document.body.classList.add('detail-open');
     hubEl().hidden = true;
     renderDetail();
@@ -2888,7 +2897,8 @@
 
   /* --- 게임 쉽게 배우기 (공략법): 실물 공략서 있으면 직통, 없으면 빠른 규칙 요약 시트 --- */
   var rulesHost = null;
-  function closeRulesSheet() {
+  function closeRulesSheet(next) {
+    if(rulesHost && history.state && history.state.kprules) { if(next===true) history.replaceState({kpgd:1},'',location.href); else history.back(); }
     try { if (rulesHost && rulesHost.parentNode) rulesHost.parentNode.removeChild(rulesHost); } catch (e) {}
     rulesHost = null;
     try { document.body.classList.remove('rules-open'); } catch (e) {}
@@ -2930,12 +2940,13 @@
       box.appendChild(KP.h('p', { class: 'rulesheet__note', text: L.sheetNote }));
       box.appendChild(KP.h('div', { class: 'rulesheet__foot' }, [
         KP.h('button', { class: 'btn btn--primary rulesheet__play', type: 'button', 'data-rules-play': id,
-          onclick: function () { closeRulesSheet(); KP.openDetail(id); } }, L.sheetPlay),
+          onclick: function () { closeRulesSheet(true); KP.openDetail(id); } }, L.sheetPlay),
         KP.h('button', { class: 'btn btn--ghost rulesheet__close', type: 'button', 'data-rules-close': '1', onclick: closeRulesSheet }, L.sheetClose)
       ]));
       overlay.appendChild(box);
       document.body.appendChild(overlay);
       document.body.classList.add('rules-open');
+      try { if (!history.state || !history.state.kprules) history.pushState({kprules:1}, '', location.href); } catch(e) {}
       rulesHost = overlay;
     } catch (e) {}
   }
