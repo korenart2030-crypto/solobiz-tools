@@ -914,12 +914,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 3,
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -1155,12 +1149,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -1393,12 +1381,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -1634,12 +1616,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -1860,11 +1836,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -2100,12 +2071,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -2338,12 +2303,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -2579,12 +2538,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -2818,12 +2771,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -3055,12 +3002,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -3275,11 +3216,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -3513,12 +3449,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -3751,12 +3681,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -3988,12 +3912,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -4230,11 +4148,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -4468,12 +4381,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -4710,12 +4617,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -4946,12 +4847,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -5184,12 +5079,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -5405,11 +5294,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -5641,12 +5525,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "rawKw": {
@@ -5881,12 +5759,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -6116,12 +5988,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
    },
    "launch_all": true,
    "rawKw": {
@@ -6354,12 +6220,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -6588,12 +6448,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
    },
    "launch_all": true,
    "rawKw": {
@@ -6825,12 +6679,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "$9.99",
-    "jp": "¥980"
    },
    "launch_all": true,
    "rawKw": {
@@ -7064,12 +6912,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -7302,12 +7144,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥800"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -7536,12 +7372,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥980"
    },
    "launch_all": true,
    "rawKw": {
@@ -7776,12 +7606,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥800"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -8010,12 +7834,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$6.99",
-    "cn": "$6.99",
-    "jp": "¥980"
    },
    "launch_all": true,
    "rawKw": {
@@ -8249,12 +8067,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥1,000",
-    "jp": "¥1,000"
    },
    "launch_all": true,
    "rawKw": {
@@ -8494,12 +8306,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
    },
    "launch_all": true,
    "rawKw": {
@@ -8741,12 +8547,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -8987,12 +8787,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -9232,12 +9026,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -9473,12 +9261,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
    },
    "launch_all": true,
    "rawKw": {
@@ -9716,12 +9498,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -9953,12 +9729,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
    },
    "launch_all": true,
    "rawKw": {
@@ -10198,12 +9968,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "cn": "¥900",
-    "jp": "¥900"
    },
    "launch_all": true,
    "rawKw": {
@@ -10450,12 +10214,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 2,
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "sample": {
     "kr": "samples/fairy-three-little-pigs-kr.mp3",
     "en": "samples/fairy-three-little-pigs-en.mp3",
@@ -10700,12 +10458,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 6,
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "sample": {
     "kr": "samples/fairy-red-riding-hood-kr.mp3",
     "en": "samples/fairy-red-riding-hood-en.mp3",
@@ -10950,12 +10702,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 7,
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "sample": {
     "kr": "samples/fairy-hansel-gretel-kr.mp3",
     "en": "samples/fairy-hansel-gretel-en.mp3",
@@ -11198,12 +10944,6 @@ window.STORE = {
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [],
@@ -11440,12 +11180,6 @@ window.STORE = {
     "en": "ZIPs + printable picture-book PDF",
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
-   },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -11684,12 +11418,6 @@ window.STORE = {
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [],
@@ -11926,12 +11654,6 @@ window.STORE = {
     "en": "ZIPs + printable picture-book PDF",
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
-   },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -12170,12 +11892,6 @@ window.STORE = {
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [],
@@ -12412,12 +12128,6 @@ window.STORE = {
     "en": "ZIPs + printable picture-book PDF",
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
-   },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -12656,12 +12366,6 @@ window.STORE = {
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [],
@@ -12898,12 +12602,6 @@ window.STORE = {
     "jp": "ZIP ＋ 印刷用絵本PDF",
     "cn": "四種語言 ZIP ＋ 可列印繪本 PDF"
    },
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [],
@@ -13136,12 +12834,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 1,
-   "list_price": {
-    "kr": "₩5,500~",
-    "en": "$7.99",
-    "jp": "¥990",
-    "cn": "$7.99"
-   },
    "sample": {
     "kr": "samples/lang-daily-conversations-kr.mp3",
     "en": "samples/lang-daily-conversations-en.mp3",
@@ -13392,12 +13084,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 5,
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "US$9.99",
-    "jp": "¥1,000",
-    "cn": "US$9.99"
-   },
    "rawKw": {
     "kr": [
      "AI 업무 자동화",
@@ -13622,12 +13308,6 @@ window.STORE = {
     "en": "Web reader, 60 screens (approx. 218 pages)",
     "jp": "ウェブリーダー60画面（約218ページ）",
     "cn": "網頁閱讀器 60 畫面（約 218 頁）"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "US$9.99",
-    "jp": "¥1,000",
-    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -13856,12 +13536,6 @@ window.STORE = {
     "jp": "ウェブリーダー60画面（約242ページ）",
     "cn": "網頁閱讀器 60 畫面（約 242 頁）"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "US$9.99",
-    "jp": "¥1,000",
-    "cn": "US$9.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -14089,12 +13763,6 @@ window.STORE = {
     "jp": "ウェブリーダー60画面（約234ページ）",
     "cn": "網頁閱讀器 60 畫面（約 234 頁）"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "US$9.99",
-    "jp": "¥1,000",
-    "cn": "US$9.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -14320,12 +13988,6 @@ window.STORE = {
     "en": "PDF 40 pages + EPUB",
     "jp": "PDF 40ページ ＋ EPUB",
     "cn": "PDF 40 頁 ＋ EPUB"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "US$9.99",
-    "jp": "¥1,000",
-    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -14556,12 +14218,6 @@ window.STORE = {
     "en": "Web reader, 60 screens (approx. 226 pages)",
     "jp": "ウェブリーダー60画面（約226ページ）",
     "cn": "網頁閱讀器 60 畫面（約 226 頁）"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "US$9.99",
-    "jp": "¥1,000",
-    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -14807,12 +14463,6 @@ window.STORE = {
     "en": "Web reader, 60 screens (approx. 250 pages)",
     "jp": "ウェブリーダー60画面（約250ページ）",
     "cn": "網頁閱讀器 60 畫面（約 250 頁）"
-   },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "US$6.99",
-    "jp": "¥1,000",
-    "cn": "US$6.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -15069,12 +14719,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -15309,12 +14953,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
    },
    "launch_all": true,
    "catKw": {
@@ -15559,12 +15197,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩5,900",
-    "en": "$5.99",
-    "jp": "¥600",
-    "cn": "¥600"
    },
    "launch_all": true,
    "catKw": {
@@ -15822,12 +15454,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -16063,12 +15689,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩6,900",
-    "en": "$6.99",
-    "jp": "¥700",
-    "cn": "¥700"
    },
    "launch_all": true,
    "catKw": {
@@ -16307,12 +15927,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩5,900",
-    "en": "$5.99",
-    "jp": "¥600",
-    "cn": "¥600"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -16549,12 +16163,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩5,900",
-    "en": "$5.99",
-    "jp": "¥600",
-    "cn": "¥600"
    },
    "launch_all": true,
    "catKw": {
@@ -16793,12 +16401,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -17033,12 +16635,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
    },
    "launch_all": true,
    "catKw": {
@@ -17277,12 +16873,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
    },
    "launch_all": true,
    "catKw": {
@@ -17523,12 +17113,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
    },
    "launch_all": true,
    "catKw": {
@@ -17781,12 +17365,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -18022,12 +17600,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 8,
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "¥1,000"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -18272,12 +17844,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -18518,12 +18084,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -18760,12 +18320,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 9,
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -19012,12 +18566,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -19258,12 +18806,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
    },
    "launch_all": true,
    "catKw": {
@@ -19506,12 +19048,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -19753,12 +19289,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩7,900",
-    "en": "$7.99",
-    "jp": "¥800",
-    "cn": "¥800"
    },
    "launch_all": true,
    "catKw": {
@@ -20018,12 +19548,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -20266,12 +19790,6 @@ window.STORE = {
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
    },
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "launch_all": true,
    "catKw": {
     "kr": [],
@@ -20508,12 +20026,6 @@ window.STORE = {
    },
    "launch": true,
    "rank": 4,
-   "list_price": {
-    "kr": "₩9,900",
-    "en": "$9.99",
-    "jp": "¥1,000",
-    "cn": "NT$290"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -20755,12 +20267,6 @@ window.STORE = {
     "en": "Launch price, limited period — final amount shown at checkout",
     "jp": "発売記念価格・期間限定 — 最終金額は決済ページでご確認ください",
     "cn": "發售特價·限時 — 最終金額以結帳頁面為準"
-   },
-   "list_price": {
-    "kr": "₩8,900",
-    "en": "$8.99",
-    "jp": "¥900",
-    "cn": "¥900"
    },
    "launch_all": true,
    "catKw": {
@@ -21668,12 +21174,6 @@ window.STORE = {
     "jp": "₩4,900",
     "cn": "₩4,900"
    },
-   "list_price": {
-    "kr": "₩18,000",
-    "en": "₩18,000",
-    "jp": "₩18,000",
-    "cn": "₩18,000"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -21835,12 +21335,6 @@ window.STORE = {
     "en": "¥500",
     "jp": "¥500",
     "cn": "¥500"
-   },
-   "list_price": {
-    "kr": "¥1,500",
-    "en": "¥1,500",
-    "jp": "¥1,500",
-    "cn": "¥1,500"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -22004,12 +21498,6 @@ window.STORE = {
     "jp": "$4.99",
     "cn": "$4.99"
    },
-   "list_price": {
-    "kr": "$14.99",
-    "en": "$14.99",
-    "jp": "$14.99",
-    "cn": "$14.99"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -22171,12 +21659,6 @@ window.STORE = {
     "en": "$4.99",
     "jp": "$4.99",
     "cn": "$4.99"
-   },
-   "list_price": {
-    "kr": "$14.99",
-    "en": "$14.99",
-    "jp": "$14.99",
-    "cn": "$14.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -22340,12 +21822,6 @@ window.STORE = {
     "jp": "₩4,900",
     "cn": "₩4,900"
    },
-   "list_price": {
-    "kr": "₩18,000",
-    "en": "₩18,000",
-    "jp": "₩18,000",
-    "cn": "₩18,000"
-   },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
     "en": "Launch price, limited period — final amount shown at checkout",
@@ -22507,12 +21983,6 @@ window.STORE = {
     "en": "$4.99",
     "jp": "$4.99",
     "cn": "$4.99"
-   },
-   "list_price": {
-    "kr": "$14.99",
-    "en": "$14.99",
-    "jp": "$14.99",
-    "cn": "$14.99"
    },
    "price_note": {
     "kr": "런칭 특가 · 기간 한정 — 결제 페이지에서 최종 금액을 확인하세요",
@@ -22688,12 +22158,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 336 pages)",
     "jp": "ウェブリーダー100画面（約336ページ）",
     "cn": "網頁閱讀器 100 畫面（約 336 頁）"
-   },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
    },
    "launch_all": true,
    "rawKw": {
@@ -22900,12 +22364,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約434ページ）",
     "cn": "網頁閱讀器 100 畫面（約 434 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -23107,12 +22565,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約464ページ）",
     "cn": "網頁閱讀器 100 畫面（約 464 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -23312,12 +22764,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 880 pages)",
     "jp": "ウェブリーダー100画面（約880ページ）",
     "cn": "網頁閱讀器 100 畫面（約 880 頁）"
-   },
-   "list_price": {
-    "kr": "US$9.99",
-    "en": "US$9.99",
-    "jp": "US$9.99",
-    "cn": "US$9.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -23525,12 +22971,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約908ページ）",
     "cn": "網頁閱讀器 100 畫面（約 908 頁）"
    },
-   "list_price": {
-    "kr": "US$19.00",
-    "en": "US$19.00",
-    "jp": "US$19.00",
-    "cn": "US$19.00"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -23737,12 +23177,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約538ページ）",
     "cn": "網頁閱讀器 100 畫面（約 538 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -23944,12 +23378,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 170 pages)",
     "jp": "ウェブリーダー100画面（約170ページ）",
     "cn": "網頁閱讀器 100 畫面（約 170 頁）"
-   },
-   "list_price": {
-    "kr": "¥2,400",
-    "en": "¥2,400",
-    "jp": "¥2,400",
-    "cn": "¥2,400"
    },
    "launch_all": true,
    "rawKw": {
@@ -24153,12 +23581,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 162 pages)",
     "jp": "ウェブリーダー100画面（約162ページ）",
     "cn": "網頁閱讀器 100 畫面（約 162 頁）"
-   },
-   "list_price": {
-    "kr": "¥2,400",
-    "en": "¥2,400",
-    "jp": "¥2,400",
-    "cn": "¥2,400"
    },
    "launch_all": true,
    "rawKw": {
@@ -24366,12 +23788,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 400 pages)",
     "jp": "ウェブリーダー100画面（約400ページ）",
     "cn": "網頁閱讀器 100 畫面（約 400 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -24581,12 +23997,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約390ページ）",
     "cn": "網頁閱讀器 100 畫面（約 390 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -24787,12 +24197,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 352 pages)",
     "jp": "ウェブリーダー100画面（約352ページ）",
     "cn": "網頁閱讀器 100 畫面（約 352 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -25002,12 +24406,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約404ページ）",
     "cn": "網頁閱讀器 100 畫面（約 404 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -25208,12 +24606,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 454 pages)",
     "jp": "ウェブリーダー100画面（約454ページ）",
     "cn": "網頁閱讀器 100 畫面（約 454 頁）"
-   },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
    },
    "launch_all": true,
    "rawKw": {
@@ -25416,12 +24808,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 178 pages)",
     "jp": "ウェブリーダー100画面（約178ページ）",
     "cn": "網頁閱讀器 100 畫面（約 178 頁）"
-   },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
    },
    "launch_all": true,
    "rawKw": {
@@ -25630,12 +25016,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約546ページ）",
     "cn": "網頁閱讀器 100 畫面（約 546 頁）"
    },
-   "list_price": {
-    "kr": "₩18,000",
-    "en": "₩18,000",
-    "jp": "₩18,000",
-    "cn": "₩18,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -25839,12 +25219,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約192ページ）",
     "cn": "網頁閱讀器 100 畫面（約 192 頁）"
    },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -26046,12 +25420,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 344 pages)",
     "jp": "ウェブリーダー100画面（約344ページ）",
     "cn": "網頁閱讀器 100 畫面（約 344 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -26260,12 +25628,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約376ページ）",
     "cn": "網頁閱讀器 100 畫面（約 376 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -26468,12 +25830,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 378 pages)",
     "jp": "ウェブリーダー100画面（約378ページ）",
     "cn": "網頁閱讀器 100 畫面（約 378 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -26688,12 +26044,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約166ページ）",
     "cn": "網頁閱讀器 100 畫面（約 166 頁）"
    },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -26899,12 +26249,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約536ページ）",
     "cn": "網頁閱讀器 100 畫面（約 536 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -27106,12 +26450,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 488 pages)",
     "jp": "ウェブリーダー100画面（約488ページ）",
     "cn": "網頁閱讀器 100 畫面（約 488 頁）"
-   },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
    },
    "launch_all": true,
    "rawKw": {
@@ -27315,12 +26653,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 396 pages)",
     "jp": "ウェブリーダー100画面（約396ページ）",
     "cn": "網頁閱讀器 100 畫面（約 396 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -27532,12 +26864,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約384ページ）",
     "cn": "網頁閱讀器 100 畫面（約 384 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -27744,12 +27070,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約192ページ）",
     "cn": "網頁閱讀器 100 畫面（約 192 頁）"
    },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -27954,12 +27274,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約416ページ）",
     "cn": "網頁閱讀器 100 畫面（約 416 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -28162,12 +27476,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 410 pages)",
     "jp": "ウェブリーダー100画面（約410ページ）",
     "cn": "網頁閱讀器 100 畫面（約 410 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -28373,12 +27681,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約170ページ）",
     "cn": "網頁閱讀器 100 畫面（約 170 頁）"
    },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -28581,12 +27883,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 360 pages)",
     "jp": "ウェブリーダー100画面（約360ページ）",
     "cn": "網頁閱讀器 100 畫面（約 360 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -28793,12 +28089,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約270ページ）",
     "cn": "網頁閱讀器 100 畫面（約 270 頁）"
    },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -29002,12 +28292,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 420 pages)",
     "jp": "ウェブリーダー100画面（約420ページ）",
     "cn": "網頁閱讀器 100 畫面（約 420 頁）"
-   },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
    },
    "launch_all": true,
    "rawKw": {
@@ -29214,12 +28498,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約328ページ）",
     "cn": "網頁閱讀器 100 畫面（約 328 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -29425,12 +28703,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約360ページ）",
     "cn": "網頁閱讀器 100 畫面（約 360 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -29633,12 +28905,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 150 pages)",
     "jp": "ウェブリーダー100画面（約150ページ）",
     "cn": "網頁閱讀器 100 畫面（約 150 頁）"
-   },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
    },
    "launch_all": true,
    "rawKw": {
@@ -29843,12 +29109,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約352ページ）",
     "cn": "網頁閱讀器 100 畫面（約 352 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -30051,12 +29311,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 430 pages)",
     "jp": "ウェブリーダー100画面（約430ページ）",
     "cn": "網頁閱讀器 100 畫面（約 430 頁）"
-   },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
    },
    "launch_all": true,
    "rawKw": {
@@ -30268,12 +29522,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 442 pages)",
     "jp": "ウェブリーダー100画面（約442ページ）",
     "cn": "網頁閱讀器 100 畫面（約 442 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -30490,12 +29738,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約370ページ）",
     "cn": "網頁閱讀器 100 畫面（約 370 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -30708,12 +29950,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 382 pages)",
     "jp": "ウェブリーダー100画面（約382ページ）",
     "cn": "網頁閱讀器 100 畫面（約 382 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -30934,12 +30170,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 402 pages)",
     "jp": "ウェブリーダー100画面（約402ページ）",
     "cn": "網頁閱讀器 100 畫面（約 402 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -31162,12 +30392,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約346ページ）",
     "cn": "網頁閱讀器 100 畫面（約 346 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -31379,12 +30603,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 142 pages)",
     "jp": "ウェブリーダー100画面（約142ページ）",
     "cn": "網頁閱讀器 100 畫面（約 142 頁）"
-   },
-   "list_price": {
-    "kr": "¥2,980",
-    "en": "¥2,980",
-    "jp": "¥2,980",
-    "cn": "¥2,980"
    },
    "launch_all": true,
    "rawKw": {
@@ -31602,12 +30820,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約392ページ）",
     "cn": "網頁閱讀器 100 畫面（約 392 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -31821,12 +31033,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 442 pages)",
     "jp": "ウェブリーダー100画面（約442ページ）",
     "cn": "網頁閱讀器 100 畫面（約 442 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -32053,12 +31259,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約416ページ）",
     "cn": "網頁閱讀器 100 畫面（約 416 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -32282,12 +31482,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約138ページ）",
     "cn": "網頁閱讀器 100 畫面（約 138 頁）"
    },
-   "list_price": {
-    "kr": "¥1,980",
-    "en": "¥1,980",
-    "jp": "¥1,980",
-    "cn": "¥1,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -32503,12 +31697,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 324 pages)",
     "jp": "ウェブリーダー100画面（約324ページ）",
     "cn": "網頁閱讀器 100 畫面（約 324 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -32735,12 +31923,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約336ページ）",
     "cn": "網頁閱讀器 100 畫面（約 336 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -32961,12 +32143,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 422 pages)",
     "jp": "ウェブリーダー100画面（約422ページ）",
     "cn": "網頁閱讀器 100 畫面（約 422 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -33196,12 +32372,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約152ページ）",
     "cn": "網頁閱讀器 100 畫面（約 152 頁）"
    },
-   "list_price": {
-    "kr": "¥1,980",
-    "en": "¥1,980",
-    "jp": "¥1,980",
-    "cn": "¥1,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -33429,12 +32599,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約470ページ）",
     "cn": "網頁閱讀器 100 畫面（約 470 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -33659,12 +32823,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約414ページ）",
     "cn": "網頁閱讀器 100 畫面（約 414 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -33886,12 +33044,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 466 pages)",
     "jp": "ウェブリーダー100画面（約466ページ）",
     "cn": "網頁閱讀器 100 畫面（約 466 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -34125,12 +33277,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約374ページ）",
     "cn": "網頁閱讀器 100 畫面（約 374 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -34359,12 +33505,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約152ページ）",
     "cn": "網頁閱讀器 100 畫面（約 152 頁）"
    },
-   "list_price": {
-    "kr": "¥1,980",
-    "en": "¥1,980",
-    "jp": "¥1,980",
-    "cn": "¥1,980"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -34575,12 +33715,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 394 pages)",
     "jp": "ウェブリーダー100画面（約394ページ）",
     "cn": "網頁閱讀器 100 畫面（約 394 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
@@ -34806,12 +33940,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約384ページ）",
     "cn": "網頁閱讀器 100 畫面（約 384 頁）"
    },
-   "list_price": {
-    "kr": "₩19,000",
-    "en": "₩19,000",
-    "jp": "₩19,000",
-    "cn": "₩19,000"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -35033,12 +34161,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約444ページ）",
     "cn": "網頁閱讀器 100 畫面（約 444 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -35241,12 +34363,6 @@ window.STORE = {
     "jp": "ウェブリーダー100画面（約446ページ）",
     "cn": "網頁閱讀器 100 畫面（約 446 頁）"
    },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
-   },
    "launch_all": true,
    "rawKw": {
     "kr": [
@@ -35448,12 +34564,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 220 pages)",
     "jp": "ウェブリーダー100画面（約220ページ）",
     "cn": "網頁閱讀器 100 畫面（約 220 頁）"
-   },
-   "list_price": {
-    "kr": "¥1,980",
-    "en": "¥1,980",
-    "jp": "¥1,980",
-    "cn": "¥1,980"
    },
    "launch_all": true,
    "rawKw": {
@@ -35672,12 +34782,6 @@ window.STORE = {
     "en": "Web reader, 100 screens (approx. 420 pages)",
     "jp": "ウェブリーダー100画面（約420ページ）",
     "cn": "網頁閱讀器 100 畫面（約 420 頁）"
-   },
-   "list_price": {
-    "kr": "US$19.99",
-    "en": "US$19.99",
-    "jp": "US$19.99",
-    "cn": "US$19.99"
    },
    "launch_all": true,
    "rawKw": {
