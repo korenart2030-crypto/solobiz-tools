@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "ja",
  "dateLocale": "ja-JP",
  "sttLang": "ja-JP",
- "metaTitle": "AI 精密 人生相談 — 四柱推命・タロット・お悩み総合分析（¥361・全7回）| KORENART PRESS",
- "metaDesc": "四柱推命・タロット・お悩みを総合分析する AI 精密 人生相談。¥361で全7回、お支払い後72時間はいつでも続けて質問でき、広告なしの A4 印刷・PDF で保存できます。",
+ "metaTitle": "AI 精密 人生相談 — 四柱推命・タロット・お悩み総合分析（¥360・全7回）| KORENART PRESS",
+ "metaDesc": "四柱推命・タロット・お悩みを総合分析する AI 精密 人生相談。¥360で全7回、お支払い後72時間はいつでも続けて質問でき、広告なしの A4 印刷・PDF で保存できます。",
  "brand": "KORENART PRESS",
  "back": "← 四柱推命・占いにもどる",
  "badge": "おすすめ",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "価格",
-   "¥361"
+   "¥360"
   ],
   [
    "質問回数",
@@ -37,7 +37,7 @@ window.CONSULT_I18N = {
   ]
  ],
  "compareLabel": "お支払い",
- "compareValue": "1回のお支払いで全7問、¥361",
+ "compareValue": "1回のお支払いで全7問、¥360",
  "compareNote": "Pocketsflowでのお支払いから72時間以内に続けて質問できます。",
  "cheapLine": "本物の占い師に相談するより圧倒的にお得です！",
  "phoneLine": "",
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "時間に追われない・感情に左右されない一貫した深さ",
   "A4/PDF で生涯記録として保存"
  ],
- "ctaStart": "鑑定をはじめる — ¥361",
+ "ctaStart": "鑑定をはじめる — ¥360",
  "ctaResume": "鑑定を続ける",
  "libraryTitle": "📚 わたしの鑑定保管庫",
  "librarySub": "メールでログインすると — 受けた鑑定（文章・図表・音声）をスマホでもPCでも見返せます",
@@ -65,8 +65,8 @@ window.CONSULT_I18N = {
  "loginDone": "メール保管庫に連携しました！",
  "checkoutTitle": "AI 精密 人生相談をはじめる",
  "taxNote": "表示価格は税抜きです。お支払い時に請求先の国に応じて税が加算されます。",
- "checkoutPriceLine": "¥361 · 全7回 · 質問1回につき音声最大5分 · 72時間",
- "goPay": "Pocketsflowで¥361を支払う",
+ "checkoutPriceLine": "¥360 · 全7回 · 質問1回につき音声最大5分 · 72時間",
+ "goPay": "Pocketsflowで¥360を支払う",
  "checkoutFailed": "決済ページを開けませんでした。もう一度お試しください。",
  "orderLabel": "すでにお支払い済みの方 — 注文番号",
  "orderPh": "Pocketsflowの注文番号",
@@ -130,9 +130,9 @@ window.CONSULT_I18N = {
   "general": "AI 精密 人生相談でもっと深く"
  },
  "promoCta": "AI 精密 人生相談を見る →",
- "promoMore": "¥361 · 全7回 · 音声1回最大5分 · 72時間 · A4/PDF 保存（広告 0%）",
+ "promoMore": "¥360 · 全7回 · 音声1回最大5分 · 72時間 · A4/PDF 保存（広告 0%）",
  "hubTitle": "悩みがあるとき — 四柱推命・タロット・お悩み総合分析の AI 精密 人生相談",
- "hubDesc": "¥361 · 全7回 · 質問1回につき音声最大5分 · 72時間 · A4 印刷/PDF 保存（広告 0%）",
+ "hubDesc": "¥360 · 全7回 · 質問1回につき音声最大5分 · 72時間 · A4 印刷/PDF 保存（広告 0%）",
  "hubCta": "AI 精密 人生相談を見る →",
  "trustLine": "単なる勘や漠然とした占いではありません。東洋の命理（サマータイム補正済みの四柱推命・五行・大運）× 西洋の分析（星座・出生チャート・タロット）を交差させ、膨大な解釈データで性格・流れの傾向を体系的にまとめてお伝えします。",
  "preTitle": "鑑定前の確認 — 質問消費 0回",

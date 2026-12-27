@@ -51,7 +51,7 @@ window.CONSULT_I18N = {
  "ctaStart": "開始諮詢 — NT$80",
  "ctaResume": "繼續諮詢",
  "libraryTitle": "📚 我的諮詢收藏",
- "librarySub": "用 Email 登入後 — 已收到的諮詢（文字・圖表・語音）在手機或電腦都能永久重看",
+ "librarySub": "用 Email 登入後 — 已收到的諮詢（文字・圖表・語音）在手機或電腦都能隨時重看",
  "libraryEmpty": "還沒有儲存的諮詢紀錄。",
  "libraryLoginNeeded": "用 Email 登入後，就能隨時重看你的諮詢。",
  "libraryLoginBtn": "Email 登入／註冊",

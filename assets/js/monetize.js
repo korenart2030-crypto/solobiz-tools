@@ -141,6 +141,61 @@
     return box;
   }
   w.KPInline={mount:mount,update:update,hidden:hidden};
+
+  // House links only. No ad-network units in dialogs or during gameplay.
+  (function(){
+    var panels='dialog[open],[role="dialog"],[aria-modal="true"],.result--modal,.roommodal,.kphf-panel,.kp-spot-ov,.km-dialog,.mz-gate__panel';
+    var pay='[data-checkout],[data-payment],[data-paywall],iframe[allow*="payment"],[id*="checkout" i],[class*="checkout" i],[id*="payment" i],[class*="payment" i],#kp-snacks,.kp-sub-modal,.mz-buy,[class*=sub-modal],[id*=sub-modal],[class*=paybox],[data-checkout-url],a[href*="groble.im/"],a[href*="polar.sh/"],a[href*="pocketsflow.com/"]';
+    var pending=0;
+    function draw(){
+      pending=0;
+      var off=hidden()||trial()||d.documentElement.matches('.kpv15-trial,.kp-adfree-trial');
+      d.querySelectorAll('[data-kp-promo]').forEach(function(link){
+        var p=link.closest(panels);
+        if(off||!p||p.closest(pay)||p.querySelector(pay)||p.querySelector('iframe,form[action*="pay"]'))link.remove();
+      });
+      if(off||/\/(?:checkout|payment)(?:\/|$)/.test(path))return;
+      d.querySelectorAll(panels).forEach(function(p){
+        if(p.closest('[hidden],[aria-hidden="true"],'+pay)||p.querySelector(pay+',iframe,form[action*="pay"],[data-kp-promo],'+panels.replace('dialog[open],',''))||
+          p.matches('#gameview,.gameview,.mtgmodal,.mtgmodal--go,.gv-modal')||
+          (p.closest('#gameview')&&!p.matches('.result--modal'))||!p.getClientRects().length||p.clientWidth<230)return;
+        var h=p.querySelector('h1,h2,h3,h4,[role=heading],.km-title,.kphf-title,.mpf-tit,.mz-gate__title');
+        if(!h||h.closest('button,a,form,nav')||h.closest(panels)!==p)return;
+        var anchor=h.closest('header')||h;
+        if(!p.contains(anchor)||anchor===p||anchor.parentElement.closest('a,button'))return;
+        if(anchor.parentElement!==p&&getComputedStyle(anchor.parentElement).display==='flex'&&getComputedStyle(anchor.parentElement).flexDirection==='row')anchor=anchor.parentElement;
+        if(anchor===p)return;
+        var link=d.createElement('a');
+        link.setAttribute('data-kp-promo','ai');
+        link.href='/play/fortune/'+lang+'/consult/';
+        link.style.cssText='display:flex;align-items:center;justify-content:center;box-sizing:border-box;gap:7px;max-width:100%;min-height:44px;flex-shrink:0;margin:10px auto 14px;padding:6px 10px;border:2px solid #234b95;border-radius:10px;background:#f2f7ff;color:#113574;font:700 14px/1.35 system-ui,sans-serif;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:break-word';
+        var tag=d.createElement('small');tag.textContent=t[0];tag.style.cssText='font:600 12px/1.3 system-ui,sans-serif;color:#475569';
+        link.appendChild(tag);link.appendChild(d.createTextNode(t[2]+' →'));
+        anchor.after(link);
+      });
+    }
+    function schedule(){if(!pending)pending=w.requestAnimationFrame(draw);}
+    function start(){
+      if(!d.body||!w.MutationObserver)return;
+      var ob=new MutationObserver(function(records){
+        for(var i=0;i<records.length;i++){
+          var m=records[i];
+          if(m.type==='attributes'){
+            if(m.target===d.documentElement||m.target.matches(panels)||m.target.querySelector(panels))return schedule();
+          }else for(var j=0;j<m.addedNodes.length;j++){
+            var n=m.addedNodes[j];
+            if(n.nodeType===1&&(n.matches(panels+',iframe')||n.querySelector(panels)||n.closest(panels)))return schedule();
+          }
+        }
+      });
+      ob.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','aria-hidden','aria-modal']});
+      ob.observe(d.documentElement,{attributes:true,attributeFilter:['class']});
+      ['km:member','kp:adfree','km:reader-unlocked'].forEach(function(k){d.addEventListener(k,schedule)});
+      schedule();
+    }
+    if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  })();
+
   function hubActions(){
     var section=location.pathname.split('/').slice(1,-2).join('/');
     if(!['store','pet','play/tarot','play/brain'].includes(section)||d.getElementById('kp-hub-actions'))return;
@@ -864,10 +919,10 @@
     "  padding:16px;background:rgba(10,14,20,.64);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);",
     "  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif}",
     ".mz-gate.on{display:flex}",
-    ".mz-gate__panel{position:relative;width:100%;max-width:430px;max-height:92vh;overflow:auto;box-sizing:border-box;",
+    ".mz-gate__panel{position:relative;width:100%;max-width:430px;box-sizing:border-box!important;max-height:min(82dvh,720px)!important;max-block-size:min(82dvh,720px)!important;overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-top:56px;",
     "  background:#FCFAF4;color:#141A24;border-radius:18px;padding:26px 22px 18px;text-align:center;",
     "  box-shadow:0 22px 70px rgba(0,0,0,.42);border:1px solid rgba(128,120,105,.25)}",
-    ".mz-gate__x{position:absolute;top:8px;right:10px;width:34px;height:34px;border:none;border-radius:999px;",
+    ".mz-gate__x{position:sticky!important;top:0!important;z-index:30!important;flex:0 0 auto!important;float:right!important;right:0!important;background:#fff!important;min-width:40px!important;min-height:40px!important;top:8px;right:10px;width:34px;height:34px;border:none;border-radius:999px;",
     "  background:transparent;color:#6B6558;font-size:22px;line-height:1;cursor:pointer;font-weight:700}",
     ".mz-gate__x:hover{background:rgba(128,120,105,.14)}",
     ".mz-gate__badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#FEF3C7;",
@@ -1256,13 +1311,13 @@
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "이메일만 등록하면 1권 무료", l2: "내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.", guest: "이메일 등록하고 초대 링크 받기", login: "내 초대 링크 복사하기" },
-    en: { l1: "Sign up with your email — 1 book free", l2: "For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.", guest: "Sign up & get my invite link", login: "Copy my invite link" },
-    ja: { l1: "メール登録だけで1冊無料", l2: "紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。", guest: "メール登録して招待リンクを受け取る", login: "招待リンクをコピー" },
-    zh: { l1: "信箱註冊，免費看 1 本", l2: "每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。", guest: "信箱註冊並領取邀請連結", login: "複製我的邀請連結" },
-    de: { l1: "Mit E-Mail anmelden — 1 Buch gratis", l2: "Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.", guest: "Kostenlos anmelden & Einladungslink erhalten", login: "Meinen Einladungslink kopieren" },
-    fr: { l1: "Inscrivez-vous par e-mail — 1 livre offert", l2: "Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.", guest: "S’inscrire et recevoir mon lien d’invitation", login: "Copier mon lien d’invitation" },
-    es: { l1: "Regístrate con tu correo — 1 libro gratis", l2: "Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.", guest: "Regístrate y recibe mi enlace de invitación", login: "Copiar mi enlace de invitación" }
+    ko: { l1: "무료 가입", l2: "내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.", guest: "이메일 등록하고 초대 링크 받기", login: "내 초대 링크 복사하기" },
+    en: { l1: "Sign up for free", l2: "For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.", guest: "Sign up & get my invite link", login: "Copy my invite link" },
+    ja: { l1: "無料で登録", l2: "紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。", guest: "メール登録して招待リンクを受け取る", login: "招待リンクをコピー" },
+    zh: { l1: "免費註冊", l2: "每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。", guest: "信箱註冊並領取邀請連結", login: "複製我的邀請連結" },
+    de: { l1: "Kostenlos registrieren", l2: "Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.", guest: "Kostenlos anmelden & Einladungslink erhalten", login: "Meinen Einladungslink kopieren" },
+    fr: { l1: "Inscription gratuite", l2: "Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.", guest: "S’inscrire et recevoir mon lien d’invitation", login: "Copier mon lien d’invitation" },
+    es: { l1: "Regístrate gratis", l2: "Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.", guest: "Regístrate y recibe mi enlace de invitación", login: "Copiar mi enlace de invitación" }
   };  /* W152-BANNER 7개국 */
   function pickleVerifiedRemaining() {
     try {
@@ -4243,7 +4298,7 @@
       add(part);
     }
     if (!options.length) return false;
-    var desired = product ? 2 : Math.min(16,Math.max(1,Math.floor(height/gap)));
+    var desired = product ? 2 : Math.min(4,Math.max(1,Math.floor(height/Math.max(gap,innerHeight*2))));
     function choose(n) {
       var cuts=[],last=-Infinity;
       for(var i=1;i<=n;i++) {
@@ -4292,14 +4347,14 @@
         return;
       }
       if (pages.length) {
-        if (window.__kpV151MidAds) return;
+        var hasPageSlot = !!window.__kpV151MidAds;
         var i = pages.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.matches('.mz-off,[hidden]'); });
         if (i < 0 || (!C.free && i >= GATE.limit)) return;
         var page = pages[i];
         if (page.id === 'cover' || !page.getClientRects().length || page.querySelector('[data-kp-book-mid]')) return;
         var legacy = document.querySelector('[data-mz-mid-slot][data-mz-after-idx="' + i + '"]');
-        if (legacy && legacy.querySelector('ins[data-ad-status],ins iframe')) return;
-        var outer = document.querySelector('[data-w156-after-idx="' + i + '"]');
+        if (hasPageSlot && page.getBoundingClientRect().height < Math.max(1500,innerHeight*2.2)) return;
+        var outer = document.querySelector('[data-w156-after-idx="' + i + '"]') || legacy;
         var height = page.getBoundingClientRect().height;
         if (outer && height < 1250) return;
         if (!legacy && height<1000 && i%2===0) return;
@@ -4312,7 +4367,7 @@
         if (toc && toc.offsetHeight > page.offsetHeight * 0.5 && toc.querySelectorAll('.tp-sec').length >= 3) {
           placed = bookFlow(bookParts(toc), 'contents-' + i, i, outer);
         }
-        if (!placed && scene && legacy && scene.offsetHeight) {
+        if (!hasPageSlot && !placed && scene && legacy && scene.offsetHeight) {
           // Never interrupt the illustration or its audio controls with an ad.
           var story = scene.parentNode;
           placed = bookMid(story.parentNode, story.nextElementSibling, 'scene-' + i, 'ai', i%3===1?'ai':'fortune');

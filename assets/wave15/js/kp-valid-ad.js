@@ -115,6 +115,61 @@
     return box;
   }
   w.KPInline={mount:mount,update:update,hidden:hidden};
+
+  // House links only. No ad-network units in dialogs or during gameplay.
+  (function(){
+    var panels='dialog[open],[role="dialog"],[aria-modal="true"],.result--modal,.roommodal,.kphf-panel,.kp-spot-ov,.km-dialog,.mz-gate__panel';
+    var pay='[data-checkout],[data-payment],[data-paywall],iframe[allow*="payment"],[id*="checkout" i],[class*="checkout" i],[id*="payment" i],[class*="payment" i],#kp-snacks,.kp-sub-modal,.mz-buy,[class*=sub-modal],[id*=sub-modal],[class*=paybox],[data-checkout-url],a[href*="groble.im/"],a[href*="polar.sh/"],a[href*="pocketsflow.com/"]';
+    var pending=0;
+    function draw(){
+      pending=0;
+      var off=hidden()||trial()||d.documentElement.matches('.kpv15-trial,.kp-adfree-trial');
+      d.querySelectorAll('[data-kp-promo]').forEach(function(link){
+        var p=link.closest(panels);
+        if(off||!p||p.closest(pay)||p.querySelector(pay)||p.querySelector('iframe,form[action*="pay"]'))link.remove();
+      });
+      if(off||/\/(?:checkout|payment)(?:\/|$)/.test(path))return;
+      d.querySelectorAll(panels).forEach(function(p){
+        if(p.closest('[hidden],[aria-hidden="true"],'+pay)||p.querySelector(pay+',iframe,form[action*="pay"],[data-kp-promo],'+panels.replace('dialog[open],',''))||
+          p.matches('#gameview,.gameview,.mtgmodal,.mtgmodal--go,.gv-modal')||
+          (p.closest('#gameview')&&!p.matches('.result--modal'))||!p.getClientRects().length||p.clientWidth<230)return;
+        var h=p.querySelector('h1,h2,h3,h4,[role=heading],.km-title,.kphf-title,.mpf-tit,.mz-gate__title');
+        if(!h||h.closest('button,a,form,nav')||h.closest(panels)!==p)return;
+        var anchor=h.closest('header')||h;
+        if(!p.contains(anchor)||anchor===p||anchor.parentElement.closest('a,button'))return;
+        if(anchor.parentElement!==p&&getComputedStyle(anchor.parentElement).display==='flex'&&getComputedStyle(anchor.parentElement).flexDirection==='row')anchor=anchor.parentElement;
+        if(anchor===p)return;
+        var link=d.createElement('a');
+        link.setAttribute('data-kp-promo','ai');
+        link.href='/play/fortune/'+lang+'/consult/';
+        link.style.cssText='display:flex;align-items:center;justify-content:center;box-sizing:border-box;gap:7px;max-width:100%;min-height:44px;flex-shrink:0;margin:10px auto 14px;padding:6px 10px;border:2px solid #234b95;border-radius:10px;background:#f2f7ff;color:#113574;font:700 14px/1.35 system-ui,sans-serif;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:break-word';
+        var tag=d.createElement('small');tag.textContent=t[0];tag.style.cssText='font:600 12px/1.3 system-ui,sans-serif;color:#475569';
+        link.appendChild(tag);link.appendChild(d.createTextNode(t[2]+' →'));
+        anchor.after(link);
+      });
+    }
+    function schedule(){if(!pending)pending=w.requestAnimationFrame(draw);}
+    function start(){
+      if(!d.body||!w.MutationObserver)return;
+      var ob=new MutationObserver(function(records){
+        for(var i=0;i<records.length;i++){
+          var m=records[i];
+          if(m.type==='attributes'){
+            if(m.target===d.documentElement||m.target.matches(panels)||m.target.querySelector(panels))return schedule();
+          }else for(var j=0;j<m.addedNodes.length;j++){
+            var n=m.addedNodes[j];
+            if(n.nodeType===1&&(n.matches(panels+',iframe')||n.querySelector(panels)||n.closest(panels)))return schedule();
+          }
+        }
+      });
+      ob.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','aria-hidden','aria-modal']});
+      ob.observe(d.documentElement,{attributes:true,attributeFilter:['class']});
+      ['km:member','kp:adfree','km:reader-unlocked'].forEach(function(k){d.addEventListener(k,schedule)});
+      schedule();
+    }
+    if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  })();
+
   function hubActions(){
     var section=location.pathname.split('/').slice(1,-2).join('/');
     if(!['store','pet','play/tarot','play/brain'].includes(section)||d.getElementById('kp-hub-actions'))return;
@@ -768,9 +823,10 @@
       if(!on){bar.textContent='';return;}
       bar.dataset.kpBand='1';
       bar.textContent=T.ad+' · '+copy[LANG];
+      if(bar.clientWidth && bar.scrollWidth>bar.clientWidth)bar.textContent=T.ad+' · '+copy[LANG].split(' · ')[0];
     }
     var guard=document.createElement('style');guard.textContent='body:has(.result--modal) #gv-ad-top[data-kp-band]{visibility:hidden!important}';document.head.appendChild(guard);
-    bar.style.cssText='position:static!important;flex:0 0 24px!important;height:24px!important;min-height:0!important;line-height:24px!important;font-size:12px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#193b69;pointer-events:none';
+    bar.style.cssText='position:static!important;flex:0 0 32px!important;height:32px!important;min-height:0!important;line-height:28px!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:700!important;border:2px solid #234b95!important;border-radius:8px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#123775;pointer-events:none';
     sync();
     document.addEventListener('kp:adfree',sync);
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

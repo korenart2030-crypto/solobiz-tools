@@ -300,7 +300,7 @@ window.WESTERN_CONTENT.en = {
      "key": "games",
      "icon": "🎮",
      "tool": "games",
-     "title": "GAMEOK Free Games & Puzzles",
+     "title": "KORENART PLAY Free Games & Puzzles",
      "desc": "100 free games — cards, chess, Go, sudoku, word puzzles — no sign-up."
     },
     {

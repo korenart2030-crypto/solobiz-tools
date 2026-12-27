@@ -429,7 +429,7 @@
         { key: 'brain', icon: '🧠', title: '두뇌 나이 테스트', desc: '3분이면 내 두뇌 나이를 확인 — 기억·반응·논리 3단계, 무료·가입 없음.', url: 'https://korenart.kr/play/brain/ko/' },
         { key: 'benefit', icon: '💸', title: '숨은 지원금·환급금 30초 진단', desc: '연령대·가구·상황만 고르면 받을 수 있는 지원금·환급금을 찾아 드려요.', url: 'https://korenart.kr/play/benefit/ko/' },
         { key: 'tarot', icon: '🔮', title: '무료 타로·꿈해몽', desc: '주제를 고르고 카드 3장 — 오늘의 운세와 꿈 해몽까지 무료.', url: 'https://korenart.kr/play/tarot/ko/' },
-        { key: 'games', icon: '🎮', title: 'GAMEOK 무료 게임·퍼즐', desc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 무료로.', url: 'https://korenart.kr/play/ko/' }
+        { key: 'games', icon: '🎮', title: 'KORENART PLAY 무료 게임·퍼즐', desc: '맞고·장기·바둑·스도쿠·낱말 퍼즐 100종을 무료로.', url: 'https://korenart.kr/play/ko/' }
       ]
     },
     reviews: {

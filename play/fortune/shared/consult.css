@@ -276,3 +276,5 @@ body.c-page *{box-sizing:border-box;}
 
 .c-taxnote{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--c-ink2,#475569);text-align:center;}
 .c-modal .c-taxnote{text-align:left;margin:0 0 10px;}
+
+.c-modal .c-modal__box{box-sizing:border-box!important;max-height:min(82dvh,720px)!important;max-block-size:min(82dvh,720px)!important;overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-top:56px;}.c-modal__box .c-modal__x{position:sticky!important;top:0!important;z-index:30!important;flex:0 0 auto!important;float:right!important;right:0!important;background:#fff!important;min-width:40px!important;min-height:40px!important;}

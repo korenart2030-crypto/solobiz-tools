@@ -435,7 +435,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=r26c1';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-697ac04c2d3b31ad';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }

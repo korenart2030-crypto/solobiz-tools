@@ -300,7 +300,7 @@ window.WESTERN_CONTENT.es = {
      "key": "games",
      "icon": "🎮",
      "tool": "games",
-     "title": "Juegos y acertijos gratis GAMEOK",
+     "title": "Juegos y acertijos gratis KORENART PLAY",
      "desc": "100 juegos gratis — cartas, ajedrez, go, sudoku, palabras — sin registro."
     },
     {

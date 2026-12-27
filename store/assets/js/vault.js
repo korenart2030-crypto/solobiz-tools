@@ -227,49 +227,49 @@
           goTicket: '전권 이어보기 →', goOwned: '광고 없이 바로 읽기 →', goWish: '미리보기 / 열기 →',
           rmAria: '목록에서 빼기', modalCancel: '취소', modalRemove: '빼기', modalHide: '목록에서 빼기',
           msgWish: '내 보관함 목록에서 빼시겠어요?',
-          msgKeep: '목록에서만 빼고, 열람권·소장 권한은 안전하게 유지됩니다! 나중에 해당 책을 다시 열면 추가 차감 없이 바로 보실 수 있어요.',
+          msgKeep: "목록에서만 삭제했어요. 구매 내역과 남은 열람 기간은 유지됩니다.",
           filterAria: '보관함 상태 필터' },
     en: { fAll: 'All', fTicket: 'Opened with pass', fOwned: 'Owned', fWish: 'Wishlist',
           bdTicket: '🎟 Opened with a pass', bdOwned: '💎 Owned', bdWish: '♡ Wishlist',
           goTicket: 'Continue reading →', goOwned: 'Read now, ad-free →', goWish: 'Preview / Open →',
           rmAria: 'Remove from list', modalCancel: 'Cancel', modalRemove: 'Remove', modalHide: 'Remove from list',
           msgWish: 'Remove this item from your vault list?',
-          msgKeep: 'It is removed from the list only — your pass or purchase stays safe! Open the book again later and read it with no extra charge.',
+          msgKeep: "Removed from this list only. Purchases and remaining reading time are unchanged.",
           filterAria: 'Vault status filter' },
     ja: { fAll: 'すべて', fTicket: '閲覧券で開封', fOwned: '購入済み', fWish: 'お気に入り',
           bdTicket: '🎟 閲覧券で開封', bdOwned: '💎 購入済み', bdWish: '♡ お気に入り',
           goTicket: '全文を続けて読む →', goOwned: '広告なしですぐ読む →', goWish: 'プレビュー / 開く →',
           rmAria: '一覧から外す', modalCancel: 'キャンセル', modalRemove: '外す', modalHide: '一覧から外す',
           msgWish: '保管庫の一覧から外しますか？',
-          msgKeep: '一覧から外すだけで、閲覧券・購入の権利は安全に残ります！あとでその本をもう一度開けば、追加消費なしですぐ読めます。',
+          msgKeep: "一覧から削除しました。購入履歴と残りの閲覧期間は変わりません。",
           filterAria: '保管庫の状態フィルター' },
     zh: { fAll: '全部', fTicket: '閱覽券開啟', fOwned: '已購買', fWish: '收藏清單',
           bdTicket: '🎟 閱覽券開啟', bdOwned: '💎 已購買', bdWish: '♡ 收藏清單',
           goTicket: '繼續閱讀全文 →', goOwned: '免廣告立即閱讀 →', goWish: '預覽 / 開啟 →',
           rmAria: '從清單移除', modalCancel: '取消', modalRemove: '移除', modalHide: '從清單移除',
           msgWish: '要從我的保管庫清單移除嗎？',
-          msgKeep: '只會從清單移除，閱覽券與購買權限會安全保留！之後再開啟這本書，不需再扣券即可直接閱讀。',
+          msgKeep: "已從清單移除。購買紀錄和剩餘閱讀期限不變。",
           filterAria: '保管庫狀態篩選' },
     de: { fAll: 'Alle', fTicket: 'Mit Pass geöffnet', fOwned: 'Gekauft', fWish: 'Merkliste',
           bdTicket: '🎟 Mit Pass geöffnet', bdOwned: '💎 Gekauft', bdWish: '♡ Merkliste',
           goTicket: 'Weiterlesen →', goOwned: 'Jetzt werbefrei lesen →', goWish: 'Vorschau / Öffnen →',
           rmAria: 'Aus der Liste entfernen', modalCancel: 'Abbrechen', modalRemove: 'Entfernen', modalHide: 'Aus der Liste entfernen',
           msgWish: 'Diesen Eintrag aus Ihrer Tresorliste entfernen?',
-          msgKeep: 'Nur aus der Liste entfernt – Ihr Pass- oder Kaufrecht bleibt sicher erhalten! Öffnen Sie das Buch später erneut, können Sie es ohne weitere Abbuchung lesen.',
+          msgKeep: "Nur aus der Liste entfernt. Ihre Käufe und die restliche Lesezeit bleiben erhalten.",
           filterAria: 'Tresor-Statusfilter' },
     fr: { fAll: 'Tous', fTicket: 'Ouverts avec un pass', fOwned: 'Achetés', fWish: 'Favoris',
           bdTicket: '🎟 Ouvert avec un pass', bdOwned: '💎 Acheté', bdWish: '♡ Favori',
           goTicket: 'Continuer la lecture →', goOwned: 'Lire maintenant, sans pub →', goWish: 'Aperçu / Ouvrir →',
           rmAria: 'Retirer de la liste', modalCancel: 'Annuler', modalRemove: 'Retirer', modalHide: 'Retirer de la liste',
           msgWish: 'Retirer cet élément de la liste de votre coffre ?',
-          msgKeep: 'Retiré de la liste uniquement — votre pass ou votre achat reste conservé en toute sécurité ! Rouvrez le livre plus tard pour le lire sans nouveau débit.',
+          msgKeep: "Seule la liste a été modifiée. Vos achats et la durée de lecture restante sont inchangés.",
           filterAria: 'Filtre de statut du coffre' },
     es: { fAll: 'Todos', fTicket: 'Abiertos con pase', fOwned: 'Comprados', fWish: 'Favoritos',
           bdTicket: '🎟 Abierto con pase', bdOwned: '💎 Comprado', bdWish: '♡ Favorito',
           goTicket: 'Continuar leyendo →', goOwned: 'Leer ahora sin anuncios →', goWish: 'Vista previa / Abrir →',
           rmAria: 'Quitar de la lista', modalCancel: 'Cancelar', modalRemove: 'Quitar', modalHide: 'Quitar de la lista',
           msgWish: '¿Quitar este elemento de la lista de su baúl?',
-          msgKeep: 'Solo se quita de la lista: su pase o compra sigue a salvo. Si vuelve a abrir el libro más tarde, podrá leerlo sin cargo adicional.',
+          msgKeep: "Solo se ha quitado de la lista. Conservas tus compras y el tiempo de lectura restante.",
           filterAria: 'Filtro de estado del baúl' }
   };
   var D = Object.assign({}, D0, T2[LANG] || T2.ko);
@@ -333,11 +333,7 @@
   function writeLocalLang(l, arr) {
     try { localStorage.setItem(K_ITEMS_PREFIX + l, JSON.stringify(arr || [])); } catch (e) {}
   }
-  function readLocalAll() {
-    var out = [];
-    for (var i = 0; i < LANGS.length; i++) out = out.concat(readLocalLang(LANGS[i]));
-    return out;
-  }
+  function readLocalAll() { return readLocalLang(LANG).filter(function(it){return it.lang===LANG;}); }
   function saveLocalItem(it) {
     var arr = readLocalLang(it.lang);
     for (var i = 0; i < arr.length; i++) {
@@ -367,6 +363,7 @@
   var ORIGIN = 'https://korenart.kr';
   var K_HIDDEN = 'kn_vault_hidden_v1_';
   var K_MEMBER = 'korenart_member_v1';
+  try { LANGS.forEach(function(l){localStorage.removeItem(K_MEMBER+'_'+l);}); } catch (_) {}
   function readHidden() { try { var o = JSON.parse(localStorage.getItem(K_HIDDEN + LANG) || '[]'); return Array.isArray(o) ? o.map(String) : []; } catch (e) { return []; } }
   function writeHidden(a) { try { localStorage.setItem(K_HIDDEN + LANG, JSON.stringify(a || [])); } catch (e) {} }
   function hideSlug(slug) { var a = readHidden(); if (a.indexOf(slug) < 0) { a.push(slug); writeHidden(a); } }
@@ -374,18 +371,24 @@
     return /comic|webtoon|manhwa|manga/i.test(String(slug || '') + ' ' + String(title || '')) ||
       /웹툰|webtoon|ウェブトゥーン|條漫|bande dessinée|webcómic|cómic/i.test(String(title || ''));
   }
-  function memberCache() { try { return JSON.parse(localStorage.getItem(K_MEMBER) || 'null'); } catch (e) { return null; } }
   function apiPostMember(action, tok, extra) {
     return fetch(API + '/member', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(Object.assign({ action: action, token: tok }, extra || {})) })
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, j: j }; }); })
       .catch(function () { return { status: 0, j: null }; });
   }
+  function vaultLanguage(slug, record) {
+    if (record && record.lang) return String(record.lang).toLowerCase().split('-')[0];
+    var match = String(record && record.store_url || '').match(/^(?:https:\/\/korenart\.kr)?\/store\/p\/(ko|en|ja|zh|de|fr|es)\//);
+    return match ? match[1] : uniqueBookLang[slug];
+  }
+  var uniqueBookLang = {"ai-praxis-de":"de","arbeitsrecht-kuendigung-de":"de","ausbildung-berufsschule-de":"de","auto-gebrauchtwagen-de":"de","auto-unfall-de":"de","bafoeg-studium-de":"de","bewerbung-de":"de","buergergeld-wohngeld-de":"de","chess-guide-de":"de","einbuergerung-staatsangehoerigkeit-de":"de","elternzeit-kindergeld-de":"de","erbe-schenkung-de":"de","erben-schenken-de":"de","fahrrad-ebike-de":"de","flug-pauschalreise-de":"de","fuehrerschein-umtausch-de":"de","grundsteuer-reform-de":"de","handwerk-bauvertrag-de":"de","heizung-waermepumpe-de":"de","hund-katze-kosten-de":"de","krankenkasse-wechsel-de":"de","kredit-baufinanzierung-de":"de","mieter-kaution-de":"de","pflege-eltern-de":"de","rente-vorsorge-de":"de","scheidung-unterhalt-de":"de","schulden-privatinsolvenz-de":"de","schwerbehinderung-de":"de","selbststaendig-kleinunternehmer-de":"de","solar-balkonkraftwerk-de":"de","sterbefall-bestattung-de":"de","steuer-check-de":"de","verbraucherrecht-de":"de","vereinsrecht-ehrenamt-de":"de","versicherungen-de":"de","wohneigentum-weg-de":"de","aws-clf-en":"en","aws-saa-en":"en","azure-az104-en":"en","cert-aws-aif-c01":"en","cert-aws-clf-c02":"en","cert-aws-saa-c03":"en","cert-comptia-a-core2":"en","cert-comptia-a-plus-220-1201":"en","cert-comptia-netplus":"en","cert-comptia-secplus":"en","cert-pmp-en":"en","cfa-l1-en":"en","chess-en":"en","chess-guide-en":"en","cna-care-en":"en","comptia-aplus-en":"en","comptia-net-en":"en","comptia-sec-en":"en","cpa-far-en":"en","finra-sie-en":"en","go-en":"en","jlpt-en":"en","korean-topik1":"en","medical-bill-audit":"en","nclex-rn-en":"en","poker-holdem-en":"en","quick-save-099":"en","sat-math-en":"en","sat-rw-en":"en","topik2-en":"en","unpaid-invoice-72h":"en","us-billionaire-clause":"en","us-billionaire-mechanic-ex-bride":"en","us-credit-mortgage-free":"en","us-credit-mortgage":"en","us-deposit-2x-reverse":"en","us-foreclosure-taxlien":"en","us-forgotten-veteran-tech-founder":"en","us-freelancer-tax":"en","us-janitor-bought-bank":"en","us-legal-shield":"en","us-midnight-heiress":"en","us-probono-majority-shareholder":"en","us-realtor-en":"en","us-rented-throat-master-tape":"en","us-retirement-401k":"en","us-rival-editors-fake-fiance":"en","us-secret-chef-empire":"en","us-silent-alibi-courtroom":"en","us-stolen-patent-direct":"en","ahorro-inversion-es":"es","alquiler-turistico-es":"es","alquiler-vivienda-es":"es","autonomo-renta-es":"es","ayuda-familia-es":"es","baja-medica-incapacidad-es":"es","bici-electrica-movilidad-es":"es","carnet-puntos-multas-es":"es","chess-guide-es":"es","coche-segunda-mano-es":"es","comunidad-propietarios-es":"es","crear-sl-autonomo-es":"es","criptomonedas-hacienda-es":"es","dependencia-mayores-es":"es","derechos-consumidor-es":"es","derechos-trabajador-es":"es","despido-paro-es":"es","discapacidad-derechos-es":"es","divorcio-pension-es":"es","empleada-hogar-es":"es","extranjeria-nacionalidad-es":"es","herencia-donacion-es":"es","herencias-donaciones-es":"es","hipoteca-compra-es":"es","hipoteca-vivienda-es":"es","ia-practica-es":"es","jubilacion-pension-es":"es","matrimonio-pareja-hecho-es":"es","perro-gato-ley-es":"es","placas-solares-es":"es","reclamaciones-vuelos-es":"es","rehabilitacion-energetica-es":"es","renta-irpf-declaracion-es":"es","segunda-oportunidad-deudas-es":"es","seguro-hogar-coche-es":"es","selectividad-ebau-es":"es","aidants-apa-ehpad-fr":"fr","association-1901-fr":"fr","auto-occasion-fr":"fr","caf-aides-famille-fr":"fr","chess-guide-fr":"fr","chien-chat-budget-fr":"fr","copropriete-syndic-fr":"fr","cpf-formation-fr":"fr","creation-micro-fr":"fr","credit-immo-ptz-fr":"fr","credit-immobilier-fr":"fr","divorce-pension-fr":"fr","droit-locataire-fr":"fr","droits-consommateur-fr":"fr","droits-salarie-fr":"fr","electricite-gaz-fr":"fr","epargne-livret-fr":"fr","etudes-bourses-fr":"fr","handicap-droits-fr":"fr","ia-pratique-fr":"fr","impot-revenus-declaration-fr":"fr","impots-auto-fr":"fr","location-meublee-lmnp-fr":"fr","majeur-protege-fr":"fr","mariage-pacs-fr":"fr","panneaux-solaires-fr":"fr","permis-conduire-points-fr":"fr","plus-values-immobilieres-fr":"fr","renovation-energetique-fr":"fr","retraite-trimestres-fr":"fr","rupture-chomage-fr":"fr","sante-mutuelle-fr":"fr","succession-donation-fr":"fr","taxe-fonciere-fr":"fr","titre-sejour-nationalite-fr":"fr","velo-electrique-aides-fr":"fr","boki2-jp":"ja","boki3-jp":"ja","cert-boki-jp":"ja","cert-fe-exam-jp":"ja","cert-fe-jp":"ja","cert-it-passport-jp":"ja","cert-otsu4-hazmat-jp":"ja","eisei-jp":"ja","fp2-jp":"ja","fp3-jp":"ja","go-igo-jp":"ja","gyoseishoshi-jp":"ja","holdem-jp":"ja","jp-akiya-auction":"ja","jp-appraiser-awakening":"ja","jp-banished-head-chef-ryotei":"ja","jp-divine-blacksmith-exile":"ja","jp-driver-hidden-zaibatsu":"ja","jp-expelled-hanabi-master-fireworks":"ja","jp-expelled-master-dyer-kimono":"ja","jp-isekai-apothecary-frontier":"ja","jp-original-sage-exile":"ja","jp-porter-dragon-knight":"ja","jp-rainy-station-architect-love":"ja","jp-shadow-bank-heiress":"ja","jp-tax-nisa-ja-free":"ja","jp-tax-nisa-ja":"ja","jp-unfair-dismissal-reverse":"ja","jp-unpaid-72h":"ja","jp-villainess-awake":"ja","kaigo-fukushi-jp":"ja","mahjong-jp":"ja","nursing-rn-jp":"ja","otsu4-jp":"ja","quick-save-200-jp":"ja","sharoushi-jp":"ja","shogi-guide-ja":"ja","shogi-jp":"ja","shoken-gaimuin-jp":"ja","taikyo-38":"ja","takken-jp":"ja","toeic-800-jp":"ja","toeic-900-jp":"ja","adsp-kr":"ko","attraction-style":"ko","auction-dividend-d14":"ko","baduk-guide-kr":"ko","bigdata-analyst-kr":"ko","camping-car":"ko","car-maintenance":"ko","care-worker-kr":"ko","cert-accounting":"ko","cert-baking-craftsman":"ko","cert-civil-admin":"ko","cert-civil-adminlaw":"ko","cert-civil-khistory":"ko","cert-civil-korean":"ko","cert-civil9-english":"ko","cert-comhal-1":"ko","cert-computer-skills-lv2":"ko","cert-comskill-kr":"ko","cert-confectionery-craftsman":"ko","cert-driver":"ko","cert-eip":"ko","cert-elec-kr":"ko","cert-electrical-engineer":"ko","cert-electrical":"ko","cert-electrician-craftsman":"ko","cert-engineer-info-processing":"ko","cert-fire-elec":"ko","cert-forklift-craftsman":"ko","cert-hazmat-craftsman":"ko","cert-hazmat-ind-eng":"ko","cert-industrial-safety":"ko","cert-info-proc-kr":"ko","cert-job-counselor-kr":"ko","cert-khistory-1st":"ko","cert-khistory-kr":"ko","cert-khistory":"ko","cert-korean-cooking-craftsman":"ko","cert-realestate2-kr":"ko","cert-realtor-1st":"ko","cert-realtor-all":"ko","cert-safety-kr":"ko","cert-social-worker-lv1":"ko","cert-sqld":"ko","daily-law":"ko","driver-license-kr":"ko","gift-inheritance-tax":"ko","go-baduk-kr":"ko","golf-90-kit":"ko","gostop-guide-kr":"ko","healthy-meeting-guide":"ko","housing-manager-kr":"ko","janggi-guide-kr":"ko","janggi-kr":"ko","jeonse-d30":"ko","jeonse-defense-kr":"ko","jeonse-shield-kit":"ko","kids-vocab-hanja":"ko","kr-adopted-son-hidden-heir":"ko","kr-audit-whistleblower":"ko","kr-campus-secret-contract-love":"ko","kr-coachman-god-queen-fall":"ko","kr-contract-atelier-ceo":"ko","kr-contract-empress-second-chance":"ko","kr-coward-coach-champion":"ko","kr-driver-tycoon-wife-fall":"ko","kr-f-rank-hunter-chronicle":"ko","kr-janitor-creditor-chairman":"ko","kr-midnight-penthouse-owner":"ko","kr-regression-ledger":"ko","kr-returned-heiress-ceo":"ko","kr-secret-stake-51":"ko","kr-vip-ward-director":"ko","kr-yearend-tax":"ko","loan-credit-refinance":"ko","math-csat-kr":"ko","music-hobby":"ko","ncs-core":"ko","njob-tax-reverse":"ko","nursing-rn-kr":"ko","parenting-teen-guide":"ko","pension-tax-saving":"ko","pet-care-guide":"ko","plant-care-kit":"ko","poker-holdem-kr":"ko","product-photo-kit":"ko","quick-save-990":"ko","realestate-auction":"ko","running-posture":"ko","self-interior":"ko","seller-margin-dashboard":"ko","senior-care":"ko","sidejob-tax-healthins":"ko","social-worker-kr":"ko","sqld-kr":"ko","tax-acct-kr":"ko","toeic-850-free":"ko","toeic-850":"ko","toeic-900-kr":"ko","travel-bangkok-chiangmai":"ko","travel-japan-cheat":"ko","used-car-check":"ko","yutnori-guide-kr":"ko","bookkeeper-zh":"zh","care-worker-zh":"zh","go-zh":"zh","gsat-chinese-zh":"zh","gsat-english-zh":"zh","gsat-math-zh":"zh","hk-mpf-tax-rent":"zh","jlpt-n1-zh":"zh","mahjong-guide-zh":"zh","nursing-rn-zh":"zh","quick-save-099-zh":"zh","toeic-850-zh":"zh","toeic-900-zh":"zh","tour-guide-zh":"zh","tw-broken-meridian-sword-sect-zh":"zh","tw-campus-band-first-love-zh":"zh","tw-civil-admin-zh":"zh","tw-deposit-defense":"zh","tw-empire-counter-zh":"zh","tw-etf-cashflow-free":"zh","tw-etf-cashflow":"zh","tw-foreclosure":"zh","tw-golden-eye-auction-zh":"zh","tw-golden-lion-return-zh":"zh","tw-hidden-heir-board-zh":"zh","tw-hidden-master-tea-empire-zh":"zh","tw-inheritance-3m":"zh","tw-labor-tax-zh":"zh","tw-life-ins-zh":"zh","tw-miracle-healer-zh":"zh","tw-mountain-god-porter-zh":"zh","tw-nightmarket-chef-secret-recipe-zh":"zh","tw-re-agent-zh":"zh","tw-realtor-zh":"zh","tw-reborn-heiress-zh":"zh","tw-silent-surgeon-heir-zh":"zh","tw-stolen-jade-heiress-zh":"zh","tw-stunt-king-return-zh":"zh","tw-trust-zh":"zh"};
   function serverBookItems(m, bk) {
     var out = [], seen = {};
     function pick(slug, title, lang, read, href, cover, method) {
       slug = String(slug || '').trim();
-      if (!slug || seen[slug]) return;
+      lang = vaultLanguage(slug,{lang:lang,store_url:href});
+      if (lang !== LANG || !slug || seen[slug]) return;
       var l = String(lang || LANG).toLowerCase().slice(0, 2); if (LANGS.indexOf(l) < 0) l = LANG;
       var isW = isWebtoon(slug, title);
       out.push({ id: 0, kind: isW ? 'webtoon' : 'book', slug: slug, lang: l, title: title || slug,
@@ -424,15 +427,29 @@
       }
     }
   }
+var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람권 다시 쓰기","구독"],"en":["Read again free for 30 days","Expired","Use another pass","Subscribe"],"ja":["30日間無料で再読できます","期限切れ","閲覧券をもう一度使う","購読する"],"zh":["30 天內可免費重讀","已到期","再次使用閱覽券","訂閱"],"de":["30 Tage kostenlos erneut lesen","Abgelaufen","Weiteren Lesepass nutzen","Abonnieren"],"fr":["Relisez gratuitement pendant 30 jours","Expiré","Utiliser un autre pass","S’abonner"],"es":["Vuelve a leer gratis durante 30 días","Caducado","Usar otro pase","Suscribirme"]}[LANG], tickets=Object.create(null), passClock=0,passToken='';
   function syncMemberBooks(tok) {
     if (!tok) return Promise.resolve();
-    return Promise.all([apiPostMember('me', tok), apiPostMember('my_books', tok, { lang: LANG })]).then(function (rs) {
+    return Promise.all([apiPostMember('me', tok, {lang:LANG}), apiPostMember('my_books', tok, { lang: LANG })]).then(function (rs) {
       var j0 = rs[0] && rs[0].j, j1 = rs[1] && rs[1].j;
       var d0 = (j0 && j0.ok) ? (j0.data || j0) : null;
       var d1 = (j1 && j1.ok) ? (j1.data || j1) : null;
       var m = (d0 && d0.member) ? d0.member : null;
+      if(token()!==tok)return;
       if (m) { try { localStorage.setItem(K_MEMBER, JSON.stringify(m)); } catch (e) {} }
-      var items = serverBookItems(m || memberCache(), d1);
+      var items = serverBookItems(m, d1);
+      tickets=Object.create(null);passToken=tok;
+      if (d1 && Array.isArray(d1.passes) && !d1.ad_free) {
+        passClock=(Date.parse(d1.server_time)||Date.now())-Date.now();
+        d1.passes.forEach(function(p){
+          if(p.lang!==LANG || !isFinite(Date.parse(p.expires_at)))return;
+          tickets[p.slug]=Date.parse(p.expires_at);
+          if(!items.some(function(el){return el.slug===p.slug;})){
+            var row=normItem({slug:p.slug,lang:LANG,title:p.title||p.slug,kind:'book',cover:p.cover_url,read:p.reader_url,href:p.store_url||'/store/p/'+LANG+'/'+encodeURIComponent(p.slug)+'.html',unlock_method:'ticket'});
+            if(row)items.push(row);
+          }
+        });
+      }
       mergeServerItems(items);
       state.vault = readLocalAll();
       paintVaultList('books'); paintVaultList('games'); paintVaultCounts();
@@ -526,11 +543,13 @@
       return tb - ta;
     });
     if (kindGroup === 'books') {
-      var counts = { all: list.length, ticket: 0, owned: 0, wish: 0 };
-      for (var q = 0; q < list.length; q++) { var mk = list[q].unlock_method === 'owned' ? 'owned' : (list[q].unlock_method === 'ticket' ? 'ticket' : 'wish'); counts[mk]++; }
+      var isExpired=function(row){return row.unlock_method==="ticket" && passToken===token() && tickets[row.slug]<=Date.now()+passClock;};
+      var counts = { expired:0, all: list.length, ticket: 0, owned: 0, wish: 0 };
+      for (var q = 0; q < list.length; q++) { var mk = list[q].unlock_method === 'owned' ? 'owned' : (list[q].unlock_method === 'ticket' ? 'ticket' : 'wish'); counts[isExpired(list[q])?"expired":mk]++; }
       var chips = app().querySelector('#vltFilter');
       if (chips) {
         var fl = [['all', D.fAll], ['ticket', D.fTicket], ['owned', D.fOwned], ['wish', D.fWish]];
+        if(counts.expired) fl.push(['expired',passLabels[1]]);else if(state.filter==='expired')state.filter='all';
         var ch = '';
         for (var f = 0; f < fl.length; f++) {
           var on = (state.filter || 'all') === fl[f][0];
@@ -539,7 +558,7 @@
         chips.innerHTML = ch;
       }
       if (state.filter && state.filter !== 'all') {
-        list = list.filter(function (x) { var mm = x.unlock_method === 'owned' ? 'owned' : (x.unlock_method === 'ticket' ? 'ticket' : 'wish'); return mm === state.filter; });
+        list = list.filter(function (x) { var mm = x.unlock_method === 'owned' ? 'owned' : (x.unlock_method === 'ticket' ? 'ticket' : 'wish'); return (isExpired(x)?"expired":mm) === state.filter; });
       }
     }
     var cnt = app().querySelector('[data-vn="' + kindGroup + '"]');
@@ -564,6 +583,13 @@
         var thumb = cover ? '<span class="vlt-thumb"><img' + (civilKorean ? ' data-vlt-retry' : '') + ' src="' + esc(cover) + '" alt="" loading="lazy" decoding="async"></span>' : '<span class="vlt-thumb vlt-thumb--ico" aria-hidden="true">' + (it.kind === 'webtoon' ? '🎨' : '📖') + '</span>';
         var go = method === 'owned' ? D.goOwned : (method === 'ticket' ? D.goTicket : D.goWish);
         var primary = (method === 'wish') ? (safeUrl(it.href) || safeUrl(it.read)) : (safeUrl(it.read) || safeUrl(it.href));
+        var passHint='',until=method==='ticket' && passToken===token() && tickets[it.slug],expired=false;
+        if(until){
+          var days=Math.ceil((until-Date.now()-passClock)/86400000);
+          expired=days<=0;
+          passHint='<strong style="display:block;margin:6px 0;color:'+(days<=7?'#a13500':'#10368b')+'">'+esc(expired?passLabels[1]:passLabels[0]+' · D-'+days)+'</strong>';
+          if(expired){primary=safeUrl(it.href);go=passLabels[2];bd=passLabels[1];}
+        }
         h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '" data-vmethod="' + method + '">' + thumb +
           '<div class="vlt-item__main">' +
             '<div class="vlt-item__top"><span class="vlt-badge vlt-badge--' + method + '">' + esc(bd) + '</span><span class="vlt-badge vlt-badge--kind">' + esc(kindBadge) + '</span>' +
@@ -571,9 +597,9 @@
             '<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" aria-label="' + esc(D.rmAria) + '" title="' + esc(D.rmAria) + '">×</button></div>' +
             '<p class="vlt-item__label">' + esc(it.title || it.slug) + '</p>' +
             '<div class="vlt-item__foot">' +
-              (primary ? '<a class="vlt-btn" href="' + esc(primary) + '">' + esc(go) + '</a>' : '') +
+              passHint + (primary ? '<a class="vlt-btn" href="' + esc(primary) + '">' + esc(go) + '</a>' : '') +
               (method === 'wish' && safeUrl(it.read) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
-              (method !== 'wish' && safeUrl(it.href) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.href)) + '">' + esc(D.openDetail) + '</a>' : '') +
+              (expired ? '<a class="vlt-btn vlt-btn--soft" href="/store/'+LANG+'/#adfree-sub">'+esc(passLabels[3])+'</a>' : method !== 'wish' && safeUrl(it.href) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.href)) + '">' + esc(D.openDetail) + '</a>' : '') +
             '</div>' +
           '</div></li>';
       } else {
@@ -773,9 +799,9 @@
   /* D1(이메일 계정) 동기화 — books/games. 엔드포인트가 아직 없으면(404) 조용히 로컬만 사용 */
   function syncVaultItems(tok) {
     if (!tok) return Promise.resolve();
-    return getJson(API + '/vault/items?token=' + encodeURIComponent(tok), tok).then(function (res) {
+    return getJson(API + '/vault/items?lang=' + LANG + '&token=' + encodeURIComponent(tok), tok).then(function (res) {
       if (!res || !res.j || !res.j.ok || !Array.isArray(res.j.items)) return;
-      var server = res.j.items.map(normItem).filter(Boolean);
+      var server = res.j.items.filter(function(it){return it.lang===LANG;}).map(normItem).filter(Boolean);
       var local = readLocalAll();
       var seen = {};
       for (var i = 0; i < local.length; i++) seen[itemKey(local[i])] = true;
@@ -820,8 +846,8 @@
     }
     if (fb && !state.loaded) fb.innerHTML = '<p class="vlt-panel__lead">' + esc(D.loading) + '</p>';
     if (cb && !state.loaded) cb.innerHTML = '<p class="vlt-panel__lead">' + esc(D.loading) + '</p>';
-    var p1 = getJson(API + '/vault/fortune?token=' + encodeURIComponent(tok), tok);
-    var p2 = getJson(API + '/consult/my-sessions?token=' + encodeURIComponent(tok), tok);
+    var p1 = getJson(API + '/vault/fortune?lang=' + LANG + '&token=' + encodeURIComponent(tok), tok);
+    var p2 = getJson(API + '/consult/my-sessions?lang=' + LANG + '&token=' + encodeURIComponent(tok), tok);
     var p3 = syncVaultItems(tok);
     var p4 = syncMemberBooks(tok);
     return Promise.all([p1, p2, p3, p4]).then(function (res) {
@@ -829,7 +855,7 @@
       var r1 = res[0], r2 = res[1];
       if ((r1.j && r1.j.ok) || (r2.j && r2.j.ok)) {
         state.loaded = true;
-        state.items = (r1.j && r1.j.ok && r1.j.items) ? r1.j.items : [];
+        state.items = (r1.j && r1.j.ok && r1.j.items) ? r1.j.items.filter(function(it){return it.lang===LANG;}) : [];
         state.consult = (r2.j && r2.j.ok && Array.isArray(r2.j.sessions)) ? r2.j.sessions.filter(sameConsultLanguage) : [];
         state.email = (r1.j && r1.j.email) || (r2.j && r2.j.email) || '';
         var em2 = app().querySelector('#vltEmail');

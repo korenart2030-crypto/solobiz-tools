@@ -413,7 +413,7 @@
         { key: 'brain', icon: '🧠', title: '脳年齢テスト', desc: '3分で脳年齢がわかる — 記憶・反応・論理の3ステージ、無料・登録不要。', url: 'https://korenart.kr/play/brain/ja/' },
         { key: 'benefit', icon: '💸', title: '隠れた支援金・還付金 30秒診断', desc: '年代・世帯・状況を選ぶだけで、もらえるかもしれない支援金を探せます。', url: 'https://korenart.kr/play/benefit/ja/' },
         { key: 'tarot', icon: '🔮', title: '無料タロット・夢占い', desc: 'テーマを選んでカードを3枚 — 今日の運勢と夢占いまで無料。', url: 'https://korenart.kr/play/tarot/ja/' },
-        { key: 'games', icon: '🎮', title: 'GAMEOK 無料ゲーム・パズル', desc: '花札・将棋・囲碁・数独・ことばパズル100種を登録なしで無料。', url: 'https://korenart.kr/play/ja/' }
+        { key: 'games', icon: '🎮', title: 'KORENART PLAY 無料ゲーム・パズル', desc: '花札・将棋・囲碁・数独・ことばパズル100種を登録なしで無料。', url: 'https://korenart.kr/play/ja/' }
       ]
     },
     reviews: {
