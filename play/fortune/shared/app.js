@@ -305,6 +305,7 @@
     var report = B.buildReport(LANG, input, { now: nowParam });
     if (!report.ok) { showFormError(T.ui.errDate); return; }
     state.report = report;
+    try { sessionStorage.setItem('kp.reading.'+LANG,JSON.stringify({at:Date.now(),y:input.y,m:input.m,d:input.d,hour:input.timeUnknown?null:input.hour,minute:input.minute,tz:input.tz,calendar:input.calendar,leap:input.leap,name:input.name||input.nickname||''})); } catch (_) {}
     g.__fortuneReport = report; /* 검증용(메모리만) */
     renderReport(report);
     try{window.korenPet&&window.korenPet.react((report&&report.today&&Number(report.today.overallScore)>=59)?'fortune_good':'fortune_care');}catch(e){} /*W9PET:fortune_result*/

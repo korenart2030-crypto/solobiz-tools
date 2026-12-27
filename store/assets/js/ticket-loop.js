@@ -1247,7 +1247,7 @@
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 12000);
     opt.signal = ctrl.signal;
     if (path === 'nyang/sync') opt.keepalive = true;
-    return fetch(apiRoot + path, opt).then(async function (r) {
+    return fetch(apiRoot + path + (path.indexOf('?')<0?'?':'&')+'lang='+encodeURIComponent(LANG), opt).then(async function (r) {
       var j = await r.json().catch(function () { return null; });
       if (!validSession(version)) return null;
       var code = j && j.error && (j.error.code || j.error);
@@ -1357,10 +1357,10 @@
   async function shopVisit(phase, attempt) {
     changeSession();
     if (!hasSession()) return {ok:false,error:'LOGIN_REQUIRED'};
-    if (phase !== 'start' && (phase !== 'claim' || !/^[a-f0-9]{32}$/.test(String(attempt)))) {
+    if (phase !== 'daily' && phase !== 'start' && (phase !== 'claim' || !/^[a-f0-9]{32}$/.test(String(attempt)))) {
       return {ok:false,error:'INVALID_ATTEMPT'};
     }
-    var data = {source:'shop',phase:phase}, seq = generation;
+    var data = {source:'shop',phase:phase,lang:LANG}, seq = generation;
     if (phase === 'claim') data.attempt = attempt;
     if (mutation) return {ok:false,error:'BUSY'};
     var id = {};
@@ -1372,7 +1372,7 @@
       if (!result || result.ok !== true || !validBalance(result.free_credits)) {
         return {ok:false,error:result && result.reason || 'UNAVAILABLE',retry_after_ms:result && result.retry_after_ms};
       }
-      var grant = phase === 'claim' && result.granted === true && result.credits === 1 && result.duplicate !== true;
+      var grant = (phase === 'daily' || phase === 'claim') && result.granted === true && result.credits === 1 && result.duplicate !== true;
       var already = result.already === true && result.shop_daily_used === 1;
       var started = phase === 'start' && result.started === true && /^[a-f0-9]{32}$/.test(result.attempt);
       if (!grant && !already && !started) return {ok:false,error:'UNCONFIRMED'};

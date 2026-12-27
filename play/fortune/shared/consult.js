@@ -508,7 +508,7 @@
       if (!sameConsultLanguage(res.j.session) || String(res.j.session.id) !== String(saved.session_id)) { clearSaved(); openModal(); return; }
       var s = res.j.session;
       var sess = { session_id: s.id, access_token: saved.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
-      if(!state.session||state.session.session_id!==sess.session_id){nextPerson=null;clearPerson();$('#cPreTarget').value='me';}
+      if(!state.session||state.session.session_id!==sess.session_id){nextPerson=null;if($('#cReadingBadge'))$('#cReadingBadge').hidden=true;clearPerson();$('#cPreTarget').value='me';}
     state.session = sess;
       state.messages = res.j.messages || [];
       if (checkoutWindow && pendingOwner === memberToken()) {
@@ -656,7 +656,7 @@
   }
 
   /* ---------- 상담 전 확인 카드 (질문 차감 0회) ---------- */
-  var K_PRE = 'korenart_consult_prefill_v1';
+  var K_PRE = 'korenart_consult_prefill_v1_'+LANG;
   function preStore() { return jget(K_PRE) || {}; }
   function preDone(sid) { var m = preStore(); return !!(sid && m[sid]); }
   function markPreDone(sid) { if (!sid) return; var m = preStore(); m[sid] = Date.now(); try { var ks = Object.keys(m); if (ks.length > 30) { ks.sort(function (a, b) { return m[a] - m[b]; }); delete m[ks[0]]; } } catch (e) { } jset(K_PRE, m); }
@@ -682,7 +682,7 @@
     var nameEl = $('#cPreName'), dateEl = $('#cPreDate'), errEl = $('#cPreErr');
     var nm = String((nameEl && nameEl.value) || '').trim();
     var dt = String((dateEl && dateEl.value) || '').trim();
-    if (!nm || !dt) { if (errEl) { errEl.hidden = false; errEl.textContent = D.preNeed || ''; } try { (nm ? dateEl : nameEl).focus(); } catch (e) { } return; }
+    if (!dt || !dateEl.checkValidity()) { if (errEl) { errEl.hidden = false; errEl.textContent = D.preNeed || ''; } try { (nm ? dateEl : nameEl).focus(); } catch (e) { } return; }
     if (errEl) errEl.hidden = true;
     var tSel = $('#cPreTarget'); var tv = tSel ? tSel.value : 'me';
     var tl = tv === 'fam' ? D.preTargetFam : (tv === 'friend' ? D.preTargetFriend : D.preTargetMe);
@@ -691,10 +691,15 @@
     var timeEl = $('#cPreTime'), unkEl = $('#cPreTimeUnk');
     var tm = (unkEl && unkEl.checked) ? (D.preTimeUnknownTxt || '') : (String((timeEl && timeEl.value) || '') || (D.preTimeUnknownTxt || ''));
     var plEl = $('#cPrePlace'); var pl = String((plEl && plEl.value) || '').trim() || (D.preTimeUnknownTxt || '');
-    var msg = String(D.preMsgTpl || '{t} {n} {d} {c} {tm} {p}')
+    nm=nm||tl;var msg = String(D.preMsgTpl || '{t} {n} {d} {c} {tm} {p}')
       .replace('{t}', tl || '').replace('{n}', nm).replace('{d}', dt).replace('{c}', cl || '').replace('{tm}', tm).replace('{p}', pl);
     if(state.busy || !(sess.remaining_q>0))return;
-    nextPerson={sid:sess.session_id,info:msg};
+    var parts=dt.split('-').map(Number),time=unkEl&&unkEl.checked?'':timeEl&&timeEl.value||'',city=plEl&&plEl.value||'';
+    var input={y:parts[0],m:parts[1],d:parts[2],hour:time?+time.split(':')[0]:null,minute:time?+time.split(':')[1]:0,calendar:cv,tz:offsetAt(dt,time,city)};
+    if(input.tz===null){errEl.hidden=false;errEl.textContent=({en:'Select a time zone for the place of birth.',de:'Wählen Sie die Zeitzone des Geburtsorts.',fr:'Choisissez le fuseau horaire du lieu de naissance.',es:'Elige la zona horaria del lugar de nacimiento.'})[LANG];return;}
+    var context=profile(input,city);
+    if(!context){dateEl.reportValidity();errEl.hidden=false;errEl.textContent=D.preNeed;return;}
+    nextPerson={sid:sess.session_id,info:msg,context:context};badge(nm,dt);
     clearPerson();hidePreCard();setInputEnabled(true);
     $('#cPersonBar').hidden=false;
     $('#cPersonBar').querySelectorAll('[data-person]').forEach(function(el){
@@ -702,7 +707,51 @@
     });
     $('#cInput').focus();
   }
-  var nextPerson=null;
+  var nextPerson=null, retryId='', retryText='', coolUntil=0;
+  var profileText={
+    ko:['생년월일로 사주팔자와 별자리, 타로, 수비학을 함께 살펴봐요.','정밀 분석이 적용됐어요!'],
+    en:['Enter your date of birth to explore your birth chart, tarot, numerology and BaZi together.','Your reading is ready.'],
+    ja:['生年月日から四柱推命・九星気学と占星術、タロット、数秘術を総合的に読み解きます。','鑑定結果を反映しました。'],
+    zh:['輸入出生日期，綜合分析八字命理、星座、塔羅與生命靈數。','已套用您的詳細分析。'],
+    de:['Mit Ihrem Geburtsdatum verbinden wir Geburtshoroskop, Tarot, Numerologie und BaZi.','Ihre Analyse wurde übernommen.'],
+    fr:['Votre date de naissance permet de croiser thème astral, tarot, numérologie et BaZi.','Votre analyse a été intégrée.'],
+    es:['Con tu fecha de nacimiento combinamos tu carta natal, el tarot, la numerología y el BaZi.','Se ha incorporado tu análisis.']
+  }[LANG];
+  function badge(person,date){
+    var el=$('#cReadingBadge');if(!el)return;
+    el.hidden=false;el.textContent='✅ '+[person,date].filter(Boolean).join(' · ')+' — '+profileText[1];
+  }
+  function profile(input,place){
+    var c=window.FortuneEngine.computePillars(input);
+    if(!c.ok)return null;
+    var d=c.solar, n=String(d.y)+String(d.m)+String(d.d);
+    while(n.length>1&&!['11','22','33'].includes(n))n=String(Array.from(n).reduce(function(a,b){return a+Number(b)},0));
+    var sign=(d.m-1+(d.d>=[20,19,21,20,21,21,23,23,23,23,22,22][d.m-1]?1:0))%12;
+    return JSON.stringify({lang:LANG,solar:d,timeUnknown:c.unknownTime,tz:input.tz,place:place,pillars:c.pillars,lifePath:n,sunSignIndexFromCapricorn:sign}).slice(0,1500);
+  }
+  function offsetAt(date,time,place){
+    var fallback=LANG==='zh'?8:9;
+    if(!/^(en|fr|de|es)$/.test(LANG))return fallback;
+    var key=place.trim().toLowerCase().replace(/ /g,'_');
+    key=({'münchen':'berlin','hamburg':'berlin','frankfurt':'berlin','lyon':'paris','marseille':'paris','barcelona':'madrid','sevilla':'madrid','toronto':'toronto','boston':'new_york','san_francisco':'los_angeles','washington':'new_york','miami':'new_york','chicago':'chicago','seattle':'los_angeles','mexico_city':'mexico_city','ciudad_de_méxico':'mexico_city'})[key]||key;
+    var zone=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):[]).find(function(z){return z.toLowerCase()===key||z.toLowerCase().endsWith('/'+key);});
+    if(!zone&&key)return null;
+    var local=Date.parse(date+'T'+(time||'12:00')+'Z'), stamp=local;
+    var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone||Intl.DateTimeFormat().resolvedOptions().timeZone,timeZoneName:'longOffset'});
+    for(var i=0;i<3;i++){var m=fmt.formatToParts(stamp).find(function(v){return v.type==='timeZoneName'}).value.match(/([+-])(\d+):(\d+)/);
+      var off=m?(m[1]==='-'?-1:1)*(+m[2]+m[3]/60):0;stamp=local-off*3600000;}
+    return off;
+  }
+  function importReading(){
+    try{
+      var v=JSON.parse(sessionStorage.getItem('kp.reading.'+LANG));
+      if(!v||state.messages.length||Date.now()-v.at>1800000||!state.session||nextPerson)return;
+      var ctx=profile(v,'');if(!ctx)return;
+      var dt=[v.y,String(v.m).padStart(2,'0'),String(v.d).padStart(2,'0')].join('-');
+      nextPerson={sid:state.session.session_id,info:[v.name,dt].join(' '),context:ctx};
+      badge(v.name,dt);markPreDone(state.session.session_id);sessionStorage.removeItem('kp.reading.'+LANG);
+    }catch(_){}
+  }
   function clearPerson(){
     ['Name','Date','Place','Time'].forEach(function(key){var el=$('#cPre'+key);if(el){el.value='';el.disabled=false;}});
     if($('#cPreTimeUnk'))$('#cPreTimeUnk').checked=false;
@@ -712,6 +761,21 @@
   function wirePreCard() {
     var card=$('#cPreCard'),target=$('#cPreTarget');
     if(!card||!target)return;
+    var tag=doc.createElement('div');tag.id='cReadingBadge';tag.hidden=true;tag.style.cssText='padding:12px;border-radius:12px;background:#e6f8ee;color:#07542e;font-weight:800';card.before(tag);
+    var intro=doc.createElement('p');intro.textContent=profileText[0];card.prepend(intro);
+    if(/^(en|de|fr|es)$/.test(LANG)&&$('#cPrePlace')&&Intl.supportedValuesOf){
+      var places=doc.createElement('datalist');places.id='cPlaceZones';
+      for(var z of Intl.supportedValuesOf('timeZone')){var option=doc.createElement('option');option.value=z;places.appendChild(option);}
+      $('#cPrePlace').setAttribute('list',places.id);card.appendChild(places);
+    }
+    if(LANG==='ja'){
+      var era=doc.createElement('select');era.className='c-pre__in';era.id='cEra';
+      era.innerHTML='<option value="0">西暦</option><option value="2018">令和</option><option value="1988">平成</option><option value="1925">昭和</option><option value="1911">大正</option>';
+      var year=doc.createElement('input');year.type='number';year.min=1;year.placeholder='和暦の年';year.hidden=true;year.className='c-pre__in';
+      $('#cPreDate').before(era,year);
+      era.onchange=function(){year.hidden=!+era.value;};
+      year.oninput=function(){if(+year.value>0)$('#cPreDate').value=(+era.value+Number(year.value))+($('#cPreDate').value.slice(4)||'-01-01');};
+    }
     var controls=doc.createElement('div');controls.id='cPersonBar';controls.hidden=true;
     var words=({ko:['다음 질문에 적용','취소','대상을 바꾸면 새 정보가 다음 질문과 함께 전송됩니다. 이전 대화는 그대로 남습니다.'],en:['Use for next question','Cancel','New details are sent with your next question. Earlier messages stay in this chat.'],ja:['次の質問に適用','キャンセル','新しい情報は次の質問と一緒に送信されます。以前の会話は残ります。'],zh:['套用至下一個問題','取消','新資料會隨下一個問題送出，先前的對話會保留。'],de:['Für die nächste Frage übernehmen','Abbrechen','Die neuen Angaben werden mit Ihrer nächsten Frage gesendet. Der bisherige Verlauf bleibt erhalten.'],fr:['Utiliser pour la prochaine question','Annuler','Les nouvelles informations seront envoyées avec votre prochaine question. Les échanges précédents restent visibles.'],es:['Aplicar a la próxima pregunta','Cancelar','Los nuevos datos se enviarán con tu próxima pregunta. Los mensajes anteriores seguirán visibles.']})[LANG];
     var note=doc.createElement('p');note.textContent=words[2];controls.appendChild(note);
@@ -747,7 +811,7 @@
       else if (state.messages.length === 0 && !expired) { notice.hidden = true; }
       else notice.hidden = true;
     }
-    var needPre = (!expired) && ((Number(sess.remaining_q) || 0) > 0) && (state.messages.length === 0) && !preDone(sess.session_id);
+    importReading();var needPre = (!expired) && ((Number(sess.remaining_q) || 0) > 0) && (state.messages.length === 0) && !preDone(sess.session_id);
     $('#cPersonBar').hidden=!!(needPre||expired||!(sess.remaining_q>0));
     $('#cCancelPerson').hidden=!!needPre;
     if (needPre) { showPreCard(sess); }
@@ -775,9 +839,11 @@
   }
 
   function sendMessage(text) {
+    if(state.busy||Date.now()<coolUntil){if(!state.busy)$('#cInput').value=text;return;}
+    var person=nextPerson;
     if(nextPerson&&state.session&&nextPerson.sid===state.session.session_id){
       text=nextPerson.info+'\n'+text;
-      nextPerson=null;
+      /* Retain the profile until the session or person changes. */
     }
     var wantTts = !!state.autoTts; state.autoTts = false;   /* #71719 — 음성 질문이면 답변 완료 시 자동으로 🔊 TTS 읽기 */
     state.busy = true; setInputEnabled(false);
@@ -799,7 +865,9 @@
     var typingEl = $('#cTyping', aNode);
     scrollBottom();
 
-    var payload = { session_id: state.session.session_id, token: state.session.access_token, message: text };
+    if(retryText!==text||!retryId)retryId=crypto.randomUUID();
+    retryText=text;
+    var payload = { session_id: state.session.session_id, token: state.session.access_token, message: text, lang:LANG,client_msg_id:retryId,reading_context:person&&person.sid===state.session.session_id?person.context:'' };
     fetch(API + '/api/consult/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) {
         if (!res.ok) {
@@ -850,7 +918,7 @@
           setInputEnabled(true);
           return;
         }
-        /* done */
+        /* done */ retryId=retryText="";coolUntil=Date.now()+3000;
         var s = state.session;
         s.used_q = Number(fin.used_q) || (Number(s.used_q) + 1);
         s.remaining_q = (fin.remaining_q !== undefined && fin.remaining_q !== null) ? Number(fin.remaining_q) : Math.max(0, Number(s.max_q) - s.used_q);
@@ -1341,3 +1409,4 @@
 
   g.ConsultApp = { state: state, restore: restoreSession, openModal: openModal, buildPrint: buildPrint, loadSubCredits: loadSubCredits, fetchPending: fetchPending, autoOpen: onAutoOpenClick };
 })(window);
+

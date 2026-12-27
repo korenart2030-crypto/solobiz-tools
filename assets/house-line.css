@@ -1,0 +1,28 @@
+/* [KORENART #92909] 검색창 하단 하우스 1줄 배너. 외부 광고(AdSense) 코드·슬롯 절대 금지. */
+.house-line{
+  display:flex;align-items:center;gap:6px;box-sizing:border-box;
+  width:100%;max-width:760px;margin:2px auto 6px;padding:6px 10px;
+  min-height:38px;height:44px;max-height:56px;           /* 390px 모바일 한 줄 ≤56px */
+  background:#FFF9EC;border:1px solid #E2DAC7;border-radius:10px;
+  color:#15170F;text-decoration:none;
+  font-size:12.5px;font-weight:800;line-height:1.25;
+  white-space:nowrap;overflow:hidden;
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+.house-line:hover,.house-line:focus-visible{border-color:#10368B;outline:2px solid #10368B;outline-offset:2px}
+.house-line__ico{flex:0 0 auto;font-size:14px;line-height:1}
+.house-line__txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .18s ease}
+.house-line__go{flex:0 0 auto;color:#10368B;font-weight:900}
+@media (max-width:420px){
+  .house-line{height:42px;min-height:38px;padding:5px 9px;font-size:12px;margin:2px auto 5px}
+}
+@media (prefers-reduced-motion:reduce){ .house-line__txt{transition:none} }
+/* 구독자(무광고) = 숨김 — 첫 페인트 깜빡임 방지용 HTML 클래스 + adfree 표식 */
+html.kp-house-off [data-house-line],
+html.kn-adfree [data-house-line],
+html.mz-adfree [data-house-line],
+html.kpv15-paid [data-house-line],
+html.kp-paid-content [data-house-line],
+[data-house-line][hidden]{display:none!important}
+@media print{ [data-house-line]{display:none!important} }

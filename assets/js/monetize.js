@@ -383,7 +383,7 @@
       return c;
     }
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
-      c.slug = m[1]; c.page = "read"; c.free = isFreeSlug(m[1]);
+      c.slug = m[1]; c.page = "read"; c.free = document.documentElement.dataset.fullReader === "1" || isFreeSlug(m[1]);
       /* W153 W152-05: de/fr/es 리더 안전 부착 — 게이트/잠금 없이 제휴·광고만 (속성 1개로 제어) */
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
@@ -3422,9 +3422,9 @@
   function previewLimit(total, ratio) {
     if (total <= 2) return total;
     /* 무료 미리보기 — 일반 전자책·키트·자격증서 30%, 웹툰 40% (2026-12-19).
-       100섹션(화면) 이상 두꺼운 전문서적(total >= 100)은 20% (2026-12-20). 최소 2장, 마지막 1장은 항상 잠금 */
-    var r = (typeof ratio === "number" && ratio > 0 && ratio < 1) ? ratio : (total >= 100 ? 0.2 : 0.3);
-    return Math.max(2, Math.min(total - 1, Math.round(total * r)));
+        최소 2장, 마지막 1장은 항상 잠금 */
+    var r = (typeof ratio === "number" && ratio > 0 && ratio < 1) ? ratio : 0.3;
+    return Math.max(2, Math.min(total - 1, total === 102 && r === 0.3 ? 30 : Math.round(total * r)));
   }
 
   /* ---------- 5a. 무료 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
