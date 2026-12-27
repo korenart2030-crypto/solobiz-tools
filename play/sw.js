@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v55-20261228yut';
+const CACHE = 'korenart-play-pwa-v56-20261228band';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
