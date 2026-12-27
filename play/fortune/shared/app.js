@@ -548,6 +548,17 @@
         g.ConsultPromo.mount(root, { topic: _ct });
       }
     } catch (eCP) {}
+      try {
+        if (g.KPG5 && g.KPG5.mountShare) {
+          var _wr = r.today || {};
+          g.KPG5.mountShare(root, {
+            kind: 'fortune',
+            score: _wr.overallScore,
+            tier: (T && T.tierNames) ? T.tierNames[_wr.overallTier] : '',
+            hint: (T && T.tierHints) ? T.tierHints[_wr.overallTier] : ''
+          });
+        }
+      } catch (eS5) {}
   }
 
   /* ---------- Reviews (real D1 only, zero fake numbers) — 2026-12-23 ui5: ko/ja/zh 사주에도 동일 위젯 ---------- */
@@ -1140,6 +1151,23 @@
 
 
   /* ── 2026-12-24 — 통합 보관함 '다시 보기' (D1 저장 입력값으로 즉시 재계산 · 잠금 없음) ── */
+        function maybeWho() {
+        try {
+          var w = new URLSearchParams(location.search).get('who');
+          if (w !== 'self' && w !== 'family' && w !== 'friend') return;
+          var host = document.querySelector('#form-card');
+          if (!host) return;
+          var old = document.getElementById('g5-who-note');
+          if (old && old.parentNode) old.parentNode.removeChild(old);
+          var p = document.createElement('p');
+          p.id = 'g5-who-note'; p.className = 'g5-who-note'; p.setAttribute('role', 'note');
+          p.textContent = (window.KPG5 && window.KPG5.whoNote) ? window.KPG5.whoNote(w) : '';
+          host.insertBefore(p, host.firstChild);
+          window.__kpg5Who = w;
+          try { document.dispatchEvent(new CustomEvent('kpg5:who', { detail: { who: w } })); } catch (e2) {}
+          try { var y = document.getElementById('birth-year'); if (y && y.focus) y.focus({ preventScroll: true }); } catch (e3) {}
+        } catch (e) {}
+      }
   function maybeReplay() {
     try {
       var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
@@ -1175,6 +1203,7 @@
     initForm();
     renderCjOffers();
     maybeReplay();
+    maybeWho();
   });
 
   g.FortuneApp = { state: state, buildPayload: buildPayload, isLikelyMobile: isLikelyMobile, showToast: showToast, mountCounselorPanel: mountCounselorPanel, counselorCardHtml: counselorCardHtml, counselorPageSlice: counselorPageSlice };

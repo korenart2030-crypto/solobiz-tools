@@ -357,6 +357,7 @@
     rep.hidden = false;
     wiz.hidden = true;
     bindReport(rep);
+    try { if (window.KPG5 && KPG5.mountShare) KPG5.mountShare(rep, { kind: 'benefit', n: result.matched.length }); } catch (eS5) {}
     try { rep.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { rep.scrollIntoView(); }
     var h = document.getElementById('wzTitle') || rep;
     if (h && h.focus) { try { h.focus({ preventScroll: true }); } catch (e2) {} }

@@ -443,6 +443,7 @@
     var red = $('#btn-redraw', host); if (red) red.addEventListener('click', function () { resetTarot(true); });
     try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
     g.__tarotLastReport = r;
+    try { if (window.KPG5 && KPG5.mountShare) KPG5.mountShare(host, { kind: 'tarot', topic: (r.topicDef && r.topicDef.name) || '' }); } catch (eS5) {}
   }
   function resetTarot(scroll) {
     state.picked = []; state.topic = null; state.tarotReport = null;

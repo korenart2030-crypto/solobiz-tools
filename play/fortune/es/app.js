@@ -776,6 +776,7 @@
     renderAds();
     /* 2026-12-24 — AI 정밀 인생 상담 문맥 맞춤 카드 (무료: 섹션 사이 3장 + 끝 1장 · 구독자/광고없음: 끝 1장만) */
     try { if (g.ConsultPromo && g.ConsultPromo.mount) g.ConsultPromo.mount(root, { topic: 'general' }); } catch (eCP) {}
+    if(g.KPG5) g.KPG5.mountShare(root,{kind:'fortune'});
   }
 
   /* ---------- Reviews (real D1 only, zero fake numbers) ---------- */
@@ -1158,6 +1159,23 @@
     renderCjOffers();
 
   /* ── 2026-12-24 — 통합 보관함 '다시 보기' (D1 저장 입력값으로 즉시 재계산 · 잠금 없음) ── */
+        function maybeWho() {
+        try {
+          var w = new URLSearchParams(location.search).get('who');
+          if (w !== 'self' && w !== 'family' && w !== 'friend') return;
+          var host = document.querySelector('#form-card');
+          if (!host) return;
+          var old = document.getElementById('g5-who-note');
+          if (old && old.parentNode) old.parentNode.removeChild(old);
+          var p = document.createElement('p');
+          p.id = 'g5-who-note'; p.className = 'g5-who-note'; p.setAttribute('role', 'note');
+          p.textContent = (window.KPG5 && window.KPG5.whoNote) ? window.KPG5.whoNote(w) : '';
+          host.insertBefore(p, host.firstChild);
+          window.__kpg5Who = w;
+          try { document.dispatchEvent(new CustomEvent('kpg5:who', { detail: { who: w } })); } catch (e2) {}
+          try { var y = document.getElementById('birth-year'); if (y && y.focus) y.focus({ preventScroll: true }); } catch (e3) {}
+        } catch (e) {}
+      }
   function maybeReplay() {
     try {
       var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
@@ -1198,6 +1216,7 @@
     setTimeout(sanitizeLangLinks, 400);
     setTimeout(sanitizeLangLinks, 1500);
     maybeReplay();
+    if(window.KPG5)maybeWho();else setTimeout(maybeWho,0);
   });
 
   g.WesternFortuneApp = { state: state, analyze: E.analyze };
