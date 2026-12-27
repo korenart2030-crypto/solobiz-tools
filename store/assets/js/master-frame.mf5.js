@@ -161,7 +161,7 @@
   var T = L[LANG] || L.en;
   /* 2026-12-23 ui2 — 모바일 한 줄 헤더용 짧은 라벨(전체 라벨은 데스크톱·aria-label 에 유지) */
   var TS = {
-    ko: { login: '로그인', signup: '무료등록', logout: '로그아웃', myacct: '내 계정', start: '앱 설정' },
+    ko: { login: '로그인', signup: '가입', logout: '로그아웃', myacct: '내 계정', start: '앱 설정' },
     en: { login: 'Log in', signup: 'Sign up', logout: 'Log out', myacct: 'Account', start: 'Start' },
     ja: { login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ', start: '起動' },
     zh: { login: '登入', signup: '免費註冊', logout: '登出', myacct: '帳戶', start: '啟動' },
@@ -1349,7 +1349,7 @@
 
       /* 2026-12-23 ui2 — 모바일(≤900px) 컴팩트 언어 메뉴: 현재 언어 1버튼 + 7개국 목록 */
       var mlang = el('div', { class: 'mpf-langm', 'data-mpf': 'langm' });
-      var mlangBtn = el('button', { type: 'button', class: 'mpf-langm__btn', 'data-mpf': 'langm-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-langm-menu', 'aria-label': ({ ko: '언어', en: 'Language', ja: '言語', zh: '語言', de: 'Sprache', fr: 'Langue', es: 'Idioma' })[LANG] || 'Language' + ': ' + NATIVE[LANG] }, NATIVE[LANG] + ' ▾');
+      var mlangBtn = el('button', { 'data-short': LANG.toUpperCase() + ' ▾', type: 'button', class: 'mpf-langm__btn', 'data-mpf': 'langm-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'mpf-langm-menu', 'aria-label': ({ ko: '언어', en: 'Language', ja: '言語', zh: '語言', de: 'Sprache', fr: 'Langue', es: 'Idioma' })[LANG] || 'Language' + ': ' + NATIVE[LANG] }, NATIVE[LANG] + ' ▾');
       var mlangMenu = el('span', { class: 'mpf-langm__menu', id: 'mpf-langm-menu', role: 'menu', hidden: 'hidden' });
       LANGS.forEach(function (t) {
         var ma = el('a', { class: t === LANG ? 'is-on' : '', href: langHref(t), role: 'menuitem', hreflang: t, lang: t, 'data-mpf-lang-btn': t }, NATIVE[t]);
@@ -1511,3 +1511,5 @@
   else attach();
 })();
 
+
+(function(){if(document.getElementById('kp-mobile-spacing'))return;var style=document.createElement('style');style.id='kp-mobile-spacing';style.textContent="html body:has(#kphFloat) #maintabs.mtabs.is-collapsed{padding-block:2px!important;margin-block:0!important;min-height:0!important}\n@media(max-width:600px){\nhtml body:has(#kphFloat) > #mpf .mpf-row1 :is(.mpf-right,.mpf-util){gap:6px!important}\nhtml body:has(#kphFloat) > #mpf .mpf-row1 :is(.mpf-ubtn,.mpf-langm__btn){min-height:44px!important;min-width:44px!important;max-width:none!important;padding:0 4px!important;white-space:nowrap!important;flex-shrink:0!important;font-size:13px!important}\nhtml body:has(#kphFloat) > #mpf .mpf-row1 .mpf-lbl-s{white-space:nowrap!important;font-size:inherit!important}\n}\n@media(max-width:375px){\nhtml body:has(#kphFloat) > #mpf .mpf-row1 .mpf-langm__btn{font-size:0!important;width:44px!important}\nhtml body:has(#kphFloat) > #mpf .mpf-row1 .mpf-langm__btn:before{content:attr(data-short);font-size:13px!important}\n}\n@media(max-width:375px){html body:has(#kphFloat) > #mpf .mpf-row1 :is(.mpf-right,.mpf-util){gap:5px!important}html body:has(#kphFloat) > #mpf .mpf-row1 .mpf-ubtn{padding-inline:2px!important;font-size:12px!important}}\n@media(max-width:375px){html:is([lang^=fr],[lang^=de],[lang^=ja],[lang^=zh],[lang^=es],[lang^=en]) body:has(#kphFloat) > #mpf .mpf-row1 .mpf-brand .mpf-kp{display:none!important}html:is([lang^=fr],[lang^=de],[lang^=ja],[lang^=zh],[lang^=es],[lang^=en]) body:has(#kphFloat) > #mpf .mpf-row1 .mpf-brand:before{content:\"K\";font:900 19px/1 sans-serif;color:#10368b}html[lang^=fr] body:has(#kphFloat) > #mpf .mpf-row1 :is(.mpf-util,.mpf-right){gap:4px!important}html[lang^=fr] body:has(#kphFloat) > #mpf .mpf-row1 .mpf-ubtn{padding-inline:1px!important}}\n@media(max-width:450px){html:is([lang^=fr],[lang^=de]) body:has(#kphFloat) > #mpf .mpf-row1 .mpf-langm__btn{font-size:0!important;width:44px!important}html:is([lang^=fr],[lang^=de]) body:has(#kphFloat) > #mpf .mpf-row1 .mpf-langm__btn:before{content:attr(data-short);font-size:13px!important}html:is([lang^=fr],[lang^=de]) body:has(#kphFloat) > #mpf .mpf-row1 .mpf-ubtn--start .mpf-lbl-s{display:none!important}html:is([lang^=fr],[lang^=de]) body:has(#kphFloat) > #mpf .mpf-row1 .mpf-ubtn--start:before{content:\"⚙\";font-size:22px}}";document.head.appendChild(style);})();
