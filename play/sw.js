@@ -151,7 +151,7 @@ const CORE = [
   './shared/icons/icon-512.png',
   './shared/icons/icon-maskable-512.png',
   './shared/icons/apple-touch-icon.png',
-  '/assets/css/kp-classic-theme.css?v=ka20-6bcd8fecbea9b58f',
+  '/assets/css/kp-classic-theme.css?v=ka20-430a27a3962d5295',
   '/pet/shared/pet-mini-widget.css?v=ka20-460f4dc00fc74f36',
   '/pet/shared/pet-host.css?v=ka20-d8a60eb50522a0af',
   '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
@@ -235,6 +235,7 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
+  "/store/assets/js/vault.js": "ka20-e756b13ed458f4fb",
   "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
   "/play/shared/games-2d21acc04bac4f50.js": "ka20-2d21acc04bac4f50",
   "/play/shared/games-3f9054ce5ea56725.js": "ka20-3f9054ce5ea56725",
@@ -276,7 +277,7 @@ const PAGE_REVISIONS = {
   "/play/shared/duel.js": "r14missions",
   "/play/shared/games-af71837c1d61f346.js": "ka20-af71837c1d61f346",
   "/play/shared/games-8f94d28b0416a532.js": "ka20-8f94d28b0416a532",
-  "/assets/css/kp-classic-theme.css": "ka20-6bcd8fecbea9b58f",
+  "/assets/css/kp-classic-theme.css": "ka20-430a27a3962d5295",
   "/pet/shared/pet-mini-widget.css": "ka20-460f4dc00fc74f36",
   "/pet/shared/pet-host.css": "ka20-d8a60eb50522a0af",
   "/assets/css/kp-clean-white-skin.css": "ka20-086165417cb5d084",
@@ -302,12 +303,12 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/en.js": "ka20-bd4d45b158a8d32a",
   "/play/fortune/shared/consult-i18n/ja.js": "ka20-205f78a47fc932cd",
   "/play/fortune/shared/consult-i18n/zh.js": "ka20-e9f6e61323a37e41",
-  "/play/fortune/shared/consult-i18n/de.js": "ka20-9f0cdd03f79fb047",
-  "/play/fortune/shared/consult-i18n/fr.js": "ka20-9d7c3c3a046d23cb",
-  "/play/fortune/shared/consult-i18n/es.js": "ka20-ade7af6b21634c61",
+  "/play/fortune/shared/consult-i18n/de.js": "ka20-b5948cb8c83bccfa",
+  "/play/fortune/shared/consult-i18n/fr.js": "ka20-7495bf8926110069",
+  "/play/fortune/shared/consult-i18n/es.js": "ka20-3ab4e174cd09d48b",
   "/play/fortune/shared/consult.js": "ka20-3f4c53643ad08f22",
   "/store/assets/js/app.js": "ka20-57e6fb7dbb6e6590",
-  "/store/assets/js/member.fn1.js": "ka20-7d1123d1020c019c",
+  "/store/assets/js/member.fn1.js": "ka20-d143ba7ad1735f15",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
   "/pet/shared/i18n/ja.js": "ka20-85035ac92244a58b",
@@ -383,7 +384,7 @@ self.addEventListener('fetch', event => {
   // Match the complete URL within this deployment. Never reuse a different revision online.
   // Only static scripts. Old documents must request this release's exact script URL.
   const rev = PAGE_REVISIONS[info.path];
-  if (!info.page && /\.js$/.test(info.path) && /^ka20-[a-f0-9]{16}$/.test(rev || '')) {
+  if (!info.page && /\.(?:js|css)$/.test(info.path) && /^ka20-[a-f0-9]{16}$/.test(rev || '')) {
     const url = new URL(request.url);
     if (!url.search || /^\?v=[\w.-]+$/.test(url.search)) {
       const key = '?v=' + rev;

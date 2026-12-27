@@ -863,15 +863,8 @@
   var VAULT_K = 'kn_vault_items_v1_';
   var VAULT_HID = 'kn_vault_hidden_v1_';
   var VAULT_PEND = 'kn_vault_notify_v1';
-  var VAULT_NOTICE = {
-    ko: '내 보관함에 자동 저장됐어요! 언제든 다시 열어 보실 수 있어요',
-    en: 'Saved to My Vault automatically! You can reopen it anytime',
-    ja: 'マイ保管庫に自動保存しました！いつでもまた開けます',
-    zh: '已自動存入我的保管庫！隨時都能再次打開',
-    de: 'Automatisch in Ihrem Tresor gespeichert! Jederzeit wieder abrufbar',
-    fr: 'Enregistré automatiquement dans Mon coffre ! Rouvrez-le quand vous voulez',
-    es: '¡Guardado automáticamente en Mi baúl! Puede volver a abrirlo cuando quiera'
-  };
+  var VAULT_NOTICE = {"ko":"30일 동안 무료로 다시 보기","en":"Read again free for 30 days","ja":"30日間無料で再読できます","zh":"30 天內可免費重讀","de":"30 Tage kostenlos erneut lesen","fr":"Relisez gratuitement pendant 30 jours","es":"Vuelve a leer gratis durante 30 días"};
+  var SAVED_NOTICE = {"ko":"내 보관함에 저장했어요.","en":"Saved to My Vault.","ja":"マイ保管庫に保存しました。","zh":"已存入我的保管庫。","de":"In Ihrem Tresor gespeichert.","fr":"Enregistré dans votre coffre.","es":"Guardado en tu baúl."};
   function vaultKindOf(slug, title) {
     return (/comic|webtoon|manhwa|manga/i.test(String(slug || '')) || /웹툰|webtoon|ウェブトゥーン|條漫|bande dessinée|webcómic|cómic/i.test(String(title || ''))) ? 'webtoon' : 'book';
   }
@@ -895,12 +888,18 @@
       return { title: title, cover_url: cover, reader_url: 'https://korenart.kr/read/' + rslug + '/', store_url: '' };
     } catch (e) { return null; }
   }
+  function vaultLanguage(slug, record) {
+    if (record && record.lang) return String(record.lang).toLowerCase().split('-')[0];
+    var match = String(record && record.store_url || '').match(/^(?:https:\/\/korenart\.kr)?\/store\/p\/(ko|en|ja|zh|de|fr|es)\//);
+    return match ? match[1] : uniqueBookLang[slug];
+  }
+  var uniqueBookLang = {"ai-praxis-de":"de","arbeitsrecht-kuendigung-de":"de","ausbildung-berufsschule-de":"de","auto-gebrauchtwagen-de":"de","auto-unfall-de":"de","bafoeg-studium-de":"de","bewerbung-de":"de","buergergeld-wohngeld-de":"de","chess-guide-de":"de","einbuergerung-staatsangehoerigkeit-de":"de","elternzeit-kindergeld-de":"de","erbe-schenkung-de":"de","erben-schenken-de":"de","fahrrad-ebike-de":"de","flug-pauschalreise-de":"de","fuehrerschein-umtausch-de":"de","grundsteuer-reform-de":"de","handwerk-bauvertrag-de":"de","heizung-waermepumpe-de":"de","hund-katze-kosten-de":"de","krankenkasse-wechsel-de":"de","kredit-baufinanzierung-de":"de","mieter-kaution-de":"de","pflege-eltern-de":"de","rente-vorsorge-de":"de","scheidung-unterhalt-de":"de","schulden-privatinsolvenz-de":"de","schwerbehinderung-de":"de","selbststaendig-kleinunternehmer-de":"de","solar-balkonkraftwerk-de":"de","sterbefall-bestattung-de":"de","steuer-check-de":"de","verbraucherrecht-de":"de","vereinsrecht-ehrenamt-de":"de","versicherungen-de":"de","wohneigentum-weg-de":"de","aws-clf-en":"en","aws-saa-en":"en","azure-az104-en":"en","cert-aws-aif-c01":"en","cert-aws-clf-c02":"en","cert-aws-saa-c03":"en","cert-comptia-a-core2":"en","cert-comptia-a-plus-220-1201":"en","cert-comptia-netplus":"en","cert-comptia-secplus":"en","cert-pmp-en":"en","cfa-l1-en":"en","chess-en":"en","chess-guide-en":"en","cna-care-en":"en","comptia-aplus-en":"en","comptia-net-en":"en","comptia-sec-en":"en","cpa-far-en":"en","finra-sie-en":"en","go-en":"en","jlpt-en":"en","korean-topik1":"en","medical-bill-audit":"en","nclex-rn-en":"en","poker-holdem-en":"en","quick-save-099":"en","sat-math-en":"en","sat-rw-en":"en","topik2-en":"en","unpaid-invoice-72h":"en","us-billionaire-clause":"en","us-billionaire-mechanic-ex-bride":"en","us-credit-mortgage-free":"en","us-credit-mortgage":"en","us-deposit-2x-reverse":"en","us-foreclosure-taxlien":"en","us-forgotten-veteran-tech-founder":"en","us-freelancer-tax":"en","us-janitor-bought-bank":"en","us-legal-shield":"en","us-midnight-heiress":"en","us-probono-majority-shareholder":"en","us-realtor-en":"en","us-rented-throat-master-tape":"en","us-retirement-401k":"en","us-rival-editors-fake-fiance":"en","us-secret-chef-empire":"en","us-silent-alibi-courtroom":"en","us-stolen-patent-direct":"en","ahorro-inversion-es":"es","alquiler-turistico-es":"es","alquiler-vivienda-es":"es","autonomo-renta-es":"es","ayuda-familia-es":"es","baja-medica-incapacidad-es":"es","bici-electrica-movilidad-es":"es","carnet-puntos-multas-es":"es","chess-guide-es":"es","coche-segunda-mano-es":"es","comunidad-propietarios-es":"es","crear-sl-autonomo-es":"es","criptomonedas-hacienda-es":"es","dependencia-mayores-es":"es","derechos-consumidor-es":"es","derechos-trabajador-es":"es","despido-paro-es":"es","discapacidad-derechos-es":"es","divorcio-pension-es":"es","empleada-hogar-es":"es","extranjeria-nacionalidad-es":"es","herencia-donacion-es":"es","herencias-donaciones-es":"es","hipoteca-compra-es":"es","hipoteca-vivienda-es":"es","ia-practica-es":"es","jubilacion-pension-es":"es","matrimonio-pareja-hecho-es":"es","perro-gato-ley-es":"es","placas-solares-es":"es","reclamaciones-vuelos-es":"es","rehabilitacion-energetica-es":"es","renta-irpf-declaracion-es":"es","segunda-oportunidad-deudas-es":"es","seguro-hogar-coche-es":"es","selectividad-ebau-es":"es","aidants-apa-ehpad-fr":"fr","association-1901-fr":"fr","auto-occasion-fr":"fr","caf-aides-famille-fr":"fr","chess-guide-fr":"fr","chien-chat-budget-fr":"fr","copropriete-syndic-fr":"fr","cpf-formation-fr":"fr","creation-micro-fr":"fr","credit-immo-ptz-fr":"fr","credit-immobilier-fr":"fr","divorce-pension-fr":"fr","droit-locataire-fr":"fr","droits-consommateur-fr":"fr","droits-salarie-fr":"fr","electricite-gaz-fr":"fr","epargne-livret-fr":"fr","etudes-bourses-fr":"fr","handicap-droits-fr":"fr","ia-pratique-fr":"fr","impot-revenus-declaration-fr":"fr","impots-auto-fr":"fr","location-meublee-lmnp-fr":"fr","majeur-protege-fr":"fr","mariage-pacs-fr":"fr","panneaux-solaires-fr":"fr","permis-conduire-points-fr":"fr","plus-values-immobilieres-fr":"fr","renovation-energetique-fr":"fr","retraite-trimestres-fr":"fr","rupture-chomage-fr":"fr","sante-mutuelle-fr":"fr","succession-donation-fr":"fr","taxe-fonciere-fr":"fr","titre-sejour-nationalite-fr":"fr","velo-electrique-aides-fr":"fr","boki2-jp":"ja","boki3-jp":"ja","cert-boki-jp":"ja","cert-fe-exam-jp":"ja","cert-fe-jp":"ja","cert-it-passport-jp":"ja","cert-otsu4-hazmat-jp":"ja","eisei-jp":"ja","fp2-jp":"ja","fp3-jp":"ja","go-igo-jp":"ja","gyoseishoshi-jp":"ja","holdem-jp":"ja","jp-akiya-auction":"ja","jp-appraiser-awakening":"ja","jp-banished-head-chef-ryotei":"ja","jp-divine-blacksmith-exile":"ja","jp-driver-hidden-zaibatsu":"ja","jp-expelled-hanabi-master-fireworks":"ja","jp-expelled-master-dyer-kimono":"ja","jp-isekai-apothecary-frontier":"ja","jp-original-sage-exile":"ja","jp-porter-dragon-knight":"ja","jp-rainy-station-architect-love":"ja","jp-shadow-bank-heiress":"ja","jp-tax-nisa-ja-free":"ja","jp-tax-nisa-ja":"ja","jp-unfair-dismissal-reverse":"ja","jp-unpaid-72h":"ja","jp-villainess-awake":"ja","kaigo-fukushi-jp":"ja","mahjong-jp":"ja","nursing-rn-jp":"ja","otsu4-jp":"ja","quick-save-200-jp":"ja","sharoushi-jp":"ja","shogi-guide-ja":"ja","shogi-jp":"ja","shoken-gaimuin-jp":"ja","taikyo-38":"ja","takken-jp":"ja","toeic-800-jp":"ja","toeic-900-jp":"ja","adsp-kr":"ko","attraction-style":"ko","auction-dividend-d14":"ko","baduk-guide-kr":"ko","bigdata-analyst-kr":"ko","camping-car":"ko","car-maintenance":"ko","care-worker-kr":"ko","cert-accounting":"ko","cert-baking-craftsman":"ko","cert-civil-admin":"ko","cert-civil-adminlaw":"ko","cert-civil-khistory":"ko","cert-civil-korean":"ko","cert-civil9-english":"ko","cert-comhal-1":"ko","cert-computer-skills-lv2":"ko","cert-comskill-kr":"ko","cert-confectionery-craftsman":"ko","cert-driver":"ko","cert-eip":"ko","cert-elec-kr":"ko","cert-electrical-engineer":"ko","cert-electrical":"ko","cert-electrician-craftsman":"ko","cert-engineer-info-processing":"ko","cert-fire-elec":"ko","cert-forklift-craftsman":"ko","cert-hazmat-craftsman":"ko","cert-hazmat-ind-eng":"ko","cert-industrial-safety":"ko","cert-info-proc-kr":"ko","cert-job-counselor-kr":"ko","cert-khistory-1st":"ko","cert-khistory-kr":"ko","cert-khistory":"ko","cert-korean-cooking-craftsman":"ko","cert-realestate2-kr":"ko","cert-realtor-1st":"ko","cert-realtor-all":"ko","cert-safety-kr":"ko","cert-social-worker-lv1":"ko","cert-sqld":"ko","daily-law":"ko","driver-license-kr":"ko","gift-inheritance-tax":"ko","go-baduk-kr":"ko","golf-90-kit":"ko","gostop-guide-kr":"ko","healthy-meeting-guide":"ko","housing-manager-kr":"ko","janggi-guide-kr":"ko","janggi-kr":"ko","jeonse-d30":"ko","jeonse-defense-kr":"ko","jeonse-shield-kit":"ko","kids-vocab-hanja":"ko","kr-adopted-son-hidden-heir":"ko","kr-audit-whistleblower":"ko","kr-campus-secret-contract-love":"ko","kr-coachman-god-queen-fall":"ko","kr-contract-atelier-ceo":"ko","kr-contract-empress-second-chance":"ko","kr-coward-coach-champion":"ko","kr-driver-tycoon-wife-fall":"ko","kr-f-rank-hunter-chronicle":"ko","kr-janitor-creditor-chairman":"ko","kr-midnight-penthouse-owner":"ko","kr-regression-ledger":"ko","kr-returned-heiress-ceo":"ko","kr-secret-stake-51":"ko","kr-vip-ward-director":"ko","kr-yearend-tax":"ko","loan-credit-refinance":"ko","math-csat-kr":"ko","music-hobby":"ko","ncs-core":"ko","njob-tax-reverse":"ko","nursing-rn-kr":"ko","parenting-teen-guide":"ko","pension-tax-saving":"ko","pet-care-guide":"ko","plant-care-kit":"ko","poker-holdem-kr":"ko","product-photo-kit":"ko","quick-save-990":"ko","realestate-auction":"ko","running-posture":"ko","self-interior":"ko","seller-margin-dashboard":"ko","senior-care":"ko","sidejob-tax-healthins":"ko","social-worker-kr":"ko","sqld-kr":"ko","tax-acct-kr":"ko","toeic-850-free":"ko","toeic-850":"ko","toeic-900-kr":"ko","travel-bangkok-chiangmai":"ko","travel-japan-cheat":"ko","used-car-check":"ko","yutnori-guide-kr":"ko","bookkeeper-zh":"zh","care-worker-zh":"zh","go-zh":"zh","gsat-chinese-zh":"zh","gsat-english-zh":"zh","gsat-math-zh":"zh","hk-mpf-tax-rent":"zh","jlpt-n1-zh":"zh","mahjong-guide-zh":"zh","nursing-rn-zh":"zh","quick-save-099-zh":"zh","toeic-850-zh":"zh","toeic-900-zh":"zh","tour-guide-zh":"zh","tw-broken-meridian-sword-sect-zh":"zh","tw-campus-band-first-love-zh":"zh","tw-civil-admin-zh":"zh","tw-deposit-defense":"zh","tw-empire-counter-zh":"zh","tw-etf-cashflow-free":"zh","tw-etf-cashflow":"zh","tw-foreclosure":"zh","tw-golden-eye-auction-zh":"zh","tw-golden-lion-return-zh":"zh","tw-hidden-heir-board-zh":"zh","tw-hidden-master-tea-empire-zh":"zh","tw-inheritance-3m":"zh","tw-labor-tax-zh":"zh","tw-life-ins-zh":"zh","tw-miracle-healer-zh":"zh","tw-mountain-god-porter-zh":"zh","tw-nightmarket-chef-secret-recipe-zh":"zh","tw-re-agent-zh":"zh","tw-realtor-zh":"zh","tw-reborn-heiress-zh":"zh","tw-silent-surgeon-heir-zh":"zh","tw-stolen-jade-heiress-zh":"zh","tw-stunt-king-return-zh":"zh","tw-trust-zh":"zh"};
   function vaultAutoSave(slug, method, meta) {
     try {
       slug = String(slug || '').trim(); if (!slug) return null;
       method = (method === 'owned') ? 'owned' : 'ticket';
-      var lang = (meta && meta.lang) ? String(meta.lang).toLowerCase().slice(0, 2) : '';
-      if (!lang || ['ko','en','ja','zh','de','fr','es'].indexOf(lang) < 0) lang = currentLang() || 'ko';
+      var lang = vaultLanguage(slug,meta);
+      if (!lang || lang !== (currentLang() || 'ko')) return null;
       var arr = vaultReadLocal(lang);
       var idx = -1;
       for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].slug === slug) { idx = i; break; }
@@ -938,8 +937,8 @@
       return { added: fresh, item: item };
     } catch (e) { return null; }
   }
-  function vaultQueueNotice() {
-    try { sessionStorage.setItem(VAULT_PEND, JSON.stringify({ at: Date.now(), lang: currentLang() || 'ko' })); } catch (e) {}
+  function vaultQueueNotice(pass) {
+    try { sessionStorage.setItem(VAULT_PEND, JSON.stringify({pass:pass, at: Date.now(), lang: currentLang() || 'ko' })); } catch (e) {}
   }
   function vaultBubble(msg, receipt) {
     var done = false, timer;
@@ -988,11 +987,12 @@
       var o = JSON.parse(raw);
       if (!o || !o.at || (Date.now() - Number(o.at)) > 30000) return;
       var lang = o.lang || currentLang() || 'ko';
-      var msg = VAULT_NOTICE[lang] || VAULT_NOTICE.ko;
+      if(lang!==(currentLang()||'ko'))return;
+      var msg = SAVED_NOTICE[lang]+(o.pass?' '+VAULT_NOTICE[lang]:'');
       vaultBubble(msg);
     } catch (e) {}
   }
-  function vaultNotifyNow() { vaultQueueNotice(); try { setTimeout(vaultFlushNotice, 900); } catch (e) {} }
+  function vaultNotifyNow(pass) { vaultQueueNotice(pass); try { setTimeout(vaultFlushNotice, 900); } catch (e) {} }
   function vaultSyncMember(member) {
     if (!member || typeof member !== 'object') return;
     var details = {};
@@ -1001,9 +1001,9 @@
     var fresh = 0;
     var own = member.owned_slugs || [];
     for (var j = 0; j < own.length; j++) { var r1 = vaultAutoSave(own[j], 'owned', details[own[j]] || null); if (r1 && r1.added) fresh++; }
-    var unl = member.unlocked_slugs || [];
-    for (var k = 0; k < unl.length; k++) { var r2 = vaultAutoSave(unl[k], 'ticket', details[unl[k]] || null); if (r2 && r2.added) fresh++; }
-    if (fresh > 0) vaultNotifyNow();
+    var addedPass=false, unl = member.unlocked_slugs || [];
+    for (var k = 0; k < unl.length; k++) { var r2 = vaultAutoSave(unl[k], 'ticket', details[unl[k]] || null); if (r2 && r2.added) {fresh++;addedPass=true;} }
+    if (fresh > 0) vaultNotifyNow(addedPass);
   }
 
   function toast(msg, ms) {

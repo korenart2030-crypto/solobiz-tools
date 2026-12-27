@@ -121,7 +121,7 @@ window.CONSULT_I18N = {
  "errExpired": "Der 72-Stunden-Zeitraum ist abgelaufen. Bitte starten Sie eine neue Beratung.",
  "errUpstream": "Der KI-Dienst ist gerade ausgelastet. Diese Frage wurde nicht angerechnet — bitte senden Sie sie gleich noch einmal.",
  "privacyLabel": "Datenschutzerklärung",
- "disclaimer": "Ein einmaliger KI-Bericht zur Selbstreflexion und Unterhaltung – ohne Vorhersage oder Garantie und kein Ersatz für medizinische, rechtliche oder finanzielle Beratung. Es findet keine Beratung durch eine Person statt.",
+ "disclaimer": "Ein einmaliger KI-Bericht zur Selbstreflexion und Unterhaltung – ohne Vorhersage oder Garantie und kein Ersatz für medizinische, rechtliche oder finanzielle Beratung. Es findet keine Beratung durch eine Person statt. Die Entscheidung liegt bei Ihnen.",
  "promoBadge": "🔮 KI-Lebensberatung · Empfohlen",
  "promoTitles": {
   "love": "Liebe — tiefer mit der KI-Lebensberatung",

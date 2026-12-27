@@ -16,7 +16,7 @@ const CORE = [
   '/manifest.fr.json?v=20261223d1',
   '/manifest.es.json?v=20261223d1',
   '/assets/favicon.svg?v=20261223d1',
-  '/assets/css/kp-classic-theme.css?v=ka20-6bcd8fecbea9b58f',
+  '/assets/css/kp-classic-theme.css?v=ka20-430a27a3962d5295',
   '/store/assets/css/site.fix2.css?v=ka20-ff31170bcef3d4e0',
   '/store/assets/css/catnav.css?v=ka20-1755290ac71e608d',
   '/store/assets/css/main-ui.css?v=ka20-554b840f7e059ab6',
@@ -38,7 +38,7 @@ const CORE = [
   '/assets/js/monetize.js?v=ka20-f31c2d14bc2eae89',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-7f4714d88aef35d3',
-  '/store/assets/js/member.fn1.js?v=ka20-7d1123d1020c019c',
+  '/store/assets/js/member.fn1.js?v=ka20-d143ba7ad1735f15',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -131,9 +131,10 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
+  "/store/assets/js/vault.js": "ka20-e756b13ed458f4fb",
   "/assets/wave15/js/kp-w156-midcards.js": "ka20-c367ee72fbd4d5b6",
   "/store/assets/js/reader-zoom.js": "20261224rz2",
-  "/assets/css/kp-classic-theme.css": "ka20-6bcd8fecbea9b58f",
+  "/assets/css/kp-classic-theme.css": "ka20-430a27a3962d5295",
   "/store/assets/css/site.fix2.css": "ka20-ff31170bcef3d4e0",
   "/store/assets/css/catnav.css": "ka20-1755290ac71e608d",
   "/store/assets/css/main-ui.css": "ka20-554b840f7e059ab6",
@@ -154,7 +155,7 @@ const PAGE_REVISIONS = {
   "/assets/js/monetize.js": "ka20-f31c2d14bc2eae89",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
   "/store/assets/js/member-data.js": "ka20-7f4714d88aef35d3",
-  "/store/assets/js/member.fn1.js": "ka20-7d1123d1020c019c",
+  "/store/assets/js/member.fn1.js": "ka20-d143ba7ad1735f15",
   "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
   "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
   "/pet/shared/pet-live-adapter.js": "ka20-83aaeb85588ac565",
@@ -176,9 +177,9 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/en.js": "ka20-bd4d45b158a8d32a",
   "/play/fortune/shared/consult-i18n/ja.js": "ka20-205f78a47fc932cd",
   "/play/fortune/shared/consult-i18n/zh.js": "ka20-e9f6e61323a37e41",
-  "/play/fortune/shared/consult-i18n/de.js": "ka20-9f0cdd03f79fb047",
-  "/play/fortune/shared/consult-i18n/fr.js": "ka20-9d7c3c3a046d23cb",
-  "/play/fortune/shared/consult-i18n/es.js": "ka20-ade7af6b21634c61",
+  "/play/fortune/shared/consult-i18n/de.js": "ka20-b5948cb8c83bccfa",
+  "/play/fortune/shared/consult-i18n/fr.js": "ka20-7495bf8926110069",
+  "/play/fortune/shared/consult-i18n/es.js": "ka20-3ab4e174cd09d48b",
   "/play/fortune/shared/consult.js": "ka20-3f4c53643ad08f22",
   "/store/assets/js/app.js": "ka20-57e6fb7dbb6e6590",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
@@ -256,7 +257,7 @@ self.addEventListener('fetch', event => {
   // Match the complete URL within this deployment. Never reuse a different revision online.
   // Only static scripts. Old documents must request this release's exact script URL.
   const rev = PAGE_REVISIONS[info.path];
-  if (!info.page && /\.js$/.test(info.path) && /^ka20-[a-f0-9]{16}$/.test(rev || '')) {
+  if (!info.page && /\.(?:js|css)$/.test(info.path) && /^ka20-[a-f0-9]{16}$/.test(rev || '')) {
     const url = new URL(request.url);
     if (!url.search || /^\?v=[\w.-]+$/.test(url.search)) {
       const key = '?v=' + rev;
