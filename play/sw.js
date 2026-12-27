@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v48-20261227dock';
+const CACHE = 'korenart-play-pwa-v49-20261227prjcovers';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -57,7 +57,7 @@ const CORE = [
   '/play/shared/ticket-loop.js?v=ka20-8fd7a139457b87fd',
   '/play/shared/play.css?v=ka27-wk2',
   '/play/shared/master-frame.css?v=ka20-7d192969940b936f',
-  '/play/shared/master-frame.mf5.js?v=ka20-5c551d05048337c7',
+  '/play/shared/master-frame.mf5.js?v=ka20-da9961e875274521',
   './__app-start-sync.html',
   '/play/shared/lang.js?v=ka20-1bb819d785f0ebf0',
   '/play/shared/appmode.js?v=ka20-eedb37cc96001bae',
@@ -250,7 +250,7 @@ const PAGE_REVISIONS = {
   "/play/shared/ticket-loop.js": "ka20-8fd7a139457b87fd",
   "/play/shared/play.css": "ka27-wk2",
   "/play/shared/master-frame.css": "ka20-7d192969940b936f",
-  "/play/shared/master-frame.mf5.js": "ka20-5c551d05048337c7",
+  "/play/shared/master-frame.mf5.js": "ka20-da9961e875274521",
   "/play/shared/lang.js": "ka20-1bb819d785f0ebf0",
   "/play/shared/appmode.js": "ka20-eedb37cc96001bae",
   "/play/shared/exit-guard.js": "ka20-fe3ec1ce5d99c34a",
@@ -306,7 +306,7 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-a25112a69ea04836",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-d8473facbaf3a138",
   "/play/fortune/shared/consult.js": "ka20-3f4c53643ad08f22",
-  "/store/assets/js/app.js": "ka20-301d0d57b80139ac",
+  "/store/assets/js/app.js": "ka20-594b70f3c505deff",
   "/store/assets/js/member.fn1.js": "ka20-25793ff47f1118f3",
   "/pet/shared/pet-app.js": "ka20-fdee024dc0283a76",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
