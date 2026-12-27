@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v53-20261228reader';
+const CACHE = 'korenart-play-pwa-v54-20261228growth';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -49,7 +49,7 @@ const CORE = [
   './tarot/shared/cards.js?v=20261223u1',
   './tarot/shared/config.js?v=20261223u1',
   './tarot/shared/partners.js?v=ka20-69abbca099810766',
-  './tarot/shared/app.js?v=20261224fa1',
+  './tarot/shared/app.js?v=ka20-070167fa60a8a6e2',
   './tarot/shared/sub-modal.ub2.js?v=ka20-68962ffbdf2506e3',
   './privacy.html',
   './account-deletion.html',
@@ -249,7 +249,7 @@ const PAGE_REVISIONS = {
   "/play/tarot/shared/cards.js": "20261223u1",
   "/play/tarot/shared/config.js": "20261223u1",
   "/play/tarot/shared/partners.js": "ka20-69abbca099810766",
-  "/play/tarot/shared/app.js": "20261224fa1",
+  "/play/tarot/shared/app.js": "ka20-070167fa60a8a6e2",
   "/play/tarot/shared/sub-modal.ub2.js": "ka20-68962ffbdf2506e3",
   "/play/shared/adfree.js": "ka20-fee04636e689604d",
   "/play/shared/ticket-loop.js": "ka20-07b2eb1b021415bb",

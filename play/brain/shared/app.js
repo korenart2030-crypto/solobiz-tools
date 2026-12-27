@@ -732,6 +732,7 @@
     $('#report').innerHTML = html;
     $('#btn-share').addEventListener('click', doShare);
     $('#btn-retake').addEventListener('click', startTest);
+    try { if (window.KPG5 && KPG5.mountShare) KPG5.mountShare($('#report'), { kind: 'brain', age: r.brainAge, top: r.topPct }); } catch (eS5) {}
   }
 
   /* ---------- 공유(복사) ---------- */
