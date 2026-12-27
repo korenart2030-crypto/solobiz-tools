@@ -300,7 +300,7 @@ window.WESTERN_CONTENT.de = {
      "key": "games",
      "icon": "🎮",
      "tool": "games",
-     "title": "GAMEOK Gratis-Spiele & Rätsel",
+     "title": "KORENART PLAY Gratis-Spiele & Rätsel",
      "desc": "100 kostenlose Spiele — Karten, Schach, Go, Sudoku, Worträtsel — ohne Anmeldung."
     },
     {

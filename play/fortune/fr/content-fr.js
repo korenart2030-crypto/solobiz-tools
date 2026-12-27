@@ -300,7 +300,7 @@ window.WESTERN_CONTENT.fr = {
      "key": "games",
      "icon": "🎮",
      "tool": "games",
-     "title": "Jeux & énigmes gratuits GAMEOK",
+     "title": "Jeux & énigmes gratuits KORENART PLAY",
      "desc": "100 jeux gratuits — cartes, échecs, go, sudoku, mots — sans inscription."
     },
     {

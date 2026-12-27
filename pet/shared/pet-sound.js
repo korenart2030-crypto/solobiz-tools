@@ -90,7 +90,15 @@
         a.onended = function () { if (active === a) stop(); };
         a.onerror = a.onended;
         a.src = '/pet/assets/voice/' + lang + '/' + spoken + '.mp3';
-        a.volume = .87;
+        // Only the spoken clip gets the lighter character tone. Keep animal effects at native speed.
+        a.volume = .76;
+        try {
+          if ("preservesPitch" in a || "webkitPreservesPitch" in a) {
+            a.preservesPitch = false;
+            a.webkitPreservesPitch = false;
+            a.defaultPlaybackRate = a.playbackRate = 1.14;
+          }
+        } catch (_) {}
         try {
           var voice = a.play();
           if (voice && voice.catch) voice.catch(a.onended);

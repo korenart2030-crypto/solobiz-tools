@@ -414,7 +414,7 @@
         { key: 'brain', icon: '🧠', title: '腦年齡測試', desc: '3 分鐘測出腦年齡 — 記憶、反應、邏輯三關，免費免註冊。', url: 'https://korenart.kr/play/brain/zh/' },
         { key: 'benefit', icon: '💸', title: '隱藏補助・退稅 30 秒診斷', desc: '選年齡、家庭與情況，找出你可能符合的補助與退稅。', url: 'https://korenart.kr/play/benefit/zh/' },
         { key: 'tarot', icon: '🔮', title: '免費塔羅・解夢', desc: '選主題、抽三張牌 — 今日運勢與夢境解析全免費。', url: 'https://korenart.kr/play/tarot/zh/' },
-        { key: 'games', icon: '🎮', title: 'GAMEOK 免費遊戲・益智', desc: '花牌、象棋、圍棋、數獨、文字拼圖 100 款，免註冊免費玩。', url: 'https://korenart.kr/play/zh/' }
+        { key: 'games', icon: '🎮', title: 'KORENART PLAY 免費遊戲・益智', desc: '花牌、象棋、圍棋、數獨、文字拼圖 100 款，免註冊免費玩。', url: 'https://korenart.kr/play/zh/' }
       ]
     },
     reviews: {

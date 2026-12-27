@@ -121,7 +121,7 @@ window.CONSULT_I18N = {
  "errExpired": "La période de conservation de 72 heures est terminée. Veuillez commencer une nouvelle consultation.",
  "errUpstream": "Le service IA est momentanément chargé. Cette question n’a pas été décomptée — veuillez la renvoyer dans un instant.",
  "privacyLabel": "Politique de confidentialité",
- "disclaimer": "Un rapport de réflexion ponctuel rédigé par IA, pour la lucidité et le divertissement — sans prédiction ni garantie, sans valeur médicale, juridique ou financière.",
+ "disclaimer": "Un rapport de réflexion ponctuel rédigé par IA, pour la lucidité et le divertissement — sans prédiction ni garantie, sans valeur médicale, juridique ou financière. Aucun conseiller humain n’intervient.",
  "promoBadge": "🔮 Conseil IA Vie & Avenir · Recommandé",
  "promoTitles": {
   "love": "Amour — aller plus loin avec le Conseil IA Vie & Avenir",

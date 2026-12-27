@@ -37,7 +37,7 @@
       else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
     };
     var soundScript = document.createElement('script');
-    soundScript.src = '/pet/shared/pet-sound.js?v=20261226r8';
+    soundScript.src = '/pet/shared/pet-sound.js?v=ka20-a86b35b948db04e9';
     (document.head || document.documentElement).appendChild(soundScript);
   }
   var VERSION = '2026-12-25-w9';
