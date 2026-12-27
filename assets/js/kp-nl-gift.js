@@ -71,7 +71,7 @@
     if (d.getElementById('kpnlgift-css')) return;
     var st = d.createElement('style'); st.id = 'kpnlgift-css';
     st.textContent = [
-      '.kpnl-ov{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(15,23,42,.58);overflow:auto;-webkit-overflow-scrolling:touch}',
+      '.kpnl-ov{position:fixed;inset:0;z-index:2147483646;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(15,23,42,.58);overflow:auto;-webkit-overflow-scrolling:touch}',
       '.kpnl-card{position:relative;z-index:2;width:100%;max-width:420px;box-sizing:border-box;margin:auto;padding:22px 18px 16px;border-radius:20px;background:#FFFFFF;color:#0F172A;text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Hiragino Sans","Microsoft JhengHei",Arial,sans-serif}',
       '.kpnl-ov.is-granted .kpnl-card{border:2px solid #F59E0B;background:linear-gradient(180deg,#FFFBEB 0%,#FFFFFF 42%)}',
       '.kpnl-pet{display:block;width:88px;height:88px;margin:0 auto 8px;border-radius:50%;object-fit:cover;background:#FEF3C7;box-shadow:0 6px 16px rgba(180,83,9,.25);animation:kpnl-pop .55s cubic-bezier(.2,1.4,.4,1) both}',
