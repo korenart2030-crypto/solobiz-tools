@@ -843,7 +843,7 @@
         esc({ kr: "전체 상품 목록 페이지", en: "All products (static page)", jp: "全商品リスト", cn: "全部商品列表" }[state.lang]) +
         "</a></li>";
     }
-    $("#footerContact").innerHTML = esc(t("footer_contact")) + ': <a href="mailto:korenart2030@gmail.com">korenart2030@gmail.com</a>';
+    $("#footerContact").innerHTML = esc(t("footer_contact")) + ': <a href="mailto:help@korenart.kr">help@korenart.kr</a>';
   }
 
   /* ------------------------------------------------ events */

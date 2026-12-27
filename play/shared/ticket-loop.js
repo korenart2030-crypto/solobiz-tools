@@ -2138,7 +2138,12 @@
   else if (document.readyState === 'interactive') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
   else setTimeout(boot, 0);
 
-  window.KTlLoop = {
+  function attend7(){
+    changeSession();
+    if(!hasSession())return Promise.resolve(null);
+    return request('reward/status').then(function(r){return r && r.attend7 || null;}).catch(function(){return null;});
+  }
+  window.KTlLoop = {attend7:attend7,
     shopSession:shopSession,shopVisit:shopVisit,shopUsed:shopUsed,
     lang: LANG, t: t, TX: TX,
     total: total, badgeText: badgeText, refreshBadges: refreshBadges, bumpBadges: bumpBadges,
