@@ -2081,6 +2081,7 @@
       var s3h = document.createElement('div'); s3h.className = 'ktl-sect'; s3h.setAttribute('data-kp-step', '3'); s3h.textContent = t('step3'); box.appendChild(s3h);
       var subRow = row(t('subT'), t('subS'), t('subB'), function () {
         try { if (window.KP && KP.track) KP.track('sub_cta_click', { from: 'ticket_modal', lang: LANG }); } catch (e0) {}
+        closeModal();
         if (typeof kpSubModalOpen === 'function' && kpSubModalOpen()) return;
         location.href = kpSubUrl();
       }, { 'data-ktl-sub': '1' });

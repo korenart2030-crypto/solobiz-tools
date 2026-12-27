@@ -352,7 +352,7 @@
   g.addEventListener('storage', function(e) {
     if (e.key !== K_SESSION || !e.newValue || !checkoutWindow || Date.now() > pendingUntil ||
         pendingOwner !== memberToken() || state.session) return;
-    var s = jget(K_SESSION);
+    var s = localConsultSession();
     if (!s || s.lang !== LANG || !s.session_id || !s.access_token) return;
     pendingUntil = 0;
     restoreSession();
@@ -454,9 +454,16 @@
       enterChat(res.j, []);
     }).catch(function () { busy(false); failed(D.errGeneric); });
   }
+  function sameConsultLanguage(item) {
+    return !!item && String(item.lang || '').trim().toLowerCase().split(/[-_]/)[0] === LANG;
+  }
+  function localConsultSession() {
+    var saved = jget(K_SESSION);
+    return sameConsultLanguage(saved) && saved.session_id && saved.access_token ? saved : null;
+  }
   function onStartClick() {
     if (state.session) { enterChat(state.session, state.messages); return; }
-    var saved = jget(K_SESSION);
+    var saved = localConsultSession();
     if (saved && saved.session_id) { restoreSession(); return; }
     openModal();
   }
@@ -464,13 +471,16 @@
     var obj = { session_id: s.session_id, access_token: s.access_token, lang: s.lang || LANG, topic: s.topic || state.topic };
     jset(K_SESSION, obj);
   }
-  function clearSaved() { ldel(K_SESSION); }
+  function clearSaved() { if (localConsultSession()) ldel(K_SESSION); }
 
   function restoreSession() {
-    var saved = jget(K_SESSION);
+    var saved = localConsultSession();
     if (!saved || !saved.session_id || !saved.access_token) return;
     apiGet('/api/consult/session/' + encodeURIComponent(saved.session_id), saved.access_token).then(function (res) {
+      var current = localConsultSession();
+      if (!current || current.session_id !== saved.session_id || current.access_token !== saved.access_token) return;
       if (res.status !== 200 || !res.j || !res.j.ok) { clearSaved(); return; }
+      if (!sameConsultLanguage(res.j.session) || String(res.j.session.id) !== String(saved.session_id)) { clearSaved(); openModal(); return; }
       var s = res.j.session;
       var sess = { session_id: s.id, access_token: saved.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
       state.session = sess;
@@ -823,7 +833,7 @@
         } else {
           showChatNotice(D.errGeneric);
           setInputEnabled(true);
-          if (jget(K_SESSION)) restoreSession();
+          if (localConsultSession()) restoreSession();
         }
       });
   }
@@ -1048,7 +1058,9 @@
   }
   function renderLibraryList(list) {
     var body = $('#cLibraryBody'); if (!body) return;
-    if (!list || !list.length) { body.innerHTML = '<p class="c-lib-empty">' + esc(D.libraryEmpty) + '</p>'; return; }
+    list = Array.isArray(list) ? list.filter(sameConsultLanguage) : [];
+    state._libList = list;
+    if (!list.length) { body.innerHTML = '<p class="c-lib-empty">' + esc(D.libraryEmpty) + '</p>'; return; }
     var h = '<ul class="c-lib-list">';
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
@@ -1062,7 +1074,6 @@
     }
     h += '</ul>';
     body.innerHTML = h;
-    state._libList = list;
     $$('[data-view-sid]', body).forEach(function (b) {
       b.addEventListener('click', function () {
         var sid = b.getAttribute('data-view-sid');
@@ -1073,9 +1084,11 @@
     });
   }
   function openLibrarySession(item) {
+    if (!sameConsultLanguage(item)) return;
     apiGet('/api/consult/session/' + encodeURIComponent(item.id), item.access_token).then(function (res) {
       if (res.status !== 200 || !res.j || !res.j.ok) return;
       var s = res.j.session;
+      if (!sameConsultLanguage(s) || String(s.id) !== String(item.id)) return;
       var sess = { session_id: s.id, access_token: item.access_token, lang: s.lang, topic: s.topic, max_q: s.max_q, used_q: s.used_q, remaining_q: s.remaining_q, expires_at: s.expires_at, status: s.status, expired: s.expired };
       saveSession({ session_id: sess.session_id, access_token: sess.access_token, lang: sess.lang, topic: sess.topic });
       enterChat(sess, res.j.messages || []);
@@ -1210,7 +1223,7 @@
   function introAd() {
     var card=doc.getElementById('cCard');
     if (!card || !g.KPInline || !doc.getElementById('consultAdUnit') ||
-        memberToken() || state.session || jget(K_SESSION) || location.search || location.hash ||
+        memberToken() || state.session || localConsultSession() || location.search || location.hash ||
         g.KPInline.hidden() || (g.KPV15 && g.KPV15.state() !== 'free')) return;
     var node=g.KPInline.mount(card.parentNode,card,'ad','consult-intro');
     if(!node)return;
@@ -1223,7 +1236,7 @@
       g.removeEventListener('storage',check);
     }
     function check() {
-      if(memberToken() || state.session || jget(K_SESSION) || g.KPInline.hidden() ||
+      if(memberToken() || state.session || localConsultSession() || g.KPInline.hidden() ||
         doc.querySelector('#cChat:not([hidden]),.c-lib-item')) {
         remove();
         return;
@@ -1257,7 +1270,7 @@
       return;
     }
     if (query('paid') === '1') { setTimeout(function () { petSayAutoHint(); if (memberToken()) fetchPending(); }, 700); }
-    if (jget(K_SESSION)) { restoreSession(); }
+    if (localConsultSession()) { restoreSession(); }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();

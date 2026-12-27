@@ -720,10 +720,15 @@
     });
   }
 
+  function sameConsultLanguage(item) {
+    return !!item && String(item.lang || '').trim().toLowerCase().split(/[-_]/)[0] === LANG;
+  }
   function paintConsult() {
     var box = app().querySelector('#vltConsultBody'); if (!box) return;
     if (!token()) { box.innerHTML = loginHtml(); return; }
     if (!state.consult.length) {
+      var count = app().querySelector('[data-vn="consult"]');
+      if (count) { count.hidden = true; count.textContent = ""; }
       box.innerHTML = '<div class="vlt-empty"><b>' + esc(D.consultEmptyTitle) + '</b><p>' + esc(D.consultEmptyDesc) + '</p>' +
         '<a href="' + esc(consultPath(LANG)) + '">' + esc(D.consultGo) + '</a></div>';
       return;
@@ -749,9 +754,9 @@
   function openConsult(id) {
     var it = null;
     for (var i = 0; i < state.consult.length; i++) if (String(state.consult[i].id) === String(id)) it = state.consult[i];
-    if (!it) return;
-    try { localStorage.setItem(K_CONSULT, JSON.stringify({ session_id: it.id, access_token: it.access_token, lang: it.lang || LANG, topic: it.topic || 'general' })); } catch (e) {}
-    location.href = consultPath(String(it.lang || LANG).toLowerCase());
+    if (!sameConsultLanguage(it) || !it.access_token || !token() || token() !== state.lastToken) return;
+    try { localStorage.setItem(K_CONSULT, JSON.stringify({ session_id: it.id, access_token: it.access_token, lang: LANG, topic: it.topic || 'general' })); } catch (e) { return; }
+    location.href = consultPath(LANG);
   }
 
   function paintVaultCounts() {
@@ -800,6 +805,7 @@
 
   function loadAll() {
     var tok = token();
+    if (state.lastToken !== tok) { state.consult = []; paintConsult(); }
     state.lastToken = tok;
     state.vault = readLocalAll();
     paintVaultList('books'); paintVaultList('games'); paintVaultCounts();
@@ -819,11 +825,12 @@
     var p3 = syncVaultItems(tok);
     var p4 = syncMemberBooks(tok);
     return Promise.all([p1, p2, p3, p4]).then(function (res) {
+      if (tok !== token() || tok !== state.lastToken) return;
       var r1 = res[0], r2 = res[1];
       if ((r1.j && r1.j.ok) || (r2.j && r2.j.ok)) {
         state.loaded = true;
         state.items = (r1.j && r1.j.ok && r1.j.items) ? r1.j.items : [];
-        state.consult = (r2.j && r2.j.ok && r2.j.sessions) ? r2.j.sessions : [];
+        state.consult = (r2.j && r2.j.ok && Array.isArray(r2.j.sessions)) ? r2.j.sessions.filter(sameConsultLanguage) : [];
         state.email = (r1.j && r1.j.email) || (r2.j && r2.j.email) || '';
         var em2 = app().querySelector('#vltEmail');
         if (em2) { em2.hidden = false; em2.textContent = '✉ ' + state.email; }
