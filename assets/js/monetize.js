@@ -152,7 +152,7 @@
       var off=hidden()||trial()||d.documentElement.matches('.kpv15-trial,.kp-adfree-trial');
       d.querySelectorAll('[data-kp-promo]').forEach(function(link){
         var p=link.closest(panels);
-        if(off||!p||p.closest(pay)||p.querySelector(pay)||p.querySelector('iframe,form[action*="pay"]'))link.remove();
+        if(off||!p||p.closest('#kpnlgift-ov')||p.closest(pay)||p.querySelector(pay)||p.querySelector('iframe,form[action*="pay"]'))link.remove();
       });
       if(off||/\/(?:checkout|payment)(?:\/|$)/.test(path))return;
       d.querySelectorAll(panels).forEach(function(p){
@@ -2594,13 +2594,19 @@
   window.kpHandlesReadingRewards = true;
   var PICKLE_GATE = { pending: false, hiddenAt: 0, mode: "" };
   var KP_RW_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
+  var KP_MISSION_PENDING_KEY = 'korenart_ai_mission_pending_v2';
+  var KP_MISSION_WAIT_MS = 21500;   /* 내부 대기 기준 — 화면에 숫자 노출 금지(G31) */
+  var KP_MISSION_RETRY_CAP = 5;
+  var kpMissionBusy = false, kpMissionRetryN = 0, kpMissionRetryTimer = 0, kpMissionNotifyAt = 0;
   function kpRwToken() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
-  function kpRwPost(path, payload) {
+  function kpRwPost(path, payload, opts) {
     var tk = kpRwToken();
     if (!tk) return Promise.resolve(null);
     var body = Object.assign({}, payload || {});
-    return fetch(KP_RW_API + path, { method: 'POST', redirect: 'error', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) })
-      .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; })
+    var init = { method: 'POST', redirect: 'error', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) };
+    if (opts && opts.keepalive) { try { init.keepalive = true; } catch (e0) {} }
+    return fetch(KP_RW_API + path, init)
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!j || typeof j !== 'object') j = {}; j.__status = r.status; return kpRwToken() === tk ? j : null; }); })
       .catch(function () { return null; });
   }
   function pickleClaimed() {
@@ -2623,62 +2629,114 @@
     } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("km:member")); } catch (e) {}
   }
-  var missionRequest = null;
   function missionLogin() {
     var hub = window.KORENART_MASTER_FRAME, member = window.KorenartMember;
     if (hub && hub.openAuth) hub.openAuth('login');
     else if (member && member.openSignup) member.openSignup();
     else location.assign('/store/member/' + (shareLang() === 'ko' ? '' : shareLang() + '/'));
   }
+  function kpMissionEarlyTxt(lang) {
+    try { return KP_EARLY_RETURN_TXT[lang] || KP_EARLY_RETURN_TXT.ko; } catch (e) { return ''; }
+  }
+  function kpMissionPending() {
+    var raw = '';
+    try { raw = sessionStorage.getItem(KP_MISSION_PENDING_KEY) || localStorage.getItem(KP_MISSION_PENDING_KEY) || ''; } catch (e) {}
+    if (!raw) { try { raw = localStorage.getItem(KP_MISSION_PENDING_KEY) || ''; } catch (e1) {} }
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : null; } catch (e2) { return null; }
+  }
+  function kpMissionSave(o) {
+    var raw = JSON.stringify(o);
+    try { localStorage.setItem(KP_MISSION_PENDING_KEY, raw); } catch (e) {}
+    try { sessionStorage.setItem(KP_MISSION_PENDING_KEY, raw); } catch (e1) {}
+  }
+  function kpMissionClear() {
+    try { localStorage.removeItem(KP_MISSION_PENDING_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(KP_MISSION_PENDING_KEY); } catch (e1) {}
+    try { localStorage.removeItem('korenart_ai_move_pending_v1'); } catch (e2) {}
+  }
+  function kpMissionNotify(txt, cls, mode) {
+    if (mode === 'gate') { var el = pickleAuxMsgEl(); if (el) { setPickleAuxMsg(txt, cls || ''); return; } }
+    try { toast(txt); } catch (e) {}
+  }
+  function kpMissionDone(j, wasGranted, o) {
+    kpMissionClear();
+    clearTimeout(kpMissionRetryTimer); kpMissionRetryTimer = 0; kpMissionRetryN = 0; kpMissionBusy = false;
+    PICKLE_GATE.pending = false; PICKLE_GATE.hiddenAt = 0;
+    var lang = (o && o.lang) || pageLang();
+    var pt = gateOfferTxt(lang);
+    var p = (window.KPTicketLedger && window.KPTicketLedger.refresh) ? window.KPTicketLedger.refresh() : null;
+    function after() {
+      try { refreshMemberUI(); } catch (e) {}
+      try { syncLangSlots(); } catch (e1) {}
+      try { if (document.getElementById('mz-gate')) fillGateDom(); } catch (e2) {}
+    }
+    if (p && typeof p.then === 'function') p.then(after, after); else after();
+    if (wasGranted && pt) kpMissionNotify(pt.ok, 'is-ok', o && o.mode);
+  }
+  function kpMissionRearm(o) {
+    if (kpMissionRetryN >= KP_MISSION_RETRY_CAP) return;
+    kpMissionRetryN++;
+    var now = Date.now();
+    o.startedAt = now; o.at = now; o.started = false;
+    kpMissionSave(o);
+    kpRwPost('/reward/mission_event', {action:'start', source:'ai_mission', lang: o.lang || pageLang()}, {keepalive:true}).then(function (j) {
+      if (!j) return;
+      if (j.ok === true && j.already === true) { kpMissionDone(j, false, o); return; }
+      if (j.ok === true && j.started === true) { var cur = kpMissionPending(); if (cur && Number(cur.startedAt) === now) { cur.started = true; kpMissionSave(cur); } return; }
+      if (j.__status === 401) kpMissionClear();
+    }).catch(function () {});
+    clearTimeout(kpMissionRetryTimer);
+    kpMissionRetryTimer = setTimeout(function () { try { kpMissionSettle(true); } catch (e) {} }, KP_MISSION_WAIT_MS);
+  }
+  function kpMissionSettle(force) {
+    if (kpMissionBusy || document.visibilityState === 'hidden') return;
+    var o = kpMissionPending(), tk = kpRwToken();
+    if (!o || !tk) return;
+    if (!o.lang) o.lang = pageLang();
+    if (Date.now() - Number(o.at || o.startedAt || 0) > 24 * 60 * 60 * 1000) { kpMissionClear(); return; }
+    if (force !== true && kpMissionNotifyAt && Date.now() - kpMissionNotifyAt < 1500) return;
+    kpMissionBusy = true;
+    kpRwPost('/reward/mission_event', {action:'return', source:'ai_mission', lang: o.lang}, {keepalive:true}).then(function (j) {
+      kpMissionBusy = false;
+      if (j === null) return;                       /* 일시 오류 — 키 유지, 다음 재진입에 재시도 */
+      if (j.__status === 401) { kpMissionClear(); return; }
+      if (j.ok === true && (j.granted === true || j.already === true)) { kpMissionDone(j, j.granted === true, o); return; }
+      if (j.__status === 410 || j.code === 'EXPIRED' || (j.error && j.error.code === 'EXPIRED')) { kpMissionClear(); kpMissionNotify(kpMissionEarlyTxt(o.lang), 'is-early', o.mode); return; }
+      if (j.__status === 400) return;
+      /* 425 EARLY · 활성 start 없음 — 서버가 activity 행을 지우므로 start 재장전 + 자동 재확인 (키 유지) */
+      kpMissionNotifyAt = Date.now();
+      kpMissionNotify(kpMissionEarlyTxt(o.lang), 'is-early', o.mode);
+      kpMissionRearm(o);
+    }).catch(function () { kpMissionBusy = false; });
+  }
   function pickleAuxStart(isGate) {
-    var pt = gateOfferTxt(shareLang());
-    if (!pt || PICKLE_GATE.pending || missionRequest) return;
+    var lang = pageLang();
+    var pt = gateOfferTxt(lang);
+    if (!pt) return;
     var session = kpRwToken();
     if (!session) { missionLogin(); return; }
-    PICKLE_GATE.pending = true;
-    PICKLE_GATE.hiddenAt = 0;
-    PICKLE_GATE.mode = isGate ? "gate" : "page";
-    missionRequest = {
-      session: session,
-      start: kpRwPost('/reward/mission_event', {action:'start',source:'ai_mission'})
-    };
+    if (pickleClaimed()) return;
+    var now = Date.now();
+    var o = { lang: lang, startedAt: now, at: now, started: false, mode: isGate ? 'gate' : 'page' };
+    kpMissionSave(o);
+    PICKLE_GATE.mode = o.mode; PICKLE_GATE.pending = true; PICKLE_GATE.hiddenAt = 0;
+    kpMissionRetryN = 0; kpMissionNotifyAt = 0; clearTimeout(kpMissionRetryTimer); kpMissionRetryTimer = 0;
     if (isGate) setPickleAuxMsg(pt.wait, "is-wait");
-  }
-  function pickleAuxLeave() {
-    if (PICKLE_GATE.pending) PICKLE_GATE.hiddenAt = Date.now();
-  }
-  function pickleAuxReturn() {
-    if (!PICKLE_GATE.pending || !PICKLE_GATE.hiddenAt || document.hidden || !missionRequest) return;
-    PICKLE_GATE.pending = false;
-    PICKLE_GATE.hiddenAt = 0;
-    var req = missionRequest, pt = gateOfferTxt(shareLang());
-    var inGate = PICKLE_GATE.mode === 'gate';
-    function notify(s,cls) {
-      if (inGate) setPickleAuxMsg(s,cls);
-      else toast(s);
-    }
-    req.start.then(function(started) {
-      if (!started || !started.ok || req.session !== kpRwToken()) return null;
-      return kpRwPost('/reward/mission_event', {action:'return',source:'ai_mission'});
-    }).then(function (j) {
-      if (req.session !== kpRwToken()) return;
-      if (!j || !j.ok || j.granted !== true) {
-        if (pt) notify(pt.early,'is-early');
-        return;
-      }
-      if (window.KPTicketLedger && window.KPTicketLedger.refresh) window.KPTicketLedger.refresh();
-      refreshMemberUI();
-      if (pt) notify(pt.ok,'is-ok');
-    }).catch(function(){ if (pt) notify(pt.early,'is-early'); })
-      .finally(function(){if (missionRequest === req) missionRequest=null;});
+    kpRwPost('/reward/mission_event', {action:'start', source:'ai_mission', lang: lang}, {keepalive:true}).then(function (j) {
+      if (!j) return;
+      if (j.ok === true && j.already === true) { kpMissionDone(j, false, o); return; }
+      if (j.ok === true && j.started === true) { var cur = kpMissionPending(); if (cur && Number(cur.startedAt) === now) { cur.started = true; kpMissionSave(cur); } return; }
+      if (j.__status === 401) kpMissionClear();
+    }).catch(function () {});
   }
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") pickleAuxLeave();
-    else pickleAuxReturn();
+    if (document.visibilityState !== "hidden") { try { kpMissionSettle(); } catch (e) {} }
   });
-  window.addEventListener("focus", function () { try { pickleAuxReturn(); } catch (e) {} });
-  window.addEventListener("blur", function () { try { pickleAuxLeave(); } catch (e) {} });
-  window.addEventListener("pagehide", function () { try { pickleAuxLeave(); } catch (e) {} });
+  window.addEventListener("focus", function () { try { kpMissionSettle(); } catch (e) {} });
+  window.addEventListener("pageshow", function () { try { kpMissionSettle(); } catch (e) {} });
+  document.addEventListener("kp:tickets-changed", function () { try { syncLangSlots(); } catch (e) {} });
+  setTimeout(function () { try { kpMissionSettle(); } catch (e) {} }, 0);
 
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("[data-mz-pickle-link]") : null;

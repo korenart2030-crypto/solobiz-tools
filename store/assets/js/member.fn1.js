@@ -1515,18 +1515,6 @@
     return '<p class="km-aimis__aux" data-km-aim-aux="1">' + esc(t.aux) + '</p>';
   }
 
-  function aiMissionGrantOnReturn(lang) {
-    var l = normLang(lang || currentLang());
-    return kpRwPost("/reward/mission_event", {action:"return", source:"ai_mission"}).then(function (j) {
-      if (j && j.ok === true && j.code === 'EARLY') { try { toast(KP_EARLY_RETURN_TXT[currentLang()] || KP_EARLY_RETURN_TXT.ko, 4200); } catch (e) {} return; }
-      if (!j || !j.ok || (!j.granted && !j.already)) return;
-      kpRwMarkPickleServer();
-      kpRwSetBalance(j);
-      if (j.granted) toast((AIM_TXT[l] || AIM_TXT.en).done, 5200);
-      try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e) {}
-    });
-  }
-
   function referralCardHtml(m, lang) {
     var ui = UI(lang);
     var link = m.referral_link || "";
@@ -2113,8 +2101,87 @@
     return "";
   }
 
-  var AI_MOVE_PENDING_KEY = "korenart_ai_move_pending_v1";
-  var aiMovePendingMem = null;
+  var AI_MOVE_PENDING_KEY = "korenart_ai_mission_pending_v2";
+  var AI_MOVE_LEGACY_KEY = "korenart_ai_move_pending_v1";
+  var AI_MOVE_WAIT_MS = 21500;   /* 내부 대기 기준 — 화면에 숫자 노출 금지(G31) */
+  var AI_MOVE_RETRY_CAP = 5;
+  var aiMoveBusy = false, aiMoveRetryN = 0, aiMoveRetryTimer = 0, aiMoveNotifyAt = 0;
+  function aiMovePendingRead() {
+    var raw = "";
+    try { raw = sessionStorage.getItem(AI_MOVE_PENDING_KEY) || localStorage.getItem(AI_MOVE_PENDING_KEY) || ""; } catch (e) {}
+    if (!raw) { try { raw = localStorage.getItem(AI_MOVE_PENDING_KEY) || ""; } catch (e1) {} }
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); return (o && typeof o === "object") ? o : null; } catch (e2) { return null; }
+  }
+  function aiMovePendingSave(o) {
+    var raw = JSON.stringify(o);
+    try { localStorage.setItem(AI_MOVE_PENDING_KEY, raw); } catch (e) {}
+    try { sessionStorage.setItem(AI_MOVE_PENDING_KEY, raw); } catch (e1) {}
+  }
+  function aiMovePendingClear() {
+    try { localStorage.removeItem(AI_MOVE_PENDING_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(AI_MOVE_PENDING_KEY); } catch (e1) {}
+    try { localStorage.removeItem(AI_MOVE_LEGACY_KEY); } catch (e2) {}
+  }
+  function aiMoveEarlyTxt(lang) {
+    var T = {
+      ko: "가입이 완료되면 자동으로 열람권이 들어와요! 아직 안 끝나셨다면 이어서 해 주세요.",
+      en: "Once your sign-up is complete, your passes arrive automatically! If you haven\u2019t finished yet, please continue where you left off.",
+      ja: "ご登録が完了すると、閲覧券が自動で届きます！まだの場合は、続きからお進みください。",
+      zh: "註冊完成後，閱覽券會自動入帳！如果還沒完成，請繼續完成即可。",
+      de: "Sobald Ihre Anmeldung abgeschlossen ist, kommen Ihre Lesepässe automatisch! Falls Sie noch nicht fertig sind, machen Sie dort einfach weiter.",
+      fr: "Dès que votre inscription est terminée, vos pass arrivent automatiquement ! Si ce n\u2019est pas encore fait, reprenez là où vous en étiez.",
+      es: "Cuando completes tu registro, los pases llegan automáticamente. Si aún no has terminado, continúa donde lo dejaste."
+    };
+    return T[normLang(lang)] || T.ko;
+  }
+  function aiMissionFinish(j, wasGranted, o) {
+    aiMovePendingClear();
+    clearTimeout(aiMoveRetryTimer); aiMoveRetryTimer = 0; aiMoveRetryN = 0; aiMoveBusy = false;
+    kpRwMarkPickleServer();
+    kpRwSetBalance(j);
+    var l = (j && j.lang && normLang(j.lang)) || (o && o.lang) || currentLang();
+    if (wasGranted) { try { toast((AIM_TXT[normLang(l)] || AIM_TXT.en).done, 5200); } catch (e) {} }
+    try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e1) {}
+    try { if (window.KPTicketLedger && window.KPTicketLedger.refresh) window.KPTicketLedger.refresh(); } catch (e2) {}
+  }
+  function aiMoveRearm(o) {
+    if (aiMoveRetryN >= AI_MOVE_RETRY_CAP) return;
+    aiMoveRetryN++;
+    var now = Date.now();
+    o.startedAt = now; o.at = now; o.started = false;
+    aiMovePendingSave(o);
+    kpRwPost("/reward/mission_event", {action:"start", source:"ai_mission", lang:o.lang || currentLang()}, {keepalive:true}).then(function (j) {
+      if (!j) return;
+      if (j.ok === true && j.already === true) { aiMissionFinish(j, false, o); return; }
+      if (j.ok === true && j.started === true) { var cur = aiMovePendingRead(); if (cur && Number(cur.startedAt) === now) { cur.started = true; aiMovePendingSave(cur); } return; }
+      if (j.__status === 401) aiMovePendingClear();
+    }).catch(function () {});
+    clearTimeout(aiMoveRetryTimer);
+    aiMoveRetryTimer = setTimeout(function () { try { aiMoveSettle(true); } catch (e) {} }, AI_MOVE_WAIT_MS);
+  }
+  function aiMoveSettle(force) {
+    if (window.KorenartGate || window.kpHandlesReadingRewards || document.visibilityState === "hidden") return;
+    if (aiMoveBusy) return;
+    var o = aiMovePendingRead();
+    if (!o || !kpRwTok()) return;
+    if (!o.lang) o.lang = currentLang() || htmlLang();
+    if (Date.now() - Number(o.at || o.startedAt || 0) > 24 * 60 * 60 * 1000) { aiMovePendingClear(); return; }
+    if (force !== true && aiMoveNotifyAt && Date.now() - aiMoveNotifyAt < 1500) return;
+    aiMoveBusy = true;
+    kpRwPost("/reward/mission_event", {action:"return", source:"ai_mission", lang: o.lang}, {keepalive:true}).then(function (j) {
+      aiMoveBusy = false;
+      if (j === null) return;                    /* 일시 오류 — 키 유지 */
+      if (j.__status === 401) { aiMovePendingClear(); return; }
+      if (j.ok === true && (j.granted === true || j.already === true)) { aiMissionFinish(j, j.granted === true, o); return; }
+      if (j.__status === 410 || j.code === "EXPIRED" || (j.error && j.error.code === "EXPIRED")) { aiMovePendingClear(); return; }
+      if (j.__status === 400) return;
+      /* 425 EARLY · 활성 start 없음 — 서버가 activity 행을 지우므로 start 재장전 + 자동 재확인 (키 유지) */
+      aiMoveNotifyAt = Date.now();
+      try { toast(aiMoveEarlyTxt(o.lang), 4200); } catch (e) {}
+      aiMoveRearm(o);
+    }).catch(function () { aiMoveBusy = false; });
+  }
   function aiMoveClickArmed(ev) {
     try {
       var a = ev && ev.target && ev.target.closest ? ev.target.closest("a[data-mz-pickle-link],a[data-mz-global-ai],a[data-pickle-link],a[data-global-ai]") : null;
@@ -2129,27 +2196,21 @@
       } catch (e1) {}
       if (!pickleEngineLang()) return;
       if (window.KorenartGate || window.kpHandlesReadingRewards || !kpRwTok()) return;
-      var lang = currentLang();
-      var pending = {lang:lang};
-      aiMovePendingMem = pending;
-      pending.start = kpRwPost("/reward/mission_event", {action:"start",source:"ai_mission"}).then(function (j) {
-        if (j && j.already) { kpRwMarkPickleServer(); kpRwSetBalance(j); }
-        if (j && j.started && aiMovePendingMem === pending) lsSet(AI_MOVE_PENDING_KEY, JSON.stringify({lang:lang}));
-        return !!(j && j.started);
-      });
+      if (missionAiDone()) return;
+      var lang = currentLang() || htmlLang();
+      var now = Date.now();
+      var o = { lang: lang, startedAt: now, at: now, started: false };
+      aiMovePendingSave(o);
+      aiMoveRetryN = 0; aiMoveNotifyAt = 0; clearTimeout(aiMoveRetryTimer); aiMoveRetryTimer = 0;
+      kpRwPost("/reward/mission_event", {action:"start", source:"ai_mission", lang:lang}, {keepalive:true}).then(function (j) {
+        if (!j) return;
+        if (j.ok === true && j.already === true) { aiMissionFinish(j, false, o); return; }
+        if (j.ok === true && j.started === true) { var cur = aiMovePendingRead(); if (cur && Number(cur.startedAt) === now) { cur.started = true; aiMovePendingSave(cur); } return; }
+        if (j.__status === 401) aiMovePendingClear();
+      }).catch(function () {});
     } catch (e) {}
   }
-  function aiMoveSettle() {
-    if (window.KorenartGate || window.kpHandlesReadingRewards || document.visibilityState === "hidden") return;
-    var o = aiMovePendingMem;
-    if (!o) { try { o = JSON.parse(lsGet(AI_MOVE_PENDING_KEY) || "null"); } catch (e) {} }
-    if (!o) return;
-    aiMovePendingMem = null;
-    lsDel(AI_MOVE_PENDING_KEY);
-    Promise.resolve(o.start || true).then(function (ok) {
-      if (ok && kpRwTok()) return aiMissionGrantOnReturn(o.lang || currentLang());
-    }).catch(function () {});
-  }
+
   function pickleBonusLeft() { return 0; }
 
   function copyReferralLink() {
@@ -2164,14 +2225,17 @@
 
   var KP_RW_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
   function kpRwTok() { return isLoggedIn() ? state.token : ''; }
-  function kpRwPost(path, payload) {
+  function kpRwPost(path, payload, opts) {
     var tk = kpRwTok();
     if (!tk) return Promise.resolve(null);
     var body = payload || {};
-    return fetch(KP_RW_API + path, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok || kpRwTok() !== tk) return null; return r.json().then(function (j) { return kpRwTok() === tk ? j : null; }); })
+    var init = { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify(body) };
+    if (opts && opts.keepalive) { try { init.keepalive = true; } catch (e0) {} }
+    return fetch(KP_RW_API + path, init)
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!j || typeof j !== 'object') j = {}; j.__status = r.status; return kpRwTok() === tk ? j : null; }); })
       .catch(function () { return null; });
   }
+
   function kpRwSetBalance(j) {
     if (!j || typeof j.free_credits !== 'number') return false;
     if (state.member) { state.member.free_credits = j.free_credits; try { lsSet(K.member, JSON.stringify(state.member)); } catch (e) {} }
@@ -3956,6 +4020,9 @@
     if (pi.type === "member") {
       document.addEventListener("km:member", function () { try { mountNav(); } catch (e) {} state.myBooksTried = false; });
       bootMemberPage();
+      window.addEventListener("pageshow", function () { try { aiMoveSettle(); } catch (e) {} });
+      setTimeout(function () { try { aiMoveSettle(); } catch (e) {} }, 500);
+      setTimeout(function () { try { aiMoveSettle(); } catch (e) {} }, 2500);
       return;
     }
     mountNav();

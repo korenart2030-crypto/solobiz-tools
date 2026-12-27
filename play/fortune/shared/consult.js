@@ -355,7 +355,7 @@
     var dest=new URL(url,location.href);
     if(dest.protocol!=='https:'||dest.username||dest.password||dest.port)return false;
     var frame=document.createElement('iframe');
-    if(!/^(?:buy[.]polar[.]sh|polar[.]sh|(?:[a-z0-9-]+[.])*pocketsflow[.]com)$/i.test(dest.hostname)){
+    if(!/^(?:(?:[a-z0-9-]+[.])*pocketsflow[.]com)$/i.test(dest.hostname)){
       var message=document.createElement('p');message.className='ksm-note';message.setAttribute('role','status');
       message.textContent=dest.hostname.endsWith('groble.im')?'결제 페이지로 이동합니다':label+' · '+dest.hostname;
       container.replaceChildren(message);message.scrollIntoView({block:'nearest'});
@@ -666,9 +666,12 @@
   function preStore() { return jget(K_PRE) || {}; }
   function preDone(sid) { var m = preStore(); return !!(sid && m[sid]); }
   function markPreDone(sid) { if (!sid) return; var m = preStore(); m[sid] = Date.now(); try { var ks = Object.keys(m); if (ks.length > 30) { ks.sort(function (a, b) { return m[a] - m[b]; }); delete m[ks[0]]; } } catch (e) { } jset(K_PRE, m); }
-  function showPreCard(sess) {
+  function showPreCard(sess, forNext) {
     var card = $('#cPreCard'); if (!card) return;
+    var goBtn = $('#cPreConfirm');
+    if (goBtn) goBtn.textContent = forNext ? (goBtn.getAttribute('data-lbl-next') || '') : (D.preConfirm || '');
     card.hidden = false;
+    try { doc.body.classList.add('c-pre-open'); } catch (e0) { }
     var msgs = $('#cMsgs'); if (msgs) msgs.style.display = 'none';
     var row = $('#cInputRow'); if (row) row.style.display = 'none';
     var vb = $('#cVoiceBar'); if (vb) vb.style.display = 'none';
@@ -678,6 +681,7 @@
   }
   function hidePreCard() {
     var card = $('#cPreCard'); if (card) card.hidden = true;
+    try { doc.body.classList.remove('c-pre-open'); } catch (e0) { }
     var msgs = $('#cMsgs'); if (msgs) msgs.style.display = '';
     var row = $('#cInputRow'); if (row) row.style.display = '';
     var vb2 = $('#cVoiceBar'); if (vb2) vb2.style.display = '';
@@ -788,15 +792,14 @@
     Array.from(target.options).forEach(function(opt){
       var button=doc.createElement('button');button.type='button';button.textContent=opt.text;button.dataset.person=opt.value;
       button.style.cssText='min-height:44px;padding:6px 12px;margin:3px;border:1px solid #10368b;border-radius:12px;color:#10368b;background:white';
-      button.onclick=function(){if(state.busy||!state.session||state.session.remaining_q<=0)return;clearPerson();target.value=opt.value;controls.hidden=true;cancel.hidden=false;showPreCard(state.session);};
+      button.onclick=function(){if(state.busy||!state.session||state.session.remaining_q<=0)return;clearPerson();target.value=opt.value;controls.hidden=true;cancel.hidden=false;showPreCard(state.session,true);};
       controls.appendChild(button);
     });
     card.before(controls);
     var cancel=doc.createElement('button');cancel.type='button';cancel.textContent=words[1];cancel.className='c-pre__edit';cancel.id='cCancelPerson';
     cancel.onclick=function(){clearPerson();hidePreCard();controls.hidden=false;setInputEnabled(true);};
     card.appendChild(cancel);target.addEventListener('change',clearPerson);
-    $('#cPreConfirm').textContent=words[0];
-    var b = $('#cPreConfirm'); if (b) b.addEventListener('click', confirmPre);
+    var b = $('#cPreConfirm'); if (b) { b.setAttribute('data-lbl-next', words[0] || ''); b.textContent = D.preConfirm || words[0] || ''; b.addEventListener('click', confirmPre); }
     var e = $('#cPreEdit'); if (e) e.addEventListener('click', function () { var n = $('#cPreName'); if (n) { try { n.focus(); } catch (x) { } } });
     var u = $('#cPreTimeUnk'); if (u) u.addEventListener('change', function () { var t = $('#cPreTime'); if (t) t.disabled = !!u.checked; });
   }

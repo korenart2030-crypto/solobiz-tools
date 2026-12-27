@@ -352,3 +352,5 @@ main { max-width: var(--max); margin: 0 auto; padding: 14px 12px 40px; }
 
 /* 2026-12-24 (#70116) — 빈 광고칸 접힘 · 무광고 구독자 광고박스 숨김 */
 .ad-slot[data-mz-state="collapsed"],html.kn-adfree #adbox-top{display:none !important}
+/* V60 PLAY UX F-04 — 두뇌 나이 검사 화면(stage)에서는 고정 ↑(#toTop)가 주 CTA(#btn-s1-ready 등)를 가리지 않게 숨김 */
+body[data-phase="stage"] #toTop{display:none!important;}
