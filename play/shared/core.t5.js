@@ -946,73 +946,119 @@
       e.stopPropagation();
       askForLogin();
     }, true);
+    var MISSION_PENDING_KEY = 'korenart_ai_mission_pending_v2';
+    var MISSION_WAIT_MS = 21500;   /* 내부 대기 기준 — 화면에 숫자 노출 금지(G31) */
+    var MISSION_RETRY_CAP = 5;
+    var MISSION_EARLY_TXT = {"ko":"가입이 완료되면 자동으로 열람권이 들어와요! 아직 안 끝나셨다면 이어서 해 주세요.","en":"Once your sign-up is complete, your passes arrive automatically! If you haven\u2019t finished yet, please continue where you left off.","ja":"ご登録が完了すると、閲覧券が自動で届きます！まだの場合は、続きからお進みください。","zh":"註冊完成後，閱覽券會自動入帳！如果還沒完成，請繼續完成即可。","de":"Sobald Ihre Anmeldung abgeschlossen ist, kommen Ihre Lesepässe automatisch! Falls Sie noch nicht fertig sind, machen Sie dort einfach weiter.","fr":"Dès que votre inscription est terminée, vos pass arrivent automatiquement ! Si ce n\u2019est pas encore fait, reprenez là où vous en étiez.","es":"Cuando completes tu registro, los pases llegan automáticamente. Si aún no has terminado, continúa donde lo dejaste."};
+    var missionBusy = false, missionRetryN = 0, missionRetryTimer = 0, missionNotifyAt = 0;
+    function missionPendingRead() {
+      var raw = '';
+      try { raw = sessionStorage.getItem(MISSION_PENDING_KEY) || localStorage.getItem(MISSION_PENDING_KEY) || ''; } catch (e) {}
+      if (!raw) { try { raw = localStorage.getItem(MISSION_PENDING_KEY) || ''; } catch (e1) {} }
+      if (!raw) return null;
+      try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : null; } catch (e2) { return null; }
+    }
+    function missionPendingSave(o) {
+      var raw = JSON.stringify(o);
+      try { localStorage.setItem(MISSION_PENDING_KEY, raw); } catch (e) {}
+      try { sessionStorage.setItem(MISSION_PENDING_KEY, raw); } catch (e1) {}
+    }
+    function missionPendingClear() {
+      try { localStorage.removeItem(MISSION_PENDING_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(MISSION_PENDING_KEY); } catch (e1) {}
+      try { sessionStorage.removeItem(K_MISSION); } catch (e2) {}
+    }
     function requestReward(tk, action) {
       var url = new URL(API, location.href);
       url.pathname = action ? '/api/reward/mission_event' : '/api/reward/status';
       url.search = ''; url.hash = '';
+      try { if (KP.lang) url.searchParams.set('lang', KP.lang); } catch (e0) {}
       var options = { method: action ? 'POST' : 'GET', redirect: 'error', cache: 'no-store', headers: { Authorization: 'Bearer ' + tk } };
       if (action) {
         options.headers['Content-Type'] = 'application/json';
-        options.body = JSON.stringify({ token: tk, source: 'ai_mission', action: action });
+        options.body = JSON.stringify({ token: tk, source: 'ai_mission', action: action, lang: KP.lang });
         options.keepalive = true;
       }
       return fetch(url.href, options).then(function (r) {
-        if (!r.ok) throw new Error('request');
-        return r.json();
-      }).then(function (j) {
-        if (!j || j.ok !== true || !tk || token() !== tk) throw new Error('request');
-        return j;
+        return r.json().catch(function () { return null; }).then(function (j) {
+          if (!j || typeof j !== 'object') j = {};
+          j.__status = r.status;
+          if (!tk || token() !== tk) throw new Error('request');
+          return j;
+        });
       });
     }
     function refreshReward(tk) {
       return requestReward(tk, null).then(function (j) {
+        if (j.ok !== true) { if (token() === tk) missionNotice(missionRetry); return; }
         if (token() !== tk || !Number.isSafeInteger(j.free_credits) || j.free_credits < 0) return; applyAccess(tk,j);
         var m = memberCached() || {};
         m.free_credits = j.free_credits;
         s('korenart_member_v1', JSON.stringify(m));
         if(window.KPTicketLedger&&KPTicketLedger.refresh)KPTicketLedger.refresh();
-
       }).catch(function () { if (token() === tk) missionNotice(missionRetry); });
     }
-    function forgetMission(m) {
-      if (m !== activeMission) return;
-      activeMission = null;
-      try { sessionStorage.removeItem(K_MISSION); } catch (e) {}
+    function missionEarlyNotice() {
+      var txt = MISSION_EARLY_TXT[KP.lang] || MISSION_EARLY_TXT.en || MISSION_EARLY_TXT.ko;
+      try { if (msg2) msg2.textContent = txt; } catch (e) {}
+      try { KP.toast(txt); } catch (e1) {}
     }
-    function onChange() {
-      var m = activeMission;
-      if (!m || document.visibilityState==='hidden' || m.checking || !m.left) return;
-      if (m.tk !== token()) { forgetMission(m); return; }
-      if (m.starting) { m.returned = true; return; }
-      m.checking = true;
-      requestReward(m.tk, 'return').then(function (j) {
-        if (m !== activeMission || m.tk !== token()) return;
-        if (j.granted !== true) {
-          forgetMission(m);
-          if (j.already === true) { forgetMission(m); syncMe(); return; }
-          if(msg2)msg2.textContent=KP.t('gateAiDesc');KP.toast(KP.t('gateAiDesc'));
-          return;
-        }
-        forgetMission(m);
-        if (m.offerId) offerMarkDone(m.offerId);
-        refreshReward(m.tk).then(function(){if(token()!==m.tk||!isAi())return;completeAll(m.gameId,j.credits);if(pending&&pending.id===m.gameId)finish(true);});
-
-
-
-
-      }).catch(function () {
-        if (m !== activeMission) return;
-        m.checking = false;
-        if (m.tk !== token()) forgetMission(m);
-        else missionNotice(missionRetry);
+    function missionDone(j, wasGranted, o) {
+      missionPendingClear();
+      clearTimeout(missionRetryTimer); missionRetryTimer = 0; missionRetryN = 0; missionBusy = false;
+      activeMission = null;
+      if (o && o.offerId) offerMarkDone(o.offerId);
+      var tk = token();
+      if (!tk) return;
+      refreshReward(tk).then(function () {
+        if (token() !== tk || !isAi()) return;
+        try { if (wasGranted) completeAll(o && o.gameId, j && j.credits); } catch (e) {}
+        try { refreshMission(); } catch (e1) {}
+        try { if (pending && o && pending.id === o.gameId) finish(true); } catch (e2) {}
       });
+    }
+    function missionRearm(o) {
+      if (missionRetryN >= MISSION_RETRY_CAP) return;
+      missionRetryN++;
+      var now = Date.now(), tk = token();
+      o.startedAt = now; o.at = now; o.started = false;
+      missionPendingSave(o);
+      if (tk) requestReward(tk, 'start').then(function (j) {
+        if (!j || j.ok !== true) return;
+        if (j.already === true) { missionDone(j, false, o); return; }
+        if (j.started === true) { var cur = missionPendingRead(); if (cur && Number(cur.startedAt) === now) { cur.started = true; missionPendingSave(cur); } }
+      }).catch(function () {});
+      clearTimeout(missionRetryTimer);
+      missionRetryTimer = setTimeout(function () { try { missionSettle(true); } catch (e) {} }, MISSION_WAIT_MS);
+    }
+    function missionSettle(force) {
+      if (document.visibilityState === 'hidden' || missionBusy) return;
+      var o = missionPendingRead(), tk = token();
+      if (!o || !tk) return;
+      if (!o.lang) o.lang = KP.lang || 'ko';
+      if (Date.now() - Number(o.at || o.startedAt || 0) > 24 * 60 * 60 * 1000) { missionPendingClear(); return; }
+      if (force !== true && missionNotifyAt && Date.now() - missionNotifyAt < 1500) return;
+      missionBusy = true;
+      requestReward(tk, 'return').then(function (j) {
+        missionBusy = false;
+        if (!j) return;
+        if (j.__status === 401) { missionPendingClear(); return; }
+        if (j.ok === true && (j.granted === true || j.already === true)) { missionDone(j, j.granted === true, o); return; }
+        if (j.__status === 410 || j.code === 'EXPIRED' || (j.error && j.error.code === 'EXPIRED')) { missionPendingClear(); return; }
+        if (j.__status === 400) return;
+        /* 425 EARLY · 활성 start 없음 — 서버가 activity 행을 지우므로 start 재장전 + 자동 재확인 (키 유지) */
+        missionNotifyAt = Date.now();
+        missionEarlyNotice();
+        missionRearm(o);
+      }).catch(function () { missionBusy = false; });
     }
     function bindListeners() {
       if (listenersOn) return; listenersOn = true;
-      function left(){if(activeMission)activeMission.left=true} window.addEventListener('blur',left);document.addEventListener('visibilitychange',function(){if(document.hidden)left();else onChange()});
-      window.addEventListener('focus', onChange);
-      window.addEventListener('pageshow', onChange);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) missionSettle(); });
+      window.addEventListener('focus', function () { missionSettle(); });
+      window.addEventListener('pageshow', function () { missionSettle(); });
     }
+
     function finish(unlocked) {
       var p = pending; pending = null;
       if (modal && modal.parentNode) modal.parentNode.removeChild(modal);
@@ -1323,19 +1369,15 @@
     }
     function checkReturn() {
       var tk = token();
-      if (tk && !activeMission) {
-        try {
-          if (sessionStorage.getItem(K_MISSION) === '1') {
-            activeMission = { tk: tk, gameId: '',left:true };
-            bindListeners();
-            onChange();
-            return;
-          }
-        } catch (e) {}
+      if (tk && missionPendingRead()) {
+        bindListeners();
+        missionSettle();
+        return;
       }
       if (isAi() || adFree()) return;
 
     }
+
     function openEmailKeep() {
       if (modal) finish(false);
       var box = KP.h('div', { class: 'gate__box', role: 'dialog', 'aria-modal': 'true' });
@@ -1392,29 +1434,21 @@
     function noteMissionClick(offer) {
       var tk = token();
       if (!tk) { askForLogin(); return false; }
-      if (activeMission && (activeMission.starting || activeMission.checking)) return false;
-      var m = { tk: tk, gameId: pending ? pending.id : '', offerId: offer && offer.id || '', starting: true, returned: false };
-      activeMission = m;
+      if (missionBusy) return false;
+      var now = Date.now();
+      var o = { lang: KP.lang || 'ko', startedAt: now, at: now, started: false, offerId: (offer && offer.id) || '', gameId: pending ? pending.id : '' };
+      missionPendingSave(o);
+      missionRetryN = 0; missionNotifyAt = 0; clearTimeout(missionRetryTimer); missionRetryTimer = 0;
       bindListeners();
       requestReward(tk, 'start').then(function (j) {
-        if (m !== activeMission || token() !== tk) return;
-        m.starting = false;
-        if (j.started !== true) {
-          forgetMission(m);
-          if (j.already === true) syncMe();
-          else missionNotice(missionRetry);
-          return;
-        }
-        try { sessionStorage.setItem(K_MISSION, '1'); } catch (e) {}
-        if (m.returned) onChange();
-      }).catch(function () {
-        if (m !== activeMission) return;
-        forgetMission(m);
-        if (token() === tk) missionNotice(missionRetry);
-      });
-      KP.track('offer_click', { partner: (offer && offer.partner) || '', id: m.offerId, from: 'funnel' });
+        if (token() !== tk || !j || j.ok !== true) { if (j && j.__status === 401) missionPendingClear(); return; }
+        if (j.already === true) { missionDone(j, false, o); return; }
+        if (j.started === true) { var cur = missionPendingRead(); if (cur && Number(cur.startedAt) === now) { cur.started = true; missionPendingSave(cur); } }
+      }).catch(function () {});
+      KP.track('offer_click', { partner: (offer && offer.partner) || '', id: o.offerId, from: 'funnel' });
       return true;
     }
+
     return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, expiryLabel:function(){return accessLabel}, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: syncMe, unlockAll: syncMe, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
   })();
 

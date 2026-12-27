@@ -78,7 +78,7 @@
 .g5-day.is-today{border-color:#C2410C;box-shadow:0 0 0 2px rgba(194,65,12,.15)}
 .g5-stamp__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:10px 0 0;padding:8px 12px;background:#C2410C;color:#fff;border:0;border-radius:12px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;text-align:center}
 .g5-stamp__btn[disabled]{opacity:.6;cursor:default}
-.g5-stamp__status{margin:6px 0 0;font-size:14.5px;font-weight:800;color:#0F172A;text-align:center;line-height:1.5}
+.g5-stamp__status{margin:6px 0 0;font-size:14.5px;font-weight:800;color:#0F172A;text-align:center;line-height:1.5;word-break:keep-all}
 .g5-stamp__status:empty{display:none}
 .g5-stamp__bonus{margin:6px 0 0;font-size:13.5px;color:#475569;font-weight:700;line-height:1.5}
 .g5-stamp__honest{margin:2px 0 0;font-size:12.5px;color:#6B7280;font-weight:700}

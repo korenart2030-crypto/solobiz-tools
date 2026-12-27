@@ -2,6 +2,8 @@
   'use strict';
   if (w.KPPetSnacks || w.GAMEOK_APP_MODE || d.documentElement.getAttribute('data-app-mode')==='store') return;
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
+  /* r18 — 대폭발 시청각 리액션 모듈 (유료/개근 간식 공통 · source 대사 분리) */
+  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=r18a1';
   const tk = 'korenart_member_token_v1';
   const copy = {
     ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","구독과 별도인 1회 결제입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 무료 열람권 1장과 게임머니 3,000만 냥을 함께 받아요. 열람권은 임시 열람용이며 책 소장이나 PDF 다운로드는 포함하지 않아요.","남은 간식 {n}개","간식 1개 주기","보상 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","무료 열람권 1장과 게임머니 3,000만 냥을 받았어요!","게임머니 보유 한도에 걸렸어요. 잔액에 여유가 생기면 두 보상을 함께 받을 수 있어요.","처리 상태를 확인해 주세요.","처리 상태를 확인해 주세요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.",""],
@@ -443,7 +445,13 @@
       else d.dispatchEvent(new CustomEvent('kp:nyang-changed', {detail:{after:s.balance_man,silent:true,noSync:true}}));
     } catch (_) {}
   }
-  function celebrate() {
+  function celebrate(source) {
+    /* r18 — 대폭발 시청각 리액션: 꽃잎·하트·반짝이 + 팡파레 + 황금 100% 게이지 + 24h 유지 버프 + 대사 분리.
+     *      source 'paid' = 유료 간식 대사 / 'attend7' = 7일 개근 무료 간식 대사. 모듈 없으면 기존 영수증 카드 폴백. */
+    const src = source === 'attend7' ? 'attend7' : 'paid';
+    if (w.KPSnackCelebrate && typeof w.KPSnackCelebrate.celebrateSnack === 'function') {
+      try { if (w.KPSnackCelebrate.celebrateSnack({ source: src, state: state })) return; } catch (_) {}
+    }
     const bubble = w.korenPetBubble;
     if (dialog && dialog.open) dialog.close();
     try {
@@ -520,7 +528,7 @@
     }
     busy = true;
     if (payload) { note = ''; render(); }
-    let receipt = false;
+    let receipt = false, receiptSource = '';
     try {
       const response = await fetch(api+'?lang='+lang, opts);
       const result = await response.json();
@@ -554,6 +562,10 @@
 
       const settled = state && state.pending && !s.pending && !s.granted;
       state = s;
+      /* r18 — 서버 pet_full_until(24h 행복 유지 버프)을 로컬 게이지에 반영 */
+      if (s.pet_full_until && w.korenPetCore && typeof w.korenPetCore.applyFullBuff === 'function') {
+        try { w.korenPetCore.applyFullBuff(s.pet_full_until); } catch (_) {}
+      }
       w.dispatchEvent(new CustomEvent('kplife:snack',{detail:{pending:!!s.pending,granted:!!s.granted}}));
       if((settled || s.duplicate) && signed() && amount(s.balance_man) && amount(s.free_credits))balances(s);
       active = true;
@@ -567,6 +579,7 @@
         shown.add(payload.grant_id);
         balances(s);
         receipt = true;
+        receiptSource = s.source === 'attend7' ? 'attend7' : 'paid';
       }
     } catch (_) {
       if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';} }
@@ -579,7 +592,7 @@
         else {
           render();
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
-        if (receipt) celebrate();
+        if (receipt) celebrate(receiptSource);
         else resumeIfReady();
           schedule();
         }
@@ -662,6 +675,14 @@
     if (mounted) return;
     mounted = true;
     style();
+    try {
+      if (!w.KPSnackCelebrate && !d.getElementById('kp-snack-celebrate-src')) {
+        const sc = d.createElement('script');
+        sc.id = 'kp-snack-celebrate-src';
+        sc.src = celebrateSrc;
+        (d.head || d.documentElement).appendChild(sc);
+      }
+    } catch (_) {}
     if(saved()){choice=saved();resume=true;}
     watch();
     if(location.hash==='#snack-login'){

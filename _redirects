@@ -45,6 +45,11 @@
 /voicenotes/ja/privacy                /voicenotes/privacy/ja/   301
 /voicenotes/zh/privacy                /voicenotes/privacy/zh-tw/ 301
 
+# ── 5-b. V60-PAR-04 레거시 루트 /store/ → /store/ko/ 301 (구 12-17 카탈로그 진입 차단) ──
+/store                                /store/ko/                301
+/store/                               /store/ko/                301
+/store/index.html                     /store/ko/                301
+
 # ── 6. (추가) 슬래시 없는 새 페이지 주소 → 슬래시 주소 (대칭 보정) ──────────
 /voicenotes/en                        /voicenotes/en/           301
 /voicenotes/ja                        /voicenotes/ja/           301
@@ -59,7 +64,33 @@
 /voicenotes/privacy/de                /voicenotes/privacy/de/   301
 /voicenotes/privacy/fr                /voicenotes/privacy/fr/   301
 /voicenotes/privacy/es                /voicenotes/privacy/es/   301
+
+# ── 7. /read/job-interview-kit/en/ (Free English Preview) → US edition 정본 301 (V60 I-06) ──
+/read/job-interview-kit/en   /read/job-interview-kit-en/  301
+/read/job-interview-kit/en/  /read/job-interview-kit-en/  301
 /.codexignore / 301
 /AGENTS.md / 301
 /README.md / 301
 /store/README.md / 301
+
+# ── 7. 옛 gameok.net 게임 경로 → 게임 허브 301 (V60 I-22 · gameok.net/<game>/ → /play/<game>/ 404 복구) ──
+/play/hwatu /play/ko/ 301
+/play/hwatu/ /play/ko/ 301
+/play/gomoku /play/ko/ 301
+/play/gomoku/ /play/ko/ 301
+/play/holdem /play/ko/ 301
+/play/holdem/ /play/ko/ 301
+/play/sudoku /play/ko/ 301
+/play/sudoku/ /play/ko/ 301
+/play/yutnori /play/ko/ 301
+/play/yutnori/ /play/ko/ 301
+/play/janggi /play/ko/ 301
+/play/janggi/ /play/ko/ 301
+/play/baduk /play/ko/ 301
+/play/baduk/ /play/ko/ 301
+/play/omok /play/ko/ 301
+/play/omok/ /play/ko/ 301
+/play/mahjong /play/ko/ 301
+/play/mahjong/ /play/ko/ 301
+/play/chess /play/ko/ 301
+/play/chess/ /play/ko/ 301

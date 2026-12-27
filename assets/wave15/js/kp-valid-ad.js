@@ -126,7 +126,7 @@
       var off=hidden()||trial()||d.documentElement.matches('.kpv15-trial,.kp-adfree-trial');
       d.querySelectorAll('[data-kp-promo]').forEach(function(link){
         var p=link.closest(panels);
-        if(off||!p||p.closest(pay)||p.querySelector(pay)||p.querySelector('iframe,form[action*="pay"]'))link.remove();
+        if(off||!p||p.closest('#kpnlgift-ov')||p.closest(pay)||p.querySelector(pay)||p.querySelector('iframe,form[action*="pay"]'))link.remove();
       });
       if(off||/\/(?:checkout|payment)(?:\/|$)/.test(path))return;
       d.querySelectorAll(panels).forEach(function(p){

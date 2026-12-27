@@ -137,7 +137,8 @@
       introSeen: false,
       welcomeShownDay: '',
       simOffsetDays: 0, simNight: false,
-      excitedUntil: 0, greetUntil: 0
+      excitedUntil: 0, greetUntil: 0,
+      petFullUntil: ''
     };
   }
   function normalize(s) {
@@ -152,6 +153,7 @@
     if (typeof s.condDay !== 'string') s.condDay = '';
     if (typeof s.fullDoneDay !== 'string') s.fullDoneDay = '';
     if (typeof s.introSeen !== 'boolean') s.introSeen = false;
+    if (typeof s.petFullUntil !== 'string') s.petFullUntil = '';
     if (!s.nudges || typeof s.nudges !== 'object') s.nudges = d.nudges;
     if (!Array.isArray(s.feedDays)) s.feedDays = [];
     if (!Array.isArray(s.visitDays)) s.visitDays = [];
@@ -208,6 +210,22 @@
   }
 
   /* Settle: new day -> condition resets to the 15~20% start; record today's visit. */
+  /* r18 — 24시간 행복 유지 버프: 서버 pet_full_until(ISO) 까지 게이지 100% 고정(하락 정지) */
+  function petFullActive(s, now) {
+    if (!s || !s.petFullUntil) return false;
+    var t = Date.parse(s.petFullUntil);
+    return isFinite(t) && t > (now ? now.getTime() : Date.now());
+  }
+  function applyFullBuff(untilIso) {
+    var s = load(); if (!s) return null;
+    var t = Date.parse(untilIso || '');
+    if (!isFinite(t) || t <= Date.now()) return s;
+    s.petFullUntil = new Date(t).toISOString();
+    s.body = COND_MAX; s.mind = COND_MAX;
+    snapshotHistory(s, todayKey(nowOf(s)));
+    save(s);
+    return s;
+  }
   function settle(s, now) {
     now = now || nowOf(s);
     if (!s.adoptedAt) return s;
@@ -216,10 +234,15 @@
     if (!s.condDay) s.condDay = fk;
     if (s.condDay !== fk) {
       s.condDay = fk;
-      var st = dailyStartFor(fk);
-      s.body = st; s.mind = st;
-      s.fullDoneDay = '';
+      if (petFullActive(s, now)) { s.body = COND_MAX; s.mind = COND_MAX; }
+      else {
+        var st = dailyStartFor(fk);
+        s.body = st; s.mind = st;
+        s.fullDoneDay = '';
+      }
     }
+    /* 행복 유지 버프 중에는 게이지 하락 정지 = 100% 유지 */
+    if (petFullActive(s, now)) { s.body = COND_MAX; s.mind = COND_MAX; }
     s.lastSettledDay = t;
     if (s.activeDay !== t) { s.activeDay = t; s.activeSecondsToday = 0; }
     if (s.missedDays.indexOf(t) < 0 && s.visitDays.indexOf(t) < 0) s.visitDays.push(t);
@@ -712,7 +735,7 @@
     nowOf: nowOf, todayKey: todayKey, feedDayKey: feedDayKey, addDays: addDays, isNight: isNight, inPushWindow: inPushWindow,
     settle: settle, calcAffinity: calcAffinity, currentStage: currentStage, stageOfAffinity: stageOfAffinity,
     bumpStage: bumpStage, isHungry: isHungry, isFull: isFull, isLowCond: isLowCond, nextResetMs: nextResetMs,
-    adopt: adopt, feed: feed, pat: pat, applyEvent: applyEvent,
+    adopt: adopt, feed: feed, pat: pat, applyEvent: applyEvent, petFullActive: petFullActive, applyFullBuff: applyFullBuff,
     nudgeEligible: nudgeEligible, nudgeForDisplay: nudgeForDisplay, markNudgeShown: markNudgeShown,
     snoozeNudge: snoozeNudge, nudgePreview: nudgePreview, registerEmail: registerEmail, setSubscribed: setSubscribed,
     addActiveSeconds: addActiveSeconds, awardGameMoneyToState: awardGameMoneyToState,

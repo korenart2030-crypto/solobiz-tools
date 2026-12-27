@@ -8,6 +8,7 @@
   'use strict';
   var doc = document, g = window;
   var LANG = doc.documentElement.getAttribute('data-lang') || 'ko';
+  if (String(LANG).toLowerCase().indexOf('zh') === 0) LANG = 'zh';
   var I = (g.TAROT_I18N || {})[LANG] || {};
   var CARDS = ((g.TAROT_DATA || {})[LANG]) || {};
   var DREAMS = ((g.DREAM_DATA || {})[LANG]) || {};

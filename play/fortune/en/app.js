@@ -278,6 +278,8 @@
     state.report = report;
     g.__westernReport = report;
     renderReport(report);
+    /* V60 PLAY UX F-02 — 무료 운세 결과를 AI 상담 reading_context 로 넘김 (ko/ja/zh fortune/shared/app.js 와 같은 키). 서양식은 표준 오프셋+DST 체크박스라 실효 오프셋을 저장한다. */
+    try { sessionStorage.setItem('kp.reading.'+LANG,JSON.stringify({at:Date.now(),y:input.y,m:input.m,d:input.d,hour:input.timeUnknown?null:input.hour,minute:input.timeUnknown?0:input.minute,tz:input.dst?(input.tz+1):input.tz,calendar:'solar',leap:false,name:''})); } catch (_) {}
     handleConsent(consent, email, input, report);
     var rEl = $('#report');
     rEl.hidden = false;

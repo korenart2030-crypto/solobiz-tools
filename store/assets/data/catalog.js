@@ -24560,7 +24560,7 @@ window.STORE = {
      "3과목 68화면 — 공인중개사법령 및 중개실무(01~20) · 부동산공법(21~48) · 부동산공시법령 및 부동산 관련 세법(49~68)",
      "고난도·개정 포인트·다빈출 판례 60선(c01~c60) — 질문 → 정답/핵심 → 팁의 3칸 카드",
      "실전 100제(Q01~Q100) — 5지선다, 중개사법 34·부동산공법 34·공시세법 32문항, 정답 ①~⑤ 각 20문항, 해설 100(A01~A100)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 454 pages (100 screens) — 370 SVG figures · 99 saved checklists (604 items) · 8 formula cards · 20 comparison cards · 100 key cards · 78 tables · 100-link contents · 60 cases · 100 practice questions with solutions · Appendices A–G",
@@ -24969,7 +24969,7 @@ window.STORE = {
      "이론 3개 PART 64화면 — 요양보호 개론(01~18) · 의학·간호학적 기초지식(01~20) · 요양보호 각론(01~26)",
      "실기 핵심 동작 60선(c01~c60) — 질문 → 핵심 동작/정답 → 팁의 3칸 카드",
      "실전 CBT 100제(Q01~Q100) — 5지선다, 필기 50·실기 50문항, 정답 ①~⑤ 각 20문항, 해설 100(A01~A100)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 546 pages (100 screens) — 436 SVG figures · 99 saved checklists (603 items) · 7 formula cards · 20 comparison cards · 100 key cards · 60 tables · 100-link contents · 60 core practical skills · 100 CBT questions with solutions · Appendices A–G",
@@ -25374,7 +25374,7 @@ window.STORE = {
      "PART 1 인간 중심 돌봄의 기초 (15장) — 역할·업무 범위, 입소자 권리, 학대·방임·신고 의무, 의사소통, 감염관리, 안전·낙상·응급, 신체계통, 노화, 활력징후, 영양, 배설, 이동·체위·ROM, 피부·욕창, 만성질환, 치매·정신·임종",
      "PART 2 임상 술기 실전 (24장) — 손 위생·PPE, 침대 정리, 체위변경, 관절가동범위, 이동·보행, 활력징후, 식사·연하, 회음부·도뇨관, 배설, 목욕, 구강, 그루밍, 검체, 온열·냉요법, 억제대, 산소·기도, 응급, 입퇴원, 사후처치, 기록",
      "PART 3 25개 임상 술기 단계별 + PART 4 임상 핵심 60선(C01~C60) + PART 5 100문항 실전 모의고사(Q01~Q100)·해설 100(A01~A100)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 344 pages (100 screens) — 304 SVG figures · 99 saved checklists (589 items) · 65 tables · 7 calculation cards · 20 comparison cards · 100 key cards · 25 clinical skills · 60 clinical pearls · 100 practice questions with 100 explanations · Appendices A–G",
@@ -25581,7 +25581,7 @@ window.STORE = {
      "PART 1 학과 (p5~p18) — 6대 작업항목(신체돌봄·생활돌봄·가사처리·긴급 및 사고·가족지원·직업윤리)＋4대 공통과목(직업안전위생·업무윤리·환경보호·에너지절약)",
      "PART 2 술과 7대 항목 (p19~p38) — 401 생명징후 측정 · 402 성인 이물질 폐색 응급처치 · 403 성인 심폐소생술 · 404 배식 급식 및 투약 보조(비위관 투약 포함) · 405 머리감기·의복 교체 · 406 회음부 세척 및 유치도뇨관 청결 · 407 침대 오르내리기 및 휠체어 · 침상 목욕·환복 확장 · 갑·을·병 3세트 모의 출제",
      "PART 3 장기요양 1.0→2.0→3.0 (p39~p50) · PART 4 임상 간호 18편 (p51~p68) · PART 5 핵심 기억·실무 60선 (C01~C60, p69~p78) · PART 6 실전 100문항(Q01~Q100)＋100문항 상세 해설(A01~A100) (p79~p93) · 부록 A~G (p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 376 pages (100 screens) — 306 SVG figures · 99 saved checklists (604 items) · 80 tables · 9 calculation cards · 20 comparison cards · 100 key cards · 60 core memory cards · 7 practical skill items · 100 practice questions with 100 explanations · Appendices A–G",
@@ -25784,7 +25784,7 @@ window.STORE = {
      "PART 1 Domain 1.0 General Security Concepts(12%, p5~p11) — 통제 분류·유형, CIA·AAA·부인방지, 제로 트러스트, 물리 보안·기만 기술, 변경 관리, 암호화(대칭·비대칭·해시·솔팅·키 스트레칭·PFS·TPM/HSM), PKI·인증서·전자서명·블록체인",
      "PART 2 Threats, Vulnerabilities & Mitigations(22%, p12~p22) · PART 3 Security Architecture(18%, p23~p31) · PART 4 Security Operations(28%, p32~p46) · PART 5 Security Program Management & Oversight(20%, p47~p56)",
      "PART 6 15개 PBQ 시나리오(p57~p68) + PART 7 핵심 드릴 60선(C01~C60, p69~p78) + PART 8 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 378 pages (100 screens) — 303 SVG figures · 99 saved checklists (600 items) · 97 tables · 8 calculation cards · 20 comparison cards · 100 key cards · 15 PBQ scenarios · 60 core drills · 100 practice questions with 100 explanations · Appendices A–G",
@@ -26202,7 +26202,7 @@ window.STORE = {
      "필기 5과목 58화면 — 소프트웨어 설계(01~14) · 소프트웨어 개발(01~11) · 데이터베이스 구축(01~11) · 프로그래밍 언어 활용(01~11) · 정보시스템 구축 관리(01~11)",
      "실기 핵심 12유형(p63~p68) · 실전·약술형 핵심 60선(c01~c60, p69~p78) — 질문 → 정답 → 팁의 3칸 카드",
      "실전 모의고사 100제(Q01~Q100, p79~p88) — 5지선다, 정답 ①~⑤ 각 20문항, 과목 분포 15·20·19·21·15·10, 해설 100(a01~a100, p89~p93)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 536 pages (100 screens) — 307 SVG figures · 99 saved checklists (604 items) · 22 formula cards · 20 comparison cards · 100 key cards · 87 tables · 100-link contents · 60 short-answer drills · 100-question mock exam with 100 explanations · Appendices A–G",
@@ -26404,7 +26404,7 @@ window.STORE = {
      "필기 5과목 52화면 — 전기자기학(01~11) · 전력공학(12~22) · 전기기기(23~33) · 회로이론 및 제어공학(34~43) · 전기설비기술기준 KEC(44~52)",
      "실기 핵심 12유형(p57~p68) · 핵심 공식·KEC 암기 60선(c01~c60, p69~p78) — 질문 → 정답 → 팁의 3칸 카드",
      "실전 모의고사 100제(Q01~Q100, p79~p88) — 4지선다, 정답 ①~④ 각 25문항, 과목별 20문항 배치, 해설 100(a01~a100, p89~p93)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 488 pages (100 screens) — 345 SVG figures · 99 saved checklists (604 items) · 45 formula cards · 20 comparison cards · 100 key cards · 75 tables · 60 formula & KEC drills · 100-question mock exam with 100 explanations · Appendices A–G",
@@ -26607,7 +26607,7 @@ window.STORE = {
      "PART 1 People(33%, 8태스크, p5~p24) — 공동 비전·갈등 해결·팀 리딩·역할과 RACI·이해관계자 참여·기대 정렬·지식 이전·커뮤니케이션·팀 빌딩·동기부여·협상·감성지능·코칭·애자일/하이브리드 팀 + 30개 규칙",
      "PART 2 Process(41%, 10태스크, p25~p48) — 통합 계획·라이프사이클·범위와 WBS·가치 기반 전달·자원·조달·재무·품질과 품질 도구·일정(임계경로·압축·벨로시티)·상태 보고·종료·애자일/하이브리드 실행·변경 통제·리스크·트레이드오프 + 30개 규칙",
      "PART 3 Business Environment(26%, 8태스크, p49~p54) + PART 4 예측·애자일·하이브리드 시나리오 8개(p55~p62) + PART 5 EVM(p63~p68) + PART 6 핵심 드릴 60선(C01~C60, p69~p78) + PART 7 100문항 실전 모의고사(Q01~Q100, p79~p88)·PART 8 해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 396 pages (100 screens) — 327 SVG figures · 99 saved checklists (604 items) · 86 tables · 31 calculation cards · 20 comparison cards · 100 key cards · 8 predictive vs agile vs hybrid scenarios · Earned Value Management · 60 core drills · 100 practice questions with 100 explanations · Appendices A–G",
@@ -26817,7 +26817,7 @@ window.STORE = {
      "聽力 Part 1~4 (p6~p42) — 照片描述(6題)·應答問題(25題)·簡短對話(39題)·簡短獨白(30題)",
      "閱讀 Part 5~7 (p43~p68) — 句子填空(30題)·段落填空(16題·4篇)·閱讀理解(54題: 單篇10·雙篇2조·三篇3조)",
      "商務核心句型與搭配詞 60選(C01~C60, p69~p78) + 實戰模擬 100題(Q01~Q100, p79~p88)·100題詳解(A01~A100, p89~p93) + 附錄A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 384 pages (100 screens) — 302 SVG figures · 99 saved checklists (516 items) · 81 tables · 10 calculation cards · 20 comparison cards · 100 key cards · 60 high-frequency business patterns · 100 practice questions with 100 explanations · Appendices A–G",
@@ -27023,7 +27023,7 @@ window.STORE = {
      "청해 Part 1~4 (p6~p42) — PART 1 사진 묘사(6문) · PART 2 응답 문제(25문) · PART 3 짧은 회화(39문·13조) · PART 4 짧은 설명문(30문·10강화)",
      "독해 Part 5~7 (p43~p68) — PART 5 단문 빈칸(30문·순살 공식 30) · PART 6 장문 빈칸(16문·4문서·문 삽입) · PART 7 독해(54문: 단편·더블·트리플)",
      "비즈니스 핵심 표현·콜로케이션 60선(C01~C60, p69~p78) ＋ 실전 모의 100문(Q01~Q100, p79~p88)·상세 해설(A01~A100, p89~p93) ＋ 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 192 pages (100 screens) — 309 SVG figures · 99 saved checklists (506 items) · 86 tables · 11 calculation cards · 20 comparison cards · 100 key cards · 60 business patterns and collocations · 100 practice questions with 100 explanations · Appendices A–G",
@@ -27227,7 +27227,7 @@ window.STORE = {
      "청해 Part 1~4 (p6~p42) — PART 1 사진 묘사(6문항) · PART 2 응답 문제(25문항) · PART 3 짧은 대화(39문항·13세트) · PART 4 짧은 담화(30문항·10강연)",
      "독해 Part 5~7 (p43~p68) — PART 5 단문 빈칸 3초 문법 공식(30문항) · PART 6 장문 빈칸(16문항·4지문) · PART 7 독해(54문항: 단일 10·이중 2세트·삼중 3세트)",
      "고빈출 비즈니스 핵심 표현·콜로케이션 60선(c01~c60, p69~p78) ＋ 실전 모의고사 100문항(Q01~Q100, p79~p88)·100문항 해설(A01~A100, p89~p93) ＋ 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 416 pages (100 screens) — 305 SVG figures · 99 saved checklists (516 items) · 81 tables · 10 calculation cards · 20 comparison cards · 100 key cards · 60 high-frequency business expressions and collocations · 100 practice questions with 100 explanations · Appendices A–G",
@@ -27430,7 +27430,7 @@ window.STORE = {
      "PART 1 Next Generation NCLEX & 임상판단 측정모형(p5~p9) · PART 2 Safe & Effective Care + Health Promotion(p10~p18, 무료 미리보기 끝 p18)",
      "PART 3 Physiological Integrity — Med-Surg(p19~p41: 심장·호흡·신경·신장·소화기·내분비) · PART 4 약리·고위험 약물(p42~p46) · PART 5 검사실 수치(p47~p49) · PART 6 혈액가스·산염기·수액(p50~p52)",
      "PART 7 모성·신생아·소아(p53~p58) · PART 8 정신건강(p59~p62) · PART 9 NGN 케이스 스터디 4개(p63~p68) · PART 10 핵심 60선(C01~C60, p69~p78) · PART 11 실전 100문항(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 410 pages (100 screens) — 304 SVG figures · 99 saved checklists (603 items) · 92 tables · 29 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
@@ -27837,7 +27837,7 @@ window.STORE = {
      "PART 1 基礎醫學 (p5~p14) — 해부·생리 I–II · 병리학 · 약리학 I–II · 미생물면역",
      "PART 2 基本護理學與護理行政 (p15~p24) — 감염관리·생명징후·투약주사·무균창상·응급산소·관영양수혈·간호행정·환자안전·간호법규와 윤리 (무료 미리보기 끝 p18)",
      "PART 3 內外科護理學 (p25~p48) · PART 4 產兒科護理學 (p49~p56) · PART 5 精神科與社區衛生護理學 (p57~p62) · PART 6 高分臨床情境判讀 12 題型 (p63~p68)",
-     "PART 7 考前核心 60 選 (C01~C60, p69~p78) · PART 8 實戰模擬 100 題 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "PART 7 考前核心 60 選 (C01~C60, p69~p78) · PART 8 實戰模擬 100 題 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 360 pages (100 screens) — 304 SVG figures · 99 saved checklists (532 items) · 99 tables · 18 calculation cards · 30 comparison cards · 100 key cards · 12 clinical scenario question types · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
@@ -28042,7 +28042,7 @@ window.STORE = {
      "PART 1 人体の構造と機能·疾病の成り立ちと回復の促進 (p5~p14) — 골격·근·순환·호흡·비뇨·신경·감각·내분비·혈액·세포손상과 염증·감염과 쇼크·약리 I–II",
      "PART 2 健康支援と社会保障制度·基礎看護学 (p15~p24) — 보건통계·사회보장·의료보험·개호보험·법규 · 감염예방·바이탈·투약주사·무균창상·응급산소·간호과정과 기록·안전과 윤리 (무료 미리보기 끝 p18)",
      "PART 3 成人看護学·老年看護学 (p25~p48) · PART 4 小児看護学·母性看護学 (p49~p56) · PART 5 精神看護学·地域·在宅看護論·看護の統合と実践 (p57~p62) · PART 6 状況設定問題 12類型 (p63~p68)",
-     "PART 7 直前必修·重要項目60選 (C01~C60, p69~p78) · PART 8 実戦模擬100問 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "PART 7 直前必修·重要項目60選 (C01~C60, p69~p78) · PART 8 実戦模擬100問 (Q01~Q100, p79~p88)·해설 100 (A01~A100, p89~p93) · 부록 A~G (p94~p99) · 웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 270 pages (100 screens) — 303 SVG figures · 99 saved checklists (506 items) · 21 calculation cards · 30 comparison cards · 72 tables · 100 key cards · 100-link contents · 100 practice questions · 100 detailed explanations · 60 must-knows · Appendices A–G",
@@ -28246,7 +28246,7 @@ window.STORE = {
      "PART 1 성인간호학(p5~p24, 20화면) — 심혈관·호흡·신경·신장·소화·내분비·혈액·근골격·감염·응급/수술·산염기·중환자·노인·종양",
      "PART 2 모성간호학(p25~p30) · PART 3 아동간호학(p31~p36) · PART 4 지역사회간호학(p37~p42) · PART 5 정신간호학(p43~p47) · PART 6 기본간호학(p48~p52) · PART 7 간호관리학(p53~p57) · PART 8 보건의약관계법규(p58~p62)",
      "PART 9 임상 통합 사례 12유형(p63~p68) · PART 10 직전 핵심 60선(C01~C60, p69~p78) · PART 11 실전 모의 100문항(p79~p88, 5지선다 50＋4지선다 50) · PART 12 상세 해설(p89~p93, A01~A100) · 부록 A~G(p94~p98) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
+     "웹 리더 — · 앞 30% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 420 pages (100 screens) — 317 figures · 115 tables · 99 saved checklists (506 items) · 39 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 12 integrated clinical cases · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · Appendices A–G",
@@ -28451,7 +28451,7 @@ window.STORE = {
      "PART 1 인간행동과 사회환경(p5~p12, 8화면) — 총론·발달의 기초·정신역동(프로이트·에릭슨·아들러·융)·행동주의·사회학습·인지발달·인본주의·성격이론·생태체계·방어기제·사회체계와 생애주기",
      "PART 2 사회복지조사론(p13~p20) · PART 3 사회복지실천론(p21~p27) · PART 4 사회복지실천기술론(p28~p34) · PART 5 지역사회복지론(p35~p40) · PART 6 사회복지정책론(p41~p47) · PART 7 사회복지행정론(p48~p53) · PART 8 사회복지법제론(p54~p62)",
      "PART 9 고난도 사례형 12유형(p63~p68) · PART 10 직전 핵심 60선(C01~C60, p69~p78) · PART 11 실전 모의 100문항(p79~p88, Q01~Q50 5지선다＋Q51~Q100 4지선다) · PART 12 상세 해설(p89~p93, A01~A100) · 부록 A~G(p94~p99) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
+     "웹 리더 — · 앞 30% 무료 미리보기(표지+p0~p18) · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 클릭 전체 화면 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 328 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (506 items) · 16 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 12 high-difficulty case types · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) with 100 explanations (A01–A100) · Appendices A–G",
@@ -28656,7 +28656,7 @@ window.STORE = {
      "PART 1 부동산 소유와 지분(p5~p10) · PART 2 토지이용 규제·환경법(p11~p16) · PART 3 평가·시장분석(p17~p22, 무료 미리보기 끝 p18) · PART 4 융자·모기지(p23~p28)",
      "PART 5 대리·공정주택법(p29~p35) · PART 6 공시(p36~p39) · PART 7 계약·임대차(p40~p46) · PART 8 소유권 이전·클로징(p47~p53) · PART 9 부동산 수학(p54~p60) · PART 10 부동산 실무·12사례(p61~p68)",
      "PART 11 핵심 60선(C01~C60, p69~p78) · PART 12 실전 100문항(Q01~Q100, p79~p88) · PART 13 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p99: 핵심 법령·숫자 50 · 공식 40 · 비교 카드 20 · 함정 50 · 16주 체크리스트 · 용어 60)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 360 pages (100 screens) — 303 SVG figures · 99 saved checklists (605 items) · 96 tables · 37 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 12 scenario cases · 60 must-knows · 100 practice questions with 100 explanations · Appendices A–G",
@@ -28859,7 +28859,7 @@ window.STORE = {
      "PART 1 労働基準法(p6〜p14, 9화면) · PART 2 労働安全衛生法(p15〜p18, 4화면, 무료 미리보기 끝 p18) · PART 3 労災保険法(p19〜p24, 6화면) · PART 4 雇用保険法(p25〜p30, 6화면) · PART 5 労働保険徴収法(p31〜p34, 4화면)",
      "PART 6 労働一般常識(p35〜p37, 3화면) · PART 7 健康保険法(p38〜p44, 7화면) · PART 8 国民年金法(p45〜p50, 6화면) · PART 9 厚生年金保険法(p51〜p57, 7화면) · PART 10 社会保険一般常識(p58〜p60, 3화면) · 選択式·事例問題12類型(p61〜p66) · 直前総整理(p67〜p68)",
      "条文核心60選(C01〜C60, p69〜p78) · 実戦模擬100問(Q01〜Q100, p79〜p88, 4択①〜④ 정답 각25문) · 詳細解説(A01〜A100, p89〜p93) · 付録A〜G(p94〜p99: 届出期限·時効·数字50 · 給付率·支給要件40 · 比較カード20 · ひっかけ罠50 · 試験直前10分 · 16週間チェックリスト · 社会保険労務用語60)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 150 pages (100 screens) — 331 SVG figures · 99 saved checklists (516 items) · 88 tables · 33 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 60 core statutory provisions · 100 practice questions · 100 explanations · Appendices A–G",
@@ -29062,7 +29062,7 @@ window.STORE = {
      "PART 1 會計學概要(p5~p18) — 회계순환·현금과 채권·재고·유형자산·부채·자본·수익인식·재무비율·현금흐름표·원가관리회계 (무료 미리보기 끝 p18)",
      "PART 2 稅務相關法規概要(p19~p32) — 稅捐稽徵法·所得稅法·營業稅法·遺產及贈與稅法·기타 세목 · PART 3 租稅申報實務(p33~p46) — 401 신고·원천징수·종합소득세·법인세 결산신고·미배분이익·부동산합일 2.0·유산증여세 신고",
      "PART 4 記帳相關法規概要(p47~p58) — 記帳士法·商業會計法·商業會計處理準則·公司法·상업등기법·행정절차법·직업윤리 · PART 5 申報計算綜合實戰 12題型(p59~p68) · PART 6 考前核心條文數字 60選(C01~C60, p69~p78) · PART 7 實戰模擬 100題(Q01~Q100, p79~p88) · PART 8 詳解(A01~A100, p89~p93)",
-     "부록 A~G(p94~p99: 중요 세율·한도 50 · 법규 벌칙·기한 40 · 비교 카드 20 · 함정 50 · 시험 10분 전 · 16주 독서목록 · 회계세무 용어 60) · 웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "부록 A~G(p94~p99: 중요 세율·한도 50 · 법규 벌칙·기한 40 · 비교 카드 20 · 함정 50 · 시험 10분 전 · 16주 독서목록 · 회계세무 용어 60) · 웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 352 pages (100 screens) — 303 SVG figures · 99 saved checklists (506 items) · 72 tables · 39 calculation examples · 20 comparison cards · 100 key cards · 100-link contents · 60 core provisions & figures (C01–C60) · 100 practice questions with 100 explanations · Appendices A–G",
@@ -29265,7 +29265,7 @@ window.STORE = {
      "PART 1 컴퓨터 일반(p5~p18, 14화면) — 컴퓨터 시스템·CPU와 기억장치·운영체제·Windows 11과 파일 관리·네트워크와 인터넷·정보보안·최신 정보통신기술·AI 기초 활용과 AI 윤리·멀티미디어·계산 정리·총정리 (무료 미리보기 끝 p18)",
      "PART 2 스프레드시트 일반(p19~p35, 17화면) — 셀 서식·참조·함수·찾기 참조·배열수식·날짜와 재무 함수·고급 필터·정렬과 부분합·조건부 서식·차트·피벗 테이블·매크로/VBA · PART 3 데이터베이스 일반(p36~p50, 15화면) — DB 기초·ER 모델·키·정규화·Access 개체·쿼리·SQL·JOIN·트랜잭션",
      "PART 4 실기 엑셀·액세스 작업형 12유형(p51~p68, 18화면) · PART 5 직전 핵심 60선(C01~C60, p69~p78) · PART 6 실전 모의 100문항(Q01~Q100, p79~p88, 4지선다 ①~④) · PART 7 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 430 pages (100 screens) — 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 42 calculation cards · 30 comparison cards · 100 key cards · 16-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -29476,7 +29476,7 @@ window.STORE = {
      "PART 1 개념체계·재무제표(p4~p9) · PART 2 현금·매출채권·재고(p10~p18, 무료 미리보기 끝 p18) · PART 3 PP&E·무형자산·손상(p19~p24) · PART 4 투자·지분법·연결(p25~p32, CAR IN BIG) · PART 5 부채·사채·우발부채(p33~p38)",
      "PART 6 리스 ASC 842(p39~p43) · PART 7 법인세 ASC 740과 자본/EPS ASC 260(p44~p50) · PART 8 수익인식 ASC 606(p51~p55) · PART 9 정부회계 GASB와 비영리 ASC 958(p56~p62) · PART 10 TBS 마스터리 12사례(p63~p68)",
      "PART 11 핵심 60선(C01~C60, p69~p78) · PART 12 실전 100문항(Q01~Q100, p79~p88, A~D 4지선다 각 25문항 균형) · PART 13 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p99) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 442 pages (100 screens) — 303 SVG figures · 88 tables · 99 saved checklists (604 items) · 92 calculation cards · 20 comparison cards · 100 key cards · 100-link contents · 12 TBS cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -29691,7 +29691,7 @@ window.STORE = {
      "PART 1 선사·고조선·여러 나라(p5~p8) · PART 1 삼국·남북국(p9~p18, 무료 미리보기 끝 p18) · PART 2 고려(p19~p32) · PART 3 조선(p33~p48)",
      "PART 4 개항기(p49~p54) · PART 5 일제강점기(p55~p60) · PART 6 현대사(p61~p65) · PART 7 문화유산·유네스코 세계유산·지역사와 사료·유물 판독 12유형(p66~p68)",
      "PART 8 직전 핵심 60선(C01~C60, p69~p78) · PART 9 실전 모의 100문항(Q01~Q100, p79~p88, 5지선다 ①~⑤ 각 20문항) · PART 10 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 370 pages (100 screens) — 303 SVG figures · 72 tables · 99 saved checklists (506 items) · 24 calculation cards · 30 comparison cards · 100 key cards · 16-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -29904,7 +29904,7 @@ window.STORE = {
      "PART 1 行政法概要與救濟體系(p5~p22, 무료 미리보기 끝 p18) · PART 2 行政學(p23~p37) · PART 3 政治學與政府體制(p38~p49)",
      "PART 4 公共政策與治理(p50~p58) · PART 5 申論題解題與實例 12 題型(p59~p68)",
      "PART 6 考前核心條文與理論 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88, 4지선다 ①~④ 각 25題) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 382 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (516 items) · 41 calculation examples · 20 comparison cards · 100 key cards · 16-link contents · 60 must-know provisions and theories (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -30124,7 +30124,7 @@ window.STORE = {
      "PART 1 Mobile Devices(Core 1·13%, p5~p8) · PART 2 Networking(Core 1·23%, p9~p18) · PART 3 Hardware(Core 1·25%, p19~p26) · PART 4 Virtualization & Cloud(Core 1·11%, p27~p30) · PART 5 Hardware & Network Troubleshooting(Core 1·28%, p31~p39)",
      "PART 6 Operating Systems(Core 2·28%, p40~p49) · PART 7 Security(Core 2·28%, p50~p57) · PART 8 Software Troubleshooting(Core 2·23%, p58~p61) · PART 9 Operational Procedures & Scripting(Core 2·21%, p62~p65)",
      "PART 10 PBQ Lab 12사례(p66~p68) + PART 11 핵심 60선(C01~C60, p69~p78) + PART 12 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 402 pages (100 screens) — 327 SVG figures · 101 saved checklists (612 items) · 88 tables · 26 calculation cards · 20 comparison cards · 100 key cards · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -30345,7 +30345,7 @@ window.STORE = {
      "PART 1 직업상담학(p5~p17) · PART 2 직업심리학(p18~p30) · PART 3 직업정보론(p31~p41) · PART 4 노동시장론(p42~p51) · PART 5 노동관계법규(p52~p63)",
      "PART 6 실기 주관식 서술형 12대 핵심 유형(p64~p68, 출제기준 12개 주요항목·54개 세부항목·모의 12문제) · PART 7 직전 핵심 60선(C01~C60, p69~p78)",
      "PART 8 실전 모의 100문항(Q01~Q100, p79~p88, 4지선다 ①~④ 각 25문항, 10도메인×10문항) · PART 9 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98: 법률 기한·벌칙 50·학자별 이론 40·비교 카드 20·빈출 함정 50·16주 플랜·실기 키워드 60) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 346 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 47 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -30773,7 +30773,7 @@ window.STORE = {
      "PART 1 민법(p5~p18) · PART 2 회계원리(p19~p32) · PART 3 공동주택시설개론(p33~p46) · PART 4 주택관리관계법규(p47~p57) · PART 5 공동주택관리실무(p58~p65)",
      "PART 6 2차 주관식·계산 12대 핵심 유형(p66~p68) · PART 7 직전 핵심 60선(C01~C60, p69~p78)",
      "PART 8 실전 모의 100문항(Q01~Q100, p79~p88, 5지선다 ①~⑤ 각 20문항, 10개 영역×10문항) · PART 9 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98: 하자담보·장기수선·의결정족수 숫자 50·회계 공식 40·비교 카드 20·빈출 함정 50·16주 체크리스트·실무 키워드 60) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 392 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 67 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -30987,7 +30987,7 @@ window.STORE = {
      "PART 1 Ethics & Professional Standards(p5~p12) · PART 2 Quantitative Methods(p13~p18) · PART 3 Economics(p19~p24) · PART 4 Corporate Issuers(p25~p29) · PART 5 Financial Statement Analysis(p30~p39)",
      "PART 6 Equity Investments(p40~p46) · PART 7 Fixed Income(p47~p53) · PART 8 Derivatives(p54~p57) · PART 9 Alternative Investments(p58~p61) · PART 10 Portfolio Management(p62~p65)",
      "PART 11 Item-Set & Vignette Calculation Lab 12사례(p66~p68) + PART 12 핵심 60선(C01~C60, p69~p78) + PART 13 100문항 실전 모의고사(Q01~Q100, p79~p88)·해설 100(A01~A100, p89~p93) + 부록 A~G(p94~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 442 pages (100 screens) — 303 SVG figures · 101 saved checklists (601 items) · 85 tables · 169 calculation cards · 20 comparison cards · 100 key cards · 12 item-set cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -31212,7 +31212,7 @@ window.STORE = {
      "PART 1 觀光法規與發展觀光條例(p5~p18, 무료 미리보기 끝 p18) · PART 2 民法旅遊專節與定型化契約(p19~p28) · PART 3 領隊實務(p29~p44)",
      "PART 4 導遊實務(p45~p60) · PART 5 帶團實務情境 12 題型(p61~p68)",
      "PART 6 考前核心條文與數字 60 選(C01–C60, p69~p78) · PART 7 實戰模擬 100 題(Q01–Q100, p79~p88, 4지선다 ①~④ 각 25題) · PART 8 詳解(A01–A100, p89~p93) · 附錄 A~G(p94~p98) · 最終整理(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 416 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (516 items) · 29 calculation examples · 20 comparison cards · 100 key cards · 16-link contents · 60 must-know provisions and numbers (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -31435,7 +31435,7 @@ window.STORE = {
      "지난(序章) p0~p5 — 전체 목차 · 책의 구성과 학습 사이클 · 4가지 학습 플랜(16주·100일·30일·10일) · 2026년 기준 시험 제도(5지선다 35문항·2시간·응시수수료 5,300엔) · 출제 범위와 합격 기준 · 16주 학습 플랜",
      "PART 1 위험물에 관한 법령(p6~p30, 25화면) · PART 2 기초 물리학 및 화학(p31~p48, 18화면)",
      "PART 3 위험물의 성질 및 화재예방과 소화 방법(p49~p62, 14화면) · 직전 총정리(p63~p68, 6화면) · 직전 중요용어·계산 60선(C01~C60, p69~p78) · 실전 모의 100문항(Q01~Q100, p79~p88) · 상세 해설(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 총복습(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 138 pages (100 screens) — 319 figures · 95 tables · 100 saved checklists (511 items) · 56 calculation cards · 30 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
@@ -31651,7 +31651,7 @@ window.STORE = {
      "前言與考試分析(p0~p4) · PART 1 文字·語彙(p5~p18, 14화면) · PART 2 文法(p19~p41, 23화면)",
      "PART 3 讀解(p42~p56, 15화면) · PART 4 聽解(p57~p66, 10화면)",
      "PART 5 直前核心 60 選(C01–C60, p67~p76) · PART 6 實戰模擬 100 題(Q01–Q100, p77~p86, 4지선다 ①~④ 각 25題) · PART 7 詳解(A01–A100, p87~p91) · 附錄 A~G(p92~p98) · 最終整理(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 字級 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 324 pages (100 screens) — 303 figures · 72 tables · 99 saved checklists (517 items) · 59 analysis cards · 40 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions (Q01–Q100) + 100 rationales (A01–A100) · Appendices A–G",
@@ -31876,7 +31876,7 @@ window.STORE = {
      "PART 1 재무회계(p5~p18) · PART 2 원가회계(p19~p27) · PART 3 부가가치세(p28~p38) · PART 4 소득세(p39~p49) · PART 5 케이랩(KcLep) 실기(p50~p62)",
      "PART 6 직전 핵심 60선(C01~C60, p63~p72) · PART 7 실전 모의 100문항(Q01~Q100, p73~p82) · PART 8 상세 해설 100(A01~A100, p83~p87)",
      "PART 9 부록 A~G(p88~p97: 숫자 50·공식·분개 40·비교 카드 20·빈출 함정 50·시험 직전 10분·16주 체크리스트·키워드 60·서식 항목 60) · 최종 점검(p98) · 최종 정리(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 도표 클릭 전체화면 확대 · 글씨 S/M/L · 다크 모드 · 이어보기"
     ],
     "en": [
      "Textbook-grade web reader, approx. 336 pages (100 screens) — 304 SVG figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -32097,7 +32097,7 @@ window.STORE = {
      "PART 1 Networking Concepts(p5~p18, 23%) · PART 2 Network Implementation(p19~p29, 20%) · PART 3 Network Operations(p30~p39, 19%)",
      "PART 4 Network Security(p40~p47, 14%) · PART 5 Network Troubleshooting(p48~p60, 24%) · PART 6 PBQ Lab 12 Cases(p61~p63)",
      "PART 7 핵심 60선(C01~C60, p64~p73) · PART 8 실전 모의 100문항(Q01~Q100, p74~p83) · PART 9 상세 해설 100(A01~A100, p84~p88) · 부록 A~G + Numbers Wall + Final Review(p89~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 422 pages (100 screens) — 347 SVG figures · 82 tables · 101 saved checklists (606 items) · 62 calculation cards · 25 comparison cards · 100 key cards · 100-link contents · 12 PBQ cases · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -32325,7 +32325,7 @@ window.STORE = {
      "제1장 부기의 기초·5요소·분개 룰(p5~p15) · 제2장 현금·예금·상품매매(p16~p27) · 제3장 어음·전자기록채권·기타 채권채무(p28~p40)",
      "제4장 고정자산·조세공과·주식·잉여금(p41~p51) · 제5장 시산표·8대 결산정리·8자리 정산표·재무제표(p52~p63) · 제6장 실전 패턴(p64~p68)",
      "직전 핵심 60선(C01~C60, p69~p78) · 실전 모의 100문항(Q01~Q100, p79~p88) · 상세 해설 100(A01~A100, p89~p93) · 부록 A~G(p94~p98) · 총복습(p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 152 pages (100 screens) — 303 SVG figures · 100 tables · 100 saved checklists (511 items) · 48 calculation cards · 28 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -32549,7 +32549,7 @@ window.STORE = {
      "第二篇 信託實務(p19~p64) — 特定金錢信託·境外與境內結構型商品·KYC·集合管理運用帳戶·共同信託基金·有價證券信託·保管銀行·員工持股與福利儲蓄信託",
      "不動產信託與 REITs/REATs · 金融資產證券化 · 公益信託 · 安養信託與信託 2.0 · 家族與保險金信託 · 信託監察人 · 綜合比較與計算題型",
      "考前高頻 60 選(C01–C60, p65~p74) · 實戰模擬 100 題(Q01–Q100, p75~p84) · 詳細解析 100(A01–A100, p85~p89) · 附錄 A~G(p90~p98) · 最終整理(p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 圖表 탭 확대"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 圖表 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 470 pages (100 screens) — 303 figures · 69 tables · 99 saved checklists (516 items) · 54 calculation cards · 35 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
@@ -32773,7 +32773,7 @@ window.STORE = {
      "PART 2 SQL 기본(p19~p34, 16화면) — 관계형 데이터베이스·SELECT·WHERE·함수·GROUP BY와 HAVING·ORDER BY·조인·표준 조인·관리 구문(DML·TCL·DDL·DCL)",
      "PART 3 SQL 활용(p35~p53, 19화면) — 서브쿼리·집합 연산자·그룹 함수·윈도우 함수·Top N·계층형 질의·PIVOT/UNPIVOT·정규표현식·Oracle vs SQL Server·실전 함정",
      "PART 4~5 실전 정리·고득점 12대 함정 패턴(p54~p62, 9화면) · 직전 핵심 60선(p63~p72) · 실전 모의 100문항(p73~p82) · 상세 해설 100(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 414 pages (100 screens) — 304 figures · 72 tables · 99 saved checklists (506 items) · 73 calculation cards · 32 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
@@ -32998,7 +32998,7 @@ window.STORE = {
      "PART 1 Manage Azure Identities and Governance(p5~p18, 20–25%) · PART 2 Implement and Manage Storage(p19~p29, 15–20%) · PART 3 Deploy and Manage Azure Compute Resources(p30~p42, 20–25%)",
      "PART 4 Implement and Manage Virtual Networking(p43~p54, 15–20%) · PART 5 Monitor and Maintain Azure Resources(p55~p60, 10–15%) · PART 6 12 Scenario Patterns(p61~p63)",
      "PART 7 핵심 60선(C01~C60, p64~p73) · PART 8 실전 모의 100문항(Q01~Q100, p74~p83) · PART 9 상세 해설 100(A01~A100, p84~p88) · 부록 A~G + Numbers Wall + Final Review(p89~p99)",
-     "웹 리더 — · 앞 20% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 30% 무료 · 스와이프·화살표키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 466 pages (100 screens) — 348 SVG figures · 82 tables · 101 saved checklists (606 items) · 60 calculation cards · 25 comparison cards · 100 key cards · 100-link contents · 12 scenario patterns · 60 must-knows (C01–C60) · 100 practice questions with 100 rationales · Appendices A–G",
@@ -33227,7 +33227,7 @@ window.STORE = {
      "PART 2 데이터 분석 기획(p19~p26, 8화면) — 분석 기획의 방향성·KDD·CRISP-DM·SEMMA·DMAIC·하향식·상향식 과제 발굴·타당성·우선순위·성숙도 5단계·거버넌스·마스터 플랜",
      "PART 3 데이터 분석(p27~p56, 30화면) — R 기초와 데이터 마트(5) · 통계 분석(13) · 정형 데이터 마이닝(12)",
      "PART 4 고득점 12대 계산·함정 패턴(p57~p62) · 직전 핵심 60선(p63~p72) · 실전 모의 100문항(p73~p82) · 상세 해설 100(p83~p87) · 부록 A~G(p88~p97) · 최종 점검·정리(p98~p99)",
-     "웹 리더 — · 앞 20% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
+     "웹 리더 — · 앞 30% 무료 · 좌우 스와이프·방향키 · 글씨 S/M/L · 다크 모드 · 이어보기 · 도표 탭 확대"
     ],
     "en": [
      "Textbook-grade web reader, approx. 374 pages (100 screens) — 304 figures · 74 tables · 99 saved checklists (506 items) · 76 calculation cards · 40 comparison cards · 100 key cards · 100-link contents · 60 must-knows (C01–C60) · 100 mock questions (Q01–Q100) with 100 rationales (A01–A100) · Appendices A–G",
