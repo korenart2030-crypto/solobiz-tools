@@ -177,7 +177,7 @@
 <script src="../../shared/recent-favs.js?v=ka20-8c1d6f52c25ce36e"></script>
 <script src="../../shared/exit-guard.js?v=ka20-fe3ec1ce5d99c34a"></script>
 <script src="/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430" defer></script>
-<script>/* WAVE3-HERO-ALIGN (#68783) hero titlewrap — 将徽章左缘对齐标题首行首字（适配换行的长标题） */
+<script>/* WAVE3-HERO-ALIGN (#68783) hero titlewrap — 將徽章左緣對齊標題首行首字（適配換行的長標題） */
 (function(){function al(){try{var t=document.querySelector("header.hero .hero__titlewrap");if(!t)return;var h=t.querySelector("h1"),b=t.querySelector(".hero__badge");if(!h||!b)return;b.style.removeProperty("margin-left");b.style.removeProperty("max-width");var r=document.createRange();r.selectNodeContents(h);var rc=r.getClientRects();if(!rc.length)return;var first=rc[0];for(var i=1;i<rc.length;i++){if(rc[i].top<first.top-1)first=rc[i];}var tw=t.getBoundingClientRect(),br=b.getBoundingClientRect();var dx=Math.round(first.left-br.left);if(dx>0){b.style.setProperty("margin-left",dx+"px","important");b.style.setProperty("max-width",Math.max(120,Math.round(tw.right-br.left-dx))+"px","important");}}catch(e){}}al();window.addEventListener("load",al);window.addEventListener("resize",al);[80,300,800,1500,2500,4000].forEach(function(t){setTimeout(al,t);});try{if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",al);}catch(e){}try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(al);}catch(e){}})();
 </script>
 <script src="/assets/js/community-pill.js?v=ka20-f5d55a800362fe21" defer></script>
