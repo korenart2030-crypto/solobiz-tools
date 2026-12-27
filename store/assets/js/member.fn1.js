@@ -754,12 +754,14 @@
       var epoch = accountEpoch, issuedFor = payload && payload.token;
       function stale() { return issuedFor && action !== 'logout' && (epoch !== accountEpoch || issuedFor !== state.token || issuedFor !== readToken()); }
       var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+      var receiptDate=0;
       var ctrl = null, timer = null;
       try { if (window.AbortController) ctrl = new AbortController(); } catch (e) {}
       if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs());
       var opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" };
       if (ctrl) opts.signal = ctrl.signal;
       fetch(apiBase(), opts).then(function (r) {
+        receiptDate=Date.parse(r.headers.get("Date"));
         return r.text().then(function (t) {
           var j = null; try { j = JSON.parse(t); } catch (e) {}
           return j;
@@ -768,7 +770,13 @@
         if (timer) clearTimeout(timer);
       if (stale()) { reject({ code: 'SESSION_CHANGED' }); return; }
       if (!j || typeof j !== "object") { reject({ code: "SERVER_ERROR" }); return; }
-        if (j.ok === true) resolve(j.data || {});
+        if (j.ok === true) {
+          // Display-only fallback on older servers, never used to authorize a reader.
+          if ((action==="claim_book"||action==="redeem") && confirmedRedeem(j.data,payload.slug) && state.member && state.member.member_id && receiptDate && j.data.credits_before>j.data.credits_after) {
+            try {localStorage.setItem("kp_pass_date:"+state.member.member_id+":"+(j.data.lang||currentLang())+":"+j.data.unlocked_slug,String(receiptDate));}catch(_){}
+          }
+          resolve(j.data || {});
+        }
         else reject(j.error || { code: "SERVER_ERROR" });
       }).catch(function (err) {
         if (timer) clearTimeout(timer);
@@ -2341,7 +2349,20 @@
     var a = document.querySelector(".pdp-hero__cta--free");
     if (!a) return;
     var tb = document.getElementById("km-ticket-cta");
-    if (tb && tb.dataset.kmArmed==="1") return;
+    if (tb && tb.dataset.kmArmed==="1") {if(mode!=="done")return;disarmCreditCta(tb);}
+    if(!a.dataset.kpPreview){a.dataset.kpPreview=a.innerHTML;}
+    if(mode==="done"){
+      if(tb)tb.remove();
+      a.dataset.kpFull="1";
+      var label={ko:'전권 이어보기',en:'Continue reading',ja:'全編の続きを読む',zh:'繼續閱讀全書',de:'Weiterlesen',fr:'Reprendre la lecture',es:'Seguir leyendo'}[lang];
+      var main=a.querySelector("b");
+      if(main)main.textContent=label;else a.textContent=label;
+      var hint=a.querySelector("small");if(hint)hint.textContent="";
+      a.removeAttribute("data-km-act");a.removeAttribute("data-km-pdp-credit");
+      a.setAttribute("href",readerPathFor(slug));
+      return;
+    }
+    if(a.dataset.kpFull){a.innerHTML=a.dataset.kpPreview;delete a.dataset.kpFull;}
     if (mode === "credit" || mode === "open" || mode === "earn") {
       var tx = mode === "open" ? OPEN_READER_TXT[lang] : (PDP_TICKET_TXT[lang] || PDP_TICKET_TXT.en);
       if (mode === "earn") tx={t:ticketFlowCopy[lang][0],s:ticketFlowCopy[lang][1]};
@@ -2381,16 +2402,34 @@
     }
   }
 
+  var productAccess=null;
+  function checkProductAccess(pi){
+    if(!isLoggedIn()){productAccess=null;return;}
+    if(productAccess && productAccess.token===state.token && productAccess.slug===pi.slug)return;
+    var check=productAccess={token:state.token,slug:pi.slug,ok:false};
+    function ask(slug){
+      return apiPost('access',{token:check.token,lang:pi.lang,slug:slug}).then(function(data){
+        if(check!==productAccess || check.token!==readToken() || data.slug!==slug)return;
+        if(!data.unlocked && slug!==readerSlugFor(pi.slug))return ask(readerSlugFor(pi.slug));
+        if(data.unlocked===true && (!data.lang||data.lang===pi.lang) && (!data.expires_at || Date.parse(data.expires_at)>Date.now())){
+          check.ok=true;
+          mountProductCta();
+        }
+      });
+    }
+    ask(pi.slug).catch(function(){if(productAccess===check)productAccess=null;});
+  }
   function coveredProduct(pi) {
     if (pi.type !== "product" || !isLoggedIn()) return false;
     var m = state.member, reader = readerSlugFor(pi.slug);
-    return isAdFree() || [m.owned_slugs, m.unlocked_slugs].some(function (list) {
+    return (productAccess && productAccess.ok && productAccess.token===state.token && productAccess.slug===pi.slug) || isAdFree() || [m.owned_slugs, m.unlocked_slugs].some(function (list) {
       return Array.isArray(list) && (list.indexOf(pi.slug) >= 0 || list.indexOf(reader) >= 0);
     });
   }
   function mountProductCta() {
     var pi = pathInfo();
     if (pi.type !== "product") return;
+    checkProductAccess(pi);
     var old = document.getElementById("km-credit-cta-top");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var n = totalFreeLeft();
@@ -4205,7 +4244,7 @@
   (function () {
     try {
       var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
-      var v6 = "?v=20261225w6";
+      var v6 = "?v=20261227pin51";
       if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
       if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js" + v6; s6.defer = true; document.head.appendChild(s6); }
     } catch (eKP6L) {}
