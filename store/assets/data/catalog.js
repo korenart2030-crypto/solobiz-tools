@@ -1021,8 +1021,8 @@ window.STORE = {
     "big_en": "assets/covers/bizcalc-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/bizcalc-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/bizcalc-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/bizcalc-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/bizcalc-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/bizcalc-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/bizcalc-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -1249,8 +1249,8 @@ window.STORE = {
     "big_en": "assets/covers/client-ops-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/client-ops-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/client-ops-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/client-ops-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/client-ops-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/client-ops-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/client-ops-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -1486,8 +1486,8 @@ window.STORE = {
     "big_en": "assets/covers/finance-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/finance-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/finance-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/finance-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/finance-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/finance-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/finance-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -1720,8 +1720,8 @@ window.STORE = {
     "big_en": "assets/covers/goal-sprint-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/goal-sprint-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/goal-sprint-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/goal-sprint-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/goal-sprint-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/goal-sprint-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/goal-sprint-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -1938,8 +1938,8 @@ window.STORE = {
     "big_en": "assets/covers/ecom-profit-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/ecom-profit-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/ecom-profit-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/ecom-profit-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/ecom-profit-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/ecom-profit-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/ecom-profit-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -2173,8 +2173,8 @@ window.STORE = {
     "big_en": "assets/covers/realestate-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/realestate-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/realestate-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/realestate-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/realestate-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/realestate-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/realestate-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -2405,8 +2405,8 @@ window.STORE = {
     "big_en": "assets/covers/creator-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/creator-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/creator-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/creator-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/creator-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/creator-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/creator-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -2638,8 +2638,8 @@ window.STORE = {
     "big_en": "assets/covers/prompt-workbench-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/prompt-workbench-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/prompt-workbench-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/prompt-workbench-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/prompt-workbench-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/prompt-workbench-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/prompt-workbench-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -2873,8 +2873,8 @@ window.STORE = {
     "big_en": "assets/covers/fitness-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/fitness-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/fitness-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/fitness-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/fitness-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/fitness-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/fitness-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -3104,8 +3104,8 @@ window.STORE = {
     "big_en": "assets/covers/travel-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/travel-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/travel-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/travel-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/travel-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/travel-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/travel-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -3321,8 +3321,8 @@ window.STORE = {
     "big_en": "assets/covers/study-exam-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/study-exam-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/study-exam-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/study-exam-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/study-exam-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/study-exam-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/study-exam-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -3552,8 +3552,8 @@ window.STORE = {
     "big_en": "assets/covers/meeting-notes-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/meeting-notes-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/meeting-notes-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/meeting-notes-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/meeting-notes-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/meeting-notes-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/meeting-notes-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -3784,8 +3784,8 @@ window.STORE = {
     "big_en": "assets/covers/wedding-event-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/wedding-event-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/wedding-event-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/wedding-event-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/wedding-event-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/wedding-event-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/wedding-event-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -4014,8 +4014,8 @@ window.STORE = {
     "big_en": "assets/covers/home-reno-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/home-reno-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/home-reno-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/home-reno-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/home-reno-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/home-reno-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/home-reno-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -4250,8 +4250,8 @@ window.STORE = {
     "big_en": "assets/covers/small-team-hr-kit-en-58-v3.webp?v=20261227v2",
     "xjp": "assets/covers/small-team-hr-kit-ja-58-v3.webp?v=20261227v2",
     "big_xjp": "assets/covers/small-team-hr-kit-ja-58-v3.webp?v=20261227v2",
-    "xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp?v=20261227v2",
-    "big_xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp?v=20261227v2"
+    "xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp?v=20261228tc",
+    "big_xcn": "assets/covers/small-team-hr-kit-zh-58-v3.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -4484,8 +4484,8 @@ window.STORE = {
     "big_en": "assets/covers/content-seo-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/content-seo-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/content-seo-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/content-seo-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/content-seo-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/content-seo-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/content-seo-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -4719,8 +4719,8 @@ window.STORE = {
     "big_en": "assets/covers/video-prod-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/video-prod-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/video-prod-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/video-prod-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/video-prod-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/video-prod-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/video-prod-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -4950,8 +4950,8 @@ window.STORE = {
     "big_en": "assets/covers/coaching-class-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/coaching-class-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/coaching-class-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/coaching-class-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/coaching-class-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/coaching-class-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/coaching-class-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -5181,8 +5181,8 @@ window.STORE = {
     "big_en": "assets/covers/contract-check-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/contract-check-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/contract-check-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/contract-check-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/contract-check-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/contract-check-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/contract-check-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -5397,8 +5397,8 @@ window.STORE = {
     "big_en": "assets/covers/tax-prep-kit-en-58-v3.webp?v=20261227v2",
     "xjp": "assets/covers/tax-prep-kit-ja-58-v3.webp?v=20261227v2",
     "big_xjp": "assets/covers/tax-prep-kit-ja-58-v3.webp?v=20261227v2",
-    "xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp?v=20261227v2",
-    "big_xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp?v=20261227v2"
+    "xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp?v=20261228tc",
+    "big_xcn": "assets/covers/tax-prep-kit-zh-58-v3.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -5628,8 +5628,8 @@ window.STORE = {
     "big_en": "assets/covers/startup-kit-en-58-v5.webp?v=20261227v2",
     "xjp": "assets/covers/startup-kit-ja-58-v5.webp?v=20261227v2",
     "big_xjp": "assets/covers/startup-kit-ja-58-v5.webp?v=20261227v2",
-    "xcn": "assets/covers/startup-kit-zh-58-v5.webp?v=20261227v2",
-    "big_xcn": "assets/covers/startup-kit-zh-58-v5.webp?v=20261227v2"
+    "xcn": "assets/covers/startup-kit-zh-58-v5.webp?v=20261228tc",
+    "big_xcn": "assets/covers/startup-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -8168,8 +8168,8 @@ window.STORE = {
     "big_en": "assets/covers/stock-chart-starter-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/stock-chart-starter-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/stock-chart-starter-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/stock-chart-starter-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/stock-chart-starter-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/stock-chart-starter-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/stock-chart-starter-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -8409,8 +8409,8 @@ window.STORE = {
     "big_en": "assets/covers/health-diabetes-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/health-diabetes-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/health-diabetes-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/health-diabetes-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/health-diabetes-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/health-diabetes-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/health-diabetes-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -8649,8 +8649,8 @@ window.STORE = {
     "big_en": "assets/covers/health-hypertension-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/health-hypertension-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/health-hypertension-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/health-hypertension-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/health-hypertension-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/health-hypertension-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/health-hypertension-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -8888,8 +8888,8 @@ window.STORE = {
     "big_en": "assets/covers/health-hyperlipidemia-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/health-hyperlipidemia-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/health-hyperlipidemia-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/health-hyperlipidemia-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/health-hyperlipidemia-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/health-hyperlipidemia-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/health-hyperlipidemia-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -9128,8 +9128,8 @@ window.STORE = {
     "big_en": "assets/covers/health-aging-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/health-aging-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/health-aging-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/health-aging-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/health-aging-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/health-aging-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/health-aging-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -9364,8 +9364,8 @@ window.STORE = {
     "big_en": "assets/covers/food-korean-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/food-korean-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/food-korean-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/food-korean-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/food-korean-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/food-korean-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/food-korean-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -9600,8 +9600,8 @@ window.STORE = {
     "big_en": "assets/covers/food-chinese-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/food-chinese-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/food-chinese-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/food-chinese-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/food-chinese-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/food-chinese-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/food-chinese-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -9831,8 +9831,8 @@ window.STORE = {
     "big_en": "assets/covers/food-western-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/food-western-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/food-western-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/food-western-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/food-western-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/food-western-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/food-western-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -10072,8 +10072,8 @@ window.STORE = {
     "big_en": "assets/covers/food-world-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/food-world-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/food-world-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/food-world-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/food-world-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/food-world-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/food-world-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -14799,8 +14799,8 @@ window.STORE = {
     "big_en": "assets/covers/ai-writing-income-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/ai-writing-income-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/ai-writing-income-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/ai-writing-income-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/ai-writing-income-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/ai-writing-income-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/ai-writing-income-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -15034,8 +15034,8 @@ window.STORE = {
     "big_en": "assets/covers/sheet-automation-30-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/sheet-automation-30-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/sheet-automation-30-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/sheet-automation-30-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/sheet-automation-30-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/sheet-automation-30-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/sheet-automation-30-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -15298,8 +15298,8 @@ window.STORE = {
     "big_en": "assets/covers/phone-photo-reels-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/phone-photo-reels-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/phone-photo-reels-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/phone-photo-reels-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/phone-photo-reels-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/phone-photo-reels-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/phone-photo-reels-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -15535,8 +15535,8 @@ window.STORE = {
     "big_en": "assets/covers/blood-test-decoder-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/blood-test-decoder-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/blood-test-decoder-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/blood-test-decoder-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/blood-test-decoder-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/blood-test-decoder-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/blood-test-decoder-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -15771,8 +15771,8 @@ window.STORE = {
     "big_en": "assets/covers/burnout-reset-21-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/burnout-reset-21-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/burnout-reset-21-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/burnout-reset-21-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/burnout-reset-21-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/burnout-reset-21-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/burnout-reset-21-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -16008,8 +16008,8 @@ window.STORE = {
     "big_en": "assets/covers/meal-prep-15-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/meal-prep-15-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/meal-prep-15-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/meal-prep-15-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/meal-prep-15-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/meal-prep-15-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/meal-prep-15-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -16245,8 +16245,8 @@ window.STORE = {
     "big_en": "assets/covers/home-baking-25-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/home-baking-25-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/home-baking-25-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/home-baking-25-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/home-baking-25-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/home-baking-25-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/home-baking-25-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -16481,8 +16481,8 @@ window.STORE = {
     "big_en": "assets/covers/family-talk-24-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/family-talk-24-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/family-talk-24-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/family-talk-24-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/family-talk-24-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/family-talk-24-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/family-talk-24-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -16718,8 +16718,8 @@ window.STORE = {
     "big_en": "assets/covers/salary-split-plan-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/salary-split-plan-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/salary-split-plan-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/salary-split-plan-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/salary-split-plan-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/salary-split-plan-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/salary-split-plan-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -16954,8 +16954,8 @@ window.STORE = {
     "big_en": "assets/covers/etf-dividend-start-en-v2.webp?v=20261227v2",
     "jp": "assets/covers/etf-dividend-start-jp-card-v2.webp?v=20261227v2",
     "big_jp": "assets/covers/etf-dividend-start-jp-v2.webp?v=20261227v2",
-    "cn": "assets/covers/etf-dividend-start-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/etf-dividend-start-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/etf-dividend-start-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/etf-dividend-start-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -17210,8 +17210,8 @@ window.STORE = {
     "big_en": "assets/covers/sns-first-10k-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/sns-first-10k-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/sns-first-10k-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/sns-first-10k-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/sns-first-10k-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/sns-first-10k-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/sns-first-10k-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -17446,8 +17446,8 @@ window.STORE = {
     "big_en": "assets/covers/eldercare-guide-en-v5.webp?v=20261227v2",
     "jp": "assets/covers/eldercare-guide-jp-card-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/eldercare-guide-jp-v5.webp?v=20261227v2",
-    "cn": "assets/covers/eldercare-guide-cn-card-v2.webp?v=20261227v2",
-    "big_cn": "assets/covers/eldercare-guide-cn-v2.webp?v=20261227v2"
+    "cn": "assets/covers/eldercare-guide-cn-card-v2.webp?v=20261228tc",
+    "big_cn": "assets/covers/eldercare-guide-cn-v2.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -17686,8 +17686,8 @@ window.STORE = {
     "big_en": "assets/covers/cafe-cost-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/cafe-cost-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/cafe-cost-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/cafe-cost-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/cafe-cost-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/cafe-cost-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/cafe-cost-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -17925,8 +17925,8 @@ window.STORE = {
     "big_en": "assets/covers/job-interview-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/job-interview-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/job-interview-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/job-interview-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/job-interview-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/job-interview-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/job-interview-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -18165,8 +18165,8 @@ window.STORE = {
     "big_en": "assets/covers/pet-care-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/pet-care-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/pet-care-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/pet-care-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/pet-care-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/pet-care-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/pet-care-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -18406,8 +18406,8 @@ window.STORE = {
     "big_en": "assets/covers/subscription-cut-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/subscription-cut-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/subscription-cut-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/subscription-cut-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/subscription-cut-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/subscription-cut-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/subscription-cut-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -18647,8 +18647,8 @@ window.STORE = {
     "big_en": "assets/covers/focus-pomodoro-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/focus-pomodoro-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/focus-pomodoro-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/focus-pomodoro-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/focus-pomodoro-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/focus-pomodoro-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/focus-pomodoro-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -18888,8 +18888,8 @@ window.STORE = {
     "big_en": "assets/covers/diet-fasting-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/diet-fasting-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/diet-fasting-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/diet-fasting-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/diet-fasting-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/diet-fasting-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/diet-fasting-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -19129,8 +19129,8 @@ window.STORE = {
     "big_en": "assets/covers/sleep-condition-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/sleep-condition-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/sleep-condition-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/sleep-condition-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/sleep-condition-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/sleep-condition-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/sleep-condition-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -19390,8 +19390,8 @@ window.STORE = {
     "big_en": "assets/covers/multi-lang-flashcard-en-58-v3.webp?v=20261227v2",
     "jp": "assets/covers/multi-lang-flashcard-ja-58-v3.webp?v=20261227v2",
     "big_jp": "assets/covers/multi-lang-flashcard-ja-58-v3.webp?v=20261227v2",
-    "cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp?v=20261227v2",
-    "big_cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp?v=20261227v2"
+    "cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp?v=20261228tc",
+    "big_cn": "assets/covers/multi-lang-flashcard-zh-58-v3.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -19629,8 +19629,8 @@ window.STORE = {
     "big_en": "assets/covers/resale-margin-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/resale-margin-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/resale-margin-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/resale-margin-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/resale-margin-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/resale-margin-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/resale-margin-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -19871,8 +19871,8 @@ window.STORE = {
     "big_en": "assets/covers/moving-house-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/moving-house-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/moving-house-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/moving-house-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/moving-house-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/moving-house-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/moving-house-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -20112,8 +20112,8 @@ window.STORE = {
     "big_en": "assets/covers/side-income-tracker-en-58-v3.webp?v=20261227v2",
     "jp": "assets/covers/side-income-tracker-ja-58-v3.webp?v=20261227v2",
     "big_jp": "assets/covers/side-income-tracker-ja-58-v3.webp?v=20261227v2",
-    "cn": "assets/covers/side-income-tracker-zh-58-v3.webp?v=20261227v2",
-    "big_cn": "assets/covers/side-income-tracker-zh-58-v3.webp?v=20261227v2"
+    "cn": "assets/covers/side-income-tracker-zh-58-v3.webp?v=20261228tc",
+    "big_cn": "assets/covers/side-income-tracker-zh-58-v3.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
@@ -20348,8 +20348,8 @@ window.STORE = {
     "big_en": "assets/covers/medical-claim-kit-en-58-v5.webp?v=20261227v2",
     "jp": "assets/covers/medical-claim-kit-ja-58-v5.webp?v=20261227v2",
     "big_jp": "assets/covers/medical-claim-kit-ja-58-v5.webp?v=20261227v2",
-    "cn": "assets/covers/medical-claim-kit-zh-58-v5.webp?v=20261227v2",
-    "big_cn": "assets/covers/medical-claim-kit-zh-58-v5.webp?v=20261227v2"
+    "cn": "assets/covers/medical-claim-kit-zh-58-v5.webp?v=20261228tc",
+    "big_cn": "assets/covers/medical-claim-kit-zh-58-v5.webp?v=20261228tc"
    },
    "previews": {
     "kr": [
