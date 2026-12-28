@@ -1307,6 +1307,18 @@ html body .pdone__body .pdp-hero .pdp-hero__cta > .pdp-hero__tx {
 html body .pdone__body .pdp-hero .pdp-hero__cta > .pdp-hero__tx > * { text-align:center!important; white-space:normal!important }
 html body .pdone__body .pdp-hero .pdp-hero__cta > .pdp-hero__ic {grid-area:1/1;justify-self:center}
 html body .pdone__body .pdp-hero .pdp-hero__cta > .pdp-hero__go {grid-area:1/3;justify-self:center;margin:0!important}
+/* 2026-12-28 PR#103D — 2단계 무장(.is-armed): 3칸 그리드 유지 + 초록 배경 + 가운데 칸 가로 1~2줄 */
+html body .pdone__body .pdp-hero .pdp-hero__btn.pdp-hero__cta.km-ticket-cta.is-armed {
+  grid-template-columns:1.35em minmax(0,1fr) 1.35em;
+  background:linear-gradient(180deg,#0E7A5F 0%,#0B5C48 100%)!important;
+  border-color:#0B5C48!important; color:#FFFDF7!important;
+}
+html body .pdone__body .pdp-hero .pdp-hero__cta.km-ticket-cta.is-armed > .pdp-hero__tx > b {
+  font-size:16.5px!important; line-height:1.32!important; white-space:normal!important; overflow-wrap:anywhere;
+}
+html body .pdone__body .pdp-hero .pdp-hero__cta.km-ticket-cta.is-armed > .pdp-hero__tx > small:empty {display:none!important}
+/* 2026-12-28 PR#103D — 2차 클릭 로딩 잠금(data-km-busy=1)은 연타 차단 + 진행 표시 */
+html body .pdone__body .pdp-hero .pdp-hero__cta.km-ticket-cta[data-km-busy="1"] {pointer-events:none!important; opacity:.9; cursor:progress}
 html body :is(.km-aimis,.km-aimis__title,.km-aimis__desc,.km-share-end,.km-share-end__t,.km-ginv,.km-ref-headline,.km-ref-abuse,.km-pd,.km-pd__h,.km-pd__line,.km-pd__state,.km-pd .km-note,.mz-aff,.mz-pickle,.kpi-house,.kpi-house .kpi-copy) {
   text-align:center!important; overflow-wrap:anywhere;
 }
