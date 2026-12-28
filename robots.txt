@@ -4,4 +4,5 @@ Disallow: /admin/
 
 Sitemap: https://korenart.kr/sitemap.xml
 Sitemap: https://korenart.kr/store/sitemap.xml
+Sitemap: https://korenart.kr/play/sitemap.xml
 #DaumWebMasterTool:485d722244246fb8ca3e27271195d76cd6dd6e58045161d71e2b1b285c6bcb4c:ANvGM16H7lreemQleAEgWQ==
