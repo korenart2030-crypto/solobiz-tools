@@ -307,11 +307,21 @@
       const entry = button(domestic ? '간식 사기 · 간식 주기' : t[0], 'open', 'kp-snacks-open');
       panel.insertBefore(entry, panel.querySelector(':scope > .kps-offer'));
     }
+    if (panel && active && domestic && !destination) {
+      let hold = panel.querySelector(':scope > .kp-pg-hold');
+      if (!hold) {
+        hold = node('p', '결제창(PG) 심사 준비 중 · help@korenart.kr', 'kp-pg-hold');
+        hold.setAttribute('role', 'status');
+        hold.style.cssText = 'margin:8px 0 0;padding:8px 10px;border:1px solid #e2c48e;border-radius:12px;background:#fff5de;color:#63340e;font-size:14px;font-weight:700;line-height:1.45;text-align:center;overflow-wrap:anywhere';
+        const entry = panel.querySelector('.kp-snacks-open');
+        if (entry) entry.after(hold); else panel.append(hold);
+      }
+    }
     if (room && !room.parentElement.querySelector('.kp-snacks-open') && active) {
       room.after(button(domestic ? '간식 사기 · 간식 주기' : t[0], 'open', 'kp-snacks-open'));
     }
     if (!active) {
-      d.querySelectorAll('.kp-snacks-open').forEach(e => e.remove());
+      d.querySelectorAll('.kp-snacks-open,.kp-pg-hold').forEach(e => e.remove());
       if (dialog && dialog.open) {
         dialog.querySelector('.kp-checkout').replaceChildren();
         dialog.removeAttribute('data-left');
