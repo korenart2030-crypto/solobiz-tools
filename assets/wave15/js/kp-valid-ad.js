@@ -834,6 +834,9 @@
     var guard=document.createElement('style');guard.textContent='body:has(.result--modal) #gv-ad-top[data-kp-band]{visibility:hidden!important}';document.head.appendChild(guard);
     bar.style.cssText='position:static!important;flex:0 0 32px!important;height:32px!important;min-height:0!important;line-height:28px!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:700!important;border:2px solid #234b95!important;border-radius:8px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#123775;pointer-events:auto!important';
     sync();
+    /* PR#103F · 8684 — bar.clientWidth 가 0 인 시점에 1회만 sync 되던 것 → 첫 프레임·리사이즈마다 재실행
+       (좁으면 기존 축약 폴백 '광고 · KI-Lebensberatung' 이 1줄로 자동 표시) */
+    try { requestAnimationFrame(sync); if (window.ResizeObserver) { new ResizeObserver(function () { sync(); }).observe(bar); } } catch (eRO) {}
     document.addEventListener('kp:adfree',sync);
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     document.addEventListener('km:member',sync);

@@ -2610,3 +2610,278 @@ html body #gameview .gv-top #kp-recommend{order:1}
 html body #gameview .gv-top #gv-close{order:2}
 
 html:root body button#cModalClose.c-modal__x{color:#10368b!important;-webkit-text-fill-color:#10368b!important;opacity:1!important;background:white!important;border:2px solid #10368b!important}
+
+/* ============================================================================
+   KORENART · PR #103F — 2026-12-29 시각 결함 통합 수리 CSS (kp-classic-theme.css 끝에 append)
+   대상: 실폰 8682(헤더 RENART 잘림) · 8684(게임 중 광고 알약 띠 잘림) · 8793(회원 알약 2줄·탭 잘림)
+         8795(보관함 D-30 줄바꿈) · audio_webtoon_widget_390(.ephead 대비·겹침·↑탭) · #kp-overbar 하단 가림
+   · 전부 !important + 높은 명세도(html:root:root body #mpf#mpf#mpf) —
+     JS 가 런타임에 <style> 로 주입하는 규칙(kp-life-gestures · kp-mobile-spacing) 보다도 이긴다.
+   ========================================================================== */
+
+/* ①-0 반려친구가 좌측으로 옮겨진 경우(data-lf-dock="left")엔 우측 68px 예약 해제 */
+html:root:root body:not(.playing):not(.detail-open):has(#kphFloat[data-lf-dock="left"]) > #mpf#mpf {
+  padding-right: 0 !important;
+}
+
+@media (max-width: 800px) {
+  /* ①-1 브랜드 링크: 내용 폭 그대로 (flex:1 1 auto 로 찌그러지던 것 차단) */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand {
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp {
+    display: inline-flex !important;
+    width: auto !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+  }
+  /* 워드마크 SVG(934×104) 비율 유지 — 높이로 폭을 정한다 (width:100% 축소 금지) */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img {
+    width: auto !important;
+    height: 11px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+  /* ja/zh 전용 워드마크(파일 비율이 다름) — 기존 값 유지 */
+  html:root:root[lang="ja"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img--ja { height: 15px !important; }
+  html:root:root[lang^="zh"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img--zh { height: 15px !important; }
+  /* 기존 ≤375 비한국어 "K" 폴백(::before)은 폐지 — 344px 이하에서만 아래에서 다시 켠다 */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand::before { content: none !important; }
+}
+
+/* 451~480 (fr 만): 언어 칩이 전체 라벨로 바뀌며 우측 그룹이 넓어지는 구간 — 워드마크를 폭에 맞춰 줄인다 */
+@media (max-width: 800px) {
+  html:root:root[lang^="fr"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img {
+    height: clamp(7px, calc(8px + (100vw - 451px) * 0.125), 11px) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  html:root:root body #mpf#mpf#mpf .mpf-row1 { gap: 3px !important; padding-left: 2px !important; padding-right: 2px !important; }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-right,
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-util { gap: 3px !important; }
+
+  /* 언어 칩: 7개국 모두 44px 코드 칩(KO▾/EN▾/JA▾/ZH▾/DE▾/FR▾/ES▾) — data-short 사용 */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-langm__btn {
+    font-size: 0 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    padding: 0 2px !important;
+  }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-langm__btn::before {
+    content: attr(data-short) !important;
+    font-size: 12.5px !important;
+    line-height: 1 !important;
+  }
+
+  /* 유틸 버튼: 44×44 터치 타깃 유지 · 11px · 한 줄 고정 (단어 중간 줄바꿈 금지 — PR103F 보정) */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-util .mpf-ubtn {
+    font-size: 11px !important;
+    padding: 0 2px !important;
+    min-width: 44px !important;
+    max-width: none !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+    flex: 0 0 auto !important;
+  }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-util .mpf-ubtn :is(.mpf-lbl-s, .mpf-lbl-f) {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    line-height: 1.05 !important;
+  }
+  /* 376~430: fr/de 장단어 버튼(Connexion·Inscription·Registrieren)이 한 줄로 들어가도록 워드마크 높이를 폭에 맞춰 줄인다 */
+  html:root:root[lang^="fr"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img,
+  html:root:root[lang^="de"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img {
+    height: clamp(7px, calc((100vw - 300px) * 0.1), 11px) !important;
+  }
+}
+
+@media (max-width: 375px) {
+  /* 360 이하: 7개국 모두 버튼 글씨 10px·한 줄 고정 */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 { gap: 3px !important; padding-left: 3px !important; padding-right: 3px !important; }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-right,
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-util { gap: 3px !important; }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-util .mpf-ubtn {
+    font-size: 10px !important;
+    padding: 0 1px !important;
+  }
+  /* 워드마크 9.5px(≈85px 폭) — ko/en/ja/zh/es */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img { height: 9.5px !important; }
+  /* fr/de: 360 에서 9px 안팎(≈76~80px) — 폭에 비례해 줄어 345~375 전 구간에서 행 넘침 0 */
+  html:root:root[lang^="fr"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img,
+  html:root:root[lang^="de"] body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp__img {
+    height: clamp(6.5px, calc((100vw - 284px) * 0.113), 9.5px) !important;
+  }
+}
+
+@media (max-width: 344px) {
+  /* 320~344: 워드마크가 5px 미만으로 줄어 읽을 수 없으므로 전 언어 "K" 마크 폴백 */
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand .mpf-kp { display: none !important; }
+  html:root:root body #mpf#mpf#mpf .mpf-row1 .mpf-brand::before {
+    content: "K" !important;
+    font: 900 20px/1 Inter, Pretendard, system-ui, sans-serif !important;
+    color: #10368B !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ② 게임 중 상단 광고 알약 띠 (#gv-ad-top[data-kp-band]) — 문구 잘림 (실폰 8684)
+   ③ 오디오 웹툰 리더 .ephead — 다크 배경 위 제목 대비 + 반려친구 겹침
+   ④ 리더 우하단 ↑(.mz-top.on) 겹침 완화
+   ⑤ 내 보관함 우상단 회원 알약(.km-nav) 2줄 어긋남 (8793)
+   ⑤-b 실전 키트 탭(nav.tabs) 가로 스크롤 스냅
+   ⑥ 내 보관함(vault) D-30 줄바꿈 + 반려친구 겹침 (8795)
+   ⑦ 막다른 페이지 공용 상단 내비 바 (#kp-backnav)
+   ⑧ 게임 종료 액션 바(#kp-overbar) 노출 중 게임 영역 하단 여백
+   ⑨ 열람권 교환 모달 안내 1줄(.ktl-exrule)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ② 게임 중 상단 광고 알약 띠 (#gv-ad-top, 실폰 8684) ──────────────────────
+   인라인 !important(바) 는 CSS 로 못 이기므로 인라인 !important 가 없는 자식 <a> 에서
+   글자 크기·줄간격을 잡아 2줄을 허용한다 (de/fr/es 360·390 실측: 361/294/297 > 278 clip). */
+html:root:root body.playing #gameview #gv-ad-top#gv-ad-top[data-kp-band] {
+  flex: 0 0 auto !important;
+  line-height: 1.05 !important;
+  font-size: clamp(10px, 2.7vw, 13px) !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  padding: 2px 6px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html:root:root body.playing #gameview #gv-ad-top#gv-ad-top[data-kp-band] > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 28px !important;
+  font-size: clamp(10px, 2.9vw, 13px) !important;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere !important;
+  word-break: keep-all !important;
+  text-align: center !important;
+}
+html:root:root body.playing:has(#kphFloat[data-lf-dock="left"]) #gameview #gv-ad-top#gv-ad-top[data-kp-band] {
+  max-width: calc(100% - 8px) !important;
+}
+
+/* ── ③ 오디오 웹툰 리더 .ephead — 다크 배경 위 제목이 #0F172A(거의 검정)로 상속 ──
+   원인: kp-clean-white-skin.css `html body:not(.dark){color:#0F172A!important}` (리더 body 에 .dark 없음) */
+html:root:root body:has(#scroll) #scroll .ephead { color: #F8FAFC !important; }
+html:root:root body:has(#scroll) #scroll .ephead h1,
+html:root:root body:has(#scroll) #scroll .ephead h2 { color: #FFFFFF !important; }
+html:root:root body:has(#scroll) #scroll .ephead .n { color: #FBBF24 !important; }
+html:root:root body:has(#scroll) #scroll .ephead p { color: #93A5BA !important; }
+/* 우상단 반려친구+0장 알약(≈40×78 @ top 125..203)이 제목·부제를 덮음 → 제목/부제에만 우측 60px 안전 여백 */
+@media (max-width: 600px) {
+  html:root:root body:has(#kphFloat) #scroll .ephead h1,
+  html:root:root body:has(#kphFloat) #scroll .ephead h2 { padding-right: 60px !important; }
+  html:root:root body:has(#kphFloat) #scroll .ephead p { padding-right: 60px !important; }
+}
+
+/* ── ④ 리더 우하단 ↑ 버튼(.mz-top.on, 42×42 · z 99980)이 컷 말풍선을 덮음 ── */
+html:root:root body:has(#scroll) .mz-top.on {
+  width: 36px !important;
+  height: 36px !important;
+  right: 8px !important;
+  opacity: 0.72 !important;
+}
+html:root:root body:has(#scroll) .mz-top.on:active { opacity: 1 !important; }
+
+/* ── ⑤ 내 보관함 우상단 회원 알약(.km-nav) 2줄 어긋남 (8793) ──
+   원인: member.css `.km-nav{flex-wrap:wrap; justify-content:flex-end}` */
+html:root:root body .km-nav {
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  justify-content: flex-end !important;
+}
+html:root:root body .km-nav::-webkit-scrollbar { display: none !important; }
+html:root:root body .km-nav .km-navbtn,
+html:root:root body .km-nav .km-credit { white-space: nowrap !important; flex: 0 0 auto !important; }
+@media (max-width: 640px) {
+  html:root:root body .km-nav { gap: 4px !important; margin-left: 0 !important; }
+  html:root:root body .km-nav .km-navbtn { font-size: 11px !important; padding: 5px 8px !important; }
+  html:root:root body .km-nav .km-credit { font-size: 11px !important; }
+}
+
+/* ── ⑤-b 실전 키트 탭(nav.tabs) 가로 스크롤 — 활성 탭이 반 토막 나지 않게 스냅 ── */
+html:root:root body nav.tabs .inner { scroll-snap-type: x proximity; scroll-padding-inline: 12px; }
+html:root:root body nav.tabs .inner > button { scroll-snap-align: nearest; scroll-margin-inline: 8px; }
+
+/* ── ⑥ 내 보관함(vault) D-30 줄바꿈 + 반려친구 겹침 (8795) ──
+   JS 1줄(vault.js): esc(passLabels[0]+' · ')+'<span style="white-space:nowrap">D-'+days+'</span>' + 아래 CSS 보강 */
+html:root:root body .vlt-pass-hint { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) {
+  html:root:root body:has(#kphFloat) .vlt-item__main { padding-right: 48px !important; }
+}
+
+/* ── ⑦ 막다른 페이지 공용 상단 내비 바 (#kp-backnav · member.fn1.js 가 <body> 첫 자식으로 삽입) ── */
+#kp-backnav {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; align-items: center; gap: 6px;
+  box-sizing: border-box; width: 100%;
+  padding: 6px 10px;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid #CBD5E1;
+  font-family: Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  line-height: 1.1;
+  -webkit-text-size-adjust: 100%;
+}
+#kp-backnav .kp-bn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1.5px solid #10368B;
+  background: #FFFFFF; color: #10368B !important;
+  font-size: 13px; font-weight: 800; text-decoration: none !important;
+  white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#kp-backnav .kp-bn--home { background: #10368B; color: #FFFFFF !important; }
+#kp-backnav .kp-bn:active { transform: translateY(1px); }
+#kp-backnav .kp-bn[hidden] { display: none !important; }
+@media (max-width: 360px) {
+  #kp-backnav { padding: 6px 6px; gap: 4px; }
+  #kp-backnav .kp-bn { padding: 0 9px; font-size: 12px; }
+}
+
+/* ── ⑧ 게임 종료 액션 바(#kp-overbar, 실폰 #103E 검수)가 게임 영역 맨 아래를 가림 ──
+   바 높이 ≈124px + 하단 10px → 그만큼 #gv-body 스크롤 여유를 확보해 맨 아래(내 말·출발 원)까지 올려 볼 수 있게 */
+html:root:root body:has(#kp-overbar) #gameview #gv-body {
+  padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: 148px;
+}
+
+/* ── ⑨ 열람권 교환 모달 — 충전 버튼 아래 안내 1줄 (.ktl-exrule) ── */
+html:root:root body #ktl-modal .ktl-box .ktl-exrule,
+html:root:root body .ktl-box .ktl-exrule {
+  margin: -4px 0 10px !important;
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  color: #6B6558 !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  word-break: keep-all;
+}

@@ -808,7 +808,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-379344a0e8fd3097';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-729c8939a087ef14';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }
