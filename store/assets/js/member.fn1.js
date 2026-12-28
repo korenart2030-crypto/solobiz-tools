@@ -4432,4 +4432,68 @@
   else boot();
   try { setTimeout(vaultFlushNotice, 1400); } catch (eVA) {}
   try { initGateFunnel(); } catch (e) {}
+  /* ══ 2026-12-29 PR#103F · 막다른 도구 페이지(read/{slug}/*.html) 공용 상단 내비 바 ══
+     read/{slug}/ 아래 비-index HTML 214면(98.2%)은 뒤로·메인·책 목록 링크가 전혀 없다.
+     214/214 가 이미 로드하는 이 파일(member.fn1.js) 1곳에서 주입 — HTML 0줄 변경 · idempotent.
+     이미 공용 헤더(#mpf)·.topbar·#mpf-tabs·a.mz-homebtn 또는 루트(/store/·/play/) 링크가 있으면 skip. */
+  (function () {
+    try {
+      if (window.__kpBackNav) return;
+      window.__kpBackNav = true;
+      if (document.getElementById('kp-backnav')) return;
+      var path = location.pathname;
+      var m = path.match(/^\/read\/([a-z0-9-]+)\/(.+\.html)$/i);
+      if (!m) return;
+      if (/^index\.html$/i.test(m[2])) return;
+      if (document.querySelector('meta[http-equiv="refresh" i]')) return;
+      var slug = m[1];
+      if (document.getElementById('mpf') || document.querySelector('.topbar, #mpf-tabs, a.mz-homebtn')) return;
+      var rootRe = /^(?:https?:\/\/(?:www\.)?korenart\.kr)?\/(?:(?:store|play)\/(?:ko|en|ja|zh|de|fr|es)\/?)?(?:index\.html)?$/;
+      var links = document.querySelectorAll('a[href]');
+      for (var i = 0; i < links.length; i++) {
+        var h = (links[i].getAttribute('href') || '').trim();
+        if (rootRe.test(h)) return;
+      }
+      function lang() {
+        var l = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
+        if (l.indexOf('kr') === 0) return 'ko';
+        var mm = l.match(/^(ko|en|ja|zh|de|fr|es)/);
+        return mm ? mm[1] : 'ko';
+      }
+      var L = {
+        ko: { back: '← 뒤로', home: '🏠 메인', hub: '📖 이 책 목록' },
+        en: { back: '← Back', home: '🏠 Home', hub: '📖 Book tools' },
+        ja: { back: '← 戻る', home: '🏠 ホーム', hub: '📖 この本のツール' },
+        zh: { back: '← 返回', home: '🏠 首頁', hub: '📖 本書工具' },
+        de: { back: '← Zurück', home: '🏠 Start', hub: '📖 Buch-Tools' },
+        fr: { back: '← Retour', home: '🏠 Accueil', hub: '📖 Outils du livre' },
+        es: { back: '← Volver', home: '🏠 Inicio', hub: '📖 Herramientas' }
+      };
+      var langC = lang(); var T = L[langC] || L.ko;
+      function build() {
+        if (!document.body || document.getElementById('kp-backnav')) return;
+        var bar = document.createElement('nav');
+        bar.id = 'kp-backnav';
+        bar.setAttribute('aria-label', T.home);
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'kp-bn'; b.textContent = T.back;
+        b.addEventListener('click', function () {
+          if (window.history && history.length > 1) history.back();
+          else location.href = '/read/' + slug + '/';
+        });
+        var home = document.createElement('a');
+        home.className = 'kp-bn kp-bn--home';
+        home.href = '/store/' + langC + '/';
+        home.textContent = T.home;
+        var hub = document.createElement('a');
+        hub.className = 'kp-bn';
+        hub.href = '/read/' + slug + '/';
+        hub.textContent = T.hub;
+        bar.appendChild(b); bar.appendChild(home); bar.appendChild(hub);
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+      else build();
+    } catch (eBN) {}
+  })();
 })();

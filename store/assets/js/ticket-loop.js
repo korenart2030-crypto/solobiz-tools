@@ -1972,6 +1972,16 @@
     fr:['Connectez-vous pour utiliser ce pass.','Échec de l’enregistrement. Vérifiez votre solde et vos pass.','1 pass contre 10 M de pièces','Vous avez utilisé 1 pass.'],
     es:['Inicia sesión para usar este pase.','No se pudo guardar. Revisa tu saldo y tus pases.','Cambia 1 pase por 10 millones de monedas','Has usado 1 pase.']
   }[LANG] || [];
+  /* PR#103F · 8797 — 열람권 교환 버튼 아래 안내 1줄 (7개국 · 무료 열람권 전용 · 하루 3장 · 역교환 불가) */
+  var EX_RULE = {
+    ko: '무료 열람권 전용 · 하루 최대 3장 · 냥 게임머니를 열람권·현금으로 바꾸는 역교환은 할 수 없어요.',
+    en: 'Free book passes only · up to 3 a day · coins cannot be turned back into passes or cash.',
+    ja: '無料閲覧券専用・1日最大3枚・両を閲覧券や現金に戻す逆交換はできません。',
+    zh: '僅限免費閱讀券 · 每日最多 3 張 · 金幣無法換回閱讀券或現金。',
+    de: 'Nur Gratis-Lesepässe · max. 3 pro Tag · Münzen lassen sich nicht in Pässe oder Bargeld zurücktauschen.',
+    fr: 'Pass Livre gratuits uniquement · 3 par jour maximum · les pièces ne se reconvertissent ni en pass ni en argent.',
+    es: 'Solo Pases de Libro gratis · máximo 3 al día · las monedas no se cambian por pases ni efectivo.'
+  };
   function exchangeError(){
     return exchangeProblem||t('exchangeNone');
   }
@@ -2170,6 +2180,7 @@
       exv.textContent = exchangeWords[2]||t('exchange'); exv.disabled = n < 1;
       exv.addEventListener('click',function () { exchangeTicket(false); });
       box.appendChild(exv);
+      if (EX_RULE[LANG]) { var exrv = document.createElement('p'); exrv.className = 'ktl-exnote ktl-exrule'; exrv.setAttribute('data-ktl-exrule', '1'); exrv.textContent = EX_RULE[LANG]; box.appendChild(exrv); }
     } else {
       /* 🎫 1장 → 게임머니 교환 */
       var ex = document.createElement('button'); ex.type = 'button'; ex.className = 'ktl-ex'; ex.setAttribute('data-ktl-ex', '1');
@@ -2181,6 +2192,7 @@
       });
       box.appendChild(ex);
       var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : ''; box.appendChild(exn);
+      if (EX_RULE[LANG]) { var exr = document.createElement('p'); exr.className = 'ktl-exnote ktl-exrule'; exr.setAttribute('data-ktl-exrule', '1'); exr.textContent = EX_RULE[LANG]; box.appendChild(exr); }
     }
 
     /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
