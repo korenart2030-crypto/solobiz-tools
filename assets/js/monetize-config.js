@@ -632,13 +632,14 @@ window.MONETIZE = {
 
   /* ---------- 7c. 무광고 월간 구독 (2026-12-21) — 4개국 현지어·현지 통화 ----------
      · 잠금 창·인라인 게이트의 ② 광고 없이 보기 구독 버튼과 가격 표기가 이 값 하나를 씁니다(각 언어 단일 통화).
-     · KO = 그로블(앱카드·간편결제·₩2,900/월) · EN·JA·ZH = Polar(Apple Pay·Google Pay·카드 · 각 언어 단일 통화) · DE·FR·ES = Polar(2,10 €/월).
+     · KO = 한국 PG(토스·KCP·포트원) 승인 시 아래 url 한 곳에만 체크아웃 URL을 넣습니다. 비어 있으면 '결제창 심사 준비 중'(mailto help@korenart.kr). (2026-12-28 그로블 전면 철수)
+     · EN·JA·ZH = Polar(Apple Pay·Google Pay·카드 · 각 언어 단일 통화) · DE·FR·ES = Polar(2,10 €/월).
      · url 을 비우면 monetize.js 기본값(Polar)으로 동작합니다. */
   adFree: {
     "ko": {
-      "url": "https://www.groble.im/products/CF3bEY",
+      "url": "",
       "price": "월 ₩2,900",
-      "note": "그로블 · 앱카드·간편결제"
+      "note": "결제창 심사 준비 중 · 문의 help@korenart.kr"
     },
     "en": {
       "url": "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH",

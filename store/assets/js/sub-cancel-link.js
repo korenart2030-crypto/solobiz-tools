@@ -1,21 +1,21 @@
 /* sub-cancel-link.js — 7개국 '구독 관리·해지' 링크 (2026-12-23 #64118/#64123 · 2026-12-24 #65948/#65974)
-   · 한국(ko)  = Groble 비회원 주문조회(결제 시 휴대폰 번호 인증) https://www.groble.im/guest/auth
+   · 한국(ko)  = 2026-12-28 그로블 철수 → 이메일 요청 mailto:help@korenart.kr (PG 승인 시 GROBLE 값 한 곳 교체)
    · 해외(en/ja/zh/de/fr/es) = Polar 고객 포털(결제 시 이메일 인증 코드) https://polar.sh/solobiz-tools/portal?locale=…
    · 로그인 회원의 sub_source(groble|polar|creem)가 언어 기본값과 다르면 해당 포털로 자동 전환
    · 링크 아래 1줄 안내 노트를 함께 표시 (#65974) */
 (function () {
   'use strict';
-  var GROBLE = 'https://www.groble.im/guest/auth';
+  var GROBLE = 'mailto:help@korenart.kr?subject=' + encodeURIComponent('구독 관리·해지');
   var POLAR = 'https://polar.sh/solobiz-tools/portal';
   var LOC = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-TW', de: 'de', fr: 'fr', es: 'es' };
   var NOTE_GROBLE = {
-    ko: '비회원도 결제 시 휴대폰 인증만으로 바로 관리·해지할 수 있어요',
-    en: 'No account needed — verify the phone number you paid with.',
-    ja: '会員登録なしでも決済時の携帯電話番号の認証だけで管理・解約できます',
-    zh: '免註冊，用結帳時的手機號碼驗證即可管理・取消',
-    de: 'Kein Konto nötig – mit der Handynummer vom Kauf bestätigen.',
-    fr: 'Sans compte — confirmez avec le numéro de téléphone utilisé au paiement.',
-    es: 'Sin cuenta: verifique con el teléfono que usó al pagar.'
+    ko: '국내 결제 구독의 변경·해지는 이메일(help@korenart.kr)로 요청해 주세요',
+    en: 'For Korean payments, email help@korenart.kr to change or cancel your subscription.',
+    ja: '韓国国内決済のサブスク変更・解約は help@korenart.kr までメールでご依頼ください',
+    zh: '韓國國內付款的訂閱變更・取消，請來信 help@korenart.kr',
+    de: 'Für Zahlungen in Korea senden Sie Änderungs- oder Kündigungswünsche per E-Mail an help@korenart.kr.',
+    fr: 'Pour les paiements en Corée, écrivez à help@korenart.kr pour modifier ou résilier votre abonnement.',
+    es: 'Para los pagos en Corea, escriba a help@korenart.kr para cambiar o cancelar la suscripción.'
   };
   var NOTE_POLAR = {
     ko: '결제할 때 사용한 이메일 주소로 인증 코드를 받아 바로 관리·해지할 수 있어요',

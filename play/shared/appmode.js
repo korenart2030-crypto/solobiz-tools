@@ -267,8 +267,8 @@
       ];
       var nodes = document.querySelectorAll(sel.join(','));
       for (var j = 0; j < nodes.length; j++) { if (nodes[j].parentNode) nodes[j].parentNode.removeChild(nodes[j]); }
-      /* 남아 있는 외부 결제·구독 링크(그로블·korenart 스토어)도 제거 */
-      var links = document.querySelectorAll('a[href*="korenart.kr/store"], a[href*="groble.im"]');
+      /* 남아 있는 외부 결제·구독 링크(korenart 스토어)도 제거 */
+      var links = document.querySelectorAll('a[href*="korenart.kr/store"]');
       for (var k = 0; k < links.length; k++) { if (links[k].parentNode) links[k].parentNode.removeChild(links[k]); }
 
       /* ③ 보이는 문구·제목·메타를 전체이용가 보드·퍼즐 문구로 교체 */

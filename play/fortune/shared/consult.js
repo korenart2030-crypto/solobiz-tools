@@ -357,7 +357,7 @@
     var frame=document.createElement('iframe');
     if(!/^(?:(?:[a-z0-9-]+[.])*pocketsflow[.]com)$/i.test(dest.hostname)){
       var message=document.createElement('p');message.className='ksm-note';message.setAttribute('role','status');
-      message.textContent=dest.hostname.endsWith('groble.im')?'결제 페이지로 이동합니다':label+' · '+dest.hostname;
+      message.textContent=label+' · '+dest.hostname;
       container.replaceChildren(message);message.scrollIntoView({block:'nearest'});
       setTimeout(function(){if(message.isConnected&&!message.closest('[hidden],dialog:not([open])'))location.assign(dest.href);},650);
       return true;
@@ -400,7 +400,13 @@
     }
     if (LANG === 'ko') {
       var local = CFG.checkout && CFG.checkout.ko;
-      if (!local || !handoff(local)) failed();
+      if (!local) {
+        err.textContent = '결제창(PG) 심사를 준비 중이에요. 문의: help@korenart.kr';
+        err.hidden = false;
+        err.scrollIntoView({block: 'nearest', behavior: 'instant'});
+        return;
+      }
+      if (!handoff(local)) failed();
       return;
     }
     if (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1) {
