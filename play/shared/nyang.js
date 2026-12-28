@@ -22,14 +22,13 @@
   var K_NYANG = 'knplay_nyang_v2', K_OLD = 'knplay_nyang_v1';
   var STARTER = 1000;     /* 첫 방문 지급 = 1,000만 냥 (골든 이코노미 2026-12-23 유지) */
   var PASS_UNITS = 1000;  /* 열람권 1장 → 1,000만 냥 (유지) */
-  var DAILY_CHECKIN = 300;      /* 2026-12-23 골든 이코노미 — 하루 1회 출석 게임머니 +300 (열람권 아님!) */
-  var VIP_REFILL = 5000;        /* VIP: 매일 자정 +5,000단위(=5,000만 냥) 자동 충전 (2026-12-24) */
+  var DAILY_CHECKIN = 300;      /* 하루 1회 출석 게임머니 +300 (무료 · 비결제) */
+  var STREAK7_BONUS = 1000;     /* 7일 연속 출석 보너스 +1,000 (무료) */
+  var COMEBACK_BONUS = 500;     /* 3일 이상 공백 후 복귀 보너스 +500 (무료) */
+  var STAGE_PARTICIPATE = 300;  /* 스테이지 '플레이 완료' 참여 보상 +300 (하루 2회 · 승패 무관) */
   var VIP_PERIOD = 24 * 60 * 60 * 1000;
-  var VIP_CAP = 50000;          /* VIP 최대 보유 50,000단위(=5억 냥) */
-  var VIP_INSTANT = 300;        /* VIP 올인 구제: 즉시 +300단위(=+300만 냥) 충전 */
-  var VIP_SHARE = 500;          /* VIP '친구에게 나눠 주기' → 게임머니 +500 (열람권 아님!) */
-  var SELL_UNITS = 2000;        /* 2026-12-24 #67473 확정 — 2,000만 냥 → 열람권 1장 (2× sink, 차익거래 차단) */
-  var SELL_DAILY_CAP = 1;       /* 역방향 환전 하루 최대 1장 (VIP 자정 충전으로도 최대 1장/일) */
+  var VIP_CAP = 50000;          /* 최대 보유 50,000단위(=5억 냥) */
+  var EXCHANGE_DAILY_CAP = 3;   /* 무료 열람권 → 냥(1장=1,000만) 교환 하루 최대 3장 (PR#103 · 역방향 폐지) */
   function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); } catch (e) { return ''; } }
 
   /* 언어별 게임머니 표기 — ko 냥 · en Coins · ja 両 · zh 金幣 · de Münzen · fr Pièces · es Monedas */
@@ -147,8 +146,7 @@
       });
     }
 
-    /* ---------- 2026-12-24 — 일일 출석 +300 · VIP 매일 자정 +5,000(최대 50,000) · VIP 나눠주기 +500 · 올인 즉시 +300 ---------- */
-    var VIP_SHARE_DAILY = 2;   /* VIP '친구에게 나눠 주기' 하루 최대 2회 (+500만 냥 × 2 = 최대 +1,000만 냥/일) */
+    /* PR#103 — 무료 일일 보너스: 출석 +300 · 7일 연속 +1,000 · 3일 공백 복귀 +500 · 스테이지 참여 +300×2/일 (전원 무료) */
 
     var grantNotice = 0;
     document.addEventListener('kp:install-receipt', function () { grantNotice++; });
@@ -173,126 +171,51 @@
     }
     function dailyCheckin() {
       if (appMode()) return 0;
-      if (isVip()) return 0;
       ensure();
       var o = load(), td = todayStr();
       if (o.lastDaily === td) return 0;
-      /* 안티 루프홀: 첫 방문일(Day 1)에는 스타터 1,000만 냥만 — +300 출석 보너스는 Day 2부터 */
+      /* 안티 루프홀: 첫 방문일(Day 1)에는 스타터 1,000만 냥만 — 출석 보너스는 Day 2부터 */
       if (o.starterDay === td) { o.lastDaily = td; save(o); return 0; }
-      o.lastDaily = td;
-      var preD = Math.max(0, Math.round(num(o.bal)));
-      o.bal = Math.max(0, Math.round(num(o.bal) + DAILY_CHECKIN));
-      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD, silent: true });
-      try { announceGrant(KP.t('nyangDaily', { n: fmt(DAILY_CHECKIN), b: fmt(o.bal) })); } catch (e) {}
-      try { if (KP.track) KP.track('nyang_daily_checkin', { units: DAILY_CHECKIN, bal: o.bal, lang: KP.lang }); } catch (e2) {}
-      return DAILY_CHECKIN;
-    }
-    function vipRefill() {
-      if (appMode() || !isVip()) return 0;
-      ensure();
-      var o = load(), td = todayStr();
-
+      var prev = o.lastDaily || '', streak = 1, comeback = false;
+      if (prev) {
+        var gap = Math.round((new Date(td + 'T00:00:00').getTime() - new Date(prev + 'T00:00:00').getTime()) / 86400000);
+        if (gap === 1) streak = Math.max(1, Math.round(num(o.streak))) + 1;
+        else if (gap >= 3) { streak = 1; comeback = true; }
+        else streak = Math.max(1, Math.round(num(o.streak)));
+      }
+      var seven = (streak % 7) === 0;
+      var bonus = DAILY_CHECKIN + (seven ? STREAK7_BONUS : 0) + (comeback ? COMEBACK_BONUS : 0);
+      o.lastDaily = td; o.streak = streak;
       if (nyToken()) {
-        if (o.vipDay === td && o.vipSrv === true) return 0;   /* 서버가 오늘 처리 완료라고 확인한 날 */
-        if (nyBusy.daily) return 0;
-        nyBusy.daily = true;
-        nyFetch('/nyang/refill', 'POST', { type: 'daily' }).then(function (j) {
-          nyBusy.daily = false;
-          if (!j) return;                                        /* 서버 무응답 → 다음 주기에 로컬 로직 그대로 */
-          if (!j.ok) return;                                     /* VIP_REQUIRED 등 → 서버 판정을 따른다 */
+        /* 로그인 회원: 서버 POST /api/nyang/bonus {type:'checkin'} 가 하루 1회 멱등 지급 (스트릭·복귀 판정도 서버) */
+        if (nyBusy.bonus) { save(o); return 0; }
+        nyBusy.bonus = true;
+        var cid = 'ci' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        save(o);
+        nyFetch('/nyang/bonus', 'POST', { type: 'checkin', client_id: cid }).then(function (j) {
+          nyBusy.bonus = false;
+          if (!j || !j.ok) return;
           var o2 = load();
-          o2.vipSrv = true;
-          if (j.granted) {
-            o2.vipDay = td; o2.vipAt = Date.now(); save(o2);
-            nyApplyServerBalance(j);
-            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), silent: true, noSync: true }); } catch (eF) {}
-            try { announceGrant(KP.t('vipRefill', { n: fmt(num(j.amount_man)), b: fmt(num(j.balance_man)), c: fmt(num(j.cap_man || VIP_CAP)) })); } catch (e) {}
-            try { if (KP.track) KP.track('vip_refill', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e2) {}
-            return;
-          }
-          if (j.already || j.daily_refill_done_today) { o2.vipDay = td; save(o2); }
-          else save(o2);
+          if (j.streak) { o2.streak = num(j.streak); save(o2); }
+          if (j.granted) { nyApplyServerBalance(j); try { announceGrant(KP.t('nyangDaily', { n: fmt(num(j.amount_man) || bonus), b: fmt(bal()) })); } catch (eG) {} }
+          try { if (KP.track) KP.track('nyang_daily_checkin', { units: num(j.amount_man) || 0, streak: num(j.streak) || streak, comeback: !!j.comeback, bal: bal(), lang: KP.lang, server: true }); } catch (e2) {}
         });
         return 0;
       }
-      /* 2026-12-24 — 매일 자정(현지 시간) 1회 +5,000단위(=5,000만 냥) 자동 충전 · 최대 50,000단위(=5억 냥) */
-      if (o.vipDay === td) return 0;
-      var room = VIP_CAP - num(o.bal);
-      o.vipDay = td;
-      if (room <= 0) { save(o); return 0; }
-      var give = Math.min(VIP_REFILL, room);
-      var preV = Math.max(0, Math.round(num(o.bal)));
-      o.bal = Math.max(0, Math.round(num(o.bal) + give));
-      o.vipAt = Date.now();
-      save(o); fire({ before: preV, after: o.bal, delta: o.bal - preV, silent: true });
-      try { announceGrant(KP.t('vipRefill', { n: fmt(give), b: fmt(o.bal), c: fmt(VIP_CAP) })); } catch (e) {}
-      try { if (KP.track) KP.track('vip_refill', { units: give, bal: o.bal, lang: KP.lang }); } catch (e2) {}
-      return give;
+      var preD = Math.max(0, Math.round(num(o.bal)));
+      o.bal = Math.max(0, Math.round(num(o.bal) + bonus));
+      save(o); fire({ before: preD, after: o.bal, delta: o.bal - preD, silent: true });
+      try { announceGrant(KP.t('nyangDaily', { n: fmt(bonus), b: fmt(o.bal) })); } catch (e) {}
+      try { if (KP.track) KP.track('nyang_daily_checkin', { units: bonus, streak: streak, comeback: comeback, bal: o.bal, lang: KP.lang }); } catch (e2) {}
+      return bonus;
     }
-    /* VIP 올인 구제 — 즉시 +300단위(=+300만 냥) 충전 (최대 보유 상한 안에서) */
-    function vipInstantTopUp() {
-      if (appMode() || !isVip()) return 0;
-      ensure();
-
-      if (nyToken()) {
-        if (nyBusy.allin) return 0;
-        nyBusy.allin = true;
-        nyFetch('/nyang/refill', 'POST', { type: 'allin' }).then(function (j) {
-          nyBusy.allin = false;
-          if (!j) return;                                        /* 서버 무응답 → 아무것도 지급하지 않음(다음 클릭 재시도) */
-          if (j.ok && j.granted) {
-            nyApplyServerBalance(j);
-            try { fire({ before: Math.max(0, num(j.balance_man) - num(j.amount_man)), after: num(j.balance_man), delta: num(j.amount_man), silent: true, noSync: true }); } catch (eF) {}
-            try { announceGrant(KP.t('vipInstantOk')); } catch (e2) {}
-            try { if (KP.track) KP.track('vip_instant_topup', { units: num(j.amount_man), bal: num(j.balance_man), lang: KP.lang, server: true }); } catch (e3) {}
-            return;
-          }
-          try {
-            if (j.error) KP.toast(({ ko: '잠시 후 다시 시도해 주세요.', en: 'Please try again later.', ja: 'しばらくしてからもう一度お試しください。', zh: '請稍後再試。', de: 'Bitte versuche es später erneut.', fr: 'Veuillez réessayer plus tard.', es: 'Vuelve a intentarlo más tarde.' })[KP.lang] || 'Please try again later.');
-          } catch (e5) {}
-        });
-        return 0;
-      }
-      var o = load();
-      var room = VIP_CAP - num(o.bal);
-      if (room <= 0) { try { KP.toast(KP.t('vipCapReached')); } catch (e0) {} return 0; }
-      var give = Math.min(VIP_INSTANT, room);
-      var preI = Math.max(0, Math.round(num(o.bal)));
-      o.bal = Math.max(0, Math.round(num(o.bal) + give));
-      save(o); fire({ before: preI, after: o.bal, delta: o.bal - preI, silent: true });
-      try { announceGrant(KP.t('vipInstantOk')); } catch (e2) {}
-      try { if (KP.track) KP.track('vip_instant_topup', { units: give, bal: o.bal, lang: KP.lang }); } catch (e3) {}
-      return give;
-    }
-    function vipNextMs() {
-      /* 다음 자정(현지 시간)까지 남은 ms */
-      var now = Date.now(), d = new Date(now);
-      var nx = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0, 0).getTime();
-      return Math.max(0, nx - now);
-    }
-    function vipShareLeftToday() {
-      var o = load(), vs = o.vipShare;
-      if (!vs || vs.d !== todayStr()) return VIP_SHARE_DAILY;
-      return Math.max(0, VIP_SHARE_DAILY - (Number(vs.n) || 0));
-    }
-    function vipShareBonus() {
-      if (appMode() || !isVip()) return 0;
-      ensure();
-      var o = load(), td = todayStr();
-      var vs = (o.vipShare && o.vipShare.d === td) ? o.vipShare : { d: td, n: 0 };
-      if ((Number(vs.n) || 0) >= VIP_SHARE_DAILY) { try { KP.toast(KP.t('vipShareLimit')); } catch (e0) {} return 0; }
-      var room = VIP_CAP - num(o.bal);
-      if (room <= 0) { try { KP.toast(KP.t('vipCapReached')); } catch (e) {} return 0; }
-      var give = Math.min(VIP_SHARE, room);
-      var preS = Math.max(0, Math.round(num(o.bal)));
-      o.bal = Math.max(0, Math.round(num(o.bal) + give));
-      vs.n = (Number(vs.n) || 0) + 1; o.vipShare = vs;
-      save(o); fire({ before: preS, after: o.bal, delta: o.bal - preS, silent: true });
-      try { announceGrant(KP.t('vipShareDone', { n: fmt(give) })); } catch (e2) {}
-      try { if (KP.track) KP.track('vip_share_bonus', { units: give, bal: o.bal, left: VIP_SHARE_DAILY - vs.n, lang: KP.lang }); } catch (e3) {}
-      return give;
-    }
-
+    /* PR#103 — 구독 전용 게임머니 자정 리필·올인 구제·나눠주기 폐지(유료→게임머니 0).
+       호환용으로 이름만 남긴 no-op — 어디에서 호출해도 0을 돌려주고 잔고를 바꾸지 않는다. */
+    function vipRefill() { return 0; }
+    function vipInstantTopUp() { return 0; }
+    function vipNextMs() { return 0; }
+    function vipShareLeftToday() { return 0; }
+    function vipShareBonus() { return 0; }
     function fmt(n) {
       var v = Math.round(num(n));
       var f = CUR[KP.lang] || CUR.ko;
@@ -313,7 +236,7 @@
     }
     var sellState;
     function syncSellCount(j) {
-      sellState = {token: nyToken(), day: todayStr(), count: Math.max(0, Math.round(num(j.sell_daily_used)))};
+      sellState = {token: nyToken(), day: todayStr(), count: Math.max(0, Math.round(num(j.sell_daily_used))), nyang: Math.max(0, Math.round(num(j.nyang_daily_used)))};
     }
     function afterExchange(before, after, result) {
       nyAck = ++nySeq;
@@ -321,13 +244,35 @@
       nyApplyServerBalance(result);
       refresh();
     }
-    function sellUsedToday() {
-      return sellState && sellState.token === nyToken() && sellState.day === todayStr() ? sellState.count : 0;
+    function exchangeUsedToday() {
+      return sellState && sellState.token === nyToken() && sellState.day === todayStr() ? (Number(sellState.nyang) || 0) : 0;
     }
-    function sellLeftToday() { return Math.max(0, SELL_DAILY_CAP - sellUsedToday()); }
-    function exchangeToTicket() {
-      if (appMode() || !window.KPGameExchange || isVip()) return Promise.resolve(false);
-      return window.KPGameExchange.sell();
+    function exchangeLeftToday() { return Math.max(0, EXCHANGE_DAILY_CAP - exchangeUsedToday()); }
+    function sellUsedToday() { return 0; }
+    function sellLeftToday() { return 0; }
+    function exchangeToTicket() { return Promise.resolve(false); }   /* PR#103 — 역방향(냥→열람권) 교환 폐지 */
+    /* PR#103 — 스테이지 '플레이 완료' 참여 보상(승패 무관) — 냥 +300 · 하루 2회 */
+    function stagePlayLeftToday() { var o = load(), td = todayStr(), sp = (o.stagePlay && o.stagePlay.d === td) ? o.stagePlay : null; return Math.max(0, 2 - (sp ? (Number(sp.n) || 0) : 0)); }
+    async function stagePlayBonus() {
+      if (appMode()) return 0;
+      ensure();
+      var o = load(), td = todayStr();
+      var sp = (o.stagePlay && o.stagePlay.d === td) ? o.stagePlay : { d: td, n: 0 };
+      if ((Number(sp.n) || 0) >= 2) return 0;
+      if (nyToken()) {
+        var cid = 'sp' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        var j = await nyFetch('/nyang/bonus', 'POST', { type: 'stage_play', client_id: cid });
+        if (j && j.ok && j.granted) {
+          sp.n = (Number(sp.n) || 0) + 1; o.stagePlay = sp; save(o);
+          nyApplyServerBalance(j); refresh();
+          return num(j.amount_man) || STAGE_PARTICIPATE;
+        }
+        return 0;
+      }
+      var pre = Math.max(0, Math.round(num(o.bal)));
+      o.bal = pre + STAGE_PARTICIPATE; sp.n = (Number(sp.n) || 0) + 1; o.stagePlay = sp; save(o);
+      fire({ before: pre, after: o.bal, delta: STAGE_PARTICIPATE, silent: true });
+      return STAGE_PARTICIPATE;
     }
     document.addEventListener('kp:tickets-changed', function () {
       var n = tickets();
@@ -500,17 +445,7 @@
           text: left <= 0 ? tt('shareCap', KP.t('tkFunnelShareTitle')) : KP.t('tkFunnelCopy') });
         cbtn.addEventListener('click', doShareClick);
         host.appendChild(cbtn);
-        /* ③ 광고 없음 구독 — 어디서든 똑같은 통합 sub-modal 팝업 */
-        host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '3', text: tt('step3', '③') }));
-        try {
-          var subb = KP.h('button', { class: 'btn btn--vip nyfunnel__btn', type: 'button', 'data-nyang-funnel-sub': '1' }, tt('subB', KP.t('vipGo')));
-          subb.addEventListener('click', function () {
-            try { if (KP.track) KP.track('sub_cta_click', { from: 'nyang_funnel', lang: KP.lang }); } catch (e0) {}
-            if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
-            location.href = subUrl();
-          });
-          host.appendChild(subb);
-        } catch (eS) {}
+        /* PR#103 — 구독 CTA 는 1순위로 승격: 펀널 ③ 중복 구독 버튼 제거 (①② 이메일·미션·공유만) */
       }
       build();
       timer = setInterval(function () {
@@ -634,33 +569,9 @@
         row.appendChild(KP.h('button', { class: 'btn btn--vip', type: 'button', 'data-nyang-sub': '1', onclick: function () { try { if (KP.track) KP.track('sub_cta_click', { from: 'nyang_exchange', lang: KP.lang }); } catch (e1) {} if (window.KPSub && window.KPSub.open && window.KPSub.open()) return; location.href = subUrl(); } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv2 = KTlLoop.t('subB'); if (sv2) return sv2; } } catch (e) {} return KP.t('vipGo'); })()));
       }
       box.appendChild(row);
-      /* ---------- 2026-12-24 #67473 — 역방향 환전: 2,000만 냥 → 열람권 1장 (하루 1장) ---------- */
-      function sellBtnText() { return KP.t('nyangSell', { n: fmt(SELL_UNITS) }) + ' · ' + KP.t('nyangSellLeft', { n: sellLeftToday(), c: SELL_DAILY_CAP }); }
-      var sellNoteEl = KP.h('p', { class: 'roommodal__sub', 'data-nyang-sell-note': '1', text: KP.t('nyangSellNote', { n: fmt(SELL_UNITS), u: fmt(PASS_UNITS), c: SELL_DAILY_CAP }) });
-      var sellBtn = KP.h('button', { class: 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-sell': '1', 'data-sell-units': String(SELL_UNITS), 'data-sell-left': String(sellLeftToday()), onclick: async function () {
-        if (sellBtn.getAttribute('data-kp-busy') === '1') return;
-        try { sellBtn.setAttribute('data-kp-busy', '1'); sellBtn.disabled = true; setTimeout(function () { try { sellBtn.removeAttribute('data-kp-busy'); sellBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (await exchangeToTicket()) {
-          var n3 = tickets();
-          if (!(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_ticket'))) KP.toast(KP.t('nyangSellOk', { n: fmt(SELL_UNITS) }));
-          balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
-          tkLine.textContent = KP.t('nyangTicketCount', { n: n3 });
-          msgEl.textContent = ''; msgEl.className = 'roommodal__msg roommodal__err';
-          exBtn.className = 'btn ' + (n3 >= 1 ? 'btn--gold' : 'btn--ghost');
-          exBtn.setAttribute('data-has-ticket', n3 >= 1 ? '1' : '0');
-          sellBtn.className = 'btn ' + (bal() >= SELL_UNITS && sellLeftToday() > 0 ? 'btn--gold' : 'btn--ghost');
-          sellBtn.setAttribute('data-sell-left', String(sellLeftToday()));
-          sellBtn.textContent = sellBtnText();
-          refreshRet(); refresh();
-        } else {
-          var why = isVip() ? 'nyangSellVip' : (sellLeftToday() <= 0 ? 'nyangSellLimit' : 'nyangSellShort');
-          KP.toast(KP.t(why, { n: fmt(SELL_UNITS), c: SELL_DAILY_CAP }));
-          msgEl.textContent = '⚠️ ' + KP.t(why, { n: fmt(SELL_UNITS), c: SELL_DAILY_CAP });
-          msgEl.className = 'roommodal__msg roommodal__err is-on';
-        }
-      } }, sellBtnText());
-      box.appendChild(sellNoteEl);
-      box.appendChild(sellBtn);
+      /* PR#103 — 역방향 환전(냥→열람권) 폐지 → 비환금 '냥 상점' 입구로 교체 */
+      box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-nyang-shop-note': '1', text: KP.t('nyangShopNote') }));
+      box.appendChild(KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-nyang-shop': '1', onclick: function () { try { if (KP.nyangShop && KP.nyangShop.open) KP.nyangShop.open(); } catch (eSh) {} } }, KP.t('nyangShopOpen')));
       /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
       try { box.appendChild(funnelCard()); } catch (eF) {}
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeExchange }, KP.t('bigClose')));
@@ -670,11 +581,11 @@
       try { if (KP.track) KP.track('nyang_exchange_open', { lang: KP.lang, tickets: tks }); } catch (e) {}
     }
 
-    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, VIP_REFILL: VIP_REFILL, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, VIP_INSTANT: VIP_INSTANT, VIP_SHARE: VIP_SHARE, VIP_SHARE_DAILY: VIP_SHARE_DAILY, mode: mode,
+    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, STREAK7_BONUS: STREAK7_BONUS, COMEBACK_BONUS: COMEBACK_BONUS, STAGE_PARTICIPATE: STAGE_PARTICIPATE, EXCHANGE_DAILY_CAP: EXCHANGE_DAILY_CAP, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, mode: mode,
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
-      load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort,
+      load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, applyServer: nyApplyServerBalance,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket, afterExchange: afterExchange,
-      SELL_UNITS: SELL_UNITS, SELL_DAILY_CAP: SELL_DAILY_CAP, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket,
+      exchangeUsedToday: exchangeUsedToday, exchangeLeftToday: exchangeLeftToday, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket, stagePlayLeftToday: stagePlayLeftToday, stagePlayBonus: stagePlayBonus,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
       funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,
       setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta, __bootAuto: bootAuto,

@@ -543,9 +543,8 @@
       } catch (e) {}
     }
     function stageChipEl(gameId, idx) {
-      if (APP_MODE) return null;
-      var st = stageState(gameId, idx);
-      return KP.h('small', { class: 'stcell__tk is-' + st, 'data-tk-game': gameId, 'data-tk-stage': String(idx), 'data-tk-state': st, text: stageChipText(gameId, idx) });
+      /* PR#103 — 승리 조건(첫 클리어) 티켓 보상 폐지: 단계별 티켓 칩 제거 */
+      return null;
     }
     /* 단계 첫 클리어 보상 — 1회 한정 +1장, 하루 최대 2장 */
     async function checkStage(gameId, stageIdx, attempt) {
@@ -1449,7 +1448,7 @@
       return true;
     }
 
-    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, expiryLabel:function(){return accessLabel}, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: syncMe, unlockAll: syncMe, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
+    return { FREE: FREE, open: open, openEmailKeep: openEmailKeep, absorbToken: absorbToken, finish: finish, isAi: isAi, expiryLabel:function(){return accessLabel}, isRegistered: isRegistered, isStageLocked: isStageLocked, isGameUnlocked: isGameUnlocked, endingSoon: function(){ return isAi() && !adFree() && deadline > 0 && (deadline - Date.now()) <= 86400000; }, freeStages: function () { return FREE; }, stageGroup: stageGroup, stageUnlocked: stageUnlocked, isStageLockBase: stageLockBase, unlockGame: syncMe, unlockAll: syncMe, syncMe: syncMe, checkReturn: checkReturn, email: email, token: token, passLeft: passLeft, usePass: usePass, consumePass: consumePass, refShared: refShared, aiDone: aiDone, stage2Done: stage2Done, ticketFunnel: ticketFunnel, openEmailSignup: openEmailSignup, noteMissionClick: noteMissionClick };
   })();
 
   /* ---------- 광고 (AdSense, 타이머 새로고침 없음 · 사용자 동작으로 뷰 전환할 때만 새 슬롯) ---------- */
@@ -2174,7 +2173,7 @@
      실제 사용자 통계가 아닌 난이도 설계 목표치 — 입문 90% · 초급 70% · 중급 45% · 고급 20% · 최고 난이도 5%.
      실제 기록(도전/성공/실패)은 KP.stats 가 그대로 factual 하게 표시하고, 이 값은 「목표 승률」이라고 명시한다. */
   KP.targetWin = (function () {
-    var PCT = [85, 68, 50, 32, 16];   /* 2026-12-23 골든 밸런스(사용자 확정): 입문 85 · 초급 68 · 중급 50 · 고급 32 · 초고수 16(≈15~18%) — 실제 통계 아님(AI 설계 목표) */
+    var PCT = [85, 52, 50, 32, 16];   /* 2026-12-28 PR#103 밸런스: 입문 85 · 초급 52(EV −0.012×판돈) · 중급 50 · 고급 32 · 초고수 16 — 실제 통계 아님(AI 설계 목표) */
     var TWIN = {
       ko: { pill: '🎯 목표 승률 ≈ {p}%', short: '🎯 목표 승률 ≈ {p}%', note: '※ 실제 사용자 통계가 아닌 AI 설계 목표 승률입니다', result: '🎯 AI 설계 목표 승률 ≈ {p}%' },
       en: { pill: '🎯 Target win rate ≈ {p}%', short: '🎯 Target win rate ≈ {p}%', note: '※ AI design-target win rate (not live user stats)', result: '🎯 AI design-target win rate ≈ {p}%' },
@@ -2629,11 +2628,13 @@
         try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, outcome, info, resultBox); } catch (e1) {}
         try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, resultBox, outcome); } catch (e2) {}
         try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
+        /* PR#103 — 스테이지 '플레이 완료' 참여 보상(승패 무관 · 냥 +300 · 하루 2회) */
+        try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) { if (!nb || !resultBox.isConnected) return; resultBox.insertBefore(KP.h('div', { class: 'ticketbox', 'data-nyang-play-grant': '1' }, [KP.h('b', { class: 'ticketbox__title', text: KP.t('stagePlayBonus', { n: KP.nyang.fmt(nb) }) }), KP.h('small', { class: 'ticketbox__note', text: KP.t('stagePlayBonusNote') })]), resultBox.querySelector('.ctrls')); }).catch(function () {}); } catch (eSP) {}
         return resultBox;
       }
     };
     c.activeRound = ctx;
-    if (!APP_MODE && window.KPTicketLedger) ctx.ticketAttempt = window.KPTicketLedger.stageStart(ctx.id, ctx.stage + 1);
+    ctx.ticketAttempt = null;   /* PR#103 — 승리(첫 클리어) 티켓 보상 폐지: 스테이지 참여 완료 냥 보상으로 대체 */
     ctx.refreshAd = function () {
     };
     try { c.def.render(body, ctx); } catch (e) {
@@ -2653,8 +2654,7 @@
     KP.progress.set(ctx.id, Math.min(total - 1, cleared));
     if (KP.stats) KP.stats.record(ctx.id, ctx.stage, 'win');
     try{window.korenPet&&window.korenPet.react('game_win');}catch(e){} /*W9PET:game_win*/
-    var attempt = ctx.ticketAttempt;
-    ctx.ticketAttempt = null;
+    ctx.ticketAttempt = null;   /* PR#103 — 승리 조건 티켓 보상 폐지 */
     KP.praiseWin();
     try { if (!info.noCelebrate) KP.celebrate({ title: info.title, sfx: false }); } catch (eC) {}
     KP.track('stage_clear', Object.assign({ game_id: ctx.id, stage: ctx.stage + 1 }, info.params || {}));
@@ -2672,12 +2672,14 @@
     if (last && info.lastSub) {
       box.insertBefore(KP.h('p', { html: info.lastSub }), box.querySelector('.ctrls'));
     }
-    if (attempt && KP.tickets) KP.tickets.checkStage(ctx.id, ctx.stage, attempt).then(function (grant) {
-      if (!grant || KP.cur !== c || !box.isConnected || !window.KPTicketLedger.authenticated()) return;
-      var banner = KP.tickets.banner(grant);
-      banner.setAttribute('data-ticket-grant','1');
-      box.insertBefore(banner, box.querySelector('.resultstats') || box.querySelector('.ctrls'));
-    }).catch(function () {});
+    /* PR#103 — 첫 클리어(승리) 티켓 지급 폐지 → 플레이 완료 참여 보상(냥 +300 · 하루 2회) */
+    try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) {
+      if (!nb || KP.cur !== c || !box.isConnected) return;
+      box.insertBefore(KP.h('div', { class: 'ticketbox', 'data-nyang-play-grant': '1' }, [
+        KP.h('b', { class: 'ticketbox__title', text: KP.t('stagePlayBonus', { n: KP.nyang.fmt(nb) }) }),
+        KP.h('small', { class: 'ticketbox__note', text: KP.t('stagePlayBonusNote') })
+      ]), box.querySelector('.resultstats') || box.querySelector('.ctrls'));
+    }).catch(function () {}); } catch (eSPW) {}
     if (KP.stats) box.insertBefore(KP.stats.box(ctx.id, ctx.stage), box.querySelector('.ctrls'));
     try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'win', info, box); } catch (e1) {}
     try { if (KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
@@ -4179,7 +4181,18 @@
     var host = document.getElementById('unlockbar');
     if (!host || !KP.gate) return;
     KP.clear(host);
-    if (KP.gate.isAi()) { host.appendChild(KP.h('div', { class: 'unlockbar unlockbar--all', text: KP.t('unlockedAllBadge')+KP.gate.expiryLabel() })); host.hidden = false; }
+    if (KP.gate.isAi()) {
+      host.appendChild(KP.h('div', { class: 'unlockbar unlockbar--all', text: KP.t('unlockedAllBadge')+KP.gate.expiryLabel() }));
+      /* PR#103 — 잠금 해제 종료 D-1 안내 → 구독 (전원 노출 · 1회 클릭) */
+      if (KP.gate.endingSoon && KP.gate.endingSoon()) {
+        host.appendChild(KP.h('button', { class: 'btn btn--vip btn--sm', type: 'button', 'data-unlock-d1-sub': '1', onclick: function () {
+          try { if (KP.track) KP.track('sub_cta_click', { from: 'unlock_d1', lang: KP.lang }); } catch (e) {}
+          if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
+          location.href = (KP.nyang && KP.nyang.subUrl) ? KP.nyang.subUrl() : ('https://korenart.kr/store/' + (KP.lang || 'ko') + '/?subscribe=1');
+        } }, KP.t('unlockEndingD1')));
+      }
+      host.hidden = false;
+    }
     else host.hidden=true;
 
   }
