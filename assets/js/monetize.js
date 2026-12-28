@@ -2784,7 +2784,7 @@
   }, false);
   /* ===== ::KP_GATE_SMART_20261224:: 잠금 팝업 스마트 전환 동선 (#71096·#71106·#71118) =====
      · 1장+ 보유(단일 원장): 최상단 [열람권 1장 쓰고 바로 전체 보기 (N장 → N-1장)]
-     · 0장: 완료한 단계(이메일 등록·AI 미션·초대 한도)는 숨기고, 남은 획득 길(게임·2,000만 냥 교환·반려친구·쇼핑·설치)만
+     · 0장: 완료한 단계(이메일 등록·AI 미션·초대 한도)는 숨기고, 남은 획득 길(게임·반려친구·쇼핑·설치)만
      · 단권 구매·구독하기는 항상 노출(구매 블록 유지)
      · 비구독자에게만 맨 아래 1줄 구독 추천(구독자는 0건) */
   var KP_GATE_EARN_TXT = window.KP_GATE_EARN_TXT = {"ko":"🎫 무료 열람권 받고 바로 전체 보기","en":"🎫 Get a free pass and read it all","ja":"🎫 無料閲覧券を受け取って全文読む","zh":"🎫 領取免費閱覽券，立即讀全書","de":"🎫 Gratis-Lesepass holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
@@ -2802,49 +2802,49 @@
   var KP_GATE_HUB_TXT = {
     "ko": {
       "head": "열람권 0장 — 이렇게 무료로 모아 보세요",
-      "nyang": "🪙 2,000만 냥 → 열람권 1장",
+      "nyang": "🎮 게임 놀이터 — 무료 열람권 받기",
       "pet": "🐾 반려친구 5번 돌보면 +1장",
       "shop": "🛒 쇼핑 혜택",
       "install": "📲 바탕화면에 추가하기 (+3장)"
     },
     "en": {
       "head": "No passes left — collect more for free",
-      "nyang": "🪙 20M Coins → 1 pass",
+      "nyang": "🎮 Game playground — get free passes",
       "pet": "🐾 Care for your pet 5 times → +1 pass",
       "shop": "🛒 Shopping perks",
       "install": "📲 Add to home screen (+3 passes)"
     },
     "ja": {
       "head": "閲覧券0枚 — 無料で集める方法",
-      "nyang": "🪙 2,000万両 → 閲覧券1枚",
+      "nyang": "🎮 ゲームパーク — 無料閲覧券を受け取る",
       "pet": "🐾 ペットのお世話5回で+1枚",
       "shop": "🛒 ショッピング特典",
       "install": "📲 ホーム画面に追加（+3枚）"
     },
     "zh": {
       "head": "沒有閱覽券了 — 這樣免費收集",
-      "nyang": "🪙 2,000萬金幣 → 閱覽券1張",
+      "nyang": "🎮 遊戲樂園 — 領取免費閱覽券",
       "pet": "🐾 照顧寵物 5 次 → +1 張",
       "shop": "🛒 購物優惠",
       "install": "📲 加到主畫面（+3 張）"
     },
     "de": {
       "head": "Keine Pässe mehr – so sammeln Sie gratis",
-      "nyang": "🪙 20 Mio. Münzen → 1 Pass",
+      "nyang": "🎮 Spielplatz — Gratis-Lesepässe holen",
       "pet": "🐾 5× um Ihren Begleiter kümmern → +1 Pass",
       "shop": "🛒 Shopping-Vorteile",
       "install": "📲 Zum Startbildschirm (+3 Pässe)"
     },
     "fr": {
       "head": "Plus de passes — voici comment en gagner gratuitement",
-      "nyang": "🪙 20 M pièces → 1 passe",
+      "nyang": "🎮 Aire de jeux — obtenir des pass gratuits",
       "pet": "🐾 5 soins à votre compagnon → +1 pass",
       "shop": "🛒 Avantages boutique",
       "install": "📲 Ajouter à l’écran d’accueil (+3 passes)"
     },
     "es": {
       "head": "Sin pases — así consigues más gratis",
-      "nyang": "🪙 20 M monedas → 1 pase",
+      "nyang": "🎮 Zona de juegos — consigue pases gratis",
       "pet": "🐾 Cuida a tu compañero 5 veces → +1 pase",
       "shop": "🛒 Ventajas de tienda",
       "install": "📲 Añadir a pantalla de inicio (+3 pases)"
