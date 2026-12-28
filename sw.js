@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v63-20261228r20b';
+const CACHE = 'korenart-pwa-v64-20261228r20c';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -26,7 +26,7 @@ const CORE = [
   '/store/assets/css/sub-modal.css?v=ka20-49830eecffd2e0a3',
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-7fb5cb64bdb55951',
-  '/store/assets/js/ticket-loop.js?v=ka20-e7ee747ca17ce460',
+  '/store/assets/js/ticket-loop.js?v=ka20-80b67ea47216e707',
   '/store/assets/js/sub-modal.ub1.js?v=ka20-be584d3246754ac6',
   '/__app-start-sync.html',
   '/store/assets/css/fortune-card.css?v=ka20-156a19074f62955a',
@@ -35,11 +35,11 @@ const CORE = [
   '/assets/css/kp-clean-white-skin.css?v=ka20-086165417cb5d084',
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-6a74f16a4781bd33',
-  '/assets/js/monetize-config.js?v=ka20-b049d63d0f768930',
-  '/assets/js/monetize.js?v=ka20-b5d465f8b5e3788e',
+  '/assets/js/monetize-config.js?v=ka20-1485023819218249',
+  '/assets/js/monetize.js?v=ka20-0b718e9a97ca0240',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-6b31d9d14ee7fc4a',
-  '/store/assets/js/member.fn1.js?v=ka20-62ccf59e46271b31',
+  '/store/assets/js/member.fn1.js?v=ka20-45890bb36ad5bf7e',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-83aaeb85588ac565',
@@ -47,7 +47,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-c792ee1375f86514',
-  '/pet/shared/pet-house-floating.js?v=ka20-f11da63f318b8b67',
+  '/pet/shared/pet-house-floating.js?v=ka20-da74cdd864627d08',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
@@ -149,7 +149,7 @@ const PAGE_REVISIONS = {
   "/store/assets/css/sub-modal.css": "ka20-49830eecffd2e0a3",
   "/store/assets/js/catnav.js": "ka20-25bac8a6c8e1a931",
   "/store/assets/js/master-frame.mf5.js": "ka20-7fb5cb64bdb55951",
-  "/store/assets/js/ticket-loop.js": "ka20-e7ee747ca17ce460",
+  "/store/assets/js/ticket-loop.js": "ka20-80b67ea47216e707",
   "/play/shared/nyang-shop.js": "ka20-004e632b6ea07109",
   "/store/assets/js/sub-modal.ub1.js": "ka20-be584d3246754ac6",
   "/store/assets/css/fortune-card.css": "ka20-156a19074f62955a",
@@ -158,11 +158,11 @@ const PAGE_REVISIONS = {
   "/assets/css/kp-clean-white-skin.css": "ka20-086165417cb5d084",
   "/store/assets/js/my-shortcuts.js": "ka20-8eb05744b0ef5a45",
   "/store/assets/js/email-gate.js": "ka20-6a74f16a4781bd33",
-  "/assets/js/monetize-config.js": "ka20-b049d63d0f768930",
-  "/assets/js/monetize.js": "ka20-b5d465f8b5e3788e",
+  "/assets/js/monetize-config.js": "ka20-1485023819218249",
+  "/assets/js/monetize.js": "ka20-0b718e9a97ca0240",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
-  "/store/assets/js/member-data.js": "6b31d9d14ee7fc4a",
-  "/store/assets/js/member.fn1.js": "ka20-62ccf59e46271b31",
+  "/store/assets/js/member-data.js": "ka20-6b31d9d14ee7fc4a",
+  "/store/assets/js/member.fn1.js": "ka20-45890bb36ad5bf7e",
   "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
   "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
   "/pet/shared/pet-live-adapter.js": "ka20-83aaeb85588ac565",
@@ -170,7 +170,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-c792ee1375f86514",
-  "/pet/shared/pet-house-floating.js": "ka20-f11da63f318b8b67",
+  "/pet/shared/pet-house-floating.js": "ka20-da74cdd864627d08",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-ceae9bad45bcf0c3",
   "/play/shared/game-report.js": "ka20-ce4aa663e74562de",
   "/play/shared/sub-modal.ub2.js": "ka20-a5f988b1ba6a8aef",
@@ -196,7 +196,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/i18n/de.js": "ka20-509d594b0d0e95ce",
   "/pet/shared/i18n/fr.js": "ka20-e1b513814c8932ea",
   "/pet/shared/i18n/es.js": "ka20-55ef429902cd7957",
-  "/assets/wave151/mid-ads.js": "ka20-6a256a474370d1b8"
+  "/assets/wave151/mid-ads.js": "ka20-dee2d5cf6b0509d3"
 };
 async function matchesCore(response, info, digest) {
   if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
