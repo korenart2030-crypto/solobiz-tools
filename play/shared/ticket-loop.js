@@ -781,6 +781,8 @@
         try { if (window.KP && KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e10) {}
         try { if (window.KP && KP.refreshKeepBar) KP.refreshKeepBar(); } catch (e11) {}
         dropCtas();
+        /* PR#103E · E-06 — 바탕화면 설치 +3장(#8) 최상단 축하 팝업 (기존 보상 카드 병행) */
+        try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: TICKETS, source: 'install' }); } catch (eCelI) {}
         showReward(false,credit);
         return true;
       }
@@ -1275,11 +1277,16 @@
     var version = generation, seq = ++readSeq;
     statusTask = request('reward/status').then(function (result) {
       if (seq !== readSeq || !validSession(version)) return false;
-      var before = total();
+      var before = total(), wasConfirmed = confirmed;
       confirmed = !!result && validBalance(result.free_credits);
       balance = confirmed ? result.free_credits : 0;
       gameStatus = confirmed ? result : null;
       publish(before);
+      /* PR#103E · E-06 — 백그라운드 적립(#2 친구 초대 가입 +3장 등)도 최상단 축하 팝업.
+         이미 다른 축하(ai_mission·newsletter 등)가 1.5초 안에 떴으면 중복 표시하지 않는다. */
+      if (wasConfirmed && confirmed && balance > before && Date.now() - (window.__kpCelLastAt || 0) > 1500) {
+        try { if (window.KP_CELEBRATE) KP_CELEBRATE.show({ kind: 'ticket', amount: balance - before, source: 'invite', before: before, after: balance }); } catch (eCel3) {}
+      }
       return confirmed;
     }).finally(function () { if (seq === readSeq) statusTask = null; });
     return statusTask;
@@ -1388,6 +1395,8 @@
         changed();
         var label = shopMessages[LANG] || shopMessages.en;
         if (!(window.korenPetBubble && window.korenPetBubble.say('shop_reward',label,null,{duration:4700}))) kpRxToast(label);
+        /* PR#103E · E-06 — 출석 체크 +1장도 최상단 시청각 축하 팝업 */
+        try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: 1, source: 'attendance', before: before, after: balance }); } catch (eCel4) {}
       }
       if (!gameStatus || (result.day_key && result.day_key!==shopToday())) reloadBalance();
       return {ok:true,granted:grant?1:0,already:already,balance:balance};
@@ -1446,12 +1455,20 @@
       var d = (ev && ev.detail) || {};
       if (d.silent) return;
       var kind = d.kind || (d.delta >= 0 ? 'gain' : 'spend');
+      /* PR#103E · E-06 — 열람권 증가(이벤트 #4 반려친구 돌봄·#11 스테이지·#15 웰컴·#16 일반)는 최상단 축하 팝업 (차감은 기존 토스트 유지) */
+      if ((d.delta || 0) > 0 && kind !== 'nyangPlus' && kind !== 'exToTicket') {
+        try { if (window.KP_CELEBRATE && KP_CELEBRATE.show({ kind: 'ticket', amount: d.delta, source: kind === 'gain' ? 'ticket' : kind, before: d.before, after: d.after })) return; } catch (eCel) {}
+      }
       window.KPReact.show(kind, d);
     });
     document.addEventListener('kp:nyang-changed', function (ev) {
       var d = (ev && ev.detail) || {};
       if (d.silent || !d.delta || document.body.matches('.playing,.detail-open') ||
           document.querySelector('#mpf-auth-ov,#km-overlay:not([hidden]),.result.result--modal:not([hidden]),.roommodal-back,#ktl-modal,.ksm-overlay:not([hidden])')) return;
+      /* PR#103E · E-06 — 냥 보너스(#5 출석·7일·복귀·스테이지) 증가는 최상단 축하 팝업, 차감은 기존 토스트 */
+      if (d.delta > 0) {
+        try { if (window.KP_CELEBRATE && KP_CELEBRATE.show({ kind: 'nyang', unit: 'nyang', amount: d.delta, source: 'nyang_bonus', before: d.before, after: d.after })) return; } catch (eCel2) {}
+      }
       window.KPReact.show(d.delta >= 0 ? 'nyangPlus' : 'nyangMinus', {
         delta: d.delta, D: Math.abs(d.delta),
         B: kpNyangText(d.before), A: kpNyangText(d.after), N: kpNyangText(Math.abs(d.delta))
@@ -1793,6 +1810,136 @@
     } catch (e) { return null; }
   }
 
+  /* ======================================================================
+     2026-12-28 PR#103E · E-06 (#100034) — KP_CELEBRATE : 모든 보상 수령 시 최상단 시청각 축하 팝업 (절대규칙 #45)
+     · z-index 2147483647 (게이트 99990 · 티켓 모달 100200 · #kp-irreward 100400 · 간식 kpsx 2147483646 위)
+     · 반려친구 등장 + 컨페티 + 웹오디오 팡파레(음소거 존중) + 진동 + 0.7~0.9초 연타 잠금 + 12초 자동 닫힘
+     · 7개국 단일 언어 · 1.5초 동일 source+amount 디바운스 · 차감(spend/book/fortune)은 호출하지 않음
+     ====================================================================== */
+  var KP_CEL_TXT = {
+    ko: { t: '🎉 열람권 {N}장 받았습니다!', n: '🎉 {N} 받았습니다!', close: '닫기', aria: '보상 축하',
+      src: { ai_mission: '피클 미션 완료 보상', invite: '친구 초대 보상', attendance: '출석 체크 보상', pet_care: '반려친구 돌봄 보상', nyang_bonus: '게임머니 보너스', snack: '간식 보상', snack_attend7: '7일 개근 보상', install: '바탕화면 설치 보상', email: '이메일 등록 보상', reading: '독서 보상', stage: '게임 스테이지 보상', shop: '상점 방문 보상', newsletter: '뉴스레터 구독 보상', welcome: '가입 축하 보상', duel: '1:1 대결 완료 보상', ticket: '보상 도착' } },
+    en: { t: '🎉 You got {N} free pass(es)!', n: '🎉 You got {N}!', close: 'Close', aria: 'Reward celebration',
+      src: { ai_mission: 'Pickle mission reward', invite: 'Friend invite reward', attendance: 'Daily check-in reward', pet_care: 'Pet care reward', nyang_bonus: 'Game coin bonus', snack: 'Treat reward', snack_attend7: '7-day streak reward', install: 'Home screen install reward', email: 'Email sign-up reward', reading: 'Reading reward', stage: 'Game stage reward', shop: 'Shop visit reward', newsletter: 'Newsletter reward', welcome: 'Welcome reward', duel: '1:1 duel reward', ticket: 'Reward received' } },
+    ja: { t: '🎉 閲覧券 {N}枚を受け取りました！', n: '🎉 {N} を受け取りました！', close: '閉じる', aria: '報酬のお祝い',
+      src: { ai_mission: 'ピクルミッション完了のごほうび', invite: '友だち招待のごほうび', attendance: '出席チェックのごほうび', pet_care: 'ペットのお世話のごほうび', nyang_bonus: 'ゲームマネーボーナス', snack: 'おやつのごほうび', snack_attend7: '7日間皆勤のごほうび', install: 'ホーム画面追加のごほうび', email: 'メール登録のごほうび', reading: '読書のごほうび', stage: 'ゲームステージのごほうび', shop: 'ショップ訪問のごほうび', newsletter: 'ニュースレター購読のごほうび', welcome: '登録お祝い', duel: '1:1対戦完了のごほうび', ticket: '報酬到着' } },
+    zh: { t: '🎉 已獲得 {N} 張免費閱覽券！', n: '🎉 已獲得 {N}！', close: '關閉', aria: '獎勵慶祝',
+      src: { ai_mission: '完成 Pickle 任務獎勵', invite: '邀請朋友獎勵', attendance: '每日簽到獎勵', pet_care: '照顧寵物獎勵', nyang_bonus: '遊戲幣獎勵', snack: '點心獎勵', snack_attend7: '連續 7 日獎勵', install: '加到主畫面獎勵', email: '信箱註冊獎勵', reading: '閱讀獎勵', stage: '遊戲關卡獎勵', shop: '商店訪問獎勵', newsletter: '電子報訂閱獎勵', welcome: '註冊祝賀', duel: '1:1 對戰完成獎勵', ticket: '獎勵到帳' } },
+    de: { t: '🎉 {N} Gratis-Lesepass erhalten!', n: '🎉 {N} erhalten!', close: 'Schließen', aria: 'Belohnung',
+      src: { ai_mission: 'Pickle-Missionsbelohnung', invite: 'Freunde-Einladungsbelohnung', attendance: 'Täglicher Check-in', pet_care: 'Begleiter-Pflege', nyang_bonus: 'Spielmünzen-Bonus', snack: 'Leckerli-Belohnung', snack_attend7: '7-Tage-Serie', install: 'Startbildschirm-Bonus', email: 'E-Mail-Registrierung', reading: 'Lesebelohnung', stage: 'Spielstufen-Belohnung', shop: 'Shop-Besuch', newsletter: 'Newsletter-Bonus', welcome: 'Willkommensbonus', duel: '1:1-Duell-Belohnung', ticket: 'Belohnung erhalten' } },
+    fr: { t: '🎉 Vous avez reçu {N} pass gratuit(s) !', n: '🎉 Vous avez reçu {N} !', close: 'Fermer', aria: 'Récompense',
+      src: { ai_mission: 'Récompense de mission Pickle', invite: 'Récompense d’invitation', attendance: 'Check-in quotidien', pet_care: 'Soins du compagnon', nyang_bonus: 'Bonus de pièces', snack: 'Récompense friandise', snack_attend7: 'Série de 7 jours', install: 'Ajout à l’écran d’accueil', email: 'Inscription e-mail', reading: 'Récompense de lecture', stage: 'Récompense de niveau', shop: 'Visite boutique', newsletter: 'Abonnement newsletter', welcome: 'Bonus de bienvenue', duel: 'Récompense de duel 1:1', ticket: 'Récompense reçue' } },
+    es: { t: '🎉 ¡Has recibido {N} pase(s) gratis!', n: '🎉 ¡Has recibido {N}!', close: 'Cerrar', aria: 'Recompensa',
+      src: { ai_mission: 'Recompensa de misión Pickle', invite: 'Recompensa por invitar', attendance: 'Registro diario', pet_care: 'Cuidado de la mascota', nyang_bonus: 'Bono de monedas', snack: 'Recompensa de premio', snack_attend7: 'Racha de 7 días', install: 'Añadir a la pantalla de inicio', email: 'Registro de correo', reading: 'Recompensa de lectura', stage: 'Recompensa de nivel', shop: 'Visita a la tienda', newsletter: 'Suscripción al boletín', welcome: 'Bono de bienvenida', duel: 'Recompensa de duelo 1:1', ticket: 'Recompensa recibida' } }
+  };
+  function kpCelebrateCss() {
+    try {
+      if (document.getElementById('kp-celebrate-css')) return;
+      var st = document.createElement('style'); st.id = 'kp-celebrate-css';
+      st.textContent =
+        '#kp-celebrate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:radial-gradient(circle at 50% 42%,rgba(255,238,170,.42),rgba(8,12,10,.62) 72%);overflow:hidden;animation:kpCelFade .22s ease-out}' +
+        '#kp-celebrate.is-lock{pointer-events:none}#kp-celebrate.is-lock #kp-celebrate__card{pointer-events:auto}' +
+        '#kp-celebrate__card{position:relative;z-index:2;width:min(92vw,360px);box-sizing:border-box;text-align:center;padding:22px 18px 16px;border-radius:24px;background:linear-gradient(180deg,#FFFDF3,#FFEFC2);border:2.5px solid #E2B64A;box-shadow:0 22px 64px rgba(120,80,0,.5);animation:kpCelPop .5s cubic-bezier(.2,1.4,.4,1);font-family:inherit}' +
+        '.kp-cel__pet{font-size:46px;line-height:1;margin:0 0 4px;animation:kpCelDance .5s ease-in-out infinite alternate}' +
+        '.kp-cel__petimg{width:76px;height:76px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #E2B64A}' +
+        '#kp-celebrate__ico{display:block;font-size:34px;line-height:1.1}' +
+        '#kp-celebrate__title{display:block;margin:6px 0 2px;font-size:21px;font-weight:900;line-height:1.32;color:#5A3A0B;word-break:keep-all;overflow-wrap:anywhere}' +
+        '#kp-celebrate__sub{display:block;font-size:14.5px;font-weight:800;color:#7A5A1E;line-height:1.4}' +
+        '#kp-celebrate__bal{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#8A6A24}' +
+        '#kp-celebrate__close{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border:none;border-radius:13px;background:#14342B;color:#fff;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer}' +
+        '.kp-cel__c{position:absolute;top:-10%;width:10px;height:14px;border-radius:3px;opacity:.95;animation:kpCelFall var(--d,2.1s) cubic-bezier(.25,.6,.4,1) forwards;animation-delay:var(--dl,0s);left:var(--x,50%);z-index:1}' +
+        '.kp-cel__c--round{border-radius:50%;width:10px;height:10px}' +
+        '.kp-cel__c--star{width:14px;height:14px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}' +
+        '.kp-cel__c--petal{width:11px;height:11px;border-radius:70% 0 70% 0}' +
+        '.kp-cel__c--spark{width:8px;height:8px;transform:rotate(45deg);border-radius:1px}' +
+        '@keyframes kpCelFall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:1}100%{transform:translate3d(var(--dx,0px),108vh,0) rotate(var(--rot,540deg));opacity:.9}}' +
+        '@keyframes kpCelPop{0%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}' +
+        '@keyframes kpCelFade{0%{opacity:0}100%{opacity:1}}' +
+        '@keyframes kpCelDance{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-7px) rotate(5deg)}}' +
+        '@media (prefers-reduced-motion: reduce){#kp-celebrate__card,.kp-cel__pet{animation:none}.kp-cel__c{display:none}}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  function kpCelSoundAllowed() {
+    try {
+      var raw = localStorage.getItem('korenart_pet_state_v1');
+      if (raw) { var s = JSON.parse(raw); if (s && s.soundMuted) return false; }
+      if (localStorage.getItem('knplay_sfx') === '0') return false;
+      if (window.KP && window.KP.sfx && typeof window.KP.sfx.isEnabled === 'function' && !window.KP.sfx.isEnabled()) return false;
+    } catch (e) {}
+    return true;
+  }
+  var kpCelTimer = null, kpCelLastKey = '', kpCelLastAt = 0;
+  function kpCelebrateHide() {
+    clearTimeout(kpCelTimer); kpCelTimer = null;
+    try { var ov = document.getElementById('kp-celebrate'); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); } catch (e) {}
+    try { var pb = document.querySelector('#petBox,.kpa-petbox'); if (pb) pb.classList.remove('kpsx-dance'); } catch (e2) {}
+  }
+  window.KP_CELEBRATE = {
+    hide: kpCelebrateHide,
+    show: function (o) {
+      try {
+        o = o || {};
+        var now = Date.now();
+        if (window.__kpCelSuppressUntil && now < window.__kpCelSuppressUntil) return null;
+        var lg = (window.KP && window.KP.lang) || LANG || 'ko';
+        var T = KP_CEL_TXT[lg] || KP_CEL_TXT.ko;
+        var unit = o.unit === 'nyang' ? 'nyang' : 'ticket';
+        var amount = Math.max(0, Math.round(num(o.amount) || 0));
+        if (amount < 1) return null;
+        var source = String(o.source || 'ticket');
+        var key = source + '|' + unit + '|' + amount;
+        if (key === kpCelLastKey && now - kpCelLastAt < 1500) return null;
+        kpCelLastKey = key; kpCelLastAt = now;
+        try { window.__kpCelLastAt = now; } catch (eT) {}
+        ensureCss(); kpCelebrateCss();
+        kpCelebrateHide();
+        var reduced = false; try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (eR) {}
+        var cul = CULTURE[lg] || CULTURE.ko;
+        var ov = document.createElement('div'); ov.id = 'kp-celebrate'; ov.className = 'kp-cel';
+        ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', T.aria);
+        ov.setAttribute('data-kp-celebrate', '1'); ov.setAttribute('data-source', source); ov.setAttribute('data-kind', unit === 'nyang' ? 'nyang' : (o.kind || 'ticket'));
+        var card = document.createElement('div'); card.id = 'kp-celebrate__card'; card.className = 'kp-cel__card';
+        var pet = document.createElement('div'); pet.className = 'kp-cel__pet'; pet.setAttribute('aria-hidden', 'true');
+        var img0 = document.querySelector('#kphFloat .kphf-pimg, #kphFloat .kphf-img, #petBox img, .kpa-petbox img, #kp-hf-pet img');
+        if (img0 && img0.src) { var im = document.createElement('img'); im.src = img0.src; im.alt = ''; im.className = 'kp-cel__petimg'; pet.appendChild(im); }
+        else pet.textContent = '🐶';
+        card.appendChild(pet);
+        var pb = document.querySelector('#petBox,.kpa-petbox');
+        if (!reduced && pb) { try { pb.classList.add('kpsx-dance'); } catch (eD) {} }
+        var ico = document.createElement('span'); ico.id = 'kp-celebrate__ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = cul.ico || '🎉'; card.appendChild(ico);
+        var tt = document.createElement('b'); tt.id = 'kp-celebrate__title';
+        if (unit === 'nyang') tt.textContent = String(T.n).replace(/\{N\}/g, kpNyangText(amount));
+        else tt.textContent = String(T.t).replace(/\{N\}/g, String(amount));
+        card.appendChild(tt);
+        var ss = document.createElement('small'); ss.id = 'kp-celebrate__sub'; ss.textContent = (T.src && T.src[source]) || T.src.ticket; card.appendChild(ss);
+        if (unit === 'ticket' && o.after != null) { var bl = document.createElement('small'); bl.id = 'kp-celebrate__bal'; try { bl.textContent = t('modalCount', { N: o.after }); } catch (eB) {} card.appendChild(bl); }
+        var close = document.createElement('button'); close.type = 'button'; close.id = 'kp-celebrate__close'; close.textContent = T.close; close.addEventListener('click', kpCelebrateHide); card.appendChild(close);
+        ov.appendChild(card);
+        var NC = reduced ? 0 : 34;
+        for (var i = 0; i < NC; i++) {
+          var p = document.createElement('span'); p.className = 'kp-cel__c kp-cel__c' + (cul.shapes[i % cul.shapes.length] || '--round');
+          p.style.background = cul.colors[i % cul.colors.length] || '#FFD34D';
+          p.style.setProperty('--x', (Math.random() * 96 + 2).toFixed(1) + '%');
+          p.style.setProperty('--dx', (Math.round((Math.random() - .5) * 170)) + 'px');
+          p.style.setProperty('--rot', (Math.round((Math.random() - .5) * 900)) + 'deg');
+          p.style.setProperty('--d', (1.4 + Math.random() * 1.2).toFixed(2) + 's');
+          p.style.setProperty('--dl', (Math.random() * .4).toFixed(2) + 's');
+          ov.appendChild(p);
+        }
+        ov.classList.add('is-lock');
+        setTimeout(function () { try { ov.classList.remove('is-lock'); } catch (eL) {} }, 800);   /* #45 — 0.7~0.9초 연타 잠금 */
+        ov.addEventListener('click', function (ev) { if (ev.target === ov && !ov.classList.contains('is-lock')) kpCelebrateHide(); });
+        document.body.appendChild(ov);
+        if (kpCelSoundAllowed()) { try { chime(); } catch (eCh) {} }
+        try { if (navigator.vibrate && !reduced) navigator.vibrate([60, 40, 60]); } catch (eVib) {}
+        kpCelTimer = setTimeout(kpCelebrateHide, 12000);
+        try { if (window.KP && KP.track) KP.track('reward_celebrate', { source: source, unit: unit, amount: amount }); } catch (eTr) {}
+        return ov;
+      } catch (eSh) { return null; }
+    }
+  };
+
   /* ---------- 게임머니 교환 (nyang.js 와 같은 저장소) ---------- */
   function nyangAdd(units) {
     try {
@@ -2059,6 +2206,21 @@
           if (ircSt) { ircSt.setAttribute('data-kp-m', 'install'); step1.appendChild(ircSt); }
         }
       } catch (eIr1) {}
+      /* PR#103E · E-05 — 출석 체크 +1장 행 (7개국 단일 언어 · /store/{lang}/#g5-stamp 도장판으로 이동) */
+      var ATT_TXT = {
+        ko: { t: '📅 출석 체크 — +1장', s: '스토어 놀이터에 매일 출석 도장을 찍으면 무료 열람권 1장을 드려요. 하루에 한 번이에요.', b: '📅 출석 체크하러 가기' },
+        en: { t: '📅 Daily check-in — +1 pass', s: 'Stamp in at the store playground every day to get 1 free book pass. Once a day.', b: '📅 Go to daily check-in' },
+        ja: { t: '📅 出席チェック — +1枚', s: 'ストアの遊び場で毎日出席スタンプを押すと、無料閲覧券が1枚もらえます。1日1回です。', b: '📅 出席チェックへ' },
+        zh: { t: '📅 每日簽到 — +1 張', s: '每天到商店遊樂園蓋一次出席章，就能獲得 1 張免費閱覽券。每天一次。', b: '📅 前往每日簽到' },
+        de: { t: '📅 Täglich einchecken — +1 Pass', s: 'Stempeln Sie jeden Tag im Store-Spielplatz und erhalten Sie 1 Gratis-Lesepass. Einmal täglich.', b: '📅 Zum täglichen Check-in' },
+        fr: { t: '📅 Check-in quotidien — +1 pass', s: 'Pointez chaque jour dans l’aire de jeux de la boutique pour recevoir 1 pass de lecture gratuit. Une fois par jour.', b: '📅 Aller au check-in' },
+        es: { t: '📅 Registro diario — +1 pase', s: 'Sella tu asistencia cada día en la zona de juegos de la tienda y recibe 1 pase de lectura gratis. Una vez al día.', b: '📅 Ir al registro diario' }
+      };
+      var ATT = ATT_TXT[LANG] || ATT_TXT.ko;
+      step1.appendChild(row(ATT.t, ATT.s, ATT.b, function () {
+        closeModal();
+        location.href = 'https://korenart.kr/store/' + (LANG === 'ko' ? '' : LANG + '/') + '#g5-stamp';
+      }, { 'data-ktl-attend': '1', 'data-kp-m': 'attend' }));
       box.appendChild(step1);
 
       var shRow = document.createElement('div'); shRow.className = 'ktl-row ktl-step'; shRow.setAttribute('data-kp-step', '2');

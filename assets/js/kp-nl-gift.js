@@ -212,6 +212,8 @@
         if (res.status === 401) { try { if (token() !== tk) return; localStorage.removeItem(TOKEN_KEY); } catch (e2) {} openLogin(issue); return; }
         if (j.ok === true && j.granted === true) {
           resolvedIssue = issue; clearPending();
+          /* PR#103E · E-06 — 뉴스레터 구독 +1장 → KP_CELEBRATE(newsletter) (refresh 전에 호출해 invite 오귀속 방지) */
+          try { if (w.KP_CELEBRATE) w.KP_CELEBRATE.show({ kind: 'ticket', amount: 1, source: 'newsletter', after: (typeof j.free_credits === 'number' ? j.free_credits : null) }); } catch (eCelN) {}
           try { if (w.KPTicketLedger && typeof w.KPTicketLedger.refresh === 'function') w.KPTicketLedger.refresh(); } catch (e3) {}
           try { if (w.KTlLoop && w.KTlLoop.refreshBadges) w.KTlLoop.refreshBadges(true); if (w.KTlLoop && w.KTlLoop.refreshModal) w.KTlLoop.refreshModal(); } catch (e4) {}
           try { document.dispatchEvent(new CustomEvent('kp:tickets-changed', { detail: { total: j.free_credits, delta: 1, kind: 'newsletter', silent: true } })); } catch (e5) {}

@@ -2141,7 +2141,7 @@
     kpRwMarkPickleServer();
     kpRwSetBalance(j);
     var l = (j && j.lang && normLang(j.lang)) || (o && o.lang) || currentLang();
-    if (wasGranted) { try { toast((AIM_TXT[normLang(l)] || AIM_TXT.en).done, 5200); } catch (e) {} }
+    if (wasGranted) { try { toast((AIM_TXT[normLang(l)] || AIM_TXT.en).done, 5200); } catch (e) {} try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: 5, source: 'ai_mission' }); } catch (eCelA) {} }
     try { renderMemberPage(); mountNav(); mountProductCta(); } catch (e1) {}
     try { if (window.KPTicketLedger && window.KPTicketLedger.refresh) window.KPTicketLedger.refresh(); } catch (e2) {}
   }
@@ -2295,6 +2295,7 @@
         try { mountNav(); mountProductCta(); renderGateCreditCta(); } catch (e) {}
         try { if (window.korenPet) window.korenPet.react("read_done"); } catch (e) {}
         toast(READ_REWARD_TXT[currentLang()] || READ_REWARD_TXT.en,5600);
+        try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: Number(j.granted_amount || j.delta || j.credits || 1) || 1, source: 'reading' }); } catch (eCelR) {}
       });
     }).catch(function () {});
   }
@@ -2388,6 +2389,57 @@
     fr:['Obtenir des pass de lecture gratuits','Inscription gratuite ou invitation d’amis','Vous avez utilisé un pass gratuit. Vous pouvez maintenant lire le livre en entier !'],
     es:['Conseguir pases de lectura gratis','Registro gratuito o invitación a amigos','Has usado un pase gratuito. ¡Ya puedes leer el libro entero!']
   };
+  /* 2026-12-28 PR#103E · E-05 (#99981) — '무료 열람권 받고 바로 전체 보기' 가 책 메인(/store/{lang}/)으로
+     이탈하던 버그 완치: 실제 열람권 획득 허브로 직행한다.
+     우선순위 ① 미완료 미션 → ② 친구 초대(#km-invite-hub) → ③ 출석 체크(#g5-stamp) → ④ 열람권 모달 폴백. 7개국 공용. */
+  var KP_EARN_HUB_TXT = {
+    ko: "여기서 무료 열람권을 받아요",
+    en: "Collect your free book pass here",
+    ja: "ここで無料閲覧券を受け取れます",
+    zh: "在這裡領取免費閱覽券",
+    de: "Hier erhalten Sie Ihren Gratis-Lesepass",
+    fr: "Obtenez ici votre pass de lecture gratuit",
+    es: "Consigue aquí tu pase de lectura gratis"
+  };
+  function kpEarnHl(el) {
+    if (!el) return;
+    try { el.classList.remove('kp-earn-hl'); void el.offsetWidth; el.classList.add('kp-earn-hl'); } catch (e) {}
+    try { setTimeout(function () { el.classList.remove('kp-earn-hl'); }, 1900); } catch (e2) {}
+  }
+  function kpEarnScroll(el, lang) {
+    if (!el) return false;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    kpEarnHl(el);
+    try { toast(KP_EARN_HUB_TXT[normLang(lang)] || KP_EARN_HUB_TXT.ko, 3600); } catch (e3) {}
+    return true;
+  }
+  function openEarnHub(lang) {
+    lang = normLang(lang || currentLang());
+    /* ① 미완료 미션 카드 (계정 페이지 #km-ai-mission · 리더 게이트 #mz-gate-pickle-aux / #kp-gate-zero) */
+    var gate = document.getElementById('mz-gate');
+    if (gate) {
+      var gpk = gate.querySelector('#mz-gate-pickle-aux');
+      var gz = gate.querySelector('#kp-gate-zero [data-kp-zero="c1"]');
+      var gf = gate.querySelector('#mz-gate-offer-friend');
+      var auxOpen = gpk && gpk.style.display !== 'none' && gpk.offsetParent !== null && !gpk.hidden && gpk.querySelector('a,button');
+      if (auxOpen) { return kpEarnScroll(gpk, lang); }
+      if (gz) { try { gz.click(); } catch (eG) {} }
+      if (gf) { return kpEarnScroll(gf, lang); }
+    }
+    var mission = document.getElementById('km-ai-mission');
+    if (mission && !mission.classList.contains('is-done')) { return kpEarnScroll(mission, lang); }
+    /* ② 친구 초대 섹션 (계정 페이지 신설 #km-invite-hub) */
+    var invite = document.getElementById('km-invite-hub');
+    if (invite) { return kpEarnScroll(invite, lang); }
+    /* ③ 출석 체크 도장판 — 같은 페이지에 있으면 스크롤, 없으면 스토어 허브(7/7 #g5-stamp 존재)로 이동 */
+    var stamp = document.getElementById('g5-stamp') || document.getElementById('g5-stamp-shop');
+    if (stamp) { return kpEarnScroll(stamp, lang); }
+    try { location.href = 'https://korenart.kr/store/' + (lang === 'ko' ? '' : lang + '/') + '#g5-stamp'; return true; } catch (eL) {}
+    /* ④ 폴백 — 열람권 모달 */
+    if (window.KTlLoop && typeof window.KTlLoop.openModal === 'function') { window.KTlLoop.openModal(); return true; }
+    try { toast(x('service_pending', lang)); } catch (eT) {}
+    return false;
+  }
   function earnBookPass(lang) {
     if (!isLoggedIn()) { openModal('find',{lang:lang,from:'ticket_login_gate'}); return; }
     if (window.KTlLoop && typeof window.KTlLoop.openModal === 'function') window.KTlLoop.openModal();
@@ -2546,10 +2598,19 @@
   },true);
   function doCreditCta(el) {
     if (el.dataset.kmEarn==='1') {
+      /* PR#103E · E-05 — 게이트 밖(리더 페이지 CTA)은 openEarnHub 로: 0장이면 게이트를 열고 미션→친구초대→출석 순서로 안내.
+         게이트 안이면 #kp-gate-zero 1번 카드(미션) 우선, 미션 완료 상태면 친구 초대 카드로. */
       var gate=document.getElementById('mz-gate');
-      if (!gate || !gate.contains(el)) { if(window.KorenartGate) KorenartGate.open(); return; }
-      var target=gate.querySelector('#kp-gate-zero')||gate.querySelector('#mz-gate-pickle-aux');
+      if (!gate || !gate.contains(el)) {
+        if(window.KorenartGate) { try { KorenartGate.open(); } catch (eG0) {} }
+        openEarnHub(currentLang());
+        return;
+      }
+      var gpk0=gate.querySelector('#mz-gate-pickle-aux');
+      var auxOk=gpk0 && gpk0.style.display !== 'none' && gpk0.offsetParent !== null && !gpk0.hidden && gpk0.querySelector('a,button');
+      var target=(auxOk ? gpk0 : null) || gate.querySelector('#mz-gate-offer-friend') || gate.querySelector('#kp-gate-zero') || gpk0;
       if(target) target.scrollIntoView({block:'start',behavior:'smooth'});
+      kpEarnHl(target && target.closest ? target.closest('#kp-gate-zero') || target : target);
       return;
     }
     var lang = currentLang();
@@ -3593,13 +3654,13 @@
         '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
     } else {
       h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
-      h += '<a class="km-btn" data-km-earn-link="1" href="/store/'+esc(lang)+'/">'+esc(KP_GATE_EARN_TXT[lang]||KP_GATE_EARN_TXT.ko)+'</a>';
+      h += '<button type="button" class="km-btn" data-km-earn-link="1" data-km-act="earn-hub" data-km-earn-lang="'+esc(lang)+'">'+esc(KP_GATE_EARN_TXT[lang]||KP_GATE_EARN_TXT.ko)+'</button>';
     }
     h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p></section>";
 
     if (isLoggedIn() && hasApi()) myBooksLoad(false);
     h += myBooksSectionHtml(m, lang);
-    h += '<section class="km-mcard">' + aimAuxLabelHtml(lang) + referralCardHtml(m, lang) + "</section>";
+    h += '<section class="km-mcard" id="km-invite-hub" data-km-invite-hub="1">' + aimAuxLabelHtml(lang) + referralCardHtml(m, lang) + "</section>";
 
     var ud = m.unlocked_details || [];
     h += '<section class="km-mcard"><h2>' + esc(ui.unlocked_title || "") + "</h2>";
@@ -3806,6 +3867,7 @@
     if (act === "coupon-apply") { e.preventDefault(); doCouponApply(false); return; }
     if (act === "mp-coupon-apply") { e.preventDefault(); doCouponApply(true); return; }
     if (act === "claim-book") { e.preventDefault(); doClaimBook(el); return; }
+    if (act === "earn-hub") { e.preventDefault(); openEarnHub(el.getAttribute("data-km-earn-lang") || currentLang()); return; }
     if (act === "credit-cta") { e.preventDefault(); doCreditCta(el); return; }
     if (act === "redeem") { e.preventDefault(); doRedeem(el); return; }
     if (act === "gate-reader") { e.preventDefault(); readerApplied({ ad_supported: true }); return; }

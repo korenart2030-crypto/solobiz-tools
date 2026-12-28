@@ -1092,7 +1092,7 @@
             var gid = pending ? pending.id : '';
             syncMe();
 
-            try { if (KP.tickets) { var tg1 = KP.tickets.grantEmailSignup(em); if (tg1) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg1); } } } catch (e1) {}
+            try { if (KP.tickets) { var tg1 = KP.tickets.grantEmailSignup(em); if (tg1) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg1); try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: 1, source: 'email' }); } catch (eCelE) {} } } } catch (e1) {}
             KP.track('email_signup', { from: 'play-gate', game_id: gid });
 
             KP.toast(KP.t('gateEmailOk'));
@@ -1827,6 +1827,13 @@
   function enterFromDetail() {
     if (!detail) return;
     if (KP.gate && KP.gate.isStageLocked(detail.id, detail.stage)) { KP.gate.open(detail.id, detail.stage, function () { KP.openGame(detail.id, detail.stage); }); return; }
+    /* PR#103E · #100318 — 잔고 부족이면 입장 전에 기존 잔고 부족 안내 패널(자동 난이도 매칭·다른 게임 하기)을 거친다 */
+    try {
+      if (!KP.appMode && KP.room && KP.room.minStake && KP.nyang) {
+        var __mn0 = KP.room.minStake(detail.id, detail.stage) || 1;
+        if (KP.nyang.bal() < __mn0) { KP.room.openAllIn(detail.id, detail.stage, (KP.room.bigFor && KP.room.bigFor(detail.id)) ? 'big' : 'all'); return; }
+      }
+    } catch (eEB) {}
     KP.openGame(detail.id, detail.stage);
   }
   function renderDetail() {
@@ -1926,7 +1933,7 @@
           KP.h('span', { class: 'gd-stakebar__bal', 'data-gd-stake-bal': '1', text: KP.t('stakeBalNow', { bal: KP.nyang.fmt(__bE) }) }),
           KP.h('span', { class: 'gd-stakebar__req', 'data-gd-stake-req': '1', text: __okE ? KP.t('stakeOkForStage') : KP.t('stakeNeedMore', { min: KP.nyang.fmt(__mE), diff: KP.nyang.fmt(Math.max(0, __mE - __bE)) }) })
         ];
-        if (!__okE && __affE) __bkE.push(KP.h('button', { class: 'btn btn--primary btn--sm gd-stakebar__go', type: 'button', 'data-short-play-lower': '1', onclick: function () { pickDetailStage(__affE.stage); } }, KP.t('shortStakePlayLower', { label: __affE.label, stake: KP.nyang.fmt(__affE.stake) })));
+        if (!__okE && __affE) __bkE.push(KP.h('button', { class: 'btn btn--primary btn--sm gd-stakebar__go', type: 'button', 'data-short-play-lower': '1', onclick: function () { /* PR#103E · #100318 — 계산 없이 잔고에 맞는 판으로 즉시 자동 입장 */ try { KP.track && KP.track('short_stake_play_lower', { game_id: detail.id || '', stage: __affE.stage, g: __affE.g, from: 'detail_stakebar' }); } catch (eSl0) {} KP.openGame(detail.id, __affE.stage); } }, KP.t('shortStakePlayLower', { label: __affE.label, stake: KP.nyang.fmt(__affE.stake) })));
         if (!__okE) __bkE.push(KP.h('p', { class: 'gd-stakebar__hint', 'data-gd-stake-hint': '1', text: __affE ? KP.t('stakePickLowerHint', { label: __affE.label }) : KP.t('shortStakeNone') }));
         body.appendChild(KP.h('div', { class: 'gd-stakebar', 'data-gd-stakebar': '1', 'data-need': String(__mE), 'data-gd-stake-ok': __okE ? '1' : '0' }, __bkE));
       }
@@ -2400,12 +2407,16 @@
     meta.groups.forEach(function (g, gi) {
       var grp = KP.h('div', { class: 'stgroup', 'data-group': String(gi) });
       var __gk = [KP.h('b', { text: g.label }), KP.targetWin.pill(gi), KP.h('small', { text: g.sub })].filter(Boolean);
+      var __grpMin = 0, __grpOk = false;
 
       if (!__noStake && KP.nyang && KP.room && KP.room.groupStakeInfo) {
         try {
           var __si = KP.room.groupStakeInfo(gameId, gi);
           var __balG = KP.nyang.bal();
           var __okG = __balG >= __si.minStake;
+          __grpMin = __si.minStake; __grpOk = __okG;
+          kpOverCss();
+          grp.setAttribute('data-stk-ok', __okG ? '1' : '0');
           __gk.push(KP.h('span', { class: 'stgroup__stake', 'data-stk-group': String(gi), 'data-stk-min': String(__si.minStake), 'data-stk-stake': String(__si.stake), 'data-stk-pp': __si.perPoint ? String(__si.perPointUnit) : '',
             text: __si.perPoint ? KP.t('stakePerPointLine', { p: KP.nyang.fmt(__si.perPointUnit), min: KP.nyang.fmt(__si.minStake) }) : KP.t('stakeFixedLine', { stake: KP.nyang.fmt(__si.stake), min: KP.nyang.fmt(__si.minStake) }) }));
           __gk.push(KP.h('span', { class: 'stk-badge ' + (__okG ? 'is-ok' : 'is-short'), 'data-stk-badge': String(gi), 'data-stk-min': String(__si.minStake),
@@ -2419,9 +2430,11 @@
         var locked = !!(KP.gate && KP.gate.isStageLocked(gameId, idx));
         var wins = opts && opts.wins;
         var done = wins ? (idx < wins.prior || wins.stages.indexOf(idx) >= 0) : (clearedMax != null && idx <= clearedMax);
-        var cls = 'stcell' + (idx === curStage ? ' is-on' : '') + (done ? ' is-done' : '') + (locked ? ' is-locked' : '');
+        /* PR#103E · #100318 — 잔고 ≥ 그 난이도 판돈(입장료) 인 칸만 밝게(is-afford), 부족한 칸은 흐리게(is-poor) */
+        var __needStk = (typeof __grpMin !== 'undefined' && __grpMin) ? __grpMin : 0;
+        var cls = 'stcell' + (idx === curStage ? ' is-on' : '') + (done ? ' is-done' : '') + (locked ? ' is-locked' : '') + (__needStk ? ((typeof __grpOk !== 'undefined' && __grpOk) ? ' is-afford' : ' is-poor') : '');
         var btn = KP.h('button', {
-          class: cls, type: 'button', 'data-stage': String(idx + 1), 'data-locked': locked ? '1' : null,
+          class: cls, type: 'button', 'data-stage': String(idx + 1), 'data-locked': locked ? '1' : null, 'data-stk-need': __needStk ? String(__needStk) : null,
           'aria-label': KP.t('stageAria', { n: idx + 1 }) + ' · ' + st.label + (locked ? ' · ' + KP.t('lockedTag') : ''),
           onclick: function () { if (onPick) onPick(idx); }
         }, [
@@ -2469,8 +2482,24 @@
         var rEl = bar.querySelector('[data-gd-stake-req]'); if (rEl) rEl.textContent = okb ? KP.t('stakeOkForStage') : KP.t('stakeNeedMore', { min: fmt(need), diff: fmt(Math.max(0, need - bal)) });
         var goEl = bar.querySelector('[data-short-play-lower]'); if (goEl) goEl.hidden = okb;
       }
+      /* PR#103E · #100318 — 난이도 칸 실시간 점등/소등 (kp:nyang-changed·게임 종료·화면 복귀 때마다 재계산) */
+      var cells0 = document.querySelectorAll('.stcell[data-stk-need]');
+      for (var q0 = 0; q0 < cells0.length; q0++) {
+        var c0 = cells0[q0], n0 = Number(c0.getAttribute('data-stk-need')) || 0, ok0 = bal >= n0;
+        c0.classList.toggle('is-poor', !ok0); c0.classList.toggle('is-afford', ok0);
+      }
+      var ggs = document.querySelectorAll('.stgroup[data-stk-ok]');
+      for (var q1 = 0; q1 < ggs.length; q1++) {
+        var gg = ggs[q1], firstCell = gg.querySelector('.stcell[data-stk-need]');
+        gg.setAttribute('data-stk-ok', (firstCell && !firstCell.classList.contains('is-poor')) ? '1' : '0');
+      }
     } catch (eRS) {}
   };
+  /* #100318 — 잔고·화면 복귀 시 난이도 칸 불빛 자동 재계산 */
+  try {
+    document.addEventListener('kp:nyang-changed', function () { try { KP.refreshStageStakes && KP.refreshStageStakes(); } catch (e0) {} });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { try { KP.refreshStageStakes && KP.refreshStageStakes(); } catch (e1) {} } });
+  } catch (eLt) {}
   /* ---------- 결과(승/패/무) 모달 공통 닫기 — ✕ 버튼·하단 닫기·바깥 어두운 배경 클릭·Escape ---------- */
   function ensureResultCloseStyle() {
     try {
@@ -2495,6 +2524,106 @@
       event.stopImmediatePropagation();
     }
   }, true);
+  /* ======================================================================
+     2026-12-28 PR#103E · PART E — #100294 · #100306 · #100318 (전 게임 공용 · 7개국)
+     결과 팝업을 ✕ 로 닫아도 game-over 보드에 아무 버튼이 없던 막막함 수리.
+     · [🔄 다시 하기] → 반드시 기본 게임 규칙(판돈/입장료 잔고 검사)을 거쳐 새 판 시작. 잔고 부족이면 기존 잔고 부족
+       안내 패널(KP.room.openAllIn — 입력 가능한 난이도 자동 매칭·다른 게임 하기)을 띄우고 현재 판은 시작하지 않는다.
+     · [📊 결과 다시 보기] → 방금 닫은 결과 카드 다시 표시 · [✕ 나가기] → KP.exitGame()
+     ====================================================================== */
+  var KP_OVER_TXT = {
+    ko: { again: '🔄 다시 하기', result: '📊 결과 다시 보기', exit: '✕ 나가기', aria: '게임 종료 — 다음 행동', poor: '잔고가 부족해요 — 입장할 수 있는 난이도로 안내할게요' },
+    en: { again: '🔄 Play again', result: '📊 View result', exit: '✕ Exit', aria: 'Game over — what next', poor: 'Not enough coins — we will guide you to an affordable level' },
+    ja: { again: '🔄 もう一回', result: '📊 結果を見る', exit: '✕ やめる', aria: 'ゲーム終了 — 次の操作', poor: '残高が足りません — 入れる難易度をご案内します' },
+    zh: { again: '🔄 再玩一次', result: '📊 再看結果', exit: '✕ 離開', aria: '遊戲結束 — 下一步', poor: '餘額不足 — 帶您到可進入的難度' },
+    de: { again: '🔄 Nochmal', result: '📊 Ergebnis ansehen', exit: '✕ Beenden', aria: 'Spiel beendet — weiter', poor: 'Zu wenig Münzen – wir empfehlen ein bezahlbares Level' },
+    fr: { again: '🔄 Rejouer', result: '📊 Voir le résultat', exit: '✕ Quitter', aria: 'Partie terminée — suite', poor: 'Solde insuffisant — niveau abordable suggéré' },
+    es: { again: '🔄 Jugar otra vez', result: '📊 Ver resultado', exit: '✕ Salir', aria: 'Partida terminada — siguiente', poor: 'Monedas insuficientes: te llevamos a un nivel asequible' }
+  };
+  function kpOverTxt() { return KP_OVER_TXT[KP.lang] || KP_OVER_TXT.ko; }
+  function kpOverCss() {
+    try {
+      if (document.getElementById('kp-overbar-css')) return;
+      var st = document.createElement('style'); st.id = 'kp-overbar-css';
+      st.textContent =
+        '#kp-overbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483500;width:min(96vw,560px);box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,#FFFDF5,#FFF3D6);border:2px solid #E0A526;box-shadow:0 12px 34px rgba(0,0,0,.35);font-family:inherit}' +
+        '#kp-overbar .kp-overbar__again{flex:1 1 150px;min-height:48px;font-size:17px;font-weight:900}' +
+        '#kp-overbar .kp-overbar__result,#kp-overbar .kp-overbar__exit{flex:1 1 120px;min-height:44px;font-size:14.5px}' +
+        '#kp-overbar .kp-overbar__note{flex:1 1 100%;margin:0;text-align:center;font-size:13px;font-weight:800;color:#8A4B08;line-height:1.4}' +
+        '.stcell.is-poor{opacity:.45;filter:grayscale(.85)}' +
+        '.stcell.is-afford{box-shadow:inset 0 0 0 2px rgba(20,60,140,.22)}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+  function kpHideOverBar() { try { var b = document.getElementById('kp-overbar'); if (b && b.parentNode) b.parentNode.removeChild(b); } catch (e) {} }
+  KP.hideOverBar = kpHideOverBar;
+  /* #100318 — 현재 잔고로 실제 입장 가능한 가장 높은 난이도(판) 자동 매칭. 없으면 null */
+  KP.pickAffordableTier = function (gameId, balance) {
+    try {
+      if (!gameId || !KP.room || !KP.room.highestAffordable) return null;
+      return KP.room.highestAffordable(gameId);
+    } catch (e) { return null; }
+  };
+  /* 다시 하기·다음 판 공용 잔고 관문 — 잔고 충분이면 stageFn(), 부족하면 기존 잔고 부족 안내 패널을 띄우고 막는다 */
+  function kpGateStage(ctx, nextStage, stageFn) {
+    try {
+      var gid = ctx && ctx.id, room = KP.room;
+      if (gid && room && room.minStake && KP.nyang && !KP.appMode) {
+        var st = (nextStage == null) ? ctx.stage : nextStage;
+        var min = room.minStake(gid, st) || 1;
+        if (KP.nyang.bal() < min) {
+          kpHideOverBar();
+          if (room.openAllIn) { room.openAllIn(gid, st, (room.bigFor && room.bigFor(gid)) ? 'big' : 'all'); return false; }
+        }
+      }
+    } catch (e) {}
+    return stageFn();
+  }
+  function kpRestartChecked(ctx) { return kpGateStage(ctx, ctx.stage, function () { ctx.restart(); }); }
+  function kpNextChecked(ctx, n) { return kpGateStage(ctx, n, function () { ctx.setStage(n); }); }
+  function kpShowGameOverBar(box, ctx) {
+    try {
+      kpHideOverBar(); kpOverCss();
+      var T = kpOverTxt();
+      var bar = KP.h('div', { id: 'kp-overbar', class: 'kp-overbar', 'data-kp-overbar': '1', role: 'group', 'aria-label': T.aria });
+      var againOnce = false;
+      var again = KP.h('button', { class: 'btn btn--primary kp-overbar__again', type: 'button', 'data-kp-over-again': '1' }, T.again);
+      again.addEventListener('click', function () {
+        if (againOnce) return; againOnce = true; setTimeout(function () { againOnce = false; }, 800);
+        if (!ctx || !(KP.cur && KP.cur.activeRound === ctx)) { kpHideOverBar(); return; }
+        kpRestartChecked(ctx);
+      });
+      bar.appendChild(again);
+      if (box) {
+        var res = KP.h('button', { class: 'btn btn--ghost kp-overbar__result', type: 'button', 'data-kp-over-result': '1' }, T.result);
+        res.addEventListener('click', function () {
+          try {
+            kpHideOverBar();
+            box.hidden = false; box.removeAttribute('data-kp-res-hidden');
+            if (!box.isConnected && box.__kpResParent && box.__kpResParent.isConnected) box.__kpResParent.appendChild(box);
+          } catch (eR) {}
+        });
+        bar.appendChild(res);
+      }
+      var exit = KP.h('button', { class: 'btn btn--ghost kp-overbar__exit', type: 'button', 'data-kp-over-exit': '1' }, T.exit);
+      exit.addEventListener('click', function () { kpHideOverBar(); KP.exitGame(); });
+      bar.appendChild(exit);
+      try {
+        var room = KP.room, gid = ctx && ctx.id;
+        if (gid && room && room.minStake && KP.nyang && !KP.appMode) {
+          var bal = KP.nyang.bal(), st = (KP.cur && KP.cur.id === gid) ? KP.cur.stage : 0;
+          var min = room.minStake(gid, st) || 1;
+          if (bal < min) {
+            var aff = KP.pickAffordableTier(gid, bal);
+            var note = KP.h('p', { class: 'kp-overbar__note', 'data-kp-over-poor': '1', text: T.poor + (aff && aff.label ? ' → ' + aff.label : '') });
+            bar.appendChild(note);
+          }
+        }
+      } catch (eN) {}
+      document.body.appendChild(bar);
+      return bar;
+    } catch (e) { return null; }
+  }
   function attachResultClose(box) {
     if (box) offerGuard.set(box, performance.now() + 420);
 
@@ -2506,6 +2635,16 @@
     function close(ev) {
       try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch (e) {}
       try { if (box.__kpResBeforeClose) box.__kpResBeforeClose(); } catch (e2) {}
+      /* PR#103E · PART E (#100294) — 결과 팝업을 ✕ 로 닫으면 box 를 지우지 않고 숨긴 뒤, game-over 보드 위에
+         종료 액션 바([🔄 다시 하기]·[📊 결과 다시 보기]·[✕ 나가기])를 띄운다. box 는 [결과 다시 보기]로 즉시 되열. */
+      var wasResult = false;
+      try { wasResult = !!(KP.cur && box.classList && box.classList.contains('result--modal')); } catch (eW) {}
+      try { box.__kpResParent = box.parentNode; } catch (eP) {}
+      try { box.hidden = true; box.setAttribute('data-kp-res-hidden', '1'); } catch (eH) {}
+      if (wasResult) {
+        try { kpShowGameOverBar(box, (KP.cur && KP.cur.activeRound) ? KP.cur.activeRound : null); } catch (eB) {}
+        return;
+      }
       try { if (box.__kpResCleanup) box.__kpResCleanup(); } catch (e3) {}
       if (box.parentNode) box.parentNode.removeChild(box);
     }
@@ -2558,7 +2697,7 @@
   KP.renderGame = function () {
     var c = KP.cur; if (!c || !c.def) return;
     // The new board must not inherit result overlays from the previous round.
-    document.querySelectorAll('#kp-cheer,#kp-celebrate').forEach(function (el) { el.remove(); });
+    document.querySelectorAll('#kp-cheer,#kp-celebrate,#kp-overbar').forEach(function (el) { el.remove(); });
     if (KP.voice && KP.voice.clear) KP.voice.clear();
     if (window.korenPetBubble && window.korenPetBubble.clear &&
         document.querySelector('[data-kpb-event="game_win"],[data-kpb-event="game_lose"]')) {
@@ -2619,8 +2758,8 @@
         if (info.extra) kids.push(info.extra);
         if (KP.stats) kids.push(KP.stats.box(c.id, c.stage));
         kids.push(KP.h('div', { class: 'ctrls' }, [
-          KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { ctx.restart(); } }, KP.t('again')),
-          (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { ctx.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null
+          KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-again': '1', onclick: function () { kpRestartChecked(ctx); } }, KP.t('again')),
+          (ctx.stage < ctx.stageCount - 1) ? KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-next': '1', onclick: function () { kpNextChecked(ctx, ctx.stage + 1); } }, KP.t('nextRound')) : null
         ].filter(Boolean)));
         var resultBox = KP.h('div', { class: 'result result--modal', 'data-result-kind': outcome }, kids);
         attachResultClose(resultBox);
@@ -2665,8 +2804,8 @@
       KP.h('h3', { text: info.title || KP.t('winTitle') }),
       info.sub ? KP.h('p', { html: info.sub }) : null,
       KP.h('div', { class: 'ctrls' }, [
-        (!last) ? KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-next': '1', onclick: function () { KP.setStage(ctx.stage + 1); } }, KP.t('nextRound')) : null,
-        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-again': '1', onclick: function () { KP.setStage(ctx.stage); } }, KP.t('again'))
+        (!last) ? KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-kn-next': '1', onclick: function () { kpNextChecked(ctx, ctx.stage + 1); } }, KP.t('nextRound')) : null,
+        KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kn-again': '1', onclick: function () { kpRestartChecked(ctx); } }, KP.t('again'))
       ].filter(Boolean))
     ]);
     if (last && info.lastSub) {

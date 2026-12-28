@@ -2907,11 +2907,14 @@
 
         ['nyang', 'https://korenart.kr/play/' + uiLang7() + '/?nyang=1'],
         ['pet', 'https://korenart.kr/pet/' + uiLang7() + '/'],
-        ['shop', 'https://korenart.kr/shop/' + uiLang7() + '/']
+        ['shop', 'https://korenart.kr/shop/' + uiLang7() + '/'],
+        ['attend', 'https://korenart.kr/store/' + uiLang7() + '/#g5-stamp']
       ];
+      /* PR#103E · E-05 — 출석 체크 +1장 칩 (7개국 단일 언어) */
+      var KP_ATTEND_CHIP = {ko: '📅 출석 체크 +1장', en: '📅 Daily check-in +1 pass', ja: '📅 出席チェック +1枚', zh: '📅 每日簽到 +1 張', de: '📅 Täglich einchecken +1 Pass', fr: '📅 Check-in quotidien +1 pass', es: '📅 Registro diario +1 pase'};
       for (var i = 0; i < links.length; i++) {
         var a = document.createElement('a'); a.className = 'kp-gate-hub__chip'; a.href = links[i][1]; a.rel = 'noopener';
-        a.setAttribute('data-kp-hub', links[i][0]); a.textContent = hub[links[i][0]];
+        a.setAttribute('data-kp-hub', links[i][0]); a.textContent = links[i][0] === 'attend' ? (KP_ATTEND_CHIP[uiLang7()] || KP_ATTEND_CHIP.ko) : hub[links[i][0]];
         chips.appendChild(a);
       }
       try { if (window.KPInstallReward && KPInstallReward.eligible && KPInstallReward.eligible()) { var ib = document.createElement('a'); ib.className = 'kp-gate-hub__chip'; ib.href = 'https://korenart.kr/store/' + uiLang7() + '/?install=1'; ib.rel = 'noopener'; ib.setAttribute('data-kp-hub', 'install'); ib.textContent = hub.install; chips.appendChild(ib); } } catch (eI) {}
@@ -3089,7 +3092,11 @@
       var c = ev.target.closest && ev.target.closest('[data-kp-zero]'); if (!c) return;
       var k = c.getAttribute('data-kp-zero');
       if (k === 'c1') { /* ① 무료 AI 가입: 기존 #mz-gate-pickle-aux 로 스크롤(파트너 표기는 offerCfg 그대로) */
-        var gpk = g.querySelector('#mz-gate-pickle-aux'); if (gpk) { gpk.style.display = ''; gpk.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        /* PR#103E · E-05 — 미션 카드가 이미 완료(is-done·숨김)면 친구 초대 카드(#mz-gate-offer-friend)로 안내 */
+        var gpk = g.querySelector('#mz-gate-pickle-aux');
+        var gpkDone = !gpk || gpk.hidden || gpk.style.display === 'none' || !gpk.querySelector('a,button');
+        if (!gpkDone) { gpk.style.display = ''; gpk.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        else { var gfz = g.querySelector('#mz-gate-offer-friend'); if (gfz) { gfz.style.display = ''; gfz.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
       } else if (k === 'c2') { /* ② 친구 초대: #mz-gate-offer-friend 보이게 하고 스크롤 */
         var gf = g.querySelector('#mz-gate-offer-friend'); if (gf) { gf.style.display = ''; gf.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       } else if (k === 'c3') { /* ③ 구독·단권: 기존 플랜 모달 */

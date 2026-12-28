@@ -449,6 +449,8 @@
         boardWrap.setAttribute('data-yut-me-finished', String(mMe));
         boardWrap.setAttribute('data-yut-ai-finished', String(mAi));
         /* 던지기 버튼 상태는 항상 paint() 한 곳에서 동기화 — AI 백도(blocked)·움직일 말 없음 후에도 내 차례면 다시 활성 */
+        /* PR#103E · PART E (#100294) — 게임 종료(phase=over)면 [🥢 윷 던지기] 버튼을 숨긴다(헛누름 방지 · 종료 액션 바의 [🔄 다시 하기]로 전환) */
+        try { throwBtn.hidden = (gm.phase === 'over'); } catch (eHid) {}
         throwBtn.disabled = !(gm.turn === 'me' && gm.phase === 'ready');
       }
       var countBar = KP.h('div', { class: 'yut__chip', id: 'yut-count' });

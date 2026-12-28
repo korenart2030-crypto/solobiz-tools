@@ -98,7 +98,7 @@
 
   /* ───────────────────────── CSS ───────────────────────── */
   var CSS = [
-    '#kpsx-layer{position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden}',
+    '#kpsx-layer{position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden}',
     '#kpsx-layer .kpsx-c{position:absolute;top:-12vh;line-height:1;will-change:transform;opacity:.95;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12));animation:kpsx-fall var(--kpsx-dur,3s) linear var(--kpsx-delay,0s) 1 both}',
     '#kpsx-layer .kpsx-c.is-static{top:auto;animation:none;opacity:.9}',
     '@keyframes kpsx-fall{0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:1}85%{opacity:1}100%{transform:translate3d(var(--kpsx-drift,0px),112vh,0) rotate(calc(var(--kpsx-rot,180deg) + 540deg));opacity:.85}}',
@@ -120,7 +120,7 @@
     '@keyframes kpsx-goldsheen{0%{background-position:0% 0}100%{background-position:200% 0}}',
     '@media(prefers-reduced-motion:reduce){.kpa-gauge.kpsx-gold .kpa-g-track i{animation:none!important}}',
     /* 보상 카드 */
-    '#kpsx-card{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147482001;width:min(92vw,372px);box-sizing:border-box;background:linear-gradient(180deg,#FFFDF5,#FFF7DC);border:2.5px solid #F59E0B;border-radius:22px;padding:16px 16px 12px;box-shadow:0 18px 60px rgba(120,72,0,.35);font-family:inherit;color:#3B2600;text-align:center;animation:kpsx-pop .45s cubic-bezier(.2,1.3,.4,1) both}',
+    '#kpsx-card{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483647;width:min(92vw,372px);box-sizing:border-box;background:linear-gradient(180deg,#FFFDF5,#FFF7DC);border:2.5px solid #F59E0B;border-radius:22px;padding:16px 16px 12px;box-shadow:0 18px 60px rgba(120,72,0,.35);font-family:inherit;color:#3B2600;text-align:center;animation:kpsx-pop .45s cubic-bezier(.2,1.3,.4,1) both}',
     '@keyframes kpsx-pop{0%{transform:translate(-50%,26px) scale(.86);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}',
     '@media(prefers-reduced-motion:reduce){#kpsx-card{animation:none}}',
     '#kpsx-card .kpsx-fire{font-size:34px;line-height:1;display:block}',
@@ -253,6 +253,8 @@
   /* ───────────────────────── 메인: celebrateSnack ───────────────────────── */
   function celebrateSnack(opts) {
     opts = opts || {};
+    /* PR#103E · E-06 — 간식 축하(자체 최상단 카드)가 뜬 뒤 2.5초 동안 KP_CELEBRATE 중복 팝업 억제 */
+    try { w.__kpCelSuppressUntil = Date.now() + 2500; } catch (eSup) {}
     var source = opts.source === 'attend7' ? 'attend7' : 'paid';
     var t = T();
     var line = source === 'attend7' ? t.attend7 : t.paid;
