@@ -2097,6 +2097,10 @@ html body .kp-spot__eyebrow, html body .kp-spot__note, html body .kp-spot__meta 
 /* Wave 15.5 — PDP 열람권 병행 버튼 */
 html body .pdp-hero__cta.km-ticket-cta { background: #C2410C !important; color: #FFFFFF !important; border-color: #C2410C !important; }
 html body .pdp-hero__cta.km-ticket-cta b, html body .pdp-hero__cta.km-ticket-cta small, html body .pdp-hero__cta.km-ticket-cta .pdp-hero__go { color: #FFFFFF !important; }
+/* 2026-12-28 PR#103D — 2차 무장(.is-armed)은 초록색: 위 주황 규칙(0,2,2)보다 명시도 높은 (0,3,2)로 덮어쓴다 */
+html body .pdp-hero__cta.km-ticket-cta.is-armed { background: linear-gradient(180deg, #0E7A5F 0%, #0B5C48 100%) !important; border-color: #0B5C48 !important; color: #FFFDF7 !important; }
+/* 2026-12-28 PR#103D — 같은 doCreditCta 버튼 2종(게이트 상단·본문 인라인)도 KMF_CSS 주입 여부와 무관하게 무장 초록 보장 */
+html body .mz-gate__creditcta.is-armed, html body .mz-gate-inline__credit.is-armed { background: linear-gradient(180deg, #0E7A5F 0%, #0B5C48 100%) !important; border-color: #0B5C48 !important; color: #FFFDF7 !important; }
 /* Wave 15.5 — shop 골드박스 정직 안내 */
 html body .sh-goldbox-note { margin: 10px auto 0; max-width: 920px; padding: 9px 12px; border-radius: 12px; background: #EEF3FB; border: 1px solid #C7D2E5; color: #10368B; font-size: 13px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
 

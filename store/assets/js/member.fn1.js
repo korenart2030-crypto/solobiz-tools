@@ -2517,13 +2517,30 @@
       document.querySelectorAll('[data-km-armed="1"]').forEach(function(n){if (n!==except) disarmCreditCta(n);});
       return;
     }
-    clearTimeout(el.__kmArmT);
-    el.removeAttribute('data-km-armed'); el.classList.remove('is-armed');
+    clearTimeout(el.__kmArmT); clearTimeout(el.__kmBusyT);
+    el.removeAttribute('data-km-armed'); el.removeAttribute('data-km-busy'); el.removeAttribute('aria-busy');
+    el.classList.remove('is-armed');
     if (el.__kmOriginal) {el.replaceChildren.apply(el,el.__kmOriginal);el.__kmOriginal=null;}
+    /* PR#103D — 그리드 버튼은 span 3개를 보존하고 문장(b/small)만 원복 */
+    if (el.__kmArmTx) { try { el.__kmArmTx.b.textContent = el.__kmArmTx.bt; if (el.__kmArmTx.sm) el.__kmArmTx.sm.textContent = el.__kmArmTx.st; } catch (eAr) {} el.__kmArmTx = null; }
   }
-  ['kp:tickets-changed','km:member','visibilitychange'].forEach(function(ev){
-    document.addEventListener(ev,function(){disarmCreditCta(null);},true);
+  /* PR#103D — 백그라운드 잔고 동기화·포커스 전환만으로는 무장을 풀지 않는다.
+     실제 잔고가 1장 미만으로 떨어졌거나, 다른 책으로 넘어갔을 때만 해제. */
+  function syncArmedCreditCta() {
+    var armed = document.querySelectorAll('[data-km-armed="1"]');
+    if (!armed.length) return;
+    var left = memberCreditCount();
+    var curSlug = pathInfo().slug || "";
+    armed.forEach(function(n){
+      if (left < 1) { disarmCreditCta(n); return; }
+      var s = n.getAttribute("data-km-slug");
+      if (s && curSlug && s !== curSlug) disarmCreditCta(n);
+    });
+  }
+  ['kp:tickets-changed','km:member'].forEach(function(ev){
+    document.addEventListener(ev,function(){syncArmedCreditCta();},true);
   });
+  var KP_BUSY_TXT = {ko:"열고 있어요…",en:"Opening…",ja:"開いています…",zh:"正在開啟…",de:"Wird geöffnet…",fr:"Ouverture…",es:"Abriendo…"};
   document.addEventListener('click', function(e){
     if(e.target.closest && e.target.closest('.mz-gate__x,.km-x,#km-overlay .km-close')) disarmCreditCta(null);
   },true);
@@ -2555,27 +2572,52 @@
       el.setAttribute("data-km-armed", "1");
       el.classList.add("is-armed");
       disarmCreditCta(null,el);
-      el.__kmOriginal = Array.from(el.childNodes);
-      el.textContent = String(arm.btn).replace(/\{N\}/g, String(cur)).replace(/\{M\}/g, String(aft));
+      var armTxt = String(arm.btn).replace(/\{N\}/g, String(cur)).replace(/\{M\}/g, String(aft));
+      var armB = el.querySelector(".pdp-hero__tx > b"), armSm = el.querySelector(".pdp-hero__tx > small");
+      if (armB) {
+        /* PR#103D — 3칸 그리드(아이콘·문장·화살표 span) 유지, 가운데 문장만 교체 (세로 1글자 깨짐 원인 제거) */
+        el.__kmArmTx = { b: armB, sm: armSm, bt: armB.textContent, st: armSm ? armSm.textContent : "" };
+        armB.textContent = armTxt.replace(/^🎫\s*/, "");
+        if (armSm) armSm.textContent = "";
+      } else {
+        el.__kmOriginal = Array.from(el.childNodes);
+        el.textContent = armTxt;
+      }
       try { if (window.KPReact && KPReact.cue) KPReact.cue("book"); } catch (e1) {}
       try { vaultBubble(String(arm.bubble)); } catch (e2) {}
-      clearTimeout(el.__kmArmT);
-      el.__kmArmT = setTimeout(function () { disarmCreditCta(el); }, 6000);
+      /* PR#103D — 6초 자동 해제 제거: 잔고<1 · X 닫기 · 다른 책일 때만 해제 */
       return;
     }
     if (el.getAttribute("data-km-armed") === "1") {   /* 2차 클릭 → 차감 진행 */
-      disarmCreditCta(el);
       clearTimeout(el.__kmArmT);
+      disarmCreditCta(el);
     }
-    try { el.setAttribute("data-km-busy", "1"); } catch (eB) {}
-    setTimeout(function () { try { el.removeAttribute("data-km-busy"); } catch (eB2) {} }, 800);
+    /* PR#103D — 2차 클릭 즉시 '열고 있어요…' 로딩 문구 + 서버 응답까지 1회 잠금(연타 방지, 800ms 해제 제거) */
+    var busyTx = KP_BUSY_TXT[lang] || KP_BUSY_TXT.ko;
+    var busyB = el.querySelector(".pdp-hero__tx > b"), busySm = el.querySelector(".pdp-hero__tx > small");
+    var busyPrev = busyB ? { b: busyB.textContent, s: busySm ? busySm.textContent : "" } : { t: el.textContent };
+    try { el.setAttribute("data-km-busy", "1"); el.setAttribute("aria-busy", "true"); } catch (eB) {}
+    if (busyB) { busyB.textContent = busyTx; if (busySm) busySm.textContent = ""; }
+    else { el.textContent = busyTx; }
+    function busyOff() {
+      clearTimeout(el.__kmBusyT);
+      try { el.removeAttribute("data-km-busy"); el.removeAttribute("aria-busy"); } catch (eB2) {}
+      if (busyB) { busyB.textContent = busyPrev.b; if (busySm) busySm.textContent = busyPrev.s; }
+      else { el.textContent = busyPrev.t; }
+    }
+    clearTimeout(el.__kmBusyT);
+    el.__kmBusyT = setTimeout(busyOff, 15000);
     if (memberCreditCount() >= 1) {
       claimBook(slug, { reader: pi.type === "reader" }).then(function () {
-
+        busyOff();
         try { refreshGates(); renderGateCreditCta(); mountProductCta(); } catch (e) {}
-      }, function () {});
+      }, function () {
+        busyOff();
+        try { renderGateCreditCta(); mountProductCta(); } catch (e) {}
+      });
       return;
     }
+    busyOff();
     renderGateCreditCta(); mountProductCta();
   }
 
