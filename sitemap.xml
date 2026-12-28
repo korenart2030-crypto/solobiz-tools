@@ -381,13 +381,6 @@
   <url><loc>https://korenart.kr/shop/de/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/shop/fr/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/shop/es/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/ko/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/en/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/ja/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/zh/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/de/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/fr/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://korenart.kr/community/es/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/read/rente-vorsorge-de/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/read/elternzeit-kindergeld-de/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/read/retraite-trimestres-fr/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -478,4 +471,18 @@
   <url><loc>https://korenart.kr/read/location-meublee-lmnp-fr/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/read/ahorro-inversion-es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/read/seguro-hogar-coche-es/</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/about/ko/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/about/en/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/about/ja/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/about/zh/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/about/de/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/about/fr/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/about/es/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://korenart.kr/contact/ko/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://korenart.kr/contact/en/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://korenart.kr/contact/ja/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://korenart.kr/contact/zh/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://korenart.kr/contact/de/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://korenart.kr/contact/fr/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://korenart.kr/contact/es/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,follow">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORENART — About · select language</title>
+<meta name="description" content="KORENART — About · select language">
+<link rel="canonical" href="https://korenart.kr/about/">
+<script>
+(function(){try{
+var ua=navigator.userAgent||"";
+if(/(googlebot|bingbot|yandex|duckduckbot|baiduspider|applebot|bot|crawler|spider|curl\/|wget\/|python-requests|headlesschrome)/i.test(ua))return;
+var q=new URLSearchParams(location.search),t=(q.get("lang")||"").toLowerCase(),m=/^(ko|kr)/.test(t)?"ko":/^(ja|jp)/.test(t)?"ja":/^(zh|tw|hk)/.test(t)?"zh":/^de/.test(t)?"de":/^fr/.test(t)?"fr":/^es/.test(t)?"es":/^en/.test(t)?"en":"";
+if(!m){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length&&!m;i++){var l=String(ls[i]||"").toLowerCase();if(/^ko/.test(l))m="ko";else if(/^ja/.test(l))m="ja";else if(/^zh/.test(l))m="zh";else if(/^de/.test(l))m="de";else if(/^fr/.test(l))m="fr";else if(/^es/.test(l))m="es";else if(/^en/.test(l))m="en";}}
+if(!m){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}if(tz==="Asia/Seoul")m="ko";else if(tz==="Asia/Tokyo")m="ja";else if(tz==="Asia/Taipei"||tz==="Asia/Hong_Kong")m="zh";else if(tz==="Europe/Berlin")m="de";else if(tz==="Europe/Paris")m="fr";else if(tz==="Europe/Madrid")m="es";}
+if(m)location.replace("/about/"+m+"/");
+}catch(e){}})();
+</script>
+<style>body{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;max-width:640px;margin:48px auto;padding:0 20px;color:#1F1E1A;line-height:1.7}h1{font-size:22px}ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}li a{display:block;padding:12px 16px;border:1px solid #E5E1D8;border-radius:10px;text-decoration:none;color:inherit}li a:hover{background:#FFF7ED}</style>
+</head>
+<body>
+<h1>코렌아트 소개 — 언어 선택 / About — select language</h1>
+<ul>
+<li><a href="ko/" hreflang="ko">한국어</a></li>
+<li><a href="en/" hreflang="en">English</a></li>
+<li><a href="ja/" hreflang="ja">日本語</a></li>
+<li><a href="zh/" hreflang="zh-Hant">中文（繁體）</a></li>
+<li><a href="de/" hreflang="de">Deutsch</a></li>
+<li><a href="fr/" hreflang="fr">Français</a></li>
+<li><a href="es/" hreflang="es">Español</a></li>
+</ul>
+</body>
+</html>

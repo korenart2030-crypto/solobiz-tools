@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>/* r01c SW registration cache-buster: CF edge caches /sw.js 4h; normalize register('.../sw.js') to ?v=20261223u1 */!function(){try{var c=navigator&&navigator.serviceWorker;if(!c||c.register.__swb)return;var r=c.register.bind(c);var w=function(u,o){try{if(/\/sw\.js(\?|$)/.test(String(u)))u=String(u).replace(/(\/sw\.js)(\?.*)?$/,'$1?v=20261225w6');}catch(e){}return r(u,o);};w.__swb=1;try{c.register=w;}catch(e){try{Object.defineProperty(c,'register',{value:w,configurable:true});}catch(e2){}}}catch(e){}}();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI로 가계부·영수증 정리 자동화 — 실사용 프롬프트 10개와 결과 비교</title>
+<meta name="description" content="AI에게 가계부 정리를 맡길 때 그대로 붙여 쓰는 프롬프트 10개. 영수증 사진·카드 명세서 문자열을 표로 바꾸기, 항목 분류, 중복 결제 찾기, 구독료 목록화, 전월 대비 요약, 절약 후보 3개, 예산표, 공제 후보 표시(참고), 환율 정리, 계산 검산. 프롬프트 6요소 공식과 개인정보 가림 규칙, AI 답을 검증하는 방법을 정리했습니다.">
+<meta name="keywords" content="AI 가계부, 영수증 정리 AI, 프롬프트 10개, 카드 명세서 정리, 구독료 목록, 중복 결제 찾기, 가계부 자동화, 프롬프트 6요소, 개인정보 가림, AI 프롬프트 예시">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="코렌아트 편집팀">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KORENART PRESS">
+<meta property="og:title" content="AI로 가계부·영수증 정리 자동화 — 실사용 프롬프트 10개와 결과 비교">
+<meta property="og:description" content="AI에게 가계부 정리를 맡길 때 그대로 붙여 쓰는 프롬프트 10개. 영수증 사진·카드 명세서 문자열을 표로 바꾸기, 항목 분류, 중복 결제 찾기, 구독료 목록화, 전월 대비 요약, 절약 후보 3개, 예산표, 공제 후보 표시(참고), 환율 정리, 계산 검산. 프롬프트 6요소 공식과 개인정보 가림 규칙, AI 답을 검증하는 방법을 정리했습니다.">
+<meta property="og:image" content="https://korenart.kr/assets/og/og-korenart-ko-v3.jpg">
+<meta property="og:url" content="https://korenart.kr/store/guides/ai-household-ledger-prompts.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-28T08:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-28T08:00:00+09:00">
+<meta property="article:section" content="업무 자동화·생활비">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://korenart.kr/assets/icon-v2-192.png?v=20261223d1" type="image/png">
+<link rel="canonical" href="https://korenart.kr/store/guides/ai-household-ledger-prompts.html">
+<link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/ai-household-ledger-prompts.html">
+<link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ai-household-ledger-prompts.html">
+<link rel="stylesheet" href="../assets/css/site.fix2.css?v=20261223u2">
+<link rel="stylesheet" href="assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI로 가계부·영수증 정리 자동화 — 실사용 프롬프트 10개와 결과 비교","description":"AI에게 가계부 정리를 맡길 때 그대로 붙여 쓰는 프롬프트 10개. 영수증 사진·카드 명세서 문자열을 표로 바꾸기, 항목 분류, 중복 결제 찾기, 구독료 목록화, 전월 대비 요약, 절약 후보 3개, 예산표, 공제 후보 표시(참고), 환율 정리, 계산 검산. 프롬프트 6요소 공식과 개인정보 가림 규칙, AI 답을 검증하는 방법을 정리했습니다.","image":["https://korenart.kr/assets/og/og-korenart-ko-v3.jpg"],"datePublished":"2026-12-28T08:00:00+09:00","dateModified":"2026-12-28T08:00:00+09:00","author":{"@type":"Organization","name":"코렌아트 편집팀","url":"https://korenart.kr/about/ko/"},"publisher":{"@type":"Organization","name":"KORENART PRESS","url":"https://korenart.kr/store/","logo":{"@type":"ImageObject","url":"https://korenart.kr/assets/icon-v2-192.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://korenart.kr/store/guides/ai-household-ledger-prompts.html"},"inLanguage":"ko","articleSection":"업무 자동화·생활비","keywords":"AI 가계부, 영수증 정리 AI, 프롬프트 10개, 카드 명세서 정리, 구독료 목록, 중복 결제 찾기, 가계부 자동화, 프롬프트 6요소, 개인정보 가림, AI 프롬프트 예시","isPartOf":{"@type":"CollectionPage","@id":"https://korenart.kr/store/guides/","name":"KORENART PRESS 가이드"},"about":[{"@type":"Thing","name":"AI 업무 자동화·엑셀 자동화 12 워크플로"},{"@type":"Thing","name":"AI 프롬프트 워크벤치 — 프롬프트 작성·비즈니스 메일·보관·채점 키트"},{"@type":"Thing","name":"구독·고정비 절약 키트 — 구독 정리·고정비 비율·공과금·해지 우선순위"},{"@type":"Thing","name":"핀트랙 가계 재무 키트"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"스토어","item":"https://korenart.kr/store/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://korenart.kr/store/guides/"},{"@type":"ListItem","position":3,"name":"AI로 가계부·영수증 정리 자동화 — 실사용 프롬프트 10개와 결과 비교","item":"https://korenart.kr/store/guides/ai-household-ledger-prompts.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI에 영수증 사진을 그대로 올려도 되나요?","acceptedAnswer":{"@type":"Answer","text":"이미지 입력을 지원하는 AI라면 가능하지만, 카드번호 전체·이름·전화번호는 지우거나 가린 뒤 올리세요. 카드번호는 뒷 4자리만 남기고 CVC·유효기간도 지웁니다."}},{"@type":"Question","name":"가계부 정리에 가장 효과적인 프롬프트는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"출력 형식을 표로 못 박고, 8개 항목을 정해 주고, 애매한 것은 ‘검토’로 표시하게 하는 ①·③ 프롬프트가 가장 안정적입니다. 거기에 ‘없는 값은 불명’ 제약을 꼭 넣으세요."}},{"@type":"Question","name":"AI가 계산한 합계를 믿어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"믿지 말고 검산하세요. ⑩ 프롬프트처럼 합계·평균·비율을 다시 계산하게 하고, 사람이 한 번 더 더해 보는 것이 안전합니다."}},{"@type":"Question","name":"연말정산 공제 후보를 AI에게 물어봐도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용으로 ‘후보’만 표시하게 하고, 최종 확인은 홈택스·국세청 안내로 해야 합니다. AI가 공제 가능 여부를 단정하게 두면 안 됩니다."}},{"@type":"Question","name":"이 방법으로 앱을 따로 만들지 않아도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 영수증·명세서를 표로 바꾸는 용도라면 스프레드시트와 AI 프롬프트만으로 충분합니다. 월 1회 같은 프롬프트로 반복하면 됩니다."}}]}</script>
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/member.css?v=ka20-8294f4238cb19b3d">
+<link rel="stylesheet" href="https://korenart.kr/store/assets/css/master-frame.css?v=20261224v4">
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=ka20-6cc3bdbd45cd4bb6">
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+<a class="brand" href="../ko/"><span class="brand__text">
+<strong>KORENART</strong></span></a>
+<nav class="langbar" aria-label="Menu"> <a class="lang" href="../ko/"><span>스토어</span></a> <a class="lang" href="./"><span>가이드</span></a> </nav>
+</div></header>
+<main>
+<section class="ghero"><div class="gwrap">
+<nav class="crumbs"><a href="../ko/">스토어</a> › <a href="./">가이드</a> › <span>업무 자동화·생활비</span></nav>
+<p class="ghero__kicker">업무 자동화·생활비</p>
+<h1>AI로 가계부·영수증 정리 자동화 — 실사용 프롬프트 10개와 결과 비교</h1>
+<p class="ghero__lede">영수증과 카드 명세서를 AI에게 그대로 던지면 결과가 매번 달라집니다. 역할·목표·맥락·입력·제약·출력 형식 여섯 칸을 채운 프롬프트 10개를 그대로 붙여 쓸 수 있게 정리했습니다. 카드번호·계좌번호는 가리고 넣는 규칙도 함께 담았습니다.</p>
+<ul class="gmeta"><li>2026년 12월 28일</li><li>11분 읽기</li><li>KorenArt 편집</li><li>2026년 12월 28일 기준</li></ul>
+</div></section>
+<div class="glayout"><article class="gwrap prose" id="article">
+<div class="callout callout--green"><div class="callout__tag">30초 요약</div><div>
+<p><strong>AI에게 맡길 일</strong>은 표로 바꾸기, 항목 분류, 중복 찾기, 월별 요약, 계산 검산입니다. <strong>맡기지 말아야 할 일</strong>은 카드번호·계좌번호·주민등록번호 같은 민감정보 입력과 세금·투자의 최종 판단입니다.</p>
+<p>프롬프트는 <strong>역할·목표·맥락·입력·제약·출력 형식</strong> 6요소로 씁니다. 아래 10개 프롬프트는 그대로 복사해 쓰고, [ ] 안의 내용만 내 자료로 바꾸면 됩니다.</p>
+</div></div>
+
+<div class="callout callout--plain" id="author"><div class="callout__tag">작성 · 검토</div><div><p><strong>코렌아트 편집팀</strong> · <time datetime="2026-12-28">2026-12-28 검토</time></p><p>이 글은 코렌아트 편집팀이 공식·공개 자료를 대조해 작성하고 2026-12-28에 검토했습니다. 수치의 기준일은 2026-12-28이며, 인용한 제도·일정은 이후 공고로 달라질 수 있습니다. 잘못된 내용은 문의 페이지로 알려 주시면 공식 출처와 다시 대조해 고치고 검토일을 갱신합니다.</p></div></div>
+
+<h2 id="what-to-delegate">AI 가계부 — 무엇을 맡기고 무엇을 맡기지 않나</h2>
+<p>가계부 정리는 반복 작업이 많아 AI의 도움이 잘 맞는 영역입니다. 다만 모든 것을 맡기면 위험합니다. 나눠 보면 이렇습니다.</p>
+
+<div class="gtable"><table>
+<caption>AI에게 맡길 일과 맡기지 말아야 할 일</caption>
+<thead><tr><th>맡길 일</th><th>맡기지 말아야 할 일</th></tr></thead>
+<tbody>
+<tr><td>영수증·카드 명세서 문자열을 표로 바꾸기</td><td>카드번호 전체·계좌번호·주민등록번호·비밀번호 입력</td></tr>
+<tr><td>항목 분류(식비·교통·주거·구독 등)</td><td>세금·투자·보험의 최종 판단</td></tr>
+<tr><td>중복 결제·이중 청구 찾기</td><td>공제 금액을 확정해 주는 것처럼 받아들이기</td></tr>
+<tr><td>전월 대비 요약, 절약 후보 찾기</td><td>회사·타인의 정보를 동의 없이 넣기</td></tr>
+<tr><td>합계·평균·비율 다시 계산해 검산</td><td>AI의 숫자를 검산 없이 그대로 옮기기</td></tr>
+</tbody>
+</table></div>
+
+<p>AI는 입력한 자료에 없는 숫자를 만들어 낼 수 있습니다. 그래서 모든 프롬프트의 출력 형식에 “자료에 없는 항목은 ‘불명’으로 표시” 같은 제약을 넣는 것이 중요합니다.</p>
+
+<h2 id="formula">프롬프트 6요소 공식 — 여섯 칸만 채우면 된다</h2>
+<p>같은 모델이라도 “잘 정리해 줘”라고 하면 결과가 매번 달라집니다. 아래 여섯 칸을 채우면 결과가 안정됩니다.</p>
+<ol>
+<li><b>역할</b> — “너는 가계부 정리를 돕는 분석가다.”</li>
+<li><b>목표</b> — “이번 달 지출을 8개 항목으로 분류하고 합계를 내라.”</li>
+<li><b>맥락</b> — “나는 1인 가구 직장인이고, 카드 명세서와 현금영수증을 정리한다.”</li>
+<li><b>입력</b> — 정리할 자료(영수증 텍스트, 카드 명세서 문자열).</li>
+<li><b>제약</b> — “자료에 없는 값은 지어내지 말고 ‘불명’으로. 반올림은 원 단위. 민감정보는 이미 지웠다.”</li>
+<li><b>출력 형식</b> — “표: 날짜 | 가맹점 | 금액 | 항목 | 비고. 표 아래에 합계와 검토 필요 항목 3개.”</li>
+</ol>
+<div class="callout callout--plain"><div class="callout__tag">외우기 쉽게</div><div>
+<p><strong>역할·목표·맥락·입력·제약·출력</strong> — 여섯 단어만 기억하면 됩니다. 자세한 예시는 <a href="ai-workflow-prompt-formula.html">AI 프롬프트 작성 공식</a>에 있습니다.</p>
+</div></div>
+
+<h2 id="prompts">그대로 붙여 쓰는 프롬프트 10개</h2>
+<p>아래 프롬프트의 [ ] 부분만 내 자료로 바꿔 붙여 넣으면 됩니다. 이미지 입력을 지원하는 AI라면 영수증 사진을 함께 첨부해도 됩니다.</p>
+
+<h3>① 영수증 사진 → 표로 정리</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 정리를 돕는 분석가다.
+목표: 첨부한 영수증(또는 아래 텍스트)의 내용을 표로 정리한다.
+맥락: 1인 가구 직장인의 월 지출을 정리하는 중이다.
+입력: [영수증 이미지 또는 텍스트를 붙여넣기]
+제약: 영수증에 보이지 않는 값은 지어내지 말고 '불명'으로 표시한다. 합계는 원 단위로 다시 계산해 검산한다.
+출력 형식: 표(날짜 | 가맹점 | 금액 | 추천 항목 | 비고), 그 아래에 합계와 '확인 필요' 항목 3개.</pre>
+<h3>② 카드 명세서 문자열 → 표로 정리</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 정리를 돕는 분석가다.
+목표: 아래 카드 이용내역을 날짜·가맹점·금액·항목 표로 바꾼다.
+맥락: 카드번호는 지웠고, 승인일·가맹점·금액만 붙여넣었다.
+입력: [카드 이용내역 문자열을 그대로 붙여넣기]
+제약: 문자열에 없는 내용은 추가하지 않는다. 금액은 숫자만 남긴다. 중복처럼 보이는 줄에는 표시를 해 둔다.
+출력 형식: 날짜 | 가맹점 | 금액 | 항목 | 비고 표 + 총액.</pre>
+<h3>③ 8개 항목으로 분류하고 애매한 것은 ‘검토’로</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 분석가다.
+목표: 아래 지출 목록을 다음 8개 항목으로 분류한다: 식비, 교통, 주거·관리비, 통신·인터넷, 구독·정기결제, 의료, 교육, 기타.
+입력: [표로 정리된 지출 목록]
+제약: 한 번에 너무 많이 쓰는 항목을 억지로 정하지 말고 애매하면 항목을 '검토'라고 표시하며 이유를 1줄로 적는다.
+출력 형식: 항목별 합계 표 + '검토' 항목 목록.</pre>
+<h3>④ 중복 결제·이중 청구 찾기</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 분석가다.
+목표: 아래 지출 목록에서 같은 가맹점·비슷한 금액이 같은 날 또는 하루 안에 두 번 잡힌 중복 결제 후보를 찾는다.
+입력: [지출 목록]
+제약: 금액이 다르거나 가맹점이 다르면 중복으로 단정하지 말고 '확인 필요'로만 표시한다.
+출력 형식: 후보 목록(날짜 | 가맹점 | 금액 | 이유 | 할 일), 없으면 '후보 없음'.</pre>
+<h3>⑤ 구독·정기결제 목록화(월 환산)</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 분석가다.
+목표: 아래 지출 중 구독·정기결제를 추려 목록으로 만들고, 월 환산 금액과 연간 비용을 계산한다.
+입력: [지출 목록]
+제약: 1회성 결제는 제외한다. 금액이 불명이면 빈칸으로 두고 이유를 적는다. 총합은 검산한다.
+출력 형식: 표(서비스 | 결제일 | 월 환산 | 연간 비용) + 월 합계·연 합계.</pre>
+<h3>⑥ 전월 대비 증감 상위 5개</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 분석가다.
+목표: 두 달의 항목별 합계를 비교해 늘어난 항목과 줄어든 항목 상위 5개를 뽑는다.
+입력: [이번 달 표] / [지난 달 표]
+제약: 계산 차이를 함께 적고, 금액·비율은 검산해 다시 계산한다.
+출력 형식: 표(항목 | 지난 달 | 이번 달 | 증감액 | 증감률) + 한 줄 해석.</pre>
+<h3>⑦ 절약 후보 3개만 찾기</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 분석가다.
+목표: 아래 지출에서 가장 크게 줄일 수 있는 절약 후보 3개를 찾는다.
+입력: [지출 목록]
+제약: 후보마다 '추정 절약액(월)'과 '줄일 방법', '줄이면 불편한 점'을 함께 적는다. 자료에 없는 금액은 지어내지 않는다.
+출력 형식: 후보 3개를 번호로 정리.</pre>
+<h3>⑧ 월 예산표 만들기</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 분석가다.
+목표: 아래 세후 월소득과 지난달 지출을 바탕으로 다음 달 예산표를 만든다.
+입력: 세후 월소득 [금액], 지난달 항목별 합계 [붙여넣기]
+제약: 예산 합계는 소득을 넘지 않아야 한다. 저축은 따로 한 줄로 둔다. 숫자는 모두 검산한다.
+출력 형식: 항목 | 지난달 | 다음 달 예산 | 차이 표.</pre>
+<h3>⑨ 공제 후보 표시(참고용 — 최종 확인은 홈택스)</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 정리를 돕는 분석가다. 세금·세무 결정을 내려서는 안 된다.
+목표: 아래 지출 중 연말정산 세액공제·소득공제 자료로 쓰일 수 있는 항목을 표시한다.
+입력: [지출 목록]
+제약: 공제 가능 여부를 단정하지 말고 '후보'라고만 표시한다. 최종 확인은 홈택스·국세청 안내가 기준이라고 적는다.
+출력 형식: 표(항목 | 지출 | 관련 공제 | 확인 방법) + '직접 확인하세요' 한 줄.</pre>
+<h3>⑩ 계산 검산 — 틀린 부분 찾아내기</h3>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word">너는 가계부 감사자다.
+목표: 아래 요약의 합계·평균·비율이 입력 목록과 맞는지 다시 계산해 오류를 찾는다.
+입력: [지출 목록] / [요약: 합계 1,234,000원, 식비 412,000원 …]
+제약: 계산 과정을 보여 주고, 틀린 곳만 고쳐 쓴다. 목록에 없는 지출은 없는 것으로 본다.
+출력 형식: 항목별 재계산 표 + 오류 목록 + 수정된 요약.</pre>
+
+<h2 id="compare">결과 비교 — 같은 영수증 10건, 프롬프트 전과 후</h2>
+<p>아래는 가상의 영수증 10건을 두 가지 방식으로 넣어 본 예시입니다(금액·내용은 예시입니다). 같은 자료라도 제약과 출력 형식이 있는 쪽이 비교하기 쉬운 결과를 냈습니다.</p>
+
+<div class="gtable"><table>
+<caption>결과 비교 — 가상 예시(영수증 10건, 항목 분류 정확도는 사람이 확인한 결과)</caption>
+<thead><tr><th>기준</th><th>“영수증 정리해 줘” 한 줄</th><th>6요소 프롬프트(①·③)</th></tr></thead>
+<tbody>
+<tr><td><b>출력 형태</b></td><td>문단 글, 표가 들쭉날쭉</td><td>날짜·가맹점·금액·항목 표로 통일</td></tr>
+<tr><td><b>분류 정확도</b></td><td>10건 중 8건</td><td>10건 중 9건 — 편의점·마트 1건은 ‘검토’로 표시</td></tr>
+<tr><td><b>합계 검산</b></td><td>합계 한 번 틀림</td><td>원 단위 재계산 포함</td></tr>
+<tr><td><b>없는 값</b></td><td>날짜를 임의로 채움</td><td>‘불명’으로 표시</td></tr>
+</tbody>
+</table></div>
+
+<p>분류가 100%가 되지는 않습니다. 애매한 가맹점(편의점·마트·온라인몰)은 사람이 한 번 더 확인해야 합니다. 반복해서 쓸수록 “이 가맹점은 이 항목”처럼 내 규칙을 프롬프트에 추가하는 것이 정확도를 높입니다.</p>
+
+<h2 id="privacy">개인정보 가림 규칙 — 넣기 전에 지운다</h2>
+<ul>
+<li><b>카드번호</b> — 전체 번호를 지우고 뒷 4자리만 남깁니다. CVC·유효기간도 지웁니다.</li>
+<li><b>계좌·주민등록번호·전화번호</b> — 지출 정리에 필요 없는 값입니다. 아예 지웁니다.</li>
+<li><b>이름</b> — 급여·급여대장은 이름을 이니셜로 바꿉니다.</li>
+<li><b>회사 자료</b> — 회사 카드·거래처 명세는 회사 규정과 계약을 확인합니다.</li>
+<li><b>계정 설정</b> — 대화 내용이 학습에 쓰이지 않는 설정인지 확인하고, 가능하면 업무용·개인용 계정을 나눕니다.</li>
+</ul>
+
+<h2 id="verify">AI 답을 검증하는 체크리스트 5</h2>
+<ol>
+<li><b>합계를 다시 계산</b> — 표의 합계가 목록과 같은지 직접 더해 봅니다.</li>
+<li><b>자료에 없는 값 확인</b> — 날짜·가맹점·금액이 원문에 없는 것을 ‘불명’ 대신 채워 넣지 않았는지 봅니다.</li>
+<li><b>분류 규칙</b> — 내가 정한 8개 항목 외의 이름을 만들지 않았는지 확인합니다.</li>
+<li><b>공제·세금 언급</b> — “받을 수 있다”가 아니라 “후보, 최종 확인은 홈택스”인지 봅니다.</li>
+<li><b>원문 보관</b> — AI에 넣기 전에 가린 원본과 최종 표를 따로 보관합니다.</li>
+</ol>
+
+<h2 id="free-tools">함께 보면 좋은 가이드</h2>
+<div class="callout"><div class="callout__tag">함께 보기</div><div>
+<p><strong>AI 프롬프트 작성 공식</strong> — 6요소 공식과 회의록·엑셀 예시, 엑셀 함수 8개를 정리했습니다. <a href="ai-workflow-prompt-formula.html">AI 프롬프트 작성 공식 →</a></p>
+<p><strong>구독료·고정비 10분 체크리스트</strong> — 새는 돈을 찾는 12개 항목과 판단 3문항. <a href="subscription-money-leak-checklist.html">구독료 체크리스트 →</a></p>
+<p><strong>3.3% 원천징수 가이드</strong> — 프리랜서·부업의 5월 종합소득세 환급 구조입니다. <a href="3-3-percent-withholding-tax-refund.html">3.3% 원천징수 가이드 →</a></p>
+</div></div>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<div class="faq">
+<details><summary>AI에 영수증 사진을 그대로 올려도 되나요?</summary><div class="faq__a"><p>이미지 입력을 지원하는 AI라면 가능하지만, 카드번호 전체·이름·전화번호는 지우거나 가린 뒤 올리세요. 카드번호는 뒷 4자리만 남기고 CVC·유효기간도 지웁니다.</p></div></details>
+<details><summary>가계부 정리에 가장 효과적인 프롬프트는 무엇인가요?</summary><div class="faq__a"><p>출력 형식을 표로 못 박고, 8개 항목을 정해 주고, 애매한 것은 ‘검토’로 표시하게 하는 ①·③ 프롬프트가 가장 안정적입니다. 거기에 ‘없는 값은 불명’ 제약을 꼭 넣으세요.</p></div></details>
+<details><summary>AI가 계산한 합계를 믿어도 되나요?</summary><div class="faq__a"><p>믿지 말고 검산하세요. ⑩ 프롬프트처럼 합계·평균·비율을 다시 계산하게 하고, 사람이 한 번 더 더해 보는 것이 안전합니다.</p></div></details>
+<details><summary>연말정산 공제 후보를 AI에게 물어봐도 되나요?</summary><div class="faq__a"><p>참고용으로 ‘후보’만 표시하게 하고, 최종 확인은 홈택스·국세청 안내로 해야 합니다. AI가 공제 가능 여부를 단정하게 두면 안 됩니다.</p></div></details>
+<details><summary>이 방법으로 앱을 따로 만들지 않아도 되나요?</summary><div class="faq__a"><p>네. 영수증·명세서를 표로 바꾸는 용도라면 스프레드시트와 AI 프롬프트만으로 충분합니다. 월 1회 같은 프롬프트로 반복하면 됩니다.</p></div></details>
+</div>
+<section class="gprod"><div class="gprod__head"><h2>이 가이드와 함께 쓰는 도구</h2><p>계산과 기록을 파일 하나로 끝내는 오프라인 키트입니다. 설치 없이 브라우저에서 열립니다.</p></div><div class="pgrid"><a class="pcard" href="../p/ko/ai-workflow.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/ai-workflow-kr-card-v5.webp?v=20261227v2" alt="AI 업무 자동화·엑셀 자동화 12 워크플로" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AI 업무 자동화·엑셀 자동화 12 워크플로</span><span class="pcard__sub">프롬프트가 아니라 끝까지 가는 절차 — 끝·재료·역할·검수 4원칙과 12개 워크플로</span><span class="pcard__foot"><b>₩3,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a>
+<a class="pcard" href="../p/ko/prompt-workbench-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/prompt-workbench-kit-ko-58-card-v5.webp?v=20261227v2" alt="AI 프롬프트 워크벤치 — 프롬프트 작성·비즈니스 메일·보관·채점 키트" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">AI 프롬프트 워크벤치 — 프롬프트 작성·비즈니스 메일·보관·채점 키트</span><span class="pcard__sub">약 80쪽 (50화면) · 도표 121개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(변수형 프롬프트 작성기 12종, 비즈니스 메일 템플릿 32종, 태그·검색 보관함, 10항목 채점기) · 함정 20 · FAQ 24 · 템플릿 8</span><span class="pcard__foot"><b>₩2,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a>
+<a class="pcard" href="../p/ko/subscription-cut-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/subscription-cut-kit-ko-58-card-v5.webp?v=20261227v2" alt="구독·고정비 절약 키트 — 구독 정리·고정비 비율·공과금·해지 우선순위" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">구독·고정비 절약 키트 — 구독 정리·고정비 비율·공과금·해지 우선순위</span><span class="pcard__sub">약 78쪽 (50화면) · 도표 123개 · 저장형 체크리스트 50개(254항목) · 실전 도구 4종(구독 6종 점검, 고정비 비율, 공과금 절감, 해지 우선순위 점수) · 함정 20 · FAQ 24 · 템플릿 4</span><span class="pcard__foot"><b>₩2,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a>
+<a class="pcard" href="../p/ko/finance-kit.html">
+<span class="pcard__media"><img loading="lazy" src="../assets/covers/finance-kit-ko-58-card-v5.webp?v=20261227v2" alt="핀트랙 가계 재무 키트" width="240" height="384"></span>
+<span class="pcard__body"><span class="pcard__title">핀트랙 가계 재무 키트</span><span class="pcard__sub">약 74쪽 (50화면) · 도표 122개 · 저장형 체크리스트 50개(250항목) · 실전 도구 4종(이번 달 가계부·현금흐름, 구독·정기결제 점검, 빚 청산 시뮬레이터, 저축 목표·비상금) · 함정 20 · FAQ 24 · 템플릿 8</span><span class="pcard__foot"><b>₩2,900</b><span>리틀리 · 카드·카카오페이</span></span></span>
+</a>
+</div></section>
+<nav class="grel"><h2>함께 읽으면 좋은 가이드</h2><ul><li><a href="ai-workflow-prompt-formula.html">AI 프롬프트 작성 공식<span>역할·목표·맥락·입력·제약·출력 6요소 공식과 회의록·엑셀 예시, 자주 쓰는 함수 8개.</span></a></li><li><a href="subscription-money-leak-checklist.html">구독료·고정비에서 새는 돈 찾는 10분 체크리스트<span>결제 명세서를 10분에 훑는 12개 항목과 판단 3문항, 절약 사례.</span></a></li><li><a href="3-3-percent-withholding-tax-refund.html">3.3% 원천징수, 돌려받을 돈은 얼마일까<span>프리랜서·부업 3.3% 원천징수와 5월 종합소득세 환급 계산 5단계.</span></a></li><li><a href="kr-yearend-tax-2027-guide.html">2027 연말정산 달라진 점과 카드 25% 문턱<span>2026년 귀속 연말정산 달라진 것 8가지와 카드·연금·월세 공제.</span></a></li><li><a href="2027-tax-calendar-kr.html">2027 세금 달력 — 1월~12월 신고·납부 기한<span>부가세·종합소득세·연말정산·법인세·지방세 기한 한 장 정리.</span></a></li></ul></nav>
+<section class="gcta"><h2>스토어 전체 보기</h2><p>이 가이드에서 다룬 프롬프트·체크리스트를 포함해 148종이 있습니다. 한국어로 읽고 결제는 리틀리·Payhip·BOOTH에서.</p><div class="row"><a class="btn btn--primary" href="../ko/">148종 전체 보기 →</a><a class="btn btn--ghost" href="./">가이드 모아보기</a></div></section>
+<div class="sources"><h2>참고 자료</h2><ol><li><a href="https://www.pipc.go.kr/" rel="nofollow noopener" target="_blank">개인정보보호위원회 — 개인정보 보호법령·안내</a></li><li><a href="https://www.hometax.go.kr/" rel="nofollow noopener" target="_blank">국세청 홈택스 — 연말정산 간소화</a></li><li><a href="https://www.nts.go.kr/" rel="nofollow noopener" target="_blank">국세청 — 연말정산 안내</a></li><li><a href="https://www.moef.go.kr/" rel="nofollow noopener" target="_blank">기획재정부 — 세법 개정 보도자료</a></li></ol></div>
+</article>
+<aside class="gtoc" aria-label="목차"><h2>목차</h2><ol><li><a href="#what-to-delegate">AI 가계부 — 무엇을 맡기고 무엇을 맡기지 않나</a></li><li><a href="#formula">프롬프트 6요소 공식 — 여섯 칸만 채우면 된다</a></li><li><a href="#prompts">그대로 붙여 쓰는 프롬프트 10개</a></li><li><a href="#compare">결과 비교 — 같은 영수증 10건, 프롬프트 전과 후</a></li><li><a href="#privacy">개인정보 가림 규칙 — 넣기 전에 지운다</a></li><li><a href="#verify">AI 답을 검증하는 체크리스트 5</a></li><li><a href="#free-tools">함께 보면 좋은 가이드</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></aside>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer__inner">
+<div class="footer__col"><h3>KORENART PRESS</h3><p>KORENART PRESS는 실무 웹툴 키트, 시험 대비 전자책, 어학·생활 가이드, 명작 동화 오디오북을 만드는 글로벌 디지털 출판 스튜디오입니다. 혼자 일하는 사람이 매달 구독료를 내지 않고도 쓸 수 있는 계산기와 체크리스트도 여기서 만듭니다.</p>
+<p class="footer__contact">Contact: <a href="mailto:help@korenart.kr">help@korenart.kr</a></p></div>
+<div class="footer__col"><h3>가이드</h3><ul class="plainlist"><li><a href="cert-ncs-2027-guide.html">2027 공기업 NCS 직업기초능력 단기합격 가이드</a></li><li><a href="cert-sqld-2027-guide.html">2027 SQLD(SQL 개발자) 3주 단기합격 가이드</a></li><li><a href="cert-civil-korean-2027-guide.html">2027 9급 공무원 국어 단기합격 가이드</a></li><li><a href="cert-civil-english-2027-guide.html">2027 9급 공무원 영어 단기합격 가이드</a></li><li><a href="cert-khistory-2027-guide.html">2027 한국사능력검정시험(한능검) 심화 1급 단기합격 가이드</a></li><li><a href="cert-realtor-2027-guide.html">2027 공인중개사 1·2차 한권끝장 가이드</a></li><li><a href="cert-electrical-2027-guide.html">2027 전기기사·전기산업기사 필기·실기 한권끝장 가이드</a></li><li><a href="cert-infoproc-2027-guide.html">2027 정보처리기사 필기·실기 한권끝장 가이드</a></li><li><a href="cert-accounting-2027-guide.html">2027 전산회계 1급·전산세무 2급 합격 가이드</a></li><li><a href="cert-safety-2027-guide.html">2027 산업안전기사 필기·실기 가이드</a></li><li><a href="daily-law-2027-guide.html">2027 내용증명·지급명령·소액심판 가이드</a></li><li><a href="gift-inheritance-tax-2027-guide.html">2027 가족 간 차용증·증여세 절세 가이드</a></li><li><a href="pension-tax-saving-2027-guide.html">2027 연금저축·IRP·ISA 절세 가이드</a></li><li><a href="loan-refinance-2027-guide.html">2027 주담대·신용대출 대환 가이드</a></li><li><a href="cert-driver-2027-guide.html">2027 1종·2종 운전면허 학과·장내·도로주행 합격 기준</a></li><li><a href="realestate-auction-2027-guide.html">2027 법원경매 권리분석</a></li><li><a href="kr-yearend-tax-2027-guide.html">2027 연말정산 달라진 점과 카드 25% 문턱</a></li><li><a href="jeonse-safety-2027-guide.html">2027 전세사기 예방 특약 5선</a></li><li><a href="3-3-percent-withholding-tax-refund.html">3.3% 원천징수, 돌려받을 돈은 얼마일까</a></li><li><a href="cafe-cost-ratio-breakeven-guide.html">카페·소규모 매장 원가율과 손익분기점</a></li><li><a href="blood-sugar-spike-meal-order-gut-routine.html">점심 먹고 졸린 이유</a></li><li><a href="subscription-money-leak-checklist.html">구독료·고정비에서 새는 돈 찾는 10분 체크리스트</a></li><li><a href="ai-workflow-prompt-formula.html">AI 프롬프트 작성 공식</a></li><li><a href="career-40-salary-negotiation.html">40대 경력·연봉 협상</a></li></ul></div>
+<div class="footer__col"><h3>스토어</h3><ul class="plainlist">
+<li><a href="../ko/">전체 148종</a></li>
+<li><a href="./">가이드 전체</a></li>
+<li><a href="../../about/ko/">소개</a></li>
+<li><a href="../../contact/ko/">문의</a></li>
+<li><a href="https://litt.ly/solobiztools" rel="noopener">Littly (KR)</a></li>
+</ul></div>
+</div><div class="wrap footer__base"><p>© 2026 KORENART PRESS. 이 가이드는 일반 정보이며 세무·의료·투자 판단의 최종 책임은 본인에게 있습니다.</p></div></footer>
+<script src="https://korenart.kr/assets/js/monetize-config.js?v=ka20-df347b4f5d3a0032" defer></script>
+<script src="https://korenart.kr/assets/js/tracker.js?v=20261223u1" defer></script>
+<script src="https://korenart.kr/store/assets/js/member-config.js?v=20261223u1" defer></script><script src="https://korenart.kr/store/assets/js/member-data.js?v=ka20-7d6bee398342094e" defer></script><script src="https://korenart.kr/store/assets/js/ticket-loop.js?v=ka20-70dba409a91c72b6" defer></script><script src="https://korenart.kr/store/assets/js/member.fn1.js?v=ka20-62ccf59e46271b31" defer></script>
+<script src="https://korenart.kr/store/assets/js/master-frame.mf5.js?v=ka20-02bbe1770afcb225" defer></script>
+<script src="/assets/js/back-to-top.js?v=20261224bt2" defer></script>
+
+<!-- WAVE14-PET-HOUSE-20261224 -->
+<link rel="stylesheet" href="/pet/shared/pet-house-floating.css?v=ka20-c792ee1375f86514" data-kp-pet-house="css">
+<script src="/pet/shared/i18n/ko.js?v=20261225w6" defer></script>
+<script src="/pet/shared/pet-live-adapter.js?v=20261225w7" defer></script>
+<script src="/pet/shared/pet-core.js?v=ka20-ccdab3f85ae076be" defer></script>
+<script src="/pet/shared/pet-house-floating.js?v=ka20-638abb119a47067c" data-lang="ko" data-room="/pet/ko/" data-assets="/pet/assets/pet/" data-kp-pet-house=".js" defer></script>
+<!-- /WAVE14-PET-HOUSE-20261224 -->
+</body></html>
