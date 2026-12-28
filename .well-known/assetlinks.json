@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "net.gameok.app",
+      "sha256_cert_fingerprints": [
+        "43:7E:D5:D7:DE:28:E9:53:F9:67:B5:A6:1F:C3:E2:FC:FE:53:FC:E5:BA:CB:2D:32:D7:9B:3C:5F:BA:CE:3F:9A",
+        "A0:11:4D:A7:45:F5:49:83:C0:A4:46:BF:0C:9C:02:74:E8:87:90:74:73:8B:F7:DC:1E:50:8B:FB:71:31:CB:9C"
+      ]
+    }
+  }
+]

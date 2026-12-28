@@ -434,7 +434,7 @@
       return c;
     }
     /* 무료 보너스 계산기 · 생활 계산기 (체험 이메일 안내 대상) */
-    if (/^\/store\/free\/(?:bonus|fee-calculator)(?:\/(?:en|jp|cn))?\/?(?:index\.html)?$/.test(path)) {
+    if (/^\/store\/free\/(?:bonus|fee-calculator)(?:\/(?:en|jp|cn|tw))?\/?(?:index\.html)?$/.test(path)) {
       c.page = "tool"; c.lang = pageLang(); c.topic = "default";
       c.adsAllowed = true; c.affAllowed = true;
       return c;
