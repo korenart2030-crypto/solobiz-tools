@@ -2668,27 +2668,45 @@
   <url><loc>https://korenart.kr/store/p/zh/quick-save-099-zh.html</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
 
   <!-- guides:start -->
-  <url><loc>https://korenart.kr/store/guides/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority>
+  <url><loc>https://korenart.kr/store/guides/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
-  </url>
-  <url><loc>https://korenart.kr/store/guides/en/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
-  </url>
-  <url><loc>https://korenart.kr/store/guides/ja/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
-  </url>
-  <url><loc>https://korenart.kr/store/guides/zh/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/en/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/ja/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/zh/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
   </url>
   <url><loc>https://korenart.kr/store/guides/3-3-percent-withholding-tax-refund.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/3-3-percent-withholding-tax-refund.html"/>
@@ -2990,6 +3008,60 @@
   <url><loc>https://korenart.kr/store/guides/ai-household-ledger-prompts.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/ai-household-ledger-prompts.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ai-household-ledger-prompts.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/en/us-medical-bill-audit-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/us-medical-bill-audit-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/en/us-medical-bill-audit-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/ja/jp-medical-cost-limit-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/jp-medical-cost-limit-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/ja/jp-medical-cost-limit-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/zh/tw-rental-deposit-electricity-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/tw-rental-deposit-electricity-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/zh/tw-rental-deposit-electricity-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/de/nebenkostenabrechnung-pruefen-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/nebenkostenabrechnung-pruefen-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/de/nebenkostenabrechnung-pruefen-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/fr/location-depot-garantie-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/location-depot-garantie-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/fr/location-depot-garantie-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/es/alquiler-fianza-lau-2027.html</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/alquiler-fianza-lau-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/es/alquiler-fianza-lau-2027.html"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/de/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/fr/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
+  </url>
+  <url><loc>https://korenart.kr/store/guides/es/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://korenart.kr/store/guides/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://korenart.kr/store/guides/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://korenart.kr/store/guides/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://korenart.kr/store/guides/zh/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://korenart.kr/store/guides/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://korenart.kr/store/guides/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://korenart.kr/store/guides/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://korenart.kr/store/guides/"/>
   </url>
   <!-- guides:end -->
   <url><loc>https://korenart.kr/store/p/zh/hk-mpf-tax-rent.html</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>

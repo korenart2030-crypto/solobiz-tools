@@ -281,6 +281,40 @@
     } catch (e) {}
   }
 
+  /* 2026-12-28: 구독 배너(.kp-spot)가 화면에 들어오면 우측 하단 고정 ↑ 버튼을 잠시 감춘다.
+     배지(예: '36% 折扣'·'31% OFF')와 배너 우측이 버튼에 가려지던 문제(play 21p · store 허브)를 0으로 만든다. */
+  function topButtonWatch() {
+    try {
+      if (!g.IntersectionObserver) return;
+      var CLS = 'kp-spot-inview';
+      var io = new IntersectionObserver(function (entries) {
+        try {
+          for (var i = 0; i < entries.length; i++) {
+            var e = entries[i];
+            if (e.target) e.target.__kpSpotIn = !!e.isIntersecting;
+          }
+          var any = false, list = document.querySelectorAll('[data-kp-spot-watch="1"]');
+          for (var k = 0; k < list.length; k++) { if (list[k].__kpSpotIn) { any = true; break; } }
+          document.documentElement.classList.toggle(CLS, any);
+        } catch (e2) {}
+      }, { threshold: 0, rootMargin: '0px' });
+      function scan() {
+        try {
+          var nodes = document.querySelectorAll('.kp-spot');
+          for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            if (n.getAttribute('data-kp-spot-watch') === '1') continue;
+            n.setAttribute('data-kp-spot-watch', '1'); n.__kpSpotIn = false;
+            io.observe(n);
+          }
+        } catch (e3) {}
+      }
+      scan();
+      if (g.MutationObserver) new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+      g.setTimeout(scan, 600); g.setTimeout(scan, 2000);
+    } catch (e) {}
+  }
+
   g.KPV15Spotlight = {
     version: VERSION,
     lang: LANG,
@@ -296,6 +330,7 @@
     try { autoMount(); } catch (e0) {}
     try { gateWatch(); } catch (e1) {}
     try { panelWatch(); } catch (e2) {}
+    try { topButtonWatch(); } catch (e3) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
