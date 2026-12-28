@@ -145,7 +145,7 @@
   // House links only. No ad-network units in dialogs or during gameplay.
   (function(){
     var panels='dialog[open],[role="dialog"],[aria-modal="true"],.result--modal,.roommodal,.kphf-panel,.kp-spot-ov,.km-dialog,.mz-gate__panel';
-    var pay='[data-checkout],[data-payment],[data-paywall],iframe[allow*="payment"],[id*="checkout" i],[class*="checkout" i],[id*="payment" i],[class*="payment" i],#kp-snacks,.kp-sub-modal,.mz-buy,[class*=sub-modal],[id*=sub-modal],[class*=paybox],[data-checkout-url],a[href*="groble.im/"],a[href*="polar.sh/"],a[href*="pocketsflow.com/"]';
+    var pay='[data-checkout],[data-payment],[data-paywall],iframe[allow*="payment"],[id*="checkout" i],[class*="checkout" i],[id*="payment" i],[class*="payment" i],#kp-snacks,.kp-sub-modal,.mz-buy,[class*=sub-modal],[id*=sub-modal],[class*=paybox],[data-checkout-url],a[href*="polar.sh/"],a[href*="pocketsflow.com/"]';
     var pending=0;
     function draw(){
       pending=0;
@@ -2238,14 +2238,15 @@
      5. 웹 바로보기 무료 미리보기 잠금(일반 30% · 웹툰 40%) + 상단 진행 바 + 결제 CTA
      ============================================================ */
   var PASS_URL = "https://whop.com/solobiz-tools/all-83-titles-annual-pass";
-  var GROBLE_URL = "https://www.groble.im/products/CF3bEY";   /* 한국어 무광고 월간 구독 — 그로블 (월 ₩2,900) */
+  var GROBLE_URL = "";   /* 한국어 무광고 월간 구독 — 2026-12-28 그로블 철수: 비움. 한국 PG(토스·KCP·포트원) 승인 시 monetize-config.js adFree.ko.url 한 곳에 URL */
   var POLAR_URL = "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH";   /* 해외(EN·JA·ZH) 무광고 월간 구독 — Polar (USD $2.20 / JPY ¥360 · Apple Pay·Google Pay·카드) */
-  /* 무광고 구독 URL — monetize-config.js 의 adFree[lang].url 우선, 없으면 위 기본값 */
+  /* 무광고 구독 URL — monetize-config.js 의 adFree[lang].url 우선, 없으면 위 기본값.
+     한국(ko)은 URL 이 비어 있으면 "" 를 돌려주고, 호출부가 '결제창 심사 준비 중'(mailto help@korenart.kr) 상태를 그립니다. */
   function adFreeUrl(lang) {
-    if (lang === "ko") return GROBLE_URL;
     var A = (M && M.adFree) || {};
     var c = A[lang];
     if (c && typeof c.url === "string" && /^https:\/\//.test(c.url)) return c.url;
+    if (lang === "ko") return GROBLE_URL;
     return POLAR_URL;
   }
   var CHECKOUT = null;
@@ -3172,7 +3173,7 @@
       }
     }
 
-    /* ② 광고 없이 보기 — 무광고 구독(Groble 등) + 단건 구매 */
+    /* ② 광고 없이 보기 — 무광고 구독(한국 PG 심사 중 · 해외 Polar) + 단건 구매 */
     put("#mz-gate-paid-head", bt.paid);
     var buy = g.querySelector(".mz-gate__buy");
     var noteEl = g.querySelector(".mz-gate__note");
@@ -3197,12 +3198,14 @@
     }
     var passEl = g.querySelector("#mz-gate-sub-link");
     var soonEl = g.querySelector("#mz-gate-sub-note");
+    var afHref = adFreeUrl(lang);
     if (passEl) {
-      passEl.className = "mz-gate__pass";
+      passEl.className = "mz-gate__pass" + (afHref ? "" : " mz-gate__pass--soon");
       passEl.style.display = "";
-      passEl.href=adFreeUrl(lang); passEl.textContent=t.pass;
+      if (afHref) { passEl.setAttribute("href", afHref); passEl.removeAttribute("aria-disabled"); passEl.textContent = t.pass; }
+      else { passEl.removeAttribute("href"); passEl.setAttribute("aria-disabled", "true"); passEl.textContent = "월 ₩2,900 구독 · 결제창 심사 준비 중"; }
     }
-    if (soonEl) { soonEl.textContent = t.passSoon || ""; show(soonEl, !!soonEl.textContent); }
+    if (soonEl) { soonEl.textContent = afHref ? (t.passSoon || "") : "한국 결제창(PG) 심사를 준비 중입니다 · 문의 help@korenart.kr"; show(soonEl, !!soonEl.textContent); }
     var store = g.querySelector(".mz-gate__store");
     if (info.store) { store.href = info.store; store.textContent = t.store; store.style.display = ""; }
     else store.style.display = "none";
@@ -3644,7 +3647,9 @@
     invBtn.addEventListener("click", function () { openGate(); });
     var pa = box.querySelector("a.mz-gate__pass");
     var sn = box.querySelector(".mz-gate__soon");
-    pa.href=adFreeUrl(ilang); pa.textContent=t.pass;
+    var afHref2 = adFreeUrl(ilang);
+    if (afHref2) { pa.setAttribute("href", afHref2); pa.removeAttribute("aria-disabled"); pa.textContent = t.pass; }
+    else { pa.removeAttribute("href"); pa.setAttribute("aria-disabled", "true"); pa.className = "mz-gate__pass mz-gate__pass--soon"; pa.textContent = "월 ₩2,900 구독 · 결제창 심사 준비 중"; sn.textContent = "한국 결제창(PG) 심사를 준비 중입니다 · 문의 help@korenart.kr"; }
     if (!sn.textContent) sn.style.display = "none";
     var a = box.querySelector("a.mz-gate__buy");
     var msg = box.querySelector(".mz-gate-inline__msg");

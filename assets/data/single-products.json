@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-22",
-  "note": "단권 결제는 등록된 상품만 사용합니다. 한국은 Groble, 해외는 Polar를 기본으로 하며 기존 상품에 한해 BOOTH·Payhip·Ko-fi·Buy Me a Coffee·Gumroad의 해당 도서 판매 페이지를 허용합니다.",
+  "note": "단권 결제는 등록된 상품만 사용합니다. 한국은 결제창(PG) 심사 준비 중(그로블 철수 · 2026-12-28), 해외는 Polar를 기본으로 하며 기존 상품에 한해 BOOTH·Payhip·Ko-fi·Buy Me a Coffee·Gumroad의 해당 도서 판매 페이지를 허용합니다.",
   "locales": {
     "ko": {
-      "provider": "groble",
+      "provider": "pg_pending",
       "locale": "ko",
       "currency": "krw"
     },
@@ -40,13 +40,6 @@
   },
   "products": {
     "small-team-hr-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "AuS36y",
-        "url": "https://www.groble.im/products/AuS36y",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/small-team-hr-kit",
@@ -60,96 +53,16 @@
         "price": 500
       }
     },
-    "adsp-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "xwGncK",
-        "url": "https://www.groble.im/products/xwGncK",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "sqld-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "STdVy5",
-        "url": "https://www.groble.im/products/STdVy5",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-khistory-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "axmnpJ",
-        "url": "https://www.groble.im/products/axmnpJ",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-info-proc-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "dpZbsY",
-        "url": "https://www.groble.im/products/dpZbsY",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-elec-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "kvXcFx",
-        "url": "https://www.groble.im/products/kvXcFx",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-realestate2-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "uayQdR",
-        "url": "https://www.groble.im/products/uayQdR",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "social-worker-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "cjCKev",
-        "url": "https://www.groble.im/products/cjCKev",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "care-worker-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "rC534q",
-        "url": "https://www.groble.im/products/rC534q",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "driver-license-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "6dQnWn",
-        "url": "https://www.groble.im/products/6dQnWn",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-comskill-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "PfMdqp",
-        "url": "https://www.groble.im/products/PfMdqp",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
+    "adsp-kr": {},
+    "sqld-kr": {},
+    "cert-khistory-kr": {},
+    "cert-info-proc-kr": {},
+    "cert-elec-kr": {},
+    "cert-realestate2-kr": {},
+    "social-worker-kr": {},
+    "care-worker-kr": {},
+    "driver-license-kr": {},
+    "cert-comskill-kr": {},
     "aws-saa-en": {
       "en": {
         "provider": "polar",
@@ -240,114 +153,18 @@
         "price": 130
       }
     },
-    "bigdata-analyst-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "VA7SLk",
-        "url": "https://www.groble.im/products/VA7SLk",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-job-counselor-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "CFiSEY",
-        "url": "https://www.groble.im/products/CFiSEY",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "cert-safety-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "L6wfJS",
-        "url": "https://www.groble.im/products/L6wfJS",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "housing-manager-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "BVUPKG",
-        "url": "https://www.groble.im/products/BVUPKG",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "math-csat-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "kvXrFx",
-        "url": "https://www.groble.im/products/kvXrFx",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "nursing-rn-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "zUT6ad",
-        "url": "https://www.groble.im/products/zUT6ad",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "tax-acct-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "MzSJub",
-        "url": "https://www.groble.im/products/MzSJub",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "toeic-900-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "RtgWzG",
-        "url": "https://www.groble.im/products/RtgWzG",
-        "currency": "krw",
-        "price": 3900
-      }
-    },
-    "jeonse-defense-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "ymsNZ7",
-        "url": "https://www.groble.im/products/ymsNZ7",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "kr-yearend-tax": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "t8KRUh",
-        "url": "https://www.groble.im/products/t8KRUh",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "pension-tax-saving": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "U7Daxn",
-        "url": "https://www.groble.im/products/U7Daxn",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "gift-inheritance-tax": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "5iBztU",
-        "url": "https://www.groble.im/products/5iBztU",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
+    "bigdata-analyst-kr": {},
+    "cert-job-counselor-kr": {},
+    "cert-safety-kr": {},
+    "housing-manager-kr": {},
+    "math-csat-kr": {},
+    "nursing-rn-kr": {},
+    "tax-acct-kr": {},
+    "toeic-900-kr": {},
+    "jeonse-defense-kr": {},
+    "kr-yearend-tax": {},
+    "pension-tax-saving": {},
+    "gift-inheritance-tax": {},
     "azure-az104-en": {
       "en": {
         "provider": "polar",
@@ -456,23 +273,8 @@
         "price": 130
       }
     },
-    "sidejob-tax-healthins": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "eXVyiv",
-        "url": "https://www.groble.im/products/eXVyiv",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
+    "sidejob-tax-healthins": {},
     "tax-prep-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "YM25Az",
-        "url": "https://www.groble.im/products/YM25Az",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/QqwXx",
@@ -486,32 +288,9 @@
         "price": 500
       }
     },
-    "loan-credit-refinance": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "v9qiHN",
-        "url": "https://www.groble.im/products/v9qiHN",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "daily-law": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "axrPpJ",
-        "url": "https://www.groble.im/products/axrPpJ",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
+    "loan-credit-refinance": {},
+    "daily-law": {},
     "contract-shield": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "8NJB7f",
-        "url": "https://www.groble.im/products/8NJB7f",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/D5E8X",
@@ -533,13 +312,6 @@
       }
     },
     "everyday-defense": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "h4zMft",
-        "url": "https://www.groble.im/products/h4zMft",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/ID16d",
@@ -561,13 +333,6 @@
       }
     },
     "health-diabetes": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "HRSQMr",
-        "url": "https://www.groble.im/products/HRSQMr",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/wdOSv",
@@ -589,13 +354,6 @@
       }
     },
     "neck-back-reset": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "WsPQvT",
-        "url": "https://www.groble.im/products/WsPQvT",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/K8QpN",
@@ -617,13 +375,6 @@
       }
     },
     "deep-sleep-routine": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "rCt54q",
-        "url": "https://www.groble.im/products/rCt54q",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/abzW3",
@@ -645,13 +396,6 @@
       }
     },
     "food-korean": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "6dnPWn",
-        "url": "https://www.groble.im/products/6dnPWn",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/VZXeB",
@@ -672,24 +416,8 @@
         "price": 130
       }
     },
-    "toeic-850": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "Pfusqp",
-        "url": "https://www.groble.im/products/Pfusqp",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-civil-korean": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "95grRh",
-        "url": "https://www.groble.im/products/95grRh",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
+    "toeic-850": {},
+    "cert-civil-korean": {},
     "nclex-rn-en": {
       "en": {
         "provider": "polar",
@@ -812,13 +540,6 @@
       }
     },
     "ai-writing-income": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "KLcbDL",
-        "url": "https://www.groble.im/products/KLcbDL",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/ai-writing-income",
@@ -841,13 +562,6 @@
       }
     },
     "calm-boundary": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "qgdUSP",
-        "url": "https://www.groble.im/products/qgdUSP",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/RKtvf",
@@ -869,13 +583,6 @@
       }
     },
     "career-40-reset": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "VAwyLk",
-        "url": "https://www.groble.im/products/VAwyLk",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/jLVQ7",
@@ -897,13 +604,6 @@
       }
     },
     "digital-asset-playbook": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "JWXfkR",
-        "url": "https://www.groble.im/products/JWXfkR",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/rWoyk",
@@ -925,13 +625,6 @@
       }
     },
     "ecom-profit-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "CF8yEY",
-        "url": "https://www.groble.im/products/CF8yEY",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/ecom-profit-kit",
@@ -953,13 +646,6 @@
       }
     },
     "first-year-numbers": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "BVxqKG",
-        "url": "https://www.groble.im/products/BVxqKG",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/IXoGh",
@@ -981,13 +667,6 @@
       }
     },
     "health-aging": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "kvb4Fx",
-        "url": "https://www.groble.im/products/kvb4Fx",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/Mwy92",
@@ -1009,13 +688,6 @@
       }
     },
     "gut-health-reset": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "zUmWad",
-        "url": "https://www.groble.im/products/zUmWad",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/YTDPU",
@@ -1037,13 +709,6 @@
       }
     },
     "food-chinese": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "Mzykub",
-        "url": "https://www.groble.im/products/Mzykub",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/lkhd2",
@@ -1065,13 +730,6 @@
       }
     },
     "study-habit-kids": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "RtTvzG",
-        "url": "https://www.groble.im/products/RtTvzG",
-        "currency": "krw",
-        "price": 4900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/fdmDH",
@@ -1093,13 +751,6 @@
       }
     },
     "subscription-cut-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "ym92Z7",
-        "url": "https://www.groble.im/products/ym92Z7",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/Gnyfx",
@@ -1121,13 +772,6 @@
       }
     },
     "phone-photo-reels": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "U7Gpxn",
-        "url": "https://www.groble.im/products/U7Gpxn",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/phone-photo-reels",
@@ -1257,13 +901,6 @@
       }
     },
     "meal-prep-15": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "pcBc39",
-        "url": "https://www.groble.im/products/pcBc39",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/meal-prep-15",
@@ -1285,13 +922,6 @@
       }
     },
     "home-baking-25": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "mGtCrA",
-        "url": "https://www.groble.im/products/mGtCrA",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/xa4ve",
@@ -1313,13 +943,6 @@
       }
     },
     "sheet-automation-30": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "ibJ285",
-        "url": "https://www.groble.im/products/ibJ285",
-        "currency": "krw",
-        "price": 3400
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/sheet-automation-30",
@@ -1341,13 +964,6 @@
       }
     },
     "blood-test-decoder": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "nhuTPJ",
-        "url": "https://www.groble.im/products/nhuTPJ",
-        "currency": "krw",
-        "price": 3900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/blood-test-decoder",
@@ -1369,13 +985,6 @@
       }
     },
     "burnout-reset-21": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "pcB739",
-        "url": "https://www.groble.im/products/pcB739",
-        "currency": "krw",
-        "price": 3400
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/burnout-reset-21",
@@ -1397,13 +1006,6 @@
       }
     },
     "family-talk-24": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "s3ge9R",
-        "url": "https://www.groble.im/products/s3ge9R",
-        "currency": "krw",
-        "price": 3900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/DoGRi",
@@ -1425,13 +1027,6 @@
       }
     },
     "salary-split-plan": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "dpfesY",
-        "url": "https://www.groble.im/products/dpfesY",
-        "currency": "krw",
-        "price": 3900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/uKFAH",
@@ -1453,13 +1048,6 @@
       }
     },
     "sns-first-10k": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "3eKN5d",
-        "url": "https://www.groble.im/products/3eKN5d",
-        "currency": "krw",
-        "price": 4400
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/VDAKf",
@@ -1481,13 +1069,6 @@
       }
     },
     "eldercare-guide": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "xwEqcK",
-        "url": "https://www.groble.im/products/xwEqcK",
-        "currency": "krw",
-        "price": 4400
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/3bQWz",
@@ -1508,33 +1089,9 @@
         "price": 110
       }
     },
-    "kids-vocab-hanja": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "eXLZiv",
-        "url": "https://www.groble.im/products/eXLZiv",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "travel-japan-cheat": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "ST9Jy5",
-        "url": "https://www.groble.im/products/ST9Jy5",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "car-maintenance": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "v9S8HN",
-        "url": "https://www.groble.im/products/v9S8HN",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
+    "kids-vocab-hanja": {},
+    "travel-japan-cheat": {},
+    "car-maintenance": {},
     "topik2-en": {
       "en": {
         "provider": "polar",
@@ -1617,13 +1174,6 @@
       }
     },
     "food-western": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "MzfAub",
-        "url": "https://www.groble.im/products/MzfAub",
-        "currency": "krw",
-        "price": 4900
-      },
       "zh": {
         "provider": "polar",
         "product_id": "a754d1d8-2430-414e-92e0-799f230d38fd",
@@ -1645,13 +1195,6 @@
       }
     },
     "food-world": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "pcGX39",
-        "url": "https://www.groble.im/products/pcGX39",
-        "currency": "krw",
-        "price": 4900
-      },
       "zh": {
         "provider": "polar",
         "product_id": "f0d534d4-5bca-41ec-bb8d-010146990408",
@@ -1672,114 +1215,18 @@
         "price": 500
       }
     },
-    "camping-car": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "FH2qYD",
-        "url": "https://www.groble.im/products/FH2qYD",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-civil9-english": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "EYwQVv",
-        "url": "https://www.groble.im/products/EYwQVv",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "go-baduk-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "4ExbBV",
-        "url": "https://www.groble.im/products/4ExbBV",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "golf-90-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "VAjZLk",
-        "url": "https://www.groble.im/products/VAjZLk",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "janggi-kr": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "CF7ZEY",
-        "url": "https://www.groble.im/products/CF7ZEY",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "music-hobby": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "L6XTJS",
-        "url": "https://www.groble.im/products/L6XTJS",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "ncs-core": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "kvNBFx",
-        "url": "https://www.groble.im/products/kvNBFx",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "parenting-teen-guide": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "MzZFub",
-        "url": "https://www.groble.im/products/MzZFub",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "pet-care-guide": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "RtmHzG",
-        "url": "https://www.groble.im/products/RtmHzG",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "plant-care-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "U7C3xn",
-        "url": "https://www.groble.im/products/U7C3xn",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "product-photo-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "2yHNQE",
-        "url": "https://www.groble.im/products/2yHNQE",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "running-posture": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "FH2FYD",
-        "url": "https://www.groble.im/products/FH2FYD",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
+    "camping-car": {},
+    "cert-civil9-english": {},
+    "go-baduk-kr": {},
+    "golf-90-kit": {},
+    "janggi-kr": {},
+    "music-hobby": {},
+    "ncs-core": {},
+    "parenting-teen-guide": {},
+    "pet-care-guide": {},
+    "plant-care-kit": {},
+    "product-photo-kit": {},
+    "running-posture": {},
     "chess-en": {
       "en": {
         "provider": "polar",
@@ -1985,122 +1432,19 @@
         "price": 450
       }
     },
-    "cert-accounting": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "AuPa6y",
-        "url": "https://www.groble.im/products/AuPa6y",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-driver": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "s3Ti9R",
-        "url": "https://www.groble.im/products/s3Ti9R",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-eip": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "3eD25d",
-        "url": "https://www.groble.im/products/3eD25d",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-electrical": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "eXJhiv",
-        "url": "https://www.groble.im/products/eXJhiv",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-khistory-1st": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "STRky5",
-        "url": "https://www.groble.im/products/STRky5",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "cert-realtor-all": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "RtrnzG",
-        "url": "https://www.groble.im/products/RtrnzG",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "healthy-meeting-guide": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "dpgQsY",
-        "url": "https://www.groble.im/products/dpgQsY",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "self-interior": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "h4pdft",
-        "url": "https://www.groble.im/products/h4pdft",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "senior-care": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "HRZPMr",
-        "url": "https://www.groble.im/products/HRZPMr",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "travel-bangkok-chiangmai": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "rCxU4q",
-        "url": "https://www.groble.im/products/rCxU4q",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "used-car-check": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "6dqSWn",
-        "url": "https://www.groble.im/products/6dqSWn",
-        "currency": "krw",
-        "price": 4900
-      }
-    },
-    "attraction-style": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "95mBRh",
-        "url": "https://www.groble.im/products/95mBRh",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
+    "cert-accounting": {},
+    "cert-driver": {},
+    "cert-eip": {},
+    "cert-electrical": {},
+    "cert-khistory-1st": {},
+    "cert-realtor-all": {},
+    "healthy-meeting-guide": {},
+    "self-interior": {},
+    "senior-care": {},
+    "travel-bangkok-chiangmai": {},
+    "used-car-check": {},
+    "attraction-style": {},
     "bizcalc-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "4Ee2BV",
-        "url": "https://www.groble.im/products/4Ee2BV",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "polar",
         "product_id": "6ab80f98-7b3e-47b6-a12e-d34c63055a01",
@@ -2123,13 +1467,6 @@
       }
     },
     "contract-check-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "CFjfEY",
-        "url": "https://www.groble.im/products/CFjfEY",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "polar",
         "product_id": "26f4b6e9-1071-48a9-a2be-298d544bfe6e",
@@ -2152,13 +1489,6 @@
       }
     },
     "prompt-workbench-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "kvQDFx",
-        "url": "https://www.groble.im/products/kvQDFx",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "polar",
         "product_id": "99abc530-0445-4d5a-ad52-5682a2e92c7f",
@@ -2181,13 +1511,6 @@
       }
     },
     "job-interview-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "BViZKG",
-        "url": "https://www.groble.im/products/BViZKG",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "polar",
         "product_id": "096a41cc-7bdc-411c-b16b-09b5299c0f08",
@@ -2210,13 +1533,6 @@
       }
     },
     "client-ops-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "qgReSP",
-        "url": "https://www.groble.im/products/qgReSP",
-        "currency": "krw",
-        "price": 2900
-      },
       "ja": {
         "provider": "polar",
         "product_id": "1d4e9f3f-3c1f-4e4d-9d88-d2a25f39d7d7",
@@ -2239,13 +1555,6 @@
       }
     },
     "content-seo-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "JW2mkR",
-        "url": "https://www.groble.im/products/JW2mkR",
-        "currency": "krw",
-        "price": 2900
-      },
       "ja": {
         "provider": "polar",
         "product_id": "29c95340-57b2-4717-b920-46278ab8e03f",
@@ -2268,13 +1577,6 @@
       }
     },
     "creator-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "L6NrJS",
-        "url": "https://www.groble.im/products/L6NrJS",
-        "currency": "krw",
-        "price": 2900
-      },
       "ja": {
         "provider": "polar",
         "product_id": "737c2369-e66b-437f-8d7f-90a067ab4b10",
@@ -2297,13 +1599,6 @@
       }
     },
     "meeting-notes-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "zUBMad",
-        "url": "https://www.groble.im/products/zUBMad",
-        "currency": "krw",
-        "price": 2900
-      },
       "ja": {
         "provider": "polar",
         "product_id": "31a89b7b-9095-4026-b969-fe961e97cebb",
@@ -2362,13 +1657,6 @@
       }
     },
     "coaching-class-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "U7E5xn",
-        "url": "https://www.groble.im/products/U7E5xn",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "ko-fi",
         "url": "https://ko-fi.com/s/bd2ce292f5",
@@ -2390,13 +1678,6 @@
       }
     },
     "focus-pomodoro-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "5iG3tU",
-        "url": "https://www.groble.im/products/5iG3tU",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "ko-fi",
         "url": "https://ko-fi.com/s/f7dc42933d",
@@ -2418,13 +1699,6 @@
       }
     },
     "goal-sprint-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "2yM2QE",
-        "url": "https://www.groble.im/products/2yM2QE",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/goal-sprint-kit",
@@ -2446,13 +1720,6 @@
       }
     },
     "home-reno-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "FHnAYD",
-        "url": "https://www.groble.im/products/FHnAYD",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/home-reno-kit",
@@ -2474,13 +1741,6 @@
       }
     },
     "moving-house-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "ZrpghC",
-        "url": "https://www.groble.im/products/ZrpghC",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "ko-fi",
         "url": "https://ko-fi.com/s/be8c089529",
@@ -2502,13 +1762,6 @@
       }
     },
     "pet-care-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "uagRdR",
-        "url": "https://www.groble.im/products/uagRdR",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "ko-fi",
         "url": "https://ko-fi.com/s/0f62741dd9",
@@ -2530,13 +1783,6 @@
       }
     },
     "realestate-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "gKtBTv",
-        "url": "https://www.groble.im/products/gKtBTv",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/property-numbers-kit",
@@ -2558,13 +1804,6 @@
       }
     },
     "resale-margin-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "95r5Rh",
-        "url": "https://www.groble.im/products/95r5Rh",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "ko-fi",
         "url": "https://ko-fi.com/s/8c52366387",
@@ -2586,13 +1825,6 @@
       }
     },
     "startup-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "fB5Kge",
-        "url": "https://www.groble.im/products/fB5Kge",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/startup-kit",
@@ -2614,13 +1846,6 @@
       }
     },
     "travel-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "pcDi39",
-        "url": "https://www.groble.im/products/pcDi39",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/smart-travel-kit",
@@ -2642,13 +1867,6 @@
       }
     },
     "video-prod-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "mGxVrA",
-        "url": "https://www.groble.im/products/mGxVrA",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "ko-fi",
         "url": "https://ko-fi.com/s/9482e18814",
@@ -2670,13 +1888,6 @@
       }
     },
     "wedding-event-kit": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "ibFn85",
-        "url": "https://www.groble.im/products/ibFn85",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "gumroad",
         "url": "https://korenart.gumroad.com/l/wedding-event-kit",
@@ -2805,23 +2016,8 @@
         "price": 80
       }
     },
-    "jeonse-d30": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "dpT8sY",
-        "url": "https://www.groble.im/products/dpT8sY",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
+    "jeonse-d30": {},
     "comic-money-escape": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "3eGQ5d",
-        "url": "https://www.groble.im/products/3eGQ5d",
-        "currency": "krw",
-        "price": 2900
-      },
       "en": {
         "provider": "payhip",
         "url": "https://payhip.com/b/0Xwce",
@@ -2843,96 +2039,16 @@
         "external": true
       }
     },
-    "kr-audit-whistleblower": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "xwLycK",
-        "url": "https://www.groble.im/products/xwLycK",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-contract-atelier-ceo": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "eXkfiv",
-        "url": "https://www.groble.im/products/eXkfiv",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-coward-coach-champion": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "YMPxAz",
-        "url": "https://www.groble.im/products/YMPxAz",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-regression-ledger": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "STzFy5",
-        "url": "https://www.groble.im/products/STzFy5",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-secret-stake-51": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "v9ZwHN",
-        "url": "https://www.groble.im/products/v9ZwHN",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-vip-ward-director": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "Rt4PzG",
-        "url": "https://www.groble.im/products/Rt4PzG",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-returned-heiress-ceo": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "axKypJ",
-        "url": "https://www.groble.im/products/axKypJ",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-driver-tycoon-wife-fall": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "8NYG7f",
-        "url": "https://www.groble.im/products/8NYG7f",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-janitor-creditor-chairman": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "kvQ7Fx",
-        "url": "https://www.groble.im/products/kvQ7Fx",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-midnight-penthouse-owner": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "uagSdR",
-        "url": "https://www.groble.im/products/uagSdR",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
+    "kr-audit-whistleblower": {},
+    "kr-contract-atelier-ceo": {},
+    "kr-coward-coach-champion": {},
+    "kr-regression-ledger": {},
+    "kr-secret-stake-51": {},
+    "kr-vip-ward-director": {},
+    "kr-returned-heiress-ceo": {},
+    "kr-driver-tycoon-wife-fall": {},
+    "kr-janitor-creditor-chairman": {},
+    "kr-midnight-penthouse-owner": {},
     "us-billionaire-clause": {
       "en": {
         "provider": "polar",
@@ -3041,33 +2157,9 @@
         "price": 80
       }
     },
-    "kr-adopted-son-hidden-heir": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "Pf9zqp",
-        "url": "https://www.groble.im/products/Pf9zqp",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-coachman-god-queen-fall": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "95rKRh",
-        "url": "https://www.groble.im/products/95rKRh",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
-    "kr-f-rank-hunter-chronicle": {
-      "ko": {
-        "provider": "groble",
-        "product_id": "KL8QDL",
-        "url": "https://www.groble.im/products/KL8QDL",
-        "currency": "krw",
-        "price": 2900
-      }
-    },
+    "kr-adopted-son-hidden-heir": {},
+    "kr-coachman-god-queen-fall": {},
+    "kr-f-rank-hunter-chronicle": {},
     "us-probono-majority-shareholder": {
       "en": {
         "provider": "polar",
