@@ -812,35 +812,148 @@
     try { if (KIND === 'shop' || KIND === 'community' || KIND === 'fortune' || KIND === 'tarot' || KIND === 'play') initSlotFallback(); } catch (e3) {}
   }
 
-  // Keep the game open while visiting the local consultation page.
+  // PR#103G — 게임 중 상단 하우스 배너: 4종 40초 로테이션(유효 노출일 때만 · 탭 숨김 일시정지 · 페이드 전환)
+  //   · AdSense(ins.adsbygoogle/iframe)가 있으면 절대 손대지 않는다.
+  //   · 결과 모달 가드: hidden 결과 모달(.result--modal[hidden])은 무시 → 결과 닫고 종료 바가 뜨면 배너가 다시 보인다.
+  var GAME_HOUSE_MS = 40000;
+  var GAME_HOUSES = {
+    ko: [
+      { u: '/play/fortune/ko/consult/', t: 'AI 정밀 인생 상담 · 고민이 막힐 때 기준을 잡아 보세요', s: 'AI 정밀 인생 상담' },
+      { u: '/play/fortune/ko/', t: '오늘의 사주·운세 무료로 보기 · 타로·별자리까지', s: '오늘의 무료 사주·운세' },
+      { u: '/store/ko/', t: '베스트 교재·웹툰 보러 가기', s: '베스트 교재·웹툰' },
+      { u: '/store/ko/#adfree-sub', t: '광고 없는 구독 월 ₩2,900 · 결제창 심사 준비 중', s: '광고 없는 구독 월 ₩2,900' }
+    ],
+    en: [
+      { u: '/play/fortune/en/consult/', t: 'AI life guidance · find your footing when a choice feels stuck', s: 'AI life guidance' },
+      { u: '/play/fortune/en/', t: 'Free horoscope for today · tarot and birth chart', s: 'Free horoscope & tarot' },
+      { u: '/store/en/', t: 'Browse the best guides and webtoons', s: 'Best guides & webtoons' },
+      { u: '/store/en/#adfree-sub', t: 'Ad-free subscription · $2.20/month', s: 'Ad-free subscription' }
+    ],
+    ja: [
+      { u: '/play/fortune/ja/consult/', t: 'AI人生相談 · 迷ったときの判断の基準を整理', s: 'AI人生相談' },
+      { u: '/play/fortune/ja/', t: '今日の無料占い · タロット・星座', s: '今日の無料占い' },
+      { u: '/store/ja/', t: '人気の教材・ウェブトゥーンを見る', s: '人気の教材・ウェブトゥーン' },
+      { u: '/store/ja/#adfree-sub', t: '広告なしの月額プラン · ¥360/月', s: '広告なし月額プラン ¥360/月' }
+    ],
+    zh: [
+      { u: '/play/fortune/zh/consult/', t: 'AI 人生諮詢 · 迷惘時整理判斷的依據', s: 'AI 人生諮詢' },
+      { u: '/play/fortune/zh/', t: '今日免費命理運勢 · 塔羅・星座', s: '今日免費命理運勢' },
+      { u: '/store/zh/', t: '熱門教材・漫畫線上看', s: '熱門教材・漫畫' },
+      { u: '/store/zh/#adfree-sub', t: '無廣告月費方案 · NT$80/月', s: '無廣告月費方案 NT$80/月' }
+    ],
+    de: [
+      { u: '/play/fortune/de/consult/', t: 'KI-Lebensberatung · klare Kriterien bei schwierigen Entscheidungen', s: 'KI-Lebensberatung' },
+      { u: '/play/fortune/de/', t: 'Kostenloses Horoskop für heute · Tarot & Sternzeichen', s: 'Horoskop für heute' },
+      { u: '/store/de/', t: 'Beliebte Ratgeber & Webtoons entdecken', s: 'Ratgeber & Webtoons' },
+      { u: '/store/de/#adfree-sub', t: 'Werbefreies Abo · 2,10 €/Monat', s: 'Werbefreies Abo 2,10 €/Monat' }
+    ],
+    fr: [
+      { u: '/play/fortune/fr/consult/', t: 'Conseils de vie par IA · des repères quand tout semble bloqué', s: 'Conseils de vie par IA' },
+      { u: '/play/fortune/fr/', t: 'Horoscope gratuit du jour · tarot et signes', s: 'Horoscope du jour' },
+      { u: '/store/fr/', t: 'Les guides et webtoons les plus lus', s: 'Guides et webtoons' },
+      { u: '/store/fr/#adfree-sub', t: 'Abonnement sans pub · 2,10 €/mois', s: 'Abonnement sans pub 2,10 €/mois' }
+    ],
+    es: [
+      { u: '/play/fortune/es/consult/', t: 'Orientación con IA · criterios claros cuando tienes que decidir', s: 'Orientación con IA' },
+      { u: '/play/fortune/es/', t: 'Horóscopo gratis de hoy · tarot y signos', s: 'Horóscopo de hoy' },
+      { u: '/store/es/', t: 'Guías y webtoons más leídos', s: 'Guías y webtoons' },
+      { u: '/store/es/#adfree-sub', t: 'Suscripción sin anuncios · 2,10 €/mes', s: 'Suscripción sin anuncios 2,10 €/mes' }
+    ]
+  };
   function gameBand(){
     var bar=document.getElementById('gv-ad-top');
-    if(!bar||bar.children.length)return;
+    if(!bar)return;
+    if(bar.getAttribute('data-kp-house-band')==='1')return;
+    if(bar.querySelector('ins.adsbygoogle,iframe'))return;   /* AdSense 유닛이 있으면 절대 건드리지 않는다 */
+    if(bar.children.length)return;
+    bar.setAttribute('data-kp-house-band','1');
+    var slides=GAME_HOUSES[LANG]||GAME_HOUSES.en, idx=0, timer=0, swapT=0;
     var link=document.createElement('a');
-    link.href='/play/fortune/'+LANG+'/consult/';
-    link.target='kp-game-consult';
-    link.rel='noopener noreferrer';
-    link.style.cssText='display:block;width:100%;height:100%;color:inherit;text-decoration:underline;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto!important';
-    var copy={ko:'AI 인생 상담 · 사주·운세에서 만나보세요',en:'AI Life Guide · Explore Fortune',ja:'AI人生相談 · 占いでチェック',zh:'AI 人生諮詢 · 前往命理運勢',de:'KI-Lebensberatung · Im Horoskop entdecken',fr:'Conseils de vie par IA · Voir l’horoscope',es:'Orientación con IA · Ver horóscopo'};
+    link.href=slides[0].u;
+    link.rel='noopener';
+    link.style.cssText='display:block;width:100%;height:100%;color:inherit;text-decoration:underline;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto!important;transition:opacity .2s ease';
+    var guard=document.createElement('style');
+    /* PR#103G — 결과 모달은 닫은 뒤에도 DOM 에 남는다(hidden). 보이는 모달만 배너를 가린다
+       → 결과를 닫고 종료 액션 바가 뜨면 상단 광고 띠가 다시 보인다(이전: .result--modal 이 늘 매칭 → 영영 숨김) */
+    guard.textContent='body:has(.result--modal:not([hidden])) #gv-ad-top[data-kp-band]{visibility:hidden!important}';
+    document.head.appendChild(guard);
+    bar.style.cssText='position:static!important;flex:0 0 32px!important;height:32px!important;min-height:0!important;line-height:28px!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:700!important;border:2px solid #234b95!important;border-radius:8px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#123775;pointer-events:auto!important';
+
+    function adUnitInBar(){ return !!(bar.querySelector('ins.adsbygoogle,iframe')); }
+    function paidOrTrial(){ return state()!=='free' || document.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content'); }
+    /* 유효 노출: 탭이 보이고 · 무료 상태 · 배너가 실제로 화면 안에 보이고 · 결과 모달에 가려지지 않았을 때만 1회로 센다 */
+    function eligible(){
+      try{
+        if(paidOrTrial())return false;
+        if(document.visibilityState && document.visibilityState!=='visible')return false;
+        if(bar.getAttribute('data-kp-band')!=='1')return false;
+        if(adUnitInBar())return false;
+        if(document.querySelector('.result--modal:not([hidden])'))return false;
+        if(bar.getClientRects().length===0)return false;
+        var cs=g.getComputedStyle(bar);
+        if(cs.display==='none'||cs.visibility==='hidden'||cs.visibility==='collapse')return false;
+        var r=bar.getBoundingClientRect();
+        if(r.width<20||r.height<8)return false;
+        if(r.bottom<=0||r.top>=(g.innerHeight||document.documentElement.clientHeight))return false;
+        return true;
+      }catch(e){return false;}
+    }
+    function stop(){ if(timer){clearTimeout(timer);timer=0;} }
+    function arm(ms){
+      stop();
+      if(!eligible())return;
+      timer=setTimeout(tick, ms==null?GAME_HOUSE_MS:ms);
+    }
+    function paint(){
+      var s=slides[idx], txt=T.ad+' · '+s.t;
+      link.setAttribute('href',s.u);
+      link.setAttribute('aria-label',txt);
+      link.setAttribute('data-kp-house',String(idx));
+      link.textContent=txt;
+      try{
+        if(link.scrollHeight>link.clientHeight+1||link.scrollWidth>link.clientWidth+1){
+          var shortTxt=T.ad+' · '+s.s;
+          if(link.textContent!==shortTxt){ link.textContent=shortTxt; link.setAttribute('aria-label',shortTxt); }
+        }
+      }catch(e){}
+    }
+    function next(fade){
+      idx=(idx+1)%slides.length;
+      if(fade===false||(g.matchMedia&&g.matchMedia('(prefers-reduced-motion: reduce)').matches)){ paint(); return; }
+      link.style.opacity='0';
+      if(swapT)clearTimeout(swapT);
+      swapT=setTimeout(function(){ swapT=0; if(!adUnitInBar())paint(); link.style.opacity='1'; }, 220);
+    }
+    function tick(){
+      timer=0;
+      if(!eligible()){ arm(5000); return; }
+      next(true);
+      arm(GAME_HOUSE_MS);
+    }
     function sync(){
-      var on=state()==='free' && !document.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content');
-      bar.style.setProperty('display',on?'block':'none','important');
-      if(!on){bar.textContent='';return;}
+      var paid=paidOrTrial();
+      bar.style.setProperty('display',paid?'none':'block','important');
+      if(paid){ bar.textContent=''; stop(); return; }
+      if(adUnitInBar()){ stop(); return; }
       bar.dataset.kpBand='1';
       if(link.parentNode!==bar)bar.replaceChildren(link);
-      link.textContent=T.ad+' · '+copy[LANG];
-      if(bar.clientWidth && link.scrollWidth>link.clientWidth)link.textContent=T.ad+' · '+copy[LANG].split(' · ')[0];
+      if(!swapT)paint();
+      if(!timer)arm(GAME_HOUSE_MS);
     }
-    var guard=document.createElement('style');guard.textContent='body:has(.result--modal) #gv-ad-top[data-kp-band]{visibility:hidden!important}';document.head.appendChild(guard);
-    bar.style.cssText='position:static!important;flex:0 0 32px!important;height:32px!important;min-height:0!important;line-height:28px!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:700!important;border:2px solid #234b95!important;border-radius:8px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#123775;pointer-events:auto!important';
+    bar.style.setProperty('display','block','important');
     sync();
-    /* PR#103F · 8684 — bar.clientWidth 가 0 인 시점에 1회만 sync 되던 것 → 첫 프레임·리사이즈마다 재실행
-       (좁으면 기존 축약 폴백 '광고 · KI-Lebensberatung' 이 1줄로 자동 표시) */
-    try { requestAnimationFrame(sync); if (window.ResizeObserver) { new ResizeObserver(function () { sync(); }).observe(bar); } } catch (eRO) {}
+    /* PR#103F · 8684 — bar.clientWidth 가 0 인 시점에 1회만 sync 되던 것 → 첫 프레임·리사이즈마다 재실행 */
+    try { requestAnimationFrame(sync); if (window.ResizeObserver) { new ResizeObserver(function () { if(!swapT) sync(); }).observe(bar); } } catch (eRO) {}
     document.addEventListener('kp:adfree',sync);
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     document.addEventListener('km:member',sync);
     g.addEventListener('storage',sync);g.addEventListener('pageshow',sync);
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'){ if(!timer)arm(GAME_HOUSE_MS); }
+      else stop();
+    });
+    /* 점검·테스트용 최소 훅 */
+    g.KP15GameHouse={ms:GAME_HOUSE_MS,slides:slides,index:function(){return idx;},next:function(){next(true);},eligible:eligible};
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gameBand);else gameBand();
   g.KPV15 = {

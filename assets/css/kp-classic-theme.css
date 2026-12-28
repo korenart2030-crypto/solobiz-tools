@@ -2885,3 +2885,36 @@ html:root:root body .ktl-box .ktl-exrule {
   text-align: center !important;
   word-break: keep-all;
 }
+
+/* ============================================================================
+   PR #103G — 2026-12-29 · 게임판 상단 슬림화 + 종료 바 중복 닫기 정리 + 광고 띠 복귀
+   · 종료 바(#kp-overbar: 다시 하기·결과 다시 보기·✕ 나가기)가 뜨면 상단 [✕ 닫기] 숨김(닫기 1개)
+   · 윷놀이 모바일: 중복 안내줄(.yut__status) 숨김 + 초읽기용 42px 여백 제거 + 판 확대
+   · 게임 종료(종료 바) 상태: 지난 안내·결과 문구(.yut__status/.yut__result) 숨김
+   · 결과 모달이 hidden 일 때 상단 광고 띠가 다시 보인다(§ kp-valid-ad.js gameBand 가드 수정)
+   ========================================================================== */
+
+/* ① 종료 바 노출 중 상단 닫기 버튼 중복 제거 — [✕ 나가기] 하나만 남긴다 */
+html:root:root body:has(#kp-overbar) #gameview .gv-top #gv-close { display: none !important; }
+
+/* ② 초읽기 배지(⏱ · 폭 63px)가 배너 줄 오른쪽 빈칸으로 올라가므로(shared/core.t5.js) 배너 우측 70px 예약 */
+html:root:root body.playing #gameview #gv-ad-top#gv-ad-top[data-kp-band] {
+  max-width: calc(100% - 70px) !important;
+  align-self: flex-start !important;
+}
+
+@media (max-width: 759px) {
+  /* ③ 윷놀이 — [🥢 윷 던지기] 버튼이 바로 보이므로 같은 말을 하는 작은 안내줄은 숨김 */
+  html:root:root body #gameview #gv-body > .yut__status { display: none !important; }
+  /* ④ 초읽기 배지가 배너 줄로 올라갔으므로 버튼 줄 위 42px 여백 제거 → 판이 위로 올라온다 */
+  html:root:root body #gameview.gv--yut #gv-body .yut__throwrow { margin-top: 2px !important; }
+  /* ⑤ 슬림으로 생긴 가로 여유를 판 크기에 반영 (94vw → 98vw · 최대 400px) */
+  html:root:root body #gameview.gv--yut #gv-body .yutboardwrap {
+    width: min(98vw, 400px, max(265px, calc(100dvh - 300px))) !important;
+  }
+}
+
+/* ⑥ 게임 종료(종료 바) 상태 — 이미 끝난 판이라 '내 차례'·'던져 보세요' 같은 지난 문구는 치운다 */
+html:root:root body:has(#kp-overbar) #gameview.gv--yut #gv-body > .yut__status,
+html:root:root body:has(#kp-overbar) #gameview.gv--yut #gv-body > .yut__result { display: none !important; }
+html:root:root body:has(#kp-overbar) #gameview.gv--yut #gv-body .yut__throwrow { margin-top: 0 !important; }
