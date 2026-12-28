@@ -7,16 +7,57 @@
   w.__kpV151MidAds = 1;
   var ads = new Map();
   var occupied = new Set();
+  // PR #99 P0-1 MID_ADS_CADENCE_CAP: never on the first content page (n <= 1),
+  // keep the even-page ceiling (at most 1 ad per 2 pages) and require at least
+  // 1,500 visible characters since the previous mid-ad.
+  var MIN_CHARS = 1500;
+  var FIRST_AD_AFTER_N = 1;
+  var lastAdIdx = -1;
+  var charsCache = [];
   // Keep one template per reader; mount only on a visible content page.
+  // slots[0] stays in the DOM (hidden, never registered) as the clone template and
+  // as the [data-mz-mid-slot] marker that monetize.js checks to skip its own toggle ads.
   var template = slots[0].cloneNode(true);
-  slots.forEach(function (slot) {
-    var page = pages[Number(slot.dataset.mzAfterIdx)];
-    if (!page || !eligible(page)) { slot.remove(); return; }
-    register(slot);
+  slots.forEach(function (slot, k) {
+    if (k > 0) slot.remove();
   });
-  function eligible(page) {
-    var n = Number(page.dataset.n) || pages.indexOf(page);
-    return page.id !== 'cover' && (n === 1 || (n > 0 && n % 2 === 0));
+  slots[0].hidden = true;
+  // Never leave an unfilled <ins class="adsbygoogle"> in the DOM: adsbygoogle.push({}) fills the first
+  // unfilled ins in document order, so the kept marker slot must be empty of its ins (the clone in
+  // `template` still carries one).
+  var keptIns = slots[0].querySelector('ins.adsbygoogle');
+  if (keptIns) keptIns.remove();
+  function pageChars(i) {
+    if (charsCache[i] !== undefined) return charsCache[i];
+    var count = 0;
+    var page = pages[i];
+    if (page) {
+      var walker = d.createTreeWalker(page, 4, {
+        acceptNode: function (node) {
+          var el = node.parentNode;
+          while (el && el !== page) {
+            var tag = el.nodeName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEMPLATE') return 2;
+            el = el.parentNode;
+          }
+          return 1;
+        }
+      });
+      var tn;
+      while ((tn = walker.nextNode())) count += String(tn.nodeValue || '').replace(/\s+/g, '').length;
+    }
+    charsCache[i] = count;
+    return count;
+  }
+  function eligible(page, idx) {
+    if (!page || page.id === 'cover') return false;
+    if (idx === undefined) idx = pages.indexOf(page);
+    var n = Number(page.dataset.n) || idx;
+    if (!(n > FIRST_AD_AFTER_N)) return false;
+    if (n % 2 !== 0) return false;
+    var acc = 0;
+    for (var k = lastAdIdx + 1; k <= idx; k++) acc += pageChars(k);
+    return acc >= MIN_CHARS;
   }
   function register(slot) {
     var ad = slot.querySelector('ins.adsbygoogle');
@@ -45,10 +86,11 @@
     var off = paid();
     var current = pages.findIndex(function (p) { return p.matches('.active,.cur,.on') && !p.classList.contains('mz-off'); });
     var page = pages[current];
-    if (!off && page && eligible(page) && !ads.has(current)) {
+    if (!off && page && !ads.has(current) && eligible(page, current)) {
       var next = template.cloneNode(true);
       next.dataset.mzAfterIdx = String(current);
       register(next);
+      if (current > lastAdIdx) lastAdIdx = current;
     }
     ads.forEach(function (item, i) {
       var slot = item.slot;
