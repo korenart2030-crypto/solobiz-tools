@@ -5516,6 +5516,7 @@
   }
   function go(){
     if(w.KPInline.hidden())return;
+    if(/^\/community(\/|$)/.test(p))return; /* 2026-12-28 EXT: 빈 게시판 동적 인라인 광고 차단 */
     var guides=/^\/store\/guides\/(?:(?:en|ja|zh|de|fr|es)\/)?(?:index\.html)?$/.test(p);
     if(guides || /^\/store\/(?:(?:ko|en|ja|zh|de|fr|es)\/)?free\/(?:index\.html)?$/.test(p)){
       var grid=d.querySelector(guides ? '.hubgrid' : '#all-grid,main.wrap > section.grid,main section.grid');
@@ -5537,7 +5538,6 @@
       }
       return;
     }
-    if(/^\/community\//.test(p)){before(d.getElementById('talent'),'community-feed');return;}
     if(/^\/play\/talk\//.test(p)){before(d.querySelector('#talk-recs'),'talk-break');return;}
     if(/^\/play\/benefit\//.test(p)){before(d.querySelector('#coverage'),'benefit-break');return;}
     if(/^\/play\/brain\//.test(p)){
