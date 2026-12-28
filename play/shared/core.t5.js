@@ -4112,9 +4112,13 @@
         if (sheet && topBar) {
           var sr = sheet.getBoundingClientRect(), tr = topBar.getBoundingClientRect(), br = root.getBoundingClientRect();
           /* 헤더·룸바 아래 = 실제 플레이판(gv-body) 안쪽 우측 구석에 배치 (버튼·룸바를 가리지 않는다) */
-          var anchorTop = (br.top > tr.bottom + 8) ? br.top : tr.bottom;
-          el.style.top = Math.round(Math.max(tr.bottom, anchorTop) + 4) + 'px';
-          el.style.right = Math.round(Math.max(0, window.innerWidth - sr.right) + 8) + 'px';
+          /* PR#103G — 상단 하우스 배너(#gv-ad-top)가 보이는 동안에는 배너와 같은 줄 오른쪽 빈칸(배너 우측 예약 70px)에 둔다.
+             → 윷놀이의 초읽기용 42px 여백을 없애도 배지가 버튼·글자를 덮지 않는다 */
+          var bandEl = document.getElementById('gv-ad-top');
+          var bandOn = !!(bandEl && bandEl.getAttribute('data-kp-band') === '1' && bandEl.getClientRects().length && bandEl.getBoundingClientRect().height >= 20);
+          var anchorTop = bandOn ? tr.bottom : ((br.top > tr.bottom + 8) ? br.top : tr.bottom);
+          el.style.top = Math.round(Math.max(tr.bottom, anchorTop) + (bandOn ? 2 : 4)) + 'px';
+          el.style.right = Math.round(Math.max(0, window.innerWidth - sr.right) + (bandOn ? 2 : 8)) + 'px';
           el.style.left = 'auto';
         }
         /* 2026-12-24 #67193 — 화투(맞고·고스톱): ⏱ 알약이 상대 먹은 패(피) 위에 겹치지 않도록
