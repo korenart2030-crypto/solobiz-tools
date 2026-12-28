@@ -64,7 +64,7 @@ h1{font-size:1.25rem;line-height:1.4;margin:.2em 0 .5em}
 <div data-mz-ad="top-slim"></div><div class="card" id="card"></div>
 <div id="done" class="card hide"></div>
 <p class="note">본 체험판은 KORENART PRESS의 2027 전산회계 1급·전산세무 2급 한권끝장 실전 키트 미리보기입니다. 문항은 공개 평가범위와 현행 세법·일반기업회계기준에 맞춰 새로 만든 자체 출제입니다.</p>
-<h1 style="font-size:1.05rem;margin-top:1.4em">체험판에 들어 있는 것</h1>
+<h2 style="font-size:1.05rem;margin-top:1.4em">체험판에 들어 있는 것</h2>
 <div class="zipbox"><b>① 무료 모의고사 15문항</b> — 위에서 고르면 즉시 정답과 해설이 열립니다. 정식판은 전산회계 1급 50문항·60분 + 전산세무 2급 50문항·90분 + 통합 100문항·150분(70점 합격 자동 판정) + 영역별 연습 + 오답노트입니다.<br>
 <b>② 미리보기 A5 PDF 14쪽</b> — 미리보기 2쪽 + 도해 2장 + 분개 2제 + 직전 암기표 + 정식판 안내 (무료 ZIP에 동봉)<br>
 <a href="https://korenart.kr/store/free/Free-CertAccounting-2027-Trial-KO-v1.0.zip" download>⬇ 무료 체험판 ZIP 내려받기 (무료 모의고사 15문항 HTML + 미리보기 A5 PDF 14쪽)</a></div>
@@ -119,7 +119,7 @@ function showDone(){
   document.querySelector("#card").classList.add("hide");
   const d = document.querySelector("#done");
   d.classList.remove("hide");
-  d.innerHTML = '<h1 style="font-size:1.1rem">15문항 중 '+ok+'문항 정답</h1>'+
+  d.innerHTML = '<h2 style="font-size:1.1rem">15문항 중 '+ok+'문항 정답</h2>'+
     '<p class="lead">정식판은 전산회계 1급 50문항(60분) + 전산세무 2급 50문항(90분) = 실전 모의고사 100문항(70점 합격 자동 판정·오답노트·문항별 상세 해설), 영역별 연습, 빈출 분개 60제 트레이너, 세무·회계 계산기 5종, 암기 MP3 15트랙, 본책 PDF 2판형, EPUB 2종, 리더 32장입니다.</p>'+
     '<button class="btn" onclick="i=0;ok=0;document.querySelector(\'#done\').classList.add(\'hide\');document.querySelector(\'#card\').classList.remove(\'hide\');document.querySelector(\'#card\').dataset.done=\'\';draw()">다시 풀기</button>';
   window.scrollTo(0,0);
