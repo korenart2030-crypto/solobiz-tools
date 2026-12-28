@@ -247,6 +247,8 @@
     }
     function exitBig() { big = null; KP.exitGame(); }
     function clearBig() { big = null; }
+    /* PR#103E · #100318 — 모든 유료 난이도 판돈이 부족할 때의 '다른 게임 하기' (7개국 단일 언어) */
+    var KP_OTHER_GAME = { ko: '🎮 다른 게임 하기', en: '🎮 Play another game', ja: '🎮 別のゲームをする', zh: '🎮 玩其他遊戲', de: '🎮 Anderes Spiel spielen', fr: '🎮 Jouer à un autre jeu', es: '🎮 Jugar a otro juego' };
     function shortStakePerks() {
       var copy = {
         "ko": "잔액이 부족하면 무료 열람권으로 충전하거나 오늘의 무료 보너스(출석·7일 연속·복귀)를 받아 이어갈 수 있어요. 구독하면 전 사이트 광고 0 · 책·웹툰·사주 무제한 · 스페셜 스킨과 칭호를 드려요.",
@@ -323,6 +325,7 @@
           try { KP.track && KP.track('short_stake_play_lower', { game_id: gameId || '', stage: __affA2.stage, g: __affA2.g }); } catch (eS0) {}
           closeAllIn(); KP.openGame(gameId, __affA2.stage);
         } }, KP.t('shortStakePlayLower', { label: __affA2.label, stake: KP.nyang.fmt(__affA2.stake) + (__affA2.perPoint ? ' · ' + KP.t('shortStakePerPoint', { p: KP.nyang.fmt(__affA2.perPointUnit) }) : '') })));
+        else row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeAllIn(); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(); } catch (eOG0) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
       }
       /* 4순위 — 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
       var goBooks = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book'), type: 'button', 'data-allin-books': '1', onclick: function () {
@@ -350,7 +353,9 @@
       try { if (KP.nyang.bal() === 0 && !(window.korenPetBubble && window.korenPetBubble.inline) && KP.voice && KP.voice.callout) KP.voice.callout('allin', 'me', { text: KP.t('calloutAllin') }); } catch (eV) {}
     }
     function closeResultBox(box) {
-      try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); return; } } catch (e) {}
+      /* PR#103E · PART E — 결과 카드가 숨김 방식으로 바뀌어(종료 액션 바) 닫을 때 종료 바·숨김 카드도 정리 */
+      try { if (KP && KP.hideOverBar) KP.hideOverBar(); } catch (e0) {}
+      try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); if (KP && KP.hideOverBar) KP.hideOverBar(); return; } } catch (e) {}
       try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e2) {}
     }
     /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·열람권·닫기 선택 ---------- */
@@ -421,7 +426,12 @@
         if (__dAff) {
           var lowBtn = KP.h('button', { class: 'btn btn--primary allinbox__btn', type: 'button', 'data-short-play-lower': '1', 'data-short-stage': String(__dAff.stage), onclick: function () { try { KP.track && KP.track('short_stake_play_lower', { game_id: gameId || '', stage: __dAff.stage, g: __dAff.g }); } catch (eSl) {} closeResultBox(box); KP.openGame(gameId, __dAff.stage); } }, KP.t('shortStakePlayLower', { label: __dAff.label, stake: KP.nyang.fmt(__dAff.stake) }));
           btns.appendChild(lowBtn);
+        } else {
+          /* PR#103E · #100318 — 모든 난이도 판돈이 부족하면 다른 게임 하기로 안내 */
+          btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(); } catch (eOG) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
         }
+      } else {
+        btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(); } catch (eOG2) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
       }
       /* 4순위 — 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
       var bBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book') + ' allinbox__btn', type: 'button', 'data-allin-books': '1' }, KP.t('allInBooks'));
@@ -785,6 +795,8 @@
         if (result === 'win') { delta = stake; KP.nyang.add(stake); }
         else if (result === 'loss') { delta = -Math.min(KP.nyang.bal(), stake); KP.nyang.sub(Math.abs(delta)); }
         var reward = Number(d.reward) || 0;
+        /* PR#103E · E-06 — 1:1 친선 대결 완료 +1장 → KP_CELEBRATE(duel) */
+        if (reward > 0) { try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: reward, source: 'duel' }); } catch (eCelD) {} }
         if (reward > 0 && window.KPTicketLedger) window.KPTicketLedger.refresh();
         var daily = d.daily || { used: 0, cap: 2 };
         var box = KP.h('div', { class: 'result duelresult', 'data-duel-result': result, role: 'status' });

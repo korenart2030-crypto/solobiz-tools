@@ -1319,6 +1319,15 @@ html body .pdone__body .pdp-hero .pdp-hero__cta.km-ticket-cta.is-armed > .pdp-he
 html body .pdone__body .pdp-hero .pdp-hero__cta.km-ticket-cta.is-armed > .pdp-hero__tx > small:empty {display:none!important}
 /* 2026-12-28 PR#103D — 2차 클릭 로딩 잠금(data-km-busy=1)은 연타 차단 + 진행 표시 */
 html body .pdone__body .pdp-hero .pdp-hero__cta.km-ticket-cta[data-km-busy="1"] {pointer-events:none!important; opacity:.9; cursor:progress}
+/* 2026-12-28 PR#103E · E-03 — 390px 구독 CTA '준비 중' 고아 줄바꿈: 마지막 한 단어만 남지 않게
+   (word-break:keep-all 은 이미 적용이라 무효 실측 → text-wrap:pretty, 360/390/414/768/1280 검증) */
+html body .pdone__body .pdp-hero .pdp-hero__cta > .pdp-hero__tx > b { text-wrap: pretty; }
+/* 2026-12-28 PR#103E · E-05 — 열람권 획득 허브(#km-ai-mission · #km-invite-hub · #g5-stamp)로 스크롤할 때
+   sticky 헤더에 가리지 않게 + 도착한 섹션을 부드럽게 한 번 강조 */
+#km-ai-mission, #km-invite-hub, #g5-stamp, #g5-stamp-shop { scroll-margin-top: 88px; }
+@keyframes kpEarnPulse { 0% { box-shadow: 0 0 0 0 rgba(247,144,9,.75); } 100% { box-shadow: 0 0 0 14px rgba(247,144,9,0); } }
+.kp-earn-hl { animation: kpEarnPulse .9s ease-out 2; border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) { .kp-earn-hl { animation: none; } }
 html body :is(.km-aimis,.km-aimis__title,.km-aimis__desc,.km-share-end,.km-share-end__t,.km-ginv,.km-ref-headline,.km-ref-abuse,.km-pd,.km-pd__h,.km-pd__line,.km-pd__state,.km-pd .km-note,.mz-aff,.mz-pickle,.kpi-house,.kpi-house .kpi-copy) {
   text-align:center!important; overflow-wrap:anywhere;
 }

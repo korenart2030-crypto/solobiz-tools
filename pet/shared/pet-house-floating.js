@@ -435,7 +435,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-b6b7a36c24fe6e09';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-5c68578096750aca';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -808,7 +808,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-cca2351f0cbbad73';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-379344a0e8fd3097';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }
