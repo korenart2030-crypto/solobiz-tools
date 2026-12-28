@@ -321,7 +321,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/i18n/de.js": "ka20-509d594b0d0e95ce",
   "/pet/shared/i18n/fr.js": "ka20-e1b513814c8932ea",
   "/pet/shared/i18n/es.js": "ka20-55ef429902cd7957",
-  "/assets/wave151/mid-ads.js": "ka20-6dff02fce421d5cf"
+  "/assets/wave151/mid-ads.js": "ka20-6a256a474370d1b8"
 };
 async function matchesCore(response, info, digest) {
   if (!publicResponse(response, info) || !self.crypto || !self.crypto.subtle) return false;
