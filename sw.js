@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v70-20261229locale';
+const CACHE = 'korenart-pwa-v72-20261229header';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -24,7 +24,7 @@ const CORE = [
   '/store/assets/css/member.css?v=ka20-8294f4238cb19b3d',
   '/store/assets/css/sub-modal.css?v=ka20-49830eecffd2e0a3',
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
-  '/store/assets/js/master-frame.mf5.js?v=ka20-93894a298439cf06',
+  '/store/assets/js/master-frame.mf5.js?v=ka20-429a506b1cfcc9af',
   '/store/assets/js/ticket-loop.js?v=ka20-0d419ae7f179ce1a',
   '/store/assets/js/sub-modal.ub1.js?v=ka20-be584d3246754ac6',
   '/__app-start-sync.html',
@@ -46,7 +46,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-c792ee1375f86514',
-  '/pet/shared/pet-house-floating.js?v=ka20-e5fcf111c6c072d9',
+  '/pet/shared/pet-house-floating.js?v=ka20-445fa71ef6f40d0c',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
@@ -143,7 +143,7 @@ const PAGE_REVISIONS = {
   "/play/fortune/fr/app.js": "ka20-31719a324c03b76a",
   "/play/fortune/es/app.js": "ka20-31719a324c03b76a",
   "/play/tarot/shared/app.js": "ka20-e80e75b3af2548b5",
-  "/play/shared/master-frame.mf5.js": "ka20-830e07f430c4f8ec",
+  "/play/shared/master-frame.mf5.js": "ka20-ed235c62a3f74b12",
   "/pet/shared/pet-event-bubble.js": "ka20-dde298af9cfb4feb",
   "/pet/shared/pet-sound.js": "ka20-f244c7dbdddbb840",
   "/assets/js/kp-nl-gift.js": "ka20-f4e765afe8dc398a",
@@ -162,7 +162,7 @@ const PAGE_REVISIONS = {
   "/store/assets/css/member.css": "ka20-8294f4238cb19b3d",
   "/store/assets/css/sub-modal.css": "ka20-49830eecffd2e0a3",
   "/store/assets/js/catnav.js": "ka20-25bac8a6c8e1a931",
-  "/store/assets/js/master-frame.mf5.js": "ka20-93894a298439cf06",
+  "/store/assets/js/master-frame.mf5.js": "ka20-429a506b1cfcc9af",
   "/store/assets/js/ticket-loop.js": "ka20-0d419ae7f179ce1a",
   "/play/shared/nyang-shop.js": "ka20-751bf060aed1868a",
   "/store/assets/js/sub-modal.ub1.js": "ka20-be584d3246754ac6",
@@ -184,7 +184,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-c792ee1375f86514",
-  "/pet/shared/pet-house-floating.js": "ka20-e5fcf111c6c072d9",
+  "/pet/shared/pet-house-floating.js": "ka20-445fa71ef6f40d0c",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-13c6e6025aa954b5",
   "/play/shared/game-report.js": "ka20-125bfa99938eafe8",
   "/play/shared/sub-modal.ub2.js": "ka20-a5f988b1ba6a8aef",
