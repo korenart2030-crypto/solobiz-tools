@@ -31,6 +31,11 @@
   })();
 
   K_SESSION += '_' + LANG;
+  /* 2026-12-29 PR #103AA (F-04) — 한국(ko)만 결제창(PG) 심사 중: 결제 URL(CFG.checkout.ko)이 비어 있으면
+     누르기 전에 상태를 정직하게 알린다. 해외 6개국은 이 분기를 타지 않는다. */
+  function koPgSoon() { return LANG === 'ko' && !(CFG.checkout && CFG.checkout.ko); }
+  function pgSoonLabel() { return D.goPayPending || '결제창(PG) 심사 준비 중'; }
+  function pgSoonNote() { return D.pgPendingNote || '한국 결제창(PG) 심사를 준비 중입니다. 문의: help@korenart.kr'; }
   // Recover only an explicitly matching legacy session. Do not revive it after logout.
   var legacy = jget('korenart_consult_session_v1');
   if (sameConsultLanguage(legacy) && legacy.session_id && legacy.access_token) {
@@ -240,6 +245,24 @@
     mod.addEventListener('click', function (ev) { if (ev.target === mod) closeModal(); });
     $('#cAutoOpen').addEventListener('click', onAutoOpenClick);
     $('#cGoPay').addEventListener('click', onGoPay);
+    /* 2026-12-29 PR #103AA (F-04) — 한국은 PG 심사 중임을 누르기 전에 버튼 라벨·안내문으로 먼저 알린다 */
+    if (koPgSoon()) {
+      try {
+        var sb0 = $('#cStartBtn');
+        if (sb0) sb0.textContent = D.ctaStart + ' · ' + pgSoonLabel();
+        if (sb0 && sb0.parentNode) {
+          var pg0 = doc.createElement('p');
+          pg0.className = 'c-taxnote c-pgsoon';
+          pg0.setAttribute('data-pgsoon', '1');
+          pg0.textContent = pgSoonNote();
+          sb0.parentNode.appendChild(pg0);
+        }
+        var gp0 = $('#cGoPay');
+        if (gp0) { gp0.textContent = pgSoonLabel(); gp0.disabled = true; gp0.setAttribute('aria-disabled', 'true'); }
+        var pp0 = $('#cPayPending');
+        if (pp0) { pp0.textContent = pgSoonNote(); pp0.hidden = false; }
+      } catch (ePg0) {}
+    }
     $('#cOrderBtn').addEventListener('click', onOrderSubmit);
     $('#cOrderId').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); onOrderSubmit(); } });
     $('#cSend').addEventListener('click', onSendClick);
@@ -1296,7 +1319,7 @@
     clearSaved();
     state.session = null; state.messages = [];
     var chat = $('#cChat'); if (chat) chat.hidden = true;
-    var sb = $('#cStartBtn'); if (sb) sb.textContent = D.ctaStart;
+    var sb = $('#cStartBtn'); if (sb) sb.textContent = D.ctaStart + (koPgSoon() ? ' · ' + pgSoonLabel() : '');
     var n = $('#cNotice'); if (n) n.hidden = true;
     openModal();
   }

@@ -460,10 +460,10 @@ window.MONETIZE = {
   ],
 
   /* ---------- 7. 피클(Pickle) 초대 강조 배너 — 상단 노출형 광고 바로 밑 ----------
-     2026-12-20 정책 변경: 피클 AI 초대장 페이지가 한국어로만 열려 외국인이 바로 이탈할 수 있으므로
-     피클 AI 배너·5장 보너스 UI 는 한국어(ko) 페이지에만 표시한다. (en/ja/zh = 0건)
-     en/ja/zh 에서는 피클 배너 자리에 '이메일 무료 등록 + 친구 초대(양쪽 1권씩 무료)' 배너만 나오고,
-     아래 globalAI.offer[lang] 이 채워지면 한국어 피클과 똑같은 5장 보너스 배너 엔진이 바로 돌아간다. */
+     2026-12-26 확정 규칙: 피클 AI 초대는 ko·en·ja (7개국 공통 20초·+5장·7일 체험 +
+     친구 가입 1명당 +3장 무제한·24시간). zh·de·fr·es 는 기존 제휴 미션(아래 globalAI.pool)을 유지한다.
+     ⚠️ 2026-12-20 의 "ko 전용(en/ja/zh = 0건)" 문구는 12-26 사용자 지시로 대체된 옛 정책이다 —
+     실제 동작은 monetize.js offerCfg(en/ja pickle:true · zh/de/fr/es pickle:false)가 이 규칙을 따른다. */
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {

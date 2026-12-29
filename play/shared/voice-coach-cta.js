@@ -20,12 +20,13 @@
       if (!gid) continue;
       var host = el.closest ? el.closest('.card__actions') || el.parentNode : el.parentNode;
       if (!host || host.querySelector('[data-vc-store-card]')) continue;
-      var a = document.createElement('a');
+      var a = document.createElement('button');
+      a.type = 'button';
       a.className = 'vc-mini-btn';
       a.setAttribute('data-vc-store-card', gid);
-      a.setAttribute('href', hrefFor(gid));
+      a.setAttribute('data-vc-href', hrefFor(gid));
       a.textContent = '🎓 음성 배움터';
-      a.addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); window.location.href = this.getAttribute('href'); });
+      a.addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); window.location.href = this.getAttribute('data-vc-href'); });
       host.appendChild(a);
     }
   }

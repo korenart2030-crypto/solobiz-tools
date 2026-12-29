@@ -37,7 +37,7 @@ window.WESTERN_CONTENT.en = {
   "labelDst": "Daylight saving time was in effect (+1 hour)",
   "optSummary": "More options: gender (Eastern bonus tab) · save reading by email",
   "labelGender": "Gender",
-  "genderHint": "Used only by the bonus Eastern Four Pillars tab.",
+  "genderHint": "Used only by the bonus Eastern birth chart tab.",
   "optMale": "Male",
   "optFemale": "Female",
   "labelConsent": "Save my reading and email me future horoscopes",
@@ -72,7 +72,7 @@ window.WESTERN_CONTENT.en = {
   "placeUnknown": "Birthplace not set",
   "tabs": {
    "west": "✨ Astrology · Birth Chart",
-   "east": "☯ Bonus: Eastern Four Pillars"
+   "east": "☯ Bonus: Eastern birth chart"
   },
   "tier1": "Tier 1 · Core Snapshot",
   "tier1Sub": "Your three birth signatures, how the elements balance, and the number your birth date carries.",
@@ -241,7 +241,7 @@ window.WESTERN_CONTENT.en = {
    }
   },
   "methodTitle": "How this reading is calculated",
-  "methodBody": "Sun, Moon and all ten planets are computed in your browser from your birth date, time, time zone and birthplace coordinates using standard astronomical series (Sun and Moon to about 0.1°, inner planets to a fraction of a degree, outer planets to about 1°). Houses are whole-sign houses from the exact Ascendant. Numerology uses your birth date. The bonus Eastern Four Pillars tab is calculated with a traditional lunisolar calendar. No data is sent anywhere unless you tick the email box.",
+  "methodBody": "Sun, Moon and all ten planets are computed in your browser from your birth date, time, time zone and birthplace coordinates using standard astronomical series (Sun and Moon to about 0.1°, inner planets to a fraction of a degree, outer planets to about 1°). Houses are whole-sign houses from the exact Ascendant. Numerology uses your birth date. The bonus Eastern birth chart tab is calculated with a traditional lunisolar calendar. No data is sent anywhere unless you tick the email box.",
   "disclaimer": "Astrology and numerology are offered for reflection and entertainment. Use this reading as a mirror, not as a substitute for medical, legal or financial advice.",
   "tarot": {
    "label": "Free Tarot reading",
@@ -719,8 +719,8 @@ window.WESTERN_CONTENT.en = {
   "sextile": "a small opening between {trole} and your {nrole}. Use it with one deliberate step."
  },
  "eastern": {
-  "title": "Bonus · Eastern Four Pillars",
-  "intro": "The Four Pillars (the classical birth chart of East Asia) reads your birth year, month, day and hour as four pairs: an element called the 'stem' and an animal called the 'branch'. It is a different lens on the same moment your Western chart describes — offered here as a bonus, in plain language.",
+  "title": "Bonus · Eastern birth chart",
+  "intro": "The Eastern birth chart (the classical chart of East Asia) reads your birth year, month, day and hour as four pairs: an element called the 'stem' and an animal called the 'branch'. It is a different lens on the same moment your Western chart describes — offered here as a bonus, in plain language.",
   "pillars": [
    "Year pillar",
    "Month pillar",
@@ -798,6 +798,6 @@ window.WESTERN_CONTENT.en = {
   "yearAheadTitle": "2027 — Year of the Goat (Ding-Wei · Fire Goat)",
   "yearAheadBody": "2027 is the year of the Goat, with Fire as its stem element. It favours gentleness, creativity, care and steady relationships over brute force — a good year to refine, nest and nurture what you have built.",
   "rangeNote": "The Eastern tab is available for birth years from 1920 to 2026.",
-  "note": "The Eastern Four Pillars are shown as a bonus for curiosity. Read it alongside your Western chart — they are two different languages for the same birth moment."
+  "note": "The Eastern birth chart is shown as a bonus for curiosity. Read it alongside your Western chart — they are two different languages for the same birth moment."
  }
 };
