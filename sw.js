@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v82-20261229pr103x';
+const CACHE = 'korenart-pwa-v83-20261229pr103y';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -21,7 +21,7 @@ const CORE = [
   '/store/assets/css/catnav.css?v=ka20-1755290ac71e608d',
   '/store/assets/css/main-ui.css?v=ka20-554b840f7e059ab6',
   '/store/assets/css/master-frame.css?v=ka20-eec96f0790ad6d54',
-  '/store/assets/css/member.css?v=ka20-8294f4238cb19b3d',
+  '/store/assets/css/member.css?v=ka20-46166307a87f53f0',
   '/store/assets/css/sub-modal.css?v=ka20-49830eecffd2e0a3',
   '/store/assets/js/catnav.js?v=ka20-25bac8a6c8e1a931',
   '/store/assets/js/master-frame.mf5.js?v=ka20-0a101317a46a317c',
@@ -35,7 +35,7 @@ const CORE = [
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-6a74f16a4781bd33',
   '/assets/js/monetize-config.js?v=ka20-1485023819218249',
-  '/assets/js/monetize.js?v=ka20-b2c560fc78046926',
+  '/assets/js/monetize.js?v=ka20-14f89bcd1dfc2eb4',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-6b31d9d14ee7fc4a',
   '/store/assets/js/member.fn1.js?v=ka20-4f39cc588eeb86c2',
@@ -159,7 +159,7 @@ const PAGE_REVISIONS = {
   "/store/assets/css/catnav.css": "ka20-1755290ac71e608d",
   "/store/assets/css/main-ui.css": "ka20-554b840f7e059ab6",
   "/store/assets/css/master-frame.css": "ka20-eec96f0790ad6d54",
-  "/store/assets/css/member.css": "ka20-8294f4238cb19b3d",
+  "/store/assets/css/member.css": "ka20-46166307a87f53f0",
   "/store/assets/css/sub-modal.css": "ka20-49830eecffd2e0a3",
   "/store/assets/js/catnav.js": "ka20-25bac8a6c8e1a931",
   "/store/assets/js/master-frame.mf5.js": "ka20-0a101317a46a317c",
@@ -173,7 +173,7 @@ const PAGE_REVISIONS = {
   "/store/assets/js/my-shortcuts.js": "ka20-8eb05744b0ef5a45",
   "/store/assets/js/email-gate.js": "ka20-6a74f16a4781bd33",
   "/assets/js/monetize-config.js": "ka20-1485023819218249",
-  "/assets/js/monetize.js": "ka20-b2c560fc78046926",
+  "/assets/js/monetize.js": "ka20-14f89bcd1dfc2eb4",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
   "/store/assets/js/member-data.js": "ka20-6b31d9d14ee7fc4a",
   "/store/assets/js/member.fn1.js": "ka20-4f39cc588eeb86c2",

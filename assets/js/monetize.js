@@ -734,6 +734,8 @@
     "body .mz-ad.mz-ad--top[data-mz-ad=top-slim]{--mzh:126px;min-height:var(--mzh);padding:5px 0}",
     "@media(max-width:520px){body .mz-ad.mz-ad--top[data-mz-ad=top-slim]{--mzh:134px}}",
     "body .mz-ad[data-mz-reader-slim='1']:is([data-mz-state=pending],[data-mz-state=house]){box-sizing:border-box;min-height:192px!important;min-block-size:192px!important}",
+    /* PR #103Y — AdSense 광고↔버튼 ≥24px: 리더 상단 광고와 위 ♡보관함에 담기 버튼 사이 20px → 26px */
+    "body .mz-ad.mz-ad--top[data-mz-reader-slim='1']{margin-top:18px}",
     "body .mz-ad[data-mz-ad=top-slim] .kp-inline{margin:0 auto;width:100%;max-width:100%;padding:0}",
     "body .mz-ad[data-mz-ad=top-slim] .kp-inline .kpi-house{min-height:calc(var(--mzh) - 12px);padding:5px;gap:5px 12px;flex-wrap:nowrap}",
     "body .mz-ad[data-mz-ad=top-slim] .kpi-copy{min-width:0;overflow-wrap:anywhere}",
@@ -745,6 +747,8 @@
     ".mz-ad__label{display:block;line-height:1;font-size:9px;font-weight:700;letter-spacing:.16em;color:#A6A192;margin:0 0 4px}",
     ".pdone__body .mz-ad--slim{max-width:100%;margin:12px 0 16px;padding:7px 10px}",
     ".wrap.mz-topstrip{padding-top:4px;padding-bottom:2px}",
+    /* PR #103Y — AdSense 광고↔버튼 ≥24px: 홈/목록 top-slim 광고와 아래 카테고리 탭(#maintabs) 사이 4px → 26px */
+    ".wrap.mz-topstrip:has(.mz-ad:not([data-mz-state='collapsed'])){padding-bottom:24px}",
     ".mz-topstrip .mz-ad--slim{max-width:100%;margin:0;padding:7px 10px}",
     /* 피클 초대 강조 배너 — 중간 톤의 깔끔한 강조 구분 박스 (KO·EN·JA 전용, ZH 미표시) */
     ".mz-pickle-slot,.mz-notice-slot{display:contents}",
