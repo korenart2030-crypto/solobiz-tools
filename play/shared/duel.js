@@ -50,6 +50,64 @@
   /* ============================================================
      KP.room — 고수 큰판(천만냥방) · 이번 판 치고 나가기 예약 · 하던 게임 복귀
      ============================================================ */
+  var visit;
+  function terms() {
+    return ({
+      ko:'나|AI 모의|상대|입장 후|판째|기본 판돈|배수|승패 손익|참여 보너스|이번 판 합계|상대 파산! 새 상대가 들어왔어요',
+      ja:'自分|AI 仮想|相手|入室後|局目|基本額|倍率|勝敗損益|参加ボーナス|今回の合計|相手の残高がゼロです。新しい相手が参加しました',
+      zh:'我|AI 模擬|對手|入場後|局|基本注額|倍數|勝負損益|參與獎勵|本局合計|對手破產！新對手已加入',
+      en:'Me|AI sim|Rival|Since entry|Round|Base stake|Multiplier|Game net|Play bonus|Round total|Opponent out of funds! New opponent joined',
+      de:'Ich|KI virtuell|Gegner|Seit Start|Runde|Einsatz|Faktor|Spielsaldo|Teilnahmebonus|Rundensaldo|Gegner pleite! Neuer Gegner dabei',
+      fr:'Moi|IA fictive|Adversaire|Depuis le début|Manche|Mise|Coefficient|Gain ou perte|Bonus de jeu|Total du tour|Adversaire à sec ! Un nouvel adversaire arrive',
+      es:'Yo|IA virtual|Rival|Desde el inicio|Ronda|Apuesta|Multiplicador|Resultado|Bono por jugar|Total de ronda|¡Rival en bancarrota! Entra otro rival'
+    }[KP.lang]||'').split('|');
+  }
+  function signed(n){return n?(n>0?'+':'−')+KP.nyang.fmt(Math.abs(n)):'±0';}
+  function moneyBar(host,id,peer){
+    var w=terms(), bal=KP.nyang.bal();
+    if(!visit||visit.id!==id||visit.peer!==!!peer){
+      var seed=20*KP.room.minStake(id,KP.cur&&KP.cur.stage||0);
+      visit={id:id,start:bal,seed:seed,ai:seed,round:1,peer:!!peer};
+    }
+    var s=visit, bar=KP.h('div',{class:'kp-money'});
+    var labels=[w[0]+' '+KP.nyang.fmt(bal),peer?w[2]+' '+(peer.balance==null?'—':KP.nyang.fmt(peer.balance)):w[1]+' '+KP.nyang.fmt(s.ai),
+      w[3]+' '+signed(bal-s.start),/^(ko|ja|zh)$/.test(KP.lang)?s.round+w[4]:w[4]+' '+s.round];
+    if(!peer)labels.push(w[5]+' '+KP.nyang.fmt(KP.room.minStake(id,KP.cur&&KP.cur.stage||0)));
+    labels.forEach(function(t){bar.appendChild(KP.h('span',{text:t}));});
+    host.appendChild(bar);
+    requestAnimationFrame(function(){if(!bar.isConnected)return;
+      Array.prototype.forEach.call(bar.children,function(el){
+        if(el.scrollWidth>el.clientWidth)el.style.fontSize=Math.max(10,Math.floor(parseFloat(getComputedStyle(el).fontSize)*el.clientWidth/el.scrollWidth))+'px';
+      });
+    });
+  }
+  function receipt(box,delta,stake,mult,score){
+    var s=visit,w=terms();
+    if(!s||s.done)return;
+    s.done=true;
+    if(!s.peer){
+      s.ai-=delta;
+      if(s.ai<=0){s.ai=s.seed;KP.toast('🎉 '+w[10]);}
+      KP.room.renderBar(s.id);
+    }
+    if(!box)return;
+    var bill=KP.h('div',{class:'kp-bill','data-nyang-delta':String(delta)});
+    box.insertBefore(bill,box.querySelector('.ctrls')||null);
+    function draw(bonus){
+      KP.clear(bill);
+      function line(i,v){bill.appendChild(KP.h('div',{},[KP.h('span',{text:w[i]}),KP.h('b',{text:v})]));}
+      var base=stake/mult;
+      line(5,score&&base%score===0?KP.nyang.fmt(base/score)+' × '+score:KP.nyang.fmt(base));
+      if(mult>1)line(6,'× '+mult+' = '+KP.nyang.fmt(stake));
+      line(7,signed(delta));
+      if(bonus>0)line(8,signed(bonus));
+      line(9,signed(delta+bonus));
+      bill.lastChild.className=delta+bonus>0?'nyang-pos':delta+bonus<0?'nyang-neg':'';
+    }
+    box._kpBill=draw;draw(0);
+  }
+
+
   KP.room = (function () {
     var big = null, leaveAfter = false, modal = null, allInEl = null;
     try { leaveAfter = ls(K_LEAVE) === '1'; } catch (e) {}
@@ -246,7 +304,7 @@
       KP.toast(KP.t('bigTitle'));
     }
     function exitBig() { big = null; KP.exitGame(); }
-    function clearBig() { big = null; }
+    function clearBig() { visit = null; big = null; }
     /* PR#103E · #100318 — 모든 유료 난이도 판돈이 부족할 때의 '다른 게임 하기' (7개국 단일 언어) */
     var KP_OTHER_GAME = { ko: '🎮 다른 게임 하기', en: '🎮 Play another game', ja: '🎮 別のゲームをする', zh: '🎮 玩其他遊戲', de: '🎮 Anderes Spiel spielen', fr: '🎮 Jouer à un autre jeu', es: '🎮 Jugar a otro juego' };
     function shortStakePerks() {
@@ -477,12 +535,9 @@
         KP.nyang.sub(loss); delta = -loss;
       } else delta = 0;
       big.rounds++;
-      var line = KP.h('div', { class: 'nyangline', 'data-nyang-delta': String(delta) }, [
-        KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(Math.abs(delta)) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(Math.abs(delta)) }) : KP.t('drawTitle')) }),
-        KP.h('span', { text: ' · ' + KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) })
-      ]);
-      if (info && info.nyang && info.nyang.mult > 1) line.appendChild(KP.h('span', { class: 'nyang-mult', text: ' ' + KP.t('nyangMult', { m: info.nyang.mult }) }));
-      if (box) { var ctr = box.querySelector('.ctrls'); if (ctr) { box.insertBefore(line, ctr); box.insertBefore(vipStripEl(), ctr); } else box.appendChild(line); }
+      var facts=info&&info.nyang||{},mult=facts.mult>1?facts.mult:1;
+      receipt(box,delta,stake,mult,facts.score/mult);
+      if(box&&box.querySelector('.ctrls'))box.insertBefore(vipStripEl(),box.querySelector('.ctrls'));
       KP.nyang.refresh();
       /* 잔고 소진(올인)·다음 판 부족: 별도 모달로 바로 튕기지 않고 결과 화면 안에서 패배+올인 연출을 먼저 보여준다 */
       if (outcome !== 'draw' && KP.nyang.bal() < minStake(ctx.id, stage0)) {
@@ -553,7 +608,7 @@
         var host = document.getElementById('gv-roombar');
         if (!host) return;
         KP.clear(host);
-        if (KP.duel && KP.duel.active && KP.duel.active()) { host.appendChild(KP.duel.barEl()); host.hidden = false; return; }
+        if (KP.duel && KP.duel.active && KP.duel.active()) { moneyBar(host,gameId,KP.duel.peer());host.appendChild(KP.duel.barEl()); host.hidden = false; return; }
         if (!gameId) { host.hidden = true; return; }
         /* window.KP_NYANG_MODE = 'all' (B안): 일반 게임도 자동으로 실전 배팅(판돈 차감·승리 지급) 적용 */
         if (nyangMode() === 'all' && !big && !appMode() && KP.games[gameId]) {
@@ -565,9 +620,10 @@
         }
         var canDuel = !appMode() && DUEL_GAMES.indexOf(gameId) >= 0, canBig = bigAllowed(gameId);
         host.hidden = false;
+        if(!appMode())moneyBar(host,gameId,null);
         if (!canDuel && !canBig) {
           /* 2026-12-24 — 상단바 정리: 모든 게임에 이미 우상단 빨간 [✕ 닫기]가 있으므로 중복 [이번 판 나가기] 버튼 제거 */
-          host.hidden = true;
+          host.hidden = !host.firstChild;
           return;
         }
         if (big && big.gameId === gameId) {
@@ -593,7 +649,7 @@
     KP.nyang.onChange(function () { renderBar(KP.cur && KP.cur.id); });
     return { bigActive: bigActive, bigFor: bigFor, bigAllowed: bigAllowed, bigList: bigList, openBigPicker: openBigPicker, renderHubVip: renderHubVip, vipStripEl: vipStripEl, bigState: function () { return big; }, startBig: startBig, exitBig: exitBig, clearBig: clearBig, openBigModal: openBigModal,
       settleBig: settleBig, openAllIn: openAllIn, fillBrokeBox: fillBrokeBox, openVipAllIn: openVipAllIn, vipAutoRefill: vipAutoRefill, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
-      setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake, groupStakeInfo: groupStakeInfo, highestAffordable: highestAffordable, firstStageOfGroup: firstStageOfGroup,
+      setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, beginRound:function(id){if(visit && visit.id===id && visit.done){visit.round++;visit.done=false;}renderBar(id);}, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake, groupStakeInfo: groupStakeInfo, highestAffordable: highestAffordable, firstStageOfGroup: firstStageOfGroup,
       saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE, DIFF_MULT: DIFF_MULT, diffMult: diffMult, stakeOfStage: stakeOfStage, stakeBase: stakeOf };
   })();
 
@@ -693,6 +749,8 @@
       var r = room.code, t = room.token;
       apiGet('/state?code=' + encodeURIComponent(r) + '&token=' + encodeURIComponent(t)).then(function (d) {
         if (!room || room.code !== r) return;
+        var balance=d.lang===KP.lang && Number.isSafeInteger(d.opponent_balance_man) && d.opponent_balance_man>=0?d.opponent_balance_man:null;
+        if(room.balance!==balance){room.balance=balance;if(KP.cur)KP.room.renderBar(KP.cur.id);}
         if (d.host_invite_reward && d.host_invite_reward > 0 && room.seat === 1) {
           var n = Number(d.host_invite_reward) || 0;
           if (n > 0) {
@@ -803,10 +861,7 @@
         box.appendChild(KP.h('h3', { text: result === 'win' ? KP.t('duelYouWin') : (result === 'draw' ? KP.t('duelDraw') : KP.t('duelYouLose')) }));
         if (result === 'loss') box.appendChild(KP.h('p', { text: KP.t('duelLoseNoLoss') }));
         box.appendChild(KP.h('p', { class: 'duelresult__daily', text: KP.t('duelDaily', { u: daily.used }) }));
-        box.appendChild(KP.h('div', { class: 'nyangline', 'data-nyang-delta': String(delta) }, [
-          KP.h('b', { class: delta > 0 ? 'nyang-pos' : (delta < 0 ? 'nyang-neg' : ''), text: delta > 0 ? KP.t('nyangWin', { n: KP.nyang.fmt(delta) }) : (delta < 0 ? KP.t('nyangLose', { n: KP.nyang.fmt(-delta) }) : KP.t('drawTitle')) }),
-          KP.h('span', { text: ' · ' + KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) })
-        ]));
+        receipt(box,delta,stake,1);
         box.appendChild(KP.room.vipStripEl());
         box.appendChild(KP.h('div', { class: 'ctrls' }, [
           KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-again': '1', onclick: function () { var g = gameId; leave(true); start(g); } }, KP.t('duelAgain')),
@@ -963,7 +1018,7 @@
       document.body.appendChild(bar);
     }
     return { start: start, leave: leave, active: active, isActive: isActive, ctx: ctx, waitingNow: waitingNow, waitingGame: waitingGame,
-      waitingResult: waitingResult, barEl: barEl, statusEl: statusEl, sendMove: sendMove, finish: finishDuel, boot: boot,
+      waitingResult: waitingResult, peer:function(){return room;}, barEl: barEl, statusEl: statusEl, sendMove: sendMove, finish: finishDuel, boot: boot,
       absorbLink: absorbLink, uid: uid, myRef: myRef, DUEL_GAMES: DUEL_GAMES, cancelWaiting: cancelWaiting };
   })();
 

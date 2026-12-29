@@ -1865,7 +1865,7 @@ body.detail-open main#hub { display: none !important; }
   #gameview .gv-exit { min-height: 42px; padding: 3px 10px; font-size:15.5px; }
   #gameview .gv-nowstage { min-height: 32px; padding: 2px 9px; font-size:14px; }
   #gameview .gv-top .gvlib { min-height: 34px; padding: 2px 8px; font-size:13.5px; }
-  #gameview #gv-roombar .roombar__bal { display: none; }
+  
   #gameview #gv-roombar .roombar { padding: 3px 5px; }
 }
 @media (min-width: 760px) {
@@ -2661,7 +2661,7 @@ html.kn-adfree #gameview #gv-playaff, html.mz-adfree #gameview #gv-playaff{displ
 /* 3) 룸바: 한 줄 슬림(기능 유지·높이만 축소) */
 #gameview #gv-roombar{flex:0 0 auto; margin:0; padding:0;}
 #gameview #gv-roombar .roombar{min-height:0; padding:2px 4px; gap:4px; border-radius:10px; flex-wrap:nowrap; overflow:hidden; align-items:center;}
-#gameview #gv-roombar .roombar__note, #gameview #gv-roombar .roombar__bal{display:none!important;}
+#gameview #gv-roombar .roombar__note, 
 #gameview #gv-roombar .roombar .btn, #gameview #gv-roombar .roombar__toggle, #gameview #gv-roombar .roombar__duel,
 #gameview #gv-roombar .roombar__big{min-height:26px; height:26px; padding:0 7px; font-size:13.5px; line-height:1;
   white-space:nowrap; display:inline-flex; align-items:center; justify-content:center;}
@@ -4366,3 +4366,16 @@ html body main#hub #hub-games-grid.hubgroups > [data-play-break] .kpi-link {min-
 /* Keep active cells inside the board during the pop and bomb animations. */
 #gameview #gv-body [data-wk-board]{box-sizing:border-box;padding:6px;grid-auto-rows:minmax(0,1fr)}
 #gameview #gv-body [data-wk-board]>[data-wk-cell]{min-width:0;min-height:0;height:100%;box-sizing:border-box;overflow:hidden}
+
+html body #gameview#gameview #gv-roombar:has(.kp-money){display:block!important;flex:none!important;height:auto!important;max-height:none!important;padding:0!important}
+html body #gameview#gameview #gv-roombar .kp-money~.roombar:not(.roombar--duel){display:none!important}
+#gameview .kp-money{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 4px}
+#gameview .kp-money span{background:#eaf2ff;color:#122f64;font:bold 14px/22px system-ui;border-radius:7px;text-align:center;padding:0 8px;white-space:nowrap;min-width:0}
+#gameview .kp-money span:nth-child(2){background:#ffedd4;color:#783100}
+#gameview .kp-bill{font-size:14px;background:#f5f9ff;border:1px solid #9fbdd6;border-radius:10px;padding:6px 10px}
+#gameview .kp-bill>div{display:flex;justify-content:space-between;gap:8px}
+#gameview .kp-bill>div:last-child{border-top:1px solid #9fbdd6;font-size:16px;font-weight:bold}
+@media(max-width:759px){
+ #gameview .kp-money{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ #gameview .kp-money span:nth-child(5){display:none} #gameview .kp-money span{font-size:13px;line-height:20px;padding:0 1px}
+}

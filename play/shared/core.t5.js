@@ -2768,7 +2768,7 @@
         try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, resultBox, outcome); } catch (e2) {}
         try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
         /* PR#103 — 스테이지 '플레이 완료' 참여 보상(승패 무관 · 냥 +300 · 하루 2회) */
-        try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) { if (!nb || !resultBox.isConnected) return; resultBox.insertBefore(KP.h('div', { class: 'ticketbox', 'data-nyang-play-grant': '1' }, [KP.h('b', { class: 'ticketbox__title', text: KP.t('stagePlayBonus', { n: KP.nyang.fmt(nb) }) }), KP.h('small', { class: 'ticketbox__note', text: KP.t('stagePlayBonusNote') })]), resultBox.querySelector('.ctrls')); }).catch(function () {}); } catch (eSP) {}
+        try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) { if (!nb || !resultBox.isConnected) return; if(resultBox._kpBill){resultBox._kpBill(nb);return;} resultBox.insertBefore(KP.h('div', { class: 'ticketbox', 'data-nyang-play-grant': '1' }, [KP.h('b', { class: 'ticketbox__title', text: KP.t('stagePlayBonus', { n: KP.nyang.fmt(nb) }) }), KP.h('small', { class: 'ticketbox__note', text: KP.t('stagePlayBonusNote') })]), resultBox.querySelector('.ctrls')); }).catch(function () {}); } catch (eSP) {}
         return resultBox;
       }
     };
@@ -2780,7 +2780,7 @@
       body.appendChild(KP.h('p', { class: 'statusbar', text: String(e && e.message || e) }));
     }
     stopPlayAff();
-    try { if (window.KP.room && KP.room.renderBar) KP.room.renderBar(c.id); } catch (e) {}
+    try { if (window.KP.room && KP.room.renderBar) KP.room.beginRound(c.id); } catch (e) {}
     KP.track('game_start', { game_id: c.id, stage: c.stage + 1 });
   };
 
@@ -2813,7 +2813,7 @@
     }
     /* PR#103 — 첫 클리어(승리) 티켓 지급 폐지 → 플레이 완료 참여 보상(냥 +300 · 하루 2회) */
     try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) {
-      if (!nb || KP.cur !== c || !box.isConnected) return;
+      if (!nb || KP.cur !== c || !box.isConnected) return; if(box._kpBill){box._kpBill(nb);return;}
       box.insertBefore(KP.h('div', { class: 'ticketbox', 'data-nyang-play-grant': '1' }, [
         KP.h('b', { class: 'ticketbox__title', text: KP.t('stagePlayBonus', { n: KP.nyang.fmt(nb) }) }),
         KP.h('small', { class: 'ticketbox__note', text: KP.t('stagePlayBonusNote') })
