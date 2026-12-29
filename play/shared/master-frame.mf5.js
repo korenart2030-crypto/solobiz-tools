@@ -1056,7 +1056,7 @@
       var done = function () { __pin6Loading = false; var q = __pin6Wait.slice(); __pin6Wait = []; for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} } };
       var sc = document.getElementById('kpin6-js');
       if (!sc) {
-        sc = document.createElement('script'); sc.id = 'kpin6-js'; sc.src = base + '/store/assets/js/pin6-wire.js' + v; sc.async = true;
+        sc = document.createElement('script'); sc.id = 'kpin6-js'; sc.src = base + '/store/assets/js/pin6-wire.js?v=ka20-aa6dfab0c3fbf4c8'; sc.async = true;
         sc.addEventListener('load', function () { setTimeout(done, 120); });
         sc.addEventListener('error', function () { setTimeout(done, 60); });
         document.head.appendChild(sc);
