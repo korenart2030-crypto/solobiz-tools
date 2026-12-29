@@ -798,3 +798,30 @@ body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#9a341
 .card__adflag{left:8px;bottom:8px;z-index:2}
 /* 배지가 길어 캡슐에 읽을 자리가 56px 미만일 때만 master-frame.js 가 .mpf-cat-tight 를 붙여 캡슐을 숨긴다 */
 .card__media.mpf-cat-tight .card__cat{display:none}
+/* 2026-12-29 PR #103AA 제안 — store/assets/css/site.fix2.css 끝에 추가 (7개국 공통)
+   P1-01·P1-03: 카탈로그·쇼케이스 카드 하단 넘침 0 (de/fr/es 인라인 l10n-fix-20261223를 이기려면 !important)
+   P1-01b: 키워드 칩 가운데정렬 양끝 잘림 → 줄바꿈 (kp-classic-theme.css !important보다 높은 특이도)
+   P1-02: 루트 수정(voice-coach-cta.js button화)과 함께 — 카드 안 버튼 스타일 + 혹시 남은 이탈 anchor 숨김 */
+#catalogGrid .card__foot,.catshow__grid .card__foot,#grid .card__foot,.grid .card__foot{
+  flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:6px!important;min-width:0!important}
+#catalogGrid .card__price,.catshow__grid .card__price,#grid .card__price,.grid .card__price{
+  white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important}
+#catalogGrid .card__actions,.catshow__grid .card__actions,#grid .card__actions,.grid .card__actions{
+  min-width:0!important;margin-top:0!important;gap:5px!important}
+#catalogGrid .card__btn,.catshow__grid .card__btn,#grid .card__btn,.grid .card__btn{
+  min-width:0!important;padding-left:3px!important;padding-right:3px!important}
+#catalogGrid .card__btn .cb__t,.catshow__grid .card__btn .cb__t,#grid .card__btn .cb__t,.grid .card__btn .cb__t,
+#catalogGrid .card__btn .cb__s,.catshow__grid .card__btn .cb__s,#grid .card__btn .cb__s,.grid .card__btn .cb__s{
+  white-space:normal!important;overflow-wrap:anywhere!important}
+@media (max-width:720px){
+  #catalogGrid .card__btn .cb__t,.catshow__grid .card__btn .cb__t{font-size:13.4px!important}
+  #catalogGrid .card__btn .cb__s,.catshow__grid .card__btn .cb__s{font-size:10.8px!important}
+}
+html body .catshow__grid .kwchip,html body #catalogGrid .kwchip{
+  white-space:normal!important;overflow-wrap:anywhere!important;justify-content:flex-start!important;
+  text-align:left!important;line-height:1.25!important;overflow:visible!important;text-overflow:clip!important}
+.catshow__grid > .vc-mini-btn{display:none!important}
+.card__actions .vc-mini-btn{
+  grid-column:1/-1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:40px!important;padding:6px 12px!important;border-radius:999px!important;border:1.5px solid #0F8A70!important;
+  background:#EAF8F2!important;color:#0B4E3F!important;font-size:14px!important;font-weight:900!important;font-family:inherit!important;cursor:pointer!important}

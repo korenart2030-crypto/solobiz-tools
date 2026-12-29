@@ -134,7 +134,7 @@ window.CONSULT_I18N = {
  "hubTitle": "Something on your mind? — AI Life Guide: astrology, tarot, career & life insights",
  "hubDesc": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF saved (0% ads)",
  "hubCta": "See the AI Life Guide →",
- "trustLine": "This is not a vague hunch or a generic horoscope. Eastern astrology (Four Pillars with daylight-saving correction, five elements, major cycles) × Western analysis (birth chart, sun sign, tarot) are cross-analyzed and systematically organized with a large body of interpretive data.",
+ "trustLine": "This is not a vague hunch or a generic horoscope. Eastern astrology (Eastern birth chart with daylight-saving correction, five elements, major cycles) × Western analysis (birth chart, sun sign, tarot) are cross-analyzed and systematically organized with a large body of interpretive data.",
  "preTitle": "Before we start — 0 questions used",
  "preSub": "We ask a few details first so the reading fits you. Nothing is deducted from your question count until you tap confirm.",
  "preTarget": "Who is this reading for?",

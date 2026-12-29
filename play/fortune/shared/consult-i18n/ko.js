@@ -67,6 +67,8 @@ window.CONSULT_I18N = {
  "taxNote": "표시 금액은 부가세 별도입니다. 결제 시 청구 국가에 따라 세금이 추가될 수 있습니다.",
  "checkoutPriceLine": "₩2,900 · 총 5회 · 질문 1회당 음성 최대 5분 · 72시간 유지",
  "goPay": "결제하고 상담 시작하기",
+ "goPayPending": "결제창(PG) 심사 준비 중",
+ "pgPendingNote": "한국 결제창(PG) 심사를 준비 중입니다. 문의: help@korenart.kr",
  "payPending": "결제 연결을 준비 중이에요. 곧 이 화면에서 결제가 열립니다.",
  "orderLabel": "이미 결제하셨나요? — 주문 번호",
  "orderPh": "결제 화면의 주문 번호를 넣어 주세요",
