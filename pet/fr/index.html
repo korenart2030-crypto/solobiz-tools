@@ -32,6 +32,21 @@
 <meta name="twitter:title" content="Mon fidèle compagnon · KORENART">
 <meta name="twitter:description" content="Mon fidèle compagnon · KORENART">
 <meta name="twitter:image" content="https://korenart.kr/assets/og/og-korenart-fr-v3.jpg">
+<style>
+/* Reserve the fixed companion column for both navigation bars. */
+body > .kptabs[data-kp-tabs],body > .ksm-bar[data-ksm]{
+ box-sizing:border-box!important;width:calc(100% - 76px - env(safe-area-inset-right,0px))!important;
+ margin-left:0!important;max-width:none!important
+}
+body > .ksm-bar .ksm-bar__in{flex-wrap:wrap!important;justify-content:center!important}
+@media(max-width:640px){
+ body > .kptabs[data-kp-tabs]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px!important}
+ body > .kptabs[data-kp-tabs] .kptab,body > .ksm-bar .ksm-bar__btn{
+  box-sizing:border-box!important;white-space:normal!important;min-width:0!important;max-width:100%!important;
+  min-height:44px!important;height:auto!important;line-height:1.2!important;font-size:13px!important;padding:3px!important
+ }
+}
+</style>
 </head>
 <body data-lang="fr">
 <header class="kpa-header">
