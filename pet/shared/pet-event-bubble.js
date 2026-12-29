@@ -37,7 +37,7 @@
       else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
     };
     var soundScript = document.createElement('script');
-    soundScript.src = '/pet/shared/pet-sound.js?v=ka20-a86b35b948db04e9';
+    soundScript.src = '/pet/shared/pet-sound.js?v=ka20-460ef978265e85b6';
     (document.head || document.documentElement).appendChild(soundScript);
   }
   var VERSION = '2026-12-25-w9';
@@ -862,23 +862,30 @@
       if (showing) hideShowingQuiet('intro_start');   /* 동시 2개 금지 */
       stopReturn(); document.body.appendChild(introEl);
       introActive = true;
+      // Claim the visit on first paint, before an overlay can interrupt the flight.
+      if (visit || opts.receipt && visitPending) visitSeen();
       var activeNode = introEl;
       function endStalled() { if (activeNode === introEl) finishIntro(); }
       endStalled.__kpKeepAlive = true;
-      introLimit = setTimeout(endStalled, Math.min(10500, 2650 + (Number(opts.flyAfterMs) || 3900)));
+      introLimit = setTimeout(endStalled, visit ? 12000 : Math.min(10500, 2650 + (Number(opts.flyAfterMs) || 3900)));
       positionGreetings();
       pushLog({ type: 'intro_show', mode: modeTxt, celebrate: !!opts.celebrate, night: night, text: msgText, lang: LANG, avatar: p.url, anim: animSrc || '', stage: p.stage || 'baby', breed: p.img || '' });
       /* 가벼운 인사 소리 1회 (소리 ON & 07:30~21:59 · 밤 자동 무음) */
       var current = introEl;
       function greet() {
         if (introEl !== current) return;
-        if (visit) {
-          if (visitBlocked()) { finishIntro(); return; }
-          visitSeen();
-        }
+        if (visit && visitBlocked()) { finishIntro(); return; }
         pushLog({ type:'intro_centre', mode:modeTxt });
         try { if (!night && !quietTime() && (exchange || !panelOpen())) playVoice(opts.receipt || (opts.celebrate ? 'game_win' : 'welcome')); } catch (_) {}
-        introFlyTimer = setTimeout(flyOutIntro, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : (visit ? 1250 : 3900)));
+        function leaveAfterGreeting() {
+          if (!current.isConnected || current !== introEl || current.matches('.is-flying,.is-fading')) return;
+          if (visit && current.hasAttribute('data-welcome-playing')) {
+            current.addEventListener('kp-welcome-ended', leaveAfterGreeting, {once:true});
+            return;
+          }
+          flyOutIntro();
+        }
+        introFlyTimer = setTimeout(leaveAfterGreeting, Number(opts.flyAfterMs) > 0 ? Number(opts.flyAfterMs) : (opts.celebrate ? 3400 : (visit ? 1250 : 3900)));
       }
       var home = !opts.celebrate && !isReducedMotion() && introTarget();
       if (!night && home && home.rect.top < global.innerHeight && home.rect.bottom > 0) {
@@ -902,7 +909,7 @@
     clearTimeout(visitTimer);
     visitTimer = 0;
     if (visitWatch) visitWatch.disconnect();
-    try { sessionStorage.setItem(INTRO_KEY,'1'); } catch (_) {}
+    try { sessionStorage.setItem(INTRO_KEY,'1'); sessionStorage.setItem(INTRO_KEY + '_at', String(Date.now())); } catch (_) {}
   }
 
   // A welcome should never compete with a task already in progress.
@@ -934,7 +941,7 @@
     playIntroFly({visit:true,force:true,eventText:life && life.greeting ? life.greeting() : ''});
   }
   function requestVisit() {
-    if (isReaderPage()) return;
+    if (isReaderPage() || visitPending || introActive) return;
     visitPending = true;
     if (global.MutationObserver) {
       if (!visitWatch) visitWatch = new MutationObserver(retryVisit);
@@ -960,6 +967,9 @@
     var done = false, internal = false;
     try {
       done = sessionStorage.getItem(INTRO_KEY) === '1';
+      // A redirect through the site root can lose the original referrer.
+      var elapsed = Date.now() - Number(sessionStorage.getItem(INTRO_KEY + '_at'));
+      if (done && elapsed >= 0 && elapsed < 12000) return;
       var link = JSON.parse(sessionStorage.getItem(visitLinkKey) || 'null');
       sessionStorage.removeItem(visitLinkKey);
       var nav = performance.getEntriesByType('navigation')[0];
@@ -968,7 +978,7 @@
       var ref = document.referrer && new URL(document.referrer);
       if (ref && ref.origin === location.origin && ref.pathname !== '/' && ref.pathname !== '/index.html') internal = true;
     } catch (_) {}
-    if (startedTask || (done && internal)) return;
+    if (startedTask || (done && internal) || visitPending || introActive) return;
     requestVisit();
   }
   global.addEventListener('kplife:tick', retryVisit);
