@@ -19,7 +19,7 @@
     member: "korenart_member_v1",
     ref: "korenart_ref_v1",
     coupon: "korenart_member_prefill_coupon_v1",
-    picks: "korenart_interests_picks_v1",
+    picks: ("korenart_interests_picks_v1" + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())),
     share: "korenart_share_reward_v1"
   };
   var REF_TTL_MS = 2 * 60 * 60 * 1000;
@@ -56,8 +56,17 @@
 
   function readMember() {
     var raw = lsGet(K.member);
-    if (!raw) return null;
-    try { var o = JSON.parse(raw); return (o && typeof o === "object") ? o : null; } catch (e) { return null; }
+    // Shared login identifies the account, not the locale of its book or credit entitlements.
+    if (raw) {
+      try {
+        var profile = JSON.parse(raw);
+        if (profile && typeof profile === 'object') {
+          ['owned_slugs','unlocked_slugs','unlocked_details','free_credits','paid_credits','passes'].forEach(function (k) { delete profile[k]; });
+          return profile;
+        }
+      } catch (_) { return null; }
+    }
+    return null;
   }
   function readToken() { return lsGet(K.token) || ""; }
 
@@ -189,7 +198,7 @@
   function currentLang() {
     var i = pathInfo();
     if (i.pLang) return i.pLang;
-    if (i.type === "member" && state.memberLang) return state.memberLang;
+    if (i.type === "member") return i.lang;
     return htmlLang();
   }
 
@@ -753,7 +762,7 @@
       if (!hasApi()) { reject({ code: "NO_API" }); return; }
       var epoch = accountEpoch, issuedFor = payload && payload.token;
       function stale() { return issuedFor && action !== 'logout' && (epoch !== accountEpoch || issuedFor !== state.token || issuedFor !== readToken()); }
-      var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+      var body = JSON.stringify(Object.assign({ action: action, lang: currentLang() }, payload || {}));
       var receiptDate=0;
       var ctrl = null, timer = null;
       try { if (window.AbortController) ctrl = new AbortController(); } catch (e) {}
@@ -870,7 +879,7 @@
 
   var VAULT_K = 'kn_vault_items_v1_';
   var VAULT_HID = 'kn_vault_hidden_v1_';
-  var VAULT_PEND = 'kn_vault_notify_v1';
+  var VAULT_PEND = ('kn_vault_notify_v1' + '_' + currentLang());
   var VAULT_NOTICE = {"ko":"30일 동안 무료로 다시 보기","en":"Read again free for 30 days","ja":"30日間無料で再読できます","zh":"30 天內可免費重讀","de":"30 Tage kostenlos erneut lesen","fr":"Relisez gratuitement pendant 30 jours","es":"Vuelve a leer gratis durante 30 días"};
   var SAVED_NOTICE = {"ko":"내 보관함에 저장했어요.","en":"Saved to My Vault.","ja":"マイ保管庫に保存しました。","zh":"已存入我的保管庫。","de":"In Ihrem Tresor gespeichert.","fr":"Enregistré dans votre coffre.","es":"Guardado en tu baúl."};
   function vaultKindOf(slug, title) {
@@ -1005,7 +1014,7 @@
     if (!member || typeof member !== 'object') return;
     var details = {};
     var ud = member.unlocked_details || [];
-    for (var i = 0; i < ud.length; i++) if (ud[i] && ud[i].slug) details[ud[i].slug] = ud[i];
+    for (var i = 0; i < ud.length; i++) if (ud[i] && (!ud[i].lang || ud[i].lang === currentLang()) && ud[i].slug) details[ud[i].slug] = ud[i];
     var fresh = 0;
     var own = member.owned_slugs || [];
     for (var j = 0; j < own.length; j++) { var r1 = vaultAutoSave(own[j], 'owned', details[own[j]] || null); if (r1 && r1.added) fresh++; }
@@ -1424,7 +1433,7 @@
       '</section>';
   }
 
-  var OFFER_DONE_KEY = "korenart_offer_done_v1";
+  var OFFER_DONE_KEY = ("korenart_offer_done_v1" + '_' + currentLang());
   var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
   var OFFER_MORE_TXT = {
     ko: "↻ 다른 미션 보기", en: "↻ Show another offer", ja: "↻ 別のミッションを見る", zh: "↻ 查看另一個任務",
@@ -2101,7 +2110,7 @@
     return "";
   }
 
-  var AI_MOVE_PENDING_KEY = "korenart_ai_mission_pending_v2";
+  var AI_MOVE_PENDING_KEY = ("korenart_ai_mission_pending_v2" + '_' + currentLang());
   var AI_MOVE_LEGACY_KEY = "korenart_ai_move_pending_v1";
   var AI_MOVE_WAIT_MS = 21500;   /* 내부 대기 기준 — 화면에 숫자 노출 금지(G31) */
   var AI_MOVE_RETRY_CAP = 5;
@@ -3457,7 +3466,7 @@
     patchGateDom();
     mountReaderShare(pi);
     if (!hasApi()) { decorateInlineGates(); return; }
-    var params = { slug: pi.slug };
+    var params = { slug: pi.slug, lang: htmlLang() };
     if (state.token) params.token = state.token;
     var requestEpoch = accountEpoch;
     apiJsonp("access", params).then(function (data) {

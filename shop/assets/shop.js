@@ -26,7 +26,7 @@
     var labels = cfg.interestLabels || {};
     var defaultOrder = Array.isArray(cfg.defaultOrder) ? cfg.defaultOrder : [];
     var SHOP_CATS = ['fresh', 'daily', 'kitchen', 'tech', 'beauty', 'books', 'pets'];
-    var SHOP_KEY = 'korenart_shop_interest_v1';
+    var SHOP_KEY = ('korenart_shop_interest_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()));
 
     /* ---- interest key -> shop categories ---- */
     var MAP = {
@@ -99,7 +99,7 @@
       }
 
       /* b) detailed interest picks kept per email on this device */
-      var picks = jparse(lsGet('korenart_interests_picks_v1'));
+      var picks = jparse(lsGet(('korenart_interests_picks_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()))));
       if (picks && typeof picks === 'object' && !Array.isArray(picks)) {
         for (var em in picks) {
           if (!has(picks, em)) continue;
@@ -113,12 +113,12 @@
       }
 
       /* c) saved games (kn_fav_games_v1) and last played game */
-      var fav = jparse(lsGet('kn_fav_games_v1'));
+      var fav = jparse(lsGet(('kn_fav_games_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()))));
       if (Array.isArray(fav) && fav.length) {
         addScore(scores, 'hobby', Math.min(4, fav.length));
         details.hobby = 1;
       }
-      var lg = jparse(lsGet('knplay_last_game_v1'));
+      var lg = jparse(lsGet(('knplay_last_game_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()))));
       if (lg && typeof lg === 'object') {
         addScore(scores, 'hobby', 1);
         details.hobby = 1;

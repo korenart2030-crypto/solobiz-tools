@@ -8,7 +8,7 @@
     kitten: { hello: 'cat_meow_hello', hungry: 'cat_meow_hungry', thanks: 'cat_purr_happy' }
   };
   function state() {
-    try { return JSON.parse(localStorage.getItem('korenart_pet_state_v1')) || {}; }
+    try { return JSON.parse(localStorage.getItem(('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())))) || {}; }
     catch (_) { return {}; }
   }
   function blocked() {

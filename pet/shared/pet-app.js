@@ -397,7 +397,7 @@
 
   /* ------------- notify ------------- */
   /* Device preference is separate from the browser's site-wide permission. */
-  var reminderKey = 'korenpet_dinner_opt_v1', sentKey = 'korenpet_dinner_day_v1';
+  var reminderKey = ('korenpet_dinner_opt_v1' + (LANG === 'ko' ? '' : '_' + LANG)), sentKey = ('korenpet_dinner_day_v1' + (LANG === 'ko' ? '' : '_' + LANG));
   var asking = false, delivery = false, reminderError = '', nextAttempt = 0;
   var reminders = {
     ko:['저녁 알림 안 보내기','저녁 알림을 켰어요.','저녁 알림을 껐어요.','반려친구 방이 열려 있을 때만 현지 시각 저녁 7시부터 9시 전까지, 아직 밥을 주지 않았다면 하루 한 번 알려 드려요.','이 기기에서만 적용돼요. 방을 닫으면 알림이 오지 않아요.','저녁 먹을 시간이에요. 밥을 주세요!','알림 설정을 저장하지 못했어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.','알림을 표시하지 못했어요. 기기의 알림 설정을 확인해 주세요.'],
@@ -481,7 +481,7 @@
       } catch (_) { reg = null; }
     }
     if (!dinnerDue(day)) return;
-    var options = { body:msg[5], tag:'korenpet-dinner-' + day, renotify:false, silent:true, lang:LANG };
+    var options = { body:msg[5], tag:'korenpet-dinner-' + LANG + '-' + day, renotify:false, silent:true, lang:LANG };
     var title = t('notify.h2');
     localStorage.setItem(sentKey, day);
     try {
@@ -539,7 +539,7 @@
   function currentToken() {
     try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (_) { return ''; }
   }
-  function newsKey() { return 'kp_pet_news_v1:' + newsMember.member_id; }
+  function newsKey() { return 'kp_pet_news_v1:' + LANG + ':' + newsMember.member_id; }
   function renderNews() {
     var signed = !!newsSession;
     if (!signed && guestSaved) {

@@ -37,7 +37,7 @@
       else global.kpPendingVoice = { cue: cue, cb: cb, at: Date.now() };
     };
     var soundScript = document.createElement('script');
-    soundScript.src = '/pet/shared/pet-sound.js?v=ka20-460ef978265e85b6';
+    soundScript.src = '/pet/shared/pet-sound.js?v=ka20-f244c7dbdddbb840';
     (document.head || document.documentElement).appendChild(soundScript);
   }
   var VERSION = '2026-12-25-w9';
@@ -175,7 +175,7 @@
   function petInfo(emotion) {
     var emo = (emotion === 'excited' || emotion === 'hungry') ? emotion : 'happy';
     var s = null;
-    try { s = JSON.parse(global.localStorage.getItem('korenart_pet_state_v1') || 'null'); } catch (e) {}
+    try { s = JSON.parse(global.localStorage.getItem(('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()))) || 'null'); } catch (e) {}
     if (s && s.kind && s.adoptedAt) {
       var kind = s.kind === 'kitten' ? 'kitten' : 'puppy';
       var img = BREED_IMG[s.breed] || kind;
@@ -995,7 +995,7 @@
   var lastGameResult = { ts: 0, win: null };
   function loadPetState() {
     try {
-      var raw = global.localStorage.getItem('korenart_pet_state_v1');
+      var raw = global.localStorage.getItem(('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())));
       if (!raw) return null;
       var s = JSON.parse(raw);
       return (s && typeof s === 'object') ? s : null;
@@ -1079,7 +1079,7 @@
       s.mind = nM; s.body = nB;
       out.mindGain = nM - bM; out.bodyGain = nB - bB; out.applied = true;
       out.after = { mind: nM, body: nB };
-      try { global.localStorage.setItem('korenart_pet_state_v1', JSON.stringify(s)); } catch (e1) {}
+      try { global.localStorage.setItem(('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())), JSON.stringify(s)); } catch (e1) {}
       pushLog({ type: 'game_state', event: ev, before: out.before, after: out.after, mindGain: out.mindGain, bodyGain: out.bodyGain, vipProtected: out.vipProtected });
     }
     var face = win ? 'happy' : 'hungry';
@@ -1128,10 +1128,10 @@
   /* 등록 완료 직후 새로고침되면 signup_done 을 한 번 보여 준다 */
   function initPending() {
     try {
-      var k = sessionStorage.getItem('korenart_pet_bubble_pending_v1');
+      var k = sessionStorage.getItem(('korenart_pet_bubble_pending_v1' + '_' + LANG));
       if (!k) return;
       if (k === 'logout') sessionStorage.setItem(INTRO_KEY,'1');
-      sessionStorage.removeItem('korenart_pet_bubble_pending_v1');
+      sessionStorage.removeItem(('korenart_pet_bubble_pending_v1' + '_' + LANG));
       setTimeout(function () { say(k); }, 450);
     } catch (e) {}
   }

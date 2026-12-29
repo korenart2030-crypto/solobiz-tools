@@ -23,6 +23,8 @@
     hl = hl.slice(0, 2);
     return LANGS.indexOf(hl) >= 0 ? hl : 'ko';
   })();
+  K_CONSULT += '_' + LANG;
+  K_REPLAY += '_' + LANG;
   function vaultPath(l) { return '/store/vault/' + (l === 'ko' ? '' : l + '/'); }
   function consultPath(l) { return '/play/fortune/' + l + '/consult/'; }
   function fortunePath(l) { return '/play/fortune/' + l + '/'; }

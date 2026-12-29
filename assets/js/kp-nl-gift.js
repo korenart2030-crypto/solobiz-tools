@@ -13,6 +13,7 @@
     h = h.indexOf('zh') === 0 ? 'zh' : h.slice(0, 2);
     return LANGS.indexOf(h) >= 0 ? h : 'ko';
   })();
+  PEND_KEY += '_' + LANG;
   var TX = {
     ko: { grantedTitle: '🎉 무료 열람권 1장이 지급됐어요!', grantedSub: '즐거운 시간 되세요', grantedDetail: '지금 바로 보고 싶은 책에 써 보세요.', close: '닫기',
           alreadyTitle: '이번 주 무료 열람권은 이미 받으셨어요.', alreadySub: '다음 주에 또 드릴게요!',

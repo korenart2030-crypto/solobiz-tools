@@ -19,7 +19,7 @@
   function jset(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
 
-  var K_NYANG = 'knplay_nyang_v2', K_OLD = 'knplay_nyang_v1';
+  var K_NYANG = ('knplay_nyang_v2' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), K_OLD = ('knplay_nyang_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
   var STARTER = 1000;     /* 첫 방문 지급 = 1,000만 냥 (골든 이코노미 2026-12-23 유지) */
   var PASS_UNITS = 1000;  /* 열람권 1장 → 1,000만 냥 (유지) */
   var DAILY_CHECKIN = 300;      /* 하루 1회 출석 게임머니 +300 (무료 · 비결제) */
@@ -105,10 +105,10 @@
       var tk = nyToken();
       if (!tk) return Promise.resolve(null);
       var opt = { method: method || 'GET', cache: 'no-store', headers: { 'Authorization': 'Bearer ' + tk } };
-      if ((method || 'GET') === 'POST') { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(Object.assign({ token: tk }, payload || {})); }
-      return fetch(KP_NY_API + path, opt)
+      if ((method || 'GET') === 'POST') { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(Object.assign({ token: tk }, payload || {}, {lang:KP.lang})); }
+      return fetch(KP_NY_API + path + (path.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(KP.lang), opt)
         .then(function (r) { return r.json().catch(function () { return null; }); })
-        .then(function (j) { return tk === nyToken() ? j : null; })
+        .then(function (j) { return tk === nyToken() && j && (!j.lang || j.lang === KP.lang) ? j : null; })
         .catch(function () { return null; });
     }
     /* 서버 잔고(balance_man)를 로컬 bal 에 반영 — nyApplying 로 sync 재전송을 막는다(무한 왕복 방지) */
@@ -315,7 +315,7 @@
     function onChange(fn) { listeners.push(fn); }
 
     /* ---------- 2026-12-22 — 열람권 0장 펀널('다음 할 일' 한 단계) + 하던 게임 복귀 카드 + 자동 충전 ---------- */
-    var K_RET = 'kp_nyang_return_game', K_NEED = 'kp_nyang_need_charge';
+    var K_RET = ('kp_nyang_return_game' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), K_NEED = ('kp_nyang_need_charge' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
     function ssGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
     function ssSet(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
     function markNeedCharge() { ssSet(K_NEED, '1'); }

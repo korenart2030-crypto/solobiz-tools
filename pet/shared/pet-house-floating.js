@@ -153,7 +153,7 @@
     es:['¡Hola, qué gusto conocerte!','¡Ya estás aquí!','¡Qué alegría verte hoy!','¡Te extrañé!','Lanzar la pelota','Recuerdos','Juguemos para crear recuerdos.','Me diste una caricia','Te traje la pelota','Ganamos una partida','Jugamos otra partida','Terminamos un libro','Comimos juntos','Me comí un premio','Conseguimos un pase de lectura','Que descanses','¡Vamos a jugar!','Voy por la pelota']
   }[LANG];
   var life = (function () {
-    var recordKey='korenart_pet_life_v1', remembered='history', last='visit', state='', dragging=false;
+    var recordKey=('korenart_pet_life_v1' + (LANG === 'ko' ? '' : '_' + LANG)), remembered='history', last='visit', state='', dragging=false;
     var busyUntil=0,ballUntil=0,patUntil=0,greeting=0,snacking=false,day=86400000;
     var roomLog,backAt=0,pad,fetchBtn,notice,book,album,fxTimer;
     function read(k){try{return JSON.parse(localStorage.getItem(recordKey)||'{}')[k];}catch(e){return null;}}
@@ -435,7 +435,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-5c68578096750aca';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-75ba51f7542fc676';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -808,7 +808,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-729c8939a087ef14';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-5e9012db91127180';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }

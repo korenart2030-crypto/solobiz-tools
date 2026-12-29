@@ -9,7 +9,7 @@
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function jget(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
   function jset(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
-  var K_OWNED = 'knplay_nyang_shop_v1';
+  var K_OWNED = ('knplay_nyang_shop_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
   /* 서버 r20 cosmetic_items 카탈로그와 같은 id·가격(만 냥 단위). 유료 SKU 는 여기 넣지 않는다. */
   var ITEMS = [
     { id: 'legend_room', kind: 'room_skin', price: 5000, icon: '🚪' },

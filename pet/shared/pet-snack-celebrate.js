@@ -144,7 +144,7 @@
   /* ───────────────────────── 사운드 (Web Audio 팡파레) ───────────────────────── */
   function soundAllowed() {
     try {
-      var raw = w.localStorage.getItem('korenart_pet_state_v1');
+      var raw = w.localStorage.getItem(('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())));
       if (raw) { var s = JSON.parse(raw); if (s && s.soundMuted) return false; }
       if (w.localStorage.getItem('knplay_sfx') === '0') return false;
       if (w.KP && w.KP.sfx && typeof w.KP.sfx.isEnabled === 'function' && !w.KP.sfx.isEnabled()) return false;
@@ -204,7 +204,7 @@
   /* ───────────────────────── 로컬 상태(버프) 폴백 ───────────────────────── */
   function patchLocalState(untilIso) {
     try {
-      var key = 'korenart_pet_state_v1';
+      var key = ('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()));
       var s = JSON.parse(w.localStorage.getItem(key) || 'null');
       if (!s) return;
       if (Date.parse(untilIso) > Date.now()) {

@@ -30,7 +30,7 @@
     tool: 'tarot', topic: null, hand: [], picked: [], tarotReport: null,
     dreamId: null, dreamCat: 'all', dreamQuery: '',
     sound: lsGet('td_sound', '1') !== '0',
-    visit: parseInt(lsGet('td_visit', '0'), 10) || 0,
+    visit: parseInt(lsGet(('td_visit' + (LANG === 'ko' ? '' : '_' + LANG)), '0'), 10) || 0,
     reportSeq: 0
   };
 
@@ -72,7 +72,7 @@
     return d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
   }
   function nextSeed(extra) {
-    state.visit += 1; lsSet('td_visit', String(state.visit));
+    state.visit += 1; lsSet(('td_visit' + (LANG === 'ko' ? '' : '_' + LANG)), String(state.visit));
     return (state.visit * 5 + daySeed() + (extra || 0)) % 9973;
   }
   function fill(tpl, map) {
