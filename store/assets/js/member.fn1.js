@@ -687,6 +687,7 @@
     myBooksTried: false
   };
   var accountEpoch = 0;
+  var __meSyncAt = 0;   /* PR #103S — action=me 즉시 동기화 1회 가드 */
   function isLoggedIn() { return !!(state.token && state.member && state.token === readToken()); }
   function resetAccess() {
     accountEpoch++;
@@ -3655,6 +3656,15 @@
     var mtext = m.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
     h += '<div class="km-mrow"><h1>' + esc(ui.member_title || "") + '</h1><button type="button" class="km-btn km-btn--ghost km-btn--sm" data-km-act="logout">' + esc(ui.nav_logout || "") + "</button></div>";
     h += '<p class="km-lede">' + esc(m.email || "") + "</p>";
+    /* PR #103S — 구독자 마이페이지 배지(👑 구독 중) + owner_grant(운영자 부여 평생 구독) 안내 */
+    if (isAdFree()) {
+      /* master-frame.mf5.js 자동 이모지 클리너(.km-mcard)가 한 텍스트 노드의 앞 👑 를 지우므로 👑 는 별도 span 텍스트 노드로 둔다 */
+      var __subOn = {ko:"구독 중",en:"Subscribed",ja:"購読中",zh:"訂閱中",de:"Abonniert",fr:"Abonné",es:"Suscrito"}[lang] || "구독 중";
+      var __subOwn = {ko:"운영자 부여 평생 구독",en:"Lifetime subscription granted by the operator",ja:"運営者が付与した生涯サブスク",zh:"營運者授予的終身訂閱",de:"Vom Betreiber vergebenes lebenslanges Abo",fr:"Abonnement à vie accordé par l’opérateur",es:"Suscripción de por vida otorgada por el operador"}[lang] || "운영자 부여 평생 구독";
+      h += '<section class="km-mcard" id="km-mp-sub" data-km-sub="active"><span class="km-badge" data-km-sub-badge="1" style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#FFF4D6;border:1.5px solid #C9A227;color:#5B4400;font-weight:900;font-size:14px"><span class="km-badge__ico" aria-hidden="true">👑</span> <span class="km-badge__tx">' + esc(__subOn) + "</span></span>";
+      if (String(m.sub_source || "").toLowerCase() === "owner_grant") h += '<p class="km-sub" data-km-sub-note="owner_grant" style="margin:8px 0 0;font-weight:800">' + esc(__subOwn) + "</p>";
+      h += "</section>";
+    }
     if (!isAdFree() && !missionAiDone()) h += aiMissionCardHtml(lang);
     h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
       '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
@@ -3807,6 +3817,7 @@
     }
     if (state.token) {
       if (!hasApi()) { renderMemberPage(); return; }
+      __meSyncAt = Date.now();
       apiPost("me", { token: state.token }).then(function (data) {
         if (data && data.member) { state.member = data.member; lsSet(K.member, JSON.stringify(data.member)); }
         renderMemberPage();
@@ -4130,10 +4141,31 @@
       refreshGates();
       refreshInlineGates();
     });
+    /* PR #103S — 일반 로드·새로고침·뒤로가기(bfcache) 모두에서 토큰이 있으면 action=me 1회 즉시 동기화 */
+    function syncMeOnce(force) {
+      try {
+        if (!state.token || !hasApi()) return;
+        var now = Date.now();
+        if (!force && __meSyncAt && now - __meSyncAt < 1000) return;
+        __meSyncAt = now;
+        apiPost("me", { token: state.token }).then(function (d) {
+          if (d && d.member) {
+            setSession(state.token, d.member);
+            try { if (pi.type === "member") renderMemberPage(); } catch (e1) {}
+          }
+        }).catch(function (err) {
+          if (err && (err.code === "TOKEN_EXPIRED" || err.code === "INVALID_TOKEN")) clearSession();
+        });
+      } catch (e) {}
+    }
+    window.addEventListener("pageshow", function (ev) {
+      try { aiMoveSettle(); } catch (e) {}
+      if (ev && ev.persisted) { try { refreshAll(); } catch (e) {} }
+      syncMeOnce(!!(ev && ev.persisted));
+    });
     if (pi.type === "member") {
       document.addEventListener("km:member", function () { try { mountNav(); } catch (e) {} state.myBooksTried = false; });
       bootMemberPage();
-      window.addEventListener("pageshow", function () { try { aiMoveSettle(); } catch (e) {} });
       setTimeout(function () { try { aiMoveSettle(); } catch (e) {} }, 500);
       setTimeout(function () { try { aiMoveSettle(); } catch (e) {} }, 2500);
       return;
@@ -4161,19 +4193,6 @@
     });
     document.addEventListener("solobiz:lang", function () { setTimeout(refreshLang, 0); });
 
-    window.addEventListener("pageshow", function (ev) {
-      try { aiMoveSettle(); } catch (e) {}
-      if (ev && ev.persisted) {
-        try { refreshAll(); } catch (e) {}
-
-        if (state.token && hasApi()) {
-          apiPost("me", { token: state.token }).then(function (d) {
-            if (d && d.member) { setSession(state.token, d.member); try { refreshAll(); } catch (e) {} }
-          }).catch(function () {});
-        }
-      }
-    });
-
     try {
       if (window.MutationObserver && document.body) {
         // Ignore text updates and unrelated insertions on long reader pages.
@@ -4194,13 +4213,7 @@
     } catch (e) {}
     consumeClaimParam();
 
-    if (state.token && hasApi()) {
-      apiPost("me", { token: state.token }).then(function (d) {
-        if (d && d.member) setSession(state.token, d.member);
-      }).catch(function (err) {
-        if (err && (err.code === "TOKEN_EXPIRED" || err.code === "INVALID_TOKEN")) clearSession();
-      });
-    }
+    if (pi.type !== "member") syncMeOnce(false);
   }
 
   var KMF_CSS = '#km-overlay{background:rgba(12,24,40,.55)!important}#km-overlay .km-dialog{background:#FFFDF7!important;border-radius:18px!important}#km-overlay .km-x{display:grid!important;place-items:center;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;}#km-overlay .km-title{color:#112e59!important;padding-right:48px;overflow-wrap:anywhere}' + '@media(max-width:480px){#mz-gate #mz-gate-credit-cta.mz-gate__creditcta{margin-top:44px!important;padding-right:48px!important;width:calc(100% - 76px)!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}#mz-gate .mz-gate__x{width:44px!important;height:44px!important;background:#123788!important;color:white!important}}' + '.mz-gate__creditcta.is-armed,.mz-gate-inline__credit.is-armed,.km-ticket-cta.is-armed{background:linear-gradient(180deg,#0E7A5F 0%,#0B5C48 100%)!important;color:#FFFDF7!important;animation:kpArmPulse .9s ease-in-out 2;}@keyframes kpArmPulse{50%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(14,122,95,.28)}}' +

@@ -915,6 +915,13 @@
     row(S.t.source_label, sourceLabel(m.sub_source, S.t), { 'data-ksm': 'source' });
     body.appendChild(dl);
 
+    /* PR #103S — owner_grant(운영자 부여 평생 구독): 결제 포털·해지 버튼 대신 평생 구독 안내만 표시 */
+    var __owner = String(m.sub_source || '').toLowerCase() === 'owner_grant';
+    if (__owner) {
+      var __ownerTxt = {ko:'👑 구독 중 · 운영자 부여 평생 구독 — 평생 구독을 이용 중이에요. 결제·해지가 필요 없습니다.',en:'👑 Subscribed · Lifetime subscription granted by the operator — You have lifetime access; no payment or cancellation is needed.',ja:'👑 購読中 · 運営者が付与した生涯サブスク — 生涯サブスクを利用中です。お支払い・解約は不要です。',zh:'👑 訂閱中 · 營運者授予的終身訂閱 — 終身訂閱使用中，無需付款或取消。',de:'👑 Abonniert · Vom Betreiber vergebenes lebenslanges Abo — Lebenslanges Abo aktiv. Keine Zahlung oder Kündigung nötig.',fr:'👑 Abonné · Abonnement à vie accordé par l’opérateur — Abonnement à vie actif. Aucun paiement ni résiliation nécessaire.',es:'👑 Suscrito · Suscripción de por vida otorgada por el operador — Suscripción de por vida activa. No hace falta pago ni cancelación.'}[S.lang] || '👑 구독 중 · 운영자 부여 평생 구독';
+      body.appendChild(el('div', { class: 'ksm-owner', 'data-ksm': 'owner-note', role: 'status', style: 'margin:10px 0 0;padding:11px 13px;border:1.5px solid #C9A227;border-radius:12px;background:#FFF9E6;color:#5B4400;font-weight:800;font-size:13.5px;line-height:1.5' }, __ownerTxt));
+      if (S.message) body.appendChild(el('p', { class: 'ksm-msg ksm-msg--warn', 'data-ksm': 'msg' }, S.message));
+    } else {
     var pk = portalKind();
     var actions = el('div', { class: 'ksm-actions' });
     actions.appendChild(linkBtn(portalUrl(), S.t.change_payment, false));
@@ -938,6 +945,7 @@
     }, { 'data-ksm': 'cancel' }));
     cancelWrap.appendChild(el('p', { class: 'ksm-small' }, S.t.feat2));
     body.appendChild(cancelWrap);
+    }
 
     var startWrap = el('div', { class: 'ksm-actions', 'data-ksm': 'manage-start-wrap' });
     startWrap.appendChild(actionBtn(S.t.start_title, false, function () { S.view = 'start'; S.startSaved = ''; render(); }, { 'data-ksm': 'manage-start' }));

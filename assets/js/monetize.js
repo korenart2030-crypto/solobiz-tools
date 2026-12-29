@@ -206,18 +206,22 @@
     function button(label,action){
       var b=elem('button','kp-hub-action',label);
       b.type='button';b.style.cssText='min-height:44px;border:1px solid #143573;border-radius:12px;background:#123887;color:white;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer';
-      b.addEventListener('click',action);row.appendChild(b);
+      b.addEventListener('click',action);row.appendChild(b);return b;
     }
     if(section==='pet'&&!d.querySelector('script[src*="sub-modal.ub"]')){
       var style=d.createElement('link');style.rel='stylesheet';style.href='/store/assets/css/sub-modal.css';d.head.appendChild(style);
       var script=d.createElement('script');script.src='/store/assets/js/sub-modal.ub1.js';d.head.appendChild(script);
     }
     if(section==='pet')button(labels[1],function(){if(w.KPPetSnacks)w.KPPetSnacks.open(10);});
-    if(section!=='play/brain')button(labels[0],function(){
-      if(w.KORENART_SUB_MODAL)return w.KORENART_SUB_MODAL.open();
-      if(w.KPV15Spotlight)return w.KPV15Spotlight.open();
-      location.assign('/store/'+lang+'/#adfree-sub');
-    });
+    if(section!=='play/brain'){
+      var subAct=function(){
+        if(w.KORENART_SUB_MODAL)return w.KORENART_SUB_MODAL.open();
+        if(w.KPV15Spotlight)return w.KPV15Spotlight.open();
+        location.assign('/store/'+lang+'/#adfree-sub');
+      };
+      /* PR #103S — 구독 버튼에 data-kp-hub-sub 표시(구독자 html.mz-adfree CSS 로 숨김) */
+      if(!hidden()){var subBtn=button(labels[0],subAct);if(subBtn)subBtn.setAttribute('data-kp-hub-sub','1');}
+    }
     if(section==='store')host.prepend(row);
     else {host.appendChild(row);if(!hidden())mount(row,null,'ai','hub-'+section);}
     if(section==='play/brain' && hidden())row.remove();
@@ -318,12 +322,33 @@
   }
   function rmNode(n) { try { if (n && n.parentNode) n.parentNode.removeChild(n); } catch (e) {} }
   var ADFREE_SEL = "[data-mz-ad],.mz-ad,ins.adsbygoogle,[data-mz-pickle],.mz-pickle,.mz-pickle-slot,[data-mz-pickle-aux],.mz-gate__pickleaux,[data-mz-global-ai],[data-mz-aff],.mz-aff,.mz-partner,.mz-midblock,.mz-freead,.mz-trialnote,.mz-gate-inline,[data-mz-preview-ad],[data-mz-free-ad]";
+  /* PR #103S — 구독자(ad_free) 전역 "구독하기" 유도 CTA 숨김 (7개국 · 스토어/상세/리더/홈/사주/쇼핑) */
+  var ADFREE_SUB_SEL = ".pdp-hero__cta--sub,.uxblk--sub,#adfree-sub,[data-kp-hub-sub],.kp-w156-card--sub,[data-w156-card='sub'],[data-kp-spot],.kp-spot-wrap,[data-vip-sub],.vipstrip:not(.is-vip),[data-vip-link],.btn--vip,[data-allin-sub],[data-nyang-sub],.mz-sub-hid";
+  var SUB_CTA_RE = /(구독하기|광고\s*없(?:이|음)\s*(?:전체\s*)?구독|구독\s*패스|월\s*₩2,900\s*구독|구독하고\s*광고|Ad-free subscription|Go Ad-Free|Subscribe for ad-free|Ad-free monthly|広告なし(?:の)?(?:定期)?購読|広告なしサブスク|免廣告訂閱|訂閱享全站|無廣告訂閱|Werbefrei abonnieren|Werbefrei\s*·\s*Alles lesen|Sans publicité\s*·\s*abonnement|S’abonner sans publicité|Sin anuncios\s*·\s*suscripción|Suscríbete sin anuncios)/i;
+  var SUB_MANAGE_RE = /(구독\s*관리|관리|訂閱管理|管理訂閱|サブスク管理|Manage|Verwalten|Gérer|Gestionar)/i;
+  function sweepSubCtas() {
+    try {
+      [].slice.call(document.querySelectorAll(ADFREE_SUB_SEL)).forEach(function (n) {
+        n.classList.add("mz-sub-hid"); try { n.style.setProperty("display", "none", "important"); } catch (e1) {}
+      });
+      [].slice.call(document.querySelectorAll("button,.card__btn,.card__btn--buy,a.btn,a.ksm-bar__btn,a.pdp-hero__cta")).forEach(function (el) {
+        if (el.closest && el.closest("#mz-gate,.mz-gate,.ksm-dialog")) return;
+        var tx = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (!tx || tx.length > 90 || !SUB_CTA_RE.test(tx) || SUB_MANAGE_RE.test(tx)) return;
+        el.classList.add("mz-sub-hid"); try { el.style.setProperty("display", "none", "important"); } catch (e2) {}
+      });
+      [].slice.call(document.querySelectorAll(".kp-hub-actions")).forEach(function (row) {
+        if (!row.querySelector(".kp-hub-action:not(.mz-sub-hid)")) { try { row.style.setProperty("display", "none", "important"); } catch (e3) {} }
+      });
+    } catch (e) {}
+  }
   function applyAdFreeMode() {
     syncDisplay();
     if (C.page === "read" && !memberLoggedIn()) return;
     if (!isAdFree()) return;
     document.documentElement.classList.add("mz-adfree");
     [].slice.call(document.querySelectorAll(ADFREE_SEL)).forEach(rmNode);
+    try { sweepSubCtas(); } catch (e) {}
     /* 잠금 게이트 100% 숨김 — 구독자는 모든 책을 잠금 없이, 광고 없이 본다 */
     if (C.page === "read" && GATE.active) {
       if (GATE.modalOpen) { try { closeGate(); } catch (e) {} }
@@ -1081,7 +1106,7 @@
     ".mz-gate-inline .mz-pickle .mz-pickle__t{font-size:12.5px;color:#17305C}",
     ".mz-gate-inline .mz-pickle a.mz-pickle__cta{font-size:12px;padding:5px 12px}",
     /* ===== 2026-12-21 UX 대정리 — 무광고 구독(ad_free) 숨김 + 잠금 창·인라인 게이트 3블록(① 무료 열람·보관 ② 광고 없이 보기 ③ 무료 게임 놀이터) ===== */
-    "html.mz-adfree .mz-ad,html.mz-adfree .adsbygoogle,html.mz-adfree [data-mz-ad],html.mz-adfree .mz-pickle,html.mz-adfree [data-mz-pickle],html.mz-adfree .mz-pickle-slot,html.mz-adfree .mz-gate__pickleaux,html.mz-adfree .mz-aff,html.mz-adfree [data-mz-aff],html.mz-adfree .mz-partner,html.mz-adfree .mz-midblock,html.mz-adfree .mz-freead,html.mz-adfree .mz-adslot,html.mz-adfree .mz-trialnote,html.mz-adfree .mz-gate-inline,html.mz-adfree .mz-progress,html.mz-adfree [data-mz-preview-ad],html.mz-adfree [data-mz-free-ad]{display:none !important}",
+    "html.mz-adfree .mz-ad,html.mz-adfree .adsbygoogle,html.mz-adfree [data-mz-ad],html.mz-adfree .mz-pickle,html.mz-adfree [data-mz-pickle],html.mz-adfree .mz-pickle-slot,html.mz-adfree .mz-gate__pickleaux,html.mz-adfree .mz-aff,html.mz-adfree [data-mz-aff],html.mz-adfree .mz-partner,html.mz-adfree .mz-midblock,html.mz-adfree .mz-freead,html.mz-adfree .mz-adslot,html.mz-adfree .mz-trialnote,html.mz-adfree .mz-gate-inline,html.mz-adfree .mz-progress,html.mz-adfree [data-mz-preview-ad],html.mz-adfree [data-mz-free-ad],html.mz-adfree .pdp-hero__cta--sub,html.mz-adfree .uxblk--sub,html.mz-adfree #adfree-sub,html.mz-adfree [data-kp-hub-sub],html.mz-adfree .kp-w156-card--sub,html.mz-adfree [data-w156-card='sub'],html.mz-adfree [data-kp-spot],html.mz-adfree .kp-spot-wrap,html.mz-adfree [data-vip-sub],html.mz-adfree .vipstrip:not(.is-vip),html.mz-adfree [data-vip-link],html.mz-adfree .btn--vip,html.mz-adfree [data-allin-sub],html.mz-adfree [data-nyang-sub],html.mz-adfree .mz-sub-hid{display:none !important}",
     ".mz-gate__head{text-align:center;margin:0 0 12px}",
     ".mz-gate__bhead{margin:0 0 8px;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#12352C;text-align:left;line-height:1.3}",
     ".mz-gate__block{margin:0 0 10px;padding:11px 11px 12px;border-radius:14px;border:1.5px solid #D9D2C2;background:#FFFDF7;text-align:left}",
