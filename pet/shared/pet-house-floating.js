@@ -1020,6 +1020,9 @@
     "body:has(> #mpf):has(#kphFloat) #maintabs{top:var(--kp-dock-height,112px)!important}",
     "@media(max-width:800px){html body:has(#kphFloat) > #mpf .mpf-brand{min-width:0!important;flex:1 1 auto!important;max-width:108px!important}html body:has(#kphFloat) > #mpf .mpf-kp,html body:has(#kphFloat) > #mpf .mpf-brand img{width:100%!important;min-width:0!important;height:auto!important}html body:has(#kphFloat) > #mpf .mpf-right{flex-shrink:0!important}html body:has(#kphFloat) > #mpf .kptabs__track a{font-size:clamp(13px,3.5vw,16px)!important;padding-inline:1px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.1!important}}",
     "@media(max-width:375px){html body:has(#kphFloat) > #mpf :is(.mpf-ubtn,.mpf-langm__btn){padding-inline:2px!important;font-size:12px!important;min-width:40px!important;max-width:58px!important;overflow-wrap:anywhere!important;white-space:normal!important;line-height:1.1!important}}",
+    'html body:has(#kphFloat) > .kpa-header{box-sizing:border-box;min-height:112px!important;padding-right:calc(76px + env(safe-area-inset-right,0px))!important}',
+    'html body:has(> .kpa-header) #kphFloat.kphf:not([data-lf-dock]){top:max(9px,env(safe-area-inset-top,0px))!important}',
+    'html body #kphFloat.kphf:not([data-lf-dock]) .kphf-cap{width:52px!important}',
     '#kphFloat{--lf-safe-l:env(safe-area-inset-left,0px);--lf-safe-t:env(safe-area-inset-top,0px);--lf-safe-r:env(safe-area-inset-right,0px);--lf-safe-b:env(safe-area-inset-bottom,0px)}',
     '#kphFloat:not([data-life=sleep],[data-life-yield],[data-open="1"]) .kphf-house{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}',
     '#kphFloat .kphf-house img{-webkit-user-drag:none}',
@@ -1114,20 +1117,15 @@
       var h=head.offsetHeight+'px';
       if(d.documentElement.style.getPropertyValue('--kp-dock-height')!==h)
         d.documentElement.style.setProperty('--kp-dock-height',h);
-      if(side && (outside||!safe(r.left,r.top,r,obstacles(root,v))))reset(root);
+      if(side && outside)reset(root);
       return;
     }
-    var area=obstacles(root,v);
-    if(!outside && safe(r.left,r.top,r,area))return;
-    if(side)reset(root);
-    var x=v.r-r.width;
-    for(var y=v.t;y<=v.b-r.height;y+=6){
-      if(safe(x,y,r,area)){
-        place(root,x,y,'right');
-        panel(root,v,cap.getBoundingClientRect());
-        break;
-      }
-    }
+    // Keep a stable viewport anchor on pages without the shared header too.
+    // Scrolling buttons must not trigger another landing. land() still checks
+    // all interactive elements when the user explicitly moves the house.
+    if(side || !outside)return;
+    place(root,v.r-r.width,clamp(r.top,v.t,v.b-r.height),'right');
+    panel(root,v,cap.getBoundingClientRect());
   }
   function queueCheck(){
     if(!checkTimer&&!d.hidden)checkTimer=w.requestAnimationFrame(inspect);
