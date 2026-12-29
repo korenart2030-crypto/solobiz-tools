@@ -4,11 +4,11 @@
   if (global.KorenartPetAdapter && global.KorenartPetAdapter.version) return;
 
   var VERSION = 'wave9-1';
-  var K_NYANG = 'knplay_nyang_v2';
+  var K_NYANG = ('knplay_nyang_v2' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()));
   var K_MEMBER = 'korenart_member_v1';
   var K_TOKEN = 'korenart_member_token_v1';
   var K_EMAIL = 'knplay_member_email_v1';
-  var K_GM_PENDING = 'korenart_pet_gm_pending_v1';
+  var K_GM_PENDING = ('korenart_pet_gm_pending_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()));
   var UNIT_NYANG = 10000;   /* 게임머니 내부 단위 1 = 1만 냥 */
   var TAG_TICKET = 'pet_stamp';
   var flushing = false, syncing = false;
@@ -53,10 +53,12 @@
   }
   function isFortuneUser() {
     try {
-      if (jget('korenart_consult_session_v1')) return true;   /* AI 정밀 인생 상담 세션 보유 */
+      var activeLang = (document.documentElement.lang || 'ko').slice(0,2).toLowerCase();
+      var consult = jget('korenart_consult_session_v1_'+activeLang) || jget('korenart_consult_session_v1');
+      if (consult && consult.lang === activeLang) return true;   /* AI 정밀 인생 상담 세션 보유 */
       var m = member();
       if (m && Object.prototype.toString.call(m.interests) === '[object Array]' && m.interests.indexOf('fortune') >= 0) return true;
-      if (ls('fortune_spider_rot_v1')) return true;           /* 사주 리포트를 한 번이라도 본 기기 */
+      if (ls(('fortune_spider_rot_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())))) return true;           /* 사주 리포트를 한 번이라도 본 기기 */
     } catch (e) {}
     return false;
   }
@@ -74,7 +76,7 @@
     if (o && typeof o === 'object' && typeof o.bal === 'number' && isFinite(o.bal)) return Math.max(0, Math.round(o.bal));
     return null;
   }
-  /* 실제 API 가 없을 때만: KP.nyang.add 와 같은 키('knplay_nyang_v2')를 직접 갱신. 키가 없으면 null(→ pending). */
+  /* 실제 API 가 없을 때만: KP.nyang.add 와 같은 키(('knplay_nyang_v2' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase())))를 직접 갱신. 키가 없으면 null(→ pending). */
   function directNyangAdd(units) {
     var o = jget(K_NYANG);
     if (!o || typeof o !== 'object' || typeof o.bal !== 'number' || !isFinite(o.bal)) return null;

@@ -631,7 +631,7 @@
   // Local records belong only to this signed-out browser. Never copy them to an account.
   KP.stats = (function () {
     var API = window.KORENART_PLAY_STATS_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/play';
-    var key = 'knplay_mystats_v1', cache = Object.create(null), owner, epoch=0, pending, status;
+    var key = ('knplay_mystats_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), cache = Object.create(null), owner, epoch=0, pending, status;
     function token(){try{return localStorage.getItem('korenart_member_token_v1')||''}catch(_){return ''}}
     function totals(w,l){
       var a=w+l;
@@ -661,9 +661,9 @@
     function request(path,body){
       var init={cache:'no-store',headers:{Authorization:'Bearer '+owner}};
       if(body){init.method='POST';init.keepalive=true;init.headers['Content-Type']='application/json';init.body=JSON.stringify(body)}
-      return fetch(API+path,init).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(j){
+      return fetch(API+path+'?lang='+encodeURIComponent(KP.lang),init).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(j){
         if(!j.ok||j.scope!=='member'||!Array.isArray(j.rows))throw Error();
-        return j.rows;
+        return j.rows.filter(function(row){return !row.lang || row.lang===KP.lang;});
       });
     }
     function load(force){
@@ -682,7 +682,7 @@
     }
     function record(g,s,result){
       if(result!=='win'&&result!=='loss')return get(g,s);
-      var v=get(g,s),n=s+1,body={game_id:g,stage:n,result:result},version=epoch;
+      var v=get(g,s),n=s+1,body={game_id:g,stage:n,result:result,lang:KP.lang},version=epoch;
       if(owner){
         body.event_id=crypto.randomUUID();
         status='statLoading';
@@ -695,7 +695,7 @@
         local();v=get(g,s);
         put(g,n,totals(v.wins+(result==='win'?1:0),v.losses+(result==='loss'?1:0)));
         try{localStorage.setItem(key,JSON.stringify(cache))}catch(_){}
-        fetch(API+'/stat',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+        fetch(API+'/stat?lang='+encodeURIComponent(KP.lang),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
       }
       refreshUI();
       if(KP.track)KP.track('stage_result',body);
@@ -739,10 +739,10 @@
     var FREE = 2;
     var SUB_DEFAULT = 'https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH';
     var K_TOKEN = 'korenart_member_token_v1', K_EMAIL = 'knplay_member_email_v1', K_REF = 'korenart_ref_code_v1';
-    var K_GAMES='knplay_unlocked_games_v1', K_MISSION='knplay_mission_pending_v3';
-    var K_PASS = 'knplay_allgames_pass_v1';   /* 설치 보상: 전 게임 10판 프리패스 {left, at} */
+    var K_GAMES=('knplay_unlocked_games_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), K_MISSION=('knplay_mission_pending_v3' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
+    var K_PASS = ('knplay_allgames_pass_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang));   /* 설치 보상: 전 게임 10판 프리패스 {left, at} */
 
-    var K_BREF = 'knplay_bonus_ref_v1';
+    var K_BREF = ('knplay_bonus_ref_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
     var API = (window.KORENART_MEMBER_API_URL || 'https://korenart-reviews-api.korenart2030.workers.dev/api/member');
     var activeMission = null;
     var modal = null, pending = null, aiBtn = null, msg2 = null, listenersOn = false;
@@ -768,7 +768,7 @@
     function email() { return g(K_EMAIL); }
     var accessLabel='',accessKey='',grantedUntil=0,deadline=0,missionUsed=false,refCode='',expiryTimer;
     function applyAccess(tk,j) {
-      if(!tk || tk!==token() || !Number(j.server_ms))return;
+      if(!tk || tk!==token() || !Number(j.server_ms) || (j.lang && j.lang!==KP.lang))return;
       if(accessKey!==tk){ missionUsed=false;refCode=''; }
       accessKey=tk;
       refCode=j.referral_code||refCode;
@@ -843,7 +843,7 @@
 
     function maskEmail(e) { if (!e || e.indexOf('@') < 0) return e || ''; var p = e.split('@'); return p[0].slice(0, 2) + '***@' + p[1]; }
     function apiPost(action, payload) {
-      var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+      var body = JSON.stringify(Object.assign({ action: action, lang: KP.lang }, payload || {}));
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow' })
         .then(function (r) { return r.text(); })
         .then(function (t2) { var j = null; try { j = JSON.parse(t2); } catch (e) {} if (!j || typeof j !== 'object') throw { code: 'SERVER_ERROR' }; if (j.ok === true) return j.data || {}; throw (j.error || { code: 'SERVER_ERROR' }); });
@@ -945,7 +945,7 @@
       e.stopPropagation();
       askForLogin();
     }, true);
-    var MISSION_PENDING_KEY = 'korenart_ai_mission_pending_v2';
+    var MISSION_PENDING_KEY = ('korenart_ai_mission_pending_v2' + '_' + KP.lang);
     var MISSION_WAIT_MS = 21500;   /* 내부 대기 기준 — 화면에 숫자 노출 금지(G31) */
     var MISSION_RETRY_CAP = 5;
     var MISSION_EARLY_TXT = {"ko":"아직 20초가 지나지 않았어요 — 미션 링크에 20초 이상 머문 뒤 다시 돌아와 주세요.","en":"Not quite 20 seconds yet — stay on the mission link for at least 20 seconds, then come back to this page.","ja":"まだ20秒たっていません — ミッションのリンクで20秒以上とどまってから、このページに戻ってきてください。","zh":"還不到 20 秒 — 請在任務連結停留至少 20 秒後，再回到本頁。","de":"Noch keine 20 Sekunden — bleiben Sie mindestens 20 Sekunden auf dem Missionslink und kehren Sie dann auf diese Seite zurück.","fr":"Pas encore 20 secondes — restez au moins 20 secondes sur le lien de la mission, puis revenez sur cette page.","es":"Todavía no han pasado 20 segundos — quédate al menos 20 segundos en el enlace de la misión y vuelve luego a esta página."};
@@ -1112,7 +1112,7 @@
     }
 
 
-    var OFFER_DONE_KEY = 'korenart_offer_done_v1';
+    var OFFER_DONE_KEY = ('korenart_offer_done_v1' + '_' + KP.lang);
     var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
     var OFFER_PID_FALLBACK = { korenart: '101966186' };
     var OFFER_MORE_TXT = {
@@ -2956,7 +2956,7 @@
   }
 
   /* --- 찜 리스트 (localStorage 유지) --- */
-  var FAV_KEY = 'kn_fav_games_v1', FAV_MAX = 12;
+  var FAV_KEY = ('kn_fav_games_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), FAV_MAX = 12;
   function favRead() {
     try {
       var raw = localStorage.getItem(FAV_KEY);
@@ -3142,7 +3142,7 @@
   KP.renderFavBar = renderFavBar;
 
   /* ---------- 2026-12-23 UX 감사 ②-4 — 최근 플레이한 게임 '이어서 하기' 1탭 직통 ---------- */
-  var LAST_GAME_KEY = 'knplay_last_game_v1';
+  var LAST_GAME_KEY = ('knplay_last_game_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
   function lastGameGet() {
     try {
       var o = JSON.parse(localStorage.getItem(LAST_GAME_KEY) || 'null');

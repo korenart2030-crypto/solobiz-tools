@@ -30,6 +30,13 @@
     return ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'].indexOf(hl) >= 0 ? hl : 'en';
   })();
 
+  K_SESSION += '_' + LANG;
+  // Recover only an explicitly matching legacy session. Do not revive it after logout.
+  var legacy = jget('korenart_consult_session_v1');
+  if (sameConsultLanguage(legacy) && legacy.session_id && legacy.access_token) {
+    if (!ls(K_SESSION)) jset(K_SESSION,legacy);
+    if (ls(K_SESSION) && ls('korenart_consult_session_v1') === JSON.stringify(legacy)) ldel('korenart_consult_session_v1');
+  }
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function ldel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -79,13 +86,14 @@
 
   /* ── 공통: API ─────────────────────────────────────────────────────────── */
   function apiGet(path, auth) {
+    if (!/[?&]lang=/.test(path)) path += (path.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(LANG);
     var headers = { 'Accept': 'application/json' };
     if (auth) headers[path.indexOf('/api/consult/session/') === 0 ? 'X-Consult-Token' : 'X-Member-Token'] = auth;
     return fetch(API + path, { method: 'GET', cache: 'no-store', headers: headers, redirect: 'error', referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); });
   }
   function apiPost(path, payload) {
-    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), referrerPolicy: 'no-referrer', redirect: 'error' })
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, payload, {lang:LANG})), referrerPolicy: 'no-referrer', redirect: 'error' })
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, j: j }; }); });
   }
   function errMsgFrom(res) {
@@ -505,6 +513,7 @@
     openModal();
   }
   function saveSession(s) {
+    if (s.lang && !sameConsultLanguage(s)) return;
     var obj = { session_id: s.session_id, access_token: s.access_token, lang: s.lang || LANG, topic: s.topic || state.topic };
     jset(K_SESSION, obj);
   }
@@ -883,7 +892,7 @@
     if(retryText!==text||!retryId)retryId=crypto.randomUUID();
     retryText=text;
     var payload = { session_id: state.session.session_id, token: state.session.access_token, message: text, lang:LANG,client_msg_id:retryId,reading_context:person&&person.sid===state.session.session_id?person.context:'' };
-    fetch(API + '/api/consult/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    fetch(API + '/api/consult/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, payload, {lang:LANG})) })
       .then(function (res) {
         if (!res.ok) {
           return res.text().then(function (t) {
@@ -996,7 +1005,7 @@
     var cached = state.audioCache[id];
     if (cached) { playAudio(btn, cached); return; }
     btn.disabled = true; btn.textContent = D.ttsLoading;
-    fetch(API + '/api/consult/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: state.session.session_id, token: state.session.access_token, message_id: id }) })
+    fetch(API + '/api/consult/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: state.session.session_id, token: state.session.access_token, message_id: id, lang: LANG }) })
       .then(function (res) {
         if (!res.ok) throw new Error('tts ' + res.status);
         return res.blob();
@@ -1036,7 +1045,7 @@
      · 본인이 [■ 다 말했어요] (또는 듣는 중 큰 마이크 버튼)을 누를 때만 종료 → 누르는 즉시 질문 전송 + AI 답변 자동 TTS 읽기
      · 질문 1회당 안전 상한 = MIC_MAX_SEC(5분, 가격표 "질문 1회당 최대 5분"과 동일) — 상한에 닿으면 그때까지 말한 내용으로 전송 */
   var mic = { rec: null, timer: null, t0: 0, base: '', active: false, finalText: '', interim: '', restartT: null };
-  var K_MIC_COACH = 'korenart_consult_mic_coach_v1';
+  var K_MIC_COACH = ('korenart_consult_mic_coach_v1' + (LANG === 'ko' ? '' : '_' + LANG));
 
   function syncMicInput() {
     var inp = $('#cInput');

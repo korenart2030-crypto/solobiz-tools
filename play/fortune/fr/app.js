@@ -702,8 +702,8 @@
     if (!sp || !sp.items || !sp.items.length) return '';
     var items = sp.items, n = items.length;
     var rot = 0;
-    try { rot = parseInt(localStorage.getItem('fortune_spider_rot_v1') || '0', 10) || 0; } catch (e) { rot = 0; }
-    try { localStorage.setItem('fortune_spider_rot_v1', String((rot + 1) % n)); } catch (e) {}
+    try { rot = parseInt(localStorage.getItem(('fortune_spider_rot_v1' + (LANG === 'ko' ? '' : '_' + LANG))) || '0', 10) || 0; } catch (e) { rot = 0; }
+    try { localStorage.setItem(('fortune_spider_rot_v1' + (LANG === 'ko' ? '' : '_' + LANG)), String((rot + 1) % n)); } catch (e) {}
     rot = ((rot % n) + n) % n;
     var show = Math.min(3, n);
     var h = '<aside class="ad-box" id="fortune-spider" data-rot="' + rot + '" aria-label="' + esc(sp.label) + '">' +
@@ -1182,7 +1182,7 @@
     try {
       var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; });
       if (q.replay !== '1') return;
-      var raw = ''; try { raw = localStorage.getItem('fx_replay_v1') || ''; } catch (e) { return; }
+      var raw = ''; try { raw = localStorage.getItem(('fx_replay_v1' + '_' + LANG)) || ''; } catch (e) { return; }
       if (!raw) return;
       var it = JSON.parse(raw); var inp = it && it.input;
       if (!inp || !inp.y) return;

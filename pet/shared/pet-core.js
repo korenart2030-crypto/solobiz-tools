@@ -15,7 +15,7 @@
     (document.head || document.documentElement).appendChild(soundScript);
   }
 
-  var LS_KEY = 'korenart_pet_state_v1';
+  var LS_KEY = ('korenart_pet_state_v1' + ((document.documentElement.lang || 'ko').slice(0,2).toLowerCase() === 'ko' ? '' : '_' + (document.documentElement.lang || 'ko').slice(0,2).toLowerCase()));
   var VERSION = 1;
 
   /* ---- tuning constants (documented in WORKER_PUSH_DESIGN.md / REPORT.md) ---- */

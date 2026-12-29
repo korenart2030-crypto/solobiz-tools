@@ -1178,7 +1178,7 @@
             try { if (window.KTlLoop && KTlLoop.refresh) KTlLoop.refresh(); } catch (e) {}
             try { document.dispatchEvent(new CustomEvent('km:member')); } catch (e) {}
             try { var b = document.getElementById('km-hero-form'); if (b) b.style.display = 'none'; } catch (e) {}
-            try { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'signup_done'); } catch (eKbS) {}
+            try { if (window.korenPet && korenPet.say) korenPet.say('signup_done'); sessionStorage.setItem(('korenart_pet_bubble_pending_v1' + '_' + LANG), 'signup_done'); } catch (eKbS) {}
             /* 2026-12-24 Wave 15.1 #73098 — 성공: 초록 문구 → 6자리 PIN 설정 안내로 자연 연결 → 닫고 새로고침.
                · data-tone="ok" 로 CSS !important 빨간색 덮어쓰기 방지
                · core.js 모달 일시정지 가드(200ms↑)에 걸려 영원히 닫히지 않던 타이머 → __kpKeepAlive 로 가드 우회 */
@@ -1256,7 +1256,7 @@
       else document.dispatchEvent(new CustomEvent('km:member'));
     } catch (e) {}
     refresh();
-    try { sessionStorage.setItem('korenart_pet_bubble_pending_v1', 'logout'); } catch (_) {}
+    try { sessionStorage.setItem(('korenart_pet_bubble_pending_v1' + '_' + LANG), 'logout'); } catch (_) {}
     try { location.reload(); } catch (e) {}
   }
   function refresh() { try { renderUtil(); } catch (e) {} }

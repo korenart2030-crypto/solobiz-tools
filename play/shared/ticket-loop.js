@@ -157,10 +157,10 @@
      · 화면에는 html/body.kp-adfree-trial 클래스 + 단일 CSS 숨김만 적용한다 (광고·제휴·미션 DOM 노드를 지우지 않는다).
      · 만료: 로드 · visibilitychange · focus · pageshow + 종료 시각에 맞춘 setTimeout
              → 즉시 클래스 제거 + 키 삭제 → 이 세션에서 켜져 있었다면 1회 새로고침으로 정상 화면 100% 복원. */
-  var KP_TRIAL_KEY = 'korenart_adfree_trial_v1';
+  var KP_TRIAL_KEY = ('korenart_adfree_trial_v1' + (LANG === 'ko' ? '' : '_' + LANG));
   var KP_TRIAL_CLS = 'kp-adfree-trial';
   window.KPAdTrial = (function () {
-    var KEY = KP_TRIAL_KEY, CLS = KP_TRIAL_CLS, RELOAD_KEY = 'korenart_adfree_trial_reload_v1';
+    var KEY = KP_TRIAL_KEY, CLS = KP_TRIAL_CLS, RELOAD_KEY = ('korenart_adfree_trial_reload_v1' + (LANG === 'ko' ? '' : '_' + LANG));
     var DAY = 24 * 60 * 60 * 1000;
     var timer = null, bound = false, wasOn = false, pendingReload = false;
     function now() { return Date.now(); }
@@ -1007,7 +1007,7 @@
 
   /* ---------- 공용 저장소 ---------- */
   var K_MEMBER = 'korenart_member_v1';
-  var K_NAV = 'knplay_nyang_v2';
+  var K_NAV = ('knplay_nyang_v2' + (LANG === 'ko' ? '' : '_' + LANG));
   var K_SELF_REF = 'korenart_my_ref_v1';
   var DAILY_SHARE_CAP = 0, SHARE_REWARD=0;
 
@@ -1110,7 +1110,7 @@
   }
   function kpNyangUnitsNow() {
     try { if (window.KP && KP.nyang && typeof KP.nyang.bal === 'function') return Math.max(0, Math.round(Number(KP.nyang.bal()) || 0)); } catch (e0) {}
-    try { var o = jget('knplay_nyang_v2'); return (o && typeof o === 'object') ? Math.max(0, Math.round(Number(o.bal) || 0)) : 0; } catch (e1) { return 0; }
+    try { var o = jget(('knplay_nyang_v2' + (LANG === 'ko' ? '' : '_' + LANG))); return (o && typeof o === 'object') ? Math.max(0, Math.round(Number(o.bal) || 0)) : 0; } catch (e1) { return 0; }
   }
   var kpRxTimer = 0;
   function kpRxSound(kind) {
@@ -1213,7 +1213,7 @@
     if (account === key) return false;
     if (account || !key) {
       shopMarker = '';
-      try { sessionStorage.removeItem('kp_shop_tab'); sessionStorage.removeItem('shop.visit.pending'); } catch (_) {}
+      try { sessionStorage.removeItem(('kp_shop_tab' + (LANG === 'ko' ? '' : '_' + LANG))); sessionStorage.removeItem(('shop.visit.pending' + (LANG === 'ko' ? '' : '_' + LANG))); } catch (_) {}
     }
     account = key;
     generation++;
@@ -1241,7 +1241,7 @@
     var opt = { method:payload ? 'POST' : 'GET', cache:'no-store', redirect:'error', headers:{ Authorization:'Bearer ' + tk } };
     if (payload) {
       opt.headers['Content-Type'] = 'application/json';
-      opt.body = JSON.stringify(path === 'member' ? Object.assign({}, payload, {token:tk}) : payload);
+      opt.body = JSON.stringify(Object.assign({}, payload, path === 'member' ? {token:tk} : {}, {lang:LANG}));
     }
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 12000);
     opt.signal = ctrl.signal;
@@ -1267,6 +1267,7 @@
         if (path === 'nyang/exchange' && r.status >= 400 && r.status < 500) pendingExchange = null;
         return null;
       }
+      if (path !== 'member' && j.lang && j.lang !== LANG) return null;
       return path === 'member' ? j.data : j;
     }).catch(function () { return null; }).finally(function () { clearTimeout(timer); });
   }
@@ -1278,9 +1279,10 @@
     statusTask = request('reward/status').then(function (result) {
       if (seq !== readSeq || !validSession(version)) return false;
       var before = total(), wasConfirmed = confirmed;
-      confirmed = !!result && validBalance(result.free_credits);
-      balance = confirmed ? result.free_credits : 0;
-      gameStatus = confirmed ? result : null;
+      if (!result || (result.lang && result.lang !== LANG) || !validBalance(result.free_credits)) return false;
+      confirmed = true;
+      balance = result.free_credits;
+      gameStatus = result;
       publish(before);
       /* PR#103E · E-06 — 백그라운드 적립(#2 친구 초대 가입 +3장 등)도 최상단 축하 팝업.
          이미 다른 축하(ai_mission·newsletter 등)가 1.5초 안에 떴으면 중복 표시하지 않는다. */
@@ -1331,10 +1333,10 @@
     changeSession();
     if (!hasSession()) return '';
     if (!shopMarker) {
-      try { shopMarker = sessionStorage.getItem('kp_shop_tab') || ''; } catch (_) {}
+      try { shopMarker = sessionStorage.getItem(('kp_shop_tab' + (LANG === 'ko' ? '' : '_' + LANG))) || ''; } catch (_) {}
       if (!/^[0-9a-f]{32}$/.test(shopMarker)) {
         shopMarker = clientId();
-        try { sessionStorage.setItem('kp_shop_tab',shopMarker); } catch (_) {}
+        try { sessionStorage.setItem(('kp_shop_tab' + (LANG === 'ko' ? '' : '_' + LANG)),shopMarker); } catch (_) {}
       }
     }
     return shopMarker;
@@ -1862,7 +1864,7 @@
   }
   function kpCelSoundAllowed() {
     try {
-      var raw = localStorage.getItem('korenart_pet_state_v1');
+      var raw = localStorage.getItem(('korenart_pet_state_v1' + (LANG === 'ko' ? '' : '_' + LANG)));
       if (raw) { var s = JSON.parse(raw); if (s && s.soundMuted) return false; }
       if (localStorage.getItem('knplay_sfx') === '0') return false;
       if (window.KP && window.KP.sfx && typeof window.KP.sfx.isEnabled === 'function' && !window.KP.sfx.isEnabled()) return false;
@@ -2309,7 +2311,6 @@
   /* 2026-12-23 #10 — defer 스크립트 실행 시점(readyState=interactive)에는 아직 master-frame 이 mount 되기 전이라
      플로팅 배지가 먼저 생기고 인라인 배지가 중복됐다. DOMContentLoaded(모든 defer 실행·mount 직후) 뒤로 미룬다. */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
-  else if (document.readyState === 'interactive') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
   else setTimeout(boot, 0);
 
   function attend7(){

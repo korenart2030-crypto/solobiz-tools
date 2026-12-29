@@ -1412,7 +1412,7 @@
      · 풀: MONETIZE.globalAI.pool[lang] (en/ja/zh/de/fr/es) — 페이지/방문마다 랜덤 1곳(단일 제휴 고정 금지)
      · 클릭한 제휴(id)는 localStorage(korenart_offer_done_v1)에 기록 → 다음 방문엔 미가입 제휴 우선 노출
      · [data-mz-offer-rotate] 버튼 → 같은 언어 풀에서 즉시 다음 제휴로 교체 */
-  var OFFER_DONE_KEY = "korenart_offer_done_v1";
+  var OFFER_DONE_KEY = ("korenart_offer_done_v1" + '_' + pageLang());
   var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
   var OFFER_MORE_TXT = {
     ko: "다른 미션 보기", en: "Show another offer", ja: "別のミッションを見る", zh: "查看另一個任務",
@@ -2595,7 +2595,7 @@
   window.kpHandlesReadingRewards = true;
   var PICKLE_GATE = { pending: false, hiddenAt: 0, mode: "" };
   var KP_RW_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
-  var KP_MISSION_PENDING_KEY = 'korenart_ai_mission_pending_v2';
+  var KP_MISSION_PENDING_KEY = ('korenart_ai_mission_pending_v2' + '_' + pageLang());
   var KP_MISSION_WAIT_MS = 21500;   /* 내부 대기 기준 — 화면에 숫자 노출 금지(G31) */
   var KP_MISSION_RETRY_CAP = 5;
   var kpMissionBusy = false, kpMissionRetryN = 0, kpMissionRetryTimer = 0, kpMissionNotifyAt = 0;
