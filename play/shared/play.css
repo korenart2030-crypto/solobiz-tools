@@ -4379,3 +4379,52 @@ html body #gameview#gameview #gv-roombar .kp-money~.roombar:not(.roombar--duel){
  #gameview .kp-money{display:grid;grid-template-columns:1fr 1fr;gap:2px}
  #gameview .kp-money span:nth-child(5){display:none} #gameview .kp-money span{font-size:13px;line-height:20px;padding:0 1px}
 }
+
+#gameview .kp-shake{width:min(92%,420px);padding:20px;font-size:22px;text-align:center}
+#gameview .kp-shake button{width:100%;min-height:56px;font-size:20px;margin-top:12px}
+@media (min-width:1024px){
+ html body #gameview#gameview .gv-sheet{width:min(96vw,1520px)!important;max-width:none!important;height:98dvh!important;max-height:98dvh!important;margin:auto}
+ #gameview#gameview #gv-body>:not(.result,.ctrls,.mtg__modalhost,.mtg__flyhost,.mtg__slot){max-width:min(100%,1400px)!important;margin-inline:auto}
+ #gameview#gameview #gv-body>:is(.mtg,.hnd,.sol,.mjwrap,.v6wrap,.g2,.blwrap,.mspwrap,.cwwrap,.wwrap){width:min(100%,1400px)!important}
+ #gameview#gameview #gv-body>.mtg[data-mtg-over="0"]{display:grid!important;grid-template-columns:17% minmax(0,1fr) 17%;grid-template-rows:38px minmax(0,1fr) 36px auto;grid-template-areas:"head score score" "ai field got" "ai status got" "hand hand hand";gap:5px;height:100%;min-height:0;align-items:stretch}
+ #gameview#gameview .mtg__scorebar{grid-area:score}
+ #gameview#gameview .mtg__aihead{grid-area:head}
+ #gameview#gameview .mtg__got--ai{grid-area:ai}
+ #gameview#gameview .mtg__got--me{grid-area:got}
+ #gameview#gameview .mtg__got{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(4,1fr);min-height:0}
+ #gameview#gameview .mtg__got .mtgzone__cards{height:min(6vh,68px)}
+ #gameview#gameview .mtg__table{grid-area:field;min-height:0;background:#075334}
+ #gameview#gameview .mtg__field{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-content:center;gap:10px;height:calc(100% - 40px)}
+ #gameview#gameview .mtg__field .mtgcard{max-width:min(9.8dvh,110px)}
+ #gameview#gameview .mtg__status{grid-area:status}
+ #gameview#gameview .mtg__hand{grid-area:hand;display:flex!important;flex-wrap:nowrap!important;justify-content:center;gap:5px;padding:8px}
+ #gameview#gameview .mtg__hand .mtg-hand-fan>*{--size:min(8.3vw,12.8dvh,116px)}
+ #gameview#gameview .mtg__ctrl:empty{display:none}
+}
+@media(max-width:759px){
+ #gameview .kp-shake{font-size:19px}
+ #gameview .v6wrap :is(.v6board,.v6grid){margin-inline:auto}
+}
+
+@media(min-width:1024px){
+ #gameview#gameview #gv-body>.memgrid{width:min(100%,calc(100dvh - 280px))!important;max-width:100%!important}
+ #gameview#gameview #gv-body>.sol{width:min(100%,155dvh)!important}
+ #gameview#gameview #gv-body>:is(.sudgrid,.v6grid,.c2grid,.slgrid,.flgrid,.sngrid,.mzgrid,.msgrid,.bpgrid,.wkboard,.odgrid,.fmgrid,.peggrid,.nggrid,.bggrid,.sxgrid):not([style*="height"]){max-width:min(100%,calc(100dvh - 340px))!important;margin-inline:auto!important}
+ #gameview#gameview #gv-body>.boardwrap:not(.is-zoomed) .board{max-width:min(100%,82dvh)!important}
+ #gameview#gameview #gv-body>.yutboardwrap{width:min(92vw,calc(100dvh - 350px))!important}
+ #gameview#gameview .mtg__field:has(>.mtg-fan:nth-child(13)) .mtgcard{max-width:6.3dvh}
+}
+@media(max-width:759px){
+ #gameview#gameview #gv-body :is(.v6grid,.v6board){align-self:center!important;margin-inline:auto!important}
+}
+@media(min-width:1024px){
+ #gameview#gameview #gv-body :is(.v6grid,.v6board){align-self:center;margin-inline:auto!important}
+ #gameview#gameview #gv-body>.v6grid:only-of-type{justify-self:center}
+ #gameview#gameview #gv-body :is(.v6grid,.sudgrid,.slgrid,.msgrid,.c2grid,.wkboard,.peggrid,.odgrid,.nggrid,.flgrid,.fmgrid,.bpgrid,.sngrid,.mzgrid,.bggrid,.sxgrid){zoom:clamp(1,calc(100dvh / 790px),1.36)}
+ #gameview#gameview #gv-body .mtg__hand .mtg-hand-fan{min-width:0;flex:0 1 auto}
+}
+@media(min-width:1024px) and (min-height:950px){
+ #gameview#gameview #gv-body :is(.v6grid,.sudgrid,.slgrid,.msgrid,.c2grid,.wkboard,.peggrid,.odgrid,.nggrid,.flgrid,.fmgrid,.bpgrid,.sngrid,.mzgrid,.bggrid,.sxgrid){zoom:1.3}
+}
+#gameview#gameview #gv-body .v6row:has(>.v6grid)> .v6grid{margin-inline:0!important}
+#gameview#gameview #gv-body .v6row:has(>.v6grid){justify-content:center!important}
