@@ -4434,7 +4434,7 @@
       var base6 = (location.hostname && location.hostname.indexOf("gameok") >= 0) ? "https://korenart.kr" : "";
       var v6 = "?v=20261227pin51";
       if (!document.getElementById("kpin6-css")) { var l6 = document.createElement("link"); l6.id = "kpin6-css"; l6.rel = "stylesheet"; l6.href = base6 + "/store/assets/js/pin6-wire.css" + v6; (document.head || document.documentElement).appendChild(l6); }
-      if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js?v=ka20-4d0ffded981a4c19"; s6.defer = true; document.head.appendChild(s6); }
+      if (!window.KorenartPin6 && !document.getElementById("kpin6-js")) { var s6 = document.createElement("script"); s6.id = "kpin6-js"; s6.src = base6 + "/store/assets/js/pin6-wire.js?v=ka20-aa6dfab0c3fbf4c8"; s6.defer = true; document.head.appendChild(s6); }
     } catch (eKP6L) {}
   })();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

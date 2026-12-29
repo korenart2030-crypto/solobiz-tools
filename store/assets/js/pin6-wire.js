@@ -447,16 +447,81 @@
         var __remEl = ov.querySelector('#kpin6-remember');
     var __remember = __remEl ? !!__remEl.checked : true;   /* 기본 ON */
     api("pin_login", { email: em, pin: pin, lang: lg, remember_device: __remember }).then(function (data) {
-          if(OV!==ov || pending!==loginAttempt)return;
+          completeLogin(data, __remember);
+        }).catch(function (err) {
+          if (!current()) return;
+          var code = String(err.code || '').toUpperCase();
+          if (['EMAIL_NOT_REGISTERED','MEMBER_NOT_FOUND','EMAIL_NOT_FOUND','NOT_REGISTERED','PIN_NOT_SET','NOT_SET'].indexOf(code)<0) return handleErr(err);
+          var known = err.registered === true || err.member_exists === true;
+          var missing = err.registered === false || err.member_exists === false || !/^(PIN_)?NOT_SET$/.test(code);
+          var copy = {
+            ko:['아직 가입되지 않은 이메일이에요.','방금 누르신 6자리 번호로 바로 무료 등록할까요?','바로 무료 등록하기','개인정보 처리 및 주간 뉴스레터(광고 포함) 수신에 동의합니다.','가입된 이메일이에요. 아래 번호 재설정을 이용해 주세요.','새 이메일이라면'],
+            en:['This email isn’t registered yet.','Sign up free with the PIN you just entered?','Sign up free now','I agree to personal data processing and weekly emails including ads.','This email is registered. Use the PIN reset option below.','For a new email address:'],
+            ja:['まだ登録されていないメールアドレスです。','今入力した6桁の番号で無料登録しますか？','今すぐ無料登録','個人情報の取り扱いと広告を含む週刊メールの受信に同意します。','登録済みです。下の暗証番号の再設定をご利用ください。','新しいメールアドレスの場合、'],
+            zh:['這個電子郵件地址尚未註冊。','要用剛才輸入的六位數密碼免費註冊嗎？','立即免費註冊','我同意個人資料處理及接收每週電子報（含廣告）。','此信箱已註冊。請使用下方的密碼重設功能。','若是新的電子郵件地址，'],
+            de:['Diese E-Mail-Adresse ist noch nicht registriert.','Mit der eingegebenen PIN kostenlos registrieren?','Jetzt kostenlos registrieren','Ich stimme der Datenverarbeitung und dem wöchentlichen Newsletter mit Werbung zu.','Diese Adresse ist registriert. Bitte setzen Sie unten Ihre PIN zurück.','Für eine neue E-Mail-Adresse:'],
+            fr:['Cette adresse n’est pas encore inscrite.','Voulez-vous vous inscrire gratuitement avec le code saisi ?','S’inscrire gratuitement','J’accepte le traitement des données et la lettre hebdomadaire avec publicité.','Adresse déjà inscrite. Réinitialisez votre code ci-dessous.','Pour une nouvelle adresse :'],
+            es:['Este correo aún no está registrado.','¿Quieres registrarte gratis con el código que acabas de introducir?','Registrarme gratis','Acepto el tratamiento de datos y recibir el boletín semanal con publicidad.','Este correo ya está registrado. Restablece el código abajo.','Si es un correo nuevo:']
+          }[lg];
+          if (known) return handleErr({message:copy[4]});
+          clearTimeout(revealTimer); buf = ''; paint(false);
+          setMsg('', 'info');
+          var box = d.createElement('div');
+          box.style.cssText='grid-column:1/-1;max-height:100%;overflow:auto;text-align:left;font-size:15px;line-height:1.4';
+          box.innerHTML='<strong>'+esc(copy[missing?0:5])+' '+esc(copy[1])+'</strong><label style="display:block;margin:10px 0"><input type="checkbox" style="width:20px;height:20px;vertical-align:middle"> '+esc(copy[3])+'</label><button type="button" class="kpin6-register" disabled style="display:block;width:100%;min-height:46px;background:#10368b;color:white;border-radius:10px;font-weight:bold">'+esc(copy[2])+'</button>';
+          var yes = box.querySelector('input'), signup = box.querySelector('button');
+          var emailInput = ov.querySelector('#kpin6-email');
+          var oldPad = padEl;
+          var parent = oldPad.parentNode;
+          var panel = d.createElement('div'); panel.className = 'kpin6-pad';
+          panel.style.display='block'; panel.appendChild(box);
+          parent.replaceChild(panel,oldPad);
+          function restore(){
+            if(panel.parentNode) parent.replaceChild(oldPad,panel);
+            emailInput.removeEventListener('input', cancel);
+            pin=''; setBusy(false);
+          }
+          function cancel(){restore();setMsg('');}
+          emailInput.addEventListener('input',cancel);
+          yes.onchange=function(){signup.disabled=!yes.checked;};
+          signup.onclick=function(){
+            if(!current() || !pin || !yes.checked || signup.disabled)return;
+            signup.disabled=true;yes.disabled=true;
+            var remember=__remEl ? __remEl.checked : true;
+            var payload={email:em,lang:lg,interests:['book'],consent_privacy:true,consent_newsletter:true};
+            var ref=w.KPInviteCode && w.KPInviteCode(); if(ref)payload.referred_by=ref;
+            setMsg(T('working',lg),'info');
+            api('signup',payload).then(function(account){
+              if(!current())return;
+              if(!account.token)throw {code:'SERVER_ERROR'};
+              lsDel('korenart_ref_v1');lsDel('korenart_ref_code_v1');
+              return api('pin_set',{token:account.token,pin:pin,lang:lg,remember_device:remember}).then(function(saved){
+                pin='';
+                if(!current())return;
+                completeLogin(Object.assign({},account,saved,{token:account.token}),remember);
+              },function(){
+                pin='';
+                if(current())promptSetPin(account.token,lg);
+              });
+            }).catch(function(e){
+              if(!current())return;
+              restore();
+              handleErr(e.code==='EMAIL_EXISTS'?{message:copy[4]}:e);
+            });
+          };
+        });
+        function current(){return OV===ov && pending===loginAttempt && ov.querySelector('#kpin6-email').value.trim()===em;}
+        function completeLogin(data,remember){
+          if(!current())return;
           setBusy(false);
-      if (__remember) { saveDevice(data.device_token, data.device_id); if(data.device_token)lsSet(LS_DEVICE+"_email",em.toLowerCase()); }
-      else { lsDel(LS_DEVICE); lsDel(LS_DEVICE+"_email"); lsDel(LS_DEVICE_ID); }
+          if (remember && data.device_token) { saveDevice(data.device_token,data.device_id); lsSet(LS_DEVICE+'_email',em.toLowerCase()); }
+          else clearDevice();
           try { memberApi().setSession(data.token, data.member); } catch (e) {}
           toast(data.message || T("ok_set", lg));
           closeOv();
           if (opts.onDone) opts.onDone(data);
           finishLogin(data,opts);
-        }).catch(handleErr);
+        }
         return;
       }
       if (mode === "set") {

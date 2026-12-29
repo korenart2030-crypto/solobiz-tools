@@ -462,7 +462,7 @@
       }
       paint(remain);
       var sec = Math.ceil(remain);
-      if (remain <= 5.001 && sec !== lastTickSec) { lastTickSec = sec; if (KP.sfx) KP.sfx.play('tick'); }
+      if (sec <= 5 && sec !== lastTickSec) { lastTickSec = sec; if (KP.sfx) KP.sfx.play('tick', sec); }
     }
     step.__kpKeepAlive = true;
     paint(total);
@@ -3964,8 +3964,8 @@
 
   var GRACE_CFG = { card: 11000, board: 22000 };
   var COUNT_CFG = { card: 10000, board: 15000 };
-  var LOW_CFG = { card: 3000, board: 5000 };
-  var SOFT_CFG = { card: 3000, board: 3000 };
+  var LOW_CFG = { card: 5000, board: 5000 };
+  var SOFT_CFG = { card: 5000, board: 3000 };
   var IDLE_CFG = { card: GRACE_CFG.card + COUNT_CFG.card, board: GRACE_CFG.board + COUNT_CFG.board };
   function countdownEl() {
     if (idle.overlay && idle.overlay.parentNode) return idle.overlay;
@@ -4104,7 +4104,7 @@
       el.setAttribute('aria-label', '⏱ ' + lbl + ' ' + num + 's');
       var numEl = el.querySelector('.kpc__num');
       var low = remain <= (LOW_CFG[kind] || 5000);
-      var soft3 = remain <= (SOFT_CFG[kind] || 3000);
+      var softWarning = remain <= (SOFT_CFG[kind] || 3000);
       try { el.hidden = false; } catch (eH0) {}
       try {
         var sheet = document.querySelector('#gameview .gv-sheet');
@@ -4151,15 +4151,15 @@
       if (idle.shown !== num) {
         numEl.textContent = String(num);
         el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick');
-        if (soft3) { try { if (KP.sfx) KP.sfx.play('tick'); } catch (e) {} }
+        if (softWarning) { try { if (KP.sfx) KP.sfx.play('tick', num); } catch (e) {} }
       }
       el.classList.toggle('is-low', low);
-      el.classList.toggle('is-soft', soft3);
+      el.classList.toggle('is-soft', softWarning);
       el.hidden = false;
       try { document.body.classList.add('kp-cd-on'); } catch (eCB2) {}
       el.setAttribute('data-kp-cd', String(num));
       el.setAttribute('data-kp-cd-low', low ? '1' : '0');
-      el.setAttribute('data-kp-cd-soft', soft3 ? '1' : '0');
+      el.setAttribute('data-kp-cd-soft', softWarning ? '1' : '0');
       idle.shown = num;
     } catch (e) {}
   }

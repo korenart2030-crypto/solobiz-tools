@@ -60,7 +60,7 @@
     return ac;
   }
   function resume() {
-    try { var c = getCtx(); if (c && c.state === 'suspended' && c.resume) c.resume(); } catch (e) {}
+    try { var c = getCtx(); if (c && c.state === 'suspended' && c.resume) { var pending=c.resume(); if(pending && pending.catch) pending.catch(function(){}); } } catch (e) {}
   }
   /* ---------- 합성 헬퍼 ---------- */
   function tone(c, freq, dur, type, vol, when, endFreq) {
@@ -212,8 +212,11 @@
     select: function (c) { tone(c, 880, 0.04, 'triangle', 0.14, 0, 1100); },
     check: function (c) { /* 장군! 두 음 경보 */ tone(c, 988, 0.09, 'square', 0.16, 0); tone(c, 1319, 0.14, 'square', 0.18, 0.1); noise(c, 0.04, 3000, 1.6, 0.24, 0.02); },
     bounce: function (c) { tone(c, 880, 0.045, 'square', 0.12, 0, 660); },
-    tick: function (c) { /* 타임어택 마지막 5초 째깍 */ tone(c, 1250, 0.04, 'square', 0.17, 0, 1050); noise(c, 0.016, 4200, 2.4, 0.22); },
-    timeup: function (c) { /* 시간 초과 */ tone(c, 660, 0.14, 'triangle', 0.28, 0); tone(c, 520, 0.14, 'triangle', 0.25, 0.14); tone(c, 330, 0.36, 'sawtooth', 0.2, 0.28, 140); },
+    tick: function (c, seconds) {
+      var urgent = seconds === 1;
+      tone(c, urgent ? 1560 : 1190, 0.11, 'triangle', urgent ? 0.72 : 0.65, 0, urgent ? 1420 : 1030);
+    },
+    timeup: function (c) { /* 시간 초과 */ tone(c, 660, 0.14, 'triangle', 0.50, 0); tone(c, 520, 0.14, 'triangle', 0.43, 0.14); tone(c, 330, 0.36, 'sawtooth', 0.2, 0.28, 140); },
     /* ---- 2026-12-21 polish: 리얼 키·종이·주사위 컵·윷·팡파레 · 박수 ---- */
     key: function (c) { /* 기계식 키보드 '딸깍' */
       noise(c, 0.01, 3200, 3.2, 0.32);
@@ -393,17 +396,18 @@
     } catch (e) { return false; }
   }
   var lastPlay = { n: '', t: 0 };
-  function playSynth(name) {
+  function playSynth(name, seconds) {
     if (!enabled) return;
     try {
       var c = getCtx(); if (!c) return;
       resume();
       var fn = SOUNDS[name] || SOUNDS.click;
-      fn(c);
+      fn(c, seconds);
     } catch (e) {}
   }
-  function play(name) {
+  function play(name, seconds) {
     if (!enabled) return;
+    if (name === "tick") return playSynth(name, seconds);
     if (CLIPS[name]) { speakClip(name); return; }
     try {
       var now = Date.now();

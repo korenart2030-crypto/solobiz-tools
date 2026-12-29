@@ -4184,10 +4184,22 @@ html:has(body.playing){scroll-behavior:auto!important}
 #gameview .mtg__hand .mtg-hand-fan>*+*{margin-left:calc(-.18 * var(--size))}
 @media(min-width:760px){#gameview .mtg__hand .mtg-hand-fan>*{--size:min(8.85cqw,8.8dvh,82px)}}
 #gameview .mtg__hand .mtg-hand-fan>.mtgcard:not(:disabled):is(:hover,:active){transform:rotate(var(--fan-turn,0deg))}
-#gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self){animation:none!important;outline:2px solid #ffc82f;outline-offset:0;box-shadow:0 0 0 3px #814811,0 2px 6px #0005}
-#gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self).is-match-strong,#gameview .mtg__hand .mtgcard:focus-visible{outline:3px solid #ffdf61;box-shadow:0 0 0 5px #945a00,0 3px 9px #0006;z-index:4}
+#gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self){
+  outline:4px solid #FFE600;outline-offset:0;
+  box-shadow:0 0 0 2px #141414,0 0 0 6px #FFE600,0 0 18px rgba(255,230,0,.95);
+  animation:hwMatchGlow 1.65s ease-in-out infinite!important;
+}
+@keyframes hwMatchGlow{50%{box-shadow:0 0 0 2px #141414,0 0 0 6px #FFE600,0 0 10px rgba(255,230,0,.55)}}
+#gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self):is(.is-match-strong,:hover,:focus-visible),
+#gameview .mtg .mtg__hand .mtgcard:focus-visible{
+  outline:5px solid #FFE600;outline-offset:0;z-index:5;
+  box-shadow:0 0 0 7px #141414,0 0 0 9px #FFE600,0 0 22px #ffe600!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #gameview .mtg .mtgcard:is(.hw-match-hint,.hw-match-self){animation:none!important}
+}
 #gameview .mtg-mark{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);padding:2px 4px;background:#172634;color:#fff;border-radius:5px;font:800 11px/1.15 system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px #0006;z-index:2}
-#gameview .mtg .hw-match-self .mtg-mark,#gameview .mtg-fan:has(.hw-match-hint) .mtg-mark{background:#ffda64;color:#382102}
+#gameview .mtg .mtg-mark{background:#FFE600;color:#111}
 #gameview .mtg .mtgcard img.hwsvg,#gameview .mtg .mtgmini img.hwsvg,.mtgmodal img.hwsvg,.mtgfly img.hwsvg{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px;user-select:none;pointer-events:none}
 #gameview .mtg .mtg__got .mtgzone{flex-direction:column;align-items:stretch;gap:1px;padding:2px 4px 3px}
 #gameview .mtg .mtg__got .mtgzone__cards{display:block;position:relative;overflow:visible;height:clamp(25px,4.3dvh,43px);min-height:0;max-height:none;width:100%}
