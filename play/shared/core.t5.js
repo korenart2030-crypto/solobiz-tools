@@ -1482,6 +1482,7 @@
     } catch (_) { return true; }
   }
   KP.renderAd = function (host) {
+    if(host&&host.id==='hub-ad-top')return;
     if (!host || !/^(hub-ad|hub-ad-top)$/.test(host.id) || !host.closest('#hub')) return;
     function retire() {
       if (host.__cancelAd) host.__cancelAd();
@@ -1532,13 +1533,117 @@
   };
 
   var playBreaksReady = false, detailBreakKind = '';
-  function roundPartner(box,ctx){
-    // Result controls remain first. No advertising on the interactive board.
-    try{
-      if(skipGameAds()||!window.KPV15||!window.KPV15.partner)return;
-      window.KPV15.partner(box,Math.max(0,Number(ctx.stage)||0));
-    }catch(_){}
+  var adTurn=0;
+  function rText(){
+    return ({
+      ko:'자주 찾는 게임|광고|AI 정밀 인생 상담|반려친구 간식팩|멈춤|나가기|지금 바로|잔고에 맞는 방|방으로 이동|판돈이 부족해요',
+      en:'Recent & popular|Ad|AI life guidance|Pet treats|Pause|Exit|Play now|Within your balance|Join table|Insufficient balance',
+      ja:'よく遊ぶゲーム|広告|AI人生相談|ペットのおやつ|停止|退出|今すぐ|残高で遊べる部屋|部屋へ移動|残高が足りません',
+      zh:'常玩與熱門遊戲|廣告|AI 深度人生諮詢|寵物點心包|暫停|離開|立即開始|餘額可玩的房間|進入房間|餘額不足',
+      de:'Zuletzt gespielt & beliebt|Anzeige|KI-Lebensberatung|Tierleckerlis|Pause|Verlassen|Jetzt spielen|Verfügbarer Einsatz|Zum Tisch|Guthaben zu gering',
+      fr:'Jeux récents et populaires|Publicité|Conseil de vie par IA|Friandises pour animaux|Pause|Quitter|Jouer|Mise accessible|Changer de table|Solde insuffisant',
+      es:'Recientes y populares|Anuncio|Orientación con IA|Premios para mascotas|Pausa|Salir|Jugar ya|Apuesta disponible|Ir a la mesa|Saldo insuficiente'
+    }[KP.lang]).split('|');
   }
+  function houseSlot(place){
+    var t=rText(),pet=place==='round'&&adTurn++%2;
+    return KP.h('aside',{class:'kp-r-ad kp-r-'+place},[
+      KP.h('small',{text:t[1]}), KP.h('a',{href:pet?'/pet/'+KP.lang+'/':'/play/fortune/'+KP.lang+'/consult/',text:t[pet?3:2]})
+    ]);
+  }
+  function quickGames(){
+    var hub=document.getElementById('hub');
+    if(!hub||!KP.nyang||!Object.keys(KP.games).length)return;
+    var section=hub.querySelector('.kp-quick');
+    if(!section){
+      section=KP.h('section',{class:'kp-quick'});
+      hub.prepend(section);
+      ['.hero','#recent-favs'].forEach(function(q){var el=document.querySelector('body>'+q);if(el)hub.appendChild(el);});
+    }
+    var t=rText(), cards=KP.h('div',{class:'kp-six'});
+    KP.clear(section);
+    section.appendChild(KP.h('div',{class:'kp-quick-head'},[KP.h('strong',{text:t[0]}),KP.h('span',{text:'🪙 '+KP.nyang.fmt(KP.nyang.bal())})]));
+    if(!skipGameAds())section.appendChild(houseSlot('top'));
+    var seen=new Set();
+    favRead().concat(['hwatu','chess','gomoku','solitaire','mahjong','sudoku','g2048'],Object.keys(KP.games)).forEach(function(id){
+      if(seen.size>=6||seen.has(id)||!KP.games[id])return;
+      var card=hubCard(id);if(!card)return;
+      var title=card.querySelector('.gcard__title');
+      if(!title)return;
+      seen.add(id);
+      var ico=card.querySelector('.gcard__ico');
+      cards.appendChild(KP.h('button',{type:'button',onclick:function(){card.click();}},[
+        KP.h('span',{'aria-hidden':'true',text:ico&&ico.textContent.trim()||'🎮'}),KP.h('b',{text:title.textContent})
+      ]));
+    });
+    section.appendChild(cards);
+  }
+  function startQuick(){
+    quickGames();
+    var cats=document.getElementById('hub-cats');
+    if(cats && cats.querySelector('[data-hub-cat]')){
+      var select=KP.h('select',{class:'kp-r-category','aria-label':cats.getAttribute('aria-label')});
+      var tabs=Array.from(cats.querySelectorAll('[data-hub-cat]'));
+      tabs.forEach(function(tab,i){select.appendChild(KP.h('option',{value:String(i),text:tab.textContent.trim()}));});
+      function sync(){select.selectedIndex=Math.max(0,tabs.findIndex(function(tab){return tab.getAttribute('aria-selected')==='true';}));}
+      select.onchange=function(){tabs[select.selectedIndex].click();};
+      cats.after(select);sync();
+      new MutationObserver(sync).observe(cats,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+    }
+    if(KP.nyang)KP.nyang.onChange(quickGames);
+    new MutationObserver(function(){var s=document.querySelector('.kp-quick');if(s && !!s.querySelector('.kp-r-ad')===skipGameAds())quickGames();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startQuick,{once:true});else setTimeout(startQuick,0);
+  window.addEventListener('load',quickGames,{once:true});
+  function roundPartner(box,ctx){
+    if(!ctx||ctx.duel||KP.room&&KP.room.leaveAfter())return;
+    var t=rText(),target=ctx.stage+1<ctx.stageCount?ctx.stage+1:ctx.stage;
+    var ctr=box.querySelector('.ctrls'),owner=KP.cur;
+    if(!ctr)return;
+    var group=KP.h('div',{class:'kp-r-actions'}), timer,stopped=false,ended=false;
+    function btn(text,fn){return KP.h('button',{type:'button',class:'btn',onclick:fn},text);}
+    var pause=btn(t[4],stop),exit=btn(t[5],function(){stop();KP.exitGame();}),now=btn(t[6],function(){go(target);});
+    var clock=KP.h('b',{text:'4'});
+    function stop(){clearInterval(timer);stopped=true;pause.hidden=true;clock.hidden=true;}
+    function can(n){return APP_MODE||!KP.room||!KP.nyang||KP.nyang.bal()>=KP.room.minStake(ctx.id,n);}
+    function poor(){
+      stop();
+      var alt=KP.room.highestAffordable(ctx.id);
+      KP.clear(group);
+      group.appendChild(KP.h('strong',{text:alt?t[7]+' · '+KP.nyang.fmt(alt.stake):t[9]}));
+      if(alt)group.appendChild(btn(KP.nyang.fmt(alt.stake)+' '+t[8],function(){go(alt.stage);}));
+      group.appendChild(exit);
+      if(!alt && KP.room.openAllIn) group.appendChild(btn(KP.t('nyangExchangeShort'),function(){KP.nyang.openExchange(ctx.id);}));
+    }
+    function go(n){
+      if(ended||!box.isConnected||owner!==KP.cur)return;
+      stop();
+      if(!can(n))return poor();
+      ended=true;
+      kpNextChecked(ctx,n);
+    }
+    function begin(){
+      if(owner!==KP.cur||!box.isConnected||box.hidden)return;
+      if(!skipGameAds())box.insertBefore(houseSlot('round'),ctr);
+      ctr.querySelectorAll('[data-kn-again],[data-kn-next]').forEach(function(e){e.remove();});
+      box.insertBefore(group,ctr);
+      group.append(clock,pause,now,exit);
+      if(!can(target)||!can(ctx.stage))return poor();
+      box.addEventListener('focusin',function(e){if(e.target.matches('input,textarea,select'))stop();});
+      box.addEventListener('click',function(e){if(e.target.closest('a,.rvquick,[data-result-close]'))stop();});
+      var deadline=performance.now()+4000;
+      timer=setInterval(function(){
+        if(stopped||document.hidden||owner!==KP.cur||!box.isConnected||!box.getClientRects().length)return stop();
+        if(!can(target)||!can(ctx.stage))return poor();
+        var left=deadline-performance.now();
+        if(left<=0)go(target);
+        else clock.textContent=Math.ceil(left/1000);
+      },100);
+    }
+    requestAnimationFrame(begin);
+  }
+
+
   function placePlayBreak(parent, before, slot, kind) {
     if (!parent) return;
     if (before) {
@@ -2977,7 +3082,7 @@
     var i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1);
     arr.unshift(id);
     favWrite(arr);
-    renderFavBar();
+    renderFavBar();quickGames();
   }
   KP.favAdd = favAdd;
   KP.favList = favRead;

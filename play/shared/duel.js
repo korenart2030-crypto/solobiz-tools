@@ -535,13 +535,13 @@
         KP.nyang.sub(loss); delta = -loss;
       } else delta = 0;
       big.rounds++;
-      var facts=info&&info.nyang||{},mult=facts.mult>1?facts.mult:1;
-      receipt(box,delta,stake,mult,facts.score/mult);
+      var facts=info&&info.nyang||{},mult=stakeCfg(ctx.id).perPoint && facts.mult>1 && stake%facts.mult===0?facts.mult:1;
+      receipt(box,delta,stake,mult,stakeCfg(ctx.id).perPoint?facts.score/mult:0);
       if(box&&box.querySelector('.ctrls'))box.insertBefore(vipStripEl(),box.querySelector('.ctrls'));
       KP.nyang.refresh();
       /* 잔고 소진(올인)·다음 판 부족: 별도 모달로 바로 튕기지 않고 결과 화면 안에서 패배+올인 연출을 먼저 보여준다 */
       if (outcome !== 'draw' && KP.nyang.bal() < minStake(ctx.id, stage0)) {
-        if (box) fillBrokeBox(box, ctx.id, stage0, 'big');
+        if (box) box.setAttribute('data-allin-defeat','1');
         else setTimeout(function () { openAllIn(ctx.id, stage0, 'big'); }, 500);
       }
       return true;
