@@ -27,7 +27,13 @@
     var prev = active;
     active = null;
     loading = null;
-    if (prev) prev.pause();
+    if (prev) {
+      prev.pause();
+      if (prev.petWelcome && prev.petNotice) {
+        prev.petNotice.removeAttribute('data-welcome-playing');
+        queueMicrotask(function () { prev.petNotice.dispatchEvent(new Event('kp-welcome-ended')); });
+      }
+    }
   }
   function play(cue, cb, retry) {
     var reason = blocked();
@@ -105,6 +111,8 @@
         } catch (_) { stop(); }
       };
       a.petNotice = notice;
+      a.petWelcome = cue === 'welcome';
+      if (a.petWelcome && notice) notice.setAttribute('data-welcome-playing', '');
       var end = new Date();
       end.setHours(22, 0, 0, 0);
       cutoff = setTimeout(stop, Math.max(0, end.getTime() - Date.now()));
