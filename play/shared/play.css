@@ -4428,3 +4428,56 @@ html body #gameview#gameview #gv-roombar .kp-money~.roombar:not(.roombar--duel){
 }
 #gameview#gameview #gv-body .v6row:has(>.v6grid)> .v6grid{margin-inline:0!important}
 #gameview#gameview #gv-body .v6row:has(>.v6grid){justify-content:center!important}
+
+body:not(.playing) #hub:not([hidden]):has(.kp-quick){display:flex;flex-direction:column}
+#hub>.kp-quick{order:-3;width:100%;padding:4px 0}
+#hub>.sec:has(#hub-tools){order:-2;margin-top:0}
+#hub:has(.kp-quick) :is(#hub-ad-top,#sec-games,#sec-games+.sec__lead,#hub-house-line){display:none!important}
+.kp-quick-head,.kp-r-ad{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kp-quick-head{min-height:38px;font-size:clamp(14px,3.7vw,19px)}
+.kp-quick-head span{white-space:nowrap;border-radius:18px;padding:4px 8px;background:#fff0c8;color:#573700}
+.kp-r-ad{box-sizing:border-box;justify-content:center;text-align:center;min-height:64px;height:68px;padding:6px 14px;border:1px solid #a9b9cd;background:#f3f7fc;color:#304155;border-radius:8px}
+.kp-r-ad a{font-size:16px;color:#143c75;text-decoration:underline}
+.kp-r-ad small{font-size:12px}
+.kp-six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}
+.kp-six button{border:1px solid #b7c8df;border-radius:12px;color:#152e59;background:white;min-height:90px;cursor:pointer;font-size:15px;padding:6px 3px;line-height:1.23;overflow-wrap:anywhere}
+.kp-six button:hover{background:#edf5ff}
+.kp-six span{display:block;font-size:26px;margin-bottom:4px}
+#hub:has(.kp-quick) #hub-tools{display:flex!important;gap:6px;flex-wrap:nowrap!important;align-items:center}
+#hub:has(.kp-quick) .hubsearch{flex:0 0 32%;min-width:0}
+#hub:has(.kp-quick) .hubcats{display:flex;min-width:0;flex-wrap:nowrap;overflow:auto}
+#hub:has(.kp-quick) .hubcats>*{flex:none}
+#gameview .kp-r-round{margin:26px 0!important;flex:none}
+#gameview .kp-r-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+#gameview .kp-r-actions strong{width:100%}
+#gameview .kp-r-actions button{min-height:44px;padding:6px 10px;font-size:15px}
+#gameview .kp-r-actions button:nth-last-child(2){background:#133e90;color:white}
+#gameview .kp-r-actions [hidden]{display:none!important}
+html:is(.kn-adfree,.mz-adfree,.kpv15-paid,.kp-adfree-trial) body :is(.kp-r-ad,#hub .affslot,#hub .adfree,#hub .ad-slot,#hub .kp-inline,#hub #kp-spot-wrap,#hub .house-line,#hub .g5,#hub #ai-consult-hub,#hub .vipbanner,#hub #unlockbar,#gameview .vipstrip,#gameview [data-kp-promo]){display:none!important}
+@media(max-width:759px){
+ .kp-six{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #hub:has(.kp-quick) #hub-tools .hubmeta{flex:none;width:auto}
+ #hub:has(.kp-quick) #hub-count{display:none}
+}
+
+html body #hub>.hero{overflow:clip}
+html body #gameview .result:has(.kp-r-actions) :is([data-kp-promo],.vipstrip,.ctrls:has(.result__close:only-child)){display:none!important}
+html body #gameview .result:has(.kp-r-actions)>.kp-r-ad{margin:26px 0!important}
+html body #hub:has(.kp-quick) #hub-tools{display:grid!important;grid-template-columns:minmax(100px,1fr) minmax(110px,3fr) auto}
+html body #hub:has(.kp-quick) #hub-tools :is(.hubsearch,.hubcats,.hubmeta){min-width:0!important;width:100%!important;overflow-x:auto}
+html body #hub:has(.kp-quick) #hub-tools .hubcats{scrollbar-width:thin}
+@media(max-width:759px){
+ html body #hub:has(.kp-quick) #hub-tools{grid-template-columns:36% minmax(0,1fr) auto}
+ html body #hub:has(.kp-quick) #hub-sort{font-size:13px;padding-inline:5px}
+}
+
+html:is(.kn-adfree,.mz-adfree,.kpv15-paid,.kp-adfree-trial) body #hub .gcard__free{display:none!important}
+#hub .kp-r-category{display:none}
+html body main#hub #hub-tools#hub-tools>*{grid-column:auto!important;grid-row:auto!important;margin:0!important;min-width:0!important}
+@media(max-width:759px){
+ html body main#hub #hub-tools#hub-tools:has(.kp-r-category){display:grid!important;grid-template-columns:1fr 1fr minmax(60px,auto)!important;gap:4px!important}
+ html body main#hub #hub-tools#hub-tools .kp-r-category{display:block;width:100%;font:inherit;font-size:14px;border:1px solid #bacbe2;border-radius:10px;color:#123777;background:white;min-height:44px}
+ html body main#hub #hub-tools#hub-tools:has(.kp-r-category) #hub-cats{display:none!important}
+ html body main#hub #hub-tools#hub-tools .hubmeta{padding:0!important}
+ html body main#hub #hub-tools#hub-tools .hubsearch__in{width:100%!important;font-size:14px!important;min-height:44px}
+}
