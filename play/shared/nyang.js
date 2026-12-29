@@ -265,7 +265,7 @@
         if (j && j.ok && j.granted) {
           sp.n = (Number(sp.n) || 0) + 1; o.stagePlay = sp; save(o);
           nyApplyServerBalance(j); refresh();
-          return num(j.amount_man) || STAGE_PARTICIPATE;
+          return num(j.amount_man) || 0;
         }
         return 0;
       }
