@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v78-20261229pr103t';
+const CACHE = 'korenart-pwa-v79-20261229pr103u';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
