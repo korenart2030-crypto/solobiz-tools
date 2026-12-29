@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v70-20261229locale';
+const CACHE = 'korenart-play-pwa-v71-20261229locale-pr103l';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -60,7 +60,7 @@ const CORE = [
   '/play/shared/master-frame.mf5.js?v=ka20-830e07f430c4f8ec',
   './__app-start-sync.html',
   '/play/shared/lang.js?v=ka20-1bb819d785f0ebf0',
-  '/play/shared/appmode.js?v=ka20-c84e7571f5d430db',
+  '/play/shared/appmode.js?v=ka20-9da2279da8a6b80a',
   '/play/shared/exit-guard.js?v=ka20-fe3ec1ce5d99c34a',
   '/play/shared/core.t5.js?v=ka20-7a145c1c99eed284',
   '/play/shared/art.js?v=ka20-dd11432836409681',
@@ -271,7 +271,7 @@ const PAGE_REVISIONS = {
   "/play/shared/master-frame.css": "ka20-7d192969940b936f",
   "/play/shared/master-frame.mf5.js": "ka20-830e07f430c4f8ec",
   "/play/shared/lang.js": "ka20-1bb819d785f0ebf0",
-  "/play/shared/appmode.js": "ka20-c84e7571f5d430db",
+  "/play/shared/appmode.js": "ka20-9da2279da8a6b80a",
   "/play/shared/exit-guard.js": "ka20-fe3ec1ce5d99c34a",
   "/play/shared/core.t5.js": "ka20-7a145c1c99eed284",
   "/play/shared/art.js": "ka20-dd11432836409681",
