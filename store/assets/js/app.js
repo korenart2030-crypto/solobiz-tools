@@ -547,7 +547,7 @@
       items: [
         { slug: "en/us-credit-mortgage", cover: "us-credit-mortgage-card-v5.webp?v=20261227v2", t: "US Credit Score 800+, Debt Payoff & Mortgage Mastery Kit", s: "Debt Avalanche/Snowball + Mortgage Refinance Calculator — 2027 English edition", p: "$4.99", free: false },
         { slug: "en/us-freelancer-tax", cover: "us-freelancer-tax-card-v5.webp?v=20261227v2", t: "US Freelancer, 1099 & LLC Tax Deductions + Bookkeeping Kit", s: "Quarterly Tax Estimator + LLC vs S-Corp Calculator — 2027 English edition", p: "$4.99", free: false },
-        { slug: "en/ai-workflow", cover: "ai-workflow-en-card-v5.webp?v=20261227v2", t: "AI Workflow Automation — 12 ChatGPT & Excel Workflows", s: "Not prompts — procedures that finish: 4 rules and 12 workflows you can run tomorrow", p: "US$3.99", free: false }
+        { slug: "en/ai-workflow", cover: "ai-workflow-en-card-v6.webp?v=20261227v2", t: "AI Workflow Automation — 12 ChatGPT & Excel Workflows", s: "Not prompts — procedures that finish: 4 rules and 12 workflows you can run tomorrow", p: "US$3.99", free: false }
       ] },
     jp: { h: "🔥 いま最も売れている代表3点",
       small: "先に売れる3点 — 表紙を押すと中身のプレビューが開きます。",
