@@ -133,27 +133,19 @@
     };
   }
   function lockedMonthCount(st, m) { var n = 0; st.field.forEach(function (c) { if (c.locked && c.m === m) n++; }); return n; }
-  /* 흔들기: 자기 턴에 손에 같은 달 3장 + 바닥에 그 달 패 없음 → 선언 가능(선택). 초기 손패는 자동 감지 */
-  function detectDecl(st) {
-    ['p', 'a'].forEach(function (who) {
-      var cnt = {}, hand = who === 'p' ? st.pHand : st.aHand;
-      hand.forEach(function (c) { cnt[c.m] = (cnt[c.m] || 0) + 1; });
-      Object.keys(cnt).forEach(function (k) {
-        var m = Number(k);
-        if (cnt[k] >= 3 && st.decl[who].indexOf(m) < 0 && !st.field.some(function (fc) { return fc.m === m && !fc.locked; })) st.decl[who].push(m);
-      });
-    });
-    return st;
-  }
-  /* 중도 흔들: 턴이 돌아왔을 때 손에 3장 + 바닥에 그 달 없음 → 선언 (새로 선언한 달 목록 반환) */
   function checkHundeul(st, who) {
-    var hand = who === 'p' ? st.pHand : st.aHand, out = [], cnt = {};
-    hand.forEach(function (c) { cnt[c.m] = (cnt[c.m] || 0) + 1; });
-    Object.keys(cnt).forEach(function (k) {
-      var m = Number(k);
-      if (cnt[k] >= 3 && st.decl[who].indexOf(m) < 0 && !st.field.some(function (fc) { return fc.m === m && !fc.locked; })) { st.decl[who].push(m); out.push(m); }
+    var counts={}, out=[];
+    (who==='p'?st.pHand:st.aHand).forEach(function(c){counts[c.m]=(counts[c.m]||0)+1;});
+    Object.keys(counts).forEach(function(k){
+      var m=Number(k);
+      if(counts[k]===3 && st.decl[who].indexOf(m)<0 &&
+         !(who==='p' && st.skipped && st.skipped[m]) && !st.field.some(function(c){return c.m===m;})) out.push(m);
     });
     return out;
+  }
+  function detectDecl(st) {
+    st.decl.a=st.decl.a.concat(checkHundeul(st,'a'));
+    return st;
   }
   function declHit(st, who, month) {
     /* 흔들어 둔 달의 4번째 패를 누가 가져갔는지 */
@@ -401,8 +393,8 @@
       wrap.__hwSkipEmpty = function () {
         try {
           if (!alive || st.over) return false;
-          if (phase === 'p_turn' && !st.pHand.length) { nextTurn('p'); return true; }
-          if (phase === 'a_turn' && !st.aHand.length) { nextTurn('a'); return true; }
+          if (phase === 'p_turn' && !st.pHand.length) { stockOnly('p'); return true; }
+          if (phase === 'a_turn' && !st.aHand.length) { stockOnly('a'); return true; }
         } catch (eSE) {}
         return false;
       };
@@ -531,6 +523,8 @@
         if (!alive) return;
         var p = scoreOf(st.pGot), a = scoreOf(st.aGot);
         scoreBar.textContent = '나 ' + p.total + '점 · AI ' + a.total + '점\n' + (st.goBy.length ? '나 ' + st.goP + '고 · AI ' + st.goA + '고' : st.target + '점부터 고/스톱');
+        if(st.decl.p.length)scoreBar.textContent+=' · 나 🫨 흔들';
+        if(st.decl.a.length)scoreBar.textContent+=' · AI 🫨 흔들';
         scoreBar.setAttribute('data-mtg-my-score', String(p.total));
         scoreBar.setAttribute('data-mtg-ai-score', String(a.total));
         /* AI (손패는 항상 뒷면) */
@@ -650,7 +644,7 @@
         else if (phase === 'a_turn') status.textContent = L('aiTurn');
         /* 2026-12-24 P0 (#72141 · #72159) 안전망 — 빈 손패로 내 차례가 표시되면 다음 틱에 즉시 턴을 넘긴다 */
         if (!st.over && phase === 'p_turn' && !st.pHand.length && alive) {
-          timer = setTimeout(safeFn(function () { if (alive && !st.over && phase === 'p_turn' && !st.pHand.length) nextTurn('p'); }, 'emptyHandHeal'), 0);
+          timer = setTimeout(safeFn(function () { if (alive && !st.over && phase === 'p_turn' && !st.pHand.length) stockOnly('p'); }, 'emptyHandHeal'), 0);
         }
         wrap.setAttribute('data-mtg-turn', st.over ? 'over' : (phase === 'modal_gostop' ? 'choice' : (phase === 'modal_choice' ? 'pick' : (phase === 'p_turn' ? 'p' : (phase === 'a_turn' ? 'a' : 'busy')))));
         wrap.setAttribute('data-mtg-over', st.over ? '1' : '0');
@@ -1096,7 +1090,7 @@
       function humanPlay(idx) {
         if (!alive || st.over || phase !== 'p_turn') return;
         /* 2026-12-24 P0 (#72141 · #72159) — 빈 손패로 내 차례가 오면(15초 만료 클릭 포함) 즉시 턴을 넘긴다 */
-        if (!st.pHand.length) { nextTurn('p'); return; }
+        if (!st.pHand.length) { stockOnly('p'); return; }
         if (idx < 0 || idx >= st.pHand.length) return;
         var card = st.pHand[idx];
         var matches = findMatches(st, card.m);
@@ -1126,9 +1120,10 @@
         try { wrap.setAttribute('data-mtg-turn', 'busy'); var hbs = handEl.querySelectorAll('button'); for (var hb = 0; hb < hbs.length; hb++) hbs[hb].disabled = true; } catch (e) {}
         var hand = who === 'p' ? st.pHand : st.aHand;
         if (handIdx < 0 || handIdx >= hand.length) handIdx = 0;
-        var card = hand.splice(handIdx, 1)[0];
-        var sameInHand = hand.filter(function (c) { return c.m === card.m; }).length; /* 낸 뒤 손에 남은 같은 달 패 수 */
-        var played = (who === 'p' ? '내 패 · ' : 'AI 패 · ') + cardLabel(card);
+        var onlyStock=hand.length===0;
+        var card = onlyStock ? null : hand.splice(handIdx, 1)[0];
+        var sameInHand = onlyStock ? 0 : hand.filter(function (c) { return c.m === card.m; }).length; /* 낸 뒤 손에 남은 같은 달 패 수 */
+        var played = onlyStock ? '' : (who === 'p' ? '내 패 · ' : 'AI 패 · ') + cardLabel(card);
         var before1 = flagsOf(st, who);
         var cs = cardSize();
         /* 낸 패의 시작 위치(내 손패 카드 / AI 손패 더미) */
@@ -1158,6 +1153,11 @@
         }
 
         /* 뻑 쌘 달의 4번째 패를 손에서 내면 뻑 3장을 회수한다 */
+        if(onlyStock){
+          logLine((who==='p'?'나':'AI')+' · 더미 뒤집기');
+          afterStep1();
+          return;
+        }
         if (lockedMonthCount(st, card.m) > 0) {
           ppeokTakeSelf = !!(st.ppeokBy && st.ppeokBy[card.m] === who);
           logLine(played + ' → 뻑 회수' + (ppeokTakeSelf ? ' (자뻑!)' : ''));
@@ -1204,7 +1204,7 @@
             return;
           }
           /* 쪽: 바닥에 짝 없이 내려놓은 손패와 뒤집은 패가 같은 달 → 둘 다 가져가고 상대 피 1장 */
-          if (!step1Took && ppeokTakeSelf === null && stockCard.m === card.m && st.field.length && st.field[st.field.length - 1].id === card.id) {
+          if (!onlyStock && !step1Took && ppeokTakeSelf === null && stockCard.m === card.m && st.field.length && st.field[st.field.length - 1].id === card.id) {
             logLine(Lf('drawCard', { card: cardLabel(stockCard) }) + ' → 쪽!');
             animateJjok(who, card, stockCard, stockRect, function () { finishEvents(true, stockCard, { jjok: true }); });
             return;
@@ -1456,19 +1456,56 @@
           return;
         }
         var nxt = prev === 'p' ? 'a' : 'p';
-        /* 2026-12-24 P0 (#72141 · #72159) — 폭탄 등으로 한쪽 손패가 0장이 되면
-           빈 손패 쪽에 턴이 멈춰 15초 초읽기가 무한 반복되던 문제: 손패가 있는 쪽으로 즉시 넘긴다. */
-        if (nxt === 'p' && !st.pHand.length) nxt = 'a';
-        if (nxt === 'a' && !st.aHand.length) nxt = 'p';
-        /* 중도 흔들기: 턴을 받은 사람이 같은 달 3장 + 바닥에 그 달 없음 → 선언 */
-        var nd = checkHundeul(st, nxt);
-        if (nd.length) {
-          fxShow((nxt === 'p' ? '흔들! ' : 'AI 흔들! ') + nd.map(function (m) { return m + '월'; }).join('·'), 'is-go');
-          actShow('🫨', nxt === 'p' ? '흔들!' : 'AI 흔들!', 'gogo');
-          if (st.decl[nxt].length >= 3) { timer = setTimeout(safeFn(function () { if (alive && !st.over) finishRound({ draw: false, settle: settle(st, nxt, 'chongtong') }); }, 'chong'), 700); return; }
+        if(!(nxt==='p'?st.pHand:st.aHand).length){
+          if(!st.stock.length)nxt=prev;
+          else return stockOnly(nxt);
         }
-        /* 2026-12-24 P0 (#72141 · #72159) — 다음 차례는 prev 가 아니라 nxt(손패가 있는 쪽) 기준으로 연다.
-           (prev='a' 인데 pHand 가 비어 nxt 가 'a' 로 남은 경우 p_turn 을 거치지 않고 AI 가 연속으로 둔다) */
+        return askShake(nxt);
+      }
+      function stockOnly(who){
+        if(!st.stock.length)return nextTurn(who);
+        phase='stock_only';
+        paint();
+        status.textContent=(who==='p'?'내 차례':'AI 차례')+' · 더미 뒤집기';
+        timer=setTimeout(safeFn(function(){
+          if(alive&&!st.over&&phase==='stock_only')beginTurn(who,0);
+        },'stockOnly'),700);
+      }
+      function askShake(nxt){
+        var month=checkHundeul(st,nxt)[0];
+        if(month){
+          function choose(yes){
+            if(!alive||st.over||phase!=='shake')return;
+            phase='announcing';
+            KP.clear(modalHost);
+            if(yes){
+              st.decl[nxt].push(month);
+              fxShow((nxt==='p'?'나':'AI')+' 흔들! '+month+'월','is-go');
+              actShow('🫨','흔들!','gogo');
+              if(st.decl[nxt].length>=3){
+                paint();
+                timer=setTimeout(safeFn(function(){if(alive&&!st.over)finishRound({draw:false,settle:settle(st,nxt,'chongtong')});},'chong'),700);
+                return;
+              }
+            }else{
+              st.skipped=st.skipped||{};
+              st.skipped[month]=true;
+            }
+            askShake(nxt);
+          }
+          phase='shake';
+          if(nxt==='a')return choose(true);
+          paint();
+          var dlg=KP.h('div',{class:'mtgmodal kp-shake',role:'dialog','aria-label':'흔들기 선택'},[
+            KP.h('b',{text:month+'월 패 3장 · 흔들까요?'}),
+            KP.h('button',{class:'btn btn--primary',type:'button',onclick:function(){choose(true);}},'흔들기 (이기면 ×2)'),
+            KP.h('button',{class:'btn',type:'button',onclick:function(){choose(false);}},'그냥 치기')
+          ]);
+          dlg.onkeydown=function(e){if(e.key==='Escape'){e.stopPropagation();choose(false);}};
+          modalHost.appendChild(dlg);
+          dlg.lastChild.focus({preventScroll:true});
+          return;
+        }
         if (nxt === 'a') {
           phase = 'a_turn';
           paint();
@@ -1489,7 +1526,7 @@
         try {
           if (!alive || st.over || phase !== 'a_turn') return;
           /* 2026-12-24 P0 (#72141 · #72159) — AI 손패가 비었으면 낼 패를 찾지 않고 즉시 넘긴다 */
-          if (!st.aHand.length) { nextTurn('a'); return; }
+          if (!st.aHand.length) { stockOnly('a'); return; }
           busyBeat('a');
           var idx = aiChoosePlay(st);
           if (idx < 0 || idx >= st.aHand.length) idx = 0;
@@ -1651,8 +1688,7 @@
       KP.logic.hwatu.live = function () { return st; };
       logLine(L('myTurn'));
       paint();
-      if (st.decl.p.length) setTimeout(function () { if (alive) { fxShow('흔들! ' + st.decl.p.map(function (m) { return m + '월'; }).join('·'), 'is-go'); KP.act && KP.act.show && KP.act.show('🫨', '흔들!', { sfx: 'gogo', speak: '흔들!' }); } }, 350);
-      else if (st.decl.a.length) setTimeout(function () { if (alive) { fxShow('AI 흔들!', 'is-go'); KP.act && KP.act.show && KP.act.show('🫨', 'AI 흔들!', { sfx: 'gogo', speak: '흔들!' }); } }, 350);
+      askShake('p');
       try { KP.track('hwatu_start', { stage: ctx.stage + 1 }); } catch (e) {}
     }
   });

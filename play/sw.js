@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v74-20261229pr103o';
+const CACHE = 'korenart-play-pwa-v75-20261229pr103q';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -55,7 +55,7 @@ const CORE = [
   './account-deletion.html',
   '/play/shared/adfree.js?v=ka20-e10fee5c6c3e06be',
   '/play/shared/ticket-loop.js?v=ka20-5e9012db91127180',
-  '/play/shared/play.css?v=ka20-2fc86a9440cc7811',
+  '/play/shared/play.css?v=ka20-b5ac0529b51b179b',
   '/play/shared/master-frame.css?v=ka20-7d192969940b936f',
   '/play/shared/master-frame.mf5.js?v=ka20-578d2d068ff13492',
   './__app-start-sync.html',
@@ -82,7 +82,7 @@ const CORE = [
   './shared/textures/paper_grid.webp',
   '/play/shared/hwatuart.js?v=ka20-60da1269ed6795cd',
   '/play/shared/hwatuart_real.js?v=ka20-7cbb16d5f6ab55c2',
-  '/play/shared/games-a7ee73cc349be166.js?v=ka27-hwatu2',
+  '/play/shared/games-a7ee73cc349be166.js?v=ka20-b7d1530fb6c111be',
   '/play/shared/games-34cc9e20ca81bed2.js?v=ka20-34cc9e20ca81bed2',
   '/play/shared/games-afd9a675334d328e.js?v=ka20-afd9a675334d328e',
   '/play/shared/reviews.mf3.js?v=ka20-c792a90e76024f6e',
@@ -267,7 +267,7 @@ const PAGE_REVISIONS = {
   "/play/shared/adfree.js": "ka20-e10fee5c6c3e06be",
   "/play/shared/ticket-loop.js": "ka20-5e9012db91127180",
   "/play/shared/nyang-shop.js": "ka20-751bf060aed1868a",
-  "/play/shared/play.css": "ka20-2fc86a9440cc7811",
+  "/play/shared/play.css": "ka20-b5ac0529b51b179b",
   "/play/shared/master-frame.css": "ka20-7d192969940b936f",
   "/play/shared/master-frame.mf5.js": "ka20-578d2d068ff13492",
   "/play/shared/lang.js": "ka20-1bb819d785f0ebf0",
@@ -286,7 +286,7 @@ const PAGE_REVISIONS = {
   "/play/shared/real_boards.js": "ka20-034cdffb3af4fb93",
   "/play/shared/hwatuart.js": "ka20-60da1269ed6795cd",
   "/play/shared/hwatuart_real.js": "ka20-7cbb16d5f6ab55c2",
-  "/play/shared/games-a7ee73cc349be166.js": "ka27-hwatu2",
+  "/play/shared/games-a7ee73cc349be166.js": "ka20-b7d1530fb6c111be",
   "/play/shared/games-34cc9e20ca81bed2.js": "ka20-34cc9e20ca81bed2",
   "/play/shared/games-afd9a675334d328e.js": "ka20-afd9a675334d328e",
   "/play/shared/reviews.mf3.js": "ka20-c792a90e76024f6e",
