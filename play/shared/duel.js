@@ -32,7 +32,7 @@
   var DIFF_MULT = [0.5, 1, 2.5, 5, 10];   /* 2026-12-24 — 입문 0.5× · 초급 1× · 중급 2.5× · 고급 5× · 초고수 10× (단일 상수 소스: 판돈 계산·모달 판돈표 모두 여기서 파생) */
   function bigList() { return BIG_BY_LANG[KP.lang] || BIG_GAMES; }
   var BIG_PAYOUT_NUM = 9, BIG_PAYOUT_DEN = 10; /* 큰판 승리 지급률 90% → 기대값 음수(수수료 10%) */
-  var K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1', K_LEAVE = 'knplay_leave_after_v1';
+  var K_UID = 'knplay_duel_uid_v1', K_REF = 'knplay_myref_v1', K_RETURN = 'knplay_return_game_v1';
 
   function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function setLs(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -78,7 +78,7 @@
     try {
       if (!box || !KP.nyang) return null;
       var old = box.querySelector('.kp-billhero'); if (old && old.parentNode) old.parentNode.removeChild(old);
-      var H = heroTxt(), bal = KP.nyang.bal();
+      var H = heroTxt(), bal = KP.nyang.total();
       var key = outcome === 'win' ? 'win' : (outcome === 'loss' ? 'loss' : 'draw');
       var d = Math.round(Number(delta) || 0);
       var cls = d > 0 ? 'is-pos' : (d < 0 ? 'is-neg' : 'is-zero');
@@ -104,7 +104,7 @@
     } catch (e) { return null; }
   }
   function moneyBar(host,id,peer){
-    var w=terms(), bal=KP.nyang.bal();
+    var w=terms(), bal=KP.nyang.total();
     if(!visit||visit.id!==id||visit.peer!==!!peer){
       var seed=20*KP.room.minStake(id,KP.cur&&KP.cur.stage||0);
       visit={id:id,start:bal,seed:seed,ai:seed,round:1,peer:!!peer};
@@ -119,8 +119,12 @@
       isEast?{k:'', v:s.round+w[4]}:{k:w[4], v:String(s.round)}];
     if(!peer){
       var stNow=KP.room.minStake(id,KP.cur&&KP.cur.stage||0)||1;
+      var hold=KP.leaveGuard && KP.leaveGuard.escrow();
+      if (hold && hold.id===id && hold.stake) {
+        cells[4]={k:({ko:'예치 중',en:'Held',ja:'預け中',zh:'暫存',de:'Reserviert',fr:'Réservé',es:'En reserva'})[KP.lang],v:KP.nyang.fmt(hold.stake)};
+      }
       var winNow=Math.max(1,Math.floor(Math.min(bal,stNow)*9/10));
-      cells.push({k:w[5], v:KP.nyang.fmt(stNow)});
+      if (!cells[4]) cells.push({k:w[5], v:KP.nyang.fmt(stNow)});
       cells.push({k:w[11], v:'+'+KP.nyang.fmt(winNow)});
     }
     cells.forEach(function(c){
@@ -171,7 +175,7 @@
 
   KP.room = (function () {
     var big = null, leaveAfter = false, modal = null, allInEl = null;
-    try { leaveAfter = ls(K_LEAVE) === '1'; } catch (e) {}
+    // A reservation belongs only to this active round.
     function bigActive() { return !!big; }
     function bigFor(id) { return !!big && !big.automatic && big.gameId === id; }
     function bigAllowed(id) { if (appMode()) return false; return !!(KP.games && KP.games[id]); /* 🔥 실전 큰판 — 모든 게임 공용 */ }
@@ -365,7 +369,7 @@
       KP.toast(KP.t('bigTitle'));
     }
     function exitBig() { big = null; KP.exitGame(true); }
-    function clearBig() { visit = null; big = null; }
+    function clearBig() { visit = null; big = null; leaveAfter = false; }
     /* PR#103E · #100318 — 모든 유료 난이도 판돈이 부족할 때의 '다른 게임 하기' (7개국 단일 언어) */
     var KP_OTHER_GAME = { ko: '🎮 다른 게임 하기', en: '🎮 Play another game', ja: '🎮 別のゲームをする', zh: '🎮 玩其他遊戲', de: '🎮 Anderes Spiel spielen', fr: '🎮 Jouer à un autre jeu', es: '🎮 Jugar a otro juego' };
     function shortStakePerks() {
@@ -609,25 +613,11 @@
       return true;
     }
     function setLeaveAfter(v) {
-      leaveAfter = !!v; setLs(K_LEAVE, leaveAfter ? '1' : '0');
+      leaveAfter = !!v;
       if (leaveAfter) KP.toast(KP.t('duelLeaveAfterOn')); else KP.toast(KP.t('bigExit'));
       renderBar(KP.cur && KP.cur.id);
     }
     function toggleLeaveAfter() { setLeaveAfter(!leaveAfter); }
-    function afterRoundCheck(ctx) {
-      /* [이번 판 치고 나가기] — 현재 판이 끝나면 결과 확인 후 자동으로 팝업을 닫고 허브로 돌아간다 */
-      if (!leaveAfter || !ctx) return;
-      if (big && big.gameId === ctx.id) {
-        KP.toast(KP.t('duelLeftAfter'));
-        setTimeout(function () { if (leaveAfter) { big = null; leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(true); } }, 1700);
-      } else if (KP.duel && KP.duel.waitingNow && KP.duel.waitingNow() && KP.duel.waitingGame() === ctx.id) {
-        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.exitGame(true); } }, 1500);
-      } else {
-
-        KP.toast(KP.t('duelLeftAfter'));
-        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(true); } }, 1800);
-      }
-    }
     function vipStripEl() {
       if (appMode()) return KP.h('span', { hidden: '', 'data-app-hidden': '1' });
       if (KP.nyang.isVip()) return KP.h('div', { class: 'vipstrip is-vip', 'data-vip-badge': '1', text: '👑 ' + KP.t('vipBadge') + ' · ' + KP.t('subPerks') });
@@ -691,7 +681,7 @@
         }
         if (big && big.gameId === gameId) {
           var bk = [
-            KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.bal()) }), 'data-nyang-bal-room': '1' })
+            KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.total()) }), 'data-nyang-bal-room': '1' })
           ];
           if (canDuel && nyangMode() === 'all') bk.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
           bk.push(nyangExchBtn(gameId));
@@ -709,10 +699,14 @@
         host.appendChild(KP.h('p', { class: 'roombar__note', text: KP.t('bigMini') }));
       } catch (e) {}
     }
-    KP.nyang.onChange(function () { renderBar(KP.cur && KP.cur.id); });
+    KP.nyang.onChange(function () {
+      renderBar(KP.cur && KP.cur.id);
+      var actions=document.querySelector('#gameview .kp-r-actions');
+      if(actions && actions.refreshFunds)actions.refreshFunds();
+    });
     return { bigActive: bigActive, bigFor: bigFor, bigAllowed: bigAllowed, bigList: bigList, openBigPicker: openBigPicker, renderHubVip: renderHubVip, vipStripEl: vipStripEl, bigState: function () { return big; }, startBig: startBig, exitBig: exitBig, clearBig: clearBig, openBigModal: openBigModal,
       settleBig: settleBig, openAllIn: openAllIn, fillBrokeBox: fillBrokeBox, openVipAllIn: openVipAllIn, vipAutoRefill: vipAutoRefill, toggleLeaveAfter: toggleLeaveAfter, leaveAfter: function () { return leaveAfter; },
-      setLeaveAfter: setLeaveAfter, afterRoundCheck: afterRoundCheck, beginRound:function(id){if(visit && visit.id===id && visit.done){visit.round++;visit.done=false;}renderBar(id);}, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake, groupStakeInfo: groupStakeInfo, highestAffordable: highestAffordable, firstStageOfGroup: firstStageOfGroup,
+      setLeaveAfter: setLeaveAfter,  beginRound:function(id){if(visit && visit.id===id && visit.done){visit.round++;visit.done=false;}renderBar(id);}, renderBar: renderBar, stakeOf: stakeOf, fixedStake: fixedStake, minStake: minStake, groupStakeInfo: groupStakeInfo, highestAffordable: highestAffordable, firstStageOfGroup: firstStageOfGroup,
       saveReturn: saveReturn, readReturn: readReturn, clearReturn: clearReturn, booksUrl: booksUrl, DUEL_GAMES: DUEL_GAMES, BIG_GAMES: BIG_GAMES, STAKE: STAKE, DIFF_MULT: DIFF_MULT, diffMult: diffMult, stakeOfStage: stakeOfStage, stakeBase: stakeOf };
   })();
 
@@ -723,7 +717,7 @@
   KP.duel = (function () {
     var room = null;       /* {code, token, seat(1|2), gameId, seed, moves[], status} */
     var waitInfo = null;   /* {code, token, gameId, link} */
-    var pollIv = 0, waitPanel = null, handler = null, autoNextT = 0, enteredShown = false, moveChain = Promise.resolve();
+    var pollIv = 0, waitPanel = null, handler = null, enteredShown = false, moveChain = Promise.resolve();
 
     function apiPost(path, body) {
       return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body || {}) })
@@ -888,7 +882,7 @@
       var cb = KP.h('div', { class: 'roombar roombar--duel', 'data-duel-bar': '1' }, [
         KP.h('span', { class: 'roombar__label', text: '🤝 ' + KP.t('duelSeat', { me: KP.t('duelYou'), rival: KP.t('duelRival') }) }),
         KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
-        KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }),
+        KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.total()) }) }),
         KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort')),
         KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(true); } }, KP.t('duelHome'))
       ]);
@@ -911,6 +905,8 @@
       }).then(function (d) {
         if (room !== finishing) return null;
         if (d.your_result === 'win' || d.your_result === 'loss' || d.your_result === 'draw') result = d.your_result;
+        // Peer results bypass settleBig. Release the same hold before capping a loss.
+        if (KP.leaveGuard) KP.leaveGuard.finishPeer(gameId);
         var stake = (KP.room.stakeOfStage ? KP.room.stakeOfStage(gameId, info, stage) : KP.room.stakeOf(gameId, info));
         var delta = 0;
         if (result === 'win') { delta = stake; KP.nyang.add(stake); }
@@ -939,30 +935,13 @@
         if (result !== 'draw' && KP.nyang.bal() < KP.room.minStake(gameId, stage)) { try { KP.room.fillBrokeBox(box, gameId, stage, 'duel'); } catch (eB) {} }
         KP.nyang.refresh();
         room = null; handler = null; enteredShown = false;
-        KP.room.afterRoundCheck({ id: gameId, stage: stage });
+        if (KP.room.leaveAfter()) box.querySelector('[data-duel-again]').remove();
         try { KP.track && KP.track('duel_result', { game_id: gameId, result: result, reward: reward }); } catch (e) {}
         return d;
       }).catch(function () { if (room === finishing) room = null; return null; });
     }
-    function waitingResult(c, box, outcome) {
-      /* 대기 중 AI 한 판 종료 → 2초 카운트 후 같은 스테이지 다음 AI 판 자동 시작 (친구 입장 시 즉시 1:1 전환) */
-      if (!waitingNow() || waitInfo.gameId !== c.id) return false;
-      var ctr = box.querySelector('.ctrls');
-      if (!ctr) return false;
-      KP.clear(ctr);
-      var note = KP.h('div', { class: 'duelauto', 'data-duel-auto': '1' }, [
-        KP.h('b', { text: KP.t('duelAutoNext') }),
-        KP.h('button', { class: 'btn btn--primary btn--sm', type: 'button', 'data-duel-next-now': '1', onclick: function () { clearTimeout(autoNextT); if (waitingNow() && KP.cur && KP.cur.id === c.id) KP.setStage(KP.cur.stage); } }, KP.t('duelAutoNextBtn'))
-      ]);
-      ctr.appendChild(note);
-      clearTimeout(autoNextT);
-      autoNextT = setTimeout(function () {
-        if (waitingNow() && KP.cur && KP.cur.id === c.id) { KP.setStage(KP.cur.stage); }
-      }, 2000);
-      return true;
-    }
     function leave(silent) {
-      stopPoll(); clearTimeout(autoNextT); closeWaitPanel();
+      stopPoll(); closeWaitPanel();
       var r = room; room = null; waitInfo = null; handler = null; enteredShown = false;
       if (r && r.status === 'waiting') { try { apiPost('/leave', { code: r.code, token: r.token }).catch(function () {}); } catch (e) {} }
       if (KP.cur && KP.cur.def && KP.cur.id && DUEL_GAMES.indexOf(KP.cur.id) >= 0) { try { KP.room.renderBar(KP.cur.id); } catch (e) {} }
@@ -1083,7 +1062,7 @@
       document.body.appendChild(bar);
     }
     return { start: start, leave: leave, active: active, isActive: isActive, ctx: ctx, waitingNow: waitingNow, waitingGame: waitingGame,
-      waitingResult: waitingResult, peer:function(){return room;}, barEl: barEl, statusEl: statusEl, sendMove: sendMove, finish: finishDuel, boot: boot,
+      peer:function(){return room;}, barEl: barEl, statusEl: statusEl, sendMove: sendMove, finish: finishDuel, boot: boot,
       absorbLink: absorbLink, uid: uid, myRef: myRef, DUEL_GAMES: DUEL_GAMES, cancelWaiting: cancelWaiting };
   })();
 

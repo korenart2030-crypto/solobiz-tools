@@ -139,6 +139,12 @@
       return { granted: false, bal: o.bal };
     }
     function bal() { ensure(); return load().bal; }
+    // Reserved stakes are already deducted from spendable funds. Include them
+    // only in the displayed total, never in affordability or payout checks.
+    function total() {
+      var hold = KP.leaveGuard && KP.leaveGuard.escrow();
+      return bal() + (hold ? num(hold.stake) : 0);
+    }
     function setBal(n, silent) { var o = load(); var prev = Math.max(0, Math.round(num(o.bal))); o.init = true; o.bal = Math.max(0, Math.round(num(n))); save(o); fire({ before: prev, after: o.bal, delta: o.bal - prev, silent: !!silent }); return o.bal; }
     function add(n, silent) { return setBal(bal() + Math.round(num(n)), silent); }
     function sub(n, silent) { return setBal(bal() - Math.round(num(n)), silent); }
@@ -149,10 +155,33 @@
     var KP_NY_API = 'https://korenart-reviews-api.korenart2030.workers.dev/api';
     var nyApplying = false, nySeq = 0, nyAck = 0, nyBusy = { daily: false, allin: false };
     function nyToken() { try { return localStorage.getItem('korenart_member_token_v1') || ''; } catch (e) { return ''; } }
+    // Keep the server's transaction order identical to the local wallet.
+    // A response includes its own delta, but not later queued changes.
+    var tail = Promise.resolve(), pending = new Map();
     function nyFetch(path, method, payload) {
+      var owner = nyToken(), delta = path === '/nyang/sync' ? payload.delta : 0;
+      if (!owner) return Promise.resolve(null);
+      if (delta) pending.set(owner, (pending.get(owner) || 0) + delta);
+      function send() {
+        if (owner !== nyToken()) return null;
+        return requestWallet(path, method, payload);
+      }
+      var job = tail.then(send).catch(function () { return null; }).then(function (reply) {
+        if (delta) {
+          var left = (pending.get(owner) || 0) - delta;
+          if (left) pending.set(owner, left);
+          else pending.delete(owner);
+        }
+        return reply;
+      });
+      tail = job;
+      return job;
+    }
+    function requestWallet(path, method, payload) {
       var tk = nyToken();
       if (!tk) return Promise.resolve(null);
       var opt = { method: method || 'GET', cache: 'no-store', headers: { 'Authorization': 'Bearer ' + tk } };
+      if (path === '/nyang/sync') opt.keepalive = true;
       if ((method || 'GET') === 'POST') { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(Object.assign({ token: tk }, payload || {}, {lang:KP.lang})); }
       return fetch(KP_NY_API + path + (path.includes('?') ? '&' : '?') + 'lang=' + encodeURIComponent(KP.lang), opt)
         .then(function (r) { return r.json().catch(function () { return null; }); })
@@ -163,7 +192,7 @@
     function nyApplyServerBalance(j) {
       if (!j || typeof j.balance_man !== 'number') return false;
       var cur = Math.max(0, Math.round(num(load().bal)));
-      var want = Math.max(0, Math.round(num(j.balance_man)));
+      var want = Math.max(0, Math.round(num(j.balance_man)) + (pending.get(nyToken()) || 0));
       if (cur === want) return false;
       nyApplying = true;
       try { setBal(want, true); } finally { nyApplying = false; }
@@ -173,7 +202,7 @@
     function nyServerSync(delta, extra) {
       if (nyApplying || appMode() || !delta || !nyToken()) return;
       var seq = ++nySeq;
-      var cid = 'cl' + Date.now().toString(36) + '_' + seq;
+      var cid = 'cl' + Date.now().toString(36) + '_' + seq + '_' + Math.random().toString(36).slice(2, 9);
       var payload = Object.assign({ delta: Math.round(num(delta)), client_id: cid }, extra || {});
       nyFetch('/nyang/sync', 'POST', payload).then(function (j) {
         if (!j || !j.ok) return;
@@ -312,6 +341,8 @@
         var cid = 'sp' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
         var j = await nyFetch('/nyang/bonus', 'POST', { type: 'stage_play', client_id: cid });
         if (j && j.ok && j.granted) {
+          o = load(); // The stake or settlement may have changed during the request.
+          sp = o.stagePlay && o.stagePlay.d === td ? o.stagePlay : sp;
           sp.n = (Number(sp.n) || 0) + 1; o.stagePlay = sp; save(o);
           nyApplyServerBalance(j); refresh();
           return num(j.amount_man) || 0;
@@ -335,7 +366,13 @@
 
     function refresh() {
       try {
-        var v = bal();
+        var v = total();
+        document.querySelectorAll('[data-nyang-hero-bal]').forEach(function (el) {
+          el.setAttribute('data-nyang-hero-bal', String(v));
+          el.textContent = fmt(v);
+          var box = el.closest('.result');
+          if (box) box.__kpBal = v;
+        });
         var els = document.querySelectorAll('[data-nyang-bal]');
         for (var i = 0; i < els.length; i++) els[i].textContent = KP.t('nyangBalance', { n: fmt(v) });
         var amt = document.querySelectorAll('[data-nyang-amt]');
@@ -361,6 +398,10 @@
         }
       } catch (eF) {}
     }
+    // Updates from another tab are notifications, not additional transactions.
+    window.addEventListener('storage', function (e) {
+      if (e.key === K_NYANG) fire({ noSync: true, silent: true });
+    });
     function onChange(fn) { listeners.push(fn); }
 
     /* ---------- 2026-12-22 — 열람권 0장 펀널('다음 할 일' 한 단계) + 하던 게임 복귀 카드 + 자동 충전 ---------- */
@@ -632,7 +673,7 @@
 
     return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, STREAK7_BONUS: STREAK7_BONUS, COMEBACK_BONUS: COMEBACK_BONUS, STAGE_PARTICIPATE: STAGE_PARTICIPATE, EXCHANGE_DAILY_CAP: EXCHANGE_DAILY_CAP, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, mode: mode,
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
-      load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, fmtSigned: fmtSigned, applyServer: nyApplyServerBalance,
+      load: load, ensure: ensure, bal: bal, total: total, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, fmtSigned: fmtSigned, applyServer: nyApplyServerBalance,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket, afterExchange: afterExchange,
       exchangeUsedToday: exchangeUsedToday, exchangeLeftToday: exchangeLeftToday, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket, stagePlayLeftToday: stagePlayLeftToday, stagePlayBonus: stagePlayBonus,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,

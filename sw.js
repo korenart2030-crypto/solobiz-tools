@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v96-20261230adsensewarn';
+const CACHE = 'korenart-pwa-v97-20261230wallet';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -131,8 +131,8 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
-  "/play/shared/core.t5.js": "ka20-3105259b62940818",
-  "/play/shared/nyang.js": "ka20-429d878c8a97d776",
+  "/play/shared/core.t5.js": "ka20-5386e9084c163fc5",
+  "/play/shared/nyang.js": "ka20-227b6a3166bf8f7f",
   "/shop/assets/shop.js": "ka20-b42ffb72bdd6e5e8",
   "/pet/shared/pet-snacks.js": "ka20-0df22568ca37030e",
   "/pet/shared/pet-snack-celebrate.js": "ka20-84997fc10d347ad3",
