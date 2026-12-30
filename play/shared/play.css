@@ -4131,8 +4131,9 @@ html body #gamedetail>[data-play-break]{
   box-sizing:border-box;margin-block:var(--kp-ad-space)!important;clear:both;grid-column:1/-1;
   scroll-margin-block:calc(var(--kp-ad-space) + 64px);
 }
+/* 2026-12-30 허브 광고 슬롯 폭 복원 — #hub:has(.kp-quick)이 flex-column일 때 margin-inline:auto만 있으면 fit-content(라벨 '광고' 폭 25px)로 쪼그라듦 → width:100%로 컨테이너 폭을 채운다 */
 html body #hub :is(#hub-ad-top,#hub-ad){
-  max-width:min(100%,760px);margin-inline:auto;text-align:center;
+  width:100%;max-width:min(100%,760px);margin-inline:auto;text-align:center;
 }
 html body #hub :is(#hub-ad-top,#hub-ad)[data-mz-state="pending"]{min-height:104px}
 html body #hub :is(#hub-ad-top,#hub-ad) .adlbl,
@@ -4144,7 +4145,8 @@ html body #gamedetail:has(>[data-play-break]) .gd-enterbar{
   position:sticky;bottom:0;left:auto;right:auto;width:100%;box-sizing:border-box;
 }
 @media(max-width:1079px){
-  html body:has(#kphFloat) #hub :is(#hub-ad-top,#hub-ad){
+  /* 반려친구 위젯(#kphFloat, 우상단 고정) 자리 예약은 위젯과 같은 상단 슬롯에만 — 페이지 아래 #hub-ad는 컨테이너 폭 전체 사용 */
+  html body:has(#kphFloat) #hub #hub-ad-top{
     max-width:min(760px,calc(100vw - 128px));
   }
 }
