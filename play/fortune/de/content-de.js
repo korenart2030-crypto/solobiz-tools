@@ -267,7 +267,7 @@ window.WESTERN_CONTENT.de = {
   "spider": {
    "label": "KOSTENLOS EMPFOHLEN",
    "title": "Kostenlose Lektüren & Tools zum Weiterstöbern",
-   "sub": "Die drei Links unten sind weitere kostenlose Dienste, die der Betreiber empfiehlt — ein Empfehlungsbereich, getrennt von Ihrer Lesung.",
+   "sub": "Die drei Links unten sind weitere kostenlose Dienste, die der Betreiber empfiehlt — ein Empfehlungsbereich, getrennt von deiner Lesung.",
    "ranks": [
     "Nr. 1",
     "Nr. 2",
@@ -280,14 +280,14 @@ window.WESTERN_CONTENT.de = {
      "icon": "🧠",
      "tool": "brain",
      "title": "Gehirnalter-Test",
-     "desc": "Ihr Gehirnalter in 3 Minuten — Gedächtnis, Reaktion und Logik, kostenlos und ohne Anmeldung."
+     "desc": "Dein Gehirnalter in 3 Minuten — Gedächtnis, Reaktion und Logik, kostenlos und ohne Anmeldung."
     },
     {
      "key": "benefit",
      "icon": "💸",
      "tool": "benefit",
      "title": "Versteckte Hilfen & Erstattungen in 30 Sekunden",
-     "desc": "Altersgruppe, Haushalt und Situation wählen und Leistungen finden, auf die Sie Anspruch haben könnten."
+     "desc": "Altersgruppe, Haushalt und Situation wählen und Leistungen finden, auf die du Anspruch haben könntest."
     },
     {
      "key": "tarot",
@@ -315,7 +315,7 @@ window.WESTERN_CONTENT.de = {
      "icon": "💬",
      "url": "https://korenart.kr/community/de/?cat=fortune",
      "title": "Community — Erfahrungen teilen & Fragen stellen",
-     "desc": "Posten Sie Ihr Geburtshoroskop oder Tarot-Ergebnis und tauschen Sie sich mit anderen Lesern aus. Kostenlos."
+     "desc": "Poste dein Geburtshoroskop oder Tarot-Ergebnis und tausch dich mit anderen Lesern aus. Kostenlos."
     }
    ]
   },
@@ -803,7 +803,7 @@ window.WESTERN_CONTENT.de = {
  "cj": {
   "label": "PARTNERSERVICE",
   "title": "Empfehlungen für jeden Tag",
-  "sub": "Diese Links sind Partnerlinks (Werbung). Wenn Sie darüber einkaufen, erhalten wir eine kleine Provision — für Sie ändert sich der Preis nicht.",
+  "sub": "Diese Links sind Partnerlinks (Werbung). Wenn du darüber einkaufst, erhalten wir eine kleine Provision — für dich ändert sich der Preis nicht.",
   "note": "Anzeige · Provision bei qualifiziertem Kauf möglich. Angebote und Preise gelten wie beim Anbieter angezeigt.",
   "items": [
    {

@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v81-20261230pr103ac';
+const CACHE = 'korenart-play-pwa-v82-20261230pr103ad';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -324,7 +324,7 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/de.js": "ka20-5c495b96f75fafe8",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-4f5a3a7b56a4185e",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-55071c4f1ed094c4",
-  "/play/fortune/shared/consult.js": "ka20-3f58b89f7ed93c6f",
+  "/play/fortune/shared/consult.js": "ka20-86d4fa478b7ef562",
   "/store/assets/js/app.js": "ka20-98e59944855875b6",
   "/store/assets/js/member.fn1.js": "ka20-4f39cc588eeb86c2",
   "/pet/shared/pet-app.js": "ka20-301ee411d9dbcde7",
