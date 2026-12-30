@@ -4713,8 +4713,10 @@
   /* ✕ 닫기 → 진행 중이면 가로채기. true 를 반환하면 실제 종료를 막는다 */
   function interceptExit() {
     if (!G.id || !gvVisible() || G.ended || !G.touched) return false;
-    if (G.armed) disarm(false); else arm();
-    return true;
+    if (appMode()) return false;
+    var kind = kindOf(G.id);
+    if (kind === 'reserve') { if (G.armed) disarm(false); else arm(); return true; }
+    toast(T().exit); return false;
   }
 
   function beginRound(id, stage) {
