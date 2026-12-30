@@ -1626,7 +1626,7 @@
     function mkbtn(text,cls,attr,fn){ return KP.h('button',{type:'button',class:'btn '+cls,'data-kp-round-btn':attr,onclick:fn},text); }
     var skip=mkbtn(T.skip,'kp-r-skip','skip',function(){ go(target); });
     var pause=mkbtn(T.pause,'kp-r-pause','pause',togglePause);
-    var exit=mkbtn(T.exit,'kp-r-exit','exit',function(){ stop(); KP.exitGame(); });
+    var exit=mkbtn(T.exit,'kp-r-exit','exit',function(){ stop(); KP.exitGame(true); });
     btns.appendChild(skip); btns.appendChild(pause); btns.appendChild(exit);
     group.appendChild(msgWrap); group.appendChild(btns);
     function setCount(n){ var s=String(Math.max(0,n)); if(countEl.textContent!==s)countEl.textContent=s; }
@@ -1645,7 +1645,7 @@
       KP.clear(group);
       group.appendChild(KP.h('strong',{text:alt?T.poor+' · '+alt.label:T.poor}));
       if(alt)group.appendChild(mkbtn(KP.nyang.fmt(alt.stake)+' · '+T.move,'kp-r-skip','go-alt',function(){go(alt.stage);}));
-      group.appendChild(mkbtn(T.exit,'kp-r-exit','exit-poor',function(){stop();KP.exitGame();}));
+      group.appendChild(mkbtn(T.exit,'kp-r-exit','exit-poor',function(){stop();KP.exitGame(true);}));
       if(!alt && KP.room.openAllIn) group.appendChild(mkbtn(KP.t('nyangExchangeShort'),'','exchange',function(){KP.nyang.openExchange(ctx.id);}));
     }
     function go(n){
@@ -2798,7 +2798,7 @@
         bar.appendChild(res);
       }
       var exit = KP.h('button', { class: 'btn btn--ghost kp-overbar__exit', type: 'button', 'data-kp-over-exit': '1' }, T.exit);
-      exit.addEventListener('click', function () { kpHideOverBar(); KP.exitGame(); });
+      exit.addEventListener('click', function () { kpHideOverBar(); KP.exitGame(true); });
       bar.appendChild(exit);
       try {
         var room = KP.room, gid = ctx && ctx.id;
@@ -4690,11 +4690,15 @@
     if (amt > 0) { try { KP.nyang.sub(amt, true); } catch (e3) {} }
     try { if (KP.track) KP.track('round_escrow_deposit', { game_id: G.id, stage: G.stage, stake: amt }); } catch (e4) {}
   }
-  function refundEscrow() {
+  /* 2026-12-30 P0 (#111979) — 환급은 **정확히 1회**만: G.escrow 를 비운 뒤에만 원복하므로 어떤 경로(승리·패배·무승부·
+     다음 판·재시작·방 나가기·다른 판 전환·에러)에서 다시 불려도 이중 환급이 0 이다. */
+  function refundEscrow(tag) {
     if (!G.escrow) return 0;
     var amt = Number(G.escrow.stake) || 0;
+    var gid = G.escrow.id, gst = G.escrow.stage;
     G.escrow = null; writeEsc(null);
     if (amt > 0) { try { KP.nyang.add(amt, true); } catch (e) {} }
+    try { if (KP.track) KP.track('round_escrow_refund', { game_id: gid || '', stage: gst || 0, stake: amt, via: tag || 'settle' }); } catch (e1) {}
     return amt;
   }
   function forfeitEscrow() {
@@ -4746,6 +4750,10 @@
 
   function beginRound(id, stage) {
     if (G.armed) { try { if (KP.room && KP.room.setLeaveAfter) { var ot = KP.toast; KP.toast = function () {}; try { KP.room.setLeaveAfter(false); } finally { KP.toast = ot; } } } catch (e0) {} }
+    /* 2026-12-30 P0 (#111979) — 새 판을 그리기 전에 아직 살아 있는 예치분(정산 없이 남은 판: '하던 게임으로 돌아가기'·
+       난이도 이동·재시작·다른 판 전환 등으로 KP.renderGame 이 다시 불린 경우)은 **몰수로 버리지 않고 1회 원복**한다.
+       구버전은 아래 `G.escrow = null` 로 기록만 지워 판마다 minStake(70만 냥)가 영구 증발했다. */
+    try { if (G.escrow) refundEscrow('beginRound'); } catch (eRef) {}
     G.id = id || null; G.stage = stage || 0; G.touched = false; G.ended = false; G.armed = false; G.escrow = null;
     var b = closeBtn(); if (b) { G.origClose = b.getAttribute('data-kp-orig-close') || b.textContent; b.setAttribute('data-kp-orig-close', G.origClose); }
     restoreClose();
@@ -4777,7 +4785,8 @@
     var origExit = KP.exitGame;
     KP.exitGame = function (force) {
       try { if (force !== true && interceptExit()) return; } catch (e) {}
-      try { G.id = null; G.touched = false; G.ended = false; G.escrow = null; G.armed = false; restoreClose(); } catch (e0) {}
+      /* 2026-12-30 P0 (#111979) — 어떤 사유로든 퇴장이 실제로 성사되면 살아 있는 예치분은 1회 원복하고 기록도 지운다 */
+      try { if (G.escrow) { refundEscrow('exitGame'); } writeEsc(null); G.id = null; G.touched = false; G.ended = false; G.escrow = null; G.armed = false; restoreClose(); } catch (e0) {}
       return origExit.apply(this, arguments);
     };
   }
@@ -4796,7 +4805,14 @@
     if (typeof room.settleBig === 'function') {
       var oSettle = room.settleBig;
       room.settleBig = function (ctx, outcome, info, box) {
-        try { if (ctx && G.id && ctx.id === G.id) { refundEscrow(); G.ended = true; } } catch (e) {}
+        /* 2026-12-30 P0 (#111979) — 예치분 환급은 ctx.id 비교만으로 놓치지 않는다: 예치 기록의 id 와 정산 대상이
+           같으면(또는 ctx.id 가 비어 있으면) 반드시 1회 원복, 그리고 이번 판의 정산 완료(ended)를 표시한다. */
+        try {
+          var cid = ctx && ctx.id;
+          var escMatched = !!(G.escrow && (!cid || G.escrow.id === cid));
+          if (escMatched) { refundEscrow('settleBig'); }
+          if ((cid && G.id && cid === G.id) || escMatched) { G.ended = true; }
+        } catch (e) {}
         return oSettle.apply(this, arguments);
       };
     }
