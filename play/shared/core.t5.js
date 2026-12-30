@@ -1545,6 +1545,17 @@
       es:'Recientes y populares|Anuncio|Orientación con IA|Premios para mascotas|Pausa|Salir|Jugar ya|Apuesta disponible|Ir a la mesa|Saldo insuficiente'
     }[KP.lang]).split('|');
   }
+  // Rotating house links are inserted after the game opens. Keep
+  // navigation in a separate tab without touching external ad frames.
+  function separateAd(ev) {
+    var a=ev.target.closest && ev.target.closest('#gv-ad-top a[href], #gameview .kp-r-ad a[href], #gameview a[data-kp-promo], #gameview .kp-inline a[href]');
+    if(!a || !/^https?:$/.test(a.protocol))return;
+    if(ev.defaultPrevented || (ev.type==='auxclick' && ev.button!==1))return;
+    ev.preventDefault(); // The shared navigation handler rewrites internal _blank links.
+    window.open(a.href,'_blank','noopener,noreferrer');
+  }
+  window.addEventListener('click',separateAd,true);
+  window.addEventListener('auxclick',separateAd,true);
   function houseSlot(place){
     var t=rText(),pet=place==='round'&&adTurn++%2;
     return KP.h('aside',{class:'kp-r-ad kp-r-'+place},[
@@ -1562,7 +1573,7 @@
     }
     var t=rText(), cards=KP.h('div',{class:'kp-six'});
     KP.clear(section);
-    section.appendChild(KP.h('div',{class:'kp-quick-head'},[KP.h('strong',{text:t[0]}),KP.h('span',{text:'🪙 '+KP.nyang.fmt(KP.nyang.bal())})]));
+    section.appendChild(KP.h('div',{class:'kp-quick-head'},[KP.h('strong',{text:t[0]}),KP.h('span',{text:'🪙 '+KP.nyang.fmt(KP.nyang.total())})]));
     if(!skipGameAds())section.appendChild(houseSlot('top'));
     var seen=new Set();
     favRead().concat(['hwatu','chess','gomoku','solitaire','mahjong','sudoku','g2048'],Object.keys(KP.games)).forEach(function(id){
@@ -1597,90 +1608,57 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startQuick,{once:true});else setTimeout(startQuick,0);
   window.addEventListener('load',quickGames,{once:true});
-  /* ══════════════ 2026-12-30 PR #103AB — 결과 자동 다음 판: 4초 → 10초 읽기 카운트다운 (7개국) ══════════════
-     · "다음 판으로 넘어갑니다 10 → 9 → 8 … 1 → 자동 시작" · [바로 다음 판] 즉시 넘기기 · [⏸ 잠시 멈춤] · [✕ 나가기] (✕ 는 별도 버튼)
-     · 탭이 숨겨지거나(숨김 탭) 결과 상자가 닫히면 타이머 정지 — 고스트 타이머·이중 시작 0 */
+  // A result stays open until the player chooses what to do.
   var KP_ROUND_TXT = {
-    ko: { msg: '다음 판으로 넘어갑니다', skip: '바로 다음 판', pause: '⏸ 잠시 멈춤', resume: '▶ 계속', wait: '멈췄어요 — 다 읽고 넘어가세요', exit: '✕ 나가기', poor: '잔고가 부족해요', move: '방으로 이동' },
-    en: { msg: 'Next round in', skip: 'Skip to next round', pause: '⏸ Pause', resume: '▶ Resume', wait: 'Paused — read at your own pace', exit: '✕ Exit', poor: 'Not enough coins', move: 'Join table' },
-    ja: { msg: '次の局まで', skip: '今すぐ次の局へ', pause: '⏸ 一時停止', resume: '▶ 再開', wait: '一時停止中 — ゆっくり読めます', exit: '✕ やめる', poor: '残高が足りません', move: '部屋へ移動' },
-    zh: { msg: '下一局即將開始', skip: '馬上下一局', pause: '⏸ 暫停', resume: '▶ 繼續', wait: '已暫停 — 慢慢看', exit: '✕ 離開', poor: '餘額不足', move: '進入房間' },
-    de: { msg: 'Nächste Runde in', skip: 'Direkt zur nächsten Runde', pause: '⏸ Pause', resume: '▶ Weiter', wait: 'Pausiert – lies in Ruhe', exit: '✕ Beenden', poor: 'Guthaben zu gering', move: 'Zum Tisch' },
-    fr: { msg: 'Manche suivante dans', skip: 'Passer à la manche suivante', pause: '⏸ Pause', resume: '▶ Reprendre', wait: 'En pause — lisez à votre rythme', exit: '✕ Quitter', poor: 'Solde insuffisant', move: 'Changer de table' },
-    es: { msg: 'Siguiente ronda en', skip: 'Ir a la siguiente ronda', pause: '⏸ Pausa', resume: '▶ Continuar', wait: 'En pausa: lee con calma', exit: '✕ Salir', poor: 'Saldo insuficiente', move: 'Ir a la mesa' }
+    ko: { next: '다음 판 시작', confirm: '정산 확인 후 나가기', exit: '✕ 나가기', poor: '잔고가 부족해요', move: '방으로 이동' },
+    en: { next: 'Start next round', confirm: 'Confirm and exit', exit: '✕ Exit', poor: 'Not enough coins', move: 'Join table' },
+    ja: { next: '次の局を始める', confirm: '結果を確認して退出', exit: '✕ やめる', poor: '残高が足りません', move: '部屋へ移動' },
+    zh: { next: '開始下一局', confirm: '確認結算並離開', exit: '✕ 離開', poor: '餘額不足', move: '進入房間' },
+    de: { next: 'Nächste Runde starten', confirm: 'Bestätigen und verlassen', exit: '✕ Beenden', poor: 'Guthaben zu gering', move: 'Zum Tisch' },
+    fr: { next: 'Lancer la manche suivante', confirm: 'Confirmer et quitter', exit: '✕ Quitter', poor: 'Solde insuffisant', move: 'Changer de table' },
+    es: { next: 'Empezar la siguiente ronda', confirm: 'Confirmar y salir', exit: '✕ Salir', poor: 'Saldo insuficiente', move: 'Ir a la mesa' }
   };
-  var ROUND_WAIT_MS = 10000;
   function roundTxt() { return KP_ROUND_TXT[String(KP.lang || 'ko').toLowerCase()] || KP_ROUND_TXT.ko; }
   function roundPartner(box,ctx){
-    if(!ctx||ctx.duel||(KP.room&&KP.room.leaveAfter()))return;
-    if(KP.duel&&KP.duel.waitingNow&&KP.duel.waitingNow())return;   /* 1:1 대기 중 AI 연속 진행은 자체 2초 카운트 사용 */
-    var T=roundTxt(), target=ctx.stage+1<ctx.stageCount?ctx.stage+1:ctx.stage;
-    var ctr=box.querySelector('.ctrls'), owner=KP.cur;
+    if(!ctx || ctx.duel)return; // Live matches have their own rematch controls.
+    var T=roundTxt(), owner=KP.cur, ctr=box.querySelector('.ctrls');
     if(!ctr)return;
     var group=KP.h('div',{class:'kp-r-actions','data-kp-roundnext':'1'});
-    var timer=0, stopped=false, ended=false, paused=false, deadline=0, remain=ROUND_WAIT_MS;
-    var msgText=KP.h('span',{class:'kp-r-msgtext',text:T.msg});
-    var countEl=KP.h('b',{class:'kp-r-count','data-kp-round-count':'1','aria-live':'polite',text:'10'});
-    var msgWrap=KP.h('p',{class:'kp-r-nextmsg','data-kp-round-msg':'1'},[msgText,document.createTextNode(' '),countEl]);
     var btns=KP.h('div',{class:'kp-r-btns'});
-    function mkbtn(text,cls,attr,fn){ return KP.h('button',{type:'button',class:'btn '+cls,'data-kp-round-btn':attr,onclick:fn},text); }
-    var skip=mkbtn(T.skip,'kp-r-skip','skip',function(){ go(target); });
-    var pause=mkbtn(T.pause,'kp-r-pause','pause',togglePause);
-    var exit=mkbtn(T.exit,'kp-r-exit','exit',function(){ stop(); KP.exitGame(true); });
-    btns.appendChild(skip); btns.appendChild(pause); btns.appendChild(exit);
-    group.appendChild(msgWrap); group.appendChild(btns);
-    function setCount(n){ var s=String(Math.max(0,n)); if(countEl.textContent!==s)countEl.textContent=s; }
-    function clearTimer(){ if(timer){ clearInterval(timer); timer=0; } }
-    function stop(){ clearTimer(); stopped=true; }
-    function freeze(){ paused=true; remain=Math.max(0,deadline-performance.now()); pause.textContent=T.resume; msgText.textContent=T.wait; countEl.hidden=true; }
-    function togglePause(){
-      if(stopped||ended)return;
-      if(paused){ paused=false; deadline=performance.now()+remain; pause.textContent=T.pause; msgText.textContent=T.msg; countEl.hidden=false; setCount(Math.ceil(remain/1000)); }
-      else freeze();
+    function current(){return owner && owner===KP.cur && owner.activeRound===ctx && box.isConnected;}
+    function button(label,cls,action,fn){
+      btns.appendChild(KP.h('button',{type:'button',class:'btn '+cls,'data-kp-round-btn':action,
+        onclick:function(){if(current())fn();}},label));
     }
     function can(n){return APP_MODE||!KP.room||!KP.nyang||KP.nyang.bal()>=KP.room.minStake(ctx.id,n);}
-    function poor(){
-      stop();
-      var alt=KP.room.highestAffordable(ctx.id);
-      KP.clear(group);
-      group.appendChild(KP.h('strong',{text:alt?T.poor+' · '+alt.label:T.poor}));
-      if(alt)group.appendChild(mkbtn(KP.nyang.fmt(alt.stake)+' · '+T.move,'kp-r-skip','go-alt',function(){go(alt.stage);}));
-      group.appendChild(mkbtn(T.exit,'kp-r-exit','exit-poor',function(){stop();KP.exitGame(true);}));
-      if(!alt && KP.room.openAllIn) group.appendChild(mkbtn(KP.t('nyangExchangeShort'),'','exchange',function(){KP.nyang.openExchange(ctx.id);}));
+    function go(n){if(can(n))kpNextChecked(ctx,n);else render();}
+    var lastMode;
+    function render(){
+      var reserved=KP.room && KP.room.leaveAfter();
+      var waiting=KP.duel && KP.duel.waitingNow && KP.duel.waitingNow();
+      var retry=waiting || box.getAttribute('data-result-kind') || ctx.stage+1>=ctx.stageCount;
+      var n=retry ? ctx.stage : ctx.stage+1;
+      var mode=reserved?'exit':can(n)?'play':'poor';
+      if(mode===lastMode && mode!=='poor')return;
+      lastMode=mode;
+      KP.clear(group);KP.clear(btns);
+      if(!reserved && !can(n)){
+        var alt=KP.room.highestAffordable(ctx.id);
+        group.appendChild(KP.h('strong',{text:alt?T.poor+' · '+alt.label:T.poor}));
+        if(alt)button(KP.nyang.fmt(alt.stake)+' · '+T.move,'kp-r-skip','go-alt',function(){go(alt.stage);});
+        else button(KP.t('nyangExchangeShort'),'','exchange',function(){KP.nyang.openExchange(ctx.id);});
+      }else if(!reserved){
+        button(retry && KP.leaveGuard.kindOf(ctx.id)!=='reserve' ? KP.t('again') : T.next,'kp-r-skip','next',function(){go(n);});
+      }
+      button(reserved?T.confirm:T.exit,reserved?'kp-r-skip':'kp-r-exit','exit',function(){KP.exitGame(true);});
+      group.appendChild(btns);
     }
-    function go(n){
-      if(ended||!box.isConnected||owner!==KP.cur)return;
-      stop();
-      if(!can(n))return poor();
-      ended=true;
-      kpNextChecked(ctx,n);
-    }
-    function tick(){
-      if(stopped||ended)return;
-      if(owner!==KP.cur||!box.isConnected||!box.getClientRects().length||box.hidden||box.getAttribute('data-kp-res-hidden')==='1'){ stop(); return; }
-      if(document.hidden){ if(!paused)freeze(); return; }
-      if(paused)return;
-      if(!can(target)||!can(ctx.stage))return poor();
-      var left=deadline-performance.now();
-      if(left<=0){ setCount(0); go(target); return; }
-      setCount(Math.ceil(left/1000));
-    }
-    function begin(){
-      if(owner!==KP.cur||!box.isConnected||box.hidden)return;
-      if(!skipGameAds())box.insertBefore(houseSlot('round'),ctr);
-      ctr.querySelectorAll('[data-kn-again],[data-kn-next]').forEach(function(e){e.remove();});
-      box.insertBefore(group,ctr);
-      if(!can(target)||!can(ctx.stage))return poor();
-      box.addEventListener('focusin',function(e){if(e.target.matches('input,textarea,select')&&!paused&&!stopped&&!ended)freeze();});
-      box.addEventListener('click',function(e){if(e.target.closest('a,.rvquick,[data-result-close]'))stop();});
-      deadline=performance.now()+ROUND_WAIT_MS;
-      setCount(Math.ceil(ROUND_WAIT_MS/1000));
-      timer=setInterval(tick,100);
-    }
-    requestAnimationFrame(begin);
+    ctr.querySelectorAll('[data-kn-again],[data-kn-next],.result__close').forEach(function(e){e.remove();});
+    if(!skipGameAds())box.insertBefore(houseSlot('round'),ctr);
+    box.insertBefore(group,ctr);
+    render();
+    group.refreshFunds=function(){if(current())render();};
   }
-
-
 
   function placePlayBreak(parent, before, slot, kind) {
     if (!parent) return;
@@ -2829,6 +2807,10 @@
       try { if (box.__kpResBeforeClose) box.__kpResBeforeClose(); } catch (e2) {}
       /* PR#103E · PART E (#100294) — 결과 팝업을 ✕ 로 닫으면 box 를 지우지 않고 숨긴 뒤, game-over 보드 위에
          종료 액션 바([🔄 다시 하기]·[📊 결과 다시 보기]·[✕ 나가기])를 띄운다. box 는 [결과 다시 보기]로 즉시 되열. */
+      if (KP.room && KP.room.leaveAfter() && KP.cur && box.isConnected) {
+        KP.exitGame(true);
+        return;
+      }
       var wasResult = false;
       try { wasResult = !!(KP.cur && box.classList && box.classList.contains('result--modal')); } catch (eW) {}
       try { box.__kpResParent = box.parentNode; } catch (eP) {}
@@ -2959,8 +2941,6 @@
         roundPartner(resultBox,ctx);
         try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, outcome, info, resultBox); } catch (e1) {}
         try { if (!ctx.duel) KP.resultPetBand(resultBox, draw ? 'draw' : 'loss', info); } catch (ePB0) {}
-        try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, resultBox, outcome); } catch (e2) {}
-        try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
         /* PR#103 — 스테이지 '플레이 완료' 참여 보상(승패 무관 · 냥 +300 · 하루 2회) */
         try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) { if (!nb || !resultBox.isConnected) return; if(resultBox._kpBill){resultBox._kpBill(nb);return;} resultBox.insertBefore(KP.h('div', { class: 'ticketbox', 'data-nyang-play-grant': '1' }, [KP.h('b', { class: 'ticketbox__title', text: KP.t('stagePlayBonus', { n: KP.nyang.fmt(nb) }) }), KP.h('small', { class: 'ticketbox__note', text: KP.t('stagePlayBonusNote') })]), resultBox.querySelector('.ctrls')); }).catch(function () {}); } catch (eSP) {}
         return resultBox;
@@ -3060,6 +3040,7 @@
     if (last && info.lastSub) {
       box.insertBefore(KP.h('p', { html: info.lastSub }), box.querySelector('.ctrls'));
     }
+    try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'win', info, box); } catch (e1) {}
     /* PR#103 — 첫 클리어(승리) 티켓 지급 폐지 → 플레이 완료 참여 보상(냥 +300 · 하루 2회) */
     try { if (window.KP && KP.nyang && KP.nyang.stagePlayBonus) KP.nyang.stagePlayBonus(ctx.id, ctx.stage).then(function (nb) {
       if (!nb || KP.cur !== c || !box.isConnected) return; if(box._kpBill){box._kpBill(nb);return;}
@@ -3069,10 +3050,7 @@
       ]), box.querySelector('.resultstats') || box.querySelector('.ctrls'));
     }).catch(function () {}); } catch (eSPW) {}
     if (KP.stats) box.insertBefore(KP.stats.box(ctx.id, ctx.stage), box.querySelector('.ctrls'));
-    try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'win', info, box); } catch (e1) {}
     try { if (!ctx.duel) KP.resultPetBand(box, 'win', info); } catch (ePB0) {}
-    try { if (KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
-    try { if (KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
     attachResultClose(box);
     roundPartner(box,ctx);
     return box;
@@ -4255,6 +4233,7 @@
      · 게임 화면(#gameview) 안쪽 다이얼로그는 idleStep 의 root 검사가 처리하고,
        상세 시트(#detail/.gd-sheet)처럼 게임 뒤에 늘 깔려 있는 화면은 절대 모달이 아니다. (2026-12-24 P0 hotfix) */
   function anyModalOpen() {
+    if (document.hidden && !(KP.duel && KP.duel.active())) return true;
     try {
       var sels = '.roommodal-back,.ksm-overlay,.kp-irguide-back,.pmodal,.rulesheet,.gate[role="dialog"],[role="dialog"][aria-modal="true"]';
       var els = document.querySelectorAll(sels);
@@ -4295,6 +4274,11 @@
   KP.anyModalOpen = anyModalOpen;
   KP.modalPausedMs = modalPausedMs;
   KP.sampleModalPause = sampleModalPause;
+  document.addEventListener('visibilitychange', function () {
+    if (!KP.cur || (KP.duel && KP.duel.active())) return;
+    sampleModalPause();
+    idle.last = Date.now();
+  });
 
   function idleStep() {
     try {
@@ -4607,17 +4591,9 @@
 
 
 /* ══════════════════════════════════════════════════════════════════════════════
-   2026-12-30 PR #103AE (#108870 · #108882 · #108898) — 전 게임 4유형 '나가기 예약' + 판돈 선예치(에스크로)
-   · 송중화 님: "질 것 같으면 중간에 판을 닫아서 냥 아끼는 꼼수" 차단 — 게임 중 [✕ 닫기]는 바로 닫히지 않고
-     빨간 [⏳ 나가기 예약] 토글로 바뀐다(재탭 = 해제 · 판 종료+정산 후 자동 퇴장).
-   · 4유형(게임 성격별):
-       1) reserve(냥 머니·대결 — 고스톱·섯다·포커·블랙잭·바카라·바둑·장기·체스·오목·마작·하나후다·윷놀이 등)
-            → 진행 중 닫기 = 빨간 '나가기 예약' 토글(즉시 퇴장 불가) · 정산 완료 후 자동 퇴장
-       2) arcade(시간제한/점수 아케이드 — 테트리스·스네이크·벽돌깨기·스트룹 등)
-            → 판돈 부담 0(#109338 확정): 예치하지 않으므로 잔고 변화 없이 즉시 나가기 + 가벼운 안내
-       3) puzzle(혼자 푸는 퍼즐/퀴즈 — 스도쿠·논그램·지뢰찾기·솔리테어 등)
-            → 판돈 부담 0(#109338 확정): 예치하지 않으므로 잔고 변화 없이 즉시 나가기 + 가벼운 안내
-       4) 첫 수 전(대기 중) — 모든 게임: 예치 전이므로 무조건 즉시 나가기(손실 0)
+   첫 조작 전에는 바로 퇴장. 진행 중에는 닫기로 예약하거나 취소한다.
+   정산 후에는 자동 이동 없이 결과를 확인하고 퇴장한다.
+   예치형 대전만 첫 조작에 판돈을 맡기며, 퍼즐·아케이드에는 예치금이 없다.
    · 판돈 선예치(에스크로 · 대전·판돈 28종만): '첫 조작' 순간 기본 판돈(minStake)을 잔고에서 미리 떼어 localStorage 에
      기록한다. 정상 종료 시 settleBig 직전에 환급하고 평소처럼 정산(승리 +0.9×판돈 · 패배 −판돈 · 무승부 0).
      강제 탭 종료/새로고침으로 판이 중단되면 예치분은 이미 잔고에서 빠져 있어 그대로 몰수된다.
@@ -4633,19 +4609,19 @@
   function jget(k) { try { return JSON.parse(lsGet(k) || 'null'); } catch (e) { return null; } }
   var K_ESC = 'kp_round_escrow_v1';
   var TXT = {
-    ko: { btn: '⏳ 나가기 예약', armed: '이번 판이 끝나고 정산되면 나가요 — 다시 누르면 취소', cancel: '나가기 예약을 취소했어요', tip: '다시 누르면 예약 취소',
+    ko: { btn: '⏳ 나가기 예약', armed: '이번 판이 끝나면 정산을 확인하고 나갈 수 있어요. 다시 누르면 예약이 취소돼요.', cancel: '나가기 예약을 취소했어요', tip: '다시 누르면 예약 취소',
           exit: '게임을 종료했어요 · 이번 판 기록은 저장되지 않아요', forfeit: '끝나지 않은 판이 있어 예치한 판돈 {n}은 돌려받지 못했어요' },
-    en: { btn: '⏳ Leave after round', armed: 'Leaving after this round is settled — tap again to cancel', cancel: 'Leave reservation cancelled', tip: 'Tap again to cancel',
+    en: { btn: '⏳ Leave after round', armed: 'Review the result before leaving. Tap again to cancel.', cancel: 'Leave reservation cancelled', tip: 'Tap again to cancel',
           exit: 'Game closed · this round is not saved', forfeit: 'A round was left unfinished — escrowed stake {n} was forfeited' },
-    ja: { btn: '⏳ この局の後に出る', armed: 'この局が終わって精算されたら退出します — もう一度押すと取消', cancel: '退出予約を取り消しました', tip: 'もう一度押すと取消',
+    ja: { btn: '⏳ この局の後に出る', armed: 'この局の結果を確認してから退出できます。もう一度押すと取り消します。', cancel: '退出予約を取り消しました', tip: 'もう一度押すと取消',
           exit: 'ゲームを終了しました · この局の記録は保存されません', forfeit: '終わらない局があり、預けた賭け金 {n} は返還されませんでした' },
-    zh: { btn: '⏳ 本局後離開', armed: '本局結束結算後就會離開 — 再按一次可取消', cancel: '已取消本局後離開', tip: '再按一次可取消',
+    zh: { btn: '⏳ 本局後離開', armed: '本局結束後，確認結算再離開。再按一次即可取消。', cancel: '已取消本局後離開', tip: '再按一次可取消',
           exit: '遊戲已結束 · 本局紀錄不會保存', forfeit: '有未完成的局，預付賭注 {n} 未退還' },
-    de: { btn: '⏳ Nach Runde raus', armed: 'Nach dieser Runde raus — erneut tippen zum Abbrechen', cancel: 'Verlassen-Reservierung aufgehoben', tip: 'Erneut tippen zum Abbrechen',
+    de: { btn: '⏳ Nach Runde raus', armed: 'Prüfen Sie das Ergebnis vor dem Verlassen. Erneut tippen zum Abbrechen.', cancel: 'Verlassen-Reservierung aufgehoben', tip: 'Erneut tippen zum Abbrechen',
           exit: 'Spiel beendet · diese Runde wird nicht gespeichert', forfeit: 'Eine Runde blieb offen — der Einsatz {n} wurde einbehalten' },
-    fr: { btn: '⏳ Quitter après', armed: 'Partir après cette manche — touchez encore pour annuler', cancel: 'Réservation de sortie annulée', tip: 'Touchez encore pour annuler',
+    fr: { btn: '⏳ Quitter après', armed: 'Vérifiez le résultat avant de quitter. Appuyez à nouveau pour annuler.', cancel: 'Réservation de sortie annulée', tip: 'Touchez encore pour annuler',
           exit: 'Partie fermée · cette manche ne sera pas enregistrée', forfeit: 'Une manche inachevée : la mise {n} n’a pas été remboursée' },
-    es: { btn: '⏳ Salir al terminar', armed: 'Saldrás tras esta ronda — toca otra vez para cancelar', cancel: 'Reserva de salida cancelada', tip: 'Toca otra vez para cancelar',
+    es: { btn: '⏳ Salir al terminar', armed: 'Revisa el resultado antes de salir. Vuelve a pulsar para cancelar.', cancel: 'Reserva de salida cancelada', tip: 'Toca otra vez para cancelar',
           exit: 'Juego cerrado · esta ronda no se guardará', forfeit: 'Quedó una ronda sin terminar: la apuesta {n} no se devolvió' }
   };
   function T() { return TXT[String(KP.lang || 'ko').toLowerCase()] || TXT.ko; }
@@ -4720,7 +4696,7 @@
       b.textContent = T().btn;
       b.title = T().tip; b.setAttribute('aria-label', T().btn + ' — ' + T().tip);
     }
-    /* 기존 1:1/큰판 '이번 판 치고 나가기' 엔진 재사용 — 다음 판 10초 카운트다운 정지 + 정산 후 자동 퇴장 */
+    // Keep the settlement visible even when exit was requested.
     try { if (KP.room && KP.room.setLeaveAfter) { var ot = KP.toast; KP.toast = function () {}; try { KP.room.setLeaveAfter(true); } finally { KP.toast = ot; } } } catch (e) {}
     toast(T().armed);
     try { if (KP.track) KP.track('leave_reserve_on', { game_id: G.id, stage: G.stage }); } catch (e2) {}
@@ -4739,13 +4715,8 @@
     if (!G.id || !gvVisible() || G.ended || !G.touched) return false;
     if (appMode()) return false;
     var kind = kindOf(G.id);
-    if (kind === 'reserve') {
-      if (G.armed) { disarm(false); } else { arm(); }
-      return true;
-    }
-    /* arcade · puzzle — 판돈 부담 0(#109338 확정): 예치하지 않으므로 잔고 변화 0으로 즉시 나가기 + 가벼운 안내 */
-    toast(T().exit);
-    return false;
+    if (kind === 'reserve') { if (G.armed) disarm(false); else arm(); return true; }
+    toast(T().exit); return false;
   }
 
   function beginRound(id, stage) {
@@ -4770,7 +4741,8 @@
     try {
       if (!G.id || G.touched || G.ended || !gvVisible()) return;
       var t = ev && ev.target;
-      if (!t || !t.closest || !t.closest('#gv-body')) return;
+      if (!t || !t.closest || !t.closest('#gv-body') || t.closest('a[href],.result,[data-kn-restart]')) return;
+      if (ev.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(ev.key)) return;
       G.touched = true;
       startEscrow();
     } catch (e) {}
@@ -4786,6 +4758,7 @@
     KP.exitGame = function (force) {
       try { if (force !== true && interceptExit()) return; } catch (e) {}
       /* 2026-12-30 P0 (#111979) — 어떤 사유로든 퇴장이 실제로 성사되면 살아 있는 예치분은 1회 원복하고 기록도 지운다 */
+      if (G.armed) disarm(true);
       try { if (G.escrow) { refundEscrow('exitGame'); } writeEsc(null); G.id = null; G.touched = false; G.ended = false; G.escrow = null; G.armed = false; restoreClose(); } catch (e0) {}
       return origExit.apply(this, arguments);
     };
@@ -4837,6 +4810,11 @@
     kindOf: kindOf, RESERVE: RESERVE, ARCADE: ARCADE,
     state: function () { return { id: G.id, stage: G.stage, touched: G.touched, ended: G.ended, armed: G.armed, escrow: G.escrow, kind: G.id ? kindOf(G.id) : null }; },
     escrow: function () { return G.escrow; },
+    finishPeer: function (id) {
+      if (G.id !== id || G.ended) return;
+      G.ended = true;
+      refundEscrow('duel');
+    },
     beginRound: beginRound, arm: arm, disarm: disarm, interceptExit: interceptExit
   };
 })();
