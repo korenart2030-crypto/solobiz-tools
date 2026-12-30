@@ -53,13 +53,13 @@
   var visit;
   function terms() {
     return ({
-      ko:'나|AI 모의|상대|입장 후|판째|기본 판돈|배수|승패 손익|참여 보너스|이번 판 합계|상대 파산! 새 상대가 들어왔어요|이기면|내 보유금',
-      ja:'自分|AI 仮想|相手|入室後|局目|基本額|倍率|勝敗損益|参加ボーナス|今回の合計|相手の残高がゼロです。新しい相手が参加しました|勝てば|現在の残高',
-      zh:'我|AI 模擬|對手|入場後|局|基本注額|倍數|勝負損益|參與獎勵|本局合計|對手破產！新對手已加入|贏了可得|我的餘額',
-      en:'Me|AI sim|Rival|Since entry|Round|Base stake|Multiplier|Game net|Play bonus|Round total|Opponent out of funds! New opponent joined|If you win|My balance',
-      de:'Ich|KI virtuell|Gegner|Seit Start|Runde|Einsatz|Faktor|Spielsaldo|Teilnahmebonus|Rundensaldo|Gegner pleite! Neuer Gegner dabei|Bei Sieg|Mein Guthaben',
-      fr:'Moi|IA fictive|Adversaire|Depuis le début|Manche|Mise|Coefficient|Gain ou perte|Bonus de jeu|Total du tour|Adversaire à sec ! Un nouvel adversaire arrive|Si vous gagnez|Mon solde',
-      es:'Yo|IA virtual|Rival|Desde el inicio|Ronda|Apuesta|Multiplicador|Resultado|Bono por jugar|Total de ronda|¡Rival en bancarrota! Entra otro rival|Si ganas|Mi saldo'
+      ko:'나|AI 모의|상대|입장 후|판째|기본 판돈|배수|승패 손익|참여 보너스|보너스 포함 합계|상대 파산! 새 상대가 들어왔어요|이기면|내 보유금',
+      ja:'自分|AI 仮想|相手|入室後|局目|基本額|倍率|勝敗損益|参加ボーナス|ボーナス込み合計|相手の残高がゼロです。新しい相手が参加しました|勝てば|現在の残高',
+      zh:'我|AI 模擬|對手|入場後|局|基本注額|倍數|勝負損益|參與獎勵|含獎勵合計|對手破產！新對手已加入|贏了可得|我的餘額',
+      en:'Me|AI sim|Rival|Since entry|Round|Base stake|Multiplier|Game net|Play bonus|Total incl. bonus|Opponent out of funds! New opponent joined|If you win|My balance',
+      de:'Ich|KI virtuell|Gegner|Seit Start|Runde|Einsatz|Faktor|Spielsaldo|Teilnahmebonus|Gesamt mit Bonus|Gegner pleite! Neuer Gegner dabei|Bei Sieg|Mein Guthaben',
+      fr:'Moi|IA fictive|Adversaire|Depuis le début|Manche|Mise|Coefficient|Gain ou perte|Bonus de jeu|Total avec bonus|Adversaire à sec ! Un nouvel adversaire arrive|Si vous gagnez|Mon solde',
+      es:'Yo|IA virtual|Rival|Desde el inicio|Ronda|Apuesta|Multiplicador|Resultado|Bono por jugar|Total con bono|¡Rival en bancarrota! Entra otro rival|Si ganas|Mi saldo'
     }[KP.lang]||'').split('|');
   }
   function signed(n){return n?(n>0?'+':'−')+KP.nyang.fmt(Math.abs(n)):'±0';}

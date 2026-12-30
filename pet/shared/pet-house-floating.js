@@ -217,7 +217,11 @@
       list.forEach(function(a){
         var row=document.createElement('li'),stamp=document.createElement('time');
         stamp.textContent=new Date(a[1]).toLocaleDateString(LANG==='zh'?'zh-TW':LANG,{month:'short',day:'numeric'});
-        row.append(stamp,document.createTextNode(lifeText[a[0]]+(a[3]?' · '+a[3]:'')));album.appendChild(row);
+        /* 2026-12-30 tiny polish — 금액(+67만 냥·670K Coins…)이 통화 단위에서 줄바꿈되지 않게 한 덩어리로 묶는다 */
+        var body=document.createElement('span');body.className='kp-life-txt';
+        body.appendChild(document.createTextNode(lifeText[a[0]]));
+        if(a[3]){var amt=document.createElement('span');amt.className='kp-life-amt';amt.textContent=' · '+a[3];body.appendChild(amt);}
+        row.append(stamp,body);album.appendChild(row);
       });
       if(roomLog){roomLog.replaceChildren();Array.from(album.childNodes).slice(0,10).forEach(function(n){roomLog.appendChild(n.cloneNode(true));});}
       while(album.childNodes.length>3)album.lastChild.remove();

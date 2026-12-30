@@ -473,3 +473,6 @@ html body #kphFloat .kphf-panel{box-sizing:border-box!important;max-height:min(8
 /* 2026-12-29 PR #103AA (F-06) — 영문권 '0 passes' 배지가 52px 캡슐 폭에 갇혀 'passe/s' 3줄로 찢김
    → 단어 언어(en/de/fr/es = .kphf-word)만 캡슐 폭을 자동으로 늘려(배지 max-width 62px) 2줄로 정리 */
 html body #kphFloat.kphf:not([data-lf-dock]):has(.kphf-ticket.kphf-word) .kphf-cap{width:auto!important;min-width:52px!important}
+
+/* 2026-12-30 tiny polish — '추억 도감' 금액(+67만 냥 / 670K Coins / …)의 통화 단위가 혼자 다음 줄로 떨어지지 않게 */
+html body #kphFloat .kp-life .kp-life-amt,.kphl-log .kp-life-amt{white-space:nowrap}
