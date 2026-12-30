@@ -51,6 +51,7 @@
   }
   w.KPSnackCard=function(locale,options){
     const o=options||{},lang=String(locale||'').toLowerCase().split('-')[0],t=copy[lang]||copy.en;
+    const expiryNote=({"ko":"유효기간: 구매일로부터 90일 (미사용분 자동 소멸 · 만료 7일/1일 전 안내 · 환불/연장 불가)","en":"Valid for 90 days from purchase (unused treats expire automatically · reminder 7 days and 1 day before expiry · no refund or extension)","ja":"有効期限：購入日から90日（未使用分は自動失効・期限7日前と1日前にお知らせ・返金・延長不可）","zh":"有效期限：自購買日起 90 天（未使用點心自動失效 · 到期前 7 天／1 天提醒 · 不可退款或延期）","de":"Gültig 90 Tage ab Kaufdatum (ungenutzte Leckerlis verfallen automatisch · Hinweis 7 Tage und 1 Tag vor Ablauf · keine Erstattung oder Verlängerung)","fr":"Valable 90 jours à compter de l’achat (friandises non utilisées expirées automatiquement · rappel 7 jours et 1 jour avant l’expiration · ni remboursement ni prolongation)","es":"Válido 90 días desde la compra (premios no usados caducan automáticamente · aviso 7 días y 1 día antes del vencimiento · sin reembolso ni prórroga)"})[lang]||'';
     styles();
     const ui={"ko":["₩2,900","선택됨","선택하기","구매하기","구독하고 2배 받기","결제 이메일은 로그인 주소와 같아야 합니다. 결제 시점의 구독 여부가 적용됩니다.","이메일 로그인 후 구매할 수 있어요.","구독과 별도인 1회 결제입니다.","구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요."],"en":["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."],"ja":["¥360","選択中","選択する","購入する","定期購読でおやつが2倍","ログインと同じメールアドレスでお支払いください。決済時の購読状況で個数が決まります。","購入にはログインが必要です。","定期購読とは別の一回払いです。","お支払い前に返金条件をご確認ください。"],"zh":["NT$80","已選取","選擇","購買","訂閱享雙倍點心","請使用登入時的電子信箱付款。數量依付款時的訂閱狀態決定。","請先登入再購買。","單次付款，訂閱費另計。","付款前請先確認退款條件。"],"de":["2,10 €","Ausgewählt","Auswählen","Kaufen","Mit Abo doppelt so viele Leckerlis","Bezahle mit deiner Anmeldeadresse. Dein Abo zum Zahlungszeitpunkt bestimmt die Menge.","Melde dich zum Kauf an.","Einmalzahlung, unabhängig vom Abo.","Prüfe vor dem Kauf die Erstattungsbedingungen."],"fr":["2,10 €","Sélectionné","Choisir","Acheter","S’abonner pour doubler les friandises","Utilisez votre adresse de connexion. La quantité dépend de votre abonnement au moment du paiement.","Connectez-vous pour acheter.","Achat unique, en plus de l’abonnement.","Vérifiez les conditions de remboursement avant de payer."],"es":["2,10 €","Seleccionado","Elegir","Comprar","Suscríbete para recibir el doble","Paga con el correo de tu cuenta. La cantidad depende de tu suscripción al pagar.","Inicia sesión para comprar.","Pago único aparte de la suscripción.","Consulta las condiciones de reembolso antes de pagar."]}[lang]||["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."];const live=o.available===true;
     const sale=live&&!w.GAMEOK_APP_MODE&&d.documentElement.getAttribute('data-app-mode')!=='store';
@@ -98,6 +99,7 @@
       row.append(tile);
     }
     section.append(h,row,create('div',t[12],'kps-note'),create('div',live?t[13]:t[14],'kps-note'));
+    if(expiryNote)section.append(create('div',expiryNote,'kps-note kps-expiry'));
     if(o.vip)section.append(create('div',t[11],'kps-current'));
     else if(sale){
       section.append(create('div',ui[5],'kps-note'));
@@ -442,7 +444,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-75ba51f7542fc676';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-0df22568ca37030e';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -1418,7 +1420,7 @@
 if(!d.documentElement){d.addEventListener('DOMContentLoaded',function(){init(d);},{once:true});return;}
 var lang=(d.documentElement.lang||'ko').toLowerCase().split('-')[0];
 var catalog={
- ko:['구독 혜택','구독 중','전 사이트 광고 제거','책·웹툰 무제한 웹 열람','전자책 매달 3건 소장(PDF·EPUB)','사주·타로 정밀 분석과 결과 보관','A4 인쇄·PDF 저장 무제한','AI 상담 매달 1세션(이월 불가)','게임 놀이터 — 전 게임 광고 없음','스페셜 스킨·칭호·전설의 방 + 웹툰·사주·AI 상담까지 한 번에','간식팩 별도 구매 시 10개 → 20개','연간 추가 혜택','소장용 전자책 1건 추가(연 37건)','AI 상담 3세션 추가(연 최대 15세션)','월간과 연간 혜택을 비교해 보세요.'],
+ ko:['구독 혜택','구독 중','전 사이트 광고 제거','책·웹툰 무제한 웹 열람','전자책 매달 3건 소장(PDF·EPUB)','사주·타로 정밀 분석과 결과 보관','A4 인쇄·PDF 저장 무제한','AI 상담 매달 1세션(이월 불가)','게임 놀이터 — 전 게임 광고 없음','스페셜 스킨·칭호·전설의 방 + 웹툰·사주·AI 상담까지 한 번에','간식팩 별도 구매 시 10개 → 20개','','','','월 구독 하나로 모든 혜택을 누려 보세요.'],
  en:['Plan benefits','Subscribed','No ads across the site','Unlimited online reading of books and webtoons','Keep 3 e-books each month (PDF or EPUB)','In-depth fortune and tarot readings with saved results','Unlimited A4 prints and PDF exports','One AI session a month, no rollover','Game playground — every game ad-free','Special skins, titles & Legend Room + webtoons, readings & AI Life Guide in one plan','20 treats instead of 10 per separately purchased pack','Annual extras','One extra e-book (37 a year)','Three extra AI sessions (up to 15 a year)','Compare monthly and annual plans.'],
  ja:['購読特典','購読中','全ページ広告なし','電子書籍・ウェブトゥーンが読み放題','毎月電子書籍3冊を保存（PDF・EPUB）','四柱推命・タロットの詳しい鑑定と結果の保存','A4印刷・PDF保存は回数制限なし','AI相談は毎月1セッション（繰り越し不可）','ゲームパーク — 全ゲーム広告なし','スペシャルスキン・称号・伝説の間 + ウェブトゥーン・占い・AI相談もこれ1本','別売りのおやつが10個から20個に倍増','年間プランの追加特典','電子書籍をさらに1冊（年間37冊）','AI相談をさらに3回分（年間最大15回分）','月間プランと年間プランを比較できます。'],
  zh:['訂閱權益','已訂閱','全站免廣告','電子書、網漫線上無限閱讀','每月可收藏 3 本電子書（PDF、EPUB）','八字、塔羅深度解析與結果保存','不限次數列印 A4 或儲存 PDF','每月 1 次 AI 諮詢，當月有效','遊戲樂園 — 全遊戲免廣告','專屬造型・稱號・傳說之房 + 條漫・命理・AI 諮詢一次到位','另購點心包由 10 份加倍為 20 份','年繳加碼','多收藏 1 本電子書（全年 37 本）','加贈 3 次 AI 諮詢（全年最多 15 次）','比較月繳與年繳方案。'],
@@ -1463,7 +1465,7 @@ function rows(el){
  if(header)line(header,true);
  t.slice(2,11).forEach(function(s){line(s,false);});
  line(({"ko":"구독 중에는 모든 게임의 잠금이 해제돼요","en":"All game levels unlocked while subscribed","ja":"購読中は全ゲームの全難易度が遊び放題","zh":"訂閱期間可暢玩所有遊戲的全部難度","de":"Im Abo sind alle Spielstufen freigeschaltet","fr":"Tous les niveaux de jeu sont débloqués pendant l’abonnement","es":"Todos los niveles de juego desbloqueados mientras dure la suscripción"})[lang]||"All game levels unlocked while subscribed",false);
- if(!month){
+ if(!month && lang!=='ko'){
    line(t[11],true);
    line(t[12],false);line(t[13],false);
  }
