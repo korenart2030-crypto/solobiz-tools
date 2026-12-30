@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "zh-TW",
  "dateLocale": "zh-TW",
  "sttLang": "zh-TW",
- "metaTitle": "AI 精密人生諮詢 — 八字・塔羅・流年・生活煩惱綜合分析（NT$80・共 7 次）| KORENART PRESS",
- "metaDesc": "以八字・塔羅・流年與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。NT$80 可問 7 次，付款後 72 小時內隨時接著問，並可用無廣告的 A4 列印／PDF 保存。",
+ "metaTitle": "AI 精密人生諮詢 — 八字・塔羅・流年・生活煩惱綜合分析（NT$79・共 7 次）| KORENART PRESS",
+ "metaDesc": "以八字・塔羅・流年與生活煩惱綜合分析為基礎的 AI 精密人生諮詢。NT$79 可問 7 次，付款後 72 小時內隨時接著問，並可用無廣告的 A4 列印／PDF 保存。",
  "brand": "KORENART PRESS",
  "back": "← 回到八字命盤",
  "badge": "推薦",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "價格",
-   "NT$80"
+   "NT$79"
   ],
   [
    "提問次數",
@@ -37,7 +37,7 @@ window.CONSULT_I18N = {
   ]
  ],
  "compareLabel": "單次付款",
- "compareValue": "NT$80，一次諮詢共可提問 7 次",
+ "compareValue": "NT$79，一次諮詢共可提問 7 次",
  "compareNote": "付款頁面正在準備中（即將開放）。開放後，您可在 72 小時內接續提問。",
  "cheapLine": "比真人諮詢便宜太多了！",
  "phoneLine": "",
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "不受時間壓迫、不因情緒起伏而動搖",
   "A4／PDF 保存紀錄"
  ],
- "ctaStart": "開始諮詢 — NT$80",
+ "ctaStart": "開始諮詢 — NT$79",
  "ctaResume": "繼續諮詢",
  "libraryTitle": "📚 我的諮詢收藏",
  "librarySub": "用 Email 登入後 — 已收到的諮詢（文字・圖表・語音）在手機或電腦都能隨時重看",
@@ -65,7 +65,7 @@ window.CONSULT_I18N = {
  "loginDone": "已連結到你的 Email 收藏！",
  "checkoutTitle": "開始 AI 精密人生諮詢",
  "taxNote": "標示價格不含稅，結帳時將依帳單國家計算稅額。",
- "checkoutPriceLine": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時",
+ "checkoutPriceLine": "NT$79 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時",
  "goPay": "付款頁面準備中（即將開放）",
  "goPayPending": "付款頁面準備中（即將開放）",
  "pgPendingNote": "海外付款頁面正在準備中，即將開放。如有疑問：help@korenart.kr",
@@ -132,9 +132,9 @@ window.CONSULT_I18N = {
   "general": "用 AI 精密人生諮詢看得更深"
  },
  "promoCta": "查看 AI 精密人生諮詢 →",
- "promoMore": "NT$80 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 保存（廣告 0%）",
+ "promoMore": "NT$79 · 共 7 次 · 語音每次最多 5 分鐘 · 72 小時 · A4／PDF 保存（廣告 0%）",
  "hubTitle": "有煩惱時 — 八字・塔羅・流年・生活煩惱綜合分析的 AI 精密人生諮詢",
- "hubDesc": "NT$80 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時 · A4 列印／PDF 保存（廣告 0%）",
+ "hubDesc": "NT$79 · 共 7 次 · 每次提問語音最多 5 分鐘 · 保留 72 小時 · A4 列印／PDF 保存（廣告 0%）",
  "hubCta": "查看 AI 精密人生諮詢 →",
  "trustLine": "這不是單憑直覺或模糊的運勢。以東方命理（自動校正夏令時間的八字・五行・大運）× 西方分析（星盤・星座・塔羅）交叉比對，並以大量解讀資料系統整理出性格與運勢走向。",
  "preTitle": "開始前確認 — 不扣提問次數",

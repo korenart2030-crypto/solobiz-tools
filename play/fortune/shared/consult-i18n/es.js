@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "es",
  "dateLocale": "es-ES",
  "sttLang": "es-ES",
- "metaTitle": "Guía IA de Vida — Astrología, tarot, decisiones y futuro (2,10 € · 7 preguntas) | KORENART PRESS",
- "metaDesc": "Una Guía IA de Vida basada en fórmulas tradicionales de astrología, tarot y numerología, apoyada en un gran conjunto de datos. 2,10 € por 7 preguntas, 72 horas para continuar tras el pago y un registro A4/PDF sin anuncios.",
+ "metaTitle": "Guía IA de Vida — Astrología, tarot, decisiones y futuro (1,99 € · 7 preguntas) | KORENART PRESS",
+ "metaDesc": "Una Guía IA de Vida basada en fórmulas tradicionales de astrología, tarot y numerología, apoyada en un gran conjunto de datos. 1,99 € por 7 preguntas, 72 horas para continuar tras el pago y un registro A4/PDF sin anuncios.",
  "brand": "KORENART PRESS",
  "back": "← Volver a tu carta natal",
  "badge": "Recomendado",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "Precio",
-   "2,10 €"
+   "1,99 €"
   ],
   [
    "Preguntas",
@@ -37,7 +37,7 @@ window.CONSULT_I18N = {
   ]
  ],
  "compareLabel": "Pago único",
- "compareValue": "2,10 € por una consulta de 7 preguntas",
+ "compareValue": "1,99 € por una consulta de 7 preguntas",
  "compareNote": "La página de pago está en preparación (próximamente). Cuando se abra, podrás hacer tus preguntas durante las 72 horas posteriores al pago.",
  "cheapLine": "¡Mucho más barato que una consulta humana de verdad!",
  "phoneLine": "",
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "Profundidad constante, sin prisas ni altibajos de ánimo",
   "Registro A4/PDF guardado"
  ],
- "ctaStart": "Empezar la consulta — 2,10 €",
+ "ctaStart": "Empezar la consulta — 1,99 €",
  "ctaResume": "Continuar tu consulta",
  "libraryTitle": "📚 Mis consultas guardadas",
  "librarySub": "Al iniciar sesión con tu email — revisa tus consultas (texto · gráficos · audio) en móvil o PC",
@@ -65,7 +65,7 @@ window.CONSULT_I18N = {
  "loginDone": "¡Vinculado a tu biblioteca de email!",
  "checkoutTitle": "Empezar la Guía IA de Vida",
  "taxNote": "Los precios no incluyen impuestos. Según su país de facturación, el impuesto puede calcularse aparte; el importe total definitivo se muestra antes de pulsar el botón de pago.",
- "checkoutPriceLine": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas",
+ "checkoutPriceLine": "1,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas",
  "goPay": "Página de pago en preparación (próximamente)",
  "goPayPending": "Página de pago en preparación (próximamente)",
  "pgPendingNote": "Estamos preparando la página de pago internacional; pronto estará disponible. Dudas: help@korenart.kr",
@@ -132,9 +132,9 @@ window.CONSULT_I18N = {
   "general": "Profundiza con la Guía IA de Vida"
  },
  "promoCta": "Ver la Guía IA de Vida →",
- "promoMore": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · A4/PDF (0 % anuncios)",
+ "promoMore": "1,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · A4/PDF (0 % anuncios)",
  "hubTitle": "¿Algo te preocupa? — Guía IA de Vida: astrología, tarot, decisiones y futuro",
- "hubDesc": "2,10 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · impresión A4/PDF (0 % anuncios)",
+ "hubDesc": "1,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas · impresión A4/PDF (0 % anuncios)",
  "hubCta": "Ver la Guía IA de Vida →",
  "trustLine": "No es una corazonada vaga ni un horóscopo genérico. Se cruzan la astrología oriental (Cuatro Pilares con corrección del horario de verano, cinco elementos, grandes ciclos) × el análisis occidental (carta natal, signo, tarot) y se organizan con un amplio conjunto de datos de interpretación.",
  "preTitle": "Antes de empezar — 0 preguntas descontadas",
