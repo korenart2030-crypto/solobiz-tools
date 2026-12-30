@@ -442,10 +442,87 @@
   function setEnabled(v) {
     enabled = !!v;
     try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
-    var b = document.getElementById('sfxbtn');
-    if (b) { b.textContent = enabled ? '🔊' : '🔇'; b.setAttribute('aria-pressed', enabled ? 'true' : 'false'); }
+    paintAll();
     if (master) master.gain.value = enabled ? 0.42 : 0;
     if (!enabled) stopClips();
+  }
+
+  /* ---------- F-10 2026-12-30 효과음(음소거) 토글 버튼 ----------
+     #sfxbtn(허브 [자주 찾는 게임] 머리줄) · #sfxbtn-gv(게임 화면 머니 칩 줄) 두 곳이 같은 상태를 쓴다.
+     상태는 localStorage 'knplay_sfx' 에 저장되고(로드 때 읽음), KP.sfx.setEnabled() 와 항상 동기화된다. */
+  var SFX_LABELS = {
+    ko: ['효과음 끄기', '효과음 켜기'],
+    en: ['Mute sound effects', 'Unmute sound effects'],
+    ja: ['効果音をオフ', '効果音をオン'],
+    zh: ['關閉音效', '開啟音效'],
+    de: ['Ton aus', 'Ton an'],
+    fr: ['Couper le son', 'Activer le son'],
+    es: ['Silenciar sonido', 'Activar sonido']
+  };
+  function sfxLabel() {
+    var L = SFX_LABELS[KP.lang] || SFX_LABELS.en;
+    return enabled ? L[0] : L[1];
+  }
+  function paint(b) {
+    if (!b) return;
+    var txt = enabled ? '🔊' : '🔇';
+    if (b.textContent !== txt) b.textContent = txt;
+    b.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    b.setAttribute('aria-label', sfxLabel());
+    b.setAttribute('title', sfxLabel());
+    b.setAttribute('data-sfx-state', enabled ? 'on' : 'off');
+  }
+  function sfxButtons() { return document.querySelectorAll('#sfxbtn, #sfxbtn-gv'); }
+  function paintAll() { var l = sfxButtons(); for (var i = 0; i < l.length; i++) paint(l[i]); }
+  function makeBtn(id) {
+    var b = document.getElementById(id);
+    if (b) { paint(b); return b; }
+    b = document.createElement('button');
+    b.id = id; b.type = 'button'; b.className = 'sfxbtn';
+    paint(b);
+    return b;
+  }
+  function mountInto(parent, id) {
+    if (!parent) return null;
+    var b = makeBtn(id);
+    if (b.parentNode !== parent) parent.appendChild(b);
+    bind();
+    return b;
+  }
+  /* 허브 — core.t5.js quickGames() 가 .kp-quick 머리줄을 다시 그릴 때마다 호출 */
+  function mountQuickHead(section) {
+    try {
+      var head = section && section.querySelector ? section.querySelector('.kp-quick-head') : null;
+      return head ? mountInto(head, 'sfxbtn') : null;
+    } catch (e) { return null; }
+  }
+  /* 허브 대체 자리 — .kp-quick 이 없을 때 검색·정렬 줄(.hubmeta) 오른쪽 */
+  function mountHubFallback() {
+    try {
+      if (document.getElementById('sfxbtn')) return;
+      mountInto(document.querySelector('#hub-tools .hubmeta') || document.querySelector('#hub-tools'), 'sfxbtn');
+    } catch (e) {}
+  }
+  /* 게임 화면 — #gv-roombar 는 KP.room.renderBar() 가 KP.clear() 로 다시 그리므로 밖에서 다시 붙인다 */
+  var sfxMountObs = null;
+  function mountGameBar() {
+    try {
+      var host = document.getElementById('gv-roombar');
+      if (!host) return;
+      mountInto(host, 'sfxbtn-gv');
+      if (!sfxMountObs && window.MutationObserver) {
+        sfxMountObs = new MutationObserver(function () {
+          var h = document.getElementById('gv-roombar');
+          if (h && !document.getElementById('sfxbtn-gv')) mountInto(h, 'sfxbtn-gv');
+        });
+        sfxMountObs.observe(host, { childList: true });
+      }
+    } catch (e) {}
+  }
+  function initSfxToggle() {
+    mountGameBar();
+    if (!document.querySelector('.kp-quick-head')) mountHubFallback();
+    bind();
   }
 
   /* ---------- 액션 배지 팝업 (큰 손가락 제스처 + 숫자/배지) ---------- */
@@ -475,10 +552,10 @@
   }
 
   function bind() {
-    var b = document.getElementById('sfxbtn');
-    if (b) {
-      b.textContent = enabled ? '🔊' : '🔇';
-      b.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    var l = sfxButtons();
+    for (var i = 0; i < l.length; i++) {
+      var b = l[i];
+      paint(b);
       if (!b.getAttribute('data-sfx-bound')) {
         b.setAttribute('data-sfx-bound', '1');
         b.addEventListener('click', function () {
@@ -499,8 +576,8 @@
       }
     }
   }
-  try { bind(); document.addEventListener('DOMContentLoaded', bind); } catch (e) {}
+  try { bind(); document.addEventListener('DOMContentLoaded', bind); document.addEventListener('DOMContentLoaded', initSfxToggle); } catch (e) {}
 
-  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speak, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind, sample: playSample, hasSample: function (n) { return !!sampleFileOf(n); } };
+  KP.sfx = { play: play, speak: speak, speakClip: speakClip, synth: speak, voice: playVoice, voiceKeyOf: voiceKeyOf, setEnabled: setEnabled, isEnabled: function () { return enabled; }, resume: resume, bind: bind, sample: playSample, hasSample: function (n) { return !!sampleFileOf(n); }, mountQuickHead: mountQuickHead, mountHubFallback: mountHubFallback, mountGameBar: mountGameBar };
   KP.act = { show: actShow };
 })();

@@ -32,14 +32,62 @@
   function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); } catch (e) { return ''; } }
 
   /* 언어별 게임머니 표기 — ko 냥 · en Coins · ja 両 · zh 金幣 · de Münzen · fr Pièces · es Monedas */
+  /* 2026-12-30 PR #103AB — 내부 단위 v = 만(10,000) 정수. 억·만 분리(ko/ja/zh) · K/M/B(en) · Mio./Mrd.(de) · M/Md(fr) · M/mil millones(es) */
+  function curTrim(x) { return String(Math.round(x * 100) / 100); }
+  function curDec(x, loc) {
+    var r = Math.round(x * 100) / 100;
+    try { return r.toLocaleString(loc, { maximumFractionDigits: 2 }); } catch (e) { return String(r).replace('.', ','); }
+  }
+  function curEast(v, bigCh, manCh, tail, space) {
+    v = Math.round(Number(v) || 0);
+    if (v === 0) return '0' + tail.replace(/^\s+/, '');
+    var neg = v < 0, a = Math.abs(v), big = Math.floor(a / 10000), man = a % 10000, s = '';
+    if (big) s += big.toLocaleString('en-US') + bigCh;
+    if (man) s += (s && space ? ' ' : '') + man.toLocaleString('en-US') + manCh;
+    return (neg ? '−' : '') + s + tail;
+  }
   var CUR = {
-    ko: function (v) { return v === 0 ? '0냥' : v.toLocaleString('en-US') + '만 냥'; },
-    en: function (v) { if (v === 0) return '0 Coins'; var m = Math.round(v / 100 * 100) / 100; return m.toString() + 'M Coins'; },
-    ja: function (v) { return v === 0 ? '0両' : v.toLocaleString('en-US') + '万両'; },
-    zh: function (v) { return v === 0 ? '0金幣' : v.toLocaleString('en-US') + '萬金幣'; },
-    de: function (v) { var c = v * 10000; if (c >= 1000000) return (Math.round(c / 10000) / 100).toLocaleString('de-DE') + ' Mio. Münzen'; return c.toLocaleString('de-DE') + ' Münzen'; },
-    fr: function (v) { var c = v * 10000; if (c >= 1000000) return (Math.round(c / 10000) / 100).toLocaleString('fr-FR') + ' M Pièces'; return c.toLocaleString('fr-FR') + ' Pièces'; },
-    es: function (v) { var c = v * 10000; if (c >= 1000000) return (Math.round(c / 10000) / 100).toLocaleString('es-ES') + ' M Monedas'; return c.toLocaleString('es-ES') + ' Monedas'; }
+    ko: function (v) { return curEast(v, '억', '만', ' 냥', true); },
+    en: function (v) {
+      v = Math.round(Number(v) || 0);
+      if (v === 0) return '0 Coins';
+      var neg = v < 0, c = Math.abs(v) * 10000, s;
+      if (c >= 1e9) s = curTrim(c / 1e9) + 'B';
+      else if (c >= 1e6) s = curTrim(c / 1e6) + 'M';
+      else if (c >= 1e3) s = curTrim(c / 1e3) + 'K';
+      else s = String(c);
+      return (neg ? '−' : '') + s + ' Coins';
+    },
+    ja: function (v) { return curEast(v, '億', '万', '両', false); },
+    zh: function (v) { return curEast(v, '億', '萬', '金幣', false); },
+    de: function (v) {
+      v = Math.round(Number(v) || 0);
+      if (v === 0) return '0 Münzen';
+      var neg = v < 0, c = Math.abs(v) * 10000, s;
+      if (c >= 1e9) s = curDec(c / 1e9, 'de-DE') + ' Mrd.';
+      else if (c >= 1e6) s = curDec(c / 1e6, 'de-DE') + ' Mio.';
+      else s = c.toLocaleString('de-DE');
+      return (neg ? '−' : '') + s + ' Münzen';
+    },
+    fr: function (v) {
+      v = Math.round(Number(v) || 0);
+      if (v === 0) return '0 Pièces';
+      var neg = v < 0, c = Math.abs(v) * 10000, s;
+      if (c >= 1e12) s = curDec(c / 1e12, 'fr-FR') + ' Bn';
+      else if (c >= 1e9) s = curDec(c / 1e9, 'fr-FR') + ' Md';
+      else if (c >= 1e6) s = curDec(c / 1e6, 'fr-FR') + ' M';
+      else s = c.toLocaleString('fr-FR');
+      return (neg ? '−' : '') + s + ' Pièces';
+    },
+    es: function (v) {
+      v = Math.round(Number(v) || 0);
+      if (v === 0) return '0 Monedas';
+      var neg = v < 0, c = Math.abs(v) * 10000, s;
+      if (c >= 1e9) s = curDec(c / 1e9, 'es-ES') + ' mil millones de';
+      else if (c >= 1e6) s = curDec(c / 1e6, 'es-ES') + ' M';
+      else s = c.toLocaleString('es-ES');
+      return (neg ? '−' : '') + s + ' Monedas';
+    }
   };
 
   function mode() {
@@ -222,6 +270,7 @@
       try { return f(v); } catch (e) { return v.toLocaleString('en-US') + '만 냥'; }
     }
     function fmtShort(n) { return fmt(n); }
+    function fmtSigned(n) { var v = Math.round(num(n)); return v ? (v > 0 ? '+' : '−') + fmt(Math.abs(v)) : '±0'; }
 
     function tickets() { return (KP.tickets && KP.tickets.total) ? KP.tickets.total() : 0; }
     function isVip() { if (appMode()) return false; try { return !!(window.KP.ads && KP.ads.isAdFree && KP.ads.isAdFree()); } catch (e) { return false; } }
@@ -583,7 +632,7 @@
 
     return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, STREAK7_BONUS: STREAK7_BONUS, COMEBACK_BONUS: COMEBACK_BONUS, STAGE_PARTICIPATE: STAGE_PARTICIPATE, EXCHANGE_DAILY_CAP: EXCHANGE_DAILY_CAP, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, mode: mode,
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
-      load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, applyServer: nyApplyServerBalance,
+      load: load, ensure: ensure, bal: bal, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, fmtSigned: fmtSigned, applyServer: nyApplyServerBalance,
       tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket, afterExchange: afterExchange,
       exchangeUsedToday: exchangeUsedToday, exchangeLeftToday: exchangeLeftToday, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket, stagePlayLeftToday: stagePlayLeftToday, stagePlayBonus: stagePlayBonus,
       refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,

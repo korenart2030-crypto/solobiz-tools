@@ -217,16 +217,19 @@
       list.forEach(function(a){
         var row=document.createElement('li'),stamp=document.createElement('time');
         stamp.textContent=new Date(a[1]).toLocaleDateString(LANG==='zh'?'zh-TW':LANG,{month:'short',day:'numeric'});
-        row.append(stamp,document.createTextNode(lifeText[a[0]]));album.appendChild(row);
+        row.append(stamp,document.createTextNode(lifeText[a[0]]+(a[3]?' · '+a[3]:'')));album.appendChild(row);
       });
       if(roomLog){roomLog.replaceChildren();Array.from(album.childNodes).slice(0,10).forEach(function(n){roomLog.appendChild(n.cloneNode(true));});}
       while(album.childNodes.length>3)album.lastChild.remove();
     }
-    function remember(code){
+    function remember(code,extra){
       if(!Number.isInteger(code)||code<7||code>14)return;
-      var arr=history(),now=Date.now();
-      if(arr.some(function(a){return a[0]===code&&new Date(a[1]).toDateString()===new Date(now).toDateString();}))return;
-      arr.unshift([code,now,imgPrefix(stateCache)||'puppy']);save(remembered,arr.slice(0,30));
+      var arr=history(),now=Date.now(),day=new Date(now).toDateString(),same=null;
+      for(var ri=0;ri<arr.length;ri++){var it=arr[ri];if(it[0]===code&&new Date(it[1]).toDateString()===day){same=it;break;}}
+      /* 같은 날 같은 기록이 이미 있으면(예: korenpet:react 가 먼저 남긴 승패) 금액 칸만 채운다 — 중복 행 0 */
+      if(same){ if(extra&&!same[3]){ same[3]=String(extra); save(remembered,arr.slice(0,30)); paint(); } return; }
+      var rec=[code,now,imgPrefix(stateCache)||'puppy']; if(extra)rec.push(String(extra));
+      arr.unshift(rec);save(remembered,arr.slice(0,30));
       paint();
     }
     function clearFX(){
@@ -808,7 +811,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-5e9012db91127180';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-f911d80f97a88595';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }

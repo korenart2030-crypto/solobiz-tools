@@ -31,9 +31,9 @@
   })();
 
   K_SESSION += '_' + LANG;
-  /* 2026-12-29 PR #103AA (F-04) — 한국(ko)만 결제창(PG) 심사 중: 결제 URL(CFG.checkout.ko)이 비어 있으면
-     누르기 전에 상태를 정직하게 알린다. 해외 6개국은 이 분기를 타지 않는다. */
-  function koPgSoon() { return LANG === 'ko' && !(CFG.checkout && CFG.checkout.ko); }
+  /* 2026-12-29 PR #103AA (F-04) — 한국(ko)은 결제 URL(CFG.checkout.ko)이 비어 있으면, 해외 6개국은 Pocketsflow 킬 스위치 상태면
+     누르기 전에 상태를 정직하게 알린다. 2026-12-30 7개국 사전고지 확장 — PR #103AA 의 ko 전용 판정을 해외 6개국에도 그대로 적용. */
+  function koPgSoon() { return LANG === 'ko' ? !(CFG.checkout && CFG.checkout.ko) : (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1); }
   function pgSoonLabel() { return D.goPayPending || '결제창(PG) 심사 준비 중'; }
   function pgSoonNote() { return D.pgPendingNote || '한국 결제창(PG) 심사를 준비 중입니다. 문의: help@korenart.kr'; }
   // Recover only an explicitly matching legacy session. Do not revive it after logout.

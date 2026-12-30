@@ -1577,6 +1577,8 @@
       ]));
     });
     section.appendChild(cards);
+    /* F-10 2026-12-30: 효과음 토글(#sfxbtn)을 [자주 찾는 게임] 머리줄 오른쪽(🪙 칩 옆)에 다시 붙인다 (nyang 변경 때마다 머리줄이 다시 그려지므로) */
+    try { if (KP.sfx && KP.sfx.mountQuickHead) KP.sfx.mountQuickHead(section); } catch (eSfx) {}
   }
   function startQuick(){
     quickGames();
@@ -1595,25 +1597,56 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startQuick,{once:true});else setTimeout(startQuick,0);
   window.addEventListener('load',quickGames,{once:true});
+  /* ══════════════ 2026-12-30 PR #103AB — 결과 자동 다음 판: 4초 → 10초 읽기 카운트다운 (7개국) ══════════════
+     · "다음 판으로 넘어갑니다 10 → 9 → 8 … 1 → 자동 시작" · [바로 다음 판] 즉시 넘기기 · [⏸ 잠시 멈춤] · [✕ 나가기] (✕ 는 별도 버튼)
+     · 탭이 숨겨지거나(숨김 탭) 결과 상자가 닫히면 타이머 정지 — 고스트 타이머·이중 시작 0 */
+  var KP_ROUND_TXT = {
+    ko: { msg: '다음 판으로 넘어갑니다', skip: '바로 다음 판', pause: '⏸ 잠시 멈춤', resume: '▶ 계속', wait: '멈췄어요 — 다 읽고 넘어가세요', exit: '✕ 나가기', poor: '잔고가 부족해요', move: '방으로 이동' },
+    en: { msg: 'Next round in', skip: 'Skip to next round', pause: '⏸ Pause', resume: '▶ Resume', wait: 'Paused — read at your own pace', exit: '✕ Exit', poor: 'Not enough coins', move: 'Join table' },
+    ja: { msg: '次の局まで', skip: '今すぐ次の局へ', pause: '⏸ 一時停止', resume: '▶ 再開', wait: '一時停止中 — ゆっくり読めます', exit: '✕ やめる', poor: '残高が足りません', move: '部屋へ移動' },
+    zh: { msg: '下一局即將開始', skip: '馬上下一局', pause: '⏸ 暫停', resume: '▶ 繼續', wait: '已暫停 — 慢慢看', exit: '✕ 離開', poor: '餘額不足', move: '進入房間' },
+    de: { msg: 'Nächste Runde in', skip: 'Direkt zur nächsten Runde', pause: '⏸ Pause', resume: '▶ Weiter', wait: 'Pausiert – lies in Ruhe', exit: '✕ Beenden', poor: 'Guthaben zu gering', move: 'Zum Tisch' },
+    fr: { msg: 'Manche suivante dans', skip: 'Passer à la manche suivante', pause: '⏸ Pause', resume: '▶ Reprendre', wait: 'En pause — lisez à votre rythme', exit: '✕ Quitter', poor: 'Solde insuffisant', move: 'Changer de table' },
+    es: { msg: 'Siguiente ronda en', skip: 'Ir a la siguiente ronda', pause: '⏸ Pausa', resume: '▶ Continuar', wait: 'En pausa: lee con calma', exit: '✕ Salir', poor: 'Saldo insuficiente', move: 'Ir a la mesa' }
+  };
+  var ROUND_WAIT_MS = 10000;
+  function roundTxt() { return KP_ROUND_TXT[String(KP.lang || 'ko').toLowerCase()] || KP_ROUND_TXT.ko; }
   function roundPartner(box,ctx){
-    if(!ctx||ctx.duel||KP.room&&KP.room.leaveAfter())return;
-    var t=rText(),target=ctx.stage+1<ctx.stageCount?ctx.stage+1:ctx.stage;
-    var ctr=box.querySelector('.ctrls'),owner=KP.cur;
+    if(!ctx||ctx.duel||(KP.room&&KP.room.leaveAfter()))return;
+    if(KP.duel&&KP.duel.waitingNow&&KP.duel.waitingNow())return;   /* 1:1 대기 중 AI 연속 진행은 자체 2초 카운트 사용 */
+    var T=roundTxt(), target=ctx.stage+1<ctx.stageCount?ctx.stage+1:ctx.stage;
+    var ctr=box.querySelector('.ctrls'), owner=KP.cur;
     if(!ctr)return;
-    var group=KP.h('div',{class:'kp-r-actions'}), timer,stopped=false,ended=false;
-    function btn(text,fn){return KP.h('button',{type:'button',class:'btn',onclick:fn},text);}
-    var pause=btn(t[4],stop),exit=btn(t[5],function(){stop();KP.exitGame();}),now=btn(t[6],function(){go(target);});
-    var clock=KP.h('b',{text:'4'});
-    function stop(){clearInterval(timer);stopped=true;pause.hidden=true;clock.hidden=true;}
+    var group=KP.h('div',{class:'kp-r-actions','data-kp-roundnext':'1'});
+    var timer=0, stopped=false, ended=false, paused=false, deadline=0, remain=ROUND_WAIT_MS;
+    var msgText=KP.h('span',{class:'kp-r-msgtext',text:T.msg});
+    var countEl=KP.h('b',{class:'kp-r-count','data-kp-round-count':'1','aria-live':'polite',text:'10'});
+    var msgWrap=KP.h('p',{class:'kp-r-nextmsg','data-kp-round-msg':'1'},[msgText,document.createTextNode(' '),countEl]);
+    var btns=KP.h('div',{class:'kp-r-btns'});
+    function mkbtn(text,cls,attr,fn){ return KP.h('button',{type:'button',class:'btn '+cls,'data-kp-round-btn':attr,onclick:fn},text); }
+    var skip=mkbtn(T.skip,'kp-r-skip','skip',function(){ go(target); });
+    var pause=mkbtn(T.pause,'kp-r-pause','pause',togglePause);
+    var exit=mkbtn(T.exit,'kp-r-exit','exit',function(){ stop(); KP.exitGame(); });
+    btns.appendChild(skip); btns.appendChild(pause); btns.appendChild(exit);
+    group.appendChild(msgWrap); group.appendChild(btns);
+    function setCount(n){ var s=String(Math.max(0,n)); if(countEl.textContent!==s)countEl.textContent=s; }
+    function clearTimer(){ if(timer){ clearInterval(timer); timer=0; } }
+    function stop(){ clearTimer(); stopped=true; }
+    function freeze(){ paused=true; remain=Math.max(0,deadline-performance.now()); pause.textContent=T.resume; msgText.textContent=T.wait; countEl.hidden=true; }
+    function togglePause(){
+      if(stopped||ended)return;
+      if(paused){ paused=false; deadline=performance.now()+remain; pause.textContent=T.pause; msgText.textContent=T.msg; countEl.hidden=false; setCount(Math.ceil(remain/1000)); }
+      else freeze();
+    }
     function can(n){return APP_MODE||!KP.room||!KP.nyang||KP.nyang.bal()>=KP.room.minStake(ctx.id,n);}
     function poor(){
       stop();
       var alt=KP.room.highestAffordable(ctx.id);
       KP.clear(group);
-      group.appendChild(KP.h('strong',{text:alt?t[7]+' · '+KP.nyang.fmt(alt.stake):t[9]}));
-      if(alt)group.appendChild(btn(KP.nyang.fmt(alt.stake)+' '+t[8],function(){go(alt.stage);}));
-      group.appendChild(exit);
-      if(!alt && KP.room.openAllIn) group.appendChild(btn(KP.t('nyangExchangeShort'),function(){KP.nyang.openExchange(ctx.id);}));
+      group.appendChild(KP.h('strong',{text:alt?T.poor+' · '+alt.label:T.poor}));
+      if(alt)group.appendChild(mkbtn(KP.nyang.fmt(alt.stake)+' · '+T.move,'kp-r-skip','go-alt',function(){go(alt.stage);}));
+      group.appendChild(mkbtn(T.exit,'kp-r-exit','exit-poor',function(){stop();KP.exitGame();}));
+      if(!alt && KP.room.openAllIn) group.appendChild(mkbtn(KP.t('nyangExchangeShort'),'','exchange',function(){KP.nyang.openExchange(ctx.id);}));
     }
     function go(n){
       if(ended||!box.isConnected||owner!==KP.cur)return;
@@ -1622,26 +1655,31 @@
       ended=true;
       kpNextChecked(ctx,n);
     }
+    function tick(){
+      if(stopped||ended)return;
+      if(owner!==KP.cur||!box.isConnected||!box.getClientRects().length||box.hidden||box.getAttribute('data-kp-res-hidden')==='1'){ stop(); return; }
+      if(document.hidden){ if(!paused)freeze(); return; }
+      if(paused)return;
+      if(!can(target)||!can(ctx.stage))return poor();
+      var left=deadline-performance.now();
+      if(left<=0){ setCount(0); go(target); return; }
+      setCount(Math.ceil(left/1000));
+    }
     function begin(){
       if(owner!==KP.cur||!box.isConnected||box.hidden)return;
       if(!skipGameAds())box.insertBefore(houseSlot('round'),ctr);
       ctr.querySelectorAll('[data-kn-again],[data-kn-next]').forEach(function(e){e.remove();});
       box.insertBefore(group,ctr);
-      group.append(clock,pause,now,exit);
       if(!can(target)||!can(ctx.stage))return poor();
-      box.addEventListener('focusin',function(e){if(e.target.matches('input,textarea,select'))stop();});
+      box.addEventListener('focusin',function(e){if(e.target.matches('input,textarea,select')&&!paused&&!stopped&&!ended)freeze();});
       box.addEventListener('click',function(e){if(e.target.closest('a,.rvquick,[data-result-close]'))stop();});
-      var deadline=performance.now()+4000;
-      timer=setInterval(function(){
-        if(stopped||document.hidden||owner!==KP.cur||!box.isConnected||!box.getClientRects().length)return stop();
-        if(!can(target)||!can(ctx.stage))return poor();
-        var left=deadline-performance.now();
-        if(left<=0)go(target);
-        else clock.textContent=Math.ceil(left/1000);
-      },100);
+      deadline=performance.now()+ROUND_WAIT_MS;
+      setCount(Math.ceil(ROUND_WAIT_MS/1000));
+      timer=setInterval(tick,100);
     }
     requestAnimationFrame(begin);
   }
+
 
 
   function placePlayBreak(parent, before, slot, kind) {
@@ -1780,16 +1818,53 @@
   KP.stopPlayAff = stopPlayAff;
 
   /* ---------- 토스트 ---------- */
-  var toastTimer = 0;
+  var toastTimer = 0, hubNoticeTimer = 0;
+  function toastCloseLabel(opts) {
+    return String((opts && opts.closeLabel) || (KP.T && (KP.T.gateClose || KP.T.tkClose)) || '×');
+  }
+  function hubNoticeAllowed() {
+    try {
+      if (document.body.classList.contains('playing') || document.body.classList.contains('detail-open')) return false;
+      var hub = document.getElementById('hub');
+      return !!(hub && !hub.hidden);
+    } catch (e) { return false; }
+  }
+  /* F-08 2026-12-30: 허브에서 냥 지급 안내(첫 방문 선물·출석·복귀 보너스, tone:'nyang')는 화면 하단 고정 토스트로 띄우면
+     게임 카드와 [이 분류 모두 보기] 버튼을 가린다. 허브 흐름 안에 끼워 넣는 안내 띠(#hub-notice)로 보여 겹침 0 — 닫기 X는 44×44 고정. */
+  KP.hubNotice = function (msg, opts) {
+    opts = opts || {};
+    var hub = document.getElementById('hub');
+    if (!hub) return null;
+    var n = document.getElementById('hub-notice');
+    if (!n) {
+      n = KP.h('div', { id: 'hub-notice', class: 'hubnotice', role: 'status', 'aria-live': 'polite' });
+      var nav = null;
+      try { nav = hub.querySelector(':scope > nav.topnav'); } catch (eNav) {}
+      hub.insertBefore(n, nav ? nav.nextSibling : hub.firstChild);
+    }
+    var ms = Math.max(1500, Math.min(15000, Number(opts.ms) || 4800));
+    n.innerHTML = '';
+    n.appendChild(KP.h('span', { class: 'hubnotice__msg', text: msg == null ? '' : String(msg) }));
+    var xb = KP.h('button', { type: 'button', class: 'hubnotice__x', 'aria-label': toastCloseLabel(opts) }, '×');
+    n.appendChild(xb);
+    n.hidden = false;
+    n.setAttribute('data-toast-ms', String(ms));
+    clearTimeout(hubNoticeTimer);
+    var hide = function () { n.hidden = true; };
+    xb.addEventListener('click', hide);
+    hubNoticeTimer = setTimeout(hide, ms);
+    return n;
+  };
   KP.toast = function (msg, opts) {
 
     opts = opts || {};
     var ms = Math.max(1500, Math.min(15000, Number(opts.ms) || 2600));
+    if (opts.tone === 'nyang' && hubNoticeAllowed()) { KP.hubNotice(msg, { ms: ms, closeLabel: opts.closeLabel }); return; }
     var el = document.getElementById('toast');
     if (!el) { el = KP.h('div', { id: 'toast', class: 'toast', role: 'status' }); document.body.appendChild(el); }
     el.innerHTML = '';
     el.appendChild(KP.h('span', { class: 'toast__msg', text: msg == null ? '' : String(msg) }));
-    var xb = KP.h('button', { type: 'button', class: 'toast__x', 'aria-label': String(opts.closeLabel || '×') }, '×');
+    var xb = KP.h('button', { type: 'button', class: 'toast__x', 'aria-label': toastCloseLabel(opts) }, '×');
     el.appendChild(xb);
     el.setAttribute('data-toast-ms', String(ms));
     el.setAttribute('data-toast-tone', String(opts.tone || ''));
@@ -2810,6 +2885,7 @@
     }
 
     try { KP._curGameEnded = false; document.body.removeAttribute('data-kp-game-ended'); } catch (eEnd0) {}
+    try { window.__kpPetBandAt = 0; } catch (ePb0) {}
     c.activeRound = null;
     if (c.cleanup) { try { c.cleanup(); } catch (e) {} c.cleanup = null; }
     closeWinPop();
@@ -2870,6 +2946,7 @@
         attachResultClose(resultBox);
         roundPartner(resultBox,ctx);
         try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, outcome, info, resultBox); } catch (e1) {}
+        try { if (!ctx.duel) KP.resultPetBand(resultBox, draw ? 'draw' : 'loss', info); } catch (ePB0) {}
         try { if (window.KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, resultBox, outcome); } catch (e2) {}
         try { if (window.KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
         /* PR#103 — 스테이지 '플레이 완료' 참여 보상(승패 무관 · 냥 +300 · 하루 2회) */
@@ -2887,6 +2964,61 @@
     stopPlayAff();
     try { if (window.KP.room && KP.room.renderBar) KP.room.beginRound(c.id); } catch (e) {}
     KP.track('game_start', { game_id: c.id, stage: c.stage + 1 });
+  };
+
+  /* ══════════════ 2026-12-30 PR #103AB — 전 게임 공통 결과 반려친구 리액션 밴드 (7개국 정서 맞춤 · 이번 판 금액 포함) ══════════════
+     · 이기면: 반려친구가 신나게 춤추며 "주인님, 이겼어요! 총 {금액} 땄어요!"
+     · 지면: 시무룩하게 낑낑대며 "아쉽네요… 깽깽… {금액} 잃었어요. 다음 판에 도전하세요!"
+     · 금액은 settleBig 이 남긴 box.__kpDelta / .kp-bill[data-nyang-delta] 에서 읽는다(없으면 금액 없는 문구 = 돈 없는 모드에서 거짓 금액 0) */
+  var KP_PETBAND_TXT = {
+    ko: { win: '주인님, 이겼어요! 총 {amt} 땄어요!', lose: '아쉽네요… 깽깽… {amt} 잃었어요. 다음 판에 도전하세요!', draw: '비겼어요! 한 판 더 해 볼까요?', win0: '주인님, 이겼어요! 정말 멋져요!', lose0: '아쉽네요… 깽깽… 다음 판에 도전하세요!' },
+    en: { win: 'We won! You pocketed {amt}!', lose: 'Aww, tough break… You lost {amt}. Let’s get the next round!', draw: 'A draw! One more round?', win0: 'We won! That was awesome!', lose0: 'Aww, tough break… Let’s get the next round!' },
+    ja: { win: 'ご主人様、やったね！{amt}も勝ったよ！', lose: '惜しかったですね… {amt}負けちゃいました。次の局もいっしょに頑張りましょう！', draw: '引き分け！もう一局いきますか？', win0: 'ご主人様、勝ちました！すごいです！', lose0: '惜しかったですね… 次の局もいっしょに頑張りましょう！' },
+    zh: { win: '主人，我們贏了！總共贏了 {amt}！', lose: '好可惜喔… 輸了 {amt}。下一局再挑戰吧！', draw: '平手！再來一局吧？', win0: '主人，我們贏了！太棒了！', lose0: '好可惜喔… 下一局再挑戰吧！' },
+    de: { win: 'Juhu, gewonnen! Wir haben {amt} erspielt!', lose: 'Schade… Wir haben {amt} verloren. Nächste Runde klappt es!', draw: 'Unentschieden! Noch eine Runde?', win0: 'Gewonnen! Das war stark!', lose0: 'Schade… Nächste Runde klappt es!' },
+    fr: { win: 'On a gagné ! Vous avez remporté {amt} !', lose: 'Dommage… Vous perdez {amt}. On retente la manche suivante ?', draw: 'Match nul ! On en refait une ?', win0: 'On a gagné ! C’était super !', lose0: 'Dommage… On retente la manche suivante ?' },
+    es: { win: '¡Ganamos! ¡Nos llevamos {amt}!', lose: '¡Qué pena…! Perdimos {amt}. ¡Vamos a por la siguiente ronda!', draw: '¡Empate! ¿Otra ronda?', win0: '¡Ganamos! ¡Qué grande!', lose0: '¡Qué pena…! ¡Vamos a por la siguiente ronda!' }
+  };
+  function petBandLine(key, amt) {
+    var T = KP_PETBAND_TXT[String(KP.lang || 'ko').toLowerCase()] || KP_PETBAND_TXT.ko;
+    var tpl = (key === 'draw') ? T.draw : (amt ? T[key] : T[key + '0']);
+    return String(tpl || '').split('{amt}').join(amt || '');
+  }
+  KP.resultPetBand = function (box, outcome, info) {
+    try {
+      if (!box || box.querySelector('.kp-petres')) return null;
+      var key = outcome === 'win' ? 'win' : (outcome === 'loss' ? 'lose' : 'draw');
+      /* 2026-12-30 PR #103AB addendum: 문구 표 키는 lose 지만 CSS/QA 속성(data-kp-petres)은 win|loss|draw — 패배 밴드가 hungry 사진·kp-pet-sad 를 못 받던 키 불일치 수정 */
+      var bandKey = key === 'lose' ? 'loss' : key;
+      var delta = null, bal = null;
+      if (box.__kpDelta != null) { delta = Number(box.__kpDelta) || 0; bal = (box.__kpBal != null) ? box.__kpBal : (KP.nyang ? KP.nyang.bal() : null); }
+      else { var bill = box.querySelector('.kp-bill[data-nyang-delta]'); if (bill) { delta = Number(bill.getAttribute('data-nyang-delta')) || 0; bal = KP.nyang ? KP.nyang.bal() : null; } }
+      var amt = (delta != null && KP.nyang && KP.nyang.fmt) ? KP.nyang.fmt(Math.abs(delta)) : '';
+      var line = petBandLine(key, amt);
+      var api = window.korenPetBubble || null, pet = null, anim = '';
+      try { if (api && api.avatar) pet = api.avatar(key === 'win' ? 'happy' : (key === 'lose' ? 'hungry' : 'happy')); } catch (eA) {}
+      try { if (pet && key === 'win' && api && api.animUrlFor) anim = api.animUrlFor(pet) || ''; } catch (eB) {}
+      var src = (pet && (anim || pet.url)) || '';
+      var band = KP.h('div', { class: 'kp-petres', 'data-kp-petres': bandKey, 'data-kpb-event': 'game_' + key, role: 'status', 'aria-live': 'polite' });
+      var petBox = KP.h('div', { class: 'kp-petres__pet', 'aria-hidden': 'true' });
+      if (src) petBox.appendChild(KP.h('img', { class: 'kp-petres__img', src: src, alt: '', decoding: 'async' }));
+      else petBox.textContent = '🐶';
+      band.appendChild(petBox);
+      band.appendChild(KP.h('div', { class: 'kp-petres__bubble', 'data-kp-petres-text': key, text: line }));
+      var hero = box.querySelector('.kp-billhero'), ref = null;
+      if (hero) ref = hero.nextSibling;
+      else { var h = box.querySelector('h3'); ref = h ? h.nextSibling : box.firstChild; if (ref && ref.nodeType === 1 && ref.tagName === 'P') ref = ref.nextSibling; }
+      if (!ref) ref = box.querySelector('.ctrls') || null;
+      box.insertBefore(band, ref);
+      box.setAttribute('data-kp-petres', bandKey);
+      /* 일반 게임_승패 토스트(금액 없는 42px 아바타)는 이 밴드로 대체 — 중복 말풍선 0 */
+      try { window.__kpPetBandAt = Date.now(); if (window.korenPetBubble && window.korenPetBubble.clear) window.korenPetBubble.clear(); } catch (eC) {}
+      /* 추억 도감(반려친구 기억)에 이번 판 금액도 남긴다 — korenpet:react 가 먼저 오늘 기록을 만들었으면 금액 칸만 채움 */
+      try { if (delta != null && window.KPLife && window.KPLife.remember && (key === 'win' || key === 'lose')) window.KPLife.remember(key === 'win' ? 9 : 10, KP.nyang.fmtSigned(delta)); } catch (eM) {}
+      /* 반려친구 소리: 승리=신난 소리 · 패배=시무룩한 낑낑 (밤·음소거는 pet-sound 가 스스로 차단) */
+      try { if (window.kpPetVoice && (key === 'win' || key === 'lose')) setTimeout(function () { try { if (band.isConnected) window.kpPetVoice(key === 'win' ? 'game_win' : 'game_lose'); } catch (eV) {} }, 60); } catch (eS) {}
+      return band;
+    } catch (e) { return null; }
   };
 
   KP.clearStage = function (ctx, info) {
@@ -2926,6 +3058,7 @@
     }).catch(function () {}); } catch (eSPW) {}
     if (KP.stats) box.insertBefore(KP.stats.box(ctx.id, ctx.stage), box.querySelector('.ctrls'));
     try { if (window.KP.room && KP.room.settleBig) KP.room.settleBig(ctx, 'win', info, box); } catch (e1) {}
+    try { if (!ctx.duel) KP.resultPetBand(box, 'win', info); } catch (ePB0) {}
     try { if (KP.duel && KP.duel.waitingResult) KP.duel.waitingResult(ctx, box, 'win'); } catch (e2) {}
     try { if (KP.room && KP.room.afterRoundCheck) KP.room.afterRoundCheck(ctx); } catch (e3) {}
     attachResultClose(box);

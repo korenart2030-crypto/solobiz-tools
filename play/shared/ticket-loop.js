@@ -484,17 +484,20 @@
     function nyangFmt(v) {
       try { if (window.KP && KP.nyang && KP.nyang.fmt) return KP.nyang.fmt(v); } catch (e) {}
       try {
-        if (LANG === 'ko') return v.toLocaleString('en-US') + '만 냥';
-        if (LANG === 'en') return (Math.round(v / 100 * 100) / 100) + 'M Coins';
-        if (LANG === 'ja') return v.toLocaleString('en-US') + '万両';
-        if (LANG === 'zh') return v.toLocaleString('en-US') + '萬金幣';
-        var c = v * 10000;
-        if (c >= 1000000) {
-          if (LANG === 'de') return (Math.round(c / 10000) / 100).toLocaleString('de-DE') + ' Mio. Münzen';
-          if (LANG === 'fr') return (Math.round(c / 10000) / 100).toLocaleString('fr-FR') + ' M Pièces';
-          if (LANG === 'es') return (Math.round(c / 10000) / 100).toLocaleString('es-ES') + ' M Monedas';
+        /* 2026-12-30 PR #103AB — nyang.js CUR 과 같은 공식(억·만 / K·M·B / Mio·Mrd / M·Md)으로 동기화 */
+        var a0 = Math.round(Number(v) || 0), ng = a0 < 0, av = Math.abs(a0), sg = ng ? '−' : '';
+        if (!av) { if (LANG === 'ko') return '0냥'; if (LANG === 'ja') return '0両'; if (LANG === 'zh') return '0金幣'; if (LANG === 'en') return '0 Coins'; if (LANG === 'de') return '0 Münzen'; if (LANG === 'fr') return '0 Pièces'; return '0 Monedas'; }
+        if (LANG === 'ko' || LANG === 'ja' || LANG === 'zh') {
+          var bg = Math.floor(av / 10000), mn = av % 10000, out = '';
+          if (bg) out += bg.toLocaleString('en-US') + (LANG === 'ko' ? '억' : '億');
+          if (mn) out += (out && LANG === 'ko' ? ' ' : '') + mn.toLocaleString('en-US') + (LANG === 'ko' ? '만' : (LANG === 'ja' ? '万' : '萬'));
+          return sg + out + (LANG === 'ko' ? ' 냥' : (LANG === 'ja' ? '両' : '金幣'));
         }
-        return String(c);
+        var c = av * 10000, r2 = function (x) { return Math.round(x * 100) / 100; };
+        if (LANG === 'en') return sg + (c >= 1e9 ? r2(c / 1e9) + 'B' : c >= 1e6 ? r2(c / 1e6) + 'M' : c >= 1e3 ? r2(c / 1e3) + 'K' : String(c)) + ' Coins';
+        if (LANG === 'de') return sg + (c >= 1e9 ? r2(c / 1e9).toLocaleString('de-DE') + ' Mrd.' : c >= 1e6 ? r2(c / 1e6).toLocaleString('de-DE') + ' Mio.' : c.toLocaleString('de-DE')) + ' Münzen';
+        if (LANG === 'fr') return sg + (c >= 1e12 ? r2(c / 1e12).toLocaleString('fr-FR') + ' Bn' : c >= 1e9 ? r2(c / 1e9).toLocaleString('fr-FR') + ' Md' : c >= 1e6 ? r2(c / 1e6).toLocaleString('fr-FR') + ' M' : c.toLocaleString('fr-FR')) + ' Pièces';
+        return sg + (c >= 1e9 ? r2(c / 1e9).toLocaleString('es-ES') + ' mil millones de' : c >= 1e6 ? r2(c / 1e6).toLocaleString('es-ES') + ' M' : c.toLocaleString('es-ES')) + ' Monedas';
       } catch (e2) { return String(v); }
     }
     function fill(s) { return String(s == null ? '' : s).replace(/\{N\}/g, String(TICKETS)).replace(/\{M\}/g, nyangFmt(NYANG)); }
