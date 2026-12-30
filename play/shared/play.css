@@ -3757,23 +3757,31 @@ body.kp-cd-on #gv-nowstage{visibility:hidden;}
 .mtg__field .mtgcard--field, .hnd__field .hncard--field { animation: none !important; }
 .mtg__table.is-shake, .board--go.is-capflash, .jgboard.is-jcheck { animation: none !important; }
 
-.mtgbombdrop { position: absolute; inset: 0; pointer-events: none; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.mtgbombdrop { position: absolute; inset: 0; pointer-events: none; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 6px;
+  /* 2026-12-30 PR #103AE (#108830) — 바닥 패 자리(--atx/--aty)로 중심 이동해 '손에서 곧장' 내려찍는다 */ transform: translate(var(--atx, 0px), var(--aty, 0px)); }
 .mtgbombdrop::before { content: ""; position: absolute; left: 50%; top: 50%; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,248,205,.98) 0 16%, rgba(255,201,79,.72) 36%, rgba(255,120,50,0) 70%);
-  animation: mtgBombBurst .7s ease-out .26s both; pointer-events: none; }
+  /* 버스트는 마지막 3타가 착지하는 130ms 에 터진다 */ animation: mtgBombBurst .36s ease-out .13s both; pointer-events: none; }
 @keyframes mtgBombBurst { 0% { transform: scale(.2); opacity: 0; } 22% { opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
 .mtgbombcard { display: block; width: 54px; height: 80px; border-radius: 8px; overflow: hidden; padding: 0;
   background: #FBF2DB; border: 2.5px solid #FFD45C; box-shadow: 0 10px 20px rgba(0,0,0,.5), 0 0 14px rgba(255,212,92,.65);
-  opacity: 0; animation: mtgBombSlam .56s cubic-bezier(.2,.9,.25,1.12) both; animation-delay: var(--d,0s); will-change: transform, opacity; }
+  opacity: 0; animation: mtgBombSlam .20s cubic-bezier(.2,.9,.25,1.12) both; animation-delay: var(--d,0ms); will-change: transform, opacity; }
 .mtgbombcard svg { display: block; width: 100%; height: 100%; }
+/* 마지막 3타 '깡!' — 한 장 더 크게·더 밝게 내려찍는다 */
+.mtgbombcard.is-last { z-index: 2; width: 62px; height: 92px; border-color: #FFF4B0; box-shadow: 0 14px 26px rgba(0,0,0,.58), 0 0 24px rgba(255,230,120,.98); }
+.mtgbombkkang { position: absolute; left: 50%; top: calc(50% - 86px); transform: translateX(-50%) rotate(-6deg); z-index: 3;
+  font: 900 34px/1 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; letter-spacing: -.02em; color: #FFF6C8;
+  text-shadow: 0 3px 0 #C4221B, 0 0 14px rgba(255,196,64,.95), 0 6px 18px rgba(0,0,0,.55); opacity: 0;
+  animation: mtgBombKkang .42s cubic-bezier(.2,1.1,.3,1) .13s both; pointer-events: none; white-space: nowrap; }
+@keyframes mtgBombKkang { 0% { transform: translateX(-50%) scale(.5) rotate(-6deg); opacity: 0; } 28% { transform: translateX(-50%) scale(1.22) rotate(-6deg); opacity: 1; } 62% { transform: translateX(-50%) scale(1) rotate(-6deg); opacity: 1; } 100% { transform: translateX(-50%) scale(1.05) rotate(-6deg) translateY(-8px); opacity: 0; } }
 @keyframes mtgBombSlam {
   0% { transform: translate3d(var(--bx,0px), -130px, 0) rotate(var(--r,-14deg)) scale(1.4); opacity: 0; }
-  55% { transform: translate3d(0, 5px, 0) rotate(var(--r,-14deg)) scale(.93); opacity: 1; }
-  72% { transform: translate3d(0, -6px, 0) rotate(var(--r,-14deg)) scale(1.07); opacity: 1; }
+  60% { transform: translate3d(0, 6px, 0) rotate(var(--r,-14deg)) scale(.94); opacity: 1; }
+  80% { transform: translate3d(0, -4px, 0) rotate(var(--r,-14deg)) scale(1.05); opacity: 1; }
   100% { transform: translate3d(0, 0, 0) rotate(var(--r,-14deg)) scale(1); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mtgbombcard, .mtgbombdrop::before { animation: none !important; opacity: 1; }
+  .mtgbombcard, .mtgbombdrop::before, .mtgbombkkang { animation: none !important; opacity: 1; }
 }
 
 
@@ -4660,3 +4668,93 @@ html body #gameview#gameview #gv-roombar:has(.kp-money) > .roombar__note{display
 
 /* 2026-12-30 PR #103AB hero spacing nudge (390px: label↔number gap ≥26px or wrap) */
 @media (max-width:420px){#gameview .result .kp-billhero__num{font-size:clamp(22px,7.1vw,30px)}#gameview .result .kp-billhero__row{gap:6px 16px}}
+
+/* ============================================================================
+   2026-12-30 PR #103AE (#108898 · #108908) — PC 와이드(≥1024px · 1280/1440 실측) 고스톱 판 균형 + AI/나 주인 딱지
+   · 내 손패 과대 축소: 12.8dvh/116px → 9.4dvh/90px (테이블 패와 균형)
+   · 좌(AI)·우(내) 먹은 패 구역 확대: 17% → 21.5% 열 + 미니카드·라벨 확대
+   · 'AI 먹은 패' / '내 먹은 패' 주인 딱지(고스톱은 한국어 전용 게임 → 한국어 유지)
+   · 나가기 예약 토글(빨간 버튼) — core.t5.js KP.leaveGuard 가 #gv-close 에 붙이는 상태
+   ============================================================================ */
+.mtg__owner{display:none}
+#gv-close.is-kp-leave-armed{background:linear-gradient(180deg,#E5483B,#C4221B)!important;border-color:#8E1410!important;color:#fff!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.65),0 4px 14px rgba(196,34,27,.55);font-weight:900;letter-spacing:-.01em}
+#gv-close.is-kp-leave-armed::after{content:"";display:inline-block}
+@media (min-width:1024px){
+  #gameview#gameview #gv-body>.mtg[data-mtg-over="0"]{grid-template-columns:21.5% minmax(0,1fr) 21.5%}
+  #gameview#gameview .mtg__hand .mtg-hand-fan>*{--size:min(6.6vw,9.4dvh,90px)}
+  #gameview#gameview .mtg__hand{padding:4px 8px 6px}
+  #gameview#gameview .mtg__got{grid-template-rows:auto repeat(4,minmax(0,1fr))}
+  #gameview#gameview .mtg__owner{display:flex;align-items:center;justify-content:center;gap:4px;height:26px;margin-bottom:2px;border-radius:8px;
+    font-size:15px;font-weight:900;letter-spacing:-.01em;color:#fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  #gameview#gameview .mtg__owner--ai{background:linear-gradient(180deg,#B4362A,#8C2018)}
+  #gameview#gameview .mtg__owner--me{background:linear-gradient(180deg,#1D6E56,#12483A)}
+  #gameview#gameview .mtg__got .mtgzone__lbl{font-size:15.5px;line-height:1.2}
+  #gameview#gameview .mtg__got .mtgzone__cards{height:min(9.6vh,104px)}
+  #gameview#gameview .mtg__field .mtgcard{max-width:min(10.6dvh,118px)}
+}
+
+/* ============================================================================
+   2026-12-30 PR #103AE (#108908) — PC 와이드(≥1024px) 대표 게임 균형 보강
+   · 하나후다(ko·ja): 먹은 패 구역 30px 띠 → 카드 보이는 넉넉한 구역 + 주인 딱지 + 손패 확대
+   · 카드·테이블(섯다·5장 포커·블랙잭·바카라): 72px 카드 → 화면 비례 확대
+   · 윷놀이: 판 확대
+   ============================================================================ */
+.hnd__owner{display:none}
+@media (min-width:1024px){
+  #gameview#gameview .hnd__got{grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px}
+  #gameview#gameview .hnd__owner{display:flex;align-items:center;justify-content:center;padding:0 14px;min-width:124px;border-radius:8px;
+    font-size:15px;font-weight:900;letter-spacing:-.01em;color:#fff;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  #gameview#gameview .hnd__owner--ai{background:linear-gradient(180deg,#B4362A,#8C2018)}
+  #gameview#gameview .hnd__owner--me{background:linear-gradient(180deg,#1D6E56,#12483A)}
+  #gameview#gameview .hnd__got .hnzone{min-height:96px;padding:5px 8px;gap:3px}
+  #gameview#gameview .hnd__got .hnzone__lbl{font-size:15.5px;line-height:1.2}
+  #gameview#gameview .hnd__got .hnzone__cards{max-height:none;min-height:66px;gap:4px;flex-wrap:wrap;overflow:visible;align-items:flex-start}
+  #gameview#gameview .hnd__got .hnmini{width:46px!important;height:69px!important;border-radius:5px}
+  #gameview#gameview .hnd__got .hnzone__dots{font-size:16px;white-space:normal;line-height:1.3}
+  #gameview#gameview .hnd__hand .hncard{max-width:min(6.8vw,9.6dvh,90px)}
+  #gameview#gameview .hnd__field .hncard{max-width:min(8.8dvh,88px)}
+  /* 카드게임(v6) — 5장 포커·블랙잭·바카라: 72×101 → ~96×134 */
+  #gameview#gameview .v6card--art{width:clamp(78px,calc(10.8dvh + 2px),100px);height:clamp(109px,calc(15.1dvh + 2px),140px)}
+  #gameview#gameview [data-bc-player] .v6card--art,#gameview#gameview [data-bc-banker] .v6card--art{width:clamp(86px,calc(13.2dvh + 2px),120px);height:clamp(120px,calc(18.5dvh + 2px),168px)}
+  /* 섯다 — 카드 104×156 → 124×186 */
+  #gameview#gameview .sdtcard{width:min(38vw,20.6dvh,158px)}
+  #gameview#gameview .sdt__who{font-size:16px}
+  /* 윷놀이 — 판 확대 */
+  #gameview#gameview #gv-body>.yutboardwrap{width:min(92vw,calc(100dvh - 250px))!important}
+}
+
+/* 2026-12-30 PR #103AE — 좁은 폰(≤430px)에서도 '나가기 예약' 글자가 보이게(기존 ✕ 44px 아이콘 전용 규칙 덮어씀) */
+@media (max-width:430px){
+  html body #gameview .gv-top #gv-close.is-kp-leave-armed{width:auto!important;min-width:0!important;padding:0 10px!important;gap:3px!important;flex:0 0 auto;font-size:clamp(12px,3.1vw,13.5px)!important}
+  html body #gameview .gv-top #gv-close.is-kp-leave-armed::before{content:none}
+}
+
+/* ============================================================================
+   2026-12-30 PR #103AE addendum — 육안 검수 2건 수리 + 아케이드·퍼즐 판돈 부담 0 (#109338)
+   ① 고스톱 손패가 빈 판에서 '손패를 모두 냈어요'가 빈 그룹(스페이서)에 밀려 1자씩 세로 꺾임
+      → hwatu.js 가 빈 손패일 때는 안내 한 줄만 그리고, CSS 로 줄바꿈 금지 + 가운데 정렬
+   ② 게임 중 '나가기 예약' 토스트가 left:50% shrink-to-fit 탓에 50vw(195px)로 눌려 4줄 타원이 되고
+      내 손패를 가리던 문제 → 슬림 가로 배너(12px 라운드 · 1~2줄 · 최대 420px)로 다듬고
+      core.t5.js 가 게임 헤더(.gv-top) 바로 아래(top = 헤더 bottom + 6px)에 띄운다
+   ============================================================================ */
+#gameview .mtg__hand > .mtg__empty,
+#gameview .hnd__hand > .hnd__empty{
+  flex:0 0 auto; min-width:max-content; white-space:nowrap; text-align:center;
+  grid-column:1/-1; margin:0 auto; line-height:1.3; padding:8px 12px;
+}
+#toast[data-toast-tone="leave"]{
+  box-sizing:border-box; width:max-content; max-width:min(calc(100vw - 24px), 440px);
+  border-radius:12px; padding:9px 10px 9px 14px; gap:8px;
+  font-size:15px; line-height:1.35; font-weight:800; text-align:left;
+  word-break:keep-all; overflow-wrap:anywhere;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+}
+#toast[data-toast-tone="leave"] .toast__msg{flex:1 1 auto; min-width:0}
+@media (max-width:759px){
+  #toast[data-toast-tone="leave"]{
+    top:calc(env(safe-area-inset-top, 0px) + 52px); bottom:auto;
+    width:calc(100vw - 24px); max-width:420px;
+    padding:8px 8px 8px 13px; font-size:14.5px; line-height:1.32;
+  }
+}
