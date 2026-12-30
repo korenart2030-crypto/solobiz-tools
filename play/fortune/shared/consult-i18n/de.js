@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "de",
  "dateLocale": "de-DE",
  "sttLang": "de-DE",
- "metaTitle": "KI-Lebensberatung — Astrologie, Tarot, Alltag & Perspektiven (2,10 € · 7 Fragen) | KORENART PRESS",
- "metaDesc": "KI-Lebensberatung zu Astrologie, Tarot, Alltag und Perspektiven — auf Basis traditioneller Formeln und eines großen Deutungsdatensatzes. 2,10 € für 7 Fragen, 72 Stunden nach Zahlung fortsetzbar, mit werbefreiem A4-Druck/PDF.",
+ "metaTitle": "KI-Lebensberatung — Astrologie, Tarot, Alltag & Perspektiven (1,99 € · 7 Fragen) | KORENART PRESS",
+ "metaDesc": "KI-Lebensberatung zu Astrologie, Tarot, Alltag und Perspektiven — auf Basis traditioneller Formeln und eines großen Deutungsdatensatzes. 1,99 € für 7 Fragen, 72 Stunden nach Zahlung fortsetzbar, mit werbefreiem A4-Druck/PDF.",
  "brand": "KORENART PRESS",
  "back": "← Zurück zum Geburtshoroskop",
  "badge": "Empfohlen",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "Preis",
-   "2,10 €"
+   "1,99 €"
   ],
   [
    "Fragen",
@@ -37,7 +37,7 @@ window.CONSULT_I18N = {
   ]
  ],
  "compareLabel": "Einmalzahlung",
- "compareValue": "2,10 € für eine Beratung mit 7 Fragen",
+ "compareValue": "1,99 € für eine Beratung mit 7 Fragen",
  "compareNote": "Die Zahlungsseite ist in Vorbereitung (bald verfügbar). Sobald die Zahlung freigeschaltet ist, können Sie Ihre Fragen innerhalb von 72 Stunden stellen.",
  "cheapLine": "Deutlich günstiger als eine echte menschliche Beratung!",
  "phoneLine": "",
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "Gleichbleibende Tiefe ohne Zeitdruck und Stimmungsschwankungen",
   "A4-/PDF-Aufzeichnung"
  ],
- "ctaStart": "Beratung starten — 2,10 €",
+ "ctaStart": "Beratung starten — 1,99 €",
  "ctaResume": "Beratung fortsetzen",
  "libraryTitle": "📚 Meine Beratungsablage",
  "librarySub": "Mit E-Mail angemeldet — Ihre Beratungen (Text · Diagramme · Audio) bleiben auf Handy und PC abrufbar",
@@ -65,7 +65,7 @@ window.CONSULT_I18N = {
  "loginDone": "Mit Ihrer E-Mail-Ablage verbunden!",
  "checkoutTitle": "KI-Lebensberatung starten",
  "taxNote": "Die Preise verstehen sich zzgl. Steuern. Je nach Rechnungsland kann die Steuer an der Kasse gesondert berechnet werden; der endgültige Gesamtbetrag wird vor dem Klick auf die Zahlungsschaltfläche angezeigt.",
- "checkoutPriceLine": "2,10 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden",
+ "checkoutPriceLine": "1,99 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden",
  "goPay": "Zahlungsseite in Vorbereitung (bald verfügbar)",
  "goPayPending": "Zahlungsseite in Vorbereitung (bald verfügbar)",
  "pgPendingNote": "Die internationale Zahlungsseite wird gerade vorbereitet und ist bald verfügbar. Fragen: help@korenart.kr",
@@ -132,9 +132,9 @@ window.CONSULT_I18N = {
   "general": "Tiefer mit der KI-Lebensberatung"
  },
  "promoCta": "Zur KI-Lebensberatung →",
- "promoMore": "2,10 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden · A4/PDF (0 % Werbung)",
+ "promoMore": "1,99 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden · A4/PDF (0 % Werbung)",
  "hubTitle": "Etwas auf dem Herzen? — KI-Lebensberatung: Astrologie, Tarot, Alltag & Perspektiven",
- "hubDesc": "2,10 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden · A4-Druck/PDF (0 % Werbung)",
+ "hubDesc": "1,99 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden · A4-Druck/PDF (0 % Werbung)",
  "hubCta": "KI-Lebensberatung ansehen →",
  "trustLine": "Das ist kein vages Bauchgefühl oder allgemeines Horoskop. Östliche Astrologie (Vier Säulen mit Sommerzeit-Korrektur, fünf Elemente, Großzyklen) × westliche Analyse (Geburtschart, Sternzeichen, Tarot) werden gekreuzt und mit einem großen Deutungsdatensatz systematisch zu Charakter- und Zeitmustern zusammengestellt.",
  "preTitle": "Bevor wir beginnen — 0 Fragen verbraucht",

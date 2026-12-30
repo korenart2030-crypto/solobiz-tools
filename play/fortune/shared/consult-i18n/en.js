@@ -3,8 +3,8 @@ window.CONSULT_I18N = {
  "htmlLang": "en",
  "dateLocale": "en-US",
  "sttLang": "en-US",
- "metaTitle": "AI Life Guide — Astrology, tarot, career & life insights ($2.20 · 7 questions) | KORENART PRESS",
- "metaDesc": "An AI Life Guide built on astrology, tarot and numerology formulas — astrology, tarot, career and life insights in one reading. $2.20 for 7 questions, keep the conversation going for 72 hours after payment, and keep an ad-free A4 print/PDF.",
+ "metaTitle": "AI Life Guide — Astrology, tarot, career & life insights ($2.49 · 7 questions) | KORENART PRESS",
+ "metaDesc": "An AI Life Guide built on astrology, tarot and numerology formulas — astrology, tarot, career and life insights in one reading. $2.49 for 7 questions, keep the conversation going for 72 hours after payment, and keep an ad-free A4 print/PDF.",
  "brand": "KORENART PRESS",
  "back": "← Back to your free birth chart",
  "badge": "Recommended",
@@ -17,7 +17,7 @@ window.CONSULT_I18N = {
  "rows": [
   [
    "Price",
-   "$2.20"
+   "$2.49"
   ],
   [
    "Questions",
@@ -37,7 +37,7 @@ window.CONSULT_I18N = {
   ]
  ],
  "compareLabel": "One-time payment",
- "compareValue": "$2.20 for one consultation with 7 questions",
+ "compareValue": "$2.49 for one consultation with 7 questions",
  "compareNote": "Payment setup in progress (coming soon). Once payment opens, you can ask follow-up questions within 72 hours of payment.",
  "cheapLine": "Overwhelmingly cheaper than a real human reading!",
  "phoneLine": "",
@@ -48,7 +48,7 @@ window.CONSULT_I18N = {
   "Consistent depth — no time pressure, no mood swings",
   "A4/PDF record saved"
  ],
- "ctaStart": "Start the consultation — $2.20",
+ "ctaStart": "Start the consultation — $2.49",
  "ctaResume": "Continue your consultation",
  "libraryTitle": "📚 My Consultation Library",
  "librarySub": "Signed in by email — revisit your readings (text · charts · audio) on any phone or PC, anytime",
@@ -65,7 +65,7 @@ window.CONSULT_I18N = {
  "loginDone": "Linked to your email library!",
  "checkoutTitle": "Start your AI Life Guide",
  "taxNote": "Prices exclude tax. Tax is calculated at checkout based on your billing country.",
- "checkoutPriceLine": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours",
+ "checkoutPriceLine": "$2.49 · 7 questions · up to 5 min voice per question · 72 hours",
  "goPay": "Payment setup in progress (coming soon)",
  "goPayPending": "Payment setup in progress (coming soon)",
  "pgPendingNote": "We’re setting up the overseas payment window. It will open soon — questions: help@korenart.kr",
@@ -132,9 +132,9 @@ window.CONSULT_I18N = {
   "general": "Go deeper with the AI Life Guide"
  },
  "promoCta": "Open the AI Life Guide →",
- "promoMore": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4/PDF saved (0% ads)",
+ "promoMore": "$2.49 · 7 questions · up to 5 min voice per question · 72 hours · A4/PDF saved (0% ads)",
  "hubTitle": "Something on your mind? — AI Life Guide: astrology, tarot, career & life insights",
- "hubDesc": "$2.20 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF saved (0% ads)",
+ "hubDesc": "$2.49 · 7 questions · up to 5 min voice per question · 72 hours · A4 print/PDF saved (0% ads)",
  "hubCta": "See the AI Life Guide →",
  "trustLine": "This is not a vague hunch or a generic horoscope. Eastern astrology (Eastern birth chart with daylight-saving correction, five elements, major cycles) × Western analysis (birth chart, sun sign, tarot) are cross-analyzed and systematically organized with a large body of interpretive data.",
  "preTitle": "Before we start — 0 questions used",
