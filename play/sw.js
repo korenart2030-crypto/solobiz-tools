@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v88-20261230gostopfix';
+const CACHE = 'korenart-play-pwa-v89-20261230adsensewarn';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -55,7 +55,7 @@ const CORE = [
   './account-deletion.html',
   '/play/shared/adfree.js?v=ka20-91be775dcc97db51',
   '/play/shared/ticket-loop.js?v=ka20-f911d80f97a88595',
-  '/play/shared/play.css?v=ka20-3e0ee9e236630f39',
+  '/play/shared/play.css?v=ka20-8fd3d6a9b69295b7',
   '/play/shared/master-frame.css?v=ka20-7d192969940b936f',
   '/play/shared/master-frame.mf5.js?v=ka20-578d2d068ff13492',
   './__app-start-sync.html',
@@ -267,7 +267,7 @@ const PAGE_REVISIONS = {
   "/play/shared/adfree.js": "ka20-91be775dcc97db51",
   "/play/shared/ticket-loop.js": "ka20-f911d80f97a88595",
   "/play/shared/nyang-shop.js": "ka20-751bf060aed1868a",
-  "/play/shared/play.css": "ka20-3e0ee9e236630f39",
+  "/play/shared/play.css": "ka20-8fd3d6a9b69295b7",
   "/play/shared/master-frame.css": "ka20-7d192969940b936f",
   "/play/shared/master-frame.mf5.js": "ka20-578d2d068ff13492",
   "/play/shared/lang.js": "ka20-1bb819d785f0ebf0",

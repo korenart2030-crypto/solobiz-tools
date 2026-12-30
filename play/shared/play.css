@@ -4781,3 +4781,14 @@ html body #gameview#gameview #gv-roombar:has(.kp-money) > .roombar__note{display
   #gameview#gameview .mtg__ownerhead .mtg__owner{flex:1 1 auto;height:28px;margin-bottom:0;font-size:15px}
   #gameview#gameview .mtg__ownerhead .mtg__bigscore{min-height:28px;padding:1px 14px;font-size:24px}
 }
+
+/* ============================================================================
+   2026-12-30 PR #103AJ v2 — 고스톱 '나 N점' 배지 미세 겹침 수리 (#112004 후속)
+   · 모바일 390×844 세로 배치에서 초록 판(.mtg__table) 하단 테두리 ↔ '나 N점' 배지 상단 간격이
+     2.65px(컨테이너 gap 3px)뿐이라 배지가 판 하단에 붙어 보이던 문제
+   · 판 바로 아래 내 먹은 패 머리(.mtg__got--me > .mtg__ownerhead)에 margin-top 5px 추가 → 6~7px
+   · 태블릿(760px~)·데스크톱(≥1024px)·가로 그리드 배치는 세로 간격이 이미 6px 이상이거나 좌우 배치라 제외
+   ============================================================================ */
+@media (max-width:759px) and (min-height:541px), (max-width:599px){
+  #gameview .mtg__got--me > .mtg__ownerhead{margin-top:5px}
+}
