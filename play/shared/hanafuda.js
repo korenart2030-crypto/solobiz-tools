@@ -266,6 +266,15 @@
 
       function gotZones(host, y, who) {
         KP.clear(host);
+        /* 2026-12-30 PR #103AE (#108898) — AI·내 먹은 패 주인 딱지 (하나후다는 ko/ja 2개국 · 기존 UI 문구 사용) */
+        try {
+          host.appendChild(KP.h('div', {
+            class: 'hnd__owner hnd__owner--' + (who === 'a' ? 'ai' : 'me'),
+            'data-hn-owner': who === 'a' ? 'ai' : 'me',
+            'aria-hidden': 'true',
+            text: L(who === 'a' ? 'aiGotLabel' : 'myGotLabel')
+          }));
+        } catch (eOwn) {}
         var zones = [['gwang', KP.lang === 'ko' ? UI.kindNames.gwang : '光', y.groups.gwang], ['tane', KP.lang === 'ko' ? UI.kindNames.tane : '種', y.groups.tane], ['tanzaku', KP.lang === 'ko' ? UI.kindNames.tanzaku : '短', y.groups.tanzaku], ['kasu', KP.lang === 'ko' ? UI.kindNames.kasu : 'カス', y.groups.kasu]];
         zones.forEach(function (z) {
           var box = KP.h('div', { class: 'hnzone hnzone--' + z[0], 'data-hn-zone': z[0] + '-' + who });

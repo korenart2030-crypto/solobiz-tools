@@ -467,6 +467,15 @@
 
       function gotZonesHtml(host, s, who) {
         KP.clear(host);
+        /* 2026-12-30 PR #103AE (#108898) — 좌(AI)·우(내) 먹은 패 구역 주인 딱지. 고스톱은 한국어 전용 게임 → 한국어 유지 */
+        try {
+          host.appendChild(KP.h('div', {
+            class: 'mtg__owner mtg__owner--' + (who === 'a' ? 'ai' : 'me'),
+            'data-mtg-owner': who === 'a' ? 'ai' : 'me',
+            'aria-hidden': 'true',
+            text: who === 'a' ? '🤖 AI 먹은 패' : '🙋 내 먹은 패'
+          }));
+        } catch (eOwn) {}
         var zones = [['gwang', L('gwangLabel') || '광', s.groups.gwang], ['yeol', L('yeolLabel') || '열끗', s.groups.yeol],
           ['ttang', L('ttangLabel') || '띠', s.groups.ttang], ['pi', L('piLabel') || '피', s.groups.pi]];
         zones.forEach(function (z) {
@@ -595,7 +604,10 @@
         gotZonesHtml(myGot, p, 'p');
         KP.clear(handEl);
         var canPlay = hwTurn;
-        handLayout.forEach(function (g) {
+        /* 2026-12-30 PR #103AE addendum — 손패가 비면 빈 그룹(스페이서)을 그리지 않고 안내 한 줄만 가운데 표시(1자씩 세로 꺾임 수리) */
+        if (!st.pHand.length) {
+          handEl.appendChild(KP.h('span', { class: 'mtg__empty', text: '손패를 모두 냈어요' }));
+        } else handLayout.forEach(function (g) {
           var holder = KP.h('div', { class: 'mtg-hand-fan' });
           holder.style.gridColumn = 'span ' + g.length;
           handEl.appendChild(holder);
@@ -630,7 +642,6 @@
             holder.appendChild(b);
           });
         });
-        if (!st.pHand.length) handEl.appendChild(KP.h('span', { class: 'mtg__empty', text: '손패를 모두 냈어요' }));
         /* 상태 문구 */
         if (st.over) {
           var win = st.result && st.result.settle && st.result.settle.winner === 'p';
@@ -854,7 +865,8 @@
         } catch (e) {}
       }
       function tableShake() { /* 2026-12-23 사용자 지적: 폭탄을 내도 판은 흔들리지 않는다 — 카드 액션으로만 보여준다 */ }
-      /* 2026-12-23 사용자 지적 — 폭탄: 빨간 빈 상자 대신 진짜 카드 앞면 3장이 부채꼴로 내려찍히고 충격 버스트와 함께 1.9초 머무는 연출 */
+      /* 2026-12-23 사용자 지적 — 폭탄: 빨간 빈 상자 대신 진짜 카드 앞면 3장이 부채꼴로 내려찍히고 충격 버스트와 함께 머무는 연출 */
+      var BOMB_BEAT = [0, 65, 130];   /* 2026-12-30 PR #103AE (#108830) — 카드 낙하·타격음 공통 박자(0·65·130ms) */
       function bombDropFx(card, who) {
         try {
           var t = wrap.querySelector('.mtg__table'); if (!t || !card) return;
@@ -864,24 +876,113 @@
           var three = pool.length >= 3 ? pool.slice(pool.length - 3) : [card, card, card];
           for (var i = 0; i < 3; i++) {
             var el = document.createElement('i');
-            el.className = 'mtgbombcard';
-            el.style.setProperty('--d', (i * 0.11) + 's');
+            el.className = 'mtgbombcard' + (i === 2 ? ' is-last' : '');
+            el.style.setProperty('--d', BOMB_BEAT[i] + 'ms');
             el.style.setProperty('--r', ((i - 1) * 13) + 'deg');
             el.style.setProperty('--bx', ((i - 1) * 21) + 'px');
             el.innerHTML = cardSvg(three[i] || card);
             host.appendChild(el);
           }
+          host.appendChild(KP.h('b', { class: 'mtgbombkkang', 'data-mtg-kkang': '1', text: '깡!' }));
           t.appendChild(host);
-          setTimeout(function () { try { if (host.parentNode) host.parentNode.removeChild(host); } catch (eR) {} }, 1900);
+          setTimeout(function () { try { if (host.parentNode) host.parentNode.removeChild(host); } catch (eR) {} }, 900);
           for (var j = 0; j < 3; j++) {
             (function (jj) {
               setTimeout(function () {
                 if (!alive) return;
                 soundPlay('slap');
-              }, jj * 130);
+                if (jj === 2) soundPlay('kkang');   /* 마지막 '깡!' 강타 */
+              }, BOMB_BEAT[jj]);
             })(j);
           }
         } catch (e) {}
+      }
+
+      /* 2026-12-30 PR #103AE (#108830 · 송중화 님 "까-까-깡 하고서 한꺼번에 나가야 하는데") — 폭탄 3장 연타 직행.
+         · 느린 1장 비행(animatePlayToMatch 1.72s: 580 비행+560 정지+580 담기)을 건너뛰고, 손에 같은 달 3장 + 바닥 1장이면
+           곧바로 3장이 0·65·130ms 간격으로 바닥 패 위에 부채꼴로 내려찍힌다(낙하 .20s — play.css mtgBombSlam).
+         · 타격음(slap)도 0·65·130ms 완전 동기화, 마지막 타격은 'kkang' 강타음 + 버스트 플래시 + '깡!' 글자로 강조.
+         · 3타 착지 직후(150ms) 4장 회수·상대 피 1장 스틸(flyPiSteal)·폭탄 배너를 한 번에 처리하고 더미 뒤집기(afterStep1)로 직결.
+         · 절대 규칙 유지: 판 전체 흔들림(.mtg__table.is-shake)은 계속 OFF — 카드 액션으로만 보여준다. */
+      function bombSlamFast(who, card, fieldIdx, hand, srcEl, srcRect, onDone) {
+        try {
+          busyBeat(who);
+          var t = wrap.querySelector('.mtg__table');
+          var extra = [];
+          for (var hi = hand.length - 1; hi >= 0 && extra.length < 2; hi--) if (hand[hi].m === card.m) extra.push(hand[hi]);
+          var three = [card, extra[1] || card, extra[0] || card];
+          /* 출발 패 숨김: 낸 패 + 손에 남은 같은 달 2장 */
+          try { if (srcEl) srcEl.style.visibility = 'hidden'; } catch (eH0) {}
+          try {
+            var sameEls = handEl.querySelectorAll('[data-mtg-month="' + card.m + '"]');
+            for (var q = 0; q < sameEls.length; q++) sameEls[q].style.visibility = 'hidden';
+          } catch (eH1) {}
+          var host = null;
+          if (t) {
+            host = KP.h('div', { class: 'mtgbombdrop', 'data-mtg-bombdrop': '1', 'aria-hidden': 'true' });
+            /* 바닥 패 자리로 중심 이동 — 손에서 그 자리로 곧장 내려찍는다 */
+            try {
+              var fEl = fieldEl.querySelector('[data-mtg-field-idx="' + fieldIdx + '"]') || fieldEl;
+              var tr = rectOf(t), fr = rectOf(fEl);
+              host.style.setProperty('--atx', Math.round(fr.left + fr.width / 2 - (tr.left + tr.width / 2)) + 'px');
+              host.style.setProperty('--aty', Math.round(fr.top + fr.height / 2 - (tr.top + tr.height / 2)) + 'px');
+            } catch (ePos) {}
+            for (var i = 0; i < 3; i++) {
+              var el = document.createElement('i');
+              el.className = 'mtgbombcard' + (i === 2 ? ' is-last' : '');
+              el.style.setProperty('--d', BOMB_BEAT[i] + 'ms');
+              el.style.setProperty('--r', ((i - 1) * 13) + 'deg');
+              el.style.setProperty('--bx', ((i - 1) * 21) + 'px');
+              el.innerHTML = cardSvg(three[i]);
+              host.appendChild(el);
+            }
+            host.appendChild(KP.h('b', { class: 'mtgbombkkang', 'data-mtg-kkang': '1', text: '깡!' }));
+            t.appendChild(host);
+            setTimeout(function () { try { if (host && host.parentNode) host.parentNode.removeChild(host); } catch (eR) {} }, 900);
+          }
+          /* 타격음 0 · 65 · 130ms — 마지막 타격은 강타(깡!) */
+          setTimeout(function () { if (alive) soundPlay('slap'); }, BOMB_BEAT[0]);
+          setTimeout(function () { if (alive) soundPlay('slap'); }, BOMB_BEAT[1]);
+          setTimeout(function () {
+            if (!alive) return;
+            soundPlay('slap');
+            soundPlay('kkang');
+          }, BOMB_BEAT[2]);
+          /* 3타 착지 직후(150ms) 상태 반영 → 상대 피 1장 스틸 → 더미 뒤집기로 직결 */
+          setTimeout(function () {
+            if (!alive || st.over) { try { clearFly(); } catch (eC) {} return; }
+            var moved = 0, g = gotOf(st, who);
+            takeFromField(st, who, card, fieldIdx);
+            for (var hk = hand.length - 1; hk >= 0 && moved < 2; hk--) {
+              if (hand[hk].m === card.m) { g.push(hand.splice(hk, 1)[0]); moved++; }
+            }
+            st.bombs = st.bombs || { p: 0, a: 0 };
+            st.bombs[who] = (st.bombs[who] || 0) + 1;
+            var sc = stealOpponentPi(who);
+            var dh = declHit(st, who, card.m);
+            var title = '폭탄! ' + card.m + '월' + (dh === 'self' ? ' · 흔들 성공!' : (dh === 'steal' ? ' · 흔들 잡기!' : ''));
+            try { paint(); } catch (eP) {}
+            try { busyBeat(who); } catch (eB) {}
+            /* 배너: 기존 폭탄 이벤트와 같은 음성 콜아웃 우선, 없으면 fxShow */
+            var evSide = (who === 'p') ? 'me' : 'opp';
+            var spoken = false;
+            try {
+              if (KP.voice && KP.voice.callout && KP.voice.CLIPS && KP.voice.CLIPS['poktan']) {
+                KP.voice.callout('poktan', evSide, { text: title, sub: FX_SUB['is-bomb'] || '', ms: 1450, ko: true });
+                spoken = true;
+              } else if (KP.voice && KP.voice.showBadge) {
+                KP.voice.showBadge('poktan', evSide, { text: title, sub: FX_SUB['is-bomb'] || '', ms: 1450, ko: true });
+                voiceSay('poktan');
+                spoken = true;
+              } else if (KP.act && KP.act.show) { KP.act.show('💥', title, { voice: 'poktan', ms: 1150 }); spoken = true; }
+            } catch (eV) {}
+            if (!spoken) { try { fxShow(title, 'is-bomb', FX_SUB['is-bomb']); } catch (eF) {} }
+            if (sc) setTimeout(function () { if (alive) flyPiSteal(who, sc); }, 170);
+            try { onDone(); } catch (eD) { try { afterTurnResolved(who); } catch (eD2) {} }
+          }, 150);
+        } catch (e) {
+          try { onDone(); } catch (e2) {}
+        }
       }
 
       /* 낸 패(또는 뒤집은 패) → 바닥 같은 달 패 위로 겹침(딱! 짝!) → 정지 → 먹은 구역으로 쓱쓱 */
@@ -1140,6 +1241,7 @@
         if (!srcRect) srcRect = centerRect(rectOf(handEl), cs.w, cs.h);
 
         var ppeokTakeSelf = null; /* null=아님, true=자뻑(피 2장), false=상대 뻑 회수(피 1장) */
+        var bombPlayed = false;   /* PR #103AE — 폭탄 3장 연타를 beginTurn 에서 바로 처리했으면 finishEvents 의 폭탄 분기·bombDropFx 를 건너뛴다 */
         function grabLockedPpeok(whoX, m, cardObj) {
           var taken = [];
           for (var gi = st.field.length - 1; gi >= 0; gi--) if (st.field[gi].locked && st.field[gi].m === m) taken.push(st.field.splice(gi, 1)[0]);
@@ -1276,7 +1378,7 @@
           if (after.cheong && !before1.cheong) events.push(['청단!', '🎀', 'is-cheong', '청단!']);
           if (after.cho && !before1.cho) events.push(['초단!', '🎀', 'is-cho', '초단!']);
           /* 폭탄: 손에 같은 달 3장을 들고 바닥의 그 달 1장을 가져와 4장을 한 번에 완성 */
-          if (!opts.ppeok && sameInHand >= 2 && step1Took && fieldCard && fieldCard.m === card.m) {
+          if (!opts.ppeok && !bombPlayed && sameInHand >= 2 && step1Took && fieldCard && fieldCard.m === card.m) {
             isBomb = true;
             var moved = 0, g = gotOf(st, who);
             for (var hi = hand.length - 1; hi >= 0 && moved < 2; hi--) {
@@ -1292,7 +1394,7 @@
           }
           var stoleCards = [];
           for (var si = 0; si < steals; si++) { var sc = stealOpponentPi(who); if (sc) stoleCards.push(sc); }
-          if (isBomb) { bombDropFx(card, who); } /* 2026-12-23: 판 흔들림 제거, 3장 카드 낙하 연출만 */
+          if (isBomb) { bombDropFx(card, who); } /* 2026-12-23: 판 흔들림 제거, 3장 카드 낙하 연출만 */  /* PR #103AE: 폭탄은 beginTurn 의 bombSlamFast 로 직행 → 여기 도달하지 않는다 */
           if (events.length) {
             var evTitle = events.map(function (e) { return e[0]; }).join(' ');
             var evSub = FX_SUB[events[0][2]] || '';
@@ -1351,6 +1453,12 @@
               paint();
               afterStep1();
             }, true, false);
+          } else if (sameInHand >= 2 && fieldCard && fieldCard.m === card.m) {
+            /* 2026-12-30 PR #103AE (#108830) — 폭탄 조건 충족: 1장짜리 느린 비행(1.72s)을 생략하고
+               손에서 3장이 곧장 부채꼴로 "까-까-깡!!" 연달아 내려찍힌 뒤 더미 뒤집기로 직결한다. */
+            bombPlayed = true;
+            logLine(played + ' → 폭탄! 같은 달 3장 연달아 투하');
+            bombSlamFast(who, card, fi, hand, srcEl, srcRect, function () { afterStep1(); });
           } else animatePlayToMatch(who, card, fi, srcRect, srcEl, { flip: false }, function () { afterStep1(); });
         } else {
           animateDropToField(who, card, srcRect, srcEl, { flip: false }, function () { afterStep1(); });
