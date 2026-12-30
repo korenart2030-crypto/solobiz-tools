@@ -188,5 +188,6 @@ window.CONSULT_I18N = {
  "errEmailNoOrder": "No se encontró ninguna consulta pagada con este correo. Comprueba que sea el mismo con el que pagaste.",
  "errOrderRefunded": "Este pedido fue reembolsado. Con un nuevo pago empiezas al instante.",
  "errEmailMismatch": "El correo con el que iniciaste sesión no coincide con el del pago. Inicia sesión con el correo de pago.",
- "errLoginRequired": "Tu sesión expiró. Vuelve a iniciar sesión."
+ "errLoginRequired": "Tu sesión expiró. Vuelve a iniciar sesión.",
+ "paypalNote": "Pagar con PayPal — cuenta de PayPal o tarjeta de invitado (sin cuenta PayPal). El pago lo procesa PayPal de forma segura."
 };

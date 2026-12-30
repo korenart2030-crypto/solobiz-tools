@@ -188,5 +188,6 @@ window.CONSULT_I18N = {
  "errEmailNoOrder": "Für diese E-Mail-Adresse wurde keine bezahlte Beratung gefunden. Bitte prüfen Sie, ob sie mit der Zahlungsadresse übereinstimmt.",
  "errOrderRefunded": "Diese Bestellung wurde erstattet. Mit einer neuen Zahlung können Sie sofort starten.",
  "errEmailMismatch": "Die angemeldete E-Mail-Adresse weicht von der Zahlungsadresse ab. Bitte melden Sie sich mit der Zahlungsadresse an.",
- "errLoginRequired": "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an."
+ "errLoginRequired": "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.",
+ "paypalNote": "Mit PayPal bezahlen — PayPal-Konto oder Gast-Karte (ohne PayPal-Konto). Die Zahlung wird sicher über PayPal abgewickelt."
 };

@@ -188,5 +188,6 @@ window.CONSULT_I18N = {
  "errEmailNoOrder": "Aucune consultation payée n’a été trouvée pour cet e-mail. Vérifiez qu’il correspond à l’e-mail utilisé pour le paiement.",
  "errOrderRefunded": "Cette commande a été remboursée. Un nouveau paiement vous permet de commencer tout de suite.",
  "errEmailMismatch": "L’e-mail connecté est différent de l’e-mail de paiement. Connectez-vous avec l’e-mail de paiement.",
- "errLoginRequired": "Votre connexion a expiré. Veuillez vous reconnecter."
+ "errLoginRequired": "Votre connexion a expiré. Veuillez vous reconnecter.",
+ "paypalNote": "Payer avec PayPal — compte PayPal ou carte invité (sans compte PayPal). Le paiement est traité en toute sécurité par PayPal."
 };

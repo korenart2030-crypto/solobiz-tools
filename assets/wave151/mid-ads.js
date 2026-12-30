@@ -136,6 +136,6 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',update);
   else setTimeout(update,0);
   var script = d.createElement('script');
-  script.src = new URL('../wave15/js/kp-w156-midcards.js?v=ka20-f5e57967d02c73da', d.currentScript.src).href;
+  script.src = new URL('../wave15/js/kp-w156-midcards.js?v=ka20-53670424cf592254', d.currentScript.src).href;
   d.head.appendChild(script);
 })(window, document);

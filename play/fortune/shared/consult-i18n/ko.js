@@ -164,7 +164,7 @@ window.CONSULT_I18N = {
  "subCredHaveTpl": "🎁 구독 혜택 · 이번 달 포함 AI 상담 {n}회 남음",
  "subCredCtaTpl": "🎁 구독 포함 상담으로 무료 시작 ({n}회 남음)",
  "subCredNone": "이번 달 포함 AI 상담을 모두 사용했어요 — 다음 달에 1회 새로 지급됩니다.",
- "subCredAnnualNote": "월 구독: 매달 1회 · 연 구독: 보너스 3회 + 매달 1회 = 연 15회",
+ "subCredAnnualNote": "월 구독: 매달 1회 (매달 새로 지급 · 이월 불가)",
  "subCredModalHint": "구독에 포함된 상담은 추가 결제 없이 바로 시작됩니다 (72시간 유지 · A4/PDF 저장).",
  "errSubRequired": "구독자 전용 혜택입니다 — 구독 중이실 때만 포함 상담을 사용할 수 있어요.",
  "errNoCredit": "이번 달 포함 상담을 모두 사용했어요 — 다음 달에 1회 새로 지급됩니다.",

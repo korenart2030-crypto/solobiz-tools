@@ -19,7 +19,7 @@
       reward: '30일 열람 쿠폰 1장 + 24시간 행복 유지 버프',
       rewardAttend7: '열람권 1장 + 3,000만 냥 + 24시간 행복 유지 버프',
       buff: '행복 게이지 100% · 24시간 유지!',
-      pack: '유료 간식팩 보기 (10개 · 구독자 20개)',
+      pack: '유료 간식팩 보기 (10개 · 구독자 20개 · 구매일부터 90일 유효)',
       close: '닫기',
       cardAria: '간식 보상 축하'
     },
@@ -29,7 +29,7 @@
       reward: '1 30-day reading coupon + 24-hour happiness buff',
       rewardAttend7: '1 reading pass + 30 million Nyang + 24-hour happiness buff',
       buff: 'Happiness 100% · kept for 24 hours!',
-      pack: 'View paid treat packs (10 · 20 for subscribers)',
+      pack: 'View paid treat packs (10 · 20 for subscribers · valid 90 days from purchase)',
       close: 'Close',
       cardAria: 'Treat reward celebration'
     },
@@ -39,7 +39,7 @@
       reward: '30日閲覧クーポン1枚 + 24時間の幸福維持バフ',
       rewardAttend7: '閲覧券1枚 + 3,000万ニャン + 24時間の幸福維持バフ',
       buff: '幸福ゲージ100%・24時間キープ！',
-      pack: '有料おやつパックを見る（10個・購読者は20個）',
+      pack: '有料おやつパックを見る（10個・購読者は20個・購入日から90日有効）',
       close: '閉じる',
       cardAria: 'おやつごほうびのお祝い'
     },
@@ -49,7 +49,7 @@
       reward: '30 天閱讀券 1 張 + 24 小時幸福維持加成',
       rewardAttend7: '閱覽券 1 張 + 3,000 萬兩 + 24 小時幸福維持加成',
       buff: '幸福指數 100% · 維持 24 小時！',
-      pack: '查看付費點心包（10 份 · 訂閱者 20 份）',
+      pack: '查看付費點心包（10 份 · 訂閱者 20 份 · 自購買日起 90 天有效）',
       close: '關閉',
       cardAria: '點心獎勵慶祝'
     },
@@ -59,7 +59,7 @@
       reward: '1 30-Tage-Lesegutschein + 24-Stunden-Glücksbonus',
       rewardAttend7: '1 Lesepass + 30 Millionen Nyang + 24-Stunden-Glücksbonus',
       buff: 'Glücksbalken 100 % · 24 Stunden gehalten!',
-      pack: 'Bezahlte Leckerli-Pakete ansehen (10 · 20 für Abonnenten)',
+      pack: 'Bezahlte Leckerli-Pakete ansehen (10 · 20 für Abonnenten · 90 Tage ab Kauf gültig)',
       close: 'Schließen',
       cardAria: 'Belohnungsfeier für Leckerli'
     },
@@ -69,7 +69,7 @@
       reward: '1 coupon de lecture 30 jours + bonus de bonheur 24 h',
       rewardAttend7: '1 pass de lecture + 30 millions de nyangs + bonus de bonheur 24 h',
       buff: 'Bonheur 100 % · maintenu 24 h !',
-      pack: 'Voir les paquets de friandises payants (10 · 20 pour les abonnés)',
+      pack: 'Voir les paquets de friandises payants (10 · 20 pour les abonnés · valables 90 jours à compter de l’achat)',
       close: 'Fermer',
       cardAria: 'Célébration de la récompense friandise'
     },
@@ -79,7 +79,7 @@
       reward: '1 cupón de lectura de 30 días + bonificación de felicidad 24 h',
       rewardAttend7: '1 pase de lectura + 30 millones de nyang + bonificación de felicidad 24 h',
       buff: 'Felicidad 100 % · ¡se mantiene 24 h!',
-      pack: 'Ver paquetes de golosinas de pago (10 · 20 para suscriptores)',
+      pack: 'Ver paquetes de golosinas de pago (10 · 20 para suscriptores · válidos 90 días desde la compra)',
       close: 'Cerrar',
       cardAria: 'Celebración de la recompensa de golosina'
     }

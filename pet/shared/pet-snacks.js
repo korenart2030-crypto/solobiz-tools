@@ -3,7 +3,7 @@
   if (w.KPPetSnacks || w.GAMEOK_APP_MODE || d.documentElement.getAttribute('data-app-mode')==='store') return;
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
   /* r18 — 대폭발 시청각 리액션 모듈 (유료/개근 간식 공통 · source 대사 분리) */
-  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-d3252c046d6c9e0e';
+  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-84997fc10d347ad3';
   const tk = 'korenart_member_token_v1';
   const copy = {
     ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","구독과 별도인 1회 결제입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 30일 열람 쿠폰 1장과 24시간 행복 유지 버프를 함께 받아요. 열람 쿠폰은 게임 포인트로 바꿀 수 없고 책 30일 열람에만 써요.","남은 간식 {n}개","간식 1개 주기","혜택 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","30일 열람 쿠폰 1장과 24시간 행복 유지 버프를 받았어요!","지금은 받을 수 없어요. 잠시 후 다시 확인해 주세요.","처리 상태를 확인해 주세요.","처리 상태를 확인해 주세요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.",""],
@@ -18,6 +18,8 @@
   const lang = Object.prototype.hasOwnProperty.call(copy,locale) ? locale : 'ko';
   const domestic = locale === 'ko' || locale === 'kr';
   const t = copy[lang];
+  const expiryNote=({"ko":"유효기간: 구매일로부터 90일 (미사용분 자동 소멸 · 만료 7일/1일 전 안내 · 환불/연장 불가)","en":"Valid for 90 days from purchase (unused treats expire automatically · reminder 7 days and 1 day before expiry · no refund or extension)","ja":"有効期限：購入日から90日（未使用分は自動失効・期限7日前と1日前にお知らせ・返金・延長不可）","zh":"有效期限：自購買日起 90 天（未使用點心自動失效 · 到期前 7 天／1 天提醒 · 不可退款或延期）","de":"Gültig 90 Tage ab Kaufdatum (ungenutzte Leckerlis verfallen automatisch · Hinweis 7 Tage und 1 Tag vor Ablauf · keine Erstattung oder Verlängerung)","fr":"Valable 90 jours à compter de l’achat (friandises non utilisées expirées automatiquement · rappel 7 jours et 1 jour avant l’expiration · ni remboursement ni prolongation)","es":"Válido 90 días desde la compra (premios no usados caducan automáticamente · aviso 7 días y 1 día antes del vencimiento · sin reembolso ni prórroga)"})[lang]||'';
+  const expiryWarn=({"ko":["⏳ 유료 간식 {n}개가 7일 안에 만료돼요 — 구매일로부터 90일 유효, 미사용분은 자동 소멸해요.","⏳ 유료 간식 {n}개가 내일 만료돼요 — 오늘 쓰지 않으면 자동으로 사라져요."],"en":["⏳ {n} paid treats expire within 7 days — valid 90 days from purchase; unused treats expire automatically.","⏳ {n} paid treats expire tomorrow — they disappear automatically if unused."],"ja":["⏳ 有料おやつ {n}個が7日以内に期限切れになります — 有効期限は購入日から90日、未使用分は自動失効します。","⏳ 有料おやつ {n}個が明日で期限切れになります — 今日使わないと自動的に消えます。"],"zh":["⏳ 付費點心 {n} 份將在 7 天內到期 — 自購買日起 90 天有效，未使用部分自動失效。","⏳ 付費點心 {n} 份明天到期 — 若未使用將自動消失。"],"de":["⏳ {n} bezahlte Leckerlis laufen innerhalb von 7 Tagen ab — 90 Tage ab Kauf gültig, ungenutzte verfallen automatisch.","⏳ {n} bezahlte Leckerlis laufen morgen ab — ungenutzt verschwinden sie automatisch."],"fr":["⏳ {n} friandises payantes expirent dans 7 jours — valables 90 jours à compter de l’achat, les non utilisées expirent automatiquement.","⏳ {n} friandises payantes expirent demain — elles disparaissent automatiquement si elles ne sont pas utilisées."],"es":["⏳ {n} premios de pago caducan en 7 días — válidos 90 días desde la compra; los no usados caducan automáticamente.","⏳ {n} premios de pago caducan mañana — desaparecen automáticamente si no se usan."]})[lang]||['',''];
   const ui={"ko":["₩2,900","선택됨","선택하기","구매하기","구독하고 2배 받기","결제 이메일은 로그인 주소와 같아야 합니다. 결제 시점의 구독 여부가 적용됩니다.","이메일 로그인 후 구매할 수 있어요.","구독과 별도인 1회 결제입니다.","구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요."],"en":["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."],"ja":["¥360","選択中","選択する","購入する","定期購読でおやつが2倍","ログインと同じメールアドレスでお支払いください。決済時の購読状況で個数が決まります。","購入にはログインが必要です。","定期購読とは別の一回払いです。","お支払い前に返金条件をご確認ください。"],"zh":["NT$80","已選取","選擇","購買","訂閱享雙倍點心","請使用登入時的電子信箱付款。數量依付款時的訂閱狀態決定。","請先登入再購買。","單次付款，訂閱費另計。","付款前請先確認退款條件。"],"de":["2,10 €","Ausgewählt","Auswählen","Kaufen","Mit Abo doppelt so viele Leckerlis","Bezahle mit deiner Anmeldeadresse. Dein Abo zum Zahlungszeitpunkt bestimmt die Menge.","Melde dich zum Kauf an.","Einmalzahlung, unabhängig vom Abo.","Prüfe vor dem Kauf die Erstattungsbedingungen."],"fr":["2,10 €","Sélectionné","Choisir","Acheter","S’abonner pour doubler les friandises","Utilisez votre adresse de connexion. La quantité dépend de votre abonnement au moment du paiement.","Connectez-vous pour acheter.","Achat unique, en plus de l’abonnement.","Vérifiez les conditions de remboursement avant de payer."],"es":["2,10 €","Seleccionado","Elegir","Comprar","Suscríbete para recibir el doble","Paga con el correo de tu cuenta. La cantidad depende de tu suscripción al pagar.","Inicia sesión para comprar.","Pago único aparte de la suscripción.","Consulta las condiciones de reembolso antes de pagar."]}[lang], destination={"en":"https://buy.polar.sh/polar_cl_iB2kgCYVO4QtqQWQaeJFzXq6hXXInKm5sIiqs2BCPA5?locale=en&c=usd","ja":"https://buy.polar.sh/polar_cl_mTBOmsZYqIXbMpWzylmP4OQQ4rORgHaHcEmoJ1CEN8C?locale=ja&c=jpy","zh":"https://buy.polar.sh/polar_cl_UAmM7qZKCR7p6sNS996thDu8iNQMpuF6kktDT3L0Fds?locale=zh-TW&c=twd","de":"https://buy.polar.sh/polar_cl_w31zrYuQM4KeRcEZb5ZAS6rr1xH0Xj7Li2lO10gWLf8?locale=de&c=eur","fr":"https://buy.polar.sh/polar_cl_5546FbwNrEj3B4g5w9wO1QnuBPVBNZYGDBCmF1AZvHm?locale=fr&c=eur","es":"https://buy.polar.sh/polar_cl_IPVSr1CXsJdNAjvnW1bKawvYLyLoxwt2ByRCT0JcDNj?locale=es&c=eur","ko":""}[lang];
   let state = null, owner = '', generation = 0, active = false, busy = false;
   let dialog, body, opener, note = '', panel, loaded = false;
@@ -280,6 +282,7 @@
     const summary = node('div', '', 'kp-snacks-summary');
     if (domestic) summary.append(node('strong', t[1]));
     summary.append(node('p',t[2]));
+    if (expiryNote) summary.append(node('p', expiryNote));
     meter = node('div', '', 'kp-snacks-meter');
     meter.setAttribute('role', 'progressbar');
     meter.setAttribute('aria-label', t[7]);
@@ -430,6 +433,10 @@
 
     } else {
       body.append(node('strong', t[4].replace('{n}', String(state.remaining))));
+      if (expiryNote) body.append(node('p', expiryNote));
+      var __w1=Number(state.paid_expiring_1d||0), __w7=Number(state.paid_expiring_7d||0);
+      if (__w1>0) body.append(node('p', String(expiryWarn[1]||'').replace('{n}', String(__w1))));
+      else if (__w7>0) body.append(node('p', String(expiryWarn[0]||'').replace('{n}', String(__w7))));
       if (!waiting) {
         const feed = button(t[5], 'feed', 'primary');
         feed.disabled = retryOnly || busy || !state.remaining || !key(state.feed_id);
