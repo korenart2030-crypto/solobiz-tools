@@ -3226,6 +3226,26 @@ html{touch-action:manipulation;}
   #gameview .gv-top #gv-nowstage{display:none;}
   #gameview .gv-top .gv-title{font-size:clamp(16px, 4.6vw, 20px);}
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   F-12 (2026-12-30) — 모바일 게임 상단바(.gv-top) 제목 잘림 0 · 7개국 전수 실측
+   · 390×844·360×740에서 100종 게임 + 두뇌·퀴즈·오늘의1문제 제목 잘림 161건(390)/
+     206건(360) → 제목 2줄 허용 + 보조 조작 축소로 0건. 상단바 높이 44px 유지.
+   · 닫기: 44×44 아이콘 전용(aria-label 기존값 유지 · 44px 터치 유지).
+   · 공유(#kp-recommend): 카드게임(이동속도 select 가 있는 data-piece-speed 상단바)과
+     퀴즈·두뇌(enterView, body.playing:not(.detail-open))에서만 접는다 — 나머지는 유지.
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width:430px){
+  html body #gameview .gv-top #gv-title{
+    white-space:normal!important; overflow:hidden!important; text-overflow:clip!important;
+    display:-webkit-box!important; -webkit-box-orient:vertical!important; -webkit-line-clamp:2!important;
+    line-height:1.1!important; font-size:clamp(16px,4.6vw,18.5px)!important; overflow-wrap:anywhere;
+  }
+  html body #gameview .gv-top #gv-close{width:44px!important;min-width:44px!important;padding:0!important;gap:0!important;font-size:0!important}
+  html body #gameview .gv-top #gv-close::before{content:"✕";font-size:18px;font-weight:900;line-height:1}
+  html body #gameview .gv-top #gv-piece-speed{min-width:64px!important;max-width:84px!important;font-size:14px!important;padding:0 2px!important}
+  html body #gameview[data-piece-speed] .gv-top #kp-recommend{display:none!important}
+  html body.playing:not(.detail-open) #gameview .gv-top #kp-recommend{display:none!important}
+}
 @media (max-width:370px){
   #gameview .gv-top{gap:3px;}
   #gameview .gv-top #gv-back, #gameview .gv-top #gv-close{padding:0 7px; font-size:12.5px;}
@@ -4481,3 +4501,162 @@ html body main#hub #hub-tools#hub-tools>*{grid-column:auto!important;grid-row:au
  html body main#hub #hub-tools#hub-tools .hubmeta{padding:0!important}
  html body main#hub #hub-tools#hub-tools .hubsearch__in{width:100%!important;font-size:14px!important;min-height:44px}
 }
+
+/* ============================================================
+   2026-12-30 PR #103AB — 10초 다음 판 카운트다운 (전 게임 공통 · 7개국)
+   · [바로 다음 판](파랑 주버튼) · [⏸ 잠시 멈춤](흰 버튼) · [✕ 나가기](별도 줄·옅은 회색 — PR#103E 규칙)
+   ============================================================ */
+#gameview .kp-r-actions{flex-direction:column;align-items:stretch;width:100%}
+#gameview .kp-r-actions .kp-r-nextmsg{flex:1 1 100%;margin:0 0 2px;display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:850;color:#12306b;line-height:1.3}
+#gameview .kp-r-actions .kp-r-count{display:inline-block;min-width:1.5em;text-align:center;font-size:30px;font-weight:900;line-height:1;color:#C62828;font-variant-numeric:tabular-nums}
+#gameview .kp-r-actions .kp-r-count[hidden]{display:none!important}
+#gameview .kp-r-actions .kp-r-btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%}
+#gameview .kp-r-actions .kp-r-btns .btn{min-height:46px;padding:8px 14px;font-size:16px;font-weight:850;border-radius:12px}
+#gameview .kp-r-actions .kp-r-btns .kp-r-skip{background:#133e90;color:#fff;border:2px solid #0d2f72;flex:1 1 190px}
+#gameview .kp-r-actions .kp-r-btns .kp-r-pause{background:#fff;color:#133e90;border:1.5px solid #9db7e6;flex:0 1 auto}
+#gameview .kp-r-actions .kp-r-btns .kp-r-exit{margin-top:6px;background:#fff;color:#475569;border:1.5px solid #b8c4d8;flex:0 1 auto}
+@media (max-width:420px){
+  #gameview .kp-r-actions .kp-r-nextmsg{font-size:15px}
+  #gameview .kp-r-actions .kp-r-count{font-size:28px}
+  #gameview .kp-r-actions .kp-r-btns .btn{font-size:15px;padding:6px 10px}
+  #gameview .kp-r-actions .kp-r-btns .kp-r-exit{flex:1 1 100%}
+}
+
+/* ============================================================
+   2026-12-30 PR #103AB — 결과 화면 금액 히어로 + 반려친구 리액션 밴드 (전 게임 공통 · 7개국)
+   ============================================================ */
+#gameview .result .kp-billhero{display:flex;flex-direction:column;gap:4px;margin:6px 0 8px;padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,#FFFDF3,#FFF4D6);border:2px solid #E0A526}
+#gameview .result .kp-billhero__row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#gameview .result .kp-billhero__label{font-size:14.5px;font-weight:800;color:#5B4300;white-space:nowrap}
+#gameview .result .kp-billhero__num{font-size:clamp(24px,7.2vw,38px);font-weight:900;line-height:1.08;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#1d2b12;word-break:keep-all;overflow-wrap:anywhere}
+#gameview .result .kp-billhero__row--delta.is-pos .kp-billhero__num{color:#0B7A3B}
+#gameview .result .kp-billhero__row--delta.is-neg .kp-billhero__num{color:#C62828}
+#gameview .result .kp-billhero__row--delta.is-zero .kp-billhero__num{color:#425466}
+#gameview .result .kp-billhero__row--bal{border-top:1px dashed #E3C16B;padding-top:4px}
+#gameview .result .kp-billhero__row--bal .kp-billhero__num{color:#0F2C63}
+@media (max-width:420px){
+  #gameview .result .kp-billhero{padding:8px 10px}
+  #gameview .result .kp-billhero__label{font-size:13px}
+  #gameview .result .kp-billhero__num{font-size:clamp(22px,7.6vw,30px)}
+}
+#gameview .result .kp-petres{display:flex;align-items:center;gap:10px;margin:4px 0 8px;padding:6px 10px;border-radius:14px;background:linear-gradient(180deg,#F2FBFF,#E6F4FF);border:1.5px solid #9CC9EE}
+#gameview .result .kp-petres[data-kp-petres="loss"]{background:linear-gradient(180deg,#F4F6FA,#E7EBF5);border-color:#B9C4DA}
+#gameview .result .kp-petres[data-kp-petres="draw"]{background:linear-gradient(180deg,#F7F4FF,#EDE6FF);border-color:#C6B4F0}
+#gameview .result .kp-petres__pet{flex:0 0 auto;width:92px;height:92px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;background:#fff;border:1.5px solid #cfe3f7;font-size:46px;line-height:1}
+#gameview .result .kp-petres__img{width:100%;height:100%;object-fit:contain;object-position:50% 62%;display:block}
+#gameview .result .kp-petres__bubble{flex:1 1 auto;min-width:0;font-size:clamp(16px,4.6vw,20px);font-weight:850;line-height:1.35;color:#10294F;word-break:keep-all;overflow-wrap:anywhere}
+#gameview .result .kp-petres[data-kp-petres="win"] .kp-petres__bubble{color:#0B6A34}
+#gameview .result .kp-petres[data-kp-petres="loss"] .kp-petres__bubble{color:#3B4A63}
+#gameview .result .kp-petres[data-kp-petres="win"] .kp-petres__pet{animation:kp-pet-dance .62s ease-in-out infinite alternate}
+#gameview .result .kp-petres[data-kp-petres="loss"] .kp-petres__pet{animation:kp-pet-sad 1.9s ease-in-out infinite}
+#gameview .result .kp-petres[data-kp-petres="draw"] .kp-petres__pet{animation:kp-pet-hop 1.1s ease-in-out infinite alternate}
+@keyframes kp-pet-dance{0%{transform:translateY(0) rotate(-7deg) scale(1)}50%{transform:translateY(-7px) rotate(0deg) scale(1.06)}100%{transform:translateY(0) rotate(7deg) scale(1)}}
+@keyframes kp-pet-sad{0%,100%{transform:translateY(3px) rotate(-3deg) scale(.94)}50%{transform:translateY(5px) rotate(3deg) scale(.92)}}
+@keyframes kp-pet-hop{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-5px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){
+  #gameview .result .kp-petres__pet{animation:none!important}
+}
+/* 모바일 게임머니 바: 6칸(내 보유금·AI·입장 후·판수·판돈·이기면)을 3열 2줄로 모두 표시 */
+@media (max-width:759px){
+  #gameview .kp-money{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #gameview .kp-money span:nth-child(5){display:block!important}
+  #gameview .kp-money span{white-space:normal!important;line-height:1.25!important;padding:1px 2px!important}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2026-12-30 — 놀이터 UX 다듬기 7개국 공통 (QA F-08 · F-10 · F-11)
+   F-08 첫 방문 선물·냥 지급 안내가 게임 카드/[모두 보기]를 가리지 않게 허브 흐름 속 띠로
+   F-10 효과음(음소거) 토글 버튼 — 허브 머리줄 · 게임 머니 칩 줄 (44×44, 아이콘 + aria-label)
+   F-11 허브 조작 요소 최소 44×44 터치 영역 (390×844 시각 배치 유지)
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* F-08 — 허브 안내 띠(#hub-notice). KP.toast(…, {tone:'nyang'}) 가 허브에서만 이 자리에 띄운다. */
+#hub > .hubnotice{
+  order:-4; display:flex; align-items:center; gap:10px; box-sizing:border-box; width:100%;
+  margin:8px 0 6px; padding:6px 8px 6px 14px; border-radius:14px;
+  background:#10322B; color:#FFF6DD; border:1.5px solid #2E6B5A;
+  font-weight:800; font-size:clamp(14.5px, 3.9vw, 16.5px); line-height:1.35;
+  box-shadow:0 4px 14px rgba(0,0,0,.16);
+}
+#hub > .hubnotice[hidden]{display:none!important}
+#hub > .hubnotice .hubnotice__msg{flex:1 1 auto; min-width:0; text-align:left; word-break:keep-all; overflow-wrap:anywhere}
+#hub > .hubnotice .hubnotice__x{
+  flex:0 0 auto; width:44px; height:44px; min-width:44px; min-height:44px; margin:0; padding:0;
+  border:0; border-radius:999px; background:rgba(255,255,255,.22); color:#FFFFFF;
+  font-size:18px; font-weight:800; line-height:1; cursor:pointer;
+}
+#hub > .hubnotice .hubnotice__x:focus-visible{outline:2px solid #FFFFFF; outline-offset:2px}
+body:has(#kp-allin-modal) #hub > .hubnotice{visibility:hidden!important;pointer-events:none!important}
+
+/* F-10 — 효과음 토글 버튼 .sfxbtn (#sfxbtn 허브 · #sfxbtn-gv 게임) */
+.sfxbtn{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:44px; height:44px; min-width:44px; min-height:44px; padding:0; margin:0;
+  box-sizing:border-box; border-radius:999px; border:1.5px solid #1C4FB9;
+  background:#FFFFFF; color:#10368B; font-family:inherit; font-size:21px; line-height:1;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.sfxbtn:active{transform:translateY(1px)}
+.sfxbtn:focus-visible{outline:3px solid #F6C93A; outline-offset:2px}
+.sfxbtn[data-sfx-state="off"]{background:#EEF2F7; border-color:#8A97A8}
+/* 허브 [자주 찾는 게임] 머리줄: 제목(왼쪽) · 🪙 칩 + 🔊 버튼(오른쪽 나란히) */
+.kp-quick-head > strong{margin-right:auto}
+.kp-quick-head > .sfxbtn{margin-left:2px}
+/* 게임 화면: 머니 칩(.kp-money) 오른쪽에 44px 토글을 같은 줄에 둔다 (세로 높이 증가 0) */
+html body #gameview#gameview #gv-roombar:has(.kp-money){display:flex!important; align-items:center; gap:4px; flex-wrap:nowrap}
+html body #gameview#gameview #gv-roombar:has(.kp-money) > .kp-money{flex:1 1 0; min-width:0}
+html body #gameview#gameview #gv-roombar > .sfxbtn{flex:0 0 44px}
+html body #gameview#gameview #gv-roombar:not(:has(.kp-money)) > .sfxbtn{display:flex; margin:4px auto 0}
+html body #gameview#gameview #gv-roombar > .sfxbtn[hidden]{display:none!important}
+
+/* F-11 — 44×44 터치 영역 (법적 고지·라이선스 인라인 링크는 WCAG 2.5.8 인라인 예외로 그대로) */
+#hub #hub-tools .hubsort{min-height:44px!important; padding-top:0; padding-bottom:0; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box}
+#hub #hub-tools .hubsearch{min-height:44px; box-sizing:border-box}
+#hub #hub-tools .hubsearch__in{min-height:44px; box-sizing:border-box}
+#hub #hub-tools .hubsearch__clear{width:44px; height:44px}
+.recbar__rotate, .favbar__clear, .recbar__learn, .recbar__play{min-height:44px; box-sizing:border-box}
+html body main#hub #hub-games-grid .hcat__more{min-height:44px!important}
+.sitefoot .sf-links a{min-height:44px}
+.kp-r-ad a{display:inline-flex; align-items:center; min-height:44px; padding:0 6px; box-sizing:border-box}
+#toast .toast__x{width:44px; height:44px}
+.freemap__card--tools li a{display:inline-flex; align-items:center; min-height:44px}
+#hub .kp-spot__cta{min-height:44px!important}
+.gd-link{min-height:44px; box-sizing:border-box}
+.sitefoot .sf-links a{min-width:44px; justify-content:center}
+:root[data-theme="dark"] .sfxbtn{background:#17324F; border-color:#7FB0FF; color:#FFFFFF}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .sfxbtn{background:#17324F; border-color:#7FB0FF; color:#FFFFFF} }
+
+/* ============================================================
+   2026-12-30 PR #103AB addendum (리허설 실브라우저 검증 반영)
+   ① 모바일 6칸 머니바: 라벨(작게) 위 · 금액(굵게, nowrap) 아래 — 통화 단위('냥','Coins'…)만 홀로 다음 줄에 떨어짐 0
+      · 데스크톱(>=760px)은 기존 한 줄 인라인 모양 그대로 (inline-flex + baseline)
+   ② 반려친구 밴드 썸네일: 흰 카드가 통째로 회전하던 것 → 사진만 object-fit:cover 둥근 크롭(흰 여백 0) + 움직임은 안쪽 사진에만
+   ============================================================ */
+/* ① 머니바 — 데스크톱(기본) */
+#gameview .kp-money span{display:inline-flex;align-items:baseline;justify-content:center;gap:.32em}
+#gameview .kp-money span .kp-money__k{font:inherit;color:inherit}
+#gameview .kp-money span .kp-money__v{font:inherit;color:inherit}
+/* ① 머니바 — 모바일 3열 스택 */
+@media (max-width:759px){
+  #gameview .kp-money span:nth-child(n){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:38px;padding:3px 2px!important;line-height:1.15!important;white-space:normal!important}
+  #gameview .kp-money span .kp-money__k{font-size:max(10.5px,.8em);font-weight:750;line-height:1.15;color:#47618a;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #gameview .kp-money span:nth-child(2) .kp-money__k{color:#8a4a12}
+  #gameview .kp-money span .kp-money__v{font-size:1em;font-weight:850;line-height:1.2;color:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #gameview .kp-money span.kp-money__solo .kp-money__v{font-size:1.06em}
+}
+/* ② 반려친구 밴드 썸네일 크롭 + 안쪽 사진 애니메이션 */
+#gameview .result .kp-petres__pet{animation:none!important;background:#e8f1fb;border-color:#cfe3f7;border-radius:16px;box-shadow:0 2px 6px rgba(20,60,110,.10)}
+#gameview .result .kp-petres[data-kp-petres="loss"] .kp-petres__pet{background:#e9edf5;border-color:#c3cde0}
+#gameview .result .kp-petres[data-kp-petres="draw"] .kp-petres__pet{background:#efe9fc;border-color:#d3c3f3}
+#gameview .result .kp-petres__img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:14px;transform-origin:50% 88%;will-change:transform}
+#gameview .result .kp-petres[data-kp-petres="win"] .kp-petres__img{animation:kp-pet-img-dance .62s ease-in-out infinite alternate}
+#gameview .result .kp-petres[data-kp-petres="loss"] .kp-petres__img{animation:kp-pet-img-sad 1.9s ease-in-out infinite}
+#gameview .result .kp-petres[data-kp-petres="draw"] .kp-petres__img{animation:kp-pet-img-hop 1.1s ease-in-out infinite alternate}
+@keyframes kp-pet-img-dance{0%{transform:rotate(-3.5deg) scale(1.05)}50%{transform:translateY(-2px) rotate(0deg) scale(1.09)}100%{transform:rotate(3.5deg) scale(1.05)}}
+@keyframes kp-pet-img-sad{0%,100%{transform:translateY(1px) rotate(-1.5deg) scale(1.04)}50%{transform:translateY(2px) rotate(1.5deg) scale(1.03)}}
+@keyframes kp-pet-img-hop{0%{transform:translateY(0) scale(1.04)}100%{transform:translateY(-3px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){ #gameview .result .kp-petres__img{animation:none!important} }
+/* 2026-12-30 PR #103AB direct game-switch guard (defense): #gv-roombar flex row contains only .kp-money + #sfxbtn-gv */
+html body #gameview#gameview #gv-roombar:has(.kp-money) > .roombar__note{display:none!important}
+
+/* 2026-12-30 PR #103AB hero spacing nudge (390px: label↔number gap ≥26px or wrap) */
+@media (max-width:420px){#gameview .result .kp-billhero__num{font-size:clamp(22px,7.1vw,30px)}#gameview .result .kp-billhero__row{gap:6px 16px}}

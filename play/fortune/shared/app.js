@@ -427,7 +427,7 @@
     /* 1) 원국 명식 도면 */
     html += '<section class="sec" id="sec-board">';
     html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.chartTitle) + '</h2>';
-    html += '<p class="sec__lead">' + esc(B.fill(T.sections.chartSub, { pillars: cp.isFour ? (LANG === 'ko' ? '사주 4기둥 8글자' : LANG === 'ja' ? '四柱8文字' : LANG === 'zh' ? '四柱八字' : (T.labels.fourLabel || 'Four Pillars · 8 characters')) : (LANG === 'ko' ? '삼주 3기둥 6글자' : LANG === 'ja' ? '三柱6文字' : LANG === 'zh' ? '三柱六字' : (T.labels.threeLabel || 'Three Pillars · 6 characters')) })) + '</p>';
+    html += '<p class="sec__lead">' + esc(B.fill(T.sections.chartSub, { pillars: cp.isFour ? (LANG === 'ko' ? '사주 4기둥 8글자' : LANG === 'ja' ? '四柱8文字' : LANG === 'zh' ? '四柱八字' : (T.labels.fourLabel || 'Eastern birth chart · 8 characters')) : (LANG === 'ko' ? '삼주 3기둥 6글자' : LANG === 'ja' ? '三柱6文字' : LANG === 'zh' ? '三柱六字' : (T.labels.threeLabel || 'Eastern birth chart · 6 characters')) })) + '</p>';
     html += '<div class="board-wrap" id="board-wrap">' + Dg.chartBoard(cp, T, LANG) + '</div>';
     html += '<ul class="pillar-legend">';
     cp.pillars.forEach(function (p) {

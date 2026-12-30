@@ -53,16 +53,56 @@
   var visit;
   function terms() {
     return ({
-      ko:'나|AI 모의|상대|입장 후|판째|기본 판돈|배수|승패 손익|참여 보너스|이번 판 합계|상대 파산! 새 상대가 들어왔어요',
-      ja:'自分|AI 仮想|相手|入室後|局目|基本額|倍率|勝敗損益|参加ボーナス|今回の合計|相手の残高がゼロです。新しい相手が参加しました',
-      zh:'我|AI 模擬|對手|入場後|局|基本注額|倍數|勝負損益|參與獎勵|本局合計|對手破產！新對手已加入',
-      en:'Me|AI sim|Rival|Since entry|Round|Base stake|Multiplier|Game net|Play bonus|Round total|Opponent out of funds! New opponent joined',
-      de:'Ich|KI virtuell|Gegner|Seit Start|Runde|Einsatz|Faktor|Spielsaldo|Teilnahmebonus|Rundensaldo|Gegner pleite! Neuer Gegner dabei',
-      fr:'Moi|IA fictive|Adversaire|Depuis le début|Manche|Mise|Coefficient|Gain ou perte|Bonus de jeu|Total du tour|Adversaire à sec ! Un nouvel adversaire arrive',
-      es:'Yo|IA virtual|Rival|Desde el inicio|Ronda|Apuesta|Multiplicador|Resultado|Bono por jugar|Total de ronda|¡Rival en bancarrota! Entra otro rival'
+      ko:'나|AI 모의|상대|입장 후|판째|기본 판돈|배수|승패 손익|참여 보너스|이번 판 합계|상대 파산! 새 상대가 들어왔어요|이기면|내 보유금',
+      ja:'自分|AI 仮想|相手|入室後|局目|基本額|倍率|勝敗損益|参加ボーナス|今回の合計|相手の残高がゼロです。新しい相手が参加しました|勝てば|現在の残高',
+      zh:'我|AI 模擬|對手|入場後|局|基本注額|倍數|勝負損益|參與獎勵|本局合計|對手破產！新對手已加入|贏了可得|我的餘額',
+      en:'Me|AI sim|Rival|Since entry|Round|Base stake|Multiplier|Game net|Play bonus|Round total|Opponent out of funds! New opponent joined|If you win|My balance',
+      de:'Ich|KI virtuell|Gegner|Seit Start|Runde|Einsatz|Faktor|Spielsaldo|Teilnahmebonus|Rundensaldo|Gegner pleite! Neuer Gegner dabei|Bei Sieg|Mein Guthaben',
+      fr:'Moi|IA fictive|Adversaire|Depuis le début|Manche|Mise|Coefficient|Gain ou perte|Bonus de jeu|Total du tour|Adversaire à sec ! Un nouvel adversaire arrive|Si vous gagnez|Mon solde',
+      es:'Yo|IA virtual|Rival|Desde el inicio|Ronda|Apuesta|Multiplicador|Resultado|Bono por jugar|Total de ronda|¡Rival en bancarrota! Entra otro rival|Si ganas|Mi saldo'
     }[KP.lang]||'').split('|');
   }
   function signed(n){return n?(n>0?'+':'−')+KP.nyang.fmt(Math.abs(n)):'±0';}
+  /* 2026-12-30 PR #103AB — 결과 화면 맨 위 '이번 판 손익 · 내 보유금' 히어로 숫자 (7개국) */
+  var HERO_TXT = {
+    ko: { win: '이번 판에서 땄어요', loss: '이번 판에서 잃었어요', draw: '이번 판은 비겼어요', bal: '내 보유금' },
+    en: { win: 'Won this round', loss: 'Lost this round', draw: 'Draw this round', bal: 'My balance' },
+    ja: { win: 'この局の獲得', loss: 'この局の損失', draw: 'この局は引き分け', bal: '現在の残高' },
+    zh: { win: '本局贏得', loss: '本局輸掉', draw: '本局平手', bal: '我的餘額' },
+    de: { win: 'Diese Runde gewonnen', loss: 'Diese Runde verloren', draw: 'Unentschieden', bal: 'Mein Guthaben' },
+    fr: { win: 'Gagné cette manche', loss: 'Perdu cette manche', draw: 'Égalité', bal: 'Mon solde' },
+    es: { win: 'Ganado en esta ronda', loss: 'Perdido en esta ronda', draw: 'Empate', bal: 'Mi saldo' }
+  };
+  function heroTxt() { return HERO_TXT[String(KP.lang || 'ko').toLowerCase()] || HERO_TXT.ko; }
+  function buildResultHero(box, delta, outcome) {
+    try {
+      if (!box || !KP.nyang) return null;
+      var old = box.querySelector('.kp-billhero'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var H = heroTxt(), bal = KP.nyang.bal();
+      var key = outcome === 'win' ? 'win' : (outcome === 'loss' ? 'loss' : 'draw');
+      var d = Math.round(Number(delta) || 0);
+      var cls = d > 0 ? 'is-pos' : (d < 0 ? 'is-neg' : 'is-zero');
+      var hero = KP.h('div', { class: 'kp-billhero', 'data-nyang-hero': '1', 'data-hero-outcome': key }, [
+        KP.h('div', { class: 'kp-billhero__row kp-billhero__row--delta ' + cls }, [
+          KP.h('span', { class: 'kp-billhero__label', text: H[key] }),
+          KP.h('strong', { class: 'kp-billhero__num', 'data-nyang-hero-delta': String(d), text: KP.nyang.fmtSigned(d) })
+        ]),
+        KP.h('div', { class: 'kp-billhero__row kp-billhero__row--bal' }, [
+          KP.h('span', { class: 'kp-billhero__label', text: H.bal }),
+          KP.h('strong', { class: 'kp-billhero__num', 'data-nyang-hero-bal': String(bal), text: KP.nyang.fmt(bal) })
+        ])
+      ]);
+      var h = box.querySelector('h3'), ref = null;
+      if (h) { ref = h.nextSibling; if (ref && ref.nodeType === 1 && ref.tagName === 'P') ref = ref.nextSibling; }
+      else ref = box.firstChild;
+      if (ref === box.firstChild && !h) ref = box.querySelector('.ctrls') || null;
+      box.insertBefore(hero, ref || box.querySelector('.ctrls') || null);
+      box.setAttribute('data-nyang-hero-shown', '1');
+      box.setAttribute('data-hero-outcome', key);
+      box.__kpDelta = d; box.__kpBal = bal; box.__kpOutcome = key;
+      return hero;
+    } catch (e) { return null; }
+  }
   function moneyBar(host,id,peer){
     var w=terms(), bal=KP.nyang.bal();
     if(!visit||visit.id!==id||visit.peer!==!!peer){
@@ -70,14 +110,33 @@
       visit={id:id,start:bal,seed:seed,ai:seed,round:1,peer:!!peer};
     }
     var s=visit, bar=KP.h('div',{class:'kp-money'});
-    var labels=[w[0]+' '+KP.nyang.fmt(bal),peer?w[2]+' '+(peer.balance==null?'—':KP.nyang.fmt(peer.balance)):w[1]+' '+KP.nyang.fmt(s.ai),
-      w[3]+' '+signed(bal-s.start),/^(ko|ja|zh)$/.test(KP.lang)?s.round+w[4]:w[4]+' '+s.round];
-    if(!peer)labels.push(w[5]+' '+KP.nyang.fmt(KP.room.minStake(id,KP.cur&&KP.cur.stage||0)));
-    labels.forEach(function(t){bar.appendChild(KP.h('span',{text:t}));});
+    /* 2026-12-30 PR #103AB addendum — 모바일 3열 머니바: 라벨(작게) 위 · 금액(굵게·줄바꿈 없음) 아래 스택.
+       '냥'/'Coins' 같은 통화 단위가 홀로 다음 줄에 떨어지던 문제(390px 실측 5개국) 수정 — 금액이 칸보다 넓으면 기존 자동 축소가 글자 크기를 줄인다. */
+    var isEast=/^(ko|ja|zh)$/.test(KP.lang);
+    var cells=[{k:w[12], v:KP.nyang.fmt(bal)},
+      {k:peer?w[2]:w[1], v:peer?(peer.balance==null?'—':KP.nyang.fmt(peer.balance)):KP.nyang.fmt(s.ai)},
+      {k:w[3], v:signed(bal-s.start)},
+      isEast?{k:'', v:s.round+w[4]}:{k:w[4], v:String(s.round)}];
+    if(!peer){
+      var stNow=KP.room.minStake(id,KP.cur&&KP.cur.stage||0)||1;
+      var winNow=Math.max(1,Math.floor(Math.min(bal,stNow)*9/10));
+      cells.push({k:w[5], v:KP.nyang.fmt(stNow)});
+      cells.push({k:w[11], v:'+'+KP.nyang.fmt(winNow)});
+    }
+    cells.forEach(function(c){
+      var sp=KP.h('span',{class:c.k?'':'kp-money__solo'});
+      if(c.k)sp.appendChild(KP.h('small',{class:'kp-money__k',text:c.k}));
+      sp.appendChild(KP.h('b',{class:'kp-money__v',text:c.v}));
+      bar.appendChild(sp);
+    });
     host.appendChild(bar);
     requestAnimationFrame(function(){if(!bar.isConnected)return;
       Array.prototype.forEach.call(bar.children,function(el){
-        if(el.scrollWidth>el.clientWidth)el.style.fontSize=Math.max(10,Math.floor(parseFloat(getComputedStyle(el).fontSize)*el.clientWidth/el.scrollWidth))+'px';
+        if(el.scrollWidth>el.clientWidth){
+          /* 2026-12-30 PR #103AB addendum: 한 번 비율 계산으로는 2~4px 넘침이 남았다(de·es 390px 실측) → 맞을 때까지 0.5px 씩 줄인다(하한 9.5px) */
+          var fs=parseFloat(getComputedStyle(el).fontSize), guard=0;
+          while(el.scrollWidth>el.clientWidth && fs>9.5 && guard++<14){ fs=Math.max(9.5,fs-0.5); el.style.fontSize=fs+'px'; }
+        }
       });
     });
   }
@@ -103,6 +162,8 @@
       if(bonus>0)line(8,signed(bonus));
       line(9,signed(delta+bonus));
       bill.lastChild.className=delta+bonus>0?'nyang-pos':delta+bonus<0?'nyang-neg':'';
+      /* 2026-12-30 PR #103AB — 참여 보너스가 뒤늦게 더해지면 히어로의 '내 보유금'도 새 잔고로 다시 그린다(손익 칸은 게임 손익 그대로) */
+      if(box.querySelector('.kp-billhero')){ try { buildResultHero(box, box.__kpDelta, box.__kpOutcome || 'win'); } catch (eH9) {} }
     }
     box._kpBill=draw;draw(0);
   }
@@ -537,6 +598,7 @@
       big.rounds++;
       var facts=info&&info.nyang||{},mult=stakeCfg(ctx.id).perPoint && facts.mult>1 && stake%facts.mult===0?facts.mult:1;
       receipt(box,delta,stake,mult,stakeCfg(ctx.id).perPoint?facts.score/mult:0);
+      try { buildResultHero(box, delta, outcome); } catch (eH0) {}
       if(box&&box.querySelector('.ctrls'))box.insertBefore(vipStripEl(),box.querySelector('.ctrls'));
       KP.nyang.refresh();
       /* 잔고 소진(올인)·다음 판 부족: 별도 모달로 바로 튕기지 않고 결과 화면 안에서 패배+올인 연출을 먼저 보여준다 */
@@ -611,6 +673,7 @@
         if (KP.duel && KP.duel.active && KP.duel.active()) { moneyBar(host,gameId,KP.duel.peer());host.appendChild(KP.duel.barEl()); host.hidden = false; return; }
         if (!gameId) { host.hidden = true; return; }
         /* window.KP_NYANG_MODE = 'all' (B안): 일반 게임도 자동으로 실전 배팅(판돈 차감·승리 지급) 적용 */
+        if (big && big.gameId !== gameId) big = null; /* PR#103AB: direct KP.openGame(A)→openGame(B) 전환 시 이전 판 big 상태 잔존 방지 */
         if (nyangMode() === 'all' && !big && !appMode() && KP.games[gameId]) {
           big = { gameId: gameId, rounds: 0, automatic: true };
           var stAll = (KP.cur && KP.cur.id === gameId) ? KP.cur.stage : 0;
@@ -862,6 +925,8 @@
         if (result === 'loss') box.appendChild(KP.h('p', { text: KP.t('duelLoseNoLoss') }));
         box.appendChild(KP.h('p', { class: 'duelresult__daily', text: KP.t('duelDaily', { u: daily.used }) }));
         receipt(box,delta,stake,1);
+        try { buildResultHero(box, delta, result); } catch (eH1) {}
+        try { KP.resultPetBand && KP.resultPetBand(box, result === 'win' ? 'win' : (result === 'loss' ? 'loss' : 'draw'), info); } catch (eH2) {}
         box.appendChild(KP.room.vipStripEl());
         box.appendChild(KP.h('div', { class: 'ctrls' }, [
           KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-again': '1', onclick: function () { var g = gameId; leave(true); start(g); } }, KP.t('duelAgain')),

@@ -1020,15 +1020,21 @@
   /* 결과 화면 DOM 이 아직 안 붙은 순간(대국 중)이면 결과 화면이 나타날 때까지 최대 1.5초 기다렸다 1회 표시
      · 새 게임 결과가 오면 이전 대기 1건은 취소한다(최신 결과 1건만) */
   var deferredGameIv = 0;
+  /* 2026-12-30 PR #103AB — 결과 화면 안 반려친구 밴드(KP.resultPetBand)가 뜬 결과면 일반 게임 토스트는 띄우지 않는다 */
+  function petBandActive() { try { return !!(global.__kpPetBandAt && Date.now() - global.__kpPetBandAt < 4000); } catch (e) { return false; } }
   function sayGameResultDeferred(ev) {
     if (deferredGameIv) { clearInterval(deferredGameIv); deferredGameIv = 0; }
+    if (petBandActive()) { pushLog({ type: 'game_bubble_band', event: ev }); return false; }
     if (say(ev)) return true;
     try {
       if (document.body && document.body.classList.contains('playing') && !hasResultScreen()) {
         var tries = 0;
         deferredGameIv = setInterval(function () {
           tries++;
-          if (hasResultScreen() || !document.body.classList.contains('playing')) {
+          if (petBandActive()) {
+            clearInterval(deferredGameIv); deferredGameIv = 0;
+            pushLog({ type: 'game_bubble_band', event: ev });
+          } else if (hasResultScreen() || !document.body.classList.contains('playing')) {
             clearInterval(deferredGameIv); deferredGameIv = 0;
             if (say(ev)) pushLog({ type: 'game_bubble_deferred', event: ev, tries: tries });
           } else if (tries >= 15) {
