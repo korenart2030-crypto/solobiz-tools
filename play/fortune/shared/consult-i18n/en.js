@@ -188,5 +188,6 @@ window.CONSULT_I18N = {
  "errEmailNoOrder": "No paid consultation was found for this email. Please check it matches the email you paid with.",
  "errOrderRefunded": "This order has been refunded. A new purchase opens right away.",
  "errEmailMismatch": "This email differs from the one you paid with. Please sign in with the payment email.",
- "errLoginRequired": "Your sign-in expired. Please sign in again."
+ "errLoginRequired": "Your sign-in expired. Please sign in again.",
+ "paypalNote": "Pay with PayPal — PayPal account or guest card (no PayPal account needed). Payment is securely processed by PayPal."
 };

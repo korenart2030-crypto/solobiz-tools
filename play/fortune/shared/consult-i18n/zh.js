@@ -188,5 +188,6 @@ window.CONSULT_I18N = {
  "errEmailNoOrder": "這個電子郵件查不到已付款的諮詢。請確認與付款時使用的電子郵件相同。",
  "errOrderRefunded": "這筆訂單已退款。重新付款後即可立即使用。",
  "errEmailMismatch": "登入的電子郵件與付款的電子郵件不同。請用付款時的電子郵件登入。",
- "errLoginRequired": "登入狀態已過期，請重新登入。"
+ "errLoginRequired": "登入狀態已過期，請重新登入。",
+ "paypalNote": "使用 PayPal 付款 — PayPal 帳戶或訪客信用卡（免註冊）。付款由 PayPal 安全處理。"
 };

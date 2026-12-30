@@ -32,8 +32,20 @@
 
   K_SESSION += '_' + LANG;
   /* 2026-12-29 PR #103AA (F-04) — 한국(ko)은 결제 URL(CFG.checkout.ko)이 비어 있으면, 해외 6개국은 Pocketsflow 킬 스위치 상태면
-     누르기 전에 상태를 정직하게 알린다. 2026-12-30 7개국 사전고지 확장 — PR #103AA 의 ko 전용 판정을 해외 6개국에도 그대로 적용. */
-  function koPgSoon() { return LANG === 'ko' ? !(CFG.checkout && CFG.checkout.ko) : (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1); }
+     누르기 전에 상태를 정직하게 알린다. 2026-12-30 7개국 사전고지 확장 — PR #103AA 의 ko 전용 판정을 해외 6개국에도 그대로 적용.
+     2026-12-30 — 해외 6개국 AI 상담 전용 PayPal Checkout(분리 결제): CFG.paypal.enabled===true && clientId 일 때만 켜진다(기본 OFF).
+     OFF 면 이 함수의 결과가 이전과 100% 같아 기존 '심사 준비 중' 문구·비활성 CTA 가 그대로 유지된다. */
+  var PAYPAL_AI_CURRENCIES = { en: 'USD', ja: 'JPY', zh: 'TWD', de: 'EUR', fr: 'EUR', es: 'EUR' };
+  function paypalReady() {
+    var p = CFG.paypal;
+    return LANG !== 'ko' && !!p && p.enabled === true && typeof p.clientId === 'string' && p.clientId.length > 0 &&
+      Object.prototype.hasOwnProperty.call(PAYPAL_AI_CURRENCIES, LANG);
+  }
+  function koPgSoon() {
+    if (LANG === 'ko') return !(CFG.checkout && CFG.checkout.ko);
+    if (paypalReady()) return false;
+    return (!Array.isArray(CFG.pocketsflow) || CFG.pocketsflow.indexOf(LANG) === -1);
+  }
   function pgSoonLabel() { return D.goPayPending || '결제창(PG) 심사 준비 중'; }
   function pgSoonNote() { return D.pgPendingNote || '한국 결제창(PG) 심사를 준비 중입니다. 문의: help@korenart.kr'; }
   // Recover only an explicitly matching legacy session. Do not revive it after logout.
@@ -226,6 +238,12 @@
       '<p class="c-modal__or">' + esc(D.payOr) + '</p>' +
       '<button type="button" class="c-cta c-cta--block" id="cGoPay">' + esc(D.goPay) + '</button>' +
       '<p class="c-pending" id="cPayPending" role="alert" hidden></p>' +
+      /* 2026-12-30 — PayPal Checkout 컨테이너(기본 hidden · CFG.paypal.enabled=true 일 때만 JS 가 채운다) */
+      '<div class="c-paypal" id="cPaypalBox" data-paypal-box="1" hidden>' +
+      '<div id="cPaypalButtons"></div>' +
+      '<p class="c-paypal__note" id="cPaypalNote"></p>' +
+      '<p class="c-pending" id="cPaypalErr" role="alert" hidden></p>' +
+      '</div>' +
       '<hr class="c-modal__hr">' +
       /* 비회원(접이식 보조) — 비회원으로 결제하신 경우에만 주문 번호 입력 */
       '<details class="c-guest" id="cGuestDetails" data-w156="guest-order">' +
@@ -263,6 +281,8 @@
         if (pp0) { pp0.textContent = pgSoonNote(); pp0.hidden = false; }
       } catch (ePg0) {}
     }
+    /* 2026-12-30 — PayPal Checkout (기본 OFF · CFG.paypal.enabled===true 일 때만 SDK 로드·버튼 렌더) */
+    if (paypalReady()) { try { mountPaypal(); } catch (ePp0) {} }
     $('#cOrderBtn').addEventListener('click', onOrderSubmit);
     $('#cOrderId').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); onOrderSubmit(); } });
     $('#cSend').addEventListener('click', onSendClick);
@@ -420,6 +440,7 @@
     restoreSession();
   });
   function onGoPay() {
+    if (paypalReady()) return; /* 2026-12-30 — PayPal 활성 시 CTA 는 PayPal 버튼이 담당(#cGoPay 숨김) */
     var btn = $('#cGoPay'), err = $('#cPayPending');
     if (!btn || btn.disabled || payment) return;
     stopConsultAudio();
@@ -476,6 +497,85 @@
       stopPayment();
       failed();
     });
+  }
+  /* ── 2026-12-30 PayPal Checkout (해외 6개국 AI 상담 전용 · 기본 OFF) ─────────
+     · CFG.paypal.enabled === true && clientId 가 있을 때만 동작. OFF면 기존 화면 100% 그대로.
+     · 결제수단: PayPal 지갑만 (fundingSource PAYPAL · enable-funding 없음). APM(GrabPay 등)은 쓰지 않는다.
+     · 게스트 카드는 PayPal 결제 페이지의 '비회원/회원 옵션=사용' 계정 설정으로만 노출(SDK funding(card) 미사용).
+     · 성공 순서: create-order(서버) → PayPal 승인 → capture-order(서버) → /api/consult/session 주문 redeem. */
+  var paypalSdkLoading = false;
+  function showPaypalErr(msg) {
+    var e = $('#cPaypalErr');
+    if (!e) return;
+    e.hidden = !msg;
+    e.textContent = msg || '';
+    if (msg) e.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+  function mountPaypal() {
+    var box = $('#cPaypalBox'), go = $('#cGoPay');
+    if (!box) return;
+    box.hidden = false;
+    if (go) go.hidden = true;
+    var note = $('#cPaypalNote');
+    if (note) note.textContent = D.paypalNote || D.checkoutPriceLine || '';
+    if (g.paypal && g.paypal.Buttons) { renderPaypalButtons(); return; }
+    if (paypalSdkLoading) return;
+    paypalSdkLoading = true;
+    var s = doc.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(CFG.paypal.clientId) +
+      '&currency=' + encodeURIComponent(PAYPAL_AI_CURRENCIES[LANG]) +
+      '&intent=capture&components=buttons' +
+      '&disable-funding=paylater,venmo,credit,card,bancontact,blik,eps,giropay,ideal,mercadopago,mybank,p24,sepa,sofort';
+    s.async = true;
+    s.onload = function () { paypalSdkLoading = false; renderPaypalButtons(); };
+    s.onerror = function () { paypalSdkLoading = false; showPaypalErr(D.checkoutFailed || D.errGeneric); };
+    doc.head.appendChild(s);
+  }
+  function renderPaypalButtons() {
+    var host = $('#cPaypalButtons');
+    if (!host || !g.paypal || !g.paypal.Buttons) return;
+    host.innerHTML = '';
+    try {
+      var btn = g.paypal.Buttons({
+        style: { layout: 'vertical', shape: 'rect', color: 'gold', label: 'paypal', height: 48 },
+        fundingSource: g.paypal.FUNDING && g.paypal.FUNDING.PAYPAL,
+        createOrder: function () {
+          showPaypalErr('');
+          return fetch(API + '/api/paypal/create-order', {
+            method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lang: LANG, topic: state.topic })
+          }).then(function (r) {
+            return r.json().then(function (j) { if (!r.ok || !j || j.ok !== true || !j.id) throw new Error('create'); return j.id; });
+          });
+        },
+        onApprove: function (data) {
+          var oid = data && data.orderID;
+          if (!oid) { showPaypalErr(D.checkoutFailed || D.errGeneric); return; }
+          return fetch(API + '/api/paypal/capture-order', {
+            method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderID: oid, lang: LANG })
+          }).then(function (r) {
+            return r.json().then(function (j) { if (!r.ok || !j || j.ok !== true || !j.order_id) throw new Error('capture'); return j; });
+          }).then(function (j) {
+            return apiPost('/api/consult/session', { lang: LANG, topic: state.topic, order_id: j.order_id });
+          }).then(function (res) {
+            if (res.status === 200 && res.j && res.j.ok && res.j.session_id && res.j.access_token) {
+              saveSession(res.j);
+              closeModal();
+              enterChat(res.j, []);
+            } else {
+              showPaypalErr(errMsgFrom(res));
+            }
+          }).catch(function () { showPaypalErr(D.checkoutFailed || D.errGeneric); });
+        },
+        onCancel: function () {},
+        onError: function () { showPaypalErr(D.checkoutFailed || D.errGeneric); }
+      });
+      if (btn.isEligible && btn.isEligible() === false) { showPaypalErr(D.checkoutFailed || D.errGeneric); return; }
+      Promise.resolve(btn.render(host)).catch(function () { showPaypalErr(D.checkoutFailed || D.errGeneric); });
+    } catch (e) { showPaypalErr(D.checkoutFailed || D.errGeneric); }
   }
   var payment = null;
   function stopPayment() {

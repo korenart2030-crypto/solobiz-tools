@@ -94,3 +94,8 @@
 /play/mahjong/ /play/ko/ 301
 /play/chess /play/ko/ 301
 /play/chess/ /play/ko/ 301
+
+# ── store/free ko 정규 경로 별칭 (PR #103AH) ──
+/store/ko/free            /store/free/ 301
+/store/ko/free/           /store/free/ 301
+/store/ko/free/index.html /store/free/ 301
