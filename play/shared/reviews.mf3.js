@@ -233,7 +233,7 @@
       var gdr = document.getElementById('gd-reviews');
       /* ① 게임뷰가 열려 있는데 gv-reviews 가 display:none 이면(슬림 1화면 규칙) → 게임뷰를 닫고 상세 화면으로 */
       if (gv && !gv.hidden && !elShown(gvr)) {
-        if (typeof KP.exitGame === 'function') { try { KP.exitGame(); } catch (eEX) {} }
+        if (typeof KP.exitGame === 'function') { try { KP.exitGame(true); } catch (eEX) {} }
         else {
           try { gv.hidden = true; } catch (eH) {}
           var de = document.getElementById('gamedetail'); if (de) de.hidden = false;

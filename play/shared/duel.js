@@ -364,7 +364,7 @@
       else KP.openGame(gameId);
       KP.toast(KP.t('bigTitle'));
     }
-    function exitBig() { big = null; KP.exitGame(); }
+    function exitBig() { big = null; KP.exitGame(true); }
     function clearBig() { visit = null; big = null; }
     /* PR#103E · #100318 — 모든 유료 난이도 판돈이 부족할 때의 '다른 게임 하기' (7개국 단일 언어) */
     var KP_OTHER_GAME = { ko: '🎮 다른 게임 하기', en: '🎮 Play another game', ja: '🎮 別のゲームをする', zh: '🎮 玩其他遊戲', de: '🎮 Anderes Spiel spielen', fr: '🎮 Jouer à un autre jeu', es: '🎮 Jugar a otro juego' };
@@ -444,7 +444,7 @@
           try { KP.track && KP.track('short_stake_play_lower', { game_id: gameId || '', stage: __affA2.stage, g: __affA2.g }); } catch (eS0) {}
           closeAllIn(); KP.openGame(gameId, __affA2.stage);
         } }, KP.t('shortStakePlayLower', { label: __affA2.label, stake: KP.nyang.fmt(__affA2.stake) + (__affA2.perPoint ? ' · ' + KP.t('shortStakePerPoint', { p: KP.nyang.fmt(__affA2.perPointUnit) }) : '') })));
-        else row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeAllIn(); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(); } catch (eOG0) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
+        else row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeAllIn(); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(true); } catch (eOG0) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
       }
       /* 4순위 — 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
       var goBooks = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book'), type: 'button', 'data-allin-books': '1', onclick: function () {
@@ -547,10 +547,10 @@
           btns.appendChild(lowBtn);
         } else {
           /* PR#103E · #100318 — 모든 난이도 판돈이 부족하면 다른 게임 하기로 안내 */
-          btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(); } catch (eOG) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
+          btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(true); } catch (eOG) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
         }
       } else {
-        btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(); } catch (eOG2) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
+        btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(true); } catch (eOG2) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
       }
       /* 4순위 — 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
       var bBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book') + ' allinbox__btn', type: 'button', 'data-allin-books': '1' }, KP.t('allInBooks'));
@@ -619,13 +619,13 @@
       if (!leaveAfter || !ctx) return;
       if (big && big.gameId === ctx.id) {
         KP.toast(KP.t('duelLeftAfter'));
-        setTimeout(function () { if (leaveAfter) { big = null; leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(); } }, 1700);
+        setTimeout(function () { if (leaveAfter) { big = null; leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(true); } }, 1700);
       } else if (KP.duel && KP.duel.waitingNow && KP.duel.waitingNow() && KP.duel.waitingGame() === ctx.id) {
-        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.exitGame(); } }, 1500);
+        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.duel.leave(); KP.exitGame(true); } }, 1500);
       } else {
 
         KP.toast(KP.t('duelLeftAfter'));
-        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(); } }, 1800);
+        setTimeout(function () { if (leaveAfter) { leaveAfter = false; setLs(K_LEAVE, '0'); KP.exitGame(true); } }, 1800);
       }
     }
     function vipStripEl() {
@@ -890,7 +890,7 @@
         KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
         KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }) }),
         KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort')),
-        KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(); } }, KP.t('duelHome'))
+        KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(true); } }, KP.t('duelHome'))
       ]);
       return cb;
     }
@@ -930,7 +930,7 @@
         box.appendChild(KP.room.vipStripEl());
         box.appendChild(KP.h('div', { class: 'ctrls' }, [
           KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-again': '1', onclick: function () { var g = gameId; leave(true); start(g); } }, KP.t('duelAgain')),
-          KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-duel-home': '1', onclick: function () { leave(); KP.exitGame(); } }, KP.t('duelHome'))
+          KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-duel-home': '1', onclick: function () { leave(); KP.exitGame(true); } }, KP.t('duelHome'))
         ]));
         if (KP.cur && KP.cur.def) {
           var holder = document.getElementById('gv-body');

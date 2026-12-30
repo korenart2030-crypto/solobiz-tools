@@ -4760,3 +4760,24 @@ html body #gameview#gameview #gv-roombar:has(.kp-money) > .roombar__note{display
     padding:8px 8px 8px 13px; font-size:14.5px; line-height:1.32;
   }
 }
+
+/* ============================================================================
+   2026-12-30 P0-FIX (#112004 · 송중화 님 "나 몇 점 AI 몇 점 … AI 쪽에 크게, 내 쪽에 크게")
+   — 고스톱 먹은 패 구역 머리(🤖 AI 먹은 패 / 🙋 내 먹은 패 딱지 + 큼직한 점수 배지 AI M점 · 나 N점) 한 줄 통합
+   · 모바일 390px · PC 1440px 모두 표시 · 한 줄 유지 · 넘침 0
+   ============================================================================ */
+#gameview .mtg__got > .mtg__ownerhead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;width:100%;margin:0 0 2px}
+#gameview .mtg__ownerhead .mtg__owner{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:22px;padding:0 8px;border-radius:8px;
+  font-size:12.5px;font-weight:900;letter-spacing:-.01em;line-height:1;color:#fff;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.22);margin:0}
+#gameview .mtg__ownerhead .mtg__owner--ai{background:linear-gradient(180deg,#B4362A,#8C2018)}
+#gameview .mtg__ownerhead .mtg__owner--me{background:linear-gradient(180deg,#1D6E56,#12483A)}
+#gameview .mtg__ownerhead .mtg__bigscore{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:26px;padding:1px 12px;border-radius:10px;
+  font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 6px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.78);text-shadow:0 1px 1px rgba(0,0,0,.35)}
+#gameview .mtg__ownerhead .mtg__bigscore--ai{background:linear-gradient(180deg,#C8382A,#7A1610)}
+#gameview .mtg__ownerhead .mtg__bigscore--me{background:linear-gradient(180deg,#0F7A60,#0A4638)}
+@media (min-width:1024px){
+  #gameview#gameview .mtg__got > .mtg__ownerhead{gap:8px;margin-bottom:2px}
+  #gameview#gameview .mtg__ownerhead .mtg__owner{flex:1 1 auto;height:28px;margin-bottom:0;font-size:15px}
+  #gameview#gameview .mtg__ownerhead .mtg__bigscore{min-height:28px;padding:1px 14px;font-size:24px}
+}

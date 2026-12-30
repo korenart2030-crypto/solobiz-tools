@@ -470,13 +470,27 @@
       function gotZonesHtml(host, s, who) {
         KP.clear(host);
         /* 2026-12-30 PR #103AE (#108898) — 좌(AI)·우(내) 먹은 패 구역 주인 딱지. 고스톱은 한국어 전용 게임 → 한국어 유지 */
+        /* 2026-12-30 P0-FIX (#112004 · "나 몇 점 AI 몇 점 … AI 쪽에 크게, 내 쪽에 크게") —
+           🤖 AI 먹은 패 / 🙋 내 먹은 패 딱지와 한 줄(ownerhead)에 큼직한 점수 배지(AI M점 · 나 N점)를 통합한다.
+           모바일 390px · PC 1440px 모두 표시·한 줄 유지(넘침 0) — play.css `.mtg__ownerhead` 참고. */
         try {
-          host.appendChild(KP.h('div', {
-            class: 'mtg__owner mtg__owner--' + (who === 'a' ? 'ai' : 'me'),
-            'data-mtg-owner': who === 'a' ? 'ai' : 'me',
+          var ownIsAi = who === 'a';
+          var head = KP.h('div', { class: 'mtg__ownerhead mtg__ownerhead--' + (ownIsAi ? 'ai' : 'me'),
+            'data-mtg-ownerhead': ownIsAi ? 'ai' : 'me' });
+          head.appendChild(KP.h('span', {
+            class: 'mtg__owner mtg__owner--' + (ownIsAi ? 'ai' : 'me'),
+            'data-mtg-owner': ownIsAi ? 'ai' : 'me',
             'aria-hidden': 'true',
-            text: who === 'a' ? '🤖 AI 먹은 패' : '🙋 내 먹은 패'
+            text: ownIsAi ? '🤖 AI 먹은 패' : '🙋 내 먹은 패'
           }));
+          head.appendChild(KP.h('b', {
+            class: 'mtg__bigscore mtg__bigscore--' + (ownIsAi ? 'ai' : 'me'),
+            'data-mtg-bigscore': ownIsAi ? 'ai' : 'me',
+            'data-mtg-bigscore-val': String(s.total),
+            'aria-label': (ownIsAi ? 'AI ' : '나 ') + s.total + '점',
+            text: (ownIsAi ? 'AI ' : '나 ') + s.total + '점'
+          }));
+          host.appendChild(head);
         } catch (eOwn) {}
         var zones = [['gwang', L('gwangLabel') || '광', s.groups.gwang], ['yeol', L('yeolLabel') || '열끗', s.groups.yeol],
           ['ttang', L('ttangLabel') || '띠', s.groups.ttang], ['pi', L('piLabel') || '피', s.groups.pi]];
@@ -1188,12 +1202,43 @@
       }
 
       /* ---------- 차례 진행 (사람 눈에 보이는 단계별 연출) ---------- */
-      function humanPlay(idx) {
+      function humanPlay(idx, skipShake) {
         if (!alive || st.over || phase !== 'p_turn') return;
         /* 2026-12-24 P0 (#72141 · #72159) — 빈 손패로 내 차례가 오면(15초 만료 클릭 포함) 즉시 턴을 넘긴다 */
         if (!st.pHand.length) { stockOnly('p'); return; }
         if (idx < 0 || idx >= st.pHand.length) return;
         var card = st.pHand[idx];
+        /* 2026-12-30 P0-FIX (#112018 · 송중화 님 "같은 패 3개를 갖고 있을 때 … 흔들기도 할 수 있고 그냥 한 장을 낼 수도 있고") —
+           같은 달 3장 보유 · 바닥에 같은 달 없음(폭탄 아님) · 흔들 선언 전이면, 그 카드를 누른 이 순간
+           [흔들기 (이기면 ×2)] / [그냥 1장 내기] 선택을 띄운다. '그냥'을 고르면 평소처럼 1장만 낸다. */
+        var sameMonthCnt = 0;
+        st.pHand.forEach(function (c) { if (c.m === card.m) sameMonthCnt++; });
+        var declAlready = !!(st.decl && st.decl.p && st.decl.p.indexOf(card.m) >= 0);
+        if (!skipShake && sameMonthCnt === 3 && !declAlready && !st.field.some(function (c) { return c.m === card.m; })) {
+          phase = 'shake';
+          paint();
+          var pickShake = function (yes) {
+            if (!alive || st.over || phase !== 'shake') return;
+            KP.clear(modalHost);
+            if (yes) {
+              st.decl.p.push(card.m);
+              fxShow('나 흔들! ' + card.m + '월', 'is-go');
+              actShow('🫨', '흔들!', 'gogo');
+            }
+            phase = 'p_turn';
+            paint();
+            humanPlay(idx, true);
+          };
+          var hdlg = KP.h('div', { class: 'mtgmodal kp-shake', role: 'dialog', 'aria-label': '흔들기 선택' }, [
+            KP.h('b', { text: card.m + '월 패 3장 · 흔들까요?' }),
+            KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-mtg-shake-yes': '1', onclick: function () { pickShake(true); } }, '🫨 흔들기 (이기면 ×2)'),
+            KP.h('button', { class: 'btn', type: 'button', 'data-mtg-shake-no': '1', onclick: function () { pickShake(false); } }, '그냥 1장 내기')
+          ]);
+          hdlg.onkeydown = function (e) { if (e.key === 'Escape') { e.stopPropagation(); pickShake(false); } };
+          modalHost.appendChild(hdlg);
+          try { hdlg.lastChild.focus({ preventScroll: true }); } catch (eHF) {}
+          return;
+        }
         var matches = findMatches(st, card.m);
         st.log.push('내 패 · ' + cardLabel(card));
         if (matches.length === 2) {
@@ -1603,16 +1648,8 @@
           }
           phase='shake';
           if(nxt==='a')return choose(true);
-          paint();
-          var dlg=KP.h('div',{class:'mtgmodal kp-shake',role:'dialog','aria-label':'흔들기 선택'},[
-            KP.h('b',{text:month+'월 패 3장 · 흔들까요?'}),
-            KP.h('button',{class:'btn btn--primary',type:'button',onclick:function(){choose(true);}},'흔들기 (이기면 ×2)'),
-            KP.h('button',{class:'btn',type:'button',onclick:function(){choose(false);}},'그냥 치기')
-          ]);
-          dlg.onkeydown=function(e){if(e.key==='Escape'){e.stopPropagation();choose(false);}};
-          modalHost.appendChild(dlg);
-          dlg.lastChild.focus({preventScroll:true});
-          return;
+          /* 2026-12-30 P0-FIX (#112018) — 사람은 턴 시작 자동 팝업 대신, 같은 달 3장 손패를 '누를 때' 선택창을 띄운다(humanPlay 참고) */
+          phase='p_turn'; paint(); return;
         }
         if (nxt === 'a') {
           phase = 'a_turn';
