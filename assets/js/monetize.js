@@ -1530,7 +1530,10 @@
   }
   function pickleBoxFor(lang) {
     var cfg = offerCfg(lang);
-    if(!cfg || (cfg.pickle && location.pathname.startsWith('/read/')))return null;
+    /* 2026-12-31 P1-2 — /read/ 상단 배너에서도 ko·en·ja(피클)는 미완료(todo)일 때 AI 미션 카드를 먼저 보여 준다.
+       완료(pickleClaimed)면 fillPickleSlot 이 친구 초대 박스로 전환한다. zh·de·fr·es 는 cfg.pickle=false 라 종전과 같이
+       현지 제휴 카드(todo) → 친구 초대(done) 이며 피클 문구는 0건 그대로다. */
+    if(!cfg)return null;
     var box = text("div", "mz-pickle");
     box.setAttribute("data-mz-pickle", "1");
     if (!cfg.pickle) {
@@ -3013,7 +3016,8 @@
         '.mz-gate-inline .mz-gate-inline__credit:hover{filter:brightness(1.05)}' +
         '.mz-gate-inline .mz-gate-inline__credit[hidden]{display:none!important}' +
         '@media (max-width:400px){.mz-gate-inline .mz-gate-inline__credit{font-size:14.6px;padding:13px 12px}}';
-      stIC.textContent+='#kp-gate-zero .kp-zero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#kp-gate-zero .kp-zero__card{display:flex;flex-direction:column;gap:8px;padding:12px;background:#fff;color:#14305a;min-height:44px;border:1px solid #b6c9e2;border-radius:14px;cursor:pointer;font:inherit;font-size:14px;overflow-wrap:anywhere}#kp-gate-zero em{margin-top:auto;align-self:stretch;background:#123788;color:white;padding:10px;border-radius:10px;font-style:normal}#kp-gate-zero .kp-zero__t{font-size:18px}.kmf__btn[data-kmf-go]{min-height:44px;margin:4px}@media(max-width:600px){#kp-gate-zero .kp-zero__cards{grid-template-columns:1fr}}';
+      stIC.textContent+='#kp-gate-zero .kp-zero__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#kp-gate-zero .kp-zero__card{display:flex;flex-direction:column;gap:8px;padding:12px;background:#fff;color:#14305a;min-height:44px;border:1px solid #b6c9e2;border-radius:14px;cursor:pointer;font:inherit;font-size:14px;overflow-wrap:anywhere}#kp-gate-zero em{margin-top:auto;align-self:stretch;background:#123788;color:white;padding:10px;border-radius:10px;font-style:normal}#kp-gate-zero .kp-zero__t{font-size:18px}.kmf__btn[data-kmf-go]{min-height:44px;margin:4px}@media(max-width:600px){#kp-gate-zero .kp-zero__cards{grid-template-columns:1fr}}'+
+        '#kp-gate-zero.kp-zero--two .kp-zero__cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){#kp-gate-zero.kp-zero--two .kp-zero__cards{grid-template-columns:1fr}}';
       (document.head || document.documentElement).appendChild(stIC);
     }
   } catch (eC) {}
@@ -3101,19 +3105,22 @@
   var led0 = (window.KPTicketLedger && KPTicketLedger.total) ? KPTicketLedger.total() : 0;
   if (led0 < 1 && !isAdFreeOrTrial() && !GATE.unlocked) {
     var z = KP_GATE_ZERO_HEADER[lang] || KP_GATE_ZERO_HEADER.ko;
+    /* 2026-12-31 P0-2 — 서버 D1 pickle_bonus.granted 가 true 인 계정(7개국 공통: ko·en·ja 피클 + zh·de·fr·es 현지 제휴)에는
+       '① 무료 AI 가입 · 미션 시작하고 5장 받기' 카드(c1)를 아예 만들지 않는다. 남는 카드는 번호를 떼어 2장으로 다시 그린다. */
+    var zDone = pickleClaimed();
     var box0 = document.createElement('section');
-    box0.id = 'kp-gate-zero'; box0.className = 'mz-gate__block kp-zero'; box0.setAttribute('data-kp-gate-zero', '1');
+    box0.id = 'kp-gate-zero'; box0.className = 'mz-gate__block kp-zero' + (zDone ? ' kp-zero--two' : ''); box0.setAttribute('data-kp-gate-zero', '1');
     box0.innerHTML = '<h3 class="kp-zero__t"></h3><p class="kp-zero__s"></p>' +
       '<div class="kp-zero__cards">' +
-      '<button type="button" class="kp-zero__card is-free" data-kp-zero="c1"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
+      (zDone ? '' : '<button type="button" class="kp-zero__card is-free" data-kp-zero="c1"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>') +
       '<button type="button" class="kp-zero__card is-invite" data-kp-zero="c2"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
       '<button type="button" class="kp-zero__card is-paid" data-kp-zero="c3"><b class="kp-zero__ct"></b><span class="kp-zero__cd"></span><em class="kp-zero__cb"></em></button>' +
       '</div>';
     box0.querySelector('.kp-zero__t').textContent = z.title;
     box0.querySelector('.kp-zero__s').textContent = z.sub;
-    ['c1', 'c2', 'c3'].forEach(function (k) {
+    (zDone ? ['c2', 'c3'] : ['c1', 'c2', 'c3']).forEach(function (k) {
       var c = box0.querySelector('[data-kp-zero="' + k + '"]');
-      c.querySelector('.kp-zero__ct').textContent = z[k].t;
+      c.querySelector('.kp-zero__ct').textContent = zDone ? String(z[k].t).replace(/^[①②③]\s*/, '') : z[k].t;
       c.querySelector('.kp-zero__cd').textContent = z[k].d;
       c.querySelector('.kp-zero__cb').textContent = z[k].b;
     });
@@ -3706,7 +3713,8 @@
 
 
 
-    if (!isAdFreeOrTrial() && offerCfg(ilang)) {
+    /* 2026-12-31 P0-2/P1-2 — AI 미션을 이미 받은 계정(7개국 공통)에는 인라인 잠금 안내에도 미션 박스를 다시 붙이지 않는다. */
+    if (!isAdFreeOrTrial() && offerCfg(ilang) && !pickleClaimed()) {
       var ipb = pickleBoxFor(ilang);
       var aihost = box.querySelector('.mz-gate-inline__ai');
       if (ipb && aihost) { ipb.className += " mz-pickle--inline"; aihost.appendChild(ipb); }
