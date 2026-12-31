@@ -1536,13 +1536,13 @@
   var adTurn=0;
   function rText(){
     return ({
-      ko:'자주 찾는 게임|광고|AI 정밀 인생 상담|반려친구 간식팩|멈춤|나가기|지금 바로|잔고에 맞는 방|방으로 이동|판돈이 부족해요',
+      ko:'자주 찾는 게임|광고|AI 정밀 인생 리포트|반려친구 간식팩|멈춤|나가기|지금 바로|잔고에 맞는 방|방으로 이동|판돈이 부족해요',
       en:'Recent & popular|Ad|AI life guidance|Pet treats|Pause|Exit|Play now|Within your balance|Join table|Insufficient balance',
-      ja:'よく遊ぶゲーム|広告|AI人生相談|ペットのおやつ|停止|退出|今すぐ|残高で遊べる部屋|部屋へ移動|残高が足りません',
-      zh:'常玩與熱門遊戲|廣告|AI 深度人生諮詢|寵物點心包|暫停|離開|立即開始|餘額可玩的房間|進入房間|餘額不足',
-      de:'Zuletzt gespielt & beliebt|Anzeige|KI-Lebensberatung|Tierleckerlis|Pause|Verlassen|Jetzt spielen|Verfügbarer Einsatz|Zum Tisch|Guthaben zu gering',
-      fr:'Jeux récents et populaires|Publicité|Conseil de vie par IA|Friandises pour animaux|Pause|Quitter|Jouer|Mise accessible|Changer de table|Solde insuffisant',
-      es:'Recientes y populares|Anuncio|Orientación con IA|Premios para mascotas|Pausa|Salir|Jugar ya|Apuesta disponible|Ir a la mesa|Saldo insuficiente'
+      ja:'よく遊ぶゲーム|広告|AI 自己分析レポート|ペットのおやつ|停止|退出|今すぐ|残高で遊べる部屋|部屋へ移動|残高が足りません',
+      zh:'常玩與熱門遊戲|廣告|AI 深度自我探索報告|寵物點心包|暫停|離開|立即開始|餘額可玩的房間|進入房間|餘額不足',
+      de:'Zuletzt gespielt & beliebt|Anzeige|KI-Reflexionsbericht|Tierleckerlis|Pause|Verlassen|Jetzt spielen|Verfügbarer Einsatz|Zum Tisch|Guthaben zu gering',
+      fr:'Jeux récents et populaires|Publicité|Rapport IA de réflexion|Friandises pour animaux|Pause|Quitter|Jouer|Mise accessible|Changer de table|Solde insuffisant',
+      es:'Recientes y populares|Anuncio|Informe de reflexión con IA|Premios para mascotas|Pausa|Salir|Jugar ya|Apuesta disponible|Ir a la mesa|Saldo insuficiente'
     }[KP.lang]).split('|');
   }
   // Rotating house links are inserted after the game opens. Keep

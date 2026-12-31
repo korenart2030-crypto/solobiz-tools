@@ -32,7 +32,7 @@
   }
 
   /* Wave 15.4 (#74622 · #75161) — 슬림 배너 모바일 짧은 CTA 라벨 (한 줄 유지) */
-  var CTA_SHORT = {"ko": "상담 받으러 가기 →", "en": "Start a reading →", "ja": "相談へ進む →", "zh": "前往諮詢 →", "de": "Zur Beratung →", "fr": "Voir la consultation →", "es": "Ir a la consulta →"};
+  var CTA_SHORT = {"ko": "리포트 보기 →", "en": "Start a reading →", "ja": "レポートを見る →", "zh": "前往報告 →", "de": "Zum Bericht →", "fr": "Voir le rapport →", "es": "Ir al informe →"};
 
   function isVip() {
     try { if (g.KTlLoop && typeof g.KTlLoop.isVip === 'function' && g.KTlLoop.isVip()) return true; } catch (e0) { }

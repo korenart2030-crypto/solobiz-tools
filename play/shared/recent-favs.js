@@ -114,7 +114,7 @@
   var FT = {
     summary: { ico: '📄', u: 'fortune', t: { ko: '요약 보기', en: 'Summary', ja: '要約を見る', zh: '查看摘要', de: 'Zusammenfassung', fr: 'Résumé', es: 'Resumen' } },
     detail: { ico: '🔍', u: 'fortune', t: { ko: '정밀 분석 보기', en: 'Detailed reading', ja: '詳細鑑定を見る', zh: '查看詳細解讀', de: 'Ausführliche Deutung', fr: 'Lecture détaillée', es: 'Lectura detallada' } },
-    consult: { ico: '🤖', u: 'consult', t: { ko: 'AI 정밀 인생 상담', en: 'AI Life Guide', ja: 'AI 精密 人生相談', zh: 'AI 精密人生諮詢', de: 'KI-Lebensberatung', fr: 'Conseil IA Vie', es: 'Guía IA de Vida' } },
+    consult: { ico: '🤖', u: 'consult', t: { ko: 'AI 정밀 인생 리포트', en: 'AI Life Guide', ja: 'AI 精密 自己分析レポート', zh: 'AI 精密自我探索報告', de: 'KI-Reflexionsbericht', fr: 'Rapport IA de Réflexion', es: 'Guía IA de Vida' } },
     today: { ico: '🌞', u: 'today', t: { ko: '오늘의 운세', en: "Today's Fortune", ja: '今日の運勢', zh: '今日運勢', de: 'Tageshoroskop', fr: 'Horoscope du jour', es: 'Horóscopo de hoy' } },
     tarot: { ico: '🃏', u: 'tarot', t: { ko: '타로', en: 'Tarot', ja: 'タロット', zh: '塔羅', de: 'Tarot', fr: 'Tarot', es: 'Tarot' } },
     compat: { ico: '💞', u: 'partner', t: { ko: '궁합', en: 'Compatibility', ja: '相性', zh: '合盤', de: 'Kompatibilität', fr: 'Compatibilité', es: 'Compatibilidad' } },
