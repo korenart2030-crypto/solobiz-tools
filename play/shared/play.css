@@ -1447,6 +1447,11 @@ body.playing .kn-top{display:none!important}
 .mtgcard--hand:not(:disabled):hover,.hncard--hand:not(:disabled):hover{transform:translateY(-4px)}
 .mtgcard--hand:not(:disabled):active,.hncard--hand:not(:disabled):active{transform:scale(.94)}
 .mtgcard--hand:disabled,.hncard--hand:disabled{opacity:.72;cursor:default}
+/* v103 P0-1 폭탄패 2장: 손패 끝의 뒷면 전용 카드 */
+.mtgcard--bomb{background:linear-gradient(135deg,#B3201B,#7A100D);border:2px solid #4A0B08;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(40,10,5,.45)}
+.mtgcard--bomb svg{display:block;width:100%;height:100%;border-radius:4px}
+.mtgcard--bomb .mtg-bomblabel{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:rgba(60,8,5,.85);color:#FFE27A;font:900 10px/1.2 system-ui,sans-serif;padding:1px 5px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.mtgback--bomb{background:linear-gradient(135deg,#B3201B,#7A100D);outline:1px solid #FFD45C;outline-offset:1px}
 .mtgcard.is-locked{opacity:.62}
 .mtgcard.is-locked::after{content:"뻑";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(120,20,14,.85);color:#FFF3C4;font-size:12px;font-weight:900;padding:1px 5px;border-radius:6px}
 .mtg__status,.hnd__status{text-align:center;font-size:14.5px;font-weight:800;color:var(--ink);min-height:20px;line-height:1.3;padding:1px 4px}

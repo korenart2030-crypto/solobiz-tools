@@ -51,7 +51,7 @@
   }
   w.KPSnackCard=function(locale,options){
     const o=options||{},lang=String(locale||'').toLowerCase().split('-')[0],t=copy[lang]||copy.en;
-    const expiryNote=({"ko":"유효기간: 구매일로부터 90일 (미사용분 자동 소멸 · 만료 7일/1일 전 안내 · 환불/연장 불가)","en":"Valid for 90 days from purchase (unused treats expire automatically · reminder 7 days and 1 day before expiry · no refund or extension)","ja":"有効期限：購入日から90日（未使用分は自動失効・期限7日前と1日前にお知らせ・返金・延長不可）","zh":"有效期限：自購買日起 90 天（未使用點心自動失效 · 到期前 7 天／1 天提醒 · 不可退款或延期）","de":"Gültig 90 Tage ab Kaufdatum (ungenutzte Leckerlis verfallen automatisch · Hinweis 7 Tage und 1 Tag vor Ablauf · keine Erstattung oder Verlängerung)","fr":"Valable 90 jours à compter de l’achat (friandises non utilisées expirées automatiquement · rappel 7 jours et 1 jour avant l’expiration · ni remboursement ni prolongation)","es":"Válido 90 días desde la compra (premios no usados caducan automáticamente · aviso 7 días y 1 día antes del vencimiento · sin reembolso ni prórroga)"})[lang]||'';
+    const expiryNote=({"ko":"유효기간: 구매일로부터 90일 유효 (D-90부터 카운트 · 미사용분 자동 소멸 · 만료 7일/1일 전 안내 · 환불/연장 불가)","en":"Valid for 90 days from purchase (counts down from D-90 · unused treats expire automatically · reminder 7 days and 1 day before expiry · no refund or extension)","ja":"有効期限：購入日から90日間有効（D-90からカウントダウン・未使用分は自動失効・期限7日前と1日前にお知らせ・返金・延長不可）","zh":"有效期限：自購買日起 90 天有效（D-90 開始倒數 · 未使用點心自動失效 · 到期前 7 天／1 天提醒 · 不可退款或延期）","de":"Gültig 90 Tage ab Kaufdatum (Countdown ab D-90 · ungenutzte Leckerlis verfallen automatisch · Hinweis 7 Tage und 1 Tag vor Ablauf · keine Erstattung oder Verlängerung)","fr":"Valable 90 jours à compter de l’achat (compte à rebours dès D-90 · friandises non utilisées expirées automatiquement · rappel 7 jours et 1 jour avant l’expiration · ni remboursement ni prolongation)","es":"Válido 90 días desde la compra (cuenta atrás desde D-90 · premios no usados caducan automáticamente · aviso 7 días y 1 día antes del vencimiento · sin reembolso ni prórroga)"})[lang]||'';
     styles();
     const ui={"ko":["₩2,900","선택됨","선택하기","구매하기","구독하고 2배 받기","결제 이메일은 로그인 주소와 같아야 합니다. 결제 시점의 구독 여부가 적용됩니다.","이메일 로그인 후 구매할 수 있어요.","구독과 별도인 1회 결제입니다.","구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요."],"en":["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."],"ja":["¥360","選択中","選択する","購入する","定期購読でおやつが2倍","ログインと同じメールアドレスでお支払いください。決済時の購読状況で個数が決まります。","購入にはログインが必要です。","定期購読とは別の一回払いです。","お支払い前に返金条件をご確認ください。"],"zh":["NT$80","已選取","選擇","購買","訂閱享雙倍點心","請使用登入時的電子信箱付款。數量依付款時的訂閱狀態決定。","請先登入再購買。","單次付款，訂閱費另計。","付款前請先確認退款條件。"],"de":["2,10 €","Ausgewählt","Auswählen","Kaufen","Mit Abo doppelt so viele Leckerlis","Bezahle mit deiner Anmeldeadresse. Dein Abo zum Zahlungszeitpunkt bestimmt die Menge.","Melde dich zum Kauf an.","Einmalzahlung, unabhängig vom Abo.","Prüfe vor dem Kauf die Erstattungsbedingungen."],"fr":["2,10 €","Sélectionné","Choisir","Acheter","S’abonner pour doubler les friandises","Utilisez votre adresse de connexion. La quantité dépend de votre abonnement au moment du paiement.","Connectez-vous pour acheter.","Achat unique, en plus de l’abonnement.","Vérifiez les conditions de remboursement avant de payer."],"es":["2,10 €","Seleccionado","Elegir","Comprar","Suscríbete para recibir el doble","Paga con el correo de tu cuenta. La cantidad depende de tu suscripción al pagar.","Inicia sesión para comprar.","Pago único aparte de la suscripción.","Consulta las condiciones de reembolso antes de pagar."]}[lang]||["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."];const live=o.available===true;
     const sale=live&&!w.GAMEOK_APP_MODE&&d.documentElement.getAttribute('data-app-mode')!=='store';
@@ -444,7 +444,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-0df22568ca37030e';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-f7cdbb7aa1056ad9';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -817,7 +817,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-f911d80f97a88595';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-c0806c696b3e323d';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }
