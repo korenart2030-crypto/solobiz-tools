@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v105-20261231wave3mega';
+const CACHE = 'korenart-pwa-v106-20261231wave4';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -36,7 +36,7 @@ const CORE = [
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-6a74f16a4781bd33',
   '/assets/js/monetize-config.js?v=ka20-0a25f252b65327e8',
-  '/assets/js/monetize.js?v=ka20-9feaa847a536289b',
+  '/assets/js/monetize.js?v=ka20-dff19420b5669142',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-6b31d9d14ee7fc4a',
   '/store/assets/js/member.fn1.js?v=ka20-781f14160db996d0',
@@ -47,7 +47,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-8ecf1efc44042e30',
-  '/pet/shared/pet-house-floating.js?v=ka20-8ae5013debf6716a',
+  '/pet/shared/pet-house-floating.js?v=ka20-c90977734847d6dc',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
@@ -175,7 +175,7 @@ const PAGE_REVISIONS = {
   "/store/assets/js/my-shortcuts.js": "ka20-8eb05744b0ef5a45",
   "/store/assets/js/email-gate.js": "ka20-6a74f16a4781bd33",
   "/assets/js/monetize-config.js": "ka20-0a25f252b65327e8",
-  "/assets/js/monetize.js": "ka20-9feaa847a536289b",
+  "/assets/js/monetize.js": "ka20-dff19420b5669142",
   "/assets/house-line.css": "ka20-2360441fd424fa3f",
   "/assets/house-line.js": "ka20-8b9c32f69b928a0e",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
@@ -188,7 +188,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-8ecf1efc44042e30",
-  "/pet/shared/pet-house-floating.js": "ka20-8ae5013debf6716a",
+  "/pet/shared/pet-house-floating.js": "ka20-c90977734847d6dc",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-ef990cdfc7ce3a27",
   "/play/shared/game-report.js": "ka20-17c52368a7dc8841",
   "/play/shared/sub-modal.ub2.js": "ka20-69a2ae473b3e72e9",

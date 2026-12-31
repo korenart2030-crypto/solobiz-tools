@@ -2274,12 +2274,21 @@
   var POLAR_URL = "https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH";   /* 해외(EN·JA·ZH) 무광고 월간 구독 — Polar (USD $2.20 / JPY ¥360 · Apple Pay·Google Pay·카드) */
   /* 무광고 구독 URL — monetize-config.js 의 adFree[lang].url 우선, 없으면 위 기본값.
      한국(ko)은 URL 이 비어 있으면 "" 를 돌려주고, 호출부가 '결제창 심사 준비 중'(mailto help@korenart.kr) 상태를 그립니다. */
+  /* 2026-12-31 P1-3 — 사이트 언어 → Polar 체크아웃 ?locale= 값(zh 는 zh-TW). ko 는 국내 PG 라 대상 아님. */
+  var POLAR_LOCALE = { en: "en", ja: "ja", zh: "zh-TW", de: "de", fr: "fr", es: "es" };
+  /* 2026-12-31 P1-3 — 결제창 언어를 사이트 언어와 맞춘다: Polar 링크에 ?locale= 부착(이미 있으면 그대로). */
+  function adFreeLocaleUrl(url, lang) {
+    var loc = POLAR_LOCALE[lang];
+    if (!url || !loc) return url;
+    if (/[?&]locale=/.test(url)) return url;
+    return url + (url.indexOf("?") >= 0 ? "&" : "?") + "locale=" + loc;
+  }
   function adFreeUrl(lang) {
     var A = (M && M.adFree) || {};
     var c = A[lang];
-    if (c && typeof c.url === "string" && /^https:\/\//.test(c.url)) return c.url;
+    if (c && typeof c.url === "string" && /^https:\/\//.test(c.url)) return adFreeLocaleUrl(c.url, lang);
     if (lang === "ko") return GROBLE_URL;
-    return POLAR_URL;
+    return adFreeLocaleUrl(POLAR_URL, lang);
   }
   var CHECKOUT = null;
   var GATE = { active: false, unlocked: false, modalOpen: false, total: 0, limit: 0,
