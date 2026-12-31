@@ -133,7 +133,7 @@
     var dayPillar60 = { title: t.pillars60Titles[dIdx] || '', line: t.pillars60Lines[dIdx] || '', name: gzMain(t, lang, chart.pillars[2].stem, chart.pillars[2].branch) };
     /* 서양 별자리 */
     var zi = sunSignIndex(chart.solar.m, chart.solar.d);
-    var zodiac = { idx: zi, name: t.zodiac.signs[zi], line: t.zodiac.line[zi], y2027: t.zodiac.y2027 };
+    var zodiac = { idx: zi, name: t.zodiac.signs[zi], line: t.zodiac.line[zi], y2028: t.zodiac.y2028 };
     /* 요약 */
     var dm = chart.pillars[2].stem;
     var dmInfo = t.dayMasters[dm];
@@ -338,7 +338,7 @@
       tg: tg, relKey: rk, overallScore: overall, overallTier: E.tierOf(overall),
       domains: E.DOMAINS.map(function (d) { return domains[d]; }),
       months: months, bestMonths: best, careMonths: care, curMonth: curMonth,
-      note: year === 2026 ? t.annual.thisYearNote : t.annual.nextYearNote,
+      note: year === 2027 ? t.annual.thisYearNote : t.annual.nextYearNote,
       blunt: yb,
       yongEl: analysis.yongshin.yong
     };
@@ -480,13 +480,13 @@
       items.push({ key: 'daewoonLow', icon: '📉', tag: B.tags.period, title: worst.startAgeR + '–' + worst.endAgeR + t.life.ageUnit + ' · ' + worst.gz + ' · ' + worst.score,
         body: fill(B.tpl.daewoonLow, { ageStart: worst.startAgeR, ageEnd: worst.endAgeR, gz: worst.gz, score: worst.score }) });
     }
-    /* 4) 다음 해(2027)가 약한 해이면 */
+    /* 4) 다음 해(2028)가 약한 해이면 */
     if (nextYear.overallScore < 52 || NEG_RELS.indexOf(nextYear.relKey) >= 0) {
-      var yp = E.yearPillarOf(2027);
+      var yp = E.yearPillarOf(2028);
       var gisInYear = (E.GAN_ELEM[yp.stem] === ys.gisin) || (E.ZHI_ELEM[yp.branch] === ys.gisin);
       var elNote = gisInYear ? fill(B.tpl.yearGis, { el: elName(t, ys.gisin) }) : B.tpl.yearNorel;
-      items.push({ key: 'yearLow', icon: '📅', tag: B.tags.year, title: '2027 ' + nextYear.pillarGz + ' · ' + nextYear.overallScore,
-        body: fill(B.tpl.yearLow, { year: 2027, gz: nextYear.pillarGz, score: nextYear.overallScore, elNote: elNote }) });
+      items.push({ key: 'yearLow', icon: '📅', tag: B.tags.year, title: '2028 ' + nextYear.pillarGz + ' · ' + nextYear.overallScore,
+        body: fill(B.tpl.yearLow, { year: 2028, gz: nextYear.pillarGz, score: nextYear.overallScore, elNote: elNote }) });
     }
     /* 5) 가장 약한 분야 */
     var lowDom = null;
@@ -514,8 +514,8 @@
     var topDom = interests[0] || E.DOMAINS[0];
     var cp = buildChartPart(chart, analysis, t, lang);
     var today = buildToday(chart, analysis, t, lang, now, topDom);
-    var thisYear = buildYear(chart, analysis, t, lang, 2026, topDom);
-    var nextYear = buildYear(chart, analysis, t, lang, 2027, topDom);
+    var thisYear = buildYear(chart, analysis, t, lang, 2027, topDom);
+    var nextYear = buildYear(chart, analysis, t, lang, 2028, topDom);
     var life = buildLife(chart, analysis, t, lang, input.gender || 'male');
     var blunt = buildBlunt(chart, analysis, t, lang, cp, today, thisYear, nextYear, life);
     /* 관심 분야 우선 정렬 */

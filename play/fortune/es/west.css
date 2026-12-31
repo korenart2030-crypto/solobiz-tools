@@ -159,8 +159,8 @@
 .sret--now { border-left-color: var(--ok); }
 .pydots { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
 .pydot { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line2); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; background: var(--panel); }
-.pydot.is-2026 { background: var(--navy); color: #F5ECD5; border-color: var(--navy); }
-.pydot.is-2027 { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
+.pydot.is-2027 { background: var(--navy); color: #F5ECD5; border-color: var(--navy); }
+.pydot.is-2028 { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
 .pycard { margin-top: 6px; border: 1px solid var(--line2); border-radius: 10px; padding: 7px 10px; background: var(--panel); font-size: 15px; line-height: 1.5; }
 .pycard b { display: block; font-weight: 900; color: var(--emerald); }
 .method-body { font-size: 15.5px; line-height: 1.6; margin: 4px 0; }

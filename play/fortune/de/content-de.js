@@ -4,17 +4,17 @@ window.WESTERN_CONTENT.de = {
  "dateLocale": "de-DE",
  "meta": {
   "title": "Geburtshoroskop & Numerologie — Kostenlose Astrologie: Sonne, Mond & Aszendent",
-  "desc": "Geburtsdatum, Uhrzeit und Ort eingeben und eine kostenlose astrologische Deutung auf Expertinnenniveau erhalten: Sonnen-, Mond- und Aszendenten-Zeichen, komplettes Horoskop, Elementebalance, Lebensweg-Zahl, Liebe, Beruf, Gesundheit, heutige Transite, Quartalsausblick 2026–2027 und Saturn-Wiederkehr. Ohne Anmeldung."
+  "desc": "Geburtsdatum, Uhrzeit und Ort eingeben und eine kostenlose astrologische Deutung auf Expertinnenniveau erhalten: Sonnen-, Mond- und Aszendenten-Zeichen, komplettes Horoskop, Elementebalance, Lebensweg-Zahl, Liebe, Beruf, Gesundheit, heutige Transite, Quartalsausblick 2027–2028 und Saturn-Wiederkehr. Ohne Anmeldung."
  },
  "brand": {
   "name": "KORENART PRESS",
   "sub": "Westliche Astrologie · Geburtshoroskop · Numerologie",
   "heroTitle": "Dein Geburtshoroskop — gelesen wie von einer echten Astrologin",
-  "heroSub": "Sonne, Mond und Aszendent, dein komplettes Horoskop, Elementebalance und Lebensweg-Zahl — dazu die Transite von heute, ein Fahrplan für 2026–2027 und deine Saturn-Wiederkehr. Direkt im Browser aus Geburtsdatum, Uhrzeit und Ort berechnet. Kostenlos, ohne Anmeldung.",
+  "heroSub": "Sonne, Mond und Aszendent, dein komplettes Horoskop, Elementebalance und Lebensweg-Zahl — dazu die Transite von heute, ein Fahrplan für 2027–2028 und deine Saturn-Wiederkehr. Direkt im Browser aus Geburtsdatum, Uhrzeit und Ort berechnet. Kostenlos, ohne Anmeldung.",
   "chips": [
    "Sonne · Mond · Aszendent",
    "Komplettes Horoskop · Elemente · Numerologie",
-   "Heute · Dieser Monat · 2026–2027",
+   "Heute · Dieser Monat · 2027–2028",
    "100 % kostenlos · kein Konto"
   ]
  },
@@ -76,7 +76,7 @@ window.WESTERN_CONTENT.de = {
   "tier2": "Stufe 2 · Lebenssäulen",
   "tier2Sub": "Dasselbe Horoskop für Liebe, Arbeit und Geld, Körper und Rhythmus — und die Stärken, auf die du dich verlässt.",
   "tier3": "Stufe 3 · Zeitplan",
-  "tier3Sub": "Was der Himmel jetzt tut, dieser Monat, Quartal für Quartal bis 2027 — und die großen Wendepunkte deines Lebens.",
+  "tier3Sub": "Was der Himmel jetzt tut, dieser Monat, Quartal für Quartal bis 2028 — und die großen Wendepunkte deines Lebens.",
   "sun": "Sonne",
   "moon": "Mond",
   "rising": "Aszendent",
@@ -173,7 +173,7 @@ window.WESTERN_CONTENT.de = {
   "monthSunHouseTpl": "Sie durchläuft dein Haus von {area}; dort landet die Aufmerksamkeit dieses Monats.",
   "monthPersonalTpl": "Persönlicher Monat {n} — {title}. {text}",
   "moonDatesTpl": "Der Vollmond am {full} bringt etwas zur Reife; der Neumond am {new} öffnet eine neue Seite.",
-  "quarterTitle": "🗓 Quartalsausblick 2026 / 2027",
+  "quarterTitle": "🗓 Quartalsausblick 2027 / 2028",
   "quarterSub": "Jupiter weitet einen Lebensbereich aus, während Saturn einen anderen prüft. So liegt die Straße vor dir, Quartal für Quartal.",
   "quarterName": "{year} · Q{q}",
   "nowBadge": "Jetzt",
@@ -201,7 +201,7 @@ window.WESTERN_CONTENT.de = {
   "saturnNone": "In den nächsten Jahrzehnten liegt keine Saturn-Wiederkehr in unserem Rechenbereich.",
   "personalCycleTitle": "Persönliches-Jahr-Zyklus",
   "personalCycleSub": "Die Numerologie läuft in Neun-Jahres-Wellen: Jedes Persönliche Jahr trägt ein Thema.",
-  "personalCycleBody": "2026 ist für dich ein Persönliches Jahr {y2026} ({t2026}); 2027 wechselt zu Persönliches Jahr {y2027} ({t2027}).",
+  "personalCycleBody": "2027 ist für dich ein Persönliches Jahr {y2027} ({t2027}); 2028 wechselt zu Persönliches Jahr {y2028} ({t2028}).",
   "personalYears": {
    "1": {
     "title": "Neuanfang",
@@ -797,7 +797,7 @@ window.WESTERN_CONTENT.de = {
   "usefulUnknown": "Für dieses Datum konnte kein Ausgleichselement bestimmt werden.",
   "yearAheadTitle": "2027 — Jahr der Ziege (Ding-Wei · Feuer-Ziege)",
   "yearAheadBody": "2027 ist das Jahr der Ziege mit Feuer als Stammselement. Es begünstigt Sanftheit, Kreativität, Fürsorge und stetige Beziehungen statt roher Kraft — ein gutes Jahr, um zu verfeinern, Nester zu bauen und zu pflegen, was du aufgebaut hast.",
-  "rangeNote": "Der Ost-Tab ist für Geburtsjahre von 1920 bis 2026 verfügbar.",
+  "rangeNote": "Der Ost-Tab ist für Geburtsjahre von 1920 bis 2027 verfügbar.",
   "note": "Die Östlichen Vier Säulen werden als Bonus aus Neugier gezeigt. Lies sie neben deinem westlichen Horoskop — zwei Sprachen für denselben Geburtsmoment."
  },
  "cj": {

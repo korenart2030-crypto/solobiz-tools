@@ -387,7 +387,7 @@ select, input[type="time"], input[type="email"] {
 .z-name { font-family: var(--font); font-size:22px; color: var(--navy); }
 :root[data-theme="dark"] .z-name { color: var(--gold2); }
 .zodiac-txt p { margin: 4px 0 0; font-size:15.5px; }
-.z-2027 { color: var(--gold); font-weight: 800; }
+.z-2028 { color: var(--gold); font-weight: 800; }
 .wheel-wrap { max-width: 340px; width: 100%; margin: 0 auto; }
 .wheel-cap { margin-top: 4px; }
 /* ---------- 제휴 파트너 섹션 (승인된 파트너의 실제 서비스 카드) ---------- */
@@ -592,7 +592,7 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 @media print { .site-foot__sub { display: none; } }
 
 /* ===== 2026-12-23 §7 — 기간별 8분야 한 줄 요약 + 시기·주제·챕터 미세 톤 ===== */
-/* ① 기간별 8분야 한 줄 요약(오늘·2026·2027) — 상세 카드는 평생운 1곳에만 */
+/* ① 기간별 8분야 한 줄 요약(오늘·2027·2028) — 상세 카드는 평생운 1곳에만 */
 .dlines { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
 .dline { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; align-items: center; gap: 2px 8px; padding: 9px 12px; border: 1px solid var(--line); border-left: 4px solid var(--line2); border-radius: 12px; background: var(--panel); }
 .dline.t3 { border-left-color: var(--gold2); }
@@ -609,8 +609,8 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 
 /* ② 시기(ppanel) 미세 톤 — 한 시기 안은 같은 배경, 시기끼리만 살짝 다른 톤 + 독립 테두리 */
 .ppanel[data-period="today"] { --pp-bg:#F4F8FE; --pp-line:#C5D6EC; }
-.ppanel[data-period="y2026"] { --pp-bg:#F3FAF5; --pp-line:#BFDAC7; }
-.ppanel[data-period="y2027"] { --pp-bg:#FEF9EE; --pp-line:#E6D1A6; }
+.ppanel[data-period="y2027"] { --pp-bg:#F3FAF5; --pp-line:#BFDAC7; }
+.ppanel[data-period="y2028"] { --pp-bg:#FEF9EE; --pp-line:#E6D1A6; }
 .ppanel[data-period="life"]  { --pp-bg:#F7F4FC; --pp-line:#D6C9E7; }
 .ppanel { background: var(--pp-bg); border: 1.5px solid var(--pp-line); border-radius: 16px; }
 .ppanel .dcard, .ppanel .chapter, .ppanel .dw-item, .ppanel .viz-card,
@@ -638,8 +638,8 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 /* ⑤ 다크 테마 — 밝은 톤이 글씨와 충돌하지 않게 rgba 로만 아주 약하게 */
 :root[data-theme="dark"] .ppanel[data-period] { border-color: var(--line); }
 :root[data-theme="dark"] .ppanel[data-period="today"] { background: rgba(96,140,220,.10); }
-:root[data-theme="dark"] .ppanel[data-period="y2026"] { background: rgba(60,160,120,.10); }
-:root[data-theme="dark"] .ppanel[data-period="y2027"] { background: rgba(200,150,50,.10); }
+:root[data-theme="dark"] .ppanel[data-period="y2027"] { background: rgba(60,160,120,.10); }
+:root[data-theme="dark"] .ppanel[data-period="y2028"] { background: rgba(200,150,50,.10); }
 :root[data-theme="dark"] .ppanel[data-period="life"]  { background: rgba(140,110,200,.12); }
 :root[data-theme="dark"] .chapter[data-chapter] { background: var(--soft); border-color: var(--line); }
 :root[data-theme="dark"] .ppanel .dcard, :root[data-theme="dark"] .ppanel .dline,
@@ -648,8 +648,8 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ppanel[data-period] { border-color: var(--line); }
   :root:not([data-theme="light"]) .ppanel[data-period="today"] { background: rgba(96,140,220,.10); }
-  :root:not([data-theme="light"]) .ppanel[data-period="y2026"] { background: rgba(60,160,120,.10); }
-  :root:not([data-theme="light"]) .ppanel[data-period="y2027"] { background: rgba(200,150,50,.10); }
+  :root:not([data-theme="light"]) .ppanel[data-period="y2027"] { background: rgba(60,160,120,.10); }
+  :root:not([data-theme="light"]) .ppanel[data-period="y2028"] { background: rgba(200,150,50,.10); }
   :root:not([data-theme="light"]) .ppanel[data-period="life"]  { background: rgba(140,110,200,.12); }
   :root:not([data-theme="light"]) .chapter[data-chapter] { background: var(--soft); border-color: var(--line); }
   :root:not([data-theme="light"]) .ppanel .dcard, :root:not([data-theme="light"]) .ppanel .dline,

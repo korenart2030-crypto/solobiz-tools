@@ -4,17 +4,17 @@ window.WESTERN_CONTENT.en = {
  "dateLocale": "en-US",
  "meta": {
   "title": "Birth Chart & Numerology Reading — Free Western Astrology: Sun, Moon & Rising",
-  "desc": "Enter your birth date, time and place for a free expert-level Western astrology reading: Sun, Moon and Rising signs, full birth chart, element balance, Life Path number, love, career, wellness, today's transits, 2026–2027 quarterly outlook and Saturn Return. No sign-up."
+  "desc": "Enter your birth date, time and place for a free expert-level Western astrology reading: Sun, Moon and Rising signs, full birth chart, element balance, Life Path number, love, career, wellness, today's transits, 2027–2028 quarterly outlook and Saturn Return. No sign-up."
  },
  "brand": {
   "name": "KORENART PRESS",
   "sub": "Western Astrology · Birth Chart · Numerology",
   "heroTitle": "Your Birth Chart, Read Like a Real Astrologer",
-  "heroSub": "Sun, Moon and Rising signs, your full chart, element balance and Life Path number — plus today's transits, a 2026–2027 roadmap and your Saturn Return. Calculated in your browser from your birth date, time and place. Free, no sign-up.",
+  "heroSub": "Sun, Moon and Rising signs, your full chart, element balance and Life Path number — plus today's transits, a 2027–2028 roadmap and your Saturn Return. Calculated in your browser from your birth date, time and place. Free, no sign-up.",
   "chips": [
    "Sun · Moon · Rising",
    "Full chart · elements · numerology",
-   "Today · This month · 2026–2027",
+   "Today · This month · 2027–2028",
    "100% free · no account"
   ]
  },
@@ -79,7 +79,7 @@ window.WESTERN_CONTENT.en = {
   "tier2": "Tier 2 · Life Pillars",
   "tier2Sub": "The same chart applied to love, work and money, body and rhythm, and the strengths you lean on.",
   "tier3": "Tier 3 · Timing Roadmap",
-  "tier3Sub": "What the sky is doing now, this month, quarter by quarter through 2027 — and the big turning points of your life.",
+  "tier3Sub": "What the sky is doing now, this month, quarter by quarter through 2028 — and the big turning points of your life.",
   "sun": "Sun",
   "moon": "Moon",
   "rising": "Rising",
@@ -173,7 +173,7 @@ window.WESTERN_CONTENT.en = {
   "monthSunHouseTpl": "It travels through your house of {area}, so this is where the month's attention lands.",
   "monthPersonalTpl": "Personal Month {n} — {title}. {text}",
   "moonDatesTpl": "The Full Moon on {full} brings something to a head; the New Moon on {new} opens a clean page.",
-  "quarterTitle": "🗓 2026 / 2027 Quarterly Outlook",
+  "quarterTitle": "🗓 2027 / 2028 Quarterly Outlook",
   "quarterSub": "Jupiter expands one area of your life while Saturn tests another. Here is the road ahead, quarter by quarter.",
   "quarterName": "{year} · Q{q}",
   "nowBadge": "Now",
@@ -201,7 +201,7 @@ window.WESTERN_CONTENT.en = {
   "saturnNone": "No Saturn Return falls in the next decades within our calculation range.",
   "personalCycleTitle": "Personal Year Cycle",
   "personalCycleSub": "Numerology moves in nine-year waves: each Personal Year carries a theme.",
-  "personalCycleBody": "Your 2026 is a Personal Year {y2026} year ({t2026}); 2027 shifts to a Personal Year {y2027} year ({t2027}).",
+  "personalCycleBody": "Your 2027 is a Personal Year {y2027} year ({t2027}); 2028 shifts to a Personal Year {y2028} year ({t2028}).",
   "personalYears": {
    "1": {
     "title": "New Beginning",
@@ -797,7 +797,7 @@ window.WESTERN_CONTENT.en = {
   "usefulUnknown": "An element to balance your chart could not be determined for this date.",
   "yearAheadTitle": "2027 — Year of the Goat (Ding-Wei · Fire Goat)",
   "yearAheadBody": "2027 is the year of the Goat, with Fire as its stem element. It favours gentleness, creativity, care and steady relationships over brute force — a good year to refine, nest and nurture what you have built.",
-  "rangeNote": "The Eastern tab is available for birth years from 1920 to 2026.",
+  "rangeNote": "The Eastern tab is available for birth years from 1920 to 2027.",
   "note": "The Eastern birth chart is shown as a bonus for curiosity. Read it alongside your Western chart — they are two different languages for the same birth moment."
  }
 };
