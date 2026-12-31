@@ -191,7 +191,7 @@ window.BENEFIT_DATA = {
     {
       id: 'imv', cat: 'work',
       name: 'Ingreso Mínimo Vital (IMV)',
-      amount: 'Renta garantizada de 733,60 €/mes para una persona sola (2026)',
+      amount: 'Renta garantizada de 837,08 €/mes para una persona sola (2027)',
       desc: 'Prestación mensual para hogares con ingresos bajos. Incluye complementos por monoparentalidad, discapacidad y un complemento de ayuda a la infancia.',
       crit: 'Residencia legal de 1 año · 23 años o más · ingresos bajo el umbral · portal del IMV',
       url: 'https://www.inclusion.gob.es/web/imv/como-funciona',

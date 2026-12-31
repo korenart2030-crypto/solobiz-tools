@@ -191,7 +191,7 @@ window.BENEFIT_DATA = {
     {
       id: 'kindergeld', cat: 'family',
       name: 'Kindergeld',
-      amount: '259 € pro Kind und Monat (2026)',
+      amount: '259 € pro Kind und Monat (2027; Erhöhung auf 267 € nicht beschlossen)',
       desc: 'Kindergeld gibt es für jedes Kind bis 18 Jahre (in Ausbildung länger). Es wird nur auf Antrag gezahlt — rückwirkend höchstens sechs Monate.',
       crit: 'Kind unter 18 · Antrag bei der Familienkasse · Kindergeldnummer',
       url: 'https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer',
@@ -236,7 +236,7 @@ window.BENEFIT_DATA = {
     {
       id: 'pflegegeld', cat: 'health',
       name: 'Pflegegeld & Pflegeleistungen',
-      amount: 'Pflegegrad 2: 347 € · 3: 599 € · 4: 800 € · 5: 990 € pro Monat (2026)',
+      amount: 'Pflegegrad 2: 347 € · 3: 599 € · 4: 800 € · 5: 990 € pro Monat (2027 unverändert)',
       desc: 'Wenn Angehörige zu Hause gepflegt werden, zahlt die Pflegekasse Pflegegeld. Auch ambulante Pflegesachleistungen und Hilfsmittel sind drin.',
       crit: 'Pflegegrad 2–5 · Antrag bei der Pflegekasse · Begutachtung durch den MD',
       url: 'https://www.bundesgesundheitsministerium.de/pflegegeld',
@@ -245,7 +245,7 @@ window.BENEFIT_DATA = {
     {
       id: 'grundsicherungsgeld', cat: 'work',
       name: 'Grundsicherungsgeld (früher Bürgergeld)',
-      amount: 'Regelbedarf 563 € (Single) + Miete & Heizung (2026)',
+      amount: 'Regelbedarf 563 € (Single) + Miete & Heizung (2027; bis 30.6.2028 eingefroren)',
       desc: 'Wer kein oder zu wenig Einkommen hat, bekommt Grundsicherung für Wohnen, Heizen und Lebensunterhalt. Seit Juli 2026 hat das Grundsicherungsgeld das Bürgergeld abgelöst.',
       crit: 'Jobcenter · Bedürftigkeitsprüfung · Antrag online oder vor Ort',
       url: 'https://www.arbeitsagentur.de/grundsicherung',
@@ -254,7 +254,7 @@ window.BENEFIT_DATA = {
     {
       id: 'altersrente', cat: 'health',
       name: 'Altersrente & Grundsicherung im Alter',
-      amount: 'Rentenpunkt 2026 rund 40 € · Grundsicherung im Alter zusätzlich möglich',
+      amount: 'Rentenpunkt 42,52 € (1.7.2026–30.6.2027) · Grundsicherung im Alter zusätzlich möglich',
       desc: 'Ein Rentenkonto-Check zeigt, ob Zeiten oder Beiträge fehlen. Wer im Alter nicht genug Rente hat, kann zusätzlich Grundsicherung beantragen.',
       crit: 'Deutsche Rentenversicherung · Rentenzeiten prüfen · Grundsicherungsamt beim Sozialamt',
       url: 'https://www.deutsche-rentenversicherung.de/',

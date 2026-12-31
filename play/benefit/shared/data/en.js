@@ -182,9 +182,9 @@ window.BENEFIT_DATA = {
     {
       id: 'eitc', cat: 'work',
       name: 'Earned Income Tax Credit (EITC)',
-      amount: 'Up to $664 with no children · up to $8,231 with 3+ children (tax year 2026)',
+      amount: 'Up to $685 with no children · up to $8,496 with 3+ children (tax year 2027)',
       desc: 'A refundable credit for people who work and have modest income — even if you owe little or no tax. About one in five eligible workers misses it.',
-      crit: 'Earned income under the IRS limit · investment income $12,200 or less · ages 25–64 if you have no qualifying child',
+      crit: 'Earned income under the IRS limit · investment income $12,600 or less · ages 25–64 if you have no qualifying child',
       url: 'https://www.irs.gov/eitc',
       ages: ['under30', '30s', '40s', '50s', '60s'], checks: ['work_change', 'side', 'child'], weight: 5
     },
@@ -209,8 +209,8 @@ window.BENEFIT_DATA = {
     {
       id: 'ctc', cat: 'family',
       name: 'Child Tax Credit & Child and Dependent Care Credit',
-      amount: 'Up to $2,200 per qualifying child (2026) + part of childcare costs',
-      desc: 'Families with children under 17 can claim the Child Tax Credit — up to $1,700 per child is refundable even with no tax owed — and part of child care costs.',
+      amount: 'Up to $2,300 per qualifying child (2027) + part of childcare costs',
+      desc: 'Families with children under 17 can claim the Child Tax Credit — up to $1,800 per child is refundable even with no tax owed — and part of child care costs.',
       crit: 'Child under 17 with a work-valid SSN · income limits · Form 1040 and Schedule 8812',
       url: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit',
       house: ['family', 'singleparent'], checks: ['child', 'family_event'], require: ['child', 'family_event'], weight: 5
