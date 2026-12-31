@@ -200,3 +200,8 @@ html.kpv15-paid .g5-cmp,html.kp-paid-content .g5-cmp{display:none!important}
 .g5 .g5-who,.g5 .g5-topic{overflow-wrap:anywhere;min-width:0}
 
   .g5-top__whoprompt{margin:10px 0 4px;text-align:center;font-size:14px;line-height:1.5;font-weight:800;color:#7C2D12;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px}
+
+/* 2026-12-31 — play 7개국 #hub-ad(112px·81~88%) 광고 가림 수리: W2-F1(site.fix2.css)과 같은 1줄.
+   pet-house-floating.js 가 #kphFloat 존재 시 #mpf 를 sticky(112px·z90)로 주입하는데, play·shop 페이지는
+   site.fix2.css 를 불러오지 않아 그 규칙이 닿지 않는다. 특이도 (2,3,2) > 주입 (2,2,2) 라 !important 승리. */
+html:root body:not(.playing):not(.detail-open):has(#kphFloat)>#mpf{position:relative!important}

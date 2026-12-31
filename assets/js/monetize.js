@@ -88,12 +88,12 @@
       if(bookGuide==='fortune'){
         var fortune={
           ko:['사주·운세','오늘의 운세와 사주 풀이를 살펴보세요.','사주·운세 보기'],
-          en:['Today’s fortune','Explore your daily fortune and a Four Pillars reading.','Explore readings'],
+          en:['Today’s fortune','Explore your daily horoscope and your Eastern birth chart.','Explore readings'],
           ja:['四柱推命・今日の運勢','今日の運勢や生年月日から見る四柱推命をお楽しみください。','運勢を見る'],
           zh:['八字與今日運勢','看看今天的運勢，或從出生日期了解八字。','查看運勢'],
-          de:['Tageshoroskop','Entdecke dein Tageshoroskop und die Vier Säulen deines Geburtsdatums.','Horoskop ansehen'],
-          fr:['Horoscope du jour','Découvrez votre horoscope et les quatre piliers de votre naissance.','Voir mon horoscope'],
-          es:['Horóscopo de hoy','Consulta tu horóscopo diario y los cuatro pilares de tu nacimiento.','Ver mi horóscopo']
+          de:['Tageshoroskop','Entdecke dein Tageshoroskop und dein östliches Geburtshoroskop aus deinem Geburtsdatum.','Horoskop ansehen'],
+          fr:['Horoscope du jour','Découvrez votre horoscope du jour et votre thème astral oriental.','Voir mon horoscope'],
+          es:['Horóscopo de hoy','Consulta tu horóscopo diario y tu carta astral oriental.','Ver mi horóscopo']
         }[lang];
         copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',fortune[0]),elem('span','kpi-text',fortune[1]));
         link.href='/play/fortune/'+lang+'/';link.textContent=fortune[2];
@@ -869,7 +869,7 @@
     ".mz-freead--triple .mz-pickle__t{font-size:13px}",
     ".mz-freead--triple .mz-aff__h{font-size:12px}",
     /* 무료 미리보기 진행 바 — 리더 상단(툴바 바로 아래)에 고정, 전체 N장 대비 현재 % */
-    ".mz-progress{position:sticky;top:0;z-index:49;box-sizing:border-box;width:100%;padding:4px 10px 5px !important;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.25 !important;white-space:nowrap;overflow:hidden}",
+    ".mz-progress{position:relative;top:auto!important;z-index:49;box-sizing:border-box;width:100%;padding:4px 10px 5px !important;background:#FFF6E2;border-bottom:1px solid #E7C27A;box-shadow:0 2px 8px rgba(80,50,0,.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans JP','Noto Sans TC',sans-serif;color:#5A3A0B;text-align:center;line-height:1.25 !important;white-space:nowrap;overflow:hidden}",
     ".mz-progress__msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none !important;width:100%;margin:0 !important;font-size:11.8px !important;line-height:1.3 !important}",
     ".mz-progress .mz-progress__now{display:none !important}",
     ".mz-progress .mz-progress__track{position:absolute;left:0;right:0;bottom:0;max-width:none !important;height:3px !important;margin:0 !important;border-radius:0 !important}",
