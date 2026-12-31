@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v101-20261231pfphase1';
+const CACHE = 'korenart-pwa-v102-20261231eutaxnote';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -200,9 +200,9 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/en.js": "ka20-a0ce833cf1103499",
   "/play/fortune/shared/consult-i18n/ja.js": "ka20-5dc5764472fce436",
   "/play/fortune/shared/consult-i18n/zh.js": "ka20-12610e6054c7be6a",
-  "/play/fortune/shared/consult-i18n/de.js": "ka20-2d4c4d4dbedb4ee3",
-  "/play/fortune/shared/consult-i18n/fr.js": "ka20-539937825cb28d6d",
-  "/play/fortune/shared/consult-i18n/es.js": "ka20-88007935f2fc22fc",
+  "/play/fortune/shared/consult-i18n/de.js": "ka20-233d8667901ef3ed",
+  "/play/fortune/shared/consult-i18n/fr.js": "ka20-0d2a3af96129db80",
+  "/play/fortune/shared/consult-i18n/es.js": "ka20-d75256bf7370897f",
   "/play/fortune/shared/consult.js": "ka20-713e4eb1be3be40e",
   "/store/assets/js/app.js": "ka20-98e59944855875b6",
   "/pet/shared/pet-app.js": "ka20-301ee411d9dbcde7",
