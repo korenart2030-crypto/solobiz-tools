@@ -38,7 +38,7 @@ window.CONSULT_I18N = {
  ],
  "compareLabel": "One-time payment",
  "compareValue": "$2.49 for one report with 7 questions",
- "compareNote": "Tax is calculated at checkout by billing country — US sales tax where applicable, UK/EU VAT added at checkout. Pay with Apple Pay · Google Pay · Card; questions within 72 hours of payment.",
+ "compareNote": "Tax is added at checkout by billing country for card, Apple Pay and Google Pay orders — US sales tax where applicable, UK/EU VAT added at checkout. PayPal is a flat $2.49 with no added tax. Questions within 72 hours of payment.",
  "cheapLine": "Overwhelmingly cheaper than a real human reading!",
  "phoneLine": "",
  "strengths": [
@@ -64,7 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Saved to your email library",
  "loginDone": "Linked to your email library!",
  "checkoutTitle": "Start your AI Life Guide",
- "taxNote": "Prices exclude tax. Tax is calculated at checkout based on your billing country.",
+ "taxNote": "Prices exclude tax. Card, Apple Pay and Google Pay orders add tax at checkout based on your billing country. PayPal orders are a flat $2.49 with no added tax.",
  "checkoutPriceLine": "$2.49 · 7 questions · up to 5 min voice per question · 72 hours",
  "goPay": "Pay $2.49",
  "goPayPending": "Payment setup in progress (coming soon)",
@@ -189,5 +189,5 @@ window.CONSULT_I18N = {
  "errOrderRefunded": "This order has been refunded. A new purchase opens right away.",
  "errEmailMismatch": "This email differs from the one you paid with. Please sign in with the payment email.",
  "errLoginRequired": "Your sign-in expired. Please sign in again.",
- "paypalNote": "Pay with PayPal — PayPal account or guest card (no PayPal account needed). Payment is securely processed by PayPal."
+ "paypalNote": "Pay with PayPal — a flat $2.49, no tax added. PayPal account or guest card (no PayPal account needed). Payment is securely processed by PayPal."
 };
