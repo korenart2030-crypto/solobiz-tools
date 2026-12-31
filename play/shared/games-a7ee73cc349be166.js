@@ -110,13 +110,16 @@
     var cntMonth = {}; wGot.forEach(function (c) { cntMonth[c.m] = (cntMonth[c.m] || 0) + 1; });
     var hundeulWin = wDecl.length > 0;
     var hundeulSteal = lDecl.some(function (m) { return cntMonth[m] === 4; });
-    if (hundeulWin) { mult *= 2; flags.push('hundeul'); }
+    /* 흔들기 다회 배수(P1-1): 선언 1회마다 ×2 (1회 ×2 · 2회 ×4 · 3회 ×8) */
+    if (hundeulWin) { mult *= Math.pow(2, wDecl.length); flags.push('hundeul'); }
     if (hundeulSteal) { mult *= 2; flags.push('hundeulHit'); }
     var wBombs = (st.bombs && st.bombs[winner]) || 0;
     if (wBombs > 0) { mult *= Math.pow(2, wBombs); flags.push('bombmult'); }
     var score = Math.round((w.total + goAdd) * goMult * mult);
     if (reason === 'chongtong') { flags.push('chongtong'); if (score < 30) score = 30; }
-    return { winner: winner, reason: reason, score: score, base: w, lose: l, bonus: 0, bombCount: wBombs, mult: mult * goMult, flags: flags, wGo: wGo, lGo: lGo };
+    /* 첫 패 총통(피망식 P0-2): 판을 끝내면 7점 승리 — 3뻑·3흔들 총통(최소 30점)과 구분한다 */
+    if (reason === 'chongtong7') { flags.push('chongtongFirst'); if (score < 7) score = 7; }
+    return { winner: winner, reason: reason, score: score, base: w, lose: l, bonus: 0, bombCount: wBombs, mult: mult * goMult, flags: flags, wGo: wGo, lGo: lGo, hundeulN: wDecl.length };
   }
 
   function newRound(seed, stage) {
@@ -125,6 +128,8 @@
       stage: stage || 0, seed: seed || 1, rnd: KP.rng(((seed || 1) + 7919) >>> 0),
       pHand: deck.slice(0, 10), aHand: deck.slice(10, 20), field: deck.slice(20, 28), stock: deck.slice(28),
       pGot: [], aGot: [], turn: 'p', over: false, target: TARGET, goCount: 0, goBy: [], goP: 0, goA: 0, log: [],
+      /* v103 폭탄패 2장(P0-1): 폭탄 시 더미 잔량 기준 min(2, stock) 만큼 추가되는 뒷면 전용 패 */
+      pBomb: [], aBomb: [],
       decl: { p: [], a: [] }, bombs: { p: 0, a: 0 }, ppeokBy: {}, ppeokN: { p: 0, a: 0 },
       /* 정통 고 규칙: 직전에 고를 부른 점수 — 다음 고는 이 점수 +1 이상일 때만 가능 */
       lastGo: { p: 0, a: 0 },
@@ -133,6 +138,19 @@
     };
   }
   function lockedMonthCount(st, m) { var n = 0; st.field.forEach(function (c) { if (c.locked && c.m === m) n++; }); return n; }
+  /* v103 첫 패 총통(P0-2 · 피망식): 손패에 같은 달 4장 / 바닥에 같은 달 4장 검사 */
+  function detectChongtongFirst(st) {
+    var out = { p: null, a: null, field: null };
+    ['p', 'a'].forEach(function (who) {
+      var cnt = {};
+      (who === 'p' ? st.pHand : st.aHand).forEach(function (c) { cnt[c.m] = (cnt[c.m] || 0) + 1; });
+      for (var k in cnt) if (cnt[k] === 4) { out[who] = Number(k); break; }
+    });
+    var fcnt = {};
+    st.field.forEach(function (c) { fcnt[c.m] = (fcnt[c.m] || 0) + 1; });
+    for (var k2 in fcnt) if (fcnt[k2] === 4) { out.field = Number(k2); break; }
+    return out;
+  }
   function checkHundeul(st, who) {
     var counts={}, out=[];
     (who==='p'?st.pHand:st.aHand).forEach(function(c){counts[c.m]=(counts[c.m]||0)+1;});
@@ -293,7 +311,8 @@
     makeDeck: makeDeck, newRound: newRound, scoreOf: scoreOf, settle: settle, findMatches: findMatches,
     takeFromField: takeFromField, aiChoosePlay: aiChoosePlay, cardLabel: cardLabel, value: value, target: TARGET,
     detectDecl: detectDecl, checkHundeul: checkHundeul, lockedMonthCount: lockedMonthCount,
-    aiCardScore: aiCardScore, aiGoChance: aiGoChance, aiDecideGo: aiDecideGo, AI_STYLE_NAMES: AI_STYLE_NAMES
+    aiCardScore: aiCardScore, aiGoChance: aiGoChance, aiDecideGo: aiDecideGo, AI_STYLE_NAMES: AI_STYLE_NAMES,
+    detectChongtongFirst: detectChongtongFirst
   };
 
   var STAGE_COUNT = 16;
@@ -309,7 +328,8 @@
       var stageNo = big ? 15 : (ctx.stage || 0);
       var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff) ^ (stageNo * 2654435761)) >>> 0) || 1;
       var st = detectDecl(newRound(seed, stageNo));
-      var alive = true, timer = 0, phase = 'p_turn'; /* p_turn | modal_choice | modal_gostop | busy | a_turn | over */
+      var firstChong = detectChongtongFirst(st); /* v103 P0-2 첫 패 총통(피망식) */
+      var alive = true, timer = 0, phase = 'p_turn'; /* p_turn | modal_choice | modal_gostop | modal_chongtong | busy | a_turn | over */
       var pendingChoice = null, prevFlags = {};
       var declarations = [], turnStart = 0;
       function declare(who, points, count, finalCard) {
@@ -390,11 +410,12 @@
       root.appendChild(modalHost);
       /* 2026-12-24 P0 (#72141 · #72159) — 15초 초읽기 만료(autoAct)가 빈 손패에서 아무 일도 못 하고
          무한 반복되던 문제: core TURN_ADAPTERS.hwatu.act 가 손패가 비었으면 이 훅으로 턴을 넘긴다. */
+      /* v103: 폭탄패가 있으면 빈 손패가 아니다 — 손패·폭탄패가 모두 없고 더미도 없을 때만 턴을 넘긴다 */
       wrap.__hwSkipEmpty = function () {
         try {
           if (!alive || st.over) return false;
-          if (phase === 'p_turn' && !st.pHand.length) { stockOnly('p'); return true; }
-          if (phase === 'a_turn' && !st.aHand.length) { stockOnly('a'); return true; }
+          if (phase === 'p_turn' && !st.pHand.length && !(st.pBomb && st.pBomb.length) && !st.stock.length) { nextTurn('p'); return true; }
+          if (phase === 'a_turn' && !st.aHand.length && !(st.aBomb && st.aBomb.length) && !st.stock.length) { nextTurn('a'); return true; }
         } catch (eSE) {}
         return false;
       };
@@ -436,6 +457,18 @@
         el.setAttribute('data-mtg-kind', c.kind);
         if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
         return el;
+      }
+      /* v103 폭탄패(P0-1): 뒷면 카드 — 탭하면 손패를 내지 않고 더미 1장만 뒤집는다 */
+      function bombCardEl() {
+        var label = L('bombCardLabel') || '폭탄패';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mtgcard mtgcard--hand mtgcard--bomb';
+        b.setAttribute('data-mtg-bomb', '1');
+        b.setAttribute('aria-label', L('bombCardAria') || '폭탄패 · 탭하면 손패 없이 더미 한 장을 뒤집어요');
+        b.title = label;
+        b.innerHTML = ((KP.hwatuArt && KP.hwatuArt.backSvg) ? KP.hwatuArt.backSvg() : '') + '<span class="mtg-bomblabel">' + label + '</span>';
+        return b;
       }
       function miniEl(c) {
         var el = document.createElement('span');
@@ -553,8 +586,9 @@
         /* AI (손패는 항상 뒷면) */
         KP.clear(aiHead);
         aiHead.appendChild(KP.h('b', { text: '🤖 ' + L('aiName') }));
-        var backs = KP.h('span', { class: 'mtg__backs', 'data-mtg-aibacks': String(st.aHand.length) });
+        var backs = KP.h('span', { class: 'mtg__backs', 'data-mtg-aibacks': String(st.aHand.length), 'data-mtg-aibomb': String((st.aBomb || []).length) });
         for (var i = 0; i < st.aHand.length; i++) backs.appendChild(KP.h('i', { class: 'mtgback' }));
+        for (var ib = 0; ib < (st.aBomb || []).length; ib++) backs.appendChild(KP.h('i', { class: 'mtgback mtgback--bomb', 'aria-hidden': 'true' }));
         aiHead.appendChild(backs);
         aiHead.appendChild(KP.h('span', { class: 'mtg__aiscore', text: 'AI ' + a.total + '점' }));
         gotZonesHtml(aiGot, a, 'a');
@@ -621,9 +655,10 @@
         KP.clear(handEl);
         var canPlay = hwTurn;
         /* 2026-12-30 PR #103AE addendum — 손패가 비면 빈 그룹(스페이서)을 그리지 않고 안내 한 줄만 가운데 표시(1자씩 세로 꺾임 수리) */
-        if (!st.pHand.length) {
+        var pBombN = (st.pBomb || []).length;
+        if (!st.pHand.length && !pBombN) {
           handEl.appendChild(KP.h('span', { class: 'mtg__empty', text: '손패를 모두 냈어요' }));
-        } else handLayout.forEach(function (g) {
+        } else if (st.pHand.length) handLayout.forEach(function (g) {
           var holder = KP.h('div', { class: 'mtg-hand-fan' });
           holder.style.gridColumn = 'span ' + g.length;
           handEl.appendChild(holder);
@@ -658,23 +693,40 @@
             holder.appendChild(b);
           });
         });
+        /* v103 폭탄패 2장: 손패 끝에 뒷면 카드로 붙인다 */
+        for (var pb = 0; pb < pBombN; pb++) {
+          var bh = KP.h('div', { class: 'mtg-hand-fan mtg-hand-fan--bomb' });
+          bh.style.gridColumn = 'span 1';
+          var bb = bombCardEl();
+          bb.disabled = !canPlay || !st.stock.length;
+          bb.setAttribute('data-mtg-bomb-idx', String(pb));
+          bb.addEventListener('click', function () { humanBombCard(); });
+          bh.appendChild(bb);
+          handEl.appendChild(bh);
+        }
         /* 상태 문구 */
         if (st.over) {
           var win = st.result && st.result.settle && st.result.settle.winner === 'p';
           status.textContent = st.result && st.result.draw ? L('drawTitle') : (win ? L('winTitle') : L('loseTitle'));
         } else if (phase === 'modal_choice') status.textContent = L('choiceTitle') || '같은 달 패가 2장이에요 — 가져올 패를 고르세요';
         else if (phase === 'modal_gostop') status.textContent = Lf('myChallenge', { n: p.total });
-        else if (phase === 'p_turn') status.textContent = st.pHand.some(function (c) { return fieldMonth[c.m]; }) ?
-          '내 차례 · 금색은 같은 달 패예요' : '내 차례 · 바닥에 내려놓을 패를 고르세요';
-        else if (phase === 'a_turn') status.textContent = L('aiTurn');
-        /* 2026-12-24 P0 (#72141 · #72159) 안전망 — 빈 손패로 내 차례가 표시되면 다음 틱에 즉시 턴을 넘긴다 */
-        if (!st.over && phase === 'p_turn' && !st.pHand.length && alive) {
-          timer = setTimeout(safeFn(function () { if (alive && !st.over && phase === 'p_turn' && !st.pHand.length) stockOnly('p'); }, 'emptyHandHeal'), 0);
+        else if (phase === 'modal_chongtong') status.textContent = st.chongtongMonth ? Lf('chongtongTitle', { month: st.chongtongMonth }) : L('chongtongTitle');
+        else if (phase === 'p_turn') {
+          var pTurnStatus = st.pHand.some(function (c) { return fieldMonth[c.m]; }) ? '내 차례 · 금색은 같은 달 패예요' : '내 차례 · 바닥에 내려놓을 패를 고르세요';
+          if (pBombN) pTurnStatus += ' · ' + Lf('bombTurnStatus', { n: pBombN });
+          status.textContent = pTurnStatus;
         }
-        wrap.setAttribute('data-mtg-turn', st.over ? 'over' : (phase === 'modal_gostop' ? 'choice' : (phase === 'modal_choice' ? 'pick' : (phase === 'p_turn' ? 'p' : (phase === 'a_turn' ? 'a' : 'busy')))));
+        else if (phase === 'a_turn') status.textContent = L('aiTurn');
+        /* v103: 빈 손패 안전망 — 폭탄패가 없을 때만. stockOnly 자동 스킵 없이 상대 턴으로 넘긴다 */
+        if (!st.over && phase === 'p_turn' && !st.pHand.length && !pBombN && alive) {
+          timer = setTimeout(safeFn(function () { if (alive && !st.over && phase === 'p_turn' && !st.pHand.length && !(st.pBomb && st.pBomb.length)) nextTurn('p'); }, 'emptyHandHeal'), 0);
+        }
+        wrap.setAttribute('data-mtg-turn', st.over ? 'over' : (phase === 'modal_gostop' ? 'choice' : (phase === 'modal_choice' ? 'pick' : (phase === 'modal_chongtong' ? 'chongtong' : (phase === 'p_turn' ? 'p' : (phase === 'a_turn' ? 'a' : 'busy'))))));
         wrap.setAttribute('data-mtg-over', st.over ? '1' : '0');
         wrap.setAttribute('data-mtg-go', String(st.goBy.length));
         wrap.setAttribute('data-mtg-phand', String(st.pHand.length));
+        wrap.setAttribute('data-mtg-pbomb', String(pBombN));
+        wrap.setAttribute('data-mtg-abomb', String((st.aBomb || []).length));
         wrap.setAttribute('data-mtg-pgot', String(st.pGot.length));
       }
 
@@ -920,6 +972,16 @@
          · 타격음(slap)도 0·65·130ms 완전 동기화, 마지막 타격은 'kkang' 강타음 + 버스트 플래시 + '깡!' 글자로 강조.
          · 3타 착지 직후(150ms) 4장 회수·상대 피 1장 스틸(flyPiSteal)·폭탄 배너를 한 번에 처리하고 더미 뒤집기(afterStep1)로 직결.
          · 절대 규칙 유지: 판 전체 흔들림(.mtg__table.is-shake)은 계속 OFF — 카드 액션으로만 보여준다. */
+      /* v103 P0-1: 폭탄 시 더미 잔량 기준 min(2, stock) 만큼 뒷면 '폭탄패'를 추가한다 */
+      function awardBombCards(who, card) {
+        if (!st.pBomb) st.pBomb = [];
+        if (!st.aBomb) st.aBomb = [];
+        var arr = who === 'p' ? st.pBomb : st.aBomb;
+        var add = Math.min(2, st.stock.length);
+        for (var ii = 0; ii < add; ii++) arr.push({ bomb: true });
+        if (add) st.log.push('폭탄! ' + (card ? card.m + '월 · ' : '') + '폭탄패 ' + add + '장 받기');
+        return add;
+      }
       function bombSlamFast(who, card, fieldIdx, hand, srcEl, srcRect, onDone) {
         try {
           busyBeat(who);
@@ -974,6 +1036,7 @@
             }
             st.bombs = st.bombs || { p: 0, a: 0 };
             st.bombs[who] = (st.bombs[who] || 0) + 1;
+            awardBombCards(who, card);
             var sc = stealOpponentPi(who);
             var dh = declHit(st, who, card.m);
             var title = '폭탄! ' + card.m + '월' + (dh === 'self' ? ' · 흔들 성공!' : (dh === 'steal' ? ' · 흔들 잡기!' : ''));
@@ -1201,11 +1264,53 @@
         animatePlayToMatch(who, stockCard, st.field.length - 1, sourceRect, null, { flip: true, jjok: true }, done);
       }
 
+      /* ---------- v103 첫 패 총통 모달 (피망식 · 7점으로 끝내기 / 계속 치기) ---------- */
+      function openChongtongModal(month) {
+        KP.clear(modalHost);
+        var title = Lf('chongtongTitle', { month: month });
+        var box = KP.h('div', { class: 'mtgmodal mtgmodal--chongtong', 'data-mtg-chongtong-modal': '1', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+        box.appendChild(KP.h('b', { class: 'mtgmodal__title', text: '🀄 ' + title }));
+        box.appendChild(KP.h('div', { class: 'mtgmodal__sub', text: L('chongtongSub') }));
+        var row = KP.h('div', { class: 'mtgmodal__btns' });
+        var bStop = KP.h('button', { class: 'btn btn--primary mtgmodal__btn', type: 'button', 'data-mtg-chongtong-stop': '1' }, L('btnChongtongStop'));
+        var bGo = KP.h('button', { class: 'btn btn--gold mtgmodal__btn', type: 'button', 'data-mtg-chongtong-go': '1' }, L('btnChongtongGo'));
+        bStop.addEventListener('click', function () {
+          if (!alive || st.over || phase !== 'modal_chongtong') return;
+          KP.clear(modalHost);
+          st.log.push('총통(첫 패) ' + month + '월 · 7점으로 끝내기');
+          finishRound({ draw: false, settle: settle(st, 'p', 'chongtong7') });
+        });
+        bGo.addEventListener('click', function () {
+          if (!alive || st.over || phase !== 'modal_chongtong') return;
+          KP.clear(modalHost);
+          st.log.push('총통(첫 패) ' + month + '월 · 계속 치기');
+          phase = 'p_turn';
+          paint();
+          askShake('p');
+        });
+        row.appendChild(bStop); row.appendChild(bGo);
+        box.appendChild(row);
+        modalHost.appendChild(box);
+        try { bStop.focus({ preventScroll: true }); } catch (e) {}
+      }
+
+      /* ---------- v103 폭탄패 탭: 손패를 내지 않고 더미 1장만 뒤집는다 (1:1 턴 교대) ---------- */
+      function humanBombCard() {
+        if (!alive || st.over || phase !== 'p_turn') return;
+        if (!st.pBomb || !st.pBomb.length) return;
+        if (!st.stock.length) { st.pBomb = []; paint(); return; }
+        st.pBomb.pop();
+        st.log.push('내 턴 · 폭탄패 → 더미 뒤집기');
+        phase = 'busy';
+        busyBeat('p');
+        try { wrap.setAttribute('data-mtg-turn', 'busy'); } catch (e) {}
+        beginTurn('p', -2);
+      }
+
       /* ---------- 차례 진행 (사람 눈에 보이는 단계별 연출) ---------- */
       function humanPlay(idx, skipShake) {
         if (!alive || st.over || phase !== 'p_turn') return;
-        /* 2026-12-24 P0 (#72141 · #72159) — 빈 손패로 내 차례가 오면(15초 만료 클릭 포함) 즉시 턴을 넘긴다 */
-        if (!st.pHand.length) { stockOnly('p'); return; }
+        if (!st.pHand.length) return;
         if (idx < 0 || idx >= st.pHand.length) return;
         var card = st.pHand[idx];
         /* 2026-12-30 P0-FIX (#112018 · 송중화 님 "같은 패 3개를 갖고 있을 때 … 흔들기도 할 수 있고 그냥 한 장을 낼 수도 있고") —
@@ -1265,17 +1370,20 @@
         busyBeat(who);
         try { wrap.setAttribute('data-mtg-turn', 'busy'); var hbs = handEl.querySelectorAll('button'); for (var hb = 0; hb < hbs.length; hb++) hbs[hb].disabled = true; } catch (e) {}
         var hand = who === 'p' ? st.pHand : st.aHand;
-        if (handIdx < 0 || handIdx >= hand.length) handIdx = 0;
-        var onlyStock=hand.length===0;
+        var bombCardTurn = handIdx === -2;   /* v103 폭탄패 턴: 손패를 내지 않고 더미 1장만 뒤집는다 */
+        if (!bombCardTurn && (handIdx < 0 || handIdx >= hand.length)) handIdx = 0;
+        var onlyStock = bombCardTurn || hand.length === 0;
         var card = onlyStock ? null : hand.splice(handIdx, 1)[0];
         var sameInHand = onlyStock ? 0 : hand.filter(function (c) { return c.m === card.m; }).length; /* 낸 뒤 손에 남은 같은 달 패 수 */
+        /* v103 P1-2 마지막 손패 예외: 이번에 낸 패가 손패의 마지막 장이면 쪽·따닥·쓸·뻑 회수 시 상대 피를 빼앗지 않는다 */
+        var wasLastHand = !onlyStock && hand.length === 0;
         var played = onlyStock ? '' : (who === 'p' ? '내 패 · ' : 'AI 패 · ') + cardLabel(card);
         var before1 = flagsOf(st, who);
         var cs = cardSize();
         /* 낸 패의 시작 위치(내 손패 카드 / AI 손패 더미) */
         var srcEl = null, srcRect = null;
         if (who === 'p') {
-          srcEl = handEl.querySelector('[data-mtg-hand="' + handIdx + '"]');
+          srcEl = bombCardTurn ? handEl.querySelector('[data-mtg-bomb]') : handEl.querySelector('[data-mtg-hand="' + handIdx + '"]');
           if (srcEl) srcRect = rectOf(srcEl);
         } else {
           var backsEl = aiHead.querySelector('.mtg__backs .mtgback:last-child') || aiHead;
@@ -1300,8 +1408,9 @@
         }
 
         /* 뻑 쌘 달의 4번째 패를 손에서 내면 뻑 3장을 회수한다 */
-        if(onlyStock){
-          logLine((who==='p'?'나':'AI')+' · 더미 뒤집기');
+        if (onlyStock) {
+          logLine(bombCardTurn ? ((who === 'p' ? '내' : 'AI') + ' 턴 · 폭탄패 → 더미 뒤집기') : ((who === 'p' ? '나' : 'AI') + ' · 더미 뒤집기'));
+          try { paint(); } catch (eBP) {}
           afterStep1();
           return;
         }
@@ -1413,12 +1522,13 @@
           var after = flagsOf(st, who);
           var events = [];
           var steals = 0, isJjok = !!opts.jjok, isBomb = false;
-          if (opts.jjok) { events.push(['쪽!', '👏', 'is-jjok', '쪽!']); steals += 1; }
-          if (step1Took && tookStock && stockCard && stockCard.m === card.m) { events.push(['따닥!', '✌️', 'is-ttadak', '따닥!']); steals += 1; }
-          if (!opts.jjok && !opts.ppeok && st.field.length === 0 && (step1Took || tookStock)) { events.push(['판쓸!', '🧹', 'is-pansweep', '싹쓸이!']); steals += 1; }
+          /* v103 P1-2 마지막 손패 예외: 손패의 마지막 장이면 쪽·따닥·쓸·뻑 회수의 피 절탈 없음 */
+          if (opts.jjok) { events.push(['쪽!', '👏', 'is-jjok', '쪽!']); if (!wasLastHand) steals += 1; }
+          if (step1Took && tookStock && stockCard && stockCard.m === card.m) { events.push(['따닥!', '✌️', 'is-ttadak', '따닥!']); if (!wasLastHand) steals += 1; }
+          if (!opts.jjok && !opts.ppeok && st.field.length === 0 && (step1Took || tookStock)) { events.push(['판쓸!', '🧹', 'is-pansweep', '싹쓸이!']); if (!wasLastHand) steals += 1; }
           if (ppeokTakeSelf !== null) {
             events.push([ppeokTakeSelf ? '자뻑! 뻑 까기' : '뻑 까기!', '💥', 'is-collect', '뻑 회수!']);
-            steals += ppeokTakeSelf ? 2 : 1;
+            if (!wasLastHand) steals += ppeokTakeSelf ? 2 : 1;
           }
           if (after.godori && !before1.godori) events.push(['고도리!', '🐦', 'is-godori', '고도리!']);
           if (after.hong && !before1.hong) events.push(['홍단!', '🎀', 'is-hong', '홍단!']);
@@ -1434,6 +1544,7 @@
             events.push(['폭탄! ' + card.m + '월', '💥', 'is-bomb', '폭탄!']);
             st.bombs = st.bombs || { p: 0, a: 0 };
             st.bombs[who] = (st.bombs[who] || 0) + 1;
+            awardBombCards(who, card);
             steals += 1;
             var dh = declHit(st, who, card.m);
             if (dh === 'self') events.push(['흔들 성공!', '🫨', 'is-decl', '흔들!']);
@@ -1596,7 +1707,8 @@
       function nextTurn(prev) {
         if (!alive || st.over) return;
         busyDone();
-        if (!st.pHand.length && !st.aHand.length) {
+        /* v103: 폭탄패도 턴 자원에 포함 — 양쪽 손패+폭탄패가 모두 비었을 때만 패 소진 종료 */
+        if (!st.pHand.length && !(st.pBomb && st.pBomb.length) && !st.aHand.length && !(st.aBomb && st.aBomb.length)) {
           /* 2026-12-24 #67227 — 라운드 마지막 패: 바닥에 내려앉은 마지막 장면을 ~600ms 보여 준 뒤 결과판을 띄운다
              (마지막 플레이를 결과 모달이 바로 덮어 버리지 않게) */
           busyBeat(prev);
@@ -1608,21 +1720,9 @@
           }, 'lastCardBeat'), 600);
           return;
         }
+        /* v103(P0-1): 1:1 턴 교대 — 빈 손패 자동 스킵(stockOnly 700ms)·nxt=prev 2연턴 분기 제거 */
         var nxt = prev === 'p' ? 'a' : 'p';
-        if(!(nxt==='p'?st.pHand:st.aHand).length){
-          if(!st.stock.length)nxt=prev;
-          else return stockOnly(nxt);
-        }
         return askShake(nxt);
-      }
-      function stockOnly(who){
-        if(!st.stock.length)return nextTurn(who);
-        phase='stock_only';
-        paint();
-        status.textContent=(who==='p'?'내 차례':'AI 차례')+' · 더미 뒤집기';
-        timer=setTimeout(safeFn(function(){
-          if(alive&&!st.over&&phase==='stock_only')beginTurn(who,0);
-        },'stockOnly'),700);
       }
       function askShake(nxt){
         var month=checkHundeul(st,nxt)[0];
@@ -1670,9 +1770,24 @@
       function aiTurn() {
         try {
           if (!alive || st.over || phase !== 'a_turn') return;
-          /* 2026-12-24 P0 (#72141 · #72159) — AI 손패가 비었으면 낼 패를 찾지 않고 즉시 넘긴다 */
-          if (!st.aHand.length) { stockOnly('a'); return; }
+          if (!st.aHand.length && !(st.aBomb && st.aBomb.length)) { nextTurn('a'); return; }
           busyBeat('a');
+          /* v103(P0-1): AI도 폭탄패를 쓴다 — 쓸 만한 손패(짝·뻑 회수)가 없거나 가끔 섞어 더미만 뒤집어 1:1 교대를 지킨다 */
+          if (st.aBomb && st.aBomb.length && st.stock.length) {
+            var wantBomb = !st.aHand.length;
+            if (!wantBomb) {
+              var probe = aiChoosePlay(st);
+              var bc = st.aHand[probe] || st.aHand[0];
+              var hasPlay = bc && (findMatches(st, bc.m).length > 0 || lockedMonthCount(st, bc.m) > 0);
+              if (!hasPlay || (st.aBomb.length === 2 && st.rnd() < 0.35)) wantBomb = true;
+            }
+            if (wantBomb) {
+              st.aBomb.pop();
+              st.log.push('AI 턴 · 폭탄패 → 더미 뒤집기');
+              beginTurn('a', -2);
+              return;
+            }
+          }
           var idx = aiChoosePlay(st);
           if (idx < 0 || idx >= st.aHand.length) idx = 0;
           var matches = findMatches(st, st.aHand[idx].m);
@@ -1751,9 +1866,10 @@
           if (f === 'gwangbak') extras.push(L('gwangbak') + ' ×2');
           else if (f === 'pibak') extras.push(L('pibak') + ' ×2');
           else if (f === 'meongtta') extras.push('멍따 ×2');
-          else if (f === 'hundeul') extras.push('흔들기 ×2');
+          else if (f === 'hundeul') extras.push('흔들기 ×' + Math.pow(2, res.hundeulN || 1) + ((res.hundeulN || 1) > 1 ? ' (' + res.hundeulN + '회)' : ''));
           else if (f === 'hundeulHit') extras.push('흔들 잡기 ×2');
           else if (f === 'chongtong') extras.push('총통');
+          else if (f === 'chongtongFirst') extras.push('총통(첫 패) 7점');
         });
         if (res.flags.indexOf('bombmult') >= 0) extras.push('폭탄 ' + res.bombCount + '회 ×' + Math.pow(2, res.bombCount));
         if (res.mult > 1) {
@@ -1772,8 +1888,9 @@
         paint();
         KP.clear(slot);
         if (res0.draw) {
-          var dbox = ctx.draw({ title:'나가리 · 무승부', sub:'마지막 패까지 스톱이 없어 승패 없이 끝났어요.' });
+          var dbox = ctx.draw({ title: res0.title || '나가리 · 무승부', sub: res0.sub || '마지막 패까지 스톱이 없어 승패 없이 끝났어요.' });
           dbox.setAttribute('data-mtg-result', 'draw');
+          if (res0.chongtong) dbox.setAttribute('data-mtg-chongtong-draw', '1');
           showHistory(dbox);
           addGuideBtn(dbox);
           slot.appendChild(dbox);
@@ -1805,7 +1922,7 @@
           addGuideBtn(cleared);
           slot.appendChild(cleared);
         } else {
-          var box = ctx.loseStage({ title: L('loseTitle'), sub: res.reason === 'stop' ? 'AI가 ' + res.base.total + '점으로 스톱했어요' : res.reason === 'chongtong' ? 'AI 총통 · 최종 ' + res.score + '점' : Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
+          var box = ctx.loseStage({ title: L('loseTitle'), sub: res.reason === 'stop' ? 'AI가 ' + res.base.total + '점으로 스톱했어요' : res.reason === 'chongtong7' ? 'AI 첫 패 총통 · 7점 승리' : res.reason === 'chongtong' ? 'AI 총통 · 최종 ' + res.score + '점' : Lf('loseSub', { score: res.score }), nyang: { score: res.score, mult: res.mult || 1 } });
           box.setAttribute('data-mtg-result', 'lose');
           box.setAttribute('data-mtg-score-final', String(res.score));
           var ctrls2 = box.querySelector('.resultstats') || box.querySelector('.ctrls') || null;
@@ -1833,7 +1950,22 @@
       KP.logic.hwatu.live = function () { return st; };
       logLine(L('myTurn'));
       paint();
-      askShake('p');
+      /* v103 P0-2 첫 패 총통(피망식): 바닥 총통·양쪽 총통은 나가리, AI 총통은 즉시 7점 승리, 내 총통은 종료(7점)/계속 선택 */
+      if (firstChong.field || (firstChong.p && firstChong.a)) {
+        st.log.push(firstChong.field ? ('바닥 총통 ' + firstChong.field + '월 · 나가리') : '양쪽 총통 · 나가리');
+        finishRound({ draw: true, chongtong: true,
+          title: L('chongtongDrawTitle') || '나가리 · 총통 무승부',
+          sub: firstChong.field ? (Lf('chongtongFieldSub', { month: firstChong.field }) || '바닥에 같은 달 4장이 깔려 나가리예요.') : (L('chongtongBothSub') || '양쪽 모두 총통이라 나가리예요.') });
+      } else if (firstChong.a) {
+        st.chongtongMonth = firstChong.a;
+        st.log.push('AI 첫 패 총통 ' + firstChong.a + '월 · 7점 승리');
+        finishRound({ draw: false, settle: settle(st, 'a', 'chongtong7') });
+      } else if (firstChong.p) {
+        st.chongtongMonth = firstChong.p;
+        phase = 'modal_chongtong';
+        paint();
+        openChongtongModal(firstChong.p);
+      } else askShake('p');
       try { KP.track('hwatu_start', { stage: ctx.stage + 1 }); } catch (e) {}
     }
   });
@@ -1922,6 +2054,14 @@
     return { list: list, total: total, groups: groups, nTane: nTane, nTan: nTan, nKasu: nKasu };
   }
 
+  function yakuKeyList(y) { return (y.list || []).map(function (x) { return x.key; }); }
+  /* v103 P1-3: 코이코이 이후 '새 역할'(아직 없던 역할 키)이 성립했는지 — 같은 역할의 점수 증가만으로는 다시 묻지 않는다 */
+  function hasNewYakuFor(st, who, y) {
+    var seen = (st.koikoiKeys && st.koikoiKeys[who]) || [];
+    var keys = yakuKeyList(y);
+    for (var i = 0; i < keys.length; i++) if (seen.indexOf(keys[i]) < 0) return true;
+    return false;
+  }
   function findMatches(st, month) {
     var out = [];
     for (var i = 0; i < st.field.length; i++) if (st.field[i].m === month && !st.field[i].locked) out.push(i);
@@ -1950,6 +2090,8 @@
       pHand: deck.slice(0, 8), aHand: deck.slice(8, 16), field: deck.slice(16, 24), stock: deck.slice(24),
       stage: stage || 0, seed: seed || 1, rnd: KP.rng(((seed || 1) + 6151) >>> 0), pGot: [], aGot: [],
       turn: 'p', over: false, koikoiP: 0, koikoiA: 0, log: [],
+      /* v103 하나후다(P1-3): 코이코이 선언 시점에 이미 가진 역할 키 — 새 역할이 성립할 때만 다시 선택 */
+      koikoiKeys: { p: [], a: [] },
       /* 2026-12-23 — 라운드마다 AI 전략 성향 (다양한 こいこい·役 각도) */
       aiStyle: ((seed || 1) % 5)
     };
@@ -2038,7 +2180,8 @@
   KP.logic = KP.logic || {};
   KP.logic.hanafuda = {
     makeDeck: makeDeck, newRound: newRound, yakuOf: yakuOf, settle: settle, findMatches: findMatches,
-    takeFromField: takeFromField, aiChoosePlay: aiChoosePlay, cardName: cardName, rank: rank
+    takeFromField: takeFromField, aiChoosePlay: aiChoosePlay, cardName: cardName, rank: rank,
+    yakuKeyList: yakuKeyList, hasNewYakuFor: hasNewYakuFor
   };
 
   /* ---------- 画面 ---------- */
@@ -2250,31 +2393,44 @@
       function afterTurn(who) {
         if (st.over) return;
         var y = yakuOf(gotOf(st, who));
+        var opp = who === 'p' ? 'a' : 'p';
+        var oppKoikoi = opp === 'p' ? (st.koikoiP || 0) : (st.koikoiA || 0);
         if (y.total > 0) {
-          if (who === 'p') {
-            phase = 'modal_koikoi'; paint(); openKoikoiModal(y);
-            vc('me', 'yaku', '', { ms: 1450, text: y.total + (UI.pointUnit || '文') + ' · ' + y.list.map(function (x) { return x.name + ' ' + x.pts + (UI.pointUnit || '文'); }).join('・') });
+          /* v103 P1-3 (任天堂 표준): 상대가 코이코이한 뒤 내가 역할을 완성하면 즉시 판 종료 — 코이코이한 쪽 0점, 점수는 배수 적용 */
+          if (oppKoikoi > 0) {
+            setStatus(L(who === 'p' ? 'btnShobu' : 'aiShobu'));
+            actShow('🛑', UI.shobu + '!', 'stop', who === 'p' ? 'me' : 'opp');
+            finishRound({ draw: false, settle: settle(st, who, 'shobu') });
             return;
-          } else {
-            var left = st.aHand.length;
-            var stg = st.stage || 0;
-            var thr = stg < 4 ? 5 : (stg < 10 ? 6 : (stg < 14 ? 7 : 8));
-            
-            var pStop = y.total >= thr + 2 ? 0.94 : (y.total >= thr ? 0.70 : (y.total >= thr - 1 ? 0.30 : 0.10));
-            if (st.koikoiA >= 1) pStop += 0.10;
-            if (st.koikoiA >= 2) pStop += 0.16;
-            if (left <= 3) pStop += 0.14;
-            pStop = Math.min(0.98, pStop);
-            var stop = (left <= 1) || (st.koikoiA >= 3) || (st.rnd() < pStop);
-            if (stop) {
-              setStatus(L('aiShobu'));
-              actShow('🛑', UI.shobu + '!', 'stop', 'opp');
-              finishRound({ draw: false, settle: settle(st, 'a', 'shobu') });
+          }
+          /* v103 P1-3: 새 역할이 성립할 때만 코이코이/승부를 다시 묻는다 (매 턴 모달·무한 ×8 증가 차단) */
+          if (hasNewYakuFor(st, who, y)) {
+            if (who === 'p') {
+              phase = 'modal_koikoi'; paint(); openKoikoiModal(y);
+              vc('me', 'yaku', '', { ms: 1450, text: y.total + (UI.pointUnit || '文') + ' · ' + y.list.map(function (x) { return x.name + ' ' + x.pts + (UI.pointUnit || '文'); }).join('・') });
               return;
+            } else {
+              var left = st.aHand.length;
+              var stg = st.stage || 0;
+              var thr = stg < 4 ? 5 : (stg < 10 ? 6 : (stg < 14 ? 7 : 8));
+
+              var pStop = y.total >= thr + 2 ? 0.94 : (y.total >= thr ? 0.70 : (y.total >= thr - 1 ? 0.30 : 0.10));
+              if (st.koikoiA >= 1) pStop += 0.10;
+              if (st.koikoiA >= 2) pStop += 0.16;
+              if (left <= 3) pStop += 0.14;
+              pStop = Math.min(0.98, pStop);
+              var stop = (left <= 1) || (st.koikoiA >= 3) || (st.rnd() < pStop);
+              if (stop) {
+                setStatus(L('aiShobu'));
+                actShow('🛑', UI.shobu + '!', 'stop', 'opp');
+                finishRound({ draw: false, settle: settle(st, 'a', 'shobu') });
+                return;
+              }
+              st.koikoiA++;
+              st.koikoiKeys.a = yakuKeyList(y);
+              setStatus(L('aiKoikoi'));
+              actShow('🌊', UI.koikoi + '!', 'gogo', 'opp');
             }
-            st.koikoiA++;
-            setStatus(L('aiKoikoi'));
-            actShow('🌊', UI.koikoi + '!', 'gogo', 'opp');
           }
         }
         nextTurn(who);
@@ -2297,6 +2453,7 @@
       function doKoikoi() {
         if (!alive || st.over || phase !== 'modal_koikoi') return;
         st.koikoiP++;
+        st.koikoiKeys.p = yakuKeyList(yakuOf(st.pGot));
         KP.clear(modalHost);
         setStatus(L('btnKoikoi'));
         actShow('🌊', UI.koikoi + '!', 'gogo', 'me');

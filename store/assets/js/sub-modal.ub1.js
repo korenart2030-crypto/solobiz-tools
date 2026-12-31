@@ -517,7 +517,7 @@
       a.addEventListener('click',function(e){
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         if ((href===monthlyUrl()||href===annualUrl())&&!isLoggedIn()) {
-          e.preventDefault();S.pendingBuy={subscription:true,annual:href===annualUrl(),at:Date.now(),lang:S.lang};
+          e.preventDefault();S.pendingBuy={subscription:true,annual:S.lang!=='ko'&&href===annualUrl(),at:Date.now(),lang:S.lang};
           closeModal();
           var km=window.KorenartMember;
           if(km&&km.openSignup)km.openSignup({from:'buy-sub',lang:S.lang});
@@ -606,19 +606,22 @@
     cardM.appendChild(planBullets('buy_monthly_b'));
     cardM.appendChild(linkBtn(monthlyUrl(), S.t.monthly_cta, false));
 
-    var cardA = el('div', { class: 'ksm-plan ksm-plan--annual', 'data-ksm': 'plan-annual' });
-    cardA.appendChild(el('span', { class: 'ksm-plan__badge', 'data-ksm': 'badge' }, S.t.badge));
-    cardA.appendChild(subArt('sub_annual', S.t.buy_annual_alt));
-    cardA.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.annual_name));
-    var priceA = el('div', { class: 'ksm-plan__price' });
-    priceA.appendChild(el('span', { class: 'ksm-plan__num' }, S.t.annual_price));
-    priceA.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.annual_per));
-    cardA.appendChild(priceA);
-    cardA.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.annual_note));
-    cardA.appendChild(planBullets('buy_annual_b'));
-    cardA.appendChild(linkBtn(annualUrl(), S.t.annual_cta, true));
-
-    grid.appendChild(cardM); if (S.lang !== 'ko') grid.appendChild(cardA);
+    grid.appendChild(cardM);
+    /* ko: 연간 구독 완전 삭제 — ko 에서는 연간 카드 DOM 자체를 만들지 않는다 (연간 DOM 미렌더) */
+    if (S.lang !== 'ko') {
+      var cardA = el('div', { class: 'ksm-plan ksm-plan--annual', 'data-ksm': 'plan-annual' });
+      cardA.appendChild(el('span', { class: 'ksm-plan__badge', 'data-ksm': 'badge' }, S.t.badge));
+      cardA.appendChild(subArt('sub_annual', S.t.buy_annual_alt));
+      cardA.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.annual_name));
+      var priceA = el('div', { class: 'ksm-plan__price' });
+      priceA.appendChild(el('span', { class: 'ksm-plan__num' }, S.t.annual_price));
+      priceA.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.annual_per));
+      cardA.appendChild(priceA);
+      cardA.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.annual_note));
+      cardA.appendChild(planBullets('buy_annual_b'));
+      cardA.appendChild(linkBtn(annualUrl(), S.t.annual_cta, true));
+      grid.appendChild(cardA);
+    }
     body.appendChild(grid);
 
     var ul = el('ul', { class: 'ksm-feats' });
@@ -846,20 +849,22 @@
     cardM.appendChild(planBullets('buy_monthly_b'));
     cardM.appendChild(linkBtn(monthlyUrl(), S.t.monthly_cta, false));
 
-    /* ③ 연 무광고 구독 (30% 할인) */
-    var cardA = el('div', { class: 'ksm-plan ksm-plan--annual', 'data-ksm': 'plan-annual' });
-    cardA.appendChild(el('span', { class: 'ksm-plan__badge', 'data-ksm': 'badge' }, S.t.badge));
-    cardA.appendChild(subArt('sub_annual', S.t.buy_annual_alt));
-    cardA.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.buy_annual_name));
-    var priceA = el('div', { class: 'ksm-plan__price' });
-    priceA.appendChild(el('span', { class: 'ksm-plan__num' }, S.t.annual_price));
-    priceA.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.annual_per));
-    cardA.appendChild(priceA);
-    cardA.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.buy_annual_note));
-    cardA.appendChild(planBullets('buy_annual_b'));
-    cardA.appendChild(linkBtn(annualUrl(), S.t.annual_cta, true));
-
-    grid.appendChild(cardS); grid.appendChild(cardM); if (S.lang !== 'ko') grid.appendChild(cardA);
+    grid.appendChild(cardS); grid.appendChild(cardM);
+    /* ③ 연 무광고 구독 — ko: 연간 카드 DOM 자체를 만들지 않는다 (연간 DOM 미렌더) */
+    if (S.lang !== 'ko') {
+      var cardA = el('div', { class: 'ksm-plan ksm-plan--annual', 'data-ksm': 'plan-annual' });
+      cardA.appendChild(el('span', { class: 'ksm-plan__badge', 'data-ksm': 'badge' }, S.t.badge));
+      cardA.appendChild(subArt('sub_annual', S.t.buy_annual_alt));
+      cardA.appendChild(el('div', { class: 'ksm-plan__kicker' }, S.t.buy_annual_name));
+      var priceA = el('div', { class: 'ksm-plan__price' });
+      priceA.appendChild(el('span', { class: 'ksm-plan__num' }, S.t.annual_price));
+      priceA.appendChild(el('span', { class: 'ksm-plan__per' }, S.t.annual_per));
+      cardA.appendChild(priceA);
+      cardA.appendChild(el('div', { class: 'ksm-plan__note' }, S.t.buy_annual_note));
+      cardA.appendChild(planBullets('buy_annual_b'));
+      cardA.appendChild(linkBtn(annualUrl(), S.t.annual_cta, true));
+      grid.appendChild(cardA);
+    }
     body.appendChild(grid);
 
     var ul = el('ul', { class: 'ksm-feats' });

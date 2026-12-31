@@ -18,8 +18,10 @@
   const lang = Object.prototype.hasOwnProperty.call(copy,locale) ? locale : 'ko';
   const domestic = locale === 'ko' || locale === 'kr';
   const t = copy[lang];
-  const expiryNote=({"ko":"유효기간: 구매일로부터 90일 (미사용분 자동 소멸 · 만료 7일/1일 전 안내 · 환불/연장 불가)","en":"Valid for 90 days from purchase (unused treats expire automatically · reminder 7 days and 1 day before expiry · no refund or extension)","ja":"有効期限：購入日から90日（未使用分は自動失効・期限7日前と1日前にお知らせ・返金・延長不可）","zh":"有效期限：自購買日起 90 天（未使用點心自動失效 · 到期前 7 天／1 天提醒 · 不可退款或延期）","de":"Gültig 90 Tage ab Kaufdatum (ungenutzte Leckerlis verfallen automatisch · Hinweis 7 Tage und 1 Tag vor Ablauf · keine Erstattung oder Verlängerung)","fr":"Valable 90 jours à compter de l’achat (friandises non utilisées expirées automatiquement · rappel 7 jours et 1 jour avant l’expiration · ni remboursement ni prolongation)","es":"Válido 90 días desde la compra (premios no usados caducan automáticamente · aviso 7 días y 1 día antes del vencimiento · sin reembolso ni prórroga)"})[lang]||'';
+  const expiryNote=({"ko":"유효기간: 구매일로부터 90일 유효 (D-90부터 카운트 · 미사용분 자동 소멸 · 만료 7일/1일 전 안내 · 환불/연장 불가)","en":"Valid for 90 days from purchase (counts down from D-90 · unused treats expire automatically · reminder 7 days and 1 day before expiry · no refund or extension)","ja":"有効期限：購入日から90日間有効（D-90からカウントダウン・未使用分は自動失効・期限7日前と1日前にお知らせ・返金・延長不可）","zh":"有效期限：自購買日起 90 天有效（D-90 開始倒數 · 未使用點心自動失效 · 到期前 7 天／1 天提醒 · 不可退款或延期）","de":"Gültig 90 Tage ab Kaufdatum (Countdown ab D-90 · ungenutzte Leckerlis verfallen automatisch · Hinweis 7 Tage und 1 Tag vor Ablauf · keine Erstattung oder Verlängerung)","fr":"Valable 90 jours à compter de l’achat (compte à rebours dès D-90 · friandises non utilisées expirées automatiquement · rappel 7 jours et 1 jour avant l’expiration · ni remboursement ni prolongation)","es":"Válido 90 días desde la compra (cuenta atrás desde D-90 · premios no usados caducan automáticamente · aviso 7 días y 1 día antes del vencimiento · sin reembolso ni prórroga)"})[lang]||'';
   const expiryWarn=({"ko":["⏳ 유료 간식 {n}개가 7일 안에 만료돼요 — 구매일로부터 90일 유효, 미사용분은 자동 소멸해요.","⏳ 유료 간식 {n}개가 내일 만료돼요 — 오늘 쓰지 않으면 자동으로 사라져요."],"en":["⏳ {n} paid treats expire within 7 days — valid 90 days from purchase; unused treats expire automatically.","⏳ {n} paid treats expire tomorrow — they disappear automatically if unused."],"ja":["⏳ 有料おやつ {n}個が7日以内に期限切れになります — 有効期限は購入日から90日、未使用分は自動失効します。","⏳ 有料おやつ {n}個が明日で期限切れになります — 今日使わないと自動的に消えます。"],"zh":["⏳ 付費點心 {n} 份將在 7 天內到期 — 自購買日起 90 天有效，未使用部分自動失效。","⏳ 付費點心 {n} 份明天到期 — 若未使用將自動消失。"],"de":["⏳ {n} bezahlte Leckerlis laufen innerhalb von 7 Tagen ab — 90 Tage ab Kauf gültig, ungenutzte verfallen automatisch.","⏳ {n} bezahlte Leckerlis laufen morgen ab — ungenutzt verschwinden sie automatisch."],"fr":["⏳ {n} friandises payantes expirent dans 7 jours — valables 90 jours à compter de l’achat, les non utilisées expirent automatiquement.","⏳ {n} friandises payantes expirent demain — elles disparaissent automatiquement si elles ne sont pas utilisées."],"es":["⏳ {n} premios de pago caducan en 7 días — válidos 90 días desde la compra; los no usados caducan automáticamente.","⏳ {n} premios de pago caducan mañana — desaparecen automáticamente si no se usan."]})[lang]||['',''];
+  const expiryBuy=({"ko":"구매일로부터 90일 유효 (D-90부터 카운트)","en":"Valid for 90 days from purchase (counts down from D-90)","ja":"購入日から90日間有効（D-90からカウントダウン）","zh":"自購買日起 90 天有效（D-90 開始倒數）","de":"90 Tage ab Kauf gültig (Countdown ab D-90)","fr":"Valable 90 jours à compter de l’achat (compte à rebours dès D-90)","es":"Válido 90 días desde la compra (cuenta atrás desde D-90)"})[lang]||'';
+  const expiryDday=({"ko":{"label":"유효기간","left":"{n}일 남음","soon":"만료 임박","urgent":"만료 임박 · 미사용분 자동 소멸","first":"먼저 만료되는 간식부터 자동 사용"},"en":{"label":"Valid until","left":"{n} days left","soon":"Expiring soon","urgent":"Expiring soon · unused treats expire automatically","first":"Earliest-expiring treats are used first automatically"},"ja":{"label":"有効期限","left":"残り{n}日","soon":"期限間近","urgent":"期限間近・未使用分は自動失効","first":"期限が早いおやつから自動で使用"},"zh":{"label":"有效期限","left":"剩餘 {n} 天","soon":"即將到期","urgent":"即將到期・未使用自動失效","first":"將優先自動使用最早到期的點心"},"de":{"label":"Gültig bis","left":"noch {n} Tage","soon":"Läuft bald ab","urgent":"Läuft bald ab · ungenutzte Leckerlis verfallen automatisch","first":"Zuerst ablaufende Leckerlis werden automatisch verwendet"},"fr":{"label":"Valable jusqu’au","left":"{n} jours restants","soon":"Expire bientôt","urgent":"Expire bientôt · les friandises non utilisées expirent automatiquement","first":"Les friandises qui expirent le plus tôt sont utilisées en premier automatiquement"},"es":{"label":"Válido hasta","left":"{n} días restantes","soon":"Caduca pronto","urgent":"Caduca pronto · las golosinas sin usar caducan automáticamente","first":"Se usan primero automáticamente las golosinas que caducan antes"}})[lang]||null;
   const ui={"ko":["₩2,900","선택됨","선택하기","구매하기","구독하고 2배 받기","결제 이메일은 로그인 주소와 같아야 합니다. 결제 시점의 구독 여부가 적용됩니다.","이메일 로그인 후 구매할 수 있어요.","구독과 별도인 1회 결제입니다.","구매 후 7일 이내에 모두 미사용한 경우 전액 환불을 요청할 수 있어요."],"en":["$2.20","Selected","Choose","Buy","Subscribe for twice the treats","Pay with your sign-in email. Your subscription at payment determines the quantity.","Sign in to buy treats.","One-time purchase, separate from your subscription.","Check the refund terms at checkout before paying."],"ja":["¥360","選択中","選択する","購入する","定期購読でおやつが2倍","ログインと同じメールアドレスでお支払いください。決済時の購読状況で個数が決まります。","購入にはログインが必要です。","定期購読とは別の一回払いです。","お支払い前に返金条件をご確認ください。"],"zh":["NT$80","已選取","選擇","購買","訂閱享雙倍點心","請使用登入時的電子信箱付款。數量依付款時的訂閱狀態決定。","請先登入再購買。","單次付款，訂閱費另計。","付款前請先確認退款條件。"],"de":["2,10 €","Ausgewählt","Auswählen","Kaufen","Mit Abo doppelt so viele Leckerlis","Bezahle mit deiner Anmeldeadresse. Dein Abo zum Zahlungszeitpunkt bestimmt die Menge.","Melde dich zum Kauf an.","Einmalzahlung, unabhängig vom Abo.","Prüfe vor dem Kauf die Erstattungsbedingungen."],"fr":["2,10 €","Sélectionné","Choisir","Acheter","S’abonner pour doubler les friandises","Utilisez votre adresse de connexion. La quantité dépend de votre abonnement au moment du paiement.","Connectez-vous pour acheter.","Achat unique, en plus de l’abonnement.","Vérifiez les conditions de remboursement avant de payer."],"es":["2,10 €","Seleccionado","Elegir","Comprar","Suscríbete para recibir el doble","Paga con el correo de tu cuenta. La cantidad depende de tu suscripción al pagar.","Inicia sesión para comprar.","Pago único aparte de la suscripción.","Consulta las condiciones de reembolso antes de pagar."]}[lang], destination={"en":"https://buy.polar.sh/polar_cl_iB2kgCYVO4QtqQWQaeJFzXq6hXXInKm5sIiqs2BCPA5?locale=en&c=usd","ja":"https://buy.polar.sh/polar_cl_mTBOmsZYqIXbMpWzylmP4OQQ4rORgHaHcEmoJ1CEN8C?locale=ja&c=jpy","zh":"https://buy.polar.sh/polar_cl_UAmM7qZKCR7p6sNS996thDu8iNQMpuF6kktDT3L0Fds?locale=zh-TW&c=twd","de":"https://buy.polar.sh/polar_cl_w31zrYuQM4KeRcEZb5ZAS6rr1xH0Xj7Li2lO10gWLf8?locale=de&c=eur","fr":"https://buy.polar.sh/polar_cl_5546FbwNrEj3B4g5w9wO1QnuBPVBNZYGDBCmF1AZvHm?locale=fr&c=eur","es":"https://buy.polar.sh/polar_cl_IPVSr1CXsJdNAjvnW1bKawvYLyLoxwt2ByRCT0JcDNj?locale=es&c=eur","ko":""}[lang];
   let state = null, owner = '', generation = 0, active = false, busy = false;
   let dialog, body, opener, note = '', panel, loaded = false;
@@ -241,6 +243,13 @@
       '#kp-snacks header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;color:#17334e;padding:0;position:static}',
       '#kp-snacks p{font-size:16px;color:#314960;line-height:1.55;margin:10px 0}',
       '#kp-snacks .kp-snacks-summary{background:#fff5df;border-radius:14px;padding:12px;margin-top:12px}',
+      '#kp-snacks .kp-snack-buynote{display:block;margin:6px 0 2px;padding:7px 10px;border-radius:10px;border:1px solid #e0b25e;background:#fff7e0;color:#5f3a00;font-size:14.5px;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;overflow-wrap:anywhere}',
+      '#kp-snacks .kp-snack-dday{display:block;margin:10px 0 4px;padding:9px 12px;border-radius:12px;border:1.5px solid #7fb0c9;background:#eaf5fb;color:#0f3850;font-size:16px;font-weight:800;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}',
+      '#kp-snacks .kp-snack-dday b{display:inline;font-size:17.5px;font-weight:900;letter-spacing:0;color:inherit}',
+      '#kp-snacks .kp-snack-dday span{display:inline-block;margin-left:6px;font-size:15px;font-weight:800;color:inherit}',
+      '#kp-snacks .kp-snack-dday small{display:block;margin-top:3px;font-size:14px;font-weight:700;color:inherit;opacity:.85}',
+      '#kp-snacks .kp-snack-dday.is-soon{border-color:#d97b00;background:#fff1d2;color:#7a3a00}',
+      '#kp-snacks .kp-snack-dday.is-urgent{border-color:#c62828;background:#ffe1e1;color:#8c1010}',
       '#kp-snacks .kp-snacks-summary p{margin:4px 0 0;font-size:15px;color:#6a4121}',
       '#kp-snacks button,#kp-snacks a{border:1.5px solid #33536d;border-radius:12px;display:block;box-sizing:border-box;width:100%;min-height:46px;padding:9px 12px;margin:8px 0 0;background:#fff;color:#17334e;text-align:center;cursor:pointer;font:inherit;font-weight:700;white-space:normal;text-decoration:none;overflow-wrap:anywhere}',
       '#kp-snacks .primary{background:#163b5a;color:white}#kp-snacks a{color:#663e0a;background:#ffedc3;border-color:#a96820}',
@@ -376,6 +385,12 @@
         card.dataset.choice=String(choice);
         price.replaceChildren(card);
       }
+      /* 구매 버튼(간식 카드) 바로 아래에 90일 유효·D-90 카운트 1줄 (data-sale CSS 가 카드 내부 .kps-note 를 숨기므로 별도 노출) */
+      if (expiryBuy && !price.querySelector('.kp-snack-buynote')) {
+        const bn=node('p', expiryBuy, 'kp-snack-buynote');
+        bn.setAttribute('data-snack-buynote', '1');
+        price.append(bn);
+      }
     }
     {
       const units=member&&state.pack_units;
@@ -433,8 +448,21 @@
 
     } else {
       body.append(node('strong', t[4].replace('{n}', String(state.remaining))));
-      if (expiryNote) body.append(node('p', expiryNote));
       var __w1=Number(state.paid_expiring_1d||0), __w7=Number(state.paid_expiring_7d||0);
+      var __expMs=Date.parse(state.paid_expires_at||'');
+      if (expiryDday && Number(state.remaining_paid)>0 && Number.isFinite(__expMs)) {
+        /* D-day: 구매 시점(paid_at)+90일 만료 시각 기준. Worker 가 가장 먼저 만료되는 유료 간식의 expires_at 을 paid_expires_at 으로 내려준다. */
+        var __days=Math.max(0, Math.ceil((__expMs - Date.now()) / 86400000));
+        var __dday=node('div', '', 'kp-snack-dday' + (__days<=1 ? ' is-urgent' : (__days<=7 ? ' is-soon' : '')));
+        __dday.setAttribute('data-snack-dday', 'D-' + __days);
+        __dday.setAttribute('data-snack-dday-state', __days<=1 ? 'urgent' : (__days<=7 ? 'soon' : 'normal'));
+        __dday.append(node('b', expiryDday.label + ' D-' + __days + ' · ' + expiryDday.left.replace('{n}', String(__days))));
+        if (__days<=1) __dday.append(node('span', expiryDday.urgent));
+        else if (__days<=7) __dday.append(node('span', expiryDday.soon));
+        __dday.append(node('small', expiryDday.first));
+        body.append(__dday);
+      }
+      if (expiryNote) body.append(node('p', expiryNote));
       if (__w1>0) body.append(node('p', String(expiryWarn[1]||'').replace('{n}', String(__w1))));
       else if (__w7>0) body.append(node('p', String(expiryWarn[0]||'').replace('{n}', String(__w7))));
       if (!waiting) {

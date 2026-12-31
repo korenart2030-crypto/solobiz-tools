@@ -2,13 +2,13 @@
   'use strict';
   if (w.KPInline) return;
   var words={
-    ko:['광고','추천','AI 정밀 인생 리포트','선택이 어려울 때, 어떤 기준부터 세워야 할까요?','리포트 보기','마음에 걸리는 말, 어떻게 꺼내면 좋을까요?','다음 한 걸음, 어디서부터 시작할까요?'],
-    en:['Advertisement','Recommended','Personalized AI guidance','What matters most when you’re choosing between two paths?','See how it works','How could you start a difficult conversation?','What would be a good first step?'],
-    ja:['広告','おすすめ','AI 自己分析レポート','迷ったとき、何を基準に選びますか？','レポートの流れを見る','伝えにくいこと、どう切り出しますか？','最初の一歩はどこから？'],
-    zh:['廣告','推薦','和 AI 聊聊心事','面對兩難的選擇，該先想清楚什麼？','了解報告方式','心裡的話，該怎麼開口？','下一步，從哪裡開始好？'],
-    de:['Anzeige','Empfehlung','KI-Reflexionsbericht','Was zählt für dich, wenn du vor einer Entscheidung stehst?','Mehr erfahren','Wie sprichst du ein schwieriges Thema an?','Was wäre ein guter erster Schritt?'],
-    fr:['Publicité','À découvrir','Rapport IA de réflexion','Face à deux options, quels critères privilégier ?','Découvrir le service','Comment aborder un sujet délicat ?','Par où commencer pour avancer ?'],
-    es:['Publicidad','Recomendación','Informe de reflexión personal con IA','¿Qué pesa más cuando tienes que elegir entre dos caminos?','Ver cómo funciona','¿Cómo empezar una conversación difícil?','¿Cuál podría ser tu primer paso?']
+    ko:['광고','추천','AI 정밀 인생 리포트','사주·타로로 읽는 나의 성향과 강점 요약','리포트 보기','7가지 질문으로 정리하는 나만의 패턴 리포트','올해의 키워드와 관심사, 한 장으로 보기'],
+    en:['Advertisement','Recommended','AI Life Reflection Report','Your strengths and patterns in one AI report','View report','7 reflection prompts to map your current themes','Your year’s keywords and interests at a glance'],
+    ja:['広告','おすすめ','AI 自己分析レポート','四柱推命・タロットで読む自分の傾向と強み','レポートを見る','7つの問いで整理する自分だけのパターン','今年のキーワードと関心事を1枚で'],
+    zh:['廣告','推薦','AI 人生自我探索報告','用八字與塔羅整理你的個性與優勢','查看報告','7 個問題整理屬於你的個人模式','一張圖看懂今年的關鍵字與關注方向'],
+    de:['Anzeige','Empfehlung','KI-Reflexionsbericht','Deine Stärken und Muster in einem KI-Bericht','Bericht ansehen','7 Fragen für dein persönliches Themenprofil','Deine Jahres-Keywords und Interessen auf einen Blick'],
+    fr:['Publicité','À découvrir','Rapport IA de réflexion','Vos forces et tendances en un rapport IA','Voir le rapport','7 questions pour clarifier vos thèmes du moment','Vos mots-clés et intérêts de l’année en un coup d’œil'],
+    es:['Publicidad','Recomendación','Informe IA de reflexión','Tus fortalezas y patrones en un informe IA','Ver informe','7 preguntas para ordenar tus temas actuales','Tus palabras clave e intereses del año de un vistazo']
   };
   var path=location.pathname, loc=path.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
   var lang=(loc?loc[1]:d.documentElement.lang||'ko').slice(0,2).toLowerCase();
@@ -824,13 +824,13 @@
       { u: '/store/ko/#adfree-sub', t: '광고 없는 구독 월 ₩2,900 · 결제창 심사 준비 중', s: '광고 없는 구독 월 ₩2,900' }
     ],
     en: [
-      { u: '/play/fortune/en/consult/', t: 'AI life guidance · find your footing when a choice feels stuck', s: 'AI life guidance' },
+      { u: '/play/fortune/en/consult/', t: 'AI Life Reflection Report · your strengths and patterns in one AI report', s: 'AI Life Reflection Report' },
       { u: '/play/fortune/en/', t: 'Free horoscope for today · tarot and birth chart', s: 'Free horoscope & tarot' },
       { u: '/store/en/', t: 'Browse the best guides and webtoons', s: 'Best guides & webtoons' },
       { u: '/store/en/#adfree-sub', t: 'Ad-free subscription · $2.20/month', s: 'Ad-free subscription' }
     ],
     ja: [
-      { u: '/play/fortune/ja/consult/', t: 'AI 自己分析レポート · 迷ったときの判断の基準を整理', s: 'AI 自己分析レポート' },
+      { u: '/play/fortune/ja/consult/', t: 'AI 自己分析レポート · 7つの問いで整理する自分だけのパターン', s: 'AI 自己分析レポート' },
       { u: '/play/fortune/ja/', t: '今日の無料占い · タロット・星座', s: '今日の無料占い' },
       { u: '/store/ja/', t: '人気の教材・ウェブトゥーンを見る', s: '人気の教材・ウェブトゥーン' },
       { u: '/store/ja/#adfree-sub', t: '広告なしの月額プラン · ¥360/月', s: '広告なし月額プラン ¥360/月' }
@@ -842,7 +842,7 @@
       { u: '/store/zh/#adfree-sub', t: '無廣告月費方案 · NT$80/月', s: '無廣告月費方案 NT$80/月' }
     ],
     de: [
-      { u: '/play/fortune/de/consult/', t: 'KI-Reflexionsbericht · klare Kriterien bei schwierigen Entscheidungen', s: 'KI-Reflexionsbericht' },
+      { u: '/play/fortune/de/consult/', t: 'KI-Reflexionsbericht · Deine Stärken und Muster in einem KI-Bericht', s: 'KI-Reflexionsbericht' },
       { u: '/play/fortune/de/', t: 'Kostenloses Horoskop für heute · Tarot & Sternzeichen', s: 'Horoskop für heute' },
       { u: '/store/de/', t: 'Beliebte Ratgeber & Webtoons entdecken', s: 'Ratgeber & Webtoons' },
       { u: '/store/de/#adfree-sub', t: 'Werbefreies Abo · 2,10 €/Monat', s: 'Werbefreies Abo 2,10 €/Monat' }

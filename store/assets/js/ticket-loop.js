@@ -905,7 +905,7 @@
       def: "열람권 1장이면 이 책 전체를 30일 동안 바로 읽을 수 있어요. 단권 구매·구독은 기한이 없습니다.",
       exchange: '🎫 1장 → 게임머니 교환', exchangeNone: '교환할 열람권이 없어요. 아래 무료 받기로 1장 받으세요.',
       earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: "친구 초대", step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
-      missionT:"피클",missionS:"미션 링크를 누르고 20초 이상 머문 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.",missionB:"미션 시작",shareT:"친구 초대",shareS:"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",shareB:"친구 초대",shareCopied:"초대 링크를 복사했어요",
+      missionT:"피클",missionS:"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.",missionB:"미션 시작",shareT:"친구 초대",shareS:"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",shareB:"친구 초대",shareCopied:"초대 링크를 복사했어요",
 
 
       subT: '👑 무광고 구독 — 광고 0 · 잠금 없이 전부', subS: '광고를 100% 없애고 모든 책·웹툰을 열람권 없이 끝까지 봅니다.', subB: '✨ 무광고 구독 보기',
@@ -919,7 +919,7 @@
       def: "One pass opens this whole book for 30 days right away. A single purchase or subscription has no time limit.",
       exchange: '🎫 1 pass → exchange for game money', exchangeNone: 'No pass to exchange. Get 1 free below.',
       earnTitle: 'Get more free', step1: '① Free missions — just once', step2: "Invite friends", step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
-      missionT:"Pickle AI",missionS:"Tap the mission link, stay for at least 20 seconds, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).",missionB:"Start mission",shareT:"Invite friends",shareS:"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",shareB:"Invite friends",shareCopied:"Invite link copied",
+      missionT:"Pickle AI",missionS:"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).",missionB:"Start mission",shareT:"Invite friends",shareS:"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",shareB:"Invite friends",shareCopied:"Invite link copied",
 
 
       subT: '👑 Ad-free subscription — 0 ads · everything open', subS: 'Removes 100% of ads and opens every book & webtoon to the end without passes.', subB: '✨ See ad-free plans',
@@ -933,7 +933,7 @@
       def: "閲覧券1枚でこの本の全文を30日間すぐ読めます。単品購入・サブスクは期限がありません。",
       exchange: '🎫 1枚 → ゲームマネーに交換', exchangeNone: '交換できる閲覧券がありません。下の無料受取から1枚どうぞ。',
       earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: "友だちを招待", step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
-      missionT:"ピクル AI",missionS:"ミッションのリンクを開いて20秒以上とどまってからこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。",missionB:"ミッションを始める",shareT:"友だちを招待",shareS:"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",shareB:"友だちを招待",shareCopied:"招待リンクをコピーしました",
+      missionT:"ピクル AI",missionS:"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。",missionB:"ミッションを始める",shareT:"友だちを招待",shareS:"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",shareB:"友だちを招待",shareCopied:"招待リンクをコピーしました",
 
 
       subT: '👑 広告なしサブスク — 広告0・全部オープン', subS: '広告を100%消して、すべての本・ウェブトゥーンを閲覧券なしで最後まで。', subB: '✨ 広告なしプランを見る',
@@ -947,7 +947,7 @@
       def: "1 張閱覽券就能立即讀完整本書 30 天。單本購買、訂閱沒有期限。",
       exchange: '🎫 1張 → 兌換遊戲金幣', exchangeNone: '沒有可兌換的閱覽券，請從下方免費領取 1 張。',
       earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: "邀請朋友", step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
-      missionT:"解鎖所有遊戲的全部難度",missionS:"點開任務連結並停留至少 20 秒後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",missionB:"開始任務",shareT:"邀請朋友",shareS:"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",shareB:"邀請朋友",shareCopied:"已複製邀請連結",
+      missionT:"解鎖所有遊戲的全部難度",missionS:"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",missionB:"開始任務",shareT:"邀請朋友",shareS:"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",shareB:"邀請朋友",shareCopied:"已複製邀請連結",
 
 
       subT: '👑 無廣告訂閱 — 0 廣告・全部解鎖', subS: '移除 100% 廣告，所有書籍・條漫不用閱覽券就能看到最後。', subB: '✨ 查看無廣告方案',
@@ -961,7 +961,7 @@
       def: "Ein Lesepass öffnet dieses ganze Buch sofort für 30 Tage. Einzelkauf und Abo sind zeitlich unbefristet.",
       exchange: '🎫 1 Pass → in Spielgeld tauschen', exchangeNone: 'Kein Pass zum Tauschen. Hol dir unten einen gratis.',
       earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: "Freunde einladen", step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
-      missionT:"Alle Spielstufen freischalten",missionS:"Öffnen Sie den Missionslink, bleiben Sie mindestens 20 Sekunden und kehren Sie dann auf diese Seite zurück: Sie erhalten 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen. Einmal pro Konto.",missionB:"Aufgabe starten",shareT:"Freunde einladen",shareS:"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",shareB:"Freunde einladen",shareCopied:"Einladungslink kopiert",
+      missionT:"Alle Spielstufen freischalten",missionS:"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.",missionB:"Aufgabe starten",shareT:"Freunde einladen",shareS:"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",shareB:"Freunde einladen",shareCopied:"Einladungslink kopiert",
 
 
       subT: '👑 Werbefreies Abo — 0 Werbung · alles offen', subS: 'Entfernt 100 % der Werbung und öffnet jedes Buch & Webtoon ohne Pässe bis zum Ende.', subB: '✨ Werbefreie Tarife ansehen',
@@ -975,7 +975,7 @@
       def: "Un pass ouvre tout ce livre immédiatement pour 30 jours. L’achat à l’unité et l’abonnement sont sans limite de durée.",
       exchange: '🎫 1 passe → échanger contre de la monnaie de jeu', exchangeNone: "Aucun passe à échanger. Prenez-en un gratuitement ci-dessous.",
       earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: "Inviter des amis", step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
-      missionT:"Débloquer tous les niveaux de jeu",missionS:"Ouvrez le lien de la mission, restez au moins 20 secondes, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",missionB:"Lancer la mission",shareT:"Inviter des amis",shareS:"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",shareB:"Inviter des amis",shareCopied:"Lien d’invitation copié",
+      missionT:"Débloquer tous les niveaux de jeu",missionS:"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",missionB:"Lancer la mission",shareT:"Inviter des amis",shareS:"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",shareB:"Inviter des amis",shareCopied:"Lien d’invitation copié",
 
 
       subT: '👑 Abonnement sans pub — 0 pub · tout est ouvert', subS: 'Supprime 100 % de la publicité et ouvre chaque livre & webtoon sans passes.', subB: '✨ Voir les offres sans pub',
@@ -989,7 +989,7 @@
       def: "Un pase abre el libro completo al instante durante 30 días. La compra individual y la suscripción no tienen límite de tiempo.",
       exchange: '🎫 1 pase → cambiar por moneda de juego', exchangeNone: 'No hay pase para cambiar. Consigue uno gratis abajo.',
       earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: "Invita a tus amigos", step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
-      missionT:"Desbloquea todos los niveles de juego",missionS:"Abre el enlace de la misión, quédate al menos 20 segundos y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.",missionB:"Empezar misión",shareT:"Invita a tus amigos",shareS:"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",shareB:"Invita a tus amigos",shareCopied:"Enlace de invitación copiado",
+      missionT:"Desbloquea todos los niveles de juego",missionS:"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.",missionB:"Empezar misión",shareT:"Invita a tus amigos",shareS:"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",shareB:"Invita a tus amigos",shareCopied:"Enlace de invitación copiado",
 
 
       subT: '👑 Suscripción sin anuncios — 0 anuncios · todo abierto', subS: 'Elimina el 100 % de los anuncios y abre cada libro y webtoon sin pases.', subB: '✨ Ver planes sin anuncios',

@@ -2155,8 +2155,10 @@
     var out = [], start = sq;
     (function rec(b, s, p, caps, steps) {
       var found = false, r = s >> 3, c = s & 7;
-      for (var d = 0; d < 4; d++) {
-        var mr = r + ALL4[d][0], mc = c + ALL4[d][1], tr = r + 2 * ALL4[d][0], tc = c + 2 * ALL4[d][1];
+      /* v103 P1-4 (WCDF 1.18): 일반 말(man)은 전방 대각선 캡처만 — 킹만 4방향 캡처 */
+      var capDirs = Math.abs(p) === 2 ? ALL4 : (p === 1 ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]]);
+      for (var d = 0; d < capDirs.length; d++) {
+        var mr = r + capDirs[d][0], mc = c + capDirs[d][1], tr = r + 2 * capDirs[d][0], tc = c + 2 * capDirs[d][1];
         if (tr < 0 || tr > 7 || tc < 0 || tc > 7) continue;
         var mid = b[mr * 8 + mc], land = b[tr * 8 + tc];
         if (!mid || Math.sign(mid) === Math.sign(p) || land !== 0) continue;
