@@ -64,7 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Enregistré dans votre bibliothèque e-mail",
  "loginDone": "Relié à votre bibliothèque e-mail !",
  "checkoutTitle": "Commencer le Rapport IA de Réflexion",
- "taxNote": "Les prix s'entendent hors taxes. Selon votre pays de facturation, la taxe peut être calculée en sus ; le montant total définitif s'affiche avant de cliquer sur le bouton de paiement.",
+ "taxNote": "Le prix de 1,99 € s'entend TTC (TVA 20 % en France). Le pays de facturation fait foi — le montant total définitif s'affiche avant de cliquer sur le bouton de paiement.",
  "checkoutPriceLine": "1,99 € · 7 questions · jusqu’à 5 min de voix par question · 72 heures",
  "goPay": "Payer 1,99 € (TTC)",
  "goPayPending": "Page de paiement en préparation (bientôt disponible)",

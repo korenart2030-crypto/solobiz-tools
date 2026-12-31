@@ -64,7 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ Guardado en tu biblioteca de email",
  "loginDone": "¡Vinculado a tu biblioteca de email!",
  "checkoutTitle": "Empezar la Guía IA de Vida",
- "taxNote": "Los precios no incluyen impuestos. Según su país de facturación, el impuesto puede calcularse aparte; el importe total definitivo se muestra antes de pulsar el botón de pago.",
+ "taxNote": "El precio de 1,99 € incluye el IVA (21 % en España). El país de facturación determina el impuesto — el importe total definitivo se muestra antes de pulsar el botón de pago.",
  "checkoutPriceLine": "1,99 € · 7 preguntas · hasta 5 min de voz por pregunta · 72 horas",
  "goPay": "Pagar 1,99 € (IVA incl.)",
  "goPayPending": "Página de pago en preparación (próximamente)",

@@ -64,7 +64,7 @@ window.CONSULT_I18N = {
  "savedBadge": "✓ In Ihrer E-Mail-Ablage gespeichert",
  "loginDone": "Mit Ihrer E-Mail-Ablage verbunden!",
  "checkoutTitle": "KI-Reflexionsbericht starten",
- "taxNote": "Die Preise verstehen sich zzgl. Steuern. Je nach Rechnungsland kann die Steuer an der Kasse gesondert berechnet werden; der endgültige Gesamtbetrag wird vor dem Klick auf die Zahlungsschaltfläche angezeigt.",
+ "taxNote": "Der Preis von 1,99 € versteht sich inkl. MwSt. (19 % in Deutschland). Maßgeblich ist das Rechnungsland — den endgültigen Gesamtbetrag sehen Sie an der Kasse vor dem Bezahlen.",
  "checkoutPriceLine": "1,99 € · 7 Fragen · bis 5 Min. Sprache pro Frage · 72 Stunden",
  "goPay": "1,99 € bezahlen (inkl. MwSt.)",
  "goPayPending": "Zahlungsseite in Vorbereitung (bald verfügbar)",
