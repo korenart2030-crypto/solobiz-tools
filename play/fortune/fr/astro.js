@@ -389,8 +389,8 @@
     // numerology
     var lp = lifePath(y, m, d);
     var bday = birthdayNumber(d);
-    var py2026 = personalYear(y, m, d, 2026);
     var py2027 = personalYear(y, m, d, 2027);
+    var py2028 = personalYear(y, m, d, 2028);
 
     // now / transits
     var now = nowOverride ? new Date(nowOverride) : new Date();
@@ -434,13 +434,13 @@
     var mercRetro = norm180(mercNext - mercNow) < 0;
 
     // this month
-    var curYear = now.getUTCFullYear(), curMonth = now.getUTCMonth() + 1;
+    var curYear = now.getFullYear(), curMonth = now.getMonth() + 1;
     var pyCur = personalYear(y, m, d, curYear);
     var pMonth = personalMonth(pyCur, curMonth);
     var sunTrSign = trSun.sign;
 
-    // quarters: 2026 Q4 + 2027 Q1..Q4
-    var qDefs = [{ y: 2026, q: 4 }, { y: 2027, q: 1 }, { y: 2027, q: 2 }, { y: 2027, q: 3 }, { y: 2027, q: 4 }];
+    // quarters: 2027 Q1..Q4 + 2028 Q1
+    var qDefs = [{ y: 2027, q: 1 }, { y: 2027, q: 2 }, { y: 2027, q: 3 }, { y: 2027, q: 4 }, { y: 2028, q: 1 }];
     var quarters = [];
     for (var qi = 0; qi < qDefs.length; qi++) {
       var qy = qDefs[qi].y, qn = qDefs[qi].q;
@@ -477,7 +477,7 @@
       elements: elPct, modalities: modPct, domEl: domEl, lowEl: lowEl,
       aspects: keyAspects,
       numerology: {
-        lifePath: lp, birthday: bday, py2026: py2026, py2027: py2027,
+        lifePath: lp, birthday: bday, py2027: py2027, py2028: py2028,
         personalYear: pyCur, personalMonth: pMonth, month: curMonth
       },
       today: {
@@ -493,7 +493,7 @@
     // Eastern Four Pillars bonus (reuse existing shared engine when available)
     if (g.FortuneEngine && g.FortuneEngine.computePillars) {
       try {
-        if (y >= 1920 && y <= 2026) {
+        if (y >= 1920 && y <= 2027) {
           var chart = g.FortuneEngine.computePillars({
             y: y, m: m, d: d,
             hour: timeKnown ? (input.hour | 0) : null,

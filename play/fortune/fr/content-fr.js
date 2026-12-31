@@ -4,17 +4,17 @@ window.WESTERN_CONTENT.fr = {
  "dateLocale": "fr-FR",
  "meta": {
   "title": "Thème astral & Numérologie — Astrologie gratuite : Soleil, Lune & Ascendant",
-  "desc": "Entrez votre date, heure et lieu de naissance pour une lecture astrologique gratuite de niveau expert : signes solaire, lunaire et ascendant, thème complet, équilibre des éléments, nombre de chemin de vie, amour, carrière, bien-être, transits du jour, perspectives trimestrielles 2026–2027 et retour de Saturne. Sans inscription."
+  "desc": "Entrez votre date, heure et lieu de naissance pour une lecture astrologique gratuite de niveau expert : signes solaire, lunaire et ascendant, thème complet, équilibre des éléments, nombre de chemin de vie, amour, carrière, bien-être, transits du jour, perspectives trimestrielles 2027–2028 et retour de Saturne. Sans inscription."
  },
  "brand": {
   "name": "KORENART PRESS",
   "sub": "Astrologie occidentale · Thème astral · Numérologie",
   "heroTitle": "Votre thème astral, lu comme par un véritable astrologue",
-  "heroSub": "Soleil, Lune et Ascendant, votre thème complet, l'équilibre des éléments et votre nombre de chemin de vie — plus les transits du jour, une feuille de route 2026–2027 et votre retour de Saturne. Calculé dans votre navigateur à partir de votre date, heure et lieu de naissance. Gratuit, sans inscription.",
+  "heroSub": "Soleil, Lune et Ascendant, votre thème complet, l'équilibre des éléments et votre nombre de chemin de vie — plus les transits du jour, une feuille de route 2027–2028 et votre retour de Saturne. Calculé dans votre navigateur à partir de votre date, heure et lieu de naissance. Gratuit, sans inscription.",
   "chips": [
    "Soleil · Lune · Ascendant",
    "Thème complet · éléments · numérologie",
-   "Aujourd'hui · Ce mois · 2026–2027",
+   "Aujourd'hui · Ce mois · 2027–2028",
    "100 % gratuit · sans compte"
   ]
  },
@@ -76,7 +76,7 @@ window.WESTERN_CONTENT.fr = {
   "tier2": "Niveau 2 · Piliers de vie",
   "tier2Sub": "Le même thème appliqué à l'amour, au travail et à l'argent, au corps et au rythme — et aux forces sur lesquelles vous vous appuyez.",
   "tier3": "Niveau 3 · Feuille de route",
-  "tier3Sub": "Ce que le ciel fait en ce moment, ce mois-ci, trimestre par trimestre jusqu'en 2027 — et les grands tournants de votre vie.",
+  "tier3Sub": "Ce que le ciel fait en ce moment, ce mois-ci, trimestre par trimestre jusqu'en 2028 — et les grands tournants de votre vie.",
   "sun": "Soleil",
   "moon": "Lune",
   "rising": "Ascendant",
@@ -173,7 +173,7 @@ window.WESTERN_CONTENT.fr = {
   "monthSunHouseTpl": "Il traverse votre maison de {area} : c'est là que se porte l'attention du mois.",
   "monthPersonalTpl": "Mois personnel {n} — {title}. {text}",
   "moonDatesTpl": "La Pleine Lune du {full} amène quelque chose à maturité ; la Nouvelle Lune du {new} ouvre une page blanche.",
-  "quarterTitle": "🗓 Perspectives trimestrielles 2026 / 2027",
+  "quarterTitle": "🗓 Perspectives trimestrielles 2027 / 2028",
   "quarterSub": "Jupiter élargit un domaine de votre vie pendant que Saturne en teste un autre. Voici la route, trimestre après trimestre.",
   "quarterName": "{year} · T{q}",
   "nowBadge": "Maintenant",
@@ -201,7 +201,7 @@ window.WESTERN_CONTENT.fr = {
   "saturnNone": "Aucun retour de Saturne ne tombe dans les prochaines décennies de notre champ de calcul.",
   "personalCycleTitle": "Cycle des années personnelles",
   "personalCycleSub": "La numérologie avance par vagues de neuf ans : chaque année personnelle porte un thème.",
-  "personalCycleBody": "2026 est pour vous une année personnelle {y2026} ({t2026}) ; 2027 passe à l'année personnelle {y2027} ({t2027}).",
+  "personalCycleBody": "2027 est pour vous une année personnelle {y2027} ({t2027}) ; 2028 passe à l'année personnelle {y2028} ({t2028}).",
   "personalYears": {
    "1": {
     "title": "Nouveau départ",
@@ -797,7 +797,7 @@ window.WESTERN_CONTENT.fr = {
   "usefulUnknown": "Aucun élément d'équilibre n'a pu être déterminé pour cette date.",
   "yearAheadTitle": "2027 — Année de la Chèvre (Ding-Wei · Chèvre de Feu)",
   "yearAheadBody": "2027 est l'année de la Chèvre, avec le Feu comme élément de tige. Elle favorise la douceur, la créativité, le soin et les relations stables plutôt que la force brute — une bonne année pour affiner, nicher et nourrir ce que vous avez bâti.",
-  "rangeNote": "L'onglet oriental est disponible pour les années de naissance de 1920 à 2026.",
+  "rangeNote": "L'onglet oriental est disponible pour les années de naissance de 1920 à 2027.",
   "note": "Les Quatre Piliers orientaux sont montrés en bonus par curiosité. Lisez-les avec votre thème occidental — deux langages pour le même moment de naissance."
  },
  "cj": {

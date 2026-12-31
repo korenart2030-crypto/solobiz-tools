@@ -137,7 +137,7 @@
   function addOpt(sel, val, text) { var o = doc.createElement('option'); o.value = String(val); o.textContent = text; sel.appendChild(o); }
   function initForm() {
     var ySel = $('#birth-year'), mSel = $('#birth-month'), dSel = $('#birth-day');
-    for (var y = 1919; y <= 2026; y++) addOpt(ySel, y, y + (LANG === 'ko' ? '년' : LANG === 'ja' || LANG === 'zh' ? '年' : ''));
+    for (var y = 1919; y <= 2027; y++) addOpt(ySel, y, y + (LANG === 'ko' ? '년' : LANG === 'ja' || LANG === 'zh' ? '年' : ''));
     ySel.value = '1980';
     for (var m = 1; m <= 12; m++) addOpt(mSel, m, m + (LANG === 'ko' ? '월' : LANG === 'ja' || LANG === 'zh' ? '月' : ''));
     /* 시간대 옵션 — 기존 9개 지역명 + 나머지 표준/서머타임 오프셋(브라우저 시간대 자동 계산용) */
@@ -268,7 +268,7 @@
     e.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function validate(input) {
-    if (input.y < 1919 || input.y > 2026) return T.ui.errYear;
+    if (input.y < 1919 || input.y > 2027) return T.ui.errYear;
     var chk = E.computePillars({ y: input.y, m: input.m, d: input.d, hour: input.timeUnknown ? null : input.hour, minute: input.timeUnknown ? 0 : input.minute, tz: input.tz, calendar: input.calendar, leap: input.leap });
     if (!chk.ok) return chk.error === 'bad_lunar' ? T.ui.errLunarDay : T.ui.errDate;
     if (!input.timeUnknown && (input.hour === null || input.minute === null)) return T.ui.errTime;
@@ -472,24 +472,24 @@
     html += '<p class="yong-rule">' + esc(cp.summary.yongRule) + (cp.summary.johooName ? ' ' + esc(cp.summary.johooLine) : '') + '</p></section>';
     html += '<div class="ad-slot" id="ad-mid"></div>';
 
-    /* 3) 목차 앵커 + 1페이지 연속 리포트 (탭 클릭 없이 오늘→올해→2027→평생→도표) */
+    /* 3) 목차 앵커 + 1페이지 연속 리포트 (탭 클릭 없이 오늘→올해→2028→평생→도표) */
     html += '<nav class="toc" id="report-toc" aria-label="' + esc(T.ui.tocLabel || '') + '">';
-    [['#panel-today', T.nav.today], ['#panel-y2026', T.nav.thisYear], ['#panel-y2027', T.nav.nextYear], ['#panel-life', T.nav.life], ['#sec-zodiac', T.nav.zodiac]].forEach(function (x) {
+    [['#panel-today', T.nav.today], ['#panel-y2027', T.nav.thisYear], ['#panel-y2028', T.nav.nextYear], ['#panel-life', T.nav.life], ['#sec-zodiac', T.nav.zodiac]].forEach(function (x) {
       html += '<a class="toc__btn" href="' + x[0] + '">' + esc(x[1]) + '</a>';
     });
     if (r.affiliate) html += '<a class="toc__btn toc__btn--gold" href="#sec-partner">' + esc(T.nav.partner) + '</a>';
     html += '</nav>';
 
     html += renderPeriodPanel('today', r.today, r, 1);
-    html += renderPeriodPanel('y2026', r.thisYear, r, 2);
-    html += renderPeriodPanel('y2027', r.nextYear, r, 3);
+    html += renderPeriodPanel('y2027', r.thisYear, r, 2);
+    html += renderPeriodPanel('y2028', r.nextYear, r, 3);
     html += renderPeriodPanel('life', r.life, r, 4);
 
     /* 4) 별자리 + 휠 */
     html += '<section class="sec" id="sec-zodiac">';
     html += '<h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.zodiacTitle) + '</h2>';
     html += '<p class="sec__lead">' + esc(T.sections.zodiacSub) + '</p>';
-    html += '<div class="zodiac-grid"><div class="zodiac-txt"><b class="z-name">' + esc(cp.zodiac.name) + '</b><p>' + esc(cp.zodiac.line) + '</p><p class="z-2027">' + esc(cp.zodiac.y2027) + '</p></div><div class="wheel-wrap"><b class="viz-t wheel-cap">' + esc(T.sections.wheelTitle) + '</b><p class="viz-sub">' + esc(T.sections.wheelSub) + '</p>' + Dg.wheel(cp, T, LANG) + '</div></div></section>';
+    html += '<div class="zodiac-grid"><div class="zodiac-txt"><b class="z-name">' + esc(cp.zodiac.name) + '</b><p>' + esc(cp.zodiac.line) + '</p><p class="z-2028">' + esc(cp.zodiac.y2028) + '</p></div><div class="wheel-wrap"><b class="viz-t wheel-cap">' + esc(T.sections.wheelTitle) + '</b><p class="viz-sub">' + esc(T.sections.wheelSub) + '</p>' + Dg.wheel(cp, T, LANG) + '</div></div></section>';
 
     /* 5) 관련 책 / 놀이터 */
     html += '<section class="sec" id="sec-related">';
@@ -887,7 +887,7 @@
         h += '</ul>';
       }
       h += '</div>';
-    } else if (key === 'y2026' || key === 'y2027') {
+    } else if (key === 'y2027' || key === 'y2028') {
       h += '<div class="viz-card viz-card--month"><b class="viz-t">' + esc(B.fill(T.sections.monthsTitle, { year: p.year })) + '</b><p class="viz-sub">' + esc(T.sections.monthsSub) + '</p>' + Dg.monthly(p, T, LANG) + '';
       h += '<div class="month-chips"><span class="mchip mchip--best">' + esc(T.annual.bestMonths) + ': ' + esc(p.bestMonths.map(function (m) { return m.label; }).join(' · ')) + '</span><span class="mchip mchip--care">' + esc(T.annual.careMonths) + ': ' + esc(p.careMonths.map(function (m) { return m.label; }).join(' · ')) + '</span></div>';
       if (p.curMonth) h += '<p class="cur-month">' + esc(p.curMonth.label + ' (' + p.curMonth.gz + ') — ' + p.curMonth.score + T.tierSeparator + T.tierNames[p.curMonth.tier]) + '</p>';

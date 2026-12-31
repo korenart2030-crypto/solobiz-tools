@@ -114,7 +114,7 @@
       solar = { y: inp.y, m: inp.m, d: inp.d };
     }
     var sOrd = ordinalOf(solar.y, solar.m, solar.d);
-    if (sOrd < ordinalOf(1920, 1, 1) || sOrd > ordinalOf(2026, 12, 31)) return { ok: false, error: 'out_of_range' };
+    if (sOrd < ordinalOf(1920, 1, 1) || sOrd > ordinalOf(2027, 12, 31)) return { ok: false, error: 'out_of_range' };
 
     var unknown = (inp.hour === null || inp.hour === undefined || inp.hour === '');
     var hour = unknown ? null : (inp.hour | 0);

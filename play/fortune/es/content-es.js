@@ -4,17 +4,17 @@ window.WESTERN_CONTENT.es = {
  "dateLocale": "es-ES",
  "meta": {
   "title": "Carta natal y Numerología — Astrología gratis: Sol, Luna y Ascendente",
-  "desc": "Introduce tu fecha, hora y lugar de nacimiento para una lectura astrológica gratuita de nivel experto: signos solar, lunar y ascendente, carta completa, equilibrio de elementos, número de camino de vida, amor, carrera, bienestar, tránsitos de hoy, perspectivas trimestrales 2026–2027 y retorno de Saturno. Sin registro."
+  "desc": "Introduce tu fecha, hora y lugar de nacimiento para una lectura astrológica gratuita de nivel experto: signos solar, lunar y ascendente, carta completa, equilibrio de elementos, número de camino de vida, amor, carrera, bienestar, tránsitos de hoy, perspectivas trimestrales 2027–2028 y retorno de Saturno. Sin registro."
  },
  "brand": {
   "name": "KORENART PRESS",
   "sub": "Astrología occidental · Carta natal · Numerología",
   "heroTitle": "Tu carta natal, leída como por un astrólogo de verdad",
-  "heroSub": "Sol, Luna y Ascendente, tu carta completa, equilibrio de elementos y número de camino de vida — además de los tránsitos de hoy, una hoja de ruta 2026–2027 y tu retorno de Saturno. Calculado en tu navegador a partir de tu fecha, hora y lugar de nacimiento. Gratis, sin registro.",
+  "heroSub": "Sol, Luna y Ascendente, tu carta completa, equilibrio de elementos y número de camino de vida — además de los tránsitos de hoy, una hoja de ruta 2027–2028 y tu retorno de Saturno. Calculado en tu navegador a partir de tu fecha, hora y lugar de nacimiento. Gratis, sin registro.",
   "chips": [
    "Sol · Luna · Ascendente",
    "Carta completa · elementos · numerología",
-   "Hoy · Este mes · 2026–2027",
+   "Hoy · Este mes · 2027–2028",
    "100 % gratis · sin cuenta"
   ]
  },
@@ -76,7 +76,7 @@ window.WESTERN_CONTENT.es = {
   "tier2": "Nivel 2 · Pilares de vida",
   "tier2Sub": "La misma carta aplicada al amor, al trabajo y al dinero, al cuerpo y al ritmo — y a las fortalezas en las que te apoyas.",
   "tier3": "Nivel 3 · Hoja de ruta",
-  "tier3Sub": "Lo que hace el cielo ahora, este mes, trimestre a trimestre hasta 2027 — y los grandes giros de tu vida.",
+  "tier3Sub": "Lo que hace el cielo ahora, este mes, trimestre a trimestre hasta 2028 — y los grandes giros de tu vida.",
   "sun": "Sol",
   "moon": "Luna",
   "rising": "Ascendente",
@@ -173,7 +173,7 @@ window.WESTERN_CONTENT.es = {
   "monthSunHouseTpl": "Recorre tu casa de {area}: allí aterriza la atención del mes.",
   "monthPersonalTpl": "Mes personal {n} — {title}. {text}",
   "moonDatesTpl": "La Luna llena del {full} lleva algo a su punto; la Luna nueva del {new} abre una página limpia.",
-  "quarterTitle": "🗓 Perspectivas trimestrales 2026 / 2027",
+  "quarterTitle": "🗓 Perspectivas trimestrales 2027 / 2028",
   "quarterSub": "Júpiter expande un área de tu vida mientras Saturno prueba otra. Aquí está el camino, trimestre a trimestre.",
   "quarterName": "{year} · T{q}",
   "nowBadge": "Ahora",
@@ -201,7 +201,7 @@ window.WESTERN_CONTENT.es = {
   "saturnNone": "No hay ningún retorno de Saturno en las próximas décadas dentro de nuestro rango de cálculo.",
   "personalCycleTitle": "Ciclo de años personales",
   "personalCycleSub": "La numerología avanza en olas de nueve años: cada año personal lleva un tema.",
-  "personalCycleBody": "2026 es para ti un año personal {y2026} ({t2026}); 2027 pasa a año personal {y2027} ({t2027}).",
+  "personalCycleBody": "2027 es para ti un año personal {y2027} ({t2027}); 2028 pasa a año personal {y2028} ({t2028}).",
   "personalYears": {
    "1": {
     "title": "Nuevo comienzo",
@@ -797,7 +797,7 @@ window.WESTERN_CONTENT.es = {
   "usefulUnknown": "No se pudo determinar un elemento de equilibrio para esta fecha.",
   "yearAheadTitle": "2027 — Año de la Cabra (Ding-Wei · Cabra de Fuego)",
   "yearAheadBody": "2027 es el año de la Cabra, con el Fuego como elemento de tallo. Favorece la suavidad, la creatividad, el cuidado y las relaciones estables por encima de la fuerza bruta — un buen año para afinar, anidar y cuidar lo que has construido.",
-  "rangeNote": "La pestaña oriental está disponible para años de nacimiento de 1920 a 2026.",
+  "rangeNote": "La pestaña oriental está disponible para años de nacimiento de 1920 a 2027.",
   "note": "Los Cuatro Pilares orientales se muestran como bonus por curiosidad. Léelos junto a tu carta occidental — dos lenguajes para el mismo momento de nacimiento."
  },
  "cj": {

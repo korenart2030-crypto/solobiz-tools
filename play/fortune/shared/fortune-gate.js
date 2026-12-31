@@ -265,7 +265,7 @@
   function gateEls(root, type) {
     var sels = (type === 'west')
       ? ['#sec-pillars', '#sec-timing', '#tab-east', '#tabbtn-east']
-      : ['#sec-blunt', '#report-toc', '#panel-today', '#panel-y2026', '#panel-y2027', '#panel-life'];
+      : ['#sec-blunt', '#report-toc', '#panel-today', '#panel-y2027', '#panel-y2028', '#panel-life'];
     var out = [];
     for (var i = 0; i < sels.length; i++) {
       var el = root.querySelector(sels[i]) || doc.querySelector(sels[i]);
