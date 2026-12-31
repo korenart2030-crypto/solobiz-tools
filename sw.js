@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v103-20261231kcp_games';
+const CACHE = 'korenart-pwa-v105-20261231wave3mega';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -36,10 +36,10 @@ const CORE = [
   '/store/assets/js/my-shortcuts.js?v=ka20-8eb05744b0ef5a45',
   '/store/assets/js/email-gate.js?v=ka20-6a74f16a4781bd33',
   '/assets/js/monetize-config.js?v=ka20-0a25f252b65327e8',
-  '/assets/js/monetize.js?v=ka20-0a0924ac5609a18d',
+  '/assets/js/monetize.js?v=ka20-9feaa847a536289b',
   '/store/assets/js/member-config.js?v=ka20-5477909e2ab0f137',
   '/store/assets/js/member-data.js?v=ka20-6b31d9d14ee7fc4a',
-  '/store/assets/js/member.fn1.js?v=ka20-25f979c70bd4a645',
+  '/store/assets/js/member.fn1.js?v=ka20-781f14160db996d0',
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-031fa41a04f3697c',
@@ -175,10 +175,12 @@ const PAGE_REVISIONS = {
   "/store/assets/js/my-shortcuts.js": "ka20-8eb05744b0ef5a45",
   "/store/assets/js/email-gate.js": "ka20-6a74f16a4781bd33",
   "/assets/js/monetize-config.js": "ka20-0a25f252b65327e8",
-  "/assets/js/monetize.js": "ka20-0a0924ac5609a18d",
+  "/assets/js/monetize.js": "ka20-9feaa847a536289b",
+  "/assets/house-line.css": "ka20-2360441fd424fa3f",
+  "/assets/house-line.js": "ka20-8b9c32f69b928a0e",
   "/store/assets/js/member-config.js": "ka20-5477909e2ab0f137",
   "/store/assets/js/member-data.js": "ka20-6b31d9d14ee7fc4a",
-  "/store/assets/js/member.fn1.js": "ka20-25f979c70bd4a645",
+  "/store/assets/js/member.fn1.js": "ka20-781f14160db996d0",
   "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
   "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
   "/pet/shared/pet-live-adapter.js": "ka20-031fa41a04f3697c",
@@ -203,7 +205,7 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/de.js": "ka20-233d8667901ef3ed",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-0d2a3af96129db80",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-d75256bf7370897f",
-  "/play/fortune/shared/consult.js": "ka20-713e4eb1be3be40e",
+  "/play/fortune/shared/consult.js": "ka20-1f4ae830169e5b22",
   "/store/assets/js/app.js": "ka20-98e59944855875b6",
   "/pet/shared/pet-app.js": "ka20-301ee411d9dbcde7",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",

@@ -3168,11 +3168,17 @@
   function mountProductHub() {
     var pi = pathInfo();
     if (pi.type !== "product") return;
-    if (document.getElementById("km-uxhub")) return;
+    /* 2026-12-31 P0-1 — pickleClaimed()(서버 D1 pickle_bonus.granted) 가 true 가 된 뒤 남아 있는 AI 미션 단계는 내리고 다시 그린다. */
+    var curHub = document.getElementById("km-uxhub");
+    if (curHub) {
+      if (curHub.dataset.step === "ai" && missionAiDone()) { if (curHub.parentNode) curHub.parentNode.removeChild(curHub); }
+      else return;
+    }
     var body = document.querySelector(".pdone__body");
     if (!body) return;
     var lang = currentLang();
     var m = state.member || {}, reader = readerSlugFor(pi.slug);
+    var aiClaimed = missionAiDone();
     if (isAdFree() || isLocalUnlocked(reader) || isLocalUnlocked(pi.slug) ||
         [m.owned_slugs, m.unlocked_slugs].some(function (items) {
           return Array.isArray(items) && (items.indexOf(pi.slug) >= 0 || items.indexOf(reader) >= 0);
@@ -3192,7 +3198,7 @@
     if (!missionEmailDone()) {
       sec.dataset.step='email';
       sec.innerHTML='<p>'+esc(words[0])+'</p><button type="button" data-km-act="signup" data-km-lang="'+esc(lang)+'" data-km-slug="'+esc(pi.slug)+'">'+esc(words[1])+'</button>';
-    } else if (!missionAiDone() && aiMissionCfg(lang) && !document.getElementById('km-ai-mission')) {
+    } else if (!aiClaimed && aiMissionCfg(lang) && !document.getElementById('km-ai-mission')) {
       sec.dataset.step='ai';
       sec.innerHTML=aiMissionCardHtml(lang);
     } else if (m.referral_link && !missionShareDone() && !document.getElementById('km-share-end')) {
@@ -4140,6 +4146,13 @@
       mountProductCta();
       refreshGates();
       refreshInlineGates();
+      /* 2026-12-31 P0-1 — 서버 D1 pickle_bonus.granted 가 늦게 도착(kp:tickets-changed)해도 상품 상세 미션 박스(#km-uxhub)를
+         다시 그려, 완료 계정에선 AI 미션 카드를 즉시 내리고 그 자리를 다음 단계(친구 초대)에 맡긴다. */
+      if (pi.type === 'product') {
+        var uxh = document.getElementById('km-uxhub');
+        if (uxh && uxh.parentNode) uxh.parentNode.removeChild(uxh);
+        try { mountProductHub(); } catch (e) {}
+      }
     });
     /* PR #103S — 일반 로드·새로고침·뒤로가기(bfcache) 모두에서 토큰이 있으면 action=me 1회 즉시 동기화 */
     function syncMeOnce(force) {

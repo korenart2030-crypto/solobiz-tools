@@ -36,10 +36,17 @@
      2026-12-30 — 해외 6개국 AI 상담 전용 PayPal Checkout(분리 결제): CFG.paypal.enabled===true && clientId 일 때만 켜진다(기본 OFF).
      OFF 면 이 함수의 결과가 이전과 100% 같아 기존 '심사 준비 중' 문구·비활성 CTA 가 그대로 유지된다. */
   var PAYPAL_AI_CURRENCIES = { en: 'USD', ja: 'JPY', zh: 'TWD', de: 'EUR', fr: 'EUR', es: 'EUR' };
+  /* 2026-12-31 Wave 3 — paypal.locales 허용목록(예: ['en'])에 든 언어에서만 켠다(목록이 없으면 OFF = fail-closed).
+     → ja·zh·ko·de·fr·es 에서 PayPal 버튼은 절대 노출되지 않는다. */
   function paypalReady() {
     var p = CFG.paypal;
     return LANG !== 'ko' && !!p && p.enabled === true && typeof p.clientId === 'string' && p.clientId.length > 0 &&
+      Array.isArray(p.locales) && p.locales.indexOf(LANG) !== -1 &&
       Object.prototype.hasOwnProperty.call(PAYPAL_AI_CURRENCIES, LANG);
+  }
+  /* 2026-12-31 Wave 3 — Pocketsflow 버튼(#cGoPay)이 켜진 언어인지. en 은 PayPal 과 공존 표시한다. */
+  function pocketsflowReady() {
+    return Array.isArray(CFG.pocketsflow) && CFG.pocketsflow.indexOf(LANG) !== -1;
   }
   function koPgSoon() {
     if (LANG === 'ko') return !(CFG.checkout && CFG.checkout.ko);
@@ -413,7 +420,9 @@
       setTimeout(function(){if(message.isConnected&&!message.closest('[hidden],dialog:not([open])'))location.assign(dest.href);},650);
       return true;
     }
-    frame.setAttribute('allow','payment');frame.title=label||dest.hostname;
+    /* 2026-12-31 — iframe title 은 호버 시 브라우저 네이티브 툴팁으로 결제 입력칸 위에 겹쳤다.
+       접근성 이름은 aria-label 로 유지하고 title(툴팁)은 제거한다. */
+    frame.setAttribute('allow','payment');frame.setAttribute('aria-label',label||dest.hostname);
     frame.style.cssText='display:block;border:0;width:100%;height:min(68dvh,660px);background:white';frame.src=dest.href;
     frame.className='kp-payment-frame';container.replaceChildren(frame);
     frame.scrollIntoView({block:'nearest'});return frame;
@@ -440,7 +449,8 @@
     restoreSession();
   });
   function onGoPay() {
-    if (paypalReady()) return; /* 2026-12-30 — PayPal 활성 시 CTA 는 PayPal 버튼이 담당(#cGoPay 숨김) */
+    if (paypalReady() && !pocketsflowReady()) return; /* 2026-12-31 Wave 3 — PayPal 단독 언어에서만 CTA 를 PayPal 에 양보.
+       Pocketsflow 공존 언어(en)에서는 #cGoPay 가 Pocketsflow 결제를 계속 실행한다. */
     var btn = $('#cGoPay'), err = $('#cPayPending');
     if (!btn || btn.disabled || payment) return;
     stopConsultAudio();
@@ -489,9 +499,12 @@
       if (target.protocol !== 'https:' || target.username || target.password || target.port ||
           !(target.hostname === 'pocketsflow.com' || target.hostname.endsWith('.pocketsflow.com'))) throw new Error();
       clearTimeout(request.timer);
-      if (!handoff(target.href)) throw Error();
-
-      stopPayment();
+      /* 2026-12-31 — Pocketsflow 체크아웃은 인페이지 iframe 모달 대신 같은 탭의 단독 호스팅 페이지로 이동한다.
+         단독 호스팅에서만 Google Pay · Apple Pay · 저장 카드 · 저장 이메일 자동입력(3단 간편결제)이 100% 뜨고,
+         모바일 팝업 차단도 0이다. 결제 성공 시 Worker 가 successUrl(?order_id=pf-…) 로 복귀시켜 boot() 의 redeem 경로를 타고,
+         취소 시 cancelUrl 로 consult 페이지에 돌아온다. 뒤로가기도 모달을 닫은 상태의 consult 페이지로 돌아온다. */
+      location.assign(target.href);
+      closeModal();
     }).catch(function () {
       if (payment !== request) return;
       stopPayment();
@@ -515,7 +528,9 @@
     var box = $('#cPaypalBox'), go = $('#cGoPay');
     if (!box) return;
     box.hidden = false;
-    if (go) go.hidden = true;
+    /* 2026-12-31 Wave 3 — Pocketsflow 가 켜진 언어(en)는 #cGoPay 를 숨기지 않고 Pocketsflow 버튼 + PayPal 버튼을 공존 표시.
+       Pocketsflow 가 꺼진 언어(PayPal 단독)에서만 #cGoPay 를 숨긴다. */
+    if (go && !pocketsflowReady()) go.hidden = true;
     var note = $('#cPaypalNote');
     if (note) note.textContent = D.paypalNote || D.checkoutPriceLine || '';
     if (g.paypal && g.paypal.Buttons) { renderPaypalButtons(); return; }

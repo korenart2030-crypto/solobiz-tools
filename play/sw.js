@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v96-20261231kcp_games';
+const CACHE = 'korenart-play-pwa-v98-20261231wave3mega';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -316,7 +316,9 @@ const PAGE_REVISIONS = {
   "/play/talk/shared/sub-modal.ub2.js": "ka20-388cac362cdd7b12",
   "/assets/wave15/js/kp-sub-spotlight.js": "ka20-c7c4209947b407d8",
   "/assets/js/monetize-config.js": "ka20-0a25f252b65327e8",
-  "/assets/js/monetize.js": "ka20-0a0924ac5609a18d",
+  "/assets/js/monetize.js": "ka20-9feaa847a536289b",
+  "/assets/house-line.css": "ka20-2360441fd424fa3f",
+  "/assets/house-line.js": "ka20-8b9c32f69b928a0e",
   "/play/fortune/shared/consult-i18n/ko.js": "ka20-26e250ca6645b3b5",
   "/play/fortune/shared/consult-i18n/en.js": "ka20-a0ce833cf1103499",
   "/play/fortune/shared/consult-i18n/ja.js": "ka20-5dc5764472fce436",
@@ -324,9 +326,9 @@ const PAGE_REVISIONS = {
   "/play/fortune/shared/consult-i18n/de.js": "ka20-233d8667901ef3ed",
   "/play/fortune/shared/consult-i18n/fr.js": "ka20-0d2a3af96129db80",
   "/play/fortune/shared/consult-i18n/es.js": "ka20-d75256bf7370897f",
-  "/play/fortune/shared/consult.js": "ka20-713e4eb1be3be40e",
+  "/play/fortune/shared/consult.js": "ka20-1f4ae830169e5b22",
   "/store/assets/js/app.js": "ka20-98e59944855875b6",
-  "/store/assets/js/member.fn1.js": "ka20-25f979c70bd4a645",
+  "/store/assets/js/member.fn1.js": "ka20-781f14160db996d0",
   "/pet/shared/pet-app.js": "ka20-301ee411d9dbcde7",
   "/pet/shared/i18n/en.js": "ka20-d6f6aa713978370b",
   "/pet/shared/i18n/ja.js": "ka20-bf78547d63a9168d",
