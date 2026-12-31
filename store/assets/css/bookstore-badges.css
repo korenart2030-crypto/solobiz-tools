@@ -1,0 +1,10 @@
+/* KORENART PRESS — bookstore trust badges (verified live store links only · 2026-12-31)
+   Rendered above the PDP hero only on detail pages that have a live bookstore / paperback listing. */
+.bs-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px;max-width:100%}
+.bs-badge{display:inline-flex;align-items:center;justify-content:center;min-height:40px;max-width:100%;padding:8px 14px;border:1px solid var(--line,#E2DAC7);border-radius:999px;background:var(--card,#FFFDF6);color:var(--ink,#15170F);font-size:14px;font-weight:800;line-height:1.25;letter-spacing:-.01em;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:border-color .15s ease,background-color .15s ease}
+.bs-badge::after{content:"\2197";margin-left:5px;font-size:11px;font-weight:900;line-height:1;opacity:.55}
+.bs-badge:hover{border-color:var(--gold,#B58420);background:#FFF7E3}
+.bs-badge:focus-visible{outline:3px solid var(--gold,#B58420);outline-offset:2px}
+body.dark .bs-badge,[data-theme="dark"] .bs-badge{background:#1C2A3C;border-color:#405369;color:#F2F6FF}
+body.dark .bs-badge:hover,[data-theme="dark"] .bs-badge:hover{background:#25364C;border-color:#A6C7FF}
+@media (max-width:520px){.bs-badges{gap:6px;margin:8px 0 2px}.bs-badge{min-height:38px;padding:7px 11px;font-size:13px}}
