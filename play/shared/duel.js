@@ -467,7 +467,7 @@
         row.appendChild(invB);
       }
       /* 휴식 카드 — AI 정밀 인생 상담 CTA (결과 모달 밖 · 링크형 · 정책 준수) */
-      row.appendChild(KP.h('a', { class: 'btn btn--ghost', href: '/play/fortune/' + (KP.lang || 'ko') + '/consult/', 'data-allin-ai-consult': '1', onclick: function () { try { KP.track && KP.track('ai_consult_cta_click', { from: 'allin_panel', lang: KP.lang }); } catch (eAc) {} } }, KP.t('aiConsultCta')));
+      row.appendChild(KP.h('a', { class: 'btn btn--ghost', href: (KP.lang && KP.lang !== 'ko' ? '/play/' + KP.lang + '/' : '/play/fortune/' + (KP.lang || 'ko') + '/consult/'), 'data-allin-ai-consult': '1', onclick: function () { try { KP.track && KP.track('ai_consult_cta_click', { from: 'allin_panel', lang: KP.lang }); } catch (eAc) {} } }, KP.t('aiConsultCta')));
       box.appendChild(row);
       box.appendChild(KP.h('p', { class: 'roommodal__perks', text: __shortA ? shortStakePerks() : '👑 ' + KP.t('subPerks') }));
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeAllIn(); exitBig(); } }, KP.t('bigExit')));
@@ -576,7 +576,7 @@
         } catch (eB2) {}
       }
       /* 휴식 카드 — AI 정밀 인생 상담 CTA (링크형 · 정책 준수) */
-      btns.appendChild(KP.h('a', { class: 'btn btn--ghost allinbox__btn', href: '/play/fortune/' + (KP.lang || 'ko') + '/consult/', 'data-allin-ai-consult': '1', onclick: function () { try { KP.track && KP.track('ai_consult_cta_click', { from: 'allin_defeat', lang: KP.lang }); } catch (eAc2) {} } }, KP.t('aiConsultCta')));
+      btns.appendChild(KP.h('a', { class: 'btn btn--ghost allinbox__btn', href: (KP.lang && KP.lang !== 'ko' ? '/play/' + KP.lang + '/' : '/play/fortune/' + (KP.lang || 'ko') + '/consult/'), 'data-allin-ai-consult': '1', onclick: function () { try { KP.track && KP.track('ai_consult_cta_click', { from: 'allin_defeat', lang: KP.lang }); } catch (eAc2) {} } }, KP.t('aiConsultCta')));
       panel.appendChild(btns);
       if (ctrls) box.insertBefore(panel, ctrls); else box.appendChild(panel);
       /* 찰진 '올인' 외침 + 내 쪽(아래) 배지 */

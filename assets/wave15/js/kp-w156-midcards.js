@@ -42,14 +42,6 @@
   },
   "en":{
     "ad":"AD",
-    "consult":[
-      "AI GUIDE",
-      "AI Life Guide — ask deeper",
-      "Astrology, tarot, dreams and worries analysed by AI across 7 questions ($2.49) — keep the A4/PDF.",
-      "Open AI Life Guide →",
-      "https://korenart.kr/play/fortune/en/consult/",
-      false
-    ],
     "affiliate":[
       "PARTNER",
       "Amazon picks for readers",
@@ -77,14 +69,6 @@
   },
   "ja":{
     "ad":"広告",
-    "consult":[
-      "AI 相談",
-      "AI 精密 人生相談 — もっと深く",
-      "四柱推命・タロット・夢・悩みをAIが7回の質問（¥380）で総合分析。A4/PDFで保存できます。",
-      "AI 精密 人生相談を見る →",
-      "https://korenart.kr/play/fortune/ja/consult/",
-      false
-    ],
     "affiliate":[
       "提携",
       "Amazon 読書おすすめ",
@@ -112,14 +96,6 @@
   },
   "zh":{
     "ad":"廣告",
-    "consult":[
-      "AI 諮詢",
-      "AI 精密人生諮詢 — 問得更深",
-      "由 AI 以 7 次提問（NT$79）綜合分析八字、塔羅、夢境與煩惱，並以 A4/PDF 保存。",
-      "查看 AI 精密人生諮詢 →",
-      "https://korenart.kr/play/fortune/zh/consult/",
-      false
-    ],
     "affiliate":[
       "聯盟",
       "Klook 旅遊體驗",
@@ -147,14 +123,6 @@
   },
   "de":{
     "ad":"ANZEIGE",
-    "consult":[
-      "KI-BERATUNG",
-      "KI-Lebensberatung — tiefer fragen",
-      "Astrologie, Tarot, Träume und Sorgen – von KI in 7 Fragen (1,99 €) analysiert, A4/PDF als Datei.",
-      "KI-Lebensberatung ansehen →",
-      "https://korenart.kr/play/fortune/de/consult/",
-      false
-    ],
     "affiliate":[
       "PARTNER",
       "Partnertipp der Woche",
@@ -182,14 +150,6 @@
   },
   "fr":{
     "ad":"PUB",
-    "consult":[
-      "CONSEIL IA",
-      "Conseil IA Vie & Avenir — aller plus loin",
-      "Astrologie, tarot, rêves et soucis analysés par IA en 7 questions (1,99 €) — A4/PDF conservé.",
-      "Voir le Conseil IA →",
-      "https://korenart.kr/play/fortune/fr/consult/",
-      false
-    ],
     "affiliate":[
       "PARTENAIRE",
       "Sélection partenaire",
@@ -217,14 +177,6 @@
   },
   "es":{
     "ad":"ANUNCIO",
-    "consult":[
-      "GUÍA IA",
-      "Guía IA de Vida — pregunta más a fondo",
-      "Astrología, tarot, sueños y preocupaciones analizados por IA en 7 preguntas (1,99 €) — A4/PDF.",
-      "Ver la Guía IA de Vida →",
-      "https://korenart.kr/play/fortune/es/consult/",
-      false
-    ],
     "affiliate":[
       "SOCIO",
       "Selección de nuestro socio",
@@ -276,7 +228,7 @@
     var fb=slot.querySelector('.mz-adfallback');
     if(!fb || fb.hidden || paid() || fb.dataset.card || !pages[i])return;
     var n=Number(pages[i].dataset.n)||i;
-    var data=n%12===8?copy.sub:n%12===0?copy.mission:n===1?copy.consult:n%4===2?copy.affiliate:copy.consult;
+    var cns=lang==='ko'?copy.consult:copy.mission;var data=n%12===8?copy.sub:n%12===0?copy.mission:n===1?cns:n%4===2?copy.affiliate:cns;
     var link=node('a','__cta',data[3]);
     link.href=data[4];
     if(data[5]){link.target='_blank';link.rel='noopener noreferrer sponsored nofollow'}

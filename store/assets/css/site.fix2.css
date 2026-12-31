@@ -825,3 +825,4 @@ html body .catshow__grid .kwchip,html body #catalogGrid .kwchip{
   grid-column:1/-1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-height:40px!important;padding:6px 12px!important;border-radius:999px!important;border:1.5px solid #0F8A70!important;
   background:#EAF8F2!important;color:#0B4E3F!important;font-size:14px!important;font-weight:900!important;font-family:inherit!important;cursor:pointer!important}
+html:root body:not(.playing):not(.detail-open):has(#kphFloat)>#mpf{position:relative!important}html:root body:has(>#mpf):has(#kphFloat) #maintabs{position:static!important}
