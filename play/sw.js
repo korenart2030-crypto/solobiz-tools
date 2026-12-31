@@ -1,6 +1,6 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v93-20261231bookbadges';
+const CACHE = 'korenart-play-pwa-v94-20261231pfphase1';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
@@ -318,12 +318,12 @@ const PAGE_REVISIONS = {
   "/assets/js/monetize-config.js": "ka20-718b38971a5ed51a",
   "/assets/js/monetize.js": "ka20-9475178f950c3fae",
   "/play/fortune/shared/consult-i18n/ko.js": "ka20-26e250ca6645b3b5",
-  "/play/fortune/shared/consult-i18n/en.js": "ka20-fb2562425bced3d4",
+  "/play/fortune/shared/consult-i18n/en.js": "ka20-a0ce833cf1103499",
   "/play/fortune/shared/consult-i18n/ja.js": "ka20-5dc5764472fce436",
   "/play/fortune/shared/consult-i18n/zh.js": "ka20-12610e6054c7be6a",
-  "/play/fortune/shared/consult-i18n/de.js": "ka20-83493b1f62791421",
-  "/play/fortune/shared/consult-i18n/fr.js": "ka20-84c4fa2d2905d4f0",
-  "/play/fortune/shared/consult-i18n/es.js": "ka20-f96edb8d7614fe19",
+  "/play/fortune/shared/consult-i18n/de.js": "ka20-2d4c4d4dbedb4ee3",
+  "/play/fortune/shared/consult-i18n/fr.js": "ka20-539937825cb28d6d",
+  "/play/fortune/shared/consult-i18n/es.js": "ka20-88007935f2fc22fc",
   "/play/fortune/shared/consult.js": "ka20-713e4eb1be3be40e",
   "/store/assets/js/app.js": "ka20-98e59944855875b6",
   "/store/assets/js/member.fn1.js": "ka20-4f39cc588eeb86c2",
