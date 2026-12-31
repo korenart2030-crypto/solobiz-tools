@@ -9,7 +9,7 @@
     },
     brand: { name: 'KORENART PRESS', sub: '八字命理·今日運勢·2027流年', heroTitle: '正統八字命理·免費算命', heroSub: '用出生年、月、日、時排出真正依節氣計算的命盤，五行平衡、用神、十年大運一次看懂——把您在別處聽不到的命理關鍵，用最白話的方式說給您聽。' },
     heroChips: ['免註冊·100%免費', '三柱·四柱精準分析', '8大領域·4個時間軸', '只有同意者才儲存Email'],
-    nav: { chart: '我的命盤', today: '今日運勢', thisYear: '2026流年', nextYear: '2027流年', life: '一生大運', related: '養運好書', zodiac: '圖表·出生盤', partner: '諮詢' },
+    nav: { chart: '我的命盤', today: '今日運勢', thisYear: '2026流年', nextYear: '2027流年', life: '一生大運', related: '養運好書', zodiac: '圖表·出生盤', partner: '報告' },
     langLabel: '語言', themeToggle: '夜／日模式切換', topbar: { store: '📚 書店', play: '🎮 ' },
     ui: {
       formTitle: '看我的命盤·運勢',
@@ -360,16 +360,16 @@
       wheelNote: '外圈是西洋12星座，中央是您的四柱'
     },
     partnerUi: {
-      title: '真實命理師 — 1:1 深度諮詢',
+      title: '真實命理師 — 1:1 深度解讀',
       more: '🔄 看其他命理師（重新整理）',
       all: '到該網站看全部命理師 →',
       count: '共 {n} 位，顯示 {a}–{b}',
-      ctaDefault: '開始諮詢 →'
+      ctaDefault: '開始解讀 →'
     },
     blunt: {
       title: '直言不諱的注意點 — 不只說好話',
       sub: '從你的先天命盤與大運，誠實指出真正的弱點與動盪時期。先知道，就能先避開。',
-      consult: '這些部分自己看容易漏掉。請往下方的諮詢卡片，讓對你的命盤做更深度的解讀。',
+      consult: '這些部分自己看容易漏掉。請往下方的報告卡片，讓對你的命盤做更深度的解讀。',
       boxTitle: '直言 — 要小心的地方',
       tags: { rel: '命盤關係', yong: '用神不足', gis: '忌神過旺', excess: '五行偏重', period: '動盪時期', year: '較弱的年', weak: '最弱領域' },
       relName: { clash: '沖', hyeong: '刑', wonjin: '怨嗔', hclash: '天干相沖' },
@@ -388,7 +388,7 @@
         yearLow: '{year}年{gz}年{score}分，是氣較弱的一年。守住比擴張有利，{elNote}',
         yearGis: '{el}之氣過旺，越急著要結果越容易出錯。',
         yearNorel: '把計畫拆小，確認步驟加倍。',
-        lowDomain: '8大領域中{domain}運{score}分最低。{caution} 先察覺這裡反覆出現的失誤，就是諮詢的起點。',
+        lowDomain: '8大領域中{domain}運{score}分最低。{caution} 先察覺這裡反覆出現的失誤，就是報告的起點。',
         todayRel: '今日{gz}日與你的日柱{rel}相碰。避免情緒爭吵、衝動簽約、勉強遠行，決定延到明天再說。',
         todayWeak: '今日總分{score}分，氣較弱。適合整理與檢查，不宜硬推大事。',
         yearRel: '{year}年{gz}年與你的日柱{rel}相碰，{meaning}'

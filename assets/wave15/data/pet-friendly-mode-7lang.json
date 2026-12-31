@@ -182,7 +182,7 @@
    "repeat_cheer": "오늘 세 번이나 미션을 해 주셨네요! 열심히 하시는 만큼 광고 없이 한 번에 보는 방법도 있어요.",
    "sub_soft_nudge": "잠깐! 귀찮게 하려는 건 아니고요 — 광고·미션 없이 다 보는 구독 혜택을 한 장으로 정리해 놨어요. 필요할 때만 눌러 보세요.",
    "nudge_later": "좋아요, 나중에 편할 때 보셔도 돼요!",
-   "feature_sub": "구독하면 광고·제휴 배너·미션이 0%가 되고, 책·웹툰·사주·게임·AI 정밀 인생 상담이 한 번에 열려요.",
+   "feature_sub": "구독하면 광고·제휴 배너·미션이 0%가 되고, 책·웹툰·사주·게임·AI 정밀 인생 리포트가 한 번에 열려요.",
    "nudgeCta": "혜택 1장 보기"
   },
   "en": {
@@ -214,7 +214,7 @@
    "repeat_cheer": "今日はもう3回もミッションをやりましたね！頑張るあなたには、広告なしでまとめて見る方法もあります。",
    "sub_soft_nudge": "ちょっとだけ — しつこくするつもりはありません。広告・ミッションなしで全部見られるサブスク特典を1枚にまとめました。気が向いたときだけ押してくださいね。",
    "nudge_later": "はい、お好きなときにどうぞ！",
-   "feature_sub": "サブスクなら広告・提携バナー・ミッションが0%になり、本・ウェブトゥーン・占い・ゲーム・AI 精密 人生相談が一度に使えます。",
+   "feature_sub": "サブスクなら広告・提携バナー・ミッションが0%になり、本・ウェブトゥーン・占い・ゲーム・AI 精密 自己分析レポートが一度に使えます。",
    "nudgeCta": "特典を1枚で見る"
   },
   "zh": {
@@ -230,7 +230,7 @@
    "repeat_cheer": "今天已經做了三次任務了呢！看你這麼努力，也有一種不用廣告就能一次看完的方式喔。",
    "sub_soft_nudge": "小小提醒 — 不是要吵你：我把無廣告、無任務的訂閱權益整理成一張卡片了。想看的時候再按就好。",
    "nudge_later": "好的，方便的時候再看就好！",
-   "feature_sub": "訂閱後廣告・聯盟橫幅・任務 0%，電子書、條漫、命理、遊戲和 AI 精密人生諮詢一次開通。",
+   "feature_sub": "訂閱後廣告・聯盟橫幅・任務 0%，電子書、條漫、命理、遊戲和 AI 精密自我探索報告一次開通。",
    "nudgeCta": "看權益一張卡"
   },
   "de": {
@@ -246,7 +246,7 @@
    "repeat_cheer": "Heute schon drei Missionen! Weil du so fleißig bist: Es gibt auch einen Weg, alles auf einmal ohne Werbung zu sehen.",
    "sub_soft_nudge": "Kurz gesagt — ich will nicht nerven: Die Abo-Vorteile ohne Werbung und ohne Missionen habe ich auf einer Karte zusammengefasst. Tippe nur drauf, wenn du neugierig bist.",
    "nudge_later": "Klar, schau es dir an, wann es dir passt!",
-   "feature_sub": "Mit dem Abo: 0 % Werbung, Partnerbanner und Missionen — Bücher, Webtoons, Horoskope, Spiele und die KI-Lebensberatung in einem.",
+   "feature_sub": "Mit dem Abo: 0 % Werbung, Partnerbanner und Missionen — Bücher, Webtoons, Horoskope, Spiele und der KI-Reflexionsbericht in einem.",
    "nudgeCta": "Die eine Karte ansehen"
   },
   "fr": {
@@ -262,7 +262,7 @@
    "repeat_cheer": "Déjà trois missions aujourd'hui ! Comme tu es assidu, il existe aussi un moyen de tout voir d'un coup sans pub.",
    "sub_soft_nudge": "Petit mot — je ne veux pas t'ennuyer : j'ai résumé les avantages de l'abonnement sans pub ni mission sur une seule carte. Touche-la seulement si ça t'intéresse.",
    "nudge_later": "Bien sûr, regarde quand ça t'arrange !",
-   "feature_sub": "Avec l'abonnement : 0 % de pub, de bandeaux partenaires et de missions — livres, webtoons, thèmes, jeux et le Conseil IA Vie & Avenir en un seul.",
+   "feature_sub": "Avec l'abonnement : 0 % de pub, de bandeaux partenaires et de missions — livres, webtoons, thèmes, jeux et le Rapport IA de Réflexion en un seul.",
    "nudgeCta": "Voir la carte unique"
   },
   "es": {

@@ -2,13 +2,13 @@
   'use strict';
   if (w.KPInline) return;
   var words={
-    ko:['광고','추천','AI 정밀 인생 상담','선택이 어려울 때, 어떤 기준부터 세워야 할까요?','상담 알아보기','마음에 걸리는 말, 어떻게 꺼내면 좋을까요?','다음 한 걸음, 어디서부터 시작할까요?'],
+    ko:['광고','추천','AI 정밀 인생 리포트','선택이 어려울 때, 어떤 기준부터 세워야 할까요?','리포트 보기','마음에 걸리는 말, 어떻게 꺼내면 좋을까요?','다음 한 걸음, 어디서부터 시작할까요?'],
     en:['Advertisement','Recommended','Personalized AI guidance','What matters most when you’re choosing between two paths?','See how it works','How could you start a difficult conversation?','What would be a good first step?'],
-    ja:['広告','おすすめ','AIで悩み相談','迷ったとき、何を基準に選びますか？','相談の流れを見る','伝えにくいこと、どう切り出しますか？','最初の一歩はどこから？'],
-    zh:['廣告','推薦','和 AI 聊聊心事','面對兩難的選擇，該先想清楚什麼？','了解諮詢方式','心裡的話，該怎麼開口？','下一步，從哪裡開始好？'],
-    de:['Anzeige','Empfehlung','KI-Lebensberatung','Was zählt für dich, wenn du vor einer Entscheidung stehst?','Mehr erfahren','Wie sprichst du ein schwieriges Thema an?','Was wäre ein guter erster Schritt?'],
-    fr:['Publicité','À découvrir','Conseils personnalisés avec l’IA','Face à deux options, quels critères privilégier ?','Découvrir le service','Comment aborder un sujet délicat ?','Par où commencer pour avancer ?'],
-    es:['Publicidad','Recomendación','Orientación personal con IA','¿Qué pesa más cuando tienes que elegir entre dos caminos?','Ver cómo funciona','¿Cómo empezar una conversación difícil?','¿Cuál podría ser tu primer paso?']
+    ja:['広告','おすすめ','AI 自己分析レポート','迷ったとき、何を基準に選びますか？','レポートの流れを見る','伝えにくいこと、どう切り出しますか？','最初の一歩はどこから？'],
+    zh:['廣告','推薦','和 AI 聊聊心事','面對兩難的選擇，該先想清楚什麼？','了解報告方式','心裡的話，該怎麼開口？','下一步，從哪裡開始好？'],
+    de:['Anzeige','Empfehlung','KI-Reflexionsbericht','Was zählt für dich, wenn du vor einer Entscheidung stehst?','Mehr erfahren','Wie sprichst du ein schwieriges Thema an?','Was wäre ein guter erster Schritt?'],
+    fr:['Publicité','À découvrir','Rapport IA de réflexion','Face à deux options, quels critères privilégier ?','Découvrir le service','Comment aborder un sujet délicat ?','Par où commencer pour avancer ?'],
+    es:['Publicidad','Recomendación','Informe de reflexión personal con IA','¿Qué pesa más cuando tienes que elegir entre dos caminos?','Ver cómo funciona','¿Cómo empezar una conversación difícil?','¿Cuál podría ser tu primer paso?']
   };
   var path=location.pathname, loc=path.match(/\/(ko|en|ja|zh|de|fr|es)(?:\/|\.|$)/i);
   var lang=(loc?loc[1]:d.documentElement.lang||'ko').slice(0,2).toLowerCase();
@@ -818,7 +818,7 @@
   var GAME_HOUSE_MS = 40000;
   var GAME_HOUSES = {
     ko: [
-      { u: '/play/fortune/ko/consult/', t: 'AI 정밀 인생 상담 · 고민이 막힐 때 기준을 잡아 보세요', s: 'AI 정밀 인생 상담' },
+      { u: '/play/fortune/ko/consult/', t: 'AI 정밀 인생 리포트 · 고민이 막힐 때 기준을 잡아 보세요', s: 'AI 정밀 인생 리포트' },
       { u: '/play/fortune/ko/', t: '오늘의 사주·운세 무료로 보기 · 타로·별자리까지', s: '오늘의 무료 사주·운세' },
       { u: '/store/ko/', t: '베스트 교재·웹툰 보러 가기', s: '베스트 교재·웹툰' },
       { u: '/store/ko/#adfree-sub', t: '광고 없는 구독 월 ₩2,900 · 결제창 심사 준비 중', s: '광고 없는 구독 월 ₩2,900' }
@@ -830,31 +830,31 @@
       { u: '/store/en/#adfree-sub', t: 'Ad-free subscription · $2.20/month', s: 'Ad-free subscription' }
     ],
     ja: [
-      { u: '/play/fortune/ja/consult/', t: 'AI人生相談 · 迷ったときの判断の基準を整理', s: 'AI人生相談' },
+      { u: '/play/fortune/ja/consult/', t: 'AI 自己分析レポート · 迷ったときの判断の基準を整理', s: 'AI 自己分析レポート' },
       { u: '/play/fortune/ja/', t: '今日の無料占い · タロット・星座', s: '今日の無料占い' },
       { u: '/store/ja/', t: '人気の教材・ウェブトゥーンを見る', s: '人気の教材・ウェブトゥーン' },
       { u: '/store/ja/#adfree-sub', t: '広告なしの月額プラン · ¥360/月', s: '広告なし月額プラン ¥360/月' }
     ],
     zh: [
-      { u: '/play/fortune/zh/consult/', t: 'AI 人生諮詢 · 迷惘時整理判斷的依據', s: 'AI 人生諮詢' },
+      { u: '/play/fortune/zh/consult/', t: 'AI 自我探索報告 · 迷惘時整理判斷的依據', s: 'AI 自我探索報告' },
       { u: '/play/fortune/zh/', t: '今日免費命理運勢 · 塔羅・星座', s: '今日免費命理運勢' },
       { u: '/store/zh/', t: '熱門教材・漫畫線上看', s: '熱門教材・漫畫' },
       { u: '/store/zh/#adfree-sub', t: '無廣告月費方案 · NT$80/月', s: '無廣告月費方案 NT$80/月' }
     ],
     de: [
-      { u: '/play/fortune/de/consult/', t: 'KI-Lebensberatung · klare Kriterien bei schwierigen Entscheidungen', s: 'KI-Lebensberatung' },
+      { u: '/play/fortune/de/consult/', t: 'KI-Reflexionsbericht · klare Kriterien bei schwierigen Entscheidungen', s: 'KI-Reflexionsbericht' },
       { u: '/play/fortune/de/', t: 'Kostenloses Horoskop für heute · Tarot & Sternzeichen', s: 'Horoskop für heute' },
       { u: '/store/de/', t: 'Beliebte Ratgeber & Webtoons entdecken', s: 'Ratgeber & Webtoons' },
       { u: '/store/de/#adfree-sub', t: 'Werbefreies Abo · 2,10 €/Monat', s: 'Werbefreies Abo 2,10 €/Monat' }
     ],
     fr: [
-      { u: '/play/fortune/fr/consult/', t: 'Conseils de vie par IA · des repères quand tout semble bloqué', s: 'Conseils de vie par IA' },
+      { u: '/play/fortune/fr/consult/', t: 'Rapport IA de réflexion · des repères quand tout semble bloqué', s: 'Rapport IA de réflexion' },
       { u: '/play/fortune/fr/', t: 'Horoscope gratuit du jour · tarot et signes', s: 'Horoscope du jour' },
       { u: '/store/fr/', t: 'Les guides et webtoons les plus lus', s: 'Guides et webtoons' },
       { u: '/store/fr/#adfree-sub', t: 'Abonnement sans pub · 2,10 €/mois', s: 'Abonnement sans pub 2,10 €/mois' }
     ],
     es: [
-      { u: '/play/fortune/es/consult/', t: 'Orientación con IA · criterios claros cuando tienes que decidir', s: 'Orientación con IA' },
+      { u: '/play/fortune/es/consult/', t: 'Informe de reflexión con IA · criterios claros cuando tienes que decidir', s: 'Informe de reflexión con IA' },
       { u: '/play/fortune/es/', t: 'Horóscopo gratis de hoy · tarot y signos', s: 'Horóscopo de hoy' },
       { u: '/store/es/', t: 'Guías y webtoons más leídos', s: 'Guías y webtoons' },
       { u: '/store/es/#adfree-sub', t: 'Suscripción sin anuncios · 2,10 €/mes', s: 'Suscripción sin anuncios 2,10 €/mes' }
