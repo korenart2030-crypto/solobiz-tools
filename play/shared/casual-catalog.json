@@ -460,6 +460,70 @@
     "fr": "Reliez deux tuiles de thé identiques en deux virages maximum – puzzle Onet",
     "es": "Une dos fichas de té iguales con hasta dos giros: puzle estilo Onet"
    }
+  },
+  {
+   "id": "dice-glow",
+   "href": "../dice-glow/?lang={lang}",
+   "cover": "../dice-glow/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Dice Glow!",
+    "en": "Dice Glow!",
+    "ja": "Dice Glow!",
+    "zh": "Dice Glow!",
+    "de": "Dice Glow!",
+    "fr": "Dice Glow !",
+    "es": "¡Dice Glow!"
+   },
+   "desc": {
+    "ko": "같은 눈 주사위 3개를 이어 합체하고 별 주사위를 터뜨리는 5×5 퍼즐",
+    "en": "Merge three matching dice and blast star dice in this 5x5 puzzle",
+    "ja": "同じ目のサイコロを3つつないで合体し、星サイコロを爆発させるパズル",
+    "zh": "把三個相同點數的骰子連成一線合併，還能引爆星星骰子的益智遊戲",
+    "de": "Drei gleiche Würfel verbinden und Sternwürfel explodieren lassen – 5×5-Puzzle",
+    "fr": "Reliez trois dés identiques pour les fusionner et faites exploser les dés étoiles",
+    "es": "Une tres dados iguales para fusionarlos y haz estallar los dados estrella"
+   }
+  },
+  {
+   "id": "stack-cafe",
+   "href": "../stack-cafe/?lang={lang}",
+   "cover": "../stack-cafe/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Stack Café!",
+    "en": "Stack Café!",
+    "ja": "Stack Café!",
+    "zh": "Stack Café!",
+    "de": "Stack Café!",
+    "fr": "Stack Café !",
+    "es": "¡Stack Café!"
+   },
+   "desc": {
+    "ko": "미끄러지는 디저트 슬랩을 탭 한 번으로 정확히 쌓는 3D 타워 게임",
+    "en": "Stack sliding dessert slabs with one tap in this cosy 3D tower game",
+    "ja": "滑るデザートをタップひとつで正確に積む3Dタワーゲーム",
+    "zh": "用一次點選把滑動的甜點層層疊高的3D塔樓遊戲",
+    "de": "Mit einem Tipp die gleitenden Dessert-Platten genau stapeln – 3D-Turmspiel",
+    "fr": "Empilez les couches de dessert qui glissent d’un seul tap – jeu de tour 3D",
+    "es": "Apila con un toque las capas de postre que se deslizan: juego de torre 3D"
+   }
   }
  ]
 }
