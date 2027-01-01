@@ -123,7 +123,7 @@ window.CONSULT_I18N = {
  "errExpired": "El periodo de conservación de 72 horas ha terminado. Inicia un nuevo informe.",
  "errUpstream": "El servicio de IA está algo ocupado ahora. Esta pregunta no se descontó; vuelve a enviarla en un momento.",
  "privacyLabel": "Política de privacidad",
- "disclaimer": "Guía de reflexión puntual escrita por IA, solo para introspección y entretenimiento: no predice ni garantiza el futuro ni sustituye consejo médico, legal ni financiero ni de inversión. No interviene ningún experto humano. La decisión es suya.",
+ "disclaimer": "Guía de reflexión puntual escrita por IA, solo para introspección y entretenimiento: no predice ni garantiza el futuro ni sustituye consejo médico, legal ni financiero ni de inversión. No interviene ningún experto humano. La decisión es tuya.",
  "promoBadge": "🔮 Guía IA de Vida · Recomendado",
  "promoTitles": {
   "love": "Amor — profundiza con la Guía IA de Vida",

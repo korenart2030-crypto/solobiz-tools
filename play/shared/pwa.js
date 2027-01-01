@@ -35,7 +35,7 @@
     zh: ['點右上角 ⋮ 選單', '點「加到主畫面」或「安裝應用程式」', '點「新增」即完成！'],
     de: ['Oben rechts auf ⋮ tippen', '„Zum Startbildschirm hinzufügen“ oder „App installieren“ tippen', '„Hinzufügen“ tippen – fertig!'],
     fr: ['Touchez le menu ⋮ (en haut à droite)', 'Touchez « Ajouter à l’écran d’accueil » ou « Installer l’application »', 'Touchez « Ajouter » — terminé !'],
-    es: ['Pulse el menú ⋮ (arriba a la derecha)', 'Pulse «Añadir a pantalla de inicio» o «Instalar aplicación»', 'Pulse «Añadir» — ¡listo!']
+    es: ['Pulsa el menú ⋮ (arriba a la derecha)', 'Pulsa «Añadir a pantalla de inicio» o «Instalar aplicación»', 'Pulsa «Añadir» — ¡listo!']
   };
   var I18N_CHROME = {
     ko: '🌐 크롬으로 열기', en: '🌐 Open in Chrome', ja: '🌐 Chrome で開く', zh: '🌐 用 Chrome 開啟',
