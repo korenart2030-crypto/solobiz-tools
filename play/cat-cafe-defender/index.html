@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3a2110">
+<title>고양이 카페 디펜더 (Cat Café Defender) — 무료 합체 디펜더 게임 | 평생 놀이터</title>
+<meta name="description" content="같은 고양이를 끌어서 합체하고, 새 고양이를 소환하고, 간식 도둑 떼를 막아 카페를 지키는 무료 웹 게임. 가입·설치 없이 7개 언어로 바로 시작하고, 최고 기록은 이 기기에 저장됩니다.">
+<link rel="canonical" href="https://korenart.kr/play/cat-cafe-defender/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="평생 놀이터">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="고양이 카페 디펜더 — 무료 합체 디펜더 게임 | 평생 놀이터">
+<meta property="og:description" content="같은 고양이를 끌어서 합체하고, 소환하고, 간식 도둑 떼를 막아 카페를 지키는 무료 웹 게임. 가입·설치 없이 7개 언어로 바로 시작.">
+<meta property="og:url" content="https://korenart.kr/play/cat-cafe-defender/">
+<meta property="og:image" content="https://korenart.kr/play/cat-cafe-defender/cover_landscape_1280x720.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="고양이 카페 디펜더 — 고양이를 합쳐 카페를 지키는 게임">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="고양이 카페 디펜더 — 무료 합체 디펜더 게임 | 평생 놀이터">
+<meta name="twitter:description" content="같은 고양이를 끌어서 합체하고, 소환하고, 간식 도둑 떼를 막아 카페를 지키는 무료 웹 게임. 가입·설치 없이 7개 언어로 바로 시작.">
+<meta name="twitter:image" content="https://korenart.kr/play/cat-cafe-defender/cover_landscape_1280x720.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* korenart.kr direct-play wrapper: slim top bar + ONE hub back link (no external assets) */
+:root{--ccd-bar:32px;}
+#hubBar{position:absolute;z-index:52;left:0;right:0;top:0;height:calc(var(--ccd-bar) + env(safe-area-inset-top));padding:calc(env(safe-area-inset-top) + 5px) 8px 0;display:flex;align-items:flex-start;justify-content:flex-start;pointer-events:none;}
+#hubBack{pointer-events:auto;display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:rgba(30,15,5,.72);border:1px solid rgba(255,214,120,.42);color:#FFE7B0;font:800 11.5px/1 var(--font);letter-spacing:.2px;text-decoration:none;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.5);}
+#hubBack:hover,#hubBack:focus-visible{background:rgba(56,31,13,.94);color:#FFE187;}
+#hubBack:focus-visible{outline:2px solid #FFE187;outline-offset:2px;}
+/* reserve the top bar inside the game's own layout: #safeProbe feeds L.topInset; tools + popover move below it */
+body #safeProbe{padding-top:calc(env(safe-area-inset-top) + var(--ccd-bar));}
+html body .tool{top:calc(9px + env(safe-area-inset-top) + var(--ccd-bar));}
+html body #langPop{top:calc(56px + env(safe-area-inset-top) + var(--ccd-bar));}
+@media (max-width:719px){html body .tool{top:calc(6px + env(safe-area-inset-top) + var(--ccd-bar));}html body #langPop{top:calc(48px + env(safe-area-inset-top) + var(--ccd-bar));}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Cat Café Defender"></canvas>
+
+  <!-- ============ HUB BACK LINK (korenart.kr wrapper · 1 link) ============ -->
+  <div id="hubBar"><a id="hubBack" href="/play/ko/">← 평생 놀이터 (7개국)</a></div>
+
+  <!-- ============ HUD ============ -->
+  <header id="hud" class="hidden">
+    <div id="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M6.5 19 L8 6.5 L17 12.5 Z" fill="#FFD66B" stroke="#5B3418" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M33.5 19 L32 6.5 L23 12.5 Z" fill="#FFD66B" stroke="#5B3418" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="20" cy="23.5" rx="13.5" ry="11.5" fill="#FFE9B8" stroke="#5B3418" stroke-width="2.2"/>
+        <circle cx="15" cy="22" r="2" fill="#3A2415"/><circle cx="25" cy="22" r="2" fill="#3A2415"/>
+        <path d="M18 27.4 q2 2 4 0" stroke="#3A2415" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span data-i18n="brand">CAT CAFÉ DEFENDER</span>
+    </div>
+    <div class="hud-chips">
+      <div class="chip" id="chipWave" title="Wave">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18" stroke="#FFD66B" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4.5c4-2 7 2 12 0v8.5c-5 2-8-2-12 0z" fill="#F08A7E" stroke="#FFD66B" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <span class="lbl" data-i18n="wave">WAVE</span><b id="waveNum">1</b>
+      </div>
+      <div class="chip" id="chipCoins" title="Coins">
+        <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F6B93B" stroke="#96540E" stroke-width="2"/><circle cx="12" cy="12" r="6.6" fill="#FFD66B"/><path d="M12 7.4l1.45 2.9 3.2.45-2.3 2.25.55 3.2L12 14.7l-2.9 1.5.55-3.2-2.3-2.25 3.2-.45z" fill="#C97F12"/></svg>
+        <b id="coinNum">0</b>
+      </div>
+      <div class="chip" id="chipHp" title="Hearts"><div id="hearts"></div></div>
+    </div>
+  </header>
+
+  <!-- ============ TOP TOOLS (pause · language · sound) ============ -->
+  <button id="btnPause" class="tool hidden" type="button" aria-label="Pause game" data-i18n-aria="pauseAria">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4.6" width="4.6" height="14.8" rx="1.8" fill="#FFE9B8"/><rect x="13.8" y="4.6" width="4.6" height="14.8" rx="1.8" fill="#FFE9B8"/></svg>
+  </button>
+  <button id="btnLang" class="tool pill" type="button" aria-label="Language" data-i18n-aria="langAria">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FFE9B8" stroke-width="1.8"/><path d="M3.4 12h17.2M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z" fill="none" stroke="#FFE9B8" stroke-width="1.5"/></svg>
+    <span id="langCur">EN</span>
+  </button>
+  <div id="langPop" class="hidden" role="menu"></div>
+  <button id="btnSound" class="tool" type="button" aria-label="Sound on/off" data-i18n-aria="soundOn">
+    <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#FFE9B8" stroke="#4A2A12" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.5 8.5 0 0 1 0 12" stroke="#FFE9B8" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>
+    <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#FFE9B8" stroke="#4A2A12" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9.5l5 5m0-5l-5 5" stroke="#F08A7E" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- ============ CONTROLS ============ -->
+  <div id="controls" class="hidden">
+    <button id="btnSummon" class="btn summon" type="button" aria-label="Summon a cat">
+      <span class="ico">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M10 21 L11.5 8 L21 14 Z" fill="#8A5628" stroke="#4A2A12" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M34 21 L32.5 8 L23 14 Z" fill="#8A5628" stroke="#4A2A12" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="22" cy="25.5" rx="15" ry="12.5" fill="#FFF3DC" stroke="#4A2A12" stroke-width="2.4"/>
+          <circle cx="16.5" cy="24" r="2.3" fill="#3A2415"/><circle cx="27.5" cy="24" r="2.3" fill="#3A2415"/>
+          <path d="M19.6 29.6 q2.4 2.4 4.8 0" stroke="#3A2415" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="37" cy="37" r="8.6" fill="#FFFDF5" stroke="#4A2A12" stroke-width="2.2"/>
+          <path d="M37 32.4v9.2M32.4 37h9.2" stroke="#C0562B" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <span class="lbl" data-i18n="summon">SUMMON</span>
+        <span class="sub"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F6B93B" stroke="#96540E" stroke-width="2"/><circle cx="12" cy="12" r="6.6" fill="#FFD66B"/><path d="M12 7.4l1.45 2.9 3.2.45-2.3 2.25.55 3.2L12 14.7l-2.9 1.5.55-3.2-2.3-2.25 3.2-.45z" fill="#C97F12"/></svg><span id="summonCost">10</span></span>
+      </span>
+      <span class="free-badge hidden" id="freeBadge">FREE ×3</span>
+    </button>
+
+    <button id="btnBoost" class="btn boost" type="button" aria-label="Golden boost">
+      <span class="ad-pill" data-i18n="adPill">▶ AD</span>
+      <span class="ico">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M28 5 L10 27 h11 l-3 16 L38 19 H25 Z" fill="#FFF3A8" stroke="#7A3E00" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="txt">
+        <span class="lbl" data-i18n="boost">GOLDEN BOOST</span>
+        <span class="sub" id="boostSub">×2 COINS · 15s</span>
+      </span>
+    </button>
+
+    <button id="btnSpeed" class="btn speed" type="button" aria-label="Toggle 2x speed">
+      <span class="spd-big">2×</span><span class="lbl" data-i18n="speed">SPEED</span>
+    </button>
+  </div>
+
+  <!-- ============ TITLE OVERLAY ============ -->
+  <div id="titleOverlay" class="overlay plain">
+    <div class="title-bottom">
+      <div id="titleBest" class="title-best hidden">
+        <span class="tb-item"><span class="tb-lbl" data-i18n="bestWave">BEST WAVE</span><b id="tbWave">1</b></span>
+        <span class="tb-item"><span class="tb-lbl" data-i18n="bestCoins">BEST COINS</span><b id="tbCoins">0</b></span>
+        <span class="tb-item"><span class="tb-lbl" data-i18n="bestTier">UNLOCKED</span><b id="tbTier">Lv.1</b></span>
+      </div>
+      <div id="titleDaily" class="title-daily hidden"><span class="tb-lbl" data-i18n="dailyBest">TODAY</span><b id="tbDaily"></b></div>
+      <button id="btnPlay" class="btn-play" type="button"><span data-i18n="play">PLAY</span><i class="tri"></i></button>
+    </div>
+  </div>
+
+  <!-- ============ CARDS OVERLAY ============ -->
+  <div id="cardsOverlay" class="overlay hidden">
+    <div class="cards-panel">
+      <div class="cards-head"><span data-i18n="cardsHead1">WAVE</span> <b id="cardsWave">1</b> <span data-i18n="cardsHead2">CLEAR!</span></div>
+      <div class="cards-sub" data-i18n="cardsSub">CHOOSE A BONUS</div>
+      <div id="cardsRow"></div>
+      <button id="btnReroll" class="btn-reroll" type="button"><span class="ad-pill" data-i18n="adPill">▶ AD</span><span data-i18n="reroll">REROLL</span></button>
+    </div>
+  </div>
+
+  <!-- ============ MOCK AD OVERLAY ============ -->
+  <div id="adOverlay" class="overlay hidden">
+    <div class="ad-box">
+      <div class="ad-badge" data-i18n="adBadge">▶ AD PREVIEW</div>
+      <div class="ad-title" data-i18n="adTitle">REWARD GRANTED!</div>
+      <div class="ad-sub" id="adSub">Golden Boost · ×2 coins · 15s</div>
+      <div class="ad-bar"><div class="ad-fill" id="adFill"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER OVERLAY ============ -->
+  <div id="overOverlay" class="overlay hidden">
+    <div class="over-panel">
+      <div class="over-title" data-i18n="overTitle">THE CAFÉ CLOSED!</div>
+      <div id="overRecord" class="over-record hidden">NEW RECORD!</div>
+      <div class="over-stats">
+        <div class="stat"><span data-i18n="statWave">WAVE</span><b id="overWave">1</b></div>
+        <div class="stat"><span data-i18n="statCoins">COINS</span><b id="overCoins">0</b></div>
+        <div class="stat"><span data-i18n="statMerges">MERGES</span><b id="overMerges">0</b></div>
+      </div>
+      <div id="overBest" class="over-best hidden"></div>
+      <div class="over-btns">
+        <button id="btnRevive" class="btn-play small" type="button"><span class="ad-pill" data-i18n="adPill">▶ AD</span><span data-i18n="revive">REVIVE</span></button>
+        <button id="btnAgain" class="btn-again" type="button" data-i18n="playAgain">PLAY AGAIN</button>
+      </div>
+      <div class="over-hint" id="overHint">Revive once: +3 hearts &amp; a café shockwave!</div>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE OVERLAY ============ -->
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="over-panel pause-panel">
+      <div class="over-title pause-title" data-i18n="pausedTitle">PAUSED</div>
+      <div class="paused-sub" data-i18n="pausedSub">Take a breather — the café will wait.</div>
+      <div class="over-btns">
+        <button id="btnResume" class="btn-play small" type="button"><span class="tri"></span><span data-i18n="resume">RESUME</span></button>
+        <button id="btnHome" class="btn-again" type="button" data-i18n="home">TITLE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="credit" data-i18n="credit">Cat Café Defender v2</div>
+  <div id="safeProbe" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</div>
+<script src="i18n.js"></script>
+<script src="game.js"></script>
+<script>
+/* korenart.kr wrapper: the back link follows the game language (7 hubs). No network, no storage. */
+(function(){
+  var OK={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1}, a=document.getElementById('hubBack');
+  if(!a) return;
+  function sync(l){ if(OK[l]) a.setAttribute('href','/play/'+l+'/'); }
+  try{ sync((window.CCD_I18N&&window.CCD_I18N.lang)||''); }catch(e){}
+  try{ new MutationObserver(function(){ sync(document.documentElement.lang); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
+})();
+</script>
+</body>
+</html>
