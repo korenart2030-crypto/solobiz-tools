@@ -9,6 +9,8 @@
    · 관리자 페이지(/admin)는 추적하지 않음 · 봇/크롤러 제외
    · 서버: Cloudflare Worker POST /api/track
    ============================================================ */
+/* 2027-01-01 GA4 5대 동선(kp-funnel.js) 로더 — 다른 로더(master-frame/daily5)와 중복 실행해도 1회만 */
+(function(){try{if(window.__kpFunnelJS)return;window.__kpFunnelJS=1;var d=document,s=d.createElement("script");s.async=true;s.src="/assets/js/kp-funnel.js?v=kp-funnel-20270101a";(d.head||d.documentElement).appendChild(s);}catch(e){}})();
 (function () {
   "use strict";
 
