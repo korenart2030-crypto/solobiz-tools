@@ -1,0 +1,176 @@
+/* ============================================================
+   hub-cards.css — korenart.kr/play/{7개국}/ 상단 좌·우 2장 카드 전환 +
+   캐주얼·퍼즐 신작 그리드 (W17HUB2CARD · 2027-01-01)
+   · 기본 선택 = 전통 보드게임(classic) → 기존 허브 100% 그대로
+   · 오른쪽 카드(인기 캐주얼·퍼즐) = ?tab=casual 또는 카드 클릭으로 즉시 전환
+   · 기존 허브 스타일(남색 #10368b · 크림 #fff8ee · 금색 #f2b23a)만 사용
+   ============================================================ */
+
+/* ---------- 1) 허브 맨 위 2장 카드 ---------- */
+#hub[data-hubtab] > .hcc{order:-10}
+#hub[data-hubtab] > .hcc{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  width:100%; box-sizing:border-box; margin:8px 0 8px;
+}
+.hcc__card{
+  position:relative; display:flex; flex-direction:column; align-items:stretch;
+  min-width:0; margin:0; padding:0; overflow:hidden; cursor:pointer;
+  border:2px solid rgba(16,54,139,.16); border-radius:16px;
+  background:#ffffff; color:#112d63; font:inherit; text-align:left;
+  box-shadow:0 6px 16px -12px rgba(16,54,139,.45);
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .15s ease, box-shadow .15s ease, transform .08s ease;
+}
+.hcc__card:active{transform:scale(.985)}
+.hcc__card:focus-visible{outline:3px solid #f2b23a; outline-offset:2px}
+.hcc__media{
+  position:relative; display:flex; width:100%; aspect-ratio:16/10;
+  background:#0d1526; overflow:hidden;
+}
+.hcc__img{
+  flex:1 1 50%; width:50%; min-width:0; height:100%;
+  object-fit:cover; object-position:50% 50%; display:block;
+}
+.hcc__img + .hcc__img{border-left:2px solid rgba(255,255,255,.88)}
+/* 캐주얼 카드 왼쪽 반 = 고양이 카페 디펜더(커버 왼쪽의 제목·카페 장면), 오른쪽 반 = 말랑 만두 찜통(가운데 찜통) */
+#hcc-tab-casual .hcc__img:first-child{object-position:0% 50%}
+#hcc-tab-casual .hcc__img + .hcc__img{object-position:50% 50%}
+.hcc__badge{
+  position:absolute; top:6px; right:6px; z-index:2;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:26px; height:26px; padding:0 8px; border-radius:999px;
+  background:#e23b2e; color:#ffffff; border:1.5px solid #ffffff;
+  font-size:14px; font-weight:900; line-height:1; letter-spacing:0;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.hcc__check{
+  position:absolute; top:6px; left:6px; z-index:2; display:none;
+  align-items:center; justify-content:center; width:26px; height:26px;
+  border-radius:999px; background:#10368b; color:#ffffff;
+  border:1.5px solid #ffffff; font-size:15px; font-weight:900; line-height:1;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.hcc__card[aria-selected="true"]{border-color:#10368b; box-shadow:0 0 0 2px #10368b, 0 10px 20px -14px rgba(16,54,139,.7)}
+.hcc__card[aria-selected="true"] .hcc__check{display:inline-flex}
+.hcc__cap{
+  display:flex; flex-direction:column; gap:2px; flex:1 1 auto; min-width:0;
+  padding:7px 9px 9px;
+}
+.hcc__title{
+  display:flex; align-items:center; gap:4px; min-width:0;
+  font-size:clamp(14px,3.9vw,16px); font-weight:900; line-height:1.22;
+  letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere;
+}
+.hcc__ico{flex:0 0 auto; font-size:1.02em; line-height:1}
+.hcc__sub{
+  font-size:clamp(11px,2.9vw,12.5px); font-weight:700; line-height:1.3;
+  color:#4a638c; word-break:keep-all; overflow-wrap:anywhere;
+}
+
+/* ---------- 2) 탭 전환 : 기본(classic)은 기존 그대로, casual 이면 정통 구역 숨김 ---------- */
+#hub[data-hubtab="classic"] > .aistrip{order:-9}
+#hub[data-hubtab] > .hubnotice{order:-8}
+#hub[data-hubtab] > .kp-quick{order:-7}
+#hub[data-hubtab="casual"] > .aistrip,
+#hub[data-hubtab="casual"] > .vcstrip,
+#hub[data-hubtab="casual"] > #recbar,
+#hub[data-hubtab="casual"] > .kp-quick,
+#hub[data-hubtab="casual"] > .sec:has(#hub-tools){display:none !important}
+#hub:not([data-hubtab="casual"]) > #hub-casual{display:none !important}
+
+/* ---------- 3) 캐주얼·퍼즐 구역 ---------- */
+#hub[data-hubtab="casual"] > #hub-casual{order:-9}
+.hcas{
+  width:100%; box-sizing:border-box; margin:14px 0;
+  background:#fff8ee; border-radius:14px; overflow:hidden;
+  box-shadow:inset 0 0 0 1px #10368b;
+}
+.hcas__h{
+  display:flex; align-items:center; gap:8px; margin:0;
+  padding:11px 14px; background:#10368b; color:#ffffff;
+  font-size:clamp(18px,4.6vw,21px); font-weight:900; line-height:1.3;
+  letter-spacing:-.02em;
+}
+.hcas__hico{flex:0 0 auto; font-size:1em; line-height:1}
+.hcas__n{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:26px; height:26px; padding:0 8px; border-radius:999px;
+  background:#ffffff; color:#10368b; font-size:14px; font-weight:900; line-height:1;
+}
+.hcas__lead{
+  margin:0; padding:10px 14px 0; color:#334a70;
+  font-size:15px; font-weight:700; line-height:1.45;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.hcas__grid{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+  padding:12px 14px 4px;
+}
+.hcas__card{
+  display:flex; flex-direction:column; min-width:0; overflow:hidden;
+  background:#ffffff; color:#112d63; text-decoration:none;
+  border:1.5px solid #cfdcf2; border-radius:14px;
+  box-shadow:0 6px 14px -12px rgba(16,54,139,.55);
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .15s ease, transform .08s ease;
+}
+.hcas__card:hover{border-color:#2457af}
+.hcas__card:active{transform:scale(.985)}
+.hcas__card:focus-visible{outline:3px solid #f2b23a; outline-offset:2px}
+.hcas__thumb{position:relative; display:block; width:100%; aspect-ratio:16/9; background:#0d1526; overflow:hidden}
+.hcas__thumb img{display:block; width:100%; height:100%; object-fit:cover}
+.hcas__tag{
+  position:absolute; top:6px; left:6px;
+  display:inline-flex; align-items:center; height:22px; padding:0 8px;
+  border-radius:999px; background:#e23b2e; color:#ffffff;
+  font-size:11.5px; font-weight:900; line-height:1; letter-spacing:.02em;
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+.hcas__body{display:flex; flex-direction:column; gap:4px; flex:1 1 auto; min-width:0; padding:8px 9px 10px}
+.hcas__name{
+  font-size:clamp(15px,4vw,17px); font-weight:900; line-height:1.25;
+  letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere;
+}
+.hcas__desc{
+  flex:1 1 auto; color:#4a638c; font-size:13px; font-weight:700; line-height:1.35;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.hcas__cta{
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  min-height:44px; margin-top:4px; padding:0 8px; border-radius:11px;
+  background:#10368b; color:#ffffff; font-size:15px; font-weight:800; line-height:1.1;
+}
+.hcas__daily{
+  display:flex; align-items:center; gap:9px; box-sizing:border-box;
+  min-height:56px; margin:8px 12px 12px; padding:8px 12px;
+  background:#ffffff; color:#112d63; text-decoration:none;
+  border:1.5px solid #cfdcf2; border-radius:12px;
+}
+.hcas__daily:hover{border-color:#2457af}
+.hcas__daily:focus-visible{outline:3px solid #f2b23a; outline-offset:2px}
+.hcas__dico{flex:0 0 auto; font-size:24px; line-height:1}
+.hcas__dtxt{display:flex; flex-direction:column; gap:1px; flex:1 1 auto; min-width:0}
+.hcas__dtxt b{font-size:16px; font-weight:900; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere}
+.hcas__dtxt span{font-size:12.5px; font-weight:700; color:#4a638c; line-height:1.3; word-break:keep-all; overflow-wrap:anywhere}
+.hcas__dgo{flex:0 0 auto; font-size:20px; font-weight:900; color:#10368b; line-height:1}
+
+/* ---------- 4) 넓은 화면 ---------- */
+@media (min-width:700px){
+  .hcc__media{aspect-ratio:16/6}
+  .hcc__cap{padding:9px 13px 12px}
+  .hcc__title{font-size:19px}
+  .hcc__sub{font-size:13.5px}
+  .hcc__check,.hcc__badge{top:9px;width:30px;height:30px;font-size:16px}
+  .hcc__check{left:9px}
+  .hcc__badge{right:9px;min-width:30px}
+  .hcas__grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
+@media (max-width:420px){
+  .hcas__grid{gap:10px; padding:12px 12px 4px}
+  .hcas__daily{margin-left:10px; margin-right:10px}
+  .hcas__lead{padding-left:12px; padding-right:12px}
+  .hcas__h{padding-left:12px; padding-right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hcc__card, .hcas__card{transition:none}
+}
