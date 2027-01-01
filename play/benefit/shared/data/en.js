@@ -96,7 +96,7 @@ window.BENEFIT_DATA = {
 
     coverageTitle: 'Official programs this check looks at',
     coverageSub: 'Every program below is run by a government or public agency. Only the ones that fit your answers appear in your result.',
-    coverageNote: 'Amounts and limits are reference figures from official guidance as of December 2026 and may change each year.',
+    coverageNote: 'Amounts and limits are reference figures from official guidance as of January 2027 and may change each year.',
     portalTitle: 'Official benefit finder',
     portalSub: 'Not sure where to start? Check your own details in one place here.',
     footer1: 'KORENART · a free plain-language guide to official benefit programs.',
@@ -164,7 +164,7 @@ window.BENEFIT_DATA = {
     },
     {
       title: 'Free birth chart & daily horoscope',
-      desc: 'Enter your birth date and time for a personalized birth chart — today, 2026, 2027 and lifetime readings, no sign-up.',
+      desc: 'Enter your birth date and time for a personalized birth chart — today, 2027, 2028 and lifetime readings, no sign-up.',
       url: 'https://korenart.kr/play/fortune/en/'
     }
   ],
@@ -190,10 +190,10 @@ window.BENEFIT_DATA = {
     },
     {
       id: 'saver-credit', cat: 'tax',
-      name: 'Saver’s Credit for retirement savings',
-      amount: 'Up to 50% of the first $2,000 you put into an IRA or 401(k)',
-      desc: 'A tax credit for lower-income workers who save for retirement. It is claimed on Form 8880 and is easy to forget.',
-      crit: 'Age 18+ · earned income limits · file Form 8880 with your return',
+      name: 'Saver’s Match for retirement savings (from tax year 2027)',
+      amount: 'Up to 50% of the first $2,000 you put into an IRA or 401(k) — a federal match of up to $1,000 per person, paid into your retirement account',
+      desc: 'For tax year 2027 the Saver’s Match replaces the Saver’s Credit for IRA and 401(k) contributions: the government pays a matching contribution into your retirement plan or IRA when you claim it on your 2027 return.',
+      crit: 'Age 18+ · 2027 MAGI limits: single up to $35,500, married up to $71,000 · claim on Form 8880-A with your 2027 return',
       url: 'https://www.irs.gov/credits-deductions/individuals/retirement-savings-contributions-credit-savers-credit',
       checks: ['finance'], weight: 3
     },
@@ -227,9 +227,9 @@ window.BENEFIT_DATA = {
     {
       id: 'energy-rebates', cat: 'housing',
       name: 'Home energy rebates & efficiency tax credit',
-      amount: 'Up to $8,000 in rebates plus a tax credit of 30% (up to $3,200 a year)',
-      desc: 'Federal rebates for insulation, heat pumps, windows and appliances, plus the Energy Efficient Home Improvement Credit you claim on your tax return.',
-      crit: 'Income-based rebates (HOMES / HEAR) · 25C credit of 30% up to yearly caps · keep receipts',
+      amount: 'Up to $8,000 in Home Energy Rebates in states that have opened them (the 25C tax credit ended for work after Dec 31, 2025)',
+      desc: 'Federal Home Energy Rebates (HOMES / HEEHR) help with insulation, heat pumps and electric appliances in the states that run them. The 25C Energy Efficient Home Improvement Credit no longer applies to property placed in service after December 31, 2025.',
+      crit: 'Income-based rebates (HOMES / HEEHR) · check whether your state has opened applications · 25C ended after 2025 · keep receipts',
       url: 'https://www.energy.gov/save',
       situ: ['owner', 'retired'], checks: ['energy', 'finance'], require: ['energy'], weight: 4
     },
@@ -254,7 +254,7 @@ window.BENEFIT_DATA = {
     {
       id: 'snap', cat: 'family',
       name: 'SNAP food assistance',
-      amount: 'Up to about $975 a month for a household of 4 (official tables)',
+      amount: 'Up to $1,023 a month for a household of 4 (FY2027 official tables, Oct 2026–Sep 2027)',
       desc: 'SNAP helps households with low income buy groceries on an EBT card. A job loss, lower hours or high rent can qualify you even if you worked before.',
       crit: 'Gross income limit around 130–185% of poverty (varies by state) · apply through your state SNAP office',
       url: 'https://www.fns.usda.gov/snap',
@@ -299,7 +299,7 @@ window.BENEFIT_DATA = {
     {
       id: 'medicare-savings', cat: 'health',
       name: 'Medicare Savings Program & Part D Extra Help',
-      amount: 'Covers Part B premiums ($185+/month) and cuts drug costs',
+      amount: 'Covers Part B premiums ($209.40/month in 2027) and cuts drug costs',
       desc: 'If you are 65+ or disabled and have modest income, your state may pay your Medicare premiums and help with prescription costs.',
       crit: 'Income and resource limits · apply through your state Medicaid agency or Social Security',
       url: 'https://www.ssa.gov/medicare/part-d-extra-help',
@@ -319,7 +319,7 @@ window.BENEFIT_DATA = {
       name: 'ACA health insurance savings',
       amount: 'Premium tax credits lower monthly Marketplace premiums',
       desc: 'HealthCare.gov subsidies can cut health insurance premiums if your income dropped this year.',
-      crit: 'Open enrollment Nov 1–Jan 15 in most states · special enrollment after a job loss · estimate your income',
+      crit: 'Open enrollment Nov 1–Jan 31, 2027 (extended) in most states · special enrollment after a job loss · estimate your income',
       url: 'https://www.healthcare.gov/',
       checks: ['work_change', 'medical'], require: ['work_change', 'medical'], weight: 3
     }

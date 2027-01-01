@@ -96,7 +96,7 @@ window.BENEFIT_DATA = {
 
     coverageTitle: 'Offizielle Leistungen in diesem Check',
     coverageSub: 'Alle aufgeführten Leistungen werden von Staat oder öffentlichen Stellen getragen. Im Ergebnis erscheinen nur die, die zu Ihren Angaben passen.',
-    coverageNote: 'Beträge und Grenzen sind Referenzwerte nach offiziellen Angaben vom Dezember 2026 und können sich jährlich ändern.',
+    coverageNote: 'Beträge und Grenzen sind Referenzwerte nach offiziellen Angaben vom Januar 2027 und können sich jährlich ändern.',
     portalTitle: 'Offizielles Leistungsportal',
     portalSub: 'Unsicher, wo Sie anfangen sollen? Prüfen Sie hier Ihre Daten an einem Ort.',
     footer1: 'KORENART · ein kostenloser Ratgeber, der offizielle Leistungen verständlich erklärt.',
@@ -200,7 +200,7 @@ window.BENEFIT_DATA = {
     {
       id: 'kinderzuschlag', cat: 'family',
       name: 'Kinderzuschlag',
-      amount: 'Bis zu rund 300 € pro Kind und Monat (Höhe prüfen)',
+      amount: 'Bis zu 304 € pro Kind und Monat (ab 1.1.2027; Höhe prüfen)',
       desc: 'Eltern mit kleinem Einkommen, die knapp über der Grundsicherung liegen, können den Kinderzuschlag bekommen — zusätzlich zum Kindergeld.',
       crit: 'Einkommensgrenzen · Mindesteinkommen · Familienkasse der Agentur für Arbeit',
       url: 'https://www.arbeitsagentur.de/familie-und-kinder/kinderzuschlag',
@@ -236,8 +236,8 @@ window.BENEFIT_DATA = {
     {
       id: 'pflegegeld', cat: 'health',
       name: 'Pflegegeld & Pflegeleistungen',
-      amount: 'Pflegegrad 2: 347 € · 3: 599 € · 4: 800 € · 5: 990 € pro Monat (2027 unverändert)',
-      desc: 'Wenn Angehörige zu Hause gepflegt werden, zahlt die Pflegekasse Pflegegeld. Auch ambulante Pflegesachleistungen und Hilfsmittel sind drin.',
+      amount: 'Pflegegrad 2: 347 € · 3: 599 € · 4: 800 € · 5: 990 € pro Monat (2027 unverändert; +9 € ab 1.1.2028)',
+      desc: 'Wenn Angehörige zu Hause gepflegt werden, zahlt die Pflegekasse Pflegegeld. Auch ambulante Pflegesachleistungen und Hilfsmittel sind drin. Ab 1.1.2027: Entlastungsbetrag 393 € pro Quartal und Überbrückungsbetrag bis 3.539 € im Jahr (PNOG).',
       crit: 'Pflegegrad 2–5 · Antrag bei der Pflegekasse · Begutachtung durch den MD',
       url: 'https://www.bundesgesundheitsministerium.de/pflegegeld',
       ages: ['60s', '70plus'], checks: ['care', 'medical'], weight: 5
@@ -246,7 +246,7 @@ window.BENEFIT_DATA = {
       id: 'grundsicherungsgeld', cat: 'work',
       name: 'Grundsicherungsgeld (früher Bürgergeld)',
       amount: 'Regelbedarf 563 € (Single) + Miete & Heizung (2027; bis 30.6.2028 eingefroren)',
-      desc: 'Wer kein oder zu wenig Einkommen hat, bekommt Grundsicherung für Wohnen, Heizen und Lebensunterhalt. Seit Juli 2026 hat das Grundsicherungsgeld das Bürgergeld abgelöst.',
+      desc: 'Wer kein oder zu wenig Einkommen hat, bekommt Grundsicherung für Wohnen, Heizen und Lebensunterhalt. Seit dem 1. Juli 2026 hat das Grundsicherungsgeld das Bürgergeld abgelöst; die Regelbedarfe bleiben bis 30. Juni 2028 unverändert (563 € für Alleinstehende).',
       crit: 'Jobcenter · Bedürftigkeitsprüfung · Antrag online oder vor Ort',
       url: 'https://www.arbeitsagentur.de/grundsicherung',
       situ: ['rent', 'retired', 'biz'], checks: ['work_change', 'rent', 'energy'], require: ['work_change'], weight: 4
