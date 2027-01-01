@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    · 목적: korenart.kr 안에서 이용자가 어디서 끊기고 어디서 많이 노는지
      GA4 탐색 보고서에서 바로 보이도록 5개 핵심 이벤트만 조용히 전송한다.
-       1) kp_game_start        — 게임 진입/시작 버튼 클릭 · 독립 게임 페이지 시작
+       1) kp_game_start        — 게임 진입/시작 버튼 클릭 · 독립 게임 페이지 시작 (고양이 카페 · 말랑 만두 · Bolt Pop! · Jelly Blocks!)
        2) kp_game_end          — 게임 종료/결과 모달 노출 감지 (DOM 관찰만)
        3) kp_next_game_click   — 결과창·상단·하단에서 다른 게임/오늘의 5칸/반려친구/운세로 이동
        4) kp_webtoon_next_ep   — /read/* 리더에서 다음 컷·다음 화·다음 책·허브 추천 클릭
@@ -287,7 +287,8 @@
         if (kid) return kid;
       }
       var eid = String(el.id || "");
-      if ((eid === "btnPlay" || eid === "btnAgain" || eid === "btnRevive") && pathGame() === "cat-cafe-defender") return "cat-cafe-defender";
+      var pg = pathGame();
+      if ((eid === "btnPlay" || eid === "btnAgain" || eid === "btnRevive") && pg === "cat-cafe-defender") return "cat-cafe-defender";
     } catch (e) {}
     return "";
   }
@@ -391,18 +392,84 @@
         });
       }
 
-      /* 2) 종료 감지 — 고양이 카페 디펜더(#overOverlay) · 시작(#titleOverlay / #btnPlay) */
+      /* 2) 종료 감지 — 고양이 카페 디펜더(#overOverlay) · 시작(#titleOverlay / #btnPlay) — 이 페이지에서만 */
+      var pg0 = pathGame();
       var ov = D.getElementById("overOverlay");
-      if (ov) {
+      if (ov && pg0 === "cat-cafe-defender") {
         watchAttr(ov, ["class"], function () {
           try { if (String(ov.className).indexOf("hidden") < 0) endGame("cat-cafe-defender", "loss"); } catch (e) {}
         });
       }
       var to = D.getElementById("titleOverlay");
-      if (to) {
+      if (to && pg0 === "cat-cafe-defender") {
         watchAttr(to, ["class"], function () {
           try { if (String(to.className).indexOf("hidden") >= 0) startGame("cat-cafe-defender", entrySrc()); } catch (e) {}
         });
+      }
+
+      /* 2) 말랑 만두 찜통 — #titleOverlay 가 hidden 되면 시작 · #overOverlay 노출=종료(loss) · 게임오버 숨김(이어하기·처음부터)=새 시작 */
+      if (pg0 === "dumpling-steamer") {
+        var dsTitle = D.getElementById("titleOverlay");
+        if (dsTitle) {
+          watchAttr(dsTitle, ["class"], function () {
+            try { if (String(dsTitle.className).indexOf("hidden") >= 0) startGame("dumpling-steamer", entrySrc()); } catch (e) {}
+          });
+        }
+        var dsOver = D.getElementById("overOverlay");
+        if (dsOver) {
+          var dsPrevHidden = String(dsOver.className).indexOf("hidden") >= 0;
+          watchAttr(dsOver, ["class"], function () {
+            try {
+              var dsHidden = String(dsOver.className).indexOf("hidden") >= 0;
+              if (dsPrevHidden && !dsHidden) endGame("dumpling-steamer", "loss");
+              else if (!dsPrevHidden && dsHidden) startGame("dumpling-steamer", entrySrc());
+              dsPrevHidden = dsHidden;
+            } catch (e) {}
+          });
+        }
+      }
+
+      /* 2) Bolt Pop! — body[data-state]: playing 진입=시작 · over 진입=종료(loss) (paused 복귀·광고 취소 복귀는 제외) */
+      if (pg0 === "bolt-pop") {
+        var bpBody = D.body;
+        if (bpBody) {
+          var bpPrev = String(bpBody.getAttribute("data-state") || "");
+          if (W.MutationObserver) {
+            try {
+              new MutationObserver(function () {
+                try {
+                  var cur = String(bpBody.getAttribute("data-state") || "");
+                  if (cur === bpPrev) return;
+                  if (cur === "playing" && bpPrev !== "paused") startGame("bolt-pop", entrySrc());
+                  else if (cur === "over" && bpPrev === "playing") endGame("bolt-pop", "loss");
+                  bpPrev = cur;
+                } catch (e) {}
+              }).observe(bpBody, { attributes: true, attributeFilter: ["data-state"] });
+            } catch (e) {}
+          }
+        }
+      }
+
+      /* 2) Jelly Blocks! — #titleOverlay hidden=시작 · #gameoverOverlay 노출=종료(loss) · 게임오버 숨김(다시 시작·폭탄 이어하기)=새 시작 */
+      if (pg0 === "jelly-blocks") {
+        var jbTitle = D.getElementById("titleOverlay");
+        if (jbTitle) {
+          watchAttr(jbTitle, ["class"], function () {
+            try { if (String(jbTitle.className).indexOf("hidden") >= 0) startGame("jelly-blocks", entrySrc()); } catch (e) {}
+          });
+        }
+        var jbOver = D.getElementById("gameoverOverlay");
+        if (jbOver) {
+          var jbPrevHidden = String(jbOver.className).indexOf("hidden") >= 0;
+          watchAttr(jbOver, ["class"], function () {
+            try {
+              var isHidden = String(jbOver.className).indexOf("hidden") >= 0;
+              if (jbPrevHidden && !isHidden) endGame("jelly-blocks", "loss");
+              else if (!jbPrevHidden && isHidden) startGame("jelly-blocks", entrySrc());
+              jbPrevHidden = isHidden;
+            } catch (e) {}
+          });
+        }
       }
 
       /* 2) 종료 감지 — 오늘의 5칸(#d5-result 노출) · 시작(페이지 진입) */

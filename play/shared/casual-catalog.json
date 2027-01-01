@@ -1,81 +1,337 @@
 {
-  "version": "2027-01-01",
-  "note": "캐주얼·퍼즐 신작 슬롯 — games 배열에 항목 1개만 추가하면 7개국 허브의 캐주얼 카드·배지 숫자가 자동 반영됩니다. (Bolt Pop! · Jelly Blocks! 추가는 여기 1곳만 수정)",
-  "ui": {
-    "play": {
-      "ko": "바로 플레이 →",
-      "en": "Play now →",
-      "ja": "いますぐ遊ぶ →",
-      "zh": "立即開玩 →",
-      "de": "Jetzt spielen →",
-      "fr": "Jouer maintenant →",
-      "es": "Jugar ahora →"
-    }
+ "version": "2027-01-01",
+ "note": "캐주얼·퍼즐 신작 슬롯 — games 배열에 항목 1개만 추가하면 7개국 허브의 캐주얼 카드·배지 숫자가 자동 반영됩니다. (Bolt Pop! · Jelly Blocks! 추가는 여기 1곳만 수정)",
+ "ui": {
+  "play": {
+   "ko": "바로 플레이 →",
+   "en": "Play now →",
+   "ja": "いますぐ遊ぶ →",
+   "zh": "立即開玩 →",
+   "de": "Jetzt spielen →",
+   "fr": "Jouer maintenant →",
+   "es": "Jugar ahora →"
+  }
+ },
+ "games": [
+  {
+   "id": "cat-cafe-defender",
+   "href": "../cat-cafe-defender/?lang={lang}",
+   "cover": "../cat-cafe-defender/cover_landscape_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "고양이 카페 디펜더",
+    "en": "Cat Café Defender",
+    "ja": "キャットカフェ ディフェンダー",
+    "zh": "貓咪咖啡館守護者",
+    "de": "Katzen-Café Verteidiger",
+    "fr": "Défenseur du Café des Chats",
+    "es": "Defensor del Café Gatuno"
+   },
+   "desc": {
+    "ko": "같은 고양이를 합체해 카페를 지키는 디펜더",
+    "en": "Merge matching cats and defend the café",
+    "ja": "同じ猫を合体してカフェを守るディフェンダー",
+    "zh": "合併相同貓咪，守護咖啡館的防禦遊戲",
+    "de": "Gleiche Katzen verschmelzen und das Café verteidigen",
+    "fr": "Fusionnez les chats et défendez le café",
+    "es": "Fusiona gatos iguales y defiende el café"
+   }
   },
-  "games": [
-    {
-      "id": "cat-cafe-defender",
-      "href": "../cat-cafe-defender/?lang={lang}",
-      "cover": "../cat-cafe-defender/cover_landscape_1280x720.png",
-      "tag": {
-        "ko": "신작",
-        "en": "NEW",
-        "ja": "新作",
-        "zh": "新作",
-        "de": "NEU",
-        "fr": "NOUVEAU",
-        "es": "NUEVO"
-      },
-      "title": {
-        "ko": "고양이 카페 디펜더",
-        "en": "Cat Café Defender",
-        "ja": "キャットカフェ ディフェンダー",
-        "zh": "貓咪咖啡館守護者",
-        "de": "Katzen-Café Verteidiger",
-        "fr": "Défenseur du Café des Chats",
-        "es": "Defensor del Café Gatuno"
-      },
-      "desc": {
-        "ko": "같은 고양이를 합체해 카페를 지키는 디펜더",
-        "en": "Merge matching cats and defend the café",
-        "ja": "同じ猫を合体してカフェを守るディフェンダー",
-        "zh": "合併相同貓咪，守護咖啡館的防禦遊戲",
-        "de": "Gleiche Katzen verschmelzen und das Café verteidigen",
-        "fr": "Fusionnez les chats et défendez le café",
-        "es": "Fusiona gatos iguales y defiende el café"
-      }
-    },
-    {
-      "id": "dumpling-steamer",
-      "href": "../dumpling-steamer/?lang={lang}",
-      "cover": "../dumpling-steamer/cover_1280x720.png",
-      "tag": {
-        "ko": "신작",
-        "en": "NEW",
-        "ja": "新作",
-        "zh": "新作",
-        "de": "NEU",
-        "fr": "NOUVEAU",
-        "es": "NUEVO"
-      },
-      "title": {
-        "ko": "말랑 만두 찜통",
-        "en": "Dumpling Steamer",
-        "ja": "もちもち餃子せいろ",
-        "zh": "軟糯餃子蒸籠",
-        "de": "Dumpling-Dampf",
-        "fr": "Panier vapeur",
-        "es": "Dumplings al vapor"
-      },
-      "desc": {
-        "ko": "같은 만두를 합체해 8단계 복주머니를 만드는 퍼즐",
-        "en": "Merge dumplings up to the Legendary Fortune Pouch",
-        "ja": "同じ餃子を合体して伝説の福袋を目指すパズル",
-        "zh": "合併相同餃子，做出傳說中的福袋",
-        "de": "Gleiche Teigtaschen zur Glückstasche verschmelzen",
-        "fr": "Fusionnez les dumplings jusqu'au Sac à vœux",
-        "es": "Fusiona dumplings hasta la Bolsa de la Fortuna"
-      }
-    }
-  ]
+  {
+   "id": "dumpling-steamer",
+   "href": "../dumpling-steamer/?lang={lang}",
+   "cover": "../dumpling-steamer/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "말랑 만두 찜통",
+    "en": "Dumpling Steamer",
+    "ja": "もちもち餃子せいろ",
+    "zh": "軟糯餃子蒸籠",
+    "de": "Dumpling-Dampf",
+    "fr": "Panier vapeur",
+    "es": "Dumplings al vapor"
+   },
+   "desc": {
+    "ko": "같은 만두를 합체해 8단계 복주머니를 만드는 퍼즐",
+    "en": "Merge dumplings up to the Legendary Fortune Pouch",
+    "ja": "同じ餃子を合体して伝説の福袋を目指すパズル",
+    "zh": "合併相同餃子，做出傳說中的福袋",
+    "de": "Gleiche Teigtaschen zur Glückstasche verschmelzen",
+    "fr": "Fusionnez les dumplings jusqu'au Sac à vœux",
+    "es": "Fusiona dumplings hasta la Bolsa de la Fortuna"
+   }
+  },
+  {
+   "id": "bolt-pop",
+   "href": "../bolt-pop/?lang={lang}",
+   "cover": "../bolt-pop/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Bolt Pop!",
+    "en": "Bolt Pop!",
+    "ja": "Bolt Pop!",
+    "zh": "Bolt Pop!",
+    "de": "Bolt Pop!",
+    "fr": "Bolt Pop!",
+    "es": "Bolt Pop!"
+   },
+   "desc": {
+    "ko": "나사를 풀어 패널을 떨어뜨리는 나사 풀기 퍼즐",
+    "en": "Unscrew bolts and drop the panels in this screw puzzle",
+    "ja": "ネジを外してパネルを落とすネジ外しパズル",
+    "zh": "擰開螺絲，讓面板掉落的解謎遊戲",
+    "de": "Schrauben lösen und Platten fallen lassen",
+    "fr": "Dévissez les vis et faites tomber les panneaux",
+    "es": "Desatornilla los tornillos y haz caer los paneles"
+   }
+  },
+  {
+   "id": "jelly-blocks",
+   "href": "../jelly-blocks/?lang={lang}",
+   "cover": "../jelly-blocks/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Jelly Blocks!",
+    "en": "Jelly Blocks!",
+    "ja": "Jelly Blocks!",
+    "zh": "Jelly Blocks!",
+    "de": "Jelly Blocks!",
+    "fr": "Jelly Blocks!",
+    "es": "Jelly Blocks!"
+   },
+   "desc": {
+    "ko": "젤리 블록을 놓아 한 줄을 채우면 팡 터지는 블록 퍼즐",
+    "en": "Place jelly pieces and pop full lines in this block puzzle",
+    "ja": "ジェリーブロックを置いて列をそろえるブロックパズル",
+    "zh": "放置果凍方塊，填滿一行就爆開的方塊遊戲",
+    "de": "Jelly-Teile legen und volle Reihen platzen lassen",
+    "fr": "Posez les blocs gelée et faites éclater les lignes",
+    "es": "Coloca bloques de gelatina y haz estallar las líneas"
+   }
+  },
+  {
+   "id": "blossom-tiles",
+   "href": "../blossom-tiles/?lang={lang}",
+   "cover": "../blossom-tiles/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "블로섬 타일!",
+    "en": "Blossom Tiles!",
+    "ja": "ブロッサムタイル！",
+    "zh": "花開方塊！",
+    "de": "Blossom Tiles!",
+    "fr": "Blossom Tiles !",
+    "es": "¡Blossom Tiles!"
+   },
+   "desc": {
+    "ko": "같은 그림 타일 3개를 모아 팡 터뜨리는 젠 타일 퍼즐",
+    "en": "Match three tiles and pop them in this relaxing tile puzzle",
+    "ja": "同じ絵のタイルを3つ集めてポンと消す和みのタイルパズル",
+    "zh": "集齊3個相同圖案的瓷磚就能消除的療癒拼圖",
+    "de": "Drei gleiche Fliesen sammeln und in diesem entspannten Puzzle platzen lassen",
+    "fr": "Réunissez 3 tuiles identiques et faites-les éclater dans ce puzzle zen",
+    "es": "Junta 3 fichas iguales y hazlas estallar en este puzle relajante"
+   }
+  },
+  {
+   "id": "cozy-brew-sort",
+   "href": "../cozy-brew-sort/?lang={lang}",
+   "cover": "../cozy-brew-sort/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Cozy Brew Sort!",
+    "en": "Cozy Brew Sort!",
+    "ja": "Cozy Brew Sort!",
+    "zh": "Cozy Brew Sort!",
+    "de": "Cozy Brew Sort!",
+    "fr": "Cozy Brew Sort!",
+    "es": "Cozy Brew Sort!"
+   },
+   "desc": {
+    "ko": "같은 색 음료끼리 유리병에 정렬해 가득 채우는 퍼즐",
+    "en": "Pour and sort drinks by colour to fill every glass",
+    "ja": "同じ色のドリンクをグラスに注いでそろえるパズル",
+    "zh": "把同色飲料倒進瓶子排齊、裝滿每一瓶的解謎遊戲",
+    "de": "Getränke nach Farben sortieren und jedes Glas füllen",
+    "fr": "Triez les boissons par couleur en remplissant chaque verre",
+    "es": "Ordena las bebidas por color llenando cada vaso"
+   }
+  },
+  {
+   "id": "flow-glow",
+   "href": "../flow-glow/?lang={lang}",
+   "cover": "../flow-glow/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "플로우 글로우!",
+    "en": "Flow Glow!",
+    "ja": "フローグロー！",
+    "zh": "流光連線！",
+    "de": "Flow Glow!",
+    "fr": "Flow Glow !",
+    "es": "¡Flow Glow!"
+   },
+   "desc": {
+    "ko": "같은 색 점끼리 이어 모든 칸을 빛으로 채우는 네온 파이프 퍼즐",
+    "en": "Connect matching dots and fill every cell with glowing neon pipes",
+    "ja": "同じ色の点をつないで全マスをネオンで満たすパズル",
+    "zh": "連接同色圓點，用霓虹光管填滿所有格子的益智遊戲",
+    "de": "Gleiche Punkte verbinden und jede Zelle mit Neonröhren füllen",
+    "fr": "Reliez les points de même couleur et remplissez chaque case de néon",
+    "es": "Une los puntos del mismo color y llena cada casilla de neón"
+   }
+  },
+  {
+   "id": "cozy-lot-escape",
+   "href": "../cozy-lot-escape/?lang={lang}",
+   "cover": "../cozy-lot-escape/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Cozy Lot Escape!",
+    "en": "Cozy Lot Escape!",
+    "ja": "Cozy Lot Escape!",
+    "zh": "Cozy Lot Escape!",
+    "de": "Cozy Lot Escape!",
+    "fr": "Cozy Lot Escape!",
+    "es": "Cozy Lot Escape!"
+   },
+   "desc": {
+    "ko": "자동차를 밀어 빨간 차를 출구로 빼내는 주차장 탈출 퍼즐",
+    "en": "Slide the pastel cars and drive the red car out of the lot",
+    "ja": "車をスライドさせて赤い車を出口へ出す駐車場脱出パズル",
+    "zh": "滑動粉彩小車，讓紅車開出出口的停車場逃脫拼圖",
+    "de": "Schiebe die Autos und fahr das rote Auto aus dem Parkplatz",
+    "fr": "Glissez les voitures et faites sortir la voiture rouge du parking",
+    "es": "Desliza los coches y saca el coche rojo del aparcamiento"
+   }
+  },
+  {
+   "id": "boba-pop",
+   "href": "../boba-pop/?lang={lang}",
+   "cover": "../boba-pop/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Boba Pop!",
+    "en": "Boba Pop!",
+    "ja": "Boba Pop!",
+    "zh": "Boba Pop!",
+    "de": "Boba Pop!",
+    "fr": "Boba Pop !",
+    "es": "¡Boba Pop!"
+   },
+   "desc": {
+    "ko": "같은 색 버블 3개 이상을 터뜨려 컵을 비우는 버블 슈터 퍼즐",
+    "en": "Shoot and match 3 or more same-colour boba bubbles to clear the cup",
+    "ja": "同じ色のバブルを3つ以上つないでカップを空にするバブルシューター",
+    "zh": "對準並消除3個以上同色波霸泡泡的清杯射擊遊戲",
+    "de": "Schieße und treffe 3+ Blasen gleicher Farbe, um den Becher zu leeren",
+    "fr": "Visez et alignez 3 bulles de même couleur pour vider le gobelet",
+    "es": "Apunta y junta 3 o más burbujas del mismo color para vaciar el vaso"
+   }
+  },
+  {
+   "id": "neon-brick-pop",
+   "href": "../neon-brick-pop/?lang={lang}",
+   "cover": "../neon-brick-pop/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Neon Brick Pop!",
+    "en": "Neon Brick Pop!",
+    "ja": "Neon Brick Pop!",
+    "zh": "Neon Brick Pop!",
+    "de": "Neon Brick Pop!",
+    "fr": "Neon Brick Pop !",
+    "es": "¡Neon Brick Pop!"
+   },
+   "desc": {
+    "ko": "네온 벽돌을 튕겨 깨부수는 벽돌 깨기 아케이드",
+    "en": "Bounce, aim and smash glowing neon bricks through 25 stages",
+    "ja": "ネオンのブロックを弾いて砕く25ステージのブロック崩し",
+    "zh": "彈射並擊碎霓虹磚塊的25關打磚塊遊戲",
+    "de": "Neon-Blockbrecher: Ziele, schieße und räume alle 25 Stages ab",
+    "fr": "Casse-briques néon : visez, tirez et brisez les briques en 25 niveaux",
+    "es": "Rompe ladrillos neón: apunta, dispara y destruye en 25 niveles"
+   }
+  }
+ ]
 }

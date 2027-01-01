@@ -344,6 +344,7 @@
   }
   function showConsentNotice(kind, msg) {
     var box = $('#consent-notice');
+    if (!box) return;
     state.consentState = kind;
     box.hidden = false;
     box.setAttribute('data-state', kind);

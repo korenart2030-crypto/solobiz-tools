@@ -3267,6 +3267,13 @@ html{touch-action:manipulation;}
   color:#3A2700; border:1.5px solid #E0A526; white-space:nowrap;
 }
 .nyangbar .roombar__exch{min-height:40px; font-size:15px; padding:4px 12px;}
+
+/* 2027-01-01 — 우하단 고정 ↑ 버튼(#kn-top: right 12px · 48×48 · z-index 66)이 허브의 🎫 교환 버튼
+   (.nyangbar .roombar__exch)을 덮지 않도록, 뷰포트 < 1024px(#hub 가 화면 끝까지 차는 폭)에서는
+   .nyangbar 오른쪽에 60px 통로를 비워 둔다. (1024px 이상은 #hub max-width 960 중앙 정렬이라 원래 비켜 있음) */
+@media (max-width:1023px){
+  #hub .nyangbar{margin-right:60px;}
+}
 #gameview #gv-roombar .roombar{flex-wrap:wrap; overflow:visible; row-gap:3px;}
 #gameview #gv-roombar .roombar__bal,
 #gameview #gv-roombar .roombar__bal.nyangchip{
