@@ -96,7 +96,7 @@ window.BENEFIT_DATA = {
 
     coverageTitle: '本檢查會看的官方制度',
     coverageSub: '以下都是政府或公共機關辦理的制度，只有符合你條件的才會出現在結果畫面。',
-    coverageNote: '金額與標準依 2026 年 12 月官方資訊整理，供參考，每年可能調整。',
+    coverageNote: '金額與標準依 2027 年 1 月官方資訊整理，供參考，每年可能調整。',
     portalTitle: '官方整合查詢入口',
     portalSub: '不知道從哪裡查起？可以到這裡一次查自己的條件。',
     footer1: 'KORENART · 把官方制度整理成白話的免費生活指南。',
@@ -192,8 +192,8 @@ window.BENEFIT_DATA = {
       id: 'rent-subsidy', cat: 'housing',
       name: '300 億元中央擴大租金補貼',
       amount: '每月最高 2,000～8,000 元，單身青年、新婚、育兒家庭加碼',
-      desc: '年滿 18 歲、家庭成員都沒有自有住宅且所得低於標準，就能申請租金補貼；單身青年、新婚與育兒家庭還有加碼倍數。',
-      crit: '家庭成員均無自有房屋 · 平均每人每月所得低於最低生活費 3 倍（新婚／育兒 3.5 倍）· 國土管理署線上申請',
+      desc: '年滿 18 歲、家庭成員都沒有自有住宅且所得低於標準，就能申請租金補貼；單身青年、新婚與育兒家庭還有加碼倍數。2027 年度自 1 月 1 日起受理、計畫 74 萬戶，承租房屋須為合法房屋並符合最低居住面積規範。',
+      crit: '家庭成員均無自有房屋 · 平均每人每月所得低於最低生活費 3 倍（新婚／育兒 3.5 倍）· 申請期間 2027/1/1～12/31 · 國土管理署線上申請',
       url: 'https://www.nlma.gov.tw/',
       situ: ['rent', 'biz', 'retired'], checks: ['rent'], weight: 5
     },
@@ -219,7 +219,7 @@ window.BENEFIT_DATA = {
       id: 'childcare-allowance', cat: 'family',
       name: '育兒津貼（0～2 歲）',
       amount: '第 1 胎每月 5,000 元 · 第 2 胎 6,000 元 · 第 3 胎以上 7,000 元',
-      desc: '沒有送公共化托育、自己帶或送私立托育的 0～2 歲幼兒，可以領育兒津貼；2～6 歲另有就學補助方案。',
+      desc: '沒有送公共化托育、自己帶或送私立托育的 0～2 歲幼兒，可以領育兒津貼；2～6 歲另有就學補助方案。2027 年另規劃 0～18 歲成長津貼（未滿 6 歲每月 5,000 元；6～18 歲每月 2,500 元現金＋2,500 元專戶），上路時程視立法院預算審議而定。',
       crit: '未滿 2 歲（或依 2～6 歲方案）· 向兒童戶籍地公所申請 · 已取消排富',
       url: 'https://www.mohw.gov.tw/',
       house: ['family', 'singleparent'], checks: ['child', 'family_event'], require: ['child', 'family_event'], weight: 5
@@ -236,9 +236,9 @@ window.BENEFIT_DATA = {
     {
       id: 'parental-leave', cat: 'work',
       name: '育嬰留職停薪津貼',
-      amount: '前 6 個月按平均月投保薪資 80% 給付',
+      amount: '平均月投保薪資 80% · 2027 年起「6+3」新制：雙親各領滿 6 個月可再各領 3 個月，合計最長 18 個月',
       desc: '爸爸媽媽請育嬰假照顧 3 歲以下孩子時，勞保局按月發給津貼。很多人不知道爸爸也能申請。',
-      crit: '參加勞保滿 1 年 · 子女滿 3 歲前 · 向勞保局申請',
+      crit: '參加勞保滿 6 個月、子女未滿 9 歲（2027 年起放寬；2026 年為滿 1 年、未滿 3 歲）· 向勞保局申請',
       url: 'https://www.bli.gov.tw/',
       house: ['family', 'singleparent'], checks: ['family_event', 'child'], require: ['family_event', 'child'], weight: 4
     },
@@ -281,7 +281,7 @@ window.BENEFIT_DATA = {
     {
       id: 'disability-allowance', cat: 'health',
       name: '身心障礙者生活補助與輔具補助',
-      amount: '每月生活補助依低收入戶等別 3,000～9,000 元 · 另有輔具補助',
+      amount: '每月生活補助依低收入戶等別 5,000～11,713 元（2026 年 7 月起調增）· 另有輔具補助',
       desc: '領有身心障礙證明者，可依家庭經濟狀況申請生活補助、照顧津貼與輔具補助。',
       crit: '身心障礙證明 · 家戶所得標準 · 戶籍地公所申請',
       url: 'https://www.mohw.gov.tw/',
@@ -290,9 +290,9 @@ window.BENEFIT_DATA = {
     {
       id: 'national-pension', cat: 'health',
       name: '國民年金老年年金',
-      amount: '老年年金 A 式基本數每月 5,000 元（2026 年調增）· 依年資加計',
+      amount: '老年年金 A 式基本數每月 5,000 元（2026 年 7 月起調增，2027 年續發）· 依年資加計',
       desc: '25 歲以上、未參加勞保等社會保險者會自動納保。年滿 65 歲且曾有國保年資，就能按月請領。',
-      crit: '年滿 65 歲 · 有國保年資 · 勞保局申請',
+      crit: '年滿 65 歲 · 有國保年資 · 排富門檻：不動產 1,025 萬元、所得 60 萬元 · 勞保局申請',
       url: 'https://www.bli.gov.tw/',
       ages: ['60s', '70plus'], checks: ['local', 'finance'], weight: 4
     },

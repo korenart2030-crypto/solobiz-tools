@@ -96,7 +96,7 @@ window.BENEFIT_DATA = {
 
     coverageTitle: 'Dispositifs officiels examinés par ce diagnostic',
     coverageSub: 'Tous les dispositifs ci-dessous sont gérés par l’État ou un organisme public. Seuls ceux qui correspondent à vos réponses apparaissent dans le résultat.',
-    coverageNote: 'Montants et plafonds : valeurs de référence issues des informations officielles de décembre 2026, susceptibles de changer chaque année.',
+    coverageNote: 'Montants et plafonds : valeurs de référence issues des informations officielles de janvier 2027, susceptibles de changer chaque année.',
     portalTitle: 'Portail officiel unique',
     portalSub: 'Vous ne savez pas où commencer ? Vérifiez vos informations au même endroit ici.',
     footer1: 'KORENART · un guide gratuit qui explique simplement les dispositifs officiels.',
@@ -175,7 +175,7 @@ window.BENEFIT_DATA = {
       name: 'Déclaration de revenus & remboursement',
       amount: 'Trop-perçu de plusieurs centaines d’euros · 3 ans pour corriger',
       desc: 'Chaque printemps, déclarer ses revenus permet d’être remboursé du trop-perçu. Beaucoup oublient aussi de corriger une déclaration passée.',
-      crit: 'Campagne de printemps pour les revenus de l’an dernier · impots.gouv.fr → « Corriger ma déclaration » (3 ans)',
+      crit: 'Campagne de printemps pour les revenus de l’an dernier (calendrier 2027 non encore publié) · barème 2027 (revenus 2026) : 11 855 / 30 230 / 86 438 / 185 919 € · impots.gouv.fr → « Corriger ma déclaration » (3 ans)',
       url: 'https://www.impots.gouv.fr/',
       checks: ['work_change', 'finance', 'family_event'], weight: 5
     },
@@ -191,7 +191,7 @@ window.BENEFIT_DATA = {
     {
       id: 'prime-activite', cat: 'work',
       name: 'Prime d’activité',
-      amount: 'Forfait de 638,28 € pour une personne seule + bonification (2026)',
+      amount: 'Forfait de 638,28 € pour une personne seule + bonification (gelé en 2027 — LF 2027 ; Conseil constitutionnel 30.12.2026)',
       desc: 'Complément de revenu pour les travailleurs aux revenus modestes, salariés ou indépendants. À demander auprès de la Caf : ce n’est pas automatique.',
       crit: '18 ans et plus, activité professionnelle, revenus modestes · caf.fr → demander la prime',
       url: 'https://www.caf.fr/',
@@ -211,7 +211,7 @@ window.BENEFIT_DATA = {
       name: 'Aide personnalisée au logement (APL)',
       amount: 'Réduction mensuelle du loyer selon vos ressources',
       desc: 'L’APL est versée pour votre résidence principale si vous louez ou remboursez un prêt. Un changement de revenus ou de logement doit être déclaré.',
-      crit: 'Simulateur sur caf.fr · bail et ressources demandés · déclaration en ligne',
+      crit: 'Simulateur sur caf.fr · bail et ressources demandés · loyers de référence gelés en 2027 · déclaration en ligne',
       url: 'https://www.caf.fr/',
       situ: ['rent', 'biz', 'retired'], checks: ['rent'], weight: 4
     },
@@ -236,9 +236,9 @@ window.BENEFIT_DATA = {
     {
       id: 'cheque-energie', cat: 'housing',
       name: 'Chèque énergie',
-      amount: '153 € en moyenne, jusqu’à 277 € (2026)',
+      amount: '48 à 277 € selon revenus, 150 € en moyenne (barème 2026) · campagne 2027 dès le 14 janvier 2027, barème 2027 non publié',
       desc: 'Aide automatique pour payer électricité, gaz ou fioul. Si vous êtes éligible mais pas identifié, il faut la demander sur le site.',
-      crit: 'RFR par unité de consommation inférieur à 11 000 € · un chèque par logement · demande en ligne jusqu’au 31 décembre',
+      crit: 'RFR par unité de consommation inférieur à 11 000 € · un chèque par logement · 2026: demande en ligne jusqu’au 31 décembre 2026 · 2027: envoi automatique dès le 14.1.2027, guichet ouvert pour les non-identifiés',
       url: 'https://www.chequeenergie.gouv.fr/',
       checks: ['energy'], require: ['energy'], weight: 5
     },
@@ -247,7 +247,7 @@ window.BENEFIT_DATA = {
       name: 'Allocations familiales & prestations famille',
       amount: 'Selon revenus et nombre d’enfants (à partir de 2 enfants)',
       desc: 'Prestations mensuelles pour les familles avec enfants. Un examen des droits sur caf.fr prend deux minutes et révèle souvent un oubli.',
-      crit: 'Résider en France, avoir 2 enfants ou plus · caf.fr → faire le point sur mes droits',
+      crit: 'Résider en France, avoir 2 enfants ou plus · prestations familiales gelées en 2027 · caf.fr → faire le point sur mes droits',
       url: 'https://www.caf.fr/',
       house: ['family', 'singleparent'], checks: ['child'], require: ['child'], weight: 4
     },
@@ -263,7 +263,7 @@ window.BENEFIT_DATA = {
     {
       id: 'aah', cat: 'health',
       name: 'Allocation aux adultes handicapés (AAH)',
-      amount: 'Environ 1 000 €/mois pour une personne seule (barème à vérifier)',
+      amount: '1 041,59 €/mois au maximum pour une personne seule (avril 2026) · revalorisation au 1.4.2027 (estimation ≈ 1 065,55 €)',
       desc: 'Revenu de solidarité pour les personnes handicapées aux revenus modestes, avec des compléments selon la situation.',
       crit: 'Taux d’incapacité ≥ 80 % ou restrictions d’accès à l’emploi · caf.fr / MDPH',
       url: 'https://www.caf.fr/',
@@ -272,7 +272,7 @@ window.BENEFIT_DATA = {
     {
       id: 'aspa', cat: 'health',
       name: 'Allocation de solidarité aux personnes âgées (ASPA)',
-      amount: 'Environ 1 050 €/mois pour une personne seule (plafond à vérifier)',
+      amount: '1 043,59 €/mois pour une personne seule (depuis le 1.1.2026) · revalorisée au 1.1.2027 (estimation ≈ 1 061 à 1 067 €)',
       desc: 'Ancien « minimum vieillesse ». Si votre retraite est très faible, l’ASPA complète vos revenus ; elle peut être récupérée sur la succession au-delà d’un seuil.',
       crit: '65 ans ou plus · ressources inférieures aux plafonds · service-public.fr ou votre caisse de retraite',
       url: 'https://www.service-public.gouv.fr/',

@@ -96,7 +96,7 @@ window.BENEFIT_DATA = {
 
     coverageTitle: 'Programas oficiales que revisa este chequeo',
     coverageSub: 'Todos los programas de abajo los gestiona el Estado o un organismo público. En el resultado solo aparecen los que encajan con sus respuestas.',
-    coverageNote: 'Importes y límites son cifras de referencia según la información oficial de diciembre de 2026 y pueden cambiar cada año.',
+    coverageNote: 'Importes y límites son cifras de referencia según la información oficial de enero de 2027 y pueden cambiar cada año.',
     portalTitle: 'Buscador oficial de prestaciones',
     portalSub: '¿No sabe por dónde empezar? Consulte aquí sus datos en un solo sitio.',
     footer1: 'KORENART · una guía gratuita que explica en lenguaje claro los programas oficiales.',
@@ -200,7 +200,7 @@ window.BENEFIT_DATA = {
     {
       id: 'bono-social-electrico', cat: 'housing',
       name: 'Bono Social Eléctrico',
-      amount: 'Descuento del 42,5 % en la factura de la luz (2026)',
+      amount: 'Descuento del 42,5 % en la factura de la luz (57,5 % vulnerable severo) hasta el 31.1.2027; desde el 1.2.2027, 35 %/50 % salvo nueva prórroga',
       desc: 'Descuento en la factura eléctrica para consumidores vulnerables, familias numerosas o pensionistas. Si está en mercado libre, debe pasarse a PVPC para cobrarlo.',
       crit: 'Tarifa PVPC · ingresos ≤ 1,5 IPREM (más por familia numerosa) · solicitar a su comercializadora',
       url: 'https://www.miteco.gob.es/es/energia/pobreza-energetica/pe-001/requisitos.html',
@@ -209,7 +209,7 @@ window.BENEFIT_DATA = {
     {
       id: 'bono-social-termico', cat: 'housing',
       name: 'Bono Social Térmico',
-      amount: 'Ayuda mínima de 50 € en un pago único (2026)',
+      amount: 'Ayuda mínima de 50 € en un pago único (2027; cuantía según zona climática)',
       desc: 'Ayuda directa para calefacción y agua caliente si tenía el bono social eléctrico a 31 de diciembre. La reparten las comunidades autónomas.',
       crit: 'Ser beneficiario del bono social eléctrico el 31/12 · no hace falta solicitud',
       url: 'https://www.miteco.gob.es/es/energia/pobreza-energetica/pe-001/requisitos.html',
@@ -263,8 +263,8 @@ window.BENEFIT_DATA = {
     {
       id: 'prestacion-hijo', cat: 'family',
       name: 'Prestación por hijo a cargo',
-      amount: 'Hasta 588 €/año por hijo con discapacidad o familia numerosa (consultar)',
-      desc: 'Ayuda anual de la Seguridad Social para familias numerosas, monoparentales con dos hijos o hijos con discapacidad del 33 % o más.',
+      amount: '1.000 €/año por hijo menor de 18 con discapacidad ≥ 33 % (2027); 588 €/año solo para beneficiarios anteriores a extinguir; pago único de 1.000 € por nacimiento en familia numerosa o monoparental',
+      desc: 'Prestación de la Seguridad Social: 1.000 €/año por hijo menor de 18 con discapacidad ≥ 33 % (más si es mayor de 18) y pago único de 1.000 € por nacimiento o adopción en familia numerosa o monoparental.',
       crit: 'Límites de ingresos · hijo con discapacidad ≥ 33 % o familia numerosa · seg-social.es',
       url: 'https://www.seg-social.es/',
       house: ['family', 'singleparent'], checks: ['child', 'care', 'family_event'], weight: 3

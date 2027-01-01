@@ -1741,6 +1741,7 @@
   function mountPickleTop() {
     if (isAdFreeOrTrial()) return;
     if (C.page === "other" || C.page === "members") return;
+    if (C.page === "read") return;   /* #121980 — 리더 상단 초대·미션 카드 비노출 */
     if (!C.adsAllowed) return;
     if (C.page === "read" && !C.free && isUnlocked()) return;   /* 유료 해독 = 광고 없음 */
     /* 2026-12-23 §7 — 상품 상세는 상단 미션 박스(#km-uxhub) 1회만: mz-pickle 중복 제거 */
@@ -2297,12 +2298,12 @@
 
   var GATE_TXT = {
     "ko": {
-      "badge": "🔒 무료 미리보기 {p}% · 광고 포함",
-      "title": "무료 미리보기가 끝났어요!",
+      "badge": "🔒 무료로 보세요!",
+      "title": "계속 무료로 보는 방법이 있어요",
       "sub": "전체 본문·도표·체크리스트·도구 웹 바로보기 1회 결제 · 추가 결제 없음",
       "buy": "이 책만 구매하기",
       "note": "💎 책 구매 시 광고 없음 · 1회 결제 · 추가 결제 없음 (결제 이메일에서도 언제든 다시 열기)",
-      "pass": "💎 광고·미션 없이 깔끔하게 보기 — 월 ₩2,900 구독하기",
+      "pass": "💎 광고 없이 깔끔하게 보기 — 월 ₩2,900 구독하기",
       "passSoon": "",
       "store": "상품 상세 보기",
       "unlockLabel": "이미 구매하셨나요?",
@@ -2313,8 +2314,8 @@
       "ok": "잠금이 해제되었어요 — 전체 내용을 볼 수 있습니다."
     },
     "en": {
-      "badge": "🔒 Free preview {p}% · Ads included",
-      "title": "You've reached the end of the free preview!",
+      "badge": "🔒 Read it free!",
+      "title": "There is a way to keep reading free",
       "sub": "The full book, charts, checklists and tools in the web reader — yours to keep",
       "buy": "Buy this book",
       "note": "💎 Ad-free when you buy · Full book, charts, checklists and tools in the web reader — keep (reopen anytime from your receipt email)",
@@ -2329,8 +2330,8 @@
       "ok": "Unlocked — the full content is now available."
     },
     "ja": {
-      "badge": "🔒 無料プレビュー {p}% · 広告あり",
-      "title": "無料プレビューはここまでです！",
+      "badge": "🔒 無料で読めます！",
+      "title": "続きも無料で読める方法があります",
       "sub": "本編・図解・チェックリスト・ツールをWeb上で読めます",
       "buy": "この本を購入",
       "note": "💎 購入すると広告なし · 本編・図解・チェックリスト・ツールをWebですぐ読んで永久所蔵（購入メールからも再閲覧可）",
@@ -2345,8 +2346,8 @@
       "ok": "ロックを解除しました — 全文を閲覧できます。"
     },
     "zh": {
-      "badge": "🔒 免費試閱 {p}% · 含廣告",
-      "title": "免費試閱到此結束！",
+      "badge": "🔒 免費閱讀！",
+      "title": "還有免費繼續閱讀的方法",
       "sub": "完整正文・圖表・檢查表・工具 網頁直接讀",
       "buy": "購買這本書",
       "note": "💎 購買享全程無廣告 · 完整正文・圖表・檢查表・工具網頁直接讀（可隨時從確認信再開啟）",
@@ -2361,8 +2362,8 @@
       "ok": "已解鎖 — 可以閱讀完整內容了。"
     },
     "de": {
-      "badge": "🔒 Kostenlose Leseprobe {p}% · mit Werbung",
-      "title": "Die kostenlose Leseprobe endet hier!",
+      "badge": "🔒 Kostenlos lesen!",
+      "title": "Es gibt einen Weg, kostenlos weiterzulesen",
       "sub": "Ganzer Text, Grafiken, Checklisten und Tools direkt im Web lesen – einmalige Zahlung, keine weiteren Kosten",
       "buy": "Dieses Buch kaufen",
       "note": "💎 Werbefrei beim Kauf · einmalige Zahlung · keine Folgekosten (jederzeit über die Kauf-E-Mail erneut öffnen)",
@@ -2377,8 +2378,8 @@
       "ok": "Freigeschaltet – Sie können jetzt den gesamten Inhalt lesen."
     },
     "fr": {
-      "badge": "🔒 Aperçu gratuit {p}% · avec publicité",
-      "title": "L’aperçu gratuit s’arrête ici !",
+      "badge": "🔒 À lire gratuitement !",
+      "title": "Il y a un moyen de continuer à lire gratuitement",
       "sub": "Tout le livre, les graphiques, les listes et les outils à lire directement sur le web – paiement unique, sans frais supplémentaires",
       "buy": "Acheter ce livre",
       "note": "💎 Sans publicité à l’achat · paiement unique · sans frais supplémentaires (à rouvrir à tout moment depuis l’e-mail d’achat)",
@@ -2393,8 +2394,8 @@
       "ok": "Débloqué – vous pouvez maintenant lire tout le contenu."
     },
     "es": {
-      "badge": "🔒 Vista previa gratis {p}% · con anuncios",
-      "title": "¡Aquí termina la vista previa gratuita!",
+      "badge": "🔒 ¡Léalo gratis!",
+      "title": "Hay una forma de seguir leyendo gratis",
       "sub": "Todo el texto, gráficos, listas y herramientas para leer directo en la web – pago único, sin cargos adicionales",
       "buy": "Comprar este libro",
       "note": "💎 Sin anuncios al comprar · pago único · sin cargos adicionales (vuelve a abrirlo cuando quieras desde el correo de compra)",
@@ -3543,38 +3544,38 @@
   /* ---------- 5a. 무료 미리보기 진행 바 — 전체 N장 대비 현재 비율·남은 분량 ---------- */
   var PROGRESS_TXT = {
     "ko": {
-      "pre": "📖 앞 {P}% 무료 · 나머지 {R}%는 ",
-      "open": "광고 없이 열기 →",
+      "pre": "📖 무료로 보세요! ",
+      "open": "계속 보기 →",
       "now": "지금 {C}/{N}장 · 전체의 {Q}%"
     },
     "en": {
-      "pre": "📖 {P}% free · Read the rest {R}% ",
-      "open": "ad-free →",
+      "pre": "📖 Read it free! ",
+      "open": "Keep reading →",
       "now": "Now page {C}/{N} · {Q}% of the book"
     },
     "ja": {
-      "pre": "📖 先頭{P}%無料 · 残り{R}%は",
-      "open": "広告なしで読む →",
+      "pre": "📖 無料で読めます！ ",
+      "open": "続きを読む →",
       "now": "現在 {C}/{N}章 · 全体の {Q}%"
     },
     "zh": {
-      "pre": "📖 前{P}%免費 · 其餘{R}%",
-      "open": "無廣告閱讀 →",
+      "pre": "📖 免費閱讀！ ",
+      "open": "繼續閱讀 →",
       "now": "目前 {C}/{N}章 · 全書的 {Q}%"
     },
     "de": {
-      "pre": "📖 Die ersten {P}% gratis · die restlichen {R}% ",
-      "open": "ohne Werbung lesen →",
+      "pre": "📖 Kostenlos lesen! ",
+      "open": "Weiterlesen →",
       "now": "Jetzt Seite {C}/{N} · {Q}% des Buches"
     },
     "fr": {
-      "pre": "📖 Les {P}% premiers gratuits · les {R}% restants ",
-      "open": "lire sans pub →",
+      "pre": "📖 À lire gratuitement ! ",
+      "open": "Continuer →",
       "now": "Page {C}/{N} · {Q}% du livre"
     },
     "es": {
-      "pre": "📖 El {P}% inicial es gratis · el {R}% restante ",
-      "open": "leer sin anuncios →",
+      "pre": "📖 ¡Léalo gratis! ",
+      "open": "Seguir leyendo →",
       "now": "Página {C}/{N} · {Q}% del libro"
     }
   };
@@ -3768,13 +3769,13 @@
      · 회원 열람권·피클 열람권·무광고 구독으로 해제되면
        clearTocLocks() 가 즉시 전부 지운다. */
   var TOC_LOCK_TXT = {
-    ko: "잠금 — 무료 미리보기 이후",
-    en: "Locked — after the free preview",
-    ja: "ロック — 無料プレビューの先",
-    zh: "鎖定 — 免費預覽之後",
-    de: "Gesperrt — nach der kostenlosen Vorschau",
-    fr: "Verrouillé — après l’aperçu gratuit",
-    es: "Bloqueado — después de la vista previa gratuita"
+    ko: "잠금 — 계속 보시려면 아래 안내를 확인하세요",
+    en: "Locked — see below to keep reading",
+    ja: "ロック — 続きは下のご案内へ",
+    zh: "鎖定 — 繼續閱讀請看下方說明",
+    de: "Gesperrt — weiter unten weiterlesen",
+    fr: "Verrouillé — voir ci-dessous pour continuer",
+    es: "Bloqueado — mira abajo para seguir leyendo"
   };
   function tocLockTitle() { return TOC_LOCK_TXT[C.lang] || TOC_LOCK_TXT.ko; }
   function clearTocLocks() {
