@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today's 5 Tiles — one shared 1-minute challenge every midnight | Daily Playground</title>
+<meta name="description" content="Five quick tiles, the same for everyone each day. First try 🟩, second try 🟨, missed ⬛. Copy your spoiler-free emoji score and share it. Free, no sign-up.">
+<link rel="canonical" href="https://korenart.kr/play/daily/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Today's 5 Tiles — one shared 1-minute challenge every midnight | Daily Playground">
+<meta property="og:description" content="Five quick tiles, the same for everyone each day. First try 🟩, second try 🟨, missed ⬛. Copy your spoiler-free emoji score and share it. Free, no sign-up.">
+<meta property="og:url" content="https://korenart.kr/play/daily/en/">
+<meta property="og:site_name" content="평생 놀이터 · gameok.net">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<link rel="stylesheet" href="../shared/daily5.css?v=d5-21e643ed">
+</head>
+<body class="d5">
+<div class="d5-wrap">
+  <header class="d5-head">
+    <a class="d5-brand" href="/play/en/">Daily Playground</a>
+    <span class="d5-date" id="d5-date"></span>
+  </header>
+  <main class="d5-main">
+    <div class="d5-hero">
+      <h1 class="d5-h1">Today's 5 Tiles</h1>
+      <p class="d5-tag">Every midnight, everyone gets the same 1-minute puzzle</p>
+      <p class="d5-cat" id="d5-cat"></p>
+    </div>
+    <div class="d5-board" id="d5-board" role="group" aria-label="Today's 5 tiles progress">
+      <span class="d5-slot" data-i="0">1</span><span class="d5-slot" data-i="1">2</span><span class="d5-slot" data-i="2">3</span><span class="d5-slot" data-i="3">4</span><span class="d5-slot" data-i="4">5</span>
+    </div>
+    <p class="d5-legend">First try 🟩 · Second try 🟨 · Missed ⬛</p>
+    <section class="d5-card" id="d5-play" aria-label="Today's 5 Tiles">
+      <div class="d5-step" id="d5-step"></div>
+      <h2 class="d5-q" id="d5-q"></h2>
+      <p class="d5-hint" id="d5-hint" hidden></p>
+      <div class="d5-opts" id="d5-opts"></div>
+      <p class="d5-fb" id="d5-fb" role="status" aria-live="polite"></p>
+      <p class="d5-exp" id="d5-exp"></p>
+      <button class="d5-next" id="d5-next" type="button" hidden></button>
+    </section>
+    <section class="d5-result" id="d5-result" hidden aria-live="polite">
+      <p class="d5-result__lead">Today's result · emoji score</p>
+      <div class="d5-score"><b id="d5-score">0/5</b><span class="d5-emoji" id="d5-emoji" aria-hidden="true"></span></div>
+      <p class="d5-headline" id="d5-headline"></p>
+      <p class="d5-sig" id="d5-sig"></p>
+      <button class="d5-copy" id="d5-copy" type="button">Copy my score to share</button>
+      <p class="d5-copied" id="d5-copied" role="status" aria-live="polite"></p>
+      <div class="d5-share2">
+        <a class="d5-x" id="d5-x" href="#" target="_blank" rel="noopener noreferrer">Share on X</a>
+        <button class="d5-more" id="d5-more" type="button" hidden>Share to another app</button>
+      </div>
+      <p class="d5-note">No answers in the score — only emojis are shared.</p>
+      <p class="d5-streak" id="d5-streak"></p>
+      <p class="d5-tomorrow" id="d5-tomorrow"></p>
+    </section>
+    <noscript><p class="d5-already">Turn on JavaScript to open today’s puzzle.</p></noscript>
+  </main>
+  <footer class="d5-foot">
+    <a class="d5-hub" href="/play/en/">More games on Daily Playground →</a>
+    <p class="d5-rule">A new puzzle opens when the date changes on your device. Everyone gets the same tiles on the same day.</p>
+  </footer>
+</div>
+<script>window.DAILY5={"cats": ["Quick Math", "Brain Teaser"], "dow": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "dateTpl": "{m} {d}, {y}", "qWeekday": "What day of the week is {date}?", "pctTpl": "What is {p}% of {n}?", "wordQ": "{cho}", "fbAgain": "Not quite — one more try.", "fbFirst": "Correct on the first try! 🟩", "fbSecond": "Correct on the second try! 🟨", "fbWrong": "The answer was {a}. ⬛", "next": "Next tile →", "last": "See my score →", "headlines": ["No tiles this time. Tomorrow is yours!", "One tile! Better tomorrow.", "Two tiles — so close!", "Three tiles! Nicely done.", "Four tiles! Impressive.", "All five! Perfect score."], "copied": "Copied! Paste it into your group chat.", "copyFail": "If copying fails, press and hold the score to copy it.", "copyBtn": "Copy my score to share", "copyDone": "Copied ✓", "xShare": "Share on X", "shareMore": "Share to another app", "shareDone": "Shared!", "shareTitle": "Today's 5 Tiles · Daily Playground", "note": "No answers in the score — only emojis are shared.", "streakTpl": "Played {n} days in a row · best {m}", "streakTpl1": "Played 1 day in a row · best {m}", "tomorrow": "New puzzle in", "slotAria": " tile — ", "ariaG": "first try", "ariaY": "second try", "ariaB": "missed", "ariaTodo": "not played yet", "catLabel": "Today's theme", "brand": "Daily Playground", "lang": "en", "sigTpl": "{brand} · {date} · {score} {emoji} · gameok.net", "url": "https://gameok.net/play/daily/en/?utm_source=daily_share&utm_medium=social&utm_campaign=exp_daily1_01"};</script>
+<script src="../shared/daily5.js?v=d5-4f0afa4f" defer></script>
+</body>
+</html>

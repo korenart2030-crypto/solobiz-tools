@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 5칸 — 매일 자정 전국 공통 1분 챌린지 | 평생 놀이터</title>
+<meta name="description" content="매일 자정 모두에게 같은 1분 문제 5칸. 한 번에 맞히면 🟩, 두 번째에 맞히면 🟨, 못 맞히면 ⬛. 스포일러 없는 이모지 결과표를 복사해 카톡·단톡방에 자랑하세요. 무료 · 가입 없음.">
+<link rel="canonical" href="https://korenart.kr/play/daily/ko/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘의 5칸 — 매일 자정 전국 공통 1분 챌린지 | 평생 놀이터">
+<meta property="og:description" content="매일 자정 모두에게 같은 1분 문제 5칸. 한 번에 맞히면 🟩, 두 번째에 맞히면 🟨, 못 맞히면 ⬛. 스포일러 없는 이모지 결과표를 복사해 카톡·단톡방에 자랑하세요. 무료 · 가입 없음.">
+<meta property="og:url" content="https://korenart.kr/play/daily/ko/">
+<meta property="og:site_name" content="평생 놀이터 · gameok.net">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<link rel="stylesheet" href="../shared/daily5.css?v=d5-21e643ed">
+</head>
+<body class="d5">
+<div class="d5-wrap">
+  <header class="d5-head">
+    <a class="d5-brand" href="/play/ko/">평생 놀이터</a>
+    <span class="d5-date" id="d5-date"></span>
+  </header>
+  <main class="d5-main">
+    <div class="d5-hero">
+      <h1 class="d5-h1">오늘의 5칸</h1>
+      <p class="d5-tag">매일 자정, 전국이 뚝같이 푸는 1분 문제</p>
+      <p class="d5-cat" id="d5-cat"></p>
+    </div>
+    <div class="d5-board" id="d5-board" role="group" aria-label="오늘의 5칸 진행 상태">
+      <span class="d5-slot" data-i="0">1</span><span class="d5-slot" data-i="1">2</span><span class="d5-slot" data-i="2">3</span><span class="d5-slot" data-i="3">4</span><span class="d5-slot" data-i="4">5</span>
+    </div>
+    <p class="d5-legend">한 번에 맞히면 🟩 · 두 번째에 맞히면 🟨 · 못 맞히면 ⬛</p>
+    <section class="d5-card" id="d5-play" aria-label="오늘의 5칸">
+      <div class="d5-step" id="d5-step"></div>
+      <h2 class="d5-q" id="d5-q"></h2>
+      <p class="d5-hint" id="d5-hint" hidden></p>
+      <div class="d5-opts" id="d5-opts"></div>
+      <p class="d5-fb" id="d5-fb" role="status" aria-live="polite"></p>
+      <p class="d5-exp" id="d5-exp"></p>
+      <button class="d5-next" id="d5-next" type="button" hidden></button>
+    </section>
+    <section class="d5-result" id="d5-result" hidden aria-live="polite">
+      <p class="d5-result__lead">오늘의 결과 · 이모지 결과표</p>
+      <div class="d5-score"><b id="d5-score">0/5</b><span class="d5-emoji" id="d5-emoji" aria-hidden="true"></span></div>
+      <p class="d5-headline" id="d5-headline"></p>
+      <p class="d5-sig" id="d5-sig"></p>
+      <button class="d5-copy" id="d5-copy" type="button">결과 복사해서 자랑하기</button>
+      <p class="d5-copied" id="d5-copied" role="status" aria-live="polite"></p>
+      <div class="d5-share2">
+        <a class="d5-x" id="d5-x" href="#" target="_blank" rel="noopener noreferrer">X에 공유</a>
+        <button class="d5-more" id="d5-more" type="button" hidden>다른 앱으로 공유</button>
+      </div>
+      <p class="d5-note">정답은 결과표에 담기지 않아요 — 이모지만 공유됩니다.</p>
+      <p class="d5-streak" id="d5-streak"></p>
+      <p class="d5-tomorrow" id="d5-tomorrow"></p>
+    </section>
+    <noscript><p class="d5-already">JavaScript를 켜면 오늘의 문제가 열립니다.</p></noscript>
+  </main>
+  <footer class="d5-foot">
+    <a class="d5-hub" href="/play/ko/">평생 놀이터에서 더 놀기 →</a>
+    <p class="d5-rule">문제는 기기 날짜가 바뀌면 새로 열려요. 같은 날이면 누구나 같은 문제를 풀어요.</p>
+  </footer>
+</div>
+<script>window.DAILY5={"cats": ["수리 계산", "두뇌 퍼즌", "생활 상식", "초성 낱말"], "dow": ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"], "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], "dateTpl": "{y}년 {m} {d}일", "qWeekday": "{date}은 무슨 요일일까요?", "pctTpl": "{n}의 {p}%는?", "wordQ": "초성 「{cho}」에 맞는 낱말은?", "fbAgain": "아쉭네요! 한 번 더 기회가 있어요.", "fbFirst": "정답! 한 번에 맞혔어요. 🟩", "fbSecond": "정답! 두 번째 도전에 맞혔어요. 🟨", "fbWrong": "아쉬워요! 정답은 '{a}'. ⬛", "next": "다음 칸 →", "last": "결과 보기 →", "headlines": ["한 칸도 못 맞혔어요. 내일은 꼭!", "한 칸 맞혔어요. 내일은 더!", "두 칸 맞혔어요. 아깝네요!", "세 칸 맞혔어요. 잘했어요!", "네 칸 맞혔어요. 대단해요!", "다섯 칸 모두 정답! 완벽해요!"], "copied": "복사했어요! 카톡·단톡방에 붙여 넣어 보세요.", "copyFail": "복사가 안 되면 결과표를 길게 눌러 직접 복사해 주세요.", "copyBtn": "결과 복사해서 자랑하기", "copyDone": "복사됨 ✓", "xShare": "X에 공유", "shareMore": "다른 앱으로 공유", "shareDone": "공유했어요!", "shareTitle": "오늘의 5칸 · 평생 놀이터", "note": "정답은 결과표에 담기지 않아요 — 이모지만 공유됩니다.", "streakTpl": "연속 참여 {n}일 · 최고 {m}일", "tomorrow": "새 문제까지", "slotAria": "번 칸 — ", "ariaG": "한 번에 정답", "ariaY": "두 번째에 정답", "ariaB": "틀림", "ariaTodo": "아직 안 풀었음", "catLabel": "오늘의 주제", "brand": "평생 놀이터", "lang": "ko", "sigTpl": "{brand} · {date} · {score} {emoji} · gameok.net", "url": "https://gameok.net/play/daily/ko/?utm_source=daily_share&utm_medium=social&utm_campaign=exp_daily1_01"};</script>
+<script src="../shared/bank-ko.js?v=d5-1133d121" defer></script>
+<script src="../shared/daily5.js?v=d5-4f0afa4f" defer></script>
+</body>
+</html>
