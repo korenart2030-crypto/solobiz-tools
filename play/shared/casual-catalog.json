@@ -1,5 +1,5 @@
 {
- "version": "2027-01-01",
+ "version": "2027-01-02",
  "note": "캐주얼·퍼즐 신작 슬롯 — games 배열에 항목 1개만 추가하면 7개국 허브의 캐주얼 카드·배지 숫자가 자동 반영됩니다. (Bolt Pop! · Jelly Blocks! 추가는 여기 1곳만 수정)",
  "ui": {
   "play": {
@@ -331,6 +331,102 @@
     "de": "Neon-Blockbrecher: Ziele, schieße und räume alle 25 Stages ab",
     "fr": "Casse-briques néon : visez, tirez et brisez les briques en 25 niveaux",
     "es": "Rompe ladrillos neón: apunta, dispara y destruye en 25 niveles"
+   }
+  },
+  {
+   "id": "honey-stack",
+   "href": "../honey-stack/?lang={lang}",
+   "cover": "../honey-stack/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Honey Stack!",
+    "en": "Honey Stack!",
+    "ja": "Honey Stack!",
+    "zh": "Honey Stack!",
+    "de": "Honey Stack!",
+    "fr": "Honey Stack !",
+    "es": "¡Honey Stack!"
+   },
+   "desc": {
+    "ko": "같은 맛 꿀 타일을 이어 붙여 한 칸에 10장을 채우면 팡 터지는 헥사 스택 정렬 퍼즐",
+    "en": "Stack matching honey tiles and pop 10 in a cell in this hex stack puzzle",
+    "ja": "同じ味のハニータイルを重ねて10枚でPOP！するヘックススタックパズル",
+    "zh": "堆叠相同口味的蜂蜜方块，一格叠满10个就爆开的六边形堆叠益智游戏",
+    "de": "Gleiche Honigplättchen stapeln und bei 10 in einem Feld platzen lassen – Hex-Stapel-Puzzle",
+    "fr": "Empilez les tuiles au miel assorties et faites éclater 10 tuiles dans une case – puzzle de piles hexagonales",
+    "es": "Apila fichas de miel iguales y haz estallar 10 en una casilla – puzle de pilas hexagonales"
+   }
+  },
+  {
+   "id": "mochi-slice",
+   "href": "../mochi-slice/?lang={lang}",
+   "cover": "../mochi-slice/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Mochi Slice!",
+    "en": "Mochi Slice!",
+    "ja": "Mochi Slice!",
+    "zh": "Mochi Slice!",
+    "de": "Mochi Slice!",
+    "fr": "Mochi Slice !",
+    "es": "¡Mochi Slice!"
+   },
+   "desc": {
+    "ko": "화면 아무 곳이나 탭해 꼬치를 꽂아 회전하는 모찌와 케이크를 맞히는 원탭 아케이드",
+    "en": "Tap anywhere to skewer the spinning mochi and cakes in this one-tap arcade",
+    "ja": "画面どこでもタップして串を刺し、回るおもちとケーキを狙うワンタップアーケード",
+    "zh": "点击屏幕任意处掷出竹签，瞄准旋转的麻薯和蛋糕的一键街机游戏",
+    "de": "Tippe irgendwo, um die drehenden Mochi und Kuchen aufzuspießen – Ein-Tipp-Arcade",
+    "fr": "Touchez l'écran pour embrocher les mochis et gâteaux qui tournent – arcade à un doigt",
+    "es": "Toca la pantalla para ensartar los mochis y tartas giratorios – arcade a un toque"
+   }
+  },
+  {
+   "id": "cookie-pop",
+   "href": "../cookie-pop/?lang={lang}",
+   "cover": "../cookie-pop/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Cookie Pop!",
+    "en": "Cookie Pop!",
+    "ja": "Cookie Pop!",
+    "zh": "Cookie Pop!",
+    "de": "Cookie Pop!",
+    "fr": "Cookie Pop !",
+    "es": "¡Cookie Pop!"
+   },
+   "desc": {
+    "ko": "같은 쿠키 3개를 이어 팡 터뜨리고 줄무늬·폭탄·무지개 쿠키를 만드는 3매치 퍼즐",
+    "en": "Match 3 cookies to pop and craft stripe, bomb and rainbow cookies in this sweet puzzle",
+    "ja": "同じクッキーを3つそろえて消し、ストライプ・ボム・レインボークッキーを作る3マッチパズル",
+    "zh": "把3个相同饼干连成一线消除，还能制作条纹、炸弹和彩虹饼干的三消益智游戏",
+    "de": "Drei gleiche Kekse verbinden, Kekse platzen lassen und Streifen-, Bomben- und Regenbogen-Kekse bilden",
+    "fr": "Alignez 3 cookies identiques et créez des cookies rayés, bombes et arc-en-ciel",
+    "es": "Junta 3 galletas iguales, hazlas estallar y crea galletas rayadas, bomba y arcoíris"
    }
   }
  ]
