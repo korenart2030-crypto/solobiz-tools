@@ -524,6 +524,70 @@
     "fr": "Empilez les couches de dessert qui glissent d’un seul tap – jeu de tour 3D",
     "es": "Apila con un toque las capas de postre que se deslizan: juego de torre 3D"
    }
+  },
+  {
+   "id": "bento-box",
+   "href": "../bento-box/?lang={lang}",
+   "cover": "../bento-box/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Bento Box!",
+    "en": "Bento Box!",
+    "ja": "Bento Box!",
+    "zh": "Bento Box!",
+    "de": "Bento Box!",
+    "fr": "Bento Box !",
+    "es": "¡Bento Box!"
+   },
+   "desc": {
+    "ko": "빈칸 없이 반찬 조각을 도시락 통에 딱 맞게 채우는 퍼즐",
+    "en": "Fill every gap in the bento box with cute food pieces",
+    "ja": "おかずピースをすき間なく詰めるお弁当パズル",
+    "zh": "把可愛的配菜剛剛好填滿便當盒的收納拼圖",
+    "de": "Süße Beilagen lückenlos in die Bento-Box packen – Pack-Puzzle",
+    "fr": "Comblez le bento de petites pièces de plats, sans laisser de vide",
+    "es": "Rellena la caja bento con piezas de comida sin dejar huecos"
+   }
+  },
+  {
+   "id": "pocket-golf",
+   "href": "../pocket-golf/?lang={lang}",
+   "cover": "../pocket-golf/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Pocket Golf!",
+    "en": "Pocket Golf!",
+    "ja": "Pocket Golf!",
+    "zh": "Pocket Golf!",
+    "de": "Pocket Golf!",
+    "fr": "Pocket Golf !",
+    "es": "¡Pocket Golf!"
+   },
+   "desc": {
+    "ko": "끌어당겨 쏘고 홀컵에 쏙 넣는 원터치 미니 골프 퍼즐",
+    "en": "Pull back, release and sink the ball in this one-touch mini golf",
+    "ja": "引いて放すだけでカップイン、ワンタッチ・ミニゴルフ",
+    "zh": "往後拉再放開，把球打進球洞的一鍵迷你高爾夫",
+    "de": "Ziehen, loslassen, einlochen – Ein-Tipp-Minigolf",
+    "fr": "Tire, relâche et rentre la balle : mini-golf à un doigt",
+    "es": "Tira, suelta y mete la bola: mini golf de un toque"
+   }
   }
  ]
 }
