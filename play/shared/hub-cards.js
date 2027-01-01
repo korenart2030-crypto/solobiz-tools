@@ -105,17 +105,18 @@
       img.setAttribute('loading', 'lazy');
       img.setAttribute('decoding', 'async');
       thumb.appendChild(img);
+      a.appendChild(thumb);
+
+      var body = D.createElement('span');
+      body.className = 'hcas__body';
+      /* 2027-01-01 배지 미세 수리: 신작 배지를 썸네일 위가 아니라 본문 첫 줄(제목 바로 위)에 둔다 → 썸네일 제목·로고와 0px 겹침 */
       var tag = pick(g.tag);
       if (tag) {
         var tg = D.createElement('span');
         tg.className = 'hcas__tag';
         tg.textContent = tag;
-        thumb.appendChild(tg);
+        body.appendChild(tg);
       }
-      a.appendChild(thumb);
-
-      var body = D.createElement('span');
-      body.className = 'hcas__body';
       var nm = D.createElement('b');
       nm.className = 'hcas__name';
       nm.textContent = pick(g.title) || g.id;
