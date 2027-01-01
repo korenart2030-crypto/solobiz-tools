@@ -428,6 +428,38 @@
     "fr": "Alignez 3 cookies identiques et créez des cookies rayés, bombes et arc-en-ciel",
     "es": "Junta 3 galletas iguales, hazlas estallar y crea galletas rayadas, bomba y arcoíris"
    }
+  },
+  {
+   "id": "match-pair",
+   "href": "../match-pair/?lang={lang}",
+   "cover": "../match-pair/cover_1280x720.png",
+   "tag": {
+    "ko": "신작",
+    "en": "NEW",
+    "ja": "新作",
+    "zh": "新作",
+    "de": "NEU",
+    "fr": "NOUVEAU",
+    "es": "NUEVO"
+   },
+   "title": {
+    "ko": "Match Pair!",
+    "en": "Match Pair!",
+    "ja": "Match Pair!",
+    "zh": "Match Pair!",
+    "de": "Match Pair!",
+    "fr": "Match Pair !",
+    "es": "¡Match Pair!"
+   },
+   "desc": {
+    "ko": "같은 차 아이콘 두 개를 두 번 꺾기까지 길을 이어 맞추는 사천성 퍼즐",
+    "en": "Link matching tea tiles with up to two turns in this classic Onet puzzle",
+    "ja": "同じお茶の牌を2つ、曲がり2回まででつなぐ上海ゲームパズル",
+    "zh": "用最多拐两次弯的线连接两个相同茶牌图案，配对消除的连连看",
+    "de": "Gleiche Tee-Plättchen mit bis zu zwei Kurven verbinden – Onet-Puzzle",
+    "fr": "Reliez deux tuiles de thé identiques en deux virages maximum – puzzle Onet",
+    "es": "Une dos fichas de té iguales con hasta dos giros: puzle estilo Onet"
+   }
   }
  ]
 }
