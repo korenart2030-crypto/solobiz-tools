@@ -489,7 +489,8 @@ html[data-wide="1"] .btn.ad-btn{min-height:52px;font-size:16px;}
 
 <style>/* korenart.kr direct-play wrapper (batch6 ⑬ Cookie Pop! 2027-01-02): slim top bar + ONE hub back link. No external assets. */
 :root{--b6-bar:32px;}
-#titleScreen,#playScreen{top:calc(env(safe-area-inset-top, 0px) + var(--b6-bar));}
+#topbar{margin-top:var(--b6-bar);}
+#titleScreen,#playScreen{top:0;}
 #hubBar{position:fixed;z-index:35;left:0;right:0;top:0;height:calc(var(--b6-bar) + env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 5px) 8px 0;display:flex;align-items:flex-start;justify-content:flex-start;pointer-events:none;}
 #hubBack{pointer-events:auto;display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:rgba(160,84,44,.86);border:1px solid rgba(255,236,206,.72);color:#fff3e8;font:800 11.5px/1 -apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Noto Sans SC",sans-serif;letter-spacing:.2px;text-decoration:none;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.35);}
 #hubBack:hover,#hubBack:focus-visible{background:rgba(196,112,64,.97);color:#fff;}
@@ -831,58 +832,58 @@ const I18N = {
     ariaPause: '一時停止'
   },
   zh: {
-    docTitle: 'Cookie Pop! — 免费三消饼干游戏 | 终身游乐场',
-    tagline: '甜蜜三消饼干拼图',
-    feat1: '三个相同饼干连连消!',
-    feat2: '条纹 · 炸弹 · 彩虹饼干',
-    feat3: '20 个甜蜜关卡',
-    play: '开始游戏',
+    docTitle: 'Cookie Pop! — 免費三消餅乾遊戲 | 終身遊樂場',
+    tagline: '甜蜜三消餅乾拼圖',
+    feat1: '三個相同餅乾連連消!',
+    feat2: '條紋 · 炸彈 · 彩虹餅乾',
+    feat3: '20 個甜蜜關卡',
+    play: '開始遊戲',
     best: '最高分',
-    hintTitle: '三个相同饼干连连消!',
-    tip: '拖动或连续点击两块饼干交换',
-    levelShort: '关卡',
-    moves: '步数',
-    goalScore: '目标分数',
-    goalSpecial: '特殊饼干',
-    comboLabel: '连击',
+    hintTitle: '三個相同餅乾連連消!',
+    tip: '拖動或連續點選兩塊餅乾交換',
+    levelShort: '關卡',
+    moves: '步數',
+    goalScore: '目標分數',
+    goalSpecial: '特殊餅乾',
+    comboLabel: '連擊',
     pauseTitle: '休息一下',
-    pauseSub: '准备好了再继续',
-    resume: '继续',
-    restart: '重新开始',
-    retry: '再试一次',
-    toTitle: '标题',
-    next: '下一关',
-    clearTitle: '过关!',
+    pauseSub: '準備好了再繼續',
+    resume: '繼續',
+    restart: '重新開始',
+    retry: '再試一次',
+    toTitle: '標題',
+    next: '下一關',
+    clearTitle: '過關!',
     clearSub: '太棒了，真甜!',
-    allClearTitle: '全部通关!',
-    allClearSub: '你是饼干大师!',
-    clearScoreLabel: '本关得分',
-    outTitle: '步数用完了!',
-    outSub: '看广告继续挑战吧',
-    outScore: '得分 {s} / {g} · 特殊饼干 {a} / {b}',
-    adMove5: '看广告 +5 步继续',
-    adMove5Cap: '看完广告再送你 5 步',
-    adRainbow: '添加 1 个彩虹饼干',
-    adRainbowCap: '看完广告送彩虹饼干 1 个和 1 步',
-    rewardMove5: '奖励: +5 步继续',
-    rewardRainbow: '奖励: 彩虹饼干 1 个 + 1 步',
-    adDemo: '广告演示',
-    adClose: '关闭广告',
-    adRewardedTag: '激励广告',
-    adInterTag: '插屏广告',
-    adNextNote: '广告结束后进入下一关',
-    adFail: '广告加载失败，请稍后再试。',
-    toastShuffle: '没有可走的步了，已重新洗牌!',
-    toastPlus5: '步数 +5! 继续加油!',
-    toastRainbow: '彩虹饼干登场! 和任意饼干交换吧!',
+    allClearTitle: '全部通關!',
+    allClearSub: '你是餅乾大師!',
+    clearScoreLabel: '本關得分',
+    outTitle: '步數用完了!',
+    outSub: '看廣告繼續挑戰吧',
+    outScore: '得分 {s} / {g} · 特殊餅乾 {a} / {b}',
+    adMove5: '看廣告 +5 步繼續',
+    adMove5Cap: '看完廣告再送你 5 步',
+    adRainbow: '新增 1 個彩虹餅乾',
+    adRainbowCap: '看完廣告送彩虹餅乾 1 個和 1 步',
+    rewardMove5: '獎勵: +5 步繼續',
+    rewardRainbow: '獎勵: 彩虹餅乾 1 個 + 1 步',
+    adDemo: '廣告演示',
+    adClose: '關閉廣告',
+    adRewardedTag: '激勵廣告',
+    adInterTag: '插屏廣告',
+    adNextNote: '廣告結束後進入下一關',
+    adFail: '廣告載入失敗，請稍後再試。',
+    toastShuffle: '沒有可走的步了，已重新洗牌!',
+    toastPlus5: '步數 +5! 繼續加油!',
+    toastRainbow: '彩虹餅乾登場! 和任意餅乾交換吧!',
     comboWord: '甜蜜!',
-    spec_lh: '条纹!',
-    spec_lv: '条纹!',
-    spec_b: '炸弹!',
+    spec_lh: '條紋!',
+    spec_lv: '條紋!',
+    spec_b: '炸彈!',
     spec_r: '彩虹!',
-    ariaSound: '开关声音',
-    ariaLang: '切换语言',
-    ariaPause: '暂停'
+    ariaSound: '開關聲音',
+    ariaLang: '切換語言',
+    ariaPause: '暫停'
   },
   de: {
     docTitle: 'Cookie Pop! — Kostenloses 3-Gewinnt-Keks-Puzzle | Lebenslanger Lern- & Spielplatz',
@@ -1372,7 +1373,7 @@ function refreshDynamic(){
 }
 function applyI18n(){
   var d = dict();
-  document.documentElement.lang = G.lang;
+  document.documentElement.lang = G.lang === 'zh' ? 'zh-Hant' : G.lang;
   document.title = d.docTitle || ('Cookie Pop! — ' + d.tagline);
   $$('[data-i18n]').forEach(function(el){
     var k = el.getAttribute('data-i18n');
@@ -2718,12 +2719,14 @@ else init();
 })();
 </script>
 <script>
-/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab). No network, no storage. */
+/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab) and shows a localized label. No network, no storage. */
 (function(){
   var OK={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1}, a=document.getElementById('hubBack');
   if(!a) return;
-  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]) a.setAttribute('href','../'+l+'/?tab=casual'); }
-  try{ sync(document.documentElement.lang); }catch(e){}
+  var LB={ko:'← 허브',en:'← Hub',ja:'← ホーム',zh:'← 遊戲大廳',de:'← Übersicht',fr:'← Accueil',es:'← Inicio'};
+  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]){ a.setAttribute('href','../'+l+'/?tab=casual'); a.textContent=LB[l]; } }
+  var q=''; try{ var m=/[?&#]lang=([a-zA-Z-]{2,5})/.exec((location.search||'')+(location.hash||'')); if(m){ q=m[1].toLowerCase().slice(0,2); if(!OK[q]) q=''; } }catch(e){}
+  try{ sync(q||document.documentElement.lang); }catch(e){}
   try{ new MutationObserver(function(){ sync(document.documentElement.lang); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
 })();
 </script>

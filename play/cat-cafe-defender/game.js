@@ -3410,7 +3410,7 @@ function buildLangPop(){
 }
 
 function applyI18nDom(){
-  document.documentElement.lang = I18N.lang;
+  document.documentElement.lang = I18N.lang === 'zh' ? 'zh-Hant' : I18N.lang;
   document.title = tr('appTitle');
   document.querySelectorAll('[data-i18n]').forEach(n => {
     const s = tr(n.getAttribute('data-i18n'));

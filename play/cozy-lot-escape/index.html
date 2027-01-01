@@ -683,23 +683,23 @@ const STR = {
     vroomFloat: 'ブーン！', towFloat: '撤去！', exitWord: '出口'
   },
   zh: {
-    docTitle: 'Cozy Lot Escape! — 免费停车场逃脱益智游戏 | 终身游乐场',
-    tagline: '滑动粉彩小车，让红车开出去！',
-    start: '开始停车', startContinue: '继续 · 第 {n} 关', fresh: '从第 1 关重新开始',
-    best: '最佳 · 第 {n} 关', level: '关卡', movesPar: '步数 {m} · 标准 {p}', goal: '让红车开出去！', tipLine: '拖动一次算一步',
-    undo: '撤销', tow: '拖车', hint: '提示',
-    restartAria: '重来本关', soundAria: '声音', langAria: '语言', langTitle: '选择语言', close: '关闭',
-    how1: '沿车道拖动小车', how2: '给红车让出通道', how3: '把红车开出出口！',
-    completeTitle: '第 {n} 关通过！', completeSub: '步数 {m} · 标准 {p}',
-    finalTitle: '25 个停车场全部通关！', finalSub: '第 25 关用了 {m} 步通关，全部停好了！',
-    next: '下一关', playAgain: '再玩一次', newBest: '新纪录！',
-    adTag: 'AD', adRewardedTitle: '广告演示播放中…', adRewardedSub: '奖励马上就到。',
-    adInterTitle: '广告演示', adInterSub: '马上回来。', adMockNote: '广告演示',
-    toastUndoNone: '还没有可以撤销的步骤。', toastUndone: '已撤销一步！',
-    toastHint: '按箭头方向滑动发光的小车。', toastNoSolution: '这里暂时没有提示。',
-    toastTow: '吊车已拖走一辆挡路的小车！', toastTowNone: '没有可以拖走的小车了。',
-    toastAdCancel: '看完整个广告演示才能获得奖励。', toastAdTimeout: '广告演示超时了，请再试一次。',
-    toastAdFail: '暂时无法播放广告演示，请再试一次。',
+    docTitle: 'Cozy Lot Escape! — 免費停車場逃脫益智遊戲 | 終身遊樂場',
+    tagline: '滑動粉彩小車，讓紅車開出去！',
+    start: '開始停車', startContinue: '繼續 · 第 {n} 關', fresh: '從第 1 關重新開始',
+    best: '最佳 · 第 {n} 關', level: '關卡', movesPar: '步數 {m} · 標準 {p}', goal: '讓紅車開出去！', tipLine: '拖動一次算一步',
+    undo: '撤銷', tow: '拖車', hint: '提示',
+    restartAria: '重來本關', soundAria: '聲音', langAria: '語言', langTitle: '選擇語言', close: '關閉',
+    how1: '沿車道拖動小車', how2: '給紅車讓出通道', how3: '把紅車開出出口！',
+    completeTitle: '第 {n} 關透過！', completeSub: '步數 {m} · 標準 {p}',
+    finalTitle: '25 個停車場全部通關！', finalSub: '第 25 關用了 {m} 步通關，全部停好了！',
+    next: '下一關', playAgain: '再玩一次', newBest: '新紀錄！',
+    adTag: 'AD', adRewardedTitle: '廣告演示播放中…', adRewardedSub: '獎勵馬上就到。',
+    adInterTitle: '廣告演示', adInterSub: '馬上回來。', adMockNote: '廣告演示',
+    toastUndoNone: '還沒有可以撤銷的步驟。', toastUndone: '已撤銷一步！',
+    toastHint: '按箭頭方向滑動發光的小車。', toastNoSolution: '這裡暫時沒有提示。',
+    toastTow: '吊車已拖走一輛擋路的小車！', toastTowNone: '沒有可以拖走的小車了。',
+    toastAdCancel: '看完整個廣告演示才能獲得獎勵。', toastAdTimeout: '廣告演示超時了，請再試一次。',
+    toastAdFail: '暫時無法播放廣告演示，請再試一次。',
     vroomFloat: '嗡——！', towFloat: '拖走！', exitWord: '出口'
   },
   de: {
@@ -896,7 +896,7 @@ function fitAll() {
   }
 }
 function applyI18n() {
-  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : state.lang;
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : state.lang;
   try { document.title = t('docTitle'); } catch (eT) {}
   const nodes = document.querySelectorAll('[data-i18n]');
   for (let i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].dataset.i18n);
@@ -2947,12 +2947,14 @@ init();
 
 </script>
 <script>
-/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab). No network, no storage. */
+/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab) and shows a localized label. No network, no storage. */
 (function(){
   var OK={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1}, a=document.getElementById('hubBack');
   if(!a) return;
-  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]) a.setAttribute('href','../'+l+'/?tab=casual'); }
-  try{ sync(document.documentElement.lang); }catch(e){}
+  var LB={ko:'← 허브',en:'← Hub',ja:'← ホーム',zh:'← 遊戲大廳',de:'← Übersicht',fr:'← Accueil',es:'← Inicio'};
+  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]){ a.setAttribute('href','../'+l+'/?tab=casual'); a.textContent=LB[l]; } }
+  var q=''; try{ var m=/[?&#]lang=([a-zA-Z-]{2,5})/.exec((location.search||'')+(location.hash||'')); if(m){ q=m[1].toLowerCase().slice(0,2); if(!OK[q]) q=''; } }catch(e){}
+  try{ sync(q||document.documentElement.lang); }catch(e){}
   try{ new MutationObserver(function(){ sync(document.documentElement.lang); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
 })();
 </script>

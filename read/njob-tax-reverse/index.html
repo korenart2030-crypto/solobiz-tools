@@ -62,7 +62,7 @@ main{min-height:60vh}
 .ephead p{margin:0;color:#93a5ba;font-size:13.5px}
 figure{margin:0;padding:0;display:block}
 figure img{display:block;width:100%;height:auto;background:#0b1220}
-/* ---- 40% 인라인 게이트 ---- */
+/* ---- 인라인 게이트 ---- */
 .gate-inline{margin:0;padding:34px 20px 38px;background:linear-gradient(180deg,#160b0d,#0a0f17 70%);border-top:3px solid #ef4444;border-bottom:3px solid #f59e0b;text-align:center}
 .gate-inline__badge{display:inline-block;padding:5px 14px;border-radius:999px;background:#fef3c7;color:#7c2d12;font-weight:900;font-size:12.5px;letter-spacing:.02em}
 .gate-inline__title{margin:14px auto 8px;max-width:620px;font-size:clamp(20px,3.6vw,27px);font-weight:900;line-height:1.3;letter-spacing:-.02em;color:#fff}
@@ -167,14 +167,14 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
 <div class="gate-inline" id="gate-inline" role="region" aria-label="계속 무료로 보는 방법 안내">
   <div class="gate-inline__badge">무료로 보세요!</div>
   <div class="gate-inline__title">계속 무료로 보는 방법이 있어요</div>
-  <p class="gate-inline__sub">다음 컷부터 5화 완결까지는 초대한 친구가 무료 가입해 받은 열람권 3장 중 1장을 쓰면 무료로 끝까지 볼 수 있어요.</p>
+  <p class="gate-inline__sub">다음 컷부터 5화 완결까지는 무료로 보세요! 이메일 무료 등록 하나로 끝까지 볼 수 있어요.</p>
   <div class="gate-inline__cliff">바로 이 장면 — “3.3%로 끝난 줄 알았다. 11월, 468만 원짜리 청구서가 날아왔다.”</div>
-  <button type="button" class="gate-inline__cta" data-open-gate>🎁 친구 초대하기</button>
-  <a class="gate-inline__signup" href="https://korenart.kr/store/member/" rel="noopener">📩 이메일 무료 등록하고 내 초대 코드 받기</a>
+  <button type="button" class="gate-inline__cta" data-open-gate>💡 무료로 보는 방법 보기</button>
+  <a class="gate-inline__signup" href="https://korenart.kr/store/member/" rel="noopener">📩 이메일 무료 등록하고 계속 보기</a>
   <div class="gate-inline__row">
-    <label for="gi-code" class="gate-inline__label">초대 코드 입력 (친구가 내 코드로 등록하면 열려요)</label>
+    <label for="gi-code" class="gate-inline__label">코드 입력 (받은 코드가 있으면 열려요)</label>
     <div class="gate-inline__row2">
-      <input id="gi-code" type="text" placeholder="초대 코드" autocomplete="off" spellcheck="false">
+      <input id="gi-code" type="text" placeholder="코드" autocomplete="off" spellcheck="false">
       <button type="button" id="gi-code-btn">열기</button>
     </div>
     <div class="gate-inline__err" id="gi-err" aria-live="polite"></div>
@@ -237,15 +237,15 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
     <button type="button" class="jd-gate__x" id="mz-x" aria-label="닫기">✕</button>
     <span class="jd-gate__badge">무료로 보세요!</span>
     <h2 class="jd-gate__title" id="mz-title">계속 무료로 보는 방법이 있어요</h2>
-    <p class="jd-gate__sub">초대한 친구가 무료 가입해 받은 열람권 3장 중 1장을 쓰면 이 웹툰을 5화 완결까지 무료로!</p>
-    <p class="jd-gate__body">초대 코드를 복사해 친구에게 보내면, 친구가 📩 이메일 무료 등록하는 순간 이 웹툰이 끝까지 열립니다.</p>
-    <button type="button" class="jd-gate__copy" id="mz-copy">📋 내 초대 코드 복사</button>
-    <a class="jd-gate__signup" href="https://korenart.kr/store/member/" rel="noopener">📩 이메일 무료 등록하고 내 초대 코드 받기</a>
+    <p class="jd-gate__sub">이 웹툰을 5화 완결까지 무료로 보세요! 이메일 무료 등록 하나면 충분해요.</p>
+    <p class="jd-gate__body">📩 이메일로 무료 등록하면 이 웹툰을 마지막 컷까지 무료로 볼 수 있어요.</p>
+    <button type="button" class="jd-gate__copy" id="mz-copy">📋 코드 복사</button>
+    <a class="jd-gate__signup" href="https://korenart.kr/store/member/" rel="noopener">📩 이메일 무료 등록하고 계속 보기</a>
     <div class="jd-gate__div">
-      <label for="mz-code">받은 초대 코드가 있어요</label>
+      <label for="mz-code">받은 코드가 있어요</label>
       <div class="jd-gate__row">
-        <input id="mz-code" type="text" placeholder="받은 초대 코드" autocomplete="off" spellcheck="false">
-        <button type="button" id="mz-ok">초대 코드로 열기</button>
+        <input id="mz-code" type="text" placeholder="받은 코드" autocomplete="off" spellcheck="false">
+        <button type="button" id="mz-ok">코드로 열기</button>
       </div>
       <div class="jd-gate__err" id="mz-err" aria-live="polite"></div>
     </div>
@@ -254,7 +254,7 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.__CME__ = {"slug": "njob-tax-reverse", "lang": "ko", "title": "부수입 300만 원 벌었더니 건보료·세금 폭탄?!", "subtitle": "N잡러 지훈의 72시간 역전극", "series": "부수입 300만 원 벌었더니 건보료·세금 폭탄?! — N잡러 지훈의 72시간 역전극", "panels": [{"file": "ep01-1.png", "src": "img/ep01-1.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 1번째 컷"}, {"file": "ep01-2.png", "src": "img/ep01-2.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 2번째 컷"}, {"file": "ep01-3.png", "src": "img/ep01-3.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 3번째 컷"}, {"file": "ep01-4.png", "src": "img/ep01-4.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 4번째 컷"}, {"file": "ep02-1.png", "src": "img/ep02-1.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 1번째 컷"}, {"file": "ep02-2.png", "src": "img/ep02-2.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 2번째 컷"}, {"file": "ep02-3.png", "src": "img/ep02-3.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 3번째 컷"}, {"file": "ep02-4.png", "src": "img/ep02-4.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 4번째 컷"}, {"file": "ep03-1.png", "src": "img/ep03-1.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 1번째 컷"}, {"file": "ep03-2.png", "src": "img/ep03-2.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 2번째 컷"}, {"file": "ep03-3.png", "src": "img/ep03-3.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 3번째 컷"}, {"file": "ep03-4.png", "src": "img/ep03-4.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 4번째 컷"}, {"file": "ep04-1.png", "src": "img/ep04-1.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 1번째 컷"}, {"file": "ep04-2.png", "src": "img/ep04-2.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 2번째 컷"}, {"file": "ep04-3.png", "src": "img/ep04-3.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 3번째 컷"}, {"file": "ep04-4.png", "src": "img/ep04-4.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 4번째 컷"}, {"file": "ep05-1.png", "src": "img/ep05-1.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 1번째 컷"}, {"file": "ep05-2.png", "src": "img/ep05-2.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 2번째 컷"}, {"file": "ep05-3.png", "src": "img/ep05-3.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 3번째 컷"}, {"file": "ep05-4.png", "src": "img/ep05-4.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 4번째 컷"}], "preview": {"ratio": 0.4, "limit": 8, "total": 20, "episodes": 5, "label": "40%"}, "gate": {"progress_pre": "📖 무료로 보세요! ", "progress_open": "계속 보기 →", "inline_title": "계속 무료로 보는 방법이 있어요", "inline_sub": "다음 컷부터 5화 완결까지는 초대한 친구가 무료 가입해 받은 열람권 3장 중 1장을 쓰면 무료로 끝까지 볼 수 있어요.", "inline_cta": "🎁 친구 초대하기", "inline_code_label": "초대 코드 입력 (친구가 내 코드로 등록하면 열려요)", "inline_code_ph": "초대 코드", "inline_code_btn": "열기", "inline_code_err": "초대 코드를 확인해 주세요. (데모: INVITE1)", "inline_signup": "📩 이메일 무료 등록하고 내 초대 코드 받기", "inline_signup_url": "https://korenart.kr/store/member/", "modal_title": "계속 무료로 보는 방법이 있어요", "modal_sub": "초대한 친구가 무료 가입해 받은 열람권 3장 중 1장을 쓰면 이 웹툰을 5화 완결까지 무료로!", "modal_body": "초대 코드를 복사해 친구에게 보내면, 친구가 📩 이메일 무료 등록하는 순간 이 웹툰이 끝까지 열립니다.", "modal_copy": "📋 내 초대 코드 복사", "modal_copied": "복사했어요!", "modal_code_ph": "받은 초대 코드", "modal_code_btn": "초대 코드로 열기", "modal_close": "나중에", "unlocked_toast": "🎉 초대 확인 완료! 5화 완결까지 열렸습니다."}};</script>
+<script>window.__CME__ = {"slug": "njob-tax-reverse", "lang": "ko", "title": "부수입 300만 원 벌었더니 건보료·세금 폭탄?!", "subtitle": "N잡러 지훈의 72시간 역전극", "series": "부수입 300만 원 벌었더니 건보료·세금 폭탄?! — N잡러 지훈의 72시간 역전극", "panels": [{"file": "ep01-1.png", "src": "img/ep01-1.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 1번째 컷"}, {"file": "ep01-2.png", "src": "img/ep01-2.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 2번째 컷"}, {"file": "ep01-3.png", "src": "img/ep01-3.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 3번째 컷"}, {"file": "ep01-4.png", "src": "img/ep01-4.webp", "ep": 1, "epTitle": "월 300만 원, 3.3%면 끝인 줄 알았다", "title": "월 300만 원, 3.3%면 끝인 줄 알았다", "hook": "월급 200만 원 직장인 — 주말 부수입으로 월 300만 원", "alt": "1화 월 300만 원, 3.3%면 끝인 줄 알았다 — 4번째 컷"}, {"file": "ep02-1.png", "src": "img/ep02-1.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 1번째 컷"}, {"file": "ep02-2.png", "src": "img/ep02-2.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 2번째 컷"}, {"file": "ep02-3.png", "src": "img/ep02-3.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 3번째 컷"}, {"file": "ep02-4.png", "src": "img/ep02-4.webp", "ep": 2, "epTitle": "3.3%는 선금이었다 — 두 통의 청구서", "title": "3.3%는 선금이었다 — 두 통의 청구서", "hook": "무신고 가산세 40% + 하루 0.022% · 보수외소득 2,000만 원", "alt": "2화 3.3%는 선금이었다 — 두 통의 청구서 — 4번째 컷"}, {"file": "ep03-1.png", "src": "img/ep03-1.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 1번째 컷"}, {"file": "ep03-2.png", "src": "img/ep03-2.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 2번째 컷"}, {"file": "ep03-3.png", "src": "img/ep03-3.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 3번째 컷"}, {"file": "ep03-4.png", "src": "img/ep03-4.webp", "ep": 3, "epTitle": "3,600만 원의 문턱 — 경비율의 함정", "title": "3,600만 원의 문턱 — 경비율의 함정", "hook": "단순경비율은 수입 3,600만 원 '미만' — 당신은 딱 3,600만 원", "alt": "3화 3,600만 원의 문턱 — 경비율의 함정 — 4번째 컷"}, {"file": "ep04-1.png", "src": "img/ep04-1.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 1번째 컷"}, {"file": "ep04-2.png", "src": "img/ep04-2.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 2번째 컷"}, {"file": "ep04-3.png", "src": "img/ep04-3.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 3번째 컷"}, {"file": "ep04-4.png", "src": "img/ep04-4.webp", "ep": 4, "epTitle": "기한 후 신고 — 72시간의 승부", "title": "기한 후 신고 — 72시간의 승부", "hook": "세무서 결정 전이면 기한 후 신고 · 환급이면 무신고 가산세 0원", "alt": "4화 기한 후 신고 — 72시간의 승부 — 4번째 컷"}, {"file": "ep05-1.png", "src": "img/ep05-1.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 1번째 컷"}, {"file": "ep05-2.png", "src": "img/ep05-2.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 2번째 컷"}, {"file": "ep05-3.png", "src": "img/ep05-3.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 3번째 컷"}, {"file": "ep05-4.png", "src": "img/ep05-4.webp", "ep": 5, "epTitle": "역전 — 오히려 돌려받았다", "title": "역전 — 오히려 돌려받았다", "hook": "468만 원 폭탄 → 0원, 오히려 37만 원 환급", "alt": "5화 역전 — 오히려 돌려받았다 — 4번째 컷"}], "preview": {"ratio": 0.4, "limit": 8, "total": 20, "episodes": 5, "label": "40%"}, "gate": {"progress_pre": "📖 무료로 보세요! ", "progress_open": "계속 보기 →", "inline_title": "계속 무료로 보는 방법이 있어요", "inline_sub": "다음 컷부터 5화 완결까지는 무료로 보세요! 이메일 무료 등록 하나로 끝까지 볼 수 있어요.", "inline_cta": "💡 무료로 보는 방법 보기", "inline_code_label": "코드 입력 (받은 코드가 있으면 열려요)", "inline_code_ph": "코드", "inline_code_btn": "열기", "inline_code_err": "코드를 확인해 주세요. (데모: INVITE1)", "inline_signup": "📩 이메일 무료 등록하고 계속 보기", "inline_signup_url": "https://korenart.kr/store/member/", "modal_title": "계속 무료로 보는 방법이 있어요", "modal_sub": "이 웹툰을 5화 완결까지 무료로 보세요! 이메일 무료 등록 하나면 충분해요.", "modal_body": "📩 이메일로 무료 등록하면 이 웹툰을 마지막 컷까지 무료로 볼 수 있어요.", "modal_copy": "📋 코드 복사", "modal_copied": "복사했어요!", "modal_code_ph": "받은 코드", "modal_code_btn": "코드로 열기", "modal_close": "나중에", "unlocked_toast": "🎉 확인 완료! 5화 완결까지 열렸습니다."}};</script>
 <script>
 (function(){
   function init(){
@@ -321,7 +321,7 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
     if (lockbadge) lockbadge.textContent = '전편 열림 · 5화 완결';
     closeModal();
     if (save) ls(KEY, '1');
-    if (!silent) toast('🎉 초대 확인 완료! 5화 완결까지 열렸습니다.');
+    if (!silent) toast('🎉 확인 완료! 5화 완결까지 열렸습니다.');
     updateCounter();
   }
 
@@ -334,8 +334,8 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
   function closeModal(){ modalOpen = false; if (modal) modal.classList.remove('on'); }
   function tryCode(v, errEl){
     v = String(v || '').trim().toUpperCase();
-    if (v.length >= 4) { unlock(true); return true; }   /* 데모: 아무 초대 코드(4자 이상)나 허용. 실제: 회원 백엔드 확인 */
-    if (errEl) errEl.textContent = '초대 코드를 확인해 주세요. (데모: INVITE1)';
+    if (v.length >= 4) { unlock(true); return true; }   /* 데모: 아무 코드(4자 이상)나 허용. 실제: 회원 백엔드 확인 */
+    if (errEl) errEl.textContent = '코드를 확인해 주세요. (데모: INVITE1)';
     return false;
   }
   if (!live) {
@@ -353,7 +353,7 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
   document.getElementById('mz-copy').addEventListener('click', function(){
     var link = location.origin && location.origin.indexOf('http') === 0 ? location.origin + location.pathname : 'https://korenart.kr/read/njob-tax-reverse/';
     var txt = '부수입 300만 원 벌었더니 건보료·세금 폭탄?! — N잡러 지훈의 72시간 역전극 (실전 웹툰)\n무료로 보세요!\n' + link + '?ref=' + encodeURIComponent(refCode);
-    function ok(){ this.textContent = '복사했어요!'; var b = this; setTimeout(function(){ b.textContent = '📋 내 초대 코드 복사'; }, 1800); }
+    function ok(){ this.textContent = '복사했어요!'; var b = this; setTimeout(function(){ b.textContent = '📋 코드 복사'; }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(ok.bind(this)).catch(function(){ fallbackCopy(txt); ok.call(this); }.bind(this));
     } else { fallbackCopy(txt); ok.call(this); }
@@ -507,7 +507,7 @@ footer .disc{display:block;max-width:660px;margin:8px auto 0;color:#5b6b80;font-
 })();
 </script>
 <!-- ============ 스니펫 끝 ============ -->
-<!-- 🎮 하던 게임 복귀 뱃지 (냥 큰판 올인 → 책 읽고 열람권 모아오기 후 돌아오기)
+<!-- 🎮 하던 게임 복귀 뱃지 (냥 큰판 올인 → 책 읽고 다시 돌아오기)
      우측 가장자리 작은 정사각형/세로 뱃지(🎮 + 두 줄 텍스트) · ?return_game={id} 또는 localStorage knplay_return_game_v1 가 있을 때만 표시 · 은은한 반짝임 -->
 <style>
 .kn-return-badge{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3px;

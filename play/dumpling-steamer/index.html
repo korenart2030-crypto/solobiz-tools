@@ -242,7 +242,7 @@ body #safeProbe{padding-top:calc(env(safe-area-inset-top,0px) + var(--dmp-bar));
   <canvas id="game" aria-label="Squishy Dumpling Steamer"></canvas>
 
   <!-- ============ HUB BACK LINK (korenart.kr wrapper · 1 link) ============ -->
-  <div id="hubBar"><a id="hubBack" href="/play/ko/">← 평생 놀이터 (7개국)</a></div>
+  <div id="hubBar"><a id="hubBack" href="../ko/?tab=casual">← 허브</a></div>
 
   <!-- ===== HUD (score / best) ===== -->
   <header id="hud" class="hidden">
@@ -426,23 +426,23 @@ var I18N = {
     tier5: 'キムチ王餃子', tier6: 'トリュフ点心', tier7: '黄金小籠包', tier8: '伝説の福袋大餃子'
   },
   zh: {
-    badge: '物理合成 × 蒸汽连击', appTitle: '软糯饺子蒸笼',
-    docTitle: '软糯饺子蒸笼 — 免费合成益智游戏 | 终身游乐场',
-    subtitle: '合成饺子，做出传说中的福袋大饺子！',
-    play: '开始！', best: '最高', newBest: '新纪录！', tapStart: '点一下开始！',
-    score: '分数', combo: '连击', nextUp: '下一个', ladder: '饺子进化', merges: '合体', maxCombo: '最高连击',
-    howto: '点一下丢饺子，相同的饺子会合体！',
-    howto2: '每3连击充能一次蒸汽摇摇！',
-    shake: '蒸汽摇摇', shakeReady: '可以摇啦！', shakeEmpty: '3连击给它充能', shakeUsed: '蒸笼摇一摇！',
-    chop: '筷子夹走', chopHint: '点一下最小的饺子', chopNone: '没有可夹的饺子', chopDone: '夹走啦！',
-    pause: '暂停', paused: '休息一下', resume: '继续玩', restart: '重新开始',
-    overTitle: '蒸笼装满啦！', overSub: '再来一次吧？', revive: '继续',
-    reviveHint: '看广告清掉危险的饺子（1次）',
-    adPreview: '广告预览', adReward: '奖励到账！', adNote: '本地广告预览', adSubChop: '筷子夹走', adSubRevive: '继续 · 清掉危险饺子',
-    legend: '传说福袋大饺子登场！', fever: '蒸汽狂热！', chargeUp: '摇摇 +1', full: '满了！', danger: '快溢出来啦！', removed: '夹走！',
-    soundOn: '声音开', soundOff: '声音关', langLabel: '切换语言',
-    tier1: '小红豆包', tier2: '鲜虾煎饺', tier3: '鲜肉水饺', tier4: '韭菜锅贴',
-    tier5: '泡菜王饺子', tier6: '松露点心', tier7: '黄金小笼包', tier8: '传说福袋大饺子'
+    badge: '物理合成 × 蒸汽連擊', appTitle: '軟糯餃子蒸籠',
+    docTitle: '軟糯餃子蒸籠 — 免費合成益智遊戲 | 終身遊樂場',
+    subtitle: '合成餃子，做出傳說中的福袋大餃子！',
+    play: '開始！', best: '最高', newBest: '新紀錄！', tapStart: '點一下開始！',
+    score: '分數', combo: '連擊', nextUp: '下一個', ladder: '餃子進化', merges: '合體', maxCombo: '最高連擊',
+    howto: '點一下丟餃子，相同的餃子會合體！',
+    howto2: '每3連擊充能一次蒸汽搖搖！',
+    shake: '蒸汽搖搖', shakeReady: '可以搖啦！', shakeEmpty: '3連擊給它充能', shakeUsed: '蒸籠搖一搖！',
+    chop: '筷子夾走', chopHint: '點一下最小的餃子', chopNone: '沒有可夾的餃子', chopDone: '夾走啦！',
+    pause: '暫停', paused: '休息一下', resume: '繼續玩', restart: '重新開始',
+    overTitle: '蒸籠裝滿啦！', overSub: '再來一次吧？', revive: '繼續',
+    reviveHint: '看廣告清掉危險的餃子（1次）',
+    adPreview: '廣告預覽', adReward: '獎勵到賬！', adNote: '本地廣告預覽', adSubChop: '筷子夾走', adSubRevive: '繼續 · 清掉危險餃子',
+    legend: '傳說福袋大餃子登場！', fever: '蒸汽狂熱！', chargeUp: '搖搖 +1', full: '滿了！', danger: '快溢位來啦！', removed: '夾走！',
+    soundOn: '聲音開', soundOff: '聲音關', langLabel: '切換語言',
+    tier1: '小紅豆包', tier2: '鮮蝦煎餃', tier3: '鮮肉水餃', tier4: '韭菜鍋貼',
+    tier5: '泡菜王餃子', tier6: '松露點心', tier7: '黃金小籠包', tier8: '傳說福袋大餃子'
   },
   de: {
     badge: 'MERGE × DAMPF-COMBO', appTitle: 'Dumpling-Dampf',
@@ -520,7 +520,7 @@ function detectLang() {
   return 'en';
 }
 function applyI18n() {
-  try { document.documentElement.lang = LANG; } catch (e) {}
+  try { document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : LANG; } catch (e) {}
   try { document.title = t('docTitle'); } catch (e) {}
   var els = document.querySelectorAll('[data-i18n]');
   for (var i = 0; i < els.length; i++) {
@@ -2911,12 +2911,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else boot();
 </script>
 <script>
-/* korenart.kr wrapper: the back link follows the game language (7 hubs). No network, no storage. */
+/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab) and shows a localized label. No network, no storage. */
 (function(){
   var OK={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1}, a=document.getElementById('hubBack');
   if(!a) return;
-  function sync(l){ if(OK[l]) a.setAttribute('href','/play/'+l+'/'); }
-  try{ sync((typeof LANG!=='undefined' && LANG) || ''); }catch(e){}
+  var LB={ko:'← 허브',en:'← Hub',ja:'← ホーム',zh:'← 遊戲大廳',de:'← Übersicht',fr:'← Accueil',es:'← Inicio'};
+  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]){ a.setAttribute('href','../'+l+'/?tab=casual'); a.textContent=LB[l]; } }
+  var q=''; try{ var m=/[?&#]lang=([a-zA-Z-]{2,5})/.exec((location.search||'')+(location.hash||'')); if(m){ q=m[1].toLowerCase().slice(0,2); if(!OK[q]) q=''; } }catch(e){}
+  try{ sync(q||document.documentElement.lang); }catch(e){}
   try{ new MutationObserver(function(){ sync(document.documentElement.lang); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
 })();
 </script>

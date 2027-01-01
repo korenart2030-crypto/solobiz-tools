@@ -613,18 +613,18 @@ html[data-wide] body #app{padding-top:calc(18px + var(--jb-bar));--board:min(cal
       language: '言語', sfx: '効果音', bgm: 'BGM', ariaLang: '言語を変える'
     },
     zh: {
-      docTitle: 'Jelly Blocks! — 免费方块消除益智游戏 | 终身游乐场', adDemo: '广告演示',
-      tagline: '填满一行，果冻爆开！', play: '开始游戏', score: '分数', best: '最高', combo: '连击',
-      gameover: '游戏结束', newRecord: '新纪录！', playAgain: '再玩一次',
-      continueBomb: '用3×3炸弹清空9格并继续', continueSub: '+ 3个新方块',
-      adRefresh: '换成3个新方块', adLoading: '广告演示播放中…',
-      adFail: '看完广告演示即可获得奖励',
-      bombToast: '3×3炸弹！', swapToast: '3个新方块来了！',
-      how1: '拖动方块到棋盘（也可以点方块再点格子）',
-      how2: '填满一整行或一整列就会爆开！',
-      how3: '连续消除，连击分数越涨越高！',
-      hint: '拖动放置 · 点方块→点格子',
-      language: '语言', sfx: '音效', bgm: '音乐', ariaLang: '切换语言'
+      docTitle: 'Jelly Blocks! — 免費方塊消除益智遊戲 | 終身遊樂場', adDemo: '廣告演示',
+      tagline: '填滿一行，果凍爆開！', play: '開始遊戲', score: '分數', best: '最高', combo: '連擊',
+      gameover: '遊戲結束', newRecord: '新紀錄！', playAgain: '再玩一次',
+      continueBomb: '用3×3炸彈清空9格並繼續', continueSub: '+ 3個新方塊',
+      adRefresh: '換成3個新方塊', adLoading: '廣告演示播放中…',
+      adFail: '看完廣告演示即可獲得獎勵',
+      bombToast: '3×3炸彈！', swapToast: '3個新方塊來了！',
+      how1: '拖動方塊到棋盤（也可以點方塊再點格子）',
+      how2: '填滿一整行或一整列就會爆開！',
+      how3: '連續消除，連擊分數越漲越高！',
+      hint: '拖動放置 · 點方塊→點格子',
+      language: '語言', sfx: '音效', bgm: '音樂', ariaLang: '切換語言'
     },
     de: {
       docTitle: 'Jelly Blocks! — Kostenloses Block-Puzzlespiel | Lebenslanger Lern- & Spielplatz', adDemo: 'WERBE-DEMO',
@@ -1097,7 +1097,7 @@ html[data-wide] body #app{padding-top:calc(18px + var(--jb-bar));--board:min(cal
   function applyLang(lang) {
     if (LANGS.indexOf(lang) < 0) lang = 'en';
     curLang = lang;
-    rootEl.lang = lang === 'zh' ? 'zh-CN' : lang;
+    rootEl.lang = lang === 'zh' ? 'zh-Hant' : lang;
     try { document.title = t('docTitle'); } catch (e) {}
     store.set('lang', lang);
     $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
@@ -2167,12 +2167,14 @@ html[data-wide] body #app{padding-top:calc(18px + var(--jb-bar));--board:min(cal
 
 </script>
 <script>
-/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab). No network, no storage. */
+/* korenart.kr wrapper: the back link follows the game language (7 hubs, casual tab) and shows a localized label. No network, no storage. */
 (function(){
   var OK={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1}, a=document.getElementById('hubBack');
   if(!a) return;
-  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]) a.setAttribute('href','../'+l+'/?tab=casual'); }
-  try{ sync(document.documentElement.lang); }catch(e){}
+  var LB={ko:'← 허브',en:'← Hub',ja:'← ホーム',zh:'← 遊戲大廳',de:'← Übersicht',fr:'← Accueil',es:'← Inicio'};
+  function sync(l){ l=String(l||'').toLowerCase().slice(0,2); if(OK[l]){ a.setAttribute('href','../'+l+'/?tab=casual'); a.textContent=LB[l]; } }
+  var q=''; try{ var m=/[?&#]lang=([a-zA-Z-]{2,5})/.exec((location.search||'')+(location.hash||'')); if(m){ q=m[1].toLowerCase().slice(0,2); if(!OK[q]) q=''; } }catch(e){}
+  try{ sync(q||document.documentElement.lang); }catch(e){}
   try{ new MutationObserver(function(){ sync(document.documentElement.lang); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
 })();
 </script>

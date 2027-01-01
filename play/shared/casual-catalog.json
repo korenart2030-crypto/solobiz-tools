@@ -231,7 +231,7 @@
     "ko": "같은 색 점끼리 이어 모든 칸을 빛으로 채우는 네온 파이프 퍼즐",
     "en": "Connect matching dots and fill every cell with glowing neon pipes",
     "ja": "同じ色の点をつないで全マスをネオンで満たすパズル",
-    "zh": "連接同色圓點，用霓虹光管填滿所有格子的益智遊戲",
+    "zh": "連線同色圓點，用霓虹光管填滿所有格子的益智遊戲",
     "de": "Gleiche Punkte verbinden und jede Zelle mit Neonröhren füllen",
     "fr": "Reliez les points de même couleur et remplissez chaque case de néon",
     "es": "Une los puntos del mismo color y llena cada casilla de neón"
@@ -359,7 +359,7 @@
     "ko": "같은 맛 꿀 타일을 이어 붙여 한 칸에 10장을 채우면 팡 터지는 헥사 스택 정렬 퍼즐",
     "en": "Stack matching honey tiles and pop 10 in a cell in this hex stack puzzle",
     "ja": "同じ味のハニータイルを重ねて10枚でPOP！するヘックススタックパズル",
-    "zh": "堆叠相同口味的蜂蜜方块，一格叠满10个就爆开的六边形堆叠益智游戏",
+    "zh": "堆疊相同口味的蜂蜜方塊，一格疊滿10個就爆開的六邊形堆疊益智遊戲",
     "de": "Gleiche Honigplättchen stapeln und bei 10 in einem Feld platzen lassen – Hex-Stapel-Puzzle",
     "fr": "Empilez les tuiles au miel assorties et faites éclater 10 tuiles dans une case – puzzle de piles hexagonales",
     "es": "Apila fichas de miel iguales y haz estallar 10 en una casilla – puzle de pilas hexagonales"
@@ -391,7 +391,7 @@
     "ko": "화면 아무 곳이나 탭해 꼬치를 꽂아 회전하는 모찌와 케이크를 맞히는 원탭 아케이드",
     "en": "Tap anywhere to skewer the spinning mochi and cakes in this one-tap arcade",
     "ja": "画面どこでもタップして串を刺し、回るおもちとケーキを狙うワンタップアーケード",
-    "zh": "点击屏幕任意处掷出竹签，瞄准旋转的麻薯和蛋糕的一键街机游戏",
+    "zh": "點選螢幕任意處擲出竹籤，瞄準旋轉的麻薯和蛋糕的一鍵街機遊戲",
     "de": "Tippe irgendwo, um die drehenden Mochi und Kuchen aufzuspießen – Ein-Tipp-Arcade",
     "fr": "Touchez l'écran pour embrocher les mochis et gâteaux qui tournent – arcade à un doigt",
     "es": "Toca la pantalla para ensartar los mochis y tartas giratorios – arcade a un toque"
@@ -423,7 +423,7 @@
     "ko": "같은 쿠키 3개를 이어 팡 터뜨리고 줄무늬·폭탄·무지개 쿠키를 만드는 3매치 퍼즐",
     "en": "Match 3 cookies to pop and craft stripe, bomb and rainbow cookies in this sweet puzzle",
     "ja": "同じクッキーを3つそろえて消し、ストライプ・ボム・レインボークッキーを作る3マッチパズル",
-    "zh": "把3个相同饼干连成一线消除，还能制作条纹、炸弹和彩虹饼干的三消益智游戏",
+    "zh": "把3個相同餅乾連成一線消除，還能製作條紋、炸彈和彩虹餅乾的三消益智遊戲",
     "de": "Drei gleiche Kekse verbinden, Kekse platzen lassen und Streifen-, Bomben- und Regenbogen-Kekse bilden",
     "fr": "Alignez 3 cookies identiques et créez des cookies rayés, bombes et arc-en-ciel",
     "es": "Junta 3 galletas iguales, hazlas estallar y crea galletas rayadas, bomba y arcoíris"
@@ -455,7 +455,7 @@
     "ko": "같은 차 아이콘 두 개를 두 번 꺾기까지 길을 이어 맞추는 사천성 퍼즐",
     "en": "Link matching tea tiles with up to two turns in this classic Onet puzzle",
     "ja": "同じお茶の牌を2つ、曲がり2回まででつなぐ上海ゲームパズル",
-    "zh": "用最多拐两次弯的线连接两个相同茶牌图案，配对消除的连连看",
+    "zh": "用最多拐兩次彎的線連線兩個相同茶牌圖案，配對消除的連連看",
     "de": "Gleiche Tee-Plättchen mit bis zu zwei Kurven verbinden – Onet-Puzzle",
     "fr": "Reliez deux tuiles de thé identiques en deux virages maximum – puzzle Onet",
     "es": "Une dos fichas de té iguales con hasta dos giros: puzle estilo Onet"
