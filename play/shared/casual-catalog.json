@@ -1,0 +1,81 @@
+{
+  "version": "2027-01-01",
+  "note": "캐주얼·퍼즐 신작 슬롯 — games 배열에 항목 1개만 추가하면 7개국 허브의 캐주얼 카드·배지 숫자가 자동 반영됩니다. (Bolt Pop! · Jelly Blocks! 추가는 여기 1곳만 수정)",
+  "ui": {
+    "play": {
+      "ko": "바로 플레이 →",
+      "en": "Play now →",
+      "ja": "いますぐ遊ぶ →",
+      "zh": "立即開玩 →",
+      "de": "Jetzt spielen →",
+      "fr": "Jouer maintenant →",
+      "es": "Jugar ahora →"
+    }
+  },
+  "games": [
+    {
+      "id": "cat-cafe-defender",
+      "href": "../cat-cafe-defender/?lang={lang}",
+      "cover": "../cat-cafe-defender/cover_landscape_1280x720.png",
+      "tag": {
+        "ko": "신작",
+        "en": "NEW",
+        "ja": "新作",
+        "zh": "新作",
+        "de": "NEU",
+        "fr": "NOUVEAU",
+        "es": "NUEVO"
+      },
+      "title": {
+        "ko": "고양이 카페 디펜더",
+        "en": "Cat Café Defender",
+        "ja": "キャットカフェ ディフェンダー",
+        "zh": "貓咪咖啡館守護者",
+        "de": "Katzen-Café Verteidiger",
+        "fr": "Défenseur du Café des Chats",
+        "es": "Defensor del Café Gatuno"
+      },
+      "desc": {
+        "ko": "같은 고양이를 합체해 카페를 지키는 디펜더",
+        "en": "Merge matching cats and defend the café",
+        "ja": "同じ猫を合体してカフェを守るディフェンダー",
+        "zh": "合併相同貓咪，守護咖啡館的防禦遊戲",
+        "de": "Gleiche Katzen verschmelzen und das Café verteidigen",
+        "fr": "Fusionnez les chats et défendez le café",
+        "es": "Fusiona gatos iguales y defiende el café"
+      }
+    },
+    {
+      "id": "dumpling-steamer",
+      "href": "../dumpling-steamer/?lang={lang}",
+      "cover": "../dumpling-steamer/cover_1280x720.png",
+      "tag": {
+        "ko": "신작",
+        "en": "NEW",
+        "ja": "新作",
+        "zh": "新作",
+        "de": "NEU",
+        "fr": "NOUVEAU",
+        "es": "NUEVO"
+      },
+      "title": {
+        "ko": "말랑 만두 찜통",
+        "en": "Dumpling Steamer",
+        "ja": "もちもち餃子せいろ",
+        "zh": "軟糯餃子蒸籠",
+        "de": "Dumpling-Dampf",
+        "fr": "Panier vapeur",
+        "es": "Dumplings al vapor"
+      },
+      "desc": {
+        "ko": "같은 만두를 합체해 8단계 복주머니를 만드는 퍼즐",
+        "en": "Merge dumplings up to the Legendary Fortune Pouch",
+        "ja": "同じ餃子を合体して伝説の福袋を目指すパズル",
+        "zh": "合併相同餃子，做出傳說中的福袋",
+        "de": "Gleiche Teigtaschen zur Glückstasche verschmelzen",
+        "fr": "Fusionnez les dumplings jusqu'au Sac à vœux",
+        "es": "Fusiona dumplings hasta la Bolsa de la Fortuna"
+      }
+    }
+  ]
+}
