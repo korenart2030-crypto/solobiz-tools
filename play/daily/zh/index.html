@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日五格 — 每天午夜全民同一分鐘挑戰 | 每天遊樂場</title>
+<meta name="description" content="每天午夜，所有人都拿到同一組五格一分鐘題目。一次答對🟩、第二次答對🟨、答錯⬛。複製無劇透的表情結果，分享給朋友。免費、免註冊。">
+<link rel="canonical" href="https://korenart.kr/play/daily/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="今日五格 — 每天午夜全民同一分鐘挑戰 | 每天遊樂場">
+<meta property="og:description" content="每天午夜，所有人都拿到同一組五格一分鐘題目。一次答對🟩、第二次答對🟨、答錯⬛。複製無劇透的表情結果，分享給朋友。免費、免註冊。">
+<meta property="og:url" content="https://korenart.kr/play/daily/zh/">
+<meta property="og:site_name" content="평생 놀이터 · gameok.net">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<link rel="stylesheet" href="../shared/daily5.css?v=d5-21e643ed">
+</head>
+<body class="d5">
+<div class="d5-wrap">
+  <header class="d5-head">
+    <a class="d5-brand" href="/play/zh/">每天遊樂場</a>
+    <span class="d5-date" id="d5-date"></span>
+  </header>
+  <main class="d5-main">
+    <div class="d5-hero">
+      <h1 class="d5-h1">今日五格</h1>
+      <p class="d5-tag">每天午夜，大家都做同一題一分鐘挑戰</p>
+      <p class="d5-cat" id="d5-cat"></p>
+    </div>
+    <div class="d5-board" id="d5-board" role="group" aria-label="今日五格進度">
+      <span class="d5-slot" data-i="0">1</span><span class="d5-slot" data-i="1">2</span><span class="d5-slot" data-i="2">3</span><span class="d5-slot" data-i="3">4</span><span class="d5-slot" data-i="4">5</span>
+    </div>
+    <p class="d5-legend">一次答對 🟩 · 第二次答對 🟨 · 答錯 ⬛</p>
+    <section class="d5-card" id="d5-play" aria-label="今日五格">
+      <div class="d5-step" id="d5-step"></div>
+      <h2 class="d5-q" id="d5-q"></h2>
+      <p class="d5-hint" id="d5-hint" hidden></p>
+      <div class="d5-opts" id="d5-opts"></div>
+      <p class="d5-fb" id="d5-fb" role="status" aria-live="polite"></p>
+      <p class="d5-exp" id="d5-exp"></p>
+      <button class="d5-next" id="d5-next" type="button" hidden></button>
+    </section>
+    <section class="d5-result" id="d5-result" hidden aria-live="polite">
+      <p class="d5-result__lead">今日結果 · 表情成績</p>
+      <div class="d5-score"><b id="d5-score">0/5</b><span class="d5-emoji" id="d5-emoji" aria-hidden="true"></span></div>
+      <p class="d5-headline" id="d5-headline"></p>
+      <p class="d5-sig" id="d5-sig"></p>
+      <button class="d5-copy" id="d5-copy" type="button">複製結果去絰耀</button>
+      <p class="d5-copied" id="d5-copied" role="status" aria-live="polite"></p>
+      <div class="d5-share2">
+        <a class="d5-x" id="d5-x" href="#" target="_blank" rel="noopener noreferrer">分享到 X</a>
+        <button class="d5-more" id="d5-more" type="button" hidden>分享到其他應用</button>
+      </div>
+      <p class="d5-note">結果裡沒有答案 — 只會分享表情。</p>
+      <p class="d5-streak" id="d5-streak"></p>
+      <p class="d5-tomorrow" id="d5-tomorrow"></p>
+    </section>
+    <noscript><p class="d5-already">開啟 JavaScript 即可開始今日的題目。</p></noscript>
+  </main>
+  <footer class="d5-foot">
+    <a class="d5-hub" href="/play/zh/">到每天遊樂場玩更多 →</a>
+    <p class="d5-rule">裝置日期一換，新題目就會開放。同一天，所有人都做同一組題目。</p>
+  </footer>
+</div>
+<script>window.DAILY5={"cats": ["快速算數", "腦力謎題"], "dow": ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"], "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], "dateTpl": "{y}年{m}{d}日", "qWeekday": "{date}是星期幾？", "pctTpl": "{n}的{p}%是多少？", "wordQ": "{cho}", "fbAgain": "差一點！還有一次機會。", "fbFirst": "答對了！一次就中。🟩", "fbSecond": "答對了！第二次就中。🟨", "fbWrong": "答案是「{a}」。⬛", "next": "下一格 →", "last": "看成績 →", "headlines": ["這次一格都沒答對，明天再來！", "答對一格，明天更棒！", "答對兩格，好可惜！", "答對三格，很不錯！", "答對四格，太厲害了！", "五格全對！完美！"], "copied": "已複製！貼到 LINE 或群組裡試試看。", "copyFail": "如果無法複製，請長按結果手動複製。", "copyBtn": "複製結果去絰耀", "copyDone": "已複製 ✓", "xShare": "分享到 X", "shareMore": "分享到其他應用", "shareDone": "已分享！", "shareTitle": "今日五格 · 每天遊樂場", "note": "結果裡沒有答案 — 只會分享表情。", "streakTpl": "連續參加 {n} 天 · 最高 {m} 天", "tomorrow": "新題目倒數", "slotAria": "格 — ", "ariaG": "一次答對", "ariaY": "第二次答對", "ariaB": "答錯", "ariaTodo": "尚未作答", "catLabel": "今日主題", "brand": "每天遊樂場", "lang": "zh", "sigTpl": "{brand} · {date} · {score} {emoji} · gameok.net", "url": "https://gameok.net/play/daily/zh/?utm_source=daily_share&utm_medium=social&utm_campaign=exp_daily1_01"};</script>
+<script src="../shared/daily5.js?v=d5-4f0afa4f" defer></script>
+</body>
+</html>

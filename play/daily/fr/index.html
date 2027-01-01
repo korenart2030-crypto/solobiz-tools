@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les 5 cases du jour – chaque minuit, le même défi d’une minute | Mon Terrain de Jeu</title>
+<meta name="description" content="Cinq cases rapides, les mêmes pour tout le monde chaque jour. Bon du premier coup 🟩, du deuxième 🟨, raté ⬛. Copiez votre résultat en emojis sans spoiler et partagez-le. Gratuit, sans inscription.">
+<link rel="canonical" href="https://korenart.kr/play/daily/fr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les 5 cases du jour – chaque minuit, le même défi d’une minute | Mon Terrain de Jeu">
+<meta property="og:description" content="Cinq cases rapides, les mêmes pour tout le monde chaque jour. Bon du premier coup 🟩, du deuxième 🟨, raté ⬛. Copiez votre résultat en emojis sans spoiler et partagez-le. Gratuit, sans inscription.">
+<meta property="og:url" content="https://korenart.kr/play/daily/fr/">
+<meta property="og:site_name" content="평생 놀이터 · gameok.net">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<link rel="stylesheet" href="../shared/daily5.css?v=d5-21e643ed">
+</head>
+<body class="d5">
+<div class="d5-wrap">
+  <header class="d5-head">
+    <a class="d5-brand" href="/play/fr/">Mon Terrain de Jeu</a>
+    <span class="d5-date" id="d5-date"></span>
+  </header>
+  <main class="d5-main">
+    <div class="d5-hero">
+      <h1 class="d5-h1">Les 5 cases du jour</h1>
+      <p class="d5-tag">Chaque minuit, le même défi d’une minute pour tous</p>
+      <p class="d5-cat" id="d5-cat"></p>
+    </div>
+    <div class="d5-board" id="d5-board" role="group" aria-label="Progression des 5 cases du jour">
+      <span class="d5-slot" data-i="0">1</span><span class="d5-slot" data-i="1">2</span><span class="d5-slot" data-i="2">3</span><span class="d5-slot" data-i="3">4</span><span class="d5-slot" data-i="4">5</span>
+    </div>
+    <p class="d5-legend">Du premier coup 🟩 · Du deuxième coup 🟨 · Raté ⬛</p>
+    <section class="d5-card" id="d5-play" aria-label="Les 5 cases du jour">
+      <div class="d5-step" id="d5-step"></div>
+      <h2 class="d5-q" id="d5-q"></h2>
+      <p class="d5-hint" id="d5-hint" hidden></p>
+      <div class="d5-opts" id="d5-opts"></div>
+      <p class="d5-fb" id="d5-fb" role="status" aria-live="polite"></p>
+      <p class="d5-exp" id="d5-exp"></p>
+      <button class="d5-next" id="d5-next" type="button" hidden></button>
+    </section>
+    <section class="d5-result" id="d5-result" hidden aria-live="polite">
+      <p class="d5-result__lead">Résultat du jour · score en emojis</p>
+      <div class="d5-score"><b id="d5-score">0/5</b><span class="d5-emoji" id="d5-emoji" aria-hidden="true"></span></div>
+      <p class="d5-headline" id="d5-headline"></p>
+      <p class="d5-sig" id="d5-sig"></p>
+      <button class="d5-copy" id="d5-copy" type="button">Copier mon résultat</button>
+      <p class="d5-copied" id="d5-copied" role="status" aria-live="polite"></p>
+      <div class="d5-share2">
+        <a class="d5-x" id="d5-x" href="#" target="_blank" rel="noopener noreferrer">Partager sur X</a>
+        <button class="d5-more" id="d5-more" type="button" hidden>Partager ailleurs</button>
+      </div>
+      <p class="d5-note">Aucune réponse dans le résultat – seuls les emojis sont partagés.</p>
+      <p class="d5-streak" id="d5-streak"></p>
+      <p class="d5-tomorrow" id="d5-tomorrow"></p>
+    </section>
+    <noscript><p class="d5-already">Activez JavaScript pour ouvrir le défi du jour.</p></noscript>
+  </main>
+  <footer class="d5-foot">
+    <a class="d5-hub" href="/play/fr/">Jouer plus sur Mon Terrain de Jeu →</a>
+    <p class="d5-rule">Un nouveau défi s’ouvre quand la date change sur votre appareil. Le même jour, tout le monde a les mêmes cases.</p>
+  </footer>
+</div>
+<script>window.DAILY5={"cats": ["Calcul rapide", "Casse-tête"], "dow": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], "dateTpl": "{d} {m} {y}", "qWeekday": "Quel jour de la semaine est le {date} ?", "pctTpl": "Combien font {p} % de {n} ?", "wordQ": "{cho}", "fbAgain": "Presque ! Encore un essai.", "fbFirst": "Bonne réponse du premier coup ! 🟩", "fbSecond": "Bonne réponse au deuxième essai ! 🟨", "fbWrong": "La réponse était {a}. ⬛", "next": "Case suivante →", "last": "Voir mon résultat →", "headlines": ["Aucune case cette fois. Demain, c’est pour vous !", "Une case ! Mieux demain.", "Deux cases – presque !", "Trois cases ! Bien joué.", "Quatre cases ! Impressionnant.", "Les cinq ! Parfait."], "copied": "Copié ! Collez-le dans votre groupe.", "copyFail": "Si la copie échoue, appuyez longuement sur le résultat.", "copyBtn": "Copier mon résultat", "copyDone": "Copié ✓", "xShare": "Partager sur X", "shareMore": "Partager ailleurs", "shareDone": "Partagé !", "shareTitle": "Les 5 cases du jour · Mon Terrain de Jeu", "note": "Aucune réponse dans le résultat – seuls les emojis sont partagés.", "streakTpl": "{n} jours d’affilée · record {m}", "streakTpl1": "1 jour d’affilée · record {m}", "tomorrow": "Nouveau défi dans", "slotAria": " case — ", "ariaG": "du premier coup", "ariaY": "du deuxième coup", "ariaB": "raté", "ariaTodo": "pas encore", "catLabel": "Thème du jour", "brand": "Mon Terrain de Jeu", "lang": "fr", "sigTpl": "{brand} · {date} · {score} {emoji} · gameok.net", "url": "https://gameok.net/play/daily/fr/?utm_source=daily_share&utm_medium=social&utm_campaign=exp_daily1_01"};</script>
+<script src="../shared/daily5.js?v=d5-4f0afa4f" defer></script>
+</body>
+</html>

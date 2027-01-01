@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日の5マス — 毎日0時、みんな同じ5分チャレンジ | 毎日あそび場</title>
+<meta name="description" content="毎日0時に全員へ同じ5分の5マス。一発で正解🟩、二回目で🟨、不正解⬛。ネタバレなしの絵文字結果をコピーして共有しよう。無料・登録なし。">
+<link rel="canonical" href="https://korenart.kr/play/daily/ja/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="今日の5マス — 毎日0時、みんな同じ5分チャレンジ | 毎日あそび場">
+<meta property="og:description" content="毎日0時に全員へ同じ5分の5マス。一発で正解🟩、二回目で🟨、不正解⬛。ネタバレなしの絵文字結果をコピーして共有しよう。無料・登録なし。">
+<meta property="og:url" content="https://korenart.kr/play/daily/ja/">
+<meta property="og:site_name" content="평생 놀이터 · gameok.net">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
+<link rel="stylesheet" href="../shared/daily5.css?v=d5-21e643ed">
+</head>
+<body class="d5">
+<div class="d5-wrap">
+  <header class="d5-head">
+    <a class="d5-brand" href="/play/ja/">毎日あそび場</a>
+    <span class="d5-date" id="d5-date"></span>
+  </header>
+  <main class="d5-main">
+    <div class="d5-hero">
+      <h1 class="d5-h1">今日の5マス</h1>
+      <p class="d5-tag">毎日0時、みんなが同じ5分の問題</p>
+      <p class="d5-cat" id="d5-cat"></p>
+    </div>
+    <div class="d5-board" id="d5-board" role="group" aria-label="今日の5マス進捗">
+      <span class="d5-slot" data-i="0">1</span><span class="d5-slot" data-i="1">2</span><span class="d5-slot" data-i="2">3</span><span class="d5-slot" data-i="3">4</span><span class="d5-slot" data-i="4">5</span>
+    </div>
+    <p class="d5-legend">一発で正解 🟩 · 二回目で正解 🟨 · 不正解 ⬛</p>
+    <section class="d5-card" id="d5-play" aria-label="今日の5マス">
+      <div class="d5-step" id="d5-step"></div>
+      <h2 class="d5-q" id="d5-q"></h2>
+      <p class="d5-hint" id="d5-hint" hidden></p>
+      <div class="d5-opts" id="d5-opts"></div>
+      <p class="d5-fb" id="d5-fb" role="status" aria-live="polite"></p>
+      <p class="d5-exp" id="d5-exp"></p>
+      <button class="d5-next" id="d5-next" type="button" hidden></button>
+    </section>
+    <section class="d5-result" id="d5-result" hidden aria-live="polite">
+      <p class="d5-result__lead">今日の結果・絵文字スコア</p>
+      <div class="d5-score"><b id="d5-score">0/5</b><span class="d5-emoji" id="d5-emoji" aria-hidden="true"></span></div>
+      <p class="d5-headline" id="d5-headline"></p>
+      <p class="d5-sig" id="d5-sig"></p>
+      <button class="d5-copy" id="d5-copy" type="button">結果をコピーして自慢する</button>
+      <p class="d5-copied" id="d5-copied" role="status" aria-live="polite"></p>
+      <div class="d5-share2">
+        <a class="d5-x" id="d5-x" href="#" target="_blank" rel="noopener noreferrer">Xで共有</a>
+        <button class="d5-more" id="d5-more" type="button" hidden>他のアプリで共有</button>
+      </div>
+      <p class="d5-note">答えは結果に含まれません — 絵文字だけが共有されます。</p>
+      <p class="d5-streak" id="d5-streak"></p>
+      <p class="d5-tomorrow" id="d5-tomorrow"></p>
+    </section>
+    <noscript><p class="d5-already">JavaScriptを入れると今日の問題が開きます。</p></noscript>
+  </main>
+  <footer class="d5-foot">
+    <a class="d5-hub" href="/play/ja/">毎日あそび場でもっと遊ぶ →</a>
+    <p class="d5-rule">端末の日付が変わると新しい問題が開きます。同じ日なら誰でも同じ問題です。</p>
+  </footer>
+</div>
+<script>window.DAILY5={"cats": ["計算", "ひらめきパズル"], "dow": ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"], "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"], "dateTpl": "{y}年{m}{d}日", "qWeekday": "{date}は何曜日？", "pctTpl": "{n}の{p}%は？", "wordQ": "{cho}", "fbAgain": "おしい！もう一度チャンスがあります。", "fbFirst": "正解！一発で当たりました。🟩", "fbSecond": "正解！二回目で当たりました。🟨", "fbWrong": "正解は「{a}」でした。⬛", "next": "次のマス →", "last": "結果を見る →", "headlines": ["今回は0マス。明日はきっと！", "1マス正解。明日はもっと！", "2マス正解。おしい！", "3マス正解。いい調子！", "4マス正解。すごい！", "5マス全部正解！パーフェクト！"], "copied": "コピーしました！LINEやグループに貼り付けてみてください。", "copyFail": "コピーできないときは、結果を長押ししてコピーしてください。", "copyBtn": "結果をコピーして自慢する", "copyDone": "コピー済み ✓", "xShare": "Xで共有", "shareMore": "他のアプリで共有", "shareDone": "共有しました！", "shareTitle": "今日の5マス · 毎日あそび場", "note": "答えは結果に含まれません — 絵文字だけが共有されます。", "streakTpl": "連続参加 {n}日 · 最高 {m}日", "tomorrow": "次の問題まで", "slotAria": "マス — ", "ariaG": "一発で正解", "ariaY": "二回目で正解", "ariaB": "不正解", "ariaTodo": "まだ", "catLabel": "今日のテーマ", "brand": "毎日あそび場", "lang": "ja", "sigTpl": "{brand} · {date} · {score} {emoji} · gameok.net", "url": "https://gameok.net/play/daily/ja/?utm_source=daily_share&utm_medium=social&utm_campaign=exp_daily1_01"};</script>
+<script src="../shared/daily5.js?v=d5-4f0afa4f" defer></script>
+</body>
+</html>
