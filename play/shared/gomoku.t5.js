@@ -35,6 +35,37 @@
   ];
   var DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 
+  /* 2027-01-01 Wave 14 (#123618) — 조기 무승부: 모든 가로·세로·대각 need칸 창을 훑어
+     "흑+빈칸"만 가능한 창 0개 AND "백+빈칸"만 가능한 창 0개면 빈칸이 남아 있어도 즉시 무승부 (자유룰) */
+  function hasWinWindow(board, size, p, need) {
+    need = need || 5;
+    var opp = p === 1 ? 2 : 1;
+    for (var d = 0; d < 4; d++) {
+      var dr = DIRS[d][0], dc = DIRS[d][1];
+      for (var r = 0; r < size; r++) for (var c = 0; c < size; c++) {
+        var er = r + dr * (need - 1), ec = c + dc * (need - 1);
+        if (er < 0 || er >= size || ec < 0 || ec >= size) continue;
+        var blocked = false;
+        for (var k = 0; k < need; k++) if (board[(r + dr * k) * size + (c + dc * k)] === opp) { blocked = true; break; }
+        if (!blocked) return true;
+      }
+    }
+    return false;
+  }
+  function isDeadBoard(board, size, need) {
+    need = need || 5;
+    return !hasWinWindow(board, size, 1, need) && !hasWinWindow(board, size, 2, need);
+  }
+  var DEAD_DRAW_SUB = {
+    ko: '더 이상 5개를 이을 자리가 없어요 — 무승부로 끝나요',
+    en: 'No spot can make five in a row anymore — the game ends in a draw',
+    ja: 'もう五つ並べられる場所がないため、引き分けです',
+    zh: '已經沒有可以連成五子的位置，這局和棋',
+    de: 'Nirgends sind noch fünf in einer Reihe möglich – Remis',
+    fr: 'Plus aucune case ne permet d’aligner cinq – match nul',
+    es: 'Ya no hay ninguna casilla para alinear cinco – empate'
+  };
+
   function inB(b, r, c) { return r >= 0 && r < b && c >= 0 && c < b; }
 
   function winLine(bd, b, r, c, p) {
@@ -163,7 +194,7 @@
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.gomoku = { winLine: winLine, pointScore: pointScore, aiMove: aiMove, candidates: candidates, bestThreat: bestThreat, STAGES: STAGES, LEVEL: LEVEL };
+  KP.logic.gomoku = { winLine: winLine, pointScore: pointScore, aiMove: aiMove, candidates: candidates, bestThreat: bestThreat, hasWinWindow: hasWinWindow, isDeadBoard: isDeadBoard, STAGES: STAGES, LEVEL: LEVEL };
 
   KP.register('gomoku', {
     titleKey: 'g_gomoku',
@@ -182,6 +213,7 @@
       var bd = new Array(b * b); for (var z = 0; z < b * b; z++) bd[z] = 0;
       var turn = 1, over = false, busy = false, history = [], lastCell = null;
 
+      function deadDrawMsg() { return DEAD_DRAW_SUB[KP.lang] || DEAD_DRAW_SUB.en; }
       var status = KP.h('div', { class: 'statusbar', 'data-gomoku-status': '1', 'aria-live': 'polite' });
       var holder = KP.h('div');
       var board = KP.intersectBoard({ cols: b, cls: 'board--gomoku', onCell: onCell, pad: (b >= 13 ? 4.5 : 6.5) });
@@ -264,6 +296,7 @@
           var line = winLine(bd, b, r, c, mySeat);
           if (line) { line.forEach(function (p) { board.cells[p[0]][p[1]].classList.add('is-win'); }); duelFinish(mySeat); return; }
           if (history.length >= b * b) { duelFinish(0); return; }
+          if (isDeadBoard(bd, b, 5)) { duelFinish(0); return; }
           turn = 3 - mySeat; updateStatus();
           return;
         }
@@ -272,6 +305,7 @@
         var line2 = winLine(bd, b, r, c, 1);
         if (line2) { finish(1, line2); return; }
         if (history.length >= b * b) { finish(0, null); return; }
+        if (isDeadBoard(bd, b, 5)) { finish(0, null, true); return; }
         if (hasImmediateWin(bd, b, 1)) vc('me', 'oneaway', '', { ms: 1300 });
         turn = 2; busy = true; updateStatus();
         __t(function () { aiTurn(); }, 700);
@@ -285,6 +319,7 @@
         var line = winLine(bd, b, mv[0], mv[1], 2);
         if (line) { finish(2, line); return; }
         if (history.length >= b * b) { finish(0, null); return; }
+        if (isDeadBoard(bd, b, 5)) { finish(0, null, true); return; }
         if (hasImmediateWin(bd, b, 2)) vc('opp', 'threat', '', { ms: 1350 });
         turn = 1; updateStatus();
       }
@@ -302,7 +337,7 @@
         turn = 1;
         updateStatus();
       }
-      function finish(winner, line) {
+      function finish(winner, line, dead) {
         over = true; busy = false;
         if (line) line.forEach(function (p) { board.cells[p[0]][p[1]].classList.add('is-win'); });
         if (winner === 1) {
@@ -316,7 +351,7 @@
           vc('me', 'win', '', { ms: 1500 });
         } else {
           updateStatus(winner === 2 ? KP.t('loseTitle') : '');
-          holder.appendChild(winner === 2 ? ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('gomokuLoseSub') }) : ctx.draw({ title: KP.t('drawTitle') }));
+          holder.appendChild(winner === 2 ? ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('gomokuLoseSub') }) : ctx.draw({ title: KP.t('drawTitle'), sub: dead ? deadDrawMsg() : undefined }));
           vc(winner === 2 ? 'opp' : 'me', winner === 2 ? 'lose' : 'draw', '', { ms: 1500 });
         }
       }
@@ -334,6 +369,7 @@
             var line = winLine(bd, b, mv[0], mv[1], p);
             if (line) { line.forEach(function (q) { board.cells[q[0]][q[1]].classList.add('is-win'); }); duelFinish(p); return; }
             if (history.length >= b * b) { duelFinish(0); return; }
+            if (isDeadBoard(bd, b, 5)) { duelFinish(0); return; }
             if (!quiet && hasImmediateWin(bd, b, p)) vc(p === mySeat ? 'me' : 'opp', p === mySeat ? 'oneaway' : 'threat', '', { ms: 1300 });
           }
           updateStatus();

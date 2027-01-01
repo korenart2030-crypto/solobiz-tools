@@ -1933,6 +1933,30 @@
     return null;
   }
   function boardFull(g) { for (var c = 0; c < C; c++) if (!g[c]) return false; return true; }
+  /* 2027-01-01 Wave 14 (#123640) — 조기 무승부: 모든 4칸 창이 양쪽 돌로 막혀 이길 수 있는 창이 0개면 즉시 무승부 */
+  function isDeadBoard(g) {
+    var dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (var p = 1; p <= 2; p++) {
+      var opp = 3 - p;
+      for (var d = 0; d < 4; d++) for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+        var er = r + dirs[d][0] * 3, ec = c + dirs[d][1] * 3;
+        if (er < 0 || er >= R || ec < 0 || ec >= C) continue;
+        var blocked = false;
+        for (var k = 0; k < 4; k++) if (g[(r + dirs[d][0] * k) * C + (c + dirs[d][1] * k)] === opp) { blocked = true; break; }
+        if (!blocked) return false;
+      }
+    }
+    return true;
+  }
+  var DEAD_DRAW_SUB = {
+    ko: '더 이상 4개를 이을 자리가 없어요 — 무승부로 끝나요',
+    en: 'No spot can connect four anymore — the game ends in a draw',
+    ja: 'もう四つ並べられる場所がないため、引き分けです',
+    zh: '已經沒有可以連成四子的位置，這局和棋',
+    de: 'Nirgends sind noch vier in einer Reihe möglich – Remis',
+    fr: 'Plus aucune case ne permet d’aligner quatre – match nul',
+    es: 'Ya no hay ninguna casilla para alinear cuatro – empate'
+  };
   function evalWin(g, p) {
     var score = 0, o = 3 - p;
     var win = [0, 0, 0, 0]; /* [3,2,1,0] of p, opp */
@@ -2015,7 +2039,7 @@
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.connect4 = { STAGES: STAGES, COLS: C, ROWS: R, init: init, drop: drop, winAt: winAt, boardFull: boardFull, aiMove: aiMove, dropRow: dropRow };
+  KP.logic.connect4 = { STAGES: STAGES, COLS: C, ROWS: R, init: init, drop: drop, winAt: winAt, boardFull: boardFull, isDeadBoard: isDeadBoard, aiMove: aiMove, dropRow: dropRow };
 
   KP.register('connect4', {
     titleKey: 'g_connect4',
@@ -2033,6 +2057,7 @@
       var over = false, busy = false, turn = 1, mySeat = D ? D.seat : 1, applied = D ? (D.moves || []).length : 0;
       var lvName = D ? KP.t('duelNote') : (KP.stageLabel('connect4', ctx.stage) || '');
       KP.logic.connect4.live = st;
+      function deadDrawMsg() { return DEAD_DRAW_SUB[KP.lang] || DEAD_DRAW_SUB.en; }
       var status = KP.h('div', { class: 'statusbar', 'data-c4-status': '1', 'aria-live': 'polite' });
       var gridEl = KP.h('div', { class: 'c4board' });
       gridEl.style.gridTemplateColumns = 'repeat(' + C + ', 1fr)';
@@ -2080,6 +2105,7 @@
           var w = winAt(st.g, mySeat);
           if (w) { markWin(w); duelFinish(mySeat); return; }
           if (boardFull(st.g)) { duelFinish(0); return; }
+          if (isDeadBoard(st.g)) { duelFinish(0); return; }
           turn = 3 - mySeat; paint();
           return;
         }
@@ -2089,6 +2115,7 @@
         paint();
         var w1 = winAt(st.g, 1);
         if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
+        if (isDeadBoard(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('c4_drawTitle'), sub: deadDrawMsg() })); vc('me', 'draw', '', { ms: 1400 }); return; }
         if (winBoard(st.g, 1)) vc('me', 'oneaway', '', { ms: 1250 });
         turn = 2; busy = true; status.textContent = KP.t('aiThinking');
         __t(aiTurn, 700);
@@ -2103,6 +2130,7 @@
         var w1 = winAt(st.g, 1); if (w1) { over = true; markWin(w1); status.textContent = KP.t('c4_win'); if (KP.sfx) KP.sfx.play('win'); holder.appendChild(ctx.clearStage({ title: KP.t('c4_win'), sub: KP.t('c4_winSub', { lv: lvName }), stars: '★★★' })); vc('me', 'win', '', { ms: 1500 }); return; }
         var w2 = winAt(st.g, 2); if (w2) { over = true; markWin(w2); status.textContent = KP.t('loseTitle'); holder.appendChild(ctx.loseStage({ title: KP.t('loseTitle'), sub: KP.t('c4_loseSub') })); vc('opp', 'lose', '', { ms: 1500 }); return; }
         if (boardFull(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('c4_drawTitle'), sub: KP.t('c4_drawSub') })); vc('me', 'draw', '', { ms: 1400 }); return; }
+        if (isDeadBoard(st.g)) { over = true; status.textContent = KP.t('c4_drawTitle'); holder.appendChild(ctx.draw({ title: KP.t('c4_drawTitle'), sub: deadDrawMsg() })); vc('me', 'draw', '', { ms: 1400 }); return; }
         if (winBoard(st.g, 2)) vc('opp', 'threat', '', { ms: 1350 });
       }
       if (D) {
@@ -2116,6 +2144,7 @@
             var w = winAt(st.g, turn);
             if (w) { markWin(w); duelFinish(turn); return; }
             if (boardFull(st.g)) { duelFinish(0); return; }
+            if (isDeadBoard(st.g)) { duelFinish(0); return; }
             turn = 3 - turn;
           }
           paint();

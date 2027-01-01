@@ -30,6 +30,25 @@
     for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) { var ch = rows[r][c]; bd.push(ch === '.' ? '' : ch); }
     return bd;
   }
+  /* 2027-01-01 Wave 14 (#123640) — 빅장: 양쪽에 궁(장군)만 남아 더 이상 잡을 수 없는 상태 */
+  function onlyKings(bd) {
+    var n = 0;
+    for (var i = 0; i < bd.length; i++) {
+      var p = bd[i]; if (!p) continue;
+      if (p !== 'K' && p !== 'k') return false;
+      n++;
+    }
+    return n === 2;
+  }
+  var BIGJANG_SUB = {
+    ko: '빅장 — 양쪽에 장군만 남아 더 이상 잡을 수 없어요',
+    en: 'Bigjang — only the two kings remain, so no piece can be captured',
+    ja: '大將同士のみが残り、取れる駒がないため引き分けです',
+    zh: '只剩兩邊的將，已無法再吃子，和棋',
+    de: 'Nur noch die beiden Generäle stehen – nichts mehr zu schlagen, Remis',
+    fr: 'Il ne reste que les deux généraux – plus rien à capturer, nulle',
+    es: 'Solo quedan los dos generales – ya no se puede capturar nada, tablas'
+  };
   function sideOf(p) { return p ? (p === p.toUpperCase() ? 'p' : 'a') : ''; }
   function inPalace(r, c, side) { return c >= 3 && c <= 5 && (side === 'p' ? (r >= 7 && r <= 9) : (r >= 0 && r <= 2)); }
   function inOwnHalf(r, side) { return side === 'p' ? r >= 5 : r <= 4; }
@@ -291,7 +310,7 @@
   }
 
   KP.logic = KP.logic || {};
-  KP.logic.janggi = { initBoard: initBoard, genPseudo: genPseudo, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, evalBoard: evalBoard, aiMove: aiMove, STAGES: STAGES, W: W, H: H };
+  KP.logic.janggi = { initBoard: initBoard, genPseudo: genPseudo, legalMoves: legalMoves, applyMove: applyMove, inCheck: inCheck, evalBoard: evalBoard, aiMove: aiMove, onlyKings: onlyKings, STAGES: STAGES, W: W, H: H };
 
   /* ---------- 장기판: 9줄×10줄 교차점 + 초/한 궁성 사선 X + 팔각 나무 장기알 ---------- */
   var JX0 = 100, JY0 = 100, JSTEP_X = 87.5, JSTEP_Y = 88.8889; /* viewBox 900×1000 */
@@ -351,6 +370,7 @@
       function posKey() { return bd.join(',') + '|' + turn; }
       posCount[posKey()] = 1;
       function notePos(captured) {
+        if (onlyKings(bd)) { drawGame(BIGJANG_SUB[KP.lang] || BIGJANG_SUB.en); return true; }
         quietMoves = captured ? 0 : quietMoves + 1;
         var k = posKey();
         posCount[k] = (posCount[k] || 0) + 1;
@@ -365,11 +385,11 @@
           if (cs) box.insertBefore(g, cs); else box.appendChild(g);
         } catch (e) {}
       }
-      function drawGame() {
+      function drawGame(msg) {
         over = true; busy = false;
         if (D) { statusText(KP.t('duelDraw')); paint(); D.finish('draw', {}); return; }
         statusText(KP.t('drawTitle'));
-        var dbox = ctx.draw({ title: KP.t('drawTitle'), sub: KP.t('v6_draw') });
+        var dbox = ctx.draw({ title: KP.t('drawTitle'), sub: msg || KP.t('v6_draw') });
         addGuideBtn(dbox);
         holder.appendChild(dbox);
       }

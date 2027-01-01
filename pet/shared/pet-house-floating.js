@@ -2,13 +2,13 @@
   'use strict';
   if(w.KPSnackCard)return;
   const copy={
-    ko:['간식팩','간식 안내','일반 회원','구독 회원','2배!','같은 ₩2,900','간식 {n}개','30일 열람권 {n}장','간식 1개 = 열람권 1장','구독 2배 · 열람권 20장','구독하고 2배 받기','구독 혜택 적용 중(20개)','월 구독과 별도인 1회 구매예요.','결제할 때 구독 중이면 간식이 2배예요.','반려친구 방에서 이메일 로그인 후 구매할 수 있어요.','자세히 보기'],
-    en:['Treat pack','Pack details','Standard','Subscriber','2×','$2.20','{n} treats','{n} 30-day reading passes','1 treat = 1 reading pass','Subscriber 2× · 20 reading passes','Subscribe for twice the treats','Subscriber rate · 20 treats','One-time purchase, separate from your subscription.','Double the treats with an active subscription at checkout.','Sign in to purchase.','Details'],
-    ja:['おやつパック','おやつパックの詳細','一般会員','定期会員','2倍！','¥360','おやつ{n}個','30日閲覧券{n}枚','おやつ1個 = 閲覧券1枚','定期会員2倍・閲覧券20枚','定期購読でおやつを2倍に','定期会員特典適用中（20個）','月額料金とは別の買い切り商品です。','購入時に定期購読中ならおやつが2倍です。','ログインして購入できます。','詳細を見る'],
-    zh:['點心包','點心包詳情','一般會員','訂閱會員','雙倍！','NT$80','{n} 份點心','30 天閱讀券 {n} 張','1 份點心 = 閱讀券 1 張','訂閱會員 2 倍・閱讀券 20 張','訂閱享雙倍點心','已享訂閱優惠（20 份）','單次購買，費用不含在月費內。','結帳時訂閱仍有效，即享雙倍點心。','登入後即可購買。','查看詳情'],
-    de:['Leckerli-Paket','Paketdetails','Standard','Mit Abo','2×','2,10 €','{n} Leckerlis','{n} Lesepässe (30 Tage)','1 Leckerli = 1 Lesepass','Abo 2× · 20 Lesepässe','Mit Abo doppelt so viel erhalten','Abo-Vorteil aktiv · 20 Stück','Einmalkauf zusätzlich zum Monatsabo.','Mit aktivem Abo beim Kauf gibt es die doppelte Menge.','Zum Kauf bitte anmelden.','Details ansehen'],
-    fr:['Lot de friandises','Détails du lot','Sans abo','Avec abo','× 2','2,10 €','{n} friandises','{n} pass de lecture (30 jours)','1 friandise = 1 pass de lecture','Abo ×2 · 20 pass de lecture','S’abonner pour en avoir le double','Avantage actif · 20 friandises','Achat unique en plus de l’abonnement mensuel.','Deux fois plus de friandises si l’abonnement est actif au paiement.','Connectez-vous pour acheter.','Voir les détails'],
-    es:['Paquete de premios','Detalles del paquete','Sin plan','Con plan','¡Doble!','2,10 €','{n} premios','{n} pases de lectura (30 días)','1 premio = 1 pase de lectura','Plan ×2 · 20 pases de lectura','Suscribirme para recibir el doble','Beneficio activo · 20 premios','Compra única aparte de la suscripción mensual.','El doble de premios si la suscripción está activa al pagar.','Inicia sesión para comprar.','Ver detalles']
+    ko:['간식팩','간식 안내','일반 회원','구독 회원','2배!','같은 ₩2,900','간식 {n}개','30일 무료 보기 {n}회','간식 1개 = 30일 무료 보기 1회','구독 2배 · 무료 보기 20회','구독하고 2배 받기','구독 혜택 적용 중(20개)','월 구독과 별도인 1회 구매예요.','결제할 때 구독 중이면 간식이 2배예요.','반려친구 방에서 이메일 로그인 후 구매할 수 있어요.','자세히 보기'],
+    en:['Treat pack','Pack details','Standard','Subscriber','2×','$2.20','{n} treats','{n} × 30-day free reading','1 treat = 30 days of free reading','Subscriber 2× · 20 free reads','Subscribe for twice the treats','Subscriber rate · 20 treats','One-time purchase, separate from your subscription.','Double the treats with an active subscription at checkout.','Sign in to purchase.','Details'],
+    ja:['おやつパック','おやつパックの詳細','一般会員','定期会員','2倍！','¥360','おやつ{n}個','30日間無料閲覧{n}回','おやつ1個 = 30日間無料閲覧1回','定期会員2倍・無料閲覧20回','定期購読でおやつを2倍に','定期会員特典適用中（20個）','月額料金とは別の買い切り商品です。','購入時に定期購読中ならおやつが2倍です。','ログインして購入できます。','詳細を見る'],
+    zh:['點心包','點心包詳情','一般會員','訂閱會員','雙倍！','NT$80','{n} 份點心','30 天免費閱讀 {n} 次','1 份點心 = 30 天免費閱讀 1 次','訂閱會員 2 倍・免費閱讀 20 次','訂閱享雙倍點心','已享訂閱優惠（20 份）','單次購買，費用不含在月費內。','結帳時訂閱仍有效，即享雙倍點心。','登入後即可購買。','查看詳情'],
+    de:['Leckerli-Paket','Paketdetails','Standard','Mit Abo','2×','2,10 €','{n} Leckerlis','{n} × 30 Tage gratis lesen','1 Leckerli = 30 Tage gratis lesen','Abo 2× · 20× gratis lesen','Mit Abo doppelt so viel erhalten','Abo-Vorteil aktiv · 20 Stück','Einmalkauf zusätzlich zum Monatsabo.','Mit aktivem Abo beim Kauf gibt es die doppelte Menge.','Zum Kauf bitte anmelden.','Details ansehen'],
+    fr:['Lot de friandises','Détails du lot','Sans abo','Avec abo','× 2','2,10 €','{n} friandises','{n} × lecture gratuite 30 jours','1 friandise = 30 jours de lecture gratuite','Abo ×2 · 20 lectures gratuites','S’abonner pour en avoir le double','Avantage actif · 20 friandises','Achat unique en plus de l’abonnement mensuel.','Deux fois plus de friandises si l’abonnement est actif au paiement.','Connectez-vous pour acheter.','Voir les détails'],
+    es:['Paquete de premios','Detalles del paquete','Sin plan','Con plan','¡Doble!','2,10 €','{n} premios','{n} × lectura gratis 30 días','1 premio = 30 días de lectura gratis','Plan ×2 · 20 lecturas gratis','Suscribirme para recibir el doble','Beneficio activo · 20 premios','Compra única aparte de la suscripción mensual.','El doble de premios si la suscripción está activa al pagar.','Inicia sesión para comprar.','Ver detalles']
   };
   function create(tag,text,cls){
     const e=d.createElement(tag);
@@ -506,7 +506,7 @@
           '</svg>' +
           '<span class="kphf-face"><img class="kphf-img" alt="" decoding="async"></span>' +
         '</button>' +
-        '<button type="button" class="kphf-ticket" data-mpf="tickets" aria-label="0">0</button>' +
+        '<button type="button" class="kphf-ticket" data-mpf="tickets" aria-label="' + tkLabel(0, false) + '">' + tkLabel(0, false) + '</button>' +
       '</div>' +
       '<div class="kphf-panel" role="dialog" aria-modal="false" hidden>' +
         '<button type="button" class="kphf-x" aria-label="Close">×</button>' +
@@ -823,11 +823,13 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLedger);
   else setTimeout(ensureLedger, 0);
+  var TK_FREE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
   function tkLabel(n, vip) {
     if (vip) return ({ ko: 'VIP 무제한', ja: 'VIP 無制限', zh: 'VIP 無限', de: 'VIP Unbegrenzt', fr: 'VIP Illimité', es: 'VIP Ilimitado' }[LANG] || 'VIP Unlimited');
-    var unit = { ko: '장', ja: '枚', zh: '張', en: n === 1 ? ' pass' : ' passes',
-      de: n === 1 ? ' Pass' : ' Pässe', fr: ' pass', es: n === 1 ? ' pase' : ' pases' };
-    return String(n) + (unit[LANG] || unit.en);
+    /* 2027-01-01 Wave 14 — 0장·0 pass 배지 금지: 0일 땐 현지어 '무료' 친근 문구, 1장 이상은 숫자만(장/枚/張 카운터는 유지) */
+    if (!(Number(n) > 0)) return TK_FREE[LANG] || TK_FREE.en;
+    var unit = { ko: '장', ja: '枚', zh: '張' };
+    return String(n) + (unit[LANG] || '');
   }
 
   function syncTicket() {

@@ -1546,8 +1546,11 @@
   }
 
   /* ---------- 배지 ---------- */
+  var ZERO_BADGE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
   function badgeText(n) {
     n = (n == null) ? total() : n;
+    /* 2027-01-01 Wave 14 — 0장·0 pass 배지 금지: 0이면 현지어 '무료' 표시 (지급·사용 로직은 그대로) */
+    if (!isVip() && !(Number(n) > 0)) return ZERO_BADGE[LANG] || ZERO_BADGE.en;
     var s = isVip() ? t('vip') : t('badge', { N: n });
     /* 2026-12-23 — 열람권 배지 앞 이모지(🎫/👑) 제거: 오렌지 알약에 흰 굵은 글씨만 */
     return String(s == null ? '' : s).replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+\s*/u, '');
