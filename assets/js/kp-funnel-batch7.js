@@ -75,6 +75,7 @@
   function send(name, params) {
     try {
       if (typeof W.gtag !== "function") return false;
+      if (W.__kpGaBlocked === true || W["ga-disable-G-JB7RREPJQK"] === true) return false;
       var out = {}, p = params || {}, k, v;
       for (k in p) {
         if (!Object.prototype.hasOwnProperty.call(p, k)) continue;
