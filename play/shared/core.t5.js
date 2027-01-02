@@ -2615,6 +2615,15 @@
     function close(ev) {
       try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch (e) {}
       try { if (box.__kpResBeforeClose) box.__kpResBeforeClose(); } catch (e2) {}
+      /* 2027-01-03 (#132088) — 한 판이 끝난 결과 카드에서 [×]를 누르면 한 번에 놀이터(허브)로 나간다 */
+      try {
+        if (box.classList && box.classList.contains('result--modal') && (KP._curGameEnded === true || document.body.getAttribute('data-kp-game-ended') === '1')) {
+          KP.exitGame(true);
+          /* 상세 시트까지 닫고 놀이터(허브) 첫 화면으로 */
+          try { if (typeof KP.closeDetail === 'function') KP.closeDetail(); else if (typeof KP.showHub === 'function' && document.body.classList.contains('detail-open')) KP.showHub(); } catch (eHUB) {}
+          return;
+        }
+      } catch (eExitX) {}
       /* PR#103E · PART E (#100294) — 결과 팝업을 ✕ 로 닫으면 box 를 지우지 않고 숨긴 뒤, game-over 보드 위에
          종료 액션 바([🔄 다시 하기]·[📊 결과 다시 보기]·[✕ 나가기])를 띄운다. box 는 [결과 다시 보기]로 즉시 되열. */
       if (KP.room && KP.room.leaveAfter() && KP.cur && box.isConnected) {

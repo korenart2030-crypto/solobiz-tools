@@ -133,7 +133,7 @@ function revisioned(request, info) {
 // Precache under the URL actually used by this release. Only reuse public
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
-  "/play/shared/core.t5.js": "ka20-c0eff6e48acd9bdf",
+  "/play/shared/core.t5.js": "ka20-92c3317e27dabecf",
   "/play/shared/nyang.js": "ka20-7fb987c4cb3fb6a5",
   "/shop/assets/shop.js": "ka20-661e0873292d6722",
   "/pet/shared/pet-snacks.js": "ka20-f27303de7217e912",
