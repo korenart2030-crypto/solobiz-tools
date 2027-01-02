@@ -628,6 +628,15 @@
         root.style.setProperty('--kphf-top', dockTop + 'px');
         root.setAttribute('data-kphf-mode', 'top');
       }
+      /* 2027-01-02 미세 보정 — 공용 헤더(#mpf) 위에 띠가 있는 페이지(스토어 .fw-promise 등)에서는
+         개집을 그 띠 아래(헤더 바로 위 모서리 +5px)에 내려 띠·지붕 겹침 0px². 헤더가 화면 밖으로
+         스크롤되면 0px → 기존처럼 화면 위 5px 로 정착한다. */
+      try {
+        var hdr = document.querySelector('body > #mpf');
+        var above = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().top)) : 0;
+        var cur = root.style.getPropertyValue('--kphf-above');
+        if (cur !== above + 'px') root.style.setProperty('--kphf-above', above + 'px');
+      } catch (eA) {}
       var top = dockTop;
       if (open && elPanel && !elPanel.hidden) positionPanel(top);
       var modalOn = kpModalOpen();
@@ -1019,7 +1028,7 @@
   css.id='kp-life-gestures';
   css.textContent=[
     "html body:not(.playing):not(.detail-open):has(#kphFloat) > #mpf{position:sticky!important;top:0!important;z-index:90!important;box-sizing:border-box!important;min-height:112px;padding-right:calc(68px + env(safe-area-inset-right,0px))!important;background:#fff!important}",
-    "html body:not(.playing):not(.detail-open):has(> #mpf) #kphFloat.kphf:not([data-lf-dock]){top:5px!important}",
+    "html body:not(.playing):not(.detail-open):has(> #mpf) #kphFloat.kphf:not([data-lf-dock]){top:calc(5px + var(--kphf-above, 0px))!important}",
     "html:has(body > #mpf):has(#kphFloat){scroll-padding-top:var(--kp-dock-height,112px)}",
     "body:has(> #mpf):has(#kphFloat) #maintabs{top:var(--kp-dock-height,112px)!important}",
     "@media(max-width:800px){html body:has(#kphFloat) > #mpf .mpf-brand{min-width:0!important;flex:1 1 auto!important;max-width:108px!important}html body:has(#kphFloat) > #mpf .mpf-kp,html body:has(#kphFloat) > #mpf .mpf-brand img{width:100%!important;min-width:0!important;height:auto!important}html body:has(#kphFloat) > #mpf .mpf-right{flex-shrink:0!important}html body:has(#kphFloat) > #mpf .kptabs__track a{font-size:clamp(13px,3.5vw,16px)!important;padding-inline:1px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.1!important}}",

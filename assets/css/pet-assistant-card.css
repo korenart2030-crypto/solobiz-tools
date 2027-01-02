@@ -58,7 +58,8 @@
   box-shadow: 0 6px 16px rgba(180, 83, 9, .22);
 }
 .pa-pet__emoji { font-size: 46px; line-height: 1; }
-.pa-pet__gear { position: absolute; right: -2px; bottom: -2px; font-size: 26px; line-height: 1; }
+/* 2027-01-02 미세 보정 — 진화 모자(🎩): 턱 아래 → 강아지·고양이 머리 위(얼굴 위 가운데, 살짝 기울임) */
+.pa-pet__gear { position: absolute; top: 7px; left: 50%; right: auto; bottom: auto; transform: translateX(-50%) rotate(-8deg); font-size: 26px; line-height: 1; pointer-events: none; }
 .pa-pet__avatar.is-happy { animation: pa-jump .6s cubic-bezier(.2, 1.5, .4, 1) 2; }
 .pa-pet__info { min-width: 0; flex: 1 1 auto; }
 .pa-pet__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
