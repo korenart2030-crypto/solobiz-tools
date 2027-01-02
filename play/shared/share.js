@@ -94,7 +94,7 @@
   button.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M8 11l8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></svg>';
   button.onclick=async function(e){
     e.preventDefault();e.stopPropagation();
-    var url=new URL(location.pathname,'https://korenart.kr');
+    var url=new URL(location.pathname,'https://gameok.net');  /* H-3 · PR #173 — 공유 링크는 gameok.net 하나만 (301 → korenart.kr) */
     var title=document.title;
     if(game){
       var id=window.KP.cur&&KP.cur.id;
