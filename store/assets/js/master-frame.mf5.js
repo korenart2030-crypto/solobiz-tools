@@ -51,7 +51,7 @@
   /* ---------- i18n (7개국) ---------- */
   var L = {
     ko: { more: '🌐 기타', login: '로그인', signup: '무료 등록', logout: '로그아웃', myacct: '내 구독/계정',
-      tickets: '🦴 간식 {N}개', vip: '👑 VIP 무제한', installGo: '잠시 후 통합 앱 설치 화면으로 이동합니다.',
+      tickets: '🦴 {N}', vip: '👑 VIP 무제한', installGo: '잠시 후 통합 앱 설치 화면으로 이동합니다.',
       tabs: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세', '🛍 쇼핑'], tabsAria: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기', '쇼핑 보기'],
       startTitle: '📱 앱 시작 화면 설정', startSub: '홈 화면 앱을 열 때 어느 화면을 먼저 보여 줄지 고르세요. 언제든 바꿀 수 있습니다.',
       optStore: ['📚 책·웹툰 먼저 열기', '전자책·수험서·웹툰·웹툴'], optPlay: ['🎮 게임 먼저 열기', '무료 게임 100종 놀이터'], optFortune: ['🔮 사주·운세 먼저 열기', '사주·타로·두뇌 나이·지원금'],
@@ -60,7 +60,7 @@
       install: '📲 브라우저에 바로가기 추가', installNote: '브라우저에 바로가기를 추가하면 주소창 없이 넓게 쓸 수 있어요. 이미 추가했다면 이 버튼은 보이지 않습니다.',
       guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘즐겨찾기에 추가’를 누르면 브라우저에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘즐겨찾기에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
     en: { more: '🌐 More', login: 'Log in', signup: 'Free sign-up', logout: 'Log out', myacct: 'My plan',
-      tickets: '🦴 {N} treats', vip: '👑 VIP Unlimited', installGo: 'Opening the app install screen…',
+      tickets: '🦴 {N}', vip: '👑 VIP Unlimited', installGo: 'Opening the app install screen…',
       tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology', '🛍 Shop'], tabsAria: ['Books & webtoons', 'Games', 'Astrology & birth chart', 'Shop & picks'],
       startTitle: '📱 App start screen', startSub: 'Choose which screen opens first when you launch the home-screen app. You can change it anytime.',
       optStore: ['📚 Books & webtoons first', 'E-books, exam prep, webtoons, web tools'], optPlay: ['🎮 Games first', '100 free games playground'], optFortune: ['🔮 Astrology first', 'Birth chart, tarot, brain age, benefits'],
@@ -69,7 +69,7 @@
       install: '📲 Add shortcut to Home screen', installNote: 'Add it to your Home screen for a wider view without the address bar. If already added, this button is hidden.',
       guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
     ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
-      tickets: '🦴 おやつ {N}個', vip: '👑 VIP 無制限', installGo: '統合アプリのインストール画面へ移動します。',
+      tickets: '🦴 {N}', vip: '👑 VIP 無制限', installGo: '統合アプリのインストール画面へ移動します。',
       tabs: ['📚 本・漫画', '🎮 ゲーム', '🔮 占い・運勢', '🛍 ショッピング'], tabsAria: ['本・漫画（ウェブトゥーン）', 'ゲーム', '占い・運勢', 'ショッピング'],
       startTitle: '📱 アプリの起動画面', startSub: 'ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。',
       optStore: ['📚 本・ウェブトゥーンを先に開く', '電子書籍・問題集・ウェブトゥーン・Webツール'], optPlay: ['🎮 ゲームを先に開く', '無料ゲーム100種の広場'], optFortune: ['🔮 占い・運勢を先に開く', '四柱・タロット・脳年齢・支援金'],
@@ -78,7 +78,7 @@
       install: '📲 ホーム画面にショートカットを追加', installNote: 'お気に入りに追加すると、アドレスバーなしの広い画面で使えます。追加済みならこのボタンは表示されません。',
       guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「お気に入りに追加」。iPhone Safari は共有ボタン →「お気に入りに追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
     zh: { more: '🌐 其他', login: '登入', signup: '免費註冊', logout: '登出', myacct: '我的訂閱・帳戶',
-      tickets: '🦴 點心 {N}份', vip: '👑 VIP 無限', installGo: '正在前往 整合應用程式安裝畫面…',
+      tickets: '🦴 {N}', vip: '👑 VIP 無限', installGo: '正在前往 整合應用程式安裝畫面…',
       tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢', '🛍 購物'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢', '購物'],
       startTitle: '📱 應用程式啟動畫面', startSub: '選擇從主畫面開啟應用程式時，先顯示哪個畫面。隨時都能更改。',
       optStore: ['📚 先開書籍・條漫', '電子書・考試教材・條漫・網頁工具'], optPlay: ['🎮 先開遊戲', '100 款免費遊戲樂園'], optFortune: ['🔮 先開命理・運勢', '四柱・塔羅・腦齡・補助金'],
@@ -87,7 +87,7 @@
       install: '📲 加入書籤捷徑', installNote: '加入書籤後，沒有網址列，畫面更寬敞。若已加入，此按鈕不會顯示。',
       guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加入書籤」。iPhone Safari 請點分享 →「加入書籤」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
     de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
-      tickets: '🦴 {N} Leckerlis', vip: '👑 VIP Unbegrenzt', installGo: 'Sie werden zum Installationsbildschirm der App weitergeleitet …',
+      tickets: '🦴 {N}', vip: '👑 VIP Unbegrenzt', installGo: 'Sie werden zum Installationsbildschirm der App weitergeleitet …',
       tabs: ['📚 Bücher·Comics', '🎮 Spiele', '🔮 Astrologie', '🛍 Shopping'], tabsAria: ['Bücher & Comics (Webtoons)', 'Spiele', 'Astrologie', 'Shopping & Angebote'],
       startTitle: '📱 Lesezeichen der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
       optStore: ['📚 Zuerst Bücher & Webtoons', 'E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools'], optPlay: ['🎮 Zuerst Spiele', 'Spielplatz mit 100 kostenlosen Spielen'], optFortune: ['🔮 Zuerst Astrologie', 'Geburtshoroskop, Tarot, Gehirnalter, Förderungen'],
@@ -96,7 +96,7 @@
       install: '📲 Zu den Lesezeichen hinzufügen', installNote: 'Als Lesezeichen-Verknüpfung nutzen Sie die App ohne Adressleiste. Wenn bereits hinzugefügt, wird dieser Knopf ausgeblendet.',
       guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zu den Lesezeichen hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
     fr: { more: '🌐 Autres', login: 'Connexion', signup: 'Inscription gratuite', logout: 'Déconnexion', myacct: 'Mon compte',
-      tickets: '🦴 {N} friandises', vip: '👑 VIP Illimité', installGo: "Ouverture de l'écran d'installation de l'app …",
+      tickets: '🦴 {N}', vip: '👑 VIP Illimité', installGo: "Ouverture de l'écran d'installation de l'app …",
       tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral', '🛍 Boutique'], tabsAria: ['Livres & webtoons', 'Jeux', 'Thème astral', 'Boutique'],
       startTitle: "📱 Écran de démarrage de l'app", startSub: "Choisissez l'écran affiché en premier à l'ouverture de l'app depuis l'écran d'accueil. Modifiable à tout moment.",
       optStore: ["📚 Livres et webtoons d'abord", 'ebooks, préparation d’examens, webtoons, outils web'], optPlay: ['🎮 Jeux d’abord', '100 jeux gratuits'], optFortune: ['🔮 Thème astral d’abord', 'Thème astral, tarot, âge cérébral, aides'],
@@ -105,7 +105,7 @@
       install: "📲 Ajouter à l'écran d'accueil", installNote: "Ajoutez-le à l'écran d'accueil pour profiter d'un écran plus large, sans barre d'adresse. S'il est déjà ajouté, ce bouton reste masqué.",
       guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer', reinstallHint: 'Icône supprimée ? Réinstaller ici' },
     es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
-      tickets: '🦴 {N} golosinas', vip: '👑 VIP Ilimitado', installGo: 'Abriendo la pantalla de instalación de la app …',
+      tickets: '🦴 {N}', vip: '👑 VIP Ilimitado', installGo: 'Abriendo la pantalla de instalación de la app …',
       tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología', '🛍 Tienda'], tabsAria: ['Libros & webtoons', 'Juegos', 'Astrología', 'Tienda'],
       startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elige qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puedes cambiarla cuando quieras.',
       optStore: ['📚 Primero libros y webtoons', 'ebooks, guías de examen, webtoons, herramientas web'], optPlay: ['🎮 Primero juegos', '100 juegos gratis'], optFortune: ['🔮 Primero astrología', 'Carta natal, tarot, edad cerebral, ayudas'],
@@ -1043,7 +1043,7 @@
       if (__pin6Loading) return;
       __pin6Loading = true;
       var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
-      var v = '?v=20270102f1';
+      var v = '?v=20270102f2';
       if (!document.getElementById('kpin6-css')) {
         var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
         l.href = base + '/store/assets/js/pin6-wire.css' + v;
@@ -1430,7 +1430,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20270102f1', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20270102f2', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */

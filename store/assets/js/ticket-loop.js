@@ -745,7 +745,8 @@
       return reply;
     } finally { if (mutation === id) mutation = null; }
   }
-  var shopMessages = {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"};
+  /* 2027-01-02 — 출석 완료 토스트(티켓 +1·웹에서 전권 무료 보기 팝업 제거 · 서버 실제 지급과 일치) */
+  var ATTEND_DONE = {"ko":"오늘 출석 완료!","en":"Checked in for today!","ja":"今日の出席完了！","zh":"今日簽到完成！","de":"Heute eingecheckt!","fr":"Présence du jour enregistrée !","es":"¡Asistencia de hoy completada!"};
   // This random tab reference is never an authentication credential.
   var shopMarker = '';
   function shopSession() {
@@ -814,10 +815,8 @@
       publish(before,'shop',true);
       if (grant) {
         changed();
-        var label = shopMessages[LANG] || shopMessages.en;
-        if (!(window.korenPetBubble && window.korenPetBubble.say('shop_reward',label,null,{duration:4700}))) kpRxToast(label);
-        /* PR#103E · E-06 — 출석 체크 +1장도 최상단 시청각 축하 팝업 */
-        try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: 1, source: 'attendance', before: before, after: balance }); } catch (eCel4) {}
+        /* 2027-01-02 — 티켓(+1)·'웹에서 전권 무료 보기' 팝업 없이 깔끔한 완료 토스트만 표시 */
+        kpRxToast(ATTEND_DONE[LANG] || ATTEND_DONE.en);
       }
       if (!gameStatus || (result.day_key && result.day_key!==shopToday())) reloadBalance();
       return {ok:true,granted:grant?1:0,already:already,balance:balance};
@@ -964,8 +963,11 @@
   /* ---------- 배지 ---------- */
   var ZERO_BADGE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
   /* 2027-01-02 — 배지: 비로그인=무료, 로그인=반려친구 간식 개수(먹이 전용). 구 보상 숫자/단위 표시 금지 */
-  var SNACK_BADGE = { ko: '🦴 간식 {N}개', en: '🦴 {N} treats', ja: '🦴 おやつ {N}個', zh: '🦴 點心 {N}份', de: '🦴 {N} Leckerlis', fr: '🦴 {N} friandises', es: '🦴 {N} golosinas' };
-  var SNACK_BADGE_WAIT = { ko: '🦴 간식 …', en: '🦴 Treats …', ja: '🦴 おやつ …', zh: '🦴 點心 …', de: '🦴 Leckerlis …', fr: '🦴 Friandises …', es: '🦴 Golosinas …' };
+  /* 2027-01-02 — 화면 표기는 7개국 공통 컴팩트 '🦴 N' (잘림 0) · aria-label/title 에 현지어 전체 문구 보존 */
+  var SNACK_BADGE = { ko: '🦴 {N}', en: '🦴 {N}', ja: '🦴 {N}', zh: '🦴 {N}', de: '🦴 {N}', fr: '🦴 {N}', es: '🦴 {N}' };
+  var SNACK_BADGE_WAIT = { ko: '🦴 …', en: '🦴 …', ja: '🦴 …', zh: '🦴 …', de: '🦴 …', fr: '🦴 …', es: '🦴 …' };
+  var SNACK_BADGE_FULL = { ko: '간식 {N}개', en: '{N} treats', ja: 'おやつ {N}個', zh: '點心 {N}份', de: '{N} Leckerlis', fr: '{N} friandises', es: '{N} golosinas' };
+  var SNACK_BADGE_FULL_WAIT = { ko: '간식', en: 'Treats', ja: 'おやつ', zh: '點心', de: 'Leckerlis', fr: 'Friandises', es: 'Golosinas' };
   function kpSnackCount() {
     try {
       var sn = window.KPPetSnacks;
@@ -975,6 +977,15 @@
       }
     } catch (e) {}
     return null;
+  }
+  function badgeFullText() {
+    var logged = false;
+    try { logged = !!(hasSession() || accountToken()); } catch (e) {}
+    if (logged) {
+      var sc = kpSnackCount();
+      return (sc != null) ? ('🦴 ' + String(SNACK_BADGE_FULL[LANG] || SNACK_BADGE_FULL.en).replace('{N}', String(sc))) : ('🦴 ' + (SNACK_BADGE_FULL_WAIT[LANG] || SNACK_BADGE_FULL_WAIT.en));
+    }
+    return ZERO_BADGE[LANG] || ZERO_BADGE.en;
   }
   function badgeText() {
     var logged = false;
@@ -1067,7 +1078,8 @@
     b.className = 'ktl-badge';
     b.setAttribute('data-ktl-badge', '1');
     b.setAttribute('data-mpf', 'tickets');
-    b.setAttribute('aria-label', badgeText());
+    b.setAttribute('aria-label', badgeFullText());
+    b.setAttribute('title', badgeFullText());
     b.textContent = badgeText();
     b.addEventListener('click', function (ev) { ev.preventDefault(); openModal(); });
     return b;
@@ -1086,7 +1098,7 @@
   }
 
   function refreshBadges(bump) {
-    var vip = isVip(), n = total(), txt = badgeText(n);
+    var vip = isVip(), n = total(), txt = badgeText(n), fullTxt = badgeFullText();
     try {
       var els = document.querySelectorAll('[data-ktl-badge],[data-ticket-count]');
       for (var i = 0; i < els.length; i++) {
@@ -1096,7 +1108,7 @@
         el.classList.remove('has-tickets');
         el.setAttribute('data-ticket-n', String(n));
         el.setAttribute('data-ticket-vip', vip ? '1' : '0');
-        try { el.setAttribute('aria-label', txt); } catch (e2) {}
+        try { el.setAttribute('aria-label', fullTxt); el.setAttribute('title', fullTxt); } catch (e2) {}
       }
       var kb = document.querySelectorAll('.ktl-badge');
       for (var j = 0; j < kb.length; j++) kb[j].textContent = txt;
@@ -1479,7 +1491,7 @@
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
       ensureCss();
       /* 2027-01-02 — 로그인 회원의 간식 개수를 배지에 표시하기 위해 간식 상태 스크립트를 미리 불러온다 */
-      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-2d86d335c1fb9644'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
+      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-688df4f208695075'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
       injectReadBadge();
       refreshBadges(false);
       setInterval(function () { refreshBadges(false); }, 2500);

@@ -849,7 +849,7 @@
         var badge = document.createElement('span');
         badge.className = 'kpb-intro__badge';
         badge.setAttribute('aria-hidden', 'true');
-        badge.textContent = opts.receipt === 'shop_reward' ? '+1' : exchange ? '⇄' : '✓';
+        badge.textContent = exchange ? '⇄' : '✓';
         introEl.querySelector('.kpb-intro__bubble').prepend(badge);
       }
       introEl.querySelector('.kpb-intro__text').textContent = msgText;
