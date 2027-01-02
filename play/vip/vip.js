@@ -32,6 +32,10 @@
         headers:{'Content-Type':'application/json'},body:JSON.stringify({book_id:id})});
       if (!res.ok) {
         const {code}=await res.json();
+        if (res.status===413 && code==='VIP_PDF_TOO_LARGE') {
+          note.textContent='이 책은 PDF 용량이 15MB를 넘어 무료로 내려받을 수 없어요. 이번 달 무료 소장 권수는 줄지 않았어요. 다른 책을 선택해 주세요.';
+          return;
+        }
         if (code==='VIP_PDF_LIMIT') {
           byId('books').textContent='이번 달 무료 PDF 남은 권수 0/2권';
           note.textContent='이번 달에는 이미 받은 책만 다시 받을 수 있어요. 다른 책은 단권 구매로 소장해 주세요.';
