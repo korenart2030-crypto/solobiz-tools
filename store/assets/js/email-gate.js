@@ -289,7 +289,7 @@
     "ko": {
       "badge": "무료 · 0원",
       "title": "이메일만 한 번 적어 주세요",
-      "sub": "<b>{name}</b> · 내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",
+      "sub": "<b>{name}</b> · 내 링크로 친구가 무료 회원가입을 마칠 때마다 무료 회원 혜택을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 공유 인원은 제한이 없어요.",
       "label": "이메일 주소",
       "placeholder": "name@example.com",
       "consent": "이메일을 제출하시면 무료 자료 안내 메일과 3일·7일 후속 활용 팁·할인 안내를 받는 것에 동의하게 됩니다. 원치 않으시면 언제든 메일에 \"수신거부\"라고 회신해 주세요.",
@@ -299,7 +299,7 @@
       "close": "닫기",
       "successTitle": "다운로드가 시작되었습니다",
       "successBody": "이메일과 6자리 PIN으로 바로 로그인할 수 있어요.",
-      "successBodyGuest": "다운로드가 시작됐어요. 내 링크로 친구가 무료 가입할 때마다 열람권 3장과 모든 게임 잠금 해제 시간 24시간이 누적됩니다. 초대 인원은 제한이 없습니다.",
+      "successBodyGuest": "다운로드가 시작됐어요. 내 링크로 친구가 무료 가입할 때마다 무료 회원 혜택과 모든 게임 잠금 해제 시간 24시간이 누적됩니다. 공유 인원은 제한이 없습니다.",
       "successBodyMember": "다운로드가 시작되었습니다. 회원 이메일로도 보내드렸습니다.",
       "signupBtn": "📩 이메일 무료 등록 · 로그인하기",
       "remember": "다음부터는 이 브라우저에서 이메일 입력 없이 다른 무료 자료도 바로 받을 수 있습니다.",
@@ -324,7 +324,7 @@
       "close": "Close",
       "successTitle": "Your download has started",
       "successBody": "Sign in with your email and six-digit PIN.",
-      "successBodyGuest": "Your download has started. For every friend who signs up for free through your link, you get 3 reading passes and 24 more hours of full game access. There’s no limit on referrals.",
+      "successBodyGuest": "Your download has started. For every friend who signs up for free through your link, you get free member perks and 24 more hours of full game access. There’s no limit on referrals.",
       "successBodyMember": "Your download has started. We also sent it to your member email.",
       "signupBtn": "📩 Sign up free · Log in",
       "remember": "Next time this browser downloads other free files without asking again.",
@@ -339,7 +339,7 @@
     "ja": {
       "badge": "無料 · 0円",
       "title": "ダウンロードの前に、メールアドレスをひとつだけ",
-      "sub": "<b>{name}</b> · 紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",
+      "sub": "<b>{name}</b> · 紹介リンクから友だちが無料登録するたびに、無料会員特典もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",
       "label": "メールアドレス",
       "placeholder": "name@example.com",
       "consent": "送信すると、無料資料のご案内メールと3日後・7日後の活用のヒント・セール案内が届きます。不要な場合はいつでも「配信停止」と返信してください。",
@@ -349,7 +349,7 @@
       "close": "閉じる",
       "successTitle": "ダウンロードが始まりました",
       "successBody": "メールアドレスと6桁の暗証番号でログインできます。",
-      "successBodyGuest": "ダウンロードが始まりました。 招待リンクからお友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのロック解除期間が24時間ずつ延びます。招待人数に上限はありません。",
+      "successBodyGuest": "ダウンロードが始まりました。 共有リンクからお友だちが無料登録するたびに、無料会員特典もらえ、全ゲームのロック解除期間が24時間ずつ延びます。共有人数に上限はありません。",
       "successBodyMember": "ダウンロードが始まりました。会員メールでもお送りしました。",
       "signupBtn": "📩 メール無料登録・ログイン",
       "remember": "次回からはこのブラウザで、メール入力なしで他の無料資料もすぐ受け取れます。",
@@ -364,7 +364,7 @@
     "zh": {
       "badge": "免費 · 0 元",
       "title": "下載前，只需填寫一個電子信箱",
-      "sub": "<b>{name}</b> · 每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",
+      "sub": "<b>{name}</b> · 每有一位朋友透過您的連結免費註冊，您就能獲得 免費會員福利，所有遊戲的全部難度解鎖時間再延長 24 小時。分享人數不限。",
       "label": "電子信箱",
       "placeholder": "name@example.com",
       "consent": "送出即表示同意接收免費資料說明郵件，以及 3 天後、7 天後的使用技巧和優惠資訊。如不想收到，隨時回覆「退訂」即可。",
@@ -374,7 +374,7 @@
       "close": "關閉",
       "successTitle": "已開始下載",
       "successBody": "使用電子郵件地址和 6 位數密碼即可登入。",
-      "successBodyGuest": "下載已開始。 每有一位好友透過您的邀請連結完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的解鎖時間也會累加 24 小時。邀請人數不限。",
+      "successBodyGuest": "下載已開始。 每有一位好友透過您的分享連結完成免費註冊，您就能獲得 免費會員福利，所有遊戲的解鎖時間也會累加 24 小時。分享人數不限。",
       "successBodyMember": "下載已開始，我們也寄到您的會員信箱了。",
       "signupBtn": "📩 免費註冊信箱 · 登入",
       "remember": "下次用這個瀏覽器下載其他免費資料時，不用再輸入信箱。",
@@ -389,7 +389,7 @@
     "de": {
       "badge": "GRATIS · 0 €",
       "title": "Nur noch Ihre E-Mail-Adresse eingeben",
-      "sub": "<b>{name}</b> · Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",
+      "sub": "<b>{name}</b> · Für jede kostenlose Registrierung über Ihren Link erhalten Sie Gratis-Extras. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",
       "label": "E-Mail-Adresse",
       "placeholder": "name@example.com",
       "consent": "Mit dem Absenden stimmen Sie zu, die E-Mail mit dem kostenlosen Download sowie 3 und 7 Tage später nützliche Tipps und Angebote zu erhalten. Eine Abmeldung ist jederzeit möglich – antworten Sie einfach mit „Abmelden“ auf die E-Mail.",
@@ -399,7 +399,7 @@
       "close": "Schließen",
       "successTitle": "Ihr Download hat begonnen",
       "successBody": "Melden Sie sich einfach mit Ihrer E-Mail-Adresse und der 6-stelligen PIN an.",
-      "successBodyGuest": "Ihr Download hat begonnen. Für jede Person, die sich über Ihren Link kostenlos registriert, erhalten Sie 3 Lesepässe und 24 weitere Stunden vollen Zugang zu allen Spielen. Sie können beliebig viele Personen einladen.",
+      "successBodyGuest": "Ihr Download hat begonnen. Für jede Person, die sich über Ihren Link kostenlos registriert, erhalten Sie Gratis-Extras und 24 weitere Stunden vollen Zugang zu allen Spielen. Sie können beliebig viele Personen einladen.",
       "successBodyMember": "Ihr Download hat begonnen. Wir haben ihn auch an Ihre Mitglieder-E-Mail gesendet.",
       "signupBtn": "📩 Kostenlos mit E-Mail registrieren · Anmelden",
       "remember": "Bei Ihrem nächsten Besuch können Sie weitere kostenlose Materialien in diesem Browser ohne E-Mail-Eingabe direkt herunterladen.",
@@ -414,7 +414,7 @@
     "fr": {
       "badge": "GRATUIT · 0 €",
       "title": "Une dernière étape avant votre téléchargement",
-      "sub": "<b>{name}</b> · Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",
+      "sub": "<b>{name}</b> · Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte avantages gratuits et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",
       "label": "Adresse e-mail",
       "placeholder": "vous@example.com",
       "consent": "En envoyant ce formulaire, vous acceptez de recevoir l’e-mail de téléchargement ainsi que, 3 et 7 jours plus tard, des conseils d’utilisation et des offres. Vous pouvez vous désinscrire à tout moment en répondant « désinscrire » à l’e-mail.",
@@ -424,7 +424,7 @@
       "close": "Fermer",
       "successTitle": "Votre téléchargement a commencé",
       "successBody": "Connectez-vous avec votre e-mail et votre code PIN à 6 chiffres.",
-      "successBodyGuest": "Votre téléchargement a commencé. Chaque fois qu’un ami s’inscrit gratuitement via votre lien, vous gagnez 3 pass de lecture et 24 heures supplémentaires d’accès à tous les jeux. Le nombre d’invitations est illimité.",
+      "successBodyGuest": "Votre téléchargement a commencé. Chaque fois qu’un ami s’inscrit gratuitement via votre lien, vous gagnez avantages gratuits et 24 heures supplémentaires d’accès à tous les jeux. Le nombre d’invitations est illimité.",
       "successBodyMember": "Votre téléchargement a commencé. Nous vous l’avons aussi envoyé à votre adresse e-mail de membre.",
       "signupBtn": "📩 Inscription gratuite par e-mail · Se connecter",
       "remember": "La prochaine fois, ce navigateur téléchargera vos autres documents gratuits sans vous redemander votre e-mail.",
@@ -439,7 +439,7 @@
     "es": {
       "badge": "GRATIS · 0 €",
       "title": "Solo un paso antes de tu descarga",
-      "sub": "<b>{name}</b> · Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",
+      "sub": "<b>{name}</b> · Por cada amigo que se registre gratis con tu enlace, recibes beneficios gratis y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",
       "label": "Correo electrónico",
       "placeholder": "tu@example.com",
       "consent": "Al enviar el formulario aceptas recibir el correo de la descarga y, a los 3 y 7 días, consejos de uso y ofertas. Puedes darte de baja cuando quieras respondiendo «baja» al correo.",
@@ -449,7 +449,7 @@
       "close": "Cerrar",
       "successTitle": "Tu descarga ha comenzado",
       "successBody": "Inicia sesión con tu correo y tu PIN de 6 dígitos.",
-      "successBodyGuest": "Tu descarga ha comenzado. Por cada amigo que se registre gratis a través de tu enlace, recibes 3 pases de lectura y 24 horas más de acceso completo a todos los juegos. Puedes invitar a tantas personas como quieras.",
+      "successBodyGuest": "Tu descarga ha comenzado. Por cada amigo que se registre gratis a través de tu enlace, recibes beneficios gratis y 24 horas más de acceso completo a todos los juegos. Puedes invitar a tantas personas como quieras.",
       "successBodyMember": "Tu descarga ha comenzado. También te la enviamos a tu correo de miembro.",
       "signupBtn": "📩 Registro gratis con correo · Iniciar sesión",
       "remember": "La próxima vez, este navegador descargará otros archivos gratis sin volver a pedirte el correo.",
@@ -841,7 +841,7 @@
   /* 이미 이메일을 낸 브라우저(저장된 lead) — 이메일을 다시 입력하지 않아도 다운로드가 시작되고 팝업이 뜬다.
      2026-12-20 06:18~06:19 — 이 순간에는 메일을 보내지 않았으므로 '보냈습니다/메일함' 문구를 금지한다.
      · 회원 로그인 상태: '회원 이메일로도 보내드렸습니다' 안내
-     · 비로그인: '다운로드가 시작되었습니다! 이메일 등록·로그인하면 링크도 보내드리고 무료 열람권 1장' + [📩 이메일 무료 등록 · 로그인하기] 버튼 */
+     · 비로그인: '다운로드가 시작되었습니다! 이메일 등록·로그인하면 링크도 보내드리고 무료 무료 회원 혜택 1장' + [📩 이메일 무료 등록 · 로그인하기] 버튼 */
   function showKnown(info) {
     if (!refs) inject();
     var lang = pageLang();

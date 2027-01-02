@@ -70,7 +70,7 @@ window.KP_I18N={
  "notify.androidPcTitle": "Android · PC (Chrome, etc.)",
  "notify.androidPcBody": "Un seul appui sur [Autoriser] et le rappel arrive en haut du téléphone comme d'habitude.",
  "notify.iphoneTitle": "iPhone (Safari)",
- "notify.iphoneBody": "Selon la règle d'Apple, le push web ne fonctionne que dans une app ajoutée à l'écran d'accueil (PWA). Partager → Sur l'écran d'accueil → ouvrir depuis l'app.",
+ "notify.iphoneBody": "이 기기에서는 브라우저 알림을 지원하지 않아요.",
  "notify.protoNote": "Autorisez les notifications : on vous rappellera les repas et les promenades chaque soir à 19 h.",
  "email.h2": "Pensée par e-mail (facultatif)",
  "email.desc": "Nous n'écrivons jamais tous les jours. Juste un petit coucou quand tout est calme.",

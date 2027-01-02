@@ -166,9 +166,9 @@ html body #kphFloat[data-kphf-mode="top"] .kphf-ticket { display: inline-flex !i
 html body.playing #kphFloat, html body.playing .kphf { display: block !important; }
 html body #kphFloat.kphf { z-index: 9990 !important; }
 html body #kphFloat .kphf-panel { top: calc(var(--kphf-top, 8px) + 86px) !important; }
-/* 중복 떠다니는 열람권 배지 — kphFloat [0장] 배지가 있으면 숨김 */
+/* 중복 떠다니는 간식 배지 — kphFloat [0장] 배지가 있으면 숨김 */
 html body:has(#kphFloat) .ktl-badge--float { display: none !important; }
-/* #72955 — 헤더 인라인·리더 인라인·플로팅 열람권 배지 전부 숨김: 가시 열람권 배지는 kphFloat [0장] 딱 1개만 (스크롤 위치 무관) */
+/* #72955 — 헤더 인라인·리더 인라인·플로팅 간식 배지 전부 숨김: 가시 간식 배지는 kphFloat [0장] 딱 1개만 (스크롤 위치 무관) */
 html body:has(#kphFloat) [data-ktl-badge]:not(.kphf-ticket),
 html body:has(#kphFloat) [data-ticket-count]:not(.kphf-ticket),
 html body:has(#kphFloat) .mpf-ubtn--ticket,
@@ -476,3 +476,7 @@ html body #kphFloat.kphf:not([data-lf-dock]):has(.kphf-ticket.kphf-word) .kphf-c
 
 /* 2026-12-30 tiny polish — '추억 도감' 금액(+67만 냥 / 670K Coins / …)의 통화 단위가 혼자 다음 줄로 떨어지지 않게 */
 html body #kphFloat .kp-life .kp-life-amt,.kphl-log .kp-life-amt{white-space:nowrap}
+
+/* 2027-01-02 compact snack badge — '🦴 N' 를 개집(52px) 정중앙 아래 정렬, 360px 우측 잘림 0 · 비로그인 '무료'도 안쪽 */
+html body #kphFloat.kphf:not([data-lf-dock]) .kphf-cap{width:52px!important;overflow:visible!important;align-items:center!important}
+html body #kphFloat.kphf .kphf-ticket{max-width:none!important;height:auto!important;min-height:44px!important;padding:0 8px!important;font-size:15px!important;line-height:1!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;box-sizing:border-box!important;justify-content:center!important}

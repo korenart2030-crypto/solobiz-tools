@@ -1,11 +1,11 @@
-@import url("./kp-w156-surface.css?v=20261225w6");
+@import url("./kp-w156-surface.css?v=20270102f2");
 /* ══════════════════════════════════════════════════════════════════════════
    KORENART PRESS — Classic theme overlay (2026-12-23 rollback + rb2 + ui2 polish)
    Base: pre-design-v2 classic site, 100% same layout / position / sticky / JS.
    Palette (3-color role system — all 7 countries, all services):
      ① NAVY   #10368B — our content · main nav (책·게임·사주) · category title bars
      ② ORANGE #EA580C (accent #EE990B / light #FFF7ED) — ALL Missions
-        (email sign-up · friend invite · Pickle AI / Global AI)
+        (email sign-up · friend invite · FreeReading AI / Global AI)
      ③ SLATE  #334155 — ALL external ads (AD) & affiliate blocks
    Typography: ONLY the 3 top tabs (책 · 게임 · 사주) are font-weight 700.
      Every other button / chip / category tab / banner body text = 400~500,
@@ -848,7 +848,7 @@ html body .hero--slim .hero__lede b { font-weight: 500 !important; color: #10368
 html body .hero--slim .stats li { font-weight: 500 !important; font-size: 13.5px !important; }
 
 /* ───────────────────────── 10. ui2 — missions (ORANGE) ─────────────────────────
-   Pickle AI / Global AI = MISSION (not "홍보"), same orange family as email sign-up & friend invite. */
+   FreeReading AI / Global AI = MISSION (not "홍보"), same orange family as email sign-up & friend invite. */
 html body .mz-pickle,
 html body .mz-pickle.mz-pickle--invite,
 html body .mz-invitebar,
@@ -1327,7 +1327,7 @@ html body .bottom .navbtn:disabled { opacity: .55 !important; }
 html body .bottom .cnt { color: #CBD5E1 !important; font-weight: 600 !important; }
 html body:has(> .bottom) .mz-top { bottom: 64px !important; }
 
-/* Pickle AI / Global AI 주황 미션 카드 흰 CTA — hover/active/focus 에서도 흰 바탕에 주황 글씨 유지 (흰 글씨 소실 방지) */
+/* FreeReading AI / Global AI 주황 미션 카드 흰 CTA — hover/active/focus 에서도 흰 바탕에 주황 글씨 유지 (흰 글씨 소실 방지) */
 html body .mz-pickle a.mz-pickle__cta:hover,
 html body .mz-pickle a.mz-pickle__cta:active,
 html body .mz-pickle a.mz-pickle__cta:focus,
@@ -1430,7 +1430,7 @@ html body .bundle { margin-left: auto !important; margin-right: auto !important;
 html body .catguide .gdet, html body .catguide details { margin-left: auto !important; margin-right: auto !important; }
 html body .topstrip { max-width: 100%; margin-left: auto !important; margin-right: auto !important; }
 
-/* ══ 2026-12-24 v3 (#67442) — 비로그인 열람권 보관 안내 1줄 + [로그인] ══ */
+/* ══ 2026-12-24 v3 (#67442) — 비로그인 무료 회원 혜택 보관 안내 1줄 + [로그인] ══ */
 .ktl-guest-note{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px auto 0;padding:8px 12px;max-width:1120px;box-sizing:border-box;background:#EEF3FB;border:1.5px solid #B7C8EE;border-radius:12px;text-align:center}
 .ktl-guest-note[hidden]{display:none !important}
 .ktl-guest-note__t{font-size:13.5px;font-weight:800;color:#10368B;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
@@ -1538,7 +1538,7 @@ html body .ms__box, html body .rfs__box, html body .sh-favs__box { border-left-w
 /* 2) 대표 3종 다크 박스 안쪽 여백 */
 @media (min-width: 1100px) { html body #top3.top3 { padding: 20px 24px !important; } }
 @media (max-width: 720px) { html body #top3.top3 { padding: 16px 14px !important; } }
-/* 3) 메인 4탭에서 피클 AI·초대 홍보 배너 내림 */
+/* 3) 메인 4탭에서 무료 회원 AI·초대 홍보 배너 내림 */
 html body.sh .mz-pickle, html body.sh .mz-invitebar, html body.sh .mz-pickle-slot,
 html body:has(#top3) .mz-pickle, html body:has(#top3) .mz-invitebar, html body:has(#top3) .mz-pickle-slot,
 html body:has(main#hub) .mz-pickle, html body:has(main#hub) .mz-invitebar, html body:has(main#hub) .mz-pickle-slot,
@@ -1790,7 +1790,7 @@ html body .sh-foot__disc, html body.sh .sh-foot__disc { padding: 14px 18px !impo
   html body .sh-disc, html body .sh-foot__disc { margin-top: 14px !important; padding: 12px 14px !important; }
 }
 
-/* ── P9 #68681/#68700/#68772 메인 4탭: 주황 무료 열람권/추천 링크 복사 배너 제거 ── */
+/* ── P9 #68681/#68700/#68772 메인 4탭: 주황 무료 무료 회원 혜택/추천 링크 복사 배너 제거 ── */
 html body:has(#top3) #km-hero-form, html body:has(#top3) #km-banner,
 html body:has(main#hub) #km-hero-form, html body:has(main#hub) #km-banner,
 html body:has(> main > #form-card) #km-hero-form, html body:has(> main > #form-card) #km-banner,
@@ -1846,7 +1846,7 @@ html body .ac-feature__btn:hover { background: #0C2A6E !important; }
    송중화 님 폰 지시: "모바일에서 이 작은 글씨들, 일반 설명들이 뚜렷하게 쉽게 읽히질 않아. 한 1픽셀만 더 키워줄 수 있나?"
    · 적용 범위: @media (max-width: 768px) 7개국 전역(책·웹툰 · 게임 · 사주·운세 · 쇼핑 · 보관함 · 상세 · 리더)
    · 작은 글씨·일반 설명(11~14.5px)을 +1px, 흐릿한 회색(#6C6F63·#4B5563·#5D6B75 등)은 #334155~#475569로 선명하게.
-   · 레이아웃·여백·구조·색감은 그대로. 1줄 폭이 빡빡한 UI(상단 칩·언어 버튼·로그인/열람권 버튼·4탭 바·1줄 4칩 박스)는 제외. */
+   · 레이아웃·여백·구조·색감은 그대로. 1줄 폭이 빡빡한 UI(상단 칩·언어 버튼·로그인/무료 회원 혜택 버튼·4탭 바·1줄 4칩 박스)는 제외. */
 @media (max-width: 768px) {
 
   /* ── 1) 책·웹툰 스토어: 카드 설명·캡션·메타·태그 (+1px) ── */
@@ -2094,7 +2094,7 @@ html body .kp-spot__eyebrow, html body .kp-spot__note, html body .kp-spot__meta 
 :root[data-theme="dark"] .kp-spot__fine { color: #B6C2D4 !important; }
 :root[data-theme="dark"] .cj-note { color: #A8B6AE !important; }
 :root[data-theme="dark"] .toc-group { color: #D9A441 !important; }
-/* Wave 15.5 — PDP 열람권 병행 버튼 */
+/* Wave 15.5 — PDP 무료 회원 혜택 병행 버튼 */
 html body .pdp-hero__cta.km-ticket-cta { background: #C2410C !important; color: #FFFFFF !important; border-color: #C2410C !important; }
 html body .pdp-hero__cta.km-ticket-cta b, html body .pdp-hero__cta.km-ticket-cta small, html body .pdp-hero__cta.km-ticket-cta .pdp-hero__go { color: #FFFFFF !important; }
 /* 2026-12-28 PR#103D — 2차 무장(.is-armed)은 초록색: 위 주황 규칙(0,2,2)보다 명시도 높은 (0,3,2)로 덮어쓴다 */
@@ -2743,7 +2743,7 @@ html:root:root body:not(.playing):not(.detail-open):has(#kphFloat[data-lf-dock="
    ⑥ 내 보관함(vault) D-30 줄바꿈 + 반려친구 겹침 (8795)
    ⑦ 막다른 페이지 공용 상단 내비 바 (#kp-backnav)
    ⑧ 게임 종료 액션 바(#kp-overbar) 노출 중 게임 영역 하단 여백
-   ⑨ 열람권 교환 모달 안내 1줄(.ktl-exrule)
+   ⑨ 무료 회원 혜택 교환 모달 안내 1줄(.ktl-exrule)
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── ② 게임 중 상단 광고 알약 띠 (#gv-ad-top, 실폰 8684) ──────────────────────
@@ -2874,7 +2874,7 @@ html:root:root body:has(#kp-overbar) #gameview #gv-body {
   scroll-padding-bottom: 148px;
 }
 
-/* ── ⑨ 열람권 교환 모달 — 충전 버튼 아래 안내 1줄 (.ktl-exrule) ── */
+/* ── ⑨ 무료 회원 혜택 교환 모달 — 충전 버튼 아래 안내 1줄 (.ktl-exrule) ── */
 html:root:root body #ktl-modal .ktl-box .ktl-exrule,
 html:root:root body .ktl-box .ktl-exrule {
   margin: -4px 0 10px !important;

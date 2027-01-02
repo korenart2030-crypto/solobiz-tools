@@ -620,7 +620,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 }
 /* ── ux-tabs:end ── */
 
-/* ── ux-gift:start — ① 이메일 1권 무료 + 친구 초대 양쪽 1+1 최상단 / ② '초대할 친구 없으면 결제' 구분선 (2026-12-20) ── */
+/* ── ux-gift:start — ① 이메일 1권 무료 + 함께 보기 양쪽 1+1 최상단 / ② '초대할 친구 없으면 결제' 구분선 (2026-12-20) ── */
 .pdp-hero__gift{display:block;margin:0 0 12px;padding:13px 15px;border-radius:14px;border:2px solid #E8590C;
   background:linear-gradient(180deg,#FFF5E2 0%,#FFE3C1 100%);box-shadow:0 10px 24px -14px rgba(232,89,12,.65);
   text-decoration:none!important;color:#3B1D06}
@@ -663,7 +663,7 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 #catalogGrid .card__sub,.catshow__grid .card__sub,#grid .card__sub,.grid .card__sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
 #catalogGrid .card__foot,.catshow__grid .card__foot,#grid .card__foot,.grid .card__foot{margin-top:auto}
 
-/* ===== 2026-12-21 무료 보기(광고 있음) / 구매하기(광고 없음) 버튼 + 거미줄 띠 (송중화 님 확정 UX) ===== */
+/* ===== 2026-12-21 무료 보기(무료) / 구매하기(광고 없음) 버튼 + 거미줄 띠 (송중화 님 확정 UX) ===== */
 .card__actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .card__btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 4px;border-radius:9px;font-size:11px;font-weight:900;line-height:1.22;letter-spacing:-.02em;text-decoration:none!important;word-break:keep-all;cursor:pointer;min-height:34px}
 .card__btn--free{background:linear-gradient(180deg,#10B981 0%,#059669 100%);color:#fff;border:1.5px solid #047857;box-shadow:0 5px 12px -8px rgba(5,150,105,.85)}
@@ -746,7 +746,7 @@ body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#9a341
 .card__price small{font-size:11.5px}
 #catalogGrid .card__title,.catshow__grid .card__title,#grid .card__title,.grid .card__title{min-height:2.68em}
 #catalogGrid .card__sub,.catshow__grid .card__sub,#grid .card__sub,.grid .card__sub{min-height:2.9em}
-/* ② 카드 하단 버튼 2줄 구조 — 윗줄 크고 굵게 / 아랫줄 (광고 있음·없음) */
+/* ② 카드 하단 버튼 2줄 구조 — 윗줄 크고 굵게 / 아랫줄 (무료·없음) */
 .card__actions{grid-template-columns:1fr 1fr;gap:6px}
 .card__btn,.pcard__actions .card__btn{flex-direction:column;gap:2px;min-height:50px;padding:7px 4px;font-size:14px;line-height:1.15;border-radius:10px}
 .card__btn .cb__t{display:block;font-size:14.5px;font-weight:900;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}

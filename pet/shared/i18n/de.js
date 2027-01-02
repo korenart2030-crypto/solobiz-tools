@@ -70,7 +70,7 @@ window.KP_I18N={
  "notify.androidPcTitle": "Android · PC (Chrome usw.)",
  "notify.androidPcBody": "Einmal [Erlauben] tippen – schon kommt die Erinnerung wie gewohnt oben auf dem Handy an.",
  "notify.iphoneTitle": "iPhone (Safari)",
- "notify.iphoneBody": "Laut Apple-Richtlinie geht Web-Push nur in einer zum Home-Bildschirm hinzugefügten App (PWA). Teilen → Zum Home-Bildschirm → aus der App öffnen.",
+ "notify.iphoneBody": "이 기기에서는 브라우저 알림을 지원하지 않아요.",
  "notify.protoNote": "Wenn du Benachrichtigungen erlaubst, erinnern wir dich jeden Abend um 19 Uhr ans Füttern und Gassigehen.",
  "email.h2": "E-Mail-Lebenszeichen (optional)",
  "email.desc": "Wir schreiben nie täglich. Nur ein leises Hallo, wenn lange nichts los war.",

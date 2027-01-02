@@ -34,7 +34,7 @@ html body:not(.dark) { color: #0F172A !important; }
 #mpf .kptab.kptab--on {
   background: #10368B !important; color: #FFFFFF !important; border-color: #10368B !important;
 }
-/* 노란 열람권 배지 — #EE990B + #0B2B6B (5.85:1 AA) 유지 */
+/* 노란 배지 — #EE990B + #0B2B6B (5.85:1 AA) 유지 */
 #mpf .mpf-ubtn--ticket,
 #mpf .mpf-ubtn--ticket.is-vip {
   background: #EE990B !important; color: #0B2B6B !important; border-color: #EE990B !important;
@@ -470,7 +470,7 @@ html body:not(.dark) .favs-toggle b { color: #9A3412 !important; }
 html body:not(.dark) .opt-s { color: #475569 !important; }
 html body:not(.dark) .bc-footer p, html body:not(.dark) .bc-foot, html body:not(.dark) .bc-note { color: #475569 !important; }
 html body:not(.dark) .qc small { color: #475569 !important; }
-/* ⑦ (WAVE15-2 #73855 — 피클 배너 벽돌색 규칙 제거 → WAVE15-2-BANNER-20261224 블록) */
+/* ⑦ (WAVE15-2 #73855 — 무료 회원 배너 벽돌색 규칙 제거 → WAVE15-2-BANNER-20261224 블록) */
 html body:not(.dark) .pdone__body .section > h3 i { color: #0B2B6B !important; }
 html body:not(.dark) .figno, html body:not(.dark) .k, html body:not(.dark) .coverp .price b, html body:not(.dark) .tocpage .tp-meta b,
 html body:not(.dark) .fq b, html body:not(.dark) .worked .wans, html body:not(.dark) .tool .resrow.total .rv { color: #92400E !important; }
