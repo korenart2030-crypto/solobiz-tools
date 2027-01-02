@@ -2,13 +2,13 @@
   'use strict';
   if(w.KPTicketPet)return;
   var labels={
-    ko:["웹에서 전권 무료 보기",'충전','잔고'],
-    en:["Read the full book free online",'Added','Balance'],
-    ja:["ウェブで全編無料で読む",'チャージ','残高'],
-    zh:["線上免費閱讀全書",'已儲值','餘額'],
-    de:["Online kostenlos lesen",'Aufgeladen','Guthaben'],
-    fr:["Lire tout le livre gratuitement en ligne",'Crédit','Solde'],
-    es:["Leer el libro completo gratis en línea",'Recarga','Saldo']
+    ko:["반려친구 간식",'충전','잔고'],
+    en:["Pet treats",'Added','Balance'],
+    ja:["ペットのおやつ",'チャージ','残高'],
+    zh:["寵物點心",'已儲值','餘額'],
+    de:["Leckerlis",'Aufgeladen','Guthaben'],
+    fr:["Friandises",'Crédit','Solde'],
+    es:["Golosinas",'Recarga','Saldo']
   };
   var active=null;
   function visible(n){return !!(n&&n.isConnected&&n.getClientRects().length&&!n.closest('[hidden]'));}
@@ -373,49 +373,49 @@
   "ko": {
     "close": "닫기",
     "shareCopied": "링크를 복사했어요",
-    "paradeTitle": "웹에서 전권 무료 보기",
+    "paradeTitle": "보상을 받았어요!",
     "paradeSub": "무료",
     "modalCount": "무료"
   },
   "en": {
     "close": "Close",
     "shareCopied": "Link copied",
-    "paradeTitle": "Read the full book free online",
+    "paradeTitle": "You got a reward!",
     "paradeSub": "Free",
     "modalCount": "Free"
   },
   "ja": {
     "close": "閉じる",
     "shareCopied": "リンクをコピーしました",
-    "paradeTitle": "ウェブで全編無料で読む",
+    "paradeTitle": "ごほうびを受け取りました！",
     "paradeSub": "無料",
     "modalCount": "無料"
   },
   "zh": {
     "close": "關閉",
     "shareCopied": "已複製連結",
-    "paradeTitle": "線上免費閱讀全書",
+    "paradeTitle": "已獲得獎勵！",
     "paradeSub": "免費",
     "modalCount": "免費"
   },
   "de": {
     "close": "Schließen",
     "shareCopied": "Link kopiert",
-    "paradeTitle": "Online kostenlos lesen",
+    "paradeTitle": "Belohnung erhalten!",
     "paradeSub": "Gratis",
     "modalCount": "Gratis"
   },
   "fr": {
     "close": "Fermer",
     "shareCopied": "Lien copié",
-    "paradeTitle": "Lire tout le livre gratuitement en ligne",
+    "paradeTitle": "Récompense reçue !",
     "paradeSub": "Gratuit",
     "modalCount": "Gratuit"
   },
   "es": {
     "close": "Cerrar",
     "shareCopied": "Enlace copiado",
-    "paradeTitle": "Leer el libro completo gratis en línea",
+    "paradeTitle": "¡Recompensa recibida!",
     "paradeSub": "Gratis",
     "modalCount": "Gratis"
   }
@@ -439,79 +439,79 @@
 
   var KP_RX = {
     ko: {
-      book: "웹에서 전권 무료 보기",
+      book: "책을 열었어요!",
       fortune: "내 것도 보고 가족 것도 보고 — AI 정밀 상담과 사주 A4 인쇄는 유료 이용 또는 구독으로 제공해요.",
-      spend: "웹에서 전권 무료 보기",
-      gain: "웹에서 전권 무료 보기",
+      spend: "사용했어요.",
+      gain: "받았어요!",
       welcome: "로그인했습니다.",
       exToNyang: "게임머니(냥)는 게임 전용이에요. 매일 +300만 냥",
-      exToTicket: "웹에서 전권 무료 보기",
+      exToTicket: "교환했어요!",
       nyangPlus: '게임머니 +{N}이 들어왔어요 ({B} → {A})!',
       nyangMinus: '게임머니 -{N}이 빠져나갔어요 ({B} → {A}).'
     },
     en: {
-      book: "Read the full book free online",
+      book: "Book opened!",
       fortune: "For you and your family — In-depth AI consultations and A4 birth chart prints require payment or a subscription.",
-      spend: "Read the full book free online",
-      gain: "Read the full book free online",
+      spend: "Used.",
+      gain: "Received!",
       welcome: "Signed in.",
       exToNyang: "Game coins are for games only. +3 million daily.",
-      exToTicket: "Read the full book free online",
+      exToTicket: "Exchanged!",
       nyangPlus: '+{N} of game money arrived ({B} → {A})!',
       nyangMinus: '-{N} of game money spent ({B} → {A}).'
     },
     ja: {
-      book: "ウェブで全編無料で読む",
+      book: "本を開きました！",
       fortune: "自分の分も家族の分も — AIの詳しい相談と四柱推命のA4印刷は、有料または定期購読で利用できます。",
-      spend: "ウェブで全編無料で読む",
-      gain: "ウェブで全編無料で読む",
+      spend: "使用しました。",
+      gain: "受け取りました！",
       welcome: "ログインしました。",
       exToNyang: "ゲームマネーはゲーム専用です。毎日300万コイン追加。",
-      exToTicket: "ウェブで全編無料で読む",
+      exToTicket: "交換しました！",
       nyangPlus: 'ゲームマネー +{N}が入りました（{B} → {A}）！',
       nyangMinus: 'ゲームマネー -{N}が減りました（{B} → {A}）。'
     },
     zh: {
-      book: "線上免費閱讀全書",
+      book: "已打開書籍！",
       fortune: "自己的和家人的都能看 — AI 深度諮詢與八字命盤 A4 列印須付費或訂閱。",
-      spend: "線上免費閱讀全書",
-      gain: "線上免費閱讀全書",
+      spend: "已使用。",
+      gain: "已獲得！",
       welcome: "已登入。",
       exToNyang: "遊戲幣僅供遊戲使用，每天增加 300 萬枚。",
-      exToTicket: "線上免費閱讀全書",
+      exToTicket: "已兌換！",
       nyangPlus: '遊戲金幣 +{N} 已入帳（{B} → {A}）！',
       nyangMinus: '遊戲金幣 -{N} 已扣除（{B} → {A}）。'
     },
     de: {
-      book: "Online kostenlos lesen",
+      book: "Buch geöffnet!",
       fortune: "Für dich und deine Familie — Für ausführliche KI-Beratungen und A4-Horoskopausdrucke brauchst du einen Einzelkauf oder ein Abo.",
-      spend: "Online kostenlos lesen",
-      gain: "Online kostenlos lesen",
+      spend: "Verwendet.",
+      gain: "Erhalten!",
       welcome: "Du bist angemeldet.",
       exToNyang: "Spielmünzen sind nur zum Spielen da. Täglich kommen 3 Millionen dazu.",
-      exToTicket: "Online kostenlos lesen",
+      exToTicket: "Umtauscht!",
       nyangPlus: '+{N} Spielgeld erhalten ({B} → {A})!',
       nyangMinus: '-{N} Spielgeld abgezogen ({B} → {A}).'
     },
     fr: {
-      book: "Lire tout le livre gratuitement en ligne",
+      book: "Livre ouvert !",
       fortune: "Pour vous et votre famille — Les consultations approfondies par IA et l’impression A4 du thème natal sont payantes ou accessibles sur abonnement.",
-      spend: "Lire tout le livre gratuitement en ligne",
-      gain: "Lire tout le livre gratuitement en ligne",
+      spend: "Utilisé.",
+      gain: "Reçu !",
       welcome: "Connexion réussie.",
       exToNyang: "Les pièces sont réservées aux jeux. Vous en recevez 3 millions par jour.",
-      exToTicket: "Lire tout le livre gratuitement en ligne",
+      exToTicket: "Échangé !",
       nyangPlus: '+{N} de monnaie de jeu ajoutés ({B} → {A}) !',
       nyangMinus: '-{N} de monnaie de jeu déduits ({B} → {A}).'
     },
     es: {
-      book: "Leer el libro completo gratis en línea",
+      book: "¡Libro abierto!",
       fortune: "Para ti y tu familia — Las consultas detalladas con IA y la impresión de la carta natal en A4 requieren pago o suscripción.",
-      spend: "Leer el libro completo gratis en línea",
-      gain: "Leer el libro completo gratis en línea",
+      spend: "Usado.",
+      gain: "¡Recibido!",
       welcome: "Has iniciado sesión.",
       exToNyang: "Las monedas solo sirven para jugar. Recibes 3 millones al día.",
-      exToTicket: "Leer el libro completo gratis en línea",
+      exToTicket: "¡Canjeado!",
       nyangPlus: '¡+{N} de moneda de juego añadidos ({B} → {A})!',
       nyangMinus: '-{N} de moneda de juego descontados ({B} → {A}).'
     }
@@ -584,8 +584,8 @@
       kpRxTimer = setTimeout(function () { try { el.hidden = true; } catch (e2) {} }, 2900);
     } catch (e) {}
   }
-  var KP_ARM_TXT = window.KP_ARM_TXT = {"ko":{"btn":"웹에서 전권 무료 보기","bubble":"웹에서 전권 무료 보기"},"en":{"btn":"Read the full book free online","bubble":"Read the full book free online"},"ja":{"btn":"ウェブで全編無料で読む","bubble":"ウェブで全編無料で読む"},"zh":{"btn":"線上免費閱讀全書","bubble":"線上免費閱讀全書"},"de":{"btn":"Online kostenlos lesen","bubble":"Online kostenlos lesen"},"fr":{"btn":"Lire tout le livre gratuitement en ligne","bubble":"Lire tout le livre gratuitement en ligne"},"es":{"btn":"Leer el libro completo gratis en línea","bubble":"Leer el libro completo gratis en línea"}};
-  var KP_DONE_TXT = window.KP_DONE_TXT = {"ko":{"toast":"웹에서 전권 무료 보기","bubble":"웹에서 전권 무료 보기"},"en":{"toast":"Read the full book free online","bubble":"Read the full book free online"},"ja":{"toast":"ウェブで全編無料で読む","bubble":"ウェブで全編無料で読む"},"zh":{"toast":"線上免費閱讀全書","bubble":"線上免費閱讀全書"},"de":{"toast":"Online kostenlos lesen","bubble":"Online kostenlos lesen"},"fr":{"toast":"Lire tout le livre gratuitement en ligne","bubble":"Lire tout le livre gratuitement en ligne"},"es":{"toast":"Leer el libro completo gratis en línea","bubble":"Leer el libro completo gratis en línea"}};
+  var KP_ARM_TXT = window.KP_ARM_TXT = {"ko":{"btn":"간식 주기","bubble":"간식 주기"},"en":{"btn":"Give a treat","bubble":"Give a treat"},"ja":{"btn":"おやつをあげる","bubble":"おやつをあげる"},"zh":{"btn":"餵點心","bubble":"餵點心"},"de":{"btn":"Leckerli geben","bubble":"Leckerli geben"},"fr":{"btn":"Donner une friandise","bubble":"Donner une friandise"},"es":{"btn":"Dar una golosina","bubble":"Dar una golosina"}};
+  var KP_DONE_TXT = window.KP_DONE_TXT = {"ko":{"toast":"책을 열었어요!","bubble":"책을 열었어요!"},"en":{"toast":"Book opened!","bubble":"Book opened!"},"ja":{"toast":"本を開きました！","bubble":"本を開きました！"},"zh":{"toast":"已打開書籍！","bubble":"已打開書籍！"},"de":{"toast":"Buch geöffnet!","bubble":"Buch geöffnet!"},"fr":{"toast":"Livre ouvert !","bubble":"Livre ouvert !"},"es":{"toast":"¡Libro abierto!","bubble":"¡Libro abierto!"}};
   window.KPReact = {
     show: function (kind, d) {
       try {
@@ -745,7 +745,7 @@
       return reply;
     } finally { if (mutation === id) mutation = null; }
   }
-  /* 2027-01-02 — 출석 완료 토스트(티켓 +1·웹에서 전권 무료 보기 팝업 제거 · 서버 실제 지급과 일치) */
+  /* 2027-01-02 — 출석 완료 토스트(티켓 +1 팝업 제거 · 서버 실제 지급과 일치) */
   var ATTEND_DONE = {"ko":"오늘 출석 완료!","en":"Checked in for today!","ja":"今日の出席完了！","zh":"今日簽到完成！","de":"Heute eingecheckt!","fr":"Présence du jour enregistrée !","es":"¡Asistencia de hoy completada!"};
   // This random tab reference is never an authentication credential.
   var shopMarker = '';
@@ -815,7 +815,7 @@
       publish(before,'shop',true);
       if (grant) {
         changed();
-        /* 2027-01-02 — 티켓(+1)·'웹에서 전권 무료 보기' 팝업 없이 깔끔한 완료 토스트만 표시 */
+        /* 2027-01-02 — 티켓(+1) 팝업 없이 깔끔한 완료 토스트만 표시 */
         kpRxToast(ATTEND_DONE[LANG] || ATTEND_DONE.en);
       }
       if (!gameStatus || (result.day_key && result.day_key!==shopToday())) reloadBalance();
@@ -1081,7 +1081,7 @@
     b.setAttribute('aria-label', badgeFullText());
     b.setAttribute('title', badgeFullText());
     b.textContent = badgeText();
-    b.addEventListener('click', function (ev) { ev.preventDefault(); openModal(); });
+    b.addEventListener('click', function (ev) { ev.preventDefault(); openSnackEntry(b); });
     return b;
   }
   function bumpBadges() {
@@ -1443,26 +1443,27 @@
   var modalEl = null;
   function closeModal() { if (modalEl && modalEl.parentNode) modalEl.parentNode.removeChild(modalEl); modalEl = null; }
   function refreshModal() {}
-  function openModal() {
-    if (modalEl) return modalEl;
-    var dialog = document.createElement('dialog');
-    dialog.style.cssText = 'max-width:min(88vw,360px);padding:24px;border:0;border-radius:16px;text-align:center';
-    var close = document.createElement('button');
-    close.type = 'button';
-    close.textContent = '×';
-    close.setAttribute('aria-label', t('close') || '×');
-    close.style.cssText = 'display:block;margin-left:auto;width:44px;height:44px';
-    close.onclick = closeModal;
-    var link = document.createElement('a');
-    link.href = '/store/' + LANG + '/';
-    link.textContent = {"ko": "전권 무료 보기", "en": "Read the full book free", "ja": "全編無料で読む", "zh": "免費閱讀全書", "de": "Ganzes Buch kostenlos lesen", "fr": "Lire le livre en entier gratuitement", "es": "Leer el libro completo gratis"}[LANG];
-    dialog.append(close, link);
-    dialog.oncancel = closeModal;
-    document.body.appendChild(dialog);
-    modalEl = dialog;
-    dialog.showModal();
-    return dialog;
+  /* 2027-01-02 규칙 ㉕ — 레거시 [×] 안내 다이얼로그 제거. 배지·티켓 버튼은 간식 주기 창으로 연결. */
+  function openSnackEntry(sender) {
+    try {
+      if (window.KPPetSnacks && typeof window.KPPetSnacks.open === 'function') { window.KPPetSnacks.open(10, sender || null); return true; }
+    } catch (e) {}
+    try {
+      if (accountToken() && !document.getElementById('kp-snack-script')) {
+        var sc = document.createElement('script'); sc.id = 'kp-snack-script'; sc.async = true;
+        sc.src = '/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912';
+        sc.addEventListener('load', function () { try { if (window.KPPetSnacks && window.KPPetSnacks.open) window.KPPetSnacks.open(10, sender || null); } catch (e0) {} }, { once: true });
+        (document.head || document.documentElement).appendChild(sc);
+        return true;
+      }
+    } catch (e1) {}
+    try {
+      if (!accountToken() && window.KORENART_MASTER_FRAME && typeof window.KORENART_MASTER_FRAME.openAuth === 'function') { window.KORENART_MASTER_FRAME.openAuth('login'); return true; }
+    } catch (e2) {}
+    try { if (!accountToken()) { location.assign('/store/member/' + (LANG === 'ko' ? '' : LANG + '/')); return true; } } catch (e3) {}
+    return false;
   }
+  function openModal(sender) { openSnackEntry(sender); return null; }
 
   /* ---------- 이벤트 / 동기화 ---------- */
   try {
@@ -1477,8 +1478,9 @@
       var tgt = e.target && e.target.closest ? e.target.closest('[data-mpf="tickets"]') : null;
       if (!tgt) return;
       if (document.getElementById('mpf') && tgt.getAttribute('data-ktl-badge') !== '1') {
-        /* master-frame 배지도 KTlLoop 모달을 연다 */
-        e.preventDefault(); openModal();
+        /* master-frame 배지·개집 간식 배지도 간식 주기 창을 연다 (레거시 팝업 0) */
+        e.preventDefault();
+        if (openSnackEntry(tgt)) { try { e.stopPropagation(); } catch (e0) {} }
       }
     }, true);
   } catch (e) {}
@@ -1491,7 +1493,7 @@
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
       ensureCss();
       /* 2027-01-02 — 로그인 회원의 간식 개수를 배지에 표시하기 위해 간식 상태 스크립트를 미리 불러온다 */
-      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-688df4f208695075'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
+      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
       injectReadBadge();
       refreshBadges(false);
       setInterval(function () { refreshBadges(false); }, 2500);

@@ -338,9 +338,9 @@
 
   function boot() {
     try { autoMount(); } catch (e0) {}
-    try { gateWatch(); } catch (e1) {}
-    try { panelWatch(); } catch (e2) {}
-    try { topButtonWatch(); } catch (e3) {}
+
+
+
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

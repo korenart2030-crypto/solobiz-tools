@@ -444,7 +444,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-688df4f208695075';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -833,7 +833,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-9fb85026aa447115';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-9c23a38b4fc7fa6b';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }
@@ -931,7 +931,7 @@
         var css = document.createElement('link');
         css.id = 'kpb-css';
         css.rel = 'stylesheet';
-        css.href = '/pet/shared/pet-event-bubble.css?v=20261226r13';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20270102u1';
         document.head.appendChild(css);
       }
       var js = document.createElement('script');
@@ -981,7 +981,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20270102f2';
+    var APP_VER = '20270102u1';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}
@@ -1468,25 +1468,25 @@
 if(!d.documentElement){d.addEventListener('DOMContentLoaded',function(){init(d);},{once:true});return;}
 var lang=(d.documentElement.lang||'ko').toLowerCase().split('-')[0];
 var catalog={
- ko:["구독 혜택","구독 중","","웹에서 전권 무료 보기","PDF·EPUB · 월 1권 · 연 13권(즉시 1권 + 매달 1권)",
+ ko:["구독 혜택","구독 중","","책·웹툰 무제한 웹 열람","PDF·EPUB · 월 1권 · 연 13권(즉시 1권 + 매달 1권)",
 "내 것도 보고 가족 것도 보고 — AI 정밀 상담과 사주 A4 인쇄는 유료 이용 또는 구독으로 제공해요.",
 "사주 A4 인쇄 무제한 · 반려친구 간식 보너스","","","","간식팩 별도 구매 시 10개 → 20개","","","","내 것도 보고 가족 것도 보고"],
- en:["Plan benefits","Subscribed","","Read the full book free online","PDF·EPUB · 1 book per month · 13 books per year (1 immediately + 1 each month)",
+ en:["Plan benefits","Subscribed","","Unlimited online reading of books and webtoons","PDF·EPUB · 1 book per month · 13 books per year (1 immediately + 1 each month)",
 "For you and your family — In-depth AI consultations and A4 birth chart prints require payment or a subscription.",
 "Unlimited A4 birth chart prints · Bonus pet treats","","","","20 treats instead of 10 per separately purchased pack","Annual extras","13 books per year (1 immediately + 1 each month)","All monthly benefits all year","For you and your family"],
- ja:["購読特典","購読中","","ウェブで全編無料で読む","PDF·EPUB · 月1冊 · 年13冊（登録時に1冊＋毎月1冊）",
+ ja:["購読特典","購読中","","電子書籍・ウェブトゥーンが読み放題","PDF·EPUB · 月1冊 · 年13冊（登録時に1冊＋毎月1冊）",
 "自分の分も家族の分も — AIの詳しい相談と四柱推命のA4印刷は、有料または定期購読で利用できます。",
 "四柱推命のA4印刷は回数無制限・ペットのおやつ特典","","","","別売りのおやつが10個から20個に倍増","年間プランの追加特典","年13冊（登録時に1冊＋毎月1冊）","月額の特典を1年間ずっと","自分の分も家族の分も"],
- zh:["訂閱權益","已訂閱","","線上免費閱讀全書","PDF·EPUB · 每月 1 本 · 每年 13 本（立即 1 本＋每月 1 本）",
+ zh:["訂閱權益","已訂閱","","電子書、網漫線上無限閱讀","PDF·EPUB · 每月 1 本 · 每年 13 本（立即 1 本＋每月 1 本）",
 "自己的和家人的都能看 — AI 深度諮詢與八字命盤 A4 列印須付費或訂閱。",
 "八字命盤 A4 列印不限次數・寵物點心加贈","","","","另購點心包由 10 份加倍為 20 份","年繳加碼","每年 13 本（立即 1 本＋每月 1 本）","月繳權益一整年","自己的和家人的都能看"],
- de:["Abo-Vorteile","Abo aktiv","","Online kostenlos lesen","PDF·EPUB · 1 Buch pro Monat · 13 Bücher pro Jahr (1 sofort + 1 pro Monat)",
+ de:["Abo-Vorteile","Abo aktiv","","Bücher und Webtoons unbegrenzt online lesen","PDF·EPUB · 1 Buch pro Monat · 13 Bücher pro Jahr (1 sofort + 1 pro Monat)",
 "Für dich und deine Familie — Für ausführliche KI-Beratungen und A4-Horoskopausdrucke brauchst du einen Einzelkauf oder ein Abo.",
 "Unbegrenzte A4-Horoskopausdrucke · Extra-Leckerlis für dein Tier","","","","20 statt 10 Leckerlis pro separat gekauftem Paket","Zusätzlich im Jahresabo","13 Bücher pro Jahr (1 sofort + 1 pro Monat)","Alle Monatsvorteile ein ganzes Jahr","Für dich und deine Familie"],
- fr:["Avantages de l’abonnement","Abonnement actif","","Lire tout le livre gratuitement en ligne","PDF·EPUB · 1 livre par mois · 13 livres par an (1 dès l’inscription + 1 par mois)",
+ fr:["Avantages de l’abonnement","Abonnement actif","","Livres et webtoons en lecture illimitée en ligne","PDF·EPUB · 1 livre par mois · 13 livres par an (1 dès l’inscription + 1 par mois)",
 "Pour vous et votre famille — Les consultations approfondies par IA et l’impression A4 du thème natal sont payantes ou accessibles sur abonnement.",
 "Impression A4 illimitée du thème natal · Friandises bonus pour votre animal","","","","20 friandises au lieu de 10 par lot acheté séparément","Bonus de la formule annuelle","13 livres par an (1 dès l’inscription + 1 par mois)","Tous les avantages mensuels pendant un an","Pour vous et votre famille"],
- es:["Ventajas de la suscripción","Suscripción activa","","Leer el libro completo gratis en línea","PDF·EPUB · 1 libro al mes · 13 libros al año (1 al suscribirte + 1 cada mes)",
+ es:["Ventajas de la suscripción","Suscripción activa","","Lectura ilimitada de libros y webcómics en línea","PDF·EPUB · 1 libro al mes · 13 libros al año (1 al suscribirte + 1 cada mes)",
 "Para ti y tu familia — Las consultas detalladas con IA y la impresión de la carta natal en A4 requieren pago o suscripción.",
 "Impresión ilimitada de tu carta natal en A4 · Golosinas extra para tu mascota","","","","20 premios en vez de 10 por paquete comprado aparte","Extras del plan anual","13 libros al año (1 al suscribirte + 1 cada mes)","Todos los beneficios mensuales durante un año","Para ti y tu familia"]
 };

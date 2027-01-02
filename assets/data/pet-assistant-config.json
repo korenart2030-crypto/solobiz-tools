@@ -1268,26 +1268,26 @@
         "id": "attend",
         "icon": "📅",
         "text": {
-          "ko": "매일 출석 1회 — 게임머니 +300만 냥",
-          "en": "Daily check-in once — game coins +3,000,000 Nyang",
-          "ja": "毎日の出席1回 — ゲーム通貨 +300万ニャン",
-          "zh-Hant": "每日簽到 1 次 — 遊戲幣 +300 萬兩",
-          "de": "Täglich einmal einchecken — Spielmünzen +3.000.000 Nyang",
-          "fr": "Pointage quotidien une fois — monnaie de jeu +3 000 000 Nyang",
-          "es": "Registro diario una vez — moneda de juego +3.000.000 Nyang"
+          "ko": "매일 출석 1회 — 간식 +1개",
+          "en": "Daily check-in once — +1 treat",
+          "ja": "毎日の出席1回 — おやつ +1個",
+          "zh-Hant": "每日簽到 1 次 — 點心 +1 份",
+          "de": "Täglich einmal einchecken — +1 Leckerli",
+          "fr": "Pointage quotidien une fois — +1 friandise",
+          "es": "Registro diario una vez — +1 golosina"
         }
       },
       {
         "id": "streak7",
         "icon": "🔥",
         "text": {
-          "ko": "7일 연속 출석(로그인) — 간식 +2개 (한 달 최대 8개)",
-          "en": "7-day check-in streak (signed in) — +2 treats (up to 8 a month)",
-          "ja": "7日連続出席（ログイン） — おやつ +2個（1か月最大8個）",
-          "zh-Hant": "連續簽到 7 天（登入） — 點心 +2 個（每月最多 8 個）",
-          "de": "7 Tage in Folge (angemeldet) — +2 Leckerlis (max. 8 im Monat)",
-          "fr": "7 jours d’affilée (connecté) — +2 friandises (8 max par mois)",
-          "es": "7 días seguidos (con sesión) — +2 golosinas (máx. 8 al mes)"
+          "ko": "7일 개근(월~일) 보너스 — 간식 +3개",
+          "en": "7-day perfect attendance (Mon–Sun) bonus — +3 treats",
+          "ja": "7日皆勤（月〜日）ボーナス — おやつ +3個",
+          "zh-Hant": "連續 7 天全勤（週一至週日）獎勵 — 點心 +3 份",
+          "de": "7 Tage voll (Mo–So) Bonus — +3 Leckerlis",
+          "fr": "7 jours complets (lun.–dim.) bonus — +3 friandises",
+          "es": "7 días completos (lun–dom) bonus — +3 golosinas"
         }
       },
       {
@@ -1596,13 +1596,13 @@
           "es": "① Gratis para todos ₩0"
         },
         "desc": {
-          "ko": "가입 없이·카드 없이 책·웹툰·지원금·게임 모두 그냥 열려요.",
-          "en": "No sign-up, no card — books, webtoons, benefits and games are all open.",
-          "ja": "登録なし・カードなしで、本・ウェブトゥーン・支援情報・ゲームがそのまま開けます。",
-          "zh-Hant": "不用註冊、不用卡片，書、漫畫、補助資訊、遊戲直接打開。",
-          "de": "Ohne Anmeldung, ohne Karte — Bücher, Webtoons, Hilfen und Spiele sind offen.",
-          "fr": "Sans inscription ni carte — livres, webtoons, aides et jeux sont ouverts.",
-          "es": "Sin registro ni tarjeta: libros, cómics, ayudas y juegos abiertos."
+          "ko": "다양한 콘텐츠를 무료로 이용하실 수 있습니다. 책·웹툰·지원금·게임 모두 열려요.",
+          "en": "Enjoy a wide range of content free of charge — books, webtoons, benefits and games are all open.",
+          "ja": "多彩なコンテンツを無料でご利用いただけます。本・ウェブトゥーン・支援情報・ゲームがそのまま開けます。",
+          "zh-Hant": "各種內容皆可免費使用。書、漫畫、補助資訊、遊戲直接打開。",
+          "de": "Vielfältige Inhalte kannst du kostenlos nutzen — Bücher, Webtoons, Hilfen und Spiele sind offen.",
+          "fr": "Profite gratuitement de contenus variés — livres, webtoons, aides et jeux sont ouverts.",
+          "es": "Disfruta gratis de contenido variado: libros, cómics, ayudas y juegos abiertos."
         },
         "bullets": [
           {
@@ -1624,13 +1624,13 @@
             "es": "Un perrito o gatito y juegos"
           },
           {
-            "ko": "매일 출석하면 게임머니 +300만 냥",
-            "en": "Daily check-in: game coins +3,000,000 Nyang",
-            "ja": "毎日出席でゲーム通貨 +300万ニャン",
-            "zh-Hant": "每天簽到送遊戲幣 +300 萬兩",
-            "de": "Täglich einchecken: +3.000.000 Nyang Spielmünzen",
-            "fr": "Pointage du jour : +3 000 000 Nyang",
-            "es": "Registro diario: +3.000.000 Nyang"
+            "ko": "매일 출석하면 간식 +1개",
+            "en": "Daily check-in: +1 treat",
+            "ja": "毎日出席でおやつ +1個",
+            "zh-Hant": "每天簽到送點心 +1 份",
+            "de": "Täglich einchecken: +1 Leckerli",
+            "fr": "Pointage du jour : +1 friandise",
+            "es": "Registro diario: +1 golosina"
           }
         ]
       },
@@ -1675,13 +1675,13 @@
             "es": "Nunca se pueden usar para consultas o informes de IA"
           },
           {
-            "ko": "7일 연속 출석 +2개 · 구독자는 매일 +3개 충전",
-            "en": "7-day streak +2 · subscribers get +3 charged daily",
-            "ja": "7日連続+2個・購読者は毎日+3個",
-            "zh-Hant": "連續 7 天 +2 個・訂閱者每天 +3 個",
-            "de": "7 Tage in Folge +2 · Abonnenten täglich +3",
-            "fr": "7 jours de suite +2 · abonnés +3 chaque jour",
-            "es": "7 días seguidos +2 · suscriptores +3 al día"
+            "ko": "7일 개근 +3개 보너스",
+            "en": "7-day perfect attendance: +3 bonus treats",
+            "ja": "7日皆勤 +3個ボーナス",
+            "zh-Hant": "連續 7 天全勤 +3 份獎勵",
+            "de": "7 Tage voll +3 Bonus-Leckerlis",
+            "fr": "7 jours complets +3 friandises bonus",
+            "es": "7 días completos +3 golosinas de bonus"
           }
         ]
       },
