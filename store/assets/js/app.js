@@ -68,7 +68,7 @@
 
   var state = { lang: "en", tab: "all", genre: "all", q: "", open: null };
   var CARD_LBL = {
-    kr: { free: '<b class="cb__t">무료 보기</b><small class="cb__s">(광고 있음)</small>', buy: '<b class="cb__t">구매하기</b><small class="cb__s">(광고 없음)</small>' },
+    kr: { free: '<b class="cb__t">무료 보기</b><small class="cb__s"></small>', buy: '<b class="cb__t">구매하기</b><small class="cb__s">(광고 없음)</small>' },
     en: { free: '<b class="cb__t">Read Free</b><small class="cb__s">(free)</small>', buy: '<b class="cb__t">Buy Now</b><small class="cb__s">(ad-free)</small>' },
     jp: { free: '<b class="cb__t">無料で見る</b><small class="cb__s"></small>', buy: '<b class="cb__t">購入する</b><small class="cb__s">(広告なし)</small>' },
     cn: { free: '<b class="cb__t">免費閱讀</b><small class="cb__s">(免費)</small>', buy: '<b class="cb__t">購買</b><small class="cb__s">(無廣告)</small>' }
@@ -977,7 +977,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 
-  /* 2026-12-21 — 카드의 '무료 보기 (광고 있음)' 버튼: 카드 링크(PDP) 대신 무료 열람/체험으로 이동 */
+  /* 2026-12-21 — 카드의 '무료 보기' 버튼: 카드 링크(PDP) 대신 무료 열람/체험으로 이동 */
   (function () {
     if (window.__cardFreeBound) return; window.__cardFreeBound = 1;
     document.addEventListener("click", function (e) {

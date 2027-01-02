@@ -518,7 +518,9 @@
       return Promise.resolve(setLast({ ok: false, method: 'blocked', reason: gd.reason, surface: surface, url: '', text: '', lang: lang }));
     }
 
+    var headline = {"ko": "다양한 콘텐츠를 무료로 이용!", "en": "Enjoy varied content free!", "ja": "多彩なコンテンツを無料で利用！", "zh": "多元內容免費使用！", "de": "Vielfältige Inhalte gratis!", "fr": "Contenus variés gratuits !", "es": "¡Contenido variado gratis!"}[lang];
     var body = composeText(o);
+    if (headline && body.indexOf(headline) < 0) body = headline + (body ? "\n" + body : "");
     var full = body ? (body + '\n' + gd.url) : gd.url;
     var title = o.title || t(lang, 'brand') || 'gameok.net';
     var bad = findBanned(full + ' ' + title);
