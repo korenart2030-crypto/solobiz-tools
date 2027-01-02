@@ -815,38 +815,110 @@
       { u: '/store/es/#adfree-sub', t: 'Suscripción sin anuncios · 2,10 €/mes', s: 'Suscripción sin anuncios 2,10 €/mes' }
     ]
   };
+  /* ============================================================
+     2027-01-02 규칙 ㉚ (#131894·#131908) — 게임 화면 상단 1칸 = 자체 고단가 순환
+     AI 정밀 인생 리포트 → 말로하자 앱 → 월간 구독 → 반려친구 간식팩
+     · 규칙 ㉙ 슬림 가로형 표준(진파랑 #1e3a8a 테두리 · 남색 배지 · 제목 1줄 ·
+       설명 최대 2줄 · 오렌지 CTA #C2410C)을 게임 화면 높이(64px)에 맞춘 컴팩트 변형
+     · 중앙·좌우 대칭(가로 100%, 좌우 4px) · 옛 밑줄 링크("광고 · …") 완전 제거
+     · AdSense(ins.adsbygoogle/iframe)가 있으면 절대 손대지 않는다.
+     ============================================================ */
+  var GAME_STRIP = {
+    ko: [
+      { bd: '🔮 AI 정밀 인생 리포트', t: 'AI 정밀 인생 리포트', d: '₩1,900 · 총 5회 · A4/PDF 저장 (광고 0%)', cta: '리포트 보기 →', u: '/play/fortune/ko/consult/' },
+      { bd: '✨ 말로하자 · 추천', t: '말로하자', d: '월 ₩1,900 · 말로 쓰면 끝나는 문자·메모', cta: '앱 보기 →', u: '/voicenotes/ko/' },
+      { bd: '💛 월간 구독', t: '광고 없이 전 사이트', d: '월 ₩2,900 · PDF·EPUB 소장 월 1권', cta: '구독 보기 →', u: '/store/ko/#adfree-sub' },
+      { bd: '🦴 반려친구 간식팩', t: '반려친구 간식팩', d: '₩2,900 · 간식 10개팩', cta: '간식 보기 →', u: '/pet/ko/' }
+    ],
+    en: [
+      { bd: '🔮 AI Life Guide', t: 'AI Life Guide', d: '$2.49 · 7 questions · A4/PDF (0% ads)', cta: 'Start a reading →', u: '/play/fortune/en/consult/' },
+      { bd: '✨ SayNSend · Recommended', t: 'SayNSend', d: '$1.49/mo · Just talk, then send — voice text & memo', cta: 'Get the app →', u: '/voicenotes/en/' },
+      { bd: '💛 Monthly subscription', t: 'Ad-free across the site', d: '$2.20/mo · 1 PDF·EPUB to keep each month', cta: 'See plans →', u: '/store/en/#adfree-sub' },
+      { bd: '🦴 Pet treat pack', t: 'Pet treat pack', d: '$2.20 · 10-treat pack', cta: 'See treats →', u: '/pet/en/' }
+    ],
+    ja: [
+      { bd: '🔮 AI 自己分析レポート', t: 'AI 自己分析レポート', d: '¥380 · 全7回 · A4/PDF 保存（広告 0%）', cta: 'レポートを見る →', u: '/play/fortune/ja/consult/' },
+      { bd: '✨ 声でおくる · おすすめ', t: '声でおくる', d: '月額 ¥200 · 話すだけで、文字・メモ送信', cta: 'アプリを見る →', u: '/voicenotes/ja/' },
+      { bd: '💛 月額プラン', t: '広告なしで全サイト', d: '月額 ¥360 · PDF・EPUB 毎月1冊保存', cta: 'プランを見る →', u: '/store/ja/#adfree-sub' },
+      { bd: '🦴 おやつパック', t: 'おやつパック', d: '¥360 · おやつ10個パック', cta: 'おやつを見る →', u: '/pet/ja/' }
+    ],
+    zh: [
+      { bd: '🔮 AI 自我探索報告', t: 'AI 自我探索報告', d: 'NT$79 · 共 7 次 · A4／PDF 保存（廣告 0%）', cta: '前往報告 →', u: '/play/fortune/zh/consult/' },
+      { bd: '✨ 用講的 · 推薦', t: '用講的', d: '每月 NT$49 · 說話轉文字・傳訊息', cta: '查看 App →', u: '/voicenotes/zh-tw/' },
+      { bd: '💛 月繳方案', t: '全站無廣告', d: '每月 NT$80 · 每月保存 1 本 PDF·EPUB', cta: '查看方案 →', u: '/store/zh/#adfree-sub' },
+      { bd: '🦴 寵物點心包', t: '寵物點心包', d: 'NT$80 · 10 個點心包', cta: '看點心 →', u: '/pet/zh/' }
+    ],
+    de: [
+      { bd: '🔮 KI-Reflexionsbericht', t: 'KI-Reflexionsbericht', d: '1,99 € · 7 Fragen · A4/PDF (0 % Werbung)', cta: 'Zum Bericht →', u: '/play/fortune/de/consult/' },
+      { bd: '✨ EinfachSagen · Empfehlung', t: 'EinfachSagen', d: '1,49 €/Monat · Einfach sprechen und senden', cta: 'App ansehen →', u: '/voicenotes/de/' },
+      { bd: '💛 Monatsabo', t: 'Werbefrei auf der ganzen Seite', d: '2,10 €/Monat · 1 PDF·EPUB pro Monat', cta: 'Abo ansehen →', u: '/store/de/#adfree-sub' },
+      { bd: '🦴 Leckerli-Pack', t: 'Leckerli-Pack', d: '2,10 € · 10er-Pack Leckerli', cta: 'Leckerli holen →', u: '/pet/de/' }
+    ],
+    fr: [
+      { bd: '🔮 Rapport IA de Réflexion', t: 'Rapport IA de Réflexion', d: '1,99 € · 7 questions · A4/PDF (0 % pub)', cta: 'Voir le rapport →', u: '/play/fortune/fr/consult/' },
+      { bd: '✨ Dis-le · Recommandé', t: 'Dis-le', d: '1,49 €/mois · Parle, puis envoie — voix en texte', cta: "Voir l'appli →", u: '/voicenotes/fr/' },
+      { bd: '💛 Abonnement mensuel', t: 'Sans pub sur tout le site', d: '2,10 €/mois · 1 PDF·EPUB à garder par mois', cta: 'Voir les offres →', u: '/store/fr/#adfree-sub' },
+      { bd: '🦴 Pack de friandises', t: 'Pack de friandises', d: '2,10 € · pack de 10 friandises', cta: 'Voir friandises →', u: '/pet/fr/' }
+    ],
+    es: [
+      { bd: '🔮 Guía IA de Vida', t: 'Guía IA de Vida', d: '1,99 € · 7 preguntas · A4/PDF (0 % anuncios)', cta: 'Ir al informe →', u: '/play/fortune/es/consult/' },
+      { bd: '✨ SoloHabla · Recomendada', t: 'SoloHabla', d: '1,49 €/mes · Habla y envía — voz a texto', cta: 'Ver la app →', u: '/voicenotes/es/' },
+      { bd: '💛 Suscripción mensual', t: 'Sin anuncios en toda la web', d: '2,10 €/mes · 1 PDF·EPUB al mes', cta: 'Ver planes →', u: '/store/es/#adfree-sub' },
+      { bd: '🦴 Pack de premios', t: 'Pack de premios', d: '2,10 € · pack de 10 premios', cta: 'Ver premios →', u: '/pet/es/' }
+    ]
+  };
+  function gameStripCss() {
+    if (document.getElementById('kp-gstrip-css')) return;
+    try {
+      var st = document.createElement('style'); st.id = 'kp-gstrip-css';
+      st.textContent = '.kp-gstrip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bd btn" "t btn" "d btn";align-items:center;column-gap:8px;row-gap:1px;box-sizing:border-box;width:100%;height:64px;padding:6px 10px;border:1.5px solid #1e3a8a;border-radius:16px;background:#F3F7FF;box-shadow:0 2px 8px -4px rgba(16,54,139,.35);overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Noto Sans JP","Microsoft YaHei","PingFang TC","Noto Sans TC",sans-serif;text-align:left;line-height:1.25;text-decoration:none;color:inherit}'
+        + '.kp-gstrip__bd{grid-area:bd;justify-self:start;display:inline-block;max-width:100%;background:#1E4FBF;color:#fff;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}'
+        + '.kp-gstrip__t{grid-area:t;display:block;font-size:15px;font-weight:900;line-height:1.2;color:#14232B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+        + '.kp-gstrip__d{grid-area:d;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;font-weight:700;line-height:1.3;color:#475569;white-space:nowrap;text-overflow:ellipsis;text-decoration:none}'
+        + '.kp-gstrip__btn{grid-area:btn;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 10px;border-radius:14px;background:#C2410C;color:#fff;font-size:11.5px;font-weight:900;line-height:1.2;white-space:nowrap;text-align:center;text-decoration:none}'
+        + '@media (max-width:400px){.kp-gstrip{padding:6px 8px;column-gap:6px}.kp-gstrip__t{font-size:14.5px}.kp-gstrip__btn{padding:6px 8px;font-size:11px}}'
+        + 'html:root:root body.playing #gameview #gv-ad-top#gv-ad-top[data-kp-band]{padding:0 4px!important;height:auto!important;max-width:none!important;align-self:stretch!important;overflow:visible!important}'+ 'html:root:root body.playing #gameview #gv-ad-top#gv-ad-top[data-kp-band]>a.kp-gstrip[data-kp-gstrip]{display:grid!important;align-items:center!important;justify-content:initial!important;width:100%!important;height:64px!important;max-height:64px!important;min-height:64px!important;font-size:inherit!important;line-height:1.25!important;padding:6px 8px!important;color:inherit!important;text-decoration:none!important;border:1.5px solid #1e3a8a!important;border-radius:16px!important;background:#F3F7FF!important;box-sizing:border-box!important}'+ '@media print{.kp-gstrip{display:none!important}}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (eC) {}
+  }
   function gameBand(){
     var bar=document.getElementById('gv-ad-top');
     if(!bar)return;
-    if(bar.getAttribute('data-kp-house-band')==='1')return;
+    if(bar.getAttribute('data-kpg')==='1')return;   /* 이미 새 카드로 교체 완료 */
     if(bar.querySelector('ins.adsbygoogle,iframe'))return;   /* AdSense 유닛이 있으면 절대 건드리지 않는다 */
-    if(bar.children.length)return;
+    var slides=GAME_STRIP[LANG]||GAME_STRIP.en;
+    gameStripCss();
     bar.setAttribute('data-kp-house-band','1');
-    var slides=GAME_HOUSES[LANG]||GAME_HOUSES.en, idx=0, timer=0, swapT=0;
-    var link=document.createElement('a');
-    link.href=slides[0].u;
-    link.rel='noopener';
-    link.style.cssText='display:block;width:100%;height:100%;color:inherit;text-decoration:underline;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto!important;transition:opacity .2s ease';
-    var guard=document.createElement('style');
-    /* PR#103G — 결과 모달은 닫은 뒤에도 DOM 에 남는다(hidden). 보이는 모달만 배너를 가린다
-       → 결과를 닫고 종료 액션 바가 뜨면 상단 광고 띠가 다시 보인다(이전: .result--modal 이 늘 매칭 → 영영 숨김) */
-    guard.textContent='body:has(.result--modal:not([hidden])) #gv-ad-top[data-kp-band]{visibility:hidden!important}';
-    document.head.appendChild(guard);
-    bar.style.cssText='position:static!important;flex:0 0 32px!important;height:32px!important;min-height:0!important;line-height:28px!important;font-size:clamp(13px,3.6vw,15px)!important;font-weight:700!important;border:2px solid #234b95!important;border-radius:8px!important;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;margin:0!important;padding:0 4px!important;box-sizing:border-box;background:#eef4ff;color:#123775;pointer-events:auto!important';
-
+    bar.setAttribute('data-kpg','1');
+    var idx=0, timer=0, swapT=0;
+    var card=document.createElement('a');
+    card.className='kp-gstrip';
+    card.setAttribute('data-kp-gstrip','1');
+    card.rel='noopener';
+    var bd=document.createElement('span'); bd.className='kp-gstrip__bd';
+    var tt=document.createElement('b'); tt.className='kp-gstrip__t';
+    var dd=document.createElement('span'); dd.className='kp-gstrip__d';
+    var bt=document.createElement('span'); bt.className='kp-gstrip__btn';
+    card.appendChild(bd); card.appendChild(tt); card.appendChild(dd); card.appendChild(bt);
+    /* 가드: 결과 모달이 보이는 동안 상단 카드를 가린다(닫으면 다시 보임) */
+    if(!document.getElementById('kp-gstrip-guard')){
+      var guard=document.createElement('style'); guard.id='kp-gstrip-guard';
+      guard.textContent='body:has(.result--modal:not([hidden])) #gv-ad-top[data-kp-band]{visibility:hidden!important}';
+      document.head.appendChild(guard);
+    }
+    /* 상단 띠 컨테이너: 얇은 32px 밑줄 링크 → 64px 슬림 카드 1칸 (가로 100% · 좌우 대칭) */
+    bar.style.cssText='position:static!important;flex:0 0 auto!important;display:block!important;height:auto!important;min-height:0!important;max-width:none!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 4px!important;box-sizing:border-box!important;border:0!important;background:transparent!important;border-radius:0!important;overflow:visible!important;white-space:normal!important;line-height:normal!important;text-align:left!important;align-self:stretch!important;color:inherit!important;box-shadow:none!important';
     function adUnitInBar(){ return !!(bar.querySelector('ins.adsbygoogle,iframe')); }
     function paidOrTrial(){ return state()!=='free' || document.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content'); }
-    /* 유효 노출: 탭이 보이고 · 무료 상태 · 배너가 실제로 화면 안에 보이고 · 결과 모달에 가려지지 않았을 때만 1회로 센다 */
     function eligible(){
       try{
         if(paidOrTrial())return false;
         if(document.visibilityState && document.visibilityState!=='visible')return false;
-        if(bar.getAttribute('data-kp-band')!=='1')return false;
         if(adUnitInBar())return false;
         if(document.querySelector('.result--modal:not([hidden])'))return false;
         if(bar.getClientRects().length===0)return false;
         var cs=g.getComputedStyle(bar);
-        if(cs.display==='none'||cs.visibility==='hidden'||cs.visibility==='collapse')return false;
+        if(cs.display==='none'||cs.visibility==='hidden')return false;
         var r=bar.getBoundingClientRect();
         if(r.width<20||r.height<8)return false;
         if(r.bottom<=0||r.top>=(g.innerHeight||document.documentElement.clientHeight))return false;
@@ -854,50 +926,33 @@
       }catch(e){return false;}
     }
     function stop(){ if(timer){clearTimeout(timer);timer=0;} }
-    function arm(ms){
-      stop();
-      if(!eligible())return;
-      timer=setTimeout(tick, ms==null?GAME_HOUSE_MS:ms);
-    }
+    function arm(ms){ stop(); if(!eligible())return; timer=setTimeout(tick, ms==null?GAME_HOUSE_MS:ms); }
     function paint(){
-      var s=slides[idx], txt=T.ad+' · '+s.t;
-      link.setAttribute('href',s.u);
-      link.setAttribute('aria-label',txt);
-      link.setAttribute('data-kp-house',String(idx));
-      link.textContent=txt;
-      try{
-        if(link.scrollHeight>link.clientHeight+1||link.scrollWidth>link.clientWidth+1){
-          var shortTxt=T.ad+' · '+s.s;
-          if(link.textContent!==shortTxt){ link.textContent=shortTxt; link.setAttribute('aria-label',shortTxt); }
-        }
-      }catch(e){}
+      var s=slides[idx];
+      card.setAttribute('href',s.u);
+      card.setAttribute('data-kp-house',String(idx));
+      card.setAttribute('aria-label',s.bd+' — '+s.t);
+      bd.textContent=s.bd; tt.textContent=s.t; dd.textContent=s.d; bt.textContent=s.cta;
     }
     function next(fade){
       idx=(idx+1)%slides.length;
       if(fade===false||(g.matchMedia&&g.matchMedia('(prefers-reduced-motion: reduce)').matches)){ paint(); return; }
-      link.style.opacity='0';
+      card.style.opacity='0';
       if(swapT)clearTimeout(swapT);
-      swapT=setTimeout(function(){ swapT=0; if(!adUnitInBar())paint(); link.style.opacity='1'; }, 220);
+      swapT=setTimeout(function(){ swapT=0; if(!adUnitInBar())paint(); card.style.opacity='1'; }, 220);
     }
-    function tick(){
-      timer=0;
-      if(!eligible()){ arm(5000); return; }
-      next(true);
-      arm(GAME_HOUSE_MS);
-    }
+    function tick(){ timer=0; if(!eligible()){ arm(5000); return; } next(true); arm(GAME_HOUSE_MS); }
     function sync(){
       var paid=paidOrTrial();
-      bar.style.setProperty('display',paid?'none':'block','important');
+      bar.style.display=paid?'none':'block';
       if(paid){ bar.textContent=''; stop(); return; }
       if(adUnitInBar()){ stop(); return; }
       bar.dataset.kpBand='1';
-      if(link.parentNode!==bar)bar.replaceChildren(link);
+      if(card.parentNode!==bar)bar.replaceChildren(card);
       if(!swapT)paint();
       if(!timer)arm(GAME_HOUSE_MS);
     }
-    bar.style.setProperty('display','block','important');
     sync();
-    /* PR#103F · 8684 — bar.clientWidth 가 0 인 시점에 1회만 sync 되던 것 → 첫 프레임·리사이즈마다 재실행 */
     try { requestAnimationFrame(sync); if (window.ResizeObserver) { new ResizeObserver(function () { if(!swapT) sync(); }).observe(bar); } } catch (eRO) {}
     document.addEventListener('kp:adfree',sync);
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
@@ -911,6 +966,26 @@
     g.KP15GameHouse={ms:GAME_HOUSE_MS,slides:slides,index:function(){return idx;},next:function(){next(true);},eligible:eligible};
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gameBand);else gameBand();
+
+  /* 2027-01-02 규칙 ㉚ — 한 판 종료 결과 카드 하단 제안 카드 1개 (4개 고단가 순환 중 1개 · 닫기·한 판 더 방해 0) */
+  var __offerIdx=0;
+  g.KPGameOffer=function(){
+    try{
+      if(state()!=='free') return null;
+      var slides=GAME_STRIP[LANG]||GAME_STRIP.en;
+      var s=slides[(__offerIdx++)%slides.length];
+      if(!document.getElementById('kp-gstrip-css')) gameStripCss();
+      var a=document.createElement('a'); a.className='kp-gstrip kp-gstrip--offer'; a.href=s.u; a.rel='noopener';
+      a.setAttribute('data-kp-proposal','1'); a.setAttribute('aria-label',s.bd+' — '+s.t);
+      a.style.cssText='margin:6px 0 4px;text-decoration:none;';
+      var bd=document.createElement('span'); bd.className='kp-gstrip__bd'; bd.textContent=s.bd;
+      var tt=document.createElement('b'); tt.className='kp-gstrip__t'; tt.textContent=s.t;
+      var dd=document.createElement('span'); dd.className='kp-gstrip__d'; dd.textContent=s.d;
+      var bt=document.createElement('span'); bt.className='kp-gstrip__btn'; bt.textContent=s.cta;
+      a.appendChild(bd); a.appendChild(tt); a.appendChild(dd); a.appendChild(bt);
+      return a;
+    }catch(e){ return null; }
+  };
   /* ============================================================
      규칙 ㉗·㉙ (2027-01-02) — '1칸 번갈아 순환' 공용 카드 (KPRot)
      ------------------------------------------------------------
@@ -1242,3 +1317,45 @@
   function ready(){w.requestAnimationFrame(function(){w.requestAnimationFrame(go);});}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
 })(window,document);
+
+/* ============================================================
+   2027-01-02 규칙 ㉛ (#131932) — 게임 탐색 퍼널(2분류 영역 상단) 컴팩트 AdSense 노출 슬롯 1곳
+   · AdSense 가 실제로 채워졌을 때만 50~100px 높이로 노출, unfilled/미승인이면 0px(숨김)
+   · 구독·체험(무료 아님) 상태에서는 아예 요청하지 않는다
+   ============================================================ */
+(function(){
+  var g=window, HD_CLIENT='ca-pub-5399070090279363', HD_SLOT='2322607975';
+  function hdState(){ try{ if(g.KPV15 && typeof g.KPV15.state==='function') return g.KPV15.state(); }catch(e){} return document.documentElement.matches('.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content')?'paid':'free'; }
+  function gmCss(){
+    if(document.getElementById('kp-hubcatad-css')) return;
+    var st=document.createElement('style'); st.id='kp-hubcatad-css';
+    st.textContent='.hcat__ad{display:none;box-sizing:border-box;margin:4px auto 6px;max-width:760px;width:100%;min-height:0;height:auto;padding:0;overflow:hidden}'
+      +'.hcat__ad.is-filled{display:block;min-height:60px;max-height:100px}'
+      +'.hcat__ad ins.adsbygoogle{display:block;width:100%}'
+      +'@media print{.hcat__ad{display:none!important}}';
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function fill(el){
+    try{
+      if(!el || el.getAttribute('data-kpcatad')==='1') return;
+      el.setAttribute('data-kpcatad','1');
+      gmCss();
+      if(hdState()!=='free'){ el.hidden=true; el.classList.remove('is-filled'); return; }
+      var prov=g.KPDisplay||g.KPV15;
+      if(!prov || typeof prov.request!=='function'){ el.hidden=true; return; }
+      var host=document.createElement('div'); host.className='hcat__adhost';
+      var ins=document.createElement('ins'); ins.style.display='block';
+      ins.setAttribute('data-ad-client',HD_CLIENT); ins.setAttribute('data-ad-slot',HD_SLOT);
+      ins.setAttribute('data-ad-format','horizontal'); ins.setAttribute('data-full-width-responsive','false');
+      el.appendChild(host); host.appendChild(ins);
+      prov.request(host, ins, function(){ return hdState()!=='free' || !el.isConnected; }, function(ok){
+        if(!ok){ try{ el.hidden=true; el.classList.remove('is-filled'); host.remove(); }catch(e0){} return; }
+        el.hidden=false; el.classList.add('is-filled');
+        try{ var h=Math.max(50,Math.min(100,el.getBoundingClientRect().height||60)); el.style.minHeight=h+'px'; }catch(e1){}
+      });
+    }catch(e){ }
+  }
+  g.KPHubCatAd=fill;
+  /* 허브 분류 섹션이 나중에 다시 그려질 때를 대비해 주기 점검(가벼움) */
+  try{ setInterval(function(){ var l=document.querySelectorAll('.hcat__ad'); for(var i=0;i<l.length;i++) if(l[i].getAttribute('data-kpcatad')!=='1') fill(l[i]); }, 1500); }catch(e2){}
+})();

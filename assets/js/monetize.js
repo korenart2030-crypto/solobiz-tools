@@ -1330,7 +1330,7 @@
   /* W152-BANNER-20261224 (#73855) — 리더·상세 배너 문구 전면 정리:
      제목(l1) · 부제(l2) · 버튼(guest/login) · 각주(REF_ABUSE_NOTE) 4단 구조, 이모지 0, 같은 규칙 문장 중복 0, 7개국 현지화.
      INVITE_SUB_NOTE 는 구버전 호환용(이제 배너에서는 l2 를 그대로 쓴다). */
-  var INVITE_SUB_NOTE = {"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 무료 회원 혜택 3장을 드려요. 모든 게임의 무료 보기 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、無料閲覧が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張免費閱讀，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 lecture gratuite et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."};
+  var INVITE_SUB_NOTE = {"ko":"내 링크로 친구도 무료 회원가입을 할 수 있어요. 다양한 콘텐츠를 함께 무료로 이용해 보세요. 초대 인원은 제한이 없어요.","en":"Friends can sign up free through your link. Enjoy varied content free together — invite as many friends as you like.","ja":"あなたのリンクから友だちも無料登録できます。多彩なコンテンツを無料で一緒に楽しみましょう。招待人数に上限はありません。","zh":"朋友可以透過您的連結免費註冊。一起多元內容免費使用吧，邀請人數不限。","de":"Freunde können sich über deinen Link kostenlos registrieren. Genießt vielfältige Inhalte gemeinsam gratis – lade so viele Freunde ein, wie du magst.","fr":"Tes amis peuvent s’inscrire gratuitement via ton lien. Profitez ensemble de contenus variés gratuits — invite autant d’amis que tu veux.","es":"Tus amigos pueden registrarse gratis con tu enlace. Disfruta con ellos de contenido variado gratis: invita a todos los amigos que quieras."};
 
 
 
@@ -1341,29 +1341,29 @@
 
 
   var REF_ABUSE_NOTE = {
-    "ko": "친구가 내 링크로 무료 가입을 마치면 무료 회원 혜택 3장이 바로 들어와요.",
-    "en": "When a friend finishes free sign-up through your link, 3 book passes arrive right away.",
-    "ja": "友だちがあなたのリンクから無料登録を完了すると、無料閲覧3枚がすぐに入ります。",
-    "zh": "朋友透過你的連結完成免費註冊後，3 張免費閱讀會立刻入帳。",
-    "de": "Sobald ein Freund sich über Ihren Link kostenlos anmeldet, erhalten Sie sofort 3 Lesepässe.",
-    "fr": "Dès qu’un ami termine son inscription gratuite via votre lien, vous recevez aussitôt 3 lecture gratuite.",
-    "es": "En cuanto un amigo completa su registro gratis con tu enlace, recibes al instante 3 pases de lectura."
+    "ko": "친구가 내 링크로 무료 회원가입을 마치면 함께 다양한 콘텐츠를 무료로 이용할 수 있어요.",
+    "en": "When a friend signs up free through your link, you can both enjoy varied content free.",
+    "ja": "友だちがあなたのリンクから無料登録を完了すると、一緒に多彩なコンテンツを無料で利用できます。",
+    "zh": "朋友透過你的連結完成免費註冊後，你們可以一起多元內容免費使用。",
+    "de": "Sobald ein Freund sich über deinen Link kostenlos anmeldet, könnt ihr gemeinsam vielfältige Inhalte gratis nutzen.",
+    "fr": "Dès qu’un ami s’inscrit gratuitement via ton lien, vous profitez tous les deux de contenus variés gratuits.",
+    "es": "Cuando un amigo se registra gratis con tu enlace, ambos disfrutáis de contenido variado gratis."
   };
   var PICKLE_INVITE_TXT = {
     ko: {
-      l1: "무료 무료 회원 혜택 5장 보유 중",
-      guest: "이메일 등록하고 공유 링크 받기",
-      login: "내 공유 링크 복사하기"
+      l1: "친구에게 놀이터 소개하기",
+      guest: "이메일 가입하고 초대 링크 받기",
+      login: "내 초대 링크 복사하기"
     }
   };
   var EMAIL_INVITE_TXT = {
-    ko: { l1: "무료 가입", l2: "내 링크로 친구가 무료 회원가입을 마칠 때마다 무료 회원 혜택 3장을 드려요. 모든 게임의 무료 보기 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.", guest: "이메일 등록하고 공유 링크 받기", login: "내 공유 링크 복사하기" },
-    en: { l1: "Sign up for free", l2: "For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.", guest: "Sign up & get my invite link", login: "Copy my invite link" },
-    ja: { l1: "無料で登録", l2: "紹介リンクから友だちが無料登録するたびに、無料閲覧が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。", guest: "メール登録して招待リンクを受け取る", login: "招待リンクをコピー" },
-    zh: { l1: "免費註冊", l2: "每有一位朋友透過您的連結免費註冊，您就能獲得 3 張免費閱讀，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。", guest: "信箱註冊並領取邀請連結", login: "複製我的邀請連結" },
-    de: { l1: "Kostenlos registrieren", l2: "Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.", guest: "Kostenlos anmelden & Einladungslink erhalten", login: "Meinen Einladungslink kopieren" },
-    fr: { l1: "Inscription gratuite", l2: "Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 lecture gratuite et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.", guest: "S’inscrire et recevoir mon lien d’invitation", login: "Copier mon lien d’invitation" },
-    es: { l1: "Regístrate gratis", l2: "Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.", guest: "Regístrate y recibe mi enlace de invitación", login: "Copiar mi enlace de invitación" }
+    ko: { l1: "무료로 초대하기", l2: "내 링크로 친구도 무료 회원가입을 할 수 있어요. 다양한 콘텐츠를 함께 무료로 이용해 보세요. 초대 인원은 제한이 없어요.", guest: "이메일 가입하고 초대 링크 받기", login: "내 초대 링크 복사하기" },
+    en: { l1: "Invite for free", l2: "Friends can sign up free through your link. Enjoy varied content free together — invite as many friends as you like.", guest: "Sign up by email & get my invite link", login: "Copy my invite link" },
+    ja: { l1: "無料で招待", l2: "あなたのリンクから友だちも無料登録できます。多彩なコンテンツを無料で一緒に楽しみましょう。招待人数に上限はありません。", guest: "メールで登録して招待リンクを受け取る", login: "招待リンクをコピー" },
+    zh: { l1: "免費邀請", l2: "朋友可以透過您的連結免費註冊。一起多元內容免費使用吧，邀請人數不限。", guest: "用電子郵件註冊並領取邀請連結", login: "複製我的邀請連結" },
+    de: { l1: "Gratis einladen", l2: "Freunde können sich über deinen Link kostenlos registrieren. Genießt vielfältige Inhalte gemeinsam gratis – lade so viele Freunde ein, wie du magst.", guest: "Per E-Mail registrieren & Einladungslink holen", login: "Meinen Einladungslink kopieren" },
+    fr: { l1: "Inviter gratuitement", l2: "Tes amis peuvent s’inscrire gratuitement via ton lien. Profitez ensemble de contenus variés gratuits — invite autant d’amis que tu veux.", guest: "S’inscrire par e-mail et recevoir mon lien d’invitation", login: "Copier mon lien d’invitation" },
+    es: { l1: "Invitar gratis", l2: "Tus amigos pueden registrarse gratis con tu enlace. Disfruta con ellos de contenido variado gratis: invita a todos los amigos que quieras.", guest: "Regístrate por correo y recibe tu enlace de invitación", login: "Copiar mi enlace de invitación" }
   };  /* W152-BANNER 7개국 */
   function pickleVerifiedRemaining() {
     try {
@@ -2432,7 +2432,7 @@
   };
 
   /* ① 무료 열람·보관 — 잠금 창·잠금 경계의 무료 블록 문구 (4개국 현지어, 2026-12-21 정리) */
-  var GATE_INVITE_TXT={"ko":{"head":"게임의 모든 무료 보기","aux":"함께 보기","mailT":"무료 이메일 로그인","mailS":"무료 이메일 로그인","mailBtn":"무료 이메일 로그인","friendT":"함께 보기","friendS":"내 링크로 친구가 무료 회원가입을 마칠 때마다 무료 회원 혜택 3장을 드려요. 모든 게임의 무료 보기 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","guest":"무료 이메일 로그인","inline":"내 링크로 친구가 무료 회원가입을 마칠 때마다 무료 회원 혜택 3장을 드려요. 모든 게임의 무료 보기 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요."},"en":{"head":"Unlock all game levels","aux":"Invite friends","mailT":"Sign in free with email","mailS":"Sign in free with email","mailBtn":"Sign in free with email","friendT":"Invite friends","friendS":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","guest":"Sign in free with email","inline":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like."},"ja":{"head":"全ゲームの全難易度を解放","aux":"友だちを招待","mailT":"メールで無料ログイン","mailS":"メールで無料ログイン","mailBtn":"メールで無料ログイン","friendT":"友だちを招待","friendS":"紹介リンクから友だちが無料登録するたびに、無料閲覧が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","guest":"メールで無料ログイン","inline":"紹介リンクから友だちが無料登録するたびに、無料閲覧が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。"},"zh":{"head":"解鎖所有遊戲的全部難度","aux":"邀請朋友","mailT":"使用電子郵件免費登入","mailS":"使用電子郵件免費登入","mailBtn":"使用電子郵件免費登入","friendT":"邀請朋友","friendS":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張免費閱讀，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","guest":"使用電子郵件免費登入","inline":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張免費閱讀，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。"},"de":{"head":"Alle Spielstufen freischalten","aux":"Freunde einladen","mailT":"Kostenlos per E-Mail anmelden","mailS":"Kostenlos per E-Mail anmelden","mailBtn":"Kostenlos per E-Mail anmelden","friendT":"Freunde einladen","friendS":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","guest":"Kostenlos per E-Mail anmelden","inline":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen."},"fr":{"head":"Débloquer tous les niveaux de jeu","aux":"Inviter des amis","mailT":"Connexion gratuite par e-mail","mailS":"Connexion gratuite par e-mail","mailBtn":"Connexion gratuite par e-mail","friendT":"Inviter des amis","friendS":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 lecture gratuite et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","guest":"Connexion gratuite par e-mail","inline":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 lecture gratuite et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez."},"es":{"head":"Desbloquea todos los niveles de juego","aux":"Invita a tus amigos","mailT":"Inicia sesión gratis con tu correo","mailS":"Inicia sesión gratis con tu correo","mailBtn":"Inicia sesión gratis con tu correo","friendT":"Invita a tus amigos","friendS":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.","guest":"Inicia sesión gratis con tu correo","inline":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."}};
+  var GATE_INVITE_TXT={"ko":{"head":"게임의 모든 무료 보기","aux":"함께 보기","mailT":"무료 이메일 로그인","mailS":"무료 이메일 로그인","mailBtn":"무료 이메일 로그인","friendT":"함께 보기","friendS":"내 링크로 친구도 무료 회원가입을 할 수 있어요. 다양한 콘텐츠를 함께 무료로 이용해 보세요. 초대 인원은 제한이 없어요.","guest":"무료 이메일 로그인","inline":"내 링크로 친구도 무료 회원가입을 할 수 있어요. 다양한 콘텐츠를 함께 무료로 이용해 보세요. 초대 인원은 제한이 없어요."},"en":{"head":"Unlock all game levels","aux":"Invite friends","mailT":"Sign in free with email","mailS":"Sign in free with email","mailBtn":"Sign in free with email","friendT":"Invite friends","friendS":"Friends can sign up free through your link. Enjoy varied content free together — invite as many friends as you like.","guest":"Sign in free with email","inline":"Friends can sign up free through your link. Enjoy varied content free together — invite as many friends as you like."},"ja":{"head":"全ゲームの全難易度を解放","aux":"友だちを招待","mailT":"メールで無料ログイン","mailS":"メールで無料ログイン","mailBtn":"メールで無料ログイン","friendT":"友だちを招待","friendS":"あなたのリンクから友だちも無料登録できます。多彩なコンテンツを無料で一緒に楽しみましょう。招待人数に上限はありません。","guest":"メールで無料ログイン","inline":"あなたのリンクから友だちも無料登録できます。多彩なコンテンツを無料で一緒に楽しみましょう。招待人数に上限はありません。"},"zh":{"head":"解鎖所有遊戲的全部難度","aux":"邀請朋友","mailT":"使用電子郵件免費登入","mailS":"使用電子郵件免費登入","mailBtn":"使用電子郵件免費登入","friendT":"邀請朋友","friendS":"朋友可以透過您的連結免費註冊。一起多元內容免費使用吧，邀請人數不限。","guest":"使用電子郵件免費登入","inline":"朋友可以透過您的連結免費註冊。一起多元內容免費使用吧，邀請人數不限。"},"de":{"head":"Alle Spielstufen freischalten","aux":"Freunde einladen","mailT":"Kostenlos per E-Mail anmelden","mailS":"Kostenlos per E-Mail anmelden","mailBtn":"Kostenlos per E-Mail anmelden","friendT":"Freunde einladen","friendS":"Freunde können sich über deinen Link kostenlos registrieren. Genießt vielfältige Inhalte gemeinsam gratis – lade so viele Freunde ein, wie du magst.","guest":"Kostenlos per E-Mail anmelden","inline":"Freunde können sich über deinen Link kostenlos registrieren. Genießt vielfältige Inhalte gemeinsam gratis – lade so viele Freunde ein, wie du magst."},"fr":{"head":"Débloquer tous les niveaux de jeu","aux":"Inviter des amis","mailT":"Connexion gratuite par e-mail","mailS":"Connexion gratuite par e-mail","mailBtn":"Connexion gratuite par e-mail","friendT":"Inviter des amis","friendS":"Tes amis peuvent s’inscrire gratuitement via ton lien. Profitez ensemble de contenus variés gratuits — invite autant d’amis que tu veux.","guest":"Connexion gratuite par e-mail","inline":"Tes amis peuvent s’inscrire gratuitement via ton lien. Profitez ensemble de contenus variés gratuits — invite autant d’amis que tu veux."},"es":{"head":"Desbloquea todos los niveles de juego","aux":"Invita a tus amigos","mailT":"Inicia sesión gratis con tu correo","mailS":"Inicia sesión gratis con tu correo","mailBtn":"Inicia sesión gratis con tu correo","friendT":"Invita a tus amigos","friendS":"Tus amigos pueden registrarse gratis con tu enlace. Disfruta con ellos de contenido variado gratis: invita a todos los amigos que quieras.","guest":"Inicia sesión gratis con tu correo","inline":"Tus amigos pueden registrarse gratis con tu enlace. Disfruta con ellos de contenido variado gratis: invita a todos los amigos que quieras."}};
 
 
 
@@ -2850,7 +2850,7 @@
      · 단권 구매·구독하기는 항상 노출(구매 블록 유지)
      · 비구독자에게만 맨 아래 1줄 구독 추천(구독자는 0건) */
   var KP_GATE_EARN_TXT = window.KP_GATE_EARN_TXT = {"ko":"🎫 무료 무료 회원 혜택 받고 바로 전체 보기","en":"🎫 Get a free reading and read it all","ja":"🎫 無料無料閲覧を受け取って全文読む","zh":"🎫 領取免費免費閱讀，立即讀全書","de":"🎫 Gratis-Gratis-Lesemodus holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
-  var KP_GATE_ZERO_HEADER = window.KP_GATE_ZERO_HEADER = {"ko":{"title":"무료 회원 혜택이 아직 없어요 — 무료로 받아 바로 보세요","sub":"편한 방법 하나를 고르시면 돼요.","c1":{"t":"① 무료 AI 가입","d":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 무료 회원 혜택 5장과 모든 게임 무료 보기 7일을 드려요. 계정당 한 번 받을 수 있어요.","b":"무료 시작하고 5장 받기"},"c2":{"t":"② 함께 보기 — 인원 제한 없음","d":"내 링크로 친구가 무료 가입을 마칠 때마다 무료 회원 혜택 3장을 드려요.","b":"내 공유 링크 복사하기"},"c3":{"t":"③ 광고 없이 보기","d":"월 구독으로 모든 책·웹툰을 광고 없이 보거나, 이 책만 단권으로 구매하세요.","b":"구독·단권 보기"}},"en":{"title":"No passes yet — get one free and read right away","sub":"Pick whichever way is easiest for you.","c1":{"t":"① Free AI sign-up","d":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","b":"Start mission · get 5 passes"},"c2":{"t":"② Invite friends — no limit","d":"For each friend who finishes free sign-up through your link, you get 3 book passes.","b":"Copy my invite link"},"c3":{"t":"③ Read ad-free","d":"Subscribe monthly to read every book and webtoon ad-free, or buy just this book.","b":"See plans & buy this book"}},"ja":{"title":"無料閲覧がまだありません — 無料で受け取ってすぐ読みましょう","sub":"いちばん簡単な方法を1つ選んでください。","c1":{"t":"① 無料AI登録","d":"無料会員登録を終えてこのページに戻ると、無料閲覧5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","b":"ミッションを始めて5枚もらう"},"c2":{"t":"② 友だちを招待 — 人数制限なし","d":"紹介リンクから友だちが無料登録を完了するたびに、無料閲覧が3枚もらえます。","b":"招待リンクをコピー"},"c3":{"t":"③ 広告なしで読む","d":"月額サブスクで全書籍・ウェブトゥーンを広告なしで読むか、この本だけ単冊で購入できます。","b":"サブスク・単冊を見る"}},"zh":{"title":"還沒有免費閱讀 — 免費領取後立即閱讀","sub":"挑一個最方便的方式就好。","c1":{"t":"① 合作夥伴任務","d":"完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。","b":"開始任務領 5 張"},"c2":{"t":"② 邀請朋友 — 人數不限","d":"每有一位朋友透過你的連結完成免費註冊，你就能獲得 3 張免費閱讀。","b":"複製我的邀請連結"},"c3":{"t":"③ 免廣告閱讀","d":"用月訂閱免廣告閱讀所有書籍與條漫，或只買這本書。","b":"看訂閱與單本購買"}},"de":{"title":"Noch keine Lesepässe – holen Sie sich gratis einen und lesen Sie sofort weiter","sub":"Wählen Sie einfach den Weg, der Ihnen am bequemsten ist.","c1":{"t":"① Partner-Aufgabe","d":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","b":"Mission starten · 5 Pässe erhalten"},"c2":{"t":"② Freunde einladen – ohne Begrenzung","d":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe.","b":"Meinen Einladungslink kopieren"},"c3":{"t":"③ Werbefrei lesen","d":"Mit dem Monatsabo lesen Sie alle Bücher und Webtoons werbefrei – oder kaufen Sie nur dieses Buch.","b":"Tarife & Einzelkauf ansehen"}},"fr":{"title":"Pas encore de pass — prenez-en un gratuitement et lisez tout de suite","sub":"Choisissez simplement la façon la plus pratique pour vous.","c1":{"t":"① Mission partenaire","d":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","b":"Lancer la mission · 5 pass"},"c2":{"t":"② Inviter des amis — sans limite","d":"Chaque ami qui termine son inscription gratuite via votre lien vous rapporte 3 lecture gratuite.","b":"Copier mon lien d’invitation"},"c3":{"t":"③ Lire sans publicité","d":"Avec l’abonnement mensuel, lisez tous les livres et webtoons sans pub — ou achetez seulement ce livre.","b":"Voir les offres et l’achat du livre"}},"es":{"title":"Aún no tienes pases — consigue uno gratis y lee al instante","sub":"Elige la opción que te resulte más fácil.","c1":{"t":"① Misión de socio","d":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","b":"Empezar misión y recibir 5 pases"},"c2":{"t":"② Invita a tus amigos — sin límite","d":"Por cada amigo que complete su registro gratis con tu enlace, recibes 3 pases de lectura.","b":"Copiar mi enlace de invitación"},"c3":{"t":"③ Leer sin anuncios","d":"Con la suscripción mensual lees todos los libros y webtoons sin anuncios, o compra solo este libro.","b":"Ver planes y comprar este libro"}}};
+  var KP_GATE_ZERO_HEADER = window.KP_GATE_ZERO_HEADER = {"ko":{"title":"무료 회원 혜택이 아직 없어요 — 무료로 받아 바로 보세요","sub":"편한 방법 하나를 고르시면 돼요.","c1":{"t":"① 무료 AI 가입","d":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 무료 회원 혜택 5장과 모든 게임 무료 보기 7일을 드려요. 계정당 한 번 받을 수 있어요.","b":"무료 시작하고 5장 받기"},"c2":{"t":"② 함께 보기 — 인원 제한 없음","d":"내 링크로 친구도 무료 회원가입을 할 수 있어요. 다양한 콘텐츠를 함께 무료로 이용해 보세요.","b":"내 공유 링크 복사하기"},"c3":{"t":"③ 광고 없이 보기","d":"월 구독으로 모든 책·웹툰을 광고 없이 보거나, 이 책만 단권으로 구매하세요.","b":"구독·단권 보기"}},"en":{"title":"No passes yet — get one free and read right away","sub":"Pick whichever way is easiest for you.","c1":{"t":"① Free AI sign-up","d":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","b":"Start mission · get 5 passes"},"c2":{"t":"② Invite friends — no limit","d":"Friends can sign up free through your link. Enjoy varied content free together.","b":"Copy my invite link"},"c3":{"t":"③ Read ad-free","d":"Subscribe monthly to read every book and webtoon ad-free, or buy just this book.","b":"See plans & buy this book"}},"ja":{"title":"無料閲覧がまだありません — 無料で受け取ってすぐ読みましょう","sub":"いちばん簡単な方法を1つ選んでください。","c1":{"t":"① 無料AI登録","d":"無料会員登録を終えてこのページに戻ると、無料閲覧5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","b":"ミッションを始めて5枚もらう"},"c2":{"t":"② 友だちを招待 — 人数制限なし","d":"あなたのリンクから友だちも無料登録できます。多彩なコンテンツを無料で一緒に楽しみましょう。","b":"招待リンクをコピー"},"c3":{"t":"③ 広告なしで読む","d":"月額サブスクで全書籍・ウェブトゥーンを広告なしで読むか、この本だけ単冊で購入できます。","b":"サブスク・単冊を見る"}},"zh":{"title":"還沒有免費閱讀 — 免費領取後立即閱讀","sub":"挑一個最方便的方式就好。","c1":{"t":"① 合作夥伴任務","d":"完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。","b":"開始任務領 5 張"},"c2":{"t":"② 邀請朋友 — 人數不限","d":"朋友可以透過你的連結免費註冊。一起多元內容免費使用吧。","b":"複製我的邀請連結"},"c3":{"t":"③ 免廣告閱讀","d":"用月訂閱免廣告閱讀所有書籍與條漫，或只買這本書。","b":"看訂閱與單本購買"}},"de":{"title":"Noch keine Lesepässe – holen Sie sich gratis einen und lesen Sie sofort weiter","sub":"Wählen Sie einfach den Weg, der Ihnen am bequemsten ist.","c1":{"t":"① Partner-Aufgabe","d":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","b":"Mission starten · 5 Pässe erhalten"},"c2":{"t":"② Freunde einladen – ohne Begrenzung","d":"Freunde können sich über deinen Link kostenlos registrieren. Genießt vielfältige Inhalte gemeinsam gratis.","b":"Meinen Einladungslink kopieren"},"c3":{"t":"③ Werbefrei lesen","d":"Mit dem Monatsabo lesen Sie alle Bücher und Webtoons werbefrei – oder kaufen Sie nur dieses Buch.","b":"Tarife & Einzelkauf ansehen"}},"fr":{"title":"Pas encore de pass — prenez-en un gratuitement et lisez tout de suite","sub":"Choisissez simplement la façon la plus pratique pour vous.","c1":{"t":"① Mission partenaire","d":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","b":"Lancer la mission · 5 pass"},"c2":{"t":"② Inviter des amis — sans limite","d":"Tes amis peuvent s’inscrire gratuitement via ton lien. Profitez ensemble de contenus variés gratuits.","b":"Copier mon lien d’invitation"},"c3":{"t":"③ Lire sans publicité","d":"Avec l’abonnement mensuel, lisez tous les livres et webtoons sans pub — ou achetez seulement ce livre.","b":"Voir les offres et l’achat du livre"}},"es":{"title":"Aún no tienes pases — consigue uno gratis y lee al instante","sub":"Elige la opción que te resulte más fácil.","c1":{"t":"① Misión de socio","d":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","b":"Empezar misión y recibir 5 pases"},"c2":{"t":"② Invita a tus amigos — sin límite","d":"Tus amigos pueden registrarse gratis con tu enlace. Disfruta con ellos de contenido variado gratis.","b":"Copiar mi enlace de invitación"},"c3":{"t":"③ Leer sin anuncios","d":"Con la suscripción mensual lees todos los libros y webtoons sin anuncios, o compra solo este libro.","b":"Ver planes y comprar este libro"}}};
   var KP_EARLY_RETURN_TXT = window.KP_EARLY_RETURN_TXT = {"ko":"아직 무료 회원가입이 완료되지 않은 것 같아요 — 가입을 마친 뒤 이 페이지로 다시 돌아와 주세요.","en":"It looks like free sign-up isn’t finished yet — please complete sign-up and come back to this page.","ja":"まだ無料会員登録が完了していないようです — 登録を終えてからこのページに戻ってきてください。","zh":"看來尚未完成免費註冊 — 請完成註冊後再回到本頁。","de":"Die kostenlose Registrierung scheint noch nicht abgeschlossen zu sein — schließen Sie die Anmeldung ab und kehren Sie dann auf diese Seite zurück.","fr":"L’inscription gratuite ne semble pas encore terminée — terminez-la puis revenez sur cette page.","es":"Parece que aún no terminaste el registro gratuito — complétalo y vuelve a esta página."};
   var KP_GATE_CREDIT_TXT = {
     ko: '🎫 무료 회원 혜택 1장 쓰고 바로 전체 보기 ({N}장 → {M}장)',
@@ -5698,4 +5698,114 @@
   window.addEventListener('pagehide', stop);
   window.addEventListener('hashchange', stop);
   window.addEventListener('popstate', stop);
+})();
+
+/* ============================================================
+   2027-01-02 · [#131856] 무료 책 리더 '소장' 버튼 — 인페이지 안내 팝업
+   · 리더(/read/...)에서 '소장' 링크를 직접 누른 경우에만 연다 (일반 목차·챕터·읽기: 팝업 0건)
+   · "단권 구매" → 기존 KORENART_SUB_MODAL.openBuy(slug) 3단 구매/구독 핸들러
+   · "월간 구독 (₩2,900 현지가)" → 기존 KORENART_SUB_MODAL.openBuy({lang}) 구독 핸들러
+   ============================================================ */
+(function () {
+  if (!/^\/read\//.test(location.pathname || '')) return;
+  if (window.__kpOwnPop) return; window.__kpOwnPop = 1;
+  var TX = {
+    ko: { title: '📖 PDF·EPUB 파일로 소장하기', body: '광고 없는 PDF·EPUB 파일로 다운로드해 소장하시려면 단권 구매 또는 월간 구독을 이용해 주세요.', single: '단권 구매', sub: '월간 구독 (₩2,900)', close: '닫기' },
+    en: { title: '📖 Keep it as a PDF·EPUB file', body: 'To download an ad-free PDF·EPUB file and keep it, please choose a single purchase or the monthly subscription.', single: 'Buy this book', sub: 'Monthly ($2.20)', close: 'Close' },
+    ja: { title: '📖 PDF・EPUBファイルで保存する', body: '広告なしのPDF・EPUBファイルをダウンロードして保存するには、単巻購入または月額プランをご利用ください。', single: '単巻購入', sub: '月額プラン（¥360）', close: '閉じる' },
+    zh: { title: '📖 用 PDF·EPUB 檔案收藏', body: '想下載無廣告的 PDF·EPUB 檔案收藏，請選擇單本購買或月繳方案。', single: '單本購買', sub: '月繳方案（NT$80）', close: '關閉' },
+    de: { title: '📖 Als PDF-/EPUB-Datei behalten', body: 'Um eine werbefreie PDF-/EPUB-Datei herunterzuladen und zu behalten, wähle einen Einzelkauf oder das Monatsabo.', single: 'Einzelkauf', sub: 'Monatlich (2,10 €)', close: 'Schließen' },
+    fr: { title: '📖 Conserver en fichier PDF·EPUB', body: 'Pour télécharger et conserver un fichier PDF·EPUB sans publicité, choisissez l’achat à l’unité ou l’abonnement mensuel.', single: 'Achat à l’unité', sub: 'Mensuel (2,10 €)', close: 'Fermer' },
+    es: { title: '📖 Guardar como archivo PDF·EPUB', body: 'Para descargar y guardar un archivo PDF·EPUB sin anuncios, elige la compra individual o la suscripción mensual.', single: 'Compra individual', sub: 'Mensual (2,10 €)', close: 'Cerrar' }
+  };
+  function lang() {
+    var l = String((document.documentElement && document.documentElement.getAttribute('data-lang')) || window.KP_LANG || 'ko').toLowerCase();
+    if (l.indexOf('zh') === 0) l = 'zh';
+    return TX[l] ? l : 'ko';
+  }
+  function css() {
+    if (document.getElementById('kp-ownpop-css')) return;
+    var st = document.createElement('style'); st.id = 'kp-ownpop-css';
+    st.textContent = '.kp-ownpop{position:fixed;inset:0;z-index:99950;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(12,20,38,.55);box-sizing:border-box}'
+      + '.kp-ownpop[hidden]{display:none!important}'
+      + '.kp-ownpop__box{position:relative;width:100%;max-width:360px;box-sizing:border-box;background:#fff;border:2px solid #1e3a8a;border-radius:20px;box-shadow:0 18px 50px -12px rgba(0,0,0,.5);padding:18px 16px 14px;text-align:center;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:#14232B}'
+      + '.kp-ownpop__x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#eef2f9;color:#1e3a8a;font-size:20px;font-weight:900;line-height:1;cursor:pointer}'
+      + '.kp-ownpop__t{margin:2px 28px 8px;font-size:18px;font-weight:900;line-height:1.3;color:#14232B;word-break:keep-all}'
+      + '.kp-ownpop__d{margin:0 0 14px;font-size:15px;font-weight:600;line-height:1.5;color:#334155;word-break:keep-all}'
+      + '.kp-ownpop__b{display:flex;flex-direction:column;gap:8px}'
+      + '.kp-ownpop__btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border-radius:14px;font-size:16px;font-weight:900;line-height:1.2;text-decoration:none;cursor:pointer;box-sizing:border-box;width:100%}'
+      + '.kp-ownpop__btn--single{background:#1e3a8a;color:#fff;border:2px solid #16306e}'
+      + '.kp-ownpop__btn--sub{background:#fff;color:#1e3a8a;border:2px solid #1e3a8a}'
+      + '.kp-ownpop__close{margin-top:8px;background:transparent;border:0;color:#64748b;font-size:14px;font-weight:700;cursor:pointer;padding:8px 12px;min-height:40px}'
+      + 'html.kp-ownpop-open{overflow:hidden}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  var overlay = null, lastFocus = null;
+  function close() {
+    if (!overlay) return;
+    overlay.hidden = true; overlay.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('kp-ownpop-open');
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
+  }
+  function open(slug, detailHref) {
+    css();
+    var t = TX[lang()];
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'kp-ownpop'; overlay.className = 'kp-ownpop'; overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-labelledby', 'kp-ownpop-title');
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+      document.body.appendChild(overlay);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.keyCode === 27) close(); });
+    }
+    overlay.innerHTML = '';
+    var box = document.createElement('div'); box.className = 'kp-ownpop__box';
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'kp-ownpop__x'; x.setAttribute('aria-label', t.close); x.textContent = '×';
+    x.addEventListener('click', close); box.appendChild(x);
+    var h = document.createElement('h2'); h.className = 'kp-ownpop__t'; h.id = 'kp-ownpop-title'; h.textContent = t.title; box.appendChild(h);
+    var p = document.createElement('p'); p.className = 'kp-ownpop__d'; p.textContent = t.body; box.appendChild(p);
+    var wrap = document.createElement('div'); wrap.className = 'kp-ownpop__b';
+    var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'kp-ownpop__btn kp-ownpop__btn--single'; b1.setAttribute('data-kp-ownpop', 'single'); b1.textContent = t.single;
+    b1.addEventListener('click', function () {
+      close();
+      try {
+        if (window.KORENART_SUB_MODAL && typeof window.KORENART_SUB_MODAL.openBuy === 'function') { window.KORENART_SUB_MODAL.openBuy({ slug: slug, lang: lang() }); return; }
+      } catch (e) {}
+      if (detailHref) location.href = detailHref;
+    });
+    var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'kp-ownpop__btn kp-ownpop__btn--sub'; b2.setAttribute('data-kp-ownpop', 'sub'); b2.textContent = t.sub;
+    b2.addEventListener('click', function () {
+      close();
+      try {
+        if (window.KORENART_SUB_MODAL && typeof window.KORENART_SUB_MODAL.openBuy === 'function') { window.KORENART_SUB_MODAL.openBuy({ lang: lang() }); return; }
+      } catch (e) {}
+      if (detailHref) location.href = detailHref;
+    });
+    wrap.appendChild(b1); wrap.appendChild(b2); box.appendChild(wrap);
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'kp-ownpop__close'; c.setAttribute('data-kp-ownpop', 'close'); c.textContent = t.close;
+    c.addEventListener('click', close); box.appendChild(c);
+    overlay.appendChild(box);
+    lastFocus = document.activeElement;
+    overlay.hidden = false; overlay.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('kp-ownpop-open');
+    try { b1.focus(); } catch (e) {}
+  }
+  function slugOf(href, a) {
+    var m = String(href || '').match(/\/store\/p\/(?:ko|en|ja|zh|de|fr|es)\/([A-Za-z0-9_-]+?)(?:\.html)?(?:[?#]|$)/);
+    if (m) return m[1];
+    var mm = String(location.pathname).match(/^\/read\/([A-Za-z0-9_-]+)/);
+    return mm ? mm[1] : '';
+  }
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1) return;
+    var t = ev.target; var a = (t && t.closest) ? t.closest('a[href]') : null;
+    if (!a) return;
+    var txt = (a.textContent || '');
+    var href = a.getAttribute('href') || '';
+    var isAdFallback = a.classList && a.classList.contains('mz-adfallback__a');
+    if (!(a.id === 'store' || isAdFallback || /소장/.test(txt))) return;
+    if (!/\/store\/p\/|\.\.\/store\/p\/|^https?:\/\/(?:www\.)?korenart\.kr\/store\/p\//.test(href)) return;
+    ev.preventDefault(); ev.stopPropagation();
+    open(slugOf(href, a), a.href);
+  }, true);
 })();

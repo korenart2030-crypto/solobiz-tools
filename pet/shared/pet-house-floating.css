@@ -480,3 +480,12 @@ html body #kphFloat .kp-life .kp-life-amt,.kphl-log .kp-life-amt{white-space:now
 /* 2027-01-02 compact snack badge — '🦴 N' 를 개집(52px) 정중앙 아래 정렬, 360px 우측 잘림 0 · 비로그인 '무료'도 안쪽 */
 html body #kphFloat.kphf:not([data-lf-dock]) .kphf-cap{width:52px!important;overflow:visible!important;align-items:center!important}
 html body #kphFloat.kphf .kphf-ticket{max-width:none!important;height:auto!important;min-height:44px!important;padding:0 8px!important;font-size:15px!important;line-height:1!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;box-sizing:border-box!important;justify-content:center!important}
+
+/* ============================================================================
+   2027-01-02 (#131877 · #132034 · #132046 · #132088)
+   · 플레이 중(body.playing)에는 반려친구 플로팅(#kphFloat)을 숨긴다 → [×] 닫기 버튼을 가리지 않는다
+   · 우측 66px 자리 예약을 없애 게임 헤더·머니바·상단 카드가 가로 100% 대칭이 된다
+   ============================================================================ */
+body.playing #kphFloat.kphf{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html body.playing:has(#kphFloat) #gameview :is(.gv-top,#gv-stagebar,#gv-roombar){margin-right:0!important;width:auto!important;max-width:none!important}
+html body.playing:has(#kphFloat) #gameview #gv-ad-top[data-kp-band]{max-width:none!important;width:100%!important;align-self:stretch!important}
