@@ -1397,10 +1397,6 @@
 
   var OFFER_DONE_KEY = ("korenart_offer_done_v1" + '_' + currentLang());
   var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
-  var OFFER_MORE_TXT = {
-    ko: "↻ 다른 미션 보기", en: "↻ Show another offer", ja: "↻ 別のミッションを見る", zh: "↻ 查看另一個任務",
-    de: "↻ Anderes Angebot anzeigen", fr: "↻ Voir une autre offre", es: "↻ Ver otra oferta"
-  };
   function offerBaseLang(lang) {
     var s = String(lang || "").toLowerCase();
     if (s.indexOf("zh") === 0) return "zh";
@@ -2652,7 +2648,6 @@
     row.textContent = '';
   }
 
-  var REFW={"ko":{"badge":"친구 초대","title":"무료 이메일 로그인","s1t":"무료 저장","s1b":"피클 · 미션 시작","s1n":"웹에서 전권 무료 보기","s2t":"무료 이메일 로그인","btn":"무료 이메일 로그인","s1tG":"무료","s1bG":"{partner} · 미션 시작","s1nG":"게임머니(냥)는 게임 전용이에요. 매일 +300만 냥","s2tG":"무료 이메일 로그인","btnG":"무료 이메일 로그인","note":"웹에서 전권 무료 보기"},"en":{"badge":"Invite friends","title":"Sign in free with email","s1t":"Save for free","s1b":"Pickle AI · Start mission","s1n":"Read the full book free online","s2t":"Sign in free with email","btn":"Sign in free with email","s1tG":"Free","s1bG":"{partner} · Start mission","s1nG":"Game coins are for games only. +3 million daily.","s2tG":"Sign in free with email","btnG":"Sign in free with email","note":"Read the full book free online"},"ja":{"badge":"友だちを招待","title":"メールで無料ログイン","s1t":"無料で保存","s1b":"ピクル AI · ミッションを始める","s1n":"ウェブで全編無料で読む","s2t":"メールで無料ログイン","btn":"メールで無料ログイン","s1tG":"無料","s1bG":"{partner} · ミッションを始める","s1nG":"ゲームマネーはゲーム専用です。毎日300万コイン追加。","s2tG":"メールで無料ログイン","btnG":"メールで無料ログイン","note":"ウェブで全編無料で読む"},"zh":{"badge":"邀請朋友","title":"使用電子郵件免費登入","s1t":"免費儲存","s1b":"合作夥伴 · 開始任務","s1n":"線上免費閱讀全書","s2t":"使用電子郵件免費登入","btn":"使用電子郵件免費登入","s1tG":"免費","s1bG":"{partner} · 開始任務","s1nG":"遊戲幣僅供遊戲使用，每天增加 300 萬枚。","s2tG":"使用電子郵件免費登入","btnG":"使用電子郵件免費登入","note":"線上免費閱讀全書"},"de":{"badge":"Freunde einladen","title":"Kostenlos per E-Mail anmelden","s1t":"Kostenlos speichern","s1b":"Partner · Aufgabe starten","s1n":"Online kostenlos lesen","s2t":"Kostenlos per E-Mail anmelden","btn":"Kostenlos per E-Mail anmelden","s1tG":"Gratis","s1bG":"{partner} · Aufgabe starten","s1nG":"Spielmünzen sind nur zum Spielen da. Täglich kommen 3 Millionen dazu.","s2tG":"Kostenlos per E-Mail anmelden","btnG":"Kostenlos per E-Mail anmelden","note":"Online kostenlos lesen"},"fr":{"badge":"Inviter des amis","title":"Connexion gratuite par e-mail","s1t":"Enregistrer gratuitement","s1b":"Partenaire · Lancer la mission","s1n":"Lire tout le livre gratuitement en ligne","s2t":"Connexion gratuite par e-mail","btn":"Connexion gratuite par e-mail","s1tG":"Gratuit","s1bG":"{partner} · Lancer la mission","s1nG":"Les pièces sont réservées aux jeux. Vous en recevez 3 millions par jour.","s2tG":"Connexion gratuite par e-mail","btnG":"Connexion gratuite par e-mail","note":"Lire tout le livre gratuitement en ligne"},"es":{"badge":"Invita a tus amigos","title":"Inicia sesión gratis con tu correo","s1t":"Guardar gratis","s1b":"Colaborador · Empezar misión","s1n":"Leer el libro completo gratis en línea","s2t":"Inicia sesión gratis con tu correo","btn":"Inicia sesión gratis con tu correo","s1tG":"Gratis","s1bG":"{partner} · Empezar misión","s1nG":"Las monedas solo sirven para jugar. Recibes 3 millones al día.","s2tG":"Inicia sesión gratis con tu correo","btnG":"Inicia sesión gratis con tu correo","note":"Leer el libro completo gratis en línea"}};
 
 
 

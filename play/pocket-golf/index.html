@@ -581,7 +581,7 @@ var I18N = {
     levelsBtn: '홀 선택',
     bestK: '최고 점수',
     progK: '진행',
-    tHint: '드래그해서 놓으면 퍼팅! ← → 와 Space도 돼요',
+    tHint: '드래그해서 놓으면 퍼팅!',
     holesTitle: '홀 선택',
     close: '닫기',
     holeK: '홀',
@@ -640,7 +640,7 @@ var I18N = {
     levelsBtn: 'Select Hole',
     bestK: 'Best Score',
     progK: 'Progress',
-    tHint: 'Drag & release to putt — or use ← → and Space',
+    tHint: 'Drag & release to putt!',
     holesTitle: 'Select Hole',
     close: 'Close',
     holeK: 'Hole',
@@ -699,7 +699,7 @@ var I18N = {
     levelsBtn: 'ホール選択',
     bestK: 'ベスト',
     progK: '進行',
-    tHint: 'ドラッグして離すとパット! ← → と Space もOK',
+    tHint: 'ドラッグして離すとパット!',
     holesTitle: 'ホール選択',
     close: '閉じる',
     holeK: 'ホール',
@@ -758,7 +758,7 @@ var I18N = {
     levelsBtn: '選擇球洞',
     bestK: '最高分',
     progK: '進度',
-    tHint: '拖動後放開即可推桿，也可用 ← → 與 Space',
+    tHint: '拖動後放開即可推桿',
     holesTitle: '選擇球洞',
     close: '關閉',
     holeK: '球洞',
@@ -817,7 +817,7 @@ var I18N = {
     levelsBtn: 'Bahn wählen',
     bestK: 'Bestwert',
     progK: 'Fortschritt',
-    tHint: 'Ziehen und loslassen zum Putten – oder ← → und Leertaste',
+    tHint: 'Ziehen und loslassen zum Putten',
     holesTitle: 'Bahn wählen',
     close: 'Schließen',
     holeK: 'Bahn',
@@ -876,7 +876,7 @@ var I18N = {
     levelsBtn: 'Choisir un trou',
     bestK: 'Record',
     progK: 'Progression',
-    tHint: 'Glisse et relâche pour putter — ou ← → et Espace',
+    tHint: 'Glisse et relâche pour putter',
     holesTitle: 'Choisir un trou',
     close: 'Fermer',
     holeK: 'Trou',
@@ -935,7 +935,7 @@ var I18N = {
     levelsBtn: 'Elegir hoyo',
     bestK: 'Récord',
     progK: 'Progreso',
-    tHint: 'Arrastra y suelta para putear, o usa ← → y Espacio',
+    tHint: 'Arrastra y suelta para putear',
     holesTitle: 'Elegir hoyo',
     close: 'Cerrar',
     holeK: 'Hoyo',
@@ -2887,18 +2887,9 @@ var PGRender = (function () {
       if ((k === 'Enter' || k === ' ') && $('#ovClear').classList.contains('show')) { e.preventDefault(); $('#btnNext').click(); }
       return;
     }
-    if (k === 'ArrowLeft') { e.preventDefault(); S.aimAng -= 0.055; S.keyAim = true; }
-    else if (k === 'ArrowRight') { e.preventDefault(); S.aimAng += 0.055; S.keyAim = true; }
-    else if (k === 'ArrowUp') { e.preventDefault(); S.aimPow = clamp(S.aimPow + 0.06, 0.05, 1); S.keyAim = true; }
-    else if (k === 'ArrowDown') { e.preventDefault(); S.aimPow = clamp(S.aimPow - 0.06, 0.05, 1); S.keyAim = true; }
-    else if (k === ' ' || k === 'Enter') {
-      e.preventDefault();
-      if (S.phase === 'aim' && !S.adBusy) {
-        if (!S.keyAim) { S.keyAim = true; return; }
-        launchShot(S.aimAng, S.aimPow);
-      }
-    }
-    else if (k === 'Escape' || k === 'p' || k === 'P') openPause();
+    /* 2027-01-02: 키보드 조준·발사(← → ↑ ↓ · Space) 제거 — 터치/포인터 전용(포털 빌드와 동일).
+       Esc/P 일시정지·M 음소거만 유지(화면에 안내하지 않는 보조 단축키). */
+    if (k === 'Escape' || k === 'p' || k === 'P') openPause();
     else if (k === 'm' || k === 'M') toggleSound();
   });
 
