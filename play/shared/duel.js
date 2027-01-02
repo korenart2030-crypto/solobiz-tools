@@ -1,10 +1,11 @@
 /* GAMEOK 5탄 — 냥 게임머니 · 1:1 친선 대결(대기 중 AI 연속 진행·즉시 1:1 전환) · 🔥 고수 큰판(천만냥방) · 이번 판 나가기 예약 · 하던 게임 복귀 2026-12-21
-   · 정책: 1:1 친선 대결 = 승자 독서 열람권 +1장 · 하루 최대 2장 · 진 사람 손실 0 · 보상 상한 후에도 무제한
+   · 대결 결과는 게임머니로만 표시한다.
    · 냥은 게임 안에서만 쓰는 게임머니 (1,000만 냥 = 10M Coins = 1,000万両 = 1,000萬兩)
    · 1:1 인간 대전은 AI 밸런스 보정 없음 — 방 시드(crypto 난수) 기반 공정 셔플 */
 (function () {
   'use strict';
   var KP = window.KP; if (!KP) return;
+  var duelNote = {"ko": "1:1 대결 · 승패에 따라 냥으로 정산해요.", "en": "1-on-1 · Wins and losses are settled in game coins.", "ja": "1対1の勝敗に応じてゲーム内通貨で精算します。", "zh": "一對一對戰依勝負結算遊戲幣。", "de": "Im Duell gewinnst oder verlierst du Spielmünzen.", "fr": "En duel, vous gagnez ou perdez des pièces de jeu.", "es": "En el duelo ganas o pierdes monedas del juego."}[KP.lang];
   function appMode() { return !!(KP.appMode || window.GAMEOK_APP_MODE === true); }
   function appBlocked(id) { try { return !!(appMode() && window.GameokApp && window.GameokApp.isBlocked && window.GameokApp.isBlocked(String(id || ''))); } catch (e) { return false; } }
   function nyangMode() { try { return (KP.nyang && KP.nyang.mode) ? KP.nyang.mode() : 'big'; } catch (e) { return 'big'; } }
@@ -309,24 +310,14 @@
         box.appendChild(KP.h('p', { class: 'roommodal__note', 'data-stake-diff': '1', 'data-stake-source': 'DIFF_MULT', 'data-stake-base': String(baseF), text: KP.t('bigStakeDiff', {
           a: stakeVals[0], b: stakeVals[1], c: stakeVals[2], d: stakeVals[3], e: stakeVals[4] }) }));
       } catch (eSD) {}
-      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule1') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: duelNote }));
       box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('bigRule2') }));
       box.appendChild(vipStripEl());
       var row = KP.h('div', { class: 'roommodal__btns' });
       var startBtn = KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-big-start': '1', onclick: function () { closeModal(); startBig(gameId); } }, KP.t('bigStart'));
-      var exBtn = KP.h('button', { class: 'btn btn--book', type: 'button', 'data-nyang-exchange': '1', onclick: async function () {
-        if (exBtn.getAttribute('data-kp-busy') === '1') return;
-        try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (await KP.nyang.exchangeTicket()) { if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk')); KP.nyang.refresh(); box.querySelector('[data-nyang-bal]').textContent = KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.bal()) }); if (KP.flashTickets) KP.flashTickets(); }
-        else if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
-      } }, KP.t('nyangExchange'));
-      row.appendChild(startBtn); if (!appMode()) row.appendChild(exBtn);
+      row.appendChild(startBtn);
       box.appendChild(row);
       box.appendChild(KP.h('p', { class: 'roommodal__note', text: KP.t('nyangTrialNote') }));
-      /* PR#103 — 역방향 환전 안내 제거 · 무료 열람권 1장 = 1,000만 냥(하루 3장) 안내로 교체 */
-      try {
-        box.appendChild(KP.h('p', { class: 'roommodal__note', 'data-nyang-exchange-cap': '1', text: KP.t('nyangExchangeDailyCap', { n: KP.nyang.fmt(KP.nyang.PASS_UNITS || 1000), c: 3 }) }));
-      } catch (eSN) {}
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeModal }, KP.t('bigClose')));
       modal = KP.h('div', { id: 'kp-room-modal', class: 'roommodal-back' }, box);
       modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
@@ -373,16 +364,7 @@
     /* PR#103E · #100318 — 모든 유료 난이도 판돈이 부족할 때의 '다른 게임 하기' (7개국 단일 언어) */
     var KP_OTHER_GAME = { ko: '🎮 다른 게임 하기', en: '🎮 Play another game', ja: '🎮 別のゲームをする', zh: '🎮 玩其他遊戲', de: '🎮 Anderes Spiel spielen', fr: '🎮 Jouer à un autre jeu', es: '🎮 Jugar a otro juego' };
     function shortStakePerks() {
-      var copy = {
-        "ko": "잔액이 부족하면 무료 열람권으로 충전하거나 오늘의 무료 보너스(출석·7일 연속·복귀)를 받아 이어갈 수 있어요. 구독하면 전 사이트 광고 0 · 책·웹툰·사주 무제한 · 스페셜 스킨과 칭호를 드려요.",
-        "en": "Top up with a free book pass or collect today's free bonus (check-in · 7-day streak · comeback) to keep playing. Subscribe for zero ads site-wide, unlimited books, webtoons & readings, plus special skins and titles.",
-        "ja": "無料閲覧券でチャージするか、今日の無料ボーナス（出席・7日連続・復帰）で続けられます。サブスクなら全サイト広告0・本・ウェブトゥーン・占い読み放題・スペシャルスキンと称号つき。",
-        "zh": "可用免費閱覽券補充，或領取今日免費獎勵（簽到・連續 7 日・回歸）繼續遊戲。訂閱享全站零廣告、書籍・條漫・命理無限看，以及專屬造型與稱號。",
-        "de": "Lade mit einem Gratis-Lesepass auf oder hol dir den heutigen Gratis-Bonus (Check-in · 7-Tage-Serie · Rückkehr), um weiterzuspielen. Im Abo: websiteweit 0 Werbung, Bücher, Webtoons & Horoskope unbegrenzt sowie Spezial-Skins und Titel.",
-        "fr": "Rechargez avec un pass de lecture gratuit ou récupérez le bonus gratuit du jour (présence · série de 7 jours · retour) pour continuer. Avec l’abonnement : 0 pub sur tout le site, livres, webtoons et thèmes illimités, skins et titres spéciaux.",
-        "es": "Recarga con un pase de lectura gratis o recoge el bono gratis de hoy (registro · racha de 7 días · regreso) para seguir jugando. Con la suscripción: 0 anuncios en todo el sitio, libros, webtoons y lecturas ilimitados, y skins y títulos especiales."
-      };
-      return copy[KP.lang] || copy.en;
+      return {"ko": "게임머니가 부족해요. 오늘의 보너스를 확인해 보세요.", "en": "Not enough coins. Check today’s bonus.", "ja": "残高が足りません。今日のボーナスをご確認ください。", "zh": "遊戲幣不足，請查看今日獎勵。", "de": "Zu wenig Münzen. Schau dir deinen Tagesbonus an.", "fr": "Solde insuffisant. Consultez votre bonus du jour.", "es": "No tienes suficientes monedas. Consulta tu bono diario."}[KP.lang];
     }
     function openAllIn(gameId, stage, mode) {
       closeAllIn();
@@ -401,8 +383,7 @@
         }
       } catch (eCk) {}
       if (vipAutoRefill(gameId) && KP.nyang.bal() >= minStake(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
-      /* PR#103 — 구독 전용 게임머니 구제 폐지: VIP 도 표준 참여·열람권 패널을 쓴다 */
-      var tks = KP.nyang.tickets();
+      /* PR#103 — 구독 전용 게임머니 구제 폐지: VIP 도 표준 참여·기존 잔액 패널을 쓴다 */
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG2) {}
 
       var __balA = KP.nyang.bal(), __minA = gameId ? (minStake(gameId, stage) || 1) : 1;
@@ -414,14 +395,9 @@
         /* PR#103 — '낮은 난이도로 이어하기' 버튼은 CTA 행의 3순위로 이동 (DU-02) */
       } else {
         box.appendChild(KP.h('h2', { class: 'roommodal__h', 'data-allin-title': 'allin', text: KP.t('allInTitle') }));
-        box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-allin-sub': 'allin', text: KP.t('allInSub') }));
+        box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-allin-sub': 'allin', text: shortStakePerks() }));
       }
       box.appendChild(KP.h('div', { class: 'roommodal__bal', 'data-nyang-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(__balA) }) }));
-      /* 2026-12-22 — 열람권 0장이면 다음 할 일 한 단계 카드 먼저 */
-      try { if (tks < 1 && KP.nyang.funnelCard) box.appendChild(KP.nyang.funnelCard()); } catch (eFC2) {}
-      /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA — 티켓 0장이면 funnelCard 안에 이미 포함, tks>=1 일 때만 단독 */
-      try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircA = KPInstallReward.cta('game'); if (ircA) box.appendChild(ircA); } } catch (eIRA) {}
-      /* PR#103 — 1순위 CTA = 구독(광고 0 · 무제한 · 스페셜 스킨) → 2순위 열람권 충전 → 3순위 책 → 4순위 초대 → AI 상담 링크 */
       var row = KP.h('div', { class: 'roommodal__btns' });
       var goSub = KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-allin-sub': '1', onclick: function () {
         try { KP.track && KP.track('allin_sub_click', { game_id: gameId || '' }); } catch (e) {}
@@ -430,17 +406,6 @@
         location.href = KP.nyang.subUrl();
       } }, KP.t('allInSubBtn'));
       if (!(KP.nyang.isVip && KP.nyang.isVip())) row.appendChild(goSub);
-      /* 2순위 — 열람권 1장 → 1,000만 냥 충전 */
-      row.appendChild(KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: async function () {
-        if (await KP.nyang.exchangeTicket()) {
-          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk')); closeAllIn();
-          if (KP.nyang.bal() < __minA) openAllIn(gameId,stage,mode);
-          else if (!KP.cur || KP.cur.id !== gameId) KP.openGame(gameId,stage);
-          else if (KP._curGameEnded) KP.renderGame();
-          else renderBar(gameId);
-          KP.nyang.refresh();
-        } else if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
-      } }, KP.t('allInTicket')));
       /* 3순위 — 낮은 난이도로 이어하기 (잔고 > 0 이고 최소 판돈 미만일 때) */
       if (__shortA) {
         var __affA2 = highestAffordable(gameId);
@@ -450,26 +415,9 @@
         } }, KP.t('shortStakePlayLower', { label: __affA2.label, stake: KP.nyang.fmt(__affA2.stake) + (__affA2.perPoint ? ' · ' + KP.t('shortStakePerPoint', { p: KP.nyang.fmt(__affA2.perPointUnit) }) : '') })));
         else row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeAllIn(); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(true); } catch (eOG0) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
       }
-      /* 4순위 — 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
-      var goBooks = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book'), type: 'button', 'data-allin-books': '1', onclick: function () {
-        saveReturn(gameId, stage || 0, mode || 'big');
-        try { if (KP.nyang.markNeedCharge) KP.nyang.markNeedCharge(); } catch (eMC2) {}
-        KP.toast(KP.t('allInBooksSaved'));
-        try { KP.track && KP.track('allin_books_click', { game_id: gameId || '' }); } catch (e) {}
-        setTimeout(function () { location.href = booksUrl(gameId); }, 350);
-      } }, KP.t('allInBooks'));
-      row.appendChild(goBooks);
-      /* 5순위 — 친구 초대(상시 · 한도 명시) — 티켓 0장이면 funnelCard 가 담당하므로 tks>=1 일 때만 */
-      if (tks >= 1) {
-        var invB = KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-allin-invite': '1', onclick: function () {
-          try { if (window.KTlLoop && KTlLoop.share) KTlLoop.share(); } catch (e0) {}
-        } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv = KTlLoop.t('shareT'); if (sv) return sv; } } catch (e) {} return '💌'; })());
-        row.appendChild(invB);
-      }
       /* 휴식 카드 — AI 정밀 인생 상담 CTA (결과 모달 밖 · 링크형 · 정책 준수) */
       row.appendChild(KP.h('a', { class: 'btn btn--ghost', href: (KP.lang && KP.lang !== 'ko' ? '/play/' + KP.lang + '/' : '/play/fortune/' + (KP.lang || 'ko') + '/consult/'), 'data-allin-ai-consult': '1', onclick: function () { try { KP.track && KP.track('ai_consult_cta_click', { from: 'allin_panel', lang: KP.lang }); } catch (eAc) {} } }, KP.t('aiConsultCta')));
       box.appendChild(row);
-      box.appendChild(KP.h('p', { class: 'roommodal__perks', text: __shortA ? shortStakePerks() : '👑 ' + KP.t('subPerks') }));
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeAllIn(); exitBig(); } }, KP.t('bigExit')));
       allInEl = KP.h('div', { id: 'kp-allin-modal', class: 'roommodal-back' }, box);
       document.body.appendChild(allInEl);
@@ -481,14 +429,14 @@
       try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); if (KP && KP.hideOverBar) KP.hideOverBar(); return; } } catch (e) {}
       try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e2) {}
     }
-    /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·열람권·닫기 선택 ---------- */
+    /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·기존 잔액·닫기 선택 ---------- */
     function fillVipBrokeBox(box, gameId, stage, mode) { return fillBrokeBox(box, gameId, stage, mode); }
     function fillBrokeBox(box, gameId, stage, mode) {
       if (!box) return null;
       /* PR#103 — VIP 도 같은 패널(구독 혜택 카드 + 무료 보너스) 사용 */
       if (box.getAttribute && box.getAttribute('data-allin-defeat') === '1') return box.querySelector('[data-allin-defeat-panel]');
       try { box.setAttribute('data-allin-defeat', '1'); } catch (e0) {}
-      var bal = KP.nyang.bal(), tks = KP.nyang.tickets();
+      var bal = KP.nyang.bal();
       /* 2026-12-22 — 하던 게임으로 돌아가기 카드용: {id,현지어 이름,아이콘} 세션 저장 */
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG) {}
       var ctrls = box.querySelector('.ctrls');
@@ -511,13 +459,9 @@
         panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('shortStakeSub', { bal: KP.nyang.fmt(bal), min: KP.nyang.fmt(__dMin), diff: KP.nyang.fmt(Math.max(0, __dMin - bal)) }) }));
       } else {
         panel.appendChild(KP.h('p', { class: 'allinbox__title', text: KP.t('allInDefeatTitle') }));
-        panel.appendChild(KP.h('p', { class: 'allinbox__sub', text: KP.t('allInDefeatSub', { n: KP.nyang.fmt(bal) }) }));
+        panel.appendChild(KP.h('p', { class: 'allinbox__sub', text: shortStakePerks() }));
       }
       panel.appendChild(KP.h('div', { class: 'allinbox__bal', 'data-nyang-bal': '1', 'data-allin-bal': '1', text: KP.t('nyangBalance', { n: KP.nyang.fmt(bal) }) }));
-      /* 티켓 0장이면 '다음 할 일' 한 단계 카드 (구독 중복 버튼은 funnelCard 에서 제거됨) */
-      try { if (tks < 1 && KP.nyang.funnelCard) panel.appendChild(KP.nyang.funnelCard()); } catch (eFC) {}
-      /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA (tks>=1 일 때만 단독) */
-      try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircB = KPInstallReward.cta('game'); if (ircB) panel.appendChild(ircB); } } catch (eIRB2) {}
       var btns = KP.h('div', { class: 'allinbox__btns' });
       /* 1순위 — 구독(광고 0 · 책·웹툰·사주 무제한 · 스페셜 스킨·칭호) : 티켓 0이어도 항상 노출 */
       if (!(KP.nyang.isVip && KP.nyang.isVip())) {
@@ -528,21 +472,6 @@
         } }, KP.t('allInSubBtn'));
         btns.appendChild(subB2);
       }
-      /* 2순위 — 열람권 1장 → 1,000만 냥 충전 */
-      var tBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost') + ' allinbox__btn', type: 'button', 'data-allin-ticket': '1', 'data-has-ticket': tks >= 1 ? '1' : '0' }, KP.t('allInTicket'));
-      tBtn.addEventListener('click', async function () {
-        if (await KP.nyang.exchangeTicket()) {
-          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk'));
-          KP.nyang.refresh();
-          try { if (KP.flashTickets) KP.flashTickets(); } catch (e1) {}
-          closeResultBox(box);
-          try { if (big && big.gameId === gameId) KP.renderGame(); } catch (e2) {}
-        } else {
-          if (!window.KPGameExchange) KP.toast(KP.t('nyangNoTicket'));
-          try { panel.setAttribute('data-allin-nope', '1'); } catch (e3) {}
-        }
-      });
-      btns.appendChild(tBtn);
       /* 3순위 — 낮은 난이도로 이어하기 (잔고 > 0 이고 최소 판돈 미만일 때) */
       if (__dS) {
         var __dAff = highestAffordable(gameId);
@@ -555,25 +484,6 @@
         }
       } else {
         btns.appendChild(KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-kp-other-game': '1', onclick: function () { try { closeResultBox(box); if (KP.room && KP.room.clearBig) KP.room.clearBig(); KP.exitGame(true); } catch (eOG2) {} } }, (KP_OTHER_GAME[KP.lang] || KP_OTHER_GAME.ko)));
-      }
-      /* 4순위 — 📚 책 읽고 열람권 모아오기 — 하던 게임 저장 후 이동 */
-      var bBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--ghost' : 'btn--book') + ' allinbox__btn', type: 'button', 'data-allin-books': '1' }, KP.t('allInBooks'));
-      bBtn.addEventListener('click', function () {
-        saveReturn(gameId, stage || 0, mode || 'big');
-        try { if (KP.nyang.markNeedCharge) KP.nyang.markNeedCharge(); } catch (eMC) {}
-        KP.toast(KP.t('allInBooksSaved'));
-        try { KP.track && KP.track('allin_books_click', { game_id: gameId || '' }); } catch (e1) {}
-        setTimeout(function () { location.href = booksUrl(gameId); }, 350);
-      });
-      btns.appendChild(bBtn);
-      /* 5순위 — 친구 초대 (tks>=1 일 때만) */
-      if (tks >= 1) {
-        try {
-          var invB2 = KP.h('button', { class: 'btn btn--ghost allinbox__btn', type: 'button', 'data-allin-invite': '1', onclick: function () {
-            try { if (window.KTlLoop && KTlLoop.share) KTlLoop.share(); } catch (e0) {}
-          } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv = KTlLoop.t('shareT'); if (sv) return sv; } } catch (e) {} return '💌'; })());
-          btns.appendChild(invB2);
-        } catch (eB2) {}
       }
       /* 휴식 카드 — AI 정밀 인생 상담 CTA (링크형 · 정책 준수) */
       btns.appendChild(KP.h('a', { class: 'btn btn--ghost allinbox__btn', href: (KP.lang && KP.lang !== 'ko' ? '/play/' + KP.lang + '/' : '/play/fortune/' + (KP.lang || 'ko') + '/consult/'), 'data-allin-ai-consult': '1', onclick: function () { try { KP.track && KP.track('ai_consult_cta_click', { from: 'allin_defeat', lang: KP.lang }); } catch (eAc2) {} } }, KP.t('aiConsultCta')));
@@ -635,7 +545,7 @@
           KP.h('div', { class: 'vipbanner__row' }, [
             KP.h('button', { class: 'btn btn--gold vipbanner__big', type: 'button', 'data-hub-big': '1', onclick: function () { openBigPicker(); } }, '🔥 ' + KP.t('bigTitle').replace('🔥 ', '') + ' · ' + KP.t('bigAllGames'))
           ]),
-          KP.h('div', { class: 'nyangbar', 'data-nyang-bar': '1' }, [nyangChipEl(), nyangExchBtn()])
+          KP.h('div', { class: 'nyangbar', 'data-nyang-bar': '1' }, [nyangChipEl()])
         ];
         if (!appMode()) hubKids.push(vipStripEl());
         var el = KP.h('div', { id: 'kp-vip-banner', class: 'vipbanner', 'data-vip-banner': '1' }, hubKids);
@@ -647,9 +557,6 @@
         KP.h('span', { 'aria-hidden': 'true', text: '🪙 ' }),
         KP.h('span', { 'data-nyang-amt': '1', text: KP.nyang.fmt(KP.nyang.bal()) })
       ]);
-    }
-    function nyangExchBtn(gameId) {
-      return KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(gameId || ''); } }, KP.t('nyangExchangeShort'));
     }
     function leaveAfterToggleBtn() {
       return KP.h('button', { class: 'btn btn--sm roombar__toggle' + (leaveAfter ? ' is-armed' : ''), type: 'button', 'data-leave-after': leaveAfter ? '1' : '0',
@@ -684,7 +591,6 @@
             KP.h('span', { class: 'roombar__label', text: KP.t('bigRound', { r: big.rounds + 1, n: KP.nyang.fmt(KP.nyang.total()) }), 'data-nyang-bal-room': '1' })
           ];
           if (canDuel && nyangMode() === 'all') bk.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
-          bk.push(nyangExchBtn(gameId));
           /* 2026-12-24 — 중복 [이번 판 나가기]·[큰판 나가기] 상단바 버튼 제거 (우상단 ✕ 닫기로 통일) */
           host.appendChild(KP.h('div', { class: 'roombar roombar--big', 'data-big-bar': '1' }, bk));
           return;
@@ -693,7 +599,6 @@
         if (canDuel) kids.push(KP.h('button', { class: 'btn btn--primary btn--sm roombar__duel', type: 'button', 'data-duel-start': '1', onclick: function () { KP.duel.start(gameId); } }, KP.t('duelBtn')));
         if (canBig) kids.push(KP.h('button', { class: 'btn btn--gold btn--sm roombar__big', type: 'button', 'data-big-open': '1', onclick: function () { openBigModal(gameId); } }, KP.t('bigBtn')));
         kids.push(nyangChipEl());
-        kids.push(nyangExchBtn(gameId));
         kids.push(leaveAfterToggleBtn());
         host.appendChild(KP.h('div', { class: 'roombar' }, kids));
         host.appendChild(KP.h('p', { class: 'roombar__note', text: KP.t('bigMini') }));
@@ -748,7 +653,7 @@
       var link = waitInfo.link;
       var box = KP.h('div', { class: 'duelwait', 'data-duel-wait': '1', role: 'status' });
       box.appendChild(KP.h('div', { class: 'duelwait__head' }, [
-        KP.h('b', { text: KP.t('duelNote') }),
+        KP.h('b', { text: duelNote }),
         KP.h('button', { class: 'duelwait__x', type: 'button', 'aria-label': KP.t('duelCancel'), onclick: function () { cancelWaiting(); } }, '✕')
       ]));
       box.appendChild(KP.h('div', { class: 'duelwait__code', 'data-duel-code': '1', text: KP.t('duelRoomCode', { code: waitInfo.code }) }));
@@ -759,7 +664,7 @@
         KP.copyText(link, function () { KP.toast(KP.t('duelLinkCopied')); });
       } }, KP.t('duelCopy')));
       var shareBtn = KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-share': '1', onclick: function () {
-        var txt = KP.t('duelShareText') + ' ' + link;
+        var txt = duelNote + ' ' + link;
         if (navigator.share) { try { navigator.share({ title: 'GAMEOK', text: txt, url: link }).catch(function () {}); return; } catch (e) {} }
         KP.copyText(txt, function () { KP.toast(KP.t('duelLinkCopied')); });
       } }, KP.t('duelShare'));
@@ -811,7 +716,6 @@
         if (d.host_invite_reward && d.host_invite_reward > 0 && room.seat === 1) {
           var n = Number(d.host_invite_reward) || 0;
           if (n > 0) {
-            if (window.KPTicketLedger) window.KPTicketLedger.refresh();
             apiPost('/ack', { code: r, token: t, kind: 'invite' }).catch(function () {});
           }
         }
@@ -883,7 +787,6 @@
         KP.h('span', { class: 'roombar__label', text: '🤝 ' + KP.t('duelSeat', { me: KP.t('duelYou'), rival: KP.t('duelRival') }) }),
         KP.h('span', { class: 'roombar__code', text: KP.t('duelRoomCode', { code: room.code }) }),
         KP.h('span', { class: 'roombar__bal', text: KP.t('nyangBalance', { n: KP.nyang.fmt(KP.nyang.total()) }) }),
-        KP.h('button', { class: 'btn btn--book btn--sm roombar__exch', type: 'button', 'data-nyang-exchange': '1', title: KP.t('nyangExchange'), onclick: function () { KP.nyang.openExchange(); } }, KP.t('nyangExchangeShort')),
         KP.h('button', { class: 'btn btn--ghost btn--sm', type: 'button', 'data-duel-leave': '1', onclick: function () { leave(); KP.exitGame(true); } }, KP.t('duelHome'))
       ]);
       return cb;
@@ -911,15 +814,9 @@
         var delta = 0;
         if (result === 'win') { delta = stake; KP.nyang.add(stake); }
         else if (result === 'loss') { delta = -Math.min(KP.nyang.bal(), stake); KP.nyang.sub(Math.abs(delta)); }
-        var reward = Number(d.reward) || 0;
-        /* PR#103E · E-06 — 1:1 친선 대결 완료 +1장 → KP_CELEBRATE(duel) */
-        if (reward > 0) { try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: reward, source: 'duel' }); } catch (eCelD) {} }
-        if (reward > 0 && window.KPTicketLedger) window.KPTicketLedger.refresh();
-        var daily = d.daily || { used: 0, cap: 2 };
+        var reward = Math.max(0, delta);
         var box = KP.h('div', { class: 'result duelresult', 'data-duel-result': result, role: 'status' });
-        box.appendChild(KP.h('h3', { text: result === 'win' ? KP.t('duelYouWin') : (result === 'draw' ? KP.t('duelDraw') : KP.t('duelYouLose')) }));
-        if (result === 'loss') box.appendChild(KP.h('p', { text: KP.t('duelLoseNoLoss') }));
-        box.appendChild(KP.h('p', { class: 'duelresult__daily', text: KP.t('duelDaily', { u: daily.used }) }));
+        box.appendChild(KP.h('h3', { text: result === 'win' ? KP.t('duelYouWin') : (result === 'draw' ? {"ko": "무승부", "en": "Draw", "ja": "引き分け", "zh": "平手", "de": "Unentschieden", "fr": "Match nul", "es": "Empate"}[KP.lang] : {"ko": "패배", "en": "Loss", "ja": "負け", "zh": "落敗", "de": "Verloren", "fr": "Défaite", "es": "Derrota"}[KP.lang]) }));
         receipt(box,delta,stake,1);
         try { buildResultHero(box, delta, result); } catch (eH1) {}
         try { KP.resultPetBand && KP.resultPetBand(box, result === 'win' ? 'win' : (result === 'loss' ? 'loss' : 'draw'), info); } catch (eH2) {}
@@ -969,16 +866,15 @@
       box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('duelJoinTitle') }));
       if (g && KP.games[g]) box.appendChild(KP.h('div', { class: 'roommodal__game', text: '🎮 ' + KP.t(KP.games[g].titleKey) }));
       box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('duelJoinSub') }));
-      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('duelNote') }));
-      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: KP.t('duelPolicy') }));
+      box.appendChild(KP.h('p', { class: 'roommodal__rule', text: duelNote }));
       var msg = KP.h('div', { class: 'roommodal__msg', 'aria-live': 'polite' });
       var emailInput = null;
       if (!registered) {
-        box.appendChild(KP.h('b', { class: 'roommodal__lead', text: KP.t('duelJoinEmailTitle') }));
+        box.appendChild(KP.h('b', { class: 'roommodal__lead', text: KP.t('duelJoinSub') }));
         emailInput = KP.h('input', { class: 'gate__input roommodal__input', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: KP.t('duelJoinEmailPh'), 'aria-label': KP.t('duelJoinEmailPh'), 'data-duel-email': '1' });
         box.appendChild(emailInput);
       }
-      var joinBtn = KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-join-btn': '1' }, registered ? KP.t('duelJoinBtn') : KP.t('duelJoinEmailTitle').slice(0, 0) + KP.t('duelJoinBtn'));
+      var joinBtn = KP.h('button', { class: 'btn btn--primary', type: 'button', 'data-duel-join-btn': '1' }, registered ? KP.t('duelJoinBtn') : KP.t('duelJoinSub').slice(0, 0) + KP.t('duelJoinBtn'));
       box.appendChild(joinBtn);
       box.appendChild(msg);
       box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: function () { closeJoin(); stripDuelParams(); } }, KP.t('duelJoinCancel')));
@@ -996,7 +892,6 @@
             .then(function (r) { return r.json(); }).then(function (j) {
               if (j && j.ok && j.data && j.data.token) { try { localStorage.setItem('korenart_member_token_v1', j.data.token); localStorage.setItem('knplay_token_v1', j.data.token); localStorage.setItem('knplay_member_email_v1', em); } catch (e) {} }
               try { if (KP.gate && KP.gate.unlockGame) KP.gate.unlockGame(g || 'gomoku'); } catch (e) {}
-              try { if (KP.tickets && KP.tickets.grantEmailSignup) { var tg = KP.tickets.grantEmailSignup(em); if (tg) { KP.toast(KP.t('tkEmailGrant')); KP.tickets.flash(tg); } } } catch (e) {}
             }).catch(function () { /* 이미 등록 등은 입장을 막지 않는다 */ });
         }
         p.then(function () {

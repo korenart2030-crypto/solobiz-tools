@@ -2,13 +2,13 @@
   'use strict';
   if(w.KPSnackCard)return;
   const copy={
-    ko:['간식팩','간식 안내','일반 회원','구독 회원','2배!','같은 ₩2,900','간식 {n}개','30일 무료 보기 {n}회','간식 1개 = 30일 무료 보기 1회','구독 2배 · 무료 보기 20회','구독하고 2배 받기','구독 혜택 적용 중(20개)','월 구독과 별도인 1회 구매예요.','결제할 때 구독 중이면 간식이 2배예요.','반려친구 방에서 이메일 로그인 후 구매할 수 있어요.','자세히 보기'],
-    en:['Treat pack','Pack details','Standard','Subscriber','2×','$2.20','{n} treats','{n} × 30-day free reading','1 treat = 30 days of free reading','Subscriber 2× · 20 free reads','Subscribe for twice the treats','Subscriber rate · 20 treats','One-time purchase, separate from your subscription.','Double the treats with an active subscription at checkout.','Sign in to purchase.','Details'],
-    ja:['おやつパック','おやつパックの詳細','一般会員','定期会員','2倍！','¥360','おやつ{n}個','30日間無料閲覧{n}回','おやつ1個 = 30日間無料閲覧1回','定期会員2倍・無料閲覧20回','定期購読でおやつを2倍に','定期会員特典適用中（20個）','月額料金とは別の買い切り商品です。','購入時に定期購読中ならおやつが2倍です。','ログインして購入できます。','詳細を見る'],
-    zh:['點心包','點心包詳情','一般會員','訂閱會員','雙倍！','NT$80','{n} 份點心','30 天免費閱讀 {n} 次','1 份點心 = 30 天免費閱讀 1 次','訂閱會員 2 倍・免費閱讀 20 次','訂閱享雙倍點心','已享訂閱優惠（20 份）','單次購買，費用不含在月費內。','結帳時訂閱仍有效，即享雙倍點心。','登入後即可購買。','查看詳情'],
-    de:['Leckerli-Paket','Paketdetails','Standard','Mit Abo','2×','2,10 €','{n} Leckerlis','{n} × 30 Tage gratis lesen','1 Leckerli = 30 Tage gratis lesen','Abo 2× · 20× gratis lesen','Mit Abo doppelt so viel erhalten','Abo-Vorteil aktiv · 20 Stück','Einmalkauf zusätzlich zum Monatsabo.','Mit aktivem Abo beim Kauf gibt es die doppelte Menge.','Zum Kauf bitte anmelden.','Details ansehen'],
-    fr:['Lot de friandises','Détails du lot','Sans abo','Avec abo','× 2','2,10 €','{n} friandises','{n} × lecture gratuite 30 jours','1 friandise = 30 jours de lecture gratuite','Abo ×2 · 20 lectures gratuites','S’abonner pour en avoir le double','Avantage actif · 20 friandises','Achat unique en plus de l’abonnement mensuel.','Deux fois plus de friandises si l’abonnement est actif au paiement.','Connectez-vous pour acheter.','Voir les détails'],
-    es:['Paquete de premios','Detalles del paquete','Sin plan','Con plan','¡Doble!','2,10 €','{n} premios','{n} × lectura gratis 30 días','1 premio = 30 días de lectura gratis','Plan ×2 · 20 lecturas gratis','Suscribirme para recibir el doble','Beneficio activo · 20 premios','Compra única aparte de la suscripción mensual.','El doble de premios si la suscripción está activa al pagar.','Inicia sesión para comprar.','Ver detalles']
+    ko:['간식팩','간식 안내','일반 회원','구독 회원','2배!','같은 ₩2,900','간식 {n}개','','','','구독하고 2배 받기','구독 혜택 적용 중(20개)','월 구독과 별도인 1회 구매예요.','결제할 때 구독 중이면 간식이 2배예요.','반려친구 방에서 이메일 로그인 후 구매할 수 있어요.','자세히 보기'],
+    en:['Treat pack','Pack details','Standard','Subscriber','2×','$2.20','{n} treats','','','','Subscribe for twice the treats','Subscriber rate · 20 treats','One-time purchase, separate from your subscription.','Double the treats with an active subscription at checkout.','Sign in to purchase.','Details'],
+    ja:['おやつパック','おやつパックの詳細','一般会員','定期会員','2倍！','¥360','おやつ{n}個','','','','定期購読でおやつを2倍に','定期会員特典適用中（20個）','月額料金とは別の買い切り商品です。','購入時に定期購読中ならおやつが2倍です。','ログインして購入できます。','詳細を見る'],
+    zh:['點心包','點心包詳情','一般會員','訂閱會員','雙倍！','NT$80','{n} 份點心','','','','訂閱享雙倍點心','已享訂閱優惠（20 份）','單次購買，費用不含在月費內。','結帳時訂閱仍有效，即享雙倍點心。','登入後即可購買。','查看詳情'],
+    de:['Leckerli-Paket','Paketdetails','Standard','Mit Abo','2×','2,10 €','{n} Leckerlis','','','','Mit Abo doppelt so viel erhalten','Abo-Vorteil aktiv · 20 Stück','Einmalkauf zusätzlich zum Monatsabo.','Mit aktivem Abo beim Kauf gibt es die doppelte Menge.','Zum Kauf bitte anmelden.','Details ansehen'],
+    fr:['Lot de friandises','Détails du lot','Sans abo','Avec abo','× 2','2,10 €','{n} friandises','','','','S’abonner pour en avoir le double','Avantage actif · 20 friandises','Achat unique en plus de l’abonnement mensuel.','Deux fois plus de friandises si l’abonnement est actif au paiement.','Connectez-vous pour acheter.','Voir les détails'],
+    es:['Paquete de premios','Detalles del paquete','Sin plan','Con plan','¡Doble!','2,10 €','{n} premios','','','','Suscribirme para recibir el doble','Beneficio activo · 20 premios','Compra única aparte de la suscripción mensual.','El doble de premios si la suscripción está activa al pagar.','Inicia sesión para comprar.','Ver detalles']
   };
   function create(tag,text,cls){
     const e=d.createElement(tag);
@@ -68,7 +68,7 @@
       if(n===selected)tile.classList.add('is-current');
       const title=create('div',t[plus?3:2],'kps-kind');
       if(plus)title.append(create('span',t[4]));
-      tile.append(title,create('div',ui[0],'kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'),create('div',t[7].replace('{n}',n),'kps-credits'),create('div',t[plus?9:8]));
+      tile.append(title,create('div',ui[0],'kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'));
       if(sale){
         const text=o.onChoose?(n===selected?ui[1]:ui[2]):ui[3];
         const b=create('button',text,'kps-buy');
@@ -98,7 +98,7 @@
       }
       row.append(tile);
     }
-    section.append(h,row,create('div',t[12],'kps-note'),create('div',live?t[13]:t[14],'kps-note'));
+    section.append(h,row,create('div',({"ko":"반려친구 간식은 강아지와 고양이 먹이 전용이에요.","en":"Pet treats are only for feeding your dog or cat.","ja":"おやつは犬や猫のごはん専用です。","zh":"點心只能用來餵狗狗或貓咪。","de":"Leckerlis sind nur für deinen Hund oder deine Katze.","fr":"Les friandises servent uniquement à nourrir votre chien ou votre chat.","es":"Las golosinas solo sirven para alimentar a tu perro o gato."})[lang],'kps-note'),create('div',t[12],'kps-note'),create('div',live?t[13]:t[14],'kps-note'));
     if(expiryNote)section.append(create('div',expiryNote,'kps-note kps-expiry'));
     if(o.vip)section.append(create('div',t[11],'kps-current'));
     else if(sale){
@@ -146,13 +146,13 @@
   var LANG = detectLang();
   // One foreground lifecycle, driven by the existing house refresh.
   var lifeText = {
-    ko:['안녕하세요, 반가워요!','다시 오셨네요!','오늘도 만나서 좋아요!','보고 싶었어요!','공 던지기','추억 도감','함께 놀면 추억이 쌓여요.','쓰다듬어 주셨어요','공을 물어 왔어요','함께 게임에서 이겼어요','한 판 더 즐겼어요','책을 다 읽었어요','같이 밥을 먹었어요','간식을 먹었어요','열람권을 받았어요','잘 자요','함께 놀아요','공을 가져오는 중이에요'],
-    en:['Hello, nice to meet you!','Welcome back!','So good to see you today!','I missed you!','Throw the ball','Our memories','Play together to make a memory.','You gave me a pat','I fetched the ball','We won a game','We played a round','We finished a book','We shared a meal','I had a treat','We earned a reading pass','Sleep tight','Let’s play','Fetching the ball'],
-    ja:['こんにちは、よろしくね！','おかえりなさい！','今日も会えてうれしい！','会いたかったよ！','ボールを投げる','思い出アルバム','一緒に遊んで思い出を作ろう。','なでてくれたよ','ボールを取ってきたよ','一緒にゲームに勝ったよ','一緒に遊んだよ','本を読み終えたよ','一緒にごはんを食べたよ','おやつを食べたよ','閲覧券をもらったよ','おやすみ','一緒に遊ぼう','ボールを取りに行ってるよ'],
-    zh:['哈囉，很高興認識你！','歡迎回來！','今天又見到你了，真開心！','好想你喔！','丟球','回憶相簿','一起玩，留下美好的回憶。','你摸摸我了','我把球撿回來了','我們一起贏了遊戲','我們又玩了一局','我們讀完了一本書','我們一起吃飯了','我吃了點心','我們拿到了閱讀券','晚安','一起玩吧','我去撿球囉'],
-    de:['Hallo, schön dich kennenzulernen!','Willkommen zurück!','Schön, dich heute zu sehen!','Du hast mir gefehlt!','Ball werfen','Erinnerungen','Beim Spielen sammeln wir Erinnerungen.','Du hast mich gestreichelt','Ich habe den Ball geholt','Wir haben gewonnen','Wir haben eine Runde gespielt','Wir haben ein Buch zu Ende gelesen','Wir haben zusammen gegessen','Ich habe ein Leckerli bekommen','Wir haben einen Lesepass bekommen','Schlaf gut','Komm, wir spielen','Ich hole den Ball'],
-    fr:['Enchanté de vous rencontrer !','Vous revoilà !','Quel plaisir de vous revoir !','Vous m’avez manqué !','Lancer la balle','Nos souvenirs','Jouons ensemble pour créer des souvenirs.','Vous m’avez fait une caresse','J’ai rapporté la balle','Nous avons gagné une partie','Nous avons joué une partie','Nous avons fini un livre','Nous avons mangé ensemble','J’ai eu une friandise','Nous avons reçu un pass de lecture','Bonne nuit','Voulez-vous jouer ?','Je vais chercher la balle'],
-    es:['¡Hola, qué gusto conocerte!','¡Ya estás aquí!','¡Qué alegría verte hoy!','¡Te extrañé!','Lanzar la pelota','Recuerdos','Juguemos para crear recuerdos.','Me diste una caricia','Te traje la pelota','Ganamos una partida','Jugamos otra partida','Terminamos un libro','Comimos juntos','Me comí un premio','Conseguimos un pase de lectura','Que descanses','¡Vamos a jugar!','Voy por la pelota']
+    ko:['안녕하세요, 반가워요!','다시 오셨네요!','오늘도 만나서 좋아요!','보고 싶었어요!','공 던지기','추억 도감','함께 놀면 추억이 쌓여요.','쓰다듬어 주셨어요','공을 물어 왔어요','함께 게임에서 이겼어요','한 판 더 즐겼어요','책을 다 읽었어요','같이 밥을 먹었어요','간식을 먹었어요','함께 책을 읽었어요','잘 자요','함께 놀아요','공을 가져오는 중이에요'],
+    en:['Hello, nice to meet you!','Welcome back!','So good to see you today!','I missed you!','Throw the ball','Our memories','Play together to make a memory.','You gave me a pat','I fetched the ball','We won a game','We played a round','We finished a book','We shared a meal','I had a treat','We read together','Sleep tight','Let’s play','Fetching the ball'],
+    ja:['こんにちは、よろしくね！','おかえりなさい！','今日も会えてうれしい！','会いたかったよ！','ボールを投げる','思い出アルバム','一緒に遊んで思い出を作ろう。','なでてくれたよ','ボールを取ってきたよ','一緒にゲームに勝ったよ','一緒に遊んだよ','本を読み終えたよ','一緒にごはんを食べたよ','おやつを食べたよ','一緒に本を読んだよ','おやすみ','一緒に遊ぼう','ボールを取りに行ってるよ'],
+    zh:['哈囉，很高興認識你！','歡迎回來！','今天又見到你了，真開心！','好想你喔！','丟球','回憶相簿','一起玩，留下美好的回憶。','你摸摸我了','我把球撿回來了','我們一起贏了遊戲','我們又玩了一局','我們讀完了一本書','我們一起吃飯了','我吃了點心','我們一起看書了','晚安','一起玩吧','我去撿球囉'],
+    de:['Hallo, schön dich kennenzulernen!','Willkommen zurück!','Schön, dich heute zu sehen!','Du hast mir gefehlt!','Ball werfen','Erinnerungen','Beim Spielen sammeln wir Erinnerungen.','Du hast mich gestreichelt','Ich habe den Ball geholt','Wir haben gewonnen','Wir haben eine Runde gespielt','Wir haben ein Buch zu Ende gelesen','Wir haben zusammen gegessen','Ich habe ein Leckerli bekommen','Wir haben zusammen gelesen','Schlaf gut','Komm, wir spielen','Ich hole den Ball'],
+    fr:['Enchanté de vous rencontrer !','Vous revoilà !','Quel plaisir de vous revoir !','Vous m’avez manqué !','Lancer la balle','Nos souvenirs','Jouons ensemble pour créer des souvenirs.','Vous m’avez fait une caresse','J’ai rapporté la balle','Nous avons gagné une partie','Nous avons joué une partie','Nous avons fini un livre','Nous avons mangé ensemble','J’ai eu une friandise','Nous avons lu ensemble','Bonne nuit','Voulez-vous jouer ?','Je vais chercher la balle'],
+    es:['¡Hola, qué gusto conocerte!','¡Ya estás aquí!','¡Qué alegría verte hoy!','¡Te extrañé!','Lanzar la pelota','Recuerdos','Juguemos para crear recuerdos.','Me diste una caricia','Te traje la pelota','Ganamos una partida','Jugamos otra partida','Terminamos un libro','Comimos juntos','Me comí un premio','Leímos juntos','Que descanses','¡Vamos a jugar!','Voy por la pelota']
   }[LANG];
   var life = (function () {
     var recordKey=('korenart_pet_life_v1' + (LANG === 'ko' ? '' : '_' + LANG)), remembered='history', last='visit', state='', dragging=false;
@@ -824,14 +824,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLedger);
   else setTimeout(ensureLedger, 0);
   var TK_FREE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
-  function tkLabel(n, vip) {
-    if (vip) return ({ ko: 'VIP 무제한', ja: 'VIP 無制限', zh: 'VIP 無限', de: 'VIP Unbegrenzt', fr: 'VIP Illimité', es: 'VIP Ilimitado' }[LANG] || 'VIP Unlimited');
-    /* 2027-01-01 Wave 14 — 0장·0 pass 배지 금지: 0일 땐 현지어 '무료' 친근 문구, 1장 이상은 숫자만(장/枚/張 카운터는 유지) */
-    if (!(Number(n) > 0)) return TK_FREE[LANG] || TK_FREE.en;
-    var unit = { ko: '장', ja: '枚', zh: '張' };
-    return String(n) + (unit[LANG] || '');
-  }
-
+  function tkLabel() { return TK_FREE[LANG] || TK_FREE.en; }
   function syncTicket() {
     try {
       if (!elTicket) return;
@@ -1422,25 +1415,40 @@
 if(!d.documentElement){d.addEventListener('DOMContentLoaded',function(){init(d);},{once:true});return;}
 var lang=(d.documentElement.lang||'ko').toLowerCase().split('-')[0];
 var catalog={
- ko:['구독 혜택','구독 중','전 사이트 광고 제거','책·웹툰 무제한 웹 열람','전자책 매달 3건 소장(PDF·EPUB)','사주·타로 정밀 분석과 결과 보관','A4 인쇄·PDF 저장 무제한','AI 리포트 매달 1세션(이월 불가)','게임 놀이터 — 전 게임 광고 없음','스페셜 스킨·칭호·전설의 방 + 웹툰·사주·AI 리포트까지 한 번에','간식팩 별도 구매 시 10개 → 20개','','','','월 구독 하나로 모든 혜택을 누려 보세요.'],
- en:['Plan benefits','Subscribed','No ads across the site','Unlimited online reading of books and webtoons','Keep 3 e-books each month (PDF or EPUB)','Exam prep, language & hobby kits — printable kits, planners & checklists, ad-free and unlimited','Unlimited A4 prints and PDF exports','0% ads, affiliate banners & mission prompts — a clean screen all round','Game playground — every game ad-free','Special skins, titles & Legend Room + webtoons, printable kits & saved PDFs in one plan','20 treats instead of 10 per separately purchased pack','Annual extras','One extra e-book (37 a year)','All monthly benefits all year','Compare monthly and annual plans.'],
- ja:['購読特典','購読中','全ページ広告なし','電子書籍・ウェブトゥーンが読み放題','毎月電子書籍3冊を保存（PDF・EPUB）','試験対策・語学・趣味のキット — 印刷して使える教材・プランナー・チェックリストが広告なしで無制限','A4印刷・PDF保存は回数制限なし','広告・提携バナー・ミッション誘導 0%のクリーン画面','ゲームパーク — 全ゲーム広告なし','スペシャルスキン・称号・伝説の間 + ウェブトゥーン・印刷キット・保存PDFもこれ1本','別売りのおやつが10個から20個に倍増','年間プランの追加特典','電子書籍をさらに1冊（年間37冊）','月額の特典を1年間ずっと','月間プランと年間プランを比較できます。'],
- zh:['訂閱權益','已訂閱','全站免廣告','電子書、網漫線上無限閱讀','每月可收藏 3 本電子書（PDF、EPUB）','考試對策・語言・興趣工具包 — 可列印的教材・計畫表・檢查清單，免廣告無限使用','不限次數列印 A4 或儲存 PDF','廣告・聯盟橫幅・任務誘導 0% 乾淨畫面','遊戲樂園 — 全遊戲免廣告','專屬造型・稱號・傳說之房 + 條漫・可列印工具包・收藏 PDF 一次到位','另購點心包由 10 份加倍為 20 份','年繳加碼','多收藏 1 本電子書（全年 37 本）','月繳權益一整年','比較月繳與年繳方案。'],
- de:['Abo-Vorteile','Abo aktiv','Auf der gesamten Website werbefrei','Bücher und Webtoons unbegrenzt online lesen','Jeden Monat 3 E-Books behalten (PDF oder EPUB)','Prüfungs-, Sprach- & Hobby-Kits — druckbare Arbeitsblätter, Pläne & Checklisten, werbefrei und unbegrenzt','Unbegrenzt auf A4 drucken und als PDF speichern','0 % Werbung, Partnerbanner & Missions-Aufforderungen — klare Bildschirme','Spielplatz — alle Spiele werbefrei','Spezial-Skins, Titel & Legendenraum + Webtoons, Praxis-Kits & gespeicherte PDFs in einem Abo','20 statt 10 Leckerlis pro separat gekauftem Paket','Zusätzlich im Jahresabo','Ein weiteres E-Book (37 im Jahr)','Alle Monatsvorteile ein ganzes Jahr','Monats- und Jahresabo im Vergleich.'],
- fr:['Avantages de l’abonnement','Abonnement actif','Aucune publicité sur le site','Livres et webtoons en lecture illimitée en ligne','Trois livres numériques à conserver chaque mois (PDF ou EPUB)','Kits d’examen, de langue & de loisirs — fiches, plannings et checklists imprimables, sans pub et illimités','Impressions A4 et exports PDF illimités','0 % de pub, bandeaux partenaires et missions — écrans épurés','Aire de jeux — tous les jeux sans pub','skins, titres et Salle de légende + webtoons, kits imprimables et PDF à garder dans un seul abonnement','20 friandises au lieu de 10 par lot acheté séparément','Bonus de la formule annuelle','Un livre de plus (37 par an)','Tous les avantages mensuels pendant un an','Comparez les formules mensuelle et annuelle.'],
- es:['Ventajas de la suscripción','Suscripción activa','Sin anuncios en todo el sitio','Lectura ilimitada de libros y webcómics en línea','Tres libros digitales al mes para conservar (PDF o EPUB)','Kits de examen, idiomas y hobbies — hojas, planificadores y listas imprimibles, sin anuncios e ilimitados','Impresiones en A4 y descargas en PDF ilimitadas','0 % de anuncios, banners de afiliados y misiones — pantallas limpias','Zona de juegos — todos los juegos sin anuncios','skins, títulos y Sala de la Leyenda + webtoons, kits imprimibles y PDF para conservar en una sola suscripción','20 premios en vez de 10 por paquete comprado aparte','Extras del plan anual','Un libro más (37 al año)','Todos los beneficios mensuales durante un año','Compara los planes mensual y anual.']
+ ko:["구독 혜택","구독 중","","웹에서 전권 무료 보기","PDF·EPUB · 월 1권 · 연 13권(즉시 1권 + 매달 1권)",
+"내 것도 보고 가족 것도 보고 — AI 정밀 상담과 사주 A4 인쇄는 유료 이용 또는 구독으로 제공해요.",
+"사주 A4 인쇄 무제한 · 반려친구 간식 보너스","","","","간식팩 별도 구매 시 10개 → 20개","","","","내 것도 보고 가족 것도 보고"],
+ en:["Plan benefits","Subscribed","","Read the full book free online","PDF·EPUB · 1 book per month · 13 books per year (1 immediately + 1 each month)",
+"For you and your family — In-depth AI consultations and A4 birth chart prints require payment or a subscription.",
+"Unlimited A4 birth chart prints · Bonus pet treats","","","","20 treats instead of 10 per separately purchased pack","Annual extras","13 books per year (1 immediately + 1 each month)","All monthly benefits all year","For you and your family"],
+ ja:["購読特典","購読中","","ウェブで全編無料で読む","PDF·EPUB · 月1冊 · 年13冊（登録時に1冊＋毎月1冊）",
+"自分の分も家族の分も — AIの詳しい相談と四柱推命のA4印刷は、有料または定期購読で利用できます。",
+"四柱推命のA4印刷は回数無制限・ペットのおやつ特典","","","","別売りのおやつが10個から20個に倍増","年間プランの追加特典","年13冊（登録時に1冊＋毎月1冊）","月額の特典を1年間ずっと","自分の分も家族の分も"],
+ zh:["訂閱權益","已訂閱","","線上免費閱讀全書","PDF·EPUB · 每月 1 本 · 每年 13 本（立即 1 本＋每月 1 本）",
+"自己的和家人的都能看 — AI 深度諮詢與八字命盤 A4 列印須付費或訂閱。",
+"八字命盤 A4 列印不限次數・寵物點心加贈","","","","另購點心包由 10 份加倍為 20 份","年繳加碼","每年 13 本（立即 1 本＋每月 1 本）","月繳權益一整年","自己的和家人的都能看"],
+ de:["Abo-Vorteile","Abo aktiv","","Online kostenlos lesen","PDF·EPUB · 1 Buch pro Monat · 13 Bücher pro Jahr (1 sofort + 1 pro Monat)",
+"Für dich und deine Familie — Für ausführliche KI-Beratungen und A4-Horoskopausdrucke brauchst du einen Einzelkauf oder ein Abo.",
+"Unbegrenzte A4-Horoskopausdrucke · Extra-Leckerlis für dein Tier","","","","20 statt 10 Leckerlis pro separat gekauftem Paket","Zusätzlich im Jahresabo","13 Bücher pro Jahr (1 sofort + 1 pro Monat)","Alle Monatsvorteile ein ganzes Jahr","Für dich und deine Familie"],
+ fr:["Avantages de l’abonnement","Abonnement actif","","Lire tout le livre gratuitement en ligne","PDF·EPUB · 1 livre par mois · 13 livres par an (1 dès l’inscription + 1 par mois)",
+"Pour vous et votre famille — Les consultations approfondies par IA et l’impression A4 du thème natal sont payantes ou accessibles sur abonnement.",
+"Impression A4 illimitée du thème natal · Friandises bonus pour votre animal","","","","20 friandises au lieu de 10 par lot acheté séparément","Bonus de la formule annuelle","13 livres par an (1 dès l’inscription + 1 par mois)","Tous les avantages mensuels pendant un an","Pour vous et votre famille"],
+ es:["Ventajas de la suscripción","Suscripción activa","","Leer el libro completo gratis en línea","PDF·EPUB · 1 libro al mes · 13 libros al año (1 al suscribirte + 1 cada mes)",
+"Para ti y tu familia — Las consultas detalladas con IA y la impresión de la carta natal en A4 requieren pago o suscripción.",
+"Impresión ilimitada de tu carta natal en A4 · Golosinas extra para tu mascota","","","","20 premios en vez de 10 por paquete comprado aparte","Extras del plan anual","13 libros al año (1 al suscribirte + 1 cada mes)","Todos los beneficios mensuales durante un año","Para ti y tu familia"]
 };
 var t=catalog[lang]||catalog.en;
-var targets='.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.ksm-plan__feats,.kp-spot__list,[data-ksm="unsub-sub"],[data-ksm="plan-monthly"] .ksm-plan__note,.ksm-conv,.kps-upgrade';
+var targets='[data-kp-hub-sub],.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.ksm-plan__feats,.kp-spot__list,[data-ksm="unsub-sub"],[data-ksm="plan-monthly"] .ksm-plan__note,.ksm-conv,.kps-upgrade';
 if(d.getElementById('kp-perks-style'))return;
 var css=d.createElement('style');
 css.id='kp-perks-style';
 css.textContent='body .ksm-plan .ksm-plan__feats>li[data-kp-perks]::before{display:none!important}body .ksm-plan .ksm-plan__feats>li[data-kp-perks]{display:block!important;padding-inline-start:0!important;list-style:none!important}body .kp-spot .kp-spot__list>li[data-kp-perks]{display:block!important;font-size:15px!important}body [data-kp-perks]{text-align:start!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.55!important}body .ksm-conv[data-kp-perks]{font-size:16px!important;font-weight:600!important}body .vipstrip.is-vip[data-kp-perks],body .adfree__pill--sub[data-kp-perks]{display:block!important}body [data-kp-perks]>.kp-perk{display:block!important;position:relative;text-wrap:pretty;padding-inline-start:1em;white-space:normal!important;line-height:inherit!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:.26em}body [data-kp-perks]>.kp-perk::before{content:"";position:absolute;inset-inline-start:.18em;top:.62em;width:.32em;height:.32em;border-radius:50%;background:currentColor}body [data-kp-perks]>.kp-perk-head{font-weight:850;padding-inline-start:0}body [data-kp-perks]>.kp-perk-head::before{display:none}';
 (d.head||d.documentElement).appendChild(css);
 css.textContent+='body ul[data-kp-perks] {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;padding-inline:0!important}body [data-kp-perks]>.kp-perk{list-style:none!important;font-size:clamp(14px,1.45vw,16px)!important;font-weight:550;line-height:1.43!important;margin:0!important;letter-spacing:normal;text-align:start;max-width:100%;box-sizing:border-box}body [data-kp-perks]>.kp-perk-head{font-weight:800!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:3px!important}body ul[data-kp-perks]>.kp-perk:not(.kp-perk-head):before{display:block!important;background:currentColor!important;content:""!important;width:5px!important;height:5px!important;left:3px!important;top:.6em!important}body .vipstrip:has([data-kp-perks]){flex-wrap:wrap;align-items:center;gap:8px}body .vipstrip__txt[data-kp-perks]{flex:1 1 260px;display:block;max-width:100%}body .vipstrip [data-vip-link]{margin-inline-start:auto}body .kp-benefit-info{margin:8px 0;color:#102a54;font-size:15px;background:#f4f7fc;border-radius:10px;padding:10px;text-align:start}body .kp-benefit-info summary{font-weight:800;cursor:pointer;padding:5px}body .kp-benefit-info[open] summary{margin-bottom:6px}body .adfree__pill--sub[data-kp-perks]{max-width:100%;height:auto;border-radius:12px}';
-targets+=',#adfree-sub>p,.adfree__pill--sub';
+targets+=',.adfree__pill--sub';
 function rows(el){
  if(!el.isConnected)return;
+ if(el.matches('[data-kp-hub-sub]')){if(el.textContent!==t[0])el.textContent=t[0];return;}
  var spot=el.matches('.kp-spot__list');
  if(el.hasAttribute('data-kp-perks')&&el.firstElementChild&&el.firstElementChild.classList.contains('kp-perk'))return;
  if(el.matches('.kps-upgrade')){
@@ -1454,7 +1462,7 @@ function rows(el){
  if(el.matches('[data-ksm="unsub-sub"]')){if(el.textContent!==t[14])el.textContent=t[14];return;}
  var group=el.matches('ul,ol');
  if(!group&&el.childElementCount)return;
- var month=plan&&plan.dataset.ksm==='plan-monthly'||el.matches('#adfree-sub>p')||spot&&el.closest('.kp-spot')?.querySelector('[data-kp-plan="monthly"][aria-selected="true"]');
+ var month=plan&&plan.dataset.ksm==='plan-monthly'||spot&&el.closest('.kp-spot')?.querySelector('[data-kp-plan="monthly"][aria-selected="true"]');
  var annual=plan&&plan.dataset.ksm==='plan-annual'||spot&&!month;
  var text=el.textContent.trim().replace(/^(👑\s*)+/u,'');
  var header=el.matches('.vipstrip__txt')?text.split(' — ')[0].trim():el.matches('.roommodal__vip,[data-vip-badge]')?t[1]:'';
@@ -1465,11 +1473,15 @@ function rows(el){
    e.className='kp-perk'+(head?' kp-perk-head':'');e.textContent=s;frag.appendChild(e);
  }
  if(header)line(header,true);
- t.slice(2,11).forEach(function(s){line(s,false);});
- line(({"ko":"구독 중에는 모든 게임의 잠금이 해제돼요","en":"All game levels unlocked while subscribed","ja":"購読中は全ゲームの全難易度が遊び放題","zh":"訂閱期間可暢玩所有遊戲的全部難度","de":"Im Abo sind alle Spielstufen freigeschaltet","fr":"Tous les niveaux de jeu sont débloqués pendant l’abonnement","es":"Todos los niveles de juego desbloqueados mientras dure la suscripción"})[lang]||"All game levels unlocked while subscribed",false);
+ // AdSense pending: omit ad-removal promises and instant hint/revive claims.
+ // Keep the existing download allowance until the plan decision is final.
+ line(!month && lang!=='ko' ? t[12] : t[4],false);
+ line(t[6],false);
+ line(t[5],false);
+ line(t[10],false);
  if(!month && lang!=='ko'){
    line(t[11],true);
-   line(t[12],false);line(t[13],false);
+   line(t[13],false);
  }
  el.dataset.kpPerks=month?'monthly':annual?'annual':'both';el.replaceChildren(frag);
 }

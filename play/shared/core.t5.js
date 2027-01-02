@@ -14,6 +14,7 @@
   KP.lang = window.KP_LANG || 'ko';
   KP.T = window.KP_T || {};
   KP.data = window.KP_DATA || {};
+  delete KP.data.aiGate;
   KP.games = {};
 
   /* ---------- v7 UX 현지어 문구(4개국) — 급수 선택 화면 · 게임 팝업 최소 바 · 바둑 자동 계가 ---------- */
@@ -22,70 +23,70 @@
       exit: '✕ 나가기', lobby: '← 놀이터', selectTitle: '급수 선택', entry: '🎮 게임 입장', picked: '선택한 급수',
       guideTitle: '모드 안내', guideAiTitle: '🤖 1인 AI 대전',
       guideAi: '내 차례에 바로 두고, 이기면 다음 급수로 차근차근 올라가요. 전부 무료예요.',
-      guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: '친구를 초대해 실시간 한 판 — 이기면 책 열람권 +1장(하루 2장까지), 져도 손실 0. 큰판: 냥 게임머니로 겨루는 고수 전용 방.',
-      guideBigTitle: '🔥 고수 큰판', guideBig: '냥 게임머니로 겨루는 고수 전용 방이에요. 무료 열람권 1장 → 1,000만 냥 충전 (하루 3장 · 역교환 불가).',
+      guideDuelTitle: '🤝 1:1 친선 대결', guideDuel: "1:1 대결 · 승패에 따라 냥으로 정산해요.",
+      guideBigTitle: '🔥 고수 큰판', guideBig: "모든 난이도를 무료로 선택할 수 있어요. 판돈이 있는 방에서는 냥만 사용해요.",
       guideFlow: '급수를 고르고 [🎮 게임 입장]을 누르면 게임 팝업이 열려요. 게임 중 [✕ 닫기]를 누르면 위의 대분류 탭을 누르지 않고 바로 게임 목록으로 돌아갈 수 있어요.',
-      guideLock: "무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요. 친구 초대 내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요. 공유·방문만으로는 지급되지 않아요. 구독 중에는 모든 게임의 잠금이 해제돼요.",
+      guideLock: "모든 난이도를 무료로 선택할 수 있어요. 판돈이 있는 방에서는 냥만 사용해요.",
       curLevel: '급수', goWinCeleb: '게임에서 이겼습니다! 🎉', goAutoNote: '판세가 확정되어 자동으로 계가했어요.', goZoom: '판 크게 보기', goMoveUnit: '수'
     },
     en: {
       exit: '✕ Exit', lobby: '← Lobby', selectTitle: 'Choose your level', entry: '🎮 Enter game', picked: 'Selected level',
       guideTitle: 'Game modes', guideAiTitle: '🤖 Solo vs AI',
       guideAi: 'Play right away on your turn. Win and climb to the next level — free.',
-      guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: 'Invite a friend for a live match — win and earn +1 Book Pass (up to 2 a day); lose and you lose nothing. Big room: a master-only table played with coin game money.',
-      guideBigTitle: '🔥 High-Stakes Arena', guideBig: 'A master-only room played with coin game money. Free Book Pass 1 → 10M Coins top-up (up to 3 a day · no reverse exchange).',
+      guideDuelTitle: '🤝 1:1 Friendly duel', guideDuel: "1-on-1 · Wins and losses are settled in game coins.",
+      guideBigTitle: '🔥 High-Stakes Arena', guideBig: "Choose any level for free. Only game coins are used for stakes.",
       guideFlow: 'Pick a level and tap [🎮 Enter game] to open the game popup. Tap [✕ Close] during play to go straight back to the game list — no need to tap the top category tabs.',
-      guideLock: "Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan). Invite friends For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like. Sharing or visiting alone earns nothing. All game levels stay unlocked while you subscribe.",
+      guideLock: "Choose any level for free. Only game coins are used for stakes.",
       curLevel: 'Level', goWinCeleb: 'You won the game! 🎉', goAutoNote: 'The result was decided, so the score was counted automatically.', goZoom: 'Zoom board', goMoveUnit: 'moves'
     },
     ja: {
       exit: '✕ やめる', lobby: '← ロビー', selectTitle: '級を選ぶ', entry: '🎮 ゲーム開始', picked: '選択した級',
       guideTitle: 'モード案内', guideAiTitle: '🤖 1人AI対戦',
       guideAi: '自分の番にすぐ打てます。勝てば次の級へ少しずつ上がります。すべて無料です。',
-      guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: '友だちを招待してリアルタイム対局。勝てば読書チケット+1枚(1日2枚まで)、負けても損失ゼロ。大勝負の間：両ゲームマネーで勝負する名人専用室。',
-      guideBigTitle: '🔥 大勝負の間', guideBig: '両ゲームマネーで勝負する名人専用の部屋です。無料閲覧券1枚 → 1,000万両にチャージ（1日3枚まで・逆交換不可）。',
+      guideDuelTitle: '🤝 1:1 フレンド対戦', guideDuel: "1対1の勝敗に応じてゲーム内通貨で精算します。",
+      guideBigTitle: '🔥 大勝負の間', guideBig: "どの難易度も無料で選べます。対局にはゲーム内通貨だけを使います。",
       guideFlow: '級を選んで[🎮 ゲーム開始]を押すとゲームのポップアップが開きます。対局中に[← 戻る]や[✕ 閉じる]を押すと、上の大分類タブを押さずにすぐゲーム一覧へ戻れます。',
-      guideLock: "無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。 友だちを招待 紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。 共有やアクセスだけでは特典は付きません。定期購読中は全ゲームの全難易度を遊べます。",
+      guideLock: "どの難易度も無料で選べます。対局にはゲーム内通貨だけを使います。",
       curLevel: '級', goWinCeleb: 'ゲームに勝ちました！🎉', goAutoNote: '勝敗が決まったので自動で地を数えました。', goZoom: '盤を大きく', goMoveUnit: '手'
     },
     zh: {
       exit: '✕ 離開', lobby: '← 大廳', selectTitle: '選擇等級', entry: '🎮 進入遊戲', picked: '已選等級',
       guideTitle: '模式說明', guideAiTitle: '🤖 單人 AI 對戰',
       guideAi: '輪到你就直接落子，贏了再一步步升到下一等級。全部 免費。',
-      guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: '邀請好友即時對戰 — 獲勝可獲得圖書券 +1 張（每天最多 2 張），輸了也不損失。大局：用「金幣」遊戲幣和高手對決的專用房。',
-      guideBigTitle: '🔥 高手大局', guideBig: '用「金幣」遊戲幣和高手對決的專用房。免費圖書券 1 張 → 1,000 萬金幣（每日最多 3 張・不可逆兌換）。',
+      guideDuelTitle: '🤝 1:1 好友對戰', guideDuel: "一對一對戰依勝負結算遊戲幣。",
+      guideBigTitle: '🔥 高手大局', guideBig: "所有難度皆可免費選擇，對戰只使用遊戲幣。",
       guideFlow: '選好等級後按[🎮 進入遊戲]，就會打開遊戲彈窗。遊戲中按[← 返回]或[✕ 關閉]，不必按上方大分類，就能直接回到遊戲列表。',
-      guideLock: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。 邀請朋友 每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。 只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。",
+      guideLock: "所有難度皆可免費選擇，對戰只使用遊戲幣。",
       curLevel: '等級', goWinCeleb: '遊戲獲勝！🎉', goAutoNote: '勝負已定，已自動數地結算。', goZoom: '放大棋盤', goMoveUnit: '手'
     },
     de: {
       exit: '✕ Beenden', lobby: '← Spielplatz', selectTitle: 'Stufe wählen', entry: '🎮 Spiel starten', picked: 'Gewählte Stufe',
       guideTitle: 'Spielmodi', guideAiTitle: '🤖 1 Spieler gegen KI',
       guideAi: 'Zieh gleich bei deinem Zug. Wenn du gewinnst, geht es Stufe für Stufe höher. Alles gratis.',
-      guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: 'Lade einen Freund zu einer Live-Partie ein – ein Sieg bringt +1 Buch-Pass (bis zu 2 pro Tag), eine Niederlage kostet nichts. Großer Tisch: nur für Meister mit Münzen-Spielgeld.',
-      guideBigTitle: '🔥 Großer Meistertisch', guideBig: 'Ein Tisch nur für Meister mit Münzen-Spielgeld. 1 Gratis-Buch-Pass → 10 Mio. Münzen (max. 3 pro Tag · kein Rückumtausch).',
+      guideDuelTitle: '🤝 1:1 Freundschaftsduell', guideDuel: "Im Duell gewinnst oder verlierst du Spielmünzen.",
+      guideBigTitle: '🔥 Großer Meistertisch', guideBig: "Du wählst jede Stufe kostenlos. Als Einsatz dienen nur Spielmünzen.",
       guideFlow: 'Wähle eine Stufe und tippe auf [🎮 Spiel starten], um das Spiel-Popup zu öffnen. Mit [✕ Schließen] während des Spiels kommst du ohne Umweg über die oberen Tabs direkt zur Spieleliste zurück.',
-      guideLock: "Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto. Freunde einladen Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen. Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet.",
+      guideLock: "Du wählst jede Stufe kostenlos. Als Einsatz dienen nur Spielmünzen.",
       curLevel: 'Stufe', goWinCeleb: 'Du hast die Partie gewonnen! 🎉', goAutoNote: 'Das Ergebnis stand fest, daher wurde automatisch gezählt.', goZoom: 'Brett vergrößern', goMoveUnit: 'Züge'
     },
     fr: {
       exit: '✕ Quitter', lobby: '← Aire de jeux', selectTitle: 'Choisir le niveau', entry: '🎮 Lancer le jeu', picked: 'Niveau choisi',
       guideTitle: 'Modes de jeu', guideAiTitle: '🤖 1 joueur contre l’IA',
       guideAi: 'Jouez dès votre tour. Si vous gagnez, vous montez petit à petit au niveau suivant. Tout est gratuit.',
-      guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: 'Invitez un ami à une partie en direct — une victoire rapporte +1 Pass Livre (jusqu’à 2 par jour), une défaite ne coûte rien. Grande table : réservée aux maîtres, jouée avec la monnaie de jeu.',
-      guideBigTitle: '🔥 Grande table des maîtres', guideBig: 'Une table réservée aux maîtres, jouée avec la monnaie de jeu. 1 Pass Livre gratuit → 10 M de pièces (3 par jour max. · échange inverse impossible).',
+      guideDuelTitle: '🤝 Duel amical 1:1', guideDuel: "En duel, vous gagnez ou perdez des pièces de jeu.",
+      guideBigTitle: '🔥 Grande table des maîtres', guideBig: "Tous les niveaux sont gratuits. Seules les pièces du jeu servent de mise.",
       guideFlow: 'Choisissez un niveau et touchez [🎮 Lancer le jeu] pour ouvrir la fenêtre de jeu. Pendant la partie, [✕ Fermer] vous ramène directement à la liste des jeux, sans passer par les onglets du haut.',
-      guideLock: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte. Inviter des amis Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez. Un simple partage ou une visite ne suffit pas. Avec un abonnement, tous les niveaux sont débloqués.",
+      guideLock: "Tous les niveaux sont gratuits. Seules les pièces du jeu servent de mise.",
       curLevel: 'Niveau', goWinCeleb: 'Vous avez gagné la partie ! 🎉', goAutoNote: 'Le résultat était acquis, le score a été compté automatiquement.', goZoom: 'Agrandir le plateau', goMoveUnit: 'coups'
     },
     es: {
       exit: '✕ Salir', lobby: '← Plaza de juegos', selectTitle: 'Elegir nivel', entry: '🎮 Entrar al juego', picked: 'Nivel elegido',
       guideTitle: 'Modos de juego', guideAiTitle: '🤖 1 jugador contra la IA',
       guideAi: 'Juega en cuanto sea tu turno. Si ganas, subes poco a poco al siguiente nivel. Todo es gratis.',
-      guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: 'Invita a un amigo a una partida en vivo — si ganas, +1 Pase de Libro (hasta 2 al día); si pierdes, no pierdes nada. Mesa grande: solo para maestros, con moneda de juego.',
-      guideBigTitle: '🔥 Gran mesa de maestros', guideBig: 'Una mesa solo para maestros, con moneda de juego. 1 Pase de Libro gratis → 10 millones de monedas (máx. 3 al día · sin canje inverso).',
+      guideDuelTitle: '🤝 Duelo amistoso 1:1', guideDuel: "En el duelo ganas o pierdes monedas del juego.",
+      guideBigTitle: '🔥 Gran mesa de maestros', guideBig: "Elige cualquier nivel gratis. Solo puedes apostar monedas del juego.",
       guideFlow: 'Elige un nivel y toca [🎮 Entrar al juego] para abrir la ventana del juego. Durante la partida, [✕ Cerrar] te devuelve directamente a la lista de juegos, sin tocar las pestañas de arriba.',
-      guideLock: "Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta. Invita a tus amigos Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras. Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso a todos los niveles de juego.",
+      guideLock: "Elige cualquier nivel gratis. Solo puedes apostar monedas del juego.",
       curLevel: 'Nivel', goWinCeleb: '¡Has ganado la partida! 🎉', goAutoNote: 'El resultado estaba decidido, así que se contó automáticamente.', goZoom: 'Ampliar tablero', goMoveUnit: 'movimientos'
     }
   };
@@ -471,12 +472,12 @@
       remaining: function () { if (ended) return 0; var now = Date.now(); var eff = paused ? pausedAt : (modalAt ? modalAt : now); return Math.max(0, total - (eff - t0) / 1000); }, total: total };
   };
 
-  /* ---------- 🎫 무료 열람권 (2026-12-23 Ticket Loop v2) ----------
-     · 무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓.
+  /* ---------- 🎫 무료 기존 잔액 (2026-12-23 Ticket Loop v2) ----------
+     · 무료 기존 잔액 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓.
        (무광고는 단권 구매 · 월/연 구독(VIP) 전용)
      · 게임 보상 규칙: '단계별 첫 클리어 1회 한정 +1장 · 하루 최대 2장 상한'
        - 이미 받은 단계: ✓ 수령 완료 · 오늘 상한 도달: 오늘 보상 완료
-     · 패배 시 열람권은 절대 차감하지 않는다 (게임머니만 증감).
+     · 패배 시 기존 잔액은 절대 차감하지 않는다 (게임머니만 증감).
      · VIP(ad_free) 구독자는 적립·사용 없이 '👑 VIP 무제한'. */
   KP.tickets = (function () {
     var KEY = '';
@@ -501,15 +502,15 @@
     function sharedRemaining() { return 0; }
     function dailyUsed() { return Math.max(0, Number(load().daily.n) || 0); }
     function refreshHeader(bump) {
-      if (APP_MODE) return;   /* 앱 모드: 책 열람권 배지 숨김 */
+      if (APP_MODE) return;   /* 앱 모드: 책 기존 잔액 배지 숨김 */
       try {
         var n = total(), vip = isVip();
         if (typeof window !== 'undefined' && window.KTlLoop && window.KTlLoop.refreshBadges) window.KTlLoop.refreshBadges(bump);
         var els = document.querySelectorAll('[data-ticket-count]');
-        var txt = vip ? KP.t('tkVipBadge') : KP.t('tkHeader', { n: n });
+        var txt = {"ko": "무료", "en": "Free", "ja": "無料", "zh": "免費", "de": "Gratis", "fr": "Gratuit", "es": "Gratis"}[KP.lang] || 'Free';
         for (var i = 0; i < els.length; i++) {
           els[i].textContent = txt;
-          els[i].classList.toggle('has-tickets', !vip && n >= 1); /* 1장 이상이면 반짝이는 하이라이트로 시선 끌기 */
+        els[i].classList.remove('has-tickets');
           els[i].classList.toggle('is-vip', vip);
           if (els[i].tagName === 'A') els[i].setAttribute('href', storeUrl());
           if (bump) { els[i].classList.remove('is-bump'); void els[i].offsetWidth; els[i].classList.add('is-bump'); }
@@ -619,7 +620,7 @@
         return box;
       } catch (e) { return null; }
     }
-    /* 난이도 그룹 머리칩은 더 이상 '열람권 3장' 같은 옛 보상을 쓰지 않는다 — 단계별 칩(stageChipEl)만 사용 */
+    /* 난이도 그룹 머리칩은 더 이상 '기존 잔액 3장' 같은 옛 보상을 쓰지 않는다 — 단계별 칩(stageChipEl)만 사용 */
     function groupChip(gameId, g) { return null; }
     function add() { return false; }
     function spend() { return false; }
@@ -731,8 +732,6 @@
   })();
 
   /* ---------- 무료 잠금해제 게이트 (초반 2스테이지 자유 플레이 → 이메일 / AI 제휴 2단계 선택) ----------
-     ① 이메일 미등록: '이메일 1초 등록 → 이 게임 끝까지 무료' + '피클(KO)/피클 AI(EN·JA·ZH) 무료 가입 → 전 게임 평생 무료'
-     ② 이메일 등록됨(다른 게임에 재진입): 이메일 칸 없이 AI 무료 가입 선택지만
      · 회원 DB는 korenart.kr 스토어와 같은 Worker(/api/member)·같은 토큰 키(korenart_member_token_v1)를 그대로 쓴다.
      · 애드센스와는 완전히 분리: 이 잠금 창 안에는 AdSense 슬롯을 두지 않는다(제휴 추천만). */
   KP.gate = (function () {
@@ -789,7 +788,7 @@
     function unlockedGames() { try { var a = JSON.parse(g(K_GAMES) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
     function isRegistered() { return !!token(); }
     function gameEmailUnlocked(id) { return unlockedGames().indexOf(id) >= 0; }
-    function isGameUnlocked(){return isAi()}
+    function isGameUnlocked(){return true}
     function passLeft() { try { var o = JSON.parse(g(K_PASS) || '{}'); return Math.max(0, Number(o.left) || 0); } catch (e) { return 0; } }
     function usePass() { var n = passLeft(); if (n <= 0) return 0; n--; s(K_PASS, JSON.stringify({ left: n, at: Date.now() })); return n; }
     function refShared(){return false} function aiDone(){return accessKey===token() && missionUsed} function stage2Done(){return isAi()}
@@ -815,7 +814,7 @@
       for (var i = 0; i < idx; i++) if (stageGroup(id, i) === gg) pos++;
       return pos;
     }
-    function stageLockBase(id,idx){return stageGroup(id,idx)>=3} function isStageLocked(id,idx){return stageLockBase(id,idx)&&!isAi()}
+    function stageLockBase(id,idx){return false} function isStageLocked(id,idx){return stageLockBase(id,idx)&&!isAi()}
 
 
 
@@ -874,7 +873,7 @@
         var rb = modal.querySelector('[data-gate-ref]');
         if (rb) { rb.disabled = refShared(); rb.textContent = refShared() ? t('gateM2Done') : t('gateRefBtn'); }
         var ab = modal.querySelector('[data-gate-ai]');
-        if(ab){ab.textContent=offerBtnText(curOffer); ab.hidden=aiDone()}
+      if (ab) ab.hidden = true;
         if (msg2 && aiDone() && isRegistered() && !isAi()) msg2.textContent = t('gateM3Done');
         var play = modal.querySelector('[data-gate-play]'); if (play) play.hidden = !isRegistered();
       } catch (e) {}
@@ -1006,7 +1005,6 @@
       missionPendingClear();
       clearTimeout(missionRetryTimer); missionRetryTimer = 0; missionRetryN = 0; missionBusy = false;
       activeMission = null;
-      if (o && o.offerId) offerMarkDone(o.offerId);
       var tk = token();
       if (!tk) return;
       refreshReward(tk).then(function () {
@@ -1112,189 +1110,9 @@
     }
 
 
-    var OFFER_DONE_KEY = ('korenart_offer_done_v1' + '_' + KP.lang);
-    var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
-    var OFFER_PID_FALLBACK = { korenart: '101966186' };
-    var OFFER_MORE_TXT = {
-      en: '↻ Show another offer', ja: '↻ 別のミッションを見る', zh: '↻ 查看另一個任務',
-      de: '↻ Anderes Angebot anzeigen', fr: '↻ Voir une autre offre', es: '↻ Ver otra oferta'
-    };
-    var curOffer = null;
-    function offerLangKey(lang) {
-      var x = String(lang || '').toLowerCase();
-      if (x.indexOf('ja') === 0 || x === 'jp') return 'ja';
-      if (x.indexOf('zh') === 0) return 'zh';
-      if (x.indexOf('de') === 0) return 'de';
-      if (x.indexOf('fr') === 0) return 'fr';
-      if (x.indexOf('es') === 0) return 'es';
-      return 'en';
-    }
-    function offerPid() {
-      try {
-        var ids = ((KP.data && KP.data.aiGate) || {}).pid || {};
-        var isGameok = /(^|\.)gameok\.net$/i.test(location.hostname || '');
-        return String(isGameok ? (ids.gameok || OFFER_PID_FALLBACK.gameok) : (ids.korenart || OFFER_PID_FALLBACK.korenart));
-      } catch (e) { return OFFER_PID_FALLBACK.korenart; }
-    }
-    function offerResolveUrl(u) { return String(u || '').replace(/\{PID\}/g, offerPid()); }
-    function offerDoneMap() { try { var o = JSON.parse(g(OFFER_DONE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
-    function offerMarkDone(id) { if (!id) return; try { var o = offerDoneMap(); o[id] = Date.now(); s(OFFER_DONE_KEY, JSON.stringify(o)); } catch (e) {} }
-    function offerIsDone(id, map) { var t0 = Number((map || offerDoneMap())[id] || 0); return !!(t0 && (Date.now() - t0) < OFFER_DONE_TTL); }
-    function offerPool(lang) {
-      var key = offerLangKey(lang);
-      try {
-        var pool = ((KP.data && KP.data.aiGate) || {}).pool || {};
-        var arr = pool[key];
-        if (!arr || !arr.length) return [];
-        return arr.filter(function (o) { return o && o.url; }).map(function (o) {
-          var c = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k];
-          c.id = c.id || c.partner || 'offer';
-          c.partner = c.partner || 'Partner';
-          c.url = offerResolveUrl(c.url);
-
-          return c;
-        });
-      } catch (e) { return []; }
-    }
-    function offerPick(lang, rotate) {
-      var key = offerLangKey(lang);
-      var pool = offerPool(key);
-      if (!pool.length) return null;
-      var st = window.__KP_OFFER_PICK = window.__KP_OFFER_PICK || {};
-      var cur = st[key] || null;
-      var done = offerDoneMap();
-      var fresh = pool.filter(function (o) { return !offerIsDone(o.id, done); });
-      var list = fresh.length ? fresh : pool;
-      var pick = null;
-      function same(a, b) { return !!(a && b && a.id === b.id); }
-      if (rotate) {
-        var idx = -1;
-        for (var i = 0; i < list.length; i++) if (same(list[i], cur)) { idx = i; break; }
-        pick = list[(idx + 1) % list.length];
-        if (list.length > 1 && same(pick, cur)) pick = list[(idx + 2) % list.length];
-      } else if (cur) {
-        for (var j = 0; j < pool.length; j++) if (same(pool[j], cur)) { pick = pool[j]; break; }
-      }
-      if (!pick) {
-        if (list.length === 1) pick = list[0];
-        else {
-          var cand = list[Math.floor(Math.random() * list.length)], tries = 0;
-          while (cur && same(cand, cur) && tries++ < 8) cand = list[Math.floor(Math.random() * list.length)];
-          pick = cand;
-        }
-      }
-      st[key] = pick;
-      return pick;
-    }
-    function offerBtnText(o) { return aiDone() ? t('gateM3Done') : KP.t('gateAi2Btn', { partner: (o && o.partner) || (KP.data.aiGate||{}).partner || 'AI' }); }
+    // Difficulty selection never requires a registration or a partner visit.
     function open(gameId, stageIdx, cb) {
-      var gate = KP.data.aiGate || { partner: 'AI', url: '#' };
-      var isPickle = (KP.lang === 'ko') || gate.mode === 'pickle';
-      curOffer = isPickle ? null : offerPick(KP.lang, false);
-      var partner = curOffer ? curOffer.partner : (gate.partner || 'AI');
-      var gg = stageGroup(gameId, stageIdx);
-      if (gg < 3) gg = 3;                 /* 잠긴 첫 그룹 = 고급(3) */
-      var isExpert=true;
-      var registered = isRegistered();
-      if (modal) finish(false);
-      pending = { id: gameId, stage: stageIdx, cb: cb, g: gg };
-      var box = KP.h('div', { class: 'gate__box gate__box--v9', role: 'dialog', 'aria-modal': 'true' });
-      box.setAttribute('data-gate-group', String(gg));
-      box.appendChild(KP.h('button', { class: 'gate__x', type: 'button', 'aria-label': KP.t('gateClose'), onclick: function () { finish(false); } }, '✕'));
-      var mode = isExpert ? 'mission' : (registered ? 'advreg' : 'adv');
-
-      box.appendChild(KP.h('h2', { class: 'gate__h', text: isExpert ? (registered ? t('gateMissionTitle') : t('gateMissionNewTitle')) : (registered ? t('gateAdvRegTitle') : t('gateAdvTitle')) }));
-      box.appendChild(KP.h('p', { class: 'gate__sub', text: isExpert ? (registered ? t('gateMissionSub') : t('gateMissionNewSub')) : t('gateAdvSub') }));
-
-      /* ① 이메일 등록 — 비로그인 상태에서만 입력 폼, 등록 완료면 ✓ 표시 */
-      var opt1 = KP.h('section', { class: 'gate__optv gate__optv--mail' + (registered ? ' is-done' : ''), 'data-gate-opt': 'email' }, [
-        KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt1Title') }),
-
-        KP.h('div', { class: 'gate__already', 'data-gate-already': '1', hidden: registered ? null : '' }, t('gateAlready'))
-      ]);
-      var ehost = KP.h('div', { class: 'gate__emailhost', 'data-gate-emailhost': '1' });
-      if (registered) ehost.hidden = true;
-      else ehost.appendChild(emailOption(function () {
-        if (pending && pending.g >= 3) { refreshMission(); }
-        else { finish(true); }
-      }));
-      opt1.appendChild(ehost);
-      box.appendChild(opt1);
-
-
-      msg2 = KP.h('div', { class: 'gate__msg', 'aria-live': 'polite' }, aiDone() ? t('gateM3Done') : '');
-      var refBtn = KP.h('button', { class: 'btn btn--ghost gate__refbtn gate__refbtn--aux', type: 'button', 'data-gate-ref': '1', onclick: shareRef }, refShared() ? t('gateM2Done') : t('gateRefBtn'));
-      aiBtn = KP.h('a', { class: 'btn btn--gold gate__aibtn gate__aibtn--main', href: curOffer ? curOffer.url : gate.url, target: '_blank', rel: curOffer ? 'sponsored noopener noreferrer' : 'sponsored noopener', 'data-kn-gate-ai': '1', 'data-gate-ai': '1' }, offerBtnText(curOffer));
-      if (curOffer) { aiBtn.setAttribute('data-kp-offer-id', curOffer.id || ''); } aiBtn.hidden=aiDone();
-      aiBtn.addEventListener('click', function (e) {
-        if(aiDone()||!noteMissionClick(curOffer)){e.preventDefault();return;}
-        msg2.textContent = curOffer ? KP.t('gateAiWaitNote', { partner: curOffer.partner }) : KP.t('gateAiWaitNote');
-        if (curOffer) {
-          /* standalone PWA 앱에서 외부 링크가 앱 창을 바꾸지 않도록 window.open(..., '_blank', 'noopener,noreferrer')
-             · master-frame.mf5.js 캡처 핸들러가 이미 처리(defaultPrevented)했으면 중복으로 열지 않는다 */
-          if (!(e && e.defaultPrevented)) {
-            try {
-              if (e && e.preventDefault) e.preventDefault();
-              window.open(curOffer.url, '_blank', 'noopener,noreferrer,popup=yes,location=no,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes,width=560,height=760');
-            } catch (e1) {}
-          }
-        }
-      });
-      var aiDesc = KP.h('p', { class: 'gate__aidesc', text: KP.t('gateAiDesc', { partner: partner }) });
-      var offerMore = null;
-      if (curOffer && offerPool(KP.lang).length > 1) {
-        offerMore = KP.h('button', { class: 'btn btn--ghost gate__offermore', type: 'button', 'data-kp-offer-rotate': '1' }, OFFER_MORE_TXT[offerLangKey(KP.lang)] || OFFER_MORE_TXT.en);
-        offerMore.addEventListener('click', function (e) {
-          try { if (e && e.preventDefault) e.preventDefault(); } catch (e0) {}
-          var nxt = offerPick(KP.lang, true);
-          if (!nxt) return;
-          curOffer = nxt;
-          try {
-            aiBtn.setAttribute('href', nxt.url);
-            aiBtn.setAttribute('data-kp-offer-id', nxt.id || '');
-            if (!aiDone()) aiBtn.textContent = KP.t('gateAi2Btn', { partner: nxt.partner });
-            aiDesc.textContent = KP.t('gateAiDesc', { partner: nxt.partner });
-            if (msg2) msg2.textContent = aiDone() ? t('gateM3Done') : '';
-          } catch (e1) {}
-          KP.track('offer_rotate', { partner: nxt.partner, id: nxt.id || '', lang: KP.lang });
-        });
-      }
-      var opt2 = KP.h('section', { class: 'gate__optv gate__optv--s2', 'data-gate-opt': 's2', 'data-gate-step': 's2' }, [
-        KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt2Title') }),
-
-        aiBtn,
-        offerMore,
-        aiDesc,
-        msg2,
-        KP.h('div', { class: 'gate__or gate__or--aux', text: t('gateM2Or') }),
-        KP.h('small', { class: 'gate__auxlabel', text: t('gateRefAuxLabel') }),
-        refBtn
-      ]);
-      box.appendChild(opt2);
-
-      /* ③ 월/연 유료 구독 — 미션 없이 즉시 전부 해제 (앱 모드에서는 숨김) */
-      var su = subUrl();
-      if (su) {
-        box.appendChild(KP.h('section', { class: 'gate__optv gate__optv--sub', 'data-gate-opt': 'sub' }, [
-          KP.h('b', { class: 'gate__optvtitle', text: t('gateOpt3Title') }),
-          KP.h('small', { class: 'gate__optvdesc', text: t('gateOpt3Desc') }),
-          KP.h('a', { class: 'btn btn--gold gate__subbtn', href: su, target: '_blank', rel: 'sponsored noopener', 'data-kn-gate-sub': '1' }, t('gateSubBtn')),
-          KP.h('small', { class: 'gate__keep', text: t('gateSubFreeNote') })
-        ]));
-      }
-
-      var playBtn = KP.h('button', { class: 'btn btn--primary gate__playbtn', type: 'button', 'data-gate-play': '1', onclick: function () { finish(true); } }, t('gatePlayBtn'));
-      if (mode === 'advreg') { if (!registered) playBtn.hidden = true; box.appendChild(playBtn); }
-
-      box.appendChild(KP.h('button', { class: 'btn btn--ghost gate__later', type: 'button', onclick: function () { finish(false); } }, KP.t('gateLater')));
-      modal = KP.h('div', { id: 'kp-gate', class: 'gate gate--v9', 'data-gate-mode': mode, 'data-gate-group': String(gg) }, box);
-      modal.addEventListener('click', function (e) { if (e.target === modal) finish(false); });
-      document.body.appendChild(modal);
-      try { document.body.classList.add('gate-open'); } catch (e) {}
-      bindListeners();
-      KP.track('gate_view', { game_id: gameId, stage: stageIdx + 1, mode: mode, group: gg });
-      if (!registered) { try { var fi = box.querySelector('.gate__input'); if (fi) fi.focus(); } catch (e) {} }
-      refreshMission();
+      if (typeof cb === 'function') cb();
     }
     function syncMe() {
       var tk = token();
@@ -1325,7 +1143,7 @@
     }
     /* 2026-12-22 — 7개국(de/fr/es 포함) 메일 링크: /play/<lang>/?magic=TOKEN · ?claim=TOKEN · ?ref=CODE
        · magic → action=magic  → 같은 회원 토큰 키(korenart_member_token_v1) 저장 + 이메일 저장
-       · claim → action=claim  → 이메일 인증 + 무료 열람권 +1 + 자동 로그인
+       · claim → action=claim  → 이메일 인증 + 무료 기존 잔액 +1 + 자동 로그인
        · ref   → 추천 코드 기억 → 이메일 등록(signup) 때 referred_by 로 전달 (친구 등록 시 추천인 +3장)
        worker 의 claimLinkFor/memberMagicLink/referralLinkOf 가 de/fr/es 를 /play/<lang>/ 로 보내므로 여기서 받는다. */
     function consumeMailLink() {
@@ -1393,24 +1211,11 @@
       KP.track('keep_modal_view', { method: 'email' });
       try { var fi = box.querySelector('.gate__input'); if (fi) fi.focus(); } catch (e) {}
     }
-    /* ---------- 2026-12-22 — 열람권 0장 펀널: '다음 할 일' 한 단계만 안내 ---------- */
+    /* ---------- 2026-12-22 — 기존 잔액 0장 펀널: '다음 할 일' 한 단계만 안내 ---------- */
     function memberCached() {
       try { var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null'); return (m && typeof m === 'object') ? m : null; } catch (e) { return null; }
     }
-    /* 상태: ① 이메일 무료 등록(미등록이면 여기) → ② 무료 AI/제휴 미션(미완료면 여기) → ③ 친구 초대·공유(무제한) */
-    function ticketFunnel() {
-      var mc = memberCached();
-      var logged=isRegistered(),mission=aiDone();
-
-      var offer = null;
-      try {
-        var gate = KP.data.aiGate || { partner: 'AI', url: '#' };
-        var isPickle = (KP.lang === 'ko') || gate.mode === 'pickle';
-        if (!isPickle) offer = offerPick(KP.lang, false);
-        if (!offer) offer = { id: 'pickle', partner: gate.partner || 'AI', url: gate.url || '#' };
-      } catch (e) { offer = { id: 'ai', partner: 'AI', url: '#' }; }
-      return { loggedIn: logged, missionDone: mission, step: !logged ? 1 : (!mission ? 2 : 3), offer: offer };
-    }
+    function ticketFunnel() { return { loggedIn: isRegistered(), step: 0, offer: null }; }
     /* ① 이메일 무료 등록 모달 — 성공 시 onDone 호출 */
     function openEmailSignup(onDone) {
       if (modal) finish(false);
@@ -1646,7 +1451,6 @@
         var alt=KP.room.highestAffordable(ctx.id);
         group.appendChild(KP.h('strong',{text:alt?T.poor+' · '+alt.label:T.poor}));
         if(alt)button(KP.nyang.fmt(alt.stake)+' · '+T.move,'kp-r-skip','go-alt',function(){go(alt.stage);});
-        else button(KP.t('nyangExchangeShort'),'','exchange',function(){KP.nyang.openExchange(ctx.id);});
       }else if(!reserved){
         button(retry && KP.leaveGuard.kindOf(ctx.id)!=='reserve' ? KP.t('again') : T.next,'kp-r-skip','next',function(){go(n);});
       }
@@ -1973,7 +1777,7 @@
     var back = KP.h('button', { class: 'btn btn--ghost gd-back', type: 'button', 'data-gd-back': '1', onclick: function () { KP.closeDetail(); } }, KP.u('lobby'));
     var title = KP.h('div', { class: 'gd-title', id: 'gd-title' });
     var lib = KP.h('a', { class: 'gd-link gd-link--lib', href: storeUrl, rel: 'noopener', hreflang: libHint ? 'en' : null, 'data-library-link': '1' }, '📚 ' + KP.t('navLibrary') + libHint);
-    var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, KP.t('tkHeader', { n: 0 }));
+    var tkt = KP.h('a', { class: 'gd-link gd-tickets', href: storeUrl, rel: 'noopener', 'data-ticket-count': '1', 'data-ticket-link': '1' }, {"ko": "무료", "en": "Free", "ja": "無料", "zh": "免費", "de": "Gratis", "fr": "Gratuit", "es": "Gratis"}[KP.lang]);
     top.appendChild(back); top.appendChild(title);
     if (!APP_MODE) { top.appendChild(lib); top.appendChild(tkt); }   /* 2026-12-23 UX 감사 — de·fr·es 도 현지 스토어 링크 노출 */
     var sheet = KP.h('div', { class: 'gd-sheet' }, [
@@ -3056,7 +2860,7 @@
     return box;
   };
 
-  /* ---------- 책 CTA (결과 화면 → 정식 교재·열람권 무료 보기) ---------- */
+  /* ---------- 책 CTA (결과 화면 → 정식 교재·기존 잔액 무료 보기) ---------- */
   KP.bookCta = function (book, opts) {
     if (APP_MODE || !book) return null;   /* 앱 모드: 교재·유료 스토어 CTA 숨김 */
     opts = opts || {};
@@ -3067,7 +2871,7 @@
       KP.h('p', { text: book.desc }),
       KP.h('div', { class: 'bookcta__btns' }, [
         KP.h('a', { class: 'btn btn--book', href: book.url, target: '_blank', rel: 'noopener', 'data-book-key': book.key || 'book', onclick: function () { KP.track('book_click', { book_id: book.key || 'book', from: opts.from || 'result' }); } }, KP.t('bookOpen')),
-        KP.h('a', { class: 'btn btn--ghost', href: memberUrl, rel: 'noopener', 'data-book-key': (book.key || 'book') + '_ticket', onclick: function () { KP.track('book_click', { book_id: (book.key || 'book') + '_ticket', from: opts.from || 'result' }); } }, KP.t('bookTicket'))
+        KP.h('a', { class: 'btn btn--ghost', href: memberUrl, rel: 'noopener', 'data-book-key': (book.key || 'book') + '_ticket', onclick: function () { KP.track('book_click', { book_id: (book.key || 'book') + '_ticket', from: opts.from || 'result' }); } }, {"ko": "전권 무료 보기", "en": "Read the full book free", "ja": "全編無料で読む", "zh": "免費閱讀全書", "de": "Ganzes Buch kostenlos lesen", "fr": "Lire le livre en entier gratuitement", "es": "Leer el libro completo gratis"}[KP.lang])
       ])
     ]);
   };
@@ -4558,20 +4362,7 @@
     var host = document.getElementById('unlockbar');
     if (!host || !KP.gate) return;
     KP.clear(host);
-    if (KP.gate.isAi()) {
-      host.appendChild(KP.h('div', { class: 'unlockbar unlockbar--all', text: KP.t('unlockedAllBadge')+KP.gate.expiryLabel() }));
-      /* PR#103 — 잠금 해제 종료 D-1 안내 → 구독 (전원 노출 · 1회 클릭) */
-      if (KP.gate.endingSoon && KP.gate.endingSoon()) {
-        host.appendChild(KP.h('button', { class: 'btn btn--vip btn--sm', type: 'button', 'data-unlock-d1-sub': '1', onclick: function () {
-          try { if (KP.track) KP.track('sub_cta_click', { from: 'unlock_d1', lang: KP.lang }); } catch (e) {}
-          if (window.KPSub && window.KPSub.open && window.KPSub.open()) return;
-          location.href = (KP.nyang && KP.nyang.subUrl) ? KP.nyang.subUrl() : ('https://korenart.kr/store/' + (KP.lang || 'ko') + '/?subscribe=1');
-        } }, KP.t('unlockEndingD1')));
-      }
-      host.hidden = false;
-    }
-    else host.hidden=true;
-
+    host.hidden = true;
   }
 })();
 

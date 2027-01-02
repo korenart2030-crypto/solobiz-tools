@@ -2,13 +2,13 @@
   'use strict';
   if(w.KPTicketPet)return;
   var labels={
-    ko:['열람권 1장을 썼어요!','충전','잔고'],
-    en:['1 reading pass used','Added','Balance'],
-    ja:['閲覧券を1枚使用','チャージ','残高'],
-    zh:['已使用 1 張閱讀券','已儲值','餘額'],
-    de:['1 Lesepass verwendet','Aufgeladen','Guthaben'],
-    fr:['1 pass de lecture utilisé','Crédit','Solde'],
-    es:['1 pase de lectura usado','Recarga','Saldo']
+    ko:["웹에서 전권 무료 보기",'충전','잔고'],
+    en:["Read the full book free online",'Added','Balance'],
+    ja:["ウェブで全編無料で読む",'チャージ','残高'],
+    zh:["線上免費閱讀全書",'已儲值','餘額'],
+    de:["Online kostenlos lesen",'Aufgeladen','Guthaben'],
+    fr:["Lire tout le livre gratuitement en ligne",'Crédit','Solde'],
+    es:["Leer el libro completo gratis en línea",'Recarga','Saldo']
   };
   var active=null;
   function visible(n){return !!(n&&n.isConnected&&n.getClientRects().length&&!n.closest('[hidden]'));}
@@ -98,13 +98,13 @@
   w.KPTicketPet.dismiss=function(){if(active)active();};
 })(window,document);
 /* ============================================================
-   KORENART PRESS · GAMEOK — 🎫 무료 열람권 Ticket Loop (7개국) 2026-12-23
+   KORENART PRESS · GAMEOK — 🎫 무료 기존 잔액 Ticket Loop (7개국) 2026-12-23
    ------------------------------------------------------------
-   · 무료 열람권의 뜻 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 여는 티켓.
+   · 무료 기존 잔액의 뜻 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 여는 티켓.
      (무광고 = 단권 구매 · 월/연 구독(VIP) 전용)
    · 상단 헤더 🎫 N장 상시 배지 (body.playing 게임 플레이 중에만 숨김) · VIP 는 👑 VIP 무제한
 
-   · 탭 → 열람권 현황 / 무료 받기(완료 항목 숨김 순차 펀널) / 🎫 1장 → 게임머니 교환 모달
+   · 탭 → 기존 잔액 현황 / 무료 받기(완료 항목 숨김 순차 펀널) / 🎫 1장 → 게임머니 교환 모달
    · 획득 순간: 7개국 문화 맞춤 축하 퍼레이드 + 차임 + 배지 바운스 (VIP 는 생략, ~2.5초 자동 닫힘 / 1탭 닫기)
    · 전체 동선: 획득 → 배지 증가 → 게임머니 → 올인 → [🎫 1장 → 게임 머니 교환] → 재도전
    ============================================================ */
@@ -267,7 +267,7 @@
   try { kpTrialCss(); } catch (eT0) {}
 
   /* ===== ::KP_INSTALL_REWARD_20261223:: 바탕화면(PWA) 추가 1회 보상 3종 + 부족 모달 CTA =====
-     · 보상: 무료 열람권 +3장 · 게임머니 +3000단위(ko "3,000만 냥" …) · 24시간 광고 없음 체험
+     · 보상: 무료 기존 잔액 +3장 · 게임머니 +3000단위(ko "3,000만 냥" …) · 24시간 광고 없음 체험
      · The server verifies each account and installation.
      · 이미 설치 앱(standalone) · 앱 모드 · 유료 VIP · 이미 받음 → CTA 자동 숨김 */
   window.KPInstallReward = (function () {
@@ -292,18 +292,18 @@
       ko: {
         ctaTitle: '📲 바탕화면에 추가하면 바로 드려요',
         ctaBtn: '📲 바탕화면에 추가하고 3가지 받기',
-        l1: '🎫 무료 열람권 +{N}장', l2: '🪙 게임머니 +{M}', l3: '🚫 24시간 배너 광고 없음',
+        l1: "웹에서 전권 무료 보기", l2: '🪙 게임머니 +{M}', l3: "무료 저장",
         guideTitle: '📲 바탕화면에 추가하는 방법 (3단계)',
         g0: '먼저 Chrome 브라우저로 열어 주세요', g0a: '인앱 브라우저라면 ⋮ → 다른 브라우저로 열기', g0i: 'iPhone은 Safari로 열어 주세요',
         g1: '① 오른쪽 위 ⋮ 메뉴 누르기', g2: '② 홈 화면에 추가 / 앱 설치 누르기', g3: '③ 추가 누르면 끝!',
         g1i: '① 아래 □↑(공유) 버튼 누르기', g2i: '② 홈 화면에 추가 누르기', g3i: '③ 추가 누르면 끝!',
         goChrome: '🌐 크롬으로 열어 바로 설치하기',
         gDone: '✅ 추가했어요 — 보상 받기', notInstalled: '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열고 무료 로그인(이메일)하면 보상이 자동 지급돼요!', later: '나중에', close: '닫기',
-        okToast: '🎁 바탕화면 추가 보상 도착! 🎫 무료 열람권 +{N}장 · 🪙 +{M} · 🚫 24시간 배너 광고 없음',
+        okToast: "무료",
         rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
         rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
         rwNote: '🚫 배너 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. 제휴 추천 카드는 계속 보여요. (유료 구독과는 별개예요)',
-        multiNote: '다른 브라우저에서 설치·열어도 로그인만 하면 보상·열람권이 계정으로 합쳐집니다.',
+        multiNote: "무료",
         alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인',
         inappTitle: '이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요!',
         inappSub: '지금 창은 카카오톡·네이버 같은 앱 안이라 설치 여부를 알 수 없어요. 크롬으로 열어 설치하거나, 이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요.',
@@ -312,18 +312,18 @@
       en: {
         ctaTitle: '📲 Add to your home screen — get all three right now',
         ctaBtn: '📲 Add to Home Screen & claim 3 rewards',
-        l1: '🎫 {N} free book passes', l2: '🪙 Game money +{M}', l3: '🚫 24h no banner ads',
+        l1: "Read the full book free online", l2: '🪙 Game money +{M}', l3: "Save for free",
         guideTitle: '📲 How to add to your home screen (3 steps)',
         g0: 'First, open this page in Chrome', g0a: 'In an in-app browser: ⋮ → Open in browser', g0i: 'On iPhone, open this page in Safari',
         g1: '① Tap the ⋮ menu (top right)', g2: '② Tap “Add to Home screen” / “Install app”', g3: '③ Tap “Add” — done!',
         g1i: '① Tap □↑ (Share) at the bottom', g2i: '② Tap “Add to Home Screen”', g3i: '③ Tap “Add” — done!',
         goChrome: '🌐 Open in Chrome to install now',
         gDone: '✅ I added it — claim reward', notInstalled: 'You are still in the regular browser! Open the app from the icon on your home screen and the reward is granted automatically!', later: 'Later', close: 'Close',
-        okToast: '🎁 Home screen reward unlocked! 🎫 +{N} free book passes · 🪙 +{M} · 🚫 24h no banner ads',
+        okToast: "Free",
         rwTitle: '🎁 Your home screen reward has arrived!',
         rwSub: 'All three benefits are active right now.',
         rwNote: '🚫 The no-banner-ad period ends automatically 24 hours from now. Affiliate picks stay visible. (Separate from a paid subscription.)',
-        multiNote: 'Installed or opened in another browser? Just sign in and your rewards and passes merge into your account.',
+        multiNote: "Free",
         alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK',
         inappTitle: 'If you already installed it, open it from your Home screen icon!',
         inappSub: 'This window is inside an app like KakaoTalk or Naver, so we can’t check whether it is installed. Open in Chrome to install, or use the Home screen icon if it is already installed.',
@@ -332,18 +332,18 @@
       ja: {
         ctaTitle: '📲 ホーム画面に追加すると3つをもらえます',
         ctaBtn: '📲 ホーム画面に追加して3つ受け取る',
-        l1: '🎫 無料閲覧券 +{N}枚', l2: '🪙 ゲームマネー +{M}', l3: '🚫 24時間 バナー広告なし',
+        l1: "ウェブで全編無料で読む", l2: '🪙 ゲームマネー +{M}', l3: "無料で保存",
         guideTitle: '📲 ホーム画面に追加する方法（3ステップ）',
         g0: 'まず Chrome ブラウザで開いてください', g0a: 'アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」', g0i: 'iPhone は Safari で開いてください',
         g1: '① 右上の ⋮ メニューを押す', g2: '②「ホーム画面に追加」／「アプリをインストール」を押す', g3: '③「追加」を押せば完了！',
         g1i: '① 画面下の □↑（共有）を押す', g2i: '②「ホーム画面に追加」を押す', g3i: '③「追加」を押せば完了！',
         goChrome: '🌐 Chromeで開いてすぐインストール',
         gDone: '✅ 追加しました — 報酬を受け取る', notInstalled: 'まだ通常のブラウザ画面です！ホーム画面に追加したアイコンからアプリを開くと報酬が自動で付与されます！', later: 'あとで', close: '閉じる',
-        okToast: '🎁 ホーム画面追加の特典が届きました！🎫 無料閲覧券 +{N}枚 · 🪙 +{M} · 🚫 24時間 バナー広告なし',
+        okToast: "無料",
         rwTitle: '🎁 ホーム画面追加の特典が届きました！',
         rwSub: '3つの特典が今すぐ適用されました。',
         rwNote: '🚫 バナー広告なしは今から24時間後に自動で終了します。提携おすすめカードは引き続き表示されます（有料サブスクとは別です）。',
-        multiNote: '別のブラウザでインストール・開いても、ログインすれば特典・閲覧券はアカウントにまとめられます。',
+        multiNote: "無料",
         alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK',
         inappTitle: 'すでにインストール済みの方は、ホーム画面のアイコンから開いてください！',
         inappSub: 'この画面はカカオトーク・Naver などのアプリ内ブラウザのため、インストール済みか確認できません。Chrome で開いてインストールするか、インストール済みならホーム画面のアイコンから開いてください。',
@@ -352,18 +352,18 @@
       zh: {
         ctaTitle: '📲 加到主畫面，馬上送 3 項獎勵',
         ctaBtn: '📲 加到主畫面並領取 3 項獎勵',
-        l1: '🎫 免費閱覽券 +{N} 張', l2: '🪙 遊戲金幣 +{M}', l3: '🚫 24 小時無橫幅廣告',
+        l1: "線上免費閱讀全書", l2: '🪙 遊戲金幣 +{M}', l3: "免費儲存",
         guideTitle: '📲 如何加到主畫面（3 步驟）',
         g0: '請先用 Chrome 瀏覽器開啟', g0a: '在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」', g0i: 'iPhone 請用 Safari 開啟',
         g1: '① 點右上角 ⋮ 選單', g2: '② 點「加到主畫面」／「安裝應用程式」', g3: '③ 點「新增」即完成！',
         g1i: '① 點下方 □↑（分享）', g2i: '② 點「加到主畫面」', g3i: '③ 點「新增」即完成！',
         goChrome: '🌐 用 Chrome 開啟立即安裝',
         gDone: '✅ 已加入 — 領取獎勵', notInstalled: '您還在一般瀏覽器畫面中！請從主畫面新增的圖示開啟 App，獎勵會自動發放！', later: '稍後', close: '關閉',
-        okToast: '🎁 主畫面獎勵已解鎖！🎫 免費閱覽券 +{N} 張 · 🪙 +{M} · 🚫 24 小時無橫幅廣告',
+        okToast: "免費",
         rwTitle: '🎁 主畫面獎勵已送達！',
         rwSub: '三項好禮已立即生效。',
         rwNote: '🚫 無橫幅廣告將在 24 小時後自動結束，聯盟推薦卡片仍會顯示（與付費訂閱無關）。',
-        multiNote: '在其他瀏覽器安裝或開啟也一樣，只要登入，獎勵與閱覽券就會合併到您的帳號。',
+        multiNote: "免費",
         alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定',
         inappTitle: '如果您已經安裝過，請從主畫面的圖示開啟！',
         inappSub: '目前的視窗位於 KakaoTalk、Naver 等 App 內建瀏覽器，無法確認是否已安裝。請用 Chrome 開啟安裝，或已安裝時從主畫面圖示開啟。',
@@ -372,18 +372,18 @@
       de: {
         ctaTitle: '📲 Zum Startbildschirm hinzufügen – sofort 3 Prämien',
         ctaBtn: '📲 Zum Startbildschirm hinzufügen & 3 Prämien holen',
-        l1: '🎫 {N} Gratis-Lesepässe', l2: '🪙 Spielgeld +{M}', l3: '🚫 24 Std. ohne Bannerwerbung',
+        l1: "Online kostenlos lesen", l2: '🪙 Spielgeld +{M}', l3: "Kostenlos speichern",
         guideTitle: '📲 So fügst du zum Startbildschirm hinzu (3 Schritte)',
         g0: 'Bitte zuerst in Chrome öffnen', g0a: 'Im In-App-Browser: ⋮ → Im Browser öffnen', g0i: 'Auf dem iPhone in Safari öffnen',
         g1: '① Oben rechts ⋮ antippen', g2: '② „Zum Startbildschirm hinzufügen“ / „App installieren“ antippen', g3: '③ „Hinzufügen“ antippen – fertig!',
         g1i: '① Unten auf □↑ (Teilen) tippen', g2i: '② „Zum Startbildschirm hinzufügen“ tippen', g3i: '③ „Hinzufügen“ antippen – fertig!',
         goChrome: '🌐 In Chrome öffnen und sofort installieren',
         gDone: '✅ Hinzugefügt — Prämie holen', notInstalled: 'Sie sind noch im normalen Browser! Öffnen Sie die App über das Symbol auf dem Startbildschirm – die Prämie wird automatisch gutgeschrieben!', later: 'Später', close: 'Schließen',
-        okToast: '🎁 Startbildschirm-Prämie freigeschaltet! 🎫 +{N} Gratis-Lesepässe · 🪙 +{M} · 🚫 24 Std. ohne Bannerwerbung',
+        okToast: "Gratis",
         rwTitle: '🎁 Deine Startbildschirm-Prämie ist da!',
         rwSub: 'Alle drei Vorteile sind sofort aktiv.',
         rwNote: '🚫 Ohne Bannerwerbung endet automatisch nach 24 Stunden. Partner-Empfehlungen bleiben sichtbar (unabhängig vom Abo).',
-        multiNote: 'Auch in einem anderen Browser installiert oder geöffnet? Einfach anmelden – Prämien und Pässe werden im Konto zusammengeführt.',
+        multiNote: "Gratis",
         alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK',
         inappTitle: 'Wenn Sie die App schon installiert haben, öffnen Sie sie über das Symbol auf dem Startbildschirm!',
         inappSub: 'Dieses Fenster läuft im In-App-Browser von KakaoTalk oder Naver – wir können nicht prüfen, ob die App installiert ist. In Chrome öffnen zum Installieren oder das Symbol auf dem Startbildschirm verwenden.',
@@ -392,18 +392,18 @@
       fr: {
         ctaTitle: '📲 Ajoutez à l’écran d’accueil — 3 récompenses tout de suite',
         ctaBtn: '📲 Ajouter à l’écran d’accueil et recevoir les 3',
-        l1: '🎫 {N} passes de lecture offerts', l2: '🪙 Monnaie de jeu +{M}', l3: '🚫 24 h sans bannière pub',
+        l1: "Lire tout le livre gratuitement en ligne", l2: '🪙 Monnaie de jeu +{M}', l3: "Enregistrer gratuitement",
         guideTitle: '📲 Comment ajouter à l’écran d’accueil (3 étapes)',
         g0: 'Ouvrez d’abord cette page dans Chrome', g0a: 'Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur', g0i: 'Sur iPhone, ouvrez cette page dans Safari',
         g1: '① Touchez le menu ⋮ (en haut à droite)', g2: '② Touchez « Ajouter à l’écran d’accueil » / « Installer l’application »', g3: '③ Touchez « Ajouter » — terminé !',
         g1i: '① Touchez □↑ (Partager) en bas', g2i: '② Touchez « Sur l’écran d’accueil »', g3i: '③ Touchez « Ajouter » — terminé !',
         goChrome: '🌐 Ouvrir dans Chrome pour installer',
         gDone: '✅ C’est ajouté — réclamer', notInstalled: 'Vous êtes encore dans le navigateur normal ! Ouvrez l’application par l’icône de l’écran d’accueil : la récompense sera attribuée automatiquement !', later: 'Plus tard', close: 'Fermer',
-        okToast: '🎁 Récompense écran d’accueil débloquée ! 🎫 +{N} passes de lecture · 🪙 +{M} · 🚫 24 h sans bannière pub',
+        okToast: "Gratuit",
         rwTitle: '🎁 Votre récompense écran d’accueil est arrivée !',
         rwSub: 'Les trois avantages sont actifs tout de suite.',
         rwNote: '🚫 La période sans bannière pub se termine automatiquement après 24 h. Les sélections partenaires restent visibles (indépendante de l’abonnement).',
-        multiNote: 'Installée ou ouverte dans un autre navigateur ? Connectez-vous : récompenses et pass sont réunis dans votre compte.',
+        multiNote: "Gratuit",
         alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK',
         inappTitle: 'Si vous l’avez déjà installée, ouvrez-la depuis l’icône de l’écran d’accueil !',
         inappSub: 'Cette fenêtre est dans le navigateur intégré de KakaoTalk ou Naver : impossible de savoir si l’app est installée. Ouvrez dans Chrome pour installer, ou utilisez l’icône de l’écran d’accueil.',
@@ -412,18 +412,18 @@
       es: {
         ctaTitle: '📲 Añádelo a tu pantalla de inicio y llévate las 3',
         ctaBtn: '📲 Añadir a pantalla de inicio y recibir las 3',
-        l1: '🎫 {N} pases de lectura gratis', l2: '🪙 Moneda de juego +{M}', l3: '🚫 24 h sin banner publicitario',
+        l1: "Leer el libro completo gratis en línea", l2: '🪙 Moneda de juego +{M}', l3: "Guardar gratis",
         guideTitle: '📲 Cómo añadir a la pantalla de inicio (3 pasos)',
         g0: 'Abre primero esta página en Chrome', g0a: 'En un navegador integrado: ⋮ → Abrir en el navegador', g0i: 'En iPhone, abre esta página en Safari',
         g1: '① Pulsa el menú ⋮ (arriba a la derecha)', g2: '② Pulsa «Añadir a pantalla de inicio» / «Instalar aplicación»', g3: '③ Pulsa «Añadir» — ¡listo!',
         g1i: '① Pulsa □↑ (Compartir) abajo', g2i: '② Pulsa «Añadir a pantalla de inicio»', g3i: '③ Pulsa «Añadir» — ¡listo!',
         goChrome: '🌐 Abrir en Chrome e instalar ya',
         gDone: '✅ Ya lo añadí — recibir premio', notInstalled: '¡Todavía estás en el navegador normal! Abre la app desde el icono de la pantalla de inicio y la recompensa se otorgará automáticamente!', later: 'Más tarde', close: 'Cerrar',
-        okToast: '🎁 ¡Recompensa de pantalla de inicio desbloqueada! 🎫 +{N} pases de lectura · 🪙 +{M} · 🚫 24 h sin banner publicitario',
+        okToast: "Gratis",
         rwTitle: '🎁 ¡Tu recompensa de pantalla de inicio ha llegado!',
         rwSub: 'Las tres ventajas ya están activas.',
         rwNote: '🚫 El periodo sin anuncios de banner termina automáticamente en 24 h. Las selecciones de socios siguen visibles (independiente de la suscripción).',
-        multiNote: '¿Instalada o abierta en otro navegador? Inicia sesión y tus premios y pases se unen a tu cuenta.',
+        multiNote: "Gratis",
         alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK',
         inappTitle: 'Si ya la has instalado, ábrela desde el icono de la pantalla de inicio.',
         inappSub: 'Esta ventana está en el navegador integrado de KakaoTalk o Naver, así que no podemos comprobar si está instalada. Abre en Chrome para instalar o usa el icono de la pantalla de inicio.',
@@ -902,105 +902,56 @@
 
   /* ---------- 7개국 문구 ---------- */
   var TX = {
-    ko: {
-      badge: '🎫 {N}장', vip: '👑 VIP 무제한',
-      modalTitle: '🎫 무료 열람권', modalCount: '지금 {N}장 보유',
-      def: "열람권 1장이면 이 책 전체를 30일 동안 바로 읽을 수 있어요. 단권 구매·구독은 기한이 없습니다.",
-      exchange: '🎫 1장 → 게임머니 교환', exchangeNone: '교환할 열람권이 없어요. 아래 무료 받기로 1장 받으세요.',
-      earnTitle: '무료로 받기', step1: '① 무료 미션 — 한 번만 하면 끝', step2: "친구 초대", step3: '③ 광고 없이 전체 구독', emailT: '📩 이메일 등록 — +1장', emailS: '이메일 한 줄로 바로 1장이 지급됩니다.', emailB: '📩 이메일 등록하기',
-      missionT:"피클",missionS:"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.",missionB:"미션 시작",shareT:"친구 초대",shareS:"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",shareB:"친구 초대",shareCopied:"초대 링크를 복사했어요",
-
-
-      subT: '👑 무광고 구독 — 광고 0 · 잠금 없이 전부', subS: '광고를 100% 없애고 모든 책·웹툰을 열람권 없이 끝까지 봅니다.', subB: '✨ 무광고 구독 보기',
-      vipNote: '👑 VIP 무제한 — 열람권 적립·사용 없이 모든 책을 광고 없이 끝까지 봅니다.', quietShare: '💌 친구에게 나눠 주기',
-      close: '닫기', paradeTitle: '짠! 🎫 무료 열람권 +{N}장 획득!', paradeSub: '무료 열람권 +{N}장을 획득하셨습니다!', paradeVip: '',
-      unit: '1,000만 냥'
-    },
-    en: {
-      badge: '🎫 {N}', vip: '👑 VIP Unlimited',
-      modalTitle: '🎫 Free Book Pass', modalCount: 'You have {N} now',
-      def: "One pass opens this whole book for 30 days right away. A single purchase or subscription has no time limit.",
-      exchange: '🎫 1 pass → exchange for game money', exchangeNone: 'No pass to exchange. Get 1 free below.',
-      earnTitle: 'Get more free', step1: '① Free missions — just once', step2: "Invite friends", step3: '③ Ad-free subscription', emailT: '📩 Enter email — +1 pass', emailS: 'One email line and +1 pass is added right away.', emailB: '📩 Enter my email',
-      missionT:"Pickle AI",missionS:"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).",missionB:"Start mission",shareT:"Invite friends",shareS:"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",shareB:"Invite friends",shareCopied:"Invite link copied",
-
-
-      subT: '👑 Ad-free subscription — 0 ads · everything open', subS: 'Removes 100% of ads and opens every book & webtoon to the end without passes.', subB: '✨ See ad-free plans',
-      vipNote: '👑 VIP Unlimited — read every book to the end, ad-free, with no passes.', quietShare: '💌 Share with a friend',
-      close: 'Close', paradeTitle: 'Ta-da! 🎫 +{N} Free Book Pass!', paradeSub: 'You received {N} free book pass(es)!',
-      unit: '10M Coins'
-    },
-    ja: {
-      badge: '🎫 {N}枚', vip: '👑 VIP 無制限',
-      modalTitle: '🎫 無料閲覧券', modalCount: '現在 {N}枚',
-      def: "閲覧券1枚でこの本の全文を30日間すぐ読めます。単品購入・サブスクは期限がありません。",
-      exchange: '🎫 1枚 → ゲームマネーに交換', exchangeNone: '交換できる閲覧券がありません。下の無料受取から1枚どうぞ。',
-      earnTitle: '無料でもらう', step1: '① 無料ミッション — 一度だけ', step2: "友だちを招待", step3: '③ 広告なしの全体サブスク', emailT: '📩 メール登録 — +1枚', emailS: 'メール1行ですぐに1枚付与されます。', emailB: '📩 メール登録する',
-      missionT:"ピクル AI",missionS:"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。",missionB:"ミッションを始める",shareT:"友だちを招待",shareS:"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",shareB:"友だちを招待",shareCopied:"招待リンクをコピーしました",
-
-
-      subT: '👑 広告なしサブスク — 広告0・全部オープン', subS: '広告を100%消して、すべての本・ウェブトゥーンを閲覧券なしで最後まで。', subB: '✨ 広告なしプランを見る',
-      vipNote: '👑 VIP 無制限 — 閲覧券なしで、すべての本を広告なしで最後まで読めます。', quietShare: '💌 友だちにシェア',
-      close: '閉じる', paradeTitle: 'じゃーん！🎫 無料閲覧券 +{N}枚ゲット！', paradeSub: '無料閲覧券 +{N}枚を獲得しました！',
-      unit: '1,000万両'
-    },
-    zh: {
-      badge: '🎫 {N}張', vip: '👑 VIP 無限',
-      modalTitle: '🎫 免費閱覽券', modalCount: '目前 {N} 張',
-      def: "1 張閱覽券就能立即讀完整本書 30 天。單本購買、訂閱沒有期限。",
-      exchange: '🎫 1張 → 兌換遊戲金幣', exchangeNone: '沒有可兌換的閱覽券，請從下方免費領取 1 張。',
-      earnTitle: '免費領取', step1: '① 免費任務 — 只需一次', step2: "邀請朋友", step3: '③ 無廣告全站訂閱', emailT: '📩 填寫信箱 — +1 張', emailS: '填一行信箱，立刻贈送 1 張。', emailB: '📩 填寫信箱',
-      missionT:"解鎖所有遊戲的全部難度",missionS:"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",missionB:"開始任務",shareT:"邀請朋友",shareS:"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",shareB:"邀請朋友",shareCopied:"已複製邀請連結",
-
-
-      subT: '👑 無廣告訂閱 — 0 廣告・全部解鎖', subS: '移除 100% 廣告，所有書籍・條漫不用閱覽券就能看到最後。', subB: '✨ 查看無廣告方案',
-      vipNote: '👑 VIP 無限 — 不需閱覽券，所有書籍無廣告看到最後。', quietShare: '💌 分享給好友',
-      close: '關閉', paradeTitle: '鏘！🎫 免費閱覽券 +{N} 張到手！', paradeSub: '獲得免費閱覽券 +{N} 張！',
-      unit: '1,000萬金幣'
-    },
-    de: {
-      badge: '🎫 {N}', vip: '👑 VIP Unbegrenzt',
-      modalTitle: '🎫 Gratis-Lesepass', modalCount: 'Jetzt {N}',
-      def: "Ein Lesepass öffnet dieses ganze Buch sofort für 30 Tage. Einzelkauf und Abo sind zeitlich unbefristet.",
-      exchange: '🎫 1 Pass → in Spielgeld tauschen', exchangeNone: 'Kein Pass zum Tauschen. Hol dir unten einen gratis.',
-      earnTitle: 'Gratis dazugewinnen', step1: '① Gratis-Missionen — nur einmal', step2: "Freunde einladen", step3: '③ Werbefreies Abo', emailT: '📩 E-Mail eintragen — +1 Pass', emailS: 'Eine E-Mail-Zeile und +1 Pass wird sofort gutgeschrieben.', emailB: '📩 E-Mail eintragen',
-      missionT:"Alle Spielstufen freischalten",missionS:"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.",missionB:"Aufgabe starten",shareT:"Freunde einladen",shareS:"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",shareB:"Freunde einladen",shareCopied:"Einladungslink kopiert",
-
-
-      subT: '👑 Werbefreies Abo — 0 Werbung · alles offen', subS: 'Entfernt 100 % der Werbung und öffnet jedes Buch & Webtoon ohne Pässe bis zum Ende.', subB: '✨ Werbefreie Tarife ansehen',
-      vipNote: '👑 VIP Unbegrenzt — jedes Buch bis zum Ende lesen, werbefrei, ohne Pässe.', quietShare: '💌 Mit einem Freund teilen',
-      close: 'Schließen', paradeTitle: 'Ta-da! 🎫 +{N} Gratis-Lesepass!', paradeSub: 'Du hast {N} Gratis-Lesepass erhalten!',
-      unit: '10 Mio. Münzen'
-    },
-    fr: {
-      badge: '🎫 {N}', vip: '👑 VIP Illimité',
-      modalTitle: '🎫 Passe de lecture offert', modalCount: 'Vous en avez {N}',
-      def: "Un pass ouvre tout ce livre immédiatement pour 30 jours. L’achat à l’unité et l’abonnement sont sans limite de durée.",
-      exchange: '🎫 1 passe → échanger contre de la monnaie de jeu', exchangeNone: "Aucun passe à échanger. Prenez-en un gratuitement ci-dessous.",
-      earnTitle: 'En gagner gratuitement', step1: '① Missions gratuites — une seule fois', step2: "Inviter des amis", step3: '③ Abonnement sans publicité', emailT: '📩 Saisir l’e-mail — +1 passe', emailS: 'Une ligne d’e-mail et +1 passe est ajouté tout de suite.', emailB: '📩 Saisir mon e-mail',
-      missionT:"Débloquer tous les niveaux de jeu",missionS:"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",missionB:"Lancer la mission",shareT:"Inviter des amis",shareS:"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",shareB:"Inviter des amis",shareCopied:"Lien d’invitation copié",
-
-
-      subT: '👑 Abonnement sans pub — 0 pub · tout est ouvert', subS: 'Supprime 100 % de la publicité et ouvre chaque livre & webtoon sans passes.', subB: '✨ Voir les offres sans pub',
-      vipNote: '👑 VIP Illimité — lisez chaque livre jusqu’au bout, sans pub, sans passe.', quietShare: '💌 Partager avec un ami',
-      close: 'Fermer', paradeTitle: 'Ta-dam ! 🎫 +{N} passe de lecture offert !', paradeSub: 'Vous avez reçu {N} passe(s) de lecture gratuit !',
-      unit: '10 M Pièces'
-    },
-    es: {
-      badge: '🎫 {N}', vip: '👑 VIP Ilimitado',
-      modalTitle: '🎫 Pase de lectura gratis', modalCount: 'Tienes {N} ahora',
-      def: "Un pase abre el libro completo al instante durante 30 días. La compra individual y la suscripción no tienen límite de tiempo.",
-      exchange: '🎫 1 pase → cambiar por moneda de juego', exchangeNone: 'No hay pase para cambiar. Consigue uno gratis abajo.',
-      earnTitle: 'Conseguir más gratis', step1: '① Misiones gratis — solo una vez', step2: "Invita a tus amigos", step3: '③ Suscripción sin anuncios', emailT: '📩 Escribe tu correo — +1 pase', emailS: 'Una línea de correo y +1 pase se añade al instante.', emailB: '📩 Escribir mi correo',
-      missionT:"Desbloquea todos los niveles de juego",missionS:"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.",missionB:"Empezar misión",shareT:"Invita a tus amigos",shareS:"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",shareB:"Invita a tus amigos",shareCopied:"Enlace de invitación copiado",
-
-
-      subT: '👑 Suscripción sin anuncios — 0 anuncios · todo abierto', subS: 'Elimina el 100 % de los anuncios y abre cada libro y webtoon sin pases.', subB: '✨ Ver planes sin anuncios',
-      vipNote: '👑 VIP Ilimitado — lee cada libro hasta el final, sin anuncios y sin pases.', quietShare: '💌 Compartir con un amigo',
-      close: 'Cerrar', paradeTitle: '¡Tachán! 🎫 ¡+{N} pase de lectura gratis!', paradeSub: '¡Has recibido {N} pase(s) de lectura gratis!',
-      unit: '10 M Monedas'
-    }
-  };
+  "ko": {
+    "close": "닫기",
+    "shareCopied": "초대 링크를 복사했어요",
+    "paradeTitle": "웹에서 전권 무료 보기",
+    "paradeSub": "무료",
+    "modalCount": "무료"
+  },
+  "en": {
+    "close": "Close",
+    "shareCopied": "Invite link copied",
+    "paradeTitle": "Read the full book free online",
+    "paradeSub": "Free",
+    "modalCount": "Free"
+  },
+  "ja": {
+    "close": "閉じる",
+    "shareCopied": "招待リンクをコピーしました",
+    "paradeTitle": "ウェブで全編無料で読む",
+    "paradeSub": "無料",
+    "modalCount": "無料"
+  },
+  "zh": {
+    "close": "關閉",
+    "shareCopied": "已複製邀請連結",
+    "paradeTitle": "線上免費閱讀全書",
+    "paradeSub": "免費",
+    "modalCount": "免費"
+  },
+  "de": {
+    "close": "Schließen",
+    "shareCopied": "Einladungslink kopiert",
+    "paradeTitle": "Online kostenlos lesen",
+    "paradeSub": "Gratis",
+    "modalCount": "Gratis"
+  },
+  "fr": {
+    "close": "Fermer",
+    "shareCopied": "Lien d’invitation copié",
+    "paradeTitle": "Lire tout le livre gratuitement en ligne",
+    "paradeSub": "Gratuit",
+    "modalCount": "Gratuit"
+  },
+  "es": {
+    "close": "Cerrar",
+    "shareCopied": "Enlace de invitación copiado",
+    "paradeTitle": "Leer el libro completo gratis en línea",
+    "paradeSub": "Gratis",
+    "modalCount": "Gratis"
+  }
+};
   function t(k, vars) {
     var d = TX[LANG] || TX.ko;
     var s = (d[k] != null) ? d[k] : (TX.ko[k] != null ? TX.ko[k] : k);
@@ -1020,79 +971,79 @@
 
   var KP_RX = {
     ko: {
-      book: '열람권 {D}장이 차감됐어요 ({B}장 → {A}장). 전체 보기가 열렸습니다. 즐거운 시간 되세요!',
-      fortune: '열람권 {D}장이 차감됐어요 ({B}장 → {A}장). 풀이가 열렸습니다!',
-      spend: '열람권 {D}장을 사용했어요 ({B}장 → {A}장). 남은 열람권은 {A}장이에요.',
-      gain: '열람권 {D}장을 받았어요 ({B}장 → {A}장)! 지금 바로 이용해 보세요.',
-      welcome: '가입 축하 열람권 {D}장을 받았어요 ({B}장 → {A}장)! 지금 바로 이용해 보세요.',
-      exToNyang: '열람권 {D}장을 바꿨어요 ({B}장 → {A}장). 게임머니 +{N}이 들어왔습니다!',
-      exToTicket: '게임머니 {N}을 바꿨어요. 열람권 +{D}장 ({B}장 → {A}장)!',
+      book: "웹에서 전권 무료 보기",
+      fortune: "내 것도 보고 가족 것도 보고 — AI 정밀 상담과 사주 A4 인쇄는 유료 이용 또는 구독으로 제공해요.",
+      spend: "웹에서 전권 무료 보기",
+      gain: "웹에서 전권 무료 보기",
+      welcome: "로그인했습니다.",
+      exToNyang: "게임머니(냥)는 게임 전용이에요. 매일 +300만 냥",
+      exToTicket: "웹에서 전권 무료 보기",
       nyangPlus: '게임머니 +{N}이 들어왔어요 ({B} → {A})!',
       nyangMinus: '게임머니 -{N}이 빠져나갔어요 ({B} → {A}).'
     },
     en: {
-      book: '{D} book pass used ({B} → {A}). The full book is now open — enjoy your reading!',
-      fortune: '{D} passes used ({B} → {A}). Your full reading is now open!',
-      spend: '{D} pass used ({B} → {A}). You have {A} pass(es) left.',
-      gain: 'You received {D} free book pass(es) ({B} → {A})! Enjoy them right away.',
-      welcome: 'Welcome gift: {D} free book pass received ({B} → {A})! Enjoy it right away.',
-      exToNyang: 'Exchanged {D} pass ({B} → {A}). +{N} of game money has arrived!',
-      exToTicket: 'Exchanged {N} of game money. +{D} book pass(es) ({B} → {A})!',
+      book: "Read the full book free online",
+      fortune: "For you and your family — In-depth AI consultations and A4 birth chart prints require payment or a subscription.",
+      spend: "Read the full book free online",
+      gain: "Read the full book free online",
+      welcome: "Signed in.",
+      exToNyang: "Game coins are for games only. +3 million daily.",
+      exToTicket: "Read the full book free online",
       nyangPlus: '+{N} of game money arrived ({B} → {A})!',
       nyangMinus: '-{N} of game money spent ({B} → {A}).'
     },
     ja: {
-      book: '閲覧券{D}枚を使用しました（{B}枚 → {A}枚）。全文が開きました。どうぞお楽しみください！',
-      fortune: '閲覧券{D}枚を使用しました（{B}枚 → {A}枚）。鑑定結果が開きました！',
-      spend: '閲覧券{D}枚を使用しました（{B}枚 → {A}枚）。残りは{A}枚です。',
-      gain: '閲覧券{D}枚を受け取りました（{B}枚 → {A}枚）！さっそくご利用ください。',
-      welcome: '登録おめでとうございます！閲覧券{D}枚を受け取りました（{B}枚 → {A}枚）。',
-      exToNyang: '閲覧券{D}枚を交換しました（{B}枚 → {A}枚）。ゲームマネー +{N}が入りました！',
-      exToTicket: 'ゲームマネー{N}を交換しました。閲覧券 +{D}枚（{B}枚 → {A}枚）！',
+      book: "ウェブで全編無料で読む",
+      fortune: "自分の分も家族の分も — AIの詳しい相談と四柱推命のA4印刷は、有料または定期購読で利用できます。",
+      spend: "ウェブで全編無料で読む",
+      gain: "ウェブで全編無料で読む",
+      welcome: "ログインしました。",
+      exToNyang: "ゲームマネーはゲーム専用です。毎日300万コイン追加。",
+      exToTicket: "ウェブで全編無料で読む",
       nyangPlus: 'ゲームマネー +{N}が入りました（{B} → {A}）！',
       nyangMinus: 'ゲームマネー -{N}が減りました（{B} → {A}）。'
     },
     zh: {
-      book: '已使用 {D} 張閱覽券（{B} 張 → {A} 張）。全書已解鎖，祝您閱讀愉快！',
-      fortune: '已使用 {D} 張閱覽券（{B} 張 → {A} 張）。完整解讀已開啟！',
-      spend: '已使用 {D} 張閱覽券（{B} 張 → {A} 張）。還剩 {A} 張。',
-      gain: '獲得 {D} 張免費閱覽券（{B} 張 → {A} 張）！馬上就能使用。',
-      welcome: '註冊完成！已獲得 {D} 張免費閱覽券（{B} 張 → {A} 張）。',
-      exToNyang: '已兌換 {D} 張閱覽券（{B} 張 → {A} 張）。遊戲金幣 +{N} 已入帳！',
-      exToTicket: '已兌換 {N} 遊戲金幣。閱覽券 +{D} 張（{B} 張 → {A} 張）！',
+      book: "線上免費閱讀全書",
+      fortune: "自己的和家人的都能看 — AI 深度諮詢與八字命盤 A4 列印須付費或訂閱。",
+      spend: "線上免費閱讀全書",
+      gain: "線上免費閱讀全書",
+      welcome: "已登入。",
+      exToNyang: "遊戲幣僅供遊戲使用，每天增加 300 萬枚。",
+      exToTicket: "線上免費閱讀全書",
       nyangPlus: '遊戲金幣 +{N} 已入帳（{B} → {A}）！',
       nyangMinus: '遊戲金幣 -{N} 已扣除（{B} → {A}）。'
     },
     de: {
-      book: '{D} Lesepass eingelöst ({B} → {A}). Das ganze Buch ist jetzt offen – viel Freude beim Lesen!',
-      fortune: '{D} Lesepässe eingelöst ({B} → {A}). Die vollständige Deutung ist jetzt offen!',
-      spend: '{D} Lesepass eingelöst ({B} → {A}). Dir bleiben noch {A} Pässe.',
-      gain: 'Du hast {D} Gratis-Lesepass erhalten ({B} → {A})! Viel Spaß damit.',
-      welcome: 'Willkommen! {D} Gratis-Lesepass erhalten ({B} → {A})!',
-      exToNyang: '{D} Lesepass umgetauscht ({B} → {A}). +{N} Spielgeld ist dazugekommen!',
-      exToTicket: '{N} Spielgeld umgetauscht. +{D} Lesepass ({B} → {A})!',
+      book: "Online kostenlos lesen",
+      fortune: "Für dich und deine Familie — Für ausführliche KI-Beratungen und A4-Horoskopausdrucke brauchst du einen Einzelkauf oder ein Abo.",
+      spend: "Online kostenlos lesen",
+      gain: "Online kostenlos lesen",
+      welcome: "Du bist angemeldet.",
+      exToNyang: "Spielmünzen sind nur zum Spielen da. Täglich kommen 3 Millionen dazu.",
+      exToTicket: "Online kostenlos lesen",
       nyangPlus: '+{N} Spielgeld erhalten ({B} → {A})!',
       nyangMinus: '-{N} Spielgeld abgezogen ({B} → {A}).'
     },
     fr: {
-      book: '{D} passe utilisé ({B} → {A}). Le livre complet est ouvert, bonne lecture !',
-      fortune: '{D} passes utilisés ({B} → {A}). La lecture complète est ouverte !',
-      spend: '{D} passe utilisé ({B} → {A}). Il vous reste {A} passes.',
-      gain: 'Vous avez reçu {D} passe(s) de lecture offert(s) ({B} → {A}) ! Profitez-en tout de suite.',
-      welcome: 'Bienvenue ! {D} passe(s) de lecture offert(s) ({B} → {A}) !',
-      exToNyang: '{D} passe(s) échangé(s) ({B} → {A}). +{N} de monnaie de jeu ajoutés !',
-      exToTicket: '{N} de monnaie de jeu échangés. +{D} passe(s) ({B} → {A}) !',
+      book: "Lire tout le livre gratuitement en ligne",
+      fortune: "Pour vous et votre famille — Les consultations approfondies par IA et l’impression A4 du thème natal sont payantes ou accessibles sur abonnement.",
+      spend: "Lire tout le livre gratuitement en ligne",
+      gain: "Lire tout le livre gratuitement en ligne",
+      welcome: "Connexion réussie.",
+      exToNyang: "Les pièces sont réservées aux jeux. Vous en recevez 3 millions par jour.",
+      exToTicket: "Lire tout le livre gratuitement en ligne",
       nyangPlus: '+{N} de monnaie de jeu ajoutés ({B} → {A}) !',
       nyangMinus: '-{N} de monnaie de jeu déduits ({B} → {A}).'
     },
     es: {
-      book: 'Se usó {D} pase ({B} → {A}). El libro completo ya está abierto, ¡disfruta tu lectura!',
-      fortune: 'Se usaron {D} pases ({B} → {A}). ¡La lectura completa ya está abierta!',
-      spend: 'Se usó {D} pase ({B} → {A}). Te quedan {A} pases.',
-      gain: '¡Recibiste {D} pase(s) de lectura gratis ({B} → {A})! Disfrútalos ahora mismo.',
-      welcome: '¡Bienvenido! Recibiste {D} pase(s) de lectura gratis ({B} → {A})!',
-      exToNyang: 'Cambiaste {D} pase(s) ({B} → {A}). ¡+{N} de moneda de juego añadidos!',
-      exToTicket: 'Cambiaste {N} de moneda de juego. ¡+{D} pase(s) ({B} → {A})!',
+      book: "Leer el libro completo gratis en línea",
+      fortune: "Para ti y tu familia — Las consultas detalladas con IA y la impresión de la carta natal en A4 requieren pago o suscripción.",
+      spend: "Leer el libro completo gratis en línea",
+      gain: "Leer el libro completo gratis en línea",
+      welcome: "Has iniciado sesión.",
+      exToNyang: "Las monedas solo sirven para jugar. Recibes 3 millones al día.",
+      exToTicket: "Leer el libro completo gratis en línea",
       nyangPlus: '¡+{N} de moneda de juego añadidos ({B} → {A})!',
       nyangMinus: '-{N} de moneda de juego descontados ({B} → {A}).'
     }
@@ -1193,7 +1144,6 @@
   // The displayed balance is a session-scoped snapshot. Only the server changes it.
   var account = '', generation = 0, balance = 0, confirmed = false, readSeq = 0;
   var gameStatus = null, mutation = null, statusTask = null;
-  var pendingExchange = null;
   var apiRoot = 'https://korenart-reviews-api.korenart2030.workers.dev/api/';
   function clientId() {
     var a = new Uint32Array(4);
@@ -1224,10 +1174,6 @@
     statusTask = mutation = gameStatus = null;
     balance = 0;
     confirmed = false;
-    exchangeProblem = '';
-    pendingExchange = null;
-    ktlExchangeLock = 0;
-    exchangeShown = '';
     sharePending = false;
     if (window.KPTicketPet && window.KPTicketPet.dismiss) window.KPTicketPet.dismiss();
     document.querySelectorAll('#kp-ticket-pet,#kp-ticket-flash,[data-ticket-grant]').forEach(function (el) { el.remove(); });
@@ -1267,7 +1213,6 @@
         if (path === 'reward/ticket' && payload && payload.source === 'shop' && r.status === 409 && j) {
           return {ok:false,reason:code,retry_after_ms:Number(j.retry_after_ms)||0};
         }
-        if (path === 'nyang/exchange' && r.status >= 400 && r.status < 500) pendingExchange = null;
         return null;
       }
       if (path !== 'member' && j.lang && j.lang !== LANG) return null;
@@ -1329,7 +1274,7 @@
       return reply;
     } finally { if (mutation === id) mutation = null; }
   }
-  var shopMessages = {"ko":"축하드려요! 무료 열람권 한 장 받으셨어요!","en":"Congratulations! You got a free reading pass!","ja":"おめでとう！無料の閲覧券を一枚獲得！","zh":"恭喜你，獲得一張免費閱讀券！","de":"Glückwunsch! Du hast einen Gratis-Lesepass!","fr":"Bravo ! Tu as gagné un pass de lecture gratuit !","es":"¡Felicidades! ¡Ganaste un pase de lectura gratis!"};
+  var shopMessages = {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"};
   // This random tab reference is never an authentication credential.
   var shopMarker = '';
   function shopSession() {
@@ -1460,7 +1405,7 @@
       var d = (ev && ev.detail) || {};
       if (d.silent) return;
       var kind = d.kind || (d.delta >= 0 ? 'gain' : 'spend');
-      /* PR#103E · E-06 — 열람권 증가(이벤트 #4 반려친구 돌봄·#11 스테이지·#15 웰컴·#16 일반)는 최상단 축하 팝업 (차감은 기존 토스트 유지) */
+      /* PR#103E · E-06 — 기존 잔액 증가(이벤트 #4 반려친구 돌봄·#11 스테이지·#15 웰컴·#16 일반)는 최상단 축하 팝업 (차감은 기존 토스트 유지) */
       if ((d.delta || 0) > 0 && kind !== 'nyangPlus' && kind !== 'exToTicket') {
         try { if (window.KP_CELEBRATE && KP_CELEBRATE.show({ kind: 'ticket', amount: d.delta, source: kind === 'gain' ? 'ticket' : kind, before: d.before, after: d.after })) return; } catch (eCel) {}
       }
@@ -1547,14 +1492,7 @@
 
   /* ---------- 배지 ---------- */
   var ZERO_BADGE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
-  function badgeText(n) {
-    n = (n == null) ? total() : n;
-    /* 2027-01-01 Wave 14 — 0장·0 pass 배지 금지: 0이면 현지어 '무료' 표시 (지급·사용 로직은 그대로) */
-    if (!isVip() && !(Number(n) > 0)) return ZERO_BADGE[LANG] || ZERO_BADGE.en;
-    var s = isVip() ? t('vip') : t('badge', { N: n });
-    /* 2026-12-23 — 열람권 배지 앞 이모지(🎫/👑) 제거: 오렌지 알약에 흰 굵은 글씨만 */
-    return String(s == null ? '' : s).replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+\s*/u, '');
-  }
+  function badgeText() { return ZERO_BADGE[LANG] || ZERO_BADGE.en; }
   /* 🎫 배지 부착 — 2026-12-23 사용자 수정:
      "🎫 N장 따라다니는 아이콘이 사라졌다 — 더보기 밑에 달기로 했잖아"
      · 상단바(.topbar .grp)가 있는 리더류: 그 안에 인라인 배지(기존).
@@ -1663,7 +1601,7 @@
         var el = els[i];
         el.textContent = txt;
         el.classList.toggle('is-vip', vip);
-        el.classList.toggle('has-tickets', !vip && n >= 1);
+        el.classList.remove('has-tickets');
         el.setAttribute('data-ticket-n', String(n));
         el.setAttribute('data-ticket-vip', vip ? '1' : '0');
         try { el.setAttribute('aria-label', txt); } catch (e2) {}
@@ -1825,20 +1763,20 @@
      · 7개국 단일 언어 · 1.5초 동일 source+amount 디바운스 · 차감(spend/book/fortune)은 호출하지 않음
      ====================================================================== */
   var KP_CEL_TXT = {
-    ko: { t: '🎉 열람권 {N}장 받았습니다!', n: '🎉 {N} 받았습니다!', close: '닫기', aria: '보상 축하',
-      src: { ai_mission: '피클 미션 완료 보상', invite: '친구 초대 보상', attendance: '출석 체크 보상', pet_care: '반려친구 돌봄 보상', nyang_bonus: '게임머니 보너스', snack: '간식 보상', snack_attend7: '7일 개근 보상', install: '바탕화면 설치 보상', email: '이메일 등록 보상', reading: '독서 보상', stage: '게임 스테이지 보상', shop: '상점 방문 보상', newsletter: '뉴스레터 구독 보상', welcome: '가입 축하 보상', duel: '1:1 대결 완료 보상', ticket: '보상 도착' } },
-    en: { t: '🎉 You got {N} free pass(es)!', n: '🎉 You got {N}!', close: 'Close', aria: 'Reward celebration',
-      src: { ai_mission: 'Pickle mission reward', invite: 'Friend invite reward', attendance: 'Daily check-in reward', pet_care: 'Pet care reward', nyang_bonus: 'Game coin bonus', snack: 'Treat reward', snack_attend7: '7-day streak reward', install: 'Home screen install reward', email: 'Email sign-up reward', reading: 'Reading reward', stage: 'Game stage reward', shop: 'Shop visit reward', newsletter: 'Newsletter reward', welcome: 'Welcome reward', duel: '1:1 duel reward', ticket: 'Reward received' } },
-    ja: { t: '🎉 閲覧券 {N}枚を受け取りました！', n: '🎉 {N} を受け取りました！', close: '閉じる', aria: '報酬のお祝い',
-      src: { ai_mission: 'ピクルミッション完了のごほうび', invite: '友だち招待のごほうび', attendance: '出席チェックのごほうび', pet_care: 'ペットのお世話のごほうび', nyang_bonus: 'ゲームマネーボーナス', snack: 'おやつのごほうび', snack_attend7: '7日間皆勤のごほうび', install: 'ホーム画面追加のごほうび', email: 'メール登録のごほうび', reading: '読書のごほうび', stage: 'ゲームステージのごほうび', shop: 'ショップ訪問のごほうび', newsletter: 'ニュースレター購読のごほうび', welcome: '登録お祝い', duel: '1:1対戦完了のごほうび', ticket: '報酬到着' } },
-    zh: { t: '🎉 已獲得 {N} 張免費閱覽券！', n: '🎉 已獲得 {N}！', close: '關閉', aria: '獎勵慶祝',
-      src: { ai_mission: '完成 Pickle 任務獎勵', invite: '邀請朋友獎勵', attendance: '每日簽到獎勵', pet_care: '照顧寵物獎勵', nyang_bonus: '遊戲幣獎勵', snack: '點心獎勵', snack_attend7: '連續 7 日獎勵', install: '加到主畫面獎勵', email: '信箱註冊獎勵', reading: '閱讀獎勵', stage: '遊戲關卡獎勵', shop: '商店訪問獎勵', newsletter: '電子報訂閱獎勵', welcome: '註冊祝賀', duel: '1:1 對戰完成獎勵', ticket: '獎勵到帳' } },
-    de: { t: '🎉 {N} Gratis-Lesepass erhalten!', n: '🎉 {N} erhalten!', close: 'Schließen', aria: 'Belohnung',
-      src: { ai_mission: 'Pickle-Missionsbelohnung', invite: 'Freunde-Einladungsbelohnung', attendance: 'Täglicher Check-in', pet_care: 'Begleiter-Pflege', nyang_bonus: 'Spielmünzen-Bonus', snack: 'Leckerli-Belohnung', snack_attend7: '7-Tage-Serie', install: 'Startbildschirm-Bonus', email: 'E-Mail-Registrierung', reading: 'Lesebelohnung', stage: 'Spielstufen-Belohnung', shop: 'Shop-Besuch', newsletter: 'Newsletter-Bonus', welcome: 'Willkommensbonus', duel: '1:1-Duell-Belohnung', ticket: 'Belohnung erhalten' } },
-    fr: { t: '🎉 Vous avez reçu {N} pass gratuit(s) !', n: '🎉 Vous avez reçu {N} !', close: 'Fermer', aria: 'Récompense',
-      src: { ai_mission: 'Récompense de mission Pickle', invite: 'Récompense d’invitation', attendance: 'Check-in quotidien', pet_care: 'Soins du compagnon', nyang_bonus: 'Bonus de pièces', snack: 'Récompense friandise', snack_attend7: 'Série de 7 jours', install: 'Ajout à l’écran d’accueil', email: 'Inscription e-mail', reading: 'Récompense de lecture', stage: 'Récompense de niveau', shop: 'Visite boutique', newsletter: 'Abonnement newsletter', welcome: 'Bonus de bienvenue', duel: 'Récompense de duel 1:1', ticket: 'Récompense reçue' } },
-    es: { t: '🎉 ¡Has recibido {N} pase(s) gratis!', n: '🎉 ¡Has recibido {N}!', close: 'Cerrar', aria: 'Recompensa',
-      src: { ai_mission: 'Recompensa de misión Pickle', invite: 'Recompensa por invitar', attendance: 'Registro diario', pet_care: 'Cuidado de la mascota', nyang_bonus: 'Bono de monedas', snack: 'Recompensa de premio', snack_attend7: 'Racha de 7 días', install: 'Añadir a la pantalla de inicio', email: 'Registro de correo', reading: 'Recompensa de lectura', stage: 'Recompensa de nivel', shop: 'Visita a la tienda', newsletter: 'Suscripción al boletín', welcome: 'Bono de bienvenida', duel: 'Recompensa de duelo 1:1', ticket: 'Recompensa recibida' } }
+    ko: { t: "웹에서 전권 무료 보기", n: '🎉 {N} 받았습니다!', close: '닫기', aria: '보상 축하',
+      src: { ai_mission: "무료", invite: "무료", attendance: '출석 체크 보상', pet_care: '반려친구 돌봄 보상', nyang_bonus: '게임머니 보너스', snack: '간식 보상', snack_attend7: '7일 개근 보상', install: '바탕화면 설치 보상', email: '이메일 등록 보상', reading: '독서 보상', stage: '게임 스테이지 보상', shop: '상점 방문 보상', newsletter: '뉴스레터 구독 보상', welcome: '가입 축하 보상', duel: '1:1 대결 완료 보상', ticket: "무료" } },
+    en: { t: "Read the full book free online", n: '🎉 You got {N}!', close: 'Close', aria: 'Reward celebration',
+      src: { ai_mission: "Free", invite: "Free", attendance: 'Daily check-in reward', pet_care: 'Pet care reward', nyang_bonus: 'Game coin bonus', snack: 'Treat reward', snack_attend7: '7-day streak reward', install: 'Home screen install reward', email: 'Email sign-up reward', reading: 'Reading reward', stage: 'Game stage reward', shop: 'Shop visit reward', newsletter: 'Newsletter reward', welcome: 'Welcome reward', duel: '1:1 duel reward', ticket: "Free" } },
+    ja: { t: "ウェブで全編無料で読む", n: '🎉 {N} を受け取りました！', close: '閉じる', aria: '報酬のお祝い',
+      src: { ai_mission: "無料", invite: "無料", attendance: '出席チェックのごほうび', pet_care: 'ペットのお世話のごほうび', nyang_bonus: 'ゲームマネーボーナス', snack: 'おやつのごほうび', snack_attend7: '7日間皆勤のごほうび', install: 'ホーム画面追加のごほうび', email: 'メール登録のごほうび', reading: '読書のごほうび', stage: 'ゲームステージのごほうび', shop: 'ショップ訪問のごほうび', newsletter: 'ニュースレター購読のごほうび', welcome: '登録お祝い', duel: '1:1対戦完了のごほうび', ticket: "無料" } },
+    zh: { t: "線上免費閱讀全書", n: '🎉 已獲得 {N}！', close: '關閉', aria: '獎勵慶祝',
+      src: { ai_mission: "免費", invite: "免費", attendance: '每日簽到獎勵', pet_care: '照顧寵物獎勵', nyang_bonus: '遊戲幣獎勵', snack: '點心獎勵', snack_attend7: '連續 7 日獎勵', install: '加到主畫面獎勵', email: '信箱註冊獎勵', reading: '閱讀獎勵', stage: '遊戲關卡獎勵', shop: '商店訪問獎勵', newsletter: '電子報訂閱獎勵', welcome: '註冊祝賀', duel: '1:1 對戰完成獎勵', ticket: "免費" } },
+    de: { t: "Online kostenlos lesen", n: '🎉 {N} erhalten!', close: 'Schließen', aria: 'Belohnung',
+      src: { ai_mission: "Gratis", invite: "Gratis", attendance: 'Täglicher Check-in', pet_care: 'Begleiter-Pflege', nyang_bonus: 'Spielmünzen-Bonus', snack: 'Leckerli-Belohnung', snack_attend7: '7-Tage-Serie', install: 'Startbildschirm-Bonus', email: 'E-Mail-Registrierung', reading: 'Lesebelohnung', stage: 'Spielstufen-Belohnung', shop: 'Shop-Besuch', newsletter: 'Newsletter-Bonus', welcome: 'Willkommensbonus', duel: '1:1-Duell-Belohnung', ticket: "Gratis" } },
+    fr: { t: "Lire tout le livre gratuitement en ligne", n: '🎉 Vous avez reçu {N} !', close: 'Fermer', aria: 'Récompense',
+      src: { ai_mission: "Gratuit", invite: "Gratuit", attendance: 'Check-in quotidien', pet_care: 'Soins du compagnon', nyang_bonus: 'Bonus de pièces', snack: 'Récompense friandise', snack_attend7: 'Série de 7 jours', install: 'Ajout à l’écran d’accueil', email: 'Inscription e-mail', reading: 'Récompense de lecture', stage: 'Récompense de niveau', shop: 'Visite boutique', newsletter: 'Abonnement newsletter', welcome: 'Bonus de bienvenue', duel: 'Récompense de duel 1:1', ticket: "Gratuit" } },
+    es: { t: "Leer el libro completo gratis en línea", n: '🎉 ¡Has recibido {N}!', close: 'Cerrar', aria: 'Recompensa',
+      src: { ai_mission: "Gratis", invite: "Gratis", attendance: 'Registro diario', pet_care: 'Cuidado de la mascota', nyang_bonus: 'Bono de monedas', snack: 'Recompensa de premio', snack_attend7: 'Racha de 7 días', install: 'Añadir a la pantalla de inicio', email: 'Registro de correo', reading: 'Recompensa de lectura', stage: 'Recompensa de nivel', shop: 'Visita a la tienda', newsletter: 'Suscripción al boletín', welcome: 'Bono de bienvenida', duel: 'Recompensa de duelo 1:1', ticket: "Gratis" } }
   };
   function kpCelebrateCss() {
     try {
@@ -1948,123 +1886,8 @@
     }
   };
 
-  /* ---------- 게임머니 교환 (nyang.js 와 같은 저장소) ---------- */
-  function nyangAdd(units) {
-    try {
-      if (window.KP && KP.nyang && KP.nyang.add && KP.nyang.ensure) { KP.nyang.ensure(); KP.nyang.add(units); try { KP.nyang.refresh(); } catch (e) {} return true; }
-    } catch (e0) {}
-    try {
-      var o = jget(K_NAV);
-      if (!o || typeof o !== 'object') o = { bal: 0, init: false, v: 2 };
-      var beforeN = (o.init === true) ? Math.max(0, Math.round(num(o.bal))) : 1000;
-      if (o.init !== true) o.bal = 1000;   /* 첫 방문 스타터 1,000만 냥 — KP.nyang.ensure 와 같은 규칙 */
-      o.init = true; o.v = 2; o.at = Date.now();
-      o.bal = Math.max(0, Math.round(num(o.bal) + units));
-      jset(K_NAV, o);
-      try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: beforeN, after: o.bal, delta: o.bal - beforeN } })); } catch (eN) {}
-      return true;
-    } catch (e1) { return false; }
-  }
   function spend() { rejectLocal(); return false; }
   function add() { rejectLocal(); return total(); }
-  var ktlExchangeLock = 0, exchangeProblem = '';
-  var exchangeWords = {
-    ko:['이 열람권은 로그인한 뒤 사용할 수 있어요.','저장하지 못했어요. 잔고와 열람권을 확인하고 다시 시도해 주세요.','열람권 1장으로 1,000만 냥 충전','열람권 1장을 사용했어요.'],
-    en:['Sign in to use this account pass.','Unable to save. Check your balance and passes, then try again.','Use 1 pass for 10M Coins','You used 1 pass.'],
-    ja:['この閲覧券はログイン後に使えます。','保存できませんでした。残高と閲覧券を確認してから再度お試しください。','閲覧券1枚で1,000万両をチャージ','閲覧券を1枚使いました。'],
-    zh:['請登入後再使用帳戶中的閱讀券。','無法儲存。請確認餘額與閱讀券後再試。','用 1 張閱讀券兌換 1,000 萬金幣','已使用 1 張閱讀券。'],
-    de:['Melde dich an, um diesen Lesepass zu nutzen.','Speichern fehlgeschlagen. Prüfe dein Guthaben und deine Lesepässe.','1 Lesepass für 10 Mio. Münzen','Du hast 1 Lesepass verwendet.'],
-    fr:['Connectez-vous pour utiliser ce pass.','Échec de l’enregistrement. Vérifiez votre solde et vos pass.','1 pass contre 10 M de pièces','Vous avez utilisé 1 pass.'],
-    es:['Inicia sesión para usar este pase.','No se pudo guardar. Revisa tu saldo y tus pases.','Cambia 1 pase por 10 millones de monedas','Has usado 1 pase.']
-  }[LANG] || [];
-  /* PR#103F · 8797 — 열람권 교환 버튼 아래 안내 1줄 (7개국 · 무료 열람권 전용 · 하루 3장 · 역교환 불가) */
-  var EX_RULE = {
-    ko: '무료 열람권 전용 · 하루 최대 3장 · 냥 게임머니를 열람권·현금으로 바꾸는 역교환은 할 수 없어요.',
-    en: 'Free book passes only · up to 3 a day · coins cannot be turned back into passes or cash.',
-    ja: '無料閲覧券専用・1日最大3枚・両を閲覧券や現金に戻す逆交換はできません。',
-    zh: '僅限免費閱讀券 · 每日最多 3 張 · 金幣無法換回閱讀券或現金。',
-    de: 'Nur Gratis-Lesepässe · max. 3 pro Tag · Münzen lassen sich nicht in Pässe oder Bargeld zurücktauschen.',
-    fr: 'Pass Livre gratuits uniquement · 3 par jour maximum · les pièces ne se reconvertissent ni en pass ni en argent.',
-    es: 'Solo Pases de Libro gratis · máximo 3 al día · las monedas no se cambian por pases ni efectivo.'
-  };
-  function exchangeError(){
-    return exchangeProblem||t('exchangeNone');
-  }
-  function feedbackFailure(){
-    var button=document.activeElement;
-    var root=button&&button.closest('.roommodal,.allinbox,.ktl-box');
-    if(!root)root=document.querySelector('.roommodal--allin,.allinbox,.ktl-box,.roommodal');
-    if(!root)return;
-    var n=root.querySelector('[data-ktl-exnote],[data-kp-ex-error],[data-nyang-exchange-msg]');
-    if(!n){
-      n=document.createElement('p');n.setAttribute('data-kp-ex-error','');
-      n.style.cssText='color:#9a3412;background:#fff7ed;padding:10px;margin:8px 0;border-radius:10px;line-height:1.55;font-size:15px';
-      if(button&&root.contains(button))button.after(n);else root.appendChild(n);
-    }
-    n.hidden=false;n.setAttribute('role','alert');n.textContent=exchangeError();
-  }
-  var exchangeShown = '';
-  function exchangeReceipt(direction) {
-    var pet=window.korenPetBubble;
-    if (!pet || typeof pet.receipt!=='function') return false;
-    var text=direction==='to_ticket' ? '−'+kpNyangText(2000)+' → +1' : '−1 → +'+kpNyangText(EXCHANGE_UNITS);
-    try { return pet.receipt(direction,text)===true; } catch (_) { return false; }
-  }
-  async function exchangeTicket(reverse) {
-    changeSession();
-    if (!hasSession()) {
-      exchangeProblem = exchangeWords[0];
-      kpTicketLoginPrompt();
-      return false;
-    }
-    if (mutation || Date.now()-ktlExchangeLock < 900) return false;
-    ktlExchangeLock = Date.now();
-    var version = generation;
-    exchangeProblem = '';
-    if (!confirmed) await refreshBalance();
-    if (!validSession(version) || !confirmed || (!reverse && total() < 1)) {
-      if (validSession(version)) feedbackFailure();
-      return false;
-    }
-    var direction = reverse ? 'to_ticket' : 'to_nyang';
-    if (!pendingExchange || pendingExchange.direction !== direction) pendingExchange = {client_id:clientId(),direction:direction};
-    var body = pendingExchange;
-    var result = await mutate('nyang/exchange',body,function (x) {
-      return x.exchanged === true && validBalance(x.balance_man) &&
-        (x.direction===undefined || x.direction===direction) &&
-        (x.credit_man===undefined || x.credit_man===(reverse?-2000:EXCHANGE_UNITS));
-    }, 'exchange');
-    if (!validSession(version)) return false;
-    if (!result) { exchangeProblem = exchangeWords[1]; feedbackFailure(); return false; }
-    pendingExchange = null;
-    var after = total(), before = after + (reverse ? -1 : 1);
-    var newBalance = result.balance_man, oldBalance = kpNyangUnitsNow();
-    var wallet = window.KP && window.KP.nyang;
-    if (wallet && wallet.afterExchange) wallet.afterExchange(oldBalance,newBalance,result);
-    else {
-      var money = jget(K_NAV) || {};
-      Object.assign(money,{init:true,bal:newBalance,at:Date.now(),v:2,mig:2});
-      jset(K_NAV,money);
-      document.dispatchEvent(new CustomEvent('kp:nyang-changed',{detail:{before:oldBalance,after:newBalance,delta:newBalance-oldBalance,silent:true,noSync:true}}));
-    }
-    if (result.duplicate) return false;
-    exchangeShown = exchangeReceipt(direction) ? direction : '';
-    if (exchangeShown) kpRxSound('gain');
-    if (reverse) return true;
-    document.querySelectorAll('[data-kp-ex-error]').forEach(function(el){el.remove();});
-    if(modalEl)modalEl.setAttribute('data-kp-used','1');
-    document.dispatchEvent(new CustomEvent('ktl:exchange',{detail:{units:EXCHANGE_UNITS,before:before,after:after,nyangBefore:oldBalance,nyangAfter:newBalance}}));
-    refreshBadges(true);refreshModal();
-    if (!exchangeShown) {
-      try{window.KPTicketPet({before:before,after:after,credit:kpNyangText(EXCHANGE_UNITS),balance:kpNyangText(newBalance)});}catch(e){kpRxToast(exchangeWords[3]);}
-      if (window.kpPetVoice) window.kpPetVoice('ticket_spend');
-      else kpRxSound('gain');
-    }
-    kpRxVibrate();
-    return true;
-  }
-  window.KPGameExchange={shown:function(direction){return exchangeShown===direction;},run:function(){return exchangeTicket(false);},sell:function(){return Promise.resolve(false);},error:exchangeError};
-
   function inviteLink() {
     try {
       var m = member();
@@ -2117,171 +1940,29 @@
   }
   function doShare(btn) { return shareAction(); }
 
-  /* ---------- 열람권 모달 (현황 · 무료 받기 순차 펀널 · 게임머니 교환) ---------- */
+  /* ---------- 기존 잔액 모달 (현황 · 무료 받기 순차 펀널 · 게임머니 교환) ---------- */
   var modalEl = null;
   function closeModal() { if (modalEl && modalEl.parentNode) modalEl.parentNode.removeChild(modalEl); modalEl = null; }
-  function row(iconTitle, sub, btnLabel, onClick, btnAttrs, btnHref) {
-    var r = document.createElement('div'); r.className = 'ktl-row';
-    var b = document.createElement('b'); b.textContent = iconTitle; r.appendChild(b);
-    var s = document.createElement('small'); s.textContent = sub; r.appendChild(s);
-    var btn;
-    if (btnHref) { btn = document.createElement('a'); btn.href = btnHref; /* 2026-12-23 #5 — 내부 링크(회원·구독)는 같은 창에서 이동해 앱 창 중첩 방지 */ }
-    else { btn = document.createElement('button'); btn.type = 'button'; }
-    btn.className = 'ktl-btn ktl-btn--gold' + (btnHref ? '' : '');
-    btn.textContent = btnLabel;
-    if (onClick) btn.addEventListener('click', onClick);
-    if (btnAttrs) for (var k in btnAttrs) btn.setAttribute(k, btnAttrs[k]);
-    r.appendChild(btn);
-    return r;
-  }
-  function missionHref() {
-    var a = document.querySelector('[data-km-ai-mission] a[href]');
-    if (a && a.href) return a.href;
-    var prop = document.querySelector('#km-ai-mission a[href], .km-aimis a[href]');
-    if (prop && prop.href) return prop.href;
-    return 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
-  }
-  function refreshModal() {
-    if (!modalEl) return;
-    var n = total(), vip = isVip();
-    var c = modalEl.querySelector('[data-ktl-count]'); if (c) c.textContent = t('modalCount', { N: n });
-    var ex = modalEl.querySelector('[data-ktl-ex]');
-    if (ex) {
-      ex.hidden = (n < 1 && vip);   /* #71118 구독자도 열람권이 있으면 조용히 교환 가능 */
-      ex.disabled = (n < 1);
-      ex.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
-    }
-    var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = exchangeProblem || (n < 1 && !vip ? (modalEl.hasAttribute('data-kp-used') ? exchangeWords[3] : t('exchangeNone')) : '');
-    var sh = modalEl.querySelector('[data-ktl-share]');
-    if (sh) {
-      sh.disabled=false;sh.textContent=t('shareB');
-
-
-      if (vip) { sh.className = 'ktl-btn ktl-btn--ghost'; sh.disabled = false; }
-    }
-
-
-    refreshBadges(false);
-  }
+  function refreshModal() {}
   function openModal() {
-    if (!kpLoginOk()) { kpTicketLoginPrompt(); return null; }
-    exchangeProblem='';
-    ensureCss();
-    closeModal();
-    var vip = isVip(), logged = isLoggedIn(), mission = missionDone(), n = total();
-    var back = document.createElement('div'); back.className = 'ktl-back'; back.id = 'ktl-modal';
-    back.setAttribute('data-ktl-modal', '1');
-    back.addEventListener('click', function (e) { if (e.target === back) closeModal(); });
-    var box = document.createElement('div'); box.className = 'ktl-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    box.appendChild((function () { var x = document.createElement('button'); x.type = 'button'; x.className = 'ktl-x'; x.setAttribute('aria-label', t('close')); x.textContent = '✕'; x.addEventListener('click', closeModal); return x; })());
-    var h = document.createElement('h2'); h.className = 'ktl-h'; h.textContent = t('modalTitle'); box.appendChild(h);
-    var cnt = document.createElement('div'); cnt.className = 'ktl-count'; cnt.setAttribute('data-ktl-count', '1'); cnt.textContent = vip ? t('vip') : t('modalCount', { N: n }); box.appendChild(cnt);
-    var def = document.createElement('p'); def.className = 'ktl-def'; def.textContent = t('def'); box.appendChild(def);
-
-    if (vip) {
-      var vn = document.createElement('div'); vn.className = 'ktl-vipnote'; vn.setAttribute('data-ktl-vipnote', '1'); vn.textContent = t('vipNote'); box.appendChild(vn);
-      /* 2026-12-24 #71118 — 구독자도 모은 열람권을 조용히 게임머니로 바꿀 수 있다 */
-      var exv = document.createElement('button'); exv.type = 'button'; exv.className = 'ktl-ex'; exv.setAttribute('data-ktl-ex', '1');
-      exv.textContent = exchangeWords[2]||t('exchange'); exv.disabled = n < 1;
-      exv.addEventListener('click',function () { exchangeTicket(false); });
-      box.appendChild(exv);
-      if (EX_RULE[LANG]) { var exrv = document.createElement('p'); exrv.className = 'ktl-exnote ktl-exrule'; exrv.setAttribute('data-ktl-exrule', '1'); exrv.textContent = EX_RULE[LANG]; box.appendChild(exrv); }
-    } else {
-      /* 🎫 1장 → 게임머니 교환 */
-      var ex = document.createElement('button'); ex.type = 'button'; ex.className = 'ktl-ex'; ex.setAttribute('data-ktl-ex', '1');
-      ex.textContent = exchangeWords[2]||t('exchange'); ex.disabled = n < 1;
-      ex.addEventListener('click', function () {
-        kpGuardBtn(ex, function () {
-          exchangeTicket(false);
-        }, 800, function () { try { refreshModal(); } catch (e3) {} });
-      });
-      box.appendChild(ex);
-      var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : ''; box.appendChild(exn);
-      if (EX_RULE[LANG]) { var exr = document.createElement('p'); exr.className = 'ktl-exnote ktl-exrule'; exr.setAttribute('data-ktl-exrule', '1'); exr.textContent = EX_RULE[LANG]; box.appendChild(exr); }
-    }
-
-    /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
-       ① 미완료 1회성 미션만 (이메일 등록 · AI 미션 · 바탕화면 추가 3종 보상) — 완료 즉시 자동 숨김
-
-       ③ 광고 없음 구독 (어디서든 똑같은 통합 sub-modal 팝업) */
-    if (!vip) {
-      var step1 = document.createElement('div'); step1.className = 'ktl-step'; step1.setAttribute('data-kp-step', '1');
-      var s1h = document.createElement('div'); s1h.className = 'ktl-sect'; s1h.setAttribute('data-kp-step1-head', '1'); s1h.textContent = t('step1'); step1.appendChild(s1h);
-      if (!logged) {
-        step1.appendChild(row(t('emailT'), t('emailS'), t('emailB'), function () {
-          closeModal();
-          try {
-            if (window.KorenartMember && KorenartMember.openSignup) { KorenartMember.openSignup({ lang: LANG }); return; }
-            if (window.KP && KP.gate && KP.gate.openEmailSignup) { KP.gate.openEmailSignup(); return; }
-          } catch (e) {}
-          location.href = 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
-        }, { 'data-ktl-email': '1', 'data-kp-m': 'email' }));
-      }
-      if (!mission) {
-      step1.appendChild(row(t('missionT'), t('missionS'), t('missionB'), function(){if(!hasSession()){kpTicketLoginPrompt();return} if(window.KP&&KP.gate){closeModal();KP.gate.open('',0);return}var a=document.querySelector('[data-km-ai-link],a[data-mz-pickle-link]');if(a)a.click();else location.href=missionHref();}, {'data-ktl-mission':'1','data-kp-m':'ai'}));
-      }
-      try {
-        if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) {
-          var ircSt = window.KPInstallReward.cta('book');
-          if (ircSt) { ircSt.setAttribute('data-kp-m', 'install'); step1.appendChild(ircSt); }
-        }
-      } catch (eIr1) {}
-      /* PR#103E · E-05 — 출석 체크 +1장 행 (7개국 단일 언어 · /store/{lang}/#g5-stamp 도장판으로 이동) */
-      var ATT_TXT = {
-        ko: { t: '📅 출석 체크 — +1장', s: '스토어 놀이터에 매일 출석 도장을 찍으면 무료 열람권 1장을 드려요. 하루에 한 번이에요.', b: '📅 출석 체크하러 가기' },
-        en: { t: '📅 Daily check-in — +1 pass', s: 'Stamp in at the store playground every day to get 1 free book pass. Once a day.', b: '📅 Go to daily check-in' },
-        ja: { t: '📅 出席チェック — +1枚', s: 'ストアの遊び場で毎日出席スタンプを押すと、無料閲覧券が1枚もらえます。1日1回です。', b: '📅 出席チェックへ' },
-        zh: { t: '📅 每日簽到 — +1 張', s: '每天到商店遊樂園蓋一次出席章，就能獲得 1 張免費閱覽券。每天一次。', b: '📅 前往每日簽到' },
-        de: { t: '📅 Täglich einchecken — +1 Pass', s: 'Stempeln Sie jeden Tag im Store-Spielplatz und erhalten Sie 1 Gratis-Lesepass. Einmal täglich.', b: '📅 Zum täglichen Check-in' },
-        fr: { t: '📅 Check-in quotidien — +1 pass', s: 'Pointez chaque jour dans l’aire de jeux de la boutique pour recevoir 1 pass de lecture gratuit. Une fois par jour.', b: '📅 Aller au check-in' },
-        es: { t: '📅 Registro diario — +1 pase', s: 'Sella tu asistencia cada día en la zona de juegos de la tienda y recibe 1 pase de lectura gratis. Una vez al día.', b: '📅 Ir al registro diario' }
-      };
-      var ATT = ATT_TXT[LANG] || ATT_TXT.ko;
-      step1.appendChild(row(ATT.t, ATT.s, ATT.b, function () {
-        closeModal();
-        location.href = 'https://korenart.kr/store/' + (LANG === 'ko' ? '' : LANG + '/') + '#g5-stamp';
-      }, { 'data-ktl-attend': '1', 'data-kp-m': 'attend' }));
-      box.appendChild(step1);
-
-      var shRow = document.createElement('div'); shRow.className = 'ktl-row ktl-step'; shRow.setAttribute('data-kp-step', '2');
-      var s2h = document.createElement('div'); s2h.className = 'ktl-sect'; s2h.textContent = t('step2'); if (t('step2') !== t('shareT')) shRow.appendChild(s2h);
-      var sb = document.createElement('b'); sb.textContent = t('shareT'); shRow.appendChild(sb);
-      var ss = document.createElement('small'); ss.textContent = t('shareS'); shRow.appendChild(ss);
-      var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.className = 'ktl-btn ktl-btn--gold'; shBtn.setAttribute('data-ktl-share', '1');
-      shBtn.textContent=t('shareB');
-
-      shBtn.addEventListener('click', function () {
-        doShare(shBtn); try { if (window.KorenartMember && KorenartMember.fillReferralBlocks) KorenartMember.fillReferralBlocks(); } catch (e1) {}
-      });
-      shRow.appendChild(shBtn);
-
-      box.appendChild(shRow);
-
-      var s3h = document.createElement('div'); s3h.className = 'ktl-sect'; s3h.setAttribute('data-kp-step', '3'); s3h.textContent = t('step3'); box.appendChild(s3h);
-      var subRow = row(t('subT'), t('subS'), t('subB'), function () {
-        try { if (window.KP && KP.track) KP.track('sub_cta_click', { from: 'ticket_modal', lang: LANG }); } catch (e0) {}
-        closeModal();
-        if (typeof kpSubModalOpen === 'function' && kpSubModalOpen()) return;
-        location.href = kpSubUrl();
-      }, { 'data-ktl-sub': '1' });
-      subRow.setAttribute('data-kp-step', '3');
-      box.appendChild(subRow);
-      try { kpTicketFunnelSync(back); } catch (eSync) {}
-    } else {
-      /* VIP(무광고 구독자) — 조용한 초대 공유 버튼만 */
-      var shRowV = document.createElement('div'); shRowV.className = 'ktl-row';
-      var shBtnV = document.createElement('button'); shBtnV.type = 'button'; shBtnV.className = 'ktl-btn ktl-btn--ghost'; shBtnV.setAttribute('data-ktl-share', '1');
-      shBtnV.textContent = t('quietShare');
-      shBtnV.addEventListener('click', function () { copyText(inviteLink()); try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e) {} });
-      shRowV.appendChild(shBtnV);
-      box.appendChild(shRowV);
-    }
-    box.appendChild((function () { var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ktl-btn ktl-btn--ghost'; cl.style.cssText = 'width:100%;margin-top:6px'; cl.textContent = t('close'); cl.addEventListener('click', closeModal); return cl; })());
-    back.appendChild(box);
-    document.body.appendChild(back);
-    modalEl = back;
-    try { if (window.KP && KP.track) KP.track('ticket_modal_open', { lang: LANG, vip: vip, total: n }); } catch (e) {}
-    return back;
+    if (modalEl) return modalEl;
+    var dialog = document.createElement('dialog');
+    dialog.style.cssText = 'max-width:min(88vw,360px);padding:24px;border:0;border-radius:16px;text-align:center';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', t('close') || '×');
+    close.style.cssText = 'display:block;margin-left:auto;width:44px;height:44px';
+    close.onclick = closeModal;
+    var link = document.createElement('a');
+    link.href = '/store/' + LANG + '/';
+    link.textContent = {"ko": "전권 무료 보기", "en": "Read the full book free", "ja": "全編無料で読む", "zh": "免費閱讀全書", "de": "Ganzes Buch kostenlos lesen", "fr": "Lire le livre en entier gratuitement", "es": "Leer el libro completo gratis"}[LANG];
+    dialog.append(close, link);
+    dialog.oncancel = closeModal;
+    document.body.appendChild(dialog);
+    modalEl = dialog;
+    dialog.showModal();
+    return dialog;
   }
 
   /* ---------- 이벤트 / 동기화 ---------- */
@@ -2328,7 +2009,7 @@
     shopSession:shopSession,shopVisit:shopVisit,shopUsed:shopUsed,
     lang: LANG, t: t, TX: TX,
     total: total, badgeText: badgeText, refreshBadges: refreshBadges, bumpBadges: bumpBadges,
-    add: add, spend: spend, exchangeTicket: exchangeTicket,
+    add: add, spend: spend,
     isVip: isVip, isLoggedIn: isLoggedIn, missionDone: missionDone,
     shareUsedToday: shareUsedToday, shareLeftToday: shareLeftToday, DAILY_SHARE_CAP: DAILY_SHARE_CAP,
     SHARE_REWARD: SHARE_REWARD, INVITE_REWARD: INVITE_REWARD, DAILY_GAME_CAP: DAILY_GAME_CAP, EXCHANGE_UNITS: EXCHANGE_UNITS,
