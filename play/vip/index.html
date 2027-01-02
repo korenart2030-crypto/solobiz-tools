@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>평생 무료 VIP 등록 | 평생 학습 놀이터</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#163632;font:1.18rem/1.62 system-ui,sans-serif;word-break:keep-all}
+main{margin:auto;max-width:34rem;padding:clamp(16px,4vw,36px)}
+header{display:flex;align-items:center;gap:.5rem;color:#126457;font-weight:750;margin:8px 0 18px}
+header span{background:#ffdf86;color:#4b3404;padding:2px 12px;border-radius:22px;font-size:1rem}
+article{background:white;border:1px solid #e1e4d9;border-radius:22px;padding:clamp(18px,5vw,32px);box-shadow:0 8px 30px #27352909}
+h1{font-size:1.53rem;line-height:1.4;letter-spacing:-.04em;margin:0}
+p{margin:12px 0}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,button,a{display:block;font:inherit;width:100%;min-height:54px;border:1px solid #869d98;border-radius:12px;padding:10px 12px;color:inherit}
+#code{font:700 1.55rem monospace;letter-spacing:.23em}
+button,a{background:#086050;color:white;text-align:center;font-weight:750;border:0;margin-top:20px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #bd6200;outline-offset:3px}
+button:disabled{opacity:.65}
+output{display:block;padding:16px;background:#e4f7ee;font-weight:700;border-radius:12px}
+footer{font-size:.94rem;color:#455e56;margin:16px 4px}
+#note{color:#963914;overflow-wrap:anywhere}
+#note:empty{margin:0}
+[hidden]{display:none}
+</style>
+<script src="vip.js" defer></script>
+</head>
+<body>
+<main>
+<header>평생 학습 놀이터 <span>VIP</span></header>
+<article>
+<section id="start">
+<h1>코렌아트 방충망 시공 고객님, 진심으로 감사드립니다.</h1>
+<p>이메일 한 번만 등록하시면 평생 무료 VIP 회원이 되시고, 번거로운 광고가 모두 사라집니다.</p>
+<p>평생 학습 놀이터에서 평생 즐겁고 유익한 시간 보내세요!</p>
+<form id="join" method="post">
+<label for="email">이메일</label>
+<input type="email" autocomplete="email" id="email" maxlength="254" required>
+<label for="code">전용 코드 6자리</label>
+<input id="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="returning">
+<small id="returning">이미 등록하셨다면 코드를 비우고 이메일만 입력하세요.</small>
+<button disabled>평생 무료 VIP 시작하기</button>
+</form>
+</section>
+<section hidden id="done">
+<h1>환영합니다! 평생 무료 VIP 등록이 끝났어요.</h1>
+<p>이제 책·게임·사주·생활정보를 광고 없이 편안하게 즐기시고, 매달 전자책 PDF 2권도 소장하세요.</p>
+<p>(다음에 다른 폰이나 컴퓨터로 들어오실 때도 이 이메일만 입력하시면 그대로 유지됩니다.)</p>
+<output id="books"></output>
+<a href="/store/ko/">책 보러 가기 →</a>
+</section>
+<p id="note" role="status" aria-live="polite"></p>
+</article>
+<footer>서비스 운영 기간 동안 제공 · 카드 등록/자동결제 없음 · AI 유료 상담 및 전권 일괄 다운로드 제외</footer>
+</main>
+</body></html>
