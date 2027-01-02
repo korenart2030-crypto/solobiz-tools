@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 out=Path(__file__).parent
 root=Path.cwd()
 results=[]
-def run(browser,lang,width,store=False,legacy=False):
+def run(browser,lang,width,store=False,legacy=False,mode="normal"):
     print(lang,width,store,legacy,flush=True)
     page=browser.new_page(viewport={'width':width,'height':800},service_workers='block')
     page.set_default_timeout(5500)
@@ -18,9 +18,11 @@ def run(browser,lang,width,store=False,legacy=False):
         growth=dict(level=1,xp=20,xp_next=40,stamina=55,daily_tip='daily'))
     if legacy: state.pop('growth')
     feeds=[]
+    reads=[]
     def handle(r):
         url=urlsplit(r.request.url)
         if url.path=='/api/pet/snacks':
+            if r.request.method=='GET':reads.append(1)
             if r.request.method=='POST':
                 feeds.append(r.request.post_data_json)
                 if legacy:
@@ -31,6 +33,13 @@ def run(browser,lang,width,store=False,legacy=False):
                     state.update(ready=False,pet_full_until='2030-01-01T00:00:00Z')
                     return r.fulfill(json=dict(**state,granted=True,source='attend7',balance_man=100,free_credits=0))
                 state.update(remaining=1,feed_id='next',pet_full_until='2030-01-01T00:00:00Z',growth=dict(level=2,xp=0,xp_next=80,stamina=80,daily_tip='daily'))
+                if mode=='state-only':
+                    return r.fulfill(json=state)
+                if mode=='lost-response':
+                    state['growth']['fed_count']=2
+                    return r.fulfill(status=200,body='invalid JSON',content_type='application/json')
+                if mode=='receipt-only':
+                    return r.fulfill(json=dict(ok=True,granted=True))
                 return r.fulfill(json=dict(**state,granted=True,leveled_up=True,new_level=2,source='attend7',balance_man=100,free_credits=0))
             return r.fulfill(json=state)
         if url.path=='/api/code/collection':return r.fulfill(json=dict(authed=True,collected=4,total=14))
@@ -52,6 +61,8 @@ def run(browser,lang,width,store=False,legacy=False):
         page.wait_for_function('!!window.korenPetCore')
         page.evaluate("k=>korenPetCore.adopt(k,'Bori')",pet)
         page.reload(wait_until='domcontentloaded')
+        page.wait_for_function('window.KPPetSnacks?.remaining()===2')
+        baseline=len(reads)
         page.wait_for_timeout(420)
         if page.locator('#welcomeCloseX').is_visible():page.locator('#welcomeCloseX').click()
         if store:
@@ -63,7 +74,15 @@ def run(browser,lang,width,store=False,legacy=False):
         shot('01-before')
         sizes=[overflow()]
         if not legacy:assert 'Lv.1' in page.locator('#kp-snacks .pg-stats').inner_text()
-        give.click()
+        assert len(reads)==baseline, (baseline,len(reads))
+        if mode!='normal':
+            page.evaluate('''() => {
+                const first=document.querySelector('[data-snack-action=feed]');
+                window.KPPetSnacks.refresh();
+                first.click();
+                for(let i=0;i<6;i++)document.querySelector('[data-snack-action=feed]')?.click();
+            }''')
+        else:give.click()
         card=page.locator('#kpsx-card')
         card.wait_for()
         page.wait_for_timeout(700)
@@ -76,6 +95,7 @@ def run(browser,lang,width,store=False,legacy=False):
             results.append(dict(lang=lang,width=width,legacy=True,errors=errors,feedThenClaim=True))
             return
         assert page.locator('.pg-level').inner_text()=='Lv.2'
+        assert page.locator('#kphFloat .kphf-ticket').get_attribute('data-snack-n')=='1'
         assert len(feeds)==1 and feeds[0]['action']=='feed'
         assert not page.locator('#kp-snacks[open]').count()
         assert 'Lv.2' in card.inner_text() and '개근' not in card.inner_text() and '+20 XP' in card.inner_text()
@@ -93,7 +113,7 @@ def run(browser,lang,width,store=False,legacy=False):
             shot('03-assistant')
             sizes.append(overflow())
         assert not errors and not max(sizes),(errors[:3],sizes)
-        results.append(dict(lang=lang,width=width,store=store,overflow=max(sizes),errors=errors,feedCalls=len(feeds)))
+        results.append(dict(lang=lang,width=width,mode=mode,store=store,extraOpenGets=0,overflow=max(sizes),errors=errors,feedCalls=len(feeds)))
     except Exception:
         page.screenshot(path=out.parent.parent.parent/'debug-pet.png')
         print(lang,width,store,errors[:4],page.locator('body').inner_text()[:140])
@@ -101,6 +121,7 @@ def run(browser,lang,width,store=False,legacy=False):
     finally:page.close()
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome',args=['--disable-background-networking'])
+    for mode in ['state-only','lost-response','receipt-only']:run(b,'ko',360,True,False,mode)
     for l in os.getenv('LANGS','ko en ja zh de fr es').split():
         for w in [360,1280]:
             run(b,l,w)

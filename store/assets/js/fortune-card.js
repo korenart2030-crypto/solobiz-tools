@@ -60,7 +60,7 @@
       '<p class="fc-desc">생년월일(시)만 넣으면 오늘의 운수 · 2026 올해운 · 2027 신수 · 평생운과 출생차트를 무료로 풀어 드립니다.</p>' +
       '<p class="fc-partner ct-trust--slim" data-ct-trust="slim" data-ct-trust-lang="ko">' +
       '<b>더 깊은 분석은 자체 <a class="fc-partner-link" href="https://korenart.kr/play/fortune/ko/consult/" rel="noopener">AI 정밀 인생 리포트 ↗</a></b> — 정통 명리·타로 공식 × 방대한 해석 데이터 교차 분석 — 사람이 아닌 AI가 답합니다 ' +
-      '<span class="ct-trust__cmp">현지 전화 해석(15분) 약 33,000원 → ₩2,900 (약 91% 저렴) <small>현지 공개 평균가 기준 참고 (업체·전문가·시간에 따라 상이)</small></span> ' +
+      '<span class="ct-trust__cmp">현지 전화 해석(15분) 약 33,000원 → ₩1,900 (약 94% 저렴) <small>현지 공개 평균가 기준 참고 (업체·전문가·시간에 따라 상이)</small></span> ' +
       '· <span class="ct-trust__foot">사람 전문가가 아닌 AI가 답변합니다 — 정통 공식과 데이터로 빠짐없이 계산합니다.</span></p>' +
       '</aside>' +
       '<a class="fc-cta fc-cta--outside" href="https://korenart.kr/play/fortune/ko/" rel="noopener">🔮 내 사주·운세 무료 리포트 먼저 보기 →</a></div>',

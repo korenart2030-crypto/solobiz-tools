@@ -97,7 +97,7 @@
   function load(){
     if(window.KPInline||window.KNAdFree.isAdFree())return;
     var script=d.createElement('script');
-    script.src='/assets/wave15/js/kp-valid-ad.js?v=ka20-1fa95ddcf326b839';
+    script.src='/assets/wave15/js/kp-valid-ad.js?v=ka20-2c93eee65d4685aa';
     d.head.appendChild(script);
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',load);else load();

@@ -672,7 +672,7 @@
       if (!window.__KN_VAULT_SAVE__ && !document.getElementById('kn-vault-save-js')) {
         var _vs = document.createElement('script');
         _vs.id = 'kn-vault-save-js';
-        _vs.src = 'https://korenart.kr/store/assets/js/vault-save.js?v=20270102u2';
+        _vs.src = 'https://korenart.kr/store/assets/js/vault-save.js?v=20270102u3';
         _vs.defer = true;
         (document.head || document.documentElement).appendChild(_vs);
       }

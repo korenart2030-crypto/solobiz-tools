@@ -463,7 +463,8 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-fab5c110cf06440a';
+    tag.fetchPriority='high';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-7864938e41ca327b';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -598,11 +599,11 @@
          확인용 폴백: KTL 이 없으면 헤더 원본 N장 버튼을 누르고, #mpf 도 없으면 회원(내 정보) 페이지로 이동. */
       try {
         if (global.KPPetSnacks && typeof global.KPPetSnacks.open === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KPPetSnacks.open(10, elTicket); return; }
-        if (!document.getElementById('kp-snack-script') && localStorage.getItem('korenart_member_token_v1')) {
+        if (localStorage.getItem('korenart_member_token_v1')) {
           ev.preventDefault(); ev.stopPropagation();
           global.dispatchEvent(new CustomEvent('kp:load-snacks'));
           var scEl = document.getElementById('kp-snack-script');
-          if (scEl) { scEl.addEventListener('load', function () { try { if (global.KPPetSnacks && global.KPPetSnacks.open) global.KPPetSnacks.open(10, elTicket); } catch (eO) {} }, { once: true }); return; }
+          if (scEl) { if(scEl.dataset.openQueued)return;scEl.dataset.openQueued='1';scEl.addEventListener('load', function () { try { if (global.KPPetSnacks && global.KPPetSnacks.open) global.KPPetSnacks.open(10, elTicket); } catch (eO) {} }, { once: true }); return; }
         }
         if (global.KTlLoop && typeof global.KTlLoop.openModal === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KTlLoop.openModal(); return; }
         var hb = document.querySelector('#mpf .mpf-ubtn--ticket');
@@ -862,8 +863,8 @@
   function ensureSnackForMember() {
     try { if (localStorage.getItem('korenart_member_token_v1')) loadSnackPanel(); } catch (e) {}
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureSnackForMember);
-  else setTimeout(ensureSnackForMember, 0);
+  // Start the member's snack request without waiting for unrelated deferred scripts.
+  ensureSnackForMember();
   var TK_FREE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
   /* 2027-01-02 — 개집(#kphFloat) 아래 배지: 비로그인=무료, 로그인=반려친구 간식 개수(먹이 전용)만 표시. 구 보상 숫자/단위 완전 제거 */
   /* 2027-01-02 — 화면 표기는 7개국 공통 컴팩트 '🦴 N' (개집 정중앙 아래 · 360px 우측 잘림 0) · aria-label/title 에 현지어 전체 문구 보존 */
@@ -950,7 +951,7 @@
         var css = document.createElement('link');
         css.id = 'kpb-css';
         css.rel = 'stylesheet';
-        css.href = '/pet/shared/pet-event-bubble.css?v=20270102u2';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20270102u3';
         document.head.appendChild(css);
       }
       var js = document.createElement('script');
@@ -1000,7 +1001,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20270102u2';
+    var APP_VER = '20270102u3';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}

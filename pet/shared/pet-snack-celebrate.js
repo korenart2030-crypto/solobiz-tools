@@ -331,7 +331,10 @@
     layer.id = 'kpsx-layer';
     layer.setAttribute('aria-hidden', 'true');
     d.body.appendChild(layer);
-    var confetti = spawnConfetti(layer, reduced);
+    // Paint the receipt before constructing the particle layer.
+    w.requestAnimationFrame(function(){w.requestAnimationFrame(function(){
+      if(layer.isConnected) spawnConfetti(layer, reduced);
+    });});
 
     /* 6) 팡파레 */
     var sound = fanfare();

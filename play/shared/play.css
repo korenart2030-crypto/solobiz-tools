@@ -4804,3 +4804,107 @@ html body #gameview#gameview #gv-roombar:has(.kp-money) > .roombar__note{display
 @media (max-width:759px) and (min-height:541px), (max-width:599px){
   #gameview .mtg__got--me > .mtg__ownerhead{margin-top:5px}
 }
+
+/* ============================================================================
+   2027-01-02 (#131877 · #132034 · #132046 · #132088 · #132101)
+   전통 보드·카드 게임 모바일 판 가로 100%(좌우 4px) · 정중앙 대칭 · 패 확대
+   ============================================================================ */
+@media (max-width:759px){
+  html body #gameview .gv-sheet{padding-left:4px!important;padding-right:4px!important;box-sizing:border-box!important}
+  html body #gameview .gv-top{justify-content:space-between!important;gap:5px!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;width:100%!important}
+  html body #gameview .gv-top .gv-title{flex:1 1 auto!important;min-width:0!important}
+  html body #gameview #gv-roombar{margin-left:0!important;margin-right:0!important;width:100%!important;box-sizing:border-box!important}
+  html body #gameview #gv-body{padding-left:0!important;padding-right:0!important;width:100%!important;box-sizing:border-box!important}
+  /* 판 컨테이너: 남은 가로 폭 100% 꽉 채우고 좌우 대칭 */
+  html body #gameview .gv-body > .mtg,
+  html body #gameview .gv-body > .hnd,
+  html body #gameview .gv-body > .sdt{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;min-width:0!important;flex:1 1 auto!important;box-sizing:border-box!important}
+  html body #gameview .mtg__table,
+  html body #gameview .hnd__table,
+  html body #gameview .mtg__got,
+  html body #gameview .hnd__got,
+  html body #gameview .mtg__aihead,
+  html body #gameview .hnd__aihead,
+  html body #gameview .mtg__status,
+  html body #gameview .hnd__status{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+  /* 안쪽 화투 패·슬롯: 가로 폭에 맞춰 비례 확대 */
+  html body #gameview .mtg__field .mtgcard{max-width:none!important}
+  html body #gameview .mtg__hand .mtgcard{max-width:none!important}
+  html body #gameview .hnd__field .hncard{max-width:none!important}
+  html body #gameview .hnd__hand .hncard{max-width:none!important}
+  html body #gameview .mtg__field{padding-left:2px!important;padding-right:2px!important;box-sizing:border-box!important;width:100%!important}
+  html body #gameview .mtg__table{padding-left:4px!important;padding-right:4px!important}
+  /* 머니바·상단 카드가 자리를 더 쓰므로 그만큼 세로 여백을 압축해 한 화면 유지 */
+  html body #gameview .gv-top{height:40px!important;min-height:40px!important;max-height:40px!important}
+  html body #gameview .gv-top .gv-title{font-size:clamp(16px,calc(4.2vw + 2px),20px)!important}
+}
+
+/* 2027-01-02 (#132034) — 가로 100%로 커진 패가 360×800 한 화면에 다 들어오도록 위쪽 여백 압축 */
+@media (max-width:759px){
+  html body #gameview .kp-money{gap:2px!important;padding:1px 0!important}
+  html body #gameview .kp-money span{min-height:30px!important;padding:1px 2px!important;line-height:1.12!important}
+  html body #gameview .kp-money span .kp-money__k{font-size:10.5px!important;line-height:1.1!important}
+  html body #gameview .kp-money span .kp-money__v{font-size:13px!important;line-height:1.1!important}
+  html body #gameview .mtg, html body #gameview .hnd{gap:2px!important}
+  html body #gameview .mtg__scorebar{min-height:20px!important;font-size:13px!important;line-height:1.15!important}
+  html body #gameview .mtg__aihead, html body #gameview .hnd__aihead{min-height:22px!important;font-size:14px!important;line-height:1.15!important}
+  html body #gameview .mtg__got .mtgmini, html body #gameview .hnd__got .hnmini{width:24px!important;height:36px!important}
+  html body #gameview .mtg__got .mtgzone__cards, html body #gameview .hnd__got .hnzone__cards{min-height:36px!important;max-height:74px!important}
+  html body #gameview .mtg__got .mtgzone, html body #gameview .hnd__got .hnzone{padding:1px 2px!important}
+  html body #gameview .mtg__status, html body #gameview .hnd__status{font-size:14px!important;min-height:16px!important;line-height:1.15!important}
+  html body #gameview .mtg__fieldhead{font-size:13px!important}
+  html body #gameview .mtg__hand, html body #gameview .mtg__table{flex:0 0 auto!important}
+}
+
+/* ============================================================================
+   2027-01-02 (#132101 · #132088 · #131894) — 한 판 종료 결과 카드: 360×800 한 화면(스크롤 0)
+   · ① 승패·획득 게임머니 ② [×]·[나가기] ③ [다음 판/한 판 더] ④ 고단가 제안 카드 1개
+   · 우측 상단 [×]는 어느 상태에서도 최상단 z-index 로 고정(스크롤·가림 0)
+   ============================================================================ */
+@media (max-width:759px){
+  body.playing #gameview .result.result--modal{
+    inset:auto!important; top:50%!important; left:50%!important; right:auto!important; bottom:auto!important;
+    transform:translate(-50%,-50%)!important;
+    width:calc(100vw - 12px)!important; max-width:calc(100vw - 12px)!important; height:auto!important; max-height:calc(100dvh - 12px)!important;
+    margin:0!important; padding:8px 10px 8px!important; overflow:hidden!important; z-index:400!important;
+    border-radius:18px!important; display:flex!important; flex-direction:column!important; gap:4px!important;
+    box-shadow:0 18px 50px -12px rgba(0,0,0,.55)!important;
+  }
+  /* [×] — 결과 카드 위 어디에도 가리지 않게 최상단 고정 */
+  body.playing #gameview .result.result--modal > .result__x{
+    position:absolute!important; top:6px!important; right:6px!important; width:40px!important; height:40px!important;
+    z-index:60!important; display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    opacity:1!important; visibility:visible!important; pointer-events:auto!important;
+  }
+  body.playing #gameview .result.result--modal h3{font-size:19px!important; line-height:1.2!important; margin:0!important; padding:2px 46px 0 2px!important}
+  body.playing #gameview .result.result--modal > p{margin:0!important; font-size:13px!important; line-height:1.25!important}
+  body.playing #gameview .result--modal .kp-billhero{margin:2px 0 2px!important; padding:5px 9px!important; gap:1px!important; border-radius:12px!important}
+  body.playing #gameview .result--modal .kp-billhero__row{gap:2px 8px!important}
+  body.playing #gameview .result--modal .kp-billhero__label{font-size:12px!important}
+  body.playing #gameview .result--modal .kp-billhero__num{font-size:23px!important; line-height:1.05!important}
+  body.playing #gameview .result--modal .kp-billhero__row--bal{padding-top:2px!important}
+  body.playing #gameview .result--modal .kp-petres{margin:2px 0!important; padding:3px 8px!important; gap:8px!important; border-radius:12px!important}
+  body.playing #gameview .result--modal .kp-petres__pet{width:44px!important; height:44px!important; border-radius:10px!important; font-size:24px!important}
+  body.playing #gameview .result--modal .kp-petres__bubble{font-size:13.5px!important; line-height:1.25!important}
+  body.playing #gameview .result--modal .mtg__bd{font-size:12px!important; line-height:1.28!important; padding:4px 8px!important; margin:0!important; border-radius:10px!important; max-height:none!important; overflow:visible!important}
+  body.playing #gameview .result--modal .resultstats{padding:3px 8px!important; margin:0!important; min-height:0!important; border-radius:10px!important}
+  body.playing #gameview .result--modal .resultstats__v{font-size:13px!important; line-height:1.2!important}
+  body.playing #gameview .result--modal .resultstats__t{font-size:11.5px!important}
+  /* 결과 카드 안의 중복·부가 블록은 한 화면 유지를 위해 접는다 (게임 화면 하단에는 그대로) */
+  body.playing #gameview .result--modal .kp-bill,
+  body.playing #gameview .result--modal .vc-dual,
+  body.playing #gameview .result--modal .ctrls:empty{display:none!important}
+  body.playing #gameview .result--modal .rvquick{display:none!important}
+  body.playing #gameview .result--modal .kp-r-actions{margin:0!important; gap:2px!important}
+  body.playing #gameview .result--modal .kp-r-actions .kp-r-nextmsg{margin:0!important; font-size:14px!important}
+  body.playing #gameview .result--modal .kp-r-actions .kp-r-count{font-size:24px!important}
+  body.playing #gameview .result--modal .kp-r-actions .kp-r-btns{gap:6px!important}
+  body.playing #gameview .result--modal .kp-r-actions .kp-r-btns .btn{min-height:42px!important; padding:6px 10px!important; font-size:15px!important; border-radius:11px!important}
+  body.playing #gameview .result--modal .kp-r-actions .kp-r-btns .kp-r-exit{margin-top:0!important}
+  body.playing #gameview .result--modal .kp-gstrip--offer{height:56px!important; min-height:56px!important; max-height:56px!important; margin:2px 0!important; padding:4px 8px!important}
+  body.playing #gameview .result--modal .kp-gstrip--offer .kp-gstrip__bd{font-size:10px!important; padding:1px 6px!important}
+  body.playing #gameview .result--modal .kp-gstrip--offer .kp-gstrip__t{font-size:14px!important}
+  body.playing #gameview .result--modal .kp-gstrip--offer .kp-gstrip__d{font-size:10.5px!important}
+  body.playing #gameview .result--modal .kp-gstrip--offer .kp-gstrip__btn{min-height:30px!important; padding:5px 8px!important; font-size:11px!important}
+  body.playing #gameview .result--modal .kp-r-ad{display:none!important}
+}

@@ -3,7 +3,7 @@
   if (w.KPPetSnacks || w.GAMEOK_APP_MODE || d.documentElement.getAttribute('data-app-mode')==='store') return;
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
   /* r18 — 대폭발 시청각 리액션 모듈 (유료/개근 간식 공통 · source 대사 분리) */
-  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-2925bcb79c33c405';
+  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-0ab41a3307598ee0';
   const tk = 'korenart_member_token_v1';
   const copy = {
     ko: ["반려친구 간식", "같은 2,900원 · VIP는 간식 2배", "구독과 별도인 1회 결제입니다.", "간식을 주면 우리 펫이 기분 좋아져서 똑똑해지고 일도 열심히 해요!", "남은 간식 {n}개", "🦴 간식 1개 주기", "혜택 받기", "보상을 준비하고 있어요.", "간식 10개 구매 · 2,900원", "로그인", "다시 확인", "닫기", "간식을 줬어요! 우리 펫이 기분 좋아졌어요!", "지금은 받을 수 없어요. 잠시 후 다시 확인해 주세요.", "처리 상태를 확인해 주세요.", "처리 상태를 확인해 주세요.", "간식을 줬어요!", "이메일 로그인 후 간식을 구매하거나 줄 수 있어요.", ""],
@@ -172,11 +172,12 @@
     choice=pack===20?20:10;
     if(!token()){login(choice);return;}
     if(!signed() || !active || owner!==token()){
+      if (busy && owner===token()) { remember(false);show();return; }
       remember(true);
       if(!busy)refresh();
       return;
     }
-    remember(false);show();refresh();
+    remember(false);show();refreshIfStale();
   }
   function resumeIfReady(){
     if(!resume||busy||waitingForPin)return;
@@ -488,7 +489,7 @@
     if (member) countEl.textContent = t[4].replace('{n}', String(state.remaining));
     if (member) {
       if (!waiting) {
-        const feed = button(t[5], 'feed', 'primary');
+        const feed = button(busy && (!checking || queuedFeed) ? processing : t[5], 'feed', 'primary');
         feed.disabled = retryOnly || busy || !state.remaining || !key(state.feed_id);
         feedSlot.append(feed);
       } else if (state.ready && key(state.grant_id) && attempted.has(state.grant_id) && !busy) {
@@ -628,6 +629,11 @@
       receipt.onclose=()=>receipt.remove();d.body.append(receipt);receipt.showModal();
     }
   }
+  // A tap during the opening status GET belongs to that exact snack only.
+  // Never replay a debit, including after a timeout.
+  let checkedAt = -Infinity;
+  let queuedFeed = null, checking = false, reconcile = null;
+  const processing = {ko:'간식을 주고 있어요…',en:'Giving a treat…',ja:'おやつをあげています…',zh:'正在餵點心…',de:'Leckerli wird gegeben…',fr:'Ton animal reçoit sa friandise…',es:'Dando la golosina…'}[lang];
   function schedule() {
     clearTimeout(timer);
     if (!active || !signed() || !dialog || !dialog.open || d.hidden || busy) return;
@@ -639,7 +645,13 @@
       }
     } else if (state.pending) timer = setTimeout(() => {
       if (dialog.open && !d.hidden && signed() && !busy) refresh();
-    }, 6000);
+    }, intentDelay());
+  }
+  function intentDelay(){
+    // One fast follow-up for a pending receipt, then back off for legacy servers.
+    if (!reconcile) return 6000;
+    reconcile.polls=(reconcile.polls||0)+1;
+    return [0,350,1000,2500][reconcile.polls] || 6000;
   }
   async function run(payload) {
     if(busy && owner===token())return;
@@ -649,6 +661,7 @@
       state = null;
       active = false;
       const hadDialog=!!dialog?.open;
+      queuedFeed = reconcile = null;
       owner=now; updateGrowth(null);
       loaded=false;access='';
       if(hadDialog){dialog.close();if(now)remember(true);}
@@ -668,13 +681,28 @@
     const expire = setTimeout(() => ctrl.abort(), 12000);
     const opts = {method:payload?'POST':'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{}};
     if (now) opts.headers.Authorization = 'Bearer ' + now;
+    opts.priority='high';
     if (payload) {
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(payload);
     }
+    checking = !payload;
     busy = true;
-    if (payload) { note = ''; render(); }
-    let receipt = false; const before=state?.growth;
+    if (payload) {
+      note = processing;
+      // Leave the purchase panel alone while the one authoritative POST is in flight.
+      if(dialog?.open){
+        const send=feedSlot.querySelector('button');
+        if(send){send.disabled=true;send.textContent=processing;}
+        notice.textContent=processing;
+        notice.hidden=false;
+        dialog.setAttribute('aria-busy','true');
+      }
+    }
+    let receipt = false, accepted = false, recheck = false;
+    const before=state?.growth;
+    const intent=payload?.action==='feed' ? {remaining:state.remaining, feed:payload.feed_id,
+      buff:state.pet_full_until, count:before?.fed_count} : reconcile;
     try {
       const response = await fetch(api+'?lang='+lang, opts);
       const result = await response.json();
@@ -697,6 +725,14 @@
       }
       if (!response.ok || !result || result.ok !== true) throw Error();
       const s = result.data || result;
+      // Some immediate grants return a receipt only. Read the new balance once.
+      if(payload && s.granted===true && (!amount(s.remaining)||s.enabled!==true)){
+        reconcile={...intent,confirmed:true,feed:intent?.feed||payload.grant_id};
+        retryOnly=true; recheck=true; return;
+      }
+      if(payload?.action==='feed' && s.granted===true){
+        s.pending ??= false; s.ready ??= false;
+      }
       if (s.enabled !== true) {
         state = null;
         active = false;
@@ -706,8 +742,11 @@
         state=null;active=true;access='retry';retryOnly=true;return;
       }
 
+      checkedAt = performance.now();
+      accepted = true;
       const settled = state && state.pending && !s.pending && !s.granted;
-      state = s; updateGrowth(now?s.growth:null,before);
+      state = s;
+      try { updateGrowth(now?s.growth:null,before); } catch (_) { /* optional dashboard */ }
       /* r18 — 서버 pet_full_until(24h 행복 유지 버프)을 로컬 게이지에 반영 */
       if (s.pet_full_until && w.korenPetCore && typeof w.korenPetCore.applyFullBuff === 'function') {
         try { w.korenPetCore.applyFullBuff(s.pet_full_until); } catch (_) {}
@@ -720,37 +759,57 @@
       if (payload && payload.action === 'feed') {
         if (s.pending || s.ready) note = t[16] + ' ' + t[7];
       }
-      if (payload?.action==='feed' && s.granted===true && !s.duplicate && signed() && !shown.has(payload.feed_id)) {
-        shown.add(payload.feed_id);
+      const finished = !s.pending && !s.ready;
+      // A successful feed can contain only the new state (without claim/granted).
+      // For a lost response require a server-side effect too, never just a lower balance.
+      const consumed = intent && s.remaining===intent.remaining-1 && s.feed_id!==intent.feed;
+      const effect = intent && ((amount(intent.count) && s.growth?.fed_count===intent.count+1) ||
+        (s.pet_full_until && s.pet_full_until!==intent.buff));
+      const direct = payload?.action==='feed' && s.granted!==false && consumed;
+      const confirmed = (payload && s.granted===true) || direct ||
+        (intent && (intent.confirmed || (consumed && effect)));
+      const receiptId = intent?.feed || payload?.grant_id;
+      if (finished && confirmed && !s.duplicate && signed() && key(receiptId) && !shown.has(receiptId)) {
+        shown.add(receiptId);
         if(amount(s.balance_man)&&amount(s.free_credits))balances(s);
         receipt=true;
       }
-      if (payload && payload.action === 'claim' && s.granted === true &&
-          !s.duplicate && signed() && !shown.has(payload.grant_id)) {
-        shown.add(payload.grant_id);
-        if(amount(s.balance_man)&&amount(s.free_credits))balances(s);
-        receipt = true;
-      }
+      reconcile = !finished && intent ? intent : null;
     } catch (_) {
+      if (version === generation && token()===now && payload && intent) {
+        reconcile=intent; recheck=true;
+      }
       if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';} }
     } finally {
       clearTimeout(expire);
       if (version === generation) {
-        busy = false;
+        busy = checking = false;
+        dialog?.removeAttribute('aria-busy');
+        const queued=queuedFeed;
+        queuedFeed=null;
         loaded = true;
         if (token() !== owner) refresh();
         else {
-          render();
+          if (receipt) celebrate(before);
+          else render();
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
           try { w.dispatchEvent(new CustomEvent('kp:snack-state',{detail:{remaining:(signed()&&active&&state&&typeof state.remaining==='number')?state.remaining:null}})); } catch(_){}
-        if (receipt) celebrate(before);
-        else resumeIfReady();
+          if (receipt) return;
+          if (recheck) refresh();
+          else if (queued && accepted && signed() && dialog?.open && !state.pending && !state.ready &&
+                   state.remaining && state.feed_id===queued) run({action:'feed',feed_id:queued});
+          else resumeIfReady();
           schedule();
         }
       }
     }
   }
   function refresh() { return run(null); }
+  function refreshIfStale() {
+    if (signed() && active && !retryOnly && !reconcile && !state.pending && !state.ready &&
+        performance.now()-checkedAt<15000) return;
+    return refresh();
+  }
   function act(action, sender) {
     if (action === 'close') { dialog.close(); return; }
 
@@ -768,7 +827,7 @@
       ensureDialog();
       if (!dialog.open) dialog.showModal();
       render();
-      refresh();
+      refreshIfStale();
       return;
     }
     if(action==='login'&&token()&&access!=='expired'){refresh();return;}
@@ -779,6 +838,14 @@
       if (frame && frame.openAuth) frame.openAuth('login');
       else if (w.KPTicketLedger && w.KPTicketLedger.login) w.KPTicketLedger.login();
       else location.assign('/store/'+lang+'/#snack-login');
+      return;
+    }
+    if (busy && checking && action==='feed' && signed() && dialog.open && !retryOnly &&
+        !queuedFeed && state.remaining && key(state.feed_id) && !state.pending && !state.ready) {
+      queuedFeed=state.feed_id;
+      w.KPSnackCelebrate?.prime?.();
+      note=processing;
+      render();
       return;
     }
     if (busy) return;
@@ -817,8 +884,8 @@
     const found = d.querySelector('#kphFloat .kphf-panel');
     if (found && panel !== found) {
       panel = found;
-      new MutationObserver(() => { if (!panel.hidden) refresh(); }).observe(panel,{attributes:true,attributeFilter:['hidden']});
-      if (!panel.hidden) refresh();
+      new MutationObserver(() => { if (!panel.hidden) refreshIfStale(); }).observe(panel,{attributes:true,attributeFilter:['hidden']});
+      if (!panel.hidden) refreshIfStale();
     }
     if (d.getElementById('mealTimer') && !loaded) refresh();
     place();
@@ -867,10 +934,10 @@
     w.addEventListener('storage',e => { if (!e.key || e.key === tk) change(); });
     d.addEventListener('visibilitychange',() => { if (d.hidden) clearTimeout(timer); else change(); });
     w.addEventListener('pageshow',e => { if (e.persisted) change(); });
-    w.addEventListener('focus',() => { if (!busy && !d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
+    w.addEventListener('focus',() => { if (!busy && !d.hidden && dialog && dialog.open && !state?.pending) refreshIfStale(); });
     w.addEventListener('online',change);
   }
   w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active&&!retryOnly&&state&&typeof state.remaining==='number'?state.remaining:null});
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',boot,{once:true});
+  if (!d.body) d.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
 })(window, document);
