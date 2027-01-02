@@ -71,6 +71,7 @@ var KPCODE_CARD_ART = {
   "c2": "#fff59d"
  }
 };
+
 var TX = {
  "ko": {
   "empty": "비밀 코드를 넣어 주세요.",
@@ -91,7 +92,13 @@ var TX = {
   "loading": "확인 중…",
   "retry": "다시 해 보기",
   "dexLoading": "도감을 불러오는 중…",
-  "dexError": "도감을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."
+  "dexError": "도감을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.",
+  "loginCta": "로그인하고 이 코드 받기",
+  "resume": "로그인 완료! 아래 [코드 받기]만 누르면 바로 받을 수 있어요.",
+  "successTotal": "🎉 간식 +{n}개 지급! (현재 보유 간식 총 {total}개)",
+  "successPlain": "🎉 간식 +{n}개 지급!",
+  "btnPet": "🦴 펫 하우스에서 간식 주기",
+  "btnDex": "내 카드 도감 보기"
  },
  "en": {
   "empty": "Please enter the secret code.",
@@ -112,7 +119,13 @@ var TX = {
   "loading": "Checking…",
   "retry": "Try again",
   "dexLoading": "Loading your collection…",
-  "dexError": "Could not load the collection. Please open this page again in a moment."
+  "dexError": "Could not load the collection. Please open this page again in a moment.",
+  "loginCta": "Sign in and claim this code",
+  "resume": "Sign-in complete! Just press [Get my reward] below to claim it right away.",
+  "successTotal": "🎉 +{n} treats added! (You now have {total} treats in total)",
+  "successPlain": "🎉 +{n} treats added!",
+  "btnPet": "🦴 Feed a treat at the Pet House",
+  "btnDex": "View my card collection"
  },
  "ja": {
   "empty": "合言葉コードを入力してください。",
@@ -133,7 +146,13 @@ var TX = {
   "loading": "確認中…",
   "retry": "もう一度試す",
   "dexLoading": "図鑑を読み込んでいます…",
-  "dexError": "図鑑を読み込めませんでした。少し時間をおいてもう一度開いてください。"
+  "dexError": "図鑑を読み込めませんでした。少し時間をおいてもう一度開いてください。",
+  "loginCta": "ログインしてこのコードを受け取る",
+  "resume": "ログイン完了！下の［コードを受け取る］を押すだけですぐ受け取れます。",
+  "successTotal": "🎉 おやつ +{n}個を付与！（現在の所持おやつ合計 {total}個）",
+  "successPlain": "🎉 おやつ +{n}個を付与！",
+  "btnPet": "🦴 ペットハウスでおやつをあげる",
+  "btnDex": "カード図鑑を見る"
  },
  "zh": {
   "empty": "請輸入秘密代碼。",
@@ -154,7 +173,13 @@ var TX = {
   "loading": "確認中…",
   "retry": "再試一次",
   "dexLoading": "正在載入圖鑑…",
-  "dexError": "無法載入圖鑑，請稍後再重新開啟。"
+  "dexError": "無法載入圖鑑，請稍後再重新開啟。",
+  "loginCta": "登入並領取這個代碼",
+  "resume": "登入完成！只要按下方［領取獎勵］就能立即領取。",
+  "successTotal": "🎉 已發放點心 +{n} 個！（目前持有點心共 {total} 個）",
+  "successPlain": "🎉 已發放點心 +{n} 個！",
+  "btnPet": "🦴 在寵物屋餵點心",
+  "btnDex": "查看我的卡片圖鑑"
  },
  "de": {
   "empty": "Bitte gib den Geheimcode ein.",
@@ -175,7 +200,13 @@ var TX = {
   "loading": "Wird geprüft…",
   "retry": "Noch einmal",
   "dexLoading": "Sammlung wird geladen…",
-  "dexError": "Die Sammlung konnte nicht geladen werden. Öffne die Seite gleich noch einmal."
+  "dexError": "Die Sammlung konnte nicht geladen werden. Öffne die Seite gleich noch einmal.",
+  "loginCta": "Anmelden und diesen Code einlösen",
+  "resume": "Anmeldung abgeschlossen! Tippe unten nur auf [Code einlösen], dann bekommst du deine Belohnung sofort.",
+  "successTotal": "🎉 +{n} Leckerli gutgeschrieben! (Deine Leckerli insgesamt: {total})",
+  "successPlain": "🎉 +{n} Leckerli gutgeschrieben!",
+  "btnPet": "🦴 Im Pet-Haus ein Leckerli geben",
+  "btnDex": "Meine Kartensammlung ansehen"
  },
  "fr": {
   "empty": "Entre le code secret.",
@@ -196,7 +227,13 @@ var TX = {
   "loading": "Vérification…",
   "retry": "Réessayer",
   "dexLoading": "Chargement de la collection…",
-  "dexError": "Impossible de charger la collection. Rouvre la page dans un instant."
+  "dexError": "Impossible de charger la collection. Rouvre la page dans un instant.",
+  "loginCta": "Se connecter et recevoir ce code",
+  "resume": "Connexion réussie ! Appuie juste sur [Recevoir le cadeau] ci-dessous pour le recevoir tout de suite.",
+  "successTotal": "🎉 +{n} friandises créditées ! (Total de tes friandises : {total})",
+  "successPlain": "🎉 +{n} friandises créditées !",
+  "btnPet": "🦴 Donner une friandise à la Pet House",
+  "btnDex": "Voir ma collection de cartes"
  },
  "es": {
   "empty": "Escribe el código secreto.",
@@ -217,14 +254,23 @@ var TX = {
   "loading": "Comprobando…",
   "retry": "Probar otra vez",
   "dexLoading": "Cargando la colección…",
-  "dexError": "No se pudo cargar la colección. Vuelve a abrir la página en un momento."
+  "dexError": "No se pudo cargar la colección. Vuelve a abrir la página en un momento.",
+  "loginCta": "Iniciar sesión y canjear este código",
+  "resume": "¡Sesión iniciada! Pulsa [Recibir el regalo] abajo y lo recibes al momento.",
+  "successTotal": "🎉 ¡+{n} golosinas añadidas! (Total de golosinas que tienes: {total})",
+  "successPlain": "🎉 ¡+{n} golosinas añadidas!",
+  "btnPet": "🦴 Dar una golosina en la Casa de Mascotas",
+  "btnDex": "Ver mi colección de cartas"
  }
 };
-
 /* ============================================================================
-   code.js — 규칙 ㉜ "영상 비밀 코드" 페이지 동작 (7개국 · 2027-01-02)
+   code.js — 규칙 ㉜ "영상 비밀 코드" 페이지 동작 (7개국 · 2027-01-02 P0 UX 수리)
    · POST /api/code/redeem {code, lang}  (Authorization: Bearer <member token>)
    · GET  /api/code/collection?lang=xx   (선택 로그인 · 내 한정 카드 도감)
+   · GET  /api/pet/snacks?lang=xx        (로그인 · 현재 보유 간식 총개수 remaining)
+   · 비로그인 [코드 받기]: 입력 코드를 kp_pending_code_v1 에 저장 + 결과 카드 안에
+     [로그인하고 이 코드 받기] 큰 버튼(/store/member/{lang}/?next=/play/code/{lang}/)
+   · 로그인 복귀: 저장된 코드 자동 채움 + "로그인 완료!" 안내
    · 문구는 전부 textContent 로만 렌더 (HTML 주입 0) · 저장은 로그인 토큰 읽기만.
    ========================================================================== */
 (function () {
@@ -232,6 +278,7 @@ var TX = {
   var API_BASE = (window.KPCODE_API_BASE != null) ? String(window.KPCODE_API_BASE)
     : 'https://korenart-reviews-api.korenart2030.workers.dev/api';
   var TOKEN_KEY = 'korenart_member_token_v1';
+  var PENDING_KEY = 'kp_pending_code_v1';
   var lang = String(document.documentElement.getAttribute('lang') || 'ko').toLowerCase().slice(0, 2);
   if (lang === 'zh') lang = 'zh';
   if (!TX[lang]) lang = 'en';
@@ -254,23 +301,75 @@ var TX = {
         : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(t));
     } catch (e) { return String(iso).slice(0, 10); }
   }
+  function normCode(v) { return String(v == null ? '' : v).trim().toUpperCase().replace(/[\s\-_]/g, ''); }
+  function loginHref() { return '/store/member/' + lang + '/?next=/play/code/' + lang + '/'; }
 
   var hasToken = !!getToken();
+  var ctaShown = false;
   var form = $('scForm'), input = $('scCode'), submitBtn = $('scSubmit'), resultBox = $('scResult'), peekBox = $('scCardPeek');
   var guestBox = $('scGuest'), loginBtn = $('scLogin'), grid = $('scGrid'), dexMsg = $('scDexMsg'), dexCount = $('scDexCount');
 
+  function clearNode(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+  function scrollCenter(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
   function setResult(kind, text) {
     if (!resultBox) return;
     resultBox.hidden = false;
     resultBox.className = 'sc-result ' + (kind === 'ok' ? 'is-ok' : kind === 'err' ? 'is-err' : 'is-info');
+    clearNode(resultBox);
     resultBox.textContent = text;
   }
-  function hideResult() { if (resultBox) { resultBox.hidden = true; resultBox.textContent = ''; } if (peekBox) { peekBox.hidden = true; peekBox.textContent = ''; } }
+  function hideResult() {
+    ctaShown = false;
+    if (resultBox) { resultBox.hidden = true; resultBox.className = 'sc-result'; clearNode(resultBox); }
+    if (peekBox) { peekBox.hidden = true; clearNode(peekBox); }
+  }
+  /* 결과 카드 안에 큰 CTA(로그인) 버튼을 함께 렌더 + 화면 가운데로 스크롤 */
+  function showLoginCta(message) {
+    if (!resultBox) return;
+    resultBox.hidden = false;
+    resultBox.className = 'sc-result is-info';
+    clearNode(resultBox);
+    var p = document.createElement('p');
+    p.className = 'sc-result__tx';
+    p.textContent = message;
+    resultBox.appendChild(p);
+    var a = document.createElement('a');
+    a.id = 'scResultLogin';
+    a.className = 'sc-btn sc-btn--login sc-cta';
+    a.href = loginHref();
+    a.textContent = T.loginCta;
+    a.addEventListener('click', function () { gtagEvent('code_login_click', { lang: lang }); });
+    resultBox.appendChild(a);
+    ctaShown = true;
+    if (guestBox) guestBox.hidden = true;
+    scrollCenter(resultBox);
+  }
   function updateGuest() {
-    if (guestBox) guestBox.hidden = hasToken;
+    if (guestBox) guestBox.hidden = hasToken || ctaShown;
     var dg = $('scDexGuest');
     if (dg) dg.hidden = hasToken;
   }
+
+  /* ── 비로그인 대기 코드(localStorage) ── */
+  function savePending(code) {
+    var c = normCode(code);
+    if (!c) return;
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify({ code: c, lang: lang, ts: Date.now() })); } catch (e) {}
+  }
+  function readPending() {
+    var raw = ls(PENDING_KEY);
+    if (!raw) return '';
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') return normCode(o.code || '');
+      return normCode(raw);
+    } catch (e) { return normCode(raw); }
+  }
+  function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (e) {} }
 
   function buildArt(card) {
     var art = document.createElement('div');
@@ -327,7 +426,7 @@ var TX = {
 
   function renderCollection(data) {
     if (!grid) return;
-    while (grid.firstChild) grid.removeChild(grid.firstChild);
+    clearNode(grid);
     var cards = (data && Array.isArray(data.cards)) ? data.cards : [];
     for (var i = 0; i < cards.length; i++) grid.appendChild(buildCard(cards[i], false));
     if (dexCount) dexCount.textContent = T.count.replace('{n}', String(data && data.collected || 0)).replace('{total}', String(data && data.total || cards.length));
@@ -349,8 +448,10 @@ var TX = {
           renderCollection(x.j);
         })
         .catch(function () {
-          if (dexMsg) { dexMsg.hidden = false; dexMsg.textContent = T.dexError + ' '; }
           if (dexMsg) {
+            dexMsg.hidden = false;
+            clearNode(dexMsg);
+            dexMsg.appendChild(document.createTextNode(T.dexError + ' '));
             var b = document.createElement('button');
             b.type = 'button';
             b.textContent = T.retry;
@@ -363,25 +464,77 @@ var TX = {
 
   function showPeek(card) {
     if (!peekBox) return;
-    while (peekBox.firstChild) peekBox.removeChild(peekBox.firstChild);
+    clearNode(peekBox);
     peekBox.hidden = false;
-    peekBox.appendChild(buildCard(card, true));
+    peekBox.appendChild(buildCard(card, false));
+  }
+
+  /* 현재 보유 간식 총개수(GET /api/pet/snacks → remaining). 실패하면 null */
+  function fetchSnackTotal(tk) {
+    if (!tk || !window.fetch) return Promise.resolve(null);
+    return fetch(API_BASE + '/pet/snacks?lang=' + encodeURIComponent(lang), { headers: { 'Authorization': 'Bearer ' + tk }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; })
+      .then(function (j) {
+        if (j && j.ok && j.enabled !== false && typeof j.remaining === 'number' && isFinite(j.remaining)) return j.remaining;
+        return null;
+      })
+      .catch(function () { return null; });
+  }
+
+  function renderSuccess(n, total, card) {
+    if (!resultBox) return;
+    resultBox.hidden = false;
+    resultBox.className = 'sc-result is-ok';
+    clearNode(resultBox);
+    var hasTotal = (typeof total === 'number' && isFinite(total));
+    var p = document.createElement('p');
+    p.className = 'sc-result__tx';
+    p.textContent = hasTotal
+      ? T.successTotal.replace('{n}', String(n)).replace('{total}', String(total))
+      : T.successPlain.replace('{n}', String(n));
+    resultBox.appendChild(p);
+    if (card) showPeek(card);
+    var actions = document.createElement('div');
+    actions.className = 'sc-actions';
+    var pet = document.createElement('a');
+    pet.className = 'sc-btn sc-btn--pet';
+    pet.href = '/pet/' + lang + '/';
+    pet.textContent = T.btnPet;
+    actions.appendChild(pet);
+    var dex = document.createElement('button');
+    dex.type = 'button';
+    dex.className = 'sc-btn sc-btn--dex';
+    dex.textContent = T.btnDex;
+    dex.addEventListener('click', function () {
+      var t = $('scDexTitle');
+      if (t) { try { t.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { t.scrollIntoView(); } }
+    });
+    actions.appendChild(dex);
+    resultBox.appendChild(actions);
+    scrollCenter(resultBox);
   }
 
   function handleRedeemResult(status, j, sentCode) {
     if (status === 200 && j && j.ok) {
-      setResult('ok', T.success.replace('{n}', String(j.reward_snacks || 2)));
+      var n = (typeof j.reward_snacks === 'number') ? j.reward_snacks
+        : (typeof j.snacks_added === 'number' ? j.snacks_added : 2);
       gtagEvent('code_redeem_success', { code: j.code || '', lang: lang });
-      showPeek({ card_id: j.card_id, claimed: true, card_name: j.card_name, title: j.title, code: j.code, claimed_at: j.claimed_at });
-      if (input) input.value = '';
+      var card = { card_id: j.card_id, claimed: true, card_name: j.card_name, title: j.title, code: j.code, claimed_at: j.claimed_at };
+      if (input) { input.value = ''; input.removeAttribute('aria-invalid'); }
+      clearPending();
       loadCollection();
+      renderSuccess(n, null, card);
+      var tkNow = getToken();
+      fetchSnackTotal(tkNow).then(function (total) {
+        if (typeof total === 'number') renderSuccess(n, total, card);
+      });
       return;
     }
     var err = (j && j.error) || 'unknown';
-    if (status === 401) {
+    if (status === 401 || err === 'login_required') {
       hasToken = false; updateGuest();
-      setResult('info', T.login_required);
-      if (loginBtn) { try { loginBtn.focus(); } catch (e) {} }
+      if (sentCode) savePending(sentCode);
+      showLoginCta(T.login_required);
       return;
     }
     if (err === 'already_claimed') {
@@ -395,7 +548,6 @@ var TX = {
     if (err === 'pin_required') { setResult('info', T.pin_required); return; }
     if (err === 'rate_limited') { setResult('err', T.rate_limited); return; }
     if (err === 'bad_request') { setResult('err', T.bad_request); return; }
-    if (err === 'login_required') { hasToken = false; updateGuest(); setResult('info', T.login_required); return; }
     setResult('err', T.unknown);
     if (sentCode) { try { if (input) input.setAttribute('aria-invalid', 'true'); } catch (e) {} }
   }
@@ -404,15 +556,16 @@ var TX = {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       hideResult();
-      var raw = (input && input.value ? input.value : '').trim().toUpperCase().replace(/[\s\-_]/g, '');
+      var raw = normCode(input && input.value ? input.value : '');
       if (input) input.removeAttribute('aria-invalid');
       if (!raw) { setResult('err', T.empty); if (input) { input.focus(); } return; }
       if (!/^[A-Z0-9]{3,16}$/.test(raw)) { setResult('err', T.bad_request); if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); } return; }
       var tk = getToken();
       if (!tk) {
         hasToken = false; updateGuest();
-        setResult('info', T.login_required);
-        if (loginBtn) { try { loginBtn.focus(); } catch (e) {} }
+        savePending(raw);
+        gtagEvent('code_login_click', { lang: lang });
+        showLoginCta(T.login_required);
         return;
       }
       hasToken = true; updateGuest();
@@ -435,9 +588,25 @@ var TX = {
       } catch (e) {}
     });
   }
-  if (loginBtn) loginBtn.addEventListener('click', function () { gtagEvent('code_login_click', { lang: lang }); });
+  if (loginBtn) loginBtn.addEventListener('click', function () {
+    var c = normCode(input && input.value ? input.value : '');
+    if (c && /^[A-Z0-9]{3,16}$/.test(c)) savePending(c);
+    gtagEvent('code_login_click', { lang: lang });
+  });
 
   updateGuest();
+
+  /* 로그인 복귀: 저장된 코드 자동 채움 + "로그인 완료!" 안내 (자동 소비 없음 · 1탭 확인) */
+  var pend = readPending();
+  if (pend) {
+    if (input && !input.value) input.value = pend;
+    if (hasToken) {
+      setResult('info', T.resume);
+      if (input) { try { input.setAttribute('aria-invalid', 'false'); } catch (e) {} }
+      setTimeout(function () { scrollCenter(resultBox); }, 120);
+    }
+  }
+
   loadCollection();
   gtagEvent('code_page_view', { lang: lang });
 })();

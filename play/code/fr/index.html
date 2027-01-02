@@ -35,7 +35,7 @@
 <script src="/assets/js/kp-ga4-guard.js?v=20270102a"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JB7RREPJQK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
-<link rel="stylesheet" href="../shared/code.css?v=20270102a">
+<link rel="stylesheet" href="../shared/code.css?v=ka20-0f927fe6b2b9f75f">
 </head>
 <body data-sc-lang="fr">
 <a class="sc-skip" href="#scMain">Retour au terrain de jeu</a>
@@ -65,7 +65,7 @@
 
     <div id="scGuest" class="sc-guest">
       <p class="sc-guest__tx">Connecte-toi pour ajouter les 2 friandises et la carte limitée à ton compte en toute sécurité.</p>
-      <a id="scLogin" class="sc-btn sc-btn--login" href="/store/member/fr/">Se connecter et récupérer</a>
+      <a id="scLogin" class="sc-btn sc-btn--login" href="/store/member/fr/?next=/play/code/fr/">Se connecter et récupérer</a>
     </div>
 
     <div id="scResult" class="sc-result" role="status" aria-live="polite" hidden></div>
@@ -88,7 +88,11 @@
       <h2 id="scDexTitle" class="sc-h2">Ma collection de cartes limitées</h2>
       <span id="scDexCount" class="sc-count" aria-live="polite"></span>
     </div>
-    <p class="sc-honest">Les cartes limitées sont des cartes réservées aux vidéos, impossibles à acheter avec de l’argent. On ne les obtient qu’avec les codes secrets de nos vidéos.</p>
+    <div class="sc-qa" role="note">
+      <p class="sc-qa__item"><b class="sc-qa__q">① C’est quoi, cette carte ?</b><span class="sc-qa__a">Une <strong>carte souvenir de visionnage à collectionner (album numérique)</strong>, qu’on ne peut pas acheter avec de l’argent. (14 cartes pour l’instant · d’autres arrivent avec les nouvelles vidéos)</span></p>
+      <p class="sc-qa__item"><b class="sc-qa__q">② Combien j’en reçois ?</b><span class="sc-qa__a">Chaque code d’une vidéo différente <strong>remplit une case vide en couleur et te donne +2 friandises</strong>, encore et encore. (Même code : une fois par personne)</span></p>
+      <p class="sc-qa__item"><b class="sc-qa__q">③ Ça sert à quoi ?</b><span class="sc-qa__a">Les cartes servent <strong>à ta collection souvenir et à compléter l’album</strong> ; les <strong>+2 friandises</strong> se donnent <strong>tout de suite à ton ami animal dans la Pet House !</strong></span></p>
+    </div>
     <p id="scDexGuest" class="sc-dex__guest">Connecte-toi pour voir tes cartes en couleur ici.</p>
     <div id="scDexMsg" class="sc-dex__msg" role="status" aria-live="polite">Chargement de la collection…</div>
     <div id="scGrid" class="sc-grid" aria-live="polite"></div>
@@ -115,6 +119,6 @@
 
 <noscript><p class="sc-noscript">Active JavaScript pour voir cette page.</p></noscript>
 
-<script src="../shared/code.js?v=20270102a" defer></script>
+<script src="../shared/code.js?v=ka20-0328545f3d911ac1" defer></script>
 </body>
 </html>

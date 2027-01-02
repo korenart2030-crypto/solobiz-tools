@@ -99,3 +99,22 @@
 /store/ko/free            /store/free/ 301
 /store/ko/free/           /store/free/ 301
 /store/ko/free/index.html /store/free/ 301
+
+# ── 8. 짧은 주소 /code → 영상 비밀 코드 페이지 (2027-01-02 P0 · korenart.kr/code 404 방지) ──
+/code                        /play/code/               301
+/code/                       /play/code/               301
+/code/index.html             /play/code/               301
+/code/ko                     /play/code/ko/             301
+/code/ko/                    /play/code/ko/             301
+/code/en                     /play/code/en/             301
+/code/en/                    /play/code/en/             301
+/code/ja                     /play/code/ja/             301
+/code/ja/                    /play/code/ja/             301
+/code/zh                     /play/code/zh/             301
+/code/zh/                    /play/code/zh/             301
+/code/de                     /play/code/de/             301
+/code/de/                    /play/code/de/             301
+/code/fr                     /play/code/fr/             301
+/code/fr/                    /play/code/fr/             301
+/code/es                     /play/code/es/             301
+/code/es/                    /play/code/es/             301
