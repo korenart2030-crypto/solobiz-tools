@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+// 기록용 r30 후보 패치(r30_patch.mjs)를 그대로 쓴다. 운영 진입점·런타임 경로가 아니다.
 import {feed,growth,SNACK_DELAY_MS} from '../../workers/pet-growth/r30_patch.mjs';
 const sql=readFileSync('workers/pet-growth/pet_growth.sql','utf8');
 assert(!/\b(ALTER|DROP|DELETE)\b/i.test(sql));

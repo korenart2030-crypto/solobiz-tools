@@ -1451,7 +1451,7 @@
     try {
       if (accountToken() && !document.getElementById('kp-snack-script')) {
         var sc = document.createElement('script'); sc.id = 'kp-snack-script'; sc.async = true;
-        sc.src = '/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120';
+        sc.src = '/pet/shared/pet-snacks.js?v=ka20-75661034c23bcc8d';
         sc.addEventListener('load', function () { try { if (window.KPPetSnacks && window.KPPetSnacks.open) window.KPPetSnacks.open(10, sender || null); } catch (e0) {} }, { once: true });
         (document.head || document.documentElement).appendChild(sc);
         return true;
@@ -1493,7 +1493,7 @@
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
       ensureCss();
       /* 2027-01-02 — 로그인 회원의 간식 개수를 배지에 표시하기 위해 간식 상태 스크립트를 미리 불러온다 */
-      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
+      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-75661034c23bcc8d'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
       injectReadBadge();
       refreshBadges(false);
       setInterval(function () { refreshBadges(false); }, 2500);

@@ -55,4 +55,42 @@
   <url><loc>https://korenart.kr/play/daily/de/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/play/daily/fr/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://korenart.kr/play/daily/es/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <!-- 2027-01-03: 신작 캐주얼 게임 18종 (라이브 200 · index,follow · self-canonical 확인) -->
+  <url><loc>https://korenart.kr/play/bento-box/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/blossom-tiles/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/boba-pop/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/bolt-pop/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/cat-cafe-defender/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/cookie-pop/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/cozy-brew-sort/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/cozy-lot-escape/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/dice-glow/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/dumpling-steamer/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/flow-glow/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/honey-stack/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/jelly-blocks/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/match-pair/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/mochi-slice/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/neon-brick-pop/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/pocket-golf/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://korenart.kr/play/stack-cafe/</loc><lastmod>2027-01-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- 2027-01-03: play/code 7개국 (canonical self-fix 선행 조건) + 오늘의 5칸 quiz + 2027 시즌 계산기 -->
+  <url><loc>https://korenart.kr/play/code/ko/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/code/en/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/code/ja/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/code/zh/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/code/de/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/code/fr/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/code/es/</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/daily/ko/quiz.html</loc><lastmod>2027-01-03</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/season/2027/ko/calc.html</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <!-- 2027-01-03: 검색 유입 가이드 8편 — PR #209(3) + PR #211(5) 머지 + canonical self-fix 후 -->
+  <url><loc>https://korenart.kr/play/guide/ja/mahjong-score</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/ja/shichu-free</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/zh/tw-labor-pension-2027</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/de/denkspiele-kostenlos</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/en/daily-brain-games</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/es/juegos-mentales-gratis</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/fr/jeux-reflexion-gratuits</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://korenart.kr/play/guide/ko/benefit-2027</loc><lastmod>2027-01-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

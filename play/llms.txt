@@ -1,0 +1,80 @@
+# 평생 놀이터 · 코렌아트 프레스 (KORENART PRESS)
+
+> 평생 놀이터 · 코렌아트 프레스는 무료 게임·운세·두뇌 테스트·지원금 진단, 전자책·웹툰·쇼핑을 한곳에서 제공하는 사이트입니다. 모든 콘텐츠를 무료로 이용하실 수 있습니다.
+
+- 운영: KORENART PRESS (코렌아트 프레스)
+- 사용자 안내 주소: gameok.net (주소창에 gameok.net 입력)
+- 검색·색인 정규 주소(canonical): https://korenart.kr
+- 지원 언어(7개국): 한국어 ko · English en · 日本語 ja · 繁體中文 zh-Hant · Deutsch de · Français fr · Español es
+
+## 게임 허브 (7개국)
+- [평생 놀이터 — 한국어](https://korenart.kr/play/ko/)
+- [Daily Playground — English](https://korenart.kr/play/en/)
+- [毎日あそび場 — 日本語](https://korenart.kr/play/ja/)
+- [每天遊樂場 — 繁體中文](https://korenart.kr/play/zh/)
+- [Alltags-Spielplatz — Deutsch](https://korenart.kr/play/de/)
+- [Mon Terrain de Jeu — Français](https://korenart.kr/play/fr/)
+- [Patio diario — Español](https://korenart.kr/play/es/)
+
+허브 안에서 화투·맞고·고스톱, 장기, 오목·바둑, 윷놀이, 체스, 쇼기, 마작, 스도쿠, 낱말 퍼즐, 숫자야구 같은 정통 보드게임과 캐주얼·퍼즐 게임을 바로 플레이할 수 있습니다.
+
+## 두뇌·운세·생활 도구 (7개국)
+- [1분 두뇌 나이 테스트](https://korenart.kr/play/brain/ko/): ko·en·ja·zh·de·fr·es — `/play/brain/{lang}/`
+- [사주·운세](https://korenart.kr/play/fortune/ko/): `/play/fortune/{lang}/` (AI 정밀 인생 리포트 포함)
+- [타로](https://korenart.kr/play/tarot/ko/): `/play/tarot/{lang}/`
+- [숨은 지원금 자가진단](https://korenart.kr/play/benefit/ko/): `/play/benefit/{lang}/`
+- [1분 원어민 생활 회화](https://korenart.kr/play/talk/ko/): `/play/talk/{lang}/`
+- [오늘의 5칸 — 매일 1분 챌린지](https://korenart.kr/play/daily/ko/): `/play/daily/{lang}/` · [오늘의 5칸 퀴즈](https://korenart.kr/play/daily/ko/quiz.html)
+- [2027 지원금·세금 10초 체크](https://korenart.kr/play/season/2027/ko/): 한국어 전용 · [계산기](https://korenart.kr/play/season/2027/ko/calc.html)
+- [영상 비밀 코드](https://korenart.kr/play/code/ko/): `/play/code/{lang}/` — 유튜브 영상 끝 3초의 비밀 코드를 gameok.net에 입력하면 반려친구 간식 +2개와 한정 카드
+- [반려친구](https://korenart.kr/pet/ko/): `/pet/{lang}/`
+
+## 신작 캐주얼 게임 18종 (7개 언어 자동 감지)
+- [Bento Box!](https://korenart.kr/play/bento-box/): 무료 도시락 패킹 퍼즐 게임
+- [블로섬 타일!](https://korenart.kr/play/blossom-tiles/): 무료 3매치 타일 퍼즐 게임
+- [Boba Pop!](https://korenart.kr/play/boba-pop/): 무료 버블 슈터 퍼즐 게임
+- [Bolt Pop!](https://korenart.kr/play/bolt-pop/): 무료 나사 풀기 퍼즐 게임
+- [고양이 카페 디펜더 (Cat Café Defender)](https://korenart.kr/play/cat-cafe-defender/): 무료 합체 디펜더 게임
+- [Cookie Pop!](https://korenart.kr/play/cookie-pop/): 무료 3매치 쿠키 퍼즐 게임
+- [Cozy Brew Sort!](https://korenart.kr/play/cozy-brew-sort/): 무료 음료 정렬 퍼즐 게임
+- [Cozy Lot Escape!](https://korenart.kr/play/cozy-lot-escape/): 무료 주차장 탈출 퍼즐 게임
+- [Dice Glow!](https://korenart.kr/play/dice-glow/): 무료 주사위 합체 퍼즐 게임
+- [말랑 만두 찜통 (Squishy Dumpling Steamer)](https://korenart.kr/play/dumpling-steamer/): 무료 합체 퍼즐 게임
+- [플로우 글로우!](https://korenart.kr/play/flow-glow/): 무료 네온 파이프 연결 퍼즐 게임
+- [Honey Stack!](https://korenart.kr/play/honey-stack/): 무료 헥사 스택 정렬 퍼즐 게임
+- [Jelly Blocks!](https://korenart.kr/play/jelly-blocks/): 무료 블록 퍼즐 게임
+- [Match Pair!](https://korenart.kr/play/match-pair/): 무료 사천성 짝 맞추기 퍼즐 게임
+- [Mochi Slice!](https://korenart.kr/play/mochi-slice/): 무료 원탭 꼬치 아케이드 게임
+- [Neon Brick Pop!](https://korenart.kr/play/neon-brick-pop/): 무료 네온 벽돌 깨기 게임
+- [Pocket Golf!](https://korenart.kr/play/pocket-golf/): 무료 원터치 미니 골프 게임
+- [Stack Café!](https://korenart.kr/play/stack-cafe/): 무료 디저트 타워 쌓기 게임
+
+## 도서·스토어·읽기 (7개국)
+- [웹스토어](https://korenart.kr/store/ko/): `/store/{lang}/` — 전자책·수험서·웹툰
+- [무료 자료](https://korenart.kr/store/free/): `/store/free/` (한국어) · `/store/{lang}/free/` (해외)
+- [전자책 읽기](https://korenart.kr/read/): `/read/`
+
+## 말로하자 (음성 문자·메모 앱)
+- [말로하자 — 한국어](https://korenart.kr/voicenotes/ko/): `/voicenotes/{lang}/` — ko·en·ja·zh-tw·de·fr·es (중국어는 `zh-tw`)
+- [말로하자 개인정보 처리방침](https://korenart.kr/voicenotes/privacy/ko/): `/voicenotes/privacy/{lang}/`
+
+## 안내·정책
+- [소개](https://korenart.kr/about/ko/): `/about/{lang}/`
+- [문의](https://korenart.kr/contact/ko/): `/contact/{lang}/`
+- [게임 개인정보 처리방침](https://korenart.kr/play/privacy.html) · [계정 삭제](https://korenart.kr/play/account-deletion.html)
+
+## 사이트맵·크롤링
+- [robots.txt](https://korenart.kr/robots.txt)
+- [sitemap.xml](https://korenart.kr/sitemap.xml): 홈·읽기·말로하자·쇼핑·소개·문의 등
+- [store/sitemap.xml](https://korenart.kr/store/sitemap.xml): 웹스토어 상품·가이드·체험
+- [play/sitemap.xml](https://korenart.kr/play/sitemap.xml): 플레이 허브·운세·타로·두뇌·지원금·회화·오늘의 5칸·신작 18종·비밀 코드·가이드
+- [play/fortune/sitemap.xml](https://korenart.kr/play/fortune/sitemap.xml) · [play/tarot/sitemap.xml](https://korenart.kr/play/tarot/sitemap.xml) · [play/brain/sitemap.xml](https://korenart.kr/play/brain/sitemap.xml)
+
+## 대표 문구 (7개국)
+- ko: 모든 콘텐츠를 무료로 이용하실 수 있습니다.
+- en: Everyone can enjoy all content for free.
+- ja: すべてのコンテンツをどなたでも無料でご利用いただけます。
+- zh-Hant: 所有人都可以免費使用所有內容。
+- de: Alle Inhalte sind für alle kostenlos nutzbar.
+- fr: Tout le monde peut profiter gratuitement de tous les contenus.
+- es: Todos pueden disfrutar gratis de todo el contenido.

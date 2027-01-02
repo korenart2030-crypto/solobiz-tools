@@ -464,7 +464,7 @@
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
     tag.fetchPriority='high';
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-75661034c23bcc8d';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -853,7 +853,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-1941e885505b7adf';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-331015f095b42fe7';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }

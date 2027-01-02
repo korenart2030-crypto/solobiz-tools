@@ -12,14 +12,14 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JB7RREPJQK');</script>
 <!--BATCH2:GA4:END-->
 <title>Jelly Blocks! — 무료 블록 퍼즐 게임 | 평생 놀이터</title>
-<meta name="description" content="광택 나는 젤리 블록 3개를 끌거나 탭해서 8×8 판에 놓고, 가로·세로 한 줄을 채우면 팡 터지는 무료 블록 퍼즐 게임. 가입·설치 없이 7개 언어로 바로 시작하고, 최고 기록은 이 기기에 저장됩니다.">
+<meta name="description" content="광택 나는 젤리 블록 3개를 끌거나 탭해서 8×8 판에 놓고, 가로·세로 한 줄을 채우면 팡 터지는 무료 블록 퍼즐 게임. 7개 언어로 바로 시작하고, 최고 기록은 이 기기에 저장됩니다.">
 <link rel="canonical" href="https://korenart.kr/play/jelly-blocks/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="평생 놀이터">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Jelly Blocks! — 무료 블록 퍼즐 게임 | 평생 놀이터">
-<meta property="og:description" content="젤리 블록을 끌어다 놓고 한 줄을 채우면 팡! 연속 콤보로 점수가 쑥쑥 오르는 무료 웹 블록 퍼즐 게임. 가입·설치 없이 7개 언어로 바로 시작.">
+<meta property="og:description" content="젤리 블록을 끌어다 놓고 한 줄을 채우면 팡! 연속 콤보로 점수가 쑥쑥 오르는 무료 웹 블록 퍼즐 게임. 7개 언어로 바로 시작.">
 <meta property="og:url" content="https://korenart.kr/play/jelly-blocks/">
 <meta property="og:image" content="https://korenart.kr/play/jelly-blocks/cover_1280x720.png">
 <meta property="og:image:width" content="1280">
@@ -2180,5 +2180,139 @@ html[data-wide] body #app{padding-top:calc(18px + var(--jb-bar));--board:min(cal
 })();
 </script>
 <script src="/assets/js/kp-funnel.js?v=ka20-6f8c012fb2b600ca" defer></script>
+<!--KP-R30:18:BEGIN v1 (규칙 ㉙·㉚ 2027-01-03)-->
+<style id="kp-r30-css">
+/* 규칙 ㉙·㉚ — 자사 게임 화면 상단 1칸(플레이 중) + 한 판 종료 하단 제안 1개. 게임 로직·캔버스 무접촉. */
+#kpR30Top,#kpR30Offer{position:fixed;left:0;right:0;box-sizing:border-box;pointer-events:none;font-size:12px;line-height:1.25;text-align:left;letter-spacing:0}#kpR30Top{top:calc(env(safe-area-inset-top,0px) + 32px);z-index:45;padding:0 4px}#kpR30Offer{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:9998;padding:0 6px}#kpR30Top[hidden],#kpR30Offer[hidden]{display:none!important}#kpR30Top>*,#kpR30Offer>*{pointer-events:auto}#kpR30Top .kp-gstrip{transition:opacity .22s ease}#kpR30Close{position:absolute;top:-24px;right:8px;width:24px;height:24px;margin:0;padding:0;border-radius:50%;border:1px solid #cbd5e1;background:#ffffff;color:#475569;font:800 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(15,23,42,.18);cursor:pointer}#kpR30Close:focus-visible{outline:2px solid #1e3a8a;outline-offset:1px}
+html.kp-r30-on{--jb-bar:100px}
+.kp-gstrip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bd btn" "t btn" "d btn";align-items:center;column-gap:8px;row-gap:1px;box-sizing:border-box;width:100%;height:64px;padding:6px 10px;border:1.5px solid #1e3a8a;border-radius:16px;background:#F3F7FF;box-shadow:0 2px 8px -4px rgba(16,54,139,.35);overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Noto Sans JP","Microsoft YaHei","PingFang TC","Noto Sans TC",sans-serif;text-align:left;line-height:1.25;text-decoration:none;color:inherit}.kp-gstrip__bd{grid-area:bd;justify-self:start;display:inline-block;max-width:100%;background:#1E4FBF;color:#fff;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}.kp-gstrip__t{grid-area:t;display:block;font-size:15px;font-weight:900;line-height:1.2;color:#14232B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp-gstrip__d{grid-area:d;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;font-weight:700;line-height:1.3;color:#475569;white-space:nowrap;text-overflow:ellipsis;text-decoration:none}.kp-gstrip__btn{grid-area:btn;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 10px;border-radius:14px;background:#C2410C;color:#fff;font-size:11.5px;font-weight:900;line-height:1.2;white-space:nowrap;text-align:center;text-decoration:none}@media (max-width:400px){.kp-gstrip{padding:6px 8px;column-gap:6px}.kp-gstrip__t{font-size:14.5px}.kp-gstrip__btn{padding:6px 8px;font-size:11px}}
+</style>
+<script id="kp-r30-js">
+(function(){
+  'use strict';
+  var G=window; if(G.KP_R30_18) return;
+  var CFG={"menu":["#titleOverlay","#btnPlay"],"result":["#gameoverOverlay"],"resize":false};
+  var SLIDES={"ko":[{"bd":"🔮 AI 정밀 인생 리포트","t":"AI 정밀 인생 리포트","d":"₩1,900 · 총 5회 · A4/PDF 저장 (광고 0%)","cta":"리포트 보기 →","u":"/play/fortune/ko/consult/"},{"bd":"✨ 말로하자 · 추천","t":"말로하자","d":"월 ₩1,900 · 말로 쓰면 끝나는 문자·메모","cta":"앱 보기 →","u":"/voicenotes/ko/"},{"bd":"💛 월간 구독","t":"광고 없이 전 사이트","d":"월 ₩2,900 · PDF·EPUB 소장 월 1권","cta":"구독 보기 →","u":"/store/ko/#adfree-sub"},{"bd":"🦴 반려친구 간식팩","t":"반려친구 간식팩","d":"₩2,900 · 간식 10개팩","cta":"간식 보기 →","u":"/pet/ko/"}],"en":[{"bd":"🔮 AI Life Guide","t":"AI Life Guide","d":"$2.49 · 7 questions · A4/PDF (0% ads)","cta":"Start a reading →","u":"/play/fortune/en/consult/"},{"bd":"✨ SayNSend · Recommended","t":"SayNSend","d":"$1.49/mo · Just talk, then send — voice text & memo","cta":"Get the app →","u":"/voicenotes/en/"},{"bd":"💛 Monthly subscription","t":"Ad-free across the site","d":"$2.20/mo · 1 PDF·EPUB to keep each month","cta":"See plans →","u":"/store/en/#adfree-sub"},{"bd":"🦴 Pet treat pack","t":"Pet treat pack","d":"$2.20 · 10-treat pack","cta":"See treats →","u":"/pet/en/"}],"ja":[{"bd":"🔮 AI 自己分析レポート","t":"AI 自己分析レポート","d":"¥380 · 全7回 · A4/PDF 保存（広告 0%）","cta":"レポートを見る →","u":"/play/fortune/ja/consult/"},{"bd":"✨ 声でおくる · おすすめ","t":"声でおくる","d":"月額 ¥200 · 話すだけで、文字・メモ送信","cta":"アプリを見る →","u":"/voicenotes/ja/"},{"bd":"💛 月額プラン","t":"広告なしで全サイト","d":"月額 ¥360 · PDF・EPUB 毎月1冊保存","cta":"プランを見る →","u":"/store/ja/#adfree-sub"},{"bd":"🦴 おやつパック","t":"おやつパック","d":"¥360 · おやつ10個パック","cta":"おやつを見る →","u":"/pet/ja/"}],"zh":[{"bd":"🔮 AI 自我探索報告","t":"AI 自我探索報告","d":"NT$79 · 共 7 次 · A4／PDF 保存（廣告 0%）","cta":"前往報告 →","u":"/play/fortune/zh/consult/"},{"bd":"✨ 用講的 · 推薦","t":"用講的","d":"每月 NT$49 · 說話轉文字・傳訊息","cta":"查看 App →","u":"/voicenotes/zh-tw/"},{"bd":"💛 月繳方案","t":"全站無廣告","d":"每月 NT$80 · 每月保存 1 本 PDF·EPUB","cta":"查看方案 →","u":"/store/zh/#adfree-sub"},{"bd":"🦴 寵物點心包","t":"寵物點心包","d":"NT$80 · 10 個點心包","cta":"看點心 →","u":"/pet/zh/"}],"de":[{"bd":"🔮 KI-Reflexionsbericht","t":"KI-Reflexionsbericht","d":"1,99 € · 7 Fragen · A4/PDF (0 % Werbung)","cta":"Zum Bericht →","u":"/play/fortune/de/consult/"},{"bd":"✨ EinfachSagen · Empfehlung","t":"EinfachSagen","d":"1,49 €/Monat · Einfach sprechen und senden","cta":"App ansehen →","u":"/voicenotes/de/"},{"bd":"💛 Monatsabo","t":"Werbefrei auf der ganzen Seite","d":"2,10 €/Monat · 1 PDF·EPUB pro Monat","cta":"Abo ansehen →","u":"/store/de/#adfree-sub"},{"bd":"🦴 Leckerli-Pack","t":"Leckerli-Pack","d":"2,10 € · 10er-Pack Leckerli","cta":"Leckerli holen →","u":"/pet/de/"}],"fr":[{"bd":"🔮 Rapport IA de Réflexion","t":"Rapport IA de Réflexion","d":"1,99 € · 7 questions · A4/PDF (0 % pub)","cta":"Voir le rapport →","u":"/play/fortune/fr/consult/"},{"bd":"✨ Dis-le · Recommandé","t":"Dis-le","d":"1,49 €/mois · Parle, puis envoie — voix en texte","cta":"Voir l'appli →","u":"/voicenotes/fr/"},{"bd":"💛 Abonnement mensuel","t":"Sans pub sur tout le site","d":"2,10 €/mois · 1 PDF·EPUB à garder par mois","cta":"Voir les offres →","u":"/store/fr/#adfree-sub"},{"bd":"🦴 Pack de friandises","t":"Pack de friandises","d":"2,10 € · pack de 10 friandises","cta":"Voir friandises →","u":"/pet/fr/"}],"es":[{"bd":"🔮 Guía IA de Vida","t":"Guía IA de Vida","d":"1,99 € · 7 preguntas · A4/PDF (0 % anuncios)","cta":"Ir al informe →","u":"/play/fortune/es/consult/"},{"bd":"✨ SoloHabla · Recomendada","t":"SoloHabla","d":"1,49 €/mes · Habla y envía — voz a texto","cta":"Ver la app →","u":"/voicenotes/es/"},{"bd":"💛 Suscripción mensual","t":"Sin anuncios en toda la web","d":"2,10 €/mes · 1 PDF·EPUB al mes","cta":"Ver planes →","u":"/store/es/#adfree-sub"},{"bd":"🦴 Pack de premios","t":"Pack de premios","d":"2,10 € · pack de 10 premios","cta":"Ver premios →","u":"/pet/es/"}]};
+  var CLOSE_LABEL={"ko":"닫기","en":"Close","ja":"閉じる","zh":"關閉","de":"Schließen","fr":"Fermer","es":"Cerrar"};
+  var OKL={ko:1,en:1,ja:1,zh:1,de:1,fr:1,es:1};
+
+  function curLang(){
+    /* 게임이 실제로 적용한 언어(html[lang]) 우선 — 게임 안 언어 버튼으로 바꿔도 카드가 따라간다.
+       html[lang] 이 없거나 알 수 없을 때만 ?lang= 파라미터로 보정. */
+    var l=String(document.documentElement.lang||'').toLowerCase().slice(0,2);
+    if(OKL[l]) return l;
+    var q='';
+    try{ var m=/[?&#]lang=([a-zA-Z-]{2,5})/.exec((location.search||'')+(location.hash||'')); if(m) q=m[1].toLowerCase().slice(0,2); }catch(e){}
+    if(OKL[q]) return q;
+    return 'en';
+  }
+  function adFree(){
+    try{
+      if(G.KP_AD_FREE===true) return true;
+      if(G.GAMEOK_APP_MODE===true||G.KP_APP_MODE===true) return true;
+      if(G.KorenartMember&&typeof G.KorenartMember.isAdFree==='function'&&G.KorenartMember.isAdFree()) return true;
+      var de=document.documentElement;
+      if(de.classList.contains('kn-adfree')||de.classList.contains('kp-adfree-trial')||de.classList.contains('kpv15-paid')) return true;
+      if(localStorage.getItem('korenart_adfree_v1')==='1'||localStorage.getItem('knplay_adfree_v1')==='1') return true;
+      var m=JSON.parse(localStorage.getItem('korenart_member_v1')||'null');
+      if(m){ if(m.ad_free===true) return true; if(m.ad_free!==false&&m.ad_free_until){ var t=Date.parse(m.ad_free_until); if(isFinite(t)&&t>Date.now()) return true; } }
+    }catch(e){}
+    return false;
+  }
+  function vis(sel){
+    var e; try{ e=document.querySelector(sel); }catch(e1){ return false; }
+    if(!e) return false;
+    var b=e.getBoundingClientRect(); if(b.width<=0||b.height<=0) return false;
+    var cs=G.getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden') return false;
+    return true;
+  }
+  function anyVis(list){ for(var i=0;i<list.length;i++){ if(vis(list[i])) return true; } return false; }
+
+  function mk(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function mkCard(id){
+    var a=mk('a','kp-gstrip'); a.id=id; a.rel='noopener';
+    a.appendChild(mk('span','kp-gstrip__bd'));
+    a.appendChild(mk('b','kp-gstrip__t'));
+    a.appendChild(mk('span','kp-gstrip__d'));
+    a.appendChild(mk('span','kp-gstrip__btn'));
+    return a;
+  }
+  var top=mk('div'); top.id='kpR30Top'; top.hidden=true;
+  var card=mkCard('kpR30Card'); top.appendChild(card);
+  var offer=mk('div'); offer.id='kpR30Offer'; offer.hidden=true;
+  var xbtn=mk('button',null,'✕'); xbtn.type='button'; xbtn.id='kpR30Close';
+  var ocard=mkCard('kpR30OfferCard');
+  offer.appendChild(xbtn); offer.appendChild(ocard);
+  document.body.appendChild(top);
+  document.body.appendChild(offer);
+
+  function paint(a,s,i){
+    a.setAttribute('href',s.u);
+    a.setAttribute('data-kp-house',String(i));
+    a.setAttribute('aria-label',s.bd+' — '+s.t);
+    a.children[0].textContent=s.bd;
+    a.children[1].textContent=s.t;
+    a.children[2].textContent=s.d;
+    a.children[3].textContent=s.cta;
+  }
+
+  var MS=40000;
+  try{ var mm=/[?&]r30ms=(\d+)/.exec(location.search||''); if(mm){ var v=parseInt(mm[1],10); if(v>=1500&&v<=60000) MS=v; } }catch(e0){}
+  var idx=0, offerIdx=0, offerDismissed=false, lastResult=false, lastLang='', swapT=0, sched=0;
+
+  function paintAll(){
+    var L=curLang(), list=SLIDES[L]||SLIDES.en;
+    lastLang=L;
+    paint(card,list[idx%list.length],idx%list.length);
+    paint(ocard,list[offerIdx%list.length],offerIdx%list.length);
+    try{ xbtn.setAttribute('aria-label',CLOSE_LABEL[L]||CLOSE_LABEL.en); xbtn.title=CLOSE_LABEL[L]||CLOSE_LABEL.en; }catch(e1){}
+  }
+  function next(){
+    var list=SLIDES[curLang()]||SLIDES.en;
+    idx=(idx+1)%list.length;
+    if(G.matchMedia&&G.matchMedia('(prefers-reduced-motion: reduce)').matches){ paint(card,list[idx],idx); return; }
+    card.style.opacity='0';
+    if(swapT) clearTimeout(swapT);
+    swapT=setTimeout(function(){ swapT=0; var l2=SLIDES[curLang()]||SLIDES.en; paint(card,l2[idx%l2.length],idx%l2.length); card.style.opacity='1'; },220);
+  }
+
+  function sync(){
+    sched=0;
+    var hard=adFree()||document.documentElement.getAttribute('data-short')==='1'||(G.innerHeight||0)<430;
+    var menu=anyVis(CFG.menu), res=anyVis(CFG.result);
+    var showTop=!hard&&!menu&&!res;
+    if(top.hidden===showTop) top.hidden=!showTop;
+    var wasOn=document.documentElement.classList.contains('kp-r30-on');
+    document.documentElement.classList.toggle('kp-r30-on',showTop);
+    if(wasOn!==showTop&&CFG.resize){ try{ G.dispatchEvent(new Event('resize')); }catch(eR){} }
+    if(res&&!lastResult){ offerIdx=(offerIdx+1)%4; offerDismissed=false; paintAll(); }
+    var showOffer=res&&!hard&&!offerDismissed;
+    if(offer.hidden===showOffer) offer.hidden=!showOffer;
+    if(lastLang!==curLang()) paintAll();
+    lastResult=res;
+  }
+  function schedule(){ if(sched) return; sched=setTimeout(sync,30); }
+
+  xbtn.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); offerDismissed=true; offer.hidden=true; });
+
+  try{
+    var mo=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){ var t=muts[i].target; if(t&&t.nodeType===1&&t.closest&&t.closest('#kpR30Top,#kpR30Offer')) continue; schedule(); return; }
+    });
+    mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','lang','style','hidden','aria-hidden','open'],subtree:true});
+  }catch(e2){}
+
+  setInterval(function(){ try{ if(document.visibilityState==='visible'&&!top.hidden) next(); }catch(e3){} },MS);
+  document.addEventListener('visibilitychange',schedule);
+  G.addEventListener('resize',schedule);
+  G.addEventListener('pageshow',schedule);
+
+  paintAll();
+  sync();
+
+  G.KP_R30_18={ms:MS,lang:curLang,slides:function(){ return SLIDES[curLang()]||SLIDES.en; },next:next,index:function(){ return idx; },offerIndex:function(){ return offerIdx; },sync:sync,top:top,offer:offer,card:card,ocard:ocard};
+})();
+</script>
+<!--KP-R30:18:END-->
 </body>
 </html>
