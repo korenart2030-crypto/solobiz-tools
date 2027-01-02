@@ -22,7 +22,7 @@
     try { return (SCRIPT && SCRIPT.getAttribute(name)) || dflt; } catch (e) { return dflt; }
   }
 
-  var VERSION = '20270102b';
+  var VERSION = '20270102c';
   var NS = 'kpn';
   var IDB = 'kpPetNudge';
   var IDS = 'kpNudgeSheet';
@@ -306,6 +306,12 @@
     'html body #' + IDB + ' .kpn-x:hover{background:#F1F5F9;color:#0F172A;}',
     'html body #' + IDB + ' .kpn-x:focus-visible{outline:2px solid #10368B;outline-offset:1px;}',
     'html body #' + IDB + ':focus-visible{outline:2px solid #10368B;outline-offset:2px;}',
+    /* 2027-01-02 미세 보정 — 좁은 화면(≤520px)에서 개집 바로 아래에 더 컴팩트하게 (제목·탭 안 가림) */
+    '@media (max-width:520px){',
+    'html body #' + IDB + '{padding:7px 30px 8px 11px;border-radius:13px;',
+    'font:600 12.5px/1.42 "Pretendard Variable",Pretendard,-apple-system,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;}',
+    'html body #' + IDB + ' .kpn-x{top:1px;right:1px;width:26px;height:26px;}',
+    '}',
     '@media (prefers-reduced-motion: no-preference){',
     'html body #' + IDB + '.kpn-in{animation:kpnPop .26s cubic-bezier(.2,.9,.3,1.12) both;}',
     '@keyframes kpnPop{from{opacity:0;transform:scale(.86) translateY(-4px)}to{opacity:1;transform:none}}}',
@@ -361,7 +367,7 @@
 
   /* ── 5. 엘리먼트 ─────────────────────────────────────────────────────── */
   var bubble = null, sheet = null, scrim = null, tail = null;
-  var state = { open: false, shown: false, submitted: false, timer: 0, scrollBound: false };
+  var state = { open: false, shown: false, submitted: false, timer: 0, scrollBound: false, _rtimer: 0 };
   var picked = {};
 
   function esc(s) {
@@ -487,29 +493,150 @@
     return { text: lines[i], index: i };
   }
 
-  /* ── 7. 위치 (개집 옆 · 화면 가림 최소) ─────────────────────────────── */
-  function place() {
-    if (!bubble || bubble.hidden) return;
+  /* ── 7. 위치 (개집 바로 아래 · 핵심 제목·탭 안 가리게) ────────────────
+     · 개집(＋무료 배지) 오른쪽 선에 맞춘 오른쪽 정렬 · 글자 길이에 맞춘 폭(최대 240px) · 아래 8px
+     · 바로 아래에 페이지 글자·버튼·그림이 걸리면: ① 문서 흐름의 바로 아래 블록을 말풍선 높이만큼
+       내려 자리를 비켜 주고(새 공간 확보) ② 그래도 걸리면 폭을 한 단계씩 줄여(최소 96px) 빈 곳에 맞춘다
+     · 스크롤 때는 맞춰 둔 폭 그대로 개집만 따라가고, 리사이즈 때 다시 맞춘다 */
+  var MAXW = 240, MINW = 96, fitW = 0;
+
+  function inkAt(el, x, y) {
+    try {
+      var tag = el.tagName;
+      if (tag === 'IMG' || tag === 'SVG' || tag === 'CANVAS' || tag === 'VIDEO' || tag === 'PICTURE' ||
+          tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      var n = el.firstChild;
+      while (n) {
+        if (n.nodeType === 3 && /\S/.test(n.nodeValue || '')) {
+          var rg = d.createRange();
+          rg.selectNodeContents(n);
+          var rects = rg.getClientRects();
+          for (var i = 0; i < rects.length; i++) {
+            var q = rects[i];
+            if (x >= q.left - 1 && x <= q.right + 1 && y >= q.top - 1 && y <= q.bottom + 1) return true;
+          }
+        }
+        n = n.nextSibling;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /* 그 지점에 글자·그림·조작 요소가 실제로 있는지 (블록 박스 전체가 아니라 글자 영역 기준) */
+  function coveredAt(x, y) {
+    var stack;
+    try { stack = d.elementsFromPoint(x, y); } catch (e) { return false; }
+    for (var i = 0; i < stack.length; i++) {
+      var el = stack[i];
+      if (el === bubble || (bubble && bubble.contains(el))) continue;
+      if (el === d.documentElement || el === d.body) return false;
+      if (el.id === 'kphFloat' || (el.closest && el.closest('#kphFloat'))) continue;
+      var tg = el.tagName;
+      if (tg === 'A' || tg === 'BUTTON' || tg === 'SUMMARY' || tg === 'LABEL' ||
+          el.getAttribute('role') === 'button' || el.getAttribute('role') === 'link') return true;
+      if (inkAt(el, x, y)) return true;
+    }
+    return false;
+  }
+
+  function inkHits(rect) {
+    var cols = Math.max(2, Math.min(12, Math.ceil(rect.width / 20)));
+    var rows = Math.max(2, Math.min(6, Math.ceil(rect.height / 13)));
+    for (var i = 0; i < cols; i++) {
+      for (var j = 0; j < rows; j++) {
+        var x = rect.left + 2 + (rect.width - 4) * (i / (cols - 1));
+        var y = rect.top + 2 + (rect.height - 4) * (j / (rows - 1));
+        if (coveredAt(x, y)) return true;
+      }
+    }
+    return false;
+  }
+
+  function anchor() {
     var h = houseEl();
-    if (!h) { bubble.hidden = true; return; }
+    if (!h) return null;
     var r = h.getBoundingClientRect();
-    if (!r || r.width < 8 || r.bottom <= 0 || r.top > w.innerHeight * 0.72) { bubble.hidden = true; return; }
+    if (!r || r.width < 8 || r.bottom <= 0 || r.top > w.innerHeight * 0.72) return null;
     var bottom = r.bottom;
     var tk = d.querySelector('#kphFloat .kphf-ticket');
     if (tk) {
       var tr = tk.getBoundingClientRect();
       if (tr && tr.width > 8 && tr.bottom > bottom && tr.bottom < w.innerHeight * 0.6) bottom = tr.bottom;
     }
-    var vw = Math.max(240, w.innerWidth);
-    var wpx = Math.min(240, vw - 20);
-    bubble.style.width = wpx + 'px';
-    bubble.style.maxWidth = wpx + 'px';
-    var left = Math.max(8, Math.min(vw - wpx - 10, Math.round(r.right - wpx)));
-    bubble.style.left = left + 'px';
-    bubble.style.right = 'auto';
-    bubble.style.top = Math.round(bottom + 8) + 'px';
-    var cx = r.left + r.width / 2 - left;
-    if (tail) tail.style.left = Math.max(12, Math.min(wpx - 24, Math.round(cx - 6))) + 'px';
+    var vw = w.innerWidth || d.documentElement.clientWidth || 360;
+    return { r: r, vw: vw, right: Math.round(r.right), top: Math.round(bottom + 8), maxW: Math.min(MAXW, vw - 16) };
+  }
+
+  function place() {
+    if (!bubble || bubble.hidden) return;
+    var a = anchor();
+    if (!a) { bubble.hidden = true; return; }
+    var wpx = fitW || a.maxW;
+    bubble.style.width = 'auto';
+    bubble.style.maxWidth = Math.round(wpx) + 'px';
+    bubble.style.left = 'auto';
+    bubble.style.right = Math.max(4, a.vw - a.right) + 'px';
+    bubble.style.top = a.top + 'px';
+    var br = bubble.getBoundingClientRect();
+    var bw = br.width || wpx;
+    var cx = a.r.left + a.r.width / 2 - br.left;
+    if (tail) tail.style.left = Math.max(12, Math.min(bw - 24, Math.round(cx - 6))) + 'px';
+  }
+
+  /* 개집 아래 자리에 무언가 걸리면:
+     ① 문서 흐름의 바로 아래 블록을 말풍선 높이만큼 내려 자리를 비켜 주고,
+     ② 그래도 걸리면 폭을 줄여 빈 곳에 맞춘다 (표시 직후 1회 · 리사이즈 때) */
+  var spacer = null;
+  function unspacer() {
+    if (spacer && spacer.parentNode) spacer.parentNode.removeChild(spacer);
+    spacer = null;
+  }
+  function pushTarget() {
+    try {
+      var head = d.querySelector('body > #mpf');
+      if (!head) return null;
+      var el = head.nextElementSibling;
+      while (el && /^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(el.tagName)) el = el.nextElementSibling;
+      if (!el) return null;
+      var hr = head.getBoundingClientRect(), er = el.getBoundingClientRect();
+      if (!er || er.height < 1 || er.top < hr.bottom - 4 || er.top > hr.bottom + 60) return null;
+      return el;
+    } catch (e) { return null; }
+  }
+
+  function fitPlace() {
+    fitW = 0; unspacer();
+    if (!bubble || bubble.hidden) return;
+    var a = anchor();
+    if (!a) { bubble.hidden = true; return; }
+    place();
+    var br = bubble.getBoundingClientRect();
+    if (br.width < 10 || br.height < 10) return;
+    if (!inkHits(br)) return;
+    var tgt = pushTarget();
+    if (tgt) {
+      var need = Math.ceil(br.bottom + 8 - tgt.getBoundingClientRect().top);
+      if (need > 0) {
+        spacer = d.createElement('div');
+        spacer.id = 'kpn-push';
+        spacer.setAttribute('aria-hidden', 'true');
+        spacer.style.cssText = 'height:' + need + 'px;margin:0;padding:0;border:0;width:100%;pointer-events:none';
+        tgt.parentNode.insertBefore(spacer, tgt);
+        if (!inkHits(bubble.getBoundingClientRect())) return;
+        unspacer();
+      }
+    }
+    var w = a.maxW;
+    for (var k = 0; k < 9; k++) {
+      fitW = w;
+      place();
+      br = bubble.getBoundingClientRect();
+      if (br.width < 10 || br.height < 10) break;
+      if (!inkHits(br)) break;
+      if (w <= MINW) break;
+      w = Math.floor(Math.min(w, br.width) * 0.88);
+      if (w < MINW) w = MINW;
+    }
   }
 
   function onScroll() {
@@ -517,6 +644,12 @@
     if (state._raf) return;
     state._raf = 1;
     (w.requestAnimationFrame || function (f) { setTimeout(f, 60); })(function () { state._raf = 0; place(); });
+  }
+
+  function onResize() {
+    if (!state.shown) return;
+    if (state._rtimer) clearTimeout(state._rtimer);
+    state._rtimer = setTimeout(function () { state._rtimer = 0; fitPlace(); }, 140);
   }
 
   /* ── 8. 표시/숨김 ───────────────────────────────────────────────────── */
@@ -537,18 +670,18 @@
     te.setAttribute('data-line', l.text);
     te.textContent = l.text;
     bubble.hidden = false;
+    bubble.classList.remove('kpn-in');
+    state.shown = true;
+    fitPlace();
     if (!reduced()) {
-      bubble.classList.remove('kpn-in');
       void bubble.offsetWidth;
       bubble.classList.add('kpn-in');
     }
-    place();
-    state.shown = true;
     if (!force) lsSet('last', todayKey());
     if (!state.scrollBound) {
       state.scrollBound = true;
       w.addEventListener('scroll', onScroll, { passive: true });
-      w.addEventListener('resize', onScroll, { passive: true });
+      w.addEventListener('resize', onResize, { passive: true });
     }
     ev('kp_nudge_view', { lang: LANG, line: l.index });
     return true;
@@ -557,6 +690,7 @@
   function hideForDays(n) {
     lsSet('hide_until', nowMs() + n * 864e5);
     if (bubble) bubble.hidden = true;
+    unspacer();
     state.shown = false;
   }
 
@@ -565,6 +699,7 @@
     if (!bubble || bubble.hidden) return;
     state.open = true;
     bubble.hidden = true;
+    unspacer();
     scrim.hidden = false;
     sheet.hidden = false;
     state._prevFocus = d.activeElement;
@@ -723,6 +858,7 @@
       picked = {};
       state.submitted = false;
       if (bubble) bubble.hidden = true;
+      unspacer();
     },
     _pick: pickLine
   };
