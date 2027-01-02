@@ -504,7 +504,7 @@
     if (member) dialog.setAttribute('data-left',String(state.remaining));
     else dialog.removeAttribute('data-left');
     const message = state?.ready && member
-      ? (stalled() ? claimText[claim.stop || 2] : retryOnly ? t[14] : claimText[0])
+      ? (stalled() ? claimText[claim.stop || 2]+(claim.status>=400?' (HTTP '+claim.status+')':'') : retryOnly ? t[14] : claimText[0])
       : note || (waiting ? t[7] : member ? '' : t[17]);
     if (message !== notice.textContent) notice.textContent = message;
     notice.hidden = !message;
@@ -744,6 +744,7 @@
     try {
       const response = await fetch(api+'?lang='+lang, opts);
       if(response.status===429)wait=Math.max(1000,Number(response.headers.get('retry-after'))*1000||15000);
+      if(payload?.action==='claim')claim.status=response.status;
       const result = await response.json();
       if (version !== generation || now !== token()) return;
       const error = result && result.error && (result.error.code || result.error);
@@ -849,7 +850,7 @@
           if (receipt) celebrate(before);
           else render();
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
-          try { w.dispatchEvent(new CustomEvent('kp:snack-state',{detail:{remaining:(signed()&&active&&state&&typeof state.remaining==='number')?state.remaining:null}})); } catch(_){}
+          try { w.dispatchEvent(new CustomEvent('kp:snack-state',{detail:{lang,verified:accepted,clear:access==='expired'||(!state&&!retryOnly),remaining:(signed()&&active&&state&&typeof state.remaining==='number')?state.remaining:null}})); } catch(_){}
           if (receipt) return;
           if (recheck) { refresh(); return; }
           else if (queued && accepted && signed() && dialog?.open && !state.pending && !state.ready &&
