@@ -297,7 +297,30 @@
     css.textContent+='html body #kp-snacks{overflow-wrap:anywhere;max-width:calc(100vw - 16px);padding:clamp(10px,4vw,18px)}html body #kp-snacks button,html body #kp-snacks a{white-space:normal!important;max-width:100%;min-width:0;min-height:44px;overflow-wrap:anywhere;height:auto;box-sizing:border-box}html body #kp-snacks header{position:sticky;top:0;z-index:3;background:#fff}html body #kp-snacks header h2{min-width:0}';
     d.head.append(css);
   }
-  const attempted = new Set();
+  // A pending reward has its own server id. Never retry a debit to recover it.
+  let claim = null;
+  const claimText = ({
+    ko:'간식 보상을 확인하고 있어요.|보상 다시 확인|보상이 아직 확인되지 않았어요. 간식을 다시 주지 말고 보상만 확인해 주세요.|게임머니 보유 한도에 도달했어요. 잔액을 줄인 뒤 다시 확인해 주세요.|요청이 많아요. 잠시 후 보상을 다시 확인해 주세요.',
+    en:'Checking the reward…|Check reward again|Reward not confirmed. Check again without giving another treat.|Your game balance is at its limit. Spend some coins, then check again.|Too many requests. Check again shortly.',
+    ja:'ごほうびを確認中です。|ごほうびを再確認|まだ確認できません。おやつをもう一度あげずに、ごほうびだけ確認してください。|ゲーム残高が上限です。少し使ってから再確認してください。|しばらく待ってから再確認してください。',
+    zh:'正在確認獎勵。|重新確認獎勵|尚未確認獎勵。請勿重複餵食，只需重新確認獎勵。|遊戲幣已達上限，請先使用一些再確認。|請稍候再確認獎勵。',
+    de:'Deine Belohnung wird geprüft…|Erneut prüfen|Noch nicht bestätigt. Prüfe die Belohnung, ohne erneut zu füttern.|Dein Spielkonto ist voll. Gib ein paar Münzen aus und prüfe erneut.|Zu viele Anfragen. Versuche es gleich noch einmal.',
+    fr:'Vérification de ta récompense…|Vérifier à nouveau|Récompense non confirmée. Vérifie à nouveau sans redonner de friandise.|Ton solde de jeu est au maximum. Dépense quelques pièces puis réessaie.|Trop de demandes. Réessaie dans un instant.',
+    es:'Comprobando tu recompensa…|Volver a comprobar|Recompensa sin confirmar. Vuelve a comprobarla sin dar otra golosina.|Has alcanzado el límite de monedas. Gasta algunas y vuelve a comprobarlo.|Demasiadas solicitudes. Inténtalo en un momento.'
+  })[lang].split('|');
+  function stalled(){
+    return claim && claim.id===state?.grant_id && (claim.stop || claim.tries>=3);
+  }
+  function checkReward(){
+    if(busy || !signed() || !dialog.open)return;
+    if(claim?.until>Date.now()){
+      notice.textContent=claimText[4]+' ('+Math.ceil((claim.until-Date.now())/1000)+'s)';
+      return;
+    }
+    // Explicit retry starts with a fresh GET, never a new feed.
+    claim=null;
+    refresh();
+  }
   const shown = new Set();
   let meter, fill, number, notice, timer = 0, mounted = false, retryOnly = false;
   let countEl, feedSlot, effectEl, extraEl, buyBox, buyHead;
@@ -473,14 +496,16 @@
       }
     }
     /* 위(1순위): 남은 간식 개수 + meter + 🦴 간식 1개 주기 버튼 + 효과 설명 */
-    meter.hidden = !waiting;
+    meter.hidden = !waiting || state.ready;
     meter.setAttribute('aria-valuenow', String(pct));
     fill.style.transform = 'scaleX(' + (pct / 100) + ')';
     number.textContent = pct + '%';
-    if (waiting && dialog.open && d.activeElement?.dataset.snackAction==='feed') meter.scrollIntoView({block:'nearest'});
+    if (waiting && !state.ready && dialog.open && d.activeElement?.dataset.snackAction==='feed') meter.scrollIntoView({block:'nearest'});
     if (member) dialog.setAttribute('data-left',String(state.remaining));
     else dialog.removeAttribute('data-left');
-    const message = note || (waiting ? t[7] : member ? '' : t[17]);
+    const message = state?.ready && member
+      ? (stalled() ? claimText[claim.stop || 2] : retryOnly ? t[14] : claimText[0])
+      : note || (waiting ? t[7] : member ? '' : t[17]);
     if (message !== notice.textContent) notice.textContent = message;
     notice.hidden = !message;
     feedSlot.replaceChildren();
@@ -492,8 +517,8 @@
         const feed = button(busy && (!checking || queuedFeed) ? processing : t[5], 'feed', 'primary');
         feed.disabled = retryOnly || busy || !state.remaining || !key(state.feed_id);
         feedSlot.append(feed);
-      } else if (state.ready && key(state.grant_id) && attempted.has(state.grant_id) && !busy) {
-        feedSlot.append(button(t[6], 'claim', 'primary'));
+      } else if (state.ready && !busy && (stalled() || retryOnly || !key(state.grant_id))) {
+        feedSlot.append(button(claimText[1], 'check-reward', 'primary'));
       }
       var __w1=Number(state.paid_expiring_1d||0), __w7=Number(state.paid_expiring_7d||0);
       var __expMs=Date.parse(state.paid_expires_at||'');
@@ -516,7 +541,7 @@
     }
     const check = button(t[10], 'refresh');
     check.disabled = busy;
-    extraEl.append(check);
+    if(!state?.ready)extraEl.append(check);
     if (last) {
       const focus = Array.from(dialog.querySelectorAll('button')).find(b => b.dataset.snackAction === last && !b.disabled);
       if (focus) focus.focus({preventScroll:true});
@@ -631,18 +656,28 @@
   }
   // A tap during the opening status GET belongs to that exact snack only.
   // Never replay a debit, including after a timeout.
-  let checkedAt = -Infinity;
+  let checkedAt = -Infinity, readFailures=0, readTimer=0;
+  function retryRead(wait) {
+    if (readFailures>=2 || !owner || d.hidden)return;
+    const session=owner;
+    const delay=Math.max(wait||0,++readFailures===1?1200:5000);
+    readTimer=setTimeout(()=>{
+      if(!busy && session===token() && !d.hidden && retryOnly)refresh();
+    },delay);
+  }
   let queuedFeed = null, checking = false, reconcile = null;
   const processing = {ko:'간식을 주고 있어요…',en:'Giving a treat…',ja:'おやつをあげています…',zh:'正在餵點心…',de:'Leckerli wird gegeben…',fr:'Ton animal reçoit sa friandise…',es:'Dando la golosina…'}[lang];
   function schedule() {
     clearTimeout(timer);
     if (!active || !signed() || !dialog || !dialog.open || d.hidden || busy) return;
     if (state.ready) {
-      if (key(state.grant_id) && !attempted.has(state.grant_id) && !retryOnly) {
-        timer = setTimeout(() => {
-          if (dialog.open && !d.hidden && !busy && signed() && state.ready && !attempted.has(state.grant_id)) act('claim');
-        }, 0);
-      }
+      const id=state.grant_id;
+      if(!key(id) || retryOnly || shown.has(id))return;
+      if(!claim || claim.id!==id)claim={id,tries:0};
+      if(stalled())return;
+      timer=setTimeout(()=>{
+        if(dialog.open && !d.hidden && !busy && signed() && state.ready && state.grant_id===id)act('claim');
+      },[0,800,2400][claim.tries]);
     } else if (state.pending) timer = setTimeout(() => {
       if (dialog.open && !d.hidden && signed() && !busy) refresh();
     }, intentDelay());
@@ -656,7 +691,9 @@
   async function run(payload) {
     if(busy && owner===token())return;
     const now = token();
+    clearTimeout(readTimer);
     if (now !== owner) {
+      readFailures=0;
       generation++;
       state = null;
       active = false;
@@ -666,7 +703,7 @@
       loaded=false;access='';
       if(hadDialog){dialog.close();if(now)remember(true);}
       if(!now&&hadDialog)remember(false);
-      attempted.clear();
+      claim=null;
       shown.clear();
       busy = false;
       note = '';
@@ -699,15 +736,22 @@
         dialog.setAttribute('aria-busy','true');
       }
     }
-    let receipt = false, accepted = false, recheck = false;
+    let receipt = false, accepted = false, recheck = false, wait=0;
     const before=state?.growth;
     const intent=payload?.action==='feed' ? {remaining:state.remaining, feed:payload.feed_id,
-      buff:state.pet_full_until, count:before?.fed_count} : reconcile;
+      buff:state.pet_full_until, count:before?.fed_count} : reconcile ||
+      (payload?.action==='claim' ? {feed:payload.grant_id,claimOnly:true,buff:state.pet_full_until,count:before?.fed_count} : null);
     try {
       const response = await fetch(api+'?lang='+lang, opts);
+      if(response.status===429)wait=Math.max(1000,Number(response.headers.get('retry-after'))*1000||15000);
       const result = await response.json();
       if (version !== generation || now !== token()) return;
       const error = result && result.error && (result.error.code || result.error);
+      if(payload?.action==='claim' && (response.status===429 || error==='balance_cap')){
+        claim.stop=error==='balance_cap'?3:4;
+        if(claim.stop===4)claim.until=Date.now()+wait;
+        return;
+      }
       if (error === 'balance_cap') {
         note = t[13];
         return;
@@ -730,7 +774,7 @@
         reconcile={...intent,confirmed:true,feed:intent?.feed||payload.grant_id};
         retryOnly=true; recheck=true; return;
       }
-      if(payload?.action==='feed' && s.granted===true){
+      if(payload && s.granted===true){
         s.pending ??= false; s.ready ??= false;
       }
       if (s.enabled !== true) {
@@ -739,9 +783,10 @@
         return;
       }
       if(now&&(!amount(s.remaining)||typeof s.pending!=='boolean'||typeof s.ready!=='boolean')){
-        state=null;active=true;access='retry';retryOnly=true;return;
+        throw Error('invalid snack snapshot');
       }
 
+      readFailures=0;
       checkedAt = performance.now();
       accepted = true;
       const settled = state && state.pending && !s.pending && !s.granted;
@@ -760,6 +805,15 @@
         if (s.pending || s.ready) note = t[16] + ' ' + t[7];
       }
       const finished = !s.pending && !s.ready;
+      if(finished)claim=null;
+      // Some servers return the pre-settlement snapshot together with granted.
+      // Re-read once before allowing any further claim on the same id.
+      if(payload?.action==='claim' && !finished && s.granted===true && s.grant_id===payload.grant_id){
+        claim.stop=2;
+        reconcile={...intent,confirmed:true};
+        recheck=true;
+        return;
+      }
       // A successful feed can contain only the new state (without claim/granted).
       // For a lost response require a server-side effect too, never just a lower balance.
       const consumed = intent && s.remaining===intent.remaining-1 && s.feed_id!==intent.feed;
@@ -767,7 +821,7 @@
         (s.pet_full_until && s.pet_full_until!==intent.buff));
       const direct = payload?.action==='feed' && s.granted!==false && consumed;
       const confirmed = (payload && s.granted===true) || direct ||
-        (intent && (intent.confirmed || (consumed && effect)));
+        (intent && (intent.confirmed || ((consumed || intent.claimOnly) && effect)));
       const receiptId = intent?.feed || payload?.grant_id;
       if (finished && confirmed && !s.duplicate && signed() && key(receiptId) && !shown.has(receiptId)) {
         shown.add(receiptId);
@@ -777,9 +831,11 @@
       reconcile = !finished && intent ? intent : null;
     } catch (_) {
       if (version === generation && token()===now && payload && intent) {
-        reconcile=intent; recheck=true;
+        reconcile=intent; recheck=!wait;
       }
-      if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';} }
+      if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';}
+        if(now && !recheck)retryRead(wait);
+      }
     } finally {
       clearTimeout(expire);
       if (version === generation) {
@@ -795,7 +851,7 @@
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
           try { w.dispatchEvent(new CustomEvent('kp:snack-state',{detail:{remaining:(signed()&&active&&state&&typeof state.remaining==='number')?state.remaining:null}})); } catch(_){}
           if (receipt) return;
-          if (recheck) refresh();
+          if (recheck) { refresh(); return; }
           else if (queued && accepted && signed() && dialog?.open && !state.pending && !state.ready &&
                    state.remaining && state.feed_id===queued) run({action:'feed',feed_id:queued});
           else resumeIfReady();
@@ -813,7 +869,8 @@
   function act(action, sender) {
     if (action === 'close') { dialog.close(); return; }
 
-    if(action==='refresh'){refresh();return;}
+    if(action==='check-reward'){checkReward();return;}
+    if(action==='refresh'){readFailures=0;refresh();return;}
     if (!active || token() !== owner) { refresh(); return; }
     if (action==='checkout' && !busy && !retryOnly && signed() && checkout(state.checkout) && choice===20 && state.pack_units===10) {subscribe();return;}
     if (action === 'open') {
@@ -855,7 +912,8 @@
       w.KPSnackCelebrate?.prime?.();
       run({action:'feed',feed_id:state.feed_id});
     } else if (action === 'claim' && state.ready && key(state.grant_id) && !shown.has(state.grant_id)) {
-      attempted.add(state.grant_id);
+      if(claim?.id!==state.grant_id || stalled())return;
+      claim.tries++;
       run({action:'claim',grant_id:state.grant_id});
     }
   }
@@ -917,7 +975,7 @@
       observer.observe(d.body,{childList:true});
     }
     const visible = () => !!(dialog && dialog.open || panel && !panel.hidden || d.getElementById('mealTimer'));
-    function change() { if (!busy && (visible() || owner !== token())) refresh(); }
+    function change() { if (!busy && (visible() || owner !== token() || (retryOnly && !d.hidden && !!owner))) refresh(); }
     d.addEventListener('km:member',change);
     w.addEventListener('kpin6:session',()=>{if(resume||visible())refresh();});
     d.addEventListener('kp:pin-login-complete',()=>{if(resume)refresh();});
@@ -937,7 +995,7 @@
     w.addEventListener('focus',() => { if (!busy && !d.hidden && dialog && dialog.open && !state?.pending) refreshIfStale(); });
     w.addEventListener('online',change);
   }
-  w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active&&!retryOnly&&state&&typeof state.remaining==='number'?state.remaining:null});
+  w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active?state.remaining:null,needsRefresh:()=>!!(owner && owner===token() && (retryOnly || (loaded && !signed())))});
   if (!d.body) d.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
 })(window, document);

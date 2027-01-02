@@ -1,12 +1,12 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v112-20270102petgrowth';
+const CACHE = 'korenart-pwa-v113-20270103snack';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-b9cd125c01195e55',
   '/pet/shared/pet-event-bubble.css?v=20270102u3',
   '/pet/shared/pet-event-bubble.js?v=ka20-7092de184760ab24',
   '/pet/shared/pet-sound.js?v=ka20-efc729d41db58448',
-  '/pet/shared/pet-snacks.js?v=ka20-7864938e41ca327b',
+  '/pet/shared/pet-snacks.js?v=ka20-1f4d5ec100ee6c74',
   '/play/shared/nyang-shop.js?v=ka20-245c6680bc9db711',
   '/manifest.ko.json?v=20261223d1',
   '/manifest.en.json?v=20261223d1',
@@ -47,7 +47,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-7199d28897396657',
-  '/pet/shared/pet-house-floating.js?v=ka20-6eb7239e8a13a792',
+  '/pet/shared/pet-house-floating.js?v=ka20-845388dda09f0f0a',
   '/assets/js/kp-funnel.js?v=ka20-6f8c012fb2b600ca',
   '/store/ko/index.html',
   '/store/en/index.html',
@@ -136,7 +136,7 @@ const PAGE_REVISIONS = {
   "/play/shared/core.t5.js": "ka20-92c3317e27dabecf",
   "/play/shared/nyang.js": "ka20-7fb987c4cb3fb6a5",
   "/shop/assets/shop.js": "ka20-661e0873292d6722",
-  "/pet/shared/pet-snacks.js": "ka20-7864938e41ca327b",
+  "/pet/shared/pet-snacks.js": "ka20-1f4d5ec100ee6c74",
   "/pet/shared/pet-snack-celebrate.js": "ka20-0ab41a3307598ee0",
   "/play/shared/ticket-loop.js": "ka20-9c23a38b4fc7fa6b",
   "/play/fortune/shared/app.js": "ka20-ab31f8739abb4a9d",
@@ -190,7 +190,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-7199d28897396657",
-  "/pet/shared/pet-house-floating.js": "ka20-6eb7239e8a13a792",
+  "/pet/shared/pet-house-floating.js": "ka20-845388dda09f0f0a",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-2c93eee65d4685aa",
   "/play/shared/game-report.js": "ka20-17c52368a7dc8841",
   "/play/shared/sub-modal.ub2.js": "ka20-a6ac1a375cec6c65",
