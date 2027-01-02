@@ -114,18 +114,37 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
 <link rel="stylesheet" href="/assets/css/kp-g5.css?v=ka20-1be109a5e1807fda">
 <style>body.playing:has(#kphFloat) #gameview #gv-ad-top[data-kp-band]{max-width:calc(100% - 66px)!important;align-self:flex-start;width:100%}</style>
 <!--W17HUB2CARD:CSS:BEGIN--><link rel="stylesheet" href="../shared/hub-cards.css?v=w17hubcard-20270101a"><!--W17HUB2CARD:CSS:END-->
+<style id="kp-free-benefit-css">
+/* 2027-01-02 · PR #173 Draft · #128321 대표 약속 + #128311 소비자 혜택 3칸 (열람권 폐지 · 웹 열람 100% 무료)
+   ⚠️ 광고 0% · 힌트·부활 즉시 문구는 AdSense 실제 개통일에 노출 (현재 미게재 — 빈 약속 금지, #128346) */
+/* 대표 약속 밴드 — #mpf 헤더 바로 아래, 첫 화면 맨 위 (hero 는 스크립트가 main 안쪽으로 옮겨 화면 맨 끝에 붙으므로 쓰지 않는다) */
+.kp-free-promise{margin:10px auto 0;max-width:1120px;padding:0 5px;box-sizing:border-box}
+.kp-free-promise__in{display:block;padding:13px 16px;border-radius:14px;background:#10368B;color:#FFF8E7;
+  font-weight:900;font-size:clamp(17px,4.6vw,22px);line-height:1.4;text-align:center;letter-spacing:-.01em;
+  box-shadow:0 4px 14px rgba(16,54,139,.25);word-break:keep-all}
+html body main#hub .freemap .freemap__grid--3{grid-template-columns:1fr}
+html body main#hub .freemap .freemap__card--free{background:#EAF8F2 !important;border-color:#7FCFB2 !important}
+html body main#hub .freemap .freemap__card--snack{background:#FFF7E2 !important;border-color:#E3BF5A !important}
+html body main#hub .freemap .freemap__card--sub{background:#EEF3FB !important;border-color:#B9C6E8 !important}
+html body main#hub .freemap :is(.freemap__card--free,.freemap__card--snack,.freemap__card--sub) b{font-size:17.5px;line-height:1.35}
+html body main#hub .freemap :is(.freemap__card--free,.freemap__card--snack,.freemap__card--sub) li{font-size:16px;line-height:1.5;word-break:keep-all}
+html body main#hub .freemap .freemap__note{color:#0B6B57 !important}
+@media (min-width:640px){html body main#hub .freemap .freemap__grid--3{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){html body main#hub .freemap .freemap__grid--3{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
 <div id="mpf" data-mpf="root" data-mpf-page="hub" data-mpf-lang="de" data-static="1"><div class="mpf-row1" data-mpf="row1"><a class="mpf-brand mpf-brand--logo" href="/store/de/?lang=de" aria-label="KORENART"><span class="mpf-kp" aria-hidden="true"><img class="mpf-kp__img mpf-kp__img--global" src="https://korenart.kr/assets/brand/korenart-wordmark-global.svg?v=20261223u1" alt="KORENART" width="934" height="104" decoding="async" fetchpriority="high"></span><span class="mpf-brandtx">KORENART</span></a><div class="mpf-right" data-mpf="right"><div class="mpf-lang" data-mpf="lang" role="navigation" aria-label="Sprache"><a class="mpf-lang__a" href="/play/ko/?lang=ko" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="mpf-lang__a" href="/play/en/?lang=en" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="mpf-lang__a" href="/play/ja/?lang=ja" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="mpf-lang__a" href="/play/zh/?lang=zh" hreflang="zh" lang="zh" data-mpf-lang-btn="zh">中文</a><span style="position:relative;display:inline-flex"><button type="button" class="mpf-lang__more" data-mpf="lang-more" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-lang-menu" disabled="" tabindex="-1">Deutsch ▾</button><span class="mpf-lang__menu" id="mpf-lang-menu" role="menu" hidden="hidden"><a class="is-on" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de" aria-current="true">Deutsch</a><a class="" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></span></div><div class="mpf-langm" data-mpf="langm"><button type="button" class="mpf-langm__btn" data-mpf="langm-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-langm-menu" aria-label="Sprache" disabled="" tabindex="-1">Deutsch ▾</button><span class="mpf-langm__menu" id="mpf-langm-menu" role="menu" hidden="hidden"><a class="" href="/play/ko/?lang=ko" role="menuitem" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="" href="/play/en/?lang=en" role="menuitem" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="" href="/play/ja/?lang=ja" role="menuitem" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="" href="/play/zh/?lang=zh" role="menuitem" hreflang="zh" lang="zh" data-mpf-lang-btn="zh">中文</a><a class="is-on" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de" aria-current="true">Deutsch</a><a class="" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></div><div class="mpf-util" data-mpf="util"><button type="button" class="mpf-ubtn " data-mpf="login" aria-label="Anmelden" disabled="" tabindex="-1"><span class="mpf-lbl-f">Anmelden</span><span class="mpf-lbl-s">Login</span></button><button type="button" class="mpf-ubtn mpf-ubtn--signup" data-mpf="signup" aria-label="Kostenlos anmelden" disabled="" tabindex="-1"><span class="mpf-lbl-f">Kostenlos anmelden</span><span class="mpf-lbl-s">Registrieren</span></button><button type="button" class="mpf-ubtn mpf-ubtn--start" data-mpf="start" aria-label="Startbildschirm" disabled="" tabindex="-1"><span class="mpf-lbl-f">Startbildschirm</span><span class="mpf-lbl-s">Start</span></button></div></div></div><nav class="kptabs" id="mpf-tabs" data-kp-tabs="1" data-mpf="tabs" aria-label="KORENART"><div class="kptabs__track"><a class="kptab" data-kptab="books" href="/store/de/?lang=de" aria-label="Bücher &amp; Comics (Webtoons)">Bücher·Comics</a><a class="kptab kptab--on" data-kptab="games" href="/play/de/?lang=de" aria-label="Spiele" aria-current="page">Spiele</a><a class="kptab" data-kptab="fortune" href="/play/fortune/de/?lang=de" aria-label="Astrologie">Astrologie</a><a class="kptab" data-kptab="shop" href="/shop/de/" aria-label="Shopping &amp; Angebote">Shopping</a></div></nav></div>
 <script src="../shared/appmode.js?v=ka20-9da2279da8a6b80a"></script>
+<section class="kp-free-promise" aria-label="Ohne Anmeldung, ohne Karte – alles hier ist gratis. Nutze es, so viel du willst!"><p class="kp-free-promise__in" role="note">Ohne Anmeldung, ohne Karte – alles hier ist gratis. Nutze es, so viel du willst!</p></section>
 <script>window.KORENART_SUBSCRIBE_URL="https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH?locale=de";</script>
 
 <header class="hero">
 <div class="hero-art hero-art--game" aria-hidden="true" data-hero-art="1"><img class="hero-art__img hero-art__img--left" src="../shared/hero-art/de_game_left.webp" alt="" width="800" height="600" decoding="async" fetchpriority="low"><img class="hero-art__img hero-art__img--right" src="../shared/hero-art/de_game_right.webp" alt="" width="800" height="600" decoding="async" fetchpriority="low"></div>
-  <div class="hero__titlewrap"><div class="hero__badge">mit Werbung · ein entspannter Spielplatz</div>
+  <div class="hero__titlewrap"><div class="hero__badge">ein entspannter Spielplatz</div>
   <h1>Brett- &amp; Rätselspiele</h1></div>
-  <p class="hero__sub">Klondike-Solitär, Schach, Dame, Backgammon, Reversi, Vier gewinnt, Sudoku, Minesweeper, 2048, Blockrätsel, Worträtsel und Kreuzworträtsel – dazu jeden Tag eine neue Frage des Tages. Keine Anmeldung, keine Bezahlung, mit Werbung, sanfte Stufen ab Stufe 1.</p>
-  <div class="hero__chips"><span class="hero__chip">mit Werbung</span><span class="hero__chip">Solitär · Schach · Sudoku</span><span class="hero__chip">Täglich neue Frage</span><span class="hero__chip">Läuft im Browser</span></div>
+  <p class="hero__sub">Klondike-Solitär, Schach, Dame, Backgammon, Reversi, Vier gewinnt, Sudoku, Minesweeper, 2048, Blockrätsel, Worträtsel und Kreuzworträtsel – dazu jeden Tag eine neue Frage des Tages. Keine Anmeldung, keine Bezahlung, sanfte Stufen ab Stufe 1.</p>
+  <div class="hero__chips"><span class="hero__chip">gratis, ohne Anmeldung</span><span class="hero__chip">Solitär · Schach · Sudoku</span><span class="hero__chip">Täglich neue Frage</span><span class="hero__chip">Läuft im Browser</span></div>
 </header>
 <!--W9PET:ENTRY-->
 <div class="kpe-wrap" data-kpet-wrap="1"><a id="pet-entry" class="kpe" href="/pet/de/">🐾 Mein treuer Freund</a></div>
@@ -1010,17 +1029,22 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
   </section>
   <section class="freemap" aria-labelledby="freemap-title">
     <h2 id="freemap-title" class="freemap__title">Zugang auf einen Blick</h2>
-    <div class="freemap__grid">
-      <div class="freemap__card freemap__card--game">
-        <b>Spielplatz</b>
-        <ul><li>Alle Spiele kostenlos spielen! Nach der kostenlosen Registrierung sind alle Spielstufen 7 Tage lang freigeschaltet. Einmal pro Konto.</li></ul>
+    <!-- #128311 · 어르신도 1초에 이해하는 3칸 (무료 / 간식 / 구독) — 광고 언급 0건(#128346) -->
+    <div class="freemap__grid freemap__grid--3" aria-label="So funktioniert es – drei Spalten">
+      <div class="freemap__card freemap__card--free">
+        <b>① Für alle gratis – 0 €</b>
+        <ul><li>Ohne Anmeldung, ohne Karte – alles hier ist gratis. Nutze es, so viel du willst!</li><li>Bücher, Comics, Förderungen und Spiele sind sofort offen.</li></ul>
       </div>
-      <div class="freemap__card freemap__card--tools">
-        <b>Tests &amp; Tools</b>
-        <ul><li><a href="../brain/de/">1-Minuten-Gehirnalter-Test</a></li><li><a href="../benefit/de/">30-Sekunden-Check: versteckte Förderungen</a></li><li><a href="../tarot/de/">Tarot &amp; Traumdeutung</a></li></ul>
+      <div class="freemap__card freemap__card--snack">
+        <b>② Leckerlis = nur zum Füttern</b>
+        <ul><li>Leckerlis für deinen Hund oder deine Katze. Jedes Mal mit Fanfare, Herzen und 100 % Energie!</li><li>Leckerlis kannst du nie für KI-Beratung oder Berichte nutzen.</li><li>7 Tage in Folge +2 · +1 im Tierhaus (max. 1 pro Tag)</li></ul>
+      </div>
+      <div class="freemap__card freemap__card--sub">
+        <b>③ KI-Beratung · Saju-A4 · echte PDFs = nur kostenpflichtig oder im Abo</b>
+        <ul><li>Ausführliche KI-Beratung &amp; Bericht – für dich und deine Familie</li><li>Saju-A4-Druck · PDF</li><li>Echte PDF-/EPUB-Dateien besitzen (2,10 € im Monat im Abo)</li></ul>
       </div>
     </div>
-    <p class="freemap__note">Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet.</p>
+    <p class="freemap__note">Bücher, Comics, Förderungen und Spiele öffnen sofort ohne Anmeldung. Kostenpflichtig und Abo sind für KI-Beratung, Saju-A4 und echte PDF-/EPUB-Dateien da.</p>
   </section>
   <section class="adfree" aria-label="Jetzt mit Werbung genießen. Das werbefreie Abo (2,10 €/Monat) entfernt jede Werbung auf diesem Spielplatz und schaltet alle Inhalte frei.">
     <div class="adfree__row">
@@ -1083,6 +1107,7 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
 <script src="../shared/voice.js?v=ka20-d929778288c7f69a"></script>
 <script src="../shared/piece-motion.js?v=ka20-649baf4ae7835b8c"></script>
 <script src="../shared/share.js?v=ka20-ef89d9b30cc4a100"></script>
+<script src="/assets/js/kp-share-kit.js?v=pr173-20270102" defer></script>
 <script src="../shared/nyang.js?v=ka20-227b6a3166bf8f7f"></script>
 <script src="../shared/nyang-shop.js?v=ka20-751bf060aed1868a"></script>
 <script src="../shared/duel.js?v=ka20-e3e949682e8dad86"></script>

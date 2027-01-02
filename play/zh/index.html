@@ -114,18 +114,37 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
 <link rel="stylesheet" href="/assets/css/kp-g5.css?v=ka20-1be109a5e1807fda">
 <style>body.playing:has(#kphFloat) #gameview #gv-ad-top[data-kp-band]{max-width:calc(100% - 66px)!important;align-self:flex-start;width:100%}</style>
 <!--W17HUB2CARD:CSS:BEGIN--><link rel="stylesheet" href="../shared/hub-cards.css?v=w17hubcard-20270101a"><!--W17HUB2CARD:CSS:END-->
+<style id="kp-free-benefit-css">
+/* 2027-01-02 · PR #173 Draft · #128321 대표 약속 + #128311 소비자 혜택 3칸 (열람권 폐지 · 웹 열람 100% 무료)
+   ⚠️ 광고 0% · 힌트·부활 즉시 문구는 AdSense 실제 개통일에 노출 (현재 미게재 — 빈 약속 금지, #128346) */
+/* 대표 약속 밴드 — #mpf 헤더 바로 아래, 첫 화면 맨 위 (hero 는 스크립트가 main 안쪽으로 옮겨 화면 맨 끝에 붙으므로 쓰지 않는다) */
+.kp-free-promise{margin:10px auto 0;max-width:1120px;padding:0 5px;box-sizing:border-box}
+.kp-free-promise__in{display:block;padding:13px 16px;border-radius:14px;background:#10368B;color:#FFF8E7;
+  font-weight:900;font-size:clamp(17px,4.6vw,22px);line-height:1.4;text-align:center;letter-spacing:-.01em;
+  box-shadow:0 4px 14px rgba(16,54,139,.25);word-break:keep-all}
+html body main#hub .freemap .freemap__grid--3{grid-template-columns:1fr}
+html body main#hub .freemap .freemap__card--free{background:#EAF8F2 !important;border-color:#7FCFB2 !important}
+html body main#hub .freemap .freemap__card--snack{background:#FFF7E2 !important;border-color:#E3BF5A !important}
+html body main#hub .freemap .freemap__card--sub{background:#EEF3FB !important;border-color:#B9C6E8 !important}
+html body main#hub .freemap :is(.freemap__card--free,.freemap__card--snack,.freemap__card--sub) b{font-size:17.5px;line-height:1.35}
+html body main#hub .freemap :is(.freemap__card--free,.freemap__card--snack,.freemap__card--sub) li{font-size:16px;line-height:1.5;word-break:keep-all}
+html body main#hub .freemap .freemap__note{color:#0B6B57 !important}
+@media (min-width:640px){html body main#hub .freemap .freemap__grid--3{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){html body main#hub .freemap .freemap__grid--3{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
 <div id="mpf" data-mpf="root" data-mpf-page="hub" data-mpf-lang="zh" data-static="1"><div class="mpf-row1" data-mpf="row1"><a class="mpf-brand mpf-brand--logo" href="/store/zh/?lang=zh" aria-label="KORENART"><span class="mpf-kp" aria-hidden="true"><img class="mpf-kp__img mpf-kp__img--zh" src="https://korenart.kr/assets/brand/korenart-wordmark-zh.svg?v=20261223u1" alt="KORENART" width="934" height="189" decoding="async" fetchpriority="high"></span><span class="mpf-brandtx">KORENART</span></a><div class="mpf-right" data-mpf="right"><div class="mpf-lang" data-mpf="lang" role="navigation" aria-label="語言"><a class="mpf-lang__a" href="/play/ko/?lang=ko" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="mpf-lang__a" href="/play/en/?lang=en" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="mpf-lang__a" href="/play/ja/?lang=ja" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="mpf-lang__a is-on" href="/play/zh/?lang=zh" hreflang="zh" lang="zh" data-mpf-lang-btn="zh" aria-current="true">中文</a><span style="position:relative;display:inline-flex"><button type="button" class="mpf-lang__more" data-mpf="lang-more" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-lang-menu" disabled="" tabindex="-1">其他 ▾</button><span class="mpf-lang__menu" id="mpf-lang-menu" role="menu" hidden="hidden"><a class="" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de">Deutsch</a><a class="" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></span></div><div class="mpf-langm" data-mpf="langm"><button type="button" class="mpf-langm__btn" data-mpf="langm-btn" aria-haspopup="true" aria-expanded="false" aria-controls="mpf-langm-menu" aria-label="語言" disabled="" tabindex="-1">中文 ▾</button><span class="mpf-langm__menu" id="mpf-langm-menu" role="menu" hidden="hidden"><a class="" href="/play/ko/?lang=ko" role="menuitem" hreflang="ko" lang="ko" data-mpf-lang-btn="ko">한국어</a><a class="" href="/play/en/?lang=en" role="menuitem" hreflang="en" lang="en" data-mpf-lang-btn="en">English</a><a class="" href="/play/ja/?lang=ja" role="menuitem" hreflang="ja" lang="ja" data-mpf-lang-btn="ja">日本語</a><a class="is-on" href="/play/zh/?lang=zh" role="menuitem" hreflang="zh" lang="zh" data-mpf-lang-btn="zh" aria-current="true">中文</a><a class="" href="/play/de/?lang=de" role="menuitem" hreflang="de" lang="de" data-mpf-lang-btn="de">Deutsch</a><a class="" href="/play/fr/?lang=fr" role="menuitem" hreflang="fr" lang="fr" data-mpf-lang-btn="fr">Français</a><a class="" href="/play/es/?lang=es" role="menuitem" hreflang="es" lang="es" data-mpf-lang-btn="es">Español</a></span></div><div class="mpf-util" data-mpf="util"><button type="button" class="mpf-ubtn " data-mpf="login" disabled="" tabindex="-1">登入</button><button type="button" class="mpf-ubtn mpf-ubtn--signup" data-mpf="signup" disabled="" tabindex="-1">免費註冊</button><button type="button" class="mpf-ubtn mpf-ubtn--start" data-mpf="start" aria-label="啟動畫面設定" disabled="" tabindex="-1"><span class="mpf-lbl-f">啟動畫面設定</span><span class="mpf-lbl-s">啟動</span></button></div></div></div><nav class="kptabs" id="mpf-tabs" data-kp-tabs="1" data-mpf="tabs" aria-label="KORENART"><div class="kptabs__track"><a class="kptab" data-kptab="books" href="/store/zh/?lang=zh" aria-label="書籍·條漫">書籍·條漫</a><a class="kptab kptab--on" data-kptab="games" href="/play/zh/?lang=zh" aria-label="遊戲" aria-current="page">遊戲</a><a class="kptab" data-kptab="fortune" href="/play/fortune/zh/?lang=zh" aria-label="命理·運勢">命理·運勢</a><a class="kptab" data-kptab="shop" href="/shop/zh/" aria-label="購物">購物</a></div></nav></div>
 <script src="../shared/appmode.js?v=ka20-9da2279da8a6b80a"></script>
+<section class="kp-free-promise" aria-label="免註冊、免信用卡 — 全部免費，安心盡情使用！"><p class="kp-free-promise__in" role="note">免註冊、免信用卡 — 全部免費，安心盡情使用！</p></section>
 <script>if(!window.GAMEOK_APP_MODE)window.KORENART_SUBSCRIBE_URL="https://buy.polar.sh/polar_cl_6jAmt1eT2QlJoNCVTv3pDW6QeST0rcAgorGG61ed4GH";</script>
 
 <header class="hero">
 <div class="hero-art hero-art--game" aria-hidden="true" data-hero-art="1"><img class="hero-art__img hero-art__img--left" src="../shared/hero-art/zh_game_left.webp" alt="" width="800" height="600" decoding="async" fetchpriority="low"><img class="hero-art__img hero-art__img--right" src="../shared/hero-art/zh_game_right.webp" alt="" width="800" height="600" decoding="async" fetchpriority="low"></div>
-  <div class="hero__titlewrap"><div class="hero__badge">含廣告·放鬆遊戲樂園</div>
+  <div class="hero__titlewrap"><div class="hero__badge">放鬆遊戲樂園</div>
   <h1>桌遊·益智遊戲樂園</h1></div>
-  <p class="hero__sub">台灣16張麻將、象棋、圍棋、五子棋、數獨、接龍、成語填字，還有每天午夜換一題的「今日一題」與 1 分鐘測驗。免註冊、免付款、含廣告，人氣遊戲從第 1 關慢慢玩。</p>
-  <div class="hero__chips"><span class="hero__chip">含廣告使用</span><span class="hero__chip">麻將·象棋·圍棋·接龍</span><span class="hero__chip">每天「今日一題」</span><span class="hero__chip">手機打開就能玩</span></div>
+  <p class="hero__sub">台灣16張麻將、象棋、圍棋、五子棋、數獨、接龍、成語填字，還有每天午夜換一題的「今日一題」與 1 分鐘測驗。免註冊、免付款，人氣遊戲從第 1 關慢慢玩。</p>
+  <div class="hero__chips"><span class="hero__chip">免註冊免費玩</span><span class="hero__chip">麻將·象棋·圍棋·接龍</span><span class="hero__chip">每天「今日一題」</span><span class="hero__chip">手機打開就能玩</span></div>
 </header>
 <!--W9PET:ENTRY-->
 <div class="kpe-wrap" data-kpet-wrap="1"><a id="pet-entry" class="kpe" href="/pet/zh/">🐾 我的毛小孩</a></div>
@@ -171,7 +190,7 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
   <nav class="topnav" aria-label="遊戲樂園">
     <span class="topnav__here">遊戲樂園</span>
     <a class="topnav__lib" id="hub-library" href="https://korenart.kr/store/zh/" rel="noopener" data-library-link="1">書籍·漫畫 →</a>
-    <a id="tktbtn" class="topnav__tickets" href="https://korenart.kr/store/zh/" rel="noopener" data-ticket-count="1" data-ticket-link="1">圖書券 0 張</a>
+    <a id="tktbtn" class="topnav__tickets" href="https://korenart.kr/store/zh/" rel="noopener" data-ticket-count="1" data-ticket-link="1">書籍·漫畫</a>
     <button id="pwa-install-btn" class="topnav__install" type="button" hidden>安裝應用程式</button>
   </nav>
   <section class="g5 g5-fortune-top" id="g5-fortune-top" data-g5="fortune-top"></section>
@@ -1048,17 +1067,22 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
   </section>
   <section class="freemap" aria-labelledby="freemap-title">
     <h2 id="freemap-title" class="freemap__title">使用方式一眼看懂</h2>
-    <div class="freemap__grid">
-      <div class="freemap__card freemap__card--game">
-        <b>遊戲樂園</b>
-        <ul><li>所有遊戲都可以免費玩！完成免費註冊後，所有遊戲解鎖 7 天。每個帳號限領一次。</li></ul>
+    <!-- #128311 · 어르신도 1초에 이해하는 3칸 (무료 / 간식 / 구독) — 광고 언급 0건(#128346) -->
+    <div class="freemap__grid freemap__grid--3" aria-label="使用方式三格說明">
+      <div class="freemap__card freemap__card--free">
+        <b>① 人人都免費 NT$0</b>
+        <ul><li>免註冊、免信用卡 — 全部免費，安心盡情使用！</li><li>書籍、漫畫、補助金、遊戲都可以直接打開。</li></ul>
       </div>
-      <div class="freemap__card freemap__card--book">
-        <b>電子書·漫畫書庫</b>
-        <ul><li>電子書和漫畫也免費看！完成免費註冊，還能同時獲得所有遊戲解鎖 7 天。</li></ul>
+      <div class="freemap__card freemap__card--snack">
+        <b>② 寵物點心＝只限餵食</b>
+        <ul><li>給狗狗・貓咪的點心。每次餵食都有歡呼、愛心爆發、能量 100%！</li><li>點心絕對不能用於 AI 諮詢或報告。</li><li>連續 7 天簽到 +2 個 · 在寵物小屋 +1 個（每天最多 1 個）</li></ul>
+      </div>
+      <div class="freemap__card freemap__card--sub">
+        <b>③ AI 諮詢・八字 A4・實體 PDF＝付費・訂閱專用</b>
+        <ul><li>AI 精密諮詢・報告 — 自己的也看，家人的也看</li><li>八字 A4 列印・PDF</li><li>實體 PDF・EPUB 檔案保存（每月 NT$80 訂閱）</li></ul>
       </div>
     </div>
-    <p class="freemap__note">只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。</p>
+    <p class="freemap__note">書籍、漫畫、補助金、遊戲免註冊就能打開。付費・訂閱用於 AI 諮詢、八字 A4、實體 PDF 檔案。</p>
   </section>
   <section class="adfree" aria-label="目前可搭配廣告遊玩；無廣告訂閱（每月 NT$80）一次訂閱即可移除本樂園所有廣告，並自由使用全部內容。">
     <div class="adfree__row">
@@ -1089,7 +1113,7 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
   <div class="gv-top">
     <div class="gv-title" id="gv-title"></div>
     <a id="gv-library" class="gvtickets gvlib" href="https://korenart.kr/store/zh/" rel="noopener" data-library-link="1">書籍·漫畫</a>
-    <a id="gv-tickets" class="gvtickets" href="https://korenart.kr/store/zh/" rel="noopener" data-ticket-count="1" data-ticket-link="1">圖書券 0 張</a>
+    <a id="gv-tickets" class="gvtickets" href="https://korenart.kr/store/zh/" rel="noopener" data-ticket-count="1" data-ticket-link="1">書籍·漫畫</a>
     <span class="gv-free">含廣告</span>
     <button id="gv-close" class="btn btn--ghost gv-navbtn gv-closebtn" type="button" data-gv-close-btn="1">✕ 關閉</button>
   </div>
@@ -1123,6 +1147,7 @@ if(cur==="root"&&t&&t!==cur){try{var u=new URL(location.href);u.pathname=u.pathn
 <script src="../shared/voice.js?v=ka20-d929778288c7f69a"></script>
 <script src="../shared/piece-motion.js?v=ka20-649baf4ae7835b8c"></script>
 <script src="../shared/share.js?v=ka20-ef89d9b30cc4a100"></script>
+<script src="/assets/js/kp-share-kit.js?v=pr173-20270102" defer></script>
 <script src="../shared/nyang.js?v=ka20-227b6a3166bf8f7f"></script>
 <script src="../shared/nyang-shop.js?v=ka20-751bf060aed1868a"></script>
 <script src="../shared/duel.js?v=ka20-e3e949682e8dad86"></script>
