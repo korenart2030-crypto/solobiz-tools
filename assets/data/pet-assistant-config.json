@@ -1,0 +1,1763 @@
+{
+  "version": "2027-01-02.1",
+  "model": "shared-json-zero-cost",
+  "updated": "2027-01-02",
+  "langs": [
+    "ko",
+    "en",
+    "ja",
+    "zh-Hant",
+    "de",
+    "fr",
+    "es"
+  ],
+  "defaultLang": "ko",
+  "langAliases": {
+    "zh": "zh-Hant",
+    "zh-tw": "zh-Hant",
+    "zh-hant": "zh-Hant",
+    "zh-hk": "zh-Hant",
+    "kr": "ko",
+    "korean": "ko",
+    "japanese": "ja",
+    "german": "de",
+    "french": "fr",
+    "spanish": "es",
+    "english": "en"
+  },
+  "workerLangMap": {
+    "ko": "ko",
+    "en": "en",
+    "ja": "ja",
+    "zh-Hant": "zh",
+    "de": "de",
+    "fr": "fr",
+    "es": "es"
+  },
+  "api": {
+    "base": "https://korenart-reviews-api.korenart2030.workers.dev/api/",
+    "ageBandPath": "nl/age-band",
+    "subscribePath": "nl/subscribe"
+  },
+  "official": {
+    "gov24": {
+      "url": "https://www.gov.kr/portal/rcvfvrSvc/main"
+    },
+    "hometax": {
+      "url": "https://www.hometax.go.kr/"
+    },
+    "nhis": {
+      "url": "https://www.nhis.or.kr/"
+    },
+    "nps": {
+      "url": "https://csa.nps.or.kr/"
+    }
+  },
+  "officialLabels": {
+    "gov24": {
+      "ko": "정부24 보조금24",
+      "en": "Gov24 · Benefit Finder",
+      "ja": "政府24 給付検索",
+      "zh-Hant": "政府24 補助查詢",
+      "de": "Gov24 · Leistungsfinder",
+      "fr": "Gov24 · aides publiques",
+      "es": "Gov24 · buscador de ayudas"
+    },
+    "hometax": {
+      "ko": "국세청 홈택스",
+      "en": "Hometax · National Tax",
+      "ja": "国税庁ホームタックス",
+      "zh-Hant": "國稅廳 HomeTax",
+      "de": "Hometax · Steuer",
+      "fr": "Hometax · impôts",
+      "es": "Hometax · impuestos"
+    },
+    "nhis": {
+      "ko": "국민건강보험공단",
+      "en": "National Health Insurance",
+      "ja": "国民健康保険公団",
+      "zh-Hant": "國民健康保險公團",
+      "de": "Krankenversicherung NHIS",
+      "fr": "Assurance santé nationale",
+      "es": "Seguro de salud nacional"
+    },
+    "nps": {
+      "ko": "국민연금공단 내 연금 알아보기",
+      "en": "National Pension · My Pension",
+      "ja": "国民年金公団 年金確認",
+      "zh-Hant": "國民年金公團 查我的年金",
+      "de": "Nationale Rente · Meine Rente",
+      "fr": "Retraite nationale · Ma retraite",
+      "es": "Pensión nacional · Mi pensión"
+    }
+  },
+  "appTitle": {
+    "ko": "우리 곁의 1탭 비서",
+    "en": "Your one-tap helper",
+    "ja": "そばにいる1タップ係",
+    "zh-Hant": "在你身邊的一鍵小幫手",
+    "de": "Dein Ein-Tipp-Helfer",
+    "fr": "Ton assistant en un tap",
+    "es": "Tu ayudante en un toque"
+  },
+  "appSub": {
+    "ko": "나이대 큰 버튼 하나만 누르면 그 나이에 맞는 돈·지원금·절세·연금을 강아지가 물어 와요.",
+    "en": "Tap one big age button and your pup fetches the money, grants, tax tips and pension notes that fit your age.",
+    "ja": "年齢の大きなボタンをひとつ押すだけ。その年代に合ったお金・補助金・節税・年金をワンちゃんが調べてきます。",
+    "zh-Hant": "只要按一下年齡大按鈕，狗狗就把適合你的錢、補助、節稅與年金資訊叼回來。",
+    "de": "Tippe auf einen großen Alters-Button, und dein Hund bringt dir Geld, Zuschüsse, Steuertipps und Renteninfos, die zu deinem Alter passen.",
+    "fr": "Appuie sur un grand bouton d’âge et ton toutou te rapporte l’argent, les aides, les astuces fiscales et la retraite qui correspondent à ton âge.",
+    "es": "Pulsa un botón grande de edad y tu perrito te trae el dinero, las ayudas, los consejos fiscales y la pensión que van contigo."
+  },
+  "trustBadge": {
+    "ko": "비밀번호·주민번호는 절대 묻지 않아요!",
+    "en": "We never ask for passwords or ID numbers!",
+    "ja": "パスワード・住民登録番号は絶対に聞きません！",
+    "zh-Hant": "絕對不會詢問密碼或身分證字號！",
+    "de": "Wir fragen nie nach Passwort oder Ausweisnummer!",
+    "fr": "On ne demande jamais ton mot de passe ni ton numéro d’identité !",
+    "es": "¡Nunca te pedimos contraseña ni número de identificación!"
+  },
+  "trustNote": {
+    "ko": "국민연금·건강보험·정부24·홈택스 계정은 저장하지도, 대신 로그인하지도 않아요. 공식 화면은 1탭 버튼으로 직접 열어요.",
+    "en": "We never store or sign in to your pension, health insurance, Gov24 or Hometax accounts. The official pages open directly from one-tap buttons.",
+    "ja": "国民年金・健康保険・政府24・ホームタックスのアカウントは保存も代理ログインもしません。公式画面は1タップボタンで直接開きます。",
+    "zh-Hant": "我們不儲存、也不代登入你的國民年金、健康保險、政府24或 HomeTax 帳號。官方頁面用一鍵按鈕直接打開。",
+    "de": "Wir speichern oder öffnen nie deine Konten bei Rente, Krankenversicherung, Gov24 oder Hometax. Die offiziellen Seiten öffnen sich per Ein-Tipp-Button.",
+    "fr": "On n’enregistre ni n’ouvre jamais tes comptes retraite, santé, Gov24 ou Hometax. Les pages officielles s’ouvrent directement par un bouton.",
+    "es": "Nunca guardamos ni abrimos tus cuentas de pensión, salud, Gov24 o Hometax. Las páginas oficiales se abren directo con un botón."
+  },
+  "officialBadge": {
+    "ko": "공식 공고 확인 필수",
+    "en": "Always check the official notice",
+    "ja": "公式の公告で必ず確認",
+    "zh-Hant": "請務必確認官方公告",
+    "de": "Immer die offizielle Bekanntmachung prüfen",
+    "fr": "À vérifier toujours sur l’annonce officielle",
+    "es": "Comprueba siempre la convocatoria oficial"
+  },
+  "ageBandTitle": {
+    "ko": "나이대를 하나만 눌러 주세요",
+    "en": "Tap your age group",
+    "ja": "年代をひとつ押してください",
+    "zh-Hant": "請按一下你的年齡層",
+    "de": "Tippe auf deine Altersgruppe",
+    "fr": "Appuie sur ta tranche d’âge",
+    "es": "Pulsa tu grupo de edad"
+  },
+  "profileTitle": {
+    "ko": "내 정보는 이 기기에만 (선택)",
+    "en": "Your info stays on this device (optional)",
+    "ja": "情報はこの端末だけ（任意）",
+    "zh-Hant": "你的資料只留在這臺裝置（選填）",
+    "de": "Deine Angaben bleiben nur auf diesem Gerät (optional)",
+    "fr": "Tes infos restent sur cet appareil (facultatif)",
+    "es": "Tus datos se quedan en este dispositivo (opcional)"
+  },
+  "privacyNote": {
+    "ko": "나이대·직업·지역은 이 기기에만 저장돼요. 언제든 지울 수 있어요.",
+    "en": "Your age band, job and region stay on this device only. You can clear them anytime.",
+    "ja": "年代・職業・地域はこの端末にだけ保存されます。いつでも消せます。",
+    "zh-Hant": "年齡、職業、地區只存在這臺裝置上，隨時都能清除。",
+    "de": "Altersgruppe, Beruf und Region bleiben nur auf diesem Gerät. Du kannst sie jederzeit löschen.",
+    "fr": "Ta tranche d’âge, ton métier et ta région restent sur cet appareil. Tu peux les effacer à tout moment.",
+    "es": "Tu rango de edad, trabajo y región se guardan solo en este dispositivo. Puedes borrarlos cuando quieras."
+  },
+  "ageBands": {
+    "20s": {
+      "label": {
+        "ko": "20대",
+        "en": "20s",
+        "ja": "20代",
+        "zh-Hant": "20 多歲",
+        "de": "20er",
+        "fr": "20-29 ans",
+        "es": "20 a 29"
+      },
+      "tagline": {
+        "ko": "첫 월급, 첫 목돈 — 지금부터 챙기면 커요",
+        "en": "First payday, first savings — start now and it grows",
+        "ja": "初任給・初めての貯金、今からはじまると大きくなるよ",
+        "zh-Hant": "第一份薪水、第一筆存款，現在開始就會變多",
+        "de": "Erstes Gehalt, erste Rücklage — jetzt anfangen lohnt sich",
+        "fr": "Premier salaire, première épargne — commence maintenant",
+        "es": "Primer sueldo, primer ahorro: empieza ahora y crece"
+      },
+      "topics": [
+        "grants",
+        "study",
+        "biz"
+      ],
+      "items": [
+        {
+          "id": "youth-savings",
+          "icon": "🏦",
+          "link": "gov24",
+          "title": {
+            "ko": "청년도약계좌",
+            "en": "Youth savings account",
+            "ja": "若者の貯蓄口座",
+            "zh-Hant": "青年儲蓄帳戶",
+            "de": "Jugend-Sparkonto",
+            "fr": "Compte épargne jeunes",
+            "es": "Cuenta de ahorro joven"
+          },
+          "note": {
+            "ko": "매달 꾸준히 모으면 정부 기여금을 더 받을 수 있어요.",
+            "en": "Save every month and you may get a government top-up on top.",
+            "ja": "毎月こつこつ貯めると、国の上乗せ支援を受けられる場合があります。",
+            "zh-Hant": "每月穩定存款，就有機會多拿政府加碼金。",
+            "de": "Wer jeden Monat spart, kann einen staatlichen Zuschuss obendrauf bekommen.",
+            "fr": "En épargnant chaque mois, tu peux recevoir un coup de pouce de l’État.",
+            "es": "Si ahorras cada mes, puedes recibir un aporte extra del Estado."
+          }
+        },
+        {
+          "id": "housing-aid",
+          "icon": "🏠",
+          "link": "gov24",
+          "title": {
+            "ko": "월세·전세 지원",
+            "en": "Rent & deposit help",
+            "ja": "家賃・保証金の支援",
+            "zh-Hant": "房租・押金補助",
+            "de": "Miete & Kaution",
+            "fr": "Loyer et caution",
+            "es": "Alquiler y fianza"
+          },
+          "note": {
+            "ko": "청년 월세 지원과 보증금 대출 이자 지원을 확인해 보세요.",
+            "en": "Check monthly rent support and low-interest loans for your deposit.",
+            "ja": "若者向けの家賃補助や保証金ローンの利子支援を確認してみて。",
+            "zh-Hant": "查看看青年房租補助與押金貸款利息補助。",
+            "de": "Prüfe Mietzuschüsse und Zinshilfen für die Mietkaution.",
+            "fr": "Vérifie les aides au loyer et les prêts à taux réduit pour la caution.",
+            "es": "Mira las ayudas para el alquiler y los préstamos con interés bajo para la fianza."
+          }
+        },
+        {
+          "id": "first-tax",
+          "icon": "🧾",
+          "link": "hometax",
+          "title": {
+            "ko": "첫 직장 연말정산",
+            "en": "First year-end tax check",
+            "ja": "初めての年末調整",
+            "zh-Hant": "第一次年終結算",
+            "de": "Erste Steuererklärung",
+            "fr": "Première déclaration",
+            "es": "Primera declaración"
+          },
+          "note": {
+            "ko": "사회초년생이 놓치기 쉬운 공제 항목을 미리 확인해요.",
+            "en": "See the deductions new workers often miss ahead of time.",
+            "ja": "社会人1年目が見落としやすい控除を先に確認しよう。",
+            "zh-Hant": "先查清楚社會新鮮人常漏掉的扣除項目。",
+            "de": "Prüfe frühzeitig die Abzüge, die Berufseinsteiger oft übersehen.",
+            "fr": "Repère à l’avance les réductions que les jeunes actifs oublient souvent.",
+            "es": "Revisa con tiempo las deducciones que suelen olvidar los que empiezan a trabajar."
+          }
+        },
+        {
+          "id": "study-grant",
+          "icon": "🎓",
+          "link": "gov24",
+          "title": {
+            "ko": "자격증·취업 지원금",
+            "en": "Training & job grants",
+            "ja": "資格・就職の支援金",
+            "zh-Hant": "證照・就業補助",
+            "de": "Zuschüsse für Kurse & Job",
+            "fr": "Aides formation & emploi",
+            "es": "Ayudas de formación y empleo"
+          },
+          "note": {
+            "ko": "직업훈련 지원과 취업 준비 지원을 찾아보세요.",
+            "en": "Look up job-training support and job-search grants.",
+            "ja": "職業訓練の支援や就職準備の助成を探してみよう。",
+            "zh-Hant": "找找職業訓練補助與就業準備補助。",
+            "de": "Finde Förderungen für Weiterbildung und Jobsuche.",
+            "fr": "Cherche les aides pour la formation et la préparation à l’emploi.",
+            "es": "Busca apoyos para formación laboral y preparación de empleo."
+          }
+        },
+        {
+          "id": "free-events",
+          "icon": "🎉",
+          "link": "gov24",
+          "title": {
+            "ko": "무료 이벤트",
+            "en": "Free events",
+            "ja": "無料イベント",
+            "zh-Hant": "免費活動",
+            "de": "Kostenlose Aktionen",
+            "fr": "Événements gratuits",
+            "es": "Eventos gratis"
+          },
+          "note": {
+            "ko": "이번 주 20대가 공짜로 누릴 수 있는 혜택을 모아 봐요.",
+            "en": "This week’s free perks for people in their 20s.",
+            "ja": "今週、20代が無料で楽しめる特典を集めてみたよ。",
+            "zh-Hant": "看看這週 20 多歲可以免費享受的好康。",
+            "de": "Diese Woche kostenlos für alle in den 20ern.",
+            "fr": "Les bons plans gratuits de la semaine pour les 20-29 ans.",
+            "es": "Los beneficios gratis de esta semana para los de 20 a 29."
+          }
+        }
+      ]
+    },
+    "30s": {
+      "label": {
+        "ko": "30대",
+        "en": "30s",
+        "ja": "30代",
+        "zh-Hant": "30 多歲",
+        "de": "30er",
+        "fr": "30-39 ans",
+        "es": "30 a 39"
+      },
+      "tagline": {
+        "ko": "집·아이·절세, 한 번에 챙길 때",
+        "en": "Home, family and tax breaks — get them in one go",
+        "ja": "住まい・子ども・節税をまとめてチェック",
+        "zh-Hant": "房子、孩子、節稅一起顧",
+        "de": "Wohnen, Familie und Steuer — alles auf einmal",
+        "fr": "Logement, famille et impôts — à voir d’un coup",
+        "es": "Casa, familia e impuestos: todo de una vez"
+      },
+      "topics": [
+        "grants",
+        "life",
+        "biz"
+      ],
+      "items": [
+        {
+          "id": "family-voucher",
+          "icon": "👶",
+          "link": "gov24",
+          "title": {
+            "ko": "신혼·출산·육아 바우처",
+            "en": "Newlywed, birth & childcare vouchers",
+            "ja": "新婚・出産・子育て支援",
+            "zh-Hant": "新婚・生育・育兒補助",
+            "de": "Heirat, Geburt & Kinderbetreuung",
+            "fr": "Mariage, naissance, garde d’enfants",
+            "es": "Boda, nacimiento y cuidado"
+          },
+          "note": {
+            "ko": "출산·육아 지원금과 바우처를 한눈에 확인해요.",
+            "en": "Check birth grants and childcare vouchers at a glance.",
+            "ja": "出産・育児の給付やクーポンをひと目で確認。",
+            "zh-Hant": "一眼看清生育補助與育兒券。",
+            "de": "Zuschüsse und Gutscheine für Geburt und Kinderbetreuung auf einen Blick.",
+            "fr": "Consulte d’un coup les aides et bons pour la naissance et la garde.",
+            "es": "Revisa de un vistazo las ayudas y bonos de nacimiento y cuidado infantil."
+          }
+        },
+        {
+          "id": "deposit-guarantee",
+          "icon": "🏡",
+          "link": "gov24",
+          "title": {
+            "ko": "전세보증금 반환보증",
+            "en": "Deposit return guarantee",
+            "ja": "保証金の返還保証",
+            "zh-Hant": "押金返還保證",
+            "de": "Kaution-Rückzahlungsgarantie",
+            "fr": "Garantie de restitution de la caution",
+            "es": "Garantía de devolución de fianza"
+          },
+          "note": {
+            "ko": "전세 보증금을 지키는 보증 제도를 확인해 보세요.",
+            "en": "Check the guarantee that protects your rental deposit.",
+            "ja": "保証金を守る保証制度を確認してみよう。",
+            "zh-Hant": "查看看保障押金返還的保證制度。",
+            "de": "Prüfe die Garantie, die deine Mietkaution absichert.",
+            "fr": "Vérifie le dispositif qui protège ta caution locative.",
+            "es": "Revisa la garantía que protege tu depósito de alquiler."
+          }
+        },
+        {
+          "id": "housing-loan",
+          "icon": "🏘️",
+          "link": "gov24",
+          "title": {
+            "ko": "주택청약·주택 대출",
+            "en": "Housing savings & loans",
+            "ja": "住宅申込・住宅ローン",
+            "zh-Hant": "住宅認購・房貸",
+            "de": "Wohnbausparen & Darlehen",
+            "fr": "Épargne logement & prêts",
+            "es": "Ahorro vivienda y préstamos"
+          },
+          "note": {
+            "ko": "청약 자격과 주택 대출 조건을 확인해 보세요.",
+            "en": "Check your housing savings eligibility and loan terms.",
+            "ja": "申込資格と住宅ローンの条件を確認してみよう。",
+            "zh-Hant": "查看看認購資格與房貸條件。",
+            "de": "Prüfe deine Sparberechtigung und die Darlehenskonditionen.",
+            "fr": "Vérifie ton éligibilité à l’épargne logement et les conditions de prêt.",
+            "es": "Revisa tu elegibilidad de ahorro vivienda y las condiciones de préstamo."
+          }
+        },
+        {
+          "id": "isa-pension",
+          "icon": "💰",
+          "link": "hometax",
+          "title": {
+            "ko": "절세(ISA·연금저축)",
+            "en": "Tax-saving (ISA · pension)",
+            "ja": "節税（ISA・年金貯蓄）",
+            "zh-Hant": "節稅（ISA・年金儲蓄）",
+            "de": "Steuersparen (ISA · Rente)",
+            "fr": "Optimisation fiscale (ISA · retraite)",
+            "es": "Ahorro fiscal (ISA · pensión)"
+          },
+          "note": {
+            "ko": "ISA와 연금저축 세액공제로 세금을 줄여 보세요.",
+            "en": "Cut taxes with ISA and pension savings credits.",
+            "ja": "ISAと年金貯蓄の税額控除で税金を減らそう。",
+            "zh-Hant": "用 ISA 與年金儲蓄稅額扣除來省稅。",
+            "de": "Senke Steuern mit Freistellung für ISA und Altersvorsorge.",
+            "fr": "Réduis tes impôts avec l’ISA et l’épargne retraite.",
+            "es": "Reduce impuestos con la ISA y el ahorro para la pensión."
+          }
+        },
+        {
+          "id": "family-checkup",
+          "icon": "🩺",
+          "link": "nhis",
+          "title": {
+            "ko": "가족 건강검진",
+            "en": "Family health checkups",
+            "ja": "家族の健康診断",
+            "zh-Hant": "家人健康檢查",
+            "de": "Gesundheitscheck für die Familie",
+            "fr": "Bilan de santé en famille",
+            "es": "Chequeos de salud en familia"
+          },
+          "note": {
+            "ko": "가족 검진 대상과 시기를 확인해 보세요.",
+            "en": "Check who is due for a checkup and when.",
+            "ja": "家族の健診対象と時期を確認してみよう。",
+            "zh-Hant": "查查家人的健檢資格與時間。",
+            "de": "Prüfe, wer wann zur Vorsorgeuntersuchung dran ist.",
+            "fr": "Vérifie qui doit faire un bilan et quand.",
+            "es": "Revisa quién debe hacerse chequeo y cuándo."
+          }
+        }
+      ]
+    },
+    "40s": {
+      "label": {
+        "ko": "40대",
+        "en": "40s",
+        "ja": "40代",
+        "zh-Hant": "40 多歲",
+        "de": "40er",
+        "fr": "40-49 ans",
+        "es": "40 a 49"
+      },
+      "tagline": {
+        "ko": "교육비·집·사업, 허리띠를 챙길 때",
+        "en": "School fees, home and business — watch the numbers",
+        "ja": "教育費・住まい・事業、家計をしっかり守るとき",
+        "zh-Hant": "教育費、房子、事業，正是顧好荷包的時候",
+        "de": "Bildung, Wohnen, Betrieb — achte auf die Zahlen",
+        "fr": "École, logement, activité — surveille les chiffres",
+        "es": "Educación, vivienda y negocio: cuida las cifras"
+      },
+      "topics": [
+        "grants",
+        "biz",
+        "life"
+      ],
+      "items": [
+        {
+          "id": "school-cost",
+          "icon": "🎒",
+          "link": "gov24",
+          "title": {
+            "ko": "자녀 교육비·학자금",
+            "en": "School fees & student loans",
+            "ja": "子どもの教育費・学費",
+            "zh-Hant": "子女教育費・學費",
+            "de": "Schulkosten & Studienkredite",
+            "fr": "Frais scolaires et prêts étudiants",
+            "es": "Costos escolares y créditos"
+          },
+          "note": {
+            "ko": "학자금 대출과 교육비 지원을 확인해 보세요.",
+            "en": "Check student loan and education cost support.",
+            "ja": "学費ローンや教育費の支援を確認してみよう。",
+            "zh-Hant": "查看看學費貸款與教育費補助。",
+            "de": "Prüfe Unterstützung für Bildungskosten und Studiendarlehen.",
+            "fr": "Vérifie les aides pour les frais de scolarité et les prêts étudiants.",
+            "es": "Revisa ayudas para gastos escolares y créditos estudiantiles."
+          }
+        },
+        {
+          "id": "home-tax",
+          "icon": "🏠",
+          "link": "hometax",
+          "title": {
+            "ko": "주택·전세 절세",
+            "en": "Home & rent tax breaks",
+            "ja": "住宅・家賃の節税",
+            "zh-Hant": "住宅・房租節稅",
+            "de": "Steuervorteile für Wohnen & Miete",
+            "fr": "Avantages fiscaux logement",
+            "es": "Ventajas fiscales de vivienda"
+          },
+          "note": {
+            "ko": "주택 관련 공제와 전세 자금 정산을 점검해요.",
+            "en": "Review housing deductions and rent-related tax claims.",
+            "ja": "住宅控除と保証金関連の税務を点検。",
+            "zh-Hant": "檢視住宅扣除與押金相關稅務。",
+            "de": "Prüfe Wohnabzüge und mietbezogene Steuerangaben.",
+            "fr": "Passe en revue les déductions logement et loyer.",
+            "es": "Revisa las deducciones por vivienda y alquiler."
+          }
+        },
+        {
+          "id": "sme-fund",
+          "icon": "🏭",
+          "link": "gov24",
+          "title": {
+            "ko": "소상공인 정책자금·재도약 지원",
+            "en": "Small business funds & comeback aid",
+            "ja": "小規模事業者の政策資金・再起支援",
+            "zh-Hant": "小店家政策資金・再起補助",
+            "de": "Förderkredite & Neustart-Hilfe",
+            "fr": "Prêts aidés & aide au rebond",
+            "es": "Créditos y ayuda de relanzamiento"
+          },
+          "note": {
+            "ko": "소상공인 정책자금과 재도약 지원을 찾아보세요.",
+            "en": "Look up policy loans and restart support for small businesses.",
+            "ja": "政策資金と立て直し支援を探してみよう。",
+            "zh-Hant": "找找小店家政策資金與重新出發的補助。",
+            "de": "Finde Förderdarlehen und Neustarthilfen für kleine Betriebe.",
+            "fr": "Cherche les prêts aidés et les aides pour rebondir.",
+            "es": "Busca créditos públicos y ayudas para relanzar tu negocio."
+          }
+        },
+        {
+          "id": "checkup-insurance",
+          "icon": "🩺",
+          "link": "nhis",
+          "title": {
+            "ko": "건강검진·보험 점검",
+            "en": "Checkup & insurance check",
+            "ja": "健康診断・保険の点検",
+            "zh-Hant": "健康檢查・保險檢視",
+            "de": "Vorsorge & Beitragscheck",
+            "fr": "Bilan santé & cotisations",
+            "es": "Chequeo y seguro"
+          },
+          "note": {
+            "ko": "검진 대상과 보험료 납부 내역을 확인해요.",
+            "en": "Check your checkup eligibility and premium history.",
+            "ja": "健診対象と保険料の納付状況を確認。",
+            "zh-Hant": "查查健檢資格與保費繳納紀錄。",
+            "de": "Prüfe Vorsorgeanspruch und Beitragszahlungen.",
+            "fr": "Vérifie tes droits au bilan et l’historique des cotisations.",
+            "es": "Revisa tu derecho al chequeo y el historial de cuotas."
+          }
+        },
+        {
+          "id": "medical-deduction",
+          "icon": "🧾",
+          "link": "hometax",
+          "title": {
+            "ko": "연말정산·의료비 공제",
+            "en": "Year-end tax & medical deductions",
+            "ja": "年末調整・医療費控除",
+            "zh-Hant": "年終結算・醫療費扣除",
+            "de": "Steuer & Krankheitskosten",
+            "fr": "Impôts et frais médicaux",
+            "es": "Declaración y gastos médicos"
+          },
+          "note": {
+            "ko": "의료비·교육비 공제를 빠뜨리지 않게 챙겨요.",
+            "en": "Don’t miss medical and education deductions.",
+            "ja": "医療費・教育費の控除を漏らさず確認。",
+            "zh-Hant": "別漏掉醫療費與教育費扣除。",
+            "de": "Lass Abzüge für Arzt- und Ausbildungskosten nicht liegen.",
+            "fr": "N’oublie pas les déductions santé et scolarité.",
+            "es": "No dejes pasar las deducciones médicas y escolares."
+          }
+        }
+      ]
+    },
+    "50s": {
+      "label": {
+        "ko": "50대",
+        "en": "50s",
+        "ja": "50代",
+        "zh-Hant": "50 多歲",
+        "de": "50er",
+        "fr": "50-59 ans",
+        "es": "50 a 59"
+      },
+      "tagline": {
+        "ko": "사업·노후·건강, 다시 설계할 때",
+        "en": "Business, retirement and health — time to redesign",
+        "ja": "事業・老後・健康を見直すとき",
+        "zh-Hant": "事業、退休、健康，重新規劃的好時機",
+        "de": "Betrieb, Ruhestand, Gesundheit — jetzt neu planen",
+        "fr": "Activité, retraite, santé — le moment de repenser",
+        "es": "Negocio, jubilación y salud: buen momento para replantear"
+      },
+      "topics": [
+        "biz",
+        "grants",
+        "life"
+      ],
+      "items": [
+        {
+          "id": "sme-startup",
+          "icon": "🏭",
+          "link": "gov24",
+          "title": {
+            "ko": "소상공인·창업/육성자금",
+            "en": "Business start & growth funds",
+            "ja": "小規模事業者の創業・育成資金",
+            "zh-Hant": "小店家創業・育成資金",
+            "de": "Gründungs- & Wachstumsfonds",
+            "fr": "Fonds création & croissance",
+            "es": "Fondos de creación y crecimiento"
+          },
+          "note": {
+            "ko": "창업·성장 자금과 경영 안정 지원을 확인해요.",
+            "en": "Check start-up, growth and stability funds for small firms.",
+            "ja": "創業・成長資金と経営安定の支援を確認。",
+            "zh-Hant": "查看看創業、成長資金與經營安定補助。",
+            "de": "Prüfe Fördergelder für Gründung, Wachstum und Stabilität.",
+            "fr": "Vérifie les aides pour créer, grandir et stabiliser ton activité.",
+            "es": "Revisa ayudas para crear, crecer y estabilizar tu negocio."
+          }
+        },
+        {
+          "id": "irp-credit",
+          "icon": "📈",
+          "link": "hometax",
+          "title": {
+            "ko": "노후 연금저축·IRP 세액공제",
+            "en": "Pension savings & IRP tax credit",
+            "ja": "老後の年金貯蓄・IRP控除",
+            "zh-Hant": "退休年金儲蓄・IRP扣除",
+            "de": "Altersvorsorge & IRP-Abzug",
+            "fr": "Épargne retraite & crédit IRP",
+            "es": "Ahorro pensión e IRP"
+          },
+          "note": {
+            "ko": "연금저축과 IRP 세액공제 한도를 확인해요.",
+            "en": "Check your pension savings and IRP credit limits.",
+            "ja": "年金貯蓄とIRPの税額控除の上限を確認。",
+            "zh-Hant": "查查年金儲蓄與 IRP 稅額扣除上限。",
+            "de": "Prüfe die Höchstbeträge für Altersvorsorge und IRP.",
+            "fr": "Vérifie les plafonds d’épargne retraite et de crédit IRP.",
+            "es": "Revisa los límites de ahorro pensión e IRP."
+          }
+        },
+        {
+          "id": "premium-property",
+          "icon": "🩺",
+          "link": "nhis",
+          "title": {
+            "ko": "건강보험료·재산세 절세",
+            "en": "Health premium & property tax relief",
+            "ja": "健康保険料・固定資産税の軽減",
+            "zh-Hant": "健保費・財產稅節省",
+            "de": "Beiträge & Grundsteuer sparen",
+            "fr": "Cotisations et taxe foncière",
+            "es": "Cuotas de salud e impuesto predial"
+          },
+          "note": {
+            "ko": "보험료 조정과 재산세 감면을 확인해요.",
+            "en": "Check premium adjustments and property tax relief.",
+            "ja": "保険料の調整と固定資産税の減免を確認。",
+            "zh-Hant": "查看看保費調整與財產稅減免。",
+            "de": "Prüfe Beitragsanpassung und Grundsteuer-Erleichterungen.",
+            "fr": "Vérifie l’ajustement des cotisations et les allègements de taxe.",
+            "es": "Revisa ajustes de cuotas y rebajas del impuesto predial."
+          }
+        },
+        {
+          "id": "second-career",
+          "icon": "🎓",
+          "link": "gov24",
+          "title": {
+            "ko": "제2인생 자격증",
+            "en": "Second-career certificate",
+            "ja": "セカンドキャリアの資格",
+            "zh-Hant": "第二人生的證照",
+            "de": "Zertifikat für den zweiten Weg",
+            "fr": "Diplôme d’une seconde vie",
+            "es": "Certificado para una nueva etapa"
+          },
+          "note": {
+            "ko": "퇴직 후 도전할 자격증 훈련 지원을 찾아보세요.",
+            "en": "Find training grants for a certificate after retirement.",
+            "ja": "退職後に挑戦する資格の訓練支援を探そう。",
+            "zh-Hant": "找找退休後挑戰證照的訓練補助。",
+            "de": "Finde Förderung für eine Qualifikation nach dem Berufsleben.",
+            "fr": "Cherche des aides de formation pour un certificat après la carrière.",
+            "es": "Busca ayudas de formación para un certificado tras la jubilación."
+          }
+        },
+        {
+          "id": "pre-retire-check",
+          "icon": "🧭",
+          "link": "nps",
+          "title": {
+            "ko": "퇴직 전 연금 점검",
+            "en": "Pre-retirement pension check",
+            "ja": "退職前の年金チェック",
+            "zh-Hant": "退休前年金檢視",
+            "de": "Rentencheck vor dem Ruhestand",
+            "fr": "Point retraite avant le départ",
+            "es": "Revisión de pensión antes de jubilar"
+          },
+          "note": {
+            "ko": "가입 내역과 예상 연금을 미리 확인해 보세요.",
+            "en": "Preview your contribution record and expected pension.",
+            "ja": "加入履歴と予想年金を早めに確認しよう。",
+            "zh-Hant": "先查看看投保紀錄與預估年金。",
+            "de": "Prüfe früh deine Beitragszeiten und die erwartete Rente.",
+            "fr": "Vérifie tôt tes trimestres et ta pension prévisible.",
+            "es": "Mira con tiempo tu historial y la pensión estimada."
+          }
+        }
+      ]
+    },
+    "60p": {
+      "label": {
+        "ko": "60대+",
+        "en": "60+",
+        "ja": "60代+",
+        "zh-Hant": "60 多歲+",
+        "de": "60+",
+        "fr": "60 ans et +",
+        "es": "60 o más"
+      },
+      "tagline": {
+        "ko": "연금·기초연금·혜택, 하나도 빠짐없이",
+        "en": "Pension, basic income and perks — not one missed",
+        "ja": "年金・基礎年金・特典を漏れなく",
+        "zh-Hant": "年金、基礎年金、好康一個都不漏",
+        "de": "Rente, Grundsicherung und Vorteile — nichts verpassen",
+        "fr": "Retraite, minimum vieillesse, avantages — rien d’oublié",
+        "es": "Pensión, ayuda básica y beneficios: que no falte nada"
+      },
+      "topics": [
+        "grants",
+        "life"
+      ],
+      "items": [
+        {
+          "id": "pension-age",
+          "icon": "🧓",
+          "link": "nps",
+          "title": {
+            "ko": "국민연금 예상 수령 나이",
+            "en": "When your pension starts",
+            "ja": "国民年金の受給開始年齢",
+            "zh-Hant": "國民年金開始請領年齡",
+            "de": "Wann deine Rente beginnt",
+            "fr": "Quand ta retraite commence",
+            "es": "Cuándo empieza tu pensión"
+          },
+          "note": {
+            "ko": "출생연도를 넣으면 받기 시작하는 나이를 알려 드려요.",
+            "en": "Enter your birth year and we’ll show the starting age.",
+            "ja": "生まれ年を入れると受け取り始める年齢がわかるよ。",
+            "zh-Hant": "輸入出生年份，就告訴你幾歲開始領。",
+            "de": "Gib dein Geburtsjahr ein und wir zeigen das Startalter.",
+            "fr": "Entre ton année de naissance et on te donne l’âge de départ.",
+            "es": "Escribe tu año de nacimiento y te decimos a qué edad empieza."
+          }
+        },
+        {
+          "id": "basic-pension",
+          "icon": "💵",
+          "link": "gov24",
+          "title": {
+            "ko": "기초연금·노인 일자리",
+            "en": "Basic pension & senior jobs",
+            "ja": "基礎年金・シニア就労",
+            "zh-Hant": "基礎年金・長者工作",
+            "de": "Grundrente & Seniorenjobs",
+            "fr": "Minimum vieillesse & emplois seniors",
+            "es": "Pensión básica y empleo senior"
+          },
+          "note": {
+            "ko": "기초연금 자격과 노인 일자리 사업을 확인해요.",
+            "en": "Check basic pension eligibility and senior job programs.",
+            "ja": "基礎年金の資格とシニアの仕事を確認。",
+            "zh-Hant": "查看看基礎年金資格與長者就業方案。",
+            "de": "Prüfe Anspruch auf Grundsicherung und Arbeitsangebote für Senioren.",
+            "fr": "Vérifie tes droits et les programmes d’emploi pour seniors.",
+            "es": "Revisa requisitos de la pensión básica y programas de empleo."
+          }
+        },
+        {
+          "id": "senior-health",
+          "icon": "🦷",
+          "link": "nhis",
+          "title": {
+            "ko": "건강보험·임플란트·교통 할인",
+            "en": "Health cover, dental & transit discounts",
+            "ja": "健康保険・インプラント・交通割引",
+            "zh-Hant": "健保・植牙・交通優惠",
+            "de": "Krankenkasse, Zahn & Fahrkarten",
+            "fr": "Santé, implants et transports",
+            "es": "Salud, implantes y transporte"
+          },
+          "note": {
+            "ko": "건강보험 혜택과 교통 할인을 챙겨요.",
+            "en": "Check health benefits, dental cover and transit discounts.",
+            "ja": "健康保険の特典と交通割引を確認。",
+            "zh-Hant": "看看健保福利、植牙補助與交通優惠。",
+            "de": "Prüfe Gesundheitsleistungen, Zahnersatz und Fahrvergünstigungen.",
+            "fr": "Vérifie les avantages santé, dentaires et transports.",
+            "es": "Revisa beneficios de salud, implantes y descuentos de transporte."
+          }
+        },
+        {
+          "id": "gov24-unclaimed",
+          "icon": "🔎",
+          "link": "gov24",
+          "title": {
+            "ko": "보조금24 미수령 혜택",
+            "en": "Unclaimed benefits on Gov24",
+            "ja": "Gov24の未受給の特典",
+            "zh-Hant": "Gov24 未領補助",
+            "de": "Nicht abgeholte Leistungen auf Gov24",
+            "fr": "Aides non réclamées sur Gov24",
+            "es": "Ayudas sin reclamar en Gov24"
+          },
+          "note": {
+            "ko": "아직 찾지 않은 지원금을 보조금24에서 확인해요.",
+            "en": "See which grants you haven’t claimed yet on Gov24.",
+            "ja": "まだ受け取っていない支援をGov24で確認。",
+            "zh-Hant": "到 Gov24 查查還沒領到的補助。",
+            "de": "Sieh auf Gov24 nach, welche Zuschüsse noch offen sind.",
+            "fr": "Regarde sur Gov24 les aides que tu n’as pas encore demandées.",
+            "es": "Mira en Gov24 las ayudas que aún no has pedido."
+          }
+        },
+        {
+          "id": "income-tax",
+          "icon": "🧾",
+          "link": "hometax",
+          "title": {
+            "ko": "종합소득세·연말정산",
+            "en": "Income tax & year-end filing",
+            "ja": "確定申告・年末調整",
+            "zh-Hant": "綜合所得稅・年終結算",
+            "de": "Einkommensteuer & Rückerstattung",
+            "fr": "Impôt sur le revenu et remboursement",
+            "es": "Impuesto a la renta y devoluciones"
+          },
+          "note": {
+            "ko": "신고 일정과 환급금을 홈택스에서 확인해요.",
+            "en": "Check filing dates and refunds on Hometax.",
+            "ja": "申告の日程と還付金をホームタックスで確認。",
+            "zh-Hant": "到 HomeTax 查看看申報日程與退稅。",
+            "de": "Prüfe Fristen und Erstattungen auf Hometax.",
+            "fr": "Vérifie dates de déclaration et remboursements sur Hometax.",
+            "es": "Revisa fechas de declaración y devoluciones en Hometax."
+          }
+        }
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": "owner",
+      "label": {
+        "ko": "소상공인·자영업",
+        "en": "Small business owner",
+        "ja": "小規模事業主・自営業",
+        "zh-Hant": "小店家・自營業者",
+        "de": "Kleiner Selbstständiger",
+        "fr": "Petit indépendant",
+        "es": "Pequeño negocio o autónomo"
+      }
+    },
+    {
+      "id": "worker",
+      "label": {
+        "ko": "직장인",
+        "en": "Employee",
+        "ja": "会社員",
+        "zh-Hant": "上班族",
+        "de": "Angestellt",
+        "fr": "Salarié",
+        "es": "Empleado"
+      }
+    },
+    {
+      "id": "retired",
+      "label": {
+        "ko": "은퇴자",
+        "en": "Retired",
+        "ja": "退職者",
+        "zh-Hant": "退休族",
+        "de": "In Rente",
+        "fr": "Retraité",
+        "es": "Jubilado"
+      }
+    },
+    {
+      "id": "student",
+      "label": {
+        "ko": "학생",
+        "en": "Student",
+        "ja": "学生",
+        "zh-Hant": "學生",
+        "de": "In Ausbildung",
+        "fr": "Étudiant",
+        "es": "Estudiante"
+      }
+    },
+    {
+      "id": "other",
+      "label": {
+        "ko": "기타",
+        "en": "Other",
+        "ja": "その他",
+        "zh-Hant": "其他",
+        "de": "Sonstiges",
+        "fr": "Autre",
+        "es": "Otro"
+      }
+    }
+  ],
+  "jobLabel": {
+    "ko": "직업 (선택)",
+    "en": "Job (optional)",
+    "ja": "職業（任意）",
+    "zh-Hant": "職業（選填）",
+    "de": "Beruf (optional)",
+    "fr": "Métier (facultatif)",
+    "es": "Trabajo (opcional)"
+  },
+  "jobAny": {
+    "ko": "골라 주세요",
+    "en": "Choose one",
+    "ja": "えらんでね",
+    "zh-Hant": "請選擇",
+    "de": "Bitte wählen",
+    "fr": "Choisis",
+    "es": "Elige"
+  },
+  "regionLabel": {
+    "ko": "지역 (선택)",
+    "en": "Region (optional)",
+    "ja": "地域（任意）",
+    "zh-Hant": "地區（選填）",
+    "de": "Region (optional)",
+    "fr": "Région (facultatif)",
+    "es": "Región (opcional)"
+  },
+  "regionPh": {
+    "ko": "예: 청주시 청원구",
+    "en": "e.g. Cheongju",
+    "ja": "例：清州市",
+    "zh-Hant": "例：清州市",
+    "de": "z. B. Cheongju",
+    "fr": "ex. Cheongju",
+    "es": "ej. Cheongju"
+  },
+  "birthLabel": {
+    "ko": "출생연도 (선택 · 국민연금 나이 볼 때만)",
+    "en": "Birth year (optional, only for pension age)",
+    "ja": "生まれ年（任意・年金年齢を見るときだけ）",
+    "zh-Hant": "出生年份（選填・只看年金年齡時）",
+    "de": "Geburtsjahr (optional, nur für das Rentenalter)",
+    "fr": "Année de naissance (facultatif, pour l’âge de retraite)",
+    "es": "Año de nacimiento (opcional, solo para la edad de pensión)"
+  },
+  "birthPh": {
+    "ko": "예: 1975",
+    "en": "e.g. 1975",
+    "ja": "例：1975",
+    "zh-Hant": "例：1975",
+    "de": "z. B. 1975",
+    "fr": "ex. 1975",
+    "es": "ej. 1975"
+  },
+  "birthHint": {
+    "ko": "숫자 4자리만 입력해요. 이름·주민번호는 받지 않아요.",
+    "en": "Only 4 digits. We never ask for your name or ID number.",
+    "ja": "4桁の数字だけ。名前・住民登録番号は聞きません。",
+    "zh-Hant": "只填 4 位數字，不收姓名或身分證字號。",
+    "de": "Nur 4 Ziffern. Name und Ausweisnummer fragen wir nie.",
+    "fr": "4 chiffres seulement. On ne demande ni nom ni numéro d’identité.",
+    "es": "Solo 4 dígitos. Nunca pedimos nombre ni número de identificación."
+  },
+  "clearLabel": {
+    "ko": "입력 지우기",
+    "en": "Clear",
+    "ja": "入力を消す",
+    "zh-Hant": "清除輸入",
+    "de": "Eingaben löschen",
+    "fr": "Effacer",
+    "es": "Borrar"
+  },
+  "recTitle": {
+    "ko": "{band}에게 딱 맞는 돈·혜택",
+    "en": "Money & perks for {band}",
+    "ja": "{band}にぴったりのお金・特典",
+    "zh-Hant": "最適合{band}的錢與好康",
+    "de": "Geld & Vorteile für {band}",
+    "fr": "Argent et avantages pour {band}",
+    "es": "Dinero y beneficios para {band}"
+  },
+  "recEmpty": {
+    "ko": "위에서 나이대 큰 버튼을 하나 눌러 주세요. 딱 맞는 돈·지원금·절세·연금을 물어 올게요.",
+    "en": "Tap one big age button above and I’ll fetch the money, grants, tax tips and pension notes for you.",
+    "ja": "上の年代ボタンをひとつ押してね。ぴったりのお金・補助金・節税・年金を調べてくるよ。",
+    "zh-Hant": "按一下上面的年齡大按鈕，我就幫你叼回最適合的錢、補助、節稅與年金資訊。",
+    "de": "Tippe oben auf einen großen Alters-Button, dann hole ich Geld, Zuschüsse, Steuertipps und Renteninfos.",
+    "fr": "Appuie sur un grand bouton d’âge en haut et je te rapporte argent, aides, astuces fiscales et retraite.",
+    "es": "Pulsa un botón grande de edad arriba y te traigo dinero, ayudas, consejos fiscales y pensión."
+  },
+  "speechSelect": {
+    "ko": "멍! {band}에게 딱 맞는 돈·혜택 {n}개를 물어 왔어요!",
+    "en": "Woof! I fetched {n} money & perks picks for {band}!",
+    "ja": "ワン！{band}にぴったりのお金・特典を{n}個持ってきたよ！",
+    "zh-Hant": "汪！幫你叼回 {n} 個最適合{band}的錢與好康！",
+    "de": "Wuff! Ich habe {n} Geld- und Vorteilstipps für {band} gebracht!",
+    "fr": "Ouaf ! J’ai rapporté {n} bons plans pour {band} !",
+    "es": "¡Guau! ¡Te traje {n} ideas de dinero y beneficios para {band}!"
+  },
+  "speechIdle": {
+    "ko": "멍! 나이대 큰 버튼을 하나 눌러 주세요. 바로 물어 올게요!",
+    "en": "Woof! Tap one big age button and I’ll fetch it right away!",
+    "ja": "ワン！年代の大きなボタンをひとつ押してね。すぐ調べてくるよ！",
+    "zh-Hant": "汪！按一下年齡大按鈕，我馬上幫你叼回來！",
+    "de": "Wuff! Tippe auf einen großen Alters-Button, ich hole es sofort!",
+    "fr": "Ouaf ! Appuie sur un grand bouton d’âge, je vais chercher tout de suite !",
+    "es": "¡Guau! Pulsa un botón grande de edad y lo traigo enseguida."
+  },
+  "officialTitle": {
+    "ko": "공식 화면 1탭 바로가기",
+    "en": "Official sites — one tap",
+    "ja": "公式画面へ1タップ",
+    "zh-Hant": "官方頁面一鍵直達",
+    "de": "Offizielle Seiten mit einem Tipp",
+    "fr": "Sites officiels en un tap",
+    "es": "Sitios oficiales en un toque"
+  },
+  "officialNote": {
+    "ko": "공식 화면은 새 창으로 열려요. 로그인은 직접 하시면 돼요.",
+    "en": "Official pages open in a new tab. You sign in yourself.",
+    "ja": "公式画面は新しいタブで開きます。ログインはご自身で。",
+    "zh-Hant": "官方頁面會在新分頁開啟，登入請由你親自操作。",
+    "de": "Offizielle Seiten öffnen in einem neuen Tab. Du meldest dich selbst an.",
+    "fr": "Les pages officielles s’ouvrent dans un nouvel onglet. Tu te connectes toi-même.",
+    "es": "Las páginas oficiales se abren en una pestaña nueva. Tú inicias sesión."
+  },
+  "ddayLine": {
+    "ko": "이번 주 [나이대·지역·직업] 돈·지원금·환급금 확인 날!",
+    "en": "This week: money, grants and refund check for your age, region and job!",
+    "ja": "今週は［年代・地域・職業］のお金・補助金・還付金チェックの日！",
+    "zh-Hant": "本週是［年齡・地區・職業］的錢、補助與退稅檢查日！",
+    "de": "Diese Woche: Geld, Zuschüsse und Erstattungen für Alter, Region und Beruf prüfen!",
+    "fr": "Cette semaine : vérifie argent, aides et remboursements pour ton âge, ta région et ton métier !",
+    "es": "¡Esta semana toca revisar dinero, ayudas y devoluciones según tu edad, región y trabajo!"
+  },
+  "pension": {
+    "title": {
+      "ko": "국민연금 예상 수령 나이",
+      "en": "When your National Pension starts",
+      "ja": "国民年金の受給開始年齢",
+      "zh-Hant": "國民年金預估請領年齡",
+      "de": "Wann deine Rente beginnt",
+      "fr": "Âge de départ de ta retraite",
+      "es": "Edad de inicio de tu pensión"
+    },
+    "note": {
+      "ko": "출생연도만으로 보는 예상 나이예요. 가입 기간과 개인 사정에 따라 달라질 수 있어 공식 공고를 꼭 확인하세요.",
+      "en": "This is the standard age based only on your birth year. It can vary with your contribution period, so check the official notice.",
+      "ja": "生まれ年だけで見る目安です。加入期間などで変わる場合があるため、公式の公告で確認してください。",
+      "zh-Hant": "這只是依出生年份看的標準年齡，會因投保年資而不同，請務必確認官方公告。",
+      "de": "Das ist das Regelalter nur nach dem Geburtsjahr. Es kann je nach Beitragszeit abweichen — prüfe die offizielle Bekanntmachung.",
+      "fr": "C’est l’âge standard selon ton année de naissance. Il peut varier selon tes trimestres — vérifie l’annonce officielle.",
+      "es": "Es la edad estándar según tu año de nacimiento. Puede variar según tus cotizaciones: comprueba la convocatoria oficial."
+    },
+    "result": {
+      "ko": "{year}년생이면 국민연금 노령연금은 만 {age}세부터 받아요. 조기 노령연금은 만 {early}세~{late}세에 신청할 수 있고, 미리 받으면 금액이 줄어요.",
+      "en": "If you were born in {year}, your National Pension starts at age {age}. Early pension can be applied for at age {early}–{late}, with a reduced amount.",
+      "ja": "{year}年生まれなら国民年金の老齢年金は満{age}歳から。繰上げ受給は満{early}歳〜{late}歳で申請でき、早く受け取ると金額は減ります。",
+      "zh-Hant": "{year} 年出生，國民年金老年年金從滿 {age} 歲開始請領。提前請領可在 {early}～{late} 歲申請，提早領金額會減少。",
+      "de": "Jahrgang {year}: Deine Rente beginnt mit {age} Jahren. Frührente kannst du mit {early}–{late} Jahren beantragen — dann fällt der Betrag kleiner aus.",
+      "fr": "Né(e) en {year} : ta retraite commence à {age} ans. Le départ anticipé se demande entre {early} et {late} ans, avec un montant réduit.",
+      "es": "Si naciste en {year}, tu pensión empieza a los {age} años. La jubilación anticipada se pide entre los {early} y {late} años, con un monto menor."
+    },
+    "invalid": {
+      "ko": "출생연도를 4자리로 정확히 입력해 주세요 (예: 1975).",
+      "en": "Please enter your 4-digit birth year (e.g. 1975).",
+      "ja": "生まれ年を4桁で入力してください（例：1975）。",
+      "zh-Hant": "請輸入 4 位數出生年份（例：1975）。",
+      "de": "Bitte gib dein Geburtsjahr 4-stellig ein (z. B. 1975).",
+      "fr": "Entre ton année de naissance à 4 chiffres (ex. 1975).",
+      "es": "Escribe tu año de nacimiento con 4 dígitos (ej. 1975)."
+    },
+    "source": "국민연금법 부칙 제8조 · 국민연금공단 안내 (2027-01-02 확인)",
+    "table": [
+      {
+        "from": 0,
+        "to": 1952,
+        "age": 60,
+        "earlyFrom": 55,
+        "earlyTo": 59
+      },
+      {
+        "from": 1953,
+        "to": 1956,
+        "age": 61,
+        "earlyFrom": 56,
+        "earlyTo": 60
+      },
+      {
+        "from": 1957,
+        "to": 1960,
+        "age": 62,
+        "earlyFrom": 57,
+        "earlyTo": 61
+      },
+      {
+        "from": 1961,
+        "to": 1964,
+        "age": 63,
+        "earlyFrom": 58,
+        "earlyTo": 62
+      },
+      {
+        "from": 1965,
+        "to": 1968,
+        "age": 64,
+        "earlyFrom": 59,
+        "earlyTo": 63
+      },
+      {
+        "from": 1969,
+        "to": 9999,
+        "age": 65,
+        "earlyFrom": 60,
+        "earlyTo": 64
+      }
+    ]
+  },
+  "featuresTitle": {
+    "ko": "간식을 주면 강아지가 이런 일들을 해요!",
+    "en": "Here’s what your pup does when you give a treat!",
+    "ja": "おやつをあげると、ワンちゃんがこんなことをしてくれるよ！",
+    "zh-Hant": "餵點心，狗狗就會幫你做這些事！",
+    "de": "Das macht dein Hund, wenn du ihm ein Leckerli gibst!",
+    "fr": "Voilà ce que ton toutou fait quand tu lui donnes une friandise !",
+    "es": "Esto es lo que hace tu perrito cuando le das una golosina:"
+  },
+  "features": [
+    {
+      "id": "news",
+      "icon": "📰",
+      "title": {
+        "ko": "관심 분야 소식 물어오기",
+        "en": "Fetches news you care about",
+        "ja": "興味のあるニュースを持ってくる",
+        "zh-Hant": "叼回你關心的消息",
+        "de": "Holt News zu deinen Themen",
+        "fr": "Rapporte les nouvelles qui t’intéressent",
+        "es": "Trae noticias que te interesan"
+      },
+      "text": {
+        "ko": "멍! 오늘 [지원금·세금] 새 소식 3개 물어 왔어요!",
+        "en": "Woof! I fetched today’s 3 new [grants & tax] updates!",
+        "ja": "ワン！今日の［補助金・税金］の新着3件を持ってきたよ！",
+        "zh-Hant": "汪！今天幫你叼回 3 則［補助與稅務］新消息！",
+        "de": "Wuff! Ich habe heute 3 neue [Zuschüsse & Steuern]-Meldungen gebracht!",
+        "fr": "Ouaf ! J’ai rapporté 3 nouvelles [aides & impôts] du jour !",
+        "es": "¡Guau! ¡Te traje 3 noticias nuevas de [ayudas e impuestos]!"
+      }
+    },
+    {
+      "id": "dday",
+      "icon": "⏰",
+      "title": {
+        "ko": "마감 D-day 챙겨 주기",
+        "en": "Watches deadlines for you",
+        "ja": "締め切りを教えてくれる",
+        "zh-Hant": "提醒截止日",
+        "de": "Passt auf Fristen auf",
+        "fr": "Surveille les dates limites",
+        "es": "Vigila las fechas límite"
+      },
+      "text": {
+        "ko": "모레(1/4) 청주시 대출이자 지원 접수 시작이에요!",
+        "en": "Day after tomorrow (1/4), loan-interest support applications open!",
+        "ja": "明後日（1/4）、融資利子支援の受付が始まるよ！",
+        "zh-Hant": "後天（1/4）貸款利息補助開始受理！",
+        "de": "Übermorgen (1/4) startet die Antragsfrist für Zinshilfe!",
+        "fr": "Après-demain (1/4), les demandes d’aide sur les intérêts ouvrent !",
+        "es": "¡Pasado mañana (1/4) empiezan las solicitudes de ayuda de intereses!"
+      }
+    },
+    {
+      "id": "treasure",
+      "icon": "🦴",
+      "title": {
+        "ko": "오늘의 1줄 보물",
+        "en": "One-line treasure of the day",
+        "ja": "今日の1行の宝物",
+        "zh-Hant": "今日一句寶藏",
+        "de": "Schatzzeile des Tages",
+        "fr": "Le trésor d’une ligne du jour",
+        "es": "El tesoro de una línea de hoy"
+      },
+      "text": {
+        "ko": "보던 책·자격증의 핵심 공식 한 줄을 배달해요.",
+        "en": "Delivers the key formula from the book or certificate you’re studying.",
+        "ja": "読んでいる本や資格の要点を1行でお届け。",
+        "zh-Hant": "把你在看的書或證照重點公式送一行給你。",
+        "de": "Bringt die wichtigste Formel aus deinem Buch oder Kurs in einer Zeile.",
+        "fr": "Livré en une ligne : la formule clé de ton livre ou diplôme.",
+        "es": "Te entrega en una línea la fórmula clave de tu libro o certificado."
+      }
+    },
+    {
+      "id": "evolve",
+      "icon": "👑",
+      "title": {
+        "ko": "진화·꾸미기",
+        "en": "Evolve & dress up",
+        "ja": "進化・着せ替え",
+        "zh-Hant": "進化・裝扮",
+        "de": "Entwickeln & anziehen",
+        "fr": "Évoluer et se déguiser",
+        "es": "Evoluciona y se disfraza"
+      },
+      "text": {
+        "ko": "먹인 간식이 쌓이면 기본 → 탐정 모자 → 황금 목줄 → 망토로 진화해요!",
+        "en": "As treats add up: Basic → Detective Hat → Golden Collar → Cape!",
+        "ja": "おやつが貯まると 基本 → 探偵帽 → 金の首輪 → マント に進化！",
+        "zh-Hant": "點心累積後：基本 → 偵探帽 → 黃金項圈 → 披風！",
+        "de": "Mit mehr Leckerlis: Basis → Detektivhut → Goldene Halskette → Umhang!",
+        "fr": "Avec les friandises : Base → Chapeau de détective → Collier en or → Cape !",
+        "es": "Con más golosinas: Básico → Sombrero de detective → Collar dorado → Capa."
+      }
+    }
+  ],
+  "goldenRatio": {
+    "title": {
+      "ko": "간식 황금 비율",
+      "en": "Golden treat rules",
+      "ja": "おやつの黄金ルール",
+      "zh-Hant": "點心黃金比例",
+      "de": "Goldene Leckerli-Regeln",
+      "fr": "Règles d’or des friandises",
+      "es": "Reglas de oro de las golosinas"
+    },
+    "rules": [
+      {
+        "id": "attend",
+        "icon": "📅",
+        "text": {
+          "ko": "매일 출석 1회 — 게임머니 +300만 냥",
+          "en": "Daily check-in once — game coins +3,000,000 Nyang",
+          "ja": "毎日の出席1回 — ゲーム通貨 +300万ニャン",
+          "zh-Hant": "每日簽到 1 次 — 遊戲幣 +300 萬兩",
+          "de": "Täglich einmal einchecken — Spielmünzen +3.000.000 Nyang",
+          "fr": "Pointage quotidien une fois — monnaie de jeu +3 000 000 Nyang",
+          "es": "Registro diario una vez — moneda de juego +3.000.000 Nyang"
+        }
+      },
+      {
+        "id": "streak7",
+        "icon": "🔥",
+        "text": {
+          "ko": "7일 연속 출석(로그인) — 간식 +2개 (한 달 최대 8개)",
+          "en": "7-day check-in streak (signed in) — +2 treats (up to 8 a month)",
+          "ja": "7日連続出席（ログイン） — おやつ +2個（1か月最大8個）",
+          "zh-Hant": "連續簽到 7 天（登入） — 點心 +2 個（每月最多 8 個）",
+          "de": "7 Tage in Folge (angemeldet) — +2 Leckerlis (max. 8 im Monat)",
+          "fr": "7 jours d’affilée (connecté) — +2 friandises (8 max par mois)",
+          "es": "7 días seguidos (con sesión) — +2 golosinas (máx. 8 al mes)"
+        }
+      },
+      {
+        "id": "share",
+        "icon": "🔗",
+        "text": {
+          "ko": "강아지 집 안 공유 — 간식 +1개 (하루 최대 1개)",
+          "en": "Share inside the pet house — +1 treat (max 1 a day)",
+          "ja": "ペットハウス内の共有 — おやつ +1個（1日最大1個）",
+          "zh-Hant": "在寵物小屋內分享 — 點心 +1 個（每日最多 1 個）",
+          "de": "Teilen im Haustierhaus — +1 Leckerli (max. 1 pro Tag)",
+          "fr": "Partage dans la maison de l’animal — +1 friandise (1 max par jour)",
+          "es": "Compartir en la casita — +1 golosina (máx. 1 al día)"
+        }
+      },
+      {
+        "id": "subscriber",
+        "icon": "👑",
+        "text": {
+          "ko": "월 ₩2,900 구독자 — 매일 간식 +3개 자동 충전 (한 달 최대 90개)",
+          "en": "₩2,900 monthly subscriber — +3 treats auto-charged daily (up to 90 a month)",
+          "ja": "月₩2,900の購読者 — 毎日おやつ+3個を自動チャージ（1か月最大90個）",
+          "zh-Hant": "月付 ₩2,900 訂閱者 — 每天自動補充點心 +3 個（每月最多 90 個）",
+          "de": "Abo für ₩2.900/Monat — täglich +3 Leckerlis automatisch (max. 90 im Monat)",
+          "fr": "Abo à ₩2 900/mois — +3 friandises rechargées chaque jour (90 max par mois)",
+          "es": "Suscripción de ₩2.900 al mes — +3 golosinas automáticas cada día (máx. 90 al mes)"
+        }
+      },
+      {
+        "id": "pack",
+        "icon": "🎁",
+        "text": {
+          "ko": "유료 간식팩 — ₩2,900 = 10개 (기존 등록가 그대로)",
+          "en": "Paid treat pack — ₩2,900 = 10 treats (existing price unchanged)",
+          "ja": "有料おやつパック — ₩2,900＝10個（既存価格のまま）",
+          "zh-Hant": "付費點心包 — ₩2,900＝10 份（維持原本定價）",
+          "de": "Leckerli-Paket — ₩2.900 = 10 Stück (bisheriger Preis bleibt)",
+          "fr": "Pack de friandises — ₩2 900 = 10 (prix inchangé)",
+          "es": "Paquete de golosinas — ₩2.900 = 10 (precio actual sin cambios)"
+        }
+      },
+      {
+        "id": "celebrate",
+        "icon": "🎉",
+        "text": {
+          "ko": "간식을 먹일 때마다 빵빠레 · 하트 폭발 · 에너지 100% 풀충전!",
+          "en": "Every treat: fanfare · heart burst · energy filled to 100%!",
+          "ja": "おやつをあげるたびに ファンファーレ・ハート爆発・エネルギー100%満タン！",
+          "zh-Hant": "每次餵點心：喇叭慶祝・愛心爆滿・能量 100% 充飽！",
+          "de": "Bei jedem Leckerli: Fanfare · Herzen · Energie 100 %!",
+          "fr": "À chaque friandise : fanfare, cœurs et énergie à 100 % !",
+          "es": "Con cada golosina: ¡fanfarria, corazones y energía al 100 %!"
+        }
+      }
+    ]
+  },
+  "pets": {
+    "dog": {
+      "emoji": "🐶",
+      "name": {
+        "ko": "강아지",
+        "en": "Puppy",
+        "ja": "ワンちゃん",
+        "zh-Hant": "狗狗",
+        "de": "Hund",
+        "fr": "Toutou",
+        "es": "Perrito"
+      }
+    },
+    "cat": {
+      "emoji": "🐱",
+      "name": {
+        "ko": "고양이",
+        "en": "Kitty",
+        "ja": "ネコちゃん",
+        "zh-Hant": "貓咪",
+        "de": "Katze",
+        "fr": "Chat",
+        "es": "Gatito"
+      }
+    }
+  },
+  "petTitle": {
+    "ko": "내 반려친구",
+    "en": "My companion",
+    "ja": "うちの子",
+    "zh-Hant": "我的毛小孩",
+    "de": "Mein Begleiter",
+    "fr": "Mon compagnon",
+    "es": "Mi compañero"
+  },
+  "energyLabel": {
+    "ko": "에너지",
+    "en": "Energy",
+    "ja": "エネルギー",
+    "zh-Hant": "能量",
+    "de": "Energie",
+    "fr": "Énergie",
+    "es": "Energía"
+  },
+  "energyFull": {
+    "ko": "에너지 100%!",
+    "en": "Energy 100%!",
+    "ja": "エネルギー100%！",
+    "zh-Hant": "能量 100%！",
+    "de": "Energie 100 %!",
+    "fr": "Énergie 100 % !",
+    "es": "¡Energía al 100 %!"
+  },
+  "feedBtn": {
+    "ko": "간식 주기",
+    "en": "Give a treat",
+    "ja": "おやつをあげる",
+    "zh-Hant": "餵點心",
+    "de": "Leckerli geben",
+    "fr": "Donner une friandise",
+    "es": "Dar una golosina"
+  },
+  "snacksLeft": {
+    "ko": "남은 간식 {n}개",
+    "en": "Treats left: {n}",
+    "ja": "残りのおやつ {n}個",
+    "zh-Hant": "剩餘點心 {n} 個",
+    "de": "Leckerlis übrig: {n}",
+    "fr": "Friandises restantes : {n}",
+    "es": "Golosinas restantes: {n}"
+  },
+  "feedNoSnack": {
+    "ko": "간식이 다 떨어졌어요. 출석·구독 충전으로 모아 보세요.",
+    "en": "No treats left. Check in or charge with a subscription to get more.",
+    "ja": "おやつがなくなりました。出席や購読のチャージで集めてね。",
+    "zh-Hant": "點心用完了，簽到或訂閱補充就能再拿到。",
+    "de": "Keine Leckerlis mehr. Sammle sie über Check-in oder Abo-Aufladung.",
+    "fr": "Plus de friandises. Gagne-les avec le pointage ou l’abonnement.",
+    "es": "No quedan golosinas. Consíguelas con el registro o la suscripción."
+  },
+  "feedDone": {
+    "ko": "냠냠! 잘 먹었어요!",
+    "en": "Nom nom! Yummy!",
+    "ja": "もぐもぐ！おいしい！",
+    "zh-Hant": "嚼嚼！太美味了！",
+    "de": "Mampf! Lecker!",
+    "fr": "Miam ! Trop bon !",
+    "es": "¡Ñam ñam! ¡Qué rico!"
+  },
+  "evolveMsg": {
+    "ko": "{stage}로 진화했어요!",
+    "en": "Evolved into {stage}!",
+    "ja": "{stage}に進化したよ！",
+    "zh-Hant": "進化成{stage}了！",
+    "de": "Entwickelt zu {stage}!",
+    "fr": "Évolué en {stage} !",
+    "es": "¡Evolucionó a {stage}!"
+  },
+  "nextStage": {
+    "ko": "{n}개 더 먹이면 {stage}",
+    "en": "{n} more → {stage}",
+    "ja": "あと{n}個で{stage}",
+    "zh-Hant": "再餵 {n} 個就變{stage}",
+    "de": "Noch {n} bis {stage}",
+    "fr": "Encore {n} → {stage}",
+    "es": "{n} más → {stage}"
+  },
+  "maxStage": {
+    "ko": "최고 단계까지 진화했어요!",
+    "en": "Fully evolved!",
+    "ja": "最高段階まで進化したよ！",
+    "zh-Hant": "已進化到最高階段！",
+    "de": "Voll entwickelt!",
+    "fr": "Évolution au maximum !",
+    "es": "¡Ya evolucionó al máximo!"
+  },
+  "celebrateTitle": {
+    "ko": "빵빠레! 냠냠 잘 먹었어요!",
+    "en": "Fanfare! Yummy!",
+    "ja": "ファンファーレ！おいしく食べたよ！",
+    "zh-Hant": "喇叭響起來！好開心！",
+    "de": "Fanfare! Lecker!",
+    "fr": "Fanfare ! Miam !",
+    "es": "¡Fanfarria! ¡Qué rico!"
+  },
+  "evolution": [
+    {
+      "id": "basic",
+      "minFed": 0,
+      "gear": "",
+      "name": {
+        "ko": "기본",
+        "en": "Basic",
+        "ja": "基本",
+        "zh-Hant": "基本",
+        "de": "Basis",
+        "fr": "Base",
+        "es": "Básico"
+      },
+      "desc": {
+        "ko": "갓 만난 강아지·고양이",
+        "en": "A pup or cat you’ve just met",
+        "ja": "出会ったばかりのワンちゃん・ネコちゃん",
+        "zh-Hant": "剛認識的狗狗・貓咪",
+        "de": "Gerade erst kennengelernt",
+        "fr": "Tout juste rencontré",
+        "es": "Recién conocido"
+      }
+    },
+    {
+      "id": "detective",
+      "minFed": 1,
+      "gear": "🎩",
+      "name": {
+        "ko": "탐정 모자",
+        "en": "Detective Hat",
+        "ja": "探偵帽",
+        "zh-Hant": "偵探帽",
+        "de": "Detektivhut",
+        "fr": "Chapeau de détective",
+        "es": "Sombrero de detective"
+      },
+      "desc": {
+        "ko": "간식 1개부터 탐정 모자를 써요",
+        "en": "From your first treat — detective hat on",
+        "ja": "おやつ1個から探偵帽をかぶるよ",
+        "zh-Hant": "餵 1 個點心就戴上偵探帽",
+        "de": "Ab dem ersten Leckerli mit Detektivhut",
+        "fr": "Dès la première friandise, chapeau de détective",
+        "es": "Con la primera golosina, sombrero de detective"
+      }
+    },
+    {
+      "id": "goldchain",
+      "minFed": 5,
+      "gear": "📿",
+      "name": {
+        "ko": "황금 목줄",
+        "en": "Golden Collar",
+        "ja": "金の首輪",
+        "zh-Hant": "黃金項圈",
+        "de": "Goldene Halskette",
+        "fr": "Collier en or",
+        "es": "Collar dorado"
+      },
+      "desc": {
+        "ko": "간식 5개를 먹이면 황금 목줄",
+        "en": "5 treats in — golden collar",
+        "ja": "おやつ5個で金の首輪",
+        "zh-Hant": "餵滿 5 個點心就有黃金項圈",
+        "de": "Ab 5 Leckerlis die goldene Halskette",
+        "fr": "À 5 friandises, le collier en or",
+        "es": "Con 5 golosinas, collar dorado"
+      }
+    },
+    {
+      "id": "cape",
+      "minFed": 15,
+      "gear": "🦸",
+      "name": {
+        "ko": "망토",
+        "en": "Cape",
+        "ja": "マント",
+        "zh-Hant": "披風",
+        "de": "Umhang",
+        "fr": "Cape",
+        "es": "Capa"
+      },
+      "desc": {
+        "ko": "간식 15개를 먹이면 망토 영웅",
+        "en": "15 treats in — cape hero",
+        "ja": "おやつ15個でマントのヒーロー",
+        "zh-Hant": "餵滿 15 個點心就披上披風",
+        "de": "Ab 15 Leckerlis der Umhang-Held",
+        "fr": "À 15 friandises, la cape de héros",
+        "es": "Con 15 golosinas, capa de héroe"
+      }
+    }
+  ],
+  "resources": {
+    "title": {
+      "ko": "이용 방식 3칸",
+      "en": "Three ways to use it",
+      "ja": "利用方法3つ",
+      "zh-Hant": "三種使用方式",
+      "de": "Drei Nutzungswege",
+      "fr": "Trois façons d’utiliser",
+      "es": "Tres formas de usarlo"
+    },
+    "note": {
+      "ko": "무료로 충분히 즐기시고, 필요할 때만 골라 쓰세요.",
+      "en": "Enjoy the free parts — pay only when you actually need it.",
+      "ja": "無料の範囲で十分楽しんで、必要なときだけ選んでください。",
+      "zh-Hant": "免費的部分放心玩，需要時再挑著用。",
+      "de": "Nutz alles Gratis in Ruhe — zahl nur, wenn du es wirklich brauchst.",
+      "fr": "Profite tranquillement du gratuit — paie seulement si tu en as besoin.",
+      "es": "Disfruta lo gratis con calma y paga solo cuando de verdad lo necesites."
+    },
+    "columns": [
+      {
+        "id": "free",
+        "tone": "free",
+        "title": {
+          "ko": "① 누구나 무료 ₩0",
+          "en": "① Free for everyone ₩0",
+          "ja": "① だれでも無料 ₩0",
+          "zh-Hant": "① 人人都免費 ₩0",
+          "de": "① Für alle gratis ₩0",
+          "fr": "① Gratuit pour tous ₩0",
+          "es": "① Gratis para todos ₩0"
+        },
+        "desc": {
+          "ko": "가입 없이·카드 없이 책·웹툰·지원금·게임 모두 그냥 열려요.",
+          "en": "No sign-up, no card — books, webtoons, benefits and games are all open.",
+          "ja": "登録なし・カードなしで、本・ウェブトゥーン・支援情報・ゲームがそのまま開けます。",
+          "zh-Hant": "不用註冊、不用卡片，書、漫畫、補助資訊、遊戲直接打開。",
+          "de": "Ohne Anmeldung, ohne Karte — Bücher, Webtoons, Hilfen und Spiele sind offen.",
+          "fr": "Sans inscription ni carte — livres, webtoons, aides et jeux sont ouverts.",
+          "es": "Sin registro ni tarjeta: libros, cómics, ayudas y juegos abiertos."
+        },
+        "bullets": [
+          {
+            "ko": "나이대 큰 버튼 1탭 비서",
+            "en": "One-tap helper with big age buttons",
+            "ja": "年代の大きなボタンを1タップする係",
+            "zh-Hant": "年齡大按鈕一鍵小幫手",
+            "de": "Ein-Tipp-Helfer mit großen Alters-Buttons",
+            "fr": "Assistant en un tap avec grands boutons d’âge",
+            "es": "Ayudante en un toque con botones grandes de edad"
+          },
+          {
+            "ko": "강아지·고양이 반려친구와 놀이터 게임",
+            "en": "A pup or cat companion and playground games",
+            "ja": "ワンちゃん・ネコちゃんとゲーム広場",
+            "zh-Hant": "狗狗・貓咪夥伴與遊戲樂園",
+            "de": "Hund oder Katze und Spiele",
+            "fr": "Un toutou ou un chat et des jeux",
+            "es": "Un perrito o gatito y juegos"
+          },
+          {
+            "ko": "매일 출석하면 게임머니 +300만 냥",
+            "en": "Daily check-in: game coins +3,000,000 Nyang",
+            "ja": "毎日出席でゲーム通貨 +300万ニャン",
+            "zh-Hant": "每天簽到送遊戲幣 +300 萬兩",
+            "de": "Täglich einchecken: +3.000.000 Nyang Spielmünzen",
+            "fr": "Pointage du jour : +3 000 000 Nyang",
+            "es": "Registro diario: +3.000.000 Nyang"
+          }
+        ]
+      },
+      {
+        "id": "snack",
+        "tone": "snack",
+        "title": {
+          "ko": "② 반려친구 간식 = 먹이 전용",
+          "en": "② Pet treats = feeding only",
+          "ja": "② ペットのおやつ＝ごはん専用",
+          "zh-Hant": "② 寵物點心＝只限餵食",
+          "de": "② Leckerlis = nur zum Füttern",
+          "fr": "② Friandises = pour nourrir seulement",
+          "es": "② Golosinas = solo para alimentar"
+        },
+        "desc": {
+          "ko": "강아지·고양이에게 주는 간식이에요. 먹일 때마다 빵빠레·하트 폭발·에너지 100%!",
+          "en": "Treats for your pup or cat. Every treat brings a fanfare, hearts and 100% energy!",
+          "ja": "ワンちゃん・ネコちゃんにあげるおやつ。あげるたびにファンファーレ・ハート・エネルギー100%！",
+          "zh-Hant": "給狗狗・貓咪的點心，每次餵食都有喇叭慶祝、愛心爆滿、能量 100%！",
+          "de": "Leckerlis für deinen Hund oder deine Katze. Jedes Mal mit Fanfare, Herzen und 100 % Energie!",
+          "fr": "Des friandises pour ton toutou ou ton chat. À chaque fois : fanfare, cœurs et énergie à 100 % !",
+          "es": "Golosinas para tu perrito o gatito. ¡Cada vez con fanfarria, corazones y energía al 100 %!"
+        },
+        "bullets": [
+          {
+            "ko": "간식은 오직 먹이로만 써요",
+            "en": "Treats are only for feeding",
+            "ja": "おやつはごはんにだけ使えます",
+            "zh-Hant": "點心只用在餵食",
+            "de": "Leckerlis sind nur zum Füttern da",
+            "fr": "Les friandises servent seulement à nourrir",
+            "es": "Las golosinas solo son para alimentar"
+          },
+          {
+            "ko": "AI 상담·리포트에는 절대 쓸 수 없어요",
+            "en": "Never usable for AI consults or reports",
+            "ja": "AI相談・レポートには絶対使えません",
+            "zh-Hant": "絕對不能用於 AI 諮詢或報告",
+            "de": "Nie für KI-Beratung oder Berichte verwendbar",
+            "fr": "Jamais utilisables pour un conseil ou rapport IA",
+            "es": "Nunca se pueden usar para consultas o informes de IA"
+          },
+          {
+            "ko": "7일 연속 출석 +2개 · 구독자는 매일 +3개 충전",
+            "en": "7-day streak +2 · subscribers get +3 charged daily",
+            "ja": "7日連続+2個・購読者は毎日+3個",
+            "zh-Hant": "連續 7 天 +2 個・訂閱者每天 +3 個",
+            "de": "7 Tage in Folge +2 · Abonnenten täglich +3",
+            "fr": "7 jours de suite +2 · abonnés +3 chaque jour",
+            "es": "7 días seguidos +2 · suscriptores +3 al día"
+          }
+        ]
+      },
+      {
+        "id": "paid",
+        "tone": "paid",
+        "title": {
+          "ko": "③ AI 상담·사주 A4·실물 PDF = 유료·구독 전용",
+          "en": "③ AI consult · A4 fortune · real PDF files = paid or subscription only",
+          "ja": "③ AI相談・四柱A4・実物PDF＝有料・購読専用",
+          "zh-Hant": "③ AI 諮詢・四柱 A4・實體 PDF＝付費・訂閱專用",
+          "de": "③ KI-Beratung · A4-Horoskop · echte PDFs = nur kostenpflichtig oder im Abo",
+          "fr": "③ Conseil IA · thème A4 · vrais PDF = payant ou abonnement",
+          "es": "③ Consulta IA · carta A4 · PDF real = solo de pago o suscripción"
+        },
+        "desc": {
+          "ko": "내 것도 보고 가족 것도 보고 — 물어보면 바로 답해 주는 유료 서비스예요.",
+          "en": "For you and for your family — a paid service that answers right away.",
+          "ja": "自分のことも家族のことも — 聞けばすぐ答える有料サービスです。",
+          "zh-Hant": "看你自己的，也看家人的 — 問了就馬上回答的付費服務。",
+          "de": "Für dich und deine Familie — ein bezahlter Dienst, der sofort antwortet.",
+          "fr": "Pour toi et pour ta famille — un service payant qui répond tout de suite.",
+          "es": "Para ti y para tu familia: un servicio de pago que responde al momento."
+        },
+        "bullets": [
+          {
+            "ko": "AI 정밀 상담·리포트 — 내 것도 보고 가족 것도 보고",
+            "en": "Deep AI consult & report — for you and your family",
+            "ja": "AI精密相談・レポート — 自分も家族もまとめて",
+            "zh-Hant": "AI 精細諮詢・報告 — 自己看也家人看",
+            "de": "Ausführliche KI-Beratung & Bericht — für dich und deine Familie",
+            "fr": "Conseil et rapport IA détaillés — pour toi et ta famille",
+            "es": "Consulta e informe IA detallado — para ti y tu familia"
+          },
+          {
+            "ko": "사주 A4 인쇄·PDF",
+            "en": "Fortune reading A4 print/PDF",
+            "ja": "四柱推命 A4印刷・PDF",
+            "zh-Hant": "四柱 A4 列印・PDF",
+            "de": "A4-Horoskop zum Drucken/als PDF",
+            "fr": "Thème astral A4 imprimable/PDF",
+            "es": "Carta A4 impresa o PDF"
+          },
+          {
+            "ko": "실물 PDF·EPUB 파일 소장 (월 ₩2,900 구독)",
+            "en": "Own the real PDF · EPUB files (₩2,900 monthly plan)",
+            "ja": "実物PDF・EPUBファイルの所持（月₩2,900購読）",
+            "zh-Hant": "實體 PDF・EPUB 檔案保存（月 ₩2,900 訂閱）",
+            "de": "Echte PDF- · EPUB-Dateien besitzen (₩2.900 im Monat)",
+            "fr": "Posséder les vrais fichiers PDF · EPUB (₩2 900/mois)",
+            "es": "Tener los archivos PDF · EPUB (₩2.900 al mes)"
+          }
+        ]
+      }
+    ]
+  },
+  "guardMessage": {
+    "ko": "반려친구 간식은 강아지·고양이 먹이 전용이에요. AI 상담·리포트에는 쓸 수 없어요.",
+    "en": "Pet treats are only for feeding your pup or cat. They cannot be used for AI consults or reports.",
+    "ja": "ペットのおやつはワンちゃん・ネコちゃんのごはん専用です。AI相談・レポートには使えません。",
+    "zh-Hant": "寵物點心只限餵給狗狗・貓咪，不能用在 AI 諮詢或報告。",
+    "de": "Leckerlis sind nur zum Füttern von Hund oder Katze da. Für KI-Beratung oder Berichte nicht nutzbar.",
+    "fr": "Les friandises servent seulement à nourrir ton animal. Inutilisables pour un conseil ou rapport IA.",
+    "es": "Las golosinas solo sirven para alimentar a tu mascota. No se pueden usar en consultas o informes de IA."
+  },
+  "goldenRatioNumbers": {
+    "dailyNyang": 3000000,
+    "streakDays": 7,
+    "streakSnacks": 2,
+    "streakMonthlyCap": 8,
+    "shareDailyCap": 1,
+    "subDailySnacks": 3,
+    "subMonthlyCap": 90,
+    "packPriceKrw": 2900,
+    "packCount": 10,
+    "subPriceKrw": 2900,
+    "energyFull": 100
+  }
+}
