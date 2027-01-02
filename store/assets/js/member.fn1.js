@@ -286,7 +286,7 @@
       zh: "已是免費會員？"
     },
     gate_steps: {
-"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
+"ko":"다양한 콘텐츠를 무료로 이용!","en":"Enjoy varied content free!","ja":"多彩なコンテンツを無料で利用！","zh":"多元內容免費使用！","de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"
 
 
 
@@ -298,7 +298,7 @@
       zh: "🔗 我的連結 — 分享給朋友"
     },
     gate_link_label: {
-"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
+"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Gratis speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"
 
 
 
@@ -409,7 +409,7 @@
     share_web: { ko: "📱 공유하기", en: "📱 Share", ja: "📱 共有", zh: "📱 分享" },
     share_sms: { ko: "💬 문자 보내기", en: "💬 Text (SMS)", ja: "💬 SMSで送る", zh: "💬 傳送簡訊" },
     gate_share_label: {
-"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
+"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Gratis speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"
 
 
 
@@ -425,10 +425,10 @@
       zh: "請點選電子郵件中的連結登入。"
     },
     coupon_alert: {
-      ko: "웹에서 전권 무료 보기",
-      en: "Read the full book free online",
-      ja: "ウェブで全編無料で読む",
-      zh: "線上免費閱讀全書"
+      ko: "무료 저장",
+      en: "Read now",
+      ja: "今すぐ読む",
+      zh: "立即閱讀"
     },
     coupon_enter_btn: {
       ko: "🎟️ 받은 쿠폰 코드 입력하기",
@@ -451,10 +451,10 @@
   };
 
   (function () {
-    var localizedFields={"copy_login_notice":{"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Kostenlos speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"},"coupon_cta":{"ko":"🎟️ 무료 쿠폰으로 열기","en":"🎟️ Open with a free coupon","ja":"🎟️ 無料クーポンで開く","zh":"🎟️ 用免費優惠券開啟","de":"🎟️ Mit Gratis-Gutschein öffnen","fr":"🎟️ Ouvrir avec un code promo gratuit","es":"🎟️ Abrir con un cupón gratis"},"coupon_alert":{"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},"coupon_enter_btn":{"ko":"🎟️ 받은 쿠폰 코드 입력하기","en":"🎟️ Enter the coupon code I received","ja":"🎟️ 受け取ったクーポンコードを入力する","zh":"🎟️ 輸入收到的優惠券代碼","de":"🎟️ Erhaltenen Gutscheincode eingeben","fr":"🎟️ Saisir le code promo reçu","es":"🎟️ Escribir el código de cupón recibido"}};
+    var localizedFields={"copy_login_notice":{"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Kostenlos speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"},"coupon_cta":{"ko":"🎟️ 무료 쿠폰으로 열기","en":"🎟️ Open with a free coupon","ja":"🎟️ 無料クーポンで開く","zh":"🎟️ 用免費優惠券開啟","de":"🎟️ Mit Gratis-Gutschein öffnen","fr":"🎟️ Ouvrir avec un code promo gratuit","es":"🎟️ Abrir con un cupón gratis"},"coupon_alert":{"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Gratis speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"},"coupon_enter_btn":{"ko":"🎟️ 받은 쿠폰 코드 입력하기","en":"🎟️ Enter the coupon code I received","ja":"🎟️ 受け取ったクーポンコードを入力する","zh":"🎟️ 輸入收到的優惠券代碼","de":"🎟️ Erhaltenen Gutscheincode eingeben","fr":"🎟️ Saisir le code promo reçu","es":"🎟️ Escribir el código de cupón recibido"}};
     Object.keys(localizedFields).forEach(function(key){ X[key]=localizedFields[key]; });
-    var X7 = {"de": {"signup_now": "Kostenlos registrieren", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "Meinen Empfehlungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "Kostenlos registrieren", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "Ihre Registrierung ist abgeschlossen.", "keep_credits_hint": "Kostenlos speichern", "keep_credits_btn": "Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "Gratis", "gate_steps": "Online kostenlos lesen", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "Online kostenlos lesen", "gate_sms": "SMS", "gate_share_label": "Online kostenlos lesen", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Melde dich über den Link in deiner E-Mail an.", "magic_login_ok": "Du bist angemeldet.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "Inscription gratuite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "Copier mon lien de recommandation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "Inscription gratuite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "Votre inscription est terminée.", "keep_credits_hint": "Enregistrer gratuitement", "keep_credits_btn": "Conserver avec un e-mail (+1 crédit)", "nav_credit": "Gratuit", "gate_steps": "Lire tout le livre gratuitement en ligne", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "Lire tout le livre gratuitement en ligne", "gate_sms": "SMS", "gate_share_label": "Lire tout le livre gratuitement en ligne", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Connectez-vous avec le lien reçu par e-mail.", "magic_login_ok": "Connexion réussie.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "Regístrate gratis", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "Copiar mi enlace de recomendación", "open_book": "📖 Abrir el libro", "email_signup_instead": "Regístrate gratis", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "Ya te has registrado.", "keep_credits_hint": "Guardar gratis", "keep_credits_btn": "Conservar con un correo (+1 pase)", "nav_credit": "Gratis", "gate_steps": "Leer el libro completo gratis en línea", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "Leer el libro completo gratis en línea", "gate_sms": "SMS", "gate_share_label": "Leer el libro completo gratis en línea", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Inicia sesión con el enlace de tu correo.", "magic_login_ok": "Has iniciado sesión.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
-    var localizedGate={"gate_steps":{"de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},"gate_link_label":{"de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},"gate_share_label":{"de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"}};
+    var X7 = {"de": {"signup_now": "Kostenlos registrieren", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "Meinen Empfehlungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "Kostenlos registrieren", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "Ihre Registrierung ist abgeschlossen.", "keep_credits_hint": "Kostenlos speichern", "keep_credits_btn": "Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "Gratis", "gate_steps": "Vielfältige Inhalte gratis!", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "Vielfältige Inhalte gratis!", "gate_sms": "SMS", "gate_share_label": "Vielfältige Inhalte gratis!", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Melde dich über den Link in deiner E-Mail an.", "magic_login_ok": "Du bist angemeldet.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "Inscription gratuite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "Copier mon lien de recommandation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "Inscription gratuite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "Votre inscription est terminée.", "keep_credits_hint": "Enregistrer gratuitement", "keep_credits_btn": "Conserver avec un e-mail (+1 crédit)", "nav_credit": "Gratuit", "gate_steps": "Contenus variés gratuits !", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "Contenus variés gratuits !", "gate_sms": "SMS", "gate_share_label": "Contenus variés gratuits !", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Connectez-vous avec le lien reçu par e-mail.", "magic_login_ok": "Connexion réussie.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "Regístrate gratis", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "Copiar mi enlace de recomendación", "open_book": "📖 Abrir el libro", "email_signup_instead": "Regístrate gratis", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "Ya te has registrado.", "keep_credits_hint": "Guardar gratis", "keep_credits_btn": "Conservar con un correo (+1 pase)", "nav_credit": "Gratis", "gate_steps": "¡Contenido variado gratis!", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "¡Contenido variado gratis!", "gate_sms": "SMS", "gate_share_label": "¡Contenido variado gratis!", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Inicia sesión con el enlace de tu correo.", "magic_login_ok": "Has iniciado sesión.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
+    var localizedGate={"gate_steps":{"de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"},"gate_link_label":{"de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"},"gate_share_label":{"de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"}};
     Object.keys(localizedGate).forEach(function(key){Object.keys(localizedGate[key]).forEach(function(lg){X7[lg][key]=localizedGate[key][lg];});});
     Object.keys(X7).forEach(function (lg) {
       Object.keys(X7[lg]).forEach(function (k) { if (X[k]) X[k][lg] = X7[lg][k]; else X[k] = { ko: X7[lg][k] }; });
@@ -464,41 +464,41 @@
 
   var XFALL = {
     credits_banner: {
-      ko: "웹에서 전권 무료 보기",
-      en: "Read the full book free online",
-      ja: "ウェブで全編無料で読む",
-      zh: "線上免費閱讀全書"
+      ko: "무료 저장",
+      en: "Read now",
+      ja: "今すぐ読む",
+      zh: "立即閱讀"
     },
     signup_guide_title: { ko: "가입이 완료됐어요.", en: "Sign-up complete.", ja: "登録が完了しました。", zh: "註冊成功。" },
-    signup_step1: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
+    signup_step1: { ko: "무료 저장", en: "Save for free", ja: "無料で保存", zh: "免費儲存" },
     signup_step2: { ko: "② 스토어에서 원하는 책 아무거나 고르기", en: "② Pick any book you like in the store", ja: "② ストアで好きな本を選ぶ", zh: "② 在書店任選想看的書" },
     signup_step3: { ko: "③ [이 책 바로 열기] 한 번 누르면 바로 읽기", en: "③ Tap [Open this book] once and start reading", ja: "③ ［この本をすぐ開く］を1回押せばすぐ読めます", zh: "③ 點一次［立即開啟本書］就能馬上閱讀" },
     signup_guide_spam: { ko: "이메일의 링크를 눌러 로그인해 주세요.", en: "Use the link in your email to sign in.", ja: "メールのリンクからログインしてください。", zh: "請點選電子郵件中的連結登入。" },
-    claim_book_btn: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
+    claim_book_btn: { ko: "바로 읽기", en: "Read now", ja: "今すぐ読む", zh: "立即閱讀" },
     ref_welcome_title: { ko: "무료 가입", en: "Sign up for free", ja: "無料で登録", zh: "免費註冊" },
     ref_welcome_btn: { ko: "무료 가입", en: "Sign up for free", ja: "無料で登録", zh: "免費註冊" },
-    ref_welcome_note: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
+    ref_welcome_note: {"ko":"다양한 콘텐츠를 무료로 이용!","en":"Enjoy varied content free!","ja":"多彩なコンテンツを無料で利用！","zh":"多元內容免費使用！","de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"},
     both_title: {"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Kostenlos speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"},
     both_body: {
-"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
+"ko":"다양한 콘텐츠를 무료로 이용!","en":"Enjoy varied content free!","ja":"多彩なコンテンツを無料で利用！","zh":"多元內容免費使用！","de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"
 
 
 
     },
-    viral_share_title: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
+    viral_share_title: {"ko":"다양한 콘텐츠를 무료로 이용!","en":"Enjoy varied content free!","ja":"多彩なコンテンツを無料で利用！","zh":"多元內容免費使用！","de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"},
     viral_kakao: { ko: "카카오톡", en: "KakaoTalk", ja: "カカオトーク", zh: "KakaoTalk" },
     viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
     viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
     viral_x: { ko: "X", en: "X", ja: "X", zh: "X" },
     viral_copy: { ko: "링크 복사", en: "Copy link", ja: "リンクをコピー", zh: "複製連結" },
-    claim_success_toast: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
-    claim_already_toast: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
+    claim_success_toast: { ko: "저장했어요.", en: "Saved.", ja: "保存しました。", zh: "已儲存。" },
+    claim_already_toast: { ko: "저장했어요.", en: "Saved.", ja: "保存しました。", zh: "已儲存。" },
     claim_error: { ko: "인증 링크가 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.", en: "This link has expired or is invalid. Please try again.", ja: "リンクの有効期限が切れているか、正しくありません。もう一度お試しください。", zh: "連結已過期或不正確，請再試一次。" },
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
     credit_breakdown: { ko: "무료", en: "Free", ja: "無料", zh: "免費" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
-    free_reader_share_title: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
-    no_credits_hint2: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
+    free_reader_share_title: {"ko":"다양한 콘텐츠를 무료로 이용!","en":"Enjoy varied content free!","ja":"多彩なコンテンツを無料で利用！","zh":"多元內容免費使用！","de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"},
+    no_credits_hint2: {"ko":"다양한 콘텐츠를 무료로 이용!","en":"Enjoy varied content free!","ja":"多彩なコンテンツを無料で利用！","zh":"多元內容免費使用！","de":"Vielfältige Inhalte gratis!","fr":"Contenus variés gratuits !","es":"¡Contenido variado gratis!"},
   };
   function cx(key, lang) {
     lang = normLang(lang || currentLang());
@@ -523,8 +523,8 @@
       UNAUTHORIZED: "회원 확인이 필요합니다.", INVALID_TOKEN: "회원 정보를 확인할 수 없습니다. 이메일로 매직 링크를 다시 받아 주세요.",
       TOKEN_EXPIRED: "다시 로그인해 주세요.",
       ACCOUNT_DISABLED: "이용할 수 없는 계정입니다.", NOT_FOUND: "도서를 찾을 수 없습니다.",
-      NOT_REDEEMABLE: "웹에서 전권 무료 보기",
-      ALREADY_UNLOCKED: "웹에서 전권 무료 보기", NO_CREDITS: "웹에서 전권 무료 보기",
+      NOT_REDEEMABLE: "바로 읽기",
+      ALREADY_UNLOCKED: "바로 읽기", NO_CREDITS: "바로 읽기",
       INVALID_CODE: "추천 코드를 찾을 수 없습니다.",
       INVALID_MAGIC: "매직 링크가 만료되었거나 이미 사용되었습니다. 이메일로 다시 받아 주세요.",
       INVALID_CLAIM: "인증 링크가 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.",
@@ -542,8 +542,8 @@
       INVALID_TOKEN: "Your member session could not be verified. Please request a magic link by email.",
       TOKEN_EXPIRED: "Please sign in again.",
       ACCOUNT_DISABLED: "This account is not available.", NOT_FOUND: "Book not found.",
-      NOT_REDEEMABLE: "Read the full book free online",
-      ALREADY_UNLOCKED: "Read the full book free online", NO_CREDITS: "Read the full book free online",
+      NOT_REDEEMABLE: "Read now",
+      ALREADY_UNLOCKED: "Read now", NO_CREDITS: "Read now",
       INVALID_CODE: "Referral code not found.",
       INVALID_MAGIC: "This magic link has expired or was already used. Please request a new one by email.",
       INVALID_CLAIM: "This verification link is invalid. Please request a new link by email.",
@@ -561,8 +561,8 @@
       INVALID_TOKEN: "会員情報を確認できません。メールでマジックリンクを再送してください。",
       TOKEN_EXPIRED: "もう一度ログインしてください。",
       ACCOUNT_DISABLED: "このアカウントは利用できません。", NOT_FOUND: "本が見つかりません。",
-      NOT_REDEEMABLE: "ウェブで全編無料で読む",
-      ALREADY_UNLOCKED: "ウェブで全編無料で読む", NO_CREDITS: "ウェブで全編無料で読む",
+      NOT_REDEEMABLE: "今すぐ読む",
+      ALREADY_UNLOCKED: "今すぐ読む", NO_CREDITS: "今すぐ読む",
       INVALID_CODE: "紹介コードが見つかりません。",
       INVALID_MAGIC: "マジックリンクの有効期限が切れているか、すでに使用されています。メールで再度受け取ってください。",
       INVALID_CLAIM: "認証リンクが正しくありません。メールで新しいリンクを受け取ってください。",
@@ -580,8 +580,8 @@
       INVALID_TOKEN: "無法確認會員工作階段，請以電子郵件重新取得魔術連結。",
       TOKEN_EXPIRED: "請重新登入。",
       ACCOUNT_DISABLED: "此帳號無法使用。", NOT_FOUND: "找不到書籍。",
-      NOT_REDEEMABLE: "線上免費閱讀全書",
-      ALREADY_UNLOCKED: "線上免費閱讀全書", NO_CREDITS: "線上免費閱讀全書",
+      NOT_REDEEMABLE: "立即閱讀",
+      ALREADY_UNLOCKED: "立即閱讀", NO_CREDITS: "立即閱讀",
       INVALID_CODE: "找不到推薦代碼。",
       INVALID_MAGIC: "魔術連結已過期或已使用過，請重新以電子郵件申請。",
       INVALID_CLAIM: "驗證連結不正確，請重新以電子郵件取得新連結。",
@@ -599,8 +599,8 @@
       INVALID_TOKEN: "Ihre Mitgliedssitzung konnte nicht bestätigt werden. Bitte fordern Sie per E-Mail einen Magic Link an.",
       TOKEN_EXPIRED: "Melde dich erneut an.",
       ACCOUNT_DISABLED: "Dieses Konto ist nicht verfügbar.", NOT_FOUND: "Buch nicht gefunden.",
-      NOT_REDEEMABLE: "Online kostenlos lesen",
-      ALREADY_UNLOCKED: "Online kostenlos lesen", NO_CREDITS: "Online kostenlos lesen",
+      NOT_REDEEMABLE: "Jetzt lesen",
+      ALREADY_UNLOCKED: "Jetzt lesen", NO_CREDITS: "Jetzt lesen",
       INVALID_CODE: "Empfehlungscode nicht gefunden.",
       INVALID_MAGIC: "Dieser Magic Link ist abgelaufen oder wurde bereits verwendet. Bitte fordern Sie per E-Mail einen neuen an.",
       INVALID_CLAIM: "Dieser Bestätigungslink ist ungültig. Bitte fordern Sie per E-Mail einen neuen Link an.",
@@ -618,8 +618,8 @@
       INVALID_TOKEN: "Votre session membre n’a pas pu être vérifiée. Veuillez demander un lien magique par e-mail.",
       TOKEN_EXPIRED: "Veuillez vous reconnecter.",
       ACCOUNT_DISABLED: "Ce compte n’est pas disponible.", NOT_FOUND: "Livre introuvable.",
-      NOT_REDEEMABLE: "Lire tout le livre gratuitement en ligne",
-      ALREADY_UNLOCKED: "Lire tout le livre gratuitement en ligne", NO_CREDITS: "Lire tout le livre gratuitement en ligne",
+      NOT_REDEEMABLE: "Lire maintenant",
+      ALREADY_UNLOCKED: "Lire maintenant", NO_CREDITS: "Lire maintenant",
       INVALID_CODE: "Code de parrainage introuvable.",
       INVALID_MAGIC: "Ce lien magique a expiré ou a déjà été utilisé. Veuillez en demander un nouveau par e-mail.",
       INVALID_CLAIM: "Ce lien de vérification est invalide. Veuillez demander un nouveau lien par e-mail.",
@@ -637,8 +637,8 @@
       INVALID_TOKEN: "No se pudo verificar tu sesión de miembro. Solicita un enlace mágico por correo.",
       TOKEN_EXPIRED: "Vuelve a iniciar sesión.",
       ACCOUNT_DISABLED: "Esta cuenta no está disponible.", NOT_FOUND: "Libro no encontrado.",
-      NOT_REDEEMABLE: "Leer el libro completo gratis en línea",
-      ALREADY_UNLOCKED: "Leer el libro completo gratis en línea", NO_CREDITS: "Leer el libro completo gratis en línea",
+      NOT_REDEEMABLE: "Leer ahora",
+      ALREADY_UNLOCKED: "Leer ahora", NO_CREDITS: "Leer ahora",
       INVALID_CODE: "Código de referido no encontrado.",
       INVALID_MAGIC: "Este enlace mágico ha caducado o ya se usó. Solicita uno nuevo por correo.",
       INVALID_CLAIM: "Este enlace de verificación no es válido. Solicita un enlace nuevo por correo.",
@@ -881,7 +881,7 @@
   var VAULT_K = 'kn_vault_items_v1_';
   var VAULT_HID = 'kn_vault_hidden_v1_';
   var VAULT_PEND = ('kn_vault_notify_v1' + '_' + currentLang());
-  var VAULT_NOTICE = {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"};
+  var VAULT_NOTICE = {"ko":"저장했어요.","en":"Saved.","ja":"保存しました。","zh":"已儲存。","de":"Gespeichert.","fr":"Enregistré.","es":"Guardado."};
   var SAVED_NOTICE = {"ko":"내 보관함에 저장했어요.","en":"Saved to My Vault.","ja":"マイ保管庫に保存しました。","zh":"已存入我的保管庫。","de":"In Ihrem Tresor gespeichert.","fr":"Enregistré dans votre coffre.","es":"Guardado en tu baúl."};
   function vaultKindOf(slug, title) {
     return (/comic|webtoon|manhwa|manga/i.test(String(slug || '')) || /웹툰|webtoon|ウェブトゥーン|條漫|bande dessinée|webcómic|cómic/i.test(String(title || ''))) ? 'webtoon' : 'book';
@@ -1869,16 +1869,16 @@
   }
 
   var CREDIT_CTA = {
-    ko: "웹에서 전권 무료 보기",
-    en: "Read the full book free online",
-    ja: "ウェブで全編無料で読む",
-    zh: "線上免費閱讀全書",
-    de: "Online kostenlos lesen",
-    fr: "Lire tout le livre gratuitement en ligne",
-    es: "Leer el libro completo gratis en línea"
+    ko: "무료 저장",
+    en: "Read now",
+    ja: "今すぐ読む",
+    zh: "立即閱讀",
+    de: "Jetzt lesen",
+    fr: "Lire maintenant",
+    es: "Leer ahora"
   };
 
-  var CREDIT_SUB={"ko":{"gT":"웹에서 전권 무료 보기","gB":"무료 이메일 로그인","lT":"웹에서 전권 무료 보기","done":"웹에서 전권 무료 보기","note":"공유·방문만으로는 지급되지 않아요. 구독 중에는 모든 게임의 잠금이 해제돼요."},"en":{"gT":"Read the full book free online","gB":"Sign in free with email","lT":"Read the full book free online","done":"Read the full book free online","note":"Sharing or visiting alone earns nothing. All game levels stay unlocked while you subscribe."},"ja":{"gT":"ウェブで全編無料で読む","gB":"メールで無料ログイン","lT":"ウェブで全編無料で読む","done":"ウェブで全編無料で読む","note":"共有やアクセスだけでは特典は付きません。定期購読中は全ゲームの全難易度を遊べます。"},"zh":{"gT":"線上免費閱讀全書","gB":"使用電子郵件免費登入","lT":"線上免費閱讀全書","done":"線上免費閱讀全書","note":"只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。"},"de":{"gT":"Online kostenlos lesen","gB":"Kostenlos per E-Mail anmelden","lT":"Online kostenlos lesen","done":"Online kostenlos lesen","note":"Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet."},"fr":{"gT":"Lire tout le livre gratuitement en ligne","gB":"Connexion gratuite par e-mail","lT":"Lire tout le livre gratuitement en ligne","done":"Lire tout le livre gratuitement en ligne","note":"Un simple partage ou une visite ne suffit pas. Avec un abonnement, tous les niveaux sont débloqués."},"es":{"gT":"Leer el libro completo gratis en línea","gB":"Inicia sesión gratis con tu correo","lT":"Leer el libro completo gratis en línea","done":"Leer el libro completo gratis en línea","note":"Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso a todos los niveles de juego."}};
+  var CREDIT_SUB={"ko":{"gT":"바로 읽기","gB":"무료 이메일 로그인","lT":"바로 읽기","done":"바로 읽기","note":"공유·방문만으로는 지급되지 않아요. 구독 중에는 모든 게임의 잠금이 해제돼요."},"en":{"gT":"Read now","gB":"Sign in free with email","lT":"Read now","done":"Read now","note":"Sharing or visiting alone earns nothing. All game levels stay unlocked while you subscribe."},"ja":{"gT":"今すぐ読む","gB":"メールで無料ログイン","lT":"今すぐ読む","done":"今すぐ読む","note":"共有やアクセスだけでは特典は付きません。定期購読中は全ゲームの全難易度を遊べます。"},"zh":{"gT":"立即閱讀","gB":"使用電子郵件免費登入","lT":"立即閱讀","done":"立即閱讀","note":"只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。"},"de":{"gT":"Jetzt lesen","gB":"Kostenlos per E-Mail anmelden","lT":"Jetzt lesen","done":"Jetzt lesen","note":"Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet."},"fr":{"gT":"Lire maintenant","gB":"Connexion gratuite par e-mail","lT":"Lire maintenant","done":"Lire maintenant","note":"Un simple partage ou une visite ne suffit pas. Avec un abonnement, tous les niveaux sont débloqués."},"es":{"gT":"Leer ahora","gB":"Inicia sesión gratis con tu correo","lT":"Leer ahora","done":"Leer ahora","note":"Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso a todos los niveles de juego."}};
 
 
 
@@ -2184,17 +2184,17 @@
     try { lsSet("korenart_pickle_claimed_v1","1"); } catch (e) {}
   }
   var READ_REWARD_TXT = {
-    ko:"웹에서 전권 무료 보기", en:"Read the full book free online", ja:"ウェブで全編無料で読む", zh:"線上免費閱讀全書",
-    de:"Online kostenlos lesen", fr:"Lire tout le livre gratuitement en ligne", es:"Leer el libro completo gratis en línea"
+    ko:"바로 읽기", en:"Read now", ja:"今すぐ読む", zh:"立即閱讀",
+    de:"Jetzt lesen", fr:"Lire maintenant", es:"Leer ahora"
   };
   var MISSION_TXT = {
-    de: {"ready": "Online kostenlos lesen", "pending": "Online kostenlos lesen", "pendingToast": "Online kostenlos lesen", "m1": "E-Mail", "m2": "KI-Anmeldung", "m3": "Teilen", "done": "Erledigt", "todo": "Offen"},
-    fr: {"ready": "Lire tout le livre gratuitement en ligne", "pending": "Lire tout le livre gratuitement en ligne", "pendingToast": "Lire tout le livre gratuitement en ligne", "m1": "E-mail", "m2": "Inscription au service d’IA", "m3": "Partage", "done": "Terminé", "todo": "À faire"},
-    es: {"ready": "Leer el libro completo gratis en línea", "pending": "Leer el libro completo gratis en línea", "pendingToast": "Leer el libro completo gratis en línea", "m1": "Correo", "m2": "Registro en el servicio de IA", "m3": "Compartir", "done": "Completado", "todo": "Pendiente"},
-    ko: { ready: "웹에서 전권 무료 보기", pending: "웹에서 전권 무료 보기", pendingToast: "웹에서 전권 무료 보기", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
-    en: { ready: "Read the full book free online", pending: "Read the full book free online", pendingToast: "Read the full book free online", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
-    ja: { ready: "ウェブで全編無料で読む", pending: "ウェブで全編無料で読む", pendingToast: "ウェブで全編無料で読む", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
-    zh: { ready: "線上免費閱讀全書", pending: "線上免費閱讀全書", pendingToast: "線上免費閱讀全書", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
+    de: {"ready": "Jetzt lesen", "pending": "Jetzt lesen", "pendingToast": "Jetzt lesen", "m1": "E-Mail", "m2": "KI-Anmeldung", "m3": "Teilen", "done": "Erledigt", "todo": "Offen"},
+    fr: {"ready": "Lire maintenant", "pending": "Lire maintenant", "pendingToast": "Lire maintenant", "m1": "E-mail", "m2": "Inscription au service d’IA", "m3": "Partage", "done": "Terminé", "todo": "À faire"},
+    es: {"ready": "Leer ahora", "pending": "Leer ahora", "pendingToast": "Leer ahora", "m1": "Correo", "m2": "Registro en el servicio de IA", "m3": "Compartir", "done": "Completado", "todo": "Pendiente"},
+    ko: { ready: "바로 읽기", pending: "바로 읽기", pendingToast: "바로 읽기", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
+    en: { ready: "Read now", pending: "Read now", pendingToast: "Read now", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
+    ja: { ready: "今すぐ読む", pending: "今すぐ読む", pendingToast: "今すぐ読む", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
+    zh: { ready: "立即閱讀", pending: "立即閱讀", pendingToast: "立即閱讀", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
   };
   function missionEmailDone() { return !!(isLoggedIn() && state.member); }
   function missionAiDone() {
@@ -2250,15 +2250,15 @@
   var OPEN_READER_TXT = {
     "de": {
       "t": "Das ganze Buch kostenlos lesen",
-      "s": "Online kostenlos lesen"
+      "s": "Jetzt lesen"
     },
     "fr": {
       "t": "Lire le livre en entier gratuitement",
-      "s": "Lire tout le livre gratuitement en ligne"
+      "s": "Lire maintenant"
     },
     "es": {
       "t": "Leer el libro completo gratis",
-      "s": "Leer el libro completo gratis en línea"
+      "s": "Leer ahora"
     }
   };
   var PDP_TICKET_TXT = {
@@ -2272,13 +2272,13 @@
   };
   var bookSpendPending = false;
   var ticketFlowCopy = {
-    ko:['무료로 보세요!','이메일로 무료 회원가입',"웹에서 전권 무료 보기"],
-    en:['Read it free!','Free sign-up by email',"Read the full book free online"],
-    ja:['無料で読めます！','メールで無料会員登録',"ウェブで全編無料で読む"],
-    zh:['免費閱讀！','用電子郵件免費註冊',"線上免費閱讀全書"],
-    de:['Kostenlos lesen!','Kostenlos per E-Mail registrieren',"Online kostenlos lesen"],
-    fr:['À lire gratuitement !','Inscription gratuite par e-mail',"Lire tout le livre gratuitement en ligne"],
-    es:['¡Léalo gratis!','Registro gratuito por correo',"Leer el libro completo gratis en línea"]
+    ko:['무료로 보세요!','이메일로 무료 회원가입',"바로 읽기"],
+    en:['Read it free!','Free sign-up by email',"Read now"],
+    ja:['無料で読めます！','メールで無料会員登録',"今すぐ読む"],
+    zh:['免費閱讀！','用電子郵件免費註冊',"立即閱讀"],
+    de:['Kostenlos lesen!','Kostenlos per E-Mail registrieren',"Jetzt lesen"],
+    fr:['À lire gratuitement !','Inscription gratuite par e-mail',"Lire maintenant"],
+    es:['¡Léalo gratis!','Registro gratuito por correo',"Leer ahora"]
   };
   function openEarnHub() {
     if (!window.KTlLoop) return false;
@@ -2764,37 +2764,37 @@
 
   var UXM_TXT = {
     ko: { title: "무료 저장",
-          l1: "웹에서 전권 무료 보기",
-          l2: "PDF·EPUB 파일은 단권 구매 또는 구독으로 소장해요.",
+          l1: "다양한 콘텐츠를 무료로 이용!",
+          l2: "PDF·EPUB 파일은 한 권씩 또는 구독으로 소장해요.",
           l3: "③ 월 ₩2,900 구독 · PDF·EPUB · 월 1권 · 연 13권(즉시 1권 + 매달 1권)",
           share: "공유하기", aria: "무료 저장" },
     en: { title: "Save for free",
-          l1: "Read the full book free online",
+          l1: "Enjoy varied content free!",
           l2: "Keep PDF or EPUB files with a purchase or subscription.",
           l3: "③ $2.20 a month · PDF·EPUB · 1 book per month · 13 books per year (1 immediately + 1 each month)",
           share: "Share", aria: "Save for free" },
     ja: { title: "無料で保存",
-          l1: "ウェブで全編無料で読む",
+          l1: "多彩なコンテンツを無料で利用！",
           l2: "PDF・EPUBの保存は単品購入または定期購読で。",
           l3: "③ 月額 ¥360 · PDF·EPUB · 月1冊 · 年13冊（登録時に1冊＋毎月1冊）",
           share: "シェアする", aria: "無料で保存" },
     zh: { title: "免費儲存",
-          l1: "線上免費閱讀全書",
+          l1: "多元內容免費使用！",
           l2: "購買單本或訂閱即可下載收藏 PDF 或 EPUB。",
           l3: "③ 每月 NT$80 · PDF·EPUB · 每月 1 本 · 每年 13 本（立即 1 本＋每月 1 本）",
           share: "分享", aria: "免費儲存" },
     de: { title: "Kostenlos speichern",
-          l1: "Online kostenlos lesen",
+          l1: "Vielfältige Inhalte gratis!",
           l2: "PDF- oder EPUB-Dateien erhältst du per Einzelkauf oder Abo.",
           l3: "③ 2,10 € im Monat · PDF·EPUB · 1 Buch pro Monat · 13 Bücher pro Jahr (1 sofort + 1 pro Monat)",
           share: "Teilen", aria: "Kostenlos speichern" },
     fr: { title: "Enregistrer gratuitement",
-          l1: "Lire tout le livre gratuitement en ligne",
+          l1: "Contenus variés gratuits !",
           l2: "Achetez le livre ou abonnez-vous pour conserver le PDF ou l’EPUB.",
           l3: "③ 2,10 € par mois · PDF·EPUB · 1 livre par mois · 13 livres par an (1 dès l’inscription + 1 par mois)",
           share: "Partager", aria: "Enregistrer gratuitement" },
     es: { title: "Guardar gratis",
-          l1: "Leer el libro completo gratis en línea",
+          l1: "¡Contenido variado gratis!",
           l2: "Compra el libro o suscríbete para guardar el PDF o EPUB.",
           l3: "③ 2,10 € al mes · PDF·EPUB · 1 libro al mes · 13 libros al año (1 al suscribirte + 1 cada mes)",
           share: "Compartir", aria: "Guardar gratis" }
@@ -3156,7 +3156,7 @@
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
 
     try {
-  var MT = {"ko":"무료 이메일 로그인","en":"Sign in free with email","ja":"メールで無料ログイン","zh":"使用電子郵件免費登入","de":"Kostenlos per E-Mail anmelden","fr":"Connexion gratuite par e-mail","es":"Inicia sesión gratis con tu correo"};  var MD = {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"};
+  var MT = {"ko":"무료 이메일 로그인","en":"Sign in free with email","ja":"メールで無料ログイン","zh":"使用電子郵件免費登入","de":"Kostenlos per E-Mail anmelden","fr":"Connexion gratuite par e-mail","es":"Inicia sesión gratis con tu correo"};  var MD = {"ko":"바로 읽기","en":"Read now","ja":"今すぐ読む","zh":"立即閱讀","de":"Jetzt lesen","fr":"Lire maintenant","es":"Leer ahora"};
 
       var mt = MT[lang] || MT.en, md = MD[lang] || MD.en;
       document.title = mt;
@@ -3902,4 +3902,22 @@
       else build();
     } catch (eBN) {}
   })();
+})();
+
+// Preserve links and checkout bindings, but leave the opening screen for reading.
+(function () {
+  function placeOptions() {
+    var body = document.querySelector('.pdone__body');
+    if (!body || body.querySelector('.file-options')) return;
+    var links = body.querySelectorAll('.pdp-hero__cta--sub,.pdp-hero__cta--paper');
+    if (!links.length) return;
+    var options = document.createElement('details'), label = document.createElement('summary');
+    options.className = 'file-options';
+    label.textContent = {"ko": "선택 사항 · 파일 소장", "en": "Optional · Keep a copy", "ja": "ご希望の方のみ · ファイルを保存", "zh": "選購電子書檔案", "de": "Optional · Datei sichern", "fr": "En option · Garder un exemplaire", "es": "Opcional · Conservar una copia"}[document.documentElement.lang.slice(0,2)] || 'Optional';
+    options.appendChild(label);
+    links.forEach(function (link) { options.appendChild(link); });
+    body.appendChild(options);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeOptions);
+  else placeOptions();
 })();

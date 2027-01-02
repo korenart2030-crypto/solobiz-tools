@@ -826,3 +826,12 @@ html body .catshow__grid .kwchip,html body #catalogGrid .kwchip{
   min-height:40px!important;padding:6px 12px!important;border-radius:999px!important;border:1.5px solid #0F8A70!important;
   background:#EAF8F2!important;color:#0B4E3F!important;font-size:14px!important;font-weight:900!important;font-family:inherit!important;cursor:pointer!important}
 html:root body:not(.playing):not(.detail-open):has(#kphFloat)>#mpf{position:relative!important}html:root body:has(>#mpf):has(#kphFloat) #maintabs{position:static!important}
+
+/* Lists and reading actions are independent of the optional file purchase. */
+.card .card__foot,.card .card__price,.card .card__btn--buy,.pcard .pcard__p,
+.pdone__body>.pd__price,.pdone__body>.pd__price+.pd__buynote:not([style]):not(:has(a)),
+.pdone__body .pdp-hero :is(.pdp-hero__cta--sub,.pdp-hero__cta--paper){display:none!important}
+.card .card__actions,.pcard .card__actions,.pdone .pdp-hero__top,.pdone .pdp-hero__actions{grid-template-columns:1fr!important}
+.pdone__body .file-options{margin-block:24px;border-top:1px solid #ced8e7;padding-top:16px}
+.file-options summary{padding:12px 0;color:#234375;font-weight:bold;cursor:pointer}
+.file-options a{margin-block:8px}

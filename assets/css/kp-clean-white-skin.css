@@ -1343,3 +1343,8 @@ html body .mz-aff:not(.mz-aff--top) .mz-aff__row > .mz-aff__cta:only-child {max-
 html body .km-uxhub .km-mcard.km-aimis,html body .km-uxhub .km-mcard.km-aimis > * {text-align:center!important}
 html body .km-uxhub .km-mcard.km-aimis :is(.km-aimis__btn,.km-aimis__badge,.km-aimis__more) {display:flex!important; width:fit-content!important; margin-inline:auto!important;justify-content:center!important}
 html body .mz-aff:not(.mz-aff--top) .mz-aff__row:has(> .mz-aff__cta:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Reader headings stay focused on navigation. Keep the footer product link. */
+html body .pagetop:has(a[href*="/store/p/"]),
+html body #kp-hub-actions [data-kp-hub-sub],
+html body .card__actions .card__btn--buy{display:none!important}

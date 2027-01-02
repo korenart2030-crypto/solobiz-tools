@@ -6,13 +6,13 @@
   const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-ad2e5f4c2499cf9e';
   const tk = 'korenart_member_token_v1';
   const copy = {
-    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","구독과 별도인 1회 결제입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 30일 열람 쿠폰 1장과 24시간 행복 유지 버프를 함께 받아요. 열람 쿠폰은 게임 포인트로 바꿀 수 없고 책 30일 열람에만 써요.","남은 간식 {n}개","간식 1개 주기","혜택 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","30일 열람 쿠폰 1장과 24시간 행복 유지 버프를 받았어요!","지금은 받을 수 없어요. 잠시 후 다시 확인해 주세요.","처리 상태를 확인해 주세요.","처리 상태를 확인해 주세요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.",""],
-    en: ["Pet treats","","One-time purchase, separate from your subscription.","Give one treat. The gauge fills within 5 minutes and you get one 30-day reading coupon plus a 24-hour happiness-hold buff. The coupon cannot be exchanged for game points and is only for 30 days of book reading.","{n} treats left","Give one treat","Claim reward","Your rewards are being prepared.","","Sign in","Check again","Close","You received a 30-day reading coupon and a 24-hour happiness-hold buff!","This reward is not available right now. Please check again shortly.","Check the current status before trying again.","Check the current status before trying again.","Treat given!","Sign in to use your treats.",""],
-    ja: ["ペットのおやつ","","定期購読とは別の一回払いです。","おやつを1個あげると5分以内にゲージが満タンになり、30日閲覧クーポン1枚と24時間の幸福維持バフを一緒に受け取れます。クーポンはゲームポイントに交換できず、書籍の30日閲覧にのみ使えます。","おやつは残り{n}個","おやつを1個あげる","特典を受け取る","特典を準備中です。","","ログイン","再確認","閉じる","30日閲覧クーポン1枚と24時間の幸福維持バフを受け取りました！","いまは受け取れません。しばらくしてから再度ご確認ください。","処理状況をもう一度確認してください。","処理状況をもう一度確認してください。","おやつをあげました！","ログインしてお持ちのおやつを使えます。",""],
-    zh: ["寵物點心","","單次付款，訂閱費另計。","餵 1 份點心後，進度條會在 5 分鐘內填滿，屆時可獲得 30 天閱讀券 1 張與 24 小時幸福維持加成。閱讀券無法兌換遊戲點數，僅供書籍 30 天閱讀使用。","剩餘 {n} 份點心","餵 1 份點心","領取特典","正在準備獎勵。","","登入","重新確認","關閉","已收到 30 天閱讀券 1 張與 24 小時幸福維持加成！","目前無法領取，請稍後再確認。","請重新確認處理狀態。","請重新確認處理狀態。","已餵食點心！","登入後即可使用已有的點心。",""],
-    de: ["Leckerlis","","Einmalzahlung, unabhängig vom Abo.","Gib ein Leckerli. Der Balken füllt sich innerhalb von 5 Minuten. Du erhältst einen 30-Tage-Lesegutschein und einen 24-Stunden-Glücks-Bonus. Der Gutschein lässt sich nicht in Spielpunkte umtauschen und gilt nur für 30 Tage Buchzugriff.","Verbleibende Leckerlis: {n}","Ein Leckerli geben","Vorteil abholen","Die Belohnungen werden vorbereitet.","","Anmelden","Erneut prüfen","Schließen","30-Tage-Lesegutschein und 24-Stunden-Glücksbonus erhalten!","Belohnung derzeit nicht verfügbar. Bitte später erneut prüfen.","Bitte prüfe den aktuellen Stand.","Bitte prüfe den aktuellen Stand.","Leckerli gegeben!","Melde dich an, um deine Leckerlis zu verwenden.",""],
-    fr: ["Friandises","","Achat unique, en plus de l’abonnement.","Donnez une friandise. La jauge se remplit en 5 minutes maximum et vous recevez un coupon de lecture de 30 jours et un bonus de bonheur de 24 heures. Le coupon n’est pas échangeable contre des points de jeu et sert uniquement à lire les livres pendant 30 jours.","Friandises restantes : {n}","Donner une friandise","Recevoir l’avantage","Préparation des récompenses en cours.","","Se connecter","Vérifier à nouveau","Fermer","Coupon de lecture 30 jours et bonus de bonheur 24 h reçus !","Récompense indisponible pour le moment. Réessayez dans un instant.","Vérifiez le résultat de votre demande.","Vérifiez le résultat de votre demande.","Friandise donnée !","Connectez-vous pour utiliser vos friandises.",""],
-    es: ["Premios para mascotas","","Pago único aparte de la suscripción.","Da una golosina. La barra se llena en un máximo de 5 minutos y recibes un cupón de lectura de 30 días y una bonificación de felicidad de 24 horas. El cupón no se puede cambiar por puntos de juego y solo sirve para leer libros durante 30 días.","Golosinas disponibles: {n}","Dar una golosina","Recibir beneficio","Estamos preparando tus recompensas.","","Iniciar sesión","Volver a comprobar","Cerrar","¡Has recibido un cupón de lectura de 30 días y una bonificación de felicidad de 24 h!","La recompensa no está disponible ahora. Vuelve a comprobarlo en unos instantes.","Comprueba el estado de la operación.","Comprueba el estado de la operación.","¡Le has dado una golosina!","Inicia sesión para usar tus golosinas.",""],
+    ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","구독과 별도인 1회 결제입니다.","간식을 주면 반려친구가 더 똑똑해지고 일을 더 잘해요. 간식은 먹이로만 써요.","남은 간식 {n}개","간식 1개 주기","혜택 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","간식을 줬어요!","지금은 받을 수 없어요. 잠시 후 다시 확인해 주세요.","처리 상태를 확인해 주세요.","처리 상태를 확인해 주세요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.",""],
+    en: ["Pet treats","","One-time purchase, separate from your subscription.","Treats help your pet learn and work better. They’re only for feeding.","{n} treats left","Give one treat","Claim reward","Your rewards are being prepared.","","Sign in","Check again","Close","Treat given!","This reward is not available right now. Please check again shortly.","Check the current status before trying again.","Check the current status before trying again.","Treat given!","Sign in to use your treats.",""],
+    ja: ["ペットのおやつ","","定期購読とは別の一回払いです。","おやつでペットが賢くなり、お手伝いも上達します。ペットの食事専用です。","おやつは残り{n}個","おやつを1個あげる","特典を受け取る","特典を準備中です。","","ログイン","再確認","閉じる","おやつをあげました！","いまは受け取れません。しばらくしてから再度ご確認ください。","処理状況をもう一度確認してください。","処理状況をもう一度確認してください。","おやつをあげました！","ログインしてお持ちのおやつを使えます。",""],
+    zh: ["寵物點心","","單次付款，訂閱費另計。","餵點心能讓夥伴更聰明、更會幫忙。點心僅用於餵食。","剩餘 {n} 份點心","餵 1 份點心","領取特典","正在準備獎勵。","","登入","重新確認","關閉","已餵食點心！","目前無法領取，請稍後再確認。","請重新確認處理狀態。","請重新確認處理狀態。","已餵食點心！","登入後即可使用已有的點心。",""],
+    de: ["Leckerlis","","Einmalzahlung, unabhängig vom Abo.","Leckerlis machen dein Tier schlauer und hilfsbereiter. Nur zum Füttern.","Verbleibende Leckerlis: {n}","Ein Leckerli geben","Vorteil abholen","Die Belohnungen werden vorbereitet.","","Anmelden","Erneut prüfen","Schließen","Leckerli gegeben!","Belohnung derzeit nicht verfügbar. Bitte später erneut prüfen.","Bitte prüfe den aktuellen Stand.","Bitte prüfe den aktuellen Stand.","Leckerli gegeben!","Melde dich an, um deine Leckerlis zu verwenden.",""],
+    fr: ["Friandises","","Achat unique, en plus de l’abonnement.","Les friandises aident ton animal à apprendre et à mieux t’aider. Elles servent uniquement à le nourrir.","Friandises restantes : {n}","Donner une friandise","Recevoir l’avantage","Préparation des récompenses en cours.","","Se connecter","Vérifier à nouveau","Fermer","Friandise donnée !","Récompense indisponible pour le moment. Réessayez dans un instant.","Vérifiez le résultat de votre demande.","Vérifiez le résultat de votre demande.","Friandise donnée !","Connectez-vous pour utiliser vos friandises.",""],
+    es: ["Premios para mascotas","","Pago único aparte de la suscripción.","Las golosinas ayudan a tu mascota a aprender y a ayudarte mejor. Solo sirven para alimentarla.","Golosinas disponibles: {n}","Dar una golosina","Recibir beneficio","Estamos preparando tus recompensas.","","Iniciar sesión","Volver a comprobar","Cerrar","¡Le has dado una golosina!","La recompensa no está disponible ahora. Vuelve a comprobarlo en unos instantes.","Comprueba el estado de la operación.","Comprueba el estado de la operación.","¡Le has dado una golosina!","Inicia sesión para usar tus golosinas.",""],
   };
   const locale = (d.documentElement.lang || '').toLowerCase().split('-')[0];
   const lang = Object.prototype.hasOwnProperty.call(copy,locale) ? locale : 'ko';
@@ -158,10 +158,12 @@
       const x=panel.querySelector('.kphf-x');if(x)x.click();
     }
   }
+  const feedLabel = {"ko": "간식 주기", "en": "Feed your pet", "ja": "おやつをあげる", "zh": "餵點心", "de": "Tier füttern", "fr": "Donner une friandise", "es": "Dar una golosina"};
+  const extraLabel = {"ko": "선택 사항 · 간식 추가 구매", "en": "Optional · Buy more treats", "ja": "必要な方のみ · おやつの追加購入", "zh": "選購更多點心", "de": "Optional · Leckerlis kaufen", "fr": "Facultatif · Acheter des friandises", "es": "Opcional · Comprar golosinas"};
   function show() {
     ensureDialog();
     if(!dialog.open)dialog.showModal();
-    render();dialog.scrollTop=0;
+    render();dialog.querySelector('.kp-snack-scroll').scrollTop=0;
   }
   function start(pack,sender) {
 
@@ -305,7 +307,7 @@
     notice.setAttribute('aria-live', 'polite');
     body = node('div');
     const cart=node('section','','kp-checkout');
-    const scroll=node('div','','kp-snack-scroll');scroll.style.cssText='min-height:0;overflow-y:auto;overscroll-behavior:contain';header.style.flex='0 0 auto';scroll.append(summary,cart,meter,notice,body,node('p',t[3]));dialog.append(header,scroll);
+    const scroll=node('div','','kp-snack-scroll');scroll.style.cssText='min-height:0;overflow-y:auto;overscroll-behavior:contain';header.style.flex='0 0 auto';scroll.append(body,meter,notice,node('p',t[3]),node('h3',extraLabel[lang]),summary,cart);dialog.append(header,scroll);
     dialog.addEventListener('close', () => {
       dialog.querySelectorAll('.kp-payment-frame').forEach(frame=>frame.remove());syncSnacks();
       clearTimeout(timer);
@@ -316,7 +318,7 @@
   function place() {
     const room = d.getElementById('mealTimer');
     if (panel && !panel.querySelector('.kp-snacks-open') && active) {
-      const entry = button(domestic ? '간식 사기 · 간식 주기' : t[0], 'open', 'kp-snacks-open');
+      const entry = button(feedLabel[lang], 'open', 'kp-snacks-open');
       panel.insertBefore(entry, panel.querySelector(':scope > .kps-offer'));
     }
     if (panel && active && domestic && !destination) {
@@ -330,7 +332,7 @@
       }
     }
     if (room && !room.parentElement.querySelector('.kp-snacks-open') && active) {
-      room.after(button(domestic ? '간식 사기 · 간식 주기' : t[0], 'open', 'kp-snacks-open'));
+      room.after(button(feedLabel[lang], 'open', 'kp-snacks-open'));
     }
     if (!active) {
       d.querySelectorAll('.kp-snacks-open,.kp-pg-hold').forEach(e => e.remove());
@@ -445,7 +447,7 @@
     notice.hidden = !message;
     body.replaceChildren();
     if (!member) {
-
+      body.append(button(t[9], 'login', 'primary'));
     } else {
       body.append(node('strong', t[4].replace('{n}', String(state.remaining))));
       var __w1=Number(state.paid_expiring_1d||0), __w7=Number(state.paid_expiring_7d||0);
@@ -468,11 +470,11 @@
       if (!waiting) {
         const feed = button(t[5], 'feed', 'primary');
         feed.disabled = retryOnly || busy || !state.remaining || !key(state.feed_id);
-        body.append(feed);
+        body.firstElementChild.after(feed);
       } else if (state.ready && key(state.grant_id) && attempted.has(state.grant_id) && !busy) {
         body.append(button(t[6], 'claim', 'primary'));
       }
-      if(domestic)body.append(node('p','총 보상은 간식을 모두 사용했을 때 기준이에요. 구독을 해지해도 받은 간식은 남고 다음 구매부터는 10개예요.'));
+
     }
     const check = button(t[10], 'refresh');
     check.disabled = busy;
@@ -663,9 +665,7 @@
         const x = panel.querySelector('.kphf-x');
         if (x) x.click();
       }
-      ensureDialog();
-      if (!dialog.open) dialog.showModal();
-      render();
+      show();
       refresh();
       return;
     }
@@ -767,7 +767,7 @@
     w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
     w.addEventListener('online',change);
   }
-  w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active&&!retryOnly&&state&&typeof state.remaining==='number'?state.remaining:null});
+  w.KPPetSnacks = Object.freeze({refresh,open:start,showFeeding:sender=>act("open",sender),units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active&&!retryOnly&&state&&typeof state.remaining==='number'?state.remaining:null});
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
 })(window, document);

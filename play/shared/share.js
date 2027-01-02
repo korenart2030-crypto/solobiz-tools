@@ -106,7 +106,7 @@
       var m=JSON.parse(localStorage.getItem('korenart_member_v1')||'null');
       if(localStorage.getItem('korenart_member_token_v1') && m && /^[a-z0-9_-]{3,80}$/i.test(m.referral_code||''))url.searchParams.set('ref',m.referral_code);
     }catch(_){}
-    if(navigator.share)try{await navigator.share({title:title,text:title,url:url.href});return;}catch(err){if(err.name==='AbortError')return;}
+    if(navigator.share)try{await navigator.share({title:title,text:{"ko": "다양한 콘텐츠를 무료로 이용!", "en": "Enjoy varied content free!", "ja": "多彩なコンテンツを無料で利用！", "zh": "多元內容免費使用！", "de": "Vielfältige Inhalte gratis!", "fr": "Contenus variés gratuits !", "es": "¡Contenido variado gratis!"}[lang] || title,url:url.href});return;}catch(err){if(err.name==='AbortError')return;}
     try{await navigator.clipboard.writeText(url.href);var t=document.createElement('div');t.setAttribute('role','status');t.textContent=words[2];t.style.cssText='position:fixed;top:16%;left:50%;transform:translateX(-50%);background:#10368b;color:white;padding:12px;border-radius:10px;z-index:2147483647;pointer-events:none';document.body.appendChild(t);setTimeout(function(){t.remove()},1800);}catch(_){window.prompt(button.title,url.href);}
   };
     host.style.minWidth='0';

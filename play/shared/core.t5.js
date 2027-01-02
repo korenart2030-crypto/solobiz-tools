@@ -3733,7 +3733,7 @@
       return true;
     };
     try {
-      navigator.serviceWorker.register('../sw.js?v=20270102f2', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('../sw.js?v=20270102free3', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {}
         try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
         try {
