@@ -1,6 +1,6 @@
 const GAME = false;
 const PREFIX = 'korenart-pwa-';
-const CACHE = 'korenart-pwa-v109-20270102freeweb2';
+const CACHE = 'korenart-pwa-v110-20270102readdepth1';
 const CORE = [
   '/store/assets/js/reader-zoom.js?v=ka20-7a9830b59c6f2a06',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
@@ -48,6 +48,7 @@ const CORE = [
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-7080f758e940a66b',
   '/pet/shared/pet-house-floating.js?v=ka20-96c49dd2f8e081c0',
+  '/assets/js/kp-funnel.js?v=ka20-6f8c012fb2b600ca',
   '/store/ko/index.html',
   '/store/en/index.html',
   '/store/ja/index.html',
@@ -175,6 +176,7 @@ const PAGE_REVISIONS = {
   "/store/assets/js/my-shortcuts.js": "ka20-8eb05744b0ef5a45",
   "/store/assets/js/email-gate.js": "ka20-77715d6fbb5972d1",
   "/assets/js/monetize-config.js": "ka20-8a904f14d7d636f9",
+  "/assets/js/kp-funnel.js": "ka20-6f8c012fb2b600ca",
   "/assets/js/monetize.js": "ka20-c81a4ec898ab8250",
   "/assets/house-line.css": "ka20-2360441fd424fa3f",
   "/assets/house-line.js": "ka20-32fcfc070f954fb6",

@@ -8,6 +8,8 @@
        3) kp_next_game_click   — 결과창·상단·하단에서 다른 게임/오늘의 5칸/반려친구/운세로 이동
        4) kp_webtoon_next_ep   — /read/* 리더에서 다음 컷·다음 화·다음 책·허브 추천 클릭
           (+ 보강) kp_read_75   — /read/* 리더 스크롤 75% 도달 1회
+       4-b) kp_read_start · kp_read_depth(10/25/50/75/90/100) · kp_read_leave · kp_read_cta
+          — /read/** 전자책·웹툰 정밀 완독·이탈 계측 (2027-01-02)
        5) kp_subscribe_click   — 구독 버튼(polar.sh · pocketsflow · paypal · 구독 CTA) 클릭
        (+ 보너스) kp_campaign_land — UTM(exp_* / portal_endcta) 도착 세션당 1회
    · 안전 원칙
@@ -357,6 +359,303 @@
     } catch (e) {}
   }
 
+  /* ---------- /read/** 전자책·웹툰 정밀 완독/이탈 계측 ----------
+     kp_read_start   : 리더 진입 1회 — book_id·lang·kind(book|webtoon)·total_sections
+     kp_read_depth   : 진행률 10·25·50·75·90·100% 각 1회 — pct·active_sec(탭 보이는 시간만)·section_idx
+     kp_read_leave   : 탭 숨김(visibilitychange hidden)·pagehide — max_pct·active_sec·last_section·completed
+                       (GA4 transport_type:'beacon' · 같은 상태 중복 전송 방지)
+     kp_read_cta     : 리더에서 다음 책·게임·PDF 소장·스토어·뉴스레터로 나가는 링크 클릭
+     · 순수 관찰(passive)만 — 화면/동작/스크롤 로직 변경 0
+     · kp-ga4-guard.js 차단 환경(__kpGaBlocked / ga-disable)에서는 아예 초기화하지 않아 전송 0
+     · 개인정보 0: 경로 slug·언어·숫자 카운터만 (쿼리·이메일·자유 텍스트 0) */
+  var RD = null;
+  var RD_SELS = ["section.page", "section.sec", "main section[data-idx]", "main section[data-toc]", "main > section"];
+
+  function isReaderPage() {
+    try {
+      var p = location.pathname || "";
+      if (!/^\/read\/[a-z0-9]/i.test(p)) return false;
+      if (/^\/read\/(?:index\.html)?\/?$/i.test(p)) return false;
+      return !!readSlug();
+    } catch (e) { return false; }
+  }
+
+  function rdBuild() {
+    try {
+      var cme = W.__CME__;
+      if (cme && cme.panels && cme.panels.length) {
+        return { kind: "webtoon", webtoon: true, total: cme.panels.length, els: null, paged: false };
+      }
+    } catch (e) {}
+    var els = [], sel = "";
+    for (var s = 0; s < RD_SELS.length; s++) {
+      try {
+        var q = D.querySelectorAll(RD_SELS[s]);
+        if (q && q.length >= 2) { els = Array.prototype.slice.call(q); sel = RD_SELS[s]; break; }
+      } catch (e) {}
+    }
+    if (!els.length) return { kind: "book", webtoon: false, total: 0, els: [], paged: false, sel: "" };
+    var paged = false;
+    try {
+      for (var i = 0; i < Math.min(els.length, 5); i++) {
+        var cs = W.getComputedStyle ? W.getComputedStyle(els[i]) : null;
+        if (cs && cs.display === "none") { paged = true; break; }
+      }
+    } catch (e) {}
+    return { kind: "book", webtoon: false, total: els.length, els: els, paged: paged, sel: sel };
+  }
+
+  function rdWebtoonPos(rd) {
+    var total = rd.total, idx = 1;
+    try {
+      var b = D.body;
+      var pageMode = !!(b && b.classList && b.classList.contains("page"));
+      var pager = D.getElementById("pager");
+      if (pageMode && pager && pager.clientWidth > 0) {
+        var slides = pager.querySelectorAll(".slide");
+        if (slides && slides.length) {
+          var sl = Math.max(0, Math.min(slides.length - 1, Math.round(pager.scrollLeft / pager.clientWidth)));
+          var cur = slides[sl];
+          var ds = cur && cur.getAttribute ? cur.getAttribute("data-s") : "";
+          if (ds === "cta") idx = total;
+          else {
+            var G = 1;
+            try { var f = slides[0] ? slides[0].querySelectorAll("img").length : 1; if (f > 0) G = f; } catch (eG) {}
+            idx = Math.min(total, Math.max(1, sl * G + 1));
+          }
+          return { idx: idx, pct: Math.round((idx / total) * 100) };
+        }
+      }
+      var sc = D.getElementById("scroll") || D;
+      var figs = sc.querySelectorAll("figure");
+      var best = 0, mid = 110;
+      try {
+        var head = D.querySelector("header.top, header");
+        mid = ((head && head.offsetHeight) || 80) + 30;
+      } catch (eH) {}
+      if (figs && figs.length) {
+        for (var i = 0; i < figs.length && i < total; i++) {
+          var r = figs[i].getBoundingClientRect();
+          if (r.top <= mid) best = i;
+        }
+      }
+      var de = D.documentElement;
+      var topY = W.pageYOffset || de.scrollTop || 0;
+      var vh = W.innerHeight || de.clientHeight || 1;
+      var dh = Math.max(de.scrollHeight || 0, (D.body && D.body.scrollHeight) || 0, vh);
+      if (W.scrollY < 40 && topY < 40) best = 0;
+      if (topY + vh >= dh - 4) best = total - 1;
+      idx = Math.max(1, Math.min(total, best + 1));
+      return { idx: idx, pct: Math.round((idx / total) * 100) };
+    } catch (e) {}
+    return { idx: idx, pct: Math.round((idx / total) * 100) };
+  }
+
+  function rdBookPos(rd) {
+    var total = rd.total || 1, idx = 1, pct = 0, els = rd.els || [];
+    try {
+      if (rd.paged) {
+        var act = -1;
+        for (var i = 0; i < els.length; i++) {
+          var cl = els[i].classList;
+          if (cl && (cl.contains("active") || cl.contains("on") || cl.contains("cur") || cl.contains("is-on"))) { act = i; break; }
+        }
+        if (act < 0) {
+          for (var k = 0; k < els.length; k++) {
+            var disp = "";
+            try { disp = W.getComputedStyle(els[k]).display; } catch (eD) {}
+            if (disp !== "none") { act = k; break; }
+          }
+        }
+        if (act < 0) return null;
+        idx = act + 1;
+        return { idx: idx, pct: Math.round((idx / total) * 100) };
+      }
+      var de = D.documentElement, b = D.body || de;
+      var top = W.pageYOffset || de.scrollTop || (b && b.scrollTop) || 0;
+      var vh = W.innerHeight || de.clientHeight || 1;
+      var dh = Math.max(de.scrollHeight || 0, (b && b.scrollHeight) || 0, vh);
+      var denom = dh - vh;
+      var sp = denom <= 4 ? 100 : Math.max(0, Math.min(100, Math.floor((top / denom) * 100)));
+      if (top + vh >= dh - 2) sp = 100;
+      var reached = 0;
+      if (els.length) {
+        for (var j = 0; j < els.length; j++) {
+          var r = els[j].getBoundingClientRect();
+          if (r.top <= vh * 0.65) reached = j; else break;
+        }
+        if (sp >= 100) reached = total - 1;
+        idx = Math.min(total, reached + 1);
+      } else {
+        idx = Math.max(1, Math.min(total, Math.round((sp / 100) * (total - 1)) + 1));
+      }
+      return { idx: idx, pct: sp };
+    } catch (e) {}
+    return { idx: idx, pct: pct };
+  }
+
+  function rdActiveSec() {
+    if (!RD) return 0;
+    var ms = RD.activeMs + ((D.hidden || !RD.visSince) ? 0 : (Date.now() - RD.visSince));
+    return Math.max(0, Math.round(ms / 1000));
+  }
+
+  function rdUpdate() {
+    if (!RD) return;
+    try {
+      if (!RD.total || (!RD.built.webtoon && (!RD.built.els || !RD.built.els.length))) {
+        var b2 = rdBuild();
+        if (b2.total) { RD.built = b2; RD.total = b2.total; RD.kind = b2.kind; }
+      }
+      var total = RD.total || 1;
+      var pos = RD.built.webtoon ? rdWebtoonPos(RD.built) : rdBookPos(RD.built);
+      if (!pos || !isFinite(pos.idx)) return;
+      var pct = Math.max(0, Math.min(100, Math.round(pos.pct)));
+      if (pos.idx > 0) RD.lastIdx = Math.max(1, Math.min(total, pos.idx));
+      if (pct > RD.maxPct) RD.maxPct = pct;
+      if (pct >= 100 || RD.lastIdx >= total) { RD.maxPct = Math.max(RD.maxPct, 100); RD.done = true; }
+      if (!RD.started) {
+        RD.started = true;
+        send("kp_read_start", { book_id: RD.book, lang: RD.lang, kind: RD.kind, total_sections: total });
+      }
+      for (var i = 0; i < RD.thresholds.length; i++) {
+        var t = RD.thresholds[i];
+        if (!RD.fired[t] && RD.maxPct >= t) {
+          RD.fired[t] = true;
+          send("kp_read_depth", { book_id: RD.book, lang: RD.lang, kind: RD.kind, pct: t, active_sec: rdActiveSec(), section_idx: RD.lastIdx, total_sections: total });
+        }
+      }
+    } catch (e) {}
+  }
+
+  function rdLeave(reason) {
+    if (!RD) return;
+    try {
+      rdUpdate();
+      var a = rdActiveSec();
+      var total = RD.total || 1;
+      var sig = RD.maxPct + "|" + RD.lastIdx + "|" + (RD.done ? 1 : 0) + "|" + a;
+      var now = Date.now();
+      if (now - RD.lastLeaveT < 1200) return;
+      if (sig === RD.lastLeaveSig && now - RD.lastLeaveT < 30000) return;
+      RD.lastLeaveSig = sig; RD.lastLeaveT = now; RD.leaveN++;
+      send("kp_read_leave", {
+        book_id: RD.book, lang: RD.lang, kind: RD.kind,
+        max_pct: RD.maxPct, active_sec: a, last_section: RD.lastIdx,
+        total_sections: total, completed: RD.done ? 1 : 0,
+        leave_reason: reason, leave_n: RD.leaveN,
+        transport_type: "beacon"
+      });
+    } catch (e) {}
+  }
+
+  function rdCtaClass(el) {
+    try {
+      if (!el || !el.closest) return null;
+      var a = el.closest("a[href]");
+      var ctl = a || el.closest("button,[role='button'],input[type='submit']");
+      if (!ctl) return null;
+      var href = a ? String(a.getAttribute("href") || "") : "";
+      var host = "", path = "";
+      if (href) {
+        if (/^(?:#|javascript:)/i.test(href)) return null;
+        try { var u = new URL(href, location.href); host = (u.hostname || "").toLowerCase(); path = u.pathname || ""; } catch (eU) { return null; }
+      }
+      var txt = String((ctl.textContent || "") + " " + ((ctl.getAttribute && (ctl.getAttribute("aria-label") || ctl.getAttribute("title"))) || "")).replace(/\s+/g, " ").trim().toLowerCase().slice(0, 120);
+      var sameHost = (host === String(location.hostname || "").toLowerCase()) || /(^|\.)korenart\.kr$/.test(host);
+      var type = "", dest = "";
+      if (a && sameHost) {
+        var m = /^\/read\/([a-z0-9][a-z0-9-]*)/i.exec(path);
+        if (m && m[1].toLowerCase() !== readSlug()) { type = "next_book"; dest = m[1].toLowerCase(); }
+        if (!type && /^\/play(?:\/|$)/i.test(path)) { type = "game"; dest = path; }
+        if (!type && /^\/store\/p\//i.test(path)) { type = "pdf"; dest = path; }
+        if (!type && /^\/store(?:\/|$)/i.test(path)) { type = "store"; dest = path; }
+        if (!type && /^\/read\/?$/i.test(path)) { type = "next_book"; dest = "/read/"; }
+        if (!type && /(?:newsletter|subscribe|mailing)/i.test(path)) { type = "newsletter"; dest = path; }
+      } else if (a && /(^|\.)gameok\.net$/i.test(host)) {
+        type = "game"; dest = path || "/";
+      } else if (a && /(?:newsletter|substack|mailchimp|buttondown|beehiiv)/i.test(host + path + " " + txt)) {
+        type = "newsletter"; dest = host + path;
+      }
+      if (!type && /(?:뉴스레터|newsletter|이메일\s*구독|email updates|mailing list)/i.test(txt)) {
+        type = "newsletter"; dest = path || host || "button";
+      }
+      if (!type) return null;
+      return { type: type, dest: String(dest || "").slice(0, 90) };
+    } catch (e) { return null; }
+  }
+
+  function initReadDepth() {
+    if (RD || !isReaderPage()) return;
+    /* 차단 환경(내부·자동화·봇)은 초기화 자체를 하지 않는다 — 리스너·타이머·전송 0 */
+    if (W.__kpGaBlocked === true || W["ga-disable-G-JB7RREPJQK"] === true) return;
+    var rd = rdBuild();
+    var total = rd.total;
+    if (!total) {
+      try {
+        var de = D.documentElement, vh = W.innerHeight || de.clientHeight || 800;
+        var dh = Math.max(de.scrollHeight || 0, (D.body && D.body.scrollHeight) || 0, vh);
+        total = Math.max(1, Math.min(500, Math.round(dh / vh)));
+      } catch (e) { total = 1; }
+    }
+    RD = {
+      built: rd, total: total, kind: rd.kind, book: readSlug(), lang: pageLang(),
+      started: false, activeMs: 0, visSince: D.hidden ? 0 : Date.now(),
+      maxPct: 0, lastIdx: 1, done: false, fired: {}, thresholds: [10, 25, 50, 75, 90, 100],
+      leaveN: 0, lastLeaveSig: "", lastLeaveT: 0, timer: 0
+    };
+    try {
+      D.addEventListener("visibilitychange", function () {
+        if (!RD) return;
+        if (D.hidden) {
+          if (RD.visSince) { RD.activeMs += Date.now() - RD.visSince; RD.visSince = 0; }
+          rdLeave("hidden");
+        } else {
+          RD.visSince = Date.now();
+          rdUpdate();
+        }
+      });
+      W.addEventListener("pagehide", function () {
+        if (!RD) return;
+        if (!D.hidden && RD.visSince) { RD.activeMs += Date.now() - RD.visSince; RD.visSince = 0; }
+        rdLeave("pagehide");
+      });
+      W.addEventListener("pageshow", function () { if (RD && !D.hidden) RD.visSince = Date.now(); });
+    } catch (e) {}
+    try { D.addEventListener("scroll", rdUpdate, { capture: true, passive: true }); } catch (e) { try { W.addEventListener("scroll", rdUpdate); } catch (e2) {} }
+    try { W.addEventListener("resize", rdUpdate, { passive: true }); } catch (e) {}
+    try { D.addEventListener("click", function () { setTimeout(rdUpdate, 0); }, true); } catch (e) {}
+    try { D.addEventListener("keyup", function () { setTimeout(rdUpdate, 0); }, true); } catch (e) {}
+    /* 페이지 넘김 함수(window.show/__show) 감싸기 — 반환값·인자 그대로 */
+    try {
+      var wrapShow = function (name) {
+        var orig = W[name];
+        if (typeof orig !== "function" || orig.__kpRd) return;
+        var wrapped = function () { var r = orig.apply(this, arguments); try { setTimeout(rdUpdate, 0); } catch (e) {} return r; };
+        wrapped.__kpRd = 1;
+        try { W[name] = wrapped; } catch (e) {}
+      };
+      wrapShow("show"); wrapShow("__show");
+    } catch (e) {}
+    /* 리더 → 다음 책·게임·PDF 소장·스토어·뉴스레터 클릭 */
+    try {
+      D.addEventListener("click", function (ev) {
+        try {
+          if (!RD) return;
+          var t = ev.target;
+          if (t && t.nodeType !== 1) t = t.parentElement;
+          if (!t || !t.closest) return;
+          var c = rdCtaClass(t);
+          if (!c) return;
+          rdUpdate();
+          send("kp_read_cta", { book_id: RD.book, lang: RD.lang, kind: RD.kind, cta: c.type, dest: c.dest, pct: RD.maxPct, section_idx: RD.lastIdx, active_sec: rdActiveSec() });
+        } catch (e) {}
+      }, { capture: true, passive: true });
+    } catch (e) {}
+    try { RD.timer = setInterval(rdUpdate, 700); } catch (e) {}
+    rdUpdate();
+  }
+
   /* ---------- 부트 ---------- */
   function boot() {
     try {
@@ -367,6 +666,7 @@
       if (readSlug()) {
         try { W.addEventListener("scroll", onScroll, { passive: true }); } catch (eS0) { W.addEventListener("scroll", onScroll); }
         setTimeout(onScroll, 400);
+        initReadDepth();
       }
 
       /* 2) 종료 감지 — 허브: body[data-kp-game-ended="1"] · #gameview 노출 */
