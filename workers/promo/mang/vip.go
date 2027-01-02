@@ -38,7 +38,7 @@ var vipNonDigit = regexp.MustCompile("[^0-9]")
 
 const vipRoute = "/__korenart_bridge/vip/"
 const vipButton = "https://gameok.net/vip?c=#{VIP코드}"
-const vipText = "[코렌아트 방충망] #{고객명}님, 방충망 시공이 완료되었습니다!\n감사의 마음으로 광고 없는 『평생 놀이터』 평생 무료 VIP 이용권을 드립니다.\n▶ 혜택: 책·게임·사주·생활정보 평생 무료 + 매달 전자책 PDF 2권 무료 소장\n▶ 등록 주소: https://gameok.net/vip?c=#{VIP코드}\n▶ 전용 코드: #{VIP코드}\n(이메일 확인 후 시작 · 카드/자동결제 없음 · 서비스 운영 기간 동안 제공 · AI 유료 상담 및 전권 일괄 다운로드 제외)"
+const vipText = "[코렌아트 방충망] #{고객명}님, 방충망 시공이 완료되었습니다!\n감사의 마음으로 광고 없는 『평생 놀이터』 평생 무료 VIP 이용권을 드립니다.\n▶ 혜택: 책·게임·사주·생활정보 평생 무료 + 매달 전자책 PDF 2권 무료 소장\n▶ 등록 주소: https://gameok.net/vip?c=#{VIP코드}\n▶ 전용 코드: #{VIP코드}\n(이메일 확인 후 시작 · 자동결제 없음 · 서비스 운영 기간 동안 제공 · AI 유료 상담 및 전권 일괄 다운로드 제외)"
 
 type vipJob struct{ ID, Partner, Name, Phone, Status string }
 type vipState struct {
