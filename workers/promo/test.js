@@ -125,7 +125,10 @@ async function vipFixture(){
   const original=await source.save();
   for(const id of ['one','two','three'])db.prepare('INSERT INTO vip_pdf_catalog VALUES(?,?,?,1)').run(id,id,'private/'+id+'.pdf');
   const reads=[];
-  env.VIP_BOOKS={async get(key){reads.push(key);return {arrayBuffer:()=>original}}};
+  env.VIP_BOOKS={
+    async head(){return {size:original.byteLength}},
+    async get(key){reads.push(key);return {size:original.byteLength,arrayBuffer:()=>original}}
+  };
   env.VIP_FONTS={async get(){return {arrayBuffer:()=>readFileSync(process.env.VIP_TEST_FONT||'C:/Windows/Fonts/malgun.ttf')}}};
   return {...f,call,request,pdf,reads,cookie,original};
 }
@@ -208,12 +211,13 @@ test('status, catalog and snacks throttle independently before D1 and reset afte
   };
   for (const op of ['status','snacks','catalog']) {
     for (let n=0;n<30;n++) assert.notEqual((await api(op,1000)).status,429);
+    const sameIP=await api(op,1059,'192.0.2.55','c');
+    assert.notEqual(sameIP.status,429);
     const saved=env.DB;
     env.DB=null;
-    const sameIP=await api(op,1059,'192.0.2.55','c');
-    assert.equal(sameIP.status,429);
-    assert.equal(sameIP.headers.get('Retry-After'),'60');
-    assert.equal((await api(op,1059,'192.0.2.56')).status,429);
+    const sameSession=await api(op,1059,'192.0.2.56');
+    assert.equal(sameSession.status,429);
+    assert.equal(sameSession.headers.get('Retry-After'),'60');
     env.DB=saved;
     assert.notEqual((await api(op,1060)).status,429);
   }
@@ -222,12 +226,49 @@ test('status, catalog and snacks throttle independently before D1 and reset afte
 test('edge binding gets scoped hashed keys and stops requests without reading D1',async()=>{
   const {env,req}=fixture();
   const keys=[];
-  env.VIP_RATE_LIMIT={async limit({key}){ keys.push(key); return {success:keys.length===1}; }};
+  env.VIP_RATE_LIMIT={async limit({key}){ keys.push(key); return {success:true}; }};
+  env.VIP_SHARED_IP_LIMIT={async limit({key}){ keys.push(key); return {success:false}; }};
   env.DB=null;
   const sid='c'.repeat(64);
   const r=req('status',undefined,'192.0.2.60','__Host-mang_vip='+sid);
   assert.equal((await handle(r,env)).status,429);
-  assert.match(keys[0],/^status:ip:[0-9a-f]{64}$/);
-  assert.match(keys[1],/^status:session:[0-9a-f]{64}$/);
-  assert.ok(!keys[1].includes(sid));
+  assert.match(keys[0],/^status:session:[0-9a-f]{64}$/);
+  assert.match(keys[1],/^status:shared:[0-9a-f]{64}$/);
+  assert.ok(!keys[0].includes(sid));
+});
+
+test('anonymous IP budget stays independent of shared sessions',async()=>{
+  const {env,req}=fixture();
+  const get=()=>handle(req('status',undefined,'192.0.2.88'),env,2000);
+  for(let i=0;i<30;i++) assert.equal((await get()).status,200);
+  assert.equal((await get()).status,429);
+  const cookie='__Host-mang_vip='+'f'.repeat(64);
+  assert.equal((await handle(req('status',undefined,'192.0.2.88',cookie),env,2000)).status,200);
+});
+
+test('oversized HEAD skips object and font reads; exactly 15 MB is allowed',async()=>{
+  const {env,pdf,db,reads}=await vipFixture();
+  const count=()=>db.prepare('SELECT count(*) n FROM vip_pdf_downloads').get().n;
+  const fonts=env.VIP_FONTS;
+  env.VIP_FONTS={get(){throw Error('unexpected font read')}};
+  env.VIP_BOOKS.head=async()=>({size:15_000_001});
+  const response=await pdf('one');
+  assert.equal(response.status,413);
+  assert.deepEqual(await response.json(),{code:'VIP_PDF_TOO_LARGE'});
+  assert.equal(reads.length,0);
+  assert.equal(count(),0);
+  env.VIP_FONTS=fonts;
+  env.VIP_BOOKS.head=async()=>({size:15_000_000});
+  assert.equal((await pdf('one')).status,200);
+  assert.equal(count(),1);
+});
+
+test('replacement after HEAD is rejected without buffering or consuming a book',async()=>{
+  const {env,pdf,db}=await vipFixture();
+  let cancelled=false;
+  env.VIP_BOOKS.get=async()=>({size:15_000_001,body:{cancel(){cancelled=true}},
+    arrayBuffer(){throw Error('unexpected PDF read')}});
+  assert.equal((await pdf('one')).status,413);
+  assert.ok(cancelled);
+  assert.equal(db.prepare('SELECT count(*) n FROM vip_pdf_downloads').get().n,0);
 });

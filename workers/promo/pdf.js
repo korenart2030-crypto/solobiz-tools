@@ -5,9 +5,15 @@ const valid = s => typeof s==='string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(s);
 const fail = (code,status=403) => Response.json({code,...(code==='VIP_PDF_LIMIT'?{remaining:0}:{})},
   {status,headers:{'Cache-Control':'private, no-store'}});
 
-async function copyWithFooter(env,key,email) {
-  const [source,fontFile]=await Promise.all([env.VIP_BOOKS.get(key),env.VIP_FONTS.get('vip-ko.ttf')]);
-  if (!source || !fontFile) throw Error('Missing private object');
+const MAX_PDF_BYTES=15_000_000;
+function tooLarge(object) {
+  if (!object || !Number.isSafeInteger(object.size) || object.size<=0) throw Error('Missing private object');
+  return object.size>MAX_PDF_BYTES;
+}
+
+async function copyWithFooter(env,source,email) {
+  const fontFile=await env.VIP_FONTS.get('vip-ko.ttf');
+  if (!fontFile) throw Error('Missing private object');
   const pdf=await PDFDocument.load(await source.arrayBuffer(),{updateMetadata:false});
   pdf.registerFontkit(fontkit);
   const font=await pdf.embedFont(await fontFile.arrayBuffer(),{subset:true});
@@ -45,7 +51,15 @@ export async function download(env,sql,session,now,month,id,clock) {
   const other=await sql('SELECT count(*) n FROM vip_pdf_downloads WHERE user_email_normalized=? AND yyyymm=? AND book_id<>?',email,month,id).first();
   if (other.n>=2) return fail('VIP_PDF_LIMIT');
   // Never return the unmarked source, even when a font, PDF or R2 operation fails.
-  const bytes=await copyWithFooter(env,book.object_key,email);
+  const metadata=await env.VIP_BOOKS.head(book.object_key);
+  if (tooLarge(metadata)) return fail('VIP_PDF_TOO_LARGE',413);
+  const source=await env.VIP_BOOKS.get(book.object_key);
+  // An object can be replaced between HEAD and GET. Check again before buffering.
+  if (tooLarge(source)) {
+    await source.body?.cancel();
+    return fail('VIP_PDF_TOO_LARGE',413);
+  }
+  const bytes=await copyWithFooter(env,source,email);
   const finalTime=clock();
   if (Math.floor((now+32400)/86400)!==Math.floor((finalTime+32400)/86400)) return fail('VIP_DAY_CHANGED',409);
   try {

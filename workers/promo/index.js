@@ -98,15 +98,15 @@ async function redeem(body, ip, sql, now, env) {
 // Keep polling spikes away from D1. Use the edge binding when configured;
 // a bounded per-isolate fallback covers local runs and unconfigured environments.
 const localLimits=new Map();
-async function overLimit(env,key,now) {
-  if (env.VIP_RATE_LIMIT) return !(await env.VIP_RATE_LIMIT.limit({key})).success;
+async function overLimit(binding,key,now,limit=30) {
+  if (binding) return !(await binding.limit({key})).success;
   let window=localLimits.get(key);
   if (!window || now>=window.end) {
     if (localLimits.size>=4096) localLimits.delete(localLimits.keys().next().value);
     window={end:now+60,count:0};
     localLimits.set(key,window);
   }
-  return ++window.count>30;
+  return ++window.count>limit;
 }
 
 export async function handle(req,env,time) {
@@ -128,8 +128,13 @@ export async function handle(req,env,time) {
   if (!op || url.origin!=='https://korenart.kr') return bad(404);
   if ((req.method==='GET' && (op==='status'||op==='catalog')) || (op==='snacks' && req.method==='POST')) {
     const ip=req.headers.get('CF-Connecting-IP');
-    if ((ip && await overLimit(env,op+':ip:'+hash(ip),now)) ||
-        (session && await overLimit(env,op+':session:'+session,now))) {
+    // Do not pool mobile subscribers under the anonymous IP budget. Keep
+    // a higher safety ceiling for clients rotating arbitrary cookie values.
+    const limited=session
+      ? await overLimit(env.VIP_RATE_LIMIT,op+':session:'+session,now) ||
+        (ip && await overLimit(env.VIP_SHARED_IP_LIMIT,op+':shared:'+hash(ip),now,600))
+      : ip && await overLimit(env.VIP_RATE_LIMIT,op+':ip:'+hash(ip),now);
+    if (limited) {
       return reply({code:'VIP_RATE_LIMIT'},429,{'Retry-After':'60'});
     }
   }
