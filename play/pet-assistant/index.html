@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>1탭 비서 · 일하는 강아지·고양이 미리보기</title>
+<meta name="description" content="나이대 큰 버튼 하나로 돈·지원금·절세·연금을 물어 오는 1탭 비서와 간식 황금 비율 반려친구 미리보기입니다. 비밀번호·주민번호는 묻지 않습니다.">
+<script src="/assets/js/kp-ga4-guard.js"></script>
+<link rel="stylesheet" href="/assets/css/pet-assistant-card.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #f6f8fc; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Segoe UI", Roboto, Arial, sans-serif; color: #172033; }
+  .demo-lang { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 10px 0; max-width: 980px; margin: 0 auto; }
+  .demo-lang button {
+    min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid #c5d0e0; background: #ffffff;
+    color: #172033; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .demo-lang button[aria-pressed="true"] { background: #1f5fbf; border-color: #1f5fbf; color: #ffffff; }
+  .demo-panel {
+    max-width: 980px; margin: 4px auto 28px; padding: 12px; border-radius: 16px; background: #ffffff;
+    border: 1.5px dashed #c5d0e0; font-size: 13px;
+  }
+  .demo-panel h2 { margin: 0 0 8px; font-size: 14px; }
+  .demo-panel__btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .demo-panel button {
+    min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid #c5d0e0; background: #f4f7fc;
+    color: #172033; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .demo-panel pre { margin: 8px 0 0; padding: 8px; border-radius: 10px; background: #f4f7fc; font-size: 11.5px; overflow: auto; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<nav class="demo-lang" aria-label="Language">
+  <button type="button" data-lang-btn="ko" aria-pressed="true">한국어</button>
+  <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+  <button type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+  <button type="button" data-lang-btn="zh-Hant" aria-pressed="false">中文</button>
+  <button type="button" data-lang-btn="de" aria-pressed="false">Deutsch</button>
+  <button type="button" data-lang-btn="fr" aria-pressed="false">Français</button>
+  <button type="button" data-lang-btn="es" aria-pressed="false">Español</button>
+</nav>
+
+<main id="kpPetAssistant" class="pa-root" aria-live="polite"></main>
+
+<aside class="demo-panel" id="demoPanel" aria-label="미리보기 조작">
+  <h2>미리보기 조작 (데모 전용 · 실제 지급 없음)</h2>
+  <div class="demo-panel__btns">
+    <button type="button" data-demo="attend">오늘 출석 (+300만 냥)</button>
+    <button type="button" data-demo="share">강아지 집 안 공유 (+1 간식)</button>
+    <button type="button" data-demo="sub-on">구독자 충전 켜기 (하루 +3 간식)</button>
+    <button type="button" data-demo="sub-off">구독자 충전 끄기</button>
+    <button type="button" data-demo="login">로그인 상태 토글</button>
+    <button type="button" data-demo="reset">저장값 초기화</button>
+  </div>
+  <pre id="demoState">-</pre>
+</aside>
+
+<script src="/assets/js/pet-snacks-engine.js"></script>
+<script src="/assets/js/pet-assistant-card.js"></script>
+<script>
+(function () {
+  'use strict';
+  var demoLoggedIn = false;
+  var demoSub = false;
+
+  function paintState() {
+    var inst = window.KPPetAssistant && window.KPPetAssistant.instance;
+    var out = document.getElementById('demoState');
+    if (!out || !inst || !inst.engine) return;
+    var st = inst.engine.getState();
+    out.textContent = JSON.stringify({
+      lang: inst.lang, profile: inst.getProfile(), loggedIn: demoLoggedIn, subscriber: demoSub,
+      snacks: st.snacks, energy: st.energy, stage: st.stage, totalFed: st.totalFed,
+      streak: st.streak, nyang: inst.engine.nyangBalance(), today: st.today
+    });
+  }
+
+  function boot() {
+    var mount = document.getElementById('kpPetAssistant');
+    window.KPPetAssistant.init({
+      mount: mount,
+      configSrc: '/assets/data/pet-assistant-config.json',
+      enableSync: false
+    }).then(function (inst) {
+      function markLang() {
+        var btns = document.querySelectorAll('[data-lang-btn]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang-btn') === inst.lang ? 'true' : 'false');
+        }
+      }
+      document.addEventListener('click', function (e) {
+        var lb = e.target && e.target.closest ? e.target.closest('[data-lang-btn]') : null;
+        if (lb) {
+          window.KPPetAssistant.setLang(lb.getAttribute('data-lang-btn'));
+          markLang();
+          paintState();
+          return;
+        }
+        var db = e.target && e.target.closest ? e.target.closest('[data-demo]') : null;
+        if (!db) return;
+        var action = db.getAttribute('data-demo');
+        var eng = inst.engine;
+        if (!eng) return;
+        if (action === 'attend') eng.attend(Date.now(), { loggedIn: demoLoggedIn });
+        else if (action === 'share') eng.awardInternalShare(Date.now());
+        else if (action === 'sub-on') { demoSub = true; eng.syncSubscription(true, Date.now()); }
+        else if (action === 'sub-off') { demoSub = false; eng.syncSubscription(false, Date.now()); }
+        else if (action === 'login') { demoLoggedIn = !demoLoggedIn; window.KPPetAssistant.setLoggedIn(demoLoggedIn); }
+        else if (action === 'reset') {
+          eng.reset();
+          try { localStorage.removeItem('kp_pet_assistant_profile_v1'); } catch (e0) {}
+          try { localStorage.removeItem('knplay_nyang_v2'); } catch (e1) {}
+          location.reload();
+          return;
+        }
+        paintState();
+      });
+      var instEng = inst.engine;
+      if (instEng && instEng.on) instEng.on('change', paintState);
+      markLang();
+      paintState();
+    }).catch(function (err) {
+      try { console.log('PA_INIT_ERR ' + (err && (err.stack || err))); } catch (e) {}
+      var mountEl = document.getElementById('kpPetAssistant');
+      if (mountEl) mountEl.textContent = '미리보기를 불러오지 못했어요.';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script>
+</body>
+</html>
