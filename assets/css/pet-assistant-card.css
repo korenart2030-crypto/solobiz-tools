@@ -100,8 +100,8 @@
 
 /* ── 빵빠레 · 하트 폭발 ──────────────────────────────────────────────── */
 .pa-celeb {
-  position: absolute; inset: 0; pointer-events: none; display: flex; align-items: flex-end; justify-content: center;
-  padding-bottom: 10px;
+  position: absolute; inset: 0; pointer-events: none; display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 10px;
 }
 .pa-celeb__hearts { position: absolute; inset: 0; overflow: hidden; }
 .pa-heart {

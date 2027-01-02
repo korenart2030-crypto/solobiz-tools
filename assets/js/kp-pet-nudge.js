@@ -22,7 +22,7 @@
     try { return (SCRIPT && SCRIPT.getAttribute(name)) || dflt; } catch (e) { return dflt; }
   }
 
-  var VERSION = '20270102a';
+  var VERSION = '20270102b';
   var NS = 'kpn';
   var IDB = 'kpPetNudge';
   var IDS = 'kpNudgeSheet';
@@ -61,6 +61,7 @@
       errEmail: '이메일 주소를 다시 확인해 주세요.',
       errConsent: '동의에 먼저 체크해 주세요.',
       errNet: '지금은 연결이 잠깐 안 되네요. 잠시 뒤 다시 시도해 주세요.',
+      errSoon: '지금은 신청 접수를 준비 중이에요. 곧 오픈하면 바로 받을 수 있어요 🙏',
       close: '닫기',
       topics: { grants: '지원금·세금', study: '자격증·공부', games: '게임·퍼즐', life: '건강·운세', biz: '사업·부업' }
     },
@@ -88,6 +89,7 @@
       errEmail: 'Please check the email address.',
       errConsent: 'Please tick the consent box first.',
       errNet: 'The connection hiccupped. Please try again in a moment.',
+      errSoon: 'Sign-ups are almost ready. We are opening in just a moment — please check back soon 🙏',
       close: 'Close',
       topics: { grants: 'Grants & tax', study: 'Certificates & study', games: 'Games & puzzles', life: 'Health & fortune', biz: 'Business & side income' }
     },
@@ -115,6 +117,7 @@
       errEmail: 'メールアドレスをもう一度ご確認ください。',
       errConsent: '先に同意にチェックしてください。',
       errNet: 'いま接続が少し不安定です。少しあとでお試しください。',
+      errSoon: 'いま申込みの準備中です。もうすぐオープンしますので、少しあとでどうぞ 🙏',
       close: '閉じる',
       topics: { grants: '補助金・税金', study: '資格・勉強', games: 'ゲーム・パズル', life: '健康・占い', biz: '仕事・副業' }
     },
@@ -142,6 +145,7 @@
       errEmail: '請再確認一次電子郵件地址。',
       errConsent: '請先勾選同意。',
       errNet: '現在連線不太順，請稍後再試一次。',
+      errSoon: '目前在準備申請接收，馬上就開放，請稍後再來 🙏',
       close: '關閉',
       topics: { grants: '補助與稅務', study: '證照與學習', games: '遊戲與解謎', life: '健康與運勢', biz: '生意與副業' }
     },
@@ -169,6 +173,7 @@
       errEmail: 'Bitte prüfe die E-Mail-Adresse.',
       errConsent: 'Bitte zuerst die Einwilligung ankreuzen.',
       errNet: 'Die Verbindung hakt gerade. Bitte gleich noch einmal versuchen.',
+      errSoon: 'Die Anmeldung wird gerade vorbereitet. Gleich ist sie offen – schau bald wieder vorbei 🙏',
       close: 'Schließen',
       topics: { grants: 'Zuschüsse & Steuern', study: 'Abschlüsse & Lernen', games: 'Spiele & Rätsel', life: 'Gesundheit & Horoskop', biz: 'Business & Nebenjob' }
     },
@@ -196,6 +201,7 @@
       errEmail: 'Vérifiez l’adresse e-mail.',
       errConsent: 'Cochez d’abord le consentement.',
       errNet: 'La connexion hésite. Réessayez dans un instant.',
+      errSoon: 'L’inscription est en préparation. Elle ouvrira très bientôt – revenez dans un instant 🙏',
       close: 'Fermer',
       topics: { grants: 'Aides & impôts', study: 'Diplômes & études', games: 'Jeux & énigmes', life: 'Santé & astro', biz: 'Business & compléments' }
     },
@@ -223,6 +229,7 @@
       errEmail: 'Revisa la dirección de correo.',
       errConsent: 'Marca antes el consentimiento.',
       errNet: 'La conexión falla un momento. Inténtalo otra vez en un rato.',
+      errSoon: 'La inscripción se está preparando. Abriremos muy pronto: vuelve en un momento 🙏',
       close: 'Cerrar',
       topics: { grants: 'Ayudas e impuestos', study: 'Certificados y estudio', games: 'Juegos y puzles', life: 'Salud y fortuna', biz: 'Negocio y extras' }
     }
@@ -264,10 +271,21 @@
     return d.querySelector('#kphFloat .kphf-house') || d.querySelector('.kphf-house') ||
       d.querySelector('[data-kp-pet-house]');
   }
+  function isVisible(el) {
+    if (!el) return false;
+    try {
+      var cs = w.getComputedStyle(el);
+      if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1;
+    } catch (e) { return false; }
+  }
   function blockedNow() {
     if (d.body && d.body.classList && d.body.classList.contains('playing')) return true;
     // 자기 자신의 시트(#kpNudgeSheet, hidden + aria-modal)는 막힘으로 세지 않는다 → :not([hidden]) 필수
-    if (d.querySelector('#kp-snacks[open],#kpb-intro,#gameview:not([hidden]).active,.roommodal-back:not([hidden]),[aria-modal="true"]:not([hidden])')) return true;
+    // 부모가 display:none 인 껍데기 모달(.km-dialog 등 · 0×0)은 실제로 보일 때만 막힘으로 센다.
+    var els = d.querySelectorAll('#kp-snacks[open],#kpb-intro,#gameview:not([hidden]).active,.roommodal-back:not([hidden]),[aria-modal="true"]:not([hidden])');
+    for (var i = 0; i < els.length; i++) { if (isVisible(els[i])) return true; }
     return false;
   }
 
@@ -508,6 +526,7 @@
     if (!force) {
       if (isAuto() && !FORCE) return false;
       if (blockedNow()) return false;
+      if (!houseEl()) return false;
       var hu = parseInt(lsGet('hide_until') || '0', 10) || 0;
       if (hu > nowMs()) return false;
       if (lsGet('done') === '1') return false;
@@ -626,6 +645,8 @@
       var b = res.body || {};
       if (res.status === 200 && b && b.ok) { done(); return; }
       if (b && b.error && b.error.code === 'INVALID_EMAIL') { fail(T.errEmail); return; }
+      if (res.status === 404 || res.status === 410 || res.status >= 500 ||
+          (b && b.error && (b.error.code === 'NOT_FOUND' || b.error.code === 'NOT_IMPLEMENTED'))) { fail(T.errSoon); return; }
       fail(T.errNet);
     }).catch(function () {
       if (to) clearTimeout(to);
@@ -663,7 +684,17 @@
     if (lsGet('done') === '1') return;
     if ((parseInt(lsGet('hide_until') || '0', 10) || 0) > nowMs()) return;
     if (lsGet('last') === todayKey() && !FORCE) return;
-    state.timer = setTimeout(function () { state.timer = 0; show(); }, DELAY);
+    state.timer = setTimeout(function () { state.timer = 0; autoShow(0); }, DELAY);
+  }
+
+  /* 자동 표시 직전 점검: 첫 방문 인사(#kpb-intro)나 개집 로딩처럼 잠깐 막힌 경우
+     포기하지 않고 사라진 뒤 다시 시도한다(최대 12회 · 1.2초 간격). */
+  function autoShow(n) {
+    if (state.open || state.timer) return;
+    if (!blockedNow() && houseEl()) { show(); return; }
+    if ((n || 0) < 12 && lsGet('done') !== '1') {
+      state.timer = setTimeout(function () { state.timer = 0; autoShow((n || 0) + 1); }, 1200);
+    }
   }
 
   function boot() {
