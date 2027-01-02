@@ -23,7 +23,7 @@
 | `docs/PR176_INTEGRATION_NOTES.md` | 이 문서 — PR #173 3칸 문구 패치 · PR #174 `age_band` 패치(복붙용) |
 
 **무접촉 확인:** `PR #173`(허브 3칸)·`PR #174`(`workers/nl-poll/*`, `assets/js/kp-pet-nudge.js`)·`PR #175`(`assets/js/monetize.js`)·
-기존 `#176`(코덱스 26파일)의 변경 경로와 겹치는 파일 **0개**. `main` 머지·실배포·PG 가격 변경·이메일 실발송 **0건**.
+기존 `#176`(코덱스 26파일)·`#177`(codex/pet-welcome-audio 5파일)의 변경 경로와 겹치는 파일 **0개**. `main` 머지·실배포·PG 가격 변경·이메일 실발송 **0건**.
 
 ---
 
