@@ -1233,7 +1233,7 @@
     try {
       var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
       if (!document.getElementById('kpb-css')) {
-        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20261226r13';
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20270102r2';
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {

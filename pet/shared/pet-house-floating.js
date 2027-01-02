@@ -444,7 +444,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-688df4f208695075';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -833,7 +833,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-9fb85026aa447115';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-9c23a38b4fc7fa6b';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }
@@ -931,7 +931,7 @@
         var css = document.createElement('link');
         css.id = 'kpb-css';
         css.rel = 'stylesheet';
-        css.href = '/pet/shared/pet-event-bubble.css?v=20261226r13';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20270102r2';
         document.head.appendChild(css);
       }
       var js = document.createElement('script');
