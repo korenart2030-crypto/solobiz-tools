@@ -1,6 +1,7 @@
 import {download} from './pdf.js';
 import {snacks} from './perks.js';
 import {vipPage} from './pages.js';
+import {giftInfo, giftClaim, adminCampaign, giftRedirect} from './creator.js';
 import {Buffer} from 'node:buffer';
 import { randomInt, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 
@@ -42,6 +43,10 @@ async function manage(op, body, sql, now) {
 }
 
 async function status(sql, session, now, headers={}) {
+  // creator_60d: 60일 권한(만료되면 active_creator_sessions 에서 자동 제외) · PDF 소장 권한 없음(remaining 0).
+  const creator = await sql('SELECT expires_at FROM active_creator_sessions WHERE session=? AND valid_until>?',hash(session),now).first();
+  if (creator) return reply({vip_tier:'creator_60d',remaining:0,expires_at:creator.expires_at,
+    days_left:Math.max(0,Math.ceil((creator.expires_at-now)/86400))},200,headers);
   const row = await sql(`SELECT 2-min(2,(SELECT count(*) FROM vip_pdf_downloads
     WHERE user_email_normalized=c.email AND yyyymm=?)) AS remaining
     FROM active_mang_sessions c WHERE c.session=? AND c.valid_until>?`,
@@ -109,6 +114,27 @@ async function overLimit(binding,key,now,limit=30) {
   return ++window.count>limit;
 }
 
+// creator_60d API (/api/gift/*, /api/admin/creator-campaign). promo 경로와 같은 보안 규칙을 따른다.
+async function giftRoute(req,env,sql,now,url) {
+  if (url.pathname==='/api/admin/creator-campaign') return adminCampaign(req,env,sql,now);
+  if (url.pathname==='/api/gift/info') {
+    if (req.method!=='GET') return bad(405);
+    const ip=req.headers.get('CF-Connecting-IP');
+    if (ip && await overLimit(env.VIP_SHARED_IP_LIMIT,'giftinfo:ip:'+hash(ip),now,600)) {
+      return reply({code:'VIP_RATE_LIMIT'},429,{'Retry-After':'60'});
+    }
+    return giftInfo(req,env,sql,now,url);
+  }
+  if (req.method!=='POST') return bad(405);
+  if (req.headers.get('Origin') && req.headers.get('Origin')!==url.origin) return bad(403);
+  if (!/^application\/json\b/i.test(req.headers.get('content-type')||'')) return bad(415);
+  const data=await req.text();
+  if (data.length>2048) return bad(413);
+  let body;
+  try { body=JSON.parse(data); } catch { body={}; }
+  return giftClaim(env,sql,now,body||{},req.headers.get('CF-Connecting-IP'),{sendMail:sendVerification, overLimit});
+}
+
 export async function handle(req,env,time) {
   const clock=()=>time??Math.floor(Date.now()/1000);
   const now=clock();
@@ -118,10 +144,14 @@ export async function handle(req,env,time) {
     return new Response(null,{status:302,headers:{Location:'https://korenart.kr/play/vip/'+(/^\d{6}$/.test(code)?'#c='+code:''),
       'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
   }
+  if (url.hostname==='gameok.net' && /^\/gift(?:\/|$)/.test(url.pathname)) return giftRedirect(url);
   const sql=(q,...args)=>env.DB.prepare(q).bind(...args);
   const sid=req.headers.get('cookie')?.match(/(?:^|;\s*)__Host-mang_vip=([a-f0-9]{64})(?:;|$)/)?.[1];
   const session=sid && hash(sid);
-  if (url.origin==='https://korenart.kr' && !url.pathname.startsWith('/api/promo/')) {
+  if (url.origin==='https://korenart.kr' && (url.pathname.startsWith('/api/gift/') || url.pathname==='/api/admin/creator-campaign')) {
+    return giftRoute(req,env,sql,now,url);
+  }
+  if (url.origin==='https://korenart.kr' && !/^\/api\/(?:promo|gift|admin)\//.test(url.pathname)) {
     return vipPage(req,env,sql,session,now);
   }
   const op=url.pathname.match(/^\/api\/promo\/(issue|revoke|status|redeem|pdf-download|catalog|snacks)$/)?.[1];
@@ -186,7 +216,8 @@ export default {
       env.DB.prepare('DELETE FROM vip_pdf_requests WHERE at<=?').bind(now-86400),
       env.DB.prepare('DELETE FROM attempts WHERE at<=?').bind(now-60),
       env.DB.prepare('DELETE FROM checks WHERE coalesce(valid_until,deadline)<=?').bind(now),
-      env.DB.prepare('DELETE FROM guards WHERE (until_at>0 AND until_at<=?) OR (until_at=0 AND failures=0)').bind(now)
+      env.DB.prepare('DELETE FROM guards WHERE (until_at>0 AND until_at<=?) OR (until_at=0 AND failures=0)').bind(now),
+      env.DB.prepare('DELETE FROM creator_checks WHERE coalesce(valid_until,deadline)<=?').bind(now)
     ]);
   }
 };

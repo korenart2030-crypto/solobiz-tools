@@ -68,7 +68,7 @@
       const res=await fetch('/api/promo/status',opts);
       if (!res.ok) return;
       const info=await res.json();
-      if (info.vip_tier!=='mang_lifetime') {
+      if (info.vip_tier!=='mang_lifetime' && info.vip_tier!=='creator_60d') {
         state.active=false;
         location.reload();
         return;

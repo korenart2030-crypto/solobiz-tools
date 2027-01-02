@@ -9,6 +9,7 @@ function fixture(){
   const db=new DatabaseSync(':memory:');
   db.exec(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   db.exec(readFileSync(new URL('benefits.sql',import.meta.url),'utf8'));
+  db.exec(readFileSync(new URL('creator.sql',import.meta.url),'utf8'));
   const mail=[];
   const env={
     PROMO_ISSUE_SECRET:randomBytes(32).toString('hex'),
