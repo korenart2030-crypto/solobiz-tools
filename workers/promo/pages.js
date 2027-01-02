@@ -1,5 +1,5 @@
 // Only attach to public content page routes and /__mang/*. Never proxy payment APIs or R2.
-const scripts=new Set(['/assets/js/monetize.js','/play/shared/core.t5.js','/play/fortune/shared/fortune-gate.js',
+const scripts=new Set(['/assets/js/monetize.js','/play/fortune/shared/fortune-gate.js',
   '/play/cat-cafe-defender/game.js','/assets/js/pet-snacks-engine.js','/assets/js/pet-assistant-card.js']);
 export async function vipPage(req,env,sql,session,now) {
   const url=new URL(req.url);

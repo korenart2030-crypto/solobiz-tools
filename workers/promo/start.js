@@ -59,7 +59,11 @@
     feeding=true;
     try{return await snack('feed');}catch{return false;}finally{feeding=false;}
   };
+  let refreshing=false, lastRefresh=-Infinity;
   async function refresh(){
+    if (document.hidden || refreshing || performance.now()-lastRefresh<10000) return;
+    refreshing=true;
+    lastRefresh=performance.now();
     try {
       const res=await fetch('/api/promo/status',opts);
       if (!res.ok) return;
@@ -71,9 +75,10 @@
       }
       await snack('daily');
     }catch{ /* No bonus is issued offline. */ }
+    finally { refreshing=false; }
   }
   refresh();
   addEventListener('pageshow',e=>{if(e.persisted)refresh();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-  setInterval(()=>{if(!document.hidden)refresh();},60000);
+  setInterval(refresh,30*60*1000);
 })();

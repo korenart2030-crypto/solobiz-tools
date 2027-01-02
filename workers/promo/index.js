@@ -95,6 +95,20 @@ async function redeem(body, ip, sql, now, env) {
   return status(sql,session,now,{'Set-Cookie':'__Host-mang_vip='+session+'; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax'});
 }
 
+// Keep polling spikes away from D1. Use the edge binding when configured;
+// a bounded per-isolate fallback covers local runs and unconfigured environments.
+const localLimits=new Map();
+async function overLimit(env,key,now) {
+  if (env.VIP_RATE_LIMIT) return !(await env.VIP_RATE_LIMIT.limit({key})).success;
+  let window=localLimits.get(key);
+  if (!window || now>=window.end) {
+    if (localLimits.size>=4096) localLimits.delete(localLimits.keys().next().value);
+    window={end:now+60,count:0};
+    localLimits.set(key,window);
+  }
+  return ++window.count>30;
+}
+
 export async function handle(req,env,time) {
   const clock=()=>time??Math.floor(Date.now()/1000);
   const now=clock();
@@ -112,13 +126,19 @@ export async function handle(req,env,time) {
   }
   const op=url.pathname.match(/^\/api\/promo\/(issue|revoke|status|redeem|pdf-download|catalog|snacks)$/)?.[1];
   if (!op || url.origin!=='https://korenart.kr') return bad(404);
+  if ((req.method==='GET' && (op==='status'||op==='catalog')) || (op==='snacks' && req.method==='POST')) {
+    const ip=req.headers.get('CF-Connecting-IP');
+    if ((ip && await overLimit(env,op+':ip:'+hash(ip),now)) ||
+        (session && await overLimit(env,op+':session:'+session,now))) {
+      return reply({code:'VIP_RATE_LIMIT'},429,{'Retry-After':'60'});
+    }
+  }
   if (op==='catalog' && req.method==='GET') {
     if (!session || !await sql('SELECT 1 FROM active_mang_sessions WHERE session=? AND valid_until>?',session,now).first()) return bad(403);
     const {results}=await sql("SELECT book_id,title FROM vip_pdf_catalog WHERE on_sale=1 ORDER BY title LIMIT ?",1000).all();
     return reply({books:results});
   }
   if (op==='status' && req.method==='GET') {
-
     return sid ? status(sql,sid,now) : reply({vip_tier:'none'});
   }
   if (req.method!=='POST' || op==='status') return bad(405);

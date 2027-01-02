@@ -32,12 +32,9 @@ variant('assets/js/monetize.js',[
   ['var C = ctx();',"var C = ctx(); if(C.page==='read' && window.KPMangVIP?.active) C.free=true;"],
   ['function isAdFree() {','function isAdFree() { if(window.KPMangVIP?.active) return true;']
 ]);
-variant('play/shared/core.t5.js',[
-  ['function isGameUnlocked(){return isAi()}','function isGameUnlocked(){return window.KPMangVIP?.active || isAi()}'],
-  ['return stageLockBase(id,idx)&&!isAi()', 'return stageLockBase(id,idx)&&!isGameUnlocked()']
-]);
 variant('play/fortune/shared/fortune-gate.js',[
-  ['cur && cur.owner && cur.open','cur && (cur.owner || g.KPMangVIP?.active) && cur.open'],
+  ['return !!(cur && cur.owner && cur.open && current(cur, cur.turn));',
+   'return !!(cur && (cur.owner || window.KPMangVIP?.active) && cur.open && current(cur, cur.turn));'],
   ['var token = memberToken();\n    if (token === cur.owner) return;',
    `var token = memberToken();
     if(g.KPMangVIP?.active){

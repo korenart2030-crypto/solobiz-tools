@@ -198,3 +198,36 @@ test('failed watermark and revocation during PDF creation never debit or return 
   assert.equal((await pdf('two')).status,403);
   assert.equal(db.prepare('SELECT count(*) n FROM vip_pdf_downloads').get().n,0);
 });
+
+test('status, catalog and snacks throttle independently before D1 and reset after 60s',async()=>{
+  const {env,req}=fixture();
+  const api=(op,time,ip='192.0.2.55',key='b')=>{
+    const r=req(op,op==='snacks'?{action:'daily'}:undefined,ip,'__Host-mang_vip='+key.repeat(64));
+    r.headers.set('Origin','https://korenart.kr');
+    return handle(r,env,time);
+  };
+  for (const op of ['status','snacks','catalog']) {
+    for (let n=0;n<30;n++) assert.notEqual((await api(op,1000)).status,429);
+    const saved=env.DB;
+    env.DB=null;
+    const sameIP=await api(op,1059,'192.0.2.55','c');
+    assert.equal(sameIP.status,429);
+    assert.equal(sameIP.headers.get('Retry-After'),'60');
+    assert.equal((await api(op,1059,'192.0.2.56')).status,429);
+    env.DB=saved;
+    assert.notEqual((await api(op,1060)).status,429);
+  }
+});
+
+test('edge binding gets scoped hashed keys and stops requests without reading D1',async()=>{
+  const {env,req}=fixture();
+  const keys=[];
+  env.VIP_RATE_LIMIT={async limit({key}){ keys.push(key); return {success:keys.length===1}; }};
+  env.DB=null;
+  const sid='c'.repeat(64);
+  const r=req('status',undefined,'192.0.2.60','__Host-mang_vip='+sid);
+  assert.equal((await handle(r,env)).status,429);
+  assert.match(keys[0],/^status:ip:[0-9a-f]{64}$/);
+  assert.match(keys[1],/^status:session:[0-9a-f]{64}$/);
+  assert.ok(!keys[1].includes(sid));
+});

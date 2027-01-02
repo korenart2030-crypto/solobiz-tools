@@ -2,6 +2,23 @@
 
 운영 반영 전 검수용이다. 결제, AI, 간식팩, R2 다운로드 권한을 이 세션으로 발급하지 않는다. 기존 유료 회원 상태와 분리한다. 기존 Worker와 병합하거나 서비스를 연결하기 전에는 VIP 등록 링크를 공개하지 않는다.
 
+## 공개 전 실행 순서
+
+다음 단계는 운영 담당자 검수용이다. 한 단계라도 실패하면 Draft를 유지한다.
+
+1. D1 백업 후 전용 DB에 `schema.sql`, `benefits.sql` 순으로 적용하고 `DB` 바인딩을 확인한다.
+2. 비공개 `VIP_BOOKS`와 `VIP_FONTS`, 한글 TTF, 판매 중인 도서의 `vip_pdf_catalog`를 확인한다. 공개 버킷 주소는 비활성화한다.
+3. 두 서버에 동일한 `PROMO_ISSUE_SECRET`을 등록하고 메일 발신자 및 시크릿을 설정한다.
+4. 최신 main의 공개 자산과 함께 `node build.js`를 실행한다. Worker에 `nodejs_compat` 및 `VIP_ASSETS`의 `run_worker_first=true`를 적용한다. `core.t5.js`는 공용 원본을 사용한다.
+5. `gameok.net/vip`가 기존 301보다 먼저 처리되도록 하고 API·콘텐츠·VIP 자산 경로를 연결한다. `/workers/promo/*`를 반드시 Worker로 보내 외부 접근 시 403인지 확인한다. 일반 결제·다운로드 경로는 그대로 둔다.
+6. 검수 환경에서 발급·등록·회수, 비로그인 VIP 인쇄, 일일 간식, PDF 한도·워터마크·직접 접근 차단 및 기존 유료 결제를 확인한다. 알림톡은 승인 전 실발송하지 않는다.
+7. 전부 통과하고 담당자가 승인한 후에만 PR #179의 Draft를 해제하고 머지한다. 머지하면 Pages가 자동 배포된다.
+
+### 상태 조회 비용 제한
+
+화면이 보일 때 최초 진입, 탭 복귀, 30분 간격으로 갱신한다. 동시에 진행 중인 요청과 10초 이내 중복 이벤트를 생략한다.
+`status`, `snacks`, `catalog`는 경로별로 IP와 세션 각각 분당 30회까지 허용한다. 초과 시 D1 조회 전에 429와 `Retry-After: 60`을 반환한다. 운영에서는 [Cloudflare Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) 바인딩 `VIP_RATE_LIMIT`을 별도 namespace_id로 설정한다(`simple.limit=30`, `simple.period=60`). 바인딩이 없을 때는 Worker 인스턴스별 메모리에서 최대 4,096개 키로 제한하며 인스턴스 간 합산되지 않는다.
+
 ## 운영 연결 전 확인
 
 1. 전용 D1에 schema.sql을 적용하고 DB 바인딩을 연결한다. index.js는 nodejs_compat 환경에서 사용한다. 경로는 korenart.kr/api/promo/* 및 gameok.net/vip와 /vip/에 연결한다. VIP 웹 혜택용 경로는 아래 별도 항목을 확인한다. 단축 주소는 기존 포괄 리디렉션보다 먼저 처리해야 한다. URL 쿼리를 접근 로그에서 제외하고 VIP 경로와 API를 캐시하지 않는다. 일일 scheduled 작업으로 만료 정보를 정리한다.
