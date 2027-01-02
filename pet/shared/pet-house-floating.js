@@ -464,7 +464,7 @@
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
     tag.fetchPriority='high';
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-1f4d5ec100ee6c74';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -873,6 +873,61 @@
   var TK_SNACK_FULL = { ko: '간식 {N}개', en: '{N} treats', ja: 'おやつ {N}個', zh: '點心 {N}份', de: '{N} Leckerlis', fr: '{N} friandises', es: '{N} golosinas' };
   var TK_SNACK_FULL_WAIT = { ko: '간식', en: 'Treats', ja: 'おやつ', zh: '點心', de: 'Leckerlis', fr: 'Friandises', es: 'Golosinas' };
   function tkLabel() { return TK_FREE[LANG] || TK_FREE.en; }
+  // Display only. Never supply a feed id or authorize actions from storage.
+  const snackTokenKey='korenart_member_token_v1';
+  const snackCacheKey='kp_snack_count_v1_'+LANG;
+  let snackSession='', snackDigest=null;
+  function currentSession(){
+    try{return localStorage.getItem(snackTokenKey)||'';}catch(_){return '';}
+  }
+  function bindCount(){
+    const session=currentSession();
+    if(session===snackSession)return;
+    snackSession=session;
+    snackDigest=null;
+    if(!session){
+      try{localStorage.removeItem(snackCacheKey);}catch(_){}
+      return;
+    }
+    if(!global.crypto?.subtle)return;
+    const job=crypto.subtle.digest('SHA-256',new TextEncoder().encode('snack:'+LANG+':'+session))
+      .then(bytes=>Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join(''))
+      .catch(()=>null);
+    snackDigest=job;
+    job.then(digest=>{
+      if(job!==snackDigest || session!==currentSession())return;
+      if(digest){job.key=digest;syncTicket();}
+    });
+  }
+  function lastCount(){
+    try{
+      if(!snackDigest?.key || snackSession!==currentSession())return null;
+      const c=JSON.parse(localStorage.getItem(snackCacheKey));
+      const age=Date.now()-c.at;
+      if(c.key===snackDigest.key && age>=0 && age<86400000 && Number.isSafeInteger(c.n) && c.n>=0)return c.n;
+    }catch(_){}
+    return null;
+  }
+  function rememberCount(e){
+    bindCount();
+    const data=e.detail;
+    if(!snackDigest || data?.lang!==LANG)return;
+    const job=snackDigest;
+    job.then(hash=>{
+      if(!hash || job!==snackDigest || snackSession!==currentSession())return;
+      try{
+        if(data.clear)localStorage.removeItem(snackCacheKey);
+        else if(data.verified && Number.isSafeInteger(data.remaining) && data.remaining>=0)
+          localStorage.setItem(snackCacheKey,JSON.stringify({key:hash,n:data.remaining,at:Date.now()}));
+      }catch(_){}
+      syncTicket();
+    });
+  }
+  bindCount();
+  global.addEventListener('kp:snack-state',rememberCount);
+  global.addEventListener('storage',e=>{
+    if(!e.key || e.key===snackTokenKey || e.key===snackCacheKey)syncTicket();
+  });
   function snackCount() {
     try {
       var sn = global.KPPetSnacks;
@@ -886,12 +941,13 @@
   function syncTicket() {
     try {
       if (!elTicket) return;
+      bindCount();
       var info = tkBalance();
       var logged = false;
       try { logged = !!localStorage.getItem('korenart_member_token_v1'); } catch (e0) {}
       var label, fullLabel;
       if (logged) {
-        var sc = snackCount();
+        var live = snackCount(), sc = live==null ? lastCount() : live;
         label = (sc != null) ? String(TK_SNACK[LANG] || TK_SNACK.en).replace('{N}', String(sc)) : (TK_SNACK_WAIT[LANG] || TK_SNACK_WAIT.en);
         fullLabel = '🦴 ' + ((sc != null) ? String(TK_SNACK_FULL[LANG] || TK_SNACK_FULL.en).replace('{N}', String(sc)) : (TK_SNACK_FULL_WAIT[LANG] || TK_SNACK_FULL_WAIT.en));
       } else {
@@ -899,7 +955,7 @@
         fullLabel = label;
       }
       elTicket.classList.remove('kphf-word');
-      const stale=logged && global.KPPetSnacks?.needsRefresh?.();
+      const stale=logged && ((live==null && sc!=null) || global.KPPetSnacks?.needsRefresh?.());
       if(stale){
         const hint={ko:'최근 확인한 수량 · 눌러서 다시 확인',en:'Last count · tap to refresh',ja:'前回の個数・タップで再確認',zh:'上次確認的數量・點一下重新整理',de:'Letzter Stand · antippen zum Aktualisieren',fr:'Dernier relevé · touche pour actualiser',es:'Última consulta · toca para actualizar'};
         if(sc==null)label='🦴 ↻';
@@ -910,11 +966,10 @@
       elTicket.classList.toggle('is-vip', !!info.vip);
       elTicket.setAttribute('aria-label', fullLabel);
       elTicket.setAttribute('title', fullLabel);
-      elTicket.setAttribute('data-snack-n', String(scNorm()));
+      elTicket.setAttribute('data-snack-n', logged && sc!=null ? String(sc) : '');
       elTicket.removeAttribute('data-ticket-n');
     } catch (e) {}
   }
-  function scNorm() { var v = snackCount(); return v == null ? '' : String(v); }
   global.addEventListener('kp:snack-state', syncTicket);
 
   function doFeed() {
