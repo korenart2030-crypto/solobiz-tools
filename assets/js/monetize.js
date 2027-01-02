@@ -266,6 +266,15 @@
   var path = location.pathname;
   var qs = new URLSearchParams(location.search);
   var DBG = qs.get("mz") === "debug";   /* ?mz=debug 로 상태를 눈으로 확인 */
+  /* ===== 2027-01-02 P1-2 — 책·웹툰 리더 웹 열람 전권 100% 무료 개방 스위치 =====
+     확정 규칙 #128262·#128281·#128284·#128294·#128321: 웹 화면 열람(/read/{slug}/)은 가입·결제 없이 100% 무료.
+     true 이면 모든 /read/{slug}/ 리더(2027-01-02 실측 617개 · 그중 기존 잠금 392개)가 기존 '무료 책(data-full-reader=1)' 리더 모드(C.free)로 열린다:
+       · 앞 30%(일반)·앞 40%(웹툰) 잠금 .mz-off · #mz-gate 잠금 모달 · 상단 진행 바(.mz-progress) · 목차 🔒 전부 없음
+       · 정적 HTML의 data-full-reader / mz-off 는 건드리지 않는다 (여기서만 해제)
+     ※ 정품 PDF/EPUB 다운로드·Worker 권한 검증·결제(store/assets/js/email-gate.js · /store/free ZIP ·
+       member.fn1.js · ticket-loop.js · sub-modal)는 이 파일과 무관하며 한 줄도 바꾸지 않는다.
+     false 로 되돌리면 즉시 옛 잠금 모드(앞 30/40%)로 복귀한다. */
+  var WEB_READ_ALL_FREE = true;
 
   /* ---------- 무광고 구독(ad_free) 모드 (2026-12-21) ----------
      · 회원 API member.ad_free === true 이면 사이트 전체의 디스플레이 광고(ins.adsbygoogle)·제휴 광고·
@@ -408,7 +417,7 @@
       return c;
     }
     if ((m = path.match(/^\/read\/([a-z0-9-]+)\/(?:index\.html)?$/))) {
-      c.slug = m[1]; c.page = "read"; c.free = document.documentElement.dataset.fullReader === "1" || isFreeSlug(m[1]);
+      c.slug = m[1]; c.page = "read"; c.free = WEB_READ_ALL_FREE || document.documentElement.dataset.fullReader === "1" || isFreeSlug(m[1]);
       /* W153 W152-05: de/fr/es 리더 안전 부착 — 게이트/잠금 없이 제휴·광고만 (속성 1개로 제어) */
       /* 리더는 URL에 언어가 없으므로 <html lang>을 따른다 — 일본어·영어·중문 리더에서
          한국어 쿠팡 링크가 나오지 않게 언어별 제휴(ko=쿠팡 / 그 외=Amazon solobiztools-20)만 쓴다 */
@@ -4645,6 +4654,13 @@
     if (freeReader) {
       GATE.active = false;
       GATE.unlocked = true;
+      /* 웹툰 리더는 잠긴 회차 그림·회차 머리말이 HTML에 정적으로 class="mz-off" 로 박혀 있다.
+         무료 개방 스위치가 켜졌을 때만 그 정적 잠금을 걷어 전권을 보여 준다(HTML 파일은 그대로). */
+      if (WEB_READ_ALL_FREE) {
+        try {
+          [].slice.call(document.querySelectorAll(".mz-off")).forEach(function (el) { el.classList.remove("mz-off"); });
+        } catch (eRO) {}
+      }
       syncReaderAccess();
       return;
     }
