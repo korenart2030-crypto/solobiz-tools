@@ -6,8 +6,10 @@
    · 설정: /play/gift/creators.json (크리에이터별 enabled · 이름 · 유튜브 주소)
    · 상태: active(enabled:true) · preview(?preview=1 + preview:true, 비공개 데모)
            disabled(아직 준비 중) · notfound · error  — 가짜 성공 표시 없음
-   · 등록 API: KPCreatorGiftConfig.apiBase 가 비어 있으면 mock/준비 중 안내만
-               표시하고 이메일을 저장·전송하지 않는다. (creator_60d 미배포)
+   · 등록 API: GET  {apiBase}/gift/info?slug={slug}   — 채널명·돌아가기 URL·D-day·남은 비율
+               POST {apiBase}/gift/claim {slug,email,lang} — 확인 메일 발송(더블 옵트인)
+               POST {apiBase}/gift/claim {token}          — 60일 무료 구독 확정 + 세션 쿠키
+               apiBase 기본값 '/api' (같은 출처 korenart.kr). 빈 문자열이면 mock(준비 중) 안내만.
    · 7개국(ko·en·ja·zh-Hant·de·fr·es) 현지화. de=du · fr=tu · es=tú.
    ========================================================================== */
 (function (w, d) {
@@ -16,7 +18,7 @@
 
   var CFG = w.KPCreatorGiftConfig = w.KPCreatorGiftConfig || {};
   CFG.creatorsUrl = CFG.creatorsUrl || '/play/gift/creators.json';
-  if (typeof CFG.apiBase !== 'string') CFG.apiBase = '';
+  if (typeof CFG.apiBase !== 'string') CFG.apiBase = '/api';
 
   var VERSION = '20270102a';
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
@@ -30,7 +32,7 @@
       htmlLang: 'ko',
       brand: '평생 놀이터',
       title: '{ch}님 시청자 한정 — 2달 무료 구독 | 평생 놀이터',
-      meta: '{ch}에서 오신 분 한정 보상 선물. 카드 등록 0원, 자동결제 0원으로 2달(60일) 무료 구독을 등록하세요. 클릭 후 30일 이내 등록 시 등록일부터 60일 무료.',
+      meta: '{ch}에서 오신 분 한정 보상 선물. 다양한 콘텐츠를 무료로 이용! 자동결제 0원으로 2달(60일) 무료 구독을 등록하세요. 클릭 후 30일 이내 등록 시 등록일부터 60일 무료.',
       skip: '본문으로 건너뛰기',
       loading: '불러오는 중…',
       loadErrorTitle: '페이지를 불러오지 못했어요',
@@ -42,9 +44,9 @@
       back: '{ch}님 유튜브로 돌아가기',
       badge: '{ch}에서 오신 분 한정 보상 선물',
       h1: '{ch}에서 오신 분 한정 — 2달 한정 무료 구독 등록 (전원 100%)',
-      value: '₩5,800 상당 · 카드 등록 0원 · 자동결제 0원',
+      value: '₩5,800 상당 · 다양한 콘텐츠를 무료로 이용! · 자동결제 0원',
       trust: [
-        ['카드 등록 0원', '카드 정보를 받지 않아요.'],
+        ['다양한 콘텐츠를 무료로 이용!', '광고 없는 웹·게임·사주·반려친구를 60일 동안 무료로 이용하세요.'],
         ['자동결제 0원', '60일이 끝나도 자동으로 결제되지 않아요.'],
         ['클릭 후 30일 이내 등록', '등록일부터 60일(2달) 무료로 시작해요.']
       ],
@@ -83,14 +85,29 @@
       boomText: '{ch}님과 저희는 역할이 달라요. 시청자가 보고 싶은 건 {ch}님의 생생한 목소리와 해설이고, 평생 놀이터는 그 이야기를 듣고 직접 손으로 체험하는 무대예요. 언제든 위 버튼으로 {ch}님 유튜브로 돌아갈 수 있어요.',
       footBrand: '평생 놀이터 · gameok.net · help@gameok.net',
       previewTag: '미리보기 모드 (비공개)',
-      langLabel: '언어'
+      langLabel: '언어',
+      deadline: '등록 마감 D-{dday}',
+      slots: '남은 자리 {pct}%',
+      statusPending: '이메일로 확인 링크를 보냈어요. 15분 안에 메일의 링크를 눌러 등록을 마쳐 주세요.',
+      statusVerifySuccess: '이메일 확인이 끝났어요. 지금부터 60일 동안 무료 혜택을 이용하실 수 있어요!',
+      statusVerifyFail: '확인 링크가 만료되었거나 올바르지 않아요. 이메일을 다시 입력해 주세요.',
+      statusAlready: '이미 등록된 이메일이에요. 1계정 1회만 등록할 수 있어요.',
+      statusFull: '준비된 수량이 모두 소진되었어요.',
+      statusClosed: '등록 기간(30일)이 끝났어요.',
+      statusRate: '잠시 후 다시 시도해 주세요.',
+      closedTitle: '등록 기간이 끝났어요',
+      closedText: '링크를 처음 클릭한 날부터 30일이 지나 이 링크의 등록이 마감되었어요.',
+      fullTitle: '준비된 수량이 모두 소진되었어요',
+      fullText: '{ch}에서 오신 분을 위한 준비 수량이 모두 소진되었어요. 다음 기회에 다시 만나요.',
+      verifyDoneTitle: '2달 무료 구독 등록이 완료됐어요!',
+      verifyFailTitle: '확인 링크를 확인하지 못했어요'
     },
 
     en: {
       htmlLang: 'en',
       brand: 'Forever Arcade',
       title: 'For {ch} viewers only — 2 months of free subscription | Forever Arcade',
-      meta: 'A limited reward gift for visitors from {ch}. Register for 2 months (60 days) of free subscription with $0 card details and $0 auto-charge. Register within 30 days of clicking, and your 60 free days start on the day you register.',
+      meta: 'A limited reward gift for visitors from {ch}. Enjoy varied content free! Register for 2 months (60 days) of free subscription with $0 auto-charge. Register within 30 days of clicking, and your 60 free days start on the day you register.',
       skip: 'Skip to content',
       loading: 'Loading…',
       loadErrorTitle: 'We couldn’t load this page',
@@ -102,9 +119,9 @@
       back: 'Back to {ch} on YouTube',
       badge: 'A limited reward gift for visitors from {ch}',
       h1: 'For visitors from {ch} only — 2-month free subscription sign-up (100% of you)',
-      value: 'Worth $4.40 · $0 card required · $0 auto-charge',
+      value: 'Worth $4.40 · Enjoy varied content free! · $0 auto-charge',
       trust: [
-        ['$0 card required', 'We never ask for your card details.'],
+        ['Enjoy varied content free!', 'Enjoy ad-free web, games, saju and your pet companion free for 60 days.'],
         ['$0 auto-charge', 'Nothing is charged automatically after 60 days.'],
         ['Register within 30 days of clicking', 'Your 60 free days (2 months) start on the day you register.']
       ],
@@ -143,14 +160,29 @@
       boomText: '{ch} and we play different roles. Viewers come to {ch} for the lively voice and commentary; Forever Arcade is simply the hands-on playground where they try things themselves. You can return to {ch} on YouTube anytime with the button above.',
       footBrand: 'Forever Arcade · gameok.net · help@gameok.net',
       previewTag: 'Preview mode (private)',
-      langLabel: 'Language'
+      langLabel: 'Language',
+      deadline: 'Sign-up closes D-{dday}',
+      slots: 'Slots left {pct}%',
+      statusPending: 'We’ve sent a confirmation link to your email. Tap it within 15 minutes to finish.',
+      statusVerifySuccess: 'Your email is confirmed. Your 60 days of free benefits start now!',
+      statusVerifyFail: 'This confirmation link has expired or is invalid. Please enter your email again.',
+      statusAlready: 'This email is already registered. One sign-up per account.',
+      statusFull: 'All available spots have been claimed.',
+      statusClosed: 'The 30-day sign-up window has closed.',
+      statusRate: 'Please try again in a moment.',
+      closedTitle: 'The sign-up window has closed',
+      closedText: 'Sign-ups for this link closed 30 days after the first click.',
+      fullTitle: 'All spots have been claimed',
+      fullText: 'All the spots prepared for visitors from {ch} have been claimed. See you next time.',
+      verifyDoneTitle: 'Your 2 months free are now active!',
+      verifyFailTitle: 'We couldn’t confirm this link'
     },
 
     ja: {
       htmlLang: 'ja',
       brand: '生涯あそび場',
       title: '{ch}さまの視聴者限定 — 2か月無料サブスク | 生涯あそび場',
-      meta: '{ch}からお越しの方限定の特別ギフト。カード登録 0円・自動課金 0円で2か月（60日）の無料サブスクを登録できます。クリックから30日以内に登録すると、登録日から60日間無料です。',
+      meta: '{ch}からお越しの方限定の特別ギフト。多彩なコンテンツを無料で利用！自動課金 0円で2か月（60日）の無料サブスクを登録できます。クリックから30日以内に登録すると、登録日から60日間無料です。',
       skip: '本文へスキップ',
       loading: '読み込み中…',
       loadErrorTitle: 'ページを読み込めませんでした',
@@ -162,9 +194,9 @@
       back: '{ch}さんのYouTubeに戻る',
       badge: '{ch}からお越しの方限定の特別ギフト',
       h1: '{ch}からお越しの方限定 — 2か月限定無料サブスク登録（全員100%）',
-      value: '¥720相当 · カード登録 0円 · 自動課金 0円',
+      value: '¥720相当 · 多彩なコンテンツを無料で利用！ · 自動課金 0円',
       trust: [
-        ['カード登録 0円', 'カード情報は一切お聞きしません。'],
+        ['多彩なコンテンツを無料で利用！', '広告なしのWeb・ゲーム・四柱・おやつを60日間無料でご利用いただけます。'],
         ['自動課金 0円', '60日が終わっても自動で課金されません。'],
         ['クリックから30日以内に登録', '登録日から60日間（2か月）無料で使えます。']
       ],
@@ -203,14 +235,29 @@
       boomText: '{ch}さんと私たちは役割が違います。視聴者が見たいのは{ch}さんの生きた声と解説で、生涯あそび場はその話を聞いて実際に手を動かして試す場所です。上のボタンからいつでも{ch}さんのYouTubeに戻れます。',
       footBrand: '生涯あそび場 · gameok.net · help@gameok.net',
       previewTag: 'プレビューモード（非公開）',
-      langLabel: '言語'
+      langLabel: '言語',
+      deadline: '登録締切 D-{dday}',
+      slots: '残り枠 {pct}%',
+      statusPending: '確認リンクをメールで送りました。15分以内にメールのリンクを押して登録を完了してください。',
+      statusVerifySuccess: 'メール確認が完了しました。今から60日間、無料特典をご利用いただけます！',
+      statusVerifyFail: '確認リンクの有効期限が切れているか、正しくありません。メールアドレスをもう一度入力してください。',
+      statusAlready: 'すでに登録済みのメールアドレスです。1アカウント1回までです。',
+      statusFull: '用意された枠がすべてなくなりました。',
+      statusClosed: '登録期間（30日）が終了しました。',
+      statusRate: 'しばらくしてからもう一度お試しください。',
+      closedTitle: '登録期間が終了しました',
+      closedText: 'リンクを最初にクリックした日から30日が過ぎたため、このリンクの登録は終了しました。',
+      fullTitle: '用意された枠がなくなりました',
+      fullText: '{ch}からお越しの方のための枠がすべてなくなりました。また次の機会に。',
+      verifyDoneTitle: '2か月無料サブスクの登録が完了しました！',
+      verifyFailTitle: '確認リンクを確認できませんでした'
     },
 
     zh: {
       htmlLang: 'zh-Hant',
       brand: '終身遊樂場',
       title: '{ch} 觀眾限定 — 2 個月免費訂閱 | 終身遊樂場',
-      meta: '從 {ch} 來的觀眾限定獎勵禮物。信用卡註冊 NT$0、自動扣款 NT$0，即可註冊 2 個月（60 天）免費訂閱。點擊後 30 天內註冊，從註冊當天起免費 60 天。',
+      meta: '從 {ch} 來的觀眾限定獎勵禮物。多元內容免費使用！自動扣款 NT$0，即可註冊 2 個月（60 天）免費訂閱。點擊後 30 天內註冊，從註冊當天起免費 60 天。',
       skip: '跳至主要內容',
       loading: '載入中…',
       loadErrorTitle: '無法載入此頁面',
@@ -222,9 +269,9 @@
       back: '回到 {ch} 的 YouTube',
       badge: '從 {ch} 來的觀眾限定獎勵禮物',
       h1: '從 {ch} 來的觀眾限定 — 2 個月限定免費訂閱註冊（全員 100%）',
-      value: '價值 NT$160 · 信用卡註冊 NT$0 · 自動扣款 NT$0',
+      value: '價值 NT$160 · 多元內容免費使用！ · 自動扣款 NT$0',
       trust: [
-        ['信用卡註冊 NT$0', '我們完全不會索取你的信用卡資料。'],
+        ['多元內容免費使用！', '無廣告的網頁、遊戲、八字與寵物夥伴，60 天內免費使用。'],
         ['自動扣款 NT$0', '60 天結束後，不會自動扣款。'],
         ['點擊後 30 天內註冊', '從註冊當天起，免費使用 60 天（2 個月）。']
       ],
@@ -263,14 +310,29 @@
       boomText: '{ch} 和我們的角色不同。觀眾想聽的是 {ch} 充滿活力的聲音與講解，終身遊樂場只是讓大家聽完之後親手試玩的舞台。隨時都可以按上面的按鈕回到 {ch} 的 YouTube。',
       footBrand: '終身遊樂場 · gameok.net · help@gameok.net',
       previewTag: '預覽模式（未公開）',
-      langLabel: '語言'
+      langLabel: '語言',
+      deadline: '註冊截止 D-{dday}',
+      slots: '剩餘名額 {pct}%',
+      statusPending: '我們已把確認連結寄到你的電子郵件，請在 15 分鐘內點開連結完成註冊。',
+      statusVerifySuccess: '電子郵件確認完成，從現在起 60 天內可以使用免費權益！',
+      statusVerifyFail: '確認連結已過期或不正確，請重新輸入電子郵件。',
+      statusAlready: '這個電子郵件已經註冊過，每個帳號限 1 次。',
+      statusFull: '準備的名額已全部用完。',
+      statusClosed: '註冊期間（30 天）已結束。',
+      statusRate: '請稍後再試一次。',
+      closedTitle: '註冊期間已結束',
+      closedText: '從第一次點擊連結當天起已過 30 天，這個連結的註冊已截止。',
+      fullTitle: '名額已全部用完',
+      fullText: '為 {ch} 觀眾準備的名額已全部用完，下次再見。',
+      verifyDoneTitle: '2 個月免費訂閱註冊完成！',
+      verifyFailTitle: '無法確認這個連結'
     },
 
     de: {
       htmlLang: 'de',
       brand: 'Lebenslanger Lern- & Spielplatz',
       title: 'Nur für Zuschauer von {ch} — 2 Monate Gratis-Abo | Lebenslanger Lern- & Spielplatz',
-      meta: 'Ein begrenztes Dankeschön-Geschenk für Besucher von {ch}. Registriere dich für 2 Monate (60 Tage) Gratis-Abo – 0 € Karte, 0 € automatische Abbuchung. Registriere dich binnen 30 Tagen nach dem Klick, dann starten deine 60 Gratis-Tage am Tag der Registrierung.',
+      meta: 'Ein begrenztes Dankeschön-Geschenk für Besucher von {ch}. Vielfältige Inhalte gratis! Registriere dich für 2 Monate (60 Tage) Gratis-Abo – 0 € automatische Abbuchung. Registriere dich binnen 30 Tagen nach dem Klick, dann starten deine 60 Gratis-Tage am Tag der Registrierung.',
       skip: 'Zum Inhalt springen',
       loading: 'Wird geladen…',
       loadErrorTitle: 'Die Seite konnte nicht geladen werden',
@@ -282,9 +344,9 @@
       back: 'Zurück zu {ch} auf YouTube',
       badge: 'Ein begrenztes Dankeschön-Geschenk für Besucher von {ch}',
       h1: 'Nur für Besucher von {ch} — 2 Monate Gratis-Abo registrieren (alle 100 %)',
-      value: '4,20 € Wert · 0 € Karte · 0 € automatische Abbuchung',
+      value: '4,20 € Wert · Vielfältige Inhalte gratis! · 0 € automatische Abbuchung',
       trust: [
-        ['0 € Kartenangabe', 'Wir fragen nie nach deinen Kartendaten.'],
+        ['Vielfältige Inhalte gratis!', 'Werbefreies Web, Spiele, Saju und deinen Tier-Begleiter 60 Tage lang gratis nutzen.'],
         ['0 € automatische Abbuchung', 'Nach 60 Tagen wird nichts automatisch abgebucht.'],
         ['Binnen 30 Tagen nach dem Klick registrieren', 'Deine 60 Gratis-Tage (2 Monate) starten am Tag der Registrierung.']
       ],
@@ -323,14 +385,29 @@
       boomText: '{ch} und wir haben unterschiedliche Rollen. Deine Zuschauer schauen wegen deiner lebendigen Stimme und deiner Kommentare; der Lebenslange Lern- & Spielplatz ist nur die Spielwiese zum direkten Ausprobieren. Mit dem Button oben kommst du jederzeit zurück zu {ch} auf YouTube.',
       footBrand: 'Lebenslanger Lern- & Spielplatz · gameok.net · help@gameok.net',
       previewTag: 'Vorschaumodus (privat)',
-      langLabel: 'Sprache'
+      langLabel: 'Sprache',
+      deadline: 'Anmeldeschluss D-{dday}',
+      slots: 'Plätze übrig {pct} %',
+      statusPending: 'Wir haben dir einen Bestätigungslink per E-Mail geschickt. Tippe ihn innerhalb von 15 Minuten an, um fertig zu werden.',
+      statusVerifySuccess: 'Deine E-Mail ist bestätigt. Deine 60 Gratis-Tage starten jetzt!',
+      statusVerifyFail: 'Dieser Bestätigungslink ist abgelaufen oder ungültig. Bitte gib deine E-Mail noch einmal ein.',
+      statusAlready: 'Diese E-Mail ist bereits registriert. Eine Registrierung pro Konto.',
+      statusFull: 'Alle verfügbaren Plätze sind vergeben.',
+      statusClosed: 'Die 30-tägige Anmeldefrist ist abgelaufen.',
+      statusRate: 'Bitte versuche es gleich noch einmal.',
+      closedTitle: 'Die Anmeldefrist ist abgelaufen',
+      closedText: 'Die Anmeldung über diesen Link ist 30 Tage nach dem ersten Klick abgelaufen.',
+      fullTitle: 'Alle Plätze sind vergeben',
+      fullText: 'Alle Plätze für Besucher von {ch} sind vergeben. Bis zum nächsten Mal.',
+      verifyDoneTitle: 'Dein 2-Monats-Gratis-Abo ist aktiv!',
+      verifyFailTitle: 'Der Link konnte nicht bestätigt werden'
     },
 
     fr: {
       htmlLang: 'fr',
       brand: 'Apprendre et jouer toute la vie',
       title: 'Réservé aux spectateurs de {ch} — 2 mois d’abonnement gratuit | Apprendre et jouer toute la vie',
-      meta: 'Un cadeau de bienvenue réservé aux visiteurs de {ch}. Inscris-toi pour 2 mois (60 jours) d’abonnement gratuit : 0 € de carte, 0 € de prélèvement automatique. Inscris-toi dans les 30 jours après le clic, et tes 60 jours gratuits commencent le jour de l’inscription.',
+      meta: 'Un cadeau de bienvenue réservé aux visiteurs de {ch}. Contenus variés gratuits ! Inscris-toi pour 2 mois (60 jours) d’abonnement gratuit : 0 € de prélèvement automatique. Inscris-toi dans les 30 jours après le clic, et tes 60 jours gratuits commencent le jour de l’inscription.',
       skip: 'Aller au contenu',
       loading: 'Chargement…',
       loadErrorTitle: 'Impossible de charger cette page',
@@ -342,9 +419,9 @@
       back: 'Retour sur la chaîne YouTube de {ch}',
       badge: 'Un cadeau de bienvenue réservé aux visiteurs de {ch}',
       h1: 'Réservé aux visiteurs de {ch} — inscris-toi pour 2 mois d’abonnement gratuit (tous à 100 %)',
-      value: '4,20 € de valeur · 0 € de carte · 0 € de prélèvement automatique',
+      value: '4,20 € de valeur · Contenus variés gratuits ! · 0 € de prélèvement automatique',
       trust: [
-        ['0 € de carte bancaire', 'On ne te demande jamais tes coordonnées bancaires.'],
+        ['Contenus variés gratuits !', 'Profite sans pub du web, des jeux, du saju et de ton compagnon pendant 60 jours.'],
         ['0 € de prélèvement automatique', 'Rien n’est prélevé automatiquement après les 60 jours.'],
         ['Inscris-toi dans les 30 jours après le clic', 'Tes 60 jours gratuits (2 mois) commencent le jour de l’inscription.']
       ],
@@ -383,14 +460,29 @@
       boomText: '{ch} et nous, on a des rôles différents. Ton public regarde {ch} pour la voix vivante et les commentaires ; Apprendre et jouer toute la vie, c’est juste le terrain où chacun essaie lui-même. Avec le bouton ci-dessus, tu peux revenir à tout moment sur la chaîne YouTube de {ch}.',
       footBrand: 'Apprendre et jouer toute la vie · gameok.net · help@gameok.net',
       previewTag: 'Mode aperçu (privé)',
-      langLabel: 'Langue'
+      langLabel: 'Langue',
+      deadline: 'Clôture des inscriptions D-{dday}',
+      slots: 'Places restantes {pct} %',
+      statusPending: 'On t’a envoyé un lien de confirmation par e-mail. Appuie dessus dans les 15 minutes pour terminer.',
+      statusVerifySuccess: 'Ton e-mail est confirmé. Tes 60 jours d’avantages gratuits commencent maintenant !',
+      statusVerifyFail: 'Ce lien de confirmation a expiré ou n’est pas valide. Saisis ton e-mail à nouveau.',
+      statusAlready: 'Cet e-mail est déjà inscrit. Une seule inscription par compte.',
+      statusFull: 'Toutes les places disponibles ont été prises.',
+      statusClosed: 'La période d’inscription de 30 jours est terminée.',
+      statusRate: 'Réessaie dans un instant.',
+      closedTitle: 'La période d’inscription est terminée',
+      closedText: 'Les inscriptions via ce lien sont closes 30 jours après le premier clic.',
+      fullTitle: 'Toutes les places ont été prises',
+      fullText: 'Toutes les places prévues pour les visiteurs de {ch} ont été prises. À la prochaine !',
+      verifyDoneTitle: 'Ton abonnement gratuit 2 mois est actif !',
+      verifyFailTitle: 'Impossible de confirmer ce lien'
     },
 
     es: {
       htmlLang: 'es',
       brand: 'Aprende y juega toda la vida',
       title: 'Solo para espectadores de {ch} — 2 meses de suscripción gratis | Aprende y juega toda la vida',
-      meta: 'Un regalo de bienvenida solo para quienes vienen de {ch}. Regístrate para 2 meses (60 días) de suscripción gratis: 0 € de tarjeta y 0 € de cargo automático. Regístrate dentro de los 30 días tras el clic y tus 60 días gratis empiezan el día del registro.',
+      meta: 'Un regalo de bienvenida solo para quienes vienen de {ch}. ¡Contenido variado gratis! Regístrate para 2 meses (60 días) de suscripción gratis: 0 € de cargo automático. Regístrate dentro de los 30 días tras el clic y tus 60 días gratis empiezan el día del registro.',
       skip: 'Saltar al contenido',
       loading: 'Cargando…',
       loadErrorTitle: 'No se pudo cargar esta página',
@@ -402,9 +494,9 @@
       back: 'Volver al YouTube de {ch}',
       badge: 'Un regalo de bienvenida solo para quienes vienen de {ch}',
       h1: 'Solo para quienes vienen de {ch} — regístrate para 2 meses de suscripción gratis (todos al 100 %)',
-      value: '4,20 € de valor · 0 € de tarjeta · 0 € de cargo automático',
+      value: '4,20 € de valor · ¡Contenido variado gratis! · 0 € de cargo automático',
       trust: [
-        ['0 € de tarjeta', 'Nunca te pedimos los datos de tu tarjeta.'],
+        ['¡Contenido variado gratis!', 'Disfruta 60 días gratis del web sin anuncios, juegos, saju y tu compañero.'],
         ['0 € de cargo automático', 'No se cobra nada automáticamente al terminar los 60 días.'],
         ['Regístrate dentro de los 30 días tras el clic', 'Tus 60 días gratis (2 meses) empiezan el día en que te registras.']
       ],
@@ -443,18 +535,35 @@
       boomText: '{ch} y nosotros tenemos papeles distintos. Tu audiencia te ve por tu voz viva y tus comentarios; Aprende y juega toda la vida es solo el sitio donde tu audiencia lo prueba en persona. Puedes volver a tu canal de {ch} en YouTube cuando quieras con el botón de arriba.',
       footBrand: 'Aprende y juega toda la vida · gameok.net · help@gameok.net',
       previewTag: 'Modo vista previa (privado)',
-      langLabel: 'Idioma'
+      langLabel: 'Idioma',
+      deadline: 'Cierre de registro D-{dday}',
+      slots: 'Lugares restantes {pct} %',
+      statusPending: 'Te hemos enviado un enlace de confirmación por correo. Púlsalo en los próximos 15 minutos para terminar.',
+      statusVerifySuccess: 'Tu correo está confirmado. ¡Tus 60 días de ventajas gratis empiezan ahora!',
+      statusVerifyFail: 'Este enlace de confirmación ha caducado o no es válido. Vuelve a escribir tu correo.',
+      statusAlready: 'Este correo ya está registrado. Un solo registro por cuenta.',
+      statusFull: 'Se han agotado todas las plazas disponibles.',
+      statusClosed: 'El plazo de registro de 30 días ha terminado.',
+      statusRate: 'Inténtalo de nuevo en un momento.',
+      closedTitle: 'El plazo de registro ha terminado',
+      closedText: 'El registro con este enlace se cerró 30 días después del primer clic.',
+      fullTitle: 'Se agotaron todas las plazas',
+      fullText: 'Se agotaron todas las plazas para quienes vienen de {ch}. ¡Hasta la próxima!',
+      verifyDoneTitle: '¡Tu suscripción gratis de 2 meses ya está activa!',
+      verifyFailTitle: 'No pudimos confirmar este enlace'
     }
   };
 
   /* ── 상태 ───────────────────────────────────────────────────────────────── */
-  var state = { lang: 'ko', slug: '', entry: null, mode: 'loading', preview: false };
+  var state = { lang: 'ko', slug: '', entry: null, mode: 'loading', preview: false, info: null, verify: '' };
   var viewSent = {};
 
   /* ── 도우미 ─────────────────────────────────────────────────────────────── */
   function $(id) { return d.getElementById(id); }
   function txt(el, s) { if (el) el.textContent = s == null ? '' : String(s); }
   function fmt(s, ch) { return String(s == null ? '' : s).split('{ch}').join(ch == null ? '' : String(ch)); }
+  function fmtNum(s, n) { return String(s == null ? '' : s).split('{dday}').join(String(n)).split('{pct}').join(String(n)); }
+  function apiUrl() { return String(CFG.apiBase || '/api').replace(/\/+$/, ''); }
   function qp(name) { try { return new URLSearchParams(w.location.search).get(name) || ''; } catch (e) { return ''; } }
   function metaDesc() { return d.querySelector('meta[name="description"]'); }
 
@@ -529,6 +638,10 @@
     var headTitle;
     if (active) headTitle = fmt(T.title, ch);
     else if (state.mode === 'disabled') headTitle = T.disabledTitle + ' | ' + T.brand;
+    else if (state.mode === 'closed') headTitle = T.closedTitle + ' | ' + T.brand;
+    else if (state.mode === 'full') headTitle = T.fullTitle + ' | ' + T.brand;
+    else if (state.mode === 'verified') headTitle = T.verifyDoneTitle + ' | ' + T.brand;
+    else if (state.mode === 'verifyfail') headTitle = T.verifyFailTitle + ' | ' + T.brand;
     else if (state.mode === 'error') headTitle = T.loadErrorTitle + ' | ' + T.brand;
     else headTitle = T.notFoundTitle + ' | ' + T.brand;
     d.title = headTitle;
@@ -657,7 +770,12 @@
       inp.removeAttribute('aria-invalid');
     }
     txt($('kpgSubmit'), T.button);
-    txt($('kpgFormNote'), T.formNote);
+    var note = T.formNote;
+    if (state.info && state.info.state === 'open') {
+      if (typeof state.info.days_left === 'number') note += ' · ' + fmtNum(T.deadline, state.info.days_left);
+      if (typeof state.info.remaining_pct === 'number') note += ' · ' + fmtNum(T.slots, state.info.remaining_pct);
+    }
+    txt($('kpgFormNote'), note);
     txt($('kpgExclMini'), T.exclMini);
 
     txt($('kpgInclTitle'), T.inclTitle);
@@ -696,6 +814,24 @@
       title = T.disabledTitle;
       text = fmt(T.disabledText, ch);
       url = safeYoutube(state.entry && state.entry.youtube_url);
+    } else if (state.mode === 'closed') {
+      ic = '⌛';
+      title = T.closedTitle;
+      text = T.closedText;
+      url = safeYoutube(state.entry && state.entry.youtube_url);
+    } else if (state.mode === 'full') {
+      ic = '🎁';
+      title = T.fullTitle;
+      text = fmt(T.fullText, ch);
+      url = safeYoutube(state.entry && state.entry.youtube_url);
+    } else if (state.mode === 'verified') {
+      ic = '🎉';
+      title = T.verifyDoneTitle;
+      text = T.statusVerifySuccess;
+    } else if (state.mode === 'verifyfail') {
+      ic = '⚠️';
+      title = T.verifyFailTitle;
+      text = T.statusVerifyFail;
     } else if (state.mode === 'error') {
       ic = '⚠️';
       title = T.loadErrorTitle;
@@ -774,33 +910,40 @@
     }
     inp.removeAttribute('aria-invalid');
 
-    /* creator_60d 백엔드 미배포: apiBase 가 비어 있으면 준비 중 안내만. 저장·전송하지 않음. */
-    if (!CFG.apiBase) {
+    /* 미리보기(비공개 demo) 또는 apiBase 가 빈 mock 설정: 저장·전송 없이 안내만. */
+    if (state.mode === 'preview' || !CFG.apiBase) {
       setStatus('mock', T.statusMock);
       track('gift_form_submit', { creator: state.slug, lang: state.lang, result: 'mock_not_ready' });
       return;
     }
 
-    /* apiBase 가 실제로 설정된 뒤에만 도는 경로 — 백엔드가 granted:true 를 준 경우에만 성공 표시 */
     var btn = $('kpgSubmit');
     if (!btn || btn.disabled) return;
     btn.disabled = true;
     btn.textContent = T.statusBusy;
-    var url = CFG.apiBase.replace(/\/+$/, '') + '/creator_60d/register';
-    fetch(url, {
-      method: 'POST',
+    fetch(apiUrl() + '/gift/claim', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ creator: state.slug, email: v, lang: state.lang })
+      body: JSON.stringify({ slug: state.slug, email: v, lang: state.lang })
     })
       .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
       })
       .then(function (res) {
-        if (res.ok && res.body && res.body.ok === true && res.body.granted === true) {
-          setStatus('success', T.statusSuccess);
+        var b = res.body || {};
+        if (res.ok && b.ok === true && b.pending === true) {
+          setStatus('success', T.statusPending);
+          track('gift_form_submit', { creator: state.slug, lang: state.lang, result: 'pending' });
+        } else if (res.ok && b.ok === true && b.granted === true) {
+          setStatus('success', T.statusVerifySuccess);
           track('gift_form_submit', { creator: state.slug, lang: state.lang, result: 'granted' });
         } else {
-          var msg = (res.body && typeof res.body.message === 'string' && res.body.message) ? res.body.message : T.statusErrGeneric;
+          var msg = T.statusErrGeneric;
+          if (res.status === 409 && b.code === 'GIFT_ALREADY_CLAIMED') msg = T.statusAlready;
+          else if (res.status === 409 && b.code === 'GIFT_FULL') msg = T.statusFull;
+          else if (res.status === 409 && b.code === 'GIFT_WINDOW_CLOSED') msg = T.statusClosed;
+          else if (res.status === 429) msg = T.statusRate;
+          else if (b.code === 'GIFT_EMAIL_INVALID') msg = T.statusErrEmail;
           setStatus('error', msg);
           track('gift_form_submit', { creator: state.slug, lang: state.lang, result: 'rejected' });
         }
@@ -835,13 +978,61 @@
   }
 
   /* ── 시작 ───────────────────────────────────────────────────────────────── */
+  function loadPreview() {
+    fetch(CFG.creatorsUrl, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
+      .then(function (data) {
+        var list = (data && data.creators) || [];
+        var entry = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && String(list[i].slug || '').toLowerCase() === state.slug) { entry = list[i]; break; }
+        }
+        if (!entry || entry.preview !== true || entry.enabled === true) {
+          state.entry = null; state.mode = 'notfound'; render(); return;
+        }
+        state.entry = entry; state.info = null; state.lang = detectLang(entry); state.mode = 'preview'; render();
+      })
+      .catch(function () { state.entry = null; state.mode = 'error'; render(); });
+  }
+
+  function verifyToken(token) {
+    state.mode = 'loading';
+    state.verify = token;
+    txt($('kpgLoading'), (TX[state.lang] || TX.en).statusBusy);
+    fetch(apiUrl() + '/gift/claim', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token })
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+      .then(function (res) {
+        state.mode = (res.ok && res.body && res.body.ok === true && res.body.granted === true) ? 'verified' : 'verifyfail';
+        try {
+          var u = new URL(w.location.href);
+          u.searchParams.delete('verify');
+          w.history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + (u.hash || ''));
+        } catch (e) {}
+        render();
+        track('gift_verify', { creator: state.slug || '(none)', result: state.mode });
+      })
+      .catch(function () { state.mode = 'verifyfail'; render(); });
+  }
+
   function boot() {
     buildLangs();
     bind();
     state.slug = detectSlug();
     state.preview = qp('preview') === '1';
+    state.verify = qp('verify') || '';
     state.lang = detectLang(null);
     txt($('kpgLoading'), (TX[state.lang] || TX.en).loading);
+
+    /* 이메일 확인 링크: /play/gift/?c={slug}&verify={64hex} → POST /api/gift/claim {token} */
+    if (state.verify) {
+      if (!/^[a-f0-9]{64}$/.test(state.verify)) { state.mode = 'verifyfail'; render(); return; }
+      verifyToken(state.verify);
+      return;
+    }
 
     if (!state.slug || !SLUG_RE.test(state.slug)) {
       state.mode = 'notfound';
@@ -849,6 +1040,41 @@
       return;
     }
 
+    if (!CFG.apiBase) { /* 백엔드 없는 mock 환경: creators.json 유지 */ bootLocal(); return; }
+
+    fetch(apiUrl() + '/gift/info?slug=' + encodeURIComponent(state.slug), { cache: 'no-store', credentials: 'same-origin', redirect: 'error' })
+      .then(function (r) {
+        if (r.status === 404) return { notFound: true };
+        if (!r.ok) throw new Error('http_' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (data && data.notFound) {
+          if (state.preview) { loadPreview(); return; }
+          state.entry = null; state.mode = 'notfound'; render(); return;
+        }
+        if (!data || data.ok !== true) throw new Error('bad_info');
+        state.info = data;
+        state.entry = {
+          slug: data.slug, name: data.name, youtube_url: data.youtube_url, lang: data.lang,
+          deadline: data.register_deadline, days_left: data.days_left, remaining_pct: data.remaining_pct
+        };
+        state.lang = detectLang(state.entry);
+        if (data.state === 'disabled') state.mode = 'disabled';
+        else if (data.state === 'closed') state.mode = 'closed';
+        else if (data.state === 'full') state.mode = 'full';
+        else state.mode = 'active';
+        render();
+      })
+      .catch(function () {
+        state.entry = null;
+        state.mode = 'error';
+        render();
+      });
+  }
+
+  /* apiBase 가 빈 mock 환경 전용(PR #185 원래 creators.json 흐름) */
+  function bootLocal() {
     fetch(CFG.creatorsUrl, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
       .then(function (data) {
@@ -858,11 +1084,7 @@
           if (list[i] && String(list[i].slug || '').toLowerCase() === state.slug) { entry = list[i]; break; }
         }
         if (!entry) {
-          state.entry = null;
-          state.lang = detectLang(null);
-          state.mode = 'notfound';
-          render();
-          return;
+          state.entry = null; state.lang = detectLang(null); state.mode = 'notfound'; render(); return;
         }
         state.entry = entry;
         state.lang = detectLang(entry);
@@ -872,11 +1094,7 @@
         else state.mode = 'disabled';
         render();
       })
-      .catch(function () {
-        state.entry = null;
-        state.mode = 'error';
-        render();
-      });
+      .catch(function () { state.entry = null; state.mode = 'error'; render(); });
   }
 
   w.KPCreatorGift = {
