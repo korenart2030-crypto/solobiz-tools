@@ -1,0 +1,206 @@
+[
+  {
+    "lang": "ko",
+    "width": 360,
+    "mode": "state-only",
+    "store": true,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 360,
+    "mode": "lost-response",
+    "store": true,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 360,
+    "mode": "receipt-only",
+    "store": true,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 360,
+    "mode": "normal",
+    "store": true,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 1280,
+    "mode": "normal",
+    "store": true,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "en",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "en",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ja",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ja",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "zh",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "zh",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "de",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "de",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "fr",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "fr",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "es",
+    "width": 360,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "es",
+    "width": 1280,
+    "mode": "normal",
+    "store": false,
+    "extraOpenGets": 0,
+    "overflow": 0,
+    "errors": [],
+    "feedCalls": 1
+  },
+  {
+    "lang": "ko",
+    "width": 360,
+    "legacy": true,
+    "errors": [],
+    "feedThenClaim": true
+  },
+  {
+    "lang": "ko",
+    "width": 1280,
+    "legacy": true,
+    "errors": [],
+    "feedThenClaim": true
+  }
+]

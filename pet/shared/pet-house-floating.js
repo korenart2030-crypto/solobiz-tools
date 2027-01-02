@@ -440,11 +440,31 @@
     },{passive:true,once:false});
   }
 
+  // Readers already restore their last page. Keep only the last local route, never query strings.
+  const readingPath=location.pathname.match(/^\/read\/([a-z0-9_-]+)\/$/i);
+  if(readingPath)try{
+    localStorage.setItem('kp_pet_recent_'+LANG,JSON.stringify({
+      slug:readingPath[1],title:(document.querySelector('h1')?.textContent||readingPath[1]).trim().slice(0,64),at:Date.now()
+    }));
+  }catch(_){}
+  var petLevel;
+  function showPetLevel(){
+    const house=document.querySelector('#kphFloat .kphf-house');
+    if(!house)return;
+    house.querySelector('.pg-level')?.remove();
+    if(!petLevel)return;
+    const tag=document.createElement('span');
+    tag.className='pg-level';tag.textContent='Lv.'+petLevel;
+    tag.style.cssText='position:absolute;right:0;bottom:0;z-index:4;border-radius:10px;padding:1px 4px;background:#183659;color:white;font:bold 11px/1.2 system-ui;pointer-events:none';
+    house.append(tag);
+  }
+  global.addEventListener('kp:pet-level',e=>{petLevel=e.detail;showPetLevel();});
   function loadSnackPanel(){
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912';
+    tag.fetchPriority='high';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-7864938e41ca327b';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -530,7 +550,7 @@
     document.body.appendChild(root);
 
     elHouse = root.querySelector('.kphf-house');
-    elImg = root.querySelector('.kphf-img');
+    elImg = root.querySelector('.kphf-img');showPetLevel();
     elTicket = root.querySelector('.kphf-ticket');
     syncTicket();
     document.addEventListener('kp:tickets-changed', syncTicket);
@@ -579,11 +599,11 @@
          확인용 폴백: KTL 이 없으면 헤더 원본 N장 버튼을 누르고, #mpf 도 없으면 회원(내 정보) 페이지로 이동. */
       try {
         if (global.KPPetSnacks && typeof global.KPPetSnacks.open === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KPPetSnacks.open(10, elTicket); return; }
-        if (!document.getElementById('kp-snack-script') && localStorage.getItem('korenart_member_token_v1')) {
+        if (localStorage.getItem('korenart_member_token_v1')) {
           ev.preventDefault(); ev.stopPropagation();
           global.dispatchEvent(new CustomEvent('kp:load-snacks'));
           var scEl = document.getElementById('kp-snack-script');
-          if (scEl) { scEl.addEventListener('load', function () { try { if (global.KPPetSnacks && global.KPPetSnacks.open) global.KPPetSnacks.open(10, elTicket); } catch (eO) {} }, { once: true }); return; }
+          if (scEl) { if(scEl.dataset.openQueued)return;scEl.dataset.openQueued='1';scEl.addEventListener('load', function () { try { if (global.KPPetSnacks && global.KPPetSnacks.open) global.KPPetSnacks.open(10, elTicket); } catch (eO) {} }, { once: true }); return; }
         }
         if (global.KTlLoop && typeof global.KTlLoop.openModal === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KTlLoop.openModal(); return; }
         var hb = document.querySelector('#mpf .mpf-ubtn--ticket');
@@ -843,8 +863,8 @@
   function ensureSnackForMember() {
     try { if (localStorage.getItem('korenart_member_token_v1')) loadSnackPanel(); } catch (e) {}
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureSnackForMember);
-  else setTimeout(ensureSnackForMember, 0);
+  // Start the member's snack request without waiting for unrelated deferred scripts.
+  ensureSnackForMember();
   var TK_FREE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
   /* 2027-01-02 — 개집(#kphFloat) 아래 배지: 비로그인=무료, 로그인=반려친구 간식 개수(먹이 전용)만 표시. 구 보상 숫자/단위 완전 제거 */
   /* 2027-01-02 — 화면 표기는 7개국 공통 컴팩트 '🦴 N' (개집 정중앙 아래 · 360px 우측 잘림 0) · aria-label/title 에 현지어 전체 문구 보존 */
