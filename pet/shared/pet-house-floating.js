@@ -464,7 +464,7 @@
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
     tag.fetchPriority='high';
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-7864938e41ca327b';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-1f4d5ec100ee6c74';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -899,6 +899,13 @@
         fullLabel = label;
       }
       elTicket.classList.remove('kphf-word');
+      const stale=logged && global.KPPetSnacks?.needsRefresh?.();
+      if(stale){
+        const hint={ko:'최근 확인한 수량 · 눌러서 다시 확인',en:'Last count · tap to refresh',ja:'前回の個数・タップで再確認',zh:'上次確認的數量・點一下重新整理',de:'Letzter Stand · antippen zum Aktualisieren',fr:'Dernier relevé · touche pour actualiser',es:'Última consulta · toca para actualizar'};
+        if(sc==null)label='🦴 ↻';
+        fullLabel=(sc==null?'':fullLabel+' · ')+hint[LANG];
+      }
+      elTicket.toggleAttribute('data-snack-stale',!!stale);
       if (elTicket.textContent !== label) elTicket.textContent = label;
       elTicket.classList.toggle('is-vip', !!info.vip);
       elTicket.setAttribute('aria-label', fullLabel);

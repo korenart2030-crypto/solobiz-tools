@@ -1,13 +1,13 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v104-20270102petgrowth';
+const CACHE = 'korenart-play-pwa-v105-20270103snack';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
   '/pet/shared/pet-event-bubble.css?v=20270102u3',
   '/pet/shared/pet-event-bubble.js?v=ka20-7092de184760ab24',
   '/pet/shared/pet-sound.js?v=ka20-efc729d41db58448',
-  '/pet/shared/pet-snacks.js?v=ka20-7864938e41ca327b',
+  '/pet/shared/pet-snacks.js?v=ka20-1f4d5ec100ee6c74',
   '/play/shared/nyang-shop.js?v=ka20-245c6680bc9db711',
   './',
   './index.html',
@@ -162,7 +162,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-7199d28897396657',
-  '/pet/shared/pet-house-floating.js?v=ka20-6eb7239e8a13a792'
+  '/pet/shared/pet-house-floating.js?v=ka20-845388dda09f0f0a'
 ];
 
 const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
@@ -236,7 +236,7 @@ function revisioned(request, info) {
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
   "/shop/assets/shop.js": "ka20-661e0873292d6722",
-  "/pet/shared/pet-snacks.js": "ka20-7864938e41ca327b",
+  "/pet/shared/pet-snacks.js": "ka20-1f4d5ec100ee6c74",
   "/pet/shared/pet-snack-celebrate.js": "ka20-0ab41a3307598ee0",
   "/store/assets/js/ticket-loop.js": "ka20-1735e215a8979fb8",
   "/play/fortune/shared/app.js": "ka20-ab31f8739abb4a9d",
@@ -306,7 +306,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-7199d28897396657",
-  "/pet/shared/pet-house-floating.js": "ka20-6eb7239e8a13a792",
+  "/pet/shared/pet-house-floating.js": "ka20-845388dda09f0f0a",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-2c93eee65d4685aa",
   "/play/shared/game-report.js": "ka20-17c52368a7dc8841",
   "/store/assets/js/sub-modal.ub1.js": "ka20-db10374b9bb383e8",
