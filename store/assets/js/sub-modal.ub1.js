@@ -1211,6 +1211,14 @@
     var a = t.closest('.pagetop a[href*="/store/p/"], a[href*="/store/p/"]');
     if (!a) return;
     if (!/\/read\//.test(location.pathname || '')) return;
+    /* 2027-01-02 #130712 — 웹 리더 전권 무료 개방(monetize.js WEB_READ_ALL_FREE) 뒤에는 리더 안의 상품 링크
+       (목차 아래 '스토어 상세 · 파일 소장/전체판 받기', 옛 잠금 경계의 cliff '도서 상세 보기', 상단 '상품 안내' 등)를
+       구매·구독 팝업으로 가로채지 않는다. 링크가 가리키는 상품 상세 페이지로 그대로 이동한다.
+       (무료 개방을 되돌리면 예전처럼 3단 구매·구독 팝업이 뜬다.) */
+    try {
+      var _gc = (window.KorenartGate && typeof window.KorenartGate.context === 'function') ? window.KorenartGate.context() : null;
+      if (_gc && _gc.page === 'read' && _gc.free) return;
+    } catch (eFree) {}
     if (!a.closest('.pagetop')) {
       /* 2026-12-23 — 구형 리더(.pagetop 없음): 이 책의 상품/완결판 링크도 PDP 이동 대신 3단 구매·구독 모달로 */
       var _h = a.getAttribute('href') || '';
@@ -1400,7 +1408,7 @@
       if ('serviceWorker' in navigator) {
         var pth = String(location.pathname || '');
         if (!/^\/play(\/|$)/.test(pth)) {
-          navigator.serviceWorker.register('/sw.js?v=20270102f2', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          navigator.serviceWorker.register('/sw.js?v=20270102f3', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
             try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {}
           }).catch(function () {});
         }
