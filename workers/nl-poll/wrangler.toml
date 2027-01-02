@@ -1,0 +1,27 @@
+#:schema node_modules/wrangler/config-schema.json
+# ══════════════════════════════════════════════════════════════════════════
+#  nl-poll — 참조용 wrangler 설정 (이 PR 은 배포하지 않는다)
+#  · 실제 운영은 기존 `korenart-reviews-api` Worker 에 라우트 3줄을 붙인다(README §3)
+#  · 이 파일은 `wrangler dev` 로컬 실행 · 단위 테스트용 기준값이다
+#  · 비밀값은 절대 이 파일에 쓰지 않는다 → `wrangler secret put <이름>`
+# ══════════════════════════════════════════════════════════════════════════
+name = "nl-poll"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 기존 D1 (korenart-reviews-db) 을 그대로 쓴다 — 새 DB 만들지 않는다(비용 0 · 백업 1곳)
+[[d1_databases]]
+binding = "DB"
+database_name = "korenart-reviews-db"
+database_id = "2a4d034e-daec-4a77-ad22-334395ca732e"
+
+[vars]
+NL_FROM = "help@korenart.kr"                       # Resend 인증 도메인(korenart.kr). mail.gameok.net 은 2단계(README §5)
+NL_REPLY_TO = "help@korenart.kr"
+NL_PUBLIC_API = "https://korenart-reviews-api.korenart2030.workers.dev/api"
+
+# ── 비밀값(대시보드/CLI 로만 주입 · 코드·깃에 0) ─────────────────────────
+# wrangler secret put RESEND_API_KEY     # Resend API 키 (re_…)
+# wrangler secret put POLL_SALT          # IP 해시·투표 HMAC 솔트 (32바이트 랜덤)
+# wrangler secret put ADMIN_KEY          # 주간 발송 트리거 보호 키
