@@ -59,6 +59,7 @@
   function retire(box){
     var host=box.querySelector('.kpi-unit');
     if(host&&host.__cancelAd)host.__cancelAd();
+    if(box.__rotCancel){try{box.__rotCancel();}catch(e0){}box.__rotCancel=null;}
     if(placed.get(box.dataset.kpInline)===box)placed.delete(box.dataset.kpInline);
     box.remove();
   }
@@ -66,7 +67,7 @@
     var paid=hidden();
     placed.forEach(function(box){
       if(paid||!box.isConnected)retire(box);
-      else if(trial()&&box.querySelector('.kpi-unit'))box.__kpHouse();
+      else if(trial()&&box.__kpHouse)box.__kpHouse();
     });
   }
   function mount(parent,before,kind,key){
@@ -79,39 +80,14 @@
     box.dataset.kpInline=key;
     placed.set(key,box);
     parent.insertBefore(box,before||null);
-    function house(){
-      if(hidden())return retire(box);
-      var unit=box.querySelector('.kpi-unit');
-      if(unit&&unit.__cancelAd)unit.__cancelAd();
-      var panel=elem('div','kpi-house'),copy=elem('div','kpi-copy'),link=elem('a','kpi-link',t[4]);
-      link.href='/play/fortune/'+lang+'/consult/';
-      copy.append(elem('span','kpi-tag',t[1]),elem('strong','kpi-title',t[2]),elem('span','kpi-text',t[[3,5,6][n%3]]));
-      panel.append(copy,link);
-      box.dataset.kpMode='ai'; box.setAttribute('aria-label',t[2]); box.replaceChildren(panel);
+    /* 규칙 ㉗·㉙ (2027-01-02) — 모든 본문 프로모션 칸은 '1칸 번갈아 순환 공용 카드' 하나로 통일 */
+    if(w.KPRot&&typeof w.KPRot.fill==='function'){
+      box.dataset.kpMode='rot';
+      box.__kpHouse=function(){try{w.KPRot.fill(box,{key:key,kind:kind});}catch(eR){}};
+      box.__kpHouse();
+      return box;
     }
-    box.__kpHouse=house;
-    box.__cancelAd=function(){var h=box.querySelector('.kpi-unit');if(h&&h.__cancelAd)h.__cancelAd();};
-    var provider=w.KPDisplay||w.KPV15, config=(w.MONETIZE||{}).adsense||{};
-    if(kind!=='ad'||trial()||requested.has(key)||!provider||!provider.request){house();return box;}
-    var template=key==='consult-intro'&&d.getElementById('consultAdUnit');
-    var host=elem('div','kpi-unit'),ad=template?template.content.firstElementChild.cloneNode(false):d.createElement('ins');
-    box.dataset.kpMode='pending'; box.setAttribute('aria-label',t[0]);
-    box.append(elem('span','kpi-label',t[0]),host);
-    ad.style.display='block';
-    ad.dataset.adClient=ad.dataset.adClient||config.client||'ca-pub-5399070090279363';
-    ad.dataset.adSlot=ad.dataset.adSlot||(config.slots||{})['in-article']||'2322607975';
-    ad.dataset.adFormat='horizontal';ad.dataset.fullWidthResponsive='false';
-    var expiry=setTimeout(function(){
-      if(box.isConnected && box.dataset.kpMode==='pending' && ad.dataset.adStatus!=='filled')house();
-    },6000);
-    provider.request(host,ad,function(){return hidden()||trial();},function(ok){
-      clearTimeout(expiry);if(!host.isConnected)return;
-      if(!ok)house(); else box.dataset.kpMode='filled';
-    });
-    if(w.MutationObserver){
-      var obs=new MutationObserver(function(){if(ad.parentNode){requested.add(key);obs.disconnect();}});
-      obs.observe(host,{childList:true});
-    }
+    if(trial())return box;
     return box;
   }
   w.KPInline={mount:mount,update:update,hidden:hidden};
@@ -450,35 +426,18 @@
     });
   }
 
-  /* ---------- 광고 박스 생성 ---------- */
+  /* ---------- 광고 박스 생성 (규칙 ㉗·㉙ — 1칸 번갈아 순환 공용 카드) ---------- */
   function buildBox(id, ctx, opts) {
     opts = opts || {};
     if (state() === 'paid') return null;
     var existing = document.querySelector('[data-kp-adbox="' + id + '"]');
     if (existing) return existing;
     var box = document.createElement('div');
-    box.className = 'kp-adbox' + (opts.affOnly ? ' kp-adbox--affonly' : '');
+    box.className = 'kp-adbox kp-rot-box';
     box.setAttribute('data-kp-adbox', id);
-    box.setAttribute('role', 'complementary');
-    box.setAttribute('aria-label', T.ad);
-    var lbl = el('span', 'kp-adbox__lbl', T.ad);
-    lbl.setAttribute('aria-hidden', 'true');
-    box.appendChild(lbl);
-
-    var ad = el('div', 'kp-adbox__ad');
-    box.appendChild(ad);
-    var aff = el('div', 'kp-adbox__aff');
-    box.appendChild(aff);
-    var disc = el('span', 'kp-adbox__disc');
-    box.appendChild(disc);
-    fillAff(box, ctx);
-
-    box.setAttribute('data-kp-fallback', '0');
-    if (opts.affOnly || state() === 'trial') {
-      box.setAttribute('data-kp-fallback', '1');
-    } else {
-      mountAdsense(box);
-    }
+    box.setAttribute('data-kp-fallback', '1');
+    box.setAttribute('data-kp-rot-box', id);
+    KPRotFill(box, { id: id, ctx: ctx });
     return box;
   }
 
@@ -489,15 +448,11 @@
     var id = 'aff-for-' + key;
     var guide = host.querySelector('[data-kp-adfb]');
     function fallback() {
-      if (state() === 'paid' || !host.isConnected || ancestorHidden(host)) return;
-      if (guide) { host.dataset.localGuide = '1'; return; }
-      if (KIND === 'play' && (LANG === 'zh' || document.querySelector('#hub .affbox'))) return;
-      if (document.querySelector('[data-kp-adbox="' + id + '"]')) return;
-      var box = buildBox(id, ctx, {affOnly:true});
-      if (!box) return;
+      /* 규칙 ㉗ — AdSense 미채움(unfilled)이면 빈 박스/여백을 만들지 않고 0px 로 접는다 */
+      if (!host.isConnected) return;
       host.style.display = 'none';
-      host.dataset.kpState = 'replaced-by-aff';
-      insertAfter(host, box);
+      host.dataset.kpState = 'empty';
+      host.dataset.mzState = 'collapsed';
     }
     var ad = host.querySelector('ins.adsbygoogle');
     if (host.classList.contains('mz-adslot') && ad) {
@@ -733,12 +688,11 @@
   /* ---------- 사주·운세: 입력 화면에는 app.js 가 아직 광고를 그리지 않는다 → 상단 1곳 먼저 ---------- */
   function initFortune() {
     try {
-      if (document.querySelector('[data-kp-adbox="fortune-top"]')) return;
+      if (document.getElementById('kp-rot-fortune-top')) return;
       var fc = document.getElementById('form-card');
-      if (fc && fc.parentNode) {
-        var b = buildBox('fortune-top', 'life');
-        if (b) insertAfter(fc, b);
-      }
+      if (fc && fc.parentNode) mountRot(fc.parentNode, fc.nextSibling, 'kp-rot-fortune-top');
+      var rep = document.getElementById('report');
+      if (rep && rep.parentNode) mountRot(rep.parentNode, rep.nextSibling, 'kp-rot-fortune-bottom');
     } catch (e) {}
   }
 
@@ -810,6 +764,7 @@
     try { if (KIND === 'fortune' && !document.getElementById('consultApp')) initFortune(); } catch (e4) {}
     try { if (KIND === 'pet') initPet(); } catch (e2) {}
     try { if (KIND === 'shop' || KIND === 'community' || KIND === 'fortune' || KIND === 'tarot' || KIND === 'play') initSlotFallback(); } catch (e3) {}
+    try { if (KIND === 'play') initPlayHubRot(); } catch (e6) {}
   }
 
   // PR#103G — 게임 중 상단 하우스 배너: 4종 40초 로테이션(유효 노출일 때만 · 탭 숨김 일시정지 · 페이드 전환)
@@ -956,6 +911,189 @@
     g.KP15GameHouse={ms:GAME_HOUSE_MS,slides:slides,index:function(){return idx;},next:function(){next(true);},eligible:eligible};
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',gameBand);else gameBand();
+  /* ============================================================
+     규칙 ㉗·㉙ (2027-01-02) — '1칸 번갈아 순환' 공용 카드 (KPRot)
+     ------------------------------------------------------------
+     · ① AI 정밀 인생 리포트 → ② 말로하자 앱 → ③ AdSense(실제로 채워졌을 때만!)
+       → ④ 제휴(국내=쿠팡 파트너스, 해외=아마존 등) 가 한 자리에서 번갈아 나온다.
+     · 모든 자체 프로모션 카드는 같은 규격 — 높이 88px · 파란 테두리 #1E4FBF
+       · 남색 배지 · 제목 16px · 설명 2줄 · 오렌지 CTA (#C2410C)  [규칙 ㉙]
+     · AdSense 가 비어 있으면 그 칸은 아예 0px(순환에서도 제외) — 빈 여백 0.
+     ============================================================ */
+  var ROT = {
+    ko: { label:'광고 · 추천', aiBadge:'🔮 AI 정밀 인생 리포트 · 추천', aiName:'AI 정밀 인생 리포트', aiD:'정통 명리·타로 공식 × 방대한 해석 데이터 교차 분석 — 사람이 아닌 AI가 답합니다', aiCta:'리포트 보기 →', appBadge:'✨ 말로하자 · 추천', appName:'말로하자', appD:'말로 쓰면 끝나는 문자·메모', appCta:'앱 보기 →', appHref:'/voicenotes/ko/', affBadge:'🛒 오늘의 특가 · 제휴' },
+    en: { label:'Ad · Recommended', aiBadge:'🔮 AI Life Guide · Recommended', aiName:'AI Life Guide', aiD:'Traditional astrology & tarot formulas × a large body of interpretive data — cross-checked in depth', aiCta:'Start a reading →', appBadge:'✨ SayNSend · Recommended', appName:'SayNSend', appD:'Just talk, then send — voice text & memo', appCta:'Get the app →', appHref:'/voicenotes/en/', affBadge:'🛒 Partner pick · Ad' },
+    ja: { label:'広告 · おすすめ', aiBadge:'🔮 AI 自己分析レポート · おすすめ', aiName:'AI 自己分析レポート', aiD:'四柱推命・タロットの公式 × 豊富な鑑定データを交差分析 — 徹底的に突き合わせます', aiCta:'レポートを見る →', appBadge:'✨ 声でおくる · おすすめ', appName:'声でおくる', appD:'話すだけで、文字・メモ送信', appCta:'アプリを見る →', appHref:'/voicenotes/ja/', affBadge:'🛒 提携おすすめ · 広告' },
+    zh: { label:'廣告 · 推薦', aiBadge:'🔮 AI 自我探索報告 · 推薦', aiName:'AI 自我探索報告', aiD:'正統八字・塔羅公式 × 大量解讀資料交叉比對 — 逐項交叉推算', aiCta:'前往報告 →', appBadge:'✨ 用講的 · 推薦', appName:'用講的', appD:'說一說，就傳出去 — 說話轉文字・傳訊息', appCta:'查看 App →', appHref:'/voicenotes/zh-tw/', affBadge:'🛒 聯盟推薦 · 廣告' },
+    de: { label:'Anzeige · Empfehlung', aiBadge:'🔮 KI-Reflexionsbericht · Empfohlen', aiName:'KI-Reflexionsbericht', aiD:'Traditionelle Astrologie- & Tarot-Formeln × großer Deutungsdatensatz — beantwortet von einer KI, nicht von einem Menschen', aiCta:'Zum Bericht →', appBadge:'✨ EinfachSagen · Empfehlung', appName:'EinfachSagen', appD:'Einfach sprechen und senden — Sprache zu Text', appCta:'App ansehen →', appHref:'/voicenotes/de/', affBadge:'🛒 Partner-Empfehlung · Anzeige' },
+    fr: { label:'Publicité · Recommandé', aiBadge:'🔮 Rapport IA de Réflexion · Recommandé', aiName:'Rapport IA de Réflexion', aiD:'Formules traditionnelles d’astrologie et de tarot × un vaste ensemble de données — une IA répond, pas un humain', aiCta:'Voir le rapport →', appBadge:'✨ Dis-le · Recommandé', appName:'Dis-le', appD:'Parle, puis envoie — voix en texte et mémo', appCta:"Voir l'appli →", appHref:'/voicenotes/fr/', affBadge:'🛒 Sélection partenaire · Pub' },
+    es: { label:'Anuncio · Recomendación', aiBadge:'🔮 Guía IA de Vida · Recomendado', aiName:'Guía IA de Vida', aiD:'Fórmulas tradicionales de astrología y tarot × un gran conjunto de datos — responde una IA, no una persona', aiCta:'Ir al informe →', appBadge:'✨ SoloHabla · Recomendada', appName:'SoloHabla', appD:'Habla y envía — voz a texto y nota', appCta:'Ver la app →', appHref:'/voicenotes/es/', affBadge:'🛒 Selección de socios · Anuncio' }
+  };
+  var ROT_MS = 7000;
+  function rotR() { return ROT[LANG] || ROT.en; }
+  function rotCss() {
+    if (document.getElementById('kp-rot-css')) return;
+    try {
+      var st = document.createElement('style'); st.id = 'kp-rot-css';
+      st.textContent = '.kp-rot{position:relative;box-sizing:border-box;width:100%;max-width:1120px;height:88px;margin:0 auto;border:1.5px solid #1E4FBF;border-radius:18px;background:#F3F7FF;box-shadow:0 2px 8px -4px rgba(16,54,139,.35);overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Noto Sans JP","Microsoft YaHei","PingFang TC","Noto Sans TC",sans-serif;text-align:left;line-height:1.25}'
+        + '.kp-rot__s{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bd btn" "t btn" "d btn";align-content:center;align-items:center;column-gap:8px;row-gap:1px;box-sizing:border-box;padding:8px 12px;text-decoration:none;color:inherit;opacity:0;pointer-events:none}'
+        + '.kp-rot__s.is-on{opacity:1;pointer-events:auto}'
+        + '.kp-rot__bd{grid-area:bd;justify-self:start;display:inline-block;max-width:100%;background:#1E4FBF;color:#fff;border-radius:999px;padding:2px 6px;font-size:10.5px;font-weight:800;line-height:1.25;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+        + '.kp-rot__t{grid-area:t;display:block;font-size:16px;font-weight:900;line-height:1.2;color:#14232B;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+        + '.kp-rot__d{grid-area:d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;font-weight:600;line-height:1.35;color:#475569;margin:0;word-break:keep-all}'
+        + '.kp-rot__btn{grid-area:btn;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 10px;border-radius:14px;background:#C2410C;color:#fff;font-size:11.5px;font-weight:900;line-height:1.2;white-space:nowrap;text-align:center}'
+        + '.kp-rot__s[data-kp-slide="ads"]{display:block;padding:0}'
+        + '.kp-rot__ad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}'
+        + '.kp-rot__ad ins.adsbygoogle{display:block;width:100%}'
+        + '.kp-rot-box{box-sizing:border-box;clear:both;margin:12px auto;max-width:1120px;width:100%}'
+        + '.kp-adbox.kp-rot-box,html body .kp-adbox.kp-rot-box{padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;max-width:1120px!important;margin:12px auto!important;overflow:visible!important}'
+        + '.kp-adbox[hidden],.kp-adbox[data-kp-empty="1"],.kp-adbox:empty{display:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}'
+        + '.kp-inline[data-kp-mode="empty"]{display:none!important;height:0!important;margin:0!important;padding:0!important}'
+        + '@media (max-width:400px){.kp-rot__s{padding:8px 10px;column-gap:6px}.kp-rot__btn{padding:6px 9px;font-size:11px}}'
+        + '@media print{.kp-rot{display:none!important}}';
+      (document.head || document.documentElement).appendChild(st);
+    } catch (eC) {}
+  }
+  function rotSlides() {
+    var R = rotR(), out = [];
+    out.push({ id:'ai', href:'/play/fortune/' + LANG + '/consult/', badge:R.aiBadge, t:R.aiName, d:R.aiD, cta:R.aiCta });
+    out.push({ id:'app', href:R.appHref, badge:R.appBadge, t:R.appName, d:R.appD, cta:R.appCta });
+    var aff = null;
+    try { var list = pickAff('play'); if (list && list.length) aff = list[0]; } catch (e0) {}
+    if (aff && aff.url) {
+      var cta = String(aff.cta || '').replace(/\s*→\s*$/, '');
+      if (cta) cta += ' →';
+      out.push({ id:'aff', href:aff.url, ext:true, aff:true, badge:R.affBadge, t:aff.t || '', d:aff.d || '', cta:cta || R.aiCta });
+    }
+    return out;
+  }
+  function KPRotFill(box, opts) {
+    if (!box) return box;
+    if (box.__rotCancel) { try { box.__rotCancel(); } catch (e0) {} box.__rotCancel = null; }
+    if (state() === 'paid') { box.setAttribute('data-kp-empty', '1'); box.hidden = true; return box; }
+    rotCss();
+    try { box.removeAttribute('data-kp-empty'); box.hidden = false; } catch (eH) {}
+    var R = rotR();
+    var wrap = document.createElement('div');
+    wrap.className = 'kp-rot';
+    wrap.setAttribute('data-kp-rot', '1');
+    wrap.setAttribute('role', 'complementary');
+    wrap.setAttribute('aria-label', R.label);
+    var list = rotSlides(), base = [];
+    for (var i = 0; i < list.length; i++) {
+      var sp = list[i];
+      var a = document.createElement('a');
+      a.className = 'kp-rot__s';
+      a.setAttribute('data-kp-slide', sp.id);
+      a.setAttribute('href', sp.href);
+      if (sp.ext) { a.target = '_blank'; a.rel = sp.aff ? 'sponsored nofollow noopener' : 'noopener'; }
+      var bd = document.createElement('span'); bd.className = 'kp-rot__bd'; bd.textContent = sp.badge;
+      var tt = document.createElement('b'); tt.className = 'kp-rot__t'; tt.textContent = sp.t;
+      var dd = document.createElement('span'); dd.className = 'kp-rot__d'; dd.textContent = sp.d;
+      var bt = document.createElement('span'); bt.className = 'kp-rot__btn'; bt.textContent = sp.cta;
+      a.appendChild(bd); a.appendChild(tt); a.appendChild(dd); a.appendChild(bt);
+      base.push(a);
+    }
+    /* ③ AdSense 자리 — 실제로 채워졌을 때만 순환에 들어간다 */
+    var adNode = null, adHost = null;
+    if (state() === 'free' && !document.documentElement.matches('.kpv15-paid,.kpv15-trial,.kp-adfree-trial')) {
+      adNode = document.createElement('div');
+      adNode.className = 'kp-rot__s kp-rot__ads';
+      adNode.setAttribute('data-kp-slide', 'ads');
+      adHost = document.createElement('div');
+      adHost.className = 'kp-rot__ad';
+      adNode.appendChild(adHost);
+    }
+    var nodes = [];
+    for (var k = 0; k < base.length; k++) {
+      if (base[k].getAttribute('data-kp-slide') === 'aff' && adNode) nodes.push(adNode);
+      nodes.push(base[k]);
+    }
+    if (adNode && nodes.indexOf(adNode) < 0) nodes.push(adNode);
+    for (var n = 0; n < nodes.length; n++) wrap.appendChild(nodes[n]);
+    box.replaceChildren(wrap);
+
+    var alive = true, idx = 0, timer = 0, adOk = false;
+    function avail() {
+      var out = [];
+      for (var q = 0; q < nodes.length; q++) {
+        var nd = nodes[q];
+        if (nd === adNode && !adOk) continue;
+        if (!nd.parentNode) continue;
+        out.push(nd);
+      }
+      return out;
+    }
+    function show(i) {
+      var A = avail();
+      if (!A.length) return;
+      i = ((i % A.length) + A.length) % A.length;
+      for (var q = 0; q < nodes.length; q++) nodes[q].classList.toggle('is-on', nodes[q] === A[i]);
+      idx = i;
+      try { wrap.setAttribute('data-kp-rot-idx', String(i)); } catch (eI) {}
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+    function start() {
+      if (!alive || timer) return;
+      if (avail().length < 2) return;
+      if (document.hidden) return;
+      timer = setInterval(function () { show(idx + 1); }, ROT_MS);
+    }
+    function onVis() { if (document.hidden) stop(); else start(); }
+    box.__rotCancel = function () { alive = false; stop(); try { document.removeEventListener('visibilitychange', onVis); } catch (e0) {} if (adHost && adHost.__cancelAd) { try { adHost.__cancelAd(); } catch (e1) {} } };
+    try { document.addEventListener('visibilitychange', onVis); } catch (e2) {}
+    show(0);
+    start();
+    if (adNode && adHost) {
+      var ins = document.createElement('ins');
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', CLIENT);
+      ins.setAttribute('data-ad-slot', SLOT);
+      ins.setAttribute('data-ad-format', 'horizontal');
+      ins.setAttribute('data-full-width-responsive', 'false');
+      var prov = g.KPDisplay || g.KPV15;
+      if (prov && prov.request) {
+        prov.request(adHost, ins, function () { return state() !== 'free' || !alive; }, function (ok) {
+          if (!alive) return;
+          adOk = !!ok;
+          if (!ok) { try { adNode.remove(); } catch (e3) {} }
+          else { show(idx); start(); }
+        });
+      } else { try { adNode.remove(); } catch (e4) {} }
+    }
+    return box;
+  }
+  function mountRot(parent, before, id) {
+    if (!parent || state() === 'paid') return null;
+    var old = document.getElementById(id);
+    if (old && old.isConnected) return old;
+    var box = document.createElement('div');
+    box.className = 'kp-rot-box';
+    box.id = id;
+    box.setAttribute('data-kp-rot-box', id);
+    KPRotFill(box, { id: id });
+    parent.insertBefore(box, before || null);
+    return box;
+  }
+  g.KPRot = { fill: KPRotFill, mount: mountRot, ms: ROT_MS, slides: rotSlides };
+  /* 게임 허브(play/{7}) — 상단(분류 카드 아래) + 중단(목록 아래) 2자리 순환 노출 ('맨 아래에만 묻히지 않게') */
+  function initPlayHubRot() {
+    try {
+      if (state() === 'paid') return;
+      var hub = document.getElementById('hub');
+      if (!hub || document.getElementById('kp-rot-hub-top')) return;
+      /* 허브는 flex + CSS order 로 정렬된다: 분류 카드(-10)·AI 띠(-9) 아래 = -9, 게임 목록(-2) 아래 = -1 */
+      var hcc = document.getElementById('hub-catcards') || hub.querySelector('.hcc');
+      if (hcc && hcc.parentNode) { var t = mountRot(hcc.parentNode, hcc.nextSibling, 'kp-rot-hub-top'); if (t) t.style.order = '-9'; }
+      var mid = document.getElementById('sec-quiz');
+      var mb = null;
+      if (mid && mid.parentNode && hub.contains(mid)) mb = mountRot(mid.parentNode, mid, 'kp-rot-hub-mid');
+      else { var sec = document.getElementById('hub-sec-games'); if (sec && sec.parentNode) mb = mountRot(sec.parentNode, sec.nextSibling, 'kp-rot-hub-mid'); }
+      if (mb) mb.style.order = '-1';
+    } catch (eR) {}
+  }
+  g.KPRot.hub = initPlayHubRot;
+
   g.KPV15 = {
     request: requestAd,
     partner: function(parent, index){

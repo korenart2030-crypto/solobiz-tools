@@ -20,13 +20,13 @@
   var STYLE_ID = 'kn-vault-save-css';
 
   var S = {
-    ko: { add: '보관함에 담기', saved: '보관함 담김', login: '이 기기에 저장됐어요 · 이메일로 로그인하면 다른 기기에서도 보관함이 유지돼요', loginBtn: '이메일로 로그인 →', fail: '저장하지 못했어요. 잠시 후 다시 시도해 주세요.' },
-    en: { add: 'Save to Vault', saved: 'Saved in Vault', login: 'Saved on this device · sign in with email to keep it on your other devices too', loginBtn: 'Sign in with email →', fail: 'Could not save. Please try again shortly.' },
-    ja: { add: '保管庫に保存', saved: '保管庫に保存済み', login: 'この端末に保存しました · メールでログインすると他の端末でも保管庫が保たれます', loginBtn: 'メールでログイン →', fail: '保存できませんでした。しばらくしてから再度お試しください。' },
-    zh: { add: '收藏到保管庫', saved: '已收藏到保管庫', login: '已儲存在此裝置 · 用電子郵件登入後，其他裝置也能保有您的保管庫', loginBtn: '用電子郵件登入 →', fail: '無法儲存，請稍後再試。' },
-    de: { add: 'In den Tresor', saved: 'Im Tresor gespeichert', login: 'Auf diesem Gerät gespeichert · mit E-Mail anmelden, damit der Tresor auf allen Geräten bleibt', loginBtn: 'Mit E-Mail anmelden →', fail: 'Speichern fehlgeschlagen. Bitte gleich noch einmal versuchen.' },
-    fr: { add: 'Enregistrer dans le coffre', saved: 'Enregistré dans le coffre', login: 'Enregistré sur cet appareil · connectez-vous par e-mail pour garder votre coffre sur tous vos appareils', loginBtn: 'Se connecter par e-mail →', fail: 'Enregistrement impossible. Réessayez dans un instant.' },
-    es: { add: 'Guardar en el baúl', saved: 'Guardado en el baúl', login: 'Guardado en este dispositivo · inicie sesión con su correo para conservar su baúl en todos sus dispositivos', loginBtn: 'Iniciar sesión con correo →', fail: 'No se pudo guardar. Inténtelo en un momento.' }
+    ko: { add: '찜하기', saved: '찜함', guide: '찜하기를 누르시면 내 보관함에서 언제든지 열람하실 수 있습니다.', login: '이 기기에 저장됐어요 · 이메일로 로그인하면 다른 기기에서도 보관함이 유지돼요', loginBtn: '이메일로 로그인 →', fail: '저장하지 못했어요. 잠시 후 다시 시도해 주세요.' },
+    en: { add: 'Add to Wishlist', saved: 'In Wishlist', guide: 'Tap Add to Wishlist — you can open it anytime in My Vault.', login: 'Saved on this device · sign in with email to keep it on your other devices too', loginBtn: 'Sign in with email →', fail: 'Could not save. Please try again shortly.' },
+    ja: { add: 'お気に入り', saved: 'お気に入り済み', guide: 'お気に入りを押すと、マイ保管庫からいつでも閲覧できます。', login: 'この端末に保存しました · メールでログインすると他の端末でも保管庫が保たれます', loginBtn: 'メールでログイン →', fail: '保存できませんでした。しばらくしてから再度お試しください。' },
+    zh: { add: '收藏', saved: '已收藏', guide: '按下收藏後，可隨時在「我的保管庫」中閱覽。', login: '已儲存在此裝置 · 用電子郵件登入後，其他裝置也能保有您的保管庫', loginBtn: '用電子郵件登入 →', fail: '無法儲存，請稍後再試。' },
+    de: { add: 'Merken', saved: 'Gemerkt', guide: 'Wenn du auf „Merken“ tippst, kannst du es jederzeit in deinem Tresor öffnen.', login: 'Auf diesem Gerät gespeichert · mit E-Mail anmelden, damit der Tresor auf allen Geräten bleibt', loginBtn: 'Mit E-Mail anmelden →', fail: 'Speichern fehlgeschlagen. Bitte gleich noch einmal versuchen.' },
+    fr: { add: 'Favoris', saved: 'Dans les favoris', guide: 'Appuie sur « Favoris » pour le retrouver à tout moment dans ton coffre.', login: 'Enregistré sur cet appareil · connectez-vous par e-mail pour garder votre coffre sur tous vos appareils', loginBtn: 'Se connecter par e-mail →', fail: 'Enregistrement impossible. Réessayez dans un instant.' },
+    es: { add: 'Favorito', saved: 'En favoritos', guide: 'Pulsa «Favorito» y podrás leerlo cuando quieras en tu baúl.', login: 'Guardado en este dispositivo · inicie sesión con su correo para conservar su baúl en todos sus dispositivos', loginBtn: 'Iniciar sesión con correo →', fail: 'No se pudo guardar. Inténtelo en un momento.' }
   };
 
   function detectLang() {
@@ -128,15 +128,16 @@
       st.textContent = [
         '.vs-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:10px auto;max-width:560px;text-align:center;box-sizing:border-box}',
         '.vs-bar{padding:8px 12px}',
-        '.vs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 18px;border-radius:999px;border:1.5px solid #10368B;background:#FFFFFF;color:#10368B;font:inherit;font-size:15px;font-weight:800;cursor:pointer;line-height:1.25;-webkit-tap-highlight-color:transparent}',
-        '.vs-btn:hover{background:#EEF3FB}',
-        '.vs-btn:focus-visible{outline:3px solid #10368B;outline-offset:2px}',
-        '.vs-btn[aria-pressed="true"]{background:#10368B;color:#FFFFFF;font-weight:900}',
-        '.vs-btn__ic{font-size:17px;line-height:1}',
+        '.vs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #1E4FBF;background:#1E4FBF;color:#FFFFFF;font:inherit;font-size:16px;font-weight:900;cursor:pointer;line-height:1.25;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 10px rgba(30,79,191,.25)}',
+        '.vs-btn:hover{background:#163D96}',
+        '.vs-btn:focus-visible{outline:3px solid #1E4FBF;outline-offset:2px}',
+        '.vs-btn[aria-pressed="true"]{background:#FFFFFF;color:#1E4FBF;font-weight:900}',
+        '.vs-btn__ic{font-size:18px;line-height:1}',
         '.vs-btn:active{transform:translateY(1px)}',
-        '.vs-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0;font-size:12.5px;line-height:1.5;font-weight:700;color:#3B4A63;word-break:keep-all;overflow-wrap:anywhere}',
+        '.vs-guide{display:block;margin:0;font-size:12.5px;line-height:1.5;font-weight:700;color:#334155;word-break:keep-all;overflow-wrap:anywhere}',
+        '.vs-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#3B4A63;word-break:keep-all;overflow-wrap:anywhere}',
         '.vs-note a{color:#10368B;font-weight:900;text-decoration:underline;white-space:nowrap}',
-        '@media (max-width:480px){.vs-btn{font-size:14px;min-height:44px;padding:8px 14px}.vs-note{font-size:12px}}'
+        '@media (max-width:480px){.vs-btn{font-size:15px;min-height:46px;padding:9px 18px}.vs-guide{font-size:12px}.vs-note{font-size:11.5px}}'
       ].join('\n');
       (doc.head || doc.documentElement).appendChild(st);
     } catch (e) {}
@@ -152,6 +153,10 @@
     btn.className = 'vs-btn';
     btn.setAttribute('data-vs-toggle', itemKey(item));
     wrap.appendChild(btn);
+    var guide = doc.createElement('p');
+    guide.className = 'vs-guide';
+    guide.textContent = D.guide;
+    wrap.appendChild(guide);
     var note = doc.createElement('p');
     note.className = 'vs-note';
     note.hidden = true;

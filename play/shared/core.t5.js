@@ -1287,6 +1287,8 @@
     } catch (_) { return true; }
   }
   KP.renderAd = function (host) {
+    /* 규칙 ㉗ (2027-01-02) — 허브 본문 광고 슬롯은 1칸 순환 공용 카드(KPRot)의 ③칸으로 일원화: 옛 ad-slot 렌더 중단 */
+    return;
     if(host&&host.id==='hub-ad-top')return;
     if (!host || !/^(hub-ad|hub-ad-top)$/.test(host.id) || !host.closest('#hub')) return;
     function retire() {
@@ -3383,7 +3385,9 @@
     var catBtns = Array.prototype.slice.call(document.querySelectorAll('[data-hub-cat]'));
     var hubEl = document.getElementById('hub');
     var L = HUB_L10N[KP.lang] || HUB_L10N.ko;
-    var state = { cat: 'all', q: '', sort: 'pop' };
+    /* 규칙 ㉗ (2027-01-02) — 게임 목록은 딱 2분류(① 전통 보드게임 / ② 캐주얼·퍼즐): 첫 칩이 기본 선택 */
+    var _firstCat = catBtns.length ? (catBtns[0].getAttribute('data-hub-cat') || 'all') : 'all';
+    var state = { cat: _firstCat, q: '', sort: 'pop' };
 
     /* 2026-12-22 어르신 가독성: 모바일에서 분류 탭이 한 줄을 넘으면 1줄 + ▾/▴ 접힘·펼침 */
     (function initCatsToggle() {
@@ -3500,9 +3504,13 @@
     /* 카드 → 분류별 섹션(대표 요약 그리드)으로 재배치 */
     var byCat = {}, known = {};
     cats.forEach(function (c) { known[c.id] = 1; });
+    /* 규칙 ㉗ — 옛 5분류(data-cat board/card/puzzle/word/arcade)를 2분류로 묶는다:
+       board·card → board(전통 보드게임) / puzzle·word·arcade → casual(캐주얼·퍼즐) */
+    var HUB_CAT2 = { board: 'board', card: 'board', puzzle: 'casual', word: 'casual', arcade: 'casual' };
     cards.forEach(function (c) {
-      var cat = c.getAttribute('data-cat') || '';
-      if (!known[cat]) cat = '';
+      var raw = c.getAttribute('data-cat') || '';
+      var cat = HUB_CAT2[raw] || '';
+      if (!known[cat]) cat = known[raw] ? raw : '';
       if (!byCat[cat]) byCat[cat] = [];
       byCat[cat].push(c);
       if (c.parentNode) c.parentNode.removeChild(c);
@@ -3733,7 +3741,7 @@
       return true;
     };
     try {
-      navigator.serviceWorker.register('../sw.js?v=20270102u1', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('../sw.js?v=20270102u2', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {}
         try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
         try {

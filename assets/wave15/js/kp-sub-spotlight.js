@@ -226,15 +226,11 @@
         return;
       }
       if (/^\/play\/(ko|en|ja|zh|de|fr|es)\/(?:index\.html)?$/.test(path)) {
-        if (document.querySelector('[data-kp-spot="play"]')) return;
-        var af = document.querySelector('section.adfree') || document.querySelector('.adfree');
-        if (af && af.parentNode) { var w2 = wrapHost(build({ id: 'play' })); af.parentNode.insertBefore(w2, af.nextSibling); }
+        /* 규칙 ㉗ (2027-01-02) — 게임 허브 본문 구독 유도 카드 제거: 구독 유도는 팝업에만 맡긴다 */
         return;
       }
       if (/^\/play\/(fortune|tarot)\//.test(path)) {
-        if (document.querySelector('[data-kp-spot="fortune"]')) return;
-        var ab = document.getElementById('ad-bottom');
-        if (ab && ab.parentNode) { var w3 = wrapHost(build({ id: 'fortune' })); ab.parentNode.insertBefore(w3, ab.nextSibling); }
+        /* 규칙 ㉗ (2027-01-02) — 사주·운세/타로 본문 구독 유도 카드 제거: 구독 유도는 팝업에만 맡긴다 */
         return;
       }
       if (/^\/pet\//.test(path)) {
