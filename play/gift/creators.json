@@ -1,0 +1,37 @@
+{
+  "schema": "creator_60d.v1",
+  "campaign": "creator_60d",
+  "updated_at": "2027-01-02",
+  "defaults": {
+    "trial_days": 60,
+    "trial_months": 2,
+    "register_window_days": 30,
+    "per_account_limit": 1,
+    "card_required": false,
+    "auto_charge": false
+  },
+  "creators": [
+    {
+      "slug": "demo",
+      "enabled": false,
+      "preview": true,
+      "campaign_id": "demo",
+      "name": {
+        "ko": "데모 채널",
+        "en": "Demo Channel",
+        "ja": "デモチャンネル",
+        "zh-Hant": "示範頻道",
+        "de": "Demo-Kanal",
+        "fr": "Chaîne de démo",
+        "es": "Canal de demostración"
+      },
+      "youtube_url": "https://www.youtube.com/",
+      "subscribers": 0,
+      "max_claims": 0,
+      "trial_days": 60,
+      "register_window_days": 30,
+      "lang": "ko",
+      "note": "샘플/테스트 전용 항목입니다. 실제 크리에이터 정보가 아니며 공개 시 enabled:false 를 유지합니다. 활성화 전용 미리보기는 ?c=demo&preview=1 로만 열립니다."
+    }
+  ]
+}
