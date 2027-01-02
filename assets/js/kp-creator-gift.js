@@ -105,8 +105,8 @@
 
     en: {
       htmlLang: 'en',
-      brand: 'Forever Arcade',
-      title: 'For {ch} viewers only — 2 months of free subscription | Forever Arcade',
+      brand: 'Daily Playground',
+      title: 'For {ch} viewers only — 2 months of free subscription | Daily Playground',
       meta: 'A limited reward gift for visitors from {ch}. Enjoy varied content free! Register for 2 months (60 days) of free subscription with $0 auto-charge. Register within 30 days of clicking, and your 60 free days start on the day you register.',
       skip: 'Skip to content',
       loading: 'Loading…',
@@ -157,8 +157,8 @@
         'One sign-up per account — refreshing won’t add more.'
       ],
       boomTitle: 'We don’t take your audience',
-      boomText: '{ch} and we play different roles. Viewers come to {ch} for the lively voice and commentary; Forever Arcade is simply the hands-on playground where they try things themselves. You can return to {ch} on YouTube anytime with the button above.',
-      footBrand: 'Forever Arcade · gameok.net · help@gameok.net',
+      boomText: '{ch} and we play different roles. Viewers come to {ch} for the lively voice and commentary; Daily Playground is simply the hands-on playground where they try things themselves. You can return to {ch} on YouTube anytime with the button above.',
+      footBrand: 'Daily Playground · gameok.net · help@gameok.net',
       previewTag: 'Preview mode (private)',
       langLabel: 'Language',
       deadline: 'Sign-up closes D-{dday}',
@@ -180,8 +180,8 @@
 
     ja: {
       htmlLang: 'ja',
-      brand: '生涯あそび場',
-      title: '{ch}さまの視聴者限定 — 2か月無料サブスク | 生涯あそび場',
+      brand: '毎日あそび場',
+      title: '{ch}さまの視聴者限定 — 2か月無料サブスク | 毎日あそび場',
       meta: '{ch}からお越しの方限定の特別ギフト。多彩なコンテンツを無料で利用！自動課金 0円で2か月（60日）の無料サブスクを登録できます。クリックから30日以内に登録すると、登録日から60日間無料です。',
       skip: '本文へスキップ',
       loading: '読み込み中…',
@@ -232,8 +232,8 @@
         '1アカウント1回まで。更新ボタンを押しても増えません。'
       ],
       boomTitle: '視聴者を奪うことはありません',
-      boomText: '{ch}さんと私たちは役割が違います。視聴者が見たいのは{ch}さんの生きた声と解説で、生涯あそび場はその話を聞いて実際に手を動かして試す場所です。上のボタンからいつでも{ch}さんのYouTubeに戻れます。',
-      footBrand: '生涯あそび場 · gameok.net · help@gameok.net',
+      boomText: '{ch}さんと私たちは役割が違います。視聴者が見たいのは{ch}さんの生きた声と解説で、毎日あそび場はその話を聞いて実際に手を動かして試す場所です。上のボタンからいつでも{ch}さんのYouTubeに戻れます。',
+      footBrand: '毎日あそび場 · gameok.net · help@gameok.net',
       previewTag: 'プレビューモード（非公開）',
       langLabel: '言語',
       deadline: '登録締切 D-{dday}',
@@ -255,8 +255,8 @@
 
     zh: {
       htmlLang: 'zh-Hant',
-      brand: '終身遊樂場',
-      title: '{ch} 觀眾限定 — 2 個月免費訂閱 | 終身遊樂場',
+      brand: '每天遊樂場',
+      title: '{ch} 觀眾限定 — 2 個月免費訂閱 | 每天遊樂場',
       meta: '從 {ch} 來的觀眾限定獎勵禮物。多元內容免費使用！自動扣款 NT$0，即可註冊 2 個月（60 天）免費訂閱。點擊後 30 天內註冊，從註冊當天起免費 60 天。',
       skip: '跳至主要內容',
       loading: '載入中…',
@@ -307,8 +307,8 @@
         '每個帳號限 1 次，重新整理也不會多拿。'
       ],
       boomTitle: '我們不會搶走你的觀眾',
-      boomText: '{ch} 和我們的角色不同。觀眾想聽的是 {ch} 充滿活力的聲音與講解，終身遊樂場只是讓大家聽完之後親手試玩的舞台。隨時都可以按上面的按鈕回到 {ch} 的 YouTube。',
-      footBrand: '終身遊樂場 · gameok.net · help@gameok.net',
+      boomText: '{ch} 和我們的角色不同。觀眾想聽的是 {ch} 充滿活力的聲音與講解，每天遊樂場只是讓大家聽完之後親手試玩的舞台。隨時都可以按上面的按鈕回到 {ch} 的 YouTube。',
+      footBrand: '每天遊樂場 · gameok.net · help@gameok.net',
       previewTag: '預覽模式（未公開）',
       langLabel: '語言',
       deadline: '註冊截止 D-{dday}',
@@ -330,8 +330,8 @@
 
     de: {
       htmlLang: 'de',
-      brand: 'Lebenslanger Lern- & Spielplatz',
-      title: 'Nur für Zuschauer von {ch} — 2 Monate Gratis-Abo | Lebenslanger Lern- & Spielplatz',
+      brand: 'Alltags-Spielplatz',
+      title: 'Nur für Zuschauer von {ch} — 2 Monate Gratis-Abo | Alltags-Spielplatz',
       meta: 'Ein begrenztes Dankeschön-Geschenk für Besucher von {ch}. Vielfältige Inhalte gratis! Registriere dich für 2 Monate (60 Tage) Gratis-Abo – 0 € automatische Abbuchung. Registriere dich binnen 30 Tagen nach dem Klick, dann starten deine 60 Gratis-Tage am Tag der Registrierung.',
       skip: 'Zum Inhalt springen',
       loading: 'Wird geladen…',
@@ -382,8 +382,8 @@
         'Eine Registrierung pro Konto — Neuladen bringt nichts zusätzlich.'
       ],
       boomTitle: 'Wir nehmen dir keine Zuschauer weg',
-      boomText: '{ch} und wir haben unterschiedliche Rollen. Deine Zuschauer schauen wegen deiner lebendigen Stimme und deiner Kommentare; der Lebenslange Lern- & Spielplatz ist nur die Spielwiese zum direkten Ausprobieren. Mit dem Button oben kommst du jederzeit zurück zu {ch} auf YouTube.',
-      footBrand: 'Lebenslanger Lern- & Spielplatz · gameok.net · help@gameok.net',
+      boomText: '{ch} und wir haben unterschiedliche Rollen. Deine Zuschauer schauen wegen deiner lebendigen Stimme und deiner Kommentare; der Alltags-Spielplatz ist nur die Spielwiese zum direkten Ausprobieren. Mit dem Button oben kommst du jederzeit zurück zu {ch} auf YouTube.',
+      footBrand: 'Alltags-Spielplatz · gameok.net · help@gameok.net',
       previewTag: 'Vorschaumodus (privat)',
       langLabel: 'Sprache',
       deadline: 'Anmeldeschluss D-{dday}',
@@ -405,8 +405,8 @@
 
     fr: {
       htmlLang: 'fr',
-      brand: 'Apprendre et jouer toute la vie',
-      title: 'Réservé aux spectateurs de {ch} — 2 mois d’abonnement gratuit | Apprendre et jouer toute la vie',
+      brand: 'Mon Terrain de Jeu',
+      title: 'Réservé aux spectateurs de {ch} — 2 mois d’abonnement gratuit | Mon Terrain de Jeu',
       meta: 'Un cadeau de bienvenue réservé aux visiteurs de {ch}. Contenus variés gratuits ! Inscris-toi pour 2 mois (60 jours) d’abonnement gratuit : 0 € de prélèvement automatique. Inscris-toi dans les 30 jours après le clic, et tes 60 jours gratuits commencent le jour de l’inscription.',
       skip: 'Aller au contenu',
       loading: 'Chargement…',
@@ -457,8 +457,8 @@
         'Une seule inscription par compte — recharger la page n’en ajoute pas.'
       ],
       boomTitle: 'On ne te vole pas ton audience',
-      boomText: '{ch} et nous, on a des rôles différents. Ton public regarde {ch} pour la voix vivante et les commentaires ; Apprendre et jouer toute la vie, c’est juste le terrain où chacun essaie lui-même. Avec le bouton ci-dessus, tu peux revenir à tout moment sur la chaîne YouTube de {ch}.',
-      footBrand: 'Apprendre et jouer toute la vie · gameok.net · help@gameok.net',
+      boomText: '{ch} et nous, on a des rôles différents. Ton public regarde {ch} pour la voix vivante et les commentaires ; Mon Terrain de Jeu, c’est juste le terrain où chacun essaie lui-même. Avec le bouton ci-dessus, tu peux revenir à tout moment sur la chaîne YouTube de {ch}.',
+      footBrand: 'Mon Terrain de Jeu · gameok.net · help@gameok.net',
       previewTag: 'Mode aperçu (privé)',
       langLabel: 'Langue',
       deadline: 'Clôture des inscriptions D-{dday}',
@@ -480,8 +480,8 @@
 
     es: {
       htmlLang: 'es',
-      brand: 'Aprende y juega toda la vida',
-      title: 'Solo para espectadores de {ch} — 2 meses de suscripción gratis | Aprende y juega toda la vida',
+      brand: 'Patio diario',
+      title: 'Solo para espectadores de {ch} — 2 meses de suscripción gratis | Patio diario',
       meta: 'Un regalo de bienvenida solo para quienes vienen de {ch}. ¡Contenido variado gratis! Regístrate para 2 meses (60 días) de suscripción gratis: 0 € de cargo automático. Regístrate dentro de los 30 días tras el clic y tus 60 días gratis empiezan el día del registro.',
       skip: 'Saltar al contenido',
       loading: 'Cargando…',
@@ -532,8 +532,8 @@
         'Un solo registro por cuenta — recargar no suma más.'
       ],
       boomTitle: 'No te quitamos a tu audiencia',
-      boomText: '{ch} y nosotros tenemos papeles distintos. Tu audiencia te ve por tu voz viva y tus comentarios; Aprende y juega toda la vida es solo el sitio donde tu audiencia lo prueba en persona. Puedes volver a tu canal de {ch} en YouTube cuando quieras con el botón de arriba.',
-      footBrand: 'Aprende y juega toda la vida · gameok.net · help@gameok.net',
+      boomText: '{ch} y nosotros tenemos papeles distintos. Tu audiencia te ve por tu voz viva y tus comentarios; Patio diario es solo el sitio donde tu audiencia lo prueba en persona. Puedes volver a tu canal de {ch} en YouTube cuando quieras con el botón de arriba.',
+      footBrand: 'Patio diario · gameok.net · help@gameok.net',
       previewTag: 'Modo vista previa (privado)',
       langLabel: 'Idioma',
       deadline: 'Cierre de registro D-{dday}',
