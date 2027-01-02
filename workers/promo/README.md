@@ -6,7 +6,7 @@
 
 다음 단계는 운영 담당자 검수용이다. 한 단계라도 실패하면 Draft를 유지한다.
 
-1. D1 백업 후 전용 DB에 `schema.sql`, `benefits.sql` 순으로 적용하고 `DB` 바인딩을 확인한다.
+1. D1 백업 후 전용 DB에 `schema.sql`, `benefits.sql`, `creator.sql` 순으로 적용하고 `DB` 바인딩을 확인한다.
 2. 비공개 `VIP_BOOKS`와 `VIP_FONTS`, 한글 TTF, 판매 중인 도서의 `vip_pdf_catalog`를 확인한다. 공개 버킷 주소는 비활성화한다.
 3. 두 서버에 동일한 `PROMO_ISSUE_SECRET`을 등록하고 메일 발신자 및 시크릿을 설정한다.
 4. 최신 main의 공개 자산과 함께 `node build.js`를 실행한다. Worker에 `nodejs_compat` 및 `VIP_ASSETS`의 `run_worker_first=true`를 적용한다. `core.t5.js`는 공용 원본을 사용한다.
@@ -43,7 +43,7 @@ simple = { limit = 600, period = 60 }
 
 ## 추가 배포 조건 (현재 Draft)
 
-- schema.sql 다음에 benefits.sql을 적용한다. 기존 운영 유료 회원 테이블과 결제 API는 이 Worker로 라우팅하지 않는다. promo 전용 경로와 /__mang/*, /private/*, /vip-books/*, /r2/*, 웹 콘텐츠 페이지에만 연결한다. 기존 결제, 서명 다운로드, 다른 API 경로는 제외한다. 기존 301에 gameok.net/vip 예외가 필요하다.
+- schema.sql 다음에 benefits.sql, 그 다음에 creator.sql을 적용한다. 기존 운영 유료 회원 테이블과 결제 API는 이 Worker로 라우팅하지 않는다. promo 전용 경로와 /__mang/*, /private/*, /vip-books/*, /r2/*, 웹 콘텐츠 페이지에만 연결한다. 기존 결제, 서명 다운로드, 다른 API 경로는 제외한다. 기존 301에 gameok.net/vip 예외가 필요하다.
 - 소스 체크아웃에서 workers/promo 아래 pnpm install --frozen-lockfile 및 node build.js를 실행한다. build.js는 일반 HTML과 자산 토큰을 수정하지 않고 원본에서 VIP용 스크립트만 생성한다. 앵커가 바뀌면 빌드는 중단된다. dist는 정적 Pages에 올리지 않는다. Worker Assets 바인딩 VIP_ASSETS의 directory는 ./dist, run_worker_first는 true로 설정한다. SPA fallback은 사용하지 않는다. VIP용 HTML과 스크립트는 세션 검사 후 private, no-store로 반환한다.
 - VIP_BOOKS는 전용 비공개 R2, VIP_FONTS에는 PDF 임베딩 허용 한글 폰트 vip-ko.ttf를 배치한다. R2 공개 액세스와 커스텀 공개 주소를 끈 뒤 미인증 직접 접근을 실제로 검사한다. 코드만으로 버킷의 별도 공개 호스트를 막을 수 없다. 판매 관리자가 현재 유효한 PDF의 slug, 제목, 서버 전용 키, 판매 상태를 vip_pdf_catalog에 동기화한다. 기본값은 미판매이며 한국 상품이 비어 있는 현행 단권 JSON에서 임의로 추론하지 않는다.
 - PDF는 분당 5회, 한국 시간 하루 전체 20회, 신규 하루 2권 및 월 2권이다. 재다운로드도 요청 횟수에는 포함된다. 원본 상한은 15 MB(15,000,000바이트)다. R2 HEAD와 GET에서 크기를 검사하며 초과 시 413 `VIP_PDF_TOO_LARGE`를 반환하고 월 소장 권수는 차감하지 않는다. 요청 횟수 제한은 그대로 적용한다.
@@ -54,4 +54,59 @@ simple = { limit = 600, period = 60 }
 
 ## 테스트
 
-Node 24와 테스트용 한글 TTF로 VIP_TEST_FONT를 지정하고 node --test test.js를 실행한다. Windows 기본값은 맑은 고딕이며 파일은 배포하지 않는다. 시공관리 복사본에 설치 후 go test -run TestPromo . 을 실행한다. 실제 발송 없이 검증한다.
+Node 24와 테스트용 한글 TTF로 VIP_TEST_FONT를 지정하고 `node --test test.js creator.test.js`를 실행한다. Windows 기본값은 맑은 고딕이며 파일은 배포하지 않는다. 시공관리 복사본에 설치 후 go test -run TestPromo . 을 실행한다. 실제 발송 없이 검증한다.
+
+## creator_60d — 크리에이터 전용 2달 한정 무료 구독 (`gameok.net/gift`)
+
+같은 promo D1(`promo_campaigns` / `promo_claims` / `attempts`)을 쓰되 `plan_type='creator_60d'` 로만 격리한다. `mang_lifetime` 행·코드·세션·한도와 섞이지 않으며, creator 세션에는 PDF 소장(`pdf.js` 는 `active_mang_sessions` 만 본다)과 AI 유료 상담 권한을 주지 않는다.
+
+### 적용 순서
+
+1. D1에 `schema.sql` → `benefits.sql` → `creator.sql` 순으로 적용한다(모두 `IF NOT EXISTS`, 새 DB·기존 promo DB 동일).
+2. Worker 라우트에 `korenart.kr/api/gift/*`, `korenart.kr/api/admin/creator-campaign`, `gameok.net/gift*` 를 추가한다.
+3. `PROMO_ISSUE_SECRET`(32바이트 이상 난수 64자 hex, 발급·회수와 동일)과 `VIP_MAIL`/`RESEND_API_KEY`·`VIP_FROM` 을 그대로 쓴다. 새 시크릿 없음.
+4. 크리에이터 1곳은 아래 ADMIN API 로 1초 만에 추가한다(코드 배포 불필요).
+
+### API
+
+| 경로 | 인증 | 동작 |
+|---|---|---|
+| `GET /api/gift/info?slug={creator}` | 공개(IP 600/분) | 채널명(`name` 7개국)·돌아가기 URL(`youtube_url`)·`state`(open/full/closed/disabled)·`register_deadline`·`days_left`(D-day)·`remaining_pct`(비율만 공개, 구독자 수·잔여 정수 비공개)·`rule22`. **첫 호출 시 `first_click_at` 을 D1에 1회 기록**하고 30일 창을 시작한다. |
+| `POST /api/gift/claim` `{slug,email,lang}` | 공개(Origin 검증·이메일 키 5회/분) | 이메일 확인 메일 발송(15분 토큰) → `202 {ok:true,pending:true}`. 중복 이메일 `409 GIFT_ALREADY_CLAIMED`, 한도 소진 `409 GIFT_FULL`, 30일 창 종료 `409 GIFT_WINDOW_CLOSED`.**카드 정보 0건.** |
+| `POST /api/gift/claim` `{token}` | 공개 | 확인 토큰 검증 후 **D1 batch(트랜잭션)** 로 `promo_claims`(code=NULL) INSERT(`claimed_count<max_claims` 조건 포함)·`creator_grants`(expires=claimed_at+60일)·세션 활성화. `200 {ok:true,granted:true,vip_tier:'creator_60d',expires_at,days_left}` + `Set-Cookie: __Host-mang_vip=…; Max-Age=5184000; HttpOnly; Secure; SameSite=Lax`. 초과 발급 0건·토큰 재사용 400. |
+| `POST /api/admin/creator-campaign` | `Authorization: Bearer PROMO_ISSUE_SECRET`(`timingSafeEqual`) | 새 크리에이터 캠페인 upsert. `slug`(`^[a-z0-9][a-z0-9_-]{0,31}$`, `mang` 예약)·`name`(문자열 또는 7개국 객체, 60자·`<>"\`` 금지)·`youtube_url`(https YouTube 만)·`subscribers`(=`max_claims`, 0~5천만)·`lang`(7개국)·`active`(기본 true). `trial_days` 는 60·`register_window_days` 는 30 고정(다른 값 400). 생성 201 / 갱신 200. |
+
+```bash
+curl -sS -X POST https://korenart.kr/api/admin/creator-campaign \
+  -H "Authorization: Bearer $PROMO_ISSUE_SECRET" -H 'Content-Type: application/json' \
+  -d '{"slug":"matoma","name":{"ko":"마토마","en":"Matoma"},"youtube_url":"https://www.youtube.com/@matoma","subscribers":20000,"lang":"ko"}'
+# → 201 {"ok":true,"created":true,"slug":"matoma","info_url":"https://gameok.net/gift?c=matoma",...}
+```
+
+### 권한·혜택 경계 (60일 자동 해제)
+
+| 항목 | creator_60d | 근거 |
+|---|---|---|
+| 외부 광고 0 · 웹 전권 · 게임 힌트·부활 · 사주 A4 인쇄 | 포함 | `pages.js` 가 `active_vip_sessions` 세션에 `start.js` 주입(BUILD 변형 그대로) |
+| 반려친구 하루 간식 +3개 | 포함 | `perks.js` 가 `active_vip_sessions` 사용 |
+| 전자책 PDF 소장·전권 일괄 다운로드 | **제외** | `pdf.js`·`catalog` 는 `active_mang_sessions` 만 봐서 creator 세션 403 |
+| AI 정밀 상담(`₩1,900`) | **제외** | promo Worker 가 AI 경로를 열지 않음(404), 별도 결제 그대로 |
+| 60일 만료 | 자동 해제 | `active_creator_sessions.valid_until=min(세션, expires_at)` → `status` none·`snacks` 403 |
+
+### `gameok.net/gift` Cloudflare 규칙 (쿼리 유실 주의!)
+
+- **권장 1(무손실)**: Worker 라우트에 `gameok.net/gift*` 를 추가한다. `index.js` 가 `gameok.net/gift?c={slug}` · `gameok.net/gift/{slug}` → `https://korenart.kr/play/gift/?c={slug}` 로 302 하며 `lang`·`preview` 를 보존한다(`/vip` 리다이렉트와 같은 블록).
+- **권장 2(CF 리다이렉트 규칙)**: Worker 라우트를 늘리지 않을 때만 사용한다.
+  - **Bulk Redirects 에 넣지 않는다** — 목록 항목은 `Preserve query string` 을 켜지 않으면 `?c=main` 이 사라지고, 기존 catch-all 목록 순서에 밀려 404/홈으로 갈 수 있다.
+  - `Redirect Rules`(Single Redirect)를 **기존 catch-all 보다 먼저** 만든다. 예: 규칙 `gameok.net /gift` 표현식 `(http.host eq "gameok.net" and http.request.uri.path eq "/gift")` → 대상 `https://korenart.kr/play/gift/` + **Preserve query string 체크**. 경로형 `/gift/{slug}` 는 표현식 `(http.host eq "gameok.net" and starts_with(http.request.uri.path, "/gift/"))` → 동적 대상 `concat("https://korenart.kr/play/gift/?c=", regex_replace(http.request.uri.path, "^/gift/", ""))`.
+  - **기존 catch-all 규칙 보존**: catch-all 표현식에 `and not starts_with(http.request.uri.path, "/gift")` (필요 시 `/vip` 도) 예외를 추가해 `/gift` 가 먼저 규칙에서 잡히게 한다. 예외를 빼면 catch-all 이 먼저/동시에 잡아 쿼리가 유실되거나 404 가 날 수 있다.
+- 공개 링크 표기: `https://gameok.net/gift?c={slug}` (외부 노출은 `gameok.net` 만, 사이트 안 주소는 `korenart.kr` 규칙 그대로).
+
+### 문구 규칙 ㉒
+
+- `info.rule22` 와 확인 메일이 7개국 대표 문구를 그대로 담는다(`ko 다양한 콘텐츠를 무료로 이용!` / `en Enjoy varied content free!` / `ja 多彩なコンテンツを無料で利用！` / `zh 多元內容免費使用！` / `de Vielfältige Inhalte gratis!` / `fr Contenus variés gratuits !` / `es ¡Contenido variado gratis!`).
+- `가입 없이`·`카드 없이`·`카드 등록 0`·`no card`·`登録不要`·`免綁卡`·`sans carte`·`ohne Karte`·`sin tarjeta` 등 카드 문구는 메일·응답 어디에도 넣지 않는다. `자동결제 0원`(자동으로 결제되지 않음)만 정직 문구로 유지한다.
+
+### creator_60d 단위 테스트
+
+`VIP_TEST_FONT=/path/NotoSansCJKkr-Regular.ttf node --test test.js creator.test.js` — 16 + 12 = **28건**. 30일 창·60일 만료·한도 초과 0·중복 차단·mang_lifetime 격리·admin 인증·리다이렉트·레이트리밋·보안·규칙 ㉒를 검증한다.

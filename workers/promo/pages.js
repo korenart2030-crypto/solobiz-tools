@@ -9,7 +9,7 @@ export async function vipPage(req,env,sql,session,now) {
   if (!['GET','HEAD'].includes(req.method)) return asset ? denied() : fetch(req);
   const page=/^\/(?:store|play|read|pet|shop|community|guides)(?:\/|$)|^\/(?:index\.html)?$/.test(url.pathname)
     && /(?:\/|\.html)$/.test(url.pathname) && !url.pathname.startsWith('/play/vip/');
-  const active=session && (page||asset) && await sql('SELECT 1 FROM active_mang_sessions WHERE session=? AND valid_until>?',session,now).first();
+  const active=session && (page||asset) && await sql('SELECT 1 FROM active_vip_sessions WHERE session=? AND valid_until>?',session,now).first();
   if (asset && !active) return denied();
   if (asset) {
     const res=await env.VIP_ASSETS.fetch(req);

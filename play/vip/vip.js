@@ -87,6 +87,24 @@
             feed.textContent=(info.added===3?'🎉 오늘 간식 +3개 · ':'')+'반려친구 간식 주기 ('+info.snacks+'개)';
           }).catch(()=>{});
         loadCatalog().catch(()=>{note.textContent='전자책 목록을 불러오지 못했어요. 새로고침해 주세요.';});
+      } else if (result.vip_tier === 'creator_60d') {
+        // 크리에이터 60일 무료 구독: 광고 0 · 웹 전권 · 간식 +3개 / PDF 소장·AI 상담은 제외.
+        byId('start').hidden = true;
+        byId('done').hidden = false;
+        const done = byId('done');
+        const head = done.querySelector('h1');
+        if (head) head.textContent = '크리에이터 60일 무료 구독을 이용 중이에요.';
+        const lead = done.querySelector('p');
+        if (lead) lead.textContent = '책·게임·사주·생활정보를 광고 없이 편안하게 즐기실 수 있어요. (AI 정밀 상담과 전자책 PDF 일괄 다운로드는 제외됩니다.)';
+        byId('books').textContent = '남은 기간 ' + result.days_left + '일';
+        note.textContent = '';
+        fetch('/api/promo/snacks',{...opts,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'daily'})})
+          .then(r=>r.json()).then(info=>{
+            if(!Number.isInteger(info.snacks))return;
+            const feed=byId('feed');
+            feed.hidden=false;
+            feed.textContent=(info.added===3?'🎉 오늘 간식 +3개 · ':'')+'반려친구 간식 주기 ('+info.snacks+'개)';
+          }).catch(()=>{});
       } else if (data) {
         note.textContent = '입력하신 이메일에서 확인 링크를 눌러 주세요. 메일이 오지 않으면 이메일과 코드가 맞는지 확인해 주세요.';
       }
