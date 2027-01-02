@@ -1,3 +1,6 @@
+import {download} from './pdf.js';
+import {snacks} from './perks.js';
+import {vipPage} from './pages.js';
 import {Buffer} from 'node:buffer';
 import { randomInt, randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 
@@ -41,8 +44,7 @@ async function manage(op, body, sql, now) {
 async function status(sql, session, now, headers={}) {
   const row = await sql(`SELECT 2-min(2,(SELECT count(*) FROM vip_pdf_downloads
     WHERE user_email_normalized=c.email AND yyyymm=?)) AS remaining
-    FROM checks c JOIN promo_codes p ON p.code=c.code AND p.redeemed_email=c.email
-    WHERE c.session=? AND c.valid_until>? AND p.status='redeemed' AND p.campaign_id='mang'`,
+    FROM active_mang_sessions c WHERE c.session=? AND c.valid_until>?`,
     month(now),hash(session),now).first();
   return reply(row ? {vip_tier:'mang_lifetime',remaining:row.remaining} : {vip_tier:'none'},200,headers);
 }
@@ -93,22 +95,34 @@ async function redeem(body, ip, sql, now, env) {
   return status(sql,session,now,{'Set-Cookie':'__Host-mang_vip='+session+'; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax'});
 }
 
-export async function handle(req,env,now=Math.floor(Date.now()/1000)) {
+export async function handle(req,env,time) {
+  const clock=()=>time??Math.floor(Date.now()/1000);
+  const now=clock();
   const url=new URL(req.url);
   if (url.hostname==='gameok.net' && /^\/vip\/?$/.test(url.pathname)) {
     const code=url.searchParams.get('c');
     return new Response(null,{status:302,headers:{Location:'https://korenart.kr/play/vip/'+(/^\d{6}$/.test(code)?'#c='+code:''),
       'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
   }
-  const op=url.pathname.match(/^\/api\/promo\/(issue|revoke|status|redeem)$/)?.[1];
-  if (!op || url.origin!=='https://korenart.kr') return bad(404);
   const sql=(q,...args)=>env.DB.prepare(q).bind(...args);
+  const sid=req.headers.get('cookie')?.match(/(?:^|;\s*)__Host-mang_vip=([a-f0-9]{64})(?:;|$)/)?.[1];
+  const session=sid && hash(sid);
+  if (url.origin==='https://korenart.kr' && !url.pathname.startsWith('/api/promo/')) {
+    return vipPage(req,env,sql,session,now);
+  }
+  const op=url.pathname.match(/^\/api\/promo\/(issue|revoke|status|redeem|pdf-download|catalog|snacks)$/)?.[1];
+  if (!op || url.origin!=='https://korenart.kr') return bad(404);
+  if (op==='catalog' && req.method==='GET') {
+    if (!session || !await sql('SELECT 1 FROM active_mang_sessions WHERE session=? AND valid_until>?',session,now).first()) return bad(403);
+    const {results}=await sql("SELECT book_id,title FROM vip_pdf_catalog WHERE on_sale=1 ORDER BY title LIMIT ?",1000).all();
+    return reply({books:results});
+  }
   if (op==='status' && req.method==='GET') {
-    const sid=req.headers.get('cookie')?.match(/(?:^|;\s*)__Host-mang_vip=([a-f0-9]{64})(?:;|$)/)?.[1];
+
     return sid ? status(sql,sid,now) : reply({vip_tier:'none'});
   }
   if (req.method!=='POST' || op==='status') return bad(405);
-  if (op!=='redeem') {
+  if (op==='issue'||op==='revoke') {
     const key=env.PROMO_ISSUE_SECRET;
     const auth=Buffer.from(req.headers.get('authorization')||'');
     if (!key || Buffer.byteLength(key)<32 || auth.length!==Buffer.byteLength(key)+7 ||
@@ -119,6 +133,13 @@ export async function handle(req,env,now=Math.floor(Date.now()/1000)) {
   if (data.length>2048) return bad(413);
   let body;
   try { body=JSON.parse(data); } catch { body={}; }
+  if (op==='pdf-download'||op==='snacks') {
+    if (!session || req.headers.get('Origin')!==url.origin) return bad(403);
+    if (op==='pdf-download') return download(env,sql,session,now,month(now),body?.book_id,clock);
+    if (!['daily','feed'].includes(body?.action)) return bad();
+    const benefit=await snacks(sql,session,now,body.action);
+    return benefit?reply(benefit):bad(403);
+  }
   if (op!=='redeem') return manage(op,body||{},sql,now);
   const ip=req.headers.get('CF-Connecting-IP');
   if (!ip) return bad(403);
@@ -137,6 +158,7 @@ export default {
   async scheduled(_,env) {
     const now=Math.floor(Date.now()/1000);
     await env.DB.batch([
+      env.DB.prepare('DELETE FROM vip_pdf_requests WHERE at<=?').bind(now-86400),
       env.DB.prepare('DELETE FROM attempts WHERE at<=?').bind(now-60),
       env.DB.prepare('DELETE FROM checks WHERE coalesce(valid_until,deadline)<=?').bind(now),
       env.DB.prepare('DELETE FROM guards WHERE (until_at>0 AND until_at<=?) OR (until_at=0 AND failures=0)').bind(now)

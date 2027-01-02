@@ -179,13 +179,16 @@ func vipProcess(j vipJob, s vipState, post vipPost) (vipState, error) {
 		s.Code = ""
 		return save("revoked")
 	}
-	if j.Status != "시공완료" || j.Name == "" || !regexp.MustCompile("^01[016789][0-9]{7,8}$").MatchString(j.Phone) {
+	if j.Status != "시공완료" {
 		return s, nil
 	}
 	switch s.State {
-	case "", "issue_failed", "send_failed", "manual":
+	case "", "issue_failed", "send_failed", "manual", "missing_contact":
 	default:
 		return s, nil
+	}
+	if strings.TrimSpace(j.Name) == "" || !regexp.MustCompile("^01[016789][0-9]{7,8}$").MatchString(j.Phone) {
+		return save("missing_contact")
 	}
 	if s.Code == "" {
 		var reply struct{ Code string }
@@ -237,6 +240,70 @@ func vipProcess(j vipJob, s vipState, post vipPost) (vipState, error) {
 	}
 	return save("unknown")
 }
+
+// Serialize only the side effects of one construction. A slow provider must
+// never block subsequent job saves. Keep auth headers in memory only.
+var vipTasks = map[string]chan struct{}{}
+
+func vipEnqueue(j vipJob, post vipPost) {
+	// caller holds vipLock
+	previous := vipTasks[j.ID]
+	// Save a retry marker before returning to the installer. No session headers on disk.
+	if previous == nil {
+		state, err := vipLoad(j.ID)
+		if err == nil && (state.Partner == "" || state.Partner == j.Partner) {
+			state.Partner = j.Partner
+			if (j.Status == "취소" || j.Status == "시공취소") && state.State != "revoked" {
+				state.State = "revoke_failed"
+				err = vipSave(j.ID, state)
+			} else if j.Status == "시공완료" && state.State == "" {
+				state.State = "issue_failed"
+				err = vipSave(j.ID, state)
+			}
+		}
+		if err != nil {
+			log.Printf("VIP retry marker failed %x", sha256.Sum256([]byte(j.ID)))
+		}
+	}
+	done := make(chan struct{})
+	vipTasks[j.ID] = done
+	go func() {
+		defer func() {
+			vipLock.Lock()
+			if vipTasks[j.ID] == done {
+				delete(vipTasks, j.ID)
+			}
+			close(done)
+			vipLock.Unlock()
+		}()
+		if previous != nil {
+			<-previous
+		}
+		state, err := vipLoad(j.ID)
+		if err == nil {
+			guarded := func(path string, body, out any) error {
+				if path != "revoke" {
+					vipLock.Lock()
+					latest := vipTasks[j.ID] == done
+					vipLock.Unlock()
+					if !latest {
+						return errors.New("job state superseded")
+					}
+				}
+				return post(path, body, out)
+			}
+			_, err = vipProcess(j, state, guarded)
+		}
+		if err != nil {
+			log.Printf("VIP sync failed %x", sha256.Sum256([]byte(j.ID)))
+		}
+	}()
+}
+func vipAsync(r *http.Request) vipPost {
+	req := &http.Request{Header: r.Header.Clone()}
+	return vipSender(req)
+}
+
 func vipGateway(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if !filepath.IsAbs(os.Getenv("PROMO_STATE_DIR")) {
@@ -287,13 +354,7 @@ func vipGateway(next http.Handler) http.Handler {
 			if !ok || before.Status == after.Status {
 				return
 			}
-			s, e := vipLoad(id)
-			if e == nil {
-				_, e = vipProcess(after, s, vipSender(r))
-			}
-			if e != nil {
-				log.Printf("VIP sync failed %x", sha256.Sum256([]byte(id)))
-			}
+			vipEnqueue(after, vipAsync(r))
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
@@ -302,19 +363,32 @@ func vipGateway(next http.Handler) http.Handler {
 			w.WriteHeader(403)
 			return
 		}
+		w.Header().Set("Content-Type", "application/json")
+		pending := func() { json.NewEncoder(w).Encode(map[string]string{"state": "processing"}) }
+		if vipTasks[id] != nil {
+			pending()
+			return
+		}
 		s, e := vipLoad(id)
 		if e != nil || s.Partner != j.Partner {
 			w.WriteHeader(404)
 			return
 		}
-		if r.Method == "POST" && strings.HasSuffix(s.State, "failed") {
-			s, e = vipProcess(j, s, vipSender(r))
-			if e != nil {
-				w.WriteHeader(503)
+		approved := os.Getenv("VIP_ALIMTALK_TEMPLATE_APPROVED") == "true"
+		retry := strings.HasSuffix(s.State, "_failed") || s.State == "missing_contact" || (s.State == "manual" && approved)
+		if r.Method == "POST" && retry {
+			if r.Header.Get("X-VIP-Batch") == "1" && s.State != "manual" {
+				w.WriteHeader(409)
 				return
 			}
+			vipEnqueue(j, vipAsync(r))
+			pending()
+			return
 		}
 		out := map[string]string{"state": s.State, "id": s.MessageID}
+		if retry {
+			out["retry"] = "1"
+		}
 		if j.Status == "시공완료" && vipCode.MatchString(s.Code) && s.State != "revoke_failed" {
 			out["text"] = strings.NewReplacer("#{고객명}", j.Name, "#{VIP코드}", s.Code).Replace(vipText)
 			out["phone"] = j.Phone

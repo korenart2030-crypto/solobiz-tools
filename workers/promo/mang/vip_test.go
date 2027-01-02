@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestPromo(t *testing.T) {
@@ -113,5 +114,76 @@ func TestPromoConnection(t *testing.T) {
 	}
 	if !strings.Contains(string(vipJobActions(patchUIAnchors(originalV48UIJS))), "data-vip-job=") {
 		t.Fatal("missing UI hook")
+	}
+}
+
+func TestPromoAsyncAndCancel(t *testing.T) {
+	t.Setenv("PROMO_STATE_DIR", t.TempDir())
+	t.Setenv("VIP_ALIMTALK_TEMPLATE_APPROVED", "true")
+	started := make(chan struct{})
+	release := make(chan struct{})
+	sent := make(chan struct{}, 1)
+	j := vipJob{"jobAsync", "dealer", "테스트", "01000000000", "시공완료"}
+	post := func(path string, body, out any) error {
+		switch path {
+		case "issue":
+			close(started)
+			<-release
+			return json.Unmarshal([]byte(`{"code":"012345"}`), out)
+		case "revoke":
+			return json.Unmarshal([]byte(`{"revoked":true}`), out)
+		default:
+			sent <- struct{}{}
+			return errors.New("unexpected send")
+		}
+	}
+	enqueue := func() chan struct{} {
+		vipLock.Lock()
+		defer vipLock.Unlock()
+		vipEnqueue(j, post)
+		return vipTasks[j.ID]
+	}
+	first := enqueue()
+	select {
+	case <-started:
+	case <-time.After(2 * time.Second):
+		t.Fatal("issue not started")
+	}
+	select {
+	case <-first:
+		t.Fatal("expected an in-flight job")
+	default:
+	}
+	j.Status = "취소"
+	last := enqueue()
+	close(release)
+	select {
+	case <-last:
+	case <-time.After(3 * time.Second):
+		t.Fatal("cancel stalled")
+	}
+	s, e := vipLoad(j.ID)
+	if e != nil || s.State != "revoked" || len(sent) > 0 {
+		t.Fatal("cancel did not supersede send")
+	}
+}
+func TestPromoRetryContact(t *testing.T) {
+	t.Setenv("PROMO_STATE_DIR", t.TempDir())
+	t.Setenv("VIP_ALIMTALK_TEMPLATE_APPROVED", "false")
+	j := vipJob{"jobMissing", "dealer", "", "", "시공완료"}
+	calls := 0
+	send := func(path string, body, out any) error {
+		calls++
+		return json.Unmarshal([]byte(`{"code":"010203"}`), out)
+	}
+	s, e := vipProcess(j, vipState{}, send)
+	if e != nil || s.State != "missing_contact" || calls != 0 {
+		t.Fatal("incomplete contact")
+	}
+	j.Name = "테스트"
+	j.Phone = "01000000000"
+	s, e = vipProcess(j, s, send)
+	if e != nil || s.State != "manual" || calls != 1 {
+		t.Fatal("contact retry")
 	}
 }

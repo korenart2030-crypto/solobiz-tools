@@ -8,12 +8,13 @@ import worker,{handle} from './index.js';
 function fixture(){
   const db=new DatabaseSync(':memory:');
   db.exec(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
+  db.exec(readFileSync(new URL('benefits.sql',import.meta.url),'utf8'));
   const mail=[];
   const env={
     PROMO_ISSUE_SECRET:randomBytes(32).toString('hex'),
     DB:{prepare(q){return {bind(...args){return {
       first(key){const row=db.prepare(q).get(...args);return key?row?.[key]:row},
-      run(){return db.prepare(q).run(...args)}
+      all(){return {results:db.prepare(q).all(...args)}},run(){return db.prepare(q).run(...args)}
     }}}}},
     VIP_MAIL:{send(m){mail.push(m)}}
   };
@@ -99,4 +100,101 @@ test('link carries six digits only',async()=>{
     const res=await worker.fetch(new Request('https://gameok.net/vip?c='+c),{});
     assert.equal(res.headers.get('location'),'https://korenart.kr/play/vip/'+(c==='001234'?'#c=001234':''));
   }
+});
+import {PDFDocument,PDFName,decodePDFRawStream} from 'pdf-lib';
+import {createHash} from 'node:crypto';
+
+const kst=Date.parse('2027-01-31T14:59:10Z')/1000;
+async function vipFixture(){
+  const f=fixture();
+  const {env,db,job,req,token}=f;
+  const request=(op,body,now=kst,cookie='')=>{
+    const r=req(op,body,'192.0.2.1',cookie);
+    r.headers.set('Origin','https://korenart.kr');
+    r.headers.delete('authorization');
+    return handle(r,env,now);
+  };
+  const {code}=await (await handle(req('issue',job),env,kst)).json();
+  await request('redeem',{email,code});
+  const registered=await request('redeem',{token:token()});
+  const cookie=registered.headers.get('set-cookie').split(';')[0];
+  const call=(op,body,now)=>request(op,body,now,cookie);
+  const pdf=(id,now)=>call('pdf-download',{book_id:id},now);
+  const source=await PDFDocument.create();
+  source.addPage();source.addPage();
+  const original=await source.save();
+  for(const id of ['one','two','three'])db.prepare('INSERT INTO vip_pdf_catalog VALUES(?,?,?,1)').run(id,id,'private/'+id+'.pdf');
+  const reads=[];
+  env.VIP_BOOKS={async get(key){reads.push(key);return {arrayBuffer:()=>original}}};
+  env.VIP_FONTS={async get(){return {arrayBuffer:()=>readFileSync(process.env.VIP_TEST_FONT||'C:/Windows/Fonts/malgun.ttf')}}};
+  return {...f,call,request,pdf,reads,cookie,original};
+}
+test('private watermarked PDFs, monthly unique books, KST rollover and immediate cancellation',async()=>{
+  const {call,pdf,req,job,db,env,reads,original}=await vipFixture();
+  const digest=createHash('sha256').update(original).digest('hex');
+  const first=await pdf('one');
+  assert.equal(first.status,200);
+  assert.equal(first.headers.get('location'),null);
+  const copy=await PDFDocument.load(await first.arrayBuffer());
+  assert.equal(copy.getSubject(),'이 파일은 '+email+' 님 전용 소장본입니다');
+  assert.match(copy.getKeywords(),/test@example.org/);
+  for(const page of copy.getPages()){
+    const streams=page.node.lookup(PDFName.of('Contents'));
+    const content=Buffer.from(decodePDFRawStream(streams.lookup(streams.size()-1)).decode()).toString();
+    assert.match(content,/Tj/);
+  }
+  assert.equal(createHash('sha256').update(original).digest('hex'),digest);
+  assert.equal((await pdf('two')).status,200);
+  assert.equal((await pdf('one')).status,200);
+  assert.equal((await (await call('status')).json()).remaining,0);
+  const third=await pdf('three');
+  assert.equal(third.status,403);
+  assert.deepEqual(await third.json(),{code:'VIP_PDF_LIMIT',remaining:0});
+  assert.equal(reads.length,3);
+  assert.equal((await (await call('status',undefined,kst+50)).json()).remaining,2);
+  assert.equal((await pdf('three',kst+50)).status,200);
+  assert.equal(db.prepare('SELECT count(*) n FROM vip_pdf_downloads').get().n,3);
+  await handle(req('revoke',job),env,kst+51);
+  assert.equal((await pdf('one',kst+52)).status,403);
+  assert.equal((await call('snacks',{action:'daily'},kst+52)).status,403);
+});
+test('atomic concurrent cap and per-minute throttle',async()=>{
+  const {pdf}=await vipFixture();
+  const results=await Promise.all(['one','two','three'].map(id=>pdf(id)));
+  assert.deepEqual(results.map(r=>r.status).sort(),[200,200,403]);
+  await pdf('unknown');await pdf('../bad.pdf');
+  assert.equal((await pdf('one')).status,429);
+});
+test('private paths blocked, catalog checks, no paid rights, creator denied',async()=>{
+  const {db,pdf,env,call,request,reads}=await vipFixture();
+  for (const path of ['private/one.pdf','r2/private/one.pdf','vip-books/one.pdf']) {
+    assert.equal((await worker.fetch(new Request('https://korenart.kr/'+path),env)).status,403);
+  }
+  assert.equal((await request('pdf-download',{book_id:'one'})).status,403);
+  db.exec("UPDATE vip_pdf_catalog SET on_sale=0 WHERE book_id='two'");
+  for (const id of ['two','../one.pdf','one.pdf','missing']) assert.equal((await pdf(id)).status,403);
+  assert.deepEqual(await (await call('status')).json(),{vip_tier:'mang_lifetime',remaining:2});
+  for(const op of ['consult','snack-pack','epub'])assert.equal((await call(op,{})).status,404);
+  db.exec("UPDATE promo_campaigns SET plan_type='creator_60d' WHERE id='mang'");
+  assert.equal((await pdf('one')).status,403);
+  assert.equal((await call('catalog')).status,403);
+  assert.equal(reads.length,0);
+});
+test('snacks granted once across tabs, feed only and KST daily refresh',async()=>{
+  const {call}=await vipFixture();
+  const action=async(action,at)=> (await call('snacks',{action},at)).json();
+  const gifts=await Promise.all([action('daily'),action('daily')]);
+  assert.equal(gifts[0].added+gifts[1].added,3);
+  assert.equal((await action('feed')).snacks,2);
+  assert.equal((await action('daily',kst+50)).snacks,5);
+  assert.equal((await call('snacks',{action:'purchase'})).status,400);
+});
+test('failed watermark and revocation during PDF creation never debit or return original',async()=>{
+  const {env,pdf,db,req,job}=await vipFixture();
+  const fonts=env.VIP_FONTS;
+  env.VIP_FONTS={get:async()=>null};
+  await assert.rejects(pdf('one'),/Missing private/);
+  env.VIP_FONTS={async get(){await handle(req('revoke',job),env,kst);return fonts.get()}};
+  assert.equal((await pdf('two')).status,403);
+  assert.equal(db.prepare('SELECT count(*) n FROM vip_pdf_downloads').get().n,0);
 });

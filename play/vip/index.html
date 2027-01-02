@@ -17,7 +17,7 @@ article{background:white;border:1px solid #e1e4d9;border-radius:22px;padding:cla
 h1{font-size:1.53rem;line-height:1.4;letter-spacing:-.04em;margin:0}
 p{margin:12px 0}
 label{display:block;font-weight:700;margin:14px 0 4px}
-input,button,a{display:block;font:inherit;width:100%;min-height:54px;border:1px solid #869d98;border-radius:12px;padding:10px 12px;color:inherit}
+input,button,a,select{display:block;font:inherit;width:100%;min-height:54px;border:1px solid #869d98;border-radius:12px;padding:10px 12px;color:inherit}
 #code{font:700 1.55rem monospace;letter-spacing:.23em}
 button,a{background:#086050;color:white;text-align:center;font-weight:750;border:0;margin-top:20px;text-decoration:none;cursor:pointer}
 :focus-visible{outline:3px solid #bd6200;outline-offset:3px}
@@ -28,7 +28,7 @@ footer{font-size:.94rem;color:#455e56;margin:16px 4px}
 #note:empty{margin:0}
 [hidden]{display:none}
 </style>
-<script src="vip.js" defer></script>
+<script src="vip.js?v=vip-pdf-2" defer></script>
 </head>
 <body>
 <main>
@@ -52,6 +52,14 @@ footer{font-size:.94rem;color:#455e56;margin:16px 4px}
 <p>이제 책·게임·사주·생활정보를 광고 없이 편안하게 즐기시고, 매달 전자책 PDF 2권도 소장하세요.</p>
 <p>(다음에 다른 폰이나 컴퓨터로 들어오실 때도 이 이메일만 입력하시면 그대로 유지됩니다.)</p>
 <output id="books"></output>
+<section id="library" hidden>
+<label for="book">소장할 전자책 PDF</label>
+<select id="book"></select>
+<small>같은 달에 같은 책을 다시 받아도 남은 권수는 줄지 않아요. 매월 1일에 2권으로 새로 시작해요.</small>
+<p><small>파일마다 등록한 이메일이 표시됩니다. 본인만 이용해 주세요.</small></p>
+<button type="button" id="download">PDF 소장하기</button>
+</section>
+<a href="/play/pet-assistant/" id="feed" hidden>반려친구 간식 주기</a>
 <a href="/store/ko/">책 보러 가기 →</a>
 </section>
 <p id="note" role="status" aria-live="polite"></p>
