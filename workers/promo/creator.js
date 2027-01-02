@@ -135,25 +135,25 @@ export async function giftInfo(req, env, sql, now, url) {
 
 /* ── 이메일 확인 메일 (7개국) ───────────────────────────────────────────── */
 const MAIL = {
-  ko: { subject: '2달 무료 구독 — 이메일 확인 링크', hello: '아래 링크를 눌러 이메일 확인을 마쳐 주세요. 15분 동안 유효합니다.',
+  ko: { brand: '평생 놀이터', subject: '2달 무료 구독 — 이메일 확인 링크', hello: '아래 링크를 눌러 이메일 확인을 마쳐 주세요. 15분 동안 유효합니다.',
     done: '확인이 끝나면 지금부터 60일(2달) 동안 무료 혜택이 시작돼요. 다양한 콘텐츠를 무료로 이용! 자동결제 0원 — 60일이 지나도 자동으로 결제되지 않아요.',
     ignore: '직접 신청하지 않으셨다면 이 메일을 무시하세요.' },
-  en: { subject: 'Your 2 months free — confirm your email', hello: 'Tap the link below to finish confirming your email. It is valid for 15 minutes.',
+  en: { brand: 'Daily Playground', subject: 'Your 2 months free — confirm your email', hello: 'Tap the link below to finish confirming your email. It is valid for 15 minutes.',
     done: 'Once confirmed, your 60 days (2 months) of free benefits start right away. Enjoy varied content free! $0 auto-charge — nothing is charged automatically after 60 days.',
     ignore: 'If you did not request this, please ignore this email.' },
-  ja: { subject: '2か月無料サブスク — メール確認リンク', hello: '下のリンクを押してメール確認を完了してください。15分間有効です。',
+  ja: { brand: '毎日あそび場', subject: '2か月無料サブスク — メール確認リンク', hello: '下のリンクを押してメール確認を完了してください。15分間有効です。',
     done: '確認が終わると、今から60日間（2か月）の無料特典が始まります。多彩なコンテンツを無料で利用！自動課金 0円 — 60日が過ぎても自動では課金されません。',
     ignore: 'お心当たりがない場合は、このメールを無視してください。' },
-  zh: { subject: '2 個月免費訂閱 — 電子郵件確認連結', hello: '請按下下方連結完成電子郵件確認，15 分鐘內有效。',
+  zh: { brand: '每天遊樂場', subject: '2 個月免費訂閱 — 電子郵件確認連結', hello: '請按下下方連結完成電子郵件確認，15 分鐘內有效。',
     done: '確認完成後，從現在起 60 天（2 個月）免費權益立即開始。多元內容免費使用！自動扣款 NT$0 — 60 天後也不會自動扣款。',
     ignore: '如果不是你本人申請，請忽略這封郵件。' },
-  de: { subject: '2 Monate gratis — bestätige deine E-Mail', hello: 'Tippe auf den Link unten, um deine E-Mail zu bestätigen. Er ist 15 Minuten gültig.',
+  de: { brand: 'Alltags-Spielplatz', subject: '2 Monate gratis — bestätige deine E-Mail', hello: 'Tippe auf den Link unten, um deine E-Mail zu bestätigen. Er ist 15 Minuten gültig.',
     done: 'Nach der Bestätigung starten sofort 60 Tage (2 Monate) Gratis-Vorteile. Vielfältige Inhalte gratis! 0 € automatische Abbuchung — nach 60 Tagen wird nichts automatisch abgebucht.',
     ignore: 'Wenn du das nicht selbst angefordert hast, ignoriere diese E-Mail einfach.' },
-  fr: { subject: '2 mois gratuits — confirme ton e-mail', hello: 'Appuie sur le lien ci-dessous pour confirmer ton e-mail. Il est valable 15 minutes.',
+  fr: { brand: 'Mon Terrain de Jeu', subject: '2 mois gratuits — confirme ton e-mail', hello: 'Appuie sur le lien ci-dessous pour confirmer ton e-mail. Il est valable 15 minutes.',
     done: 'Une fois confirmé, tes 60 jours (2 mois) d’avantages gratuits commencent tout de suite. Contenus variés gratuits ! 0 € de prélèvement automatique — rien n’est prélevé automatiquement après 60 jours.',
     ignore: 'Si tu n’es pas à l’origine de cette demande, ignore cet e-mail.' },
-  es: { subject: '2 meses gratis — confirma tu correo', hello: 'Pulsa el enlace de abajo para terminar de confirmar tu correo. Es válido durante 15 minutos.',
+  es: { brand: 'Patio diario', subject: '2 meses gratis — confirma tu correo', hello: 'Pulsa el enlace de abajo para terminar de confirmar tu correo. Es válido durante 15 minutos.',
     done: 'Al confirmar, empiezan ahora mismo tus 60 días (2 meses) de ventajas gratis. ¡Contenido variado gratis! 0 € de cargo automático — no se cobra nada automáticamente al pasar los 60 días.',
     ignore: 'Si no lo pediste tú, ignora este correo.' }
 };
@@ -167,7 +167,7 @@ function buildMail(email, lang, slug, token, nameJson) {
     to: [email],
     from: 'help@korenart.kr',
     subject: T.subject,
-    text: ch + '\n\n' + T.hello + '\n' + link + '\n\n' + T.done + '\n\n' + T.ignore + '\n— 평생 놀이터 · gameok.net'
+    text: ch + '\n\n' + T.hello + '\n' + link + '\n\n' + T.done + '\n\n' + T.ignore + '\n— ' + T.brand + ' · gameok.net'
   };
 }
 
