@@ -1,13 +1,13 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v103-20270102unified';
+const CACHE = 'korenart-play-pwa-v104-20270102petgrowth';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
   '/pet/shared/pet-event-bubble.css?v=20270102u2',
   '/pet/shared/pet-event-bubble.js?v=ka20-7092de184760ab24',
   '/pet/shared/pet-sound.js?v=ka20-efc729d41db58448',
-  '/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912',
+  '/pet/shared/pet-snacks.js?v=ka20-fab5c110cf06440a',
   '/play/shared/nyang-shop.js?v=ka20-245c6680bc9db711',
   './',
   './index.html',
@@ -162,7 +162,7 @@ const CORE = [
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-7080f758e940a66b',
-  '/pet/shared/pet-house-floating.js?v=ka20-97a6c5d4815e7707'
+  '/pet/shared/pet-house-floating.js?v=ka20-51e07334b93de627'
 ];
 
 const STATIC = /\.(?:m?js|css|json|webmanifest|woff2?|ttf|otf|svg|avif|webp|png|jpe?g|ico|gif|mp3|wav|ogg|m4a)$/i;
@@ -236,8 +236,8 @@ function revisioned(request, info) {
 // same-origin responses when their bytes still match the CORE fingerprint.
 const PAGE_REVISIONS = {
   "/shop/assets/shop.js": "ka20-661e0873292d6722",
-  "/pet/shared/pet-snacks.js": "ka20-f27303de7217e912",
-  "/pet/shared/pet-snack-celebrate.js": "ka20-ad2e5f4c2499cf9e",
+  "/pet/shared/pet-snacks.js": "ka20-fab5c110cf06440a",
+  "/pet/shared/pet-snack-celebrate.js": "ka20-2925bcb79c33c405",
   "/store/assets/js/ticket-loop.js": "ka20-1735e215a8979fb8",
   "/play/fortune/shared/app.js": "ka20-ab31f8739abb4a9d",
   "/play/fortune/en/app.js": "ka20-b50fd2cf359d8ad8",
@@ -306,7 +306,7 @@ const PAGE_REVISIONS = {
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-7080f758e940a66b",
-  "/pet/shared/pet-house-floating.js": "ka20-97a6c5d4815e7707",
+  "/pet/shared/pet-house-floating.js": "ka20-51e07334b93de627",
   "/assets/wave15/js/kp-valid-ad.js": "ka20-1fa95ddcf326b839",
   "/play/shared/game-report.js": "ka20-17c52368a7dc8841",
   "/store/assets/js/sub-modal.ub1.js": "ka20-057528b520e821ff",

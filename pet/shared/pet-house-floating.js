@@ -440,11 +440,30 @@
     },{passive:true,once:false});
   }
 
+  // Readers already restore their last page. Keep only the last local route, never query strings.
+  const readingPath=location.pathname.match(/^\/read\/([a-z0-9_-]+)\/$/i);
+  if(readingPath)try{
+    localStorage.setItem('kp_pet_recent_'+LANG,JSON.stringify({
+      slug:readingPath[1],title:(document.querySelector('h1')?.textContent||readingPath[1]).trim().slice(0,64),at:Date.now()
+    }));
+  }catch(_){}
+  var petLevel;
+  function showPetLevel(){
+    const house=document.querySelector('#kphFloat .kphf-house');
+    if(!house)return;
+    house.querySelector('.pg-level')?.remove();
+    if(!petLevel)return;
+    const tag=document.createElement('span');
+    tag.className='pg-level';tag.textContent='Lv.'+petLevel;
+    tag.style.cssText='position:absolute;right:0;bottom:0;z-index:4;border-radius:10px;padding:1px 4px;background:#183659;color:white;font:bold 11px/1.2 system-ui;pointer-events:none';
+    house.append(tag);
+  }
+  global.addEventListener('kp:pet-level',e=>{petLevel=e.detail;showPetLevel();});
   function loadSnackPanel(){
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-fab5c110cf06440a';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -530,7 +549,7 @@
     document.body.appendChild(root);
 
     elHouse = root.querySelector('.kphf-house');
-    elImg = root.querySelector('.kphf-img');
+    elImg = root.querySelector('.kphf-img');showPetLevel();
     elTicket = root.querySelector('.kphf-ticket');
     syncTicket();
     document.addEventListener('kp:tickets-changed', syncTicket);

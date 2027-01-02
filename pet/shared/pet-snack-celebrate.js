@@ -3,10 +3,9 @@
    · Web Audio 팡파레 멜로디 (sound muted 존중 · 클릭/탭 후 재생)
    · 화면 가득 꽃잎🌸·하트💖·반짝이✨ 컨페티 + 펫 점프·좌우 댄스·꼬리 고속 살랑 + 볼 홍조
    · 게이지 황금빛 폭발 0→100% + 24시간 하락 정지(행복 유지 버프 · 서버 pet_full_until)
-   · 대사 분리 — source 'paid' (유료): "우와, 맛있는 특별 간식이다! 정말 최고예요!" (7일 개근 대사 금지)
-                  source 'attend7' (개근): "7일 개근 정말 고마워요! 덕분에 최고로 행복해요!"
+   · 간식 출처와 관계없이 먹이기 성공만 축하한다.
    · prefers-reduced-motion 존중 · 외부 라이브러리 0 · 강제 팝업 0 (닫기 버튼 · 12초 자동 닫힘)
-   사용: window.KPSnackCelebrate.celebrateSnack({ source: 'paid' | 'attend7', state, pet_full_until })
+   사용: window.KPSnackCelebrate.celebrateSnack({ state, thanks, gain, perk, stats })
    ========================================================================== */
 (function (w, d) {
   'use strict';
@@ -15,9 +14,9 @@
   var COPY = {
     ko: {
       paid: '우와, 맛있는 특별 간식이다! 정말 최고예요!',
-      attend7: '7일 개근 정말 고마워요! 덕분에 최고로 행복해요!',
+
       reward: '24시간 행복 유지 버프',
-      rewardAttend7: '간식 +1개 + 3,000만 냥 + 24시간 행복 유지 버프',
+
       buff: '행복 게이지 100% · 24시간 유지!',
       pack: '유료 간식팩 보기 (10개 · 구독자 20개 · 구매일부터 90일 유효)',
       close: '닫기',
@@ -25,9 +24,9 @@
     },
     en: {
       paid: 'Wow, what a delicious special treat! You are the best!',
-      attend7: 'Thank you for the 7-day perfect attendance! I am the happiest ever!',
+
       reward: '24-hour happiness buff',
-      rewardAttend7: '+1 treat + 30 million Nyang + 24-hour happiness buff',
+
       buff: 'Happiness 100% · kept for 24 hours!',
       pack: 'View paid treat packs (10 · 20 for subscribers · valid 90 days from purchase)',
       close: 'Close',
@@ -35,9 +34,9 @@
     },
     ja: {
       paid: 'わあ、おいしい特別なおやつだ！最高だよ！',
-      attend7: '7日間皆勤ありがとう！おかげで最高に幸せだよ！',
+
       reward: '24時間の幸福維持バフ',
-      rewardAttend7: 'おやつ +1個 + 3,000万ニャン + 24時間の幸福維持バフ',
+
       buff: '幸福ゲージ100%・24時間キープ！',
       pack: '有料おやつパックを見る（10個・購読者は20個・購入日から90日有効）',
       close: '閉じる',
@@ -45,9 +44,9 @@
     },
     zh: {
       paid: '哇，好吃的特別點心！你最棒了！',
-      attend7: '謝謝你連續 7 天全勤！因為你，我最幸福了！',
+
       reward: '24 小時幸福維持加成',
-      rewardAttend7: '點心 +1 份 + 3,000 萬兩 + 24 小時幸福維持加成',
+
       buff: '幸福指數 100% · 維持 24 小時！',
       pack: '查看付費點心包（10 份 · 訂閱者 20 份 · 自購買日起 90 天有效）',
       close: '關閉',
@@ -55,9 +54,9 @@
     },
     de: {
       paid: 'Wow, so ein leckeres besonderes Leckerli! Du bist der Beste!',
-      attend7: 'Danke für 7 Tage lückenlose Teilnahme! Dank dir bin ich am glücklichsten!',
+
       reward: '24-Stunden-Glücksbonus',
-      rewardAttend7: '+1 Leckerli + 30 Millionen Nyang + 24-Stunden-Glücksbonus',
+
       buff: 'Glücksbalken 100 % · 24 Stunden gehalten!',
       pack: 'Bezahlte Leckerli-Pakete ansehen (10 · 20 für Abonnenten · 90 Tage ab Kauf gültig)',
       close: 'Schließen',
@@ -65,9 +64,9 @@
     },
     fr: {
       paid: 'Waouh, quelle délicieuse friandise spéciale ! Tu es le meilleur !',
-      attend7: 'Merci pour ces 7 jours d\'assiduité parfaite ! Grâce à toi, je suis au comble du bonheur !',
+
       reward: 'bonus de bonheur 24 h',
-      rewardAttend7: '+1 friandise + 30 millions de nyangs + bonus de bonheur 24 h',
+
       buff: 'Bonheur 100 % · maintenu 24 h !',
       pack: 'Voir les paquets de friandises payants (10 · 20 pour les abonnés · valables 90 jours à compter de l’achat)',
       close: 'Fermer',
@@ -75,9 +74,9 @@
     },
     es: {
       paid: '¡Guau, qué golosina especial tan deliciosa! ¡Eres el mejor!',
-      attend7: '¡Gracias por tu asistencia perfecta de 7 días! ¡Gracias a ti soy el más feliz!',
+
       reward: 'bonificación de felicidad 24 h',
-      rewardAttend7: '+1 golosina + 30 millones de nyang + bonificación de felicidad 24 h',
+
       buff: 'Felicidad 100 % · ¡se mantiene 24 h!',
       pack: 'Ver paquetes de golosinas de pago (10 · 20 para suscriptores · válidos 90 días desde la compra)',
       close: 'Cerrar',
@@ -161,16 +160,29 @@
     d.addEventListener('pointerdown', go, true);
     d.addEventListener('keydown', go, true);
   }
+  var primed;
+  function prime(){
+    if(!soundAllowed())return;
+    try{
+      const ctx=primed||(primed=new (w.AudioContext||w.webkitAudioContext)());
+      ctx.resume().catch(function(){});
+      setTimeout(function(){if(primed===ctx){primed=null;ctx.close();}},18000);
+    }catch(_){}
+  }
   function fanfare() {
     if (!soundAllowed()) return false;
     var AC = w.AudioContext || w.webkitAudioContext;
     if (!AC) return false;
     var ctx = null;
-    try { ctx = new AC(); } catch (e) { return false; }
+    try { ctx = primed || new AC(); primed=null; } catch (e) { return false; }
     var played = false;
     function play() {
       if (played) return; played = true;
       try {
+        var compressor=ctx.createDynamicsCompressor();
+        compressor.threshold.value=-10;
+        compressor.ratio.value=6;
+        compressor.connect(ctx.destination);
         var t0 = ctx.currentTime + 0.03;
         /* C5 E5 G5 C6 — G5·C6·E6 화음 — C6 E6 G6 C7 (팡파레) */
         var notes = [
@@ -184,9 +196,9 @@
           o.type = i < 7 ? 'triangle' : 'sine';
           o.frequency.value = f;
           g.gain.setValueAtTime(0.0001, t0 + off);
-          g.gain.exponentialRampToValueAtTime(i < 7 ? 0.2 : 0.07, t0 + off + 0.02);
+          g.gain.exponentialRampToValueAtTime(i < 7 ? 0.46 : 0.15, t0 + off + 0.02);
           g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + dur + 0.18);
-          o.connect(g); g.connect(ctx.destination);
+          o.connect(g); g.connect(compressor);
           o.start(t0 + off); o.stop(t0 + off + dur + 0.22);
         }
         setTimeout(function () { try { ctx.close(); } catch (e) {} }, 3000);
@@ -255,9 +267,9 @@
     opts = opts || {};
     /* PR#103E · E-06 — 간식 축하(자체 최상단 카드)가 뜬 뒤 2.5초 동안 KP_CELEBRATE 중복 팝업 억제 */
     try { w.__kpCelSuppressUntil = Date.now() + 2500; } catch (eSup) {}
-    var source = opts.source === 'attend7' ? 'attend7' : 'paid';
+    var source = 'feed';
     var t = T();
-    var line = source === 'attend7' ? t.attend7 : t.paid;
+    var line = opts.thanks || t.paid;
     injectCss();
 
     var reduced = false;
@@ -326,7 +338,7 @@
 
     /* 7) 보상 카드 (간식 + 3,000만 냥 · 자연스러운 유료 간식팩 링크 · 닫기) */
     var hadCard = d.getElementById('kpsx-card');
-    if (hadCard) hadCard.remove();
+    if (hadCard) hadCard.querySelector('.kpsx-close')?.click();
     var card = d.createElement('div');
     card.id = 'kpsx-card';
     card.setAttribute('role', 'dialog');
@@ -334,21 +346,24 @@
     card.setAttribute('data-kpsx-source', source);
     var fire = d.createElement('span'); fire.className = 'kpsx-fire'; fire.setAttribute('aria-hidden', 'true'); fire.textContent = '🎉';
     var ln = d.createElement('p'); ln.className = 'kpsx-line'; ln.textContent = line;
-    var rw = d.createElement('p'); rw.className = 'kpsx-reward'; rw.textContent = source === 'attend7' ? (t.rewardAttend7 || t.reward) : t.reward;
+    var rw = d.createElement('p'); rw.className = 'kpsx-reward'; rw.textContent = [opts.gain,opts.perk].filter(Boolean).join(' · ') || t.reward;
     var bf = d.createElement('p'); bf.className = 'kpsx-buff'; bf.textContent = t.buff;
-    var pack = d.createElement('button'); pack.type = 'button'; pack.className = 'kpsx-pack'; pack.textContent = t.pack;
-    pack.addEventListener('click', function () {
-      try {
-        if (w.KPPetSnacks && typeof w.KPPetSnacks.open === 'function') { cleanup(); w.KPPetSnacks.open(10); }
-      } catch (e) {}
-    });
     var close = d.createElement('button'); close.type = 'button'; close.className = 'kpsx-close'; close.textContent = t.close;
+    const pet=d.createElement('img');
+    const face=d.querySelector('.kphf-img[src]') || d.querySelector('#petImg[src]');
+    pet.alt='';pet.src=face?.src || '/pet/assets/pet/'+(core?.load()?.kind==='kitten'?'kitten':'puppy')+'_baby_happy.webp';
+    pet.style.cssText='display:block;margin:0 auto;width:110px;height:110px;object-fit:contain;border-radius:50%';
+    fire.textContent='💗';fire.appendChild(pet);
+    if(!reduced&&pet.animate)pet.animate([{transform:'rotate(-10deg)'},{transform:'translateY(-10px) rotate(10deg)'},{transform:'rotate(-10deg)'}],{duration:540,iterations:5});
+    card.style.cssText='max-height:82dvh;overflow:auto;overscroll-behavior:contain';
     card.appendChild(fire); card.appendChild(ln); card.appendChild(rw); card.appendChild(bf);
-    card.appendChild(pack); card.appendChild(close);
-    d.body.appendChild(card);
+    if(opts.stats)card.appendChild(opts.stats);
+    card.appendChild(close);
+    d.body.appendChild(card);close.focus({preventScroll:true});
 
     var closed = false, timers = [];
     function cleanup() {
+      d.removeEventListener('keydown',escape);
       if (closed) return; closed = true;
       for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
       try { if (card.isConnected) card.remove(); } catch (e) {}
@@ -365,13 +380,15 @@
       }
     }
     close.addEventListener('click', cleanup);
+    function escape(e){if(e.key==='Escape')cleanup();}
+    d.addEventListener('keydown',escape);
     timers.push(setTimeout(cleanup, 12000));
 
     return true;
   }
 
   w.KPSnackCelebrate = Object.freeze({
-    celebrateSnack: celebrateSnack,
+    prime:prime, celebrateSnack: celebrateSnack,
     copy: COPY,
     lang: LANG,
     version: 'r18-1'

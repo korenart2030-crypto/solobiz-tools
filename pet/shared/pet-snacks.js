@@ -3,7 +3,7 @@
   if (w.KPPetSnacks || w.GAMEOK_APP_MODE || d.documentElement.getAttribute('data-app-mode')==='store') return;
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
   /* r18 — 대폭발 시청각 리액션 모듈 (유료/개근 간식 공통 · source 대사 분리) */
-  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-ad2e5f4c2499cf9e';
+  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-2925bcb79c33c405';
   const tk = 'korenart_member_token_v1';
   const copy = {
     ko: ["반려친구 간식", "같은 2,900원 · VIP는 간식 2배", "구독과 별도인 1회 결제입니다.", "간식을 주면 우리 펫이 기분 좋아져서 똑똑해지고 일도 열심히 해요!", "남은 간식 {n}개", "🦴 간식 1개 주기", "혜택 받기", "보상을 준비하고 있어요.", "간식 10개 구매 · 2,900원", "로그인", "다시 확인", "닫기", "간식을 줬어요! 우리 펫이 기분 좋아졌어요!", "지금은 받을 수 없어요. 잠시 후 다시 확인해 주세요.", "처리 상태를 확인해 주세요.", "처리 상태를 확인해 주세요.", "간식을 줬어요!", "이메일 로그인 후 간식을 구매하거나 줄 수 있어요.", ""],
@@ -164,7 +164,7 @@
   function show() {
     ensureDialog();
     if(!dialog.open)dialog.showModal();
-    render();dialog.scrollTop=0;
+    render();dialog.scrollTop=0; if(signed()&&owner===token()&&state.growth&&!countEl.nextElementSibling?.matches(".pg-stats"))countEl.after(growthCard(state.growth));
   }
   function start(pack,sender) {
 
@@ -226,6 +226,22 @@
     return b;
   }
   function style() {
+    const pg=node('style',`
+    .pg-stats,.pg-room,.pg-assist{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+    .pg-room{margin:10px 0 16px;text-align:center;padding:12px;background:#fff;border-radius:20px;border:1px solid #c6d9e9}
+    .pg-stats{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:6px 12px;padding:12px;border-radius:16px;background:#eaf6ff;color:#173758;font:bold 16px/1.35 system-ui;margin:8px 0}
+    .pg-stats strong{grid-row:span 2;background:#173758;color:white;border-radius:14px;padding:8px}
+    .pg-track{height:10px;border-radius:8px;background:#cfdeeb;overflow:hidden}
+    .pg-track i{display:block;height:100%;background:#008679;border-radius:8px;transition:width .65s}
+    .pg-stats div:last-child>.pg-track i{background:#7350bc}
+    .pg-assist{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding:8px;justify-content:center}
+    .pg-room button,.pg-assist a{font:bold 16px/1.4 system-ui;min-height:44px;box-sizing:border-box;border-radius:14px;padding:11px 13px;cursor:pointer;text-decoration:none}
+    .pg-room button{width:100%;color:white;background:#115384;border:0;margin-bottom:6px}
+    .pg-assist a{background:#eff5fc;color:#133d68;flex:1 1 125px}
+    .pg-assist p{width:100%;margin:6px 0;color:#304560}
+    .pg-gold{background:#fff3c6;border:2px solid #d89621;border-radius:18px 18px 18px 0}
+    @media(prefers-reduced-motion:reduce){.pg-track i{transition:none}}
+    `);d.head.append(pg);
     const css = node('style');
     css.id = 'kp-snacks-style';
     css.textContent = [ 'html body dialog#kp-snacks[open]{display:flex!important;flex-direction:column;max-height:min(82dvh,720px)!important;box-sizing:border-box;overflow:hidden!important}',
@@ -331,7 +347,7 @@
     dialog.addEventListener('close', () => {
       dialog.querySelectorAll('.kp-payment-frame').forEach(frame=>frame.remove());syncSnacks();
       clearTimeout(timer);
-      if (opener && opener.isConnected && !dialog.open) opener.focus({preventScroll:true});
+      if (!d.getElementById('kpsx-card') && opener && opener.isConnected && !dialog.open) opener.focus({preventScroll:true});
     });
     d.body.append(dialog);
   }
@@ -393,6 +409,7 @@
     const pct = !waiting ? 0 : state.ready ? 100 : amount(state.progress) ? Math.min(100, state.progress) : 0;
     const price=summary;
     effectEl.hidden=false;
+    effectEl.textContent=state?.growth?labels[18]:t[3];
     buyBox.hidden=false;
     /* 아래(선택 사항): 간식 추가 구매 카드 */
     if (typeof w.KPSnackCard==='function') {
@@ -515,43 +532,101 @@
       else d.dispatchEvent(new CustomEvent('kp:nyang-changed', {detail:{after:s.balance_man,silent:true,noSync:true}}));
     } catch (_) {}
   }
-  function celebrate(source) {
-    /* r18 — 대폭발 시청각 리액션: 꽃잎·하트·반짝이 + 팡파레 + 황금 100% 게이지 + 24h 유지 버프 + 대사 분리.
-     *      source 'paid' = 유료 간식 대사 / 'attend7' = 7일 개근 무료 간식 대사. 모듈 없으면 기존 영수증 카드 폴백. */
-    const src = source === 'attend7' ? 'attend7' : 'paid';
-    if (w.KPSnackCelebrate && typeof w.KPSnackCelebrate.celebrateSnack === 'function') {
-      try { if (w.KPSnackCelebrate.celebrateSnack({ source: src, state: state })) return; } catch (_) {}
+// Only authenticated server snapshots can award progress.
+  const labels = {
+    ko:'체력|간식 주기|오늘의 5칸|출석 간식 +1 · 개근 +3|영상 코드 +2|내 보관함|이어보기|오늘의 추천|맞춤 추천|한정 카드|다음 목표|간식 고마워요! 정말 행복해요!|레벨 업!|보드 게임|퍼즐|수험서|운세|모두 모았어요!|간식 하나로 체력 최대 +25 · XP +20|다음 카드',
+    en:'Stamina|Give a treat|Daily five|Check-in +1 · full week +3|Video code +2|My library|Resume|Today’s pick|For you|Limited cards|Next goal|Thanks for the treat! I’m so happy!|Level up!|Board games|Puzzles|Exam prep|Fortune|Collection complete!|Each treat restores up to 25 stamina and adds 20 XP|Next card',
+    ja:'体力|おやつをあげる|今日の5マス|出席 +1・皆勤 +3|動画コード +2|マイ本棚|続きから|今日のおすすめ|あなたにおすすめ|限定カード|次の目標|おやつありがとう！とってもうれしい！|レベルアップ！|ボードゲーム|パズル|試験対策|運勢|コンプリート！|おやつ1個で体力最大 +25・XP +20|次のカード',
+    zh:'體力|餵點心|今日五格|簽到 +1・全勤 +3|影片代碼 +2|我的收藏|繼續|今日推薦|專屬推薦|限定卡片|下一個目標|謝謝你的點心！好開心！|升級了！|棋盤遊戲|益智遊戲|考試用書|運勢|全部集滿了！|每份點心最多恢復 25 點體力，增加 20 XP|下一張卡片',
+    de:'Energie|Leckerli geben|Deine fünf Felder|Täglich +1 · volle Woche +3|Videocode +2|Deine Sammlung|Weitermachen|Tipp des Tages|Für dich|Sonderkarten|Nächstes Ziel|Danke fürs Leckerli! Ich freue mich so!|Level geschafft!|Brettspiele|Rätsel|Prüfungshilfe|Horoskop|Sammlung komplett!|Pro Leckerli bis zu 25 Energie und 20 XP|Nächste Karte',
+    fr:'Énergie|Donner une friandise|Tes cinq cases|Présence +1 · semaine complète +3|Code vidéo +2|Ta bibliothèque|Reprendre|Conseil du jour|Pour toi|Cartes limitées|Prochain objectif|Merci pour la friandise ! Quel bonheur !|Niveau supérieur !|Jeux de plateau|Puzzles|Examens|Horoscope|Collection complète !|Une friandise donne jusqu’à 25 points d’énergie et 20 XP|Prochaine carte',
+    es:'Energía|Dar una golosina|Tus cinco casillas|Asistencia +1 · semana completa +3|Código del vídeo +2|Tu biblioteca|Continuar|Sugerencia de hoy|Para ti|Cartas limitadas|Próximo objetivo|¡Gracias por la golosina! ¡Qué alegría!|¡Subes de nivel!|Juegos de mesa|Puzles|Exámenes|Horóscopo|¡Colección completa!|Cada golosina da hasta 25 de energía y 20 XP|Siguiente carta'
+  }[lang].split('|');
+  const skills = [labels[2],labels[5],labels[7],labels[8],labels[9]];
+  function growthCard(g, before) {
+    const card=node('section','','pg-stats');
+    card.append(node('strong','Lv.'+g.level+(g.level>=5?' 🏅':'')));
+    for(const [title,value,max,prior] of [[labels[0],g.stamina,100,before?.stamina],['XP',g.xp,g.xp_next,before?.xp]]) {
+      const row=node('div',title+'  '+value+' / '+max);
+      const track=node('div','','pg-track'), bar=node('i');
+      track.append(bar); row.append(track); card.append(row);
+      bar.style.width=(prior==null?value:(title==='XP'&&g.level!==before.level?0:prior))*100/max+'%';
+      w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>{bar.style.width=value*100/max+'%';}));
     }
-    const bubble = w.korenPetBubble;
-    if (dialog && dialog.open) dialog.close();
-    try {
-      if (bubble && (!w.KPLife || w.KPLife.state!=='sleep') && !bubble.introActive() && bubble.playIntroFly({force:true,receipt:"ticket_add",eventText:t[12],flyAfterMs:4400})) return;
-    } catch (_) {}
-    const receipt = node('dialog', '', 'kp-snack-receipt');
-    const face = d.querySelector('#kphFloat .kphf-pimg, #kphFloat .kphf-img, #petBox img');
-    if (w.KPLife && ['sleep','yield'].includes(w.KPLife.state)) { receipt.dataset.quiet='1'; } else if (face && face.src) {
-      const pet = node('img');
-      pet.src = face.src;
-      pet.alt = '';
-      receipt.append(pet);
-    } else receipt.append(node('b', '🐶 🎉'));
-    const msg = node('p', t[12]);
-    msg.setAttribute('role','status');
-    const close = node('button', t[11]);
-    close.type = 'button';
-    function dismiss() {
-      if (!receipt.open) return;
-      const photo = receipt.querySelector('img');
-      if (photo && bubble && bubble.returnHome) bubble.returnHome(photo);
-      receipt.close();
+    return card;
+  }
+  function local(key,fallback) {
+    try {return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}
+  }
+  function assistant(g) {
+    const box=node('section','','pg-assist'+(g.level>=5?' pg-gold':''));
+    const play='/play/'+lang+'/', code='/play/code/'+lang+'/', store='/store/'+lang+'/';
+    const actions=[[labels[2],'/play/daily/'+lang+'/'],[labels[3],store+'#g5-stamp'],[labels[4],code]];
+    const link=(name,href)=>{const a=node('a',name);a.href=href;box.append(a);return a;};
+    actions.forEach(pair=>link(...pair));
+    const suffix=lang==='ko'?'':'_'+lang;
+    const list=local('kn_vault_items_v1_'+lang,[]);
+    const valid=id=>typeof id==='string'&&/^[a-z0-9_-]{1,120}$/i.test(id);
+    const saved=(Array.isArray(list)?list:[]).filter(it=>it&&(!it.lang||it.lang===lang)&&valid(it.slug));
+    const last=local('knplay_last_game_v1'+suffix,{});
+    if(g.level>=2){
+      link('⭐ '+labels[5],'/store/member/'+lang+'/');
+      saved.slice(0,3).forEach(it=>link(it.title||it.slug,it.kind==='game'?play+'?game='+it.slug:'/read/'+it.slug+'/'));
     }
-    close.onclick = dismiss;
-    receipt.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
-    receipt.append(msg,close);
-    receipt.addEventListener('close', () => receipt.remove(), {once:true});
-    d.body.append(receipt);
-    receipt.showModal();
-    setTimeout(dismiss, 4600);
+    if(g.level>=3){
+      const [name,url]=actions[({daily:0,stamp:1,code:2})[g.daily_tip]||0];
+      link(labels[7]+' · '+name,url);
+      const recent=local('kp_pet_recent_'+lang,{});
+      if(valid(recent.slug)&&recent.at>(last.at||0))link('▶ '+labels[6]+' · '+recent.title,'/read/'+recent.slug+'/');
+      else if(valid(last.id))link('▶ '+labels[6],play+'?game='+last.id);
+    }
+    if(g.level>=4){
+      const games=local('kn_fav_games_v1'+suffix,[]);
+      const ids=saved.map(it=>it.slug).concat(Array.isArray(games)?games:[]).filter(valid);
+      const groups=[/gomoku|chess|baduk|janggi|^go$/, /sudoku|2048|puzzle|maze/, /exam|cert-|toeic|boki|sqld/, /fortune|tarot|horoscope/];
+      const scores=groups.map(re=>ids.filter(id=>re.test(id)).length);
+      const pick=scores.some(Boolean)?scores.indexOf(Math.max(...scores)):1;
+      const exam=ids.find(id=>groups[2].test(id));
+      link(labels[8]+' · '+labels[13+pick],[play+'?game=chess',play+'?game=sudoku','/read/'+exam+'/','/play/fortune/'+lang+'/'][pick]);
+    }
+    if(g.level>=5){
+      const album=link('🏅 '+labels[9],code);
+      const session=token();
+      fetch(api.replace('/pet/snacks','/code/collection')+'?lang='+lang,{headers:{Authorization:'Bearer '+session},cache:'no-store',credentials:'omit',redirect:'error'})
+        .then(r=>r.ok?r.json():null).then(j=>{
+          const a=j?.data||j,n=a?.collected;
+          if(session===token()&&a?.authed&&amount(n)&&n<=14)album.textContent+=' '+n+'/14 · '+(n===14?labels[17]:labels[19]+' '+(n+1));
+        }).catch(()=>{});
+    }else box.append(node('p',labels[10]+' · Lv.'+(g.level+1)+' '+skills[g.level]));
+    return box;
+  }
+  function updateGrowth(g,before) {
+    d.querySelectorAll('#kp-snacks .pg-stats,.pg-room').forEach(el=>el.remove());
+    w.dispatchEvent(new CustomEvent('kp:pet-level',{detail:g?.level||null}));
+    if(!g)return;
+    if(countEl)countEl.after(growthCard(g,before));
+    const room=d.getElementById('roomView');
+    if(!room)return;
+    const host=node('div','','pg-room');
+    const give=node('button','🦴 '+labels[1]);give.type='button';
+    give.onclick=()=>start(10,give);
+    host.append(growthCard(g,before),give,node('small',labels[18]),assistant(g));
+    room.prepend(host);
+  }
+
+  function celebrate(before) {
+    if (dialog?.open) dialog.close();
+    const g=state.growth;
+    const gain=g?'+'+(state.stamina_gain??25)+' '+labels[0]+' · +'+(state.xp_gain??20)+' XP':'';
+    const perk=g&&state.leveled_up?['🎉 '+labels[12]+' Lv.'+g.level,skills[g.level-1]].filter(Boolean).join(' · '):'';
+    const opts={state,thanks:labels[11],gain,perk,stats:g?growthCard(g,before):null};
+    try { if (w.KPSnackCelebrate?.celebrateSnack(opts)) return; } catch (_) {}
+    {
+      const receipt=node('dialog','','kp-snack-receipt');
+      const close=button(t[11],'close');close.onclick=()=>receipt.close();
+      receipt.append(node('p',[labels[11],gain,perk].join(' ')),close);
+      receipt.onclose=()=>receipt.remove();d.body.append(receipt);receipt.showModal();
+    }
   }
   function schedule() {
     clearTimeout(timer);
@@ -560,20 +635,21 @@
       if (key(state.grant_id) && !attempted.has(state.grant_id) && !retryOnly) {
         timer = setTimeout(() => {
           if (dialog.open && !d.hidden && !busy && signed() && state.ready && !attempted.has(state.grant_id)) act('claim');
-        }, w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 950);
+        }, 0);
       }
     } else if (state.pending) timer = setTimeout(() => {
       if (dialog.open && !d.hidden && signed() && !busy) refresh();
     }, 6000);
   }
   async function run(payload) {
+    if(busy && owner===token())return;
     const now = token();
     if (now !== owner) {
       generation++;
       state = null;
       active = false;
       const hadDialog=!!dialog?.open;
-      owner=now;
+      owner=now; updateGrowth(null);
       loaded=false;access='';
       if(hadDialog){dialog.close();if(now)remember(true);}
       if(!now&&hadDialog)remember(false);
@@ -598,7 +674,7 @@
     }
     busy = true;
     if (payload) { note = ''; render(); }
-    let receipt = false, receiptSource = '';
+    let receipt = false; const before=state?.growth;
     try {
       const response = await fetch(api+'?lang='+lang, opts);
       const result = await response.json();
@@ -609,7 +685,7 @@
         return;
       }
       if ((response.status===401||response.status===403)&&now){
-        state=null;active=true;note='';retryOnly=false;
+        state=null;updateGrowth(null);active=true;note='';retryOnly=false;
         access=response.status===401?'expired':'retry';
         return;
       }
@@ -631,7 +707,7 @@
       }
 
       const settled = state && state.pending && !s.pending && !s.granted;
-      state = s;
+      state = s; updateGrowth(now?s.growth:null,before);
       /* r18 — 서버 pet_full_until(24h 행복 유지 버프)을 로컬 게이지에 반영 */
       if (s.pet_full_until && w.korenPetCore && typeof w.korenPetCore.applyFullBuff === 'function') {
         try { w.korenPetCore.applyFullBuff(s.pet_full_until); } catch (_) {}
@@ -644,12 +720,16 @@
       if (payload && payload.action === 'feed') {
         if (s.pending || s.ready) note = t[16] + ' ' + t[7];
       }
+      if (payload?.action==='feed' && s.granted===true && !s.duplicate && signed() && !shown.has(payload.feed_id)) {
+        shown.add(payload.feed_id);
+        if(amount(s.balance_man)&&amount(s.free_credits))balances(s);
+        receipt=true;
+      }
       if (payload && payload.action === 'claim' && s.granted === true &&
-          !s.duplicate && signed() && amount(s.balance_man) && amount(s.free_credits) && !shown.has(payload.grant_id)) {
+          !s.duplicate && signed() && !shown.has(payload.grant_id)) {
         shown.add(payload.grant_id);
-        balances(s);
+        if(amount(s.balance_man)&&amount(s.free_credits))balances(s);
         receipt = true;
-        receiptSource = s.source === 'attend7' ? 'attend7' : 'paid';
       }
     } catch (_) {
       if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';} }
@@ -663,7 +743,7 @@
           render();
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
           try { w.dispatchEvent(new CustomEvent('kp:snack-state',{detail:{remaining:(signed()&&active&&state&&typeof state.remaining==='number')?state.remaining:null}})); } catch(_){}
-        if (receipt) celebrate(receiptSource);
+        if (receipt) celebrate(before);
         else resumeIfReady();
           schedule();
         }
@@ -705,6 +785,7 @@
 
     if (!signed() || !dialog.open) return;
     if (action === 'feed' && !retryOnly && !state.pending && !state.ready && state.remaining && key(state.feed_id)) {
+      w.KPSnackCelebrate?.prime?.();
       run({action:'feed',feed_id:state.feed_id});
     } else if (action === 'claim' && state.ready && key(state.grant_id) && !shown.has(state.grant_id)) {
       attempted.add(state.grant_id);
@@ -769,7 +850,7 @@
       observer.observe(d.body,{childList:true});
     }
     const visible = () => !!(dialog && dialog.open || panel && !panel.hidden || d.getElementById('mealTimer'));
-    function change() { if (visible() || owner !== token()) refresh(); }
+    function change() { if (!busy && (visible() || owner !== token())) refresh(); }
     d.addEventListener('km:member',change);
     w.addEventListener('kpin6:session',()=>{if(resume||visible())refresh();});
     d.addEventListener('kp:pin-login-complete',()=>{if(resume)refresh();});
@@ -786,7 +867,7 @@
     w.addEventListener('storage',e => { if (!e.key || e.key === tk) change(); });
     d.addEventListener('visibilitychange',() => { if (d.hidden) clearTimeout(timer); else change(); });
     w.addEventListener('pageshow',e => { if (e.persisted) change(); });
-    w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
+    w.addEventListener('focus',() => { if (!busy && !d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
     w.addEventListener('online',change);
   }
   w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active&&!retryOnly&&state&&typeof state.remaining==='number'?state.remaining:null});
