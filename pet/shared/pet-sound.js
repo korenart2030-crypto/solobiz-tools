@@ -21,17 +21,54 @@
     try { if (w.KP && w.KP.sfx && w.KP.sfx.isEnabled() === false) return 'muted'; } catch (_) {}
     return '';
   }
+  var listenLabels = {
+    ko: '인사 듣기', en: 'Hear greeting', ja: 'あいさつを聞く', zh: '聽聽問候',
+    de: 'Gruß anhören', fr: 'Écouter le message', es: 'Escuchar el saludo'
+  };
+  function releaseWelcome(notice) {
+    notice.removeAttribute('data-welcome-playing');
+    queueMicrotask(function () { notice.dispatchEvent(new Event('kp-welcome-ended')); });
+  }
+  function clearPending() {
+    var next = pending;
+    pending = null;
+    if (next && next.button) {
+      clearTimeout(next.timer);
+      next.button.remove();
+      releaseWelcome(next.notice);
+    }
+  }
+  // A blocked first visit needs a real gesture before the greeting can play.
+  // Keep the bubble visible briefly, without capturing clicks on the store.
+  function offerGreeting(next, lang) {
+    var bubble = next.notice.querySelector('.kpb-intro__bubble');
+    if (!bubble || !bubble.isConnected) return;
+    var button = d.createElement('button');
+    button.type = 'button';
+    button.setAttribute('data-pet-listen', '');
+    button.textContent = '🔊 ' + listenLabels[lang];
+    button.style.cssText = 'display:block;pointer-events:auto!important;margin:6px auto 0;min-height:44px;padding:6px 14px;border:0;border-radius:22px;background:#143b85;color:white;font:inherit;cursor:pointer';
+    button.addEventListener('click', function (event) {
+      event.stopPropagation();
+      if (pending !== next || !event.isTrusted) return;
+      clearPending();
+      if (next.notice.isConnected && !next.notice.matches('.is-flying,.is-fading')) play('welcome', next.cb, true);
+    });
+    next.button = button;
+    next.notice.setAttribute('data-welcome-playing', '');
+    bubble.appendChild(button);
+    next.timer = setTimeout(function () { if (pending === next) clearPending(); }, 6000);
+  }
   function stop() {
     clearTimeout(cutoff);
-    pending = null;
+    clearPending();
     var prev = active;
     active = null;
     loading = null;
     if (prev) {
       prev.pause();
       if (prev.petWelcome && prev.petNotice) {
-        prev.petNotice.removeAttribute('data-welcome-playing');
-        queueMicrotask(function () { prev.petNotice.dispatchEvent(new Event('kp-welcome-ended')); });
+        releaseWelcome(prev.petNotice);
       }
     }
   }
@@ -80,6 +117,7 @@
       if (denied && !retry && !blocked()) {
         // Retain only the most recent sound until a real interaction.
         pending = { cue: cue, cb: cb, file: file, notice: notice, expires: now + 12000 };
+        if (cue === 'welcome' && notice && listenLabels[lang]) offerGreeting(pending, lang);
       }
       if (cb) cb(false, denied ? 'activation' : 'unavailable');
     }
@@ -122,7 +160,7 @@
     } catch (err) { failed(err); }
   }
   function resume(e) {
-    if (!pending || !e.isTrusted || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!pending || pending.button || !e.isTrusted || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
     if (e.target.closest && e.target.closest('#btnMute,#sfxbtn,[data-sfx],[data-sfx-bound],.kpb-intro__x,input,textarea,[contenteditable]')) {
       pending = null;

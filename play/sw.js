@@ -1,12 +1,12 @@
 const GAME = true;
 const PREFIX = 'korenart-play-pwa-';
-const CACHE = 'korenart-play-pwa-v99-20261231wave4';
+const CACHE = 'korenart-play-pwa-v100-20270102petvoice';
 const CORE = [
   '/play/shared/games-2d21acc04bac4f50.js?v=ka20-2d21acc04bac4f50',
   '/play/shared/games-3f9054ce5ea56725.js?v=ka20-3f9054ce5ea56725',
   '/pet/shared/pet-event-bubble.css?v=20261226r13',
-  '/pet/shared/pet-event-bubble.js?v=ka20-44c580ad6c56737e',
-  '/pet/shared/pet-sound.js?v=ka20-f244c7dbdddbb840',
+  '/pet/shared/pet-event-bubble.js?v=ka20-1032a7fab5114a7c',
+  '/pet/shared/pet-sound.js?v=ka20-efc729d41db58448',
   '/pet/shared/pet-snacks.js?v=ka20-f7cdbb7aa1056ad9',
   '/play/shared/nyang-shop.js?v=ka20-751bf060aed1868a',
   './',
@@ -158,7 +158,7 @@ const CORE = [
   '/assets/js/back-to-top.js?v=ka20-94f9bfa54095e430',
   '/assets/js/community-pill.js?v=ka20-f5d55a800362fe21',
   '/pet/shared/pet-live-adapter.js?v=ka20-031fa41a04f3697c',
-  '/pet/shared/pet-core.js?v=ka20-b39214e737ecb275',
+  '/pet/shared/pet-core.js?v=ka20-dfe2ebe69e39f6af',
   '/pet/shared/pet-mini-widget.js?v=ka20-e025848ef1df7e56',
   '/pet/shared/pet-host.js?v=ka20-b39a81bbce484610',
   '/pet/shared/pet-house-floating.css?v=ka20-8ecf1efc44042e30',
@@ -245,8 +245,8 @@ const PAGE_REVISIONS = {
   "/play/fortune/fr/app.js": "ka20-31719a324c03b76a",
   "/play/fortune/es/app.js": "ka20-31719a324c03b76a",
   "/store/assets/js/master-frame.mf5.js": "ka20-0a101317a46a317c",
-  "/pet/shared/pet-event-bubble.js": "ka20-44c580ad6c56737e",
-  "/pet/shared/pet-sound.js": "ka20-f244c7dbdddbb840",
+  "/pet/shared/pet-event-bubble.js": "ka20-1032a7fab5114a7c",
+  "/pet/shared/pet-sound.js": "ka20-efc729d41db58448",
   "/assets/js/kp-nl-gift.js": "ka20-f4e765afe8dc398a",
   "/store/assets/js/reader-zoom.js": "ka20-7a9830b59c6f2a06",
   "/store/assets/js/pin6-wire.js": "ka20-aa6dfab0c3fbf4c8",
@@ -302,7 +302,7 @@ const PAGE_REVISIONS = {
   "/assets/js/back-to-top.js": "ka20-94f9bfa54095e430",
   "/assets/js/community-pill.js": "ka20-f5d55a800362fe21",
   "/pet/shared/pet-live-adapter.js": "ka20-031fa41a04f3697c",
-  "/pet/shared/pet-core.js": "ka20-b39214e737ecb275",
+  "/pet/shared/pet-core.js": "ka20-dfe2ebe69e39f6af",
   "/pet/shared/pet-mini-widget.js": "ka20-e025848ef1df7e56",
   "/pet/shared/pet-host.js": "ka20-b39a81bbce484610",
   "/pet/shared/pet-house-floating.css": "ka20-8ecf1efc44042e30",
