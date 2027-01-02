@@ -308,8 +308,15 @@
     fr:'Vérification de ta récompense…|Vérifier à nouveau|Récompense non confirmée. Vérifie à nouveau sans redonner de friandise.|Ton solde de jeu est au maximum. Dépense quelques pièces puis réessaie.|Trop de demandes. Réessaie dans un instant.',
     es:'Comprobando tu recompensa…|Volver a comprobar|Recompensa sin confirmar. Vuelve a comprobarla sin dar otra golosina.|Has alcanzado el límite de monedas. Gasta algunas y vuelve a comprobarlo.|Demasiadas solicitudes. Inténtalo en un momento.'
   })[lang].split('|');
+  function claimMessage(){
+    if(!key(state.grant_id))return claimText[2]+' (ID)';
+    if(!stalled())return claimText[0];
+    const status=claim.status;
+    const diagnostic=claim.reason || (status ? 'PENDING' : 'NETWORK');
+    return claimText[claim.stop || 2]+' ('+(status ? 'HTTP '+status+' / ' : '')+diagnostic+')';
+  }
   function stalled(){
-    return claim && claim.id===state?.grant_id && (claim.stop || claim.tries>=3);
+    return claim && claim.id===state?.grant_id && (claim.stop || claim.sent);
   }
   function checkReward(){
     if(busy || !signed() || !dialog.open)return;
@@ -318,7 +325,11 @@
       return;
     }
     // Explicit retry starts with a fresh GET, never a new feed.
+    if(!key(state.grant_id)){refresh();return;}
     claim=null;
+    // One explicit retry. Hide the action until a fresh snapshot is available.
+    feedSlot.replaceChildren();
+    notice.textContent=claimText[0];
     refresh();
   }
   const shown = new Set();
@@ -504,7 +515,7 @@
     if (member) dialog.setAttribute('data-left',String(state.remaining));
     else dialog.removeAttribute('data-left');
     const message = state?.ready && member
-      ? (stalled() ? claimText[claim.stop || 2]+(claim.status>=400?' (HTTP '+claim.status+')':'') : retryOnly ? t[14] : claimText[0])
+      ? claimMessage()
       : note || (waiting ? t[7] : member ? '' : t[17]);
     if (message !== notice.textContent) notice.textContent = message;
     notice.hidden = !message;
@@ -673,11 +684,11 @@
     if (state.ready) {
       const id=state.grant_id;
       if(!key(id) || retryOnly || shown.has(id))return;
-      if(!claim || claim.id!==id)claim={id,tries:0};
+      if(!claim || claim.id!==id)claim={id,sent:false};
       if(stalled())return;
       timer=setTimeout(()=>{
         if(dialog.open && !d.hidden && !busy && signed() && state.ready && state.grant_id===id)act('claim');
-      },[0,800,2400][claim.tries]);
+      },0);
     } else if (state.pending) timer = setTimeout(() => {
       if (dialog.open && !d.hidden && signed() && !busy) refresh();
     }, intentDelay());
@@ -726,12 +737,12 @@
     checking = !payload;
     busy = true;
     if (payload) {
-      note = processing;
+      note = payload.action==='claim' ? claimText[0] : processing;
       // Leave the purchase panel alone while the one authoritative POST is in flight.
       if(dialog?.open){
         const send=feedSlot.querySelector('button');
-        if(send){send.disabled=true;send.textContent=processing;}
-        notice.textContent=processing;
+        if(send){send.disabled=true;send.textContent=note;}
+        notice.textContent=note;
         notice.hidden=false;
         dialog.setAttribute('aria-busy','true');
       }
@@ -744,12 +755,19 @@
     try {
       const response = await fetch(api+'?lang='+lang, opts);
       if(response.status===429)wait=Math.max(1000,Number(response.headers.get('retry-after'))*1000||15000);
-      if(payload?.action==='claim')claim.status=response.status;
+      if(payload?.action==='claim' && version===generation && now===token())claim.status=response.status;
       const result = await response.json();
       if (version !== generation || now !== token()) return;
-      const error = result && result.error && (result.error.code || result.error);
-      if(payload?.action==='claim' && (response.status===429 || error==='balance_cap')){
-        claim.stop=error==='balance_cap'?3:4;
+      const error = result?.error?.code || result?.error || result?.code || result?.data?.error?.code || result?.data?.error;
+      if(payload?.action==='claim'){
+        // Never echo arbitrary server text, grant IDs or member details.
+        const reason=typeof error==='string'?error.toLowerCase():'';
+        if(['balance_cap','retry','too_early','unavailable','storage_unavailable','bad_request',
+            'not_found','pending','rate_limited','invalid_grant','expired'].includes(reason))claim.reason=reason;
+        else if(!response.ok || result?.ok!==true)claim.reason='REJECTED';
+      }
+      if(payload?.action==='claim' && (response.status===429 || claim.reason==='balance_cap')){
+        claim.stop=claim.reason==='balance_cap'?3:4;
         if(claim.stop===4)claim.until=Date.now()+wait;
         return;
       }
@@ -830,12 +848,16 @@
         receipt=true;
       }
       reconcile = !finished && intent ? intent : null;
-    } catch (_) {
+    } catch (err) {
+      if(version===generation && token()===now && payload?.action==='claim' && !claim?.reason && claim){
+        claim.reason=err.name==='AbortError'?'TIMEOUT':claim.status?'RESPONSE':'NETWORK';
+        if(wait){claim.stop=4;claim.until=Date.now()+wait;}
+      }
       if (version === generation && token()===now && payload && intent) {
         reconcile=intent; recheck=!wait;
       }
       if (version === generation && token()===now) { note=t[14];retryOnly=true;if(now&&!signed()){active=true;access='retry';}
-        if(now && !recheck)retryRead(wait);
+        if(now && !recheck && !stalled())retryRead(wait);
       }
     } finally {
       clearTimeout(expire);
@@ -847,6 +869,11 @@
         loaded = true;
         if (token() !== owner) refresh();
         else {
+          // Keep a single stable pending view while reconciling a lost receipt.
+          if(recheck && payload?.action==='claim'){
+            if(dialog?.open)notice.textContent=claimText[0];
+            refresh();return;
+          }
           if (receipt) celebrate(before);
           else render();
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
@@ -914,7 +941,7 @@
       run({action:'feed',feed_id:state.feed_id});
     } else if (action === 'claim' && state.ready && key(state.grant_id) && !shown.has(state.grant_id)) {
       if(claim?.id!==state.grant_id || stalled())return;
-      claim.tries++;
+      claim.sent=true;
       run({action:'claim',grant_id:state.grant_id});
     }
   }

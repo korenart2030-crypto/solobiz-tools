@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome')
-    for mode in ['offline','recover','cap','busy','persistent']:
+    for mode in ['offline','recover','cap','busy','persistent','retry','network','same']:
         page=b.new_page(viewport={'width':360,'height':800},service_workers='block')
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
@@ -20,6 +20,9 @@ with sync_playwright() as p:
             if(offline)return reply({},503);
             if(req.action){
               if(req.action!=='claim'||req.grant_id!=='pending37')throw Error();
+              if(mode==='retry')return reply({ok:false,error:'retry'},409);
+              if(mode==='network')throw new TypeError('offline');
+              if(mode==='same')return reply({ok:true,enabled:true,pending:true,ready:true,grant_id:'pending37',remaining:37,pack_units:10});
               if(mode==='cap')return reply({error:'balance_cap'},409);
               if(mode==='busy')return reply({error:'rate_limit'},429);
               if(mode==='persistent'||ops.filter(v=>v==='claim').length===1)return reply({},503);
@@ -49,16 +52,24 @@ with sync_playwright() as p:
             assert page.evaluate("KPPetSnacks.remaining()") is None
         else:
             page.evaluate("KPPetSnacks.open(10)")
+            retry=page.locator('[data-snack-action=check-reward]')
+            retry.wait_for()
+            text=page.locator('#kp-snacks').inner_text()
+            assert '간식을 주고 있어요' not in text and '처리 상태를 확인' not in text
+            assert dict(recover='503',persistent='503',cap='balance_cap',busy='429',retry='HTTP 409 / retry',network='NETWORK',same='PENDING')[mode] in text,text[:240]
             if mode=='recover':
+                retry.click()
                 page.wait_for_selector('#kpsx-card')
                 assert not page.locator('#kp-snacks[open]').count()
             else:
-                page.wait_for_selector('[data-snack-action=check-reward]')
+                page.evaluate('KPPetSnacks.refresh()')
+                page.wait_for_timeout(3500 if mode=='persistent' else 100)
+                assert retry.is_visible()
                 assert not page.locator('[data-snack-action=feed]').count()
             assert '37' in badge.inner_text()
         ops=page.evaluate("ops")
         print(mode,ops,errors,flush=True)
         assert not errors and 'feed' not in ops
-        assert ops.count('claim')==dict(offline=0,recover=2,cap=1,busy=1,persistent=3)[mode]
+        assert ops.count('claim')==dict(offline=0,recover=2,cap=1,busy=1,persistent=1,retry=1,network=1,same=1)[mode]
         page.close()
     b.close()

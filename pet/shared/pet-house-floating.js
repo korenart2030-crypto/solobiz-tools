@@ -464,7 +464,7 @@
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
     tag.fetchPriority='high';
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-75661034c23bcc8d';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
