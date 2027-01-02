@@ -686,10 +686,10 @@ html body:not(.dark) .mz-gate__buy {
 html body:not(.dark) .mz-gate__pass { background: #EEF3FB !important; border-color: #10368B !important; color: #10368B !important; border-radius: 12px !important; }
 html body:not(.dark) .mz-gate__bhead { color: #10368B !important; }
 html body:not(.dark) .mz-gate__offer--mail { border-color: #10368B !important; }
-html body:not(.dark) .mz-gate__offer--friend { border-color: #C2410C !important; }
+html body:not(.dark) .mz-gate__offer--friend { border-color: #1E3A8A !important; }
 html body:not(.dark) .mz-gate__offer { background: #F8FAFC !important; border-radius: 12px !important; }
-html body:not(.dark) .mz-gate__offer--friend { background: #FFF7ED !important; }
-html body:not(.dark) .mz-gate__invite { border-color: #C2410C !important; border-radius: 16px !important; }
+html body:not(.dark) .mz-gate__offer--friend { background: #FFFFFF !important; }
+html body:not(.dark) .mz-gate__invite { border-color: #1E3A8A !important; border-radius: 16px !important; }
 html body:not(.dark) .mz-gate__picklebonus { border-color: #10368B !important; background: #EEF3FB !important; color: #10368B !important; }
 
 /* 7g-4. 인쇄·PDF 모달 (.mz-print-modal) */
@@ -803,10 +803,10 @@ html body:not(.dark) .km-share-end {
   display: block !important;
   box-sizing: border-box !important;
   background: #FFFFFF !important;
-  border: 1px solid #FED7AA !important;
-  border-left: 4px solid #EA580C !important;
+  border: 1.5px solid #1E3A8A !important;
+  border-left: 1.5px solid #1E3A8A !important;
   border-radius: 16px !important;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, .06) !important;
+  box-shadow: 0 2px 8px -4px rgba(16,54,139,.35) !important;
   padding: 16px 18px !important;
   color: #0F172A !important;
   text-align: center !important;

@@ -552,23 +552,23 @@ footer.site-foot a { color: var(--emerald); font-weight: 700; }
    2026-12-22 P2-1: 바이럴 공통 주황 테두리 광고·추천 박스 + 1-2-3순위 거미줄
    (brain · benefit · tarot 와 동일한 장치 — fortune 리포트에도 적용)
    ============================================================================ */
-.ad-box { position: relative; border: 2px solid #d97706; background: #fff7ed; border-radius: 18px; padding: 24px 16px 16px; margin: 22px 0 20px; }
-.ad-box .ad-label { position: absolute; top: -13px; left: 14px; background: #d97706; color: #fff; font-size:13.5px; font-weight: 900; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px; text-transform: uppercase; box-shadow: 0 3px 8px rgba(217,119,6,.3); }
-.ad-box .sp-title { margin: 4px 0 0; font-size:21px; font-weight: 900; color: #6b3a05; }
-.ad-box .sp-sub { margin: 3px 0 0; font-size:15.5px; color: #8a5a22; }
+.ad-box { position: relative; border: 1.5px solid #1e3a8a; background: #ffffff; border-radius: 16px; padding: 12px 12px 12px; margin: 12px 0 12px; }
+.ad-box .ad-label { position: absolute; top: -13px; left: 14px; background: #1E4FBF; color: #fff; font-size:10.5px; font-weight: 800; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; box-shadow: 0 2px 8px -4px rgba(16,54,139,.35); }
+.ad-box .sp-title { margin: 4px 0 0; font-size:21px; font-weight: 900; color: #14232b; }
+.ad-box .sp-sub { margin: 3px 0 0; font-size:15.5px; color: #475569; }
 .ad-box .spider-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
 @media (min-width: 820px) { .ad-box .spider-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.ad-box .sp-card { display: flex; flex-direction: column; gap: 5px; background: #fff; border: 1.5px solid #f5c78a; border-radius: 16px; padding: 15px 15px 13px; color: #16232C; text-decoration: none; transition: transform .14s ease, box-shadow .14s ease; }
-.ad-box .sp-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(217,119,6,.16); }
-.ad-box .sp-rank { font-size:14px; font-weight: 900; color: #b45309; letter-spacing: .04em; }
+.ad-box .sp-card { display: flex; flex-direction: column; gap: 5px; background: #fff; border: 1.5px solid #bfd3f2; border-radius: 16px; padding: 15px 15px 13px; color: #16232C; text-decoration: none; transition: transform .14s ease, box-shadow .14s ease; }
+.ad-box .sp-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(16,54,139,.16); }
+.ad-box .sp-rank { font-size:14px; font-weight: 900; color: #1E4FBF; letter-spacing: .04em; }
 .ad-box .sp-name { font-size:20px; font-weight: 900; line-height: 1.35; }
 .ad-box .sp-desc { font-size:15.5px; color: #3d4a52; line-height: 1.6; }
-.ad-box .sp-go { margin-top: 8px; font-size:16px; font-weight: 900; color: #b45309; }
+.ad-box .sp-go { margin-top: 8px; font-size:16px; font-weight: 900; color: #C2410C; }
 
 
 /* ---------- CJ 제휴 추천 박스 (de/fr/es) ---------- */
-.cj-box { position: relative; border: 2px solid var(--gold2); background: var(--panel); border-radius: 18px; padding: 22px 14px 14px; margin: 20px 0 18px; box-shadow: var(--shadow); }
-.cj-box .cj-label { position: absolute; top: -13px; left: 14px; background: var(--gold); color: #FFFFFF; font-size: 12.5px; font-weight: 900; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; }
+.cj-box { position: relative; border: 1.5px solid #1e3a8a; background: #ffffff; border-radius: 16px; padding: 12px 12px 12px; margin: 12px 0 12px; box-shadow: 0 2px 8px -4px rgba(16,54,139,.35); }
+.cj-box .cj-label { position: absolute; top: -13px; left: 14px; background: #1E4FBF; color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; }
 .cj-box .cj-title { margin: 4px 0 0; font-size: 20px; font-weight: 900; color: var(--ink); line-height: 1.35; }
 .cj-box .cj-sub { margin: 4px 0 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
 .cj-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }

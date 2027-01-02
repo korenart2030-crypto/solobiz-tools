@@ -2332,7 +2332,7 @@ html:not([data-mpf-page="shop"]) body:is(.dark,[data-theme="dark"]){--ui-line:#4
 html body #hub :is(.vipstrip,.nyangbar,.vcstrip,.aistrip,#recbar,.recbar){
  border-radius:14px!important;border:1px solid var(--ui-line)!important;background:var(--ui-paper)!important;box-shadow:none!important;color:var(--ui-ink)!important;padding:12px 16px!important;box-sizing:border-box!important;margin-block:12px!important
 }
-html body #hub .vipstrip{border-left:4px solid #ea580c!important;gap:16px!important;text-align:left!important;justify-content:space-between!important}
+html body #hub .vipstrip{border:1.5px solid #1e3a8a!important;background:#ffffff!important;gap:16px!important;text-align:left!important;justify-content:space-between!important}
 html body #hub :is(.vipstrip__txt,.vcstrip__label,.aistrip__label){font-size:16px!important;line-height:1.55!important;color:var(--ui-ink)!important}
 html body #hub :is(.vcstrip,.aistrip,.vipstrip,.nyangbar) :is(button,a){min-height:44px!important;border-radius:10px!important;line-height:1.4!important;box-sizing:border-box!important;white-space:normal!important}
 html body #hub .nyangbar{justify-content:space-between!important;gap:8px!important;background:#f4f7fd!important}
@@ -2356,9 +2356,9 @@ html body #mpf-auth-ov :is([data-mpf-auth="close"],#mpf-auth-forgot){z-index:2;c
 html body #mpf-auth-ov [data-mpf-auth="close"]{background:var(--ui-paper)!important;top:8px!important;right:8px!important}
 html body #mpf-auth-ov #mpf-auth-submit,html body .gate__box button.btn--gold,html body .kmf .kmf__btn{background:#10368b!important;color:#fff!important;box-shadow:none!important;font-size:16px!important}
 html body :is(#mpf-auth-ov,.kmf,.gate__box,.km-dialog,.kp-spot-ov,#mpf,.kphf,#km-uxhub,#my-shortcuts,#recent-favs) :is(input,button,a,summary):focus-visible{outline:3px solid #2c66ba!important;outline-offset:2px!important}
-html body #km-uxhub.km-step{padding:16px!important;background:var(--ui-paper)!important;border:1px solid var(--ui-line)!important;border-left:4px solid #ea580c!important;box-shadow:none!important;border-radius:14px!important;display:flex!important;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--ui-ink)!important;text-align:left!important}
+html body #km-uxhub.km-step{padding:16px!important;background:#ffffff!important;border:1.5px solid #1e3a8a!important;border-left:1.5px solid #1e3a8a!important;box-shadow:0 2px 8px -4px rgba(16,54,139,.35)!important;border-radius:16px!important;display:flex!important;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--ui-ink)!important;text-align:left!important}
 html body #km-uxhub.km-step p{font-size:16px!important;line-height:1.6!important;margin:0!important;flex:1 1 240px;color:var(--ui-ink)!important}
-html body #km-uxhub.km-step :is(button,a){min-height:44px!important;box-sizing:border-box;background:#9a3412!important;color:white!important;display:inline-flex;align-items:center;justify-content:center;white-space:normal!important;font-weight:700!important;line-height:1.5!important;font-size:16px!important;text-decoration:none;padding:9px 16px;border:0;border-radius:11px;cursor:pointer}
+html body #km-uxhub.km-step :is(button,a){min-height:44px!important;box-sizing:border-box;background:#C2410C!important;color:white!important;display:inline-flex;align-items:center;justify-content:center;white-space:normal!important;font-weight:700!important;line-height:1.5!important;font-size:16px!important;text-decoration:none;padding:9px 16px;border:0;border-radius:11px;cursor:pointer}
 html body #km-uxhub.km-step .km-aimis{margin:0!important;background:transparent!important;border:0!important;padding:0!important;text-align:left!important;width:100%!important}
 html body #km-uxhub.km-step .km-aimis .km-aimis__more{background:transparent!important;color:var(--ui-accent)!important}
 html body #km-uxhub.km-step .km-aimis__title{font-size:18px!important;color:var(--ui-ink)!important}

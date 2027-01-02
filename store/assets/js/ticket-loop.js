@@ -293,25 +293,25 @@
 
   /* CTA · 가이드 · 보상 카드 스타일 — KORENART 오렌지(#EA580C) 미션 스타일 */
   var KP_IR_CSS = '' +
-    '.kp-ircta{margin:10px 0 4px;padding:11px 12px;border-radius:14px;border:2px solid #EA580C;background:linear-gradient(180deg,#FFF7F0,#FFE7D4);color:#7C2D12;font-family:inherit;box-sizing:border-box;text-align:center}' +
-    '.kp-ircta__h{display:block;font-size:14.5px;font-weight:900;line-height:1.35;color:#9A3412;word-break:keep-all}' +
+    '.kp-ircta{margin:8px 0 4px;padding:8px 10px;border-radius:16px;border:1.5px solid #1E3A8A;background:#FFFFFF;color:#14232B;font-family:inherit;box-sizing:border-box;text-align:center}' +
+    '.kp-ircta__h{display:block;font-size:14.5px;font-weight:900;line-height:1.35;color:#14232B;word-break:keep-all}' +
     '.kp-ircta__l{list-style:none;margin:7px 0 9px;padding:0;display:grid;gap:5px}' +
-    '.kp-ircta__i{background:#fff;border:1.5px solid #FDBA74;border-radius:10px;padding:7px 9px;font-size:13.5px;font-weight:900;color:#7C2D12;line-height:1.3}' +
-    '.kp-ircta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 12px;border:none;border-radius:12px;background:#EA580C;color:#fff;font-family:inherit;font-weight:900;font-size:15.5px;line-height:1.25;cursor:pointer;box-shadow:0 3px 0 #9A3412}' +
-    '.kp-ircta__btn:active{transform:translateY(1px);box-shadow:0 2px 0 #9A3412}' +
+    '.kp-ircta__i{background:#F3F7FF;border:1px solid #BFD3F2;border-radius:10px;padding:7px 9px;font-size:13.5px;font-weight:900;color:#1E3A8A;line-height:1.3}' +
+    '.kp-ircta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 12px;border:none;border-radius:14px;background:#C2410C;color:#fff;font-family:inherit;font-weight:900;font-size:15.5px;line-height:1.25;cursor:pointer;box-shadow:0 3px 0 #A8370A}' +
+    '.kp-ircta__btn:active{transform:translateY(1px);box-shadow:0 2px 0 #A8370A}' +
     'a.kp-ircta__btn{text-decoration:none !important;box-sizing:border-box}' +
-    '.kp-ircta__sub{margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:#7C2D12;word-break:keep-all}' +
+    '.kp-ircta__sub{margin:6px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:#475569;word-break:keep-all}' +
     '.kp-ircta__more{display:block;width:100%;margin-top:8px;min-height:38px;border:1.5px solid #E7C9B0;border-radius:10px;background:#fff;color:#7C5A3C;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer}' +
     '.kp-irguide-back{position:fixed;inset:0;z-index:100400;background:rgba(12,10,8,.6);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}' +
-    '.kp-irguide,.kp-irrw{position:relative;width:100%;max-width:400px;max-height:88vh;overflow:auto;background:#FFFDF8;border:2px solid #EA580C;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);color:#2B1405;font-family:inherit;text-align:center;box-sizing:border-box}' +
+    '.kp-irguide,.kp-irrw{position:relative;width:100%;max-width:400px;max-height:88vh;overflow:auto;background:#FFFFFF;border:1.5px solid #1E3A8A;border-radius:18px;padding:18px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.4);color:#2B1405;font-family:inherit;text-align:center;box-sizing:border-box}' +
     '.kp-irguide__x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1.5px solid #E7C9B0;background:#fff;font-size:16px;font-weight:900;cursor:pointer;line-height:1;color:#7C2D12}' +
-    '.kp-irguide__h,.kp-irrw__h{margin:0 26px 8px 0;font-size:18px;font-weight:900;line-height:1.35;color:#9A3412;text-align:left;word-break:keep-all}' +
+    '.kp-irguide__h,.kp-irrw__h{margin:0 26px 8px 0;font-size:18px;font-weight:900;line-height:1.35;color:#14232B;text-align:left;word-break:keep-all}' +
     '.kp-irguide__steps{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px;text-align:left}' +
-    '.kp-irguide__s{display:flex;align-items:flex-start;gap:9px;background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px 11px}' +
+    '.kp-irguide__s{display:flex;align-items:flex-start;gap:9px;background:#F3F7FF;border:1px solid #BFD3F2;border-radius:12px;padding:10px 11px}' +
     '.kp-irguide__zero{margin:0 0 8px;display:flex;flex-direction:column;gap:2px;background:#FFF0D0;border:1px solid #E7C27A;border-radius:10px;padding:7px 9px;font-size:13px;line-height:1.4;text-align:center}' +
     '.kp-irguide__zero b{font-weight:900;color:#7A4A00}' +
     '.kp-irguide__zero small{font-weight:700;font-size:11.5px;color:#8A6A2E}' +
-    '.kp-irguide__n{flex:none;width:26px;height:26px;border-radius:50%;background:#EA580C;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}' +
+    '.kp-irguide__n{flex:none;width:26px;height:26px;border-radius:50%;background:#1E4FBF;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}' +
     '.kp-irguide__t{font-size:14.5px;font-weight:800;line-height:1.45;color:#3B1A06;word-break:keep-all}' +
     '.kp-irguide__alt{display:block;margin:4px 0 8px;font-size:13.5px;font-weight:900;color:#C2410C;text-decoration:underline}' +
     '.kp-irguide__later{display:block;width:100%;margin-top:8px;min-height:40px;border:1.5px solid #E7C9B0;border-radius:10px;background:#fff;color:#7C5A3C;font-weight:900;font-size:13.5px;cursor:pointer}' +
@@ -1451,7 +1451,7 @@
     try {
       if (accountToken() && !document.getElementById('kp-snack-script')) {
         var sc = document.createElement('script'); sc.id = 'kp-snack-script'; sc.async = true;
-        sc.src = '/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912';
+        sc.src = '/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120';
         sc.addEventListener('load', function () { try { if (window.KPPetSnacks && window.KPPetSnacks.open) window.KPPetSnacks.open(10, sender || null); } catch (e0) {} }, { once: true });
         (document.head || document.documentElement).appendChild(sc);
         return true;
@@ -1493,7 +1493,7 @@
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
       ensureCss();
       /* 2027-01-02 — 로그인 회원의 간식 개수를 배지에 표시하기 위해 간식 상태 스크립트를 미리 불러온다 */
-      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-f27303de7217e912'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
+      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-7cd90a9af477b120'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
       injectReadBadge();
       refreshBadges(false);
       setInterval(function () { refreshBadges(false); }, 2500);

@@ -652,7 +652,9 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 /* ── ux-gift:end ── */
 
 /* 2026-12-20 05:16 — 구매 혜택 박스(무료 미리보기와 분리): 책 구매 시 광고 없음 */
-.pd__buynote{display:block;margin:8px 0 16px;padding:10px 13px;border-radius:12px;border:1.5px solid #EBCB9B;background:#FFF8ED;color:#7A4A12;font-weight:800;font-size:13.5px;line-height:1.5;word-break:keep-all}
+.pd__buynote{display:block;margin:8px 0 16px;padding:10px 13px;border-radius:16px;border:1.5px solid #1e3a8a;background:#ffffff;color:#14232b;font-weight:800;font-size:13.5px;line-height:1.5;word-break:keep-all;scroll-margin-top:112px}
+/* 2027-01-02 규칙 ㉙ — 우상단 Zzz 고양이 집 위젯(#kphFloat, 52px 고정)과 겹침 0: 좁은 화면에서 카드 오른쪽 여백 확보 */
+@media (max-width:520px){html body:has(#kphFloat) .pd__buynote{margin-right:58px}}
 
 /* 2026-12-20 05:21 — 카탈로그 카드 4개국+루트 칼정렬: 표지 5/8 통일 · 제목/설명 2줄 고정 · 가격·버튼 줄 margin-top:auto */
 #catalogGrid{align-items:stretch}
@@ -676,18 +678,18 @@ html[lang="ja"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:stri
 @media (max-width:520px){.card__btn{font-size:10.5px;padding:6px 3px;min-height:32px}}
 /* 상단 무료 바로가기 배너 + 분류 사이 1줄 거미줄 바 — 광고·추천 박스(진한 주황 테두리 · 크림 바탕 · AD 뱃지) */
 .freehub{padding:10px 0 2px}
-.freehub__box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:2px solid #ea580c;border-radius:16px;background:#fff7ed;box-shadow:0 8px 22px -18px rgba(194,65,12,.55)}
-.freehub__badge{flex:none;display:inline-block;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap}
+.freehub__box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1.5px solid #1e3a8a;border-radius:16px;background:#ffffff;box-shadow:0 2px 8px -4px rgba(16,54,139,.35)}
+.freehub__badge{flex:none;display:inline-block;padding:2px 8px;border-radius:999px;background:#1E4FBF;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1.4;white-space:nowrap}
 .freehub__links{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;justify-content:flex-end}
-.freehub__a{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 16px;border-radius:999px;border:1.5px solid #c2410c;background:#fff;color:#7c2d12!important;font-size:14px;font-weight:900;letter-spacing:-.01em;text-decoration:none!important;white-space:nowrap;line-height:1.25}
-.freehub__a:hover{background:#ea580c;color:#fff!important}
-.webstrip{display:flex;align-items:stretch;margin:14px 0 0;border:2px solid #ea580c;border-radius:12px;background:#fff7ed;overflow:hidden;line-height:1.25}
-.webstrip__badge{flex:none;display:flex;align-items:center;padding:0 9px;background:#ea580c;color:#fff;font-size:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
-.webstrip__a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 5px;color:#7c2d12!important;font-size:12.5px;font-weight:900;text-decoration:none!important;white-space:nowrap;border-left:1px solid #fdba74}
-.webstrip__a:hover{background:#ffedd5}
-body.dark .freehub__box,body.dark .webstrip,[data-theme="dark"] .freehub__box,[data-theme="dark"] .webstrip{background:#271c12;border-color:#d97706}
-body.dark .freehub__a,body.dark .webstrip__a,[data-theme="dark"] .freehub__a,[data-theme="dark"] .webstrip__a{color:#fed7aa!important}
-body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#9a3412}
+.freehub__a{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:9px 16px;border-radius:14px;border:1.5px solid #A8370A;background:#C2410C;color:#fff!important;font-size:14px;font-weight:900;letter-spacing:-.01em;text-decoration:none!important;white-space:nowrap;line-height:1.25}
+.freehub__a:hover{background:#A8370A;color:#fff!important}
+.webstrip{display:flex;align-items:stretch;margin:14px 0 0;border:1.5px solid #1e3a8a;border-radius:14px;background:#ffffff;overflow:hidden;line-height:1.25}
+.webstrip__badge{flex:none;display:flex;align-items:center;padding:0 9px;background:#1E4FBF;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.webstrip__a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 5px;color:#14232b!important;font-size:12.5px;font-weight:900;text-decoration:none!important;white-space:nowrap;border-left:1px solid #cbd5e1}
+.webstrip__a:hover{background:#EEF3FB}
+body.dark .freehub__box,body.dark .webstrip,[data-theme="dark"] .freehub__box,[data-theme="dark"] .webstrip{background:#101a2b;border-color:#60a5fa}
+body.dark .freehub__a,body.dark .webstrip__a,[data-theme="dark"] .freehub__a,[data-theme="dark"] .webstrip__a{color:#93c5fd!important}
+body.dark .webstrip__a,[data-theme="dark"] .webstrip__a{border-left-color:#334155}
 @media (max-width:520px){
   .freehub__box{padding:9px 10px;gap:8px}
   .freehub__links{gap:6px;justify-content:stretch}

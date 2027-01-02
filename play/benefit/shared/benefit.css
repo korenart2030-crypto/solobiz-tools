@@ -394,34 +394,34 @@ body {
 
 /* 광고/추천 분리 박스 (절대 규칙: 2px #d97706 + #fff7ed + 상단 AD 라벨) */
 .ad-box {
-  position: relative; border: 2px solid #d97706; background: #fff7ed;
-  border-radius: 18px; padding: 24px 16px 16px; margin-top: 22px;
+  position: relative; border: 1.5px solid #1e3a8a; background: #ffffff;
+  border-radius: 16px; padding: 12px 12px 12px; margin-top: 12px;
 }
 .ad-label {
   position: absolute; top: -13px; left: 14px;
-  background: #d97706; color: #fff; font-size:13.5px; font-weight: 900;
-  letter-spacing: 0.08em; padding: 4px 11px; border-radius: 999px; text-transform: uppercase;
-  box-shadow: 0 3px 8px rgba(217, 119, 6, 0.3);
+  background: #1E4FBF; color: #fff; font-size:10.5px; font-weight: 800;
+  letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+  box-shadow: 0 2px 8px -4px rgba(16,54,139,.35);
 }
-.ad-slot { border: 2px solid #d97706; background: #fff7ed; border-radius: 18px; padding: 24px 16px 16px; margin-top: 22px; position: relative; }
+.ad-slot { border: 1.5px solid #1e3a8a; background: #ffffff; border-radius: 16px; padding: 12px 12px 12px; margin-top: 12px; position: relative; }
 .ad-slot-inner {
   border: 1.5px dashed #e9a45b; border-radius: 12px; background: #fffbf5;
   padding: 18px 12px; text-align: center; color: #9a6a2a; font-size:15px; font-weight: 700;
 }
-.sp-title { margin: 4px 0 0; font-size:21px; font-weight: 900; color: #6b3a05; }
-.sp-sub { margin: 3px 0 0; font-size:15.5px; color: #8a5a22; }
+.sp-title { margin: 4px 0 0; font-size:21px; font-weight: 900; color: #14232b; }
+.sp-sub { margin: 3px 0 0; font-size:15.5px; color: #475569; }
 .spider-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
 @media (min-width: 820px) { .spider-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sp-card {
   display: flex; flex-direction: column; gap: 5px;
-  background: #fff; border: 1.5px solid #f5c78a; border-radius: 16px; padding: 15px 15px 13px;
+  background: #fff; border: 1.5px solid #bfd3f2; border-radius: 16px; padding: 15px 15px 13px;
   color: var(--ink); text-decoration: none; transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
-.sp-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(217, 119, 6, 0.16); }
-.sp-rank { font-size:14px; font-weight: 900; color: #b45309; letter-spacing: 0.04em; }
+.sp-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(16, 54, 139, 0.16); }
+.sp-rank { font-size:14px; font-weight: 900; color: #1E4FBF; letter-spacing: 0.04em; }
 .sp-name { font-size:20px; font-weight: 900; line-height: 1.35; }
 .sp-desc { font-size:15.5px; color: var(--ink2); line-height: 1.6; }
-.sp-go { margin-top: 8px; font-size:16px; font-weight: 900; color: #b45309; }
+.sp-go { margin-top: 8px; font-size:16px; font-weight: 900; color: #C2410C; }
 
 /* 이메일 동의 폼 */
 .rep-email {
