@@ -853,7 +853,7 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-9c23a38b4fc7fa6b';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-1941e885505b7adf';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }

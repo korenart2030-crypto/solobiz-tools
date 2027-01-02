@@ -10,7 +10,7 @@
   --night: #171238; --night2: #2a1f5c; --violet: #4b3a86; --violet-soft: #efeaff;
   --gold: #9a7327; --gold2: #c9a25a; --gold-soft: #f7ecd0;
   --ok: #1e7a5a; --warn: #b4482f;
-  --ad-line: #d97706; --ad-bg: #fff7ed; --ad-ink: #3b1c05;
+  --ad-line: #1e3a8a; --ad-bg: #ffffff; --ad-ink: #14232B;
   --radius: 16px; --max: 920px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
   --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
@@ -94,7 +94,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 14px 14px 40px; }
 /* ---------- 광고 슬롯 (주황 테두리 · 연한 틴트 · AD 라벨) ---------- */
 .ad-slot {
   position: relative; max-width: var(--max); margin: 14px auto;
-  border: 2px solid var(--ad-line); background: var(--ad-bg); border-radius: 14px;
+  border: 1.5px solid var(--ad-line); background: var(--ad-bg); border-radius: 16px;
   padding: 10px 12px 10px;
 }
 .ad-slot__body { min-height: 52px; display: flex; align-items: center; justify-content: center; }
@@ -102,7 +102,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 14px 14px 40px; }
 .report > .ad-slot { width: 100%; align-self: stretch; box-sizing: border-box; }
 .ad-label {
   display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border-radius: 999px;
-  background: var(--ad-line); color: #fff; font-size:14.5px; font-weight: 800; letter-spacing: .03em; white-space: nowrap;
+  background: #1E4FBF; color: #fff; font-size:14.5px; font-weight: 800; letter-spacing: .03em; white-space: nowrap;
 }
 
 /* ---------- 도구 탭 ---------- */
@@ -300,29 +300,29 @@ main { max-width: var(--max); margin: 0 auto; padding: 14px 14px 40px; }
 .spider__sub { margin: 0 0 10px; color: var(--muted); font-size:17px; line-height: 1.5; }
 .spider-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
 .spider-card, .affiliate-card {
-  border: 2px solid var(--ad-line); background: var(--ad-bg); border-radius: 16px;
+  border: 1.5px solid var(--ad-line); background: var(--ad-bg); border-radius: 16px;
   padding: 13px 14px 14px; color: var(--ad-ink);
-  box-shadow: 0 10px 24px -18px rgba(180,83,9,.55);
+  box-shadow: 0 2px 8px -4px rgba(16,54,139,.35);
   display: flex; flex-direction: column; gap: 6px; min-width: 0;
 }
 .affiliate-card { margin-top: 11px; }
 .spider-card__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-.spider-card__rank { font-size:15.5px; font-weight: 800; color: #9a3412; }
-.affiliate-card__tag { font-size:15px; font-weight: 800; color: #9a3412; }
+.spider-card__rank { font-size:15.5px; font-weight: 800; color: #1E4FBF; }
+.affiliate-card__tag { font-size:15px; font-weight: 800; color: #1E4FBF; }
 .spider-card__title { margin: 0; font-size:20px; line-height: 1.32; font-weight: 800; color: var(--ad-ink); display: flex; gap: 6px; align-items: flex-start; }
 .spider-card__ico { flex: none; font-size:22px; line-height: 1.2; }
-.spider-card__desc { margin: 0; font-size:17.5px; line-height: 1.55; color: #6b3410; }
-.affiliate-card__note { margin: 0; font-size:14.5px; line-height: 1.45; color: #8a4a1c; }
+.spider-card__desc { margin: 0; font-size:17.5px; line-height: 1.55; color: #475569; }
+.affiliate-card__note { margin: 0; font-size:14.5px; line-height: 1.45; color: #475569; }
 .spider-card__row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
 .spider-card__cta {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px;
-  border-radius: 12px; background: var(--ad-line); color: #fff; font-size:18px; font-weight: 800;
+  border-radius: 14px; background: #C2410C; color: #fff; font-size:18px; font-weight: 900;
   text-decoration: none; text-align: center;
 }
-.spider-card__cta:hover { background: #b45309; }
+.spider-card__cta:hover { background: #A8370A; }
 .spider-card__sub {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px;
-  border-radius: 12px; background: #fff; border: 2px solid var(--ad-line); color: #9a3412;
+  border-radius: 14px; background: #fff; border: 1.5px solid #1e3a8a; color: #1E3A8A;
   font-size:17px; font-weight: 800;
 }
 .rep-disclaimer { font-size:14.5px; color: var(--muted); line-height: 1.5; text-align: center; padding: 2px 6px; }

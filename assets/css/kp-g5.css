@@ -46,8 +46,8 @@
 .g5-topic__ico{font-size:20px;line-height:1}
 .g5-topic__t{font-size:17px;font-weight:900;line-height:1.25}
 .g5-topic__s{font-size:12.5px;color:#475569;font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
-.g5-cbt{display:flex;align-items:center;justify-content:center;min-height:48px;margin:8px 0 0;padding:8px 12px;background:#FFF7ED;border:1.5px solid #F0B98B;border-radius:12px;color:#9A3412;font-weight:900;font-size:15px;text-decoration:none;text-align:center}
-.g5-cbt:hover,.g5-cbt:focus-visible{outline:2px solid #C2410C;outline-offset:2px}
+.g5-cbt{display:flex;align-items:center;justify-content:center;min-height:48px;margin:8px 0 0;padding:8px 12px;background:#ffffff;border:1.5px solid #1e3a8a;border-radius:16px;color:#1E3A8A;font-weight:900;font-size:15px;text-decoration:none;text-align:center}
+.g5-cbt:hover,.g5-cbt:focus-visible{outline:2px solid #1e3a8a;outline-offset:2px}
 .g5-tray{margin-top:10px;background:#fff;border:1px solid #E2DAC7;border-radius:14px;padding:10px 12px}
 .g5-tray[hidden]{display:none}
 .g5-tray__head{display:flex;align-items:center;justify-content:space-between;gap:8px}

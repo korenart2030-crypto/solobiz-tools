@@ -1329,8 +1329,8 @@
     var __tlg = !!(ctx && ctx.from === "ticket_login_gate");
     var __TLG = {}; __TLG[lang] = [WEB_SAVE[lang], WEB_READ[lang]];
     var __tlgT = __TLG[lang] || __TLG.ko;
-    var __tlgBox = __tlg ? '<div class="km-tlg" data-km-tlg="1" role="status" style="margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF7ED;color:#0F172A;font-size:13.5px;font-weight:700;line-height:1.55"><b style="display:block;font-size:15px;color:#9A3412;margin-bottom:4px">' + esc(__tlgT[0]) + '</b><span>' + esc(__tlgT[1]) + '</span></div>' : '';
-    var __nlgBox = '<p class="km-nlgift-note" data-km-nlgift="1" role="note" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #F59E0B;background:#FFFBEB;color:#7C2D12;font-size:13.5px;font-weight:800;line-height:1.5;text-align:center">🎁 ' + esc(NLGIFT_SIGNUP[lang] || NLGIFT_SIGNUP.ko) + '</p>';
+    var __tlgBox = __tlg ? '<div class="km-tlg" data-km-tlg="1" role="status" style="margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1.5px solid #1e3a8a;background:#ffffff;color:#14232b;font-size:13.5px;font-weight:700;line-height:1.55"><b style="display:block;font-size:15px;color:#1E3A8A;margin-bottom:4px">' + esc(__tlgT[0]) + '</b><span>' + esc(__tlgT[1]) + '</span></div>' : '';
+    var __nlgBox = '<p class="km-nlgift-note" data-km-nlgift="1" role="note" style="margin:0 0 12px;padding:11px 13px;border-radius:16px;border:1.5px solid #1e3a8a;background:#ffffff;color:#14232b;font-size:13.5px;font-weight:800;line-height:1.5;text-align:center">🎁 ' + esc(NLGIFT_SIGNUP[lang] || NLGIFT_SIGNUP.ko) + '</p>';
     return __nlgBox + __tlgBox + notice + '<h2 class="km-title" id="km-title">' + esc(__tlg ? __tlgT[0] : (ui.signup_title || "")) + "</h2>" +
       '<label class="km-label" for="km-su-email">' + esc(ui.email_label || "") + "</label>" +
       '<input id="km-su-email" class="km-input" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(ui.email_placeholder || "you@example.com") + '" value="' + esc((ctx && ctx.email) || "") + '">' +
