@@ -4219,16 +4219,17 @@
 
 
   var READFLAG_TXT = {
-    ko: { free: "🎁 무료 · 광고 포함 — 읽는 동안 광고가 함께 표시됩니다." },
-    en: { free: "🎁 Free · Ad-supported — ads are shown while you read." },
-    ja: { free: "🎁 無料・広告あり — 読んでいる間に広告が表示されます。" },
-    zh: { free: "🎁 免費・含廣告 — 閱讀時會顯示廣告。" },
-    de: { free: "🎁 Kostenlos · werbefinanziert — während des Lesens werden Anzeigen eingeblendet." },
-    fr: { free: "🎁 Gratuit · avec publicité — des annonces s’affichent pendant votre lecture." },
-    es: { free: "🎁 Gratis · con anuncios — mientras lees se muestran anuncios." }
+    ko: { free: "🎁 무료 — 모든 화면을 무료로 보실 수 있습니다." },
+    en: { free: "🎁 Free — every screen is free to read." },
+    ja: { free: "🎁 無料 — すべての画面を無料で読めます。" },
+    zh: { free: "🎁 免費 — 所有畫面都可以免費閱讀。" },
+    de: { free: "🎁 Kostenlos — alle Bildschirme sind kostenlos lesbar." },
+    fr: { free: "🎁 Gratuit — tous les écrans sont lisibles gratuitement." },
+    es: { free: "🎁 Gratis — todas las pantallas se pueden leer gratis." }
   };
   function mountReaderFlag() {
     if (C.page !== "read" || isAdFreeOrTrial()) return;
+    if (WEB_READ_ALL_FREE) return;   /* 전체 무료 공개 중에는 무료 안내 배너를 표시하지 않는다 (#128346) */
     if (document.querySelector(".mz-readflag")) return;
     if (!C.free) return;   /* 유료/미리보기 화면의 '광고 없음' 문구는 표시하지 않는다 */
     var main = document.querySelector("main") || document.body;
