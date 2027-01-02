@@ -292,10 +292,10 @@
 
     },
     gate_code_label: {
-      ko: "🔗 내 초대 링크 — 친구에게 이 링크를 보내세요",
-      en: "🔗 My invite link — send this link to your friend",
-      ja: "🔗 あなたの招待リンク — 友だちにこのリンクを送ってください",
-      zh: "🔗 我的邀請連結 — 把這個連結傳給朋友"
+      ko: "🔗 내 링크 — 함께 보내 주세요",
+      en: "🔗 My link — share it with friends",
+      ja: "🔗 あなたのリンク — 友だちに送ってください",
+      zh: "🔗 我的連結 — 分享給朋友"
     },
     gate_link_label: {
 "ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
@@ -2262,34 +2262,13 @@
     }
   };
   var PDP_TICKET_TXT = {
-    "ko": {
-      "t": "바로 전권 열기",
-      "s": "남은 무료 혜택 {N}장 · 클릭 즉시 전체 열람"
-    },
-    "en": {
-      "t": "Open the whole book now",
-      "s": "{N} free benefit(s) left · click to read it all"
-    },
-    "ja": {
-      "t": "すぐ全文を開く",
-      "s": "残り無料特典{N}枚・クリックですぐ全文閲覧"
-    },
-    "zh": {
-      "t": "立即開啟全書",
-      "s": "剩餘 {N} 張免費福利・點擊立即解鎖全文"
-    },
-    "de": {
-      "t": "Das ganze Buch sofort öffnen",
-      "s": "Noch {N} Gratis-Extra · Klick öffnet das ganze Buch"
-    },
-    "fr": {
-      "t": "Ouvrir tout le livre",
-      "s": "{N} avantage(s) gratuit(s) restant(s) · un clic ouvre tout le livre"
-    },
-    "es": {
-      "t": "Abrir el libro completo",
-      "s": "Quedan {N} beneficios gratis · pulsa para leerlo entero"
-    }
+    "ko": { "t": "무료로 보기", "s": "웹에서 끝까지 무료" },
+    "en": { "t": "Read free", "s": "Free to read to the end online" },
+    "ja": { "t": "無料で読む", "s": "ウェブで最後まで無料" },
+    "zh": { "t": "免費閱讀", "s": "線上全書免費閱讀" },
+    "de": { "t": "Kostenlos lesen", "s": "Online bis zum Ende kostenlos" },
+    "fr": { "t": "Lire gratuitement", "s": "Lecture gratuite en ligne jusqu’à la fin" },
+    "es": { "t": "Leer gratis", "s": "Lectura gratuita en línea hasta el final" }
   };
   var bookSpendPending = false;
   var ticketFlowCopy = {

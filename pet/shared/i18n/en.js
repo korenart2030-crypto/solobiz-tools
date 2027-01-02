@@ -70,7 +70,7 @@ window.KP_I18N={
  "notify.androidPcTitle": "Android · PC (Chrome, etc.)",
  "notify.androidPcBody": "Tap [Allow] once and the reminder arrives at the top of your phone as usual.",
  "notify.iphoneTitle": "iPhone (Safari)",
- "notify.iphoneBody": "By Apple's policy, web push only works in an app added to the Home Screen (PWA). Share → Add to Home Screen, then open it from the app.",
+ "notify.iphoneBody": "이 기기에서는 브라우저 알림을 지원하지 않아요.",
  "notify.protoNote": "Allow notifications and we will remind you about meals and walks every evening at 7 p.m.",
  "email.h2": "Email check-in (optional)",
  "email.desc": "We never send daily mail. Only a rare hello when things go quiet.",

@@ -1,5 +1,5 @@
 /* ============================================================
-   korenart.kr — 📩 이메일 무료 등록 · 무료 열람권 쿠폰 · 회원 화면 스타일 (member.css)
+   korenart.kr — 📩 이메일 무료 등록 · 무료 무료 회원 혜택 쿠폰 · 회원 화면 스타일 (member.css)
    기존 웹스토어 톤: paper #FFFFFF · ink #15170F · green #10368B · gold #B58420
    ============================================================ */
 .km-banner{background:linear-gradient(90deg,#0B2A6F 0%,#10368B 52%,#1D4ED8 100%);border-bottom:1px solid rgba(255,255,255,.12)}
@@ -189,7 +189,7 @@
 
 /* ============================================================
    v5 (2026-12-19) — 원클릭 이메일 인증/열람 링크 · 표지 보고 1클릭 열람
-   상단 쿠폰 아이콘 제거 · 무료 열람권 준비 배너 · 3단계 안내 · 친구 초대 공유
+   상단 쿠폰 아이콘 제거 · 무료 무료 회원 혜택 준비 배너 · 3단계 안내 · 함께 보기 공유
    ============================================================ */
 .km-banner--credit{background:linear-gradient(90deg,#7A4E0C 0%,#B58420 48%,#D9A93B 100%);border-bottom:2px solid #FFE9AE}
 .km-banner__credit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:var(--page,1120px);margin:0 auto;padding:12px 18px;text-align:center}
@@ -205,7 +205,7 @@
 .km-refwelcome__form .kmhf__btn{background:linear-gradient(180deg,#FF9A3D,#F07A12);border-color:#C95F00;color:#fff;box-shadow:0 2px 0 #A54E00}
 .km-refwelcome__form .kmhf__note{color:#7A4E0C}
 @media (max-width:640px){.km-refwelcome__in{padding:12px 12px 10px}.km-refwelcome__title{font-size:15px}}
-/* 2026-12-20 — 친구 초대 링크(?ref=) 원스톱 2단계 환영 배너 (4개국) */
+/* 2026-12-20 — 함께 보기 링크(?ref=) 원스톱 2단계 환영 배너 (4개국) */
 .km-refwelcome__badge{display:table;margin:0 auto 8px;padding:4px 12px;border-radius:999px;background:#B93D06;color:#FFFDF7;font-size:12.4px;font-weight:900;line-height:1.4;letter-spacing:.01em;text-align:center;word-break:keep-all}
 .km-refwelcome__steps{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:780px;margin:0 auto 8px;text-align:left}
 .km-refwelcome__step{min-width:0;padding:10px 12px;border:1.5px solid #E8A04C;border-radius:13px;background:#FFFDF7}
@@ -256,13 +256,13 @@
 .km-inline-share{margin-top:8px}
 .km-claim-notice{border-color:#BFD9CF;background:#E7F8F0}
 
-/* 회원 페이지 — 무료 열람권 준비 배너 카드 · 레거시 쿠폰 접기 */
+/* 회원 페이지 — 무료 무료 회원 혜택 준비 배너 카드 · 레거시 쿠폰 접기 */
 .km-credit-banner{margin:4px 0 10px;padding:10px 12px;border:1.5px solid #E7C99A;border-radius:12px;background:#FFF5DE;color:#7A4E0C;font-size:13px;font-weight:800;line-height:1.55}
 .km-legacy{margin:16px 0 6px;padding:10px 12px;border:1px solid #E2DAC7;border-radius:12px;background:#FFFFFF}
 .km-legacy>summary{cursor:pointer;font-size:12.4px;font-weight:800;color:#6B6558}
 .km-legacy[open]>summary{margin-bottom:6px;color:#3A3A32}
 
-/* 무료 책·열람권으로 연 책 리더 하단 친구 초대 공유 블록 */
+/* 무료 책·무료 회원 혜택으로 연 책 리더 하단 함께 보기 공유 블록 */
 .km-share-end{max-width:720px;margin:22px auto 16px;padding:16px 14px;border:1.5px solid #E7C99A;border-radius:16px;background:#FFF8E6;text-align:center}
 .km-share-end__t{margin:0 0 10px;font-size:15px;font-weight:900;line-height:1.4;color:#6B4A0B;word-break:keep-all}
 /* 2026-12-22 — 추천 링크 복사 바 위 +1장·+10장 혜택 헤드라인(4개국 통일) */
@@ -353,7 +353,7 @@
   .km-chips__more{gap:5px}
 }
 
-/* ── 2026-12-20 03:52·03:54 초대 공유 통일 — 내 초대 링크 + 독립 [🔗 내 추천(초대) 링크 복사] + 메신저 줄 ── */
+/* ── 2026-12-20 03:52·03:54 초대 공유 통일 — 내 공유 링크 + 독립 [🔗 내 추천(초대) 링크 복사] + 메신저 줄 ── */
 .km-ginv .km-glink{margin:4px 0 8px}
 .km-ginv .km-glink span{font-size:12.4px}
 .km-copybig{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 12px;border:1.5px solid #B58420;border-radius:11px;background:#FFF3D1;color:#5C3D00;font:inherit;font-size:13.6px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;letter-spacing:.01em}
@@ -390,7 +390,7 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 .km-inline-share .km-copybig--lg,.km-pd .km-copybig--lg,.km-share-end .km-copybig--lg{font-size:15px;padding:12px 12px}
 @media (max-width:400px){.km-copybig--lg{font-size:14.4px;padding:12px 10px}}
 
-/* ── 2026-12-20 04:12 남은 무료 열람권(회원 크레딧 + 피클 3권 보너스) 1권 이상: 진한 주황 대형 원클릭 버튼 ── */
+/* ── 2026-12-20 04:12 남은 무료 무료 회원 혜택(회원 크레딧 + 무료 회원 3권 보너스) 1권 이상: 진한 주황 대형 원클릭 버튼 ── */
 .km-credit-cta-top{margin:12px 0 10px}
 .pdp-hero .km-credit-cta-top{margin:0 0 10px}
 .km-credit-cta{display:block;width:100%;box-sizing:border-box;padding:17px 16px;border:2px solid #B93D06;border-radius:16px;background:linear-gradient(180deg,#FF7A14 0%,#E8500A 100%);color:#FFFDF7 !important;font:inherit;font-size:17.5px;font-weight:900;line-height:1.3;text-align:center;cursor:pointer;box-shadow:0 10px 26px -10px rgba(232,80,10,.9);letter-spacing:-.01em}
@@ -400,7 +400,7 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 #mz-gate-credit-cta:hover{filter:brightness(1.05)}
 #mz-gate-credit-cta[hidden]{display:none!important}
 @media (max-width:400px){.km-credit-cta{font-size:15.4px;padding:14px 12px}#mz-gate-credit-cta{font-size:14.8px;padding:13px 12px}}
-/* 2026-12-20 — 주황색 열람권 버튼 바로 아래 작은 보관/추천 1줄 */
+/* 2026-12-20 — 주황색 무료 회원 혜택 버튼 바로 아래 작은 보관/추천 1줄 */
 .km-credit-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px;margin:7px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:#1B3B33;text-align:center}
 .km-credit-sub__t{font-weight:800}
 .km-credit-sub__btn{display:inline-flex;align-items:center;padding:3px 11px;border:1.5px solid #0E6B57;border-radius:999px;background:#FFFFFF;color:#0E6B57 !important;font:inherit;font-size:11.8px;font-weight:900;line-height:1.35;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
@@ -409,7 +409,7 @@ body.dark .km-copybig,[data-theme="dark"] .km-copybig{background:rgba(181,132,32
 .km-credit-sub__btn:focus-visible{outline:2px solid #0E6B57;outline-offset:2px}
 .km-credit-sub__note{flex:1 1 100%;font-size:10.8px;font-weight:700;line-height:1.4;color:#41665B;opacity:.95}
 @media (max-width:430px){.km-credit-sub{font-size:11.3px;gap:4px 6px}.km-credit-sub__btn{font-size:11px;padding:3px 9px}.km-credit-sub__note{font-size:10.1px}}
-/* 2026-12-20 — 주황 열람권 버튼 아래 2단계 초대 안내 + 나라별 공유 버튼 */
+/* 2026-12-20 — 주황 무료 회원 혜택 버튼 아래 2단계 초대 안내 + 나라별 공유 버튼 */
 .km-credit-sub .km-vshare--sub{flex:1 1 100%;margin:4px 0 2px;padding:0;border:0;background:transparent}
 .km-credit-sub .km-vshare--sub .km-vshare__btns{gap:6px}
 .km-credit-sub .km-vshare--sub .km-share__btn{font-size:12px;padding:7px 11px;border-radius:999px;font-weight:900}
@@ -654,7 +654,7 @@ body.dark .km-uxhub__it span,[data-theme='dark'] .km-uxhub__it span{color:#CFE0F
 .pdp-hero__cta--free{background:linear-gradient(180deg,#1D4ED8 0%,#10368B 100%);border-color:#0B2A6F !important;color:#FFFFFF !important;box-shadow:0 10px 20px -12px rgba(11,86,64,.9)}
 .pdp-hero__cta--free .pdp-hero__tx b{color:#FFFFFF;font-size:21px;font-weight:900}
 .pdp-hero__cta--free .pdp-hero__tx small{color:#D6F5E8;font-weight:700}
-/* 2026-12-21 — 열람권 보유 시 메인 버튼 전환 상태(열람권으로 책 전체 무료 보기) */
+/* 2026-12-21 — 무료 회원 혜택 보유 시 메인 버튼 전환 상태(무료 회원 혜택으로 책 전체 무료 보기) */
 .pdp-hero__cta--free.is-km-credit-cta{box-shadow:0 10px 20px -12px rgba(11,86,64,.95),0 0 0 3px rgba(18,128,94,.22)}
 @media (max-width:420px){.pdp-hero__cta--free.is-km-credit-cta .pdp-hero__tx b{font-size:17.5px}}
 .pdp-hero__cta--sub{background:#FFFFFF;border-color:#1D4ED8 !important;color:#17305C !important;justify-content:center;text-align:center}
@@ -708,14 +708,14 @@ body.dark .km-nav-bar{background:#0E1B18}
 .km-uxhub__ms{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 7px}
 .km-uxhub__m{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid #C9C1AF;background:#FFFFFF;font-size:11.8px;font-weight:800;color:#6B6558}
 .km-uxhub__m.on{border-color:#0E7C66;background:#E6F6EF;color:#0B4A3E}
-/* 2026-12-21 상단 🎫 무료 열람권 N장 배지 — 1장 이상 보유 중일 때 반짝임(shimmer)+빛나는(glow) 강조 */
+/* 2026-12-21 상단 🎫 무료 무료 회원 혜택 N장 배지 — 1장 이상 보유 중일 때 반짝임(shimmer)+빛나는(glow) 강조 */
 .km-credit{position:relative;overflow:hidden;animation:kmCreditGlow 2.4s ease-in-out infinite}
 .km-credit::after{content:"";position:absolute;top:0;left:-70%;width:48%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);animation:kmCreditShimmer 2.6s linear infinite;pointer-events:none}
 @keyframes kmCreditGlow{0%,100%{box-shadow:0 0 0 0 rgba(214,154,42,.55);transform:scale(1)}50%{box-shadow:0 0 11px 3px rgba(214,154,42,.8);transform:scale(1.05)}}
 @keyframes kmCreditShimmer{0%{left:-70%}55%{left:135%}100%{left:135%}}
 @media (prefers-reduced-motion:reduce){.km-credit{animation:none}.km-credit::after{animation:none;display:none}}
 
-/* ===== 2026-12-21 열람권 획득 순서 역전: ① AI 미션(1순위 · 큰 버튼) / ② 친구 초대는 아래 보조 ===== */
+/* ===== 2026-12-21 무료 회원 혜택 획득 순서 역전: ① AI 미션(1순위 · 큰 버튼) / ② 함께 보기는 아래 보조 ===== */
 .km-aimis{border:2px solid #ea580c;background:#fff7ed;border-radius:16px;padding:16px 16px 15px}
 .km-aimis__badge{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#ea580c;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.04em;line-height:1.5}
 .km-aimis__title{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.32;color:#7c2d12;letter-spacing:-.02em;word-break:keep-all}

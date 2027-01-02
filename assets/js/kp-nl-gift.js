@@ -15,41 +15,41 @@
   })();
   PEND_KEY += '_' + LANG;
   var TX = {
-    ko: { grantedTitle: '🎉 무료 열람권 1장이 지급됐어요!', grantedSub: '즐거운 시간 되세요', grantedDetail: '지금 바로 보고 싶은 책에 써 보세요.', close: '닫기',
-          alreadyTitle: '이번 주 무료 열람권은 이미 받으셨어요.', alreadySub: '다음 주에 또 드릴게요!',
-          loginSub: '이메일과 6자리 간편 번호로 로그인하면 이번 주 무료 열람권 1장을 바로 드려요.',
+    ko: { grantedTitle: "🎉 이번 주 무료 혜택이 도착했어요!", grantedSub: '즐거운 시간 되세요', grantedDetail: "지금 바로 보고 싶은 책을 펼쳐 보세요.", close: '닫기',
+          alreadyTitle: "이번 주 혜택은 이미 받으셨어요.", alreadySub: '다음 주에 또 드릴게요!',
+          loginSub: "이메일과 6자리 간편 번호로 로그인하면 이번 주 무료 혜택을 바로 드려요.",
           retry: '다시 시도', errorTitle: '잠시 후 다시 시도해 주세요', errorSub: '지급을 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
-          expiredTitle: '지난주 무료 열람권은 마감됐어요', expiredSub: '이번 주 새 뉴스레터의 버튼을 눌러 주세요.', balanceNote: '남은 열람권 {N}장' },
-    en: { grantedTitle: '🎉 Your free book pass (1) has been added!', grantedSub: 'Have a wonderful time!', grantedDetail: 'Use it on any book you would like to read now.', close: 'Close',
-          alreadyTitle: 'You have already received this week’s free pass.', alreadySub: 'We will give you another one next week!',
-          loginSub: 'Sign in with your email and 6-digit PIN to receive this week’s free book pass right away.',
+          expiredTitle: "지난주 혜택은 마감됐어요", expiredSub: '이번 주 새 뉴스레터의 버튼을 눌러 주세요.', balanceNote: "무료로 볼 수 있어요" },
+    en: { grantedTitle: "🎉 This week’s free perk has arrived!", grantedSub: 'Have a wonderful time!', grantedDetail: "Open any book you would like to read now.", close: 'Close',
+          alreadyTitle: "You have already received this week’s perk.", alreadySub: 'We will give you another one next week!',
+          loginSub: "Sign in with your email and 6-digit PIN to receive this week’s free perk right away.",
           retry: 'Try again', errorTitle: 'Please try again in a moment', errorSub: 'We could not confirm your pass. Please try again shortly.',
-          expiredTitle: 'Last week’s free pass has ended', expiredSub: 'Tap the button in this week’s newsletter.', balanceNote: '{N} passes left' },
-    ja: { grantedTitle: '🎉 無料閲覧券 1枚が付与されました！', grantedSub: 'どうぞお楽しみください', grantedDetail: '今すぐ読みたい本に使ってみてください。', close: '閉じる',
-          alreadyTitle: '今週の無料閲覧券はもうお受け取り済みです。', alreadySub: '来週もまたお届けします！',
-          loginSub: 'メールアドレスと6桁の暗証番号でログインすると、今週の無料閲覧券1枚がすぐに付与されます。',
+          expiredTitle: "Last week’s perk has ended", expiredSub: 'Tap the button in this week’s newsletter.', balanceNote: "Free to read" },
+    ja: { grantedTitle: "🎉 今週の無料特典が届きました！", grantedSub: 'どうぞお楽しみください', grantedDetail: "今すぐ読みたい本を開いてみてください。", close: '閉じる',
+          alreadyTitle: "今週の特典はもうお受け取り済みです。", alreadySub: '来週もまたお届けします！',
+          loginSub: "メールアドレスと6桁の暗証番号でログインすると、今週の無料特典がすぐに届きます。",
           retry: 'もう一度試す', errorTitle: 'しばらくしてからもう一度お試しください', errorSub: '付与を確認できませんでした。少し時間をおいて再度お試しください。',
-          expiredTitle: '先週の無料閲覧券は終了しました', expiredSub: '今週のニュースレターのボタンを押してください。', balanceNote: '残り閲覧券 {N}枚' },
-    zh: { grantedTitle: '🎉 免費閱覽券 1 張已發放！', grantedSub: '祝您度過美好時光', grantedDetail: '現在就用它開一本想讀的書吧。', close: '關閉',
-          alreadyTitle: '本週的免費閱覽券已經領取過了。', alreadySub: '下週還會再送您！',
-          loginSub: '用電子郵件與 6 位數簡易密碼登入，就能立即領取本週的免費閱覽券 1 張。',
+          expiredTitle: "先週の特典は終了しました", expiredSub: '今週のニュースレターのボタンを押してください。', balanceNote: "無料で読めます" },
+    zh: { grantedTitle: "🎉 本週免費福利已送達！", grantedSub: '祝您度過美好時光', grantedDetail: "現在就打開一本想讀的書吧。", close: '關閉',
+          alreadyTitle: "本週的免費福利已經領取過了。", alreadySub: '下週還會再送您！',
+          loginSub: "用電子郵件與 6 位數簡易密碼登入，就能立即領取本週的免費福利。",
           retry: '再試一次', errorTitle: '請稍後再試一次', errorSub: '無法確認發放結果，請稍後再試。',
-          expiredTitle: '上週的免費閱覽券已截止', expiredSub: '請按本週電子報中的按鈕。', balanceNote: '剩餘閱覽券 {N} 張' },
-    de: { grantedTitle: '🎉 Ihr kostenloser Lesepass (1) wurde gutgeschrieben!', grantedSub: 'Viel Freude beim Lesen!', grantedDetail: 'Lösen Sie ihn für ein Buch ein, das Sie jetzt lesen möchten.', close: 'Schließen',
-          alreadyTitle: 'Den kostenlosen Lesepass dieser Woche haben Sie bereits erhalten.', alreadySub: 'Nächste Woche gibt es wieder einen!',
-          loginSub: 'Melden Sie sich mit E-Mail und 6-stelliger PIN an, dann wird der kostenlose Lesepass dieser Woche sofort gutgeschrieben.',
+          expiredTitle: "上週的免費福利已截止", expiredSub: '請按本週電子報中的按鈕。', balanceNote: "可免費閱讀" },
+    de: { grantedTitle: "🎉 Ihr kostenloses Wochenextra ist da!", grantedSub: 'Viel Freude beim Lesen!', grantedDetail: "Öffnen Sie jetzt ein Buch, das Sie lesen möchten.", close: 'Schließen',
+          alreadyTitle: "Das kostenlose Wochenextra haben Sie bereits erhalten.", alreadySub: 'Nächste Woche gibt es wieder einen!',
+          loginSub: "Melden Sie sich mit E-Mail und 6-stelliger PIN an, dann erhalten Sie das kostenlose Wochenextra sofort.",
           retry: 'Erneut versuchen', errorTitle: 'Bitte versuchen Sie es gleich noch einmal', errorSub: 'Die Gutschrift konnte nicht bestätigt werden. Bitte versuchen Sie es in Kürze erneut.',
-          expiredTitle: 'Der kostenlose Lesepass der letzten Woche ist abgelaufen', expiredSub: 'Tippen Sie auf die Schaltfläche im Newsletter dieser Woche.', balanceNote: 'Noch {N} Lesepässe' },
-    fr: { grantedTitle: '🎉 Votre pass de lecture gratuit (1) a été ajouté !', grantedSub: 'Bonne lecture et belle journée !', grantedDetail: 'Utilisez-le pour un livre que vous souhaitez lire dès maintenant.', close: 'Fermer',
-          alreadyTitle: 'Vous avez déjà reçu le pass gratuit de cette semaine.', alreadySub: 'Nous vous en offrirons un autre la semaine prochaine !',
-          loginSub: 'Connectez-vous avec votre e-mail et votre code PIN à 6 chiffres pour recevoir tout de suite le pass de lecture gratuit de cette semaine.',
+          expiredTitle: "Das Extra der letzten Woche ist abgelaufen", expiredSub: 'Tippen Sie auf die Schaltfläche im Newsletter dieser Woche.', balanceNote: "Kostenlos lesen" },
+    fr: { grantedTitle: "🎉 Votre avantage gratuit de la semaine est arrivé !", grantedSub: 'Bonne lecture et belle journée !', grantedDetail: "Ouvrez le livre que vous voulez lire maintenant.", close: 'Fermer',
+          alreadyTitle: "Vous avez déjà reçu l’avantage de cette semaine.", alreadySub: 'Nous vous en offrirons un autre la semaine prochaine !',
+          loginSub: "Connectez-vous avec votre e-mail et votre code PIN à 6 chiffres pour recevoir tout de suite l’avantage gratuit de cette semaine.",
           retry: 'Réessayer', errorTitle: 'Veuillez réessayer dans un instant', errorSub: 'Nous n’avons pas pu confirmer votre pass. Veuillez réessayer dans un moment.',
-          expiredTitle: 'Le pass gratuit de la semaine dernière a expiré', expiredSub: 'Appuyez sur le bouton de la newsletter de cette semaine.', balanceNote: '{N} pass restants' },
-    es: { grantedTitle: '🎉 ¡Se ha añadido tu pase de lectura gratuito (1)!', grantedSub: '¡Que tengas un rato estupendo!', grantedDetail: 'Úsalo en el libro que quieras leer ahora mismo.', close: 'Cerrar',
-          alreadyTitle: 'Ya recibiste el pase gratuito de esta semana.', alreadySub: '¡La próxima semana te daremos otro!',
-          loginSub: 'Inicia sesión con tu correo y tu PIN de 6 dígitos para recibir al instante el pase de lectura gratuito de esta semana.',
+          expiredTitle: "L’avantage de la semaine dernière a expiré", expiredSub: 'Appuyez sur le bouton de la newsletter de cette semaine.', balanceNote: "Lecture gratuite" },
+    es: { grantedTitle: "🎉 ¡Tu beneficio gratuito de esta semana ha llegado!", grantedSub: '¡Que tengas un rato estupendo!', grantedDetail: "Abre ahora el libro que quieras leer.", close: 'Cerrar',
+          alreadyTitle: "Ya recibiste el beneficio de esta semana.", alreadySub: '¡La próxima semana te daremos otro!',
+          loginSub: "Inicia sesión con tu correo y tu PIN de 6 dígitos para recibir al instante el beneficio gratuito de esta semana.",
           retry: 'Reintentar', errorTitle: 'Inténtalo de nuevo en un momento', errorSub: 'No pudimos confirmar tu pase. Inténtalo de nuevo en unos instantes.',
-          expiredTitle: 'El pase gratuito de la semana pasada ha caducado', expiredSub: 'Pulsa el botón del boletín de esta semana.', balanceNote: 'Quedan {N} pases' }
+          expiredTitle: "El beneficio de la semana pasada ha caducado", expiredSub: 'Pulsa el botón del boletín de esta semana.', balanceNote: "Lectura gratis" }
   };
   var T = TX[LANG] || TX.ko;
 
@@ -87,7 +87,7 @@
       '@keyframes kpnl-fall{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:1}100%{transform:translate3d(var(--kx,0px),105vh,0) rotate(var(--kr,360deg));opacity:.85}}',
       '@keyframes kpnl-pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}',
       '@media(prefers-reduced-motion:reduce){.kpnl-c{display:none}.kpnl-pet{animation:none}}',
-      'html:is(.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content) .kpnl-ov{display:flex}' /* 구독자도 열람권 지급 안내는 표시 */
+      'html:is(.kn-adfree,.mz-adfree,.kpv15-paid,.kp-paid-content) .kpnl-ov{display:flex}' /* 구독자도 무료 혜택 안내는 표시 */
     ].join('');
     (d.head || d.documentElement).appendChild(st);
   }

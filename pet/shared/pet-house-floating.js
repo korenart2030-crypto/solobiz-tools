@@ -444,7 +444,7 @@
     if(global.GAMEOK_APP_MODE||document.documentElement.getAttribute('data-app-mode')==='store'||
        global.KPPetSnacks||document.getElementById('kp-snack-script'))return;
     var tag=document.createElement('script');
-    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-f7cdbb7aa1056ad9';
+    tag.id='kp-snack-script';tag.src='/pet/shared/pet-snacks.js?v=ka20-688df4f208695075';
     tag.onerror=function(){tag.remove();};
     document.head.appendChild(tag);
   }
@@ -578,6 +578,13 @@
       /* data-mpf="tickets" + data-ktl-badge 없음 → ticket-loop 이 캡처 리스너로 KTL 모달을 연다.
          확인용 폴백: KTL 이 없으면 헤더 원본 N장 버튼을 누르고, #mpf 도 없으면 회원(내 정보) 페이지로 이동. */
       try {
+        if (global.KPPetSnacks && typeof global.KPPetSnacks.open === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KPPetSnacks.open(10, elTicket); return; }
+        if (!document.getElementById('kp-snack-script') && localStorage.getItem('korenart_member_token_v1')) {
+          ev.preventDefault(); ev.stopPropagation();
+          global.dispatchEvent(new CustomEvent('kp:load-snacks'));
+          var scEl = document.getElementById('kp-snack-script');
+          if (scEl) { scEl.addEventListener('load', function () { try { if (global.KPPetSnacks && global.KPPetSnacks.open) global.KPPetSnacks.open(10, elTicket); } catch (eO) {} }, { once: true }); return; }
+        }
         if (global.KTlLoop && typeof global.KTlLoop.openModal === 'function') { ev.preventDefault(); ev.stopPropagation(); global.KTlLoop.openModal(); return; }
         var hb = document.querySelector('#mpf .mpf-ubtn--ticket');
         if (hb) { ev.preventDefault(); ev.stopPropagation(); hb.click(); return; }
@@ -826,26 +833,62 @@
   function ensureLedger() {
     if (global.KPTicketLedger || document.querySelector('script[src*="/ticket-loop.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/play/shared/ticket-loop.js?v=ka20-c0806c696b3e323d';
+    s.src = '/play/shared/ticket-loop.js?v=ka20-9fb85026aa447115';
     s.onload = syncTicket;
     document.head.appendChild(s);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLedger);
   else setTimeout(ensureLedger, 0);
+  /* 2027-01-02 — 로그인 회원이면 간식 개수를 배지에 정직하게 표시하기 위해 간식 상태를 미리 불러온다 */
+  function ensureSnackForMember() {
+    try { if (localStorage.getItem('korenart_member_token_v1')) loadSnackPanel(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureSnackForMember);
+  else setTimeout(ensureSnackForMember, 0);
   var TK_FREE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
+  /* 2027-01-02 — 개집(#kphFloat) 아래 배지: 비로그인=무료, 로그인=반려친구 간식 개수(먹이 전용)만 표시. 구 보상 숫자/단위 완전 제거 */
+  /* 2027-01-02 — 화면 표기는 7개국 공통 컴팩트 '🦴 N' (개집 정중앙 아래 · 360px 우측 잘림 0) · aria-label/title 에 현지어 전체 문구 보존 */
+  var TK_SNACK = { ko: '🦴 {N}', en: '🦴 {N}', ja: '🦴 {N}', zh: '🦴 {N}', de: '🦴 {N}', fr: '🦴 {N}', es: '🦴 {N}' };
+  var TK_SNACK_WAIT = { ko: '🦴 …', en: '🦴 …', ja: '🦴 …', zh: '🦴 …', de: '🦴 …', fr: '🦴 …', es: '🦴 …' };
+  var TK_SNACK_FULL = { ko: '간식 {N}개', en: '{N} treats', ja: 'おやつ {N}個', zh: '點心 {N}份', de: '{N} Leckerlis', fr: '{N} friandises', es: '{N} golosinas' };
+  var TK_SNACK_FULL_WAIT = { ko: '간식', en: 'Treats', ja: 'おやつ', zh: '點心', de: 'Leckerlis', fr: 'Friandises', es: 'Golosinas' };
   function tkLabel() { return TK_FREE[LANG] || TK_FREE.en; }
+  function snackCount() {
+    try {
+      var sn = global.KPPetSnacks;
+      if (sn && typeof sn.remaining === 'function') {
+        var n = sn.remaining();
+        if (typeof n === 'number' && isFinite(n) && n >= 0) return Math.floor(n);
+      }
+    } catch (e) {}
+    return null;
+  }
   function syncTicket() {
     try {
       if (!elTicket) return;
       var info = tkBalance();
-      var label = tkLabel(info.n, info.vip);
-      elTicket.classList.toggle("kphf-word", /^(en|de|fr|es)$/.test(LANG));
+      var logged = false;
+      try { logged = !!localStorage.getItem('korenart_member_token_v1'); } catch (e0) {}
+      var label, fullLabel;
+      if (logged) {
+        var sc = snackCount();
+        label = (sc != null) ? String(TK_SNACK[LANG] || TK_SNACK.en).replace('{N}', String(sc)) : (TK_SNACK_WAIT[LANG] || TK_SNACK_WAIT.en);
+        fullLabel = '🦴 ' + ((sc != null) ? String(TK_SNACK_FULL[LANG] || TK_SNACK_FULL.en).replace('{N}', String(sc)) : (TK_SNACK_FULL_WAIT[LANG] || TK_SNACK_FULL_WAIT.en));
+      } else {
+        label = tkLabel();
+        fullLabel = label;
+      }
+      elTicket.classList.remove('kphf-word');
       if (elTicket.textContent !== label) elTicket.textContent = label;
       elTicket.classList.toggle('is-vip', !!info.vip);
-      elTicket.setAttribute('aria-label', label);
-      elTicket.setAttribute('data-ticket-n', String(info.n));
+      elTicket.setAttribute('aria-label', fullLabel);
+      elTicket.setAttribute('title', fullLabel);
+      elTicket.setAttribute('data-snack-n', String(scNorm()));
+      elTicket.removeAttribute('data-ticket-n');
     } catch (e) {}
   }
+  function scNorm() { var v = snackCount(); return v == null ? '' : String(v); }
+  global.addEventListener('kp:snack-state', syncTicket);
 
   function doFeed() {
     try {
@@ -938,7 +981,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20261225w6';
+    var APP_VER = '20270102f2';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}
@@ -1035,7 +1078,8 @@
     "@media(max-width:375px){html body:has(#kphFloat) > #mpf :is(.mpf-ubtn,.mpf-langm__btn){padding-inline:2px!important;font-size:12px!important;min-width:40px!important;max-width:58px!important;overflow-wrap:anywhere!important;white-space:normal!important;line-height:1.1!important}}",
     'html body:has(#kphFloat) > .kpa-header{box-sizing:border-box;min-height:112px!important;padding-right:calc(76px + env(safe-area-inset-right,0px))!important}',
     'html body:has(> .kpa-header) #kphFloat.kphf:not([data-lf-dock]){top:max(9px,env(safe-area-inset-top,0px))!important}',
-    'html body #kphFloat.kphf:not([data-lf-dock]) .kphf-cap{width:52px!important}',
+    'html body #kphFloat.kphf:not([data-lf-dock]) .kphf-cap{width:52px!important;overflow:visible!important}',
+    'html body #kphFloat.kphf:not([data-lf-dock]) .kphf-ticket{max-width:none!important;height:auto!important;min-height:44px!important;padding:0 8px!important;font-size:15px!important;line-height:1!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;box-sizing:border-box!important;justify-content:center!important}',
     '#kphFloat{--lf-safe-l:env(safe-area-inset-left,0px);--lf-safe-t:env(safe-area-inset-top,0px);--lf-safe-r:env(safe-area-inset-right,0px);--lf-safe-b:env(safe-area-inset-bottom,0px)}',
     '#kphFloat:not([data-life=sleep],[data-life-yield],[data-open="1"]) .kphf-house{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}',
     '#kphFloat .kphf-house img{-webkit-user-drag:none}',

@@ -1,6 +1,11 @@
 
 (function () {
   'use strict';
+  /* 2027-01-02 (#128416) — PWA·홈 화면 추가 설치 유도 완전 비활성화 */
+  window.GameokPWA = window.GameokPWA || {};
+  window.GameokPWA.round = function(){}; window.GameokPWA.bookView = function(){};
+  window.GameokPWA.openInstall = function(){}; window.GameokPWA.grantInstallReward = function(){ return null; };
+  return;
   var KP = window.KP;
   if (!KP) return;
   /* 2026-12-22 — 어디서 설치하든 korenart.kr 단일 도메인 통합 PWA(scope "/") 하나로: gameok.net 에서는 korenart.kr 설치 화면으로 보낸다 */
@@ -19,23 +24,23 @@
   var isInApp = /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua);
   var isAndroidChrome = isAndroid && /Chrome\//i.test(ua) && !isInApp && !/SamsungBrowser|Whale|EdgA|OPR\//i.test(ua);
   var I18N = {
-    ko: { intentBtn: '📲 지금 바로 설치하기', naverGuide: '또는 오른쪽 아래 ≡ 메뉴 → ‘홈 화면에 추가’를 누르면 끝!' },
+    ko: { intentBtn: '📲 지금 바로 설치하기', naverGuide: '또는 오른쪽 아래 ≡ 메뉴 → ‘즐겨찾기에 추가’를 누르면 끝!' },
     en: { intentBtn: '📲 Install now', naverGuide: 'Or tap ≡ at the bottom right → “Add to Home screen”' },
-    ja: { intentBtn: '📲 今すぐインストール', naverGuide: 'または右下の ≡ メニュー →「ホーム画面に追加」で完了！' },
-    zh: { intentBtn: '📲 立即安裝', naverGuide: '或點右下角 ≡ 選單 →「加到主畫面」即可！' },
-    de: { intentBtn: '📲 Jetzt installieren', naverGuide: 'Oder unten rechts ≡ Menü → „Zum Startbildschirm hinzufügen“' },
-    fr: { intentBtn: '📲 Installer maintenant', naverGuide: 'Ou menu ≡ en bas à droite → « Ajouter à l’écran d’accueil »' },
-    es: { intentBtn: '📲 Instalar ahora', naverGuide: 'O bien menú ≡ abajo a la derecha → «Añadir a pantalla de inicio»' }
+    ja: { intentBtn: '📲 今すぐインストール', naverGuide: 'または右下の ≡ メニュー →「お気に入りに追加」で完了！' },
+    zh: { intentBtn: '📲 立即安裝', naverGuide: '或點右下角 ≡ 選單 →「加入書籤」即可！' },
+    de: { intentBtn: '📲 Jetzt installieren', naverGuide: 'Oder unten rechts ≡ Menü → „Zu den Lesezeichen hinzufügen“' },
+    fr: { intentBtn: '📲 Installer maintenant', naverGuide: 'Ou menu ≡ en bas à droite → « Ajouter aux favoris »' },
+    es: { intentBtn: '📲 Instalar ahora', naverGuide: 'O bien menú ≡ abajo a la derecha → «Añadir a marcadores»' }
   };
   function i18n() { return I18N[KP.lang || window.KP_LANG || 'ko'] || I18N.en; }
   var I18N_STEPS = {
-    ko: ['오른쪽 위 ⋮ 메뉴 누르기', '‘홈 화면에 추가’ 또는 ‘앱 설치’ 누르기', '‘추가’를 누르면 끝!'],
+    ko: ['오른쪽 위 ⋮ 메뉴 누르기', '‘즐겨찾기에 추가’ 또는 ‘앱 설치’ 누르기', '‘추가’를 누르면 끝!'],
     en: ['Tap the ⋮ menu (top right)', 'Tap “Add to Home screen” or “Install app”', 'Tap “Add” — done!'],
-    ja: ['右上の ⋮ メニューを押す', '「ホーム画面に追加」または「アプリをインストール」を押す', '「追加」を押せば完了！'],
-    zh: ['點右上角 ⋮ 選單', '點「加到主畫面」或「安裝應用程式」', '點「新增」即完成！'],
-    de: ['Oben rechts auf ⋮ tippen', '„Zum Startbildschirm hinzufügen“ oder „App installieren“ tippen', '„Hinzufügen“ tippen – fertig!'],
-    fr: ['Touchez le menu ⋮ (en haut à droite)', 'Touchez « Ajouter à l’écran d’accueil » ou « Installer l’application »', 'Touchez « Ajouter » — terminé !'],
-    es: ['Pulsa el menú ⋮ (arriba a la derecha)', 'Pulsa «Añadir a pantalla de inicio» o «Instalar aplicación»', 'Pulsa «Añadir» — ¡listo!']
+    ja: ['右上の ⋮ メニューを押す', '「お気に入りに追加」または「アプリをインストール」を押す', '「追加」を押せば完了！'],
+    zh: ['點右上角 ⋮ 選單', '點「加入書籤」或「安裝應用程式」', '點「新增」即完成！'],
+    de: ['Oben rechts auf ⋮ tippen', '„Zu den Lesezeichen hinzufügen“ oder „App installieren“ tippen', '„Hinzufügen“ tippen – fertig!'],
+    fr: ['Touchez le menu ⋮ (en haut à droite)', 'Touchez « Ajouter aux favoris » ou « Installer l’application »', 'Touchez « Ajouter » — terminé !'],
+    es: ['Pulsa el menú ⋮ (arriba a la derecha)', 'Pulsa «Añadir a marcadores» o «Instalar aplicación»', 'Pulsa «Añadir» — ¡listo!']
   };
   var I18N_CHROME = {
     ko: '🌐 크롬으로 열기', en: '🌐 Open in Chrome', ja: '🌐 Chrome で開く', zh: '🌐 用 Chrome 開啟',
@@ -46,13 +51,13 @@
 
   /* 2026-12-23 — 게임 종료 PWA 설치 팝업에 1회 웰컴팩 보상 표시 (#63778 흐름 · 7개국 · 이미 받음/VIP/standalone 이면 숨김) */
   var IRT = {
-    ko: { title: '바탕화면에 추가하고 보상 받기', pack: '🎁 바탕화면 추가 1회 웰컴팩', l1: '🎫 열람권 +3장', l2: '🪙 게임머니 +3,000만 냥', l3: '🚫 24시간 광고·제휴·홍보 0% (24시간 후 자동 복귀)' },
+    ko: { title: '무료로 이용하기', pack: '🎁 무료 이용', l1: '🎫 무료 회원 혜택 +3장', l2: '🪙 게임머니 +3,000만 냥', l3: '🚫 24시간 광고·제휴·홍보 0% (24시간 후 자동 복귀)' },
     en: { title: 'Add to Home Screen & get rewards', pack: '🎁 One-time Home Screen Welcome Pack', l1: '🎫 Book passes +3', l2: '🪙 Game money +30M Coins', l3: '🚫 24h with 0% ads, affiliate links & promos (auto-restores after 24h)' },
-    ja: { title: 'ホーム画面に追加・特典を受け取る', pack: '🎁 ホーム画面追加 1回限定ウェルカムパック', l1: '🎫 閲覧券 +3枚', l2: '🪙 ゲームマネー +3,000万両', l3: '🚫 24時間 広告・提携・PR 0%（24時間後に自動で戻ります）' },
-    zh: { title: '加到主畫面並領取獎勵', pack: '🎁 加入主畫面 限時 1 次迎新禮包', l1: '🎫 閱覽券 +3 張', l2: '🪙 遊戲金幣 +3,000萬金幣', l3: '🚫 24 小時 廣告・聯盟・推廣 0%（24 小時後自動恢復）' },
-    de: { title: 'Zum Startbildschirm hinzufügen & Prämie holen', pack: '🎁 Einmaliges Startbildschirm-Willkommenspaket', l1: '🎫 Lesepässe +3', l2: '🪙 Spielgeld +30 Mio. Münzen', l3: '🚫 24 Std. 0 % Werbung, Partnerlinks & Promos (nach 24 Std. automatisch zurück)' },
-    fr: { title: 'Ajouter à l’écran d’accueil et recevoir la récompense', pack: '🎁 Pack de bienvenue unique pour l’écran d’accueil', l1: '🎫 Passes de lecture +3', l2: '🪙 Monnaie de jeu +30 M Pièces', l3: '🚫 24 h : 0 % pub, liens partenaires et promotions (retour auto après 24 h)' },
-    es: { title: 'Añadir a pantalla de inicio y recibir el premio', pack: '🎁 Paquete de bienvenida único por añadir a la pantalla de inicio', l1: '🎫 Pases de lectura +3', l2: '🪙 Moneda de juego +30 M Monedas', l3: '🚫 24 h: 0 % anuncios, afiliados y promociones (se restaura auto a las 24 h)' }
+    ja: { title: 'お気に入りに追加・特典を受け取る', pack: '🎁 お気に入り追加 1回限定ウェルカムパック', l1: '🎫 無料閲覧 +3枚', l2: '🪙 ゲームマネー +3,000万両', l3: '🚫 24時間 広告・提携・PR 0%（24時間後に自動で戻ります）' },
+    zh: { title: '加入書籤並領取獎勵', pack: '🎁 加入書籤 限時 1 次迎新禮包', l1: '🎫 免費閱讀 +3 張', l2: '🪙 遊戲金幣 +3,000萬金幣', l3: '🚫 24 小時 廣告・聯盟・推廣 0%（24 小時後自動恢復）' },
+    de: { title: 'Zu den Lesezeichen hinzufügen & Prämie holen', pack: '🎁 Einmaliges Lesezeichen-Willkommenspaket', l1: '🎫 Lesepässe +3', l2: '🪙 Spielgeld +30 Mio. Münzen', l3: '🚫 24 Std. 0 % Werbung, Partnerlinks & Promos (nach 24 Std. automatisch zurück)' },
+    fr: { title: 'Ajouter aux favoris et recevoir la récompense', pack: '🎁 Pack de bienvenue unique pour l’favoris', l1: '🎫 Passes de lecture +3', l2: '🪙 Monnaie de jeu +30 M Pièces', l3: '🚫 24 h : 0 % pub, liens partenaires et promotions (retour auto après 24 h)' },
+    es: { title: 'Añadir a marcadores y recibir el premio', pack: '🎁 Paquete de bienvenida único por añadir a la marcadores', l1: '🎫 Pases de lectura +3', l2: '🪙 Moneda de juego +30 M Monedas', l3: '🚫 24 h: 0 % anuncios, afiliados y promociones (se restaura auto a las 24 h)' }
   };
   function irt() { return IRT[KP.lang || window.KP_LANG || 'ko'] || IRT.en; }
 
@@ -123,7 +128,7 @@
   try {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        try { navigator.serviceWorker.register('../sw.js?v=20261225w7', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e1) {} }).catch(function () {}); } catch (e) {}
+        try { navigator.serviceWorker.register('../sw.js?v=20270102f2', { scope: '../', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e1) {} }).catch(function () {}); } catch (e) {}
       });
     }
   } catch (e) {}
@@ -326,8 +331,8 @@
     KP.track('pwa_install_modal_view', { branch: branch });
   }
 
-  /* ---------- 설치 즉시 보상 (게임: 전 게임 10판 프리패스 + 책 무료 열람권 2장 / 책: 열람권 3장) ---------- */
-  /* ::KP_INSTALL_REWARD_20261223:: 1회 보상 3종(열람권 +3 · 게임머니 3,000단위 · 24h 광고 없음) — 단일 구현은 ticket-loop.js 의 window.KPInstallReward */
+  /* ---------- 설치 즉시 보상 (게임: 전 게임 10판 프리패스 + 책 무료 무료 회원 혜택 2장 / 책: 무료 회원 혜택 3장) ---------- */
+  /* ::KP_INSTALL_REWARD_20261223:: 1회 보상 3종(무료 회원 혜택 +3 · 게임머니 3,000단위 · 24h 광고 없음) — 단일 구현은 ticket-loop.js 의 window.KPInstallReward */
   function grantInstallReward(source) {
     if (window.KPInstallReward && window.KPInstallReward.grant) { try { return window.KPInstallReward.grant(source || 'game'); } catch (eIR) {} }
     return false;

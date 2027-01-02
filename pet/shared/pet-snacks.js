@@ -3,7 +3,7 @@
   if (w.KPPetSnacks || w.GAMEOK_APP_MODE || d.documentElement.getAttribute('data-app-mode')==='store') return;
   const api = 'https://korenart-reviews-api.korenart2030.workers.dev/api/pet/snacks';
   /* r18 — 대폭발 시청각 리액션 모듈 (유료/개근 간식 공통 · source 대사 분리) */
-  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-84997fc10d347ad3';
+  const celebrateSrc = '/pet/shared/pet-snack-celebrate.js?v=ka20-ad2e5f4c2499cf9e';
   const tk = 'korenart_member_token_v1';
   const copy = {
     ko: ["반려친구 간식","같은 2,900원 · VIP는 간식 2배","구독과 별도인 1회 결제입니다.","간식 1개를 주면 5분 이내에 게이지가 차고, 30일 열람 쿠폰 1장과 24시간 행복 유지 버프를 함께 받아요. 열람 쿠폰은 게임 포인트로 바꿀 수 없고 책 30일 열람에만 써요.","남은 간식 {n}개","간식 1개 주기","혜택 받기","보상을 준비하고 있어요.","간식 10개 구매 · 2,900원","로그인","다시 확인","닫기","30일 열람 쿠폰 1장과 24시간 행복 유지 버프를 받았어요!","지금은 받을 수 없어요. 잠시 후 다시 확인해 주세요.","처리 상태를 확인해 주세요.","처리 상태를 확인해 주세요.","간식을 줬어요!","이메일 로그인 후 간식을 구매하거나 줄 수 있어요.",""],
@@ -640,6 +640,7 @@
         else {
           render();
           d.dispatchEvent(new CustomEvent('kp:snack-plan'));
+          try { w.dispatchEvent(new CustomEvent('kp:snack-state',{detail:{remaining:(signed()&&active&&state&&typeof state.remaining==='number')?state.remaining:null}})); } catch(_){}
         if (receipt) celebrate(receiptSource);
         else resumeIfReady();
           schedule();
@@ -737,6 +738,7 @@
       try{history.replaceState(history.state,'',location.pathname+location.search);}catch(_){}
       if(token()){remember(true);refresh();}else login(choice);
     } else if(resume && token())refresh();
+    else if(token())refresh();
     if (!panel) {
       const observer = new MutationObserver(() => {
         const host = d.getElementById('kphFloat');
@@ -765,7 +767,7 @@
     w.addEventListener('focus',() => { if (!d.hidden && dialog && dialog.open && !state?.pending) refresh(); });
     w.addEventListener('online',change);
   }
-  w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0});
+  w.KPPetSnacks = Object.freeze({refresh,open:start,units:()=>signed()&&active&&!retryOnly?state.pack_units:0,remaining:()=>signed()&&active&&!retryOnly&&state&&typeof state.remaining==='number'?state.remaining:null});
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',boot,{once:true});
   else boot();
 })(window, document);
