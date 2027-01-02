@@ -1364,6 +1364,10 @@
   window.addEventListener('click',separateAd,true);
   window.addEventListener('auxclick',separateAd,true);
   function houseSlot(place){
+    /* 2027-01-02 규칙 ㉚ — 한 판 종료 결과 카드 하단은 밑줄 링크가 아니라 고단가 제안 카드 1개 */
+    if(place==='round' && typeof window.KPGameOffer==='function'){
+      try{ var _offer=window.KPGameOffer(); if(_offer) return _offer; }catch(eO){}
+    }
     var t=rText(),pet=place==='round'&&adTurn++%2;
     return KP.h('aside',{class:'kp-r-ad kp-r-'+place},[
       KP.h('small',{text:t[1]}), KP.h('a',{href:pet?'/pet/'+KP.lang+'/':'/play/fortune/'+KP.lang+'/consult/',text:t[pet?3:2]})
@@ -3535,8 +3539,20 @@
       var grid = document.createElement('div'); grid.className = 'grid hcat__grid'; grid.setAttribute('data-hcat-grid', cat.id);
       list.forEach(function (c) { grid.appendChild(c); });
       sec.appendChild(head);
+      /* 2027-01-02 규칙 ㉛ — 2분류(전통 보드게임/캐주얼·퍼즐) 영역 상단 컴팩트 노출 슬롯 1곳.
+         AdSense 가 실제로 채워졌을 때만 50~100px 로 보이고, 빈 칸이면 0px 로 접힌다(규칙 ㉗ 유지). */
+      try {
+        var catAd = document.createElement('div');
+        catAd.className = 'ad-slot ad-slot--slim hcat__ad';
+        catAd.id = 'hub-cat-ad-' + cat.id;
+        catAd.setAttribute('data-mz-ad', 'cat-top');
+        catAd.setAttribute('data-hub-cat-ad', cat.id);
+        catAd.hidden = true;
+        sec.appendChild(catAd);
+      } catch (eCatAd) {}
       sec.appendChild(grid);
       gGrid.appendChild(sec);
+      try { if (catAd && typeof window.KPHubCatAd === 'function') window.KPHubCatAd(catAd); } catch (eCatAd2) {}
       var S = { id: cat.id, label: cat.label, sec: sec, grid: grid, more: more, count: cnt, total: list.length };
       sections[cat.id] = S; sectionList.push(S);
       more.addEventListener('click', function () { setCat(cat.id, true); });
@@ -3741,7 +3757,7 @@
       return true;
     };
     try {
-      navigator.serviceWorker.register('../sw.js?v=20270102u2', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('../sw.js?v=20270102u3', { scope: '../', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {}
         try { if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
         try {
@@ -3808,12 +3824,15 @@
   }
   var TURN_ADAPTERS = {
     hwatu: {
-      detect: function (root) { var w = root.querySelector('.mtg'); if (!w || w.getAttribute('data-mtg-over') === '1') return false; var t = w.getAttribute('data-mtg-turn'); return t === 'p' || t === 'pick' || t === 'choice'; },
+      /* 2027-01-02 (#132065) — 첫 패 총통(chongtong) 모달까지 초읽기·자동 진행 대상에 포함 */
+      detect: function (root) { var w = root.querySelector('.mtg'); if (!w || w.getAttribute('data-mtg-over') === '1') return false; var t = w.getAttribute('data-mtg-turn'); return t === 'p' || t === 'pick' || t === 'choice' || t === 'chongtong'; },
       act: function (root) {
         var w = root.querySelector('.mtg'); if (!w) return false; var t = w.getAttribute('data-mtg-turn');
         if (t === 'p') { var b = firstEnabled(w, '.mtg__hand .mtgcard'); if (b) { b.click(); return true; } /* 2026-12-24 P0 #72141·#72159 — 빈 손패면 15초 초읽기 만료 시 즉시 턴을 넘긴다(hwatu.js wrap.__hwSkipEmpty) */ if (typeof w.__hwSkipEmpty === 'function' && w.__hwSkipEmpty()) return true; }
-        if (t === 'pick') { var c = w.querySelector('[data-mtg-choice]'); if (c) { c.click(); return true; } }
-        if (t === 'choice') { var s = w.querySelector('[data-mtg-stop-btn]'); if (s) { s.click(); return true; } }
+        /* 2027-01-02 — 모달(.mtgmodal)은 .mtg 밖(.mtg__modalhost)에 렌더되므로 root 에서 찾는다(이전: w 안에서만 찾아 0건 → 초읽기 만료 자동 진행 무반응) */
+        if (t === 'pick') { var c = root.querySelector('.mtgmodal [data-mtg-choice]') || root.querySelector('[data-mtg-choice]'); if (c) { c.click(); return true; } }
+        if (t === 'choice') { var s = root.querySelector('.mtgmodal [data-mtg-stop-btn]') || root.querySelector('[data-mtg-stop-btn]'); if (s) { s.click(); return true; } }
+        if (t === 'chongtong') { var g = root.querySelector('[data-mtg-chongtong-go]') || root.querySelector('[data-mtg-chongtong-stop]'); if (g) { g.click(); return true; } }
         return false;
       }
     },
@@ -4113,6 +4132,8 @@
         if (stTxt0 && (stTxt0 === thinkTxt0 || stTxt0 === KP.t('rx_aiTurn') || stTxt0 === KP.t('duelOppTurn'))) { hideCountdown(); idle.last = Date.now(); return; }
         if (root.querySelector('[data-chess-promo-box] button, [data-kn-promo]')) { hideCountdown(); idle.last = Date.now(); return; }
         var dlgEl0 = root.querySelector('[role="dialog"]');
+        /* 2027-01-02 (#132065) — 화투 같은 달 패 고르기/고·스톱/첫 패 총통 모달(.mtgmodal)은 어댑터가 자동 선택하므로 초읽기를 계속 보여준다 */
+        if (dlgEl0 && dlgEl0.closest && dlgEl0.closest('.mtgmodal,.hndmodal')) dlgEl0 = null;
         if (dlgEl0 && dlgEl0.getClientRects && dlgEl0.getClientRects().length) { hideCountdown(); idle.last = Date.now(); return; }
         /* 2026-12-24 #67278 — 문서 직속 오버레이 모달(올인·구독·교환·공유·설정·도움말)이 열려 있으면 초읽기·자동 진행을 멈춘다 */
         if (anyModalOpen()) { hideCountdown(); idle.last = Date.now(); return; }
@@ -4162,8 +4183,11 @@
              → 윷놀이의 초읽기용 42px 여백을 없애도 배지가 버튼·글자를 덮지 않는다 */
           var bandEl = document.getElementById('gv-ad-top');
           var bandOn = !!(bandEl && bandEl.getAttribute('data-kp-band') === '1' && bandEl.getClientRects().length && bandEl.getBoundingClientRect().height >= 20);
-          var anchorTop = bandOn ? tr.bottom : ((br.top > tr.bottom + 8) ? br.top : tr.bottom);
-          el.style.top = Math.round(Math.max(tr.bottom, anchorTop) + (bandOn ? 2 : 4)) + 'px';
+          /* 2027-01-02 — 상단 하우스 띠가 64px 슬림 카드(규칙 ㉚)로 커져 초읽기 알약은 카드 아래 우측에 둔다 */
+          var bandRect = bandOn ? bandEl.getBoundingClientRect() : null;
+          var bandBottom = bandOn ? Math.max(tr.bottom, bandRect.bottom) : tr.bottom;
+          var anchorTop = bandOn ? bandBottom : ((br.top > tr.bottom + 8) ? br.top : tr.bottom);
+          el.style.top = Math.round(Math.max(tr.bottom, anchorTop) + (bandOn ? 4 : 4)) + 'px';
           el.style.right = Math.round(Math.max(0, window.innerWidth - sr.right) + (bandOn ? 2 : 8)) + 'px';
           el.style.left = 'auto';
         }
