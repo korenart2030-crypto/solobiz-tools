@@ -1193,7 +1193,6 @@
   // The displayed balance is a session-scoped snapshot. Only the server changes it.
   var account = '', generation = 0, balance = 0, confirmed = false, readSeq = 0;
   var gameStatus = null, mutation = null, statusTask = null;
-  var pendingExchange = null;
   var apiRoot = 'https://korenart-reviews-api.korenart2030.workers.dev/api/';
   function clientId() {
     var a = new Uint32Array(4);
@@ -1224,10 +1223,6 @@
     statusTask = mutation = gameStatus = null;
     balance = 0;
     confirmed = false;
-    exchangeProblem = '';
-    pendingExchange = null;
-    ktlExchangeLock = 0;
-    exchangeShown = '';
     sharePending = false;
     if (window.KPTicketPet && window.KPTicketPet.dismiss) window.KPTicketPet.dismiss();
     document.querySelectorAll('#kp-ticket-pet,#kp-ticket-flash,[data-ticket-grant]').forEach(function (el) { el.remove(); });
@@ -1267,7 +1262,6 @@
         if (path === 'reward/ticket' && payload && payload.source === 'shop' && r.status === 409 && j) {
           return {ok:false,reason:code,retry_after_ms:Number(j.retry_after_ms)||0};
         }
-        if (path === 'nyang/exchange' && r.status >= 400 && r.status < 500) pendingExchange = null;
         return null;
       }
       if (path !== 'member' && j.lang && j.lang !== LANG) return null;
@@ -1547,14 +1541,7 @@
 
   /* ---------- 배지 ---------- */
   var ZERO_BADGE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
-  function badgeText(n) {
-    n = (n == null) ? total() : n;
-    /* 2027-01-01 Wave 14 — 0장·0 pass 배지 금지: 0이면 현지어 '무료' 표시 (지급·사용 로직은 그대로) */
-    if (!isVip() && !(Number(n) > 0)) return ZERO_BADGE[LANG] || ZERO_BADGE.en;
-    var s = isVip() ? t('vip') : t('badge', { N: n });
-    /* 2026-12-23 — 열람권 배지 앞 이모지(🎫/👑) 제거: 오렌지 알약에 흰 굵은 글씨만 */
-    return String(s == null ? '' : s).replace(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+\s*/u, '');
-  }
+  function badgeText() { return ZERO_BADGE[LANG] || ZERO_BADGE.en; }
   /* 🎫 배지 부착 — 2026-12-23 사용자 수정:
      "🎫 N장 따라다니는 아이콘이 사라졌다 — 더보기 밑에 달기로 했잖아"
      · 상단바(.topbar .grp)가 있는 리더류: 그 안에 인라인 배지(기존).
@@ -1663,7 +1650,7 @@
         var el = els[i];
         el.textContent = txt;
         el.classList.toggle('is-vip', vip);
-        el.classList.toggle('has-tickets', !vip && n >= 1);
+        el.classList.remove('has-tickets');
         el.setAttribute('data-ticket-n', String(n));
         el.setAttribute('data-ticket-vip', vip ? '1' : '0');
         try { el.setAttribute('aria-label', txt); } catch (e2) {}
@@ -1948,123 +1935,8 @@
     }
   };
 
-  /* ---------- 게임머니 교환 (nyang.js 와 같은 저장소) ---------- */
-  function nyangAdd(units) {
-    try {
-      if (window.KP && KP.nyang && KP.nyang.add && KP.nyang.ensure) { KP.nyang.ensure(); KP.nyang.add(units); try { KP.nyang.refresh(); } catch (e) {} return true; }
-    } catch (e0) {}
-    try {
-      var o = jget(K_NAV);
-      if (!o || typeof o !== 'object') o = { bal: 0, init: false, v: 2 };
-      var beforeN = (o.init === true) ? Math.max(0, Math.round(num(o.bal))) : 1000;
-      if (o.init !== true) o.bal = 1000;   /* 첫 방문 스타터 1,000만 냥 — KP.nyang.ensure 와 같은 규칙 */
-      o.init = true; o.v = 2; o.at = Date.now();
-      o.bal = Math.max(0, Math.round(num(o.bal) + units));
-      jset(K_NAV, o);
-      try { document.dispatchEvent(new CustomEvent('kp:nyang-changed', { detail: { before: beforeN, after: o.bal, delta: o.bal - beforeN } })); } catch (eN) {}
-      return true;
-    } catch (e1) { return false; }
-  }
   function spend() { rejectLocal(); return false; }
   function add() { rejectLocal(); return total(); }
-  var ktlExchangeLock = 0, exchangeProblem = '';
-  var exchangeWords = {
-    ko:['이 열람권은 로그인한 뒤 사용할 수 있어요.','저장하지 못했어요. 잔고와 열람권을 확인하고 다시 시도해 주세요.','열람권 1장으로 1,000만 냥 충전','열람권 1장을 사용했어요.'],
-    en:['Sign in to use this account pass.','Unable to save. Check your balance and passes, then try again.','Use 1 pass for 10M Coins','You used 1 pass.'],
-    ja:['この閲覧券はログイン後に使えます。','保存できませんでした。残高と閲覧券を確認してから再度お試しください。','閲覧券1枚で1,000万両をチャージ','閲覧券を1枚使いました。'],
-    zh:['請登入後再使用帳戶中的閱讀券。','無法儲存。請確認餘額與閱讀券後再試。','用 1 張閱讀券兌換 1,000 萬金幣','已使用 1 張閱讀券。'],
-    de:['Melde dich an, um diesen Lesepass zu nutzen.','Speichern fehlgeschlagen. Prüfe dein Guthaben und deine Lesepässe.','1 Lesepass für 10 Mio. Münzen','Du hast 1 Lesepass verwendet.'],
-    fr:['Connectez-vous pour utiliser ce pass.','Échec de l’enregistrement. Vérifiez votre solde et vos pass.','1 pass contre 10 M de pièces','Vous avez utilisé 1 pass.'],
-    es:['Inicia sesión para usar este pase.','No se pudo guardar. Revisa tu saldo y tus pases.','Cambia 1 pase por 10 millones de monedas','Has usado 1 pase.']
-  }[LANG] || [];
-  /* PR#103F · 8797 — 열람권 교환 버튼 아래 안내 1줄 (7개국 · 무료 열람권 전용 · 하루 3장 · 역교환 불가) */
-  var EX_RULE = {
-    ko: '무료 열람권 전용 · 하루 최대 3장 · 냥 게임머니를 열람권·현금으로 바꾸는 역교환은 할 수 없어요.',
-    en: 'Free book passes only · up to 3 a day · coins cannot be turned back into passes or cash.',
-    ja: '無料閲覧券専用・1日最大3枚・両を閲覧券や現金に戻す逆交換はできません。',
-    zh: '僅限免費閱讀券 · 每日最多 3 張 · 金幣無法換回閱讀券或現金。',
-    de: 'Nur Gratis-Lesepässe · max. 3 pro Tag · Münzen lassen sich nicht in Pässe oder Bargeld zurücktauschen.',
-    fr: 'Pass Livre gratuits uniquement · 3 par jour maximum · les pièces ne se reconvertissent ni en pass ni en argent.',
-    es: 'Solo Pases de Libro gratis · máximo 3 al día · las monedas no se cambian por pases ni efectivo.'
-  };
-  function exchangeError(){
-    return exchangeProblem||t('exchangeNone');
-  }
-  function feedbackFailure(){
-    var button=document.activeElement;
-    var root=button&&button.closest('.roommodal,.allinbox,.ktl-box');
-    if(!root)root=document.querySelector('.roommodal--allin,.allinbox,.ktl-box,.roommodal');
-    if(!root)return;
-    var n=root.querySelector('[data-ktl-exnote],[data-kp-ex-error],[data-nyang-exchange-msg]');
-    if(!n){
-      n=document.createElement('p');n.setAttribute('data-kp-ex-error','');
-      n.style.cssText='color:#9a3412;background:#fff7ed;padding:10px;margin:8px 0;border-radius:10px;line-height:1.55;font-size:15px';
-      if(button&&root.contains(button))button.after(n);else root.appendChild(n);
-    }
-    n.hidden=false;n.setAttribute('role','alert');n.textContent=exchangeError();
-  }
-  var exchangeShown = '';
-  function exchangeReceipt(direction) {
-    var pet=window.korenPetBubble;
-    if (!pet || typeof pet.receipt!=='function') return false;
-    var text=direction==='to_ticket' ? '−'+kpNyangText(2000)+' → +1' : '−1 → +'+kpNyangText(EXCHANGE_UNITS);
-    try { return pet.receipt(direction,text)===true; } catch (_) { return false; }
-  }
-  async function exchangeTicket(reverse) {
-    changeSession();
-    if (!hasSession()) {
-      exchangeProblem = exchangeWords[0];
-      kpTicketLoginPrompt();
-      return false;
-    }
-    if (mutation || Date.now()-ktlExchangeLock < 900) return false;
-    ktlExchangeLock = Date.now();
-    var version = generation;
-    exchangeProblem = '';
-    if (!confirmed) await refreshBalance();
-    if (!validSession(version) || !confirmed || (!reverse && total() < 1)) {
-      if (validSession(version)) feedbackFailure();
-      return false;
-    }
-    var direction = reverse ? 'to_ticket' : 'to_nyang';
-    if (!pendingExchange || pendingExchange.direction !== direction) pendingExchange = {client_id:clientId(),direction:direction};
-    var body = pendingExchange;
-    var result = await mutate('nyang/exchange',body,function (x) {
-      return x.exchanged === true && validBalance(x.balance_man) &&
-        (x.direction===undefined || x.direction===direction) &&
-        (x.credit_man===undefined || x.credit_man===(reverse?-2000:EXCHANGE_UNITS));
-    }, 'exchange');
-    if (!validSession(version)) return false;
-    if (!result) { exchangeProblem = exchangeWords[1]; feedbackFailure(); return false; }
-    pendingExchange = null;
-    var after = total(), before = after + (reverse ? -1 : 1);
-    var newBalance = result.balance_man, oldBalance = kpNyangUnitsNow();
-    var wallet = window.KP && window.KP.nyang;
-    if (wallet && wallet.afterExchange) wallet.afterExchange(oldBalance,newBalance,result);
-    else {
-      var money = jget(K_NAV) || {};
-      Object.assign(money,{init:true,bal:newBalance,at:Date.now(),v:2,mig:2});
-      jset(K_NAV,money);
-      document.dispatchEvent(new CustomEvent('kp:nyang-changed',{detail:{before:oldBalance,after:newBalance,delta:newBalance-oldBalance,silent:true,noSync:true}}));
-    }
-    if (result.duplicate) return false;
-    exchangeShown = exchangeReceipt(direction) ? direction : '';
-    if (exchangeShown) kpRxSound('gain');
-    if (reverse) return true;
-    document.querySelectorAll('[data-kp-ex-error]').forEach(function(el){el.remove();});
-    if(modalEl)modalEl.setAttribute('data-kp-used','1');
-    document.dispatchEvent(new CustomEvent('ktl:exchange',{detail:{units:EXCHANGE_UNITS,before:before,after:after,nyangBefore:oldBalance,nyangAfter:newBalance}}));
-    refreshBadges(true);refreshModal();
-    if (!exchangeShown) {
-      try{window.KPTicketPet({before:before,after:after,credit:kpNyangText(EXCHANGE_UNITS),balance:kpNyangText(newBalance)});}catch(e){kpRxToast(exchangeWords[3]);}
-      if (window.kpPetVoice) window.kpPetVoice('ticket_spend');
-      else kpRxSound('gain');
-    }
-    kpRxVibrate();
-    return true;
-  }
-  window.KPGameExchange={shown:function(direction){return exchangeShown===direction;},run:function(){return exchangeTicket(false);},sell:function(){return Promise.resolve(false);},error:exchangeError};
-
   function inviteLink() {
     try {
       var m = member();
@@ -2120,168 +1992,26 @@
   /* ---------- 열람권 모달 (현황 · 무료 받기 순차 펀널 · 게임머니 교환) ---------- */
   var modalEl = null;
   function closeModal() { if (modalEl && modalEl.parentNode) modalEl.parentNode.removeChild(modalEl); modalEl = null; }
-  function row(iconTitle, sub, btnLabel, onClick, btnAttrs, btnHref) {
-    var r = document.createElement('div'); r.className = 'ktl-row';
-    var b = document.createElement('b'); b.textContent = iconTitle; r.appendChild(b);
-    var s = document.createElement('small'); s.textContent = sub; r.appendChild(s);
-    var btn;
-    if (btnHref) { btn = document.createElement('a'); btn.href = btnHref; /* 2026-12-23 #5 — 내부 링크(회원·구독)는 같은 창에서 이동해 앱 창 중첩 방지 */ }
-    else { btn = document.createElement('button'); btn.type = 'button'; }
-    btn.className = 'ktl-btn ktl-btn--gold' + (btnHref ? '' : '');
-    btn.textContent = btnLabel;
-    if (onClick) btn.addEventListener('click', onClick);
-    if (btnAttrs) for (var k in btnAttrs) btn.setAttribute(k, btnAttrs[k]);
-    r.appendChild(btn);
-    return r;
-  }
-  function missionHref() {
-    var a = document.querySelector('[data-km-ai-mission] a[href]');
-    if (a && a.href) return a.href;
-    var prop = document.querySelector('#km-ai-mission a[href], .km-aimis a[href]');
-    if (prop && prop.href) return prop.href;
-    return 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
-  }
-  function refreshModal() {
-    if (!modalEl) return;
-    var n = total(), vip = isVip();
-    var c = modalEl.querySelector('[data-ktl-count]'); if (c) c.textContent = t('modalCount', { N: n });
-    var ex = modalEl.querySelector('[data-ktl-ex]');
-    if (ex) {
-      ex.hidden = (n < 1 && vip);   /* #71118 구독자도 열람권이 있으면 조용히 교환 가능 */
-      ex.disabled = (n < 1);
-      ex.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
-    }
-    var exn = modalEl.querySelector('[data-ktl-exnote]'); if (exn) exn.textContent = exchangeProblem || (n < 1 && !vip ? (modalEl.hasAttribute('data-kp-used') ? exchangeWords[3] : t('exchangeNone')) : '');
-    var sh = modalEl.querySelector('[data-ktl-share]');
-    if (sh) {
-      sh.disabled=false;sh.textContent=t('shareB');
-
-
-      if (vip) { sh.className = 'ktl-btn ktl-btn--ghost'; sh.disabled = false; }
-    }
-
-
-    refreshBadges(false);
-  }
+  function refreshModal() {}
   function openModal() {
-    if (!kpLoginOk()) { kpTicketLoginPrompt(); return null; }
-    exchangeProblem='';
-    ensureCss();
-    closeModal();
-    var vip = isVip(), logged = isLoggedIn(), mission = missionDone(), n = total();
-    var back = document.createElement('div'); back.className = 'ktl-back'; back.id = 'ktl-modal';
-    back.setAttribute('data-ktl-modal', '1');
-    back.addEventListener('click', function (e) { if (e.target === back) closeModal(); });
-    var box = document.createElement('div'); box.className = 'ktl-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    box.appendChild((function () { var x = document.createElement('button'); x.type = 'button'; x.className = 'ktl-x'; x.setAttribute('aria-label', t('close')); x.textContent = '✕'; x.addEventListener('click', closeModal); return x; })());
-    var h = document.createElement('h2'); h.className = 'ktl-h'; h.textContent = t('modalTitle'); box.appendChild(h);
-    var cnt = document.createElement('div'); cnt.className = 'ktl-count'; cnt.setAttribute('data-ktl-count', '1'); cnt.textContent = vip ? t('vip') : t('modalCount', { N: n }); box.appendChild(cnt);
-    var def = document.createElement('p'); def.className = 'ktl-def'; def.textContent = t('def'); box.appendChild(def);
-
-    if (vip) {
-      var vn = document.createElement('div'); vn.className = 'ktl-vipnote'; vn.setAttribute('data-ktl-vipnote', '1'); vn.textContent = t('vipNote'); box.appendChild(vn);
-      /* 2026-12-24 #71118 — 구독자도 모은 열람권을 조용히 게임머니로 바꿀 수 있다 */
-      var exv = document.createElement('button'); exv.type = 'button'; exv.className = 'ktl-ex'; exv.setAttribute('data-ktl-ex', '1');
-      exv.textContent = exchangeWords[2]||t('exchange'); exv.disabled = n < 1;
-      exv.addEventListener('click',function () { exchangeTicket(false); });
-      box.appendChild(exv);
-      if (EX_RULE[LANG]) { var exrv = document.createElement('p'); exrv.className = 'ktl-exnote ktl-exrule'; exrv.setAttribute('data-ktl-exrule', '1'); exrv.textContent = EX_RULE[LANG]; box.appendChild(exrv); }
-    } else {
-      /* 🎫 1장 → 게임머니 교환 */
-      var ex = document.createElement('button'); ex.type = 'button'; ex.className = 'ktl-ex'; ex.setAttribute('data-ktl-ex', '1');
-      ex.textContent = exchangeWords[2]||t('exchange'); ex.disabled = n < 1;
-      ex.addEventListener('click', function () {
-        kpGuardBtn(ex, function () {
-          exchangeTicket(false);
-        }, 800, function () { try { refreshModal(); } catch (e3) {} });
-      });
-      box.appendChild(ex);
-      var exn = document.createElement('p'); exn.className = 'ktl-exnote'; exn.setAttribute('data-ktl-exnote', '1'); exn.textContent = n < 1 ? t('exchangeNone') : ''; box.appendChild(exn);
-      if (EX_RULE[LANG]) { var exr = document.createElement('p'); exr.className = 'ktl-exnote ktl-exrule'; exr.setAttribute('data-ktl-exrule', '1'); exr.textContent = EX_RULE[LANG]; box.appendChild(exr); }
-    }
-
-    /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 (7개국)
-       ① 미완료 1회성 미션만 (이메일 등록 · AI 미션 · 바탕화면 추가 3종 보상) — 완료 즉시 자동 숨김
-
-       ③ 광고 없음 구독 (어디서든 똑같은 통합 sub-modal 팝업) */
-    if (!vip) {
-      var step1 = document.createElement('div'); step1.className = 'ktl-step'; step1.setAttribute('data-kp-step', '1');
-      var s1h = document.createElement('div'); s1h.className = 'ktl-sect'; s1h.setAttribute('data-kp-step1-head', '1'); s1h.textContent = t('step1'); step1.appendChild(s1h);
-      if (!logged) {
-        step1.appendChild(row(t('emailT'), t('emailS'), t('emailB'), function () {
-          closeModal();
-          try {
-            if (window.KorenartMember && KorenartMember.openSignup) { KorenartMember.openSignup({ lang: LANG }); return; }
-            if (window.KP && KP.gate && KP.gate.openEmailSignup) { KP.gate.openEmailSignup(); return; }
-          } catch (e) {}
-          location.href = 'https://korenart.kr/store/member/' + (LANG === 'ko' ? '' : LANG + '/');
-        }, { 'data-ktl-email': '1', 'data-kp-m': 'email' }));
-      }
-      if (!mission) {
-      step1.appendChild(row(t('missionT'), t('missionS'), t('missionB'), function(){if(!hasSession()){kpTicketLoginPrompt();return} if(window.KP&&KP.gate){closeModal();KP.gate.open('',0);return}var a=document.querySelector('[data-km-ai-link],a[data-mz-pickle-link]');if(a)a.click();else location.href=missionHref();}, {'data-ktl-mission':'1','data-kp-m':'ai'}));
-      }
-      try {
-        if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) {
-          var ircSt = window.KPInstallReward.cta('book');
-          if (ircSt) { ircSt.setAttribute('data-kp-m', 'install'); step1.appendChild(ircSt); }
-        }
-      } catch (eIr1) {}
-      /* PR#103E · E-05 — 출석 체크 +1장 행 (7개국 단일 언어 · /store/{lang}/#g5-stamp 도장판으로 이동) */
-      var ATT_TXT = {
-        ko: { t: '📅 출석 체크 — +1장', s: '스토어 놀이터에 매일 출석 도장을 찍으면 무료 열람권 1장을 드려요. 하루에 한 번이에요.', b: '📅 출석 체크하러 가기' },
-        en: { t: '📅 Daily check-in — +1 pass', s: 'Stamp in at the store playground every day to get 1 free book pass. Once a day.', b: '📅 Go to daily check-in' },
-        ja: { t: '📅 出席チェック — +1枚', s: 'ストアの遊び場で毎日出席スタンプを押すと、無料閲覧券が1枚もらえます。1日1回です。', b: '📅 出席チェックへ' },
-        zh: { t: '📅 每日簽到 — +1 張', s: '每天到商店遊樂園蓋一次出席章，就能獲得 1 張免費閱覽券。每天一次。', b: '📅 前往每日簽到' },
-        de: { t: '📅 Täglich einchecken — +1 Pass', s: 'Stempeln Sie jeden Tag im Store-Spielplatz und erhalten Sie 1 Gratis-Lesepass. Einmal täglich.', b: '📅 Zum täglichen Check-in' },
-        fr: { t: '📅 Check-in quotidien — +1 pass', s: 'Pointez chaque jour dans l’aire de jeux de la boutique pour recevoir 1 pass de lecture gratuit. Une fois par jour.', b: '📅 Aller au check-in' },
-        es: { t: '📅 Registro diario — +1 pase', s: 'Sella tu asistencia cada día en la zona de juegos de la tienda y recibe 1 pase de lectura gratis. Una vez al día.', b: '📅 Ir al registro diario' }
-      };
-      var ATT = ATT_TXT[LANG] || ATT_TXT.ko;
-      step1.appendChild(row(ATT.t, ATT.s, ATT.b, function () {
-        closeModal();
-        location.href = 'https://korenart.kr/store/' + (LANG === 'ko' ? '' : LANG + '/') + '#g5-stamp';
-      }, { 'data-ktl-attend': '1', 'data-kp-m': 'attend' }));
-      box.appendChild(step1);
-
-      var shRow = document.createElement('div'); shRow.className = 'ktl-row ktl-step'; shRow.setAttribute('data-kp-step', '2');
-      var s2h = document.createElement('div'); s2h.className = 'ktl-sect'; s2h.textContent = t('step2'); if (t('step2') !== t('shareT')) shRow.appendChild(s2h);
-      var sb = document.createElement('b'); sb.textContent = t('shareT'); shRow.appendChild(sb);
-      var ss = document.createElement('small'); ss.textContent = t('shareS'); shRow.appendChild(ss);
-      var shBtn = document.createElement('button'); shBtn.type = 'button'; shBtn.className = 'ktl-btn ktl-btn--gold'; shBtn.setAttribute('data-ktl-share', '1');
-      shBtn.textContent=t('shareB');
-
-      shBtn.addEventListener('click', function () {
-        doShare(shBtn); try { if (window.KorenartMember && KorenartMember.fillReferralBlocks) KorenartMember.fillReferralBlocks(); } catch (e1) {}
-      });
-      shRow.appendChild(shBtn);
-
-      box.appendChild(shRow);
-
-      var s3h = document.createElement('div'); s3h.className = 'ktl-sect'; s3h.setAttribute('data-kp-step', '3'); s3h.textContent = t('step3'); box.appendChild(s3h);
-      var subRow = row(t('subT'), t('subS'), t('subB'), function () {
-        try { if (window.KP && KP.track) KP.track('sub_cta_click', { from: 'ticket_modal', lang: LANG }); } catch (e0) {}
-        closeModal();
-        if (typeof kpSubModalOpen === 'function' && kpSubModalOpen()) return;
-        location.href = kpSubUrl();
-      }, { 'data-ktl-sub': '1' });
-      subRow.setAttribute('data-kp-step', '3');
-      box.appendChild(subRow);
-      try { kpTicketFunnelSync(back); } catch (eSync) {}
-    } else {
-      /* VIP(무광고 구독자) — 조용한 초대 공유 버튼만 */
-      var shRowV = document.createElement('div'); shRowV.className = 'ktl-row';
-      var shBtnV = document.createElement('button'); shBtnV.type = 'button'; shBtnV.className = 'ktl-btn ktl-btn--ghost'; shBtnV.setAttribute('data-ktl-share', '1');
-      shBtnV.textContent = t('quietShare');
-      shBtnV.addEventListener('click', function () { copyText(inviteLink()); try { if (window.KP && KP.toast) KP.toast(t('shareCopied')); } catch (e) {} });
-      shRowV.appendChild(shBtnV);
-      box.appendChild(shRowV);
-    }
-    box.appendChild((function () { var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'ktl-btn ktl-btn--ghost'; cl.style.cssText = 'width:100%;margin-top:6px'; cl.textContent = t('close'); cl.addEventListener('click', closeModal); return cl; })());
-    back.appendChild(box);
-    document.body.appendChild(back);
-    modalEl = back;
-    try { if (window.KP && KP.track) KP.track('ticket_modal_open', { lang: LANG, vip: vip, total: n }); } catch (e) {}
-    return back;
+    if (modalEl) return modalEl;
+    var dialog = document.createElement('dialog');
+    dialog.style.cssText = 'max-width:min(88vw,360px);padding:24px;border:0;border-radius:16px;text-align:center';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', t('close') || '×');
+    close.style.cssText = 'display:block;margin-left:auto;width:44px;height:44px';
+    close.onclick = closeModal;
+    var link = document.createElement('a');
+    link.href = '/store/' + LANG + '/';
+    link.textContent = {"ko": "전권 무료 보기", "en": "Read the full book free", "ja": "全編無料で読む", "zh": "免費閱讀全書", "de": "Ganzes Buch kostenlos lesen", "fr": "Lire le livre en entier gratuitement", "es": "Leer el libro completo gratis"}[LANG];
+    dialog.append(close, link);
+    dialog.oncancel = closeModal;
+    document.body.appendChild(dialog);
+    modalEl = dialog;
+    dialog.showModal();
+    return dialog;
   }
 
   /* ---------- 이벤트 / 동기화 ---------- */
@@ -2328,7 +2058,7 @@
     shopSession:shopSession,shopVisit:shopVisit,shopUsed:shopUsed,
     lang: LANG, t: t, TX: TX,
     total: total, badgeText: badgeText, refreshBadges: refreshBadges, bumpBadges: bumpBadges,
-    add: add, spend: spend, exchangeTicket: exchangeTicket,
+    add: add, spend: spend,
     isVip: isVip, isLoggedIn: isLoggedIn, missionDone: missionDone,
     shareUsedToday: shareUsedToday, shareLeftToday: shareLeftToday, DAILY_SHARE_CAP: DAILY_SHARE_CAP,
     SHARE_REWARD: SHARE_REWARD, INVITE_REWARD: INVITE_REWARD, DAILY_GAME_CAP: DAILY_GAME_CAP, EXCHANGE_UNITS: EXCHANGE_UNITS,

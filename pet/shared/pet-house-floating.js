@@ -68,7 +68,7 @@
       if(n===selected)tile.classList.add('is-current');
       const title=create('div',t[plus?3:2],'kps-kind');
       if(plus)title.append(create('span',t[4]));
-      tile.append(title,create('div',ui[0],'kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'),create('div',t[7].replace('{n}',n),'kps-credits'),create('div',t[plus?9:8]));
+      tile.append(title,create('div',ui[0],'kps-price'),create('div',t[6].replace('{n}',n),'kps-amount'));
       if(sale){
         const text=o.onChoose?(n===selected?ui[1]:ui[2]):ui[3];
         const b=create('button',text,'kps-buy');
@@ -1431,16 +1431,17 @@ var catalog={
  es:['Ventajas de la suscripción','Suscripción activa','Sin anuncios en todo el sitio','Lectura ilimitada de libros y webcómics en línea','Tres libros digitales al mes para conservar (PDF o EPUB)','Kits de examen, idiomas y hobbies — hojas, planificadores y listas imprimibles, sin anuncios e ilimitados','Impresiones en A4 y descargas en PDF ilimitadas','0 % de anuncios, banners de afiliados y misiones — pantallas limpias','Zona de juegos — todos los juegos sin anuncios','skins, títulos y Sala de la Leyenda + webtoons, kits imprimibles y PDF para conservar en una sola suscripción','20 premios en vez de 10 por paquete comprado aparte','Extras del plan anual','Un libro más (37 al año)','Todos los beneficios mensuales durante un año','Compara los planes mensual y anual.']
 };
 var t=catalog[lang]||catalog.en;
-var targets='.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.ksm-plan__feats,.kp-spot__list,[data-ksm="unsub-sub"],[data-ksm="plan-monthly"] .ksm-plan__note,.ksm-conv,.kps-upgrade';
+var targets='[data-kp-hub-sub],.vipstrip__txt,.vipstrip[data-vip-badge],.roommodal__vip,.roommodal__perks,.ksm-plan__feats,.kp-spot__list,[data-ksm="unsub-sub"],[data-ksm="plan-monthly"] .ksm-plan__note,.ksm-conv,.kps-upgrade';
 if(d.getElementById('kp-perks-style'))return;
 var css=d.createElement('style');
 css.id='kp-perks-style';
 css.textContent='body .ksm-plan .ksm-plan__feats>li[data-kp-perks]::before{display:none!important}body .ksm-plan .ksm-plan__feats>li[data-kp-perks]{display:block!important;padding-inline-start:0!important;list-style:none!important}body .kp-spot .kp-spot__list>li[data-kp-perks]{display:block!important;font-size:15px!important}body [data-kp-perks]{text-align:start!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;line-height:1.55!important}body .ksm-conv[data-kp-perks]{font-size:16px!important;font-weight:600!important}body .vipstrip.is-vip[data-kp-perks],body .adfree__pill--sub[data-kp-perks]{display:block!important}body [data-kp-perks]>.kp-perk{display:block!important;position:relative;text-wrap:pretty;padding-inline-start:1em;white-space:normal!important;line-height:inherit!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:.26em}body [data-kp-perks]>.kp-perk::before{content:"";position:absolute;inset-inline-start:.18em;top:.62em;width:.32em;height:.32em;border-radius:50%;background:currentColor}body [data-kp-perks]>.kp-perk-head{font-weight:850;padding-inline-start:0}body [data-kp-perks]>.kp-perk-head::before{display:none}';
 (d.head||d.documentElement).appendChild(css);
 css.textContent+='body ul[data-kp-perks] {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;padding-inline:0!important}body [data-kp-perks]>.kp-perk{list-style:none!important;font-size:clamp(14px,1.45vw,16px)!important;font-weight:550;line-height:1.43!important;margin:0!important;letter-spacing:normal;text-align:start;max-width:100%;box-sizing:border-box}body [data-kp-perks]>.kp-perk-head{font-weight:800!important}body [data-kp-perks]>.kp-perk+.kp-perk{margin-top:3px!important}body ul[data-kp-perks]>.kp-perk:not(.kp-perk-head):before{display:block!important;background:currentColor!important;content:""!important;width:5px!important;height:5px!important;left:3px!important;top:.6em!important}body .vipstrip:has([data-kp-perks]){flex-wrap:wrap;align-items:center;gap:8px}body .vipstrip__txt[data-kp-perks]{flex:1 1 260px;display:block;max-width:100%}body .vipstrip [data-vip-link]{margin-inline-start:auto}body .kp-benefit-info{margin:8px 0;color:#102a54;font-size:15px;background:#f4f7fc;border-radius:10px;padding:10px;text-align:start}body .kp-benefit-info summary{font-weight:800;cursor:pointer;padding:5px}body .kp-benefit-info[open] summary{margin-bottom:6px}body .adfree__pill--sub[data-kp-perks]{max-width:100%;height:auto;border-radius:12px}';
-targets+=',#adfree-sub>p,.adfree__pill--sub';
+targets+=',.adfree__pill--sub';
 function rows(el){
  if(!el.isConnected)return;
+ if(el.matches('[data-kp-hub-sub]')){if(el.textContent!==t[0])el.textContent=t[0];return;}
  var spot=el.matches('.kp-spot__list');
  if(el.hasAttribute('data-kp-perks')&&el.firstElementChild&&el.firstElementChild.classList.contains('kp-perk'))return;
  if(el.matches('.kps-upgrade')){
@@ -1454,7 +1455,7 @@ function rows(el){
  if(el.matches('[data-ksm="unsub-sub"]')){if(el.textContent!==t[14])el.textContent=t[14];return;}
  var group=el.matches('ul,ol');
  if(!group&&el.childElementCount)return;
- var month=plan&&plan.dataset.ksm==='plan-monthly'||el.matches('#adfree-sub>p')||spot&&el.closest('.kp-spot')?.querySelector('[data-kp-plan="monthly"][aria-selected="true"]');
+ var month=plan&&plan.dataset.ksm==='plan-monthly'||spot&&el.closest('.kp-spot')?.querySelector('[data-kp-plan="monthly"][aria-selected="true"]');
  var annual=plan&&plan.dataset.ksm==='plan-annual'||spot&&!month;
  var text=el.textContent.trim().replace(/^(👑\s*)+/u,'');
  var header=el.matches('.vipstrip__txt')?text.split(' — ')[0].trim():el.matches('.roommodal__vip,[data-vip-badge]')?t[1]:'';
@@ -1465,8 +1466,11 @@ function rows(el){
    e.className='kp-perk'+(head?' kp-perk-head':'');e.textContent=s;frag.appendChild(e);
  }
  if(header)line(header,true);
- t.slice(2,11).forEach(function(s){line(s,false);});
- line(({"ko":"구독 중에는 모든 게임의 잠금이 해제돼요","en":"All game levels unlocked while subscribed","ja":"購読中は全ゲームの全難易度が遊び放題","zh":"訂閱期間可暢玩所有遊戲的全部難度","de":"Im Abo sind alle Spielstufen freigeschaltet","fr":"Tous les niveaux de jeu sont débloqués pendant l’abonnement","es":"Todos los niveles de juego desbloqueados mientras dure la suscripción"})[lang]||"All game levels unlocked while subscribed",false);
+ // AdSense pending: omit ad-removal promises and instant hint/revive claims.
+ // Keep the existing download allowance until the plan decision is final.
+ line(t[4],false);
+ line(({"ko": "사주 A4 인쇄 무제한 · 간식 보너스", "en": "Unlimited A4 birth chart printing · Bonus treats", "ja": "四柱推命のA4印刷は回数無制限・おやつ特典", "zh": "八字命盤 A4 列印不限次數・加贈點心", "de": "Geburtshoroskope unbegrenzt auf A4 drucken · Bonus-Leckerlis", "fr": "Impression illimitée du thème natal au format A4 · Friandises bonus", "es": "Imprime tu carta natal en A4 sin límite · Premios extra"})[lang],false);
+ line(t[10],false);
  if(!month && lang!=='ko'){
    line(t[11],true);
    line(t[12],false);line(t[13],false);

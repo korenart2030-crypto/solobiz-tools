@@ -21,14 +21,12 @@
 
   var K_NYANG = ('knplay_nyang_v2' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), K_OLD = ('knplay_nyang_v1' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
   var STARTER = 1000;     /* 첫 방문 지급 = 1,000만 냥 (골든 이코노미 2026-12-23 유지) */
-  var PASS_UNITS = 1000;  /* 열람권 1장 → 1,000만 냥 (유지) */
   var DAILY_CHECKIN = 300;      /* 하루 1회 출석 게임머니 +300 (무료 · 비결제) */
   var STREAK7_BONUS = 1000;     /* 7일 연속 출석 보너스 +1,000 (무료) */
   var COMEBACK_BONUS = 500;     /* 3일 이상 공백 후 복귀 보너스 +500 (무료) */
   var STAGE_PARTICIPATE = 300;  /* 스테이지 '플레이 완료' 참여 보상 +300 (하루 2회 · 승패 무관) */
   var VIP_PERIOD = 24 * 60 * 60 * 1000;
   var VIP_CAP = 50000;          /* 최대 보유 50,000단위(=5억 냥) */
-  var EXCHANGE_DAILY_CAP = 3;   /* 무료 열람권 → 냥(1장=1,000만) 교환 하루 최대 3장 (PR#103 · 역방향 폐지) */
   function todayStr() { try { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); } catch (e) { return ''; } }
 
   /* 언어별 게임머니 표기 — ko 냥 · en Coins · ja 両 · zh 金幣 · de Münzen · fr Pièces · es Monedas */
@@ -98,7 +96,6 @@
 
   KP.nyang = (function () {
     var listeners = [];
-    var exchEl = null;
 
     function load() {
       var raw = jget(K_NYANG);
@@ -218,7 +215,6 @@
       nyFetch('/nyang/status', 'GET').then(function (j) {
         if (seq < nyAck || !j || !j.ok || typeof j.balance_man !== 'number') return;
         nyAck = seq;
-        syncSellCount(j);
         nyApplyServerBalance(j);
       });
     }
@@ -301,7 +297,6 @@
     function fmtShort(n) { return fmt(n); }
     function fmtSigned(n) { var v = Math.round(num(n)); return v ? (v > 0 ? '+' : '−') + fmt(Math.abs(v)) : '±0'; }
 
-    function tickets() { return (KP.tickets && KP.tickets.total) ? KP.tickets.total() : 0; }
     function isVip() { if (appMode()) return false; try { return !!(window.KP.ads && KP.ads.isAdFree && KP.ads.isAdFree()); } catch (e) { return false; } }
     function subUrl() { if (appMode()) return '#'; try { return window.KORENART_SUBSCRIBE_URL || ('https://korenart.kr/store/' + (KP.lang || 'ko') + '/?subscribe=1'); } catch (e) { return 'https://korenart.kr/store/'; } }
     function storeUrl() {
@@ -309,27 +304,6 @@
       return 'https://korenart.kr/store/' + (KP.lang || 'ko') + '/';
     }
 
-    function exchangeTicket() {
-      return window.KPGameExchange ? window.KPGameExchange.run() : Promise.resolve(false);
-    }
-    var sellState;
-    function syncSellCount(j) {
-      sellState = {token: nyToken(), day: todayStr(), count: Math.max(0, Math.round(num(j.sell_daily_used))), nyang: Math.max(0, Math.round(num(j.nyang_daily_used)))};
-    }
-    function afterExchange(before, after, result) {
-      nyAck = ++nySeq;
-      syncSellCount(result);
-      nyApplyServerBalance(result);
-      refresh();
-    }
-    function exchangeUsedToday() {
-      return sellState && sellState.token === nyToken() && sellState.day === todayStr() ? (Number(sellState.nyang) || 0) : 0;
-    }
-    function exchangeLeftToday() { return Math.max(0, EXCHANGE_DAILY_CAP - exchangeUsedToday()); }
-    function sellUsedToday() { return 0; }
-    function sellLeftToday() { return 0; }
-    function exchangeToTicket() { return Promise.resolve(false); }   /* PR#103 — 역방향(냥→열람권) 교환 폐지 */
-    /* PR#103 — 스테이지 '플레이 완료' 참여 보상(승패 무관) — 냥 +300 · 하루 2회 */
     function stagePlayLeftToday() { var o = load(), td = todayStr(), sp = (o.stagePlay && o.stagePlay.d === td) ? o.stagePlay : null; return Math.max(0, 2 - (sp ? (Number(sp.n) || 0) : 0)); }
     async function stagePlayBonus() {
       if (appMode()) return 0;
@@ -354,15 +328,6 @@
       fire({ before: pre, after: o.bal, delta: STAGE_PARTICIPATE, silent: true });
       return STAGE_PARTICIPATE;
     }
-    document.addEventListener('kp:tickets-changed', function () {
-      var n = tickets();
-      document.querySelectorAll('[data-nyang-exchange-tk]').forEach(function (el) {
-        el.textContent = KP.t('nyangTicketCount', { n:n });
-      });
-      document.querySelectorAll('[data-nyang-exchange],[data-allin-ticket]').forEach(function (el) {
-        el.setAttribute('data-has-ticket', n >= 1 ? '1' : '0');
-      });
-    });
 
     function refresh() {
       try {
@@ -377,8 +342,6 @@
         for (var i = 0; i < els.length; i++) els[i].textContent = KP.t('nyangBalance', { n: fmt(v) });
         var amt = document.querySelectorAll('[data-nyang-amt]');
         for (var j = 0; j < amt.length; j++) amt[j].textContent = fmt(v);
-        var tks = document.querySelectorAll('[data-nyang-tickets]');
-        for (var k = 0; k < tks.length; k++) tks[k].textContent = String(tickets());
         try { if (KP.refreshStageStakes) KP.refreshStageStakes(); } catch (eRS0) {}
       } catch (e) {}
     }
@@ -404,7 +367,7 @@
     });
     function onChange(fn) { listeners.push(fn); }
 
-    /* ---------- 2026-12-22 — 열람권 0장 펀널('다음 할 일' 한 단계) + 하던 게임 복귀 카드 + 자동 충전 ---------- */
+    /* ---------- 2026-12-22 — 하던 게임 복귀 카드 ---------- */
     var K_RET = ('kp_nyang_return_game' + (KP.lang === 'ko' ? '' : '_' + KP.lang)), K_NEED = ('kp_nyang_need_charge' + (KP.lang === 'ko' ? '' : '_' + KP.lang));
     function ssGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
     function ssSet(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
@@ -456,234 +419,18 @@
     }
     function returnGame() { var i = returnGameInfo(); return i ? i.id : ''; }
 
-    /* 다음 할 일 한 단계만: ① 이메일 무료 등록 → ② 무료 AI/제휴 미션 → ③ 친구 초대·공유(무제한) */
-    function funnelState() {
-      try { if (KP.gate && KP.gate.ticketFunnel) return KP.gate.ticketFunnel(); } catch (e) {}
-      var logged = false, mission = false;
-      try { if (KP.gate && KP.gate.isRegistered && KP.gate.isRegistered()) logged = true; } catch (e1) {}
-      mission=!!(logged&&KP.gate.aiDone&&KP.gate.aiDone());
-
-
-
-
-
-
-      return { loggedIn: logged, missionDone: mission, step: !logged ? 1 : (!mission ? 2 : 3), offer: null };
-    }
-    function inviteLink() {
-      var m={};try{m=JSON.parse(localStorage.getItem('korenart_member_v1')||'{}')||{}}catch(_){}return 'https://korenart.kr/play/'+KP.lang+'/'+(KP.gate.isRegistered()&&m.referral_code?'?ref='+encodeURIComponent(m.referral_code):'');
-
-
-
-    }
-    function funnelCard() {
-      var host = KP.h('div', { class: 'nyfunnel', 'data-nyang-funnel': '1', role: 'region' });
-      var lastSig = '', timer = null, built = false;
-      function tt(k, fb) { try { if (window.KTlLoop && KTlLoop.t) { var v = KTlLoop.t(k); if (v && v !== k) return v; } } catch (e) {} return fb || ''; }
-      function stripNum(s) { s = String(s || ''); var c = s.charCodeAt(0); return (c >= 0x2460 && c <= 0x2468) ? s.slice(1).trim() : s; }
-      function shareLeft(){return Infinity;}
-      function sigOf(st) { return st.step + '|' + tickets() + '|' + shareLeft() + '|' + (isVip() ? 'v' : 'n') + '|' + (st.loggedIn ? 'L' : 'N') + (st.missionDone ? 'M' : 'm') + '|' + ((window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) ? 'I' : 'i'); }
-      function doShareClick() {
-        markNeedCharge();
-        try {
-          if (window.KTlLoop && KTlLoop.share) KTlLoop.share();
-          else { var link = inviteLink(); KP.copyText(KP.t('tkFunnelShareText') + ' ' + link, function () { KP.toast(KP.t('tkFunnelCopyDone')); }); }
-        } catch (e) {}
-        try { build(); } catch (e2) {}
-      }
-      function build() {
-        var st = funnelState(), tks = tickets();
-        lastSig = sigOf(st);
-        built = true;
-        KP.clear(host);
-        host.setAttribute('data-funnel-step', String(st.step));
-        /* VIP(무광고 구독) 또는 열람권 보유 시 펀널 숨김 — 완료 항목 전면 숨김 순차 펀널 */
-        if (isVip() || tks >= 1) { host.hidden = true; try { host.style.display = 'none'; } catch (e0) {} host.setAttribute('data-funnel-hidden', '1'); return; }
-        host.hidden = false; try { host.style.display = ''; } catch (e1) {}
-        host.removeAttribute('data-funnel-hidden');
-        host.appendChild(KP.h('b', { class: 'nyfunnel__h', text: '🎫 ' + KP.t('tkFunnelHeading') }));
-        /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 고정 순서 — ① 미완료 1회성 미션만 ② 친구 초대(상시·한도 명시) ③ 광고 없음 구독(통합 sub-modal) */
-        host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '1', text: tt('step1', '①') }));
-        /* ① 이메일 등록(+1장) — 미등록일 때만 */
-        if (!st.loggedIn) {
-          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: stripNum(KP.t('tkFunnelEmailTitle')) }));
-          host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelEmailSub') }));
-          var eb = KP.h('button', { class: 'btn btn--gold nyfunnel__btn', type: 'button', 'data-nyang-funnel-email': '1', text: KP.t('tkFunnelEmailBtn') });
-          eb.addEventListener('click', function () {
-            markNeedCharge();
-            try { if (KP.gate && KP.gate.openEmailSignup) KP.gate.openEmailSignup(function () { setTimeout(function () { try { build(); refresh(); } catch (e) {} }, 80); }); } catch (e) {}
-          });
-          host.appendChild(eb);
-        }
-        /* ② 무료 미션(+5장) — 미완료일 때만 */
-        if (!st.missionDone) {
-          host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: stripNum(KP.t('tkFunnelMissionTitle')) }));
-          host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: KP.t('tkFunnelMissionSub') }));
-          var offer = st.offer || { url: '#', partner: 'AI', id: 'ai' };
-          var mb = KP.h('a', { class: 'btn ' + (st.loggedIn ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', 'data-nyang-funnel-mission': '1', href: offer.url || '#', target: '_blank', rel: 'sponsored noopener noreferrer' }, KP.t('tkFunnelMissionBtn', { partner: offer.partner || 'AI' }));
-          mb.addEventListener('click', function (e) { if (!KP.gate || !KP.gate.noteMissionClick || !KP.gate.noteMissionClick(offer)) { e.preventDefault(); return; } markNeedCharge(); });
-          host.appendChild(mb);
-        }
-        /* ①-3 PWA 바탕화면 추가 3종 보상 CTA — 미완료일 때만 (수령 즉시 사라짐) */
-        try { if (window.KPInstallReward && window.KPInstallReward.eligible && window.KPInstallReward.eligible()) { var ircN = window.KPInstallReward.cta('game'); if (ircN) host.appendChild(ircN); } } catch (eIrN) {}
-
-        host.appendChild(KP.h('div', { class: 'nyfunnel__step', 'data-kp-step': '2', text: tt('step2', '②') }));
-        host.appendChild(KP.h('div', { class: 'nyfunnel__title', text: tt('shareT', KP.t('tkFunnelShareTitle')) }));
-        host.appendChild(KP.h('p', { class: 'nyfunnel__sub', text: tt('shareS', KP.t('tkFunnelShareSub')) }));
-        var left = shareLeft();
-        var cbtn = KP.h('button', { class: 'btn ' + ((st.loggedIn && st.missionDone) ? 'btn--gold' : 'btn--book') + ' nyfunnel__btn', type: 'button', 'data-nyang-funnel-copy': '1', disabled: left <= 0 ? true : null,
-          text: left <= 0 ? tt('shareCap', KP.t('tkFunnelShareTitle')) : KP.t('tkFunnelCopy') });
-        cbtn.addEventListener('click', doShareClick);
-        host.appendChild(cbtn);
-        /* PR#103 — 구독 CTA 는 1순위로 승격: 펀널 ③ 중복 구독 버튼 제거 (①② 이메일·미션·공유만) */
-      }
-      build();
-      timer = setInterval(function () {
-        if (!document.body.contains(host)) { clearInterval(timer); timer = null; return; }
-        var st = funnelState();
-        var sig = sigOf(st);
-        if (sig !== lastSig || !built) build();
-      }, 800);
-      return host;
-    }
-
-    /* 0냥 + 열람권 0→1 획득(또는 열람권 모아 페이지 복귀) → 교환 모달 자동 열기 (한 번) */
-    var _lastTks = null, _autoTm = null;
-    function minNeedForReturn() {
-      var rg = returnGame(); var min = 5;
-      try { if (rg && KP.room && KP.room.minStake) min = KP.room.minStake(rg) || 5; } catch (e) {}
-      return min;
-    }
-    function autoOpenIfNeeded(isBoot) {
-      try {
-        if (appMode()) return;
-        var tks = tickets(), b = bal();
-        var prev = _lastTks; _lastTks = tks;
-        if (exchEl) return;
-        if (document.querySelector('[data-allin-modal]')) return;
-        if (tks < 1) return;
-        if (b >= minNeedForReturn()) return;
-        if (isBoot) { if (!needCharge()) return; }
-        else if (!(prev === 0 && tks >= 1)) return;
-        ssSet(K_NEED, null);
-        openExchange();
-        try { if (KP.track) KP.track('nyang_auto_exchange_open', { tickets: tks, bal: b, lang: KP.lang }); } catch (e2) {}
-      } catch (e) {}
-    }
-    function bootAuto() {
-      setTimeout(function () { _lastTks = tickets(); autoOpenIfNeeded(true); }, 450);
-      try { if (!_autoTm) _autoTm = setInterval(function () { autoOpenIfNeeded(false); }, 700); } catch (e) {}
-    }
-
-    /* ---------- 🎫 열람권 → 게임머니 교환 모달 (게임 안·로비 어디서든) ---------- */
-    function closeExchange() { if (exchEl && exchEl.parentNode) exchEl.parentNode.removeChild(exchEl); exchEl = null; }
-    function openExchange(gameArg) {
-      if (appMode()) return;
-      if (gameArg) { try { setReturnGame(gameArg); } catch (e0) {} }
-      closeExchange();
-      ensure();
-      var tks = tickets();
-      var box = KP.h('div', { class: 'roommodal roommodal--exchange', role: 'dialog', 'aria-modal': 'true', 'data-nyang-exchange-modal': '1' });
-      box.appendChild(KP.h('button', { class: 'roommodal__x', type: 'button', 'aria-label': KP.t('bigClose'), onclick: closeExchange }, '✕'));
-      box.appendChild(KP.h('h2', { class: 'roommodal__h', text: KP.t('nyangExchangeTitle') }));
-      var balEl = KP.h('div', { class: 'roommodal__bal', 'data-nyang-exchange-bal': '1', text: KP.t('nyangBalance', { n: fmt(bal()) }) });
-      box.appendChild(balEl);
-      var tkLine = KP.h('div', { class: 'roommodal__tk', 'data-nyang-exchange-tk': '1', text: KP.t('nyangTicketCount', { n: tks }) });
-      box.appendChild(tkLine);
-      box.appendChild(KP.h('p', { class: 'roommodal__sub', text: KP.t('nyangExchangeNote') }));
-      /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널 ① PWA 바탕화면 추가 3종 보상 CTA (티켓 0장이면 funnelCard 안에 포함 · tks>=1 일 때만 단독) */
-      try { if (tks >= 1 && window.KPInstallReward && KPInstallReward.cta) { var ircC = KPInstallReward.cta('game'); if (ircC) box.appendChild(ircC); } } catch (eIRC) {}
-      var row = KP.h('div', { class: 'roommodal__btns' });
-      /* 2026-12-22 — 열람권 0장 안내: 모달 뒤(z-index 99)에 가려 안 보이던 토스트와 별개로,
-         교환 버튼 바로 아래에 눈에 띄는 경고 박스(role=alert)로도 반드시 보이게 한다. */
-      var msgEl = KP.h('div', { class: 'roommodal__msg roommodal__err' + (tks < 1 ? ' is-on' : ''), role: 'alert', 'aria-live': 'assertive', 'data-nyang-exchange-msg': '1', text: tks < 1 ? '⚠️ ' + KP.t('nyangNoTicket') : '' });
-      /* 하던 게임 복귀 미니카드 (세션 kp_nyang_return_game 에 게임 id/현지어 이름/아이콘이 있으면) — 잔고가 충분할 때만 초록 버튼으로 */
-      var retInfo = returnGameInfo();
-      var retBtn = null;
-      if (retInfo && retInfo.id) {
-        var rIco = KP.h('span', { class: 'nyret__ico', 'aria-hidden': 'true' });
-        if (retInfo.img) rIco.appendChild(KP.h('img', { src: retInfo.img, alt: '', width: '34', height: '34' }));
-        else rIco.textContent = retInfo.icon || '🎮';
-        retBtn = KP.h('button', { class: 'nyret', type: 'button', 'data-nyang-return-game': '1', 'data-return-game-id': retInfo.id, 'data-return-game-title': retInfo.title }, [
-          rIco,
-          KP.h('span', { class: 'nyret__tx' }, [
-            KP.h('span', { class: 'nyret__name', text: retInfo.title }),
-            KP.h('span', { class: 'nyret__go', text: ' · ' + KP.t('nyangReturnGo') })
-          ])
-        ]);
-        retBtn.addEventListener('click', function () {
-          ssSet(K_RET, null); ssSet(K_NEED, null);
-          closeExchange();
-          try { if (KP.games && KP.games[retInfo.id] && KP.openGame) KP.openGame(retInfo.id); } catch (eG) {}
-        });
-      }
-      function refreshRet() {
-        if (!retBtn) return;
-        var min = 5;
-        try { if (KP.room && KP.room.minStake) min = KP.room.minStake(retInfo.id) || 5; } catch (eM) {}
-        var ok = bal() >= min;
-        retBtn.hidden = !ok; try { retBtn.style.display = ok ? '' : 'none'; } catch (eR) {}
-        retBtn.setAttribute('data-ready', ok ? '1' : '0');
-      }
-      refreshRet();
-      var exBtn = KP.h('button', { class: 'btn ' + (tks >= 1 ? 'btn--gold' : 'btn--ghost'), type: 'button', 'data-nyang-exchange': '1', 'data-has-ticket': tks >= 1 ? '1' : '0', onclick: async function () {
-        if (exBtn.getAttribute('data-kp-busy') === '1') return;
-        try { exBtn.setAttribute('data-kp-busy', '1'); exBtn.disabled = true; setTimeout(function () { try { exBtn.removeAttribute('data-kp-busy'); exBtn.disabled = false; } catch (eBg) {} }, 800); } catch (eBg0) {}
-        if (await exchangeTicket()) {
-          if (!window.KPTicketPet && !(window.KPGameExchange && KPGameExchange.shown && KPGameExchange.shown('to_nyang'))) KP.toast(KP.t('nyangExchangeOk'));
-          var n2 = tickets();
-          balEl.textContent = KP.t('nyangBalance', { n: fmt(bal()) });
-          tkLine.textContent = KP.t('nyangTicketCount', { n: n2 });
-          msgEl.textContent = ''; msgEl.className = 'roommodal__msg roommodal__err';
-          exBtn.className = 'btn ' + (n2 >= 1 ? 'btn--gold' : 'btn--ghost');
-          exBtn.setAttribute('data-has-ticket', n2 >= 1 ? '1' : '0');
-          refreshRet();
-          refresh();
-        } else {
-          /* 열람권이 없을 때: 토스트(최상위 z-index) + 모달 안 경고 박스를 동시에 표시 */
-          msgEl.textContent = window.KPGameExchange ? window.KPGameExchange.error() : KP.t('nyangNoTicket');
-          msgEl.className = 'roommodal__msg roommodal__err is-on';
-          try { msgEl.classList.remove('is-nope'); void msgEl.offsetWidth; msgEl.classList.add('is-nope'); } catch (eS) {}
-          try { exBtn.setAttribute('data-nope', '1'); exBtn.setAttribute('aria-describedby', 'kp-nyx-msg'); } catch (eA) {}
-          try { var tk2 = tickets(); tkLine.textContent = KP.t('nyangTicketCount', { n: tk2 }); } catch (eT) {}
-        }
-      } }, KP.t('nyangExchange'));
-      row.appendChild(exBtn);
-      try { msgEl.setAttribute('id', 'kp-nyx-msg'); } catch (eI) {}
-      row.appendChild(msgEl);
-      if (retBtn) row.appendChild(retBtn);
-      row.appendChild(KP.h('a', { class: 'btn btn--book', href: storeUrl(), rel: 'noopener', 'data-nyang-books': '1', onclick: function () { markNeedCharge(); } }, KP.t('allInBooks')));
-      /* ::KP_INSTALL_REWARD_20261223:: ② 친구 초대 · ③ 광고 없음 구독(통합 sub-modal) — tks>=1 일 때만 (0장이면 funnelCard 가 담당) */
-      if (tks >= 1) {
-        row.appendChild(KP.h('button', { class: 'btn btn--ghost', type: 'button', 'data-nyang-invite': '1', onclick: function () { try { if (window.KTlLoop && KTlLoop.share) KTlLoop.share(); } catch (e0) {} } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv = KTlLoop.t('shareT'); if (sv) return sv; } } catch (e) {} return '💌'; })()));
-        row.appendChild(KP.h('button', { class: 'btn btn--vip', type: 'button', 'data-nyang-sub': '1', onclick: function () { try { if (KP.track) KP.track('sub_cta_click', { from: 'nyang_exchange', lang: KP.lang }); } catch (e1) {} if (window.KPSub && window.KPSub.open && window.KPSub.open()) return; location.href = subUrl(); } }, (function () { try { if (window.KTlLoop && KTlLoop.t) { var sv2 = KTlLoop.t('subB'); if (sv2) return sv2; } } catch (e) {} return KP.t('vipGo'); })()));
-      }
-      box.appendChild(row);
-      /* PR#103 — 역방향 환전(냥→열람권) 폐지 → 비환금 '냥 상점' 입구로 교체 */
-      box.appendChild(KP.h('p', { class: 'roommodal__sub', 'data-nyang-shop-note': '1', text: KP.t('nyangShopNote') }));
-      box.appendChild(KP.h('button', { class: 'btn btn--gold', type: 'button', 'data-nyang-shop': '1', onclick: function () { try { if (KP.nyangShop && KP.nyangShop.open) KP.nyangShop.open(); } catch (eSh) {} } }, KP.t('nyangShopOpen')));
-      /* 열람권 0장일 때만 보이는 '다음 할 일' 한 단계 카드 (① 이메일 → ② 미션 → ③ 초대·공유) */
-      try { box.appendChild(funnelCard()); } catch (eF) {}
-      box.appendChild(KP.h('button', { class: 'btn btn--ghost roommodal__close', type: 'button', onclick: closeExchange }, KP.t('bigClose')));
-      exchEl = KP.h('div', { id: 'kp-nyang-exchange', class: 'roommodal-back' }, box);
-      exchEl.addEventListener('click', function (e) { if (e.target === exchEl) closeExchange(); });
-      document.body.appendChild(exchEl);
-      try { if (KP.track) KP.track('nyang_exchange_open', { lang: KP.lang, tickets: tks }); } catch (e) {}
-    }
-
-    return { KEY: K_NYANG, STARTER: STARTER, PASS_UNITS: PASS_UNITS, DAILY_CHECKIN: DAILY_CHECKIN, STREAK7_BONUS: STREAK7_BONUS, COMEBACK_BONUS: COMEBACK_BONUS, STAGE_PARTICIPATE: STAGE_PARTICIPATE, EXCHANGE_DAILY_CAP: EXCHANGE_DAILY_CAP, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, mode: mode,
+    return { KEY: K_NYANG, STARTER: STARTER, DAILY_CHECKIN: DAILY_CHECKIN, STREAK7_BONUS: STREAK7_BONUS, COMEBACK_BONUS: COMEBACK_BONUS, STAGE_PARTICIPATE: STAGE_PARTICIPATE, VIP_PERIOD: VIP_PERIOD, VIP_CAP: VIP_CAP, mode: mode,
       dailyCheckin: dailyCheckin, vipRefill: vipRefill, vipInstantTopUp: vipInstantTopUp, vipNextMs: vipNextMs, vipShareBonus: vipShareBonus, vipShareLeftToday: vipShareLeftToday,
       load: load, ensure: ensure, bal: bal, total: total, setBal: setBal, add: add, sub: sub, fmt: fmt, fmtShort: fmtShort, fmtSigned: fmtSigned, applyServer: nyApplyServerBalance,
-      tickets: tickets, isVip: isVip, subUrl: subUrl, storeUrl: storeUrl, exchangeTicket: exchangeTicket, afterExchange: afterExchange,
-      exchangeUsedToday: exchangeUsedToday, exchangeLeftToday: exchangeLeftToday, sellUsedToday: sellUsedToday, sellLeftToday: sellLeftToday, exchangeToTicket: exchangeToTicket, stagePlayLeftToday: stagePlayLeftToday, stagePlayBonus: stagePlayBonus,
-      refresh: refresh, onChange: onChange, openExchange: openExchange, closeExchange: closeExchange,
-      funnelCard: funnelCard, funnelState: funnelState, markNeedCharge: markNeedCharge, needCharge: needCharge,
-      setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta, __bootAuto: bootAuto,
+      isVip: isVip, subUrl: subUrl, storeUrl: storeUrl,
+      stagePlayLeftToday: stagePlayLeftToday, stagePlayBonus: stagePlayBonus,
+      refresh: refresh, onChange: onChange,
+      markNeedCharge: markNeedCharge, needCharge: needCharge,
+      setReturnGame: setReturnGame, returnGameInfo: returnGameInfo, returnGame: returnGame, gameMeta: gameMeta,
        syncServer: nyServerBoot, serverSync: nyServerSync, serverFetch: nyFetch };
   })();
   /* 자동 충전 감시 시작 (DOM 준비 후) */
   function __tlBoot() {
-    try { KP.nyang.__bootAuto && KP.nyang.__bootAuto(); } catch (e) {}
     try { KP.nyang.syncServer && KP.nyang.syncServer(); } catch (e0s) {}
     try { KP.nyang.dailyCheckin && KP.nyang.dailyCheckin(); } catch (e1) {}
     try { KP.nyang.vipRefill && KP.nyang.vipRefill(); } catch (e2) {}

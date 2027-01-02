@@ -1057,11 +1057,14 @@
       document.body.removeChild(ta);
     } catch (e) {}
   }
+  var ZERO_BADGE = {"ko": "무료", "en": "Free", "ja": "無料", "zh": "免費", "de": "Gratis", "fr": "Gratuit", "es": "Gratis"};
+  var WEB_READ = {"ko": "전권 무료 보기", "en": "Read the full book free", "ja": "全編無料で読む", "zh": "免費閱讀全書", "de": "Ganzes Buch kostenlos lesen", "fr": "Lire le livre en entier gratuitement", "es": "Leer el libro completo gratis"};
+  var WEB_SAVE = {"ko": "무료 저장", "en": "Save for free", "ja": "無料で保存", "zh": "免費儲存", "de": "Kostenlos speichern", "fr": "Enregistrer gratuitement", "es": "Guardar gratis"};
   function shareMember(lang) {
     var m = state.member;
     if (!m || !m.referral_link) return false;
     var ui = UI(lang);
-    var text = m.referral_share_text || String(ui.share_text || "").replace("{link}", m.referral_link);
+    var text = WEB_READ[lang];
     return nativeShareOrCopy(text, m.referral_link, lang);
   }
 
@@ -1144,11 +1147,11 @@
     return REF_ABUSE_NOTE[lang] || REF_ABUSE_NOTE.ko;
   }
   function refAbuseNoteHtml(lang) {
-    return '<p class="km-ref-abuse" data-km-ref-abuse="1" style="margin:6px 0 0;font-size:12.5px;line-height:1.55;font-weight:600;color:#5B4310;background:#FFF9EC;border:1px solid #E8D4A0;border-radius:8px;padding:6px 9px;white-space:pre-line">' + esc(refAbuseNote(lang)) + '</p>';
+    return "";
   }
   function refHeadlineText(lang) {
     lang = normalizeGateLang(lang || htmlLang());
-    return REF_HEADLINE[lang] || REF_HEADLINE.ko;
+    return WEB_SAVE[lang];
   }
   function refHeadlineHtml(lang) {
     return '<p class="km-ref-headline" data-km-ref-headline="1">' + esc(refHeadlineText(lang)) + "</p>";
@@ -1156,7 +1159,7 @@
   function gateInviteShareHtml(lang, code, link, text) {
     if (!link) return "";
     var enc = encodeURIComponent;
-    var full = (text && text.indexOf(link) >= 0) ? text : ((text || "") + " " + link);
+    var full = WEB_READ[lang] + " " + link;
     var ui = UI(lang);
     var kinds = GATE_SHARE[lang] || GATE_SHARE.ko;
     function a(kind, label, href) {
@@ -1188,15 +1191,14 @@
       '</div>';
   }
   function keepCreditsHintHtml(lang) {
-    if (isLoggedIn() || pickleBonusLeft() < 1) return "";
-    return '<p class="km-keep-hint" data-km-keep-hint="1">' + esc(x("keep_credits_hint", lang)) + ' <button type="button" class="km-link" data-km-act="signup" data-km-lang="' + esc(lang) + '">' + esc(x("keep_credits_btn", lang)) + '</button></p>';
+    return "";
   }
 
   function referralBlockHtml(lang) {
     lang = normalizeGateLang(lang || htmlLang());
     var mm = state.member || {};
     if (isLoggedIn() && mm.referral_link) {
-      var stx = mm.referral_share_text || String(UI(lang).share_text || "").replace("{link}", mm.referral_link);
+      var stx = WEB_READ[lang];
       var icode = mm.referral_code || (String(mm.referral_link).match(/[?&]ref=([^&#]+)/) || [])[1] || "";
       return gateInviteShareHtml(lang, icode, mm.referral_link, stx);
     }
@@ -1314,13 +1316,7 @@
   }
 
   function viewSignup(ctx, lang) {
-    var NLGIFT_SIGNUP = { ko: '주 1회(7일마다) 무료 소식 + 들어오실 때마다 무료 열람권 1장 매번 지급!',
-      en: 'Free weekly news (every 7 days) + a free book pass every time you come in!',
-      ja: '週1回（7日ごと）のお得な情報 ＋ ご訪問のたびに無料閲覧券1枚を毎回プレゼント！',
-      zh: '每 7 天一次免費好康 ＋ 每次回來都送免費閱覽券 1 張！',
-      de: 'Kostenlose Neuigkeiten 1× pro Woche (alle 7 Tage) + jedes Mal, wenn Sie vorbeischauen, ein kostenloser Lesepass!',
-      fr: 'Des nouvelles gratuites 1 fois par semaine (tous les 7 jours) + un pass de lecture gratuit à chaque visite !',
-      es: 'Novedades gratis 1 vez por semana (cada 7 días) + ¡un pase de lectura gratuito cada vez que entres!' };
+    var NLGIFT_SIGNUP = WEB_READ;
     var ui = UI(lang);
     var notice = (ctx && ctx.from === "copy-link")
       ? '<p class="km-copylogin-notice" role="status" data-km-copy-notice="1" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF4E8;color:#7A3410;font-size:13.5px;font-weight:800;line-height:1.5">' + esc(x("copy_login_notice", lang)) + '</p>'
@@ -1331,7 +1327,7 @@
     }).join("");
 
     var __tlg = !!(ctx && ctx.from === "ticket_login_gate");
-    var __TLG = {"ko": ["열람권 사용 전 무료 로그인", "지금 갖고 계신 열람권으로 책을 열어 내 보관함에 안전하게 저장하려면 먼저 무료 로그인(6자리 간편번호 · 비밀번호 없음)해 주세요. 로그인하시면 바로 전권이 열립니다!"], "en": ["Free login before using your book pass", "To open the book with the pass you already have and save it safely to My Library, please log in free first (6-digit quick PIN — no password). You can open the whole book right after logging in!"], "ja": ["閲覧券を使う前に無料ログイン", "今お持ちの閲覧券で本を開き、マイ保管庫に安全に保存するには、先に無料ログイン（6桁の暗証番号・パスワード不要）してください。ログイン後すぐに全文が開きます！"], "zh": ["使用閱覽券前請先免費登入", "想用您手上的閱覽券開書並安全存到我的收藏庫，請先免費登入（6 位數簡易密碼・免密碼）。登入後就能馬上開啟全書！"], "de": ["Kostenlos anmelden, bevor Sie Ihren Lesepass nutzen", "Um das Buch mit Ihrem vorhandenen Lesepass zu öffnen und sicher in „Meine Sammlung“ zu speichern, melden Sie sich bitte zuerst kostenlos an (6-stellige PIN – kein Passwort). Danach ist das ganze Buch sofort offen!"], "fr": ["Connexion gratuite avant d’utiliser votre passe", "Pour ouvrir le livre avec le passe que vous avez déjà et l’enregistrer en sécurité dans Ma bibliothèque, connectez-vous d’abord gratuitement (code PIN à 6 chiffres — sans mot de passe). Le livre s’ouvre aussitôt après la connexion !"], "es": ["Inicia sesión gratis antes de usar tu pase", "Para abrir el libro con el pase que ya tienes y guardarlo en Mi biblioteca, primero inicia sesión gratis (PIN de 6 dígitos, sin contraseña). ¡El libro completo se abre al instante!"]};
+    var __TLG = {}; __TLG[lang] = [WEB_SAVE[lang], WEB_READ[lang]];
     var __tlgT = __TLG[lang] || __TLG.ko;
     var __tlgBox = __tlg ? '<div class="km-tlg" data-km-tlg="1" role="status" style="margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid #E8590C;background:#FFF7ED;color:#0F172A;font-size:13.5px;font-weight:700;line-height:1.55"><b style="display:block;font-size:15px;color:#9A3412;margin-bottom:4px">' + esc(__tlgT[0]) + '</b><span>' + esc(__tlgT[1]) + '</span></div>' : '';
     var __nlgBox = '<p class="km-nlgift-note" data-km-nlgift="1" role="note" style="margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1.5px solid #F59E0B;background:#FFFBEB;color:#7C2D12;font-size:13.5px;font-weight:800;line-height:1.5;text-align:center">🎁 ' + esc(NLGIFT_SIGNUP[lang] || NLGIFT_SIGNUP.ko) + '</p>';
@@ -1358,8 +1354,8 @@
       '<button type="button" class="km-btn km-btn--ghost km-btn--block km-signup-login" data-km-act="find">✉️ ' + esc(x("email_login", lang)) + "</button>";
   }
 
-  var balanceInfo={"ko":"로그인 후 내 계정에서 열람권 잔액을 확인하세요.","en":"Sign in to check your pass balance in your account.","ja":"ログイン後、マイアカウントで閲覧券の残数を確認できます。","zh":"登入後即可在「我的帳號」查看剩餘閱覽券。","de":"Nach der Anmeldung sehen Sie Ihre Lesepässe in Ihrem Konto.","fr":"Connectez-vous pour consulter votre solde de pass dans votre compte.","es":"Inicia sesión para consultar tus pases disponibles en tu cuenta."},registrationLabel={"ko":"무료 가입 계속하기","en":"Continue with free sign-up","ja":"無料登録を続ける","zh":"繼續免費註冊","de":"Kostenlos weiter zur Anmeldung","fr":"Poursuivre mon inscription gratuite","es":"Continuar con el registro gratuito"},registrationSteps={"ko":"이메일과 관심 분야를 입력하고 필수 항목에 동의한 뒤 6자리 PIN을 설정하세요. 이미 가입했다면 아래에서 로그인하세요.","en":"Enter your email, choose your interests and review the required consents. Next, set a 6-digit PIN. Already a member? Sign in below.","ja":"メールアドレスと興味のある分野を入力し、必須項目に同意のうえ、6桁の暗証番号を設定してください。登録済みの方は下からログインできます。","zh":"請填寫電子信箱、選擇感興趣的主題並確認必填的同意事項，接著設定 6 位數密碼。已經註冊了嗎？請在下方登入。","de":"Geben Sie Ihre E-Mail-Adresse an, wählen Sie Ihre Interessen und prüfen Sie die erforderlichen Einwilligungen. Legen Sie anschließend eine sechsstellige PIN fest. Bereits registriert? Melden Sie sich unten an.","fr":"Indiquez votre adresse e-mail, choisissez vos centres d’intérêt et vérifiez les consentements requis. Créez ensuite un code à 6 chiffres. Déjà inscrit ? Connectez-vous ci-dessous.","es":"Introduce tu correo, elige tus intereses y revisa los consentimientos obligatorios. Después, crea un PIN de 6 dígitos. Si ya tienes cuenta, inicia sesión abajo."};
-  var AIM_TXT={"ko":{"badge":"게임의 모든 잠금 해제","title":"피클","desc":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.","btn":"미션 시작","done":"보상을 받았어요","aux":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요."},"en":{"badge":"Unlock all game levels","title":"Pickle AI","desc":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","btn":"Start mission","done":"Reward received","aux":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like."},"ja":{"badge":"全ゲームの全難易度を解放","title":"ピクル AI","desc":"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","btn":"ミッションを始める","done":"特典を受け取りました","aux":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。"},"zh":{"badge":"解鎖所有遊戲的全部難度","title":"{partner}","desc":"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。","btn":"開始任務","done":"已領取獎勵","aux":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。"},"de":{"badge":"Alle Spielstufen freischalten","title":"{partner}","desc":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","btn":"Aufgabe starten","done":"Belohnung erhalten","aux":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen."},"fr":{"badge":"Débloquer tous les niveaux de jeu","title":"{partner}","desc":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","btn":"Lancer la mission","done":"Récompense reçue","aux":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez."},"es":{"badge":"Desbloquea todos los niveles de juego","title":"{partner}","desc":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","btn":"Empezar misión","done":"Premio recibido","aux":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."}};
+  var balanceInfo = WEB_READ;
+  var AIM_TXT = {}; Object.keys(WEB_SAVE).forEach(function (l) { AIM_TXT[l] = {done:WEB_SAVE[l]}; });
 
 
 
@@ -1396,43 +1392,8 @@
 
 
 
-  function aiMissionCfg(lang) {
-    lang = normLang(lang);
-    if (/^(ko|en|ja)$/.test(lang))return {"ko":{"partner":"피클","url":"https://pickle.com/i/QB4RWFP2K5KR"},"en":{"partner":"Pickle AI","url":"https://pickle.com/i/QB4RWFP2K5KR"},"ja":{"partner":"ピクル AI","url":"https://pickle.com/i/QB4RWFP2K5KR"},"zh":{"partner":"合作夥伴","url":"https://pickle.com/i/QB4RWFP2K5KR"},"de":{"partner":"Partner","url":"https://pickle.com/i/QB4RWFP2K5KR"},"fr":{"partner":"Partenaire","url":"https://pickle.com/i/QB4RWFP2K5KR"},"es":{"partner":"Colaborador","url":"https://pickle.com/i/QB4RWFP2K5KR"}}[lang];
-
-
-
-
-    var g = globalAiOffer(lang);
-    if (g && g.url) return { url: g.url, partner: g.partner || g.name || "Partner", offer: g };
-    return null;
-  }
-  function aiMissionCardHtml(lang) {
-    lang = normLang(lang);
-    var cfg = aiMissionCfg(lang);
-    if(!cfg || (location.pathname.startsWith('/read/')&&!cfg.offer))return '';
-    var t = AIM_TXT[lang] || AIM_TXT[fallbackLang(lang)] || AIM_TXT.ko;
-    var done = missionAiDone();
-    var of = cfg.offer || null;
-    var title=cfg.partner,desc=t.desc,btn=t.btn;
-
-
-    var pool = offerPoolFor(lang);
-    var rot = (lang !== "ko" && pool.length > 1)
-      ? '<button type="button" class="km-aimis__more" data-km-act="offer-rotate" data-km-offer-lang="' + esc(lang) + '" data-km-offer-rotate="1">' + esc(OFFER_MORE_TXT[lang] || OFFER_MORE_TXT.en) + '</button>'
-      : '';
-    var linkAttrs = (!of)
-      ? 'data-mz-pickle-link="1" data-km-ai-link="1"'
-      : 'data-mz-pickle-link="1" data-mz-global-ai="1" data-km-offer-id="' + esc((of && of.id) || cfg.partner) + '" data-km-ai-link="1"';
-    return '<section class="km-mcard km-aimis' + (done ? " is-done" : "") + '" id="km-ai-mission" data-km-ai-mission="1" data-km-offer-id="' + esc((of && of.id) || cfg.partner) + '">' +
-      '<span class="km-aimis__badge">' + esc(t.badge) + '</span>' +
-      '<h2 class="km-aimis__title">' + esc(title) + '</h2>' +
-      '<p class="km-aimis__desc">' + esc(desc) + '</p>' +
-      (done ? '<p class="km-aimis__done">' + esc(t.done) + '</p>'
-            : '<a class="km-aimis__btn" href="' + esc(cfg.url) + '" target="_blank" rel="noopener sponsored" ' + linkAttrs + '>' + esc(btn) + '</a>') +
-      (done ? '' : rot) +
-      '</section>';
-  }
+  function aiMissionCfg() { return null; }
+  function aiMissionCardHtml() { return ""; }
 
   var OFFER_DONE_KEY = ("korenart_offer_done_v1" + '_' + currentLang());
   var OFFER_DONE_TTL = 60 * 24 * 60 * 60 * 1000;
@@ -1520,20 +1481,9 @@
       if (rw) { var out = document.createElement("div"); out.innerHTML = refWelcomeInnerHtml(lang); rw.innerHTML = out.innerHTML; }
     } catch (e) {}
   }
-  function aimAuxLabelHtml(lang) {
-    var t = AIM_TXT[normLang(lang)] || AIM_TXT[fallbackLang(normLang(lang))] || AIM_TXT.ko;
-    return '<p class="km-aimis__aux" data-km-aim-aux="1">' + esc(t.aux) + '</p>';
-  }
-
+  function aimAuxLabelHtml() { return ""; }
   function referralCardHtml(m, lang) {
-    var ui = UI(lang);
-    var link = m.referral_link || "";
-    var stext = m.referral_share_text || String(ui.share_text || "").replace("{link}", link);
-
-    return '<div class="km-both-box km-both-box--card"><b>' + esc(cx("both_title", lang)) + "</b><span>" + esc(cx("both_body", lang)) + "</span></div>" +
-      refHeadlineHtml(lang) +
-      gateInviteShareHtml(lang, "", link, stext) +
-      '<p class="km-note">' + esc(ui.referral_explain || "") + "</p>";
+    return refHeadlineHtml(lang) + gateInviteShareHtml(lang, "", m.referral_link, WEB_READ[lang]);
   }
 
   function viewDone(ctx, lang) {
@@ -1986,25 +1936,7 @@
     });
     return '<div class="km-vshare km-vshare--sub km-vshare--guest"><div class="km-vshare__btns">' + btns + "</div></div>";
   }
-  function creditSubHtml(lang) {
-    var S = CREDIT_SUB[lang] || CREDIT_SUB.ko;
-    if (isLoggedIn()) {
-      var mm = state.member || {};
-      var link = mm.referral_link || "";
-      var stx = mm.referral_share_text || String(UI(lang).share_text || "").replace("{link}", link);
-      var got = !!(mm.share_rewarded || shareRewardDoneLocal());
-      return '<div class="km-credit-sub" data-km-credit-sub="login">' +
-        '<span class="km-credit-sub__t">' + esc(S.lT) + "</span>" +
-        creditShareRowHtml(lang, link, stx) +
-        (got ? '<span class="km-credit-sub__done">' + esc(S.done) + "</span>" : "") +
-        '<span class="km-credit-sub__note">' + esc(S.note) + "</span></div>";
-    }
-    return '<div class="km-credit-sub" data-km-credit-sub="guest">' +
-      '<span class="km-credit-sub__t">' + esc(S.gT) + "</span>" +
-      '<button type="button" class="km-credit-sub__btn" data-km-act="signup" data-km-lang="' + esc(lang) + '" data-km-slug="' + esc(pathInfo().slug || "") + '">' + esc(S.gB) + "</button>" +
-      guestCreditShareRowHtml(lang) +
-      '<span class="km-credit-sub__note">' + esc(S.note) + "</span></div>";
-  }
+  function creditSubHtml(lang) { return referralBlockHtml(lang); }
 
   function shareRewardDoneLocal(){return Number((state.member||{}).referral_count)>0} function armShareReward(lang,kind,task){if(task)Promise.resolve(task).catch(function(){})} function settleShareReward(){}
 
@@ -2280,11 +2212,7 @@
   }
   function readingRewardReady() { return missionEmailDone() && missionAiDone() && missionShareDone(); }
   var rrPendingShown = false;
-  function missionChecklistHtml(lang) {
-    var t = MISSION_TXT[lang] || MISSION_TXT.ko;
-    function chip(ok, label) { return '<span class="km-uxhub__m ' + (ok ? 'on' : '') + '">' + (ok ? '✓' : '·') + ' ' + label + '</span>'; }
-    return '<p class="km-uxhub__ms">' + chip(missionAiDone(), t.m2) + chip(missionEmailDone(), t.m1) + chip(missionShareDone(), t.m3) + '</p>';
-  }
+  function missionChecklistHtml() { return ""; }
   var readingQueue = Promise.resolve();
   function rewardScreenRead(d) {
     if (!d || !d.slug || !d.key || !isLoggedIn() || !state.member) return;
@@ -2318,31 +2246,9 @@
   function pickleUnlockedSlug(slug) {
     try { return !!(window.KorenartGate && window.KorenartGate.pickleUnlocked && window.KorenartGate.pickleUnlocked(slug)); } catch (e) { return false; }
   }
-  var KP_GATE_EARN_TXT = {"ko":"🎫 무료 열람권 받고 바로 전체 보기","en":"🎫 Get a free pass and read it all","ja":"🎫 無料閲覧券を受け取って全文読む","zh":"🎫 領取免費閱覽券，立即讀全書","de":"🎫 Gratis-Lesepass holen und alles lesen","fr":"🎫 Obtenir un pass gratuit et tout lire","es":"🎫 Consigue un pase gratis y lee todo"};
   function renderGateCreditCta() {
     var b = document.getElementById("mz-gate-credit-cta");
-    if (!b) return;
-    var n = totalFreeLeft();
-    var locked = !(window.KorenartGate && window.KorenartGate.isUnlocked && window.KorenartGate.isUnlocked());
-    if (n >= 1 && locked) {
-      if (b.getAttribute("data-km-armed") === "1") return;
-      var lang = normalizeGateLang(htmlLang());
-      var slug = pathInfo().slug || state.readerSlug || "";
-      b.hidden = false;
-      b.textContent = String(CREDIT_CTA[lang] || CREDIT_CTA.ko).replace(/\{N\}/g, String(n)).replace(/\{M\}/g, String(Math.max(0, n - 1)));
-      b.setAttribute("data-km-slug", slug);
-      delete b.dataset.kmEarn;
-      b.style.display='';
-      b.setAttribute("data-km-left", String(n));
-    } else if (locked) {
-      disarmCreditCta(b);
-      b.hidden=false; b.style.display='';
-      b.dataset.kmEarn='1'; b.dataset.kmAct='credit-cta';
-      delete b.dataset.kmLeft;
-      b.textContent=KP_GATE_EARN_TXT[currentLang()]||KP_GATE_EARN_TXT.ko;
-    } else {
-      b.hidden = true;
-    }
+    if (b) b.hidden = true;
   }
 
   var OPEN_READER_TXT = {
@@ -2399,62 +2305,12 @@
     fr:['À lire gratuitement !','Inscription gratuite par e-mail','Vous avez utilisé un pass gratuit. Vous pouvez maintenant lire le livre en entier !'],
     es:['¡Léalo gratis!','Registro gratuito por correo','Has usado un pase gratuito. ¡Ya puedes leer el libro entero!']
   };
-  /* 2026-12-28 PR#103E · E-05 (#99981) — '무료 열람권 받고 바로 전체 보기' 가 책 메인(/store/{lang}/)으로
-     이탈하던 버그 완치: 실제 열람권 획득 허브로 직행한다.
-     우선순위 ① 미완료 미션 → ② 친구 초대(#km-invite-hub) → ③ 출석 체크(#g5-stamp) → ④ 열람권 모달 폴백. 7개국 공용. */
-  var KP_EARN_HUB_TXT = {
-    ko: "여기서 무료 열람권을 받아요",
-    en: "Collect your free book pass here",
-    ja: "ここで無料閲覧券を受け取れます",
-    zh: "在這裡領取免費閱覽券",
-    de: "Hier erhalten Sie Ihren Gratis-Lesepass",
-    fr: "Obtenez ici votre pass de lecture gratuit",
-    es: "Consigue aquí tu pase de lectura gratis"
-  };
-  function kpEarnHl(el) {
-    if (!el) return;
-    try { el.classList.remove('kp-earn-hl'); void el.offsetWidth; el.classList.add('kp-earn-hl'); } catch (e) {}
-    try { setTimeout(function () { el.classList.remove('kp-earn-hl'); }, 1900); } catch (e2) {}
-  }
-  function kpEarnScroll(el, lang) {
-    if (!el) return false;
-    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-    kpEarnHl(el);
-    try { toast(KP_EARN_HUB_TXT[normLang(lang)] || KP_EARN_HUB_TXT.ko, 3600); } catch (e3) {}
+  function openEarnHub() {
+    if (!window.KTlLoop) return false;
+    window.KTlLoop.openModal();
     return true;
   }
-  function openEarnHub(lang) {
-    lang = normLang(lang || currentLang());
-    /* ① 미완료 미션 카드 (계정 페이지 #km-ai-mission · 리더 게이트 #mz-gate-pickle-aux / #kp-gate-zero) */
-    var gate = document.getElementById('mz-gate');
-    if (gate) {
-      var gpk = gate.querySelector('#mz-gate-pickle-aux');
-      var gz = gate.querySelector('#kp-gate-zero [data-kp-zero="c1"]');
-      var gf = gate.querySelector('#mz-gate-offer-friend');
-      var auxOpen = gpk && gpk.style.display !== 'none' && gpk.offsetParent !== null && !gpk.hidden && gpk.querySelector('a,button');
-      if (auxOpen) { return kpEarnScroll(gpk, lang); }
-      if (gz) { try { gz.click(); } catch (eG) {} }
-      if (gf) { return kpEarnScroll(gf, lang); }
-    }
-    var mission = document.getElementById('km-ai-mission');
-    if (mission && !mission.classList.contains('is-done')) { return kpEarnScroll(mission, lang); }
-    /* ② 친구 초대 섹션 (계정 페이지 신설 #km-invite-hub) */
-    var invite = document.getElementById('km-invite-hub');
-    if (invite) { return kpEarnScroll(invite, lang); }
-    /* ③ 출석 체크 도장판 — 같은 페이지에 있으면 스크롤, 없으면 스토어 허브(7/7 #g5-stamp 존재)로 이동 */
-    var stamp = document.getElementById('g5-stamp') || document.getElementById('g5-stamp-shop');
-    if (stamp) { return kpEarnScroll(stamp, lang); }
-    try { location.href = 'https://korenart.kr/store/' + (lang === 'ko' ? '' : lang + '/') + '#g5-stamp'; return true; } catch (eL) {}
-    /* ④ 폴백 — 열람권 모달 */
-    if (window.KTlLoop && typeof window.KTlLoop.openModal === 'function') { window.KTlLoop.openModal(); return true; }
-    try { toast(x('service_pending', lang)); } catch (eT) {}
-    return false;
-  }
-  function earnBookPass(lang) {
-    if (!isLoggedIn()) { openModal('find',{lang:lang,from:'ticket_login_gate'}); return; }
-    if (window.KTlLoop && typeof window.KTlLoop.openModal === 'function') window.KTlLoop.openModal();
-    else toast(x('service_pending',lang));
-  }
+  function earnBookPass() { return openEarnHub(); }
   function bookReceipt(data,slug,lang) {
     var target=readerPathFor(slug), token=state.token, start=location.href;
     try {
@@ -2479,61 +2335,16 @@
       });
     });
   }
-  function patchPdpFreeCta(mode, n, slug, lang) {
-    var a = document.querySelector(".pdp-hero__cta--free");
+  function patchPdpFreeCta(slug, lang) {
+    var a = document.querySelector('.pdp-hero__cta--free');
     if (!a) return;
-    var tb = document.getElementById("km-ticket-cta");
-    if (tb && tb.dataset.kmArmed==="1") {if(mode!=="done")return;disarmCreditCta(tb);}
-    if(!a.dataset.kpPreview){a.dataset.kpPreview=a.innerHTML;}
-    if(mode==="done"){
-      if(tb)tb.remove();
-      a.dataset.kpFull="1";
-      var label={ko:'전권 이어보기',en:'Continue reading',ja:'全編の続きを読む',zh:'繼續閱讀全書',de:'Weiterlesen',fr:'Reprendre la lecture',es:'Seguir leyendo'}[lang];
-      var main=a.querySelector("b");
-      if(main)main.textContent=label;else a.textContent=label;
-      var hint=a.querySelector("small");if(hint)hint.textContent="";
-      a.removeAttribute("data-km-act");a.removeAttribute("data-km-pdp-credit");
-      a.setAttribute("href",readerPathFor(slug));
-      return;
-    }
-    if(a.dataset.kpFull){a.innerHTML=a.dataset.kpPreview;delete a.dataset.kpFull;}
-    if (mode === "credit" || mode === "open" || mode === "earn") {
-      var tx = mode === "open" ? OPEN_READER_TXT[lang] : (PDP_TICKET_TXT[lang] || PDP_TICKET_TXT.en);
-      if (mode === "earn") tx={t:ticketFlowCopy[lang][0],s:ticketFlowCopy[lang][1]};
-      if (!tb) {
-        tb = document.createElement("a");
-        tb.id = "km-ticket-cta";
-        tb.className = "pdp-hero__btn pdp-hero__cta km-ticket-cta";
-        tb.setAttribute("href", readerPathFor(slug));
-        tb.innerHTML = '<span class="pdp-hero__ic" aria-hidden="true">🎟</span><span class="pdp-hero__tx"><b></b><small></small></span><span class="pdp-hero__go" aria-hidden="true">→</span>';
-        if (a.parentNode) a.parentNode.insertBefore(tb, a.nextSibling);
-      }
-      tb.style.display = "";
-      var b = tb.querySelector("b"), sm = tb.querySelector("small");
-      if (b) b.textContent = tx.t;
-      if (sm) sm.textContent = nfmt(tx.s, n);
-      if (mode === "open") {
-        tb.removeAttribute("data-km-act");
-        tb.removeAttribute("data-km-pdp-credit");
-        tb.setAttribute("data-km-slug", slug);
-        tb.setAttribute("href", readerPathFor(slug));
-        return;
-      }
-      tb.setAttribute("data-km-act", "credit-cta");
-      tb.setAttribute("data-km-slug", slug);
-      tb.setAttribute("data-km-pdp-credit", "1");
-      tb.setAttribute("href", readerPathFor(slug));
-      return;
-    }
-    if (tb) tb.style.display = "none";
-
-    if (a.getAttribute("data-km-orig-b") !== null) {
-      var ob = a.querySelector("b"), osm = a.querySelector("small");
-      if (ob) ob.textContent = a.getAttribute("data-km-orig-b");
-      if (osm) osm.textContent = a.getAttribute("data-km-orig-s");
-      a.removeAttribute("data-km-act"); a.removeAttribute("data-km-slug"); a.removeAttribute("data-km-pdp-credit"); a.removeAttribute("data-km-cta-mode");
-      if (a.getAttribute("data-km-orig-href")) a.setAttribute("href", a.getAttribute("data-km-orig-href"));
-    }
+    var main = a.querySelector('b') || a;
+    main.textContent = WEB_READ[lang];
+    var hint = a.querySelector('small');
+    if (hint) hint.textContent = '';
+    a.href = readerPathFor(slug);
+    a.removeAttribute('data-km-act');
+    a.removeAttribute('data-km-pdp-credit');
   }
 
   var productAccess=null;
@@ -2566,13 +2377,7 @@
     checkProductAccess(pi);
     var old = document.getElementById("km-credit-cta-top");
     if (old && old.parentNode) old.parentNode.removeChild(old);
-    var n = totalFreeLeft();
-    var fl = bookFlags(pi.slug, pi.lang);
-
-    var owned = !!(isLoggedIn() && state.member && (state.member.owned_slugs || []).indexOf(pi.slug) >= 0);
-    var done = owned || (isLoggedIn() && state.member && (state.member.unlocked_slugs || []).indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug);
-    var mode = fl.openReader ? "open" : (done || coveredProduct(pi)) ? "done" : (fl.redeemable ? (n >= 1 ? "credit" : "earn") : "");
-    patchPdpFreeCta(mode, n, pi.slug, currentLang());
+    patchPdpFreeCta(pi.slug, currentLang());
   }
   function disarmCreditCta(el, except) {
     if (!el) {
@@ -2607,89 +2412,12 @@
     if(e.target.closest && e.target.closest('.mz-gate__x,.km-x,#km-overlay .km-close')) disarmCreditCta(null);
   },true);
   function doCreditCta(el) {
-    if (el.dataset.kmEarn==='1') {
-      /* PR#103E · E-05 — 게이트 밖(리더 페이지 CTA)은 openEarnHub 로: 0장이면 게이트를 열고 미션→친구초대→출석 순서로 안내.
-         게이트 안이면 #kp-gate-zero 1번 카드(미션) 우선, 미션 완료 상태면 친구 초대 카드로. */
-      var gate=document.getElementById('mz-gate');
-      if (!gate || !gate.contains(el)) {
-        if(window.KorenartGate) { try { KorenartGate.open(); } catch (eG0) {} }
-        openEarnHub(currentLang());
-        return;
-      }
-      var gpk0=gate.querySelector('#mz-gate-pickle-aux');
-      var auxOk=gpk0 && gpk0.style.display !== 'none' && gpk0.offsetParent !== null && !gpk0.hidden && gpk0.querySelector('a,button');
-      var target=(auxOk ? gpk0 : null) || gate.querySelector('#mz-gate-offer-friend') || gate.querySelector('#kp-gate-zero') || gpk0;
-      if(target) target.scrollIntoView({block:'start',behavior:'smooth'});
-      kpEarnHl(target && target.closest ? target.closest('#kp-gate-zero') || target : target);
-      return;
-    }
-    var lang = currentLang();
     var pi = pathInfo();
-    if (bookSpendPending) return;
-    if (coveredProduct(pi)) { location.href = readerPathFor(pi.slug); return; }
-    var slug = el.getAttribute("data-km-slug") || pi.slug || state.readerSlug || "";
-    if (!slug) return;
-    if (pi.type==="product" && el.id==="km-ticket-cta" && (!isLoggedIn() || memberCreditCount()<1)) {
-      earnBookPass(lang);return;
+    if (pi.type === 'product' && pi.slug) {
+      location.href = readerPathFor(pi.slug);
+    } else {
+      openEarnHub();
     }
-    if (!isLoggedIn()) { openModal("signup", { lang: currentLang(), from: "ticket_login_gate" }); return; }
-    if (el.getAttribute("data-km-busy") === "1") return;
-
-    /* ── 2단계 확인: 1차 클릭 = 무장(차감 0) ── */
-    if (!window.KP_ARM_TXT || memberCreditCount() < 1) return;
-    if ( el.getAttribute("data-km-armed") !== "1") {
-      var arm = KP_ARM_TXT[lang] || KP_ARM_TXT.ko;
-      var cur = memberCreditCount(), aft = Math.max(0, cur - 1);
-      el.setAttribute("data-km-armed", "1");
-      el.classList.add("is-armed");
-      disarmCreditCta(null,el);
-      var armTxt = String(arm.btn).replace(/\{N\}/g, String(cur)).replace(/\{M\}/g, String(aft));
-      var armB = el.querySelector(".pdp-hero__tx > b"), armSm = el.querySelector(".pdp-hero__tx > small");
-      if (armB) {
-        /* PR#103D — 3칸 그리드(아이콘·문장·화살표 span) 유지, 가운데 문장만 교체 (세로 1글자 깨짐 원인 제거) */
-        el.__kmArmTx = { b: armB, sm: armSm, bt: armB.textContent, st: armSm ? armSm.textContent : "" };
-        armB.textContent = armTxt.replace(/^🎫\s*/, "");
-        if (armSm) armSm.textContent = "";
-      } else {
-        el.__kmOriginal = Array.from(el.childNodes);
-        el.textContent = armTxt;
-      }
-      try { if (window.KPReact && KPReact.cue) KPReact.cue("book"); } catch (e1) {}
-      try { vaultBubble(String(arm.bubble)); } catch (e2) {}
-      /* PR#103D — 6초 자동 해제 제거: 잔고<1 · X 닫기 · 다른 책일 때만 해제 */
-      return;
-    }
-    if (el.getAttribute("data-km-armed") === "1") {   /* 2차 클릭 → 차감 진행 */
-      clearTimeout(el.__kmArmT);
-      disarmCreditCta(el);
-    }
-    /* PR#103D — 2차 클릭 즉시 '열고 있어요…' 로딩 문구 + 서버 응답까지 1회 잠금(연타 방지, 800ms 해제 제거) */
-    var busyTx = KP_BUSY_TXT[lang] || KP_BUSY_TXT.ko;
-    var busyB = el.querySelector(".pdp-hero__tx > b"), busySm = el.querySelector(".pdp-hero__tx > small");
-    var busyPrev = busyB ? { b: busyB.textContent, s: busySm ? busySm.textContent : "" } : { t: el.textContent };
-    try { el.setAttribute("data-km-busy", "1"); el.setAttribute("aria-busy", "true"); } catch (eB) {}
-    if (busyB) { busyB.textContent = busyTx; if (busySm) busySm.textContent = ""; }
-    else { el.textContent = busyTx; }
-    function busyOff() {
-      clearTimeout(el.__kmBusyT);
-      try { el.removeAttribute("data-km-busy"); el.removeAttribute("aria-busy"); } catch (eB2) {}
-      if (busyB) { busyB.textContent = busyPrev.b; if (busySm) busySm.textContent = busyPrev.s; }
-      else { el.textContent = busyPrev.t; }
-    }
-    clearTimeout(el.__kmBusyT);
-    el.__kmBusyT = setTimeout(busyOff, 15000);
-    if (memberCreditCount() >= 1) {
-      claimBook(slug, { reader: pi.type === "reader" }).then(function () {
-        busyOff();
-        try { refreshGates(); renderGateCreditCta(); mountProductCta(); } catch (e) {}
-      }, function () {
-        busyOff();
-        try { renderGateCreditCta(); mountProductCta(); } catch (e) {}
-      });
-      return;
-    }
-    busyOff();
-    renderGateCreditCta(); mountProductCta();
   }
 
   function doMemberPageSignup() {
@@ -2860,9 +2588,7 @@
   function navHtml(lang) {
     var ui = UI(lang);
 
-    var badge = "";
-    var tot = totalFreeLeft();
-    if (tot >= 1) badge = '<span class="km-credit" data-km-credit="1">' + esc(nfmt(x("nav_credit", lang), tot)) + "</span>";
+    var badge = '<span class="km-credit" data-km-credit="1">' + esc(ZERO_BADGE[lang]) + '</span>';
     if (isLoggedIn()) {
       return badge +
         '<a class="km-navbtn km-navbtn--me" href="/store/member/' + (lang === "ko" ? "" : esc(lang) + "/") + '">' + esc(ui.nav_member || "내 회원 정보") + "</a>" +
@@ -2922,41 +2648,8 @@
     var row = b.querySelector(".km-banner__row");
     if (!row) { row = document.createElement("div"); row.className = "km-banner__row"; b.appendChild(row); }
 
-    if (pathInfo().type === "main") { b.className = "km-banner"; b.setAttribute("aria-label", ""); b.setAttribute("data-km-banner-mode", "hidden"); b.style.display = "none"; row.innerHTML = ""; return; }
-    var tot = totalFreeLeft();
-    if (tot >= 1) {
-      var ctext = nfmt(cx("credits_banner", lang), tot);
-      b.className = "km-banner km-banner--credit";
-      b.setAttribute("aria-label", ctext);
-      b.setAttribute("data-km-banner-mode", "credit");
-      row.innerHTML = '<div class="km-banner__credit" id="km-credit-banner" data-km-credit-banner="1"><span class="km-banner__t"></span><a class="km-banner__pick" href="#catalog">↓</a></div>' + keepCreditsHintHtml(lang);
-      row.querySelector(".km-banner__t").textContent = ctext;
-      return;
-    }
-    if (isLoggedIn() || isAdFree()) {
-      b.className = "km-banner";
-      b.setAttribute("aria-label", "");
-      b.setAttribute("data-km-banner-mode", "hidden");
-      b.style.display = "none";
-      row.innerHTML = "";
-      return;
-    }
-
-    if (pathInfo().type === "main") {
-      b.className = "km-banner";
-      b.setAttribute("aria-label", "");
-      b.setAttribute("data-km-banner-mode", "hidden");
-      b.style.display = "none";
-      row.innerHTML = "";
-      return;
-    }
-    b.style.display = "";
-    b.className = "km-banner";
-    b.setAttribute("aria-label", UI(lang).signup_title || "");
-    b.setAttribute("data-km-banner-mode", "signup");
-    row.innerHTML = '<button type="button" class="km-banner__in" data-km-act="signup"><span class="km-banner__t"></span><span class="km-banner__go" aria-hidden="true">→</span></button>';
-    row.querySelector(".km-banner__t").textContent = bannerFor(lang);
-    row.querySelector(".km-banner__in").setAttribute("data-lang", lang);
+    b.hidden = true;
+    row.textContent = '';
   }
 
   var REFW={"ko":{"badge":"친구 초대","title":"무료 이메일 로그인","s1t":"게임의 모든 잠금 해제","s1b":"피클 · 미션 시작","s1n":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.","s2t":"무료 이메일 로그인","btn":"무료 이메일 로그인","s1tG":"게임의 모든 잠금 해제","s1bG":"{partner} · 미션 시작","s1nG":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.","s2tG":"무료 이메일 로그인","btnG":"무료 이메일 로그인","note":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요."},"en":{"badge":"Invite friends","title":"Sign in free with email","s1t":"Unlock all game levels","s1b":"Pickle AI · Start mission","s1n":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","s2t":"Sign in free with email","btn":"Sign in free with email","s1tG":"Unlock all game levels","s1bG":"{partner} · Start mission","s1nG":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","s2tG":"Sign in free with email","btnG":"Sign in free with email","note":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like."},"ja":{"badge":"友だちを招待","title":"メールで無料ログイン","s1t":"全ゲームの全難易度を解放","s1b":"ピクル AI · ミッションを始める","s1n":"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","s2t":"メールで無料ログイン","btn":"メールで無料ログイン","s1tG":"全ゲームの全難易度を解放","s1bG":"{partner} · ミッションを始める","s1nG":"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","s2tG":"メールで無料ログイン","btnG":"メールで無料ログイン","note":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。"},"zh":{"badge":"邀請朋友","title":"使用電子郵件免費登入","s1t":"解鎖所有遊戲的全部難度","s1b":"合作夥伴 · 開始任務","s1n":"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。","s2t":"使用電子郵件免費登入","btn":"使用電子郵件免費登入","s1tG":"解鎖所有遊戲的全部難度","s1bG":"{partner} · 開始任務","s1nG":"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。","s2tG":"使用電子郵件免費登入","btnG":"使用電子郵件免費登入","note":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。"},"de":{"badge":"Freunde einladen","title":"Kostenlos per E-Mail anmelden","s1t":"Alle Spielstufen freischalten","s1b":"Partner · Aufgabe starten","s1n":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","s2t":"Kostenlos per E-Mail anmelden","btn":"Kostenlos per E-Mail anmelden","s1tG":"Alle Spielstufen freischalten","s1bG":"{partner} · Aufgabe starten","s1nG":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","s2tG":"Kostenlos per E-Mail anmelden","btnG":"Kostenlos per E-Mail anmelden","note":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen."},"fr":{"badge":"Inviter des amis","title":"Connexion gratuite par e-mail","s1t":"Débloquer tous les niveaux de jeu","s1b":"Partenaire · Lancer la mission","s1n":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","s2t":"Connexion gratuite par e-mail","btn":"Connexion gratuite par e-mail","s1tG":"Débloquer tous les niveaux de jeu","s1bG":"{partner} · Lancer la mission","s1nG":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","s2tG":"Connexion gratuite par e-mail","btnG":"Connexion gratuite par e-mail","note":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez."},"es":{"badge":"Invita a tus amigos","title":"Inicia sesión gratis con tu correo","s1t":"Desbloquea todos los niveles de juego","s1b":"Colaborador · Empezar misión","s1n":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","s2t":"Inicia sesión gratis con tu correo","btn":"Inicia sesión gratis con tu correo","s1tG":"Desbloquea todos los niveles de juego","s1bG":"{partner} · Empezar misión","s1nG":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","s2tG":"Inicia sesión gratis con tu correo","btnG":"Inicia sesión gratis con tu correo","note":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."}};
@@ -3032,40 +2725,7 @@
       "</form>";
   }
   function refWelcomeInnerHtml(lang) {
-    lang = normLang(lang);
-    var R = REFW[lang] || REFW.en;
-    var steps = "";
-    if (/^(ko|en|ja)$/.test(lang)) {
-      var purl = "https://pickle.com/i/QB4RWFP2K5KR";
-      try { purl = (window.MONETIZE && window.MONETIZE.pickle && window.MONETIZE.pickle.url) || purl; } catch (e) {}
-      steps += '<div class="km-refwelcome__step km-refwelcome__step--ai">' +
-        '<p class="km-refwelcome__st">' + R.s1t + "</p>" +
-        '<a class="km-refwelcome__ai" href="' + esc(purl) + '" target="_blank" rel="noopener sponsored" data-mz-pickle-link="1">' + esc(R.s1b) + "</a>" +
-        '<p class="km-refwelcome__sn">' + esc(R.s1n) + "</p></div>";
-      steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
-        '<p class="km-refwelcome__st">' + R.s2t + "</p>" + refWelcomeFormHtml(lang, R.btn) + "</div>";
-    } else {
-      var g = globalAiOffer(lang);
-      if (g) {
-        var pn = String(g.partner || g.name || "AI");
-        steps += '<div class="km-refwelcome__step km-refwelcome__step--ai">' +
-          '<p class="km-refwelcome__st">' + R.s1tG.replace("{partner}", esc(pn)) + "</p>" +
-          '<a class="km-refwelcome__ai" href="' + esc(g.url) + '" target="_blank" rel="noopener sponsored" data-mz-pickle-link="1">' + esc(R.s1bG.replace("{partner}", pn)) + "</a>" +
-          '<p class="km-refwelcome__sn">' + esc(R.s1nG.replace("{partner}", pn)) + "</p></div>";
-        steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
-          '<p class="km-refwelcome__st">' + R.s2tG + "</p>" + refWelcomeFormHtml(lang, R.btnG) + "</div>";
-      } else {
-        steps += '<div class="km-refwelcome__step km-refwelcome__step--mail">' +
-          '<p class="km-refwelcome__st">' + R.s1t + "</p>" + refWelcomeFormHtml(lang, R.btn) + "</div>";
-        steps += '<div class="km-refwelcome__step km-refwelcome__step--share"><p class="km-refwelcome__st">' + R.note + "</p></div>";
-      }
-    }
-    return '<div class="km-refwelcome__in">' +
-      '<p class="km-refwelcome__badge">' + esc(R.badge) + "</p>" +
-      '<p class="km-refwelcome__title" id="km-refwelcome-title">' + R.title + "</p>" +
-      '<div class="km-refwelcome__steps">' + steps + "</div>" +
-      '<p class="kmhf__note">' + esc(R.note) + ' · <button type="button" data-km-act="privacy">' + esc(x("privacy_link", lang)) + "</button></p>" +
-      "</div>";
+    return '<h2>' + esc(WEB_SAVE[lang]) + '</h2>' + refWelcomeFormHtml(lang, WEB_SAVE[lang]);
   }
 
   function mountRefWelcome() {
@@ -3081,7 +2741,7 @@
     sec.id = "km-refwelcome"; sec.className = "km-refwelcome";
     sec.setAttribute("data-km-ref-form", "1");
     sec.setAttribute("data-km-ref-lang", lang);
-    sec.setAttribute("aria-label", (REFW[normLang(lang)] || REFW.en).title);
+    sec.setAttribute('aria-label', WEB_SAVE[lang]);
     sec.innerHTML = refWelcomeInnerHtml(lang);
     main.insertBefore(sec, main.firstChild);
   }
@@ -3198,9 +2858,6 @@
     if (!missionEmailDone()) {
       sec.dataset.step='email';
       sec.innerHTML='<p>'+esc(words[0])+'</p><button type="button" data-km-act="signup" data-km-lang="'+esc(lang)+'" data-km-slug="'+esc(pi.slug)+'">'+esc(words[1])+'</button>';
-    } else if (!aiClaimed && aiMissionCfg(lang) && !document.getElementById('km-ai-mission')) {
-      sec.dataset.step='ai';
-      sec.innerHTML=aiMissionCardHtml(lang);
     } else if (m.referral_link && !missionShareDone() && !document.getElementById('km-share-end')) {
       sec.dataset.step='invite';
       sec.innerHTML='<p>'+esc(words[2])+'</p><button type="button" data-km-act="shset" data-km-kind="share" data-km-lang="'+esc(lang)+'" data-km-url="'+esc(m.referral_link)+'" data-km-text="'+esc(m.referral_share_text || '')+'">'+esc(words[3])+'</button>';
@@ -3240,95 +2897,18 @@
     if (!box) return;
     var pi = pathInfo();
     var lang = currentLang();
-    var ui = UI(lang);
-
-    if (!isLoggedIn() && document.querySelector("[data-pdp-hero]")) { box.style.display = "none"; box.innerHTML = ""; return; }
-    box.style.display = "";
-    if (coveredProduct(pi)) {
-      box.innerHTML = '<div class="km-pd__btns"><a class="km-btn km-btn--green" href="' + esc(readerPathFor(pi.slug)) + '">열람권을 쓰지 않고 바로 읽기</a></div>';
+    if (document.querySelector('[data-pdp-hero]')) {
+      box.hidden = true;
       return;
     }
-    if ((isLoggedIn() && state.member && state.member.unlocked_slugs && state.member.unlocked_slugs.indexOf(pi.slug) >= 0) || isLocalUnlocked(pi.slug)) {
-      var m0 = state.member || {};
-      box.innerHTML = '<h2 class="km-pd__h">✅ ' + esc(ui.unlocked_badge || "") + "</h2>" +
-        '<p class="km-pd__line">' + esc(ui.reader_unlocked || "") + "</p>" +
-        '<div class="km-pd__btns"><a class="km-btn km-btn--green km-btn--claim" href="' + esc(readerPathFor(pi.slug)) + '">' + esc(x("open_book", lang)) + "</a></div>" +
-        (isLoggedIn() && !document.getElementById("km-share-end") ? refHeadlineHtml(lang) + viralShareHtml(lang, m0.referral_link, m0.referral_share_text || String(ui.share_text || "").replace("{link}", m0.referral_link || ""), { compact: true }) : "");
-      return;
-    }
-    var h = "";
-    if (isLoggedIn()) {
-      var credits = totalFreeLeft();
-      var mlink = state.member.referral_link || "";
-      var mtext = state.member.referral_share_text || String(ui.share_text || "").replace("{link}", mlink);
-      if (credits >= 1) {
-
-        h += '<h2 class="km-pd__h">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</h2>";
-        h += '<div class="km-pd__btns"><button type="button" class="km-btn km-btn--green km-btn--claim km-claim-big" id="km-claim-book" data-km-act="claim-book" data-km-slug="' + esc(pi.slug) + '">' + esc(nfmt(cx("claim_book_btn", lang), credits)) + "</button></div>";
-        h += '<p class="km-pd__line"><a class="km-btn km-btn--ghost km-btn--sm" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a></p>";
-      } else if (totalFreeLeft() >= 1) {
-        h += '<h2 class="km-pd__h">' + esc(nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, totalFreeLeft())) + "</h2>";
-      } else {
-        h += '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>";
-        h += '<p class="km-pd__state">' + esc(cx("no_credits_hint2", lang)) + "</p>";
-      }
-      if (!document.getElementById("km-share-end")) h += refHeadlineHtml(lang) + viralShareHtml(lang, mlink, mtext);
-    } else {
-      h += '<h2 class="km-pd__h">' + esc(ui.reader_member_cta || ui.signup_cta || "") + "</h2>" +
-        '<p class="km-pd__tg">' + esc(bannerFor(lang)) + "</p>";
-      h += '<div class="km-pd__btns">' +
-        '<button type="button" class="km-btn km-btn--green" data-km-act="signup" data-km-slug="' + esc(pi.slug) + '">' + esc(T(lang).signup_cta || ui.signup_cta || "") + "</button>" +
-        '<button type="button" class="km-btn km-btn--ghost" data-km-act="find">' + esc(ui.reader_find || "") + "</button></div>";
-      h += keepCreditsHintHtml(lang);
-
-      if (!document.getElementById("km-share-end")) { h += refHeadlineHtml(lang); h += guestInviteShareHtml(lang); }
-    }
-    h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p>";
-    box.innerHTML = h;
+    box.innerHTML = '<a class="km-btn km-btn--green" href="' + esc(readerPathFor(pi.slug)) + '">' + esc(WEB_READ[lang]) + '</a>';
   }
 
   function renderGate(el) {
     if (!el) return;
     var slug = el.getAttribute("data-km-slug") || "";
     var lang = normalizeGateLang(htmlLang());
-    var ui = UI(lang);
-    var h = '<div class="km-gate">';
-    if (isLoggedIn()) {
-      var unlocked = (state.member.unlocked_slugs || []).indexOf(slug) >= 0 || (state.access && state.access.unlocked === true && state.readerSlug === slug);
-      var credits = totalFreeLeft();
-      if (unlocked) {
-        h += '<button type="button" class="km-btn km-btn--green" data-km-act="gate-reader" data-km-slug="' + esc(slug) + '">✅ ' + esc(ui.reader_unlocked || ui.unlocked_badge || "") + "</button>";
-      } else if (credits >= 1) {
-
-        h += '<p class="km-gate__hint km-gate__ready">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>";
-        h += '<button type="button" class="km-btn km-btn--green km-gate__claim km-claim-big" id="km-gate-claim" data-km-act="claim-book" data-km-slug="' + esc(slug) + '">' + esc(nfmt(cx("claim_book_btn", lang), credits)) + "</button>";
-      } else if (pickleBonusLeft() >= 1) {
-
-        h += '<p class="km-gate__hint km-gate__ready">' + esc(nfmt(CREDIT_CTA[lang] || CREDIT_CTA.ko, totalFreeLeft())) + "</p>";
-      } else {
-        h += '<p class="km-gate__hint">' + esc(cx("no_credits_hint2", lang)) + "</p>";
-      }
-    } else {
-
-      h += '<button type="button" class="km-link" data-km-act="find">' + esc(ui.reader_find || "") + "</button>";
-    }
-    h += '<p class="km-gate__note">' + esc(balanceInfo[lang]) + "</p></div>";
-    el.innerHTML = h;
-
-    var invShare = document.getElementById("mz-gate-invite-share");
-    var guestHint = document.getElementById("mz-gate-invite-guest");
-    var mm = state.member || {};
-    if (isLoggedIn() && mm.referral_link) {
-      var stx = mm.referral_share_text || String(ui.share_text || "").replace("{link}", mm.referral_link);
-      var icode = mm.referral_code || (String(mm.referral_link).match(/[?&]ref=([^&#]+)/) || [])[1] || "";
-      if (invShare) invShare.innerHTML = refHeadlineHtml(lang) + gateInviteShareHtml(lang, icode, mm.referral_link, stx);
-      if (guestHint) guestHint.style.display = "none";
-    } else {
-
-      if (invShare) invShare.innerHTML = keepCreditsHintHtml(lang) + refHeadlineHtml(lang) + guestInviteShareHtml(lang);
-      if (guestHint) guestHint.style.display = "none";
-    }
-    renderGateCreditCta();
+    el.innerHTML = '<a class="km-btn km-btn--green" href="' + esc(readerPathFor(slug)) + '">' + esc(WEB_READ[lang]) + '</a>';
   }
   function normalizeGateLang(l) {
     l = String(l || "").toLowerCase().replace(/_/g, "-");
@@ -3671,17 +3251,7 @@
       if (String(m.sub_source || "").toLowerCase() === "owner_grant") h += '<p class="km-sub" data-km-sub-note="owner_grant" style="margin:8px 0 0;font-weight:800">' + esc(__subOwn) + "</p>";
       h += "</section>";
     }
-    if (!isAdFree() && !missionAiDone()) h += aiMissionCardHtml(lang);
-    h += '<section class="km-mcard km-credit-card"><h2>' + esc(ui.credits_label || "") + "</h2>" +
-      '<div class="km-mstat"><b>' + credits + "</b><span>" + esc(ui.credits_unit || "") + "</span></div>";
-    if (credits >= 1) {
-      h += '<p class="km-credit-banner">' + esc(nfmt(cx("credits_banner", lang), credits)) + "</p>" +
-        '<a class="km-btn km-btn--green km-btn--block" href="/store/' + esc(lang) + '/">' + esc(cx("member_go_store", lang)) + "</a>";
-    } else {
-      h += '<p class="km-sub">' + esc(cx("no_credits_hint2", lang)) + "</p>";
-      h += '<button type="button" class="km-btn" data-km-earn-link="1" data-km-act="earn-hub" data-km-earn-lang="'+esc(lang)+'">'+esc(KP_GATE_EARN_TXT[lang]||KP_GATE_EARN_TXT.ko)+'</button>';
-    }
-    h += '<p class="km-note">' + esc(balanceInfo[lang]) + "</p></section>";
+    h += '<a class="km-btn km-btn--block" href="/store/' + esc(lang) + '/">' + esc(WEB_READ[lang]) + '</a>';
 
     if (isLoggedIn() && hasApi()) myBooksLoad(false);
     h += myBooksSectionHtml(m, lang);
@@ -4229,92 +3799,6 @@
     if (pi.type !== "member") syncMeOnce(false);
   }
 
-  var KMF_CSS = '#km-overlay{background:rgba(12,24,40,.55)!important}#km-overlay .km-dialog{background:#FFFDF7!important;border-radius:18px!important}#km-overlay .km-x{display:grid!important;place-items:center;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;}#km-overlay .km-title{color:#112e59!important;padding-right:48px;overflow-wrap:anywhere}' + '@media(max-width:480px){#mz-gate #mz-gate-credit-cta.mz-gate__creditcta{margin-top:44px!important;padding-right:48px!important;width:calc(100% - 76px)!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}#mz-gate .mz-gate__x{width:44px!important;height:44px!important;background:#123788!important;color:white!important}}' + '.mz-gate__creditcta.is-armed,.mz-gate-inline__credit.is-armed,.km-ticket-cta.is-armed{background:linear-gradient(180deg,#0E7A5F 0%,#0B5C48 100%)!important;color:#FFFDF7!important;animation:kpArmPulse .9s ease-in-out 2;}@keyframes kpArmPulse{50%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(14,122,95,.28)}}' +
-    '#mz-gate[data-km-funnel="on"] #mz-gate-invite-head,' +
-    '#mz-gate[data-km-funnel="on"] #mz-gate-member,' +
-    '#mz-gate[data-km-funnel="on"] #mz-gate-friend-aux{display:none!important}' +
-
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="1"] #mz-gate-offer-mail{display:none!important}' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="2"] #mz-gate-offer-mail{display:none!important}' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-offer-mail,' +
-    '#mz-gate[data-km-funnel="on"][data-km-funnel-step="3"] #mz-gate-pickle-aux{display:none!important}' +
-    '.kmf{border:1.5px solid #D9A94A;background:linear-gradient(180deg,#FFF9EC,#FFFDF6);border-radius:14px;padding:12px 12px 10px;margin:0 0 10px;box-sizing:border-box}' +
-    '.kmf__steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;font-weight:800;color:#6B6558;margin-bottom:7px;line-height:1.3}' +
-    '.kmf__step{padding:3px 8px;border-radius:999px;border:1px solid #D9C99B;background:#fff;white-space:nowrap}' +
-    '.kmf__step.is-done{background:#E8F5EE;border-color:#9FD6C2;color:#0E6B4E}' +
-    '.kmf__step.is-on{background:#1D4ED8;border-color:#1D4ED8;color:#fff}' +
-    '.kmf__h{display:block;font-size:17px;font-weight:900;color:#15202B;line-height:1.35;letter-spacing:-.01em}' +
-    '.kmf__sub{margin:4px 0 8px;font-size:13.5px;line-height:1.5;color:#3F4A57;font-weight:600;word-break:keep-all}' +
-    '.kmf__btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:none;background:linear-gradient(180deg,#FFD875,#F0B63A);color:#2B1C00;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;padding:10px 12px;line-height:1.3;font-family:inherit}' +
-    '.kmf__btn:active{transform:translateY(1px)}' +
-    '.kmf__link{display:block;margin:8px auto 0;text-align:center;font-size:13px;font-weight:800;color:#1D4ED8;background:none;border:none;cursor:pointer;width:100%;padding:4px 0;font-family:inherit}' +
-    '.kmf__ret{display:flex;align-items:center;gap:10px;margin-top:10px;border-top:1px dashed #D9C99B;padding-top:10px}' +
-    '.kmf__cover{width:46px;height:74px;object-fit:cover;border-radius:6px;border:1px solid #D9C99B;flex:none;background:#EFEADF;display:block}' +
-    '.kmf__retx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}' +
-    '.kmf__retx small{font-size:11.5px;font-weight:800;color:#8A5A2B}' +
-    '.kmf__retx b{font-size:14.5px;font-weight:900;line-height:1.3;color:#15202B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
-    '.kmf__cont{flex:none;background:#0E7C66;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-weight:900;font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit}' +
-    '.kmf__cont:active{transform:translateY(1px)}';
-  var KMF_T = {
-    ko: { label: '열람권 0장 · 다음 할 일', s1: '① 이메일', s2: '② 미션', s3: '③ 친구 초대·공유',
-          h1: '① 이메일 1초 등록 → 무료 열람권 1장', s1sub: '이메일을 넣으면 그 자리에서 무료 열람권 1장이 지급되고, 지금 보던 이 책을 바로 이어서 볼 수 있어요.',
-          b1: '📩 이메일 등록하고 무료 열람권 받기 →', l1: '이미 등록하셨나요? 이메일로 로그인',
-      h2:"미션 시작",s2sub:"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.",h3:"친구 초대",s3sub:"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",
-
-          ret: '방금 보던 책', cont: '계속하기 →', contAria: '방금 보던 책 · 계속하기' },
-    en: { label: '0 passes · next step', s1: '① Email', s2: '② Mission', s3: '③ Invite/share',
-          h1: '① Enter your email — 1 free book pass in 1 second', s1sub: 'Your 1 free book pass is added on the spot and you can continue reading this book right away.',
-          b1: '📩 Enter email & get 1 free pass →', l1: 'Already registered? Sign in with email',
-      h2:"Start mission",s2sub:"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).",h3:"Invite friends",s3sub:"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",
-
-          ret: 'Just reading', cont: 'Continue →', contAria: 'Just reading · Continue' },
-    ja: { label: '閲覧券0枚 · 次にすること', s1: '① メール', s2: '② ミッション', s3: '③ 友人招待・共有',
-          h1: '① メール登録1秒 → 無料閲覧券1枚', s1sub: 'メールを入れるとその場で無料閲覧券1枚が付与され、今読んでいたこの本をすぐ続けて読めます。',
-          b1: '📩 メール登録して無料閲覧券をもらう →', l1: '登録済みですか？メールでログイン',
-      h2:"ミッションを始める",s2sub:"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。",h3:"友だちを招待",s3sub:"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",
-
-          ret: 'さっき読んでいた本', cont: '続きを読む →', contAria: 'さっき読んでいた本 · 続きを読む' },
-    zh: { label: '閱覽券 0 張 · 下一步', s1: '① 信箱', s2: '② 任務', s3: '③ 好友邀請·分享',
-          h1: '① 填信箱 1 秒 → 免費閱覽券 1 張', s1sub: '填寫信箱後立刻贈送免費閱覽券 1 張，剛剛看的這本書可以馬上接著看。',
-          b1: '📩 填信箱領免費閱覽券 →', l1: '已經註冊過？用信箱登入',
-      h2:"開始任務",s2sub:"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",h3:"邀請朋友",s3sub:"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",
-
-          ret: '剛剛看的書', cont: '繼續閱讀 →', contAria: '剛剛看的書 · 繼續閱讀' },
-    de: { label: '0 Pässe · nächster Schritt', s1: '① E-Mail', s2: '② Mission', s3: '③ Freunde einladen·teilen',
-          h1: '① E-Mail in 1 Sekunde eintragen → 1 Gratis-Buch-Pass', s1sub: 'Nach Eingabe Ihrer E-Mail erhalten Sie sofort 1 Gratis-Buch-Pass und können dieses Buch direkt weiterlesen.',
-          b1: '📩 E-Mail eintragen & Gratis-Pass erhalten →', l1: 'Schon registriert? Mit E-Mail anmelden',
-      h2:"Aufgabe starten",s2sub:"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.",h3:"Freunde einladen",s3sub:"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",
-
-          ret: 'Gerade gelesen', cont: 'Weiterlesen →', contAria: 'Gerade gelesenes Buch · Weiterlesen' },
-    fr: { label: '0 pass · prochaine étape', s1: '① E-mail', s2: '② Mission', s3: '③ Amis·partage',
-          h1: '① E-mail en 1 seconde → 1 Pass Livre gratuit', s1sub: 'Votre e-mail saisi vous donne aussitôt 1 Pass Livre gratuit et vous continuez ce livre immédiatement.',
-          b1: '📩 Saisir mon e-mail et recevoir 1 pass gratuit →', l1: 'Déjà inscrit ? Se connecter par e-mail',
-      h2:"Lancer la mission",s2sub:"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",h3:"Inviter des amis",s3sub:"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",
-
-          ret: 'Lu à l’instant', cont: 'Continuer →', contAria: 'Livre en cours · Continuer' },
-    es: { label: '0 pases · siguiente paso', s1: '① Correo', s2: '② Misión', s3: '③ Amigos·compartir',
-          h1: '① Correo en 1 segundo → 1 pase de libro gratis', s1sub: 'Al poner tu correo recibes al instante 1 pase de libro gratis y sigues leyendo este libro ahora mismo.',
-          b1: '📩 Poner mi correo y recibir 1 pase gratis →', l1: '¿Ya te registraste? Entrar con correo',
-      h2:"Empezar misión",s2sub:"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.",h3:"Invita a tus amigos",s3sub:"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",
-
-          ret: 'Lo que estabas leyendo', cont: 'Seguir leyendo →', contAria: 'Libro en curso · Seguir leyendo' }
-  };
-  function kmfCss() {
-    if (document.getElementById('km-funnel-css')) return;
-    var s = document.createElement('style'); s.id = 'km-funnel-css'; s.textContent = KMF_CSS;
-    (document.head || document.documentElement).appendChild(s);
-  }
-  document.addEventListener('click',function(e){
-    var btn=e.target.closest && e.target.closest('[data-kmf-go]');
-    if(!btn)return;
-    var card=document.querySelector('#kp-gate-zero [data-kp-zero="'+btn.dataset.kmfGo+'"]');
-    if(card) card.click();
-    else if(btn.dataset.kmfGo==='c3' && window.KORENART_SUB_MODAL) KORENART_SUB_MODAL.openBuy({lang:currentLang()});
-    else {
-      var target=document.getElementById(btn.dataset.kmfGo==='c2'?'mz-gate-offer-friend':'mz-gate-pickle-aux');
-      if(target)target.scrollIntoView({block:'start'});
-    }
-  });
   function kmfState() {
     var slug = state.readerSlug || (pathInfo() && pathInfo().slug) || '';
     var logged = isLoggedIn() || !!(state.member && (state.member.email || state.member.member_id || state.member.id));
@@ -4324,97 +3808,10 @@
     var hasPass = false;
     try { hasPass = totalFreeLeft() >= 1 || window.__kmReaderUnlocked === true || isLocalUnlocked(slug); } catch (e3) {}
     try { if (typeof isAdFree === 'function' && isAdFree()) hasPass = true; } catch (e4) {}
-    return { on: !hasPass, step: !logged ? 1 : (!mission ? 2 : 3), logged: logged, mission: mission, slug: slug, lang: normalizeGateLang(htmlLang()) };
+    return { on: false, step: !logged ? 1 : (!mission ? 2 : 3), logged: logged, mission: mission, slug: slug, lang: normalizeGateLang(htmlLang()) };
   }
-  function kmfBookInfo() {
-    function meta(sel) { try { var m = document.querySelector(sel); return m ? String(m.getAttribute('content') || '') : ''; } catch (e) { return ''; } }
-    var title = meta('meta[property="og:title"]') || meta('meta[name="twitter:title"]') || String(document.title || '');
-    var cover = meta('meta[property="og:image"]') || '';
-    var shortT = title.split(' — ')[0].trim() || title;
-    return { title: shortT, cover: cover };
-  }
-  function kmfEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  function applyGateFunnel() {
-    try {
-      var g = document.getElementById('mz-gate');
-      if (!g) return;
-      kmfCss();
-      var st = kmfState();
-      if (!st.on) {
-        if (g.getAttribute('data-km-funnel') === 'on') {
-          g.setAttribute('data-km-funnel', 'off'); g.removeAttribute('data-km-funnel-step');
-        }
-        return;
-      }
-      g.setAttribute('data-km-funnel', 'on');
-      g.setAttribute('data-km-funnel-step', String(st.step));
-      var host = g.querySelector('#mz-gate-invite');
-      if (!host) return;
-      var box = document.getElementById('km-gate-funnel');
-      if (!box || box.parentNode !== host) {
-        box = document.createElement('div');
-        box.id = 'km-gate-funnel'; box.className = 'kmf'; box.setAttribute('data-km-gate-funnel', '1');
-        box.setAttribute('role', 'region');
-        host.insertBefore(box, host.firstChild);
-      }
-      box.style.display = '';
-      var bi = kmfBookInfo();
-      var sig = [st.step, st.lang, st.slug, bi.title, bi.cover].join('|');
-      if (box.getAttribute('data-kmf-sig') === sig) return;
-      box.setAttribute('data-kmf-sig', sig);
-      var T = KMF_T[st.lang] || KMF_T.ko;
-      function chip(n, cls) { return '<span class="kmf__step ' + cls + '" data-kmf-step="' + n + '">' + kmfEsc(T['s' + n]) + '</span>'; }
-      var chips = chip(1, st.step === 1 ? 'is-on' : 'is-done') + '<span aria-hidden="true">→</span>' +
-                  chip(2, st.step === 2 ? 'is-on' : (st.step > 2 ? 'is-done' : '')) + '<span aria-hidden="true">→</span>' +
-                  chip(3, st.step === 3 ? 'is-on' : '');
-      var body = '';
-      if (st.step === 1) {
-        body = '<b class="kmf__h">' + kmfEsc(T.h1) + '</b><p class="kmf__sub">' + kmfEsc(T.s1sub) + '</p>' +
-               '<button type="button" class="kmf__btn" data-km-act="signup" data-km-lang="' + kmfEsc(st.lang) + '" data-km-slug="' + kmfEsc(st.slug) + '">' + kmfEsc(T.b1) + '</button>' +
-               '<button type="button" class="kmf__link" data-km-act="find">' + kmfEsc(T.l1) + '</button>';
-      } else if (st.step === 2 && window.KP_GATE_ZERO_HEADER) {
-        var z2 = KP_GATE_ZERO_HEADER[st.lang] || KP_GATE_ZERO_HEADER.ko;
-        body = '<b class="kmf__h">' + kmfEsc(T.h2) + '</b><p class="kmf__sub">' + kmfEsc(T.s2sub) + '</p>' +
-               '<button type="button" class="kmf__btn" data-kmf-go="c1">' + kmfEsc(z2.c1.b) + '</button>' +
-               '<button type="button" class="kmf__btn" data-kmf-go="c2">' + kmfEsc(z2.c2.b) + '</button>' +
-               '<button type="button" class="kmf__btn" data-kmf-go="c3">' + kmfEsc(z2.c3.b) + '</button>';
-      } else {
-        body = '<b class="kmf__h">' + kmfEsc(T.h3) + '</b><p class="kmf__sub">' + kmfEsc(T.s3sub) + '</p>';
-      }
-      var ret = '<div class="kmf__ret" data-kmf-return="1">' +
-        (bi.cover ? '<img class="kmf__cover" src="' + kmfEsc(bi.cover) + '" alt="">' : '') +
-        '<div class="kmf__retx"><small>' + kmfEsc(T.ret) + '</small><b>' + kmfEsc(bi.title) + '</b></div>' +
-        '<button type="button" class="kmf__cont" data-km-funnel-cont="1" aria-label="' + kmfEsc(T.contAria) + '">' + kmfEsc(T.cont) + '</button>' +
-        '</div>';
-      box.innerHTML = '<div class="kmf__steps" aria-label="' + kmfEsc(T.label) + '">' + chips + '</div>' + body + ret;
-      box.setAttribute('data-km-funnel-step', String(st.step));
-    } catch (e) {}
-  }
-  function initGateFunnel() {
-    try {
-      if (window.__kmGateFunnelInit) return;
-      window.__kmGateFunnelInit = true;
-      document.addEventListener('km:member', function () { setTimeout(applyGateFunnel, 60); });
-      document.addEventListener('click', function (ev) {
-        var b = ev.target && ev.target.closest ? ev.target.closest('[data-km-funnel-cont]') : null;
-        if (!b) return;
-        ev.preventDefault();
-        var g = document.getElementById('mz-gate');
-        if (!g) return;
-        var x = g.querySelector('.mz-gate__x');
-        if (x) { try { x.click(); } catch (e1) {} }
-        try { window.scrollTo(0, 0); } catch (e2) {}
-      }, true);
-      var gateTimer;
-      function watchGate() {
-        clearInterval(gateTimer);
-        if (!document.hidden) gateTimer = setInterval(applyGateFunnel, 700);
-      }
-      document.addEventListener('visibilitychange', watchGate);
-      watchGate();
-      applyGateFunnel();
-    } catch (e) {}
-  }
+  // Web readers no longer have a second, membership-driven gate.
+  function applyGateFunnel() { return false; }
 
   window.KorenartMember = {
     openModal: function (view, ctx) { openModal(view, Object.assign({ lang: currentLang() }, ctx || {})); },
@@ -4466,7 +3863,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
   try { setTimeout(vaultFlushNotice, 1400); } catch (eVA) {}
-  try { initGateFunnel(); } catch (e) {}
+
   /* ══ 2026-12-29 PR#103F · 막다른 도구 페이지(read/{slug}/*.html) 공용 상단 내비 바 ══
      read/{slug}/ 아래 비-index HTML 214면(98.2%)은 뒤로·메인·책 목록 링크가 전혀 없다.
      214/214 가 이미 로드하는 이 파일(member.fn1.js) 1곳에서 주입 — HTML 0줄 변경 · idempotent.
