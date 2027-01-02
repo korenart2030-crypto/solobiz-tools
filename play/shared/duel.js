@@ -383,7 +383,7 @@
         }
       } catch (eCk) {}
       if (vipAutoRefill(gameId) && KP.nyang.bal() >= minStake(gameId)) { if (big && big.gameId === gameId) KP.renderGame(); return; }
-      /* PR#103 — 구독 전용 게임머니 구제 폐지: VIP 도 표준 참여·열람권 패널을 쓴다 */
+      /* PR#103 — 구독 전용 게임머니 구제 폐지: VIP 도 표준 참여·기존 잔액 패널을 쓴다 */
       try { if (KP.nyang.setReturnGame && gameId) KP.nyang.setReturnGame(gameId); } catch (eSG2) {}
 
       var __balA = KP.nyang.bal(), __minA = gameId ? (minStake(gameId, stage) || 1) : 1;
@@ -429,7 +429,7 @@
       try { if (box && box.__kpResCloseFn) { box.__kpResCloseFn(); if (KP && KP.hideOverBar) KP.hideOverBar(); return; } } catch (e) {}
       try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e2) {}
     }
-    /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·열람권·닫기 선택 ---------- */
+    /* ---------- 올인(잔고 소진/부족) 패배 연출 — 결과 화면 '먼저' 보여주고, 그 안에서 충전·기존 잔액·닫기 선택 ---------- */
     function fillVipBrokeBox(box, gameId, stage, mode) { return fillBrokeBox(box, gameId, stage, mode); }
     function fillBrokeBox(box, gameId, stage, mode) {
       if (!box) return null;

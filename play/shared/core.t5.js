@@ -472,12 +472,12 @@
       remaining: function () { if (ended) return 0; var now = Date.now(); var eff = paused ? pausedAt : (modalAt ? modalAt : now); return Math.max(0, total - (eff - t0) / 1000); }, total: total };
   };
 
-  /* ---------- 🎫 무료 열람권 (2026-12-23 Ticket Loop v2) ----------
-     · 무료 열람권 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓.
+  /* ---------- 🎫 무료 기존 잔액 (2026-12-23 Ticket Loop v2) ----------
+     · 무료 기존 잔액 = 광고는 그대로 포함, 책·웹툰의 20%·30% 잠금 이후를 끝까지 100% 여는 티켓.
        (무광고는 단권 구매 · 월/연 구독(VIP) 전용)
      · 게임 보상 규칙: '단계별 첫 클리어 1회 한정 +1장 · 하루 최대 2장 상한'
        - 이미 받은 단계: ✓ 수령 완료 · 오늘 상한 도달: 오늘 보상 완료
-     · 패배 시 열람권은 절대 차감하지 않는다 (게임머니만 증감).
+     · 패배 시 기존 잔액은 절대 차감하지 않는다 (게임머니만 증감).
      · VIP(ad_free) 구독자는 적립·사용 없이 '👑 VIP 무제한'. */
   KP.tickets = (function () {
     var KEY = '';
@@ -502,7 +502,7 @@
     function sharedRemaining() { return 0; }
     function dailyUsed() { return Math.max(0, Number(load().daily.n) || 0); }
     function refreshHeader(bump) {
-      if (APP_MODE) return;   /* 앱 모드: 책 열람권 배지 숨김 */
+      if (APP_MODE) return;   /* 앱 모드: 책 기존 잔액 배지 숨김 */
       try {
         var n = total(), vip = isVip();
         if (typeof window !== 'undefined' && window.KTlLoop && window.KTlLoop.refreshBadges) window.KTlLoop.refreshBadges(bump);
@@ -620,7 +620,7 @@
         return box;
       } catch (e) { return null; }
     }
-    /* 난이도 그룹 머리칩은 더 이상 '열람권 3장' 같은 옛 보상을 쓰지 않는다 — 단계별 칩(stageChipEl)만 사용 */
+    /* 난이도 그룹 머리칩은 더 이상 '기존 잔액 3장' 같은 옛 보상을 쓰지 않는다 — 단계별 칩(stageChipEl)만 사용 */
     function groupChip(gameId, g) { return null; }
     function add() { return false; }
     function spend() { return false; }
@@ -1143,7 +1143,7 @@
     }
     /* 2026-12-22 — 7개국(de/fr/es 포함) 메일 링크: /play/<lang>/?magic=TOKEN · ?claim=TOKEN · ?ref=CODE
        · magic → action=magic  → 같은 회원 토큰 키(korenart_member_token_v1) 저장 + 이메일 저장
-       · claim → action=claim  → 이메일 인증 + 무료 열람권 +1 + 자동 로그인
+       · claim → action=claim  → 이메일 인증 + 무료 기존 잔액 +1 + 자동 로그인
        · ref   → 추천 코드 기억 → 이메일 등록(signup) 때 referred_by 로 전달 (친구 등록 시 추천인 +3장)
        worker 의 claimLinkFor/memberMagicLink/referralLinkOf 가 de/fr/es 를 /play/<lang>/ 로 보내므로 여기서 받는다. */
     function consumeMailLink() {
@@ -1211,7 +1211,7 @@
       KP.track('keep_modal_view', { method: 'email' });
       try { var fi = box.querySelector('.gate__input'); if (fi) fi.focus(); } catch (e) {}
     }
-    /* ---------- 2026-12-22 — 열람권 0장 펀널: '다음 할 일' 한 단계만 안내 ---------- */
+    /* ---------- 2026-12-22 — 기존 잔액 0장 펀널: '다음 할 일' 한 단계만 안내 ---------- */
     function memberCached() {
       try { var m = JSON.parse(localStorage.getItem('korenart_member_v1') || 'null'); return (m && typeof m === 'object') ? m : null; } catch (e) { return null; }
     }
@@ -2860,7 +2860,7 @@
     return box;
   };
 
-  /* ---------- 책 CTA (결과 화면 → 정식 교재·열람권 무료 보기) ---------- */
+  /* ---------- 책 CTA (결과 화면 → 정식 교재·기존 잔액 무료 보기) ---------- */
   KP.bookCta = function (book, opts) {
     if (APP_MODE || !book) return null;   /* 앱 모드: 교재·유료 스토어 CTA 숨김 */
     opts = opts || {};

@@ -244,16 +244,16 @@
       zh: "複製我的推薦連結"
     },
     copy_login_notice: {
-"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."
+"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Kostenlos speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"
 
 
 
     },
     keep_credits_hint: {
-      ko: "이 브라우저에만 저장해 두면 기기를 바꾸거나 브라우저를 정리할 때 열람권이 사라질 수 있어요. 이메일 한 줄이면 내 열람권과 혜택을 안전하게 보관하고, 어디서든 이어서 쓸 수 있습니다.",
-      en: "Saved only in this browser, your passes can disappear when you switch devices or tidy up your browser. Add one line of email and your passes and perks stay safe for good — ready to pick up again anywhere.",
-      ja: "このブラウザだけに保存していると、機種変更やブラウザの整理で閲覧券が消えてしまうことがあります。メールアドレスを1行入れておけば、閲覧券と特典を安全に保管でき、どの端末からでも続きを使えます。",
-      zh: "只存在這個瀏覽器裡，換手機或清理瀏覽器時，閱覽券可能就會不見。只要留一行 Email，就能把閱覽券和優惠永久妥善保存，到哪裡都能接著用。"
+      ko: "무료 저장",
+      en: "Save for free",
+      ja: "無料で保存",
+      zh: "免費儲存"
     },
     keep_credits_btn: {
       ko: "이메일 한 줄로 보관하고 +1장 받기",
@@ -262,10 +262,10 @@
       zh: "留一行 Email 妥善保存，再拿 +1 張"
     },
     nav_credit: {
-      ko: "🎟️ 원하는 책 무료 열람권 {N}장",
-      en: "🎟️ Free book passes (any title): {N}",
-      ja: "🎟️ 好きな本の無料閲覧券 {N}枚",
-      zh: "🎟️ 任選書籍免費閱覽券 {N} 張"
+      ko: "무료",
+      en: "Free",
+      ja: "無料",
+      zh: "免費"
     },
     copied_done: {
       ko: "복사되었습니다!",
@@ -286,7 +286,7 @@
       zh: "已是免費會員？"
     },
     gate_steps: {
-"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."
+"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
 
 
 
@@ -298,7 +298,7 @@
       zh: "🔗 我的邀請連結 — 把這個連結傳給朋友"
     },
     gate_link_label: {
-"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."
+"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
 
 
 
@@ -409,7 +409,7 @@
     share_web: { ko: "📱 공유하기", en: "📱 Share", ja: "📱 共有", zh: "📱 分享" },
     share_sms: { ko: "💬 문자 보내기", en: "💬 Text (SMS)", ja: "💬 SMSで送る", zh: "💬 傳送簡訊" },
     gate_share_label: {
-"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."
+"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
 
 
 
@@ -419,16 +419,16 @@
     find_sent_title: { ko: "📬 메일함을 확인해 주세요", en: "📬 Check your inbox", ja: "📬 受信トレイをご確認ください", zh: "📬 請查看您的信箱" },
     back: { ko: "← 돌아가기", en: "← Back", ja: "← 戻る", zh: "← 返回" },
     find_result_note: {
-      ko: "메일에 담긴 매직 링크를 누르면 내 초대 링크와 무료 열람권을 바로 볼 수 있어요.",
-      en: "Tap the magic link in the email to see your invite link and free credits right away.",
-      ja: "メール内のマジックリンクを押すと、招待リンクと無料閲覧券をすぐに確認できます。",
-      zh: "點擊郵件中的魔術連結，即可立即查看邀請連結與免費閱覽券。"
+      ko: "이메일의 링크를 눌러 로그인해 주세요.",
+      en: "Use the link in your email to sign in.",
+      ja: "メールのリンクからログインしてください。",
+      zh: "請點選電子郵件中的連結登入。"
     },
     coupon_alert: {
-      ko: "📩 <b>{email}</b> — 무료 열람권 1장이 바로 지급됐습니다! 지금 원하는 책을 골라 바로 열어 보세요.",
-      en: "📩 We just sent 1 free coupon to <b>{email}</b>! Check your inbox (and spam folder) for your code.",
-      ja: "📩 <b>{email}</b> 宛に無料クーポン1枚を今すぐ送信しました！受信トレイ（迷惑メール含む）をご確認ください。",
-      zh: "📩 已立即將 1 張免費優惠券寄至 <b>{email}</b>！請檢查收件匣（含垃圾郵件匣）確認代碼。"
+      ko: "웹에서 전권 무료 보기",
+      en: "Read the full book free online",
+      ja: "ウェブで全編無料で読む",
+      zh: "線上免費閱讀全書"
     },
     coupon_enter_btn: {
       ko: "🎟️ 받은 쿠폰 코드 입력하기",
@@ -437,10 +437,10 @@
       zh: "🎟️ 輸入收到的優惠券代碼"
     },
     magic_login_ok: {
-      ko: "✅ 로그인되었습니다. 내 추천 코드·무료 열람권·해제된 책을 바로 불러왔어요.",
-      en: "✅ You're signed in — your referral code, free credits and unlocked books are loaded.",
-      ja: "✅ ログインしました。紹介コード・無料閲覧券・解除済みの本をすぐに読み込みました。",
-      zh: "✅ 已登入，已立即載入您的推薦代碼、免費閱覽券與已解鎖書籍。"
+      ko: "로그인했습니다.",
+      en: "Signed in.",
+      ja: "ログインしました。",
+      zh: "已登入。"
     },
     magic_login_error: {
       ko: "매직 링크가 만료되었거나 올바르지 않습니다. 이메일로 새 링크를 받아 주세요.",
@@ -451,10 +451,10 @@
   };
 
   (function () {
-    var localizedFields={"copy_login_notice":{"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."},"coupon_cta":{"ko":"🎟️ 무료 쿠폰으로 열기","en":"🎟️ Open with a free coupon","ja":"🎟️ 無料クーポンで開く","zh":"🎟️ 用免費優惠券開啟","de":"🎟️ Mit Gratis-Gutschein öffnen","fr":"🎟️ Ouvrir avec un code promo gratuit","es":"🎟️ Abrir con un cupón gratis"},"coupon_alert":{"ko":"📩 <b>{email}</b> — 무료 열람권 1장이 바로 지급됐습니다! 지금 원하는 책을 골라 바로 열어 보세요.","en":"📩 We just sent 1 free coupon to <b>{email}</b>! Check your inbox (and spam folder) for your code.","ja":"📩 <b>{email}</b> 宛に無料クーポン1枚を今すぐ送信しました！受信トレイ（迷惑メール含む）をご確認ください。","zh":"📩 已立即將 1 張免費優惠券寄至 <b>{email}</b>！請檢查收件匣（含垃圾郵件匣）確認代碼。","de":"📩 Wir haben 1 Gratis-Gutschein an <b>{email}</b> gesendet! Bitte prüfen Sie Ihr Postfach (auch den Spam-Ordner).","fr":"📩 Nous venons d’envoyer 1 code promo gratuit à <b>{email}</b> ! Vérifiez votre boîte de réception (et les spams) pour le code.","es":"📩 ¡Acabamos de enviar 1 cupón gratis a <b>{email}</b>! Revisa tu bandeja de entrada (y la carpeta de spam) para ver el código."},"coupon_enter_btn":{"ko":"🎟️ 받은 쿠폰 코드 입력하기","en":"🎟️ Enter the coupon code I received","ja":"🎟️ 受け取ったクーポンコードを入力する","zh":"🎟️ 輸入收到的優惠券代碼","de":"🎟️ Erhaltenen Gutscheincode eingeben","fr":"🎟️ Saisir le code promo reçu","es":"🎟️ Escribir el código de cupón recibido"}};
+    var localizedFields={"copy_login_notice":{"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Kostenlos speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"},"coupon_cta":{"ko":"🎟️ 무료 쿠폰으로 열기","en":"🎟️ Open with a free coupon","ja":"🎟️ 無料クーポンで開く","zh":"🎟️ 用免費優惠券開啟","de":"🎟️ Mit Gratis-Gutschein öffnen","fr":"🎟️ Ouvrir avec un code promo gratuit","es":"🎟️ Abrir con un cupón gratis"},"coupon_alert":{"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},"coupon_enter_btn":{"ko":"🎟️ 받은 쿠폰 코드 입력하기","en":"🎟️ Enter the coupon code I received","ja":"🎟️ 受け取ったクーポンコードを入力する","zh":"🎟️ 輸入收到的優惠券代碼","de":"🎟️ Erhaltenen Gutscheincode eingeben","fr":"🎟️ Saisir le code promo reçu","es":"🎟️ Escribir el código de cupón recibido"}};
     Object.keys(localizedFields).forEach(function(key){ X[key]=localizedFields[key]; });
-    var X7 = {"de": {"signup_now": "Kostenlos registrieren", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "Meinen Empfehlungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "Kostenlos registrieren", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "Ihre Registrierung ist abgeschlossen.", "keep_credits_hint": "Nur in diesem Browser gespeichert, können Ihre Pässe beim Gerätewechsel oder Aufräumen des Browsers verloren gehen. Mit einer Zeile E-Mail bleiben Pässe und Vorteile dauerhaft sicher — auf jedem Gerät weiter nutzbar.", "keep_credits_btn": "Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "🎟️ Gratis-Buch-Pässe (beliebiger Titel): {N}", "gate_steps": "Für jede Person, die sich über Ihren Link kostenlos registriert, erhalten Sie 3 Lesepässe und 24 weitere Stunden vollen Zugang zu allen Spielen. Sie können beliebig viele Personen einladen.", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "Für jede Person, die sich über Ihren Link kostenlos registriert, erhalten Sie 3 Lesepässe und 24 weitere Stunden vollen Zugang zu allen Spielen. Sie können beliebig viele Personen einladen.", "gate_sms": "SMS", "gate_share_label": "Für jede Person, die sich über Ihren Link kostenlos registriert, erhalten Sie 3 Lesepässe und 24 weitere Stunden vollen Zugang zu allen Spielen. Sie können beliebig viele Personen einladen.", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Tippen Sie auf den Magic Link in der E-Mail, um Ihren Einladungslink und Ihre Gratis-Pässe sofort zu sehen.", "magic_login_ok": "✅ Sie sind angemeldet — Empfehlungscode, Gratis-Pässe und freigeschaltete Bücher wurden geladen.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "Inscription gratuite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "Copier mon lien de recommandation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "Inscription gratuite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "Votre inscription est terminée.", "keep_credits_hint": "Enregistrés uniquement dans ce navigateur, vos crédits peuvent disparaître si vous changez d’appareil ou nettoyez votre navigateur. Avec une ligne d’e-mail, vos crédits et avantages restent en sécurité — utilisables partout.", "keep_credits_btn": "Conserver avec un e-mail (+1 crédit)", "nav_credit": "🎟️ Crédits livres gratuits (titre au choix) : {N}", "gate_steps": "Chaque fois qu’un ami s’inscrit gratuitement via votre lien, vous gagnez 3 pass de lecture et 24 heures supplémentaires d’accès à tous les jeux. Le nombre d’invitations est illimité.", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "Chaque fois qu’un ami s’inscrit gratuitement via votre lien, vous gagnez 3 pass de lecture et 24 heures supplémentaires d’accès à tous les jeux. Le nombre d’invitations est illimité.", "gate_sms": "SMS", "gate_share_label": "Chaque fois qu’un ami s’inscrit gratuitement via votre lien, vous gagnez 3 pass de lecture et 24 heures supplémentaires d’accès à tous les jeux. Le nombre d’invitations est illimité.", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Touchez le lien magique dans l’e-mail pour voir tout de suite votre lien d’invitation et vos crédits gratuits.", "magic_login_ok": "✅ Vous êtes connecté — votre code de parrainage, vos crédits gratuits et vos livres débloqués sont chargés.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "Regístrate gratis", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "Copiar mi enlace de recomendación", "open_book": "📖 Abrir el libro", "email_signup_instead": "Regístrate gratis", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "Ya te has registrado.", "keep_credits_hint": "Guardados solo en este navegador, tus pases pueden perderse si cambias de dispositivo o limpias el navegador. Con una línea de correo, tus pases y ventajas quedan a salvo, disponibles en cualquier lugar.", "keep_credits_btn": "Conservar con un correo (+1 pase)", "nav_credit": "🎟️ Pases de libro gratis (cualquier título): {N}", "gate_steps": "Por cada amigo que se registre gratis a través de tu enlace, recibes 3 pases de lectura y 24 horas más de acceso completo a todos los juegos. Puedes invitar a tantas personas como quieras.", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "Por cada amigo que se registre gratis a través de tu enlace, recibes 3 pases de lectura y 24 horas más de acceso completo a todos los juegos. Puedes invitar a tantas personas como quieras.", "gate_sms": "SMS", "gate_share_label": "Por cada amigo que se registre gratis a través de tu enlace, recibes 3 pases de lectura y 24 horas más de acceso completo a todos los juegos. Puedes invitar a tantas personas como quieras.", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Pulsa el enlace mágico del correo para ver al instante tu enlace de invitación y tus pases gratis.", "magic_login_ok": "✅ Sesión iniciada — tu código de referido, tus pases gratis y tus libros desbloqueados ya están cargados.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
-    var localizedGate={"gate_steps":{"de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."},"gate_link_label":{"de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."},"gate_share_label":{"de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."}};
+    var X7 = {"de": {"signup_now": "Kostenlos registrieren", "opt_summary": "Sprache wählen (optional)", "email_login": "Per E-Mail anmelden", "have_member_short": "Bereits kostenloses Mitglied?", "privacy_link": "Datenschutzerklärung", "referral_terms_link": "Empfehlungsbedingungen", "close": "Schließen", "back": "← Zurück", "need_email": "Bitte prüfen Sie Ihre E-Mail-Adresse.", "need_interests": "Bitte wählen Sie mindestens 1 Interesse.", "need_consents": "Sowohl die Datenschutz- als auch die Newsletter-Einwilligung sind erforderlich.", "service_pending": "Der Dienst für die kostenlose E-Mail-Registrierung wird gerade vorbereitet. Bitte versuchen Sie es in Kürze erneut.", "net_error": "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.", "timeout_error": "Die Antwort dauert zu lange. Bitte versuchen Sie es erneut.", "copied_done": "Kopiert!", "copy_my_link": "Meinen Empfehlungslink kopieren", "open_book": "📖 Buch öffnen", "email_signup_instead": "Kostenlos registrieren", "save": "Speichern", "newsletter_title": "Wöchentlicher Newsletter", "find_sent_title": "📬 Bitte prüfen Sie Ihr Postfach", "share_copy": "🔗 Link kopieren", "share_web": "📱 Teilen", "share_sms": "💬 SMS senden", "coupon_title": "🎟️ Ein Buch mit Ihrem Gratis-Gutscheincode öffnen", "coupon_label": "Gutscheincode", "coupon_apply": "Gutschein einlösen und kostenlos öffnen", "coupon_book": "Buch für diesen Gutschein", "coupon_pick": "Buch wählen", "coupon_open": "🎟️ Gratis-Gutschein nutzen", "coupon_modal_sub": "Geben Sie den Gratis-Gutscheincode aus Ihrer E-Mail ein und wählen Sie ein Buch — es öffnet sich sofort kostenlos.", "coupon_search_ph": "Nach Buchtitel suchen (optional)", "coupon_current_book": "aktuelles Buch", "coupon_need_book": "Bitte wählen Sie das Buch, das Sie mit diesem Gutschein öffnen möchten.", "coupon_success": "Gutschein eingelöst — dieses Buch ist jetzt kostenlos freigeschaltet!", "coupon_working": "Wird geprüft …", "need_coupon": "Bitte prüfen Sie den Gutscheincode. (z. B. KRN-AB12-CD34)", "done_big": "Ihre Registrierung ist abgeschlossen.", "keep_credits_hint": "Kostenlos speichern", "keep_credits_btn": "Mit einer E-Mail dauerhaft speichern und +1 Pass erhalten", "nav_credit": "Gratis", "gate_steps": "Online kostenlos lesen", "gate_code_label": "🔗 Mein Einladungslink — senden Sie diesen Link an Ihren Freund", "gate_link_label": "Online kostenlos lesen", "gate_sms": "SMS", "gate_share_label": "Online kostenlos lesen", "signup_retry_fail": "⚠️ Ihre Registrierung ist noch nicht abgeschlossen — tippen Sie unten erneut auf die Schaltfläche", "signup_retry_btn": "🔄 Erneut versuchen", "share": "Teilen", "find_result_note": "Melde dich über den Link in deiner E-Mail an.", "magic_login_ok": "Du bist angemeldet.", "magic_login_error": "Dieser Magic Link ist abgelaufen oder ungültig. Bitte fordern Sie per E-Mail einen neuen an."}, "fr": {"signup_now": "Inscription gratuite", "opt_summary": "Choisir la langue (facultatif)", "email_login": "Connexion par e-mail", "have_member_short": "Déjà membre gratuit ?", "privacy_link": "Politique de confidentialité", "referral_terms_link": "Conditions de parrainage", "close": "Fermer", "back": "← Retour", "need_email": "Veuillez vérifier votre adresse e-mail.", "need_interests": "Veuillez choisir au moins 1 centre d’intérêt.", "need_consents": "Le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.", "service_pending": "Le service d’inscription e-mail gratuite est en préparation. Revenez dans un instant.", "net_error": "Veuillez vérifier votre connexion Internet et réessayer.", "timeout_error": "La réponse prend trop de temps. Veuillez réessayer.", "copied_done": "Copié !", "copy_my_link": "Copier mon lien de recommandation", "open_book": "📖 Ouvrir le livre", "email_signup_instead": "Inscription gratuite", "save": "Enregistrer", "newsletter_title": "Lettre d’information hebdomadaire", "find_sent_title": "📬 Veuillez vérifier votre boîte de réception", "share_copy": "🔗 Copier le lien", "share_web": "📱 Partager", "share_sms": "💬 Envoyer un SMS", "coupon_title": "🎟️ Ouvrir un livre avec votre code promo gratuit", "coupon_label": "Code promo", "coupon_apply": "Appliquer le code et ouvrir gratuitement", "coupon_book": "Livre à débloquer avec ce code", "coupon_pick": "Choisir un livre", "coupon_open": "🎟️ Utiliser un code promo gratuit", "coupon_modal_sub": "Saisissez le code promo gratuit reçu par e-mail et choisissez un livre : il s’ouvre gratuitement tout de suite.", "coupon_search_ph": "Rechercher par titre de livre (facultatif)", "coupon_current_book": "livre actuel", "coupon_need_book": "Veuillez choisir le livre à débloquer avec ce code.", "coupon_success": "Code appliqué — ce livre est maintenant débloqué gratuitement !", "coupon_working": "Vérification…", "need_coupon": "Veuillez vérifier le code promo. (ex. : KRN-AB12-CD34)", "done_big": "Votre inscription est terminée.", "keep_credits_hint": "Enregistrer gratuitement", "keep_credits_btn": "Conserver avec un e-mail (+1 crédit)", "nav_credit": "Gratuit", "gate_steps": "Lire tout le livre gratuitement en ligne", "gate_code_label": "🔗 Mon lien d’invitation — envoyez ce lien à votre ami", "gate_link_label": "Lire tout le livre gratuitement en ligne", "gate_sms": "SMS", "gate_share_label": "Lire tout le livre gratuitement en ligne", "signup_retry_fail": "⚠️ Votre inscription n’est pas encore terminée — touchez le bouton ci-dessous pour réessayer", "signup_retry_btn": "🔄 Réessayer", "share": "Partager", "find_result_note": "Connectez-vous avec le lien reçu par e-mail.", "magic_login_ok": "Connexion réussie.", "magic_login_error": "Ce lien magique a expiré ou n’est pas valide. Veuillez en demander un nouveau par e-mail."}, "es": {"signup_now": "Regístrate gratis", "opt_summary": "Elegir idioma (opcional)", "email_login": "Iniciar sesión con correo", "have_member_short": "¿Ya eres miembro gratis?", "privacy_link": "Política de privacidad", "referral_terms_link": "Condiciones de referidos", "close": "Cerrar", "back": "← Volver", "need_email": "Comprueba tu dirección de correo electrónico.", "need_interests": "Elige al menos 1 interés.", "need_consents": "Son necesarios tanto el consentimiento de privacidad como el del boletín.", "service_pending": "El servicio de registro gratis por correo se está preparando. Vuelve en un momento.", "net_error": "Comprueba tu conexión a internet e inténtalo de nuevo.", "timeout_error": "La respuesta está tardando demasiado. Inténtalo de nuevo.", "copied_done": "¡Copiado!", "copy_my_link": "Copiar mi enlace de recomendación", "open_book": "📖 Abrir el libro", "email_signup_instead": "Regístrate gratis", "save": "Guardar", "newsletter_title": "Boletín semanal", "find_sent_title": "📬 Revisa tu bandeja de entrada", "share_copy": "🔗 Copiar enlace", "share_web": "📱 Compartir", "share_sms": "💬 Enviar SMS", "coupon_title": "🎟️ Abrir un libro con tu código de cupón gratis", "coupon_label": "Código de cupón", "coupon_apply": "Aplicar cupón y abrir gratis", "coupon_book": "Libro que abrir con este cupón", "coupon_pick": "Elegir libro", "coupon_open": "🎟️ Usar cupón gratis", "coupon_modal_sub": "Introduce el código de cupón gratis que recibiste por correo y elige un libro: se abre gratis al instante.", "coupon_search_ph": "Buscar por título del libro (opcional)", "coupon_current_book": "libro actual", "coupon_need_book": "Elige el libro que quieres abrir con este cupón.", "coupon_success": "Cupón aplicado — ¡este libro ya está desbloqueado gratis!", "coupon_working": "Comprobando…", "need_coupon": "Revisa el código de cupón. (p. ej., KRN-AB12-CD34)", "done_big": "Ya te has registrado.", "keep_credits_hint": "Guardar gratis", "keep_credits_btn": "Conservar con un correo (+1 pase)", "nav_credit": "Gratis", "gate_steps": "Leer el libro completo gratis en línea", "gate_code_label": "🔗 Mi enlace de invitación — envía este enlace a tu amigo", "gate_link_label": "Leer el libro completo gratis en línea", "gate_sms": "SMS", "gate_share_label": "Leer el libro completo gratis en línea", "signup_retry_fail": "⚠️ Tu registro aún no se ha completado — pulsa el botón de abajo para intentarlo de nuevo", "signup_retry_btn": "🔄 Intentar de nuevo", "share": "Compartir", "find_result_note": "Inicia sesión con el enlace de tu correo.", "magic_login_ok": "Has iniciado sesión.", "magic_login_error": "Este enlace mágico ha caducado o no es válido. Solicita uno nuevo por correo."}};
+    var localizedGate={"gate_steps":{"de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},"gate_link_label":{"de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},"gate_share_label":{"de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"}};
     Object.keys(localizedGate).forEach(function(key){Object.keys(localizedGate[key]).forEach(function(lg){X7[lg][key]=localizedGate[key][lg];});});
     Object.keys(X7).forEach(function (lg) {
       Object.keys(X7[lg]).forEach(function (k) { if (X[k]) X[k][lg] = X7[lg][k]; else X[k] = { ko: X7[lg][k] }; });
@@ -464,41 +464,41 @@
 
   var XFALL = {
     credits_banner: {
-      ko: "🎁 무료 열람권 {N}장이 준비됐어요! 아래에서 표지를 보고 원하는 책을 고르면 바로 무료로 열립니다",
-      en: "🎁 Your free book credits ({N}) are ready! Look at the covers below and pick the book you want — it opens free right away",
-      ja: "🎁 無料閲覧券 {N}枚の準備ができました！下の表紙を見て、読みたい本を選んで押すとすぐに無料で開けます",
-      zh: "🎁 免費閱覽券 {N} 張已準備好！看下方封面，選擇想看的書就能立即免費開啟"
+      ko: "웹에서 전권 무료 보기",
+      en: "Read the full book free online",
+      ja: "ウェブで全編無料で読む",
+      zh: "線上免費閱讀全書"
     },
     signup_guide_title: { ko: "가입이 완료됐어요.", en: "Sign-up complete.", ja: "登録が完了しました。", zh: "註冊成功。" },
-    signup_step1: { ko: "상단에서 열람권 잔액을 확인하세요.", en: "Check your pass balance at the top of the page.", ja: "画面上部で閲覧券の残り枚数をご確認ください。", zh: "請在頁面上方查看剩餘閱覽券。" },
+    signup_step1: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
     signup_step2: { ko: "② 스토어에서 원하는 책 아무거나 고르기", en: "② Pick any book you like in the store", ja: "② ストアで好きな本を選ぶ", zh: "② 在書店任選想看的書" },
     signup_step3: { ko: "③ [이 책 바로 열기] 한 번 누르면 바로 읽기", en: "③ Tap [Open this book] once and start reading", ja: "③ ［この本をすぐ開く］を1回押せばすぐ読めます", zh: "③ 點一次［立即開啟本書］就能馬上閱讀" },
-    signup_guide_spam: { ko: "내 링크로 친구가 무료 가입할 때마다 열람권 3장과 모든 게임 잠금 해제 시간 24시간이 누적됩니다. 초대 인원은 제한이 없습니다.", en: "For every friend who signs up for free through your link, you get 3 reading passes and 24 more hours of full game access. There’s no limit on referrals.", ja: "招待リンクからお友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのロック解除期間が24時間ずつ延びます。招待人数に上限はありません。", zh: "每有一位好友透過您的邀請連結完成免費註冊，您就能獲得 3 張閱覽券，所有遊戲的解鎖時間也會累加 24 小時。邀請人數不限。" },
-    claim_book_btn: { ko: "🎁 내 무료 열람권({N}장)으로 이 책 바로 무료 열기", en: "🎁 Open this book free with my credit ({N})", ja: "🎁 私の無料閲覧券（{N}枚）でこの本を今すぐ無料で開く", zh: "🎁 用我的免費閱覽券（{N} 張）立即免費開啟這本書" },
+    signup_guide_spam: { ko: "이메일의 링크를 눌러 로그인해 주세요.", en: "Use the link in your email to sign in.", ja: "メールのリンクからログインしてください。", zh: "請點選電子郵件中的連結登入。" },
+    claim_book_btn: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
     ref_welcome_title: { ko: "무료 가입", en: "Sign up for free", ja: "無料で登録", zh: "免費註冊" },
     ref_welcome_btn: { ko: "무료 가입", en: "Sign up for free", ja: "無料で登録", zh: "免費註冊" },
-    ref_welcome_note: {"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."},
-    both_title: {"ko":"친구 초대","en":"Invite friends","ja":"友だちを招待","zh":"邀請朋友","de":"Freunde einladen","fr":"Inviter des amis","es":"Invita a tus amigos"},
+    ref_welcome_note: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
+    both_title: {"ko":"무료 저장","en":"Save for free","ja":"無料で保存","zh":"免費儲存","de":"Kostenlos speichern","fr":"Enregistrer gratuitement","es":"Guardar gratis"},
     both_body: {
-"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."
+"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
 
 
 
     },
-    viral_share_title: {"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."},
+    viral_share_title: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
     viral_kakao: { ko: "카카오톡", en: "KakaoTalk", ja: "カカオトーク", zh: "KakaoTalk" },
     viral_line: { ko: "LINE", en: "LINE", ja: "LINE", zh: "LINE" },
     viral_wa: { ko: "WhatsApp", en: "WhatsApp", ja: "WhatsApp", zh: "WhatsApp" },
     viral_x: { ko: "X", en: "X", ja: "X", zh: "X" },
     viral_copy: { ko: "링크 복사", en: "Copy link", ja: "リンクをコピー", zh: "複製連結" },
-    claim_success_toast: { ko: "✅ 무료 열람권 {N}장이 준비됐어요. 아래 표지에서 원하는 책을 골라 보세요.", en: "✅ {N} free book credit(s) ready. Pick any cover below.", ja: "✅ 無料閲覧券 {N}枚の準備ができました。下の表紙から選んでください。", zh: "✅ 免費閱覽券 {N} 張已準備好，請從下方封面挑一本。" },
-    claim_already_toast: { ko: "✅ 무료 열람권 {N}장이 준비되어 있어요.", en: "✅ {N} free book credit(s) ready.", ja: "✅ 無料閲覧券 {N}枚が準備されています。", zh: "✅ 免費閱覽券 {N} 張已準備好。" },
+    claim_success_toast: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
+    claim_already_toast: { ko: "웹에서 전권 무료 보기", en: "Read the full book free online", ja: "ウェブで全編無料で読む", zh: "線上免費閱讀全書" },
     claim_error: { ko: "인증 링크가 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.", en: "This link has expired or is invalid. Please try again.", ja: "リンクの有効期限が切れているか、正しくありません。もう一度お試しください。", zh: "連結已過期或不正確，請再試一次。" },
     member_go_store: { ko: "📚 스토어에서 표지 보고 책 고르기 →", en: "📚 Browse covers and pick a book →", ja: "📚 ストアで表紙を見て本を選ぶ →", zh: "📚 到書店看封面挑一本書 →" },
-    credit_breakdown: { ko: "보유 열람권 합계 {T}장 = 회원 열람권 {S}장 + 보너스 {B}장", en: "Total free credits: {T} = member credits {S} + bonus {B}", ja: "無料閲覧券 合計 {T}枚 = 会員閲覧券 {S}枚 + ボーナス {B}枚", zh: "免費閱覽券合計 {T} 張 = 會員閱覽券 {S} 張 + 獎勵 {B} 張" },
+    credit_breakdown: { ko: "무료", en: "Free", ja: "無料", zh: "免費" },
     legacy_coupon_summary: { ko: "이전에 받은 쿠폰 코드가 있으신가요? (구버전 쿠폰 입력)", en: "Have an old coupon code? (legacy coupon entry)", ja: "以前に受け取ったクーポンコードはありますか？（旧クーポン入力）", zh: "以前收到過優惠券代碼嗎？（舊版優惠券輸入）" },
-    free_reader_share_title: {"ko":"내 추천 링크로 친구가 무료 가입하면 회원 혜택을 드려요.","en":"When a friend signs up free through your link, you get member benefits.","ja":"紹介リンクから友だちが無料登録すると、会員特典を差し上げます。","zh":"朋友透過你的推薦連結免費註冊，就能獲得會員福利。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie Mitgliedervorteile.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte des avantages membres.","es":"Por cada amigo que se registre gratis con tu enlace, recibes ventajas de socio."},
-    no_credits_hint2: {"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."},
+    free_reader_share_title: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
+    no_credits_hint2: {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"},
   };
   function cx(key, lang) {
     lang = normLang(lang || currentLang());
@@ -518,13 +518,13 @@
       INVALID_EMAIL: "이메일 주소를 확인해 주세요.", INVALID_LANG: "지원하지 않는 언어입니다. (ko/en/ja/zh)",
       INVALID_INTERESTS: "관심 분야를 1개 이상 선택해 주세요.",
       CONSENT_REQUIRED: "📩 이메일 무료 등록을 위해 개인정보처리방침 동의와 뉴스레터 수신 동의가 모두 필요합니다.",
-      EMAIL_EXISTS: "이미 📩 이메일 무료 등록된 이메일입니다. 이메일로 내 초대 링크·무료 열람권을 받아 보세요.",
+      EMAIL_EXISTS: "이미 등록된 이메일입니다. 로그인해 주세요.",
       RATE_LIMITED: "요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요.",
       UNAUTHORIZED: "회원 확인이 필요합니다.", INVALID_TOKEN: "회원 정보를 확인할 수 없습니다. 이메일로 매직 링크를 다시 받아 주세요.",
-      TOKEN_EXPIRED: "세션이 만료되었습니다. 이메일로 내 초대 링크·무료 열람권을 다시 받아 주세요.",
+      TOKEN_EXPIRED: "다시 로그인해 주세요.",
       ACCOUNT_DISABLED: "이용할 수 없는 계정입니다.", NOT_FOUND: "도서를 찾을 수 없습니다.",
-      NOT_REDEEMABLE: "이 책은 무료 열람권 대상이 아닙니다. 무료 책은 그냥 보시면 됩니다.",
-      ALREADY_UNLOCKED: "이미 무료 열람권으로 열어 둔 책입니다.", NO_CREDITS: "내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",
+      NOT_REDEEMABLE: "웹에서 전권 무료 보기",
+      ALREADY_UNLOCKED: "웹에서 전권 무료 보기", NO_CREDITS: "웹에서 전권 무료 보기",
       INVALID_CODE: "추천 코드를 찾을 수 없습니다.",
       INVALID_MAGIC: "매직 링크가 만료되었거나 이미 사용되었습니다. 이메일로 다시 받아 주세요.",
       INVALID_CLAIM: "인증 링크가 만료되었거나 올바르지 않습니다. 다시 시도해 주세요.",
@@ -537,13 +537,13 @@
       BAD_ACTION: "Unknown request.", BAD_REQUEST: "Invalid request format.", INVALID_EMAIL: "Please check your email address.",
       INVALID_LANG: "Unsupported language. (ko/en/ja/zh)", INVALID_INTERESTS: "Please choose at least one interest.",
       CONSENT_REQUIRED: "For the 📩 Free Email Sign-Up, both the privacy-policy consent and the newsletter consent are required.",
-      EMAIL_EXISTS: "This email already completed a 📩 Free Email Sign-Up. Request a magic link by email to see your invite link and credits.",
+      EMAIL_EXISTS: "Email already registered. Please sign in.",
       RATE_LIMITED: "Too many requests. Please try again later.", UNAUTHORIZED: "Member verification is required.",
       INVALID_TOKEN: "Your member session could not be verified. Please request a magic link by email.",
-      TOKEN_EXPIRED: "Your session has expired. Request a magic link by email to continue.",
+      TOKEN_EXPIRED: "Please sign in again.",
       ACCOUNT_DISABLED: "This account is not available.", NOT_FOUND: "Book not found.",
-      NOT_REDEEMABLE: "This book is not eligible for a free credit. Free books can be read without one.",
-      ALREADY_UNLOCKED: "This book is already unlocked with a credit.", NO_CREDITS: "For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",
+      NOT_REDEEMABLE: "Read the full book free online",
+      ALREADY_UNLOCKED: "Read the full book free online", NO_CREDITS: "Read the full book free online",
       INVALID_CODE: "Referral code not found.",
       INVALID_MAGIC: "This magic link has expired or was already used. Please request a new one by email.",
       INVALID_CLAIM: "This verification link is invalid. Please request a new link by email.",
@@ -556,13 +556,13 @@
       BAD_ACTION: "不明なリクエストです。", BAD_REQUEST: "リクエスト形式が正しくありません。", INVALID_EMAIL: "メールアドレスをご確認ください。",
       INVALID_LANG: "対応していない言語です。(ko/en/ja/zh)", INVALID_INTERESTS: "興味分野を1つ以上選択してください。",
       CONSENT_REQUIRED: "📩 メールで無料登録には、プライバシーポリシーへの同意とニュースレター受信同意の両方が必要です。",
-      EMAIL_EXISTS: "このメールアドレスはすでに 📩 メールで無料登録 済みです。メールで招待リンク・無料閲覧券を受け取ってください。",
+      EMAIL_EXISTS: "登録済みのメールです。ログインしてください。",
       RATE_LIMITED: "リクエストが多すぎます。しばらくしてから再度お試しください。", UNAUTHORIZED: "会員確認が必要です。",
       INVALID_TOKEN: "会員情報を確認できません。メールでマジックリンクを再送してください。",
-      TOKEN_EXPIRED: "セッションの有効期限が切れました。メールでマジックリンクを再送してください。",
+      TOKEN_EXPIRED: "もう一度ログインしてください。",
       ACCOUNT_DISABLED: "このアカウントは利用できません。", NOT_FOUND: "本が見つかりません。",
-      NOT_REDEEMABLE: "この本は無料閲覧券の対象外です。無料の本はそのままお読みいただけます。",
-      ALREADY_UNLOCKED: "すでに閲覧券で開いた本です。", NO_CREDITS: "紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",
+      NOT_REDEEMABLE: "ウェブで全編無料で読む",
+      ALREADY_UNLOCKED: "ウェブで全編無料で読む", NO_CREDITS: "ウェブで全編無料で読む",
       INVALID_CODE: "紹介コードが見つかりません。",
       INVALID_MAGIC: "マジックリンクの有効期限が切れているか、すでに使用されています。メールで再度受け取ってください。",
       INVALID_CLAIM: "認証リンクが正しくありません。メールで新しいリンクを受け取ってください。",
@@ -575,13 +575,13 @@
       BAD_ACTION: "不明的要求。", BAD_REQUEST: "要求格式不正確。", INVALID_EMAIL: "請確認電子郵件地址。",
       INVALID_LANG: "不支援的語言。(ko/en/ja/zh)", INVALID_INTERESTS: "請至少選擇 1 個興趣領域。",
       CONSENT_REQUIRED: "📩 電子郵件免費註冊 需要同時同意隱私權政策與電子報收件。",
-      EMAIL_EXISTS: "此電子郵件已完成 📩 電子郵件免費註冊，請以電子郵件取得邀請連結與免費閱覽券。",
+      EMAIL_EXISTS: "此電子郵件已註冊，請登入。",
       RATE_LIMITED: "請求過於頻繁，請稍後再試。", UNAUTHORIZED: "需要會員身分確認。",
       INVALID_TOKEN: "無法確認會員工作階段，請以電子郵件重新取得魔術連結。",
-      TOKEN_EXPIRED: "工作階段已逾時，請以電子郵件重新取得魔術連結。",
+      TOKEN_EXPIRED: "請重新登入。",
       ACCOUNT_DISABLED: "此帳號無法使用。", NOT_FOUND: "找不到書籍。",
-      NOT_REDEEMABLE: "此書不適用免費閱覽券。免費書可直接閱讀。",
-      ALREADY_UNLOCKED: "此書已以免費閱覽券開啟。", NO_CREDITS: "每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",
+      NOT_REDEEMABLE: "線上免費閱讀全書",
+      ALREADY_UNLOCKED: "線上免費閱讀全書", NO_CREDITS: "線上免費閱讀全書",
       INVALID_CODE: "找不到推薦代碼。",
       INVALID_MAGIC: "魔術連結已過期或已使用過，請重新以電子郵件申請。",
       INVALID_CLAIM: "驗證連結不正確，請重新以電子郵件取得新連結。",
@@ -594,13 +594,13 @@
       BAD_ACTION: "Unbekannte Anfrage.", BAD_REQUEST: "Ungültiges Anfrageformat.", INVALID_EMAIL: "Bitte prüfen Sie Ihre E-Mail-Adresse.",
       INVALID_LANG: "Nicht unterstützte Sprache. (ko/en/ja/zh/de/fr/es)", INVALID_INTERESTS: "Bitte wählen Sie mindestens ein Interesse.",
       CONSENT_REQUIRED: "Für die 📩 kostenlose E-Mail-Registrierung sind sowohl die Datenschutz- als auch die Newsletter-Einwilligung erforderlich.",
-      EMAIL_EXISTS: "Diese E-Mail-Adresse ist bereits über die 📩 kostenlose E-Mail-Registrierung angemeldet. Fordern Sie per E-Mail einen Magic Link an, um Einladungslink und Pässe zu sehen.",
+      EMAIL_EXISTS: "E-Mail bereits registriert. Melde dich an.",
       RATE_LIMITED: "Zu viele Anfragen. Bitte versuchen Sie es später erneut.", UNAUTHORIZED: "Mitgliedsbestätigung erforderlich.",
       INVALID_TOKEN: "Ihre Mitgliedssitzung konnte nicht bestätigt werden. Bitte fordern Sie per E-Mail einen Magic Link an.",
-      TOKEN_EXPIRED: "Ihre Sitzung ist abgelaufen. Bitte fordern Sie per E-Mail einen Magic Link an.",
+      TOKEN_EXPIRED: "Melde dich erneut an.",
       ACCOUNT_DISABLED: "Dieses Konto ist nicht verfügbar.", NOT_FOUND: "Buch nicht gefunden.",
-      NOT_REDEEMABLE: "Dieses Buch ist nicht für einen Gratis-Pass geeignet. Gratis-Bücher können ohne Pass gelesen werden.",
-      ALREADY_UNLOCKED: "Dieses Buch ist bereits mit einem Pass freigeschaltet.", NO_CREDITS: "Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",
+      NOT_REDEEMABLE: "Online kostenlos lesen",
+      ALREADY_UNLOCKED: "Online kostenlos lesen", NO_CREDITS: "Online kostenlos lesen",
       INVALID_CODE: "Empfehlungscode nicht gefunden.",
       INVALID_MAGIC: "Dieser Magic Link ist abgelaufen oder wurde bereits verwendet. Bitte fordern Sie per E-Mail einen neuen an.",
       INVALID_CLAIM: "Dieser Bestätigungslink ist ungültig. Bitte fordern Sie per E-Mail einen neuen Link an.",
@@ -613,13 +613,13 @@
       BAD_ACTION: "Requête inconnue.", BAD_REQUEST: "Format de requête invalide.", INVALID_EMAIL: "Veuillez vérifier votre adresse e-mail.",
       INVALID_LANG: "Langue non prise en charge. (ko/en/ja/zh/de/fr/es)", INVALID_INTERESTS: "Veuillez choisir au moins un centre d’intérêt.",
       CONSENT_REQUIRED: "Pour l’📩 inscription e-mail gratuite, le consentement à la confidentialité et celui à la lettre d’information sont tous deux requis.",
-      EMAIL_EXISTS: "Cette adresse e-mail a déjà terminé une 📩 inscription e-mail gratuite. Demandez un lien magique par e-mail pour voir votre lien d’invitation et vos crédits.",
+      EMAIL_EXISTS: "Adresse déjà enregistrée. Connectez-vous.",
       RATE_LIMITED: "Trop de requêtes. Veuillez réessayer plus tard.", UNAUTHORIZED: "Vérification de membre requise.",
       INVALID_TOKEN: "Votre session membre n’a pas pu être vérifiée. Veuillez demander un lien magique par e-mail.",
-      TOKEN_EXPIRED: "Votre session a expiré. Demandez un lien magique par e-mail pour continuer.",
+      TOKEN_EXPIRED: "Veuillez vous reconnecter.",
       ACCOUNT_DISABLED: "Ce compte n’est pas disponible.", NOT_FOUND: "Livre introuvable.",
-      NOT_REDEEMABLE: "Ce livre n’est pas éligible à un crédit gratuit. Les livres gratuits se lisent sans crédit.",
-      ALREADY_UNLOCKED: "Ce livre est déjà débloqué avec un crédit.", NO_CREDITS: "Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",
+      NOT_REDEEMABLE: "Lire tout le livre gratuitement en ligne",
+      ALREADY_UNLOCKED: "Lire tout le livre gratuitement en ligne", NO_CREDITS: "Lire tout le livre gratuitement en ligne",
       INVALID_CODE: "Code de parrainage introuvable.",
       INVALID_MAGIC: "Ce lien magique a expiré ou a déjà été utilisé. Veuillez en demander un nouveau par e-mail.",
       INVALID_CLAIM: "Ce lien de vérification est invalide. Veuillez demander un nouveau lien par e-mail.",
@@ -632,13 +632,13 @@
       BAD_ACTION: "Solicitud desconocida.", BAD_REQUEST: "Formato de solicitud no válido.", INVALID_EMAIL: "Comprueba tu dirección de correo electrónico.",
       INVALID_LANG: "Idioma no compatible. (ko/en/ja/zh/de/fr/es)", INVALID_INTERESTS: "Elige al menos un interés.",
       CONSENT_REQUIRED: "Para el 📩 registro gratis por correo se necesitan tanto el consentimiento de privacidad como el del boletín.",
-      EMAIL_EXISTS: "Este correo ya completó un 📩 registro gratis por correo. Solicita un enlace mágico por correo para ver tu enlace de invitación y tus pases.",
+      EMAIL_EXISTS: "Correo ya registrado. Inicia sesión.",
       RATE_LIMITED: "Demasiadas solicitudes. Inténtalo más tarde.", UNAUTHORIZED: "Se requiere verificación de miembro.",
       INVALID_TOKEN: "No se pudo verificar tu sesión de miembro. Solicita un enlace mágico por correo.",
-      TOKEN_EXPIRED: "Tu sesión ha caducado. Solicita un enlace mágico por correo para continuar.",
+      TOKEN_EXPIRED: "Vuelve a iniciar sesión.",
       ACCOUNT_DISABLED: "Esta cuenta no está disponible.", NOT_FOUND: "Libro no encontrado.",
-      NOT_REDEEMABLE: "Este libro no es válido para un pase gratis. Los libros gratis se leen sin pase.",
-      ALREADY_UNLOCKED: "Este libro ya está desbloqueado con un pase.", NO_CREDITS: "Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",
+      NOT_REDEEMABLE: "Leer el libro completo gratis en línea",
+      ALREADY_UNLOCKED: "Leer el libro completo gratis en línea", NO_CREDITS: "Leer el libro completo gratis en línea",
       INVALID_CODE: "Código de referido no encontrado.",
       INVALID_MAGIC: "Este enlace mágico ha caducado o ya se usó. Solicita uno nuevo por correo.",
       INVALID_CLAIM: "Este enlace de verificación no es válido. Solicita un enlace nuevo por correo.",
@@ -881,7 +881,7 @@
   var VAULT_K = 'kn_vault_items_v1_';
   var VAULT_HID = 'kn_vault_hidden_v1_';
   var VAULT_PEND = ('kn_vault_notify_v1' + '_' + currentLang());
-  var VAULT_NOTICE = {"ko":"30일 동안 무료로 다시 보기","en":"Read again free for 30 days","ja":"30日間無料で再読できます","zh":"30 天內可免費重讀","de":"30 Tage kostenlos erneut lesen","fr":"Relisez gratuitement pendant 30 jours","es":"Vuelve a leer gratis durante 30 días"};
+  var VAULT_NOTICE = {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"};
   var SAVED_NOTICE = {"ko":"내 보관함에 저장했어요.","en":"Saved to My Vault.","ja":"マイ保管庫に保存しました。","zh":"已存入我的保管庫。","de":"In Ihrem Tresor gespeichert.","fr":"Enregistré dans votre coffre.","es":"Guardado en tu baúl."};
   function vaultKindOf(slug, title) {
     return (/comic|webtoon|manhwa|manga/i.test(String(slug || '')) || /웹툰|webtoon|ウェブトゥーン|條漫|bande dessinée|webcómic|cómic/i.test(String(title || ''))) ? 'webtoon' : 'book';
@@ -1873,16 +1873,16 @@
   }
 
   var CREDIT_CTA = {
-    ko: "🎫 열람권 1장 쓰고 바로 전체 보기 ({N}장 → {M}장)",
-    en: "🎫 Use 1 pass and read the whole book now ({N} → {M})",
-    ja: "🎫 閲覧券1枚を使って今すぐ全文を読む（{N}枚 → {M}枚）",
-    zh: "🎫 用 1 張閱覽券立即看完整本（{N} 張 → {M} 張）",
-    de: "🎫 1 Pass nutzen und das ganze Buch sofort lesen ({N} → {M})",
-    fr: "🎫 Utiliser 1 passe et ouvrir tout le livre maintenant ({N} → {M})",
-    es: "🎫 Usar 1 pase y abrir el libro completo ahora ({N} → {M})"
+    ko: "웹에서 전권 무료 보기",
+    en: "Read the full book free online",
+    ja: "ウェブで全編無料で読む",
+    zh: "線上免費閱讀全書",
+    de: "Online kostenlos lesen",
+    fr: "Lire tout le livre gratuitement en ligne",
+    es: "Leer el libro completo gratis en línea"
   };
 
-  var CREDIT_SUB={"ko":{"gT":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","gB":"무료 이메일 로그인","lT":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","done":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","note":"공유·방문만으로는 지급되지 않아요. 구독 중에는 모든 게임의 잠금이 해제돼요."},"en":{"gT":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","gB":"Sign in free with email","lT":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","done":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","note":"Sharing or visiting alone earns nothing. All game levels stay unlocked while you subscribe."},"ja":{"gT":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","gB":"メールで無料ログイン","lT":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","done":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","note":"共有やアクセスだけでは特典は付きません。定期購読中は全ゲームの全難易度を遊べます。"},"zh":{"gT":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","gB":"使用電子郵件免費登入","lT":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","done":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","note":"只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。"},"de":{"gT":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","gB":"Kostenlos per E-Mail anmelden","lT":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","done":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","note":"Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet."},"fr":{"gT":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","gB":"Connexion gratuite par e-mail","lT":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","done":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","note":"Un simple partage ou une visite ne suffit pas. Avec un abonnement, tous les niveaux sont débloqués."},"es":{"gT":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.","gB":"Inicia sesión gratis con tu correo","lT":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.","done":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.","note":"Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso a todos los niveles de juego."}};
+  var CREDIT_SUB={"ko":{"gT":"웹에서 전권 무료 보기","gB":"무료 이메일 로그인","lT":"웹에서 전권 무료 보기","done":"웹에서 전권 무료 보기","note":"공유·방문만으로는 지급되지 않아요. 구독 중에는 모든 게임의 잠금이 해제돼요."},"en":{"gT":"Read the full book free online","gB":"Sign in free with email","lT":"Read the full book free online","done":"Read the full book free online","note":"Sharing or visiting alone earns nothing. All game levels stay unlocked while you subscribe."},"ja":{"gT":"ウェブで全編無料で読む","gB":"メールで無料ログイン","lT":"ウェブで全編無料で読む","done":"ウェブで全編無料で読む","note":"共有やアクセスだけでは特典は付きません。定期購読中は全ゲームの全難易度を遊べます。"},"zh":{"gT":"線上免費閱讀全書","gB":"使用電子郵件免費登入","lT":"線上免費閱讀全書","done":"線上免費閱讀全書","note":"只分享或瀏覽不會獲得獎勵。訂閱期間可暢玩所有遊戲的全部難度。"},"de":{"gT":"Online kostenlos lesen","gB":"Kostenlos per E-Mail anmelden","lT":"Online kostenlos lesen","done":"Online kostenlos lesen","note":"Teilen oder Aufrufen allein bringt keine Belohnung. Im Abo sind alle Spielstufen freigeschaltet."},"fr":{"gT":"Lire tout le livre gratuitement en ligne","gB":"Connexion gratuite par e-mail","lT":"Lire tout le livre gratuitement en ligne","done":"Lire tout le livre gratuitement en ligne","note":"Un simple partage ou une visite ne suffit pas. Avec un abonnement, tous les niveaux sont débloqués."},"es":{"gT":"Leer el libro completo gratis en línea","gB":"Inicia sesión gratis con tu correo","lT":"Leer el libro completo gratis en línea","done":"Leer el libro completo gratis en línea","note":"Compartir o visitar el enlace no da premios. Con la suscripción tienes acceso a todos los niveles de juego."}};
 
 
 
@@ -2188,17 +2188,17 @@
     try { lsSet("korenart_pickle_claimed_v1","1"); } catch (e) {}
   }
   var READ_REWARD_TXT = {
-    ko:"독서 보상으로 열람권을 받았어요.", en:"You earned a reading pass.", ja:"読書特典の閲覧券を受け取りました。", zh:"已取得閱讀獎勵的閱覽券。",
-    de:"Sie haben einen Lesepass erhalten.", fr:"Vous avez reçu un pass de lecture.", es:"Has recibido un pase de lectura."
+    ko:"웹에서 전권 무료 보기", en:"Read the full book free online", ja:"ウェブで全編無料で読む", zh:"線上免費閱讀全書",
+    de:"Online kostenlos lesen", fr:"Lire tout le livre gratuitement en ligne", es:"Leer el libro completo gratis en línea"
   };
   var MISSION_TXT = {
-    de: {"ready": "Die tägliche Leseprämie ist aktiv.", "pending": "Schließen Sie die Aufgaben ab, um die tägliche Leseprämie zu aktivieren.", "pendingToast": "Schließen Sie die Aufgaben ab, um die tägliche Leseprämie zu aktivieren.", "m1": "E-Mail", "m2": "KI-Anmeldung", "m3": "Teilen", "done": "Erledigt", "todo": "Offen"},
-    fr: {"ready": "La récompense de lecture quotidienne est activée.", "pending": "Terminez les missions pour activer la récompense de lecture quotidienne.", "pendingToast": "Terminez les missions pour activer la récompense de lecture quotidienne.", "m1": "E-mail", "m2": "Inscription au service d’IA", "m3": "Partage", "done": "Terminé", "todo": "À faire"},
-    es: {"ready": "La recompensa diaria de lectura está activa.", "pending": "Completa las misiones para activar la recompensa diaria de lectura.", "pendingToast": "Completa las misiones para activar la recompensa diaria de lectura.", "m1": "Correo", "m2": "Registro en el servicio de IA", "m3": "Compartir", "done": "Completado", "todo": "Pendiente"},
-    ko: { ready: "독서 보상이 활성화됐어요.", pending: "미션을 완료하고 독서 보상을 받아 보세요.", pendingToast: "미션을 완료하고 독서 보상을 받아 보세요.", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
-    en: { ready: "Your reading rewards are active.", pending: "Complete the missions to activate reading rewards.", pendingToast: "Complete the missions to activate reading rewards.", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
-    ja: { ready: "読書特典が有効です。", pending: "ミッションを完了すると読書特典が有効になります。", pendingToast: "ミッションを完了すると読書特典が有効になります。", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
-    zh: { ready: "閱讀獎勵已啟用。", pending: "完成任務即可啟用閱讀獎勵。", pendingToast: "完成任務即可啟用閱讀獎勵。", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
+    de: {"ready": "Online kostenlos lesen", "pending": "Online kostenlos lesen", "pendingToast": "Online kostenlos lesen", "m1": "E-Mail", "m2": "KI-Anmeldung", "m3": "Teilen", "done": "Erledigt", "todo": "Offen"},
+    fr: {"ready": "Lire tout le livre gratuitement en ligne", "pending": "Lire tout le livre gratuitement en ligne", "pendingToast": "Lire tout le livre gratuitement en ligne", "m1": "E-mail", "m2": "Inscription au service d’IA", "m3": "Partage", "done": "Terminé", "todo": "À faire"},
+    es: {"ready": "Leer el libro completo gratis en línea", "pending": "Leer el libro completo gratis en línea", "pendingToast": "Leer el libro completo gratis en línea", "m1": "Correo", "m2": "Registro en el servicio de IA", "m3": "Compartir", "done": "Completado", "todo": "Pendiente"},
+    ko: { ready: "웹에서 전권 무료 보기", pending: "웹에서 전권 무료 보기", pendingToast: "웹에서 전권 무료 보기", m1: "이메일", m2: "AI 가입", m3: "공유·초대", done: "완료", todo: "남음" },
+    en: { ready: "Read the full book free online", pending: "Read the full book free online", pendingToast: "Read the full book free online", m1: "Email", m2: "AI sign-up", m3: "Share/invite", done: "done", todo: "to do" },
+    ja: { ready: "ウェブで全編無料で読む", pending: "ウェブで全編無料で読む", pendingToast: "ウェブで全編無料で読む", m1: "メール", m2: "AI登録", m3: "シェア・招待", done: "完了", todo: "未" },
+    zh: { ready: "線上免費閱讀全書", pending: "線上免費閱讀全書", pendingToast: "線上免費閱讀全書", m1: "信箱", m2: "AI 註冊", m3: "分享·邀請", done: "完成", todo: "未完成" }
   };
   function missionEmailDone() { return !!(isLoggedIn() && state.member); }
   function missionAiDone() {
@@ -2254,15 +2254,15 @@
   var OPEN_READER_TXT = {
     "de": {
       "t": "Das ganze Buch kostenlos lesen",
-      "s": "Kein Lesepass nötig · ohne Anmeldung"
+      "s": "Online kostenlos lesen"
     },
     "fr": {
       "t": "Lire le livre en entier gratuitement",
-      "s": "Aucun pass requis · sans inscription"
+      "s": "Lire tout le livre gratuitement en ligne"
     },
     "es": {
       "t": "Leer el libro completo gratis",
-      "s": "No necesitas pase · sin registro"
+      "s": "Leer el libro completo gratis en línea"
     }
   };
   var PDP_TICKET_TXT = {
@@ -2297,13 +2297,13 @@
   };
   var bookSpendPending = false;
   var ticketFlowCopy = {
-    ko:['무료로 보세요!','이메일로 무료 회원가입','무료 열람권 1장을 사용했어요. 이제 책 전체를 읽을 수 있어요!'],
-    en:['Read it free!','Free sign-up by email','You used 1 free pass. The whole book is now open!'],
-    ja:['無料で読めます！','メールで無料会員登録','無料閲覧券を1枚使いました。最後までお読みいただけます！'],
-    zh:['免費閱讀！','用電子郵件免費註冊','已使用 1 張免費閱覽券，現在可以閱讀全書了！'],
-    de:['Kostenlos lesen!','Kostenlos per E-Mail registrieren','Sie haben einen kostenlosen Lesepass eingelöst. Das ganze Buch ist jetzt freigeschaltet!'],
-    fr:['À lire gratuitement !','Inscription gratuite par e-mail','Vous avez utilisé un pass gratuit. Vous pouvez maintenant lire le livre en entier !'],
-    es:['¡Léalo gratis!','Registro gratuito por correo','Has usado un pase gratuito. ¡Ya puedes leer el libro entero!']
+    ko:['무료로 보세요!','이메일로 무료 회원가입',"웹에서 전권 무료 보기"],
+    en:['Read it free!','Free sign-up by email',"Read the full book free online"],
+    ja:['無料で読めます！','メールで無料会員登録',"ウェブで全編無料で読む"],
+    zh:['免費閱讀！','用電子郵件免費註冊',"線上免費閱讀全書"],
+    de:['Kostenlos lesen!','Kostenlos per E-Mail registrieren',"Online kostenlos lesen"],
+    fr:['À lire gratuitement !','Inscription gratuite par e-mail',"Lire tout le livre gratuitement en ligne"],
+    es:['¡Léalo gratis!','Registro gratuito por correo',"Leer el libro completo gratis en línea"]
   };
   function openEarnHub() {
     if (!window.KTlLoop) return false;
@@ -2652,7 +2652,7 @@
     row.textContent = '';
   }
 
-  var REFW={"ko":{"badge":"친구 초대","title":"무료 이메일 로그인","s1t":"게임의 모든 잠금 해제","s1b":"피클 · 미션 시작","s1n":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.","s2t":"무료 이메일 로그인","btn":"무료 이메일 로그인","s1tG":"게임의 모든 잠금 해제","s1bG":"{partner} · 미션 시작","s1nG":"무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요.","s2tG":"무료 이메일 로그인","btnG":"무료 이메일 로그인","note":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요."},"en":{"badge":"Invite friends","title":"Sign in free with email","s1t":"Unlock all game levels","s1b":"Pickle AI · Start mission","s1n":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","s2t":"Sign in free with email","btn":"Sign in free with email","s1tG":"Unlock all game levels","s1bG":"{partner} · Start mission","s1nG":"Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan).","s2tG":"Sign in free with email","btnG":"Sign in free with email","note":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like."},"ja":{"badge":"友だちを招待","title":"メールで無料ログイン","s1t":"全ゲームの全難易度を解放","s1b":"ピクル AI · ミッションを始める","s1n":"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","s2t":"メールで無料ログイン","btn":"メールで無料ログイン","s1tG":"全ゲームの全難易度を解放","s1bG":"{partner} · ミッションを始める","s1nG":"無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。","s2tG":"メールで無料ログイン","btnG":"メールで無料ログイン","note":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。"},"zh":{"badge":"邀請朋友","title":"使用電子郵件免費登入","s1t":"解鎖所有遊戲的全部難度","s1b":"合作夥伴 · 開始任務","s1n":"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。","s2t":"使用電子郵件免費登入","btn":"使用電子郵件免費登入","s1tG":"解鎖所有遊戲的全部難度","s1bG":"{partner} · 開始任務","s1nG":"完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。","s2tG":"使用電子郵件免費登入","btnG":"使用電子郵件免費登入","note":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。"},"de":{"badge":"Freunde einladen","title":"Kostenlos per E-Mail anmelden","s1t":"Alle Spielstufen freischalten","s1b":"Partner · Aufgabe starten","s1n":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","s2t":"Kostenlos per E-Mail anmelden","btn":"Kostenlos per E-Mail anmelden","s1tG":"Alle Spielstufen freischalten","s1bG":"{partner} · Aufgabe starten","s1nG":"Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto.","s2tG":"Kostenlos per E-Mail anmelden","btnG":"Kostenlos per E-Mail anmelden","note":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen."},"fr":{"badge":"Inviter des amis","title":"Connexion gratuite par e-mail","s1t":"Débloquer tous les niveaux de jeu","s1b":"Partenaire · Lancer la mission","s1n":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","s2t":"Connexion gratuite par e-mail","btn":"Connexion gratuite par e-mail","s1tG":"Débloquer tous les niveaux de jeu","s1bG":"{partner} · Lancer la mission","s1nG":"Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.","s2tG":"Connexion gratuite par e-mail","btnG":"Connexion gratuite par e-mail","note":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez."},"es":{"badge":"Invita a tus amigos","title":"Inicia sesión gratis con tu correo","s1t":"Desbloquea todos los niveles de juego","s1b":"Colaborador · Empezar misión","s1n":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","s2t":"Inicia sesión gratis con tu correo","btn":"Inicia sesión gratis con tu correo","s1tG":"Desbloquea todos los niveles de juego","s1bG":"{partner} · Empezar misión","s1nG":"Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta.","s2tG":"Inicia sesión gratis con tu correo","btnG":"Inicia sesión gratis con tu correo","note":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."}};
+  var REFW={"ko":{"badge":"친구 초대","title":"무료 이메일 로그인","s1t":"무료 저장","s1b":"피클 · 미션 시작","s1n":"웹에서 전권 무료 보기","s2t":"무료 이메일 로그인","btn":"무료 이메일 로그인","s1tG":"무료","s1bG":"{partner} · 미션 시작","s1nG":"게임머니(냥)는 게임 전용이에요. 매일 +300만 냥","s2tG":"무료 이메일 로그인","btnG":"무료 이메일 로그인","note":"웹에서 전권 무료 보기"},"en":{"badge":"Invite friends","title":"Sign in free with email","s1t":"Save for free","s1b":"Pickle AI · Start mission","s1n":"Read the full book free online","s2t":"Sign in free with email","btn":"Sign in free with email","s1tG":"Free","s1bG":"{partner} · Start mission","s1nG":"Game coins are for games only. +3 million daily.","s2tG":"Sign in free with email","btnG":"Sign in free with email","note":"Read the full book free online"},"ja":{"badge":"友だちを招待","title":"メールで無料ログイン","s1t":"無料で保存","s1b":"ピクル AI · ミッションを始める","s1n":"ウェブで全編無料で読む","s2t":"メールで無料ログイン","btn":"メールで無料ログイン","s1tG":"無料","s1bG":"{partner} · ミッションを始める","s1nG":"ゲームマネーはゲーム専用です。毎日300万コイン追加。","s2tG":"メールで無料ログイン","btnG":"メールで無料ログイン","note":"ウェブで全編無料で読む"},"zh":{"badge":"邀請朋友","title":"使用電子郵件免費登入","s1t":"免費儲存","s1b":"合作夥伴 · 開始任務","s1n":"線上免費閱讀全書","s2t":"使用電子郵件免費登入","btn":"使用電子郵件免費登入","s1tG":"免費","s1bG":"{partner} · 開始任務","s1nG":"遊戲幣僅供遊戲使用，每天增加 300 萬枚。","s2tG":"使用電子郵件免費登入","btnG":"使用電子郵件免費登入","note":"線上免費閱讀全書"},"de":{"badge":"Freunde einladen","title":"Kostenlos per E-Mail anmelden","s1t":"Kostenlos speichern","s1b":"Partner · Aufgabe starten","s1n":"Online kostenlos lesen","s2t":"Kostenlos per E-Mail anmelden","btn":"Kostenlos per E-Mail anmelden","s1tG":"Gratis","s1bG":"{partner} · Aufgabe starten","s1nG":"Spielmünzen sind nur zum Spielen da. Täglich kommen 3 Millionen dazu.","s2tG":"Kostenlos per E-Mail anmelden","btnG":"Kostenlos per E-Mail anmelden","note":"Online kostenlos lesen"},"fr":{"badge":"Inviter des amis","title":"Connexion gratuite par e-mail","s1t":"Enregistrer gratuitement","s1b":"Partenaire · Lancer la mission","s1n":"Lire tout le livre gratuitement en ligne","s2t":"Connexion gratuite par e-mail","btn":"Connexion gratuite par e-mail","s1tG":"Gratuit","s1bG":"{partner} · Lancer la mission","s1nG":"Les pièces sont réservées aux jeux. Vous en recevez 3 millions par jour.","s2tG":"Connexion gratuite par e-mail","btnG":"Connexion gratuite par e-mail","note":"Lire tout le livre gratuitement en ligne"},"es":{"badge":"Invita a tus amigos","title":"Inicia sesión gratis con tu correo","s1t":"Guardar gratis","s1b":"Colaborador · Empezar misión","s1n":"Leer el libro completo gratis en línea","s2t":"Inicia sesión gratis con tu correo","btn":"Inicia sesión gratis con tu correo","s1tG":"Gratis","s1bG":"{partner} · Empezar misión","s1nG":"Las monedas solo sirven para jugar. Recibes 3 millones al día.","s2tG":"Inicia sesión gratis con tu correo","btnG":"Inicia sesión gratis con tu correo","note":"Leer el libro completo gratis en línea"}};
 
 
 
@@ -2789,41 +2789,41 @@
   }
 
   var UXM_TXT = {
-    ko: { title: "🎁 무료 열람권 받는 방법",
-          l1: "무료 회원가입을 마친 뒤 이 페이지로 돌아오시면 열람권 5장과 모든 게임 잠금 해제 7일을 드려요. 계정당 한 번 받을 수 있어요. 내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.",
-          l2: "② 보상 대상 도서를 읽고 열람권을 받아 보세요.",
-          l3: "③ 다 귀찮고 광고 없이 보려면 → 월 ₩2,900 구독",
-          share: "공유하기", aria: "무료 열람권 받는 방법" },
-    en: { title: "🎁 How to earn reading passes",
-          l1: "Finish free sign-up, then come back to this page to get 5 book passes and 7 days of unlocked game levels. Once per account. Available in supported regions (US, Singapore, Hong Kong, Japan). For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.",
-          l2: "② Read eligible books to earn a reading pass.",
-          l3: "③ Prefer it simple, no ads → $2.20 a month",
-          share: "Share", aria: "How to earn reading passes" },
-    ja: { title: "🎁 無料閲覧券の受け取り方",
-          l1: "無料会員登録を終えてこのページに戻ると、閲覧券5枚と全ゲームのロック解除7日分を差し上げます。各アカウント1回限りです。 紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。",
-          l2: "② 対象の本を読んで閲覧券を受け取りましょう。",
-          l3: "③ 広告なしですっきり読みたい方は月額 ¥360 プラン",
-          share: "シェアする", aria: "無料閲覧券の受け取り方" },
-    zh: { title: "🎁 如何獲得免費閱覽券",
-          l1: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。 每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。",
-          l2: "② 閱讀指定書籍即可獲得閱覽券。",
-          l3: "③ 想更輕鬆無廣告 → 每月 NT$80 訂閱",
-          share: "分享", aria: "如何獲得免費閱覽券" },
-    de: { title: "🎁 So erhalten Sie kostenlose Lesepässe",
-          l1: "Schließen Sie die kostenlose Registrierung ab und kehren Sie dann auf diese Seite zurück, um 5 Lesepässe und 7 Tage lang freigeschaltete Spielstufen zu erhalten. Einmal pro Konto. Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.",
-          l2: "② Lesen Sie teilnehmende Bücher, um einen Lesepass zu erhalten.",
-          l3: "③ Einfach ohne Werbung → 2,10 € im Monat",
-          share: "Teilen", aria: "So erhalten Sie kostenlose Lesepässe" },
-    fr: { title: "🎁 Comment obtenir des pass de lecture gratuits",
-          l1: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte. Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.",
-          l2: "② Lisez des livres éligibles pour recevoir un pass de lecture.",
-          l3: "③ Plus simple, sans pub → 2,10 € par mois",
-          share: "Partager", aria: "Comment obtenir des pass de lecture gratuits" },
-    es: { title: "🎁 Cómo conseguir pases de lectura gratis",
-          l1: "Completa el registro gratuito y vuelve a esta página para recibir 5 pases de lectura y 7 días con todos los niveles de juego desbloqueados. Una vez por cuenta. Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras.",
-          l2: "② Lee libros que participen en la promoción para conseguir un pase de lectura.",
-          l3: "③ Sin complicaciones y sin anuncios → 2,10 € al mes",
-          share: "Compartir", aria: "Cómo conseguir pases de lectura gratis" }
+    ko: { title: "무료 저장",
+          l1: "웹에서 전권 무료 보기",
+          l2: "PDF·EPUB 파일은 단권 구매 또는 구독으로 소장해요.",
+          l3: "③ 월 ₩2,900 구독 · PDF·EPUB · 월 1권 · 연 13권(즉시 1권 + 매달 1권)",
+          share: "공유하기", aria: "무료 저장" },
+    en: { title: "Save for free",
+          l1: "Read the full book free online",
+          l2: "Keep PDF or EPUB files with a purchase or subscription.",
+          l3: "③ $2.20 a month · PDF·EPUB · 1 book per month · 13 books per year (1 immediately + 1 each month)",
+          share: "Share", aria: "Save for free" },
+    ja: { title: "無料で保存",
+          l1: "ウェブで全編無料で読む",
+          l2: "PDF・EPUBの保存は単品購入または定期購読で。",
+          l3: "③ 月額 ¥360 · PDF·EPUB · 月1冊 · 年13冊（登録時に1冊＋毎月1冊）",
+          share: "シェアする", aria: "無料で保存" },
+    zh: { title: "免費儲存",
+          l1: "線上免費閱讀全書",
+          l2: "購買單本或訂閱即可下載收藏 PDF 或 EPUB。",
+          l3: "③ 每月 NT$80 · PDF·EPUB · 每月 1 本 · 每年 13 本（立即 1 本＋每月 1 本）",
+          share: "分享", aria: "免費儲存" },
+    de: { title: "Kostenlos speichern",
+          l1: "Online kostenlos lesen",
+          l2: "PDF- oder EPUB-Dateien erhältst du per Einzelkauf oder Abo.",
+          l3: "③ 2,10 € im Monat · PDF·EPUB · 1 Buch pro Monat · 13 Bücher pro Jahr (1 sofort + 1 pro Monat)",
+          share: "Teilen", aria: "Kostenlos speichern" },
+    fr: { title: "Enregistrer gratuitement",
+          l1: "Lire tout le livre gratuitement en ligne",
+          l2: "Achetez le livre ou abonnez-vous pour conserver le PDF ou l’EPUB.",
+          l3: "③ 2,10 € par mois · PDF·EPUB · 1 livre par mois · 13 livres par an (1 dès l’inscription + 1 par mois)",
+          share: "Partager", aria: "Enregistrer gratuitement" },
+    es: { title: "Guardar gratis",
+          l1: "Leer el libro completo gratis en línea",
+          l2: "Compra el libro o suscríbete para guardar el PDF o EPUB.",
+          l3: "③ 2,10 € al mes · PDF·EPUB · 1 libro al mes · 13 libros al año (1 al suscribirte + 1 cada mes)",
+          share: "Compartir", aria: "Guardar gratis" }
   };
   function mountProductHub() {
     var pi = pathInfo();
@@ -3182,7 +3182,7 @@
     document.documentElement.setAttribute("lang", lang === "zh" ? "zh-Hant" : lang);
 
     try {
-  var MT = {"ko":"무료 이메일 로그인","en":"Sign in free with email","ja":"メールで無料ログイン","zh":"使用電子郵件免費登入","de":"Kostenlos per E-Mail anmelden","fr":"Connexion gratuite par e-mail","es":"Inicia sesión gratis con tu correo"};  var MD = {"ko":"내 링크로 친구가 무료 회원가입을 마칠 때마다 열람권 3장을 드려요. 모든 게임의 잠금 해제 시간이 24시간씩 누적돼요. 초대 인원은 제한이 없어요.","en":"For each friend who signs up for free through your link, you get 3 book passes and 24 more hours with all game levels unlocked. Invite as many friends as you like.","ja":"紹介リンクから友だちが無料登録するたびに、閲覧券が3枚もらえ、全ゲームのすべての難易度を遊べる期間が24時間ずつ延びます。紹介人数に上限はありません。","zh":"每有一位朋友透過您的連結免費註冊，您就能獲得 3 張閱覽券，所有遊戲的全部難度解鎖時間再延長 24 小時。邀請人數不限。","de":"Für jede kostenlose Registrierung über Ihren Link erhalten Sie 3 Lesepässe. Alle Spielstufen bleiben jeweils 24 Stunden länger freigeschaltet. Sie können beliebig viele Freunde einladen.","fr":"Chaque ami qui s’inscrit gratuitement via votre lien vous rapporte 3 pass de lecture et prolonge de 24 heures l’accès à tous les niveaux de tous les jeux. Invitez autant d’amis que vous le souhaitez.","es":"Por cada amigo que se registre gratis con tu enlace, recibes 3 pases de lectura y 24 horas más de acceso a todos los niveles de todos los juegos. Puedes invitar a tantos amigos como quieras."};
+  var MT = {"ko":"무료 이메일 로그인","en":"Sign in free with email","ja":"メールで無料ログイン","zh":"使用電子郵件免費登入","de":"Kostenlos per E-Mail anmelden","fr":"Connexion gratuite par e-mail","es":"Inicia sesión gratis con tu correo"};  var MD = {"ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"};
 
       var mt = MT[lang] || MT.en, md = MD[lang] || MD.en;
       document.title = mt;
