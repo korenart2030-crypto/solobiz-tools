@@ -166,9 +166,9 @@ html body #kphFloat[data-kphf-mode="top"] .kphf-ticket { display: inline-flex !i
 html body.playing #kphFloat, html body.playing .kphf { display: block !important; }
 html body #kphFloat.kphf { z-index: 9990 !important; }
 html body #kphFloat .kphf-panel { top: calc(var(--kphf-top, 8px) + 86px) !important; }
-/* 중복 떠다니는 열람권 배지 — kphFloat [0장] 배지가 있으면 숨김 */
+/* 중복 떠다니는 간식 배지 — kphFloat [0장] 배지가 있으면 숨김 */
 html body:has(#kphFloat) .ktl-badge--float { display: none !important; }
-/* #72955 — 헤더 인라인·리더 인라인·플로팅 열람권 배지 전부 숨김: 가시 열람권 배지는 kphFloat [0장] 딱 1개만 (스크롤 위치 무관) */
+/* #72955 — 헤더 인라인·리더 인라인·플로팅 간식 배지 전부 숨김: 가시 간식 배지는 kphFloat [0장] 딱 1개만 (스크롤 위치 무관) */
 html body:has(#kphFloat) [data-ktl-badge]:not(.kphf-ticket),
 html body:has(#kphFloat) [data-ticket-count]:not(.kphf-ticket),
 html body:has(#kphFloat) .mpf-ubtn--ticket,

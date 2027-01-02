@@ -408,7 +408,7 @@ table.src-tbl a:hover{text-decoration:underline}
 </style>
 <meta name="keywords" content="코렌아트 프레스, KORENART PRESS, 무료 전자책, 무료 수험서, 무료 웹툰, 무료 웹게임, 무료 사주, 무료 운세, 사주팔자, 자격증, 공무원, 전기기사, 공인중개사, 요양보호사, 고스톱, 사주, 타로, 웹툰, korenart.kr">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "코렌아트 프레스", "alternateName": ["코렌아트 프레스", "KORENART PRESS"], "url": "https://korenart.kr/", "logo": "https://korenart.kr/assets/icon-v2-192.png", "sameAs": ["https://korenart.kr/play/"], "description": "코렌아트 프레스(KORENART PRESS) · KORENART PLAY — 무료 전자책 · 수험서 · 웹툰 · 무료 웹게임 · 사주/운세 종합 아카이브. 부제: 평생놀이터."}</script>
-<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=ka20-113b50401c60cd28">
+<link rel="stylesheet" href="/assets/css/kp-classic-theme.css?v=ka20-eef7f71ffd9e301d">
 <style>
   /* 2026-12-24 — 리뷰 · 운영팀 답글 관리 */
   #toMainBtn{white-space:nowrap}
@@ -585,7 +585,7 @@ table.src-tbl a:hover{text-decoration:underline}
           <div class="grid2">
             <section class="panel">
               <h2>단계별 전환 퍼널</h2>
-              <p class="hint">방문 → 무료 열람 → 30% 클리프 도달 → 이메일 등록/열람권 → 구매/제휴 클릭 (세션 기준)</p>
+              <p class="hint">방문 → 무료 열람 → 30% 클리프 도달 → 이메일 등록/무료 혜택 → 구매/제휴 클릭 (세션 기준)</p>
               <div id="funnel"></div>
             </section>
             <section class="panel">
@@ -1128,7 +1128,7 @@ table.src-tbl a:hover{text-decoration:underline}
     html += kpiCard("총 클릭 수", fmtNum(k.total_clicks || 0), "CTA <b>" + fmtNum(k.cta_clicks || 0) + "</b> · 광고 <b>" + fmtNum(k.ad_clicks || 0) + "</b>", "tone-click");
     html += kpiCard("평균 체류시간", esc(fmtDur(k.avg_stay_sec || 0)), "최대 스크롤 도달률 평균 <b>" + pctStr(k.avg_max_pct || 0) + "</b>", "tone-time");
     html += kpiCard("평균 이탈 지점", pctStr(k.avg_exit_pct || k.avg_max_pct || 0), "리더 평균 이탈 화면 <b>" + (Math.round((k.avg_exit_screen || 0) * 10) / 10) + "화면</b>", "tone-ad");
-    html += kpiCard("회원가입 · 열람권", fmtNum(ex.members_joined || 0), "열람권 사용 <b>" + fmtNum(ex.redeems || 0) + "</b> · 원클릭 인증 <b>" + fmtNum(ex.claims_used || 0) + "</b> · 리뷰 <b>" + fmtNum(ex.reviews || 0) + "</b>", "tone-click");
+    html += kpiCard("회원가입 · 무료 혜택", fmtNum(ex.members_joined || 0), "무료 혜택 사용 <b>" + fmtNum(ex.redeems || 0) + "</b> · 원클릭 인증 <b>" + fmtNum(ex.claims_used || 0) + "</b> · 리뷰 <b>" + fmtNum(ex.reviews || 0) + "</b>", "tone-click");
     $("kpis").innerHTML = html;
   }
 
@@ -1183,7 +1183,7 @@ table.src-tbl a:hover{text-decoration:underline}
       html += '<div class="fn-row"><div class="fn-head"><span class="fn-label">' + esc(step.label) + '</span><span class="fn-val">' + fmtNum(c) + '명 <small>' + pct + "%" + rel + '</small></span></div><div class="fn-track"><i style="width:' + w.toFixed(1) + '%"></i></div></div>';
     });
     var ex = d.extras || {};
-    html += '<div class="fn-extra">실제 집계 — 회원가입 <b>' + fmtNum(ex.members_joined || 0) + "</b>명 · 원클릭 인증 <b>" + fmtNum(ex.claims_used || 0) + "</b>건 · 열람권 사용 <b>" + fmtNum(ex.redeems || 0) + "</b>건 · 리뷰 <b>" + fmtNum(ex.reviews || 0) + "</b>건</div>";
+    html += '<div class="fn-extra">실제 집계 — 회원가입 <b>' + fmtNum(ex.members_joined || 0) + "</b>명 · 원클릭 인증 <b>" + fmtNum(ex.claims_used || 0) + "</b>건 · 무료 혜택 사용 <b>" + fmtNum(ex.redeems || 0) + "</b>건 · 리뷰 <b>" + fmtNum(ex.reviews || 0) + "</b>건</div>";
     $("funnel").innerHTML = html;
   }
 
@@ -1481,7 +1481,7 @@ table.src-tbl a:hover{text-decoration:underline}
     var html = "";
     html += '<div class="sumcard s-vis"><div class="sl">👥 방문자 <span class="chip">' + esc(rl) + '</span></div><div class="sv">' + fmtNum(k.visitors || 0) + '<small>명</small></div><div class="ss">페이지뷰 <b>' + fmtNum(k.page_views || 0) + '</b> · 평균 체류 <b>' + esc(fmtDur(k.avg_stay_sec || 0)) + '</b> · 광고 유효 <b>' + fmtNum(k.ad_viewable || 0) + '</b></div></div>';
     html += '<div class="sumcard s-mail"><div class="sl">📩 이메일 순증</div><div class="sv">' + netTxt + '</div><div class="ss">신규 <b>' + fmtNum(ex.email_joined || 0) + '</b> · 해지 <b>' + fmtNum(ex.email_optout || 0) + '</b> · 누적 활성 <b>' + fmtNum(total) + '명</b></div></div>';
-    html += '<div class="sumcard s-conv"><div class="sl">🎯 전환율 <small style="font-weight:600;color:var(--muted)">방문 → 이메일 등록·열람권</small></div><div class="sv">' + pctStr(ex.conversion_rate || 0) + '</div><div class="ss">이메일/열람권 CTA <b>' + fmtNum(emailCta) + '</b>세션 · 구매·제휴 전환율 <b>' + pctStr(ex.buy_conversion_rate || 0) + '</b></div></div>';
+    html += '<div class="sumcard s-conv"><div class="sl">🎯 전환율 <small style="font-weight:600;color:var(--muted)">방문 → 이메일 등록·무료 혜택</small></div><div class="sv">' + pctStr(ex.conversion_rate || 0) + '</div><div class="ss">이메일/무료 혜택 CTA <b>' + fmtNum(emailCta) + '</b>세션 · 구매·제휴 전환율 <b>' + pctStr(ex.buy_conversion_rate || 0) + '</b></div></div>';
     html += '<div class="sumcard s-goal"><div class="sl">🏁 100만 이메일 목표 <span class="chip">' + GOAL_DATE + '</span></div><div class="sv">' + pctTxt + '<small>%</small></div><div class="goalbar" role="img" aria-label="100만 목표 진척률 ' + pctTxt + '%"><i style="width:' + pct.toFixed(3) + '%"></i></div><div class="ss">누적 <b>' + fmtNum(total) + '</b> / 1,000,000명 · 남은 <b>' + days + '일</b> · 하루 약 <b>' + fmtShort(pace) + '명</b> 페이스</div></div>';
     var mAct = Number(subs.monthly_active || 0), yAct = Number(subs.yearly_active || 0), oAct = Number(subs.other_active || 0);
     var sAct = Number(subs.active_total || (mAct + yAct + oAct));

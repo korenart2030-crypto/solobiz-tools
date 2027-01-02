@@ -70,7 +70,7 @@ window.KP_I18N={
  "notify.androidPcTitle": "Android · PC (Chrome, etc.)",
  "notify.androidPcBody": "Con tocar [Permitir] una vez, el aviso llega arriba del móvil como siempre.",
  "notify.iphoneTitle": "iPhone (Safari)",
- "notify.iphoneBody": "Por política de Apple, las notificaciones web solo funcionan en una app añadida a la pantalla de inicio (PWA). Compartir → Añadir a pantalla de inicio → abrir desde la app.",
+ "notify.iphoneBody": "이 기기에서는 브라우저 알림을 지원하지 않아요.",
  "notify.protoNote": "Si permites las notificaciones, te recordaremos la comida y el paseo cada noche a las 19:00.",
  "email.h2": "Saludo por correo (opcional)",
  "email.desc": "Nunca escribimos a diario. Solo un saludo cuando todo está en calma.",

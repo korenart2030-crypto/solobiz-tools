@@ -292,10 +292,10 @@
 
     },
     gate_code_label: {
-      ko: "🔗 내 초대 링크 — 친구에게 이 링크를 보내세요",
-      en: "🔗 My invite link — send this link to your friend",
-      ja: "🔗 あなたの招待リンク — 友だちにこのリンクを送ってください",
-      zh: "🔗 我的邀請連結 — 把這個連結傳給朋友"
+      ko: "🔗 내 링크 — 함께 보내 주세요",
+      en: "🔗 My link — share it with friends",
+      ja: "🔗 あなたのリンク — 友だちに送ってください",
+      zh: "🔗 我的連結 — 分享給朋友"
     },
     gate_link_label: {
 "ko":"웹에서 전권 무료 보기","en":"Read the full book free online","ja":"ウェブで全編無料で読む","zh":"線上免費閱讀全書","de":"Online kostenlos lesen","fr":"Lire tout le livre gratuitement en ligne","es":"Leer el libro completo gratis en línea"
@@ -2266,34 +2266,13 @@
     }
   };
   var PDP_TICKET_TXT = {
-    "ko": {
-      "t": "바로 전권 열기",
-      "s": "남은 무료 혜택 {N}장 · 클릭 즉시 전체 열람"
-    },
-    "en": {
-      "t": "Open the whole book now",
-      "s": "{N} free benefit(s) left · click to read it all"
-    },
-    "ja": {
-      "t": "すぐ全文を開く",
-      "s": "残り無料特典{N}枚・クリックですぐ全文閲覧"
-    },
-    "zh": {
-      "t": "立即開啟全書",
-      "s": "剩餘 {N} 張免費福利・點擊立即解鎖全文"
-    },
-    "de": {
-      "t": "Das ganze Buch sofort öffnen",
-      "s": "Noch {N} Gratis-Extra · Klick öffnet das ganze Buch"
-    },
-    "fr": {
-      "t": "Ouvrir tout le livre",
-      "s": "{N} avantage(s) gratuit(s) restant(s) · un clic ouvre tout le livre"
-    },
-    "es": {
-      "t": "Abrir el libro completo",
-      "s": "Quedan {N} beneficios gratis · pulsa para leerlo entero"
-    }
+    "ko": { "t": "무료로 보기", "s": "웹에서 끝까지 무료" },
+    "en": { "t": "Read free", "s": "Free to read to the end online" },
+    "ja": { "t": "無料で読む", "s": "ウェブで最後まで無料" },
+    "zh": { "t": "免費閱讀", "s": "線上全書免費閱讀" },
+    "de": { "t": "Kostenlos lesen", "s": "Online bis zum Ende kostenlos" },
+    "fr": { "t": "Lire gratuitement", "s": "Lecture gratuite en ligne jusqu’à la fin" },
+    "es": { "t": "Leer gratis", "s": "Lectura gratuita en línea hasta el final" }
   };
   var bookSpendPending = false;
   var ticketFlowCopy = {
@@ -2652,7 +2631,7 @@
     row.textContent = '';
   }
 
-  var REFW={"ko":{"badge":"친구 초대","title":"무료 이메일 로그인","s1t":"무료 저장","s1b":"피클 · 미션 시작","s1n":"웹에서 전권 무료 보기","s2t":"무료 이메일 로그인","btn":"무료 이메일 로그인","s1tG":"무료","s1bG":"{partner} · 미션 시작","s1nG":"게임머니(냥)는 게임 전용이에요. 매일 +300만 냥","s2tG":"무료 이메일 로그인","btnG":"무료 이메일 로그인","note":"웹에서 전권 무료 보기"},"en":{"badge":"Invite friends","title":"Sign in free with email","s1t":"Save for free","s1b":"Pickle AI · Start mission","s1n":"Read the full book free online","s2t":"Sign in free with email","btn":"Sign in free with email","s1tG":"Free","s1bG":"{partner} · Start mission","s1nG":"Game coins are for games only. +3 million daily.","s2tG":"Sign in free with email","btnG":"Sign in free with email","note":"Read the full book free online"},"ja":{"badge":"友だちを招待","title":"メールで無料ログイン","s1t":"無料で保存","s1b":"ピクル AI · ミッションを始める","s1n":"ウェブで全編無料で読む","s2t":"メールで無料ログイン","btn":"メールで無料ログイン","s1tG":"無料","s1bG":"{partner} · ミッションを始める","s1nG":"ゲームマネーはゲーム専用です。毎日300万コイン追加。","s2tG":"メールで無料ログイン","btnG":"メールで無料ログイン","note":"ウェブで全編無料で読む"},"zh":{"badge":"邀請朋友","title":"使用電子郵件免費登入","s1t":"免費儲存","s1b":"合作夥伴 · 開始任務","s1n":"線上免費閱讀全書","s2t":"使用電子郵件免費登入","btn":"使用電子郵件免費登入","s1tG":"免費","s1bG":"{partner} · 開始任務","s1nG":"遊戲幣僅供遊戲使用，每天增加 300 萬枚。","s2tG":"使用電子郵件免費登入","btnG":"使用電子郵件免費登入","note":"線上免費閱讀全書"},"de":{"badge":"Freunde einladen","title":"Kostenlos per E-Mail anmelden","s1t":"Kostenlos speichern","s1b":"Partner · Aufgabe starten","s1n":"Online kostenlos lesen","s2t":"Kostenlos per E-Mail anmelden","btn":"Kostenlos per E-Mail anmelden","s1tG":"Gratis","s1bG":"{partner} · Aufgabe starten","s1nG":"Spielmünzen sind nur zum Spielen da. Täglich kommen 3 Millionen dazu.","s2tG":"Kostenlos per E-Mail anmelden","btnG":"Kostenlos per E-Mail anmelden","note":"Online kostenlos lesen"},"fr":{"badge":"Inviter des amis","title":"Connexion gratuite par e-mail","s1t":"Enregistrer gratuitement","s1b":"Partenaire · Lancer la mission","s1n":"Lire tout le livre gratuitement en ligne","s2t":"Connexion gratuite par e-mail","btn":"Connexion gratuite par e-mail","s1tG":"Gratuit","s1bG":"{partner} · Lancer la mission","s1nG":"Les pièces sont réservées aux jeux. Vous en recevez 3 millions par jour.","s2tG":"Connexion gratuite par e-mail","btnG":"Connexion gratuite par e-mail","note":"Lire tout le livre gratuitement en ligne"},"es":{"badge":"Invita a tus amigos","title":"Inicia sesión gratis con tu correo","s1t":"Guardar gratis","s1b":"Colaborador · Empezar misión","s1n":"Leer el libro completo gratis en línea","s2t":"Inicia sesión gratis con tu correo","btn":"Inicia sesión gratis con tu correo","s1tG":"Gratis","s1bG":"{partner} · Empezar misión","s1nG":"Las monedas solo sirven para jugar. Recibes 3 millones al día.","s2tG":"Inicia sesión gratis con tu correo","btnG":"Inicia sesión gratis con tu correo","note":"Leer el libro completo gratis en línea"}};
+  var REFW={};
 
 
 

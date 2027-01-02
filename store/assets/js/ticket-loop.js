@@ -245,7 +245,7 @@
   })();
 
   /* 24시간 체험 동안 숨기는 대상 — Wave 15(2026-12-24): '배너 광고만 0'.
-     제휴 카드(.mz-aff/.affslot/.affbox)·미션·이메일 등록·피클 배너는 유지한다(수익·유입 보존).
+     제휴 카드(.mz-aff/.affslot/.affbox)·미션·이메일 등록·무료 회원 배너는 유지한다(수익·유입 보존).
      유료 구독자(ad_free===true)는 기존 html.mz-adfree CSS 가 광고·제휴·미션까지 0% 숨긴다. */
   var KP_TRIAL_HIDE = [
     /* Wave 15.4 (#74649 · #75412) — 체험(kp-adfree-trial)은 AdSense 배너(.adsbygoogle 등)만 숨기고
@@ -270,539 +270,10 @@
      · 보상: 무료 기존 잔액 +3장 · 게임머니 +3000단위(ko "3,000만 냥" …) · 24시간 광고 없음 체험
      · The server verifies each account and installation.
      · 이미 설치 앱(standalone) · 앱 모드 · 유료 VIP · 이미 받음 → CTA 자동 숨김 */
+    /* 2027-01-02 — PWA(바탕화면) 설치 유도·설치 보상 CTA 비활성화 (#128416 · #129765) */
   window.KPInstallReward = (function () {
-    /* 2026-12-24 #67298 — 설치 보상은 '실제 설치'가 확인될 때만: standalone 표시창 · iOS navigator.standalone · appinstalled 이벤트 */
-    var evInstalled = false, installAcceptAt = 0;
-    try { window.addEventListener('appinstalled', function () { evInstalled = true; try { if (typeof window.__kpOnAppInstalled === 'function') window.__kpOnAppInstalled(); } catch (eAI) {} }); } catch (eAI0) {}
-    function isTrulyInstalled() {
-      try { if (window.matchMedia) { if (window.matchMedia('(display-mode: standalone)').matches) return true; if (window.matchMedia('(display-mode: fullscreen)').matches) return true; if (window.matchMedia('(display-mode: minimal-ui)').matches) return true; if (window.matchMedia('(display-mode: window-controls-overlay)').matches) return true; } } catch (e1) {}
-      try { if (navigator.standalone === true) return true; } catch (e2) {}
-      if (evInstalled || window.__kpAppInstalledEv === true) return true;
-      /* 설치 프롬프트에서 '설치'를 방금 수락한 직후(30초)는 허용 (브라우저가 appinstalled 를 곧 보낸다) */
-      if (window.__kpInstallAcceptedAt && (Date.now() - Number(window.__kpInstallAcceptedAt)) < 30000) return true;
-      if (installAcceptAt && (Date.now() - installAcceptAt) < 30000) return true;
-      return false;
-    }
-    var claimedFor = -1;
-    var K_DEVICE = 'korenart_device_id_v1';
-    var K_MEMBER = 'korenart_member_v1';
-    var API = 'https://korenart-reviews-api.korenart2030.workers.dev/api/member';
-    var TICKETS = 3, NYANG = 3000, DAY = 86400000;
-    var IR = {
-      ko: {
-        ctaTitle: '📲 바탕화면에 추가하면 바로 드려요',
-        ctaBtn: '📲 바탕화면에 추가하고 3가지 받기',
-        l1: "웹에서 전권 무료 보기", l2: '🪙 게임머니 +{M}', l3: "무료 저장",
-        guideTitle: '📲 바탕화면에 추가하는 방법 (3단계)',
-        g0: '먼저 Chrome 브라우저로 열어 주세요', g0a: '인앱 브라우저라면 ⋮ → 다른 브라우저로 열기', g0i: 'iPhone은 Safari로 열어 주세요',
-        g1: '① 오른쪽 위 ⋮ 메뉴 누르기', g2: '② 홈 화면에 추가 / 앱 설치 누르기', g3: '③ 추가 누르면 끝!',
-        g1i: '① 아래 □↑(공유) 버튼 누르기', g2i: '② 홈 화면에 추가 누르기', g3i: '③ 추가 누르면 끝!',
-        goChrome: '🌐 크롬으로 열어 바로 설치하기',
-        gDone: '✅ 추가했어요 — 보상 받기', notInstalled: '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열고 무료 로그인(이메일)하면 보상이 자동 지급돼요!', later: '나중에', close: '닫기',
-        okToast: "무료",
-        rwTitle: '🎁 바탕화면 추가 보상이 도착했어요!',
-        rwSub: '세 가지 혜택이 지금 바로 적용됐어요.',
-        rwNote: '🚫 배너 광고 없음 맛보기는 지금부터 24시간 뒤 자동으로 끝납니다. 제휴 추천 카드는 계속 보여요. (유료 구독과는 별개예요)',
-        multiNote: "무료",
-        alreadyTitle: '✅ 이미 보상을 받으셨어요', alreadySub: '바탕화면 추가 보상은 기기·계정당 1회예요.', ok: '확인',
-        inappTitle: '이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요!',
-        inappSub: '지금 창은 카카오톡·네이버 같은 앱 안이라 설치 여부를 알 수 없어요. 크롬으로 열어 설치하거나, 이미 설치하셨다면 바탕화면 아이콘으로 열어 주세요.',
-        guideBtn: '설치 방법 보기'
-      },
-      en: {
-        ctaTitle: '📲 Add to your home screen — get all three right now',
-        ctaBtn: '📲 Add to Home Screen & claim 3 rewards',
-        l1: "Read the full book free online", l2: '🪙 Game money +{M}', l3: "Save for free",
-        guideTitle: '📲 How to add to your home screen (3 steps)',
-        g0: 'First, open this page in Chrome', g0a: 'In an in-app browser: ⋮ → Open in browser', g0i: 'On iPhone, open this page in Safari',
-        g1: '① Tap the ⋮ menu (top right)', g2: '② Tap “Add to Home screen” / “Install app”', g3: '③ Tap “Add” — done!',
-        g1i: '① Tap □↑ (Share) at the bottom', g2i: '② Tap “Add to Home Screen”', g3i: '③ Tap “Add” — done!',
-        goChrome: '🌐 Open in Chrome to install now',
-        gDone: '✅ I added it — claim reward', notInstalled: 'You are still in the regular browser! Open the app from the icon on your home screen and the reward is granted automatically!', later: 'Later', close: 'Close',
-        okToast: "Free",
-        rwTitle: '🎁 Your home screen reward has arrived!',
-        rwSub: 'All three benefits are active right now.',
-        rwNote: '🚫 The no-banner-ad period ends automatically 24 hours from now. Affiliate picks stay visible. (Separate from a paid subscription.)',
-        multiNote: "Free",
-        alreadyTitle: '✅ Reward already received', alreadySub: 'The home screen reward is once per device/account.', ok: 'OK',
-        inappTitle: 'If you already installed it, open it from your Home screen icon!',
-        inappSub: 'This window is inside an app like KakaoTalk or Naver, so we can’t check whether it is installed. Open in Chrome to install, or use the Home screen icon if it is already installed.',
-        guideBtn: 'See install steps'
-      },
-      ja: {
-        ctaTitle: '📲 ホーム画面に追加すると3つをもらえます',
-        ctaBtn: '📲 ホーム画面に追加して3つ受け取る',
-        l1: "ウェブで全編無料で読む", l2: '🪙 ゲームマネー +{M}', l3: "無料で保存",
-        guideTitle: '📲 ホーム画面に追加する方法（3ステップ）',
-        g0: 'まず Chrome ブラウザで開いてください', g0a: 'アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」', g0i: 'iPhone は Safari で開いてください',
-        g1: '① 右上の ⋮ メニューを押す', g2: '②「ホーム画面に追加」／「アプリをインストール」を押す', g3: '③「追加」を押せば完了！',
-        g1i: '① 画面下の □↑（共有）を押す', g2i: '②「ホーム画面に追加」を押す', g3i: '③「追加」を押せば完了！',
-        goChrome: '🌐 Chromeで開いてすぐインストール',
-        gDone: '✅ 追加しました — 報酬を受け取る', notInstalled: 'まだ通常のブラウザ画面です！ホーム画面に追加したアイコンからアプリを開くと報酬が自動で付与されます！', later: 'あとで', close: '閉じる',
-        okToast: "無料",
-        rwTitle: '🎁 ホーム画面追加の特典が届きました！',
-        rwSub: '3つの特典が今すぐ適用されました。',
-        rwNote: '🚫 バナー広告なしは今から24時間後に自動で終了します。提携おすすめカードは引き続き表示されます（有料サブスクとは別です）。',
-        multiNote: "無料",
-        alreadyTitle: '✅ 特典は受け取り済みです', alreadySub: 'ホーム画面追加の特典は端末・アカウントごとに1回です。', ok: 'OK',
-        inappTitle: 'すでにインストール済みの方は、ホーム画面のアイコンから開いてください！',
-        inappSub: 'この画面はカカオトーク・Naver などのアプリ内ブラウザのため、インストール済みか確認できません。Chrome で開いてインストールするか、インストール済みならホーム画面のアイコンから開いてください。',
-        guideBtn: 'インストール方法を見る'
-      },
-      zh: {
-        ctaTitle: '📲 加到主畫面，馬上送 3 項獎勵',
-        ctaBtn: '📲 加到主畫面並領取 3 項獎勵',
-        l1: "線上免費閱讀全書", l2: '🪙 遊戲金幣 +{M}', l3: "免費儲存",
-        guideTitle: '📲 如何加到主畫面（3 步驟）',
-        g0: '請先用 Chrome 瀏覽器開啟', g0a: '在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」', g0i: 'iPhone 請用 Safari 開啟',
-        g1: '① 點右上角 ⋮ 選單', g2: '② 點「加到主畫面」／「安裝應用程式」', g3: '③ 點「新增」即完成！',
-        g1i: '① 點下方 □↑（分享）', g2i: '② 點「加到主畫面」', g3i: '③ 點「新增」即完成！',
-        goChrome: '🌐 用 Chrome 開啟立即安裝',
-        gDone: '✅ 已加入 — 領取獎勵', notInstalled: '您還在一般瀏覽器畫面中！請從主畫面新增的圖示開啟 App，獎勵會自動發放！', later: '稍後', close: '關閉',
-        okToast: "免費",
-        rwTitle: '🎁 主畫面獎勵已送達！',
-        rwSub: '三項好禮已立即生效。',
-        rwNote: '🚫 無橫幅廣告將在 24 小時後自動結束，聯盟推薦卡片仍會顯示（與付費訂閱無關）。',
-        multiNote: "免費",
-        alreadyTitle: '✅ 已領取過獎勵', alreadySub: '主畫面獎勵每個裝置／帳號僅限 1 次。', ok: '確定',
-        inappTitle: '如果您已經安裝過，請從主畫面的圖示開啟！',
-        inappSub: '目前的視窗位於 KakaoTalk、Naver 等 App 內建瀏覽器，無法確認是否已安裝。請用 Chrome 開啟安裝，或已安裝時從主畫面圖示開啟。',
-        guideBtn: '查看安裝方法'
-      },
-      de: {
-        ctaTitle: '📲 Zum Startbildschirm hinzufügen – sofort 3 Prämien',
-        ctaBtn: '📲 Zum Startbildschirm hinzufügen & 3 Prämien holen',
-        l1: "Online kostenlos lesen", l2: '🪙 Spielgeld +{M}', l3: "Kostenlos speichern",
-        guideTitle: '📲 So fügst du zum Startbildschirm hinzu (3 Schritte)',
-        g0: 'Bitte zuerst in Chrome öffnen', g0a: 'Im In-App-Browser: ⋮ → Im Browser öffnen', g0i: 'Auf dem iPhone in Safari öffnen',
-        g1: '① Oben rechts ⋮ antippen', g2: '② „Zum Startbildschirm hinzufügen“ / „App installieren“ antippen', g3: '③ „Hinzufügen“ antippen – fertig!',
-        g1i: '① Unten auf □↑ (Teilen) tippen', g2i: '② „Zum Startbildschirm hinzufügen“ tippen', g3i: '③ „Hinzufügen“ antippen – fertig!',
-        goChrome: '🌐 In Chrome öffnen und sofort installieren',
-        gDone: '✅ Hinzugefügt — Prämie holen', notInstalled: 'Sie sind noch im normalen Browser! Öffnen Sie die App über das Symbol auf dem Startbildschirm – die Prämie wird automatisch gutgeschrieben!', later: 'Später', close: 'Schließen',
-        okToast: "Gratis",
-        rwTitle: '🎁 Deine Startbildschirm-Prämie ist da!',
-        rwSub: 'Alle drei Vorteile sind sofort aktiv.',
-        rwNote: '🚫 Ohne Bannerwerbung endet automatisch nach 24 Stunden. Partner-Empfehlungen bleiben sichtbar (unabhängig vom Abo).',
-        multiNote: "Gratis",
-        alreadyTitle: '✅ Prämie bereits erhalten', alreadySub: 'Die Startbildschirm-Prämie gilt einmal pro Gerät/Konto.', ok: 'OK',
-        inappTitle: 'Wenn Sie die App schon installiert haben, öffnen Sie sie über das Symbol auf dem Startbildschirm!',
-        inappSub: 'Dieses Fenster läuft im In-App-Browser von KakaoTalk oder Naver – wir können nicht prüfen, ob die App installiert ist. In Chrome öffnen zum Installieren oder das Symbol auf dem Startbildschirm verwenden.',
-        guideBtn: 'Installationsschritte anzeigen'
-      },
-      fr: {
-        ctaTitle: '📲 Ajoutez à l’écran d’accueil — 3 récompenses tout de suite',
-        ctaBtn: '📲 Ajouter à l’écran d’accueil et recevoir les 3',
-        l1: "Lire tout le livre gratuitement en ligne", l2: '🪙 Monnaie de jeu +{M}', l3: "Enregistrer gratuitement",
-        guideTitle: '📲 Comment ajouter à l’écran d’accueil (3 étapes)',
-        g0: 'Ouvrez d’abord cette page dans Chrome', g0a: 'Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur', g0i: 'Sur iPhone, ouvrez cette page dans Safari',
-        g1: '① Touchez le menu ⋮ (en haut à droite)', g2: '② Touchez « Ajouter à l’écran d’accueil » / « Installer l’application »', g3: '③ Touchez « Ajouter » — terminé !',
-        g1i: '① Touchez □↑ (Partager) en bas', g2i: '② Touchez « Sur l’écran d’accueil »', g3i: '③ Touchez « Ajouter » — terminé !',
-        goChrome: '🌐 Ouvrir dans Chrome pour installer',
-        gDone: '✅ C’est ajouté — réclamer', notInstalled: 'Vous êtes encore dans le navigateur normal ! Ouvrez l’application par l’icône de l’écran d’accueil : la récompense sera attribuée automatiquement !', later: 'Plus tard', close: 'Fermer',
-        okToast: "Gratuit",
-        rwTitle: '🎁 Votre récompense écran d’accueil est arrivée !',
-        rwSub: 'Les trois avantages sont actifs tout de suite.',
-        rwNote: '🚫 La période sans bannière pub se termine automatiquement après 24 h. Les sélections partenaires restent visibles (indépendante de l’abonnement).',
-        multiNote: "Gratuit",
-        alreadyTitle: '✅ Récompense déjà reçue', alreadySub: 'La récompense écran d’accueil est valable une fois par appareil/compte.', ok: 'OK',
-        inappTitle: 'Si vous l’avez déjà installée, ouvrez-la depuis l’icône de l’écran d’accueil !',
-        inappSub: 'Cette fenêtre est dans le navigateur intégré de KakaoTalk ou Naver : impossible de savoir si l’app est installée. Ouvrez dans Chrome pour installer, ou utilisez l’icône de l’écran d’accueil.',
-        guideBtn: 'Voir les étapes d’installation'
-      },
-      es: {
-        ctaTitle: '📲 Añádelo a tu pantalla de inicio y llévate las 3',
-        ctaBtn: '📲 Añadir a pantalla de inicio y recibir las 3',
-        l1: "Leer el libro completo gratis en línea", l2: '🪙 Moneda de juego +{M}', l3: "Guardar gratis",
-        guideTitle: '📲 Cómo añadir a la pantalla de inicio (3 pasos)',
-        g0: 'Primero abra esta página en Chrome', g0a: 'En un navegador integrado: ⋮ → Abrir en el navegador', g0i: 'En iPhone, abra esta página en Safari',
-        g1: '① Pulse el menú ⋮ (arriba a la derecha)', g2: '② Pulse «Añadir a pantalla de inicio» / «Instalar aplicación»', g3: '③ Pulse «Añadir» — ¡listo!',
-        g1i: '① Pulse □↑ (Compartir) abajo', g2i: '② Pulse «Añadir a pantalla de inicio»', g3i: '③ Pulse «Añadir» — ¡listo!',
-        goChrome: '🌐 Abrir en Chrome e instalar ya',
-        gDone: '✅ Ya lo añadí — recibir premio', notInstalled: '¡Todavía está en el navegador normal! Abra la app desde el icono de la pantalla de inicio y la recompensa se otorgará automáticamente!', later: 'Más tarde', close: 'Cerrar',
-        okToast: "Gratis",
-        rwTitle: '🎁 ¡Tu recompensa de pantalla de inicio ha llegado!',
-        rwSub: 'Las tres ventajas ya están activas.',
-        rwNote: '🚫 El periodo sin anuncios de banner termina automáticamente en 24 h. Las selecciones de socios siguen visibles (independiente de la suscripción).',
-        multiNote: "Gratis",
-        alreadyTitle: '✅ Recompensa ya recibida', alreadySub: 'La recompensa de pantalla de inicio es una vez por dispositivo/cuenta.', ok: 'OK',
-        inappTitle: 'Si ya la ha instalado, ábrala desde el icono de la pantalla de inicio.',
-        inappSub: 'Esta ventana está en el navegador integrado de KakaoTalk o Naver, así que no podemos comprobar si está instalada. Abra en Chrome para instalar o use el icono de la pantalla de inicio.',
-        guideBtn: 'Ver pasos de instalación'
-      }
-    };
-    function L() { return IR[LANG] || IR.ko; }
-    function jget(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-    function claimed() { return hasSession() && (claimedFor === generation || memberDone()); }
-    function memberDone() {
-      var m = jget(K_MEMBER);
-      return !!(hasSession() && confirmed && m && (m.install_rewarded === true || m.install_reward_at));
-    }
-    function standalone() {
-      try {
-        var mq = window.matchMedia;
-        if (mq) {
-          if (mq('(display-mode: standalone)').matches) return true;
-          if (mq('(display-mode: fullscreen)').matches) return true;
-          if (mq('(display-mode: minimal-ui)').matches) return true;
-          if (mq('(display-mode: window-controls-overlay)').matches) return true;
-        }
-      } catch (e) {}
-      try { if (navigator.standalone === true) return true; } catch (e2) {}
-      return false;
-    }
-    function appMode() {
-      try { if (window.GAMEOK_APP_MODE === true || document.documentElement.getAttribute('data-app-mode') === 'store') return true; } catch (e) {}
-      try { if (/(?:[?&])app=1(?:&|$)/.test(location.search || '')) return true; } catch (e2) {}
-      return false;
-    }
-    function eligible() {
-      if (claimed() || memberDone()) return false;
-      if (standalone() || appMode()) return false;
-      try { if (isVip()) return false; } catch (e) {}
-      return true;
-    }
-    /* 2026-12-24 #69197 — 자동 지급 전용 가드.
-       eligible()는 'CTA를 보여 줄지'(일반 브라우저 탭에서만) 판단이라 standalone()/appMode()면 false가 된다.
-       설치된 앱(standalone)으로 열었을 때 자동 지급이 영영 안 되던 자기모순을 고치려면
-       자동 지급은 '실제 설치 환경(isTrulyInstalled)' + '1회 가드(claimed/memberDone/VIP)' 로만 판단해야 한다.
-       (app=1 쿼리만 붙은 일반 브라우저 탭은 isTrulyInstalled()가 false라서 지급되지 않는다) */
-    function canInstallGrant() {
-      if (claimed() || memberDone()) return false;
-      try { if (isVip()) return false; } catch (e) {}
-      return true;
-    }
-    function device() {
-      var v = ''; try { v = localStorage.getItem(K_DEVICE) || ''; } catch (e) {}
-      if (!v) {
-        v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-        try { localStorage.setItem(K_DEVICE, v); } catch (e2) {}
-      }
-      return v;
-    }
-    function token() { return accountToken(); }
-    /* 게임머니 표기 — nyang.js CUR 과 같은 공식 (내부 단위 1 = 1만 냥) */
-    function nyangFmt(v) {
-      try { if (window.KP && KP.nyang && KP.nyang.fmt) return KP.nyang.fmt(v); } catch (e) {}
-      try {
-        if (LANG === 'ko') return v.toLocaleString('en-US') + '만 냥';
-        if (LANG === 'en') return (Math.round(v / 100 * 100) / 100) + 'M Coins';
-        if (LANG === 'ja') return v.toLocaleString('en-US') + '万両';
-        if (LANG === 'zh') return v.toLocaleString('en-US') + '萬金幣';
-        var c = v * 10000;
-        if (c >= 1000000) {
-          if (LANG === 'de') return (Math.round(c / 10000) / 100).toLocaleString('de-DE') + ' Mio. Münzen';
-          if (LANG === 'fr') return (Math.round(c / 10000) / 100).toLocaleString('fr-FR') + ' M Pièces';
-          if (LANG === 'es') return (Math.round(c / 10000) / 100).toLocaleString('es-ES') + ' M Monedas';
-        }
-        return String(c);
-      } catch (e2) { return String(v); }
-    }
-    function fill(s) { return String(s == null ? '' : s).replace(/\{N\}/g, String(TICKETS)).replace(/\{M\}/g, nyangFmt(NYANG)); }
-    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-
-    var promptEv = null;
-    try { window.addEventListener('beforeinstallprompt', function (e) { try { e.preventDefault(); } catch (e0) {} promptEv = e; }); } catch (e) {}
-    try { window.addEventListener('appinstalled', function () { promptEv = null; grant('install'); }); } catch (e1) {}
-
-    function syncInstallMoney(version) {
-      var payload = {delta:NYANG, client_id:'install-reward-v1'};
-      function post() {
-        if (!validSession(version)) return Promise.resolve(null);
-        return request('nyang/sync',payload);
-      }
-      return post().then(function (r) {
-        if (!r && validSession(version)) return post();
-        return r;
-      }).then(function (r) {
-        if (!validSession(version) || !r || !validBalance(r.balance_man) ||
-            !validBalance(r.applied_delta) || r.applied_delta > NYANG ||
-            !(r.applied === true || r.already === true || (r.applied_delta === 0 && r.capped === true))) return null;
-        var old = kpNyangUnitsNow(), amount = r.balance_man;
-        var wallet = window.KP && window.KP.nyang;
-        if (wallet && typeof wallet.afterExchange === 'function') {
-          wallet.afterExchange(old,amount,r);
-        } else {
-          var money = jget(K_NAV) || {};
-          Object.assign(money,{init:true,bal:amount,at:Date.now(),v:2,mig:2});
-          jset(K_NAV,money);
-          document.dispatchEvent(new CustomEvent('kp:nyang-changed',{detail:{before:old,after:amount,delta:amount-old,silent:true,noSync:true}}));
-        }
-        return r.applied_delta;
-      }).catch(function () { return null; });
-    }
-    var installStatus = {
-      ko:['설치해 주셔서 고마워요!','게임머니 입금 확인 중…','게임머니 지급 한도에 도달했어요.','게임머니 입금을 확인하지 못했어요. 잔고를 확인해 주세요.'],
-      en:['Thanks for installing!','Checking your game coins…','Game coin limit reached.','Could not confirm the deposit. Check your coin balance.'],
-      ja:['インストールありがとうございます！','ゲームマネーの入金を確認中…','ゲームマネーの付与上限に達しました。','入金を確認できませんでした。残高をご確認ください。'],
-      zh:['感謝安裝！','正在確認遊戲金幣入帳…','已達遊戲金幣發放上限。','未能確認入帳，請查看金幣餘額。'],
-      de:['Danke für die Installation!','Gutschrift wird geprüft…','Das Limit für Spielgeld ist erreicht.','Gutschrift nicht bestätigt. Bitte prüfe dein Guthaben.'],
-      fr:['Merci pour votre installation !','Vérification du crédit de pièces…','Plafond de pièces atteint.','Crédit non confirmé. Vérifiez votre solde de pièces.'],
-      es:['¡Gracias por instalar la aplicación!','Comprobando el abono de monedas…','Has alcanzado el límite de monedas.','No se pudo confirmar el abono. Revisa tu saldo de monedas.']
-    }[LANG];
-
-    function androidInApp() {
-      try { var ua = navigator.userAgent || ''; return /android/i.test(ua) && /NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\//i.test(ua); } catch (e) { return false; }
-    }
-    function chromeIntent() {
-      return 'intent://' + location.host + location.pathname + (location.search || '') + '#Intent;scheme=https;package=com.android.chrome;end';
-    }
-    function cta(kind) {
-      if (!eligible()) return null;
-      var T = L();
-      var box = el('div', 'kp-ircta');
-      box.setAttribute('data-kp-ircta', kind || 'book');
-      box.setAttribute('role', 'note');
-      /* 2026-12-24 Wave 7 — Android 인앱 브라우저(카톡·네이버·라인·FB·인스타)는 Chrome 과 저장소가 분리돼
-         설치 여부를 알 수 없다. 이미 설치한 분께는 바탕화면 아이콘으로 열라고 안내하고,
-         [크롬으로 열기] 인텐트 버튼으로 바로 분기한다(일반 Chrome CTA 는 그대로). */
-      if (androidInApp()) {
-        box.setAttribute('data-kp-ircta-inapp', '1');
-        box.appendChild(el('b', 'kp-ircta__h', T.inappTitle || T.ctaTitle));
-        box.appendChild(el('p', 'kp-ircta__sub', T.inappSub || ''));
-        var ul0 = el('ul', 'kp-ircta__l');
-        [T.l1, T.l2, T.l3].forEach(function (s) { ul0.appendChild(el('li', 'kp-ircta__i', fill(s))); });
-        box.appendChild(ul0);
-        var ch = el('a', 'kp-ircta__btn kp-ircta__btn--chrome', T.goChrome || '🌐 크롬으로 열기');
-        ch.href = chromeIntent();
-        ch.setAttribute('rel', 'noopener');
-        ch.setAttribute('data-kp-ircta-chrome', '1');
-        box.appendChild(ch);
-        var gb = el('button', 'kp-ircta__more', T.guideBtn || T.later || '');
-        gb.type = 'button'; gb.setAttribute('data-kp-ircta-guide', '1');
-        gb.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openGuide(kind || 'book'); });
-        box.appendChild(gb);
-        return box;
-      }
-      box.appendChild(el('b', 'kp-ircta__h', T.ctaTitle));
-      var ul = el('ul', 'kp-ircta__l');
-      [T.l1, T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-ircta__i', fill(s))); });
-      box.appendChild(ul);
-      var b = el('button', 'kp-ircta__btn', T.ctaBtn); b.type = 'button'; b.setAttribute('data-kp-ircta-btn', '1');
-      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); start(kind || 'book'); });
-      box.appendChild(b);
-      return box;
-    }
-
-    var guideEl = null, rwEl = null;
-    function closeGuide() { if (guideEl && guideEl.parentNode) guideEl.parentNode.removeChild(guideEl); guideEl = null; }
-    var rwTimer = 0, rwFocus = null;
-    function closeReward() {
-      if (rwTimer) { clearTimeout(rwTimer); rwTimer = 0; }
-      if (!rwEl) return;
-      var old = rwEl, prior = rwFocus;
-      rwEl = null; rwFocus = null;
-      document.removeEventListener('keydown', rewardKey, true);
-      var restore = old.contains(document.activeElement);
-      var pet = old.querySelector('.kpb-avatar');
-    if (pet && window.korenPetBubble && window.korenPetBubble.returnHome) window.korenPetBubble.returnHome(pet);
-    old.remove();
-      if (restore && prior && prior.isConnected) {
-        try { prior.focus({preventScroll:true}); } catch (_) {}
-      }
-    }
-    function rewardKey(ev) {
-      if (ev.key === 'Escape') {
-        ev.preventDefault(); ev.stopPropagation(); closeReward();
-      } else if (ev.key === 'Tab' && rwEl) {
-        var buttons = rwEl.querySelectorAll('button');
-        ev.preventDefault();
-        buttons[document.activeElement === buttons[0] ? buttons.length - 1 : 0].focus();
-      }
-    }
-    window.addEventListener('pagehide', closeReward);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) closeReward();
-    });
-
-    function openGuide(kind) {
-      closeGuide();
-      var T = L();
-      var ua = navigator.userAgent || '';
-      var isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      var isAndroidInApp = androidInApp();
-      var back = el('div', 'kp-irguide-back'); back.id = 'kp-irguide';
-      back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true');
-      back.addEventListener('click', function (ev) { if (ev.target === back) closeGuide(); });
-      var box = el('div', 'kp-irguide');
-      var x = el('button', 'kp-irguide__x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.close);
-      x.addEventListener('click', closeGuide); box.appendChild(x);
-      box.appendChild(el('h3', 'kp-irguide__h', T.guideTitle));
-      var z0 = el('p', 'kp-irguide__zero');
-      z0.appendChild(el('b', '', isIos ? T.g0i : T.g0));
-      if (isAndroidInApp) z0.appendChild(el('small', '', T.g0a));
-      box.appendChild(z0);
-      /* 2026-12-24 — 안드로이드 인앱(네이버·카톡·라인·FB·인스타): [🌐 크롬으로 열기] 1탭 버튼을 맨 위에 두고, 3단계 수동 안내는 그대로 아래에 둔다 */
-      if (isAndroidInApp) {
-        var ib = el('a', 'kp-irguide__alt kp-irguide__chrome', T.goChrome || '🌐 크롬으로 열기');
-        ib.href = chromeIntent();
-        ib.setAttribute('data-kp-irguide-chrome', '1'); box.appendChild(ib);
-      }
-      var ol = el('ol', 'kp-irguide__steps');
-      var li1 = el('li', 'kp-irguide__s'); li1.appendChild(el('span', 'kp-irguide__n', '1')); li1.appendChild(el('span', 'kp-irguide__t', isIos ? T.g1i : T.g1)); ol.appendChild(li1);
-      var li2 = el('li', 'kp-irguide__s'); li2.appendChild(el('span', 'kp-irguide__n', '2')); li2.appendChild(el('span', 'kp-irguide__t', isIos ? T.g2i : T.g2)); ol.appendChild(li2);
-      var li3 = el('li', 'kp-irguide__s'); li3.appendChild(el('span', 'kp-irguide__n', '3')); li3.appendChild(el('span', 'kp-irguide__t', isIos ? T.g3i : T.g3)); ol.appendChild(li3);
-      box.appendChild(ol);
-      var rw = el('ul', 'kp-ircta__l');
-      [T.l1, T.l2, T.l3].forEach(function (s) { rw.appendChild(el('li', 'kp-ircta__i', fill(s))); });
-      box.appendChild(rw);
-      box.appendChild(el('p', 'kp-irguide__hint', T.multiNote || ''));
-      /* 2026-12-24 #67298 — '추가했어요'를 눌러도 실제 standalone/appinstalled 가 확인되지 않으면 지급하지 않고 1줄 안내 */
-      var notiEl = el('p', 'kp-irguide__note'); notiEl.setAttribute('data-kp-irguide-note', '1'); notiEl.hidden = true;
-      var ok = el('button', 'kp-ircta__btn', T.gDone); ok.type = 'button'; ok.setAttribute('data-kp-irguide-done', '1');
-      ok.addEventListener('click', function () {
-        if (!isTrulyInstalled()) {
-          notiEl.textContent = T.notInstalled || '아직 일반 브라우저 화면이에요! 바탕화면에 추가한 아이콘으로 앱을 열고 무료 로그인(이메일)하면 보상이 자동 지급돼요!';
-          notiEl.hidden = false;
-          try { notiEl.classList.remove('is-pop'); void notiEl.offsetWidth; notiEl.classList.add('is-pop'); } catch (eN) {}
-          try { if (window.KP && KP.track) KP.track('install_reward_not_installed_tap', { kind: kind || '' }); } catch (eT2) {}
-          try { if (window.KP && KP.toast) KP.toast(T.notInstalled || ''); } catch (eT3) {}
-          return;
-        }
-        closeGuide(); grant(kind);
-      });
-      box.appendChild(ok);
-      box.appendChild(notiEl);
-      var later = el('button', 'kp-irguide__later', T.later); later.type = 'button'; later.addEventListener('click', closeGuide); box.appendChild(later);
-      back.appendChild(box);
-      document.body.appendChild(back);
-      guideEl = back;
-      try { if (window.KP && KP.track) KP.track('install_reward_guide_open', { kind: kind || '' }); } catch (e) {}
-    }
-
-    function showReward(already,credit) {
-      closeReward(); closeGuide();
-      var T = L();
-      var back = el('div', 'kp-irguide-back'); back.id = 'kp-irreward';
-      back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true');
-      var box = el('div', 'kp-irrw');
-      var x = el('button', 'kp-irguide__x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.close);
-      x.addEventListener('click', closeReward); box.appendChild(x);
-      var title = el('h3', 'kp-irrw__h', already ? T.alreadyTitle : T.rwTitle);
-      title.id = 'kp-irrw-title';
-      back.setAttribute('aria-labelledby',title.id);
-      box.appendChild(title);
-      if (already) {
-        box.appendChild(el('p', 'kp-irrw__sub', T.alreadySub));
-      } else {
-        var hello = el('div','kp-irrw__sub',credit ? installStatus[0] : T.rwSub);
-        box.appendChild(hello);
-        try {
-          if (window.korenPetBubble) window.korenPetBubble.inline(hello,'ticket_add',credit ? installStatus[0] : T.rwSub);
-        } catch (_) { hello.textContent = credit ? installStatus[0] : T.rwSub; }
-        var ul = el('ul', 'kp-irrw__l');
-        [T.l1, credit ? installStatus[1] : T.l2, T.l3].forEach(function (s) { ul.appendChild(el('li', 'kp-irrw__i', fill(s))); });
-        if (credit) {
-          var line = ul.children[1];
-          line.setAttribute('aria-live','polite');
-          credit.then(function (n) {
-            if (rwEl !== back) return;
-            line.textContent = n === null ? installStatus[3] : n === 0 ? installStatus[2] : T.l2.replace('{M}',kpNyangText(n));
-            if (n === NYANG) (hello.querySelector('.kpb-text') || hello).textContent = T.rwSub;
-          });
-        }
-        box.appendChild(ul);
-        box.appendChild(el('p', 'kp-irrw__note', T.rwNote));
-        box.appendChild(el('p', 'kp-irrw__hint', T.multiNote || ''));
-      }
-      var ok = el('button', 'kp-ircta__btn', T.ok); ok.type = 'button'; ok.setAttribute('data-kp-irrw-ok', '1');
-      ok.addEventListener('click', closeReward); box.appendChild(ok);
-      back.appendChild(box);
-      document.body.appendChild(back);
-      rwEl = back;
-      rwFocus = document.activeElement;
-      back.addEventListener('click', function (ev) {
-        if (ev.target === back || ev.target.closest('.kpb-avatar')) closeReward();
-      });
-      document.addEventListener('keydown', rewardKey, true);
-      // Keep this one clock running while the game pauses behind a dialog.
-      function dismiss() { if (rwEl === back) closeReward(); }
-      dismiss.__kpKeepAlive = true;
-      rwTimer = setTimeout(dismiss, already ? 3800 : 7600);
-      try { ok.focus({preventScroll:true}); } catch (_) {}
-      try { document.dispatchEvent(new CustomEvent('kp:install-receipt')); } catch (_) {}
-    }
-
-    function dropCtas() {
-      try {
-        var ns = document.querySelectorAll('[data-kp-ircta]');
-        for (var i = 0; i < ns.length; i++) if (ns[i].parentNode) ns[i].parentNode.removeChild(ns[i]);
-      } catch (e) {}
-    }
-
-    function start(kind) {
-      if (!eligible()) return;
-      var dp = promptEv || ((window.__kpDeferredPrompt && window.__kpDeferredPrompt.prompt) ? window.__kpDeferredPrompt : null);
-      if (dp) {
-        promptEv = null; try { window.__kpDeferredPrompt = null; } catch (e0) {}
-        try {
-          dp.prompt();
-          if (dp.userChoice && dp.userChoice.then) {
-            dp.userChoice.then(function (ch) {
-              if (ch && ch.outcome === 'accepted') { installAcceptAt = Date.now(); try { window.__kpInstallAcceptedAt = installAcceptAt; } catch (eA0) {} grant(kind); }
-            }).catch(function () {});
-          }
-          return;
-        } catch (e1) {}
-      }
-      openGuide(kind);
-    }
-
-    var granting = false;
-    function grant(source, force) {
-    if (!accountToken() || claimed() || granting) return false;
-      /* 2026-12-24 #67298 — 일반 브라우저 탭에서는 절대 지급하지 않는다 (실제 설치 확인 시에만) */
-      if (!force && !isTrulyInstalled()) {
-        try { if (window.KP && KP.track) KP.track('install_reward_blocked_not_installed', { source: source || '' }); } catch (eB0) {}
-        try { if (window.KP && KP.toast) KP.toast(L().notInstalled || ''); } catch (eB1) {}
-        return false;
-      }
-      granting = true;
-      var now = Date.now();
-      var src = source || 'game';
-      function finish(already, serverUntil) {
-        granting = false;
-        if (already) {
-          claimedFor = generation;
-          if (serverUntil && serverUntil > now) { try { KPAdTrial.set(serverUntil, 'pwa_install'); } catch (e2) {} }
-          try { refreshBadges(false); } catch (e3) {}
-          dropCtas();
-          // A restored installation is not a new award. Leave the page unobstructed.
-          closeGuide();
-          try { document.dispatchEvent(new CustomEvent('kp:install-receipt')); } catch (_) {}
-          return false;
-        }
-        var until = (serverUntil && serverUntil > now) ? serverUntil : (now + DAY);
-        claimedFor = generation;
-      reloadBalance(); changed();
-        var credit = syncInstallMoney(version);
-        try { KPAdTrial.set(until, 'pwa_install'); } catch (e6) {}
-        try { if (window.KP && KP.track) KP.track('install_reward_granted', { tickets: TICKETS, nyang: NYANG, adfree_until: until, source: src }); } catch (e7) {}
-        try { refreshBadges(true); } catch (e9) {}
-        try { if (window.KP && KP.tickets && KP.tickets.refreshHeader) KP.tickets.refreshHeader(true); } catch (e10) {}
-        try { if (window.KP && KP.refreshKeepBar) KP.refreshKeepBar(); } catch (e11) {}
-        dropCtas();
-        /* PR#103E · E-06 — 바탕화면 설치 +3장(#8) 최상단 축하 팝업 (기존 보상 카드 병행) */
-        try { if (window.KP_CELEBRATE) window.KP_CELEBRATE.show({ kind: 'ticket', amount: TICKETS, source: 'install' }); } catch (eCelI) {}
-        showReward(false,credit);
-        return true;
-      }
-    var owner = accountToken();
-    if (!owner) { granting = false; return false; }
-    var version = generation;
-    request('member',{action:'install_reward', device:device(),lang:LANG}).then(function (r) {
-      if (!r || owner !== accountToken() || !validSession(version) || r.install_rewarded !== true || (!r.already && r.granted !== true)) { granting = false; return; }
-      finish(!!r.already, Date.parse(r.trial_adfree_until || '') || 0);
-    });
-    return true;
-    }
-
-    /* 2026-12-24 #67298 — 설치된 앱(standalone)으로 열었으면 보상 자동 지급. appinstalled 이벤트 직후에도 같은 창고 */
-    function autoGrantIfInstalled() {
-      try { if (isTrulyInstalled() && canInstallGrant()) grant('app_installed', true); } catch (e) {}
-    }
-    try { window.__kpOnAppInstalled = autoGrantIfInstalled; } catch (eG) {}
-    try { setTimeout(autoGrantIfInstalled, 900); } catch (eG2) {}
-    return { eligible: eligible, claimed: claimed, cta: cta, grant: grant, start: start, openGuide: openGuide, showReward: showReward, dropCtas: dropCtas, isTrulyInstalled: isTrulyInstalled, canInstallGrant: canInstallGrant, TICKETS: TICKETS, NYANG: NYANG, ADFREE_MS: DAY };
+    function dropCtas() { try { document.querySelectorAll('[data-kp-ircta]').forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); } catch (e) {} }
+    return { eligible: function () { return false; }, claimed: function () { return false; }, cta: function () { return null; }, grant: function () { return false; }, start: function () {}, openGuide: function () {}, showReward: function () {}, dropCtas: dropCtas, isTrulyInstalled: function () { return false; }, canInstallGrant: function () { return false; }, TICKETS: 0, NYANG: 0, ADFREE_MS: 0 };
   })();
 
   /* 로그인 회원 동기화 — 서버가 내려준 adfree_trial_until(체험 전용)만 체험 타이머에 반영한다. ad_free(유료)는 절대 건드리지 않는다. */
@@ -853,7 +324,7 @@
     '.kp-irrw__i{background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:12px;padding:10px;font-size:15px;font-weight:900;color:#7C2D12}' +
     '.kp-irrw__note{margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.45;color:#7C5A3C;text-align:left}' +
     '.kp-irguide__hint,.kp-irrw__hint{margin:0 0 10px;font-size:11.5px;font-weight:700;line-height:1.45;color:#6B4A2A;text-align:center}' +
-    /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널(① 1회성 미션 → ② 친구 초대 → ③ 구독) 스텝 헤더 */
+    /* ::KP_INSTALL_REWARD_20261223:: 3단계 퍼널(① 1회성 미션 → ② 함께 보기 → ③ 구독) 스텝 헤더 */
     '.nyfunnel__step{font-size:13.5px;font-weight:900;color:#9A3412;background:#FFF3E8;border:1.5px solid #FDBA74;border-radius:10px;padding:6px 9px;line-height:1.35;margin-top:2px;word-break:keep-all}' +
     '.ktl-step{margin-top:4px}';
 
@@ -901,49 +372,49 @@
   var TX = {
   "ko": {
     "close": "닫기",
-    "shareCopied": "초대 링크를 복사했어요",
+    "shareCopied": "링크를 복사했어요",
     "paradeTitle": "웹에서 전권 무료 보기",
     "paradeSub": "무료",
     "modalCount": "무료"
   },
   "en": {
     "close": "Close",
-    "shareCopied": "Invite link copied",
+    "shareCopied": "Link copied",
     "paradeTitle": "Read the full book free online",
     "paradeSub": "Free",
     "modalCount": "Free"
   },
   "ja": {
     "close": "閉じる",
-    "shareCopied": "招待リンクをコピーしました",
+    "shareCopied": "リンクをコピーしました",
     "paradeTitle": "ウェブで全編無料で読む",
     "paradeSub": "無料",
     "modalCount": "無料"
   },
   "zh": {
     "close": "關閉",
-    "shareCopied": "已複製邀請連結",
+    "shareCopied": "已複製連結",
     "paradeTitle": "線上免費閱讀全書",
     "paradeSub": "免費",
     "modalCount": "免費"
   },
   "de": {
     "close": "Schließen",
-    "shareCopied": "Einladungslink kopiert",
+    "shareCopied": "Link kopiert",
     "paradeTitle": "Online kostenlos lesen",
     "paradeSub": "Gratis",
     "modalCount": "Gratis"
   },
   "fr": {
     "close": "Fermer",
-    "shareCopied": "Lien d’invitation copié",
+    "shareCopied": "Lien copié",
     "paradeTitle": "Lire tout le livre gratuitement en ligne",
     "paradeSub": "Gratuit",
     "modalCount": "Gratuit"
   },
   "es": {
     "close": "Cerrar",
-    "shareCopied": "Enlace de invitación copiado",
+    "shareCopied": "Enlace copiado",
     "paradeTitle": "Leer el libro completo gratis en línea",
     "paradeSub": "Gratis",
     "modalCount": "Gratis"
@@ -1232,7 +703,7 @@
       balance = result.free_credits;
       gameStatus = result;
       publish(before);
-      /* PR#103E · E-06 — 백그라운드 적립(#2 친구 초대 가입 +3장 등)도 최상단 축하 팝업.
+      /* PR#103E · E-06 — 백그라운드 적립(#2 함께 보기 가입 +3장 등)도 최상단 축하 팝업.
          이미 다른 축하(ai_mission·newsletter 등)가 1.5초 안에 떴으면 중복 표시하지 않는다. */
       if (wasConfirmed && confirmed && balance > before && Date.now() - (window.__kpCelLastAt || 0) > 1500) {
         try { if (window.KP_CELEBRATE) KP_CELEBRATE.show({ kind: 'ticket', amount: balance - before, source: 'invite', before: before, after: balance }); } catch (eCel3) {}
@@ -1492,7 +963,28 @@
 
   /* ---------- 배지 ---------- */
   var ZERO_BADGE = { ko: '무료', en: 'Free', ja: '無料', zh: '免費', de: 'Gratis', fr: 'Gratuit', es: 'Gratis' };
-  function badgeText() { return ZERO_BADGE[LANG] || ZERO_BADGE.en; }
+  /* 2027-01-02 — 배지: 비로그인=무료, 로그인=반려친구 간식 개수(먹이 전용). 구 보상 숫자/단위 표시 금지 */
+  var SNACK_BADGE = { ko: '🦴 간식 {N}개', en: '🦴 {N} treats', ja: '🦴 おやつ {N}個', zh: '🦴 點心 {N}份', de: '🦴 {N} Leckerlis', fr: '🦴 {N} friandises', es: '🦴 {N} golosinas' };
+  var SNACK_BADGE_WAIT = { ko: '🦴 간식 …', en: '🦴 Treats …', ja: '🦴 おやつ …', zh: '🦴 點心 …', de: '🦴 Leckerlis …', fr: '🦴 Friandises …', es: '🦴 Golosinas …' };
+  function kpSnackCount() {
+    try {
+      var sn = window.KPPetSnacks;
+      if (sn && typeof sn.remaining === 'function') {
+        var n = sn.remaining();
+        if (typeof n === 'number' && isFinite(n) && n >= 0) return Math.floor(n);
+      }
+    } catch (e) {}
+    return null;
+  }
+  function badgeText() {
+    var logged = false;
+    try { logged = !!(hasSession() || accountToken()); } catch (e) {}
+    if (logged) {
+      var sc = kpSnackCount();
+      return (sc != null) ? String(SNACK_BADGE[LANG] || SNACK_BADGE.en).replace('{N}', String(sc)) : (SNACK_BADGE_WAIT[LANG] || SNACK_BADGE_WAIT.en);
+    }
+    return ZERO_BADGE[LANG] || ZERO_BADGE.en;
+  }
   /* 🎫 배지 부착 — 2026-12-23 사용자 수정:
      "🎫 N장 따라다니는 아이콘이 사라졌다 — 더보기 밑에 달기로 했잖아"
      · 상단바(.topbar .grp)가 있는 리더류: 그 안에 인라인 배지(기존).
@@ -1763,20 +1255,13 @@
      · 7개국 단일 언어 · 1.5초 동일 source+amount 디바운스 · 차감(spend/book/fortune)은 호출하지 않음
      ====================================================================== */
   var KP_CEL_TXT = {
-    ko: { t: "웹에서 전권 무료 보기", n: '🎉 {N} 받았습니다!', close: '닫기', aria: '보상 축하',
-      src: { ai_mission: "무료", invite: "무료", attendance: '출석 체크 보상', pet_care: '반려친구 돌봄 보상', nyang_bonus: '게임머니 보너스', snack: '간식 보상', snack_attend7: '7일 개근 보상', install: '바탕화면 설치 보상', email: '이메일 등록 보상', reading: '독서 보상', stage: '게임 스테이지 보상', shop: '상점 방문 보상', newsletter: '뉴스레터 구독 보상', welcome: '가입 축하 보상', duel: '1:1 대결 완료 보상', ticket: "무료" } },
-    en: { t: "Read the full book free online", n: '🎉 You got {N}!', close: 'Close', aria: 'Reward celebration',
-      src: { ai_mission: "Free", invite: "Free", attendance: 'Daily check-in reward', pet_care: 'Pet care reward', nyang_bonus: 'Game coin bonus', snack: 'Treat reward', snack_attend7: '7-day streak reward', install: 'Home screen install reward', email: 'Email sign-up reward', reading: 'Reading reward', stage: 'Game stage reward', shop: 'Shop visit reward', newsletter: 'Newsletter reward', welcome: 'Welcome reward', duel: '1:1 duel reward', ticket: "Free" } },
-    ja: { t: "ウェブで全編無料で読む", n: '🎉 {N} を受け取りました！', close: '閉じる', aria: '報酬のお祝い',
-      src: { ai_mission: "無料", invite: "無料", attendance: '出席チェックのごほうび', pet_care: 'ペットのお世話のごほうび', nyang_bonus: 'ゲームマネーボーナス', snack: 'おやつのごほうび', snack_attend7: '7日間皆勤のごほうび', install: 'ホーム画面追加のごほうび', email: 'メール登録のごほうび', reading: '読書のごほうび', stage: 'ゲームステージのごほうび', shop: 'ショップ訪問のごほうび', newsletter: 'ニュースレター購読のごほうび', welcome: '登録お祝い', duel: '1:1対戦完了のごほうび', ticket: "無料" } },
-    zh: { t: "線上免費閱讀全書", n: '🎉 已獲得 {N}！', close: '關閉', aria: '獎勵慶祝',
-      src: { ai_mission: "免費", invite: "免費", attendance: '每日簽到獎勵', pet_care: '照顧寵物獎勵', nyang_bonus: '遊戲幣獎勵', snack: '點心獎勵', snack_attend7: '連續 7 日獎勵', install: '加到主畫面獎勵', email: '信箱註冊獎勵', reading: '閱讀獎勵', stage: '遊戲關卡獎勵', shop: '商店訪問獎勵', newsletter: '電子報訂閱獎勵', welcome: '註冊祝賀', duel: '1:1 對戰完成獎勵', ticket: "免費" } },
-    de: { t: "Online kostenlos lesen", n: '🎉 {N} erhalten!', close: 'Schließen', aria: 'Belohnung',
-      src: { ai_mission: "Gratis", invite: "Gratis", attendance: 'Täglicher Check-in', pet_care: 'Begleiter-Pflege', nyang_bonus: 'Spielmünzen-Bonus', snack: 'Leckerli-Belohnung', snack_attend7: '7-Tage-Serie', install: 'Startbildschirm-Bonus', email: 'E-Mail-Registrierung', reading: 'Lesebelohnung', stage: 'Spielstufen-Belohnung', shop: 'Shop-Besuch', newsletter: 'Newsletter-Bonus', welcome: 'Willkommensbonus', duel: '1:1-Duell-Belohnung', ticket: "Gratis" } },
-    fr: { t: "Lire tout le livre gratuitement en ligne", n: '🎉 Vous avez reçu {N} !', close: 'Fermer', aria: 'Récompense',
-      src: { ai_mission: "Gratuit", invite: "Gratuit", attendance: 'Check-in quotidien', pet_care: 'Soins du compagnon', nyang_bonus: 'Bonus de pièces', snack: 'Récompense friandise', snack_attend7: 'Série de 7 jours', install: 'Ajout à l’écran d’accueil', email: 'Inscription e-mail', reading: 'Récompense de lecture', stage: 'Récompense de niveau', shop: 'Visite boutique', newsletter: 'Abonnement newsletter', welcome: 'Bonus de bienvenue', duel: 'Récompense de duel 1:1', ticket: "Gratuit" } },
-    es: { t: "Leer el libro completo gratis en línea", n: '🎉 ¡Has recibido {N}!', close: 'Cerrar', aria: 'Recompensa',
-      src: { ai_mission: "Gratis", invite: "Gratis", attendance: 'Registro diario', pet_care: 'Cuidado de la mascota', nyang_bonus: 'Bono de monedas', snack: 'Recompensa de premio', snack_attend7: 'Racha de 7 días', install: 'Añadir a la pantalla de inicio', email: 'Registro de correo', reading: 'Recompensa de lectura', stage: 'Recompensa de nivel', shop: 'Visita a la tienda', newsletter: 'Suscripción al boletín', welcome: 'Bono de bienvenida', duel: 'Recompensa de duelo 1:1', ticket: "Gratis" } }
+    ko: {"t":"보상","n":"🎉 {N} 받았습니다!","close":"닫기","aria":"보상 축하","src":{"nyang_bonus":"게임머니 보너스","pet_care":"반려친구 돌봄 보상","snack":"간식 보상","snack_attend7":"7일 개근 보상","stage":"게임 스테이지 보상","welcome":"가입 축하 보상","duel":"1:1 대결 완료 보상","ticket":"보상"}},
+    en: {"t":"Reward","n":"🎉 You got {N}!","close":"Close","aria":"Reward celebration","src":{"nyang_bonus":"Game coin bonus","pet_care":"Pet care reward","snack":"Treat reward","snack_attend7":"7-day streak reward","stage":"Game stage reward","welcome":"Welcome reward","duel":"1:1 duel reward","ticket":"Reward"}},
+    ja: {"t":"ごほうび","n":"🎉 {N} を受け取りました！","close":"閉じる","aria":"報酬のお祝い","src":{"nyang_bonus":"ゲームマネーボーナス","pet_care":"ペットのお世話のごほうび","snack":"おやつのごほうび","snack_attend7":"7日間皆勤のごほうび","stage":"ゲームステージのごほうび","welcome":"登録お祝い","duel":"1:1対戦完了のごほうび","ticket":"ごほうび"}},
+    zh: {"t":"獎勵","n":"🎉 已獲得 {N}！","close":"關閉","aria":"獎勵慶祝","src":{"nyang_bonus":"遊戲幣獎勵","pet_care":"照顧寵物獎勵","snack":"點心獎勵","snack_attend7":"連續 7 日獎勵","stage":"遊戲關卡獎勵","welcome":"註冊祝賀","duel":"1:1 對戰完成獎勵","ticket":"獎勵"}},
+    de: {"t":"Belohnung","n":"🎉 {N} erhalten!","close":"Schließen","aria":"Belohnung","src":{"nyang_bonus":"Spielmünzen-Bonus","pet_care":"Begleiter-Pflege","snack":"Leckerli-Belohnung","snack_attend7":"7-Tage-Serie","stage":"Spielstufen-Belohnung","welcome":"Willkommensbonus","duel":"1:1-Duell-Belohnung","ticket":"Belohnung"}},
+    fr: {"t":"Récompense","n":"🎉 Vous avez reçu {N} !","close":"Fermer","aria":"Récompense","src":{"nyang_bonus":"Bonus de pièces","pet_care":"Soins du compagnon","snack":"Récompense friandise","snack_attend7":"Série de 7 jours","stage":"Récompense de niveau","welcome":"Bonus de bienvenue","duel":"Récompense de duel 1:1","ticket":"Récompense"}},
+    es: {"t":"Recompensa","n":"🎉 ¡Has recibido {N}!","close":"Cerrar","aria":"Recompensa","src":{"nyang_bonus":"Bono de monedas","pet_care":"Cuidado de la mascota","snack":"Recompensa de premio","snack_attend7":"Racha de 7 días","stage":"Recompensa de nivel","welcome":"Bono de bienvenida","duel":"Recompensa de duelo 1:1","ticket":"Recompensa"}}
   };
   function kpCelebrateCss() {
     try {
@@ -1826,6 +1311,8 @@
     show: function (o) {
       try {
         o = o || {};
+        /* 2027-01-02 — 재화 3원 분리: ticket 축하 팝업 완전 비활성화. 게임머니(냥) 보상만 표시 */
+        if (o.unit !== 'nyang' || o.kind === 'ticket') return null;
         var now = Date.now();
         if (window.__kpCelSuppressUntil && now < window.__kpCelSuppressUntil) return null;
         var lg = (window.KP && window.KP.lang) || LANG || 'ko';
@@ -1973,6 +1460,7 @@
     });
     document.addEventListener('km:member', function () { try { if (window.KPInstallReward && window.KPInstallReward.eligible && !window.KPInstallReward.eligible() && window.KPInstallReward.dropCtas) window.KPInstallReward.dropCtas(); } catch (eD) {} refreshBadges(false); refreshModal(); });
     document.addEventListener('kp:tickets-changed', function () { try { refreshBadges(false); refreshModal(); } catch (eTC) {} });
+    window.addEventListener('kp:snack-state', function () { try { refreshBadges(false); } catch (eSS) {} });
     document.addEventListener('click', function (e) {
       var tgt = e.target && e.target.closest ? e.target.closest('[data-mpf="tickets"]') : null;
       if (!tgt) return;
@@ -1990,6 +1478,8 @@
     try {
       try { if (window.KPTicketLedger && KPTicketLedger.repair) KPTicketLedger.repair(); } catch (eRep) {}
       ensureCss();
+      /* 2027-01-02 — 로그인 회원의 간식 개수를 배지에 표시하기 위해 간식 상태 스크립트를 미리 불러온다 */
+      try { if (accountToken() && !window.KPPetSnacks && !document.getElementById('kp-snack-script')) { var sns = document.createElement('script'); sns.id = 'kp-snack-script'; sns.async = true; sns.src = '/pet/shared/pet-snacks.js?v=ka20-2d86d335c1fb9644'; (document.head || document.documentElement).appendChild(sns); } } catch (eSn) {}
       injectReadBadge();
       refreshBadges(false);
       setInterval(function () { refreshBadges(false); }, 2500);

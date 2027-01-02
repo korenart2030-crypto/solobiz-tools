@@ -323,7 +323,7 @@ code,pre,kbd,samp,.mono{font-family:var(--kp-mono)!important}
 #kp-exit-guard .kp-exit__title{font-size:23px!important}
 #kp-exit-guard .kp-exit__btn{font-size:20px!important;min-height:58px}
 
-/* ③ 리더 잠금·열람권 모달 (.mz-gate) +2px */
+/* ③ 리더 모달 (.mz-gate) +2px */
 #mz-gate .mz-gate__title{font-size:23px}
 #mz-gate .mz-gate__sub{font-size:16px}
 #mz-gate .mz-gate__badge{font-size:14px}

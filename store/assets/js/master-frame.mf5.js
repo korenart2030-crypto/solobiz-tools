@@ -4,9 +4,9 @@
    korenart.kr · gameok.net · korenart.kr/play/ 1픽셀 쌍둥이 헤더
      Row1  KP 배지 + KORENART PRESS  |  한국어 · English · 日本語 · 中文 · 🌐 기타 ▾ (Deutsch·Français·Español)
      Row2  [ 📚 책·웹툰 ] [ 🎮 게임 ] [ 🔮 사주·운세 ]  (머무는 탭만 남색 #10368B + 흰 굵은 글씨)
-     Row3  비로그인: 로그인 · 무료 등록 · 📱 시작 화면  /  로그인: 🎫 열람권 N장 · 내 구독/계정 · 로그아웃 · 📱 시작 화면
-   · 📱 시작 화면 팝업: 📚 책·웹툰 먼저 열기 / 🎮 게임 먼저 열기 / 🔮 사주·운세 먼저 열기 + 📲 바탕화면에 바로가기 추가
-     (standalone 앱이면 '바탕화면에 바로가기 추가' 자동 숨김)
+     Row3  비로그인: 로그인 · 무료 등록 · 📱 시작 화면  /  로그인: 🎫 무료 회원 혜택 N장 · 내 구독/계정 · 로그아웃 · 📱 시작 화면
+   · 📱 시작 화면 팝업: 📚 책·웹툰 먼저 열기 / 🎮 게임 먼저 열기 / 🔮 사주·운세 먼저 열기 + 📲 브라우저에 바로가기 추가
+     (standalone 앱이면 '브라우저에 바로가기 추가' 자동 숨김)
    · 시작 화면 선택은 localStorage(korenart_start_screen_v1) + URL ?start= + 도메인 간 동기화(iframe) 로 통일
    · 책 리더(/read/)에는 마운트하지 않는다 (본문 화면 내부 제외)
    ============================================================ */
@@ -51,16 +51,16 @@
   /* ---------- i18n (7개국) ---------- */
   var L = {
     ko: { more: '🌐 기타', login: '로그인', signup: '무료 등록', logout: '로그아웃', myacct: '내 구독/계정',
-      tickets: '🎫 {N}장', vip: '👑 VIP 무제한', start: '📱 시작 화면 설정', installGo: '잠시 후 통합 앱 설치 화면으로 이동합니다.',
+      tickets: '🦴 간식 {N}개', vip: '👑 VIP 무제한', installGo: '잠시 후 통합 앱 설치 화면으로 이동합니다.',
       tabs: ['📚 책·웹툰', '🎮 게임', '🔮 사주·운세', '🛍 쇼핑'], tabsAria: ['책·웹툰 보기', '게임 놀이터', '사주·운세 보기', '쇼핑 보기'],
       startTitle: '📱 앱 시작 화면 설정', startSub: '홈 화면 앱을 열 때 어느 화면을 먼저 보여 줄지 고르세요. 언제든 바꿀 수 있습니다.',
       optStore: ['📚 책·웹툰 먼저 열기', '전자책·수험서·웹툰·웹툴'], optPlay: ['🎮 게임 먼저 열기', '무료 게임 100종 놀이터'], optFortune: ['🔮 사주·운세 먼저 열기', '사주·타로·두뇌 나이·지원금'],
       openNow: '지금 바로 열기 →', setThis: '이걸로 설정', current: '✓ 지금 설정됨',
       saved: '✓ 저장되었습니다 — 다음에 앱을 열 때 이 화면으로 시작합니다.', note: '앱(홈 화면 바로가기)을 새로 열 때 적용됩니다. 지금 열려 있는 화면은 그대로예요.',
-      install: '📲 바탕화면에 바로가기 추가', installNote: '바탕화면에 바로가기를 추가하면 주소창 없이 넓게 쓸 수 있어요. 이미 추가했다면 이 버튼은 보이지 않습니다.',
-      guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르면 바탕화면에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘홈 화면에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
+      install: '📲 브라우저에 바로가기 추가', installNote: '브라우저에 바로가기를 추가하면 주소창 없이 넓게 쓸 수 있어요. 이미 추가했다면 이 버튼은 보이지 않습니다.',
+      guide: '크롬 메뉴(⋮) → ‘앱 설치’ 또는 ‘즐겨찾기에 추가’를 누르면 브라우저에 바로가기가 생깁니다. 아이폰 사파리는 아래 공유 버튼 → ‘즐겨찾기에 추가’를 누르세요.', close: '닫기', reinstallHint: '아이콘을 지우셨다면 여기서 다시 설치' },
     en: { more: '🌐 More', login: 'Log in', signup: 'Free sign-up', logout: 'Log out', myacct: 'My plan',
-      tickets: '🎫 {N}', vip: '👑 VIP Unlimited', start: '📱 Start Screen Settings', installGo: 'Opening the app install screen…',
+      tickets: '🦴 {N} treats', vip: '👑 VIP Unlimited', installGo: 'Opening the app install screen…',
       tabs: ['📚 Books·Webtoons', '🎮 Games', '🔮 Astrology', '🛍 Shop'], tabsAria: ['Books & webtoons', 'Games', 'Astrology & birth chart', 'Shop & picks'],
       startTitle: '📱 App start screen', startSub: 'Choose which screen opens first when you launch the home-screen app. You can change it anytime.',
       optStore: ['📚 Books & webtoons first', 'E-books, exam prep, webtoons, web tools'], optPlay: ['🎮 Games first', '100 free games playground'], optFortune: ['🔮 Astrology first', 'Birth chart, tarot, brain age, benefits'],
@@ -69,34 +69,34 @@
       install: '📲 Add shortcut to Home screen', installNote: 'Add it to your Home screen for a wider view without the address bar. If already added, this button is hidden.',
       guide: 'In Chrome, tap menu (⋮) → “Install app” or “Add to Home screen”. On iPhone Safari, tap Share → “Add to Home Screen”.', close: 'Close', reinstallHint: 'Deleted the icon? Reinstall here' },
     ja: { more: '🌐 その他', login: 'ログイン', signup: '無料登録', logout: 'ログアウト', myacct: 'マイページ',
-      tickets: '🎫 {N}枚', vip: '👑 VIP 無制限', start: '📱 起動画面の設定', installGo: '統合アプリのインストール画面へ移動します。',
+      tickets: '🦴 おやつ {N}個', vip: '👑 VIP 無制限', installGo: '統合アプリのインストール画面へ移動します。',
       tabs: ['📚 本・漫画', '🎮 ゲーム', '🔮 占い・運勢', '🛍 ショッピング'], tabsAria: ['本・漫画（ウェブトゥーン）', 'ゲーム', '占い・運勢', 'ショッピング'],
       startTitle: '📱 アプリの起動画面', startSub: 'ホーム画面のアプリを開いたときに、最初に表示する画面を選べます。いつでも変更できます。',
       optStore: ['📚 本・ウェブトゥーンを先に開く', '電子書籍・問題集・ウェブトゥーン・Webツール'], optPlay: ['🎮 ゲームを先に開く', '無料ゲーム100種の広場'], optFortune: ['🔮 占い・運勢を先に開く', '四柱・タロット・脳年齢・支援金'],
       openNow: '今すぐ開く →', setThis: 'これに設定', current: '✓ 現在の設定',
       saved: '✓ 保存しました — 次にアプリを開くとこの画面から始まります。', note: 'ホーム画面のアプリを次に開いたときから適用されます。今表示中の画面はそのままです。',
-      install: '📲 ホーム画面にショートカットを追加', installNote: 'ホーム画面に追加すると、アドレスバーなしの広い画面で使えます。追加済みならこのボタンは表示されません。',
-      guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「ホーム画面に追加」。iPhone Safari は共有ボタン →「ホーム画面に追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
+      install: '📲 ホーム画面にショートカットを追加', installNote: 'お気に入りに追加すると、アドレスバーなしの広い画面で使えます。追加済みならこのボタンは表示されません。',
+      guide: 'Chrome はメニュー(⋮) →「アプリをインストール」または「お気に入りに追加」。iPhone Safari は共有ボタン →「お気に入りに追加」を押してください。', close: '閉じる', reinstallHint: 'アイコンを削除した方はこちらから再インストール' },
     zh: { more: '🌐 其他', login: '登入', signup: '免費註冊', logout: '登出', myacct: '我的訂閱・帳戶',
-      tickets: '🎫 {N}張', vip: '👑 VIP 無限', start: '📱 啟動畫面設定', installGo: '正在前往 整合應用程式安裝畫面…',
+      tickets: '🦴 點心 {N}份', vip: '👑 VIP 無限', installGo: '正在前往 整合應用程式安裝畫面…',
       tabs: ['📚 書籍・條漫', '🎮 遊戲', '🔮 命理・運勢', '🛍 購物'], tabsAria: ['書籍・條漫', '遊戲', '命理・運勢', '購物'],
       startTitle: '📱 應用程式啟動畫面', startSub: '選擇從主畫面開啟應用程式時，先顯示哪個畫面。隨時都能更改。',
       optStore: ['📚 先開書籍・條漫', '電子書・考試教材・條漫・網頁工具'], optPlay: ['🎮 先開遊戲', '100 款免費遊戲樂園'], optFortune: ['🔮 先開命理・運勢', '四柱・塔羅・腦齡・補助金'],
       openNow: '立即開啟 →', setThis: '設為這個', current: '✓ 目前設定',
       saved: '✓ 已儲存 — 下次開啟應用程式時會從這個畫面開始。', note: '從下次開啟主畫面應用程式起生效。目前畫面不會改變。',
-      install: '📲 加到主畫面捷徑', installNote: '加到主畫面後，沒有網址列，畫面更寬敞。若已加入，此按鈕不會顯示。',
-      guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加到主畫面」。iPhone Safari 請點分享 →「加到主畫面」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
+      install: '📲 加入書籤捷徑', installNote: '加入書籤後，沒有網址列，畫面更寬敞。若已加入，此按鈕不會顯示。',
+      guide: 'Chrome 請點選單(⋮) →「安裝應用程式」或「加入書籤」。iPhone Safari 請點分享 →「加入書籤」。', close: '關閉', reinstallHint: '刪除了圖示嗎？到這裡重新安裝' },
     de: { more: '🌐 Weitere', login: 'Anmelden', signup: 'Kostenlos anmelden', logout: 'Abmelden', myacct: 'Abo / Konto',
-      tickets: '🎫 {N}', vip: '👑 VIP Unbegrenzt', start: '📱 Startbildschirm', installGo: 'Sie werden zum Installationsbildschirm der App weitergeleitet …',
+      tickets: '🦴 {N} Leckerlis', vip: '👑 VIP Unbegrenzt', installGo: 'Sie werden zum Installationsbildschirm der App weitergeleitet …',
       tabs: ['📚 Bücher·Comics', '🎮 Spiele', '🔮 Astrologie', '🛍 Shopping'], tabsAria: ['Bücher & Comics (Webtoons)', 'Spiele', 'Astrologie', 'Shopping & Angebote'],
-      startTitle: '📱 Startbildschirm der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
+      startTitle: '📱 Lesezeichen der App', startSub: 'Wählen Sie, welcher Bildschirm beim Öffnen der Homescreen-App zuerst erscheint. Jederzeit änderbar.',
       optStore: ['📚 Zuerst Bücher & Webtoons', 'E-Books, Prüfungsvorbereitung, Webtoons, Web-Tools'], optPlay: ['🎮 Zuerst Spiele', 'Spielplatz mit 100 kostenlosen Spielen'], optFortune: ['🔮 Zuerst Astrologie', 'Geburtshoroskop, Tarot, Gehirnalter, Förderungen'],
       openNow: 'Jetzt öffnen →', setThis: 'So einstellen', current: '✓ Aktuell eingestellt',
       saved: '✓ Gespeichert — die App startet nächstes Mal mit diesem Bildschirm.', note: 'Gilt beim nächsten Öffnen der Homescreen-App. Der aktuelle Bildschirm bleibt unverändert.',
-      install: '📲 Zum Startbildschirm hinzufügen', installNote: 'Als Startbildschirm-Verknüpfung nutzen Sie die App ohne Adressleiste. Wenn bereits hinzugefügt, wird dieser Knopf ausgeblendet.',
-      guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
+      install: '📲 Zu den Lesezeichen hinzufügen', installNote: 'Als Lesezeichen-Verknüpfung nutzen Sie die App ohne Adressleiste. Wenn bereits hinzugefügt, wird dieser Knopf ausgeblendet.',
+      guide: 'In Chrome: Menü (⋮) → „App installieren“ oder „Zu den Lesezeichen hinzufügen“. Auf dem iPhone in Safari: Teilen → „Zum Home-Bildschirm“.', close: 'Schließen', reinstallHint: 'Symbol gelöscht? Hier neu installieren' },
     fr: { more: '🌐 Autres', login: 'Connexion', signup: 'Inscription gratuite', logout: 'Déconnexion', myacct: 'Mon compte',
-      tickets: '🎫 {N}', vip: '👑 VIP Illimité', start: "📱 Écran de démarrage", installGo: "Ouverture de l'écran d'installation de l'app …",
+      tickets: '🦴 {N} friandises', vip: '👑 VIP Illimité', installGo: "Ouverture de l'écran d'installation de l'app …",
       tabs: ['📚 Livres·Webtoons', '🎮 Jeux', '🔮 Thème astral', '🛍 Boutique'], tabsAria: ['Livres & webtoons', 'Jeux', 'Thème astral', 'Boutique'],
       startTitle: "📱 Écran de démarrage de l'app", startSub: "Choisissez l'écran affiché en premier à l'ouverture de l'app depuis l'écran d'accueil. Modifiable à tout moment.",
       optStore: ["📚 Livres et webtoons d'abord", 'ebooks, préparation d’examens, webtoons, outils web'], optPlay: ['🎮 Jeux d’abord', '100 jeux gratuits'], optFortune: ['🔮 Thème astral d’abord', 'Thème astral, tarot, âge cérébral, aides'],
@@ -105,20 +105,20 @@
       install: "📲 Ajouter à l'écran d'accueil", installNote: "Ajoutez-le à l'écran d'accueil pour profiter d'un écran plus large, sans barre d'adresse. S'il est déjà ajouté, ce bouton reste masqué.",
       guide: "Dans Chrome : menu (⋮) → « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone Safari : Partager → « Sur l'écran d'accueil ».", close: 'Fermer', reinstallHint: 'Icône supprimée ? Réinstaller ici' },
     es: { more: '🌐 Otros', login: 'Iniciar sesión', signup: 'Registro gratis', logout: 'Cerrar sesión', myacct: 'Mi cuenta',
-      tickets: '🎫 {N}', vip: '👑 VIP Ilimitado', start: '📱 Pantalla de inicio', installGo: 'Abriendo la pantalla de instalación de la app …',
+      tickets: '🦴 {N} golosinas', vip: '👑 VIP Ilimitado', installGo: 'Abriendo la pantalla de instalación de la app …',
       tabs: ['📚 Libros·Webtoons', '🎮 Juegos', '🔮 Astrología', '🛍 Tienda'], tabsAria: ['Libros & webtoons', 'Juegos', 'Astrología', 'Tienda'],
       startTitle: '📱 Pantalla de inicio de la app', startSub: 'Elige qué pantalla se muestra primero al abrir la app desde la pantalla principal. Puedes cambiarla cuando quieras.',
       optStore: ['📚 Primero libros y webtoons', 'ebooks, guías de examen, webtoons, herramientas web'], optPlay: ['🎮 Primero juegos', '100 juegos gratis'], optFortune: ['🔮 Primero astrología', 'Carta natal, tarot, edad cerebral, ayudas'],
       openNow: 'Abrir ahora →', setThis: 'Usar esta', current: '✓ Configurado ahora',
       saved: '✓ Guardado — la app se abrirá en esta pantalla la próxima vez.', note: 'Se aplica la próxima vez que abras la app desde la pantalla principal. La pantalla actual no cambia.',
-      install: '📲 Añadir a pantalla de inicio', installNote: 'Añádelo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
-      guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a pantalla de inicio». En iPhone Safari: Compartir → «Añadir a pantalla de inicio».', close: 'Cerrar', reinstallHint: '¿Borraste el icono? Instalar de nuevo aquí' }
+      install: '📲 Añadir a marcadores', installNote: 'Añádelo a la pantalla de inicio para usar la app sin barra de direcciones. Si ya está añadido, este botón no se muestra.',
+      guide: 'En Chrome: menú (⋮) → «Instalar aplicación» o «Añadir a marcadores». En iPhone Safari: Compartir → «Añadir a marcadores».', close: 'Cerrar', reinstallHint: '¿Borraste el icono? Instalar de nuevo aquí' }
   };
   var LANGS = ['ko', 'en', 'ja', 'zh', 'de', 'fr', 'es'];
   var MAIN4 = ['ko', 'en', 'ja', 'zh'];
   var NATIVE = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文', de: 'Deutsch', fr: 'Français', es: 'Español' };
   /* 2026-12-24 #66002 — 재설치 라벨·2단계 설치 안내 문구 (7개국) */
-  var INSTALL_X = {"ko": {"reinstallHint": "아이콘을 지웠다면 다시 추가하는 방법", "guideTitle": "바탕화면에 바로가기 추가하는 방법 (3단계)", "gStep1": "오른쪽 위 ⋮ 메뉴 누르기", "gStep2": "‘홈 화면에 추가’ 또는 ‘앱 설치’ 누르기", "gIphone": "아이폰 사파리: 아래 공유 버튼(□↑) → ‘홈 화면에 추가’", "gWhy": "크롬은 설치 팝업을 이미 한 번 닫았거나 이미 설치된 상태면 자동 팝업을 다시 띄우지 않아요. 그래서 위 메뉴에서 직접 추가해야 합니다.", "gStep0": "먼저 Chrome 브라우저로 열어 주세요", "gStep0sub": "인앱 브라우저라면 ⋮ → 다른 브라우저로 열기", "gStep3": "‘추가’를 누르면 끝!"}, "en": {"reinstallHint": "Deleted the icon? How to add it again", "guideTitle": "How to add the Home screen shortcut (3 steps)", "gStep1": "Tap the ⋮ menu (top right)", "gStep2": "Tap “Add to Home screen” or “Install app”", "gIphone": "iPhone Safari: Share button (□↑) → “Add to Home Screen”", "gWhy": "Chrome won’t show the install popup again once you’ve dismissed it or the app is already installed — so add it manually from the menu above.", "gStep0": "First, open this page in Chrome", "gStep0sub": "In an in-app browser: ⋮ → Open in browser", "gStep3": "Tap “Add” — done!"}, "ja": {"reinstallHint": "アイコンを削除した方は再追加の方法", "guideTitle": "ホーム画面にショートカットを追加する方法（3ステップ）", "gStep1": "右上の ⋮ メニューを押す", "gStep2": "「ホーム画面に追加」または「アプリをインストール」を押す", "gIphone": "iPhone Safari：共有ボタン（□↑）→「ホーム画面に追加」", "gWhy": "Chrome はインストールのポップアップを一度閉じた後や、すでにインストール済みの場合は自動で再表示しません。上のメニューから直接追加してください。", "gStep0": "まず Chrome ブラウザで開いてください", "gStep0sub": "アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」", "gStep3": "「追加」を押せば完了！"}, "zh": {"reinstallHint": "刪除了圖示嗎？再次加入的方法", "guideTitle": "如何加到主畫面捷徑（3 步驟）", "gStep1": "點右上角 ⋮ 選單", "gStep2": "點「加到主畫面」或「安裝應用程式」", "gIphone": "iPhone Safari：分享按鈕（□↑）→「加到主畫面」", "gWhy": "Chrome 在您關閉過安裝提示或已安裝時，不會再次自動顯示提示，請從上方選單手動加入。", "gStep0": "請先用 Chrome 瀏覽器開啟", "gStep0sub": "在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」", "gStep3": "點「新增」即完成！"}, "de": {"reinstallHint": "Symbol gelöscht? So fügen Sie es wieder hinzu", "guideTitle": "Startbildschirm-Verknüpfung hinzufügen (3 Schritte)", "gStep1": "Oben rechts auf ⋮ tippen", "gStep2": "„Zum Startbildschirm hinzufügen“ oder „App installieren“ tippen", "gIphone": "iPhone Safari: Teilen-Button (□↑) → „Zum Home-Bildschirm“", "gWhy": "Chrome zeigt das Installations-Fenster nicht noch einmal, wenn Sie es schon geschlossen haben oder die App bereits installiert ist – fügen Sie sie daher manuell über das Menü oben hinzu.", "gStep0": "Bitte zuerst in Chrome öffnen", "gStep0sub": "Im In-App-Browser: ⋮ → Im Browser öffnen", "gStep3": "„Hinzufügen“ tippen – fertig!"}, "fr": {"reinstallHint": "Icône supprimée ? Comment l’ajouter à nouveau", "guideTitle": "Ajouter le raccourci à l’écran d’accueil (3 étapes)", "gStep1": "Touchez le menu ⋮ (en haut à droite)", "gStep2": "Touchez « Ajouter à l’écran d’accueil » ou « Installer l’application »", "gIphone": "iPhone Safari : bouton Partager (□↑) → « Sur l’écran d’accueil »", "gWhy": "Chrome n’affiche plus la fenêtre d’installation après l’avoir fermée ou si l’application est déjà installée — ajoutez-la manuellement via le menu ci-dessus.", "gStep0": "Ouvrez d’abord cette page dans Chrome", "gStep0sub": "Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur", "gStep3": "Touchez « Ajouter » — terminé !"}, "es": {"reinstallHint": "¿Borraste el icono? Cómo añadirlo de nuevo", "guideTitle": "Añadir el acceso a la pantalla de inicio (3 pasos)", "gStep1": "Pulse el menú ⋮ (arriba a la derecha)", "gStep2": "Pulse «Añadir a pantalla de inicio» o «Instalar aplicación»", "gIphone": "iPhone Safari: botón Compartir (□↑) → «Añadir a pantalla de inicio»", "gWhy": "Chrome no vuelve a mostrar la ventana de instalación si ya la cerró o si la app ya está instalada: añádala manualmente desde el menú de arriba.", "gStep0": "Primero abra esta página en Chrome", "gStep0sub": "En un navegador integrado: ⋮ → Abrir en el navegador", "gStep3": "Pulse «Añadir» — ¡listo!"}};
+  var INSTALL_X = {"ko": {"reinstallHint": "아이콘을 지웠다면 다시 추가하는 방법", "guideTitle": "브라우저에 바로가기 추가하는 방법 (3단계)", "gStep1": "오른쪽 위 ⋮ 메뉴 누르기", "gStep2": "‘즐겨찾기에 추가’ 또는 ‘앱 설치’ 누르기", "gIphone": "아이폰 사파리: 아래 공유 버튼(□↑) → ‘즐겨찾기에 추가’", "gWhy": "크롬은 설치 팝업을 이미 한 번 닫았거나 이미 설치된 상태면 자동 팝업을 다시 띄우지 않아요. 그래서 위 메뉴에서 직접 추가해야 합니다.", "gStep0": "먼저 Chrome 브라우저로 열어 주세요", "gStep0sub": "인앱 브라우저라면 ⋮ → 다른 브라우저로 열기", "gStep3": "‘추가’를 누르면 끝!"}, "en": {"reinstallHint": "Deleted the icon? How to add it again", "guideTitle": "How to add the Home screen shortcut (3 steps)", "gStep1": "Tap the ⋮ menu (top right)", "gStep2": "Tap “Add to Home screen” or “Install app”", "gIphone": "iPhone Safari: Share button (□↑) → “Add to Home Screen”", "gWhy": "Chrome won’t show the install popup again once you’ve dismissed it or the app is already installed — so add it manually from the menu above.", "gStep0": "First, open this page in Chrome", "gStep0sub": "In an in-app browser: ⋮ → Open in browser", "gStep3": "Tap “Add” — done!"}, "ja": {"reinstallHint": "アイコンを削除した方は再追加の方法", "guideTitle": "ホーム画面にショートカットを追加する方法（3ステップ）", "gStep1": "右上の ⋮ メニューを押す", "gStep2": "「お気に入りに追加」または「アプリをインストール」を押す", "gIphone": "iPhone Safari：共有ボタン（□↑）→「お気に入りに追加」", "gWhy": "Chrome はインストールのポップアップを一度閉じた後や、すでにインストール済みの場合は自動で再表示しません。上のメニューから直接追加してください。", "gStep0": "まず Chrome ブラウザで開いてください", "gStep0sub": "アプリ内ブラウザの場合は ⋮ →「他のブラウザで開く」", "gStep3": "「追加」を押せば完了！"}, "zh": {"reinstallHint": "刪除了圖示嗎？再次加入的方法", "guideTitle": "如何加入書籤捷徑（3 步驟）", "gStep1": "點右上角 ⋮ 選單", "gStep2": "點「加入書籤」或「安裝應用程式」", "gIphone": "iPhone Safari：分享按鈕（□↑）→「加入書籤」", "gWhy": "Chrome 在您關閉過安裝提示或已安裝時，不會再次自動顯示提示，請從上方選單手動加入。", "gStep0": "請先用 Chrome 瀏覽器開啟", "gStep0sub": "在 App 內建瀏覽器時：⋮ →「在其他瀏覽器開啟」", "gStep3": "點「新增」即完成！"}, "de": {"reinstallHint": "Symbol gelöscht? So fügen Sie es wieder hinzu", "guideTitle": "Lesezeichen-Verknüpfung hinzufügen (3 Schritte)", "gStep1": "Oben rechts auf ⋮ tippen", "gStep2": "„Zu den Lesezeichen hinzufügen“ oder „App installieren“ tippen", "gIphone": "iPhone Safari: Teilen-Button (□↑) → „Zum Home-Bildschirm“", "gWhy": "Chrome zeigt das Installations-Fenster nicht noch einmal, wenn Sie es schon geschlossen haben oder die App bereits installiert ist – fügen Sie sie daher manuell über das Menü oben hinzu.", "gStep0": "Bitte zuerst in Chrome öffnen", "gStep0sub": "Im In-App-Browser: ⋮ → Im Browser öffnen", "gStep3": "„Hinzufügen“ tippen – fertig!"}, "fr": {"reinstallHint": "Icône supprimée ? Comment l’ajouter à nouveau", "guideTitle": "Ajouter le raccourci à l’écran d’accueil (3 étapes)", "gStep1": "Touchez le menu ⋮ (en haut à droite)", "gStep2": "Touchez « Ajouter aux favoris » ou « Installer l’application »", "gIphone": "iPhone Safari : bouton Partager (□↑) → « Sur l’écran d’accueil »", "gWhy": "Chrome n’affiche plus la fenêtre d’installation après l’avoir fermée ou si l’application est déjà installée — ajoutez-la manuellement via le menu ci-dessus.", "gStep0": "Ouvrez d’abord cette page dans Chrome", "gStep0sub": "Dans un navigateur intégré : ⋮ → Ouvrir dans le navigateur", "gStep3": "Touchez « Ajouter » — terminé !"}, "es": {"reinstallHint": "¿Borraste el icono? Cómo añadirlo de nuevo", "guideTitle": "Añadir el acceso a la pantalla de inicio (3 pasos)", "gStep1": "Pulse el menú ⋮ (arriba a la derecha)", "gStep2": "Pulse «Añadir a marcadores» o «Instalar aplicación»", "gIphone": "iPhone Safari: botón Compartir (□↑) → «Añadir a marcadores»", "gWhy": "Chrome no vuelve a mostrar la ventana de instalación si ya la cerró o si la app ya está instalada: añádala manualmente desde el menú de arriba.", "gStep0": "Primero abra esta página en Chrome", "gStep0sub": "En un navegador integrado: ⋮ → Abrir en el navegador", "gStep3": "Pulse «Añadir» — ¡listo!"}};
   LANGS.forEach(function (k) { if (L[k] && INSTALL_X[k]) for (var kk in INSTALL_X[k]) L[k][kk] = INSTALL_X[k][kk]; });
 
   /* 2026-12-23 — 탭·버튼 앞의 작은 장식 이모지(📚🎮🔮🌐📱🎫👑🛍️💬👤 등)는 표시에서만 제거(글자만 또렷하게). 기능 기호(→ ▾ ★ ✕)는 유지 */
@@ -241,7 +241,7 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   /* ---------- 외부(광고·제휴·AI) 링크 안전 처리 — 2026-12-22 PWA 버그 수정
-     standalone 앱(바탕화면 설치)에서 외부 링크를 누르면 앱 창 자체가 외부 페이지로 바뀌고 닫으면 앱이 통째로 꺼지던 문제.
+     standalone 앱(브라우저 설치)에서 외부 링크를 누르면 앱 창 자체가 외부 페이지로 바뀌고 닫으면 앱이 통째로 꺼지던 문제.
      STANDALONE 또는 ?app=1 모드에서는 외부 도메인(http/https, 현재 호스트·korenart.kr·gameok.net 이외) 링크를
      반드시 preventDefault + window.open(..., '_blank', 'noopener,noreferrer') 로 별도 창(외부 브라우저)에서 연다. */
   function isExternalHttpHref(a) {
@@ -842,7 +842,7 @@
     renderModal();
     refresh();
   }
-  /* ---------- 로그인 상태 / 열람권 ---------- */
+  /* ---------- 로그인 상태 / 무료 회원 혜택 ---------- */
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function memberState() {
     var logged = !!lsGet('korenart_member_token_v1');
@@ -890,9 +890,9 @@
       utilEl.appendChild(a);
       return a;
     }
-    /* 🎫 무료 열람권 N장 (또는 👑 VIP 무제한) — 로그인 여부와 관계없이 항상 표시 (body.playing 게임 플레이 중에만 CSS 로 숨김) */
+    /* 🎫 무료 무료 회원 혜택 N장 (또는 👑 VIP 무제한) — 로그인 여부와 관계없이 항상 표시 (body.playing 게임 플레이 중에만 CSS 로 숨김) */
     var badge = addBtn('mpf-ubtn--ticket' + ((tl && tl.isVip && tl.isVip()) ? ' is-vip' : ''), tbt, { 'data-mpf': 'tickets', 'data-ktl-badge': '1' });
-    badge.addEventListener('click', function () { if (window.KTlLoop && KTlLoop.openModal) { try { KTlLoop.openModal(); } catch (e) {} } else { location.href = memberHome(); } });
+    badge.addEventListener('click', function () { if (window.KPPetSnacks && typeof KPPetSnacks.open === 'function') { try { KPPetSnacks.open(10, badge); return; } catch (e0) {} } if (window.KTlLoop && KTlLoop.openModal) { try { KTlLoop.openModal(); } catch (e) {} } else { location.href = memberHome(); } });
     if (st.logged) {
       /* 내 구독/계정 */
       addLink('', T.myacct, memberHome(), { 'data-mpf': 'account' }, TSX.myacct);
@@ -916,8 +916,7 @@
       var signupBtn = addBtn('mpf-ubtn--signup', T.signup, { 'data-mpf': 'signup' }, TSX.signup);
       signupBtn.addEventListener('click', function (ev) { try { ev.preventDefault(); } catch (e) {} openAuth('signup', { opener: ev.currentTarget }); });
     }
-    var sb = addBtn('mpf-ubtn--start', T.start, { 'data-mpf': 'start' }, TSX.start);
-    sb.addEventListener('click', openStart);
+    /* 2027-01-02 — PWA 시작 화면 설정 버튼 제거 (#128416 · #129765) */
     restoreControl(focusedControl);
     if (INAPP) {
       /* 앱 안에서는 반대 도메인 링크도 history 를 쌓지 않고 교체 이동 */
@@ -933,13 +932,13 @@
   }
   /* ══════════ 2026-12-23 u1 — 오렌지 미션 배너 + 로그인/무료등록 팝업 (3대 서비스 공통) ══════════ */
   var MISSION = {
-    ko: { aria: '이메일 무료 등록', label: "이메일로 무료 가입", ph: 'you@example.com', btn: "무료 가입 계속하기", note: "등록 후 6자리 PIN을 설정하세요.", ok: "로그인 후 내 계정에서 열람권 잔액을 확인하세요.", emailErr: '올바른 이메일 주소를 입력해 주세요.', err: '잠시 후 다시 시도해 주세요.' },
-    en: { aria: 'Free email sign-up', label: "Free email sign-up", ph: 'you@example.com', btn: "Continue with free sign-up", note: "Set a 6-digit PIN after signing up.", ok: "Sign in to check your pass balance in your account.", emailErr: 'Please enter a valid email address.', err: 'Please try again in a moment.' },
-    ja: { aria: 'メールで無料登録', label: "メールで無料登録", ph: 'you@example.com', btn: "無料登録を続ける", note: "登録後、6桁の暗証番号を設定してください。", ok: "ログイン後、マイアカウントで閲覧券の残数を確認できます。", emailErr: '正しいメールアドレスを入力してください。', err: 'しばらくしてからもう一度お試しください。' },
-    zh: { aria: '電子郵件免費註冊', label: "使用電子信箱免費註冊", ph: 'you@example.com', btn: "繼續免費註冊", note: "註冊後請設定 6 位數密碼。", ok: "登入後即可在「我的帳號」查看剩餘閱覽券。", emailErr: '請輸入正確的電子郵件地址。', err: '請稍後再試一次。' },
-    de: { aria: 'Newsletter', label: "Kostenlos per E-Mail registrieren", ph: 'name@example.com', btn: "Kostenlos weiter zur Anmeldung", note: "Legen Sie nach der Registrierung eine sechsstellige PIN fest.", ok: "Nach der Anmeldung sehen Sie Ihre Lesepässe in Ihrem Konto.", emailErr: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', err: 'Bitte versuchen Sie es gleich noch einmal.' },
-    fr: { aria: 'Newsletter', label: "Inscription gratuite par e-mail", ph: 'name@example.com', btn: "Poursuivre mon inscription gratuite", note: "Créez un code à 6 chiffres après votre inscription.", ok: "Connectez-vous pour consulter votre solde de pass dans votre compte.", emailErr: 'Veuillez saisir une adresse e-mail valide.', err: 'Merci de réessayer dans un instant.' },
-    es: { aria: 'Newsletter', label: "Registro gratuito por correo", ph: 'name@example.com', btn: "Continuar con el registro gratuito", note: "Crea un PIN de 6 dígitos al registrarte.", ok: "Inicia sesión para consultar tus pases disponibles en tu cuenta.", emailErr: 'Introduce una dirección de correo válida.', err: 'Inténtalo de nuevo en un momento.' }
+    ko: { aria: '이메일 무료 등록', label: "이메일로 무료 가입", ph: 'you@example.com', btn: "무료 가입 계속하기", note: "등록 후 6자리 PIN을 설정하세요.", ok: "로그인 후 내 계정에서 내 정보를 확인하세요.", emailErr: '올바른 이메일 주소를 입력해 주세요.', err: '잠시 후 다시 시도해 주세요.' },
+    en: { aria: 'Free email sign-up', label: "Free email sign-up", ph: 'you@example.com', btn: "Continue with free sign-up", note: "Set a 6-digit PIN after signing up.", ok: "Sign in to check your account.", emailErr: 'Please enter a valid email address.', err: 'Please try again in a moment.' },
+    ja: { aria: 'メールで無料登録', label: "メールで無料登録", ph: 'you@example.com', btn: "無料登録を続ける", note: "登録後、6桁の暗証番号を設定してください。", ok: "ログイン後、マイアカウントでご確認いただけます。", emailErr: '正しいメールアドレスを入力してください。', err: 'しばらくしてからもう一度お試しください。' },
+    zh: { aria: '電子郵件免費註冊', label: "使用電子信箱免費註冊", ph: 'you@example.com', btn: "繼續免費註冊", note: "註冊後請設定 6 位數密碼。", ok: "登入後即可在「我的帳號」查看會員資訊。", emailErr: '請輸入正確的電子郵件地址。', err: '請稍後再試一次。' },
+    de: { aria: 'Newsletter', label: "Kostenlos per E-Mail registrieren", ph: 'name@example.com', btn: "Kostenlos weiter zur Anmeldung", note: "Legen Sie nach der Registrierung eine sechsstellige PIN fest.", ok: "Nach der Anmeldung sehen Sie Ihre Kontodaten in Ihrem Konto.", emailErr: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', err: 'Bitte versuchen Sie es gleich noch einmal.' },
+    fr: { aria: 'Newsletter', label: "Inscription gratuite par e-mail", ph: 'name@example.com', btn: "Poursuivre mon inscription gratuite", note: "Créez un code à 6 chiffres après votre inscription.", ok: "Connectez-vous pour consulter votre compte.", emailErr: 'Veuillez saisir une adresse e-mail valide.', err: 'Merci de réessayer dans un instant.' },
+    es: { aria: 'Newsletter', label: "Registro gratuito por correo", ph: 'name@example.com', btn: "Continuar con el registro gratuito", note: "Crea un PIN de 6 dígitos al registrarte.", ok: "Inicia sesión para ver los datos de tu cuenta.", emailErr: 'Introduce una dirección de correo válida.', err: 'Inténtalo de nuevo en un momento.' }
   };
   var AUTH = {
     ko: { loginT: '로그인', loginS: '이메일을 넣고 [다음 · 6자리 번호 입력]을 누르면 6자리 간편 번호 숫자판이 열려요. 이 기기에서는 다음부터 자동으로 로그인됩니다.', signupT: '무료 등록', signupS: "등록 후 6자리 PIN을 설정하세요.", email: '이메일', loginB: '다음 · 6자리 번호 입력', signupB: '무료 등록하기', close: '닫기', sentLogin: '✓ 6자리 간편 번호를 입력해 주세요.', sentSignup: '✓ 등록 완료 — 이제 6자리 간편 번호를 정해 주세요.', emailExists: '이미 가입된 이메일이에요 — 6자리 간편 번호로 바로 로그인해 주세요!', forgotLink: '번호를 잊으셨나요? 이메일 인증코드로 재설정', forgotSent: '✓ 인증코드를 메일로 보냈어요 — 메일의 코드로 6자리 번호를 다시 정할 수 있어요.', busy: '처리 중…', need: '이메일 주소를 입력해 주세요.', cons: '개인정보 처리방침과 주 1회 뉴스레터 수신에 동의합니다. 뉴스레터는 언제든 해지할 수 있습니다.' },
@@ -1044,7 +1043,7 @@
       if (__pin6Loading) return;
       __pin6Loading = true;
       var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
-      var v = '?v=20261225w6';
+      var v = '?v=20270102f1';
       if (!document.getElementById('kpin6-css')) {
         var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
         l.href = base + '/store/assets/js/pin6-wire.css' + v;
@@ -1370,7 +1369,7 @@
       mlang.appendChild(mlangBtn); mlang.appendChild(mlangMenu);
       rightEl.appendChild(mlang);
 
-      /* Row 1 우측 — 유틸 버튼(열람권·로그인/무료등록·시작 화면) */
+      /* Row 1 우측 — 유틸 버튼(무료 회원 혜택·로그인/무료등록·시작 화면) */
       utilEl = el('div', { class: 'mpf-util', 'data-mpf': 'util' });
       rightEl.appendChild(utilEl);
       r1.appendChild(rightEl);
@@ -1418,9 +1417,10 @@
       renderUtil();
       try { injectMission(); } catch (e) {}
 
-      /* 로그인 상태·열람권 갱신 */
+      /* 로그인 상태·무료 회원 혜택 갱신 */
       document.addEventListener('km:member', refresh);
       document.addEventListener('kp:tickets-changed', refresh);
+      window.addEventListener('kp:snack-state', refresh);
       window.addEventListener('storage', function (ev) { if (!ev.key || ev.key === 'korenart_member_token_v1' || ev.key === 'korenart_member_v1') refresh(); });
       window.addEventListener('pageshow', function () { try { syncActiveTabs(); } catch (e) {} refresh(); });
       window.addEventListener('popstate', function () { try { syncActiveTabs(); } catch (e) {} });
@@ -1430,11 +1430,11 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20261225w7', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20270102f1', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */
-      if (INSTALL_INTENT && !INAPP) {
+      if (false && INSTALL_INTENT && !INAPP) {
         try { setTimeout(function () { try { if (!MODAL.open) openStart(); } catch (e) {} }, 260); } catch (e) {}
       }
       /* 카드 표지 위 캡슐이 배지 옆에서 너무 좁아지면(56px 미만) 숨긴다 — 탭·검색 전환 뒤에도 다시 계산 */

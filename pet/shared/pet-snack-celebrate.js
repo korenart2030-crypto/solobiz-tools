@@ -16,8 +16,8 @@
     ko: {
       paid: '우와, 맛있는 특별 간식이다! 정말 최고예요!',
       attend7: '7일 개근 정말 고마워요! 덕분에 최고로 행복해요!',
-      reward: '30일 열람 쿠폰 1장 + 24시간 행복 유지 버프',
-      rewardAttend7: '열람권 1장 + 3,000만 냥 + 24시간 행복 유지 버프',
+      reward: '24시간 행복 유지 버프',
+      rewardAttend7: '간식 +2개 + 3,000만 냥 + 24시간 행복 유지 버프',
       buff: '행복 게이지 100% · 24시간 유지!',
       pack: '유료 간식팩 보기 (10개 · 구독자 20개 · 구매일부터 90일 유효)',
       close: '닫기',
@@ -26,8 +26,8 @@
     en: {
       paid: 'Wow, what a delicious special treat! You are the best!',
       attend7: 'Thank you for the 7-day perfect attendance! I am the happiest ever!',
-      reward: '1 30-day reading coupon + 24-hour happiness buff',
-      rewardAttend7: '1 reading pass + 30 million Nyang + 24-hour happiness buff',
+      reward: '24-hour happiness buff',
+      rewardAttend7: '+2 treats + 30 million Nyang + 24-hour happiness buff',
       buff: 'Happiness 100% · kept for 24 hours!',
       pack: 'View paid treat packs (10 · 20 for subscribers · valid 90 days from purchase)',
       close: 'Close',
@@ -36,8 +36,8 @@
     ja: {
       paid: 'わあ、おいしい特別なおやつだ！最高だよ！',
       attend7: '7日間皆勤ありがとう！おかげで最高に幸せだよ！',
-      reward: '30日閲覧クーポン1枚 + 24時間の幸福維持バフ',
-      rewardAttend7: '閲覧券1枚 + 3,000万ニャン + 24時間の幸福維持バフ',
+      reward: '24時間の幸福維持バフ',
+      rewardAttend7: 'おやつ +2個 + 3,000万ニャン + 24時間の幸福維持バフ',
       buff: '幸福ゲージ100%・24時間キープ！',
       pack: '有料おやつパックを見る（10個・購読者は20個・購入日から90日有効）',
       close: '閉じる',
@@ -46,8 +46,8 @@
     zh: {
       paid: '哇，好吃的特別點心！你最棒了！',
       attend7: '謝謝你連續 7 天全勤！因為你，我最幸福了！',
-      reward: '30 天閱讀券 1 張 + 24 小時幸福維持加成',
-      rewardAttend7: '閱覽券 1 張 + 3,000 萬兩 + 24 小時幸福維持加成',
+      reward: '24 小時幸福維持加成',
+      rewardAttend7: '點心 +2 份 + 3,000 萬兩 + 24 小時幸福維持加成',
       buff: '幸福指數 100% · 維持 24 小時！',
       pack: '查看付費點心包（10 份 · 訂閱者 20 份 · 自購買日起 90 天有效）',
       close: '關閉',
@@ -56,8 +56,8 @@
     de: {
       paid: 'Wow, so ein leckeres besonderes Leckerli! Du bist der Beste!',
       attend7: 'Danke für 7 Tage lückenlose Teilnahme! Dank dir bin ich am glücklichsten!',
-      reward: '1 30-Tage-Lesegutschein + 24-Stunden-Glücksbonus',
-      rewardAttend7: '1 Lesepass + 30 Millionen Nyang + 24-Stunden-Glücksbonus',
+      reward: '24-Stunden-Glücksbonus',
+      rewardAttend7: '+2 Leckerlis + 30 Millionen Nyang + 24-Stunden-Glücksbonus',
       buff: 'Glücksbalken 100 % · 24 Stunden gehalten!',
       pack: 'Bezahlte Leckerli-Pakete ansehen (10 · 20 für Abonnenten · 90 Tage ab Kauf gültig)',
       close: 'Schließen',
@@ -66,8 +66,8 @@
     fr: {
       paid: 'Waouh, quelle délicieuse friandise spéciale ! Tu es le meilleur !',
       attend7: 'Merci pour ces 7 jours d\'assiduité parfaite ! Grâce à toi, je suis au comble du bonheur !',
-      reward: '1 coupon de lecture 30 jours + bonus de bonheur 24 h',
-      rewardAttend7: '1 pass de lecture + 30 millions de nyangs + bonus de bonheur 24 h',
+      reward: 'bonus de bonheur 24 h',
+      rewardAttend7: '+2 friandises + 30 millions de nyangs + bonus de bonheur 24 h',
       buff: 'Bonheur 100 % · maintenu 24 h !',
       pack: 'Voir les paquets de friandises payants (10 · 20 pour les abonnés · valables 90 jours à compter de l’achat)',
       close: 'Fermer',
@@ -76,8 +76,8 @@
     es: {
       paid: '¡Guau, qué golosina especial tan deliciosa! ¡Eres el mejor!',
       attend7: '¡Gracias por tu asistencia perfecta de 7 días! ¡Gracias a ti soy el más feliz!',
-      reward: '1 cupón de lectura de 30 días + bonificación de felicidad 24 h',
-      rewardAttend7: '1 pase de lectura + 30 millones de nyang + bonificación de felicidad 24 h',
+      reward: 'bonificación de felicidad 24 h',
+      rewardAttend7: '+2 golosinas + 30 millones de nyang + bonificación de felicidad 24 h',
       buff: 'Felicidad 100 % · ¡se mantiene 24 h!',
       pack: 'Ver paquetes de golosinas de pago (10 · 20 para suscriptores · válidos 90 días desde la compra)',
       close: 'Cerrar',
@@ -324,7 +324,7 @@
     /* 6) 팡파레 */
     var sound = fanfare();
 
-    /* 7) 보상 카드 (열람권 1장 + 3,000만 냥 · 자연스러운 유료 간식팩 링크 · 닫기) */
+    /* 7) 보상 카드 (간식 + 3,000만 냥 · 자연스러운 유료 간식팩 링크 · 닫기) */
     var hadCard = d.getElementById('kpsx-card');
     if (hadCard) hadCard.remove();
     var card = d.createElement('div');

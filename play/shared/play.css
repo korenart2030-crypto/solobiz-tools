@@ -502,7 +502,7 @@ html body.dark .rvstar.is-on{color:#FBBF24}
 :root[data-theme="dark"] .pwa-rewards__item{background:#3B2F10; border-color:#7A6327; color:#FFE9B0}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pwa-rewards__item{background:#3B2F10; border-color:#7A6327; color:#FFE9B0} }
 
-/* ---------- 무료 구조 안내(게임=1회 등록 평생 무제한 / 책=열람권·공유·초대) ---------- */
+/* ---------- 무료 구조 안내(게임=1회 등록 평생 무제한 / 책=무료 회원 혜택·공유·초대) ---------- */
 .freemap{background:var(--panel); border:1.5px solid var(--line); border-radius:var(--radius); padding:12px; margin:12px auto 0; max-width:640px; box-shadow:var(--shadow)}
 .freemap__title{margin:0 0 8px; font-size:clamp(18px, calc(4.4vw + 2px), 21px); font-weight:900; letter-spacing:-.01em}
 .freemap__grid{display:grid; gap:8px}
@@ -996,7 +996,7 @@ button.tmjtile:disabled{opacity:.78;cursor:default}
 .iboard .stone{width:88%;height:88%;border-radius:50%;display:block}
 
 
-/* ---------- 책 열람권(난이도 그룹 완주 보상) ---------- */
+/* ---------- 책 무료 회원 혜택(난이도 그룹 완주 보상) ---------- */
 .stgroup__head{flex-wrap:wrap}
 .ticketchip{margin-left:6px;font-size:13px;font-weight:900;color:#7A3A00;background:#FFE9A8;border:1px solid #E0A526;border-radius:999px;padding:2px 8px;white-space:nowrap;vertical-align:middle}
 .ticketchip.is-got{background:#D9F5EA;border-color:#0B8A52;color:#0B6B57}
@@ -1011,7 +1011,7 @@ button.tmjtile:disabled{opacity:.78;cursor:default}
 .ticketbox__note{font-size:13.5px;color:#8A6A3A;font-weight:700}
 
 
-/* ---------- 상단 바·게임 헤더 '내 책 열람권 N장' 실시간 표시 ---------- */
+/* ---------- 상단 바·게임 헤더 '내 책 무료 회원 혜택 N장' 실시간 표시 ---------- */
 .topnav__tickets,.gvtickets{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#7A3A00!important;background:linear-gradient(180deg,#FFF4D0,#FFE49A);border:1.5px solid #E0A526;border-radius:999px;padding:5px 12px;text-decoration:none;font-size:15.5px;white-space:nowrap;box-shadow:0 2px 0 #E0A526}
 .topnav__tickets:active,.gvtickets:active{transform:translateY(2px);box-shadow:none}
 .gvtickets{font-size:14.5px;padding:3px 9px;margin-left:6px;flex-shrink:0}
@@ -1024,7 +1024,7 @@ button.tmjtile:disabled{opacity:.78;cursor:default}
 .ticketbox__x{position:absolute;right:8px;top:6px;border:0;background:transparent;font-size:18px;font-weight:900;color:#8A5A22;cursor:pointer;padding:2px 6px}
 
 
-/* ---------- 책 열람권 배지 반짝임·빛나는 강조 (1장 이상일 때 has-tickets) ---------- */
+/* ---------- 책 무료 회원 혜택 배지 반짝임·빛나는 강조 (1장 이상일 때 has-tickets) ---------- */
 .topnav__tickets.has-tickets,.gvtickets.has-tickets{position:relative;overflow:hidden;color:#6B2F00!important;
   background:linear-gradient(100deg,#FFF4D0 0%,#FFE49A 30%,#FFF9E0 50%,#FFE49A 70%,#FFF4D0 100%);background-size:220% 100%;
   animation:tktglow 2.6s ease-in-out infinite,tktop 2.6s ease-in-out infinite}
@@ -1887,7 +1887,7 @@ body.detail-open main#hub { display: none !important; }
   #gameview .jgpt .jp-svg text { font-weight: 900; }
 }
 
-/* ---------- 6) 팝업 상단 정리: 광고 상단 띠·열람권 칩 숨김(모바일), 룸바 한 줄 ---------- */
+/* ---------- 6) 팝업 상단 정리: 광고 상단 띠·무료 회원 혜택 칩 숨김(모바일), 룸바 한 줄 ---------- */
 #gameview .gv-ad-topwrap { display: none !important; }
 @media (max-width: 759px) {
   #gameview #gv-tickets { display: none !important; }
@@ -2484,7 +2484,7 @@ main#hub{max-width:960px}
 .gate__steptitle{font-size:16.5px;line-height:1.35}
 .gate__stepdesc{font-size:14.5px;color:var(--muted);line-height:1.45}
 .gate__state{align-self:flex-end;font-size:15px;font-weight:900;color:var(--ok)}
-/* v9 mission order reversal (2026-12-21): 고단가 피클 AI(+3장) 위·크게 / 친구 추천(+1장) 아래·보조 */
+/* v9 mission order reversal (2026-12-21): 고단가 무료 회원 AI(+3장) 위·크게 / 친구 추천(+1장) 아래·보조 */
 .gate__aibtn--main{min-height:56px;font-size:19.5px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 /* 2026-12-22 — 해외 승인 제휴 로테이션 '↻ Show another offer' 버튼 (게이트 ② 미션, en/ja/zh/de/fr/es) */
 .gate__offermore{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:2px auto 8px;padding:7px 14px;min-height:40px;border-radius:999px;background:var(--panel);border:1.5px solid #9FB8E6;color:#1F4B99;font:inherit;font-weight:800;font-size:14.5px;line-height:1.35;cursor:pointer}
@@ -3202,7 +3202,7 @@ html{touch-action:manipulation;}
    2026-12-22 (송중화 님 지시) — 게임 중 [← 뒤로] · [✕ 닫기] + 🪙 냥 잔고·🎫 환전
    · 게임 팝업 상단바(gv-top)에 ← 뒤로 / ✕ 닫기를 항상 표시 — 대분류 탭을 누르지 않고
      한 번에 게임 목록으로 돌아간다. 최소 탭 영역 38×38px, 360px~1280px 넘침 0.
-   · 룸바에 🪙 잔고 칩 + 🎫 열람권→게임머니 환전 버튼 표시(줄바꿈 허용).
+   · 룸바에 🪙 잔고 칩 + 🎫 무료 회원 혜택→게임머니 환전 버튼 표시(줄바꿈 허용).
    ============================================================================ */
 #gameview .gv-top #gv-back,
 #gameview .gv-top #gv-close{
@@ -3353,14 +3353,14 @@ body.playing #mpf, body.playing .kptabs, body.playing #km-nav-host { display:non
 .mtg__table .mtg__field .mtgslot{visibility:hidden;pointer-events:none}
 .mtg__table .mtg__field .mtg__empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
 
-/* 2026-12-22 — 열람권 0장 경고 박스: 교환 모달 '안' 교환 버튼 바로 아래에 또렷하게 표시(모달 뒤 토스트 가림 문제 해결) */
+/* 2026-12-22 — 무료 회원 혜택 0장 경고 박스: 교환 모달 '안' 교환 버튼 바로 아래에 또렷하게 표시(모달 뒤 토스트 가림 문제 해결) */
 .roommodal__err{display:none}
 .roommodal__err.is-on{display:block;margin:2px 0;padding:9px 12px;border-radius:12px;border:2px solid #D63A22;
   background:linear-gradient(165deg,#FFF4EF,#FFD9CF);color:#7A1F14;font-size:15.5px;font-weight:900;line-height:1.35;text-align:center}
 .roommodal__err.is-nope{animation:kpErrShake .34s ease}
 @keyframes kpErrShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 
-/* 2026-12-22 — 열람권 0장 '다음 할 일' 펀널 카드(노랑) + '하던 게임으로 돌아가기' 미니카드(초록) */
+/* 2026-12-22 — 무료 회원 혜택 0장 '다음 할 일' 펀널 카드(노랑) + '하던 게임으로 돌아가기' 미니카드(초록) */
 .nyfunnel{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px;padding:10px 12px;border-radius:14px;border:2px solid #E0A526;background:linear-gradient(165deg,#FFF9E6,#FFEFC2)}
 .nyfunnel[hidden]{display:none!important}
 .nyfunnel__h{font-size:16px;font-weight:900;color:#7A3A00}
@@ -3702,7 +3702,7 @@ body.kp-cd-on #gv-nowstage{visibility:hidden;}
   #gameview .hnd__scorebar{padding-left:84px; padding-right:84px;}
 }
 
-/* 2026-12-23 🎫 단계별 첫 클리어 +1장 칩 (열람권 2장/3장 옛 표기 전면 교체) */
+/* 2026-12-23 🎫 단계별 첫 클리어 +1장 칩 (무료 회원 혜택 2장/3장 옛 표기 전면 교체) */
 .stcell__tk{display:inline-block;margin-top:1px;font-size:10.5px;font-weight:900;line-height:1.2;border-radius:999px;padding:1px 6px;white-space:nowrap;border:1px solid #E0A526;background:#FFE9A8;color:#7A3A00}
 .stcell__tk.is-got{border-color:#0B8A52;background:#D9F5EA;color:#0B6B57}
 .stcell__tk.is-cap{border-color:#B8B3A4;background:#EFECE3;color:#6B6558}

@@ -2,7 +2,7 @@
    korenart.kr — 통합 보관함 `내 보관함` 4탭 (2026-12-24 unified-4tab-vault-patch)
    1. [📚 내 책·웹툰]  — [♡ 보관함에 담기] 로 담은 책·웹툰 (기기 즉시 저장 + 이메일 로그인 시 D1 동기화)
    2. [🎮 내 게임]     — [♡ 보관함에 담기] 로 담은 게임·공략집 + 1탭 바로 실행
-   3. [🔮 내 사주·타로] — 열람권 3장 해금 정밀 분석 · D1 보관 · 추가 비용 0원 (기존 유지)
+   3. [🔮 내 사주·타로] — 정밀 분석 · D1 보관 · 추가 비용 0원 (기존 유지)
    4. [🤖 내 AI 상담]   — GET /api/consult/my-sessions — 글·도표·R2 캐시 mp3 평생 재열람 (기존 유지)
    · 인증: 기존 회원 이메일 로그인 토큰(localStorage korenart_member_token_v1)
    · 7개국 단일언어(현지어만) · 390px 모바일 우선
@@ -47,8 +47,8 @@
       syncLogin: '이메일로 로그인 →', syncLocalOnly: '기기에 저장됨 · 로그인하면 다른 기기에서도 유지돼요',
       loginTitle: '이메일로 로그인하면 내 보관함이 열려요', loginDesc: '사주·타로와 AI 리포트 보관함은 이메일 계정에 저장됩니다. 로그인 후 이 페이지로 돌아오면 바로 보입니다.',
       loginBtn: '이메일로 로그인 →',
-      fortuneLead: '열람권 3장으로 연 정밀 분석은 이 계정에 보관됩니다. [다시 보기]를 누르면 추가 차감 없이 그대로 다시 열려요.',
-      fortuneEmptyTitle: '아직 보관된 사주·타로가 없어요', fortuneEmptyDesc: '사주·운세에서 열람권 3장으로 정밀 분석을 열면 이곳에 자동으로 보관됩니다.',
+      fortuneLead: '정밀 분석으로 연은 이 계정에 보관됩니다. [다시 보기]를 누르면 추가 차감 없이 그대로 다시 열려요.',
+      fortuneEmptyTitle: '아직 보관된 사주·타로가 없어요', fortuneEmptyDesc: '사주·운세에서 정밀 분석을 열면 이곳에 자동으로 보관됩니다.',
       fortuneGo: '사주·운세 보러 가기 →', view: '다시 보기', del: '삭제', delConfirm: '이 보관함에서 삭제할까요? 되돌릴 수 없어요.',
       kindEast: '사주·명리', kindWest: '서양 점성술', savedOnF: '보관일',
       consultLead: '결제한 AI 정밀 인생 리포트의 대화·도표·음성(캐시)을 다시 볼 수 있어요. 72시간이 지나도 읽기는 그대로 유지됩니다.',
@@ -101,8 +101,8 @@
       syncLogin: 'メールでログイン →', syncLocalOnly: 'この端末に保存済み · ログインで他の端末にも',
       loginTitle: 'メールでログインすると保管庫が開きます', loginDesc: '四柱・タロットとAI レポートの保管庫はメールアカウントに保存されます。ログイン後、このページに戻ってください。',
       loginBtn: 'メールでログイン →',
-      fortuneLead: '閲覧券3枚で開いた詳細鑑定はこのアカウントに保存されます。[もう一度見る]を押すと、追加消費なしでそのまま開きます。',
-      fortuneEmptyTitle: 'まだ保存された四柱・タロットはありません', fortuneEmptyDesc: '占いページで閲覧券3枚を使って詳細鑑定を開くと、ここに自動で保存されます。',
+      fortuneLead: '詳細鑑定で開いたはこのアカウントに保存されます。[もう一度見る]を押すと、追加消費なしでそのまま開きます。',
+      fortuneEmptyTitle: 'まだ保存された四柱・タロットはありません', fortuneEmptyDesc: '占いページで詳細鑑定を開くと、ここに自動で保存されます。',
       fortuneGo: '四柱・占いを見る →', view: 'もう一度見る', del: '削除', delConfirm: 'この保管庫から削除しますか？元に戻せません。',
       kindEast: '四柱推命', kindWest: '西洋占星術', savedOnF: '保存日',
       consultLead: '購入したAI 精密 自己分析レポートの会話・図表・音声（キャッシュ）を見返せます。72時間を過ぎても閲覧はそのままです。',
@@ -128,8 +128,8 @@
       syncLogin: '用電子郵件登入 →', syncLocalOnly: '已存此裝置 · 登入後跨裝置同步',
       loginTitle: '用電子郵件登入即可開啟我的保管庫', loginDesc: '命理・塔羅與 AI 報告保管庫會永久儲存在您的電子郵件帳號中。登入後回到此頁即可查看。',
       loginBtn: '用電子郵件登入 →',
-      fortuneLead: '以 3 張閱覽券開啟的詳細解讀會永久儲存在此帳號。按 [再次查看] 即可不扣券原樣重開。',
-      fortuneEmptyTitle: '尚未保存命理・塔羅結果', fortuneEmptyDesc: '在命理・運勢頁以 3 張閱覽券開啟詳細解讀後，會自動保存在這裡。',
+      fortuneLead: '詳細解讀會永久儲存在此帳號。按 [再次查看] 即可不扣券原樣重開。',
+      fortuneEmptyTitle: '尚未保存命理・塔羅結果', fortuneEmptyDesc: '在命理・運勢頁開啟詳細解讀後，會自動保存在這裡。',
       fortuneGo: '前往命理・運勢 →', view: '再次查看', del: '刪除', delConfirm: '要從這個保管庫刪除嗎？無法復原。',
       kindEast: '八字命理', kindWest: '西洋占星', savedOnF: '保存日',
       consultLead: '已購買的 AI 精密自我探索報告對話、圖表與語音（快取）可終身重看。72 小時後仍可照常閱讀。',
@@ -224,8 +224,8 @@
   var D0 = T[LANG] || T.ko;
   /* ==== WAVE15.5 (#75459·#75497·#75514·#75525) — 상태 배지 3종 · 필터 칩 4개 · 목록 숨김 ==== */
   var T2 = {
-    ko: { fAll: '전체', fTicket: '열람권 열림', fOwned: '소장 완료', fWish: '찜한 책',
-          bdTicket: '🎟 열람권으로 열림', bdOwned: '💎 소장 완료', bdWish: '♡ 찜한 책',
+    ko: { fAll: '전체', fTicket: '무료 열림', fOwned: '소장 완료', fWish: '찜한 책',
+          bdTicket: '📖 무료로 열림', bdOwned: '💎 소장 완료', bdWish: '♡ 찜한 책',
           goTicket: '전권 이어보기 →', goOwned: '광고 없이 바로 읽기 →', goWish: '미리보기 / 열기 →',
           rmAria: '목록에서 빼기', modalCancel: '취소', modalRemove: '빼기', modalHide: '목록에서 빼기',
           msgWish: '내 보관함 목록에서 빼시겠어요?',
@@ -238,15 +238,15 @@
           msgWish: 'Remove this item from your vault list?',
           msgKeep: "Removed from this list only. Purchases and remaining reading time are unchanged.",
           filterAria: 'Vault status filter' },
-    ja: { fAll: 'すべて', fTicket: '閲覧券で開封', fOwned: '購入済み', fWish: 'お気に入り',
-          bdTicket: '🎟 閲覧券で開封', bdOwned: '💎 購入済み', bdWish: '♡ お気に入り',
+    ja: { fAll: 'すべて', fTicket: '無料で開封', fOwned: '購入済み', fWish: 'お気に入り',
+          bdTicket: '🎟 無料で開封', bdOwned: '💎 購入済み', bdWish: '♡ お気に入り',
           goTicket: '全文を続けて読む →', goOwned: '広告なしですぐ読む →', goWish: 'プレビュー / 開く →',
           rmAria: '一覧から外す', modalCancel: 'キャンセル', modalRemove: '外す', modalHide: '一覧から外す',
           msgWish: '保管庫の一覧から外しますか？',
           msgKeep: "一覧から削除しました。購入履歴と残りの閲覧期間は変わりません。",
           filterAria: '保管庫の状態フィルター' },
-    zh: { fAll: '全部', fTicket: '閱覽券開啟', fOwned: '已購買', fWish: '收藏清單',
-          bdTicket: '🎟 閱覽券開啟', bdOwned: '💎 已購買', bdWish: '♡ 收藏清單',
+    zh: { fAll: '全部', fTicket: '免費開啟', fOwned: '已購買', fWish: '收藏清單',
+          bdTicket: '🎟 免費開啟', bdOwned: '💎 已購買', bdWish: '♡ 收藏清單',
           goTicket: '繼續閱讀全文 →', goOwned: '免廣告立即閱讀 →', goWish: '預覽 / 開啟 →',
           rmAria: '從清單移除', modalCancel: '取消', modalRemove: '移除', modalHide: '從清單移除',
           msgWish: '要從我的保管庫清單移除嗎？',
@@ -442,15 +442,15 @@
   }
   (function(){var st=document.createElement('style');st.textContent="  .vlt-badge--expired{background:#FEE2E2!important;color:#B3261E!important;border:1px solid #FCA5A5!important;font-weight:800!important}\n  .vlt-pass-dates .is-expired,.vlt-pass-exp.is-expired{color:#B3261E!important;font-weight:800!important}\n  .vlt-pass-hint.is-expired{color:#B3261E!important}\n  #vltBooksBody .vlt-x{min-width:44px!important;min-height:44px!important;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;line-height:1;touch-action:manipulation}\n  #vltBooksBody .vlt-item--expired .vlt-item__label a{color:#0F172A;text-decoration:underline;text-underline-offset:2px}";document.head.appendChild(st);})();
   var PASS_EXPIRED_TXT = {
-    ko: { badge: '⏰ 만료됨', hint: '만료됨', reopen: '열람권으로 다시 열기', confirmTitle: '만료된 열람권 정리', confirmMsg: '이 만료된 열람권 카드를 보관함에서 숨길까요? 책은 그대로 남아 있고, 열람권으로 다시 열 수 있어요.', confirmOk: '숨기기', confirmCancel: '취소' },
+    ko: { badge: '⏰ 만료됨', hint: '만료됨', reopen: '다시 보기', confirmTitle: '만료된 항목 정리', confirmMsg: '이 만료된 카드를 보관함에서 숨길까요? 책은 그대로 남아 있어요.', confirmOk: '숨기기', confirmCancel: '취소' },
     en: { badge: '⏰ Expired', hint: 'Expired', reopen: 'Reopen with another pass', confirmTitle: 'Tidy up expired pass', confirmMsg: 'Hide this expired pass card from My Library? The book stays, and you can reopen it with a pass anytime.', confirmOk: 'Hide', confirmCancel: 'Cancel' },
-    ja: { badge: '⏰ 期限切れ', hint: '期限切れ', reopen: '閲覧券でもう一度開く', confirmTitle: '期限切れの閲覧券を整理', confirmMsg: 'この期限切れの閲覧券カードをマイ保管庫から隠しますか？書籍はそのまま残り、閲覧券でいつでも再度開けます。', confirmOk: '隠す', confirmCancel: 'キャンセル' },
-    zh: { badge: '⏰ 已到期', hint: '已到期', reopen: '用閱覽券再次開啟', confirmTitle: '整理已到期的閱覽券', confirmMsg: '要從「我的收藏庫」隱藏這張已到期的閱覽券卡片嗎？書仍保留，隨時可用閱覽券再次開啟。', confirmOk: '隱藏', confirmCancel: '取消' },
-    de: { badge: '⏰ Abgelaufen', hint: 'Abgelaufen', reopen: 'Mit neuem Lesepass erneut öffnen', confirmTitle: 'Abgelaufene Lesepässe aufräumen', confirmMsg: 'Diese abgelaufene Lesepass-Karte aus „Meine Bibliothek“ ausblenden? Das Buch bleibt erhalten und lässt sich jederzeit mit einem Lesepass erneut öffnen.', confirmOk: 'Ausblenden', confirmCancel: 'Abbrechen' },
+    ja: { badge: '⏰ 期限切れ', hint: '期限切れ', reopen: 'もう一度見る', confirmTitle: '期限切れの項目を整理', confirmMsg: 'この期限切れのカードをマイ保管庫から隠しますか？書籍はそのまま残ります。', confirmOk: '隠す', confirmCancel: 'キャンセル' },
+    zh: { badge: '⏰ 已到期', hint: '已到期', reopen: '再次查看', confirmTitle: '整理已到期的項目', confirmMsg: '要從「我的收藏庫」隱藏這張已到期的卡片嗎？書仍保留，隨時可再次查看。', confirmOk: '隱藏', confirmCancel: '取消' },
+    de: { badge: '⏰ Abgelaufen', hint: 'Abgelaufen', reopen: 'Erneut öffnen', confirmTitle: 'Abgelaufene Einträge aufräumen', confirmMsg: 'Diese abgelaufene Karte aus „Meine Bibliothek“ ausblenden? Das Buch bleibt erhalten und lässt sich jederzeit erneut öffnen.', confirmOk: 'Ausblenden', confirmCancel: 'Abbrechen' },
     fr: { badge: '⏰ Expiré', hint: 'Expiré', reopen: 'Rouvrir avec un autre pass', confirmTitle: 'Ranger les pass expirés', confirmMsg: 'Masquer cette carte de pass expiré de « Ma bibliothèque » ? Le livre reste disponible et se rouvre à tout moment avec un pass.', confirmOk: 'Masquer', confirmCancel: 'Annuler' },
     es: { badge: '⏰ Caducado', hint: 'Caducado', reopen: 'Reabrir con otro pase', confirmTitle: 'Ordenar pases caducados', confirmMsg: '¿Ocultar esta tarjeta de pase caducado de «Mi biblioteca»? El libro se conserva y puedes reabrirlo en cualquier momento con un pase.', confirmOk: 'Ocultar', confirmCancel: 'Cancelar' }
   }[LANG];
-var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","열람권 다시 쓰기","구독"],"en":["Read again free for 30 days","Expired","Use another pass","Subscribe"],"ja":["30日間無料で再読できます","期限切れ","閲覧券をもう一度使う","購読する"],"zh":["30 天內可免費重讀","已到期","再次使用閱覽券","訂閱"],"de":["30 Tage kostenlos erneut lesen","Abgelaufen","Weiteren Lesepass nutzen","Abonnieren"],"fr":["Relisez gratuitement pendant 30 jours","Expiré","Utiliser un autre pass","S’abonner"],"es":["Vuelve a leer gratis durante 30 días","Caducado","Usar otro pase","Suscribirme"]}[LANG], tickets=Object.create(null), passClock=0,passToken='';
+var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","다시 보기","구독"],"en":["Read again free for 30 days","Expired","Use another pass","Subscribe"],"ja":["30日間無料で再読できます","期限切れ","もう一度見る","購読する"],"zh":["30 天內可免費重讀","已到期","再次查看","訂閱"],"de":["30 Tage kostenlos erneut lesen","Abgelaufen","Erneut lesen","Abonnieren"],"fr":["Relisez gratuitement pendant 30 jours","Expiré","Utiliser un autre pass","S’abonner"],"es":["Vuelve a leer gratis durante 30 días","Caducado","Usar otro pase","Suscribirme"]}[LANG], tickets=Object.create(null), passClock=0,passToken='';
   function syncMemberBooks(tok) {
     if (!tok) return Promise.resolve();
     return Promise.all([apiPostMember('me', tok, {lang:LANG}), apiPostMember('my_books', tok, { lang: LANG })]).then(function (rs) {

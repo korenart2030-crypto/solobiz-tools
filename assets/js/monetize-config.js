@@ -459,16 +459,16 @@ window.MONETIZE = {
     { topic: "business", re: "" }
   ],
 
-  /* ---------- 7. 피클(Pickle) 초대 강조 배너 — 상단 노출형 광고 바로 밑 ----------
-     2026-12-26 확정 규칙(2026-12-31 카피 갱신: 무료 회원가입 완료 후 지급): 피클 AI 초대는 ko·en·ja (7개국 공통 +5장·7일 체험 +
+  /* ---------- 7. 무료 회원(FreeReading) 초대 강조 배너 — 상단 노출형 광고 바로 밑 ----------
+     2026-12-26 확정 규칙(2026-12-31 카피 갱신: 무료 회원가입 완료 후 지급): 무료 회원 AI 초대는 ko·en·ja (7개국 공통 +5장·7일 체험 +
      친구 가입 1명당 +3장 무제한·24시간). zh·de·fr·es 는 기존 제휴 미션(아래 globalAI.pool)을 유지한다.
      ⚠️ 2026-12-20 의 "ko 전용(en/ja/zh = 0건)" 문구는 12-26 사용자 지시로 대체된 옛 정책이다 —
      실제 동작은 monetize.js offerCfg(en/ja pickle:true · zh/de/fr/es pickle:false)가 이 규칙을 따른다. */
   pickle: {
     url: "https://pickle.com/i/QB4RWFP2K5KR",
     banner: {
-      /* 2026-12-20 06:15~06:16 사용자 지정 — 2줄 문구(text = 1줄째, sub = 2줄째). "이 사이트는 AI 비서 피클로 만들어졌습니다" */
-      ko: { text: "이 사이트는 AI 비서 피클로 만들어졌습니다", sub: "원하는 건 뭐든지 - 피클 AI 비서", cta: "무료 회원 가입하고 무료 열람권 5장 받기 →" }
+      /* 2026-12-20 06:15~06:16 사용자 지정 — 2줄 문구(text = 1줄째, sub = 2줄째). "이 사이트는 AI 비서 무료 회원로 만들어졌습니다" */
+      ko: { text: "이 사이트는 AI 비서 무료 회원로 만들어졌습니다", sub: "원하는 건 뭐든지 - 무료 회원 AI 비서", cta: "무료 회원 가입하고 무료 무료 회원 혜택 5장 받기 →" }
     }
   },
 
@@ -527,23 +527,23 @@ window.MONETIZE = {
         { id: "nordvpn", partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664",
           text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證",
           cta: "開始任務",
-          hint: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",
+          hint: "完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。",
           mTitle: "開始任務",
-          mDesc: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",
+          mDesc: "完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。",
           mBtn: "開始任務" },
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "支援 Windows、Mac 與 Web 的專業繪圖設計軟體",
           cta: "開始任務",
-          hint: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",
+          hint: "完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。",
           mTitle: "開始任務",
-          mDesc: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",
+          mDesc: "完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。",
           mBtn: "開始任務" },
         { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
           text: "Rocket Languages — 獲獎線上語言課程 20% 優惠", sub: "韓語、日語、西班牙語等 · 線上語言課程",
           cta: "開始任務",
-          hint: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",
+          hint: "完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。",
           mTitle: "開始任務",
-          mDesc: "完成免費註冊後回到此頁面，即可獲得 5 張閱覽券與所有遊戲解鎖 7 天。每個帳號限領一次。",
+          mDesc: "完成免費註冊後回到此頁面，即可獲得 5 張免費閱讀與所有遊戲解鎖 7 天。每個帳號限領一次。",
           mBtn: "開始任務" }
       ],
       de: [
@@ -573,23 +573,23 @@ window.MONETIZE = {
         { id: "nordvpn", partner: "NordVPN", url: "https://www.tkqlhce.com/click-{PID}-12814529",
           text: "NordVPN — 40 % de réduction VPN", sub: "Navigation rapide et sécurisée · garantie 30 jours",
           cta: "Lancer la mission",
-          hint: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
+          hint: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
           mTitle: "Lancer la mission",
-          mDesc: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
+          mDesc: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
           mBtn: "Lancer la mission" },
         { id: "corel", partner: "CorelDRAW", url: "https://www.tkqlhce.com/click-{PID}-17254962",
           text: "CorelDRAW Graphics Suite 2026", sub: "Logiciel de design professionnel pour Windows, Mac et Web",
           cta: "Lancer la mission",
-          hint: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
+          hint: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
           mTitle: "Lancer la mission",
-          mDesc: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
+          mDesc: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
           mBtn: "Lancer la mission" },
         { id: "rocket", partner: "Rocket Languages", url: "https://www.dpbolvw.net/click-101966186-15467038",
           text: "Rocket Languages — 20 % de réduction sur les cours primés", sub: "Coréen, japonais, espagnol et plus · cours de langues en ligne",
           cta: "Lancer la mission",
-          hint: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
+          hint: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
           mTitle: "Lancer la mission",
-          mDesc: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 pass de lecture et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
+          mDesc: "Terminez l’inscription gratuite, puis revenez sur cette page pour recevoir 5 lecture gratuite et 7 jours de niveaux de jeu débloqués. Une seule fois par compte.",
           mBtn: "Lancer la mission" }
       ],
       es: [
@@ -620,7 +620,7 @@ window.MONETIZE = {
       /* 폴백(구버전 스크립트 호환) — 풀 첫 항목과 동일 */
 
 
-      zh: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664", text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證", cta: "查看 NordVPN 合作服務 → 免費閱覽券 5 張", hint: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費閱覽券會自動發放。" },
+      zh: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=312&url_id=2664", text: "NordVPN — VPN 限時 40% 優惠", sub: "高速安全的 VPN · 30 天退款保證", cta: "查看 NordVPN 合作服務 → 免費免費閱讀 5 張", hint: "在新分頁完成免費註冊後回到本頁，任選 5 本書的免費免費閱讀會自動發放。" },
       de: { partner: "NordVPN", url: "https://www.tkqlhce.com/click-101966186-13481868", text: "NordVPN — 40 % VPN-Angebot", sub: "Schnelles, sicheres Surfen · 30 Tage Geld-zurück-Garantie", cta: "NordVPN – Partnerangebot ansehen → 5 Gratis-Buch-Pässe", hint: "In neuem Tab kostenlos registrieren und zurückkehren — 5 Gratis-Buch-Pässe werden automatisch gutgeschrieben." },
       fr: { partner: "NordVPN", url: "https://www.tkqlhce.com/click-101966186-12814529", text: "NordVPN — 40 % de réduction VPN", sub: "Navigation rapide et sécurisée · garantie 30 jours", cta: "Voir l’offre partenaire NordVPN → 5 Pass Livre gratuits", hint: "Terminez votre inscription gratuite dans un nouvel onglet puis revenez — 5 Pass Livre sont ajoutés automatiquement." },
       es: { partner: "NordVPN", url: "https://go.nordvpn.net/aff_c?aff_id=2495&offer_id=314&url_id=9349", text: "NordVPN — 40 % de descuento en VPN", sub: "Navegación rápida y segura · garantía de 30 días", cta: "Ver la oferta de socio NordVPN → 5 pases de libro gratis", hint: "Completa el registro gratuito en una pestaña nueva y vuelve — se añaden 5 pases de libro automáticamente." }
@@ -687,7 +687,7 @@ window.MONETIZE = {
     }
   },
 
-  /* ---------- 10. 무료 책(상시 무료) — 광고 포함 모드 ----------
+  /* ---------- 10. 무료 책(상시 무료) — 무료 모드 ----------
      여기 적은 슬러그(그리고 slug 가 free- 로 시작하는 책)는 리더가 미리보기 잠금 없이 전체 공개되고,
      상단 노출형 광고 + 읽기/챕터 이동 간격마다 새 광고가 다시 카운팅되는 무료 책 모드로 열린다.
      KO toeic-850-free · EN us-credit-mortgage-free · JA jp-tax-nisa-ja-free · ZH tw-etf-cashflow-free */
