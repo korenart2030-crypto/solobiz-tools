@@ -59,6 +59,7 @@
   function retire(box){
     var host=box.querySelector('.kpi-unit');
     if(host&&host.__cancelAd)host.__cancelAd();
+    if(box.__rotCancel){try{box.__rotCancel();}catch(eRC){}box.__rotCancel=null;}
     if(placed.get(box.dataset.kpInline)===box)placed.delete(box.dataset.kpInline);
     box.remove();
   }
@@ -66,7 +67,7 @@
     var paid=hidden();
     placed.forEach(function(box){
       if(paid||!box.isConnected)retire(box);
-      else if(trial()&&box.querySelector('.kpi-unit'))box.__kpHouse();
+      else if(trial()&&box.__kpHouse)box.__kpHouse();
     });
   }
   function mount(parent,before,kind,key,bookGuide){
@@ -79,6 +80,13 @@
     box.dataset.kpInline=key;
     placed.set(key,box);
     parent.insertBefore(box,before||null);
+    /* 규칙 ㉗·㉙ (2027-01-02) — 본문 프로모션 칸은 '1칸 순환 공용 카드'(KPRot) 하나로 통일 */
+    if(w.KPRot&&typeof w.KPRot.fill==='function'){
+      box.dataset.kpMode='rot';
+      box.__kpHouse=function(){try{w.KPRot.fill(box,{key:key,kind:kind});}catch(eR2){}};
+      box.__kpHouse();
+      return box;
+    }
     function house(){
       if(hidden())return retire(box);
       var unit=box.querySelector('.kpi-unit');

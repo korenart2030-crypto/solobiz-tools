@@ -115,3 +115,39 @@ html body .kp-affcard {min-height:44px}
 html body .kp-adbox[data-kp-fallback="0"] .kp-adbox__disc{display:none}
 html body .kp-adbox[data-kp-fallback="1"] .kp-adbox__ad{display:none!important}
 html body .kp-adbox .kp-affcard:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+/* ============================================================
+   규칙 ㉗·㉙ (2027-01-02) — 빈 광고 여백 0px 완전 접힘 + 1칸 순환 공용 카드
+   ------------------------------------------------------------
+   · AdSense 미승인/미충족(unfilled·빈 슬롯)이면 .kp-adbox 는 0px 로 접힌다 (여백·테두리 0).
+   · 본문 프로모션 카드는 모두 같은 규격: 높이 88px · 파란 테두리 #1E4FBF · 남색 배지 · 오렌지 CTA
+   ============================================================ */
+.kp-adbox[hidden],
+.kp-adbox[data-kp-empty="1"],
+.kp-adbox:empty{display:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
+.kp-adbox[data-kp-fallback="0"]:not(:has(ins,iframe,a.kp-affcard,img)){display:none!important}
+.kp-inline[data-kp-mode="empty"]{display:none!important;height:0!important;margin:0!important;padding:0!important}
+.ad-slot[data-mz-state="pending"]{margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+.ad-slot[data-mz-state="collapsed"]{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
+.kp-rot-box{box-sizing:border-box;clear:both;margin:12px auto;max-width:1120px;width:100%}
+.kp-adbox.kp-rot-box,html body .kp-adbox.kp-rot-box{padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;max-width:1120px!important;margin:12px auto!important;overflow:visible!important}
+.kp-rot{position:relative;box-sizing:border-box;width:100%;max-width:1120px;height:88px;margin:0 auto;border:1.5px solid #1E4FBF;border-radius:18px;background:#F3F7FF;box-shadow:0 2px 8px -4px rgba(16,54,139,.35);overflow:hidden;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Hiragino Sans","Noto Sans JP","Microsoft YaHei","PingFang TC","Noto Sans TC",sans-serif;text-align:left;line-height:1.25}
+.kp-rot__s{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bd btn" "t btn" "d btn";align-content:center;align-items:center;column-gap:8px;row-gap:1px;box-sizing:border-box;padding:8px 12px;text-decoration:none;color:inherit;opacity:0;pointer-events:none}
+.kp-rot__s.is-on{opacity:1;pointer-events:auto}
+.kp-rot__bd{grid-area:bd;justify-self:start;display:inline-block;max-width:100%;background:#1E4FBF;color:#fff;border-radius:999px;padding:2px 6px;font-size:10.5px;font-weight:800;line-height:1.25;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-rot__t{grid-area:t;display:block;font-size:16px;font-weight:900;line-height:1.2;color:#14232B;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-rot__d{grid-area:d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;font-weight:600;line-height:1.35;color:#475569;margin:0;word-break:keep-all}
+.kp-rot__btn{grid-area:btn;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 10px;border-radius:14px;background:#C2410C;color:#fff;font-size:11.5px;font-weight:900;line-height:1.2;white-space:nowrap;text-align:center}
+.kp-rot__s[data-kp-slide="ads"]{display:block;padding:0}
+.kp-rot__ad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kp-rot__ad ins.adsbygoogle{display:block;width:100%}
+@media (max-width:400px){.kp-rot__s{padding:8px 10px;column-gap:6px}.kp-rot__btn{padding:6px 9px;font-size:11px}}
+@media print{.kp-rot{display:none!important}}
+
+/* 규칙 ㉗·㉙ (2027-01-02) — 게임 허브: 본문 구독 유도·구형 프로모션 카드는 숨기고 1칸 순환 공용 카드만 남긴다 */
+#hub .ac-hub,#ai-consult-hub{display:none!important}
+#hub .adfree,section.adfree{display:none!important}
+#our-app{display:none!important}
+#hub-ad,#hub-ad-top{display:none!important}
+.ad-slot:empty{display:none!important;margin:0!important;padding:0!important}
+#hub .g5-fortune-top,#g5-fortune-top{display:none!important}

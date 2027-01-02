@@ -931,7 +931,7 @@
         var css = document.createElement('link');
         css.id = 'kpb-css';
         css.rel = 'stylesheet';
-        css.href = '/pet/shared/pet-event-bubble.css?v=20270102u1';
+        css.href = '/pet/shared/pet-event-bubble.css?v=20270102u2';
         document.head.appendChild(css);
       }
       var js = document.createElement('script');
@@ -981,7 +981,7 @@
   try {
     if (g.__kpW151CacheRefresh) return;
     g.__kpW151CacheRefresh = 1;
-    var APP_VER = '20270102u1';
+    var APP_VER = '20270102u2';
     var K_VER = 'kp_app_ver';
     var prev = '';
     try { prev = g.localStorage.getItem(K_VER) || ''; } catch (e0) {}

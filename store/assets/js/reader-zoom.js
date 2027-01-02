@@ -275,7 +275,7 @@
   if (main && !document.querySelector('[data-vs-wrap]')) main.parentNode.insertBefore(slot, main);
   var script = document.createElement('script');
   script.id = 'kn-vault-save-js';
-  script.src = '/store/assets/js/vault-save.js?v=20261224uf1';
+  script.src = '/store/assets/js/vault-save.js?v=20270102u2';
   window.kpReaderVaultReady = new Promise(function (resolve) {
     script.onload = script.onerror = function () {
       slot.remove();

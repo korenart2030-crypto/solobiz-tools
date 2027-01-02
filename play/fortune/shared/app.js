@@ -471,14 +471,14 @@
     html += yongCard(T.yong.gisin, cp.summary.gisinName, T.yong.gisinHint, cp.elements.hex[cp.elements.gisinIdx], 'gisin');
     html += '</div>';
     html += '<p class="yong-rule">' + esc(cp.summary.yongRule) + (cp.summary.johooName ? ' ' + esc(cp.summary.johooLine) : '') + '</p></section>';
-    html += '<div class="ad-slot" id="ad-mid"></div>';
+    /* 규칙 ㉗ (2027-01-02) — 결과지 중간 광고 슬롯 제거: 본문 1칸 순환 카드(KPRot)만 남긴다 */
 
     /* 3) 목차 앵커 + 1페이지 연속 리포트 (탭 클릭 없이 오늘→올해→2028→평생→도표) */
     html += '<nav class="toc" id="report-toc" aria-label="' + esc(T.ui.tocLabel || '') + '">';
     [['#panel-today', T.nav.today], ['#panel-y2027', T.nav.thisYear], ['#panel-y2028', T.nav.nextYear], ['#panel-life', T.nav.life], ['#sec-zodiac', T.nav.zodiac]].forEach(function (x) {
       html += '<a class="toc__btn" href="' + x[0] + '">' + esc(x[1]) + '</a>';
     });
-    if (r.affiliate) html += '<a class="toc__btn toc__btn--gold" href="#sec-partner">' + esc(T.nav.partner) + '</a>';
+    /* 규칙 ㉗ — 하단 제휴 섹션(#sec-partner) 제거에 따라 목차 링크도 제거 */
     html += '</nav>';
 
     html += renderPeriodPanel('today', r.today, r, 1);
@@ -509,7 +509,7 @@
     html += '</div>';
     html += '</section>';
     /* 5-2) 주황 광고·추천 박스 + 1-2-3순위 로테이션 거미줄 (brain·benefit·tarot와 동일 장치) */
-    html += fortuneSpiderHtml();
+    /* 규칙 ㉗ — 3장짜리 거미줄 광고 박스 제거 (1칸 순환 공용 카드로 통일) */
     /* 5-3) 2026-12-23 ui5 — 사주 리뷰(ko/ja/zh): 해외 4개국(en/de/fr/es)과 같은 실제 D1 리뷰 위젯 (slug=fortune-{lang}) */
     var RV = T.reviews || {};
     html += '<section class="sec revbox" id="reviews" data-slug="fortune-' + esc(LANG) + '" aria-label="' + esc(RV.title || '') + '">' +
@@ -531,7 +531,7 @@
     html += '<section class="sec sec--method" id="sec-method"><h2 class="sec__h"><span class="dot"></span>' + esc(T.sections.methodTitle) + '</h2><p class="method-body">' + esc(T.sections.methodBody) + '</p><p class="disclaimer">' + esc(T.sections.disclaimer) + '</p></section>';
 
     /* 7) 제휴 파트너 섹션 — 결과 맨 하단 (승인된 파트너가 있을 때만) */
-    if (r.affiliate) html += renderPartner(r.affiliate);
+    /* 규칙 ㉗ — #sec-partner 대형 제휴 섹션 제거 (순환 카드의 '제휴' 칸이 대신한다) */
 
     html += '<div class="report-foot"><button type="button" class="btn btn--ghost" id="btn-again">' + esc(uiGet('runAgain')) + '</button></div>';
 
@@ -544,7 +544,7 @@
     renderAds();
     /* 2026-12-24 — AI 정밀 인생 상담 문맥 맞춤 카드 (무료: 섹션 사이 3장 + 끝 1장 · 구독자/광고없음: 끝 1장만) */
     try {
-      if (g.ConsultPromo && g.ConsultPromo.mount) {
+      if (false && g.ConsultPromo && g.ConsultPromo.mount) {
         var _ct = (r.topDomain === 'love' || r.topDomain === 'marriage') ? 'love' : (r.topDomain === 'wealth' || r.topDomain === 'business') ? 'money' : (r.topDomain === 'career' || r.topDomain === 'study') ? 'career' : 'general';
         g.ConsultPromo.mount(root, { topic: _ct });
       }
@@ -1010,6 +1010,7 @@
       host.setAttribute('data-mz-state', 'pending');
       host.style.display = '';
       var lbl = el('span', 'adlbl', esc(T.sections.adLabel)); lbl.setAttribute('aria-hidden', 'true');
+      lbl.hidden = true;   /* 규칙 ㉗ — 채워지기 전에는 '광고' 라벨조차 그리지 않는다 (빈 여백 0) */
       var ins = doc.createElement('ins');
       ins.className = 'adsbygoogle';
       ins.style.display = 'block';
@@ -1028,16 +1029,16 @@
       try {
         var moA = new MutationObserver(function () {
           var stA = ins.getAttribute('data-ad-status');
-          if (stA === 'filled') { host.setAttribute('data-mz-state', 'filled'); try { moA.disconnect(); } catch (e0) { } }
+          if (stA === 'filled') { if (lbl) lbl.hidden = false; host.setAttribute('data-mz-state', 'filled'); try { moA.disconnect(); } catch (e0) { } }
           else if (stA === 'unfilled') { collapseAdSlot(host); try { moA.disconnect(); } catch (e1) { } }
         });
         moA.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
       } catch (eM) { }
       setTimeout(function () {
         var st = ins.getAttribute('data-ad-status');
-        if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) host.setAttribute('data-mz-state', 'filled');
+        if (st === 'filled' || (ins.querySelector && ins.querySelector('iframe'))) { if (lbl) lbl.hidden = false; host.setAttribute('data-mz-state', 'filled'); }
         else collapseAdSlot(host);
-      }, 9000);
+      }, 6000);
     });
   }
 

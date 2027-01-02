@@ -983,14 +983,14 @@
         var l = document.createElement('link');
         l.id = 'kpb-css';
         l.rel = 'stylesheet';
-        l.href = '/pet/shared/pet-event-bubble.css?v=20270102u1';
+        l.href = '/pet/shared/pet-event-bubble.css?v=20270102u2';
         head.appendChild(l);
       }
       var s = document.getElementById('kpb-js');
       if (!s) {
         s = document.createElement('script');
         s.id = 'kpb-js';
-        s.src = '/pet/shared/pet-event-bubble.js?v=20270102u1';
+        s.src = '/pet/shared/pet-event-bubble.js?v=20270102u2';
       }
       timer = setTimeout(notify, 3500);
       s.addEventListener('load', notify, { once: true });

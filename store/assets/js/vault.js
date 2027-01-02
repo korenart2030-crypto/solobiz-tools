@@ -33,9 +33,9 @@
   var T = {
     ko: {
       h1: '📚 내 보관함', lead: "내 책과 웹툰, 게임 기록, 사주·타로 결과와 AI 리포트를 한곳에서 확인하세요.",
-      tabBooks: '내 책·웹툰', tabGames: '내 게임', tabFortune: '내 사주·타로', tabConsult: '내 AI 리포트',
-      booksLead: '♡ 보관함에 담은 책·웹툰을 여기서 바로 이어 보고, 구매·소장 정보를 다시 확인할 수 있어요.',
-      booksEmptyTitle: '아직 담은 책·웹툰이 없어요', booksEmptyDesc: '책·웹툰 상세나 리더에서 [♡ 보관함에 담기]를 누르면 이곳에 바로 보관됩니다.',
+      tabBooks: '찜한 콘텐츠', tabGames: '내 게임', tabFortune: '내 사주·타로', tabConsult: '내 AI 리포트',
+      booksLead: '찜하기를 누르신 콘텐츠를 여기서 언제든지 열람하실 수 있습니다.',
+      booksEmptyTitle: '아직 찜한 콘텐츠가 없어요', booksEmptyDesc: '책·웹툰 상세에서 [♡ 찜하기]를 누르면 이곳에 바로 보관됩니다.',
       booksGo: '책·웹툰 보러 가기 →',
       gamesLead: '♡ 보관함에 담은 게임을 여기서 한 번에 실행하고 다시 찾을 수 있어요.',
       gamesEmptyTitle: '아직 담은 게임이 없어요', gamesEmptyDesc: '게임 상세 화면에서 [♡ 보관함에 담기]를 누르면 이곳에 바로 보관됩니다.',
@@ -60,9 +60,9 @@
     },
     en: {
       h1: '📚 My Vault', lead: "Find your books, webtoons, game records, readings and AI reports in one place.",
-      tabBooks: 'My Books & Webtoons', tabGames: 'My Games', tabFortune: 'My Saju · Tarot', tabConsult: 'My AI Reports',
-      booksLead: 'Continue your saved books & webtoons right here, and check purchase details again.',
-      booksEmptyTitle: 'No saved books or webtoons yet', booksEmptyDesc: 'Tap [♡ Save to Vault] on a book page or in the reader and it will appear here right away.',
+      tabBooks: 'Wishlist', tabGames: 'My Games', tabFortune: 'My Saju · Tarot', tabConsult: 'My AI Reports',
+      booksLead: 'Anything you wishlist appears here — open it anytime.',
+      booksEmptyTitle: 'Nothing on your wishlist yet', booksEmptyDesc: 'Tap [♡ Add to Wishlist] on a book page and it will appear here right away.',
       booksGo: 'Browse Books & Webtoons →',
       gamesLead: 'Launch the games you saved to your vault in one tap.',
       gamesEmptyTitle: 'No saved games yet', gamesEmptyDesc: 'Tap [♡ Save to Vault] on a game detail page and it will appear here right away.',
@@ -87,9 +87,9 @@
     },
     ja: {
       h1: '📚 マイ保管庫', lead: "本やウェブトゥーン、ゲームの記録、四柱推命・タロットの鑑定結果、AI レポートの履歴をまとめて確認できます。",
-      tabBooks: '本・ウェブトゥーン', tabGames: 'マイゲーム', tabFortune: '四柱・タロット', tabConsult: 'AI レポート',
-      booksLead: '保管庫に保存した本・ウェブトゥーンをここから続きを読めます。購入情報ももう一度確認できます。',
-      booksEmptyTitle: 'まだ保存した本・ウェブトゥーンはありません', booksEmptyDesc: '本の詳細やリーダーで［♡ 保管庫に保存］を押すと、ここにすぐ保存されます。',
+      tabBooks: 'お気に入り', tabGames: 'マイゲーム', tabFortune: '四柱・タロット', tabConsult: 'AI レポート',
+      booksLead: 'お気に入りに追加したコンテンツを、ここからいつでも閲覧できます。',
+      booksEmptyTitle: 'まだお気に入りがありません', booksEmptyDesc: '本の詳細ページで［♡ お気に入り］を押すと、ここにすぐ追加されます。',
       booksGo: '本・ウェブトゥーンを見る →',
       gamesLead: '保管庫に保存したゲームをここからワンタップで起動できます。',
       gamesEmptyTitle: 'まだ保存したゲームはありません', gamesEmptyDesc: 'ゲーム詳細で［♡ 保管庫に保存］を押すと、ここにすぐ保存されます。',
@@ -114,9 +114,9 @@
     },
     zh: {
       h1: '📚 我的保管庫', lead: "在這裡查看書籍、網漫、遊戲紀錄、八字與塔羅解析，以及 AI 報告紀錄。",
-      tabBooks: '書籍・條漫', tabGames: '我的遊戲', tabFortune: '命理・塔羅', tabConsult: '我的 AI 報告',
-      booksLead: '從這裡繼續閱讀已收藏的書籍・條漫，也能再次查看購買與收藏資訊。',
-      booksEmptyTitle: '尚未收藏書籍・條漫', booksEmptyDesc: '在書籍詳細頁或閱讀器按下［♡ 收藏到保管庫］，就會立即出現在這裡。',
+      tabBooks: '收藏清單', tabGames: '我的遊戲', tabFortune: '命理・塔羅', tabConsult: '我的 AI 報告',
+      booksLead: '按下收藏的內容，可隨時在這裡閱覽。',
+      booksEmptyTitle: '尚未收藏任何內容', booksEmptyDesc: '在書籍詳細頁按下［♡ 收藏］，就會立即出現在這裡。',
       booksGo: '前往書籍・條漫 →',
       gamesLead: '一鍵啟動已收藏到保管庫的遊戲。',
       gamesEmptyTitle: '尚未收藏遊戲', gamesEmptyDesc: '在遊戲詳細頁按下［♡ 收藏到保管庫］，就會立即出現在這裡。',
@@ -141,9 +141,9 @@
     },
     de: {
       h1: '📚 Mein Tresor', lead: "Hier finden Sie Ihre Bücher, Webtoons, Spielstände, Horoskope, Tarotdeutungen und KI-Berichte.",
-      tabBooks: 'Meine Bücher & Webtoons', tabGames: 'Meine Spiele', tabFortune: 'Saju · Tarot', tabConsult: 'Meine KI-Berichte',
-      booksLead: 'Lesen Sie Ihre gespeicherten Bücher & Webtoons hier weiter und sehen Sie sich die Kaufangaben erneut an.',
-      booksEmptyTitle: 'Noch keine Bücher oder Webtoons gespeichert', booksEmptyDesc: 'Tippen Sie auf einer Buchseite oder im Reader auf [♡ In den Tresor], dann erscheint es sofort hier.',
+      tabBooks: 'Merkliste', tabGames: 'Meine Spiele', tabFortune: 'Saju · Tarot', tabConsult: 'Meine KI-Berichte',
+      booksLead: 'Was du gemerkt hast, kannst du hier jederzeit öffnen.',
+      booksEmptyTitle: 'Noch nichts gemerkt', booksEmptyDesc: 'Tippe auf einer Buchseite auf [♡ Merken] – dann erscheint es sofort hier.',
       booksGo: 'Bücher & Webtoons ansehen →',
       gamesLead: 'Starten Sie Ihre im Tresor gespeicherten Spiele mit einem Tipp.',
       gamesEmptyTitle: 'Noch keine Spiele gespeichert', gamesEmptyDesc: 'Tippen Sie auf einer Spieleseite auf [♡ In den Tresor], dann erscheint es sofort hier.',
@@ -168,9 +168,9 @@
     },
     fr: {
       h1: '📚 Mon coffre', lead: "Retrouvez vos livres, webtoons, parties, lectures astrologiques, tirages de tarot et rapports IA.",
-      tabBooks: 'Mes livres & webtoons', tabGames: 'Mes jeux', tabFortune: 'Saju · Tarot', tabConsult: 'Mes rapports IA',
-      booksLead: 'Reprenez ici vos livres & webtoons enregistrés et revoyez les informations d’achat.',
-      booksEmptyTitle: 'Aucun livre ou webtoon enregistré', booksEmptyDesc: 'Touchez [♡ Enregistrer dans le coffre] sur une page livre ou dans le lecteur : il apparaîtra aussitôt ici.',
+      tabBooks: 'Favoris', tabGames: 'Mes jeux', tabFortune: 'Saju · Tarot', tabConsult: 'Mes rapports IA',
+      booksLead: 'Ce que tu as mis en favori s’ouvre ici à tout moment.',
+      booksEmptyTitle: 'Aucun favori pour le moment', booksEmptyDesc: 'Appuie sur [♡ Favoris] sur la page d’un livre : il apparaîtra ici tout de suite.',
       booksGo: 'Voir les livres & webtoons →',
       gamesLead: 'Lancez en un toucher les jeux enregistrés dans votre coffre.',
       gamesEmptyTitle: 'Aucun jeu enregistré', gamesEmptyDesc: 'Touchez [♡ Enregistrer dans le coffre] sur la page d’un jeu : il apparaîtra aussitôt ici.',
@@ -195,9 +195,9 @@
     },
     es: {
       h1: '📚 Mi baúl', lead: "Consulta tus libros, webcómics, partidas, lecturas de astrología y tarot y informes de IA en un solo lugar.",
-      tabBooks: 'Mis libros y webtoons', tabGames: 'Mis juegos', tabFortune: 'Saju · Tarot', tabConsult: 'Mis informes IA',
-      booksLead: 'Continúe aquí sus libros y webtoons guardados y revise de nuevo los datos de compra.',
-      booksEmptyTitle: 'Aún no hay libros ni webtoons guardados', booksEmptyDesc: 'Pulse [♡ Guardar en el baúl] en la página de un libro o en el lector y aparecerá aquí al instante.',
+      tabBooks: 'Favoritos', tabGames: 'Mis juegos', tabFortune: 'Saju · Tarot', tabConsult: 'Mis informes IA',
+      booksLead: 'Lo que marques como favorito se abre aquí cuando quieras.',
+      booksEmptyTitle: 'Aún no tienes favoritos', booksEmptyDesc: 'Pulsa [♡ Favorito] en la página de un libro y aparecerá aquí al instante.',
       booksGo: 'Ver libros y webtoons →',
       gamesLead: 'Inicie con un toque los juegos guardados en su baúl.',
       gamesEmptyTitle: 'Aún no hay juegos guardados', gamesEmptyDesc: 'Pulse [♡ Guardar en el baúl] en la página de un juego y aparecerá aquí al instante.',
@@ -222,57 +222,36 @@
     }
   };
   var D0 = T[LANG] || T.ko;
-  /* ==== WAVE15.5 (#75459·#75497·#75514·#75525) — 상태 배지 3종 · 필터 칩 4개 · 목록 숨김 ==== */
+  /* 규칙 ㉘ (2027-01-02) — 내 보관함 '찜한 콘텐츠' 전용: 지난 열람권/구매 상태 필터·배지·문구 전면 제거 */
   var T2 = {
-    ko: { fAll: '전체', fTicket: '무료 열림', fOwned: '소장 완료', fWish: '찜한 책',
-          bdTicket: '📖 무료로 열림', bdOwned: '💎 소장 완료', bdWish: '♡ 찜한 책',
-          goTicket: '전권 이어보기 →', goOwned: '광고 없이 바로 읽기 →', goWish: '미리보기 / 열기 →',
-          rmAria: '목록에서 빼기', modalCancel: '취소', modalRemove: '빼기', modalHide: '목록에서 빼기',
-          msgWish: '내 보관함 목록에서 빼시겠어요?',
-          msgKeep: "목록에서만 삭제했어요. 구매 내역과 남은 열람 기간은 유지됩니다.",
-          filterAria: '보관함 상태 필터' },
-    en: { fAll: 'All', fTicket: 'Opened with pass', fOwned: 'Owned', fWish: 'Wishlist',
-          bdTicket: '🎟 Opened with a pass', bdOwned: '💎 Owned', bdWish: '♡ Wishlist',
-          goTicket: 'Continue reading →', goOwned: 'Read now, ad-free →', goWish: 'Preview / Open →',
-          rmAria: 'Remove from list', modalCancel: 'Cancel', modalRemove: 'Remove', modalHide: 'Remove from list',
-          msgWish: 'Remove this item from your vault list?',
-          msgKeep: "Removed from this list only. Purchases and remaining reading time are unchanged.",
-          filterAria: 'Vault status filter' },
-    ja: { fAll: 'すべて', fTicket: '無料で開封', fOwned: '購入済み', fWish: 'お気に入り',
-          bdTicket: '🎟 無料で開封', bdOwned: '💎 購入済み', bdWish: '♡ お気に入り',
-          goTicket: '全文を続けて読む →', goOwned: '広告なしですぐ読む →', goWish: 'プレビュー / 開く →',
-          rmAria: '一覧から外す', modalCancel: 'キャンセル', modalRemove: '外す', modalHide: '一覧から外す',
-          msgWish: '保管庫の一覧から外しますか？',
-          msgKeep: "一覧から削除しました。購入履歴と残りの閲覧期間は変わりません。",
-          filterAria: '保管庫の状態フィルター' },
-    zh: { fAll: '全部', fTicket: '免費開啟', fOwned: '已購買', fWish: '收藏清單',
-          bdTicket: '🎟 免費開啟', bdOwned: '💎 已購買', bdWish: '♡ 收藏清單',
-          goTicket: '繼續閱讀全文 →', goOwned: '免廣告立即閱讀 →', goWish: '預覽 / 開啟 →',
-          rmAria: '從清單移除', modalCancel: '取消', modalRemove: '移除', modalHide: '從清單移除',
-          msgWish: '要從我的保管庫清單移除嗎？',
-          msgKeep: "已從清單移除。購買紀錄和剩餘閱讀期限不變。",
-          filterAria: '保管庫狀態篩選' },
-    de: { fAll: 'Alle', fTicket: 'Mit Pass geöffnet', fOwned: 'Gekauft', fWish: 'Merkliste',
-          bdTicket: '🎟 Mit Pass geöffnet', bdOwned: '💎 Gekauft', bdWish: '♡ Merkliste',
-          goTicket: 'Weiterlesen →', goOwned: 'Jetzt werbefrei lesen →', goWish: 'Vorschau / Öffnen →',
-          rmAria: 'Aus der Liste entfernen', modalCancel: 'Abbrechen', modalRemove: 'Entfernen', modalHide: 'Aus der Liste entfernen',
-          msgWish: 'Diesen Eintrag aus Ihrer Tresorliste entfernen?',
-          msgKeep: "Nur aus der Liste entfernt. Ihre Käufe und die restliche Lesezeit bleiben erhalten.",
-          filterAria: 'Tresor-Statusfilter' },
-    fr: { fAll: 'Tous', fTicket: 'Ouverts avec un pass', fOwned: 'Achetés', fWish: 'Favoris',
-          bdTicket: '🎟 Ouvert avec un pass', bdOwned: '💎 Acheté', bdWish: '♡ Favori',
-          goTicket: 'Continuer la lecture →', goOwned: 'Lire maintenant, sans pub →', goWish: 'Aperçu / Ouvrir →',
-          rmAria: 'Retirer de la liste', modalCancel: 'Annuler', modalRemove: 'Retirer', modalHide: 'Retirer de la liste',
-          msgWish: 'Retirer cet élément de la liste de votre coffre ?',
-          msgKeep: "Seule la liste a été modifiée. Vos achats et la durée de lecture restante sont inchangés.",
-          filterAria: 'Filtre de statut du coffre' },
-    es: { fAll: 'Todos', fTicket: 'Abiertos con pase', fOwned: 'Comprados', fWish: 'Favoritos',
-          bdTicket: '🎟 Abierto con pase', bdOwned: '💎 Comprado', bdWish: '♡ Favorito',
-          goTicket: 'Continuar leyendo →', goOwned: 'Leer ahora sin anuncios →', goWish: 'Vista previa / Abrir →',
-          rmAria: 'Quitar de la lista', modalCancel: 'Cancelar', modalRemove: 'Quitar', modalHide: 'Quitar de la lista',
-          msgWish: '¿Quitar este elemento de la lista de su baúl?',
-          msgKeep: "Solo se ha quitado de la lista. Conservas tus compras y el tiempo de lectura restante.",
-          filterAria: 'Filtro de estado del baúl' }
+    ko: { fWish: '찜한 콘텐츠', bdWish: '♡ 찜한 콘텐츠', goWish: '열기 →',
+          rmAria: '찜에서 빼기', modalCancel: '취소', modalRemove: '빼기', modalHide: '목록에서 빼기',
+          msgWish: '내 보관함에서 이 콘텐츠를 뺄까요?',
+          msgKeep: "내 보관함에서만 뺐어요.", filterAria: '찜한 콘텐츠' },
+    en: { fWish: 'Wishlist', bdWish: '♡ Wishlist', goWish: 'Open →',
+          rmAria: 'Remove from wishlist', modalCancel: 'Cancel', modalRemove: 'Remove', modalHide: 'Remove from list',
+          msgWish: 'Remove this item from your wishlist?',
+          msgKeep: "Removed from your wishlist.", filterAria: 'Wishlist' },
+    ja: { fWish: 'お気に入り', bdWish: '♡ お気に入り', goWish: '開く →',
+          rmAria: 'お気に入りから外す', modalCancel: 'キャンセル', modalRemove: '外す', modalHide: '一覧から外す',
+          msgWish: 'このコンテンツをお気に入りから外しますか？',
+          msgKeep: "お気に入りから外しました。", filterAria: 'お気に入り' },
+    zh: { fWish: '收藏清單', bdWish: '♡ 收藏清單', goWish: '開啟 →',
+          rmAria: '從收藏移除', modalCancel: '取消', modalRemove: '移除', modalHide: '從清單移除',
+          msgWish: '要從收藏清單移除這項內容嗎？',
+          msgKeep: "已從收藏清單移除。", filterAria: '收藏清單' },
+    de: { fWish: 'Merkliste', bdWish: '♡ Merkliste', goWish: 'Öffnen →',
+          rmAria: 'Aus der Merkliste entfernen', modalCancel: 'Abbrechen', modalRemove: 'Entfernen', modalHide: 'Aus der Liste entfernen',
+          msgWish: 'Diesen Eintrag aus deiner Merkliste entfernen?',
+          msgKeep: "Aus deiner Merkliste entfernt.", filterAria: 'Merkliste' },
+    fr: { fWish: 'Favoris', bdWish: '♡ Favori', goWish: 'Ouvrir →',
+          rmAria: 'Retirer des favoris', modalCancel: 'Annuler', modalRemove: 'Retirer', modalHide: 'Retirer de la liste',
+          msgWish: 'Retirer cet élément de tes favoris ?',
+          msgKeep: "Retiré de tes favoris.", filterAria: 'Favoris' },
+    es: { fWish: 'Favoritos', bdWish: '♡ Favorito', goWish: 'Abrir →',
+          rmAria: 'Quitar de favoritos', modalCancel: 'Cancelar', modalRemove: 'Quitar', modalHide: 'Quitar de la lista',
+          msgWish: '¿Quitar este elemento de tus favoritos?',
+          msgKeep: "Quitado de tus favoritos.", filterAria: 'Favoritos' }
   };
   var D = Object.assign({}, D0, T2[LANG] || T2.ko);
 
@@ -520,7 +499,6 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","다시
       '</div>' +
       '<section class="vlt-panel" data-vp="books" role="tabpanel">' +
         '<p class="vlt-panel__lead">' + esc(D.booksLead) + '</p>' +
-        '<div class="vlt-filters" id="vltFilter" role="tablist" aria-label="' + esc(D.filterAria) + '"></div>' +
         '<div id="vltBooksBody"></div>' +
         '<div id="vltBooksSync"></div>' +
       '</section>' +
@@ -582,25 +560,8 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","다시
       var ta = Date.parse(a.created_at) || 0, tb = Date.parse(b.created_at) || 0;
       return tb - ta;
     });
-    if (kindGroup === 'books') {
-      var isExpired=function(row){return row.unlock_method==="ticket" && passToken===token() && tickets[row.slug]<=Date.now()+passClock;};
-      var counts = { expired:0, all: list.length, ticket: 0, owned: 0, wish: 0 };
-      for (var q = 0; q < list.length; q++) { var mk = list[q].unlock_method === 'owned' ? 'owned' : (list[q].unlock_method === 'ticket' ? 'ticket' : 'wish'); counts[isExpired(list[q])?"expired":mk]++; }
-      var chips = app().querySelector('#vltFilter');
-      if (chips) {
-        var fl = [['all', D.fAll], ['ticket', D.fTicket], ['owned', D.fOwned], ['wish', D.fWish]];
-        if(counts.expired) fl.push(['expired',passLabels[1]]);else if(state.filter==='expired')state.filter='all';
-        var ch = '';
-        for (var f = 0; f < fl.length; f++) {
-          var on = (state.filter || 'all') === fl[f][0];
-          ch += '<button type="button" class="vlt-chip" role="tab" data-vfilter="' + fl[f][0] + '" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(fl[f][1]) + ' <b>' + counts[fl[f][0]] + '</b></button>';
-        }
-        chips.innerHTML = ch;
-      }
-      if (state.filter && state.filter !== 'all') {
-        list = list.filter(function (x) { var mm = x.unlock_method === 'owned' ? 'owned' : (x.unlock_method === 'ticket' ? 'ticket' : 'wish'); return (isExpired(x)?"expired":mm) === state.filter; });
-      }
-    }
+    /* 규칙 ㉘ — '찜한 콘텐츠' 전용: 상태 필터 칩 없음 */
+    state.filter = 'all';
     var cnt = app().querySelector('[data-vn="' + kindGroup + '"]');
     if (cnt) { cnt.hidden = !list.length; cnt.textContent = fmt(D.count, list.length); }
     if (!list.length) {
@@ -613,38 +574,25 @@ var passLabels={"ko":["30일 동안 무료로 다시 보기","만료됨","다시
     var h = '<ul class="vlt-list">';
     list.forEach(function (it) {
       var key = itemKey(it);
-      var method = it.unlock_method === 'owned' ? 'owned' : (it.unlock_method === 'ticket' ? 'ticket' : 'wish');
       if (kindGroup === 'books') {
-        var bd = method === 'owned' ? D.bdOwned : (method === 'ticket' ? D.bdTicket : D.bdWish);
+        /* 규칙 ㉘ — 찜한 콘텐츠: 배지·버튼·문구 모두 찜 전용 */
+        var bd = D.bdWish;
         var kindBadge = it.kind === 'webtoon' ? ('🎨 ' + D.kindWebtoon) : ('📖 ' + D.kindBook);
-        // Older saved items can retain a retired cover URL. Keep the stored item intact.
         var civilKorean = it.slug === 'cert-civil-korean' || /\/(?:read\/cert-civil-korean\/|store\/p\/ko\/cert-civil-korean\.html)(?:[?#]|$)/.test(it.read || '') || /\/store\/p\/ko\/cert-civil-korean\.html(?:[?#]|$)/.test(it.href || '');
         var cover = civilKorean ? '/store/assets/covers/cert-civil-korean-kr-card-v5.webp?v=20261229p2x' : it.cover;
         var thumb = cover ? '<span class="vlt-thumb"><img' + (civilKorean ? ' data-vlt-retry' : '') + ' src="' + esc(cover) + '" alt="" loading="lazy" decoding="async"></span>' : '<span class="vlt-thumb vlt-thumb--ico" aria-hidden="true">' + (it.kind === 'webtoon' ? '🎨' : '📖') + '</span>';
-        var go = method === 'owned' ? D.goOwned : (method === 'ticket' ? D.goTicket : D.goWish);
-        var primary = (method === 'wish') ? (safeUrl(it.href) || safeUrl(it.read)) : (safeUrl(it.read) || safeUrl(it.href));
-        var passHint='',until=method==='ticket' && passToken===token() && tickets[it.slug],expired=false;
-        if(until){
-          var days=Math.ceil((until-Date.now()-passClock)/86400000);
-          expired=days<=0;
-          passHint=expired?'':'<strong class="vlt-pass-hint'+(expired?' is-expired':'')+'" style="display:block;margin:6px 0;color:'+(expired?'#B3261E':(days<=7?'#a13500':'#10368b'))+'">'+esc(passLabels[0]+' · ')+'<span style="white-space:nowrap">'+esc('D-'+days)+'</span></strong>';
-          var dates=passDates[LANG], fmt=new Intl.DateTimeFormat(LANG==='zh'?'zh-TW':LANG,{year:'numeric',month:'short',day:'numeric'});
-          passHint+='<div class="vlt-pass-dates">'+esc(dates[0]+' '+fmt.format(starts[it.slug]))+'<br><span class="vlt-pass-exp'+(expired?' is-expired':'')+'">'+esc(dates[1]+' '+fmt.format(until))+'</span></div>';
-          if(expired){primary=safeUrl(it.href)||safeUrl(it.read);go=PASS_EXPIRED_TXT.reopen;bd=PASS_EXPIRED_TXT.badge;}
-        }
-        var badgeCls = expired ? 'expired' : method;
-        var labelHtml = (expired && (safeUrl(it.href)||safeUrl(it.read))) ? ('<a href="'+esc(safeUrl(it.href)||safeUrl(it.read))+'" data-vlt-reopen="1">'+esc(it.title || it.slug)+'</a>') : esc(it.title || it.slug);
-        var xBtn = (method === 'owned') ? '' : ('<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" data-vlt-rmkind="'+(expired?'expired':method)+'" aria-label="' + esc(expired ? PASS_EXPIRED_TXT.confirmTitle : D.rmAria) + '" title="' + esc(expired ? PASS_EXPIRED_TXT.confirmTitle : D.rmAria) + '">×</button>');
-        h += '<li class="vlt-item vlt-item--media' + (expired ? ' vlt-item--expired' : '') + '" data-vkey="' + esc(key) + '" data-vmethod="' + method + '">' + thumb +
+        var go = D.goWish;
+        var primary = safeUrl(it.href) || safeUrl(it.read);
+        var xBtn = '<button type="button" class="vlt-x" data-vlt-remove="' + esc(key) + '" data-vlt-rmkind="wish" aria-label="' + esc(D.rmAria) + '" title="' + esc(D.rmAria) + '">×</button>';
+        h += '<li class="vlt-item vlt-item--media" data-vkey="' + esc(key) + '" data-vmethod="wish">' + thumb +
           '<div class="vlt-item__main">' +
-            '<div class="vlt-item__top"><span class="vlt-badge vlt-badge--' + badgeCls + '">' + esc(bd) + '</span><span class="vlt-badge vlt-badge--kind">' + esc(kindBadge) + '</span>' +
+            '<div class="vlt-item__top"><span class="vlt-badge vlt-badge--wish">' + esc(bd) + '</span><span class="vlt-badge vlt-badge--kind">' + esc(kindBadge) + '</span>' +
             '<span class="vlt-item__date">' + esc(D.savedOn) + ' ' + esc(fmtDate(it.created_at)) + '</span>' +
             xBtn + '</div>' +
-            '<p class="vlt-item__label">' + labelHtml + '</p>' +
+            '<p class="vlt-item__label">' + esc(it.title || it.slug) + '</p>' +
             '<div class="vlt-item__foot">' +
-              passHint + (primary ? '<a class="vlt-btn" href="' + esc(primary) + '">' + esc(go) + '</a>' : '') +
-              (method === 'wish' && safeUrl(it.read) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
-              (expired ? '<a class="vlt-btn vlt-btn--soft" href="/store/'+LANG+'/#adfree-sub">'+esc(passLabels[3])+'</a>' : method !== 'wish' && safeUrl(it.href) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.href)) + '">' + esc(D.openDetail) + '</a>' : '') +
+              (primary ? '<a class="vlt-btn" href="' + esc(primary) + '">' + esc(go) + '</a>' : '') +
+              (safeUrl(it.read) ? '<a class="vlt-btn vlt-btn--soft" href="' + esc(safeUrl(it.read)) + '">' + esc(D.openRead) + '</a>' : '') +
             '</div>' +
           '</div></li>';
       } else {

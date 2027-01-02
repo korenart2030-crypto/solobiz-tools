@@ -1043,7 +1043,7 @@
       if (__pin6Loading) return;
       __pin6Loading = true;
       var base = (location.hostname && location.hostname.indexOf('gameok') >= 0) ? 'https://korenart.kr' : '';
-      var v = '?v=20270102u1';
+      var v = '?v=20270102u2';
       if (!document.getElementById('kpin6-css')) {
         var l = document.createElement('link'); l.id = 'kpin6-css'; l.rel = 'stylesheet';
         l.href = base + '/store/assets/js/pin6-wire.css' + v;
@@ -1230,7 +1230,7 @@
     try {
       var base = (IS_GAMEOK ? KA : '') + '/pet/shared/';
       if (!document.getElementById('kpb-css')) {
-        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20270102u1';
+        var l = document.createElement('link'); l.id = 'kpb-css'; l.rel = 'stylesheet'; l.href = base + 'pet-event-bubble.css?v=20270102u2';
         (document.head || document.documentElement).appendChild(l);
       }
       if (!window.korenPetBubble && !document.getElementById('kpb-js')) {
@@ -1430,7 +1430,7 @@
          어느 페이지에서 설치해도 같은 단일 PWA(scope "/")가 되게 한다. */
       try {
         if (!IS_GAMEOK && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/sw.js?v=20270102u1', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('/sw.js?v=20270102u2', { scope: '/', updateViaCache: 'none' }).then(function (reg) { try { reg.update().catch(function () { /* A cached page can remain available while offline. */ }); } catch (e) {} }).catch(function () {});
         }
       } catch (e) {}
       /* ?install=1 로 들어오면(korenart.kr) 시작 화면 설정 모달을 바로 열어 설치 버튼을 보여 준다 */
@@ -1476,7 +1476,7 @@
 })();
 
 /* unified-4tab-vault-patch-2026-12-24 — 책/웹툰 상세(PDP) 에서 [♡ 보관함에 담기] 토글(vault-save.js) 로드 */
-(function(){try{if(!/^\/store\/p\/(ko|en|ja|zh|de|fr|es)\/[a-z0-9_-]+\.html$/i.test(String(location.pathname||'')))return;if(window.__KN_VAULT_SAVE__||document.getElementById('kn-vault-save-js'))return;var s=document.createElement('script');s.id='kn-vault-save-js';s.src='/store/assets/js/vault-save.js?v=20261224uf1';s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+(function(){try{if(!/^\/store\/p\/(ko|en|ja|zh|de|fr|es)\/[a-z0-9_-]+\.html$/i.test(String(location.pathname||'')))return;if(window.__KN_VAULT_SAVE__||document.getElementById('kn-vault-save-js'))return;var s=document.createElement('script');s.id='kn-vault-save-js';s.src='/store/assets/js/vault-save.js?v=20270102u2';s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* == unified-4tab-vault-patch end == */
 
 (function(){
